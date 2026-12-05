@@ -9,7 +9,7 @@ SSH alias: taskmanager
 Repository checkout: /opt/virtari-design-system
 Static web root: /var/www/sites/virtari.iamilya.com/current
 Release directory: /var/www/sites/virtari.iamilya.com/releases
-Public domain: virtari.iamilya.com
+Public domain: design.virtari.com (virtari.iamilya.com 301-redirects here; server paths keep the old directory name)
 ```
 
 No Docker or Compose stack is needed for this app. The server builds
@@ -226,8 +226,8 @@ bash deploy/verify.sh
 Useful direct checks:
 
 ```bash
-curl -fsSI https://virtari.iamilya.com/
-curl -fsS https://virtari.iamilya.com/ | grep -i '<div id="root">'
+curl -fsSI https://design.virtari.com/
+curl -fsS https://design.virtari.com/ | grep -i '<div id="root">'
 ```
 
 Local server file check:

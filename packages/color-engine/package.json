@@ -4,7 +4,7 @@
   "description": "Framework-agnostic OKLCH palette generation, contrast selection, and Virtari token export.",
   "license": "MIT",
   "author": "Ilya",
-  "homepage": "https://virtari.iamilya.com/#/color-engine",
+  "homepage": "https://design.virtari.com/#/color-engine",
   "repository": {
     "type": "git",
     "url": "git+https://github.com/itstheilya/virtari-ui.git",
