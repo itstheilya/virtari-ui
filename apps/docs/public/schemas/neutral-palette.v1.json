@@ -1,11 +1,11 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://virtari.iamilya.com/schemas/neutral-palette.v1.json",
+  "$id": "https://design.virtari.com/schemas/neutral-palette.v1.json",
   "title": "Virtari neutral palette",
   "type": "object",
   "required": ["schema", "kind", "generatedAt", "settings", "themes"],
   "properties": {
-    "schema": { "const": "https://virtari.iamilya.com/schemas/neutral-palette.v1.json" },
+    "schema": { "const": "https://design.virtari.com/schemas/neutral-palette.v1.json" },
     "kind": { "const": "virtari-neutral-scale" },
     "generatedAt": { "type": "string", "format": "date-time" },
     "settings": {

@@ -42,7 +42,7 @@ export interface ForegroundChoice {
 }
 
 export interface VirtariColorTheme {
-  schema: "https://virtari.iamilya.com/schemas/color-theme.v1.json";
+  schema: "https://design.virtari.com/schemas/color-theme.v1.json";
   name: string;
   generatedAt: string;
   source: { primary: string; accent: string; neutralHue: number; neutralChroma: number };
@@ -360,7 +360,7 @@ export function generateVirtariTheme(options: GenerateThemeOptions): VirtariColo
     };
   };
   return {
-    schema: "https://virtari.iamilya.com/schemas/color-theme.v1.json",
+    schema: "https://design.virtari.com/schemas/color-theme.v1.json",
     name: options.name?.trim() || "Custom Virtari theme",
     generatedAt: new Date().toISOString(),
     source: { primary: options.primary.toUpperCase(), accent: options.neutralAccent ? "NEUTRAL" : accent.toUpperCase(), neutralHue, neutralChroma },

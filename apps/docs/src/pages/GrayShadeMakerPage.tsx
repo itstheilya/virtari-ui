@@ -24,7 +24,7 @@ const DEFAULT_SETTINGS = { hue: 270, chroma: 0.012, oled: false };
 type GraySettings = typeof DEFAULT_SETTINGS;
 
 interface NeutralPaletteDocument {
-  schema: "https://virtari.iamilya.com/schemas/neutral-palette.v1.json";
+  schema: "https://design.virtari.com/schemas/neutral-palette.v1.json";
   kind: "virtari-neutral-scale";
   generatedAt: string;
   settings: GraySettings;
@@ -54,7 +54,7 @@ function scaleEntries(scale: ColorScale) {
 }
 
 function createDocument(settings: GraySettings, light: ColorScale, dark: ColorScale): NeutralPaletteDocument {
-  return { schema: "https://virtari.iamilya.com/schemas/neutral-palette.v1.json", kind: "virtari-neutral-scale", generatedAt: new Date().toISOString(), settings, themes: { light: { neutral: light }, dark: { neutral: dark } } };
+  return { schema: "https://design.virtari.com/schemas/neutral-palette.v1.json", kind: "virtari-neutral-scale", generatedAt: new Date().toISOString(), settings, themes: { light: { neutral: light }, dark: { neutral: dark } } };
 }
 
 function serializeCss(light: ColorScale, dark: ColorScale) {

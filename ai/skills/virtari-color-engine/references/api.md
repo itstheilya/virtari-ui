@@ -166,7 +166,7 @@ Source: `packages/color-engine/src/index.ts`
 
 ```tsx
 export interface VirtariColorTheme {
-  schema: "https://virtari.iamilya.com/schemas/color-theme.v1.json";
+  schema: "https://design.virtari.com/schemas/color-theme.v1.json";
   name: string;
   generatedAt: string;
   source: { primary: string; accent: string; neutralHue: number; neutralChroma: number };

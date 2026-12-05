@@ -1,11 +1,11 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://virtari.iamilya.com/schemas/color-theme.v1.json",
+  "$id": "https://design.virtari.com/schemas/color-theme.v1.json",
   "title": "Virtari color theme",
   "type": "object",
   "required": ["schema", "name", "generatedAt", "source", "themes"],
   "properties": {
-    "schema": { "const": "https://virtari.iamilya.com/schemas/color-theme.v1.json" },
+    "schema": { "const": "https://design.virtari.com/schemas/color-theme.v1.json" },
     "name": { "type": "string", "minLength": 1 },
     "generatedAt": { "type": "string", "format": "date-time" },
     "source": {
