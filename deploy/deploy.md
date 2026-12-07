@@ -4,7 +4,7 @@ This is the active runbook for deploying the Virtari design-system docs as a
 plain static frontend.
 
 ```text
-Server: 65.109.218.236
+Server: 202.61.198.149
 SSH alias: taskmanager
 Repository checkout: /opt/virtari-design-system
 Static web root: /var/www/sites/virtari.iamilya.com/current
@@ -38,7 +38,7 @@ server logs.
 DNS must point at the ZeroHero server:
 
 ```text
-virtari.iamilya.com A 65.109.218.236
+virtari.iamilya.com A 202.61.198.149
 ```
 
 ## Server Layout
@@ -240,7 +240,7 @@ test -f /var/www/sites/virtari.iamilya.com/current/index.html
 
 | Symptom | Likely cause | Fix |
 |---|---|---|
-| Domain does not resolve | DNS A record missing or stale | Set `virtari.iamilya.com A 65.109.218.236` and wait for DNS propagation |
+| Domain does not resolve | DNS A record missing or stale | Set `virtari.iamilya.com A 202.61.198.149` and wait for DNS propagation |
 | HTTPS certificate issue fails | DNS is not pointing to the server or port 80 is blocked | Fix DNS/firewall, then rerun `certbot certonly --webroot ...` |
 | Nginx returns 403 | `current` symlink or release permissions are wrong | Ensure `/var/www/sites/virtari.iamilya.com/current/index.html` exists and is readable by Nginx |
 | Refreshing a docs route returns 404 | SPA fallback is missing | Keep `try_files $uri $uri/ /index.html;` in the Nginx config |
@@ -249,6 +249,6 @@ test -f /var/www/sites/virtari.iamilya.com/current/index.html
 
 ## Open Items
 
-1. Confirm `virtari.iamilya.com` DNS points to `65.109.218.236`.
+1. Confirm `virtari.iamilya.com` DNS points to `202.61.198.149`.
 2. Run the first deploy and certificate issue on the server.
 3. Add a cron or CI trigger later if manual deploys become repetitive.
