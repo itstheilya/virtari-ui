@@ -96,7 +96,7 @@
     "@virtari-packages/react-tabs": "workspace:*",
     "@virtari-packages/react-tooltip": "workspace:*",
     "@virtari-packages/utils": "workspace:*",
-    "katex": "^0.16.11",
+    "katex": "^0.18.2",
     "slate": "^0.120.0",
     "slate-dom": "^0.119.0",
     "slate-react": "^0.120.0"
