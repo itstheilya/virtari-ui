@@ -11,6 +11,7 @@
     "@dnd-kit/core": "^6.1.0",
     "@dnd-kit/sortable": "^8.0.0",
     "@dnd-kit/utilities": "^3.2.0",
+    "@fontsource-variable/mona-sans": "5.3.1",
     "@hookform/resolvers": "^5.9.1",
     "@tabler/icons": "^3.0.0",
     "@tabler/icons-react": "^3.0.0",
@@ -85,7 +86,6 @@
     "@virtari-packages/tokens": "workspace:*",
     "@virtari-packages/utilities": "workspace:*",
     "@virtari-packages/utils": "workspace:*",
-    "virtari-color-engine": "workspace:*",
     "@xyflow/react": "^12.10.2",
     "@yoopta/accordion": "^6.0.3",
     "@yoopta/blockquote": "^6.0.3",
@@ -121,6 +121,7 @@
     "slate": "^0.120.0",
     "slate-dom": "^0.119.0",
     "slate-react": "^0.120.0",
+    "virtari-color-engine": "workspace:*",
     "zod": "^4.6.7"
   },
   "devDependencies": {

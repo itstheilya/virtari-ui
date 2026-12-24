@@ -167047,15 +167047,15 @@
         "react-layout"
       ],
       "sourceId": "apps/docs/src/pages/IntroductionPage.tsx",
-      "startLine": 33,
-      "endLine": 40,
+      "startLine": 27,
+      "endLine": 34,
       "code": "<Section title={label(\"Principles in practice\", \"اصول در عمل\")}>\n        <Grid className=\"docs-principles-grid\" gap=\"md\" minItemWidth=\"13rem\">\n          {principles.map(principle => <Card key={principle.path} variant=\"soft\" className=\"docs-principle-card\">\n            <CardHeader><span className=\"docs-principle-icon\" aria-hidden=\"true\">{principle.icon}</span><CardTitle>{principle.title}</CardTitle><CardDescription>{principle.body}</CardDescription></CardHeader>\n            <CardContent><Button asChild size=\"sm\" variant=\"ghost\" rightSection={<IconArrowRight className=\"docs-directional-icon\" size={16}/>}><a href={href(principle.path)}>{label(\"Explore\", \"مشاهده\")}</a></Button></CardContent>\n          </Card>)}\n        </Grid>\n      </Section>",
       "imports": [
         "import { CodeBlock as VirtariCodeBlock, InlineCode } from \"@virtari-packages/react-code\";",
         "import { Trans, useTranslation } from \"react-i18next\";",
         "import { Badge } from \"@virtari-packages/react-badge\";",
         "import { Card, CardHeader, CardTitle, CardDescription, CardContent } from \"@virtari-packages/react-card\";",
-        "import { Grid, Cluster, Stack } from \"@virtari-packages/react-layout\";",
+        "import { Grid, Cluster } from \"@virtari-packages/react-layout\";",
         "import { Button } from \"@virtari-packages/react-button\";",
         "import { IconPalette, IconLayout, IconTypography, IconArrowRight } from \"@virtari-packages/react-icons\";",
         "import { Section } from \"../components\";",
@@ -167065,7 +167065,7 @@
     },
     {
       "id": "introduction/2",
-      "title": "{label(\"Three surface styles, one system\", \"سه سبک سطح، یک سیستم\")}",
+      "title": "{label(\"Five surface styles, one system\", \"پنج سبک سطح، یک سیستم\")}",
       "page": "introduction",
       "packageIds": [
         "react-badge",
@@ -167076,15 +167076,15 @@
         "react-layout"
       ],
       "sourceId": "apps/docs/src/pages/IntroductionPage.tsx",
-      "startLine": 41,
-      "endLine": 44,
-      "code": "<Section title={label(\"Three surface styles, one system\", \"سه سبک سطح، یک سیستم\")}>\n        <p className=\"docs-prose\">{label(\"The same fields and nested cards in each style. Change radius in Settings to compare their shape together.\", \"همان ورودی‌ها و کارت‌های تو‌در‌تو در هر سه سبک. با تغییر رادیوس در تنظیمات، شکل همه را هم‌زمان مقایسه کنید.\")}</p>\n        <SurfaceStylesExample/>\n      </Section>",
+      "startLine": 35,
+      "endLine": 38,
+      "code": "<Section title={label(\"Five surface styles, one system\", \"پنج سبک سطح، یک سیستم\")}>\n        <p className=\"docs-prose\">{label(\"The same fields and nested cards in each style. Change radius in Settings to compare their shape together.\", \"همان ورودی‌ها و کارت‌های تو‌در‌تو در هر پنج سبک. با تغییر رادیوس در تنظیمات، شکل همه را هم‌زمان مقایسه کنید.\")}</p>\n        <SurfaceStylesExample/>\n      </Section>",
       "imports": [
         "import { CodeBlock as VirtariCodeBlock, InlineCode } from \"@virtari-packages/react-code\";",
         "import { Trans, useTranslation } from \"react-i18next\";",
         "import { Badge } from \"@virtari-packages/react-badge\";",
         "import { Card, CardHeader, CardTitle, CardDescription, CardContent } from \"@virtari-packages/react-card\";",
-        "import { Grid, Cluster, Stack } from \"@virtari-packages/react-layout\";",
+        "import { Grid, Cluster } from \"@virtari-packages/react-layout\";",
         "import { Button } from \"@virtari-packages/react-button\";",
         "import { IconPalette, IconLayout, IconTypography, IconArrowRight } from \"@virtari-packages/react-icons\";",
         "import { Section } from \"../components\";",
@@ -167105,15 +167105,15 @@
         "react-layout"
       ],
       "sourceId": "apps/docs/src/pages/IntroductionPage.tsx",
-      "startLine": 45,
-      "endLine": 54,
+      "startLine": 39,
+      "endLine": 48,
       "code": "<Section title={label(\"Fields on colored surfaces\", \"ورودی‌ها روی سطوح رنگی\")}\n        description={label(\"Field tone works independently from border, shadow and radius. A deeper transparent fill retains the color of its container.\", \"شدت رنگ ورودی مستقل از بوردر، سایه و رادیوس است. سطح شفاف قوی‌تر، رنگ ظرف خودش را حفظ می‌کند.\")}>\n        <FieldToneExample />\n        <VirtariCodeBlock renderer=\"static\" language=\"tsx\" code={'<Card data-surface-style=\"tonal\" data-field-tone=\"strong\">\\n  <CardContent>\\n    <InputField label=\"Workspace\" />\\n  </CardContent>\\n</Card>'} />\n        <p className=\"docs-prose\">{label(\"Use visible labels and connected help, then test contrast against your actual background. Stronger contrast preferences restore clear control boundaries.\", \"از برچسب قابل‌مشاهده و راهنمای متصل استفاده کنید و کنتراست را روی زمینهٔ واقعی بسنجید. تنظیم کنتراست بیشتر، مرز کنترل‌ها را واضح‌تر می‌کند.\")}</p>\n        <Cluster>\n          <Button asChild variant=\"soft\" rightSection={<IconArrowRight className=\"docs-directional-icon\" />}><a href={href(\"guidelines\")}>{label(\"Read the interaction guidelines\", \"راهنمای طراحی تعامل\")}</a></Button>\n          <Button asChild variant=\"ghost\" color=\"contrast\"><a href={href(\"brand\")}>{label(\"Explore the Virtari identity\", \"هویت بصری ویرتاری\")}</a></Button>\n        </Cluster>\n      </Section>",
       "imports": [
         "import { CodeBlock as VirtariCodeBlock, InlineCode } from \"@virtari-packages/react-code\";",
         "import { Trans, useTranslation } from \"react-i18next\";",
         "import { Badge } from \"@virtari-packages/react-badge\";",
         "import { Card, CardHeader, CardTitle, CardDescription, CardContent } from \"@virtari-packages/react-card\";",
-        "import { Grid, Cluster, Stack } from \"@virtari-packages/react-layout\";",
+        "import { Grid, Cluster } from \"@virtari-packages/react-layout\";",
         "import { Button } from \"@virtari-packages/react-button\";",
         "import { IconPalette, IconLayout, IconTypography, IconArrowRight } from \"@virtari-packages/react-icons\";",
         "import { Section } from \"../components\";",
@@ -167134,15 +167134,15 @@
         "react-layout"
       ],
       "sourceId": "apps/docs/src/pages/IntroductionPage.tsx",
-      "startLine": 55,
-      "endLine": 68,
+      "startLine": 49,
+      "endLine": 62,
       "code": "<Section title={t(\"whatIs.title\")}>\n        <p className=\"docs-prose\">\n          <Trans\n            ns=\"introduction\"\n            i18nKey=\"whatIs.body\"\n            components={{\n              1: <strong />,\n              2: <strong />,\n              3: <strong />,\n              4: <InlineCode />,\n            }}\n          />\n        </p>\n      </Section>",
       "imports": [
         "import { CodeBlock as VirtariCodeBlock, InlineCode } from \"@virtari-packages/react-code\";",
         "import { Trans, useTranslation } from \"react-i18next\";",
         "import { Badge } from \"@virtari-packages/react-badge\";",
         "import { Card, CardHeader, CardTitle, CardDescription, CardContent } from \"@virtari-packages/react-card\";",
-        "import { Grid, Cluster, Stack } from \"@virtari-packages/react-layout\";",
+        "import { Grid, Cluster } from \"@virtari-packages/react-layout\";",
         "import { Button } from \"@virtari-packages/react-button\";",
         "import { IconPalette, IconLayout, IconTypography, IconArrowRight } from \"@virtari-packages/react-icons\";",
         "import { Section } from \"../components\";",
@@ -167163,15 +167163,15 @@
         "react-layout"
       ],
       "sourceId": "apps/docs/src/pages/IntroductionPage.tsx",
-      "startLine": 70,
-      "endLine": 82,
+      "startLine": 64,
+      "endLine": 76,
       "code": "<Section title={t(\"cssFeatures.title\")}>\n        <div className=\"docs-row\" style={{ flexWrap: \"wrap\" }}>\n          <Badge>CSS Nesting</Badge>\n          <Badge>@layer</Badge>\n          <Badge>color-mix()</Badge>\n          <Badge>:has()</Badge>\n          <Badge>@property</Badge>\n          <Badge>Container Queries</Badge>\n          <Badge>OKLCH Colors</Badge>\n          <Badge>Logical Properties</Badge>\n          <Badge>Responsive Queries</Badge>\n        </div>\n      </Section>",
       "imports": [
         "import { CodeBlock as VirtariCodeBlock, InlineCode } from \"@virtari-packages/react-code\";",
         "import { Trans, useTranslation } from \"react-i18next\";",
         "import { Badge } from \"@virtari-packages/react-badge\";",
         "import { Card, CardHeader, CardTitle, CardDescription, CardContent } from \"@virtari-packages/react-card\";",
-        "import { Grid, Cluster, Stack } from \"@virtari-packages/react-layout\";",
+        "import { Grid, Cluster } from \"@virtari-packages/react-layout\";",
         "import { Button } from \"@virtari-packages/react-button\";",
         "import { IconPalette, IconLayout, IconTypography, IconArrowRight } from \"@virtari-packages/react-icons\";",
         "import { Section } from \"../components\";",
@@ -167192,15 +167192,15 @@
         "react-layout"
       ],
       "sourceId": "apps/docs/src/pages/IntroductionPage.tsx",
-      "startLine": 84,
-      "endLine": 88,
-      "code": "<Section title={t(\"quickStart.title\")} description={t(\"quickStart.description\")}>\n        <VirtariCodeBlock renderer=\"static\" language=\"shell\" filename={label(\"Add editable source\", \"افزودن سورس قابل‌ویرایش\")} code=\"pnpm dlx virtari@latest init\\npnpm dlx virtari@latest add button\" />\n        <VirtariCodeBlock renderer=\"static\" language=\"tsx\" filename=\"App.tsx\" code={'import \"./virtari/styles/index.css\";\\nimport { Button } from \"./virtari/components/button\";\\n\\nexport function App() {\\n  return <Button variant=\"outline\">Continue</Button>;\\n}'} />\n        <Button asChild variant=\"soft\" rightSection={<IconArrowRight className=\"docs-directional-icon\" size={16}/>}><a href={href(\"installation\")}>{label(\"Read the installation guide\", \"مشاهدهٔ راهنمای نصب\")}</a></Button>\n      </Section>",
+      "startLine": 78,
+      "endLine": 82,
+      "code": "<Section title={t(\"quickStart.title\")} description={t(\"quickStart.description\")}>\n        <VirtariCodeBlock renderer=\"static\" language=\"shell\" filename={label(\"Add editable source\", \"افزودن سورس قابل‌ویرایش\")} code={\"pnpm dlx virtari@latest init\\npnpm dlx virtari@latest add button\"} />\n        <VirtariCodeBlock renderer=\"static\" language=\"tsx\" filename=\"App.tsx\" code={'import \"./virtari/styles/index.css\";\\nimport { Button } from \"./virtari/components/button\";\\n\\nexport function App() {\\n  return <Button variant=\"outline\">Continue</Button>;\\n}'} />\n        <Button asChild variant=\"soft\" rightSection={<IconArrowRight className=\"docs-directional-icon\" size={16}/>}><a href={href(\"installation\")}>{label(\"Read the installation guide\", \"مشاهدهٔ راهنمای نصب\")}</a></Button>\n      </Section>",
       "imports": [
         "import { CodeBlock as VirtariCodeBlock, InlineCode } from \"@virtari-packages/react-code\";",
         "import { Trans, useTranslation } from \"react-i18next\";",
         "import { Badge } from \"@virtari-packages/react-badge\";",
         "import { Card, CardHeader, CardTitle, CardDescription, CardContent } from \"@virtari-packages/react-card\";",
-        "import { Grid, Cluster, Stack } from \"@virtari-packages/react-layout\";",
+        "import { Grid, Cluster } from \"@virtari-packages/react-layout\";",
         "import { Button } from \"@virtari-packages/react-button\";",
         "import { IconPalette, IconLayout, IconTypography, IconArrowRight } from \"@virtari-packages/react-icons\";",
         "import { Section } from \"../components\";",
@@ -167221,15 +167221,15 @@
         "react-layout"
       ],
       "sourceId": "apps/docs/src/pages/IntroductionPage.tsx",
-      "startLine": 90,
-      "endLine": 92,
+      "startLine": 84,
+      "endLine": 86,
       "code": "<Section title={t(\"architecture.title\")}>\n        <VirtariCodeBlock renderer=\"static\" language=\"plaintext\" code={t(\"architecture.snippet\")} />\n      </Section>",
       "imports": [
         "import { CodeBlock as VirtariCodeBlock, InlineCode } from \"@virtari-packages/react-code\";",
         "import { Trans, useTranslation } from \"react-i18next\";",
         "import { Badge } from \"@virtari-packages/react-badge\";",
         "import { Card, CardHeader, CardTitle, CardDescription, CardContent } from \"@virtari-packages/react-card\";",
-        "import { Grid, Cluster, Stack } from \"@virtari-packages/react-layout\";",
+        "import { Grid, Cluster } from \"@virtari-packages/react-layout\";",
         "import { Button } from \"@virtari-packages/react-button\";",
         "import { IconPalette, IconLayout, IconTypography, IconArrowRight } from \"@virtari-packages/react-icons\";",
         "import { Section } from \"../components\";",
@@ -173283,8 +173283,8 @@
     },
     {
       "id": "apps/docs/src/App.tsx",
-      "sha256": "897f459bc0da12bc6bb07ccfdf36b60325f2fc243a7a4fb21141bbe4fcbfd7b6",
-      "bytes": 17521,
+      "sha256": "3c06b1c19578a4c6c7920c84a924083c017589e14ea3ec4f102bf2cb2245b2dd",
+      "bytes": 19063,
       "kind": "tsx"
     },
     {
@@ -173301,8 +173301,8 @@
     },
     {
       "id": "apps/docs/src/components/Layout.tsx",
-      "sha256": "ae916a3262ed7f2ef81f2482a7dfc4d7e073d171f9b16606af2cd1177fda2905",
-      "bytes": 13001,
+      "sha256": "a50491a4da0937905f12e7621338d27401677ea612b24370379c688525f7c84d",
+      "bytes": 11391,
       "kind": "tsx"
     },
     {
@@ -173313,14 +173313,14 @@
     },
     {
       "id": "apps/docs/src/components/Section.tsx",
-      "sha256": "0d5d2944ae3e4479f1b9832faaabd8c35391a07b797c6db6991ee29a04e37a4e",
-      "bytes": 969,
+      "sha256": "6c58acac54c273596af5baa99859dd892c1b0cfaad5f3a8c920a1f23246c6516",
+      "bytes": 3913,
       "kind": "tsx"
     },
     {
       "id": "apps/docs/src/components/SettingsDrawer.tsx",
-      "sha256": "3f52567d0fa441385738392d8c08dfa8fa243bdc6e81628076e9a3c5ea1d3b45",
-      "bytes": 8598,
+      "sha256": "d9ef4a21dc0b52f251bb48d4b373426421fc5f196f6b065bf4b03821248f2ec2",
+      "bytes": 8349,
       "kind": "tsx"
     },
     {
@@ -173331,14 +173331,14 @@
     },
     {
       "id": "apps/docs/src/components/Sidebar.tsx",
-      "sha256": "ce1de48bdf8d38385d74f189ddebd1adc96a1376d8216eb72401f04e2a1330cb",
-      "bytes": 5382,
+      "sha256": "f11d4284e918ce956ddc16f8b2a4fcd3f09bd0169dcf241ee9fb96344dfb3643",
+      "bytes": 2759,
       "kind": "tsx"
     },
     {
       "id": "apps/docs/src/components/SurfaceStylesExample.tsx",
-      "sha256": "0db8e6e6cbb43ed370891205b704e1a4447bbcf1d4c7d432a5b5a9ff0282085d",
-      "bytes": 2802,
+      "sha256": "6be5fe5d9263a48a934964ac4c35db696232a20c80c8fb48c867d375bb06aacd",
+      "bytes": 2853,
       "kind": "tsx"
     },
     {
@@ -173355,8 +173355,8 @@
     },
     {
       "id": "apps/docs/src/components/index.ts",
-      "sha256": "4db084d583c64eb8f721236ba133fe0b3b23761ac383b2ac9879382041af8870",
-      "bytes": 187,
+      "sha256": "b9f461385c9038e1127852852e797ccf93dcfbdc2b893d16dcdcf0caba0f986b",
+      "bytes": 199,
       "kind": "ts"
     },
     {
@@ -173787,8 +173787,8 @@
     },
     {
       "id": "apps/docs/src/pages/IntroductionPage.tsx",
-      "sha256": "05b645a4db66903c3cb9f7b2afbd92e749dff8776b90276694c0d9c7764baf6a",
-      "bytes": 8267,
+      "sha256": "f3b38e7e3ccdd73345e38519f5e5cb2be12465fcfa0954d499d49896d79aaa69",
+      "bytes": 7865,
       "kind": "tsx"
     },
     {
@@ -174050,6 +174050,78 @@
       "kind": "ts"
     },
     {
+      "id": "apps/docs/src/site/ComponentsPage.tsx",
+      "sha256": "d077b2cf5a7a55c85a932bf0ffe0374de71a82060f7bc655e5e4a28c8c0850e4",
+      "bytes": 1825,
+      "kind": "tsx"
+    },
+    {
+      "id": "apps/docs/src/site/CutStage.tsx",
+      "sha256": "a8b9486b04120094f4399e934252f43d7635ad47c5f8a4dbb13b7dbe092249ae",
+      "bytes": 7909,
+      "kind": "tsx"
+    },
+    {
+      "id": "apps/docs/src/site/Facets.tsx",
+      "sha256": "e7fbbbc3c04f99a34338b0ab3daf5c0553a383901320f3e7275d750b8bbb2256",
+      "bytes": 1694,
+      "kind": "tsx"
+    },
+    {
+      "id": "apps/docs/src/site/Landing.tsx",
+      "sha256": "cd2017942b28857ba2c17202cc4ed6685fddaf160dd8b6dc0c4039cff417d476",
+      "bytes": 12825,
+      "kind": "tsx"
+    },
+    {
+      "id": "apps/docs/src/site/SiteFooter.tsx",
+      "sha256": "72c1d7b9d9e2fd3c195e5f050b00bfc23ce6b19862c9aecdb5daea9bc1fafac5",
+      "bytes": 1405,
+      "kind": "tsx"
+    },
+    {
+      "id": "apps/docs/src/site/Specimen.tsx",
+      "sha256": "a83c83ecacf16d542912bd0289448a6f264f8e8a498ce25357574096d3509388",
+      "bytes": 407,
+      "kind": "tsx"
+    },
+    {
+      "id": "apps/docs/src/site/SpecimenTile.tsx",
+      "sha256": "044d8fb99ad0d4afb004313e108c6d7339fc706cf9198216b41e67a049fc3325",
+      "bytes": 665,
+      "kind": "tsx"
+    },
+    {
+      "id": "apps/docs/src/site/catalog.ts",
+      "sha256": "20e2cdcb7dc35b89c9c22ecb49a8279b7516b09e3f7bed60cec53b8fe0ffec8f",
+      "bytes": 765,
+      "kind": "ts"
+    },
+    {
+      "id": "apps/docs/src/site/exampleSource.ts",
+      "sha256": "f0e3a8ce6f710aeddbba4856590046b442826fd14977b8180e0b033e2b2b3ede",
+      "bytes": 1579,
+      "kind": "ts"
+    },
+    {
+      "id": "apps/docs/src/site/specimens.tsx",
+      "sha256": "ea6037fe8ebab65ba4656c423cd4ce8f977beda05b65f14a24fc5d8bd60d1118",
+      "bytes": 27670,
+      "kind": "tsx"
+    },
+    {
+      "id": "apps/docs/src/site/surfaces.ts",
+      "sha256": "aaafc7d46a7292980b99fed45c6f14bd939f8d172a4a02d3b55ac65a1f89ec62",
+      "bytes": 3093,
+      "kind": "ts"
+    },
+    {
+      "id": "apps/docs/src/site/useSite.ts",
+      "sha256": "ab9539c5738d89d80736789b16cb83625080b5158f87196bca778dde03d237d2",
+      "bytes": 555,
+      "kind": "ts"
+    },
+    {
       "id": "apps/docs/src/styles/color-generator.css",
       "sha256": "63ab88b02c151832cf2bf65bab8621744f73b554d8dd4165d0c7fa9e03167607",
       "bytes": 9537,
@@ -174057,14 +174129,14 @@
     },
     {
       "id": "apps/docs/src/styles/docs.css",
-      "sha256": "8ffb3a9e1a6a2a7e5a067bc09649f301c328705eded932eb9536280b7641e91e",
-      "bytes": 13271,
+      "sha256": "ba31dd66a16b013002317f4dc783dd7fc50dbb45d2ab80effe6ce522d2657fe5",
+      "bytes": 13040,
       "kind": "css"
     },
     {
       "id": "apps/docs/src/styles/global.css",
-      "sha256": "ce28cabfa0058bfeeeee36da18ddf7b942589dc716181574cb8b3c4250f66659",
-      "bytes": 3918,
+      "sha256": "adf1bfe40d5203ada6b1d3ec0887ec64d426052b6c84705fdbc894923a2d8098",
+      "bytes": 3991,
       "kind": "css"
     },
     {
@@ -174081,8 +174153,14 @@
     },
     {
       "id": "apps/docs/src/styles/shell.css",
-      "sha256": "652953b6ae2f41127df69b019efcb7f470f2226d39c42686d41d027491410337",
-      "bytes": 8358,
+      "sha256": "7d2e4344b614b95bce4999210130cd8176f4e618d18c1e5ff355f2324e40ddbf",
+      "bytes": 7953,
+      "kind": "css"
+    },
+    {
+      "id": "apps/docs/src/styles/site.css",
+      "sha256": "f76eae3125a22b7eb25ace571cf48d886f8ab0e0b0052a0dd2b7963e6fbaf8bd",
+      "bytes": 17937,
       "kind": "css"
     },
     {

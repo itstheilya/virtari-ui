@@ -4,21 +4,20 @@ import { InputField } from "@virtari-packages/react-input";
 import { TextareaField } from "@virtari-packages/react-textarea";
 import { Select, SelectField, SelectTrigger, SelectValue, SelectContent, SelectItem } from "@virtari-packages/react-select";
 import { Grid, Stack } from "@virtari-packages/react-layout";
+import { Facets } from "../site/Facets";
+import { SURFACES } from "../site/surfaces";
 
 /** Same component composition under each surface style; geometry stays shared. */
 export function SurfaceStylesExample() {
   const { i18n } = useTranslation();
   const fa = i18n.language.startsWith("fa");
-  const modes = [
-    { id: "bordered", label: fa ? "بوردر" : "Bordered" },
-    { id: "tonal", label: fa ? "بدون بوردر" : "Tonal" },
-    { id: "elevated", label: fa ? "سایه" : "Shadow" },
-  ];
+  const modes = SURFACES.map(surface => ({ id: surface.id, label: surface.name[fa ? 1 : 0] }));
 
   return (
     <Grid minItemWidth="15rem" gap="lg">
       {modes.map((mode) => (
-        <div key={mode.id} data-surface-style={mode.id}>
+        <div key={mode.id} data-surface-style={mode.id} className="surface-example">
+          {mode.id.includes("glass") && <Facets />}
           <Card>
             <CardHeader><CardTitle>{mode.label}</CardTitle></CardHeader>
             <CardContent>
