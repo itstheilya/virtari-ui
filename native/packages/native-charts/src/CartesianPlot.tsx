@@ -5,7 +5,7 @@ import { Surface, useTheme } from "@virtari-packages/native-core";
 import { fadeTo, springTo } from "@virtari-packages/native-utils";
 import { useCallback, useMemo, useRef, useState, type ReactNode } from "react";
 import { PixelRatio, StyleSheet, Text, View } from "react-native";
-import { ReduceMotion, useAnimatedReaction, useDerivedValue, useSharedValue, withTiming, type SharedValue } from "react-native-reanimated";
+import Animated, { ReduceMotion, useAnimatedReaction, useAnimatedStyle, useDerivedValue, useSharedValue, withTiming, type SharedValue } from "react-native-reanimated";
 import { Circle, DashPathEffect, Group, Line, Rect, RoundedRect, vec } from "react-native-skia";
 import { scheduleOnRN } from "react-native-worklets";
 import { CartesianChart, useChartPressState, type ChartPressState } from "victory-native";
@@ -70,6 +70,8 @@ export interface CartesianPlotProps extends AxisOptions {
   measure?: { value: (row: ChartRow) => number; write: (value: number) => string; locale?: string };
   goal?: ChartGoal;
   top?: number;
+  /** For a plot that scrolls: how many categories it still has to move, and the running number of its first row. */
+  slide?: { shift: SharedValue<number>; offset: number };
   children: (plot: Plot) => ReactNode;
   /** Text and other views over the drawing. */
   overlay?: (plot: Plot) => ReactNode;
@@ -217,7 +219,7 @@ function PlotBody(props: PlotBodyProps) {
       {sideways
         ? <CartesianChart {...chart} orientation="horizontal" domain={{ x: UNIT, y: [ends[0], ends[1]] }} />
         : <CartesianChart {...chart} domain={{ x: ends, y: UNIT }} />}
-      <AxisLabels box={box} width={width} side={side} foot={foot} sideways={sideways} rtl={rtl} labels={labels} values={values} ticks={scale.ticks.map(y)} at={at} band={band} />
+      <AxisLabels box={box} width={width} side={side} foot={foot} sideways={sideways} rtl={rtl} labels={labels} values={values} ticks={scale.ticks.map(y)} at={at} band={band} slide={props.slide} />
       {goal?.label ? <GoalLabel goal={goal} box={box} at={y(goal.value)} sideways={sideways} rtl={rtl} /> : null}
       {overlay ? <View pointerEvents="none" style={StyleSheet.absoluteFill}>{overlay(plot)}</View> : null}
       <Reader {...props} cursor={cursorState} active={active} spoken={spoken} second={second} at={at} />
@@ -357,10 +359,11 @@ function MeasureBand({ first, second, box, at, values, colors }: { first: Press;
 interface AxisLabelsProps {
   box: Box; width: number; side: readonly string[]; foot: boolean; sideways: boolean; rtl: boolean;
   labels: readonly string[]; values: readonly string[]; ticks: readonly number[]; at: (i: number) => number; band: number;
+  slide?: CartesianPlotProps["slide"];
 }
 
 /** Axis text is ordinary Text, so it follows the font scale and shapes every script. */
-function AxisLabels({ box, width, side, foot, sideways, rtl, labels, values, ticks, at, band }: AxisLabelsProps) {
+function AxisLabels({ box, width, side, foot, sideways, rtl, labels, values, ticks, at, band, slide }: AxisLabelsProps) {
   const styles = useChartStyles();
   const fontSize: number = useTheme().fontSize.xs;
   const line = fontSize * PixelRatio.getFontScale() * 1.4;
@@ -375,15 +378,20 @@ function AxisLabels({ box, width, side, foot, sideways, rtl, labels, values, tic
         const middle = box.top + (sideways ? at(i) : ticks[i]!) * box.height;
         return <Text key={`s${i}`} numberOfLines={1} style={[styles.label, styles2.absolute, edge, { top: middle - line / 2, lineHeight: line }]}>{text}</Text>;
       })}
-      {foot && footTexts.map((text, i) => {
-        if (i % every) return null;
+      {foot && <Slider shift={slide?.shift} step={(rtl ? -1 : 1) * band * box.width}>{footTexts.map((text, i) => {
+        if ((i + (slide?.offset ?? 0)) % every) return null;
         const wide = Math.max(textWidth(text, fontSize) * 1.3, 24);
         const middle = box.left + (sideways ? ticks[i]! : at(i)) * box.width;
         const left = Math.max(-4, Math.min(width - wide + 4, middle - wide / 2));
-        return <Text key={`f${i}`} numberOfLines={1} style={[styles.label, styles2.absolute, { left, width: wide, textAlign: "center", top: box.top + box.height + CHART.axisGap, lineHeight: line }]}>{text}</Text>;
-      })}
+        return <Text key={`f${i + (slide?.offset ?? 0)}`} numberOfLines={1} style={[styles.label, styles2.absolute, { left, width: wide, textAlign: "center", top: box.top + box.height + CHART.axisGap, lineHeight: line }]}>{text}</Text>;
+      })}</Slider>}
     </View>
   );
+}
+
+function Slider({ shift, step, children }: { shift?: SharedValue<number>; step: number; children: ReactNode }) {
+  const style = useAnimatedStyle(() => ({ transform: [{ translateX: (shift?.value ?? 0) * step }] }));
+  return <Animated.View style={[StyleSheet.absoluteFill, style]}>{children}</Animated.View>;
 }
 const styles2 = StyleSheet.create({ absolute: { position: "absolute" } });
 
