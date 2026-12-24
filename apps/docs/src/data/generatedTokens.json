@@ -39295,7 +39295,7 @@
     {
       "id": "packages/react-radio-group/src/RadioGroup.tokens.css:249:5",
       "name": "--segmented-item-checked-bg",
-      "value": "var(--vds-color-surface, #ffffff)",
+      "value": "var(--vds-color-segment-selected, var(--vds-color-surface, #ffffff))",
       "selector": ".vds-segmented-radio",
       "conditions": [
         "@layer design-system.components"
@@ -49366,7 +49366,7 @@
     {
       "id": "packages/react-tabs/src/Tabs.tokens.css:172:5",
       "name": "--tabs-indicator-color",
-      "value": "var(--vds-color-surface, #ffffff)",
+      "value": "var(--vds-color-segment-selected, var(--vds-color-surface, #ffffff))",
       "selector": ".vds-tabs-list[data-variant=\"segmented\"]",
       "conditions": [
         "@layer design-system.components"
@@ -49414,7 +49414,7 @@
     {
       "id": "packages/react-tabs/src/Tabs.tokens.css:209:5",
       "name": "--tabs-trigger-bg-active",
-      "value": "var(--vds-color-surface, #ffffff)",
+      "value": "var(--tabs-indicator-color)",
       "selector": ".vds-tabs-list[data-variant=\"segmented\"] .vds-tabs-trigger",
       "conditions": [
         "@layer design-system.components"
@@ -62969,20 +62969,8 @@
       "line": 63
     },
     {
-      "id": "packages/tokens/src/colors/semantic/background.css:68:5",
-      "name": "--vds-color-mode-nav-tonal",
-      "value": "var(--vds-color-neutral-3)",
-      "selector": ":root,\n  [data-theme]",
-      "conditions": [
-        "@layer tokens"
-      ],
-      "category": "colors",
-      "sourceId": "packages/tokens/src/colors/semantic/background.css",
-      "line": 68
-    },
-    {
       "id": "packages/tokens/src/colors/semantic/background.css:69:5",
-      "name": "--vds-color-mode-overlay-solid",
+      "name": "--vds-color-segment-selected",
       "value": "var(--vds-color-neutral-1)",
       "selector": ":root,\n  [data-theme]",
       "conditions": [
@@ -62994,8 +62982,8 @@
     },
     {
       "id": "packages/tokens/src/colors/semantic/background.css:70:5",
-      "name": "--vds-color-mode-overlay-bordered",
-      "value": "var(--vds-color-neutral-1)",
+      "name": "--vds-color-mode-nav-tonal",
+      "value": "var(--vds-color-neutral-3)",
       "selector": ":root,\n  [data-theme]",
       "conditions": [
         "@layer tokens"
@@ -63006,8 +62994,8 @@
     },
     {
       "id": "packages/tokens/src/colors/semantic/background.css:71:5",
-      "name": "--vds-color-mode-canvas-elevated",
-      "value": "var(--vds-color-neutral-2)",
+      "name": "--vds-color-mode-overlay-solid",
+      "value": "var(--vds-color-neutral-1)",
       "selector": ":root,\n  [data-theme]",
       "conditions": [
         "@layer tokens"
@@ -63018,7 +63006,7 @@
     },
     {
       "id": "packages/tokens/src/colors/semantic/background.css:72:5",
-      "name": "--vds-color-mode-surface-elevated",
+      "name": "--vds-color-mode-overlay-bordered",
       "value": "var(--vds-color-neutral-1)",
       "selector": ":root,\n  [data-theme]",
       "conditions": [
@@ -63030,8 +63018,8 @@
     },
     {
       "id": "packages/tokens/src/colors/semantic/background.css:73:5",
-      "name": "--vds-color-mode-field-elevated",
-      "value": "var(--vds-color-neutral-1)",
+      "name": "--vds-color-mode-canvas-elevated",
+      "value": "var(--vds-color-neutral-2)",
       "selector": ":root,\n  [data-theme]",
       "conditions": [
         "@layer tokens"
@@ -63042,8 +63030,8 @@
     },
     {
       "id": "packages/tokens/src/colors/semantic/background.css:74:5",
-      "name": "--vds-color-mode-elevated-highlight",
-      "value": "transparent",
+      "name": "--vds-color-mode-surface-elevated",
+      "value": "var(--vds-color-neutral-1)",
       "selector": ":root,\n  [data-theme]",
       "conditions": [
         "@layer tokens"
@@ -63054,8 +63042,8 @@
     },
     {
       "id": "packages/tokens/src/colors/semantic/background.css:75:5",
-      "name": "--vds-color-mode-elevated-outline",
-      "value": "transparent",
+      "name": "--vds-color-mode-field-elevated",
+      "value": "var(--vds-color-neutral-1)",
       "selector": ":root,\n  [data-theme]",
       "conditions": [
         "@layer tokens"
@@ -63066,8 +63054,8 @@
     },
     {
       "id": "packages/tokens/src/colors/semantic/background.css:76:5",
-      "name": "--vds-color-mode-canvas-glass",
-      "value": "var(--vds-color-neutral-2)",
+      "name": "--vds-color-mode-elevated-highlight",
+      "value": "transparent",
       "selector": ":root,\n  [data-theme]",
       "conditions": [
         "@layer tokens"
@@ -63077,33 +63065,33 @@
       "line": 76
     },
     {
-      "id": "packages/tokens/src/colors/semantic/background.css:80:5",
-      "name": "--vds-color-glass",
-      "value": "color-mix(in oklch, var(--vds-color-neutral-1) 72%, transparent)",
+      "id": "packages/tokens/src/colors/semantic/background.css:77:5",
+      "name": "--vds-color-mode-elevated-outline",
+      "value": "transparent",
       "selector": ":root,\n  [data-theme]",
       "conditions": [
         "@layer tokens"
       ],
       "category": "colors",
       "sourceId": "packages/tokens/src/colors/semantic/background.css",
-      "line": 80
+      "line": 77
     },
     {
-      "id": "packages/tokens/src/colors/semantic/background.css:81:5",
-      "name": "--vds-color-glass-thick",
-      "value": "color-mix(in oklch, var(--vds-color-neutral-1) 82%, transparent)",
+      "id": "packages/tokens/src/colors/semantic/background.css:78:5",
+      "name": "--vds-color-mode-canvas-glass",
+      "value": "var(--vds-color-neutral-2)",
       "selector": ":root,\n  [data-theme]",
       "conditions": [
         "@layer tokens"
       ],
       "category": "colors",
       "sourceId": "packages/tokens/src/colors/semantic/background.css",
-      "line": 81
+      "line": 78
     },
     {
       "id": "packages/tokens/src/colors/semantic/background.css:82:5",
-      "name": "--vds-color-glass-liquid",
-      "value": "color-mix(in oklch, var(--vds-color-neutral-1) 66%, transparent)",
+      "name": "--vds-color-glass",
+      "value": "color-mix(in oklch, var(--vds-color-neutral-1) 72%, transparent)",
       "selector": ":root,\n  [data-theme]",
       "conditions": [
         "@layer tokens"
@@ -63114,8 +63102,8 @@
     },
     {
       "id": "packages/tokens/src/colors/semantic/background.css:83:5",
-      "name": "--vds-color-glass-clear",
-      "value": "color-mix(in oklch, var(--vds-color-neutral-1) 25%, transparent)",
+      "name": "--vds-color-glass-thick",
+      "value": "color-mix(in oklch, var(--vds-color-neutral-1) 82%, transparent)",
       "selector": ":root,\n  [data-theme]",
       "conditions": [
         "@layer tokens"
@@ -63126,8 +63114,8 @@
     },
     {
       "id": "packages/tokens/src/colors/semantic/background.css:84:5",
-      "name": "--vds-color-glass-rim",
-      "value": "var(--vds-color-white-a10)",
+      "name": "--vds-color-glass-liquid",
+      "value": "color-mix(in oklch, var(--vds-color-neutral-1) 66%, transparent)",
       "selector": ":root,\n  [data-theme]",
       "conditions": [
         "@layer tokens"
@@ -63138,8 +63126,8 @@
     },
     {
       "id": "packages/tokens/src/colors/semantic/background.css:85:5",
-      "name": "--vds-color-glass-dim",
-      "value": "oklch(0 0 0 / 0.45)",
+      "name": "--vds-color-glass-clear",
+      "value": "color-mix(in oklch, var(--vds-color-neutral-1) 25%, transparent)",
       "selector": ":root,\n  [data-theme]",
       "conditions": [
         "@layer tokens"
@@ -63150,8 +63138,8 @@
     },
     {
       "id": "packages/tokens/src/colors/semantic/background.css:86:5",
-      "name": "--vds-shadow-ink",
-      "value": "0.2 0.03 var(--vds-neutral-hue)",
+      "name": "--vds-color-glass-rim",
+      "value": "var(--vds-color-white-a10)",
       "selector": ":root,\n  [data-theme]",
       "conditions": [
         "@layer tokens"
@@ -63162,8 +63150,8 @@
     },
     {
       "id": "packages/tokens/src/colors/semantic/background.css:87:5",
-      "name": "--vds-shadow-strength",
-      "value": "1",
+      "name": "--vds-color-glass-dim",
+      "value": "oklch(0 0 0 / 0.45)",
       "selector": ":root,\n  [data-theme]",
       "conditions": [
         "@layer tokens"
@@ -63173,33 +63161,33 @@
       "line": 87
     },
     {
-      "id": "packages/tokens/src/colors/semantic/background.css:92:5",
-      "name": "--vds-color-scrim",
-      "value": "var(--vds-color-black-a7)",
+      "id": "packages/tokens/src/colors/semantic/background.css:88:5",
+      "name": "--vds-shadow-ink",
+      "value": "0.2 0.03 var(--vds-neutral-hue)",
       "selector": ":root,\n  [data-theme]",
       "conditions": [
         "@layer tokens"
       ],
       "category": "colors",
       "sourceId": "packages/tokens/src/colors/semantic/background.css",
-      "line": 92
+      "line": 88
     },
     {
-      "id": "packages/tokens/src/colors/semantic/background.css:93:5",
-      "name": "--vds-color-scrim-light",
-      "value": "var(--vds-color-black-a4)",
+      "id": "packages/tokens/src/colors/semantic/background.css:89:5",
+      "name": "--vds-shadow-strength",
+      "value": "1",
       "selector": ":root,\n  [data-theme]",
       "conditions": [
         "@layer tokens"
       ],
       "category": "colors",
       "sourceId": "packages/tokens/src/colors/semantic/background.css",
-      "line": 93
+      "line": 89
     },
     {
       "id": "packages/tokens/src/colors/semantic/background.css:94:5",
-      "name": "--vds-color-scrim-strong",
-      "value": "var(--vds-color-black-a9)",
+      "name": "--vds-color-scrim",
+      "value": "var(--vds-color-black-a7)",
       "selector": ":root,\n  [data-theme]",
       "conditions": [
         "@layer tokens"
@@ -63209,33 +63197,33 @@
       "line": 94
     },
     {
-      "id": "packages/tokens/src/colors/semantic/background.css:99:5",
-      "name": "--vds-color-shadow-tint-low",
-      "value": "var(--vds-color-black-a3)",
+      "id": "packages/tokens/src/colors/semantic/background.css:95:5",
+      "name": "--vds-color-scrim-light",
+      "value": "var(--vds-color-black-a4)",
       "selector": ":root,\n  [data-theme]",
       "conditions": [
         "@layer tokens"
       ],
       "category": "colors",
       "sourceId": "packages/tokens/src/colors/semantic/background.css",
-      "line": 99
+      "line": 95
     },
     {
-      "id": "packages/tokens/src/colors/semantic/background.css:100:5",
-      "name": "--vds-color-shadow-tint",
-      "value": "var(--vds-color-black-a5)",
+      "id": "packages/tokens/src/colors/semantic/background.css:96:5",
+      "name": "--vds-color-scrim-strong",
+      "value": "var(--vds-color-black-a9)",
       "selector": ":root,\n  [data-theme]",
       "conditions": [
         "@layer tokens"
       ],
       "category": "colors",
       "sourceId": "packages/tokens/src/colors/semantic/background.css",
-      "line": 100
+      "line": 96
     },
     {
       "id": "packages/tokens/src/colors/semantic/background.css:101:5",
-      "name": "--vds-color-shadow-tint-strong",
-      "value": "var(--vds-color-black-a7)",
+      "name": "--vds-color-shadow-tint-low",
+      "value": "var(--vds-color-black-a3)",
       "selector": ":root,\n  [data-theme]",
       "conditions": [
         "@layer tokens"
@@ -63245,7 +63233,31 @@
       "line": 101
     },
     {
-      "id": "packages/tokens/src/colors/semantic/background.css:104:5",
+      "id": "packages/tokens/src/colors/semantic/background.css:102:5",
+      "name": "--vds-color-shadow-tint",
+      "value": "var(--vds-color-black-a5)",
+      "selector": ":root,\n  [data-theme]",
+      "conditions": [
+        "@layer tokens"
+      ],
+      "category": "colors",
+      "sourceId": "packages/tokens/src/colors/semantic/background.css",
+      "line": 102
+    },
+    {
+      "id": "packages/tokens/src/colors/semantic/background.css:103:5",
+      "name": "--vds-color-shadow-tint-strong",
+      "value": "var(--vds-color-black-a7)",
+      "selector": ":root,\n  [data-theme]",
+      "conditions": [
+        "@layer tokens"
+      ],
+      "category": "colors",
+      "sourceId": "packages/tokens/src/colors/semantic/background.css",
+      "line": 103
+    },
+    {
+      "id": "packages/tokens/src/colors/semantic/background.css:106:5",
       "name": "--vds-color-highlight-tint",
       "value": "var(--vds-color-white-a3)",
       "selector": ":root,\n  [data-theme]",
@@ -63254,10 +63266,10 @@
       ],
       "category": "colors",
       "sourceId": "packages/tokens/src/colors/semantic/background.css",
-      "line": 104
+      "line": 106
     },
     {
-      "id": "packages/tokens/src/colors/semantic/background.css:105:5",
+      "id": "packages/tokens/src/colors/semantic/background.css:107:5",
       "name": "--vds-color-highlight-tint-strong",
       "value": "var(--vds-color-white-a7)",
       "selector": ":root,\n  [data-theme]",
@@ -63266,36 +63278,12 @@
       ],
       "category": "colors",
       "sourceId": "packages/tokens/src/colors/semantic/background.css",
-      "line": 105
-    },
-    {
-      "id": "packages/tokens/src/colors/semantic/background.css:110:5",
-      "name": "--vds-color-surface-sunken",
-      "value": "color-mix(in oklch, var(--vds-color-neutral-1), black 25%)",
-      "selector": "[data-theme=\"dark\"],\n  [data-theme=\"dark-oled\"]",
-      "conditions": [
-        "@layer tokens"
-      ],
-      "category": "colors",
-      "sourceId": "packages/tokens/src/colors/semantic/background.css",
-      "line": 110
-    },
-    {
-      "id": "packages/tokens/src/colors/semantic/background.css:111:5",
-      "name": "--vds-color-mode-nav-tonal",
-      "value": "var(--vds-color-neutral-2)",
-      "selector": "[data-theme=\"dark\"],\n  [data-theme=\"dark-oled\"]",
-      "conditions": [
-        "@layer tokens"
-      ],
-      "category": "colors",
-      "sourceId": "packages/tokens/src/colors/semantic/background.css",
-      "line": 111
+      "line": 107
     },
     {
       "id": "packages/tokens/src/colors/semantic/background.css:112:5",
-      "name": "--vds-color-mode-overlay-solid",
-      "value": "var(--vds-color-neutral-4)",
+      "name": "--vds-color-surface-sunken",
+      "value": "color-mix(in oklch, var(--vds-color-neutral-1), black 25%)",
       "selector": "[data-theme=\"dark\"],\n  [data-theme=\"dark-oled\"]",
       "conditions": [
         "@layer tokens"
@@ -63306,8 +63294,8 @@
     },
     {
       "id": "packages/tokens/src/colors/semantic/background.css:113:5",
-      "name": "--vds-color-mode-overlay-bordered",
-      "value": "var(--vds-color-neutral-2)",
+      "name": "--vds-color-segment-selected",
+      "value": "var(--vds-color-neutral-5)",
       "selector": "[data-theme=\"dark\"],\n  [data-theme=\"dark-oled\"]",
       "conditions": [
         "@layer tokens"
@@ -63318,8 +63306,8 @@
     },
     {
       "id": "packages/tokens/src/colors/semantic/background.css:114:5",
-      "name": "--vds-color-mode-canvas-elevated",
-      "value": "var(--vds-color-neutral-1)",
+      "name": "--vds-color-mode-nav-tonal",
+      "value": "var(--vds-color-neutral-2)",
       "selector": "[data-theme=\"dark\"],\n  [data-theme=\"dark-oled\"]",
       "conditions": [
         "@layer tokens"
@@ -63330,8 +63318,8 @@
     },
     {
       "id": "packages/tokens/src/colors/semantic/background.css:115:5",
-      "name": "--vds-color-mode-surface-elevated",
-      "value": "var(--vds-color-neutral-3)",
+      "name": "--vds-color-mode-overlay-solid",
+      "value": "var(--vds-color-neutral-4)",
       "selector": "[data-theme=\"dark\"],\n  [data-theme=\"dark-oled\"]",
       "conditions": [
         "@layer tokens"
@@ -63342,7 +63330,7 @@
     },
     {
       "id": "packages/tokens/src/colors/semantic/background.css:116:5",
-      "name": "--vds-color-mode-field-elevated",
+      "name": "--vds-color-mode-overlay-bordered",
       "value": "var(--vds-color-neutral-2)",
       "selector": "[data-theme=\"dark\"],\n  [data-theme=\"dark-oled\"]",
       "conditions": [
@@ -63354,8 +63342,8 @@
     },
     {
       "id": "packages/tokens/src/colors/semantic/background.css:117:5",
-      "name": "--vds-color-mode-elevated-highlight",
-      "value": "oklch(1 0 0 / 0.06)",
+      "name": "--vds-color-mode-canvas-elevated",
+      "value": "var(--vds-color-neutral-1)",
       "selector": "[data-theme=\"dark\"],\n  [data-theme=\"dark-oled\"]",
       "conditions": [
         "@layer tokens"
@@ -63366,8 +63354,8 @@
     },
     {
       "id": "packages/tokens/src/colors/semantic/background.css:118:5",
-      "name": "--vds-color-mode-canvas-glass",
-      "value": "var(--vds-color-neutral-1)",
+      "name": "--vds-color-mode-surface-elevated",
+      "value": "var(--vds-color-neutral-3)",
       "selector": "[data-theme=\"dark\"],\n  [data-theme=\"dark-oled\"]",
       "conditions": [
         "@layer tokens"
@@ -63378,8 +63366,8 @@
     },
     {
       "id": "packages/tokens/src/colors/semantic/background.css:119:5",
-      "name": "--vds-color-glass",
-      "value": "color-mix(in oklch, var(--vds-color-neutral-2) 72%, transparent)",
+      "name": "--vds-color-mode-field-elevated",
+      "value": "var(--vds-color-neutral-2)",
       "selector": "[data-theme=\"dark\"],\n  [data-theme=\"dark-oled\"]",
       "conditions": [
         "@layer tokens"
@@ -63390,8 +63378,8 @@
     },
     {
       "id": "packages/tokens/src/colors/semantic/background.css:120:5",
-      "name": "--vds-color-glass-thick",
-      "value": "color-mix(in oklch, var(--vds-color-neutral-2) 82%, transparent)",
+      "name": "--vds-color-mode-elevated-highlight",
+      "value": "oklch(1 0 0 / 0.06)",
       "selector": "[data-theme=\"dark\"],\n  [data-theme=\"dark-oled\"]",
       "conditions": [
         "@layer tokens"
@@ -63402,8 +63390,8 @@
     },
     {
       "id": "packages/tokens/src/colors/semantic/background.css:121:5",
-      "name": "--vds-color-glass-liquid",
-      "value": "color-mix(in oklch, var(--vds-color-neutral-2) 66%, transparent)",
+      "name": "--vds-color-mode-canvas-glass",
+      "value": "var(--vds-color-neutral-1)",
       "selector": "[data-theme=\"dark\"],\n  [data-theme=\"dark-oled\"]",
       "conditions": [
         "@layer tokens"
@@ -63414,8 +63402,8 @@
     },
     {
       "id": "packages/tokens/src/colors/semantic/background.css:122:5",
-      "name": "--vds-color-glass-clear",
-      "value": "color-mix(in oklch, var(--vds-color-neutral-2) 25%, transparent)",
+      "name": "--vds-color-glass",
+      "value": "color-mix(in oklch, var(--vds-color-neutral-2) 72%, transparent)",
       "selector": "[data-theme=\"dark\"],\n  [data-theme=\"dark-oled\"]",
       "conditions": [
         "@layer tokens"
@@ -63426,8 +63414,8 @@
     },
     {
       "id": "packages/tokens/src/colors/semantic/background.css:123:5",
-      "name": "--vds-color-glass-rim",
-      "value": "var(--vds-color-white-a2)",
+      "name": "--vds-color-glass-thick",
+      "value": "color-mix(in oklch, var(--vds-color-neutral-2) 82%, transparent)",
       "selector": "[data-theme=\"dark\"],\n  [data-theme=\"dark-oled\"]",
       "conditions": [
         "@layer tokens"
@@ -63437,9 +63425,21 @@
       "line": 123
     },
     {
+      "id": "packages/tokens/src/colors/semantic/background.css:124:5",
+      "name": "--vds-color-glass-liquid",
+      "value": "color-mix(in oklch, var(--vds-color-neutral-2) 66%, transparent)",
+      "selector": "[data-theme=\"dark\"],\n  [data-theme=\"dark-oled\"]",
+      "conditions": [
+        "@layer tokens"
+      ],
+      "category": "colors",
+      "sourceId": "packages/tokens/src/colors/semantic/background.css",
+      "line": 124
+    },
+    {
       "id": "packages/tokens/src/colors/semantic/background.css:125:5",
-      "name": "--vds-shadow-ink",
-      "value": "0 0 0",
+      "name": "--vds-color-glass-clear",
+      "value": "color-mix(in oklch, var(--vds-color-neutral-2) 25%, transparent)",
       "selector": "[data-theme=\"dark\"],\n  [data-theme=\"dark-oled\"]",
       "conditions": [
         "@layer tokens"
@@ -63450,8 +63450,8 @@
     },
     {
       "id": "packages/tokens/src/colors/semantic/background.css:126:5",
-      "name": "--vds-shadow-strength",
-      "value": "3",
+      "name": "--vds-color-glass-rim",
+      "value": "var(--vds-color-white-a2)",
       "selector": "[data-theme=\"dark\"],\n  [data-theme=\"dark-oled\"]",
       "conditions": [
         "@layer tokens"
@@ -63461,10 +63461,22 @@
       "line": 126
     },
     {
+      "id": "packages/tokens/src/colors/semantic/background.css:128:5",
+      "name": "--vds-shadow-ink",
+      "value": "0 0 0",
+      "selector": "[data-theme=\"dark\"],\n  [data-theme=\"dark-oled\"]",
+      "conditions": [
+        "@layer tokens"
+      ],
+      "category": "colors",
+      "sourceId": "packages/tokens/src/colors/semantic/background.css",
+      "line": 128
+    },
+    {
       "id": "packages/tokens/src/colors/semantic/background.css:129:5",
-      "name": "--vds-color-surface-sunken",
-      "value": "var(--vds-color-bg)",
-      "selector": "[data-theme=\"dark-oled\"]",
+      "name": "--vds-shadow-strength",
+      "value": "3",
+      "selector": "[data-theme=\"dark\"],\n  [data-theme=\"dark-oled\"]",
       "conditions": [
         "@layer tokens"
       ],
@@ -63473,7 +63485,19 @@
       "line": 129
     },
     {
-      "id": "packages/tokens/src/colors/semantic/background.css:131:5",
+      "id": "packages/tokens/src/colors/semantic/background.css:132:5",
+      "name": "--vds-color-surface-sunken",
+      "value": "var(--vds-color-bg)",
+      "selector": "[data-theme=\"dark-oled\"]",
+      "conditions": [
+        "@layer tokens"
+      ],
+      "category": "colors",
+      "sourceId": "packages/tokens/src/colors/semantic/background.css",
+      "line": 132
+    },
+    {
+      "id": "packages/tokens/src/colors/semantic/background.css:134:5",
       "name": "--vds-color-mode-elevated-outline",
       "value": "var(--vds-color-white-a2)",
       "selector": "[data-theme=\"dark-oled\"]",
@@ -63482,7 +63506,7 @@
       ],
       "category": "colors",
       "sourceId": "packages/tokens/src/colors/semantic/background.css",
-      "line": 131
+      "line": 134
     },
     {
       "id": "packages/tokens/src/colors/semantic/border.css:25:5",
