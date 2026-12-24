@@ -123,6 +123,7 @@ function ScatterPlot({ data, fields, group, titled, nameOf, state, hideValues, g
         return (
           <>
             {grid && !hideValues && tickY.map((share) => <Line key={share} p1={vec(box.left, box.top + share * box.height)} p2={vec(box.left + box.width, box.top + share * box.height)} color={theme.color.chartGrid} strokeWidth={CHART_MARKS.grid} />)}
+            {grid && foot.map((text, i) => <Line key={text} p1={vec(box.left + tickX(i) * box.width, box.top)} p2={vec(box.left + tickX(i) * box.width, box.top + box.height)} color={theme.color.chartGrid} strokeWidth={CHART_MARKS.grid} />)}
             {visible.map((s) => {
               const own = spots.filter((_, i) => !group || data[i]![group] === s.series.key);
               return <Bubbles key={s.series.key} box={box} color={s.color} channels={[own.map((o) => o.x), own.map((o) => o.y), own.map((o) => o.r)]} />;

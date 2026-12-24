@@ -1,7 +1,8 @@
 import { Surface, directionProps, useDirection, useTheme } from "@virtari-packages/native-core";
+import { Text } from "@virtari-packages/native-text";
 import { springTo } from "@virtari-packages/native-utils";
 import { useEffect, type ReactNode } from "react";
-import { Text, View } from "react-native";
+import { View } from "react-native";
 import Animated, { useAnimatedStyle, useSharedValue, type SharedValue } from "react-native-reanimated";
 import { Swatch } from "./ChartFrame";
 import { CHART, useChartStyles } from "./Charts.tokens";

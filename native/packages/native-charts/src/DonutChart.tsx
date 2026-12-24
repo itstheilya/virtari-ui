@@ -30,15 +30,20 @@ const LEAST = 3;
 export function sliceAngles(values: readonly number[], half: boolean): { start: number; end: number }[] {
   const from = half ? -90 : 0;
   const sweep = half ? 180 : 360;
-  const total = values.reduce((sum, value) => sum + Math.max(0, value), 0);
-  const drawn = values.filter((value) => value > 0).length;
-  const room = sweep - (drawn > 1 ? (half ? drawn - 1 : drawn) * GAP : 0) - drawn * LEAST;
+  const drawn = values.map((value) => Math.max(0, value));
+  const count = drawn.filter(Boolean).length;
+  const gap = count > 1 ? GAP : 0;
+  const total = drawn.reduce((sum, value) => sum + value, 0) || 1;
+  const room = sweep - (half ? Math.max(0, count - 1) : count) * gap;
+  /* What the smallest slices need is taken from the others by their size. */
+  const thin = drawn.filter((value) => value && (value / total) * room < LEAST);
+  const scale = (room - thin.length * LEAST) / (total - thin.reduce((sum, value) => sum + value, 0) || 1);
   let at = from;
-  return values.map((value) => {
-    if (!(value > 0) || !total) return { start: at, end: at };
+  return drawn.map((value) => {
     const start = at;
-    const end = start + LEAST + (value / total) * room;
-    at = end + (drawn > 1 ? GAP : 0);
+    if (!value) return { start, end: start };
+    const end = start + ((value / total) * room < LEAST ? LEAST : value * scale);
+    at = end + gap;
     return { start, end };
   });
 }
@@ -70,8 +75,8 @@ function DonutPlot({ data, total, caption, thickness, half, state, frame, onSele
   const shown = data[active];
   const morph = useMorph([angles.map((a) => a.start), angles.map((a) => a.end)], { easing: "fluid" });
   const layout = (width: number) => {
-    const outer = half ? Math.min(width / 2 - 8, height - 20) : Math.min(width, height) / 2 - 10;
-    return { cx: width / 2, cy: half ? height - 10 : height / 2, outer, inner: outer * (1 - thickness) };
+    const outer = half ? Math.min(width / 2 - 8, (height - 10) * 0.75) : Math.min(width, height) / 2 - 10;
+    return { cx: width / 2, cy: half ? height * 0.86 : height / 2, outer, inner: outer * (1 - thickness) };
   };
   const point = (index: number | null) => {
     const slice = index === null ? undefined : data[index];
@@ -93,7 +98,7 @@ function DonutPlot({ data, total, caption, thickness, half, state, frame, onSele
       }}
       overlay={(width) => {
         const { cy, inner } = layout(width);
-        return <CenterValue value={shown?.value ?? total} caption={shown ? seriesLabel(shown) : caption} format={frame.format} locale={frame.locale} top={half ? cy - inner * 0.62 : 0} bottom={half ? 0 : undefined} />;
+        return <CenterValue value={shown?.value ?? total} caption={shown ? seriesLabel(shown) : caption} format={frame.format} locale={frame.locale} top={half ? cy - inner * 0.62 : 0} bottom={half ? height - cy : undefined} />;
       }}
     >
       {(width) => {

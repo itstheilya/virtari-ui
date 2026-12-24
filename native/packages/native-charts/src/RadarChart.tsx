@@ -1,7 +1,7 @@
 import { CHART_MARKS, createFormatter, describeSeries, polar, toNumber, type ChartRow, type ChartSeries } from "@virtari-packages/charts-core";
 import { springTo } from "@virtari-packages/native-utils";
 import { useEffect, useMemo } from "react";
-import { PixelRatio, Text } from "react-native";
+import { PixelRatio, Text, View } from "react-native";
 import { useDerivedValue, useSharedValue } from "react-native-reanimated";
 import { Circle, DashPathEffect, Path, Skia } from "react-native-skia";
 import { extentOf, seriesRows, seriesTable, valueScale } from "./CartesianPlot";
@@ -51,7 +51,7 @@ function RadarPlot({ data, axis, max, filled, round, state }: { data: readonly C
   });
   const scale = valueScale(extentOf([0, ...data.flatMap((row) => visible.map((s) => toNumber(row[s.series.key])))]), [0, max ?? "auto"], RINGS + 1);
   const reach = (value: number) => Math.max(0, (value - scale.min) / (scale.max - scale.min || 1));
-  const layout = (width: number) => ({ cx: width / 2, cy: height / 2, radius: Math.max(0, Math.min(width / 2 - 60, height / 2 - 30)) });
+  const layout = (width: number) => ({ cx: width / 2, cy: height / 2, radius: Math.max(0, Math.min(width / 2 - 50, (height / 2) * 0.76)) });
   const row = active === null ? undefined : data[active];
   const rows = row && seriesRows(state)(row);
 
@@ -76,12 +76,12 @@ function RadarPlot({ data, axis, max, filled, round, state }: { data: readonly C
               const side = Math.abs(x - cx) < 4 ? 0 : Math.sign(x - cx);
               const wide = side ? (side > 0 ? width - x : x) : 120;
               return (
-                <Text
-                  key={i} numberOfLines={1}
-                  style={[styles.label, { position: "absolute", lineHeight: line, width: wide, textAlign: side ? (side > 0 ? "left" : "right") : "center", left: side ? (side > 0 ? x : 0) : x - 60, top: side ? y - line / 2 : y < cy ? y - line : y }]}
+                <View
+                  key={i}
+                  style={{ position: "absolute", width: wide, alignItems: side ? (side > 0 ? "flex-start" : "flex-end") : "center", left: side ? (side > 0 ? x : 0) : x - 60, top: side ? y - line / 2 : y < cy ? y - line : y }}
                 >
-                  {String(item[axis] ?? "")}
-                </Text>
+                  <Text numberOfLines={1} style={[styles.label, { lineHeight: line }]}>{String(item[axis] ?? "")}</Text>
+                </View>
               );
             })}
             <MarkTip tip={spot && row && rows ? { x: spot[0], y: spot[1], title: String(row[axis]), rows } : null} width={width} reduced={state.reduced} />
@@ -150,8 +150,8 @@ function Shape({ cx, cy, radius, values, color, surface, filled, dashed, rtl, ac
     <>
       {filled && <Path path={outline} color={color} opacity={0.18} />}
       <Path path={outline} style="stroke" strokeWidth={CHART_MARKS.line} strokeJoin="round" color={color}>{dashed && <DashPathEffect intervals={[5, 5]} />}</Path>
-      <Path path={dots} style="stroke" strokeWidth={3} color={surface} />
       <Path path={dots} color={color} />
+      <Path path={dots} style="stroke" strokeWidth={1.5} color={surface} />
       <Circle c={spot} r={outer} color={surface} />
       <Circle c={spot} r={inner} color={color} />
     </>

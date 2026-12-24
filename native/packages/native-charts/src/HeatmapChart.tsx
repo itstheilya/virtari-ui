@@ -64,7 +64,7 @@ function HeatGrid({ rows, columns, values, max, columnLabels, variant, labels, d
   const layout = (width: number): Grid => {
     const cell = Math.max(0, (width - CHART.heatLabel - wide * CHART.heatGap) / wide);
     const height = Math.min(cell, CHART.heatMax);
-    return { left: CHART.heatLabel + CHART.heatGap, step: cell + CHART.heatGap, row: height + CHART.heatGap, width: cell, height, radius: Math.min(6, height * 0.22) };
+    return { left: CHART.heatLabel + CHART.heatGap, step: cell + CHART.heatGap, row: Math.max(height, line * 0.8) + CHART.heatGap, width: cell, height, radius: Math.min(6, height * 0.22) };
   };
   const now = layout(size);
   const height = Math.ceil(now.row * rows.length + line);
@@ -92,10 +92,10 @@ function HeatGrid({ rows, columns, values, max, columnLabels, variant, labels, d
         }}
         overlay={(width) => {
           const g = layout(width);
-          const side = rtl ? { right: 0, textAlign: "right" as const } : { left: 0, textAlign: "left" as const };
+          const side = rtl ? { right: 0 } : { left: 0 };
           return (
             <>
-              {rows.map((row, r) => <Text key={row} numberOfLines={1} style={[styles.heatText, { position: "absolute", width: CHART.heatLabel, top: r * g.row + g.height / 2 - line / 2, lineHeight: line }, side]}>{row}</Text>)}
+              {rows.map((row, r) => <Text key={row} numberOfLines={1} style={[styles.heatText, { position: "absolute", maxWidth: CHART.heatLabel, top: r * g.row + (g.row - CHART.heatGap - line) / 2, lineHeight: line }, side]}>{row}</Text>)}
               {heads.map((head, c) => (!head || c % every || (columnLabels && crowded(c)) ? null : (
                 <Text key={columns[c]} numberOfLines={1} style={[styles.heatText, { position: "absolute", top: rows.length * g.row, lineHeight: line }, rtl ? { right: g.left + c * g.step } : { left: g.left + c * g.step }]}>{head}</Text>
               )))}
@@ -111,7 +111,7 @@ function HeatGrid({ rows, columns, values, max, columnLabels, variant, labels, d
           const g = layout(width);
           const all = rows.flatMap((_, r) => columns.map((__, c) => {
             const value = valueOf(r * wide + c);
-            return { x: x(g, c, width), y: r * g.row, order: r + c, value, level: value === undefined ? -1 : heatLevel(value, max), share: Math.max(0.08, Math.sqrt(Math.max(0, value ?? 0) / (max || 1))) };
+            return { x: x(g, c, width), y: r * g.row + (g.row - CHART.heatGap - g.height) / 2, order: r + c, value, level: value === undefined ? -1 : heatLevel(value, max), share: Math.max(0.08, Math.sqrt(Math.max(0, value ?? 0) / (max || 1))) };
           }));
           const steps = rows.length + wide;
           const spot = active === null ? undefined : all[active];

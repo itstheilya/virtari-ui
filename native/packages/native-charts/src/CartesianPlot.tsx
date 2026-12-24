@@ -371,12 +371,12 @@ export function AxisLabels({ box, width, side, foot, sideways, rtl, labels, valu
   const longest = Math.max(...footTexts.map((text) => textWidth(text, fontSize)));
   const slot = sideways ? box.width / Math.max(1, ticks.length - 1) : box.width * band;
   const every = Math.max(1, Math.ceil((longest + (sideways ? 8 : CHART.labelGap)) / slot));
-  const edge = rtl ? { left: box.left + box.width + CHART.axisGap, right: 0, textAlign: "left" as const } : { left: 0, width: box.left - CHART.axisGap, textAlign: "right" as const };
+  const edge = rtl ? { left: box.left + box.width + CHART.axisGap, right: 0, alignItems: "flex-start" as const } : { left: 0, width: box.left - CHART.axisGap, alignItems: "flex-end" as const };
   return (
     <View pointerEvents="none" accessibilityElementsHidden importantForAccessibility="no-hide-descendants" aria-hidden style={StyleSheet.absoluteFill}>
       {side.map((text, i) => {
         const middle = box.top + (sideways ? at(i) : ticks[i]!) * box.height;
-        return <Text key={`s${i}`} numberOfLines={1} style={[styles.label, styles2.absolute, edge, { top: middle - line / 2, lineHeight: line }]}>{text}</Text>;
+        return <View key={`s${i}`} style={[styles2.absolute, edge, { top: middle - line / 2 }]}><Text numberOfLines={1} style={[styles.label, { lineHeight: line }]}>{text}</Text></View>;
       })}
       {foot && <Slider shift={slide?.shift} step={(rtl ? -1 : 1) * band * box.width}>{footTexts.map((text, i) => {
         if ((i + (slide?.offset ?? 0)) % every) return null;

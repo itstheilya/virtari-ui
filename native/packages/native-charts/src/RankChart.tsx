@@ -1,9 +1,10 @@
 import { createFormatter, seriesLabel, type ChartColor, type ChartSlice } from "@virtari-packages/charts-core";
 import { directionProps } from "@virtari-packages/native-core";
 import { Pressable } from "@virtari-packages/native-primitives";
+import { Text } from "@virtari-packages/native-text";
 import { fadeTo, springTo } from "@virtari-packages/native-utils";
 import { useEffect, useMemo, useState, type ReactNode } from "react";
-import { Text, View } from "react-native";
+import { View } from "react-native";
 import Animated, { useAnimatedStyle, useSharedValue } from "react-native-reanimated";
 import { ChartFrame, type ChartBaseProps, type FrameState } from "./ChartFrame";
 import { CHART, chartColor, useChartStyles } from "./Charts.tokens";

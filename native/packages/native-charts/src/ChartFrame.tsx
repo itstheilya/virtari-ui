@@ -1,9 +1,10 @@
 import { CHART_MARKS, createFormatter, seriesLabel, type ChartFormat, type ChartSeries } from "@virtari-packages/charts-core";
 import { directionProps, useDirection, useReducedMotion, useTheme, type Theme } from "@virtari-packages/native-core";
 import { Pressable } from "@virtari-packages/native-primitives";
+import { Text } from "@virtari-packages/native-text";
 import type { ViewRef } from "@virtari-packages/native-utils";
 import { useCallback, useMemo, useState, type ReactNode, type Ref } from "react";
-import { ScrollView, Text, View, type StyleProp, type ViewStyle } from "react-native";
+import { ScrollView, View, type StyleProp, type ViewStyle } from "react-native";
 import { CHART, chartColor, seriesColor, useChartStyles } from "./Charts.tokens";
 import { useChartCard, type ActivePoint } from "./context";
 
@@ -175,7 +176,7 @@ function ChartTable({ head, rows, label }: ChartFrameProps["table"] & { label: s
   const theme = useTheme();
   const widths = head.map((title, c) => Math.min(180, Math.max(title.length, ...rows.map((row) => row[c]?.length ?? 0)) * theme.fontSize.sm * 0.6 + theme.space[4] + theme.space[1]));
   const cell = (text: string, c: number, header: boolean) => (
-    <Text key={c} style={[c === 0 || header ? styles.tableLabel : styles.tableCell, { minWidth: widths[c], flexGrow: 1, flexBasis: widths[c], textAlign: c === 0 ? undefined : "right" }]}>{text}</Text>
+    <Text key={c} align={c === 0 ? "start" : "end"} style={[c === 0 || header ? styles.tableLabel : styles.tableCell, { minWidth: widths[c], flexGrow: 1, flexBasis: widths[c]}]}>{text}</Text>
   );
   return (
     <ScrollView nestedScrollEnabled style={{ maxHeight: CHART.scrollLimit }} accessibilityLabel={label}>

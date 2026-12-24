@@ -110,7 +110,7 @@ function SankeyPlot({ nodes, links, state }: { nodes: readonly SankeyNodeInput[]
             return (
               <Text
                 key={nodes[i]!.key} numberOfLines={1}
-                style={[styles.nodeName, { position: "absolute", top: n.y + n.height / 2 - line / 2, lineHeight: line, opacity: joined(i) ? 1 : 0.22 }, before ? { right: width - n.x + 8, textAlign: "right" } : { left: n.x + n.width + 8, textAlign: "left" }]}
+                style={[styles.nodeName, { position: "absolute", top: n.y + n.height / 2 - line / 2, lineHeight: line, opacity: joined(i) ? 1 : 0.22 }, before ? { right: width - n.x + 8 } : { left: n.x + n.width + 8 }]}
               >
                 {seriesLabel(nodes[i]!)}
                 {width >= 480 && <Text style={styles.funnelCaption}>{`  ${state.format(n.value)}`}</Text>}

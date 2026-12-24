@@ -80,7 +80,7 @@ function capsules(morph: Morph, box: Box, keep: number, skip: number, dots: bool
     }
     const span = bottoms![i]! - tops![i]!;
     const at = span > 0 ? (middles![i]! - tops![i]!) / span : 0.5;
-    builder.addCircle(x + r, floor - height + r + (height - 2 * r) * at, Math.max(2, r - CHART_MARKS.gap) * Math.min(1, t));
+    builder.addCircle(x + r, floor - height + r + (height - 2 * r) * at, Math.max(3, r - CHART_MARKS.gap) * Math.min(1, t));
   }
   return builder.detach();
 }

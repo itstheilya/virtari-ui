@@ -132,9 +132,9 @@ function TileText({ morph, index, name, value, ink, dim, rtl }: { morph: Morph; 
     const [xs, ys, ws, hs] = morphed(morph);
     return { opacity: entrance(morph), width: Math.max(0, ws![index] ?? 0), height: Math.max(0, hs![index] ?? 0), transform: [{ translateX: xs![index] ?? 0 }, { translateY: ys![index] ?? 0 }] };
   });
-  const words = { color: ink, textAlign: rtl ? "right" as const : "left" as const, opacity: dim ? 0.5 : 1 };
+  const words = { color: ink, opacity: dim ? 0.5 : 1 };
   return (
-    <Animated.View style={[styles.tileText, { position: "absolute", left: 0, top: 0, overflow: "hidden" }, style]}>
+    <Animated.View style={[styles.tileText, { position: "absolute", left: 0, top: 0, overflow: "hidden", alignItems: rtl ? "flex-end" : "flex-start" }, style]}>
       <Text numberOfLines={1} style={[styles.tileName, words]}>{name}</Text>
       {value === undefined ? null : <Text numberOfLines={1} style={[styles.tileValue, words]}>{value}</Text>}
     </Animated.View>
