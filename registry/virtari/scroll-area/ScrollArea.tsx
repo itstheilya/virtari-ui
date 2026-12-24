@@ -347,11 +347,23 @@ function renderMarqueeItems(children: ReactNode) {
         key={`${copy}-${i}`}
         className="vds-scroll-area-marquee-item"
         aria-hidden={copy === 1 ? "true" : undefined}
+        // Still clickable, but not a second tab stop hidden from assistive tech.
+        ref={copy === 1 ? removeTabStops : undefined}
       >
         {child}
       </div>
     )),
   );
+}
+
+function removeTabStops(node: HTMLElement | null) {
+  node
+    ?.querySelectorAll<HTMLElement>(
+      "a[href], button, input, select, textarea, [tabindex]",
+    )
+    .forEach((element) => {
+      element.tabIndex = -1;
+    });
 }
 
 /* ── ScrollBar ───────────────────────────────────────── */

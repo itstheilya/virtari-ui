@@ -256,9 +256,13 @@ export const PasswordInput = forwardRef<HTMLInputElement, PasswordInputProps>(fu
 
   const mergedRef = useComposedRefs(localRef, ref);
 
+  // Inline options and callbacks change identity on every render; report value changes only.
+  const analysisKey = JSON.stringify(analysis);
+  const reportStrength = useRef(() => {});
+  reportStrength.current = () => onStrengthChange?.(analysis);
   useEffect(() => {
-    onStrengthChange?.(analysis);
-  }, [onStrengthChange, analysis]);
+    reportStrength.current();
+  }, [analysisKey]);
 
   const setRevealState = (next: boolean) => {
     if (!isRevealedControlled) setInternalRevealed(next);

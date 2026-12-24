@@ -1,5 +1,5 @@
 // AUTO-GENERATED. DO NOT EDIT. Source: flag-icons/flags/4x3/do.svg
-import type { FC } from "react";
+import { useId, type FC } from "react";
 import { cn } from "../../../../lib/utils";
 import type { FlagCoreProps } from "../../Flag";
 
@@ -10,7 +10,10 @@ const FlagDo: FC<FlagCoreProps> = ({
   className,
   style,
   ...rest
-}) => (
+}) => {
+  const uid = `${useId().replace(/[^\w-]/g, "")}-`;
+
+  return (
   <svg
     xmlns="http://www.w3.org/2000/svg"
     viewBox="0 0 640 480"
@@ -57,15 +60,15 @@ const FlagDo: FC<FlagCoreProps> = ({
     <path d="m455.2 304-.9-.8m1.8-4.6-.8-1m-1.7 13.5c-.3-2.1-1.5-2.8-1.5-2.8m11.3 30c-5.4-6-7.1-16.7-7.1-16.7 1.7-4.6 4-5.6 4-5.6m-4 5.5c-1.8-7-1.3-14.2-1.3-14.2a71 71 0 0 1 3.4-16.8m-3.5 19.3c1.4-6.6 6.9-5.8 6.9-5.8"/>
     <path d="M454.8 311c5-2 4.3-6.3 5.2-8 1.3-2.7 2.3-3.5 2.3-3.5m-2.6 32.9c-1.7-4.2.3-5 .3-5m-1 3.6c-2.1-2.7-4.8-2.5-4.8-2.5m3.9-10.3c1.3-2.4 0-4.8 0-4.8m.6 16.3-3.8-4.9m2.3-30.4c.5-2-1-2.9-1-2.9"/>
     <g transform="translate(442 224.2)scale(.1567)">
-      <path id="do-a" fill="red" strokeWidth="2" d="M91.4 426a6 6 0 1 1-12 0 6 6 0 0 1 12 0z"/>
+      <path id={`${uid}do-a`} fill="red" strokeWidth="2" d="M91.4 426a6 6 0 1 1-12 0 6 6 0 0 1 12 0z"/>
     </g>
-    <use xlinkHref="#do-a" width="100%" height="100%" transform="matrix(.1567 0 0 .18128 444.6 235.3)"/>
-    <use xlinkHref="#do-a" width="100%" height="100%" transform="translate(443.7 248.3)scale(.1567)"/>
-    <use xlinkHref="#do-a" width="100%" height="100%" transform="translate(440 252)scale(.16899)"/>
-    <use xlinkHref="#do-a" width="100%" height="100%" transform="translate(438.7 256.2)scale(.16899)"/>
-    <use xlinkHref="#do-a" width="100%" height="100%" transform="translate(440.3 257.8)scale(.16899)"/>
-    <use xlinkHref="#do-a" width="100%" height="100%" transform="translate(463.2 286)scale(.12289)"/>
-    <use xlinkHref="#do-a" width="100%" height="100%" transform="translate(464.3 287.3)scale(.12289)"/>
+    <use xlinkHref={`#${uid}do-a`} width="100%" height="100%" transform="matrix(.1567 0 0 .18128 444.6 235.3)"/>
+    <use xlinkHref={`#${uid}do-a`} width="100%" height="100%" transform="translate(443.7 248.3)scale(.1567)"/>
+    <use xlinkHref={`#${uid}do-a`} width="100%" height="100%" transform="translate(440 252)scale(.16899)"/>
+    <use xlinkHref={`#${uid}do-a`} width="100%" height="100%" transform="translate(438.7 256.2)scale(.16899)"/>
+    <use xlinkHref={`#${uid}do-a`} width="100%" height="100%" transform="translate(440.3 257.8)scale(.16899)"/>
+    <use xlinkHref={`#${uid}do-a`} width="100%" height="100%" transform="translate(463.2 286)scale(.12289)"/>
+    <use xlinkHref={`#${uid}do-a`} width="100%" height="100%" transform="translate(464.3 287.3)scale(.12289)"/>
     <path d="M458.8 316.6a2 2 0 0 0-1.1-1.2m14.7 24.1c1.6 1.2 2 .5 2 .5"/>
   </g>
   <g fill="#006300">
@@ -109,7 +112,7 @@ const FlagDo: FC<FlagCoreProps> = ({
     <path fill="#002d62" d="M504 309.3h19.4V325c-.5 6.8-6 9.2-10.5 9.1h-9z"/>
     <path fill="none" stroke="#000" strokeWidth=".5" d="M474.6 281v40.6c0 3.6 0 5.8 1.8 8.3a9 9 0 0 0 6 4c1.7.3 7.7.2 9.8.2 2.7 0 3.9-.2 5.7 1.6.6.6.7.8 1.1 1.5a8 8 0 0 1 3-2.8c1.4-.5 3.8-.3 5.4-.3 2.1 0 6.6.1 8.4-.3a11 11 0 0 0 5.4-3.3c2.4-2.7 2.2-6 2.2-9.6v-38.3c0-1.8-.2-1.3.7-2.2l5.8-6h-61.7z"/>
     <path fill="#eac102" stroke="#000" strokeWidth=".3" d="M498 280.4v2.8h-3v2.3h2.8v10h2.3v-10h2.9v-2.3h-2.9v-2.8z"/>
-    <g id="do-b">
+    <g id={`${uid}do-b`}>
       <path fill="#fff" d="M481.9 284v4.6l-1.9-2 .3 32c0 4.7 3.4 8.6 7.6 8.6s7.6-3.8 7.7-8.5l-.3-16.4-2-2.2-.1-1.7z"/>
       <path fill="#002d62" d="M481.9 284.2v4.6l-1.9-2 .2 18.2 8.2 7.9v-17.4l-.2-.4v-3z"/>
       <path fill="#ce1126" d="m490.8 295.5 2.4 3v1.1l-2.4-2.5zm4.5 7 .2 11.4c-1.2 2.2-3.6 1-3.6 1l.1-15.8z"/>
@@ -126,7 +129,7 @@ const FlagDo: FC<FlagCoreProps> = ({
         <path d="M478.9 286q-.2-.2.3-.8.5-.5.8-.2.2.3-.3.8t-.8.2z"/>
       </g>
     </g>
-    <use xlinkHref="#do-b" width="100%" height="100%" transform="matrix(-1 0 0 1 998.3 0)"/>
+    <use xlinkHref={`#${uid}do-b`} width="100%" height="100%" transform="matrix(-1 0 0 1 998.3 0)"/>
     <g stroke="#000" strokeWidth=".2">
       <path fill="#ce1126" d="m496.7 314.5-.6 10.1c-.6 0-1.9-.1-2-1 0-.4 1.3-8.7 1.3-9.5z"/>
       <path fill="#002d62" d="m495.8 314.1-.3 3.1c.2 1 1.4.8 2 .9l.2-5.2-2 1.2z"/>
@@ -146,6 +149,7 @@ const FlagDo: FC<FlagCoreProps> = ({
     </g>
   </g>
   </svg>
-);
+  );
+};
 
 export default FlagDo;

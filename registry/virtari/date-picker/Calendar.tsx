@@ -1,4 +1,4 @@
-import { cn } from "../../lib/utils";
+import { cn, useComposedRefs } from "../../lib/utils";
 import {
   useCallback,
   useEffect,
@@ -27,6 +27,7 @@ import { useLocale } from "@react-aria/i18n";
 import {
   today,
   toCalendar,
+  toCalendarDate,
   type CalendarDate,
   type DateDuration,
 } from "@internationalized/date";
@@ -34,6 +35,7 @@ import { createCalendar, resolveLocale, type CalendarSystem, type DateValue } fr
 import type { DatePickerAppearance, DatePickerSize } from "./context";
 import { IconChevronLeft, IconChevronRight } from "../icons";
 import { toButtonProps } from "./aria-button";
+import { LocaleScope } from "./locale-scope";
 import { ScrollWheel } from "./Wheel";
 
 interface CalendarVisualProps {
@@ -92,7 +94,15 @@ export interface CalendarProps extends CalendarVisualProps {
   ref?: Ref<HTMLDivElement>;
 }
 
-export function Calendar({
+export function Calendar(props: CalendarProps) {
+  return (
+    <LocaleScope locale={props.locale}>
+      <CalendarContent {...props} />
+    </LocaleScope>
+  );
+}
+
+function CalendarContent({
   size = "md",
   appearance = "soft",
   invalid,
@@ -157,7 +167,15 @@ export interface RangeCalendarProps extends CalendarVisualProps {
   ref?: Ref<HTMLDivElement>;
 }
 
-export function RangeCalendar({
+export function RangeCalendar(props: RangeCalendarProps) {
+  return (
+    <LocaleScope locale={props.locale}>
+      <RangeCalendarContent {...props} />
+    </LocaleScope>
+  );
+}
+
+function RangeCalendarContent({
   size = "md",
   appearance = "soft",
   invalid,
@@ -174,6 +192,7 @@ export function RangeCalendar({
   const { locale: detectedLocale, direction } = useLocale();
   const usedLocale = resolveLocale(locale ?? detectedLocale, calendar);
   const localRef = useRef<HTMLDivElement>(null);
+  const mergedRef = useComposedRefs(localRef, ref);
   const state = useRangeCalendarState({
     ...props,
     locale: usedLocale,
@@ -187,7 +206,7 @@ export function RangeCalendar({
 
   return (
     <CalendarFrame
-      ref={ref ?? localRef}
+      ref={mergedRef}
       calendarProps={calendarProps}
       prevButtonProps={prevButtonProps}
       nextButtonProps={nextButtonProps}
@@ -247,15 +266,12 @@ function CalendarFrame({
 
   const setView = useCallback(
     (next: CalendarView | ((prev: CalendarView) => CalendarView)) => {
-      setViewInternal((prev) => {
-        const resolved = typeof next === "function" ? next(prev) : next;
-        if (resolved !== prev) {
-          onViewChange?.(resolved);
-        }
-        return resolved;
-      });
+      const resolved = typeof next === "function" ? next(view) : next;
+      if (resolved === view) return;
+      setViewInternal(resolved);
+      onViewChange?.(resolved);
     },
-    [onViewChange],
+    [onViewChange, view],
   );
 
   // Drop drafts when we leave the wheel views.
@@ -337,6 +353,11 @@ function CalendarFrame({
     [locale],
   );
 
+  const yearFormatter = useMemo(
+    () => new Intl.NumberFormat(locale, { useGrouping: false }),
+    [locale],
+  );
+
   const visibleMonthCount = getVisibleMonthCount(state.visibleRange);
   const monthStartDates = useMemo(
     () =>
@@ -349,8 +370,8 @@ function CalendarFrame({
   const monthLabel = monthFormatter.format(focusedDate.toDate("UTC"));
   const monthOptions = getMonthOptions(focusedDate, monthFormatter);
   const yearOptions = useMemo(
-    () => getYearWheelOptions(focusedDate),
-    [focusedDate.calendar.identifier, focusedDate.year],
+    () => getYearWheelOptions(focusedDate, state.minValue, state.maxValue),
+    [focusedDate.calendar.identifier, focusedDate.year, state.minValue, state.maxValue],
   );
 
   const handlePrevious = () => {
@@ -415,7 +436,7 @@ function CalendarFrame({
             className="vds-calendar-heading-button"
             onClick={() => setView((current) => current === "years" ? "days" : "years")}
           >
-            <SlotCounter value={String(focusedDate.year)} />
+            <SlotCounter value={yearFormatter.format(focusedDate.year)} order={focusedDate.year} />
           </button>
         </div>
         <button
@@ -495,7 +516,7 @@ function CalendarFrame({
               showHeader={false}
               values={yearOptions}
               value={draftYear ?? focusedDate.year}
-              formatValue={(year) => String(year)}
+              formatValue={(year) => yearFormatter.format(year)}
               onChange={(year) => setDraftYear(year)}
             />
           </div>
@@ -642,10 +663,11 @@ function Cell({ state, date, isRange, gridStartDate, hideOutsideMonth }: CellPro
 }
 
 function getVisibleMonthCount(visibleRange: { start: CalendarDate; end: CalendarDate }) {
-  const months =
-    (visibleRange.end.year - visibleRange.start.year) * 12 +
-    (visibleRange.end.month - visibleRange.start.month);
-  return Math.max(1, months + 1);
+  /* Counted step by step because some calendars have 13-month years. */
+  const first = visibleRange.start.set({ day: 1 });
+  let count = 1;
+  while (first.add({ months: count }).compare(visibleRange.end) <= 0) count += 1;
+  return count;
 }
 
 function getMonthOptions(date: CalendarDate, formatter: Intl.DateTimeFormat) {
@@ -675,17 +697,18 @@ function getPrimaryValue(
 /** Slot-machine counter: when `value` changes, slides the old value up and
  *  animates the new value in from below. Returns to a static, animation-free
  *  state once the transition completes. */
-function SlotCounter({ value }: { value: string }) {
+function SlotCounter({ value, order }: { value: string; order?: number }) {
   const [prev, setPrev] = useState<string | null>(null);
   const [direction, setDirection] = useState<1 | -1>(1);
   const priorValue = useRef(value);
+  const priorOrder = useRef(order);
 
   useLayoutEffect(() => {
     if (priorValue.current === value) return;
     const oldValue = priorValue.current;
-    const a = parseNumeric(oldValue);
-    const b = parseNumeric(value);
-    setDirection(a !== null && b !== null && b < a ? -1 : 1);
+    const a = priorOrder.current;
+    priorOrder.current = order;
+    setDirection(a !== undefined && order !== undefined && order < a ? -1 : 1);
     priorValue.current = value;
     setPrev(oldValue);
     const t = window.setTimeout(() => setPrev(null), 260);
@@ -706,21 +729,28 @@ function SlotCounter({ value }: { value: string }) {
   );
 }
 
-function parseNumeric(value: string): number | null {
-  const n = Number(value);
-  return Number.isFinite(n) ? n : null;
-}
-
-function getYearWheelOptions(focusedDate: CalendarDate): number[] {
+function getYearWheelOptions(
+  focusedDate: CalendarDate,
+  minValue?: DateValue | null,
+  maxValue?: DateValue | null,
+): number[] {
+  const yearOf = (date: DateValue) =>
+    toCalendar(toCalendarDate(date), focusedDate.calendar).year;
   // Translate today's Gregorian date into the focused calendar system so the
   // "now" year is meaningful whether it's Gregorian, Persian, Hijri, etc.
   const nowInCalendar = toCalendar(today("UTC"), focusedDate.calendar).year;
   const isGregorian = focusedDate.calendar.identifier === "gregory";
   const defaultStart = isGregorian ? 1990 : Math.max(1, nowInCalendar - 36);
-  const start = Math.min(defaultStart, focusedDate.year);
+  const start = Math.min(
+    minValue ? yearOf(minValue) : defaultStart,
+    focusedDate.year,
+  );
   // Give headroom for future dates (20 years ahead of "now") so users can
   // pick ahead of today. If the focused date sits further out, extend.
-  const end = Math.max(nowInCalendar + 20, focusedDate.year);
+  const end = Math.max(
+    maxValue ? yearOf(maxValue) : nowInCalendar + 20,
+    focusedDate.year,
+  );
   const length = end - start + 1;
   return Array.from({ length }, (_, index) => start + index);
 }

@@ -52,6 +52,8 @@ export interface NavContextValue {
    *     collapsed rail can't meaningfully host an inline (accordion) expansion.
    */
   collapsed: boolean;
+  /** Resolved text direction, used to place and mark up portaled submenus. */
+  direction?: "ltr" | "rtl";
 }
 
 export const NAV_DEFAULT: NavContextValue = {
@@ -174,6 +176,8 @@ export function isActivePath(
   if (strategy === "exact") return href === currentPath;
   // startsWith: treat trailing slashes loosely so "/foo" matches "/foo/bar" but not "/foobar"
   if (currentPath === href) return true;
+  // The root path prefixes every route, so it only matches exactly.
+  if (href === "/") return false;
   const normalized = href.endsWith("/") ? href : `${href}/`;
   return currentPath.startsWith(normalized);
 }

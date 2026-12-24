@@ -55,7 +55,6 @@ export function CopyableCell({
         onClick={handleCopy}
         aria-label={copied ? "Copied" : "Copy to clipboard"}
         className="vds-data-table-copyable-cell-button"
-        tabIndex={-1}
       >
         {copied ? (
           <IconCheck size={12} stroke={2} aria-hidden focusable={false} />

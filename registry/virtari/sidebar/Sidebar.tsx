@@ -216,7 +216,7 @@ export function Sidebar({
     const handleKeydown = (e: KeyboardEvent) => {
       const modifier = e.ctrlKey || e.metaKey;
       if (!modifier) return;
-      if (e.altKey || e.shiftKey) return;
+      if (e.altKey || e.shiftKey || e.repeat || e.defaultPrevented) return;
       if (e.code !== expected) return;
 
       if (isEditableTarget(e.target)) {

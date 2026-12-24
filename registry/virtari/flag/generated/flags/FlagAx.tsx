@@ -1,5 +1,5 @@
 // AUTO-GENERATED. DO NOT EDIT. Source: flag-icons/flags/4x3/ax.svg
-import type { FC } from "react";
+import { useId, type FC } from "react";
 import { cn } from "../../../../lib/utils";
 import type { FlagCoreProps } from "../../Flag";
 
@@ -10,7 +10,10 @@ const FlagAx: FC<FlagCoreProps> = ({
   className,
   style,
   ...rest
-}) => (
+}) => {
+  const uid = `${useId().replace(/[^\w-]/g, "")}-`;
+
+  return (
   <svg
     xmlns="http://www.w3.org/2000/svg"
     viewBox="0 0 640 480"
@@ -27,11 +30,11 @@ const FlagAx: FC<FlagCoreProps> = ({
   >
     {title ? <title>{title}</title> : null}
     <defs>
-    <clipPath id="ax-a">
+    <clipPath id={`${uid}ax-a`}>
       <path fillOpacity=".7" d="M106.3 0h1133.3v850H106.3z"/>
     </clipPath>
   </defs>
-  <g clipPath="url(#ax-a)" transform="matrix(.56472 0 0 .56482 -60 -.1)">
+  <g clipPath={`url(#${uid}ax-a)`} transform="matrix(.56472 0 0 .56482 -60 -.1)">
     <path fill="#0053a5" d="M0 0h1300v850H0z"/>
     <g fill="#ffce00">
       <path d="M400 0h250v850H400z"/>
@@ -43,6 +46,7 @@ const FlagAx: FC<FlagCoreProps> = ({
     </g>
   </g>
   </svg>
-);
+  );
+};
 
 export default FlagAx;

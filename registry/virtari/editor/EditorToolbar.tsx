@@ -60,7 +60,11 @@ import {
   IconTypography,
 } from "../icons";
 import { Button } from "../button";
-import { ColorPicker } from "../color-picker";
+import {
+  ColorPicker,
+  parseColorString,
+  rgbaToHexString,
+} from "../color-picker";
 import { Input } from "../input";
 import { Kbd } from "../kbd";
 import { ScrollArea } from "../scroll-area";
@@ -288,6 +292,7 @@ function ToolbarButton({
       disabled={disabled}
       title={label}
       aria-label={label}
+      aria-pressed={active}
       onMouseDown={(event) => event.preventDefault()}
       onClick={onClick}
     >
@@ -680,6 +685,11 @@ function resolveColorForPicker(value: string, fallback = "#000000") {
 }
 
 function normalizeComparableColor(value: string) {
+  // The picker emits hex while computed tokens may stay in OKLCH.
+  const color = parseColorString(resolveColorForPicker(value));
+
+  if (color) return rgbaToHexString(color, true);
+
   return resolveColorForPicker(value).replace(/\s+/g, "").toLowerCase();
 }
 
@@ -882,6 +892,7 @@ export function EditorToolbar({
         <div className="vds-editor-toolbar-row">
           {features.history ? (
             <div
+              role="group"
               className="vds-editor-toolbar-group vds-editor-toolbar-group-sticky"
               aria-label="History"
             >
@@ -903,6 +914,7 @@ export function EditorToolbar({
           ) : null}
 
           <div
+            role="group"
             className="vds-editor-toolbar-group vds-editor-toolbar-rich-group"
             aria-label="Block type"
           >
@@ -938,6 +950,7 @@ export function EditorToolbar({
 
           {features.fontFamily ? (
             <div
+              role="group"
               className="vds-editor-toolbar-group vds-editor-toolbar-rich-group"
               aria-label="Font family"
             >
@@ -973,6 +986,7 @@ export function EditorToolbar({
 
           {features.fontSize ? (
             <div
+              role="group"
               className="vds-editor-toolbar-group vds-editor-toolbar-rich-group"
               aria-label="Font size"
             >
@@ -1055,6 +1069,7 @@ export function EditorToolbar({
           ) : null}
 
           <div
+            role="group"
             className="vds-editor-toolbar-group vds-editor-toolbar-rich-group"
             aria-label="Text format"
           >
@@ -1086,6 +1101,7 @@ export function EditorToolbar({
 
           {features.advancedTextFormats ? (
             <div
+              role="group"
               className="vds-editor-toolbar-group vds-editor-toolbar-rich-group"
               aria-label="Advanced text format"
             >
@@ -1146,6 +1162,7 @@ export function EditorToolbar({
 
           {features.textColors ? (
             <div
+              role="group"
               className="vds-editor-toolbar-group vds-editor-toolbar-rich-group"
               aria-label="Text colors"
             >
@@ -1188,6 +1205,7 @@ export function EditorToolbar({
 
           {(features.links || features.comments || insertMenu) ? (
             <div
+              role="group"
               className="vds-editor-toolbar-group vds-editor-toolbar-rich-group"
               aria-label="Insert"
             >
@@ -1220,6 +1238,7 @@ export function EditorToolbar({
 
           {features.tables && state.isTableSelection ? (
             <div
+              role="group"
               className="vds-editor-toolbar-group vds-editor-toolbar-rich-group"
               aria-label="Table tools"
             >
@@ -1271,6 +1290,7 @@ export function EditorToolbar({
 
           {features.textAlignment ? (
             <div
+              role="group"
               className="vds-editor-toolbar-group vds-editor-toolbar-rich-group"
               aria-label="Alignment"
             >
@@ -1308,6 +1328,7 @@ export function EditorToolbar({
 
           {modeSwitcher && mode && onModeChange ? (
             <div
+              role="group"
               className="vds-editor-toolbar-group vds-editor-mode-group"
               aria-label="Source mode"
             >
@@ -1321,6 +1342,7 @@ export function EditorToolbar({
 
           {showClearButton ? (
             <div
+              role="group"
               className="vds-editor-toolbar-group vds-editor-toolbar-rich-group"
               aria-label="Danger zone"
             >
@@ -1340,6 +1362,7 @@ export function EditorToolbar({
         <div className="vds-editor-toolbar-link-row">
           <Input
             ref={linkInputRef}
+            aria-label="Link URL"
             inputSize="sm"
             className="vds-editor-toolbar-link-input"
             value={linkValue}

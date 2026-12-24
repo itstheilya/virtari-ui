@@ -14,7 +14,7 @@
 
     /* ─── Legend ─── */
     --fieldset-legend-size:   var(--vds-text-sm, 0.875rem);
-    --fieldset-legend-weight: var(--vds-font-semibold, 600);
+    --fieldset-legend-weight: var(--vds-font-weight-semibold, 600);
     --fieldset-legend-color:  var(--vds-color-text, currentColor);
     --fieldset-legend-px:     var(--vds-space-1, 0.25rem);
 

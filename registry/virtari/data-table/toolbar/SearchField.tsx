@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import type { InputHTMLAttributes, ReactNode } from "react";
 import { Input } from "../../input";
 import type { InputSize } from "../../input";
@@ -40,19 +40,23 @@ export function DataTableSearchField({
   const tableValue = String(table.getState().globalFilter ?? "");
   const controlled = value !== undefined;
   const [local, setLocal] = useState(value ?? defaultValue ?? tableValue);
+  const lastTableValue = useRef(tableValue);
 
   useEffect(() => {
     if (controlled) setLocal(value ?? "");
   }, [controlled, value]);
 
+  /* Follow resets made outside this input, but not its own commits. */
   useEffect(() => {
-    if (controlled) return;
-    setLocal(tableValue);
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [tableValue]);
+    if (tableValue === lastTableValue.current) return;
+    lastTableValue.current = tableValue;
+    if (!controlled) setLocal(tableValue);
+  }, [controlled, tableValue]);
 
   useEffect(() => {
+    if (local === tableValue) return;
     const id = window.setTimeout(() => {
+      lastTableValue.current = local;
       table.setGlobalFilter(local);
       onValueChange?.(local);
     }, debounceMs);

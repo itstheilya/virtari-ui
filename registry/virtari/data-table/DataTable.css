@@ -734,16 +734,20 @@
   }
 
   /* RTL: flip the shadow directions — left/right physical values reversed. */
-  .vds-data-table[dir="rtl"]
-    .vds-data-table-cell[data-pinned-last],
-  .vds-data-table[dir="rtl"]
-    .vds-data-table-header-cell[data-pinned-last] {
+  .vds-data-table:is([data-scrolled-x="middle"], [data-scrolled-x="end"]):dir(rtl)
+    :is(
+      .vds-data-table-cell,
+      .vds-data-table-header-cell,
+      .vds-data-table-footer-cell
+    )[data-pinned-last] {
     box-shadow: var(--data-table-pin-shadow-right);
   }
-  .vds-data-table[dir="rtl"]
-    .vds-data-table-cell[data-pinned-first],
-  .vds-data-table[dir="rtl"]
-    .vds-data-table-header-cell[data-pinned-first] {
+  .vds-data-table:is([data-scrolled-x="middle"], [data-scrolled-x="start"]):dir(rtl)
+    :is(
+      .vds-data-table-cell,
+      .vds-data-table-header-cell,
+      .vds-data-table-footer-cell
+    )[data-pinned-first] {
     box-shadow: var(--data-table-pin-shadow-left);
   }
 
@@ -1075,6 +1079,14 @@
   }
 
   /* ───── SR-only utility ────────────────────────────────────── */
+  /* Zero-height header row that names the columns of the body table. */
+  .vds-data-table-assistive-header th {
+    position: relative;
+    block-size: 0;
+    padding: 0;
+    border: 0;
+    line-height: 0;
+  }
   .vds-data-table-sr-only {
     position: absolute;
     inline-size: 1px;

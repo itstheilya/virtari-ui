@@ -98,13 +98,13 @@ export const NumberInput = forwardRef<HTMLInputElement, NumberInputProps>(functi
   const commit = (raw: string) => { setDraft(raw); onChange?.(parseNumber(raw)); };
   const stepBy = (direction: number) => {
     if (disabled || readOnly) return;
-    const start = parseNumber(inputRef.current?.value ?? text) ?? min ?? 0;
+    const start = parseNumber(inputRef.current?.value ?? text) ?? 0;
     const amount = Number.isFinite(step) && step > 0 ? step : 1;
     const next = Number((start + direction * amount).toPrecision(15));
     commit(String(clamp(next)));
   };
-  const live = useRef({ disabled, readOnly, min, step, wheelSnap, clamp, commit });
-  live.current = { disabled, readOnly, min, step, wheelSnap, clamp, commit };
+  const live = useRef({ disabled, readOnly, step, wheelSnap, clamp, commit });
+  live.current = { disabled, readOnly, step, wheelSnap, clamp, commit };
   useEffect(() => {
     const el = inputRef.current;
     if (!el || !wheelEnabled) return;
@@ -113,7 +113,7 @@ export const NumberInput = forwardRef<HTMLInputElement, NumberInputProps>(functi
       if (event.defaultPrevented || !event.deltaY || p.disabled || p.readOnly || el.ownerDocument.activeElement !== el) return;
       event.preventDefault();
       const amount = Number.isFinite(p.step) && p.step > 0 ? p.step : 1;
-      const start = parseNumber(el.value) ?? p.min ?? 0;
+      const start = parseNumber(el.value) ?? 0;
       let next = start + (event.deltaY < 0 ? amount : -amount);
       if (p.wheelSnap) next = Math.round(next / amount) * amount;
       p.commit(String(p.clamp(Number(next.toPrecision(15)))));

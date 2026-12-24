@@ -27,7 +27,12 @@ export function useColumnResize<TData, TValue>(
   const isResizing = column.getIsResizing();
   const currentSize = header.getSize();
   const minSize = column.columnDef.minSize ?? 40;
-  const maxSize = column.columnDef.maxSize ?? Number.POSITIVE_INFINITY;
+  /* TanStack fills in MAX_SAFE_INTEGER when no maximum is configured. */
+  const configuredMax = column.columnDef.maxSize;
+  const maxSize =
+    configuredMax === undefined || configuredMax >= Number.MAX_SAFE_INTEGER
+      ? Number.POSITIVE_INFINITY
+      : configuredMax;
 
   const setSize = useCallback(
     (next: number) => {

@@ -1,10 +1,10 @@
 import * as React from 'react';
 import { composeEventHandlers } from '../event-handlers';
 import { createCollection } from '../collection';
-import { useComposedRefs, composeRefs } from '../compose-refs';
+import { useComposedRefs } from '../compose-refs';
 import { createContextScope } from '../context';
 import { useDirection } from '../direction';
-import { DismissableLayer } from '../dismissable-layer';
+import { DismissableLayer, useScrollShard } from '../dismissable-layer';
 import { useFocusGuards } from '../focus-guards';
 import { FocusScope } from '../focus-scope';
 import { useId } from '../id';
@@ -296,10 +296,13 @@ const MenuRootContentNonModal = React.forwardRef<
   MenuRootContentTypeProps
 >((props: ScopedProps<MenuRootContentTypeProps>, forwardedRef) => {
   const context = useMenuContext(CONTENT_NAME, props.__scopeMenu);
+  const ref = React.useRef<MenuRootContentTypeElement>(null);
+  const composedRefs = useComposedRefs(forwardedRef, ref);
+  useScrollShard(ref);
   return (
     <MenuContentImpl
       {...props}
-      ref={forwardedRef}
+      ref={composedRefs}
       trapFocus={false}
       disableOutsidePointerEvents={false}
       disableOutsideScroll={false}
@@ -651,6 +654,8 @@ const MenuItem = React.forwardRef<MenuItemElement, MenuItemProps>(
           if (!isPointerDownRef.current) event.currentTarget?.click();
         })}
         onKeyDown={composeEventHandlers(props.onKeyDown, (event) => {
+          // Fields nested in the item, including portalled ones, keep their own keys.
+          if (event.target !== event.currentTarget) return;
           const isTypingAhead = contentContext.searchRef.current !== '';
           if (disabled || (isTypingAhead && event.key === ' ')) return;
           if (SELECTION_KEYS.includes(event.key)) {
@@ -1043,16 +1048,18 @@ const MenuSubTrigger = React.forwardRef<MenuSubTriggerElement, MenuSubTriggerPro
       };
     }, [pointerGraceTimerRef, onPointerGraceIntentChange]);
 
+    const composedRefs = useComposedRefs(forwardedRef, subContext.onTriggerChange);
+
     return (
       <MenuAnchor asChild {...scope}>
         <MenuItemImpl
           id={subContext.triggerId}
           aria-haspopup="menu"
           aria-expanded={context.open}
-          aria-controls={subContext.contentId}
+          aria-controls={context.open ? subContext.contentId : undefined}
           data-state={getOpenState(context.open)}
           {...props}
-          ref={composeRefs(forwardedRef, subContext.onTriggerChange)}
+          ref={composedRefs}
           // This is redundant for mouse users but we cannot determine pointer type from
           // click event and we cannot use pointerup event (see git history for reasons why)
           onClick={(event) => {
@@ -1122,6 +1129,7 @@ const MenuSubTrigger = React.forwardRef<MenuSubTriggerElement, MenuSubTriggerPro
             })
           )}
           onKeyDown={composeEventHandlers(props.onKeyDown, (event) => {
+            if (event.target !== event.currentTarget) return;
             const isTypingAhead = contentContext.searchRef.current !== '';
             if (props.disabled || (isTypingAhead && event.key === ' ')) return;
             if (SUB_OPEN_KEYS[rootContext.dir].includes(event.key)) {

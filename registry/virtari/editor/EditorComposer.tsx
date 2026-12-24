@@ -43,6 +43,7 @@ import {
   TabIndentationPlugin,
 } from "@lexical/react/LexicalTabIndentationPlugin";
 import { useEffect, useMemo, useRef, useState } from "react";
+import { LinkNode } from "@lexical/link";
 import type { Transformer } from "@lexical/markdown";
 import { EDITOR_THEME } from "./theme";
 import {
@@ -63,8 +64,10 @@ import {
   DEFAULT_LINK_MATCHERS,
   DEFAULT_MARKDOWN_TRANSFORMERS,
   resolveEditorFeatures,
+  resolveMarkdownTransformers,
 } from "./defaults";
 import { EditorShortcutsPlugin } from "./EditorShortcutsPlugin";
+import { isSafeLinkUrl } from "./safe-url";
 import type { EditorComposerProps } from "./types";
 
 const DEFAULT_CHANGE_SERIALIZATION = {
@@ -73,6 +76,21 @@ const DEFAULT_CHANGE_SERIALIZATION = {
   json: false,
   debounceMs: 0,
 } as const;
+
+function EditorSafeLinksPlugin() {
+  const [editor] = useLexicalComposerContext();
+
+  useEffect(
+    () =>
+      // Imported links keep their raw URL in JSON and Markdown output.
+      editor.registerNodeTransform(LinkNode, (node) => {
+        if (!isSafeLinkUrl(node.getURL())) node.setURL("about:blank");
+      }),
+    [editor],
+  );
+
+  return null;
+}
 
 function EditorEditablePlugin({ editable }: { editable: boolean }) {
   const [editor] = useLexicalComposerContext();
@@ -99,13 +117,19 @@ export function EditorComposer({
   autoFocus = false,
   features,
   linkMatchers = DEFAULT_LINK_MATCHERS,
-  markdownTransformers = DEFAULT_MARKDOWN_TRANSFORMERS,
+  markdownTransformers: requestedMarkdownTransformers = DEFAULT_MARKDOWN_TRANSFORMERS,
   editorRef,
   children,
 }: EditorComposerProps) {
+  // Features are plain data, so inline objects keep the resolved value stable.
+  const featuresKey = JSON.stringify(features);
   const resolvedFeatures = useMemo(
     () => resolveEditorFeatures(preset, features),
-    [features, preset],
+    [featuresKey, preset],
+  );
+  const markdownTransformers = useMemo(
+    () => resolveMarkdownTransformers(requestedMarkdownTransformers, resolvedFeatures),
+    [requestedMarkdownTransformers, resolvedFeatures],
   );
   const [metrics, setMetrics] = useState(EMPTY_EDITOR_METRICS);
   const changeTimeoutRef = useRef<ReturnType<typeof setTimeout> | null>(null);
@@ -189,6 +213,7 @@ export function EditorComposer({
 
         {resolvedFeatures.history ? <HistoryPlugin /> : null}
         {resolvedFeatures.links ? <LinkPlugin /> : null}
+        {resolvedFeatures.links ? <EditorSafeLinksPlugin /> : null}
         {resolvedFeatures.autoLinks ? (
           <AutoLinkPlugin matchers={linkMatchers as LinkMatcher[]} />
         ) : null}

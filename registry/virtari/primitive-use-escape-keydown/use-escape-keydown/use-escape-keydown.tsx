@@ -12,7 +12,8 @@ function useEscapeKeydown(
 
   React.useEffect(() => {
     const handleKeyDown = (event: KeyboardEvent) => {
-      if (event.key === 'Escape') {
+      // During text composition Escape cancels the IME candidate, not the layer.
+      if (event.key === 'Escape' && !event.isComposing) {
         onEscapeKeyDown(event);
       }
     };

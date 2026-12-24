@@ -1728,6 +1728,9 @@ export interface DataTableOptions<TData, TValue = unknown>
     DataTableStatePairs {
   columns: ColumnDef<TData, TValue>[];
   data: TData[];
+  /** Stable row id. Without it rows are identified by their index in `data`,
+   * so selection and expansion do not survive reordering or server paging. */
+  getRowId?: (row: TData, index: number, parent?: Row<TData>) => string;
 }
 ```
 
@@ -1841,6 +1844,12 @@ export function useDataTable<TData, TValue = unknown>(
 Source: `packages/react-data-table/src/use-keyboard-grid-nav.ts`
 
 ```tsx
+export function ensureGridTabStop(scroll: HTMLElement | null): void;
+```
+
+Source: `packages/react-data-table/src/use-keyboard-grid-nav.ts`
+
+```tsx
 export function useKeyboardGridNav(
   enabled: boolean,
   scrollRef: MutableRefObject<HTMLElement | null>,
@@ -1851,6 +1860,12 @@ Source: `packages/react-data-table/src/utils/announce.tsx`
 
 ```tsx
 export function useSrAnnouncements<TData>(table: Table<TData>): string;
+```
+
+Source: `packages/react-data-table/src/utils/column-label.ts`
+
+```tsx
+export function columnLabel(column: Column<unknown, unknown>): string;
 ```
 
 Source: `packages/react-data-table/src/utils/compose-refs.ts`
@@ -1871,6 +1886,12 @@ Source: `packages/react-data-table/src/utils/css-vars.ts`
 export function buildColumnSizeVars<TData>(
   table: Table<TData>,
 ): CSSProperties;
+```
+
+Source: `packages/react-data-table/src/utils/css-vars.ts`
+
+```tsx
+export function columnVarName(columnId: string): string;
 ```
 
 Source: `packages/react-data-table/src/utils/css-vars.ts`
@@ -1907,6 +1928,12 @@ Source: `packages/react-data-table/src/utils/data-attrs.ts`
 export function boolAttr(value: boolean): "" | undefined;
 ```
 
+Source: `packages/react-data-table/src/utils/data-attrs.ts`
+
+```tsx
+export function pinOffsetStyle(column: Column<unknown, unknown>): CSSProperties;
+```
+
 Source: `packages/react-data-table/src/utils/measure-cell.ts`
 
 ```tsx
@@ -1934,6 +1961,28 @@ export function measureCellWidth(
   cell: HTMLElement,
   span: HTMLSpanElement,
   fudge = 1,
+): number;
+```
+
+Source: `packages/react-data-table/src/utils/row-position.ts`
+
+```tsx
+export function rowPosition(table: Table<unknown>, row: Row<unknown>): number;
+```
+
+Source: `packages/react-data-table/src/utils/row-position.ts`
+
+```tsx
+export function pageOffset(table: Table<unknown>): number;
+```
+
+Source: `packages/react-data-table/src/utils/row-position.ts`
+
+```tsx
+export function totalRowCount(
+  table: Table<unknown>,
+  mode: "client" | "server",
+  rowCount: number | undefined,
 ): number;
 ```
 
@@ -2145,11 +2194,13 @@ export function useDataTableVirtualizer({
 - `packages/react-data-table/src/use-data-table.ts`
 - `packages/react-data-table/src/use-keyboard-grid-nav.ts`
 - `packages/react-data-table/src/utils/announce.tsx`
+- `packages/react-data-table/src/utils/column-label.ts`
 - `packages/react-data-table/src/utils/columns.ts`
 - `packages/react-data-table/src/utils/compose-refs.ts`
 - `packages/react-data-table/src/utils/css-vars.ts`
 - `packages/react-data-table/src/utils/data-attrs.ts`
 - `packages/react-data-table/src/utils/measure-cell.ts`
+- `packages/react-data-table/src/utils/row-position.ts`
 - `packages/react-data-table/src/utils/scroll-sync.ts`
 - `packages/react-data-table/src/utils/sticky.ts`
 - `packages/react-data-table/src/utils/use-scroll-drag.ts`

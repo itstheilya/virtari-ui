@@ -32,6 +32,7 @@ export function CheckboxGroup({
   children,
   ref,
   id: idProp,
+  "aria-describedby": ariaDescribedBy,
   ...rest
 }: CheckboxGroupProps) {
   const reactId = useId();
@@ -59,7 +60,7 @@ export function CheckboxGroup({
         id={groupId}
         role="group"
         aria-labelledby={label ? labelId : undefined}
-        aria-describedby={describedBy}
+        aria-describedby={[ariaDescribedBy, describedBy].filter(Boolean).join(" ") || undefined}
         aria-invalid={hasError || undefined}
         aria-required={required || undefined}
         aria-disabled={disabled || undefined}

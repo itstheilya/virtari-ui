@@ -99,8 +99,9 @@
     z-index: var(--header-z-bottom);
   }
 
-  /* Smart — hide on scroll-down (translate up), show on scroll-up */
-  .vds-header__row[data-sticky="smart"][data-hidden="true"] {
+  /* Smart — hide on scroll-down (translate up), show on scroll-up.
+     Keyboard focus reveals smart and collapsed rows so it is never hidden. */
+  .vds-header__row[data-sticky="smart"][data-hidden="true"]:not(:has(:focus-visible)) {
     transform: translateY(-100%);
     pointer-events: none;
   }
@@ -109,10 +110,10 @@
   .vds-header__row[data-sticky="collapse"] {
     overflow: hidden;
   }
-  .vds-header__row[data-sticky="collapse"][data-collapsed="true"] {
+  .vds-header__row[data-sticky="collapse"][data-collapsed="true"]:not(:has(:focus-visible)) {
     --row-border-block-end: 0;
   }
-  .vds-header__row[data-sticky="collapse"][data-collapsed="true"]
+  .vds-header__row[data-sticky="collapse"][data-collapsed="true"]:not(:has(:focus-visible))
     > .vds-header__row-inner {
     block-size: 0;
     padding-block: 0;

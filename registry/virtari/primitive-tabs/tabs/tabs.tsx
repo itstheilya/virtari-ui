@@ -8,6 +8,7 @@ import * as RovingFocusGroup from '../roving-focus';
 import { useDirection } from '../direction';
 import { useControllableState } from '../use-controllable-state';
 import { useId } from '../id';
+import { useLayoutEffect } from '../use-layout-effect';
 
 import type { Scope } from '../context';
 
@@ -30,6 +31,8 @@ type TabsContextValue = {
   orientation?: TabsProps['orientation'];
   dir?: TabsProps['dir'];
   activationMode?: TabsProps['activationMode'];
+  panels: readonly string[];
+  onPanelMount(value: string): () => void;
 };
 
 const [TabsProvider, useTabsContext] = createTabsContext<TabsContextValue>(TABS_NAME);
@@ -80,6 +83,15 @@ const Tabs = React.forwardRef<TabsElement, TabsProps>(
       defaultProp: defaultValue ?? '',
       caller: TABS_NAME,
     });
+    const [panels, setPanels] = React.useState<readonly string[]>([]);
+    const onPanelMount = React.useCallback((panel: string) => {
+      setPanels((prev) => [...prev, panel]);
+      return () =>
+        setPanels((prev) => {
+          const index = prev.indexOf(panel);
+          return prev.filter((_, i) => i !== index);
+        });
+    }, []);
 
     return (
       <TabsProvider
@@ -90,6 +102,8 @@ const Tabs = React.forwardRef<TabsElement, TabsProps>(
         orientation={orientation}
         dir={direction}
         activationMode={activationMode}
+        panels={panels}
+        onPanelMount={onPanelMount}
       >
         <Primitive.div
           dir={direction}
@@ -172,7 +186,8 @@ const TabsTrigger = React.forwardRef<TabsTriggerElement, TabsTriggerProps>(
           type="button"
           role="tab"
           aria-selected={isSelected}
-          aria-controls={contentId}
+          // Tabs may switch content outside the root, so only reference panels that exist.
+          aria-controls={context.panels.includes(value) ? contentId : undefined}
           data-state={isSelected ? 'active' : 'inactive'}
           data-disabled={disabled ? '' : undefined}
           disabled={disabled}
@@ -190,6 +205,7 @@ const TabsTrigger = React.forwardRef<TabsTriggerElement, TabsTriggerProps>(
             }
           })}
           onKeyDown={composeEventHandlers(props.onKeyDown, (event) => {
+            if (event.target !== event.currentTarget) return;
             if ([' ', 'Enter'].includes(event.key)) context.onValueChange(value);
           })}
           onFocus={composeEventHandlers(props.onFocus, () => {
@@ -233,6 +249,9 @@ const TabsContent = React.forwardRef<TabsContentElement, TabsContentProps>(
     const contentId = makeContentId(context.baseId, value);
     const isSelected = value === context.value;
     const isMountAnimationPreventedRef = React.useRef(isSelected);
+    const { onPanelMount } = context;
+
+    useLayoutEffect(() => onPanelMount(value), [onPanelMount, value]);
 
     React.useEffect(() => {
       const rAF = requestAnimationFrame(() => (isMountAnimationPreventedRef.current = false));
@@ -269,12 +288,17 @@ TabsContent.displayName = CONTENT_NAME;
 
 /* ---------------------------------------------------------------------------------------------- */
 
+/** ID references are space separated, so an ID must not contain whitespace. */
+function toIdPart(value: string) {
+  return value.replace(/\s/g, encodeURIComponent);
+}
+
 function makeTriggerId(baseId: string, value: string) {
-  return `${baseId}-trigger-${value}`;
+  return `${baseId}-trigger-${toIdPart(value)}`;
 }
 
 function makeContentId(baseId: string, value: string) {
-  return `${baseId}-content-${value}`;
+  return `${baseId}-content-${toIdPart(value)}`;
 }
 
 const Root = Tabs;

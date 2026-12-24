@@ -137,8 +137,8 @@ export function Table({
       >
         <table
           ref={tableRef}
-          className="vds-table__element"
           {...tableProps}
+          className={cn("vds-table__element", tableProps?.className)}
         >
           {children}
         </table>
@@ -279,7 +279,8 @@ export function TableHead({
   const handleKeyDown = sortable
     ? (e: React.KeyboardEvent<HTMLTableCellElement>) => {
         onKeyDown?.(e);
-        if (e.defaultPrevented) return;
+        /* Keys pressed in a nested control belong to that control. */
+        if (e.defaultPrevented || e.target !== e.currentTarget) return;
         if (e.key === "Enter" || e.key === " ") {
           e.preventDefault();
           (e.currentTarget as HTMLElement).click();

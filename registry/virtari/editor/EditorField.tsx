@@ -50,6 +50,7 @@ export function EditorField({
   id,
   readOnly,
   "aria-describedby": ariaDescribedBy,
+  "aria-labelledby": ariaLabelledBy,
   "aria-invalid": ariaInvalid,
   ...props
 }: EditorFieldProps) {
@@ -97,7 +98,7 @@ export function EditorField({
         readOnly={readOnly}
         className={editorClassName}
         style={editorStyle}
-        aria-labelledby={labelId}
+        aria-labelledby={ariaLabelledBy ?? labelId}
         aria-describedby={describedBy}
         aria-invalid={resolvedInvalid || undefined}
       />

@@ -5,6 +5,7 @@ import {
   useRef,
   useId,
   type KeyboardEvent,
+  type ChangeEvent,
   type ClipboardEvent,
   type Ref,
   type InputHTMLAttributes,
@@ -79,11 +80,22 @@ export const TagInput = forwardRef<HTMLInputElement, TagInputProps>(function Tag
       event.preventDefault(); removeTag(value.length - 1);
     }
   };
+  const splitTags = (text: string) => {
+    const escaped = delimiters.filter(Boolean).map(d => d.replace(/[.*+?^$\{\}()|[\]\\]/g, "\\$&"));
+    return text.split(new RegExp(escaped.concat(["\\r?\\n"]).join("|")));
+  };
+  // Touch keyboards and dropped text can insert a delimiter without a usable keydown.
+  const handleChange = (event: ChangeEvent<HTMLInputElement>) => {
+    if ((event.nativeEvent as InputEvent).isComposing) return;
+    const parts = splitTags(event.currentTarget.value);
+    if (parts.length < 2) return;
+    const draft = parts.pop() ?? "";
+    event.currentTarget.value = addTags(parts) ? draft : parts.join("") + draft;
+  };
   const handlePaste = (event: ClipboardEvent<HTMLInputElement>) => {
     onPaste?.(event);
     if (event.defaultPrevented || disabled || readOnly || isAtMax) return;
-    const escaped = delimiters.filter(Boolean).map(d => d.replace(/[.*+?^$\{\}()|[\]\\]/g, "\\$&"));
-    const parts = event.clipboardData.getData("text").split(new RegExp(escaped.concat(["\\r?\\n"]).join("|")));
+    const parts = splitTags(event.clipboardData.getData("text"));
     if (parts.length > 1) { event.preventDefault(); addTags(parts); }
   };
   return <div className={cn("vds-tag-input", className)} data-size={size}
@@ -99,7 +111,7 @@ export const TagInput = forwardRef<HTMLInputElement, TagInputProps>(function Tag
       disabled={disabled} readOnly={readOnly || isAtMax} required={required && value.length === 0}
       aria-invalid={invalid || rest["aria-invalid"] || undefined}
       placeholder={value.length === 0 ? placeholder : undefined}
-      onKeyDown={handleKeyDown} onPaste={handlePaste} autoComplete={rest.autoComplete ?? "off"}/>
+      onChange={handleChange} onKeyDown={handleKeyDown} onPaste={handlePaste} autoComplete={rest.autoComplete ?? "off"}/>
     {name ? value.map((tag,i)=><input key={i} type="hidden" name={name} form={form} value={tag} disabled={disabled}/>) : null}
   </div>;
 });

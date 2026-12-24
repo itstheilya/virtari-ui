@@ -203,7 +203,9 @@ export function formatOklch(color: Oklch) {
   const mapped = gamutMap({ l, c: color.c, h });
   // Flooring chroma keeps the serialized, rounded value on the in-gamut side
   // of the boundary found by the binary search.
-  const c = Math.floor(mapped.c * 10_000) / 10_000;
+  // The epsilon keeps values that are already rounded from losing a step to
+  // floating-point error each time they are parsed and formatted again.
+  const c = Math.floor(mapped.c * 10_000 + 1e-6) / 10_000;
   return `oklch(${l} ${c} ${h})`;
 }
 
@@ -223,10 +225,16 @@ export function generateNeutralScale(theme: ThemeName = "light", options: Neutra
   return toScale(values);
 }
 
+/** Matches the chroma below which rgbToOklch reports no hue. */
+function isAchromatic(color: Oklch) {
+  return color.c < 0.00001;
+}
+
 export function generateColorScale(seed: string, theme: ThemeName = "light", role: ColorScaleRole = "primary"): ColorScale {
   const source = rgbToOklch(parseHex(seed));
   const { lightness, chroma: chromaCurve } = SCALE_CURVES[role][theme];
-  const peak = Math.max(0.045, source.c);
+  // A gray seed has no hue, so the minimum chroma would tint its scale red.
+  const peak = isAchromatic(source) ? 0 : Math.max(0.045, source.c);
   return toScale(lightness.map((l, index) => formatOklch({ l, c: peak * chromaCurve[index], h: source.h })));
 }
 
@@ -261,6 +269,14 @@ function hueDistance(a: number, b: number) {
 export function recommendNeutralPalette(primary: string, accent?: string): NeutralRecommendation {
   const primaryColor = rgbToOklch(parseHex(primary));
   if (!accent) {
+    if (isAchromatic(primaryColor)) {
+      return {
+        hue: 0,
+        chroma: 0,
+        relationship: "single-brand",
+        description: "Pure gray, matching a primary color without a hue.",
+      };
+    }
     return {
       hue: round(primaryColor.h, 1),
       chroma: round(clamp(0.008 + primaryColor.c * 0.035, 0.008, 0.018), 3),

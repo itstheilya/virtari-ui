@@ -1,8 +1,6 @@
 import {
   type ComponentPropsWithoutRef,
   type ComponentRef,
-  type ForwardedRef,
-  type MutableRefObject,
   type ReactNode,
   forwardRef,
   useCallback,
@@ -13,7 +11,7 @@ import {
   useState,
 } from "react";
 import * as DialogPrimitive from "../../lib/primitives/dialog";
-import { cn } from "../../lib/utils";
+import { cn, useComposedRefs } from "../../lib/utils";
 import { DrawerProvider, useDrawerContext } from "./DrawerContext";
 import { useDrawerDrag } from "./useDrawerDrag";
 import {
@@ -85,16 +83,6 @@ function composeHandlers<E>(
     const prevented = typeof event === "object" && event !== null && "defaultPrevented" in event &&
       Boolean((event as { defaultPrevented?: boolean }).defaultPrevented);
     if (!prevented) internal(event);
-  };
-}
-
-function mergeRefs<T>(...refs: Array<ForwardedRef<T> | undefined>) {
-  return (node: T | null) => {
-    for (const ref of refs) {
-      if (!ref) continue;
-      if (typeof ref === "function") ref(node);
-      else (ref as MutableRefObject<T | null>).current = node;
-    }
   };
 }
 
@@ -451,10 +439,11 @@ export const DrawerOverlay = forwardRef<
   DrawerOverlayProps
 >(function DrawerOverlay({ className, ...props }, forwardedRef) {
   const { overlayRef, open, activeSnapPoint, minimizedSize } = useDrawerContext();
+  const composedRef = useComposedRefs(overlayRef, forwardedRef);
   const overlayVisible = open && (minimizedSize === undefined || activeSnapPoint !== minimizedSize);
   return (
     <DialogPrimitive.Overlay
-      ref={mergeRefs(overlayRef, forwardedRef)}
+      ref={composedRef}
       className={cn("vds-drawer-overlay", className)}
       data-open={overlayVisible || undefined}
       {...props}
@@ -528,6 +517,7 @@ export const DrawerContent = forwardRef<
     snapSkipThreshold,
   } = useDrawerContext();
 
+  const composedRef = useComposedRefs(contentRef, forwardedRef);
   const [layout, setLayout] = useState<DrawerLayout>({
     totalSize: 0,
     snaps: [],
@@ -1237,15 +1227,18 @@ export const DrawerContent = forwardRef<
     }
   }, [applySize, dragging, flushPendingSize, layout.totalSize, open, present, setAnimated, settleToSnap]);
 
+  // Runs when the drawer finishes closing and when it unmounts while open.
   useEffect(() => {
-    if (present) return;
-    const wrapperEl = getWrapperEl();
-    if (!wrapperEl) return;
-    wrapperEl.style.transition = "";
-    wrapperEl.style.transform = "";
-    wrapperEl.style.borderRadius = "";
-    wrapperEl.style.transformOrigin = "";
-  }, [present]);
+    if (!present || !scaleBackground) return;
+    return () => {
+      const wrapperEl = getWrapperEl();
+      if (!wrapperEl) return;
+      wrapperEl.style.transition = "";
+      wrapperEl.style.transform = "";
+      wrapperEl.style.borderRadius = "";
+      wrapperEl.style.transformOrigin = "";
+    };
+  }, [present, scaleBackground]);
 
   const drag = useDrawerDrag({
     direction,
@@ -1321,7 +1314,7 @@ export const DrawerContent = forwardRef<
       <DrawerOverlay forceMount={present ? true : undefined} />
       <DialogPrimitive.Content
         forceMount={present ? true : undefined}
-        ref={mergeRefs(contentRef, forwardedRef)}
+        ref={composedRef}
         className={cn("vds-drawer-content", className)}
         data-direction={direction}
         data-open={open || undefined}
@@ -1383,6 +1376,7 @@ export const DrawerHandle = forwardRef<HTMLDivElement, DrawerHandleProps>(functi
   } = useDrawerContext();
   const minimized = minimizedSize !== undefined && activeSnapPoint === minimizedSize;
   const resolvedPlacement = placement ?? indicator;
+  const composedRef = useComposedRefs(handleRef, forwardedRef);
 
   useLayoutEffect(() => {
     setMountedIndicator(resolvedPlacement);
@@ -1395,7 +1389,7 @@ export const DrawerHandle = forwardRef<HTMLDivElement, DrawerHandleProps>(functi
 
   return (
     <div
-      ref={mergeRefs(handleRef, forwardedRef)}
+      ref={composedRef}
       className={cn("vds-drawer-handle", className)}
       data-direction={direction}
       data-placement={resolvedPlacement}
@@ -1417,9 +1411,10 @@ export const DrawerHeader = forwardRef<HTMLDivElement, DrawerHeaderProps>(functi
   forwardedRef,
 ) {
   const { headerRef, headerVariant } = useDrawerContext();
+  const composedRef = useComposedRefs(headerRef, forwardedRef);
   return (
     <div
-      ref={mergeRefs(headerRef, forwardedRef)}
+      ref={composedRef}
       className={cn("vds-drawer-header", className)}
       data-variant={variant ?? headerVariant}
       {...props}
@@ -1466,9 +1461,10 @@ export const DrawerBody = forwardRef<HTMLDivElement, DrawerBodyProps>(function D
   forwardedRef,
 ) {
   const { bodyRef } = useDrawerContext();
+  const composedRef = useComposedRefs(bodyRef, forwardedRef);
   return (
     <div
-      ref={mergeRefs(bodyRef, forwardedRef)}
+      ref={composedRef}
       className={cn("vds-drawer-body", className)}
       data-vds-drawer-scroll-region=""
       {...props}

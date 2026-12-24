@@ -95,6 +95,10 @@ const Slider = React.forwardRef<SliderElement, SliderProps>(
     } = props;
     const thumbRefs = React.useRef<SliderContextValue['thumbs']>(new Set());
     const valueIndexToChangeRef = React.useRef<number>(0);
+    const isResettingRef = React.useRef(false);
+    const rootRef = React.useRef<HTMLSpanElement>(null);
+    const composedRefs = useComposedRefs(forwardedRef, rootRef);
+    const initialValuesRef = React.useRef(defaultValue);
     const isHorizontal = orientation === 'horizontal';
     const SliderOrientation = isHorizontal ? SliderHorizontal : SliderVertical;
 
@@ -103,11 +107,34 @@ const Slider = React.forwardRef<SliderElement, SliderProps>(
       defaultProp: defaultValue,
       onChange: (value) => {
         const thumbs = [...thumbRefs.current];
-        thumbs[valueIndexToChangeRef.current]?.focus();
+        if (!isResettingRef.current) thumbs[valueIndexToChangeRef.current]?.focus();
+        isResettingRef.current = false;
         onValueChange(value);
       },
     });
     const valuesBeforeSlideStartRef = React.useRef(values);
+
+    // Reset is cancelable, so read cancellation after dispatch. Controlled values stay
+    // with the consumer.
+    const isControlled = value !== undefined;
+    React.useEffect(() => {
+      const owner = form
+        ? rootRef.current?.ownerDocument.getElementById(form)
+        : rootRef.current?.closest('form');
+      if (!owner || isControlled) return;
+      const reset = (event: Event) => {
+        queueMicrotask(() => {
+          if (event.defaultPrevented) return;
+          setValues((prevValues = []) => {
+            const hasChanged = String(prevValues) !== String(initialValuesRef.current);
+            isResettingRef.current = hasChanged;
+            return hasChanged ? initialValuesRef.current : prevValues;
+          });
+        });
+      };
+      owner.addEventListener('reset', reset);
+      return () => owner.removeEventListener('reset', reset);
+    }, [form, isControlled, setValues]);
 
     function handleSlideStart(value: number) {
       const closestIndex = getClosestValueIndex(values, value);
@@ -162,7 +189,7 @@ const Slider = React.forwardRef<SliderElement, SliderProps>(
               aria-disabled={disabled}
               data-disabled={disabled ? '' : undefined}
               {...sliderProps}
-              ref={forwardedRef}
+              ref={composedRefs}
               onPointerDown={composeEventHandlers(sliderProps.onPointerDown, () => {
                 if (!disabled) valuesBeforeSlideStartRef.current = values;
               })}
@@ -249,7 +276,7 @@ const SliderHorizontal = React.forwardRef<SliderHorizontalElement, SliderHorizon
       ...sliderProps
     } = props;
     const [slider, setSlider] = React.useState<SliderImplElement | null>(null);
-    const composedRefs = useComposedRefs(forwardedRef, (node) => setSlider(node));
+    const composedRefs = useComposedRefs(forwardedRef, setSlider);
     const rectRef = React.useRef<DOMRect>(undefined);
     const direction = useDirection(dir);
     const isDirectionLTR = direction === 'ltr';
@@ -537,7 +564,7 @@ const SliderThumb = React.forwardRef<SliderThumbElement, SliderThumbProps>(
   (props: ScopedProps<SliderThumbProps>, forwardedRef) => {
     const getItems = useCollection(props.__scopeSlider);
     const [thumb, setThumb] = React.useState<SliderThumbImplElement | null>(null);
-    const composedRefs = useComposedRefs(forwardedRef, (node) => setThumb(node));
+    const composedRefs = useComposedRefs(forwardedRef, setThumb);
     const index = React.useMemo(
       () => (thumb ? getItems().findIndex((item) => item.ref.current === thumb) : -1),
       [getItems, thumb]
@@ -558,7 +585,7 @@ const SliderThumbImpl = React.forwardRef<SliderThumbImplElement, SliderThumbImpl
     const context = useSliderContext(THUMB_NAME, __scopeSlider);
     const orientation = useSliderOrientationContext(THUMB_NAME, __scopeSlider);
     const [thumb, setThumb] = React.useState<HTMLSpanElement | null>(null);
-    const composedRefs = useComposedRefs(forwardedRef, (node) => setThumb(node));
+    const composedRefs = useComposedRefs(forwardedRef, setThumb);
     // We set this to true by default so that events bubble to forms without JS (SSR)
     const isFormControl = thumb ? context.form || !!thumb.closest('form') : true;
     const size = useSize(thumb);

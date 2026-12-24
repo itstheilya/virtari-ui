@@ -116,6 +116,8 @@ export interface NavContextValue {
    *     collapsed rail can't meaningfully host an inline (accordion) expansion.
    */
   collapsed: boolean;
+  /** Resolved text direction, used to place and mark up portaled submenus. */
+  direction?: "ltr" | "rtl";
 }
 ```
 
@@ -608,6 +610,7 @@ Source: `packages/react-nav/src/useSubmenu.ts`
 export function useSubmenu({
   mode,
   orientation,
+  direction,
   open: openProp,
   onOpenChange,
   placement,

@@ -32,17 +32,17 @@ export const SelectFilter = forwardRef<HTMLSelectElement, SelectFilterProps>(
     const { value, setValue } = useColumnFilter<string | string[]>(column);
 
     /* Auto-derive options from faceted unique values when none provided. */
+    const facet = options ? undefined : column.getFacetedUniqueValues();
     const resolvedOptions = useMemo<SelectFilterOption[]>(() => {
       if (options) {
         return options.map((o) =>
           typeof o === "string" ? { value: o, label: o } : o,
         );
       }
-      const facet = column.getFacetedUniqueValues();
-      return Array.from(facet.keys())
+      return Array.from(facet?.keys() ?? [])
         .filter((k) => k != null && k !== "")
         .map((k) => ({ value: String(k), label: String(k) }));
-    }, [options, column]);
+    }, [options, facet]);
 
     return (
       <select

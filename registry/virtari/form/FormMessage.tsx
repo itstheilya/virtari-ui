@@ -1,7 +1,8 @@
-import { forwardRef } from "react";
+import { forwardRef, useContext, useEffect } from "react";
 import type { HTMLAttributes, ReactNode } from "react";
 import { cn } from "../../lib/utils";
 
+import { FormItemContext } from "./context";
 import { useFormField } from "./use-form-field";
 
 export interface FormMessageProps
@@ -14,14 +15,20 @@ export interface FormMessageProps
 }
 
 export const FormMessage = forwardRef<HTMLParagraphElement, FormMessageProps>(
-  function FormMessage({ className, children, ...props }, ref) {
+  function FormMessage({ className, children, id, ...props }, ref) {
     const { error, formMessageId } = useFormField();
+    const messageId = id ?? formMessageId;
+    const register = useContext(FormItemContext)?.setMessageId;
+    useEffect(() => {
+      register?.(messageId);
+      return () => register?.(undefined);
+    }, [messageId, register]);
     const body = children ?? (error?.message ? String(error.message) : null);
     const hasBody = Boolean(body);
     return (
       <p
         ref={ref}
-        id={formMessageId}
+        id={messageId}
         role={hasBody ? "alert" : undefined}
         aria-hidden={hasBody ? undefined : true}
         data-visible={hasBody ? "" : undefined}

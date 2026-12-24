@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
-import { Editor as SlateEditor } from "slate";
+import { Editor as SlateEditor, Transforms } from "slate";
 import { useYooptaEditor, Blocks } from "@yoopta/editor";
 import {
   Popover,
@@ -98,20 +98,19 @@ export function SlashMenu() {
       const slate = Blocks.getBlockSlate(editor, { id: s.blockId });
       if (slate && slate.selection) {
         try {
-          const start = SlateEditor.start(slate, []);
           const focus = slate.selection.anchor;
-          const fullText = SlateEditor.string(slate, { anchor: start, focus });
-          const slashIdx = fullText.lastIndexOf("/");
+          const textBefore = SlateEditor.string(slate, {
+            anchor: SlateEditor.start(slate, []),
+            focus,
+          });
+          const slashIdx = textBefore.lastIndexOf("/");
           if (slashIdx >= 0) {
-            const before = fullText.slice(0, slashIdx);
-            slate.selection = {
-              anchor: SlateEditor.end(slate, []),
-              focus: SlateEditor.end(slate, []),
-            };
-            slate.deleteBackward("character");
-            for (let i = 0; i < fullText.length - before.length - 1; i++) {
-              slate.deleteBackward("character");
-            }
+            Transforms.delete(slate, {
+              at: focus,
+              distance: textBefore.length - slashIdx,
+              unit: "character",
+              reverse: true,
+            });
           }
         } catch {
           /* ignore — fall through to toggle */
@@ -125,7 +124,7 @@ export function SlashMenu() {
 
   const onKeyDown = useCallback(
     (e: KeyboardEvent) => {
-      if (!stateRef.current) return;
+      if (!stateRef.current || items.length === 0) return;
       if (e.key === "ArrowDown") {
         e.preventDefault();
         setActiveIndex((i) => Math.min(i + 1, items.length - 1));
@@ -177,7 +176,7 @@ export function SlashMenu() {
           if (target && editor.refElement?.contains(target)) e.preventDefault();
         }}
       >
-        <div className="vds-yoo-action-menu-list" role="listbox">
+        <div className="vds-yoo-action-menu-list" role="listbox" aria-label="Insert block">
           {items.map((it, i) => (
             <button
               key={it.type}

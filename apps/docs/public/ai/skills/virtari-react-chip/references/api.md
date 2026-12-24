@@ -145,6 +145,7 @@ export function ChipRemove({
   type,
   "aria-label": ariaLabel,
   children,
+  disabled,
   ref,
   ...props
 }: ChipRemoveProps);

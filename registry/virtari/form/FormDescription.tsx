@@ -1,7 +1,8 @@
-import { forwardRef } from "react";
+import { forwardRef, useContext, useEffect } from "react";
 import type { HTMLAttributes } from "react";
 import { cn } from "../../lib/utils";
 
+import { FormItemContext } from "./context";
 import { useFormField } from "./use-form-field";
 
 export interface FormDescriptionProps
@@ -10,12 +11,18 @@ export interface FormDescriptionProps
 export const FormDescription = forwardRef<
   HTMLParagraphElement,
   FormDescriptionProps
->(function FormDescription({ className, ...props }, ref) {
+>(function FormDescription({ className, id, ...props }, ref) {
   const { formDescriptionId } = useFormField();
+  const descriptionId = id ?? formDescriptionId;
+  const register = useContext(FormItemContext)?.setDescriptionId;
+  useEffect(() => {
+    register?.(descriptionId);
+    return () => register?.(undefined);
+  }, [descriptionId, register]);
   return (
     <p
       ref={ref}
-      id={formDescriptionId}
+      id={descriptionId}
       className={cn("vds-form-item-description", className)}
       {...props}
     />

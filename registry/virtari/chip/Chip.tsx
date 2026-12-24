@@ -1,5 +1,5 @@
 import { cn, controlText } from "../../lib/utils";
-import { cloneElement, isValidElement, type ReactNode, type Ref } from "react";
+import { cloneElement, createContext, isValidElement, useContext, type ReactNode, type Ref } from "react";
 import { Slot } from "../../lib/primitives/slot";
 
 /* ── Types ── */
@@ -15,6 +15,8 @@ export type ChipSize = "sm" | "md" | "lg";
 export type ChipAppearance = "soft" | "solid" | "outline";
 
 /* ── Chip ── */
+
+const ChipDisabledContext = createContext(false);
 
 export interface ChipProps extends React.HTMLAttributes<HTMLSpanElement> {
   variant?: ChipVariant;
@@ -41,6 +43,7 @@ export function Chip({
   const Comp = asChild ? Slot : "span";
 
   return (
+    <ChipDisabledContext.Provider value={disabled}>
     <Comp
       ref={ref}
       className={cn("vds-chip", className)}
@@ -50,9 +53,10 @@ export function Chip({
       data-interactive={interactive ? "true" : undefined}
       aria-disabled={disabled || undefined}
       {...props}
-    >{asChild && isValidElement<{children?: ReactNode}>(children)
-      ? cloneElement(children, {}, controlText(children.props.children))
+    >{asChild && isValidElement<{children?: ReactNode; disabled?: boolean}>(children)
+      ? cloneElement(children, disabled && children.type === "button" ? { disabled: true } : {}, controlText(children.props.children))
       : asChild ? children : controlText(children)}</Comp>
+    </ChipDisabledContext.Provider>
   );
 }
 
@@ -111,9 +115,11 @@ export function ChipRemove({
   type,
   "aria-label": ariaLabel,
   children,
+  disabled,
   ref,
   ...props
 }: ChipRemoveProps) {
+  const chipDisabled = useContext(ChipDisabledContext);
   const Comp = asChild ? Slot : "button";
 
   return (
@@ -122,6 +128,7 @@ export function ChipRemove({
       type={asChild ? undefined : (type ?? "button")}
       className={cn("vds-chip-remove", className)}
       aria-label={ariaLabel ?? "Remove"}
+      disabled={disabled ?? (asChild ? undefined : chipDisabled || undefined)}
       {...props}
     >
       {children ?? (

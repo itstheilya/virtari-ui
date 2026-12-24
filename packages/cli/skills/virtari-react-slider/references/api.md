@@ -32,6 +32,8 @@ Source: `packages/react-slider/src/Slider.tsx`
 ```tsx
 export interface SliderProps
   extends React.ComponentPropsWithoutRef<typeof SliderPrimitive.Root> {
+  /** Accessible name per thumb. A range defaults to "Minimum" and "Maximum". */
+  thumbLabels?: string[];
   ref?: Ref<ComponentRef<typeof SliderPrimitive.Root>>;
 }
 ```
@@ -48,6 +50,11 @@ export function Slider({
   max = 100,
   minStepsBetweenThumbs = 1,
   dir,
+  thumbLabels,
+  "aria-label": ariaLabel,
+  "aria-labelledby": ariaLabelledBy,
+  "aria-describedby": ariaDescribedBy,
+  "aria-valuetext": ariaValueText,
   ...props
 }: SliderProps);
 ```

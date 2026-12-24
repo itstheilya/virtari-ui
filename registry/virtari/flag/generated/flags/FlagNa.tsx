@@ -1,5 +1,5 @@
 // AUTO-GENERATED. DO NOT EDIT. Source: flag-icons/flags/4x3/na.svg
-import type { FC } from "react";
+import { useId, type FC } from "react";
 import { cn } from "../../../../lib/utils";
 import type { FlagCoreProps } from "../../Flag";
 
@@ -10,7 +10,10 @@ const FlagNa: FC<FlagCoreProps> = ({
   className,
   style,
   ...rest
-}) => (
+}) => {
+  const uid = `${useId().replace(/[^\w-]/g, "")}-`;
+
+  return (
   <svg
     xmlns="http://www.w3.org/2000/svg"
     viewBox="0 0 640 480"
@@ -27,11 +30,11 @@ const FlagNa: FC<FlagCoreProps> = ({
   >
     {title ? <title>{title}</title> : null}
     <defs>
-    <clipPath id="na-a">
+    <clipPath id={`${uid}na-a`}>
       <path fillOpacity=".7" d="M0 0h640v480H0z"/>
     </clipPath>
   </defs>
-  <g fillRule="evenodd" clipPath="url(#na-a)">
+  <g fillRule="evenodd" clipPath={`url(#${uid}na-a)`}>
     <path fill="#fff" d="M0 0h640v480H0z"/>
     <path fill="#3662a2" d="m-26.4.2.8 345.6L512.5 0z"/>
     <path fill="#38a100" d="M666.4 479.6 665 120.3 122.3 479.8l544-.2z"/>
@@ -41,6 +44,7 @@ const FlagNa: FC<FlagCoreProps> = ({
     <path fill="#ffe700" d="M222.3 112.4a36.5 36.5 0 1 1-73 0 36.5 36.5 0 0 1 73 0"/>
   </g>
   </svg>
-);
+  );
+};
 
 export default FlagNa;

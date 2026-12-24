@@ -100,6 +100,7 @@ export function NavSubmenu({
         <div
           ref={setFloatingRef}
           id={id}
+          dir={navCtx.direction}
           className={cn("vds-nav__submenu", className)}
           data-mode="popover"
           data-collapsed-root={navCtx.collapsed ? "true" : undefined}
@@ -221,6 +222,7 @@ export function NavMega({
         <div
           ref={setFloatingRef}
           id={id}
+          dir={navCtx.direction}
           className={cn("vds-nav__mega", className)}
           data-columns
           data-collapsed-root={navCtx.collapsed ? "true" : undefined}

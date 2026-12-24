@@ -35,8 +35,8 @@ All documentation sections importing this package (some demonstrate another pack
 - `bottom-nav/5` — Centre FAB; source `apps/docs/src/pages/BottomNavPage.tsx` lines 212–240.
 - `bottom-nav/6` — Floating + elevated; source `apps/docs/src/pages/BottomNavPage.tsx` lines 242–264.
 - `bottom-nav/7` — RTL; source `apps/docs/src/pages/BottomNavPage.tsx` lines 266–275.
-- `bottom-nav/8` — Playground; source `apps/docs/src/pages/BottomNavPage.tsx` lines 277–351.
-- `bottom-nav/9` — Usage; source `apps/docs/src/pages/BottomNavPage.tsx` lines 353–368.
+- `bottom-nav/8` — Playground; source `apps/docs/src/pages/BottomNavPage.tsx` lines 277–352.
+- `bottom-nav/9` — Usage; source `apps/docs/src/pages/BottomNavPage.tsx` lines 354–369.
 - `button/1` — Live playground; source `apps/docs/src/pages/ButtonPage.tsx` lines 214–316.
 - `button/2` — Variants; source `apps/docs/src/pages/ButtonPage.tsx` lines 322–354.
 - `button/3` — Colors; source `apps/docs/src/pages/ButtonPage.tsx` lines 360–380.
@@ -82,7 +82,7 @@ All documentation sections importing this package (some demonstrate another pack
 - `data-table/16` — Cell primitives library; source `apps/docs/src/pages/DataTablePage.tsx` lines 1177–1182.
 - `data-table/17` — Filter drawer (advanced); source `apps/docs/src/pages/DataTablePage.tsx` lines 1183–1188.
 - `data-table/18` — Customize view drawer; source `apps/docs/src/pages/DataTablePage.tsx` lines 1189–1194.
-- `data-table-users/page` — data-table-users page; source `apps/docs/src/pages/DataTableUsersPage.tsx` lines 1–1553.
+- `data-table-users/page` — data-table-users page; source `apps/docs/src/pages/DataTableUsersPage.tsx` lines 1–1554.
 - `dialog/1` — Overview; source `apps/docs/src/pages/DialogPage.tsx` lines 132–155.
 - `dialog/2` — Basic; source `apps/docs/src/pages/DialogPage.tsx` lines 163–186.
 - `dialog/3` — Anatomy; source `apps/docs/src/pages/DialogPage.tsx` lines 194–212.
@@ -122,10 +122,10 @@ All documentation sections importing this package (some demonstrate another pack
 - `drawer/18` — Playground; source `apps/docs/src/pages/DrawerPage.tsx` lines 1723–1728.
 - `drawer/19` — Installation & imports; source `apps/docs/src/pages/DrawerPage.tsx` lines 1730–1742.
 - `drawer/20` — API reference; source `apps/docs/src/pages/DrawerPage.tsx` lines 1744–1788.
-- `form/1` — Overview; source `apps/docs/src/pages/FormPage.tsx` lines 230–237.
-- `form/2` — Signup form; source `apps/docs/src/pages/FormPage.tsx` lines 239–244.
-- `form/3` — Mixed controls; source `apps/docs/src/pages/FormPage.tsx` lines 246–251.
-- `form/4` — Usage; source `apps/docs/src/pages/FormPage.tsx` lines 253–296.
+- `form/1` — Overview; source `apps/docs/src/pages/FormPage.tsx` lines 228–235.
+- `form/2` — Signup form; source `apps/docs/src/pages/FormPage.tsx` lines 237–242.
+- `form/3` — Mixed controls; source `apps/docs/src/pages/FormPage.tsx` lines 244–249.
+- `form/4` — Usage; source `apps/docs/src/pages/FormPage.tsx` lines 251–294.
 - `icons/1` — Browse; source `apps/docs/src/pages/IconsPage.tsx` lines 120–204.
 - `icons/2` — Grid; source `apps/docs/src/pages/IconsPage.tsx` lines 206–215.
 - `icons/3` — Usage; source `apps/docs/src/pages/IconsPage.tsx` lines 217–232.
@@ -144,10 +144,10 @@ All documentation sections importing this package (some demonstrate another pack
 - `select/13` — Combobox states; source `apps/docs/src/pages/SelectPage.tsx` lines 575–633.
 - `select/14` — Usage — Select; source `apps/docs/src/pages/SelectPage.tsx` lines 637–662.
 - `select/15` — Usage — Combobox; source `apps/docs/src/pages/SelectPage.tsx` lines 664–703.
-- `sizing/1` — Size System; source `apps/docs/src/pages/SizingPage.tsx` lines 30–42.
-- `sizing/2` — Height-Ramp Components; source `apps/docs/src/pages/SizingPage.tsx` lines 44–72.
-- `sizing/3` — Proportional Components; source `apps/docs/src/pages/SizingPage.tsx` lines 74–108.
-- `sizing/4` — Target size guidance; source `apps/docs/src/pages/SizingPage.tsx` lines 110–114.
+- `sizing/1` — Size System; source `apps/docs/src/pages/SizingPage.tsx` lines 30–43.
+- `sizing/2` — Height-Ramp Components; source `apps/docs/src/pages/SizingPage.tsx` lines 45–73.
+- `sizing/3` — Proportional Components; source `apps/docs/src/pages/SizingPage.tsx` lines 75–109.
+- `sizing/4` — Target size guidance; source `apps/docs/src/pages/SizingPage.tsx` lines 111–115.
 - `table/1` — Live playground; source `apps/docs/src/pages/TablePage.tsx` lines 168–246.
 - `table/2` — Variants; source `apps/docs/src/pages/TablePage.tsx` lines 303–317.
 - `table/3` — Row styles; source `apps/docs/src/pages/TablePage.tsx` lines 325–339.

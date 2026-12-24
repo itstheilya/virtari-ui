@@ -14,6 +14,10 @@
   .vds-calendar[data-dir="rtl"] {
     direction: rtl;
   }
+  /* Keeps cell order in step with the chevrons and arrow keys. */
+  .vds-calendar[data-dir="ltr"] {
+    direction: ltr;
+  }
 
   .vds-calendar[data-view="months"],
   .vds-calendar[data-view="years"] {

@@ -83,6 +83,7 @@ Source: `packages/react-progress/src/Progress.tsx`
 export function Progress({
   className,
   value,
+  max,
   color = "primary",
   variant,
   size = "md",

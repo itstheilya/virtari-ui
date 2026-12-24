@@ -553,6 +553,7 @@ publishing with OIDC.
         "itstheilya/virtari-ui/primitive-primitive#cli-v0.1.9",
         "itstheilya/virtari-ui/primitive-slot#cli-v0.1.9",
         "itstheilya/virtari-ui/primitive-use-controllable-state#cli-v0.1.9",
+        "itstheilya/virtari-ui/primitive-use-layout-effect#cli-v0.1.9",
         "itstheilya/virtari-ui/virtari-license#cli-v0.1.9"
       ],
       "dependencies": [
@@ -1081,6 +1082,7 @@ publishing with OIDC.
         "itstheilya/virtari-ui/primitive-primitive#cli-v0.1.9",
         "itstheilya/virtari-ui/primitive-use-callback-ref#cli-v0.1.9",
         "itstheilya/virtari-ui/primitive-use-controllable-state#cli-v0.1.9",
+        "itstheilya/virtari-ui/primitive-use-layout-effect#cli-v0.1.9",
         "itstheilya/virtari-ui/virtari-license#cli-v0.1.9"
       ],
       "files": [
@@ -1299,6 +1301,7 @@ publishing with OIDC.
         "itstheilya/virtari-ui/primitive-primitive#cli-v0.1.9",
         "itstheilya/virtari-ui/primitive-roving-focus#cli-v0.1.9",
         "itstheilya/virtari-ui/primitive-use-controllable-state#cli-v0.1.9",
+        "itstheilya/virtari-ui/primitive-use-layout-effect#cli-v0.1.9",
         "itstheilya/virtari-ui/virtari-license#cli-v0.1.9"
       ],
       "files": [
@@ -2830,6 +2833,11 @@ publishing with OIDC.
           "target": "~/src/virtari/components/data-table/utils/announce.tsx"
         },
         {
+          "path": "registry/virtari/data-table/utils/column-label.ts",
+          "type": "registry:file",
+          "target": "~/src/virtari/components/data-table/utils/column-label.ts"
+        },
+        {
           "path": "registry/virtari/data-table/utils/columns.ts",
           "type": "registry:file",
           "target": "~/src/virtari/components/data-table/utils/columns.ts"
@@ -2853,6 +2861,11 @@ publishing with OIDC.
           "path": "registry/virtari/data-table/utils/measure-cell.ts",
           "type": "registry:file",
           "target": "~/src/virtari/components/data-table/utils/measure-cell.ts"
+        },
+        {
+          "path": "registry/virtari/data-table/utils/row-position.ts",
+          "type": "registry:file",
+          "target": "~/src/virtari/components/data-table/utils/row-position.ts"
         },
         {
           "path": "registry/virtari/data-table/utils/scroll-sync.ts",
@@ -3013,6 +3026,11 @@ publishing with OIDC.
           "path": "registry/virtari/date-picker/index.ts",
           "type": "registry:file",
           "target": "~/src/virtari/components/date-picker/index.ts"
+        },
+        {
+          "path": "registry/virtari/date-picker/locale-scope.tsx",
+          "type": "registry:file",
+          "target": "~/src/virtari/components/date-picker/locale-scope.tsx"
         },
         {
           "path": "registry/virtari/date-picker/picker-overlay.tsx",
@@ -3357,6 +3375,11 @@ publishing with OIDC.
           "path": "registry/virtari/editor/index.ts",
           "type": "registry:file",
           "target": "~/src/virtari/components/editor/index.ts"
+        },
+        {
+          "path": "registry/virtari/editor/safe-url.ts",
+          "type": "registry:file",
+          "target": "~/src/virtari/components/editor/safe-url.ts"
         },
         {
           "path": "registry/virtari/editor/theme.ts",
@@ -6903,6 +6926,11 @@ publishing with OIDC.
           "target": "~/src/virtari/components/yoopta-editor/elements/CarouselElements.tsx"
         },
         {
+          "path": "registry/virtari/yoopta-editor/elements/EmbedElement.tsx",
+          "type": "registry:file",
+          "target": "~/src/virtari/components/yoopta-editor/elements/EmbedElement.tsx"
+        },
+        {
           "path": "registry/virtari/yoopta-editor/elements/FileElement.tsx",
           "type": "registry:file",
           "target": "~/src/virtari/components/yoopta-editor/elements/FileElement.tsx"
@@ -6913,9 +6941,19 @@ publishing with OIDC.
           "target": "~/src/virtari/components/yoopta-editor/elements/ImageElement.tsx"
         },
         {
+          "path": "registry/virtari/yoopta-editor/elements/LinkElement.tsx",
+          "type": "registry:file",
+          "target": "~/src/virtari/components/yoopta-editor/elements/LinkElement.tsx"
+        },
+        {
           "path": "registry/virtari/yoopta-editor/elements/MediaPicker.tsx",
           "type": "registry:file",
           "target": "~/src/virtari/components/yoopta-editor/elements/MediaPicker.tsx"
+        },
+        {
+          "path": "registry/virtari/yoopta-editor/elements/TableElement.tsx",
+          "type": "registry:file",
+          "target": "~/src/virtari/components/yoopta-editor/elements/TableElement.tsx"
         },
         {
           "path": "registry/virtari/yoopta-editor/elements/TabsElements.tsx",
@@ -6946,6 +6984,11 @@ publishing with OIDC.
           "path": "registry/virtari/yoopta-editor/plugins.ts",
           "type": "registry:file",
           "target": "~/src/virtari/components/yoopta-editor/plugins.ts"
+        },
+        {
+          "path": "registry/virtari/yoopta-editor/safe-url.ts",
+          "type": "registry:file",
+          "target": "~/src/virtari/components/yoopta-editor/safe-url.ts"
         },
         {
           "path": "registry/virtari/yoopta-editor/starter-content.ts",

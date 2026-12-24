@@ -30,6 +30,7 @@ import {
   useId,
   useMemo,
   useState,
+  useSyncExternalStore,
   type CSSProperties,
   type Ref,
 } from "react";
@@ -81,17 +82,28 @@ export interface LanguagePickerProps {
   className?: string;
   id?: string;
   style?: CSSProperties;
+  /** Accessible name of the trigger. Defaults to "Language" in the UI locale. */
+  "aria-label"?: string;
+  "aria-labelledby"?: string;
   ref?: Ref<HTMLDivElement>;
 }
 
-function resolveUiLocale(preferred?: "en" | "fa" | "ar"): "en" | "fa" | "ar" {
-  if (preferred) return preferred;
-  if (typeof document !== "undefined") {
-    const lang = (document.documentElement.getAttribute("lang") || "en").toLowerCase();
-    if (lang.startsWith("fa")) return "fa";
-    if (lang.startsWith("ar")) return "ar";
-  }
+type UiLocale = "en" | "fa" | "ar";
+
+function readDocumentLocale(): UiLocale {
+  const lang = (document.documentElement.getAttribute("lang") || "en").toLowerCase();
+  if (lang.startsWith("fa")) return "fa";
+  if (lang.startsWith("ar")) return "ar";
   return "en";
+}
+
+const subscribeNoop = () => () => {};
+const readServerLocale = (): UiLocale => "en";
+
+/** Hydrates with the server's copy before switching to the document language. */
+function useUiLocale(preferred?: UiLocale): UiLocale {
+  const detected = useSyncExternalStore(subscribeNoop, readDocumentLocale, readServerLocale);
+  return preferred ?? detected;
 }
 
 function ordered(
@@ -235,9 +247,12 @@ export function LanguagePicker({
   className,
   id,
   style,
+  "aria-label": ariaLabel,
+  "aria-labelledby": ariaLabelledBy,
   ref,
 }: LanguagePickerProps) {
-  const ui = resolveUiLocale(uiLocale);
+  const ui = useUiLocale(uiLocale);
+  const accessibleLabel = ariaLabel ?? (ariaLabelledBy ? undefined : languageLabelFor(ui));
   const [uncontrolledValue, setUncontrolledValue] = useState<LocaleTag>(() => defaultValue ?? "");
   const selectedValue = value !== undefined ? value : uncontrolledValue;
   const selectedEntry = useMemo(() => resolveLanguageEntry(selectedValue), [selectedValue]);
@@ -267,6 +282,11 @@ export function LanguagePicker({
     () => source.map(toItemData),
     [source],
   );
+
+  // A regional tag without its own entry selects its base language, like LanguageLabel.
+  const pickerValue = items.some((item) => item.value === selectedValue)
+    ? selectedValue
+    : (selectedEntry?.locale ?? selectedValue);
 
   const commitValue = useCallback(
     (next: LocaleTag) => {
@@ -359,6 +379,12 @@ export function LanguagePicker({
           data-appearance={appearance}
           data-state={drawerOpen ? "open" : "closed"}
           data-placeholder={!selectedEntry ? "" : undefined}
+          aria-label={
+            accessibleLabel && selectedEntry
+              ? `${accessibleLabel}: ${selectedEntry.english || selectedEntry.native}`
+              : accessibleLabel
+          }
+          aria-labelledby={ariaLabelledBy}
           aria-haspopup="dialog"
           aria-expanded={drawerOpen}
           aria-controls={drawerOpen ? drawerListId : undefined}
@@ -421,6 +447,7 @@ export function LanguagePicker({
                   autoComplete="off"
                   spellCheck={false}
                   className="vds-combobox-input"
+                  aria-label={searchPlaceholderFor(ui)}
                   placeholder={searchPlaceholderFor(ui)}
                   value={drawerQuery}
                   onChange={(event) => setDrawerQuery(event.target.value)}
@@ -431,7 +458,7 @@ export function LanguagePicker({
               <div
                 id={drawerListId}
                 role="listbox"
-                aria-labelledby={drawerSearchId}
+                aria-label={languageLabelFor(ui)}
                 className="vds-language-picker-drawer-options"
               >
                 {filteredDrawerItems.length > 0 ? (
@@ -498,7 +525,7 @@ export function LanguagePicker({
     >
       <Combobox
         items={items}
-        value={selectedValue}
+        value={pickerValue}
         onValueChange={handlePopoverChange}
         size={size}
         appearance={appearance}
@@ -508,6 +535,8 @@ export function LanguagePicker({
         filter={filter}
       >
         <ComboboxTrigger
+          aria-label={accessibleLabel}
+          aria-labelledby={ariaLabelledBy}
           placeholder={placeholder ?? placeholderFor(ui)}
           renderValue={renderTriggerValue}
         />
@@ -573,6 +602,11 @@ export function LanguagePickerOption({ entry, showNative = true }: LanguagePicke
   );
 }
 
+function languageLabelFor(ui: UiLocale): string {
+  if (ui === "fa") return "زبان";
+  if (ui === "ar") return "اللغة";
+  return "Language";
+}
 function placeholderFor(ui: "en" | "fa" | "ar"): string {
   if (ui === "fa") return "انتخاب زبان…";
   if (ui === "ar") return "اختر اللغة…";

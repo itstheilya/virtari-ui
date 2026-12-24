@@ -35,6 +35,8 @@ export function useScrollDrag(
     const el = ref.current;
     if (!el || !enabled) return;
 
+    let suppressClick = false;
+
     const isInteractive = (target: EventTarget | null): boolean => {
       if (!(target instanceof Element)) return false;
       return Boolean(
@@ -73,6 +75,7 @@ export function useScrollDrag(
     };
 
     const onPointerDown = (e: PointerEvent) => {
+      suppressClick = false;
       if (e.button !== 0) return;
       /* Applies to all pointer types (mouse/touch/pen) — a touch on the
        * resize handle must not start panning either. */
@@ -127,17 +130,21 @@ export function useScrollDrag(
           /* noop */
         }
       }
+      suppressClick = s.moved;
       stateRef.current = null;
       el.removeAttribute("data-scroll-dragging");
     };
 
     const onPointerUp = () => end();
-    const onPointerCancel = () => end();
+    const onPointerCancel = () => {
+      end();
+      suppressClick = false;
+    };
 
     /* Suppress the subsequent click if we actually dragged. */
     const onClickCapture = (e: MouseEvent) => {
-      const s = stateRef.current;
-      if (s && s.moved) {
+      if (suppressClick) {
+        suppressClick = false;
         e.preventDefault();
         e.stopPropagation();
       }

@@ -1,5 +1,5 @@
 // AUTO-GENERATED. DO NOT EDIT. Source: flag-icons/flags/4x3/tw.svg
-import type { FC } from "react";
+import { useId, type FC } from "react";
 import { cn } from "../../../../lib/utils";
 import type { FlagCoreProps } from "../../Flag";
 
@@ -10,7 +10,10 @@ const FlagTw: FC<FlagCoreProps> = ({
   className,
   style,
   ...rest
-}) => (
+}) => {
+  const uid = `${useId().replace(/[^\w-]/g, "")}-`;
+
+  return (
   <svg
     xmlns="http://www.w3.org/2000/svg"
     viewBox="0 0 640 480"
@@ -26,10 +29,10 @@ const FlagTw: FC<FlagCoreProps> = ({
     {...rest}
   >
     {title ? <title>{title}</title> : null}
-    <clipPath id="tw-a">
+    <clipPath id={`${uid}tw-a`}>
     <path d="M0 0h640v480H0z"/>
   </clipPath>
-  <g clipPath="url(#tw-a)">
+  <g clipPath={`url(#${uid}tw-a)`}>
     <path fill="red" d="M0 0h720v480H0z"/>
     <path fill="#000095" d="M0 0h360v240H0z"/>
     <g fill="#fff">
@@ -59,6 +62,7 @@ const FlagTw: FC<FlagCoreProps> = ({
     <circle cx="180" cy="120" r="45.1" fill="#fff"/>
   </g>
   </svg>
-);
+  );
+};
 
 export default FlagTw;

@@ -116,34 +116,6 @@ export interface NumberInputFieldProps
 }
 ```
 
-Source: `packages/react-number-input/src/NumberInputField.tsx`
-
-```tsx
-export function NumberInputField({
-  label,
-  description,
-  error,
-  counter,
-  metaLayout,
-  descriptionAlign,
-  errorAlign,
-  counterAlign,
-  labelProps,
-  className,
-  style,
-  numberInputClassName,
-  numberInputStyle,
-  invalid,
-  ref,
-  id,
-  required,
-  disabled,
-  "aria-describedby": ariaDescribedBy,
-  "aria-invalid": ariaInvalid,
-  ...props
-}: NumberInputFieldProps);
-```
-
 ## Source files
 
 - `packages/react-number-input/src/index.ts`

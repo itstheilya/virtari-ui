@@ -21,11 +21,12 @@ import type {
 interface Options {
   mode: NavSubmenuMode;
   orientation: "vertical" | "horizontal";
+  direction?: "ltr" | "rtl";
   /** Controlled `open` state — overrides internal state when provided. */
   open?: boolean;
   /** Notification when open changes (controlled or uncontrolled). */
   onOpenChange?: (open: boolean) => void;
-  /** Placement override for popover mode. Defaults: `bottom-start` for horizontal nav, `right-start` for nested popovers in vertical nav. */
+  /** Placement override for popover mode. Defaults: `bottom-start` for horizontal nav, the inline-end side for vertical nav (`right-start`, or `left-start` in RTL). */
   placement?:
     | "top"
     | "top-start"
@@ -55,6 +56,7 @@ interface Options {
 export function useSubmenu({
   mode,
   orientation,
+  direction,
   open: openProp,
   onOpenChange,
   placement,
@@ -73,7 +75,12 @@ export function useSubmenu({
   );
 
   const resolvedPlacement =
-    placement ?? (orientation === "horizontal" ? "bottom-start" : "right-start");
+    placement ??
+    (orientation === "horizontal"
+      ? "bottom-start"
+      : direction === "rtl"
+        ? "left-start"
+        : "right-start");
 
   const floatingState = useFloating({
     open,

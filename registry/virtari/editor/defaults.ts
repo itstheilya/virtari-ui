@@ -2,7 +2,12 @@ import {
   createLinkMatcherWithRegExp,
   type LinkMatcher,
 } from "@lexical/react/LexicalAutoLinkPlugin";
-import { TRANSFORMERS, type Transformer } from "@lexical/markdown";
+import {
+  CHECK_LIST,
+  TRANSFORMERS,
+  type ElementTransformer,
+  type Transformer,
+} from "@lexical/markdown";
 import { OverflowNode } from "@lexical/overflow";
 import {
   AutoLinkNode,
@@ -14,10 +19,13 @@ import { MarkNode } from "@lexical/mark";
 import { HeadingNode, QuoteNode } from "@lexical/rich-text";
 import { TableCellNode, TableNode, TableRowNode } from "@lexical/table";
 import {
+  $createHorizontalRuleNode,
+  $isHorizontalRuleNode,
   HorizontalRuleNode,
 } from "@lexical/react/LexicalHorizontalRuleNode";
 import { EditorMediaNode } from "./EditorMediaNode";
 import type {
+  EditorUpdateOptions,
   InitialEditorStateType,
   Klass,
   LexicalEditor,
@@ -52,7 +60,46 @@ export const DEFAULT_LINK_MATCHERS: LinkMatcher[] = [
   createLinkMatcherWithRegExp(EMAIL_MATCHER, (text) => `mailto:${text}`),
 ];
 
-export const DEFAULT_MARKDOWN_TRANSFORMERS: Transformer[] = TRANSFORMERS;
+const HORIZONTAL_RULE: ElementTransformer = {
+  dependencies: [HorizontalRuleNode],
+  export: (node) => ($isHorizontalRuleNode(node) ? "---" : null),
+  regExp: /^(?:---|\*\*\*|___)\s?$/,
+  replace: (parentNode, _children, _match, isImport) => {
+    const rule = $createHorizontalRuleNode();
+
+    if (isImport || parentNode.getNextSibling() !== null) {
+      parentNode.replace(rule);
+    } else {
+      parentNode.insertBefore(rule);
+    }
+
+    rule.selectNext();
+  },
+  type: "element",
+};
+
+// CHECK_LIST must precede the bullet transformer, which also matches "- [ ]".
+export const DEFAULT_MARKDOWN_TRANSFORMERS: Transformer[] = [
+  CHECK_LIST,
+  HORIZONTAL_RULE,
+  ...TRANSFORMERS,
+];
+
+/** Drop transformers whose nodes are not registered for the enabled features. */
+export function resolveMarkdownTransformers(
+  transformers: Transformer[],
+  features: ResolvedEditorFeatureOptions,
+) {
+  const nodes = new Set<Klass<LexicalNode>>(buildEditorNodes(features));
+
+  return transformers.filter((transformer) => {
+    if (transformer === CHECK_LIST && !features.checklists) return false;
+    return (
+      !("dependencies" in transformer) ||
+      transformer.dependencies.every((node) => nodes.has(node))
+    );
+  });
+}
 
 export const DEFAULT_CORE_FEATURES: ResolvedEditorFeatureOptions = {
   history: true,
@@ -185,6 +232,7 @@ export function applySerializedEditorValue(
   value: string | SerializedEditorState | null | undefined,
   format: EditorValueFormat,
   markdownTransformers: Transformer[],
+  options?: EditorUpdateOptions,
 ) {
   if (value == null) return;
 
@@ -223,7 +271,7 @@ export function applySerializedEditorValue(
     }
 
     $insertNodes(nodes);
-  });
+  }, options);
 }
 
 export function createInitialEditorState(

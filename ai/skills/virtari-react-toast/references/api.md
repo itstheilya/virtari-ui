@@ -204,7 +204,7 @@ export function Toaster({
   visibleToasts = 3,
   expand = false,
   hotkey,
-  swipeThreshold = 50,
+  swipeThreshold,
   dir,
   className,
   closeLabel = "Close notification",

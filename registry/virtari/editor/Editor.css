@@ -340,8 +340,6 @@
 
     .vds-editor-toolbar-select-content {
       --select-content-bg: var(--vds-editor-panel-bg);
-      --select-content-border-color: var(--vds-editor-border-soft);
-      --select-content-shadow: var(--vds-editor-shadow-lg);
       --select-content-radius: var(--vds-radius-select-content);
     }
 

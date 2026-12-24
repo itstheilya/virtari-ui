@@ -64,6 +64,7 @@ export function EditorCommentsPanel({
               color="contrast"
               size="xs"
               className="vds-editor-comments-close"
+              aria-label="Close comment composer"
               onClick={onCancel}
             >
               <Icon icon={IconX} size="sm" />
@@ -78,6 +79,7 @@ export function EditorCommentsPanel({
 
           <Textarea
             inputSize="sm"
+            aria-label="Comment"
             className="vds-editor-comments-input"
             rows={4}
             value={draft}

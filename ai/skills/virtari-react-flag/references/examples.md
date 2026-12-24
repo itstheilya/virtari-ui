@@ -8,9 +8,9 @@ All documentation sections importing this package (some demonstrate another pack
 - `flag/2` — Size ramp; source `apps/docs/src/pages/FlagPage.tsx` lines 51–62.
 - `flag/3` — Rounded variants; source `apps/docs/src/pages/FlagPage.tsx` lines 64–72.
 - `flag/4` — Sub-region flags; source `apps/docs/src/pages/FlagPage.tsx` lines 74–85.
-- `flag/5` — Dynamic <Flag code=…>; source `apps/docs/src/pages/FlagPage.tsx` lines 87–110.
-- `flag/6` — Usage; source `apps/docs/src/pages/FlagPage.tsx` lines 112–122.
-- `flag/7` — License; source `apps/docs/src/pages/FlagPage.tsx` lines 124–128.
+- `flag/5` — Dynamic <Flag code=…>; source `apps/docs/src/pages/FlagPage.tsx` lines 87–111.
+- `flag/6` — Usage; source `apps/docs/src/pages/FlagPage.tsx` lines 113–123.
+- `flag/7` — License; source `apps/docs/src/pages/FlagPage.tsx` lines 125–129.
 - `select/1` — Select — basic; source `apps/docs/src/pages/SelectPage.tsx` lines 197–216.
 - `select/2` — Field API; source `apps/docs/src/pages/SelectPage.tsx` lines 218–255.
 - `select/3` — Appearance; source `apps/docs/src/pages/SelectPage.tsx` lines 257–273.

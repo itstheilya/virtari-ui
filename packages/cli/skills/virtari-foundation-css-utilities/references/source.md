@@ -458,7 +458,7 @@ if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.me
 ## packages/tokens/src/breakpoints.css
 
 ```css
-@layer design-system.tokens {
+@layer tokens {
   :root,
   [data-theme] {
     --vds-breakpoint-sm: 640px;
