@@ -81,6 +81,7 @@ These paths are relative to the installed skill bundle root. Load the focused sk
 
 ## Foundations
 
+- `virtari-foundation-design-rules/SKILL.md` — Lookup tables for spacing, size, shape, color, elevation, type and motion, the layout rules that prevent overlapping components, and the rule IDs that virtari check enforces.
 - `virtari-foundation-foundation-imports/SKILL.md` — The actual package exports and stylesheet dependency order that every integration needs.
 - `virtari-foundation-colors/SKILL.md` — Use semantic purpose rather than reconstructing palettes or guessing theme behavior.
 - `virtari-foundation-surface-styles/SKILL.md` — One scoped appearance contract for quiet borders, tonal fills, shadows and stronger tinted fields.

@@ -1,4 +1,4 @@
-import { forwardRef, useCallback, useId, useMemo } from "react";
+import { forwardRef, useCallback, useId, useMemo, useRef } from "react";
 import type {
   ButtonHTMLAttributes,
   HTMLAttributes,
@@ -20,6 +20,7 @@ import {
   usePaginationContext,
   type PaginationSize,
 } from "./context";
+import { usePagesMotion } from "./use-pages-motion";
 import { computePageRange } from "./use-pagination";
 
 /* ────────────────────────────────────────────────────────────
@@ -314,8 +315,11 @@ export function PaginationPages({
     setPage,
   } = usePaginationContext();
   const items = computePageRange(page, pageCount, siblingCount ?? rootSibling);
+  const listRef = useRef<HTMLUListElement>(null);
+  usePagesMotion(listRef, page);
   return (
     <ul
+      ref={listRef}
       dir="ltr"
       className={cn("vds-pagination-pages", className)}
     >

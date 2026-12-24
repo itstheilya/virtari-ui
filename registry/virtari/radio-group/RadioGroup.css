@@ -4,23 +4,10 @@
 @import "./SegmentedRadio.css";
 @import "./PillRadio.css";
 
-@keyframes vds-control-pop {
-  0%   { scale: 0.86; }
-  62%  { scale: 1.12; }
-  100% { scale: 1; }
-}
-
-@keyframes vds-radio-dot-spring {
-  0%   { opacity: 0; scale: 0; }
-  46%  { opacity: 1; scale: 1.42; }
-  72%  { scale: 0.86; }
-  100% { scale: 1; }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  @keyframes vds-control-pop        { 0% { scale: 0.86; } 100% { scale: 1; } }
-  @keyframes vds-radio-dot-spring   { 0% { opacity: 0; scale: 0; } 100% { opacity: 1; scale: 1; } }
-}
+@keyframes vds-control-pop { from { scale: 0.86; } }
+@keyframes vds-radio-dot-land { from { scale: 0.2; } }
+@keyframes vds-radio-dot-show { from { opacity: 0; } }
+@keyframes vds-radio-dot-leave { to { opacity: 0; scale: 0.4; } }
 
 @layer design-system.components {
   /* =========================================================================
@@ -45,7 +32,7 @@
       background-color var(--radio-transition-duration) var(--radio-transition-easing),
       border-color var(--radio-transition-duration) var(--radio-transition-easing),
       box-shadow 180ms ease-out,
-      scale 180ms var(--vds-ease-spring);
+      scale var(--vds-spring-press-duration, 300ms) var(--vds-spring-press, ease-out);
     @media (prefers-reduced-motion: reduce) { transition-duration: 0s;
     }
   }
@@ -66,7 +53,7 @@
   .vds-radio-item[data-state="checked"] {
     background-color: var(--radio-bg-checked);
     border-color: var(--radio-border-color-checked);
-    animation: vds-control-pop 300ms var(--vds-ease-spring);
+    animation: vds-control-pop var(--vds-spring-press-duration, 300ms) var(--vds-spring-press, ease-out);
   }
 
   .vds-radio-item[data-state="checked"]:hover:not(:disabled) {
@@ -95,6 +82,12 @@
     line-height: 1;
     inline-size: 100%;
     block-size: 100%;
+
+    /* Presence keeps the indicator until this ends; the dot shrinks with it. */
+    &[data-state="unchecked"] {
+      animation: vds-radio-dot-leave 120ms var(--vds-ease-out, ease-out) forwards;
+      --radio-dot-color: var(--radio-bg-checked);
+    }
   }
 
   .vds-radio-dot {
@@ -104,7 +97,9 @@
     block-size: var(--radio-dot-size);
     border-radius: var(--vds-radius-full, 9999px);
     background-color: var(--radio-dot-color);
-    animation: vds-radio-dot-spring 360ms var(--vds-ease-spring);
+    animation:
+      vds-radio-dot-land var(--vds-spring-press-duration, 300ms) var(--vds-spring-press, ease-out),
+      vds-radio-dot-show 100ms var(--vds-ease-out, ease-out);
   }
 
   /* =========================================================================
@@ -206,6 +201,9 @@
   .vds-radio-group-error[data-visible] .vds-radio-group-error-body {
     opacity: 1;
     transform: translateY(0);
+    transition:
+      opacity var(--vds-duration-normal, 200ms) var(--vds-ease-out, ease-out),
+      transform var(--vds-spring-settle-duration, 300ms) var(--vds-spring-settle, ease-out);
   }
 
   .vds-radio-group-error-icon {
@@ -234,7 +232,7 @@
 [data-vds-no-micro] .vds-radio-dot                        { animation: none; }
 
 @media (prefers-reduced-motion: reduce) {
-  .vds-radio-item, .vds-radio-item:active:not(:disabled), .vds-radio-item[data-state="checked"], .vds-radio-dot, .vds-radio-card, .vds-radio-group-error, .vds-radio-group-error-body {
+  .vds-radio-item, .vds-radio-item:active:not(:disabled), .vds-radio-item[data-state="checked"], .vds-radio-indicator, .vds-radio-dot, .vds-radio-card, .vds-radio-group-error, .vds-radio-group-error-body {
     animation: none;
     transition: none;
     scale: 1;

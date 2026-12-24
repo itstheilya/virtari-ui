@@ -93,8 +93,8 @@ export const toast = Object.assign(
     },
 
     dismiss(id?: string): void {
-      if (id) toastStore.remove(id);
-      else toastStore.removeAll();
+      if (id) toastStore.close(id);
+      else toastStore.closeAll();
     },
 
     promise<T>(
@@ -178,7 +178,7 @@ export const toast = Object.assign(
             variant: "ghost",
             onClick: () => {
               onUndo();
-              toastStore.remove(id);
+              toastStore.close(id);
             },
           },
         },
@@ -209,7 +209,7 @@ export const toast = Object.assign(
             variant: opts?.confirmVariant ?? "primary",
             onClick: () => {
               onConfirm();
-              toastStore.remove(id);
+              toastStore.close(id);
             },
           },
           secondary: {
@@ -217,7 +217,7 @@ export const toast = Object.assign(
             variant: opts?.cancelVariant ?? "ghost",
             onClick: () => {
               onCancel?.();
-              toastStore.remove(id);
+              toastStore.close(id);
             },
           },
         },

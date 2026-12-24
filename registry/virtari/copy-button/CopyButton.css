@@ -2,6 +2,8 @@
 
 @layer design-system.components {
   .vds-copy-button {
+    position: relative;
+    isolation: isolate;
     display: inline-flex;
     align-items: center;
     justify-content: center;
@@ -20,7 +22,10 @@
     cursor: pointer;
     transition:
       color var(--vds-duration-fast) var(--vds-ease-out),
-      background-color var(--vds-duration-fast) var(--vds-ease-out);
+      background-color var(--vds-duration-fast) var(--vds-ease-out),
+      scale var(--vds-spring-press-duration) var(--vds-spring-press);
+
+    &:active:not(:disabled) { scale: 0.94; }
 
     &:focus-visible {
       outline: 2px solid var(--vds-color-ring);
@@ -68,10 +73,25 @@
     &[data-error] { color: var(--vds-color-danger-text); }
   }
 
+  /* Press light, under the content and clipped by its own corners. */
+  .vds-copy-button::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    border-radius: inherit;
+    background: radial-gradient(circle 4rem at var(--vds-press-x, 50%) var(--vds-press-y, 50%), var(--vds-press-light), transparent);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity var(--vds-press-light-out) var(--vds-ease-out);
+  }
+  .vds-copy-button[data-pressed]::after {
+    opacity: 1;
+    transition: opacity var(--vds-press-light-in) var(--vds-ease-swift);
+  }
+
   .vds-copy-button__icon {
-    display: flex;
-    align-items: center;
-    justify-content: center;
+    display: grid;
     inline-size: var(--_copy-btn-icon-size);
     block-size: var(--_copy-btn-icon-size);
     flex-shrink: 0;
@@ -79,6 +99,17 @@
     & > svg {
       inline-size: 100%;
       block-size: 100%;
+      grid-area: 1 / 1;
+      transition:
+        opacity var(--vds-duration-normal) var(--vds-ease-swift),
+        scale var(--vds-duration-normal) var(--vds-ease-swift),
+        filter var(--vds-duration-normal) var(--vds-ease-swift);
+    }
+
+    & > svg[data-shown="false"] {
+      opacity: 0;
+      scale: 0.25;
+      filter: blur(4px);
     }
   }
 
@@ -95,5 +126,9 @@
     clip-path: inset(50%);
     white-space: nowrap;
   }
-  @media (prefers-reduced-motion: reduce) { .vds-copy-button { transition: none; } }
+  @media (prefers-reduced-motion: reduce) {
+    .vds-copy-button { transition: none; }
+    .vds-copy-button:active:not(:disabled) { scale: 1; }
+    .vds-copy-button__icon > svg { transition: none; }
+  }
 }

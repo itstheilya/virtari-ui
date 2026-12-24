@@ -34,6 +34,12 @@ export interface SliderProps
   extends React.ComponentPropsWithoutRef<typeof SliderPrimitive.Root> {
   /** Accessible name per thumb. A range defaults to "Minimum" and "Maximum". */
   thumbLabels?: string[];
+  /**
+   * Shows the value above a thumb while it is held or reached by keyboard. Pass
+   * a function to format it. The text is visual only: pair a formatted value
+   * with the same wording in your label or `aria-valuetext`.
+   */
+  showValue?: boolean | ((value: number) => ReactNode);
   ref?: Ref<ComponentRef<typeof SliderPrimitive.Root>>;
 }
 ```
@@ -55,8 +61,16 @@ export function Slider({
   "aria-labelledby": ariaLabelledBy,
   "aria-describedby": ariaDescribedBy,
   "aria-valuetext": ariaValueText,
+  showValue = false,
+  onValueChange,
   ...props
 }: SliderProps);
+```
+
+Source: `packages/react-slider/src/useSliderGlide.ts`
+
+```tsx
+export function useSliderGlide(rootRef: RefObject<HTMLElement | null>);
 ```
 
 ## Source files
@@ -64,4 +78,5 @@ export function Slider({
 - `packages/react-slider/src/index.ts`
 - `packages/react-slider/src/Slider.css`
 - `packages/react-slider/src/Slider.tsx`
+- `packages/react-slider/src/useSliderGlide.ts`
 - `packages/react-slider/package.json`

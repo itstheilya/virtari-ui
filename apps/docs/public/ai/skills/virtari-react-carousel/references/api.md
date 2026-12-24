@@ -238,4 +238,5 @@ export type CarouselSlideProps = ComponentPropsWithoutRef<typeof SwiperSlide>;
 - `packages/react-carousel/src/Carousel.tokens.css`
 - `packages/react-carousel/src/Carousel.tsx`
 - `packages/react-carousel/src/index.ts`
+- `packages/react-carousel/src/momentum.ts`
 - `packages/react-carousel/package.json`

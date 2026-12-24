@@ -8,7 +8,9 @@ import {
 } from "react";
 import {
   NavContext,
+  NavPanelContext,
   type NavContextValue,
+  type NavPanelRecord,
   type NavOrientation,
   type NavSize,
   type NavSubmenuMode,
@@ -117,8 +119,14 @@ export function Nav({
     ],
   );
 
+  const lastPanel = useRef<NavPanelRecord | null>(null);
+  // Only a rail that opens up again fades its labels in, not a first render.
+  const wasCollapsed = useRef(collapsed);
+  if (collapsed) wasCollapsed.current = true;
+
   return (
     <NavContext.Provider value={contextValue}>
+    <NavPanelContext.Provider value={lastPanel}>
       <Tag
         ref={mergedRef}
         className={cn("vds-nav", className)}
@@ -126,13 +134,14 @@ export function Nav({
         data-variant={variant === "ghost" ? undefined : variant}
         data-size={size === "md" ? undefined : size}
         data-submenu={resolvedSubmenu}
-        data-collapsed={collapsed ? "true" : undefined}
+        data-collapsed={collapsed ? "true" : wasCollapsed.current ? "false" : undefined}
         data-tree={tree ? "true" : undefined}
         aria-label={ariaLabel ?? "Navigation"}
         {...rest}
       >
         {children}
       </Tag>
+    </NavPanelContext.Provider>
     </NavContext.Provider>
   );
 }

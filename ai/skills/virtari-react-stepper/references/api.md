@@ -47,6 +47,8 @@ export interface StepperContextValue {
   orientation: "horizontal" | "vertical";
   size: "sm" | "md" | "lg";
   totalSteps: number;
+  /** The step that was active before this one; the same one until it changes. */
+  fromStep: number;
 }
 ```
 

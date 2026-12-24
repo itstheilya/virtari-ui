@@ -72,8 +72,19 @@
     inline-size: var(--accordion-icon-size);
     block-size: var(--accordion-icon-size);
     color: var(--accordion-icon-color);
-    transition: rotate var(--accordion-transition-duration) var(--accordion-transition-easing),
-                opacity var(--accordion-transition-duration) var(--accordion-transition-easing);
+  }
+
+  /* Closing uses the base rule, opening the springy one below. */
+  .vds-accordion-icon,
+  .vds-accordion-icon > svg {
+    transition:
+      rotate var(--accordion-collapse-duration) var(--accordion-collapse-easing),
+      opacity var(--accordion-transition-duration) var(--accordion-transition-easing);
+  }
+  .vds-accordion-trigger[data-state="open"] .vds-accordion-icon,
+  .vds-accordion-trigger[data-state="open"] .vds-accordion-icon > svg {
+    transition-duration: var(--vds-spring-press-duration, 590ms), var(--accordion-transition-duration);
+    transition-timing-function: var(--vds-spring-press, ease-out), var(--accordion-transition-easing);
   }
 
   .vds-accordion-icon > svg {
@@ -134,13 +145,28 @@
     color: var(--accordion-color-text-muted);
   }
 
+  /* --vds-disclosure-from is set by useHeightHandoff when a running motion is
+   * turned around, so it carries on from the height on screen. */
   .vds-accordion-content[data-state="open"] {
     animation: vds-accordion-expand
-      var(--accordion-transition-duration) var(--accordion-transition-easing);
+      var(--accordion-expand-duration) var(--accordion-expand-easing);
   }
   .vds-accordion-content[data-state="closed"] {
     animation: vds-accordion-collapse
-      var(--accordion-transition-duration) var(--accordion-transition-easing);
+      var(--accordion-collapse-duration) var(--accordion-collapse-easing);
+  }
+
+  /* The answer clears as it comes and is gone before the panel has closed. */
+  .vds-accordion-content > .vds-accordion-content-inner {
+    transition: opacity 300ms var(--vds-ease-fluid, ease-out), filter 300ms var(--vds-ease-fluid, ease-out);
+  }
+  .vds-accordion-content[data-entering] > .vds-accordion-content-inner {
+    animation: vds-accordion-clear 300ms var(--vds-ease-fluid, ease-out);
+  }
+  .vds-accordion-content[data-state="closed"] > .vds-accordion-content-inner {
+    opacity: 0;
+    filter: blur(2px);
+    transition: opacity 150ms var(--accordion-transition-easing), filter 150ms var(--accordion-transition-easing);
   }
 
   .vds-accordion-content-inner {
@@ -155,18 +181,25 @@
     .vds-accordion-content[data-state="closed"] {
       animation: none;
     }
-    .vds-accordion-icon {
+    .vds-accordion-icon,
+    .vds-accordion-icon > svg,
+    .vds-accordion-content[data-state] > .vds-accordion-content-inner {
       transition: none;
+      animation: none;
     }
   }
 
   @keyframes vds-accordion-expand {
-    from { block-size: 0; }
+    from { block-size: var(--vds-disclosure-from, 0px); }
     to   { block-size: var(--vds-accordion-content-height); }
   }
 
+  @keyframes vds-accordion-clear {
+    from { opacity: 0; filter: blur(2px); }
+  }
+
   @keyframes vds-accordion-collapse {
-    from { block-size: var(--vds-accordion-content-height); }
+    from { block-size: var(--vds-disclosure-from, var(--vds-accordion-content-height)); }
     to   { block-size: 0; }
   }
 }

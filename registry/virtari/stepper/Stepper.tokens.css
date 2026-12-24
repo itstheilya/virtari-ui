@@ -77,7 +77,7 @@
 
     /* Motion */
     --stepper-transition: var(--vds-transition-base, 200ms ease-out);
-    --stepper-transition-spring: var(--vds-transition-spring, 300ms cubic-bezier(0.22, 1.2, 0.36, 1));
+    --stepper-transition-spring: var(--vds-spring-settle-duration, 300ms) var(--vds-spring-settle, cubic-bezier(0.22, 1.2, 0.36, 1));
     --stepper-entrance-duration: var(--vds-duration-slow, 300ms);
     --stepper-stagger: 42ms;
   }

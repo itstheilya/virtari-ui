@@ -215,6 +215,20 @@ export function Toaster({
 }: ToasterProps);
 ```
 
+Source: `packages/react-toast/src/ToastItem.tsx`
+
+```tsx
+export interface ToastLayout {
+  index: number;
+  offset: number;
+  /** Measured height in px. Closed, every toast is as tall as the front one. */
+  height: number | undefined;
+  expanded: boolean;
+  /** Pushed past `visibleToasts`: faded out, its timer on hold. */
+  hidden: boolean;
+}
+```
+
 Source: `packages/react-toast/src/types.ts`
 
 ```tsx

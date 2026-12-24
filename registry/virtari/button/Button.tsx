@@ -1,10 +1,11 @@
-import { cn, controlText } from "../../lib/utils";
+import { cn, controlText, useComposedRefs, useLiquidPress } from "../../lib/utils";
 import {
   Children,
   cloneElement,
   forwardRef,
   isValidElement,
   useContext,
+  useRef,
   type ReactNode,
 } from "react";
 import { Slot } from "../../lib/primitives/slot";
@@ -116,6 +117,13 @@ export const Button = forwardRef<HTMLButtonElement, ButtonProps>(function Button
 
   const isDisabled = disabled || loading;
 
+  // Raised, candy and the attention animations already use `translate`; an
+  // attached group is pulled as one body by ButtonGroup.
+  const localRef = useRef<HTMLButtonElement>(null);
+  const composedRef = useComposedRefs(forwardedRef, localRef);
+  const pull = variant !== "link" && effect !== "raised" && effect !== "candy" && !animation && !group?.attached;
+  useLiquidPress(localRef, { pull });
+
   // Backward compat: variant="destructive" -> color="danger" + variant="solid".
   const resolvedColor = variant === "destructive" ? "danger" : color;
   const resolvedVariant = variant === "destructive" ? "solid" : variant;
@@ -132,6 +140,7 @@ export const Button = forwardRef<HTMLButtonElement, ButtonProps>(function Button
 
   const buttonContent = (
     <>
+      <span className="vds-button-light" aria-hidden="true" />
       <span className="vds-button-content">
         {leftSection && (
           <span className="vds-button-section" data-position="start">
@@ -157,7 +166,7 @@ export const Button = forwardRef<HTMLButtonElement, ButtonProps>(function Button
     <>
       {asChild ? (
         <Slot
-          ref={forwardedRef}
+          ref={composedRef}
           className={cn("vds-button", className)}
           data-color={resolvedColor}
           data-variant={resolvedVariant}
@@ -184,7 +193,7 @@ export const Button = forwardRef<HTMLButtonElement, ButtonProps>(function Button
         </Slot>
       ) : (
         <button
-          ref={forwardedRef}
+          ref={composedRef}
           className={cn("vds-button", className)}
           data-color={resolvedColor}
           data-variant={resolvedVariant}

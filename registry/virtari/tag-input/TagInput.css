@@ -2,6 +2,7 @@
 
 @layer design-system.components {
   .vds-tag-input {
+    position: relative;
     box-shadow: var(--tag-input-shadow);
     box-sizing: border-box;
     min-inline-size: 0;

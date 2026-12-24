@@ -4,6 +4,8 @@
     grid-auto-flow: column;
     grid-auto-columns: minmax(0, 1fr);
     align-items: stretch;
+    /* Holds the travelling tile between the track and the labels. */
+    isolation: isolate;
     padding: var(--segmented-padding);
     background-color: var(--segmented-track-bg);
     border: var(--segmented-track-border-width) solid
@@ -37,6 +39,7 @@
 
   .vds-segmented-radio-item {
     appearance: none;
+    position: relative;
     display: inline-flex;
     align-items: center;
     justify-content: center;
@@ -76,9 +79,27 @@
 
   /* ── Checked (selected) — elevated white tile over muted track ── */
   .vds-segmented-radio-item[data-state="checked"] {
-    background-color: var(--segmented-item-checked-bg);
     color: var(--segmented-item-checked-color);
-    box-shadow: var(--segmented-item-checked-shadow);
+
+    &::before {
+      content: "";
+      position: absolute;
+      z-index: -1;
+      inset: 0;
+      border-radius: inherit;
+      background-color: var(--segmented-item-checked-bg);
+      box-shadow: var(--segmented-item-checked-shadow);
+      transform-origin: 0 0;
+    }
+  }
+
+  /* The tile starts where the last selection was and slides to this one. */
+  .vds-segmented-radio-item[data-arriving]::before {
+    animation: vds-segmented-tile-slide var(--vds-spring-slide-duration, 300ms) var(--vds-spring-slide, ease-out);
+  }
+
+  @keyframes vds-segmented-tile-slide {
+    from { translate: var(--_from-x) var(--_from-y); scale: var(--_from-w) var(--_from-h); }
   }
 
   /* ── Focus ring ── */

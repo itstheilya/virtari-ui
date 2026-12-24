@@ -12,7 +12,12 @@ import {
   type Ref,
 } from "react";
 import * as ScrollAreaPrimitive from "../../lib/primitives/scroll-area";
-import { cn, useComposedRefs, useDirection } from "../../lib/utils";
+import {
+  cn,
+  prefersReducedMotion,
+  useComposedRefs,
+  useDirection,
+} from "../../lib/utils";
 import { ScrollAreaArrow } from "./ScrollAreaArrow";
 import { useDragScroll } from "./hooks/use-drag-scroll";
 import { useEdgeState, type EdgeState } from "./hooks/use-edge-state";
@@ -214,17 +219,18 @@ export function ScrollArea({
         arrowStep === "page"
           ? Math.max(pageSize * 0.85, 32)
           : Math.max(arrowStep, 0);
+      const behavior = prefersReducedMotion() ? "auto" : "smooth";
       if (isVertical) {
         viewport.scrollBy({
           top: side === "end" ? step : -step,
-          behavior: "smooth",
+          behavior,
         });
       } else {
         // Horizontal: in LTR, "end" = +scrollLeft. In RTL (negative-scroll
         // model used by modern browsers), "end" = -scrollLeft.
         const baseSign = side === "end" ? 1 : -1;
         const sign = rtl ? -baseSign : baseSign;
-        viewport.scrollBy({ left: sign * step, behavior: "smooth" });
+        viewport.scrollBy({ left: sign * step, behavior });
       }
     },
     [arrowStep, orientation],

@@ -344,6 +344,7 @@
     backdrop-filter: blur(2px);
     z-index: 4;
     pointer-events: all;
+    animation: vds-data-table-fade 200ms var(--vds-ease-out, ease-out);
   }
   .vds-data-table-loading-label {
     color: var(--vds-color-text, #111827);
@@ -982,8 +983,8 @@
     }
   }
   .vds-data-table-row-expand-icon {
-    transition: transform var(--data-table-transition-duration)
-      var(--data-table-transition-easing);
+    transition: transform var(--vds-spring-press-duration, 590ms)
+      var(--vds-spring-press, ease-out);
   }
   .vds-data-table-row-expand-trigger[data-expanded]
     .vds-data-table-row-expand-icon {
@@ -1225,6 +1226,16 @@
     padding-block: var(--data-table-bulk-padding-block);
     background-color: var(--data-table-bulk-bg);
     border-block-start: 1px solid var(--data-table-bulk-border);
+    animation:
+      vds-data-table-rise var(--vds-spring-settle-duration, 460ms) var(--vds-spring-settle, ease-out),
+      vds-data-table-fade 200ms var(--vds-ease-out, ease-out);
+  }
+  /* `translate`, not `transform`: smart sticky bands own the latter. */
+  @keyframes vds-data-table-rise {
+    from { translate: 0 12px; }
+  }
+  @keyframes vds-data-table-fade {
+    from { opacity: 0; }
   }
   .vds-data-table-bulk-actions[data-sticky] {
     position: sticky;

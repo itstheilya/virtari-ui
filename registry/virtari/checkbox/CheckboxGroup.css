@@ -90,6 +90,9 @@
   .vds-checkbox-group-error[data-visible] .vds-checkbox-group-error-body {
     opacity: 1;
     transform: translateY(0);
+    transition:
+      opacity var(--vds-duration-normal, 200ms) var(--vds-ease-out, ease-out),
+      transform var(--vds-spring-settle-duration, 300ms) var(--vds-spring-settle, ease-out);
   }
 
   .vds-checkbox-group-error-icon {

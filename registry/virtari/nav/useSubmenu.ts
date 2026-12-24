@@ -10,6 +10,7 @@ import {
   useFocus,
   useHover,
   useInteractions,
+  useTransitionStatus,
 } from "@floating-ui/react";
 import { useCallback, useId, useRef, useState } from "react";
 import type {
@@ -91,6 +92,11 @@ export function useSubmenu({
     whileElementsMounted: autoUpdate,
   });
 
+  // Keeps a closing panel in the page while it fades (--submenu-close-duration).
+  const { isMounted } = useTransitionStatus(floatingState.context, {
+    duration: { open: 0, close: 120 },
+  });
+
   const click = useClick(floatingState.context, {
     // Space / Enter on the trigger + click both toggle.
     keyboardHandlers: true,
@@ -139,7 +145,7 @@ export function useSubmenu({
           context: floatingState.context,
           getReferenceProps,
           getFloatingProps,
-          isMounted: open,
+          isMounted,
           isPositioned: floatingState.isPositioned,
         }
       : null;

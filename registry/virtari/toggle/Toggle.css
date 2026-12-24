@@ -13,6 +13,8 @@
     --_toggle-gap: var(--vds-gap-icon, 0.5rem);
     --_toggle-icon-size: 1.25rem;
 
+    position: relative;
+    isolation: isolate;
     display: inline-flex;
     align-items: center;
     justify-content: center;
@@ -26,7 +28,8 @@
     transition:
       background-color var(--vds-duration-fast) var(--vds-ease-out),
       color var(--vds-duration-fast) var(--vds-ease-out),
-      box-shadow 180ms ease-out;
+      box-shadow 180ms ease-out,
+      scale var(--vds-spring-press-duration) var(--vds-spring-press);
 
     box-sizing: border-box;
     min-block-size: max(var(--_toggle-height), calc(1em * var(--_toggle-line-height) + 2px));
@@ -55,6 +58,25 @@
         outline-offset: 2px;
         box-shadow: none;
       }
+    }
+
+    &:active:not(:disabled) { scale: 0.95; }
+
+    /* Press light, under the content and clipped by its own corners. */
+    &::after {
+      content: "";
+      position: absolute;
+      inset: -1px;
+      z-index: -1;
+      border-radius: inherit;
+      background: radial-gradient(circle 5rem at var(--vds-press-x, 50%) var(--vds-press-y, 50%), var(--vds-press-light), transparent);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity var(--vds-press-light-out) var(--vds-ease-out);
+    }
+    &[data-pressed]::after {
+      opacity: 1;
+      transition: opacity var(--vds-press-light-in) var(--vds-ease-swift);
     }
 
     &:disabled {
@@ -145,6 +167,7 @@
 
     @media (prefers-reduced-motion: reduce) {
       transition-duration: 0s;
+      &:active:not(:disabled) { scale: 1; }
     }
   }
 }

@@ -4,6 +4,8 @@
   .vds-popover-content {
     z-index: var(--popover-z);
     background-color: var(--popover-surface);
+    -webkit-backdrop-filter: var(--vds-overlay-backdrop, none);
+    backdrop-filter: var(--vds-overlay-backdrop, none);
     border: var(--popover-border-width) solid var(--popover-border-color);
     border-radius: var(--popover-radius);
     box-shadow: var(--popover-shadow);
@@ -19,35 +21,43 @@
        the roundest modes, where it reaches 3px. The constraint is slack; a
        host declaration here would publish nothing worth reading. */
 
-    animation: vds-fade-in var(--popover-enter-duration) var(--popover-enter-ease);
+    /* The panel grows out of its trigger. Transitions, not keyframes, so an
+       interrupted open or close carries on from where it is. */
+    transform-origin: var(--vds-popover-content-transform-origin, center);
+    transition:
+      opacity var(--popover-fade-duration) var(--popover-fade-ease),
+      filter var(--popover-fade-duration) var(--popover-fade-ease),
+      scale var(--popover-enter-duration) var(--popover-enter-ease);
+
+    @starting-style {
+      opacity: 0;
+      scale: var(--popover-enter-scale);
+      filter: blur(var(--popover-enter-blur));
+    }
 
     &[data-state="closed"] {
-      animation: vds-fade-out var(--popover-exit-duration) var(--popover-exit-ease);
-    }
-
-    &[data-side="bottom"] {
-      animation: vds-slide-in-from-top var(--popover-enter-duration) var(--popover-enter-ease);
-    }
-
-    &[data-side="top"] {
-      animation: vds-slide-in-from-bottom var(--popover-enter-duration) var(--popover-enter-ease);
-    }
-
-    /* `data-side` is the resolved physical side from the popper primitive (which flips
-       automatically when `dir="rtl"` is threaded into the Root). The popover
-       slides from the trigger's direction toward its resting position, so
-       side="left" slides from inline-end and side="right" from inline-start.
-       Using logical keyframes makes the motion mirror under :dir(rtl). */
-    &[data-side="left"] {
-      animation: vds-slide-in-from-inline-end var(--popover-enter-duration) var(--popover-enter-ease);
-    }
-
-    &[data-side="right"] {
-      animation: vds-slide-in-from-inline-start var(--popover-enter-duration) var(--popover-enter-ease);
+      opacity: 0;
+      scale: var(--popover-exit-scale);
+      transition-duration: var(--popover-exit-duration);
+      transition-timing-function: var(--popover-exit-ease);
+      /* Keeps the primitive mounted until the transition above has ended. */
+      animation: vds-popover-exit var(--popover-exit-duration);
     }
 
     &:focus-visible {
       outline: none;
+    }
+  }
+
+  @keyframes vds-popover-exit {
+    to { visibility: visible; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .vds-popover-content {
+      --popover-enter-scale: 1;
+      --popover-exit-scale: 1;
+      --popover-enter-blur: 0px;
     }
   }
 }

@@ -7,42 +7,90 @@
   :root {
     --_vds-surface-bordered: 0;
     --_vds-field-strong: 0;
+    --_vds-surface-glass: 0;
+    /* Compresses whatever is behind glass towards the theme's own lightness, so
+       text on it keeps its contrast over any content. */
+    --vds-glass-tone: contrast(0.35) brightness(1.4);
+    --vds-surface-backdrop: none;
+    --vds-overlay-backdrop: none;
+    --vds-surface-rim: 0 0 0 0 transparent;
     --vds-surface-shadow: 0 0 0 0 transparent;
     --vds-overlay-shadow: 0 0 0 0 transparent;
     --vds-field-shadow: 0 0 0 0 transparent;
   }
   [data-surface-style="tonal"] {
+    --_vds-surface-glass: 0;
+    --vds-surface-backdrop: none;
+    --vds-overlay-backdrop: none;
+    --vds-surface-rim: 0 0 0 0 transparent;
     --_vds-surface-bordered: 0;
     --vds-surface-shadow: 0 0 0 0 transparent;
     --vds-overlay-shadow: 0 0 0 0 transparent;
     --vds-field-shadow: 0 0 0 0 transparent;
   }
   [data-surface-style="bordered"] {
+    --_vds-surface-glass: 0;
+    --vds-surface-backdrop: none;
+    --vds-overlay-backdrop: none;
+    --vds-surface-rim: 0 0 0 0 transparent;
     --_vds-surface-bordered: 1;
     --vds-surface-shadow: 0 0 0 0 transparent;
     --vds-overlay-shadow: 0 0 0 0 transparent;
     --vds-field-shadow: 0 0 0 0 transparent;
   }
   [data-surface-style="elevated"] {
+    --_vds-surface-glass: 0;
+    --vds-surface-backdrop: none;
+    --vds-overlay-backdrop: none;
+    --vds-surface-rim: 0 0 0 0 transparent;
     --_vds-surface-bordered: 0;
     --vds-surface-shadow: var(--vds-shadow-sm);
     --vds-overlay-shadow: var(--vds-shadow-lg);
     --vds-field-shadow: var(--vds-shadow-xs);
   }
+  /* Glass: translucent fills, blurred backdrop and a lit rim. The fill stays
+     opaque enough for body text; see the fallbacks at the end of this layer.
+     Fields are never blurred themselves, they sit on a surface that is. */
+  [data-surface-style="glass"] {
+    --_vds-surface-bordered: 0;
+    --_vds-surface-glass: 1;
+    --vds-surface-backdrop: blur(16px) saturate(1.8) var(--vds-glass-tone);
+    --vds-overlay-backdrop: blur(24px) saturate(1.8) var(--vds-glass-tone);
+    --vds-surface-rim:
+      inset 0 1px 0 0 rgb(255 255 255 / 0.28),
+      inset 0 0 0 1px rgb(255 255 255 / 0.1),
+      inset 0 -1px 0 0 rgb(0 0 0 / 0.06);
+    --vds-surface-shadow: var(--vds-surface-rim), var(--vds-shadow-sm);
+    --vds-overlay-shadow: var(--vds-surface-rim), var(--vds-shadow-lg);
+    --vds-field-shadow: 0 0 0 0 transparent;
+  }
+  [data-theme="light"] { --vds-glass-tone: contrast(0.35) brightness(1.4); }
+  [data-theme="dark"], [data-theme="dark-oled"] { --vds-glass-tone: contrast(0.35) brightness(0.3); }
   [data-field-tone="strong"] { --_vds-field-strong: 1; }
   [data-field-tone="default"] { --_vds-field-strong: 0; }
 
   /* At the 0/100 endpoints color-mix selects an existing palette color exactly.
      Strong alpha preserves tinted parents: deeper in light and lifted in dark. */
   :root, [data-theme], [data-surface-style], [data-field-tone] {
-    --vds-surface-bg: color-mix(in oklch, var(--vds-color-bg) calc(var(--_vds-surface-bordered) * 100%), var(--vds-color-surface-container-low));
-    --vds-navigation-bg: color-mix(in oklch, var(--vds-color-surface-container-low) calc(var(--_vds-surface-bordered) * 100%), var(--vds-color-surface-container));
+    --vds-surface-bg: color-mix(in oklch, color-mix(in oklch, var(--vds-color-bg) calc(var(--_vds-surface-bordered) * 100%), var(--vds-color-surface-container-low)) calc(100% - var(--_vds-surface-glass) * 32%), transparent);
+    --vds-navigation-bg: color-mix(in oklch, color-mix(in oklch, var(--vds-color-surface-container-low) calc(var(--_vds-surface-bordered) * 100%), var(--vds-color-surface-container)) calc(100% - var(--_vds-surface-glass) * 32%), transparent);
     --vds-surface-border: color-mix(in oklch, var(--vds-color-neutral-a4) calc(var(--_vds-surface-bordered) * 100%), transparent);
-    --vds-overlay-bg: color-mix(in oklch, var(--vds-color-surface-container-low) calc(var(--_vds-surface-bordered) * 100%), var(--vds-color-surface-container-high));
-    --vds-field-rest-bg: color-mix(in oklch, var(--vds-color-bg) calc(var(--_vds-surface-bordered) * 100%), var(--vds-color-surface-field));
+    --vds-overlay-bg: color-mix(in oklch, color-mix(in oklch, var(--vds-color-surface-container-low) calc(var(--_vds-surface-bordered) * 100%), var(--vds-color-surface-container-high)) calc(100% - var(--_vds-surface-glass) * 22%), transparent);
+    --vds-field-rest-bg: color-mix(in oklch, color-mix(in oklch, var(--vds-color-bg) calc(var(--_vds-surface-bordered) * 100%), var(--vds-color-surface-field)) calc(100% - var(--_vds-surface-glass) * 30%), transparent);
     --vds-field-bg: color-mix(in oklch, var(--vds-color-neutral-a4) calc(var(--_vds-field-strong) * 100%), var(--vds-field-rest-bg));
     --vds-field-border: color-mix(in oklch, var(--vds-color-neutral-a6) calc(var(--_vds-surface-bordered) * 100%), transparent);
     --vds-field-border-hover: color-mix(in oklch, var(--vds-color-neutral-a8) calc(var(--_vds-surface-bordered) * 100%), transparent);
+  }
+  /* No blur, or a preference for less transparency or more contrast: solid fills. */
+  @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+    [data-surface-style="glass"] { --_vds-surface-glass: 0; }
+  }
+  @media (prefers-reduced-transparency: reduce), (prefers-contrast: more), (forced-colors: active) {
+    [data-surface-style="glass"] {
+      --_vds-surface-glass: 0;
+      --vds-surface-backdrop: none;
+      --vds-overlay-backdrop: none;
+    }
   }
   /* Quiet decorative boundaries are not a 3:1 guarantee. Honor stronger contrast
      preferences without changing semantic error/selection/focus indicators. */

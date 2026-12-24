@@ -364,7 +364,10 @@
     background: var(--time-picker-surface-bg);
     box-shadow: var(--time-picker-surface-shadow);
     overflow: hidden;
-    animation: vds-time-picker-in var(--date-field-transition-duration) var(--date-field-transition-easing);
+    transform-origin: var(--vds-popover-content-transform-origin, 50% 0);
+    animation:
+      vds-time-picker-open var(--vds-spring-settle-duration, 300ms) var(--vds-spring-settle, ease-out),
+      vds-time-picker-show 160ms var(--date-field-transition-easing);
   }
 
   .vds-time-picker-panel {
@@ -518,7 +521,7 @@
     opacity: 0.38;
     transition:
       color var(--date-field-transition-duration) var(--date-field-transition-easing),
-      transform var(--date-field-transition-duration) var(--date-field-transition-easing),
+      transform var(--vds-spring-press-duration, 300ms) var(--vds-spring-press, ease-out),
       opacity var(--date-field-transition-duration) var(--date-field-transition-easing),
       background-color var(--date-field-transition-duration) var(--date-field-transition-easing),
       box-shadow 180ms ease-out;
@@ -566,10 +569,8 @@
     overflow-x: hidden;
   }
 
-  @keyframes vds-time-picker-in {
-    from { opacity: 0; transform: translateY(-4px) scale(0.98); }
-    to { opacity: 1; transform: translateY(0) scale(1); }
-  }
+  @keyframes vds-time-picker-open { from { scale: 0.9; translate: 0 -0.5rem; } }
+  @keyframes vds-time-picker-show { from { opacity: 0; } }
 
   @keyframes vds-time-picker-colon-pulse {
     0%, 100% { opacity: 1; }
@@ -628,6 +629,9 @@
   .vds-time-field-error[data-visible] .vds-time-field-error-body {
     opacity: 1;
     transform: translateY(0);
+    transition:
+      opacity var(--vds-duration-normal, 200ms) var(--vds-ease-out, ease-out),
+      transform var(--vds-spring-settle-duration, 300ms) var(--vds-spring-settle, ease-out);
   }
 
   @media (max-width: 42rem) {

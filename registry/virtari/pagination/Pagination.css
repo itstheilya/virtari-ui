@@ -53,6 +53,17 @@
       background-color var(--vds-pagination-transition-duration)
         var(--vds-pagination-transition-easing);
   }
+  /* Pressed, the chevron points on. */
+  .vds-pagination-chevron {
+    transition: translate var(--vds-spring-press-duration, 300ms) var(--vds-spring-press, ease-out);
+    --_pagination-nudge: 2px;
+  }
+  .vds-pagination-prev .vds-pagination-chevron { --_pagination-nudge: -2px; }
+  .vds-pagination-next:dir(rtl) .vds-pagination-chevron { --_pagination-nudge: -2px; }
+  .vds-pagination-prev:dir(rtl) .vds-pagination-chevron { --_pagination-nudge: 2px; }
+  .vds-pagination-button:active:not(:disabled) .vds-pagination-chevron {
+    translate: var(--_pagination-nudge) 0;
+  }
   .vds-pagination-button:hover:not(:disabled) {
     background-color: var(--vds-pagination-button-bg-hover);
   }
@@ -93,12 +104,28 @@
 
   /* Numbered page buttons */
   .vds-pagination-pages {
+    position: relative;
+    isolation: isolate;
     display: inline-flex;
     align-items: center;
     gap: 2px;
     list-style: none;
     margin: 0;
     padding: 0;
+  }
+  /* The highlight, placed and moved by usePagesMotion. Pages always run left to
+     right, so its anchor does too. */
+  .vds-pagination-pages[data-measured]::before {
+    content: "";
+    position: absolute;
+    inset-block: 0;
+    left: 0;
+    z-index: -1;
+    inline-size: var(--vds-pagination-active-w, 0);
+    translate: var(--vds-pagination-active-x, 0) 0;
+    background-color: var(--vds-pagination-button-bg-active);
+    border-radius: var(--vds-pagination-button-radius);
+    pointer-events: none;
   }
   .vds-pagination-page-button {
     all: unset;
@@ -123,6 +150,9 @@
     color: var(--vds-pagination-button-color-active);
     font-weight: var(--vds-font-weight-semibold, 600);
   }
+  .vds-pagination-pages[data-measured] .vds-pagination-page-button[data-active] {
+    background-color: transparent;
+  }
   .vds-pagination-page-button:focus-visible {
     outline: var(--vds-pagination-focus-ring-width) solid
       var(--vds-pagination-focus-ring-color);
@@ -132,6 +162,10 @@
     padding-inline: var(--vds-pagination-ellipsis-padding-inline);
     color: var(--vds-pagination-info-color);
     user-select: none;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .vds-pagination-button:active .vds-pagination-chevron { translate: none !important; }
   }
 
   @media (max-width: 640px) {

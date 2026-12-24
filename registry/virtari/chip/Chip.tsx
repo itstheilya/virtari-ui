@@ -1,5 +1,5 @@
-import { cn, controlText } from "../../lib/utils";
-import { cloneElement, createContext, isValidElement, useContext, type ReactNode, type Ref } from "react";
+import { cn, controlText, useComposedRefs, useLiquidPress } from "../../lib/utils";
+import { cloneElement, createContext, isValidElement, useContext, useRef, type ReactNode, type Ref } from "react";
 import { Slot } from "../../lib/primitives/slot";
 
 /* ── Types ── */
@@ -25,6 +25,12 @@ export interface ChipProps extends React.HTMLAttributes<HTMLSpanElement> {
   interactive?: boolean;
   disabled?: boolean;
   asChild?: boolean;
+  /**
+   * Plays the chip in or out, for lists that add and remove chips. After
+   * `"exit"`, unmount it in `onAnimationEnd`; with reduced motion no animation
+   * runs, so unmount it directly.
+   */
+  motion?: "enter" | "exit";
   ref?: Ref<HTMLSpanElement>;
 }
 
@@ -35,22 +41,28 @@ export function Chip({
   interactive = false,
   disabled = false,
   asChild = false,
+  motion,
   className,
   ref,
   children,
   ...props
 }: ChipProps) {
   const Comp = asChild ? Slot : "span";
+  const pressable = interactive || (asChild && isValidElement(children) && children.type !== "span" && children.type !== "div");
+  const localRef = useRef<HTMLSpanElement>(null);
+  const composedRef = useComposedRefs(ref, localRef);
+  useLiquidPress(localRef, { disabled: disabled || !pressable });
 
   return (
     <ChipDisabledContext.Provider value={disabled}>
     <Comp
-      ref={ref}
+      ref={composedRef}
       className={cn("vds-chip", className)}
       data-variant={variant}
       data-size={size}
       data-appearance={appearance}
       data-interactive={interactive ? "true" : undefined}
+      data-motion={motion}
       aria-disabled={disabled || undefined}
       {...props}
     >{asChild && isValidElement<{children?: ReactNode; disabled?: boolean}>(children)

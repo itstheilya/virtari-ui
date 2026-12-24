@@ -12,8 +12,8 @@
     --progress-fill-color-end: var(--vds-color-primary-solid-hover);
 
     /* Motion */
-    --progress-transition-duration: var(--vds-duration-slow, 300ms);
-    --progress-transition-easing: var(--vds-ease-out, cubic-bezier(0, 0, 0.2, 1));
+    --progress-transition-duration: var(--vds-spring-settle-duration, 460ms);
+    --progress-transition-easing: var(--vds-ease-fluid, cubic-bezier(0.22, 1, 0.36, 1));
     --progress-animation-duration: 1.6s;
     --progress-stripe-size: 1.25rem;
     --progress-glow-spread: 8px;

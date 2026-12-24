@@ -29,10 +29,15 @@ Use CSS entry points only if they appear in this map. Foundation CSS packages ex
 - `DropdownMenuSeparator` (export) from `@virtari-packages/react-dropdown-menu`; source: `packages/react-dropdown-menu/src/index.ts`.
 - `DropdownMenuLabel` (export) from `@virtari-packages/react-dropdown-menu`; source: `packages/react-dropdown-menu/src/index.ts`.
 - `DropdownMenuGroup` (export) from `@virtari-packages/react-dropdown-menu`; source: `packages/react-dropdown-menu/src/index.ts`.
+- `DropdownMenuSub` (export) from `@virtari-packages/react-dropdown-menu`; source: `packages/react-dropdown-menu/src/index.ts`.
+- `DropdownMenuSubTrigger` (export) from `@virtari-packages/react-dropdown-menu`; source: `packages/react-dropdown-menu/src/index.ts`.
+- `DropdownMenuSubContent` (export) from `@virtari-packages/react-dropdown-menu`; source: `packages/react-dropdown-menu/src/index.ts`.
 - `DropdownMenuContentProps` (type) from `@virtari-packages/react-dropdown-menu`; source: `packages/react-dropdown-menu/src/index.ts`.
 - `DropdownMenuItemProps` (type) from `@virtari-packages/react-dropdown-menu`; source: `packages/react-dropdown-menu/src/index.ts`.
 - `DropdownMenuSeparatorProps` (type) from `@virtari-packages/react-dropdown-menu`; source: `packages/react-dropdown-menu/src/index.ts`.
 - `DropdownMenuLabelProps` (type) from `@virtari-packages/react-dropdown-menu`; source: `packages/react-dropdown-menu/src/index.ts`.
+- `DropdownMenuSubTriggerProps` (type) from `@virtari-packages/react-dropdown-menu`; source: `packages/react-dropdown-menu/src/index.ts`.
+- `DropdownMenuSubContentProps` (type) from `@virtari-packages/react-dropdown-menu`; source: `packages/react-dropdown-menu/src/index.ts`.
 
 ## Source type declarations
 
@@ -89,6 +94,46 @@ export function DropdownMenuItem({
   ref,
   ...props
 }: DropdownMenuItemProps);
+```
+
+Source: `packages/react-dropdown-menu/src/DropdownMenu.tsx`
+
+```tsx
+export interface DropdownMenuSubTriggerProps
+  extends React.ComponentPropsWithoutRef<typeof DropdownMenuPrimitive.SubTrigger> {
+  ref?: Ref<ComponentRef<typeof DropdownMenuPrimitive.SubTrigger>>;
+}
+```
+
+Source: `packages/react-dropdown-menu/src/DropdownMenu.tsx`
+
+```tsx
+export function DropdownMenuSubTrigger({
+  className,
+  children,
+  ref,
+  ...props
+}: DropdownMenuSubTriggerProps);
+```
+
+Source: `packages/react-dropdown-menu/src/DropdownMenu.tsx`
+
+```tsx
+export interface DropdownMenuSubContentProps
+  extends React.ComponentPropsWithoutRef<typeof DropdownMenuPrimitive.SubContent> {
+  ref?: Ref<ComponentRef<typeof DropdownMenuPrimitive.SubContent>>;
+}
+```
+
+Source: `packages/react-dropdown-menu/src/DropdownMenu.tsx`
+
+```tsx
+export function DropdownMenuSubContent({
+  className,
+  sideOffset = 4,
+  ref,
+  ...props
+}: DropdownMenuSubContentProps);
 ```
 
 Source: `packages/react-dropdown-menu/src/DropdownMenu.tsx`

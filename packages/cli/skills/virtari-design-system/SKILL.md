@@ -7,19 +7,22 @@ description: Use when starting, implementing, or reviewing any UI in a Virtari p
 
 ## Discover before implementation
 
-1. Read `virtari.json`. Treat its `target` as the authoritative application source and import `<target>/styles/index.css` once.
+1. Read `virtari.json`. Treat its `target` as the authoritative application source. Import `<target>/styles/index.css` once at the application entry (core and tokens), and `<target>/styles/utilities/index.css` there too when `vds-u-*` classes are used. Import components from `<target>/components/<item>`.
 2. Search that target for an existing component and inspect its public exports. Also search the registry with `virtari list`; with MCP, call `list_records` for packages, examples, tokens, and utilities, then `get_record` for candidates.
 3. If the registry contains the component but the target does not, run `virtari add <item>`. Import the installed editable source. Do not reproduce an available component with raw markup or application-local CSS.
-4. Read the focused package skill from [the discovery index](references/index.md). Use `read_source` only when types, behavior, or complete example context are needed.
+4. Read `virtari-foundation-design-rules/references/source.md` once per task. It holds the lookup tables for spacing, size, shape, color, elevation and motion, and the layout rules that prevent overlapping components. Look values up; never estimate them.
+5. Read the focused package skill from [the discovery index](references/index.md). Use `read_source` only when types, behavior, or complete example context are needed.
 
 ## Compose when no component exists
 
-Start with semantic HTML and installed Virtari primitives. Prefer Layout, Section, Container, Stack, Row, Grid, Header, Nav, and existing controls before adding a reusable abstraction. Use exact `vds-u-*` utilities from the utility inventory; there is no arbitrary-value or Tailwind parser.
+Start with semantic HTML and installed Virtari primitives. Prefer Main, Section, Container, Stack, Cluster, Row, Col, Grid, Header, Nav, and existing controls before adding a reusable abstraction. Use exact `vds-u-*` utilities from the utility inventory; there is no arbitrary-value or Tailwind parser.
 
 Create a reusable component only when the composition needs a stable API. Follow the local package structure: `Component.tsx`, `Component.tokens.css`, `Component.css`, and `index.ts`. Use a `vds-<component>` namespace, native semantics, accessible names, keyboard behavior, visible focus, RTL-safe logical properties, and consumer event-handler composition.
 
 A component token file consumes existing semantic `--vds-*` variables. Do not declare new custom properties by default, copy raw colors, spacing, radius, shadow, typography, or motion values, or invent utility classes. When no existing token expresses a reusable need, update the authoritative Virtari token source as a design-system change before using it in application code.
 
 ## Verify
+
+Run `virtari check` after every UI change and fix every finding before reporting the work as done. It fails on raw colors and lengths, invented tokens and utilities, Tailwind classes, raw form elements, out-of-flow positioning, physical left/right properties, `!important`, removed focus outlines and unnamed controls. Do not add a `virtari-allow` exception to make it pass without asking the person.
 
 Adapt complete examples with their state and imports; documentation sections are not application shells. Check responsive layout, surfaces, nested radius, text/icon alignment, focus, keyboard, form serialization, disabled/error states, RTL, themes, reduced motion, and high contrast. Match the installed registry revision and documented limitations.
