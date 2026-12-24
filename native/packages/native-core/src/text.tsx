@@ -1,0 +1,57 @@
+import { Children, Fragment, createContext, isValidElement, useContext, type ReactNode, type Ref } from "react";
+import { Text as RNText, type StyleProp, type TextProps, type TextStyle } from "react-native";
+import type { TextRef } from "@virtari-packages/native-utils";
+import { useTheme } from "./theme";
+
+/**
+ * React Native text does not inherit from views, so a component publishes the
+ * style its label and icons take. `BaseText` and `Icon` read it.
+ */
+export interface ContentStyle {
+  color?: string;
+  text?: StyleProp<TextStyle>;
+  iconSize?: number;
+}
+export const ContentStyleContext = createContext<ContentStyle>({});
+export const useContentStyle = () => useContext(ContentStyleContext);
+
+export interface BaseTextProps extends TextProps {
+  ref?: Ref<TextRef>;
+}
+
+/** Text in the theme's typeface that takes the surrounding component's color and size. */
+export function BaseText({ style, ...props }: BaseTextProps) {
+  const theme = useTheme();
+  const { color, text } = useContentStyle();
+  return <RNText {...props} style={[theme.type("base"), { color: color ?? theme.color.text }, text, style]} />;
+}
+
+/** Wraps loose strings and numbers in `BaseText` and leaves elements alone, so `<Button>Save</Button>` works. */
+export function controlText(children: ReactNode, props?: Omit<BaseTextProps, "children">): ReactNode {
+  const result: ReactNode[] = [];
+  let text = "";
+  const flush = () => {
+    if (text.trim()) result.push(<BaseText key={`text-${result.length}`} {...props}>{text}</BaseText>);
+    text = "";
+  };
+  Children.forEach(children, (child) => {
+    if (typeof child === "string" || typeof child === "number") { text += child; return; }
+    if (child == null || typeof child === "boolean") return;
+    flush();
+    result.push(isValidElement<{ children?: ReactNode }>(child) && child.type === Fragment
+      ? <Fragment key={child.key ?? `part-${result.length}`}>{controlText(child.props.children, props)}</Fragment>
+      : isValidElement(child) && child.key == null ? <Fragment key={`part-${result.length}`}>{child}</Fragment> : child);
+  });
+  flush();
+  return result;
+}
+
+/** The words inside children, for an accessibility label. */
+export function readableText(children: ReactNode): string {
+  let text = "";
+  Children.forEach(children, (child) => {
+    if (typeof child === "string" || typeof child === "number") text += child;
+    else if (isValidElement<{ children?: ReactNode }>(child)) text += ` ${readableText(child.props.children)}`;
+  });
+  return text.replace(/\s+/g, " ").trim();
+}
