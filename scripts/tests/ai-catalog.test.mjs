@@ -96,6 +96,7 @@ test('utility records are unique literal classes and cover responsive variants p
   for(const u of base) for(const bp of ['sm','md','lg','xl','2xl']) assert.ok(ids.includes(`${bp}:${u.id}`));
   for(const id of ['vds-sr-only','vds-visually-hidden','vds-not-sr-only']) assert.ok(ids.includes(id));
   assert.ok(!ids.includes('p-4'));
+  assert.ok(ids.includes('vds-u-w-1/2')&&!ids.some(id=>id.includes('\\')),'class names are HTML literals, not escaped selectors');
   const minWidth=catalog.utilities.find(u=>u.id==='vds-u-min-w-0');
   assert.equal(minWidth.declarations.at(-1).value,'0');
 });

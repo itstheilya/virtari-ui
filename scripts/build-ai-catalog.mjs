@@ -133,7 +133,9 @@ const utilities = [];
 for (const breakpoint of ['',...BREAKPOINTS]) for (const [name,css] of rules) {
   const declarations = [];
   postcss.parse(`x{${css}}`).walkDecls(d => declarations.push({property:d.prop,value:d.value}));
-  const className = breakpoint ? `${breakpoint}:${name}` : name;
+  // Builder names carry CSS selector escapes; the catalog lists the HTML class.
+  const literal = name.replaceAll('\\', '');
+  const className = breakpoint ? `${breakpoint}:${literal}` : literal;
   const duplicate = utilities.find(u => u.id === className);
   if (duplicate) {
     // Preserve declaration order when the generator repeats a selector: later

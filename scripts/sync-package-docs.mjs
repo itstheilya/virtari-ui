@@ -129,7 +129,8 @@ function main() {
     fs.writeFileSync(path.join(dir, "LICENSE"), licenseContents);
     licenseCount++;
 
-    if (!KEEP_README.has(entry.name)) {
+    // Public npm packages ship their own README, not the private-package template.
+    if (!KEEP_README.has(entry.name) && pkg.publishConfig?.access !== "public") {
       fs.writeFileSync(path.join(dir, "README.md"), readmeFor(pkg));
       readmeCount++;
     }

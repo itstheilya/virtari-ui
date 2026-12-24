@@ -65,7 +65,7 @@ an explicit `--overwrite` update. See the [source registry contract](./docs/sour
 The registry can also be consumed with the official shadcn CLI:
 
 ```bash
-pnpm dlx shadcn@latest add itstheilya/virtari-ui/button#cli-v0.1.3
+pnpm dlx shadcn@latest add itstheilya/virtari-ui/button#cli-v0.1.9
 ```
 
 ## Legacy package installation
@@ -94,7 +94,7 @@ pnpm add @virtari-packages/tokens @virtari-packages/core
 pnpm add @virtari-packages/react-button @virtari-packages/react-input @virtari-packages/react-dialog
 ```
 
-> **Prerequisite for publishing under `@virtari`:** GitHub Packages requires the npm scope to match a GitHub owner. You need either (a) a GitHub **organization named `virtari`** that owns this repository, or (b) to rename the scope to match your user/org name. See [CONTRIBUTING.md](./CONTRIBUTING.md#scope--ownership) for details.
+> **Prerequisite for publishing under `@virtari-packages`:** GitHub Packages requires the npm scope to match a GitHub owner. You need either (a) a GitHub **organization named `virtari-packages`** that owns this repository, or (b) to rename the scope to match your user/org name. See [CONTRIBUTING.md](./CONTRIBUTING.md#scope--ownership) for details.
 
 ### Wire the foundations once at the app root
 
@@ -130,14 +130,14 @@ Override any token at the scope you want — document, section, or single compon
 
 ```css
 :root {
-  --vds-color-accent-500: #6b46ff;
+  --vds-color-primary-9: #6b46ff;
   --vds-radius-element: 0.75rem;
   --vds-font-sans: "Vazirmatn", "Inter", system-ui, sans-serif;
 }
 
 [data-theme="dark"] {
-  --vds-color-bg-default: oklch(18% 0.01 260);
-  --vds-color-text-default: oklch(96% 0.005 260);
+  --vds-color-bg: oklch(18% 0.01 260);
+  --vds-color-text: oklch(96% 0.005 260);
 }
 ```
 
