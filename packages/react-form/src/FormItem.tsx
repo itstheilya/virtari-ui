@@ -1,4 +1,4 @@
-import { forwardRef, useId, useMemo } from "react";
+import { forwardRef, useId, useMemo, useState } from "react";
 import type { HTMLAttributes } from "react";
 import { cn } from "@virtari-packages/utils";
 
@@ -16,7 +16,12 @@ export const FormItem = forwardRef<HTMLDivElement, FormItemProps>(
     ref,
   ) {
     const id = useId();
-    const value = useMemo(() => ({ id }), [id]);
+    const [descriptionId, setDescriptionId] = useState<string>();
+    const [messageId, setMessageId] = useState<string>();
+    const value = useMemo(
+      () => ({ id, descriptionId, messageId, setDescriptionId, setMessageId }),
+      [id, descriptionId, messageId],
+    );
     return (
       <FormItemContext.Provider value={value}>
         <div

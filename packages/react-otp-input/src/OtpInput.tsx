@@ -305,6 +305,12 @@ export const OtpInput = forwardRef<HTMLDivElement, OtpInputProps>(function OtpIn
           className="vds-otp-input__slot"
           data-filled={char ? "" : undefined}
           data-mask={mask || undefined}
+          onInput={(e) => {
+            // React skips onChange when the same character is retyped.
+            if (char && e.currentTarget.value === char && !disabled && !readOnly) {
+              focusSlot(Math.min(i + 1, length - 1));
+            }
+          }}
           onChange={(e) => handleChange(i, e.target.value)}
           onFocus={(e) => {
             if (selectOnFocus) e.target.select();

@@ -15,6 +15,11 @@ export const FormFieldContext = createContext<FormFieldContextValue | null>(
 export interface FormItemContextValue {
   /** Stable id base, e.g. "vds-form-item-abc". Parts derive their ids from it. */
   id: string;
+  /** Ids of the description and message currently rendered in this item. */
+  descriptionId?: string;
+  messageId?: string;
+  setDescriptionId?: (id: string | undefined) => void;
+  setMessageId?: (id: string | undefined) => void;
 }
 
 export const FormItemContext = createContext<FormItemContextValue | null>(null);

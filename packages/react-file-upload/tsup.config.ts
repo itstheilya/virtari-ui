@@ -1,4 +1,5 @@
 import { defineConfig } from "tsup";
+import prependUseClient from "../../scripts/prepend-use-client.mjs";
 
 export default defineConfig({
   entry: ["src/index.ts"],
@@ -12,4 +13,5 @@ export default defineConfig({
     "react-dropzone",
   ],
   treeshake: true,
+  onSuccess: prependUseClient,
 });

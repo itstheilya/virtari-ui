@@ -29,7 +29,7 @@
     flex: 0 0 var(--_otp-slot-size);
     text-align: center;
     font-size: var(--_otp-font-size);
-    font-weight: var(--vds-font-semibold);
+    font-weight: var(--vds-font-weight-semibold);
     font-family: var(--vds-font-sans);
     font-variant-numeric: tabular-nums;
     font-feature-settings: "tnum";
