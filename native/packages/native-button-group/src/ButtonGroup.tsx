@@ -50,7 +50,7 @@ export function ButtonGroup({ color, variant, size, disabled, orientation = "hor
       // A focused button rises above its neighbour, so its ring is whole.
       style: (state) => [placed, state.focusVisible ? { zIndex: 1 } : null, typeof own === "function" ? own(state) : own],
       ...(attached ? {
-        onPressIn: composeHandlers(child.props.onPressIn, () => { give.value = springTo(reduced ? 1 : GROUP_PRESS_SCALE, "press", reduced); }),
+        onPressIn: composeHandlers(child.props.onPressIn, () => { give.value = springTo(reduced ? 1 : GROUP_PRESS_SCALE, "quick", reduced); }),
         onPressOut: composeHandlers(child.props.onPressOut, () => { give.value = springTo(1, "press", reduced); }),
       } : null),
     });

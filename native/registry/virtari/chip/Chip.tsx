@@ -82,7 +82,7 @@ export function Chip({
       disabled={disabled}
       onPress={onPress}
       onLongPress={onLongPress}
-      scale="control"
+      scale="chip"
       light={paint.ink}
       radius={theme.radius.chip}
       style={box}

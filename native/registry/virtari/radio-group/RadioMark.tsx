@@ -28,7 +28,7 @@ export function RadioMark({ checked, size, error, pressed }: { checked: boolean;
   }, [checked, reduced, filled, landed]);
 
   const held = pressed && !reduced;
-  const give = useDerivedValue(() => springTo(held ? MARK_PRESS_SCALE : 1, "press", reduced));
+  const give = useDerivedValue(() => springTo(held ? MARK_PRESS_SCALE : 1, held ? "quick" : "press", reduced));
   const ring = useAnimatedStyle(() => ({
     backgroundColor: interpolateColor(filled.value, [0, 1], [paint.rest, held ? paint.solidActive : paint.solid]),
     borderColor: interpolateColor(filled.value, [0, 1], [paint.edge, held ? paint.solidActive : paint.solid]),

@@ -131,9 +131,9 @@ function Docked({ side, full, context, accessibilityLabel = "Sidebar", mode = "f
   const dragging = useSharedValue(false), held = useSharedValue(0), narrow = useSharedValue(collapsed), glow = useSharedValue(0);
   useEffect(() => {
     narrow.value = collapsed;
-    if (!dragging.value) width.value = springTo(target, "settle", reduced);
+    if (!dragging.value) width.value = springTo(target, "glide", reduced);
   }, [target, collapsed, reduced, narrow, dragging, width]);
-  const settle = () => { width.value = springTo(target, "settle", reduced); };
+  const settle = () => { width.value = springTo(target, "glide", reduced); };
 
   const drag = usePanGesture({
     enabled: draggable && collapsible,

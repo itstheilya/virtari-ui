@@ -4,7 +4,7 @@ import type { Theme } from "../../lib/core";
 export const HOLD = 180;
 /** Rest a held finger on a submenu this long and it opens. */
 export const DWELL = 380;
-export const MENU_EXIT = 140;
+export const MENU_EXIT = 120;
 /** Scale it grows from, along and across. It leaves with much less travel than it arrives. */
 export const MENU_ENTER = { across: 0.8, along: 0.45 };
 export const FIELD_MENU_ENTER = { across: 0.92, along: 0.45 };

@@ -35,7 +35,7 @@ export function Toggle({ pressed, defaultPressed = false, onPressedChange, varia
       {...role}
       {...props}
       disabled={disabled}
-      scale={icon ? "icon" : "control"}
+      scale={icon ? "icon" : "chip"}
       light={togglePaint(theme, variant, true, false).ink}
       radius={theme.radius.toggle}
       onPress={(event: GestureResponderEvent) => {
