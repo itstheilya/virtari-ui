@@ -1,6 +1,6 @@
 import { createContext, useContext, useMemo, type ReactNode } from "react";
 import { Platform, StyleSheet, View, type ImageStyle, type TextStyle, type ViewProps, type ViewStyle } from "react-native";
-import { createTheme, type Theme, type ThemeOptions } from "@virtari-packages/native-tokens";
+import { createTheme, mergeColors, type Theme, type ThemeOptions } from "@virtari-packages/native-tokens";
 
 export type Direction = "ltr" | "rtl";
 
@@ -58,7 +58,7 @@ export function ThemeScope({ children, style, dir, scheme, radius, surfaceStyle,
     );
     const options: ThemeOptions = {
       ...parent.options, ...given,
-      ...(colors ? { colors: { ...parent.options.colors, ...colors } } : null),
+      ...(colors ? { colors: mergeColors(parent.options.colors, colors) } : null),
       ...(fonts ? { fonts: { ...parent.options.fonts, ...fonts } } : null),
     };
     return { ...parent, options, theme: createTheme(options), direction: dir ?? parent.direction };

@@ -1,0 +1,21 @@
+{
+  "id": "native-alert-dialog",
+  "category": "overlays",
+  "description": "Confirmation that has to be answered, with action and cancel buttons in the right colors.",
+  "guidance": [
+    "Compose AlertDialog, AlertDialogTrigger asChild and AlertDialogContent with Title, Description and Footer. It shares size, animation, intent and layout with Dialog.",
+    "AlertDialogAction and AlertDialogCancel are buttons already. The action takes its color from intent, which defaults to destructive. Pass Button props to change them, or asChild to use your own button.",
+    "Name the action with the verb it performs, such as Delete, and say in the description what is lost.",
+    "A tap outside does nothing. The Android back button and Escape close it, which counts as cancelling.",
+    "Action and Cancel close the dialog after onPress. For work that takes time, control open and use a plain Button with loading, then close it yourself."
+  ],
+  "pitfalls": [
+    "Handle cancelling in onOpenChange(false), not only in AlertDialogCancel, because back also closes it. onOpenChange(false) also runs after the action.",
+    "Do not use it for messages that need no decision. Do not wrap AlertDialogAction around a Button without asChild."
+  ],
+  "related": [
+    "native-dialog",
+    "native-button",
+    "native-toast"
+  ]
+}

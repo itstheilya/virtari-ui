@@ -27,13 +27,20 @@ export type SpringName = keyof typeof springLaws;
 /** React Native does not synthesize weights of a custom family on Android, so a family names one file per weight. */
 export type FontFamily = string | Partial<Record<FontWeight, string>>;
 
+export type ColorOverrides = Partial<Record<ColorName, string>>;
+/** `dark-oled` starts from `dark`. */
+export type SchemeColorOverrides = Partial<Record<ColorScheme, ColorOverrides>>;
+
 export interface ThemeOptions {
   scheme?: ColorScheme;
   radius?: RadiusMode;
   surfaceStyle?: SurfaceStyle;
   density?: Density;
-  /** Brand overrides by role name, such as `{ primarySolid: "#6b46ff", onPrimary: "#ffffff" }`. */
-  colors?: Partial<Record<ColorName, string>>;
+  /**
+   * Brand overrides by role name, such as `{ primarySolid: "#6b46ff", onPrimary: "#ffffff" }`, for every scheme,
+   * or one map per scheme: `{ light: {…}, dark: {…} }`. `createBrand` in `native-color-engine` makes the second form.
+   */
+  colors?: ColorOverrides | SchemeColorOverrides;
   fonts?: { sans?: FontFamily; mono?: FontFamily };
   highContrast?: boolean;
   /** Turns glass fills solid. */
@@ -89,7 +96,24 @@ export interface Theme {
   type(size: TextSize | number, weight?: FontWeight, lineHeight?: keyof typeof leading | number, family?: "sans" | "mono"): TypeStyle;
 }
 
+const SCHEMES: readonly ColorScheme[] = ["light", "dark", "dark-oled"];
+
+/** The overrides one scheme gets from either form of `colors`. */
+export function colorsFor(colors: ThemeOptions["colors"], scheme: ColorScheme): ColorOverrides {
+  if (!colors) return {};
+  if (!SCHEMES.some((name) => name in colors)) return colors as ColorOverrides;
+  const map = colors as SchemeColorOverrides;
+  return scheme === "dark-oled" ? { ...map.dark, ...map["dark-oled"] } : map[scheme] ?? {};
+}
+
+/** Lays `over` on `under`, whichever forms they come in. */
+export function mergeColors(under: ThemeOptions["colors"], over: ThemeOptions["colors"]): SchemeColorOverrides {
+  return Object.fromEntries(SCHEMES.map((scheme) => [scheme, { ...colorsFor(under, scheme), ...colorsFor(over, scheme) }]));
+}
+
 const cache = new Map<string, Theme>();
+/** Enough for every scope of an app, and a bound for one that tries colors live. */
+const CACHE_LIMIT = 64;
 
 export function createTheme(options: ThemeOptions = {}): Theme {
   const key = JSON.stringify(options);
@@ -98,7 +122,7 @@ export function createTheme(options: ThemeOptions = {}): Theme {
 
   const { scheme = "light", radius = "soft", surfaceStyle = "tonal", density = "touch", highContrast = false, reduceTransparency = false } = options;
   const palette = palettes[scheme] as Palettes;
-  const overrides = options.colors ?? {};
+  const overrides = colorsFor(options.colors, scheme);
   const color = {
     ...colors[scheme],
     // Step 9 of the light warning ramp is 2.6:1 on the canvas. Ink and boundaries need 3:1.
@@ -170,6 +194,7 @@ export function createTheme(options: ThemeOptions = {}): Theme {
       };
     },
   };
+  if (cache.size >= CACHE_LIMIT) cache.delete(cache.keys().next().value!);
   cache.set(key, theme);
   return theme;
 }

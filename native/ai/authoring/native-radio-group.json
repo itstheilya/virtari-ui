@@ -1,0 +1,24 @@
+{
+  "id": "native-radio-group",
+  "category": "forms",
+  "description": "One choice out of a few, as radios, cards, pills or a segmented bar with a draggable tile.",
+  "guidance": [
+    "RadioGroup owns value, defaultValue and onValueChange. Give every RadioGroupItem, RadioField or RadioCard a distinct string value. Null or an empty string means nothing is chosen.",
+    "RadioGroup also carries label, description, error, required, size and orientation. An item's own size, error and disabled win.",
+    "SegmentedRadio is for two to five short choices. It fills the width it is given and splits it equally. The tile can be picked up and dragged to another segment; set draggable={false} inside something that itself pans sideways.",
+    "PillRadio is for a wrapping row of choices. The selected pill has a check mark as well as its color.",
+    "SegmentedRadio and PillRadio have no label of their own. Name them with accessibilityLabel, or put them in a Field.",
+    "RadioCard has the same content props as CheckboxCard. Its children replace the built-in text; give accessibilityLabel then."
+  ],
+  "pitfalls": [
+    "SegmentedRadioItem must be a direct child of SegmentedRadio, because the tile is placed from the measured box of each segment.",
+    "SegmentedRadio chooses a value. When it changes which panel is shown, use tabs.",
+    "Pressing the selected radio does nothing and onValueChange is not called. Offer a separate None choice when the answer may be empty.",
+    "In a browser every radio is its own Tab stop and Space selects it. There is no arrow-key movement inside a group as on the web package."
+  ],
+  "related": [
+    "native-checkbox",
+    "native-switch",
+    "native-toggle"
+  ]
+}

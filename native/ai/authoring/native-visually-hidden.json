@@ -1,0 +1,16 @@
+{
+  "id": "native-visually-hidden",
+  "category": "display",
+  "description": "Text that a screen reader speaks and nobody sees.",
+  "guidance": [
+    "Use it for words that stand on their own beside a drawing, such as the sum behind a chart.",
+    "To name a control, use accessibilityLabel on the control. It is simpler and VoiceOver gets one element, not two.",
+    "It is drawn as one point of clipped text. Use asChild with one child when you need another element."
+  ],
+  "pitfalls": [
+    "To announce a change, use AccessibilityInfo.announceForAccessibility or a toast. Hidden text that changes is only read when the reader reaches it.",
+    "Do not put a control inside. A keyboard could focus something that cannot be seen.",
+    "Inside a pressable, a reader joins all the text into one label, so hidden words there become part of the button's name."
+  ],
+  "related": ["native-icons", "native-text"]
+}

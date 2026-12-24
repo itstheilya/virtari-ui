@@ -86,14 +86,17 @@ export function useAnchor({ open, side = "bottom", align = "start", sideOffset =
       bottom: host.height - collisionPadding - Math.max(insets.bottom, keyboard),
     };
     const size = content ?? { width: 0, height: 0 };
-    const vertical = side === "top" || side === "bottom";
     const free = {
       top: anchor.y - sideOffset - room.top,
       bottom: room.bottom - (anchor.y + anchor.height + sideOffset),
       left: anchor.x - sideOffset - room.left,
       right: room.right - (anchor.x + anchor.width + sideOffset),
     };
-    const physical = side === "start" ? (rtl ? "right" : "left") : side === "end" ? (rtl ? "left" : "right") : side;
+    const wanted = side === "start" ? (rtl ? "right" : "left") : side === "end" ? (rtl ? "left" : "right") : side;
+    // Beside a trigger in the middle of a phone there is often no room on either side, so it goes above or below.
+    const cramped = (wanted === "left" || wanted === "right") && Math.max(free.left, free.right) < size.width;
+    const physical = cramped ? (free.bottom >= size.height || free.bottom >= free.top ? "bottom" : "top") : wanted;
+    const vertical = physical === "top" || physical === "bottom";
     const opposite = { top: "bottom", bottom: "top", left: "right", right: "left" } as const;
     const need = vertical ? size.height : size.width;
     const placed = free[physical] < need && free[opposite[physical]] > free[physical] ? opposite[physical] : physical;

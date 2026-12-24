@@ -1,0 +1,19 @@
+{
+  "id": "native-separator",
+  "category": "display",
+  "description": "Thin line between regions, horizontal or vertical, with optional words in the middle.",
+  "guidance": [
+    "It fills the space across: a horizontal line takes the width of its parent, a vertical one the height of its row.",
+    "It is decorative by default. Pass decorative={false} when the split has a meaning that the content does not already give.",
+    "label puts words in the middle of a horizontal line, such as \"or\" between two ways to sign in. It wraps when it is long."
+  ],
+  "pitfalls": [
+    "label is ignored on a vertical line.",
+    "It has no margins. Use the gap of the parent.",
+    "iOS has no separator role, so VoiceOver does not announce one."
+  ],
+  "related": [
+    "native-card",
+    "native-text"
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "id": "native-switch",
+  "category": "forms",
+  "description": "An on or off setting that takes effect at once, tapped or dragged.",
+  "guidance": [
+    "Use checked and onCheckedChange, or defaultChecked. The callback receives a boolean.",
+    "The knob follows the finger, widens while held and gives a little past the end. On release it goes where its position and speed carry it. Taps always work; dragEnabled={false} turns only dragging off.",
+    "A controlled switch may refuse a change: keep checked as it was and the knob glides back.",
+    "Give it accessibilityLabel, or put it in a Field, which also supplies the hint, disabled, readOnly and invalid. Keep the label the same in both states.",
+    "Sizes are sm, md and lg. On touch density they are 40x24, 48x28 and 56x32 points, a little larger than on the web, with a finger-sized hit area."
+  ],
+  "pitfalls": [
+    "It renders no label. Lay out the setting name beside it.",
+    "Do not use it for something that needs a Save button. That is a checkbox.",
+    "There are no on and off glyphs in the track. The knob's side carries the state."
+  ],
+  "related": [
+    "native-checkbox",
+    "native-toggle",
+    "native-slider"
+  ]
+}

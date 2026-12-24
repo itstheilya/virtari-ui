@@ -1,0 +1,21 @@
+{
+  "id": "native-spinner",
+  "category": "feedback",
+  "description": "Activity of unknown length in six shapes, five sizes and three speeds.",
+  "guidance": [
+    "variant is ring, segments, dots, bars, ripple or orbit. The default is a primary ring in md.",
+    "label is read and defaults to \"Loading\". Pass it in the app's language, or \"\" when words next to the spinner say the same.",
+    "color=\"current\" takes the color of the control it sits in.",
+    "With reduced motion the shape stands still and breathes, so it still reads as working."
+  ],
+  "pitfalls": [
+    "Use Progress when you know how much is done, and Skeleton when you know what will appear.",
+    "Button has its own loading state. Do not put a Spinner in it.",
+    "iOS has no live regions, so VoiceOver reads the spinner when it is reached and not when it appears."
+  ],
+  "related": [
+    "native-progress",
+    "native-skeleton",
+    "native-button"
+  ]
+}

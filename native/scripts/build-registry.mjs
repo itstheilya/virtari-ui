@@ -1,0 +1,112 @@
+#!/usr/bin/env node
+/*
+ * Generates registry.json and registry/: the same source as packages/, with
+ * relative imports, for `virtari add` to copy into an app. The item shape is
+ * shadcn's, as on the web.
+ *
+ *   node scripts/build-registry.mjs            write (after build-ai.mjs, whose skills it carries)
+ *   node scripts/build-registry.mjs --check    fail when anything is stale
+ */
+import { existsSync, mkdirSync, rmSync, writeFileSync } from "node:fs";
+import path from "node:path";
+import process from "node:process";
+import { FOUNDATION, SCOPE, byName, compare, discoverPackages, moduleNodes, native, packageOf, read, readJson, repository, walk } from "./lib/packages.mjs";
+
+const checkOnly = process.argv.includes("--check");
+const FOLDER = "registry/virtari";
+/*
+ * Dependencies are named in a namespace. The Virtari CLI reads the last part.
+ * shadcn refuses a namespace it does not know, so a native item can never pull
+ * in the web component of the same name.
+ */
+const address = (item) => `@virtari-native/${item}`;
+const APP_PROVIDES = new Set(["react", "react-native", "react-dom"]);
+
+const packages = discoverPackages();
+const versions = readJson(path.join(native, "apps/example/package.json")).dependencies;
+const known = new Map(packages.map((entry) => [entry.id, entry]));
+const output = new Map(), items = [];
+const itemName = ({ id, short }) => (FOUNDATION.has(id) ? `virtari-${short}` : short);
+const targetOf = ({ id, short }) => (FOUNDATION.has(id) ? `src/virtari/lib/${short}` : `src/virtari/components/${short}`);
+const title = (entry) => entry.short.split("-").map((part) => part[0].toUpperCase() + part.slice(1)).join(" ");
+const tidy = (text) => text.replace(/\n*$/, "\n");
+
+function add({ files = [], ...item }) {
+  items.push({
+    ...item,
+    author: "Virtari",
+    ...(files.length ? { files: files.map(([file, content, target]) => { output.set(`${FOLDER}/${item.name}/${file}`, tidy(content)); return { path: `${FOLDER}/${item.name}/${file}`, type: "registry:file", target: `~/${target}` }; }) } : {}),
+  });
+}
+
+/** Virtari imports become relative, by their place in the app. */
+function rewrite(entry, file) {
+  const source = path.join(entry.directory, "src", file);
+  let text = read(source);
+  const from = path.posix.dirname(`${targetOf(entry)}/${file}`);
+  for (const node of moduleNodes(source).sort((a, b) => b.pos - a.pos)) {
+    if (!node.text.startsWith(SCOPE)) continue;
+    const dependency = known.get(node.text.slice(SCOPE.length));
+    if (!dependency) throw new Error(`${entry.id}/src/${file} imports ${node.text}, which is not in packages/ or has a subpath`);
+    const relative = path.posix.relative(from, targetOf(dependency));
+    const start = node.getStart(), quote = text[start];
+    text = `${text.slice(0, start)}${quote}${relative.startsWith(".") ? relative : `./${relative}`}${quote}${text.slice(node.end)}`;
+  }
+  return text;
+}
+
+add({
+  name: "virtari-license", type: "registry:file", title: "Virtari license and notices",
+  description: "The MIT terms and third-party credits that apply to Virtari source copied into an app.",
+  files: [["LICENSE", read(path.join(repository, "LICENSE")), "src/virtari/LICENSE"], ["THIRD_PARTY_NOTICES.md", read(path.join(native, "THIRD_PARTY_NOTICES.md")), "src/virtari/THIRD_PARTY_NOTICES.md"]],
+});
+add({
+  name: "virtari-base", type: "registry:base", title: "Virtari Native base",
+  description: "Provider, theme, tokens, springs and primitives that every Virtari Native component needs.",
+  registryDependencies: ["virtari-core", "virtari-primitives"].map(address),
+  docs: 'Wrap the app in VirtariProvider from "./src/virtari/lib/core".',
+});
+for (const entry of packages) {
+  const guide = path.join(native, "ai/authoring", `${entry.id}.json`);
+  const dependencies = entry.external.filter((name) => !APP_PROVIDES.has(name)).map((name) => `${name}@${versions[name] ?? "latest"}`);
+  const own = entry.internal.filter((id) => known.has(id)).map((id) => address(itemName(known.get(id))));
+  add({
+    name: itemName(entry), type: FOUNDATION.has(entry.id) ? "registry:lib" : "registry:ui", title: title(entry),
+    description: existsSync(guide) ? readJson(guide).description : `${title(entry)} for React Native, as editable source.`,
+    ...(own.length ? { registryDependencies: own } : {}),
+    ...(dependencies.length ? { dependencies } : {}),
+    files: entry.files.map((file) => [file, file.endsWith(".json") ? read(path.join(entry.directory, "src", file)) : rewrite(entry, file), `${targetOf(entry)}/${file}`]),
+    docs: `Import from "./${targetOf(entry)}". The source is yours to edit.`,
+  });
+}
+add({
+  name: "virtari-all", type: "registry:block", title: "Virtari Native complete",
+  description: "Every Virtari Native component. Prefer single items for a smaller app.",
+  registryDependencies: ["virtari-base", ...packages.filter((entry) => entry.id !== "native-glass").map(itemName)].map(address),
+});
+const consumer = path.join(native, "ai/consumer");
+add({
+  name: "virtari-ai", type: "registry:file", title: "Virtari Native rules for AI tools",
+  description: "Skills, the design-rule checker and the project contract for AI coding tools.",
+  files: [
+    ["scripts/virtari-native-check.mjs", read(path.join(native, "scripts/virtari-native-check.mjs")), "scripts/virtari-native-check.mjs"],
+    ...["AGENTS.md", "CLAUDE.md", "claude-settings.json"].map((file) => [`docs/${file}`, read(path.join(consumer, file)), `docs/virtari-native/${file}`]),
+    ...walk(path.join(native, "ai/skills")).map((file) => [`skills/${file}`, read(path.join(native, "ai/skills", file)), `.agents/skills/${file}`]),
+  ],
+  docs: "Append docs/virtari-native/AGENTS.md to the project's AGENTS.md. See the Virtari Native README.",
+});
+for (const item of items) if (item.name !== "virtari-license") item.registryDependencies = [...new Set([address("virtari-license"), ...(item.registryDependencies ?? [])])].sort(byName);
+
+output.set("registry.json", `${JSON.stringify({ $schema: "https://ui.shadcn.com/schema/registry.json", name: "virtari-native", homepage: "https://github.com/itstheilya/virtari-ui/tree/main/native", items }, null, 2)}\n`);
+
+if (checkOnly) {
+  const problems = compare(output, ["registry"]);
+  if (problems.length) {
+    console.error(`The Virtari Native registry is not current. Run \`node scripts/build-registry.mjs\`.\n${problems.slice(0, 30).join("\n")}${problems.length > 30 ? `\n… ${problems.length - 30} more` : ""}`);
+    process.exitCode = 1;
+  } else console.log(`The Virtari Native registry is current (${items.length} items).`);
+} else {
+  rmSync(path.join(native, "registry"), { recursive: true, force: true });
+  for (const [file, content] of output) { mkdirSync(path.dirname(path.join(native, file)), { recursive: true }); writeFileSync(path.join(native, file), content); }
+  console.log(`Built registry.json with ${items.length} items and ${output.size - 1} files.`);
+}

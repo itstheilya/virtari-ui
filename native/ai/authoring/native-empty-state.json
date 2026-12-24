@@ -1,0 +1,22 @@
+{
+  "id": "native-empty-state",
+  "category": "feedback",
+  "description": "What to show when there is nothing: a picture, a reason and a next step.",
+  "guidance": [
+    "Compose EmptyStateIcon, EmptyStateTitle, EmptyStateDescription and EmptyStateActions. Say why it is empty and offer one main action.",
+    "The icon takes its size and color from the empty state.",
+    "orientation=\"horizontal\" puts the icon beside the words, for a band inside a page.",
+    "EmptyStateTitle is a level 3 heading. Set level to fit the screen.",
+    "The parts follow one another in once, when it appears. Reduced motion shows them at once."
+  ],
+  "pitfalls": [
+    "The icon is hidden from screen readers.",
+    "The parts must be direct children, or inside a fragment, for the spacing and the horizontal layout.",
+    "It is not announced. When a search turns up nothing, set accessibilityLiveRegion for Android and announce it on iOS."
+  ],
+  "related": [
+    "native-button",
+    "native-icons",
+    "native-card"
+  ]
+}

@@ -1,0 +1,56 @@
+import { StyleSheet, View } from "react-native";
+import { GestureDetector } from "react-native-gesture-handler";
+import Animated from "react-native-reanimated";
+import { BaseText, useTheme } from "@virtari-packages/native-core";
+import { Pressable, useTravel } from "@virtari-packages/native-primitives";
+
+export interface SegmentsProps<T extends string> {
+  label: string;
+  value: T;
+  options: readonly { value: T; label: string }[];
+  disabled?: boolean;
+  onChange: (value: T) => void;
+}
+
+/** The web's small selects, as a row a finger can press or drag. */
+export function Segments<T extends string>({ label, value, options, disabled = false, onChange }: SegmentsProps<T>) {
+  const theme = useTheme();
+  const travel = useTravel({ value, onSelect: (next) => onChange(next as T), draggable: !disabled });
+  const inset = theme.space[1];
+  const radius = Math.max(0, theme.radius.segmented - inset);
+  return (
+    <View role="radiogroup" aria-label={label} style={{ backgroundColor: theme.color.bgMuted, borderRadius: theme.radius.segmented, padding: inset }}>
+      <GestureDetector gesture={travel.gesture} touchAction="pan-y">
+        <View style={styles.row}>
+          <View pointerEvents="none" style={[StyleSheet.absoluteFill, { direction: "ltr" }]}>
+            <Animated.View style={[{ borderRadius: radius, backgroundColor: theme.isDark ? theme.palette.neutral[6] : theme.color.surface, boxShadow: theme.shadow.xs }, travel.indicatorStyle]} />
+          </View>
+          {options.map((option) => {
+            const selected = option.value === value;
+            return (
+              <Pressable
+                key={option.value}
+                role="radio"
+                aria-checked={selected}
+                accessibilityState={{ checked: selected }}
+                disabled={disabled}
+                radius={radius}
+                ringInset
+                onLayout={travel.onItemLayout(option.value)}
+                onPress={travel.onItemPress(option.value)}
+                style={[styles.item, { minHeight: theme.size.xs - inset, paddingHorizontal: theme.space[1] }]}
+              >
+                <BaseText numberOfLines={1} style={[theme.type("xs", "medium"), { color: selected ? theme.color.text : theme.color.textMuted }]}>{option.label}</BaseText>
+              </Pressable>
+            );
+          })}
+        </View>
+      </GestureDetector>
+    </View>
+  );
+}
+
+const styles = StyleSheet.create({
+  row: { flexDirection: "row" },
+  item: { flexGrow: 1, flexBasis: 0, alignItems: "center", justifyContent: "center" },
+});

@@ -1,0 +1,22 @@
+{
+  "id": "native-textarea",
+  "category": "forms",
+  "description": "Multi-line text field that grows with its text between minRows and maxRows.",
+  "guidance": [
+    "It grows from minRows (3) to maxRows (8) and then scrolls inside. maxRows={Infinity} never scrolls, autoGrow={false} keeps it at minRows.",
+    "One row is as tall as an Input of the same size, so minRows={1} lines up with inputs in a row.",
+    "TextareaField adds label, description, error and a counter (showCounter with maxLength). Its ref is the TextInput.",
+    "Sizes, the 16 point text floor on touch, field wiring and the failed-check shake are the same as Input's.",
+    "Inside a Form a textarea is a stop on the way: the field before it moves to it, and return adds a line instead of moving on or submitting."
+  ],
+  "pitfalls": [
+    "There is no resize handle and no rows prop. Use minRows and maxRows.",
+    "style lays out the frame. A fixed height on inputStyle turns growing off; change minRows instead.",
+    "In a browser the height is measured after each change; on iOS and Android the platform grows the input itself."
+  ],
+  "related": [
+    "native-input",
+    "native-fieldset",
+    "native-form"
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "id": "native-collapsible",
+  "category": "overlays",
+  "description": "One region that opens and closes in place, with a trigger that announces its state.",
+  "guidance": [
+    "Compose Collapsible with CollapsibleTrigger and CollapsibleContent. Use open and onOpenChange to control it, or defaultOpen for a first value.",
+    "The trigger has no look of its own. Use asChild with one Virtari Button.",
+    "Closed content is unmounted. Pass forceMount to CollapsibleContent to keep the state of what is inside.",
+    "The height moves on a spring and follows content that grows while open. Closing is shorter and does not bounce."
+  ],
+  "pitfalls": [
+    "There is no size, color or variant. Use native-accordion for a styled group.",
+    "The content is clipped at its edges while it moves and afterwards. Give focusable items inside a little padding so their focus ring is not cut."
+  ],
+  "related": ["native-accordion", "native-button"]
+}
