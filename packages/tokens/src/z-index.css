@@ -17,8 +17,10 @@
     --vds-z-banner: 1200;
     --vds-z-overlay: 1300;
     --vds-z-modal: 1400;
+    /* One level for both, so the popup opened last is on top: a Select works
+       inside a Popover and a Popover inside a menu. */
     --vds-z-dropdown: 1500;
-    --vds-z-popover: 1600;
+    --vds-z-popover: 1500;
     --vds-z-toast: 1700;
     --vds-z-tooltip: 1800;
   }

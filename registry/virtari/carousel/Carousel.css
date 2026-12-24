@@ -169,6 +169,13 @@
     inset-block-end: var(--carousel-nav-offset);
   }
 
+  .vds-carousel .vds-carousel-autoplay {
+    position: absolute;
+    z-index: 10;
+    inset-block-end: var(--vds-space-2);
+    inset-inline-end: var(--vds-space-2);
+  }
+
   /* Outside variant — push horizontal nav into a side gutter. */
   .vds-carousel[data-variant="outside"]:not([data-orientation="vertical"]) {
     padding-inline: calc(var(--carousel-nav-offset) * 2 + var(--carousel-nav-size));

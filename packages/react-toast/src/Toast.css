@@ -282,6 +282,20 @@
     z-index: 2;
   }
 
+  /* The press area reaches the minimum target even when the control is smaller. */
+  .vds-toast__close::before {
+    content: "";
+    position: absolute;
+    inset-block-start: 50%;
+    inset-inline-start: 50%;
+    inline-size: max(100%, var(--vds-target-min, 1.5rem));
+    block-size: max(100%, var(--vds-target-min, 1.5rem));
+    translate: -50% -50%;
+  }
+  .vds-toast__close:dir(rtl)::before {
+    translate: 50% -50%;
+  }
+
   .vds-toast__close:hover {
     background-color: var(--vds-color-bg-muted);
     color: var(--vds-color-text);

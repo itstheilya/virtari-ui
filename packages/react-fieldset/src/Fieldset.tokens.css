@@ -42,7 +42,7 @@
     --field-gap: var(--vds-space-2, 0.5rem);
     --field-label-gap: var(--vds-space-1, 0.25rem);
     --field-label-size: var(--vds-text-sm, 0.875rem);
-    --field-label-weight: var(--vds-font-medium, 500);
+    --field-label-weight: var(--vds-font-weight-medium, 500);
     --field-label-color: var(--vds-color-text, currentColor);
     --field-required-color: var(--vds-color-danger-9, #ef4444);
     --field-meta-gap: var(--vds-space-2, 0.5rem);

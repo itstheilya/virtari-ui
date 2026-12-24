@@ -46,9 +46,14 @@
     border-color: var(--select-trigger-border-color-hover);
   }
 
+  .vds-select-trigger:hover:not(:disabled):not([aria-disabled="true"]):not([aria-invalid="true"]) {
+    --_field-line: var(--vds-field-indicator-hover, transparent);
+  }
+
   .vds-select-trigger:focus-visible {
     border-color: var(--select-trigger-focus-border-color);
-    outline: none;
+    outline: var(--vds-focus-ring-width) solid var(--vds-color-ring);
+    outline-offset: -1px;
     box-shadow: 0 0 0 4px var(--select-trigger-focus-alpha), 0 0 12px 2px var(--select-trigger-focus-soft-alpha);
     @media (forced-colors: active) {
       outline: 2px solid Highlight;
@@ -149,7 +154,8 @@
   }
 
   .vds-select-clear:focus-visible {
-    outline: none;
+    outline: var(--vds-focus-ring-width) solid var(--vds-color-ring);
+    outline-offset: -2px;
     box-shadow: 0 0 0 4px var(--vds-color-primary-a4), 0 0 12px 2px var(--vds-color-primary-a2);
 
     @media (forced-colors: active) {

@@ -359,4 +359,15 @@
       --dialog-enter-blur: 0px;
     }
   }
+
+  /* Edge to edge: keep the title, close button and footer clear of the notch
+     and the home indicator. */
+  .vds-dialog-content[data-size="full"]:has(> :is(.vds-dialog-header, .vds-dialog-body, .vds-dialog-footer)) {
+    padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
+  }
+  @media (max-width: 40rem) {
+    .vds-dialog-content[data-responsive]:has(> :is(.vds-dialog-header, .vds-dialog-body, .vds-dialog-footer)) {
+      padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
+    }
+  }
 }

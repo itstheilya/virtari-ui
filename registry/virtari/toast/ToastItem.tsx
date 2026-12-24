@@ -536,6 +536,8 @@ export const ToastItem = memo(function ToastItem({
   return (
     <ToastPrimitive.Root
       ref={rootRef}
+      /* Only problems interrupt a screen reader. */
+      type={toast.type === "error" || toast.type === "warning" ? "foreground" : "background"}
       className={rootClassName}
       style={stackStyle}
       /* Always Infinity — our RAF owns the countdown and dismiss. Leaving

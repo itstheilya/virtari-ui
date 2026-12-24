@@ -18,6 +18,8 @@
         document.documentElement.dataset.theme = settings.dark === true ? "dark" : "light";
       } catch { /* The loader also works without local storage. */ }
     </script>
+    <!-- Fixes the cascade order before any lazily loaded page stylesheet can. -->
+    <style>@layer reset, tokens, base, components, design-system, utilities;</style>
     <title>Virtari Design System</title>
   </head>
   <body>

@@ -19,7 +19,7 @@
     --tree-item-color-muted:    var(--vds-color-text-muted, currentColor);
     --tree-selected-color:      var(--vds-color-primary-text, currentColor);
     --tree-label-size:          var(--vds-text-sm, 0.875rem);
-    --tree-label-weight:        var(--vds-font-normal, 400);
+    --tree-label-weight:        var(--vds-font-weight-normal, 400);
 
     /* ─── Toggle icon ─── */
     --tree-toggle-color:        var(--vds-color-text-muted, currentColor);

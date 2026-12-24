@@ -15,6 +15,7 @@
 
 @layer design-system.components {
   .vds-checkbox {
+    position: relative;
     box-sizing: border-box;
     display: inline-flex;
     align-items: center;
@@ -36,6 +37,20 @@
       scale var(--vds-spring-press-duration, 300ms) var(--vds-spring-press, ease-out);
     @media (prefers-reduced-motion: reduce) { transition-duration: 0s;
     }
+  }
+
+  /* The press area reaches the minimum target even when the control is smaller. */
+  .vds-checkbox::before {
+    content: "";
+    position: absolute;
+    inset-block-start: 50%;
+    inset-inline-start: 50%;
+    inline-size: max(100%, var(--vds-target-min, 1.5rem));
+    block-size: max(100%, var(--vds-target-min, 1.5rem));
+    translate: -50% -50%;
+  }
+  .vds-checkbox:dir(rtl)::before {
+    translate: 50% -50%;
   }
 
   /* ── Active press ── */

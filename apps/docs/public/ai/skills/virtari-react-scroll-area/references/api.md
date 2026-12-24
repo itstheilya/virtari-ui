@@ -141,6 +141,11 @@ export interface ScrollAreaProps
   /** Pause marquee on hover / focus-within. Default true. */
   marqueePauseOnHover?: boolean;
 
+  /** Name of the button that stops the marquee. Default "Pause animation". */
+  marqueePauseLabel?: string;
+  /** Name of the button that starts the marquee again. Default "Play animation". */
+  marqueePlayLabel?: string;
+
   /** Force-hide the styled scrollbar even when drag/arrows/marquee aren't on. */
   hideScrollbar?: boolean;
 
@@ -173,6 +178,8 @@ export function ScrollArea({
   marqueeDuration,
   marqueeDirection,
   marqueePauseOnHover = true,
+  marqueePauseLabel = "Pause animation",
+  marqueePlayLabel = "Play animation",
   hideScrollbar,
   type = "smart",
   scrollHideDelay = 900,

@@ -11,7 +11,7 @@
 "@virtari-packages/react-button": patch
 "@virtari-packages/react-button-group": patch
 "@virtari-packages/react-card": patch
-"@virtari-packages/react-carousel": patch
+"@virtari-packages/react-carousel": minor
 "@virtari-packages/react-checkbox": patch
 "@virtari-packages/react-chip": minor
 "@virtari-packages/react-code": patch
@@ -42,7 +42,7 @@
 "@virtari-packages/react-popover": patch
 "@virtari-packages/react-progress": patch
 "@virtari-packages/react-radio-group": patch
-"@virtari-packages/react-scroll-area": patch
+"@virtari-packages/react-scroll-area": minor
 "@virtari-packages/react-segmented-control": patch
 "@virtari-packages/react-select": patch
 "@virtari-packages/react-separator": patch
@@ -65,6 +65,9 @@
 "@virtari-packages/react-yoopta-editor": patch
 "@virtari-packages/tokens": minor
 "@virtari-packages/utils": minor
+"@virtari-packages/core": patch
 ---
 
 Fix defects found in a full review (forms, overlays, data table, date picker, navigation, editors and color parsing), add spring-based motion, and add the `virtari check` design rules.
+
+Keyboard focus is a solid outline again, with the soft halo kept as decoration. Small controls get larger touch targets, autoplaying carousels and marquees get a pause button (`pauseLabel`, `playLabel`, `marqueePauseLabel`, `marqueePlayLabel`), toasts with actions stay for 10 seconds, and fields, menus and navigation use the color roles of the active surface mode.

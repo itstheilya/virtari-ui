@@ -10,7 +10,7 @@
 
   .vds-date-picker-content {
     --date-picker-content-bg: var(--vds-overlay-bg, var(--vds-color-surface, #ffffff));
-    --date-picker-content-border-color: var(--vds-surface-border, var(--vds-color-border-muted, #e5e7eb));
+    --date-picker-content-border-color: var(--vds-overlay-border, var(--vds-color-border-muted, #e5e7eb));
     --date-picker-content-border-width: 1px;
     --date-picker-content-radius: var(--vds-radius-date-content, 0.75rem);
     --date-picker-content-shadow: var(--vds-overlay-shadow, var(--vds-shadow-lg));

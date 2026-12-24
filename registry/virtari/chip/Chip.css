@@ -142,6 +142,7 @@
 
   /* ── Remove button ── */
   .vds-chip-remove {
+    position: relative;
     display: inline-flex;
     align-items: center;
     justify-content: center;
@@ -163,6 +164,20 @@
     transition:
       background-color var(--chip-transition-duration) var(--chip-transition-easing),
       scale var(--vds-spring-press-duration, 300ms) var(--vds-spring-press, ease-out);
+  }
+
+  /* The press area reaches the minimum target even when the control is smaller. */
+  .vds-chip-remove::before {
+    content: "";
+    position: absolute;
+    inset-block-start: 50%;
+    inset-inline-start: 50%;
+    inline-size: max(100%, var(--vds-target-min, 1.5rem));
+    block-size: max(100%, var(--vds-target-min, 1.5rem));
+    translate: -50% -50%;
+  }
+  .vds-chip-remove:dir(rtl)::before {
+    translate: 50% -50%;
   }
 
   .vds-chip-remove:hover {

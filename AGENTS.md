@@ -12,7 +12,7 @@ When a rule changes, change `docs/design-rules.md` and `packages/cli/bin/check.m
 
 ## Working rules
 
-Reuse existing Virtari components and semantic token roles. Check `docs/design-language.md`, `docs/surface-styles.md` and `docs/nested-surfaces.md` for design changes. Preserve native form semantics, consumer handlers, focus, keyboard navigation, RTL and scoped theme behavior. Package guidance records known limitations; documentation does not mean those limitations are fixed.
+Reuse existing Virtari components and semantic token roles. Check `docs/design-language.md`, `docs/surface-styles.md`, `docs/color-system.md` and `docs/nested-surfaces.md` for design changes. Preserve native form semantics, consumer handlers, focus, keyboard navigation, RTL and scoped theme behavior. Package guidance records known limitations; documentation does not mean those limitations are fixed.
 
 For component or documentation quality work, follow `docs/component-quality.md`. Page review ownership and evidence live under `docs/page-audit/`; package defects must be corrected in the package so consumers receive the fix.
 

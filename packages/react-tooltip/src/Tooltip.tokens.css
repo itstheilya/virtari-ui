@@ -47,7 +47,7 @@
   .vds-tooltip-content[data-size="sm"] {
     --tooltip-padding-inline: var(--vds-space-2, 0.5rem);
     --tooltip-padding-block: var(--vds-space-1, 0.25rem);
-    --tooltip-font-size: var(--vds-text-2xs, 0.6875rem);
+    --tooltip-font-size: var(--vds-text-xs, 0.75rem);
     --tooltip-arrow-size: 6px;
   }
 

@@ -19,9 +19,15 @@ export function createToastId(): string {
   return `vds-toast-${++counter}-${Date.now().toString(36)}`;
 }
 
-function resolveDuration(type: ToastData["type"], requested?: number): number {
+/** Time to reach an action by keyboard or switch, and to read what went wrong. */
+const ACTION_DURATION = 10000;
+const ERROR_DURATION = 8000;
+
+function resolveDuration(type: ToastData["type"], requested?: number, hasActions = false): number {
   if (requested !== undefined) return Math.max(0, requested);
   if (type === "loading") return 0;
+  if (hasActions && defaultDuration > 0) return Math.max(defaultDuration, ACTION_DURATION);
+  if (type === "error" && defaultDuration > 0) return Math.max(defaultDuration, ERROR_DURATION);
   return defaultDuration;
 }
 
@@ -68,7 +74,11 @@ export const toastStore = {
       description: opts.description,
       action: opts.action,
       actions: opts.actions,
-      duration: resolveDuration(type, opts.duration),
+      duration: resolveDuration(
+        type,
+        opts.duration,
+        Boolean(opts.action || opts.actions?.primary || opts.actions?.secondary),
+      ),
       dismissible: opts.dismissible ?? true,
       icon: opts.icon,
       createdAt: Date.now(),
@@ -101,7 +111,7 @@ export const toastStore = {
       patch.duration !== undefined
         ? Math.max(0, patch.duration)
         : leavingLoading
-        ? defaultDuration
+        ? resolveDuration(nextType)
         : current.duration;
 
     const updated: ToastData = {

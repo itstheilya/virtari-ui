@@ -261,7 +261,8 @@
   }
   .vds-language-picker-drawer-search:focus-within {
     border-color: var(--vds-color-border-input-focus, var(--vds-color-primary-solid, #6366f1));
-    outline: none;
+    outline: var(--vds-focus-ring-width) solid var(--vds-color-ring);
+    outline-offset: -1px;
     box-shadow: 0 0 0 4px var(--vds-color-primary-a4), 0 0 12px 2px var(--vds-color-primary-a2);
     @media (forced-colors: active) {
       outline: 2px solid Highlight;
@@ -312,7 +313,8 @@
     background-color: var(--vds-color-surface-selected, var(--vds-color-primary-bg, #e0e7ff));
   }
   button.vds-language-picker-drawer-option:focus-visible {
-    outline: none;
+    outline: var(--vds-focus-ring-width) solid var(--vds-color-ring);
+    outline-offset: -2px;
     box-shadow: 0 0 0 4px var(--vds-color-primary-a4), 0 0 12px 2px var(--vds-color-primary-a2);
 
     @media (forced-colors: active) {

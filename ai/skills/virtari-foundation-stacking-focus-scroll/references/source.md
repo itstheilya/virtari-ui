@@ -20,8 +20,10 @@
     --vds-z-banner: 1200;
     --vds-z-overlay: 1300;
     --vds-z-modal: 1400;
+    /* One level for both, so the popup opened last is on top: a Select works
+       inside a Popover and a Popover inside a menu. */
     --vds-z-dropdown: 1500;
-    --vds-z-popover: 1600;
+    --vds-z-popover: 1500;
     --vds-z-toast: 1700;
     --vds-z-tooltip: 1800;
   }
@@ -70,6 +72,23 @@
     /* Focus Ring Geometry */
     --vds-focus-ring-width:  2px;
     --vds-focus-ring-offset: 2px;
+
+    /* Smallest area that accepts a press. Small controls extend theirs to it. */
+    --vds-target-min: 1.5rem;
+  }
+
+  /* Fingers need more room than a cursor, so every size name grows a step. */
+  @media (pointer: coarse) {
+    :root {
+      --vds-size-2xs: 2rem;
+      --vds-size-xs: 2.25rem;
+      --vds-size-sm: 2.5rem;
+      --vds-size-md: 2.75rem;
+      --vds-size-lg: 3rem;
+      --vds-size-xl: 3.25rem;
+      --vds-size-2xl: 3.5rem;
+      --vds-target-min: 2.25rem;
+    }
   }
 }
 
@@ -95,7 +114,7 @@
     font-size: var(--vds-text-base);
     line-height: var(--vds-leading-normal);
     color: var(--vds-color-text);
-    background-color: var(--vds-color-bg);
+    background-color: var(--vds-canvas-bg, var(--vds-color-bg));
   }
 
   /* The system-wide focus indicator. Geometry from the shared tokens
@@ -177,6 +196,12 @@
   .vds-select-trigger {
     font-size: max(1rem, var(--_input-font-size, var(--_textarea-font-size, var(--_select-font-size, 1rem))));
   }
+  .vds-number-input__field,
+  .vds-tag-input-field,
+  .vds-combobox-input,
+  .vds-command-input {
+    font-size: max(1rem, 1em);
+  }
 }
 
 ```
@@ -209,6 +234,13 @@
   label,
   select {
     -webkit-tap-highlight-color: transparent;
+  }
+
+  /* Links keep the long-press menu: open in a new tab, copy, share. */
+  button,
+  [role="button"],
+  label,
+  select {
     -webkit-touch-callout: none;
   }
 

@@ -18,8 +18,8 @@
     padding-block-end: calc(var(--bottom-nav-padding-block) + var(--bottom-nav-safe-area));
 
     background-color: var(--bottom-nav-background);
-    -webkit-backdrop-filter: var(--vds-surface-backdrop, none);
-    backdrop-filter: var(--vds-surface-backdrop, none);
+    -webkit-backdrop-filter: var(--vds-navigation-backdrop, none);
+    backdrop-filter: var(--vds-navigation-backdrop, none);
     border-block-start: var(--bottom-nav-border-block-start-width) solid var(--bottom-nav-border-color);
     border-radius: var(--bottom-nav-radius);
     box-shadow: var(--bottom-nav-shadow);
