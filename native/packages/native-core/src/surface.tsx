@@ -1,6 +1,6 @@
 import { createContext, useContext, useMemo, type ComponentType, type ReactNode, type Ref } from "react";
 import { StyleSheet, View, type StyleProp, type ViewProps, type ViewStyle } from "react-native";
-import { createTheme, type MaterialKind, type SurfaceRole } from "@virtari-packages/native-tokens";
+import { createTheme, mergeColors, type MaterialKind, type SurfaceRole } from "@virtari-packages/native-tokens";
 import type { ViewRef } from "@virtari-packages/native-utils";
 import { EnvironmentContext, useEnvironment } from "./theme";
 
@@ -56,7 +56,7 @@ export function Surface({ role = "surface", radius = 0, flat = false, interactiv
   const inked = useMemo(() => {
     if (!glass || material.kind !== "liquid") return environment;
     const { text } = theme.color;
-    const options = { ...environment.options, colors: { ...environment.options.colors, textMuted: text, textSubtle: text, textPlaceholder: text, iconMuted: text, iconSubtle: text } };
+    const options = { ...environment.options, colors: mergeColors(environment.options.colors, { textMuted: text, textSubtle: text, textPlaceholder: text, iconMuted: text, iconSubtle: text }) };
     return { ...environment, options, theme: createTheme(options) };
   }, [environment, glass, material.kind, theme.color]);
 

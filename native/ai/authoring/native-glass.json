@@ -1,0 +1,18 @@
+{
+  "id": "native-glass",
+  "category": "foundation",
+  "description": "The glass material for VirtariProvider, drawn by the system on iOS 26 and by a blur elsewhere.",
+  "guidance": [
+    "Pass it once: <VirtariProvider glass={expoGlass} surfaceStyle=\"liquid-glass\">. Surfaces and components use it by themselves.",
+    "iOS 26 and later draw the system's Liquid Glass. Earlier iOS and the web blur under a tint. Android draws a nearly opaque tint.",
+    "hasSystemGlass tells whether the system draws real Liquid Glass.",
+    "Install expo-blur and expo-glass-effect with npx expo install. Leave the package out if the app uses no glass mode."
+  ],
+  "pitfalls": [
+    "Do not draw GlassView or BlurView yourself. Surface keeps the contrast floor and the reduced transparency setting.",
+    "Android has no blur here, on purpose: it needs the content wrapped in a target view and costs frames."
+  ],
+  "related": [
+    "native-core"
+  ]
+}

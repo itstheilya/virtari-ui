@@ -1,4 +1,4 @@
-import { CHART_MARKS } from "@virtari-packages/charts-core";
+import { CHART_MARKS } from "@virtari-packages/native-charts-core";
 import { useMemo } from "react";
 import { useDerivedValue, type SharedValue } from "react-native-reanimated";
 import { Circle, DashPathEffect, Group, LinearGradient, Path, Skia, vec } from "react-native-skia";

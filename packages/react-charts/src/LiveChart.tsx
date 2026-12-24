@@ -1,8 +1,8 @@
-import { CHART_MARKS, createFormatter, seriesLabel, toNumber, type ChartRow, type ChartSeries } from "@virtari-packages/charts-core";
+import { CHART_MARKS, createFormatter, mix, seriesLabel, toNumber, type ChartRow, type ChartSeries } from "@virtari-packages/charts-core";
 import { Button } from "@virtari-packages/react-button";
 import { IconPlayerPause, IconPlayerPlay } from "@virtari-packages/react-icons";
 import { useId, useMemo, useState } from "react";
-import { Area, ComposedChart, matchByDataKey } from "recharts";
+import { Area, ComposedChart, matchByDataKey, type AnimationInterpolateFn, type AreaPointItem, type CartesianLayout } from "recharts";
 import { ChartFrame, type ChartBaseProps } from "./ChartFrame";
 import { FadeGradient } from "./marks";
 import { ActiveReporter, Axes, GlidingDot, PlotTooltip, goalLine, seriesRows, seriesTable, type AxisOptions, type ChartGoal } from "./parts";
@@ -21,6 +21,20 @@ export interface LiveChartProps extends ChartBaseProps, AxisOptions {
 }
 
 const LABELS = { pause: "Pause live updates", resume: "Resume live updates" };
+
+/** The newest point leaves from where the line ended, so the line grows instead of jumping. */
+const grow: AnimationInterpolateFn<AreaPointItem, CartesianLayout> = (items, t) => {
+  if (!items) return [];
+  let end: number | undefined;
+  return items.flatMap((item) => {
+    if (item.status === "removed") return [];
+    if (item.status === "matched") {
+      end = item.prev.y ?? end;
+      return [{ ...item.next, x: mix(item.prev.x ?? 0, item.next.x ?? 0, t), y: mix(item.prev.y ?? 0, item.next.y ?? 0, t) }];
+    }
+    return [{ ...item.next, y: end === undefined || item.next.y == null ? item.next.y : mix(end, item.next.y, t) }];
+  });
+};
 
 /** A plot that scrolls as data arrives. It holds still while someone reads it, and it can be paused. */
 export function LiveChart({
@@ -81,6 +95,7 @@ export function LiveChart({
                 animationDuration={interval}
                 animationEasing="linear"
                 animationMatchBy={matchBy}
+                animationInterpolateFn={grow}
                 dot={(dot: { cx?: number; cy?: number; index?: number }) =>
                   dot.index === last && dot.cy != null ? (
                     <circle key="end" className="vds-chart-end-dot" cx={dot.cx} cy={dot.cy} r={CHART_MARKS.dot} fill={s.color} />

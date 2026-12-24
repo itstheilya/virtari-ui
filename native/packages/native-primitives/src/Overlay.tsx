@@ -68,7 +68,8 @@ export interface OverlayProps {
 export function Overlay({ open, onDismiss, modal = false, dismissOnPressOutside = true, dismissOnBack = true, scrim, layer, triggerRef, autoFocus = modal, style, children }: OverlayProps) {
   const theme = useTheme();
   const content = useRef<ViewRef>(null);
-  useDismissKey(open, () => { if (dismissOnBack) onDismiss(); });
+  // A modal layer swallows the key even when it stays open. A persistent panel lets the page behind have it.
+  useDismissKey(open && (modal || dismissOnBack), () => { if (dismissOnBack) onDismiss(); });
   const dim = useAnimatedStyle(() => ({ opacity: scrim ? scrim.value : 0 }));
 
   useEffect(() => {

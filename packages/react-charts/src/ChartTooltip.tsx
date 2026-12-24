@@ -51,10 +51,10 @@ export function FloatingTip({ tip }: { tip: TipState | null }) {
       return;
     }
     const { offsetWidth: w, offsetHeight: h } = node;
-    const above = tip.y - h - 12;
     setPlace({
       x: Math.max(0, Math.min(plot.clientWidth - w, tip.x - w / 2)),
-      y: above < 0 ? tip.y + 12 : above,
+      /* Always above the mark, even past the top of the plot, so it never covers what it describes. */
+      y: tip.y - h - 12,
     });
   }, [tip]);
 

@@ -11,7 +11,8 @@
 
   .vds-skeleton {
     display: block;
-    background-color: var(--vds-color-skeleton);
+    background-color: color-mix(in oklch, var(--vds-color-skeleton) var(--vds-control-solid-fill, 100%), transparent);
+    box-shadow: var(--vds-control-rim, 0 0 0 0 transparent);
     /* The t-shirt scale, not the raw primitive it used to read: a skeleton
        stands in for a real element, so its corner has to move with
        `data-radius` the way that element's does. --vds-radius-md resolves to
@@ -36,14 +37,14 @@
     inset: 0;
     overflow: hidden;
     pointer-events: none;
-    animation: vds-skeleton-leave 200ms var(--vds-ease-out, ease-out) forwards;
+    animation: vds-skeleton-leave 150ms var(--vds-ease-out, ease-out) forwards;
 
     .vds-skeleton {
       animation-play-state: paused;
     }
   }
   .vds-skeleton-swap[data-swapped] > .vds-skeleton-swap-content {
-    animation: vds-skeleton-arrive 300ms var(--vds-ease-fluid, ease-out);
+    animation: vds-skeleton-arrive 200ms var(--vds-ease-fluid, ease-out);
   }
 
   @keyframes vds-skeleton-leave {

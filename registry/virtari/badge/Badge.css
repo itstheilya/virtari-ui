@@ -16,10 +16,11 @@
     padding-block: 0;
     padding-inline: var(--badge-padding-inline);
 
-    background-color: var(--badge-bg);
+    background-color: color-mix(in oklch, var(--badge-bg) var(--badge-fill), transparent);
     color: var(--badge-text);
     border: var(--badge-border-width) solid var(--badge-border);
     border-radius: var(--badge-radius);
+    box-shadow: var(--badge-rim);
 
     font-family: var(--badge-font-family);
     font-size: var(--badge-font-size);
@@ -47,11 +48,14 @@
 
   .vds-badge[data-interactive="true"]:not(:disabled):hover,
   .vds-badge:is(a[href], button:enabled):hover {
-    background-color: var(--badge-bg-hover);
+    background-color: color-mix(in oklch, var(--badge-bg-hover) var(--badge-fill), transparent);
   }
 
   .vds-badge:is([data-interactive="true"], a[href], button:enabled):active:not(:has(.vds-badge-close:active)) {
     scale: 0.95;
+    transition:
+      background-color var(--badge-transition-duration) var(--badge-transition-easing),
+      scale var(--vds-spring-quick-duration, 190ms) var(--vds-spring-quick, ease-out);
   }
 
   .vds-badge[data-interactive="true"]:focus-visible,
@@ -78,7 +82,7 @@
     display: inline-block;
     animation:
       vds-badge-count-in var(--vds-spring-slide-duration, 300ms) var(--vds-spring-slide, ease-out),
-      vds-badge-count-show var(--vds-duration-normal, 200ms) var(--vds-ease-out, ease-out);
+      vds-badge-count-show var(--vds-duration-fast, 100ms) var(--vds-ease-out, ease-out);
   }
 
   .vds-badge-label[data-roll]::after {
@@ -91,7 +95,7 @@
     white-space: nowrap;
     pointer-events: none;
     opacity: 0;
-    animation: vds-badge-count-out var(--vds-duration-normal, 200ms) var(--vds-ease-out, ease-out);
+    animation: vds-badge-count-out var(--vds-duration-fast, 100ms) var(--vds-ease-out, ease-out);
   }
 
   @keyframes vds-badge-count-in { from { translate: 0 var(--_badge-roll); } }

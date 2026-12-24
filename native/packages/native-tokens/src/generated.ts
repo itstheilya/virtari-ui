@@ -2095,31 +2095,35 @@ export const easings = {
 
 export const springLaws = {
   "press": {
-    "omega": 16,
-    "zeta": 0.6
+    "omega": 25,
+    "zeta": 0.66
   },
   "swell": {
-    "omega": 17,
-    "zeta": 0.42
+    "omega": 20,
+    "zeta": 0.55
   },
   "slide": {
-    "omega": 14,
-    "zeta": 0.75
+    "omega": 23,
+    "zeta": 0.82
   },
   "settle": {
-    "omega": 15.708,
-    "zeta": 0.85
+    "omega": 21,
+    "zeta": 0.84
+  },
+  "glide": {
+    "omega": 16,
+    "zeta": 0.96
   },
   "bud": {
-    "omega": 10.8,
-    "zeta": 0.75
+    "omega": 18,
+    "zeta": 0.7
   },
   "gel": {
-    "omega": 12.566,
+    "omega": 15.708,
     "zeta": 0.58
   },
   "quick": {
-    "omega": 31.46,
+    "omega": 42,
     "zeta": 1
   },
   "drag": {

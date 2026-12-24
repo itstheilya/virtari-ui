@@ -1,56 +1,125 @@
 import { useLayoutEffect, type RefObject } from "react";
-import { createTravel, type TravelBox } from "../../lib/utils";
+import { createTravel, dragSelection, type TravelBox } from "../../lib/utils";
+import { chooseTab, type TabsLink } from "./tabs-link";
+
+const VARS = ["ready", "tx", "ty", "w", "h", "dx", "dy", "sx", "sy"];
 
 export function useTabsIndicator(
   listRef: RefObject<HTMLDivElement | null>,
   enabled: boolean,
+  draggable: boolean,
+  link: TabsLink | null,
 ) {
   useLayoutEffect(() => {
     const list = listRef.current;
     if (!list) return;
 
     if (!enabled) {
-      list.style.removeProperty("--tabs-indicator-ready");
-      list.style.removeProperty("--tabs-indicator-tx");
-      list.style.removeProperty("--tabs-indicator-ty");
-      list.style.removeProperty("--tabs-indicator-w");
-      list.style.removeProperty("--tabs-indicator-h");
-      list.style.removeProperty("--tabs-indicator-dx");
-      list.style.removeProperty("--tabs-indicator-dy");
-      list.style.removeProperty("--tabs-indicator-sx");
-      list.style.removeProperty("--tabs-indicator-sy");
+      VARS.forEach((name) => list.style.removeProperty(`--tabs-indicator-${name}`));
       return;
     }
 
-    // Added to a physical x: `::after` is anchored at the inline start, which
-    // is the right edge in RTL, while offsets and translate are physical.
-    let anchor = (_box: TravelBox) => 0;
-    const travel = createTravel(({ box, dx, dy, sx, sy }) => {
-      list.style.setProperty("--tabs-indicator-tx", `${box.x + anchor(box)}px`);
-      list.style.setProperty("--tabs-indicator-ty", `${box.y}px`);
-      list.style.setProperty("--tabs-indicator-w", `${box.w}px`);
-      list.style.setProperty("--tabs-indicator-h", `${box.h}px`);
-      list.style.setProperty("--tabs-indicator-dx", `${dx.toFixed(2)}px`);
-      list.style.setProperty("--tabs-indicator-dy", `${dy.toFixed(2)}px`);
-      list.style.setProperty("--tabs-indicator-sx", sx.toFixed(4));
-      list.style.setProperty("--tabs-indicator-sy", sy.toFixed(4));
-    }, 4);
+    const tabs = () =>
+      Array.from(list.querySelectorAll<HTMLElement>('[role="tab"]'));
+    const activeTab = () =>
+      list.querySelector<HTMLElement>('[role="tab"][data-state="active"]');
+    const vertical = () => list.getAttribute("data-orientation") === "vertical";
     const boxOf = (item: HTMLElement): TravelBox => ({
       x: item.offsetLeft,
       y: item.offsetTop,
       w: item.offsetWidth,
       h: item.offsetHeight,
     });
+    const middle = (item: HTMLElement) =>
+      vertical() ? item.offsetTop + item.offsetHeight / 2 : item.offsetLeft + item.offsetWidth / 2;
+
+    /** From the start of a drag until the indicator has landed. */
+    let loose = false;
+    /** The panels are the ones being dragged. */
+    let pulled = false;
+
+    /** Tells the panels how far the indicator is from one tab to the next. */
+    const lead = () => {
+      const all = tabs();
+      if (!link?.panels || all.length < 2) return;
+      const centre = travel.centre();
+      const at = vertical() ? centre.y : centre.x;
+      const stops = all.map(middle);
+      const sign = stops[stops.length - 1]! >= stops[0]! ? 1 : -1;
+      let i = 0;
+      while (i < all.length - 2 && (at - stops[i + 1]!) * sign > 0) i++;
+      link.panels.follow(all[i]!, all[i + 1]!, (at - stops[i]!) / (stops[i + 1]! - stops[i]! || 1));
+    };
+
+    /** Every label and where it starts along the row, measured once a drag. */
+    let labels: { el: HTMLElement; at: number }[] = [];
+    const takeLabels = () => {
+      const from = list.getBoundingClientRect();
+      const start = vertical() ? from.top + list.clientTop - list.scrollTop : from.left + list.clientLeft - list.scrollLeft;
+      labels = Array.from(list.querySelectorAll<HTMLElement>(".vds-control-text")).map((el) => {
+        const r = el.getBoundingClientRect();
+        return { el, at: (vertical() ? r.top : r.left) - start };
+      });
+    };
+    const dropLabels = () => {
+      labels.forEach(({ el }) => ["from", "to"].forEach((edge) => el.style.removeProperty(`--tabs-cover-${edge}`)));
+      labels = [];
+    };
+
+    // Added to a physical x: `::after` is anchored at the inline start, which
+    // is the right edge in RTL, while offsets and translate are physical.
+    let anchor = (_box: TravelBox) => 0;
+    const travel = createTravel(
+      ({ box, dx, dy, sx, sy, moving }) => {
+        list.style.setProperty("--tabs-indicator-tx", `${box.x + anchor(box)}px`);
+        list.style.setProperty("--tabs-indicator-ty", `${box.y}px`);
+        list.style.setProperty("--tabs-indicator-w", `${box.w}px`);
+        list.style.setProperty("--tabs-indicator-h", `${box.h}px`);
+        list.style.setProperty("--tabs-indicator-dx", `${dx.toFixed(2)}px`);
+        list.style.setProperty("--tabs-indicator-dy", `${dy.toFixed(2)}px`);
+        list.style.setProperty("--tabs-indicator-sx", sx.toFixed(4));
+        list.style.setProperty("--tabs-indicator-sy", sy.toFixed(4));
+        const dragging = list.hasAttribute("data-dragging");
+        // Held by itself, the indicator leads again.
+        if (list.hasAttribute("data-held")) pulled = false;
+        if (dragging && !loose) {
+          loose = true;
+          list.setAttribute("data-loose", "");
+          takeLabels();
+        }
+        if (!loose) return;
+        // A label has the selected colour exactly where the indicator covers it.
+        const [centre, half] = vertical()
+          ? [box.y + box.h / 2 + dy, (box.h * sy) / 2]
+          : [box.x + box.w / 2 + dx, (box.w * sx) / 2];
+        for (const { el, at } of labels) {
+          el.style.setProperty("--tabs-cover-from", `${(centre - half - at).toFixed(1)}px`);
+          el.style.setProperty("--tabs-cover-to", `${(centre + half - at).toFixed(1)}px`);
+        }
+        if (!pulled) lead();
+        if (dragging || moving) return;
+        loose = pulled = false;
+        list.removeAttribute("data-loose");
+        dropLabels();
+        link?.panels?.land();
+      },
+      // Clear glass is a lens: it rises further under the press.
+      () => (getComputedStyle(list).getPropertyValue("--vds-control-fill").trim().startsWith("100") ? 4 : 10),
+    );
     let last: HTMLElement | null = null;
 
-    const measure = () => {
-      const el = listRef.current;
-      if (!el) return;
-      const active = el.querySelector<HTMLElement>(
-        '[role="tab"][data-state="active"]',
+    const measure = (landing = false) => {
+      if (list.hasAttribute("data-dragging")) return;
+      const all = tabs();
+      const [start, end] = all.reduce(
+        ([low, high], el) => [Math.min(low, el.offsetLeft), Math.max(high, el.offsetLeft + el.offsetWidth)],
+        [Infinity, 0],
       );
+      // Nothing to scroll: the lens may rise past the edge of the track.
+      list.toggleAttribute("data-fits", start >= 0 && end <= list.clientWidth + 1 && list.scrollHeight <= list.clientHeight + 12);
+      const active = activeTab();
       if (!active) {
-        el.style.setProperty("--tabs-indicator-ready", "0");
+        list.style.setProperty("--tabs-indicator-ready", "0");
         last = null;
         travel.hide();
         return;
@@ -59,27 +128,23 @@ export function useTabsIndicator(
       /* offsetLeft/offsetTop are scroll-independent and measured from the
          list, which is `position: relative`, so the indicator lands on the
          trigger whether the list is scrolled or not. */
-      const rtl = getComputedStyle(el).direction === "rtl";
-      const width = el.clientWidth;
+      const rtl = getComputedStyle(list).direction === "rtl";
+      const width = list.clientWidth;
       anchor = (box) => (rtl ? box.w - width : 0);
-      el.style.setProperty("--tabs-indicator-ready", "1");
-      travel.to(boxOf(active), last !== null && last !== active);
+      list.style.setProperty("--tabs-indicator-ready", "1");
+      travel.to(boxOf(active), landing || (last !== null && last !== active));
       last = active;
     };
 
     let rafId = 0;
     const update = () => {
       if (rafId) cancelAnimationFrame(rafId);
-      rafId = requestAnimationFrame(measure);
+      rafId = requestAnimationFrame(() => measure());
     };
 
     const ro = new ResizeObserver(update);
     ro.observe(list);
-    const observeTriggers = () => {
-      list
-        .querySelectorAll<HTMLElement>('[role="tab"]')
-        .forEach((t) => ro.observe(t));
-    };
+    const observeTriggers = () => tabs().forEach((t) => ro.observe(t));
     observeTriggers();
 
     const mo = new MutationObserver((mutations) => {
@@ -97,27 +162,61 @@ export function useTabsIndicator(
     for (let ancestor = list.parentElement; ancestor; ancestor = ancestor.parentElement) {
       mo.observe(ancestor, { attributes: true, attributeFilter: ["dir"] });
     }
-
-    const press = (e: PointerEvent) => {
-      if (e.button === 0 && e.target instanceof Node && last?.contains(e.target)) travel.lift(true);
-    };
-    const release = () => travel.lift(false);
-    list.addEventListener("pointerdown", press);
-    window.addEventListener("pointerup", release);
-    window.addEventListener("pointercancel", release);
     window.addEventListener("resize", update);
     measure();
     update();
 
+    list.toggleAttribute("data-touch-drag", draggable);
+    const undrag = draggable
+      ? dragSelection(list, travel, {
+          items: tabs,
+          selected: activeTab,
+          boxOf,
+          vertical,
+          settle: () => measure(true),
+          choose: chooseTab,
+          give: 12,
+        })
+      : null;
+
+    let over: HTMLElement | null = null;
+    const mark = (tab: HTMLElement | null) => {
+      if (tab === over) return;
+      over?.removeAttribute("data-drag-over");
+      tab?.setAttribute("data-drag-over", "");
+      over = tab;
+    };
+    const indicator: TabsLink["indicator"] = {
+      pull(tab, next, share) {
+        const near = next && share > 0.5 ? next : tab;
+        pulled = true;
+        list.setAttribute("data-dragging", "");
+        mark(near);
+        const at = middle(tab) + (next ? (middle(next) - middle(tab)) * share : 0);
+        travel.follow(boxOf(near), at, vertical());
+      },
+      release() {
+        if (!pulled) return;
+        mark(null);
+        list.removeAttribute("data-dragging");
+        requestAnimationFrame(() => measure(true));
+      },
+    };
+    if (link) link.indicator = indicator;
+
     return () => {
       if (rafId) cancelAnimationFrame(rafId);
+      if (link?.indicator === indicator) link.indicator = null;
       mo.disconnect();
       ro.disconnect();
+      undrag?.();
+      mark(null);
+      if (loose) link?.panels?.land();
       travel.stop();
-      list.removeEventListener("pointerdown", press);
-      window.removeEventListener("pointerup", release);
-      window.removeEventListener("pointercancel", release);
+      list.removeAttribute("data-dragging");
+      list.removeAttribute("data-loose");
+      dropLabels();
       window.removeEventListener("resize", update);
     };
-  }, [listRef, enabled]);
+  }, [listRef, enabled, draggable, link]);
 }

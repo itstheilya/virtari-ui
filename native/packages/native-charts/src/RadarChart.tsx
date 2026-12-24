@@ -1,4 +1,4 @@
-import { CHART_MARKS, createFormatter, describeSeries, polar, toNumber, type ChartRow, type ChartSeries } from "@virtari-packages/charts-core";
+import { CHART_MARKS, createFormatter, describeSeries, polar, toNumber, type ChartRow, type ChartSeries } from "@virtari-packages/native-charts-core";
 import { springTo } from "@virtari-packages/native-utils";
 import { useEffect, useMemo } from "react";
 import { PixelRatio, Text, View } from "react-native";

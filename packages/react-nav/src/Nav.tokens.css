@@ -41,6 +41,8 @@
     --item-border-color: transparent;
     --item-border-color-current: transparent;
     --item-border-width: 0;
+    /* The lit edge of the current item in the glass styles. */
+    --item-rim: var(--vds-control-rim, 0 0 0 0 transparent);
 
     --item-icon-size: 1rem;
     --item-icon-color: var(--vds-color-text-muted, #6b7280);
@@ -77,11 +79,17 @@
 
   /* underline — flat with bottom-border on current (horizontal usually) */
   .vds-nav[data-variant="underline"] .vds-nav__item {
+    --item-rim: none;
     --item-radius: 0;
     --item-background-current: transparent;
     --item-border-width: 2px;
     --item-border-color-current: var(--vds-color-primary-solid, #6366f1);
     --item-color-current: var(--vds-color-primary-solid, #6366f1);
+  }
+
+  /* variants that mark the current item without a fill have no edge to light */
+  .vds-nav:is([data-variant="reveal"], [data-variant="none"], [data-variant="dot"], [data-variant="tab"], [data-variant="outline"]) .vds-nav__item {
+    --item-rim: none;
   }
 
   /* ─────────────────────────────────────────────
@@ -175,7 +183,7 @@
     --submenu-header-title-weight: var(--vds-font-weight-semibold, 600);
     --submenu-header-title-color: var(--vds-color-text, #111827);
 
-    --submenu-open-duration: var(--vds-duration-slow, 300ms);
+    --submenu-open-duration: 250ms;
     --submenu-open-easing: var(--vds-ease-fluid, cubic-bezier(0.22, 1, 0.36, 1));
     /* useSubmenu keeps a closing popover mounted for 120ms. */
     --submenu-close-duration: 120ms;

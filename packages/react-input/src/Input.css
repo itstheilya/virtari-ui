@@ -45,6 +45,9 @@
 
 @layer design-system.components {
   .vds-input {
+    /* Glass has no fill to stand out by, so its edge is drawn. Nothing in the other styles. */
+    --_glass-edge: min(100%, (100% - var(--vds-control-fill, 100%)) * 9);
+    --_glass-line: color-mix(in oklch, var(--vds-color-text-muted) 55%, var(--vds-color-border-interactive));
     box-shadow: inset 0 -1px 0 var(--_field-line, var(--vds-field-indicator, transparent)), var(--vds-field-shadow, 0 0 transparent);
     /*
      * ── Public config ──
@@ -79,7 +82,7 @@
     display: block;
     inline-size: 100%;
     font-family: var(--vds-font-sans);
-    border: 1px solid var(--vds-field-border, var(--vds-color-border-interactive, var(--vds-color-neutral-9)));
+    border: 1px solid color-mix(in oklch, var(--_glass-line) var(--_glass-edge), var(--vds-field-border, var(--vds-color-border-interactive, var(--vds-color-neutral-9))));
     background-color: var(--vds-field-bg, var(--vds-color-surface-field, var(--vds-color-surface)));
     color: var(--vds-color-text);
     -webkit-touch-callout: default;
@@ -87,7 +90,7 @@
     user-select: text;
     transition:
       border-color var(--vds-duration-fast) var(--vds-ease-out),
-      box-shadow 180ms ease-out;
+      box-shadow var(--vds-duration-fast, 100ms) var(--vds-ease-out, ease-out);
 
     block-size: var(--_input-height);
     padding-inline: var(--_input-px);
@@ -137,7 +140,7 @@
         }
       }
 
-      transition: box-shadow 180ms ease-out;
+      transition: box-shadow var(--vds-duration-fast, 100ms) var(--vds-ease-out, ease-out);
 
       @media (prefers-reduced-motion: reduce) {
         transition-duration: 0s;
@@ -332,6 +335,8 @@
 
   /* ── InputAddon — the bordered text box that attaches to the input ── */
   .vds-input-addon {
+    --_glass-edge: min(100%, (100% - var(--vds-control-fill, 100%)) * 9);
+    --_glass-line: color-mix(in oklch, var(--vds-color-text-muted) 55%, var(--vds-color-border-interactive));
     box-sizing: border-box;
     font-family: var(--vds-font-sans);
     line-height: var(--vds-control-line-height, 1.5);
@@ -340,9 +345,9 @@
     padding-inline: var(--input-slot-inset, var(--vds-space-3));
     font-size: var(--input-slot-font-size, var(--vds-text-sm));
     color: var(--vds-color-text-muted);
-    background-color: var(--vds-color-surface-raised);
+    background-color: color-mix(in oklch, var(--vds-color-surface-raised) var(--vds-control-fill, 100%), transparent);
+    border: 1px solid color-mix(in oklch, var(--_glass-line) var(--_glass-edge), var(--vds-field-border, var(--vds-color-border-interactive, var(--vds-color-neutral-9))));
     box-shadow: inset 0 -1px 0 var(--vds-field-indicator, transparent);
-    border: 1px solid var(--vds-field-border, var(--vds-color-border-interactive, var(--vds-color-neutral-9)));
     white-space: nowrap;
     flex-shrink: 0;
 
@@ -376,11 +381,11 @@
   }
 
   .vds-input-field-control[data-pw-anim="reveal"] > .vds-input {
-    animation: vds-pw-reveal 180ms var(--vds-ease-out) both;
+    animation: vds-pw-reveal 140ms var(--vds-ease-out) both;
   }
 
   .vds-input-field-control[data-pw-anim="hide"] > .vds-input {
-    animation: vds-pw-hide 160ms var(--vds-ease-in) both;
+    animation: vds-pw-hide 140ms var(--vds-ease-in) both;
   }
 
   /* nicer password dots — only when field has a value, not on placeholder */
@@ -428,7 +433,7 @@
     transition:
       background-color var(--vds-duration-fast) var(--vds-ease-out),
       color var(--vds-duration-fast) var(--vds-ease-out),
-      box-shadow 180ms ease-out;
+      box-shadow var(--vds-duration-fast, 100ms) var(--vds-ease-out, ease-out);
     @media (prefers-reduced-motion: reduce) {
       transition-duration: 0s;
     }
@@ -439,18 +444,19 @@
     block-size: var(--input-icon-size);
     max-block-size: 100%;
     flex: none;
-    transition: scale var(--vds-spring-press-duration, 300ms) var(--vds-spring-press, ease-out);
+    transition: scale var(--_give, var(--vds-spring-press-duration, 300ms) var(--vds-spring-press, ease-out));
   }
 
   .vds-input-field-action:active:not(:disabled) > svg {
     scale: 0.84;
+    --_give: var(--vds-spring-quick-duration, 190ms) var(--vds-spring-quick, ease-out);
   }
 
   /* The eye that replaces the other one lands instead of blinking in. */
   .vds-input-field-action[data-swapped] > svg {
     animation:
       vds-input-icon-land var(--vds-spring-press-duration, 300ms) var(--vds-spring-press, ease-out),
-      vds-input-icon-show var(--vds-duration-normal, 200ms) var(--vds-ease-out, ease-out);
+      vds-input-icon-show var(--vds-duration-fast, 100ms) var(--vds-ease-out, ease-out);
   }
 
   @keyframes vds-input-icon-land { from { scale: 0.5; } }
@@ -466,17 +472,17 @@
     translate: var(--_clear-from) 0;
     scale: 0.4;
     opacity: 0;
-    filter: blur(6px);
+    filter: blur(4px);
     visibility: hidden;
     transition:
-      translate 150ms var(--vds-ease-in, ease-in),
-      scale 150ms var(--vds-ease-in, ease-in),
-      opacity 150ms var(--vds-ease-out, ease-out),
-      filter 150ms var(--vds-ease-out, ease-out),
-      visibility 0s 150ms,
+      translate 110ms var(--vds-ease-in, ease-in),
+      scale 110ms var(--vds-ease-in, ease-in),
+      opacity 110ms var(--vds-ease-out, ease-out),
+      filter 110ms var(--vds-ease-out, ease-out),
+      visibility 0s 110ms,
       background-color var(--vds-duration-fast) var(--vds-ease-out),
       color var(--vds-duration-fast) var(--vds-ease-out),
-      box-shadow 180ms ease-out;
+      box-shadow var(--vds-duration-fast, 100ms) var(--vds-ease-out, ease-out);
 
     &:dir(rtl) { --_clear-from: -0.75rem; }
 
@@ -494,11 +500,11 @@
       transition:
         translate var(--vds-spring-bud-duration, 400ms) var(--vds-spring-bud, ease-out),
         scale var(--vds-spring-bud-duration, 400ms) var(--vds-spring-bud, ease-out),
-        opacity var(--vds-duration-normal) var(--vds-ease-out),
-        filter var(--vds-duration-normal) var(--vds-ease-out),
+        opacity var(--vds-duration-fast) var(--vds-ease-out),
+        filter var(--vds-duration-fast) var(--vds-ease-out),
         background-color var(--vds-duration-fast) var(--vds-ease-out),
         color var(--vds-duration-fast) var(--vds-ease-out),
-        box-shadow 180ms ease-out;
+        box-shadow var(--vds-duration-fast, 100ms) var(--vds-ease-out, ease-out);
     }
 
     @media (prefers-reduced-motion: reduce) {
@@ -512,7 +518,7 @@
   }
 
   .vds-input-field-action:hover {
-    background-color: var(--vds-color-surface-hover);
+    background-color: color-mix(in oklch, var(--vds-color-surface-hover) var(--vds-control-fill, 100%), transparent);
     color: var(--vds-color-text);
   }
 
@@ -550,7 +556,7 @@
     min-inline-size: 0;
     block-size: 0.25rem;
     border-radius: var(--vds-radius-full, 9999px);
-    background: var(--vds-color-surface-raised);
+    background: color-mix(in oklch, var(--vds-color-border-interactive) calc(100% - var(--vds-control-fill, 100%)), var(--vds-color-surface-raised));
     overflow: hidden;
   }
 
@@ -610,7 +616,8 @@
   .vds-password-strength[data-has-requirements] {
     padding: var(--vds-space-3);
     border-radius: var(--vds-radius-card, var(--vds-radius-element));
-    background: var(--vds-color-surface-raised);
+    background: color-mix(in oklch, var(--vds-color-surface-raised) var(--vds-control-fill, 100%), transparent);
+    box-shadow: var(--vds-control-rim, 0 0 0 0 transparent);
   }
 
   .vds-password-strength[data-color="danger"] {
@@ -753,7 +760,7 @@
 
 @layer design-system.components {
   .vds-input:hover:not(:disabled):not([data-disabled]):not([aria-invalid="true"]):not([data-invalid]):not(:focus-within) {
-    border-color: var(--vds-field-border-hover, var(--vds-color-neutral-10));
+    border-color: color-mix(in oklch, var(--vds-color-text-muted) var(--_glass-edge), var(--vds-field-border-hover, var(--vds-color-neutral-10)));
     --_field-line: var(--vds-field-indicator-hover, transparent);
   }
 }

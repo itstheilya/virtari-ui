@@ -1,4 +1,4 @@
-import { createFormatter, resolveSankey, seriesLabel, type SankeyLinkInput, type SankeyNodeInput } from "@virtari-packages/charts-core";
+import { createFormatter, resolveSankey, seriesLabel, type SankeyLinkInput, type SankeyNodeInput } from "@virtari-packages/native-charts-core";
 import { sankey, sankeyJustify } from "d3-sankey";
 import { fadeTo } from "@virtari-packages/native-utils";
 import { useEffect, useMemo, useState } from "react";

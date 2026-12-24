@@ -5,7 +5,8 @@ import {
 } from "@virtari-packages/native-charts";
 import { Button } from "@virtari-packages/native-button";
 import { useEffect, useState, type ReactNode } from "react";
-import { View } from "react-native";
+import { Stack } from "@virtari-packages/native-layout";
+import { SegmentedControl, SegmentedControlItem } from "@virtari-packages/native-segmented-control";
 import { DemoRow } from "./Demo";
 import * as sample from "./chartSamples";
 
@@ -14,11 +15,9 @@ const shortMoney = { currency: "USD", notation: "compact", maximumFractionDigits
 
 function Switcher<T extends string>({ label, value, options, onChange }: { label: string; value: T; options: readonly (readonly [T, string])[]; onChange: (value: T) => void }) {
   return (
-    <View accessibilityRole="radiogroup" accessibilityLabel={label} style={{ flexDirection: "row", flexWrap: "wrap" }}>
-      {options.map(([key, text]) => (
-        <Button key={key} size="xs" variant={key === value ? "soft" : "ghost"} accessibilityRole="radio" accessibilityState={{ checked: key === value }} onPress={() => onChange(key)}>{text}</Button>
-      ))}
-    </View>
+    <SegmentedControl size="sm" accessibilityLabel={label} value={value} onValueChange={(next) => onChange(next as T)}>
+      {options.map(([key, text]) => <SegmentedControlItem key={key} value={key}>{text}</SegmentedControlItem>)}
+    </SegmentedControl>
   );
 }
 
@@ -108,10 +107,10 @@ function GaugeDemo() {
   const [score, setScore] = useState(72);
   return (
     <ChartCard title="Performance score" actions={<Button size="sm" variant="outline" onPress={() => setScore(score > 80 ? 34 : score < 50 ? 72 : 93)}>Run again</Button>}>
-      <View style={{ gap: 24 }}>
+      <Stack gap="lg">
         <GaugeChart value={score} zones={[{ to: 49, label: "Poor", color: "negative" }, { to: 89, label: "Needs work", color: 6 }, { to: 100, label: "Good", color: "positive" }]} />
         <GaugeChart label="Storage used" value={score} variant="ticks" format={(value) => `${value}%`} caption="Storage used" />
-      </View>
+      </Stack>
     </ChartCard>
   );
 }
@@ -213,7 +212,7 @@ export default function ChartDemos() {
   return (
     <>
       <DemoRow>{GROUPS.map(([name]) => <Button key={name} size="sm" variant={name === group ? "solid" : "soft"} onPress={() => setGroup(name)}>{name}</Button>)}</DemoRow>
-      {CHART_DEMOS.filter((demo) => ids.includes(demo.id)).map((demo) => <View key={demo.id} style={{ gap: 24 }}>{demo.render()}</View>)}
+      {CHART_DEMOS.filter((demo) => ids.includes(demo.id)).map((demo) => <Stack key={demo.id} gap="lg">{demo.render()}</Stack>)}
     </>
   );
 }

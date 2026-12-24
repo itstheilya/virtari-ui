@@ -2,7 +2,9 @@ import { lazy, Suspense, useState, useEffect, useSyncExternalStore, type Compone
 import { useTranslation } from "react-i18next";
 import { Toaster } from "@virtari-packages/react-toast";
 import { Spinner } from "@virtari-packages/react-spinner";
-import { Sidebar, MobileSidebar, Layout, SiteHeader } from "./components";
+/* Imported one by one: the index also exports the code viewer, which only docs pages need. */
+import { SiteHeader } from "./components/SiteHeader";
+import { Sidebar, MobileSidebar } from "./components/Sidebar";
 import { SiteFooter } from "./site/SiteFooter";
 import { NotFound, PageErrorBoundary, PageReady } from "./components/PageState";
 import { SUPPORTED_LOCALES, isLocale, DEFAULT_LOCALE, type Locale } from "./i18n";
@@ -94,10 +96,11 @@ const PAGES: Record<string, ComponentType> = {
   flow: lazy(() => import("./pages/FlowPage").then((m) => ({ default: m.FlowPage }))),
 };
 
+const Layout = lazy(() => import("./components/Layout").then((m) => ({ default: m.Layout })));
 const NOT_FOUND = "not-found";
 
 /* Full-width pages that draw their own <main>, without the docs rail. */
-const SITE_PAGES: Record<string, ComponentType<{ dark: boolean; radius?: string }>> = {
+const SITE_PAGES: Record<string, ComponentType<{ dark: boolean; radius?: string; surfaceStyle: SurfaceStyle; onSurfaceStyleChange: (style: SurfaceStyle) => void }>> = {
   home: lazy(() => import("./site/Landing").then((m) => ({ default: m.Landing }))),
   components: lazy(() => import("./site/ComponentsPage").then((m) => ({ default: m.ComponentsPage }))),
 };
@@ -335,9 +338,10 @@ export default function App() {
       <PageErrorBoundary key={activePage}>
         {SitePage ? (
           <Suspense fallback={<main id="main" className="site-loading"><Spinner label={t("page.loading")} /></main>}>
-            <SitePage dark={dark} radius={radius !== "soft" ? radius : undefined} />
+            <SitePage dark={dark} radius={radius !== "soft" ? radius : undefined} surfaceStyle={surfaceStyle} onSurfaceStyleChange={setSurfaceStyle} />
           </Suspense>
         ) : (
+          <Suspense fallback={<main id="main" className="site-loading"><Spinner label={t("page.loading")} /></main>}>
           <Layout
             {...settings}
             activePage={activePage}
@@ -352,6 +356,7 @@ export default function App() {
               <PageReady page={activePage} onReady={setReadyPage} />
             </Suspense>
           </Layout>
+          </Suspense>
         )}
       </PageErrorBoundary>
       <SiteFooter />

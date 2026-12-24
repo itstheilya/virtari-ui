@@ -78,7 +78,7 @@
     block-size: 100%;
     box-sizing: content-box;
     transition-property: transform;
-    transition-timing-function: var(--vds-spring-settle, cubic-bezier(0.22, 1, 0.36, 1));
+    transition-timing-function: var(--vds-spring-glide, cubic-bezier(0.22, 1, 0.36, 1));
     will-change: transform;
   }
 
@@ -302,6 +302,7 @@
     padding-block: var(--vds-space-1, 0.25rem);
     background-color: color-mix(in oklch, var(--vds-color-surface, #fff) 80%, transparent);
     border-radius: var(--vds-radius-full, 9999px);
+    box-shadow: var(--vds-control-rim, 0 0 0 0 transparent);
     backdrop-filter: blur(8px);
   }
 

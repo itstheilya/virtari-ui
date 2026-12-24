@@ -1,4 +1,4 @@
-import { createFormatter, formatChange, relativeChange, toNumber, type ChartRow } from "@virtari-packages/charts-core";
+import { createFormatter, formatChange, relativeChange, toNumber, type ChartRow } from "@virtari-packages/native-charts-core";
 import { useMemo } from "react";
 import { useDerivedValue } from "react-native-reanimated";
 import { Path, Skia } from "react-native-skia";

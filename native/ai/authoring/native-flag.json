@@ -1,0 +1,22 @@
+{
+  "id": "native-flag",
+  "category": "display",
+  "description": "Country and region flags at one size and shape. They use the device's own flag emoji, so more than 250 flags add almost nothing to the app.",
+  "guidance": [
+    "Use <Flag code=\"de\" /> with a lowercase ISO 3166-1 code, or gb-eng, gb-sct, gb-wls, es-ct, es-ga and es-pv. Check codes from outside with hasFlag.",
+    "size is 2xs to 2xl or a width in points. The height follows at 4:3. rounded is a small corner by default, \"full\" for a circle, false for a hard corner.",
+    "Flags are cut from the device's emoji to a flat 4:3 shape, so they line up with each other. The drawing itself differs slightly between iOS and Android versions.",
+    "Iran is drawn as the Lion and Sun flag, as in the web package, and three Spanish regions that have no emoji are drawn too. These four add about 16 KB.",
+    "To use exact artwork for some countries, call registerFlags({ jp: svgText }) once before the first render, with an SVG whose viewBox is 4:3. Only the flags you register are added to your app.",
+    "Pass title when the flag says something the words around it do not. Without it the flag is hidden from screen readers."
+  ],
+  "pitfalls": [
+    "There are no FlagDe components and no flagManifest. Metro puts every flag that an index exports into the app, which would be about 2 MB.",
+    "The emoji is cropped a little at the sides, so an emblem at the edge of a flag can be cut. Register an SVG where that matters.",
+    "Do not let a flag stand for a language or carry meaning alone."
+  ],
+  "related": [
+    "native-language-picker",
+    "native-phone-input"
+  ]
+}

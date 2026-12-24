@@ -1,4 +1,4 @@
-import { CHART_MARKS, createFormatter, describeSeries, type ChartColor } from "@virtari-packages/charts-core";
+import { CHART_MARKS, createFormatter, describeSeries, type ChartColor } from "@virtari-packages/native-charts-core";
 import { useTheme } from "@virtari-packages/native-core";
 import { useEffect, useMemo, useState } from "react";
 import { View } from "react-native";

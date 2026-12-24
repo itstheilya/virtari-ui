@@ -1,4 +1,4 @@
-import { createFormatter, seriesLabel, type ChartColor, type ChartSlice } from "@virtari-packages/charts-core";
+import { createFormatter, seriesLabel, type ChartColor, type ChartSlice } from "@virtari-packages/native-charts-core";
 import { directionProps } from "@virtari-packages/native-core";
 import { Pressable } from "@virtari-packages/native-primitives";
 import { Text } from "@virtari-packages/native-text";

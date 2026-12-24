@@ -1,3 +1,4 @@
+import "@virtari-packages/react-charts/styles";
 import {
   AreaChart, BarChart, CandlestickChart, ChartCard, DonutChart, FunnelChart, GaugeChart, HeatmapChart, LineChart, LiveChart,
   RadarChart, RangeChart, RankChart, RingChart, SankeyChart, ScatterChart, Sparkline, StatusChart, TreemapChart, WaterfallChart,

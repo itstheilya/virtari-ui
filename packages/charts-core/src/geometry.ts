@@ -136,6 +136,8 @@ export function toCalendar(days: readonly CalendarDay[], { weekStart = 1, locale
     columnLabels[key] = label === previous ? "" : label;
     previous = label;
   }
+  /* A month that starts just before the next one has no room for its name. */
+  if (columns[0] && (columnLabels[columns[1] ?? ""] || columnLabels[columns[2] ?? ""])) columnLabels[columns[0]] = "";
   const cells = sorted.map((day) => {
     const t = time(day.date);
     const w = offset(t);

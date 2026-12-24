@@ -1,3 +1,5 @@
+/* The only page that uses the utility classes, so the others do not download them. */
+import "@virtari-packages/utilities";
 import { CodeBlock as VirtariCodeBlock, InlineCode as VirtariInlineCode } from "@virtari-packages/react-code";
 import { useMemo, useState } from "react";
 import { Button } from "@virtari-packages/react-button";

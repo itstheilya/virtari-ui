@@ -33,7 +33,7 @@ const growBars: AnimationInterpolateFn<BarRectangleItem, CartesianLayout> = (ite
   const spring = springEase("slide");
   return items.flatMap((item, i) => {
     if (item.status === "matched") {
-      const t = settle(Math.min(1, clock * 1.6));
+      const t = settle(Math.min(1, (clock * CHART_MOTION.enter) / CHART_MOTION.update));
       const { prev, next } = item;
       return [{ ...next, x: mix(prev.x, next.x, t), y: mix(prev.y, next.y, t), width: mix(prev.width, next.width, t), height: mix(prev.height, next.height, t) }];
     }
@@ -107,9 +107,16 @@ export function LineCursor(props: { points?: readonly { x: number; y: number }[]
 }
 
 /** A soft band behind the active category that glides between categories. */
-export function BandCursor(props: { x?: number; y?: number; width?: number; height?: number }) {
-  const { x = 0, y = 0, width = 0, height = 0 } = props;
-  return <rect className="vds-chart-cursor-band" width={Math.max(0, width)} height={Math.max(0, height)} rx={8} style={{ transform: `translate(${x}px, ${y}px)` }} />;
+export function BandCursor({ count, points }: { count: number; points?: readonly { x: number; y: number }[] }) {
+  const plot = usePlotArea();
+  const [a, b] = points ?? [];
+  if (!plot || !a || !b || !count) return null;
+  const upright = a.x === b.x;
+  const width = upright ? plot.width / count : plot.width;
+  const height = upright ? plot.height : plot.height / count;
+  const x = upright ? a.x - width / 2 : plot.x;
+  const y = upright ? plot.y : a.y - height / 2;
+  return <rect className="vds-chart-cursor-band" width={width} height={height} rx={8} style={{ transform: `translate(${x}px, ${y}px)` }} />;
 }
 
 export function GlidingDot({ cx, cy, color }: { cx?: number; cy?: number; color: string }) {
@@ -130,7 +137,7 @@ interface PlotTooltipProps {
 export function PlotTooltip({ cursor, rows, title, footer, data, shared }: PlotTooltipProps) {
   return (
     <Tooltip
-      cursor={cursor === "line" ? <LineCursor /> : cursor === "band" ? <BandCursor /> : false}
+      cursor={cursor === "line" ? <LineCursor /> : cursor === "band" ? <BandCursor count={data.length} /> : false}
       shared={shared}
       offset={14}
       animationDuration={CHART_MOTION.glide}

@@ -1,4 +1,4 @@
-import { CHART_MARKS, createFormatter, seriesLabel, type ChartFormat, type ChartSeries } from "@virtari-packages/charts-core";
+import { CHART_MARKS, createFormatter, seriesLabel, type ChartFormat, type ChartSeries } from "@virtari-packages/native-charts-core";
 import { directionProps, useDirection, useReducedMotion, useTheme, type Theme } from "@virtari-packages/native-core";
 import { Pressable } from "@virtari-packages/native-primitives";
 import { Text } from "@virtari-packages/native-text";

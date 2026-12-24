@@ -23,12 +23,6 @@
       inset 0 -1px 0 0 color-mix(in oklch, var(--vds-color-black, #000), transparent 75%),
       /* Tinted outer halo in the button's hue */
       0 2px 8px -2px color-mix(in oklch, var(--button-color-solid), transparent 70%);
-    transition:
-      background-color var(--button-transition-duration) var(--button-transition-easing),
-      border-color     var(--button-transition-duration) var(--button-transition-easing),
-      color            var(--button-transition-duration) var(--button-transition-easing),
-      box-shadow       var(--button-transition-duration) var(--button-transition-easing),
-      var(--button-press-transition);
   }
 
   /* The sweeping specular highlight — wider, softer, blurred for realism */
@@ -65,7 +59,7 @@
 
   .vds-button[data-variant="solid"][data-effect="shine"]:hover::before {
     translate: 220% 0;
-    transition: translate 0.85s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    transition: translate var(--vds-duration-slowest, 500ms) var(--vds-ease-out, ease-out);
   }
 
   /* ━━━ Effect: Raised 3D ━━━
@@ -113,16 +107,7 @@
    * it tracks [data-color] automatically.
    * Usage: <Button effect="glow">
    */
-  .vds-button[data-effect="glow"] {
-    transition:
-      background-color var(--button-transition-duration) var(--button-transition-easing),
-      border-color     var(--button-transition-duration) var(--button-transition-easing),
-      color            var(--button-transition-duration) var(--button-transition-easing),
-      box-shadow       var(--vds-duration-normal, 200ms) var(--button-transition-easing),
-      var(--button-press-transition);
-  }
-
-  .vds-button[data-effect="glow"]:hover:not(:disabled):not([aria-disabled="true"]) {
+    .vds-button[data-effect="glow"]:hover:not(:disabled):not([aria-disabled="true"]) {
     box-shadow:
       0 0 10px 2px color-mix(in oklch, var(--button-color-solid), transparent 40%),
       0 0 30px 6px color-mix(in oklch, var(--button-color-solid), transparent 70%),
@@ -146,16 +131,20 @@
    * Usage: <Button variant="solid" effect="glass">
    */
   .vds-button[data-variant="solid"][data-effect="glass"] {
-    --button-bg:           color-mix(in oklch, var(--button-color-solid), transparent 82%);
-    --button-bg-hover:     color-mix(in oklch, var(--button-color-solid), transparent 72%);
-    --button-bg-active:    color-mix(in oklch, var(--button-color-solid), transparent 60%);
-    --button-text:         var(--vds-color-white, #fff);
-    --button-text-hover:   var(--vds-color-white, #fff);
-    --button-text-active:  var(--vds-color-white, #fff);
+    /* In the liquid style it gets denser and takes the paired ink, so the label
+       reads over any background. */
+    --button-fill:         100%;
+    --button-tint:         color-mix(in oklch, #000 calc(var(--button-lit) * var(--button-sink)), var(--button-color-solid));
+    --button-bg:           color-mix(in oklch, var(--button-tint) calc(18% + var(--button-lit) * 4), transparent);
+    --button-bg-hover:     color-mix(in oklch, var(--button-tint) calc(28% + var(--button-lit) * 4), transparent);
+    --button-bg-active:    color-mix(in oklch, var(--button-tint) calc(40% + var(--button-lit) * 4), transparent);
+    --button-text:         color-mix(in oklch, var(--button-color-on-solid) min(100%, var(--button-lit) * 10), var(--vds-color-white, #fff));
+    --button-text-hover:   var(--button-text);
+    --button-text-active:  var(--button-text);
     --button-border:       color-mix(in oklch, var(--button-color-solid), transparent 60%);
     --button-border-hover: color-mix(in oklch, var(--button-color-solid), transparent 45%);
-    -webkit-backdrop-filter: blur(16px) saturate(1.8);
-            backdrop-filter: blur(16px) saturate(1.8);
+    -webkit-backdrop-filter: blur(16px) saturate(1.8) brightness(calc(100% - var(--button-lit) * 5 * var(--button-sink)));
+            backdrop-filter: blur(16px) saturate(1.8) brightness(calc(100% - var(--button-lit) * 5 * var(--button-sink)));
     /* Symmetric 1px bevels (same opacity on both rims) so text stays
      * visually centered — no top-weight pulling the label up. */
     box-shadow:
@@ -248,16 +237,7 @@
    * by the filled bg.
    * Usage: <Button variant="outline" effect="outline-glow">
    */
-  .vds-button[data-variant="outline"][data-effect="outline-glow"] {
-    transition:
-      background-color var(--button-transition-duration) var(--button-transition-easing),
-      border-color     var(--button-transition-duration) var(--button-transition-easing),
-      color            var(--button-transition-duration) var(--button-transition-easing),
-      box-shadow       var(--vds-duration-normal, 200ms) var(--button-transition-easing),
-      var(--button-press-transition);
-  }
-
-  .vds-button[data-variant="outline"][data-effect="outline-glow"]:hover:not(:disabled):not([aria-disabled="true"]) {
+    .vds-button[data-variant="outline"][data-effect="outline-glow"]:hover:not(:disabled):not([aria-disabled="true"]) {
     --button-border-hover: var(--button-color-solid-hover);
     box-shadow:
       0 0 8px 0 color-mix(in oklch, var(--button-color-solid), transparent 50%),

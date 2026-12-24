@@ -29,7 +29,11 @@
     font-weight: var(--pill-radio-item-font-weight);
     line-height: var(--vds-control-line-height, 1.5);
     color: var(--pill-radio-item-color);
-    background-color: var(--pill-radio-item-bg);
+    --_give: var(--vds-spring-press-duration, 300ms) var(--vds-spring-press, ease-out);
+    background-color: color-mix(in oklch, var(--pill-radio-item-bg) var(--vds-control-fill, 100%), transparent);
+    -webkit-backdrop-filter: var(--vds-control-backdrop, none);
+    backdrop-filter: var(--vds-control-backdrop, none);
+    box-shadow: var(--vds-control-rim, 0 0 0 0 transparent);
     border: var(--pill-radio-item-border-width) solid
       var(--pill-radio-item-border-color);
     border-radius: var(--pill-radio-item-radius);
@@ -43,8 +47,8 @@
         var(--pill-radio-transition-easing),
       color var(--pill-radio-transition-duration)
         var(--pill-radio-transition-easing),
-      box-shadow 180ms ease-out,
-      scale var(--vds-spring-press-duration, 300ms) var(--vds-spring-press, ease-out);
+      box-shadow var(--vds-duration-fast, 100ms) var(--vds-ease-out, ease-out),
+      scale var(--_give);
     @media (prefers-reduced-motion: reduce) {
       transition-duration: 0s;
     }
@@ -52,20 +56,20 @@
 
   /* ── Hover ── */
   .vds-pill-radio-item:hover:not(:disabled):not([data-state="checked"]) {
-    background-color: var(--pill-radio-item-bg-hover);
+    background-color: color-mix(in oklch, var(--pill-radio-item-bg-hover) var(--vds-control-fill, 100%), transparent);
     border-color: var(--pill-radio-item-border-color-hover);
   }
 
   /* ── Press ── */
   .vds-pill-radio-item:active:not(:disabled) {
     scale: 0.96;
-    transition-duration: 60ms;
+    --_give: var(--vds-spring-quick-duration, 190ms) var(--vds-spring-quick, ease-out);
     @media (prefers-reduced-motion: reduce) { scale: 1; }
   }
 
   /* ── Checked (selected) ── */
   .vds-pill-radio-item[data-state="checked"] {
-    background-color: var(--pill-radio-item-bg-checked);
+    background-color: color-mix(in oklch, var(--pill-radio-item-bg-checked) var(--vds-control-fill, 100%), transparent);
     border-color: var(--pill-radio-item-border-color-checked);
     color: var(--pill-radio-item-color-checked);
   }
@@ -92,7 +96,7 @@
   .vds-pill-radio[data-error] .vds-pill-radio-item {
     --pill-radio-focus-ring-color: var(--vds-color-danger-solid, oklch(0.555 0.2 25));
     border-color: var(--vds-color-danger-solid, oklch(0.555 0.2 25));
-    transition: box-shadow 180ms ease-out;
+    transition: box-shadow var(--vds-duration-fast, 100ms) var(--vds-ease-out, ease-out);
     @media (prefers-reduced-motion: reduce) {
       transition-duration: 0s;
     }

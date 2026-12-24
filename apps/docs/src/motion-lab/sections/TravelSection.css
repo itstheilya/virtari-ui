@@ -12,6 +12,9 @@
   border: 1px solid var(--vds-surface-border);
   -webkit-backdrop-filter: var(--vds-surface-backdrop, none); backdrop-filter: var(--vds-surface-backdrop, none);
 }
+.lab-travel-card > * { --vds-control-backdrop: none; }
+.lab-travel-variants { display: flex; flex-wrap: wrap; gap: 24px 32px; align-items: center; justify-content: center; inline-size: 100%; }
+.lab-travel-variants > * { max-inline-size: 100%; }
 .lab-travel-card h4, .lab-travel-screen h4 { font-size: 15px; font-weight: 600; }
 .lab-travel-card p, .lab-travel-screen p { font-size: 14px; color: var(--vds-color-text-muted); }
 .lab-travel-list { display: grid; gap: 2px; margin: 0; padding: 0; list-style: none; font-size: 14px; }
@@ -60,3 +63,4 @@ html[data-lab-travel-turn]::view-transition-old(lab-travel-screen),
 html[data-lab-travel-turn]::view-transition-new(lab-travel-screen) { animation: none; mix-blend-mode: normal; }
 html[data-lab-travel-turn]::view-transition-old(root) { display: none; }
 html[data-lab-travel-turn]::view-transition-old(lab-travel-ring) { display: none; }
+@media (max-width: 480px) { .lab-travel-drag .vds-tabs-trigger { --tabs-trigger-padding-inline: 4px; } }

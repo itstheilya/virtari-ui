@@ -1,4 +1,4 @@
-import type { ChartColor, ChartSeries } from "@virtari-packages/charts-core";
+import type { ChartColor, ChartSeries } from "@virtari-packages/native-charts-core";
 import { createStyles, type ColorName, type Theme } from "@virtari-packages/native-core";
 
 const NAMED = new Set<unknown>([1, 2, 3, 4, 5, 6, 7, 8, "positive", "negative", "neutral"]);

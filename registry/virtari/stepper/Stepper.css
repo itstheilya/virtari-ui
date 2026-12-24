@@ -75,7 +75,7 @@
     --_stepper-indicator-border: var(--stepper-error-border);
     --_stepper-indicator-shadow: 0 0 0 var(--stepper-ring-size) var(--stepper-error-ring);
     --_stepper-label-color: var(--vds-color-danger-text, #991b1b);
-    --_stepper-connector-fill: var(--stepper-error-bg);
+    --_stepper-connector-fill: var(--stepper-error-border);
     --_stepper-connector-progress: 1;
   }
 
@@ -126,8 +126,10 @@
     border: var(--stepper-indicator-border-width) solid var(--_stepper-indicator-border);
     border-radius: var(--stepper-indicator-radius);
     background-color: var(--_stepper-indicator-bg);
+    -webkit-backdrop-filter: var(--vds-control-backdrop, none);
+    backdrop-filter: var(--vds-control-backdrop, none);
     color: var(--_stepper-indicator-color);
-    box-shadow: var(--_stepper-indicator-shadow);
+    box-shadow: var(--vds-control-rim, 0 0 0 0 transparent), var(--_stepper-indicator-shadow);
     font-size: var(--stepper-indicator-font);
     font-weight: var(--stepper-indicator-weight);
     line-height: 1;
@@ -175,7 +177,7 @@
     flex: 1 1 auto;
     overflow: hidden;
     border-radius: var(--stepper-connector-radius);
-    background-color: var(--stepper-connector-color);
+    background-color: color-mix(in oklch, var(--stepper-connector-color) var(--vds-control-fill, 100%), transparent);
     transition: background-color var(--stepper-transition);
   }
 
@@ -317,9 +319,13 @@
     backdrop-filter: var(--vds-surface-backdrop, none);
   }
 
+  .vds-stepper[data-variant="cards"] .vds-stepper-content > * {
+    --vds-control-backdrop: none;
+  }
+
   .vds-stepper[data-variant="cards"] .vds-stepper-step[data-status="active"] .vds-stepper-content {
     border-color: var(--stepper-tone-border);
-    background-color: var(--stepper-tone-bg-subtle);
+    background-color: color-mix(in oklch, var(--stepper-tone-bg-subtle) var(--vds-control-fill, 100%), transparent);
   }
 
   .vds-stepper[data-variant="cards"] .vds-stepper-step[data-status="complete"] .vds-stepper-content {
@@ -339,7 +345,9 @@
   .vds-stepper[data-animation="scale"] .vds-stepper-step,
   .vds-stepper[data-animation="pulse"] .vds-stepper-step {
     animation-duration: var(--stepper-entrance-duration);
-    animation-fill-mode: both;
+    /* Not "both": a finished animation that still holds would cut the glass
+       of the step off from the page behind it. */
+    animation-fill-mode: backwards;
     animation-timing-function: var(--vds-ease-out, ease-out);
     animation-delay: var(--stepper-step-delay, 0ms);
   }

@@ -37,6 +37,48 @@
       "docs": "Import \"./src/virtari/styles/index.css\" once from the application entry point."
     },
     {
+      "name": "virtari-charts-core",
+      "type": "registry:lib",
+      "title": "Charts Core",
+      "description": "Chart types, motion, formatting and geometry shared by the Virtari web and React Native charts. No DOM and no React.",
+      "author": "Virtari",
+      "files": [
+        {
+          "path": "registry/virtari/virtari-charts-core/describe.ts",
+          "type": "registry:file",
+          "target": "~/src/virtari/lib/charts-core/describe.ts"
+        },
+        {
+          "path": "registry/virtari/virtari-charts-core/format.ts",
+          "type": "registry:file",
+          "target": "~/src/virtari/lib/charts-core/format.ts"
+        },
+        {
+          "path": "registry/virtari/virtari-charts-core/geometry.ts",
+          "type": "registry:file",
+          "target": "~/src/virtari/lib/charts-core/geometry.ts"
+        },
+        {
+          "path": "registry/virtari/virtari-charts-core/index.ts",
+          "type": "registry:file",
+          "target": "~/src/virtari/lib/charts-core/index.ts"
+        },
+        {
+          "path": "registry/virtari/virtari-charts-core/motion.ts",
+          "type": "registry:file",
+          "target": "~/src/virtari/lib/charts-core/motion.ts"
+        },
+        {
+          "path": "registry/virtari/virtari-charts-core/types.ts",
+          "type": "registry:file",
+          "target": "~/src/virtari/lib/charts-core/types.ts"
+        }
+      ],
+      "registryDependencies": [
+        "itstheilya/virtari-ui/virtari-license#cli-v0.1.9"
+      ]
+    },
+    {
       "name": "virtari-color-engine",
       "type": "registry:lib",
       "title": "Color Engine",
@@ -1969,6 +2011,189 @@
         }
       ],
       "docs": "Import from \"./src/virtari/components/carousel\". Source and styles are installed into your project and can be edited."
+    },
+    {
+      "name": "charts",
+      "type": "registry:ui",
+      "title": "Charts",
+      "description": "Charts source component with Virtari tokens, behavior, and editable styles.",
+      "author": "Virtari",
+      "registryDependencies": [
+        "itstheilya/virtari-ui/button#cli-v0.1.9",
+        "itstheilya/virtari-ui/card#cli-v0.1.9",
+        "itstheilya/virtari-ui/icons#cli-v0.1.9",
+        "itstheilya/virtari-ui/virtari-base#cli-v0.1.9",
+        "itstheilya/virtari-ui/virtari-charts-core#cli-v0.1.9",
+        "itstheilya/virtari-ui/virtari-license#cli-v0.1.9",
+        "itstheilya/virtari-ui/virtari-utils#cli-v0.1.9"
+      ],
+      "dependencies": [
+        "react-is@^18.0.0 || ^19.0.0",
+        "recharts@^3.11.3"
+      ],
+      "files": [
+        {
+          "path": "registry/virtari/charts/AreaChart.tsx",
+          "type": "registry:file",
+          "target": "~/src/virtari/components/charts/AreaChart.tsx"
+        },
+        {
+          "path": "registry/virtari/charts/BarChart.tsx",
+          "type": "registry:file",
+          "target": "~/src/virtari/components/charts/BarChart.tsx"
+        },
+        {
+          "path": "registry/virtari/charts/CandlestickChart.tsx",
+          "type": "registry:file",
+          "target": "~/src/virtari/components/charts/CandlestickChart.tsx"
+        },
+        {
+          "path": "registry/virtari/charts/ChartCard.tsx",
+          "type": "registry:file",
+          "target": "~/src/virtari/components/charts/ChartCard.tsx"
+        },
+        {
+          "path": "registry/virtari/charts/ChartFrame.tsx",
+          "type": "registry:file",
+          "target": "~/src/virtari/components/charts/ChartFrame.tsx"
+        },
+        {
+          "path": "registry/virtari/charts/Charts.css",
+          "type": "registry:file",
+          "target": "~/src/virtari/components/charts/Charts.css"
+        },
+        {
+          "path": "registry/virtari/charts/Charts.tokens.css",
+          "type": "registry:file",
+          "target": "~/src/virtari/components/charts/Charts.tokens.css"
+        },
+        {
+          "path": "registry/virtari/charts/ChartTooltip.tsx",
+          "type": "registry:file",
+          "target": "~/src/virtari/components/charts/ChartTooltip.tsx"
+        },
+        {
+          "path": "registry/virtari/charts/ChartValue.tsx",
+          "type": "registry:file",
+          "target": "~/src/virtari/components/charts/ChartValue.tsx"
+        },
+        {
+          "path": "registry/virtari/charts/color.ts",
+          "type": "registry:file",
+          "target": "~/src/virtari/components/charts/color.ts"
+        },
+        {
+          "path": "registry/virtari/charts/context.ts",
+          "type": "registry:file",
+          "target": "~/src/virtari/components/charts/context.ts"
+        },
+        {
+          "path": "registry/virtari/charts/DonutChart.tsx",
+          "type": "registry:file",
+          "target": "~/src/virtari/components/charts/DonutChart.tsx"
+        },
+        {
+          "path": "registry/virtari/charts/FunnelChart.tsx",
+          "type": "registry:file",
+          "target": "~/src/virtari/components/charts/FunnelChart.tsx"
+        },
+        {
+          "path": "registry/virtari/charts/GaugeChart.tsx",
+          "type": "registry:file",
+          "target": "~/src/virtari/components/charts/GaugeChart.tsx"
+        },
+        {
+          "path": "registry/virtari/charts/HeatmapChart.tsx",
+          "type": "registry:file",
+          "target": "~/src/virtari/components/charts/HeatmapChart.tsx"
+        },
+        {
+          "path": "registry/virtari/charts/index.ts",
+          "type": "registry:file",
+          "target": "~/src/virtari/components/charts/index.ts"
+        },
+        {
+          "path": "registry/virtari/charts/LineChart.tsx",
+          "type": "registry:file",
+          "target": "~/src/virtari/components/charts/LineChart.tsx"
+        },
+        {
+          "path": "registry/virtari/charts/LiveChart.tsx",
+          "type": "registry:file",
+          "target": "~/src/virtari/components/charts/LiveChart.tsx"
+        },
+        {
+          "path": "registry/virtari/charts/marks.tsx",
+          "type": "registry:file",
+          "target": "~/src/virtari/components/charts/marks.tsx"
+        },
+        {
+          "path": "registry/virtari/charts/parts.tsx",
+          "type": "registry:file",
+          "target": "~/src/virtari/components/charts/parts.tsx"
+        },
+        {
+          "path": "registry/virtari/charts/RadarChart.tsx",
+          "type": "registry:file",
+          "target": "~/src/virtari/components/charts/RadarChart.tsx"
+        },
+        {
+          "path": "registry/virtari/charts/RangeChart.tsx",
+          "type": "registry:file",
+          "target": "~/src/virtari/components/charts/RangeChart.tsx"
+        },
+        {
+          "path": "registry/virtari/charts/RankChart.tsx",
+          "type": "registry:file",
+          "target": "~/src/virtari/components/charts/RankChart.tsx"
+        },
+        {
+          "path": "registry/virtari/charts/RingChart.tsx",
+          "type": "registry:file",
+          "target": "~/src/virtari/components/charts/RingChart.tsx"
+        },
+        {
+          "path": "registry/virtari/charts/SankeyChart.tsx",
+          "type": "registry:file",
+          "target": "~/src/virtari/components/charts/SankeyChart.tsx"
+        },
+        {
+          "path": "registry/virtari/charts/ScatterChart.tsx",
+          "type": "registry:file",
+          "target": "~/src/virtari/components/charts/ScatterChart.tsx"
+        },
+        {
+          "path": "registry/virtari/charts/Sparkline.tsx",
+          "type": "registry:file",
+          "target": "~/src/virtari/components/charts/Sparkline.tsx"
+        },
+        {
+          "path": "registry/virtari/charts/spring.ts",
+          "type": "registry:file",
+          "target": "~/src/virtari/components/charts/spring.ts"
+        },
+        {
+          "path": "registry/virtari/charts/StatusChart.tsx",
+          "type": "registry:file",
+          "target": "~/src/virtari/components/charts/StatusChart.tsx"
+        },
+        {
+          "path": "registry/virtari/charts/TreemapChart.tsx",
+          "type": "registry:file",
+          "target": "~/src/virtari/components/charts/TreemapChart.tsx"
+        },
+        {
+          "path": "registry/virtari/charts/useWidth.ts",
+          "type": "registry:file",
+          "target": "~/src/virtari/components/charts/useWidth.ts"
+        },
+        {
+          "path": "registry/virtari/charts/WaterfallChart.tsx",
+          "type": "registry:file",
+          "target": "~/src/virtari/components/charts/WaterfallChart.tsx"
+        }
+      ],
+      "docs": "Import from \"./src/virtari/components/charts\". Source and styles are installed into your project and can be edited."
     },
     {
       "name": "checkbox",
@@ -6274,6 +6499,11 @@
           "target": "~/src/virtari/components/tabs/index.ts"
         },
         {
+          "path": "registry/virtari/tabs/tabs-link.ts",
+          "type": "registry:file",
+          "target": "~/src/virtari/components/tabs/tabs-link.ts"
+        },
+        {
           "path": "registry/virtari/tabs/Tabs.css",
           "type": "registry:file",
           "target": "~/src/virtari/components/tabs/Tabs.css"
@@ -7180,6 +7410,11 @@
           "target": "~/src/virtari/lib/utils/keyboardPlatform.ts"
         },
         {
+          "path": "registry/virtari/virtari-utils/liquidGlass.ts",
+          "type": "registry:file",
+          "target": "~/src/virtari/lib/utils/liquidGlass.ts"
+        },
+        {
           "path": "registry/virtari/virtari-utils/listMotion.ts",
           "type": "registry:file",
           "target": "~/src/virtari/lib/utils/listMotion.ts"
@@ -7252,6 +7487,7 @@
         "itstheilya/virtari-ui/button-group#cli-v0.1.9",
         "itstheilya/virtari-ui/card#cli-v0.1.9",
         "itstheilya/virtari-ui/carousel#cli-v0.1.9",
+        "itstheilya/virtari-ui/charts#cli-v0.1.9",
         "itstheilya/virtari-ui/checkbox#cli-v0.1.9",
         "itstheilya/virtari-ui/chip#cli-v0.1.9",
         "itstheilya/virtari-ui/code#cli-v0.1.9",

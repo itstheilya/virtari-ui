@@ -1,4 +1,4 @@
-import type { ChartFormat } from "@virtari-packages/charts-core";
+import type { ChartFormat } from "@virtari-packages/native-charts-core";
 import { Surface, readableText, useTheme, type SurfaceProps } from "@virtari-packages/native-core";
 import { Button } from "@virtari-packages/native-button";
 import { Icon } from "@virtari-packages/native-icons";

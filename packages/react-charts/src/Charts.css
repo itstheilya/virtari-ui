@@ -332,7 +332,8 @@
   .vds-chart-funnel li:first-child > .vds-chart-funnel-stage { padding-inline-start: 0; }
   .vds-chart-funnel[data-upright] li:first-child > .vds-chart-funnel-stage { padding-inline-start: var(--vds-space-3); }
   .vds-chart-funnel-name { grid-column: 1 / -1; overflow: hidden; color: var(--chart-text-muted); text-overflow: ellipsis; white-space: nowrap; }
-  .vds-chart-funnel-value { font-size: var(--vds-text-lg); font-weight: var(--vds-font-weight-semibold); font-variant-numeric: tabular-nums; }
+  .vds-chart-funnel-stage > .vds-chart-caption { white-space: nowrap; }
+  .vds-chart-funnel-value { white-space: nowrap; font-size: var(--vds-text-lg); font-weight: var(--vds-font-weight-semibold); font-variant-numeric: tabular-nums; }
   .vds-chart-funnel-kept {
     position: absolute;
     inset-block-start: calc(50% + 26px);
@@ -412,6 +413,9 @@
       content: "";
       position: absolute;
       inset: 0;
+      margin: auto;
+      block-size: 100%;
+      aspect-ratio: 1;
       border-radius: inherit;
       background: var(--vds-color-chart-1);
       scale: max(var(--_size), 0.08);

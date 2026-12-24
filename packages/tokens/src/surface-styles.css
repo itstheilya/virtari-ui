@@ -9,7 +9,7 @@
    *   bordered      lines: one fill everywhere, step 6 on containers, neutral-a9 on controls
    *   elevated      shadow: light canvas one step darker than cards; dark lifts the surface
    *   glass         blur: translucent neutral at 72% (82% on overlays) over the app backdrop
-   *   liquid-glass  only navigation and overlays are glass (66%); content stays tonal
+   *   liquid-glass  everything is glass: navigation and overlays (66%), surfaces (72%), controls
    *
    * A mode is inherited as numbers, not as resolved colors, so a nested
    * [data-theme] re-resolves every role against its own palette. Exactly one
@@ -30,12 +30,14 @@
   }
   :root {
     --_vds-field-strong: 0;
+    --_vds-rim-light: 0.9;
+    --_vds-liquid-tone: contrast(0.22) brightness(1.7);
     /* Compresses whatever is behind glass towards the theme's own lightness, so
        text on it keeps its contrast over any content. */
     --vds-glass-tone: contrast(0.35) brightness(1.4);
   }
-  [data-theme="light"] { --vds-glass-tone: contrast(0.35) brightness(1.4); }
-  [data-theme="dark"], [data-theme="dark-oled"] { --vds-glass-tone: contrast(0.35) brightness(0.3); }
+  [data-theme="light"] { --vds-glass-tone: contrast(0.35) brightness(1.4); --_vds-liquid-tone: contrast(0.22) brightness(1.7); --_vds-rim-light: 0.9; }
+  [data-theme="dark"], [data-theme="dark-oled"] { --vds-glass-tone: contrast(0.35) brightness(0.3); --_vds-liquid-tone: contrast(0.35) brightness(0.3); --_vds-rim-light: 0.38; }
   [data-surface-style="bordered"] {
     --_vds-surface-bordered: 1;
     --_vds-surface-elevated: 0;
@@ -78,13 +80,31 @@
     --_vds-surface-glass: 0;
     --_vds-surface-liquid: 1;
     --_vds-surface-glass-fallback: 0;
-    /* Content stays solid: only navigation and overlays take the backdrop. */
-    --vds-surface-backdrop: none;
-    --vds-navigation-backdrop: blur(28px) saturate(1.8) var(--vds-glass-tone);
-    --vds-overlay-backdrop: blur(28px) saturate(1.8) var(--vds-glass-tone);
+    /* Controls are glass too. The numbers inherit, so a component only mixes
+       them into its own fill and never asks which mode is on:
+         background: color-mix(in oklch, <fill> var(--vds-control-fill), transparent);
+       A surface that is blurred itself sets --vds-control-backdrop: none for
+       its content, because blur inside blur costs a lot and shows nothing. */
+    --vds-control-fill: 55%;
+    --vds-control-solid-fill: 86%;
+    --vds-control-backdrop: blur(6px) saturate(2) var(--_vds-liquid-tone);
+    --vds-control-rim:
+      inset 1px 1px 0.5px -0.5px rgb(255 255 255 / var(--_vds-rim-light)),
+      inset -1px -1px 0.5px -0.5px rgb(255 255 255 / calc(var(--_vds-rim-light) * 0.6)),
+      inset 0 0 8px 0 rgb(255 255 255 / calc(var(--_vds-rim-light) * 0.2)),
+      0 1px 3px 0 rgb(0 0 0 / 0.1);
+    --vds-surface-backdrop: blur(16px) saturate(1.8) var(--_vds-liquid-tone);
+    --vds-navigation-backdrop: blur(20px) saturate(1.8) var(--_vds-liquid-tone);
+    --vds-overlay-backdrop: blur(20px) saturate(1.8) var(--_vds-liquid-tone);
     --vds-surface-rim:
       inset 0 1px 0 0 var(--vds-color-glass-rim),
       inset 0 0 0 1px var(--vds-color-white-a2);
+  }
+  :root, [data-surface-style]:not([data-surface-style="liquid-glass"]) {
+    --vds-control-fill: 100%;
+    --vds-control-solid-fill: 100%;
+    --vds-control-backdrop: none;
+    --vds-control-rim: 0 0 0 0 transparent;
   }
   [data-field-tone="strong"] { --_vds-field-strong: 1; }
   [data-field-tone="default"] { --_vds-field-strong: 0; }
@@ -98,6 +118,10 @@
       --_vds-surface-glass: 0;
       --_vds-surface-liquid: 0;
       --_vds-surface-glass-fallback: 1;
+      --vds-control-fill: 100%;
+      --vds-control-solid-fill: 100%;
+      --vds-control-backdrop: none;
+      --vds-control-rim: 0 0 0 0 transparent;
       --vds-surface-backdrop: none;
       --vds-navigation-backdrop: none;
       --vds-overlay-backdrop: none;
@@ -110,6 +134,10 @@
       --_vds-surface-glass: 0;
       --_vds-surface-liquid: 0;
       --_vds-surface-glass-fallback: 1;
+      --vds-control-fill: 100%;
+      --vds-control-solid-fill: 100%;
+      --vds-control-backdrop: none;
+      --vds-control-rim: 0 0 0 0 transparent;
       --vds-surface-backdrop: none;
       --vds-navigation-backdrop: none;
       --vds-overlay-backdrop: none;
@@ -120,25 +148,25 @@
   :root, [data-theme], [data-surface-style], [data-field-tone] {
     /* Page background. App shells use this, not --vds-color-bg: elevated and
        glass need a canvas one step away from their surfaces. */
-    --vds-canvas-bg: color-mix(in oklch, var(--vds-color-mode-canvas-elevated) calc(var(--_vds-surface-elevated) * 100%), color-mix(in oklch, var(--vds-color-mode-canvas-glass) calc(var(--_vds-surface-glass) * 100%), var(--vds-color-bg)));
-    --vds-surface-bg: color-mix(in oklch, var(--vds-color-bg) calc(var(--_vds-surface-bordered) * 100%), color-mix(in oklch, var(--vds-color-mode-surface-elevated) calc(var(--_vds-surface-elevated) * 100%), color-mix(in oklch, var(--vds-color-glass) calc(var(--_vds-surface-glass) * 100%), var(--vds-color-surface-container-low))));
+    --vds-canvas-bg: color-mix(in oklch, var(--vds-color-mode-canvas-elevated) calc(var(--_vds-surface-elevated) * 100%), color-mix(in oklch, var(--vds-color-mode-canvas-glass) calc((var(--_vds-surface-glass) + var(--_vds-surface-liquid)) * 100%), var(--vds-color-bg)));
+    --vds-surface-bg: color-mix(in oklch, var(--vds-color-bg) calc(var(--_vds-surface-bordered) * 100%), color-mix(in oklch, var(--vds-color-mode-surface-elevated) calc(var(--_vds-surface-elevated) * 100%), color-mix(in oklch, var(--vds-color-glass) calc((var(--_vds-surface-glass) + var(--_vds-surface-liquid)) * 100%), var(--vds-color-surface-container-low))));
     --vds-navigation-bg: color-mix(in oklch, var(--vds-color-bg) calc(var(--_vds-surface-bordered) * 100%), color-mix(in oklch, var(--vds-color-mode-surface-elevated) calc(var(--_vds-surface-elevated) * 100%), color-mix(in oklch, var(--vds-color-glass) calc(var(--_vds-surface-glass) * 100%), color-mix(in oklch, var(--vds-color-glass-liquid) calc(var(--_vds-surface-liquid) * 100%), var(--vds-color-mode-nav-tonal)))));
     --vds-overlay-bg: color-mix(in oklch, var(--vds-color-mode-overlay-bordered) calc(var(--_vds-surface-bordered) * 100%), color-mix(in oklch, var(--vds-color-glass-thick) calc(var(--_vds-surface-glass) * 100%), color-mix(in oklch, var(--vds-color-glass-liquid) calc(var(--_vds-surface-liquid) * 100%), var(--vds-color-mode-overlay-solid))));
     /* Containers: step 6 in bordered (decorative, not a control boundary),
        a faint outline on glass, a hairline for elevated on OLED. */
-    --vds-surface-border: color-mix(in oklch, var(--vds-color-neutral-6) calc(var(--_vds-surface-bordered) * 100%), color-mix(in oklch, var(--vds-color-neutral-a3) calc(var(--_vds-surface-glass) * 100%), color-mix(in oklch, var(--vds-color-mode-elevated-outline) calc(var(--_vds-surface-elevated) * 100%), color-mix(in oklch, var(--vds-color-neutral-6) calc(var(--_vds-surface-glass-fallback) * 100%), transparent))));
+    --vds-surface-border: color-mix(in oklch, var(--vds-color-neutral-6) calc(var(--_vds-surface-bordered) * 100%), color-mix(in oklch, var(--vds-color-neutral-a3) calc((var(--_vds-surface-glass) + var(--_vds-surface-liquid)) * 100%), color-mix(in oklch, var(--vds-color-mode-elevated-outline) calc(var(--_vds-surface-elevated) * 100%), color-mix(in oklch, var(--vds-color-neutral-6) calc(var(--_vds-surface-glass-fallback) * 100%), transparent))));
     --vds-navigation-border: color-mix(in oklch, var(--vds-color-neutral-6) calc(var(--_vds-surface-bordered) * 100%), color-mix(in oklch, var(--vds-color-neutral-a3) calc(var(--_vds-surface-glass) * 100%), color-mix(in oklch, var(--vds-color-neutral-a3) calc(var(--_vds-surface-liquid) * 100%), color-mix(in oklch, var(--vds-color-mode-elevated-outline) calc(var(--_vds-surface-elevated) * 100%), color-mix(in oklch, var(--vds-color-neutral-6) calc(var(--_vds-surface-glass-fallback) * 100%), transparent)))));
     --vds-overlay-border: color-mix(in oklch, var(--vds-color-neutral-6) calc(var(--_vds-surface-bordered) * 100%), color-mix(in oklch, var(--vds-color-neutral-a3) calc(var(--_vds-surface-glass) * 100%), color-mix(in oklch, var(--vds-color-neutral-a3) calc(var(--_vds-surface-liquid) * 100%), color-mix(in oklch, var(--vds-color-neutral-6) calc(var(--_vds-surface-glass-fallback) * 100%), var(--vds-color-neutral-a3)))));
 
-    --vds-field-rest-bg: color-mix(in oklch, var(--vds-color-bg) calc(var(--_vds-surface-bordered) * 100%), color-mix(in oklch, var(--vds-color-mode-field-elevated) calc(var(--_vds-surface-elevated) * 100%), color-mix(in oklch, var(--vds-color-neutral-a3) calc(var(--_vds-surface-glass) * 100%), var(--vds-color-surface-field))));
+    --vds-field-rest-bg: color-mix(in oklch, var(--vds-color-bg) calc(var(--_vds-surface-bordered) * 100%), color-mix(in oklch, var(--vds-color-mode-field-elevated) calc(var(--_vds-surface-elevated) * 100%), color-mix(in oklch, var(--vds-color-neutral-a3) calc(var(--_vds-surface-glass) * 100%), color-mix(in oklch, var(--vds-color-glass) calc(var(--_vds-surface-liquid) * 100%), var(--vds-color-surface-field)))));
     --vds-field-bg: color-mix(in oklch, var(--vds-color-neutral-a4) calc(var(--_vds-field-strong) * 100%), var(--vds-field-rest-bg));
     /* Every mode gives a field one boundary cue at 3:1 or better (WCAG 1.4.11):
-       a full border in bordered, a bottom line everywhere else. neutral-a9
+       a full border in bordered and on liquid glass, a bottom line everywhere else. neutral-a9
        measures 3.2:1 (light) to 4.5:1 (dark) on steps 1 to 4. */
-    --vds-field-border: color-mix(in oklch, var(--vds-color-neutral-a9) calc(var(--_vds-surface-bordered) * 100%), transparent);
-    --vds-field-border-hover: color-mix(in oklch, var(--vds-color-neutral-a10) calc(var(--_vds-surface-bordered) * 100%), transparent);
-    --vds-field-indicator: color-mix(in oklch, transparent calc(var(--_vds-surface-bordered) * 100%), var(--vds-color-neutral-a9));
-    --vds-field-indicator-hover: color-mix(in oklch, transparent calc(var(--_vds-surface-bordered) * 100%), var(--vds-color-neutral-a10));
+    --vds-field-border: color-mix(in oklch, var(--vds-color-neutral-a9) calc(var(--_vds-surface-bordered) * 100%), color-mix(in oklch, color-mix(in oklch, var(--vds-color-text-muted) 55%, var(--vds-color-border-interactive)) calc(var(--_vds-surface-liquid) * 100%), transparent));
+    --vds-field-border-hover: color-mix(in oklch, var(--vds-color-neutral-a10) calc(var(--_vds-surface-bordered) * 100%), color-mix(in oklch, var(--vds-color-text-muted) calc(var(--_vds-surface-liquid) * 100%), transparent));
+    --vds-field-indicator: color-mix(in oklch, transparent calc((var(--_vds-surface-bordered) + var(--_vds-surface-liquid)) * 100%), var(--vds-color-neutral-a9));
+    --vds-field-indicator-hover: color-mix(in oklch, transparent calc((var(--_vds-surface-bordered) + var(--_vds-surface-liquid)) * 100%), var(--vds-color-neutral-a10));
 
     /* Shadows are built from the flags so they re-resolve at a theme
        boundary too. An inactive layer has zero alpha. The inset layer is the
@@ -146,12 +174,18 @@
     --vds-surface-shadow:
       0 1px 3px 0 oklch(var(--vds-shadow-ink) / calc(0.1 * var(--vds-shadow-strength) * var(--_vds-surface-elevated))),
       0 1px 2px -1px oklch(var(--vds-shadow-ink) / calc(0.1 * var(--vds-shadow-strength) * var(--_vds-surface-elevated))),
-      0 6px 16px -4px oklch(var(--vds-shadow-ink) / calc(0.08 * var(--vds-shadow-strength) * var(--_vds-surface-glass))),
+      0 6px 16px -4px oklch(var(--vds-shadow-ink) / calc(0.08 * var(--vds-shadow-strength) * (var(--_vds-surface-glass) + var(--_vds-surface-liquid)))),
+      inset 1px 1px 0.5px -0.5px rgb(255 255 255 / calc(var(--_vds-rim-light) * var(--_vds-surface-liquid))),
+      inset -1px -1px 0.5px -0.5px rgb(255 255 255 / calc(var(--_vds-rim-light) * 0.6 * var(--_vds-surface-liquid))),
+      inset 0 0 8px 0 rgb(255 255 255 / calc(var(--_vds-rim-light) * 0.2 * var(--_vds-surface-liquid))),
       inset 0 1px 0 0 color-mix(in oklch, var(--vds-color-mode-elevated-highlight) calc(var(--_vds-surface-elevated) * 100%), color-mix(in oklch, var(--vds-color-glass-rim) calc(var(--_vds-surface-glass) * 100%), transparent));
     --vds-navigation-shadow:
       0 1px 2px 0 oklch(var(--vds-shadow-ink) / calc(0.05 * var(--vds-shadow-strength) * var(--_vds-surface-elevated))),
       0 6px 16px -4px oklch(var(--vds-shadow-ink) / calc(0.08 * var(--vds-shadow-strength) * var(--_vds-surface-glass))),
       0 12px 32px -8px oklch(var(--vds-shadow-ink) / calc(0.14 * var(--vds-shadow-strength) * var(--_vds-surface-liquid))),
+      inset 1px 1px 0.5px -0.5px rgb(255 255 255 / calc(var(--_vds-rim-light) * var(--_vds-surface-liquid))),
+      inset -1px -1px 0.5px -0.5px rgb(255 255 255 / calc(var(--_vds-rim-light) * 0.6 * var(--_vds-surface-liquid))),
+      inset 0 0 8px 0 rgb(255 255 255 / calc(var(--_vds-rim-light) * 0.2 * var(--_vds-surface-liquid))),
       inset 0 1px 0 0 color-mix(in oklch, var(--vds-color-mode-elevated-highlight) calc(var(--_vds-surface-elevated) * 100%), color-mix(in oklch, var(--vds-color-glass-rim) calc(var(--_vds-surface-glass) * 100%), color-mix(in oklch, var(--vds-color-glass-rim) calc(var(--_vds-surface-liquid) * 100%), transparent)));
     /* Overlays float over unknown content, so they keep a shadow in every
        mode: md in bordered, xl on liquid glass, lg otherwise. */
@@ -162,6 +196,9 @@
       0 2px 4px -2px oklch(var(--vds-shadow-ink) / calc(0.1 * var(--vds-shadow-strength) * var(--_vds-surface-bordered))),
       0 20px 25px -5px oklch(var(--vds-shadow-ink) / calc(0.1 * var(--vds-shadow-strength) * var(--_vds-surface-liquid))),
       0 8px 10px -6px oklch(var(--vds-shadow-ink) / calc(0.1 * var(--vds-shadow-strength) * var(--_vds-surface-liquid))),
+      inset 1px 1px 0.5px -0.5px rgb(255 255 255 / calc(var(--_vds-rim-light) * var(--_vds-surface-liquid))),
+      inset -1px -1px 0.5px -0.5px rgb(255 255 255 / calc(var(--_vds-rim-light) * 0.6 * var(--_vds-surface-liquid))),
+      inset 0 0 8px 0 rgb(255 255 255 / calc(var(--_vds-rim-light) * 0.2 * var(--_vds-surface-liquid))),
       inset 0 1px 0 0 color-mix(in oklch, var(--vds-color-mode-elevated-highlight) calc(var(--_vds-surface-elevated) * 100%), color-mix(in oklch, var(--vds-color-glass-rim) calc(var(--_vds-surface-glass) * 100%), color-mix(in oklch, var(--vds-color-glass-rim) calc(var(--_vds-surface-liquid) * 100%), transparent)));
     --vds-field-shadow: 0 1px 2px 0 oklch(var(--vds-shadow-ink) / calc(0.05 * var(--vds-shadow-strength) * var(--_vds-surface-elevated)));
   }

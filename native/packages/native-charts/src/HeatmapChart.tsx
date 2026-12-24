@@ -1,4 +1,4 @@
-import { createFormatter, heatLevel, type HeatCell } from "@virtari-packages/charts-core";
+import { createFormatter, heatLevel, type HeatCell } from "@virtari-packages/native-charts-core";
 import { springTo } from "@virtari-packages/native-utils";
 import { useEffect, useMemo, useState } from "react";
 import { PixelRatio, Text, View } from "react-native";

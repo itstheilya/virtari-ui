@@ -1,7 +1,7 @@
 import { useCallback, useId, useState, type ReactNode, type Ref } from "react";
 import {
   Platform, Pressable as RNPressable, StyleSheet, View,
-  type BlurEvent, type FocusEvent, type GestureResponderEvent, type LayoutChangeEvent, type PressableProps as RNPressableProps, type StyleProp, type ViewStyle,
+  type BlurEvent, type FocusEvent, type GestureResponderEvent, type KeyDownEvent, type LayoutChangeEvent, type PressableProps as RNPressableProps, type StyleProp, type ViewStyle,
 } from "react-native";
 import Animated, { useAnimatedStyle, useSharedValue } from "react-native-reanimated";
 import Svg, { Circle, Defs, RadialGradient, Stop } from "react-native-svg";
@@ -44,7 +44,7 @@ export interface PressableProps extends Omit<RNPressableProps, "style" | "childr
  */
 export function Pressable({
   scale = "none", light = false, radius = 0, ring, ringInset = false, asChild, disabled, hitSlop, style, children,
-  onPressIn, onPressOut, onHoverIn, onHoverOut, onFocus, onBlur, onLayout, accessibilityState, ref, ...props
+  onPressIn, onPressOut, onHoverIn, onHoverOut, onFocus, onBlur, onLayout, onKeyDown, accessibilityState, ref, ...props
 }: PressableProps) {
   const theme = useTheme();
   const reduced = useReducedMotion();
@@ -76,6 +76,14 @@ export function Pressable({
     const target = event.target as unknown as { matches?: (selector: string) => boolean };
     change({ focusVisible: Platform.OS !== "web" || (target.matches?.(":focus-visible") ?? true) });
   };
+  // React Native Web presses on Space only for buttons. Checkboxes, radios, switches and tabs need it too.
+  const pressOnSpace = (event: KeyDownEvent) => {
+    const { target, currentTarget } = event;
+    if (event.nativeEvent.key !== " " || target !== currentTarget || disabled || (props.role ?? props.accessibilityRole) === "button") return;
+    if (!(event.nativeEvent as { repeat?: boolean }).repeat) props.onPress?.(event as unknown as GestureResponderEvent);
+    // Last, because a press that is already prevented does nothing.
+    event.preventDefault();
+  };
   const layout = (event: LayoutChangeEvent) => {
     const { width, height } = event.nativeEvent.layout;
     setBox((now) => (now.width === width && now.height === height ? now : { width, height }));
@@ -91,6 +99,7 @@ export function Pressable({
 
   const shared = {
     ...props,
+    onKeyDown,
     disabled,
     hitSlop: hitSlop ?? (box.width ? { left: slack.x, right: slack.x, top: slack.y, bottom: slack.y } : undefined),
     accessibilityState: disabled ? { ...accessibilityState, disabled: true } : accessibilityState,
@@ -107,7 +116,7 @@ export function Pressable({
 
   if (asChild) return <Slot {...shared} ref={ref} style={[resolved, ringStyle]}>{body}</Slot>;
   return (
-    <AnimatedPressable {...shared} ref={ref} style={[{ borderRadius: radius }, resolved, ringStyle, scale === "none" ? null : transform]}>
+    <AnimatedPressable {...shared} onKeyDown={Platform.OS === "web" ? composeHandlers(onKeyDown, pressOnSpace) : onKeyDown} ref={ref} style={[{ borderRadius: radius }, resolved, ringStyle, scale === "none" ? null : transform]}>
       {light && spot ? (
         <Animated.View pointerEvents="none" style={[StyleSheet.absoluteFill, { borderRadius: radius, overflow: "hidden" }, glowing]}>
           <Svg width={reach * 2} height={reach * 2} style={{ position: "absolute", left: spot.x - reach, top: spot.y - reach }}>

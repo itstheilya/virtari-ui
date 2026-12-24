@@ -12,7 +12,6 @@ import fs from "node:fs";
 import path from "node:path";
 import { createRequire } from "node:module";
 import { fileURLToPath } from "node:url";
-import { applySlate } from "./slate.mjs";
 
 const native = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const args = process.argv.slice(2);
@@ -118,13 +117,12 @@ const colors = {}, palettes = {};
 for (const [scheme, map] of Object.entries(data.colors)) {
   colors[scheme] = {}; palettes[scheme] = {};
   for (const [name, value] of Object.entries(strip(map, "--vds-color-"))) {
+    if (/^(mode|glass)(-|$)/.test(name)) continue; // surfaces.ts resolves the surface modes
     const m = name.match(ramp);
     if (m) { if (/^a?([1-9]|1[0-2])$/.test(m[2])) (palettes[scheme][m[1]] ??= {})[m[2]] = value; }
     else colors[scheme][camel(name)] = value;
   }
 }
-// Until the web tokens carry the single gray scale, apply the same decision here.
-if (!names.includes("--vds-neutral-hue")) applySlate(colors, palettes);
 const lengths = data.lengths, raws = data.raws;
 const pick = (map, re, key = camel) => Object.fromEntries(Object.entries(map).filter(([k]) => re.test(k)).map(([k, v]) => [key(k.replace("--vds-", "")), v]));
 const num = (o) => Object.fromEntries(Object.entries(o).map(([k, v]) => [k, Number(v)]));

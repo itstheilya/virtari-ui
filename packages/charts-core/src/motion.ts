@@ -2,9 +2,9 @@
 
 /** The same springs as the `--vds-spring-*` tokens, as progress over their token duration. */
 const SPRINGS = {
-  settle: { omega: (2 * Math.PI) / 0.4, zeta: 0.85, seconds: 0.46 },
-  slide: { omega: 14, zeta: 0.75, seconds: 0.53 },
-  bud: { omega: 10.8, zeta: 0.75, seconds: 0.68 },
+  settle: { omega: 21, zeta: 0.84, seconds: 0.35 },
+  slide: { omega: 23, zeta: 0.82, seconds: 0.33 },
+  bud: { omega: 18, zeta: 0.7, seconds: 0.4 },
 } as const;
 
 export type ChartSpring = keyof typeof SPRINGS;
@@ -32,7 +32,7 @@ export function staggered(t: number, index: number, count: number, overlap = 0.5
 }
 
 /** Milliseconds. `enter` is the first draw, `update` a change of data, `glide` the tooltip and cursor. */
-export const CHART_MOTION = { enter: 900, update: 460, glide: 250 } as const;
+export const CHART_MOTION = { enter: 900, update: 350, glide: 190 } as const;
 
 export const mix = (from: number, to: number, t: number) => {
   "worklet";

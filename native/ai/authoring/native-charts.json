@@ -1,6 +1,6 @@
 {
   "id": "native-charts",
-  "category": "data-display",
+  "category": "data",
   "description": "Nineteen charts drawn with Skia: lines, bars, shares, flows, grids and live data, with the same props and look as the web pack.",
   "guidance": [
     "Pick by question. Change over time: LineChart, AreaChart or RangeChart. Comparison: BarChart or RankChart. Share of a whole: DonutChart, or TreemapChart past six parts. Progress: RingChart or GaugeChart. Steps that lose people: FunnelChart. Movement between places: SankeyChart. Patterns by day or hour: HeatmapChart. Uptime: StatusChart.",
@@ -18,5 +18,5 @@
     "Do not use color as the only difference between series. Name them, and use dashed for a forecast or an earlier period.",
     "Do not pass labels in English and leave the rest translated. Built-in words are props: names on StatusChart, labels on the others and tableToggle on ChartCard."
   ],
-  "related": ["native-surface", "native-text", "native-button"]
+  "related": ["native-card", "native-text", "native-segmented-control"]
 }

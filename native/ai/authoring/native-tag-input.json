@@ -1,0 +1,25 @@
+{
+  "id": "native-tag-input",
+  "category": "forms",
+  "description": "Text field that turns words into removable tags, with paste, validation and spoken feedback.",
+  "guidance": [
+    "Use value or defaultValue with onChange, which receives the whole new list. Return, a delimiter, or leaving the field adds what was typed. Delimiters are the Latin and the Persian comma by default.",
+    "Pasting a list adds every item in one change.",
+    "validate returns true, or a message that says what is wrong. A refused tag stays in the field. onInvalidTag reports it with the reason duplicate, limit or invalid. Show that as the error of the surrounding Field.",
+    "A duplicate makes the tag that is already there pulse. Any other refusal shakes the field. Every addition, removal and refusal is announced; translate the words with labels.",
+    "With maxTags, say the limit in the field's hint, such as 2 of 5.",
+    "Backspace in an empty field removes the last tag. Return on an empty field closes the keyboard.",
+    "Set keyboardType and autoCapitalize for what is being entered, such as an email address."
+  ],
+  "pitfalls": [
+    "The field does not suggest anything. Use a multiple Combobox when the choices are known.",
+    "The component shows no error text of its own.",
+    "Autocorrect is off by default so it does not change a tag. Turn it on with autoCorrect for ordinary words.",
+    "Tags cannot be edited or reordered in place."
+  ],
+  "related": [
+    "native-chip",
+    "native-fieldset",
+    "native-select"
+  ]
+}

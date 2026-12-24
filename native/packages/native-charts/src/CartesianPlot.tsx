@@ -1,6 +1,6 @@
 import {
   CHART_MARKS, CHART_MOTION, createFormatter, formatChange, relativeChange, seriesLabel, toNumber, type ChartFormat, type ChartRow, type ChartSeries,
-} from "@virtari-packages/charts-core";
+} from "@virtari-packages/native-charts-core";
 import { Surface, useTheme } from "@virtari-packages/native-core";
 import { fadeTo, springTo, useEvent } from "@virtari-packages/native-utils";
 import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from "react";

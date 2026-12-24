@@ -1,4 +1,4 @@
-import { CHART_MARKS, createFormatter, describeSeries, toNumber, type ChartRow, type ChartSeries } from "@virtari-packages/charts-core";
+import { CHART_MARKS, createFormatter, describeSeries, toNumber, type ChartRow, type ChartSeries } from "@virtari-packages/native-charts-core";
 import { useEffect, useMemo, useRef } from "react";
 import { CartesianPlot, extentOf, seriesRows, seriesTable, type AxisOptions, type ChartGoal, type Plot } from "./CartesianPlot";
 import { ChartFrame, type ChartBaseProps, type FrameState } from "./ChartFrame";

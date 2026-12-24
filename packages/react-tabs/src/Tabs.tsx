@@ -1,7 +1,9 @@
 import { cn, controlText, useDirection } from "@virtari-packages/utils";
 import { useDirection as usePrimitiveDirection } from "@virtari-packages/primitives/direction";
 import {
+  useContext,
   useRef,
+  useState,
   type ComponentRef,
   type Ref,
   type RefObject,
@@ -11,6 +13,7 @@ import { useTabsIndicator } from "./use-tabs-indicator";
 import { useTabsDirection } from "./use-tabs-direction";
 import { useTabsSwipe } from "./use-tabs-swipe";
 import { useTabsAutoScroll } from "./use-tabs-auto-scroll";
+import { TabsLinkContext, type TabsLink } from "./tabs-link";
 import {
   useResponsiveOrientation,
   type TabsOrientation,
@@ -77,6 +80,7 @@ export function Tabs({
     collapseAt,
   );
 
+  const [link] = useState<TabsLink>(() => ({ indicator: null, panels: null }));
   useTabsDirection(rootRef);
   useTabsSwipe(rootRef, {
     enabled: swipeable && effectiveOrientation === "horizontal",
@@ -85,13 +89,15 @@ export function Tabs({
   });
 
   return (
-    <TabsPrimitive.Root
-      ref={mergeRefs(rootRef, ref, node => { parentRef.current = node?.parentElement ?? null; })}
-      dir={direction}
-      orientation={effectiveOrientation}
-      className={cn("vds-tabs", className)}
-      {...props}
-    />
+    <TabsLinkContext.Provider value={link}>
+      <TabsPrimitive.Root
+        ref={mergeRefs(rootRef, ref, node => { parentRef.current = node?.parentElement ?? null; })}
+        dir={direction}
+        orientation={effectiveOrientation}
+        className={cn("vds-tabs", className)}
+        {...props}
+      />
+    </TabsLinkContext.Provider>
   );
 }
 
@@ -102,6 +108,9 @@ export interface TabsListProps
   size?: TabsSize;
   fullWidth?: boolean;
   animatedIndicator?: boolean;
+  /** Hold the active tab (with a mouse, any tab) and drag the selection to
+   *  another one. Needs `animatedIndicator`. Default `true`. */
+  draggableIndicator?: boolean;
   /** When the list overflows, auto-scroll the active trigger into view
    *  (centered) so it's never clipped. Default `true`. */
   autoScroll?: boolean;
@@ -114,12 +123,13 @@ export function TabsList({
   size = "md",
   fullWidth,
   animatedIndicator = true,
+  draggableIndicator = true,
   autoScroll = true,
   ref,
   ...props
 }: TabsListProps) {
   const innerRef = useRef<ComponentRef<typeof TabsPrimitive.List>>(null);
-  useTabsIndicator(innerRef, animatedIndicator);
+  useTabsIndicator(innerRef, animatedIndicator, draggableIndicator, useContext(TabsLinkContext));
   useTabsAutoScroll(innerRef, autoScroll);
 
   return (

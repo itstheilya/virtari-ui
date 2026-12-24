@@ -49,3 +49,7 @@ Open `/tests/form-geometry.html`. The fixture automatically checks seven sizes, 
 - `/tests/button-composition.html`: 169 checks for mixed icon/text spacing, section slots, icon-only geometry, linked/loading/disabled composition, refs and event handlers across eight sizes and both directions.
 - `/tests/card-radius.html`: 36 checks for nested surface tones and radii, scoped radius modes, live padding changes and transformed ancestors.
 - `/tests/stack-spacing.html`: 64 checks for mixed fields, hidden native form controls, recursive layouts and independently spaced nested Stacks in LTR/RTL.
+
+## Charts
+
+`/tests/charts-quality.html` shows every chart demo with fixed data. Combine `?theme=light|dark|dark-oled`, `&surface=tonal|bordered|elevated|glass|liquid-glass`, `&dir=rtl` and `&only=line,area` to check one state at a time. Try hover, dragging across the revenue chart, arrow keys inside a focused plot, legend toggles, the table view and reduced motion.

@@ -1,4 +1,4 @@
-import { CHART_MARKS, polar } from "@virtari-packages/charts-core";
+import { CHART_MARKS, polar } from "@virtari-packages/native-charts-core";
 import { Skia, type SkPathBuilder } from "react-native-skia";
 
 export type ChartCurve = "smooth" | "straight" | "step";

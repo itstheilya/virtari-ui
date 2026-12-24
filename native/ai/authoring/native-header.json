@@ -1,0 +1,29 @@
+{
+  "id": "native-header",
+  "category": "layout",
+  "description": "App bar with rows for actions, titles and filters, a large title that collapses on scroll, and rows that hide or stay.",
+  "guidance": [
+    "Place HeaderMain with HeaderStart, HeaderCenter and HeaderEnd in a Header. Add center to keep the title in the middle however wide the ends are.",
+    "Without scroll the header is an ordinary block above the content.",
+    "To react to scrolling, call useHeaderScroll(), spread scrollProps on an Animated.ScrollView or Animated.FlatList, pass the result as scroll, and render the Header after the scroller. It then floats above it, which glass needs.",
+    "With scroll, each row has a sticky mode: none scrolls away, always stays, smart returns on the way up, collapse folds past collapseAt.",
+    "For the iOS pattern use HeaderMain sticky=\"always\" with a HeaderTitle, and a HeaderLargeTitle with the same words. The small title fades in when the large one has left.",
+    "transparent=\"at-top\" keeps the header clear until the page moves under it.",
+    "It pads the status bar by itself. Set safeArea={false} inside a safe area view."
+  ],
+  "pitfalls": [
+    "sticky defaults to none, as on the web, so with scroll a bar that should stay needs sticky=\"always\".",
+    "useHeaderScroll needs an animated scroller from Reanimated. The plain ScrollView does not accept its onScroll.",
+    "scrollProps sets contentContainerStyle. If you have your own, add paddingTop: scroll.height to it. For pull to refresh, set progressViewOffset to scroll.height.",
+    "The parent must fill the screen, because the floating header is positioned in it.",
+    "Rows are clear and the Header paints the surface. background on a row paints over it.",
+    "With transparent=\"at-top\" on liquid glass, use default text and icons in the bar. Muted ink is not raised to full contrast there.",
+    "Focus does not bring back a hidden row, but nothing in it can be focused or read."
+  ],
+  "related": [
+    "native-sidebar",
+    "native-nav",
+    "native-button",
+    "native-bottom-nav"
+  ]
+}

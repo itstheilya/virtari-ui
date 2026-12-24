@@ -275,7 +275,7 @@ export default function PressSection() {
 
   return (
     <>
-      <Demo title="Button" hint="Press near an edge, hold, then drag away and let go." spec="Light 240 ms in, 420 ms out from the pointer. Scale 0.96, press spring 590 ms. Pull up to 10 px, gel spring back.">
+      <Demo title="Button" hint="Press near an edge, hold, then drag away and let go." spec="Down: scale 0.96, quick spring, 190 ms. Up: press spring, 340 ms. Light 120 ms in, 320 ms out. Pull up to 10 px, gel spring back. In Liquid the light flashes, then dims to 16% while held.">
         <div className="lab-press-row">
           <Button size="lg">Create task</Button>
           <Button size="lg" variant="soft">Share note</Button>
@@ -286,11 +286,11 @@ export default function PressSection() {
         </div>
       </Demo>
 
-      <Demo title="Action button" hint="Save the note. The button closes around the spinner and opens on the result." spec="Width on the settle spring, 460 ms. Label from scale 0.9 and 4 px blur, 200 ms.">
+      <Demo title="Action button" hint="Save the note. The button closes around the spinner and opens on the result." spec="Width on the settle spring, 350 ms. Label from scale 0.9 and 4 px blur, 200 ms.">
         <ActionButton onAction={() => wait(1300)} done={<><IconCheck aria-hidden /> Saved</>}>Save changes</ActionButton>
       </Demo>
 
-      <Demo title="Button group" hint="Press and drag a joined button: the whole group follows." spec="Joined: one body, scale 0.98, pulled together. Spaced: each button on its own.">
+      <Demo title="Button group" hint="Press and drag a joined button: the whole group follows." spec="Joined: one body and one glass, scale 0.98, 190 ms down, 340 ms up. Spaced: each button on its own.">
         <div className="lab-press-row">
           <ButtonGroup attached variant="outline" aria-label="Task view">
             <Button>Day</Button>
@@ -305,11 +305,11 @@ export default function PressSection() {
         </div>
       </Demo>
 
-      <Demo wide title="Slide to confirm" hint="Drag the thumb to the end and let go. Let go early and it springs back. With a keyboard, use the arrow keys or End." spec="Drag spring while held, slide spring 530 ms home, 12 px rubber band at the ends, confirms from 90%.">
+      <Demo wide title="Slide to confirm" hint="Drag the thumb to the end and let go. Let go early and it springs back. With a keyboard, use the arrow keys or End." spec="Drag spring while held, slide spring 330 ms home, 12 px rubber band at the ends, confirms from 90%.">
         <SlideToConfirm label="Slide to send $240" pendingLabel="Sending" successLabel="Sent to Mina" onConfirm={() => wait(1300)} />
       </Demo>
 
-      <Demo title="Toggle and icon button" hint="Switch text styles on and off." spec="Toggle scale 0.95, icon button scale 0.92, press spring 590 ms.">
+      <Demo title="Toggle and icon button" hint="Switch text styles on and off." spec="Toggle scale 0.95, icon button scale 0.92. 190 ms down, 340 ms up.">
         <Toggle aria-label="Bold" defaultPressed><IconBold aria-hidden /></Toggle>
         <Toggle aria-label="Italic"><IconItalic aria-hidden /></Toggle>
         <Toggle aria-label="Underline"><IconUnderline aria-hidden /></Toggle>
@@ -317,18 +317,18 @@ export default function PressSection() {
         <Button iconOnly variant="soft" aria-label="Notifications"><IconBell aria-hidden /></Button>
       </Demo>
 
-      <Demo title="Copy button" hint="Copy the wallet address, then watch the icon return." spec="Icons cross over in 200 ms: scale 0.25, 4 px blur.">
+      <Demo title="Copy button" hint="Copy the wallet address, then watch the icon return." spec="Old icon out in 100 ms, new icon in over 200 ms: scale 0.25, 4 px blur.">
         <span className="lab-press-address"><code>vt1q8f…27ke</code><CopyButton text="vt1q8fx0m4s92u6d27ke" copyLabel="Copy wallet address" /></span>
         <CopyButton variant="soft" copyButtonSize="md" label="Copy link" copiedLabel="Copied" text="https://example.com/notes/42" />
       </Demo>
 
-      <Demo title="Badge count" hint="Receive a message or read one." spec="New number rolls 0.7 em, slide spring 530 ms. Old number leaves in 200 ms.">
+      <Demo title="Badge count" hint="Receive a message or read one." spec="New number rolls 0.7 em, slide spring 330 ms. Old number leaves in 100 ms.">
         <span className="lab-press-inbox"><span className="vds-control-text">Inbox</span><Badge variant="solid" size="lg">{unread}</Badge></span>
         <Button variant="soft" onClick={() => setUnread((n) => n + 1)}>Receive</Button>
         <Button variant="outline" disabled={unread === 0} onClick={() => setUnread((n) => Math.max(0, n - 1))}>Read one</Button>
       </Demo>
 
-      <Demo wide title="Card" hint="Press a card anywhere. The button inside keeps its own press." spec="Scale 0.985, press spring 590 ms. Light 240 ms in, 420 ms out. Never pulled.">
+      <Demo wide title="Card" hint="Press a card anywhere. The button inside keeps its own press." spec="Scale 0.985, 190 ms down, 340 ms up. Light 120 ms in, 320 ms out. Never pulled.">
         {[["Rent and bills", "Next payment on 1 January"], ["Trip to Lisbon", "Saved $1,120 of $2,000"]].map(([title, note]) => (
           <Card
             key={title} interactive className="lab-press-card" role="button" tabIndex={0} aria-pressed={open === title}
@@ -345,11 +345,11 @@ export default function PressSection() {
         </Card>
       </Demo>
 
-      <Demo title="Chips" hint="Add a tag, then remove one from the middle." spec="In: scale 0.6 to 1, bud spring 680 ms. Out: 160 ms. Neighbors move on the settle spring, 460 ms.">
+      <Demo title="Chips" hint="Add a tag, then remove one from the middle." spec="In: scale 0.6 to 1, bud spring 400 ms. Out: 120 ms. Neighbors move on the settle spring, 350 ms.">
         <TagList />
       </Demo>
 
-      <Demo title="Avatar" hint="Load the picture in place of the initials." spec="Scale 1.08 to 1 and 4 px blur to none, 300 ms.">
+      <Demo title="Avatar" hint="Load the picture in place of the initials." spec="Scale 1.08 to 1 and 4 px blur to none, 200 ms.">
         <Avatar size="xl" fallback="MR" alt="Mina Rad" src={picture ? PORTRAIT : undefined} />
         <Button variant="soft" onClick={() => setPicture((on) => !on)}>{picture ? "Show initials" : "Load picture"}</Button>
       </Demo>

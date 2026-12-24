@@ -16,7 +16,7 @@ export function usePagesMotion(listRef: RefObject<HTMLUListElement | null>, page
     if (!list) return;
     const css = getComputedStyle(list);
     const token = (name: string, fallback: string) => css.getPropertyValue(name).trim() || fallback;
-    const duration = parseFloat(token("--vds-spring-settle-duration", "460"));
+    const duration = parseFloat(token("--vds-spring-settle-duration", "350"));
     const easing = token("--vds-spring-settle", "ease-out");
     const moves = shown.current !== null && !prefersReducedMotion() && duration > 0 && !!list.animate;
 
@@ -29,7 +29,7 @@ export function usePagesMotion(listRef: RefObject<HTMLUListElement | null>, page
       if (!moves || item.contains(active)) continue;
       const was = before.get(item);
       if (was === undefined) {
-        item.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 200, easing: "ease-out" });
+        item.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 150, easing: "ease-out" });
       } else if (was !== x) {
         item.animate([{ translate: `${was - x}px 0` }, { translate: "0 0" }], { duration, easing });
       }

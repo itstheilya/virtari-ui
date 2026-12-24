@@ -1,7 +1,7 @@
 import { Children, Fragment, createContext, isValidElement, useContext, type ReactNode, type Ref } from "react";
-import { Text as RNText, type StyleProp, type TextProps, type TextStyle } from "react-native";
+import { I18nManager, Platform, Text as RNText, type StyleProp, type TextProps, type TextStyle } from "react-native";
 import type { TextRef } from "@virtari-packages/native-utils";
-import { useTheme } from "./theme";
+import { useDirection, useTheme } from "./theme";
 
 /**
  * React Native text does not inherit from views, so a component publishes the
@@ -23,7 +23,9 @@ export interface BaseTextProps extends TextProps {
 export function BaseText({ style, ...props }: BaseTextProps) {
   const theme = useTheme();
   const { color, text } = useContentStyle();
-  return <RNText {...props} style={[theme.type("base"), { color: color ?? theme.color.text }, text, style]} />;
+  // Text picks its side from its own letters, so the layout's side is spelled out. A right-to-left app swaps the two by itself.
+  const left = (useDirection() === "ltr") !== (Platform.OS !== "web" && I18nManager.isRTL);
+  return <RNText {...props} style={[theme.type("base"), { color: color ?? theme.color.text, textAlign: left ? "left" : "right" }, text, style]} />;
 }
 
 /** Wraps loose strings and numbers in `BaseText` and leaves elements alone, so `<Button>Save</Button>` works. */

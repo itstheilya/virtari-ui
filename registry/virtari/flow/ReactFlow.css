@@ -12,11 +12,14 @@
 
 @layer design-system.components {
   .vds-flow {
+    /* Not blurred itself: a blurred parent stops the controls and labels on it
+     * from blurring the graph under them. */
     inline-size: 100%;
     min-inline-size: 0;
     background:
       radial-gradient(circle at top, color-mix(in oklab, var(--vds-color-primary-solid) 9%, transparent), transparent 34%),
-      linear-gradient(180deg, color-mix(in oklab, var(--vds-color-surface) 94%, var(--vds-color-bg-subtle)), var(--vds-color-bg-subtle));
+      linear-gradient(180deg, color-mix(in oklab, color-mix(in oklab, var(--vds-color-surface) 94%, var(--vds-color-bg-subtle)) var(--vds-control-solid-fill, 100%), transparent), color-mix(in oklab, var(--vds-color-bg-subtle) var(--vds-control-solid-fill, 100%), transparent));
+    box-shadow: var(--vds-control-rim, 0 0 0 0 transparent);
     border-radius: var(--flow-radius);
     color: var(--vds-color-text);
     isolation: isolate;
@@ -60,8 +63,8 @@
     overflow: hidden;
     border: 1px solid var(--flow-border);
     border-radius: var(--flow-panel-radius);
-    background: color-mix(in oklab, var(--vds-color-surface) 90%, transparent);
-    box-shadow: var(--flow-shadow);
+    background: color-mix(in oklab, color-mix(in oklab, var(--vds-color-surface) 90%, transparent) var(--vds-control-fill, 100%), transparent);
+    box-shadow: var(--vds-control-rim, 0 0 0 0 transparent), var(--flow-shadow);
     backdrop-filter: blur(18px);
   }
 
@@ -72,8 +75,8 @@
     background: transparent;
     border: 0;
     transition:
-      color var(--vds-duration-fast, 160ms) ease,
-      background-color var(--vds-duration-fast, 160ms) ease;
+      color var(--vds-duration-fast, 100ms) var(--vds-ease-out, ease-out),
+      background-color var(--vds-duration-fast, 100ms) var(--vds-ease-out, ease-out);
   }
 
   .vds-flow .react-flow__controls-button:hover,
@@ -85,8 +88,8 @@
   .vds-flow .react-flow__minimap {
     border: 1px solid var(--flow-border);
     border-radius: var(--flow-panel-radius);
-    background: color-mix(in oklab, var(--vds-color-surface) 90%, transparent);
-    box-shadow: var(--flow-shadow);
+    background: color-mix(in oklab, color-mix(in oklab, var(--vds-color-surface) 90%, transparent) var(--vds-control-fill, 100%), transparent);
+    box-shadow: var(--vds-control-rim, 0 0 0 0 transparent), var(--flow-shadow);
     overflow: hidden;
     backdrop-filter: blur(18px);
   }
@@ -137,12 +140,12 @@
     );
     background:
       linear-gradient(180deg, color-mix(in oklab, var(--flow-surface-elevated) 74%, transparent), transparent 46%),
-      var(--flow-surface);
-    box-shadow: var(--flow-shadow);
+      color-mix(in oklab, var(--flow-surface) var(--vds-control-fill, 100%), transparent);
+    box-shadow: var(--vds-control-rim, 0 0 0 0 transparent), var(--flow-shadow);
     transition:
-      border-color var(--vds-duration-fast, 160ms) ease,
-      box-shadow var(--vds-duration-fast, 160ms) ease,
-      transform var(--vds-duration-fast, 160ms) ease;
+      border-color var(--vds-duration-fast, 100ms) var(--vds-ease-out, ease-out),
+      box-shadow var(--vds-duration-fast, 100ms) var(--vds-ease-out, ease-out),
+      transform var(--vds-spring-quick-duration, 190ms) var(--vds-spring-quick, ease-out);
   }
 
   .vds-flow-node[data-tone="primary"] {
@@ -196,8 +199,8 @@
 
   .vds-flow-node[data-selected] {
     border-color: color-mix(in oklab, var(--_flow-tone, var(--vds-color-primary-solid)) 58%, white 18%);
-    background: var(--flow-surface-selected);
-    box-shadow: var(--flow-shadow-selected);
+    background: color-mix(in oklab, var(--flow-surface-selected) var(--vds-control-fill, 100%), transparent);
+    box-shadow: var(--vds-control-rim, 0 0 0 0 transparent), var(--flow-shadow-selected);
     transform: translateY(-1px);
   }
 
@@ -287,8 +290,8 @@
     background: var(--_flow-tone, var(--vds-color-primary-solid));
     box-shadow: var(--flow-handle-ring);
     transition:
-      scale var(--vds-duration-fast, 160ms) ease,
-      box-shadow var(--vds-duration-fast, 160ms) ease;
+      scale var(--vds-spring-press-duration, 340ms) var(--vds-spring-press, ease-out),
+      box-shadow var(--vds-duration-fast, 100ms) var(--vds-ease-out, ease-out);
   }
 
   .vds-flow-handle:hover,
@@ -339,11 +342,11 @@
     padding: 0.35rem 0.55rem;
     border: 1px solid var(--flow-label-border);
     border-radius: var(--vds-radius-full);
-    background: var(--flow-label-bg);
+    background: color-mix(in oklab, var(--flow-label-bg) var(--vds-control-fill, 100%), transparent);
     color: var(--vds-color-text);
     font-size: var(--vds-text-xs);
     font-weight: var(--vds-font-weight-semibold);
-    box-shadow: var(--flow-label-shadow);
+    box-shadow: var(--vds-control-rim, 0 0 0 0 transparent), var(--flow-label-shadow);
     backdrop-filter: blur(10px);
   }
 

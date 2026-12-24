@@ -1,10 +1,13 @@
 /*
  * A held pointer drags the selection between items. It follows the pointer and
- * lands on the nearest enabled item, which is then clicked, so the item's own
- * handlers, form value and navigation run as for any click. A plain click and
- * the keyboard never come through here.
+ * lands on the nearest enabled item, which is then chosen as a click would
+ * choose it, so the item's own handlers, form value and navigation run. A
+ * plain click and the keyboard never come through here.
+ *
+ * While it lasts the host carries `data-held` (the selection is pressed) and
+ * `data-dragging` (it moves), and the item under it `data-drag-over`.
  */
-import { rubberBand } from "./spring";
+import { animateFrames, rubberBand } from "./spring";
 import type { Travel, TravelBox } from "./travel";
 
 export interface DragSelectionOptions {
@@ -16,6 +19,8 @@ export interface DragSelectionOptions {
   vertical: () => boolean;
   /** Put the selection back on the selected item. */
   settle: () => void;
+  /** Choose an item. Focuses and clicks it by default. */
+  choose?: (item: HTMLElement) => void;
   /** How far it can be pulled past the first and last item (px). */
   give: number;
 }
@@ -24,30 +29,61 @@ export interface DragSelectionOptions {
 const SLOP = 4;
 /** Let go this far off the row, the drag is called off. */
 const ESCAPE = 64;
+/** A flick coasts on for this long (s), one item at most. */
+const COAST = 0.12;
+/** Its speed is read over this much of the end of the drag (ms). */
+const RECENT = 80;
+/** Held this near the edge of a row that scrolls (px), the row moves on, this fast (px/s). */
+const EDGE = 32;
+const SCROLL = 720;
 
 const isOff = (el: HTMLElement) => el.matches(":disabled, [aria-disabled='true'], [data-disabled]");
 
+const click = (item: HTMLElement) => {
+  item.focus({ preventScroll: true });
+  item.click();
+};
+
 export function dragSelection(host: HTMLElement, travel: Travel, options: DragSelectionOptions): () => void {
-  let press: { id: number; x: number; y: number; item: HTMLElement; from: number; dragged: boolean } | null = null;
+  let press: { id: number; item: HTMLElement; start: number; from: number; dragged: boolean } | null = null;
+  /** Where the pointer is along the row, and where the selection is taken. */
+  let pointer = 0;
+  let at = 0;
+  let trail: { t: number; p: number }[] = [];
   let over: HTMLElement | null = null;
   let swallow = false;
+  let halt: (() => void) | null = null;
 
-  const nearest = (e: PointerEvent) => {
-    const vertical = options.vertical();
-    let best: HTMLElement | null = null;
-    let least = Infinity;
-    for (const item of options.items()) {
-      if (isOff(item)) continue;
-      const r = item.getBoundingClientRect();
-      const way = vertical ? Math.max(r.top - e.clientY, e.clientY - r.bottom, 0) : Math.max(r.left - e.clientX, e.clientX - r.right, 0);
-      if (way < least) [best, least] = [item, way];
-    }
-    return best;
+  const along = (e: PointerEvent) => (options.vertical() ? e.clientY : e.clientX);
+  const scrolled = () => (options.vertical() ? host.scrollTop : host.scrollLeft);
+  const span = (item: HTMLElement) => {
+    const box = options.boxOf(item);
+    const [low, size] = options.vertical() ? [box.y, box.h] : [box.x, box.w];
+    return { item, low, high: low + size, centre: low + size / 2 };
   };
+  /** The enabled items from left to right (or top to bottom), whichever way the text runs. */
+  const places = () => options.items().filter((el) => !isOff(el)).map(span).sort((a, b) => a.centre - b.centre);
+  const nearest = (spans: ReturnType<typeof places>, point: number) => {
+    const away = (s: (typeof spans)[number]) => Math.max(s.low - point, point - s.high, 0);
+    return spans.reduce((best, s) => (away(s) < away(best) ? s : best));
+  };
+  const mark = (item: HTMLElement | null) => {
+    if (item === over) return;
+    over?.removeAttribute("data-drag-over");
+    item?.setAttribute("data-drag-over", "");
+    over = item;
+  };
+
   const end = () => {
-    press = over = null;
+    press = null;
+    trail = [];
+    mark(null);
+    halt?.();
+    halt = null;
     host.removeAttribute("data-dragging");
+    host.removeAttribute("data-held");
     travel.lift(false);
+    host.removeEventListener("scroll", follow);
     window.removeEventListener("pointermove", move);
     window.removeEventListener("pointerup", up);
     window.removeEventListener("pointercancel", cancel);
@@ -75,40 +111,71 @@ export function dragSelection(host: HTMLElement, travel: Travel, options: DragSe
     if (!item || !selected || isOff(item)) return;
     // A finger drags only what it lands on: elsewhere the touch may be a scroll.
     if (e.pointerType === "touch" && (item !== selected || !host.hasAttribute("data-touch-drag"))) return;
-    const box = options.boxOf(item);
-    press = {
-      id: e.pointerId,
-      x: e.clientX,
-      y: e.clientY,
-      item,
-      from: options.vertical() ? box.y + box.h / 2 : box.x + box.w / 2,
-      dragged: false,
-    };
-    if (item === selected) travel.lift(true);
+    pointer = along(e);
+    // Measured in the row, so it holds while the row scrolls.
+    press = { id: e.pointerId, item, start: pointer + scrolled(), from: span(item).centre, dragged: false };
+    if (item === selected) {
+      host.setAttribute("data-held", "");
+      travel.lift(true);
+    }
     window.addEventListener("pointermove", move);
     window.addEventListener("pointerup", up);
     window.addEventListener("pointercancel", cancel);
     window.addEventListener("blur", cancel);
     window.addEventListener("keydown", key, true);
   };
+  const follow = () => {
+    const spans = places();
+    const first = spans[0];
+    const last = spans[spans.length - 1];
+    if (!press || !first || !last) return;
+    const wanted = press.from + pointer + scrolled() - press.start;
+    at = Math.min(last.centre, Math.max(first.centre, wanted));
+    mark(nearest(spans, at).item);
+    travel.follow(options.boxOf(over!), at + rubberBand(wanted - at, options.give), options.vertical());
+  };
+  /** Near the edge of a row that scrolls, the rest of the row comes to the pointer. */
+  const scrollOn = () => {
+    halt ??= animateFrames((dt) => {
+      const vertical = options.vertical();
+      const items = options.items().map((el) => el.getBoundingClientRect());
+      const r = host.getBoundingClientRect();
+      const [low, high] = vertical ? [r.top, r.bottom] : [r.left, r.right];
+      const before = low - Math.min(...items.map((b) => (vertical ? b.top : b.left)));
+      const after = Math.max(...items.map((b) => (vertical ? b.bottom : b.right))) - high;
+      const pull = Math.max(-1, Math.min(1, (Math.max(0, pointer - high + EDGE) - Math.max(0, low + EDGE - pointer)) / EDGE));
+      const room = pull > 0 ? after : before;
+      if (!pull || room < 1) {
+        halt = null;
+        return false;
+      }
+      const by = Math.sign(pull) * Math.min(room, Math.max(1, Math.abs(pull) * SCROLL * dt));
+      host.scrollBy({ [vertical ? "top" : "left"]: by, behavior: "instant" });
+      return true;
+    });
+  };
   const move = (e: PointerEvent) => {
     if (!press || e.pointerId !== press.id) return;
-    const vertical = options.vertical();
-    const way = vertical ? e.clientY - press.y : e.clientX - press.x;
+    pointer = along(e);
     if (!press.dragged) {
-      if (Math.abs(way) < SLOP) return;
+      if (Math.abs(pointer + scrolled() - press.start) < SLOP) return;
       press.dragged = true;
+      host.setAttribute("data-held", "");
       host.setAttribute("data-dragging", "");
+      host.addEventListener("scroll", follow);
       travel.lift(true);
     }
-    over = nearest(e) ?? press.item;
-    const box = options.boxOf(over);
-    const ends = options.items().filter((el) => !isOff(el)).map(options.boxOf).map((b) => (vertical ? b.y + b.h / 2 : b.x + b.w / 2));
-    const low = Math.min(...ends);
-    const high = Math.max(...ends);
-    const at = press.from + way;
-    const kept = Math.min(high, Math.max(low, at));
-    travel.follow(box, kept + rubberBand(at - kept, options.give), vertical);
+    trail.push({ t: e.timeStamp, p: pointer });
+    while (trail.length > 2 && e.timeStamp - trail[0]!.t > RECENT) trail.shift();
+    follow();
+    scrollOn();
+  };
+  /** px/s at the end of the drag; none if the pointer had already stopped. */
+  const speed = (now: number) => {
+    const a = trail[0];
+    const b = trail[trail.length - 1];
+    if (!a || !b || b.t - a.t < 8 || now - b.t > RECENT) return 0;
+    return ((b.p - a.p) / (b.t - a.t)) * 1000;
   };
   const up = (e: PointerEvent) => {
     if (!press || e.pointerId !== press.id) return;
@@ -118,21 +185,24 @@ export function dragSelection(host: HTMLElement, travel: Travel, options: DragSe
     const off = options.vertical()
       ? Math.max(r.left - e.clientX, e.clientX - r.right)
       : Math.max(r.top - e.clientY, e.clientY - r.bottom);
-    const target = off > ESCAPE ? null : over;
+    let target: HTMLElement | null = null;
+    if (off <= ESCAPE) {
+      const spans = places();
+      const here = spans.findIndex((s) => s.item === over);
+      const there = spans.indexOf(nearest(spans, at + speed(e.timeStamp) * COAST));
+      target = spans[here + Math.sign(there - here)]?.item ?? null;
+    }
     end();
     // Let go inside the item it began on, the browser clicks it by itself.
     const native = target === item && item.contains(document.elementFromPoint(e.clientX, e.clientY));
     if (!native) {
       swallow = true;
-      if (target && target !== options.selected()) {
-        target.focus({ preventScroll: true });
-        target.click();
-      }
+      if (target && target !== options.selected()) (options.choose ?? click)(target);
     }
     // A frame later the new value is in, or the consumer has kept the old one.
     requestAnimationFrame(options.settle);
   };
-  const click = (e: MouseEvent) => {
+  const quiet = (e: MouseEvent) => {
     if (!swallow || !e.isTrusted || e.detail === 0) return;
     swallow = false;
     e.preventDefault();
@@ -144,12 +214,12 @@ export function dragSelection(host: HTMLElement, travel: Travel, options: DragSe
   };
 
   host.addEventListener("pointerdown", down);
-  host.addEventListener("click", click, true);
+  host.addEventListener("click", quiet, true);
   host.addEventListener("dragstart", dragstart);
   return () => {
     end();
     host.removeEventListener("pointerdown", down);
-    host.removeEventListener("click", click, true);
+    host.removeEventListener("click", quiet, true);
     host.removeEventListener("dragstart", dragstart);
   };
 }

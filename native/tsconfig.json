@@ -6,7 +6,7 @@
     "noEmit": true,
     "jsx": "react-jsx",
     "types": ["jest", "node"],
-    "paths": { "@virtari-packages/native-test": ["./test/index.tsx"], "@virtari-packages/native-*": ["./packages/native-*/src/index.ts"], "@virtari-packages/charts-core": ["../packages/charts-core/src/index.ts"] }
+    "paths": { "@virtari-packages/native-test": ["./test/index.tsx"], "@virtari-packages/native-*": ["./packages/native-*/src/index.ts"] }
   },
   "include": ["packages/*/src", "packages/*/test", "apps/example/index.ts", "apps/example/src", "test"]
 }

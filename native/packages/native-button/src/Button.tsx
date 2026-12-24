@@ -52,7 +52,7 @@ export function Button({
       accessibilityLabel={loading ? loadingText : accessibilityLabel}
       accessibilityState={{ ...accessibilityState, busy: loading }}
       disabled={disabled || loading}
-      scale={link ? "none" : icon ? "icon" : fullWidth ? "wide" : "control"}
+      scale={link || group?.attached ? "none" : icon ? "icon" : fullWidth ? "wide" : "control"}
       light={link ? false : buttonPaint(theme, color, variant, false).ink}
       radius={link ? theme.radius.xs : theme.radius.button}
       style={(state) => {

@@ -31,7 +31,7 @@ export function RadarChart({ data, axis, series, max, variant = "filled", grid =
       summary={describeSeries(data, axis, series, write)}
     >
       {(state) => (
-        <RechartsRadarChart responsive width="100%" height={height} data={data as ChartRow[]} outerRadius="80%" margin={{ top: 8, right: 8, bottom: 8, left: 8 }}>
+        <RechartsRadarChart responsive width="100%" height={height} data={data as ChartRow[]} outerRadius="72%" margin={{ top: 8, right: 8, bottom: 8, left: 8 }}>
           <PolarGrid gridType={grid} stroke="var(--vds-color-chart-grid)" />
           <PolarAngleAxis dataKey={axis} tickLine={false} axisLine={false} tick={{ fill: "var(--vds-color-text-muted)", fontSize: 12 }} />
           <PolarRadiusAxis domain={[0, max ?? "auto"]} tick={false} axisLine={false} tickCount={5} />

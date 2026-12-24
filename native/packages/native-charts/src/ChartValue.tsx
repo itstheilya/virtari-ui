@@ -1,4 +1,4 @@
-import { createFormatter, formatChange, type ChartFormat } from "@virtari-packages/charts-core";
+import { createFormatter, formatChange, type ChartFormat } from "@virtari-packages/native-charts-core";
 import { ContentStyleContext, directionProps, springLaws, useReducedMotion, useTheme } from "@virtari-packages/native-core";
 import { Icon } from "@virtari-packages/native-icons";
 import IconArrowDownRight from "@tabler/icons-react-native/IconArrowDownRight";

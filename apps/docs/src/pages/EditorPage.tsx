@@ -1,3 +1,4 @@
+import "@virtari-packages/react-editor/styles";
 import { CodeBlock as VirtariCodeBlock } from "@virtari-packages/react-code";
 import {
   startTransition,

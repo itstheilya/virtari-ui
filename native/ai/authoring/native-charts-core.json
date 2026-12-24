@@ -1,0 +1,17 @@
+{
+  "id": "native-charts-core",
+  "category": "foundation",
+  "description": "Chart types, number formats, springs, mark sizes and path geometry, the same as on the web.",
+  "guidance": [
+    "Apps rarely import this package. native-charts re-exports what a screen needs.",
+    "Use toCalendar to turn dated values into the rows, columns and cells of HeatmapChart.",
+    "For a chart of your own, take sizes from CHART_MARKS, durations from CHART_MOTION and easing from springEase so it matches the others."
+  ],
+  "pitfalls": [
+    "The source is copied from packages/charts-core of the web workspace. Change it there and run node scripts/build-charts-core.mjs."
+  ],
+  "related": [
+    "native-charts",
+    "native-tokens"
+  ]
+}

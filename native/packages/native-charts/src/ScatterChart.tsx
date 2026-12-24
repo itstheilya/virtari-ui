@@ -1,4 +1,4 @@
-import { CHART_MARKS, createFormatter, toNumber, type ChartFormat, type ChartRow, type ChartSeries } from "@virtari-packages/charts-core";
+import { CHART_MARKS, createFormatter, toNumber, type ChartFormat, type ChartRow, type ChartSeries } from "@virtari-packages/native-charts-core";
 import { fadeTo } from "@virtari-packages/native-utils";
 import { useEffect, useMemo } from "react";
 import { useDerivedValue, useSharedValue } from "react-native-reanimated";

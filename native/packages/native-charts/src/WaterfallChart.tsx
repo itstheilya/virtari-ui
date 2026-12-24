@@ -1,4 +1,4 @@
-import { createFormatter, toWaterfall, type ChartRow, type WaterfallStep } from "@virtari-packages/charts-core";
+import { createFormatter, toWaterfall, type ChartRow, type WaterfallStep } from "@virtari-packages/native-charts-core";
 import { useMemo } from "react";
 import { Text } from "react-native";
 import { DashPathEffect, Line, vec } from "react-native-skia";

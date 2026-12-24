@@ -24,7 +24,7 @@ export type { ActivePoint } from "./context";
 export type { ChartBaseProps } from "./ChartFrame";
 export type { AxisOptions, ChartGoal } from "./CartesianPlot";
 export type { BarVariant } from "./shapes";
-export { toCalendar } from "@virtari-packages/charts-core";
+export { toCalendar } from "@virtari-packages/native-charts-core";
 export type {
   CalendarDay, ChartColor, ChartFormat, ChartRow, ChartSeries, ChartSlice, HeatCell, SankeyLinkInput, SankeyNodeInput,
-} from "@virtari-packages/charts-core";
+} from "@virtari-packages/native-charts-core";

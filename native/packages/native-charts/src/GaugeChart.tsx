@@ -1,4 +1,4 @@
-import { createFormatter, polar, type ChartColor } from "@virtari-packages/charts-core";
+import { createFormatter, polar, type ChartColor } from "@virtari-packages/native-charts-core";
 import { springTo } from "@virtari-packages/native-utils";
 import { useEffect, useMemo, useState, type ReactNode } from "react";
 import { View } from "react-native";

@@ -11,12 +11,20 @@
     font-family: var(--data-table-font-family);
     font-size: var(--data-table-font-size);
     line-height: var(--data-table-line-height);
-    background-color: var(--data-table-bg);
+    /* Glass: the bands and rows on the shell add up to a calmer fill.
+       Pinned and sticky parts stay opaque, they cover what scrolls under them. */
+    background-color: color-mix(in oklch, var(--data-table-bg) var(--vds-control-fill, 100%), transparent);
+    -webkit-backdrop-filter: var(--vds-control-backdrop, none);
+    backdrop-filter: var(--vds-control-backdrop, none);
     border: var(--data-table-border-width) solid var(--vds-surface-border, var(--data-table-border-color));
     border-radius: var(--data-table-radius);
     overflow: clip;
     position: relative;
     box-shadow: var(--data-table-shadow);
+  }
+
+  .vds-data-table > * {
+    --vds-control-backdrop: none;
   }
 
   .vds-data-table-scroll-shell {
@@ -27,9 +35,10 @@
     min-block-size: 0;
   }
   .vds-data-table-sticky-header-rail {
-    background-color: var(--data-table-header-bg);
+    background-color: color-mix(in oklch, var(--data-table-header-bg) var(--vds-control-fill, 100%), transparent);
   }
   .vds-data-table-sticky-header-rail[data-sticky] {
+    background-color: var(--data-table-header-bg);
     position: sticky;
     inset-block-start: calc(
       var(--vds-sticky-top, 0px) +
@@ -89,7 +98,7 @@
 
   /* ───── Header group (sticky by default) ───────────────────── */
   .vds-data-table-header {
-    background-color: var(--data-table-header-bg);
+    background-color: color-mix(in oklch, var(--data-table-header-bg) var(--vds-control-fill, 100%), transparent);
   }
   .vds-data-table[data-sticky-header] .vds-data-table-header {
     z-index: 6;
@@ -179,12 +188,12 @@
 
   /* ───── Body / row / cell ──────────────────────────────────── */
   .vds-data-table-body {
-    background-color: var(--data-table-bg);
+    background-color: color-mix(in oklch, var(--data-table-bg) var(--vds-control-fill, 100%), transparent);
   }
 
   .vds-data-table-row {
     block-size: var(--data-table-row-height);
-    background-color: var(--data-table-row-bg);
+    background-color: color-mix(in oklch, var(--data-table-row-bg) var(--vds-control-fill, 100%), transparent);
     transition: background-color var(--data-table-transition-duration)
       var(--data-table-transition-easing);
   }
@@ -243,7 +252,7 @@
 
   /* ───── Footer ─────────────────────────────────────────────── */
   .vds-data-table-footer {
-    background-color: var(--data-table-footer-bg);
+    background-color: color-mix(in oklch, var(--data-table-footer-bg) var(--vds-control-fill, 100%), transparent);
   }
   .vds-data-table-footer[data-sticky] {
     z-index: 4;
@@ -308,7 +317,7 @@
     .vds-data-table-cell,
   .vds-data-table[data-interaction-mode="grid"]
     .vds-data-table-header-cell{
-    transition: box-shadow 180ms ease-out;
+    transition: box-shadow var(--vds-duration-fast, 100ms) var(--vds-ease-out, ease-out);
 
     @media (prefers-reduced-motion: reduce) {
       transition-duration: 0s;
@@ -345,7 +354,7 @@
     backdrop-filter: blur(2px);
     z-index: 4;
     pointer-events: all;
-    animation: vds-data-table-fade 200ms var(--vds-ease-out, ease-out);
+    animation: vds-data-table-fade 150ms var(--vds-ease-out, ease-out);
   }
   .vds-data-table-loading-label {
     color: var(--vds-color-text, #111827);
@@ -362,9 +371,10 @@
     padding-block: var(--vds-space-2, 0.5rem);
     border-block-end: var(--data-table-border-width) solid
       var(--data-table-border-color);
-    background-color: var(--data-table-bg);
+    background-color: color-mix(in oklch, var(--data-table-bg) var(--vds-control-fill, 100%), transparent);
   }
   .vds-data-table-toolbar[data-sticky] {
+    background-color: var(--data-table-bg);
     position: sticky;
     inset-block-start: calc(
       var(--vds-sticky-top, 0px) +
@@ -432,13 +442,13 @@
     font-family: inherit;
     font-size: var(--data-table-filter-font-size);
     color: var(--data-table-cell-color);
-    background-color: var(--data-table-filter-bg);
+    background-color: color-mix(in oklch, var(--data-table-filter-bg) var(--vds-control-fill, 100%), transparent);
     border: 1px solid var(--data-table-filter-border);
     border-radius: var(--data-table-filter-radius);
     outline: none;
     transition: border-color var(--data-table-transition-duration)
       var(--data-table-transition-easing),
-      box-shadow 180ms ease-out;
+      box-shadow var(--vds-duration-fast, 100ms) var(--vds-ease-out, ease-out);
     @media (prefers-reduced-motion: reduce) {
       transition-duration: 0s;
     }
@@ -521,7 +531,7 @@
     font: inherit;
     text-transform: inherit;
     letter-spacing: inherit;
-    transition: box-shadow 180ms ease-out;
+    transition: box-shadow var(--vds-duration-fast, 100ms) var(--vds-ease-out, ease-out);
     @media (prefers-reduced-motion: reduce) {
       transition-duration: 0s;
     }
@@ -586,7 +596,7 @@
   }
   .vds-data-table-resize-handle
     .vds-data-table-resize-handle-line{
-    transition: box-shadow 180ms ease-out;
+    transition: box-shadow var(--vds-duration-fast, 100ms) var(--vds-ease-out, ease-out);
 
     @media (prefers-reduced-motion: reduce) {
       transition-duration: 0s;
@@ -769,7 +779,7 @@
     cursor: pointer;
     transition: color var(--data-table-transition-duration)
       var(--data-table-transition-easing),
-      box-shadow 180ms ease-out;
+      box-shadow var(--vds-duration-fast, 100ms) var(--vds-ease-out, ease-out);
     @media (prefers-reduced-motion: reduce) {
       transition-duration: 0s;
     }
@@ -816,7 +826,7 @@
     min-inline-size: 8rem;
     block-size: var(--vds-size-sm, 2rem);
     padding-inline: var(--vds-space-2, 0.5rem);
-    background-color: var(--data-table-filter-bg);
+    background-color: color-mix(in oklch, var(--data-table-filter-bg) var(--vds-control-fill, 100%), transparent);
     border: 1px solid var(--data-table-filter-border);
     border-radius: var(--data-table-filter-radius);
     color: var(--data-table-cell-color);
@@ -849,7 +859,7 @@
     cursor: pointer;
     transition: background-color var(--data-table-transition-duration)
       var(--data-table-transition-easing),
-      box-shadow 180ms ease-out;
+      box-shadow var(--vds-duration-fast, 100ms) var(--vds-ease-out, ease-out);
     @media (prefers-reduced-motion: reduce) {
       transition-duration: 0s;
     }
@@ -939,7 +949,7 @@
     --vds-pagination-info-color: var(--data-table-footer-color);
     border-block-start: var(--data-table-border-width) solid
       var(--data-table-border-color);
-    background-color: var(--data-table-pagination-bg);
+    background-color: color-mix(in oklch, var(--data-table-pagination-bg) var(--vds-control-fill, 100%), transparent);
     color: var(--data-table-cell-color);
   }
   .vds-data-table-pagination[data-sticky] {
@@ -970,7 +980,7 @@
     cursor: pointer;
     transition: background-color var(--data-table-transition-duration)
       var(--data-table-transition-easing),
-      box-shadow 180ms ease-out;
+      box-shadow var(--vds-duration-fast, 100ms) var(--vds-ease-out, ease-out);
     @media (prefers-reduced-motion: reduce) {
       transition-duration: 0s;
     }
@@ -990,7 +1000,7 @@
     }
   }
   .vds-data-table-row-expand-icon {
-    transition: transform var(--vds-spring-press-duration, 590ms)
+    transition: transform var(--vds-spring-press-duration, 340ms)
       var(--vds-spring-press, ease-out);
   }
   .vds-data-table-row-expand-trigger[data-expanded]
@@ -1132,10 +1142,10 @@
     flex-direction: column;
     gap: var(--vds-space-3, 0.75rem);
     padding: var(--data-table-board-card-padding);
-    background-color: var(--data-table-board-card-bg);
+    background-color: color-mix(in oklch, var(--data-table-board-card-bg) var(--vds-control-fill, 100%), transparent);
     border: 1px solid var(--data-table-board-card-border);
     border-radius: var(--data-table-board-card-radius);
-    box-shadow: var(--data-table-board-card-shadow);
+    box-shadow: var(--vds-control-rim, 0 0 0 0 transparent), var(--data-table-board-card-shadow);
     transition:
       border-color var(--data-table-transition-duration)
         var(--data-table-transition-easing),
@@ -1144,7 +1154,7 @@
   }
   .vds-data-table-board-card[aria-selected="true"] {
     border-color: var(--vds-color-primary-solid, #6366f1);
-    background-color: var(--vds-color-primary-bg, #eef2ff);
+    background-color: color-mix(in oklch, var(--vds-color-primary-bg, #eef2ff) var(--vds-control-fill, 100%), transparent);
   }
   .vds-data-table-board-field {
     display: flex;
@@ -1187,10 +1197,10 @@
       var(--data-table-transition-easing);
   }
   .vds-data-table-list-item:hover {
-    background-color: var(--data-table-row-bg-hover);
+    background-color: color-mix(in oklch, var(--data-table-row-bg-hover) var(--vds-control-fill, 100%), transparent);
   }
   .vds-data-table-list-item[aria-selected="true"] {
-    background-color: var(--data-table-row-bg-selected);
+    background-color: color-mix(in oklch, var(--data-table-row-bg-selected) var(--vds-control-fill, 100%), transparent);
   }
   .vds-data-table-list-primary {
     flex: 0 1 14rem;
@@ -1234,8 +1244,8 @@
     background-color: var(--data-table-bulk-bg);
     border-block-start: 1px solid var(--data-table-bulk-border);
     animation:
-      vds-data-table-rise var(--vds-spring-settle-duration, 460ms) var(--vds-spring-settle, ease-out),
-      vds-data-table-fade 200ms var(--vds-ease-out, ease-out);
+      vds-data-table-rise var(--vds-spring-settle-duration, 350ms) var(--vds-spring-settle, ease-out),
+      vds-data-table-fade 150ms var(--vds-ease-out, ease-out);
   }
   /* `translate`, not `transform`: smart sticky bands own the latter. */
   @keyframes vds-data-table-rise {
@@ -1488,7 +1498,7 @@
     color: var(--vds-color-text-muted, #6b7280);
     border-radius: var(--vds-radius-action, var(--vds-radius-element, 0.375rem));
     cursor: pointer;
-    transition: box-shadow 180ms ease-out;
+    transition: box-shadow var(--vds-duration-fast, 100ms) var(--vds-ease-out, ease-out);
     @media (prefers-reduced-motion: reduce) {
       transition-duration: 0s;
     }
@@ -1578,7 +1588,7 @@
   .vds-data-table-filter-drawer-operator {
     all: unset;
     padding: 2px var(--vds-space-2, 0.5rem);
-    background-color: var(--vds-color-surface, #ffffff);
+    background-color: color-mix(in oklch, var(--vds-color-surface, #ffffff) var(--vds-control-fill, 100%), transparent);
     border: 1px dashed var(--vds-color-border, #d1d5db);
     border-radius: var(--vds-radius-action, var(--vds-radius-element, 0.375rem));
     cursor: pointer;
@@ -1612,7 +1622,7 @@
     align-items: center;
     justify-content: space-between;
     padding: var(--vds-space-2, 0.5rem) var(--vds-space-3, 0.75rem);
-    background-color: var(--vds-color-surface, #ffffff);
+    background-color: color-mix(in oklch, var(--vds-color-surface, #ffffff) var(--vds-control-fill, 100%), transparent);
     border: 1px solid var(--vds-color-border-muted, #e5e7eb);
     border-radius: var(--vds-radius-nav-item, var(--vds-radius-element, 0.375rem));
     cursor: pointer;
@@ -1653,7 +1663,7 @@
   .vds-data-table-filter-config-select {
     block-size: var(--vds-size-md, 2.25rem);
     padding-inline: var(--vds-space-2, 0.5rem);
-    background-color: var(--data-table-filter-bg);
+    background-color: color-mix(in oklch, var(--data-table-filter-bg) var(--vds-control-fill, 100%), transparent);
     border: 1px solid var(--data-table-filter-border);
     border-radius: var(--data-table-filter-radius);
     color: var(--data-table-cell-color);
@@ -1705,7 +1715,7 @@
     align-items: center;
     gap: var(--vds-space-3, 0.75rem);
     padding: var(--vds-space-2, 0.5rem) var(--vds-space-3, 0.75rem);
-    background-color: var(--vds-color-surface, #ffffff);
+    background-color: color-mix(in oklch, var(--vds-color-surface, #ffffff) var(--vds-control-fill, 100%), transparent);
     border: 1px solid var(--vds-color-border-muted, #e5e7eb);
     border-radius: var(--vds-radius-control, var(--vds-radius-element, 0.375rem));
   }
@@ -1740,11 +1750,12 @@
     gap: var(--vds-space-1-5, 0.375rem);
     padding-inline: var(--vds-space-3, 0.75rem);
     padding-block: var(--vds-space-2, 0.5rem);
-    background-color: var(--data-table-bg);
+    background-color: color-mix(in oklch, var(--data-table-bg) var(--vds-control-fill, 100%), transparent);
     border-block-end: var(--data-table-border-width) solid
       var(--data-table-border-color);
   }
   .vds-data-table-filter-bar[data-sticky] {
+    background-color: var(--data-table-bg);
     position: sticky;
     inset-block-start: calc(
       var(--vds-sticky-top, 0px) +
@@ -1770,7 +1781,7 @@
     --chip-border-color: var(--vds-color-border-muted, var(--vds-color-border, #d1d5db));
     --chip-text-color: var(--data-table-cell-color);
     cursor: pointer;
-    transition: box-shadow 180ms ease-out;
+    transition: box-shadow var(--vds-duration-fast, 100ms) var(--vds-ease-out, ease-out);
     @media (prefers-reduced-motion: reduce) {
       transition-duration: 0s;
     }
@@ -1821,7 +1832,7 @@
     cursor: pointer;
     transition: color var(--data-table-transition-duration)
       var(--data-table-transition-easing),
-      box-shadow 180ms ease-out;
+      box-shadow var(--vds-duration-fast, 100ms) var(--vds-ease-out, ease-out);
     @media (prefers-reduced-motion: reduce) {
       transition-duration: 0s;
     }

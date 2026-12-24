@@ -7,13 +7,13 @@
 
     &[data-state="open"] {
       animation:
-        vds-collapsible-expand var(--vds-spring-settle-duration, 460ms) var(--vds-spring-settle, ease-out),
-        vds-collapsible-clear 300ms var(--vds-ease-fluid, ease-out);
+        vds-collapsible-expand var(--vds-spring-settle-duration, 350ms) var(--vds-spring-settle, ease-out),
+        vds-collapsible-clear var(--vds-duration-normal, 200ms) var(--vds-ease-fluid, ease-out);
     }
 
     /* One animation only: the primitive unmounts when the first one ends. */
     &[data-state="closed"] {
-      animation: vds-collapsible-collapse var(--vds-spring-quick-duration, 250ms) var(--vds-spring-quick, ease-out);
+      animation: vds-collapsible-collapse var(--vds-spring-quick-duration, 190ms) var(--vds-spring-quick, ease-out);
     }
   }
 

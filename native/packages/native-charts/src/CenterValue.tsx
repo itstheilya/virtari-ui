@@ -1,4 +1,4 @@
-import type { ChartFormat } from "@virtari-packages/charts-core";
+import type { ChartFormat } from "@virtari-packages/native-charts-core";
 import type { ReactNode } from "react";
 import { Text, View } from "react-native";
 import { ChartValue } from "./ChartValue";

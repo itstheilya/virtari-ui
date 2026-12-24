@@ -1,0 +1,3893 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry.json",
+  "name": "virtari-native",
+  "homepage": "https://github.com/itstheilya/virtari-ui/tree/main/native",
+  "items": [
+    {
+      "name": "virtari-license",
+      "type": "registry:file",
+      "title": "Virtari license and notices",
+      "description": "The MIT terms and third-party credits that apply to Virtari source copied into an app.",
+      "author": "Virtari",
+      "files": [
+        {
+          "path": "registry/virtari/virtari-license/LICENSE",
+          "type": "registry:file",
+          "target": "~/src/virtari/LICENSE"
+        },
+        {
+          "path": "registry/virtari/virtari-license/THIRD_PARTY_NOTICES.md",
+          "type": "registry:file",
+          "target": "~/src/virtari/THIRD_PARTY_NOTICES.md"
+        }
+      ]
+    },
+    {
+      "name": "virtari-base",
+      "type": "registry:base",
+      "title": "Virtari Native base",
+      "description": "Provider, theme, tokens, springs and primitives that every Virtari Native component needs.",
+      "registryDependencies": [
+        "@virtari-native/virtari-core",
+        "@virtari-native/virtari-license",
+        "@virtari-native/virtari-primitives"
+      ],
+      "docs": "Wrap the app in VirtariProvider from \"./src/virtari/lib/core\".",
+      "author": "Virtari"
+    },
+    {
+      "name": "accordion",
+      "type": "registry:ui",
+      "title": "Accordion",
+      "description": "A group of rows that open in place, one at a time or several, and FAQAccordion for a list of questions.",
+      "registryDependencies": [
+        "@virtari-native/icons",
+        "@virtari-native/text",
+        "@virtari-native/virtari-core",
+        "@virtari-native/virtari-license",
+        "@virtari-native/virtari-primitives",
+        "@virtari-native/virtari-utils"
+      ],
+      "dependencies": [
+        "@tabler/icons-react-native@^3.62.0",
+        "react-native-reanimated@4.7.1"
+      ],
+      "docs": "Import from \"./src/virtari/components/accordion\". The source is yours to edit.",
+      "author": "Virtari",
+      "files": [
+        {
+          "path": "registry/virtari/accordion/Accordion.tokens.ts",
+          "type": "registry:file",
+          "target": "~/src/virtari/components/accordion/Accordion.tokens.ts"
+        },
+        {
+          "path": "registry/virtari/accordion/Accordion.tsx",
+          "type": "registry:file",
+          "target": "~/src/virtari/components/accordion/Accordion.tsx"
+        },
+        {
+          "path": "registry/virtari/accordion/FAQAccordion.tsx",
+          "type": "registry:file",
+          "target": "~/src/virtari/components/accordion/FAQAccordion.tsx"
+        },
+        {
+          "path": "registry/virtari/accordion/index.ts",
+          "type": "registry:file",
+          "target": "~/src/virtari/components/accordion/index.ts"
+        }
+      ]
+    },
+    {
+      "name": "alert",
+      "type": "registry:ui",
+      "title": "Alert",
+      "description": "Message in the page about something that happened, in four severities.",
+      "registryDependencies": [
+        "@virtari-native/icons",
+        "@virtari-native/text",
+        "@virtari-native/virtari-core",
+        "@virtari-native/virtari-license",
+        "@virtari-native/virtari-primitives",
+        "@virtari-native/virtari-utils"
+      ],
+      "dependencies": [
+        "@tabler/icons-react-native@^3.62.0"
+      ],
+      "docs": "Import from \"./src/virtari/components/alert\". The source is yours to edit.",
+      "author": "Virtari",
+      "files": [
+        {
+          "path": "registry/virtari/alert/Alert.tokens.ts",
+          "type": "registry:file",
+          "target": "~/src/virtari/components/alert/Alert.tokens.ts"
+        },
+        {
+          "path": "registry/virtari/alert/Alert.tsx",
+          "type": "registry:file",
+          "target": "~/src/virtari/components/alert/Alert.tsx"
+        },
+        {
+          "path": "registry/virtari/alert/index.ts",
+          "type": "registry:file",
+          "target": "~/src/virtari/components/alert/index.ts"
+        }
+      ]
+    },
+    {
+      "name": "alert-dialog",
+      "type": "registry:ui",
+      "title": "Alert Dialog",
+      "description": "Confirmation that has to be answered, with action and cancel buttons in the right colors.",
+      "registryDependencies": [
+        "@virtari-native/button",
+        "@virtari-native/dialog",
+        "@virtari-native/virtari-license",
+        "@virtari-native/virtari-utils"
+      ],
+      "docs": "Import from \"./src/virtari/components/alert-dialog\". The source is yours to edit.",
+      "author": "Virtari",
+      "files": [
+        {
+          "path": "registry/virtari/alert-dialog/AlertDialog.tsx",
+          "type": "registry:file",
+          "target": "~/src/virtari/components/alert-dialog/AlertDialog.tsx"
+        },
+        {
+          "path": "registry/virtari/alert-dialog/index.ts",
+          "type": "registry:file",
+          "target": "~/src/virtari/components/alert-dialog/index.ts"
+        }
+      ]
+    },
+    {
+      "name": "avatar",
+      "type": "registry:ui",
+      "title": "Avatar",
+      "description": "Round picture of a person with initials as a fallback and stable identity colors.",
+      "registryDependencies": [
+        "@virtari-native/virtari-core",
+        "@virtari-native/virtari-license",
+        "@virtari-native/virtari-utils"
+      ],
+      "dependencies": [
+        "react-native-reanimated@4.7.1"
+      ],
+      "docs": "Import from \"./src/virtari/components/avatar\". The source is yours to edit.",
+      "author": "Virtari",
+      "files": [
+        {
+          "path": "registry/virtari/avatar/Avatar.tokens.ts",
+          "type": "registry:file",
+          "target": "~/src/virtari/components/avatar/Avatar.tokens.ts"
+        },
+        {
+          "path": "registry/virtari/avatar/Avatar.tsx",
+          "type": "registry:file",
+          "target": "~/src/virtari/components/avatar/Avatar.tsx"
+        },
+        {
+          "path": "registry/virtari/avatar/index.ts",
+          "type": "registry:file",
+          "target": "~/src/virtari/components/avatar/index.ts"
+        }
+      ]
+    },
+    {
+      "name": "badge",
+      "type": "registry:ui",
+      "title": "Badge",
+      "description": "Short status, count, dot or removable tag with separate intent and appearance.",
+      "registryDependencies": [
+        "@virtari-native/icons",
+        "@virtari-native/virtari-core",
+        "@virtari-native/virtari-license",
+        "@virtari-native/virtari-primitives",
+        "@virtari-native/virtari-utils"
+      ],
+      "dependencies": [
+        "@tabler/icons-react-native@^3.62.0",
+        "react-native-reanimated@4.7.1"
+      ],
+      "docs": "Import from \"./src/virtari/components/badge\". The source is yours to edit.",
+      "author": "Virtari",
+      "files": [
+        {
+          "path": "registry/virtari/badge/Badge.tokens.ts",
+          "type": "registry:file",
+          "target": "~/src/virtari/components/badge/Badge.tokens.ts"
+        },
+        {
+          "path": "registry/virtari/badge/Badge.tsx",
+          "type": "registry:file",
+          "target": "~/src/virtari/components/badge/Badge.tsx"
+        },
+        {
+          "path": "registry/virtari/badge/BadgeCount.tsx",
+          "type": "registry:file",
+          "target": "~/src/virtari/components/badge/BadgeCount.tsx"
+        },
+        {
+          "path": "registry/virtari/badge/index.ts",
+          "type": "registry:file",
+          "target": "~/src/virtari/components/badge/index.ts"
+        }
+      ]
+    },
+    {
+      "name": "bottom-nav",
+      "type": "registry:ui",
+      "title": "Bottom Nav",
+      "description": "The bar of three to five destinations at the bottom of a phone screen, with a mark that slides and can be dragged, badges, an action button and glass.",
+      "registryDependencies": [
+        "@virtari-native/virtari-core",
+        "@virtari-native/virtari-license",
+        "@virtari-native/virtari-primitives",
+        "@virtari-native/virtari-utils"
+      ],
+      "dependencies": [
+        "react-native-gesture-handler@~3.3.0",
+        "react-native-reanimated@4.7.1",
+        "react-native-safe-area-context@~5.11.1",
+        "react-native-worklets@0.13.3"
+      ],
+      "docs": "Import from \"./src/virtari/components/bottom-nav\". The source is yours to edit.",
+      "author": "Virtari",
+      "files": [
+        {
+          "path": "registry/virtari/bottom-nav/BottomNav.tokens.ts",
+          "type": "registry:file",
+          "target": "~/src/virtari/components/bottom-nav/BottomNav.tokens.ts"
+        },
+        {
+          "path": "registry/virtari/bottom-nav/BottomNav.tsx",
+          "type": "registry:file",
+          "target": "~/src/virtari/components/bottom-nav/BottomNav.tsx"
+        },
+        {
+          "path": "registry/virtari/bottom-nav/context.ts",
+          "type": "registry:file",
+          "target": "~/src/virtari/components/bottom-nav/context.ts"
+        },
+        {
+          "path": "registry/virtari/bottom-nav/index.ts",
+          "type": "registry:file",
+          "target": "~/src/virtari/components/bottom-nav/index.ts"
+        },
+        {
+          "path": "registry/virtari/bottom-nav/useAutoHide.ts",
+          "type": "registry:file",
+          "target": "~/src/virtari/components/bottom-nav/useAutoHide.ts"
+        }
+      ]
+    },
+    {
+      "name": "breadcrumb",
+      "type": "registry:ui",
+      "title": "Breadcrumb",
+      "description": "Trail of links to the levels above the current screen, with a menu for the folded middle.",
+      "registryDependencies": [
+        "@virtari-native/icons",
+        "@virtari-native/virtari-core",
+        "@virtari-native/virtari-license",
+        "@virtari-native/virtari-primitives",
+        "@virtari-native/virtari-utils"
+      ],
+      "dependencies": [
+        "@tabler/icons-react-native@^3.62.0",
+        "react-native-reanimated@4.7.1"
+      ],
+      "docs": "Import from \"./src/virtari/components/breadcrumb\". The source is yours to edit.",
+      "author": "Virtari",
+      "files": [
+        {
+          "path": "registry/virtari/breadcrumb/Breadcrumb.tokens.ts",
+          "type": "registry:file",
+          "target": "~/src/virtari/components/breadcrumb/Breadcrumb.tokens.ts"
+        },
+        {
+          "path": "registry/virtari/breadcrumb/Breadcrumb.tsx",
+          "type": "registry:file",
+          "target": "~/src/virtari/components/breadcrumb/Breadcrumb.tsx"
+        },
+        {
+          "path": "registry/virtari/breadcrumb/index.ts",
+          "type": "registry:file",
+          "target": "~/src/virtari/components/breadcrumb/index.ts"
+        }
+      ]
+    },
+    {
+      "name": "button",
+      "type": "registry:ui",
+      "title": "Button",
+      "description": "Press action with intent colors, five variants, icon slots and a loading state.",
+      "registryDependencies": [
+        "@virtari-native/virtari-core",
+        "@virtari-native/virtari-license",
+        "@virtari-native/virtari-primitives",
+        "@virtari-native/virtari-utils"
+      ],
+      "docs": "Import from \"./src/virtari/components/button\". The source is yours to edit.",
+      "author": "Virtari",
+      "files": [
+        {
+          "path": "registry/virtari/button/Button.tokens.ts",
+          "type": "registry:file",
+          "target": "~/src/virtari/components/button/Button.tokens.ts"
+        },
+        {
+          "path": "registry/virtari/button/Button.tsx",
+          "type": "registry:file",
+          "target": "~/src/virtari/components/button/Button.tsx"
+        },
+        {
+          "path": "registry/virtari/button/context.ts",
+          "type": "registry:file",
+          "target": "~/src/virtari/components/button/context.ts"
+        },
+        {
+          "path": "registry/virtari/button/index.ts",
+          "type": "registry:file",
+          "target": "~/src/virtari/components/button/index.ts"
+        }
+      ]
+    },
+    {
+      "name": "button-group",
+      "type": "registry:ui",
+      "title": "Button Group",
+      "description": "Related buttons in a row or column, separate or joined into one bar.",
+      "registryDependencies": [
+        "@virtari-native/button",
+        "@virtari-native/virtari-core",
+        "@virtari-native/virtari-license",
+        "@virtari-native/virtari-utils"
+      ],
+      "dependencies": [
+        "react-native-reanimated@4.7.1"
+      ],
+      "docs": "Import from \"./src/virtari/components/button-group\". The source is yours to edit.",
+      "author": "Virtari",
+      "files": [
+        {
+          "path": "registry/virtari/button-group/ButtonGroup.tokens.ts",
+          "type": "registry:file",
+          "target": "~/src/virtari/components/button-group/ButtonGroup.tokens.ts"
+        },
+        {
+          "path": "registry/virtari/button-group/ButtonGroup.tsx",
+          "type": "registry:file",
+          "target": "~/src/virtari/components/button-group/ButtonGroup.tsx"
+        },
+        {
+          "path": "registry/virtari/button-group/index.ts",
+          "type": "registry:file",
+          "target": "~/src/virtari/components/button-group/index.ts"
+        }
+      ]
+    },
+    {
+      "name": "card",
+      "type": "registry:ui",
+      "title": "Card",
+      "description": "Surface for one group of content, with header, content and footer sections and concentric nested corners.",
+      "registryDependencies": [
+        "@virtari-native/text",
+        "@virtari-native/virtari-core",
+        "@virtari-native/virtari-license",
+        "@virtari-native/virtari-primitives",
+        "@virtari-native/virtari-utils"
+      ],
+      "dependencies": [
+        "react-native-reanimated@4.7.1"
+      ],
+      "docs": "Import from \"./src/virtari/components/card\". The source is yours to edit.",
+      "author": "Virtari",
+      "files": [
+        {
+          "path": "registry/virtari/card/Card.tokens.ts",
+          "type": "registry:file",
+          "target": "~/src/virtari/components/card/Card.tokens.ts"
+        },
+        {
+          "path": "registry/virtari/card/Card.tsx",
+          "type": "registry:file",
+          "target": "~/src/virtari/components/card/Card.tsx"
+        },
+        {
+          "path": "registry/virtari/card/index.ts",
+          "type": "registry:file",
+          "target": "~/src/virtari/components/card/index.ts"
+        }
+      ]
+    },
+    {
+      "name": "carousel",
+      "type": "registry:ui",
+      "title": "Carousel",
+      "description": "Slides that follow the finger and land on a spring, with dots, buttons, looping and autoplay that can be paused.",
+      "registryDependencies": [
+        "@virtari-native/button",
+        "@virtari-native/icons",
+        "@virtari-native/virtari-core",
+        "@virtari-native/virtari-license",
+        "@virtari-native/virtari-primitives",
+        "@virtari-native/virtari-utils"
+      ],
+      "dependencies": [
+        "@tabler/icons-react-native@^3.62.0",
+        "react-native-gesture-handler@~3.3.0",
+        "react-native-reanimated@4.7.1",
+        "react-native-worklets@0.13.3"
+      ],
+      "docs": "Import from \"./src/virtari/components/carousel\". The source is yours to edit.",
+      "author": "Virtari",
+      "files": [
+        {
+          "path": "registry/virtari/carousel/Carousel.tokens.ts",
+          "type": "registry:file",
+          "target": "~/src/virtari/components/carousel/Carousel.tokens.ts"
+        },
+        {
+          "path": "registry/virtari/carousel/Carousel.tsx",
+          "type": "registry:file",
+          "target": "~/src/virtari/components/carousel/Carousel.tsx"
+        },
+        {
+          "path": "registry/virtari/carousel/Dots.tsx",
+          "type": "registry:file",
+          "target": "~/src/virtari/components/carousel/Dots.tsx"
+        },
+        {
+          "path": "registry/virtari/carousel/geometry.ts",
+          "type": "registry:file",
+          "target": "~/src/virtari/components/carousel/geometry.ts"
+        },
+        {
+          "path": "registry/virtari/carousel/index.ts",
+          "type": "registry:file",
+          "target": "~/src/virtari/components/carousel/index.ts"
+        }
+      ]
+    },
+    {
+      "name": "charts",
+      "type": "registry:ui",
+      "title": "Charts",
+      "description": "Nineteen charts drawn with Skia: lines, bars, shares, flows, grids and live data, with the same props and look as the web pack.",
+      "registryDependencies": [
+        "@virtari-native/button",
+        "@virtari-native/icons",
+        "@virtari-native/text",
+        "@virtari-native/virtari-charts-core",
+        "@virtari-native/virtari-core",
+        "@virtari-native/virtari-license",
+        "@virtari-native/virtari-primitives",
+        "@virtari-native/virtari-utils"
+      ],
+      "dependencies": [
+        "@tabler/icons-react-native@^3.62.0",
+        "d3-hierarchy@^3.1.2",
+        "d3-sankey@^0.12.3",
+        "react-native-gesture-handler@~3.3.0",
+        "react-native-reanimated@4.7.1",
+        "react-native-skia@2.15.7",
+        "react-native-worklets@0.13.3",
+        "victory-native@45.0.0"
+      ],
+      "docs": "Import from \"./src/virtari/components/charts\". The source is yours to edit.",
+      "author": "Virtari",
+      "files": [
+        {
+          "path": "registry/virtari/charts/AreaChart.tsx",
+          "type": "registry:file",
+          "target": "~/src/virtari/components/charts/AreaChart.tsx"
+        },
+        {
+          "path": "registry/virtari/charts/BarChart.tsx",
+          "type": "registry:file",
+          "target": "~/src/virtari/components/charts/BarChart.tsx"
+        },
+        {
+          "path": "registry/virtari/charts/CandlestickChart.tsx",
+          "type": "registry:file",
+          "target": "~/src/virtari/components/charts/CandlestickChart.tsx"
+        },
+        {
+          "path": "registry/virtari/charts/CartesianPlot.tsx",
+          "type": "registry:file",
+          "target": "~/src/virtari/components/charts/CartesianPlot.tsx"
+        },
+        {
+          "path": "registry/virtari/charts/CenterValue.tsx",
+          "type": "registry:file",
+          "target": "~/src/virtari/components/charts/CenterValue.tsx"
+        },
+        {
+          "path": "registry/virtari/charts/ChartCard.tsx",
+          "type": "registry:file",
+          "target": "~/src/virtari/components/charts/ChartCard.tsx"
+        },
+        {
+          "path": "registry/virtari/charts/ChartFrame.tsx",
+          "type": "registry:file",
+          "target": "~/src/virtari/components/charts/ChartFrame.tsx"
+        },
+        {
+          "path": "registry/virtari/charts/ChartTooltip.tsx",
+          "type": "registry:file",
+          "target": "~/src/virtari/components/charts/ChartTooltip.tsx"
+        },
+        {
+          "path": "registry/virtari/charts/ChartValue.tsx",
+          "type": "registry:file",
+          "target": "~/src/virtari/components/charts/ChartValue.tsx"
+        },
+        {
+          "path": "registry/virtari/charts/Charts.tokens.ts",
+          "type": "registry:file",
+          "target": "~/src/virtari/components/charts/Charts.tokens.ts"
+        },
+        {
+          "path": "registry/virtari/charts/DonutChart.tsx",
+          "type": "registry:file",
+          "target": "~/src/virtari/components/charts/DonutChart.tsx"
+        },
+        {
+          "path": "registry/virtari/charts/FunnelChart.tsx",
+          "type": "registry:file",
+          "target": "~/src/virtari/components/charts/FunnelChart.tsx"
+        },
+        {
+          "path": "registry/virtari/charts/GaugeChart.tsx",
+          "type": "registry:file",
+          "target": "~/src/virtari/components/charts/GaugeChart.tsx"
+        },
+        {
+          "path": "registry/virtari/charts/HeatmapChart.tsx",
+          "type": "registry:file",
+          "target": "~/src/virtari/components/charts/HeatmapChart.tsx"
+        },
+        {
+          "path": "registry/virtari/charts/LineChart.tsx",
+          "type": "registry:file",
+          "target": "~/src/virtari/components/charts/LineChart.tsx"
+        },
+        {
+          "path": "registry/virtari/charts/LiveChart.tsx",
+          "type": "registry:file",
+          "target": "~/src/virtari/components/charts/LiveChart.tsx"
+        },
+        {
+          "path": "registry/virtari/charts/MarkPlot.tsx",
+          "type": "registry:file",
+          "target": "~/src/virtari/components/charts/MarkPlot.tsx"
+        },
+        {
+          "path": "registry/virtari/charts/RadarChart.tsx",
+          "type": "registry:file",
+          "target": "~/src/virtari/components/charts/RadarChart.tsx"
+        },
+        {
+          "path": "registry/virtari/charts/RangeChart.tsx",
+          "type": "registry:file",
+          "target": "~/src/virtari/components/charts/RangeChart.tsx"
+        },
+        {
+          "path": "registry/virtari/charts/RankChart.tsx",
+          "type": "registry:file",
+          "target": "~/src/virtari/components/charts/RankChart.tsx"
+        },
+        {
+          "path": "registry/virtari/charts/RingChart.tsx",
+          "type": "registry:file",
+          "target": "~/src/virtari/components/charts/RingChart.tsx"
+        },
+        {
+          "path": "registry/virtari/charts/SankeyChart.tsx",
+          "type": "registry:file",
+          "target": "~/src/virtari/components/charts/SankeyChart.tsx"
+        },
+        {
+          "path": "registry/virtari/charts/ScatterChart.tsx",
+          "type": "registry:file",
+          "target": "~/src/virtari/components/charts/ScatterChart.tsx"
+        },
+        {
+          "path": "registry/virtari/charts/Sparkline.tsx",
+          "type": "registry:file",
+          "target": "~/src/virtari/components/charts/Sparkline.tsx"
+        },
+        {
+          "path": "registry/virtari/charts/StatusChart.tsx",
+          "type": "registry:file",
+          "target": "~/src/virtari/components/charts/StatusChart.tsx"
+        },
+        {
+          "path": "registry/virtari/charts/TreemapChart.tsx",
+          "type": "registry:file",
+          "target": "~/src/virtari/components/charts/TreemapChart.tsx"
+        },
+        {
+          "path": "registry/virtari/charts/WaterfallChart.tsx",
+          "type": "registry:file",
+          "target": "~/src/virtari/components/charts/WaterfallChart.tsx"
+        },
+        {
+          "path": "registry/virtari/charts/color.ts",
+          "type": "registry:file",
+          "target": "~/src/virtari/components/charts/color.ts"
+        },
+        {
+          "path": "registry/virtari/charts/context.ts",
+          "type": "registry:file",
+          "target": "~/src/virtari/components/charts/context.ts"
+        },
+        {
+          "path": "registry/virtari/charts/index.ts",
+          "type": "registry:file",
+          "target": "~/src/virtari/components/charts/index.ts"
+        },
+        {
+          "path": "registry/virtari/charts/marks.tsx",
+          "type": "registry:file",
+          "target": "~/src/virtari/components/charts/marks.tsx"
+        },
+        {
+          "path": "registry/virtari/charts/motion.ts",
+          "type": "registry:file",
+          "target": "~/src/virtari/components/charts/motion.ts"
+        },
+        {
+          "path": "registry/virtari/charts/shapes.ts",
+          "type": "registry:file",
+          "target": "~/src/virtari/components/charts/shapes.ts"
+        },
+        {
+          "path": "registry/virtari/charts/ticks.ts",
+          "type": "registry:file",
+          "target": "~/src/virtari/components/charts/ticks.ts"
+        }
+      ]
+    },
+    {
+      "name": "virtari-charts-core",
+      "type": "registry:lib",
+      "title": "Charts Core",
+      "description": "Chart types, number formats, springs, mark sizes and path geometry, the same as on the web.",
+      "docs": "Import from \"./src/virtari/lib/charts-core\". The source is yours to edit.",
+      "author": "Virtari",
+      "files": [
+        {
+          "path": "registry/virtari/virtari-charts-core/describe.ts",
+          "type": "registry:file",
+          "target": "~/src/virtari/lib/charts-core/describe.ts"
+        },
+        {
+          "path": "registry/virtari/virtari-charts-core/format.ts",
+          "type": "registry:file",
+          "target": "~/src/virtari/lib/charts-core/format.ts"
+        },
+        {
+          "path": "registry/virtari/virtari-charts-core/geometry.ts",
+          "type": "registry:file",
+          "target": "~/src/virtari/lib/charts-core/geometry.ts"
+        },
+        {
+          "path": "registry/virtari/virtari-charts-core/index.ts",
+          "type": "registry:file",
+          "target": "~/src/virtari/lib/charts-core/index.ts"
+        },
+        {
+          "path": "registry/virtari/virtari-charts-core/motion.ts",
+          "type": "registry:file",
+          "target": "~/src/virtari/lib/charts-core/motion.ts"
+        },
+        {
+          "path": "registry/virtari/virtari-charts-core/types.ts",
+          "type": "registry:file",
+          "target": "~/src/virtari/lib/charts-core/types.ts"
+        }
+      ],
+      "registryDependencies": [
+        "@virtari-native/virtari-license"
+      ]
+    },
+    {
+      "name": "checkbox",
+      "type": "registry:ui",
+      "title": "Checkbox",
+      "description": "Independent choices as bare boxes, labeled rows, cards and pills.",
+      "registryDependencies": [
+        "@virtari-native/icons",
+        "@virtari-native/virtari-core",
+        "@virtari-native/virtari-license",
+        "@virtari-native/virtari-primitives",
+        "@virtari-native/virtari-utils"
+      ],
+      "dependencies": [
+        "@tabler/icons-react-native@^3.62.0",
+        "react-native-reanimated@4.7.1"
+      ],
+      "docs": "Import from \"./src/virtari/components/checkbox\". The source is yours to edit.",
+      "author": "Virtari",
+      "files": [
+        {
+          "path": "registry/virtari/checkbox/CheckMark.tsx",
+          "type": "registry:file",
+          "target": "~/src/virtari/components/checkbox/CheckMark.tsx"
+        },
+        {
+          "path": "registry/virtari/checkbox/Checkbox.tokens.ts",
+          "type": "registry:file",
+          "target": "~/src/virtari/components/checkbox/Checkbox.tokens.ts"
+        },
+        {
+          "path": "registry/virtari/checkbox/Checkbox.tsx",
+          "type": "registry:file",
+          "target": "~/src/virtari/components/checkbox/Checkbox.tsx"
+        },
+        {
+          "path": "registry/virtari/checkbox/context.ts",
+          "type": "registry:file",
+          "target": "~/src/virtari/components/checkbox/context.ts"
+        },
+        {
+          "path": "registry/virtari/checkbox/index.ts",
+          "type": "registry:file",
+          "target": "~/src/virtari/components/checkbox/index.ts"
+        },
+        {
+          "path": "registry/virtari/checkbox/parts.tsx",
+          "type": "registry:file",
+          "target": "~/src/virtari/components/checkbox/parts.tsx"
+        }
+      ]
+    },
+    {
+      "name": "chip",
+      "type": "registry:ui",
+      "title": "Chip",
+      "description": "Compact label for a person, filter or selection, with icon, label and remove parts.",
+      "registryDependencies": [
+        "@virtari-native/icons",
+        "@virtari-native/virtari-core",
+        "@virtari-native/virtari-license",
+        "@virtari-native/virtari-primitives",
+        "@virtari-native/virtari-utils"
+      ],
+      "dependencies": [
+        "@tabler/icons-react-native@^3.62.0",
+        "react-native-reanimated@4.7.1",
+        "react-native-worklets@0.13.3"
+      ],
+      "docs": "Import from \"./src/virtari/components/chip\". The source is yours to edit.",
+      "author": "Virtari",
+      "files": [
+        {
+          "path": "registry/virtari/chip/Chip.tokens.ts",
+          "type": "registry:file",
+          "target": "~/src/virtari/components/chip/Chip.tokens.ts"
+        },
+        {
+          "path": "registry/virtari/chip/Chip.tsx",
+          "type": "registry:file",
+          "target": "~/src/virtari/components/chip/Chip.tsx"
+        },
+        {
+          "path": "registry/virtari/chip/context.ts",
+          "type": "registry:file",
+          "target": "~/src/virtari/components/chip/context.ts"
+        },
+        {
+          "path": "registry/virtari/chip/index.ts",
+          "type": "registry:file",
+          "target": "~/src/virtari/components/chip/index.ts"
+        }
+      ]
+    },
+    {
+      "name": "code",
+      "type": "registry:ui",
+      "title": "Code",
+      "description": "Inline code, read-only code blocks and a code editor built on a text input, highlighted by a small built-in tokenizer.",
+      "registryDependencies": [
+        "@virtari-native/icons",
+        "@virtari-native/virtari-core",
+        "@virtari-native/virtari-license",
+        "@virtari-native/virtari-primitives",
+        "@virtari-native/virtari-utils"
+      ],
+      "dependencies": [
+        "@tabler/icons-react-native@^3.62.0"
+      ],
+      "docs": "Import from \"./src/virtari/components/code\". The source is yours to edit.",
+      "author": "Virtari",
+      "files": [
+        {
+          "path": "registry/virtari/code/Code.tokens.ts",
+          "type": "registry:file",
+          "target": "~/src/virtari/components/code/Code.tokens.ts"
+        },
+        {
+          "path": "registry/virtari/code/CodeBlock.tsx",
+          "type": "registry:file",
+          "target": "~/src/virtari/components/code/CodeBlock.tsx"
+        },
+        {
+          "path": "registry/virtari/code/CodeEditor.tsx",
+          "type": "registry:file",
+          "target": "~/src/virtari/components/code/CodeEditor.tsx"
+        },
+        {
+          "path": "registry/virtari/code/CodeFrame.tsx",
+          "type": "registry:file",
+          "target": "~/src/virtari/components/code/CodeFrame.tsx"
+        },
+        {
+          "path": "registry/virtari/code/InlineCode.tsx",
+          "type": "registry:file",
+          "target": "~/src/virtari/components/code/InlineCode.tsx"
+        },
+        {
+          "path": "registry/virtari/code/index.ts",
+          "type": "registry:file",
+          "target": "~/src/virtari/components/code/index.ts"
+        },
+        {
+          "path": "registry/virtari/code/tokenize.ts",
+          "type": "registry:file",
+          "target": "~/src/virtari/components/code/tokenize.ts"
+        }
+      ]
+    },
+    {
+      "name": "collapsible",
+      "type": "registry:ui",
+      "title": "Collapsible",
+      "description": "One region that opens and closes in place, with a trigger that announces its state.",
+      "registryDependencies": [
+        "@virtari-native/virtari-core",
+        "@virtari-native/virtari-license",
+        "@virtari-native/virtari-primitives",
+        "@virtari-native/virtari-utils"
+      ],
+      "docs": "Import from \"./src/virtari/components/collapsible\". The source is yours to edit.",
+      "author": "Virtari",
+      "files": [
+        {
+          "path": "registry/virtari/collapsible/Collapsible.tsx",
+          "type": "registry:file",
+          "target": "~/src/virtari/components/collapsible/Collapsible.tsx"
+        },
+        {
+          "path": "registry/virtari/collapsible/index.ts",
+          "type": "registry:file",
+          "target": "~/src/virtari/components/collapsible/index.ts"
+        }
+      ]
+    },
+    {
+      "name": "virtari-color-engine",
+      "type": "registry:lib",
+      "title": "Color Engine",
+      "description": "OKLCH color scales, contrast checks and accent suggestions in plain JavaScript, and createBrand, which turns a brand color into theme overrides.",
+      "registryDependencies": [
+        "@virtari-native/virtari-license",
+        "@virtari-native/virtari-tokens"
+      ],
+      "docs": "Import from \"./src/virtari/lib/color-engine\". The source is yours to edit.",
+      "author": "Virtari",
+      "files": [
+        {
+          "path": "registry/virtari/virtari-color-engine/brand.ts",
+          "type": "registry:file",
+          "target": "~/src/virtari/lib/color-engine/brand.ts"
+        },
+        {
+          "path": "registry/virtari/virtari-color-engine/engine.ts",
+          "type": "registry:file",
+          "target": "~/src/virtari/lib/color-engine/engine.ts"
+        },
+        {
+          "path": "registry/virtari/virtari-color-engine/index.ts",
+          "type": "registry:file",
+          "target": "~/src/virtari/lib/color-engine/index.ts"
+        }
+      ]
+    },
+    {
+      "name": "color-picker",
+      "type": "registry:ui",
+      "title": "Color Picker",
+      "description": "Color and gradient editor with a draggable area, sliders, value fields and swatches.",
+      "registryDependencies": [
+        "@virtari-native/button",
+        "@virtari-native/icons",
+        "@virtari-native/virtari-color-engine",
+        "@virtari-native/virtari-core",
+        "@virtari-native/virtari-license",
+        "@virtari-native/virtari-primitives",
+        "@virtari-native/virtari-utils"
+      ],
+      "dependencies": [
+        "@tabler/icons-react-native@^3.62.0",
+        "react-native-gesture-handler@~3.3.0",
+        "react-native-reanimated@4.7.1",
+        "react-native-svg@15.16.0",
+        "react-native-worklets@0.13.3"
+      ],
+      "docs": "Import from \"./src/virtari/components/color-picker\". The source is yours to edit.",
+      "author": "Virtari",
+      "files": [
+        {
+          "path": "registry/virtari/color-picker/ChannelSlider.tsx",
+          "type": "registry:file",
+          "target": "~/src/virtari/components/color-picker/ChannelSlider.tsx"
+        },
+        {
+          "path": "registry/virtari/color-picker/ColorArea.tsx",
+          "type": "registry:file",
+          "target": "~/src/virtari/components/color-picker/ColorArea.tsx"
+        },
+        {
+          "path": "registry/virtari/color-picker/ColorFields.tsx",
+          "type": "registry:file",
+          "target": "~/src/virtari/components/color-picker/ColorFields.tsx"
+        },
+        {
+          "path": "registry/virtari/color-picker/ColorFill.tsx",
+          "type": "registry:file",
+          "target": "~/src/virtari/components/color-picker/ColorFill.tsx"
+        },
+        {
+          "path": "registry/virtari/color-picker/ColorPicker.tokens.ts",
+          "type": "registry:file",
+          "target": "~/src/virtari/components/color-picker/ColorPicker.tokens.ts"
+        },
+        {
+          "path": "registry/virtari/color-picker/ColorPicker.tsx",
+          "type": "registry:file",
+          "target": "~/src/virtari/components/color-picker/ColorPicker.tsx"
+        },
+        {
+          "path": "registry/virtari/color-picker/GradientEditor.tsx",
+          "type": "registry:file",
+          "target": "~/src/virtari/components/color-picker/GradientEditor.tsx"
+        },
+        {
+          "path": "registry/virtari/color-picker/Segments.tsx",
+          "type": "registry:file",
+          "target": "~/src/virtari/components/color-picker/Segments.tsx"
+        },
+        {
+          "path": "registry/virtari/color-picker/SolidEditor.tsx",
+          "type": "registry:file",
+          "target": "~/src/virtari/components/color-picker/SolidEditor.tsx"
+        },
+        {
+          "path": "registry/virtari/color-picker/Swatches.tsx",
+          "type": "registry:file",
+          "target": "~/src/virtari/components/color-picker/Swatches.tsx"
+        },
+        {
+          "path": "registry/virtari/color-picker/adjustable.ts",
+          "type": "registry:file",
+          "target": "~/src/virtari/components/color-picker/adjustable.ts"
+        },
+        {
+          "path": "registry/virtari/color-picker/color-utils.ts",
+          "type": "registry:file",
+          "target": "~/src/virtari/components/color-picker/color-utils.ts"
+        },
+        {
+          "path": "registry/virtari/color-picker/index.ts",
+          "type": "registry:file",
+          "target": "~/src/virtari/components/color-picker/index.ts"
+        },
+        {
+          "path": "registry/virtari/color-picker/labels.ts",
+          "type": "registry:file",
+          "target": "~/src/virtari/components/color-picker/labels.ts"
+        },
+        {
+          "path": "registry/virtari/color-picker/types.ts",
+          "type": "registry:file",
+          "target": "~/src/virtari/components/color-picker/types.ts"
+        }
+      ]
+    },
+    {
+      "name": "command",
+      "type": "registry:ui",
+      "title": "Command",
+      "description": "Command palette with fuzzy search, groups and keywords, in a bottom sheet or on the page.",
+      "registryDependencies": [
+        "@virtari-native/button",
+        "@virtari-native/select",
+        "@virtari-native/virtari-core",
+        "@virtari-native/virtari-license",
+        "@virtari-native/virtari-primitives",
+        "@virtari-native/virtari-utils"
+      ],
+      "docs": "Import from \"./src/virtari/components/command\". The source is yours to edit.",
+      "author": "Virtari",
+      "files": [
+        {
+          "path": "registry/virtari/command/Command.tsx",
+          "type": "registry:file",
+          "target": "~/src/virtari/components/command/Command.tsx"
+        },
+        {
+          "path": "registry/virtari/command/CommandDialog.tsx",
+          "type": "registry:file",
+          "target": "~/src/virtari/components/command/CommandDialog.tsx"
+        },
+        {
+          "path": "registry/virtari/command/index.ts",
+          "type": "registry:file",
+          "target": "~/src/virtari/components/command/index.ts"
+        },
+        {
+          "path": "registry/virtari/command/score.ts",
+          "type": "registry:file",
+          "target": "~/src/virtari/components/command/score.ts"
+        }
+      ]
+    },
+    {
+      "name": "copy-button",
+      "type": "registry:ui",
+      "title": "Copy Button",
+      "description": "Copies text to the clipboard and shows the result in place.",
+      "registryDependencies": [
+        "@virtari-native/icons",
+        "@virtari-native/virtari-core",
+        "@virtari-native/virtari-license",
+        "@virtari-native/virtari-primitives",
+        "@virtari-native/virtari-utils"
+      ],
+      "dependencies": [
+        "@tabler/icons-react-native@^3.62.0",
+        "expo-clipboard@~58.0.4",
+        "react-native-reanimated@4.7.1"
+      ],
+      "docs": "Import from \"./src/virtari/components/copy-button\". The source is yours to edit.",
+      "author": "Virtari",
+      "files": [
+        {
+          "path": "registry/virtari/copy-button/CopyButton.tokens.ts",
+          "type": "registry:file",
+          "target": "~/src/virtari/components/copy-button/CopyButton.tokens.ts"
+        },
+        {
+          "path": "registry/virtari/copy-button/CopyButton.tsx",
+          "type": "registry:file",
+          "target": "~/src/virtari/components/copy-button/CopyButton.tsx"
+        },
+        {
+          "path": "registry/virtari/copy-button/index.ts",
+          "type": "registry:file",
+          "target": "~/src/virtari/components/copy-button/index.ts"
+        }
+      ]
+    },
+    {
+      "name": "virtari-core",
+      "type": "registry:lib",
+      "title": "Core",
+      "description": "Provider, theme hooks, Surface, text plumbing, field context and the portal every overlay uses.",
+      "registryDependencies": [
+        "@virtari-native/virtari-license",
+        "@virtari-native/virtari-tokens",
+        "@virtari-native/virtari-utils"
+      ],
+      "dependencies": [
+        "react-native-gesture-handler@~3.3.0",
+        "react-native-safe-area-context@~5.11.1"
+      ],
+      "docs": "Import from \"./src/virtari/lib/core\". The source is yours to edit.",
+      "author": "Virtari",
+      "files": [
+        {
+          "path": "registry/virtari/virtari-core/VirtariProvider.tsx",
+          "type": "registry:file",
+          "target": "~/src/virtari/lib/core/VirtariProvider.tsx"
+        },
+        {
+          "path": "registry/virtari/virtari-core/field.ts",
+          "type": "registry:file",
+          "target": "~/src/virtari/lib/core/field.ts"
+        },
+        {
+          "path": "registry/virtari/virtari-core/index.ts",
+          "type": "registry:file",
+          "target": "~/src/virtari/lib/core/index.ts"
+        },
+        {
+          "path": "registry/virtari/virtari-core/portal.tsx",
+          "type": "registry:file",
+          "target": "~/src/virtari/lib/core/portal.tsx"
+        },
+        {
+          "path": "registry/virtari/virtari-core/surface.tsx",
+          "type": "registry:file",
+          "target": "~/src/virtari/lib/core/surface.tsx"
+        },
+        {
+          "path": "registry/virtari/virtari-core/text.tsx",
+          "type": "registry:file",
+          "target": "~/src/virtari/lib/core/text.tsx"
+        },
+        {
+          "path": "registry/virtari/virtari-core/theme.tsx",
+          "type": "registry:file",
+          "target": "~/src/virtari/lib/core/theme.tsx"
+        }
+      ]
+    },
+    {
+      "name": "data-table",
+      "type": "registry:ui",
+      "title": "Data Table",
+      "description": "Data table with sorting, search, filters, selection, paging, endless loading, resizing, cell editing, swipe actions and a card view.",
+      "registryDependencies": [
+        "@virtari-native/button",
+        "@virtari-native/icons",
+        "@virtari-native/table",
+        "@virtari-native/text",
+        "@virtari-native/virtari-core",
+        "@virtari-native/virtari-license",
+        "@virtari-native/virtari-primitives",
+        "@virtari-native/virtari-utils"
+      ],
+      "dependencies": [
+        "@tabler/icons-react-native@^3.62.0",
+        "react-native-gesture-handler@~3.3.0",
+        "react-native-reanimated@4.7.1",
+        "react-native-worklets@0.13.3"
+      ],
+      "docs": "Import from \"./src/virtari/components/data-table\". The source is yours to edit.",
+      "author": "Virtari",
+      "files": [
+        {
+          "path": "registry/virtari/data-table/Bulk.tsx",
+          "type": "registry:file",
+          "target": "~/src/virtari/components/data-table/Bulk.tsx"
+        },
+        {
+          "path": "registry/virtari/data-table/Checkbox.tsx",
+          "type": "registry:file",
+          "target": "~/src/virtari/components/data-table/Checkbox.tsx"
+        },
+        {
+          "path": "registry/virtari/data-table/DataTable.tokens.ts",
+          "type": "registry:file",
+          "target": "~/src/virtari/components/data-table/DataTable.tokens.ts"
+        },
+        {
+          "path": "registry/virtari/data-table/Editing.tsx",
+          "type": "registry:file",
+          "target": "~/src/virtari/components/data-table/Editing.tsx"
+        },
+        {
+          "path": "registry/virtari/data-table/Field.tsx",
+          "type": "registry:file",
+          "target": "~/src/virtari/components/data-table/Field.tsx"
+        },
+        {
+          "path": "registry/virtari/data-table/Header.tsx",
+          "type": "registry:file",
+          "target": "~/src/virtari/components/data-table/Header.tsx"
+        },
+        {
+          "path": "registry/virtari/data-table/ListView.tsx",
+          "type": "registry:file",
+          "target": "~/src/virtari/components/data-table/ListView.tsx"
+        },
+        {
+          "path": "registry/virtari/data-table/Pagination.tsx",
+          "type": "registry:file",
+          "target": "~/src/virtari/components/data-table/Pagination.tsx"
+        },
+        {
+          "path": "registry/virtari/data-table/Popup.tsx",
+          "type": "registry:file",
+          "target": "~/src/virtari/components/data-table/Popup.tsx"
+        },
+        {
+          "path": "registry/virtari/data-table/Root.tsx",
+          "type": "registry:file",
+          "target": "~/src/virtari/components/data-table/Root.tsx"
+        },
+        {
+          "path": "registry/virtari/data-table/Row.tsx",
+          "type": "registry:file",
+          "target": "~/src/virtari/components/data-table/Row.tsx"
+        },
+        {
+          "path": "registry/virtari/data-table/Status.tsx",
+          "type": "registry:file",
+          "target": "~/src/virtari/components/data-table/Status.tsx"
+        },
+        {
+          "path": "registry/virtari/data-table/SwipeRow.tsx",
+          "type": "registry:file",
+          "target": "~/src/virtari/components/data-table/SwipeRow.tsx"
+        },
+        {
+          "path": "registry/virtari/data-table/TableView.tsx",
+          "type": "registry:file",
+          "target": "~/src/virtari/components/data-table/TableView.tsx"
+        },
+        {
+          "path": "registry/virtari/data-table/Toolbar.tsx",
+          "type": "registry:file",
+          "target": "~/src/virtari/components/data-table/Toolbar.tsx"
+        },
+        {
+          "path": "registry/virtari/data-table/cells.tsx",
+          "type": "registry:file",
+          "target": "~/src/virtari/components/data-table/cells.tsx"
+        },
+        {
+          "path": "registry/virtari/data-table/columns.ts",
+          "type": "registry:file",
+          "target": "~/src/virtari/components/data-table/columns.ts"
+        },
+        {
+          "path": "registry/virtari/data-table/context.ts",
+          "type": "registry:file",
+          "target": "~/src/virtari/components/data-table/context.ts"
+        },
+        {
+          "path": "registry/virtari/data-table/index.ts",
+          "type": "registry:file",
+          "target": "~/src/virtari/components/data-table/index.ts"
+        },
+        {
+          "path": "registry/virtari/data-table/labels.ts",
+          "type": "registry:file",
+          "target": "~/src/virtari/components/data-table/labels.ts"
+        },
+        {
+          "path": "registry/virtari/data-table/types.ts",
+          "type": "registry:file",
+          "target": "~/src/virtari/components/data-table/types.ts"
+        },
+        {
+          "path": "registry/virtari/data-table/useDataTable.ts",
+          "type": "registry:file",
+          "target": "~/src/virtari/components/data-table/useDataTable.ts"
+        }
+      ]
+    },
+    {
+      "name": "date-picker",
+      "type": "registry:ui",
+      "title": "Date Picker",
+      "description": "Calendar, range calendar, typed date and time fields, and date pickers that open in a bottom sheet, in any calendar system of @internationalized/date.",
+      "registryDependencies": [
+        "@virtari-native/button",
+        "@virtari-native/icons",
+        "@virtari-native/virtari-core",
+        "@virtari-native/virtari-license",
+        "@virtari-native/virtari-primitives",
+        "@virtari-native/virtari-utils"
+      ],
+      "dependencies": [
+        "@internationalized/date@^3.12.0",
+        "@tabler/icons-react-native@^3.62.0",
+        "react-native-gesture-handler@~3.3.0",
+        "react-native-reanimated@4.7.1",
+        "react-native-safe-area-context@~5.11.1",
+        "react-native-worklets@0.13.3"
+      ],
+      "docs": "Import from \"./src/virtari/components/date-picker\". The source is yours to edit.",
+      "author": "Virtari",
+      "files": [
+        {
+          "path": "registry/virtari/date-picker/Calendar.tsx",
+          "type": "registry:file",
+          "target": "~/src/virtari/components/date-picker/Calendar.tsx"
+        },
+        {
+          "path": "registry/virtari/date-picker/DateField.tsx",
+          "type": "registry:file",
+          "target": "~/src/virtari/components/date-picker/DateField.tsx"
+        },
+        {
+          "path": "registry/virtari/date-picker/DatePicker.tokens.ts",
+          "type": "registry:file",
+          "target": "~/src/virtari/components/date-picker/DatePicker.tokens.ts"
+        },
+        {
+          "path": "registry/virtari/date-picker/DatePicker.tsx",
+          "type": "registry:file",
+          "target": "~/src/virtari/components/date-picker/DatePicker.tsx"
+        },
+        {
+          "path": "registry/virtari/date-picker/DateRangePicker.tsx",
+          "type": "registry:file",
+          "target": "~/src/virtari/components/date-picker/DateRangePicker.tsx"
+        },
+        {
+          "path": "registry/virtari/date-picker/PickerSheet.tsx",
+          "type": "registry:file",
+          "target": "~/src/virtari/components/date-picker/PickerSheet.tsx"
+        },
+        {
+          "path": "registry/virtari/date-picker/Presets.tsx",
+          "type": "registry:file",
+          "target": "~/src/virtari/components/date-picker/Presets.tsx"
+        },
+        {
+          "path": "registry/virtari/date-picker/Segments.tsx",
+          "type": "registry:file",
+          "target": "~/src/virtari/components/date-picker/Segments.tsx"
+        },
+        {
+          "path": "registry/virtari/date-picker/TimeField.tsx",
+          "type": "registry:file",
+          "target": "~/src/virtari/components/date-picker/TimeField.tsx"
+        },
+        {
+          "path": "registry/virtari/date-picker/Wheel.tsx",
+          "type": "registry:file",
+          "target": "~/src/virtari/components/date-picker/Wheel.tsx"
+        },
+        {
+          "path": "registry/virtari/date-picker/date-utils.ts",
+          "type": "registry:file",
+          "target": "~/src/virtari/components/date-picker/date-utils.ts"
+        },
+        {
+          "path": "registry/virtari/date-picker/i18n.tsx",
+          "type": "registry:file",
+          "target": "~/src/virtari/components/date-picker/i18n.tsx"
+        },
+        {
+          "path": "registry/virtari/date-picker/index.ts",
+          "type": "registry:file",
+          "target": "~/src/virtari/components/date-picker/index.ts"
+        },
+        {
+          "path": "registry/virtari/date-picker/labels.ts",
+          "type": "registry:file",
+          "target": "~/src/virtari/components/date-picker/labels.ts"
+        },
+        {
+          "path": "registry/virtari/date-picker/picker-parts.tsx",
+          "type": "registry:file",
+          "target": "~/src/virtari/components/date-picker/picker-parts.tsx"
+        },
+        {
+          "path": "registry/virtari/date-picker/segments.ts",
+          "type": "registry:file",
+          "target": "~/src/virtari/components/date-picker/segments.ts"
+        }
+      ]
+    },
+    {
+      "name": "dialog",
+      "type": "registry:ui",
+      "title": "Dialog",
+      "description": "Modal dialog that stays above the keyboard, with fixed header and footer, a scrolling body and a built-in close button.",
+      "registryDependencies": [
+        "@virtari-native/icons",
+        "@virtari-native/text",
+        "@virtari-native/virtari-core",
+        "@virtari-native/virtari-license",
+        "@virtari-native/virtari-primitives",
+        "@virtari-native/virtari-utils"
+      ],
+      "dependencies": [
+        "@tabler/icons-react-native@^3.62.0",
+        "react-native-reanimated@4.7.1",
+        "react-native-safe-area-context@~5.11.1"
+      ],
+      "docs": "Import from \"./src/virtari/components/dialog\". The source is yours to edit.",
+      "author": "Virtari",
+      "files": [
+        {
+          "path": "registry/virtari/dialog/Dialog.tokens.ts",
+          "type": "registry:file",
+          "target": "~/src/virtari/components/dialog/Dialog.tokens.ts"
+        },
+        {
+          "path": "registry/virtari/dialog/Dialog.tsx",
+          "type": "registry:file",
+          "target": "~/src/virtari/components/dialog/Dialog.tsx"
+        },
+        {
+          "path": "registry/virtari/dialog/ModalScroll.tsx",
+          "type": "registry:file",
+          "target": "~/src/virtari/components/dialog/ModalScroll.tsx"
+        },
+        {
+          "path": "registry/virtari/dialog/area.ts",
+          "type": "registry:file",
+          "target": "~/src/virtari/components/dialog/area.ts"
+        },
+        {
+          "path": "registry/virtari/dialog/disclosure.tsx",
+          "type": "registry:file",
+          "target": "~/src/virtari/components/dialog/disclosure.tsx"
+        },
+        {
+          "path": "registry/virtari/dialog/index.ts",
+          "type": "registry:file",
+          "target": "~/src/virtari/components/dialog/index.ts"
+        }
+      ]
+    },
+    {
+      "name": "drawer",
+      "type": "registry:ui",
+      "title": "Drawer",
+      "description": "Panel from any edge that follows the finger, with snap points, a scrolling body that hands over to the drag, and keyboard avoidance.",
+      "registryDependencies": [
+        "@virtari-native/dialog",
+        "@virtari-native/text",
+        "@virtari-native/virtari-core",
+        "@virtari-native/virtari-license",
+        "@virtari-native/virtari-primitives",
+        "@virtari-native/virtari-utils"
+      ],
+      "dependencies": [
+        "react-native-gesture-handler@~3.3.0",
+        "react-native-reanimated@4.7.1",
+        "react-native-safe-area-context@~5.11.1",
+        "react-native-worklets@0.13.3"
+      ],
+      "docs": "Import from \"./src/virtari/components/drawer\". The source is yours to edit.",
+      "author": "Virtari",
+      "files": [
+        {
+          "path": "registry/virtari/drawer/Drawer.tokens.ts",
+          "type": "registry:file",
+          "target": "~/src/virtari/components/drawer/Drawer.tokens.ts"
+        },
+        {
+          "path": "registry/virtari/drawer/Drawer.tsx",
+          "type": "registry:file",
+          "target": "~/src/virtari/components/drawer/Drawer.tsx"
+        },
+        {
+          "path": "registry/virtari/drawer/index.ts",
+          "type": "registry:file",
+          "target": "~/src/virtari/components/drawer/index.ts"
+        },
+        {
+          "path": "registry/virtari/drawer/settle.ts",
+          "type": "registry:file",
+          "target": "~/src/virtari/components/drawer/settle.ts"
+        },
+        {
+          "path": "registry/virtari/drawer/webDrag.ts",
+          "type": "registry:file",
+          "target": "~/src/virtari/components/drawer/webDrag.ts"
+        }
+      ]
+    },
+    {
+      "name": "dropdown-menu",
+      "type": "registry:ui",
+      "title": "Dropdown Menu",
+      "description": "Menu of actions that grows out of its trigger, with submenus, checkbox and radio items, and slide-to-choose.",
+      "registryDependencies": [
+        "@virtari-native/icons",
+        "@virtari-native/virtari-core",
+        "@virtari-native/virtari-license",
+        "@virtari-native/virtari-primitives",
+        "@virtari-native/virtari-utils"
+      ],
+      "dependencies": [
+        "@tabler/icons-react-native@^3.62.0",
+        "react-native-gesture-handler@~3.3.0",
+        "react-native-reanimated@4.7.1",
+        "react-native-worklets@0.13.3"
+      ],
+      "docs": "Import from \"./src/virtari/components/dropdown-menu\". The source is yours to edit.",
+      "author": "Virtari",
+      "files": [
+        {
+          "path": "registry/virtari/dropdown-menu/DropdownMenu.tokens.ts",
+          "type": "registry:file",
+          "target": "~/src/virtari/components/dropdown-menu/DropdownMenu.tokens.ts"
+        },
+        {
+          "path": "registry/virtari/dropdown-menu/DropdownMenu.tsx",
+          "type": "registry:file",
+          "target": "~/src/virtari/components/dropdown-menu/DropdownMenu.tsx"
+        },
+        {
+          "path": "registry/virtari/dropdown-menu/Menu.tsx",
+          "type": "registry:file",
+          "target": "~/src/virtari/components/dropdown-menu/Menu.tsx"
+        },
+        {
+          "path": "registry/virtari/dropdown-menu/index.ts",
+          "type": "registry:file",
+          "target": "~/src/virtari/components/dropdown-menu/index.ts"
+        },
+        {
+          "path": "registry/virtari/dropdown-menu/track.ts",
+          "type": "registry:file",
+          "target": "~/src/virtari/components/dropdown-menu/track.ts"
+        }
+      ]
+    },
+    {
+      "name": "editor",
+      "type": "registry:ui",
+      "title": "Editor",
+      "description": "A block editor made of native text inputs: paragraphs, headings, lists, to-dos, quotes, code, dividers and images, inline marks stored as ranges, a formatting bar above the keyboard, and Markdown in and out.",
+      "registryDependencies": [
+        "@virtari-native/code",
+        "@virtari-native/icons",
+        "@virtari-native/virtari-core",
+        "@virtari-native/virtari-license",
+        "@virtari-native/virtari-primitives",
+        "@virtari-native/virtari-utils"
+      ],
+      "dependencies": [
+        "@tabler/icons-react-native@^3.62.0",
+        "react-native-gesture-handler@~3.3.0",
+        "react-native-reanimated@4.7.1",
+        "react-native-safe-area-context@~5.11.1",
+        "react-native-worklets@0.13.3"
+      ],
+      "docs": "Import from \"./src/virtari/components/editor\". The source is yours to edit.",
+      "author": "Virtari",
+      "files": [
+        {
+          "path": "registry/virtari/editor/Editor.tokens.ts",
+          "type": "registry:file",
+          "target": "~/src/virtari/components/editor/Editor.tokens.ts"
+        },
+        {
+          "path": "registry/virtari/editor/Editor.tsx",
+          "type": "registry:file",
+          "target": "~/src/virtari/components/editor/Editor.tsx"
+        },
+        {
+          "path": "registry/virtari/editor/EditorBlock.tsx",
+          "type": "registry:file",
+          "target": "~/src/virtari/components/editor/EditorBlock.tsx"
+        },
+        {
+          "path": "registry/virtari/editor/EditorToolbar.tsx",
+          "type": "registry:file",
+          "target": "~/src/virtari/components/editor/EditorToolbar.tsx"
+        },
+        {
+          "path": "registry/virtari/editor/index.ts",
+          "type": "registry:file",
+          "target": "~/src/virtari/components/editor/index.ts"
+        },
+        {
+          "path": "registry/virtari/editor/labels.ts",
+          "type": "registry:file",
+          "target": "~/src/virtari/components/editor/labels.ts"
+        },
+        {
+          "path": "registry/virtari/editor/markdown.ts",
+          "type": "registry:file",
+          "target": "~/src/virtari/components/editor/markdown.ts"
+        },
+        {
+          "path": "registry/virtari/editor/model.ts",
+          "type": "registry:file",
+          "target": "~/src/virtari/components/editor/model.ts"
+        }
+      ]
+    },
+    {
+      "name": "empty-state",
+      "type": "registry:ui",
+      "title": "Empty State",
+      "description": "What to show when there is nothing: a picture, a reason and a next step.",
+      "registryDependencies": [
+        "@virtari-native/text",
+        "@virtari-native/virtari-core",
+        "@virtari-native/virtari-license",
+        "@virtari-native/virtari-utils"
+      ],
+      "dependencies": [
+        "react-native-reanimated@4.7.1"
+      ],
+      "docs": "Import from \"./src/virtari/components/empty-state\". The source is yours to edit.",
+      "author": "Virtari",
+      "files": [
+        {
+          "path": "registry/virtari/empty-state/EmptyState.tokens.ts",
+          "type": "registry:file",
+          "target": "~/src/virtari/components/empty-state/EmptyState.tokens.ts"
+        },
+        {
+          "path": "registry/virtari/empty-state/EmptyState.tsx",
+          "type": "registry:file",
+          "target": "~/src/virtari/components/empty-state/EmptyState.tsx"
+        },
+        {
+          "path": "registry/virtari/empty-state/index.ts",
+          "type": "registry:file",
+          "target": "~/src/virtari/components/empty-state/index.ts"
+        }
+      ]
+    },
+    {
+      "name": "fieldset",
+      "type": "registry:ui",
+      "title": "Fieldset",
+      "description": "Field wires a label, helper text, error and counter to the control inside it; Fieldset groups fields under a legend.",
+      "registryDependencies": [
+        "@virtari-native/icons",
+        "@virtari-native/label",
+        "@virtari-native/virtari-core",
+        "@virtari-native/virtari-license",
+        "@virtari-native/virtari-primitives",
+        "@virtari-native/virtari-utils"
+      ],
+      "dependencies": [
+        "@tabler/icons-react-native@^3.62.0",
+        "react-native-reanimated@4.7.1"
+      ],
+      "docs": "Import from \"./src/virtari/components/fieldset\". The source is yours to edit.",
+      "author": "Virtari",
+      "files": [
+        {
+          "path": "registry/virtari/fieldset/Field.tsx",
+          "type": "registry:file",
+          "target": "~/src/virtari/components/fieldset/Field.tsx"
+        },
+        {
+          "path": "registry/virtari/fieldset/Fieldset.tokens.ts",
+          "type": "registry:file",
+          "target": "~/src/virtari/components/fieldset/Fieldset.tokens.ts"
+        },
+        {
+          "path": "registry/virtari/fieldset/Fieldset.tsx",
+          "type": "registry:file",
+          "target": "~/src/virtari/components/fieldset/Fieldset.tsx"
+        },
+        {
+          "path": "registry/virtari/fieldset/formScope.ts",
+          "type": "registry:file",
+          "target": "~/src/virtari/components/fieldset/formScope.ts"
+        },
+        {
+          "path": "registry/virtari/fieldset/index.ts",
+          "type": "registry:file",
+          "target": "~/src/virtari/components/fieldset/index.ts"
+        },
+        {
+          "path": "registry/virtari/fieldset/textStart.ts",
+          "type": "registry:file",
+          "target": "~/src/virtari/components/fieldset/textStart.ts"
+        },
+        {
+          "path": "registry/virtari/fieldset/useFailedCheckShake.ts",
+          "type": "registry:file",
+          "target": "~/src/virtari/components/fieldset/useFailedCheckShake.ts"
+        },
+        {
+          "path": "registry/virtari/fieldset/useFieldTarget.ts",
+          "type": "registry:file",
+          "target": "~/src/virtari/components/fieldset/useFieldTarget.ts"
+        }
+      ]
+    },
+    {
+      "name": "file-upload",
+      "type": "registry:ui",
+      "title": "File Upload",
+      "description": "File picking with limits, validation messages and a list with thumbnails, progress, retry and remove.",
+      "registryDependencies": [
+        "@virtari-native/button",
+        "@virtari-native/icons",
+        "@virtari-native/virtari-core",
+        "@virtari-native/virtari-license",
+        "@virtari-native/virtari-primitives",
+        "@virtari-native/virtari-utils"
+      ],
+      "dependencies": [
+        "@tabler/icons-react-native@^3.62.0",
+        "expo-document-picker@~58.0.5",
+        "react-native-reanimated@4.7.1",
+        "react-native-worklets@0.13.3"
+      ],
+      "docs": "Import from \"./src/virtari/components/file-upload\". The source is yours to edit.",
+      "author": "Virtari",
+      "files": [
+        {
+          "path": "registry/virtari/file-upload/FileUpload.tokens.ts",
+          "type": "registry:file",
+          "target": "~/src/virtari/components/file-upload/FileUpload.tokens.ts"
+        },
+        {
+          "path": "registry/virtari/file-upload/FileUpload.tsx",
+          "type": "registry:file",
+          "target": "~/src/virtari/components/file-upload/FileUpload.tsx"
+        },
+        {
+          "path": "registry/virtari/file-upload/FileUploadItem.tsx",
+          "type": "registry:file",
+          "target": "~/src/virtari/components/file-upload/FileUploadItem.tsx"
+        },
+        {
+          "path": "registry/virtari/file-upload/context.ts",
+          "type": "registry:file",
+          "target": "~/src/virtari/components/file-upload/context.ts"
+        },
+        {
+          "path": "registry/virtari/file-upload/format.ts",
+          "type": "registry:file",
+          "target": "~/src/virtari/components/file-upload/format.ts"
+        },
+        {
+          "path": "registry/virtari/file-upload/index.ts",
+          "type": "registry:file",
+          "target": "~/src/virtari/components/file-upload/index.ts"
+        },
+        {
+          "path": "registry/virtari/file-upload/labels.ts",
+          "type": "registry:file",
+          "target": "~/src/virtari/components/file-upload/labels.ts"
+        },
+        {
+          "path": "registry/virtari/file-upload/types.ts",
+          "type": "registry:file",
+          "target": "~/src/virtari/components/file-upload/types.ts"
+        },
+        {
+          "path": "registry/virtari/file-upload/validate.ts",
+          "type": "registry:file",
+          "target": "~/src/virtari/components/file-upload/validate.ts"
+        }
+      ]
+    },
+    {
+      "name": "flag",
+      "type": "registry:ui",
+      "title": "Flag",
+      "description": "Country and region flags at one size and shape. They use the device's own flag emoji, so more than 250 flags add almost nothing to the app.",
+      "registryDependencies": [
+        "@virtari-native/virtari-core",
+        "@virtari-native/virtari-license",
+        "@virtari-native/virtari-utils"
+      ],
+      "dependencies": [
+        "react-native-svg@15.16.0"
+      ],
+      "docs": "Import from \"./src/virtari/components/flag\". The source is yours to edit.",
+      "author": "Virtari",
+      "files": [
+        {
+          "path": "registry/virtari/flag/Flag.tokens.ts",
+          "type": "registry:file",
+          "target": "~/src/virtari/components/flag/Flag.tokens.ts"
+        },
+        {
+          "path": "registry/virtari/flag/Flag.tsx",
+          "type": "registry:file",
+          "target": "~/src/virtari/components/flag/Flag.tsx"
+        },
+        {
+          "path": "registry/virtari/flag/codes.ts",
+          "type": "registry:file",
+          "target": "~/src/virtari/components/flag/codes.ts"
+        },
+        {
+          "path": "registry/virtari/flag/drawings.ts",
+          "type": "registry:file",
+          "target": "~/src/virtari/components/flag/drawings.ts"
+        },
+        {
+          "path": "registry/virtari/flag/index.ts",
+          "type": "registry:file",
+          "target": "~/src/virtari/components/flag/index.ts"
+        }
+      ]
+    },
+    {
+      "name": "flow",
+      "type": "registry:ui",
+      "title": "Flow",
+      "description": "A node canvas that pans and pinches, with nodes a finger can drag, SVG edges, handles, controls, a mini map, a layered layout helper and persistence.",
+      "registryDependencies": [
+        "@virtari-native/icons",
+        "@virtari-native/virtari-core",
+        "@virtari-native/virtari-license",
+        "@virtari-native/virtari-primitives",
+        "@virtari-native/virtari-utils"
+      ],
+      "dependencies": [
+        "@tabler/icons-react-native@^3.62.0",
+        "react-native-gesture-handler@~3.3.0",
+        "react-native-reanimated@4.7.1",
+        "react-native-svg@15.16.0",
+        "react-native-worklets@0.13.3"
+      ],
+      "docs": "Import from \"./src/virtari/components/flow\". The source is yours to edit.",
+      "author": "Virtari",
+      "files": [
+        {
+          "path": "registry/virtari/flow/Flow.tokens.ts",
+          "type": "registry:file",
+          "target": "~/src/virtari/components/flow/Flow.tokens.ts"
+        },
+        {
+          "path": "registry/virtari/flow/FlowCanvas.tsx",
+          "type": "registry:file",
+          "target": "~/src/virtari/components/flow/FlowCanvas.tsx"
+        },
+        {
+          "path": "registry/virtari/flow/FlowHandle.tsx",
+          "type": "registry:file",
+          "target": "~/src/virtari/components/flow/FlowHandle.tsx"
+        },
+        {
+          "path": "registry/virtari/flow/FlowNode.tsx",
+          "type": "registry:file",
+          "target": "~/src/virtari/components/flow/FlowNode.tsx"
+        },
+        {
+          "path": "registry/virtari/flow/context.ts",
+          "type": "registry:file",
+          "target": "~/src/virtari/components/flow/context.ts"
+        },
+        {
+          "path": "registry/virtari/flow/geometry.ts",
+          "type": "registry:file",
+          "target": "~/src/virtari/components/flow/geometry.ts"
+        },
+        {
+          "path": "registry/virtari/flow/index.ts",
+          "type": "registry:file",
+          "target": "~/src/virtari/components/flow/index.ts"
+        },
+        {
+          "path": "registry/virtari/flow/layout.ts",
+          "type": "registry:file",
+          "target": "~/src/virtari/components/flow/layout.ts"
+        },
+        {
+          "path": "registry/virtari/flow/types.ts",
+          "type": "registry:file",
+          "target": "~/src/virtari/components/flow/types.ts"
+        },
+        {
+          "path": "registry/virtari/flow/useFlowPersistence.ts",
+          "type": "registry:file",
+          "target": "~/src/virtari/components/flow/useFlowPersistence.ts"
+        }
+      ]
+    },
+    {
+      "name": "form",
+      "type": "registry:ui",
+      "title": "Form",
+      "description": "Form scope with next-field and submit behaviour, plus FormField, FormItem, FormLabel, FormControl, FormDescription and FormMessage.",
+      "registryDependencies": [
+        "@virtari-native/fieldset",
+        "@virtari-native/label",
+        "@virtari-native/virtari-core",
+        "@virtari-native/virtari-license",
+        "@virtari-native/virtari-utils"
+      ],
+      "docs": "Import from \"./src/virtari/components/form\". The source is yours to edit.",
+      "author": "Virtari",
+      "files": [
+        {
+          "path": "registry/virtari/form/Form.tokens.ts",
+          "type": "registry:file",
+          "target": "~/src/virtari/components/form/Form.tokens.ts"
+        },
+        {
+          "path": "registry/virtari/form/Form.tsx",
+          "type": "registry:file",
+          "target": "~/src/virtari/components/form/Form.tsx"
+        },
+        {
+          "path": "registry/virtari/form/FormField.tsx",
+          "type": "registry:file",
+          "target": "~/src/virtari/components/form/FormField.tsx"
+        },
+        {
+          "path": "registry/virtari/form/FormItem.tsx",
+          "type": "registry:file",
+          "target": "~/src/virtari/components/form/FormItem.tsx"
+        },
+        {
+          "path": "registry/virtari/form/context.ts",
+          "type": "registry:file",
+          "target": "~/src/virtari/components/form/context.ts"
+        },
+        {
+          "path": "registry/virtari/form/index.ts",
+          "type": "registry:file",
+          "target": "~/src/virtari/components/form/index.ts"
+        },
+        {
+          "path": "registry/virtari/form/use-form-field.ts",
+          "type": "registry:file",
+          "target": "~/src/virtari/components/form/use-form-field.ts"
+        },
+        {
+          "path": "registry/virtari/form/useLocalForm.ts",
+          "type": "registry:file",
+          "target": "~/src/virtari/components/form/useLocalForm.ts"
+        }
+      ]
+    },
+    {
+      "name": "virtari-glass",
+      "type": "registry:lib",
+      "title": "Glass",
+      "description": "The glass material for VirtariProvider, drawn by the system on iOS 26 and by a blur elsewhere.",
+      "registryDependencies": [
+        "@virtari-native/virtari-core",
+        "@virtari-native/virtari-license"
+      ],
+      "dependencies": [
+        "expo-blur@~58.0.7",
+        "expo-glass-effect@~58.0.6"
+      ],
+      "docs": "Import from \"./src/virtari/lib/glass\". The source is yours to edit.",
+      "author": "Virtari",
+      "files": [
+        {
+          "path": "registry/virtari/virtari-glass/expoGlass.tsx",
+          "type": "registry:file",
+          "target": "~/src/virtari/lib/glass/expoGlass.tsx"
+        },
+        {
+          "path": "registry/virtari/virtari-glass/index.ts",
+          "type": "registry:file",
+          "target": "~/src/virtari/lib/glass/index.ts"
+        }
+      ]
+    },
+    {
+      "name": "header",
+      "type": "registry:ui",
+      "title": "Header",
+      "description": "App bar with rows for actions, titles and filters, a large title that collapses on scroll, and rows that hide or stay.",
+      "registryDependencies": [
+        "@virtari-native/text",
+        "@virtari-native/virtari-core",
+        "@virtari-native/virtari-license",
+        "@virtari-native/virtari-utils"
+      ],
+      "dependencies": [
+        "react-native-reanimated@4.7.1",
+        "react-native-safe-area-context@~5.11.1",
+        "react-native-worklets@0.13.3"
+      ],
+      "docs": "Import from \"./src/virtari/components/header\". The source is yours to edit.",
+      "author": "Virtari",
+      "files": [
+        {
+          "path": "registry/virtari/header/Header.tokens.ts",
+          "type": "registry:file",
+          "target": "~/src/virtari/components/header/Header.tokens.ts"
+        },
+        {
+          "path": "registry/virtari/header/Header.tsx",
+          "type": "registry:file",
+          "target": "~/src/virtari/components/header/Header.tsx"
+        },
+        {
+          "path": "registry/virtari/header/HeaderRow.tsx",
+          "type": "registry:file",
+          "target": "~/src/virtari/components/header/HeaderRow.tsx"
+        },
+        {
+          "path": "registry/virtari/header/index.ts",
+          "type": "registry:file",
+          "target": "~/src/virtari/components/header/index.ts"
+        },
+        {
+          "path": "registry/virtari/header/useHeaderScroll.ts",
+          "type": "registry:file",
+          "target": "~/src/virtari/components/header/useHeaderScroll.ts"
+        }
+      ]
+    },
+    {
+      "name": "icons",
+      "type": "registry:ui",
+      "title": "Icons",
+      "description": "Icon wrapper that takes any Tabler icon and follows the control it sits in.",
+      "registryDependencies": [
+        "@virtari-native/virtari-core",
+        "@virtari-native/virtari-license"
+      ],
+      "docs": "Import from \"./src/virtari/components/icons\". The source is yours to edit.",
+      "author": "Virtari",
+      "files": [
+        {
+          "path": "registry/virtari/icons/Icon.tsx",
+          "type": "registry:file",
+          "target": "~/src/virtari/components/icons/Icon.tsx"
+        },
+        {
+          "path": "registry/virtari/icons/index.ts",
+          "type": "registry:file",
+          "target": "~/src/virtari/components/icons/index.ts"
+        }
+      ]
+    },
+    {
+      "name": "input",
+      "type": "registry:ui",
+      "title": "Input",
+      "description": "Single-line text field with icons, addons, a clear button, password reveal and a password strength meter.",
+      "registryDependencies": [
+        "@virtari-native/fieldset",
+        "@virtari-native/icons",
+        "@virtari-native/virtari-core",
+        "@virtari-native/virtari-license",
+        "@virtari-native/virtari-primitives",
+        "@virtari-native/virtari-utils"
+      ],
+      "dependencies": [
+        "@tabler/icons-react-native@^3.62.0",
+        "react-native-reanimated@4.7.1"
+      ],
+      "docs": "Import from \"./src/virtari/components/input\". The source is yours to edit.",
+      "author": "Virtari",
+      "files": [
+        {
+          "path": "registry/virtari/input/Input.tokens.ts",
+          "type": "registry:file",
+          "target": "~/src/virtari/components/input/Input.tokens.ts"
+        },
+        {
+          "path": "registry/virtari/input/Input.tsx",
+          "type": "registry:file",
+          "target": "~/src/virtari/components/input/Input.tsx"
+        },
+        {
+          "path": "registry/virtari/input/InputAction.tsx",
+          "type": "registry:file",
+          "target": "~/src/virtari/components/input/InputAction.tsx"
+        },
+        {
+          "path": "registry/virtari/input/InputField.tsx",
+          "type": "registry:file",
+          "target": "~/src/virtari/components/input/InputField.tsx"
+        },
+        {
+          "path": "registry/virtari/input/InputShell.tsx",
+          "type": "registry:file",
+          "target": "~/src/virtari/components/input/InputShell.tsx"
+        },
+        {
+          "path": "registry/virtari/input/PasswordInput.tsx",
+          "type": "registry:file",
+          "target": "~/src/virtari/components/input/PasswordInput.tsx"
+        },
+        {
+          "path": "registry/virtari/input/PasswordInputField.tsx",
+          "type": "registry:file",
+          "target": "~/src/virtari/components/input/PasswordInputField.tsx"
+        },
+        {
+          "path": "registry/virtari/input/index.ts",
+          "type": "registry:file",
+          "target": "~/src/virtari/components/input/index.ts"
+        },
+        {
+          "path": "registry/virtari/input/passwordStrength.ts",
+          "type": "registry:file",
+          "target": "~/src/virtari/components/input/passwordStrength.ts"
+        }
+      ]
+    },
+    {
+      "name": "kbd",
+      "type": "registry:ui",
+      "title": "Kbd",
+      "description": "Keycaps and shortcuts, for tablets and phones with a keyboard attached.",
+      "registryDependencies": [
+        "@virtari-native/virtari-core",
+        "@virtari-native/virtari-license",
+        "@virtari-native/virtari-utils"
+      ],
+      "docs": "Import from \"./src/virtari/components/kbd\". The source is yours to edit.",
+      "author": "Virtari",
+      "files": [
+        {
+          "path": "registry/virtari/kbd/Kbd.tsx",
+          "type": "registry:file",
+          "target": "~/src/virtari/components/kbd/Kbd.tsx"
+        },
+        {
+          "path": "registry/virtari/kbd/index.ts",
+          "type": "registry:file",
+          "target": "~/src/virtari/components/kbd/index.ts"
+        },
+        {
+          "path": "registry/virtari/kbd/shortcut.ts",
+          "type": "registry:file",
+          "target": "~/src/virtari/components/kbd/shortcut.ts"
+        }
+      ]
+    },
+    {
+      "name": "label",
+      "type": "registry:ui",
+      "title": "Label",
+      "description": "Text that names a control, with a required marker and press-to-focus.",
+      "registryDependencies": [
+        "@virtari-native/virtari-core",
+        "@virtari-native/virtari-license",
+        "@virtari-native/virtari-utils"
+      ],
+      "docs": "Import from \"./src/virtari/components/label\". The source is yours to edit.",
+      "author": "Virtari",
+      "files": [
+        {
+          "path": "registry/virtari/label/Label.tokens.ts",
+          "type": "registry:file",
+          "target": "~/src/virtari/components/label/Label.tokens.ts"
+        },
+        {
+          "path": "registry/virtari/label/Label.tsx",
+          "type": "registry:file",
+          "target": "~/src/virtari/components/label/Label.tsx"
+        },
+        {
+          "path": "registry/virtari/label/LabelScope.tsx",
+          "type": "registry:file",
+          "target": "~/src/virtari/components/label/LabelScope.tsx"
+        },
+        {
+          "path": "registry/virtari/label/index.ts",
+          "type": "registry:file",
+          "target": "~/src/virtari/components/label/index.ts"
+        }
+      ]
+    },
+    {
+      "name": "language-picker",
+      "type": "registry:ui",
+      "title": "Language Picker",
+      "description": "Language choice in a sheet with search, from a catalog of about 240 languages and regional variants, with names in English, Persian, Arabic and the language itself.",
+      "registryDependencies": [
+        "@virtari-native/flag",
+        "@virtari-native/icons",
+        "@virtari-native/select",
+        "@virtari-native/virtari-core",
+        "@virtari-native/virtari-license",
+        "@virtari-native/virtari-utils"
+      ],
+      "dependencies": [
+        "@tabler/icons-react-native@^3.62.0"
+      ],
+      "docs": "Import from \"./src/virtari/components/language-picker\". The source is yours to edit.",
+      "author": "Virtari",
+      "files": [
+        {
+          "path": "registry/virtari/language-picker/LanguageName.tsx",
+          "type": "registry:file",
+          "target": "~/src/virtari/components/language-picker/LanguageName.tsx"
+        },
+        {
+          "path": "registry/virtari/language-picker/LanguagePicker.tokens.ts",
+          "type": "registry:file",
+          "target": "~/src/virtari/components/language-picker/LanguagePicker.tokens.ts"
+        },
+        {
+          "path": "registry/virtari/language-picker/LanguagePicker.tsx",
+          "type": "registry:file",
+          "target": "~/src/virtari/components/language-picker/LanguagePicker.tsx"
+        },
+        {
+          "path": "registry/virtari/language-picker/index.ts",
+          "type": "registry:file",
+          "target": "~/src/virtari/components/language-picker/index.ts"
+        },
+        {
+          "path": "registry/virtari/language-picker/languages.ts",
+          "type": "registry:file",
+          "target": "~/src/virtari/components/language-picker/languages.ts"
+        },
+        {
+          "path": "registry/virtari/language-picker/table.ts",
+          "type": "registry:file",
+          "target": "~/src/virtari/components/language-picker/table.ts"
+        }
+      ]
+    },
+    {
+      "name": "layout",
+      "type": "registry:ui",
+      "title": "Layout",
+      "description": "Page and flow primitives: Section, Main, Row, Col, Container, Stack, Cluster, Grid, Sidebar and Center.",
+      "registryDependencies": [
+        "@virtari-native/virtari-core",
+        "@virtari-native/virtari-license",
+        "@virtari-native/virtari-utils"
+      ],
+      "docs": "Import from \"./src/virtari/components/layout\". The source is yours to edit.",
+      "author": "Virtari",
+      "files": [
+        {
+          "path": "registry/virtari/layout/Center.tsx",
+          "type": "registry:file",
+          "target": "~/src/virtari/components/layout/Center.tsx"
+        },
+        {
+          "path": "registry/virtari/layout/Cluster.tsx",
+          "type": "registry:file",
+          "target": "~/src/virtari/components/layout/Cluster.tsx"
+        },
+        {
+          "path": "registry/virtari/layout/Col.tsx",
+          "type": "registry:file",
+          "target": "~/src/virtari/components/layout/Col.tsx"
+        },
+        {
+          "path": "registry/virtari/layout/Container.tsx",
+          "type": "registry:file",
+          "target": "~/src/virtari/components/layout/Container.tsx"
+        },
+        {
+          "path": "registry/virtari/layout/Grid.tsx",
+          "type": "registry:file",
+          "target": "~/src/virtari/components/layout/Grid.tsx"
+        },
+        {
+          "path": "registry/virtari/layout/Layout.tokens.ts",
+          "type": "registry:file",
+          "target": "~/src/virtari/components/layout/Layout.tokens.ts"
+        },
+        {
+          "path": "registry/virtari/layout/Main.tsx",
+          "type": "registry:file",
+          "target": "~/src/virtari/components/layout/Main.tsx"
+        },
+        {
+          "path": "registry/virtari/layout/Row.tsx",
+          "type": "registry:file",
+          "target": "~/src/virtari/components/layout/Row.tsx"
+        },
+        {
+          "path": "registry/virtari/layout/Section.tsx",
+          "type": "registry:file",
+          "target": "~/src/virtari/components/layout/Section.tsx"
+        },
+        {
+          "path": "registry/virtari/layout/Sidebar.tsx",
+          "type": "registry:file",
+          "target": "~/src/virtari/components/layout/Sidebar.tsx"
+        },
+        {
+          "path": "registry/virtari/layout/Stack.tsx",
+          "type": "registry:file",
+          "target": "~/src/virtari/components/layout/Stack.tsx"
+        },
+        {
+          "path": "registry/virtari/layout/Tracks.tsx",
+          "type": "registry:file",
+          "target": "~/src/virtari/components/layout/Tracks.tsx"
+        },
+        {
+          "path": "registry/virtari/layout/children.tsx",
+          "type": "registry:file",
+          "target": "~/src/virtari/components/layout/children.tsx"
+        },
+        {
+          "path": "registry/virtari/layout/index.ts",
+          "type": "registry:file",
+          "target": "~/src/virtari/components/layout/index.ts"
+        },
+        {
+          "path": "registry/virtari/layout/placement.ts",
+          "type": "registry:file",
+          "target": "~/src/virtari/components/layout/placement.ts"
+        }
+      ]
+    },
+    {
+      "name": "nav",
+      "type": "registry:ui",
+      "title": "Nav",
+      "description": "Navigation landmark with links, groups, badges and submenus that unfold in place, open as a popover, or shrink to an icon rail.",
+      "registryDependencies": [
+        "@virtari-native/icons",
+        "@virtari-native/virtari-core",
+        "@virtari-native/virtari-license",
+        "@virtari-native/virtari-primitives",
+        "@virtari-native/virtari-utils"
+      ],
+      "dependencies": [
+        "@tabler/icons-react-native@^3.62.0",
+        "react-native-reanimated@4.7.1"
+      ],
+      "docs": "Import from \"./src/virtari/components/nav\". The source is yours to edit.",
+      "author": "Virtari",
+      "files": [
+        {
+          "path": "registry/virtari/nav/Nav.tokens.ts",
+          "type": "registry:file",
+          "target": "~/src/virtari/components/nav/Nav.tokens.ts"
+        },
+        {
+          "path": "registry/virtari/nav/Nav.tsx",
+          "type": "registry:file",
+          "target": "~/src/virtari/components/nav/Nav.tsx"
+        },
+        {
+          "path": "registry/virtari/nav/NavItem.tsx",
+          "type": "registry:file",
+          "target": "~/src/virtari/components/nav/NavItem.tsx"
+        },
+        {
+          "path": "registry/virtari/nav/NavList.tsx",
+          "type": "registry:file",
+          "target": "~/src/virtari/components/nav/NavList.tsx"
+        },
+        {
+          "path": "registry/virtari/nav/NavSubmenu.tsx",
+          "type": "registry:file",
+          "target": "~/src/virtari/components/nav/NavSubmenu.tsx"
+        },
+        {
+          "path": "registry/virtari/nav/context.ts",
+          "type": "registry:file",
+          "target": "~/src/virtari/components/nav/context.ts"
+        },
+        {
+          "path": "registry/virtari/nav/index.ts",
+          "type": "registry:file",
+          "target": "~/src/virtari/components/nav/index.ts"
+        },
+        {
+          "path": "registry/virtari/nav/useRailFade.ts",
+          "type": "registry:file",
+          "target": "~/src/virtari/components/nav/useRailFade.ts"
+        }
+      ]
+    },
+    {
+      "name": "number-input",
+      "type": "registry:ui",
+      "title": "Number Input",
+      "description": "Number field with plus and minus buttons that repeat while held, optional sideways drag, limits and local digits.",
+      "registryDependencies": [
+        "@virtari-native/fieldset",
+        "@virtari-native/icons",
+        "@virtari-native/virtari-core",
+        "@virtari-native/virtari-license",
+        "@virtari-native/virtari-primitives",
+        "@virtari-native/virtari-utils"
+      ],
+      "dependencies": [
+        "@tabler/icons-react-native@^3.62.0",
+        "react-native-gesture-handler@~3.3.0",
+        "react-native-reanimated@4.7.1",
+        "react-native-worklets@0.13.3"
+      ],
+      "docs": "Import from \"./src/virtari/components/number-input\". The source is yours to edit.",
+      "author": "Virtari",
+      "files": [
+        {
+          "path": "registry/virtari/number-input/DigitRoll.tsx",
+          "type": "registry:file",
+          "target": "~/src/virtari/components/number-input/DigitRoll.tsx"
+        },
+        {
+          "path": "registry/virtari/number-input/NumberInput.tokens.ts",
+          "type": "registry:file",
+          "target": "~/src/virtari/components/number-input/NumberInput.tokens.ts"
+        },
+        {
+          "path": "registry/virtari/number-input/NumberInput.tsx",
+          "type": "registry:file",
+          "target": "~/src/virtari/components/number-input/NumberInput.tsx"
+        },
+        {
+          "path": "registry/virtari/number-input/StepButton.tsx",
+          "type": "registry:file",
+          "target": "~/src/virtari/components/number-input/StepButton.tsx"
+        },
+        {
+          "path": "registry/virtari/number-input/index.ts",
+          "type": "registry:file",
+          "target": "~/src/virtari/components/number-input/index.ts"
+        },
+        {
+          "path": "registry/virtari/number-input/number.ts",
+          "type": "registry:file",
+          "target": "~/src/virtari/components/number-input/number.ts"
+        }
+      ]
+    },
+    {
+      "name": "otp-input",
+      "type": "registry:ui",
+      "title": "Otp Input",
+      "description": "One-time code entry: one real text field under a row of cells, with SMS autofill, paste, and refused and accepted states.",
+      "registryDependencies": [
+        "@virtari-native/fieldset",
+        "@virtari-native/icons",
+        "@virtari-native/virtari-core",
+        "@virtari-native/virtari-license",
+        "@virtari-native/virtari-primitives",
+        "@virtari-native/virtari-utils"
+      ],
+      "dependencies": [
+        "@tabler/icons-react-native@^3.62.0",
+        "react-native-reanimated@4.7.1"
+      ],
+      "docs": "Import from \"./src/virtari/components/otp-input\". The source is yours to edit.",
+      "author": "Virtari",
+      "files": [
+        {
+          "path": "registry/virtari/otp-input/OtpCell.tsx",
+          "type": "registry:file",
+          "target": "~/src/virtari/components/otp-input/OtpCell.tsx"
+        },
+        {
+          "path": "registry/virtari/otp-input/OtpInput.tokens.ts",
+          "type": "registry:file",
+          "target": "~/src/virtari/components/otp-input/OtpInput.tokens.ts"
+        },
+        {
+          "path": "registry/virtari/otp-input/OtpInput.tsx",
+          "type": "registry:file",
+          "target": "~/src/virtari/components/otp-input/OtpInput.tsx"
+        },
+        {
+          "path": "registry/virtari/otp-input/code.ts",
+          "type": "registry:file",
+          "target": "~/src/virtari/components/otp-input/code.ts"
+        },
+        {
+          "path": "registry/virtari/otp-input/index.ts",
+          "type": "registry:file",
+          "target": "~/src/virtari/components/otp-input/index.ts"
+        }
+      ]
+    },
+    {
+      "name": "pagination",
+      "type": "registry:ui",
+      "title": "Pagination",
+      "description": "Page controls for a list or table: previous and next, page numbers with a highlight that can be dragged, a range, and rows per page.",
+      "registryDependencies": [
+        "@virtari-native/icons",
+        "@virtari-native/segmented-control",
+        "@virtari-native/virtari-core",
+        "@virtari-native/virtari-license",
+        "@virtari-native/virtari-primitives",
+        "@virtari-native/virtari-utils"
+      ],
+      "dependencies": [
+        "@tabler/icons-react-native@^3.62.0",
+        "react-native-gesture-handler@~3.3.0",
+        "react-native-reanimated@4.7.1",
+        "react-native-worklets@0.13.3"
+      ],
+      "docs": "Import from \"./src/virtari/components/pagination\". The source is yours to edit.",
+      "author": "Virtari",
+      "files": [
+        {
+          "path": "registry/virtari/pagination/Pagination.tokens.ts",
+          "type": "registry:file",
+          "target": "~/src/virtari/components/pagination/Pagination.tokens.ts"
+        },
+        {
+          "path": "registry/virtari/pagination/Pagination.tsx",
+          "type": "registry:file",
+          "target": "~/src/virtari/components/pagination/Pagination.tsx"
+        },
+        {
+          "path": "registry/virtari/pagination/context.ts",
+          "type": "registry:file",
+          "target": "~/src/virtari/components/pagination/context.ts"
+        },
+        {
+          "path": "registry/virtari/pagination/index.ts",
+          "type": "registry:file",
+          "target": "~/src/virtari/components/pagination/index.ts"
+        },
+        {
+          "path": "registry/virtari/pagination/use-pagination.ts",
+          "type": "registry:file",
+          "target": "~/src/virtari/components/pagination/use-pagination.ts"
+        }
+      ]
+    },
+    {
+      "name": "phone-input",
+      "type": "registry:ui",
+      "title": "Phone Input",
+      "description": "Phone number field with a searchable country sheet, formatting while typing and an E.164 result.",
+      "registryDependencies": [
+        "@virtari-native/fieldset",
+        "@virtari-native/flag",
+        "@virtari-native/icons",
+        "@virtari-native/text",
+        "@virtari-native/virtari-core",
+        "@virtari-native/virtari-license",
+        "@virtari-native/virtari-primitives",
+        "@virtari-native/virtari-utils"
+      ],
+      "dependencies": [
+        "@tabler/icons-react-native@^3.62.0",
+        "libphonenumber-js@^1.12.41",
+        "react-native-gesture-handler@~3.3.0",
+        "react-native-reanimated@4.7.1",
+        "react-native-safe-area-context@~5.11.1",
+        "react-native-worklets@0.13.3"
+      ],
+      "docs": "Import from \"./src/virtari/components/phone-input\". The source is yours to edit.",
+      "author": "Virtari",
+      "files": [
+        {
+          "path": "registry/virtari/phone-input/CountrySheet.tsx",
+          "type": "registry:file",
+          "target": "~/src/virtari/components/phone-input/CountrySheet.tsx"
+        },
+        {
+          "path": "registry/virtari/phone-input/PhoneInput.tokens.ts",
+          "type": "registry:file",
+          "target": "~/src/virtari/components/phone-input/PhoneInput.tokens.ts"
+        },
+        {
+          "path": "registry/virtari/phone-input/PhoneInput.tsx",
+          "type": "registry:file",
+          "target": "~/src/virtari/components/phone-input/PhoneInput.tsx"
+        },
+        {
+          "path": "registry/virtari/phone-input/PhoneInputCountrySelect.tsx",
+          "type": "registry:file",
+          "target": "~/src/virtari/components/phone-input/PhoneInputCountrySelect.tsx"
+        },
+        {
+          "path": "registry/virtari/phone-input/countries.ts",
+          "type": "registry:file",
+          "target": "~/src/virtari/components/phone-input/countries.ts"
+        },
+        {
+          "path": "registry/virtari/phone-input/generated/countries.ts",
+          "type": "registry:file",
+          "target": "~/src/virtari/components/phone-input/generated/countries.ts"
+        },
+        {
+          "path": "registry/virtari/phone-input/index.ts",
+          "type": "registry:file",
+          "target": "~/src/virtari/components/phone-input/index.ts"
+        },
+        {
+          "path": "registry/virtari/phone-input/labels.ts",
+          "type": "registry:file",
+          "target": "~/src/virtari/components/phone-input/labels.ts"
+        },
+        {
+          "path": "registry/virtari/phone-input/phone.ts",
+          "type": "registry:file",
+          "target": "~/src/virtari/components/phone-input/phone.ts"
+        },
+        {
+          "path": "registry/virtari/phone-input/usePhoneInput.ts",
+          "type": "registry:file",
+          "target": "~/src/virtari/components/phone-input/usePhoneInput.ts"
+        }
+      ]
+    },
+    {
+      "name": "popover",
+      "type": "registry:ui",
+      "title": "Popover",
+      "description": "Small interactive panel that grows out of its trigger and stays on screen.",
+      "registryDependencies": [
+        "@virtari-native/virtari-core",
+        "@virtari-native/virtari-license",
+        "@virtari-native/virtari-primitives",
+        "@virtari-native/virtari-utils"
+      ],
+      "dependencies": [
+        "react-native-reanimated@4.7.1"
+      ],
+      "docs": "Import from \"./src/virtari/components/popover\". The source is yours to edit.",
+      "author": "Virtari",
+      "files": [
+        {
+          "path": "registry/virtari/popover/Popover.tokens.ts",
+          "type": "registry:file",
+          "target": "~/src/virtari/components/popover/Popover.tokens.ts"
+        },
+        {
+          "path": "registry/virtari/popover/Popover.tsx",
+          "type": "registry:file",
+          "target": "~/src/virtari/components/popover/Popover.tsx"
+        },
+        {
+          "path": "registry/virtari/popover/index.ts",
+          "type": "registry:file",
+          "target": "~/src/virtari/components/popover/index.ts"
+        }
+      ]
+    },
+    {
+      "name": "virtari-primitives",
+      "type": "registry:lib",
+      "title": "Primitives",
+      "description": "Behaviour without a look of its own: Pressable, Overlay, presence, anchoring, Collapse, FieldFrame and the draggable selection.",
+      "registryDependencies": [
+        "@virtari-native/virtari-core",
+        "@virtari-native/virtari-license",
+        "@virtari-native/virtari-utils"
+      ],
+      "dependencies": [
+        "react-native-gesture-handler@~3.3.0",
+        "react-native-reanimated@4.7.1",
+        "react-native-safe-area-context@~5.11.1",
+        "react-native-svg@15.16.0",
+        "react-native-worklets@0.13.3"
+      ],
+      "docs": "Import from \"./src/virtari/lib/primitives\". The source is yours to edit.",
+      "author": "Virtari",
+      "files": [
+        {
+          "path": "registry/virtari/virtari-primitives/Collapse.tsx",
+          "type": "registry:file",
+          "target": "~/src/virtari/lib/primitives/Collapse.tsx"
+        },
+        {
+          "path": "registry/virtari/virtari-primitives/FieldFrame.tsx",
+          "type": "registry:file",
+          "target": "~/src/virtari/lib/primitives/FieldFrame.tsx"
+        },
+        {
+          "path": "registry/virtari/virtari-primitives/Overlay.tsx",
+          "type": "registry:file",
+          "target": "~/src/virtari/lib/primitives/Overlay.tsx"
+        },
+        {
+          "path": "registry/virtari/virtari-primitives/Pressable.tsx",
+          "type": "registry:file",
+          "target": "~/src/virtari/lib/primitives/Pressable.tsx"
+        },
+        {
+          "path": "registry/virtari/virtari-primitives/Slot.tsx",
+          "type": "registry:file",
+          "target": "~/src/virtari/lib/primitives/Slot.tsx"
+        },
+        {
+          "path": "registry/virtari/virtari-primitives/SpinnerRing.tsx",
+          "type": "registry:file",
+          "target": "~/src/virtari/lib/primitives/SpinnerRing.tsx"
+        },
+        {
+          "path": "registry/virtari/virtari-primitives/index.ts",
+          "type": "registry:file",
+          "target": "~/src/virtari/lib/primitives/index.ts"
+        },
+        {
+          "path": "registry/virtari/virtari-primitives/useAnchor.ts",
+          "type": "registry:file",
+          "target": "~/src/virtari/lib/primitives/useAnchor.ts"
+        },
+        {
+          "path": "registry/virtari/virtari-primitives/usePresence.ts",
+          "type": "registry:file",
+          "target": "~/src/virtari/lib/primitives/usePresence.ts"
+        },
+        {
+          "path": "registry/virtari/virtari-primitives/useTravel.ts",
+          "type": "registry:file",
+          "target": "~/src/virtari/lib/primitives/useTravel.ts"
+        }
+      ]
+    },
+    {
+      "name": "progress",
+      "type": "registry:ui",
+      "title": "Progress",
+      "description": "How much is done, as a bar or a ring, or that work goes on when the amount is unknown.",
+      "registryDependencies": [
+        "@virtari-native/virtari-core",
+        "@virtari-native/virtari-license",
+        "@virtari-native/virtari-utils"
+      ],
+      "dependencies": [
+        "react-native-reanimated@4.7.1",
+        "react-native-svg@15.16.0"
+      ],
+      "docs": "Import from \"./src/virtari/components/progress\". The source is yours to edit.",
+      "author": "Virtari",
+      "files": [
+        {
+          "path": "registry/virtari/progress/Bar.tsx",
+          "type": "registry:file",
+          "target": "~/src/virtari/components/progress/Bar.tsx"
+        },
+        {
+          "path": "registry/virtari/progress/Progress.tokens.ts",
+          "type": "registry:file",
+          "target": "~/src/virtari/components/progress/Progress.tokens.ts"
+        },
+        {
+          "path": "registry/virtari/progress/Progress.tsx",
+          "type": "registry:file",
+          "target": "~/src/virtari/components/progress/Progress.tsx"
+        },
+        {
+          "path": "registry/virtari/progress/Ring.tsx",
+          "type": "registry:file",
+          "target": "~/src/virtari/components/progress/Ring.tsx"
+        },
+        {
+          "path": "registry/virtari/progress/index.ts",
+          "type": "registry:file",
+          "target": "~/src/virtari/components/progress/index.ts"
+        },
+        {
+          "path": "registry/virtari/progress/useLoop.ts",
+          "type": "registry:file",
+          "target": "~/src/virtari/components/progress/useLoop.ts"
+        }
+      ]
+    },
+    {
+      "name": "radio-group",
+      "type": "registry:ui",
+      "title": "Radio Group",
+      "description": "One choice out of a few, as radios, cards, pills or a segmented bar with a draggable tile.",
+      "registryDependencies": [
+        "@virtari-native/checkbox",
+        "@virtari-native/virtari-core",
+        "@virtari-native/virtari-license",
+        "@virtari-native/virtari-primitives",
+        "@virtari-native/virtari-utils"
+      ],
+      "dependencies": [
+        "react-native-gesture-handler@~3.3.0",
+        "react-native-reanimated@4.7.1",
+        "react-native-worklets@0.13.3"
+      ],
+      "docs": "Import from \"./src/virtari/components/radio-group\". The source is yours to edit.",
+      "author": "Virtari",
+      "files": [
+        {
+          "path": "registry/virtari/radio-group/RadioGroup.tokens.ts",
+          "type": "registry:file",
+          "target": "~/src/virtari/components/radio-group/RadioGroup.tokens.ts"
+        },
+        {
+          "path": "registry/virtari/radio-group/RadioGroup.tsx",
+          "type": "registry:file",
+          "target": "~/src/virtari/components/radio-group/RadioGroup.tsx"
+        },
+        {
+          "path": "registry/virtari/radio-group/RadioMark.tsx",
+          "type": "registry:file",
+          "target": "~/src/virtari/components/radio-group/RadioMark.tsx"
+        },
+        {
+          "path": "registry/virtari/radio-group/SegmentedRadio.tsx",
+          "type": "registry:file",
+          "target": "~/src/virtari/components/radio-group/SegmentedRadio.tsx"
+        },
+        {
+          "path": "registry/virtari/radio-group/context.ts",
+          "type": "registry:file",
+          "target": "~/src/virtari/components/radio-group/context.ts"
+        },
+        {
+          "path": "registry/virtari/radio-group/index.ts",
+          "type": "registry:file",
+          "target": "~/src/virtari/components/radio-group/index.ts"
+        }
+      ]
+    },
+    {
+      "name": "scroll-area",
+      "type": "registry:ui",
+      "title": "Scroll Area",
+      "description": "A scrolling region with edge fades, arrow buttons, an end-reached callback, or a marquee that can be dragged and paused.",
+      "registryDependencies": [
+        "@virtari-native/icons",
+        "@virtari-native/virtari-core",
+        "@virtari-native/virtari-license",
+        "@virtari-native/virtari-primitives",
+        "@virtari-native/virtari-utils"
+      ],
+      "dependencies": [
+        "@tabler/icons-react-native@^3.62.0",
+        "react-native-gesture-handler@~3.3.0",
+        "react-native-reanimated@4.7.1",
+        "react-native-svg@15.16.0"
+      ],
+      "docs": "Import from \"./src/virtari/components/scroll-area\". The source is yours to edit.",
+      "author": "Virtari",
+      "files": [
+        {
+          "path": "registry/virtari/scroll-area/EdgeFade.tsx",
+          "type": "registry:file",
+          "target": "~/src/virtari/components/scroll-area/EdgeFade.tsx"
+        },
+        {
+          "path": "registry/virtari/scroll-area/Marquee.tsx",
+          "type": "registry:file",
+          "target": "~/src/virtari/components/scroll-area/Marquee.tsx"
+        },
+        {
+          "path": "registry/virtari/scroll-area/ScrollArea.tokens.ts",
+          "type": "registry:file",
+          "target": "~/src/virtari/components/scroll-area/ScrollArea.tokens.ts"
+        },
+        {
+          "path": "registry/virtari/scroll-area/ScrollArea.tsx",
+          "type": "registry:file",
+          "target": "~/src/virtari/components/scroll-area/ScrollArea.tsx"
+        },
+        {
+          "path": "registry/virtari/scroll-area/ScrollAreaArrow.tsx",
+          "type": "registry:file",
+          "target": "~/src/virtari/components/scroll-area/ScrollAreaArrow.tsx"
+        },
+        {
+          "path": "registry/virtari/scroll-area/index.ts",
+          "type": "registry:file",
+          "target": "~/src/virtari/components/scroll-area/index.ts"
+        }
+      ]
+    },
+    {
+      "name": "segmented-control",
+      "type": "registry:ui",
+      "title": "Segmented Control",
+      "description": "One choice out of two to five, all visible, on a track whose tile can be dragged.",
+      "registryDependencies": [
+        "@virtari-native/tabs",
+        "@virtari-native/virtari-core",
+        "@virtari-native/virtari-license",
+        "@virtari-native/virtari-utils"
+      ],
+      "docs": "Import from \"./src/virtari/components/segmented-control\". The source is yours to edit.",
+      "author": "Virtari",
+      "files": [
+        {
+          "path": "registry/virtari/segmented-control/SegmentedControl.tokens.ts",
+          "type": "registry:file",
+          "target": "~/src/virtari/components/segmented-control/SegmentedControl.tokens.ts"
+        },
+        {
+          "path": "registry/virtari/segmented-control/SegmentedControl.tsx",
+          "type": "registry:file",
+          "target": "~/src/virtari/components/segmented-control/SegmentedControl.tsx"
+        },
+        {
+          "path": "registry/virtari/segmented-control/index.ts",
+          "type": "registry:file",
+          "target": "~/src/virtari/components/segmented-control/index.ts"
+        }
+      ]
+    },
+    {
+      "name": "select",
+      "type": "registry:ui",
+      "title": "Select",
+      "description": "Select for one value, Combobox for search and several values, and SelectField for a label, help and error. Short lists open as a menu, long ones as a sheet with search.",
+      "registryDependencies": [
+        "@virtari-native/button",
+        "@virtari-native/dropdown-menu",
+        "@virtari-native/icons",
+        "@virtari-native/virtari-core",
+        "@virtari-native/virtari-license",
+        "@virtari-native/virtari-primitives",
+        "@virtari-native/virtari-utils"
+      ],
+      "dependencies": [
+        "@tabler/icons-react-native@^3.62.0",
+        "react-native-gesture-handler@~3.3.0",
+        "react-native-reanimated@4.7.1",
+        "react-native-safe-area-context@~5.11.1",
+        "react-native-worklets@0.13.3"
+      ],
+      "docs": "Import from \"./src/virtari/components/select\". The source is yours to edit.",
+      "author": "Virtari",
+      "files": [
+        {
+          "path": "registry/virtari/select/Combobox.tsx",
+          "type": "registry:file",
+          "target": "~/src/virtari/components/select/Combobox.tsx"
+        },
+        {
+          "path": "registry/virtari/select/OptionRow.tsx",
+          "type": "registry:file",
+          "target": "~/src/virtari/components/select/OptionRow.tsx"
+        },
+        {
+          "path": "registry/virtari/select/SearchField.tsx",
+          "type": "registry:file",
+          "target": "~/src/virtari/components/select/SearchField.tsx"
+        },
+        {
+          "path": "registry/virtari/select/Select.tokens.ts",
+          "type": "registry:file",
+          "target": "~/src/virtari/components/select/Select.tokens.ts"
+        },
+        {
+          "path": "registry/virtari/select/Select.tsx",
+          "type": "registry:file",
+          "target": "~/src/virtari/components/select/Select.tsx"
+        },
+        {
+          "path": "registry/virtari/select/SelectField.tsx",
+          "type": "registry:file",
+          "target": "~/src/virtari/components/select/SelectField.tsx"
+        },
+        {
+          "path": "registry/virtari/select/Sheet.tsx",
+          "type": "registry:file",
+          "target": "~/src/virtari/components/select/Sheet.tsx"
+        },
+        {
+          "path": "registry/virtari/select/TriggerFrame.tsx",
+          "type": "registry:file",
+          "target": "~/src/virtari/components/select/TriggerFrame.tsx"
+        },
+        {
+          "path": "registry/virtari/select/fold.ts",
+          "type": "registry:file",
+          "target": "~/src/virtari/components/select/fold.ts"
+        },
+        {
+          "path": "registry/virtari/select/index.ts",
+          "type": "registry:file",
+          "target": "~/src/virtari/components/select/index.ts"
+        },
+        {
+          "path": "registry/virtari/select/useCombobox.ts",
+          "type": "registry:file",
+          "target": "~/src/virtari/components/select/useCombobox.ts"
+        }
+      ]
+    },
+    {
+      "name": "separator",
+      "type": "registry:ui",
+      "title": "Separator",
+      "description": "Thin line between regions, horizontal or vertical, with optional words in the middle.",
+      "registryDependencies": [
+        "@virtari-native/virtari-core",
+        "@virtari-native/virtari-license",
+        "@virtari-native/virtari-utils"
+      ],
+      "docs": "Import from \"./src/virtari/components/separator\". The source is yours to edit.",
+      "author": "Virtari",
+      "files": [
+        {
+          "path": "registry/virtari/separator/Separator.tokens.ts",
+          "type": "registry:file",
+          "target": "~/src/virtari/components/separator/Separator.tokens.ts"
+        },
+        {
+          "path": "registry/virtari/separator/Separator.tsx",
+          "type": "registry:file",
+          "target": "~/src/virtari/components/separator/Separator.tsx"
+        },
+        {
+          "path": "registry/virtari/separator/index.ts",
+          "type": "registry:file",
+          "target": "~/src/virtari/components/separator/index.ts"
+        }
+      ]
+    },
+    {
+      "name": "sidebar",
+      "type": "registry:ui",
+      "title": "Sidebar",
+      "description": "Side navigation that is a drawer following the finger on phones and a column that folds into an icon rail on tablets.",
+      "registryDependencies": [
+        "@virtari-native/icons",
+        "@virtari-native/nav",
+        "@virtari-native/virtari-core",
+        "@virtari-native/virtari-license",
+        "@virtari-native/virtari-primitives",
+        "@virtari-native/virtari-utils"
+      ],
+      "dependencies": [
+        "@tabler/icons-react-native@^3.62.0",
+        "react-native-gesture-handler@~3.3.0",
+        "react-native-reanimated@4.7.1",
+        "react-native-safe-area-context@~5.11.1",
+        "react-native-worklets@0.13.3"
+      ],
+      "docs": "Import from \"./src/virtari/components/sidebar\". The source is yours to edit.",
+      "author": "Virtari",
+      "files": [
+        {
+          "path": "registry/virtari/sidebar/Sidebar.tokens.ts",
+          "type": "registry:file",
+          "target": "~/src/virtari/components/sidebar/Sidebar.tokens.ts"
+        },
+        {
+          "path": "registry/virtari/sidebar/Sidebar.tsx",
+          "type": "registry:file",
+          "target": "~/src/virtari/components/sidebar/Sidebar.tsx"
+        },
+        {
+          "path": "registry/virtari/sidebar/SidebarParts.tsx",
+          "type": "registry:file",
+          "target": "~/src/virtari/components/sidebar/SidebarParts.tsx"
+        },
+        {
+          "path": "registry/virtari/sidebar/SidebarProvider.tsx",
+          "type": "registry:file",
+          "target": "~/src/virtari/components/sidebar/SidebarProvider.tsx"
+        },
+        {
+          "path": "registry/virtari/sidebar/SidebarTrigger.tsx",
+          "type": "registry:file",
+          "target": "~/src/virtari/components/sidebar/SidebarTrigger.tsx"
+        },
+        {
+          "path": "registry/virtari/sidebar/context.ts",
+          "type": "registry:file",
+          "target": "~/src/virtari/components/sidebar/context.ts"
+        },
+        {
+          "path": "registry/virtari/sidebar/index.ts",
+          "type": "registry:file",
+          "target": "~/src/virtari/components/sidebar/index.ts"
+        },
+        {
+          "path": "registry/virtari/sidebar/usePull.ts",
+          "type": "registry:file",
+          "target": "~/src/virtari/components/sidebar/usePull.ts"
+        }
+      ]
+    },
+    {
+      "name": "skeleton",
+      "type": "registry:ui",
+      "title": "Skeleton",
+      "description": "Placeholder shapes while content loads, and a crossfade to the real content.",
+      "registryDependencies": [
+        "@virtari-native/virtari-core",
+        "@virtari-native/virtari-license",
+        "@virtari-native/virtari-utils"
+      ],
+      "dependencies": [
+        "react-native-reanimated@4.7.1",
+        "react-native-worklets@0.13.3"
+      ],
+      "docs": "Import from \"./src/virtari/components/skeleton\". The source is yours to edit.",
+      "author": "Virtari",
+      "files": [
+        {
+          "path": "registry/virtari/skeleton/Skeleton.tokens.ts",
+          "type": "registry:file",
+          "target": "~/src/virtari/components/skeleton/Skeleton.tokens.ts"
+        },
+        {
+          "path": "registry/virtari/skeleton/Skeleton.tsx",
+          "type": "registry:file",
+          "target": "~/src/virtari/components/skeleton/Skeleton.tsx"
+        },
+        {
+          "path": "registry/virtari/skeleton/SkeletonSwap.tsx",
+          "type": "registry:file",
+          "target": "~/src/virtari/components/skeleton/SkeletonSwap.tsx"
+        },
+        {
+          "path": "registry/virtari/skeleton/index.ts",
+          "type": "registry:file",
+          "target": "~/src/virtari/components/skeleton/index.ts"
+        }
+      ]
+    },
+    {
+      "name": "slider",
+      "type": "registry:ui",
+      "title": "Slider",
+      "description": "Picks a number or a range by dragging, with marks, a value bubble and a vertical layout.",
+      "registryDependencies": [
+        "@virtari-native/virtari-core",
+        "@virtari-native/virtari-license",
+        "@virtari-native/virtari-utils"
+      ],
+      "dependencies": [
+        "react-native-gesture-handler@~3.3.0",
+        "react-native-reanimated@4.7.1",
+        "react-native-worklets@0.13.3"
+      ],
+      "docs": "Import from \"./src/virtari/components/slider\". The source is yours to edit.",
+      "author": "Virtari",
+      "files": [
+        {
+          "path": "registry/virtari/slider/Slider.tokens.ts",
+          "type": "registry:file",
+          "target": "~/src/virtari/components/slider/Slider.tokens.ts"
+        },
+        {
+          "path": "registry/virtari/slider/Slider.tsx",
+          "type": "registry:file",
+          "target": "~/src/virtari/components/slider/Slider.tsx"
+        },
+        {
+          "path": "registry/virtari/slider/SliderMarks.tsx",
+          "type": "registry:file",
+          "target": "~/src/virtari/components/slider/SliderMarks.tsx"
+        },
+        {
+          "path": "registry/virtari/slider/SliderThumb.tsx",
+          "type": "registry:file",
+          "target": "~/src/virtari/components/slider/SliderThumb.tsx"
+        },
+        {
+          "path": "registry/virtari/slider/index.ts",
+          "type": "registry:file",
+          "target": "~/src/virtari/components/slider/index.ts"
+        },
+        {
+          "path": "registry/virtari/slider/values.ts",
+          "type": "registry:file",
+          "target": "~/src/virtari/components/slider/values.ts"
+        }
+      ]
+    },
+    {
+      "name": "spinner",
+      "type": "registry:ui",
+      "title": "Spinner",
+      "description": "Activity of unknown length in six shapes, five sizes and three speeds.",
+      "registryDependencies": [
+        "@virtari-native/virtari-core",
+        "@virtari-native/virtari-license",
+        "@virtari-native/virtari-utils"
+      ],
+      "dependencies": [
+        "react-native-reanimated@4.7.1",
+        "react-native-svg@15.16.0"
+      ],
+      "docs": "Import from \"./src/virtari/components/spinner\". The source is yours to edit.",
+      "author": "Virtari",
+      "files": [
+        {
+          "path": "registry/virtari/spinner/Spinner.tokens.ts",
+          "type": "registry:file",
+          "target": "~/src/virtari/components/spinner/Spinner.tokens.ts"
+        },
+        {
+          "path": "registry/virtari/spinner/Spinner.tsx",
+          "type": "registry:file",
+          "target": "~/src/virtari/components/spinner/Spinner.tsx"
+        },
+        {
+          "path": "registry/virtari/spinner/index.ts",
+          "type": "registry:file",
+          "target": "~/src/virtari/components/spinner/index.ts"
+        }
+      ]
+    },
+    {
+      "name": "stepper",
+      "type": "registry:ui",
+      "title": "Stepper",
+      "description": "Progress through a few numbered steps, across or down, with a status every step says aloud.",
+      "registryDependencies": [
+        "@virtari-native/icons",
+        "@virtari-native/virtari-core",
+        "@virtari-native/virtari-license",
+        "@virtari-native/virtari-utils"
+      ],
+      "dependencies": [
+        "@tabler/icons-react-native@^3.62.0",
+        "react-native-reanimated@4.7.1"
+      ],
+      "docs": "Import from \"./src/virtari/components/stepper\". The source is yours to edit.",
+      "author": "Virtari",
+      "files": [
+        {
+          "path": "registry/virtari/stepper/Stepper.tokens.ts",
+          "type": "registry:file",
+          "target": "~/src/virtari/components/stepper/Stepper.tokens.ts"
+        },
+        {
+          "path": "registry/virtari/stepper/Stepper.tsx",
+          "type": "registry:file",
+          "target": "~/src/virtari/components/stepper/Stepper.tsx"
+        },
+        {
+          "path": "registry/virtari/stepper/context.ts",
+          "type": "registry:file",
+          "target": "~/src/virtari/components/stepper/context.ts"
+        },
+        {
+          "path": "registry/virtari/stepper/index.ts",
+          "type": "registry:file",
+          "target": "~/src/virtari/components/stepper/index.ts"
+        }
+      ]
+    },
+    {
+      "name": "switch",
+      "type": "registry:ui",
+      "title": "Switch",
+      "description": "An on or off setting that takes effect at once, tapped or dragged.",
+      "registryDependencies": [
+        "@virtari-native/virtari-core",
+        "@virtari-native/virtari-license",
+        "@virtari-native/virtari-primitives",
+        "@virtari-native/virtari-utils"
+      ],
+      "dependencies": [
+        "react-native-gesture-handler@~3.3.0",
+        "react-native-reanimated@4.7.1",
+        "react-native-worklets@0.13.3"
+      ],
+      "docs": "Import from \"./src/virtari/components/switch\". The source is yours to edit.",
+      "author": "Virtari",
+      "files": [
+        {
+          "path": "registry/virtari/switch/Switch.tokens.ts",
+          "type": "registry:file",
+          "target": "~/src/virtari/components/switch/Switch.tokens.ts"
+        },
+        {
+          "path": "registry/virtari/switch/Switch.tsx",
+          "type": "registry:file",
+          "target": "~/src/virtari/components/switch/Switch.tsx"
+        },
+        {
+          "path": "registry/virtari/switch/index.ts",
+          "type": "registry:file",
+          "target": "~/src/virtari/components/switch/index.ts"
+        }
+      ]
+    },
+    {
+      "name": "table",
+      "type": "registry:ui",
+      "title": "Table",
+      "description": "Table parts for small, hand-written tables, with measured columns, sideways scrolling, pinned columns, density, striping and selected rows.",
+      "registryDependencies": [
+        "@virtari-native/text",
+        "@virtari-native/virtari-core",
+        "@virtari-native/virtari-license",
+        "@virtari-native/virtari-primitives",
+        "@virtari-native/virtari-utils"
+      ],
+      "dependencies": [
+        "@tabler/icons-react-native@^3.62.0",
+        "react-native-reanimated@4.7.1"
+      ],
+      "docs": "Import from \"./src/virtari/components/table\". The source is yours to edit.",
+      "author": "Virtari",
+      "files": [
+        {
+          "path": "registry/virtari/table/Sideways.tsx",
+          "type": "registry:file",
+          "target": "~/src/virtari/components/table/Sideways.tsx"
+        },
+        {
+          "path": "registry/virtari/table/SortMark.tsx",
+          "type": "registry:file",
+          "target": "~/src/virtari/components/table/SortMark.tsx"
+        },
+        {
+          "path": "registry/virtari/table/Table.tokens.ts",
+          "type": "registry:file",
+          "target": "~/src/virtari/components/table/Table.tokens.ts"
+        },
+        {
+          "path": "registry/virtari/table/Table.tsx",
+          "type": "registry:file",
+          "target": "~/src/virtari/components/table/Table.tsx"
+        },
+        {
+          "path": "registry/virtari/table/index.ts",
+          "type": "registry:file",
+          "target": "~/src/virtari/components/table/index.ts"
+        }
+      ]
+    },
+    {
+      "name": "tabs",
+      "type": "registry:ui",
+      "title": "Tabs",
+      "description": "Tabs with nine looks, an indicator that travels on a spring and can be dragged, a list that scrolls, and panels that swipe.",
+      "registryDependencies": [
+        "@virtari-native/virtari-core",
+        "@virtari-native/virtari-license",
+        "@virtari-native/virtari-primitives",
+        "@virtari-native/virtari-utils"
+      ],
+      "dependencies": [
+        "react-native-gesture-handler@~3.3.0",
+        "react-native-reanimated@4.7.1",
+        "react-native-worklets@0.13.3"
+      ],
+      "docs": "Import from \"./src/virtari/components/tabs\". The source is yours to edit.",
+      "author": "Virtari",
+      "files": [
+        {
+          "path": "registry/virtari/tabs/Tabs.tokens.ts",
+          "type": "registry:file",
+          "target": "~/src/virtari/components/tabs/Tabs.tokens.ts"
+        },
+        {
+          "path": "registry/virtari/tabs/Tabs.tsx",
+          "type": "registry:file",
+          "target": "~/src/virtari/components/tabs/Tabs.tsx"
+        },
+        {
+          "path": "registry/virtari/tabs/TabsPanels.tsx",
+          "type": "registry:file",
+          "target": "~/src/virtari/components/tabs/TabsPanels.tsx"
+        },
+        {
+          "path": "registry/virtari/tabs/context.ts",
+          "type": "registry:file",
+          "target": "~/src/virtari/components/tabs/context.ts"
+        },
+        {
+          "path": "registry/virtari/tabs/index.ts",
+          "type": "registry:file",
+          "target": "~/src/virtari/components/tabs/index.ts"
+        },
+        {
+          "path": "registry/virtari/tabs/useContentSwipe.ts",
+          "type": "registry:file",
+          "target": "~/src/virtari/components/tabs/useContentSwipe.ts"
+        }
+      ]
+    },
+    {
+      "name": "tag-input",
+      "type": "registry:ui",
+      "title": "Tag Input",
+      "description": "Text field that turns words into removable tags, with paste, validation and spoken feedback.",
+      "registryDependencies": [
+        "@virtari-native/fieldset",
+        "@virtari-native/icons",
+        "@virtari-native/virtari-core",
+        "@virtari-native/virtari-license",
+        "@virtari-native/virtari-primitives",
+        "@virtari-native/virtari-utils"
+      ],
+      "dependencies": [
+        "@tabler/icons-react-native@^3.62.0",
+        "react-native-reanimated@4.7.1"
+      ],
+      "docs": "Import from \"./src/virtari/components/tag-input\". The source is yours to edit.",
+      "author": "Virtari",
+      "files": [
+        {
+          "path": "registry/virtari/tag-input/Tag.tsx",
+          "type": "registry:file",
+          "target": "~/src/virtari/components/tag-input/Tag.tsx"
+        },
+        {
+          "path": "registry/virtari/tag-input/TagInput.tokens.ts",
+          "type": "registry:file",
+          "target": "~/src/virtari/components/tag-input/TagInput.tokens.ts"
+        },
+        {
+          "path": "registry/virtari/tag-input/TagInput.tsx",
+          "type": "registry:file",
+          "target": "~/src/virtari/components/tag-input/TagInput.tsx"
+        },
+        {
+          "path": "registry/virtari/tag-input/index.ts",
+          "type": "registry:file",
+          "target": "~/src/virtari/components/tag-input/index.ts"
+        },
+        {
+          "path": "registry/virtari/tag-input/useShake.ts",
+          "type": "registry:file",
+          "target": "~/src/virtari/components/tag-input/useShake.ts"
+        }
+      ]
+    },
+    {
+      "name": "text",
+      "type": "registry:ui",
+      "title": "Text",
+      "description": "Text and Heading with the Virtari type scale, tones and direction-aware alignment.",
+      "registryDependencies": [
+        "@virtari-native/virtari-core",
+        "@virtari-native/virtari-license",
+        "@virtari-native/virtari-primitives",
+        "@virtari-native/virtari-utils"
+      ],
+      "docs": "Import from \"./src/virtari/components/text\". The source is yours to edit.",
+      "author": "Virtari",
+      "files": [
+        {
+          "path": "registry/virtari/text/Heading.tsx",
+          "type": "registry:file",
+          "target": "~/src/virtari/components/text/Heading.tsx"
+        },
+        {
+          "path": "registry/virtari/text/Text.tokens.ts",
+          "type": "registry:file",
+          "target": "~/src/virtari/components/text/Text.tokens.ts"
+        },
+        {
+          "path": "registry/virtari/text/Text.tsx",
+          "type": "registry:file",
+          "target": "~/src/virtari/components/text/Text.tsx"
+        },
+        {
+          "path": "registry/virtari/text/index.ts",
+          "type": "registry:file",
+          "target": "~/src/virtari/components/text/index.ts"
+        }
+      ]
+    },
+    {
+      "name": "textarea",
+      "type": "registry:ui",
+      "title": "Textarea",
+      "description": "Multi-line text field that grows with its text between minRows and maxRows.",
+      "registryDependencies": [
+        "@virtari-native/fieldset",
+        "@virtari-native/input",
+        "@virtari-native/virtari-core",
+        "@virtari-native/virtari-license",
+        "@virtari-native/virtari-utils"
+      ],
+      "docs": "Import from \"./src/virtari/components/textarea\". The source is yours to edit.",
+      "author": "Virtari",
+      "files": [
+        {
+          "path": "registry/virtari/textarea/Textarea.tokens.ts",
+          "type": "registry:file",
+          "target": "~/src/virtari/components/textarea/Textarea.tokens.ts"
+        },
+        {
+          "path": "registry/virtari/textarea/Textarea.tsx",
+          "type": "registry:file",
+          "target": "~/src/virtari/components/textarea/Textarea.tsx"
+        },
+        {
+          "path": "registry/virtari/textarea/TextareaField.tsx",
+          "type": "registry:file",
+          "target": "~/src/virtari/components/textarea/TextareaField.tsx"
+        },
+        {
+          "path": "registry/virtari/textarea/index.ts",
+          "type": "registry:file",
+          "target": "~/src/virtari/components/textarea/index.ts"
+        }
+      ]
+    },
+    {
+      "name": "timeline",
+      "type": "registry:ui",
+      "title": "Timeline",
+      "description": "Events in order along a line, vertical or horizontal, with status marks, cards, badges and times.",
+      "registryDependencies": [
+        "@virtari-native/icons",
+        "@virtari-native/text",
+        "@virtari-native/virtari-core",
+        "@virtari-native/virtari-license",
+        "@virtari-native/virtari-primitives",
+        "@virtari-native/virtari-utils"
+      ],
+      "dependencies": [
+        "@tabler/icons-react-native@^3.62.0",
+        "react-native-reanimated@4.7.1",
+        "react-native-svg@15.16.0"
+      ],
+      "docs": "Import from \"./src/virtari/components/timeline\". The source is yours to edit.",
+      "author": "Virtari",
+      "files": [
+        {
+          "path": "registry/virtari/timeline/Timeline.tokens.ts",
+          "type": "registry:file",
+          "target": "~/src/virtari/components/timeline/Timeline.tokens.ts"
+        },
+        {
+          "path": "registry/virtari/timeline/Timeline.tsx",
+          "type": "registry:file",
+          "target": "~/src/virtari/components/timeline/Timeline.tsx"
+        },
+        {
+          "path": "registry/virtari/timeline/index.ts",
+          "type": "registry:file",
+          "target": "~/src/virtari/components/timeline/index.ts"
+        }
+      ]
+    },
+    {
+      "name": "toast",
+      "type": "registry:ui",
+      "title": "Toast",
+      "description": "Short messages above the app that can be swiped away, stacked, updated by a promise and answered with an action.",
+      "registryDependencies": [
+        "@virtari-native/button",
+        "@virtari-native/icons",
+        "@virtari-native/text",
+        "@virtari-native/virtari-core",
+        "@virtari-native/virtari-license",
+        "@virtari-native/virtari-primitives",
+        "@virtari-native/virtari-utils"
+      ],
+      "dependencies": [
+        "@tabler/icons-react-native@^3.62.0",
+        "react-native-gesture-handler@~3.3.0",
+        "react-native-reanimated@4.7.1",
+        "react-native-safe-area-context@~5.11.1",
+        "react-native-svg@15.16.0",
+        "react-native-worklets@0.13.3"
+      ],
+      "docs": "Import from \"./src/virtari/components/toast\". The source is yours to edit.",
+      "author": "Virtari",
+      "files": [
+        {
+          "path": "registry/virtari/toast/Toast.tokens.ts",
+          "type": "registry:file",
+          "target": "~/src/virtari/components/toast/Toast.tokens.ts"
+        },
+        {
+          "path": "registry/virtari/toast/ToastItem.tsx",
+          "type": "registry:file",
+          "target": "~/src/virtari/components/toast/ToastItem.tsx"
+        },
+        {
+          "path": "registry/virtari/toast/Toaster.tsx",
+          "type": "registry:file",
+          "target": "~/src/virtari/components/toast/Toaster.tsx"
+        },
+        {
+          "path": "registry/virtari/toast/index.ts",
+          "type": "registry:file",
+          "target": "~/src/virtari/components/toast/index.ts"
+        },
+        {
+          "path": "registry/virtari/toast/store.ts",
+          "type": "registry:file",
+          "target": "~/src/virtari/components/toast/store.ts"
+        },
+        {
+          "path": "registry/virtari/toast/toast.ts",
+          "type": "registry:file",
+          "target": "~/src/virtari/components/toast/toast.ts"
+        },
+        {
+          "path": "registry/virtari/toast/types.ts",
+          "type": "registry:file",
+          "target": "~/src/virtari/components/toast/types.ts"
+        }
+      ]
+    },
+    {
+      "name": "toggle",
+      "type": "registry:ui",
+      "title": "Toggle",
+      "description": "A button that stays pressed, such as Bold or Favorite.",
+      "registryDependencies": [
+        "@virtari-native/virtari-core",
+        "@virtari-native/virtari-license",
+        "@virtari-native/virtari-primitives",
+        "@virtari-native/virtari-utils"
+      ],
+      "docs": "Import from \"./src/virtari/components/toggle\". The source is yours to edit.",
+      "author": "Virtari",
+      "files": [
+        {
+          "path": "registry/virtari/toggle/Toggle.tokens.ts",
+          "type": "registry:file",
+          "target": "~/src/virtari/components/toggle/Toggle.tokens.ts"
+        },
+        {
+          "path": "registry/virtari/toggle/Toggle.tsx",
+          "type": "registry:file",
+          "target": "~/src/virtari/components/toggle/Toggle.tsx"
+        },
+        {
+          "path": "registry/virtari/toggle/index.ts",
+          "type": "registry:file",
+          "target": "~/src/virtari/components/toggle/index.ts"
+        }
+      ]
+    },
+    {
+      "name": "virtari-tokens",
+      "type": "registry:lib",
+      "title": "Tokens",
+      "description": "The Virtari theme for React Native: color roles, spacing, sizes, radii, type, shadows, layers and spring laws, resolved from the web tokens.",
+      "docs": "Import from \"./src/virtari/lib/tokens\". The source is yours to edit.",
+      "author": "Virtari",
+      "files": [
+        {
+          "path": "registry/virtari/virtari-tokens/createTheme.ts",
+          "type": "registry:file",
+          "target": "~/src/virtari/lib/tokens/createTheme.ts"
+        },
+        {
+          "path": "registry/virtari/virtari-tokens/generated.ts",
+          "type": "registry:file",
+          "target": "~/src/virtari/lib/tokens/generated.ts"
+        },
+        {
+          "path": "registry/virtari/virtari-tokens/index.ts",
+          "type": "registry:file",
+          "target": "~/src/virtari/lib/tokens/index.ts"
+        },
+        {
+          "path": "registry/virtari/virtari-tokens/surfaces.ts",
+          "type": "registry:file",
+          "target": "~/src/virtari/lib/tokens/surfaces.ts"
+        }
+      ],
+      "registryDependencies": [
+        "@virtari-native/virtari-license"
+      ]
+    },
+    {
+      "name": "tooltip",
+      "type": "registry:ui",
+      "title": "Tooltip",
+      "description": "Short extra words about a control: hold it, hover it or focus it.",
+      "registryDependencies": [
+        "@virtari-native/virtari-core",
+        "@virtari-native/virtari-license",
+        "@virtari-native/virtari-primitives",
+        "@virtari-native/virtari-utils"
+      ],
+      "dependencies": [
+        "react-native-reanimated@4.7.1",
+        "react-native-svg@15.16.0"
+      ],
+      "docs": "Import from \"./src/virtari/components/tooltip\". The source is yours to edit.",
+      "author": "Virtari",
+      "files": [
+        {
+          "path": "registry/virtari/tooltip/Tooltip.tokens.ts",
+          "type": "registry:file",
+          "target": "~/src/virtari/components/tooltip/Tooltip.tokens.ts"
+        },
+        {
+          "path": "registry/virtari/tooltip/Tooltip.tsx",
+          "type": "registry:file",
+          "target": "~/src/virtari/components/tooltip/Tooltip.tsx"
+        },
+        {
+          "path": "registry/virtari/tooltip/index.ts",
+          "type": "registry:file",
+          "target": "~/src/virtari/components/tooltip/index.ts"
+        }
+      ]
+    },
+    {
+      "name": "tree-view",
+      "type": "registry:ui",
+      "title": "Tree View",
+      "description": "Nested rows that unfold in place, with optional single or multiple selection.",
+      "registryDependencies": [
+        "@virtari-native/icons",
+        "@virtari-native/virtari-core",
+        "@virtari-native/virtari-license",
+        "@virtari-native/virtari-primitives",
+        "@virtari-native/virtari-utils"
+      ],
+      "dependencies": [
+        "@tabler/icons-react-native@^3.62.0",
+        "react-native-reanimated@4.7.1"
+      ],
+      "docs": "Import from \"./src/virtari/components/tree-view\". The source is yours to edit.",
+      "author": "Virtari",
+      "files": [
+        {
+          "path": "registry/virtari/tree-view/TreeView.tokens.ts",
+          "type": "registry:file",
+          "target": "~/src/virtari/components/tree-view/TreeView.tokens.ts"
+        },
+        {
+          "path": "registry/virtari/tree-view/TreeView.tsx",
+          "type": "registry:file",
+          "target": "~/src/virtari/components/tree-view/TreeView.tsx"
+        },
+        {
+          "path": "registry/virtari/tree-view/index.ts",
+          "type": "registry:file",
+          "target": "~/src/virtari/components/tree-view/index.ts"
+        },
+        {
+          "path": "registry/virtari/tree-view/useTreeKeys.ts",
+          "type": "registry:file",
+          "target": "~/src/virtari/components/tree-view/useTreeKeys.ts"
+        }
+      ]
+    },
+    {
+      "name": "virtari-utils",
+      "type": "registry:lib",
+      "title": "Utils",
+      "description": "Springs, fades and the small hooks every Virtari Native component is built with.",
+      "registryDependencies": [
+        "@virtari-native/virtari-license",
+        "@virtari-native/virtari-tokens"
+      ],
+      "dependencies": [
+        "react-native-reanimated@4.7.1"
+      ],
+      "docs": "Import from \"./src/virtari/lib/utils\". The source is yours to edit.",
+      "author": "Virtari",
+      "files": [
+        {
+          "path": "registry/virtari/virtari-utils/color.ts",
+          "type": "registry:file",
+          "target": "~/src/virtari/lib/utils/color.ts"
+        },
+        {
+          "path": "registry/virtari/virtari-utils/hooks.ts",
+          "type": "registry:file",
+          "target": "~/src/virtari/lib/utils/hooks.ts"
+        },
+        {
+          "path": "registry/virtari/virtari-utils/index.ts",
+          "type": "registry:file",
+          "target": "~/src/virtari/lib/utils/index.ts"
+        },
+        {
+          "path": "registry/virtari/virtari-utils/refs.ts",
+          "type": "registry:file",
+          "target": "~/src/virtari/lib/utils/refs.ts"
+        },
+        {
+          "path": "registry/virtari/virtari-utils/spring.ts",
+          "type": "registry:file",
+          "target": "~/src/virtari/lib/utils/spring.ts"
+        }
+      ]
+    },
+    {
+      "name": "visually-hidden",
+      "type": "registry:ui",
+      "title": "Visually Hidden",
+      "description": "Text that a screen reader speaks and nobody sees.",
+      "registryDependencies": [
+        "@virtari-native/virtari-license",
+        "@virtari-native/virtari-primitives",
+        "@virtari-native/virtari-utils"
+      ],
+      "docs": "Import from \"./src/virtari/components/visually-hidden\". The source is yours to edit.",
+      "author": "Virtari",
+      "files": [
+        {
+          "path": "registry/virtari/visually-hidden/VisuallyHidden.tsx",
+          "type": "registry:file",
+          "target": "~/src/virtari/components/visually-hidden/VisuallyHidden.tsx"
+        },
+        {
+          "path": "registry/virtari/visually-hidden/index.ts",
+          "type": "registry:file",
+          "target": "~/src/virtari/components/visually-hidden/index.ts"
+        }
+      ]
+    },
+    {
+      "name": "virtari-all",
+      "type": "registry:block",
+      "title": "Virtari Native complete",
+      "description": "Every Virtari Native component. Prefer single items for a smaller app.",
+      "registryDependencies": [
+        "@virtari-native/accordion",
+        "@virtari-native/alert",
+        "@virtari-native/alert-dialog",
+        "@virtari-native/avatar",
+        "@virtari-native/badge",
+        "@virtari-native/bottom-nav",
+        "@virtari-native/breadcrumb",
+        "@virtari-native/button",
+        "@virtari-native/button-group",
+        "@virtari-native/card",
+        "@virtari-native/carousel",
+        "@virtari-native/charts",
+        "@virtari-native/checkbox",
+        "@virtari-native/chip",
+        "@virtari-native/code",
+        "@virtari-native/collapsible",
+        "@virtari-native/color-picker",
+        "@virtari-native/command",
+        "@virtari-native/copy-button",
+        "@virtari-native/data-table",
+        "@virtari-native/date-picker",
+        "@virtari-native/dialog",
+        "@virtari-native/drawer",
+        "@virtari-native/dropdown-menu",
+        "@virtari-native/editor",
+        "@virtari-native/empty-state",
+        "@virtari-native/fieldset",
+        "@virtari-native/file-upload",
+        "@virtari-native/flag",
+        "@virtari-native/flow",
+        "@virtari-native/form",
+        "@virtari-native/header",
+        "@virtari-native/icons",
+        "@virtari-native/input",
+        "@virtari-native/kbd",
+        "@virtari-native/label",
+        "@virtari-native/language-picker",
+        "@virtari-native/layout",
+        "@virtari-native/nav",
+        "@virtari-native/number-input",
+        "@virtari-native/otp-input",
+        "@virtari-native/pagination",
+        "@virtari-native/phone-input",
+        "@virtari-native/popover",
+        "@virtari-native/progress",
+        "@virtari-native/radio-group",
+        "@virtari-native/scroll-area",
+        "@virtari-native/segmented-control",
+        "@virtari-native/select",
+        "@virtari-native/separator",
+        "@virtari-native/sidebar",
+        "@virtari-native/skeleton",
+        "@virtari-native/slider",
+        "@virtari-native/spinner",
+        "@virtari-native/stepper",
+        "@virtari-native/switch",
+        "@virtari-native/table",
+        "@virtari-native/tabs",
+        "@virtari-native/tag-input",
+        "@virtari-native/text",
+        "@virtari-native/textarea",
+        "@virtari-native/timeline",
+        "@virtari-native/toast",
+        "@virtari-native/toggle",
+        "@virtari-native/tooltip",
+        "@virtari-native/tree-view",
+        "@virtari-native/virtari-base",
+        "@virtari-native/virtari-charts-core",
+        "@virtari-native/virtari-color-engine",
+        "@virtari-native/virtari-core",
+        "@virtari-native/virtari-license",
+        "@virtari-native/virtari-primitives",
+        "@virtari-native/virtari-tokens",
+        "@virtari-native/virtari-utils",
+        "@virtari-native/visually-hidden"
+      ],
+      "author": "Virtari"
+    },
+    {
+      "name": "virtari-ai",
+      "type": "registry:file",
+      "title": "Virtari Native rules for AI tools",
+      "description": "The design-rule checker and the project contract for AI coding tools. The skills come with `npx virtari init`.",
+      "docs": "Append src/virtari/ai/AGENTS.md to the project's AGENTS.md. See the Virtari Native README.",
+      "author": "Virtari",
+      "files": [
+        {
+          "path": "registry/virtari/virtari-ai/scripts/virtari-native-check.mjs",
+          "type": "registry:file",
+          "target": "~/src/virtari/ai/virtari-native-check.mjs"
+        },
+        {
+          "path": "registry/virtari/virtari-ai/docs/AGENTS.md",
+          "type": "registry:file",
+          "target": "~/src/virtari/ai/AGENTS.md"
+        },
+        {
+          "path": "registry/virtari/virtari-ai/docs/CLAUDE.md",
+          "type": "registry:file",
+          "target": "~/src/virtari/ai/CLAUDE.md"
+        },
+        {
+          "path": "registry/virtari/virtari-ai/docs/claude-settings.json",
+          "type": "registry:file",
+          "target": "~/src/virtari/ai/claude-settings.json"
+        }
+      ],
+      "registryDependencies": [
+        "@virtari-native/virtari-license"
+      ]
+    }
+  ]
+}

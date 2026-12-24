@@ -1,4 +1,4 @@
-import { CHART_MOTION, mix, springEase, staggered } from "@virtari-packages/charts-core";
+import { CHART_MOTION, mix, springEase, staggered } from "@virtari-packages/native-charts-core";
 import { useReducedMotion } from "@virtari-packages/native-core";
 import { useEffect } from "react";
 import { Easing, ReduceMotion, interpolateColor, useDerivedValue, useSharedValue, withTiming, type SharedValue } from "react-native-reanimated";

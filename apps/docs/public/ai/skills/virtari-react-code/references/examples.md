@@ -96,6 +96,8 @@ All documentation sections importing this package (some demonstrate another pack
 - `carousel/9` — Thumbs gallery; source `apps/docs/src/pages/CarouselPage.tsx` lines 421–471.
 - `carousel/10` — All nav variants; source `apps/docs/src/pages/CarouselPage.tsx` lines 474–510.
 - `carousel/11` — Usage; source `apps/docs/src/pages/CarouselPage.tsx` lines 513–530.
+- `charts/1` — All charts; source `apps/docs/src/pages/ChartsPage.tsx` lines 11–20.
+- `charts/2` — Usage; source `apps/docs/src/pages/ChartsPage.tsx` lines 23–47.
 - `checkbox/1` — States; source `apps/docs/src/pages/CheckboxPage.tsx` lines 298–313.
 - `checkbox/2` — Sizes; source `apps/docs/src/pages/CheckboxPage.tsx` lines 315–348.
 - `checkbox/3` — Nested Checkbox (Parent-Child); source `apps/docs/src/pages/CheckboxPage.tsx` lines 350–358.
@@ -210,11 +212,11 @@ All documentation sections importing this package (some demonstrate another pack
 - `dropdown-menu/1` — Basic; source `apps/docs/src/pages/DropdownMenuPage.tsx` lines 16–33.
 - `dropdown-menu/2` — With Disabled Items; source `apps/docs/src/pages/DropdownMenuPage.tsx` lines 35–50.
 - `dropdown-menu/3` — Usage; source `apps/docs/src/pages/DropdownMenuPage.tsx` lines 52–69.
-- `editor/1` — Overview; source `apps/docs/src/pages/EditorPage.tsx` lines 118–144.
-- `editor/2` — Pro preset; source `apps/docs/src/pages/EditorPage.tsx` lines 146–198.
-- `editor/3` — Block tools placement; source `apps/docs/src/pages/EditorPage.tsx` lines 200–250.
-- `editor/4` — Core preset; source `apps/docs/src/pages/EditorPage.tsx` lines 252–276.
-- `editor/5` — Field integration; source `apps/docs/src/pages/EditorPage.tsx` lines 278–294.
+- `editor/1` — Overview; source `apps/docs/src/pages/EditorPage.tsx` lines 119–145.
+- `editor/2` — Pro preset; source `apps/docs/src/pages/EditorPage.tsx` lines 147–199.
+- `editor/3` — Block tools placement; source `apps/docs/src/pages/EditorPage.tsx` lines 201–251.
+- `editor/4` — Core preset; source `apps/docs/src/pages/EditorPage.tsx` lines 253–277.
+- `editor/5` — Field integration; source `apps/docs/src/pages/EditorPage.tsx` lines 279–295.
 - `empty-state/1` — Default; source `apps/docs/src/pages/EmptyStatePage.tsx` lines 38–52.
 - `empty-state/2` — Sizes; source `apps/docs/src/pages/EmptyStatePage.tsx` lines 54–64.
 - `empty-state/3` — Horizontal; source `apps/docs/src/pages/EmptyStatePage.tsx` lines 66–74.
@@ -542,12 +544,12 @@ All documentation sections importing this package (some demonstrate another pack
 - `typography/1` — Font Scale; source `apps/docs/src/pages/TypographyPage.tsx` lines 27–42.
 - `typography/2` — Font Weights; source `apps/docs/src/pages/TypographyPage.tsx` lines 44–62.
 - `typography/3` — Font Families; source `apps/docs/src/pages/TypographyPage.tsx` lines 64–85.
-- `utilities/1` — {text("Use the actual class, with its exact value", "نام واقعی کلاس و مقدار دقیق آن")}; source `apps/docs/src/pages/UtilitiesPage.tsx` lines 31–35.
-- `utilities/2` — {text("Utility catalog", "فهرست یوتیلیتی‌ها")}; source `apps/docs/src/pages/UtilitiesPage.tsx` lines 36–60.
-- `utilities/3` — {text("Responsive layout example", "نمونهٔ چیدمان واکنش‌گرا")}; source `apps/docs/src/pages/UtilitiesPage.tsx` lines 61–66.
-- `utilities/4` — {text("Flex, gap and padding", "فلکس، فاصله و پدینگ")}; source `apps/docs/src/pages/UtilitiesPage.tsx` lines 67–73.
-- `utilities/5` — {text("Logical spacing and direction", "فاصله‌گذاری منطقی و جهت متن")}; source `apps/docs/src/pages/UtilitiesPage.tsx` lines 74–85.
-- `utilities/6` — {text("Utility layer overrides", "اولویت لایهٔ یوتیلیتی")}; source `apps/docs/src/pages/UtilitiesPage.tsx` lines 86–92.
+- `utilities/1` — {text("Use the actual class, with its exact value", "نام واقعی کلاس و مقدار دقیق آن")}; source `apps/docs/src/pages/UtilitiesPage.tsx` lines 33–37.
+- `utilities/2` — {text("Utility catalog", "فهرست یوتیلیتی‌ها")}; source `apps/docs/src/pages/UtilitiesPage.tsx` lines 38–62.
+- `utilities/3` — {text("Responsive layout example", "نمونهٔ چیدمان واکنش‌گرا")}; source `apps/docs/src/pages/UtilitiesPage.tsx` lines 63–68.
+- `utilities/4` — {text("Flex, gap and padding", "فلکس، فاصله و پدینگ")}; source `apps/docs/src/pages/UtilitiesPage.tsx` lines 69–75.
+- `utilities/5` — {text("Logical spacing and direction", "فاصله‌گذاری منطقی و جهت متن")}; source `apps/docs/src/pages/UtilitiesPage.tsx` lines 76–87.
+- `utilities/6` — {text("Utility layer overrides", "اولویت لایهٔ یوتیلیتی")}; source `apps/docs/src/pages/UtilitiesPage.tsx` lines 88–94.
 - `yoopta-editor/1` — Overview; source `apps/docs/src/pages/YooptaEditorPage.tsx` lines 15–27.
 - `yoopta-editor/2` — Live playground; source `apps/docs/src/pages/YooptaEditorPage.tsx` lines 29–45.
 - `yoopta-editor/3` — Output (JSON); source `apps/docs/src/pages/YooptaEditorPage.tsx` lines 47–52.

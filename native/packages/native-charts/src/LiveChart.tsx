@@ -1,4 +1,4 @@
-import { CHART_MARKS, CHART_MOTION, createFormatter, toNumber, type ChartRow, type ChartSeries } from "@virtari-packages/charts-core";
+import { CHART_MARKS, CHART_MOTION, createFormatter, toNumber, type ChartRow, type ChartSeries } from "@virtari-packages/native-charts-core";
 import { useReducedMotion } from "@virtari-packages/native-core";
 import { Button } from "@virtari-packages/native-button";
 import { Icon } from "@virtari-packages/native-icons";

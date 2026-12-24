@@ -7,9 +7,13 @@
   "packageManager": "pnpm@10.28.0",
   "scripts": {
     "tokens:build": "node scripts/build-tokens.mjs",
+    "charts:build": "node scripts/build-charts-core.mjs",
     "typecheck": "tsc -p .",
     "test": "jest",
-    "example": "pnpm --filter @virtari-packages/native-example start"
+    "example": "pnpm --filter @virtari-packages/native-example start",
+    "packages:build": "node scripts/build-packages.mjs --strict",
+    "registry:build": "node scripts/build-registry.mjs",
+    "design:check": "node scripts/virtari-native-check.mjs apps/example/src"
   },
   "devDependencies": {
     "@react-native/jest-preset": "0.88.2",

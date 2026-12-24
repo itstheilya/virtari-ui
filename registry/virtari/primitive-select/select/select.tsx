@@ -465,11 +465,20 @@ const SelectContent = React.forwardRef<SelectContentElement, SelectContentProps>
   (props: ScopedProps<SelectContentProps>, forwardedRef) => {
     const context = useSelectContext(CONTENT_NAME, props.__scopeSelect);
     const [fragment, setFragment] = React.useState<DocumentFragment>();
+    const exitCopyRef = React.useRef<ExitCopy | null>(null);
 
     // setting the fragment in `useLayoutEffect` as `DocumentFragment` doesn't exist on the server
     useLayoutEffect(() => {
       setFragment(new DocumentFragment());
     }, []);
+
+    // By now the content has unmounted, so focus, scroll, outside pointers and typeahead are free.
+    useLayoutEffect(() => {
+      if (context.open || !exitCopyRef.current) return;
+      const stop = playExitCopy(exitCopyRef.current);
+      exitCopyRef.current = null;
+      return stop;
+    }, [context.open]);
 
     if (!context.open) {
       const frag = fragment as Element | undefined;
@@ -485,11 +494,76 @@ const SelectContent = React.forwardRef<SelectContentElement, SelectContentProps>
         : null;
     }
 
-    return <SelectContentImpl {...props} ref={forwardedRef} />;
+    return <SelectContentImpl {...props} exitCopyRef={exitCopyRef} ref={forwardedRef} />;
   }
 );
 
 SelectContent.displayName = CONTENT_NAME;
+
+/* -------------------------------------------------------------------------------------------------
+ * Exit copy
+ *
+ * The content must unmount at once when it closes, because its focus scope, scroll lock and
+ * dismissable layer last as long as it does. So the exit animation of `[data-state="closed"]` runs
+ * on an inert copy of its markup, which is never focusable, clickable or announced.
+ * -----------------------------------------------------------------------------------------------*/
+
+type ExitCopy = {
+  wrapper: HTMLElement;
+  content: HTMLElement;
+  parent: Node;
+  scrollTop: number;
+  animationName: string;
+};
+
+const VIEWPORT_SELECTOR = '[data-vds-select-viewport]';
+
+function createExitCopy(content: HTMLElement): ExitCopy | null {
+  const wrapper = content.parentElement;
+  const parent = wrapper?.parentNode;
+  if (!wrapper || !parent) return null;
+
+  const { animationName, opacity, scale } = getComputedStyle(content);
+  const copy = wrapper.cloneNode(true) as HTMLElement;
+  const contentCopy = copy.children[Array.from(wrapper.children).indexOf(content)] as HTMLElement;
+  copy.setAttribute('aria-hidden', 'true');
+  copy.setAttribute('inert', '');
+  copy.style.pointerEvents = 'none';
+  copy.querySelectorAll('[id]').forEach((element) => element.removeAttribute('id'));
+  contentCopy.removeAttribute('id');
+  contentCopy.setAttribute('data-state', 'closed');
+  // A close halfway through the entrance carries on from what was on screen.
+  contentCopy.style.opacity = opacity;
+  contentCopy.style.scale = scale;
+
+  const scrollTop = content.querySelector(VIEWPORT_SELECTOR)?.scrollTop ?? 0;
+  return { wrapper: copy, content: contentCopy, parent, scrollTop, animationName };
+}
+
+function playExitCopy({ wrapper, content, parent, scrollTop, animationName }: ExitCopy) {
+  const remove = () => wrapper.remove();
+  // Before the next paint, but after the commit, so it never holds up the return of focus.
+  const frame = requestAnimationFrame(() => {
+    parent.appendChild(wrapper);
+    const viewport = content.querySelector(VIEWPORT_SELECTOR);
+    if (viewport) viewport.scrollTop = scrollTop;
+
+    const exitName = getComputedStyle(content).animationName || 'none';
+    if (exitName === 'none' || exitName === animationName) {
+      remove();
+      return;
+    }
+    const handleEnd = (event: AnimationEvent) => {
+      if (event.target === content) remove();
+    };
+    content.addEventListener('animationend', handleEnd);
+    content.addEventListener('animationcancel', handleEnd);
+  });
+  return () => {
+    cancelAnimationFrame(frame);
+    remove();
+  };
+}
 
 /* -------------------------------------------------------------------------------------------------
  * SelectContentImpl
@@ -526,6 +600,7 @@ type DismissableLayerProps = React.ComponentPropsWithoutRef<typeof DismissableLa
 type FocusScopeProps = React.ComponentPropsWithoutRef<typeof FocusScope>;
 
 type SelectPopperPrivateProps = { onPlaced?: PopperContentProps['onPlaced'] };
+type SelectContentImplPrivateProps = { exitCopyRef: React.RefObject<ExitCopy | null> };
 
 interface SelectContentImplProps
   extends Omit<SelectPopperPositionProps, keyof SelectPopperPrivateProps>,
@@ -551,10 +626,14 @@ interface SelectContentImplProps
 
 const Slot = createSlot('SelectContent.RemoveScroll');
 
-const SelectContentImpl = React.forwardRef<SelectContentImplElement, SelectContentImplProps>(
-  (props: ScopedProps<SelectContentImplProps>, forwardedRef) => {
+const SelectContentImpl = React.forwardRef<
+  SelectContentImplElement,
+  SelectContentImplProps & SelectContentImplPrivateProps
+>(
+  (props: ScopedProps<SelectContentImplProps & SelectContentImplPrivateProps>, forwardedRef) => {
     const {
       __scopeSelect,
+      exitCopyRef,
       position = 'item-aligned',
       onCloseAutoFocus,
       onEscapeKeyDown,
@@ -585,6 +664,14 @@ const SelectContentImpl = React.forwardRef<SelectContentImplElement, SelectConte
     const getItems = useCollection(__scopeSelect);
     const [isPositioned, setIsPositioned] = React.useState(false);
     const firstValidItemFoundRef = React.useRef(false);
+
+    // This cleanup runs just before the content leaves the document.
+    useLayoutEffect(() => {
+      if (!content) return;
+      return () => {
+        exitCopyRef.current = createExitCopy(content);
+      };
+    }, [content, exitCopyRef]);
 
     // aria-hide everything except the content (better supported equivalent to setting aria-modal)
     React.useEffect(() => {

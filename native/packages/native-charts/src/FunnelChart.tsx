@@ -1,4 +1,4 @@
-import { createFormatter, funnelPath, seriesLabel, type ChartColor, type ChartSlice } from "@virtari-packages/charts-core";
+import { createFormatter, funnelPath, seriesLabel, type ChartColor, type ChartSlice } from "@virtari-packages/native-charts-core";
 import { fadeTo, springTo } from "@virtari-packages/native-utils";
 import { useEffect, useMemo } from "react";
 import { Text, View } from "react-native";

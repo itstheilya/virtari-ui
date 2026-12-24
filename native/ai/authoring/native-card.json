@@ -1,0 +1,23 @@
+{
+  "id": "native-card",
+  "category": "display",
+  "description": "Surface for one group of content, with header, content and footer sections and concentric nested corners.",
+  "guidance": [
+    "Use CardHeader, CardTitle, CardDescription, CardContent and CardFooter. Sections pad themselves. A card without sections pads its children.",
+    "variant=\"surface\" follows the theme's surface style, glass included. outline, soft and ghost are always solid or clear.",
+    "With onPress the whole card is one button that springs and lights under the finger. Give it accessibilityLabel when its text is long.",
+    "A card inside a card takes the outer radius less the padding between them, never under the theme's xs radius, and steps one tone away. It does not blur again on glass.",
+    "Children between sections, such as a picture, run edge to edge and are clipped to the corners.",
+    "CardTitle is a level 3 heading. Set level to fit the screen. Its size follows the card."
+  ],
+  "pitfalls": [
+    "Sections must be direct children of Card, or inside a fragment. A section wrapped in your own component is not recognized, and gets the plain padding of the card.",
+    "Do not put buttons inside a pressable card. Screen readers cannot reach them.",
+    "The nested radius counts the card's own padding. If you add more padding around an inner card, pass style={{ borderRadius }} yourself."
+  ],
+  "related": [
+    "native-text",
+    "native-button",
+    "native-separator"
+  ]
+}

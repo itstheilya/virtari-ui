@@ -22,14 +22,12 @@ export function Collapse({ open, spring = "settle", forceMount = false, style, c
   const { mounted, opacity } = usePresence(open, { exit: 250 });
   const content = useSharedValue(-1);
   const measured = useDerivedValue(() => content.value >= 0);
-  const height = useDerivedValue(() => {
-    const target = open ? Math.max(content.value, 0) : 0;
-    return open ? springTo(target, spring, reduced) : fadeTo(target, reduced ? 0 : 250, "fluid");
-  }, [open, spring, reduced]);
+  // A share of the content, not a height, so a list that unfolds inside another one is never cut off by it.
+  const share = useDerivedValue(() => (open ? springTo(first || measured.value ? 1 : 0, spring, reduced) : fadeTo(0, reduced ? 0 : 250, "fluid")));
   const clip = useAnimatedStyle(() => {
     // Content that starts open is laid out normally until it is measured, so it never flashes in.
     if (!measured.value) return { height: first ? undefined : 0 };
-    return { height: Math.max(0, height.value) };
+    return { height: Math.max(0, content.value * share.value) };
   });
   const fade = useAnimatedStyle(() => ({ opacity: first && open ? 1 : opacity.value }));
   if (!mounted && !forceMount) return null;

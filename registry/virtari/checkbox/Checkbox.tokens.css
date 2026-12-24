@@ -27,7 +27,7 @@
     /* ── Default palette (unchecked) ── */
     --checkbox-bg: var(--vds-color-surface, #ffffff);
     --checkbox-bg-hover: var(--vds-color-primary-bg-subtle, color-mix(in oklch, currentColor 8%, transparent));
-    --checkbox-border-color: var(--vds-color-border-interactive, #6b7280);
+    --checkbox-border-color: color-mix(in oklch, var(--vds-color-text-muted) calc((100% - var(--vds-control-fill, 100%)) * 1.2), var(--vds-color-border-interactive, #6b7280));
     --checkbox-border-color-hover: var(--vds-color-primary-solid, oklch(0.55 0.2 265));
     --checkbox-mark-color: var(--vds-color-on-solid, #ffffff);
 
@@ -183,7 +183,7 @@
 
     /* Default palette */
     --pill-checkbox-item-bg: var(--vds-color-surface, #ffffff);
-    --pill-checkbox-item-border-color: var(--vds-color-border-interactive, #6b7280);
+    --pill-checkbox-item-border-color: color-mix(in oklch, var(--vds-color-text-muted) calc((100% - var(--vds-control-fill, 100%)) * 1.2), var(--vds-color-border-interactive, #6b7280));
     --pill-checkbox-item-color: var(--vds-color-text, #111827);
 
     /* Hover */

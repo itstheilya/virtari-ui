@@ -13,7 +13,8 @@ import { useReducedMotion } from "@virtari-packages/native-core";
 import { SPRINGS, rubberBand, springTo, useEvent } from "@virtari-packages/native-utils";
 
 export interface TravelBox { x: number; y: number; w: number; h: number }
-type Item = TravelBox & { value: string; disabled: boolean };
+/** `hit` is the whole item, which is what a finger grabs however small the indicator is drawn. */
+type Item = TravelBox & { value: string; disabled: boolean; hit: TravelBox };
 
 export interface TravelOptions {
   /** The selected value, or null when nothing is. */
@@ -28,6 +29,11 @@ export interface TravelOptions {
   lift?: number;
   /** Points it can be pulled past the ends. Default 12. */
   give?: number;
+  /**
+   * The track sits in a scroll view that scrolls along it. On web the track then leaves panning to the browser,
+   * and the selected item must carry `touchAction: "pan-y"` (or `"pan-x"` when vertical) itself to be draggable.
+   */
+  scrolls?: boolean;
 }
 
 export interface Travel {
@@ -53,7 +59,7 @@ const REACH = 0.24;
 const PER_SPEED = 1 / 4200;
 const identity = (box: TravelBox) => box;
 
-export function useTravel({ value, onSelect, orientation = "horizontal", draggable = true, boxOf = identity, lift = 4, give = 12 }: TravelOptions): Travel {
+export function useTravel({ value, onSelect, orientation = "horizontal", draggable = true, boxOf = identity, lift = 4, give = 12, scrolls = false }: TravelOptions): Travel {
   const reduced = useReducedMotion();
   const vertical = orientation === "vertical";
   const boxes = useRef(new Map<string, Item>());
@@ -68,6 +74,8 @@ export function useTravel({ value, onSelect, orientation = "horizontal", draggab
   const active = useSharedValue<string | null>(value);
   const from = useSharedValue(0);
   const start = useSharedValue({ x: 0, y: 0 });
+  /** A finger landed on the selection. On web a failed gesture still reports moves. */
+  const held = useSharedValue(false);
   /** Set when the selection is placed rather than moved, so the jump is not read as speed. */
   const placed = useSharedValue(true);
 
@@ -95,7 +103,8 @@ export function useTravel({ value, onSelect, orientation = "horizontal", draggab
   selected.current = value;
   const onItemLayout = useCallback((id: string, disabled = false) => (event: LayoutChangeEvent) => {
     const { x: left, y: top, width, height } = event.nativeEvent.layout;
-    boxes.current.set(id, { ...shape.current({ x: left, y: top, w: width, h: height }), value: id, disabled });
+    const hit = { x: left, y: top, w: width, h: height };
+    boxes.current.set(id, { ...shape.current(hit), hit, value: id, disabled });
     publish();
     if (id === selected.current && !dragging.value) latest.current(false);
   }, [publish, dragging]);
@@ -125,18 +134,23 @@ export function useTravel({ value, onSelect, orientation = "horizontal", draggab
   });
 
   const gesture = usePanGesture({
+    // @ts-expect-error Not in the types. Without it, browsers block scrolling again after every render.
+    touchAction: scrolls ? "auto" : vertical ? "pan-x" : "pan-y",
     enabled: draggable && value !== null,
     manualActivation: true,
     onTouchesDown: (event) => {
       "worklet";
       const touch = event.changedTouches[0];
       const item = items.value.find((entry) => entry.value === active.value);
+      const grab = item?.hit;
       // A finger drags only the selection. Anywhere else it may be starting a scroll or a tap.
       const pad = 8;
-      if (!touch || !item || touch.x < item.x - pad || touch.x > item.x + item.w + pad || touch.y < item.y - pad - 12 || touch.y > item.y + item.h + pad + 12) {
+      if (!touch || !item || !grab || touch.x < grab.x - pad || touch.x > grab.x + grab.w + pad || touch.y < grab.y - pad - 12 || touch.y > grab.y + grab.h + pad + 12) {
+        held.value = false;
         GestureStateManager.fail(event.handlerTag);
         return;
       }
+      held.value = true;
       start.value = { x: touch.x, y: touch.y };
       from.value = vertical ? item.y + item.h / 2 : item.x + item.w / 2;
       if (!reduced) rise.value = springTo(lift, "press");
@@ -144,10 +158,10 @@ export function useTravel({ value, onSelect, orientation = "horizontal", draggab
     onTouchesMove: (event) => {
       "worklet";
       const touch = event.changedTouches[0];
-      if (!touch || dragging.value) return;
+      if (!touch || dragging.value || !held.value) return;
       const along = Math.abs(vertical ? touch.y - start.value.y : touch.x - start.value.x);
       const across = Math.abs(vertical ? touch.x - start.value.x : touch.y - start.value.y);
-      if (across > 12 && across > along) GestureStateManager.fail(event.handlerTag);
+      if (across > 12 && across > along) { held.value = false; GestureStateManager.fail(event.handlerTag); }
       else if (along > 4) GestureStateManager.activate(event.handlerTag);
     },
     onActivate: () => { "worklet"; dragging.value = true; placed.value = false; scheduleOnRN(onDrag); },
@@ -158,11 +172,12 @@ export function useTravel({ value, onSelect, orientation = "horizontal", draggab
       if (!enabled.length) return;
       let over = enabled[0]!, least = Infinity, low = Infinity, high = -Infinity;
       for (const entry of enabled) {
-        const head = vertical ? entry.y : entry.x, length = vertical ? entry.h : entry.w;
+        const head = vertical ? entry.hit.y : entry.hit.x, length = vertical ? entry.hit.h : entry.hit.w;
         const gap = Math.max(head - point, point - head - length, 0);
         if (gap < least) { least = gap; over = entry; }
-        low = Math.min(low, head + length / 2);
-        high = Math.max(high, head + length / 2);
+        const centre = vertical ? entry.y + entry.h / 2 : entry.x + entry.w / 2;
+        low = Math.min(low, centre);
+        high = Math.max(high, centre);
       }
       active.value = over.value;
       const wanted = from.value + point - (vertical ? start.value.y : start.value.x);
