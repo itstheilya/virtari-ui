@@ -142,11 +142,7 @@ Copy the source into an app that is [set up for Virtari Native](${REPOSITORY}/tr
 npx virtari add ${itemName(entry.id)}
 \`\`\`
 
-Or, with access to the package registry:
-
-\`\`\`sh
-npm install ${entry.name}${peers.length ? `\nnpx expo install ${peers.join(" ")}` : ""}
-\`\`\`
+${peers.length ? `It uses \`${peers.join("`, `")}\`. ` : ""}The package itself is not on a registry yet.
 
 The app needs one \`VirtariProvider\` at its root. See the [Virtari Native README](${REPOSITORY}/tree/main/native#readme).
 
