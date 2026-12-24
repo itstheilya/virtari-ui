@@ -261,7 +261,7 @@ function useCursor(active: SharedValue<number>, spots: number[][], reduced: bool
     clock.value = fresh ? 1 : withTiming(1, { duration: CHART_MOTION.glide, easing: FLUID, reduceMotion: ReduceMotion.Never });
     shown.value = fadeTo(1, "fast");
     if (fresh) pop.value = springTo(1, "settle", reduced);
-  }, [spots, reduced]);
+  });
   return { glide, clock, shown, pop };
 }
 
