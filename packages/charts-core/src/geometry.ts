@@ -59,6 +59,7 @@ export function heatLevel(value: number, max: number): 0 | 1 | 2 | 3 | 4 | 5 {
 
 /** Outline of a funnel that flows along `length`, with each stage's thickness joined by soft curves. */
 export function funnelPath(values: readonly number[], length: number, thickness: number, vertical = false): string {
+  "worklet";
   if (!values.length || !(length > 0)) return "";
   const max = Math.max(...values, 1e-9);
   const step = length / values.length;
@@ -85,6 +86,7 @@ export function funnelPath(values: readonly number[], length: number, thickness:
 
 /** Point on a circle; 0 degrees is up and angles grow clockwise. */
 export function polar(cx: number, cy: number, radius: number, degrees: number): [x: number, y: number] {
+  "worklet";
   const a = ((degrees - 90) * Math.PI) / 180;
   return [cx + radius * Math.cos(a), cy + radius * Math.sin(a)];
 }

@@ -2,3 +2,5 @@ node_modules
 .expo
 dist
 expo-env.d.ts
+# Skia for the browser preview, copied from canvaskit-wasm by `pnpm skia:web`
+apps/example/public/canvaskit.wasm

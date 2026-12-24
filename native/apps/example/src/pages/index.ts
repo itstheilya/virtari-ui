@@ -4,4 +4,5 @@ import { lazy, type ComponentType } from "react";
 /* Loaded on demand, so a mistake in one page does not stop the others. */
 export const pages: Record<string, ComponentType | undefined> = {
   Button: lazy(() => import("./ButtonPage").then((page) => ({ default: page.ButtonPage }))),
+  Charts: lazy(() => import("./ChartsPage").then((page) => ({ default: page.ChartsPage }))),
 };

@@ -8,6 +8,7 @@ module.exports = {
   moduleNameMapper: {
     "/installUIRuntimeBindings$": "<rootDir>/test/noop.ts",
     "^@virtari-packages/native-test$": "<rootDir>/test/index.tsx",
+    "^@virtari-packages/charts-core$": "<rootDir>/../packages/charts-core/src",
     "^@virtari-packages/(native-[^/]+)$": "<rootDir>/packages/$1/src",
   },
 };
