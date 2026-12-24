@@ -1,7 +1,10 @@
-import { cn } from "@virtari-packages/utils";
+import { cn, useComposedRefs } from "@virtari-packages/utils";
 import {
+  Children,
   useState,
   useCallback,
+  useEffect,
+  useId,
   useRef,
   type Ref,
   type HTMLAttributes,
@@ -11,6 +14,12 @@ import {
 import { TreeViewContext, useTreeViewContext, type TreeSelectionMode } from "./context";
 
 export type { TreeSelectionMode };
+
+const ENABLED_ITEMS = '[role="treeitem"]:not([aria-disabled="true"])';
+
+function enabledItems(tree: Element | null | undefined) {
+  return Array.from(tree?.querySelectorAll<HTMLElement>(ENABLED_ITEMS) ?? []);
+}
 
 /* ── TreeView ── */
 
@@ -79,12 +88,49 @@ export function TreeView({
     [selectedIds, selectionMode, controlledSelected, onSelectionChange]
   );
 
+  const treeRef = useRef<HTMLUListElement>(null);
+  const mergedRef = useComposedRefs(treeRef, ref);
+  const [tabStopId, setTabStopId] = useState<string>();
+
+  // Keep exactly one enabled row in the tab order as rows come and go.
+  useEffect(() => {
+    const tree = treeRef.current;
+    if (!tree) return;
+    const update = () => {
+      const items = enabledItems(tree);
+      setTabStopId((current) => {
+        if (items.some((item) => item.dataset.treeId === current)) return current;
+        const next =
+          items.find((item) => item.getAttribute("aria-selected") === "true") ?? items[0];
+        return next?.dataset.treeId;
+      });
+    };
+    update();
+    const observer = new MutationObserver(update);
+    observer.observe(tree, {
+      childList: true,
+      subtree: true,
+      attributes: true,
+      attributeFilter: ["aria-disabled", "data-tree-id"],
+    });
+    return () => observer.disconnect();
+  }, []);
+
   return (
     <TreeViewContext
-      value={{ expandedIds, selectedIds, selectionMode, toggleExpand, toggleSelect, level: 0 }}
+      value={{
+        expandedIds,
+        selectedIds,
+        selectionMode,
+        toggleExpand,
+        toggleSelect,
+        tabStopId,
+        setTabStopId,
+        level: 0,
+      }}
     >
       <ul
-        ref={ref}
+        ref={mergedRef}
         role="tree"
         className={cn("vds-tree-view", className)}
         aria-multiselectable={selectionMode === "multiple" || undefined}
@@ -130,34 +176,68 @@ export function TreeViewItem({
   disabled = false,
   className,
   children,
+  onFocus,
+  onKeyDown,
   ref,
   ...props
 }: TreeViewItemProps) {
-  const { expandedIds, selectedIds, selectionMode, toggleExpand, toggleSelect, level } =
-    useTreeViewContext();
+  const context = useTreeViewContext();
+  const {
+    expandedIds,
+    selectedIds,
+    selectionMode,
+    toggleExpand,
+    toggleSelect,
+    tabStopId,
+    setTabStopId,
+    level,
+  } = context;
   const isExpanded = expandedIds.has(id);
   const isSelected = selectedIds.has(id);
-  const hasChildren = !!children;
-  const rowRef = useRef<HTMLDivElement>(null);
+  const hasChildren = Children.toArray(children).length > 0;
+  const labelId = useId();
 
-  const handleKeyDown = (e: KeyboardEvent<HTMLDivElement>) => {
-    if (disabled) return;
+  const handleKeyDown = (e: KeyboardEvent<HTMLLIElement>) => {
+    onKeyDown?.(e);
+    // Nested rows and controls inside a label handle their own keys.
+    if (e.defaultPrevented || e.target !== e.currentTarget || disabled) return;
+    if (e.ctrlKey || e.metaKey || e.altKey) return;
+
+    const row = e.currentTarget;
+    const rtl = getComputedStyle(row).direction === "rtl";
+    const items = enabledItems(row.closest('[role="tree"]'));
+    const index = items.indexOf(row);
+
     switch (e.key) {
       case "Enter":
       case " ":
-        e.preventDefault();
         if (selectionMode !== "none") toggleSelect(id);
         else if (hasChildren) toggleExpand(id);
         break;
-      case "ArrowRight":
-        e.preventDefault();
+      case "ArrowDown":
+        items[index + 1]?.focus();
+        break;
+      case "ArrowUp":
+        items[index - 1]?.focus();
+        break;
+      case "Home":
+        items[0]?.focus();
+        break;
+      case "End":
+        items[items.length - 1]?.focus();
+        break;
+      case rtl ? "ArrowLeft" : "ArrowRight":
         if (hasChildren && !isExpanded) toggleExpand(id);
+        else if (hasChildren) row.querySelector<HTMLElement>(ENABLED_ITEMS)?.focus();
         break;
-      case "ArrowLeft":
-        e.preventDefault();
+      case rtl ? "ArrowRight" : "ArrowLeft":
         if (hasChildren && isExpanded) toggleExpand(id);
+        else row.parentElement?.closest<HTMLElement>(ENABLED_ITEMS)?.focus();
         break;
+      default:
+        return;
     }
+    e.preventDefault();
   };
 
   return (
@@ -167,15 +247,21 @@ export function TreeViewItem({
       aria-expanded={hasChildren ? isExpanded : undefined}
       aria-selected={selectionMode !== "none" ? isSelected : undefined}
       aria-disabled={disabled || undefined}
+      // Without this the name of an open branch would include all its children.
+      aria-labelledby={props["aria-label"] ? undefined : labelId}
       data-level={level}
+      data-tree-id={id}
+      tabIndex={disabled ? undefined : tabStopId === id ? 0 : -1}
       className={cn("vds-tree-view-item", className)}
       {...props}
+      onFocus={(e) => {
+        onFocus?.(e);
+        if (e.target === e.currentTarget) setTabStopId(id);
+      }}
+      onKeyDown={handleKeyDown}
     >
       <div
-        ref={rowRef}
         className="vds-tree-view-row"
-        tabIndex={disabled ? -1 : 0}
-        onKeyDown={handleKeyDown}
         onClick={() => {
           if (disabled) return;
           if (selectionMode !== "none") toggleSelect(id);
@@ -201,10 +287,10 @@ export function TreeViewItem({
             {icon}
           </span>
         )}
-        <span className="vds-tree-view-label">{label}</span>
+        <span id={labelId} className="vds-tree-view-label">{label}</span>
       </div>
       {hasChildren && isExpanded && (
-        <TreeViewContext value={{ expandedIds, selectedIds, selectionMode, toggleExpand, toggleSelect, level: level + 1 }}>
+        <TreeViewContext value={{ ...context, level: level + 1 }}>
           <ul role="group" className="vds-tree-view-group">
             {children}
           </ul>

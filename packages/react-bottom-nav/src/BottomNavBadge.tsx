@@ -41,7 +41,7 @@ export const BottomNavBadge = forwardRef<HTMLSpanElement, BottomNavBadgeProps>(
           ref={ref}
           className={cn("vds-bottom-nav__badge", className)}
           data-dot={isDot ? "true" : undefined}
-          aria-hidden={isDot ? "true" : undefined}
+          aria-hidden={isDot || srText ? "true" : undefined}
           {...rest}
         >
           {isDot ? null : content}

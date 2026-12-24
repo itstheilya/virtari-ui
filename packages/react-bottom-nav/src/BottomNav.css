@@ -64,7 +64,8 @@
   }
 
   /* Auto-hide — translate below the bottom edge (incl. safe-area) */
-  .vds-bottom-nav[data-hidden="true"] {
+  /* Keyboard focus keeps the bar on screen so the focused item is never hidden. */
+  .vds-bottom-nav[data-hidden="true"]:not(:has(:focus-visible)) {
     transform: translateY(var(--bottom-nav-hide-translate));
   }
 
@@ -166,8 +167,12 @@
     transition: color var(--item-transition-duration) var(--item-transition-easing);
   }
 
-  .vds-bottom-nav__icon > svg,
-  .vds-bottom-nav__icon > img {
+  .vds-bottom-nav__glyph {
+    display: contents;
+  }
+
+  .vds-bottom-nav__glyph > svg,
+  .vds-bottom-nav__glyph > img {
     inline-size: 100%;
     block-size: 100%;
   }

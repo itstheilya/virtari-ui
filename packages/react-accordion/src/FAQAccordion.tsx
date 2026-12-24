@@ -117,8 +117,8 @@ export function FAQAccordion({
         <script
           id={`faq-jsonld-${scriptId}`}
           type="application/ld+json"
-          // eslint-disable-next-line react/no-danger -- JSON.stringify output is safe
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+          // HTML parses script end tags before JSON, including during SSR.
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }}
         />
       )}
     </>

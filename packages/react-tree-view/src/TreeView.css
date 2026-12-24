@@ -12,6 +12,7 @@
   /* ── Item ── */
   .vds-tree-view-item {
     user-select: none;
+    outline: none;
   }
 
   /* ── Row (the clickable/focusable row) ── */
@@ -24,7 +25,6 @@
     border-radius: var(--tree-item-radius);
     color: var(--tree-item-color);
     cursor: pointer;
-    outline: none;
     transition:
       background-color var(--tree-transition),
       color var(--tree-transition);
@@ -38,7 +38,7 @@
     background-color: var(--tree-item-bg-active);
   }
 
-  .vds-tree-view-row:focus-visible {
+  .vds-tree-view-item:focus-visible > .vds-tree-view-row {
     outline: var(--tree-focus-ring-width) solid var(--tree-focus-ring-color);
     outline-offset: var(--tree-focus-ring-offset);
   }
@@ -82,11 +82,11 @@
     rotate: 90deg;
   }
 
-  :dir(rtl) .vds-tree-view-toggle > svg {
+  .vds-tree-view-toggle:dir(rtl) > svg {
     rotate: 180deg;
   }
 
-  :dir(rtl) .vds-tree-view-toggle[data-expanded] > svg {
+  .vds-tree-view-toggle[data-expanded]:dir(rtl) > svg {
     rotate: 90deg;
   }
 

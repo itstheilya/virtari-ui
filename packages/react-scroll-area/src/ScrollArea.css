@@ -121,9 +121,7 @@
     );
   }
   /* RTL flips physical direction so "inline-start" stays on the right edge. */
-  :dir(rtl).vds-scroll-area-root[data-mask="true"][data-orientation="horizontal"]
-    .vds-scroll-area,
-  :dir(rtl) .vds-scroll-area-root[data-mask="true"][data-orientation="horizontal"]
+  .vds-scroll-area-root[data-mask="true"][data-orientation="horizontal"]:dir(rtl)
     .vds-scroll-area {
     mask-image: linear-gradient(
       to left,
@@ -212,6 +210,41 @@
     -webkit-mask-image:
       linear-gradient(
         to right,
+        var(--scroll-area-mask-inline-start) 0,
+        black var(--scroll-area-mask-size),
+        black calc(100% - var(--scroll-area-mask-size)),
+        var(--scroll-area-mask-inline-end) 100%
+      ),
+      linear-gradient(
+        to bottom,
+        var(--scroll-area-mask-block-start) 0,
+        black var(--scroll-area-mask-size),
+        black calc(100% - var(--scroll-area-mask-size)),
+        var(--scroll-area-mask-block-end) 100%
+      );
+    -webkit-mask-composite: source-in;
+  }
+  .vds-scroll-area-root[data-mask="true"][data-orientation="both"]:dir(rtl)
+    .vds-scroll-area {
+    mask-image:
+      linear-gradient(
+        to left,
+        var(--scroll-area-mask-inline-start) 0,
+        black var(--scroll-area-mask-size),
+        black calc(100% - var(--scroll-area-mask-size)),
+        var(--scroll-area-mask-inline-end) 100%
+      ),
+      linear-gradient(
+        to bottom,
+        var(--scroll-area-mask-block-start) 0,
+        black var(--scroll-area-mask-size),
+        black calc(100% - var(--scroll-area-mask-size)),
+        var(--scroll-area-mask-block-end) 100%
+      );
+    mask-composite: intersect;
+    -webkit-mask-image:
+      linear-gradient(
+        to left,
         var(--scroll-area-mask-inline-start) 0,
         black var(--scroll-area-mask-size),
         black calc(100% - var(--scroll-area-mask-size)),
@@ -415,8 +448,7 @@
   }
 
   /* RTL chevron flip for horizontal arrows. */
-  :dir(rtl) .vds-scroll-area-arrow[data-side="start"] svg,
-  :dir(rtl) .vds-scroll-area-arrow[data-side="end"] svg {
+  .vds-scroll-area-arrow:dir(rtl) svg {
     transform: scaleX(-1);
   }
   .vds-scroll-area-root[data-orientation="vertical"]

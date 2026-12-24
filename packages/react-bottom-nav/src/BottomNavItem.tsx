@@ -90,11 +90,14 @@ export const BottomNavItem = forwardRef<HTMLElement, BottomNavItemProps>(
 
     const body = (
       <span className="vds-bottom-nav__item-inner">
-        <span
-          className="vds-bottom-nav__icon"
-          aria-hidden={label ? "true" : undefined}
-        >
-          {icon}
+        <span className="vds-bottom-nav__icon">
+          {/* The badge stays outside the hidden glyph so its count is announced. */}
+          <span
+            className="vds-bottom-nav__glyph"
+            aria-hidden={label ? "true" : undefined}
+          >
+            {icon}
+          </span>
           {renderedBadge}
         </span>
         {label != null && (

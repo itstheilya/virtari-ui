@@ -1,6 +1,7 @@
-import { cn } from "@virtari-packages/utils";
+import { cn, useComposedRefs, useDirection } from "@virtari-packages/utils";
 import {
   useMemo,
+  useRef,
   type ElementType,
   type HTMLAttributes,
   type Ref,
@@ -84,6 +85,10 @@ export function Nav({
   "aria-label": ariaLabel,
   ...rest
 }: NavProps) {
+  const navRef = useRef<HTMLElement>(null);
+  const mergedRef = useComposedRefs(navRef, ref);
+  const direction = useDirection(navRef);
+
   // If the caller didn't pick a submenu mode, choose a sensible default
   // based on orientation. Inline for sidebars, popover for menubars.
   const resolvedSubmenu: NavSubmenuMode =
@@ -98,6 +103,7 @@ export function Nav({
       currentPath,
       matchStrategy,
       collapsed,
+      direction,
     }),
     [
       orientation,
@@ -107,13 +113,14 @@ export function Nav({
       currentPath,
       matchStrategy,
       collapsed,
+      direction,
     ],
   );
 
   return (
     <NavContext.Provider value={contextValue}>
       <Tag
-        ref={ref}
+        ref={mergedRef}
         className={cn("vds-nav", className)}
         data-orientation={orientation}
         data-variant={variant === "ghost" ? undefined : variant}

@@ -8,6 +8,9 @@ export interface TreeViewContextValue {
   selectionMode: TreeSelectionMode;
   toggleExpand: (id: string) => void;
   toggleSelect: (id: string) => void;
+  /** Row currently in the page tab order (roving tabindex). */
+  tabStopId: string | undefined;
+  setTabStopId: (id: string) => void;
   level: number;
 }
 
@@ -17,6 +20,8 @@ export const TreeViewContext = createContext<TreeViewContextValue>({
   selectionMode: "none",
   toggleExpand: () => {},
   toggleSelect: () => {},
+  tabStopId: undefined,
+  setTabStopId: () => {},
   level: 0,
 });
 

@@ -159,13 +159,17 @@
   .vds-sidebar-trigger[data-collapsed="true"] .vds-sidebar-trigger__chevron {
     transform: rotate(180deg);
   }
-  /* RTL sidebar on end-side: reverse the chevron */
+  /* End side and RTL each mirror the chevron; together they cancel out. */
+  .vds-sidebar[data-side="end"] .vds-sidebar-trigger__chevron,
+  .vds-sidebar-trigger:dir(rtl) .vds-sidebar-trigger__chevron {
+    transform: rotate(180deg);
+  }
   .vds-sidebar[data-side="end"] .vds-sidebar-trigger[data-collapsed="true"] .vds-sidebar-trigger__chevron,
-  [dir="rtl"] .vds-sidebar-trigger[data-collapsed="true"] .vds-sidebar-trigger__chevron {
+  .vds-sidebar-trigger[data-collapsed="true"]:dir(rtl) .vds-sidebar-trigger__chevron,
+  .vds-sidebar[data-side="end"] .vds-sidebar-trigger:dir(rtl) .vds-sidebar-trigger__chevron {
     transform: rotate(0deg);
   }
-  [dir="rtl"] .vds-sidebar-trigger__chevron,
-  .vds-sidebar[data-side="end"] .vds-sidebar-trigger__chevron {
+  .vds-sidebar[data-side="end"] .vds-sidebar-trigger[data-collapsed="true"]:dir(rtl) .vds-sidebar-trigger__chevron {
     transform: rotate(180deg);
   }
 
