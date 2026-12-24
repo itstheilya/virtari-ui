@@ -91,7 +91,7 @@ function CollapsibleDemo() {
 function ToastDemo() {
   const count = useRef(0);
   const save = () => {
-    toast.promise(() => later(1600), { loading: "Saving note", success: "Note saved" });
+    toast.promise(() => later(1600), { loading: "Saving note", success: "Note saved", error: "Note not saved" });
   };
   const archive = () => {
     count.current += 1;

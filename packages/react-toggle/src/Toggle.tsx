@@ -1,4 +1,4 @@
-import { cn, useComposedRefs, useLiquidPress } from "@virtari-packages/utils";
+import { cn, controlText, useComposedRefs, useLiquidPress } from "@virtari-packages/utils";
 import { useRef, type ComponentRef, type Ref } from "react";
 import * as TogglePrimitive from "@virtari-packages/primitives/toggle";
 

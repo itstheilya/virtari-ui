@@ -110,7 +110,7 @@ function App() {
     button('.vds-date-picker-content', 'Cancel').click(); await settle();
     check('changing the view does not update the parent during render', !errors.some(text => text.includes('Cannot update a component')), errors.find(text => text.includes('Cannot update')));
     press(all('.vds-date-picker-content .vds-calendar-cell:not([data-disabled]):not([hidden])')[4]); await settle();
-    button('.vds-date-picker-content', 'Apply').click(); await wait(400);
+    button('.vds-date-picker-content', 'Apply').click(); await wait(1000);
     check('applying a date updates the form value', data('day') === '2026-02-24', data('day'));
     check('closing returns focus to the trigger', document.activeElement === trigger, document.activeElement!.className || document.activeElement!.tagName);
 

@@ -61,9 +61,6 @@ export function Progress({
   const animatedValue =
     animated === true ? "pulse" : animated === false ? undefined : animated;
 
-  const max = props.max && props.max > 0 ? props.max : 100;
-  const percent = value == null ? 0 : Math.min(100, Math.max(0, (value / max) * 100));
-
   return (
     <ProgressPrimitive.Root
       ref={ref}

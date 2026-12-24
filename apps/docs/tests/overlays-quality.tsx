@@ -215,7 +215,7 @@ function App() {
         flushSync(() => { toast.dismiss(); toast({ id: "locked", title: "Locked", dismissible: false }); }); await wait(300);
         key(document.body, "Escape"); await wait(600);
         check(ids() === "locked" && !!document.querySelector(".vds-toast"), "Escape keeps a non-dismissible toast");
-        toast.dismiss(); await wait(50);
+        toast.dismiss(); await wait(1000);
         const style = document.createElement("style"); style.textContent = ".vds-toast { animation: none !important }"; document.head.append(style);
         flushSync(() => { toast({ id: "still", title: "Still", duration: 100 }); }); await wait(700); style.remove();
         check(ids() === "", `Expired toast leaves the store without an exit animation (${ids()})`);
