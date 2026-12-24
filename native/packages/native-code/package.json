@@ -1,7 +1,7 @@
 {
   "name": "@virtari-packages/native-code",
   "version": "0.1.0",
-  "description": "code for Virtari Native",
+  "description": "Inline code, read-only code blocks and a code editor built on a text input, highlighted by a small built-in tokenizer.",
   "license": "MIT",
   "author": "Virtari",
   "homepage": "https://github.com/itstheilya/virtari-ui/tree/main/native/packages/native-code#readme",

@@ -110,6 +110,7 @@ function Endless() {
         hasMore={orders.length < 300} loadingMore={busy}
         onEndReached={() => { setBusy(true); setTimeout(() => { setOrders((now) => [...now, ...makeOrders(30, now.length)]); setBusy(false); }, 700); }}
       >
+        {/* virtari-allow VDN003: sample viewport that the list scrolls in */}
         <DataTable.Table accessibilityLabel="Endless orders" style={{ height: 300 }} />
       </DataTable.Root>
     </Demo>

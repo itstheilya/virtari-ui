@@ -8,7 +8,7 @@ The web has the same rules with `VDS` numbers. Where a rule is the same, the num
 
 1. **Discover.** Read `virtari.json` if there is one, look in its `target` for the component, then run `virtari list`. If the component exists, install it with `virtari add <item>` and use it.
 2. **Compose.** If no component fits, build from the layout primitives and existing components, using the recipes and lookup tables below. Never estimate a value.
-3. **Check.** Run `node scripts/virtari-native-check.mjs`. Fix every finding. Do not report the work as done while it fails.
+3. **Check.** Run `node src/virtari/ai/virtari-native-check.mjs`. Fix every finding. Do not report the work as done while it fails.
 4. **Look.** Open the screen at 320 and 390 points wide, in light and dark, right-to-left, and with the largest text size. Nothing may overlap, clip or scroll sideways. If you cannot run the app, say so in your report and list what was not looked at; do not claim it was checked.
 
 Work is done only when step 3 exits 0 and step 4 has been carried out or reported as not done.
@@ -289,7 +289,7 @@ Overlapping components always come from taking a box out of the layout or from s
 
 ## Checked rules
 
-<!-- virtari-rules:start -->
+<!-- virtari-rules:start area="react-native" checker="node src/virtari/ai/virtari-native-check.mjs" -->
 | ID | Name | Fails on | Do instead |
 | --- | --- | --- | --- |
 | VDN001 | raw-color | hex, `rgb()`, `hsl()`, a gradient string or a named color in styles, color props or anywhere in code; `PlatformColor` and `DynamicColorIOS` | a color role from the tables above |

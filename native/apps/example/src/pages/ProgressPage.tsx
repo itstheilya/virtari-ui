@@ -30,6 +30,7 @@ export function ProgressPage() {
       </Demo>
       <Demo title="Colors">
         {COLORS.map((color, i) => <Progress key={color} accessibilityLabel={color} color={color} value={30 + i * 10} />)}
+        {/* virtari-allow VDN001: shows that a custom color is accepted */}
         <Progress accessibilityLabel="Custom" color="#8b5cf6" value={55} />
       </Demo>
       <Demo title="Striped and gradient">

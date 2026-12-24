@@ -30,7 +30,7 @@ function Orders() {
   const theme = useTheme();
   return ORDERS.map((name, index) => (
     <View key={name} style={{ flexDirection: "row", alignItems: "center", gap: theme.space[3], paddingHorizontal: theme.space[4], paddingVertical: theme.space[3] }}>
-      <View style={{ width: 36, height: 36, borderRadius: 18, backgroundColor: [theme.color.primarySolid, theme.color.successSolid, theme.color.accentSolid][index % 3] }} />
+      <View style={{ width: theme.size.xs, height: theme.size.xs, borderRadius: theme.radius.full, backgroundColor: [theme.color.primarySolid, theme.color.successSolid, theme.color.accentSolid][index % 3] }} />
       <View><Text size="2" weight="medium">{name}</Text><Text size="1" tone="muted">{`Order ${1042 + index}`}</Text></View>
     </View>
   ));
@@ -79,6 +79,7 @@ export function HeaderPage() {
       <Demo title="Over a picture" description="Clear at the top, a surface once the page moves under it.">
         <Frame height={240}>
           <Animated.ScrollView testID="clear-page" nestedScrollEnabled onScroll={over.onScroll} scrollEventThrottle={16}>
+            {/* virtari-allow VDN003: stands in for a picture */}
             <View style={{ height: 160, backgroundColor: theme.color.primaryBgActive }} /><Orders />
           </Animated.ScrollView>
           <Header scroll={over} safeArea={false} transparent="at-top" accessibilityLabel="Photo">

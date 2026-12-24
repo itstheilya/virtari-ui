@@ -3,12 +3,12 @@ import { AccessibilityInfo, Platform, StyleSheet, TextInput, View, type StylePro
 import Animated, { useAnimatedStyle, useSharedValue, withDelay } from "react-native-reanimated";
 import IconCheck from "@tabler/icons-react-native/IconCheck";
 import { ContentStyleContext, directionProps, useFieldControl, useReducedMotion, useTheme } from "@virtari-packages/native-core";
+import { useFailedCheckShake, useFieldTarget } from "@virtari-packages/native-fieldset";
 import { Icon } from "@virtari-packages/native-icons";
-import { composeHandlers, springTo, useControllableState, type TextInputRef } from "@virtari-packages/native-utils";
+import { composeHandlers, mergeRefs, springTo, useControllableState, type TextInputRef } from "@virtari-packages/native-utils";
 import { cleanCode, type OtpInputType } from "./code";
 import { OtpCell } from "./OtpCell";
 import { OTP_BADGE, OTP_MOTION, OTP_SIZES, type OtpInputSize } from "./OtpInput.tokens";
-import { useShake } from "./useShake";
 
 export interface OtpInputProps extends Omit<TextInputProps, "value" | "defaultValue" | "onChange" | "onChangeText" | "editable" | "maxLength" | "multiline" | "selection" | "secureTextEntry" | "style" | "ref"> {
   /** Number of cells. */
@@ -54,7 +54,9 @@ export function OtpInput({
   const accepted = valid && !invalid && !disabled;
   const [focused, setFocused] = useState(false);
   const [caret, setCaret] = useState(code.length);
-  const shake = useShake(invalid);
+  const input = useRef<TextInputRef>(null);
+  useFieldTarget(input, { invalid, disabled, readOnly });
+  const shake = useFailedCheckShake(invalid);
 
   // Cells filled by one paste or autofill land one after another.
   const previous = useRef(code);
@@ -82,7 +84,7 @@ export function OtpInput({
 
   return (
     // A code reads left to right in every language.
-    <Animated.View {...directionProps("ltr")} style={[styles.root, { direction: "ltr" }, shake.style, style]}>
+    <Animated.View {...directionProps("ltr")} style={[styles.root, { direction: "ltr" }, shake, style]}>
       <View aria-hidden importantForAccessibility="no-hide-descendants" accessibilityElementsHidden pointerEvents="none" style={[styles.row, { gap: theme.space[metrics.gap] }]}>
         {Array.from({ length }, (_, index) => (
           <OtpCell
@@ -114,7 +116,7 @@ export function OtpInput({
         accessibilityLabel={accessibilityProps.accessibilityLabel ?? "One-time password"}
         {...(Platform.OS === "web" ? { "aria-invalid": invalid || undefined, "aria-description": accessibilityProps.accessibilityHint, "aria-required": required || undefined } as object : null)}
         accessibilityState={{ disabled }}
-        ref={ref}
+        ref={mergeRefs(input, ref)}
         editable={!locked}
         secureTextEntry={mask}
         value={code}

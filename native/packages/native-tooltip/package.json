@@ -1,7 +1,7 @@
 {
   "name": "@virtari-packages/native-tooltip",
   "version": "0.1.0",
-  "description": "tooltip for Virtari Native",
+  "description": "Short extra words about a control: hold it, hover it or focus it.",
   "license": "MIT",
   "author": "Virtari",
   "homepage": "https://github.com/itstheilya/virtari-ui/tree/main/native/packages/native-tooltip#readme",

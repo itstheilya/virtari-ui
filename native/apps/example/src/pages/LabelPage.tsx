@@ -34,7 +34,7 @@ export function LabelPage() {
         </View>
       </Demo>
       <Demo title="Long text" description="A label wraps; it is never cut off.">
-        <Label required style={{ maxWidth: 240 }}>The address we should send the paper copy of every invoice to</Label>
+        <Label required style={{ maxWidth: "60%" }}>The address we should send the paper copy of every invoice to</Label>
       </Demo>
     </>
   );

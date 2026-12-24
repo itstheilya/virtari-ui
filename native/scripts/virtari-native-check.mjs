@@ -904,6 +904,42 @@ function isInside(child, parent) {
   return relative === "" || (!relative.startsWith("..") && !path.isAbsolute(relative));
 }
 
+/** One file's text against every rule. `context` is what runCheck builds: the theme inventory and whether the project owns its Virtari source. */
+export function checkText(ts, { absolute, file, text }, context, allow = true) {
+  const findings = [], allowed = [];
+  const starts = lineStarts(text);
+  const found = new Map();
+  const strings = checkSource(ts, { absolute, extension: path.extname(absolute), text }, context, (rule, message, offset) => {
+    const position = locate(starts, Math.max(0, offset));
+    const key = `${rule}:${position.line}:${position.column}:${message}`;
+    if (!found.has(key)) found.set(key, { file, ...position, rule, name: RULES[rule].name, message, fix: RULES[rule].fix });
+  });
+  const { allowances, problems } = collectAllowances(text, starts, strings);
+  const own = (offset, message) => findings.push({ file, ...locate(starts, offset), rule: "VDN090", name: RULES.VDN090.name, message, fix: RULES.VDN090.fix });
+  for (const record of [...found.values()].sort((a, b) => a.line - b.line || a.column - b.column)) {
+    const allowance = allow ? (allowances.get(record.line) ?? []).find((entry) => entry.rule === record.rule && !entry.used) : null;
+    if (allowance) { allowance.used = true; allowed.push({ ...record, reason: allowance.reason }); }
+    else findings.push(record);
+  }
+  for (const problem of problems) own(problem.offset, problem.message);
+  if (allow) for (const entries of allowances.values()) for (const entry of entries) if (!entry.used) own(starts[entry.line - 1], `This virtari-allow ${entry.rule} comment matches no ${entry.rule} finding on the line it covers. It must be a one-line comment directly above that line; otherwise remove it.`);
+  return { findings, allowed };
+}
+
+/**
+ * Files already in memory, for tools such as an MCP server. Reads nothing but the
+ * theme names: from `inventory`, or from native-tokens next to this script.
+ */
+export function checkSources({ files, ts, allow = true, inventory = readInventory(ts, path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../packages/native-tokens/src")) }) {
+  const context = { inventory, sourceOwned: false }, findings = [], allowed = [];
+  for (const { path: file, text } of files) {
+    const result = checkText(ts, { absolute: file, file, text }, context, allow);
+    findings.push(...result.findings);
+    allowed.push(...result.allowed);
+  }
+  return { ok: findings.length === 0, files: files.length, findings, allowed, notices: inventory ? [] : ["No theme was found, so theme names could not be checked."] };
+}
+
 export function runCheck({ cwd = process.cwd(), paths = [], inventory: given = [], ignore = [], allow = true } = {}) {
   const root = path.resolve(cwd);
   const ts = loadTypeScript(root);
@@ -942,24 +978,9 @@ export function runCheck({ cwd = process.cwd(), paths = [], inventory: given = [
   const context = { inventory, sourceOwned: Boolean(config?.target) };
   const findings = [], allowed = [];
   for (const absolute of files) {
-    const text = readFileSync(absolute, "utf8");
-    const relative = toPosix(path.relative(root, absolute));
-    const starts = lineStarts(text);
-    const found = new Map();
-    const strings = checkSource(ts, { absolute, extension: path.extname(absolute), text }, context, (rule, message, offset) => {
-      const position = locate(starts, Math.max(0, offset));
-      const key = `${rule}:${position.line}:${position.column}:${message}`;
-      if (!found.has(key)) found.set(key, { file: relative, ...position, rule, name: RULES[rule].name, message, fix: RULES[rule].fix });
-    });
-    const { allowances, problems } = collectAllowances(text, starts, strings);
-    const own = (offset, message) => findings.push({ file: relative, ...locate(starts, offset), rule: "VDN090", name: RULES.VDN090.name, message, fix: RULES.VDN090.fix });
-    for (const record of [...found.values()].sort((a, b) => a.line - b.line || a.column - b.column)) {
-      const allowance = allow ? (allowances.get(record.line) ?? []).find((entry) => entry.rule === record.rule && !entry.used) : null;
-      if (allowance) { allowance.used = true; allowed.push({ ...record, reason: allowance.reason }); }
-      else findings.push(record);
-    }
-    for (const problem of problems) own(problem.offset, problem.message);
-    if (allow) for (const entries of allowances.values()) for (const entry of entries) if (!entry.used) own(starts[entry.line - 1], `This virtari-allow ${entry.rule} comment matches no ${entry.rule} finding on the line it covers. It must be a one-line comment directly above that line; otherwise remove it.`);
+    const result = checkText(ts, { absolute, file: toPosix(path.relative(root, absolute)), text: readFileSync(absolute, "utf8") }, context, allow);
+    findings.push(...result.findings);
+    allowed.push(...result.allowed);
   }
   findings.sort((a, b) => (a.file < b.file ? -1 : a.file > b.file ? 1 : 0) || a.line - b.line || a.column - b.column || (a.rule < b.rule ? -1 : 1));
   return { ok: findings.length === 0, files: files.length, findings, allowed, notices, inventory: { tokens: Object.values(inventory?.groups ?? {}).reduce((sum, names) => sum + names.length, 0) } };

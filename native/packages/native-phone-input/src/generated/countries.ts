@@ -1,5 +1,6 @@
 /*
  * Country names from world-countries (ODbL 1.0, Mohammed Le Doze) and i18n-iso-countries (MIT), as in the web package.
+ * Credits: THIRD_PARTY_NOTICES.md.
  * Calling codes from libphonenumber-js, so the code shown is the one the number is parsed with.
  * Places without a numbering plan are left out.
  * Each row: ISO code, calling code, priority among countries that share it, English, Persian, Arabic, native name when it differs.

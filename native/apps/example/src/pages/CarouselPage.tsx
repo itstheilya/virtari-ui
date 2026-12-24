@@ -44,7 +44,7 @@ export function CarouselPage() {
       {VARIANTS.map((variant) => (
         <Demo key={variant} title={`Buttons: ${variant}`}><Carousel navigation variant={variant} size="sm" shape={variant === "solid" ? "square" : "pill"} pagination={false} initialSlide={1}>{pictures(3, 100)}</Carousel></Demo>
       ))}
-      <Demo title="Vertical, many slides"><Carousel orientation="vertical" navigation size="sm" style={{ height: 240 }} accessibilityLabel="Vertical">{pictures(4)}</Carousel><Carousel accessibilityLabel="Many">{pictures(14, 130)}</Carousel></Demo>
+      <Demo title="Vertical, many slides"><Carousel orientation="vertical" navigation size="sm" style={{ aspectRatio: 1.5 }} accessibilityLabel="Vertical">{pictures(4)}</Carousel><Carousel accessibilityLabel="Many">{pictures(14, 130)}</Carousel></Demo>
     </>
   );
 }

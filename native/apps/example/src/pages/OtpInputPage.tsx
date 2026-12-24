@@ -1,14 +1,14 @@
 import { useState } from "react";
+import { Field } from "@virtari-packages/native-fieldset";
 import { Button } from "@virtari-packages/native-button";
 import { OtpInput } from "@virtari-packages/native-otp-input";
 import { Demo, DemoRow } from "../Demo";
-import { FieldDemo } from "../FieldDemo";
 
 function SignIn() {
   const [code, setCode] = useState("");
   const [result, setResult] = useState<"valid" | "invalid" | null>(null);
   return (
-    <FieldDemo label="Code from the text message" hint={result === "valid" ? "You are signed in." : "Try 123456, then anything else."} error={result === "invalid" ? "That code is not right. Check the message and try again." : undefined}>
+    <Field label="Code from the text message" description={result === "valid" ? "You are signed in." : "Try 123456, then anything else."} error={result === "invalid" ? "That code is not right. Check the message and try again." : undefined}>
       <OtpInput
         testID="signin"
         value={code}
@@ -16,7 +16,7 @@ function SignIn() {
         onComplete={(next) => setTimeout(() => setResult(next === "123456" ? "valid" : "invalid"), 400)}
         valid={result === "valid"}
       />
-    </FieldDemo>
+    </Field>
   );
 }
 

@@ -9,7 +9,7 @@ import { Demo } from "../Demo";
 function Box({ children, tall }: { children: ReactNode; tall?: boolean }) {
   const theme = useTheme();
   return (
-    <View style={{ flexGrow: 1, minHeight: tall ? 72 : 44, justifyContent: "center", alignItems: "center", padding: theme.space[2], borderRadius: theme.radius.sm, backgroundColor: theme.color.primaryBg }}>
+    <View style={{ flexGrow: 1, minHeight: tall ? theme.size["3xl"] : theme.size.md, justifyContent: "center", alignItems: "center", padding: theme.space[2], borderRadius: theme.radius.sm, backgroundColor: theme.color.primaryBg }}>
       <Text size="1" weight="medium" tone="primary">{children}</Text>
     </View>
   );

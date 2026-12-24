@@ -1,7 +1,7 @@
 /*
  * locale | flag | English | native | Persian | Arabic. Language names follow ISO 639-1,
  * translated names and regions follow Unicode CLDR. Plain text, because it is a third of
- * the size of the same table written as objects.
+ * the size of the same table written as objects. Credits: THIRD_PARTY_NOTICES.md.
  */
 export const LANGUAGE_TABLE = `ab||Abkhaz|аҧсуа бызшәа|آبخازی|الأبخازية
 aa||Afar|Afaraf|آفاری|الأفارية

@@ -99,6 +99,1001 @@ importers:
         specifier: 0.13.3
         version: 0.13.3(@babel/core@7.29.21)(@react-native/metro-config@0.88.2)(react-native@0.88.2(@react-native/metro-config@0.88.2)(@types/react@19.3.4)(react@19.3.0))(react@19.3.0)
 
+  packages/native-accordion:
+    dependencies:
+      '@virtari-packages/native-core':
+        specifier: workspace:*
+        version: link:../native-core
+      '@virtari-packages/native-icons':
+        specifier: workspace:*
+        version: link:../native-icons
+      '@virtari-packages/native-primitives':
+        specifier: workspace:*
+        version: link:../native-primitives
+      '@virtari-packages/native-text':
+        specifier: workspace:*
+        version: link:../native-text
+      '@virtari-packages/native-utils':
+        specifier: workspace:*
+        version: link:../native-utils
+
+  packages/native-alert:
+    dependencies:
+      '@virtari-packages/native-core':
+        specifier: workspace:*
+        version: link:../native-core
+      '@virtari-packages/native-icons':
+        specifier: workspace:*
+        version: link:../native-icons
+      '@virtari-packages/native-primitives':
+        specifier: workspace:*
+        version: link:../native-primitives
+      '@virtari-packages/native-text':
+        specifier: workspace:*
+        version: link:../native-text
+      '@virtari-packages/native-utils':
+        specifier: workspace:*
+        version: link:../native-utils
+
+  packages/native-alert-dialog:
+    dependencies:
+      '@virtari-packages/native-button':
+        specifier: workspace:*
+        version: link:../native-button
+      '@virtari-packages/native-dialog':
+        specifier: workspace:*
+        version: link:../native-dialog
+      '@virtari-packages/native-utils':
+        specifier: workspace:*
+        version: link:../native-utils
+
+  packages/native-avatar:
+    dependencies:
+      '@virtari-packages/native-core':
+        specifier: workspace:*
+        version: link:../native-core
+      '@virtari-packages/native-utils':
+        specifier: workspace:*
+        version: link:../native-utils
+
+  packages/native-badge:
+    dependencies:
+      '@virtari-packages/native-core':
+        specifier: workspace:*
+        version: link:../native-core
+      '@virtari-packages/native-icons':
+        specifier: workspace:*
+        version: link:../native-icons
+      '@virtari-packages/native-primitives':
+        specifier: workspace:*
+        version: link:../native-primitives
+      '@virtari-packages/native-utils':
+        specifier: workspace:*
+        version: link:../native-utils
+
+  packages/native-bottom-nav:
+    dependencies:
+      '@virtari-packages/native-core':
+        specifier: workspace:*
+        version: link:../native-core
+      '@virtari-packages/native-primitives':
+        specifier: workspace:*
+        version: link:../native-primitives
+      '@virtari-packages/native-utils':
+        specifier: workspace:*
+        version: link:../native-utils
+
+  packages/native-breadcrumb:
+    dependencies:
+      '@virtari-packages/native-core':
+        specifier: workspace:*
+        version: link:../native-core
+      '@virtari-packages/native-icons':
+        specifier: workspace:*
+        version: link:../native-icons
+      '@virtari-packages/native-primitives':
+        specifier: workspace:*
+        version: link:../native-primitives
+      '@virtari-packages/native-utils':
+        specifier: workspace:*
+        version: link:../native-utils
+
+  packages/native-button:
+    dependencies:
+      '@virtari-packages/native-core':
+        specifier: workspace:*
+        version: link:../native-core
+      '@virtari-packages/native-primitives':
+        specifier: workspace:*
+        version: link:../native-primitives
+      '@virtari-packages/native-utils':
+        specifier: workspace:*
+        version: link:../native-utils
+
+  packages/native-button-group:
+    dependencies:
+      '@virtari-packages/native-button':
+        specifier: workspace:*
+        version: link:../native-button
+      '@virtari-packages/native-core':
+        specifier: workspace:*
+        version: link:../native-core
+      '@virtari-packages/native-utils':
+        specifier: workspace:*
+        version: link:../native-utils
+
+  packages/native-card:
+    dependencies:
+      '@virtari-packages/native-core':
+        specifier: workspace:*
+        version: link:../native-core
+      '@virtari-packages/native-primitives':
+        specifier: workspace:*
+        version: link:../native-primitives
+      '@virtari-packages/native-text':
+        specifier: workspace:*
+        version: link:../native-text
+      '@virtari-packages/native-utils':
+        specifier: workspace:*
+        version: link:../native-utils
+
+  packages/native-carousel:
+    dependencies:
+      '@virtari-packages/native-button':
+        specifier: workspace:*
+        version: link:../native-button
+      '@virtari-packages/native-core':
+        specifier: workspace:*
+        version: link:../native-core
+      '@virtari-packages/native-icons':
+        specifier: workspace:*
+        version: link:../native-icons
+      '@virtari-packages/native-primitives':
+        specifier: workspace:*
+        version: link:../native-primitives
+      '@virtari-packages/native-utils':
+        specifier: workspace:*
+        version: link:../native-utils
+
+  packages/native-checkbox:
+    dependencies:
+      '@virtari-packages/native-core':
+        specifier: workspace:*
+        version: link:../native-core
+      '@virtari-packages/native-icons':
+        specifier: workspace:*
+        version: link:../native-icons
+      '@virtari-packages/native-primitives':
+        specifier: workspace:*
+        version: link:../native-primitives
+      '@virtari-packages/native-utils':
+        specifier: workspace:*
+        version: link:../native-utils
+
+  packages/native-chip:
+    dependencies:
+      '@virtari-packages/native-core':
+        specifier: workspace:*
+        version: link:../native-core
+      '@virtari-packages/native-icons':
+        specifier: workspace:*
+        version: link:../native-icons
+      '@virtari-packages/native-primitives':
+        specifier: workspace:*
+        version: link:../native-primitives
+      '@virtari-packages/native-utils':
+        specifier: workspace:*
+        version: link:../native-utils
+
+  packages/native-code:
+    dependencies:
+      '@virtari-packages/native-core':
+        specifier: workspace:*
+        version: link:../native-core
+      '@virtari-packages/native-icons':
+        specifier: workspace:*
+        version: link:../native-icons
+      '@virtari-packages/native-primitives':
+        specifier: workspace:*
+        version: link:../native-primitives
+      '@virtari-packages/native-utils':
+        specifier: workspace:*
+        version: link:../native-utils
+
+  packages/native-collapsible:
+    dependencies:
+      '@virtari-packages/native-core':
+        specifier: workspace:*
+        version: link:../native-core
+      '@virtari-packages/native-primitives':
+        specifier: workspace:*
+        version: link:../native-primitives
+      '@virtari-packages/native-utils':
+        specifier: workspace:*
+        version: link:../native-utils
+
+  packages/native-color-engine:
+    dependencies:
+      '@virtari-packages/native-tokens':
+        specifier: workspace:*
+        version: link:../native-tokens
+
+  packages/native-color-picker:
+    dependencies:
+      '@virtari-packages/native-button':
+        specifier: workspace:*
+        version: link:../native-button
+      '@virtari-packages/native-color-engine':
+        specifier: workspace:*
+        version: link:../native-color-engine
+      '@virtari-packages/native-core':
+        specifier: workspace:*
+        version: link:../native-core
+      '@virtari-packages/native-icons':
+        specifier: workspace:*
+        version: link:../native-icons
+      '@virtari-packages/native-primitives':
+        specifier: workspace:*
+        version: link:../native-primitives
+      '@virtari-packages/native-utils':
+        specifier: workspace:*
+        version: link:../native-utils
+
+  packages/native-command:
+    dependencies:
+      '@virtari-packages/native-button':
+        specifier: workspace:*
+        version: link:../native-button
+      '@virtari-packages/native-core':
+        specifier: workspace:*
+        version: link:../native-core
+      '@virtari-packages/native-primitives':
+        specifier: workspace:*
+        version: link:../native-primitives
+      '@virtari-packages/native-select':
+        specifier: workspace:*
+        version: link:../native-select
+      '@virtari-packages/native-utils':
+        specifier: workspace:*
+        version: link:../native-utils
+
+  packages/native-copy-button:
+    dependencies:
+      '@virtari-packages/native-core':
+        specifier: workspace:*
+        version: link:../native-core
+      '@virtari-packages/native-icons':
+        specifier: workspace:*
+        version: link:../native-icons
+      '@virtari-packages/native-primitives':
+        specifier: workspace:*
+        version: link:../native-primitives
+      '@virtari-packages/native-utils':
+        specifier: workspace:*
+        version: link:../native-utils
+
+  packages/native-core:
+    dependencies:
+      '@virtari-packages/native-tokens':
+        specifier: workspace:*
+        version: link:../native-tokens
+      '@virtari-packages/native-utils':
+        specifier: workspace:*
+        version: link:../native-utils
+
+  packages/native-data-table:
+    dependencies:
+      '@virtari-packages/native-button':
+        specifier: workspace:*
+        version: link:../native-button
+      '@virtari-packages/native-core':
+        specifier: workspace:*
+        version: link:../native-core
+      '@virtari-packages/native-icons':
+        specifier: workspace:*
+        version: link:../native-icons
+      '@virtari-packages/native-primitives':
+        specifier: workspace:*
+        version: link:../native-primitives
+      '@virtari-packages/native-table':
+        specifier: workspace:*
+        version: link:../native-table
+      '@virtari-packages/native-text':
+        specifier: workspace:*
+        version: link:../native-text
+      '@virtari-packages/native-utils':
+        specifier: workspace:*
+        version: link:../native-utils
+
+  packages/native-date-picker:
+    dependencies:
+      '@virtari-packages/native-button':
+        specifier: workspace:*
+        version: link:../native-button
+      '@virtari-packages/native-core':
+        specifier: workspace:*
+        version: link:../native-core
+      '@virtari-packages/native-icons':
+        specifier: workspace:*
+        version: link:../native-icons
+      '@virtari-packages/native-primitives':
+        specifier: workspace:*
+        version: link:../native-primitives
+      '@virtari-packages/native-utils':
+        specifier: workspace:*
+        version: link:../native-utils
+
+  packages/native-dialog:
+    dependencies:
+      '@virtari-packages/native-core':
+        specifier: workspace:*
+        version: link:../native-core
+      '@virtari-packages/native-icons':
+        specifier: workspace:*
+        version: link:../native-icons
+      '@virtari-packages/native-primitives':
+        specifier: workspace:*
+        version: link:../native-primitives
+      '@virtari-packages/native-text':
+        specifier: workspace:*
+        version: link:../native-text
+      '@virtari-packages/native-utils':
+        specifier: workspace:*
+        version: link:../native-utils
+
+  packages/native-drawer:
+    dependencies:
+      '@virtari-packages/native-core':
+        specifier: workspace:*
+        version: link:../native-core
+      '@virtari-packages/native-dialog':
+        specifier: workspace:*
+        version: link:../native-dialog
+      '@virtari-packages/native-primitives':
+        specifier: workspace:*
+        version: link:../native-primitives
+      '@virtari-packages/native-text':
+        specifier: workspace:*
+        version: link:../native-text
+      '@virtari-packages/native-utils':
+        specifier: workspace:*
+        version: link:../native-utils
+
+  packages/native-dropdown-menu:
+    dependencies:
+      '@virtari-packages/native-core':
+        specifier: workspace:*
+        version: link:../native-core
+      '@virtari-packages/native-icons':
+        specifier: workspace:*
+        version: link:../native-icons
+      '@virtari-packages/native-primitives':
+        specifier: workspace:*
+        version: link:../native-primitives
+      '@virtari-packages/native-utils':
+        specifier: workspace:*
+        version: link:../native-utils
+
+  packages/native-editor:
+    dependencies:
+      '@virtari-packages/native-code':
+        specifier: workspace:*
+        version: link:../native-code
+      '@virtari-packages/native-core':
+        specifier: workspace:*
+        version: link:../native-core
+      '@virtari-packages/native-icons':
+        specifier: workspace:*
+        version: link:../native-icons
+      '@virtari-packages/native-primitives':
+        specifier: workspace:*
+        version: link:../native-primitives
+      '@virtari-packages/native-utils':
+        specifier: workspace:*
+        version: link:../native-utils
+
+  packages/native-empty-state:
+    dependencies:
+      '@virtari-packages/native-core':
+        specifier: workspace:*
+        version: link:../native-core
+      '@virtari-packages/native-text':
+        specifier: workspace:*
+        version: link:../native-text
+      '@virtari-packages/native-utils':
+        specifier: workspace:*
+        version: link:../native-utils
+
+  packages/native-fieldset:
+    dependencies:
+      '@virtari-packages/native-core':
+        specifier: workspace:*
+        version: link:../native-core
+      '@virtari-packages/native-icons':
+        specifier: workspace:*
+        version: link:../native-icons
+      '@virtari-packages/native-label':
+        specifier: workspace:*
+        version: link:../native-label
+      '@virtari-packages/native-primitives':
+        specifier: workspace:*
+        version: link:../native-primitives
+      '@virtari-packages/native-utils':
+        specifier: workspace:*
+        version: link:../native-utils
+
+  packages/native-file-upload:
+    dependencies:
+      '@virtari-packages/native-button':
+        specifier: workspace:*
+        version: link:../native-button
+      '@virtari-packages/native-core':
+        specifier: workspace:*
+        version: link:../native-core
+      '@virtari-packages/native-icons':
+        specifier: workspace:*
+        version: link:../native-icons
+      '@virtari-packages/native-primitives':
+        specifier: workspace:*
+        version: link:../native-primitives
+      '@virtari-packages/native-utils':
+        specifier: workspace:*
+        version: link:../native-utils
+
+  packages/native-flag:
+    dependencies:
+      '@virtari-packages/native-core':
+        specifier: workspace:*
+        version: link:../native-core
+      '@virtari-packages/native-utils':
+        specifier: workspace:*
+        version: link:../native-utils
+
+  packages/native-flow:
+    dependencies:
+      '@virtari-packages/native-core':
+        specifier: workspace:*
+        version: link:../native-core
+      '@virtari-packages/native-icons':
+        specifier: workspace:*
+        version: link:../native-icons
+      '@virtari-packages/native-primitives':
+        specifier: workspace:*
+        version: link:../native-primitives
+      '@virtari-packages/native-utils':
+        specifier: workspace:*
+        version: link:../native-utils
+
+  packages/native-form:
+    dependencies:
+      '@virtari-packages/native-core':
+        specifier: workspace:*
+        version: link:../native-core
+      '@virtari-packages/native-fieldset':
+        specifier: workspace:*
+        version: link:../native-fieldset
+      '@virtari-packages/native-label':
+        specifier: workspace:*
+        version: link:../native-label
+      '@virtari-packages/native-utils':
+        specifier: workspace:*
+        version: link:../native-utils
+
+  packages/native-glass:
+    dependencies:
+      '@virtari-packages/native-core':
+        specifier: workspace:*
+        version: link:../native-core
+
+  packages/native-header:
+    dependencies:
+      '@virtari-packages/native-core':
+        specifier: workspace:*
+        version: link:../native-core
+      '@virtari-packages/native-text':
+        specifier: workspace:*
+        version: link:../native-text
+      '@virtari-packages/native-utils':
+        specifier: workspace:*
+        version: link:../native-utils
+
+  packages/native-icons:
+    dependencies:
+      '@virtari-packages/native-core':
+        specifier: workspace:*
+        version: link:../native-core
+
+  packages/native-input:
+    dependencies:
+      '@virtari-packages/native-core':
+        specifier: workspace:*
+        version: link:../native-core
+      '@virtari-packages/native-fieldset':
+        specifier: workspace:*
+        version: link:../native-fieldset
+      '@virtari-packages/native-icons':
+        specifier: workspace:*
+        version: link:../native-icons
+      '@virtari-packages/native-primitives':
+        specifier: workspace:*
+        version: link:../native-primitives
+      '@virtari-packages/native-utils':
+        specifier: workspace:*
+        version: link:../native-utils
+
+  packages/native-kbd:
+    dependencies:
+      '@virtari-packages/native-core':
+        specifier: workspace:*
+        version: link:../native-core
+      '@virtari-packages/native-utils':
+        specifier: workspace:*
+        version: link:../native-utils
+
+  packages/native-label:
+    dependencies:
+      '@virtari-packages/native-core':
+        specifier: workspace:*
+        version: link:../native-core
+      '@virtari-packages/native-utils':
+        specifier: workspace:*
+        version: link:../native-utils
+
+  packages/native-language-picker:
+    dependencies:
+      '@virtari-packages/native-core':
+        specifier: workspace:*
+        version: link:../native-core
+      '@virtari-packages/native-flag':
+        specifier: workspace:*
+        version: link:../native-flag
+      '@virtari-packages/native-icons':
+        specifier: workspace:*
+        version: link:../native-icons
+      '@virtari-packages/native-select':
+        specifier: workspace:*
+        version: link:../native-select
+      '@virtari-packages/native-utils':
+        specifier: workspace:*
+        version: link:../native-utils
+
+  packages/native-layout:
+    dependencies:
+      '@virtari-packages/native-core':
+        specifier: workspace:*
+        version: link:../native-core
+      '@virtari-packages/native-utils':
+        specifier: workspace:*
+        version: link:../native-utils
+
+  packages/native-nav:
+    dependencies:
+      '@virtari-packages/native-core':
+        specifier: workspace:*
+        version: link:../native-core
+      '@virtari-packages/native-icons':
+        specifier: workspace:*
+        version: link:../native-icons
+      '@virtari-packages/native-primitives':
+        specifier: workspace:*
+        version: link:../native-primitives
+      '@virtari-packages/native-utils':
+        specifier: workspace:*
+        version: link:../native-utils
+
+  packages/native-number-input:
+    dependencies:
+      '@virtari-packages/native-core':
+        specifier: workspace:*
+        version: link:../native-core
+      '@virtari-packages/native-fieldset':
+        specifier: workspace:*
+        version: link:../native-fieldset
+      '@virtari-packages/native-icons':
+        specifier: workspace:*
+        version: link:../native-icons
+      '@virtari-packages/native-primitives':
+        specifier: workspace:*
+        version: link:../native-primitives
+      '@virtari-packages/native-utils':
+        specifier: workspace:*
+        version: link:../native-utils
+
+  packages/native-otp-input:
+    dependencies:
+      '@virtari-packages/native-core':
+        specifier: workspace:*
+        version: link:../native-core
+      '@virtari-packages/native-fieldset':
+        specifier: workspace:*
+        version: link:../native-fieldset
+      '@virtari-packages/native-icons':
+        specifier: workspace:*
+        version: link:../native-icons
+      '@virtari-packages/native-primitives':
+        specifier: workspace:*
+        version: link:../native-primitives
+      '@virtari-packages/native-utils':
+        specifier: workspace:*
+        version: link:../native-utils
+
+  packages/native-pagination:
+    dependencies:
+      '@virtari-packages/native-core':
+        specifier: workspace:*
+        version: link:../native-core
+      '@virtari-packages/native-icons':
+        specifier: workspace:*
+        version: link:../native-icons
+      '@virtari-packages/native-primitives':
+        specifier: workspace:*
+        version: link:../native-primitives
+      '@virtari-packages/native-segmented-control':
+        specifier: workspace:*
+        version: link:../native-segmented-control
+      '@virtari-packages/native-utils':
+        specifier: workspace:*
+        version: link:../native-utils
+
+  packages/native-phone-input:
+    dependencies:
+      '@virtari-packages/native-core':
+        specifier: workspace:*
+        version: link:../native-core
+      '@virtari-packages/native-fieldset':
+        specifier: workspace:*
+        version: link:../native-fieldset
+      '@virtari-packages/native-icons':
+        specifier: workspace:*
+        version: link:../native-icons
+      '@virtari-packages/native-primitives':
+        specifier: workspace:*
+        version: link:../native-primitives
+      '@virtari-packages/native-text':
+        specifier: workspace:*
+        version: link:../native-text
+      '@virtari-packages/native-utils':
+        specifier: workspace:*
+        version: link:../native-utils
+
+  packages/native-popover:
+    dependencies:
+      '@virtari-packages/native-core':
+        specifier: workspace:*
+        version: link:../native-core
+      '@virtari-packages/native-primitives':
+        specifier: workspace:*
+        version: link:../native-primitives
+      '@virtari-packages/native-utils':
+        specifier: workspace:*
+        version: link:../native-utils
+
+  packages/native-primitives:
+    dependencies:
+      '@virtari-packages/native-core':
+        specifier: workspace:*
+        version: link:../native-core
+      '@virtari-packages/native-utils':
+        specifier: workspace:*
+        version: link:../native-utils
+
+  packages/native-progress:
+    dependencies:
+      '@virtari-packages/native-core':
+        specifier: workspace:*
+        version: link:../native-core
+      '@virtari-packages/native-utils':
+        specifier: workspace:*
+        version: link:../native-utils
+
+  packages/native-radio-group:
+    dependencies:
+      '@virtari-packages/native-checkbox':
+        specifier: workspace:*
+        version: link:../native-checkbox
+      '@virtari-packages/native-core':
+        specifier: workspace:*
+        version: link:../native-core
+      '@virtari-packages/native-primitives':
+        specifier: workspace:*
+        version: link:../native-primitives
+      '@virtari-packages/native-utils':
+        specifier: workspace:*
+        version: link:../native-utils
+
+  packages/native-scroll-area:
+    dependencies:
+      '@virtari-packages/native-core':
+        specifier: workspace:*
+        version: link:../native-core
+      '@virtari-packages/native-icons':
+        specifier: workspace:*
+        version: link:../native-icons
+      '@virtari-packages/native-primitives':
+        specifier: workspace:*
+        version: link:../native-primitives
+      '@virtari-packages/native-utils':
+        specifier: workspace:*
+        version: link:../native-utils
+
+  packages/native-segmented-control:
+    dependencies:
+      '@virtari-packages/native-core':
+        specifier: workspace:*
+        version: link:../native-core
+      '@virtari-packages/native-tabs':
+        specifier: workspace:*
+        version: link:../native-tabs
+      '@virtari-packages/native-utils':
+        specifier: workspace:*
+        version: link:../native-utils
+
+  packages/native-select:
+    dependencies:
+      '@virtari-packages/native-button':
+        specifier: workspace:*
+        version: link:../native-button
+      '@virtari-packages/native-core':
+        specifier: workspace:*
+        version: link:../native-core
+      '@virtari-packages/native-dropdown-menu':
+        specifier: workspace:*
+        version: link:../native-dropdown-menu
+      '@virtari-packages/native-icons':
+        specifier: workspace:*
+        version: link:../native-icons
+      '@virtari-packages/native-primitives':
+        specifier: workspace:*
+        version: link:../native-primitives
+      '@virtari-packages/native-utils':
+        specifier: workspace:*
+        version: link:../native-utils
+
+  packages/native-separator:
+    dependencies:
+      '@virtari-packages/native-core':
+        specifier: workspace:*
+        version: link:../native-core
+      '@virtari-packages/native-utils':
+        specifier: workspace:*
+        version: link:../native-utils
+
+  packages/native-sidebar:
+    dependencies:
+      '@virtari-packages/native-core':
+        specifier: workspace:*
+        version: link:../native-core
+      '@virtari-packages/native-icons':
+        specifier: workspace:*
+        version: link:../native-icons
+      '@virtari-packages/native-nav':
+        specifier: workspace:*
+        version: link:../native-nav
+      '@virtari-packages/native-primitives':
+        specifier: workspace:*
+        version: link:../native-primitives
+      '@virtari-packages/native-utils':
+        specifier: workspace:*
+        version: link:../native-utils
+
+  packages/native-skeleton:
+    dependencies:
+      '@virtari-packages/native-core':
+        specifier: workspace:*
+        version: link:../native-core
+      '@virtari-packages/native-utils':
+        specifier: workspace:*
+        version: link:../native-utils
+
+  packages/native-slider:
+    dependencies:
+      '@virtari-packages/native-core':
+        specifier: workspace:*
+        version: link:../native-core
+      '@virtari-packages/native-utils':
+        specifier: workspace:*
+        version: link:../native-utils
+
+  packages/native-spinner:
+    dependencies:
+      '@virtari-packages/native-core':
+        specifier: workspace:*
+        version: link:../native-core
+      '@virtari-packages/native-utils':
+        specifier: workspace:*
+        version: link:../native-utils
+
+  packages/native-stepper:
+    dependencies:
+      '@virtari-packages/native-core':
+        specifier: workspace:*
+        version: link:../native-core
+      '@virtari-packages/native-icons':
+        specifier: workspace:*
+        version: link:../native-icons
+      '@virtari-packages/native-utils':
+        specifier: workspace:*
+        version: link:../native-utils
+
+  packages/native-switch:
+    dependencies:
+      '@virtari-packages/native-core':
+        specifier: workspace:*
+        version: link:../native-core
+      '@virtari-packages/native-primitives':
+        specifier: workspace:*
+        version: link:../native-primitives
+      '@virtari-packages/native-utils':
+        specifier: workspace:*
+        version: link:../native-utils
+
+  packages/native-table:
+    dependencies:
+      '@virtari-packages/native-core':
+        specifier: workspace:*
+        version: link:../native-core
+      '@virtari-packages/native-primitives':
+        specifier: workspace:*
+        version: link:../native-primitives
+      '@virtari-packages/native-text':
+        specifier: workspace:*
+        version: link:../native-text
+      '@virtari-packages/native-utils':
+        specifier: workspace:*
+        version: link:../native-utils
+
+  packages/native-tabs:
+    dependencies:
+      '@virtari-packages/native-core':
+        specifier: workspace:*
+        version: link:../native-core
+      '@virtari-packages/native-primitives':
+        specifier: workspace:*
+        version: link:../native-primitives
+      '@virtari-packages/native-utils':
+        specifier: workspace:*
+        version: link:../native-utils
+
+  packages/native-tag-input:
+    dependencies:
+      '@virtari-packages/native-core':
+        specifier: workspace:*
+        version: link:../native-core
+      '@virtari-packages/native-fieldset':
+        specifier: workspace:*
+        version: link:../native-fieldset
+      '@virtari-packages/native-icons':
+        specifier: workspace:*
+        version: link:../native-icons
+      '@virtari-packages/native-primitives':
+        specifier: workspace:*
+        version: link:../native-primitives
+      '@virtari-packages/native-utils':
+        specifier: workspace:*
+        version: link:../native-utils
+
+  packages/native-text:
+    dependencies:
+      '@virtari-packages/native-core':
+        specifier: workspace:*
+        version: link:../native-core
+      '@virtari-packages/native-primitives':
+        specifier: workspace:*
+        version: link:../native-primitives
+      '@virtari-packages/native-utils':
+        specifier: workspace:*
+        version: link:../native-utils
+
+  packages/native-textarea:
+    dependencies:
+      '@virtari-packages/native-core':
+        specifier: workspace:*
+        version: link:../native-core
+      '@virtari-packages/native-fieldset':
+        specifier: workspace:*
+        version: link:../native-fieldset
+      '@virtari-packages/native-input':
+        specifier: workspace:*
+        version: link:../native-input
+      '@virtari-packages/native-utils':
+        specifier: workspace:*
+        version: link:../native-utils
+
+  packages/native-timeline:
+    dependencies:
+      '@virtari-packages/native-core':
+        specifier: workspace:*
+        version: link:../native-core
+      '@virtari-packages/native-icons':
+        specifier: workspace:*
+        version: link:../native-icons
+      '@virtari-packages/native-primitives':
+        specifier: workspace:*
+        version: link:../native-primitives
+      '@virtari-packages/native-text':
+        specifier: workspace:*
+        version: link:../native-text
+      '@virtari-packages/native-utils':
+        specifier: workspace:*
+        version: link:../native-utils
+
+  packages/native-toast:
+    dependencies:
+      '@virtari-packages/native-button':
+        specifier: workspace:*
+        version: link:../native-button
+      '@virtari-packages/native-core':
+        specifier: workspace:*
+        version: link:../native-core
+      '@virtari-packages/native-icons':
+        specifier: workspace:*
+        version: link:../native-icons
+      '@virtari-packages/native-primitives':
+        specifier: workspace:*
+        version: link:../native-primitives
+      '@virtari-packages/native-text':
+        specifier: workspace:*
+        version: link:../native-text
+      '@virtari-packages/native-utils':
+        specifier: workspace:*
+        version: link:../native-utils
+
+  packages/native-toggle:
+    dependencies:
+      '@virtari-packages/native-core':
+        specifier: workspace:*
+        version: link:../native-core
+      '@virtari-packages/native-primitives':
+        specifier: workspace:*
+        version: link:../native-primitives
+      '@virtari-packages/native-utils':
+        specifier: workspace:*
+        version: link:../native-utils
+
+  packages/native-tokens: {}
+
+  packages/native-tooltip:
+    dependencies:
+      '@virtari-packages/native-core':
+        specifier: workspace:*
+        version: link:../native-core
+      '@virtari-packages/native-primitives':
+        specifier: workspace:*
+        version: link:../native-primitives
+      '@virtari-packages/native-utils':
+        specifier: workspace:*
+        version: link:../native-utils
+
+  packages/native-tree-view:
+    dependencies:
+      '@virtari-packages/native-core':
+        specifier: workspace:*
+        version: link:../native-core
+      '@virtari-packages/native-icons':
+        specifier: workspace:*
+        version: link:../native-icons
+      '@virtari-packages/native-primitives':
+        specifier: workspace:*
+        version: link:../native-primitives
+      '@virtari-packages/native-utils':
+        specifier: workspace:*
+        version: link:../native-utils
+
+  packages/native-utils:
+    dependencies:
+      '@virtari-packages/native-tokens':
+        specifier: workspace:*
+        version: link:../native-tokens
+
+  packages/native-visually-hidden:
+    dependencies:
+      '@virtari-packages/native-primitives':
+        specifier: workspace:*
+        version: link:../native-primitives
+      '@virtari-packages/native-utils':
+        specifier: workspace:*
+        version: link:../native-utils
+
 packages:
 
   2g@1.0.1:

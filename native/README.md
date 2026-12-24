@@ -124,15 +124,15 @@ The provider follows the device, or takes `dir="rtl"`. Layout mirrors by itself 
 
 ```sh
 npx virtari add virtari-ai
-cat docs/virtari-native/AGENTS.md >> AGENTS.md
+cat src/virtari/ai/AGENTS.md >> AGENTS.md
 ```
 
-This adds a skill per component and per foundation in `.agents/skills`, the design-rule checker in `scripts/virtari-native-check.mjs`, and the project contract. Claude Code reads `CLAUDE.md`: copy `docs/virtari-native/CLAUDE.md` to the root, or add `@AGENTS.md` to the one you have. Optional: merge `docs/virtari-native/claude-settings.json` into `.claude/settings.json`, and the check runs after every edit.
+This adds a skill per component and per foundation in `.agents/skills`, the design-rule checker in `src/virtari/ai/virtari-native-check.mjs`, and the project contract. Claude Code reads `CLAUDE.md`: copy `src/virtari/ai/CLAUDE.md` to the root, or add `@AGENTS.md` to the one you have. Optional: merge `src/virtari/ai/claude-settings.json` into `.claude/settings.json`, and the check runs after every edit.
 
 Run the check yourself and in CI:
 
 ```sh
-node scripts/virtari-native-check.mjs
+node src/virtari/ai/virtari-native-check.mjs
 ```
 
 It exits 1 on any finding. It needs the project's `typescript`, which Expo's TypeScript template has. `--rules` lists the rules, `--json` prints data, `--no-allow` ignores exceptions.

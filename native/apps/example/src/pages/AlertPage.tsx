@@ -2,6 +2,7 @@ import { useState } from "react";
 import { View } from "react-native";
 import { Alert, AlertClose, AlertContent, AlertDescription, AlertIcon, AlertTitle, type AlertAppearance, type AlertSize, type AlertVariant } from "@virtari-packages/native-alert";
 import { Button } from "@virtari-packages/native-button";
+import { useTheme } from "@virtari-packages/native-core";
 import { Text } from "@virtari-packages/native-text";
 import { Demo } from "../Demo";
 
@@ -15,6 +16,7 @@ const APPEARANCES: AlertAppearance[] = ["soft", "outline", "solid"];
 const SIZES: AlertSize[] = ["sm", "md", "lg"];
 
 export function AlertPage() {
+  const theme = useTheme();
   const [open, setOpen] = useState(true);
   return (
     <>
@@ -25,7 +27,7 @@ export function AlertPage() {
             <AlertContent><AlertTitle>Changes published</AlertTitle><AlertDescription>Your team can see them now.</AlertDescription></AlertContent>
             <AlertClose onPress={() => setOpen(false)} />
           </Alert>
-          <Button variant="soft" style={{ marginTop: 12 }} onPress={() => setOpen(!open)}>{open ? "Hide it" : "Show it"}</Button>
+          <Button variant="soft" style={{ marginTop: theme.space[3] }} onPress={() => setOpen(!open)}>{open ? "Hide it" : "Show it"}</Button>
         </View>
       </Demo>
       {APPEARANCES.map((appearance) => (
@@ -53,7 +55,7 @@ export function AlertPage() {
           <AlertContent>
             <AlertTitle>Your trial ends tomorrow</AlertTitle>
             <AlertDescription>Pick a plan to keep your projects.</AlertDescription>
-            <Button size="xs" color="warning" style={{ alignSelf: "flex-start", marginTop: 6 }}>See plans</Button>
+            <Button size="xs" color="warning" style={{ alignSelf: "flex-start", marginTop: theme.space[1.5] }}>See plans</Button>
           </AlertContent>
         </Alert>
         <Alert live="off"><AlertIcon /><Text size="2" tone="inherit" style={{ flex: 1 }}>One line, without a title.</Text></Alert>

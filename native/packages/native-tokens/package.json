@@ -38,5 +38,7 @@
     "access": "restricted",
     "registry": "https://npm.pkg.github.com"
   },
-  "peerDependencies": {}
+  "peerDependencies": {
+    "react-native": ">=0.88.0"
+  }
 }

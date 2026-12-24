@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useRef, useState, type ReactNode, type Ref } from "react";
-import { AccessibilityInfo, Platform, Text as RNText, View, type StyleProp, type TextStyle, type ViewProps, type ViewStyle } from "react-native";
+import { AccessibilityInfo, Text as RNText, View, type StyleProp, type TextStyle, type ViewProps, type ViewStyle } from "react-native";
 import IconCheck from "@tabler/icons-react-native/IconCheck";
 import IconCopy from "@tabler/icons-react-native/IconCopy";
 import IconX from "@tabler/icons-react-native/IconX";
@@ -10,11 +10,7 @@ import type { ViewRef } from "@virtari-packages/native-utils";
 import { COPIED_FOR, COPY_BUTTON, COPY_ICON, codeChrome, codeMetrics, tokenColor, type CodeBlockSize, type CodeBlockVariant } from "./Code.tokens";
 import type { CodeToken } from "./tokenize";
 
-/** iOS has no family called `monospace`; its system monospace face is `ui-monospace`. */
-export function monoFamily(theme: Theme): string | undefined {
-  const family = theme.type("sm", "normal", "normal", "mono").fontFamily;
-  return family === "monospace" && Platform.OS === "ios" ? "ui-monospace" : family;
-}
+export const monoFamily = (theme: Theme) => theme.type("sm", "normal", "normal", "mono").fontFamily;
 
 export function useCodeText(size: CodeBlockSize, variant: CodeBlockVariant) {
   const theme = useTheme();

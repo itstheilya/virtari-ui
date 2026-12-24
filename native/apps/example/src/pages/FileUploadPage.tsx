@@ -8,7 +8,11 @@ import { Demo } from "../Demo";
 
 const picture = (from: string, to: string) =>
   `data:image/svg+xml,${encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="88" height="88"><defs><linearGradient id="g" x2="1" y2="1"><stop stop-color="${from}"/><stop offset="1" stop-color="${to}"/></linearGradient></defs><rect width="88" height="88" fill="url(#g)"/></svg>`)}`;
-const photo: UploadFile = { uri: picture("#7C3AED", "#F59E0B"), name: "sunset-over-the-harbour-final-edit-v2.jpg", type: "image/jpeg", size: 2_840_000 };
+// virtari-allow VDN001: drawn into a sample photo
+const DUSK = "#7C3AED";
+// virtari-allow VDN001: drawn into a sample photo
+const SUN = "#F59E0B";
+const photo: UploadFile = { uri: picture(DUSK, SUN), name: "sunset-over-the-harbour-final-edit-v2.jpg", type: "image/jpeg", size: 2_840_000 };
 const report: UploadFile = { uri: "demo://report", name: "Quarterly report.pdf", type: "application/pdf", size: 812_000 };
 const clip: UploadFile = { uri: "demo://clip", name: "walkthrough.mp4", type: "video/mp4", size: 48_200_000 };
 

@@ -1,10 +1,10 @@
 import { useState } from "react";
 import { View } from "react-native";
+import { Field } from "@virtari-packages/native-fieldset";
 import { useTheme } from "@virtari-packages/native-core";
 import { NumberInput, type NumberInputSize } from "@virtari-packages/native-number-input";
 import { Text } from "@virtari-packages/native-text";
 import { Demo } from "../Demo";
-import { FieldDemo } from "../FieldDemo";
 
 const SIZES: NumberInputSize[] = ["2xs", "xs", "sm", "md", "lg", "xl", "2xl"];
 const guests = (count: number) => `${count} ${count === 1 ? "guest" : "guests"}`;
@@ -17,14 +17,14 @@ export function NumberInputPage() {
   return (
     <>
       <Demo title="Booking" description="Hold a button to keep counting. It speeds up.">
-        <FieldDemo label="Guests" hint={count === undefined ? "How many people are coming?" : `Table for ${guests(count)}`}>
+        <Field label="Guests" description={count === undefined ? "How many people are coming?" : `Table for ${guests(count)}`}>
           <NumberInput testID="guests" value={count} onChange={setCount} min={1} max={20} precision={0} formatValue={guests} />
-        </FieldDemo>
+        </Field>
       </Demo>
       <Demo title="Drag to change" description="With scrub, pull the number sideways. Tap it to type.">
-        <FieldDemo label="Opacity" hint="0 to 100 percent">
+        <Field label="Opacity" description="0 to 100 percent">
           <NumberInput testID="scrub" scrub defaultValue={50} min={0} max={100} precision={0} />
-        </FieldDemo>
+        </Field>
       </Demo>
       <Demo title="Steppers">
         <NumberInput accessibilityLabel="Inline" defaultValue={8} />
@@ -40,11 +40,11 @@ export function NumberInputPage() {
         </View>
       </Demo>
       <Demo title="States">
-        <FieldDemo label="Monthly budget" hint="Try more than 500" error={over ? "Keep it at 500 or less" : undefined}>
+        <Field label="Monthly budget" description="Try more than 500" error={over ? "Keep it at 500 or less" : undefined}>
           <NumberInput testID="budget" value={budget} onChange={setBudget} step={100} min={0} />
-        </FieldDemo>
-        <FieldDemo label="Disabled" disabled><NumberInput defaultValue={3} /></FieldDemo>
-        <FieldDemo label="Read only" readOnly><NumberInput defaultValue={3} /></FieldDemo>
+        </Field>
+        <Field label="Disabled" disabled><NumberInput defaultValue={3} /></Field>
+        <Field label="Read only" readOnly><NumberInput defaultValue={3} /></Field>
         <NumberInput accessibilityLabel="Empty" placeholder="Amount" />
         <Text size="2" tone="muted">Leaving the field brings the number back into its range.</Text>
       </Demo>

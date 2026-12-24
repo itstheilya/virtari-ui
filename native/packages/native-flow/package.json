@@ -1,7 +1,7 @@
 {
   "name": "@virtari-packages/native-flow",
   "version": "0.1.0",
-  "description": "flow for Virtari Native",
+  "description": "A node canvas that pans and pinches, with nodes a finger can drag, SVG edges, handles, controls, a mini map, a layered layout helper and persistence.",
   "license": "MIT",
   "author": "Virtari",
   "homepage": "https://github.com/itstheilya/virtari-ui/tree/main/native/packages/native-flow#readme",

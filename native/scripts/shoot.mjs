@@ -37,6 +37,8 @@ await Promise.all(jobs.map(async ([name, theme]) => {
   for (const key of ["style", "radius", "dir", "motion"]) if (options[key]) query.set(key, options[key]);
   await page.goto(`http://localhost:${options.port ?? 8090}/?${query}`, { waitUntil: "networkidle", timeout: 60000 }).catch((e) => problems.push(e.message.slice(0, 200)));
   await page.getByRole("heading", { level: 1 }).waitFor({ timeout: 30000 }).catch(() => problems.push("page did not render"));
+  // The page itself arrives after its title, as its own bundle.
+  await page.waitForFunction(() => document.querySelectorAll("h2, h3, [role=heading]").length > 1, null, { timeout: 60000 }).catch(() => problems.push("page content did not render"));
   await page.waitForTimeout(400);
   for (const press of options.press) {
     const target = page.getByRole("button", { name: press, exact: true }).or(page.getByLabel(press, { exact: true })).or(page.getByText(press, { exact: true })).first();

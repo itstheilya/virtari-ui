@@ -13,6 +13,7 @@ const BRANDS = [
 ];
 
 export function ColorPickerPage() {
+  const theme = useTheme();
   const [brand, setBrand] = useState("#7C3AED");
   const [chosen, setChosen] = useState(brand);
   const [cover, setCover] = useState("linear-gradient(120deg, #7C3AED 0%, #E11D48 60%, #F59E0B 100%)");
@@ -21,6 +22,7 @@ export function ColorPickerPage() {
     <>
       <Demo title="Brand color" description="Pick a color and see the theme it makes. The theme is rebuilt when you let go.">
         <ColorPicker
+          accessibilityLabel="Brand color"
           mode="solid"
           allowAlpha={false}
           defaultFormat="hex"
@@ -32,17 +34,17 @@ export function ColorPickerPage() {
         <ThemeScope colors={colors}><BrandPreview /></ThemeScope>
       </Demo>
       <Demo title="Gradient" description="Drag the pins. Press the bar to add a stop.">
-        <ColorFill value={cover} style={{ borderRadius: 20, padding: 24, alignItems: "center" }}>
-          <Text weight="semibold" style={{ color: "#ffffff" }}>Cover</Text>
+        <ColorFill value={cover} style={{ borderRadius: theme.radius.card, padding: theme.space[6], alignItems: "center" }}>
+          <Text weight="semibold" style={{ color: theme.color.onSolid }}>Cover</Text>
         </ColorFill>
-        <ColorPicker value={cover} onValueChange={setCover} />
+        <ColorPicker accessibilityLabel="Cover gradient" value={cover} onValueChange={setCover} />
       </Demo>
       <Demo title="Appearance">
-        <ColorPicker appearance="floating" mode="solid" defaultValue="oklch(70% 0.15 160 / 60%)" defaultFormat="oklch" />
-        <ColorPicker appearance="flat" mode="solid" defaultValue="#0EA5E9" formats={["hex"]} defaultFormat="hex" />
+        <ColorPicker accessibilityLabel="Floating picker" appearance="floating" mode="solid" defaultValue="oklch(70% 0.15 160 / 60%)" defaultFormat="oklch" />
+        <ColorPicker accessibilityLabel="Flat picker" appearance="flat" mode="solid" defaultValue="#0EA5E9" formats={["hex"]} defaultFormat="hex" />
       </Demo>
       <Demo title="States">
-        <ColorPicker disabled mode="solid" defaultValue="#E85D04" allowAlpha={false} />
+        <ColorPicker accessibilityLabel="Disabled picker" disabled mode="solid" defaultValue="#E85D04" allowAlpha={false} />
       </Demo>
     </>
   );

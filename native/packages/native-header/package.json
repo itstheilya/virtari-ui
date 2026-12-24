@@ -1,7 +1,7 @@
 {
   "name": "@virtari-packages/native-header",
   "version": "0.1.0",
-  "description": "header for Virtari Native",
+  "description": "App bar with rows for actions, titles and filters, a large title that collapses on scroll, and rows that hide or stay.",
   "license": "MIT",
   "author": "Virtari",
   "homepage": "https://github.com/itstheilya/virtari-ui/tree/main/native/packages/native-header#readme",

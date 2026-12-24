@@ -1,7 +1,7 @@
 {
   "name": "@virtari-packages/native-label",
   "version": "0.1.0",
-  "description": "label for Virtari Native",
+  "description": "Text that names a control, with a required marker and press-to-focus.",
   "license": "MIT",
   "author": "Virtari",
   "homepage": "https://github.com/itstheilya/virtari-ui/tree/main/native/packages/native-label#readme",

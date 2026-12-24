@@ -1,8 +1,7 @@
 import { useEffect, useLayoutEffect, useRef, type ReactNode, type Ref } from "react";
 import { I18nManager, Platform, TextInput, View, type StyleProp, type TextInputProps, type TextStyle, type ViewStyle } from "react-native";
 import { controlText, useDirection, useFieldControl, useTheme, type FieldControlProps } from "@virtari-packages/native-core";
-import { useFormScopeField } from "@virtari-packages/native-fieldset";
-import { useLabelTarget } from "@virtari-packages/native-label";
+import { useFieldTarget } from "@virtari-packages/native-fieldset";
 import { composeHandlers, mergeRefs, withAlpha, type TextInputRef, type ViewRef } from "@virtari-packages/native-utils";
 import { ADDON_WASH, INPUT_SIZES, INPUT_TYPES, inputFontSize, textStart, type InputSize, type InputType } from "./Input.tokens";
 import { InputShell, ShellSlot, iconSlot, useShell, type InputShellProps } from "./InputShell";
@@ -47,10 +46,7 @@ export function TextControl({
     accessibilityHint: props.accessibilityHint,
     invalid: ownInvalid, required: ownRequired, disabled: ownDisabled, readOnly: ownReadOnly,
   });
-  const focus = () => input.current?.focus();
-  const editable = !disabled && !readOnly;
-  useLabelTarget(disabled ? undefined : focus);
-  const form = useFormScopeField({ focus, node: () => input.current, invalid, enabled: editable });
+  const form = useFieldTarget(input, { invalid, disabled, readOnly });
 
   useLayoutEffect(() => { shell?.sync({ size, invalid, disabled, readOnly }); }, [shell, size, invalid, disabled, readOnly]);
   useEffect(() => {

@@ -1,7 +1,7 @@
 {
   "name": "@virtari-packages/native-checkbox",
   "version": "0.1.0",
-  "description": "checkbox for Virtari Native",
+  "description": "Independent choices as bare boxes, labeled rows, cards and pills.",
   "license": "MIT",
   "author": "Virtari",
   "homepage": "https://github.com/itstheilya/virtari-ui/tree/main/native/packages/native-checkbox#readme",

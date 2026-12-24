@@ -1,7 +1,7 @@
 {
   "name": "@virtari-packages/native-copy-button",
   "version": "0.1.0",
-  "description": "copy-button for Virtari Native",
+  "description": "Copies text to the clipboard and shows the result in place.",
   "license": "MIT",
   "author": "Virtari",
   "homepage": "https://github.com/itstheilya/virtari-ui/tree/main/native/packages/native-copy-button#readme",

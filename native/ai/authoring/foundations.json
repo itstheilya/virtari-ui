@@ -9,7 +9,7 @@
       "sourcePaths": ["docs/design-rules.md", "scripts/virtari-native-check.mjs"],
       "guidance": [
         "Pick spacing by relationship, color by role and radius by the kind of thing, from the tables. Do not estimate.",
-        "Run node scripts/virtari-native-check.mjs after every change and fix every finding.",
+        "Run node src/virtari/ai/virtari-native-check.mjs after every change and fix every finding.",
         "Then look at the screen at 320 and 390 points, in light and dark, right-to-left and with large text, or say that you could not."
       ],
       "pitfalls": [

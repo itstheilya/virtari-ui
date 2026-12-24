@@ -1,7 +1,7 @@
 import { useState } from "react";
+import { Field } from "@virtari-packages/native-fieldset";
 import { TagInput } from "@virtari-packages/native-tag-input";
 import { Demo } from "../Demo";
-import { FieldDemo } from "../FieldDemo";
 
 const isEmail = (text: string) => /^\S+@\S+\.\S+$/.test(text) || `${text} is not an email address`;
 
@@ -11,7 +11,7 @@ export function TagInputPage() {
   return (
     <>
       <Demo title="Invite people" description="Return, a comma or leaving the field adds what was typed. Paste a list to add it at once.">
-        <FieldDemo label="Email addresses" hint={`${people.length} of 5`} error={problem}>
+        <Field label="Email addresses" description={`${people.length} of 5`} error={problem}>
           <TagInput
             testID="people"
             value={people}
@@ -23,7 +23,7 @@ export function TagInputPage() {
             autoCapitalize="none"
             placeholder="name@company.com"
           />
-        </FieldDemo>
+        </Field>
       </Demo>
       <Demo title="Topics">
         <TagInput testID="topics" accessibilityLabel="Topics" defaultValue={["Design", "Motion", "React Native", "Accessibility", "طراحی"]} />

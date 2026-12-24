@@ -1,7 +1,7 @@
 {
   "name": "@virtari-packages/native-popover",
   "version": "0.1.0",
-  "description": "popover for Virtari Native",
+  "description": "Small interactive panel that grows out of its trigger and stays on screen.",
   "license": "MIT",
   "author": "Virtari",
   "homepage": "https://github.com/itstheilya/virtari-ui/tree/main/native/packages/native-popover#readme",

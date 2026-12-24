@@ -2,6 +2,7 @@ import { useRef, useState, type Ref } from "react";
 import { AccessibilityInfo, Platform, Pressable as RNPressable, StyleSheet, TextInput, type StyleProp, type TextInputProps, type TextStyle, type ViewStyle } from "react-native";
 import Animated, { LinearTransition, ReduceMotion } from "react-native-reanimated";
 import { useDirection, useFieldControl, useReducedMotion, useTheme } from "@virtari-packages/native-core";
+import { useFieldTarget } from "@virtari-packages/native-fieldset";
 import { FieldFrame } from "@virtari-packages/native-primitives";
 import { SPRINGS, composeHandlers, mergeRefs, useControllableState, type TextInputRef } from "@virtari-packages/native-utils";
 import { Tag } from "./Tag";
@@ -72,6 +73,7 @@ export function TagInput({
   const [focused, setFocused] = useState(false);
   const [pulse, setPulse] = useState({ tag: "", count: 0 });
   const input = useRef<TextInputRef>(null);
+  const form = useFieldTarget(input, { invalid, disabled, readOnly });
   const shake = useShake(invalid);
   const locked = disabled || readOnly;
 
@@ -180,7 +182,8 @@ export function TagInput({
               submitBehavior={draft.trim() ? "submit" : "blurAndSubmit"}
               onSubmitEditing={(event) => {
                 onSubmitEditing?.(event);
-                setDraft(add([draft]));
+                if (draft.trim()) setDraft(add([draft]));
+                else if (form.inForm) form.advance();
               }}
               onKeyPress={composeHandlers(onKeyPress, (event) => {
                 if (event.nativeEvent.key === "Backspace" && draft === "" && tags.length) remove(tags.length - 1);

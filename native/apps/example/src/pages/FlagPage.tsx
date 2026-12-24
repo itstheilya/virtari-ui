@@ -17,7 +17,7 @@ export function FlagPage() {
       </Demo>
       <Demo title="Shape" description="A small corner, a circle or a hard corner.">
         <DemoRow>
-          {([true, "full", false] as const).map((rounded) => (["fr", "jp", "ir", "us"] as const).map((code) => <Flag key={`${rounded}${code}`} code={code} size={36} rounded={rounded} />))}
+          {([true, "full", false] as const).map((rounded) => (["fr", "jp", "ir", "us"] as const).map((code) => <Flag key={`${rounded}${code}`} code={code} size="lg" rounded={rounded} />))}
         </DemoRow>
       </Demo>
       <Demo title="With words" description="The name carries the meaning. The flag helps the eye.">

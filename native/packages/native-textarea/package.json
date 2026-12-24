@@ -1,7 +1,7 @@
 {
   "name": "@virtari-packages/native-textarea",
   "version": "0.1.0",
-  "description": "textarea for Virtari Native",
+  "description": "Multi-line text field that grows with its text between minRows and maxRows.",
   "license": "MIT",
   "author": "Virtari",
   "homepage": "https://github.com/itstheilya/virtari-ui/tree/main/native/packages/native-textarea#readme",

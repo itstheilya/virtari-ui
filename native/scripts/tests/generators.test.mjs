@@ -4,13 +4,13 @@ import { mkdtempSync, rmSync, writeFileSync } from "node:fs";
 import path from "node:path";
 import test from "node:test";
 import { tmpdir } from "node:os";
-import { FOUNDATION, discoverPackages, exportsOf, moduleNodes, native, packageOf, read, readJson, repository, walk } from "../lib/packages.mjs";
+import { FOUNDATION, discoverPackages, moduleNodes, native, packageOf, read, readJson, repository, walk } from "../lib/packages.mjs";
 
 const run = (script, ...args) => spawnSync(process.execPath, [path.join(native, "scripts", script), ...args], { encoding: "utf8", cwd: native });
 const packages = discoverPackages();
 
 test("generated files are current", () => {
-  for (const script of ["build-ai.mjs", "build-registry.mjs"]) {
+  for (const script of ["build-packages.mjs", "build-registry.mjs"]) {
     const result = run(script, "--check");
     assert.equal(result.status, 0, result.stderr);
   }
@@ -38,30 +38,6 @@ test("packages do not depend on each other in a circle", () => {
     done.add(id);
   };
   for (const id of graph.keys()) visit(id, []);
-});
-
-test("every skill has valid front matter, and its links and skill names resolve", () => {
-  const root = path.join(native, "ai/skills");
-  const skills = new Set(walk(root).map((file) => file.split("/")[0]));
-  for (const entry of packages) assert.ok(skills.has(`virtari-${entry.id}`), entry.id);
-  for (const name of skills) {
-    const text = read(path.join(root, name, "SKILL.md"));
-    const [, declared, description] = /^---\nname: ([a-z0-9-]+)\ndescription: (".*")\n---\n/.exec(text) ?? [];
-    assert.equal(declared, name);
-    assert.ok(JSON.parse(description).length <= 1024, `${name} description is too long`);
-    const files = walk(path.join(root, name));
-    for (const [, target] of text.matchAll(/\]\(([^)]+)\)/g)) assert.ok(files.includes(target), `${name} links to ${target}`);
-    const known = new Set([...skills, ...packages.flatMap((entry) => entry.internal.map((id) => `virtari-${id}`)), "virtari-native-check"]);
-    const steps = text.split("Related skills:")[0]; // Related packages are checked by build-ai.mjs --strict.
-    for (const [mention] of steps.matchAll(/virtari-native-[a-z0-9-]+(?![\w./{])/g)) assert.ok(known.has(mention), `${name} mentions ${mention}`);
-  }
-});
-
-test("the API reference lists every public export", () => {
-  for (const entry of packages) {
-    const api = read(path.join(native, "ai/skills", `virtari-${entry.id}`, "references/api.md"));
-    for (const name of exportsOf(path.join(entry.directory, "src/index.ts")).out.keys()) assert.match(api, new RegExp(`export [^\\n]*\\b${name}\\b`), `${entry.id}: ${name}`);
-  }
 });
 
 test("registry items are closed: no package imports left, every relative import and dependency is in the item's tree", () => {
@@ -104,6 +80,6 @@ test("the Virtari CLI installs from the registry into an app", (t) => {
     assert.equal(result.status, 0, `${args[0]}: ${result.stdout}${result.stderr}`);
   }
   const files = walk(cwd);
-  for (const file of ["src/virtari/components/button/index.ts", "src/virtari/lib/core/index.ts", "src/virtari/LICENSE", "scripts/virtari-native-check.mjs", ".agents/skills/virtari-native-design-system/SKILL.md", "docs/virtari-native/AGENTS.md"]) assert.ok(files.includes(file), file);
+  for (const file of ["src/virtari/components/button/index.ts", "src/virtari/lib/core/index.ts", "src/virtari/LICENSE", "src/virtari/ai/virtari-native-check.mjs", "src/virtari/ai/AGENTS.md"]) assert.ok(files.includes(file), file);
   assert.ok(readJson(path.join(cwd, "package.json")).dependencies["react-native-reanimated"]);
 });

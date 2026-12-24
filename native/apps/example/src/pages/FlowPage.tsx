@@ -84,6 +84,7 @@ export function FlowPage() {
           nodeTypes={nodeTypes}
           showMiniMap
           onSelectionChange={({ nodes: chosen, edges }) => setPicked(chosen[0] ? `Node: ${String(chosen[0].data.title)}` : edges[0] ? `Edge: ${edges[0].data?.label ?? edges[0].id}` : "Nothing selected")}
+          // virtari-allow VDN003: sample viewport for the canvas
           style={{ height: 420 }}
         />
         <Text size="2" tone="muted">{picked}</Text>
@@ -101,6 +102,7 @@ export function FlowPage() {
           edges={links}
           backgroundVariant="lines"
           onConnect={({ source, target }) => setLinks((now) => (now.some((edge) => edge.source === source && edge.target === target) ? now : [...now, { id: `${source}-${target}`, source, target, animated: true }]))}
+          // virtari-allow VDN003: sample viewport for the canvas
           style={{ height: 320 }}
         />
         <Text size="2" tone="muted">{`${links.length} edges`}</Text>
@@ -108,6 +110,7 @@ export function FlowPage() {
 
       <Demo title="Read only" description="No dragging, no controls, no grid.">
         <View style={{ gap: theme.spacing.stackGap }}>
+          {/* virtari-allow VDN003: sample viewport for the canvas */}
           <FlowCanvas defaultNodes={SIMPLE} edges={SIMPLE_EDGES} nodesDraggable={false} panOnDrag={false} zoomOnPinch={false} showControls={false} showBackground={false} elementsSelectable={false} style={{ height: 220 }} />
         </View>
       </Demo>

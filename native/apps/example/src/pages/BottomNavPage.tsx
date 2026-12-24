@@ -32,10 +32,11 @@ function Phone() {
   const { hidden, onScroll } = useAutoHide();
   const tints = [theme.color.chart1, theme.color.chart3, theme.color.chart2, theme.color.chart4, theme.color.chart5, theme.color.chart6, theme.color.chart8, theme.color.chart7];
   return (
+    // virtari-allow VDN003: a phone-shaped sample frame
     <View style={{ height: 360, borderRadius: theme.radius.card, overflow: "hidden", backgroundColor: theme.surface.canvas, borderWidth: 1, borderColor: theme.color.borderMuted }}>
       <ScrollView onScroll={onScroll} scrollEventThrottle={16} contentContainerStyle={{ padding: theme.space[3], gap: theme.space[3], paddingBottom: theme.space[24] }}>
         {tints.map((tint, index) => (
-          <View key={tint} style={{ height: 72, borderRadius: theme.radius.md, backgroundColor: tint, justifyContent: "center", paddingHorizontal: theme.space[4] }}>
+          <View key={tint} style={{ minHeight: theme.size["3xl"], borderRadius: theme.radius.md, backgroundColor: tint, justifyContent: "center", paddingHorizontal: theme.space[4] }}>
             <Text weight="semibold" style={{ color: theme.color.white }}>{`Story ${index + 1}`}</Text>
           </View>
         ))}

@@ -37,6 +37,7 @@ export function CardPage() {
       </Demo>
       <Demo title="Sections and media">
         <Card>
+          {/* virtari-allow VDN003: stands in for a picture */}
           <View style={{ height: 120, backgroundColor: theme.color.primaryBgActive }} />
           <CardHeader>
             <CardTitle>Weekend in Isfahan</CardTitle>

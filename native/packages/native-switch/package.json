@@ -1,7 +1,7 @@
 {
   "name": "@virtari-packages/native-switch",
   "version": "0.1.0",
-  "description": "switch for Virtari Native",
+  "description": "An on or off setting that takes effect at once, tapped or dragged.",
   "license": "MIT",
   "author": "Virtari",
   "homepage": "https://github.com/itstheilya/virtari-ui/tree/main/native/packages/native-switch#readme",

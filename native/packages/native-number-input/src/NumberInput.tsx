@@ -7,13 +7,13 @@ import { GestureDetector, usePanGesture } from "react-native-gesture-handler";
 import Animated, { useAnimatedStyle, useSharedValue } from "react-native-reanimated";
 import { scheduleOnRN } from "react-native-worklets";
 import { useDirection, useFieldControl, useReducedMotion, useTheme } from "@virtari-packages/native-core";
+import { useFailedCheckShake, useFieldTarget } from "@virtari-packages/native-fieldset";
 import { FieldFrame } from "@virtari-packages/native-primitives";
 import { composeHandlers, mergeRefs, rubberBand, springTo, type TextInputRef } from "@virtari-packages/native-utils";
 import { DigitRoll, type Roll } from "./DigitRoll";
 import { localize, numberSymbols, parseDraft, toDraft } from "./number";
 import { NUMBER_INPUT_SIZES, ROLL, SCRUB, editSize, type NumberInputSize, type NumberInputStepper } from "./NumberInput.tokens";
 import { StepButton } from "./StepButton";
-import { useShake } from "./useShake";
 
 export interface NumberInputProps extends Omit<TextInputProps, "value" | "defaultValue" | "onChange" | "onChangeText" | "editable" | "style" | "ref"> {
   /** `undefined` is an empty field. Passing the prop at all makes the field controlled. */
@@ -49,7 +49,7 @@ export function NumberInput(allProps: NumberInputProps) {
     value, defaultValue, onChange, min, max, step = 1, precision, clampOnBlur = true, size = "md", stepper = "inline", scrub = false,
     locale, formatValue, incrementLabel = "Increase value", decrementLabel = "Decrease value",
     invalid: ownInvalid, required: ownRequired, disabled: ownDisabled, readOnly: ownReadOnly,
-    accessibilityLabel, accessibilityLabelledBy, accessibilityHint, keyboardType, onFocus, onBlur, onKeyPress, onAccessibilityAction, style, ref, ...props
+    accessibilityLabel, accessibilityLabelledBy, accessibilityHint, keyboardType, onFocus, onBlur, onKeyPress, onSubmitEditing, onAccessibilityAction, style, ref, ...props
   } = allProps;
   const theme = useTheme();
   const rtl = useDirection() === "rtl";
@@ -70,7 +70,8 @@ export function NumberInput(allProps: NumberInputProps) {
   const input = useRef<TextInputRef>(null);
   const [focused, setFocused] = useState(false);
   const [roll, setRoll] = useState<Roll | null>(null);
-  const shake = useShake(invalid);
+  const form = useFieldTarget(input, { invalid, disabled, readOnly });
+  const shake = useFailedCheckShake(invalid);
   // Repeats and drags outrun rendering, so steps start from here.
   const latest = useRef(shown);
   useLayoutEffect(() => { latest.current = shown; }, [shown]);
@@ -186,7 +187,7 @@ export function NumberInput(allProps: NumberInputProps) {
   };
 
   return (
-    <Animated.View style={[shake.style, style]}>
+    <Animated.View style={[shake, style]}>
       <FieldFrame size={size} focused={focused} disabled={disabled} readOnly={readOnly} status={invalid ? "error" : undefined} style={styles.frame}>
         {center ? button(-1, { borderTopStartRadius: corner, borderBottomStartRadius: corner }, "end") : null}
         <GestureDetector gesture={pan} touchAction="pan-y">
@@ -218,6 +219,11 @@ export function NumberInput(allProps: NumberInputProps) {
                   if (locked || next === null) return;
                   setRoll(null);
                   commit(next);
+                }}
+                // Not composed: the web has already prevented the key's default by the time this runs.
+                onSubmitEditing={(event) => {
+                  onSubmitEditing?.(event);
+                  if (form.inForm) form.advance();
                 }}
                 onKeyPress={composeHandlers(onKeyPress, (event) => {
                   const steps = { ArrowUp: 1, ArrowDown: -1, PageUp: 10, PageDown: -10 }[event.nativeEvent.key];

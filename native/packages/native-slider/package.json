@@ -1,7 +1,7 @@
 {
   "name": "@virtari-packages/native-slider",
   "version": "0.1.0",
-  "description": "slider for Virtari Native",
+  "description": "Picks a number or a range by dragging, with marks, a value bubble and a vertical layout.",
   "license": "MIT",
   "author": "Virtari",
   "homepage": "https://github.com/itstheilya/virtari-ui/tree/main/native/packages/native-slider#readme",

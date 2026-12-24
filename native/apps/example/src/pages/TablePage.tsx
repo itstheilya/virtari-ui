@@ -78,6 +78,7 @@ export function TablePage() {
         <Labelled name="comfortable"><Small density="comfortable" headerCase="sentence" /></Labelled>
       </Demo>
       <Demo title="Pinned header" description="With a height, the body scrolls under the header.">
+        {/* virtari-allow VDN003: sample viewport that the table scrolls in */}
         <Table stickyHeader rows="striped" style={{ maxHeight: 220 }} accessibilityLabel="Office hours">
           <TableHeader><TableRow><TableHead>Day</TableHead><TableHead numeric>Opens</TableHead><TableHead numeric>Closes</TableHead></TableRow></TableHeader>
           <TableBody>

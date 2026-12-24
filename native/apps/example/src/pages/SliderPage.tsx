@@ -18,7 +18,7 @@ export function SliderPage() {
         <View style={{ flexDirection: "row", alignItems: "center", gap: theme.spacing.stackGap }}>
           <Icon icon={IconVolume} color="muted" />
           <Slider style={{ flex: 1 }} accessibilityLabel="Volume" value={volume} onValueChange={setVolume} showValue getValueText={(v) => `${v}%`} />
-          <Text size="2" tone="muted" testID="volume" style={{ minWidth: 40, textAlign: "right" }}>{`${volume[0]}%`}</Text>
+          <Text size="2" tone="muted" testID="volume" align="end" style={{ minWidth: theme.size.sm }}>{`${volume[0]}%`}</Text>
         </View>
       </Demo>
       <Demo title="Range">

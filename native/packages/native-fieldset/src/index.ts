@@ -4,3 +4,4 @@ export type { FieldMetaAlign, FieldMetaLayout } from "./Fieldset.tokens";
 export { useFailedCheckShake } from "./useFailedCheckShake";
 export { FormScopeContext, inReadingOrder, useFormScope, useFormScopeField, type FormScope, type FormScopeEntry, type FormScopeFieldOptions } from "./formScope";
 export { useTextStart } from "./textStart";
+export { useFieldTarget } from "./useFieldTarget";

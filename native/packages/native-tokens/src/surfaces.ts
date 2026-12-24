@@ -67,7 +67,7 @@ export function surfaceTable(scheme: ColorScheme, style: SurfaceStyle, n: Neutra
     surface: solid(n[2], null, null),
     navigation: solid(pick(n[3], n[2]), null, null),
     overlay: solid(pick(n[1], n[4]), null, shadow.lg),
-    field: { fill: n[3], cue: "line", line: n.a9, lineHover: n.a10, shadow: null },
+    field: { fill: n.a3, cue: "line", line: n.a9, lineHover: n.a10, shadow: null },
   };
   const seeThrough = (kind: "glass" | "liquid", opacity: number, base: Material, cast: string): Material => plain
     ? { ...base, border: n[6], solidBorder: n[6] }
@@ -104,7 +104,7 @@ export function surfaceTable(scheme: ColorScheme, style: SurfaceStyle, n: Neutra
         surface: seeThrough("glass", 0.72, tonal.surface, shadow.md),
         navigation: seeThrough("glass", 0.72, tonal.navigation, shadow.md),
         overlay: seeThrough("glass", 0.82, tonal.overlay, shadow.lg),
-        field: { ...tonal.field, fill: n.a3 },
+        field: tonal.field,
       };
     case "liquid-glass":
       return {

@@ -1,8 +1,12 @@
+import { Platform } from "react-native";
 import {
   breakpoints, colors, durations, easings, elevation, focusRing, fontSizes, fontWeights, layers, layout,
   leading, opacity, palettes, pointerSizes, radii, shadows, space, spacing, springLaws, stateOpacity, tracking,
 } from "./generated";
 import { surfaceTable, type SurfaceTable } from "./surfaces";
+
+/** iOS has no family called "monospace". */
+const SYSTEM_MONO = Platform.OS === "ios" ? "ui-monospace" : "monospace";
 
 export type ColorScheme = "light" | "dark" | "dark-oled";
 export type RadiusMode = "sharp" | "soft" | "round" | "pill";
@@ -151,7 +155,7 @@ export function createTheme(options: ThemeOptions = {}): Theme {
 
   const family = (kind: "sans" | "mono", weight: FontWeight) => {
     const chosen = options.fonts?.[kind];
-    return typeof chosen === "string" ? chosen : chosen?.[weight] ?? chosen?.normal ?? (kind === "mono" ? "monospace" : undefined);
+    return typeof chosen === "string" ? chosen : chosen?.[weight] ?? chosen?.normal ?? (kind === "mono" ? SYSTEM_MONO : undefined);
   };
 
   const theme: Theme = {

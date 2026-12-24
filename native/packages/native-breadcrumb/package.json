@@ -1,7 +1,7 @@
 {
   "name": "@virtari-packages/native-breadcrumb",
   "version": "0.1.0",
-  "description": "breadcrumb for Virtari Native",
+  "description": "Trail of links to the levels above the current screen, with a menu for the folded middle.",
   "license": "MIT",
   "author": "Virtari",
   "homepage": "https://github.com/itstheilya/virtari-ui/tree/main/native/packages/native-breadcrumb#readme",

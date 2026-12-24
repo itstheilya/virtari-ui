@@ -1,7 +1,7 @@
 {
   "name": "@virtari-packages/native-button-group",
   "version": "0.1.0",
-  "description": "button-group for Virtari Native",
+  "description": "Related buttons in a row or column, separate or joined into one bar.",
   "license": "MIT",
   "author": "Virtari",
   "homepage": "https://github.com/itstheilya/virtari-ui/tree/main/native/packages/native-button-group#readme",

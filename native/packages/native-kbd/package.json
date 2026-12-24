@@ -1,7 +1,7 @@
 {
   "name": "@virtari-packages/native-kbd",
   "version": "0.1.0",
-  "description": "kbd for Virtari Native",
+  "description": "Keycaps and shortcuts, for tablets and phones with a keyboard attached.",
   "license": "MIT",
   "author": "Virtari",
   "homepage": "https://github.com/itstheilya/virtari-ui/tree/main/native/packages/native-kbd#readme",

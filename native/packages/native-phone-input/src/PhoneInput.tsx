@@ -1,15 +1,15 @@
-import { useState, type Ref } from "react";
+import { useRef, useState, type Ref } from "react";
 import { Platform, StyleSheet, TextInput, type StyleProp, type TextInputProps, type TextStyle, type ViewStyle } from "react-native";
 import Animated from "react-native-reanimated";
 import { useDirection, useFieldControl, useTheme } from "@virtari-packages/native-core";
+import { useFailedCheckShake, useFieldTarget } from "@virtari-packages/native-fieldset";
 import { FieldFrame } from "@virtari-packages/native-primitives";
-import { composeHandlers, type TextInputRef } from "@virtari-packages/native-utils";
+import { composeHandlers, mergeRefs, type TextInputRef } from "@virtari-packages/native-utils";
 import type { CountryCode } from "./countries";
 import type { PhoneInputValue } from "./phone";
 import { PhoneInputCountrySelect, type PhoneInputCountrySelectProps } from "./PhoneInputCountrySelect";
 import { PHONE_INPUT_SIZES, editSize, type PhoneInputSize } from "./PhoneInput.tokens";
 import { usePhoneInput } from "./usePhoneInput";
-import { useShake } from "./useShake";
 
 export interface PhoneInputProps
   extends Omit<TextInputProps, "value" | "defaultValue" | "onChange" | "onChangeText" | "editable" | "multiline" | "style" | "ref">,
@@ -35,7 +35,7 @@ export interface PhoneInputProps
 export function PhoneInput({
   value, defaultValue, defaultCountry, allowedCountries, preferredCountries, onChange, onValidityChange, normalizeDigits = true, locale, labels, searchPlaceholder, label,
   size = "md", invalid: ownInvalid, required: ownRequired, disabled: ownDisabled, readOnly: ownReadOnly,
-  accessibilityLabel, accessibilityLabelledBy, accessibilityHint, onFocus, onBlur, style, ref, ...props
+  accessibilityLabel, accessibilityLabelledBy, accessibilityHint, onFocus, onBlur, onSubmitEditing, style, ref, ...props
 }: PhoneInputProps) {
   const theme = useTheme();
   const rtl = useDirection() === "rtl";
@@ -45,14 +45,16 @@ export function PhoneInput({
   });
   const phone = usePhoneInput({ value, defaultValue, defaultCountry, allowedCountries, onChange, onValidityChange, normalize: normalizeDigits });
   const [focused, setFocused] = useState(false);
-  const shake = useShake(invalid);
+  const input = useRef<TextInputRef>(null);
+  const form = useFieldTarget(input, { invalid, disabled, readOnly });
+  const shake = useFailedCheckShake(invalid);
   const locked = disabled || readOnly;
   const metrics = PHONE_INPUT_SIZES[size];
   const { lineHeight: _, ...font } = theme.type(editSize(theme, metrics.text));
   const corner = Math.max(0, theme.radius.input - 1);
 
   return (
-    <Animated.View style={[shake.style, style]}>
+    <Animated.View style={[shake, style]}>
       <FieldFrame size={size} focused={focused} disabled={disabled} readOnly={readOnly} status={invalid ? "error" : undefined} style={styles.frame}>
         <PhoneInputCountrySelect
           country={phone.country}
@@ -80,10 +82,15 @@ export function PhoneInput({
           {...accessibilityProps}
           {...(Platform.OS === "web" ? { dir: "ltr", "aria-invalid": invalid || undefined, "aria-description": accessibilityProps.accessibilityHint, "aria-required": required || undefined } as object : null)}
           accessibilityState={{ disabled }}
-          ref={ref}
+          ref={mergeRefs(input, ref)}
           editable={!locked}
           value={phone.value.national}
           onChangeText={(text) => { if (!locked) phone.setNational(text); }}
+          // Not composed: the web has already prevented the key's default by the time this runs.
+          onSubmitEditing={(event) => {
+            onSubmitEditing?.(event);
+            if (form.inForm) form.advance();
+          }}
           onFocus={composeHandlers(onFocus, () => setFocused(true))}
           onBlur={composeHandlers(onBlur, () => setFocused(false))}
           style={[

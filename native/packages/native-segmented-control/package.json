@@ -1,7 +1,7 @@
 {
   "name": "@virtari-packages/native-segmented-control",
   "version": "0.1.0",
-  "description": "segmented-control for Virtari Native",
+  "description": "One choice out of two to five, all visible, on a track whose tile can be dragged.",
   "license": "MIT",
   "author": "Virtari",
   "homepage": "https://github.com/itstheilya/virtari-ui/tree/main/native/packages/native-segmented-control#readme",

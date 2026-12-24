@@ -4,13 +4,13 @@
  * relative imports, for `virtari add` to copy into an app. The item shape is
  * shadcn's, as on the web.
  *
- *   node scripts/build-registry.mjs            write (after build-ai.mjs, whose skills it carries)
+ *   node scripts/build-registry.mjs            write
  *   node scripts/build-registry.mjs --check    fail when anything is stale
  */
 import { existsSync, mkdirSync, rmSync, writeFileSync } from "node:fs";
 import path from "node:path";
 import process from "node:process";
-import { FOUNDATION, SCOPE, byName, compare, discoverPackages, moduleNodes, native, packageOf, read, readJson, repository, walk } from "./lib/packages.mjs";
+import { FOUNDATION, SCOPE, byName, compare, discoverPackages, moduleNodes, native, packageOf, read, readJson, repository } from "./lib/packages.mjs";
 
 const checkOnly = process.argv.includes("--check");
 const FOLDER = "registry/virtari";
@@ -87,13 +87,12 @@ add({
 const consumer = path.join(native, "ai/consumer");
 add({
   name: "virtari-ai", type: "registry:file", title: "Virtari Native rules for AI tools",
-  description: "Skills, the design-rule checker and the project contract for AI coding tools.",
+  description: "The design-rule checker and the project contract for AI coding tools. The skills come with `npx virtari init`.",
   files: [
-    ["scripts/virtari-native-check.mjs", read(path.join(native, "scripts/virtari-native-check.mjs")), "scripts/virtari-native-check.mjs"],
-    ...["AGENTS.md", "CLAUDE.md", "claude-settings.json"].map((file) => [`docs/${file}`, read(path.join(consumer, file)), `docs/virtari-native/${file}`]),
-    ...walk(path.join(native, "ai/skills")).map((file) => [`skills/${file}`, read(path.join(native, "ai/skills", file)), `.agents/skills/${file}`]),
+    ["scripts/virtari-native-check.mjs", read(path.join(native, "scripts/virtari-native-check.mjs")), "src/virtari/ai/virtari-native-check.mjs"],
+    ...["AGENTS.md", "CLAUDE.md", "claude-settings.json"].map((file) => [`docs/${file}`, read(path.join(consumer, file)), `src/virtari/ai/${file}`]),
   ],
-  docs: "Append docs/virtari-native/AGENTS.md to the project's AGENTS.md. See the Virtari Native README.",
+  docs: "Append src/virtari/ai/AGENTS.md to the project's AGENTS.md. See the Virtari Native README.",
 });
 for (const item of items) if (item.name !== "virtari-license") item.registryDependencies = [...new Set([address("virtari-license"), ...(item.registryDependencies ?? [])])].sort(byName);
 

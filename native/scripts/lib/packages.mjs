@@ -132,69 +132,8 @@ export function resolveName(file, name) {
   return null;
 }
 
-/* ── Declarations as text ────────────────────────────────────────────────── */
-
 const isType = (node) => ts.isInterfaceDeclaration(node) || ts.isTypeAliasDeclaration(node);
 export const kindOf = (node) => (!node ? "export" : isType(node) ? "type" : "value");
-const doc = (node, source) => {
-  const holder = ts.isVariableDeclaration(node) ? node.parent.parent : node;
-  const comments = holder.jsDoc ?? [];
-  return comments.length ? `${comments.at(-1).getText(source)}\n` : "";
-};
-const plain = (node, source) => node.getText(source).replace(/^export\s+/, "").replace(/^declare\s+/, "");
-const parameters = (node, source) => node.parameters.map((parameter, index) => {
-  if (ts.isIdentifier(parameter.name)) return parameter.getText(source);
-  return `${index ? `options${index}` : "props"}${parameter.initializer ? "?" : ""}${parameter.type ? `: ${parameter.type.getText(source)}` : ""}`;
-}).join(", ");
-const signature = (node, source, name, arrow) => `${node.typeParameters ? `<${node.typeParameters.map((entry) => entry.getText(source)).join(", ")}>` : ""}(${parameters(node, source)})${node.type ? `${arrow ? " => " : ": "}${node.type.getText(source)}` : arrow ? " => …" : ""}`;
-
-/** A declaration without its implementation. */
-export function describe({ node, from }, name) {
-  if (!node) return from ? `export { ${name} } from "${from}";` : `export { ${name} };`;
-  const source = node.getSourceFile();
-  if ((isType(node) || ts.isEnumDeclaration(node)) && node.name.text !== name) return `/** Another name for \`${node.name.text}\`. */\nexport type ${name} = ${node.name.text};`;
-  if (isType(node) || ts.isEnumDeclaration(node)) return `${doc(node, source)}export ${plain(node, source)}`;
-  if (ts.isFunctionDeclaration(node)) {
-    // Overloads describe the function. The implementation signature does not.
-    const overloads = source.statements.filter((entry) => ts.isFunctionDeclaration(entry) && entry.name?.text === node.name.text && !entry.body);
-    return (overloads.length ? overloads : [node]).map((entry) => `${doc(entry, source)}export function ${name}${signature(entry, source, name, false)};`).join("\n");
-  }
-  if (ts.isVariableDeclaration(node)) {
-    const init = node.initializer;
-    if (node.type) return `${doc(node, source)}export const ${name}: ${node.type.getText(source)};`;
-    if (init && (ts.isArrowFunction(init) || ts.isFunctionExpression(init))) return `${doc(node, source)}export const ${name}: ${signature(init, source, name, true)};`;
-    const text = init?.getText(source) ?? "";
-    if (text.length <= 600) return `${doc(node, source)}export const ${name} = ${text};`;
-    const object = init && ts.isAsExpression(init) ? init.expression : init;
-    const keys = object && ts.isObjectLiteralExpression(object) ? object.properties.map((entry) => entry.name?.text).filter(Boolean) : [];
-    return `${doc(node, source)}export const ${name}: ${keys.length ? `{ ${keys.slice(0, 24).map((key) => (/^[A-Za-z_]\w*$/.test(key) ? key : JSON.stringify(key))).join(", ")}${keys.length > 24 ? `, … ${keys.length - 24} more` : ""} }` : "see the source"};`;
-  }
-  return `${doc(node, source)}export ${plain(node, source).split("{")[0].trim()};`;
-}
-
-/** `size = "md"` in a component's destructured props. */
-export function defaultsOf({ node }) {
-  const fn = node && (ts.isFunctionDeclaration(node) ? node : ts.isVariableDeclaration(node) && node.initializer && (ts.isArrowFunction(node.initializer) || ts.isFunctionExpression(node.initializer)) ? node.initializer : null);
-  const pattern = fn?.parameters[0]?.name;
-  if (!pattern || !ts.isObjectBindingPattern(pattern)) return [];
-  const source = node.getSourceFile();
-  return pattern.elements.filter((entry) => entry.initializer).map((entry) => [(entry.propertyName ?? entry.name).getText(source), entry.initializer.getText(source)]).filter(([, value]) => value.length <= 80);
-}
-
-/** Type names a declaration mentions, with where each comes from. */
-export function mentioned({ node }) {
-  const names = new Set();
-  if (!node) return names;
-  const visit = (child) => {
-    if (ts.isTypeReferenceNode(child)) names.add(ts.isIdentifier(child.typeName) ? child.typeName.text : "");
-    else if (ts.isExpressionWithTypeArguments(child) && ts.isIdentifier(child.expression)) names.add(child.expression.text);
-    if (ts.isBlock(child)) return;
-    ts.forEachChild(child, visit);
-  };
-  visit(node);
-  names.delete("");
-  return names;
-}
 
 /* ── Output ──────────────────────────────────────────────────────────────── */
 

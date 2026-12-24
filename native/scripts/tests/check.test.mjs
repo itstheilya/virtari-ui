@@ -3,8 +3,8 @@ import { spawnSync } from "node:child_process";
 import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
 import path from "node:path";
 import test from "node:test";
-import { RULES, runCheck } from "../virtari-native-check.mjs";
-import { native } from "../lib/packages.mjs";
+import { RULES, checkSources, runCheck } from "../virtari-native-check.mjs";
+import { native, ts } from "../lib/packages.mjs";
 
 const inventory = [path.join(native, "packages/native-tokens/src")];
 const checker = path.join(native, "scripts/virtari-native-check.mjs");
@@ -162,4 +162,11 @@ test("the command exits 1 on findings and 0 when clean", (t) => {
   assert.equal(run().status, 0);
   assert.equal(run("--rules").status, 0);
   assert.equal(run("--nope").status, 1);
+});
+
+test("checks sources in memory against the names of this repository's theme", () => {
+  const files = [{ path: "Screen.tsx", text: 'const a = { color: "#fff", gap: theme.space[2], borderColor: theme.color.foo };' }];
+  const result = checkSources({ files, ts });
+  assert.deepEqual(result.findings.map(({ file, rule }) => [file, rule]), [["Screen.tsx", "VDN001"], ["Screen.tsx", "VDN010"]]);
+  assert.deepEqual([result.ok, result.files, result.notices], [false, 1, []]);
 });

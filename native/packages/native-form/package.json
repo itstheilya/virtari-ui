@@ -1,7 +1,7 @@
 {
   "name": "@virtari-packages/native-form",
   "version": "0.1.0",
-  "description": "form for Virtari Native",
+  "description": "Form scope with next-field and submit behaviour, plus FormField, FormItem, FormLabel, FormControl, FormDescription and FormMessage.",
   "license": "MIT",
   "author": "Virtari",
   "homepage": "https://github.com/itstheilya/virtari-ui/tree/main/native/packages/native-form#readme",

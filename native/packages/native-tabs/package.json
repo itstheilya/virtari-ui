@@ -1,7 +1,7 @@
 {
   "name": "@virtari-packages/native-tabs",
   "version": "0.1.0",
-  "description": "tabs for Virtari Native",
+  "description": "Tabs with nine looks, an indicator that travels on a spring and can be dragged, a list that scrolls, and panels that swipe.",
   "license": "MIT",
   "author": "Virtari",
   "homepage": "https://github.com/itstheilya/virtari-ui/tree/main/native/packages/native-tabs#readme",

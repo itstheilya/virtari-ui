@@ -1,7 +1,7 @@
 {
   "name": "@virtari-packages/native-tree-view",
   "version": "0.1.0",
-  "description": "tree-view for Virtari Native",
+  "description": "Nested rows that unfold in place, with optional single or multiple selection.",
   "license": "MIT",
   "author": "Virtari",
   "homepage": "https://github.com/itstheilya/virtari-ui/tree/main/native/packages/native-tree-view#readme",

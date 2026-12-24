@@ -1,7 +1,7 @@
 {
   "name": "@virtari-packages/native-date-picker",
   "version": "0.1.0",
-  "description": "date-picker for Virtari Native",
+  "description": "Calendar, range calendar, typed date and time fields, and date pickers that open in a bottom sheet, in any calendar system of @internationalized/date.",
   "license": "MIT",
   "author": "Virtari",
   "homepage": "https://github.com/itstheilya/virtari-ui/tree/main/native/packages/native-date-picker#readme",

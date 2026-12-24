@@ -76,3 +76,23 @@ FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR
 COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER
 IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN
 CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
+
+## world-countries
+https://github.com/mledoze/countries
+
+The country names in `native-phone-input` contain information from world-countries by Mohammed
+Le Doze, which is made available under the Open Database License (ODbL) 1.0:
+https://opendatacommons.org/licenses/odbl/1-0/. A database that contains a substantial part of
+this data must keep this notice and the same license.
+
+## i18n-iso-countries
+https://github.com/michaelwittig/node-i18n-iso-countries
+
+The Persian and Arabic country names in `native-phone-input` come from this project (MIT License).
+
+## Unicode CLDR
+https://cldr.unicode.org
+
+The translated language names in `native-language-picker` follow Unicode CLDR.
+Copyright (c) 1991-present Unicode, Inc. Distributed under the Unicode License v3:
+https://www.unicode.org/license.txt

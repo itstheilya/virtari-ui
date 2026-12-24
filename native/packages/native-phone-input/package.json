@@ -32,7 +32,8 @@
   "files": [
     "src",
     "README.md",
-    "LICENSE"
+    "LICENSE",
+    "THIRD_PARTY_NOTICES.md"
   ],
   "publishConfig": {
     "access": "restricted",
@@ -40,6 +41,7 @@
   },
   "dependencies": {
     "@virtari-packages/native-core": "workspace:*",
+    "@virtari-packages/native-fieldset": "workspace:*",
     "@virtari-packages/native-icons": "workspace:*",
     "@virtari-packages/native-primitives": "workspace:*",
     "@virtari-packages/native-text": "workspace:*",

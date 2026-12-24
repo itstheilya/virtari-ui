@@ -1,7 +1,7 @@
 {
   "name": "@virtari-packages/native-alert-dialog",
   "version": "0.1.0",
-  "description": "alert-dialog for Virtari Native",
+  "description": "Confirmation that has to be answered, with action and cancel buttons in the right colors.",
   "license": "MIT",
   "author": "Virtari",
   "homepage": "https://github.com/itstheilya/virtari-ui/tree/main/native/packages/native-alert-dialog#readme",

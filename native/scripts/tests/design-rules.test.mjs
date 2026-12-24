@@ -10,7 +10,7 @@ const rules = read(path.join(native, "docs/design-rules.md"));
 const guides = ["docs/design-rules.md", "docs/component-conventions.md", "README.md", "AGENTS.md", "ai/consumer/AGENTS.md", "ai/authoring/foundations.json", "scripts/virtari-native-check.mjs", ...walk(path.join(native, "ai/authoring")).map((file) => `ai/authoring/${file}`)];
 
 test("the rule table lists exactly the checker's rules", () => {
-  const table = rules.slice(rules.indexOf("<!-- virtari-rules:start -->"), rules.indexOf("<!-- virtari-rules:end -->"));
+  const table = rules.slice(rules.indexOf("<!-- virtari-rules:start "), rules.indexOf("<!-- virtari-rules:end -->"));
   const documented = Object.fromEntries([...table.matchAll(/^\| (VDN\d{3}) \| ([a-z-]+) \|/gm)].map((match) => [match[1], match[2]]));
   assert.deepEqual(documented, Object.fromEntries(Object.entries(RULES).map(([id, rule]) => [id, rule.name])));
 });

@@ -1,7 +1,7 @@
 {
   "name": "@virtari-packages/native-radio-group",
   "version": "0.1.0",
-  "description": "radio-group for Virtari Native",
+  "description": "One choice out of a few, as radios, cards, pills or a segmented bar with a draggable tile.",
   "license": "MIT",
   "author": "Virtari",
   "homepage": "https://github.com/itstheilya/virtari-ui/tree/main/native/packages/native-radio-group#readme",

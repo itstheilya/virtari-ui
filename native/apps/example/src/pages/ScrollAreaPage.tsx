@@ -27,12 +27,15 @@ export function ScrollAreaPage() {
       <Demo title="Arrows inside"><ScrollArea orientation="horizontal" mask={64} arrows arrowPlacement="inner">{tags}</ScrollArea></Demo>
       <Demo title="Panel that loads more" description={`${count} messages`}>
         <Surface radius={theme.radius.card} style={{ paddingHorizontal: theme.spacing.slotGap }}>
+          {/* virtari-allow VDN003: sample viewport that the list scrolls in */}
           <ScrollArea mask maskColor={theme.surface.surface.solid} style={{ height: 220 }} endThreshold={40} onEndReached={() => setCount((now) => Math.min(now + 8, 40))}>{rows(count)}</ScrollArea>
         </Surface>
       </Demo>
       <Demo title="Marquee" description="Drag it, throw it, or pause it."><ScrollArea marquee mask marqueeDuration={16}>{TOPICS.slice(1).map((name) => <Tag key={name}>{name}</Tag>)}</ScrollArea></Demo>
       <Demo title="Both directions">
+        {/* virtari-allow VDN003: sample viewport that the list scrolls in */}
         <ScrollArea orientation="both" style={{ height: 160 }}>
+          {/* virtari-allow VDN003: wider than the screen to show scrolling */}
           <View style={{ width: 640, gap: theme.space[2] }}>{Array.from({ length: 6 }, (_, line) => <View key={line} style={row}>{TOPICS.map((name) => <Tag key={name}>{`${name} ${line + 1}`}</Tag>)}</View>)}</View>
         </ScrollArea>
       </Demo>

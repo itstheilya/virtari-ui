@@ -1,7 +1,7 @@
 {
   "name": "@virtari-packages/native-nav",
   "version": "0.1.0",
-  "description": "nav for Virtari Native",
+  "description": "Navigation landmark with links, groups, badges and submenus that unfold in place, open as a popover, or shrink to an icon rail.",
   "license": "MIT",
   "author": "Virtari",
   "homepage": "https://github.com/itstheilya/virtari-ui/tree/main/native/packages/native-nav#readme",

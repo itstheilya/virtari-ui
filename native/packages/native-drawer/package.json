@@ -1,7 +1,7 @@
 {
   "name": "@virtari-packages/native-drawer",
   "version": "0.1.0",
-  "description": "drawer for Virtari Native",
+  "description": "Panel from any edge that follows the finger, with snap points, a scrolling body that hands over to the drag, and keyboard avoidance.",
   "license": "MIT",
   "author": "Virtari",
   "homepage": "https://github.com/itstheilya/virtari-ui/tree/main/native/packages/native-drawer#readme",

@@ -1,12 +1,12 @@
 import { useState } from "react";
-import { TextInput, View } from "react-native";
+import { View } from "react-native";
 import { useTheme } from "@virtari-packages/native-core";
 import { Button } from "@virtari-packages/native-button";
 import {
   Drawer, DrawerBody, DrawerClose, DrawerContent, DrawerDescription, DrawerFooter, DrawerHeader, DrawerTitle, DrawerTrigger,
   type DrawerDirection, type DrawerProps,
 } from "@virtari-packages/native-drawer";
-import { FieldFrame } from "@virtari-packages/native-primitives";
+import { InputField } from "@virtari-packages/native-input";
 import { Text } from "@virtari-packages/native-text";
 import { Demo, DemoRow } from "../Demo";
 
@@ -20,16 +20,6 @@ function Orders() {
       <Text>{price}</Text>
     </View>
   ));
-}
-
-function Note() {
-  const theme = useTheme();
-  const [focused, setFocused] = useState(false);
-  return (
-    <FieldFrame focused={focused}>
-      <TextInput accessibilityLabel="Discount code" placeholder="Discount code" placeholderTextColor={theme.color.textPlaceholder} onFocus={() => setFocused(true)} onBlur={() => setFocused(false)} style={[theme.type("base"), { flex: 1, color: theme.color.text, lineHeight: undefined }]} />
-    </FieldFrame>
-  );
 }
 
 function Example({ label, title = label, ...props }: DrawerProps & { label: string; title?: string }) {
@@ -51,6 +41,7 @@ function Example({ label, title = label, ...props }: DrawerProps & { label: stri
 const SIDES: DrawerDirection[] = ["bottom", "top", "left", "right"];
 
 export function DrawerPage() {
+  const theme = useTheme();
   const [playing, setPlaying] = useState(false);
   const [snap, setSnap] = useState(0.5);
   return (
@@ -63,10 +54,10 @@ export function DrawerPage() {
               <DrawerTitle>Review your order</DrawerTitle>
               <DrawerDescription>Two items, delivered on Friday.</DrawerDescription>
             </DrawerHeader>
-            <DrawerBody contentContainerStyle={{ gap: 16 }}>
+            <DrawerBody contentContainerStyle={{ gap: theme.space[4] }}>
               <View style={{ flexDirection: "row", justifyContent: "space-between" }}><Text>Oak desk</Text><Text>€320</Text></View>
               <View style={{ flexDirection: "row", justifyContent: "space-between" }}><Text>Linen lamp</Text><Text>€85</Text></View>
-              <Note />
+              <InputField label="Discount code" />
             </DrawerBody>
             <DrawerFooter>
               <DrawerClose asChild><Button variant="ghost" color="contrast">Keep shopping</Button></DrawerClose>
