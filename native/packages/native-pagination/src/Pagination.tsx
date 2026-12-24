@@ -7,7 +7,7 @@ import IconChevronLeft from "@tabler/icons-react-native/IconChevronLeft";
 import IconChevronRight from "@tabler/icons-react-native/IconChevronRight";
 import { BaseText, ContentStyleContext, controlText, directionProps, useTheme } from "@virtari-packages/native-core";
 import { Icon } from "@virtari-packages/native-icons";
-import { Pressable, useTravel, type PressableProps, type Travel } from "@virtari-packages/native-primitives";
+import { Pressable, useTravel, type PressableProps, type Travel, type TravelBox } from "@virtari-packages/native-primitives";
 import { SegmentedControl, SegmentedControlItem, type SegmentedControlSize } from "@virtari-packages/native-segmented-control";
 import { composeHandlers, type ViewRef } from "@virtari-packages/native-utils";
 import { PAGE_CELL, PAGINATION_SIZES, paginationPaint, type PaginationSize } from "./Pagination.tokens";
@@ -177,12 +177,15 @@ export interface PaginationPagesProps {
   style?: ViewStyle;
 }
 
+/** Cells narrow on a phone while their height holds, so the highlight takes the shorter side and stays a circle, or a pill for long numbers. */
+const roundMark = ({ x, y, w, h }: TravelBox): TravelBox => ({ x, w, y: y + Math.max(0, h - w) / 2, h: Math.min(w, h) });
+
 export function PaginationPages({ siblingCount, draggable = true, style }: PaginationPagesProps) {
   const theme = useTheme();
   const { page, pageCount, siblingCount: rootSiblings, setPage, size } = usePaginationContext();
   const paint = paginationPaint(theme);
   const items = computePageRange(page, pageCount, siblingCount ?? rootSiblings);
-  const travel = useTravel({ value: String(page), onSelect: (next) => setPage(Number(next)), draggable });
+  const travel = useTravel({ value: String(page), onSelect: (next) => setPage(Number(next)), draggable, boxOf: roundMark });
   const [hot, setHot] = useState<string | null>(null);
   useAnimatedReaction(
     () => (travel.dragging.value ? travel.active.value : null),

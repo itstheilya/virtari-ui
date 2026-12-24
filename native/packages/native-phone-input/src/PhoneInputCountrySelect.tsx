@@ -3,11 +3,12 @@ import { AccessibilityInfo, StyleSheet, Text as RNText, type StyleProp, type Vie
 import Animated, { useAnimatedStyle, useSharedValue } from "react-native-reanimated";
 import IconChevronDown from "@tabler/icons-react-native/IconChevronDown";
 import { BaseText, useFieldControl, useReducedMotion, useTheme } from "@virtari-packages/native-core";
+import { Flag } from "@virtari-packages/native-flag";
 import { Icon } from "@virtari-packages/native-icons";
 import { Pressable } from "@virtari-packages/native-primitives";
 import { fadeTo, springTo, type ViewRef } from "@virtari-packages/native-utils";
 import { CountrySheet, leftToRight } from "./CountrySheet";
-import { countriesByCode, flagEmoji, orderedCountries, type CountryCode, type CountryEntry, type PhoneLocale } from "./countries";
+import { countriesByCode, orderedCountries, type CountryCode, type CountryEntry, type PhoneLocale } from "./countries";
 import { LABELS, type PhoneInputLabels } from "./labels";
 import { PHONE_INPUT_SIZES, editSize, type PhoneInputSize } from "./PhoneInput.tokens";
 
@@ -86,7 +87,7 @@ export function PhoneInputCountrySelect({
         {renderTrigger ? renderTrigger(entry, open) : (
           <>
             <Animated.View style={[styles.trigger, { gap: theme.space[1.5] }, landing]}>
-              <RNText aria-hidden style={{ fontSize: metrics.flag, lineHeight: metrics.flag * 1.25, opacity: disabled ? theme.opacity.disabled : 1 }}>{flagEmoji(country)}</RNText>
+              <Flag code={country} size={metrics.flag} style={disabled ? { opacity: theme.opacity.disabled } : undefined} />
               <BaseText style={[theme.type(editSize(theme, metrics.text), "medium"), { color: disabled ? theme.color.textDisabled : theme.color.textMuted, fontVariant: ["tabular-nums"] }]}>{leftToRight(entry.dialCode)}</BaseText>
             </Animated.View>
             {readOnly ? null : <Animated.View style={turning}><Icon icon={IconChevronDown} size={metrics.chevron} color={disabled ? "disabled" : "muted"} stroke={2} /></Animated.View>}

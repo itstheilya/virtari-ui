@@ -13,12 +13,12 @@ Needs Expo SDK 58 or React Native 0.88 with the New Architecture, React 19, Rean
 The [Virtari CLI](../packages/cli) copies editable source into the project. In the root of an Expo app:
 
 ```sh
-npx virtari init --no-skills --registry https://raw.githubusercontent.com/itstheilya/virtari-ui/main/native/registry.json
+npx virtari init --registry https://raw.githubusercontent.com/itstheilya/virtari-ui/main/native/registry.json
 npx virtari add button card layout input
 npx expo install --fix
 ```
 
-`init` saves the registry address in `virtari.json`, so `add`, `list` and `diff` use it from then on. `--no-skills` is there because the CLI's built-in skills are for the web; the native ones are an item of their own, [below](#ai-tools). `virtari-all` installs every component. `npx virtari list` shows the names.
+`init` saves the registry address in `virtari.json`, so `add`, `list` and `diff` use it from then on. It also adds the [AI skills](#ai-tools) for React Native when the project depends on `react-native` or `expo`. `virtari-all` installs every component. `npx virtari list` shows the names.
 
 Import from the copied source:
 
@@ -123,11 +123,12 @@ The provider follows the device, or takes `dir="rtl"`. Layout mirrors by itself 
 ## AI tools
 
 ```sh
+npx virtari skills add --area react-native
 npx virtari add virtari-ai
 cat src/virtari/ai/AGENTS.md >> AGENTS.md
 ```
 
-This adds a skill per component and per foundation in `.agents/skills`, the design-rule checker in `src/virtari/ai/virtari-native-check.mjs`, and the project contract. Claude Code reads `CLAUDE.md`: copy `src/virtari/ai/CLAUDE.md` to the root, or add `@AGENTS.md` to the one you have. Optional: merge `src/virtari/ai/claude-settings.json` into `.claude/settings.json`, and the check runs after every edit.
+The skills come with the CLI and land in `.agents/skills`. Start with `virtari-react-native`; there is one per component as `virtari-native-<name>`, one per foundation as `virtari-foundation-native-<name>`. The `virtari-ai` item adds the design-rule checker, `src/virtari/ai/virtari-native-check.mjs`, and the project contract for React Native. Claude Code reads `CLAUDE.md`: copy `src/virtari/ai/CLAUDE.md` to the root, or add `@AGENTS.md` to the one you have. Optional: merge `src/virtari/ai/claude-settings.json` into `.claude/settings.json`, and the check runs after every edit.
 
 Run the check yourself and in CI:
 

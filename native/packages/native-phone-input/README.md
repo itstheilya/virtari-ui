@@ -51,12 +51,12 @@ From the example page (`Contact`):
 
 - Do not show an error while the number is still being typed. Wait for onBlur, then check isValid.
 - isValid means the number fits the country's numbering plan. It does not mean that it exists or can receive a text.
-- Flags are the system's emoji. Some Android builds and Windows browsers show two letters instead, so the calling code is always beside them.
+- Flags come from native-flag: the system's emoji, or a drawing given to registerFlags. Some Android builds and Windows browsers show two letters instead, so the calling code is always beside them.
 - Calling codes come from libphonenumber, so Jamaica shows +1 and not +1876 as on the web. The area code is part of the number.
 - In liquid glass the sheet is solid, because it holds a field and a long list.
 
 ## Exports
 
-`PhoneInput`, `PhoneInputProps` (type), `PhoneInputCountrySelect`, `PhoneInputCountrySelectProps` (type), `usePhoneInput`, `UsePhoneInputProps` (type), `isValidPhone`, `normalizeDigits`, `toE164`, `PhoneInputValue` (type), `countries`, `countriesByCode`, `dialCodeToCountries`, `flagEmoji`, `CountryCode` (type), `CountryEntry` (type), `PhoneLocale` (type), `PhoneInputLabels` (type), `PhoneInputSize` (type).
+`PhoneInput`, `PhoneInputProps` (type), `PhoneInputCountrySelect`, `PhoneInputCountrySelectProps` (type), `usePhoneInput`, `UsePhoneInputProps` (type), `isValidPhone`, `normalizeDigits`, `toE164`, `PhoneInputValue` (type), `countries`, `countriesByCode`, `dialCodeToCountries`, `CountryCode` (type), `CountryEntry` (type), `PhoneLocale` (type), `PhoneInputLabels` (type), `PhoneInputSize` (type).
 
 MIT licensed.

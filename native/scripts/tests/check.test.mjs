@@ -165,7 +165,7 @@ test("the command exits 1 on findings and 0 when clean", (t) => {
 });
 
 test("checks sources in memory against the names of this repository's theme", () => {
-  const files = [{ path: "Screen.tsx", text: 'const a = { color: "#fff", gap: theme.space[2], borderColor: theme.color.foo };' }];
+  const files = [{ path: "Screen.tsx", text: 'import { useTheme } from "@virtari-packages/native-core";\nexport function Screen() { const theme = useTheme(); return <View style={{ backgroundColor: "#fff", borderColor: theme.color.foo }} />; }' }];
   const result = checkSources({ files, ts });
   assert.deepEqual(result.findings.map(({ file, rule }) => [file, rule]), [["Screen.tsx", "VDN001"], ["Screen.tsx", "VDN010"]]);
   assert.deepEqual([result.ok, result.files, result.notices], [false, 1, []]);

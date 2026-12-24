@@ -2268,6 +2268,7 @@
       "description": "Phone number field with a searchable country sheet, formatting while typing and an E.164 result.",
       "registryDependencies": [
         "@virtari-native/fieldset",
+        "@virtari-native/flag",
         "@virtari-native/icons",
         "@virtari-native/text",
         "@virtari-native/virtari-core",

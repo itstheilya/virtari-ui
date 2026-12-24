@@ -9,7 +9,10 @@
     "tokens:build": "node scripts/build-tokens.mjs",
     "typecheck": "tsc -p .",
     "test": "jest",
-    "example": "pnpm --filter @virtari-packages/native-example start"
+    "example": "pnpm --filter @virtari-packages/native-example start",
+    "packages:build": "node scripts/build-packages.mjs --strict",
+    "registry:build": "node scripts/build-registry.mjs",
+    "design:check": "node scripts/virtari-native-check.mjs apps/example/src"
   },
   "devDependencies": {
     "@testing-library/react-native": "^14.1.1",

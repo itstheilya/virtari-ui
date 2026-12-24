@@ -743,6 +743,9 @@ importers:
       '@virtari-packages/native-fieldset':
         specifier: workspace:*
         version: link:../native-fieldset
+      '@virtari-packages/native-flag':
+        specifier: workspace:*
+        version: link:../native-flag
       '@virtari-packages/native-icons':
         specifier: workspace:*
         version: link:../native-icons

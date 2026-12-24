@@ -24,8 +24,6 @@ export const dialCodeToCountries: Readonly<Record<string, readonly CountryEntry[
   return map;
 })();
 
-/** The flag emoji: two regional indicator letters. */
-export const flagEmoji = (code: string) => String.fromCodePoint(...[...code.toUpperCase()].map((letter) => 0x1f1a5 + letter.charCodeAt(0)));
 
 const sorted = new Map<PhoneLocale, readonly CountryEntry[]>();
 const alphabetical = (locale: PhoneLocale) => {

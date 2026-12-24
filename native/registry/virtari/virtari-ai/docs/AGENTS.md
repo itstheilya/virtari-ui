@@ -1,7 +1,7 @@
 <!-- virtari-native:ai:start -->
 ## Virtari Native UI contract
 
-Before implementing or reviewing a screen, read `.agents/skills/virtari-native-design-system/SKILL.md` and follow its discovery-first workflow. The lookup tables for spacing, size, shape, color, surfaces, type and motion are in `.agents/skills/virtari-native-foundation-design-rules/references/source.md`; look values up there instead of estimating them.
+Before implementing or reviewing a screen, read `.agents/skills/virtari-react-native/SKILL.md` and follow its discovery-first workflow. The lookup tables for spacing, size, shape, color, surfaces, type and motion are in `.agents/skills/virtari-foundation-native-design-rules/references/source.md`; look values up there instead of estimating them.
 Search the local Virtari target or registry before creating a component. Add an existing component with the Virtari CLI instead of cloning it from React Native parts.
 When no component exists, compose Virtari layout primitives. A reusable component takes every value from `useTheme()`; do not invent spacing values, colors, radii, shadows or motion constants in application code.
 

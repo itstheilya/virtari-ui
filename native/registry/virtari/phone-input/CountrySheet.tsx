@@ -8,11 +8,12 @@ import IconCheck from "@tabler/icons-react-native/IconCheck";
 import IconSearch from "@tabler/icons-react-native/IconSearch";
 import IconX from "@tabler/icons-react-native/IconX";
 import { BaseText, Surface, useDirection, useReducedMotion, useTheme } from "../../lib/core";
+import { Flag } from "../flag";
 import { Icon } from "../icons";
 import { FieldFrame, Overlay, Pressable, usePresence } from "../../lib/primitives";
 import { rubberBand, springTo, useEvent, type ViewRef } from "../../lib/utils";
 import { Heading } from "../text";
-import { flagEmoji, searchCountries, type CountryCode, type CountryEntry, type PhoneLocale } from "./countries";
+import { searchCountries, type CountryCode, type CountryEntry, type PhoneLocale } from "./countries";
 import type { PhoneInputLabels } from "./labels";
 import { normalizeDigits } from "./phone";
 import { SHEET } from "./PhoneInput.tokens";
@@ -165,7 +166,7 @@ function CountryRow({ entry, name, selected, divided, onSelect }: { entry: Count
           { minHeight: theme.size.lg, paddingHorizontal: theme.space[2], paddingVertical: theme.space[2], gap: theme.space[3], backgroundColor: selected ? theme.color.primaryBg : pressed ? theme.color.pressed : hovered ? theme.color.hover : "transparent" },
         ]}
       >
-        <RNText style={{ fontSize: SHEET.flag, lineHeight: SHEET.flag * 1.25 }}>{flagEmoji(entry.code)}</RNText>
+        <Flag code={entry.code} size={SHEET.flag} />
         <BaseText style={[theme.type("base", selected ? "medium" : "normal"), styles.fill, { color: selected ? theme.color.primaryText : theme.color.text }]}>{name}</BaseText>
         <BaseText style={[theme.type("sm"), { color: selected ? theme.color.primaryText : theme.color.textMuted, fontVariant: ["tabular-nums"] }]}>{leftToRight(entry.dialCode)}</BaseText>
         <View style={styles.check}>{selected ? <Icon icon={IconCheck} size={18} color="primary" stroke={2.5} /> : null}</View>
