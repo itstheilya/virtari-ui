@@ -1,0 +1,25 @@
+.pricing-col {
+  display: flex;
+}
+
+.pricing-card {
+  flex: 1;
+}
+
+.pricing-card--popular {
+  border-color: var(--vds-color-border-primary-strong);
+}
+
+.pricing-card__body {
+  flex: 1;
+}
+
+.pricing-card__action {
+  inline-size: 100%;
+}
+
+.pricing-feature {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--vds-gap-icon);
+}

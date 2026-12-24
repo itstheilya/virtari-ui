@@ -31,8 +31,8 @@ export const SURFACES: SurfaceInfo[] = [
     use: ["Media, music and personal apps", "رسانه، موسیقی و برنامه‌های شخصی"],
   },
   {
-    id: "liquid-glass", name: ["Liquid glass", "شیشهٔ مایع"], by: ["Floats the controls", "کنترل‌های شناور"],
-    why: ["Only bars, menus and floating controls turn to glass. Cards and forms stay solid, so content is never harder to read.", "فقط نوارها، منوها و کنترل‌های شناور شیشه‌ای می‌شوند. کارت‌ها و فرم‌ها یکدست می‌مانند تا محتوا همیشه خوانا باشد."],
-    use: ["Mobile and touch-first apps", "موبایل و برنامه‌های لمسی"],
+    id: "liquid-glass", name: ["Liquid glass", "شیشهٔ مایع"], by: ["Separates by light", "جدایی با نور"],
+    why: ["Bars, cards and controls are all glass with a lit edge. What is behind them is calmed first, so text stays readable.", "نوارها، کارت‌ها و کنترل‌ها همه شیشه‌اند و لبه‌ای روشن دارند. زمینهٔ پشت آن‌ها اول آرام می‌شود تا متن خوانا بماند."],
+    use: ["Touch-first apps with little text", "برنامه‌های لمسی با متن کم"],
   },
 ];

@@ -31,6 +31,7 @@ function DemoTabs({
   size,
   fullWidth,
   animatedIndicator,
+  draggableIndicator,
   defaultValue = "overview",
   disabledItem,
   orientation,
@@ -41,6 +42,7 @@ function DemoTabs({
   size?: TabsSize;
   fullWidth?: boolean;
   animatedIndicator?: boolean;
+  draggableIndicator?: boolean;
   defaultValue?: string;
   disabledItem?: string;
   orientation?: "horizontal" | "vertical";
@@ -59,6 +61,7 @@ function DemoTabs({
         size={size}
         fullWidth={fullWidth}
         animatedIndicator={animatedIndicator}
+        draggableIndicator={draggableIndicator}
       >
         <TabsTrigger value="overview" disabled={disabledItem === "overview"}>
           Overview
@@ -309,6 +312,22 @@ export function TabsPage() {
           <div className="docs-stack-item">
             <h3 className="docs-subtitle">segmented</h3>
             <DemoTabs variant="segmented" animatedIndicator={animated} />
+          </div>
+        </div>
+      </Section>
+
+      <Section
+        title="Draggable indicator"
+        description="Hold the selected tab and slide it: the tab under the indicator is selected when you let go. With a mouse you can start on any tab. Clicks and arrow keys work as before. Set draggableIndicator to false to turn it off."
+      >
+        <div className="docs-tabs-stack">
+          <div className="docs-stack-item">
+            <h3 className="docs-subtitle">draggable by default</h3>
+            <DemoTabs variant="segmented" />
+          </div>
+          <div className="docs-stack-item">
+            <h3 className="docs-subtitle">draggableIndicator = false</h3>
+            <DemoTabs variant="segmented" draggableIndicator={false} />
           </div>
         </div>
       </Section>

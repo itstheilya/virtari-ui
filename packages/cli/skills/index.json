@@ -1,0 +1,1094 @@
+[
+  {
+    "name": "virtari-charts",
+    "area": "all",
+    "kind": "workflow",
+    "description": "Use when adding a chart, graph, sparkline, stat with a trend or any data visualization to a Virtari interface in React, React Native or the design file; covers the chart packages, the chart color roles and the rules that keep charts readable without relying on color."
+  },
+  {
+    "name": "virtari-charts-core",
+    "area": "react",
+    "kind": "package",
+    "description": "Use when building, reviewing, or troubleshooting @virtari-packages/charts-core. Chart types, number formats, springs, mark sizes and path geometry shared by the web and React Native charts, without DOM or React."
+  },
+  {
+    "name": "virtari-cli",
+    "area": "react",
+    "kind": "package",
+    "description": "Use when building, reviewing, or troubleshooting virtari. Source-first CLI that installs editable Virtari React and CSS files with transitive dependencies, conflict protection, diffing, and health checks."
+  },
+  {
+    "name": "virtari-color-engine",
+    "area": "react",
+    "kind": "package",
+    "description": "Use when building, reviewing, or troubleshooting virtari-color-engine. Framework-agnostic OKLCH scale generation, brand-aware neutral recommendations, accent harmony suggestions, WCAG contrast selection and portable Virtari theme export."
+  },
+  {
+    "name": "virtari-core",
+    "area": "react",
+    "kind": "package",
+    "description": "Use when building, reviewing, or troubleshooting @virtari-packages/core. Global CSS reset, cascade ordering, base typography, focus, native scrolling and visually hidden helpers."
+  },
+  {
+    "name": "virtari-design-file",
+    "area": "design-file",
+    "kind": "workflow",
+    "description": "Use when reading, adding to or changing the Virtari design file (the design system canvas) through the design tools, or when designing a screen with Virtari components; covers opening a session, auto layout, variables and modes, placing instances, the audits that must pass and saving."
+  },
+  {
+    "name": "virtari-design-file-components",
+    "area": "design-file",
+    "kind": "workflow",
+    "description": "Use when adding a component, a variant, a state or a new page of components to the Virtari design file, or when repairing a component set whose variants overlap or are misaligned."
+  },
+  {
+    "name": "virtari-design-system",
+    "area": "all",
+    "kind": "router",
+    "description": "Use when starting, implementing, or reviewing any UI in a Virtari project, in React, in React Native or in the Virtari design file; routes to the right area, then discovers existing components before composing or creating UI with Virtari tokens and utilities."
+  },
+  {
+    "name": "virtari-design-to-code",
+    "area": "all",
+    "kind": "workflow",
+    "description": "Use when turning a frame, screen or component of the Virtari design file into React or React Native code, or when checking that code matches a design; maps layers, variants, variables and auto layout to components, props, tokens and layout primitives."
+  },
+  {
+    "name": "virtari-foundation-colors",
+    "area": "react",
+    "kind": "foundation",
+    "description": "Use when implementing or reviewing Virtari Colors, themes and brands. Use semantic purpose rather than reconstructing palettes or guessing theme behavior."
+  },
+  {
+    "name": "virtari-foundation-css-utilities",
+    "area": "react",
+    "kind": "foundation",
+    "description": "Use when implementing or reviewing Virtari CSS utilities and selector grammar. Finite generated token-backed utilities, grouped independently from React helpers."
+  },
+  {
+    "name": "virtari-foundation-design-rules",
+    "area": "react",
+    "kind": "foundation",
+    "description": "Use when implementing or reviewing Virtari Design rules and automatic check. Lookup tables for spacing, size, shape, color, elevation, type and motion, the layout rules that prevent overlapping components, and the rule IDs that virtari check enforces."
+  },
+  {
+    "name": "virtari-foundation-foundation-imports",
+    "area": "react",
+    "kind": "foundation",
+    "description": "Use when implementing or reviewing Virtari Foundation imports and cascade. The actual package exports and stylesheet dependency order that every integration needs."
+  },
+  {
+    "name": "virtari-foundation-js-utils",
+    "area": "react",
+    "kind": "foundation",
+    "description": "Use when implementing or reviewing Virtari JavaScript and React utilities. Shared class, ref, native-form, direction and keyboard behavior with explicit contracts."
+  },
+  {
+    "name": "virtari-foundation-layout-utilities",
+    "area": "react",
+    "kind": "foundation",
+    "description": "Use when implementing or reviewing Virtari React layout utilities. Semantic page primitives and small reusable arrangements instead of repeated bespoke wrappers."
+  },
+  {
+    "name": "virtari-foundation-motion",
+    "area": "react",
+    "kind": "foundation",
+    "description": "Use when implementing or reviewing Virtari Motion, transitions and effects. Reusable duration/easing pairs with reduced-motion behavior and explicit effect roles."
+  },
+  {
+    "name": "virtari-foundation-native-accessibility",
+    "area": "react-native",
+    "kind": "foundation",
+    "description": "Use when implementing or reviewing Virtari Accessibility and right-to-left. Names, roles, states, targets, text scaling and mirrored layout."
+  },
+  {
+    "name": "virtari-foundation-native-design-rules",
+    "area": "react-native",
+    "kind": "foundation",
+    "description": "Use when implementing or reviewing Virtari Design rules, recipes and lookup tables. The loop, the recipes, every lookup table and the rules the checker enforces."
+  },
+  {
+    "name": "virtari-foundation-native-layout",
+    "area": "react-native",
+    "kind": "foundation",
+    "description": "Use when implementing or reviewing Virtari Layout, safe area and keyboard. Screens that neither overlap nor clip on any phone, with the keyboard open and text enlarged."
+  },
+  {
+    "name": "virtari-foundation-native-motion",
+    "area": "react-native",
+    "kind": "foundation",
+    "description": "Use when implementing or reviewing Virtari Motion. The named springs, fades, reduced motion and gestures."
+  },
+  {
+    "name": "virtari-foundation-native-spacing-size",
+    "area": "react-native",
+    "kind": "foundation",
+    "description": "Use when implementing or reviewing Virtari Spacing, size and shape. Relationship spacing, the space scale, the touch control ramp, radius roles and width roles."
+  },
+  {
+    "name": "virtari-foundation-native-surfaces-glass",
+    "area": "react-native",
+    "kind": "foundation",
+    "description": "Use when implementing or reviewing Virtari Surfaces, glass and elevation. The five surface modes, the Surface component, glass on each platform, shadows and layers."
+  },
+  {
+    "name": "virtari-foundation-native-theme-colors",
+    "area": "react-native",
+    "kind": "foundation",
+    "description": "Use when implementing or reviewing Virtari Theme, colors and brand. The provider, the semantic color roles in three schemes, and how to rebrand."
+  },
+  {
+    "name": "virtari-foundation-native-type",
+    "area": "react-native",
+    "kind": "foundation",
+    "description": "Use when implementing or reviewing Virtari Typography. Text and Heading steps, theme.type(), custom fonts and joined scripts."
+  },
+  {
+    "name": "virtari-foundation-shape",
+    "area": "react",
+    "kind": "foundation",
+    "description": "Use when implementing or reviewing Virtari Radius roles and concentric nesting. Stable component families with deliberate differences and bounded nested geometry."
+  },
+  {
+    "name": "virtari-foundation-sizing",
+    "area": "react",
+    "kind": "foundation",
+    "description": "Use when implementing or reviewing Virtari Control and floating-surface sizing. Separate control height, overlay width and spacing scales."
+  },
+  {
+    "name": "virtari-foundation-source-registry",
+    "area": "react",
+    "kind": "foundation",
+    "description": "Use when implementing or reviewing Virtari Source-owned installation and registry. Use Virtari as editable project source through its CLI or the shadcn-compatible GitHub registry."
+  },
+  {
+    "name": "virtari-foundation-spacing",
+    "area": "react",
+    "kind": "foundation",
+    "description": "Use when implementing or reviewing Virtari Spacing and grouping hierarchy. Primitive distances plus semantic interior and page-layout relationships."
+  },
+  {
+    "name": "virtari-foundation-stacking-focus-scroll",
+    "area": "react",
+    "kind": "foundation",
+    "description": "Use when implementing or reviewing Virtari Stacking, focus and native scrolling. Shared interaction infrastructure beyond component-specific visuals."
+  },
+  {
+    "name": "virtari-foundation-surface-styles",
+    "area": "react",
+    "kind": "foundation",
+    "description": "Use when implementing or reviewing Virtari Surface styles and field tones. One scoped appearance contract for quiet borders, tonal fills, shadows and stronger tinted fields."
+  },
+  {
+    "name": "virtari-foundation-typography",
+    "area": "react",
+    "kind": "foundation",
+    "description": "Use when implementing or reviewing Virtari Typography, bidi and text alignment. Shared font, text-size and line-box roles without universal optical-offset assumptions."
+  },
+  {
+    "name": "virtari-native-accordion",
+    "area": "react-native",
+    "kind": "package",
+    "description": "Use when building, reviewing, or troubleshooting @virtari-packages/native-accordion in a React Native or Expo app. A group of rows that open in place, one at a time or several, and FAQAccordion for a list of questions."
+  },
+  {
+    "name": "virtari-native-alert",
+    "area": "react-native",
+    "kind": "package",
+    "description": "Use when building, reviewing, or troubleshooting @virtari-packages/native-alert in a React Native or Expo app. Message in the page about something that happened, in four severities."
+  },
+  {
+    "name": "virtari-native-alert-dialog",
+    "area": "react-native",
+    "kind": "package",
+    "description": "Use when building, reviewing, or troubleshooting @virtari-packages/native-alert-dialog in a React Native or Expo app. Confirmation that has to be answered, with action and cancel buttons in the right colors."
+  },
+  {
+    "name": "virtari-native-avatar",
+    "area": "react-native",
+    "kind": "package",
+    "description": "Use when building, reviewing, or troubleshooting @virtari-packages/native-avatar in a React Native or Expo app. Round picture of a person with initials as a fallback and stable identity colors."
+  },
+  {
+    "name": "virtari-native-badge",
+    "area": "react-native",
+    "kind": "package",
+    "description": "Use when building, reviewing, or troubleshooting @virtari-packages/native-badge in a React Native or Expo app. Short status, count, dot or removable tag with separate intent and appearance."
+  },
+  {
+    "name": "virtari-native-bottom-nav",
+    "area": "react-native",
+    "kind": "package",
+    "description": "Use when building, reviewing, or troubleshooting @virtari-packages/native-bottom-nav in a React Native or Expo app. The bar of three to five destinations at the bottom of a phone screen, with a mark that slides and can be dragged, badges, an action button and glass."
+  },
+  {
+    "name": "virtari-native-breadcrumb",
+    "area": "react-native",
+    "kind": "package",
+    "description": "Use when building, reviewing, or troubleshooting @virtari-packages/native-breadcrumb in a React Native or Expo app. Trail of links to the levels above the current screen, with a menu for the folded middle."
+  },
+  {
+    "name": "virtari-native-button",
+    "area": "react-native",
+    "kind": "package",
+    "description": "Use when building, reviewing, or troubleshooting @virtari-packages/native-button in a React Native or Expo app. Press action with intent colors, five variants, icon slots and a loading state."
+  },
+  {
+    "name": "virtari-native-button-group",
+    "area": "react-native",
+    "kind": "package",
+    "description": "Use when building, reviewing, or troubleshooting @virtari-packages/native-button-group in a React Native or Expo app. Related buttons in a row or column, separate or joined into one bar."
+  },
+  {
+    "name": "virtari-native-card",
+    "area": "react-native",
+    "kind": "package",
+    "description": "Use when building, reviewing, or troubleshooting @virtari-packages/native-card in a React Native or Expo app. Surface for one group of content, with header, content and footer sections and concentric nested corners."
+  },
+  {
+    "name": "virtari-native-carousel",
+    "area": "react-native",
+    "kind": "package",
+    "description": "Use when building, reviewing, or troubleshooting @virtari-packages/native-carousel in a React Native or Expo app. Slides that follow the finger and land on a spring, with dots, buttons, looping and autoplay that can be paused."
+  },
+  {
+    "name": "virtari-native-checkbox",
+    "area": "react-native",
+    "kind": "package",
+    "description": "Use when building, reviewing, or troubleshooting @virtari-packages/native-checkbox in a React Native or Expo app. Independent choices as bare boxes, labeled rows, cards and pills."
+  },
+  {
+    "name": "virtari-native-chip",
+    "area": "react-native",
+    "kind": "package",
+    "description": "Use when building, reviewing, or troubleshooting @virtari-packages/native-chip in a React Native or Expo app. Compact label for a person, filter or selection, with icon, label and remove parts."
+  },
+  {
+    "name": "virtari-native-code",
+    "area": "react-native",
+    "kind": "package",
+    "description": "Use when building, reviewing, or troubleshooting @virtari-packages/native-code in a React Native or Expo app. Inline code, read-only code blocks and a code editor built on a text input, highlighted by a small built-in tokenizer."
+  },
+  {
+    "name": "virtari-native-collapsible",
+    "area": "react-native",
+    "kind": "package",
+    "description": "Use when building, reviewing, or troubleshooting @virtari-packages/native-collapsible in a React Native or Expo app. One region that opens and closes in place, with a trigger that announces its state."
+  },
+  {
+    "name": "virtari-native-color-engine",
+    "area": "react-native",
+    "kind": "package",
+    "description": "Use when building, reviewing, or troubleshooting @virtari-packages/native-color-engine in a React Native or Expo app. OKLCH color scales, contrast checks and accent suggestions in plain JavaScript, and createBrand, which turns a brand color into theme overrides."
+  },
+  {
+    "name": "virtari-native-color-picker",
+    "area": "react-native",
+    "kind": "package",
+    "description": "Use when building, reviewing, or troubleshooting @virtari-packages/native-color-picker in a React Native or Expo app. Color and gradient editor with a draggable area, sliders, value fields and swatches."
+  },
+  {
+    "name": "virtari-native-command",
+    "area": "react-native",
+    "kind": "package",
+    "description": "Use when building, reviewing, or troubleshooting @virtari-packages/native-command in a React Native or Expo app. Command palette with fuzzy search, groups and keywords, in a bottom sheet or on the page."
+  },
+  {
+    "name": "virtari-native-copy-button",
+    "area": "react-native",
+    "kind": "package",
+    "description": "Use when building, reviewing, or troubleshooting @virtari-packages/native-copy-button in a React Native or Expo app. Copies text to the clipboard and shows the result in place."
+  },
+  {
+    "name": "virtari-native-core",
+    "area": "react-native",
+    "kind": "package",
+    "description": "Use when building, reviewing, or troubleshooting @virtari-packages/native-core in a React Native or Expo app. Provider, theme hooks, Surface, text plumbing, field context and the portal every overlay uses."
+  },
+  {
+    "name": "virtari-native-data-table",
+    "area": "react-native",
+    "kind": "package",
+    "description": "Use when building, reviewing, or troubleshooting @virtari-packages/native-data-table in a React Native or Expo app. Data table with sorting, search, filters, selection, paging, endless loading, resizing, cell editing, swipe actions and a card view."
+  },
+  {
+    "name": "virtari-native-date-picker",
+    "area": "react-native",
+    "kind": "package",
+    "description": "Use when building, reviewing, or troubleshooting @virtari-packages/native-date-picker in a React Native or Expo app. Calendar, range calendar, typed date and time fields, and date pickers that open in a bottom sheet, in any calendar system of @internationalized/date."
+  },
+  {
+    "name": "virtari-native-dialog",
+    "area": "react-native",
+    "kind": "package",
+    "description": "Use when building, reviewing, or troubleshooting @virtari-packages/native-dialog in a React Native or Expo app. Modal dialog that stays above the keyboard, with fixed header and footer, a scrolling body and a built-in close button."
+  },
+  {
+    "name": "virtari-native-drawer",
+    "area": "react-native",
+    "kind": "package",
+    "description": "Use when building, reviewing, or troubleshooting @virtari-packages/native-drawer in a React Native or Expo app. Panel from any edge that follows the finger, with snap points, a scrolling body that hands over to the drag, and keyboard avoidance."
+  },
+  {
+    "name": "virtari-native-dropdown-menu",
+    "area": "react-native",
+    "kind": "package",
+    "description": "Use when building, reviewing, or troubleshooting @virtari-packages/native-dropdown-menu in a React Native or Expo app. Menu of actions that grows out of its trigger, with submenus, checkbox and radio items, and slide-to-choose."
+  },
+  {
+    "name": "virtari-native-editor",
+    "area": "react-native",
+    "kind": "package",
+    "description": "Use when building, reviewing, or troubleshooting @virtari-packages/native-editor in a React Native or Expo app. A block editor made of native text inputs: paragraphs, headings, lists, to-dos, quotes, code, dividers and images, inline marks stored as ranges, a formatting bar above the keyboard, and Markdown in and out."
+  },
+  {
+    "name": "virtari-native-empty-state",
+    "area": "react-native",
+    "kind": "package",
+    "description": "Use when building, reviewing, or troubleshooting @virtari-packages/native-empty-state in a React Native or Expo app. What to show when there is nothing: a picture, a reason and a next step."
+  },
+  {
+    "name": "virtari-native-fieldset",
+    "area": "react-native",
+    "kind": "package",
+    "description": "Use when building, reviewing, or troubleshooting @virtari-packages/native-fieldset in a React Native or Expo app. Field wires a label, helper text, error and counter to the control inside it; Fieldset groups fields under a legend."
+  },
+  {
+    "name": "virtari-native-file-upload",
+    "area": "react-native",
+    "kind": "package",
+    "description": "Use when building, reviewing, or troubleshooting @virtari-packages/native-file-upload in a React Native or Expo app. File picking with limits, validation messages and a list with thumbnails, progress, retry and remove."
+  },
+  {
+    "name": "virtari-native-flag",
+    "area": "react-native",
+    "kind": "package",
+    "description": "Use when building, reviewing, or troubleshooting @virtari-packages/native-flag in a React Native or Expo app. Country and region flags at one size and shape. They use the device's own flag emoji, so more than 250 flags add almost nothing to the app."
+  },
+  {
+    "name": "virtari-native-flow",
+    "area": "react-native",
+    "kind": "package",
+    "description": "Use when building, reviewing, or troubleshooting @virtari-packages/native-flow in a React Native or Expo app. A node canvas that pans and pinches, with nodes a finger can drag, SVG edges, handles, controls, a mini map, a layered layout helper and persistence."
+  },
+  {
+    "name": "virtari-native-form",
+    "area": "react-native",
+    "kind": "package",
+    "description": "Use when building, reviewing, or troubleshooting @virtari-packages/native-form in a React Native or Expo app. Form scope with next-field and submit behaviour, plus FormField, FormItem, FormLabel, FormControl, FormDescription and FormMessage."
+  },
+  {
+    "name": "virtari-native-glass",
+    "area": "react-native",
+    "kind": "package",
+    "description": "Use when building, reviewing, or troubleshooting @virtari-packages/native-glass in a React Native or Expo app. The glass material for VirtariProvider, drawn by the system on iOS 26 and by a blur elsewhere."
+  },
+  {
+    "name": "virtari-native-header",
+    "area": "react-native",
+    "kind": "package",
+    "description": "Use when building, reviewing, or troubleshooting @virtari-packages/native-header in a React Native or Expo app. App bar with rows for actions, titles and filters, a large title that collapses on scroll, and rows that hide or stay."
+  },
+  {
+    "name": "virtari-native-icons",
+    "area": "react-native",
+    "kind": "package",
+    "description": "Use when building, reviewing, or troubleshooting @virtari-packages/native-icons in a React Native or Expo app. Icon wrapper that takes any Tabler icon and follows the control it sits in."
+  },
+  {
+    "name": "virtari-native-input",
+    "area": "react-native",
+    "kind": "package",
+    "description": "Use when building, reviewing, or troubleshooting @virtari-packages/native-input in a React Native or Expo app. Single-line text field with icons, addons, a clear button, password reveal and a password strength meter."
+  },
+  {
+    "name": "virtari-native-kbd",
+    "area": "react-native",
+    "kind": "package",
+    "description": "Use when building, reviewing, or troubleshooting @virtari-packages/native-kbd in a React Native or Expo app. Keycaps and shortcuts, for tablets and phones with a keyboard attached."
+  },
+  {
+    "name": "virtari-native-label",
+    "area": "react-native",
+    "kind": "package",
+    "description": "Use when building, reviewing, or troubleshooting @virtari-packages/native-label in a React Native or Expo app. Text that names a control, with a required marker and press-to-focus."
+  },
+  {
+    "name": "virtari-native-language-picker",
+    "area": "react-native",
+    "kind": "package",
+    "description": "Use when building, reviewing, or troubleshooting @virtari-packages/native-language-picker in a React Native or Expo app. Language choice in a sheet with search, from a catalog of about 240 languages and regional variants, with names in English, Persian, Arabic and the language itself."
+  },
+  {
+    "name": "virtari-native-layout",
+    "area": "react-native",
+    "kind": "package",
+    "description": "Use when building, reviewing, or troubleshooting @virtari-packages/native-layout in a React Native or Expo app. Page and flow primitives: Section, Main, Row, Col, Container, Stack, Cluster, Grid, Sidebar and Center."
+  },
+  {
+    "name": "virtari-native-nav",
+    "area": "react-native",
+    "kind": "package",
+    "description": "Use when building, reviewing, or troubleshooting @virtari-packages/native-nav in a React Native or Expo app. Navigation landmark with links, groups, badges and submenus that unfold in place, open as a popover, or shrink to an icon rail."
+  },
+  {
+    "name": "virtari-native-number-input",
+    "area": "react-native",
+    "kind": "package",
+    "description": "Use when building, reviewing, or troubleshooting @virtari-packages/native-number-input in a React Native or Expo app. Number field with plus and minus buttons that repeat while held, optional sideways drag, limits and local digits."
+  },
+  {
+    "name": "virtari-native-otp-input",
+    "area": "react-native",
+    "kind": "package",
+    "description": "Use when building, reviewing, or troubleshooting @virtari-packages/native-otp-input in a React Native or Expo app. One-time code entry: one real text field under a row of cells, with SMS autofill, paste, and refused and accepted states."
+  },
+  {
+    "name": "virtari-native-pagination",
+    "area": "react-native",
+    "kind": "package",
+    "description": "Use when building, reviewing, or troubleshooting @virtari-packages/native-pagination in a React Native or Expo app. Page controls for a list or table: previous and next, page numbers with a highlight that can be dragged, a range, and rows per page."
+  },
+  {
+    "name": "virtari-native-phone-input",
+    "area": "react-native",
+    "kind": "package",
+    "description": "Use when building, reviewing, or troubleshooting @virtari-packages/native-phone-input in a React Native or Expo app. Phone number field with a searchable country sheet, formatting while typing and an E.164 result."
+  },
+  {
+    "name": "virtari-native-popover",
+    "area": "react-native",
+    "kind": "package",
+    "description": "Use when building, reviewing, or troubleshooting @virtari-packages/native-popover in a React Native or Expo app. Small interactive panel that grows out of its trigger and stays on screen."
+  },
+  {
+    "name": "virtari-native-primitives",
+    "area": "react-native",
+    "kind": "package",
+    "description": "Use when building, reviewing, or troubleshooting @virtari-packages/native-primitives in a React Native or Expo app. Behaviour without a look of its own: Pressable, Overlay, presence, anchoring, Collapse, FieldFrame and the draggable selection."
+  },
+  {
+    "name": "virtari-native-progress",
+    "area": "react-native",
+    "kind": "package",
+    "description": "Use when building, reviewing, or troubleshooting @virtari-packages/native-progress in a React Native or Expo app. How much is done, as a bar or a ring, or that work goes on when the amount is unknown."
+  },
+  {
+    "name": "virtari-native-radio-group",
+    "area": "react-native",
+    "kind": "package",
+    "description": "Use when building, reviewing, or troubleshooting @virtari-packages/native-radio-group in a React Native or Expo app. One choice out of a few, as radios, cards, pills or a segmented bar with a draggable tile."
+  },
+  {
+    "name": "virtari-native-scroll-area",
+    "area": "react-native",
+    "kind": "package",
+    "description": "Use when building, reviewing, or troubleshooting @virtari-packages/native-scroll-area in a React Native or Expo app. A scrolling region with edge fades, arrow buttons, an end-reached callback, or a marquee that can be dragged and paused."
+  },
+  {
+    "name": "virtari-native-segmented-control",
+    "area": "react-native",
+    "kind": "package",
+    "description": "Use when building, reviewing, or troubleshooting @virtari-packages/native-segmented-control in a React Native or Expo app. One choice out of two to five, all visible, on a track whose tile can be dragged."
+  },
+  {
+    "name": "virtari-native-select",
+    "area": "react-native",
+    "kind": "package",
+    "description": "Use when building, reviewing, or troubleshooting @virtari-packages/native-select in a React Native or Expo app. Select for one value, Combobox for search and several values, and SelectField for a label, help and error. Short lists open as a menu, long ones as a sheet with search."
+  },
+  {
+    "name": "virtari-native-separator",
+    "area": "react-native",
+    "kind": "package",
+    "description": "Use when building, reviewing, or troubleshooting @virtari-packages/native-separator in a React Native or Expo app. Thin line between regions, horizontal or vertical, with optional words in the middle."
+  },
+  {
+    "name": "virtari-native-sidebar",
+    "area": "react-native",
+    "kind": "package",
+    "description": "Use when building, reviewing, or troubleshooting @virtari-packages/native-sidebar in a React Native or Expo app. Side navigation that is a drawer following the finger on phones and a column that folds into an icon rail on tablets."
+  },
+  {
+    "name": "virtari-native-skeleton",
+    "area": "react-native",
+    "kind": "package",
+    "description": "Use when building, reviewing, or troubleshooting @virtari-packages/native-skeleton in a React Native or Expo app. Placeholder shapes while content loads, and a crossfade to the real content."
+  },
+  {
+    "name": "virtari-native-slider",
+    "area": "react-native",
+    "kind": "package",
+    "description": "Use when building, reviewing, or troubleshooting @virtari-packages/native-slider in a React Native or Expo app. Picks a number or a range by dragging, with marks, a value bubble and a vertical layout."
+  },
+  {
+    "name": "virtari-native-spinner",
+    "area": "react-native",
+    "kind": "package",
+    "description": "Use when building, reviewing, or troubleshooting @virtari-packages/native-spinner in a React Native or Expo app. Activity of unknown length in six shapes, five sizes and three speeds."
+  },
+  {
+    "name": "virtari-native-stepper",
+    "area": "react-native",
+    "kind": "package",
+    "description": "Use when building, reviewing, or troubleshooting @virtari-packages/native-stepper in a React Native or Expo app. Progress through a few numbered steps, across or down, with a status every step says aloud."
+  },
+  {
+    "name": "virtari-native-switch",
+    "area": "react-native",
+    "kind": "package",
+    "description": "Use when building, reviewing, or troubleshooting @virtari-packages/native-switch in a React Native or Expo app. An on or off setting that takes effect at once, tapped or dragged."
+  },
+  {
+    "name": "virtari-native-table",
+    "area": "react-native",
+    "kind": "package",
+    "description": "Use when building, reviewing, or troubleshooting @virtari-packages/native-table in a React Native or Expo app. Table parts for small, hand-written tables, with measured columns, sideways scrolling, pinned columns, density, striping and selected rows."
+  },
+  {
+    "name": "virtari-native-tabs",
+    "area": "react-native",
+    "kind": "package",
+    "description": "Use when building, reviewing, or troubleshooting @virtari-packages/native-tabs in a React Native or Expo app. Tabs with nine looks, an indicator that travels on a spring and can be dragged, a list that scrolls, and panels that swipe."
+  },
+  {
+    "name": "virtari-native-tag-input",
+    "area": "react-native",
+    "kind": "package",
+    "description": "Use when building, reviewing, or troubleshooting @virtari-packages/native-tag-input in a React Native or Expo app. Text field that turns words into removable tags, with paste, validation and spoken feedback."
+  },
+  {
+    "name": "virtari-native-text",
+    "area": "react-native",
+    "kind": "package",
+    "description": "Use when building, reviewing, or troubleshooting @virtari-packages/native-text in a React Native or Expo app. Text and Heading with the Virtari type scale, tones and direction-aware alignment."
+  },
+  {
+    "name": "virtari-native-textarea",
+    "area": "react-native",
+    "kind": "package",
+    "description": "Use when building, reviewing, or troubleshooting @virtari-packages/native-textarea in a React Native or Expo app. Multi-line text field that grows with its text between minRows and maxRows."
+  },
+  {
+    "name": "virtari-native-timeline",
+    "area": "react-native",
+    "kind": "package",
+    "description": "Use when building, reviewing, or troubleshooting @virtari-packages/native-timeline in a React Native or Expo app. Events in order along a line, vertical or horizontal, with status marks, cards, badges and times."
+  },
+  {
+    "name": "virtari-native-toast",
+    "area": "react-native",
+    "kind": "package",
+    "description": "Use when building, reviewing, or troubleshooting @virtari-packages/native-toast in a React Native or Expo app. Short messages above the app that can be swiped away, stacked, updated by a promise and answered with an action."
+  },
+  {
+    "name": "virtari-native-toggle",
+    "area": "react-native",
+    "kind": "package",
+    "description": "Use when building, reviewing, or troubleshooting @virtari-packages/native-toggle in a React Native or Expo app. A button that stays pressed, such as Bold or Favorite."
+  },
+  {
+    "name": "virtari-native-tokens",
+    "area": "react-native",
+    "kind": "package",
+    "description": "Use when building, reviewing, or troubleshooting @virtari-packages/native-tokens in a React Native or Expo app. The Virtari theme for React Native: color roles, spacing, sizes, radii, type, shadows, layers and spring laws, resolved from the web tokens."
+  },
+  {
+    "name": "virtari-native-tooltip",
+    "area": "react-native",
+    "kind": "package",
+    "description": "Use when building, reviewing, or troubleshooting @virtari-packages/native-tooltip in a React Native or Expo app. Short extra words about a control: hold it, hover it or focus it."
+  },
+  {
+    "name": "virtari-native-tree-view",
+    "area": "react-native",
+    "kind": "package",
+    "description": "Use when building, reviewing, or troubleshooting @virtari-packages/native-tree-view in a React Native or Expo app. Nested rows that unfold in place, with optional single or multiple selection."
+  },
+  {
+    "name": "virtari-native-utils",
+    "area": "react-native",
+    "kind": "package",
+    "description": "Use when building, reviewing, or troubleshooting @virtari-packages/native-utils in a React Native or Expo app. Springs, fades and the small hooks every Virtari Native component is built with."
+  },
+  {
+    "name": "virtari-native-visually-hidden",
+    "area": "react-native",
+    "kind": "package",
+    "description": "Use when building, reviewing, or troubleshooting @virtari-packages/native-visually-hidden in a React Native or Expo app. Text that a screen reader speaks and nobody sees."
+  },
+  {
+    "name": "virtari-primitives",
+    "area": "react",
+    "kind": "package",
+    "description": "Use when building, reviewing, or troubleshooting @virtari-packages/primitives. Headless React behavior primitives underlying Virtari components, exposed through explicit package subpaths."
+  },
+  {
+    "name": "virtari-react-accordion",
+    "area": "react",
+    "kind": "package",
+    "description": "Use when building, reviewing, or troubleshooting @virtari-packages/react-accordion. Single or multiple disclosure groups, semantic heading triggers, and a data-driven FAQ wrapper."
+  },
+  {
+    "name": "virtari-react-alert",
+    "area": "react",
+    "kind": "package",
+    "description": "Use when building, reviewing, or troubleshooting @virtari-packages/react-alert. Compose inline information, success, warning and error messages with icon, title, description and optional dismissal."
+  },
+  {
+    "name": "virtari-react-alert-dialog",
+    "area": "react",
+    "kind": "package",
+    "description": "Use when building, reviewing, or troubleshooting @virtari-packages/react-alert-dialog. Explicit confirmation dialog with alertdialog semantics, cancel-first focus and shared Dialog appearance."
+  },
+  {
+    "name": "virtari-react-avatar",
+    "area": "react",
+    "kind": "package",
+    "description": "Use when building, reviewing, or troubleshooting @virtari-packages/react-avatar. Show an image or required text fallback with stable optional identity colors and five sizes."
+  },
+  {
+    "name": "virtari-react-badge",
+    "area": "react",
+    "kind": "package",
+    "description": "Use when building, reviewing, or troubleshooting @virtari-packages/react-badge. Show compact status labels, counts, presence dots and removable tags with independent intent and appearance."
+  },
+  {
+    "name": "virtari-react-bottom-nav",
+    "area": "react",
+    "kind": "package",
+    "description": "Use when building, reviewing, or troubleshooting @virtari-packages/react-bottom-nav. Mobile navigation landmark with route-aware items, notification badges, optional FAB and safe-area positioning."
+  },
+  {
+    "name": "virtari-react-breadcrumb",
+    "area": "react",
+    "kind": "package",
+    "description": "Use when building, reviewing, or troubleshooting @virtari-packages/react-breadcrumb. Breadcrumb landmark supporting compound links and current-page content, array-driven collapsing and optional structured data."
+  },
+  {
+    "name": "virtari-react-button",
+    "area": "react",
+    "kind": "package",
+    "description": "Use when building, reviewing, or troubleshooting @virtari-packages/react-button. Intent/appearance-separated action button with shared size roles, aligned slots, loading state and polymorphic composition."
+  },
+  {
+    "name": "virtari-react-button-group",
+    "area": "react",
+    "kind": "package",
+    "description": "Use when building, reviewing, or troubleshooting @virtari-packages/react-button-group. Shared-context row or column of buttons with optional attached corners and equal-width layout."
+  },
+  {
+    "name": "virtari-react-card",
+    "area": "react",
+    "kind": "package",
+    "description": "Use when building, reviewing, or troubleshooting @virtari-packages/react-card. Compose themed surfaces with separate header, content and footer spacing and geometry-aware nested card radii."
+  },
+  {
+    "name": "virtari-react-carousel",
+    "area": "react",
+    "kind": "package",
+    "description": "Use when building, reviewing, or troubleshooting @virtari-packages/react-carousel. Swiper-backed carousel with Virtari navigation, pagination, effects and horizontal or vertical tracks."
+  },
+  {
+    "name": "virtari-react-charts",
+    "area": "react",
+    "kind": "package",
+    "description": "Use when building, reviewing, or troubleshooting @virtari-packages/react-charts. Draw 19 animated, accessible chart types on Recharts with one shared legend, tooltip, headline card, table view and color order."
+  },
+  {
+    "name": "virtari-react-checkbox",
+    "area": "react",
+    "kind": "package",
+    "description": "Use when building, reviewing, or troubleshooting @virtari-packages/react-checkbox. Independent selection controls, labeled fields, cards, groups and pill choices."
+  },
+  {
+    "name": "virtari-react-chip",
+    "area": "react",
+    "kind": "package",
+    "description": "Use when building, reviewing, or troubleshooting @virtari-packages/react-chip. Compose compact labels, identity chips and removable selections using explicit icon, label and remove slots."
+  },
+  {
+    "name": "virtari-react-code",
+    "area": "react",
+    "kind": "package",
+    "description": "Use when building, reviewing, or troubleshooting @virtari-packages/react-code. Render inline code, read-only code blocks and controlled CodeMirror editors with Virtari styling."
+  },
+  {
+    "name": "virtari-react-collapsible",
+    "area": "react",
+    "kind": "package",
+    "description": "Use when building, reviewing, or troubleshooting @virtari-packages/react-collapsible. Minimal single disclosure with primitive open state, trigger semantics and animated content."
+  },
+  {
+    "name": "virtari-react-color-picker",
+    "area": "react",
+    "kind": "package",
+    "description": "Use when building, reviewing, or troubleshooting @virtari-packages/react-color-picker. Solid/gradient color editing with serialization utilities and configurable picker chrome."
+  },
+  {
+    "name": "virtari-react-command",
+    "area": "react",
+    "kind": "package",
+    "description": "Use when building, reviewing, or troubleshooting @virtari-packages/react-command. cmdk-based searchable command collection with optional controlled dialog and platform-aware shortcut hints."
+  },
+  {
+    "name": "virtari-react-copy-button",
+    "area": "react",
+    "kind": "package",
+    "description": "Use when building, reviewing, or troubleshooting @virtari-packages/react-copy-button. Clipboard action with native button semantics, built-in icons and a temporary copied label."
+  },
+  {
+    "name": "virtari-react-data-table",
+    "area": "react",
+    "kind": "package",
+    "description": "Use when building, reviewing, or troubleshooting @virtari-packages/react-data-table. Composable TanStack table with controlled state, server requests, virtualization, editing, filters, alternate views and optional drag-and-drop."
+  },
+  {
+    "name": "virtari-react-date-picker",
+    "area": "react",
+    "kind": "package",
+    "description": "Use when building, reviewing, or troubleshooting @virtari-packages/react-date-picker. Internationalized date/time fields, calendars and adaptive single/range picker overlays."
+  },
+  {
+    "name": "virtari-react-dialog",
+    "area": "react",
+    "kind": "package",
+    "description": "Use when building, reviewing, or troubleshooting @virtari-packages/react-dialog. Accessible modal or nonmodal dialog with internally portaled content, shared sections and explicit dismissal controls."
+  },
+  {
+    "name": "virtari-react-drawer",
+    "area": "react",
+    "kind": "package",
+    "description": "Use when building, reviewing, or troubleshooting @virtari-packages/react-drawer. Edge drawer with named snap states, minimized stages, floating offsets and guarded pointer/touch dragging."
+  },
+  {
+    "name": "virtari-react-dropdown-menu",
+    "area": "react",
+    "kind": "package",
+    "description": "Use when building, reviewing, or troubleshooting @virtari-packages/react-dropdown-menu. Portaled action menu with primitive keyboard navigation, item selection and direction-aware placement."
+  },
+  {
+    "name": "virtari-react-editor",
+    "area": "react",
+    "kind": "package",
+    "description": "Use when building, reviewing, or troubleshooting @virtari-packages/react-editor. Lexical rich-text editor with a composable core, optional productivity chrome, source modes and field integration."
+  },
+  {
+    "name": "virtari-react-empty-state",
+    "area": "react",
+    "kind": "package",
+    "description": "Use when building, reviewing, or troubleshooting @virtari-packages/react-empty-state. Compose empty or no-results views with a decorative illustration, clear title, description and recovery actions."
+  },
+  {
+    "name": "virtari-react-fieldset",
+    "area": "react",
+    "kind": "package",
+    "description": "Use when building, reviewing, or troubleshooting @virtari-packages/react-fieldset. Native field grouping and reusable label/control/help/error/counter layout."
+  },
+  {
+    "name": "virtari-react-file-upload",
+    "area": "react",
+    "kind": "package",
+    "description": "Use when building, reviewing, or troubleshooting @virtari-packages/react-file-upload. File selection/dropzone composition, previews and application-driven upload progress."
+  },
+  {
+    "name": "virtari-react-flag",
+    "area": "react",
+    "kind": "package",
+    "description": "Use when building, reviewing, or troubleshooting @virtari-packages/react-flag. Render supported country and region SVG flags through static named imports or lazy code-based selection."
+  },
+  {
+    "name": "virtari-react-flow",
+    "area": "react",
+    "kind": "package",
+    "description": "Use when building, reviewing, or troubleshooting @virtari-packages/react-flow. React Flow canvas wrapper, node shells, badge edges, simple layered layout and browser persistence helpers."
+  },
+  {
+    "name": "virtari-react-form",
+    "area": "react",
+    "kind": "package",
+    "description": "Use when building, reviewing, or troubleshooting @virtari-packages/react-form. React Hook Form context and accessible field composition adapters."
+  },
+  {
+    "name": "virtari-react-header",
+    "area": "react",
+    "kind": "package",
+    "description": "Use when building, reviewing, or troubleshooting @virtari-packages/react-header. Application header composed from coordinated top/main/bottom rows and start/center/end sections."
+  },
+  {
+    "name": "virtari-react-icons",
+    "area": "react",
+    "kind": "package",
+    "description": "Use when building, reviewing, or troubleshooting @virtari-packages/react-icons. Use the exported Tabler icon set through a Virtari wrapper with token sizes, semantic colors and accessible labeling."
+  },
+  {
+    "name": "virtari-react-input",
+    "area": "react",
+    "kind": "package",
+    "description": "Use when building, reviewing, or troubleshooting @virtari-packages/react-input. Native text controls, field composition, password reveal and password-strength feedback."
+  },
+  {
+    "name": "virtari-react-kbd",
+    "area": "react",
+    "kind": "package",
+    "description": "Use when building, reviewing, or troubleshooting @virtari-packages/react-kbd. Display semantic keycaps and platform-aware keyboard shortcut labels without binding keyboard events."
+  },
+  {
+    "name": "virtari-react-label",
+    "area": "react",
+    "kind": "package",
+    "description": "Use when building, reviewing, or troubleshooting @virtari-packages/react-label. Styled label primitive for direct control association."
+  },
+  {
+    "name": "virtari-react-language-picker",
+    "area": "react",
+    "kind": "package",
+    "description": "Use when building, reviewing, or troubleshooting @virtari-packages/react-language-picker. Locale selection from the language catalog with popover or confirmable drawer presentation."
+  },
+  {
+    "name": "virtari-react-layout",
+    "area": "react",
+    "kind": "package",
+    "description": "Use when building, reviewing, or troubleshooting @virtari-packages/react-layout. Semantic page regions and composable Stack, Cluster, Grid, split Sidebar and Center arrangements."
+  },
+  {
+    "name": "virtari-react-native",
+    "area": "react-native",
+    "kind": "workflow",
+    "description": "Use when building, changing or reviewing a React Native or Expo interface with Virtari Native; covers the provider, reading every value from the theme, the web-to-native name map, surfaces and glass, motion, discovery of native packages and the checks that must pass."
+  },
+  {
+    "name": "virtari-react-native-review",
+    "area": "react-native",
+    "kind": "workflow",
+    "description": "Use when reviewing, auditing or repairing React Native or Expo interface built with Virtari Native, or when components overlap, clip, ignore dark mode, break in right-to-left or feel wrong under the finger; a search list for the mistakes plus the checks that need a running app."
+  },
+  {
+    "name": "virtari-react-native-screens",
+    "area": "react-native",
+    "kind": "workflow",
+    "description": "Use when building a whole screen in a React Native or Expo app with Virtari Native, such as a list, a form, a settings screen, a detail screen or a tab layout; gives the screen skeleton, spacing by relationship, safe areas, keyboard and scrolling rules that keep content from overlapping."
+  },
+  {
+    "name": "virtari-react-nav",
+    "area": "react",
+    "kind": "package",
+    "description": "Use when building, reviewing, or troubleshooting @virtari-packages/react-nav. Site-navigation disclosure system with semantic links, inline submenus, floating submenus and collapsed rail presentation."
+  },
+  {
+    "name": "virtari-react-new-project",
+    "area": "react",
+    "kind": "workflow",
+    "description": "Use when starting a new React application on Virtari or adding Virtari to an existing one; covers virtari init, the stylesheet imports, theme attributes on the root, installing components, connecting the MCP server and proving the setup with a first checked screen."
+  },
+  {
+    "name": "virtari-react-number-input",
+    "area": "react",
+    "kind": "package",
+    "description": "Use when building, reviewing, or troubleshooting @virtari-packages/react-number-input. Numeric draft editing with explicit stepping, range limits and field composition."
+  },
+  {
+    "name": "virtari-react-otp-input",
+    "area": "react",
+    "kind": "package",
+    "description": "Use when building, reviewing, or troubleshooting @virtari-packages/react-otp-input. Segmented one-time-code entry with paste, autofill hints and digit normalization."
+  },
+  {
+    "name": "virtari-react-pagination",
+    "area": "react",
+    "kind": "package",
+    "description": "Use when building, reviewing, or troubleshooting @virtari-packages/react-pagination. Controlled zero-based pagination with page buttons, page-size selection, range information and compound or default layouts."
+  },
+  {
+    "name": "virtari-react-phone-input",
+    "area": "react",
+    "kind": "package",
+    "description": "Use when building, reviewing, or troubleshooting @virtari-packages/react-phone-input. Country-aware telephone entry, normalized digits and canonical E.164 submission."
+  },
+  {
+    "name": "virtari-react-popover",
+    "area": "react",
+    "kind": "package",
+    "description": "Use when building, reviewing, or troubleshooting @virtari-packages/react-popover. Anchored interactive surface with primitive focus/dismissal behavior and bounded content width."
+  },
+  {
+    "name": "virtari-react-progress",
+    "area": "react",
+    "kind": "package",
+    "description": "Use when building, reviewing, or troubleshooting @virtari-packages/react-progress. Show determinate or indeterminate progress with tokenized tracks, optional percentages and restrained animation."
+  },
+  {
+    "name": "virtari-react-radio-group",
+    "area": "react",
+    "kind": "package",
+    "description": "Use when building, reviewing, or troubleshooting @virtari-packages/react-radio-group. Exclusive choices presented as radios, fields, cards, segmented controls or pills."
+  },
+  {
+    "name": "virtari-react-review",
+    "area": "react",
+    "kind": "workflow",
+    "description": "Use when reviewing, auditing or repairing existing React interface built with Virtari, or when asked why components overlap, look misaligned or break in dark mode, right-to-left or on a phone; runs the check, then covers what the check cannot see."
+  },
+  {
+    "name": "virtari-react-screens",
+    "area": "react",
+    "kind": "workflow",
+    "description": "Use when building a whole screen or page with Virtari in React, such as an application shell, dashboard, table view, settings form, sign-in or pricing page; gives the composition order, the layout primitive for each need and four complete screens that pass the check."
+  },
+  {
+    "name": "virtari-react-scroll-area",
+    "area": "react",
+    "kind": "package",
+    "description": "Use when building, reviewing, or troubleshooting @virtari-packages/react-scroll-area. Native scrolling viewport with styled smart-hiding scrollbars, optional edge masks, arrows, drag, infinite-scroll sentinel and marquee."
+  },
+  {
+    "name": "virtari-react-segmented-control",
+    "area": "react",
+    "kind": "package",
+    "description": "Use when building, reviewing, or troubleshooting @virtari-packages/react-segmented-control. Single-value segmented radio control sharing the Tabs segmented track and nested-radius styling."
+  },
+  {
+    "name": "virtari-react-select",
+    "area": "react",
+    "kind": "package",
+    "description": "Use when building, reviewing, or troubleshooting @virtari-packages/react-select. Single-choice Select and searchable, multiple, asynchronous or virtualized Combobox compositions."
+  },
+  {
+    "name": "virtari-react-separator",
+    "area": "react",
+    "kind": "package",
+    "description": "Use when building, reviewing, or troubleshooting @virtari-packages/react-separator. Separate adjacent regions with decorative or semantic horizontal and vertical rules and optional horizontal labels."
+  },
+  {
+    "name": "virtari-react-sidebar",
+    "area": "react",
+    "kind": "package",
+    "description": "Use when building, reviewing, or troubleshooting @virtari-packages/react-sidebar. Application sidebar shell with independent header/body/footer regions, logical placement and controlled or internal collapse state."
+  },
+  {
+    "name": "virtari-react-skeleton",
+    "area": "react",
+    "kind": "package",
+    "description": "Use when building, reviewing, or troubleshooting @virtari-packages/react-skeleton. Reserve loading geometry using rectangular or circular placeholders sized to the forthcoming content."
+  },
+  {
+    "name": "virtari-react-slider",
+    "area": "react",
+    "kind": "package",
+    "description": "Use when building, reviewing, or troubleshooting @virtari-packages/react-slider. Primitive-backed numeric slider with automatic thumb rendering and direction support."
+  },
+  {
+    "name": "virtari-react-spinner",
+    "area": "react",
+    "kind": "package",
+    "description": "Use when building, reviewing, or troubleshooting @virtari-packages/react-spinner. Display accessible indeterminate activity with six visual variants, token sizes and localized status text."
+  },
+  {
+    "name": "virtari-react-stepper",
+    "area": "react",
+    "kind": "package",
+    "description": "Use when building, reviewing, or troubleshooting @virtari-packages/react-stepper. Ordered progress-step display with automatic step statuses, optional error overrides and coordinated indicators/connectors."
+  },
+  {
+    "name": "virtari-react-switch",
+    "area": "react",
+    "kind": "package",
+    "description": "Use when building, reviewing, or troubleshooting @virtari-packages/react-switch. Binary switch with primitive form semantics and optional drag interaction."
+  },
+  {
+    "name": "virtari-react-table",
+    "area": "react",
+    "kind": "package",
+    "description": "Use when building, reviewing, or troubleshooting @virtari-packages/react-table. Native semantic table primitives with independent frame, row treatment, density, sorting indicators and sticky columns."
+  },
+  {
+    "name": "virtari-react-tabs",
+    "area": "react",
+    "kind": "package",
+    "description": "Use when building, reviewing, or troubleshooting @virtari-packages/react-tabs. Accessible tablist and panel composition with shared visual variants, direction-aware indicators and optional responsive/swipe layouts."
+  },
+  {
+    "name": "virtari-react-tag-input",
+    "area": "react",
+    "kind": "package",
+    "description": "Use when building, reviewing, or troubleshooting @virtari-packages/react-tag-input. Controlled tag-list entry with chips, delimiters and repeated form values."
+  },
+  {
+    "name": "virtari-react-text",
+    "area": "react",
+    "kind": "package",
+    "description": "Use when building, reviewing, or troubleshooting @virtari-packages/react-text. Apply shared typography while keeping text element semantics and heading levels separate from visual size."
+  },
+  {
+    "name": "virtari-react-textarea",
+    "area": "react",
+    "kind": "package",
+    "description": "Use when building, reviewing, or troubleshooting @virtari-packages/react-textarea. Native multiline text input and a labeled field wrapper with linked metadata."
+  },
+  {
+    "name": "virtari-react-theming",
+    "area": "react",
+    "kind": "workflow",
+    "description": "Use when setting or changing the look of a Virtari application as a whole, such as brand color, light, dark and dark OLED themes, the five surface modes (tonal, bordered, elevated, glass, liquid glass), corner radius personality or a themed region inside a page."
+  },
+  {
+    "name": "virtari-react-timeline",
+    "area": "react",
+    "kind": "package",
+    "description": "Use when building, reviewing, or troubleshooting @virtari-packages/react-timeline. Compose ordered event histories with indicators, connectors, status tones, timestamps and optional content cards."
+  },
+  {
+    "name": "virtari-react-toast",
+    "area": "react",
+    "kind": "package",
+    "description": "Use when building, reviewing, or troubleshooting @virtari-packages/react-toast. Shared-store notifications with one Toaster renderer, action helpers, promise states and low-level toast primitives."
+  },
+  {
+    "name": "virtari-react-toggle",
+    "area": "react",
+    "kind": "package",
+    "description": "Use when building, reviewing, or troubleshooting @virtari-packages/react-toggle. A persistent pressed-state action button."
+  },
+  {
+    "name": "virtari-react-tooltip",
+    "area": "react",
+    "kind": "package",
+    "description": "Use when building, reviewing, or troubleshooting @virtari-packages/react-tooltip. Provider-scoped supplemental labels with portaled placement, color variants and an optional arrow."
+  },
+  {
+    "name": "virtari-react-tree-view",
+    "area": "react",
+    "kind": "package",
+    "description": "Use when building, reviewing, or troubleshooting @virtari-packages/react-tree-view. Hierarchical item display with controlled expansion and optional single/multiple selection; current keyboard behavior is limited."
+  },
+  {
+    "name": "virtari-react-visually-hidden",
+    "area": "react",
+    "kind": "package",
+    "description": "Use when building, reviewing, or troubleshooting @virtari-packages/react-visually-hidden. Keep short accessible text in the accessibility tree while visually hiding it with the shared core utility."
+  },
+  {
+    "name": "virtari-react-yoopta-editor",
+    "area": "react",
+    "kind": "package",
+    "description": "Use when building, reviewing, or troubleshooting @virtari-packages/react-yoopta-editor. Yoopta block editor with Virtari chrome and plugins, distinct document state and extension exports."
+  },
+  {
+    "name": "virtari-tokens",
+    "area": "react",
+    "kind": "package",
+    "description": "Use when building, reviewing, or troubleshooting @virtari-packages/tokens. CSS design tokens with theme, surface, radius, spacing, layout, typography and motion roles."
+  },
+  {
+    "name": "virtari-utilities",
+    "area": "react",
+    "kind": "package",
+    "description": "Use when building, reviewing, or troubleshooting @virtari-packages/utilities. Finite generated vds-u-* CSS classes for layout, spacing, sizing, positioning, overflow and z-index."
+  },
+  {
+    "name": "virtari-utils",
+    "area": "react",
+    "kind": "package",
+    "description": "Use when building, reviewing, or troubleshooting @virtari-packages/utils. JavaScript and React helpers for class joining, refs, native reset, direction and platform-aware shortcuts."
+  }
+]

@@ -480,15 +480,16 @@ All documentation sections importing this package (some demonstrate another pack
 - `table/13` — RTL-safe by default; source `apps/docs/src/pages/TablePage.tsx` lines 714–750.
 - `table/14` — API; source `apps/docs/src/pages/TablePage.tsx` lines 785–855.
 - `table/15` — Usage; source `apps/docs/src/pages/TablePage.tsx` lines 863–892.
-- `tabs/1` — Variants; source `apps/docs/src/pages/TabsPage.tsx` lines 97–109.
-- `tabs/2` — Sizes; source `apps/docs/src/pages/TabsPage.tsx` lines 111–123.
-- `tabs/3` — Vertical orientation; source `apps/docs/src/pages/TabsPage.tsx` lines 125–153.
-- `tabs/4` — Carousel (mobile swipe/drag); source `apps/docs/src/pages/TabsPage.tsx` lines 155–214.
-- `tabs/5` — Panel mounting; source `apps/docs/src/pages/TabsPage.tsx` lines 216–254.
-- `tabs/6` — Full-width; source `apps/docs/src/pages/TabsPage.tsx` lines 256–270.
-- `tabs/7` — Disabled; source `apps/docs/src/pages/TabsPage.tsx` lines 272–286.
-- `tabs/8` — Animated indicator; source `apps/docs/src/pages/TabsPage.tsx` lines 288–314.
-- `tabs/9` — Usage; source `apps/docs/src/pages/TabsPage.tsx` lines 316–344.
+- `tabs/1` — Variants; source `apps/docs/src/pages/TabsPage.tsx` lines 100–112.
+- `tabs/2` — Sizes; source `apps/docs/src/pages/TabsPage.tsx` lines 114–126.
+- `tabs/3` — Vertical orientation; source `apps/docs/src/pages/TabsPage.tsx` lines 128–156.
+- `tabs/4` — Carousel (mobile swipe/drag); source `apps/docs/src/pages/TabsPage.tsx` lines 158–217.
+- `tabs/5` — Panel mounting; source `apps/docs/src/pages/TabsPage.tsx` lines 219–257.
+- `tabs/6` — Full-width; source `apps/docs/src/pages/TabsPage.tsx` lines 259–273.
+- `tabs/7` — Disabled; source `apps/docs/src/pages/TabsPage.tsx` lines 275–289.
+- `tabs/8` — Animated indicator; source `apps/docs/src/pages/TabsPage.tsx` lines 291–317.
+- `tabs/9` — Draggable indicator; source `apps/docs/src/pages/TabsPage.tsx` lines 319–333.
+- `tabs/10` — Usage; source `apps/docs/src/pages/TabsPage.tsx` lines 335–363.
 - `tag-input/1` — Default; source `apps/docs/src/pages/TagInputPage.tsx` lines 16–29.
 - `tag-input/2` — Email validation; source `apps/docs/src/pages/TagInputPage.tsx` lines 31–42.
 - `tag-input/3` — Max tags; source `apps/docs/src/pages/TagInputPage.tsx` lines 44–55.

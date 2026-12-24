@@ -148,3 +148,16 @@ test("skills add installs the portable bundle and project-wide Virtari contract"
   assert.match(router, /Do not declare new custom properties/);
   assert.match(contract, /Search the local Virtari target or Registry before creating a component/);
 });
+
+test("skills --area installs the skills of one area", async (t) => {
+  const cwd = await fixture(t);
+  const count = (args) => Number(/(\d+) AI skills/.exec(run(cwd, ["skills", "add", "--dry-run", ...args]).stdout)[1]);
+  const names = (args) => run(cwd, ["skills", "list", ...args]).stdout;
+  assert.match(names(["--area", "design-file"]), /virtari-design-file\b/);
+  assert.doesNotMatch(names(["--area", "design-file"]), /virtari-react-button/);
+  assert.match(names(["--area", "react"]), /virtari-react-review/);
+  assert.doesNotMatch(names(["--area", "react"]), /virtari-design-file-components/);
+  assert.ok(count(["--area", "design-file"]) < count([]));
+  assert.ok(count([]) <= count(["--area", "all"]));
+  assert.match(run(cwd, ["skills", "add", "--area", "vue"], 1).stderr, /area/i);
+});

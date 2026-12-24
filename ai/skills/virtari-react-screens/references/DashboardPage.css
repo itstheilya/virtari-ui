@@ -1,0 +1,37 @@
+.dashboard {
+  display: flex;
+  min-block-size: 100svh;
+  background: var(--vds-color-bg);
+}
+
+.dashboard__sidebar {
+  display: none;
+}
+
+.dashboard__main {
+  flex: 1;
+  min-inline-size: 0;
+}
+
+.dashboard__stat {
+  display: flex;
+}
+
+.dashboard__stat-card {
+  flex: 1;
+}
+
+.dashboard__search {
+  flex: 1 1 var(--vds-surface-width-xs);
+  max-inline-size: var(--vds-surface-width-sm);
+}
+
+@media (min-width: 768px) {
+  .dashboard__sidebar {
+    display: flex;
+  }
+
+  .dashboard__menu {
+    display: none;
+  }
+}

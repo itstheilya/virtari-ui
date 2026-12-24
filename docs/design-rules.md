@@ -277,15 +277,6 @@ These still need eyes, and step 4 of the loop exists for them:
 
 ## Rules for the design file
 
-The same rules apply on the canvas, where the checker cannot run, so they are written as layout constraints. `/design-file/audit.py` in the project files checks the geometric ones on an inspect dump.
+The same rules apply on the canvas, where the checker cannot run. They have their own IDs, `VDF001` to `VDF018`, in [design-file-rules.md](./design-file-rules.md): what fails, what to do instead, and whether the design tool's audit, the overlap audit or a review finds it. The `virtari-design-file` skill is the working method, and its `references/overlap-audit.mjs` checks overlap, spacing between variants and spill on a page read from the design tool.
 
-1. Every component set uses grid auto layout: 32 between columns, 24 between rows, 32 padding, one variant axis per column where possible. Variants are never placed by hand.
-2. A grid gap must be larger than anything a variant draws outside its own bounds. A set whose variants show a bubble, tick labels, a focus ring or a shadow outside the frame uses a larger row gap (the Slider set uses 56).
-3. Small controls are centred in their cell. Fields, cards and other tall variants align to the top.
-4. A section is a title, a description 44 below it, and the component set 100 below that. The next title starts 100 after the end of the set.
-5. No layer extends outside its parent frame, and no two sibling layers overlap or sit closer than 12.
-6. Nothing is absolutely positioned except an overlay preview (menu, popover, tooltip, toast), which sits in its own frame sized to contain both the trigger and the open overlay.
-7. Inside a component, gaps use only the spacing scale: 4, 6, 8, 12, 16, 24, 32.
-8. Fills, strokes, radii, effects and text styles are bound to variables and styles. A detached hex value or a hand-typed radius is a defect.
-9. Variant properties are named `State`, `Size`, `Variant`, `Tone`, with values that match the code (`State=Hover`, `State=Focus`, `State=Disabled`, `State=Invalid`).
-10. Adding a state makes its set grow. After any edit, run the overlap audit on every page, not only the edited one.
+React Native has the same rules with `VDN` numbers in `native/docs/design-rules.md`, checked by `native/scripts/virtari-native-check.mjs`.

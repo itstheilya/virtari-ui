@@ -1,8 +1,10 @@
 import fs from 'node:fs';
 import crypto from 'node:crypto';
 
-export const COLLECTIONS = ['packages', 'sections', 'tokens', 'utilities', 'examples', 'sources'];
-export const LIMITS = { records: 50, sourceLength: 32000 };
+export const COLLECTIONS = ['packages', 'sections', 'tokens', 'utilities', 'examples', 'sources', 'rules', 'modes', 'motion', 'icons', 'charts', 'skills'];
+export const PLATFORMS = ['react', 'react-native', 'design-file', 'web'];
+export const AREAS = ['react', 'react-native', 'design-file'];
+export const LIMITS = { records: 50, sourceLength: 32000, checkFiles: 20, checkFileLength: 200000 };
 
 export class LookupError extends Error {}
 
@@ -47,11 +49,20 @@ function summarize(collection, record) {
     utilities: ['id', 'className', 'category', 'declarations', 'breakpoint', 'condition', 'sourceId'],
     examples: ['id', 'title', 'page', 'packageIds', 'sourceId', 'startLine', 'endLine'],
     sources: ['id', 'sha256', 'bytes', 'kind'],
+    rules: ['id', 'name', 'area', 'checkedBy', 'automatic', 'failsOn', 'doInstead'],
+    modes: ['id', 'name', 'separatesBy', 'useFor', 'never', 'react', 'reactNative'],
+    motion: ['id', 'kind', 'value', 'use', 'pairWith', 'reactNative'],
+    icons: ['id', 'style', 'keywords'],
+    charts: ['id', 'kind', 'name', 'value', 'packageId', 'platform'],
+    skills: ['id', 'description', 'area', 'kind', 'packageId', 'sectionId'],
   }[collection];
-  return { ...Object.fromEntries(keys.filter(key => Object.hasOwn(record, key)).map(key => [key, record[key]])), uri: uri(collection, record.id) };
+  return { ...Object.fromEntries(keys.filter(key => Object.hasOwn(record, key) && record[key] != null).map(key => [key, record[key]])), uri: uri(collection, record.id) };
 }
 
-export function listRecords(knowledge, { collection, query, category, packageId, offset = 0, limit = 20 }) {
+// A record belongs to a platform through `platform` (packages, chart components) or `area` (rules, skills).
+const onPlatform = (record, platform) => record.platform === platform || record.area === platform || record.area === 'all';
+
+export function listRecords(knowledge, { collection, query, category, packageId, platform, offset = 0, limit = 20 }) {
   let records = [...knowledge.indexes.get(collection)?.values() ?? []];
   if (!knowledge.indexes.has(collection)) throw new LookupError(`Unknown collection: ${collection}`);
   if (packageId) {
@@ -61,17 +72,28 @@ export function listRecords(knowledge, { collection, query, category, packageId,
       : collection === 'sources' ? packageSources.has(record.id)
         : collection === 'examples' ? record.packageIds.includes(packageId)
           : collection === 'sections' ? record.sourcePaths.some(source => pkg.sourceIds.some(id => id === source || id.startsWith(source + '/')))
-            : packageSources.has(record.sourceId));
+            : collection === 'skills' || collection === 'charts' ? record.packageId === packageId
+              : packageSources.has(record.sourceId));
   }
+  if (platform) records = records.filter(record => onPlatform(record, platform));
   if (category) records = records.filter(record => record.category === category);
   if (query?.trim()) {
     const terms = query.toLowerCase().trim().split(/\s+/u);
     records = records.filter(record => {
       // Search reference metadata, never send every example body just to discover a match.
-      const { code, imports, ...metadata } = record;
+      const { code, imports, body, ...metadata } = record;
       const haystack = JSON.stringify(metadata).toLowerCase();
       return terms.every(term => haystack.includes(term));
     });
+  }
+  if (query?.trim()) {
+    // Closest names first: the exact ID or name, then one that starts with the query, then one that contains it.
+    const plain = value => value.toLowerCase().replace(/[^\p{L}\p{N}]/gu, '');
+    const wanted = plain(query);
+    const names = record => [record.id, record.name, record.className].filter(value => typeof value === 'string').flatMap(value => [plain(value), plain(value.replace(/^Icon/u, ''))]);
+    const rank = record => { const own = names(record); return !wanted ? 3 : own.includes(wanted) ? 0 : own.some(name => name.startsWith(wanted)) ? 1 : own.some(name => name.includes(wanted)) ? 2 : 3; };
+    const ranks = new Map(records.map(record => [record, rank(record)]));
+    records.sort((a, b) => ranks.get(a) - ranks.get(b));
   }
   const items = records.slice(offset, offset + limit).map(record => summarize(collection, record));
   const nextOffset = offset + items.length < records.length ? offset + items.length : null;
@@ -85,14 +107,55 @@ export function readSource(knowledge, { id, offset = 0, length = 12000 }) {
   return { id, sha256: record.sha256, units: 'UTF-16 code units; LF-normalized text', total: source.length, offset, length: text.length, nextOffset: offset + text.length < source.length ? offset + text.length : null, text };
 }
 
+const START = {
+  react: { skill: 'virtari-design-system', check: 'Call check_code with the files you wrote, or run `virtari check` in the project. Work is done when there are no findings.' },
+  'react-native': { skill: 'virtari-react-native', check: 'Call check_code with platform "react-native" and the files you wrote, or run `node src/virtari/ai/virtari-native-check.mjs` in the project. Work is done when there are no findings and the screen was looked at.', unchecked: 'This snapshot has no React Native checker. Run `node src/virtari/ai/virtari-native-check.mjs` in the project, or compare the code with every react-native rule by hand.' },
+  'design-file': { skill: 'virtari-design-file', check: 'In the design tool run design.audit on every edited page and fix every high finding; check that no two layers overlap.' },
+};
+
+/** Everything an agent needs before its first edit in one area: the area skill, its rules and the other skills on offer. */
+export function getStarted(knowledge, area, { nativeCheck = true } = {}) {
+  if (!Object.hasOwn(START, area)) throw new LookupError(`Unknown area: ${area}. Use one of ${AREAS.join(', ')}.`);
+  const { catalog, indexes } = knowledge;
+  const skill = indexes.get('skills').get(START[area].skill) ?? null;
+  const rules = catalog.rules.filter(rule => rule.area === area).map(rule => summarize('rules', rule));
+  const skills = catalog.skills.filter(record => (record.area === area || record.area === 'all') && record.kind !== 'package' && record.id !== skill?.id && record.id !== START.react.skill).map(record => summarize('skills', record));
+  const packagePlatform = area === 'design-file' ? null : area;
+  return {
+    area,
+    available: Boolean(skill),
+    skillId: skill?.id ?? null,
+    instructions: skill?.body ?? `This snapshot holds no ${area} skill yet. Use list_records to see what exists for it.`,
+    check: area === 'react-native' && !nativeCheck ? START[area].unchecked : START[area].check,
+    rules,
+    skills,
+    packages: packagePlatform ? catalog.packages.filter(pkg => pkg.platform === packagePlatform).map(pkg => ({ id: pkg.id, description: pkg.description })) : [],
+    surfaceModes: catalog.modes.map(mode => ({ id: mode.id, separatesBy: mode.separatesBy, useFor: mode.useFor })),
+    next: 'Read one focused skill with get_record(collection "skills"), a component with get_record(collection "packages"), and exact names with list_records on tokens, utilities, icons, motion, modes and charts.',
+  };
+}
+
 export function catalogSummary(knowledge) {
   return {
+    areas: Object.fromEntries(AREAS.map(area => [area, { startSkill: START[area].skill, available: knowledge.indexes.get('skills').has(START[area].skill), rules: knowledge.catalog.rules.filter(rule => rule.area === area).length }])),
+    platforms: Object.fromEntries(PLATFORMS.map(platform => [platform, knowledge.catalog.packages.filter(pkg => pkg.platform === platform).length])),
     schemaVersion: knowledge.catalog.schemaVersion,
     collections: Object.fromEntries(COLLECTIONS.map(collection => [collection, knowledge.catalog[collection].length])),
     categories: Object.fromEntries(['packages', 'tokens', 'utilities'].map(collection => [collection, [...new Set(knowledge.catalog[collection].map(record => record.category))].sort()])),
     limits: LIMITS,
-    workflow: 'Search with list_records, read exact metadata with get_record, then read_source for implementation context. Follow nextOffset until null. Extracted examples may require page helpers. All IDs are catalog IDs, never arbitrary filesystem paths.',
-    resourceTemplates: { record: 'virtari://record/{collection}/{id}', source: 'virtari://source/{id}/{offset}/{length}' },
+    workflow: 'Call get_started for the area you work in. Search with list_records, read exact metadata with get_record, then read_source for implementation context. Follow nextOffset until null. Check React, CSS and React Native code with check_code before reporting work as done. Extracted examples may require page helpers. All IDs are catalog IDs, never arbitrary filesystem paths.',
+    resourceTemplates: { record: 'virtari://record/{collection}/{id}', source: 'virtari://source/{id}/{offset}/{length}', skill: 'virtari://skill/{id}' },
     uriEncoding: 'Encode each ID with encodeURIComponent when inserting it into a resource URI.',
   };
+}
+
+/** The checker's inventory, rebuilt from the snapshot: stylesheet sources plus the generated utility classes. */
+export function buildInventory(knowledge, inventoryFromStyles) {
+  const stylesheets = knowledge.catalog.sources.filter(record => record.kind === 'css' && record.id.startsWith('packages/')).map(record => knowledge.sources[record.id]);
+  const inventory = inventoryFromStyles(stylesheets);
+  for (const utility of knowledge.catalog.utilities) {
+    inventory.classes.add(utility.className);
+    if (/^(?:[a-z0-9]+:)?vds-u-/.test(utility.className)) inventory.utilities.add(utility.className);
+  }
+  return inventory;
 }

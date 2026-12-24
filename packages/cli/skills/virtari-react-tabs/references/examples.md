@@ -40,14 +40,15 @@ All documentation sections importing this package (some demonstrate another pack
 - `rtl/4` — Spinner; source `apps/docs/src/pages/RTLPage.tsx` lines 154–174.
 - `rtl/5` — Tabs; source `apps/docs/src/pages/RTLPage.tsx` lines 176–206.
 - `rtl/6` — Audited components; source `apps/docs/src/pages/RTLPage.tsx` lines 208–237.
-- `tabs/1` — Variants; source `apps/docs/src/pages/TabsPage.tsx` lines 97–109.
-- `tabs/2` — Sizes; source `apps/docs/src/pages/TabsPage.tsx` lines 111–123.
-- `tabs/3` — Vertical orientation; source `apps/docs/src/pages/TabsPage.tsx` lines 125–153.
-- `tabs/4` — Carousel (mobile swipe/drag); source `apps/docs/src/pages/TabsPage.tsx` lines 155–214.
-- `tabs/5` — Panel mounting; source `apps/docs/src/pages/TabsPage.tsx` lines 216–254.
-- `tabs/6` — Full-width; source `apps/docs/src/pages/TabsPage.tsx` lines 256–270.
-- `tabs/7` — Disabled; source `apps/docs/src/pages/TabsPage.tsx` lines 272–286.
-- `tabs/8` — Animated indicator; source `apps/docs/src/pages/TabsPage.tsx` lines 288–314.
-- `tabs/9` — Usage; source `apps/docs/src/pages/TabsPage.tsx` lines 316–344.
+- `tabs/1` — Variants; source `apps/docs/src/pages/TabsPage.tsx` lines 100–112.
+- `tabs/2` — Sizes; source `apps/docs/src/pages/TabsPage.tsx` lines 114–126.
+- `tabs/3` — Vertical orientation; source `apps/docs/src/pages/TabsPage.tsx` lines 128–156.
+- `tabs/4` — Carousel (mobile swipe/drag); source `apps/docs/src/pages/TabsPage.tsx` lines 158–217.
+- `tabs/5` — Panel mounting; source `apps/docs/src/pages/TabsPage.tsx` lines 219–257.
+- `tabs/6` — Full-width; source `apps/docs/src/pages/TabsPage.tsx` lines 259–273.
+- `tabs/7` — Disabled; source `apps/docs/src/pages/TabsPage.tsx` lines 275–289.
+- `tabs/8` — Animated indicator; source `apps/docs/src/pages/TabsPage.tsx` lines 291–317.
+- `tabs/9` — Draggable indicator; source `apps/docs/src/pages/TabsPage.tsx` lines 319–333.
+- `tabs/10` — Usage; source `apps/docs/src/pages/TabsPage.tsx` lines 335–363.
 
 MCP: `get_record({collection:"examples",id:"<example ID>"})`; then `read_source` for full page context. A section fragment may reference imports, state, helper components, assets, docs CSS or shared page scaffolding.

@@ -1,12 +1,14 @@
 # Working on Virtari
 
-Start with `ai/skills/virtari-design-system/SKILL.md`, then read the focused package or foundation skill for the task. Package source and export maps are authoritative; the generated catalog is a searchable snapshot. Do not assume generic README snippets describe the current API.
+Start with `ai/skills/virtari-design-system/SKILL.md`. It names the skill for each of the three areas: React (`virtari-react-*`), React Native (`virtari-react-native`, with the packages under `native/`) and the design file (`virtari-design-file`). Then read the focused package or foundation skill for the task. Package source and export maps are authoritative; the generated catalog is a searchable snapshot. Do not assume generic README snippets describe the current API.
 
 ## Design rules
 
 `docs/design-rules.md` is the single rule set for building interface with Virtari: the lookup tables for spacing, size, shape, color, elevation, type and motion, the layout rules that prevent overlapping components, and every checked rule ID. Look values up there; never estimate one.
 
 `node packages/cli/bin/check.mjs <path> --inventory packages` (published as `virtari check`) enforces the rules: raw colors and lengths, invented `--vds-*` tokens and `vds-u-*` classes, Tailwind classes, raw form elements, `position: absolute|fixed`, negative margins, physical left/right properties, `!important`, removed focus outlines and unnamed controls. Run it on any application or example code you write and fix every finding before reporting the work as done. Do not add a `virtari-allow` exception to make it pass without asking the person.
+
+The design file has its own rules, `VDF001` onwards, in `docs/design-file-rules.md`; React Native has `VDN` rules in `native/docs/design-rules.md`. The AI catalog reads all three tables, so a rule added to a table reaches the skills and the MCP server with the next `pnpm ai:build`.
 
 When a rule changes, change `docs/design-rules.md` and `packages/cli/bin/check.mjs` together; `packages/cli/tests/check.test.mjs` fails if the rule table and the checker differ, or if any guide names a token or utility that does not exist.
 
@@ -16,7 +18,7 @@ Reuse existing Virtari components and semantic token roles. Check `docs/design-l
 
 For component or documentation quality work, follow `docs/component-quality.md`. Page review ownership and evidence live under `docs/page-audit/`; package defects must be corrected in the package so consumers receive the fix.
 
-After changing package source, documentation examples or authored guidance, run `pnpm ai:build`, `pnpm ai:check` and `pnpm ai:test`. For MCP changes also run `pnpm mcp:build` and `pnpm mcp:test`. Run component checks appropriate to the behavioral change. Edit `ai/authoring/*.json` for curated guidance; never manually patch generated catalogs or skills.
+After changing package source, documentation examples or authored guidance, run `pnpm ai:build`, `pnpm ai:check` and `pnpm ai:test`. For MCP changes also run `pnpm mcp:build` and `pnpm mcp:test`. Run component checks appropriate to the behavioral change. Edit `ai/authoring/*.json` for curated guidance and `ai/authoring/skills/<id>/` for the task skills listed in `ai/authoring/skills.json`; never manually patch generated catalogs or skills. In a task skill, `{{rules:react}}`, `{{rules:react-native}}`, `{{rules:design-file}}`, `{{surface-modes}}`, `{{springs}}`, `{{react-packages}}`, `{{native-packages}}`, `{{chart-packages}}` and `{{chart-colors}}` are filled from source by the build, so a list is never typed by hand.
 
 Do not run `sync:metadata` as part of knowledge generation: its legacy README generator overwrites package documentation. The AI build has its own deterministic generator.
 
