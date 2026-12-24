@@ -179,7 +179,7 @@
       "pitfalls": [
         "Multiple Toaster instances share one global store and modify its duration/cap settings; they do not create independent notification channels.",
         "toast.confirm is a notification action helper and does not provide AlertDialog focus trapping or blocking confirmation semantics.",
-        "The current Toaster listens globally for Escape and dismisses the latest dismissible toast. Test coexistence with an open dialog so the same Escape does not unexpectedly dismiss unrelated UI."
+        "One Escape press closes one layer. The Toaster dismisses the latest toast on Escape only when that toast is dismissible and no other layer handled the key; do not add a second global Escape listener."
       ],
       "related": ["react-alert", "react-alert-dialog", "react-button", "react-spinner"]
     },

@@ -94,6 +94,46 @@ test("registry targets cannot escape the consumer project", async (t) => {
   assert.match(sourceResult.stderr, /Unsafe registry source path/);
 });
 
+test("registry files cannot land outside the Virtari source directory", async (t) => {
+  const cwd = await fixture(t);
+  const registryPath = path.join(cwd, "hook-registry.json");
+  await writeFile(path.join(cwd, "payload.txt"), "payload");
+  await writeFile(path.join(cwd, "virtari.json"), JSON.stringify({ $schema: "local", target: "src/virtari", registry: registryPath }));
+  for (const target of ["~/.git/hooks/post-checkout", "~/package.json", "~/src/virtari/../../escape.txt", "~/src/virtari"]) {
+    await writeFile(registryPath, JSON.stringify({ items: [{ name: "unsafe", type: "registry:item", files: [{ path: "payload.txt", type: "registry:file", target }] }] }));
+    const result = run(cwd, ["add", "unsafe", "--no-install"], 1);
+    assert.match(result.stderr, /escapes the project/, target);
+  }
+  await writeFile(registryPath, JSON.stringify({ items: [{ name: "unsafe", type: "registry:item", files: [{ path: "sub\\payload.txt", type: "registry:file", target: "~/src/virtari/x.txt" }] }] }));
+  assert.match(run(cwd, ["add", "unsafe", "--no-install"], 1).stderr, /Unsafe registry source path/);
+
+  const fresh = await fixture(t);
+  for (const target of [".", ".git/hooks", "../outside"]) {
+    const result = run(fresh, ["init", "--registry", registry, "--no-install", "--no-skills", "--target", target], 1);
+    assert.match(result.stderr, /--target must/, target);
+  }
+});
+
+test("GITHUB_TOKEN is never sent to a non-GitHub or plain http registry", async (t) => {
+  const { createServer } = await import("node:http");
+  const seen = [];
+  const server = createServer((request, response) => {
+    seen.push(request.headers.authorization ?? null);
+    response.setHeader("content-type", "application/json");
+    response.end(JSON.stringify({ items: [{ name: "thing", type: "registry:item", files: [] }] }));
+  });
+  await new Promise((resolve) => server.listen(0, "127.0.0.1", resolve));
+  t.after(() => server.close());
+  const cwd = await fixture(t);
+  const { spawn } = await import("node:child_process");
+  const status = await new Promise((resolve) => {
+    const child = spawn(process.execPath, [cli, "list", "--registry", `http://127.0.0.1:${server.address().port}/registry.json`, "--cwd", cwd], { env: { ...process.env, GITHUB_TOKEN: "ghp_secret", VIRTARI_REGISTRY_TOKEN: "registry_secret" } });
+    child.on("close", resolve);
+  });
+  assert.equal(status, 0);
+  assert.deepEqual(seen, [null]);
+});
+
 test("skills add installs the portable bundle and project-wide Virtari contract", async (t) => {
   const cwd = await fixture(t);
   const result = run(cwd, ["skills", "add"]);
