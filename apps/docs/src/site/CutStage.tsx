@@ -1,4 +1,4 @@
-import { useId, useState, type CSSProperties, type Dispatch, type SetStateAction } from "react";
+import { useEffect, useId, useRef, useState, type CSSProperties, type Dispatch, type SetStateAction } from "react";
 import { Avatar } from "@virtari-packages/react-avatar";
 import { Badge } from "@virtari-packages/react-badge";
 import { Button } from "@virtari-packages/react-button";
@@ -12,8 +12,10 @@ import { Slider } from "@virtari-packages/react-slider";
 import { Switch } from "@virtari-packages/react-switch";
 import { IconCalendar, IconHome, IconMessageCircle, IconPlus, IconSearch } from "@virtari-packages/react-icons";
 import type { SurfaceStyle } from "../App";
-import { Facets } from "./Facets";
+import { Mesh, type MeshName } from "./Mesh";
+import { Seam } from "./Seam";
 import { SURFACES } from "./surfaces";
+import { useBrand } from "./brand";
 import { useSite } from "./useSite";
 
 type Demo = { done: string[]; view: string; budget: number; share: boolean; quiet: boolean; dock: number };
@@ -84,36 +86,81 @@ function DemoInterface({ demo, setDemo }: DemoProps) {
   );
 }
 
-const WEIGHT = 5.4;
+const GAP = 3;
+const EVEN = [20, 40, 60, 80];
+
+/** Opens one slice and folds the others beside it. */
+function opened(index: number) {
+  const thin = 9;
+  return EVEN.map((_, cut) => (cut < index ? (cut + 1) * thin : 100 - (SURFACES.length - 1 - cut) * thin));
+}
+
+/** Moves one cut and pushes its neighbors along, so slices never cross. */
+function push(cuts: number[], index: number, value: number) {
+  const next = [...cuts];
+  next[index] = value;
+  for (let i = index + 1; i < next.length; i++) next[i] = Math.max(next[i], next[i - 1] + GAP);
+  for (let i = index - 1; i >= 0; i--) next[i] = Math.min(next[i], next[i + 1] - GAP);
+  return next;
+}
+
+const BACKDROPS: Partial<Record<SurfaceStyle, MeshName>> = { glass: "molten", "liquid-glass": "film" };
 
 /** One interface, rendered once per surface mode and cut along the slope of the logo.
- *  State is shared, so a change in one slice shows in all of them. */
+ *  The visitor drags the cuts. State is shared, so a change in one slice shows in all. */
 export function CutStage({ dark, radius }: { dark: boolean; radius?: string }) {
   const { pick, say } = useSite();
-  const [active, setActive] = useState<SurfaceStyle>("glass");
+  const brand = useBrand();
+  const stage = useRef<HTMLDivElement>(null);
+  const [cuts, setCuts] = useState(EVEN);
   const [demo, setDemo] = useState<Demo>({ done: ["copy", "price"], view: "month", budget: 124, share: true, quiet: false, dock: 0 });
-  const total = SURFACES.length - 1 + WEIGHT;
-  const activeIndex = SURFACES.findIndex(surface => surface.id === active);
-  let cursor = 0;
-  const slices = SURFACES.map((surface, index) => {
-    const start = cursor;
-    cursor += (surface.id === active ? WEIGHT : 1) / total * 100;
-    /* Neighbors alternate between light and dark; the open slice follows the site theme. */
-    const theme = (index - activeIndex) % 2 === 0 ? dark : !dark;
-    return { surface, theme: theme ? "dark" : "light", start: index === 0 ? -40 : start, end: index === SURFACES.length - 1 ? 140 : cursor };
-  });
+
+  /* Starts as five equal materials, then opens one: the page explains its idea once. */
+  useEffect(() => {
+    const timer = window.setTimeout(() => setCuts(now => (now === EVEN ? opened(3) : now)), 650);
+    return () => window.clearTimeout(timer);
+  }, []);
+
+  const edges = [0, ...cuts, 100];
+  const widths = SURFACES.map((_, index) => edges[index + 1] - edges[index]);
+  const openIndex = cuts === EVEN ? 3 : widths.indexOf(Math.max(...widths));
+  const active = SURFACES[openIndex].id;
+
+  /* Each cut is written on the two slices it touches and on its own handle, never on a shared
+     parent: an inherited value would restyle five whole interfaces on every pointer move. */
+  function paint(next: number[]) {
+    const [slices, seams] = [".cut-slice", ".seam"].map(selector => stage.current!.querySelectorAll<HTMLElement>(selector));
+    next.forEach((cut, index) => {
+      slices[index].style.setProperty("--to", `${cut}%`);
+      slices[index + 1].style.setProperty("--from", `${cut}%`);
+      seams[index].style.setProperty("--at", `${cut}%`);
+    });
+  }
+
   return (
-    <div className="cut-stage">
-      {slices.map(({ surface, theme, start, end }) => (
-        <div key={surface.id} className="cut-slice" data-theme={theme} data-surface-style={surface.id} data-radius={radius}
-          data-current={surface.id === active || undefined} style={{ "--from": `${start}%`, "--to": `${end}%` } as CSSProperties}
-          onClick={surface.id === active ? undefined : () => setActive(surface.id)}>
-          {(surface.id === "glass" || surface.id === "liquid-glass") && <Facets />}
-          <div inert={surface.id !== active}><DemoInterface demo={demo} setDemo={setDemo} /></div>
-        </div>
+    <div className="cut-stage" ref={stage}>
+      {SURFACES.map((surface, index) => {
+        const open = index === openIndex;
+        const backdrop = BACKDROPS[surface.id];
+        /* Neighbors alternate between light and dark; the open slice follows the site theme. */
+        const night = (index - openIndex) % 2 === 0 ? dark : !dark;
+        return (
+          <div key={surface.id} className="cut-slice" data-theme={night ? "dark" : "light"} data-surface-style={surface.id} data-radius={radius}
+            data-current={open || undefined} onClick={open ? undefined : () => setCuts(opened(index))}
+            style={{ ...brand[night ? "dark" : "light"], "--from": index === 0 ? "-40%" : `${cuts[index - 1]}%`, "--to": index === cuts.length ? "140%" : `${cuts[index]}%` } as CSSProperties}>
+            {backdrop && <Mesh name={backdrop} />}
+            <div inert={!open}><DemoInterface demo={demo} setDemo={setDemo} /></div>
+          </div>
+        );
+      })}
+      {cuts.map((cut, index) => (
+        <Seam key={index} stage={stage} value={cut} min={GAP * (index + 1)} max={100 - GAP * (cuts.length - index)}
+          label={say(`Cut between ${SURFACES[index].name[0]} and ${SURFACES[index + 1].name[0]}`, `برش میان ${SURFACES[index].name[1]} و ${SURFACES[index + 1].name[1]}`)}
+          onMove={value => paint(push(cuts, index, value))}
+          onCommit={value => setCuts(push(cuts, index, value))} />
       ))}
       <div className="cut-tabs">
-        <SegmentedControl value={active} onValueChange={value => setActive(value as SurfaceStyle)} aria-label={say("Surface style", "سبک سطح")}>
+        <SegmentedControl value={active} onValueChange={value => setCuts(opened(SURFACES.findIndex(surface => surface.id === value)))} aria-label={say("Surface style", "سبک سطح")}>
           {SURFACES.map(surface => <SegmentedControlItem key={surface.id} value={surface.id}>{pick(surface.name)}</SegmentedControlItem>)}
         </SegmentedControl>
       </div>

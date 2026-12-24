@@ -1,3 +1,4 @@
+import "@virtari-packages/react-color-picker/styles";
 import { useEffect, useMemo, useState } from "react";
 import {
   NEUTRAL_PALETTE_PRESETS,

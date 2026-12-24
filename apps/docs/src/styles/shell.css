@@ -104,7 +104,7 @@ html, body { margin: 0; background: var(--vds-canvas-bg, var(--vds-color-bg)); }
 .preview-code .vds-code-block { border-radius: 0; border: 0; }
 .preview-code pre { max-block-size: 420px; overflow: auto; }
 :is([data-surface-style="glass"], [data-surface-style="liquid-glass"]) .preview-body {
-  background: linear-gradient(113.6deg, var(--wash-1) 0 34%, var(--wash-2) 34.1% 58%, var(--wash-3) 58.1% 80%, var(--wash-1) 80.1%);
+  --veil: color-mix(in oklch, var(--vds-canvas-bg) 76%, transparent); background: linear-gradient(var(--veil), var(--veil)), url("../assets/mesh/molten-sm.avif") center / cover;
 }
 
 .docs-pager { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-block-start: 96px; padding-block-start: 32px; border-block-start: 1px solid var(--vds-color-border-muted); }
