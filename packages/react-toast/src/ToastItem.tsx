@@ -563,7 +563,6 @@ export const ToastItem = memo(function ToastItem({
         // The end of a drag is not a tap on the stack.
         if (draggedRef.current) event.stopPropagation();
       }}
-      data-toast-id={toast.id}
       data-type={toast.type}
       data-index={index}
       data-expanded={expanded || undefined}
