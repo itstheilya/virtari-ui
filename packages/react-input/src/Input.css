@@ -103,7 +103,8 @@
 
     &:focus-visible {
       border-color: var(--vds-color-primary-9);
-      outline: none;
+      outline: var(--vds-focus-ring-width) solid var(--vds-color-ring);
+      outline-offset: -1px;
       box-shadow: 0 0 0 4px var(--vds-color-primary-a4), 0 0 12px 2px var(--vds-color-primary-a2);
       @media (forced-colors: active) {
         outline: 2px solid Highlight;
@@ -125,7 +126,8 @@
       border-color: var(--vds-color-danger-9);
 
       &:focus-visible {
-        outline: none;
+        outline: var(--vds-focus-ring-width) solid var(--vds-color-ring-error);
+        outline-offset: -1px;
         box-shadow: 0 0 0 4px var(--vds-color-danger-a4), 0 0 12px 2px var(--vds-color-danger-a2);
         @media (forced-colors: active) {
           outline: 2px solid Highlight;
@@ -523,7 +525,8 @@
   }
 
   .vds-input-field-action:focus-visible {
-    outline: none;
+    outline: var(--vds-focus-ring-width) solid var(--vds-color-ring);
+    outline-offset: -2px;
     box-shadow: 0 0 0 4px var(--vds-color-primary-a4), 0 0 12px 2px var(--vds-color-primary-a2);
     @media (forced-colors: active) {
       outline: 2px solid Highlight;

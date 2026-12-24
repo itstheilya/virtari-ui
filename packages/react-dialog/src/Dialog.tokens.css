@@ -94,7 +94,7 @@
    * 2. Sizes — only geometry tokens change.
    *    `md` is the base, so it needs no block of its own.
    *    Resolved widths: sm 24rem/384px · md 32rem/512px ·
-   *    lg 48rem/768px · xl 64rem/1024px · full 100vw,
+   *    lg 48rem/768px · xl 64rem/1024px · full 100%,
    *    each clamped by --dialog-max-width on narrow viewports.
    * ───────────────────────────────────────────── */
   .vds-dialog-content[data-size="sm"] {
@@ -117,8 +117,8 @@
   }
 
   .vds-dialog-content[data-size="full"] {
-    --dialog-width: 100vw;
-    --dialog-max-width: 100vw;
+    --dialog-width: 100%;
+    --dialog-max-width: 100%;
     --dialog-max-height: 100dvh;
     --dialog-radius: 0;
     --dialog-border-width: 0;
@@ -232,8 +232,8 @@
    * ───────────────────────────────────────────── */
   @media (max-width: 40rem) {
     .vds-dialog-content[data-responsive] {
-      --dialog-width: 100vw;
-      --dialog-max-width: 100vw;
+      --dialog-width: 100%;
+      --dialog-max-width: 100%;
       --dialog-enter-scale: 1;
       --dialog-exit-scale: 1;
       --dialog-enter-shift: 1.5rem;

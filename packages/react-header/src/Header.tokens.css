@@ -17,9 +17,9 @@
 
     /* Z-index stack — top row sits above main, which sits above bottom.
        Above typical content (10..20) but below modal / toast (40+). */
-    --header-z-top:    32;
-    --header-z-main:   31;
-    --header-z-bottom: 30;
+    --header-z-top:    calc(var(--vds-z-sticky, 1100) + 2);
+    --header-z-main:   calc(var(--vds-z-sticky, 1100) + 1);
+    --header-z-bottom: var(--vds-z-sticky, 1100);
 
     /* Motion */
     --header-transition-duration: var(--vds-duration-slower, 400ms);

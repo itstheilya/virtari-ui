@@ -62,7 +62,8 @@
     }
 
     &:focus-visible {
-      outline: none;
+      outline: var(--vds-focus-ring-width) solid var(--vds-color-ring);
+      outline-offset: var(--vds-focus-ring-offset);
       box-shadow: 0 0 0 4px var(--vds-color-primary-a4), 0 0 12px 2px var(--vds-color-primary-a2);
       @media (forced-colors: active) {
         outline: 2px solid Highlight;
@@ -103,6 +104,20 @@
     @media (prefers-reduced-motion: reduce) {
       transition-duration: 0s;
     }
+  }
+
+  /* The press area reaches the minimum target even when the control is smaller. */
+  .vds-switch::before {
+    content: "";
+    position: absolute;
+    inset-block-start: 50%;
+    inset-inline-start: 50%;
+    inline-size: max(100%, var(--vds-target-min, 1.5rem));
+    block-size: max(100%, var(--vds-target-min, 1.5rem));
+    translate: -50% -50%;
+  }
+  .vds-switch:dir(rtl)::before {
+    translate: 50% -50%;
   }
 
   .vds-switch-thumb {

@@ -135,7 +135,8 @@
   }
 
   .vds-calendar-heading-button:focus-visible {
-    outline: none;
+    outline: var(--vds-focus-ring-width) solid var(--vds-color-ring);
+    outline-offset: -2px;
     box-shadow: 0 0 0 4px var(--vds-color-primary-a4), 0 0 12px 2px var(--vds-color-primary-a2);
 
     @media (forced-colors: active) {
@@ -174,7 +175,8 @@
   }
 
   .vds-calendar-nav:focus-visible {
-    outline: none;
+    outline: var(--vds-focus-ring-width) solid var(--vds-color-ring);
+    outline-offset: var(--vds-focus-ring-offset);
     box-shadow: 0 0 0 4px var(--vds-color-primary-a4), 0 0 12px 2px var(--vds-color-primary-a2);
 
     @media (forced-colors: active) {
@@ -287,7 +289,8 @@
   }
 
   .vds-calendar-selector-item:focus-visible {
-    outline: none;
+    outline: var(--vds-focus-ring-width) solid var(--vds-color-ring);
+    outline-offset: -2px;
     box-shadow: 0 0 0 4px var(--vds-color-primary-a4), 0 0 12px 2px var(--vds-color-primary-a2);
 
     @media (forced-colors: active) {
@@ -424,7 +427,8 @@
   }
 
   .vds-calendar-year-action:focus-visible {
-    outline: none;
+    outline: var(--vds-focus-ring-width) solid var(--vds-color-ring);
+    outline-offset: var(--vds-focus-ring-offset);
     box-shadow: 0 0 0 4px var(--vds-color-primary-a4), 0 0 12px 2px var(--vds-color-primary-a2);
 
     @media (forced-colors: active) {
@@ -491,7 +495,8 @@
 
   .vds-calendar-cell:focus-visible {
     z-index: 1;
-    outline: none;
+    outline: var(--vds-focus-ring-width) solid var(--vds-color-ring);
+    outline-offset: 1px;
     box-shadow: 0 0 0 4px var(--vds-color-primary-a4), 0 0 12px 2px var(--vds-color-primary-a2);
     @media (forced-colors: active) {
       outline: 2px solid Highlight;

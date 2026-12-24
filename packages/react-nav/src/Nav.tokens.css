@@ -166,7 +166,7 @@
     --submenu-padding: var(--vds-space-2, 0.5rem);
     --submenu-item-padding-inline: var(--vds-space-3, 0.75rem);
     --submenu-min-inline-size: 14rem;
-    --submenu-z-index: 50;
+    --submenu-z-index: var(--vds-z-dropdown, 1500);
     --submenu-header-padding-inline: var(--vds-space-2, 0.5rem);
     --submenu-header-padding-block-end: var(--vds-space-2, 0.5rem);
     --submenu-header-margin-block-end: var(--vds-space-1, 0.25rem);
@@ -190,6 +190,6 @@
     --mega-padding: var(--vds-space-6, 1.5rem);
     --mega-column-gap: var(--vds-space-6, 1.5rem);
     --mega-row-gap: var(--vds-space-4, 1rem);
-    --mega-z-index: 50;
+    --mega-z-index: var(--vds-z-dropdown, 1500);
   }
 }

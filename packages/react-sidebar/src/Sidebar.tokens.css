@@ -60,7 +60,7 @@
     --sidebar-transition-easing:   var(--vds-spring-settle, cubic-bezier(0, 0, 0.2, 1));
 
     /* Z-index — below Header (30-32) so Header overlays it when they stack */
-    --sidebar-z: 20;
+    --sidebar-z: calc(var(--vds-z-sticky, 1100) - 1);
 
     /* Trigger (icon button) — respects .vds-sidebar-trigger default sizing */
     --sidebar-trigger-size:   var(--vds-size-sm, 2rem);

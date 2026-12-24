@@ -16,7 +16,9 @@
     border: 1px solid var(--vds-surface-border, var(--vds-color-border-muted));
     border-radius: var(--vds-radius-surface);
     box-shadow: var(--vds-overlay-shadow, var(--vds-shadow-lg));
-    overflow: hidden;
+    overflow: hidden auto;
+    overscroll-behavior: contain;
+    max-block-size: var(--vds-dropdown-menu-content-available-height, none);
     padding-block: var(--vds-space-1);
     min-inline-size: var(--dropdown-menu-min-inline-size);
 

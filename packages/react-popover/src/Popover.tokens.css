@@ -27,7 +27,7 @@
     ));
 
     /* Layering */
-    --popover-z: var(--vds-z-popover, 1200);
+    --popover-z: var(--vds-z-popover, 1500);
 
     /* Motion */
     --popover-enter-duration: var(--vds-spring-slide-duration, 530ms);

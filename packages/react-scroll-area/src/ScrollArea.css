@@ -522,6 +522,42 @@
     animation-play-state: paused;
   }
 
+  .vds-scroll-area-root[data-marquee-paused="true"] .vds-scroll-area-marquee {
+    animation-play-state: paused;
+  }
+
+  /* Hidden until the marquee is hovered or focused; always there on touch. */
+  .vds-scroll-area-marquee-toggle {
+    position: absolute;
+    z-index: 1;
+    inset-block-end: var(--vds-space-1);
+    inset-inline-end: var(--vds-space-1);
+    display: grid;
+    place-items: center;
+    inline-size: var(--vds-target-min, 1.5rem);
+    block-size: var(--vds-target-min, 1.5rem);
+    padding: 0;
+    color: var(--scroll-area-arrow-color);
+    background-color: var(--vds-color-surface);
+    border: 1px solid var(--vds-color-border-interactive);
+    border-radius: var(--vds-radius-full);
+    cursor: pointer;
+  }
+  .vds-scroll-area-marquee-toggle > svg {
+    inline-size: 0.875rem;
+    block-size: 0.875rem;
+  }
+  .vds-scroll-area-marquee-toggle:focus-visible {
+    outline: var(--vds-focus-ring-width) solid var(--vds-color-ring);
+    outline-offset: var(--vds-focus-ring-offset);
+  }
+  @media (hover: hover) {
+    .vds-scroll-area-root:not(:hover, :focus-within, [data-marquee-paused="true"])
+      > .vds-scroll-area-marquee-toggle {
+      opacity: 0;
+    }
+  }
+
   @keyframes vds-scroll-area-marquee-x {
     from {
       transform: translate3d(0, 0, 0);
@@ -561,6 +597,9 @@
     }
     .vds-scroll-area-marquee {
       animation: none;
+    }
+    .vds-scroll-area-marquee-toggle {
+      display: none;
     }
     /* The strip stands still, so what is past the edge must be reachable. */
     .vds-scroll-area-root[data-marquee="true"] .vds-scroll-area-viewport {

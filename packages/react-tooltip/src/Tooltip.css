@@ -23,9 +23,6 @@
     line-height: var(--tooltip-line-height);
     text-wrap: pretty;
 
-    user-select: none;
-    pointer-events: none;
-
     /* Buds out of its trigger. Only a delayed open has a starting style: moving
        on to a neighbouring trigger shows the next tooltip at once. */
     transform-origin: var(--vds-tooltip-content-transform-origin, center);

@@ -81,6 +81,11 @@ export interface ScrollAreaProps
   /** Pause marquee on hover / focus-within. Default true. */
   marqueePauseOnHover?: boolean;
 
+  /** Name of the button that stops the marquee. Default "Pause animation". */
+  marqueePauseLabel?: string;
+  /** Name of the button that starts the marquee again. Default "Play animation". */
+  marqueePlayLabel?: string;
+
   /** Force-hide the styled scrollbar even when drag/arrows/marquee aren't on. */
   hideScrollbar?: boolean;
 
@@ -125,6 +130,8 @@ export function ScrollArea({
   marqueeDuration,
   marqueeDirection,
   marqueePauseOnHover = true,
+  marqueePauseLabel = "Pause animation",
+  marqueePlayLabel = "Play animation",
   hideScrollbar,
   type = "smart",
   scrollHideDelay = 900,
@@ -134,6 +141,7 @@ export function ScrollArea({
   ref,
   ...rootProps
 }: ScrollAreaProps) {
+  const [marqueePaused, setMarqueePaused] = useState(false);
   const rootRef = useRef<HTMLDivElement>(null);
   const inheritedDirection = useDirection(rootRef);
   const viewportRef = useRef<HTMLDivElement>(null);
@@ -266,6 +274,7 @@ export function ScrollArea({
       data-arrow-placement={showArrows ? arrowPlacement : undefined}
       data-arrow-appearance={showArrows ? arrowAppearance : undefined}
       data-marquee={marquee ? "true" : undefined}
+      data-marquee-paused={marquee && marqueePaused ? "true" : undefined}
       data-marquee-pause-on-hover={
         marquee && marqueePauseOnHover ? "true" : undefined
       }
@@ -322,6 +331,19 @@ export function ScrollArea({
         )}
         <ScrollAreaPrimitive.Corner className="vds-scroll-area-corner" />
       </ScrollAreaPrimitive.Root>
+
+      {marquee && (
+        <button
+          type="button"
+          className="vds-scroll-area-marquee-toggle"
+          aria-label={marqueePaused ? marqueePlayLabel : marqueePauseLabel}
+          onClick={() => setMarqueePaused((paused) => !paused)}
+        >
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d={marqueePaused ? "M8 5v14l11-7z" : "M7 5h4v14H7zM13 5h4v14h-4z"} />
+          </svg>
+        </button>
+      )}
 
       {showArrows && (
         <ScrollAreaArrow

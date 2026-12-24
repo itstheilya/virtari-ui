@@ -33,7 +33,7 @@
     justify-content: center;
     font-family: var(--vds-font-sans);
     font-size: var(--_otp-font-size);
-    font-weight: var(--vds-font-semibold);
+    font-weight: var(--vds-font-weight-semibold);
     font-variant-numeric: tabular-nums;
     line-height: var(--vds-control-line-height, 1.5);
     color: var(--vds-color-text);
@@ -129,7 +129,8 @@
       /* Box-shadow ring is deliberate here: adjacent slots sit --_otp-gap
          apart and an outline would collide between them. */
       border-color: var(--vds-color-primary-9);
-      outline: none;
+      outline: var(--vds-focus-ring-width) solid var(--vds-color-ring);
+      outline-offset: -1px;
       box-shadow: 0 0 0 4px var(--vds-color-primary-a4), 0 0 12px 2px var(--vds-color-primary-a2);
       @media (forced-colors: active) {
         outline: 2px solid Highlight;
@@ -141,7 +142,8 @@
     &[aria-invalid="true"] {
       border-color: var(--vds-color-danger-9);
       &:focus-visible {
-        outline: none;
+        outline: var(--vds-focus-ring-width) solid var(--vds-color-ring-error);
+        outline-offset: -1px;
         box-shadow: 0 0 0 4px var(--vds-color-danger-a4), 0 0 12px 2px var(--vds-color-danger-a2);
 
         @media (forced-colors: active) {

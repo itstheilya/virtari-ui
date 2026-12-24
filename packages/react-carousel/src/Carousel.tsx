@@ -11,6 +11,8 @@ import {
   IconChevronRight,
   IconChevronUp,
   IconChevronDown,
+  IconPlayerPause,
+  IconPlayerPlay,
 } from "@virtari-packages/react-icons";
 import { Swiper, SwiperSlide } from "swiper/react";
 import type { SwiperProps, SwiperRef } from "swiper/react";
@@ -172,6 +174,10 @@ export interface CarouselProps
 
   /** Enable autoplay (or pass Swiper's AutoplayOptions). */
   autoplay?: boolean | AutoplayOptions;
+  /** Name of the button that stops autoplay. Default "Pause slides". */
+  pauseLabel?: string;
+  /** Name of the button that starts autoplay again. Default "Play slides". */
+  playLabel?: string;
   /** Show drag scrollbar. */
   scrollbar?: boolean | SwiperProps["scrollbar"];
   /** Keyboard nav (default: true). */
@@ -296,6 +302,8 @@ export function Carousel({
   paginationLook = "bullets",
   paginationPosition = "bottom",
   autoplay,
+  pauseLabel = "Pause slides",
+  playLabel = "Play slides",
   scrollbar,
   keyboard = true,
   mousewheel,
@@ -314,8 +322,13 @@ export function Carousel({
   className,
   children,
   ref,
+  onSwiper,
+  onAutoplayStart,
+  onAutoplayStop,
   ...swiperProps
 }: CarouselProps) {
+  const [swiper, setSwiper] = useState<SwiperInstance | null>(null);
+  const [playing, setPlaying] = useState(false);
   /* State, not refs: Swiper starts before the buttons exist, and only binds
      them when a later render hands them over. */
   const [prevEl, setPrevEl] = useState<HTMLButtonElement | null>(null);
@@ -334,6 +347,8 @@ export function Carousel({
     query?.addEventListener("change", update);
     return () => query?.removeEventListener("change", update);
   }, []);
+
+  const autoplays = Boolean(autoplay) && speed !== 0;
 
   const modules = resolveModules({
     navigation,
@@ -397,7 +412,21 @@ export function Carousel({
               : undefined
           }
           pagination={resolvePagination(pagination)}
-          autoplay={(speed === 0 ? false : autoplay) as SwiperProps["autoplay"]}
+          autoplay={(autoplays
+            ? { pauseOnMouseEnter: true, ...(typeof autoplay === "object" ? autoplay : undefined) }
+            : false) as SwiperProps["autoplay"]}
+          onSwiper={(instance) => {
+            setSwiper(instance);
+            onSwiper?.(instance);
+          }}
+          onAutoplayStart={(instance) => {
+            setPlaying(true);
+            onAutoplayStart?.(instance);
+          }}
+          onAutoplayStop={(instance) => {
+            setPlaying(false);
+            onAutoplayStop?.(instance);
+          }}
           scrollbar={scrollbar as SwiperProps["scrollbar"]}
           keyboard={keyboard as SwiperProps["keyboard"]}
           mousewheel={mousewheel as SwiperProps["mousewheel"]}
@@ -441,6 +470,22 @@ export function Carousel({
               {nextIcon ?? <NextIcon size={iconSizeFor(size)} {...iconStrokeProps} />}
             </Button>
           </>
+        )}
+        {autoplays && (
+          <Button
+            type="button"
+            color={buttonColor}
+            variant={buttonVariant}
+            size="xs"
+            iconOnly
+            aria-label={playing ? pauseLabel : playLabel}
+            className="vds-carousel-autoplay"
+            onClick={() => (playing ? swiper?.autoplay.stop() : swiper?.autoplay.start())}
+          >
+            {playing
+              ? <IconPlayerPause size={14} {...iconStrokeProps} />
+              : <IconPlayerPlay size={14} {...iconStrokeProps} />}
+          </Button>
         )}
       </div>
 
