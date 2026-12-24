@@ -80,7 +80,7 @@ export interface CartesianPlotProps extends AxisOptions {
 type Press = ChartPressState<{ x: number; y: { v: number } }>;
 const START = { x: 0, y: { v: 0 } };
 
-const textWidth = (text: string, size: number) => text.length * size * 0.56 * PixelRatio.getFontScale();
+export const textWidth = (text: string, size: number) => text.length * size * 0.56 * PixelRatio.getFontScale();
 
 /** Round ticks, and the ends of the value axis. A fixed end stays exactly where it was put. */
 export function valueScale([low, high]: readonly [number, number], domain: AxisOptions["domain"] = [0, "auto"], count = 6) {
@@ -363,7 +363,7 @@ interface AxisLabelsProps {
 }
 
 /** Axis text is ordinary Text, so it follows the font scale and shapes every script. */
-function AxisLabels({ box, width, side, foot, sideways, rtl, labels, values, ticks, at, band, slide }: AxisLabelsProps) {
+export function AxisLabels({ box, width, side, foot, sideways, rtl, labels, values, ticks, at, band, slide }: AxisLabelsProps) {
   const styles = useChartStyles();
   const fontSize: number = useTheme().fontSize.xs;
   const line = fontSize * PixelRatio.getFontScale() * 1.4;

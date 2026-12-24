@@ -1,4 +1,4 @@
-import { toCalendar, type ChartRow } from "@virtari-packages/native-charts";
+import { toCalendar, type ChartRow, type StatusPoint } from "@virtari-packages/native-charts";
 
 /* Fixed numbers, so the page looks the same on every visit. */
 const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
@@ -145,7 +145,7 @@ export const visits = {
   cells: DAYS.flatMap((row, r) => HOURS.map((column, c) => ({ row, column, value: Math.round((Math.sin((c + 1) / 2.4) + 1.15) * (r > 4 ? 18 : 40) + ((r * 5 + c * 3) % 13)) }))),
 };
 
-export const uptime = Array.from({ length: 60 }, (_, i) => {
+export const uptime = Array.from({ length: 60 }, (_, i): StatusPoint => {
   const date = new Date(Date.UTC(2026, 9, 26) + i * 86_400_000);
   const label = new Intl.DateTimeFormat("en", { month: "short", day: "numeric", timeZone: "UTC" }).format(date);
   if (i === 17) return { label, status: "down", detail: "42 min" };

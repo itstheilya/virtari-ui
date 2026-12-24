@@ -20,13 +20,15 @@ interface MarkPlotProps {
   words?: string;
   /** Called when a mark is tapped, besides making it active. */
   onPress?: (index: number) => void;
+  /** For a height or a layout that depends on the width. */
+  onWidth?: (width: number) => void;
   children: (width: number) => ReactNode;
   /** Text and other views over the drawing. */
   overlay?: (width: number) => ReactNode;
 }
 
 /** A canvas whose marks are read by touch: tap one, or drag sideways across them. */
-export function MarkPlot({ state, height, count, active, onActive, hit, words, onPress, children, overlay }: MarkPlotProps) {
+export function MarkPlot({ state, height, count, active, onActive, hit, words, onPress, onWidth, children, overlay }: MarkPlotProps) {
   const [width, setWidth] = useState(0);
   const last = useSharedValue(-1);
   useEffect(() => { last.value = active ?? -1; }, [active, last]);
@@ -59,7 +61,7 @@ export function MarkPlot({ state, height, count, active, onActive, hit, words, o
   const step = useCallback((by: number) => onActive(Math.max(0, Math.min(count - 1, (active ?? (by > 0 ? -1 : count)) + by))), [active, count, onActive]);
 
   return (
-    <View style={{ height }} onLayout={(event) => setWidth(event.nativeEvent.layout.width)}>
+    <View style={{ height }} onLayout={(event) => { setWidth(event.nativeEvent.layout.width); onWidth?.(event.nativeEvent.layout.width); }}>
       {width > 0 && <Canvas style={{ width, height }}>{children(width)}</Canvas>}
       <GestureDetector gesture={gesture} touchAction="pan-y">
         <View
