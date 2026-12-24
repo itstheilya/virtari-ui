@@ -73,6 +73,7 @@
   "empty-state": "Empty State",
   "fieldset": "Fieldset",
   "stepper": "Stepper",
+  "charts": "Charts",
   "timeline": "Timeline",
   "tag-input": "Tag Input",
   "flow": "React Flow",

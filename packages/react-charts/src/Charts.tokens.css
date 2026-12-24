@@ -1,0 +1,32 @@
+@layer design-system.components {
+  .vds-chart,
+  .vds-chart-card,
+  .vds-chart-spark,
+  .vds-chart-headline,
+  .vds-chart-live {
+    /* Color behind the marks. Rings around dots and gaps between marks use it. */
+    --chart-surface: var(--vds-surface-bg, #fff);
+
+    --chart-text: var(--vds-color-text);
+    --chart-text-muted: var(--vds-color-text-muted);
+    --chart-font-size: var(--vds-text-xs, 0.75rem);
+    --chart-legend-font-size: var(--vds-text-sm, 0.875rem);
+    --chart-headline-size: var(--vds-text-3xl, 1.875rem);
+    --chart-gap: var(--vds-space-4, 1rem);
+
+    --chart-tip-bg: var(--vds-overlay-bg);
+    --chart-tip-border: var(--vds-overlay-border, var(--vds-color-border));
+    --chart-tip-shadow: var(--vds-overlay-shadow);
+    --chart-tip-backdrop: var(--vds-overlay-backdrop, none);
+    --chart-tip-radius: var(--vds-radius-control, 0.75rem);
+
+    /* Marks that follow the pointer glide. Marks that land use a spring. */
+    --chart-glide: var(--vds-spring-quick-duration, 250ms) var(--vds-ease-fluid, cubic-bezier(0.22, 1, 0.36, 1));
+    --chart-land: var(--vds-spring-settle-duration, 460ms) var(--vds-spring-settle, cubic-bezier(0.32, 0.72, 0, 1));
+    --chart-pop: var(--vds-spring-bud-duration, 680ms) var(--vds-spring-bud, cubic-bezier(0.32, 0.72, 0, 1));
+    --chart-fade: var(--vds-transition-base, 200ms ease-out);
+
+    --chart-dim: 0.22;
+    --chart-rank-row: 2.75rem;
+  }
+}

@@ -2,6 +2,231 @@
   "schemaVersion": 1,
   "packages": [
     {
+      "id": "charts-core",
+      "name": "@virtari-packages/charts-core",
+      "version": "0.0.0",
+      "category": "tooling",
+      "description": "Chart types, number formats, springs, mark sizes and path geometry shared by the web and React Native charts, without DOM or React.",
+      "exports": {
+        ".": {
+          "import": {
+            "types": "./dist/index.d.ts",
+            "default": "./dist/index.js"
+          },
+          "require": {
+            "types": "./dist/index.d.cts",
+            "default": "./dist/index.cjs"
+          }
+        }
+      },
+      "publicSymbols": [
+        {
+          "name": "ChartColor",
+          "kind": "type",
+          "entrypoint": "@virtari-packages/charts-core",
+          "sourceId": "packages/charts-core/src/types.ts"
+        },
+        {
+          "name": "ChartSeries",
+          "kind": "type",
+          "entrypoint": "@virtari-packages/charts-core",
+          "sourceId": "packages/charts-core/src/types.ts"
+        },
+        {
+          "name": "ChartFormat",
+          "kind": "type",
+          "entrypoint": "@virtari-packages/charts-core",
+          "sourceId": "packages/charts-core/src/types.ts"
+        },
+        {
+          "name": "ChartRow",
+          "kind": "type",
+          "entrypoint": "@virtari-packages/charts-core",
+          "sourceId": "packages/charts-core/src/types.ts"
+        },
+        {
+          "name": "ChartSlice",
+          "kind": "type",
+          "entrypoint": "@virtari-packages/charts-core",
+          "sourceId": "packages/charts-core/src/types.ts"
+        },
+        {
+          "name": "SankeyNodeInput",
+          "kind": "type",
+          "entrypoint": "@virtari-packages/charts-core",
+          "sourceId": "packages/charts-core/src/types.ts"
+        },
+        {
+          "name": "SankeyLinkInput",
+          "kind": "type",
+          "entrypoint": "@virtari-packages/charts-core",
+          "sourceId": "packages/charts-core/src/types.ts"
+        },
+        {
+          "name": "ChartSpring",
+          "kind": "type",
+          "entrypoint": "@virtari-packages/charts-core",
+          "sourceId": "packages/charts-core/src/motion.ts"
+        },
+        {
+          "name": "springEase",
+          "kind": "export",
+          "entrypoint": "@virtari-packages/charts-core",
+          "sourceId": "packages/charts-core/src/motion.ts"
+        },
+        {
+          "name": "staggered",
+          "kind": "export",
+          "entrypoint": "@virtari-packages/charts-core",
+          "sourceId": "packages/charts-core/src/motion.ts"
+        },
+        {
+          "name": "CHART_MOTION",
+          "kind": "export",
+          "entrypoint": "@virtari-packages/charts-core",
+          "sourceId": "packages/charts-core/src/motion.ts"
+        },
+        {
+          "name": "mix",
+          "kind": "export",
+          "entrypoint": "@virtari-packages/charts-core",
+          "sourceId": "packages/charts-core/src/motion.ts"
+        },
+        {
+          "name": "createFormatter",
+          "kind": "export",
+          "entrypoint": "@virtari-packages/charts-core",
+          "sourceId": "packages/charts-core/src/format.ts"
+        },
+        {
+          "name": "seriesLabel",
+          "kind": "export",
+          "entrypoint": "@virtari-packages/charts-core",
+          "sourceId": "packages/charts-core/src/format.ts"
+        },
+        {
+          "name": "relativeChange",
+          "kind": "export",
+          "entrypoint": "@virtari-packages/charts-core",
+          "sourceId": "packages/charts-core/src/format.ts"
+        },
+        {
+          "name": "formatChange",
+          "kind": "export",
+          "entrypoint": "@virtari-packages/charts-core",
+          "sourceId": "packages/charts-core/src/format.ts"
+        },
+        {
+          "name": "toNumber",
+          "kind": "export",
+          "entrypoint": "@virtari-packages/charts-core",
+          "sourceId": "packages/charts-core/src/format.ts"
+        },
+        {
+          "name": "CHART_MARKS",
+          "kind": "export",
+          "entrypoint": "@virtari-packages/charts-core",
+          "sourceId": "packages/charts-core/src/geometry.ts"
+        },
+        {
+          "name": "Corners",
+          "kind": "type",
+          "entrypoint": "@virtari-packages/charts-core",
+          "sourceId": "packages/charts-core/src/geometry.ts"
+        },
+        {
+          "name": "roundedRect",
+          "kind": "export",
+          "entrypoint": "@virtari-packages/charts-core",
+          "sourceId": "packages/charts-core/src/geometry.ts"
+        },
+        {
+          "name": "WaterfallStep",
+          "kind": "type",
+          "entrypoint": "@virtari-packages/charts-core",
+          "sourceId": "packages/charts-core/src/geometry.ts"
+        },
+        {
+          "name": "toWaterfall",
+          "kind": "export",
+          "entrypoint": "@virtari-packages/charts-core",
+          "sourceId": "packages/charts-core/src/geometry.ts"
+        },
+        {
+          "name": "heatLevel",
+          "kind": "export",
+          "entrypoint": "@virtari-packages/charts-core",
+          "sourceId": "packages/charts-core/src/geometry.ts"
+        },
+        {
+          "name": "funnelPath",
+          "kind": "export",
+          "entrypoint": "@virtari-packages/charts-core",
+          "sourceId": "packages/charts-core/src/geometry.ts"
+        },
+        {
+          "name": "polar",
+          "kind": "export",
+          "entrypoint": "@virtari-packages/charts-core",
+          "sourceId": "packages/charts-core/src/geometry.ts"
+        },
+        {
+          "name": "resolveSankey",
+          "kind": "export",
+          "entrypoint": "@virtari-packages/charts-core",
+          "sourceId": "packages/charts-core/src/geometry.ts"
+        },
+        {
+          "name": "HeatCell",
+          "kind": "type",
+          "entrypoint": "@virtari-packages/charts-core",
+          "sourceId": "packages/charts-core/src/geometry.ts"
+        },
+        {
+          "name": "CalendarDay",
+          "kind": "type",
+          "entrypoint": "@virtari-packages/charts-core",
+          "sourceId": "packages/charts-core/src/geometry.ts"
+        },
+        {
+          "name": "toCalendar",
+          "kind": "export",
+          "entrypoint": "@virtari-packages/charts-core",
+          "sourceId": "packages/charts-core/src/geometry.ts"
+        },
+        {
+          "name": "describeSeries",
+          "kind": "export",
+          "entrypoint": "@virtari-packages/charts-core",
+          "sourceId": "packages/charts-core/src/describe.ts"
+        }
+      ],
+      "externalReexports": [],
+      "sourceIds": [
+        "packages/charts-core/src/describe.ts",
+        "packages/charts-core/src/format.ts",
+        "packages/charts-core/src/geometry.ts",
+        "packages/charts-core/src/index.ts",
+        "packages/charts-core/src/motion.ts",
+        "packages/charts-core/src/types.ts",
+        "packages/charts-core/package.json"
+      ],
+      "exampleIds": [],
+      "guidance": [
+        "Applications rarely import this package. Use react-charts on the web and native-charts in React Native.",
+        "Import toCalendar to turn dated values into the rows, columns, columnLabels and cells of HeatmapChart, and createFormatter to write numbers the way the charts do.",
+        "When building a new chart, take sizes from CHART_MARKS, durations from CHART_MOTION and easing from springEase so it matches the others."
+      ],
+      "pitfalls": [
+        "Functions marked worklet also run on the UI thread in React Native, so they must not call Intl or read outside state."
+      ],
+      "related": [
+        "react-charts",
+        "tokens"
+      ],
+      "skill": "ai/skills/virtari-charts-core/SKILL.md"
+    },
+    {
       "id": "cli",
       "name": "virtari",
       "version": "0.1.9",
@@ -5843,6 +6068,487 @@
       "skill": "ai/skills/virtari-react-carousel/SKILL.md"
     },
     {
+      "id": "react-charts",
+      "name": "@virtari-packages/react-charts",
+      "version": "0.0.0",
+      "category": "display",
+      "description": "Draw 19 animated, accessible chart types on Recharts with one shared legend, tooltip, headline card, table view and color order.",
+      "exports": {
+        ".": {
+          "import": {
+            "types": "./dist/index.d.ts",
+            "default": "./dist/index.js"
+          },
+          "require": {
+            "types": "./dist/index.d.cts",
+            "default": "./dist/index.cjs"
+          }
+        },
+        "./styles": "./dist/Charts.css",
+        "./tokens": "./dist/Charts.tokens.css"
+      },
+      "publicSymbols": [
+        {
+          "name": "LineChart",
+          "kind": "export",
+          "entrypoint": "@virtari-packages/react-charts",
+          "sourceId": "packages/react-charts/src/index.ts"
+        },
+        {
+          "name": "LineChartProps",
+          "kind": "type",
+          "entrypoint": "@virtari-packages/react-charts",
+          "sourceId": "packages/react-charts/src/index.ts"
+        },
+        {
+          "name": "ChartCurve",
+          "kind": "type",
+          "entrypoint": "@virtari-packages/react-charts",
+          "sourceId": "packages/react-charts/src/index.ts"
+        },
+        {
+          "name": "ChartForecast",
+          "kind": "type",
+          "entrypoint": "@virtari-packages/react-charts",
+          "sourceId": "packages/react-charts/src/index.ts"
+        },
+        {
+          "name": "AreaChart",
+          "kind": "export",
+          "entrypoint": "@virtari-packages/react-charts",
+          "sourceId": "packages/react-charts/src/index.ts"
+        },
+        {
+          "name": "AreaChartProps",
+          "kind": "type",
+          "entrypoint": "@virtari-packages/react-charts",
+          "sourceId": "packages/react-charts/src/index.ts"
+        },
+        {
+          "name": "BarChart",
+          "kind": "export",
+          "entrypoint": "@virtari-packages/react-charts",
+          "sourceId": "packages/react-charts/src/index.ts"
+        },
+        {
+          "name": "BarChartProps",
+          "kind": "type",
+          "entrypoint": "@virtari-packages/react-charts",
+          "sourceId": "packages/react-charts/src/index.ts"
+        },
+        {
+          "name": "RangeChart",
+          "kind": "export",
+          "entrypoint": "@virtari-packages/react-charts",
+          "sourceId": "packages/react-charts/src/index.ts"
+        },
+        {
+          "name": "RangeChartProps",
+          "kind": "type",
+          "entrypoint": "@virtari-packages/react-charts",
+          "sourceId": "packages/react-charts/src/index.ts"
+        },
+        {
+          "name": "WaterfallChart",
+          "kind": "export",
+          "entrypoint": "@virtari-packages/react-charts",
+          "sourceId": "packages/react-charts/src/index.ts"
+        },
+        {
+          "name": "WaterfallChartProps",
+          "kind": "type",
+          "entrypoint": "@virtari-packages/react-charts",
+          "sourceId": "packages/react-charts/src/index.ts"
+        },
+        {
+          "name": "CandlestickChart",
+          "kind": "export",
+          "entrypoint": "@virtari-packages/react-charts",
+          "sourceId": "packages/react-charts/src/index.ts"
+        },
+        {
+          "name": "CandlestickChartProps",
+          "kind": "type",
+          "entrypoint": "@virtari-packages/react-charts",
+          "sourceId": "packages/react-charts/src/index.ts"
+        },
+        {
+          "name": "ScatterChart",
+          "kind": "export",
+          "entrypoint": "@virtari-packages/react-charts",
+          "sourceId": "packages/react-charts/src/index.ts"
+        },
+        {
+          "name": "ScatterChartProps",
+          "kind": "type",
+          "entrypoint": "@virtari-packages/react-charts",
+          "sourceId": "packages/react-charts/src/index.ts"
+        },
+        {
+          "name": "LiveChart",
+          "kind": "export",
+          "entrypoint": "@virtari-packages/react-charts",
+          "sourceId": "packages/react-charts/src/index.ts"
+        },
+        {
+          "name": "LiveChartProps",
+          "kind": "type",
+          "entrypoint": "@virtari-packages/react-charts",
+          "sourceId": "packages/react-charts/src/index.ts"
+        },
+        {
+          "name": "Sparkline",
+          "kind": "export",
+          "entrypoint": "@virtari-packages/react-charts",
+          "sourceId": "packages/react-charts/src/index.ts"
+        },
+        {
+          "name": "SparklineProps",
+          "kind": "type",
+          "entrypoint": "@virtari-packages/react-charts",
+          "sourceId": "packages/react-charts/src/index.ts"
+        },
+        {
+          "name": "DonutChart",
+          "kind": "export",
+          "entrypoint": "@virtari-packages/react-charts",
+          "sourceId": "packages/react-charts/src/index.ts"
+        },
+        {
+          "name": "DonutChartProps",
+          "kind": "type",
+          "entrypoint": "@virtari-packages/react-charts",
+          "sourceId": "packages/react-charts/src/index.ts"
+        },
+        {
+          "name": "RingChart",
+          "kind": "export",
+          "entrypoint": "@virtari-packages/react-charts",
+          "sourceId": "packages/react-charts/src/index.ts"
+        },
+        {
+          "name": "RingChartProps",
+          "kind": "type",
+          "entrypoint": "@virtari-packages/react-charts",
+          "sourceId": "packages/react-charts/src/index.ts"
+        },
+        {
+          "name": "GaugeChart",
+          "kind": "export",
+          "entrypoint": "@virtari-packages/react-charts",
+          "sourceId": "packages/react-charts/src/index.ts"
+        },
+        {
+          "name": "GaugeChartProps",
+          "kind": "type",
+          "entrypoint": "@virtari-packages/react-charts",
+          "sourceId": "packages/react-charts/src/index.ts"
+        },
+        {
+          "name": "GaugeZone",
+          "kind": "type",
+          "entrypoint": "@virtari-packages/react-charts",
+          "sourceId": "packages/react-charts/src/index.ts"
+        },
+        {
+          "name": "RadarChart",
+          "kind": "export",
+          "entrypoint": "@virtari-packages/react-charts",
+          "sourceId": "packages/react-charts/src/index.ts"
+        },
+        {
+          "name": "RadarChartProps",
+          "kind": "type",
+          "entrypoint": "@virtari-packages/react-charts",
+          "sourceId": "packages/react-charts/src/index.ts"
+        },
+        {
+          "name": "FunnelChart",
+          "kind": "export",
+          "entrypoint": "@virtari-packages/react-charts",
+          "sourceId": "packages/react-charts/src/index.ts"
+        },
+        {
+          "name": "FunnelChartProps",
+          "kind": "type",
+          "entrypoint": "@virtari-packages/react-charts",
+          "sourceId": "packages/react-charts/src/index.ts"
+        },
+        {
+          "name": "SankeyChart",
+          "kind": "export",
+          "entrypoint": "@virtari-packages/react-charts",
+          "sourceId": "packages/react-charts/src/index.ts"
+        },
+        {
+          "name": "SankeyChartProps",
+          "kind": "type",
+          "entrypoint": "@virtari-packages/react-charts",
+          "sourceId": "packages/react-charts/src/index.ts"
+        },
+        {
+          "name": "TreemapChart",
+          "kind": "export",
+          "entrypoint": "@virtari-packages/react-charts",
+          "sourceId": "packages/react-charts/src/index.ts"
+        },
+        {
+          "name": "TreemapChartProps",
+          "kind": "type",
+          "entrypoint": "@virtari-packages/react-charts",
+          "sourceId": "packages/react-charts/src/index.ts"
+        },
+        {
+          "name": "HeatmapChart",
+          "kind": "export",
+          "entrypoint": "@virtari-packages/react-charts",
+          "sourceId": "packages/react-charts/src/index.ts"
+        },
+        {
+          "name": "HeatmapChartProps",
+          "kind": "type",
+          "entrypoint": "@virtari-packages/react-charts",
+          "sourceId": "packages/react-charts/src/index.ts"
+        },
+        {
+          "name": "StatusChart",
+          "kind": "export",
+          "entrypoint": "@virtari-packages/react-charts",
+          "sourceId": "packages/react-charts/src/index.ts"
+        },
+        {
+          "name": "StatusChartProps",
+          "kind": "type",
+          "entrypoint": "@virtari-packages/react-charts",
+          "sourceId": "packages/react-charts/src/index.ts"
+        },
+        {
+          "name": "StatusPoint",
+          "kind": "type",
+          "entrypoint": "@virtari-packages/react-charts",
+          "sourceId": "packages/react-charts/src/index.ts"
+        },
+        {
+          "name": "StatusLevel",
+          "kind": "type",
+          "entrypoint": "@virtari-packages/react-charts",
+          "sourceId": "packages/react-charts/src/index.ts"
+        },
+        {
+          "name": "RankChart",
+          "kind": "export",
+          "entrypoint": "@virtari-packages/react-charts",
+          "sourceId": "packages/react-charts/src/index.ts"
+        },
+        {
+          "name": "RankChartProps",
+          "kind": "type",
+          "entrypoint": "@virtari-packages/react-charts",
+          "sourceId": "packages/react-charts/src/index.ts"
+        },
+        {
+          "name": "RankItem",
+          "kind": "type",
+          "entrypoint": "@virtari-packages/react-charts",
+          "sourceId": "packages/react-charts/src/index.ts"
+        },
+        {
+          "name": "ChartCard",
+          "kind": "export",
+          "entrypoint": "@virtari-packages/react-charts",
+          "sourceId": "packages/react-charts/src/index.ts"
+        },
+        {
+          "name": "ChartCardProps",
+          "kind": "type",
+          "entrypoint": "@virtari-packages/react-charts",
+          "sourceId": "packages/react-charts/src/index.ts"
+        },
+        {
+          "name": "ChartValue",
+          "kind": "export",
+          "entrypoint": "@virtari-packages/react-charts",
+          "sourceId": "packages/react-charts/src/index.ts"
+        },
+        {
+          "name": "ChartDelta",
+          "kind": "export",
+          "entrypoint": "@virtari-packages/react-charts",
+          "sourceId": "packages/react-charts/src/index.ts"
+        },
+        {
+          "name": "ChartValueProps",
+          "kind": "type",
+          "entrypoint": "@virtari-packages/react-charts",
+          "sourceId": "packages/react-charts/src/index.ts"
+        },
+        {
+          "name": "ChartDeltaProps",
+          "kind": "type",
+          "entrypoint": "@virtari-packages/react-charts",
+          "sourceId": "packages/react-charts/src/index.ts"
+        },
+        {
+          "name": "chartColor",
+          "kind": "export",
+          "entrypoint": "@virtari-packages/react-charts",
+          "sourceId": "packages/react-charts/src/index.ts"
+        },
+        {
+          "name": "ActivePoint",
+          "kind": "type",
+          "entrypoint": "@virtari-packages/react-charts",
+          "sourceId": "packages/react-charts/src/index.ts"
+        },
+        {
+          "name": "ChartBaseProps",
+          "kind": "type",
+          "entrypoint": "@virtari-packages/react-charts",
+          "sourceId": "packages/react-charts/src/index.ts"
+        },
+        {
+          "name": "AxisOptions",
+          "kind": "type",
+          "entrypoint": "@virtari-packages/react-charts",
+          "sourceId": "packages/react-charts/src/index.ts"
+        },
+        {
+          "name": "ChartGoal",
+          "kind": "type",
+          "entrypoint": "@virtari-packages/react-charts",
+          "sourceId": "packages/react-charts/src/index.ts"
+        },
+        {
+          "name": "BarVariant",
+          "kind": "type",
+          "entrypoint": "@virtari-packages/react-charts",
+          "sourceId": "packages/react-charts/src/index.ts"
+        },
+        {
+          "name": "toCalendar",
+          "kind": "export",
+          "entrypoint": "@virtari-packages/react-charts",
+          "sourceId": "packages/react-charts/src/index.ts"
+        },
+        {
+          "name": "CalendarDay",
+          "kind": "type",
+          "entrypoint": "@virtari-packages/react-charts",
+          "sourceId": "packages/react-charts/src/index.ts"
+        },
+        {
+          "name": "ChartColor",
+          "kind": "type",
+          "entrypoint": "@virtari-packages/react-charts",
+          "sourceId": "packages/react-charts/src/index.ts"
+        },
+        {
+          "name": "ChartFormat",
+          "kind": "type",
+          "entrypoint": "@virtari-packages/react-charts",
+          "sourceId": "packages/react-charts/src/index.ts"
+        },
+        {
+          "name": "ChartRow",
+          "kind": "type",
+          "entrypoint": "@virtari-packages/react-charts",
+          "sourceId": "packages/react-charts/src/index.ts"
+        },
+        {
+          "name": "ChartSeries",
+          "kind": "type",
+          "entrypoint": "@virtari-packages/react-charts",
+          "sourceId": "packages/react-charts/src/index.ts"
+        },
+        {
+          "name": "ChartSlice",
+          "kind": "type",
+          "entrypoint": "@virtari-packages/react-charts",
+          "sourceId": "packages/react-charts/src/index.ts"
+        },
+        {
+          "name": "HeatCell",
+          "kind": "type",
+          "entrypoint": "@virtari-packages/react-charts",
+          "sourceId": "packages/react-charts/src/index.ts"
+        },
+        {
+          "name": "SankeyLinkInput",
+          "kind": "type",
+          "entrypoint": "@virtari-packages/react-charts",
+          "sourceId": "packages/react-charts/src/index.ts"
+        },
+        {
+          "name": "SankeyNodeInput",
+          "kind": "type",
+          "entrypoint": "@virtari-packages/react-charts",
+          "sourceId": "packages/react-charts/src/index.ts"
+        }
+      ],
+      "externalReexports": [],
+      "sourceIds": [
+        "packages/react-charts/src/AreaChart.tsx",
+        "packages/react-charts/src/BarChart.tsx",
+        "packages/react-charts/src/CandlestickChart.tsx",
+        "packages/react-charts/src/ChartCard.tsx",
+        "packages/react-charts/src/ChartFrame.tsx",
+        "packages/react-charts/src/Charts.css",
+        "packages/react-charts/src/Charts.tokens.css",
+        "packages/react-charts/src/ChartTooltip.tsx",
+        "packages/react-charts/src/ChartValue.tsx",
+        "packages/react-charts/src/color.ts",
+        "packages/react-charts/src/context.ts",
+        "packages/react-charts/src/DonutChart.tsx",
+        "packages/react-charts/src/FunnelChart.tsx",
+        "packages/react-charts/src/GaugeChart.tsx",
+        "packages/react-charts/src/HeatmapChart.tsx",
+        "packages/react-charts/src/index.ts",
+        "packages/react-charts/src/LineChart.tsx",
+        "packages/react-charts/src/LiveChart.tsx",
+        "packages/react-charts/src/marks.tsx",
+        "packages/react-charts/src/parts.tsx",
+        "packages/react-charts/src/RadarChart.tsx",
+        "packages/react-charts/src/RangeChart.tsx",
+        "packages/react-charts/src/RankChart.tsx",
+        "packages/react-charts/src/RingChart.tsx",
+        "packages/react-charts/src/SankeyChart.tsx",
+        "packages/react-charts/src/ScatterChart.tsx",
+        "packages/react-charts/src/Sparkline.tsx",
+        "packages/react-charts/src/spring.ts",
+        "packages/react-charts/src/StatusChart.tsx",
+        "packages/react-charts/src/TreemapChart.tsx",
+        "packages/react-charts/src/useWidth.ts",
+        "packages/react-charts/src/WaterfallChart.tsx",
+        "packages/react-charts/package.json"
+      ],
+      "exampleIds": [],
+      "guidance": [
+        "Pick by question: LineChart for change over time, AreaChart for parts over time, BarChart for comparing, RankChart for a ranking that reorders, RangeChart for spread, CandlestickChart for prices, WaterfallChart for steps between two totals, DonutChart for up to five parts, TreemapChart for many, RingChart and GaugeChart for progress, FunnelChart for drop-off, SankeyChart for flows, ScatterChart for two measures, HeatmapChart for busy times or a calendar, StatusChart for uptime, LiveChart for streaming data, RadarChart for profiles, Sparkline beside a number.",
+        "Wrap a chart in ChartCard with title, and optionally value, change, caption and format. The card names the chart, its headline follows the pointer, and it brings the table view. Outside a card pass label to the chart.",
+        "Row charts take data, x (the field with the label) and series as [{ key, label }]. Leave color out so slots 1, 2, 3 are assigned in order. Set color only to positive, negative or neutral, or to keep one entity the same color across charts.",
+        "Set format to number, compact, percent, Intl options such as { currency: 'USD' }, or a function. The same format is used by the axis, tooltip, table and spoken summary.",
+        "Mark last year or a plan with { color: 'neutral', dashed: true }. LineChart takes forecast ({ from, low, high }) and goal, and measure lets people drag across the plot to compare two points.",
+        "Import @virtari-packages/react-charts/styles once. Install react-is with the same version as react, because Recharts needs it.",
+        "docs/charts.md has the full rules, sizes and color values. React Native uses the same names and props from @virtari-packages/native-charts."
+      ],
+      "pitfalls": [
+        "Never draw two units on two value axes. Use two charts.",
+        "Never cycle or generate a ninth color. Group the rest as Other.",
+        "Keep data, series and handlers stable between renders (module constants or useMemo); new arrays on every render restart the update animation.",
+        "LiveChart needs a value in x that is unique to each row, and new rows appended at the end. Give interval the real pace of the data.",
+        "FunnelChart, DonutChart, RingChart and TreemapChart take slices as { key, label, value }, not rows.",
+        "Charts draw in the browser. Server rendering outputs the frame, legend and summary without marks."
+      ],
+      "related": [
+        "charts-core",
+        "react-card",
+        "react-segmented-control",
+        "react-data-table",
+        "tokens"
+      ],
+      "skill": "ai/skills/virtari-react-charts/SKILL.md"
+    },
+    {
       "id": "react-checkbox",
       "name": "@virtari-packages/react-checkbox",
       "version": "1.1.0",
@@ -6432,6 +7138,8 @@
         "carousel/9",
         "carousel/10",
         "carousel/11",
+        "charts/1",
+        "charts/2",
         "checkbox/1",
         "checkbox/2",
         "checkbox/3",
@@ -46403,6 +47111,282 @@
       "category": "component",
       "sourceId": "packages/react-carousel/src/Carousel.tokens.css",
       "line": 143
+    },
+    {
+      "id": "packages/react-charts/src/Charts.css:5:5",
+      "name": "--_chart-surface",
+      "value": "var(--chart-surface)",
+      "selector": ".vds-chart",
+      "conditions": [
+        "@layer design-system.components"
+      ],
+      "category": "component",
+      "sourceId": "packages/react-charts/src/Charts.css",
+      "line": 5
+    },
+    {
+      "id": "packages/react-charts/src/Charts.css:440:5",
+      "name": "--_status-ok",
+      "value": "var(--vds-color-chart-positive)",
+      "selector": ".vds-chart[data-kind=\"status\"]",
+      "conditions": [
+        "@layer design-system.components"
+      ],
+      "category": "component",
+      "sourceId": "packages/react-charts/src/Charts.css",
+      "line": 440
+    },
+    {
+      "id": "packages/react-charts/src/Charts.css:441:5",
+      "name": "--_status-warning",
+      "value": "var(--vds-color-chart-6)",
+      "selector": ".vds-chart[data-kind=\"status\"]",
+      "conditions": [
+        "@layer design-system.components"
+      ],
+      "category": "component",
+      "sourceId": "packages/react-charts/src/Charts.css",
+      "line": 441
+    },
+    {
+      "id": "packages/react-charts/src/Charts.css:442:5",
+      "name": "--_status-down",
+      "value": "var(--vds-color-chart-negative)",
+      "selector": ".vds-chart[data-kind=\"status\"]",
+      "conditions": [
+        "@layer design-system.components"
+      ],
+      "category": "component",
+      "sourceId": "packages/react-charts/src/Charts.css",
+      "line": 442
+    },
+    {
+      "id": "packages/react-charts/src/Charts.css:443:5",
+      "name": "--_status-none",
+      "value": "var(--vds-color-chart-track)",
+      "selector": ".vds-chart[data-kind=\"status\"]",
+      "conditions": [
+        "@layer design-system.components"
+      ],
+      "category": "component",
+      "sourceId": "packages/react-charts/src/Charts.css",
+      "line": 443
+    },
+    {
+      "id": "packages/react-charts/src/Charts.tokens.css:8:5",
+      "name": "--chart-surface",
+      "value": "var(--vds-surface-bg, #fff)",
+      "selector": ".vds-chart,\n  .vds-chart-card,\n  .vds-chart-spark,\n  .vds-chart-headline,\n  .vds-chart-live",
+      "conditions": [
+        "@layer design-system.components"
+      ],
+      "category": "component",
+      "sourceId": "packages/react-charts/src/Charts.tokens.css",
+      "line": 8
+    },
+    {
+      "id": "packages/react-charts/src/Charts.tokens.css:10:5",
+      "name": "--chart-text",
+      "value": "var(--vds-color-text)",
+      "selector": ".vds-chart,\n  .vds-chart-card,\n  .vds-chart-spark,\n  .vds-chart-headline,\n  .vds-chart-live",
+      "conditions": [
+        "@layer design-system.components"
+      ],
+      "category": "component",
+      "sourceId": "packages/react-charts/src/Charts.tokens.css",
+      "line": 10
+    },
+    {
+      "id": "packages/react-charts/src/Charts.tokens.css:11:5",
+      "name": "--chart-text-muted",
+      "value": "var(--vds-color-text-muted)",
+      "selector": ".vds-chart,\n  .vds-chart-card,\n  .vds-chart-spark,\n  .vds-chart-headline,\n  .vds-chart-live",
+      "conditions": [
+        "@layer design-system.components"
+      ],
+      "category": "component",
+      "sourceId": "packages/react-charts/src/Charts.tokens.css",
+      "line": 11
+    },
+    {
+      "id": "packages/react-charts/src/Charts.tokens.css:12:5",
+      "name": "--chart-font-size",
+      "value": "var(--vds-text-xs, 0.75rem)",
+      "selector": ".vds-chart,\n  .vds-chart-card,\n  .vds-chart-spark,\n  .vds-chart-headline,\n  .vds-chart-live",
+      "conditions": [
+        "@layer design-system.components"
+      ],
+      "category": "component",
+      "sourceId": "packages/react-charts/src/Charts.tokens.css",
+      "line": 12
+    },
+    {
+      "id": "packages/react-charts/src/Charts.tokens.css:13:5",
+      "name": "--chart-legend-font-size",
+      "value": "var(--vds-text-sm, 0.875rem)",
+      "selector": ".vds-chart,\n  .vds-chart-card,\n  .vds-chart-spark,\n  .vds-chart-headline,\n  .vds-chart-live",
+      "conditions": [
+        "@layer design-system.components"
+      ],
+      "category": "component",
+      "sourceId": "packages/react-charts/src/Charts.tokens.css",
+      "line": 13
+    },
+    {
+      "id": "packages/react-charts/src/Charts.tokens.css:14:5",
+      "name": "--chart-headline-size",
+      "value": "var(--vds-text-3xl, 1.875rem)",
+      "selector": ".vds-chart,\n  .vds-chart-card,\n  .vds-chart-spark,\n  .vds-chart-headline,\n  .vds-chart-live",
+      "conditions": [
+        "@layer design-system.components"
+      ],
+      "category": "component",
+      "sourceId": "packages/react-charts/src/Charts.tokens.css",
+      "line": 14
+    },
+    {
+      "id": "packages/react-charts/src/Charts.tokens.css:15:5",
+      "name": "--chart-gap",
+      "value": "var(--vds-space-4, 1rem)",
+      "selector": ".vds-chart,\n  .vds-chart-card,\n  .vds-chart-spark,\n  .vds-chart-headline,\n  .vds-chart-live",
+      "conditions": [
+        "@layer design-system.components"
+      ],
+      "category": "component",
+      "sourceId": "packages/react-charts/src/Charts.tokens.css",
+      "line": 15
+    },
+    {
+      "id": "packages/react-charts/src/Charts.tokens.css:17:5",
+      "name": "--chart-tip-bg",
+      "value": "var(--vds-overlay-bg)",
+      "selector": ".vds-chart,\n  .vds-chart-card,\n  .vds-chart-spark,\n  .vds-chart-headline,\n  .vds-chart-live",
+      "conditions": [
+        "@layer design-system.components"
+      ],
+      "category": "component",
+      "sourceId": "packages/react-charts/src/Charts.tokens.css",
+      "line": 17
+    },
+    {
+      "id": "packages/react-charts/src/Charts.tokens.css:18:5",
+      "name": "--chart-tip-border",
+      "value": "var(--vds-overlay-border, var(--vds-color-border))",
+      "selector": ".vds-chart,\n  .vds-chart-card,\n  .vds-chart-spark,\n  .vds-chart-headline,\n  .vds-chart-live",
+      "conditions": [
+        "@layer design-system.components"
+      ],
+      "category": "component",
+      "sourceId": "packages/react-charts/src/Charts.tokens.css",
+      "line": 18
+    },
+    {
+      "id": "packages/react-charts/src/Charts.tokens.css:19:5",
+      "name": "--chart-tip-shadow",
+      "value": "var(--vds-overlay-shadow)",
+      "selector": ".vds-chart,\n  .vds-chart-card,\n  .vds-chart-spark,\n  .vds-chart-headline,\n  .vds-chart-live",
+      "conditions": [
+        "@layer design-system.components"
+      ],
+      "category": "component",
+      "sourceId": "packages/react-charts/src/Charts.tokens.css",
+      "line": 19
+    },
+    {
+      "id": "packages/react-charts/src/Charts.tokens.css:20:5",
+      "name": "--chart-tip-backdrop",
+      "value": "var(--vds-overlay-backdrop, none)",
+      "selector": ".vds-chart,\n  .vds-chart-card,\n  .vds-chart-spark,\n  .vds-chart-headline,\n  .vds-chart-live",
+      "conditions": [
+        "@layer design-system.components"
+      ],
+      "category": "component",
+      "sourceId": "packages/react-charts/src/Charts.tokens.css",
+      "line": 20
+    },
+    {
+      "id": "packages/react-charts/src/Charts.tokens.css:21:5",
+      "name": "--chart-tip-radius",
+      "value": "var(--vds-radius-control, 0.75rem)",
+      "selector": ".vds-chart,\n  .vds-chart-card,\n  .vds-chart-spark,\n  .vds-chart-headline,\n  .vds-chart-live",
+      "conditions": [
+        "@layer design-system.components"
+      ],
+      "category": "component",
+      "sourceId": "packages/react-charts/src/Charts.tokens.css",
+      "line": 21
+    },
+    {
+      "id": "packages/react-charts/src/Charts.tokens.css:24:5",
+      "name": "--chart-glide",
+      "value": "var(--vds-spring-quick-duration, 250ms) var(--vds-ease-fluid, cubic-bezier(0.22, 1, 0.36, 1))",
+      "selector": ".vds-chart,\n  .vds-chart-card,\n  .vds-chart-spark,\n  .vds-chart-headline,\n  .vds-chart-live",
+      "conditions": [
+        "@layer design-system.components"
+      ],
+      "category": "component",
+      "sourceId": "packages/react-charts/src/Charts.tokens.css",
+      "line": 24
+    },
+    {
+      "id": "packages/react-charts/src/Charts.tokens.css:25:5",
+      "name": "--chart-land",
+      "value": "var(--vds-spring-settle-duration, 460ms) var(--vds-spring-settle, cubic-bezier(0.32, 0.72, 0, 1))",
+      "selector": ".vds-chart,\n  .vds-chart-card,\n  .vds-chart-spark,\n  .vds-chart-headline,\n  .vds-chart-live",
+      "conditions": [
+        "@layer design-system.components"
+      ],
+      "category": "component",
+      "sourceId": "packages/react-charts/src/Charts.tokens.css",
+      "line": 25
+    },
+    {
+      "id": "packages/react-charts/src/Charts.tokens.css:26:5",
+      "name": "--chart-pop",
+      "value": "var(--vds-spring-bud-duration, 680ms) var(--vds-spring-bud, cubic-bezier(0.32, 0.72, 0, 1))",
+      "selector": ".vds-chart,\n  .vds-chart-card,\n  .vds-chart-spark,\n  .vds-chart-headline,\n  .vds-chart-live",
+      "conditions": [
+        "@layer design-system.components"
+      ],
+      "category": "component",
+      "sourceId": "packages/react-charts/src/Charts.tokens.css",
+      "line": 26
+    },
+    {
+      "id": "packages/react-charts/src/Charts.tokens.css:27:5",
+      "name": "--chart-fade",
+      "value": "var(--vds-transition-base, 200ms ease-out)",
+      "selector": ".vds-chart,\n  .vds-chart-card,\n  .vds-chart-spark,\n  .vds-chart-headline,\n  .vds-chart-live",
+      "conditions": [
+        "@layer design-system.components"
+      ],
+      "category": "component",
+      "sourceId": "packages/react-charts/src/Charts.tokens.css",
+      "line": 27
+    },
+    {
+      "id": "packages/react-charts/src/Charts.tokens.css:29:5",
+      "name": "--chart-dim",
+      "value": "0.22",
+      "selector": ".vds-chart,\n  .vds-chart-card,\n  .vds-chart-spark,\n  .vds-chart-headline,\n  .vds-chart-live",
+      "conditions": [
+        "@layer design-system.components"
+      ],
+      "category": "component",
+      "sourceId": "packages/react-charts/src/Charts.tokens.css",
+      "line": 29
+    },
+    {
+      "id": "packages/react-charts/src/Charts.tokens.css:30:5",
+      "name": "--chart-rank-row",
+      "value": "2.75rem",
+      "selector": ".vds-chart,\n  .vds-chart-card,\n  .vds-chart-spark,\n  .vds-chart-headline,\n  .vds-chart-live",
+      "conditions": [
+        "@layer design-system.components"
+      ],
+      "category": "component",
+      "sourceId": "packages/react-charts/src/Charts.tokens.css",
+      "line": 30
     },
     {
       "id": "packages/react-checkbox/src/Checkbox.css:30:5",
@@ -98302,9 +99286,81 @@
       "line": 74
     },
     {
-      "id": "packages/tokens/src/colors/semantic/data-viz.css:24:5",
+      "id": "packages/tokens/src/colors/semantic/data-viz.css:18:5",
       "name": "--vds-color-chart-1",
       "value": "var(--vds-color-primary-9)",
+      "selector": ":where(:root, [data-theme], [data-brand])",
+      "conditions": [
+        "@layer tokens"
+      ],
+      "category": "colors",
+      "sourceId": "packages/tokens/src/colors/semantic/data-viz.css",
+      "line": 18
+    },
+    {
+      "id": "packages/tokens/src/colors/semantic/data-viz.css:19:5",
+      "name": "--vds-color-chart-2",
+      "value": "oklch(0.617 0.110 181)",
+      "selector": ":where(:root, [data-theme], [data-brand])",
+      "conditions": [
+        "@layer tokens"
+      ],
+      "category": "colors",
+      "sourceId": "packages/tokens/src/colors/semantic/data-viz.css",
+      "line": 19
+    },
+    {
+      "id": "packages/tokens/src/colors/semantic/data-viz.css:20:5",
+      "name": "--vds-color-chart-3",
+      "value": "oklch(0.601 0.174 44)",
+      "selector": ":where(:root, [data-theme], [data-brand])",
+      "conditions": [
+        "@layer tokens"
+      ],
+      "category": "colors",
+      "sourceId": "packages/tokens/src/colors/semantic/data-viz.css",
+      "line": 20
+    },
+    {
+      "id": "packages/tokens/src/colors/semantic/data-viz.css:21:5",
+      "name": "--vds-color-chart-4",
+      "value": "oklch(0.500 0.210 345)",
+      "selector": ":where(:root, [data-theme], [data-brand])",
+      "conditions": [
+        "@layer tokens"
+      ],
+      "category": "colors",
+      "sourceId": "packages/tokens/src/colors/semantic/data-viz.css",
+      "line": 21
+    },
+    {
+      "id": "packages/tokens/src/colors/semantic/data-viz.css:22:5",
+      "name": "--vds-color-chart-5",
+      "value": "oklch(0.616 0.134 238)",
+      "selector": ":where(:root, [data-theme], [data-brand])",
+      "conditions": [
+        "@layer tokens"
+      ],
+      "category": "colors",
+      "sourceId": "packages/tokens/src/colors/semantic/data-viz.css",
+      "line": 22
+    },
+    {
+      "id": "packages/tokens/src/colors/semantic/data-viz.css:23:5",
+      "name": "--vds-color-chart-6",
+      "value": "oklch(0.655 0.134 79)",
+      "selector": ":where(:root, [data-theme], [data-brand])",
+      "conditions": [
+        "@layer tokens"
+      ],
+      "category": "colors",
+      "sourceId": "packages/tokens/src/colors/semantic/data-viz.css",
+      "line": 23
+    },
+    {
+      "id": "packages/tokens/src/colors/semantic/data-viz.css:24:5",
+      "name": "--vds-color-chart-7",
+      "value": "oklch(0.654 0.206 295)",
       "selector": ":where(:root, [data-theme], [data-brand])",
       "conditions": [
         "@layer tokens"
@@ -98315,8 +99371,8 @@
     },
     {
       "id": "packages/tokens/src/colors/semantic/data-viz.css:25:5",
-      "name": "--vds-color-chart-2",
-      "value": "var(--vds-color-success-9)",
+      "name": "--vds-color-chart-8",
+      "value": "oklch(0.542 0.178 141)",
       "selector": ":where(:root, [data-theme], [data-brand])",
       "conditions": [
         "@layer tokens"
@@ -98326,33 +99382,9 @@
       "line": 25
     },
     {
-      "id": "packages/tokens/src/colors/semantic/data-viz.css:26:5",
-      "name": "--vds-color-chart-3",
-      "value": "var(--vds-color-accent-9)",
-      "selector": ":where(:root, [data-theme], [data-brand])",
-      "conditions": [
-        "@layer tokens"
-      ],
-      "category": "colors",
-      "sourceId": "packages/tokens/src/colors/semantic/data-viz.css",
-      "line": 26
-    },
-    {
-      "id": "packages/tokens/src/colors/semantic/data-viz.css:27:5",
-      "name": "--vds-color-chart-5",
-      "value": "var(--vds-color-info-9)",
-      "selector": ":where(:root, [data-theme], [data-brand])",
-      "conditions": [
-        "@layer tokens"
-      ],
-      "category": "colors",
-      "sourceId": "packages/tokens/src/colors/semantic/data-viz.css",
-      "line": 27
-    },
-    {
       "id": "packages/tokens/src/colors/semantic/data-viz.css:28:5",
-      "name": "--vds-color-chart-6",
-      "value": "var(--vds-color-danger-9)",
+      "name": "--vds-color-chart-scale-0",
+      "value": "var(--vds-color-neutral-a3)",
       "selector": ":where(:root, [data-theme], [data-brand])",
       "conditions": [
         "@layer tokens"
@@ -98362,9 +99394,33 @@
       "line": 28
     },
     {
+      "id": "packages/tokens/src/colors/semantic/data-viz.css:29:5",
+      "name": "--vds-color-chart-scale-1",
+      "value": "var(--vds-color-primary-5)",
+      "selector": ":where(:root, [data-theme], [data-brand])",
+      "conditions": [
+        "@layer tokens"
+      ],
+      "category": "colors",
+      "sourceId": "packages/tokens/src/colors/semantic/data-viz.css",
+      "line": 29
+    },
+    {
+      "id": "packages/tokens/src/colors/semantic/data-viz.css:30:5",
+      "name": "--vds-color-chart-scale-2",
+      "value": "var(--vds-color-primary-7)",
+      "selector": ":where(:root, [data-theme], [data-brand])",
+      "conditions": [
+        "@layer tokens"
+      ],
+      "category": "colors",
+      "sourceId": "packages/tokens/src/colors/semantic/data-viz.css",
+      "line": 30
+    },
+    {
       "id": "packages/tokens/src/colors/semantic/data-viz.css:31:5",
-      "name": "--vds-color-chart-4",
-      "value": "oklch(0.560 0.185 300)",
+      "name": "--vds-color-chart-scale-3",
+      "value": "var(--vds-color-primary-8)",
       "selector": ":where(:root, [data-theme], [data-brand])",
       "conditions": [
         "@layer tokens"
@@ -98375,8 +99431,8 @@
     },
     {
       "id": "packages/tokens/src/colors/semantic/data-viz.css:32:5",
-      "name": "--vds-color-chart-7",
-      "value": "oklch(0.620 0.105 185)",
+      "name": "--vds-color-chart-scale-4",
+      "value": "var(--vds-color-primary-9)",
       "selector": ":where(:root, [data-theme], [data-brand])",
       "conditions": [
         "@layer tokens"
@@ -98387,8 +99443,8 @@
     },
     {
       "id": "packages/tokens/src/colors/semantic/data-viz.css:33:5",
-      "name": "--vds-color-chart-8",
-      "value": "oklch(0.780 0.150 95)",
+      "name": "--vds-color-chart-scale-5",
+      "value": "var(--vds-color-primary-11)",
       "selector": ":where(:root, [data-theme], [data-brand])",
       "conditions": [
         "@layer tokens"
@@ -98398,10 +99454,46 @@
       "line": 33
     },
     {
+      "id": "packages/tokens/src/colors/semantic/data-viz.css:36:5",
+      "name": "--vds-color-chart-positive",
+      "value": "var(--vds-color-success-9)",
+      "selector": ":where(:root, [data-theme], [data-brand])",
+      "conditions": [
+        "@layer tokens"
+      ],
+      "category": "colors",
+      "sourceId": "packages/tokens/src/colors/semantic/data-viz.css",
+      "line": 36
+    },
+    {
+      "id": "packages/tokens/src/colors/semantic/data-viz.css:37:5",
+      "name": "--vds-color-chart-negative",
+      "value": "var(--vds-color-danger-9)",
+      "selector": ":where(:root, [data-theme], [data-brand])",
+      "conditions": [
+        "@layer tokens"
+      ],
+      "category": "colors",
+      "sourceId": "packages/tokens/src/colors/semantic/data-viz.css",
+      "line": 37
+    },
+    {
+      "id": "packages/tokens/src/colors/semantic/data-viz.css:38:5",
+      "name": "--vds-color-chart-neutral",
+      "value": "var(--vds-color-neutral-9)",
+      "selector": ":where(:root, [data-theme], [data-brand])",
+      "conditions": [
+        "@layer tokens"
+      ],
+      "category": "colors",
+      "sourceId": "packages/tokens/src/colors/semantic/data-viz.css",
+      "line": 38
+    },
+    {
       "id": "packages/tokens/src/colors/semantic/data-viz.css:39:5",
-      "name": "--vds-color-chart-4",
-      "value": "oklch(0.640 0.180 300)",
-      "selector": "[data-theme=\"dark\"],\n  [data-theme=\"dark-oled\"]",
+      "name": "--vds-color-chart-grid",
+      "value": "var(--vds-color-neutral-a3)",
+      "selector": ":where(:root, [data-theme], [data-brand])",
       "conditions": [
         "@layer tokens"
       ],
@@ -98411,9 +99503,9 @@
     },
     {
       "id": "packages/tokens/src/colors/semantic/data-viz.css:40:5",
-      "name": "--vds-color-chart-7",
-      "value": "oklch(0.690 0.100 185)",
-      "selector": "[data-theme=\"dark\"],\n  [data-theme=\"dark-oled\"]",
+      "name": "--vds-color-chart-track",
+      "value": "var(--vds-color-neutral-a3)",
+      "selector": ":where(:root, [data-theme], [data-brand])",
       "conditions": [
         "@layer tokens"
       ],
@@ -98422,22 +99514,34 @@
       "line": 40
     },
     {
-      "id": "packages/tokens/src/colors/semantic/data-viz.css:41:5",
-      "name": "--vds-color-chart-8",
-      "value": "oklch(0.820 0.150 95)",
+      "id": "packages/tokens/src/colors/semantic/data-viz.css:45:5",
+      "name": "--vds-color-chart-1",
+      "value": "var(--vds-color-primary-10)",
       "selector": "[data-theme=\"dark\"],\n  [data-theme=\"dark-oled\"]",
       "conditions": [
         "@layer tokens"
       ],
       "category": "colors",
       "sourceId": "packages/tokens/src/colors/semantic/data-viz.css",
-      "line": 41
+      "line": 45
+    },
+    {
+      "id": "packages/tokens/src/colors/semantic/data-viz.css:46:5",
+      "name": "--vds-color-chart-2",
+      "value": "oklch(0.700 0.134 171)",
+      "selector": "[data-theme=\"dark\"],\n  [data-theme=\"dark-oled\"]",
+      "conditions": [
+        "@layer tokens"
+      ],
+      "category": "colors",
+      "sourceId": "packages/tokens/src/colors/semantic/data-viz.css",
+      "line": 46
     },
     {
       "id": "packages/tokens/src/colors/semantic/data-viz.css:47:5",
-      "name": "--vds-color-chart-1-muted",
-      "value": "color-mix(in oklch, var(--vds-color-chart-1) 30%, transparent)",
-      "selector": ":root,\n  [data-theme]",
+      "name": "--vds-color-chart-3",
+      "value": "oklch(0.700 0.174 54)",
+      "selector": "[data-theme=\"dark\"],\n  [data-theme=\"dark-oled\"]",
       "conditions": [
         "@layer tokens"
       ],
@@ -98447,9 +99551,9 @@
     },
     {
       "id": "packages/tokens/src/colors/semantic/data-viz.css:48:5",
-      "name": "--vds-color-chart-2-muted",
-      "value": "color-mix(in oklch, var(--vds-color-chart-2) 30%, transparent)",
-      "selector": ":root,\n  [data-theme]",
+      "name": "--vds-color-chart-4",
+      "value": "oklch(0.576 0.210 353)",
+      "selector": "[data-theme=\"dark\"],\n  [data-theme=\"dark-oled\"]",
       "conditions": [
         "@layer tokens"
       ],
@@ -98459,9 +99563,9 @@
     },
     {
       "id": "packages/tokens/src/colors/semantic/data-viz.css:49:5",
-      "name": "--vds-color-chart-3-muted",
-      "value": "color-mix(in oklch, var(--vds-color-chart-3) 30%, transparent)",
-      "selector": ":root,\n  [data-theme]",
+      "name": "--vds-color-chart-5",
+      "value": "oklch(0.700 0.130 225)",
+      "selector": "[data-theme=\"dark\"],\n  [data-theme=\"dark-oled\"]",
       "conditions": [
         "@layer tokens"
       ],
@@ -98471,9 +99575,9 @@
     },
     {
       "id": "packages/tokens/src/colors/semantic/data-viz.css:50:5",
-      "name": "--vds-color-chart-4-muted",
-      "value": "color-mix(in oklch, var(--vds-color-chart-4) 30%, transparent)",
-      "selector": ":root,\n  [data-theme]",
+      "name": "--vds-color-chart-6",
+      "value": "oklch(0.603 0.122 82)",
+      "selector": "[data-theme=\"dark\"],\n  [data-theme=\"dark-oled\"]",
       "conditions": [
         "@layer tokens"
       ],
@@ -98483,9 +99587,9 @@
     },
     {
       "id": "packages/tokens/src/colors/semantic/data-viz.css:51:5",
-      "name": "--vds-color-chart-5-muted",
-      "value": "color-mix(in oklch, var(--vds-color-chart-5) 30%, transparent)",
-      "selector": ":root,\n  [data-theme]",
+      "name": "--vds-color-chart-7",
+      "value": "oklch(0.595 0.210 305)",
+      "selector": "[data-theme=\"dark\"],\n  [data-theme=\"dark-oled\"]",
       "conditions": [
         "@layer tokens"
       ],
@@ -98495,9 +99599,9 @@
     },
     {
       "id": "packages/tokens/src/colors/semantic/data-viz.css:52:5",
-      "name": "--vds-color-chart-6-muted",
-      "value": "color-mix(in oklch, var(--vds-color-chart-6) 30%, transparent)",
-      "selector": ":root,\n  [data-theme]",
+      "name": "--vds-color-chart-8",
+      "value": "oklch(0.660 0.202 138)",
+      "selector": "[data-theme=\"dark\"],\n  [data-theme=\"dark-oled\"]",
       "conditions": [
         "@layer tokens"
       ],
@@ -98506,22 +99610,10 @@
       "line": 52
     },
     {
-      "id": "packages/tokens/src/colors/semantic/data-viz.css:53:5",
-      "name": "--vds-color-chart-7-muted",
-      "value": "color-mix(in oklch, var(--vds-color-chart-7) 30%, transparent)",
-      "selector": ":root,\n  [data-theme]",
-      "conditions": [
-        "@layer tokens"
-      ],
-      "category": "colors",
-      "sourceId": "packages/tokens/src/colors/semantic/data-viz.css",
-      "line": 53
-    },
-    {
       "id": "packages/tokens/src/colors/semantic/data-viz.css:54:5",
-      "name": "--vds-color-chart-8-muted",
-      "value": "color-mix(in oklch, var(--vds-color-chart-8) 30%, transparent)",
-      "selector": ":root,\n  [data-theme]",
+      "name": "--vds-color-chart-scale-1",
+      "value": "var(--vds-color-primary-6)",
+      "selector": "[data-theme=\"dark\"],\n  [data-theme=\"dark-oled\"]",
       "conditions": [
         "@layer tokens"
       ],
@@ -98530,10 +99622,34 @@
       "line": 54
     },
     {
+      "id": "packages/tokens/src/colors/semantic/data-viz.css:55:5",
+      "name": "--vds-color-chart-scale-2",
+      "value": "var(--vds-color-primary-7)",
+      "selector": "[data-theme=\"dark\"],\n  [data-theme=\"dark-oled\"]",
+      "conditions": [
+        "@layer tokens"
+      ],
+      "category": "colors",
+      "sourceId": "packages/tokens/src/colors/semantic/data-viz.css",
+      "line": 55
+    },
+    {
+      "id": "packages/tokens/src/colors/semantic/data-viz.css:56:5",
+      "name": "--vds-color-chart-scale-3",
+      "value": "var(--vds-color-primary-8)",
+      "selector": "[data-theme=\"dark\"],\n  [data-theme=\"dark-oled\"]",
+      "conditions": [
+        "@layer tokens"
+      ],
+      "category": "colors",
+      "sourceId": "packages/tokens/src/colors/semantic/data-viz.css",
+      "line": 56
+    },
+    {
       "id": "packages/tokens/src/colors/semantic/data-viz.css:57:5",
-      "name": "--vds-color-chart-1-strong",
-      "value": "color-mix(in oklch, var(--vds-color-chart-1), black 15%)",
-      "selector": ":root,\n  [data-theme]",
+      "name": "--vds-color-chart-scale-4",
+      "value": "var(--vds-color-primary-10)",
+      "selector": "[data-theme=\"dark\"],\n  [data-theme=\"dark-oled\"]",
       "conditions": [
         "@layer tokens"
       ],
@@ -98543,9 +99659,9 @@
     },
     {
       "id": "packages/tokens/src/colors/semantic/data-viz.css:58:5",
-      "name": "--vds-color-chart-2-strong",
-      "value": "color-mix(in oklch, var(--vds-color-chart-2), black 15%)",
-      "selector": ":root,\n  [data-theme]",
+      "name": "--vds-color-chart-scale-5",
+      "value": "var(--vds-color-primary-11)",
+      "selector": "[data-theme=\"dark\"],\n  [data-theme=\"dark-oled\"]",
       "conditions": [
         "@layer tokens"
       ],
@@ -98554,69 +99670,9 @@
       "line": 58
     },
     {
-      "id": "packages/tokens/src/colors/semantic/data-viz.css:59:5",
-      "name": "--vds-color-chart-3-strong",
-      "value": "color-mix(in oklch, var(--vds-color-chart-3), black 15%)",
-      "selector": ":root,\n  [data-theme]",
-      "conditions": [
-        "@layer tokens"
-      ],
-      "category": "colors",
-      "sourceId": "packages/tokens/src/colors/semantic/data-viz.css",
-      "line": 59
-    },
-    {
-      "id": "packages/tokens/src/colors/semantic/data-viz.css:60:5",
-      "name": "--vds-color-chart-4-strong",
-      "value": "color-mix(in oklch, var(--vds-color-chart-4), black 15%)",
-      "selector": ":root,\n  [data-theme]",
-      "conditions": [
-        "@layer tokens"
-      ],
-      "category": "colors",
-      "sourceId": "packages/tokens/src/colors/semantic/data-viz.css",
-      "line": 60
-    },
-    {
-      "id": "packages/tokens/src/colors/semantic/data-viz.css:61:5",
-      "name": "--vds-color-chart-5-strong",
-      "value": "color-mix(in oklch, var(--vds-color-chart-5), black 15%)",
-      "selector": ":root,\n  [data-theme]",
-      "conditions": [
-        "@layer tokens"
-      ],
-      "category": "colors",
-      "sourceId": "packages/tokens/src/colors/semantic/data-viz.css",
-      "line": 61
-    },
-    {
-      "id": "packages/tokens/src/colors/semantic/data-viz.css:62:5",
-      "name": "--vds-color-chart-6-strong",
-      "value": "color-mix(in oklch, var(--vds-color-chart-6), black 15%)",
-      "selector": ":root,\n  [data-theme]",
-      "conditions": [
-        "@layer tokens"
-      ],
-      "category": "colors",
-      "sourceId": "packages/tokens/src/colors/semantic/data-viz.css",
-      "line": 62
-    },
-    {
-      "id": "packages/tokens/src/colors/semantic/data-viz.css:63:5",
-      "name": "--vds-color-chart-7-strong",
-      "value": "color-mix(in oklch, var(--vds-color-chart-7), black 15%)",
-      "selector": ":root,\n  [data-theme]",
-      "conditions": [
-        "@layer tokens"
-      ],
-      "category": "colors",
-      "sourceId": "packages/tokens/src/colors/semantic/data-viz.css",
-      "line": 63
-    },
-    {
       "id": "packages/tokens/src/colors/semantic/data-viz.css:64:5",
-      "name": "--vds-color-chart-8-strong",
-      "value": "color-mix(in oklch, var(--vds-color-chart-8), black 15%)",
+      "name": "--vds-color-chart-1-muted",
+      "value": "color-mix(in oklch, var(--vds-color-chart-1) 30%, transparent)",
       "selector": ":root,\n  [data-theme]",
       "conditions": [
         "@layer tokens"
@@ -98626,10 +99682,58 @@
       "line": 64
     },
     {
+      "id": "packages/tokens/src/colors/semantic/data-viz.css:65:5",
+      "name": "--vds-color-chart-2-muted",
+      "value": "color-mix(in oklch, var(--vds-color-chart-2) 30%, transparent)",
+      "selector": ":root,\n  [data-theme]",
+      "conditions": [
+        "@layer tokens"
+      ],
+      "category": "colors",
+      "sourceId": "packages/tokens/src/colors/semantic/data-viz.css",
+      "line": 65
+    },
+    {
+      "id": "packages/tokens/src/colors/semantic/data-viz.css:66:5",
+      "name": "--vds-color-chart-3-muted",
+      "value": "color-mix(in oklch, var(--vds-color-chart-3) 30%, transparent)",
+      "selector": ":root,\n  [data-theme]",
+      "conditions": [
+        "@layer tokens"
+      ],
+      "category": "colors",
+      "sourceId": "packages/tokens/src/colors/semantic/data-viz.css",
+      "line": 66
+    },
+    {
+      "id": "packages/tokens/src/colors/semantic/data-viz.css:67:5",
+      "name": "--vds-color-chart-4-muted",
+      "value": "color-mix(in oklch, var(--vds-color-chart-4) 30%, transparent)",
+      "selector": ":root,\n  [data-theme]",
+      "conditions": [
+        "@layer tokens"
+      ],
+      "category": "colors",
+      "sourceId": "packages/tokens/src/colors/semantic/data-viz.css",
+      "line": 67
+    },
+    {
+      "id": "packages/tokens/src/colors/semantic/data-viz.css:68:5",
+      "name": "--vds-color-chart-5-muted",
+      "value": "color-mix(in oklch, var(--vds-color-chart-5) 30%, transparent)",
+      "selector": ":root,\n  [data-theme]",
+      "conditions": [
+        "@layer tokens"
+      ],
+      "category": "colors",
+      "sourceId": "packages/tokens/src/colors/semantic/data-viz.css",
+      "line": 68
+    },
+    {
       "id": "packages/tokens/src/colors/semantic/data-viz.css:69:5",
-      "name": "--vds-color-chart-1-strong",
-      "value": "color-mix(in oklch, var(--vds-color-chart-1), white 15%)",
-      "selector": "[data-theme=\"dark\"],\n  [data-theme=\"dark-oled\"]",
+      "name": "--vds-color-chart-6-muted",
+      "value": "color-mix(in oklch, var(--vds-color-chart-6) 30%, transparent)",
+      "selector": ":root,\n  [data-theme]",
       "conditions": [
         "@layer tokens"
       ],
@@ -98639,9 +99743,9 @@
     },
     {
       "id": "packages/tokens/src/colors/semantic/data-viz.css:70:5",
-      "name": "--vds-color-chart-2-strong",
-      "value": "color-mix(in oklch, var(--vds-color-chart-2), white 15%)",
-      "selector": "[data-theme=\"dark\"],\n  [data-theme=\"dark-oled\"]",
+      "name": "--vds-color-chart-7-muted",
+      "value": "color-mix(in oklch, var(--vds-color-chart-7) 30%, transparent)",
+      "selector": ":root,\n  [data-theme]",
       "conditions": [
         "@layer tokens"
       ],
@@ -98651,9 +99755,9 @@
     },
     {
       "id": "packages/tokens/src/colors/semantic/data-viz.css:71:5",
-      "name": "--vds-color-chart-3-strong",
-      "value": "color-mix(in oklch, var(--vds-color-chart-3), white 15%)",
-      "selector": "[data-theme=\"dark\"],\n  [data-theme=\"dark-oled\"]",
+      "name": "--vds-color-chart-8-muted",
+      "value": "color-mix(in oklch, var(--vds-color-chart-8) 30%, transparent)",
+      "selector": ":root,\n  [data-theme]",
       "conditions": [
         "@layer tokens"
       ],
@@ -98662,34 +99766,10 @@
       "line": 71
     },
     {
-      "id": "packages/tokens/src/colors/semantic/data-viz.css:72:5",
-      "name": "--vds-color-chart-4-strong",
-      "value": "color-mix(in oklch, var(--vds-color-chart-4), white 15%)",
-      "selector": "[data-theme=\"dark\"],\n  [data-theme=\"dark-oled\"]",
-      "conditions": [
-        "@layer tokens"
-      ],
-      "category": "colors",
-      "sourceId": "packages/tokens/src/colors/semantic/data-viz.css",
-      "line": 72
-    },
-    {
-      "id": "packages/tokens/src/colors/semantic/data-viz.css:73:5",
-      "name": "--vds-color-chart-5-strong",
-      "value": "color-mix(in oklch, var(--vds-color-chart-5), white 15%)",
-      "selector": "[data-theme=\"dark\"],\n  [data-theme=\"dark-oled\"]",
-      "conditions": [
-        "@layer tokens"
-      ],
-      "category": "colors",
-      "sourceId": "packages/tokens/src/colors/semantic/data-viz.css",
-      "line": 73
-    },
-    {
       "id": "packages/tokens/src/colors/semantic/data-viz.css:74:5",
-      "name": "--vds-color-chart-6-strong",
-      "value": "color-mix(in oklch, var(--vds-color-chart-6), white 15%)",
-      "selector": "[data-theme=\"dark\"],\n  [data-theme=\"dark-oled\"]",
+      "name": "--vds-color-chart-1-strong",
+      "value": "color-mix(in oklch, var(--vds-color-chart-1), black 15%)",
+      "selector": ":root,\n  [data-theme]",
       "conditions": [
         "@layer tokens"
       ],
@@ -98699,9 +99779,9 @@
     },
     {
       "id": "packages/tokens/src/colors/semantic/data-viz.css:75:5",
-      "name": "--vds-color-chart-7-strong",
-      "value": "color-mix(in oklch, var(--vds-color-chart-7), white 15%)",
-      "selector": "[data-theme=\"dark\"],\n  [data-theme=\"dark-oled\"]",
+      "name": "--vds-color-chart-2-strong",
+      "value": "color-mix(in oklch, var(--vds-color-chart-2), black 15%)",
+      "selector": ":root,\n  [data-theme]",
       "conditions": [
         "@layer tokens"
       ],
@@ -98711,6 +99791,162 @@
     },
     {
       "id": "packages/tokens/src/colors/semantic/data-viz.css:76:5",
+      "name": "--vds-color-chart-3-strong",
+      "value": "color-mix(in oklch, var(--vds-color-chart-3), black 15%)",
+      "selector": ":root,\n  [data-theme]",
+      "conditions": [
+        "@layer tokens"
+      ],
+      "category": "colors",
+      "sourceId": "packages/tokens/src/colors/semantic/data-viz.css",
+      "line": 76
+    },
+    {
+      "id": "packages/tokens/src/colors/semantic/data-viz.css:77:5",
+      "name": "--vds-color-chart-4-strong",
+      "value": "color-mix(in oklch, var(--vds-color-chart-4), black 15%)",
+      "selector": ":root,\n  [data-theme]",
+      "conditions": [
+        "@layer tokens"
+      ],
+      "category": "colors",
+      "sourceId": "packages/tokens/src/colors/semantic/data-viz.css",
+      "line": 77
+    },
+    {
+      "id": "packages/tokens/src/colors/semantic/data-viz.css:78:5",
+      "name": "--vds-color-chart-5-strong",
+      "value": "color-mix(in oklch, var(--vds-color-chart-5), black 15%)",
+      "selector": ":root,\n  [data-theme]",
+      "conditions": [
+        "@layer tokens"
+      ],
+      "category": "colors",
+      "sourceId": "packages/tokens/src/colors/semantic/data-viz.css",
+      "line": 78
+    },
+    {
+      "id": "packages/tokens/src/colors/semantic/data-viz.css:79:5",
+      "name": "--vds-color-chart-6-strong",
+      "value": "color-mix(in oklch, var(--vds-color-chart-6), black 15%)",
+      "selector": ":root,\n  [data-theme]",
+      "conditions": [
+        "@layer tokens"
+      ],
+      "category": "colors",
+      "sourceId": "packages/tokens/src/colors/semantic/data-viz.css",
+      "line": 79
+    },
+    {
+      "id": "packages/tokens/src/colors/semantic/data-viz.css:80:5",
+      "name": "--vds-color-chart-7-strong",
+      "value": "color-mix(in oklch, var(--vds-color-chart-7), black 15%)",
+      "selector": ":root,\n  [data-theme]",
+      "conditions": [
+        "@layer tokens"
+      ],
+      "category": "colors",
+      "sourceId": "packages/tokens/src/colors/semantic/data-viz.css",
+      "line": 80
+    },
+    {
+      "id": "packages/tokens/src/colors/semantic/data-viz.css:81:5",
+      "name": "--vds-color-chart-8-strong",
+      "value": "color-mix(in oklch, var(--vds-color-chart-8), black 15%)",
+      "selector": ":root,\n  [data-theme]",
+      "conditions": [
+        "@layer tokens"
+      ],
+      "category": "colors",
+      "sourceId": "packages/tokens/src/colors/semantic/data-viz.css",
+      "line": 81
+    },
+    {
+      "id": "packages/tokens/src/colors/semantic/data-viz.css:86:5",
+      "name": "--vds-color-chart-1-strong",
+      "value": "color-mix(in oklch, var(--vds-color-chart-1), white 15%)",
+      "selector": "[data-theme=\"dark\"],\n  [data-theme=\"dark-oled\"]",
+      "conditions": [
+        "@layer tokens"
+      ],
+      "category": "colors",
+      "sourceId": "packages/tokens/src/colors/semantic/data-viz.css",
+      "line": 86
+    },
+    {
+      "id": "packages/tokens/src/colors/semantic/data-viz.css:87:5",
+      "name": "--vds-color-chart-2-strong",
+      "value": "color-mix(in oklch, var(--vds-color-chart-2), white 15%)",
+      "selector": "[data-theme=\"dark\"],\n  [data-theme=\"dark-oled\"]",
+      "conditions": [
+        "@layer tokens"
+      ],
+      "category": "colors",
+      "sourceId": "packages/tokens/src/colors/semantic/data-viz.css",
+      "line": 87
+    },
+    {
+      "id": "packages/tokens/src/colors/semantic/data-viz.css:88:5",
+      "name": "--vds-color-chart-3-strong",
+      "value": "color-mix(in oklch, var(--vds-color-chart-3), white 15%)",
+      "selector": "[data-theme=\"dark\"],\n  [data-theme=\"dark-oled\"]",
+      "conditions": [
+        "@layer tokens"
+      ],
+      "category": "colors",
+      "sourceId": "packages/tokens/src/colors/semantic/data-viz.css",
+      "line": 88
+    },
+    {
+      "id": "packages/tokens/src/colors/semantic/data-viz.css:89:5",
+      "name": "--vds-color-chart-4-strong",
+      "value": "color-mix(in oklch, var(--vds-color-chart-4), white 15%)",
+      "selector": "[data-theme=\"dark\"],\n  [data-theme=\"dark-oled\"]",
+      "conditions": [
+        "@layer tokens"
+      ],
+      "category": "colors",
+      "sourceId": "packages/tokens/src/colors/semantic/data-viz.css",
+      "line": 89
+    },
+    {
+      "id": "packages/tokens/src/colors/semantic/data-viz.css:90:5",
+      "name": "--vds-color-chart-5-strong",
+      "value": "color-mix(in oklch, var(--vds-color-chart-5), white 15%)",
+      "selector": "[data-theme=\"dark\"],\n  [data-theme=\"dark-oled\"]",
+      "conditions": [
+        "@layer tokens"
+      ],
+      "category": "colors",
+      "sourceId": "packages/tokens/src/colors/semantic/data-viz.css",
+      "line": 90
+    },
+    {
+      "id": "packages/tokens/src/colors/semantic/data-viz.css:91:5",
+      "name": "--vds-color-chart-6-strong",
+      "value": "color-mix(in oklch, var(--vds-color-chart-6), white 15%)",
+      "selector": "[data-theme=\"dark\"],\n  [data-theme=\"dark-oled\"]",
+      "conditions": [
+        "@layer tokens"
+      ],
+      "category": "colors",
+      "sourceId": "packages/tokens/src/colors/semantic/data-viz.css",
+      "line": 91
+    },
+    {
+      "id": "packages/tokens/src/colors/semantic/data-viz.css:92:5",
+      "name": "--vds-color-chart-7-strong",
+      "value": "color-mix(in oklch, var(--vds-color-chart-7), white 15%)",
+      "selector": "[data-theme=\"dark\"],\n  [data-theme=\"dark-oled\"]",
+      "conditions": [
+        "@layer tokens"
+      ],
+      "category": "colors",
+      "sourceId": "packages/tokens/src/colors/semantic/data-viz.css",
+      "line": 92
+    },
+    {
+      "id": "packages/tokens/src/colors/semantic/data-viz.css:93:5",
       "name": "--vds-color-chart-8-strong",
       "value": "color-mix(in oklch, var(--vds-color-chart-8), white 15%)",
       "selector": "[data-theme=\"dark\"],\n  [data-theme=\"dark-oled\"]",
@@ -98719,7 +99955,7 @@
       ],
       "category": "colors",
       "sourceId": "packages/tokens/src/colors/semantic/data-viz.css",
-      "line": 76
+      "line": 93
     },
     {
       "id": "packages/tokens/src/colors/semantic/icon.css:18:5",
@@ -177683,6 +178919,42 @@
       ]
     },
     {
+      "id": "charts/1",
+      "title": "All charts",
+      "page": "charts",
+      "packageIds": [
+        "react-code"
+      ],
+      "sourceId": "apps/docs/src/pages/ChartsPage.tsx",
+      "startLine": 11,
+      "endLine": 20,
+      "code": "<Section\n          title=\"All charts\"\n          description=\"Point at a mark, use the arrow keys, or press a legend item to hide a series. The table button in each card shows the same data as text.\"\n        >\n          <div className=\"docs-chart-grid\">\n            {CHART_DEMOS.map((demo) => (\n              <div key={demo.id} id={`chart-${demo.id}`} data-wide={demo.wide || undefined}>{demo.render()}</div>\n            ))}\n          </div>\n        </Section>",
+      "imports": [
+        "import { CodeBlock as VirtariCodeBlock } from \"@virtari-packages/react-code\";",
+        "import { CHART_DEMOS } from \"../components/ChartGallery\";",
+        "import { Section } from \"../components\";",
+        "import { PreviewPage } from \"../components/Section\";"
+      ]
+    },
+    {
+      "id": "charts/2",
+      "title": "Usage",
+      "page": "charts",
+      "packageIds": [
+        "react-code"
+      ],
+      "sourceId": "apps/docs/src/pages/ChartsPage.tsx",
+      "startLine": 23,
+      "endLine": 47,
+      "code": "<Section title=\"Usage\" description=\"Pass rows and name the fields to draw. Colors, legend, tooltip, table and motion come with the chart.\">\n        <VirtariCodeBlock\n          language=\"tsx\"\n          code={`import { ChartCard, LineChart } from \"@virtari-packages/react-charts\";\nimport \"@virtari-packages/react-charts/styles\";\n\nconst rows = [\n  { month: \"Jan\", revenue: 42100, previous: 36400 },\n  { month: \"Feb\", revenue: 45800, previous: 38100 },\n];\n\n<ChartCard title=\"Revenue\" value={87900} change={0.18} format={{ currency: \"USD\" }}>\n  <LineChart\n    data={rows}\n    x=\"month\"\n    series={[\n      { key: \"revenue\", label: \"This year\" },\n      { key: \"previous\", label: \"Last year\", color: \"neutral\", dashed: true },\n    ]}\n    format={{ currency: \"USD\", notation: \"compact\" }}\n    measure\n  />\n</ChartCard>`}\n        />\n      </Section>",
+      "imports": [
+        "import { CodeBlock as VirtariCodeBlock } from \"@virtari-packages/react-code\";",
+        "import { CHART_DEMOS } from \"../components/ChartGallery\";",
+        "import { Section } from \"../components\";",
+        "import { PreviewPage } from \"../components/Section\";"
+      ]
+    },
+    {
       "id": "checkbox/1",
       "title": "States",
       "page": "checkbox",
@@ -196952,8 +198224,14 @@
     },
     {
       "id": "apps/docs/src/App.tsx",
-      "sha256": "ff0f30e2d5d76240aedaed2b19419519d4a9533a989db050a8e09c39eac9f35c",
-      "bytes": 19583,
+      "sha256": "bf97e251f36986e42f0d271ce315e5b5dfb828a25098c274fd096a0e706dba01",
+      "bytes": 19676,
+      "kind": "tsx"
+    },
+    {
+      "id": "apps/docs/src/components/ChartGallery.tsx",
+      "sha256": "385ef67d5b90c7f09e0472b6a084c9e8fbbe6d19fa11f1eacceb5b3e29c9e38e",
+      "bytes": 12702,
       "kind": "tsx"
     },
     {
@@ -197036,9 +198314,15 @@
     },
     {
       "id": "apps/docs/src/components/navigation.tsx",
-      "sha256": "f4aade0852122a26af19be8b8e15d4c373aefc4b3c4c13e38f3b11a018ba90dd",
-      "bytes": 8167,
+      "sha256": "9ebceb61adcc8072f87c0e184e84558746bc99b6a7a6b53f45f74c8873b41a90",
+      "bytes": 8255,
       "kind": "tsx"
+    },
+    {
+      "id": "apps/docs/src/data/chartSamples.ts",
+      "sha256": "86ca537f69e31d1d8b76585e42c2124b88919146fe72d1158bd20b3d433fff8a",
+      "bytes": 7267,
+      "kind": "ts"
     },
     {
       "id": "apps/docs/src/data/colorCatalog.ts",
@@ -197066,14 +198350,14 @@
     },
     {
       "id": "apps/docs/src/i18n/locales/en/nav.json",
-      "sha256": "ce64d84aa19f1d577d602e28999e911053c350e76a47d9555e270af4f1dfba85",
-      "bytes": 2245,
+      "sha256": "6db8c2af1e8c8d4164bfa55f31749c8567214c30425dea98213c63c79adeeb38",
+      "bytes": 2267,
       "kind": "json"
     },
     {
       "id": "apps/docs/src/i18n/locales/en/pageMeta.json",
-      "sha256": "879fbc4050aed12b6344efd33de31c0261a1a7a505f2c342170a840af9dbe2fc",
-      "bytes": 13528,
+      "sha256": "70e0d5bfcd300d50414befdc4f5e6a0228dcad94086e2ed9eb50d5c54981b0b5",
+      "bytes": 13751,
       "kind": "json"
     },
     {
@@ -197090,14 +198374,14 @@
     },
     {
       "id": "apps/docs/src/i18n/locales/fa/nav.json",
-      "sha256": "1543af2b81a8f58bdf5b72c61aca2dd1a46cfb39369958099100428b18c3dea0",
-      "bytes": 5164,
+      "sha256": "76d63728284a8c9204d1ae1fc2dc7db8bfe90d9c804e8421ce792855024751a4",
+      "bytes": 5228,
       "kind": "json"
     },
     {
       "id": "apps/docs/src/i18n/locales/fa/pageMeta.json",
-      "sha256": "46498b29f93a8c2c92f8c2cc58e1c423a4ab634e205477e0590dc5bdb2e21fc6",
-      "bytes": 17906,
+      "sha256": "5adad5153d02102479c9c51f0f36a2d19a3fdeef0eea72f90ac2a92cdfe1f6d6",
+      "bytes": 18197,
       "kind": "json"
     },
     {
@@ -197290,6 +198574,12 @@
       "id": "apps/docs/src/pages/CarouselPage.tsx",
       "sha256": "c10773c9e1185fc381bc3a507b951e07e9073a99b59a630df4158a28b95245a9",
       "bytes": 18979,
+      "kind": "tsx"
+    },
+    {
+      "id": "apps/docs/src/pages/ChartsPage.tsx",
+      "sha256": "691adc6b1b10a6e5c63572a6d59984dc324243bffca29cc2a6b991178dcb4ad6",
+      "bytes": 1750,
       "kind": "tsx"
     },
     {
@@ -197737,6 +199027,12 @@
       "kind": "ts"
     },
     {
+      "id": "apps/docs/src/site/ChartSpecimen.tsx",
+      "sha256": "7b374834f7592c87e48dd4910ebca515a3f59b1a6697c6756131833dc97d36a2",
+      "bytes": 917,
+      "kind": "tsx"
+    },
+    {
       "id": "apps/docs/src/site/ComponentsPage.tsx",
       "sha256": "d077b2cf5a7a55c85a932bf0ffe0374de71a82060f7bc655e5e4a28c8c0850e4",
       "bytes": 1825,
@@ -197804,7 +199100,7 @@
     },
     {
       "id": "apps/docs/src/site/catalog.ts",
-      "sha256": "20e2cdcb7dc35b89c9c22ecb49a8279b7516b09e3f7bed60cec53b8fe0ffec8f",
+      "sha256": "0cfc328af5bbd0a2277ef054ae8f8f76ff973c1742f35bdbd1d8734988e7b628",
       "bytes": 765,
       "kind": "ts"
     },
@@ -197822,8 +199118,8 @@
     },
     {
       "id": "apps/docs/src/site/specimens.tsx",
-      "sha256": "96c58d6f6a241fcebb4634ac5b8bb22919dfb9c694e95462dffe885cb235210d",
-      "bytes": 27871,
+      "sha256": "9e286f7df02fcee53d1fad6efab7745b90998405f2c2c20011825e06ea090175",
+      "bytes": 28124,
       "kind": "tsx"
     },
     {
@@ -197852,8 +199148,8 @@
     },
     {
       "id": "apps/docs/src/styles/docs.css",
-      "sha256": "ba31dd66a16b013002317f4dc783dd7fc50dbb45d2ab80effe6ce522d2657fe5",
-      "bytes": 13040,
+      "sha256": "0ed7a6f63c783f4c280ee914e2d11fcaa79929a00d3f4ada40d4f5391d4fb66c",
+      "bytes": 13532,
       "kind": "css"
     },
     {
@@ -197882,8 +199178,8 @@
     },
     {
       "id": "apps/docs/src/styles/site.css",
-      "sha256": "ea4ea3cf032a3ff09500260a8ebd7fd92806a3826f07d5fc2df57d4596df1335",
-      "bytes": 23374,
+      "sha256": "18a2674c4bc2691c8574e0106aa94e2bf26f7c1fe574c2f21eacf8d3d075ffab",
+      "bytes": 23411,
       "kind": "css"
     },
     {
@@ -197896,6 +199192,12 @@
       "id": "docs/brand-assets.md",
       "sha256": "ff8d1166697d98bed83ae9a50ec08b9bc6609043e8c39f306a0134d4082708b9",
       "bytes": 1417,
+      "kind": "md"
+    },
+    {
+      "id": "docs/charts.md",
+      "sha256": "bbc3018a56e410e388c8fabbf8547bf535f585c17ce8e4f7d3c0938dc240bb42",
+      "bytes": 3608,
       "kind": "md"
     },
     {
@@ -202486,6 +203788,204 @@
       "id": "packages/react-carousel/src/momentum.ts",
       "sha256": "16c5d75fb7f7052b98108392b7784a4ae84e3992e294d8eab13bacb5d8a98879",
       "bytes": 4461,
+      "kind": "ts"
+    },
+    {
+      "id": "packages/react-charts/package.json",
+      "sha256": "e447fe39e5d8989b56126c9bed6a641906e7e57c8620f56324e48da64a97e5bf",
+      "bytes": 2143,
+      "kind": "json"
+    },
+    {
+      "id": "packages/react-charts/src/AreaChart.tsx",
+      "sha256": "556564da9f79e86105d938d41012a583fd028ee00c351eefd1b66c147229c050",
+      "bytes": 4647,
+      "kind": "tsx"
+    },
+    {
+      "id": "packages/react-charts/src/BarChart.tsx",
+      "sha256": "1bde41aec44d00dc0c6400a8ec5effbfae03d46da4a0cb6880df4076f42fcc8c",
+      "bytes": 5363,
+      "kind": "tsx"
+    },
+    {
+      "id": "packages/react-charts/src/CandlestickChart.tsx",
+      "sha256": "676564f1ffffc6a80e135bb11bd5590bf456af8dbcf3aa4955df3b48cc90a0a8",
+      "bytes": 3680,
+      "kind": "tsx"
+    },
+    {
+      "id": "packages/react-charts/src/ChartCard.tsx",
+      "sha256": "54f3da644b991f3488103b754b648e75a472eb35b7e2d33a1555f4821e5e5502",
+      "bytes": 4125,
+      "kind": "tsx"
+    },
+    {
+      "id": "packages/react-charts/src/ChartFrame.tsx",
+      "sha256": "74d989b57848d009c8923cf487a603e3e54f5913aa07bb8069da52fe7cddbf37",
+      "bytes": 7217,
+      "kind": "tsx"
+    },
+    {
+      "id": "packages/react-charts/src/ChartTooltip.tsx",
+      "sha256": "0cebc3d58bc450003a1bbbccf0b1418a2eb7078db6ca548e6ccfd794966fb27b",
+      "bytes": 2406,
+      "kind": "tsx"
+    },
+    {
+      "id": "packages/react-charts/src/ChartValue.tsx",
+      "sha256": "fe43aae371265ab364672ba771d2082ec8c2602d9c122eac67017b3ba6dbb8b7",
+      "bytes": 2834,
+      "kind": "tsx"
+    },
+    {
+      "id": "packages/react-charts/src/Charts.css",
+      "sha256": "88cbe842cab3da367bd175f258c2eb7f588ec7f217f36ca48e5fa5376600e62b",
+      "bytes": 21803,
+      "kind": "css"
+    },
+    {
+      "id": "packages/react-charts/src/Charts.tokens.css",
+      "sha256": "9cbef658a07ac4f85b6765b268b33e6ca432be9e1c1773a3bce5ca5eb550e174",
+      "bytes": 1405,
+      "kind": "css"
+    },
+    {
+      "id": "packages/react-charts/src/DonutChart.tsx",
+      "sha256": "0cd6294634e46b05f181f5432e7216386752aeff430f2e7f945e03d7afc07b40",
+      "bytes": 5948,
+      "kind": "tsx"
+    },
+    {
+      "id": "packages/react-charts/src/FunnelChart.tsx",
+      "sha256": "2b881097160fce9df2557499b00129836d0a96531583d8142ebb7eb3b84120c1",
+      "bytes": 5065,
+      "kind": "tsx"
+    },
+    {
+      "id": "packages/react-charts/src/GaugeChart.tsx",
+      "sha256": "f44d157b5e9aa7147367dbfa30817ddec1731686bbd4c765de0c6c4dcdd1eb95",
+      "bytes": 4642,
+      "kind": "tsx"
+    },
+    {
+      "id": "packages/react-charts/src/HeatmapChart.tsx",
+      "sha256": "81f20051ff6804155943dddae13b3f6434d67e5de7818e04e8ab792bf5aca317",
+      "bytes": 6307,
+      "kind": "tsx"
+    },
+    {
+      "id": "packages/react-charts/src/LineChart.tsx",
+      "sha256": "20ec55b5e0a9b8f8759b2c3da2c67f6b4938fcc11e5c26b9c4d854d8e2a1af45",
+      "bytes": 6211,
+      "kind": "tsx"
+    },
+    {
+      "id": "packages/react-charts/src/LiveChart.tsx",
+      "sha256": "38015d9e97b9d94589ecabfccfcd2ed93b0789e0491ebda535e78176ba532e73",
+      "bytes": 5645,
+      "kind": "tsx"
+    },
+    {
+      "id": "packages/react-charts/src/RadarChart.tsx",
+      "sha256": "a93bc44aa7c97991ecd1a70f3c0486591fa73c4e8d35eb2f392d81c834281feb",
+      "bytes": 3201,
+      "kind": "tsx"
+    },
+    {
+      "id": "packages/react-charts/src/RangeChart.tsx",
+      "sha256": "e9f136e1af0d129900ac476b3feebd2bbbdb4251a0be4eae1d213706970322ab",
+      "bytes": 3817,
+      "kind": "tsx"
+    },
+    {
+      "id": "packages/react-charts/src/RankChart.tsx",
+      "sha256": "1da6e269bee26cb8414ee543e866fb63e1e7c4c04d682c661a95123f717779a7",
+      "bytes": 3404,
+      "kind": "tsx"
+    },
+    {
+      "id": "packages/react-charts/src/RingChart.tsx",
+      "sha256": "70b9658a84cd95e02c46ab7fbfb3044b51c5bbbcab106c058d0a68ee5f823469",
+      "bytes": 3907,
+      "kind": "tsx"
+    },
+    {
+      "id": "packages/react-charts/src/SankeyChart.tsx",
+      "sha256": "e59091e2acf99db4a55229900b23dd41fa1e1bb4fd4be4eaf65842d769aa7e7d",
+      "bytes": 6296,
+      "kind": "tsx"
+    },
+    {
+      "id": "packages/react-charts/src/ScatterChart.tsx",
+      "sha256": "61aa3488db6a540ff9e51045411106bfcd91b3cd43654a86081205c6b13a8ba8",
+      "bytes": 4408,
+      "kind": "tsx"
+    },
+    {
+      "id": "packages/react-charts/src/Sparkline.tsx",
+      "sha256": "b1369a6889bca85afee517c170de35b337696c40063512aa59bac2857ec9d984",
+      "bytes": 2776,
+      "kind": "tsx"
+    },
+    {
+      "id": "packages/react-charts/src/StatusChart.tsx",
+      "sha256": "33a0b3f7b4e616c6f84628dd813f7bbbc99535e8bdbaf2dfe290451f636ff67f",
+      "bytes": 3918,
+      "kind": "tsx"
+    },
+    {
+      "id": "packages/react-charts/src/TreemapChart.tsx",
+      "sha256": "1edc1c6054efbbd5cdc3f2ab65388fd43ae9d4962b2592dcdd54f132ce28e7a9",
+      "bytes": 4350,
+      "kind": "tsx"
+    },
+    {
+      "id": "packages/react-charts/src/WaterfallChart.tsx",
+      "sha256": "aa8a77a6a219dddeb9c574b5831cca6c954399dcf78351b25feca6b9f5cb703f",
+      "bytes": 4315,
+      "kind": "tsx"
+    },
+    {
+      "id": "packages/react-charts/src/color.ts",
+      "sha256": "93185ea97d05a1f177b6e096797e02360f255abdda4d3e3e64cf31b94ee8b074",
+      "bytes": 578,
+      "kind": "ts"
+    },
+    {
+      "id": "packages/react-charts/src/context.ts",
+      "sha256": "cd1caf9169cc7de6890c77459c23cd6b35d2b6976a83a907e0040cbc17408b3c",
+      "bytes": 751,
+      "kind": "ts"
+    },
+    {
+      "id": "packages/react-charts/src/index.ts",
+      "sha256": "d1243f449f3083da492331eb6f3e4abae3f9cb648ff99dc1aa2afbb39e8509f8",
+      "bytes": 2000,
+      "kind": "ts"
+    },
+    {
+      "id": "packages/react-charts/src/marks.tsx",
+      "sha256": "b76ad7b7eb199e688193f005f0127ac396cdb81cd0ee4946320cc28ec756fb46",
+      "bytes": 3908,
+      "kind": "tsx"
+    },
+    {
+      "id": "packages/react-charts/src/parts.tsx",
+      "sha256": "293b8e633d88d2fd6a9930911b0d3c241ac3869513eda99dfe70d3213bc202ed",
+      "bytes": 12623,
+      "kind": "tsx"
+    },
+    {
+      "id": "packages/react-charts/src/spring.ts",
+      "sha256": "cb87cfaf51fd87ba0b138dbeb438c8f0584c98b0f2fa7a623a10d2718db816e5",
+      "bytes": 1198,
+      "kind": "ts"
+    },
+    {
+      "id": "packages/react-charts/src/useWidth.ts",
+      "sha256": "09308dd15692383a82e1deda63883ac50ddb8c43c606597690eae9a55f83751a",
+      "bytes": 573,
       "kind": "ts"
     },
     {
@@ -207536,8 +209036,8 @@
     },
     {
       "id": "packages/tokens/src/colors/semantic/data-viz.css",
-      "sha256": "8c871608bb5da7796a4ad3350dd1f25f27896792c4e74bbf03956e231a72abd1",
-      "bytes": 4376,
+      "sha256": "240ba65aa4bc20ca36c6b36ff1070187ccf9a5fae17e19dfea2b801ca1b060ca",
+      "bytes": 5281,
       "kind": "css"
     },
     {
@@ -207842,8 +209342,8 @@
     },
     {
       "id": "registry.json",
-      "sha256": "acb716bf8dbeb67e1e3baa1fecffd21ce919c0088aac4280eb399cf7a7757ccc",
-      "bytes": 291129,
+      "sha256": "93dd859db8eaa4bcd987a9ca495094c9a5b85d24c3c4844323ba2afc4b5f284c",
+      "bytes": 299481,
       "kind": "json"
     },
     {

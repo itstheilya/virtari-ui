@@ -30,6 +30,7 @@ These paths are relative to the installed skill bundle root. Load the focused sk
 - `virtari-react-button-group/SKILL.md` — Shared-context row or column of buttons with optional attached corners and equal-width layout.
 - `virtari-react-card/SKILL.md` — Compose themed surfaces with separate header, content and footer spacing and geometry-aware nested card radii.
 - `virtari-react-carousel/SKILL.md` — Swiper-backed carousel with Virtari navigation, pagination, effects and horizontal or vertical tracks.
+- `virtari-react-charts/SKILL.md` — Draw 19 animated, accessible chart types on Recharts with one shared legend, tooltip, headline card, table view and color order.
 - `virtari-react-checkbox/SKILL.md` — Independent selection controls, labeled fields, cards, groups and pill choices.
 - `virtari-react-chip/SKILL.md` — Compose compact labels, identity chips and removable selections using explicit icon, label and remove slots.
 - `virtari-react-code/SKILL.md` — Render inline code, read-only code blocks and controlled CodeMirror editors with Virtari styling.
