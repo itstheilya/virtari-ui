@@ -90,11 +90,11 @@ import { expoGlass } from "@virtari-packages/native-glass";
 <VirtariProvider surfaceStyle="liquid-glass" glass={expoGlass}>
 ```
 
-It needs `expo-blur` and `expo-glass-effect` (`npx expo install expo-blur expo-glass-effect`). `glass` blurs panels, bars and overlays. `liquid-glass` keeps content solid and floats bars, menus and sheets above it.
+It needs `expo-blur` and `expo-glass-effect` (`npx expo install expo-blur expo-glass-effect`). `glass` blurs panels, bars and overlays. `liquid-glass` makes everything glass: bars, menus and sheets take the system's Liquid Glass, cards a thicker blur with the same bright edge, and fields a translucent fill. A blur costs the most in long lists, so measure those on your slowest device.
 
 | Device | What is drawn |
 | --- | --- |
-| iOS 26 and later | the system's Liquid Glass, tinted so text stays readable |
+| iOS 26 and later | the system's Liquid Glass on bars and overlays, a blur on cards, tinted so text stays readable |
 | Earlier iOS, web | a blur under the same tint |
 | Android | a nearly opaque tint, no blur |
 | Reduce Transparency or higher contrast on, or no `glass` prop | solid surfaces |

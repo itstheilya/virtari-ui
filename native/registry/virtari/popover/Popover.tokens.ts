@@ -11,4 +11,4 @@ export function popoverMetrics({ layout, space }: Theme, size: PopoverSize) {
   };
 }
 
-export const POPOVER_MOTION = { spring: "slide", enter: 0.8, exit: 0.94, time: 150 } as const;
+export const POPOVER_MOTION = { spring: "slide", enter: 0.88, exit: 0.94, time: 120 } as const;

@@ -35,7 +35,7 @@ export interface CountrySheetProps {
 }
 
 export function CountrySheet(props: CountrySheetProps) {
-  const presence = usePresence(props.open, { spring: "settle", exit: SHEET.exit });
+  const presence = usePresence(props.open, { spring: "glide", exit: SHEET.exit });
   return presence.mounted ? <Sheet {...props} presence={presence} /> : null;
 }
 
@@ -85,7 +85,7 @@ function Sheet({ open, onClose, country, onSelect, items, pinned, locale, labels
   return (
     <Overlay open={open} onDismiss={close} modal scrim={opacity} layer={theme.layer.dropdown} triggerRef={triggerRef} style={styles.place}>
       <Animated.View style={[{ height: height + SHEET.spill, marginBottom: -SHEET.spill, width: "100%", maxWidth: theme.layout.surfaceWidthMd }, slide]}>
-        {/* A tall sheet full of text goes solid in liquid glass, as the system's own sheets do. */}
+        {/* A tall sheet full of text takes the thicker content glass in liquid glass, where muted text stays readable. */}
         <Surface
           role={theme.surfaceStyle === "liquid-glass" ? "surface" : "overlay"}
           radius={[theme.radius["2xl"], theme.radius["2xl"], 0, 0]}

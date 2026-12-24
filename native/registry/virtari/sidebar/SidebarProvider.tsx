@@ -60,7 +60,7 @@ function useDrawer({ open, setOpen, side, setSide }: { open: boolean; setOpen: (
     if (open) {
       if (reduced && position.value < 0.01) alpha.value = 0;
       alpha.value = fadeTo(1, "fast");
-      position.value = springTo(1, "settle", reduced, velocity);
+      position.value = springTo(1, "glide", reduced, velocity);
       return;
     }
     const done = (finished?: boolean) => {

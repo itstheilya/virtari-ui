@@ -17,7 +17,7 @@
     "isValid means the number fits the country's numbering plan. It does not mean that it exists or can receive a text.",
     "Flags come from native-flag: the system's emoji, or a drawing given to registerFlags. Some Android builds and Windows browsers show two letters instead, so the calling code is always beside them.",
     "Calling codes come from libphonenumber, so Jamaica shows +1 and not +1876 as on the web. The area code is part of the number.",
-    "In liquid glass the sheet is solid, because it holds a field and a long list."
+    "In liquid glass the sheet takes the thicker content glass, because it holds a field and a long list."
   ],
   "related": [
     "native-fieldset",

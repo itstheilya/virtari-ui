@@ -66,7 +66,7 @@ export function Card({ variant = "surface", size = "md", onPress, onLongPress, i
       ref={ref}
       onPress={onPress}
       onLongPress={onLongPress}
-      onPressIn={composeHandlers(onPressIn, () => { scale.value = reduced ? 1 : springTo(PRESS_SCALE.card, "press"); })}
+      onPressIn={composeHandlers(onPressIn, () => { scale.value = reduced ? 1 : springTo(PRESS_SCALE.card, "quick"); })}
       onPressOut={composeHandlers(onPressOut, () => { scale.value = springTo(1, "press", reduced); })}
       // Softer than on a button, because small muted text sits on it.
       light={withAlpha(theme.color.text, 0.35)}

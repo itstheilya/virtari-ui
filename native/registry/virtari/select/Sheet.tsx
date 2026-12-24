@@ -50,7 +50,7 @@ export function Sheet({ open, onDismiss, title, description, hideTitle = false, 
   const origin = usePortalOrigin();
   const { height: screen } = useWindowDimensions();
   const [ready, setReady] = useState(false);
-  const { mounted, progress, opacity } = usePresence(open, { spring: "settle", exit: 220, ready });
+  const { mounted, progress, opacity } = usePresence(open, { spring: "glide", exit: 220, ready });
   const size = useSharedValue(0), pull = useSharedValue(0), scrollY = useSharedValue(0), keyboard = useSharedValue(0);
 
   const isOpen = useRef(open);
