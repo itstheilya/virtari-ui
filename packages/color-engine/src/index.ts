@@ -88,12 +88,18 @@ export const NEUTRAL_PALETTE_PRESETS: readonly NeutralPalettePreset[] = [
   { id: "plum-smoke", label: "Plum Smoke", description: "Elegant violet neutral", hue: 310, chroma: 0.016 },
   { id: "aubergine", label: "Aubergine", description: "Dark purple editorial cast", hue: 325, chroma: 0.024 },
   { id: "orchid-ash", label: "Orchid Ash", description: "Modern purple gray", hue: 290, chroma: 0.018 },
-  { id: "balanced", label: "Balanced", description: "Versatile Virtari neutral", hue: 270, chroma: 0.012 },
+  { id: "balanced", label: "Balanced", description: "Virtari Slate, the default neutral", hue: 265, chroma: 0.012 },
 ] as const;
 
-const LIGHT_LIGHTNESS = [0.985, 0.975, 0.945, 0.92, 0.89, 0.855, 0.81, 0.745, 0.58, 0.53, 0.43, 0.18];
-const DARK_LIGHTNESS = [0.178, 0.21, 0.245, 0.275, 0.305, 0.345, 0.395, 0.46, 0.53, 0.58, 0.72, 0.93];
-const NEUTRAL_CHROMA = [0.002, 0.003, 0.004, 0.005, 0.006, 0.007, 0.008, 0.01, 0.014, 0.014, 0.013, 0.012];
+// The "Virtari Slate" neutral curve. These mirror packages/tokens/src/colors/primitives/neutral.css
+// step for step, so a generated brand neutral has the same contrast as the shipped one.
+const LIGHT_LIGHTNESS = [0.99, 0.975, 0.95, 0.925, 0.895, 0.86, 0.81, 0.735, 0.58, 0.53, 0.44, 0.2];
+const DARK_LIGHTNESS = [0.178, 0.21, 0.245, 0.275, 0.305, 0.345, 0.395, 0.46, 0.53, 0.585, 0.78, 0.94];
+const OLED_LIGHTNESS = [0, 0.15, 0.2, 0.245, 0.285, 0.33, 0.385, 0.455, 0.525, 0.585, 0.78, 0.95];
+const LIGHT_NEUTRAL_CHROMA = [0.002, 0.004, 0.006, 0.008, 0.01, 0.012, 0.014, 0.017, 0.02, 0.02, 0.018, 0.015];
+const DARK_NEUTRAL_CHROMA = [0.008, 0.009, 0.01, 0.011, 0.012, 0.013, 0.014, 0.015, 0.016, 0.016, 0.012, 0.006];
+/** The `chroma` option at which the curves above are used unscaled. */
+const NEUTRAL_CHROMA_REFERENCE = 0.012;
 const COLOR_STEPS: ColorStep[] = ["1", "2", "3", "4", "5", "6", "7", "8", "9", "10", "11", "12"];
 const SCALE_CURVES: Record<ColorScaleRole, Record<ThemeName, { lightness: number[]; chroma: number[] }>> = {
   primary: {
@@ -214,13 +220,14 @@ function toScale(values: string[]): ColorScale {
 }
 
 export function generateNeutralScale(theme: ThemeName = "light", options: NeutralScaleOptions = {}): ColorScale {
-  const hue = normalizeHue(options.hue ?? 270);
-  const chroma = clamp(options.chroma ?? 0.012, 0, 0.04);
-  const lightness = theme === "light" ? LIGHT_LIGHTNESS : DARK_LIGHTNESS;
+  const hue = normalizeHue(options.hue ?? 265);
+  const chroma = clamp(options.chroma ?? NEUTRAL_CHROMA_REFERENCE, 0, 0.04);
+  const oled = theme === "dark" && Boolean(options.oled);
+  const lightness = theme === "light" ? LIGHT_LIGHTNESS : oled ? OLED_LIGHTNESS : DARK_LIGHTNESS;
+  const curve = theme === "light" ? LIGHT_NEUTRAL_CHROMA : DARK_NEUTRAL_CHROMA;
   const values = lightness.map((l, index) => {
-    if (theme === "dark" && options.oled && index === 0) return "oklch(0 0 0)";
-    const multiplier = NEUTRAL_CHROMA[index] / 0.012;
-    return formatOklch({ l, c: chroma * multiplier, h: hue });
+    if (oled && index === 0) return "oklch(0 0 0)";
+    return formatOklch({ l, c: curve[index] * (chroma / NEUTRAL_CHROMA_REFERENCE), h: hue });
   });
   return toScale(values);
 }
@@ -358,7 +365,7 @@ export interface GenerateThemeOptions {
 export function generateVirtariTheme(options: GenerateThemeOptions): VirtariColorTheme {
   const suggested = suggestAccents(options.primary);
   const accent = options.accent ?? suggested.find(item => item.strategy === (options.accentStrategy ?? "complementary"))?.color ?? suggested[0].color;
-  const neutralHue = options.neutral?.hue ?? 270;
+  const neutralHue = options.neutral?.hue ?? 265;
   const neutralChroma = options.neutral?.chroma ?? 0.012;
   const build = (theme: ThemeName) => {
     const primary = generateColorScale(options.primary, theme);
@@ -434,7 +441,16 @@ export function themeToCss(theme: VirtariColorTheme, options: ThemeCssOptions = 
     return `${selector} {\n  --vds-color-on-primary: ${primary};\n  --vds-color-on-accent: ${accent};\n  --vds-color-primary-contrast: ${primary};\n  --vds-color-accent-contrast: ${accent};\n}`;
   };
   const darkSelector = `${baseSelector}[data-theme="dark"], [data-theme="dark"] ${baseSelector}, ${baseSelector}[data-theme="dark-oled"], [data-theme="dark-oled"] ${baseSelector}`;
-  return `@layer tokens.brand {\n${block(baseSelector, "light")}\n\n${block(darkSelector, "dark")}\n}\n\n@layer tokens {\n${foregroundBlock(baseSelector, "light")}\n\n${foregroundBlock(darkSelector, "dark")}\n}\n`;
+  // dark-oled shares the dark intents but has its own neutral ladder on a pure black
+  // canvas. Without this block the dark neutral above would replace the black canvas.
+  const oledSelector = `${baseSelector}[data-theme="dark-oled"], [data-theme="dark-oled"] ${baseSelector}`;
+  const neutralSource = { hue: theme.source.neutralHue, chroma: theme.source.neutralChroma };
+  const generatedDark = generateNeutralScale("dark", neutralSource);
+  const darkIsGenerated = COLOR_STEPS.every(step => theme.themes.dark.neutral[step] === generatedDark[step]);
+  const oledScale = generateNeutralScale("dark", { ...neutralSource, oled: true });
+  const oledSteps = darkIsGenerated ? COLOR_STEPS : (["1"] as ColorStep[]);
+  const oledBlock = `${oledSelector} {\n${oledSteps.map(step => `  --vds-color-neutral-${step}: ${oledScale[step]};`).join("\n")}\n}`;
+  return `@layer tokens.brand {\n${block(baseSelector, "light")}\n\n${block(darkSelector, "dark")}\n\n${oledBlock}\n}\n\n@layer tokens {\n${foregroundBlock(baseSelector, "light")}\n\n${foregroundBlock(darkSelector, "dark")}\n}\n`;
 }
 
 export function themeToJson(theme: VirtariColorTheme, spacing = 2) {
