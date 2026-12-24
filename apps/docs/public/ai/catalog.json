@@ -7060,6 +7060,7 @@
         "ai-integration/3",
         "ai-integration/4",
         "ai-integration/5",
+        "ai-integration/6",
         "alert-dialog/1",
         "alert-dialog/2",
         "alert-dialog/3",
@@ -16089,6 +16090,7 @@
         "ai-integration/3",
         "ai-integration/4",
         "ai-integration/5",
+        "ai-integration/6",
         "badge/1",
         "badge/2",
         "badge/3",
@@ -47817,21 +47819,9 @@
       "line": 5
     },
     {
-      "id": "packages/react-charts/src/Charts.css:440:5",
+      "id": "packages/react-charts/src/Charts.css:441:5",
       "name": "--_status-ok",
       "value": "var(--vds-color-chart-positive)",
-      "selector": ".vds-chart[data-kind=\"status\"]",
-      "conditions": [
-        "@layer design-system.components"
-      ],
-      "category": "component",
-      "sourceId": "packages/react-charts/src/Charts.css",
-      "line": 440
-    },
-    {
-      "id": "packages/react-charts/src/Charts.css:441:5",
-      "name": "--_status-warning",
-      "value": "var(--vds-color-chart-6)",
       "selector": ".vds-chart[data-kind=\"status\"]",
       "conditions": [
         "@layer design-system.components"
@@ -47842,8 +47832,8 @@
     },
     {
       "id": "packages/react-charts/src/Charts.css:442:5",
-      "name": "--_status-down",
-      "value": "var(--vds-color-chart-negative)",
+      "name": "--_status-warning",
+      "value": "var(--vds-color-chart-6)",
       "selector": ".vds-chart[data-kind=\"status\"]",
       "conditions": [
         "@layer design-system.components"
@@ -47854,6 +47844,18 @@
     },
     {
       "id": "packages/react-charts/src/Charts.css:443:5",
+      "name": "--_status-down",
+      "value": "var(--vds-color-chart-negative)",
+      "selector": ".vds-chart[data-kind=\"status\"]",
+      "conditions": [
+        "@layer design-system.components"
+      ],
+      "category": "component",
+      "sourceId": "packages/react-charts/src/Charts.css",
+      "line": 443
+    },
+    {
+      "id": "packages/react-charts/src/Charts.css:444:5",
       "name": "--_status-none",
       "value": "var(--vds-color-chart-track)",
       "selector": ".vds-chart[data-kind=\"status\"]",
@@ -47862,7 +47864,7 @@
       ],
       "category": "component",
       "sourceId": "packages/react-charts/src/Charts.css",
-      "line": 443
+      "line": 444
     },
     {
       "id": "packages/react-charts/src/Charts.tokens.css:8:5",
@@ -177099,13 +177101,14 @@
         "react-layout"
       ],
       "sourceId": "apps/docs/src/pages/AiIntegrationPage.tsx",
-      "startLine": 15,
-      "endLine": 23,
-      "code": "<Section title={text(\"One reference, three ways to read it\", \"یک مرجع، سه راه برای خواندن\")}\n      description={text(\"Focused skills, a local MCP server and plain files share the same source-derived catalog. They help an agent discover Virtari; they do not train a model or automatically register an integration in every AI client.\", \"اسکیل‌های موضوعی، سرور محلی MCP و فایل‌های ساده از یک فهرست مشترک مبتنی بر منبع استفاده می‌کنند. این‌ها به ایجنت کمک می‌کنند ویرتاری را بشناسد؛ مدل را آموزش نمی‌دهند و در همهٔ کلاینت‌ها خودکار ثبت نمی‌شوند.\")}>\n      <ul className=\"docs-reference-links\">\n        <li><a className=\"docs-reference-link\" href=\"/llms.txt\">llms.txt</a> — {text(\"compact discovery index\", \"فهرست کوتاه برای کشف منابع\")}</li>\n        <li><a className=\"docs-reference-link\" href=\"/ai/index.md\">AI index</a> — {text(\"packages, foundations and skills\", \"پکیج‌ها، مبانی و اسکیل‌ها\")}</li>\n        <li><a className=\"docs-reference-link\" href=\"/ai/catalog.json\">catalog.json</a> — {text(\"searchable records and provenance\", \"رکوردها و اطلاعات منبع\")}</li>\n        <li><a className=\"docs-reference-link\" href=\"/ai/skills/virtari-design-system/SKILL.md\">Virtari router skill</a> — {text(\"start here to choose a focused skill\", \"شروع انتخاب اسکیل مرتبط\")}</li>\n      </ul>\n    </Section>",
+      "startLine": 16,
+      "endLine": 25,
+      "code": "<Section title={text(\"One reference, three ways to read it\", \"یک مرجع، سه راه برای خواندن\")}\n      description={text(\"Focused skills, a local MCP server and plain files share the same source-derived catalog. They help an agent discover Virtari; they do not train a model or automatically register an integration in every AI client.\", \"اسکیل‌های موضوعی، سرور محلی MCP و فایل‌های ساده از یک فهرست مشترک مبتنی بر منبع استفاده می‌کنند. این‌ها به ایجنت کمک می‌کنند ویرتاری را بشناسد؛ مدل را آموزش نمی‌دهند و در همهٔ کلاینت‌ها خودکار ثبت نمی‌شوند.\")}>\n      <p className=\"docs-prose\">{text(`The catalog holds ${AI_COUNTS.packages} packages and ${AI_COUNTS.skills} skills for three areas: React, React Native and the Virtari design file.`, `این فهرست ${AI_COUNTS.packages.toLocaleString(\"fa-IR\")} پکیج و ${AI_COUNTS.skills.toLocaleString(\"fa-IR\")} اسکیل در سه حوزه دارد: ری‌اکت، ری‌اکت نیتیو و فایل طراحی ویرتاری.`)}</p>\n      <ul className=\"docs-reference-links\">\n        <li><a className=\"docs-reference-link\" href=\"/llms.txt\">llms.txt</a> — {text(\"compact discovery index\", \"فهرست کوتاه برای کشف منابع\")}</li>\n        <li><a className=\"docs-reference-link\" href=\"/ai/index.md\">AI index</a> — {text(\"packages, foundations and skills\", \"پکیج‌ها، مبانی و اسکیل‌ها\")}</li>\n        <li><a className=\"docs-reference-link\" href=\"/ai/catalog.json\">catalog.json</a> — {text(\"searchable records and provenance\", \"رکوردها و اطلاعات منبع\")}</li>\n        <li><a className=\"docs-reference-link\" href=\"/ai/skills/virtari-design-system/SKILL.md\">Virtari router skill</a> — {text(\"start here to choose a focused skill\", \"شروع انتخاب اسکیل مرتبط\")}</li>\n      </ul>\n    </Section>",
       "imports": [
         "import { InlineCode as VirtariInlineCode } from \"@virtari-packages/react-code\";",
         "import { Stack } from \"@virtari-packages/react-layout\";",
         "import { Section } from \"../components\";",
+        "import { AI_COUNTS } from \"../site/counts\";",
         "import { ReferenceCode, useReferenceLanguage } from \"../components/KnowledgeReference\";"
       ]
     },
@@ -177118,38 +177121,40 @@
         "react-layout"
       ],
       "sourceId": "apps/docs/src/pages/AiIntegrationPage.tsx",
-      "startLine": 24,
-      "endLine": 30,
+      "startLine": 26,
+      "endLine": 32,
       "code": "<Section title={text(\"Install project-aware skills\", \"نصب اسکیل‌های آگاه از پروژه\")}>\n      <p className=\"docs-prose\">{text(\"The Virtari CLI ships the complete generated skill bundle. init installs it into .agents/skills and adds a managed AGENTS.md contract by default, so an agent reads the router skill before implementing UI.\", \"CLI ویرتاری کل مجموعهٔ اسکیل‌های تولیدشده را همراه خود دارد. دستور init به‌صورت پیش‌فرض آن را در .agents/skills نصب می‌کند و قرارداد مدیریت‌شدهٔ AGENTS.md را اضافه می‌کند تا ایجنت پیش از ساخت UI اسکیل اصلی را بخواند.\")}</p>\n      <ReferenceCode label={text(\"Install and maintain skills\", \"نصب و نگهداری اسکیل‌ها\")} code={\"pnpm dlx virtari@latest init\\npnpm dlx virtari@latest skills list\\npnpm dlx virtari@latest skills add\\npnpm dlx virtari@latest skills sync\"} />\n      <p className=\"docs-prose\">{text(\"The required workflow searches virtari.json, installed source, and the registry first. If a component exists, the agent adds and imports it. If none exists, it composes semantic HTML with Virtari layout primitives and exact utilities. Reusable component CSS consumes existing --vds-* variables; it does not invent variables, raw design values, arbitrary utilities, or Tailwind classes.\", \"روال الزامی ابتدا virtari.json، سورس نصب‌شده و رجیستری را جست‌وجو می‌کند. اگر کامپوننت وجود داشته باشد، ایجنت آن را اضافه و ایمپورت می‌کند. اگر وجود نداشته باشد، HTML معنایی را با primitiveهای لایه‌بندی و utilityهای دقیق ویرتاری ترکیب می‌کند. CSS کامپوننت قابل‌استفادهٔ مجدد فقط متغیرهای فعلی --vds-* را مصرف می‌کند و متغیر، مقدار خام طراحی، utility دلخواه یا کلاس Tailwind جدید نمی‌سازد.\")}</p>\n      <ReferenceCode label={text(\"Router skill\", \"اسکیل اصلی\")} code=\".agents/skills/virtari-design-system/SKILL.md\" />\n      <p className=\"docs-prose\">{text(\"Pass one or more skill names to skills add for a focused install, omit names for the complete bundle, use --skills-dir for another project-local destination, or init --no-skills to opt out.\", \"برای نصب محدود، نام یک یا چند اسکیل را به skills add بدهید؛ برای کل مجموعه نام را حذف کنید، برای مسیر محلی دیگر از --skills-dir و برای انصراف از init --no-skills استفاده کنید.\")}</p>\n    </Section>",
       "imports": [
         "import { InlineCode as VirtariInlineCode } from \"@virtari-packages/react-code\";",
         "import { Stack } from \"@virtari-packages/react-layout\";",
         "import { Section } from \"../components\";",
+        "import { AI_COUNTS } from \"../site/counts\";",
         "import { ReferenceCode, useReferenceLanguage } from \"../components/KnowledgeReference\";"
       ]
     },
     {
       "id": "ai-integration/3",
-      "title": "{text(\"Connect a local MCP server\", \"اتصال سرور محلی MCP\")}",
+      "title": "{text(\"Set up React Native\", \"راه‌اندازی ری‌اکت نیتیو\")}",
       "page": "ai-integration",
       "packageIds": [
         "react-code",
         "react-layout"
       ],
       "sourceId": "apps/docs/src/pages/AiIntegrationPage.tsx",
-      "startLine": 31,
+      "startLine": 33,
       "endLine": 37,
-      "code": "<Section title={text(\"Connect a local MCP server\", \"اتصال سرور محلی MCP\")}\n      description={text(\"Requires Node.js 20+ and pnpm. Run these commands from the repository root, then configure a host that supports local stdio MCP.\", \"به Node.js 20 یا جدیدتر و pnpm نیاز دارید. دستورها را از ریشهٔ مخزن اجرا کنید؛ سپس میزبانی را تنظیم کنید که MCP محلی با stdio را پشتیبانی کند.\")}>\n      <ReferenceCode label={text(\"Build and verify\", \"ساخت و بررسی\")} code={setup} />\n      <ReferenceCode label={text(\"Host configuration example\", \"نمونهٔ تنظیمات میزبان\")} code={config} />\n      <p className=\"docs-prose\">{text(\"Replace the absolute path with your checkout path. On Windows, forward slashes work in this JSON path too. This is a common host configuration shape; use your host's equivalent settings when its format differs. Launch the built Node executable so stdout remains reserved for protocol messages.\", \"مسیر مطلق را با مسیر مخزن خود جایگزین کنید. در ویندوز هم می‌توانید در این مسیر JSON از اسلش رو به جلو استفاده کنید. این یک قالب رایج تنظیمات است؛ اگر میزبان قالب دیگری دارد، از تنظیمات معادل آن استفاده کنید. فایل ساخته‌شده را با Node اجرا کنید تا stdout مخصوص پیام‌های پروتکل بماند.\")}</p>\n      <p className=\"docs-prose\">{text(\"This server is read-only: it lists records and reads allowlisted source text. It does not run project commands or write files. Local stdio is not a remote HTTP URL. Browser-only or cloud clients need a separately deployed compatible service; this setup does not deploy one.\", \"سرور فقط خواندنی است: رکوردها و متن منابع مجاز را می‌خواند. دستور پروژه اجرا نمی‌کند و فایل نمی‌نویسد. stdio محلی یک آدرس HTTP نیست. کلاینت‌های صرفاً مرورگری یا ابری به سرویس سازگار جداگانه نیاز دارند؛ این تنظیمات چنین سرویسی منتشر نمی‌کند.\")}</p>\n    </Section>",
+      "code": "<Section title={text(\"Set up React Native\", \"راه‌اندازی ری‌اکت نیتیو\")}\n      description={text(`${AI_COUNTS.nativePackages} packages cover Expo and React Native. They are installed as source from their own registry address, which init saves in virtari.json.`, `${AI_COUNTS.nativePackages.toLocaleString(\"fa-IR\")} پکیج، Expo و ری‌اکت نیتیو را پوشش می‌دهند. به‌صورت سورس و از آدرس رجیستری خودشان نصب می‌شوند و init آن را در virtari.json ذخیره می‌کند.`)}>\n      <ReferenceCode label={text(\"In the root of an Expo app\", \"در ریشهٔ یک برنامهٔ Expo\")} code={\"npx virtari init --registry https://raw.githubusercontent.com/itstheilya/virtari-ui/main/native/registry.json\\nnpx virtari add button card layout input\\nnpx virtari add virtari-ai\\nnpx expo install --fix\"} />\n      <p className=\"docs-prose\">{text(\"virtari-ai adds the project contract for agents and the design-rule checker for React Native. Requirements and limits are in native/README.md in the repository.\", \"virtari-ai قرارداد پروژه برای ایجنت‌ها و بررسی‌کنندهٔ قواعد طراحی ری‌اکت نیتیو را اضافه می‌کند. نیازمندی‌ها و محدودیت‌ها در native/README.md مخزن آمده است.\")}</p>\n    </Section>",
       "imports": [
         "import { InlineCode as VirtariInlineCode } from \"@virtari-packages/react-code\";",
         "import { Stack } from \"@virtari-packages/react-layout\";",
         "import { Section } from \"../components\";",
+        "import { AI_COUNTS } from \"../site/counts\";",
         "import { ReferenceCode, useReferenceLanguage } from \"../components/KnowledgeReference\";"
       ]
     },
     {
       "id": "ai-integration/4",
-      "title": "{text(\"Agent reading workflow\", \"روش مطالعه برای ایجنت\")}",
+      "title": "{text(\"Connect a local MCP server\", \"اتصال سرور محلی MCP\")}",
       "page": "ai-integration",
       "packageIds": [
         "react-code",
@@ -177158,17 +177163,18 @@
       "sourceId": "apps/docs/src/pages/AiIntegrationPage.tsx",
       "startLine": 38,
       "endLine": 44,
-      "code": "<Section title={text(\"Agent reading workflow\", \"روش مطالعه برای ایجنت\")}>\n      <ol className=\"docs-reference-links\">\n        <li><VirtariInlineCode>list_records</VirtariInlineCode> — {text(\"choose packages, sections, tokens, utilities, examples or sources; search and follow nextOffset.\", \"مجموعهٔ packages، sections، tokens، utilities، examples یا sources را انتخاب، جست‌وجو و nextOffset را دنبال کنید.\")}</li>\n        <li><VirtariInlineCode>get_record</VirtariInlineCode> — {text(\"read an exact ID, its API references, guidance and limitations.\", \"شناسهٔ دقیق، ارجاع API، راهنما و محدودیت‌های آن را بخوانید.\")}</li>\n        <li><VirtariInlineCode>read_source</VirtariInlineCode> — {text(\"read the source ID in bounded chunks until you have its imports and complete example context.\", \"منبع را با شناسهٔ آن در بخش‌های محدود بخوانید تا importها و متن کامل نمونه در دسترس باشد.\")}</li>\n      </ol>\n    </Section>",
+      "code": "<Section title={text(\"Connect a local MCP server\", \"اتصال سرور محلی MCP\")}\n      description={text(\"Requires Node.js 20+ and pnpm. Run these commands from the repository root, then configure a host that supports local stdio MCP.\", \"به Node.js 20 یا جدیدتر و pnpm نیاز دارید. دستورها را از ریشهٔ مخزن اجرا کنید؛ سپس میزبانی را تنظیم کنید که MCP محلی با stdio را پشتیبانی کند.\")}>\n      <ReferenceCode label={text(\"Build and verify\", \"ساخت و بررسی\")} code={setup} />\n      <ReferenceCode label={text(\"Host configuration example\", \"نمونهٔ تنظیمات میزبان\")} code={config} />\n      <p className=\"docs-prose\">{text(\"Replace the absolute path with your checkout path. On Windows, forward slashes work in this JSON path too. This is a common host configuration shape; use your host's equivalent settings when its format differs. Launch the built Node executable so stdout remains reserved for protocol messages.\", \"مسیر مطلق را با مسیر مخزن خود جایگزین کنید. در ویندوز هم می‌توانید در این مسیر JSON از اسلش رو به جلو استفاده کنید. این یک قالب رایج تنظیمات است؛ اگر میزبان قالب دیگری دارد، از تنظیمات معادل آن استفاده کنید. فایل ساخته‌شده را با Node اجرا کنید تا stdout مخصوص پیام‌های پروتکل بماند.\")}</p>\n      <p className=\"docs-prose\">{text(\"This server is read-only: it lists records and reads allowlisted source text. It checks code passed as text. It does not run project commands or change project files. Local stdio is not a remote HTTP URL. Browser-only or cloud clients need a separately deployed compatible service; this setup does not deploy one.\", \"سرور فقط خواندنی است: رکوردها و متن منابع مجاز را می‌خواند. کدی را که به‌صورت متن بدهید بررسی می‌کند. دستور پروژه اجرا نمی‌کند و فایل‌های پروژه را تغییر نمی‌دهد. stdio محلی یک آدرس HTTP نیست. کلاینت‌های صرفاً مرورگری یا ابری به سرویس سازگار جداگانه نیاز دارند؛ این تنظیمات چنین سرویسی منتشر نمی‌کند.\")}</p>\n    </Section>",
       "imports": [
         "import { InlineCode as VirtariInlineCode } from \"@virtari-packages/react-code\";",
         "import { Stack } from \"@virtari-packages/react-layout\";",
         "import { Section } from \"../components\";",
+        "import { AI_COUNTS } from \"../site/counts\";",
         "import { ReferenceCode, useReferenceLanguage } from \"../components/KnowledgeReference\";"
       ]
     },
     {
       "id": "ai-integration/5",
-      "title": "{text(\"Keep knowledge current\", \"به‌روز نگه‌داشتن دانش\")}",
+      "title": "{text(\"Agent reading workflow\", \"روش مطالعه برای ایجنت\")}",
       "page": "ai-integration",
       "packageIds": [
         "react-code",
@@ -177176,12 +177182,33 @@
       ],
       "sourceId": "apps/docs/src/pages/AiIntegrationPage.tsx",
       "startLine": 45,
-      "endLine": 48,
+      "endLine": 53,
+      "code": "<Section title={text(\"Agent reading workflow\", \"روش مطالعه برای ایجنت\")}>\n      <ol className=\"docs-reference-links\">\n        <li><VirtariInlineCode>get_started</VirtariInlineCode> — {text(\"call it first with react, react-native or design-file to get the working method, rules and skills of that area.\", \"اول آن را با react، react-native یا design-file صدا بزنید تا روش کار، قواعد و اسکیل‌های آن حوزه را بدهد.\")}</li>\n        <li><VirtariInlineCode>list_records</VirtariInlineCode> — {text(\"choose a collection such as packages, tokens, rules, icons, charts or skills; search and follow nextOffset.\", \"یک مجموعه مثل packages، tokens، rules، icons، charts یا skills را انتخاب، جست‌وجو و nextOffset را دنبال کنید.\")}</li>\n        <li><VirtariInlineCode>get_record</VirtariInlineCode> — {text(\"read an exact ID, its API references, guidance and limitations.\", \"شناسهٔ دقیق، ارجاع API، راهنما و محدودیت‌های آن را بخوانید.\")}</li>\n        <li><VirtariInlineCode>read_source</VirtariInlineCode> — {text(\"read the source ID in bounded chunks until you have its imports and complete example context.\", \"منبع را با شناسهٔ آن در بخش‌های محدود بخوانید تا importها و متن کامل نمونه در دسترس باشد.\")}</li>\n        <li><VirtariInlineCode>check_code</VirtariInlineCode> — {text(\"run the design rules on React or React Native code before you finish.\", \"پیش از پایان کار، قواعد طراحی را روی کد ری‌اکت یا ری‌اکت نیتیو اجرا کنید.\")}</li>\n      </ol>\n    </Section>",
+      "imports": [
+        "import { InlineCode as VirtariInlineCode } from \"@virtari-packages/react-code\";",
+        "import { Stack } from \"@virtari-packages/react-layout\";",
+        "import { Section } from \"../components\";",
+        "import { AI_COUNTS } from \"../site/counts\";",
+        "import { ReferenceCode, useReferenceLanguage } from \"../components/KnowledgeReference\";"
+      ]
+    },
+    {
+      "id": "ai-integration/6",
+      "title": "{text(\"Keep knowledge current\", \"به‌روز نگه‌داشتن دانش\")}",
+      "page": "ai-integration",
+      "packageIds": [
+        "react-code",
+        "react-layout"
+      ],
+      "sourceId": "apps/docs/src/pages/AiIntegrationPage.tsx",
+      "startLine": 54,
+      "endLine": 57,
       "code": "<Section title={text(\"Keep knowledge current\", \"به‌روز نگه‌داشتن دانش\")}>\n      <ReferenceCode label={text(\"After source or guidance changes\", \"پس از تغییر منبع یا راهنما\")} code={\"pnpm ai:build\\npnpm ai:check\\npnpm ai:test\\npnpm mcp:build\\npnpm mcp:test\"} />\n      <p className=\"docs-prose\">{text(\"Edit package source and ai/authoring guidance, then regenerate. Do not patch generated catalogs or skills. ai:check detects drift; MCP checks validate the real transport. See ai/README.md and apps/mcp/README.md in the repository for the complete maintenance and compatibility notes.\", \"منبع پکیج و راهنمای ai/authoring را ویرایش و سپس دوباره تولید کنید. فهرست‌ها و اسکیل‌های تولیدشده را دستی تغییر ندهید. ai:check اختلاف با منبع و تست‌های MCP ارتباط واقعی را بررسی می‌کنند. جزئیات نگهداری و سازگاری در ai/README.md و apps/mcp/README.md مخزن است.\")}</p>\n    </Section>",
       "imports": [
         "import { InlineCode as VirtariInlineCode } from \"@virtari-packages/react-code\";",
         "import { Stack } from \"@virtari-packages/react-layout\";",
         "import { Section } from \"../components\";",
+        "import { AI_COUNTS } from \"../site/counts\";",
         "import { ReferenceCode, useReferenceLanguage } from \"../components/KnowledgeReference\";"
       ]
     },
@@ -199247,8 +199274,8 @@
     },
     {
       "id": "apps/docs/src/pages/AiIntegrationPage.tsx",
-      "sha256": "9a678c1f16f5d3e599b530b0f38704d50fed20c7968727cacafa83b993d3e186",
-      "bytes": 9507,
+      "sha256": "f8e208302c33088990942eee9d991cb3ff6258132be8433b0bc77f2ffc1864ce",
+      "bytes": 12174,
       "kind": "tsx"
     },
     {
@@ -199762,6 +199789,12 @@
       "kind": "ts"
     },
     {
+      "id": "apps/docs/src/site/ChartDay.tsx",
+      "sha256": "b51ffbad9e04a44efa9e5c5018cea63c607e843eecf5e8ebcb2e570201b98633",
+      "bytes": 4533,
+      "kind": "tsx"
+    },
+    {
       "id": "apps/docs/src/site/ChartSpecimen.tsx",
       "sha256": "7b374834f7592c87e48dd4910ebca515a3f59b1a6697c6756131833dc97d36a2",
       "bytes": 917,
@@ -199787,8 +199820,8 @@
     },
     {
       "id": "apps/docs/src/site/Landing.tsx",
-      "sha256": "177b1013edb6a593f709ede839fc0f761b073b8efbc5a897b89d15967e54717b",
-      "bytes": 15158,
+      "sha256": "c273ee3f67129f0053c604c6e51e2a5524919100c9f127018f5e42d23e186de1",
+      "bytes": 16929,
       "kind": "tsx"
     },
     {
@@ -199837,6 +199870,12 @@
       "id": "apps/docs/src/site/catalog.ts",
       "sha256": "0cfc328af5bbd0a2277ef054ae8f8f76ff973c1742f35bdbd1d8734988e7b628",
       "bytes": 765,
+      "kind": "ts"
+    },
+    {
+      "id": "apps/docs/src/site/counts.ts",
+      "sha256": "b8e3f12034b7bc76b46ec5cd5be366bddfb55efc7a643d3a6e021e01eb6f809a",
+      "bytes": 189,
       "kind": "ts"
     },
     {
@@ -199913,8 +199952,8 @@
     },
     {
       "id": "apps/docs/src/styles/site.css",
-      "sha256": "18a2674c4bc2691c8574e0106aa94e2bf26f7c1fe574c2f21eacf8d3d075ffab",
-      "bytes": 23411,
+      "sha256": "3c5e32c19038f4b4b24f0f19d15253ea5f5f730cb12019f344326b011d7f8793",
+      "bytes": 23916,
       "kind": "css"
     },
     {
@@ -204875,8 +204914,8 @@
     },
     {
       "id": "packages/react-charts/src/Charts.css",
-      "sha256": "88cbe842cab3da367bd175f258c2eb7f588ec7f217f36ca48e5fa5376600e62b",
-      "bytes": 21803,
+      "sha256": "9fd4ec1648f0bbcb69bafad7b6e65a705c1811cd38a84239e164edd45d5e626e",
+      "bytes": 21896,
       "kind": "css"
     },
     {
