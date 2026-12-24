@@ -6823,6 +6823,7 @@
         "tabs/7",
         "tabs/8",
         "tabs/9",
+        "tabs/10",
         "tag-input/1",
         "tag-input/2",
         "tag-input/3",
@@ -18386,6 +18387,7 @@
         "tabs/7",
         "tabs/8",
         "tabs/9",
+        "tabs/10",
         "textarea/1",
         "textarea/2",
         "textarea/3",
@@ -18842,7 +18844,8 @@
         "tabs/6",
         "tabs/7",
         "tabs/8",
-        "tabs/9"
+        "tabs/9",
+        "tabs/10"
       ],
       "guidance": [
         "Compose Tabs > TabsList > TabsTrigger with matching TabsContent value strings under the same root. Put variant, size, fullWidth, animatedIndicator and autoScroll on TabsList, not Tabs.",
@@ -187791,8 +187794,8 @@
         "react-tabs"
       ],
       "sourceId": "apps/docs/src/pages/TabsPage.tsx",
-      "startLine": 97,
-      "endLine": 109,
+      "startLine": 100,
+      "endLine": 112,
       "code": "<Section\n        title=\"Variants\"\n        description=\"Nine appearance styles covering the industry standards.\"\n      >\n        <div className=\"docs-tabs-stack\">\n          {VARIANTS.map((v) => (\n            <div key={v} className=\"docs-stack-item\">\n              <h3 className=\"docs-subtitle\">{v}</h3>\n              <DemoTabs variant={v} />\n            </div>\n          ))}\n        </div>\n      </Section>",
       "imports": [
         "import { CodeBlock as VirtariCodeBlock } from \"@virtari-packages/react-code\";",
@@ -187812,8 +187815,8 @@
         "react-tabs"
       ],
       "sourceId": "apps/docs/src/pages/TabsPage.tsx",
-      "startLine": 111,
-      "endLine": 123,
+      "startLine": 114,
+      "endLine": 126,
       "code": "<Section\n        title=\"Sizes\"\n        description=\"Eight-tier ramp shared with Button / Select / Input.\"\n      >\n        <div className=\"docs-tabs-stack\">\n          {SIZES.map((s) => (\n            <div key={s} className=\"docs-stack-item\">\n              <h3 className=\"docs-subtitle\">{s}</h3>\n              <DemoTabs variant=\"pills\" size={s} />\n            </div>\n          ))}\n        </div>\n      </Section>",
       "imports": [
         "import { CodeBlock as VirtariCodeBlock } from \"@virtari-packages/react-code\";",
@@ -187833,8 +187836,8 @@
         "react-tabs"
       ],
       "sourceId": "apps/docs/src/pages/TabsPage.tsx",
-      "startLine": 125,
-      "endLine": 153,
+      "startLine": 128,
+      "endLine": 156,
       "code": "<Section\n        title=\"Vertical orientation\"\n        description=\"List sits on the start side; content fills the rest. Pass collapseAt to fold back to horizontal when the container is narrow.\"\n      >\n        <div className=\"docs-tabs-stack\">\n          <div className=\"docs-stack-item\">\n            <h3 className=\"docs-subtitle\">underline · vertical</h3>\n            <DemoTabs variant=\"underline\" orientation=\"vertical\" />\n          </div>\n          <div className=\"docs-stack-item\">\n            <h3 className=\"docs-subtitle\">pills · vertical</h3>\n            <DemoTabs variant=\"pills\" orientation=\"vertical\" />\n          </div>\n          <div className=\"docs-stack-item\">\n            <h3 className=\"docs-subtitle\">segmented · vertical</h3>\n            <DemoTabs variant=\"segmented\" orientation=\"vertical\" />\n          </div>\n          <div className=\"docs-stack-item\">\n            <h3 className=\"docs-subtitle\">\n              boxed · vertical (collapseAt=520)\n            </h3>\n            <DemoTabs\n              variant=\"boxed\"\n              orientation=\"vertical\"\n              collapseAt={520}\n            />\n          </div>\n        </div>\n      </Section>",
       "imports": [
         "import { CodeBlock as VirtariCodeBlock } from \"@virtari-packages/react-code\";",
@@ -187854,8 +187857,8 @@
         "react-tabs"
       ],
       "sourceId": "apps/docs/src/pages/TabsPage.tsx",
-      "startLine": 155,
-      "endLine": 214,
+      "startLine": 158,
+      "endLine": 217,
       "code": "<Section\n        title=\"Carousel (mobile swipe/drag)\"\n        description=\"Wrap content in TabsPanels to enable a carousel-style sliding track. On touch devices, users can drag left/right to navigate — with rubber-banding at the edges. Desktop pointers fall back to clicking tabs.\"\n      >\n        <div className=\"docs-tabs-stack\">\n          <div className=\"docs-stack-item\">\n            <h3 className=\"docs-subtitle\">segmented · carousel</h3>\n            <Tabs defaultValue=\"overview\">\n              <TabsList aria-label=\"Workspace sections\" variant=\"segmented\" fullWidth>\n                <TabsTrigger value=\"overview\">Overview</TabsTrigger>\n                <TabsTrigger value=\"analytics\">Analytics</TabsTrigger>\n                <TabsTrigger value=\"reports\">Reports</TabsTrigger>\n                <TabsTrigger value=\"settings\">Settings</TabsTrigger>\n              </TabsList>\n              <TabsPanels>\n                <TabsContent value=\"overview\">\n                  <p>\n                    Overview panel — high-level metrics. Swipe left on touch\n                    to see Analytics.\n                  </p>\n                </TabsContent>\n                <TabsContent value=\"analytics\">\n                  <p>Analytics panel — charts, funnels, retention cohorts.</p>\n                </TabsContent>\n                <TabsContent value=\"reports\">\n                  <p>Reports panel — exports, scheduled deliveries.</p>\n                </TabsContent>\n                <TabsContent value=\"settings\">\n                  <p>Settings panel — preferences and integrations.</p>\n                </TabsContent>\n              </TabsPanels>\n            </Tabs>\n          </div>\n\n          <div className=\"docs-stack-item\">\n            <h3 className=\"docs-subtitle\">pills · carousel</h3>\n            <Tabs defaultValue=\"a\">\n              <TabsList aria-label=\"Workspace sections\" variant=\"pills\">\n                <TabsTrigger value=\"a\">Photos</TabsTrigger>\n                <TabsTrigger value=\"b\">Albums</TabsTrigger>\n                <TabsTrigger value=\"c\">Shared</TabsTrigger>\n              </TabsList>\n              <TabsPanels>\n                <TabsContent value=\"a\">\n                  <p>\n                    Photos — all recent captures. Try swiping to Albums on a\n                    touch device.\n                  </p>\n                </TabsContent>\n                <TabsContent value=\"b\">\n                  <p>Albums — grouped collections.</p>\n                </TabsContent>\n                <TabsContent value=\"c\">\n                  <p>Shared — albums shared with you.</p>\n                </TabsContent>\n              </TabsPanels>\n            </Tabs>\n          </div>\n        </div>\n      </Section>",
       "imports": [
         "import { CodeBlock as VirtariCodeBlock } from \"@virtari-packages/react-code\";",
@@ -187875,8 +187878,8 @@
         "react-tabs"
       ],
       "sourceId": "apps/docs/src/pages/TabsPage.tsx",
-      "startLine": 216,
-      "endLine": 254,
+      "startLine": 219,
+      "endLine": 257,
       "code": "<Section\n        title=\"Panel mounting\"\n        description=\"TabsPanels defaults to mounting every panel for seamless carousel transitions. For heavy tab content, set mountStrategy to adjacent so only the active panel and its previous/next neighbors stay mounted.\"\n      >\n        <div className=\"docs-tabs-stack\">\n          <div className=\"docs-stack-item\">\n            <h3 className=\"docs-subtitle\">adjacent mounting</h3>\n            <Tabs defaultValue=\"summary\">\n              <TabsList aria-label=\"Workspace sections\" variant=\"segmented\" fullWidth>\n                <TabsTrigger value=\"summary\">Summary</TabsTrigger>\n                <TabsTrigger value=\"traffic\">Traffic</TabsTrigger>\n                <TabsTrigger value=\"revenue\">Revenue</TabsTrigger>\n                <TabsTrigger value=\"exports\">Exports</TabsTrigger>\n              </TabsList>\n              <TabsPanels mountStrategy=\"adjacent\">\n                <TabsContent value=\"summary\">\n                  <p>Summary panel - mounted with its immediate neighbors.</p>\n                </TabsContent>\n                <TabsContent value=\"traffic\">\n                  <p>Traffic panel - charts or tables can initialize lazily.</p>\n                </TabsContent>\n                <TabsContent value=\"revenue\">\n                  <p>Revenue panel - distant panels remain unmounted.</p>\n                </TabsContent>\n                <TabsContent value=\"exports\">\n                  <p>Exports panel - mounted when selected or adjacent.</p>\n                </TabsContent>\n              </TabsPanels>\n            </Tabs>\n          </div>\n\n          <VirtariCodeBlock renderer=\"static\" language=\"tsx\" code={`<TabsPanels mountStrategy=\"adjacent\">\n  <TabsContent value=\"summary\">...</TabsContent>\n  <TabsContent value=\"traffic\">...</TabsContent>\n  <TabsContent value=\"revenue\">...</TabsContent>\n  <TabsContent value=\"exports\">...</TabsContent>\n</TabsPanels>`} />\n        </div>\n      </Section>",
       "imports": [
         "import { CodeBlock as VirtariCodeBlock } from \"@virtari-packages/react-code\";",
@@ -187896,8 +187899,8 @@
         "react-tabs"
       ],
       "sourceId": "apps/docs/src/pages/TabsPage.tsx",
-      "startLine": 256,
-      "endLine": 270,
+      "startLine": 259,
+      "endLine": 273,
       "code": "<Section\n        title=\"Full-width\"\n        description=\"Triggers share the available width. Long labels wrap and the row grows to keep text centered.\"\n      >\n        <div className=\"docs-tabs-stack\">\n          <div className=\"docs-stack-item\">\n            <h3 className=\"docs-subtitle\">segmented · fullWidth</h3>\n            <DemoTabs variant=\"segmented\" fullWidth />\n          </div>\n          <div className=\"docs-stack-item\">\n            <h3 className=\"docs-subtitle\">underline · fullWidth</h3>\n            <DemoTabs variant=\"underline\" fullWidth />\n          </div>\n        </div>\n      </Section>",
       "imports": [
         "import { CodeBlock as VirtariCodeBlock } from \"@virtari-packages/react-code\";",
@@ -187917,8 +187920,8 @@
         "react-tabs"
       ],
       "sourceId": "apps/docs/src/pages/TabsPage.tsx",
-      "startLine": 272,
-      "endLine": 286,
+      "startLine": 275,
+      "endLine": 289,
       "code": "<Section\n        title=\"Disabled\"\n        description=\"Individual triggers can be disabled; they are skipped in keyboard navigation.\"\n      >\n        <div className=\"docs-tabs-stack\">\n          <div className=\"docs-stack-item\">\n            <h3 className=\"docs-subtitle\">underline · disabled item</h3>\n            <DemoTabs variant=\"underline\" disabledItem=\"reports\" />\n          </div>\n          <div className=\"docs-stack-item\">\n            <h3 className=\"docs-subtitle\">solid · disabled item</h3>\n            <DemoTabs variant=\"solid\" disabledItem=\"analytics\" />\n          </div>\n        </div>\n      </Section>",
       "imports": [
         "import { CodeBlock as VirtariCodeBlock } from \"@virtari-packages/react-code\";",
@@ -187938,8 +187941,8 @@
         "react-tabs"
       ],
       "sourceId": "apps/docs/src/pages/TabsPage.tsx",
-      "startLine": 288,
-      "endLine": 314,
+      "startLine": 291,
+      "endLine": 317,
       "code": "<Section\n        title=\"Animated indicator\"\n        description=\"A sliding indicator follows the active trigger on underline / line / pills / segmented. Toggle to compare.\"\n      >\n        <div className=\"docs-tabs-stack\">\n          <label className=\"docs-inline-field\">\n            <Switch\n              aria-label=\"Animate selected tab indicator\"\n              checked={animated}\n              onCheckedChange={setAnimated}\n            />\n            <span>animatedIndicator = {String(animated)}</span>\n          </label>\n          <div className=\"docs-stack-item\">\n            <h3 className=\"docs-subtitle\">underline</h3>\n            <DemoTabs variant=\"underline\" animatedIndicator={animated} />\n          </div>\n          <div className=\"docs-stack-item\">\n            <h3 className=\"docs-subtitle\">pills</h3>\n            <DemoTabs variant=\"pills\" animatedIndicator={animated} />\n          </div>\n          <div className=\"docs-stack-item\">\n            <h3 className=\"docs-subtitle\">segmented</h3>\n            <DemoTabs variant=\"segmented\" animatedIndicator={animated} />\n          </div>\n        </div>\n      </Section>",
       "imports": [
         "import { CodeBlock as VirtariCodeBlock } from \"@virtari-packages/react-code\";",
@@ -187951,6 +187954,27 @@
     },
     {
       "id": "tabs/9",
+      "title": "Draggable indicator",
+      "page": "tabs",
+      "packageIds": [
+        "react-code",
+        "react-switch",
+        "react-tabs"
+      ],
+      "sourceId": "apps/docs/src/pages/TabsPage.tsx",
+      "startLine": 319,
+      "endLine": 333,
+      "code": "<Section\n        title=\"Draggable indicator\"\n        description=\"Hold the selected tab and slide it: the tab under the indicator is selected when you let go. With a mouse you can start on any tab. Clicks and arrow keys work as before. Set draggableIndicator to false to turn it off.\"\n      >\n        <div className=\"docs-tabs-stack\">\n          <div className=\"docs-stack-item\">\n            <h3 className=\"docs-subtitle\">draggable by default</h3>\n            <DemoTabs variant=\"segmented\" />\n          </div>\n          <div className=\"docs-stack-item\">\n            <h3 className=\"docs-subtitle\">draggableIndicator = false</h3>\n            <DemoTabs variant=\"segmented\" draggableIndicator={false} />\n          </div>\n        </div>\n      </Section>",
+      "imports": [
+        "import { CodeBlock as VirtariCodeBlock } from \"@virtari-packages/react-code\";",
+        "import { useState } from \"react\";",
+        "import { Switch } from \"@virtari-packages/react-switch\";",
+        "import {\n  Tabs,\n  TabsList,\n  TabsTrigger,\n  TabsContent,\n  TabsPanels,\n  type TabsVariant,\n  type TabsSize,\n} from \"@virtari-packages/react-tabs\";",
+        "import { Section } from \"../components\";"
+      ]
+    },
+    {
+      "id": "tabs/10",
       "title": "Usage",
       "page": "tabs",
       "packageIds": [
@@ -187959,8 +187983,8 @@
         "react-tabs"
       ],
       "sourceId": "apps/docs/src/pages/TabsPage.tsx",
-      "startLine": 316,
-      "endLine": 344,
+      "startLine": 335,
+      "endLine": 363,
       "code": "<Section title=\"Usage\">\n        <VirtariCodeBlock renderer=\"static\" language=\"tsx\" code={`import {\n  Tabs, TabsList, TabsTrigger, TabsContent,\n} from \"@virtari-packages/react-tabs\";\n\n<Tabs defaultValue=\"overview\">\n  <TabsList aria-label=\"Workspace sections\" variant=\"pills\" size=\"md\">\n    <TabsTrigger value=\"overview\">Overview</TabsTrigger>\n    <TabsTrigger value=\"analytics\">Analytics</TabsTrigger>\n    <TabsTrigger value=\"settings\">Settings</TabsTrigger>\n  </TabsList>\n  <TabsContent value=\"overview\">...</TabsContent>\n  <TabsContent value=\"analytics\">...</TabsContent>\n  <TabsContent value=\"settings\">...</TabsContent>\n</Tabs>`} />\n        <VirtariCodeBlock renderer=\"static\" language=\"tsx\" code={`// Carousel panels with lazy-adjacent mounting for heavy content\n<Tabs defaultValue=\"overview\">\n  <TabsList aria-label=\"Workspace sections\" variant=\"segmented\" fullWidth>\n    <TabsTrigger value=\"overview\">Overview</TabsTrigger>\n    <TabsTrigger value=\"analytics\">Analytics</TabsTrigger>\n    <TabsTrigger value=\"reports\">Reports</TabsTrigger>\n  </TabsList>\n  <TabsPanels mountStrategy=\"adjacent\">\n    <TabsContent value=\"overview\">...</TabsContent>\n    <TabsContent value=\"analytics\">...</TabsContent>\n    <TabsContent value=\"reports\">...</TabsContent>\n  </TabsPanels>\n</Tabs>`} />\n      </Section>",
       "imports": [
         "import { CodeBlock as VirtariCodeBlock } from \"@virtari-packages/react-code\";",
@@ -197612,8 +197636,8 @@
     },
     {
       "id": "apps/docs/src/pages/TabsPage.tsx",
-      "sha256": "3512179624c436d630e3bedd1785b15bcbc9d3aa0c4db1d7a0c6ebcc9e8019ac",
-      "bytes": 12797,
+      "sha256": "5007ab78c961c4ed84a89631d5b1434caacf8d44de109ff4f633d676a9b75fb1",
+      "bytes": 13654,
       "kind": "tsx"
     },
     {
@@ -197720,8 +197744,8 @@
     },
     {
       "id": "apps/docs/src/site/CutStage.tsx",
-      "sha256": "8b0651cf8bb5e16b475740ee24ca56a0e909072014f2087189370d88653f5815",
-      "bytes": 10136,
+      "sha256": "a1366350109f5f37a3640322ec7c0bd5aac4c2ea6337c29299d9b3b52bb87a59",
+      "bytes": 11019,
       "kind": "tsx"
     },
     {
@@ -197768,8 +197792,8 @@
     },
     {
       "id": "apps/docs/src/site/TryWall.tsx",
-      "sha256": "ded57659d7ff009b59dda83106d4388300731096f451b377a7c5cc85292cca98",
-      "bytes": 4719,
+      "sha256": "e7c5093e0e48a608494c28f1f8970ed93adaee40beaf992f0aa00883cc59480e",
+      "bytes": 4846,
       "kind": "tsx"
     },
     {
@@ -197791,6 +197815,12 @@
       "kind": "ts"
     },
     {
+      "id": "apps/docs/src/site/refraction.ts",
+      "sha256": "0f13eb07dc2c938ebf3986b152fad0b0393cf3deeb80aad3faea51abe81ac105",
+      "bytes": 61,
+      "kind": "ts"
+    },
+    {
       "id": "apps/docs/src/site/specimens.tsx",
       "sha256": "96c58d6f6a241fcebb4634ac5b8bb22919dfb9c694e95462dffe885cb235210d",
       "bytes": 27871,
@@ -197798,8 +197828,8 @@
     },
     {
       "id": "apps/docs/src/site/surfaces.ts",
-      "sha256": "aaafc7d46a7292980b99fed45c6f14bd939f8d172a4a02d3b55ac65a1f89ec62",
-      "bytes": 3093,
+      "sha256": "ba4af22d605e7985ef5e62cd4c561f3621cecce3082f9e2e5e5eea7d768682d0",
+      "bytes": 3092,
       "kind": "ts"
     },
     {
