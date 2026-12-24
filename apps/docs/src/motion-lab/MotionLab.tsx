@@ -19,7 +19,7 @@ const only = new URLSearchParams(location.search).get("section");
 
 export function MotionLab() {
   const [theme, setTheme] = useState("light");
-  const [surface, setSurface] = useState("glass");
+  const [surface, setSurface] = useState("liquid");
   const [dir, setDir] = useState("ltr");
   useEffect(() => {
     const root = document.documentElement;
@@ -38,6 +38,7 @@ export function MotionLab() {
             <SegmentedControlItem value="dark">Dark</SegmentedControlItem>
           </SegmentedControl>
           <SegmentedControl size="sm" value={surface} onValueChange={setSurface} aria-label="Surface style">
+            <SegmentedControlItem value="liquid">Liquid</SegmentedControlItem>
             <SegmentedControlItem value="glass">Glass</SegmentedControlItem>
             <SegmentedControlItem value="tonal">Tonal</SegmentedControlItem>
             <SegmentedControlItem value="bordered">Bordered</SegmentedControlItem>
