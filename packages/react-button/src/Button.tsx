@@ -125,8 +125,8 @@ export const Button = forwardRef<HTMLButtonElement, ButtonProps>(function Button
   const hasTextContent = hasReadableText(contentChildren, hasAccessibleName && Children.count(contentChildren) === 1);
   const hasBareVisualChild = Children.toArray(contentChildren).length > 0 && !hasTextContent;
   const visualSlotCount =
-    Number(leftSection != null) +
-    Number(rightSection != null) +
+    Number(Boolean(leftSection)) +
+    Number(Boolean(rightSection)) +
     Number(hasBareVisualChild);
   const iconOnly = iconOnlyProp ?? (visualSlotCount === 1 && !hasTextContent);
 

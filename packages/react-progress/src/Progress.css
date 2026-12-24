@@ -94,6 +94,10 @@
     letter-spacing: 0.03em;
     pointer-events: none;
     white-space: nowrap;
+
+    &:dir(rtl) {
+      translate: 50% -50%;
+    }
   }
 
   .vds-progress[data-size="xs"] .vds-progress-label,

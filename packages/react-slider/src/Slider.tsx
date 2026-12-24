@@ -6,6 +6,8 @@ import { DirectionProvider } from "@virtari-packages/primitives/direction";
 /* ── Slider ── */
 export interface SliderProps
   extends React.ComponentPropsWithoutRef<typeof SliderPrimitive.Root> {
+  /** Accessible name per thumb. A range defaults to "Minimum" and "Maximum". */
+  thumbLabels?: string[];
   ref?: Ref<ComponentRef<typeof SliderPrimitive.Root>>;
 }
 
@@ -18,6 +20,11 @@ export function Slider({
   max = 100,
   minStepsBetweenThumbs = 1,
   dir,
+  thumbLabels,
+  "aria-label": ariaLabel,
+  "aria-labelledby": ariaLabelledBy,
+  "aria-describedby": ariaDescribedBy,
+  "aria-valuetext": ariaValueText,
   ...props
 }: SliderProps) {
   const thumbValues =
@@ -25,11 +32,20 @@ export function Slider({
       ? value
       : Array.isArray(defaultValue)
         ? defaultValue
-        : [min, max];
+        : [min];
   /* Auto-detect direction so the range fill anchors to inline-start and
      keyboard arrows mirror in RTL. DirectionProvider is the primitives' designated
      channel for passing direction down to primitives. Explicit `dir` wins. */
   const autoDir = useDirection();
+  /* role="slider" lives on the thumb, so a lone thumb takes the consumer's
+     name; several thumbs share it through a labelled group. */
+  const isRange = thumbValues.length > 1;
+  const hasGroupName = isRange && Boolean(ariaLabel || ariaLabelledBy);
+  const thumbName = (index: number) => {
+    const label = thumbLabels?.[index];
+    if (label) return { "aria-label": label };
+    return isRange ? {} : { "aria-label": ariaLabel, "aria-labelledby": ariaLabelledBy };
+  };
 
   return (
     <DirectionProvider dir={dir ?? autoDir}>
@@ -41,13 +57,22 @@ export function Slider({
         min={min}
         max={max}
         minStepsBetweenThumbs={minStepsBetweenThumbs}
+        role={hasGroupName ? "group" : undefined}
+        aria-label={isRange ? ariaLabel : undefined}
+        aria-labelledby={isRange ? ariaLabelledBy : undefined}
         {...props}
       >
         <SliderPrimitive.Track className="vds-slider-track">
           <SliderPrimitive.Range className="vds-slider-range" />
         </SliderPrimitive.Track>
         {thumbValues.map((_, i) => (
-          <SliderPrimitive.Thumb key={i} className="vds-slider-thumb" />
+          <SliderPrimitive.Thumb
+            key={i}
+            className="vds-slider-thumb"
+            {...thumbName(i)}
+            aria-describedby={ariaDescribedBy}
+            aria-valuetext={isRange ? undefined : ariaValueText}
+          />
         ))}
       </SliderPrimitive.Root>
     </DirectionProvider>

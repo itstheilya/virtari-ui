@@ -1,4 +1,4 @@
-import { cn } from "@virtari-packages/utils";
+import { cn, controlText } from "@virtari-packages/utils";
 import type { ComponentRef, Ref } from "react";
 import * as TogglePrimitive from "@virtari-packages/primitives/toggle";
 
@@ -17,6 +17,8 @@ export function Toggle({
   variant = "default",
   size = "md",
   className,
+  asChild,
+  children,
   ref,
   ...props
 }: ToggleProps) {
@@ -26,7 +28,10 @@ export function Toggle({
       className={cn("vds-toggle", className)}
       data-variant={variant}
       data-size={size}
+      asChild={asChild}
       {...props}
-    />
+    >
+      {asChild ? children : controlText(children)}
+    </TogglePrimitive.Root>
   );
 }

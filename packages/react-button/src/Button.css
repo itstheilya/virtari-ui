@@ -11,7 +11,8 @@
     vertical-align: middle;
 
     box-sizing: border-box;
-    min-block-size: var(--button-height);
+    /* Enlarged text keeps its full line box even though the label is trimmed. */
+    min-block-size: max(var(--button-height), calc(1lh + 2 * var(--button-border-width)));
     min-inline-size: var(--button-min-width);
     max-inline-size: 100%;
     padding-inline: var(--button-padding-inline);

@@ -286,7 +286,7 @@ export const ComboboxTrigger = forwardRef<HTMLDivElement, ComboboxTriggerProps>(
         aria-haspopup="listbox"
         aria-expanded={open}
         aria-controls={listId}
-        aria-activedescendant={!searchable && open && highlightedIndex >= 0 ? getItemId(highlightedIndex) : undefined}
+        aria-activedescendant={!searchable && open && !loading && highlightedIndex >= 0 ? getItemId(highlightedIndex) : undefined}
         aria-disabled={disabled || undefined}
         aria-invalid={invalid || undefined}
         aria-busy={loading || undefined}
@@ -404,11 +404,12 @@ export const ComboboxContent = forwardRef<HTMLDivElement, ComboboxContentProps>(
   onOpenAutoFocus,
   onCloseAutoFocus,
   onInteractOutside,
+  onEscapeKeyDown,
   onKeyDownCapture,
   ...props
 }, ref) {
   const { size } = useComboboxVisual();
-  const { inputRef, triggerRef, searchable } = useComboboxContext();
+  const { inputRef, triggerRef, searchable, searchQuery, setSearchQuery } = useComboboxContext();
   const leaveFocus = useRef(false);
 
   return (
@@ -433,7 +434,21 @@ export const ComboboxContent = forwardRef<HTMLDivElement, ComboboxContentProps>(
         }}
         onInteractOutside={(e) => {
           onInteractOutside?.(e);
-          if (!e.defaultPrevented) leaveFocus.current = true;
+          if (e.defaultPrevented) return;
+          // The trigger toggles itself; dismissing here would reopen on click.
+          const target = e.target as HTMLElement;
+          if (triggerRef.current?.contains(target) && !target.closest("button")) {
+            e.preventDefault();
+            return;
+          }
+          leaveFocus.current = true;
+        }}
+        onEscapeKeyDown={(e) => {
+          onEscapeKeyDown?.(e);
+          if (e.defaultPrevented || !searchQuery) return;
+          // First Escape clears the query; the next one closes the popup.
+          e.preventDefault();
+          setSearchQuery("");
         }}
         onKeyDownCapture={(e) => {
           onKeyDownCapture?.(e);
@@ -482,6 +497,7 @@ export const ComboboxInput = forwardRef<HTMLInputElement, ComboboxInputProps>(fu
     getItemId,
     searchable,
     filteredItems,
+    loading,
   } = useComboboxContext();
 
   const setRef = useComposedRefs(inputRef, ref);
@@ -489,7 +505,7 @@ export const ComboboxInput = forwardRef<HTMLInputElement, ComboboxInputProps>(fu
   if (!searchable) return null;
 
   const activeId =
-    highlightedIndex >= 0 && highlightedIndex < filteredItems.length
+    !loading && highlightedIndex >= 0 && highlightedIndex < filteredItems.length
       ? getItemId(highlightedIndex)
       : undefined;
 
@@ -731,6 +747,8 @@ export const ComboboxItem = forwardRef<HTMLDivElement, ComboboxItemProps>(functi
       role="option"
       aria-selected={selected}
       aria-disabled={itemDisabled || undefined}
+      aria-setsize={virtualized && index >= 0 ? filteredItems.length : undefined}
+      aria-posinset={virtualized && index >= 0 ? index + 1 : undefined}
       className={cn("vds-combobox-item", className)}
       data-highlighted={highlighted ? "true" : undefined}
       onPointerDown={(e) => {

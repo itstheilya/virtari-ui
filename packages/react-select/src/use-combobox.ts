@@ -189,9 +189,14 @@ export function useCombobox<T extends ComboboxItemData = ComboboxItemData>(
 
   /* ── search ── */
   const [searchQuery, setSearchQuery] = useState("");
+  /* An inline handler must not re-run the search on every consumer render. */
+  const onSearchChangeRef = useRef(onSearchChange);
   useEffect(() => {
-    if (externalSearch) onSearchChange?.(searchQuery);
-  }, [searchQuery, externalSearch, onSearchChange]);
+    onSearchChangeRef.current = onSearchChange;
+  }, [onSearchChange]);
+  useEffect(() => {
+    if (externalSearch) onSearchChangeRef.current?.(searchQuery);
+  }, [searchQuery, externalSearch]);
 
   /* ── filtered items ── */
   const [disabledItems, setDisabledItems] = useState<Set<string>>(() => new Set());
@@ -250,9 +255,15 @@ export function useCombobox<T extends ComboboxItemData = ComboboxItemData>(
     commitValue(multiple ? [] : "");
   }, [commitValue, multiple]);
 
+  /* Async results replace `items`; keep labels for selections outside them. */
+  const selectedCache = useRef(new Map<string, ComboboxItemData>());
   const selectedItems = useMemo(
-    () => valueArr.map((v) => items.find((it) => it.value === v)).filter(Boolean) as ComboboxItemData[],
-    [valueArr, items],
+    () => valueArr.map((v) => {
+      const item = items.find((it) => it.value === v);
+      if (item) selectedCache.current.set(v, item);
+      return item ?? (externalSearch ? selectedCache.current.get(v) : undefined);
+    }).filter(Boolean) as ComboboxItemData[],
+    [valueArr, items, externalSearch],
   );
 
   /* ── highlight (active descendant) ── */
@@ -266,6 +277,13 @@ export function useCombobox<T extends ComboboxItemData = ComboboxItemData>(
       return i;
     });
   }, [filteredItems]);
+
+  /* A new query starts from its best match, not the previous row number. */
+  useEffect(() => {
+    setHighlightedIndex(firstEnabled(filteredItems, 0, 1));
+    // Intentional: only run when the query changes
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [searchQuery]);
 
   /* When opening, highlight first selected item (if any) else first */
   useEffect(() => {
@@ -300,10 +318,12 @@ export function useCombobox<T extends ComboboxItemData = ComboboxItemData>(
   );
 
   const commitHighlighted = useCallback(() => {
+    // Options are hidden while loading; the stale row must not be committed.
+    if (loading) return;
     const item = filteredItems[highlightedIndex];
     if (!item || item.disabled) return;
     toggleValue(item.value);
-  }, [filteredItems, highlightedIndex, toggleValue]);
+  }, [loading, filteredItems, highlightedIndex, toggleValue]);
 
   /* ── keyboard ── */
   const handleInputKeyDown = useCallback(

@@ -12,7 +12,7 @@
     box-sizing: border-box;
     min-inline-size: 0;
     max-inline-size: 100%;
-    min-block-size: var(--badge-height);
+    min-block-size: max(var(--badge-height), calc(1lh + 2 * var(--badge-border-width)));
     padding-block: 0;
     padding-inline: var(--badge-padding-inline);
 
@@ -67,7 +67,15 @@
     flex-shrink: 0;
   }
 
+  /* A bare icon child sits inside the label, beside its text. */
+  .vds-badge-label:has(> svg) {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--badge-gap);
+  }
+
   .vds-badge > svg,
+  .vds-badge-label > svg,
   .vds-badge-section > svg {
     display: block;
     flex-shrink: 0;
@@ -125,6 +133,7 @@
     flex-shrink: 0;
     inline-size: var(--badge-dot-size);
     block-size: var(--badge-dot-size);
+    min-block-size: 0;
     background-color: var(--badge-color-solid);
     border: 0;
   }
