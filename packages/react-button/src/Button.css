@@ -149,7 +149,6 @@
     min-inline-size: 0;
     transition:
       opacity var(--vds-duration-normal, 200ms) var(--vds-ease-swift, ease-out),
-      scale var(--vds-duration-normal, 200ms) var(--vds-ease-swift, ease-out),
       visibility var(--vds-duration-normal, 200ms);
   }
 
@@ -191,7 +190,6 @@
   .vds-button[aria-busy="true"] > .vds-button-content {
     visibility: hidden;
     opacity: 0;
-    scale: 0.9;
   }
 
   /* Spinner */
@@ -241,7 +239,7 @@
       --button-press-scale: 1;
       --button-hover-scale: 1;
     }
-    .vds-button-content { transition: none; scale: 1; }
+    .vds-button-content { transition: none; }
     .vds-button-spinner { animation: none; }
     .vds-button-light::before,
     .vds-button[data-pressed] > .vds-button-light::before { scale: 1; animation: none; }
