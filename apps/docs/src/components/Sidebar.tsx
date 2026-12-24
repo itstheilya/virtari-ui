@@ -1,87 +1,56 @@
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useRef } from "react";
 import { useTranslation } from "react-i18next";
 import { Drawer, DrawerContent, DrawerHeader, DrawerBody, DrawerTitle, DrawerDescription, DrawerClose } from "@virtari-packages/react-drawer";
-import { Sidebar as VdsSidebar, SidebarHeader, SidebarBody } from "@virtari-packages/react-sidebar";
-import { Nav, NavList, NavItem, NavSubmenu } from "@virtari-packages/react-nav";
-import { Input, InputWrapper, InputIcon } from "@virtari-packages/react-input";
-import { ScrollArea } from "@virtari-packages/react-scroll-area";
 import { Button } from "@virtari-packages/react-button";
-import { IconSearch, IconX } from "@virtari-packages/react-icons";
-import { NAV_ITEMS, getPageIcon } from "./navigation";
+import { IconX } from "@virtari-packages/react-icons";
+import { NAV_ITEMS } from "./navigation";
 
 type NavigationProps = {
   activePage: string;
   hrefFor: (page: string) => string;
-  onNavigate: (page: string) => void;
 };
 
-function NavSearch({ value, onChange }: { value: string; onChange: (value: string) => void }) {
+/** Every page in one flat, readable list. The desktop rail and the mobile drawer share it. */
+function NavigationTree({ activePage, hrefFor, onFollow }: NavigationProps & { onFollow?: () => void }) {
   const { t } = useTranslation();
-  return <InputWrapper className="docs-nav-search">
-    <InputIcon><IconSearch size={18} /></InputIcon>
-    <Input size="sm" type="search" placeholder={t("sidebar.filterPlaceholder")} value={value}
-      onChange={event => onChange(event.target.value)} aria-label={t("sidebar.filterAriaLabel")} />
-  </InputWrapper>;
-}
-
-/** One accessible navigation tree shared by the desktop surface and mobile drawer. */
-function NavigationTree({ activePage, hrefFor, onNavigate, query }: NavigationProps & { query: string }) {
-  const { t } = useTranslation();
-  const [expanded, setExpanded] = useState<Record<string, boolean>>({});
+  const ref = useRef<HTMLElement>(null);
   useEffect(() => {
-    const group = NAV_ITEMS.find(group => group.items.includes(activePage));
-    if (group) setExpanded(previous => ({ ...previous, [group.groupKey]: true }));
+    /* Bring the current page into the rail without moving the document. */
+    const rail = ref.current?.closest<HTMLElement>("[data-nav-scroll]");
+    const link = ref.current?.querySelector<HTMLElement>('[aria-current="page"]');
+    if (!rail || !link) return;
+    const box = rail.getBoundingClientRect();
+    const item = link.getBoundingClientRect();
+    if (item.top < box.top + 40 || item.bottom > box.bottom - 40) rail.scrollTop += item.top - box.top - box.height / 3;
   }, [activePage]);
-  const groups = useMemo(() => {
-    const needle = query.trim().toLocaleLowerCase();
-    return NAV_ITEMS.map(group => ({ ...group, label: t(group.groupKey), items: group.items
-      .map(path => ({ path, label: t(`nav:${path}`, { defaultValue: path }) }))
-      .filter(item => !needle || `${item.label} ${item.path} ${t(group.groupKey)}`.toLocaleLowerCase().includes(needle))
-    })).filter(group => group.items.length);
-  }, [query, t]);
-  if (!groups.length) return <p role="status" className="docs-nav-empty">{t("sidebar.noMatches", { query })}</p>;
-  const renderItems = (items: { path: string; label: string }[]) => items.map(item =>
-    <NavItem key={item.path} href={hrefFor(item.path)} label={item.label} icon={getPageIcon(item.path)}
-      onClick={event => {
-        if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.button !== 0) return;
-        event.preventDefault();
-        onNavigate(item.path);
-      }} />);
-  return <Nav orientation="vertical" variant="filled" size="md" currentPath={hrefFor(activePage)} aria-label={t("sidebar.ariaDocs")}>
-    <NavList>{groups.map(group => group.groupKey === "groups.overview" ? renderItems(group.items) :
-      <NavItem key={group.groupKey} className="docs-nav-group" label={group.label}
-        icon={getPageIcon(group.items[0].path)} submenuMode="inline"
-        open={query.trim() ? true : (expanded[group.groupKey] ?? group.items.some(item => item.path === activePage))}
-        onOpenChange={open => setExpanded(previous => ({ ...previous, [group.groupKey]: open }))}
-        submenu={<NavSubmenu><NavList>{renderItems(group.items)}</NavList></NavSubmenu>} />
-    )}</NavList>
-  </Nav>;
+  return (
+    <nav ref={ref} className="docs-tree" aria-label={t("sidebar.ariaDocs")}>
+      {NAV_ITEMS.map(group => (
+        <section key={group.groupKey}>
+          <h2>{t(group.groupKey)}</h2>
+          <ul>{group.items.map(path => (
+            <li key={path}><a href={hrefFor(path)} aria-current={path === activePage ? "page" : undefined} onClick={onFollow}>{t(`nav:${path}`, { defaultValue: path })}</a></li>
+          ))}</ul>
+        </section>
+      ))}
+    </nav>
+  );
 }
 
 export function Sidebar(props: NavigationProps) {
-  const { t } = useTranslation();
-  const [query, setQuery] = useState("");
-  return <VdsSidebar className="docs-navigation" mode="below-header" stickyOffset="var(--docs-header-height)"
-    inlineSize="100%" collapsible={false} bordered={false} background="none" aria-label={t("sidebar.ariaPrimary")}>
-    <SidebarHeader><NavSearch value={query} onChange={setQuery} /></SidebarHeader>
-    <SidebarBody><ScrollArea className="docs-sidebar-scroll" viewportProps={{ "aria-label": t("sidebar.ariaDocs"), role: "region" }}><div className="docs-navigation-content"><NavigationTree {...props} query={query} /></div></ScrollArea></SidebarBody>
-  </VdsSidebar>;
+  return <aside className="docs-rail" data-nav-scroll><NavigationTree {...props} /></aside>;
 }
 
 export function MobileSidebar({ open, onOpenChange, ...props }: NavigationProps & { open: boolean; onOpenChange: (open: boolean) => void }) {
   const { t } = useTranslation();
-  const [query, setQuery] = useState("");
   return <Drawer direction="left" open={open} onOpenChange={onOpenChange} sizeMode="fixed" size="min(21rem, 90vw)">
     <DrawerContent className="docs-sidebar-drawer">
       <DrawerHeader>
         <DrawerTitle>{t("brand.wordmark")}</DrawerTitle>
         <DrawerDescription>{t("sidebar.mobileDescription")}</DrawerDescription>
-        <DrawerClose asChild><Button className="docs-mobile-close" variant="ghost" color="contrast" aria-label={t("sidebar.close")}><IconX size={18}/></Button></DrawerClose>
+        <DrawerClose asChild><Button className="docs-mobile-close" variant="ghost" color="contrast" size="xl" aria-label={t("sidebar.close")}><IconX size={18}/></Button></DrawerClose>
       </DrawerHeader>
-      <DrawerBody className="docs-mobile-navigation-body">
-        <NavSearch value={query} onChange={setQuery} />
-        <ScrollArea className="docs-mobile-nav-scroll" viewportProps={{ "aria-label": t("sidebar.ariaDocs"), role: "region" }}><NavigationTree {...props} query={query} onNavigate={page => { props.onNavigate(page); onOpenChange(false); }} /></ScrollArea>
-      </DrawerBody>
+      <DrawerBody data-nav-scroll><NavigationTree {...props} onFollow={() => onOpenChange(false)} /></DrawerBody>
     </DrawerContent>
   </Drawer>;
 }

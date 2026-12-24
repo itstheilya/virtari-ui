@@ -2,7 +2,8 @@ import { lazy, Suspense, useState, useEffect, useSyncExternalStore, type Compone
 import { useTranslation } from "react-i18next";
 import { Toaster } from "@virtari-packages/react-toast";
 import { Spinner } from "@virtari-packages/react-spinner";
-import { Sidebar, MobileSidebar, Layout } from "./components";
+import { Sidebar, MobileSidebar, Layout, SiteHeader } from "./components";
+import { SiteFooter } from "./site/SiteFooter";
 import { NotFound, PageErrorBoundary, PageReady } from "./components/PageState";
 import { SUPPORTED_LOCALES, isLocale, DEFAULT_LOCALE, type Locale } from "./i18n";
 
@@ -95,8 +96,14 @@ const PAGES: Record<string, ComponentType> = {
 
 const NOT_FOUND = "not-found";
 
+/* Full-width pages that draw their own <main>, without the docs rail. */
+const SITE_PAGES: Record<string, ComponentType<{ dark: boolean; radius?: string }>> = {
+  home: lazy(() => import("./site/Landing").then((m) => ({ default: m.Landing }))),
+  components: lazy(() => import("./site/ComponentsPage").then((m) => ({ default: m.ComponentsPage }))),
+};
+
 function resolvePage(id: string) {
-  return Object.hasOwn(PAGES, id) ? id : NOT_FOUND;
+  return Object.hasOwn(PAGES, id) || Object.hasOwn(SITE_PAGES, id) ? id : NOT_FOUND;
 }
 
 /* Hash format: #/[locale]/[page] — locale is optional; missing locale
@@ -106,13 +113,13 @@ function resolvePage(id: string) {
    - #/en/button          → { locale: "en", page: "button" } */
 function parseHash(): { locale: Locale; page: string } {
   const raw = window.location.hash.replace(/^#\/?/, "").replace(/\/+$/, "");
-  if (!raw) return { locale: DEFAULT_LOCALE, page: "introduction" };
+  if (!raw) return { locale: DEFAULT_LOCALE, page: "home" };
   const [first, ...rest] = raw.split("/");
   if (isLocale(first)) {
     const page = rest.join("/");
     return {
       locale: first,
-      page: page ? resolvePage(page) : "introduction",
+      page: page ? resolvePage(page) : "home",
     };
   }
   return {
@@ -131,7 +138,7 @@ function useHashRoute() {
       const { locale, page } = parseHash();
       return `${locale}|${page}`;
     },
-    () => `${DEFAULT_LOCALE}|introduction`,
+    () => `${DEFAULT_LOCALE}|home`,
   );
 }
 
@@ -153,7 +160,7 @@ function writeHash(locale: Locale, page: string) {
 
 export type RadiusMode = "sharp" | "soft" | "round" | "pill";
 export type Direction = "ltr" | "rtl";
-export type SurfaceStyle = "bordered" | "tonal" | "elevated" | "glass";
+export type SurfaceStyle = "bordered" | "tonal" | "elevated" | "glass" | "liquid-glass";
 
 const SETTINGS_KEY = "virtari.docs.settings";
 const RADIUS_MODES: RadiusMode[] = ["sharp", "soft", "round", "pill"];
@@ -168,7 +175,7 @@ type Settings = {
 };
 
 const DEFAULT_SETTINGS: Settings = {
-  dark: true,
+  dark: false,
   radius: "soft",
   direction: "ltr",
   locale: DEFAULT_LOCALE,
@@ -183,7 +190,7 @@ function readSettings(): Settings {
     const parsed = JSON.parse(raw) as Partial<Settings>;
     return {
       dark: typeof parsed.dark === "boolean" ? parsed.dark : DEFAULT_SETTINGS.dark,
-      surfaceStyle: ["bordered", "tonal", "elevated", "glass"].includes(parsed.surfaceStyle ?? "") ? parsed.surfaceStyle! : DEFAULT_SETTINGS.surfaceStyle,
+      surfaceStyle: ["bordered", "tonal", "elevated", "glass", "liquid-glass"].includes(parsed.surfaceStyle ?? "") ? parsed.surfaceStyle! : DEFAULT_SETTINGS.surfaceStyle,
       radius: RADIUS_MODES.includes(parsed.radius as RadiusMode)
         ? (parsed.radius as RadiusMode)
         : DEFAULT_SETTINGS.radius,
@@ -221,7 +228,8 @@ export default function App() {
   const [sidebarOpen, setSidebarOpen] = useState(false);
   const [readyPage, setReadyPage] = useState<string | null>(null);
 
-  const Page = activePage === NOT_FOUND ? NotFound : PAGES[activePage];
+  const SitePage = SITE_PAGES[activePage];
+  const Page = PAGES[activePage] ?? NotFound;
 
   /* Localized meta — falls back to the id if a translation is missing. */
   const meta = {
@@ -229,11 +237,30 @@ export default function App() {
     description: t(`pageMeta:${activePage}.description`, { defaultValue: "" }),
   };
 
+  useEffect(() => {
+    document.title = activePage === "home" ? "Virtari" : `${meta.title} | Virtari`;
+  }, [activePage, meta.title]);
+
+  /* A page opens at its top. Examples that select their first item on mount (the
+     command palette) scroll it into view, so hold the top until the reader acts. */
+  useEffect(() => {
+    const toTop = () => window.scrollTo({ top: 0, behavior: "instant" });
+    const hold = new AbortController();
+    const release = () => hold.abort();
+    toTop();
+    window.addEventListener("scroll", toTop, { signal: hold.signal });
+    for (const type of ["wheel", "touchstart", "pointerdown", "keydown"]) {
+      window.addEventListener(type, release, { signal: hold.signal, passive: true });
+    }
+    const timer = window.setTimeout(release, 1500);
+    return () => { window.clearTimeout(timer); release(); };
+  }, [activePage]);
+
   /* First load: prime the hash from saved locale. */
   useEffect(() => {
     if (!window.location.hash) {
       /* Replace, so Back leaves the site instead of returning to an empty hash. */
-      window.location.replace(hashFor(locale, "introduction"));
+      window.location.replace(hashFor(locale, "home"));
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
@@ -289,6 +316,12 @@ export default function App() {
 
   const hrefFor = (page: string) => hashFor(locale, page);
 
+  const settings = {
+    dark, onToggleDark: setDark, radius, onRadiusChange: setRadius, surfaceStyle, onSurfaceStyleChange: setSurfaceStyle,
+    direction, onDirectionChange: setDirection, locale, onLocaleChange: handleLocaleChange,
+    microInteractions, onMicroInteractionsChange: setMicroInteractions,
+  };
+
   return (
     <div
       data-theme={dark ? "dark" : "light"}
@@ -297,42 +330,31 @@ export default function App() {
       data-vds-drawer-wrapper
       className="docs-app"
     >
-      <MobileSidebar
-        open={sidebarOpen}
-        onOpenChange={setSidebarOpen}
-        activePage={activePage}
-        onNavigate={handleNavigate}
-        hrefFor={hrefFor}
-      />
-      <Layout
-        activePage={activePage}
-        hrefFor={hrefFor}
-        onNavigate={handleNavigate}
-        sidebar={<Sidebar activePage={activePage} onNavigate={handleNavigate} hrefFor={hrefFor} />}
-        dark={dark}
-        onToggleDark={setDark}
-        radius={radius}
-        surfaceStyle={surfaceStyle}
-        onSurfaceStyleChange={setSurfaceStyle}
-        onRadiusChange={setRadius}
-        direction={direction}
-        onDirectionChange={setDirection}
-        locale={locale}
-        onLocaleChange={handleLocaleChange}
-        microInteractions={microInteractions}
-        onMicroInteractionsChange={setMicroInteractions}
-        contentReady={readyPage === activePage}
-        title={meta.title}
-        description={meta.description}
-        onToggleSidebar={() => setSidebarOpen((v) => !v)}
-      >
-        <PageErrorBoundary>
-          <Suspense fallback={<Spinner label={t("page.loading")} />}>
-            <Page />
-            <PageReady page={activePage} onReady={setReadyPage} />
+      <MobileSidebar open={sidebarOpen} onOpenChange={setSidebarOpen} activePage={activePage} hrefFor={hrefFor} />
+      <SiteHeader {...settings} activePage={activePage} hrefFor={hrefFor} onNavigate={handleNavigate} onToggleSidebar={() => setSidebarOpen((v) => !v)} />
+      <PageErrorBoundary key={activePage}>
+        {SitePage ? (
+          <Suspense fallback={<main id="main" className="site-loading"><Spinner label={t("page.loading")} /></main>}>
+            <SitePage dark={dark} radius={radius !== "soft" ? radius : undefined} />
           </Suspense>
-        </PageErrorBoundary>
-      </Layout>
+        ) : (
+          <Layout
+            {...settings}
+            activePage={activePage}
+            hrefFor={hrefFor}
+            sidebar={<Sidebar activePage={activePage} hrefFor={hrefFor} />}
+            contentReady={readyPage === activePage}
+            title={meta.title}
+            description={meta.description}
+          >
+            <Suspense fallback={<Spinner label={t("page.loading")} />}>
+              <Page />
+              <PageReady page={activePage} onReady={setReadyPage} />
+            </Suspense>
+          </Layout>
+        )}
+      </PageErrorBoundary>
+      <SiteFooter />
       <Toaster />
     </div>
   );

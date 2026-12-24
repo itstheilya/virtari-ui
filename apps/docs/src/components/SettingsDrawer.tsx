@@ -15,6 +15,7 @@ import { SegmentedControl, SegmentedControlItem } from "@virtari-packages/react-
 import { Switch } from "@virtari-packages/react-switch";
 import { ScrollArea } from "@virtari-packages/react-scroll-area";
 import { IconSun, IconMoon } from "@virtari-packages/react-icons";
+import { SURFACES } from "../site/surfaces";
 import type { RadiusMode, Direction, SurfaceStyle } from "../App";
 import { SUPPORTED_LOCALES, type Locale } from "../i18n";
 
@@ -152,11 +153,8 @@ export function SettingsDrawer({
           </Section>
 
           <Section label={locale === "fa" ? "سبک سطوح" : "Surface style"} hint={locale === "fa" ? "برای ورودی‌ها، کارت‌ها و پنل‌ها" : "For fields, cards and panels"}>
-            <SegmentedControl fullWidth value={surfaceStyle} onValueChange={value => onSurfaceStyleChange(value as SurfaceStyle)} aria-label={locale === "fa" ? "سبک سطوح" : "Surface style"}>
-              <SegmentedControlItem value="bordered">{locale === "fa" ? "بوردر" : "Bordered"}</SegmentedControlItem>
-              <SegmentedControlItem value="tonal">{locale === "fa" ? "بدون بوردر" : "Tonal"}</SegmentedControlItem>
-              <SegmentedControlItem value="elevated">{locale === "fa" ? "سایه" : "Shadow"}</SegmentedControlItem>
-              <SegmentedControlItem value="glass">{locale === "fa" ? "شیشه" : "Glass"}</SegmentedControlItem>
+            <SegmentedControl fullWidth orientation="vertical" value={surfaceStyle} onValueChange={value => onSurfaceStyleChange(value as SurfaceStyle)} aria-label={locale === "fa" ? "سبک سطوح" : "Surface style"}>
+              {SURFACES.map(surface => <SegmentedControlItem key={surface.id} value={surface.id}>{surface.name[locale === "fa" ? 1 : 0]}</SegmentedControlItem>)}
             </SegmentedControl>
           </Section>
 
