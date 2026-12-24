@@ -159,10 +159,26 @@ const Select: React.FC<SelectProps> = (props: ScopedProps<SelectProps>) => {
   const [value, setValue] = useControllableState({
     prop: valueProp,
     defaultProp: defaultValue,
-    onChange: onValueChange as any,
+    // Resetting to an unset default reports an empty string, the value for no selection.
+    onChange: (nextValue) => onValueChange?.((nextValue ?? '') as string),
     caller: SELECT_NAME,
   });
   const triggerPointerDownPosRef = React.useRef<{ x: number; y: number } | null>(null);
+
+  // Reset is cancelable, so read cancellation after dispatch. Controlled values stay
+  // with the consumer.
+  const isControlled = valueProp !== undefined;
+  React.useEffect(() => {
+    const owner = form ? trigger?.ownerDocument.getElementById(form) : trigger?.closest('form');
+    if (!owner || isControlled) return;
+    const reset = (event: Event) => {
+      queueMicrotask(() => {
+        if (!event.defaultPrevented) setValue(defaultValue);
+      });
+    };
+    owner.addEventListener('reset', reset);
+    return () => owner.removeEventListener('reset', reset);
+  }, [trigger, form, isControlled, defaultValue, setValue]);
 
   // We set this to true by default so that events bubble to forms without JS (SSR)
   const isFormControl = trigger ? form || !!trigger.closest('form') : true;
@@ -229,7 +245,8 @@ const Select: React.FC<SelectProps> = (props: ScopedProps<SelectProps>) => {
             disabled={disabled}
             form={form}
           >
-            {value === undefined ? <option value="" /> : null}
+            {/* Without an empty option the browser would submit the first item. */}
+            {shouldShowPlaceholder(value) ? <option value="" /> : null}
             {Array.from(nativeOptionsSet)}
           </SelectBubbleInput>
         ) : null}
@@ -289,7 +306,7 @@ const SelectTrigger = React.forwardRef<SelectTriggerElement, SelectTriggerProps>
         <Primitive.button
           type="button"
           role="combobox"
-          aria-controls={context.contentId}
+          aria-controls={context.open ? context.contentId : undefined}
           aria-expanded={context.open}
           aria-required={context.required}
           aria-autocomplete="none"
@@ -560,7 +577,7 @@ const SelectContentImpl = React.forwardRef<SelectContentImplElement, SelectConte
     const context = useSelectContext(CONTENT_NAME, __scopeSelect);
     const [content, setContent] = React.useState<SelectContentImplElement | null>(null);
     const [viewport, setViewport] = React.useState<SelectViewportElement | null>(null);
-    const composedRefs = useComposedRefs(forwardedRef, (node) => setContent(node));
+    const composedRefs = useComposedRefs(forwardedRef, setContent);
     const [selectedItem, setSelectedItem] = React.useState<SelectItemElement | null>(null);
     const [selectedItemText, setSelectedItemText] = React.useState<SelectItemTextElement | null>(
       null
@@ -833,7 +850,7 @@ const SelectItemAlignedPosition = React.forwardRef<
   const contentContext = useSelectContentContext(CONTENT_NAME, __scopeSelect);
   const [contentWrapper, setContentWrapper] = React.useState<HTMLDivElement | null>(null);
   const [content, setContent] = React.useState<SelectItemAlignedPositionElement | null>(null);
-  const composedRefs = useComposedRefs(forwardedRef, (node) => setContent(node));
+  const composedRefs = useComposedRefs(forwardedRef, setContent);
   const getItems = useCollection(__scopeSelect);
   const shouldExpandOnScrollRef = React.useRef(false);
   const shouldRepositionRef = React.useRef(true);
@@ -1657,7 +1674,7 @@ const SelectBubbleInput = React.forwardRef<HTMLSelectElement, SwitchBubbleInputP
       const setValue = descriptor.set;
       if (prevValue !== value && setValue) {
         const event = new Event('change', { bubbles: true });
-        setValue.call(select, value);
+        setValue.call(select, value ?? '');
         select.dispatchEvent(event);
       }
     }, [prevValue, value]);

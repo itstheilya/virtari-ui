@@ -54,14 +54,14 @@ export function parseCombo(combo: string): ParsedCombo {
         result.mod = true;
         break;
       default:
-        result.key = part;
+        result.key = normalizeKey(part);
     }
   }
   return result;
 }
 
-function normalizeEventKey(e: KeyboardEvent): string {
-  const k = e.key.toLowerCase();
+function normalizeKey(key: string): string {
+  const k = key.toLowerCase();
   /* Map space/esc/etc. to shorthand names users type in combos. */
   if (k === " " || k === "spacebar") return "space";
   if (k === "esc") return "escape";
@@ -72,15 +72,33 @@ function normalizeEventKey(e: KeyboardEvent): string {
   return k;
 }
 
+/* US symbols produced with Shift, so `shift+/` matches the reported "?". */
+const shiftedKeys: Record<string, string> = {
+  "1": "!", "2": "@", "3": "#", "4": "$", "5": "%", "6": "^", "7": "&", "8": "*", "9": "(", "0": ")",
+  "-": "_", "=": "+", "[": "{", "]": "}", "\\": "|", ";": ":", "'": "\"", ",": "<", ".": ">", "/": "?", "`": "~",
+};
+
+function matchesKey(e: KeyboardEvent, combo: ParsedCombo): boolean {
+  /* Browser autofill dispatches keydown events without a key. */
+  const key = normalizeKey(e.key ?? "");
+  if (key === combo.key) return true;
+  if (combo.shift && shiftedKeys[combo.key] === key) return true;
+  /* Option on macOS and non-Latin layouts report another character, so
+     modified letters and digits fall back to the physical key. */
+  if (!(e.ctrlKey || e.metaKey || e.altKey) || !/[^\x20-\x7e]|^dead$/.test(key)) return false;
+  return /^(?:Key|Digit)(.)$/.exec(e.code)?.[1].toLowerCase() === combo.key;
+}
+
 export function matchesCombo(e: KeyboardEvent, combo: ParsedCombo, platform: KeyboardPlatform = getKeyboardPlatform()): boolean {
   const mac = platform === "mac";
   const needCtrl = combo.ctrl || (combo.mod && !mac);
   const needMeta = combo.meta || (combo.mod && mac);
   if (needCtrl !== e.ctrlKey) return false;
   if (needMeta !== e.metaKey) return false;
-  if (combo.shift !== e.shiftKey) return false;
+  /* A symbol such as `?` can require Shift on its own, depending on the layout. */
+  if (combo.shift !== e.shiftKey && !(e.shiftKey && /^[^\w\s]$/.test(combo.key))) return false;
   if (combo.alt !== e.altKey) return false;
-  return normalizeEventKey(e) === combo.key;
+  return matchesKey(e, combo);
 }
 
 function isEditableTarget(target: EventTarget | null): boolean {

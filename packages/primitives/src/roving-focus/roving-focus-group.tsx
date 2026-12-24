@@ -8,6 +8,7 @@ import { Primitive } from '../primitive';
 import { useCallbackRef } from '../use-callback-ref';
 import { useControllableState } from '../use-controllable-state';
 import { useDirection } from '../direction';
+import { useLayoutEffect } from '../use-layout-effect';
 
 import type { Scope } from '../context';
 
@@ -229,7 +230,9 @@ const RovingFocusGroupItem = React.forwardRef<RovingFocusItemElement, RovingFocu
 
     const { onFocusableItemAdd, onFocusableItemRemove, currentTabStopId } = context;
 
-    React.useEffect(() => {
+    // Resolve the group's tab stop before passive effects run, so a dialog opening
+    // with a leading group can move its initial focus there.
+    useLayoutEffect(() => {
       if (focusable) {
         onFocusableItemAdd();
         return () => onFocusableItemRemove();
