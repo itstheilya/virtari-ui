@@ -26,6 +26,14 @@ function packageRoot(workspacePackage: string, ...chain: string[]) {
   return root;
 }
 
+/** Sizes of the AI catalog, so that pages never state a number by hand. */
+const aiCatalog = JSON.parse(readFileSync(new URL("../../ai/catalog.json", import.meta.url), "utf8"));
+const aiCounts = {
+  packages: aiCatalog.packages.length,
+  skills: aiCatalog.skills.length,
+  nativePackages: aiCatalog.packages.filter((record: { platform: string }) => record.platform === "react-native").length,
+};
+
 export default defineConfig({
   plugins: [
     {
@@ -46,6 +54,7 @@ export default defineConfig({
   define: {
     // @lexical/code imports Prism language files that read a global `Prism`.
     Prism: "globalThis.Prism",
+    __AI_COUNTS__: JSON.stringify(aiCounts),
   },
   server: {
     allowedHosts: true,

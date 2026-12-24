@@ -11,11 +11,12 @@ All documentation sections importing this package (some demonstrate another pack
 - `accordion/5` — Multiple open; source `apps/docs/src/pages/AccordionPage.tsx` lines 193–211.
 - `accordion/6` — FAQ (SEO-friendly); source `apps/docs/src/pages/AccordionPage.tsx` lines 214–244.
 - `accordion/7` — Usage; source `apps/docs/src/pages/AccordionPage.tsx` lines 247–267.
-- `ai-integration/1` — {text("One reference, three ways to read it", "یک مرجع، سه راه برای خواندن")}; source `apps/docs/src/pages/AiIntegrationPage.tsx` lines 15–23.
-- `ai-integration/2` — {text("Install project-aware skills", "نصب اسکیل‌های آگاه از پروژه")}; source `apps/docs/src/pages/AiIntegrationPage.tsx` lines 24–30.
-- `ai-integration/3` — {text("Connect a local MCP server", "اتصال سرور محلی MCP")}; source `apps/docs/src/pages/AiIntegrationPage.tsx` lines 31–37.
-- `ai-integration/4` — {text("Agent reading workflow", "روش مطالعه برای ایجنت")}; source `apps/docs/src/pages/AiIntegrationPage.tsx` lines 38–44.
-- `ai-integration/5` — {text("Keep knowledge current", "به‌روز نگه‌داشتن دانش")}; source `apps/docs/src/pages/AiIntegrationPage.tsx` lines 45–48.
+- `ai-integration/1` — {text("One reference, three ways to read it", "یک مرجع، سه راه برای خواندن")}; source `apps/docs/src/pages/AiIntegrationPage.tsx` lines 16–25.
+- `ai-integration/2` — {text("Install project-aware skills", "نصب اسکیل‌های آگاه از پروژه")}; source `apps/docs/src/pages/AiIntegrationPage.tsx` lines 26–32.
+- `ai-integration/3` — {text("Set up React Native", "راه‌اندازی ری‌اکت نیتیو")}; source `apps/docs/src/pages/AiIntegrationPage.tsx` lines 33–37.
+- `ai-integration/4` — {text("Connect a local MCP server", "اتصال سرور محلی MCP")}; source `apps/docs/src/pages/AiIntegrationPage.tsx` lines 38–44.
+- `ai-integration/5` — {text("Agent reading workflow", "روش مطالعه برای ایجنت")}; source `apps/docs/src/pages/AiIntegrationPage.tsx` lines 45–53.
+- `ai-integration/6` — {text("Keep knowledge current", "به‌روز نگه‌داشتن دانش")}; source `apps/docs/src/pages/AiIntegrationPage.tsx` lines 54–57.
 - `alert-dialog/1` — Overview; source `apps/docs/src/pages/AlertDialogPage.tsx` lines 68–89.
 - `alert-dialog/2` — Basic; source `apps/docs/src/pages/AlertDialogPage.tsx` lines 97–125.
 - `alert-dialog/3` — Sizes; source `apps/docs/src/pages/AlertDialogPage.tsx` lines 133–159.

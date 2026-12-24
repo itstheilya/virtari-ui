@@ -173,6 +173,13 @@
 .sp-tip { display: grid; justify-items: center; gap: 8px; }
 .sp-tip span { padding: 6px 10px; border-radius: 8px; background: var(--vds-color-bg-inverse); color: var(--vds-color-text-inverse); font-size: 13px; }
 
+/* Charts */
+.charts-space { min-block-size: 960px; }
+.charts { padding-block-end: clamp(72px, 10vw, 144px); }
+.charts-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
+.charts-grid > :first-child { grid-column: 1 / -1; }
+@media (max-width: 760px) { .charts-grid { grid-template-columns: minmax(0, 1fr); } }
+
 /* Try it */
 .try-space { min-block-size: 864px; }
 .try-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 270px), 1fr)); gap: 32px 20px; margin-block-end: 40px; animation: try-in 320ms var(--vds-ease-out) both; }
@@ -218,7 +225,8 @@
 .own { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); align-items: center; gap: clamp(32px, 6vw, 96px); padding-block: clamp(72px, 10vw, 144px); }
 .own-copy { display: grid; gap: 20px; }
 .own-desk { min-inline-size: 0; overflow: hidden; border-radius: 24px; background: var(--vds-color-bg); color: var(--vds-color-text); box-shadow: 0 24px 60px -24px oklch(0 0 0 / .4); }
-.own-desk pre { margin: 0; padding: 32px; overflow-x: auto; font-family: var(--vds-font-mono); font-size: 15px; line-height: 1.75; }
+.own-bar { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 16px 32px 0; }
+.own-desk pre { margin: 0; padding: 24px 32px 32px; overflow-x: auto; font-family: var(--vds-font-mono); font-size: 15px; line-height: 1.75; }
 .own-desk pre button { font: inherit; padding: 2px 4px; border: 0; border-radius: 6px; background: var(--vds-color-primary-container, var(--vds-color-primary-a3)); color: var(--vds-color-primary-text, var(--vds-color-primary-11)); text-decoration: underline dashed 1px; text-underline-offset: 5px; cursor: pointer; }
 .own-desk pre button:hover { text-decoration-style: solid; }
 .own-result { display: grid; place-items: center; block-size: 160px; background: var(--vds-color-surface-container-low); }
@@ -256,6 +264,7 @@
 @media (max-width: 560px) {
   .glass-frame { block-size: 760px; align-items: start; padding-block-start: 56px; }
   .glass-panel.vds-card { inset-inline: 16px; inset-block-end: 16px; inline-size: auto; }
+  .own-bar { padding: 16px 20px 0; }
   .own-desk pre { padding: 20px; font-size: 13px; }
   .cut-stage { inline-size: calc(100% - 24px); border-radius: 22px; }
   .gray-roles { font-size: 12px; }

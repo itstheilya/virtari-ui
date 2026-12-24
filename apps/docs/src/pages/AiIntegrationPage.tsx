@@ -1,19 +1,21 @@
 import { InlineCode as VirtariInlineCode } from "@virtari-packages/react-code";
 import { Stack } from "@virtari-packages/react-layout";
 import { Section } from "../components";
+import { AI_COUNTS } from "../site/counts";
 import { ReferenceCode, useReferenceLanguage } from "../components/KnowledgeReference";
 
 const setup = `pnpm install --frozen-lockfile
 pnpm ai:build
 pnpm mcp:build
 pnpm mcp:test`;
-const config = JSON.stringify({ mcpServers: { virtari: { command: "node", args: ["/absolute/path/virtari-design-system/apps/mcp/dist/server.mjs"] } } }, null, 2);
+const config = JSON.stringify({ mcpServers: { virtari: { command: "node", args: ["/absolute/path/virtari-ui/apps/mcp/dist/server.mjs"] } } }, null, 2);
 
 export function AiIntegrationPage() {
   const { text } = useReferenceLanguage();
   return <Stack gap="xl" className="docs-reference">
     <Section title={text("One reference, three ways to read it", "یک مرجع، سه راه برای خواندن")}
       description={text("Focused skills, a local MCP server and plain files share the same source-derived catalog. They help an agent discover Virtari; they do not train a model or automatically register an integration in every AI client.", "اسکیل‌های موضوعی، سرور محلی MCP و فایل‌های ساده از یک فهرست مشترک مبتنی بر منبع استفاده می‌کنند. این‌ها به ایجنت کمک می‌کنند ویرتاری را بشناسد؛ مدل را آموزش نمی‌دهند و در همهٔ کلاینت‌ها خودکار ثبت نمی‌شوند.")}>
+      <p className="docs-prose">{text(`The catalog holds ${AI_COUNTS.packages} packages and ${AI_COUNTS.skills} skills for three areas: React, React Native and the Virtari design file.`, `این فهرست ${AI_COUNTS.packages.toLocaleString("fa-IR")} پکیج و ${AI_COUNTS.skills.toLocaleString("fa-IR")} اسکیل در سه حوزه دارد: ری‌اکت، ری‌اکت نیتیو و فایل طراحی ویرتاری.`)}</p>
       <ul className="docs-reference-links">
         <li><a className="docs-reference-link" href="/llms.txt">llms.txt</a> — {text("compact discovery index", "فهرست کوتاه برای کشف منابع")}</li>
         <li><a className="docs-reference-link" href="/ai/index.md">AI index</a> — {text("packages, foundations and skills", "پکیج‌ها، مبانی و اسکیل‌ها")}</li>
@@ -28,18 +30,25 @@ export function AiIntegrationPage() {
       <ReferenceCode label={text("Router skill", "اسکیل اصلی")} code=".agents/skills/virtari-design-system/SKILL.md" />
       <p className="docs-prose">{text("Pass one or more skill names to skills add for a focused install, omit names for the complete bundle, use --skills-dir for another project-local destination, or init --no-skills to opt out.", "برای نصب محدود، نام یک یا چند اسکیل را به skills add بدهید؛ برای کل مجموعه نام را حذف کنید، برای مسیر محلی دیگر از --skills-dir و برای انصراف از init --no-skills استفاده کنید.")}</p>
     </Section>
+    <Section title={text("Set up React Native", "راه‌اندازی ری‌اکت نیتیو")}
+      description={text(`${AI_COUNTS.nativePackages} packages cover Expo and React Native. They are installed as source from their own registry address, which init saves in virtari.json.`, `${AI_COUNTS.nativePackages.toLocaleString("fa-IR")} پکیج، Expo و ری‌اکت نیتیو را پوشش می‌دهند. به‌صورت سورس و از آدرس رجیستری خودشان نصب می‌شوند و init آن را در virtari.json ذخیره می‌کند.`)}>
+      <ReferenceCode label={text("In the root of an Expo app", "در ریشهٔ یک برنامهٔ Expo")} code={"npx virtari init --registry https://raw.githubusercontent.com/itstheilya/virtari-ui/main/native/registry.json\nnpx virtari add button card layout input\nnpx virtari add virtari-ai\nnpx expo install --fix"} />
+      <p className="docs-prose">{text("virtari-ai adds the project contract for agents and the design-rule checker for React Native. Requirements and limits are in native/README.md in the repository.", "virtari-ai قرارداد پروژه برای ایجنت‌ها و بررسی‌کنندهٔ قواعد طراحی ری‌اکت نیتیو را اضافه می‌کند. نیازمندی‌ها و محدودیت‌ها در native/README.md مخزن آمده است.")}</p>
+    </Section>
     <Section title={text("Connect a local MCP server", "اتصال سرور محلی MCP")}
       description={text("Requires Node.js 20+ and pnpm. Run these commands from the repository root, then configure a host that supports local stdio MCP.", "به Node.js 20 یا جدیدتر و pnpm نیاز دارید. دستورها را از ریشهٔ مخزن اجرا کنید؛ سپس میزبانی را تنظیم کنید که MCP محلی با stdio را پشتیبانی کند.")}>
       <ReferenceCode label={text("Build and verify", "ساخت و بررسی")} code={setup} />
       <ReferenceCode label={text("Host configuration example", "نمونهٔ تنظیمات میزبان")} code={config} />
       <p className="docs-prose">{text("Replace the absolute path with your checkout path. On Windows, forward slashes work in this JSON path too. This is a common host configuration shape; use your host's equivalent settings when its format differs. Launch the built Node executable so stdout remains reserved for protocol messages.", "مسیر مطلق را با مسیر مخزن خود جایگزین کنید. در ویندوز هم می‌توانید در این مسیر JSON از اسلش رو به جلو استفاده کنید. این یک قالب رایج تنظیمات است؛ اگر میزبان قالب دیگری دارد، از تنظیمات معادل آن استفاده کنید. فایل ساخته‌شده را با Node اجرا کنید تا stdout مخصوص پیام‌های پروتکل بماند.")}</p>
-      <p className="docs-prose">{text("This server is read-only: it lists records and reads allowlisted source text. It does not run project commands or write files. Local stdio is not a remote HTTP URL. Browser-only or cloud clients need a separately deployed compatible service; this setup does not deploy one.", "سرور فقط خواندنی است: رکوردها و متن منابع مجاز را می‌خواند. دستور پروژه اجرا نمی‌کند و فایل نمی‌نویسد. stdio محلی یک آدرس HTTP نیست. کلاینت‌های صرفاً مرورگری یا ابری به سرویس سازگار جداگانه نیاز دارند؛ این تنظیمات چنین سرویسی منتشر نمی‌کند.")}</p>
+      <p className="docs-prose">{text("This server is read-only: it lists records and reads allowlisted source text. It checks code passed as text. It does not run project commands or change project files. Local stdio is not a remote HTTP URL. Browser-only or cloud clients need a separately deployed compatible service; this setup does not deploy one.", "سرور فقط خواندنی است: رکوردها و متن منابع مجاز را می‌خواند. کدی را که به‌صورت متن بدهید بررسی می‌کند. دستور پروژه اجرا نمی‌کند و فایل‌های پروژه را تغییر نمی‌دهد. stdio محلی یک آدرس HTTP نیست. کلاینت‌های صرفاً مرورگری یا ابری به سرویس سازگار جداگانه نیاز دارند؛ این تنظیمات چنین سرویسی منتشر نمی‌کند.")}</p>
     </Section>
     <Section title={text("Agent reading workflow", "روش مطالعه برای ایجنت")}>
       <ol className="docs-reference-links">
-        <li><VirtariInlineCode>list_records</VirtariInlineCode> — {text("choose packages, sections, tokens, utilities, examples or sources; search and follow nextOffset.", "مجموعهٔ packages، sections، tokens، utilities، examples یا sources را انتخاب، جست‌وجو و nextOffset را دنبال کنید.")}</li>
+        <li><VirtariInlineCode>get_started</VirtariInlineCode> — {text("call it first with react, react-native or design-file to get the working method, rules and skills of that area.", "اول آن را با react، react-native یا design-file صدا بزنید تا روش کار، قواعد و اسکیل‌های آن حوزه را بدهد.")}</li>
+        <li><VirtariInlineCode>list_records</VirtariInlineCode> — {text("choose a collection such as packages, tokens, rules, icons, charts or skills; search and follow nextOffset.", "یک مجموعه مثل packages، tokens، rules، icons، charts یا skills را انتخاب، جست‌وجو و nextOffset را دنبال کنید.")}</li>
         <li><VirtariInlineCode>get_record</VirtariInlineCode> — {text("read an exact ID, its API references, guidance and limitations.", "شناسهٔ دقیق، ارجاع API، راهنما و محدودیت‌های آن را بخوانید.")}</li>
         <li><VirtariInlineCode>read_source</VirtariInlineCode> — {text("read the source ID in bounded chunks until you have its imports and complete example context.", "منبع را با شناسهٔ آن در بخش‌های محدود بخوانید تا importها و متن کامل نمونه در دسترس باشد.")}</li>
+        <li><VirtariInlineCode>check_code</VirtariInlineCode> — {text("run the design rules on React or React Native code before you finish.", "پیش از پایان کار، قواعد طراحی را روی کد ری‌اکت یا ری‌اکت نیتیو اجرا کنید.")}</li>
       </ol>
     </Section>
     <Section title={text("Keep knowledge current", "به‌روز نگه‌داشتن دانش")}>

@@ -11612,21 +11612,9 @@
       "line": 5
     },
     {
-      "id": "packages/react-charts/src/Charts.css:440:5",
+      "id": "packages/react-charts/src/Charts.css:441:5",
       "name": "--_status-ok",
       "value": "var(--vds-color-chart-positive)",
-      "selector": ".vds-chart[data-kind=\"status\"]",
-      "conditions": [
-        "@layer design-system.components"
-      ],
-      "category": "component",
-      "sourceId": "packages/react-charts/src/Charts.css",
-      "line": 440
-    },
-    {
-      "id": "packages/react-charts/src/Charts.css:441:5",
-      "name": "--_status-warning",
-      "value": "var(--vds-color-chart-6)",
       "selector": ".vds-chart[data-kind=\"status\"]",
       "conditions": [
         "@layer design-system.components"
@@ -11637,8 +11625,8 @@
     },
     {
       "id": "packages/react-charts/src/Charts.css:442:5",
-      "name": "--_status-down",
-      "value": "var(--vds-color-chart-negative)",
+      "name": "--_status-warning",
+      "value": "var(--vds-color-chart-6)",
       "selector": ".vds-chart[data-kind=\"status\"]",
       "conditions": [
         "@layer design-system.components"
@@ -11649,6 +11637,18 @@
     },
     {
       "id": "packages/react-charts/src/Charts.css:443:5",
+      "name": "--_status-down",
+      "value": "var(--vds-color-chart-negative)",
+      "selector": ".vds-chart[data-kind=\"status\"]",
+      "conditions": [
+        "@layer design-system.components"
+      ],
+      "category": "component",
+      "sourceId": "packages/react-charts/src/Charts.css",
+      "line": 443
+    },
+    {
+      "id": "packages/react-charts/src/Charts.css:444:5",
       "name": "--_status-none",
       "value": "var(--vds-color-chart-track)",
       "selector": ".vds-chart[data-kind=\"status\"]",
@@ -11657,7 +11657,7 @@
       ],
       "category": "component",
       "sourceId": "packages/react-charts/src/Charts.css",
-      "line": 443
+      "line": 444
     },
     {
       "id": "packages/react-charts/src/Charts.tokens.css:8:5",
