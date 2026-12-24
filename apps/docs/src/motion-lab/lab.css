@@ -1,0 +1,24 @@
+.lab { max-inline-size: 1200px; margin-inline: auto; padding: 24px 20px 96px; color: var(--vds-color-text); }
+.lab-header { position: sticky; inset-block-start: 0; z-index: 10; display: flex; flex-wrap: wrap; gap: 12px 24px; align-items: center; justify-content: space-between; padding-block: 12px; background: var(--vds-color-bg); }
+.lab-header h1 { font-size: 20px; font-weight: 600; }
+.lab-controls { display: flex; flex-wrap: wrap; gap: 8px; }
+.lab-section { padding-block-start: 48px; }
+.lab-section > h2 { font-size: 28px; font-weight: 600; }
+.lab-section > p { color: var(--vds-color-text-muted); margin-block: 4px 20px; }
+.lab-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr)); gap: 28px 20px; }
+.lab-demo { min-inline-size: 0; }
+.lab-demo[data-wide] { grid-column: 1 / -1; }
+/* Flat shapes behind the demos, so glass has something to blur. */
+.lab-stage {
+  position: relative; isolation: isolate; overflow: clip;
+  display: flex; flex-wrap: wrap; gap: 12px; align-items: center; justify-content: center;
+  min-block-size: 260px; padding: 28px 20px; border-radius: 16px;
+  background: var(--vds-color-surface-container-low);
+}
+.lab-stage::before, .lab-stage::after { content: ""; position: absolute; z-index: -1; border-radius: 50%; }
+.lab-stage::before { inline-size: 190px; block-size: 190px; inset: auto auto -40px -30px; background: var(--vds-color-primary); opacity: .55; }
+.lab-stage::after { inline-size: 130px; block-size: 130px; inset: -30px -20px auto auto; background: var(--vds-color-warning, #f5a524); opacity: .5; }
+.lab-caption { padding: 12px 4px 0; }
+.lab-caption h3 { font-size: 15px; font-weight: 600; }
+.lab-caption p { font-size: 14px; }
+.lab-caption .lab-spec { font-size: 13px; color: var(--vds-color-text-muted); }

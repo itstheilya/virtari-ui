@@ -11,3 +11,13 @@ export {
   type ParsedCombo,
   type UseHotkeyOptions,
 } from "./useHotkey";
+export {
+  SPRINGS,
+  stepSpring,
+  rubberBand,
+  animateFrames,
+  prefersReducedMotion,
+  type Spring,
+  type SpringConfig,
+} from "./spring";
+export { useLiquidPress, type LiquidPressOptions } from "./useLiquidPress";
