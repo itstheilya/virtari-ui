@@ -320,6 +320,14 @@ for (const skill of authoredSkills) {
     emit(target, content);
     if (!target.endsWith('/SKILL.md')) { sources[target] = content; referenceIds.push(target); }
   }
+  // A skill can carry a repository document as a reference, so an installed bundle holds the full rules.
+  for (const { from, as } of skill.include ?? []) {
+    if (!exists(from)) continue;
+    const target = `ai/skills/${skill.id}/${as}`;
+    emit(target, read(from));
+    sources[target] = read(from);
+    referenceIds.push(target);
+  }
   skillMeta.set(skill.id, { area: skill.area, kind: 'workflow', referenceIds });
 }
 const has = id => skillMeta.has(id);
