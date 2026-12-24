@@ -1,0 +1,114 @@
+/*
+ * Interim copy of the Virtari color system decision (one gray, five surface modes).
+ * The packages do not ship `glass` and `liquid-glass` yet. Delete this file, and its
+ * import in global.css, once packages/tokens contains the new neutral scale and modes.
+ */
+:root, [data-theme] {
+  --vds-neutral-hue: 265;
+  --vds-neutral-chroma: 1;
+}
+:root, [data-theme="light"] {
+  --vds-color-neutral-1: oklch(.990 calc(.002 * var(--vds-neutral-chroma)) var(--vds-neutral-hue));
+  --vds-color-neutral-2: oklch(.975 calc(.004 * var(--vds-neutral-chroma)) var(--vds-neutral-hue));
+  --vds-color-neutral-3: oklch(.950 calc(.006 * var(--vds-neutral-chroma)) var(--vds-neutral-hue));
+  --vds-color-neutral-4: oklch(.925 calc(.008 * var(--vds-neutral-chroma)) var(--vds-neutral-hue));
+  --vds-color-neutral-5: oklch(.895 calc(.010 * var(--vds-neutral-chroma)) var(--vds-neutral-hue));
+  --vds-color-neutral-6: oklch(.860 calc(.012 * var(--vds-neutral-chroma)) var(--vds-neutral-hue));
+  --vds-color-neutral-7: oklch(.810 calc(.014 * var(--vds-neutral-chroma)) var(--vds-neutral-hue));
+  --vds-color-neutral-8: oklch(.735 calc(.017 * var(--vds-neutral-chroma)) var(--vds-neutral-hue));
+  --vds-color-neutral-9: oklch(.580 calc(.020 * var(--vds-neutral-chroma)) var(--vds-neutral-hue));
+  --vds-color-neutral-10: oklch(.530 calc(.020 * var(--vds-neutral-chroma)) var(--vds-neutral-hue));
+  --vds-color-neutral-11: oklch(.440 calc(.018 * var(--vds-neutral-chroma)) var(--vds-neutral-hue));
+  --vds-color-neutral-12: oklch(.200 calc(.015 * var(--vds-neutral-chroma)) var(--vds-neutral-hue));
+}
+[data-theme="dark"], [data-theme="dark-oled"] {
+  --vds-color-neutral-1: oklch(.178 calc(.008 * var(--vds-neutral-chroma)) var(--vds-neutral-hue));
+  --vds-color-neutral-2: oklch(.210 calc(.009 * var(--vds-neutral-chroma)) var(--vds-neutral-hue));
+  --vds-color-neutral-3: oklch(.245 calc(.010 * var(--vds-neutral-chroma)) var(--vds-neutral-hue));
+  --vds-color-neutral-4: oklch(.275 calc(.011 * var(--vds-neutral-chroma)) var(--vds-neutral-hue));
+  --vds-color-neutral-5: oklch(.305 calc(.012 * var(--vds-neutral-chroma)) var(--vds-neutral-hue));
+  --vds-color-neutral-6: oklch(.345 calc(.013 * var(--vds-neutral-chroma)) var(--vds-neutral-hue));
+  --vds-color-neutral-7: oklch(.395 calc(.014 * var(--vds-neutral-chroma)) var(--vds-neutral-hue));
+  --vds-color-neutral-8: oklch(.460 calc(.015 * var(--vds-neutral-chroma)) var(--vds-neutral-hue));
+  --vds-color-neutral-9: oklch(.530 calc(.016 * var(--vds-neutral-chroma)) var(--vds-neutral-hue));
+  --vds-color-neutral-10: oklch(.585 calc(.016 * var(--vds-neutral-chroma)) var(--vds-neutral-hue));
+  --vds-color-neutral-11: oklch(.780 calc(.012 * var(--vds-neutral-chroma)) var(--vds-neutral-hue));
+  --vds-color-neutral-12: oklch(.940 calc(.006 * var(--vds-neutral-chroma)) var(--vds-neutral-hue));
+}
+[data-theme="dark-oled"] { --vds-color-neutral-1: oklch(0 0 0); --vds-color-neutral-2: oklch(.150 .008 var(--vds-neutral-hue)); --vds-color-neutral-3: oklch(.200 .010 var(--vds-neutral-hue)); }
+
+:root, [data-theme] {
+  --vds-color-bg: var(--vds-color-neutral-1);
+  --vds-color-surface-container-low: var(--vds-color-neutral-2);
+  --vds-color-surface-container: var(--vds-color-neutral-3);
+  --vds-color-surface-container-high: var(--vds-color-neutral-4);
+  --vds-color-surface-field: var(--vds-color-neutral-3);
+  --vds-color-text: var(--vds-color-neutral-12);
+  --vds-color-text-muted: var(--vds-color-neutral-11);
+  --vds-color-text-subtle: var(--vds-color-neutral-11);
+}
+
+/* Role table. `--_dark` picks the dark column without a second selector set. */
+[data-theme="light"] { --_n-overlay: var(--vds-color-neutral-1); --_n-nav: var(--vds-color-neutral-3); --_n-card-up: var(--vds-color-neutral-1); --_n-canvas-up: var(--vds-color-neutral-2); --_n-glass: var(--vds-color-neutral-1); --_rim: oklch(1 0 0 / .6); --_rim-2: oklch(1 0 0 / .1); --_shade: oklch(.2 .03 265 / .10); }
+[data-theme="dark"], [data-theme="dark-oled"] { --_n-overlay: var(--vds-color-neutral-4); --_n-nav: var(--vds-color-neutral-2); --_n-card-up: var(--vds-color-neutral-3); --_n-canvas-up: var(--vds-color-neutral-1); --_n-glass: var(--vds-color-neutral-2); --_rim: oklch(1 0 0 / .2); --_rim-2: oklch(1 0 0 / .05); --_shade: oklch(0 0 0 / .34); }
+
+[data-theme][data-surface-style] {
+  --vds-canvas-bg: var(--vds-color-neutral-1);
+  --vds-surface-bg: var(--vds-color-neutral-2);
+  --vds-navigation-bg: var(--_n-nav);
+  --vds-overlay-bg: var(--_n-overlay);
+  --vds-field-bg: var(--vds-color-neutral-3);
+  --vds-surface-border: transparent;
+  --vds-surface-shadow: 0 0 0 0 transparent;
+  --vds-overlay-shadow: 0 2px 6px -2px var(--_shade), 0 16px 40px -8px var(--_shade);
+  --vds-surface-backdrop: none;
+  --vds-overlay-backdrop: none;
+}
+[data-theme][data-surface-style="bordered"] {
+  --vds-surface-bg: var(--vds-color-neutral-1);
+  --vds-navigation-bg: var(--vds-color-neutral-1);
+  --vds-field-bg: var(--vds-color-neutral-1);
+  --vds-surface-border: var(--vds-color-neutral-6);
+  --vds-field-border: var(--vds-color-neutral-a9);
+  --vds-field-border-hover: var(--vds-color-neutral-a10);
+}
+[data-theme][data-surface-style="elevated"] {
+  --vds-canvas-bg: var(--_n-canvas-up);
+  --vds-surface-bg: var(--_n-card-up);
+  --vds-navigation-bg: var(--_n-card-up);
+  --vds-field-bg: var(--vds-color-neutral-2);
+  --vds-surface-shadow: 0 1px 2px var(--_shade), 0 8px 24px -6px var(--_shade), inset 0 1px 0 var(--_rim-2);
+}
+[data-theme][data-surface-style="glass"] {
+  --vds-canvas-bg: var(--_n-canvas-up);
+  --vds-surface-bg: color-mix(in oklch, var(--_n-glass) 72%, transparent);
+  --vds-navigation-bg: color-mix(in oklch, var(--_n-glass) 72%, transparent);
+  --vds-overlay-bg: color-mix(in oklch, var(--_n-glass) 82%, transparent);
+  --vds-field-bg: var(--vds-color-neutral-a3);
+  --vds-surface-shadow: inset 0 1px 0 var(--_rim), 0 0 0 1px var(--vds-color-neutral-a3), 0 12px 32px -8px var(--_shade);
+  --vds-surface-backdrop: blur(20px) saturate(160%);
+  --vds-overlay-backdrop: blur(20px) saturate(160%);
+}
+[data-theme][data-surface-style="liquid-glass"] {
+  --vds-navigation-bg: color-mix(in oklch, var(--_n-glass) 66%, transparent);
+  --vds-overlay-bg: color-mix(in oklch, var(--_n-glass) 66%, transparent);
+  --vds-overlay-shadow: inset 0 1px 0 var(--_rim), inset 1px 0 0 var(--_rim-2), inset 0 -1px 0 var(--_rim-2), 0 0 0 1px var(--vds-color-neutral-a3), 0 24px 56px -12px var(--_shade);
+  --vds-overlay-backdrop: blur(28px) saturate(180%);
+}
+/* A 3:1 line marks every field in the modes that do not draw a full border. */
+[data-surface-style]:not([data-surface-style="bordered"]) :is(.vds-input, .vds-textarea, .vds-select-trigger):not(:focus-visible) { box-shadow: inset 0 -1px 0 var(--vds-color-neutral-a9); }
+
+[data-surface-style="glass"] .vds-card { backdrop-filter: var(--vds-surface-backdrop); }
+[data-surface-style="glass"] .vds-card .vds-card { backdrop-filter: none; }
+:is([data-surface-style="glass"], [data-surface-style="liquid-glass"]) :is(.vds-popover-content, .vds-dropdown-content, .vds-dropdown-menu-content, .vds-select-content) { backdrop-filter: var(--vds-overlay-backdrop); }
+
+@media (prefers-reduced-transparency: reduce), (prefers-contrast: more), (forced-colors: active) {
+  [data-theme]:is([data-surface-style="glass"], [data-surface-style="liquid-glass"]) {
+    --vds-surface-bg: var(--vds-color-neutral-2);
+    --vds-navigation-bg: var(--_n-nav);
+    --vds-overlay-bg: var(--_n-overlay);
+    --vds-surface-border: var(--vds-color-neutral-6);
+    --vds-surface-backdrop: none;
+    --vds-overlay-backdrop: none;
+  }
+}
