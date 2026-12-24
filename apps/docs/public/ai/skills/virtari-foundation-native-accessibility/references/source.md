@@ -15,7 +15,7 @@ import { Slot } from "./Slot";
 const AnimatedPressable = Animated.createAnimatedComponent(RNPressable);
 
 /** How far each kind of control gives under a finger. */
-export const PRESS_SCALE = { control: 0.96, icon: 0.92, wide: 0.985, card: 0.985, none: 1 } as const;
+export const PRESS_SCALE = { control: 0.96, icon: 0.92, chip: 0.95, wide: 0.985, card: 0.985, none: 1 } as const;
 export type PressScale = keyof typeof PRESS_SCALE;
 
 export interface PressState {
@@ -62,7 +62,7 @@ export function Pressable({
 
   const pressIn = (event: GestureResponderEvent) => {
     change({ pressed: true });
-    if (scale !== "none") size.value = reduced ? 1 : springTo(PRESS_SCALE[scale], "press");
+    if (scale !== "none") size.value = reduced ? 1 : springTo(PRESS_SCALE[scale], "quick");
     if (light) {
       const { locationX, locationY } = event.nativeEvent;
       setSpot({ x: Number.isFinite(locationX) ? locationX : box.width / 2, y: Number.isFinite(locationY) ? locationY : box.height / 2 });

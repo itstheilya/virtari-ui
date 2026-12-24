@@ -40,14 +40,14 @@ ai/authoring/native-<name>.json              guidance the skill is generated fro
 
 1. **No raw values.** Colors, spacing, sizes, radii, type, shadows, layers and motion come from the theme. Geometry a drawing needs (a 2 point ring, an 18 point checkbox) lives in the `.tokens.ts` file.
 2. **Strings in children work.** Pass children through `controlText()` and publish color, type and icon size with `ContentStyleContext`, as Button does. Never put a bare string in a `View`.
-3. **Every pressable is `Pressable` from `native-primitives`.** It brings the spring, press light, focus ring, disabled state and a 44 point hit area. Pick `scale`: `control`, `icon`, `wide`, `card` or `none`.
+3. **Every pressable is `Pressable` from `native-primitives`.** It brings the spring, press light, focus ring, disabled state and a 44 point hit area. Pick `scale`: `control`, `icon`, `chip`, `wide`, `card` or `none`.
 4. **Everything has a role, a name and a state.** `accessibilityRole` (or `role` for the newer ones), `accessibilityState`, `accessibilityValue`, `accessibilityActions` where a gesture is the only other way. Developer-supplied words, never hard-coded English that cannot be replaced: give each built-in label a prop with an English default.
 5. **Controls read their field.** `useFieldControl(props)` merges label, hint, error, disabled, required and read-only from the surrounding `Field`.
 6. **Controlled and uncontrolled.** `value`/`defaultValue`/`onValueChange` through `useControllableState`.
 7. **Right-to-left.** Use start and end. Layout mirrors by itself; transforms, gestures and measured positions do not, so multiply by `useDirection() === "rtl" ? -1 : 1`. A measured, absolutely placed element sits in an `absoluteFill` view with `direction: "ltr"`.
 8. **Motion.** Springs move things, `fadeTo` fades them. Exits are shorter than entrances and never bounce. Pass `useReducedMotion()` on. Never animate text color with a spring. Nothing moves by itself for over five seconds without a pause control, except a busy indicator.
 9. **Overlays** use `usePresence` + `Overlay` + `Surface role="overlay"`, and `useAnchor` when they belong to a trigger. A `Portal` keeps theme and direction but no other context, so provide your component's own context again inside it. Render the overlay only while `presence.mounted`.
-10. **Glass** comes from `Surface`. Never draw your own blur, and never put a field or a card on liquid glass.
+10. **Glass** comes from `Surface`. Never draw your own blur. In `liquid-glass`, cards and fields take the thicker content glass and only what floats takes the system material; `Surface` decides by `role`.
 11. **Status is never color alone.** Add an icon, text or shape. A solid fill takes only its own `on…` ink.
 12. **Text grows.** Never give a box that holds text a fixed height. Use `minHeight`. Do not turn off font scaling.
 13. **Refs** are typed with `ViewRef`, `TextRef`, `TextInputRef`, `ScrollViewRef` from `native-utils`, and `ref` is an ordinary prop.

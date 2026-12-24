@@ -7,10 +7,10 @@ description: "Use when implementing or reviewing Virtari Surfaces, glass and ele
 
 The five surface modes, the Surface component, glass on each platform, shadows and layers.
 
-- Set surfaceStyle once: tonal (default) separates by lightness, bordered by line, elevated by shadow, glass by blur, and liquid-glass floats bars, menus and sheets over solid content.
+- Set surfaceStyle once: tonal (default) separates by lightness, bordered by line, elevated by shadow, glass by blur, and liquid-glass by blur with a bright rim, thinner on the bars, menus and sheets that float.
 - Draw a panel with Surface role="surface", a bar with role="navigation" and a floating layer with role="overlay". It resolves fill, border, inner light and shadow for the mode.
 - Glass also needs glass={expoGlass} from native-glass on the provider. Without it, glass surfaces are drawn solid.
-- iOS 26 draws the system's Liquid Glass. Earlier iOS and the web blur under a tint. Android draws a nearly opaque tint without blur.
+- iOS 26 draws the system's Liquid Glass on bars and overlays and a blur on cards. Earlier iOS and the web blur under a tint. Android draws a nearly opaque tint without blur.
 - Reduce Transparency, Increase Contrast and high contrast text turn glass solid with a border. That happens by itself.
 - Surface role="navigation" that touches the screen edge takes flat, which drops its shadow.
 
@@ -20,8 +20,8 @@ Use only names present in the source reference or MCP inventory. Do not invent C
 
 ## Pitfalls
 
-- Do not put cards, tables, forms or fields on liquid glass, and never stack liquid on liquid.
-- Only primary text keeps its contrast on liquid glass. Surface turns muted text primary there; make hierarchy with size and weight.
+- Do not put a long list of cards on liquid glass without measuring it on a slow device: every card is a blur. Never stack liquid on liquid.
+- Only primary text keeps its contrast on floating liquid glass. Surface turns muted text primary there; make hierarchy with size and weight.
 - A glass bar over a plain canvas looks flat. Let content scroll behind it.
 - Do not import expo-blur or expo-glass-effect in application code.
 - zIndex orders siblings only. To float above the page, use an overlay component or Portal.

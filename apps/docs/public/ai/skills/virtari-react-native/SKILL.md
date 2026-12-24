@@ -123,7 +123,7 @@ Set `surfaceStyle` once on the provider. Components and `Surface` draw the mode;
 | --- | --- | --- | --- |
 | bud | A small part arriving from its body: chip, tag, clear button. | `--vds-spring-bud` with `--vds-spring-bud-duration` | `springTo(value, "bud", reduced)` |
 | gel | A pulled control swinging back to rest. | `--vds-spring-gel` with `--vds-spring-gel-duration` | `springTo(value, "gel", reduced)` |
-| glide | A large surface travelling: dialog, drawer, sidebar, carousel, progress. | `--vds-spring-glide` with `--vds-spring-glide-duration` | not available |
+| glide | A large surface travelling: dialog, drawer, sidebar, carousel, progress. | `--vds-spring-glide` with `--vds-spring-glide-duration` | `springTo(value, "glide", reduced)` |
 | press | A control under a finger, a dialog arriving, a checkmark landing. | `--vds-spring-press` with `--vds-spring-press-duration` | `springTo(value, "press", reduced)` |
 | quick | Leaving: closing height, a highlight moving between rows. No bounce. | `--vds-spring-quick` with `--vds-spring-quick-duration` | `springTo(value, "quick", reduced)` |
 | settle | A selection landing: tab indicator, sidebar, disclosure, list rows. | `--vds-spring-settle` with `--vds-spring-settle-duration` | `springTo(value, "settle", reduced)` |

@@ -18,7 +18,7 @@ React Native package of Virtari Native (snapshot 0.1.0). It has no web twin; the
 ## Integration rules
 
 - Use these to build a component that Virtari does not have. For a screen, use the finished components.
-- Pressable brings the press spring and light, the focus ring, the disabled state and a press area of at least 44 points. Pick scale: control, icon, wide, card or none.
+- Pressable brings the press spring and light, the focus ring, the disabled state and a press area of at least 44 points. Pick scale: control, icon, chip, wide, card or none.
 - Overlay with usePresence makes anything that opens over the page. Render it while presence.mounted is true. Back and Escape close the topmost layer only.
 - useAnchor places content next to its trigger, flips it when there is no room and keeps it inside the safe area and above the keyboard.
 - FieldFrame draws the fill, the 3:1 edge, the status and the focus ring of an editable control.

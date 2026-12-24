@@ -18,7 +18,7 @@ React Native package of Virtari Native (snapshot 0.1.0). It has no web twin; the
 ## Integration rules
 
 - Pass it once: <VirtariProvider glass={expoGlass} surfaceStyle="liquid-glass">. Surfaces and components use it by themselves.
-- iOS 26 and later draw the system's Liquid Glass. Earlier iOS and the web blur under a tint. Android draws a nearly opaque tint.
+- iOS 26 and later draw the system's Liquid Glass on bars and overlays, and a blur on cards. Earlier iOS and the web blur under a tint. Android draws a nearly opaque tint.
 - hasSystemGlass tells whether the system draws real Liquid Glass.
 - Install expo-blur and expo-glass-effect with npx expo install. Leave the package out if the app uses no glass mode.
 

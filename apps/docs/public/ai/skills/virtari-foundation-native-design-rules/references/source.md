@@ -161,21 +161,21 @@ A surface mode answers one question: how does a surface separate from what is be
 | `tonal` (default) | lightness | Each nested level is exactly one step from its parent. No border and no shadow on a resting surface. Fields are filled, with a 3:1 line along the bottom edge. | Tone alone is calm and dense, and works the same in light and dark because it never depends on a shadow being visible. |
 | `bordered` | line | Canvas and every surface share one fill. Container borders are quiet; control borders are strong (3:1). Never the same weight for both, no resting shadows, and never a border directly inside a bordered parent. | Lines give the sharpest structure for data-heavy screens. |
 | `elevated` | shadow | Three levels only: resting, raised, overlay. In dark, height is shown by a lighter surface, because a shadow on black carries no information. | Shadow reads as physical height, which suits card-based layouts. |
-| `glass` | blur over the app's own backdrop | Primary text on any glass; secondary text only on overlays, which are thicker. Solid fills stay opaque. At most two glass layers. No glass field inside a glass card. | Text sits over colors you do not control, so opacity has a calculated floor and is never chosen by eye. |
-| `liquid-glass` | a floating control layer | Only bars, navigation, toolbars, floating buttons, segmented controls, menus, popovers, sheets and toasts. Never cards, tables, forms or fields. Primary text only; hierarchy comes from size and weight. Never liquid on liquid. One tinted element per view, and it is opaque. | Controls feel like a layer that content scrolls under; it is used sparingly because every translucent control competes with the content beneath it. |
+| `glass` | blur over the app's own backdrop | Every fill is 82%, which keeps primary and secondary text at 4.5:1 over any backdrop. Solid fills stay opaque. At most two glass layers. No glass field inside a glass card. | Text sits over colors you do not control, so opacity has a calculated floor and is never chosen by eye. |
+| `liquid-glass` | blur with a bright rim, floating bars above it | Everything is glass. Bars, menus, sheets and toasts are the thin floating layer: primary text only, hierarchy from size and weight. Cards, tables and fields are thicker (82%), so secondary text stays readable; a field is translucent but never blurred. Controls take their fill from the mode. Buttons and solid fills stay opaque, one tinted element per view. At most two glass layers, and never glass blurred inside glass. | The rim and the blur say what floats, and the floors keep text readable over content you do not control. Use it over colorful, moving content; over a plain canvas it shows nothing and costs a blur per surface. |
 
 Glass needs two things: `surfaceStyle` set to a glass mode, and `glass={expoGlass}` from `native-glass` on the provider. Without the second, glass surfaces are solid. What is drawn then depends on the device:
 
 | Device | Material |
 | --- | --- |
-| iOS 26 and later | the system's Liquid Glass, tinted to the contrast floor |
+| iOS 26 and later | the system's Liquid Glass on bars and overlays, a blur on cards, both tinted to the contrast floor |
 | Earlier iOS, web | a blur under the same tint |
 | Android | a nearly opaque tint without blur |
 | Reduce Transparency or higher contrast on | solid surfaces with a border |
 
 - An overlay always carries a shadow. It floats over unknown content, and that is about stacking, not style.
-- A field always has a 3:1 cue: a full border in `bordered`, a bottom line in the other modes. The field component draws it; never remove it and never add a second one.
-- `Surface` never blurs inside another glass surface, and it turns secondary text primary on liquid glass. Do not work around either.
+- A field always has a 3:1 cue: a full border in `bordered` and `liquid-glass`, a bottom line in the other modes. The field component draws it; never remove it and never add a second one.
+- `Surface` never blurs inside another glass surface, and it turns secondary text primary on floating liquid glass. Do not work around either.
 - For glass bars, content must scroll behind the bar, or there is nothing to blur.
 
 ### Elevation and layers
@@ -215,13 +215,14 @@ The components already move. Do not add press, hover, enter or exit motion on to
 
 | Spring | Use for | Settles in about |
 | --- | --- | --- |
-| `press` | a control under a finger, dialogs, checkmarks landing | 590 ms |
-| `swell` | growth that wobbles | 710 ms |
-| `slide` | menus and popovers opening, a switch knob, an accordion | 530 ms |
-| `settle` | a selection landing, disclosure, list rows; the default | 460 ms |
-| `bud` | a small part arriving: chip, tag, clear button | 680 ms |
-| `gel` | a pulled control swinging back | 750 ms |
-| `quick` | closing, a highlight between rows; no bounce | 250 ms |
+| `quick` | pressing down, a highlight between rows, closing; no bounce | 190 ms |
+| `press` | letting go of a press, a toast arriving, a checkmark landing | 340 ms |
+| `slide` | menus and popovers opening, a switch knob, a selection indicator, an accordion | 330 ms |
+| `settle` | lists making room, disclosure; the default | 350 ms |
+| `bud` | a small part arriving: chip, tag, clear button | 400 ms |
+| `glide` | dialogs, drawers, sheets, sidebars, a carousel | 430 ms |
+| `swell` | growth | 470 ms |
+| `gel` | a pulled control swinging back | 600 ms |
 | `drag` | following a finger | |
 
 | Need | Write |
