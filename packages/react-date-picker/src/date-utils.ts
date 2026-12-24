@@ -64,8 +64,12 @@ export function createCalendar(identifier: string): Calendar {
 
 /** Resolve the locale string when a calendar system override is provided. */
 export function resolveLocale(locale: string, calendar?: CalendarSystem): string {
-  if (!calendar || calendar === "gregory") return locale;
-  return locale.includes("-u-")
-    ? locale
-    : `${locale}-u-ca-${calendar}`;
+  if (!calendar) return locale;
+  try {
+    /* Keeps other extensions, and lets "gregory" override locales such as
+     * fa-IR whose default calendar is not Gregorian. */
+    return new Intl.Locale(locale, { calendar }).toString();
+  } catch {
+    return locale;
+  }
 }

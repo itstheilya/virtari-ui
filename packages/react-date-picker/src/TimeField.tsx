@@ -18,8 +18,14 @@ import {
   type TimeValue,
 } from "@react-stately/datepicker";
 import { useLocale } from "@react-aria/i18n";
-import { Time } from "@internationalized/date";
+import {
+  Time,
+  getLocalTimeZone,
+  toCalendarDateTime,
+  today,
+} from "@internationalized/date";
 import * as PopoverPrimitive from "@virtari-packages/primitives/popover";
+import { LocaleScope } from "./locale-scope";
 import type { DatePickerAppearance, DatePickerSize } from "./context";
 import { StaticFieldSegments, padTimeSegmentText } from "./DateField";
 import {
@@ -28,6 +34,7 @@ import {
   type MobilePickerSizeMode,
   type PickerOverlayMode,
   PickerActionBar,
+  useFocusReturn,
   useIsMobileViewport,
 } from "./picker-overlay";
 
@@ -90,7 +97,17 @@ export interface TimePickerEditorProps {
   millisecondStep: number;
 }
 
-export const TimeField = forwardRef<HTMLDivElement, TimeFieldProps>(function TimeField({
+export const TimeField = forwardRef<HTMLDivElement, TimeFieldProps>(
+  function TimeField(props, ref) {
+    return (
+      <LocaleScope locale={props.locale}>
+        <TimeFieldContent {...props} ref={ref} />
+      </LocaleScope>
+    );
+  },
+);
+
+const TimeFieldContent = forwardRef<HTMLDivElement, TimeFieldProps>(function TimeFieldContent({
   size = "md",
   appearance = "soft",
   invalid,
@@ -125,6 +142,9 @@ export const TimeField = forwardRef<HTMLDivElement, TimeFieldProps>(function Tim
   const localRef = useRef<HTMLDivElement>(null);
   const nativeInputRef = useRef<HTMLInputElement>(null);
   const mergedRef = useComposedRefs(localRef, ref);
+  const focusReturn = useFocusReturn(() =>
+    localRef.current?.querySelector<HTMLElement>(".vds-time-field-picker-trigger"),
+  );
   const { labelProps, fieldProps, inputProps, descriptionProps, errorMessageProps } = useTimeField(
     { ...props, inputRef: nativeInputRef, label, isInvalid: invalid ?? props.isInvalid },
     state,
@@ -167,7 +187,7 @@ export const TimeField = forwardRef<HTMLDivElement, TimeFieldProps>(function Tim
         closePicker();
       }}
       onApply={() => {
-        (state.setValue as (nextValue: TimeValue | null) => void)(surfaceDraftTime);
+        commitTime(state, surfaceDraftTime);
         closePicker();
       }}
     />
@@ -252,7 +272,9 @@ export const TimeField = forwardRef<HTMLDivElement, TimeFieldProps>(function Tim
               align="start"
               collisionPadding={8}
               className="vds-time-field-picker-content"
+              dir={direction}
               onOpenAutoFocus={(event) => event.preventDefault()}
+              {...focusReturn}
             >
               <TimePickerPanel
                 state={state}
@@ -276,6 +298,8 @@ export const TimeField = forwardRef<HTMLDivElement, TimeFieldProps>(function Tim
           onOpenChange={setPickerOpen}
           title={pickerTitle}
           presentation={resolvedOverlayMode}
+          dir={direction}
+          onCloseAutoFocus={focusReturn.onCloseAutoFocus}
           sizeMode={mobileSizeMode}
           bodyClassName="vds-time-picker-mobile-body"
           footer={surfaceFooter}
@@ -331,6 +355,15 @@ function TimeSegment({ segment, state }: TimeSegmentProps) {
   );
 }
 
+/** The field state holds a date and time internally and returns a plain time
+ * when the value has no date. Changing only the time fields also keeps the date
+ * and time zone of values that have them. */
+function commitTime(state: TimeFieldState, time: TimeValue) {
+  const { hour, minute, second, millisecond } = time;
+  const base = state.value ?? toCalendarDateTime(today(getLocalTimeZone()));
+  state.setValue(base.set({ hour, minute, second, millisecond }));
+}
+
 interface TimePickerPanelProps {
   state: TimeFieldState;
   hourCycle?: 12 | 24;
@@ -350,7 +383,9 @@ function TimePickerPanel({
   defaultTimeValue,
   onClose,
 }: TimePickerPanelProps) {
-  const sourceTime = state.timeValue ?? defaultTimeValue ?? nowAsTime(granularity);
+  /* Read the clock once so a passing minute does not replace the draft. */
+  const [fallbackTime] = useState(() => nowAsTime(granularity));
+  const sourceTime = state.timeValue ?? defaultTimeValue ?? fallbackTime;
   const [draftTime, setDraftTime] = useState<TimeValue>(() => sourceTime.copy() as TimeValue);
 
   useEffect(() => {
@@ -358,7 +393,7 @@ function TimePickerPanel({
   }, [sourceTime.hour, sourceTime.minute, sourceTime.second, sourceTime.millisecond]);
 
   const commit = () => {
-    (state.setValue as (value: TimeValue | null) => void)(draftTime);
+    commitTime(state, draftTime);
     onClose();
   };
 

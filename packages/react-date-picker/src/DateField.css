@@ -379,6 +379,8 @@
   }
 
   .vds-time-picker-wheels {
+    /* Hours come before minutes in every script. */
+    direction: ltr;
     position: relative;
     display: flex;
     align-items: stretch;

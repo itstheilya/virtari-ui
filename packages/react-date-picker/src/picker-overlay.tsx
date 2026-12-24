@@ -1,5 +1,5 @@
 import { cn } from "@virtari-packages/utils";
-import { useEffect, useState, type ReactNode } from "react";
+import { useCallback, useRef, useSyncExternalStore, type ReactNode } from "react";
 import { Button, type ButtonSize } from "@virtari-packages/react-button";
 import {
   Dialog,
@@ -38,70 +38,66 @@ const TWO_MONTH_BREAKPOINT: Record<DatePickerSize, number> = {
   "2xl": 55,
 };
 
-export function useIsMobileViewport() {
-  const [isMobile, setIsMobile] = useState(() =>
-    typeof window !== "undefined"
-      ? window.matchMedia(`(max-width: ${MOBILE_BREAKPOINT}rem)`).matches
-      : false,
+function subscribeToMedia(query: string, onChange: () => void) {
+  const list = window.matchMedia(query);
+  if ("addEventListener" in list) {
+    list.addEventListener("change", onChange);
+    return () => list.removeEventListener("change", onChange);
+  }
+
+  const legacyList = list as MediaQueryList & {
+    addListener?: (listener: () => void) => void;
+    removeListener?: (listener: () => void) => void;
+  };
+  legacyList.addListener?.(onChange);
+  return () => legacyList.removeListener?.(onChange);
+}
+
+/** Hydrates with the server's value, then follows the viewport. */
+function useMedia(query: string, serverValue: boolean) {
+  const subscribe = useCallback(
+    (onChange: () => void) => subscribeToMedia(query, onChange),
+    [query],
   );
+  return useSyncExternalStore(
+    subscribe,
+    () => window.matchMedia(query).matches,
+    () => serverValue,
+  );
+}
 
-  useEffect(() => {
-    if (typeof window === "undefined") {
-      return;
-    }
-
-    const query = window.matchMedia(`(max-width: ${MOBILE_BREAKPOINT}rem)`);
-    const update = (event: MediaQueryListEvent) => setIsMobile(event.matches);
-
-    setIsMobile(query.matches);
-
-    if ("addEventListener" in query) {
-      query.addEventListener("change", update);
-      return () => query.removeEventListener("change", update);
-    }
-
-    const legacyQuery = query as MediaQueryList & {
-      addListener?: (listener: (event: MediaQueryListEvent) => void) => void;
-      removeListener?: (listener: (event: MediaQueryListEvent) => void) => void;
-    };
-    legacyQuery.addListener?.(update);
-    return () => legacyQuery.removeListener?.(update);
-  }, []);
-
-  return isMobile;
+export function useIsMobileViewport() {
+  return useMedia(`(max-width: ${MOBILE_BREAKPOINT}rem)`, false);
 }
 
 export function useResponsiveCalendarMonthCount(
   size: DatePickerSize,
   forceSingleMonth = false,
 ): 1 | 2 {
-  const breakpoint = TWO_MONTH_BREAKPOINT[size];
-  const [hasRoomForTwo, setHasRoomForTwo] = useState(() =>
-    typeof window !== "undefined"
-      ? window.matchMedia(`(min-width: ${breakpoint}rem)`).matches
-      : true,
+  const hasRoomForTwo = useMedia(
+    `(min-width: ${TWO_MONTH_BREAKPOINT[size]}rem)`,
+    true,
   );
-
-  useEffect(() => {
-    if (typeof window === "undefined") return;
-    const query = window.matchMedia(`(min-width: ${breakpoint}rem)`);
-    const update = (event: MediaQueryListEvent) => setHasRoomForTwo(event.matches);
-    setHasRoomForTwo(query.matches);
-
-    if ("addEventListener" in query) {
-      query.addEventListener("change", update);
-      return () => query.removeEventListener("change", update);
-    }
-
-    const legacyQuery = query as MediaQueryList & {
-      addListener?: (listener: (event: MediaQueryListEvent) => void) => void;
-      removeListener?: (listener: (event: MediaQueryListEvent) => void) => void;
-    };
-    legacyQuery.addListener?.(update);
-    return () => legacyQuery.removeListener?.(update);
-  }, [breakpoint]);
-
   return forceSingleMonth || !hasRoomForTwo ? 1 : 2;
+}
+
+/**
+ * The overlays are anchored rather than opened by an overlay trigger part, so
+ * they have no element to return focus to. Clicking elsewhere keeps the new
+ * focus target.
+ */
+export function useFocusReturn(getTarget: () => HTMLElement | null | undefined) {
+  const interactedOutside = useRef(false);
+  return {
+    onInteractOutside: () => {
+      interactedOutside.current = true;
+    },
+    onCloseAutoFocus: (event: Event) => {
+      event.preventDefault();
+      if (!interactedOutside.current) getTarget()?.focus();
+      interactedOutside.current = false;
+    },
+  };
 }
 
 interface PickerActionBarProps {
@@ -163,6 +159,8 @@ interface MobilePickerSurfaceProps {
   footerClassName?: string;
   children: ReactNode;
   footer?: ReactNode;
+  dir?: "ltr" | "rtl";
+  onCloseAutoFocus?: (event: Event) => void;
 }
 
 export function MobilePickerSurface({
@@ -180,6 +178,8 @@ export function MobilePickerSurface({
   footerClassName,
   children,
   footer,
+  dir,
+  onCloseAutoFocus,
 }: MobilePickerSurfaceProps) {
   if (presentation === "dialog") {
     return (
@@ -190,6 +190,8 @@ export function MobilePickerSurface({
           backdrop="blur"
           className={cn("vds-picker-mobile-surface", "vds-picker-mobile-dialog", className)}
           onOpenAutoFocus={(event: Event) => event.preventDefault()}
+        dir={dir}
+        onCloseAutoFocus={onCloseAutoFocus}
         >
           <DialogHeader variant="bordered" className="vds-picker-mobile-header">
             <div className="vds-picker-mobile-header-main">
@@ -240,6 +242,8 @@ export function MobilePickerSurface({
       <DrawerContent
         className={cn("vds-picker-mobile-surface", "vds-picker-mobile-drawer", className)}
         onOpenAutoFocus={(event: Event) => event.preventDefault()}
+        dir={dir}
+        onCloseAutoFocus={onCloseAutoFocus}
       >
         <DrawerHandle />
         <DrawerHeader variant="bordered" className="vds-picker-mobile-header">

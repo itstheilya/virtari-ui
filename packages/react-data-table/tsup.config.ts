@@ -15,5 +15,7 @@ export default defineConfig({
     "@dnd-kit/utilities",
   ],
   treeshake: true,
+  /* Both CJS entries must share one DataTable context. */
+  splitting: true,
   onSuccess: prependUseClient,
 });

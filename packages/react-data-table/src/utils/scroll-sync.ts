@@ -18,8 +18,13 @@ export function useHorizontalScrollShadow(
 ): HorizontalScrollState {
   const [state, setState] = useState<HorizontalScrollState>("none");
 
+  /* The scroll area unmounts with the table view, so follow the live node. */
+  const [el, setEl] = useState<HTMLElement | null>(null);
   useEffect(() => {
-    const el = ref.current;
+    if (ref.current !== el) setEl(ref.current);
+  });
+
+  useEffect(() => {
     if (!el) return;
     const update = () => {
       const overflow = el.scrollWidth - el.clientWidth;
@@ -27,7 +32,8 @@ export function useHorizontalScrollShadow(
         setState("none");
         return;
       }
-      const at = el.scrollLeft;
+      /* scrollLeft is negative in RTL. */
+      const at = Math.abs(el.scrollLeft);
       if (at <= 1) setState("start");
       else if (at >= overflow - 1) setState("end");
       else setState("middle");
@@ -36,11 +42,12 @@ export function useHorizontalScrollShadow(
     el.addEventListener("scroll", update, { passive: true });
     const ro = new ResizeObserver(update);
     ro.observe(el);
+    if (el.firstElementChild) ro.observe(el.firstElementChild);
     return () => {
       el.removeEventListener("scroll", update);
       ro.disconnect();
     };
-  }, [ref]);
+  }, [el]);
 
   return state;
 }

@@ -1,4 +1,4 @@
-import { useCallback, useState } from "react";
+import { useCallback, useRef, useState } from "react";
 import type { Cell } from "@tanstack/react-table";
 
 import { useDataTableContext } from "../DataTableContext";
@@ -45,13 +45,21 @@ export function useCellEdit<TData, TValue>(
     setValue(options.initialValue);
   }, [options.initialValue]);
 
+  /* Blur after Enter must not submit the same edit twice. */
+  const committing = useRef(false);
   const commit = useCallback(async () => {
+    if (committing.current) return;
     const maybePromise = onCellEdit?.(cell.row, cell.column.id, value);
     if (maybePromise && typeof (maybePromise as Promise<void>).then === "function") {
+      committing.current = true;
       setPending(true);
       try {
         await maybePromise;
+      } catch {
+        /* A rejected save keeps the editor open with the typed value. */
+        return;
       } finally {
+        committing.current = false;
         setPending(false);
       }
     }

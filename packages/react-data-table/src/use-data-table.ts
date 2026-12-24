@@ -1,3 +1,4 @@
+import { useEffect, useRef } from "react";
 import {
   getCoreRowModel,
   getExpandedRowModel,
@@ -21,12 +22,33 @@ import type {
   RowSelectionState,
   SortingState,
   Table,
-  Updater,
   VisibilityState,
 } from "@tanstack/react-table";
 
-import { resolveUpdater, useControllableState } from "./use-controllable-state";
+import { useControllableState } from "./use-controllable-state";
 import type { DataTableOptions } from "./types";
+
+function isSameState(a: unknown, b: unknown): boolean {
+  if (Object.is(a, b)) return true;
+  if (typeof a !== "object" || typeof b !== "object" || !a || !b) return false;
+  if (a instanceof Date && b instanceof Date) return a.getTime() === b.getTime();
+  if (Array.isArray(a) && Array.isArray(b)) {
+    return a.length === b.length && a.every((item, i) => isSameState(item, b[i]));
+  }
+  if (
+    Object.getPrototypeOf(a) !== Object.prototype ||
+    Object.getPrototypeOf(b) !== Object.prototype
+  ) {
+    return false;
+  }
+  const left = a as Record<string, unknown>;
+  const right = b as Record<string, unknown>;
+  const keys = Object.keys(left);
+  return (
+    keys.length === Object.keys(right).length &&
+    keys.every((key) => key in right && isSameState(left[key], right[key]))
+  );
+}
 
 export function useDataTable<TData, TValue = unknown>(
   options: DataTableOptions<TData, TValue>,
@@ -37,6 +59,7 @@ export function useDataTable<TData, TValue = unknown>(
     mode = "client",
     columnResizeMode = "onChange",
     rowCount,
+    getRowId,
     sorting,
     defaultSorting,
     onSortingChange,
@@ -143,16 +166,12 @@ export function useDataTable<TData, TValue = unknown>(
       onChange: onRowPinningChange,
     });
 
-  const bridgeWithPrev = <T,>(
-    setter: (next: T) => void,
-    current: T,
-  ) => (updater: Updater<T>) => setter(resolveUpdater(updater, current));
-
   const isServer = mode === "server";
 
-  return useReactTable<TData>({
+  const table = useReactTable<TData>({
     data,
     columns,
+    ...(getRowId ? { getRowId } : null),
     state: {
       sorting: sortingState,
       columnFilters: columnFiltersState,
@@ -181,22 +200,21 @@ export function useDataTable<TData, TValue = unknown>(
     manualFiltering: isServer,
     manualPagination: isServer,
     manualGrouping: isServer,
+    /* Page resets are handled below so row edits keep the current page. */
+    autoResetPageIndex: false,
 
-    onSortingChange: bridgeWithPrev(setSorting, sortingState),
-    onColumnFiltersChange: bridgeWithPrev(setColumnFilters, columnFiltersState),
-    onGlobalFilterChange: bridgeWithPrev(setGlobalFilter, globalFilterState),
-    onRowSelectionChange: bridgeWithPrev(setRowSelection, rowSelectionState),
-    onColumnSizingChange: bridgeWithPrev(setColumnSizing, columnSizingState),
-    onColumnOrderChange: bridgeWithPrev(setColumnOrder, columnOrderState),
-    onColumnPinningChange: bridgeWithPrev(setColumnPinning, columnPinningState),
-    onColumnVisibilityChange: bridgeWithPrev(
-      setColumnVisibility,
-      columnVisibilityState,
-    ),
-    onPaginationChange: bridgeWithPrev(setPagination, paginationState),
-    onGroupingChange: bridgeWithPrev(setGrouping, groupingState),
-    onExpandedChange: bridgeWithPrev(setExpanded, expandedState),
-    onRowPinningChange: bridgeWithPrev(setRowPinning, rowPinningState),
+    onSortingChange: setSorting,
+    onColumnFiltersChange: setColumnFilters,
+    onGlobalFilterChange: setGlobalFilter,
+    onRowSelectionChange: setRowSelection,
+    onColumnSizingChange: setColumnSizing,
+    onColumnOrderChange: setColumnOrder,
+    onColumnPinningChange: setColumnPinning,
+    onColumnVisibilityChange: setColumnVisibility,
+    onPaginationChange: setPagination,
+    onGroupingChange: setGrouping,
+    onExpandedChange: setExpanded,
+    onRowPinningChange: setRowPinning,
 
     getCoreRowModel: getCoreRowModel(),
     getSortedRowModel: isServer ? undefined : getSortedRowModel(),
@@ -207,4 +225,36 @@ export function useDataTable<TData, TValue = unknown>(
     getFacetedRowModel: isServer ? undefined : getFacetedRowModel(),
     getFacetedUniqueValues: isServer ? undefined : getFacetedUniqueValues(),
   });
+
+  /* A new query starts at the first page. Server-side sorting keeps the page
+   * because the requested window is still valid. */
+  const query = [
+    columnFiltersState,
+    globalFilterState,
+    groupingState,
+    isServer ? null : sortingState,
+  ];
+  const lastRef = useRef({ query, pageIndex: paginationState.pageIndex });
+  /* Fewer rows must not leave the table on a page that no longer exists. */
+  const totalRows = isServer ? rowCount : table.getRowCount();
+  const lastPage = totalRows
+    ? Math.max(0, Math.ceil(totalRows / Math.max(1, paginationState.pageSize)) - 1)
+    : undefined;
+  useEffect(() => {
+    const { pageIndex } = paginationState;
+    const last = lastRef.current;
+    lastRef.current = { query, pageIndex };
+    /* Restored state may set the query and its page together. */
+    const reset = pageIndex === last.pageIndex && !isSameState(query, last.query);
+    const target = reset
+      ? 0
+      : lastPage === undefined
+        ? pageIndex
+        : Math.min(pageIndex, lastPage);
+    if (target !== pageIndex) {
+      setPagination((prev) => ({ ...prev, pageIndex: target }));
+    }
+  });
+
+  return table;
 }
