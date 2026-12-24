@@ -32,7 +32,7 @@
     /* Lets the glass through, and stays solid in every other surface style. */
     --drawer-header-surface: color-mix(
       in oklch,
-      var(--vds-color-surface-sunken, #f9fafb) calc(100% - var(--_vds-surface-glass, 0) * 65%),
+      var(--vds-color-surface-sunken, #f9fafb) max(20%, 100% - var(--_vds-surface-glass, 0) * 65%),
       transparent
     );
     --drawer-footer-background: linear-gradient(
@@ -71,6 +71,7 @@
   }
 
   .vds-drawer-overlay {
-    --drawer-overlay-bg: var(--vds-color-scrim, rgb(0 0 0 / 0.6));
+    /* Lighter in the liquid style, so its clear glass has something to show. */
+    --drawer-overlay-bg: color-mix(in oklch, var(--vds-color-scrim, rgb(0 0 0 / 0.6)) var(--vds-control-fill, 100%), transparent);
   }
 }

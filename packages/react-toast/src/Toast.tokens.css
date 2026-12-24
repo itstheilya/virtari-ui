@@ -88,8 +88,8 @@
     --toast-focus-ring-color: var(--vds-color-ring, #6366f1);
 
     /* Motion */
-    --toast-ease: var(--vds-toast-ease, var(--vds-ease-fluid, cubic-bezier(0.22, 1, 0.36, 1)));
-    --toast-duration: var(--vds-toast-duration, 450ms);
+    --toast-ease: var(--vds-toast-ease, var(--vds-spring-settle, cubic-bezier(0.22, 1, 0.36, 1)));
+    --toast-duration: var(--vds-toast-duration, var(--vds-spring-settle-duration, 350ms));
     --toast-enter-distance: var(--vds-toast-enter-distance, 32px);
     --toast-exit-distance: var(--vds-toast-exit-distance, 0px);
   }

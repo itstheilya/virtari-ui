@@ -6470,6 +6470,11 @@ publishing with OIDC.
           "target": "~/src/virtari/components/tabs/index.ts"
         },
         {
+          "path": "registry/virtari/tabs/tabs-link.ts",
+          "type": "registry:file",
+          "target": "~/src/virtari/components/tabs/tabs-link.ts"
+        },
+        {
           "path": "registry/virtari/tabs/Tabs.css",
           "type": "registry:file",
           "target": "~/src/virtari/components/tabs/Tabs.css"
@@ -7374,6 +7379,11 @@ publishing with OIDC.
           "path": "registry/virtari/virtari-utils/keyboardPlatform.ts",
           "type": "registry:file",
           "target": "~/src/virtari/lib/utils/keyboardPlatform.ts"
+        },
+        {
+          "path": "registry/virtari/virtari-utils/liquidGlass.ts",
+          "type": "registry:file",
+          "target": "~/src/virtari/lib/utils/liquidGlass.ts"
         },
         {
           "path": "registry/virtari/virtari-utils/listMotion.ts",

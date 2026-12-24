@@ -9,13 +9,14 @@ export type SpringConfig = { omega: number; zeta: number };
 
 /** The same springs as the `--vds-spring-*` tokens, for motion that follows a pointer. */
 export const SPRINGS = {
-  press: { omega: 16, zeta: 0.6 },
-  swell: { omega: 17, zeta: 0.42 },
-  slide: { omega: 14, zeta: 0.75 },
-  settle: { omega: (2 * Math.PI) / 0.4, zeta: 0.85 },
-  bud: { omega: 10.8, zeta: 0.75 },
-  gel: { omega: (2 * Math.PI) / 0.5, zeta: 0.58 },
-  quick: { omega: 31.46, zeta: 1 },
+  press: { omega: 25, zeta: 0.66 },
+  swell: { omega: 20, zeta: 0.55 },
+  slide: { omega: 23, zeta: 0.82 },
+  settle: { omega: 21, zeta: 0.84 },
+  glide: { omega: 16, zeta: 0.96 },
+  bud: { omega: 18, zeta: 0.7 },
+  gel: { omega: (2 * Math.PI) / 0.4, zeta: 0.58 },
+  quick: { omega: 42, zeta: 1 },
   drag: { omega: 40, zeta: 0.999 },
 } as const satisfies Record<string, SpringConfig>;
 

@@ -25,8 +25,11 @@
     --date-field-bg: var(--vds-field-bg, var(--vds-color-surface-field, var(--vds-color-surface, #ffffff)));
     --date-field-shadow: inset 0 -1px 0 var(--_field-line, var(--vds-field-indicator, transparent)), var(--vds-field-shadow, 0 0 transparent);
     --date-field-bg-hover: var(--vds-field-bg, var(--vds-color-surface-hover, #f9fafb));
-    --date-field-border-color: var(--vds-field-border, var(--vds-color-border-interactive, #6b7280));
-    --date-field-border-color-hover: var(--vds-field-border-hover, var(--vds-color-neutral-10, #4b5563));
+    /* Glass has no fill to stand out by, so its edge is drawn. Nothing in the other styles. */
+    --_glass-edge: min(100%, (100% - var(--vds-control-fill, 100%)) * 9);
+    --_glass-line: color-mix(in oklch, var(--vds-color-text-muted) 55%, var(--vds-color-border-interactive));
+    --date-field-border-color: color-mix(in oklch, var(--_glass-line) var(--_glass-edge), var(--vds-field-border, var(--vds-color-border-interactive, #6b7280)));
+    --date-field-border-color-hover: color-mix(in oklch, var(--vds-color-text-muted) var(--_glass-edge), var(--vds-field-border-hover, var(--vds-color-neutral-10, #4b5563)));
     --date-field-text-color: var(--vds-color-text, #111827);
     --date-field-placeholder-color: var(--vds-color-text-placeholder, #4b5563);
     --date-field-label-color: var(--vds-color-text-muted, #6b7280);
@@ -90,7 +93,7 @@
   .vds-date-range-picker[data-appearance="ghost"] .vds-date-range-picker-group {
     --date-field-bg: transparent;
     --date-field-shadow: none;
-    --date-field-bg-hover: var(--vds-color-bg-muted, #f3f4f6);
+    --date-field-bg-hover: color-mix(in oklch, var(--vds-color-bg-muted, #f3f4f6) var(--vds-control-fill, 100%), transparent);
     --date-field-border-color: transparent;
     --date-field-border-color-hover: transparent;
   }
@@ -99,9 +102,9 @@
   .vds-time-field[data-appearance="filled"],
   .vds-date-picker[data-appearance="filled"] .vds-date-picker-group,
   .vds-date-range-picker[data-appearance="filled"] .vds-date-range-picker-group {
-    --date-field-bg: var(--vds-color-bg-muted, #f3f4f6);
+    --date-field-bg: color-mix(in oklch, var(--vds-color-bg-muted, #f3f4f6) var(--vds-control-fill, 100%), transparent);
     --date-field-shadow: none;
-    --date-field-bg-hover: var(--vds-color-bg-subtle, #e5e7eb);
+    --date-field-bg-hover: color-mix(in oklch, var(--vds-color-bg-subtle, #e5e7eb) var(--vds-control-fill, 100%), transparent);
     --date-field-border-color: transparent;
     --date-field-border-color-hover: transparent;
   }

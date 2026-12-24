@@ -13,7 +13,11 @@
     box-sizing: border-box;
     display: flex;
     flex-direction: column;
-    background-color: var(--vds-code-bg);
+    /* Glass shows in the header and around the edge. The body lays a nearly
+     * solid fill over it, so the code itself stays calm. */
+    background-color: color-mix(in oklch, var(--vds-code-bg) var(--vds-code-fill), transparent);
+    -webkit-backdrop-filter: var(--vds-code-backdrop);
+    backdrop-filter: var(--vds-code-backdrop);
     color: var(--vds-code-text);
     border: var(--vds-code-border-width) solid var(--vds-code-border);
     border-radius: var(--vds-code-radius);
@@ -46,6 +50,10 @@
   /* =========================================================================
    * Header — filename / language label + actions (copy)
    * ========================================================================= */
+  .vds-code > * {
+    --vds-control-backdrop: none;
+  }
+
   .vds-code-header {
     display: flex;
     align-items: center;
@@ -113,7 +121,7 @@
     position: relative;
     flex: 1 1 auto;
     min-block-size: 0;
-    background-color: var(--vds-code-bg);
+    background-color: color-mix(in oklch, var(--vds-code-bg) var(--vds-control-solid-fill, 100%), transparent);
 
     /* Squared against whichever of header / caption abuts it, flush where it
      * meets the shell. The CodeMirror wrapper reads this back with
@@ -153,7 +161,7 @@
     display: inline;
     padding-block: var(--vds-code-inline-padding-block);
     padding-inline: var(--vds-code-inline-padding-inline);
-    background-color: var(--vds-code-inline-bg);
+    background-color: color-mix(in oklch, var(--vds-code-inline-bg) calc(50% + var(--vds-control-solid-fill, 100%) / 2), transparent);
     color: var(--vds-code-inline-text);
     border: var(--vds-code-inline-border-width) solid var(--vds-code-inline-border);
     border-radius: var(--vds-code-inline-radius);
@@ -221,7 +229,7 @@
  * ========================================================================= */
 
 .vds-code {
-  transition: box-shadow 180ms ease-out;
+  transition: box-shadow var(--vds-duration-fast, 100ms) var(--vds-ease-out, ease-out);
 
   @media (prefers-reduced-motion: reduce) {
     transition-duration: 0s;

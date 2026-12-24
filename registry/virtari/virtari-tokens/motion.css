@@ -21,31 +21,35 @@
     /* ─── Liquid springs ───
      * Damped springs sampled as linear(), always paired with their own duration:
      *   transition: scale var(--vds-spring-press-duration) var(--vds-spring-press);
-     * press: a control under a finger. swell: hover, wobbles. slide: a selection
-     * travelling. settle: a selection landing. bud: a part leaving its body.
-     * gel: a pulled control swinging back. quick: leaving, no bounce.
-     * Speeds and damping follow bilalgursen/liquid-glass (MIT), see
-     * THIRD_PARTY_NOTICES.md. Never use them for opacity or color.
+     * Tuned to how speed is perceived. A control answers a finger within 100 ms
+     * (press, quick). Things opened many times a day are 90% there within 150 ms
+     * (slide, settle). Only large surfaces take longer (glide). Overshoot stays
+     * small, and only where something was touched or thrown.
+     * swell: hover. bud: a small part arriving. gel: a pulled control returning.
+     * The laws follow bilalgursen/liquid-glass (MIT), see THIRD_PARTY_NOTICES.md.
+     * Never use them for opacity or color.
      */
-    --vds-spring-press: linear(0, 0.066, 0.22, 0.412, 0.603, 0.77, 0.903, 0.997, 1.056, 1.087, 1.095, 1.088, 1.074, 1.055, 1.037, 1.022, 1.009, 1, 0.995, 0.992, 0.991, 0.992, 0.993, 0.995, 1);
-    --vds-spring-press-duration: 590ms;
-    --vds-spring-swell: linear(0, 0.108, 0.359, 0.653, 0.916, 1.105, 1.208, 1.233, 1.203, 1.142, 1.073, 1.013, 0.972, 0.95, 0.946, 0.954, 0.969, 0.985, 0.998, 1.007, 1.012, 1.013, 1.01, 1.007, 1);
-    --vds-spring-swell-duration: 710ms;
-    --vds-spring-slide: linear(0, 0.041, 0.139, 0.267, 0.402, 0.533, 0.651, 0.751, 0.833, 0.897, 0.946, 0.98, 1.003, 1.018, 1.025, 1.028, 1.028, 1.026, 1.022, 1.018, 1.015, 1.011, 1.008, 1.006, 1);
-    --vds-spring-slide-duration: 530ms;
-    --vds-spring-settle: linear(0, 0.038, 0.129, 0.244, 0.367, 0.485, 0.592, 0.685, 0.763, 0.826, 0.876, 0.915, 0.944, 0.966, 0.981, 0.992, 0.998, 1.003, 1.005, 1.006, 1.006, 1.006, 1.005, 1.005, 1);
-    --vds-spring-settle-duration: 460ms;
-    --vds-spring-bud: linear(0, 0.04, 0.137, 0.262, 0.397, 0.527, 0.644, 0.744, 0.827, 0.892, 0.941, 0.977, 1.001, 1.016, 1.025, 1.028, 1.028, 1.026, 1.023, 1.019, 1.015, 1.012, 1.009, 1.006, 1);
-    --vds-spring-bud-duration: 680ms;
+    --vds-spring-press: linear(0, 0.053, 0.181, 0.342, 0.508, 0.661, 0.79, 0.892, 0.967, 1.017, 1.046, 1.06, 1.063, 1.059, 1.05, 1.04, 1.029, 1.02, 1.012, 1.006, 1.001, 0.998, 0.997, 0.996, 1);
+    --vds-spring-press-duration: 340ms;
+    --vds-spring-swell: linear(0, 0.066, 0.224, 0.422, 0.622, 0.798, 0.938, 1.036, 1.096, 1.122, 1.125, 1.111, 1.088, 1.063, 1.038, 1.018, 1.002, 0.992, 0.986, 0.984, 0.985, 0.987, 0.99, 0.993, 1);
+    --vds-spring-swell-duration: 470ms;
+    --vds-spring-slide: linear(0, 0.042, 0.141, 0.267, 0.398, 0.523, 0.634, 0.729, 0.806, 0.867, 0.914, 0.948, 0.973, 0.989, 1, 1.006, 1.01, 1.011, 1.011, 1.01, 1.009, 1.007, 1.006, 1.004, 1);
+    --vds-spring-slide-duration: 330ms;
+    --vds-spring-settle: linear(0, 0.039, 0.133, 0.252, 0.377, 0.498, 0.606, 0.7, 0.777, 0.84, 0.889, 0.927, 0.954, 0.974, 0.988, 0.997, 1.003, 1.006, 1.007, 1.008, 1.007, 1.007, 1.006, 1.005, 1);
+    --vds-spring-settle-duration: 350ms;
+    --vds-spring-glide: linear(0, 0.034, 0.115, 0.217, 0.325, 0.429, 0.525, 0.611, 0.684, 0.747, 0.798, 0.841, 0.875, 0.903, 0.925, 0.943, 0.956, 0.967, 0.975, 0.981, 0.986, 0.99, 0.993, 0.995, 1);
+    --vds-spring-glide-duration: 430ms;
+    --vds-spring-bud: linear(0, 0.039, 0.135, 0.261, 0.397, 0.531, 0.653, 0.759, 0.846, 0.914, 0.965, 1.001, 1.025, 1.039, 1.045, 1.046, 1.043, 1.038, 1.032, 1.026, 1.02, 1.014, 1.01, 1.006, 1);
+    --vds-spring-bud-duration: 400ms;
     --vds-spring-gel: linear(0, 0.066, 0.222, 0.416, 0.61, 0.781, 0.916, 1.012, 1.072, 1.101, 1.107, 1.097, 1.08, 1.059, 1.038, 1.02, 1.007, 0.997, 0.992, 0.989, 0.989, 0.99, 0.992, 0.994, 1);
-    --vds-spring-gel-duration: 750ms;
-    --vds-spring-quick: linear(0, 0.043, 0.14, 0.258, 0.377, 0.487, 0.585, 0.668, 0.737, 0.793, 0.839, 0.875, 0.903, 0.926, 0.943, 0.957, 0.967, 0.975, 0.981, 0.986, 0.989, 0.992, 0.994, 0.995, 1);
-    --vds-spring-quick-duration: 250ms;
+    --vds-spring-gel-duration: 600ms;
+    --vds-spring-quick: linear(0, 0.044, 0.144, 0.263, 0.384, 0.495, 0.593, 0.675, 0.744, 0.8, 0.844, 0.88, 0.908, 0.929, 0.946, 0.959, 0.969, 0.977, 0.982, 0.987, 0.99, 0.993, 0.994, 0.996, 1);
+    --vds-spring-quick-duration: 190ms;
 
     /* Press light: a soft highlight that starts where the pointer landed. */
     --vds-press-light: color-mix(in oklch, currentColor 16%, transparent);
-    --vds-press-light-in: 240ms;
-    --vds-press-light-out: 420ms;
+    --vds-press-light-in: 120ms;
+    --vds-press-light-out: 320ms;
   }
 
   /* Browsers without linear() keep the timing and lose only the overshoot shape. */
@@ -55,6 +59,7 @@
       --vds-spring-swell: var(--vds-ease-bounce);
       --vds-spring-slide: var(--vds-ease-ios);
       --vds-spring-settle: var(--vds-ease-ios);
+      --vds-spring-glide: var(--vds-ease-ios);
       --vds-spring-bud: var(--vds-ease-ios);
       --vds-spring-gel: var(--vds-ease-spring);
       --vds-spring-quick: var(--vds-ease-swift);
@@ -153,6 +158,7 @@
       --vds-spring-swell-duration: 0ms;
       --vds-spring-slide-duration: 0ms;
       --vds-spring-settle-duration: 0ms;
+      --vds-spring-glide-duration: 0ms;
       --vds-spring-bud-duration: 0ms;
       --vds-spring-gel-duration: 0ms;
       --vds-spring-quick-duration: 0ms;

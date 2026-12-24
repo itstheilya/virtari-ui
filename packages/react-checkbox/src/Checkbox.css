@@ -27,14 +27,16 @@
     padding: 0;
     border: var(--checkbox-border-width) solid var(--checkbox-border-color);
     border-radius: var(--checkbox-radius);
-    background-color: var(--checkbox-bg);
+    --_give: var(--vds-spring-press-duration, 300ms) var(--vds-spring-press, ease-out);
+    background-color: color-mix(in oklch, var(--checkbox-bg) var(--vds-control-fill, 100%), transparent);
+    box-shadow: var(--vds-control-rim, 0 0 0 0 transparent);
     color: var(--checkbox-mark-color);
     cursor: pointer;
     transition:
       background-color var(--checkbox-transition-duration) var(--checkbox-transition-easing),
       border-color var(--checkbox-transition-duration) var(--checkbox-transition-easing),
-      box-shadow 180ms ease-out,
-      scale var(--vds-spring-press-duration, 300ms) var(--vds-spring-press, ease-out);
+      box-shadow var(--vds-duration-fast, 100ms) var(--vds-ease-out, ease-out),
+      scale var(--_give);
     @media (prefers-reduced-motion: reduce) { transition-duration: 0s;
     }
   }
@@ -56,26 +58,28 @@
   /* ── Active press ── */
   .vds-checkbox:active:not(:disabled) {
     scale: 0.86;
-    transition: scale 30ms linear;
+    --_give: var(--vds-spring-quick-duration, 190ms) var(--vds-spring-quick, ease-out);
   }
 
   /* ── Hover (unchecked) ── */
   .vds-checkbox:hover:not(:disabled):not([data-state="checked"]):not([data-state="indeterminate"]) {
     border-color: var(--checkbox-border-color-hover);
-    background-color: var(--checkbox-bg-hover);
+    background-color: color-mix(in oklch, var(--checkbox-bg-hover) var(--vds-control-fill, 100%), transparent);
   }
 
   /* ── Checked & Indeterminate ── */
   .vds-checkbox[data-state="checked"],
   .vds-checkbox[data-state="indeterminate"] {
-    background-color: var(--checkbox-bg-checked);
+    background-color: color-mix(in oklch, var(--checkbox-bg-checked) var(--vds-control-solid-fill, 100%), transparent);
+    /* The solid border is edge enough; a rim inside it reads as a second box. */
+    box-shadow: none;
     border-color: var(--checkbox-border-color-checked);
     animation: vds-control-pop var(--vds-spring-press-duration, 300ms) var(--vds-spring-press, ease-out);
   }
 
   .vds-checkbox[data-state="checked"]:hover:not(:disabled),
   .vds-checkbox[data-state="indeterminate"]:hover:not(:disabled) {
-    background-color: var(--checkbox-bg-checked-hover);
+    background-color: color-mix(in oklch, var(--checkbox-bg-checked-hover) var(--vds-control-solid-fill, 100%), transparent);
     border-color: var(--checkbox-border-color-checked-hover);
   }
 
@@ -104,14 +108,14 @@
     block-size: 100%;
 
     &[data-state="unchecked"] {
-      animation: vds-check-leave 110ms var(--vds-ease-out, ease-out) forwards;
+      animation: vds-check-leave var(--vds-duration-fast, 100ms) var(--vds-ease-out, ease-out) forwards;
     }
   }
 
   /* While leaving, `display` waits for the fade so the right mark goes out. */
   .vds-checkbox-glyph {
     display: none;
-    transition: display 110ms allow-discrete;
+    transition: display var(--vds-duration-fast, 100ms) allow-discrete;
     align-items: center;
     justify-content: center;
     inline-size: 100%;
@@ -131,7 +135,7 @@
   .vds-checkbox[data-state="checked"] .vds-checkbox-glyph--checked {
     display: flex;
     animation:
-      vds-check-draw 220ms var(--vds-ease-swift, ease-out),
+      vds-check-draw var(--vds-spring-quick-duration, 190ms) var(--vds-spring-quick, ease-out),
       vds-check-land var(--vds-spring-press-duration, 300ms) var(--vds-spring-press, ease-out);
   }
 

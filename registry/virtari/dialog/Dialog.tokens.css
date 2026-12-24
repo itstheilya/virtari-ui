@@ -39,14 +39,14 @@
     --dialog-description-color: var(--vds-color-text-muted, #6b7280);
 
     /* Motion */
-    --dialog-enter-duration: var(--vds-spring-press-duration, 590ms);
-    --dialog-enter-ease: var(--vds-spring-press, cubic-bezier(0.22, 1.2, 0.36, 1));
-    --dialog-enter-scale: 0.92;
+    --dialog-enter-duration: var(--vds-spring-glide-duration, 430ms);
+    --dialog-enter-ease: var(--vds-spring-glide, cubic-bezier(0.32, 0.72, 0, 1));
+    --dialog-enter-scale: 0.94;
     --dialog-enter-shift: 0px;
     --dialog-enter-blur: 4px;
-    --dialog-fade-duration: var(--vds-duration-normal, 200ms);
+    --dialog-fade-duration: calc(var(--vds-duration-fast, 100ms) * 1.5);
     --dialog-fade-ease: var(--vds-ease-out, cubic-bezier(0, 0, 0.2, 1));
-    --dialog-exit-duration: calc(var(--vds-duration-fast, 100ms) * 1.5);
+    --dialog-exit-duration: calc(var(--vds-duration-fast, 100ms) * 1.4);
     --dialog-exit-ease: var(--vds-ease-swift, cubic-bezier(0.23, 1, 0.32, 1));
     --dialog-exit-scale: 0.97;
     /* Set these to your own keyframes to replace the transitions above. */
@@ -85,7 +85,7 @@
     --dialog-overlay-bg: var(--vds-color-scrim, rgb(0 0 0 / 0.6));
     --dialog-overlay-blur: 0px;
     --dialog-overlay-enter-duration: var(--vds-duration-normal, 200ms);
-    --dialog-overlay-exit-duration: calc(var(--vds-duration-fast, 100ms) * 1.5);
+    --dialog-overlay-exit-duration: calc(var(--vds-duration-fast, 100ms) * 1.4);
     --dialog-overlay-enter-ease: var(--vds-ease-out, cubic-bezier(0, 0, 0.2, 1));
     --dialog-overlay-exit-ease: var(--vds-ease-in, cubic-bezier(0.4, 0, 1, 1));
   }
@@ -128,7 +128,8 @@
   /* ─────────────────────────────────────────────
    * 3. Animations — where the dialog comes from, and on which spring.
    *    `scale` is the base and needs no block of its own.
-   *    Every preset leaves on the same quick exit, without a bounce.
+   *    All but `bounce` glide in without passing their place, and every
+   *    preset leaves on the same quick exit.
    * ───────────────────────────────────────────── */
   .vds-dialog-content[data-animation="fade"] {
     --dialog-enter-scale: 1;
@@ -141,8 +142,6 @@
     --dialog-enter-scale: 1;
     --dialog-exit-scale: 1;
     --dialog-enter-shift: 2.5rem;
-    --dialog-enter-duration: var(--vds-spring-slide-duration, 530ms);
-    --dialog-enter-ease: var(--vds-spring-slide, cubic-bezier(0.32, 0.72, 0, 1));
   }
 
   .vds-dialog-content[data-animation="slide-down"] {
@@ -152,13 +151,13 @@
   .vds-dialog-content[data-animation="zoom"] {
     --dialog-enter-scale: 0.75;
     --dialog-exit-scale: 0.9;
-    --dialog-enter-duration: var(--vds-spring-slide-duration, 530ms);
-    --dialog-enter-ease: var(--vds-spring-slide, cubic-bezier(0.32, 0.72, 0, 1));
   }
 
   .vds-dialog-content[data-animation="bounce"] {
     --dialog-enter-scale: 0.5;
     --dialog-exit-scale: 0.85;
+    --dialog-enter-duration: var(--vds-spring-press-duration, 340ms);
+    --dialog-enter-ease: var(--vds-spring-press, cubic-bezier(0.22, 1.2, 0.36, 1));
   }
 
   .vds-dialog-content[data-animation="none"] {
@@ -172,8 +171,6 @@
     --dialog-enter-scale: 1;
     --dialog-exit-scale: 1;
     --dialog-enter-shift: 1.5rem;
-    --dialog-enter-duration: var(--vds-spring-settle-duration, 460ms);
-    --dialog-enter-ease: var(--vds-spring-settle, cubic-bezier(0.32, 0.72, 0, 1));
   }
 
   /* ─────────────────────────────────────────────

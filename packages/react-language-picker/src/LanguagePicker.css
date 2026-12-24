@@ -251,10 +251,10 @@
     margin-block-start: var(--vds-space-2, 0.5rem);
     border: 1px solid var(--vds-color-border-muted, #e5e7eb);
     border-radius: var(--vds-radius-input, var(--vds-radius-element, 0.5rem));
-    background-color: var(--vds-color-surface, #fff);
+    background-color: color-mix(in oklch, var(--vds-color-surface, #fff) var(--vds-control-fill, 100%), transparent);
     padding-inline: var(--vds-space-3, 0.75rem);
     padding-block: var(--vds-space-2, 0.5rem);
-    transition: box-shadow 180ms ease-out;
+    transition: box-shadow calc(var(--vds-duration-fast, 100ms) * 1.2) ease-out;
     @media (prefers-reduced-motion: reduce) {
       transition-duration: 0s;
     }
@@ -301,16 +301,16 @@
     color: inherit;
     transition: background-color var(--vds-duration-fast, 100ms)
       var(--vds-ease-out, cubic-bezier(0, 0, 0.2, 1)),
-      box-shadow 180ms ease-out;
+      box-shadow calc(var(--vds-duration-fast, 100ms) * 1.2) ease-out;
     @media (prefers-reduced-motion: reduce) {
       transition-duration: 0s;
     }
   }
   button.vds-language-picker-drawer-option:hover {
-    background-color: var(--vds-color-bg-muted, #f3f4f6);
+    background-color: color-mix(in oklch, var(--vds-color-bg-muted, #f3f4f6) var(--vds-control-fill, 100%), transparent);
   }
   button.vds-language-picker-drawer-option[aria-selected="true"] {
-    background-color: var(--vds-color-surface-selected, var(--vds-color-primary-bg, #e0e7ff));
+    background-color: color-mix(in oklch, var(--vds-color-surface-selected, var(--vds-color-primary-bg, #e0e7ff)) var(--vds-control-fill, 100%), transparent);
   }
   button.vds-language-picker-drawer-option:focus-visible {
     outline: var(--vds-focus-ring-width) solid var(--vds-color-ring);
@@ -336,7 +336,7 @@
     color: var(--vds-color-icon-primary, var(--vds-color-primary-solid, #6366f1));
     transition:
       opacity var(--vds-duration-fast, 100ms) var(--vds-ease-out, ease-out),
-      scale var(--vds-spring-press-duration, 200ms) var(--vds-spring-press, ease-out);
+      scale var(--vds-spring-press-duration, 340ms) var(--vds-spring-press, ease-out);
 
     @starting-style {
       opacity: 0;

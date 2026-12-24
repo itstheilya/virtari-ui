@@ -12,7 +12,10 @@
     overflow-x: auto;
     overflow-y: hidden;
 
-    background-color: var(--table-bg);
+    background-color: color-mix(in oklch, var(--table-bg) var(--vds-control-fill, 100%), transparent);
+    -webkit-backdrop-filter: var(--table-backdrop);
+    backdrop-filter: var(--table-backdrop);
+    box-shadow: var(--table-rim);
     color: var(--table-cell-color);
 
     border: var(--table-border-width) solid var(--table-border-color);
@@ -33,8 +36,9 @@
     isolation: isolate;
   }
 
-  /* The real <table>. */
+  /* The real <table>. The frame is the glass; nothing in it is blurred again. */
   .vds-table__element {
+    --vds-control-backdrop: none;
     inline-size: 100%;
     border-collapse: separate;
     border-spacing: 0;
@@ -65,10 +69,10 @@
    * Section groupings — thead / tbody / tfoot.
    * ──────────────────────────────────────────────────────────────────────── */
   .vds-table__thead {
-    background-color: var(--table-header-bg);
+    background-color: color-mix(in oklch, var(--table-header-bg) var(--vds-control-fill, 100%), transparent);
   }
   .vds-table__tfoot {
-    background-color: var(--table-footer-bg);
+    background-color: color-mix(in oklch, var(--table-footer-bg) var(--vds-control-fill, 100%), transparent);
     color: var(--table-footer-color);
   }
 
@@ -109,17 +113,17 @@
 
   /* Hoverable rows — opt-in via attribute on root. */
   .vds-table[data-hoverable="true"] .vds-table__tbody .vds-table__tr:hover {
-    background-color: var(--table-row-bg-hover);
+    background-color: color-mix(in oklch, var(--table-row-bg-hover) var(--vds-control-fill, 100%), transparent);
   }
 
   /* Selected row — left stripe + tinted bg. */
   .vds-table__tr[aria-selected="true"] {
-    background-color: var(--table-row-bg-selected);
+    background-color: color-mix(in oklch, var(--table-row-bg-selected) var(--vds-control-fill, 100%), transparent);
   }
   .vds-table[data-hoverable="true"]
     .vds-table__tbody
     .vds-table__tr[aria-selected="true"]:hover {
-    background-color: var(--table-row-bg-selected-hover);
+    background-color: color-mix(in oklch, var(--table-row-bg-selected-hover) var(--vds-control-fill, 100%), transparent);
   }
   .vds-table__tr[aria-selected="true"] > :first-child {
     box-shadow: inset 3px 0 0 0 var(--table-accent-color);

@@ -23,7 +23,7 @@
 
     /* ─── Toggle icon ─── */
     --tree-toggle-color:        var(--vds-color-text-muted, currentColor);
-    --tree-toggle-transition:   var(--vds-spring-press-duration, 590ms) var(--vds-spring-press, ease-out);
+    --tree-toggle-transition:   var(--vds-spring-press-duration, 340ms) var(--vds-spring-press, ease-out);
 
     /* ─── Focus ring ─── */
     --tree-focus-ring-color:    var(--vds-color-ring, oklch(0.55 0.2 265));

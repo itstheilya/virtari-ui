@@ -30,6 +30,11 @@
     overflow: hidden;
   }
 
+  /* The sidebar is the glass; what lies on it is not blurred again. */
+  .vds-sidebar:not([data-background]) > * {
+    --vds-control-backdrop: none;
+  }
+
   .vds-sidebar[data-side="end"] {
     border-inline-end: 0;
     border-inline-start: var(--sidebar-border-inline);
@@ -144,6 +149,12 @@
   .vds-sidebar-trigger:active {
     background-color: var(--vds-color-surface-active, color-mix(in oklch, currentColor 14%, transparent));
     scale: 0.92;
+    transition-duration:
+      var(--vds-duration-fast, 100ms), var(--vds-duration-fast, 100ms),
+      var(--vds-spring-quick-duration, 190ms);
+    transition-timing-function:
+      var(--vds-ease-out, ease-out), var(--vds-ease-out, ease-out),
+      var(--vds-spring-quick, ease-out);
   }
   /* Fallbacks are load-bearing: <SidebarTrigger> may be rendered outside the
      <Sidebar> (in a page header), where the aside's tokens don't inherit. */

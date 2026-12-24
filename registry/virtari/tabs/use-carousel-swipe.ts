@@ -6,6 +6,9 @@ interface UseCarouselSwipeOptions {
   slideCount: number;
   threshold: number;
   onCommit: (direction: "next" | "prev") => boolean;
+  /** The panel in view while dragging: 1.5 is halfway from the second to the third. */
+  onDrag: (position: number) => void;
+  onRelease: () => void;
 }
 
 /**
@@ -26,6 +29,8 @@ export function useCarouselSwipe(
     slideCount,
     threshold,
     onCommit,
+    onDrag,
+    onRelease,
   }: UseCarouselSwipeOptions,
 ) {
   useEffect(() => {
@@ -39,21 +44,16 @@ export function useCarouselSwipe(
     let axis: null | "x" | "y" = null;
     let pointerId = -1;
 
-    const containerWidth = () => container.getBoundingClientRect().width;
+    /** From one panel to the next. */
+    const stride = () =>
+      container.getBoundingClientRect().width +
+      (parseFloat(getComputedStyle(track).columnGap) || 0);
     const rtlSign = () =>
       getComputedStyle(container).direction === "rtl" ? -1 : 1;
 
-    const clearDragInstant = () => {
+    const clearDrag = () => {
       track.style.transition = "";
       track.style.transform = "";
-    };
-
-    const animateBackToBaseline = () => {
-      track.style.transition = "transform 220ms cubic-bezier(0, 0, 0.2, 1)";
-      track.style.transform = "";
-      window.setTimeout(() => {
-        track.style.transition = "";
-      }, 240);
     };
 
     const onPointerDown = (e: PointerEvent) => {
@@ -91,7 +91,7 @@ export function useCarouselSwipe(
 
       if (axis === "x") {
         if (e.cancelable) e.preventDefault();
-        const w = containerWidth();
+        const w = stride();
         const sign = rtlSign();
         /* In RTL the flex row lays slides out physically right-to-left, so
            bringing the Nth slide into the viewport requires a positive
@@ -109,12 +109,13 @@ export function useCarouselSwipe(
         if (atStart || atEnd) effective = dx * 0.25;
 
         track.style.transform = `translateX(${baseline + effective}px)`;
+        onDrag(activeIndex - (sign * effective) / (w || 1));
       }
     };
 
     const onPointerUp = (e: PointerEvent) => {
       if (!dragging) {
-        clearDragInstant();
+        clearDrag();
         return;
       }
       if (e.pointerId !== pointerId) return;
@@ -134,23 +135,26 @@ export function useCarouselSwipe(
            in one continuous movement. */
         track.style.transition = "";
         axis = null;
-        if (onCommit(dir)) return;
-        animateBackToBaseline();
+        onCommit(dir);
+        onRelease();
+        // By then the new panel is in, or the change was turned down.
+        requestAnimationFrame(clearDrag);
         return;
       }
 
-      /* Below threshold → rubber-band back to baseline. Clearing the inline
-         transform lets the CSS `translateX(var(--tabs-panels-tx))` reassert
-         the current baseline, and a short inline transition animates us
-         there before the CSS default transition resumes. */
-      animateBackToBaseline();
+      /* Below threshold → back to baseline. Clearing the inline styles lets
+         the CSS `translateX(var(--tabs-panels-tx))` reassert the current
+         baseline, and its own transition animates us there. */
+      clearDrag();
+      if (axis === "x") onRelease();
       axis = null;
     };
 
     const onPointerCancel = () => {
+      if (axis === "x") onRelease();
       dragging = false;
       axis = null;
-      clearDragInstant();
+      clearDrag();
     };
 
     container.addEventListener("pointerdown", onPointerDown, { passive: true });
@@ -163,7 +167,7 @@ export function useCarouselSwipe(
       container.removeEventListener("pointermove", onPointerMove);
       container.removeEventListener("pointerup", onPointerUp);
       container.removeEventListener("pointercancel", onPointerCancel);
-      clearDragInstant();
+      clearDrag();
     };
-  }, [containerRef, trackRef, enabled, activeIndex, slideCount, threshold, onCommit]);
+  }, [containerRef, trackRef, enabled, activeIndex, slideCount, threshold, onCommit, onDrag, onRelease]);
 }

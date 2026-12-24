@@ -93,7 +93,7 @@
     opacity: 1;
     transform: translateY(0);
     transition:
-      opacity var(--vds-duration-normal, 200ms) var(--vds-ease-out, ease-out),
+      opacity var(--vds-duration-fast, 100ms) var(--vds-ease-out, ease-out),
       transform var(--vds-spring-settle-duration, 300ms) var(--vds-spring-settle, ease-out);
   }
 }

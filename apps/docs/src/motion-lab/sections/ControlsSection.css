@@ -14,6 +14,7 @@
   -webkit-backdrop-filter: var(--vds-surface-backdrop, none);
   backdrop-filter: var(--vds-surface-backdrop, none);
   box-shadow: var(--vds-surface-shadow);
+  --vds-control-backdrop: none;
 }
 .lab-controls-panel--fit { inline-size: min(100%, 320px); padding: 8px; }
 .lab-controls-row { display: flex; align-items: center; justify-content: space-between; gap: 16px; font-size: 14px; }

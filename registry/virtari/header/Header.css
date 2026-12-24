@@ -37,6 +37,11 @@
     will-change: transform;
   }
 
+  /* The row is the glass; what lies on it is not blurred again. */
+  .vds-header__row:not([data-background], [data-transparent="true"]) > * {
+    --vds-control-backdrop: none;
+  }
+
   /* Inner — container constraint + three-section grid */
   .vds-header__row-inner {
     display: grid;

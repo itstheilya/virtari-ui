@@ -41,7 +41,7 @@
     gap: var(--tabs-list-gap);
     padding-inline: var(--tabs-list-padding-inline);
     padding-block: var(--tabs-list-padding-block);
-    background-color: var(--tabs-list-bg);
+    background-color: color-mix(in oklch, var(--tabs-list-bg) var(--vds-control-fill, 100%), transparent);
     border-radius: var(--tabs-list-radius);
     border: 0 solid var(--tabs-list-border-color);
     border-block-end-width: var(--tabs-list-border-width);
@@ -59,6 +59,48 @@
   }
   .vds-tabs-list > .vds-tabs-trigger {
     flex: 0 0 auto;
+  }
+
+  /* The segmented track is one pane of glass; what lies on it is not blurred
+     again. */
+  .vds-tabs-list[data-variant="segmented"] {
+    -webkit-backdrop-filter: var(--vds-control-backdrop, none);
+    backdrop-filter: var(--vds-control-backdrop, none);
+    box-shadow: var(--vds-control-rim, 0 0 0 0 transparent);
+  }
+  .vds-tabs-list[data-variant="segmented"] > * {
+    --vds-control-backdrop: none;
+  }
+
+  /* With nothing to scroll, a raised indicator may reach past the track. */
+  .vds-tabs-list[data-animated="true"][data-fits]:is(
+      [data-variant="segmented"],
+      [data-variant="pills"],
+      [data-variant="bordered"],
+      [data-variant="solid"],
+      [data-variant="soft"],
+      [data-variant="ghost"]
+    ) {
+    min-inline-size: 0;
+    overflow: visible;
+  }
+
+  /* ─────────────────────────────────────────────
+   * Dragging the selection (useTabsIndicator, dragSelection)
+   * data-held: pressed. data-dragging: it follows the pointer, and the tab
+   * under it has data-drag-over. data-loose: until it has landed.
+   * ───────────────────────────────────────────── */
+  .vds-tabs-list[data-touch-drag] .vds-tabs-trigger[data-state="active"] {
+    /* Along the row a finger drags; across it the page still scrolls. */
+    touch-action: pan-y;
+  }
+  .vds-tabs-list[data-touch-drag][data-orientation="vertical"]
+    .vds-tabs-trigger[data-state="active"] {
+    touch-action: pan-x;
+  }
+  .vds-tabs-list[data-dragging] .vds-tabs-trigger {
+    cursor: grabbing;
+    --tabs-trigger-bg-hover: transparent;
   }
   .vds-tabs-list[data-orientation="vertical"] {
     max-inline-size: 100%;
@@ -121,6 +163,14 @@
     transition: scale var(--vds-spring-press-duration, 300ms)
       var(--vds-spring-press, ease-out);
   }
+  .vds-tabs-trigger:active > .vds-tabs-trigger-content {
+    transition: scale var(--vds-spring-quick-duration, 190ms)
+      var(--vds-spring-quick, ease-out);
+  }
+  /* A held indicator rises, so what it carries does not shrink. */
+  .vds-tabs-list[data-held] .vds-tabs-trigger > .vds-tabs-trigger-content {
+    scale: none !important;
+  }
 
   .vds-tabs-trigger:active:not(:disabled):not([data-disabled])
     > .vds-tabs-trigger-content {
@@ -153,6 +203,41 @@
     background-color: var(--tabs-trigger-bg-active);
     border-color: var(--tabs-trigger-border-color-active);
     box-shadow: var(--tabs-trigger-shadow-active);
+  }
+
+  /* A filled tab is a pane of glass of its own. */
+  .vds-tabs-list:is([data-variant="soft"], [data-variant="solid"], [data-variant="bordered"], [data-variant="boxed"])
+    .vds-tabs-trigger[data-state="active"] {
+    -webkit-backdrop-filter: var(--vds-control-backdrop, none);
+    backdrop-filter: var(--vds-control-backdrop, none);
+  }
+
+  /* The tab under a dragged indicator reads as the selected one. */
+  .vds-tabs-list[data-dragging] .vds-tabs-trigger[data-drag-over] {
+    color: var(--tabs-trigger-color-active);
+    background-color: transparent;
+  }
+  .vds-tabs-list[data-dragging]
+    .vds-tabs-trigger[data-state="active"]:not([data-drag-over]) {
+    color: var(--tabs-trigger-color);
+  }
+  /* Text is finer: it changes colour along the indicator's own edges. */
+  .vds-tabs-list[data-loose] .vds-tabs-trigger .vds-control-text {
+    --_tabs-cover-way: to right;
+    background-image: linear-gradient(
+      var(--_tabs-cover-way),
+      var(--tabs-trigger-color) var(--tabs-cover-from, 0),
+      var(--tabs-trigger-color-active) var(--tabs-cover-from, 0) var(--tabs-cover-to, 0),
+      var(--tabs-trigger-color) var(--tabs-cover-to, 0)
+    );
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+  .vds-tabs-list[data-loose][data-orientation="vertical"]
+    .vds-tabs-trigger
+    .vds-control-text {
+    --_tabs-cover-way: to bottom;
   }
 
   .vds-tabs-trigger:focus-visible {
@@ -261,6 +346,8 @@
   }
   .vds-tabs-panels-track {
     display: flex;
+    /* Seen only on the way: keeps the text of two passing panels apart. */
+    gap: var(--tabs-panels-gap);
     inline-size: 100%;
     /* Baseline position: driven by --tabs-panels-tx which TabsPanels sets
        from activeIndex. An inline `transform` (from the swipe hook) can
@@ -335,6 +422,51 @@
     scale: var(--tabs-indicator-sx, 1) var(--tabs-indicator-sy, 1);
   }
 
+  /* These paint the selection on the tab itself. Once it is dragged it comes
+     off the tab and is one moving shape, until it has landed. */
+  .vds-tabs-list[data-loose]:is(
+      [data-variant="boxed"],
+      [data-variant="bordered"],
+      [data-variant="solid"],
+      [data-variant="soft"],
+      [data-variant="ghost"]
+    )::after {
+    display: block;
+    inset-block-start: 0;
+    inset-inline-start: 0;
+    inline-size: var(--tabs-indicator-w, 0);
+    block-size: var(--tabs-indicator-h, 0);
+    transform: translate(
+      var(--tabs-indicator-tx, 0),
+      var(--tabs-indicator-ty, 0)
+    );
+    box-shadow: var(--tabs-indicator-shadow, 0 0 0 0 transparent);
+    -webkit-backdrop-filter: var(--vds-control-backdrop, none);
+    backdrop-filter: var(--vds-control-backdrop, none);
+  }
+  .vds-tabs-list[data-loose]:is(
+      [data-variant="boxed"],
+      [data-variant="bordered"],
+      [data-variant="solid"],
+      [data-variant="soft"],
+      [data-variant="ghost"]
+    )
+    .vds-tabs-trigger[data-state="active"] {
+    background-color: transparent;
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+    border-color: transparent;
+    box-shadow: none;
+    transition-property: color;
+  }
+  .vds-tabs-list[data-loose][data-variant="boxed"]
+    .vds-tabs-trigger[data-state="active"]::before,
+  .vds-tabs-list[data-loose][data-variant="boxed"]
+    .vds-tabs-trigger[data-state="active"]::after {
+    opacity: 0;
+    transition: none;
+  }
+
   /* underline: bottom line (horizontal) / end line (vertical) */
   .vds-tabs-list[data-variant="underline"][data-animated="true"]::after {
     inset-inline-start: 0;
@@ -393,9 +525,25 @@
     );
   }
   .vds-tabs-list[data-variant="segmented"][data-animated="true"]::after {
+    background-color: color-mix(in oklch, var(--tabs-indicator-color) var(--vds-control-fill, 100%), transparent);
     box-shadow:
+      var(--vds-control-rim, 0 0 0 0 transparent),
       var(--vds-surface-rim, 0 0 0 0 transparent),
       var(--vds-shadow-sm, 0 1px 2px 0 rgb(0 0 0 / 0.05));
+    transition: box-shadow 150ms var(--vds-ease-out, ease-out);
+  }
+  .vds-tabs-list[data-variant="pills"][data-animated="true"]::after {
+    background-color: color-mix(in oklch, var(--tabs-indicator-color) calc(70% + var(--vds-control-solid-fill, 100%) * 0.3), transparent);
+    -webkit-backdrop-filter: var(--vds-control-backdrop, none);
+    backdrop-filter: var(--vds-control-backdrop, none);
+    box-shadow: var(--vds-control-rim, 0 0 0 0 transparent);
+  }
+  /* Raised under the press, it stands further off the track. */
+  .vds-tabs-list[data-variant="segmented"][data-animated="true"][data-held]::after {
+    box-shadow:
+      var(--vds-control-rim, 0 0 0 0 transparent),
+      var(--vds-surface-rim, 0 0 0 0 transparent),
+      var(--vds-shadow-md, 0 4px 6px -1px rgb(0 0 0 / 0.1));
   }
 
   /* With a sliding fill (pills/segmented), the trigger mustn't
@@ -446,7 +594,7 @@
   }
   .vds-tabs-list[data-variant="boxed"] .vds-tabs-trigger {
     border: 1px solid transparent;
-    border-block-end: 0;
+    border-block-end-width: 0;
     border-start-start-radius: var(--tabs-boxed-curve);
     border-start-end-radius: var(--tabs-boxed-curve);
     border-end-start-radius: 0;
@@ -662,6 +810,10 @@
   }
 
   @media (forced-colors: active) {
+    .vds-tabs-list[data-loose] .vds-tabs-trigger .vds-control-text {
+      background-image: none;
+      -webkit-text-fill-color: currentColor;
+    }
     .vds-tabs-trigger:is([data-state="active"], [data-state="checked"]) {
       outline: 1px solid Highlight;
       outline-offset: -1px;
@@ -681,6 +833,9 @@
     .vds-tabs-list[data-variant="boxed"] .vds-tabs-trigger::before,
     .vds-tabs-list[data-variant="boxed"] .vds-tabs-trigger::after {
       transition: none;
+    }
+    .vds-tabs-list::after {
+      transition: none !important;
     }
     .vds-tabs-content[data-state="active"] {
       animation: none;

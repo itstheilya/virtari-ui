@@ -140,10 +140,9 @@ export interface ScrollAreaProps
   marqueeDirection?: MarqueeDirection;
   /** Pause marquee on hover / focus-within. Default true. */
   marqueePauseOnHover?: boolean;
-
-  /** Name of the button that stops the marquee. Default "Pause animation". */
+  /** Accessible label of the marquee button while the content moves. */
   marqueePauseLabel?: string;
-  /** Name of the button that starts the marquee again. Default "Play animation". */
+  /** Accessible label of the marquee button while it stands still. */
   marqueePlayLabel?: string;
 
   /** Force-hide the styled scrollbar even when drag/arrows/marquee aren't on. */

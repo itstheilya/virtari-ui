@@ -3,6 +3,7 @@ import { createRoot } from "react-dom/client";
 import "../styles/global.css";
 import "./lab.css";
 import { SegmentedControl, SegmentedControlItem } from "@virtari-packages/react-segmented-control";
+import { enableLiquidGlass } from "@virtari-packages/utils";
 import { MotionLab } from "./MotionLab";
 
 /* The docs carry every icon and editor, so they load only when opened. */
@@ -27,5 +28,7 @@ function Live() {
     </>
   );
 }
+
+enableLiquidGlass();
 
 createRoot(document.getElementById("root")!).render(<Live />);

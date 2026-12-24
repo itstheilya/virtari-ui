@@ -24,6 +24,8 @@
     --vds-code-text: var(--vds-color-text, #171717);
     --vds-code-border: var(--vds-surface-border, var(--vds-color-border-subtle, #e5e5e5));
     --vds-code-shadow: var(--vds-surface-shadow, none);
+    --vds-code-backdrop: var(--vds-control-backdrop, none);
+    --vds-code-fill: var(--vds-control-fill, 100%);
 
     /* ── Header / chrome ── */
     --vds-code-header-bg: var(--vds-color-neutral-a2, #f3f3f3);
@@ -117,6 +119,7 @@
    * zero is a <number> there — invalid at computed-value time. */
   .vds-code[data-variant="minimal"] {
     --vds-code-shadow: none;
+    --vds-code-backdrop: none;
     --vds-code-bg: transparent;
     --vds-code-border-width: 0px;
     --vds-code-padding-block: 0px;
@@ -127,6 +130,8 @@
 
   .vds-code[data-variant="embedded"] {
     --vds-code-shadow: none;
+    --vds-code-backdrop: none;
+    --vds-code-fill: 100%;
     --vds-code-radius: 0px;
     --vds-code-border-width: 0px;
   }

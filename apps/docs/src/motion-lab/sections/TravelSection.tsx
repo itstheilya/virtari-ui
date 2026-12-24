@@ -11,7 +11,7 @@ import { PaginationDefault } from "@virtari-packages/react-pagination";
 import { SegmentedControl, SegmentedControlItem } from "@virtari-packages/react-segmented-control";
 import { Sidebar, SidebarBody, SidebarHeader, SidebarTrigger } from "@virtari-packages/react-sidebar";
 import { Stepper, StepperStep } from "@virtari-packages/react-stepper";
-import { Tabs, TabsContent, TabsList, TabsTrigger } from "@virtari-packages/react-tabs";
+import { Tabs, TabsContent, TabsList, TabsPanels, TabsTrigger, type TabsVariant } from "@virtari-packages/react-tabs";
 import { Demo } from "../Demo";
 import { PageTurn } from "./PageTurn";
 import "./TravelSection.css";
@@ -77,6 +77,53 @@ function NoteTabs({ variant, vertical }: { variant: "underline" | "pills"; verti
         <TabsContent key={n.value} value={n.value}><h4>{n.title}</h4><p>{n.text}</p></TabsContent>
       ))}
     </Tabs>
+  );
+}
+
+const WALLET = [
+  { value: "balance", label: "Balance", rows: [["Main account", "128.40 euros"], ["Savings", "2,310.00 euros"], ["Studio card", "46.15 euros"]] },
+  { value: "paid", label: "Paid", rows: [["Photo studio", "Paid Monday"], ["Print shop", "Paid Tuesday"], ["Mina Studio", "Paid Friday"]] },
+  { value: "cards", label: "Cards", rows: [["Studio card", "Active"], ["Travel card", "Active"], ["Old card", "Closed"]] },
+  { value: "invoices", label: "Invoices", rows: [["Invoice 014", "Sent"], ["Invoice 013", "Paid"], ["Invoice 012", "Paid"]] },
+];
+
+function DragTabs() {
+  return (
+    <Tabs defaultValue="paid" className="lab-travel-card lab-travel-drag" style={{ maxInlineSize: 560 }}>
+      <TabsList variant="segmented" fullWidth aria-label="Wallet">
+        {WALLET.map((t) => <TabsTrigger key={t.value} value={t.value}>{t.label}</TabsTrigger>)}
+      </TabsList>
+      <TabsPanels touchOnly={false}>
+        {WALLET.map((t) => (
+          <TabsContent key={t.value} value={t.value}>
+            <ul className="lab-travel-list">
+              {t.rows.map(([name, note]) => <li key={name}><span>{name}</span><span>{note}</span></li>)}
+            </ul>
+          </TabsContent>
+        ))}
+      </TabsPanels>
+    </Tabs>
+  );
+}
+
+const DAYS = ["Today", "Tomorrow", "This week", "Later", "Someday", "Done", "Archive"];
+
+function DragVariants() {
+  return (
+    <div className="lab-travel-variants">
+      {(["pills", "underline", "line", "boxed", "soft"] satisfies TabsVariant[]).map((variant) => (
+        <Tabs key={variant} defaultValue="Tomorrow">
+          <TabsList variant={variant} aria-label={`Tasks, ${variant}`}>
+            {DAYS.slice(0, 4).map((d) => <TabsTrigger key={d} value={d} disabled={d === "This week"}>{d}</TabsTrigger>)}
+          </TabsList>
+        </Tabs>
+      ))}
+      <Tabs defaultValue="Today" style={{ maxInlineSize: 300 }}>
+        <TabsList variant="segmented" aria-label="Tasks, more than fit">
+          {DAYS.map((d) => <TabsTrigger key={d} value={d}>{d}</TabsTrigger>)}
+        </TabsList>
+      </Tabs>
+    </div>
   );
 }
 
@@ -208,40 +255,46 @@ function ScrollHeader() {
 export default function TravelSection() {
   return (
     <>
-      <Demo title="Segmented control" hint="Click an item, or hold the selection and drag it. Month is off, so it lands beside it." spec="settle spring, 460 ms, up to 24% longer at speed; drag follows the pointer">
+      <Demo wide title="Draggable tabs" hint="Hold the selected tab and slide it, or flick it. The panels move with it, and dragging a panel moves the tab. Escape puts it back." spec="follows on the drag spring; a flick goes one tab further; lands on the slide spring, 330 ms, slower over long ways">
+        <DragTabs />
+      </Demo>
+      <Demo wide title="Every kind of tabs" hint="Drag any of them. This week is off, so it is passed over. The last row scrolls when you reach its edge." spec="same springs; pulls up to 12 px past the ends; touch drags from the selected tab only">
+        <DragVariants />
+      </Demo>
+      <Demo title="Segmented control" hint="Click an item, or hold the selection and drag it. Month is off, so it lands beside it." spec="slide spring, 330 ms, up to 24% longer at speed; drag follows the pointer">
         <Segments />
       </Demo>
-      <Demo title="Bottom navigation" hint="Tap a place, or hold the pill and slide it along the bar." spec="settle spring, 460 ms; press lifts the pill 6 px">
+      <Demo title="Bottom navigation" hint="Tap a place, or hold the pill and slide it along the bar." spec="slide spring, 330 ms; press lifts the pill 6 px">
         <BottomBar variant="material" />
       </Demo>
-      <Demo title="Bottom navigation, underline" hint="The same travel for a line. It can be dragged too." spec="settle spring, 460 ms, stretches along the bar only">
+      <Demo title="Bottom navigation, underline" hint="The same travel for a line. It can be dragged too." spec="slide spring, 330 ms, stretches along the bar only">
         <BottomBar variant="underline" />
       </Demo>
-      <Demo title="Tabs" hint="Go right, then left. The panel arrives from the side its tab is on." spec="line: settle spring, 460 ms; panel: 16 px, 300 ms, ease swift">
+      <Demo title="Tabs" hint="Go right, then left. The panel arrives from the side its tab is on." spec="line: slide spring, 330 ms; panel: 12 px, 200 ms, ease swift">
         <NoteTabs variant="underline" />
       </Demo>
-      <Demo title="Vertical tabs" hint="The pill stretches downwards here, and panels rise or drop." spec="settle spring, 460 ms; panel: 16 px, 300 ms">
+      <Demo title="Vertical tabs" hint="The pill stretches downwards here, and panels rise or drop." spec="slide spring, 330 ms; panel: 12 px, 200 ms">
         <NoteTabs variant="pills" vertical />
       </Demo>
-      <Demo wide title="Pagination" hint="Step through the pages. The numbers glide and the highlight stays with its page." spec="settle spring, 460 ms; new numbers fade in, 200 ms">
+      <Demo wide title="Pagination" hint="Step through the pages. The numbers glide and the highlight stays with its page." spec="settle spring, 350 ms; new numbers fade in, 150 ms">
         <FilePages />
       </Demo>
-      <Demo wide title="Navigation menu" hint="Open one menu, then move across the others. One panel changes place and size." spec="morph: settle spring, 460 ms; content 12 px, 300 ms; closes in 120 ms">
+      <Demo wide title="Navigation menu" hint="Open one menu, then move across the others. One panel changes place and size." spec="morph: settle spring, 350 ms; content 12 px, 200 ms; closes in 120 ms">
         <Menubar />
       </Demo>
-      <Demo wide title="Sidebar" hint="Fold and unfold it with the button at the top." spec="width: settle spring, 460 ms; labels return in 300 ms">
+      <Demo wide title="Sidebar" hint="Fold and unfold it with the button at the top." spec="width: glide spring, 430 ms, no overshoot; labels return in 200 ms">
         <AppSidebar />
       </Demo>
-      <Demo wide title="Stepper" hint="Press Next, or finish every step at once and watch progress cross them in order." spec="line: settle spring, 460 ms; each step 140 ms after the last; back 70 ms">
+      <Demo wide title="Stepper" hint="Press Next, or finish every step at once and watch progress cross them in order." spec="line: settle spring, 350 ms; each step 100 ms after the last, 240 ms at most; back 50 ms">
         <Checkout />
       </Demo>
-      <Demo title="Breadcrumb" hint="Open a folder. Its name slides out from the one before." spec="8 px, 300 ms, ease swift">
+      <Demo title="Breadcrumb" hint="Open a folder. Its name slides out from the one before." spec="8 px, 200 ms, ease swift">
         <Folders />
       </Demo>
-      <Demo title="Header" hint="Scroll down, then up a little." spec="hides in 200 ms, returns in 400 ms, ease fluid">
+      <Demo title="Header" hint="Scroll down, then up a little." spec="hides in 200 ms, returns in 300 ms, ease fluid">
         <ScrollHeader />
       </Demo>
-      <Demo wide title="Page turn" hint="Open a task. The next screen opens from the button you pressed." spec="ring from the control, 640 ms; crossfade 200 ms without View Transitions; instant with reduced motion">
+      <Demo wide title="Page turn" hint="Open a task. The next screen opens from the button you pressed." spec="ring from the control, 460 ms; crossfade 150 ms without View Transitions; instant with reduced motion">
         <PageTurn />
       </Demo>
     </>

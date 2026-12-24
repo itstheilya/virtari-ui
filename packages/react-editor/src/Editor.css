@@ -22,8 +22,10 @@
     border: var(--_vds-editor-border-width) solid var(--vds-editor-border);
     border-radius: var(--vds-editor-radius);
     background: var(--vds-editor-bg);
+    -webkit-backdrop-filter: var(--vds-control-backdrop, none);
+    backdrop-filter: var(--vds-control-backdrop, none);
     /* Outside the box: the bands inside sit flush and would cover an inset line. */
-    box-shadow: 0 1px 0 var(--vds-field-indicator, transparent);
+    box-shadow: 0 1px 0 var(--vds-field-indicator, transparent), var(--vds-control-rim, 0 0 0 0 transparent);
     color: var(--vds-editor-text);
     --_vds-editor-border-width: 1px;
 
@@ -40,8 +42,8 @@
 
     overflow: clip;
     transition:
-      border-color var(--vds-duration-fast, 160ms) var(--vds-ease-out, ease),
-      box-shadow 180ms ease-out;
+      border-color var(--vds-duration-fast, 100ms) var(--vds-ease-out, ease-out),
+      box-shadow var(--vds-duration-fast, 100ms) var(--vds-ease-out, ease-out);
     @media (prefers-reduced-motion: reduce) {
       transition-duration: 0s;
     }
@@ -53,6 +55,10 @@
     );
 
     overflow: visible;
+  }
+
+  .vds-editor > * {
+    --vds-control-backdrop: none;
   }
 
   .vds-editor *,
@@ -184,11 +190,11 @@
     max-inline-size: 32rem;
     overflow: hidden;
     transition:
-      max-inline-size var(--vds-duration-normal, 220ms) var(--vds-ease-out, cubic-bezier(0, 0, 0.2, 1)),
-      padding-inline var(--vds-duration-normal, 220ms) var(--vds-ease-out, cubic-bezier(0, 0, 0.2, 1)),
-      border-color var(--vds-duration-fast, 160ms) var(--vds-ease-out, ease),
-      opacity var(--vds-duration-fast, 160ms) var(--vds-ease-out, ease),
-      transform var(--vds-duration-fast, 160ms) var(--vds-ease-out, ease);
+      max-inline-size var(--vds-duration-normal, 200ms) var(--vds-ease-out, cubic-bezier(0, 0, 0.2, 1)),
+      padding-inline var(--vds-duration-normal, 200ms) var(--vds-ease-out, cubic-bezier(0, 0, 0.2, 1)),
+      border-color var(--vds-duration-fast, 100ms) var(--vds-ease-out, ease-out),
+      opacity var(--vds-duration-fast, 100ms) var(--vds-ease-out, ease-out),
+      transform var(--vds-duration-fast, 100ms) var(--vds-ease-out, ease-out);
   }
 
   .vds-editor-toolbar-group:last-child {
@@ -261,7 +267,7 @@
 
   .vds-editor-toolbar-select,
   .vds-editor-toolbar-link-input{
-    transition: box-shadow 180ms ease-out;
+    transition: box-shadow var(--vds-duration-fast, 100ms) var(--vds-ease-out, ease-out);
 
     @media (prefers-reduced-motion: reduce) {
       transition-duration: 0s;
@@ -550,9 +556,11 @@
       );
     background-color: var(--vds-editor-bg, #ffffff);
     box-shadow:
+      var(--vds-control-rim, 0 0 0 0 transparent),
       0 18px 36px -28px color-mix(in oklch, black 42%, transparent),
       0 7px 14px -13px color-mix(in oklch, black 28%, transparent);
-    backdrop-filter: blur(2px);
+    -webkit-backdrop-filter: var(--vds-overlay-backdrop, none);
+    backdrop-filter: var(--vds-overlay-backdrop, none);
     font-size: var(--vds-text-xs, 0.75rem);
     line-height: var(--vds-leading-snug, 1.375);
   }
@@ -1867,6 +1875,7 @@
     block-size: 1.85rem;
     border-radius: var(--vds-radius-full, 9999px);
     background: color-mix(in oklch, var(--vds-editor-bg) 86%, transparent);
+    box-shadow: var(--vds-control-rim, 0 0 0 0 transparent);
     color: var(--vds-editor-text-muted);
     font-size: var(--vds-text-xs, 0.75rem);
     white-space: nowrap;
@@ -1899,11 +1908,13 @@
     padding: var(--_vds-editor-slash-menu-padding);
     border: var(--_vds-editor-slash-menu-border-width) solid var(--vds-editor-border);
     border-radius: var(--vds-editor-radius-popover, 1rem);
-    background: color-mix(in oklch, var(--vds-editor-bg) 94%, transparent);
+    background: var(--vds-editor-bg);
     box-shadow:
+      var(--vds-control-rim, 0 0 0 0 transparent),
       0 16px 42px -24px color-mix(in oklch, black 30%, transparent),
       0 8px 20px -16px color-mix(in oklch, black 18%, transparent);
-    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: var(--vds-overlay-backdrop, none);
+    backdrop-filter: var(--vds-overlay-backdrop, none);
 
     --_vds-editor-slash-menu-padding: var(--vds-space-2, 0.5rem);
     --_vds-editor-slash-menu-border-width: 1px;
@@ -1974,17 +1985,24 @@
     padding: var(--vds-space-1-5, 0.375rem);
     border: 1px solid var(--vds-editor-border);
     border-radius: var(--vds-editor-radius-surface, 0.75rem);
-    background: var(--vds-editor-panel-bg);
+    /* The editor's own blur stops this one from blurring the text under it, so
+       on glass it takes a nearly solid base (nothing in the other styles). */
+    background:
+      linear-gradient(var(--vds-editor-panel-bg), var(--vds-editor-panel-bg)),
+      color-mix(in oklch, var(--vds-color-surface) calc((100% - var(--vds-control-fill, 100%)) * 2), transparent);
     box-shadow:
+      var(--vds-control-rim, 0 0 0 0 transparent),
       0 18px 40px -24px color-mix(in oklch, black 30%, transparent),
       0 8px 18px -18px color-mix(in oklch, black 18%, transparent);
-    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: var(--vds-overlay-backdrop, none);
+    backdrop-filter: var(--vds-overlay-backdrop, none);
     transform-origin: center bottom;
-    animation: vds-editor-floating-in var(--vds-duration-normal, 220ms)
-      var(--vds-ease-out, cubic-bezier(0, 0, 0.2, 1)) both;
+    animation:
+      vds-editor-floating-in var(--vds-spring-settle-duration, 350ms) var(--vds-spring-settle, ease-out) both,
+      vds-editor-floating-fade var(--vds-duration-fast, 100ms) var(--vds-ease-out, ease-out);
     transition:
-      opacity var(--vds-duration-fast, 160ms) var(--vds-ease-out, ease),
-      filter var(--vds-duration-fast, 160ms) var(--vds-ease-out, ease);
+      opacity var(--vds-duration-fast, 100ms) var(--vds-ease-out, ease-out),
+      filter var(--vds-duration-fast, 100ms) var(--vds-ease-out, ease-out);
   }
 
   .vds-editor-floating[data-placement="below"] {
@@ -2064,16 +2082,12 @@
   }
 
   @keyframes vds-editor-floating-in {
-    from {
-      opacity: 0;
-      filter: blur(2px);
-      scale: 0.96;
-    }
-    to {
-      opacity: 1;
-      filter: blur(0);
-      scale: 1;
-    }
+    from { scale: 0.96; }
+    to { scale: 1; }
+  }
+
+  @keyframes vds-editor-floating-fade {
+    from { opacity: 0; }
   }
 
   @media (prefers-reduced-motion: reduce) {
@@ -2100,12 +2114,12 @@
     opacity: 0;
     will-change: transform;
     transition:
-      background-color var(--vds-duration-fast, 160ms) var(--vds-ease-out, ease),
-      border-color var(--vds-duration-fast, 160ms) var(--vds-ease-out, ease),
-      color var(--vds-duration-fast, 160ms) var(--vds-ease-out, ease),
-      box-shadow 180ms ease-out,
-      transform var(--vds-duration-fast, 160ms) var(--vds-ease-out, ease),
-      opacity var(--vds-duration-fast, 160ms) var(--vds-ease-out, ease);
+      background-color var(--vds-duration-fast, 100ms) var(--vds-ease-out, ease-out),
+      border-color var(--vds-duration-fast, 100ms) var(--vds-ease-out, ease-out),
+      color var(--vds-duration-fast, 100ms) var(--vds-ease-out, ease-out),
+      box-shadow var(--vds-duration-fast, 100ms) var(--vds-ease-out, ease-out),
+      transform var(--vds-spring-quick-duration, 190ms) var(--vds-spring-quick, ease-out),
+      opacity var(--vds-duration-fast, 100ms) var(--vds-ease-out, ease-out);
   }
 
   .vds-editor-block-tools[data-placement="edge"] {
@@ -2147,11 +2161,11 @@
     opacity: 1;
     transform: scale(1);
     transition:
-      background-color var(--vds-duration-fast, 160ms) var(--vds-ease-out, ease),
-      border-color var(--vds-duration-fast, 160ms) var(--vds-ease-out, ease),
-      color var(--vds-duration-fast, 160ms) var(--vds-ease-out, ease),
-      opacity var(--vds-duration-fast, 160ms) var(--vds-ease-out, ease),
-      transform var(--vds-duration-fast, 160ms) var(--vds-ease-out, ease);
+      background-color var(--vds-duration-fast, 100ms) var(--vds-ease-out, ease-out),
+      border-color var(--vds-duration-fast, 100ms) var(--vds-ease-out, ease-out),
+      color var(--vds-duration-fast, 100ms) var(--vds-ease-out, ease-out),
+      opacity var(--vds-duration-fast, 100ms) var(--vds-ease-out, ease-out),
+      transform var(--vds-duration-fast, 100ms) var(--vds-ease-out, ease-out);
   }
 
   .vds-editor-block-insert .vds-button-section[data-position="end"] {
@@ -2178,9 +2192,9 @@
     cursor: grab;
     opacity: 0.72;
     transition:
-      background-color var(--vds-duration-fast, 160ms) var(--vds-ease-out, ease),
-      color var(--vds-duration-fast, 160ms) var(--vds-ease-out, ease),
-      opacity var(--vds-duration-fast, 160ms) var(--vds-ease-out, ease);
+      background-color var(--vds-duration-fast, 100ms) var(--vds-ease-out, ease-out),
+      color var(--vds-duration-fast, 100ms) var(--vds-ease-out, ease-out),
+      opacity var(--vds-duration-fast, 100ms) var(--vds-ease-out, ease-out);
   }
 
   .vds-editor-block-tools:hover .vds-editor-drag-handle,
@@ -2207,16 +2221,16 @@
   .vds-editor-stage[data-vds-drag-active="true"] .vds-editor-content > * {
     will-change: margin-block-start, margin-block-end, opacity, transform;
     transition:
-      margin-block-start 200ms var(--vds-ease-out, cubic-bezier(0, 0, 0.2, 1)),
-      margin-block-end 200ms var(--vds-ease-out, cubic-bezier(0, 0, 0.2, 1)),
-      opacity 200ms var(--vds-ease-out, ease),
-      transform 200ms var(--vds-ease-out, ease),
-      box-shadow 180ms ease-out;
+      margin-block-start var(--vds-duration-normal, 200ms) var(--vds-ease-fluid, ease-out),
+      margin-block-end var(--vds-duration-normal, 200ms) var(--vds-ease-fluid, ease-out),
+      opacity var(--vds-duration-fast, 100ms) var(--vds-ease-out, ease-out),
+      transform var(--vds-duration-normal, 200ms) var(--vds-ease-fluid, ease-out),
+      box-shadow var(--vds-duration-fast, 100ms) var(--vds-ease-out, ease-out);
   }
 
   .vds-editor-content > [data-vds-drag-settling="true"] {
     will-change: transform;
-    transition: transform 210ms var(--vds-ease-out, cubic-bezier(0, 0, 0.2, 1));
+    transition: transform var(--vds-spring-quick-duration, 190ms) var(--vds-spring-quick, ease-out);
   }
 
   .vds-editor-stage[data-vds-drag-active="true"]

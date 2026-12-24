@@ -13,7 +13,16 @@ export default mergeConfig(base, {
     chunkSizeWarningLimit: 8000,
     rollupOptions: {
       input: "motion-lab.html",
-      output: { codeSplitting: { groups: [{ name: "flags", test: /react-flag\/src\/generated/ }] } },
+      // Few files: what the first view needs, the country flags, and everything else.
+      output: {
+        codeSplitting: {
+          groups: [
+            { name: "flags", test: /react-flag\/src\/generated/, priority: 3 },
+            { name: "lab", tags: ["$initial"], priority: 2 },
+            { name: "docs", priority: 1 },
+          ],
+        },
+      },
     },
   },
 });

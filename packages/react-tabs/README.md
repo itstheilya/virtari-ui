@@ -54,6 +54,10 @@ neighbors mounted:
 
 The default is `mountStrategy="all"` to preserve the previous behavior.
 
+The selection can be dragged: hold the active tab and move it, or flick it.
+`TabsPanels` moves with it. Release selects the nearest enabled tab, Escape
+cancels. Turn it off with `draggableIndicator={false}` on `TabsList`.
+
 ### Import styles
 
 ```ts

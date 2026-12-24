@@ -52,12 +52,23 @@
       --vds-ease-out,
       cubic-bezier(0, 0, 0.2, 1)
     );
+    --card-press-transition: scale var(--vds-spring-press-duration, 300ms) var(--vds-spring-press, ease-out);
+    /* The surface token brings its own transparency; the other fills use --card-fill. */
+    --card-fill: 100%;
+    --card-light: color-mix(in oklch, oklch(from currentColor 1 0 0 / clamp(0.08, (0.62 - l) * 4, 0.7)) min(100%, (100% - var(--vds-control-solid-fill, 100%)) * 10), var(--vds-press-light, color-mix(in oklch, currentColor 16%, transparent)));
     --card-hover-translate-y: -1px;
     --card-press-scale: 0.985;
 
     --card-focus-ring-color: var(--vds-color-ring, #6366f1);
     --card-focus-ring-width: 2px;
     --card-focus-ring-offset: 2px;
+  }
+
+  .vds-card:is([data-nested-card], [data-variant="outline"], [data-variant="soft"]) {
+    --card-fill: var(--vds-control-fill, 100%);
+  }
+  .vds-card:is([data-variant="outline"], [data-variant="soft"]) {
+    --card-shadow: var(--vds-control-rim, none);
   }
 
   /* A nested surface stays visible in tonal mode without inventing a border.
@@ -74,8 +85,7 @@
     --card-background: var(--vds-color-surface, #fff);
     --card-border-color: var(--vds-color-border);
     --card-border-color-hover: var(--vds-color-border-strong, var(--vds-color-border));
-    --card-shadow: none;
-    --card-shadow-hover: none;
+    --card-shadow-hover: var(--card-shadow);
   }
 
   .vds-card[data-variant="soft"] {
@@ -91,8 +101,7 @@
       transparent
     );
     --card-border-color-hover: var(--vds-color-border-muted, #e5e7eb);
-    --card-shadow: none;
-    --card-shadow-hover: var(
+    --card-shadow-hover: var(--card-shadow), var(
       --vds-shadow-sm,
       0 1px 3px 0 rgb(0 0 0 / 0.1),
       0 1px 2px -1px rgb(0 0 0 / 0.1)

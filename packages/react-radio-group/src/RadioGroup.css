@@ -26,14 +26,16 @@
     padding: 0;
     border: var(--radio-border-width) solid var(--radio-border-color);
     border-radius: var(--vds-radius-full, 9999px);
-    background-color: var(--radio-bg);
+    --_give: var(--vds-spring-press-duration, 300ms) var(--vds-spring-press, ease-out);
+    background-color: color-mix(in oklch, var(--radio-bg) var(--vds-control-fill, 100%), transparent);
+    box-shadow: var(--vds-control-rim, 0 0 0 0 transparent);
     color: var(--radio-dot-color);
     cursor: pointer;
     transition:
       background-color var(--radio-transition-duration) var(--radio-transition-easing),
       border-color var(--radio-transition-duration) var(--radio-transition-easing),
-      box-shadow 180ms ease-out,
-      scale var(--vds-spring-press-duration, 300ms) var(--vds-spring-press, ease-out);
+      box-shadow var(--vds-duration-fast, 100ms) var(--vds-ease-out, ease-out),
+      scale var(--_give);
     @media (prefers-reduced-motion: reduce) { transition-duration: 0s;
     }
   }
@@ -55,24 +57,26 @@
   /* ── Active press ── */
   .vds-radio-item:active:not(:disabled) {
     scale: 0.86;
-    transition: scale 30ms linear;
+    --_give: var(--vds-spring-quick-duration, 190ms) var(--vds-spring-quick, ease-out);
   }
 
   /* ── Hover (unchecked) ── */
   .vds-radio-item:hover:not(:disabled):not([data-state="checked"]) {
     border-color: var(--radio-border-color-hover);
-    background-color: var(--radio-bg-hover);
+    background-color: color-mix(in oklch, var(--radio-bg-hover) var(--vds-control-fill, 100%), transparent);
   }
 
   /* ── Checked ── */
   .vds-radio-item[data-state="checked"] {
-    background-color: var(--radio-bg-checked);
+    background-color: color-mix(in oklch, var(--radio-bg-checked) var(--vds-control-solid-fill, 100%), transparent);
+    /* The solid border is edge enough; a rim inside it reads as a second box. */
+    box-shadow: none;
     border-color: var(--radio-border-color-checked);
     animation: vds-control-pop var(--vds-spring-press-duration, 300ms) var(--vds-spring-press, ease-out);
   }
 
   .vds-radio-item[data-state="checked"]:hover:not(:disabled) {
-    background-color: var(--radio-bg-checked-hover);
+    background-color: color-mix(in oklch, var(--radio-bg-checked-hover) var(--vds-control-solid-fill, 100%), transparent);
     border-color: var(--radio-border-color-checked-hover);
   }
 
@@ -100,7 +104,7 @@
 
     /* Presence keeps the indicator until this ends; the dot shrinks with it. */
     &[data-state="unchecked"] {
-      animation: vds-radio-dot-leave 120ms var(--vds-ease-out, ease-out) forwards;
+      animation: vds-radio-dot-leave var(--vds-duration-fast, 100ms) var(--vds-ease-out, ease-out) forwards;
       --radio-dot-color: var(--radio-bg-checked);
     }
   }
@@ -114,7 +118,7 @@
     background-color: var(--radio-dot-color);
     animation:
       vds-radio-dot-land var(--vds-spring-press-duration, 300ms) var(--vds-spring-press, ease-out),
-      vds-radio-dot-show 100ms var(--vds-ease-out, ease-out);
+      vds-radio-dot-show var(--vds-duration-fast, 100ms) var(--vds-ease-out, ease-out);
   }
 
   /* =========================================================================
@@ -217,7 +221,7 @@
     opacity: 1;
     transform: translateY(0);
     transition:
-      opacity var(--vds-duration-normal, 200ms) var(--vds-ease-out, ease-out),
+      opacity var(--vds-duration-fast, 100ms) var(--vds-ease-out, ease-out),
       transform var(--vds-spring-settle-duration, 300ms) var(--vds-spring-settle, ease-out);
   }
 

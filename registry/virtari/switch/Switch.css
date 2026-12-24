@@ -26,6 +26,7 @@
         var(--_switch-thumb-offset) - 2 * var(--_switch-border-width)
     );
 
+    --_track-line: color-mix(in oklch, var(--vds-color-text-muted) 55%, var(--vds-color-border-interactive));
     box-sizing: border-box;
     padding: 0;
     display: inline-flex;
@@ -35,8 +36,8 @@
     cursor: pointer;
     border-radius: var(--vds-radius-full);
     border: var(--_switch-border-width) solid transparent;
-    transition: background-color var(--vds-duration-normal) var(--vds-ease-out),
-      box-shadow 180ms ease-out;
+    transition: background-color var(--vds-duration-fast, 100ms) var(--vds-ease-out, ease-out),
+      box-shadow var(--vds-duration-fast, 100ms) var(--vds-ease-out, ease-out);
     touch-action: none;
     user-select: none;
     -webkit-user-select: none;
@@ -47,10 +48,27 @@
     /* WCAG 1.4.11: the track IS the switch's boundary. neutral-6 sat at
        ~1.4:1 on a light surface, which also hid the white thumb.
        --vds-color-border-interactive is the first step that clears 3:1. */
-    background-color: var(--vds-color-border-interactive, var(--vds-color-neutral-9));
+    background-color: color-mix(in oklch, var(--vds-color-border-interactive, var(--vds-color-neutral-9)) var(--vds-control-solid-fill, 100%), transparent);
+    -webkit-backdrop-filter: var(--vds-control-backdrop, none);
+    backdrop-filter: var(--vds-control-backdrop, none);
 
     &[data-state="checked"] {
-      background-color: var(--vds-color-primary-9);
+      --_track-line: var(--vds-color-primary-9);
+      background-color: color-mix(in oklch, var(--vds-color-primary-9) var(--vds-control-solid-fill, 100%), transparent);
+    }
+
+    /* The rim belongs on the track's outer edge, outside the transparent border. */
+    &::before {
+      content: "";
+      position: absolute;
+      inset: calc(-1 * var(--_switch-border-width));
+      border-radius: inherit;
+      /* A hairline of the solid color keeps the track's boundary over any backdrop. */
+      box-shadow:
+        inset 0 0 0 1px color-mix(in oklch, var(--_track-line) min(100%, (100% - var(--vds-control-fill, 100%)) * 9), transparent),
+        var(--vds-control-rim, 0 0 0 0 transparent);
+      pointer-events: none;
+      @media (forced-colors: active) { display: none; }
     }
 
     &:dir(rtl) {
@@ -121,18 +139,22 @@
   }
 
   .vds-switch-thumb {
+    --_lift: var(--vds-spring-press-duration, 300ms) var(--vds-spring-press, ease-out);
+    /* How far the material is from solid: 0% outside of liquid glass. */
+    --_clear: calc(100% - var(--vds-control-fill, 100%));
     display: block;
     position: absolute;
     inset-block-start: 50%;
     left: 0;
     border-radius: var(--vds-radius-full);
-    background-color: var(--vds-color-on-solid);
-    box-shadow: var(--vds-shadow-sm);
+    background-color: color-mix(in oklch, var(--vds-color-on-solid) var(--vds-control-solid-fill, 100%), transparent);
+    box-shadow: var(--vds-control-rim, 0 0 0 0 transparent), var(--vds-shadow-sm);
     inline-size: var(--_switch-thumb-size);
     block-size: var(--_switch-thumb-size);
     transition:
       translate var(--vds-spring-slide-duration, 300ms) var(--vds-spring-slide, ease-out),
-      scale var(--vds-spring-press-duration, 300ms) var(--vds-spring-press, ease-out);
+      scale var(--_lift),
+      background-color var(--vds-duration-fast, 100ms) var(--vds-ease-out, ease-out);
     translate: var(--_switch-thumb-translate) -50%;
     pointer-events: none;
 
@@ -156,20 +178,23 @@
       border-radius: inherit;
       box-shadow: var(--vds-shadow-md);
       opacity: 0;
-      transition: opacity var(--vds-duration-normal) var(--vds-ease-out);
+      transition: opacity var(--vds-duration-fast, 100ms) var(--vds-ease-out, ease-out);
       @media (forced-colors: active) { display: none; }
     }
 
-    /* Held, the knob lifts off the track and widens. */
+    /* Held, the knob lifts off the track and widens. In liquid glass it also turns
+       into a clear lens larger than the track, with the track's color inside it. */
     .vds-switch:is(:active, [data-dragging]):not(:disabled) > & {
-      scale: 1.26 1.12;
+      --_lift: var(--vds-spring-quick-duration, 190ms) var(--vds-spring-quick, ease-out);
+      scale: calc(126% + var(--_clear) * 0.6) calc(112% + var(--_clear) * 0.6);
+      background-color: color-mix(in oklch, var(--vds-color-on-solid) max(0%, 100% - var(--_clear) * 2), transparent);
       @media (prefers-reduced-motion: reduce) { scale: 1; }
 
       &::after { opacity: 1; }
     }
 
     .vds-switch[data-dragging] > & {
-      transition: scale var(--vds-spring-press-duration, 300ms) var(--vds-spring-press, ease-out);
+      transition: scale var(--_lift), background-color var(--vds-duration-fast, 100ms) var(--vds-ease-out, ease-out);
       @media (prefers-reduced-motion: reduce) { transition: none; }
     }
   }

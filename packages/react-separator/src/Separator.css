@@ -2,6 +2,8 @@
   .vds-separator {
     flex-shrink: 0;
     background-color: var(--vds-color-border-muted);
+    /* On glass the line is etched: a lit edge follows it (liquid style only). */
+    box-shadow: 1px 1px 0 0 color-mix(in oklch, #fff calc((100% - var(--vds-control-solid-fill, 100%)) * 1.5), transparent);
 
     &[data-orientation="horizontal"] {
       inline-size: 100%;
@@ -24,6 +26,7 @@
     align-items: center;
     gap: var(--vds-space-3);
     background-color: transparent;
+    box-shadow: none;
     block-size: auto;
   }
 
@@ -31,6 +34,8 @@
     flex: 1;
     block-size: 1px;
     background-color: var(--vds-color-border-muted);
+    /* On glass the line is etched: a lit edge follows it (liquid style only). */
+    box-shadow: 1px 1px 0 0 color-mix(in oklch, #fff calc((100% - var(--vds-control-solid-fill, 100%)) * 1.5), transparent);
   }
 
   .vds-separator__label {

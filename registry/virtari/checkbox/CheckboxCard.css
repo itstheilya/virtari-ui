@@ -10,29 +10,32 @@
     padding: var(--checkbox-card-padding-block) var(--checkbox-card-padding-inline);
     border: var(--checkbox-card-border-width) solid var(--checkbox-card-border-color);
     border-radius: var(--checkbox-card-radius);
+    --_give: var(--vds-spring-press-duration, 300ms) var(--vds-spring-press, ease-out);
     background-color: var(--checkbox-card-bg);
     -webkit-backdrop-filter: var(--vds-surface-backdrop, none);
     backdrop-filter: var(--vds-surface-backdrop, none);
+    /* Controls inside do not blur again. */
+    --vds-control-backdrop: none;
     color: var(--checkbox-card-label-color);
     cursor: pointer;
     transition:
       background-color var(--checkbox-card-transition-duration) var(--checkbox-card-transition-easing),
       border-color var(--checkbox-card-transition-duration) var(--checkbox-card-transition-easing),
       box-shadow var(--checkbox-card-transition-duration) var(--checkbox-card-transition-easing),
-      scale var(--vds-spring-press-duration, 300ms) var(--vds-spring-press, ease-out);
+      scale var(--_give);
     isolation: isolate;
   }
 
   /* ── Hover ── */
   .vds-checkbox-card:hover:not([data-disabled]) {
-    background-color: var(--checkbox-card-bg-hover);
+    background-color: color-mix(in oklch, var(--checkbox-card-bg-hover) var(--vds-control-fill, 100%), transparent);
     border-color: var(--checkbox-card-border-color-hover);
   }
 
   /* ── Press ── */
   .vds-checkbox-card:active:not([data-disabled]) {
     scale: 0.985;
-    transition-duration: 80ms;
+    --_give: var(--vds-spring-quick-duration, 190ms) var(--vds-spring-quick, ease-out);
     @media (prefers-reduced-motion: reduce) { scale: 1; }
   }
 
@@ -44,7 +47,7 @@
   /* ── Checked / Indeterminate — derived from inner checkbox state ── */
   .vds-checkbox-card:has(.vds-checkbox-card-input[data-state="checked"]),
   .vds-checkbox-card:has(.vds-checkbox-card-input[data-state="indeterminate"]) {
-    background-color: var(--checkbox-card-bg-checked);
+    background-color: color-mix(in oklch, var(--checkbox-card-bg-checked) var(--vds-control-fill, 100%), transparent);
     border-color: var(--checkbox-card-border-color-checked);
   }
 
@@ -168,7 +171,7 @@
     inline-size: var(--checkbox-card-icon-size);
     block-size: var(--checkbox-card-icon-size);
     border-radius: var(--checkbox-card-icon-radius);
-    background-color: var(--checkbox-card-icon-bg);
+    background-color: color-mix(in oklch, var(--checkbox-card-icon-bg) var(--vds-control-fill, 100%), transparent);
     color: var(--checkbox-card-icon-color);
     flex-shrink: 0;
   }
