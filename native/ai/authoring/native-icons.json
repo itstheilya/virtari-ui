@@ -1,0 +1,21 @@
+{
+  "id": "native-icons",
+  "category": "media",
+  "description": "Icon wrapper that takes any Tabler icon and follows the control it sits in.",
+  "guidance": [
+    "Import each icon by itself: import IconCheck from \"@tabler/icons-react-native/IconCheck\", then <Icon icon={IconCheck} />.",
+    "Inside a Virtari control, leave out size and color. The icon follows the control's label.",
+    "Sizes are xs 12, sm 16, md 20, lg 24 and xl 32. Colors are default, muted, subtle, disabled and the intents.",
+    "Give label when the icon carries meaning by itself. Without it, it is hidden from screen readers.",
+    "Give directional to arrows and chevrons that point along the reading direction. They mirror in right-to-left.",
+    "Your own SVG component works when it takes size, color and strokeWidth."
+  ],
+  "pitfalls": [
+    "Do not import from the package index. It loads thousands of icons.",
+    "An icon without a pressable around it is not a button. Use Button with accessibilityLabel."
+  ],
+  "related": [
+    "native-button",
+    "native-text"
+  ]
+}

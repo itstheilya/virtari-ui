@@ -1,0 +1,22 @@
+{
+  "id": "native-avatar",
+  "category": "display",
+  "description": "Round picture of a person with initials as a fallback and stable identity colors.",
+  "guidance": [
+    "fallback is shown as given, so pass the initials yourself. They stay until the picture has loaded, and return when it fails.",
+    "alt is the name that is read, picture or not. Pass alt=\"\" when the name stands next to the avatar.",
+    "color=\"auto\" with a stable colorKey, such as a user id, always gives the same one of eight colors, and the same slot as on the web.",
+    "src takes an address or a bundled picture from require().",
+    "Sizes are 24, 32, 40, 48 and 64 points. They do not follow the control sizes, because an avatar is not a control."
+  ],
+  "pitfalls": [
+    "Eight colors cannot be unique per person.",
+    "Without alt the initials are read, which is rarely a name.",
+    "Avatar is not pressable. Wrap it in Pressable with a role, a name and the full radius."
+  ],
+  "related": [
+    "native-chip",
+    "native-badge",
+    "native-text"
+  ]
+}

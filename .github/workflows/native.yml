@@ -1,0 +1,64 @@
+name: Native
+
+on:
+  pull_request:
+    paths:
+      - "native/**"
+      - "packages/tokens/**"
+      - "packages/color-engine/**"
+      - ".github/workflows/native.yml"
+  push:
+    branches: [main]
+    paths:
+      - "native/**"
+      - "packages/tokens/**"
+      - "packages/color-engine/**"
+      - ".github/workflows/native.yml"
+
+permissions:
+  contents: read
+
+defaults:
+  run:
+    working-directory: native
+
+jobs:
+  check:
+    name: Typecheck, test & bundle
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v6
+
+      - name: Setup pnpm
+        uses: pnpm/action-setup@b906affcce14559ad1aafd4ab0e942779e9f58b1 # v4.3.0
+        with:
+          version: 10
+
+      - name: Setup Node
+        uses: actions/setup-node@v6
+        with:
+          node-version: 24
+          cache: pnpm
+          cache-dependency-path: native/pnpm-lock.yaml
+
+      - name: Install
+        run: pnpm install --frozen-lockfile
+
+      - name: Typecheck
+        run: pnpm typecheck
+
+      - name: Verify generated packages and registry
+        run: node scripts/build-packages.mjs --check --strict && node scripts/build-registry.mjs --check
+
+      - name: Test components
+        run: pnpm test --ci
+
+      - name: Test scripts and design rules
+        run: node --test scripts/tests/*.test.mjs
+
+      - name: Check the example app against the design rules
+        run: pnpm design:check
+
+      - name: Bundle the example app
+        run: pnpm --filter @virtari-packages/native-example exec expo export --platform ios --platform android --platform web

@@ -1,0 +1,53 @@
+{
+  "name": "@virtari-packages/native-tree-view",
+  "version": "0.1.0",
+  "description": "Nested rows that unfold in place, with optional single or multiple selection.",
+  "license": "MIT",
+  "author": "Virtari",
+  "homepage": "https://github.com/itstheilya/virtari-ui/tree/main/native/packages/native-tree-view#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/itstheilya/virtari-ui.git",
+    "directory": "native/packages/native-tree-view"
+  },
+  "bugs": {
+    "url": "https://github.com/itstheilya/virtari-ui/issues"
+  },
+  "keywords": [
+    "virtari",
+    "design-system",
+    "react-native",
+    "expo",
+    "ui",
+    "tree-view"
+  ],
+  "type": "module",
+  "sideEffects": false,
+  "main": "./src/index.ts",
+  "types": "./src/index.ts",
+  "exports": {
+    ".": "./src/index.ts",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "src",
+    "README.md",
+    "LICENSE"
+  ],
+  "publishConfig": {
+    "access": "restricted",
+    "registry": "https://npm.pkg.github.com"
+  },
+  "dependencies": {
+    "@virtari-packages/native-core": "workspace:*",
+    "@virtari-packages/native-icons": "workspace:*",
+    "@virtari-packages/native-primitives": "workspace:*",
+    "@virtari-packages/native-utils": "workspace:*"
+  },
+  "peerDependencies": {
+    "@tabler/icons-react-native": "^3.62.0",
+    "react": ">=19.0.0",
+    "react-native": ">=0.88.0",
+    "react-native-reanimated": "^4.7.0"
+  }
+}

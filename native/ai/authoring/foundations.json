@@ -1,0 +1,171 @@
+{
+  "sections": [
+    {
+      "id": "design-rules",
+      "name": "Design rules, recipes and lookup tables",
+      "when": "any screen, layout or style, or a finding from virtari-native-check",
+      "description": "The loop, the recipes, every lookup table and the rules the checker enforces.",
+      "document": "docs/design-rules.md",
+      "sourcePaths": ["docs/design-rules.md", "scripts/virtari-native-check.mjs"],
+      "guidance": [
+        "Pick spacing by relationship, color by role and radius by the kind of thing, from the tables. Do not estimate.",
+        "Run node src/virtari/ai/virtari-native-check.mjs after every change and fix every finding.",
+        "Then look at the screen at 320 and 390 points, in light and dark, right-to-left and with large text, or say that you could not."
+      ],
+      "pitfalls": [
+        "Do not add a virtari-allow comment to make the check pass. Ask the person first.",
+        "A passing check says nothing about contrast of unusual pairs, overlap caused by long content, the keyboard, or focus order."
+      ]
+    },
+    {
+      "id": "theme-colors",
+      "name": "Theme, colors and brand",
+      "when": "colors, themes, dark mode, brand colors or VirtariProvider",
+      "description": "The provider, the semantic color roles in three schemes, and how to rebrand.",
+      "tokens": ["color"],
+      "sourcePaths": ["packages/native-tokens/src/createTheme.ts", "packages/native-tokens/src/generated.ts", "packages/native-core/src/VirtariProvider.tsx", "packages/native-core/src/theme.tsx"],
+      "guidance": [
+        "Put one VirtariProvider at the root. theme is system, light, dark or dark-oled; system follows the device and picks dark, not dark-oled.",
+        "useTheme() returns the theme. theme.color holds the roles: --vds-color-text-muted on the web is theme.color.textMuted here.",
+        "Use createStyles((t) => ({ ... })) for styles many instances share. They are built once per theme.",
+        "Rebrand with colors on the provider. createBrand({ primary }) from native-color-engine makes every primary role readable in all three schemes. A plain map of role names, or one map per scheme, also works.",
+        "ThemeScope changes the theme for a part of the tree. What is not given is inherited, and overlays opened inside keep it.",
+        "Status words and icons use theme.color.{intent}Text, or tone on Text and color on Icon. A solid fill takes theme.color.on{Intent}."
+      ],
+      "pitfalls": [
+        "The provider's settings are read from props only. Store the person's choice of theme yourself.",
+        "theme.palette holds numbered steps for building tokens. Application code does not use it.",
+        "Overriding only primarySolid leaves its pressed, tint and text roles in the old color. Use createBrand.",
+        "PlatformColor and DynamicColorIOS bypass the theme, so contrast and scopes no longer hold."
+      ]
+    },
+    {
+      "id": "surfaces-glass",
+      "name": "Surfaces, glass and elevation",
+      "when": "cards, panels, bars, sheets, shadows, blur, glass or liquid glass",
+      "description": "The five surface modes, the Surface component, glass on each platform, shadows and layers.",
+      "tokens": ["elevation", "shadow", "layer"],
+      "sourcePaths": ["packages/native-tokens/src/surfaces.ts", "packages/native-core/src/surface.tsx", "packages/native-core/src/portal.tsx", "packages/native-glass/src/expoGlass.tsx"],
+      "guidance": [
+        "Set surfaceStyle once: tonal (default) separates by lightness, bordered by line, elevated by shadow, glass by blur, and liquid-glass floats bars, menus and sheets over solid content.",
+        "Draw a panel with Surface role=\"surface\", a bar with role=\"navigation\" and a floating layer with role=\"overlay\". It resolves fill, border, inner light and shadow for the mode.",
+        "Glass also needs glass={expoGlass} from native-glass on the provider. Without it, glass surfaces are drawn solid.",
+        "iOS 26 draws the system's Liquid Glass. Earlier iOS and the web blur under a tint. Android draws a nearly opaque tint without blur.",
+        "Reduce Transparency, Increase Contrast and high contrast text turn glass solid with a border. That happens by itself.",
+        "Surface role=\"navigation\" that touches the screen edge takes flat, which drops its shadow."
+      ],
+      "pitfalls": [
+        "Do not put cards, tables, forms or fields on liquid glass, and never stack liquid on liquid.",
+        "Only primary text keeps its contrast on liquid glass. Surface turns muted text primary there; make hierarchy with size and weight.",
+        "A glass bar over a plain canvas looks flat. Let content scroll behind it.",
+        "Do not import expo-blur or expo-glass-effect in application code.",
+        "zIndex orders siblings only. To float above the page, use an overlay component or Portal."
+      ]
+    },
+    {
+      "id": "spacing-size",
+      "name": "Spacing, size and shape",
+      "when": "gaps, padding, control heights, widths, corner radius or breakpoints",
+      "description": "Relationship spacing, the space scale, the touch control ramp, radius roles and width roles.",
+      "tokens": ["spacing", "space", "size", "radius", "layout", "breakpoint"],
+      "sourcePaths": ["packages/native-tokens/src/createTheme.ts", "packages/native-tokens/src/generated.ts"],
+      "guidance": [
+        "Choose spacing by relationship with theme.spacing: labelGap 6, clusterGap 8, stackGap 12, slotGap 16, gapSection 24. theme.space is the plain scale.",
+        "Spacing between siblings is gap on the parent. Children carry no outer margins.",
+        "Sizes keep their web names and are finger-sized: md is 44. Use minHeight, so a box grows with its text.",
+        "Use the radius role of the thing: control, button, card, dialog, badge. The number changes with the provider's radius mode.",
+        "density=\"compact\" brings the web pointer ramp for tablets with a trackpad."
+      ],
+      "pitfalls": [
+        "Do not use compact density on a phone. Targets drop to 24 points.",
+        "A token multiplied by an arbitrary factor is still a raw value.",
+        "In pill mode theme.radius.button is 9999. Do not compute with it."
+      ]
+    },
+    {
+      "id": "type",
+      "name": "Typography",
+      "when": "text, headings, fonts, weights or line height",
+      "description": "Text and Heading steps, theme.type(), custom fonts and joined scripts.",
+      "tokens": ["fontSize", "fontWeight", "leading", "tracking"],
+      "sourcePaths": ["packages/native-text/src/Text.tsx", "packages/native-text/src/Heading.tsx", "packages/native-text/src/Text.tokens.ts", "packages/native-core/src/text.tsx"],
+      "guidance": [
+        "Use Text and Heading. size is a string step from \"1\" (12) to \"9\"; Text defaults to \"3\" (16).",
+        "Heading level sets the announced level and the size. Set size to change only the look.",
+        "In a style, theme.type(\"sm\", \"medium\") returns family, size, weight and line height together.",
+        "Load fonts with expo-font and pass them in fonts on the provider. Give one file per weight: { sans: { normal, medium, semibold, bold } }.",
+        "Text does not inherit from a View in React Native. Virtari controls publish their ink and size, and strings, Text tone=\"inherit\" and Icon inside them pick it up."
+      ],
+      "pitfalls": [
+        "Never turn off font scaling, and never give a box with text a fixed height.",
+        "Letter spacing breaks joined scripts. Heading drops it in right-to-left; do the same in your own styles.",
+        "A single family name has no bold on Android unless the font file has it."
+      ]
+    },
+    {
+      "id": "motion",
+      "name": "Motion",
+      "when": "animation, gestures, springs, transitions or reduced motion",
+      "description": "The named springs, fades, reduced motion and gestures.",
+      "tokens": ["spring", "duration", "easing"],
+      "sourcePaths": ["packages/native-utils/src/spring.ts", "packages/native-primitives/src/usePresence.ts", "packages/native-primitives/src/useTravel.ts", "packages/native-primitives/src/Collapse.tsx"],
+      "guidance": [
+        "Virtari components already move. Do not add press, enter or exit motion to them.",
+        "Move things with springTo(value, name, reduced). press is for a control under a finger, slide for menus, settle for a selection landing, bud for a small part arriving, quick for closing.",
+        "Fade with fadeTo(value, \"fast\"). Opacity and color never use a spring.",
+        "Pass useReducedMotion() on. It follows the device unless the provider's motion prop says otherwise.",
+        "Collapse opens content in the page. usePresence keeps an overlay mounted until its exit has finished. useTravel is the indicator that can be dragged between items.",
+        "Gestures use the hooks of Gesture Handler 3, and call back to React with scheduleOnRN from react-native-worklets."
+      ],
+      "pitfalls": [
+        "withTiming and withSpring without a Virtari config use the library's own feel. Use springTo and fadeTo.",
+        "Do not read sharedValue.value while rendering.",
+        "A drag that is the only way to do something locks people out. Add buttons or accessibilityActions.",
+        "The web preview does not show how a gesture feels on a phone. Try it on a device."
+      ]
+    },
+    {
+      "id": "layout",
+      "name": "Layout, safe area and keyboard",
+      "when": "screen structure, overlap, safe areas, the keyboard, tablets or lists",
+      "description": "Screens that neither overlap nor clip on any phone, with the keyboard open and text enlarged.",
+      "tokens": ["breakpoint", "layout"],
+      "sourcePaths": ["packages/native-layout/src/index.ts", "packages/native-core/src/portal.tsx"],
+      "guidance": [
+        "Structure a screen as SafeAreaView from react-native-safe-area-context, ScrollView, Main, Section, then Stack, Cluster, Row or Grid.",
+        "Use FlatList for lists of unknown length. Layout components draw every child at once.",
+        "Text in a row needs flexShrink: 1, or the row must wrap. Cluster wraps by default.",
+        "Forms sit in a ScrollView with keyboardShouldPersistTaps=\"handled\" and automaticallyAdjustKeyboardInsets, or in a KeyboardAvoidingView.",
+        "Overlays stay inside the safe area and above the keyboard by themselves.",
+        "A native modal route is a new window. Put a PortalHost inside it, or overlays open behind it."
+      ],
+      "pitfalls": [
+        "Do not use position absolute, negative margins or fixed heights in application code. They cause overlap.",
+        "Do not add the safe area twice: once in SafeAreaView and again in a navigator header or bottom bar.",
+        "SafeAreaView from react-native ignores Android. Use the one from react-native-safe-area-context."
+      ]
+    },
+    {
+      "id": "accessibility",
+      "name": "Accessibility and right-to-left",
+      "when": "screen readers, labels, contrast, touch targets, large text or right-to-left languages",
+      "description": "Names, roles, states, targets, text scaling and mirrored layout.",
+      "tokens": ["focusRing", "opacity"],
+      "sourcePaths": ["packages/native-primitives/src/Pressable.tsx", "packages/native-core/src/field.ts", "packages/native-core/src/theme.tsx", "packages/native-icons/src/Icon.tsx"],
+      "guidance": [
+        "Wrap each control in Field with a label. The label, hint, error, required and disabled state reach the control and the screen reader.",
+        "Icon-only buttons need accessibilityLabel. An Icon alone is hidden unless it has label.",
+        "Virtari controls extend their press area to 44 points. Leave 8 points between small neighbours.",
+        "Use start and end styles. Set dir on the provider, or let it follow the device. Give arrows directional.",
+        "Transforms, gestures and measured positions do not mirror: multiply by -1 when useDirection() is rtl.",
+        "Pass every built-in word, such as loadingText, in the app's language."
+      ],
+      "pitfalls": [
+        "Do not show status or selection by color alone.",
+        "Do not cap text scaling below 2.",
+        "On Android a press area cannot reach outside the parent's bounds. Give the parent room.",
+        "Test with VoiceOver and TalkBack on a device. The web preview has a different accessibility tree."
+      ]
+    }
+  ]
+}

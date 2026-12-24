@@ -1,0 +1,51 @@
+{
+  "name": "@virtari-packages/native-textarea",
+  "version": "0.1.0",
+  "description": "Multi-line text field that grows with its text between minRows and maxRows.",
+  "license": "MIT",
+  "author": "Virtari",
+  "homepage": "https://github.com/itstheilya/virtari-ui/tree/main/native/packages/native-textarea#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/itstheilya/virtari-ui.git",
+    "directory": "native/packages/native-textarea"
+  },
+  "bugs": {
+    "url": "https://github.com/itstheilya/virtari-ui/issues"
+  },
+  "keywords": [
+    "virtari",
+    "design-system",
+    "react-native",
+    "expo",
+    "ui",
+    "textarea"
+  ],
+  "type": "module",
+  "sideEffects": false,
+  "main": "./src/index.ts",
+  "types": "./src/index.ts",
+  "exports": {
+    ".": "./src/index.ts",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "src",
+    "README.md",
+    "LICENSE"
+  ],
+  "publishConfig": {
+    "access": "restricted",
+    "registry": "https://npm.pkg.github.com"
+  },
+  "dependencies": {
+    "@virtari-packages/native-core": "workspace:*",
+    "@virtari-packages/native-fieldset": "workspace:*",
+    "@virtari-packages/native-input": "workspace:*",
+    "@virtari-packages/native-utils": "workspace:*"
+  },
+  "peerDependencies": {
+    "react": ">=19.0.0",
+    "react-native": ">=0.88.0"
+  }
+}
