@@ -109,11 +109,13 @@ export const toast = Object.assign(
         description: messages.description,
         duration: 0,
       });
-      const p = typeof promise === "function" ? promise() : promise;
+      // A factory that throws synchronously must still settle the loading toast.
+      const p = typeof promise === "function" ? new Promise<T>((resolve) => resolve(promise())) : promise;
       return p.then(
         (data) => {
           toastStore.update(id, {
             type: "success",
+            duration: opts?.duration,
             title: resolveMessage(messages.success, data),
             description:
               messages.successDescription !== undefined
@@ -125,6 +127,7 @@ export const toast = Object.assign(
         (err) => {
           toastStore.update(id, {
             type: "error",
+            duration: opts?.duration,
             title: resolveMessage(messages.error, err),
             description:
               messages.errorDescription !== undefined

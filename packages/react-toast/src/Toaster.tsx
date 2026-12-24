@@ -38,7 +38,7 @@ export function Toaster({
   visibleToasts = 3,
   expand = false,
   hotkey,
-  swipeThreshold = 50,
+  swipeThreshold,
   dir,
   className,
   closeLabel = "Close notification",
@@ -114,16 +114,16 @@ export function Toaster({
     return out;
   }, [visibleList, heights, isExpanded, isBottom]);
 
-  useEffect(() => {
-    const onKey = (event: KeyboardEvent) => {
-      if (event.key !== "Escape") return;
-      const list = toastStore.getSnapshot();
-      if (list.length === 0) return;
-      const top = list[list.length - 1];
-      if (top.dismissible) toastStore.remove(top.id);
-    };
-    document.addEventListener("keydown", onKey, { passive: true });
-    return () => document.removeEventListener("keydown", onKey);
+  const viewportRef = useRef<HTMLOListElement>(null);
+
+  /* Toasts sit in the layer stack, so this runs only when no newer dialog or
+     menu owns Escape. The focused toast goes first, otherwise the newest. */
+  const handleEscape = useCallback((focusedId?: string) => {
+    const list = toastStore.getSnapshot();
+    const target = focusedId ? list.find((t) => t.id === focusedId) : list[list.length - 1];
+    if (!target?.dismissible) return;
+    if (viewportRef.current?.contains(document.activeElement)) viewportRef.current.focus();
+    toastStore.remove(target.id);
   }, []);
 
   const canHover = useCallback(() => {
@@ -167,10 +167,10 @@ export function Toaster({
     <ToastPrimitive.Provider
       duration={duration}
       swipeDirection={swipeDirection}
-      swipeThreshold={swipeThreshold}
       label={label}
     >
       <ToastPrimitive.Viewport
+        ref={viewportRef}
         className={cn("vds-toaster", `vds-toaster--${position}`, className)}
         data-position={position}
         data-expanded={isExpanded || undefined}
@@ -190,6 +190,8 @@ export function Toaster({
             closeLabel={closeLabel}
             timerMode={timerMode}
             pauseMode={pauseMode}
+            swipeThreshold={swipeThreshold}
+            onEscape={handleEscape}
           />
         ))}
       </ToastPrimitive.Viewport>

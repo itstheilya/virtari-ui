@@ -48,6 +48,7 @@ interface ToastItemProps {
   swipeThreshold?: number;
   timerMode: ToastTimerMode;
   pauseMode: ToastPauseMode;
+  onEscape: (focusedId?: string) => void;
 }
 
 function computeScale(index: number): number {
@@ -124,6 +125,7 @@ export const ToastItem = memo(function ToastItem({
   swipeThreshold = DRAG_DISMISS_DISTANCE,
   timerMode,
   pauseMode,
+  onEscape,
 }: ToastItemProps) {
   const rootRef = useRef<HTMLLIElement>(null);
 
@@ -151,6 +153,10 @@ export const ToastItem = memo(function ToastItem({
     Boolean(toast.action) ||
     Boolean(toast.actions?.primary) ||
     Boolean(toast.actions?.secondary);
+
+  /* A loading toast is announced once by the primitive. Its text becomes a live
+     region so the result is announced when a promise settles. */
+  const [updatesInPlace] = useState(toast.type === "loading");
 
   const Icon = TOAST_ICON_MAP[toast.type];
   const showIcon = toast.icon !== false;
@@ -270,6 +276,27 @@ export const ToastItem = memo(function ToastItem({
     },
     [softClose],
   );
+
+  /* The primitive closes its highest layer, which can be an older or a
+     non-dismissible toast. Take over so the queue decides. */
+  const handleEscapeKeyDown = useCallback(
+    (event: KeyboardEvent) => {
+      if (event.defaultPrevented) return;
+      event.preventDefault();
+      const focused = (event.target as Element | null)?.closest?.("[data-toast-id]");
+      onEscape(focused?.getAttribute("data-toast-id") ?? undefined);
+    },
+    [onEscape],
+  );
+
+  /* Without an exit animation the element unmounts and no animationend follows. */
+  useEffect(() => {
+    if (open) return;
+    const timer = window.setTimeout(() => {
+      if (!rootRef.current) toastStore.remove(toast.id);
+    });
+    return () => window.clearTimeout(timer);
+  }, [open, toast.id]);
 
   const handleAnimationEnd = useCallback(
     (event: ReactAnimationEvent<HTMLLIElement>) => {
@@ -436,6 +463,7 @@ export const ToastItem = memo(function ToastItem({
       duration={Number.POSITIVE_INFINITY}
       open={open}
       onOpenChange={handleOpenChange}
+      onEscapeKeyDown={handleEscapeKeyDown}
       onPause={handlePause}
       onResume={handleResume}
       onSwipeStart={(e) => e.preventDefault()}
@@ -447,6 +475,7 @@ export const ToastItem = memo(function ToastItem({
       onPointerUp={onPointerUp}
       onPointerCancel={onPointerCancel}
       onAnimationEnd={handleAnimationEnd}
+      data-toast-id={toast.id}
       data-type={toast.type}
       data-index={index}
       data-expanded={expanded || undefined}
@@ -461,7 +490,11 @@ export const ToastItem = memo(function ToastItem({
           </div>
         )}
 
-        <div className="vds-toast__text">
+        <div
+          className="vds-toast__text"
+          aria-live={updatesInPlace ? "polite" : undefined}
+          aria-atomic={updatesInPlace || undefined}
+        >
           {toast.title !== undefined && toast.title !== null && (
             <ToastPrimitive.Title className="vds-toast__title">
               {toast.title}
