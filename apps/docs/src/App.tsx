@@ -86,6 +86,7 @@ const PAGES: Record<string, ComponentType> = {
   "empty-state": lazy(() => import("./pages/EmptyStatePage").then((m) => ({ default: m.EmptyStatePage }))),
   fieldset: lazy(() => import("./pages/FieldsetPage").then((m) => ({ default: m.FieldsetPage }))),
   stepper: lazy(() => import("./pages/StepperPage").then((m) => ({ default: m.StepperPage }))),
+  charts: lazy(() => import("./pages/ChartsPage").then((m) => ({ default: m.ChartsPage }))),
   timeline: lazy(() => import("./pages/TimelinePage").then((m) => ({ default: m.TimelinePage }))),
   "tag-input": lazy(() => import("./pages/TagInputPage").then((m) => ({ default: m.TagInputPage }))),
   carousel: lazy(() => import("./pages/CarouselPage").then((m) => ({ default: m.CarouselPage }))),

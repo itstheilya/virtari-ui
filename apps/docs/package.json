@@ -27,6 +27,7 @@
     "@virtari-packages/react-button-group": "workspace:*",
     "@virtari-packages/react-card": "workspace:*",
     "@virtari-packages/react-carousel": "workspace:*",
+    "@virtari-packages/react-charts": "workspace:*",
     "@virtari-packages/react-checkbox": "workspace:*",
     "@virtari-packages/react-chip": "workspace:*",
     "@virtari-packages/react-code": "workspace:*",

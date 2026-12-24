@@ -299,6 +299,10 @@
     "title": "گام‌ها",
     "description": "نشانگر پیشرفت چندمرحله‌ای — افقی و عمودی، سه اندازه، وضعیت‌های complete / active / pending / error."
   },
+  "charts": {
+    "title": "نمودارها",
+    "description": "نوزده نمودار متحرک بر پایهٔ Recharts با راهنما، تولتیپ، نمای جدول و حرکت یکسان. با تم، حالت سطح و جهت خواندن هماهنگ می‌شوند."
+  },
   "timeline": {
     "title": "خط زمانی",
     "description": "نمایش ترتیبی رویدادها — شاخص، connector، محتوا و slot زمان. RTL-safe با logical properties."

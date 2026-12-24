@@ -74,6 +74,7 @@
 @import "@virtari-packages/react-stepper/styles";
 @import "@virtari-packages/react-tag-input/styles";
 @import "@virtari-packages/react-timeline/styles";
+@import "@virtari-packages/react-charts/styles";
 
 /* Docs app styles */
 @import "./docs.css";

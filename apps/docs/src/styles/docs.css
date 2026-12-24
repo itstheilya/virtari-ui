@@ -475,3 +475,19 @@
 .docs-palette-checker { display: block; overflow: hidden; block-size: 3.5rem; border-radius: var(--vds-radius-xs); background: repeating-conic-gradient(var(--vds-color-neutral-5) 0% 25%, var(--vds-color-neutral-2) 0% 50%) 0 / 12px 12px; }
 .docs-palette-paint { display: block; inline-size: 100%; block-size: 100%; box-shadow: inset 0 0 0 1px var(--vds-color-neutral-a3); }
 .docs-palette-status { margin: 0; min-block-size: 1.5em; color: var(--vds-color-text-muted); font-size: var(--vds-text-sm); overflow-wrap: anywhere; }
+
+/* ─── Charts page ─── */
+.docs-chart-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 26rem), 1fr));
+  grid-auto-flow: dense;
+  gap: var(--vds-gap-section);
+}
+.docs-chart-grid > * { min-inline-size: 0; }
+.docs-chart-grid > [data-wide] { grid-column: 1 / -1; }
+.docs-chart-tiles {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr));
+  gap: var(--vds-gap-group);
+}
+.docs-chart-pair > * { flex: 1 1 14rem; }
