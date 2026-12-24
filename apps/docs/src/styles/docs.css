@@ -450,10 +450,7 @@
   font-size: var(--vds-text-sm);
 }
 /* Introduction uses the same Card, Grid, Badge and Button primitives as consumers. */
-.docs-language-hero { background: var(--vds-color-primary-container, var(--vds-color-primary-a3)); }
-.docs-language-hero .vds-badge { align-self: flex-start; }
 .docs-language-statement { margin: 0; white-space: pre-line; font-size: clamp(28px, 3vw, 42px); font-weight: 650; line-height: 1.25; letter-spacing: -.025em; color: var(--vds-color-on-primary-container, var(--vds-color-primary-12)); }
-.docs-language-hero .docs-prose { margin: 0; max-inline-size: 38rem; }
 .docs-principle-card { background: var(--vds-color-surface-container-low, var(--vds-color-bg-subtle)); }
 .docs-principle-card .vds-card-content { margin-block-start: auto; }
 .docs-principle-icon { display: grid; place-items: center; inline-size: 44px; block-size: 44px; background: var(--vds-color-primary-a3); color: var(--vds-color-primary-11); border-radius: var(--vds-radius-control-action); margin-block-end: 12px; }

@@ -210,11 +210,11 @@ All documentation sections importing this package (some demonstrate another pack
 - `dropdown-menu/1` — Basic; source `apps/docs/src/pages/DropdownMenuPage.tsx` lines 16–33.
 - `dropdown-menu/2` — With Disabled Items; source `apps/docs/src/pages/DropdownMenuPage.tsx` lines 35–50.
 - `dropdown-menu/3` — Usage; source `apps/docs/src/pages/DropdownMenuPage.tsx` lines 52–69.
-- `editor/1` — Overview; source `apps/docs/src/pages/EditorPage.tsx` lines 118–144.
-- `editor/2` — Pro preset; source `apps/docs/src/pages/EditorPage.tsx` lines 146–198.
-- `editor/3` — Block tools placement; source `apps/docs/src/pages/EditorPage.tsx` lines 200–250.
-- `editor/4` — Core preset; source `apps/docs/src/pages/EditorPage.tsx` lines 252–276.
-- `editor/5` — Field integration; source `apps/docs/src/pages/EditorPage.tsx` lines 278–294.
+- `editor/1` — Overview; source `apps/docs/src/pages/EditorPage.tsx` lines 119–145.
+- `editor/2` — Pro preset; source `apps/docs/src/pages/EditorPage.tsx` lines 147–199.
+- `editor/3` — Block tools placement; source `apps/docs/src/pages/EditorPage.tsx` lines 201–251.
+- `editor/4` — Core preset; source `apps/docs/src/pages/EditorPage.tsx` lines 253–277.
+- `editor/5` — Field integration; source `apps/docs/src/pages/EditorPage.tsx` lines 279–295.
 - `empty-state/1` — Default; source `apps/docs/src/pages/EmptyStatePage.tsx` lines 38–52.
 - `empty-state/2` — Sizes; source `apps/docs/src/pages/EmptyStatePage.tsx` lines 54–64.
 - `empty-state/3` — Horizontal; source `apps/docs/src/pages/EmptyStatePage.tsx` lines 66–74.
@@ -275,13 +275,13 @@ All documentation sections importing this package (some demonstrate another pack
 - `input/5` — Password; source `apps/docs/src/pages/InputPage.tsx` lines 48–53.
 - `input/6` — Optional typing feedback; source `apps/docs/src/pages/InputPage.tsx` lines 54–54.
 - `input/7` — Usage; source `apps/docs/src/pages/InputPage.tsx` lines 55–83.
-- `introduction/1` — {label("Principles in practice", "اصول در عمل")}; source `apps/docs/src/pages/IntroductionPage.tsx` lines 33–40.
-- `introduction/2` — {label("Three surface styles, one system", "سه سبک سطح، یک سیستم")}; source `apps/docs/src/pages/IntroductionPage.tsx` lines 41–44.
-- `introduction/3` — {label("Fields on colored surfaces", "ورودی‌ها روی سطوح رنگی")}; source `apps/docs/src/pages/IntroductionPage.tsx` lines 45–54.
-- `introduction/4` — {t("whatIs.title")}; source `apps/docs/src/pages/IntroductionPage.tsx` lines 55–68.
-- `introduction/5` — {t("cssFeatures.title")}; source `apps/docs/src/pages/IntroductionPage.tsx` lines 70–82.
-- `introduction/6` — {t("quickStart.title")}; source `apps/docs/src/pages/IntroductionPage.tsx` lines 84–88.
-- `introduction/7` — {t("architecture.title")}; source `apps/docs/src/pages/IntroductionPage.tsx` lines 90–92.
+- `introduction/1` — {label("Principles in practice", "اصول در عمل")}; source `apps/docs/src/pages/IntroductionPage.tsx` lines 27–34.
+- `introduction/2` — {label("Five surface styles, one system", "پنج سبک سطح، یک سیستم")}; source `apps/docs/src/pages/IntroductionPage.tsx` lines 35–38.
+- `introduction/3` — {label("Fields on colored surfaces", "ورودی‌ها روی سطوح رنگی")}; source `apps/docs/src/pages/IntroductionPage.tsx` lines 39–48.
+- `introduction/4` — {t("whatIs.title")}; source `apps/docs/src/pages/IntroductionPage.tsx` lines 49–62.
+- `introduction/5` — {t("cssFeatures.title")}; source `apps/docs/src/pages/IntroductionPage.tsx` lines 64–76.
+- `introduction/6` — {t("quickStart.title")}; source `apps/docs/src/pages/IntroductionPage.tsx` lines 78–82.
+- `introduction/7` — {t("architecture.title")}; source `apps/docs/src/pages/IntroductionPage.tsx` lines 84–86.
 - `kbd/1` — Single Keys; source `apps/docs/src/pages/KbdPage.tsx` lines 8–17.
 - `kbd/2` — Keyboard Shortcuts; source `apps/docs/src/pages/KbdPage.tsx` lines 19–42.
 - `kbd/3` — Platform comparison; source `apps/docs/src/pages/KbdPage.tsx` lines 44–59.
@@ -542,12 +542,12 @@ All documentation sections importing this package (some demonstrate another pack
 - `typography/1` — Font Scale; source `apps/docs/src/pages/TypographyPage.tsx` lines 27–42.
 - `typography/2` — Font Weights; source `apps/docs/src/pages/TypographyPage.tsx` lines 44–62.
 - `typography/3` — Font Families; source `apps/docs/src/pages/TypographyPage.tsx` lines 64–85.
-- `utilities/1` — {text("Use the actual class, with its exact value", "نام واقعی کلاس و مقدار دقیق آن")}; source `apps/docs/src/pages/UtilitiesPage.tsx` lines 31–35.
-- `utilities/2` — {text("Utility catalog", "فهرست یوتیلیتی‌ها")}; source `apps/docs/src/pages/UtilitiesPage.tsx` lines 36–60.
-- `utilities/3` — {text("Responsive layout example", "نمونهٔ چیدمان واکنش‌گرا")}; source `apps/docs/src/pages/UtilitiesPage.tsx` lines 61–66.
-- `utilities/4` — {text("Flex, gap and padding", "فلکس، فاصله و پدینگ")}; source `apps/docs/src/pages/UtilitiesPage.tsx` lines 67–73.
-- `utilities/5` — {text("Logical spacing and direction", "فاصله‌گذاری منطقی و جهت متن")}; source `apps/docs/src/pages/UtilitiesPage.tsx` lines 74–85.
-- `utilities/6` — {text("Utility layer overrides", "اولویت لایهٔ یوتیلیتی")}; source `apps/docs/src/pages/UtilitiesPage.tsx` lines 86–92.
+- `utilities/1` — {text("Use the actual class, with its exact value", "نام واقعی کلاس و مقدار دقیق آن")}; source `apps/docs/src/pages/UtilitiesPage.tsx` lines 33–37.
+- `utilities/2` — {text("Utility catalog", "فهرست یوتیلیتی‌ها")}; source `apps/docs/src/pages/UtilitiesPage.tsx` lines 38–62.
+- `utilities/3` — {text("Responsive layout example", "نمونهٔ چیدمان واکنش‌گرا")}; source `apps/docs/src/pages/UtilitiesPage.tsx` lines 63–68.
+- `utilities/4` — {text("Flex, gap and padding", "فلکس، فاصله و پدینگ")}; source `apps/docs/src/pages/UtilitiesPage.tsx` lines 69–75.
+- `utilities/5` — {text("Logical spacing and direction", "فاصله‌گذاری منطقی و جهت متن")}; source `apps/docs/src/pages/UtilitiesPage.tsx` lines 76–87.
+- `utilities/6` — {text("Utility layer overrides", "اولویت لایهٔ یوتیلیتی")}; source `apps/docs/src/pages/UtilitiesPage.tsx` lines 88–94.
 - `yoopta-editor/1` — Overview; source `apps/docs/src/pages/YooptaEditorPage.tsx` lines 15–27.
 - `yoopta-editor/2` — Live playground; source `apps/docs/src/pages/YooptaEditorPage.tsx` lines 29–45.
 - `yoopta-editor/3` — Output (JSON); source `apps/docs/src/pages/YooptaEditorPage.tsx` lines 47–52.

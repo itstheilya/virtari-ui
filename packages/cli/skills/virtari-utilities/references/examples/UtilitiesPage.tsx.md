@@ -3,6 +3,8 @@
 Source ID: `apps/docs/src/pages/UtilitiesPage.tsx`. This is source context, not a standalone app. Preserve required state/helpers; replace documentation wrappers with application layout.
 
 ```tsx
+/* The only page that uses the utility classes, so the others do not download them. */
+import "@virtari-packages/utilities";
 import { CodeBlock as VirtariCodeBlock, InlineCode as VirtariInlineCode } from "@virtari-packages/react-code";
 import { useMemo, useState } from "react";
 import { Button } from "@virtari-packages/react-button";
