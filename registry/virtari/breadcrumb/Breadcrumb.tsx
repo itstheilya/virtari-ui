@@ -186,7 +186,7 @@ function useCrumbArrival(listRef: RefObject<HTMLOListElement | null>) {
       for (const node of added) {
         // A trail that is replaced rather than extended has not gone deeper.
         if (!(node instanceof HTMLElement) || removed || !node.animate) continue;
-        node.animate([{ opacity: 0, translate: `${from}px 0`, filter: "blur(2px)" }, { opacity: 1, translate: "0 0", filter: "blur(0)" }], { duration: 300, easing });
+        node.animate([{ opacity: 0, translate: `${from}px 0`, filter: "blur(2px)" }, { opacity: 1, translate: "0 0", filter: "blur(0)" }], { duration: 200, easing });
       }
     });
     observer.observe(list, { childList: true });

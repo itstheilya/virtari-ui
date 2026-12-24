@@ -150,7 +150,7 @@ export default function GlassSection() {
       <Demo wide title="Glass lens" hint="Drag the lens, or focus it and use the arrow keys." spec="40 px rim, looks 30 px inwards at the edge, colors part by 1.5%">
         <DragLens />
       </Demo>
-      <Demo title="Toolbar over a list" hint="Scroll the list under the toolbar." spec="Standard surface: 10 px blur in the middle, bent and almost sharp at the rim">
+      <Demo title="Toolbar over a list" hint="Scroll the list under the toolbar." spec="Standard surface: 16 px blur in the middle, bent and almost sharp at the rim">
         <ScrollToolbar />
       </Demo>
       <Demo title="Make your own glass" hint="Move the sliders." spec="--vds-liquid-bend, blur of --vds-surface-backdrop, fill of --vds-surface-bg">

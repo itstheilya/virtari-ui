@@ -72,7 +72,7 @@
    * Solid surface + soft elevation. Use when the picker pops out (e.g. inside
    * a Popover/Dialog). The shadow is subtle so it works on both light and dark. */
   .vds-color-picker[data-appearance="floating"] {
-    --color-picker-bg: var(--vds-color-surface-overlay, var(--vds-color-surface, #ffffff));
+    --color-picker-bg: color-mix(in oklch, var(--vds-color-surface-overlay, var(--vds-color-surface, #ffffff)) var(--vds-control-fill, 100%), transparent);
     --color-picker-border: var(--vds-color-border, #d1d5db);
   }
 

@@ -288,7 +288,7 @@ export default function SurfacesSection() {
       <Demo title="Command palette" hint="Open it, type, and use the arrow keys." spec="The field arrives first, the results open under it in 200 ms and follow the number of matches.">
         <Palette />
       </Demo>
-      <Demo wide title="Over a busy page" hint="Open the panels over the text and check that you can still read them." spec="Glass: 24 px blur, 78 percent fill. Liquid: 14 px blur, 62 percent fill. Both have a lit rim.">
+      <Demo wide title="Over a busy page" hint="Open the panels over the text and check that you can still read them." spec="Glass: 24 px blur, 82 percent fill. Liquid: 20 px blur, 66 percent fill. Both have a lit rim.">
         <div className="lab-surfaces-page">
           <div className="lab-surfaces-row"><TaskMenu label="Note actions" /><RenameDialog>Rename</RenameDialog></div>
           {NOTES.map(([title, text]) => <div key={title}><b>{title}</b>{text}<i /></div>)}

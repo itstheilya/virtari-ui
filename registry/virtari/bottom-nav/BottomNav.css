@@ -112,10 +112,28 @@
   }
   .vds-bottom-nav[data-dragging] .vds-bottom-nav__item {
     cursor: grabbing;
+    --item-background-hover: transparent;
+  }
+  /* What the dragged indicator is on reads as the active place. */
+  .vds-bottom-nav[data-dragging] .vds-bottom-nav__item[data-active="true"]:not([data-drag-over]) {
+    color: var(--item-color);
+  }
+  .vds-bottom-nav[data-dragging] .vds-bottom-nav__item[data-drag-over] {
+    color: var(--item-color-active);
+  }
+  /* The bar is the glass; what lies on it is not blurred again. */
+  .vds-bottom-nav > * {
+    --vds-control-backdrop: none;
   }
   /* The indicator rises under the press, so what it carries does not shrink. */
   .vds-bottom-nav[data-animated-indicator="true"] .vds-bottom-nav__item[data-active="true"] {
     --item-press-scale: 1;
+  }
+
+  .vds-bottom-nav__item:active,
+  .vds-bottom-nav__fab:active {
+    --vds-spring-press-duration: var(--vds-spring-quick-duration, 190ms);
+    --vds-spring-press: var(--vds-spring-quick, ease-out);
   }
 
   .vds-bottom-nav__item:hover:not(:disabled):not([aria-disabled="true"]) {
@@ -220,7 +238,8 @@
     inset-block: -0.25rem;
     inset-inline: -1rem;
     z-index: -1;
-    background-color: var(--bottom-nav-indicator-color);
+    background-color: color-mix(in oklch, var(--bottom-nav-indicator-color) var(--vds-control-fill, 100%), transparent);
+    box-shadow: var(--vds-control-rim, 0 0 0 0 transparent);
     border-radius: var(--bottom-nav-indicator-radius);
     transition:
       opacity var(--item-transition-duration) var(--item-transition-easing),
@@ -259,13 +278,22 @@
     top: 0;
     left: 0;
     z-index: 0;
-    background-color: var(--bottom-nav-indicator-color);
+    background-color: color-mix(in oklch, var(--bottom-nav-indicator-color) var(--vds-control-fill, 100%), transparent);
+    box-shadow: var(--vds-control-rim, 0 0 0 0 transparent);
     /* Divided by the scale, so corners keep their shape while it stretches. */
     border-radius: calc(var(--bottom-nav-indicator-radius) / var(--bottom-nav-indicator-sx, 1)) /
       calc(var(--bottom-nav-indicator-radius) / var(--bottom-nav-indicator-sy, 1));
     pointer-events: none;
     opacity: 0;
-    transition: opacity var(--bottom-nav-indicator-duration) var(--bottom-nav-indicator-easing);
+    transition:
+      opacity var(--bottom-nav-indicator-duration) var(--bottom-nav-indicator-easing),
+      box-shadow var(--bottom-nav-indicator-duration) var(--bottom-nav-indicator-easing);
+  }
+
+  .vds-bottom-nav[data-held] .vds-bottom-nav__sliding-indicator {
+    box-shadow:
+      var(--vds-control-rim, 0 0 0 0 transparent),
+      var(--bottom-nav-indicator-held-shadow);
   }
 
   .vds-bottom-nav__sliding-indicator[data-measured="true"] {
@@ -275,6 +303,7 @@
   .vds-bottom-nav[data-variant="underline"] .vds-bottom-nav__sliding-indicator {
     block-size: var(--bottom-nav-indicator-height);
     background-color: var(--item-color-active, var(--vds-color-primary-solid));
+    box-shadow: none;
   }
 
   /* ─────────────────────────────────────────────
@@ -293,9 +322,9 @@
     padding: 0;
     border: 0;
     border-radius: var(--fab-radius);
-    background-color: var(--fab-background);
+    background-color: color-mix(in oklch, var(--fab-background) var(--vds-control-solid-fill, 100%), transparent);
     color: var(--fab-color);
-    box-shadow: var(--fab-shadow);
+    box-shadow: var(--vds-control-rim, 0 0 0 0 transparent), var(--fab-shadow);
     cursor: pointer;
     user-select: none;
     appearance: none;
@@ -311,11 +340,11 @@
   }
 
   .vds-bottom-nav__fab:hover {
-    background-color: var(--fab-background-hover);
+    background-color: color-mix(in oklch, var(--fab-background-hover) var(--vds-control-solid-fill, 100%), transparent);
   }
 
   .vds-bottom-nav__fab:active {
-    background-color: var(--fab-background-active);
+    background-color: color-mix(in oklch, var(--fab-background-active) var(--vds-control-solid-fill, 100%), transparent);
     transform: translateY(var(--fab-translate-y)) scale(var(--fab-press-scale));
   }
 

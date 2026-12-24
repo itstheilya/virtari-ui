@@ -7,7 +7,10 @@
     /* Holds the travelling tile between the track and the labels. */
     isolation: isolate;
     padding: var(--segmented-padding);
-    background-color: var(--segmented-track-bg);
+    background-color: color-mix(in oklch, var(--segmented-track-bg) var(--vds-control-fill, 100%), transparent);
+    -webkit-backdrop-filter: var(--vds-control-backdrop, none);
+    backdrop-filter: var(--vds-control-backdrop, none);
+    box-shadow: var(--vds-control-rim, 0 0 0 0 transparent);
     border: var(--segmented-track-border-width) solid
       var(--segmented-track-border-color);
     border-radius: var(--segmented-radius);
@@ -66,7 +69,7 @@
         var(--segmented-transition-easing),
       color var(--segmented-transition-duration)
         var(--segmented-transition-easing),
-      box-shadow 180ms ease-out;
+      box-shadow var(--vds-duration-fast, 100ms) var(--vds-ease-out, ease-out);
     @media (prefers-reduced-motion: reduce) {
       transition-duration: 0s;
     }
@@ -87,8 +90,8 @@
       z-index: -1;
       inset: 0;
       border-radius: inherit;
-      background-color: var(--segmented-item-checked-bg);
-      box-shadow: var(--segmented-item-checked-shadow);
+      background-color: color-mix(in oklch, var(--segmented-item-checked-bg) var(--vds-control-fill, 100%), transparent);
+      box-shadow: var(--vds-control-rim, 0 0 0 0 transparent), var(--segmented-item-checked-shadow);
       transform-origin: 0 0;
     }
   }
@@ -128,7 +131,7 @@
   }
 
   .vds-segmented-radio[data-error] .vds-segmented-radio-item {
-    transition: box-shadow 180ms ease-out;
+    transition: box-shadow var(--vds-duration-fast, 100ms) var(--vds-ease-out, ease-out);
     @media (prefers-reduced-motion: reduce) {
       transition-duration: 0s;
     }

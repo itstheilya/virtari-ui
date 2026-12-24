@@ -45,6 +45,32 @@ Use CSS entry points only if they appear in this map. Foundation CSS packages ex
 
 ## Source type declarations
 
+Source: `packages/react-tabs/src/tabs-link.ts`
+
+```tsx
+export interface TabsLink {
+  /** The list's indicator, for panels that are dragged. */
+  indicator: {
+    /** `tab` and `next` with the indicator `share` (0-1) of the way between them. */
+    pull(tab: HTMLElement, next: HTMLElement | null, share: number): void;
+    release(): void;
+  } | null;
+  /** The sliding panels, for an indicator that is dragged. */
+  panels: {
+    /** The indicator is `share` of the way from one tab to the next; beyond 0-1 it is pulled past an end. */
+    follow(tab: HTMLElement, next: HTMLElement, share: number): void;
+    /** It has landed: the panels' own position is true again. */
+    land(): void;
+  } | null;
+}
+```
+
+Source: `packages/react-tabs/src/tabs-link.ts`
+
+```tsx
+export function chooseTab(tab: HTMLElement);
+```
+
 Source: `packages/react-tabs/src/Tabs.tsx`
 
 ```tsx
@@ -110,6 +136,9 @@ export interface TabsListProps
   size?: TabsSize;
   fullWidth?: boolean;
   animatedIndicator?: boolean;
+  /** Hold the active tab (with a mouse, any tab) and drag the selection to
+   *  another one. Needs `animatedIndicator`. Default `true`. */
+  draggableIndicator?: boolean;
   /** When the list overflows, auto-scroll the active trigger into view
    *  (centered) so it's never clipped. Default `true`. */
   autoScroll?: boolean;
@@ -126,6 +155,7 @@ export function TabsList({
   size = "md",
   fullWidth,
   animatedIndicator = true,
+  draggableIndicator = true,
   autoScroll = true,
   ref,
   ...props
@@ -224,6 +254,8 @@ export function useCarouselSwipe(
     slideCount,
     threshold,
     onCommit,
+    onDrag,
+    onRelease,
   }: UseCarouselSwipeOptions,
 );
 ```
@@ -265,6 +297,8 @@ Source: `packages/react-tabs/src/use-tabs-indicator.ts`
 export function useTabsIndicator(
   listRef: RefObject<HTMLDivElement | null>,
   enabled: boolean,
+  draggable: boolean,
+  link: TabsLink | null,
 );
 ```
 
@@ -280,6 +314,7 @@ export function useTabsSwipe(
 ## Source files
 
 - `packages/react-tabs/src/index.ts`
+- `packages/react-tabs/src/tabs-link.ts`
 - `packages/react-tabs/src/Tabs.css`
 - `packages/react-tabs/src/Tabs.tokens.css`
 - `packages/react-tabs/src/Tabs.tsx`

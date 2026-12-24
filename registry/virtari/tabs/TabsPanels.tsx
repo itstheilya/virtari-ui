@@ -4,6 +4,7 @@ import {
   cloneElement,
   isValidElement,
   useCallback,
+  useContext,
   useEffect,
   useLayoutEffect,
   useRef,
@@ -13,6 +14,7 @@ import {
   type ReactNode,
   type Ref,
 } from "react";
+import { TabsLinkContext, chooseTab, type TabsLink } from "./tabs-link";
 import { useCarouselSwipe } from "./use-carousel-swipe";
 
 export interface TabsPanelsProps {
@@ -71,6 +73,10 @@ export function TabsPanels({
   const trackRef = useRef<HTMLDivElement>(null);
   const [activeIndex, setActiveIndex] = useState(0);
   const [isTouch, setIsTouch] = useState(!touchOnly);
+  const link = useContext(TabsLinkContext);
+  /* While the list's indicator is dragged the track goes where it goes. */
+  const following = useRef(false);
+  const [passing, setPassing] = useState<number | null>(null);
 
   /* Clone children to add `forceMount` to the panels required by the selected
      mounting strategy, and wrap each in a slide frame. */
@@ -79,7 +85,9 @@ export function TabsPanels({
     if (!isValidElement(child)) return;
     const idx = slides.length;
     const shouldForceMount =
-      mountStrategy === "all" || Math.abs(idx - activeIndex) <= 1;
+      mountStrategy === "all" ||
+      Math.abs(idx - activeIndex) <= 1 ||
+      (passing !== null && Math.abs(idx - passing) <= 1);
     const cloned = shouldForceMount
       ? cloneElement(child as ReactElement<TabsPanelChildProps>, {
           forceMount: true,
@@ -119,7 +127,7 @@ export function TabsPanels({
       if (Number.isInteger(idx) && idx >= 0) {
         setActiveIndex((prev) => {
           if (idx === prev) return prev;
-          if (mountStrategy === "adjacent" && Math.abs(idx - prev) > 1) {
+          if (mountStrategy === "adjacent" && Math.abs(idx - prev) > 1 && !following.current) {
             const track = trackRef.current;
             if (track) track.style.transition = "none";
           }
@@ -139,77 +147,84 @@ export function TabsPanels({
     return () => mo.disconnect();
   }, [slideCount, mountStrategy]);
 
+  /* The trigger of a panel: the primitive writes its ID onto the panel. */
+  const tabOf = useCallback((index: number) => {
+    const container = containerRef.current;
+    const panel = container?.querySelector<HTMLElement>(
+      `:scope > .vds-tabs-panels-track > .vds-tabs-panels-slide[data-index="${index}"] > [role="tabpanel"]`,
+    );
+    if (!container || !panel) return null;
+    const labelled = document.getElementById(panel.getAttribute("aria-labelledby") ?? "");
+    if (labelled instanceof HTMLButtonElement) return labelled;
+
+    /* A panel labelled by something else: match the trigger by
+       `aria-controls`, then by its place in the list. */
+    const root = container.closest<HTMLElement>(".vds-tabs") ?? document.body;
+    const triggers = Array.from(
+      root.querySelector('[role="tablist"]')?.querySelectorAll<HTMLButtonElement>('[role="tab"]') ?? [],
+    );
+    return triggers.find((t) => t.getAttribute("aria-controls") === panel.id) ?? triggers[index] ?? null;
+  }, []);
+
+  useLayoutEffect(() => {
+    if (!link) return;
+    const slideOf = (tab: HTMLElement) =>
+      Array.from({ length: slideCount }, (_, i) => i).find((i) => tabOf(i) === tab);
+    const panels: TabsLink["panels"] = {
+      follow(tab, next, share) {
+        const track = trackRef.current;
+        const from = slideOf(tab);
+        const to = slideOf(next);
+        if (!track || from === undefined || to === undefined) return;
+        following.current = true;
+        const position = from + (to - from) * share;
+        const sign = getComputedStyle(track).direction === "rtl" ? 1 : -1;
+        track.style.transition = "none";
+        track.style.transform = `translateX(calc(${(sign * position).toFixed(5)} * (100% + var(--tabs-panels-gap, 0px))))`;
+        setPassing(Math.max(0, Math.min(slideCount - 1, Math.round(position))));
+      },
+      land() {
+        const track = trackRef.current;
+        if (!following.current || !track) return;
+        following.current = false;
+        setPassing(null);
+        // Already there: the CSS position takes over without its transition.
+        track.style.transform = "";
+        void track.offsetWidth;
+        track.style.transition = "";
+      },
+    };
+    link.panels = panels;
+    return () => {
+      if (link.panels === panels) link.panels = null;
+    };
+  }, [link, slideCount, tabOf]);
+
+  const pullIndicator = useCallback(
+    (position: number) => {
+      following.current = false;
+      const index = Math.max(0, Math.min(slideCount - 1, Math.floor(position)));
+      const tab = tabOf(index);
+      if (tab) link?.indicator?.pull(tab, position > index ? tabOf(index + 1) : null, position - index);
+    },
+    [link, slideCount, tabOf],
+  );
+  const releaseIndicator = useCallback(() => link?.indicator?.release(), [link]);
+
   const activateByDirection = useCallback(
     (direction: "next" | "prev") => {
-      const container = containerRef.current;
-      if (!container) return false;
       const target =
         direction === "next"
           ? Math.min(activeIndex + 1, slideCount - 1)
           : Math.max(activeIndex - 1, 0);
-      if (target === activeIndex) return false;
-
-      const targetSlide = container.querySelector<HTMLElement>(
-        `:scope > .vds-tabs-panels-track > .vds-tabs-panels-slide[data-index="${target}"]`,
-      );
-      const panel = targetSlide?.querySelector<HTMLElement>('[role="tabpanel"]');
-      if (!panel) return false;
-      const root = container.closest<HTMLElement>(".vds-tabs") ?? document.body;
-
-      /* Primary: the primitive writes the owning trigger ID onto the panel
-         via `aria-labelledby`, so we can hop straight to the exact trigger
-         without depending on selector quirks. */
-      let trigger: HTMLButtonElement | null = null;
-      const triggerId = panel.getAttribute("aria-labelledby");
-      if (triggerId) {
-        const labelledTrigger = document.getElementById(triggerId);
-        if (labelledTrigger instanceof HTMLButtonElement) {
-          trigger = labelledTrigger;
-        }
-      }
-
-      /* Secondary: match the trigger by `aria-controls` within the current
-         tabs root. */
-      if (panel.id) {
-        trigger ??= root.querySelector<HTMLButtonElement>(
-          `[role="tab"][aria-controls="${panel.id}"]`,
-        );
-      }
-
-      /* Fallback: match by index within the nearest tablist (the primitive
-         renders triggers in the same order as contents). */
-      if (!trigger) {
-        const tablist = root.querySelector('[role="tablist"]');
-        const triggers =
-          tablist?.querySelectorAll<HTMLButtonElement>('[role="tab"]');
-        trigger = triggers?.[target] ?? null;
-      }
-
+      const trigger = target === activeIndex ? null : tabOf(target);
       if (!trigger || trigger.disabled || trigger.hasAttribute("data-disabled")) {
         return false;
       }
-
-      trigger.focus({ preventScroll: true });
-      trigger.dispatchEvent(
-        new MouseEvent("mousedown", {
-          bubbles: true,
-          cancelable: true,
-          button: 0,
-          buttons: 1,
-          view: window,
-        }),
-      );
-      trigger.dispatchEvent(
-        new MouseEvent("mouseup", {
-          bubbles: true,
-          cancelable: true,
-          button: 0,
-          view: window,
-        }),
-      );
+      chooseTab(trigger);
       return true;
     },
-    [activeIndex, slideCount],
+    [activeIndex, slideCount, tabOf],
   );
 
   useCarouselSwipe(containerRef, trackRef, {
@@ -218,6 +233,8 @@ export function TabsPanels({
     slideCount,
     threshold: swipeThreshold,
     onCommit: activateByDirection,
+    onDrag: pullIndicator,
+    onRelease: releaseIndicator,
   });
 
   /* After any activeIndex change (commit from swipe, or an external tab
@@ -227,7 +244,7 @@ export function TabsPanels({
      baseline in one continuous movement. */
   useEffect(() => {
     const track = trackRef.current;
-    if (!track) return;
+    if (!track || following.current) return;
     track.style.transform = "";
     track.style.transition = "";
   }, [activeIndex]);
@@ -250,7 +267,7 @@ export function TabsPanels({
         className="vds-tabs-panels-track"
         style={
           {
-            "--tabs-panels-tx": `${-activeIndex * 100}%`,
+            "--tabs-panels-tx": `calc(${-activeIndex} * (100% + var(--tabs-panels-gap, 0px)))`,
           } as CSSProperties
         }
       >

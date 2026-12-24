@@ -9,6 +9,10 @@
     --_copy-btn-font-size: var(--vds-text-sm);
     --_copy-btn-radius:    var(--vds-radius-copy-button, var(--vds-radius-element));
     --_copy-btn-gap:       var(--vds-space-1-5);
+    --_copy-btn-bg:        transparent;
+    /* Liquid style only: a clear pane for the outline, and white press light. */
+    --_copy-btn-clear:     color-mix(in oklch, var(--vds-color-bg) calc((100% - var(--vds-control-solid-fill, 100%)) * 5), transparent);
+    --_copy-btn-light:     color-mix(in oklch, oklch(from currentColor 1 0 0 / clamp(0.08, (0.62 - l) * 4, 0.7)) min(100%, (100% - var(--vds-control-solid-fill, 100%)) * 10), var(--vds-press-light));
 
     &[data-size="2xs"] {
       --_copy-btn-padding:   var(--vds-space-0-5);

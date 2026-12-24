@@ -10,17 +10,17 @@
     --vds-pagination-button-padding-inline: var(--vds-space-3, 0.75rem);
     --vds-pagination-button-radius: var(--vds-radius-pagination-button, var(--vds-radius-element, 0.375rem));
     --vds-pagination-button-bg: transparent;
-    --vds-pagination-button-bg-hover: var(--vds-color-surface-hover, #f3f4f6);
-    --vds-pagination-button-bg-active: var(--vds-color-primary-bg, #eef2ff);
+    --vds-pagination-button-bg-hover: color-mix(in oklch, var(--vds-color-surface-hover, #f3f4f6) var(--vds-control-fill, 100%), transparent);
+    --vds-pagination-button-bg-active: color-mix(in oklch, var(--vds-color-primary-bg, #eef2ff) var(--vds-control-fill, 100%), transparent);
     --vds-pagination-button-color: var(--vds-color-text, #111827);
-    --vds-pagination-button-color-active:
-      var(--vds-color-primary-solid, #6366f1);
+    /* On see-through glass the accent leans to its text role, which reads there. */
+    --vds-pagination-button-color-active: color-mix(in oklch, var(--vds-color-primary-solid, #6366f1) calc(var(--vds-control-fill, 100%) * 2 - 100%), var(--vds-color-primary-text, #3730a3));
 
     --vds-pagination-page-button-padding-inline: var(--vds-space-2, 0.5rem);
     --vds-pagination-ellipsis-padding-inline: var(--vds-space-1-5, 0.375rem);
     --vds-pagination-info-color: var(--vds-color-text-muted, #6b7280);
     --vds-pagination-transition-duration: var(--vds-duration-fast, 100ms);
-    --vds-pagination-transition-easing: cubic-bezier(0.4, 0, 0.2, 1);
+    --vds-pagination-transition-easing: var(--vds-ease-in-out, cubic-bezier(0.4, 0, 0.2, 1));
     --vds-pagination-focus-ring-width: 2px;
     --vds-pagination-focus-ring-color: var(--vds-color-primary-solid, #6366f1);
   }

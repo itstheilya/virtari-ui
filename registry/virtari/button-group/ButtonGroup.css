@@ -62,6 +62,27 @@
 
   .vds-button-group[data-attached][data-pressed] {
     scale: 0.98;
+    transition: scale var(--vds-spring-quick-duration, 190ms) var(--vds-spring-quick, ease-out);
+  }
+
+  /* One body is one piece of glass: the group carries the blur and the rim. */
+  .vds-button-group[data-attached]:not([data-variant="ghost"], [data-variant="link"]) {
+    position: relative;
+    border-radius: var(--vds-radius-button, var(--vds-radius-element, 0.375rem));
+    -webkit-backdrop-filter: var(--vds-control-backdrop, none);
+    backdrop-filter: var(--vds-control-backdrop, none);
+  }
+  .vds-button-group[data-attached]:not([data-variant="ghost"], [data-variant="link"])::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    box-shadow: var(--vds-control-rim, 0 0 0 0 transparent);
+    pointer-events: none;
+  }
+  .vds-button-group[data-attached]:not([data-variant="ghost"], [data-variant="link"]) > .vds-button {
+    --button-backdrop: none;
+    --button-rim: 0 0 0 0 transparent;
   }
 
   @media (prefers-reduced-motion: reduce) {

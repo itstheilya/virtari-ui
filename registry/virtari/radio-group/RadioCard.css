@@ -10,9 +10,12 @@
     padding: var(--radio-card-padding-block) var(--radio-card-padding-inline);
     border: var(--radio-card-border-width) solid var(--radio-card-border-color);
     border-radius: var(--radio-card-radius);
+    --_give: var(--vds-spring-press-duration, 300ms) var(--vds-spring-press, ease-out);
     background-color: var(--radio-card-bg);
     -webkit-backdrop-filter: var(--vds-surface-backdrop, none);
     backdrop-filter: var(--vds-surface-backdrop, none);
+    /* Controls inside do not blur again. */
+    --vds-control-backdrop: none;
     color: var(--radio-card-label-color);
     cursor: pointer;
     transition:
@@ -22,20 +25,20 @@
         var(--radio-card-transition-easing),
       box-shadow var(--radio-card-transition-duration)
         var(--radio-card-transition-easing),
-      scale var(--vds-spring-press-duration, 300ms) var(--vds-spring-press, ease-out);
+      scale var(--_give);
     isolation: isolate;
   }
 
   /* ── Hover ── */
   .vds-radio-card:hover:not([data-disabled]) {
-    background-color: var(--radio-card-bg-hover);
+    background-color: color-mix(in oklch, var(--radio-card-bg-hover) var(--vds-control-fill, 100%), transparent);
     border-color: var(--radio-card-border-color-hover);
   }
 
   /* ── Press ── */
   .vds-radio-card:active:not([data-disabled]) {
     scale: 0.985;
-    transition-duration: 80ms;
+    --_give: var(--vds-spring-quick-duration, 190ms) var(--vds-spring-quick, ease-out);
     @media (prefers-reduced-motion: reduce) { scale: 1; }
   }
 
@@ -46,7 +49,7 @@
 
   /* ── Selected (derived from inner radio :has()) ── */
   .vds-radio-card:has(.vds-radio-card-input[data-state="checked"]) {
-    background-color: var(--radio-card-bg-checked);
+    background-color: color-mix(in oklch, var(--radio-card-bg-checked) var(--vds-control-fill, 100%), transparent);
     border-color: var(--radio-card-border-color-checked);
   }
 
@@ -167,7 +170,7 @@
     inline-size: var(--radio-card-icon-size);
     block-size: var(--radio-card-icon-size);
     border-radius: var(--radio-card-icon-radius);
-    background-color: var(--radio-card-icon-bg);
+    background-color: color-mix(in oklch, var(--radio-card-icon-bg) var(--vds-control-fill, 100%), transparent);
     color: var(--radio-card-icon-color);
     flex-shrink: 0;
   }

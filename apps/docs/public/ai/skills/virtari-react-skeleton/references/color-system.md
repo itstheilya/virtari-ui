@@ -73,16 +73,16 @@ Each mode answers one question differently: how does a surface separate from wha
 
 | Role | tonal | bordered | elevated | glass | liquid-glass |
 | --- | --- | --- | --- | --- | --- |
-| Canvas | 1 / 1 | 1 / 1 | 2 / 1 | 2 / 1, may carry ambient color | same as tonal |
-| Surface (card, panel) | 2 / 2 | 1 / 1 | 1 / 3 | 1 at 72% / 2 at 72%, blurred | same as tonal (content is never liquid) |
+| Canvas | 1 / 1 | 1 / 1 | 2 / 1 | 2 / 1, may carry ambient color | same as glass |
+| Surface (card, panel) | 2 / 2 | 1 / 1 | 1 / 3 | 1 at 72% / 2 at 72%, blurred | 1 at 72% / 2 at 72%, blurred |
 | Navigation (sidebar, header) | 3 / 2 | 1 / 1 | 1 / 3 | 1 at 72% / 2 at 72% | liquid: 1 at 66% / 2 at 66% |
 | Overlay (menu, popover, dialog) | 1 / 4 | 1 / 2 | 1 / 4 | thick: 1 at 82% / 2 at 82% | liquid: 1 at 66% / 2 at 66% |
-| Field fill | neutral-a3 | 1 / 1 | 1 / 2 | neutral-a3 | same as tonal |
+| Field fill | neutral-a3 | 1 / 1 | 1 / 2 | neutral-a3 | 1 at 72% / 2 at 72%, not blurred |
 | Surface border | none | step 6 | none (dark: white-a2 top highlight) | rim: white-a8 / white-a2 inner top edge, neutral-a3 outline | specular rim: white-a9 to white-a2 gradient / white-a4 to white-a1 |
 | Surface shadow | none | none | shadow-sm (dark: 3x alpha) | soft shadow-md | soft shadow-lg |
 | Overlay shadow | shadow-lg | shadow-md + step 6 border | shadow-lg | shadow-lg | shadow-xl |
-| Field 3:1 cue | bottom line neutral-a9 | full border neutral-a9 | bottom line neutral-a9 + shadow-xs | bottom line neutral-a9 | same as tonal |
-| Field hover | line neutral-a10 | border neutral-a10 | line neutral-a10 | line neutral-a10 | same as tonal |
+| Field 3:1 cue | bottom line neutral-a9 | full border neutral-a9 | bottom line neutral-a9 + shadow-xs | bottom line neutral-a9 | full border, text-muted mixed with border-interactive |
+| Field hover | line neutral-a10 | border neutral-a10 | line neutral-a10 | line neutral-a10 | border text-muted |
 
 Overlays carry a shadow in every solid mode. A transient layer floats over unknown content, and the shadow is what says so; that is about stacking, not style.
 
@@ -120,16 +120,17 @@ Overlays carry a shadow in every solid mode. A transient layer floats over unkno
 - Fallback to tonal values plus a step 6 border under `prefers-reduced-transparency: reduce`, `prefers-contrast: more`, `forced-colors: active`, and where `backdrop-filter` is unsupported.
 - Reasoning: frosted glass keeps a sense of place, but text sits over colors you do not control, so opacity has a floor that is calculated, not chosen by eye.
 
-**liquid-glass** — a floating control layer over solid content.
-- Only the functional layer is liquid: header and navigation bars, bottom nav, toolbars, floating buttons, segmented controls, menus, popovers, sheets and toasts. Content (cards, tables, forms, fields) stays tonal. This is Apple's rule: do not use Liquid Glass in the content layer.
-- Regular variant: step 1 at 66% (light), step 2 at 66% (dark), `blur(28px) saturate(180%)`, specular rim, large soft shadow. 66% is the floor at which primary text keeps 4.5:1 over any backdrop (light needs 51%, dark needs 65%).
-- Text on liquid glass is primary text (12) only. Hierarchy comes from size and weight, never from a fainter gray.
+**liquid-glass** — everything is glass, and the bars and overlays are the clearest.
+- The clear 66% fill is for the functional layer: header and navigation bars, bottom nav, toolbars, floating buttons, menus, popovers, sheets and toasts. Cards and tables use the 72% surface fill, because they carry more text. Pick `glass` or `tonal` for reading-heavy pages; Apple keeps Liquid Glass out of the content layer.
+- Controls are glass through inherited tokens: `--vds-control-fill` (55%), `--vds-control-solid-fill` (86%), `--vds-control-backdrop` and `--vds-control-rim`. They are 100% or none in every other mode, so a component mixes them into its own fill and never asks which mode is on.
+- A blurred surface sets `--vds-control-backdrop: none` for its content. Blur inside blur costs a lot and shows nothing. Fields are never blurred.
+- Regular variant: step 1 at 66% (light), step 2 at 66% (dark), `blur(20px) saturate(180%)` and a tone filter that pulls the backdrop towards the theme, specular rim, large soft shadow. 66% is the floor at which primary text keeps 4.5:1 over any backdrop (light needs 51%, dark needs 65%).
+- Muted text (11) is allowed because of the tone filter: measured in Chromium over black, white and primary, it keeps 5.8:1 or better in light and 8.0:1 or better in dark. Without the filter only primary text (12) passes.
 - Clear variant (25%) only over photos or video, for icon-only controls, with a 45% black dimming layer under it: white icons then reach 3.3:1 on a white image. Apple's 35% gives 2.4:1, which fails 3:1. No text labels on clear glass.
-- Never liquid on liquid. An overlay opening from a liquid bar is thick glass (82%).
-- Tinted elements are opaque. A primary action on a liquid bar keeps the solid primary fill and gets only the specular rim; primary at 80% over a white backdrop drops white text to about 3.5:1.
+- Tinted elements stay at 86% over the tone filter, with the specular rim. Without the filter, primary at 80% over a white backdrop drops white text to about 3.5:1.
 - One tinted liquid element per view.
 - Same fallbacks as glass; the fallback is the tonal navigation and overlay values with a step 6 border.
-- Reasoning: liquid glass makes controls feel like a separate layer that content scrolls under; it is used sparingly because every translucent control competes with the content it sits on.
+- Reasoning: a complete material that a product can choose as its look. Every translucent control competes with the content under it, so the fills have a floor and the tone filter calms what is behind.
 
 ## 4. Rules that hold in every mode
 

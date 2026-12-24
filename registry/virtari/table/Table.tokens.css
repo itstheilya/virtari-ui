@@ -11,6 +11,8 @@
     --table-border-width:     1px;
     --table-border-color:     var(--vds-color-border-muted, var(--vds-color-border, #e5e7eb));
     --table-bg:               var(--vds-color-surface, #ffffff);
+    --table-backdrop:         var(--vds-control-backdrop, none);
+    --table-rim:              var(--vds-control-rim, 0 0 0 0 transparent);
 
     /* ── Cells (padding + row height) ── */
     --table-cell-padding-block:  var(--vds-space-3, 0.75rem);
@@ -113,6 +115,8 @@
   /* plain — no outer frame, transparent bg. Dividers still paint. */
   .vds-table[data-variant="plain"] {
     --table-bg:               transparent;
+    --table-backdrop:         none;
+    --table-rim:              0 0 0 0 transparent;
     --table-border-width:     0;
     --table-radius:           0;
     --table-header-bg:        transparent;
@@ -122,6 +126,8 @@
   /* ghost — no frame, no dividers. For lean typographic tables. */
   .vds-table[data-variant="ghost"] {
     --table-bg:               transparent;
+    --table-backdrop:         none;
+    --table-rim:              0 0 0 0 transparent;
     --table-border-width:     0;
     --table-radius:           0;
     --table-header-bg:        transparent;
@@ -145,7 +151,7 @@
    * ========================================================================= */
 
   .vds-table[data-rows="striped"] .vds-table__tbody .vds-table__tr:nth-child(even) {
-    background-color: var(--table-row-bg-alt);
+    background-color: color-mix(in oklch, var(--table-row-bg-alt) var(--vds-control-fill, 100%), transparent);
   }
 
   .vds-table[data-rows="none"] {

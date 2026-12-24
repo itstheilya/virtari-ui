@@ -58,7 +58,7 @@
     appearance: none;
     flex: none;
     transition: background-color var(--date-field-transition-duration) var(--date-field-transition-easing),
-      box-shadow 180ms ease-out;
+      box-shadow var(--vds-duration-fast, 100ms) var(--vds-ease-out, ease-out);
     @media (prefers-reduced-motion: reduce) {
       transition-duration: 0s;
     }
@@ -117,10 +117,11 @@
     overflow: hidden;
     -webkit-backdrop-filter: var(--vds-overlay-backdrop, none);
     backdrop-filter: var(--vds-overlay-backdrop, none);
+    --vds-control-backdrop: none;
     transform-origin: var(--vds-popover-content-transform-origin, 50% 0);
     animation:
       vds-date-picker-open var(--vds-spring-settle-duration, 300ms) var(--vds-spring-settle, ease-out),
-      vds-date-picker-show 160ms var(--date-picker-content-transition-easing);
+      vds-date-picker-show 120ms var(--date-picker-content-transition-easing);
   }
 
   .vds-date-range-picker-content[data-size="2xs"],
@@ -237,7 +238,7 @@
     padding: var(--vds-space-3, 0.75rem);
     min-inline-size: 12rem;
     border-inline-end: 1px solid var(--vds-color-border-muted, #e5e7eb);
-    background: var(--vds-color-bg-subtle, #fafafa);
+    background: color-mix(in oklch, var(--vds-color-bg-subtle, #fafafa) var(--vds-control-fill, 100%), transparent);
   }
 
   .vds-date-range-picker[data-dir="rtl"] .vds-date-range-picker-presets {
@@ -356,7 +357,7 @@
     opacity: 1;
     transform: translateY(0);
     transition:
-      opacity var(--vds-duration-normal, 200ms) var(--vds-ease-out, ease-out),
+      opacity var(--vds-duration-fast, 100ms) var(--vds-ease-out, ease-out),
       transform var(--vds-spring-settle-duration, 300ms) var(--vds-spring-settle, ease-out);
   }
 
