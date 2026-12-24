@@ -90,7 +90,7 @@ import { expoGlass } from "@virtari-packages/native-glass";
 <VirtariProvider surfaceStyle="liquid-glass" glass={expoGlass}>
 ```
 
-It needs `expo-blur` and `expo-glass-effect` (`npx expo install expo-blur expo-glass-effect`). `glass` blurs panels, bars and overlays. `liquid-glass` makes everything glass: bars, menus and sheets take the system's Liquid Glass, cards and fields a thicker blur with the same bright edge. A blur costs the most in long lists, so measure those on your slowest device.
+It needs `expo-blur` and `expo-glass-effect` (`npx expo install expo-blur expo-glass-effect`). `glass` blurs panels, bars and overlays. `liquid-glass` makes everything glass: bars, menus and sheets take the system's Liquid Glass, cards a thicker blur with the same bright edge, and fields a translucent fill. A blur costs the most in long lists, so measure those on your slowest device.
 
 | Device | What is drawn |
 | --- | --- |

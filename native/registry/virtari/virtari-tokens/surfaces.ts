@@ -5,7 +5,9 @@ import type { palettes } from "./generated";
  * The surface modes. Each answers one question: how does a surface separate from
  * what is behind it? Tonal by lightness, bordered by line, elevated by shadow,
  * glass by blur, and liquid glass by blur with a bright rim, thinner on the bars and overlays that float.
- * The opacities are floors, calculated so text keeps its contrast over any backdrop.
+ * The opacities are floors, calculated so text keeps 4.5:1 over any backdrop: 82% for
+ * muted text, 66% for primary text alone. The web gets by with less on content, because
+ * it filters the tone of the backdrop, which no native blur can. test/glass.test.ts holds them.
  */
 type Neutral = { readonly [K in keyof typeof palettes.light.neutral]: string };
 
@@ -101,8 +103,8 @@ export function surfaceTable(scheme: ColorScheme, style: SurfaceStyle, n: Neutra
     case "glass":
       return {
         canvas: pick(n[2], n[1]),
-        surface: seeThrough("glass", 0.72, tonal.surface, shadow.md),
-        navigation: seeThrough("glass", 0.72, tonal.navigation, shadow.md),
+        surface: seeThrough("glass", 0.82, tonal.surface, shadow.md),
+        navigation: seeThrough("glass", 0.82, tonal.navigation, shadow.md),
         overlay: seeThrough("glass", 0.82, tonal.overlay, shadow.lg),
         field: tonal.field,
       };
@@ -110,11 +112,11 @@ export function surfaceTable(scheme: ColorScheme, style: SurfaceStyle, n: Neutra
       return {
         canvas: pick(n[2], n[1]),
         // Content is blurred glass with the liquid edge. The system material is for what floats above it.
-        surface: plain ? seeThrough("glass", 0.72, tonal.surface, shadow.md) : { ...seeThrough("liquid", 0.72, tonal.surface, shadow.md), kind: "glass" },
-        // The web filters the backdrop's tone and gets by with 66%. No native blur can, so text needs 72%.
-        navigation: seeThrough("liquid", 0.72, tonal.navigation, shadow.lg),
-        overlay: seeThrough("liquid", 0.72, tonal.overlay, shadow.xl),
-        field: plain ? tonal.field : { fill: alpha(pick(n[1], n[2]), 0.72), cue: "border", line: n.a9, lineHover: n.a10, shadow: null },
+        surface: plain ? seeThrough("glass", 0.82, tonal.surface, shadow.md) : { ...seeThrough("liquid", 0.82, tonal.surface, shadow.md), kind: "glass" },
+        // Thin, so `Surface` allows only primary ink on it.
+        navigation: seeThrough("liquid", 0.66, tonal.navigation, shadow.lg),
+        overlay: seeThrough("liquid", 0.66, tonal.overlay, shadow.xl),
+        field: plain ? tonal.field : { fill: alpha(pick(n[1], n[2]), 0.82), cue: "border", line: n.a9, lineHover: n.a10, shadow: null },
       };
     default:
       return tonal;
