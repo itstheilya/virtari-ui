@@ -23158,6 +23158,696 @@
       "skill": "ai/skills/virtari-native-carousel/SKILL.md"
     },
     {
+      "id": "native-charts",
+      "name": "@virtari-packages/native-charts",
+      "version": "0.1.0",
+      "platform": "react-native",
+      "category": "data",
+      "description": "Nineteen charts drawn with Skia: lines, bars, shares, flows, grids and live data, with the same props and look as the web pack.",
+      "exports": {
+        ".": "./src/index.ts",
+        "./package.json": "./package.json"
+      },
+      "publicSymbols": [
+        {
+          "name": "LineChart",
+          "kind": "export",
+          "entrypoint": "@virtari-packages/native-charts",
+          "sourceId": "native/packages/native-charts/src/index.ts"
+        },
+        {
+          "name": "LineChartProps",
+          "kind": "type",
+          "entrypoint": "@virtari-packages/native-charts",
+          "sourceId": "native/packages/native-charts/src/index.ts"
+        },
+        {
+          "name": "ChartCurve",
+          "kind": "type",
+          "entrypoint": "@virtari-packages/native-charts",
+          "sourceId": "native/packages/native-charts/src/index.ts"
+        },
+        {
+          "name": "ChartForecast",
+          "kind": "type",
+          "entrypoint": "@virtari-packages/native-charts",
+          "sourceId": "native/packages/native-charts/src/index.ts"
+        },
+        {
+          "name": "AreaChart",
+          "kind": "export",
+          "entrypoint": "@virtari-packages/native-charts",
+          "sourceId": "native/packages/native-charts/src/index.ts"
+        },
+        {
+          "name": "AreaChartProps",
+          "kind": "type",
+          "entrypoint": "@virtari-packages/native-charts",
+          "sourceId": "native/packages/native-charts/src/index.ts"
+        },
+        {
+          "name": "BarChart",
+          "kind": "export",
+          "entrypoint": "@virtari-packages/native-charts",
+          "sourceId": "native/packages/native-charts/src/index.ts"
+        },
+        {
+          "name": "BarChartProps",
+          "kind": "type",
+          "entrypoint": "@virtari-packages/native-charts",
+          "sourceId": "native/packages/native-charts/src/index.ts"
+        },
+        {
+          "name": "RangeChart",
+          "kind": "export",
+          "entrypoint": "@virtari-packages/native-charts",
+          "sourceId": "native/packages/native-charts/src/index.ts"
+        },
+        {
+          "name": "RangeChartProps",
+          "kind": "type",
+          "entrypoint": "@virtari-packages/native-charts",
+          "sourceId": "native/packages/native-charts/src/index.ts"
+        },
+        {
+          "name": "WaterfallChart",
+          "kind": "export",
+          "entrypoint": "@virtari-packages/native-charts",
+          "sourceId": "native/packages/native-charts/src/index.ts"
+        },
+        {
+          "name": "WaterfallChartProps",
+          "kind": "type",
+          "entrypoint": "@virtari-packages/native-charts",
+          "sourceId": "native/packages/native-charts/src/index.ts"
+        },
+        {
+          "name": "CandlestickChart",
+          "kind": "export",
+          "entrypoint": "@virtari-packages/native-charts",
+          "sourceId": "native/packages/native-charts/src/index.ts"
+        },
+        {
+          "name": "CandlestickChartProps",
+          "kind": "type",
+          "entrypoint": "@virtari-packages/native-charts",
+          "sourceId": "native/packages/native-charts/src/index.ts"
+        },
+        {
+          "name": "ScatterChart",
+          "kind": "export",
+          "entrypoint": "@virtari-packages/native-charts",
+          "sourceId": "native/packages/native-charts/src/index.ts"
+        },
+        {
+          "name": "ScatterChartProps",
+          "kind": "type",
+          "entrypoint": "@virtari-packages/native-charts",
+          "sourceId": "native/packages/native-charts/src/index.ts"
+        },
+        {
+          "name": "LiveChart",
+          "kind": "export",
+          "entrypoint": "@virtari-packages/native-charts",
+          "sourceId": "native/packages/native-charts/src/index.ts"
+        },
+        {
+          "name": "LiveChartProps",
+          "kind": "type",
+          "entrypoint": "@virtari-packages/native-charts",
+          "sourceId": "native/packages/native-charts/src/index.ts"
+        },
+        {
+          "name": "Sparkline",
+          "kind": "export",
+          "entrypoint": "@virtari-packages/native-charts",
+          "sourceId": "native/packages/native-charts/src/index.ts"
+        },
+        {
+          "name": "SparklineProps",
+          "kind": "type",
+          "entrypoint": "@virtari-packages/native-charts",
+          "sourceId": "native/packages/native-charts/src/index.ts"
+        },
+        {
+          "name": "DonutChart",
+          "kind": "export",
+          "entrypoint": "@virtari-packages/native-charts",
+          "sourceId": "native/packages/native-charts/src/index.ts"
+        },
+        {
+          "name": "DonutChartProps",
+          "kind": "type",
+          "entrypoint": "@virtari-packages/native-charts",
+          "sourceId": "native/packages/native-charts/src/index.ts"
+        },
+        {
+          "name": "RingChart",
+          "kind": "export",
+          "entrypoint": "@virtari-packages/native-charts",
+          "sourceId": "native/packages/native-charts/src/index.ts"
+        },
+        {
+          "name": "RingChartProps",
+          "kind": "type",
+          "entrypoint": "@virtari-packages/native-charts",
+          "sourceId": "native/packages/native-charts/src/index.ts"
+        },
+        {
+          "name": "GaugeChart",
+          "kind": "export",
+          "entrypoint": "@virtari-packages/native-charts",
+          "sourceId": "native/packages/native-charts/src/index.ts"
+        },
+        {
+          "name": "GaugeChartProps",
+          "kind": "type",
+          "entrypoint": "@virtari-packages/native-charts",
+          "sourceId": "native/packages/native-charts/src/index.ts"
+        },
+        {
+          "name": "GaugeZone",
+          "kind": "type",
+          "entrypoint": "@virtari-packages/native-charts",
+          "sourceId": "native/packages/native-charts/src/index.ts"
+        },
+        {
+          "name": "RadarChart",
+          "kind": "export",
+          "entrypoint": "@virtari-packages/native-charts",
+          "sourceId": "native/packages/native-charts/src/index.ts"
+        },
+        {
+          "name": "RadarChartProps",
+          "kind": "type",
+          "entrypoint": "@virtari-packages/native-charts",
+          "sourceId": "native/packages/native-charts/src/index.ts"
+        },
+        {
+          "name": "FunnelChart",
+          "kind": "export",
+          "entrypoint": "@virtari-packages/native-charts",
+          "sourceId": "native/packages/native-charts/src/index.ts"
+        },
+        {
+          "name": "FunnelChartProps",
+          "kind": "type",
+          "entrypoint": "@virtari-packages/native-charts",
+          "sourceId": "native/packages/native-charts/src/index.ts"
+        },
+        {
+          "name": "SankeyChart",
+          "kind": "export",
+          "entrypoint": "@virtari-packages/native-charts",
+          "sourceId": "native/packages/native-charts/src/index.ts"
+        },
+        {
+          "name": "SankeyChartProps",
+          "kind": "type",
+          "entrypoint": "@virtari-packages/native-charts",
+          "sourceId": "native/packages/native-charts/src/index.ts"
+        },
+        {
+          "name": "TreemapChart",
+          "kind": "export",
+          "entrypoint": "@virtari-packages/native-charts",
+          "sourceId": "native/packages/native-charts/src/index.ts"
+        },
+        {
+          "name": "TreemapChartProps",
+          "kind": "type",
+          "entrypoint": "@virtari-packages/native-charts",
+          "sourceId": "native/packages/native-charts/src/index.ts"
+        },
+        {
+          "name": "HeatmapChart",
+          "kind": "export",
+          "entrypoint": "@virtari-packages/native-charts",
+          "sourceId": "native/packages/native-charts/src/index.ts"
+        },
+        {
+          "name": "HeatmapChartProps",
+          "kind": "type",
+          "entrypoint": "@virtari-packages/native-charts",
+          "sourceId": "native/packages/native-charts/src/index.ts"
+        },
+        {
+          "name": "StatusChart",
+          "kind": "export",
+          "entrypoint": "@virtari-packages/native-charts",
+          "sourceId": "native/packages/native-charts/src/index.ts"
+        },
+        {
+          "name": "StatusChartProps",
+          "kind": "type",
+          "entrypoint": "@virtari-packages/native-charts",
+          "sourceId": "native/packages/native-charts/src/index.ts"
+        },
+        {
+          "name": "StatusPoint",
+          "kind": "type",
+          "entrypoint": "@virtari-packages/native-charts",
+          "sourceId": "native/packages/native-charts/src/index.ts"
+        },
+        {
+          "name": "StatusLevel",
+          "kind": "type",
+          "entrypoint": "@virtari-packages/native-charts",
+          "sourceId": "native/packages/native-charts/src/index.ts"
+        },
+        {
+          "name": "RankChart",
+          "kind": "export",
+          "entrypoint": "@virtari-packages/native-charts",
+          "sourceId": "native/packages/native-charts/src/index.ts"
+        },
+        {
+          "name": "RankChartProps",
+          "kind": "type",
+          "entrypoint": "@virtari-packages/native-charts",
+          "sourceId": "native/packages/native-charts/src/index.ts"
+        },
+        {
+          "name": "RankItem",
+          "kind": "type",
+          "entrypoint": "@virtari-packages/native-charts",
+          "sourceId": "native/packages/native-charts/src/index.ts"
+        },
+        {
+          "name": "ChartCard",
+          "kind": "export",
+          "entrypoint": "@virtari-packages/native-charts",
+          "sourceId": "native/packages/native-charts/src/index.ts"
+        },
+        {
+          "name": "ChartCardProps",
+          "kind": "type",
+          "entrypoint": "@virtari-packages/native-charts",
+          "sourceId": "native/packages/native-charts/src/index.ts"
+        },
+        {
+          "name": "ChartValue",
+          "kind": "export",
+          "entrypoint": "@virtari-packages/native-charts",
+          "sourceId": "native/packages/native-charts/src/index.ts"
+        },
+        {
+          "name": "ChartDelta",
+          "kind": "export",
+          "entrypoint": "@virtari-packages/native-charts",
+          "sourceId": "native/packages/native-charts/src/index.ts"
+        },
+        {
+          "name": "ChartValueProps",
+          "kind": "type",
+          "entrypoint": "@virtari-packages/native-charts",
+          "sourceId": "native/packages/native-charts/src/index.ts"
+        },
+        {
+          "name": "ChartDeltaProps",
+          "kind": "type",
+          "entrypoint": "@virtari-packages/native-charts",
+          "sourceId": "native/packages/native-charts/src/index.ts"
+        },
+        {
+          "name": "chartColor",
+          "kind": "export",
+          "entrypoint": "@virtari-packages/native-charts",
+          "sourceId": "native/packages/native-charts/src/index.ts"
+        },
+        {
+          "name": "ActivePoint",
+          "kind": "type",
+          "entrypoint": "@virtari-packages/native-charts",
+          "sourceId": "native/packages/native-charts/src/index.ts"
+        },
+        {
+          "name": "ChartBaseProps",
+          "kind": "type",
+          "entrypoint": "@virtari-packages/native-charts",
+          "sourceId": "native/packages/native-charts/src/index.ts"
+        },
+        {
+          "name": "AxisOptions",
+          "kind": "type",
+          "entrypoint": "@virtari-packages/native-charts",
+          "sourceId": "native/packages/native-charts/src/index.ts"
+        },
+        {
+          "name": "ChartGoal",
+          "kind": "type",
+          "entrypoint": "@virtari-packages/native-charts",
+          "sourceId": "native/packages/native-charts/src/index.ts"
+        },
+        {
+          "name": "BarVariant",
+          "kind": "type",
+          "entrypoint": "@virtari-packages/native-charts",
+          "sourceId": "native/packages/native-charts/src/index.ts"
+        },
+        {
+          "name": "toCalendar",
+          "kind": "export",
+          "entrypoint": "@virtari-packages/native-charts",
+          "sourceId": "native/packages/native-charts/src/index.ts"
+        },
+        {
+          "name": "CalendarDay",
+          "kind": "type",
+          "entrypoint": "@virtari-packages/native-charts",
+          "sourceId": "native/packages/native-charts/src/index.ts"
+        },
+        {
+          "name": "ChartColor",
+          "kind": "type",
+          "entrypoint": "@virtari-packages/native-charts",
+          "sourceId": "native/packages/native-charts/src/index.ts"
+        },
+        {
+          "name": "ChartFormat",
+          "kind": "type",
+          "entrypoint": "@virtari-packages/native-charts",
+          "sourceId": "native/packages/native-charts/src/index.ts"
+        },
+        {
+          "name": "ChartRow",
+          "kind": "type",
+          "entrypoint": "@virtari-packages/native-charts",
+          "sourceId": "native/packages/native-charts/src/index.ts"
+        },
+        {
+          "name": "ChartSeries",
+          "kind": "type",
+          "entrypoint": "@virtari-packages/native-charts",
+          "sourceId": "native/packages/native-charts/src/index.ts"
+        },
+        {
+          "name": "ChartSlice",
+          "kind": "type",
+          "entrypoint": "@virtari-packages/native-charts",
+          "sourceId": "native/packages/native-charts/src/index.ts"
+        },
+        {
+          "name": "HeatCell",
+          "kind": "type",
+          "entrypoint": "@virtari-packages/native-charts",
+          "sourceId": "native/packages/native-charts/src/index.ts"
+        },
+        {
+          "name": "SankeyLinkInput",
+          "kind": "type",
+          "entrypoint": "@virtari-packages/native-charts",
+          "sourceId": "native/packages/native-charts/src/index.ts"
+        },
+        {
+          "name": "SankeyNodeInput",
+          "kind": "type",
+          "entrypoint": "@virtari-packages/native-charts",
+          "sourceId": "native/packages/native-charts/src/index.ts"
+        }
+      ],
+      "externalReexports": [],
+      "sourceIds": [
+        "native/packages/native-charts/src/AreaChart.tsx",
+        "native/packages/native-charts/src/BarChart.tsx",
+        "native/packages/native-charts/src/CandlestickChart.tsx",
+        "native/packages/native-charts/src/CartesianPlot.tsx",
+        "native/packages/native-charts/src/CenterValue.tsx",
+        "native/packages/native-charts/src/ChartCard.tsx",
+        "native/packages/native-charts/src/ChartFrame.tsx",
+        "native/packages/native-charts/src/Charts.tokens.ts",
+        "native/packages/native-charts/src/ChartTooltip.tsx",
+        "native/packages/native-charts/src/ChartValue.tsx",
+        "native/packages/native-charts/src/color.ts",
+        "native/packages/native-charts/src/context.ts",
+        "native/packages/native-charts/src/DonutChart.tsx",
+        "native/packages/native-charts/src/FunnelChart.tsx",
+        "native/packages/native-charts/src/GaugeChart.tsx",
+        "native/packages/native-charts/src/HeatmapChart.tsx",
+        "native/packages/native-charts/src/index.ts",
+        "native/packages/native-charts/src/LineChart.tsx",
+        "native/packages/native-charts/src/LiveChart.tsx",
+        "native/packages/native-charts/src/MarkPlot.tsx",
+        "native/packages/native-charts/src/marks.tsx",
+        "native/packages/native-charts/src/motion.ts",
+        "native/packages/native-charts/src/RadarChart.tsx",
+        "native/packages/native-charts/src/RangeChart.tsx",
+        "native/packages/native-charts/src/RankChart.tsx",
+        "native/packages/native-charts/src/RingChart.tsx",
+        "native/packages/native-charts/src/SankeyChart.tsx",
+        "native/packages/native-charts/src/ScatterChart.tsx",
+        "native/packages/native-charts/src/shapes.ts",
+        "native/packages/native-charts/src/Sparkline.tsx",
+        "native/packages/native-charts/src/StatusChart.tsx",
+        "native/packages/native-charts/src/ticks.ts",
+        "native/packages/native-charts/src/TreemapChart.tsx",
+        "native/packages/native-charts/src/WaterfallChart.tsx",
+        "native/packages/native-charts/package.json"
+      ],
+      "exampleIds": [],
+      "guidance": [
+        "Pick by question. Change over time: LineChart, AreaChart or RangeChart. Comparison: BarChart or RankChart. Share of a whole: DonutChart, or TreemapChart past six parts. Progress: RingChart or GaugeChart. Steps that lose people: FunnelChart. Movement between places: SankeyChart. Patterns by day or hour: HeatmapChart. Uptime: StatusChart.",
+        "Wrap a chart in ChartCard. Its title names the chart for a screen reader, its headline follows the finger, and it adds the table view. Outside a card, pass label.",
+        "A complete chart: <ChartCard title=\"Revenue\" value={87900} change={0.18} format={{ currency: \"USD\" }}><LineChart data={rows} x=\"month\" series={[{ key: \"revenue\", label: \"This year\" }, { key: \"previous\", label: \"Last year\", color: \"neutral\", dashed: true }]} format={{ currency: \"USD\", notation: \"compact\" }} measure /></ChartCard>.",
+        "Rows are plain objects and series pick fields by key. The props and data are the same as in react-charts, so one data hook can feed both.",
+        "Pass format and locale instead of writing numbers yourself. The axis, tooltip, headline, table and screen reader text all follow them.",
+        "A sideways drag reads the chart, an upward drag scrolls the page and a tap keeps the reading. With measure, two fingers compare two points of a LineChart. A tap on the legend hides a series and a long press shows it alone.",
+        "Leave color out so series take the palette in order, and use \"neutral\" for a comparison line or the remaining slice. Colors come from the theme in light, dark and OLED.",
+        "Change the data and the marks move to it on the UI thread. Do not remount a chart with a new key to update it.",
+        "Install react-native-skia, victory-native, d3-hierarchy, d3-sankey, react-native-reanimated and react-native-gesture-handler. In an Expo web build, load CanvasKit with LoadSkiaWeb before the first chart is imported."
+      ],
+      "pitfalls": [
+        "Do not mount dozens of charts at once. Each one holds a canvas, so put a long dashboard in a FlatList or in groups. Browsers stop at about 16 canvases.",
+        "Do not put a chart in a horizontal ScrollView. Both want the sideways drag.",
+        "Do not use color as the only difference between series. Name them, and use dashed for a forecast or an earlier period.",
+        "Do not pass labels in English and leave the rest translated. Built-in words are props: names on StatusChart, labels on the others and tableToggle on ChartCard."
+      ],
+      "related": [
+        "native-card",
+        "native-text",
+        "native-segmented-control"
+      ],
+      "skill": "ai/skills/virtari-native-charts/SKILL.md"
+    },
+    {
+      "id": "native-charts-core",
+      "name": "@virtari-packages/native-charts-core",
+      "version": "0.1.0",
+      "platform": "react-native",
+      "category": "foundation",
+      "description": "Chart types, number formats, springs, mark sizes and path geometry, the same as on the web.",
+      "exports": {
+        ".": "./src/index.ts",
+        "./package.json": "./package.json"
+      },
+      "publicSymbols": [
+        {
+          "name": "ChartColor",
+          "kind": "type",
+          "entrypoint": "@virtari-packages/native-charts-core",
+          "sourceId": "native/packages/native-charts-core/src/types.ts"
+        },
+        {
+          "name": "ChartSeries",
+          "kind": "type",
+          "entrypoint": "@virtari-packages/native-charts-core",
+          "sourceId": "native/packages/native-charts-core/src/types.ts"
+        },
+        {
+          "name": "ChartFormat",
+          "kind": "type",
+          "entrypoint": "@virtari-packages/native-charts-core",
+          "sourceId": "native/packages/native-charts-core/src/types.ts"
+        },
+        {
+          "name": "ChartRow",
+          "kind": "type",
+          "entrypoint": "@virtari-packages/native-charts-core",
+          "sourceId": "native/packages/native-charts-core/src/types.ts"
+        },
+        {
+          "name": "ChartSlice",
+          "kind": "type",
+          "entrypoint": "@virtari-packages/native-charts-core",
+          "sourceId": "native/packages/native-charts-core/src/types.ts"
+        },
+        {
+          "name": "SankeyNodeInput",
+          "kind": "type",
+          "entrypoint": "@virtari-packages/native-charts-core",
+          "sourceId": "native/packages/native-charts-core/src/types.ts"
+        },
+        {
+          "name": "SankeyLinkInput",
+          "kind": "type",
+          "entrypoint": "@virtari-packages/native-charts-core",
+          "sourceId": "native/packages/native-charts-core/src/types.ts"
+        },
+        {
+          "name": "ChartSpring",
+          "kind": "type",
+          "entrypoint": "@virtari-packages/native-charts-core",
+          "sourceId": "native/packages/native-charts-core/src/motion.ts"
+        },
+        {
+          "name": "springEase",
+          "kind": "export",
+          "entrypoint": "@virtari-packages/native-charts-core",
+          "sourceId": "native/packages/native-charts-core/src/motion.ts"
+        },
+        {
+          "name": "staggered",
+          "kind": "export",
+          "entrypoint": "@virtari-packages/native-charts-core",
+          "sourceId": "native/packages/native-charts-core/src/motion.ts"
+        },
+        {
+          "name": "CHART_MOTION",
+          "kind": "export",
+          "entrypoint": "@virtari-packages/native-charts-core",
+          "sourceId": "native/packages/native-charts-core/src/motion.ts"
+        },
+        {
+          "name": "mix",
+          "kind": "export",
+          "entrypoint": "@virtari-packages/native-charts-core",
+          "sourceId": "native/packages/native-charts-core/src/motion.ts"
+        },
+        {
+          "name": "createFormatter",
+          "kind": "export",
+          "entrypoint": "@virtari-packages/native-charts-core",
+          "sourceId": "native/packages/native-charts-core/src/format.ts"
+        },
+        {
+          "name": "seriesLabel",
+          "kind": "export",
+          "entrypoint": "@virtari-packages/native-charts-core",
+          "sourceId": "native/packages/native-charts-core/src/format.ts"
+        },
+        {
+          "name": "relativeChange",
+          "kind": "export",
+          "entrypoint": "@virtari-packages/native-charts-core",
+          "sourceId": "native/packages/native-charts-core/src/format.ts"
+        },
+        {
+          "name": "formatChange",
+          "kind": "export",
+          "entrypoint": "@virtari-packages/native-charts-core",
+          "sourceId": "native/packages/native-charts-core/src/format.ts"
+        },
+        {
+          "name": "toNumber",
+          "kind": "export",
+          "entrypoint": "@virtari-packages/native-charts-core",
+          "sourceId": "native/packages/native-charts-core/src/format.ts"
+        },
+        {
+          "name": "CHART_MARKS",
+          "kind": "export",
+          "entrypoint": "@virtari-packages/native-charts-core",
+          "sourceId": "native/packages/native-charts-core/src/geometry.ts"
+        },
+        {
+          "name": "Corners",
+          "kind": "type",
+          "entrypoint": "@virtari-packages/native-charts-core",
+          "sourceId": "native/packages/native-charts-core/src/geometry.ts"
+        },
+        {
+          "name": "roundedRect",
+          "kind": "export",
+          "entrypoint": "@virtari-packages/native-charts-core",
+          "sourceId": "native/packages/native-charts-core/src/geometry.ts"
+        },
+        {
+          "name": "WaterfallStep",
+          "kind": "type",
+          "entrypoint": "@virtari-packages/native-charts-core",
+          "sourceId": "native/packages/native-charts-core/src/geometry.ts"
+        },
+        {
+          "name": "toWaterfall",
+          "kind": "export",
+          "entrypoint": "@virtari-packages/native-charts-core",
+          "sourceId": "native/packages/native-charts-core/src/geometry.ts"
+        },
+        {
+          "name": "heatLevel",
+          "kind": "export",
+          "entrypoint": "@virtari-packages/native-charts-core",
+          "sourceId": "native/packages/native-charts-core/src/geometry.ts"
+        },
+        {
+          "name": "funnelPath",
+          "kind": "export",
+          "entrypoint": "@virtari-packages/native-charts-core",
+          "sourceId": "native/packages/native-charts-core/src/geometry.ts"
+        },
+        {
+          "name": "polar",
+          "kind": "export",
+          "entrypoint": "@virtari-packages/native-charts-core",
+          "sourceId": "native/packages/native-charts-core/src/geometry.ts"
+        },
+        {
+          "name": "resolveSankey",
+          "kind": "export",
+          "entrypoint": "@virtari-packages/native-charts-core",
+          "sourceId": "native/packages/native-charts-core/src/geometry.ts"
+        },
+        {
+          "name": "HeatCell",
+          "kind": "type",
+          "entrypoint": "@virtari-packages/native-charts-core",
+          "sourceId": "native/packages/native-charts-core/src/geometry.ts"
+        },
+        {
+          "name": "CalendarDay",
+          "kind": "type",
+          "entrypoint": "@virtari-packages/native-charts-core",
+          "sourceId": "native/packages/native-charts-core/src/geometry.ts"
+        },
+        {
+          "name": "toCalendar",
+          "kind": "export",
+          "entrypoint": "@virtari-packages/native-charts-core",
+          "sourceId": "native/packages/native-charts-core/src/geometry.ts"
+        },
+        {
+          "name": "describeSeries",
+          "kind": "export",
+          "entrypoint": "@virtari-packages/native-charts-core",
+          "sourceId": "native/packages/native-charts-core/src/describe.ts"
+        }
+      ],
+      "externalReexports": [],
+      "sourceIds": [
+        "native/packages/native-charts-core/src/describe.ts",
+        "native/packages/native-charts-core/src/format.ts",
+        "native/packages/native-charts-core/src/geometry.ts",
+        "native/packages/native-charts-core/src/index.ts",
+        "native/packages/native-charts-core/src/motion.ts",
+        "native/packages/native-charts-core/src/types.ts",
+        "native/packages/native-charts-core/package.json"
+      ],
+      "exampleIds": [],
+      "guidance": [
+        "Apps rarely import this package. native-charts re-exports what a screen needs.",
+        "Use toCalendar to turn dated values into the rows, columns and cells of HeatmapChart.",
+        "For a chart of your own, take sizes from CHART_MARKS, durations from CHART_MOTION and easing from springEase so it matches the others."
+      ],
+      "pitfalls": [
+        "The source is copied from packages/charts-core of the web workspace. Change it there and run node scripts/build-charts-core.mjs."
+      ],
+      "related": [
+        "native-charts",
+        "native-tokens"
+      ],
+      "skill": "ai/skills/virtari-native-charts-core/SKILL.md"
+    },
+    {
       "id": "native-checkbox",
       "name": "@virtari-packages/native-checkbox",
       "version": "0.1.0",
@@ -192163,6 +192853,19 @@
       ]
     },
     {
+      "id": "native-charts/page",
+      "title": "native-charts page",
+      "page": "native-charts",
+      "packageIds": [],
+      "sourceId": "native/apps/example/src/pages/ChartsPage.tsx",
+      "startLine": 1,
+      "endLine": 6,
+      "code": null,
+      "imports": [
+        "import { SkiaReady } from \"../SkiaReady\";"
+      ]
+    },
+    {
       "id": "native-checkbox/1",
       "title": "Sizes and states",
       "page": "native-checkbox",
@@ -199515,6 +200218,12 @@
       "kind": "tsx"
     },
     {
+      "id": "native/apps/example/src/pages/ChartsPage.tsx",
+      "sha256": "5c4f1be373e70c179b68b3555038c8eb260cb2dd8ac289626514601611e103ef",
+      "bytes": 147,
+      "kind": "tsx"
+    },
+    {
       "id": "native/apps/example/src/pages/CheckboxPage.tsx",
       "sha256": "408c7043f94b21696fe63db6158dbf5059cd289583e25dfab43cee3f3a97634c",
       "bytes": 4172,
@@ -200142,6 +200851,258 @@
       "id": "native/packages/native-carousel/src/index.ts",
       "sha256": "c142f57ad5bce3411c81198c696028028fe92cf4e51a57b962dcaa492be6c23f",
       "bytes": 290,
+      "kind": "ts"
+    },
+    {
+      "id": "native/packages/native-charts-core/package.json",
+      "sha256": "9784344f694c9ede8e9fb5a4eb0f9c5583251e849950e6cfc403dc03c018f21e",
+      "bytes": 1066,
+      "kind": "json"
+    },
+    {
+      "id": "native/packages/native-charts-core/src/describe.ts",
+      "sha256": "61ad05b45a22f6d998a173ac4e6cdc4faf31738439a201b63b3eab169b1117cf",
+      "bytes": 1075,
+      "kind": "ts"
+    },
+    {
+      "id": "native/packages/native-charts-core/src/format.ts",
+      "sha256": "21905a47b368cbccec5658df3720a9e2a112cac5a11010c57a6d43d044583fd2",
+      "bytes": 1559,
+      "kind": "ts"
+    },
+    {
+      "id": "native/packages/native-charts-core/src/geometry.ts",
+      "sha256": "a73f1245c717037d217df1eefca6309206934005b734dfade898db2f3d68e175",
+      "bytes": 6142,
+      "kind": "ts"
+    },
+    {
+      "id": "native/packages/native-charts-core/src/index.ts",
+      "sha256": "26cd1f37463580e4dbf007fda3f548595bbf3acc9590839240e6c9bf74b7a071",
+      "bytes": 193,
+      "kind": "ts"
+    },
+    {
+      "id": "native/packages/native-charts-core/src/motion.ts",
+      "sha256": "726c1cb425d466c694a5c5187f5e20b26199a88b61de1ca8f80f359941e8a250",
+      "bytes": 1636,
+      "kind": "ts"
+    },
+    {
+      "id": "native/packages/native-charts-core/src/types.ts",
+      "sha256": "12e1c5184656718f6f20185cb78459885095dd50c8dbaf99f632abc29c951f12",
+      "bytes": 1143,
+      "kind": "ts"
+    },
+    {
+      "id": "native/packages/native-charts/package.json",
+      "sha256": "a0d2a604a877f1842ae57ff05d73d807d73950eb1d99f302e8c5a6e0b66e8fe9",
+      "bytes": 1847,
+      "kind": "json"
+    },
+    {
+      "id": "native/packages/native-charts/src/AreaChart.tsx",
+      "sha256": "441d90ed62394cba3b5135be81105a7f815ba11cce3b9a065b2cf31227052d9c",
+      "bytes": 4073,
+      "kind": "tsx"
+    },
+    {
+      "id": "native/packages/native-charts/src/BarChart.tsx",
+      "sha256": "6ce0363aba9f933ab8f25913ea5539a3efb6042ab540c9de2b7d5e9698d27e71",
+      "bytes": 7057,
+      "kind": "tsx"
+    },
+    {
+      "id": "native/packages/native-charts/src/CandlestickChart.tsx",
+      "sha256": "863734d4d1ac87afd1e7ab57fcf019b96f768cb7216ff3030b37648a767a7e76",
+      "bytes": 4712,
+      "kind": "tsx"
+    },
+    {
+      "id": "native/packages/native-charts/src/CartesianPlot.tsx",
+      "sha256": "0055e2bda97adf115d3763ce9c7e48f72d3cf0b8bb198f29f6be8d2327d05c97",
+      "bytes": 25530,
+      "kind": "tsx"
+    },
+    {
+      "id": "native/packages/native-charts/src/CenterValue.tsx",
+      "sha256": "4430525f15678826751f2d749137317a478da12aa88a0894beb2c2e400351844",
+      "bytes": 974,
+      "kind": "tsx"
+    },
+    {
+      "id": "native/packages/native-charts/src/ChartCard.tsx",
+      "sha256": "baec95ef9d8ce34a988e665c85ab85d5ede69a0e363cfcac4532d6a766ad4f86",
+      "bytes": 3976,
+      "kind": "tsx"
+    },
+    {
+      "id": "native/packages/native-charts/src/ChartFrame.tsx",
+      "sha256": "9379edfc990a9da1fd7ad0f71b7dc0f4446da2f68fcc0870f6e11ea19163fc4d",
+      "bytes": 8523,
+      "kind": "tsx"
+    },
+    {
+      "id": "native/packages/native-charts/src/ChartTooltip.tsx",
+      "sha256": "cfdd0bb3a07f24864de3dffa3c2a176699d3c5e39730e3484834d14d4912827c",
+      "bytes": 3795,
+      "kind": "tsx"
+    },
+    {
+      "id": "native/packages/native-charts/src/ChartValue.tsx",
+      "sha256": "035c652ac2a4ce9164725049bc261c03a44548267225c5e14cc785a1403d8eb1",
+      "bytes": 4007,
+      "kind": "tsx"
+    },
+    {
+      "id": "native/packages/native-charts/src/Charts.tokens.ts",
+      "sha256": "3396bbafd16014b3fa08151391c890c6518a54128c2d5b064262fd8ce2b089b5",
+      "bytes": 6395,
+      "kind": "ts"
+    },
+    {
+      "id": "native/packages/native-charts/src/DonutChart.tsx",
+      "sha256": "e7d9071bb55094681910b7b7c76a2f82b164d9b17dcdfba17eab8fe90358807b",
+      "bytes": 7346,
+      "kind": "tsx"
+    },
+    {
+      "id": "native/packages/native-charts/src/FunnelChart.tsx",
+      "sha256": "82388109a45ab5e5727a68dfd5a93d0c240d644edd0a7598418095adb8b13d38",
+      "bytes": 7682,
+      "kind": "tsx"
+    },
+    {
+      "id": "native/packages/native-charts/src/GaugeChart.tsx",
+      "sha256": "894745e71d61d8dd4a9e13bb0fbf88bb78457557676d4842ecade290a2d6321d",
+      "bytes": 5709,
+      "kind": "tsx"
+    },
+    {
+      "id": "native/packages/native-charts/src/HeatmapChart.tsx",
+      "sha256": "e0150006586ebb61db821b0186910677cbb74d222848bb66376e9673046c0dab",
+      "bytes": 11306,
+      "kind": "tsx"
+    },
+    {
+      "id": "native/packages/native-charts/src/LineChart.tsx",
+      "sha256": "72179f9f0f8eb7b6720c729b96822ce02d3a82f6b960fa88754f9003233eba69",
+      "bytes": 4625,
+      "kind": "tsx"
+    },
+    {
+      "id": "native/packages/native-charts/src/LiveChart.tsx",
+      "sha256": "cf67e4328d626c1c0b96d9f33a71183b1f602fa4ff58d9990bf41f40986beb90",
+      "bytes": 7857,
+      "kind": "tsx"
+    },
+    {
+      "id": "native/packages/native-charts/src/MarkPlot.tsx",
+      "sha256": "d4ec784561b01a4aa1ba684f336a7f06a1df023629f3a8dfece67808123dd0b3",
+      "bytes": 4731,
+      "kind": "tsx"
+    },
+    {
+      "id": "native/packages/native-charts/src/RadarChart.tsx",
+      "sha256": "54d16c9a3a9ab38d3d97aa9814f1aaf034e3a6c88fe37fcd60e42e40df43bddc",
+      "bytes": 7889,
+      "kind": "tsx"
+    },
+    {
+      "id": "native/packages/native-charts/src/RangeChart.tsx",
+      "sha256": "023f7e0f491deece6da94c39c3e8276c97579a3514324d5aadd3b2e77b5253d6",
+      "bytes": 5189,
+      "kind": "tsx"
+    },
+    {
+      "id": "native/packages/native-charts/src/RankChart.tsx",
+      "sha256": "4e708d7f4bc873b7fabeb651caf223f663bfc459c94948a6b64d62f934e17cb4",
+      "bytes": 5527,
+      "kind": "tsx"
+    },
+    {
+      "id": "native/packages/native-charts/src/RingChart.tsx",
+      "sha256": "f5e1513853fb9adbc931cf702d712025df330ef04d3cfc168d3c4d64f4784668",
+      "bytes": 4908,
+      "kind": "tsx"
+    },
+    {
+      "id": "native/packages/native-charts/src/SankeyChart.tsx",
+      "sha256": "9bbda0805e2a2f1d72eb7a11349d29a316457c63f2c188b2864830e9f4c78355",
+      "bytes": 9049,
+      "kind": "tsx"
+    },
+    {
+      "id": "native/packages/native-charts/src/ScatterChart.tsx",
+      "sha256": "ad36a92555ddc723e65e879a0d42a8a9a812859798f049720a91dc57ac02b97b",
+      "bytes": 8457,
+      "kind": "tsx"
+    },
+    {
+      "id": "native/packages/native-charts/src/Sparkline.tsx",
+      "sha256": "6813b29e24df33fca02d792ad3da3c6633192e699cfe648d3dcf7ad54b5c34a2",
+      "bytes": 3529,
+      "kind": "tsx"
+    },
+    {
+      "id": "native/packages/native-charts/src/StatusChart.tsx",
+      "sha256": "24891ecd36856eb8f12ccbdf6dd436afd8d80466fc416253c93d0273f3f5a4cd",
+      "bytes": 6372,
+      "kind": "tsx"
+    },
+    {
+      "id": "native/packages/native-charts/src/TreemapChart.tsx",
+      "sha256": "921c924319f96cae9ef2043aa531a2ead258d44c24861dbc71282aba45bfb075",
+      "bytes": 8220,
+      "kind": "tsx"
+    },
+    {
+      "id": "native/packages/native-charts/src/WaterfallChart.tsx",
+      "sha256": "ffc4eafc0d053382ae15b7b6919efca34057625b2c4dea6a3f5305ba627c54c4",
+      "bytes": 5005,
+      "kind": "tsx"
+    },
+    {
+      "id": "native/packages/native-charts/src/color.ts",
+      "sha256": "8630095eaef2f72d4e610c6bde330cbe65ffe6e1fe6e4435d402bf7de40c993f",
+      "bytes": 1779,
+      "kind": "ts"
+    },
+    {
+      "id": "native/packages/native-charts/src/context.ts",
+      "sha256": "524cb91f351a0f53e4aba5ef67073b2da71732e7f1e4480e85729e36cdf6809f",
+      "bytes": 1082,
+      "kind": "ts"
+    },
+    {
+      "id": "native/packages/native-charts/src/index.ts",
+      "sha256": "eb3f843ea239a0de8f8dc74da81b60cecc73209ae2e724a87eaa7c7d19eee10d",
+      "bytes": 2031,
+      "kind": "ts"
+    },
+    {
+      "id": "native/packages/native-charts/src/marks.tsx",
+      "sha256": "d6d2619e15b81437da63e64eb7ba3cc0da5d38fd15cbcf1a56ce118465e96324",
+      "bytes": 6985,
+      "kind": "tsx"
+    },
+    {
+      "id": "native/packages/native-charts/src/motion.ts",
+      "sha256": "05c350c8ccc78e4f4159827a110e7e9d7762753f30c0adc8939424d7ab50c2b3",
+      "bytes": 4672,
+      "kind": "ts"
+    },
+    {
+      "id": "native/packages/native-charts/src/shapes.ts",
+      "sha256": "5c681b76741420e011bfefb6f86dad4689aa429438996999af7561fc64d67856",
+      "bytes": 8538,
+      "kind": "ts"
+    },
+    {
+      "id": "native/packages/native-charts/src/ticks.ts",
+      "sha256": "a7d956bb15a7de3193a5c60a23e812bc4d0f9bd5071ddac3c615dc6b25718c22",
+      "bytes": 1309,
       "kind": "ts"
     },
     {
@@ -267635,6 +268596,222 @@
       "sourceId": "packages/react-charts/src/index.ts"
     },
     {
+      "id": "native-charts/LineChart",
+      "kind": "component",
+      "name": "LineChart",
+      "packageId": "native-charts",
+      "platform": "react-native",
+      "entrypoint": "@virtari-packages/native-charts",
+      "sourceId": "native/packages/native-charts/src/index.ts"
+    },
+    {
+      "id": "native-charts/AreaChart",
+      "kind": "component",
+      "name": "AreaChart",
+      "packageId": "native-charts",
+      "platform": "react-native",
+      "entrypoint": "@virtari-packages/native-charts",
+      "sourceId": "native/packages/native-charts/src/index.ts"
+    },
+    {
+      "id": "native-charts/BarChart",
+      "kind": "component",
+      "name": "BarChart",
+      "packageId": "native-charts",
+      "platform": "react-native",
+      "entrypoint": "@virtari-packages/native-charts",
+      "sourceId": "native/packages/native-charts/src/index.ts"
+    },
+    {
+      "id": "native-charts/RangeChart",
+      "kind": "component",
+      "name": "RangeChart",
+      "packageId": "native-charts",
+      "platform": "react-native",
+      "entrypoint": "@virtari-packages/native-charts",
+      "sourceId": "native/packages/native-charts/src/index.ts"
+    },
+    {
+      "id": "native-charts/WaterfallChart",
+      "kind": "component",
+      "name": "WaterfallChart",
+      "packageId": "native-charts",
+      "platform": "react-native",
+      "entrypoint": "@virtari-packages/native-charts",
+      "sourceId": "native/packages/native-charts/src/index.ts"
+    },
+    {
+      "id": "native-charts/CandlestickChart",
+      "kind": "component",
+      "name": "CandlestickChart",
+      "packageId": "native-charts",
+      "platform": "react-native",
+      "entrypoint": "@virtari-packages/native-charts",
+      "sourceId": "native/packages/native-charts/src/index.ts"
+    },
+    {
+      "id": "native-charts/ScatterChart",
+      "kind": "component",
+      "name": "ScatterChart",
+      "packageId": "native-charts",
+      "platform": "react-native",
+      "entrypoint": "@virtari-packages/native-charts",
+      "sourceId": "native/packages/native-charts/src/index.ts"
+    },
+    {
+      "id": "native-charts/LiveChart",
+      "kind": "component",
+      "name": "LiveChart",
+      "packageId": "native-charts",
+      "platform": "react-native",
+      "entrypoint": "@virtari-packages/native-charts",
+      "sourceId": "native/packages/native-charts/src/index.ts"
+    },
+    {
+      "id": "native-charts/Sparkline",
+      "kind": "component",
+      "name": "Sparkline",
+      "packageId": "native-charts",
+      "platform": "react-native",
+      "entrypoint": "@virtari-packages/native-charts",
+      "sourceId": "native/packages/native-charts/src/index.ts"
+    },
+    {
+      "id": "native-charts/DonutChart",
+      "kind": "component",
+      "name": "DonutChart",
+      "packageId": "native-charts",
+      "platform": "react-native",
+      "entrypoint": "@virtari-packages/native-charts",
+      "sourceId": "native/packages/native-charts/src/index.ts"
+    },
+    {
+      "id": "native-charts/RingChart",
+      "kind": "component",
+      "name": "RingChart",
+      "packageId": "native-charts",
+      "platform": "react-native",
+      "entrypoint": "@virtari-packages/native-charts",
+      "sourceId": "native/packages/native-charts/src/index.ts"
+    },
+    {
+      "id": "native-charts/GaugeChart",
+      "kind": "component",
+      "name": "GaugeChart",
+      "packageId": "native-charts",
+      "platform": "react-native",
+      "entrypoint": "@virtari-packages/native-charts",
+      "sourceId": "native/packages/native-charts/src/index.ts"
+    },
+    {
+      "id": "native-charts/RadarChart",
+      "kind": "component",
+      "name": "RadarChart",
+      "packageId": "native-charts",
+      "platform": "react-native",
+      "entrypoint": "@virtari-packages/native-charts",
+      "sourceId": "native/packages/native-charts/src/index.ts"
+    },
+    {
+      "id": "native-charts/FunnelChart",
+      "kind": "component",
+      "name": "FunnelChart",
+      "packageId": "native-charts",
+      "platform": "react-native",
+      "entrypoint": "@virtari-packages/native-charts",
+      "sourceId": "native/packages/native-charts/src/index.ts"
+    },
+    {
+      "id": "native-charts/SankeyChart",
+      "kind": "component",
+      "name": "SankeyChart",
+      "packageId": "native-charts",
+      "platform": "react-native",
+      "entrypoint": "@virtari-packages/native-charts",
+      "sourceId": "native/packages/native-charts/src/index.ts"
+    },
+    {
+      "id": "native-charts/TreemapChart",
+      "kind": "component",
+      "name": "TreemapChart",
+      "packageId": "native-charts",
+      "platform": "react-native",
+      "entrypoint": "@virtari-packages/native-charts",
+      "sourceId": "native/packages/native-charts/src/index.ts"
+    },
+    {
+      "id": "native-charts/HeatmapChart",
+      "kind": "component",
+      "name": "HeatmapChart",
+      "packageId": "native-charts",
+      "platform": "react-native",
+      "entrypoint": "@virtari-packages/native-charts",
+      "sourceId": "native/packages/native-charts/src/index.ts"
+    },
+    {
+      "id": "native-charts/StatusChart",
+      "kind": "component",
+      "name": "StatusChart",
+      "packageId": "native-charts",
+      "platform": "react-native",
+      "entrypoint": "@virtari-packages/native-charts",
+      "sourceId": "native/packages/native-charts/src/index.ts"
+    },
+    {
+      "id": "native-charts/RankChart",
+      "kind": "component",
+      "name": "RankChart",
+      "packageId": "native-charts",
+      "platform": "react-native",
+      "entrypoint": "@virtari-packages/native-charts",
+      "sourceId": "native/packages/native-charts/src/index.ts"
+    },
+    {
+      "id": "native-charts/ChartCard",
+      "kind": "component",
+      "name": "ChartCard",
+      "packageId": "native-charts",
+      "platform": "react-native",
+      "entrypoint": "@virtari-packages/native-charts",
+      "sourceId": "native/packages/native-charts/src/index.ts"
+    },
+    {
+      "id": "native-charts/ChartValue",
+      "kind": "component",
+      "name": "ChartValue",
+      "packageId": "native-charts",
+      "platform": "react-native",
+      "entrypoint": "@virtari-packages/native-charts",
+      "sourceId": "native/packages/native-charts/src/index.ts"
+    },
+    {
+      "id": "native-charts/ChartDelta",
+      "kind": "component",
+      "name": "ChartDelta",
+      "packageId": "native-charts",
+      "platform": "react-native",
+      "entrypoint": "@virtari-packages/native-charts",
+      "sourceId": "native/packages/native-charts/src/index.ts"
+    },
+    {
+      "id": "native-charts-core/CHART_MOTION",
+      "kind": "component",
+      "name": "CHART_MOTION",
+      "packageId": "native-charts-core",
+      "platform": "react-native",
+      "entrypoint": "@virtari-packages/native-charts-core",
+      "sourceId": "native/packages/native-charts-core/src/motion.ts"
+    },
+    {
+      "id": "native-charts-core/CHART_MARKS",
+      "kind": "component",
+      "name": "CHART_MARKS",
+      "packageId": "native-charts-core",
+      "platform": "react-native",
+      "entrypoint": "@virtari-packages/native-charts-core",
+      "sourceId": "native/packages/native-charts-core/src/geometry.ts"
+    },
+    {
       "id": "--vds-color-chart-1",
       "kind": "color",
       "name": "--vds-color-chart-1",
@@ -268127,7 +269304,7 @@
       "kind": "workflow",
       "referenceIds": [],
       "path": "ai/skills/virtari-charts/SKILL.md",
-      "body": "# Charts in Virtari\n\n## Use the chart package\n\n- `virtari-charts-core` (web): Chart types, number formats, springs, mark sizes and path geometry shared by the web and React Native charts, without DOM or React.\n- `virtari-react-charts` (react): Draw 19 animated, accessible chart types on Recharts with one shared legend, tooltip, headline card, table view and color order.\n\nRead the package skill before writing chart code. Do not bring a second chart library into an application that has the Virtari one, and do not draw a chart from raw SVG when a chart component exists for it.\n\n## Chart colors\n\nSeries colors are the roles `--vds-color-chart-1`, `--vds-color-chart-2`, `--vds-color-chart-3`, `--vds-color-chart-4`, `--vds-color-chart-5`, `--vds-color-chart-6`, `--vds-color-chart-7`, `--vds-color-chart-8`. Each has a `-muted` form for areas and backgrounds and a `-strong` form for emphasis. They are tuned per theme, so a chart follows light, dark and dark OLED without extra code. In React Native read the same roles from the theme; in the design file bind the Charts variables of the Theme collection.\n\n1. Assign colors in order: the first series takes chart 1, the second chart 2. Keep the same series on the same color across a whole product.\n2. One series needs one color. Do not color each bar of a single series differently.\n3. Good and bad are not chart colors. Use the success and danger roles for meaning, and say the meaning in words or with an icon as well.\n4. More than six series in one chart is too many to tell apart. Group the smallest into \"Other\", or split the chart.\n\n## Rules that keep a chart readable\n\n- Never rely on color alone. Add direct labels, a legend with distinct markers, or patterns; many people cannot tell two of the colors apart.\n- Every chart has a title that says what it shows, and a text alternative: a summary sentence or a table of the same data.\n- Axes use the text roles and the border role for grid lines; grid lines are quiet. Numbers use tabular figures and the application's number format.\n- A chart sits in a `Card` or a plain region and fills its width. Give it a height with a size or aspect-ratio token, never a pixel value, and never let it overlap its legend: the legend is a sibling in a `Stack` or `Cluster`.\n- Tooltips come from the chart component or the Virtari `Tooltip`. Do not position one by hand.\n- Motion follows the motion roles: series enter once, with no bounce, and not at all under reduced motion.\n- Empty and loading states are part of the chart: `EmptyState` when there is no data, `Skeleton` while loading.\n\n## A stat with a trend\n\nA number with its change is not a chart. Build it from `Text` and an icon: the value, then an up or down icon with the words and the percentage, toned by whether the change is good. See the stat cards in `virtari-react-screens`."
+      "body": "# Charts in Virtari\n\n## Use the chart package\n\n- `virtari-charts-core` (web): Chart types, number formats, springs, mark sizes and path geometry shared by the web and React Native charts, without DOM or React.\n- `virtari-react-charts` (react): Draw 19 animated, accessible chart types on Recharts with one shared legend, tooltip, headline card, table view and color order.\n- `virtari-native-charts` (react-native): Nineteen charts drawn with Skia: lines, bars, shares, flows, grids and live data, with the same props and look as the web pack.\n- `virtari-native-charts-core` (react-native): Chart types, number formats, springs, mark sizes and path geometry, the same as on the web.\n\nRead the package skill before writing chart code. Do not bring a second chart library into an application that has the Virtari one, and do not draw a chart from raw SVG when a chart component exists for it.\n\n## Chart colors\n\nSeries colors are the roles `--vds-color-chart-1`, `--vds-color-chart-2`, `--vds-color-chart-3`, `--vds-color-chart-4`, `--vds-color-chart-5`, `--vds-color-chart-6`, `--vds-color-chart-7`, `--vds-color-chart-8`. Each has a `-muted` form for areas and backgrounds and a `-strong` form for emphasis. They are tuned per theme, so a chart follows light, dark and dark OLED without extra code. In React Native read the same roles from the theme; in the design file bind the Charts variables of the Theme collection.\n\n1. Assign colors in order: the first series takes chart 1, the second chart 2. Keep the same series on the same color across a whole product.\n2. One series needs one color. Do not color each bar of a single series differently.\n3. Good and bad are not chart colors. Use the success and danger roles for meaning, and say the meaning in words or with an icon as well.\n4. More than six series in one chart is too many to tell apart. Group the smallest into \"Other\", or split the chart.\n\n## Rules that keep a chart readable\n\n- Never rely on color alone. Add direct labels, a legend with distinct markers, or patterns; many people cannot tell two of the colors apart.\n- Every chart has a title that says what it shows, and a text alternative: a summary sentence or a table of the same data.\n- Axes use the text roles and the border role for grid lines; grid lines are quiet. Numbers use tabular figures and the application's number format.\n- A chart sits in a `Card` or a plain region and fills its width. Give it a height with a size or aspect-ratio token, never a pixel value, and never let it overlap its legend: the legend is a sibling in a `Stack` or `Cluster`.\n- Tooltips come from the chart component or the Virtari `Tooltip`. Do not position one by hand.\n- Motion follows the motion roles: series enter once, with no bounce, and not at all under reduced motion.\n- Empty and loading states are part of the chart: `EmptyState` when there is no data, `Skeleton` while loading.\n\n## A stat with a trend\n\nA number with its change is not a chart. Build it from `Text` and an icon: the value, then an up or down icon with the words and the percentage, toned by whether the change is good. See the stat cards in `virtari-react-screens`."
     },
     {
       "id": "virtari-charts-core",
@@ -268540,6 +269717,26 @@
       "packageId": "native-carousel",
       "path": "ai/skills/virtari-native-carousel/SKILL.md",
       "body": "# @virtari-packages/native-carousel\n\nReact Native package of Virtari Native (snapshot 0.1.0). It mirrors the web package `@virtari-packages/react-carousel`: the same exports, part names, prop names, values and defaults wherever they make sense on a phone. Where the two differ, this skill and the native source win. Do not invent exports, props or theme keys.\n\n## Workflow\n\n1. Read [API and entry points](references/api.md) for the exact exported names and prop types. Import from `@virtari-packages/native-carousel`.\n2. Apply the package guidance below. [Examples](references/examples.md) are pages of the Virtari Native example app, so they need `VirtariProvider` above them.\n3. Read [the native conventions](references/design.md) before writing styles, motion, gestures or an overlay. Every color, space, size, radius, type size, shadow and spring comes from the theme (`useTheme()`), never from a literal.\n4. With MCP, call `get_record` with collection `packages`, id `native-carousel`, then `read_source` for the returned source IDs. `list_records` with `platform: \"react-native\"` lists every native package.\n5. Check the result in light and dark, right-to-left, with large text, with reduced motion, and in the glass surface modes. Give every pressable a role, a name and a state.\n\n## Integration rules\n\n- Put one element per slide inside Carousel. CarouselSlide fills its place and wraps plain words. All slides are as tall as the tallest.\n- Dots are on by default. They are one control: tap one, slide a finger along them, or swipe up and down with a screen reader. Turn them off only when navigation is on. Over ten pages a number is drawn.\n- slidesPerView={1.2} with spaceBetween lets the next slide peek in. centeredSlides keeps the active one in the middle.\n- onSlideChange gives the index. The ref has slideTo, slideNext, slidePrev, play, pause and activeIndex.\n- autoplay always draws a pause button. It stops when somebody swipes or presses, waits while a finger is down, and does not start with reduced motion or a screen reader.\n- effect is slide, fade or coverflow. orientation vertical needs a height on the carousel.\n- Pass prevLabel, nextLabel, pauseLabel, playLabel and slideLabel in the app's language, and accessibilityLabel to say what the slides are.\n\n## Known limits and mistakes to avoid\n\n- Every slide is mounted. Use a horizontal FlatList for dozens of heavy slides.\n- Swiper's options and events do not exist here: no thumbs, grid, zoom, free mode, scrollbar or virtual slides.\n- Do not nest a horizontal scroller or a horizontal slider in a slide. Both want the same finger movement.\n- A vertical carousel inside a vertically scrolling screen competes with the page. Prefer horizontal there.\n- loop needs more slides than are visible at once, otherwise it is ignored.\n\nRelated package IDs: `native-scroll-area`, `native-button`, `native-card`. Discover their focused skills from the catalog; do not load all packages at once."
+    },
+    {
+      "id": "virtari-native-charts",
+      "name": "virtari-native-charts",
+      "description": "Use when building, reviewing, or troubleshooting @virtari-packages/native-charts in a React Native or Expo app. Nineteen charts drawn with Skia: lines, bars, shares, flows, grids and live data, with the same props and look as the web pack.",
+      "area": "react-native",
+      "kind": "package",
+      "packageId": "native-charts",
+      "path": "ai/skills/virtari-native-charts/SKILL.md",
+      "body": "# @virtari-packages/native-charts\n\nReact Native package of Virtari Native (snapshot 0.1.0). It mirrors the web package `@virtari-packages/react-charts`: the same exports, part names, prop names, values and defaults wherever they make sense on a phone. Where the two differ, this skill and the native source win. Do not invent exports, props or theme keys.\n\n## Workflow\n\n1. Read [API and entry points](references/api.md) for the exact exported names and prop types. Import from `@virtari-packages/native-charts`.\n2. Apply the package guidance below. [Examples](references/examples.md) are pages of the Virtari Native example app, so they need `VirtariProvider` above them.\n3. Read [the native conventions](references/design.md) before writing styles, motion, gestures or an overlay. Every color, space, size, radius, type size, shadow and spring comes from the theme (`useTheme()`), never from a literal.\n4. With MCP, call `get_record` with collection `packages`, id `native-charts`, then `read_source` for the returned source IDs. `list_records` with `platform: \"react-native\"` lists every native package.\n5. Check the result in light and dark, right-to-left, with large text, with reduced motion, and in the glass surface modes. Give every pressable a role, a name and a state.\n\n## Integration rules\n\n- Pick by question. Change over time: LineChart, AreaChart or RangeChart. Comparison: BarChart or RankChart. Share of a whole: DonutChart, or TreemapChart past six parts. Progress: RingChart or GaugeChart. Steps that lose people: FunnelChart. Movement between places: SankeyChart. Patterns by day or hour: HeatmapChart. Uptime: StatusChart.\n- Wrap a chart in ChartCard. Its title names the chart for a screen reader, its headline follows the finger, and it adds the table view. Outside a card, pass label.\n- A complete chart: <ChartCard title=\"Revenue\" value={87900} change={0.18} format={{ currency: \"USD\" }}><LineChart data={rows} x=\"month\" series={[{ key: \"revenue\", label: \"This year\" }, { key: \"previous\", label: \"Last year\", color: \"neutral\", dashed: true }]} format={{ currency: \"USD\", notation: \"compact\" }} measure /></ChartCard>.\n- Rows are plain objects and series pick fields by key. The props and data are the same as in react-charts, so one data hook can feed both.\n- Pass format and locale instead of writing numbers yourself. The axis, tooltip, headline, table and screen reader text all follow them.\n- A sideways drag reads the chart, an upward drag scrolls the page and a tap keeps the reading. With measure, two fingers compare two points of a LineChart. A tap on the legend hides a series and a long press shows it alone.\n- Leave color out so series take the palette in order, and use \"neutral\" for a comparison line or the remaining slice. Colors come from the theme in light, dark and OLED.\n- Change the data and the marks move to it on the UI thread. Do not remount a chart with a new key to update it.\n- Install react-native-skia, victory-native, d3-hierarchy, d3-sankey, react-native-reanimated and react-native-gesture-handler. In an Expo web build, load CanvasKit with LoadSkiaWeb before the first chart is imported.\n\n## Known limits and mistakes to avoid\n\n- Do not mount dozens of charts at once. Each one holds a canvas, so put a long dashboard in a FlatList or in groups. Browsers stop at about 16 canvases.\n- Do not put a chart in a horizontal ScrollView. Both want the sideways drag.\n- Do not use color as the only difference between series. Name them, and use dashed for a forecast or an earlier period.\n- Do not pass labels in English and leave the rest translated. Built-in words are props: names on StatusChart, labels on the others and tableToggle on ChartCard.\n\nRelated package IDs: `native-card`, `native-text`, `native-segmented-control`. Discover their focused skills from the catalog; do not load all packages at once."
+    },
+    {
+      "id": "virtari-native-charts-core",
+      "name": "virtari-native-charts-core",
+      "description": "Use when building, reviewing, or troubleshooting @virtari-packages/native-charts-core in a React Native or Expo app. Chart types, number formats, springs, mark sizes and path geometry, the same as on the web.",
+      "area": "react-native",
+      "kind": "package",
+      "packageId": "native-charts-core",
+      "path": "ai/skills/virtari-native-charts-core/SKILL.md",
+      "body": "# @virtari-packages/native-charts-core\n\nReact Native package of Virtari Native (snapshot 0.1.0). It has no web twin; the native source is the only contract. Do not invent exports, props or theme keys.\n\n## Workflow\n\n1. Read [API and entry points](references/api.md) for the exact exported names and prop types. Import from `@virtari-packages/native-charts-core`.\n2. Apply the package guidance below. [Examples](references/examples.md) are pages of the Virtari Native example app, so they need `VirtariProvider` above them.\n3. Read [the native conventions](references/design.md) before writing styles, motion, gestures or an overlay. Every color, space, size, radius, type size, shadow and spring comes from the theme (`useTheme()`), never from a literal.\n4. With MCP, call `get_record` with collection `packages`, id `native-charts-core`, then `read_source` for the returned source IDs. `list_records` with `platform: \"react-native\"` lists every native package.\n5. Check the result in light and dark, right-to-left, with large text, with reduced motion, and in the glass surface modes. Give every pressable a role, a name and a state.\n\n## Integration rules\n\n- Apps rarely import this package. native-charts re-exports what a screen needs.\n- Use toCalendar to turn dated values into the rows, columns and cells of HeatmapChart.\n- For a chart of your own, take sizes from CHART_MARKS, durations from CHART_MOTION and easing from springEase so it matches the others.\n\n## Known limits and mistakes to avoid\n\n- The source is copied from packages/charts-core of the web workspace. Change it there and run node scripts/build-charts-core.mjs.\n\nRelated package IDs: `native-charts`, `native-tokens`. Discover their focused skills from the catalog; do not load all packages at once."
     },
     {
       "id": "virtari-native-checkbox",
@@ -269549,7 +270746,7 @@
       "kind": "workflow",
       "referenceIds": [],
       "path": "ai/skills/virtari-react-native/SKILL.md",
-      "body": "# Work with Virtari Native\n\nVirtari Native is the same design system as the web packages, built for React Native. `@virtari-packages/react-tabs` is `@virtari-packages/native-tabs`, with the same exports, part names, prop names, values and defaults wherever they make sense on a phone. There is no CSS: every value is read from a theme object, so the one way to do wrong is to write a literal.\n\n## The loop\n\n1. **Discover.** Find the native package in the list below, or with the MCP server call `list_records` with collection `packages` and `platform: \"react-native\"`. Read its skill (`virtari-native-<name>`) for the exact exports and props. If a web component has no native package yet, compose it from the foundation below; do not port web source by hand.\n2. **Compose.** Build screens from Virtari components, `View` rows and columns with gaps from the theme, and `Surface` for anything with a background. See `virtari-react-native-screens`.\n3. **Check.** Run `node src/virtari/ai/virtari-native-check.mjs` in the project (the checker is installed there by `npx virtari add virtari-ai`; in the Virtari repository it is `native/scripts/virtari-native-check.mjs`), or with the MCP server pass the files to `check_code` with `platform: \"react-native\"`. Fix every finding, then run the project's typecheck and tests. Do not report the work as done while the check fails, and do not add a `virtari-allow` comment without asking the person.\n4. **Look.** Light and dark, right-to-left, the largest system text size, reduced motion, and the surface style the app ships with. On a small phone and a tablet. If you cannot run the app, say so in the report.\n\n## Set up once\n\n```tsx\nimport { VirtariProvider } from \"@virtari-packages/native-core\";\nimport { expoGlass } from \"@virtari-packages/native-glass\";\n\nexport function App() {\n  return (\n    <VirtariProvider theme=\"system\" surfaceStyle=\"tonal\" radius=\"soft\" glass={expoGlass}>\n      <Screens />\n    </VirtariProvider>\n  );\n}\n```\n\n`VirtariProvider` supplies the theme, gestures, safe areas and the place overlays are drawn, and follows the device's dark mode, direction, reduced motion, reduced transparency and contrast settings. Put exactly one at the root. Its props: `theme` (`system`, `light`, `dark`, `dark-oled`), `surfaceStyle` (the five modes), `radius` (`soft`, `sharp`, `round`, `pill`), `density` (`touch`, `compact`), `dir`, `motion`, `colors` (brand overrides by role name), `fonts`, and `glass`. Without `glass`, the glass modes draw solid surfaces. `ThemeScope` re-themes one region.\n\n## Every value comes from the theme\n\n```tsx\nimport { View } from \"react-native\";\nimport { createStyles, useTheme } from \"@virtari-packages/native-core\";\n\nconst useStyles = createStyles((t) => ({\n  row: { flexDirection: \"row\", alignItems: \"center\", gap: t.spacing.clusterGap },\n  title: { ...t.type(\"lg\", \"semibold\"), color: t.color.text },\n}));\n```\n\n| Web | Native |\n| --- | --- |\n| `var(--vds-color-text-muted)` | `theme.color.textMuted` |\n| `var(--vds-space-4)` | `theme.space[4]` |\n| a spacing role such as `var(--vds-stack-gap)` | `theme.spacing.stackGap` (also `labelGap` 6, `clusterGap` 8, `gapRelated` 12, `slotGap` 16, `gapSection` 24, `insetSurface` 24) |\n| `var(--vds-size-md)` | `theme.size.md`, which is 44 at touch density |\n| `var(--vds-radius-card)` | `theme.radius.card` |\n| `font-size` and `line-height` | `theme.type(\"sm\", \"medium\")`, a complete text style |\n| a surface, overlay or navigation background with its border and shadow | `<Surface role=\"surface\" \\| \"overlay\" \\| \"navigation\" radius={…}>` |\n| a transition on a spring token | `springTo(value, \"settle\", reduced)` from `native-utils` |\n| an opacity or color transition | `fadeTo(value, \"fast\")` |\n| `onClick` | `onPress` |\n| `className` and `style` | `style` |\n| `margin-inline-start`, `inset-inline-end` | `marginStart`, `end` |\n| `data-state` selectors | plain props and state |\n| hover | the pressed state; `onHoverIn` exists only with a pointer |\n| `asChild` | `asChild`, through `Slot` or `Pressable` |\n\nThe foundation packages: `native-core` (provider, `useTheme`, `createStyles`, `Surface`, `useDirection`, `useReducedMotion`, `Portal`, field context), `native-tokens` (the theme), `native-utils` (`springTo`, `fadeTo`, `useControllableState`, ref types), `native-primitives` (`Pressable`, `Slot`, `Overlay`, `usePresence`, `useAnchor`, `Collapse`, `FieldFrame`), `native-icons` (`<Icon icon={IconCheck} />`), `native-text` (`Text`, `Heading`), `native-glass` (what draws glass).\n\n## Rules\n\n| ID | Fails on | Do instead | Checked by |\n| --- | --- | --- | --- |\n| VDN001 | hex, `rgb()`, `hsl()`, a gradient string or a named color in styles, color props or anywhere in code; `PlatformColor` and `DynamicColorIOS` | a color role from the tables above | node src/virtari/ai/virtari-native-check.mjs |\n| VDN002 | literal numbers in margin, padding, gap or insets, also added to an inset or a token; strokes other than 1 and 2; a token scaled by an arbitrary factor; a raw `gap` or `padding` prop | a spacing role or `theme.space` | node src/virtari/ai/virtari-native-check.mjs |\n| VDN003 | literal numbers in width, height, their minimum and maximum, and `flexBasis`; a numeric `size` prop on a Virtari component | `theme.size`, `theme.layout`, a size prop, `%` or `flex` | node src/virtari/ai/virtari-native-check.mjs |\n| VDN004 | any literal radius, in a style or a `radius` prop | a `theme.radius` role | node src/virtari/ai/virtari-native-check.mjs |\n| VDN005 | a hand-written `boxShadow` or `filter`, and the `shadow*` and `elevation` styles with literal values | `Surface` or `theme.elevation` | node src/virtari/ai/virtari-native-check.mjs |\n| VDN006 | literal font size, line height, weight, family or letter spacing; numbers given to `theme.type()` | `Text`, `Heading`, `theme.type()` | node src/virtari/ai/virtari-native-check.mjs |\n| VDN007 | any layer number other than `0`, `1`, `-1` | a `theme.layer` role | node src/virtari/ai/virtari-native-check.mjs |\n| VDN008 | `withTiming` or `withSpring` with literal numbers, an easing or no config; literal delays and durations; endless `withRepeat`; `Animated` and `LayoutAnimation` from react-native | `springTo`, `fadeTo` | node src/virtari/ai/virtari-native-check.mjs |\n| VDN010 | a theme name that is not installed, such as `theme.color.foo`, an unknown spring or an unknown role in `colors` | a real name; the checker suggests the closest | node src/virtari/ai/virtari-native-check.mjs |\n| VDN014 | comparing the window width with a number | `theme.breakpoint` | node src/virtari/ai/virtari-native-check.mjs |\n| VDN015 | `theme.palette` and numbered color steps | a semantic color role | node src/virtari/ai/virtari-native-check.mjs |\n| VDN020 | `marginLeft`, `paddingRight`, `left`, `right`, `borderTopLeftRadius`, `textAlign: \"left\"` | start and end | node src/virtari/ai/virtari-native-check.mjs |\n| VDN021 | `position: \"absolute\"`, `StyleSheet.absoluteFill` | layout primitives and overlay components | node src/virtari/ai/virtari-native-check.mjs |\n| VDN022 | negative margins, negative insets, a fixed `translateX` or `translateY` | change the parent's gap or padding role | node src/virtari/ai/virtari-native-check.mjs |\n| VDN025 | `surfaceStyle` on a `ThemeScope` around a single card, field or control | set the mode once, on the app or a large region | node src/virtari/ai/virtari-native-check.mjs |\n| VDN026 | importing `expo-blur`, `expo-glass-effect` or another blur package; `backdropFilter` | `Surface` and `glass={expoGlass}` | node src/virtari/ai/virtari-native-check.mjs |\n| VDN030 | `Text`, `TextInput`, `Pressable`, `Touchable*`, `Switch`, `Modal`, `Button`, `Alert`, `ActivityIndicator` or `SafeAreaView` from react-native; control roles and press handlers on a `View` or a `Text` | the Virtari component | node src/virtari/ai/virtari-native-check.mjs |\n| VDN031 | importing `@virtari-packages/*` in a project that has `virtari.json` | import from the local target | node src/virtari/ai/virtari-native-check.mjs |\n| VDN032 | a field with no `Field` around it and no `accessibilityLabel`; an icon-only or empty button with no `accessibilityLabel` | a `Field` with a label, or `accessibilityLabel` | node src/virtari/ai/virtari-native-check.mjs |\n| VDN033 | `allowFontScaling={false}`, `maxFontSizeMultiplier` below 2 | let the box grow | node src/virtari/ai/virtari-native-check.mjs |\n| VDN034 | a fixed `height` on a box that holds text, except scrollers | `minHeight` with a size role | node src/virtari/ai/virtari-native-check.mjs |\n| VDN035 | importing from `@tabler/icons-react-native` itself | import each icon by its own path | node src/virtari/ai/virtari-native-check.mjs |\n| VDN036 | words directly inside a `View`, `ScrollView` or `Surface`, which crash the app | `Text` or `Heading` | node src/virtari/ai/virtari-native-check.mjs |\n| VDN090 | a `virtari-allow` comment with no rule ID, more than one rule ID, a reason shorter than three words, or no matching finding | write the reason, or delete the comment | node src/virtari/ai/virtari-native-check.mjs |\n\nUntil every rule above has an automatic check, these hold without exception:\n\n1. **No raw values.** No hex color, no number for spacing, size, radius, font size or duration in application styles. Geometry that only a drawing needs lives in a component's `.tokens.ts` file.\n2. **Every pressable is the Virtari `Pressable`** (or a Virtari component built on it). It brings the spring, the press light, the focus ring, the disabled state and a 44 point touch target. Never `TouchableOpacity`, never your own opacity or scale on press.\n3. **Never a bare string in a `View`.** Text goes in `Text` or `Heading` from `native-text`.\n4. **Everything has a role, a name and a state**: `accessibilityRole`, `accessibilityLabel` for anything without visible text, `accessibilityState`. Words come from props, so they can be translated.\n5. **Start and end, never left and right**: `marginStart`, `paddingEnd`, `start`, `end`. Layout mirrors by itself; transforms, gestures and measured positions do not, so multiply those by `useDirection() === \"rtl\" ? -1 : 1`.\n6. **Text grows.** Never a fixed `height` on a box that holds text; use `minHeight`. Never turn off font scaling.\n7. **Springs move things, fades fade them.** Exits are shorter than entrances and never bounce. Pass `useReducedMotion()` to every `springTo`. Never animate a text color with a spring.\n8. **Glass comes from `Surface`.** Never draw your own blur, never lower a fill's opacity, never glass inside glass. Which parts are glass in each surface style is decided by the theme, not by the screen.\n9. **Status is never color alone.** Add an icon, text or shape. A solid fill takes only its own `on…` ink.\n10. **Overlays** use `usePresence`, `Overlay` and `Surface role=\"overlay\"`, with `useAnchor` when they belong to a trigger, and render only while `presence.mounted`.\n\n## The five surface modes\n\nSet `surfaceStyle` once on the provider. Components and `Surface` draw the mode; application code uses the same roles in every mode.\n\n| Mode | Separates by | Use for | Never |\n| --- | --- | --- | --- |\n| `tonal` | lightness | the default: dense product screens that must read the same in light and dark | a border or a shadow on a resting surface |\n| `bordered` | line | data-heavy screens: tables, settings, admin tools | the same border weight on a container and a control, a resting shadow, or a border directly inside a bordered parent |\n| `elevated` | shadow | card-based and marketing layouts | more than three heights (resting, raised or hover, overlay), or a shadow as the only cue in dark |\n| `glass` | blur over the application's own backdrop | media-rich or branded screens where surfaces sit over imagery or color | more than two glass layers, a glass field inside a glass card, or secondary text on thin glass |\n| `liquid-glass` | translucent glass on every surface, control, bar and overlay, each with its own fill, tone filter and rim | applications that want the whole interface in glass over a colorful or moving backdrop; prefer tonal or glass for reading-heavy pages | your own backdrop-filter; a fill with lowered opacity; a blurred surface inside another; more than one tinted element per view |\n\n## Motion\n\n| Spring | Use for | Web | React Native |\n| --- | --- | --- | --- |\n| bud | A small part arriving from its body: chip, tag, clear button. | `--vds-spring-bud` with `--vds-spring-bud-duration` | `springTo(value, \"bud\", reduced)` |\n| gel | A pulled control swinging back to rest. | `--vds-spring-gel` with `--vds-spring-gel-duration` | `springTo(value, \"gel\", reduced)` |\n| glide | A large surface travelling: dialog, drawer, sidebar, carousel, progress. | `--vds-spring-glide` with `--vds-spring-glide-duration` | `springTo(value, \"glide\", reduced)` |\n| press | A control under a finger, a dialog arriving, a checkmark landing. | `--vds-spring-press` with `--vds-spring-press-duration` | `springTo(value, \"press\", reduced)` |\n| quick | Leaving: closing height, a highlight moving between rows. No bounce. | `--vds-spring-quick` with `--vds-spring-quick-duration` | `springTo(value, \"quick\", reduced)` |\n| settle | A selection landing: tab indicator, sidebar, disclosure, list rows. | `--vds-spring-settle` with `--vds-spring-settle-duration` | `springTo(value, \"settle\", reduced)` |\n| slide | A menu or popover opening, a switch knob, an accordion: a selection travelling. | `--vds-spring-slide` with `--vds-spring-slide-duration` | `springTo(value, \"slide\", reduced)` |\n| swell | Hover growth. It wobbles, so keep the scale change small. | `--vds-spring-swell` with `--vds-spring-swell-duration` | `springTo(value, \"swell\", reduced)` |\n\n## Native packages in this snapshot\n\n- `virtari-native-accordion`: A group of rows that open in place, one at a time or several, and FAQAccordion for a list of questions.\n- `virtari-native-alert`: Message in the page about something that happened, in four severities.\n- `virtari-native-alert-dialog`: Confirmation that has to be answered, with action and cancel buttons in the right colors.\n- `virtari-native-avatar`: Round picture of a person with initials as a fallback and stable identity colors.\n- `virtari-native-badge`: Short status, count, dot or removable tag with separate intent and appearance.\n- `virtari-native-bottom-nav`: The bar of three to five destinations at the bottom of a phone screen, with a mark that slides and can be dragged, badges, an action button and glass.\n- `virtari-native-breadcrumb`: Trail of links to the levels above the current screen, with a menu for the folded middle.\n- `virtari-native-button`: Press action with intent colors, five variants, icon slots and a loading state.\n- `virtari-native-button-group`: Related buttons in a row or column, separate or joined into one bar.\n- `virtari-native-card`: Surface for one group of content, with header, content and footer sections and concentric nested corners.\n- `virtari-native-carousel`: Slides that follow the finger and land on a spring, with dots, buttons, looping and autoplay that can be paused.\n- `virtari-native-checkbox`: Independent choices as bare boxes, labeled rows, cards and pills.\n- `virtari-native-chip`: Compact label for a person, filter or selection, with icon, label and remove parts.\n- `virtari-native-code`: Inline code, read-only code blocks and a code editor built on a text input, highlighted by a small built-in tokenizer.\n- `virtari-native-collapsible`: One region that opens and closes in place, with a trigger that announces its state.\n- `virtari-native-color-engine`: OKLCH color scales, contrast checks and accent suggestions in plain JavaScript, and createBrand, which turns a brand color into theme overrides.\n- `virtari-native-color-picker`: Color and gradient editor with a draggable area, sliders, value fields and swatches.\n- `virtari-native-command`: Command palette with fuzzy search, groups and keywords, in a bottom sheet or on the page.\n- `virtari-native-copy-button`: Copies text to the clipboard and shows the result in place.\n- `virtari-native-core`: Provider, theme hooks, Surface, text plumbing, field context and the portal every overlay uses.\n- `virtari-native-data-table`: Data table with sorting, search, filters, selection, paging, endless loading, resizing, cell editing, swipe actions and a card view.\n- `virtari-native-date-picker`: Calendar, range calendar, typed date and time fields, and date pickers that open in a bottom sheet, in any calendar system of @internationalized/date.\n- `virtari-native-dialog`: Modal dialog that stays above the keyboard, with fixed header and footer, a scrolling body and a built-in close button.\n- `virtari-native-drawer`: Panel from any edge that follows the finger, with snap points, a scrolling body that hands over to the drag, and keyboard avoidance.\n- `virtari-native-dropdown-menu`: Menu of actions that grows out of its trigger, with submenus, checkbox and radio items, and slide-to-choose.\n- `virtari-native-editor`: A block editor made of native text inputs: paragraphs, headings, lists, to-dos, quotes, code, dividers and images, inline marks stored as ranges, a formatting bar above the keyboard, and Markdown in and out.\n- `virtari-native-empty-state`: What to show when there is nothing: a picture, a reason and a next step.\n- `virtari-native-fieldset`: Field wires a label, helper text, error and counter to the control inside it; Fieldset groups fields under a legend.\n- `virtari-native-file-upload`: File picking with limits, validation messages and a list with thumbnails, progress, retry and remove.\n- `virtari-native-flag`: Country and region flags at one size and shape. They use the device's own flag emoji, so more than 250 flags add almost nothing to the app.\n- `virtari-native-flow`: A node canvas that pans and pinches, with nodes a finger can drag, SVG edges, handles, controls, a mini map, a layered layout helper and persistence.\n- `virtari-native-form`: Form scope with next-field and submit behaviour, plus FormField, FormItem, FormLabel, FormControl, FormDescription and FormMessage.\n- `virtari-native-glass`: The glass material for VirtariProvider, drawn by the system on iOS 26 and by a blur elsewhere.\n- `virtari-native-header`: App bar with rows for actions, titles and filters, a large title that collapses on scroll, and rows that hide or stay.\n- `virtari-native-icons`: Icon wrapper that takes any Tabler icon and follows the control it sits in.\n- `virtari-native-input`: Single-line text field with icons, addons, a clear button, password reveal and a password strength meter.\n- `virtari-native-kbd`: Keycaps and shortcuts, for tablets and phones with a keyboard attached.\n- `virtari-native-label`: Text that names a control, with a required marker and press-to-focus.\n- `virtari-native-language-picker`: Language choice in a sheet with search, from a catalog of about 240 languages and regional variants, with names in English, Persian, Arabic and the language itself.\n- `virtari-native-layout`: Page and flow primitives: Section, Main, Row, Col, Container, Stack, Cluster, Grid, Sidebar and Center.\n- `virtari-native-nav`: Navigation landmark with links, groups, badges and submenus that unfold in place, open as a popover, or shrink to an icon rail.\n- `virtari-native-number-input`: Number field with plus and minus buttons that repeat while held, optional sideways drag, limits and local digits.\n- `virtari-native-otp-input`: One-time code entry: one real text field under a row of cells, with SMS autofill, paste, and refused and accepted states.\n- `virtari-native-pagination`: Page controls for a list or table: previous and next, page numbers with a highlight that can be dragged, a range, and rows per page.\n- `virtari-native-phone-input`: Phone number field with a searchable country sheet, formatting while typing and an E.164 result.\n- `virtari-native-popover`: Small interactive panel that grows out of its trigger and stays on screen.\n- `virtari-native-primitives`: Behaviour without a look of its own: Pressable, Overlay, presence, anchoring, Collapse, FieldFrame and the draggable selection.\n- `virtari-native-progress`: How much is done, as a bar or a ring, or that work goes on when the amount is unknown.\n- `virtari-native-radio-group`: One choice out of a few, as radios, cards, pills or a segmented bar with a draggable tile.\n- `virtari-native-scroll-area`: A scrolling region with edge fades, arrow buttons, an end-reached callback, or a marquee that can be dragged and paused.\n- `virtari-native-segmented-control`: One choice out of two to five, all visible, on a track whose tile can be dragged.\n- `virtari-native-select`: Select for one value, Combobox for search and several values, and SelectField for a label, help and error. Short lists open as a menu, long ones as a sheet with search.\n- `virtari-native-separator`: Thin line between regions, horizontal or vertical, with optional words in the middle.\n- `virtari-native-sidebar`: Side navigation that is a drawer following the finger on phones and a column that folds into an icon rail on tablets.\n- `virtari-native-skeleton`: Placeholder shapes while content loads, and a crossfade to the real content.\n- `virtari-native-slider`: Picks a number or a range by dragging, with marks, a value bubble and a vertical layout.\n- `virtari-native-spinner`: Activity of unknown length in six shapes, five sizes and three speeds.\n- `virtari-native-stepper`: Progress through a few numbered steps, across or down, with a status every step says aloud.\n- `virtari-native-switch`: An on or off setting that takes effect at once, tapped or dragged.\n- `virtari-native-table`: Table parts for small, hand-written tables, with measured columns, sideways scrolling, pinned columns, density, striping and selected rows.\n- `virtari-native-tabs`: Tabs with nine looks, an indicator that travels on a spring and can be dragged, a list that scrolls, and panels that swipe.\n- `virtari-native-tag-input`: Text field that turns words into removable tags, with paste, validation and spoken feedback.\n- `virtari-native-text`: Text and Heading with the Virtari type scale, tones and direction-aware alignment.\n- `virtari-native-textarea`: Multi-line text field that grows with its text between minRows and maxRows.\n- `virtari-native-timeline`: Events in order along a line, vertical or horizontal, with status marks, cards, badges and times.\n- `virtari-native-toast`: Short messages above the app that can be swiped away, stacked, updated by a promise and answered with an action.\n- `virtari-native-toggle`: A button that stays pressed, such as Bold or Favorite.\n- `virtari-native-tokens`: The Virtari theme for React Native: color roles, spacing, sizes, radii, type, shadows, layers and spring laws, resolved from the web tokens.\n- `virtari-native-tooltip`: Short extra words about a control: hold it, hover it or focus it.\n- `virtari-native-tree-view`: Nested rows that unfold in place, with optional single or multiple selection.\n- `virtari-native-utils`: Springs, fades and the small hooks every Virtari Native component is built with.\n- `virtari-native-visually-hidden`: Text that a screen reader speaks and nobody sees.\n\nIcons: import each icon by itself, `import IconCheck from \"@tabler/icons-react-native/IconCheck\"`, because the package index loads thousands. The names are the same as on the web; with the MCP server search the `icons` collection."
+      "body": "# Work with Virtari Native\n\nVirtari Native is the same design system as the web packages, built for React Native. `@virtari-packages/react-tabs` is `@virtari-packages/native-tabs`, with the same exports, part names, prop names, values and defaults wherever they make sense on a phone. There is no CSS: every value is read from a theme object, so the one way to do wrong is to write a literal.\n\n## The loop\n\n1. **Discover.** Find the native package in the list below, or with the MCP server call `list_records` with collection `packages` and `platform: \"react-native\"`. Read its skill (`virtari-native-<name>`) for the exact exports and props. If a web component has no native package yet, compose it from the foundation below; do not port web source by hand.\n2. **Compose.** Build screens from Virtari components, `View` rows and columns with gaps from the theme, and `Surface` for anything with a background. See `virtari-react-native-screens`.\n3. **Check.** Run `node src/virtari/ai/virtari-native-check.mjs` in the project (the checker is installed there by `npx virtari add virtari-ai`; in the Virtari repository it is `native/scripts/virtari-native-check.mjs`), or with the MCP server pass the files to `check_code` with `platform: \"react-native\"`. Fix every finding, then run the project's typecheck and tests. Do not report the work as done while the check fails, and do not add a `virtari-allow` comment without asking the person.\n4. **Look.** Light and dark, right-to-left, the largest system text size, reduced motion, and the surface style the app ships with. On a small phone and a tablet. If you cannot run the app, say so in the report.\n\n## Set up once\n\n```tsx\nimport { VirtariProvider } from \"@virtari-packages/native-core\";\nimport { expoGlass } from \"@virtari-packages/native-glass\";\n\nexport function App() {\n  return (\n    <VirtariProvider theme=\"system\" surfaceStyle=\"tonal\" radius=\"soft\" glass={expoGlass}>\n      <Screens />\n    </VirtariProvider>\n  );\n}\n```\n\n`VirtariProvider` supplies the theme, gestures, safe areas and the place overlays are drawn, and follows the device's dark mode, direction, reduced motion, reduced transparency and contrast settings. Put exactly one at the root. Its props: `theme` (`system`, `light`, `dark`, `dark-oled`), `surfaceStyle` (the five modes), `radius` (`soft`, `sharp`, `round`, `pill`), `density` (`touch`, `compact`), `dir`, `motion`, `colors` (brand overrides by role name), `fonts`, and `glass`. Without `glass`, the glass modes draw solid surfaces. `ThemeScope` re-themes one region.\n\n## Every value comes from the theme\n\n```tsx\nimport { View } from \"react-native\";\nimport { createStyles, useTheme } from \"@virtari-packages/native-core\";\n\nconst useStyles = createStyles((t) => ({\n  row: { flexDirection: \"row\", alignItems: \"center\", gap: t.spacing.clusterGap },\n  title: { ...t.type(\"lg\", \"semibold\"), color: t.color.text },\n}));\n```\n\n| Web | Native |\n| --- | --- |\n| `var(--vds-color-text-muted)` | `theme.color.textMuted` |\n| `var(--vds-space-4)` | `theme.space[4]` |\n| a spacing role such as `var(--vds-stack-gap)` | `theme.spacing.stackGap` (also `labelGap` 6, `clusterGap` 8, `gapRelated` 12, `slotGap` 16, `gapSection` 24, `insetSurface` 24) |\n| `var(--vds-size-md)` | `theme.size.md`, which is 44 at touch density |\n| `var(--vds-radius-card)` | `theme.radius.card` |\n| `font-size` and `line-height` | `theme.type(\"sm\", \"medium\")`, a complete text style |\n| a surface, overlay or navigation background with its border and shadow | `<Surface role=\"surface\" \\| \"overlay\" \\| \"navigation\" radius={…}>` |\n| a transition on a spring token | `springTo(value, \"settle\", reduced)` from `native-utils` |\n| an opacity or color transition | `fadeTo(value, \"fast\")` |\n| `onClick` | `onPress` |\n| `className` and `style` | `style` |\n| `margin-inline-start`, `inset-inline-end` | `marginStart`, `end` |\n| `data-state` selectors | plain props and state |\n| hover | the pressed state; `onHoverIn` exists only with a pointer |\n| `asChild` | `asChild`, through `Slot` or `Pressable` |\n\nThe foundation packages: `native-core` (provider, `useTheme`, `createStyles`, `Surface`, `useDirection`, `useReducedMotion`, `Portal`, field context), `native-tokens` (the theme), `native-utils` (`springTo`, `fadeTo`, `useControllableState`, ref types), `native-primitives` (`Pressable`, `Slot`, `Overlay`, `usePresence`, `useAnchor`, `Collapse`, `FieldFrame`), `native-icons` (`<Icon icon={IconCheck} />`), `native-text` (`Text`, `Heading`), `native-glass` (what draws glass).\n\n## Rules\n\n| ID | Fails on | Do instead | Checked by |\n| --- | --- | --- | --- |\n| VDN001 | hex, `rgb()`, `hsl()`, a gradient string or a named color in styles, color props or anywhere in code; `PlatformColor` and `DynamicColorIOS` | a color role from the tables above | node src/virtari/ai/virtari-native-check.mjs |\n| VDN002 | literal numbers in margin, padding, gap or insets, also added to an inset or a token; strokes other than 1 and 2; a token scaled by an arbitrary factor; a raw `gap` or `padding` prop | a spacing role or `theme.space` | node src/virtari/ai/virtari-native-check.mjs |\n| VDN003 | literal numbers in width, height, their minimum and maximum, and `flexBasis`; a numeric `size` prop on a Virtari component | `theme.size`, `theme.layout`, a size prop, `%` or `flex` | node src/virtari/ai/virtari-native-check.mjs |\n| VDN004 | any literal radius, in a style or a `radius` prop | a `theme.radius` role | node src/virtari/ai/virtari-native-check.mjs |\n| VDN005 | a hand-written `boxShadow` or `filter`, and the `shadow*` and `elevation` styles with literal values | `Surface` or `theme.elevation` | node src/virtari/ai/virtari-native-check.mjs |\n| VDN006 | literal font size, line height, weight, family or letter spacing; numbers given to `theme.type()` | `Text`, `Heading`, `theme.type()` | node src/virtari/ai/virtari-native-check.mjs |\n| VDN007 | any layer number other than `0`, `1`, `-1` | a `theme.layer` role | node src/virtari/ai/virtari-native-check.mjs |\n| VDN008 | `withTiming` or `withSpring` with literal numbers, an easing or no config; literal delays and durations; endless `withRepeat`; `Animated` and `LayoutAnimation` from react-native | `springTo`, `fadeTo` | node src/virtari/ai/virtari-native-check.mjs |\n| VDN010 | a theme name that is not installed, such as `theme.color.foo`, an unknown spring or an unknown role in `colors` | a real name; the checker suggests the closest | node src/virtari/ai/virtari-native-check.mjs |\n| VDN014 | comparing the window width with a number | `theme.breakpoint` | node src/virtari/ai/virtari-native-check.mjs |\n| VDN015 | `theme.palette` and numbered color steps | a semantic color role | node src/virtari/ai/virtari-native-check.mjs |\n| VDN020 | `marginLeft`, `paddingRight`, `left`, `right`, `borderTopLeftRadius`, `textAlign: \"left\"` | start and end | node src/virtari/ai/virtari-native-check.mjs |\n| VDN021 | `position: \"absolute\"`, `StyleSheet.absoluteFill` | layout primitives and overlay components | node src/virtari/ai/virtari-native-check.mjs |\n| VDN022 | negative margins, negative insets, a fixed `translateX` or `translateY` | change the parent's gap or padding role | node src/virtari/ai/virtari-native-check.mjs |\n| VDN025 | `surfaceStyle` on a `ThemeScope` around a single card, field or control | set the mode once, on the app or a large region | node src/virtari/ai/virtari-native-check.mjs |\n| VDN026 | importing `expo-blur`, `expo-glass-effect` or another blur package; `backdropFilter` | `Surface` and `glass={expoGlass}` | node src/virtari/ai/virtari-native-check.mjs |\n| VDN030 | `Text`, `TextInput`, `Pressable`, `Touchable*`, `Switch`, `Modal`, `Button`, `Alert`, `ActivityIndicator` or `SafeAreaView` from react-native; control roles and press handlers on a `View` or a `Text` | the Virtari component | node src/virtari/ai/virtari-native-check.mjs |\n| VDN031 | importing `@virtari-packages/*` in a project that has `virtari.json` | import from the local target | node src/virtari/ai/virtari-native-check.mjs |\n| VDN032 | a field with no `Field` around it and no `accessibilityLabel`; an icon-only or empty button with no `accessibilityLabel` | a `Field` with a label, or `accessibilityLabel` | node src/virtari/ai/virtari-native-check.mjs |\n| VDN033 | `allowFontScaling={false}`, `maxFontSizeMultiplier` below 2 | let the box grow | node src/virtari/ai/virtari-native-check.mjs |\n| VDN034 | a fixed `height` on a box that holds text, except scrollers | `minHeight` with a size role | node src/virtari/ai/virtari-native-check.mjs |\n| VDN035 | importing from `@tabler/icons-react-native` itself | import each icon by its own path | node src/virtari/ai/virtari-native-check.mjs |\n| VDN036 | words directly inside a `View`, `ScrollView` or `Surface`, which crash the app | `Text` or `Heading` | node src/virtari/ai/virtari-native-check.mjs |\n| VDN090 | a `virtari-allow` comment with no rule ID, more than one rule ID, a reason shorter than three words, or no matching finding | write the reason, or delete the comment | node src/virtari/ai/virtari-native-check.mjs |\n\nUntil every rule above has an automatic check, these hold without exception:\n\n1. **No raw values.** No hex color, no number for spacing, size, radius, font size or duration in application styles. Geometry that only a drawing needs lives in a component's `.tokens.ts` file.\n2. **Every pressable is the Virtari `Pressable`** (or a Virtari component built on it). It brings the spring, the press light, the focus ring, the disabled state and a 44 point touch target. Never `TouchableOpacity`, never your own opacity or scale on press.\n3. **Never a bare string in a `View`.** Text goes in `Text` or `Heading` from `native-text`.\n4. **Everything has a role, a name and a state**: `accessibilityRole`, `accessibilityLabel` for anything without visible text, `accessibilityState`. Words come from props, so they can be translated.\n5. **Start and end, never left and right**: `marginStart`, `paddingEnd`, `start`, `end`. Layout mirrors by itself; transforms, gestures and measured positions do not, so multiply those by `useDirection() === \"rtl\" ? -1 : 1`.\n6. **Text grows.** Never a fixed `height` on a box that holds text; use `minHeight`. Never turn off font scaling.\n7. **Springs move things, fades fade them.** Exits are shorter than entrances and never bounce. Pass `useReducedMotion()` to every `springTo`. Never animate a text color with a spring.\n8. **Glass comes from `Surface`.** Never draw your own blur, never lower a fill's opacity, never glass inside glass. Which parts are glass in each surface style is decided by the theme, not by the screen.\n9. **Status is never color alone.** Add an icon, text or shape. A solid fill takes only its own `on…` ink.\n10. **Overlays** use `usePresence`, `Overlay` and `Surface role=\"overlay\"`, with `useAnchor` when they belong to a trigger, and render only while `presence.mounted`.\n\n## The five surface modes\n\nSet `surfaceStyle` once on the provider. Components and `Surface` draw the mode; application code uses the same roles in every mode.\n\n| Mode | Separates by | Use for | Never |\n| --- | --- | --- | --- |\n| `tonal` | lightness | the default: dense product screens that must read the same in light and dark | a border or a shadow on a resting surface |\n| `bordered` | line | data-heavy screens: tables, settings, admin tools | the same border weight on a container and a control, a resting shadow, or a border directly inside a bordered parent |\n| `elevated` | shadow | card-based and marketing layouts | more than three heights (resting, raised or hover, overlay), or a shadow as the only cue in dark |\n| `glass` | blur over the application's own backdrop | media-rich or branded screens where surfaces sit over imagery or color | more than two glass layers, a glass field inside a glass card, or secondary text on thin glass |\n| `liquid-glass` | translucent glass on every surface, control, bar and overlay, each with its own fill, tone filter and rim | applications that want the whole interface in glass over a colorful or moving backdrop; prefer tonal or glass for reading-heavy pages | your own backdrop-filter; a fill with lowered opacity; a blurred surface inside another; more than one tinted element per view |\n\n## Motion\n\n| Spring | Use for | Web | React Native |\n| --- | --- | --- | --- |\n| bud | A small part arriving from its body: chip, tag, clear button. | `--vds-spring-bud` with `--vds-spring-bud-duration` | `springTo(value, \"bud\", reduced)` |\n| gel | A pulled control swinging back to rest. | `--vds-spring-gel` with `--vds-spring-gel-duration` | `springTo(value, \"gel\", reduced)` |\n| glide | A large surface travelling: dialog, drawer, sidebar, carousel, progress. | `--vds-spring-glide` with `--vds-spring-glide-duration` | `springTo(value, \"glide\", reduced)` |\n| press | A control under a finger, a dialog arriving, a checkmark landing. | `--vds-spring-press` with `--vds-spring-press-duration` | `springTo(value, \"press\", reduced)` |\n| quick | Leaving: closing height, a highlight moving between rows. No bounce. | `--vds-spring-quick` with `--vds-spring-quick-duration` | `springTo(value, \"quick\", reduced)` |\n| settle | A selection landing: tab indicator, sidebar, disclosure, list rows. | `--vds-spring-settle` with `--vds-spring-settle-duration` | `springTo(value, \"settle\", reduced)` |\n| slide | A menu or popover opening, a switch knob, an accordion: a selection travelling. | `--vds-spring-slide` with `--vds-spring-slide-duration` | `springTo(value, \"slide\", reduced)` |\n| swell | Hover growth. It wobbles, so keep the scale change small. | `--vds-spring-swell` with `--vds-spring-swell-duration` | `springTo(value, \"swell\", reduced)` |\n\n## Native packages in this snapshot\n\n- `virtari-native-accordion`: A group of rows that open in place, one at a time or several, and FAQAccordion for a list of questions.\n- `virtari-native-alert`: Message in the page about something that happened, in four severities.\n- `virtari-native-alert-dialog`: Confirmation that has to be answered, with action and cancel buttons in the right colors.\n- `virtari-native-avatar`: Round picture of a person with initials as a fallback and stable identity colors.\n- `virtari-native-badge`: Short status, count, dot or removable tag with separate intent and appearance.\n- `virtari-native-bottom-nav`: The bar of three to five destinations at the bottom of a phone screen, with a mark that slides and can be dragged, badges, an action button and glass.\n- `virtari-native-breadcrumb`: Trail of links to the levels above the current screen, with a menu for the folded middle.\n- `virtari-native-button`: Press action with intent colors, five variants, icon slots and a loading state.\n- `virtari-native-button-group`: Related buttons in a row or column, separate or joined into one bar.\n- `virtari-native-card`: Surface for one group of content, with header, content and footer sections and concentric nested corners.\n- `virtari-native-carousel`: Slides that follow the finger and land on a spring, with dots, buttons, looping and autoplay that can be paused.\n- `virtari-native-charts`: Nineteen charts drawn with Skia: lines, bars, shares, flows, grids and live data, with the same props and look as the web pack.\n- `virtari-native-charts-core`: Chart types, number formats, springs, mark sizes and path geometry, the same as on the web.\n- `virtari-native-checkbox`: Independent choices as bare boxes, labeled rows, cards and pills.\n- `virtari-native-chip`: Compact label for a person, filter or selection, with icon, label and remove parts.\n- `virtari-native-code`: Inline code, read-only code blocks and a code editor built on a text input, highlighted by a small built-in tokenizer.\n- `virtari-native-collapsible`: One region that opens and closes in place, with a trigger that announces its state.\n- `virtari-native-color-engine`: OKLCH color scales, contrast checks and accent suggestions in plain JavaScript, and createBrand, which turns a brand color into theme overrides.\n- `virtari-native-color-picker`: Color and gradient editor with a draggable area, sliders, value fields and swatches.\n- `virtari-native-command`: Command palette with fuzzy search, groups and keywords, in a bottom sheet or on the page.\n- `virtari-native-copy-button`: Copies text to the clipboard and shows the result in place.\n- `virtari-native-core`: Provider, theme hooks, Surface, text plumbing, field context and the portal every overlay uses.\n- `virtari-native-data-table`: Data table with sorting, search, filters, selection, paging, endless loading, resizing, cell editing, swipe actions and a card view.\n- `virtari-native-date-picker`: Calendar, range calendar, typed date and time fields, and date pickers that open in a bottom sheet, in any calendar system of @internationalized/date.\n- `virtari-native-dialog`: Modal dialog that stays above the keyboard, with fixed header and footer, a scrolling body and a built-in close button.\n- `virtari-native-drawer`: Panel from any edge that follows the finger, with snap points, a scrolling body that hands over to the drag, and keyboard avoidance.\n- `virtari-native-dropdown-menu`: Menu of actions that grows out of its trigger, with submenus, checkbox and radio items, and slide-to-choose.\n- `virtari-native-editor`: A block editor made of native text inputs: paragraphs, headings, lists, to-dos, quotes, code, dividers and images, inline marks stored as ranges, a formatting bar above the keyboard, and Markdown in and out.\n- `virtari-native-empty-state`: What to show when there is nothing: a picture, a reason and a next step.\n- `virtari-native-fieldset`: Field wires a label, helper text, error and counter to the control inside it; Fieldset groups fields under a legend.\n- `virtari-native-file-upload`: File picking with limits, validation messages and a list with thumbnails, progress, retry and remove.\n- `virtari-native-flag`: Country and region flags at one size and shape. They use the device's own flag emoji, so more than 250 flags add almost nothing to the app.\n- `virtari-native-flow`: A node canvas that pans and pinches, with nodes a finger can drag, SVG edges, handles, controls, a mini map, a layered layout helper and persistence.\n- `virtari-native-form`: Form scope with next-field and submit behaviour, plus FormField, FormItem, FormLabel, FormControl, FormDescription and FormMessage.\n- `virtari-native-glass`: The glass material for VirtariProvider, drawn by the system on iOS 26 and by a blur elsewhere.\n- `virtari-native-header`: App bar with rows for actions, titles and filters, a large title that collapses on scroll, and rows that hide or stay.\n- `virtari-native-icons`: Icon wrapper that takes any Tabler icon and follows the control it sits in.\n- `virtari-native-input`: Single-line text field with icons, addons, a clear button, password reveal and a password strength meter.\n- `virtari-native-kbd`: Keycaps and shortcuts, for tablets and phones with a keyboard attached.\n- `virtari-native-label`: Text that names a control, with a required marker and press-to-focus.\n- `virtari-native-language-picker`: Language choice in a sheet with search, from a catalog of about 240 languages and regional variants, with names in English, Persian, Arabic and the language itself.\n- `virtari-native-layout`: Page and flow primitives: Section, Main, Row, Col, Container, Stack, Cluster, Grid, Sidebar and Center.\n- `virtari-native-nav`: Navigation landmark with links, groups, badges and submenus that unfold in place, open as a popover, or shrink to an icon rail.\n- `virtari-native-number-input`: Number field with plus and minus buttons that repeat while held, optional sideways drag, limits and local digits.\n- `virtari-native-otp-input`: One-time code entry: one real text field under a row of cells, with SMS autofill, paste, and refused and accepted states.\n- `virtari-native-pagination`: Page controls for a list or table: previous and next, page numbers with a highlight that can be dragged, a range, and rows per page.\n- `virtari-native-phone-input`: Phone number field with a searchable country sheet, formatting while typing and an E.164 result.\n- `virtari-native-popover`: Small interactive panel that grows out of its trigger and stays on screen.\n- `virtari-native-primitives`: Behaviour without a look of its own: Pressable, Overlay, presence, anchoring, Collapse, FieldFrame and the draggable selection.\n- `virtari-native-progress`: How much is done, as a bar or a ring, or that work goes on when the amount is unknown.\n- `virtari-native-radio-group`: One choice out of a few, as radios, cards, pills or a segmented bar with a draggable tile.\n- `virtari-native-scroll-area`: A scrolling region with edge fades, arrow buttons, an end-reached callback, or a marquee that can be dragged and paused.\n- `virtari-native-segmented-control`: One choice out of two to five, all visible, on a track whose tile can be dragged.\n- `virtari-native-select`: Select for one value, Combobox for search and several values, and SelectField for a label, help and error. Short lists open as a menu, long ones as a sheet with search.\n- `virtari-native-separator`: Thin line between regions, horizontal or vertical, with optional words in the middle.\n- `virtari-native-sidebar`: Side navigation that is a drawer following the finger on phones and a column that folds into an icon rail on tablets.\n- `virtari-native-skeleton`: Placeholder shapes while content loads, and a crossfade to the real content.\n- `virtari-native-slider`: Picks a number or a range by dragging, with marks, a value bubble and a vertical layout.\n- `virtari-native-spinner`: Activity of unknown length in six shapes, five sizes and three speeds.\n- `virtari-native-stepper`: Progress through a few numbered steps, across or down, with a status every step says aloud.\n- `virtari-native-switch`: An on or off setting that takes effect at once, tapped or dragged.\n- `virtari-native-table`: Table parts for small, hand-written tables, with measured columns, sideways scrolling, pinned columns, density, striping and selected rows.\n- `virtari-native-tabs`: Tabs with nine looks, an indicator that travels on a spring and can be dragged, a list that scrolls, and panels that swipe.\n- `virtari-native-tag-input`: Text field that turns words into removable tags, with paste, validation and spoken feedback.\n- `virtari-native-text`: Text and Heading with the Virtari type scale, tones and direction-aware alignment.\n- `virtari-native-textarea`: Multi-line text field that grows with its text between minRows and maxRows.\n- `virtari-native-timeline`: Events in order along a line, vertical or horizontal, with status marks, cards, badges and times.\n- `virtari-native-toast`: Short messages above the app that can be swiped away, stacked, updated by a promise and answered with an action.\n- `virtari-native-toggle`: A button that stays pressed, such as Bold or Favorite.\n- `virtari-native-tokens`: The Virtari theme for React Native: color roles, spacing, sizes, radii, type, shadows, layers and spring laws, resolved from the web tokens.\n- `virtari-native-tooltip`: Short extra words about a control: hold it, hover it or focus it.\n- `virtari-native-tree-view`: Nested rows that unfold in place, with optional single or multiple selection.\n- `virtari-native-utils`: Springs, fades and the small hooks every Virtari Native component is built with.\n- `virtari-native-visually-hidden`: Text that a screen reader speaks and nobody sees.\n\nIcons: import each icon by itself, `import IconCheck from \"@tabler/icons-react-native/IconCheck\"`, because the package index loads thousands. The names are the same as on the web; with the MCP server search the `icons` collection."
     },
     {
       "id": "virtari-react-native-review",

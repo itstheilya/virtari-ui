@@ -8,6 +8,8 @@ module.exports = {
   moduleNameMapper: {
     "/installUIRuntimeBindings$": "<rootDir>/test/noop.ts",
     "^@virtari-packages/native-test$": "<rootDir>/test/index.tsx",
+    // The builds of d3 that Node can load without a transform.
+    "^(d3-[a-z-]+|internmap)$": "<rootDir>/node_modules/$1/dist/$1.js",
     "^@virtari-packages/(native-[^/]+)$": "<rootDir>/packages/$1/src",
   },
 };

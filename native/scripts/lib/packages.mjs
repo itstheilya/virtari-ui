@@ -9,7 +9,7 @@ export const repository = path.resolve(native, "..");
 export const ts = loadTypeScript(native);
 export const SCOPE = "@virtari-packages/";
 /** Packages without a component of their own. */
-export const FOUNDATION = new Set(["native-core", "native-tokens", "native-utils", "native-primitives", "native-glass", "native-color-engine"]);
+export const FOUNDATION = new Set(["native-core", "native-tokens", "native-utils", "native-primitives", "native-glass", "native-color-engine", "native-charts-core"]);
 
 export const posix = (value) => value.split(path.sep).join("/");
 export const read = (file) => readFileSync(file, "utf8").replace(/\r\n/g, "\n");
