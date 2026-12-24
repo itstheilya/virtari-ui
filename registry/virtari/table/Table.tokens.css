@@ -24,7 +24,7 @@
       var(--vds-font-sans, ui-sans-serif, system-ui, sans-serif);
     --table-font-size:      var(--vds-text-sm, 0.875rem);
     --table-line-height:    var(--vds-leading-normal, 1.5);
-    --table-font-weight:    var(--vds-font-weight-regular, 400);
+    --table-font-weight:    var(--vds-font-weight-normal, 400);
     --table-cell-color:     var(--vds-color-text, #111827);
 
     /* Header (th) text treatment */

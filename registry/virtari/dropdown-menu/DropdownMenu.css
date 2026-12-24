@@ -5,41 +5,116 @@
        smallest --vds-surface-width-* step (xs = 20rem), which is sized for
        dialog-class overlays, so the menu keeps its own local token. */
     --dropdown-menu-min-inline-size: 10rem;
+    --dropdown-menu-enter-scale: 0.8 0.45;
+    --dropdown-menu-item-stagger: calc(var(--vds-duration-fast) * 0.14);
     z-index: var(--vds-z-dropdown);
+    position: relative;
+    isolation: isolate;
     background-color: var(--vds-overlay-bg, var(--vds-color-surface));
-    border: 1px solid var(--vds-surface-border, var(--vds-color-border-muted));
+    -webkit-backdrop-filter: var(--vds-overlay-backdrop, none);
+    backdrop-filter: var(--vds-overlay-backdrop, none);
+    border: 1px solid var(--vds-overlay-border, var(--vds-color-border-muted));
     border-radius: var(--vds-radius-surface);
     box-shadow: var(--vds-overlay-shadow, var(--vds-shadow-lg));
-    overflow: hidden;
+    overflow: hidden auto;
+    overscroll-behavior: contain;
+    max-block-size: var(--vds-dropdown-menu-content-available-height, none);
     padding-block: var(--vds-space-1);
     min-inline-size: var(--dropdown-menu-min-inline-size);
-    animation: vds-fade-in var(--vds-duration-fast) var(--vds-ease-out);
+
+    /* The menu grows out of its trigger, then its items come into focus one
+       after another. Transitions, not keyframes, so an interrupted open or
+       close carries on from where it is.
+       Adapted from Liquid Glass UI (MIT), see THIRD_PARTY_NOTICES.md. */
+    transform-origin: var(--vds-dropdown-menu-content-transform-origin, center);
+    transition:
+      opacity calc(var(--vds-duration-fast) * 1.4) var(--vds-ease-swift),
+      scale var(--vds-spring-slide-duration) var(--vds-spring-slide);
+
+    @starting-style {
+      opacity: 0;
+      scale: var(--dropdown-menu-enter-scale);
+    }
+
+    /* A submenu comes out sideways, from the row that opened it. */
+    &:is([data-side="left"], [data-side="right"]) {
+      --dropdown-menu-enter-scale: 0.6 0.8;
+    }
 
     &[data-state="closed"] {
-      animation: vds-fade-out var(--vds-duration-fastest) var(--vds-ease-in);
+      opacity: 0;
+      scale: 0.96 0.92;
+      transition-duration: calc(var(--vds-duration-fast) * 1.4);
+      transition-timing-function: var(--vds-ease-swift);
+      /* Keeps the primitive mounted until the transition above has ended. */
+      animation: vds-dropdown-menu-exit calc(var(--vds-duration-fast) * 1.4);
     }
 
-    &[data-side="bottom"] {
-      animation: vds-slide-in-from-top var(--vds-duration-fast) var(--vds-ease-out);
-    }
-
-    &[data-side="top"] {
-      animation: vds-slide-in-from-bottom var(--vds-duration-fast) var(--vds-ease-out);
-    }
-
-    /* Logical side animations — the menu primitive flips `data-side` under dir="rtl", and
-       the logical keyframes flip their motion axis, so both combine to a
-       correctly mirrored slide in Persian/Arabic. */
-    &[data-side="left"] {
-      animation: vds-slide-in-from-inline-end var(--vds-duration-fast) var(--vds-ease-out);
-    }
-
-    &[data-side="right"] {
-      animation: vds-slide-in-from-inline-start var(--vds-duration-fast) var(--vds-ease-out);
+    @media (prefers-reduced-motion: reduce) {
+      &, &[data-side], &[data-state="closed"] {
+        --dropdown-menu-enter-scale: 1;
+        scale: 1;
+      }
     }
   }
 
+  @keyframes vds-dropdown-menu-exit {
+    to { visibility: visible; }
+  }
+
+  @keyframes vds-dropdown-menu-item-in {
+    from { opacity: 0; filter: blur(4px); }
+  }
+
+  /* Order in the stagger. It stops growing at the seventh row, so a long menu
+     is ready as soon as a short one. A group passes its own place on. */
+  :is(.vds-dropdown-menu-content, .vds-dropdown-menu-content [role="group"]) > * {
+    --_dropdown-menu-order: 6;
+
+    &:nth-child(1) { --_dropdown-menu-order: 0; }
+    &:nth-child(2) { --_dropdown-menu-order: 1; }
+    &:nth-child(3) { --_dropdown-menu-order: 2; }
+    &:nth-child(4) { --_dropdown-menu-order: 3; }
+    &:nth-child(5) { --_dropdown-menu-order: 4; }
+    &:nth-child(6) { --_dropdown-menu-order: 5; }
+
+    &[role="group"] { --_dropdown-menu-group-order: var(--_dropdown-menu-order); }
+
+    &:not([role="group"]) {
+      animation: vds-dropdown-menu-item-in calc(var(--vds-duration-fast) * 1.6) var(--vds-ease-swift) backwards;
+      animation-delay: calc(
+        var(--vds-duration-fast) * 0.3 +
+        min(var(--_dropdown-menu-group-order, 0) + var(--_dropdown-menu-order), 6) * var(--dropdown-menu-item-stagger)
+      );
+    }
+  }
+
+  /* One highlight that travels between rows; see useTravelingHighlight. */
+  .vds-dropdown-menu-content::before {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    top: 0;
+    left: 0;
+    inline-size: var(--_highlight-w, 0);
+    block-size: var(--_highlight-h, 0);
+    translate: var(--_highlight-x, 0) var(--_highlight-y, 0);
+    border-radius: var(--_highlight-radius, 0);
+    background-color: var(--_highlight-bg, transparent);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity var(--vds-duration-fast) var(--vds-ease-swift);
+  }
+
+  .vds-dropdown-menu-content[data-highlight]::before { opacity: 1; }
+  .vds-dropdown-menu-content[data-highlight="travel"]::before {
+    transition:
+      opacity var(--vds-duration-fast) var(--vds-ease-swift),
+      translate var(--vds-spring-quick-duration) var(--vds-spring-quick);
+  }
+
   .vds-dropdown-menu-item {
+    --dropdown-menu-item-bg-highlighted: var(--vds-color-neutral-a4, var(--vds-color-bg-muted));
     display: flex;
     align-items: center;
     gap: var(--vds-space-2);
@@ -51,14 +126,28 @@
     user-select: none;
     transition: background-color var(--vds-duration-fastest) var(--vds-ease-out);
 
-    &[data-highlighted] {
-      background-color: var(--vds-color-bg-muted);
+    &[data-highlighted],
+    &[data-state="open"] {
+      background-color: var(--dropdown-menu-item-bg-highlighted);
+    }
+
+    [data-highlight] > &[data-highlighted],
+    [data-highlight] [role="group"] > &[data-highlighted] {
+      background-color: transparent;
     }
 
     &[data-disabled] {
       opacity: var(--vds-opacity-disabled, 0.5);
       pointer-events: none;
     }
+  }
+
+  .vds-dropdown-menu-sub-chevron {
+    flex: none;
+    margin-inline-start: auto;
+    color: var(--vds-color-text-muted);
+
+    &:dir(rtl) { scale: -1 1; }
   }
 
   .vds-dropdown-menu-label {

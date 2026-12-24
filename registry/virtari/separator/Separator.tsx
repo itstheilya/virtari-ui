@@ -1,5 +1,5 @@
 import { cn } from "../../lib/utils";
-import type { ComponentRef, Ref } from "react";
+import { useId, type ComponentRef, type Ref } from "react";
 import * as SeparatorPrimitive from "../../lib/primitives/separator";
 
 /* ── Separator ── */
@@ -17,17 +17,20 @@ export function Separator({
   ref,
   ...props
 }: SeparatorProps) {
+  const labelId = useId();
   if (label && orientation === "horizontal") {
     return (
       <div
         ref={ref as Ref<HTMLDivElement>}
         role={decorative ? "none" : "separator"}
         aria-orientation={decorative ? undefined : "horizontal"}
+        aria-labelledby={decorative || props["aria-label"] ? undefined : labelId}
         className={cn("vds-separator vds-separator--labeled", className)}
         data-orientation="horizontal"
+        {...props}
       >
         <span className="vds-separator__line" aria-hidden="true" />
-        <span className="vds-separator__label">{label}</span>
+        <span id={labelId} className="vds-separator__label">{label}</span>
         <span className="vds-separator__line" aria-hidden="true" />
       </div>
     );

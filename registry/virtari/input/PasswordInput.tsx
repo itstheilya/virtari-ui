@@ -223,6 +223,7 @@ export const PasswordInput = forwardRef<HTMLInputElement, PasswordInputProps>(fu
   const controlId = id ?? `vds-password-input-${generatedId}`;
   const meterId = strengthId ?? `${controlId}-strength`;
   const [internalRevealed, setInternalRevealed] = useState(defaultRevealed);
+  const [swapped, setSwapped] = useState(false);
   const [pwAnim, setPwAnim] = useState<"reveal" | "hide" | null>(null);
   const [uncontrolledValue, setUncontrolledValue] = useState(
     resolveTextValue(defaultValue),
@@ -256,13 +257,18 @@ export const PasswordInput = forwardRef<HTMLInputElement, PasswordInputProps>(fu
 
   const mergedRef = useComposedRefs(localRef, ref);
 
+  // Inline options and callbacks change identity on every render; report value changes only.
+  const analysisKey = JSON.stringify(analysis);
+  const reportStrength = useRef(() => {});
+  reportStrength.current = () => onStrengthChange?.(analysis);
   useEffect(() => {
-    onStrengthChange?.(analysis);
-  }, [onStrengthChange, analysis]);
+    reportStrength.current();
+  }, [analysisKey]);
 
   const setRevealState = (next: boolean) => {
     if (!isRevealedControlled) setInternalRevealed(next);
     onRevealedChange?.(next);
+    setSwapped(true);
     setPwAnim(next ? "reveal" : "hide");
   };
 
@@ -305,6 +311,7 @@ export const PasswordInput = forwardRef<HTMLInputElement, PasswordInputProps>(fu
             className="vds-input-field-action"
             aria-label={isRevealed ? hidePasswordLabel : showPasswordLabel}
             aria-pressed={isRevealed}
+            data-swapped={swapped || undefined}
             disabled={disabled}
             onClick={() => setRevealState(!isRevealed)}
           >

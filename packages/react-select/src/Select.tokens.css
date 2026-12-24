@@ -25,7 +25,7 @@
 
     /* Colors — soft appearance (default) */
     --select-trigger-bg: var(--vds-field-bg, var(--vds-color-surface-field, var(--vds-color-surface, #ffffff)));
-    --select-trigger-shadow: var(--vds-field-shadow, none);
+    --select-trigger-shadow: inset 0 -1px 0 var(--_field-line, var(--vds-field-indicator, transparent)), var(--vds-field-shadow, 0 0 transparent);
     --select-trigger-bg-hover: var(--vds-field-bg, var(--vds-color-surface-hover, #f9fafb));
     --select-trigger-border-color: var(--vds-field-border, var(--vds-color-border-interactive, #6b7280));
     --select-trigger-border-color-hover: var(--vds-field-border-hover, var(--vds-color-neutral-10, #4b5563));
@@ -50,17 +50,19 @@
   /* ── Content (popover panel) ── */
   .vds-select-content {
     --select-content-bg: var(--vds-overlay-bg, var(--vds-color-surface, #ffffff));
-    --select-content-border-color: var(--vds-surface-border, var(--vds-color-border-muted, #e5e7eb));
+    --select-content-border-color: var(--vds-overlay-border, var(--vds-color-border-muted, #e5e7eb));
     --select-content-border-width: 1px;
     --select-content-radius: var(--vds-radius-select-content, var(--vds-radius-element, 0.5rem));
     --select-content-shadow: var(--vds-overlay-shadow, var(--vds-shadow-lg));
     --select-content-padding-block: 0;
     --select-content-z-index: var(--vds-z-dropdown, 1500);
 
-    --select-content-transition-duration: var(--vds-duration-fast, 100ms);
-    --select-content-transition-duration-out: var(--vds-duration-fastest, 50ms);
-    --select-content-transition-easing: var(--vds-ease-out, cubic-bezier(0, 0, 0.2, 1));
-    --select-content-transition-easing-out: var(--vds-ease-in, cubic-bezier(0.4, 0, 1, 1));
+    --select-content-transition-duration: var(--vds-spring-slide-duration, 530ms);
+    --select-content-transition-duration-out: calc(var(--vds-duration-fast, 100ms) * 1.4);
+    --select-content-transition-easing: var(--vds-spring-slide, cubic-bezier(0.32, 0.72, 0, 1));
+    --select-content-transition-easing-out: var(--vds-ease-swift, cubic-bezier(0.23, 1, 0.32, 1));
+    --select-content-fade-duration: calc(var(--vds-duration-fast, 100ms) * 1.4);
+    --select-content-enter-scale: 0.92 0.45;
   }
 
   /* ── Item ── */
@@ -72,7 +74,7 @@
     --select-item-font-size: var(--vds-text-sm, 0.875rem);
 
     --select-item-bg: transparent;
-    --select-item-bg-highlighted: var(--vds-color-bg-muted, #f3f4f6);
+    --select-item-bg-highlighted: var(--vds-color-neutral-a4, var(--vds-color-bg-muted, #f3f4f6));
     --select-item-text-color: var(--vds-color-text, #111827);
     --select-item-indicator-color: var(--vds-color-primary-9, #6366f1);
 
@@ -192,6 +194,7 @@
   /* Invalid (form error) */
   :is(.vds-select-trigger, .vds-select-control)[aria-invalid="true"] {
     --select-trigger-border-color: var(--vds-color-danger-solid, #ef4444);
+    --_field-line: transparent;
     --select-trigger-border-color-hover: var(--vds-color-danger-solid-hover, #dc2626);
     --select-trigger-focus-ring-color: var(--vds-color-danger-solid, #ef4444);
     --select-trigger-focus-border-color: var(--vds-color-danger-solid, #ef4444);

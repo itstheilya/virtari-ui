@@ -33,11 +33,13 @@ server logs.
 
 | Domain | Service | Status |
 |---|---|---|
-| `virtari.iamilya.com` | Virtari docs frontend | Points to the latest static docs build |
+| `design.virtari.com` | Virtari docs frontend | Points to the latest static docs build |
+| `virtari.iamilya.com` | Previous address | 301 redirect to `design.virtari.com` |
 
 DNS must point at the ZeroHero server:
 
 ```text
+design.virtari.com  A 202.61.198.149
 virtari.iamilya.com A 202.61.198.149
 ```
 
@@ -134,8 +136,12 @@ Issue the certificate:
 ```bash
 certbot certonly --webroot \
   -w /var/www/certbot \
-  -d virtari.iamilya.com
+  -d design.virtari.com -d virtari.iamilya.com
 ```
+
+The tracked HTTPS config reads `/etc/nginx/ssl/cloudflare-origin.pem` and
+`.key`. Point `ssl_certificate` and `ssl_certificate_key` at the certificate
+that covers both domains before installing it.
 
 Install the final HTTPS config:
 
@@ -184,7 +190,8 @@ pnpm --filter @virtari-packages/docs run build
 release="/var/www/sites/virtari.iamilya.com/releases/$(date +%Y%m%d%H%M%S)-$(git rev-parse --short HEAD)"
 mkdir -p "$release"
 cp -a apps/docs/dist/. "$release"/
-ln -sfn "$release" /var/www/sites/virtari.iamilya.com/current
+ln -sfn "$release" /var/www/sites/virtari.iamilya.com/current.next
+mv -Tf /var/www/sites/virtari.iamilya.com/current.next /var/www/sites/virtari.iamilya.com/current
 ```
 
 Nginx does not need to reload after a normal deploy because it serves the
@@ -192,7 +199,8 @@ Nginx does not need to reload after a normal deploy because it serves the
 
 ## Updating Nginx Config
 
-Edit the tracked files under:
+Compare the live file with the tracked one before replacing it. Edit the
+tracked files under:
 
 ```text
 deploy/nginx/

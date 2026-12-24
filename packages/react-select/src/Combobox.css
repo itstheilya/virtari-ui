@@ -34,7 +34,7 @@
       border-color var(--combobox-trigger-transition-duration) var(--combobox-trigger-transition-easing),
       box-shadow 180ms ease-out,
       color var(--combobox-trigger-transition-duration) var(--combobox-trigger-transition-easing),
-      scale 140ms var(--combobox-trigger-transition-easing);
+      scale var(--vds-spring-press-duration, 140ms) var(--vds-spring-press, ease-out);
     @media (prefers-reduced-motion: reduce) {
       transition-duration: 0s;
     }
@@ -45,9 +45,14 @@
     border-color: var(--combobox-trigger-border-color-hover);
   }
 
+  .vds-combobox-trigger:hover:not(:disabled):not([aria-disabled="true"]):not([aria-invalid="true"]) {
+    --_field-line: var(--vds-field-indicator-hover, transparent);
+  }
+
   .vds-combobox-trigger:focus-visible {
     border-color: var(--combobox-trigger-focus-border-color);
-    outline: none;
+    outline: var(--vds-focus-ring-width) solid var(--vds-color-ring);
+    outline-offset: -1px;
     box-shadow: 0 0 0 4px var(--combobox-trigger-focus-alpha), 0 0 12px 2px var(--combobox-trigger-focus-soft-alpha);
     @media (forced-colors: active) {
       outline: 2px solid Highlight;
@@ -135,7 +140,7 @@
     opacity: var(--combobox-trigger-icon-opacity);
     flex: none;
     transition:
-      transform var(--combobox-trigger-transition-duration) var(--combobox-trigger-transition-easing),
+      transform var(--vds-spring-slide-duration, 200ms) var(--vds-spring-slide, ease-out),
       opacity var(--combobox-trigger-transition-duration) var(--combobox-trigger-transition-easing);
   }
 
@@ -167,7 +172,8 @@
     background-color: color-mix(in oklch, currentColor 18%, transparent);
   }
   .vds-combobox-clear:focus-visible {
-    outline: none;
+    outline: var(--vds-focus-ring-width) solid var(--vds-color-ring);
+    outline-offset: -2px;
     box-shadow: 0 0 0 4px var(--vds-color-primary-a4), 0 0 12px 2px var(--vds-color-primary-a2);
 
     @media (forced-colors: active) {
@@ -210,18 +216,60 @@
     max-inline-size: min(var(--vds-popover-content-available-width, 100vw), calc(100vw - 1rem), 32rem);
     max-block-size: var(--vds-popover-content-available-height, 80vh);
     background-color: var(--combobox-content-bg);
+    -webkit-backdrop-filter: var(--vds-overlay-backdrop, none);
+    backdrop-filter: var(--vds-overlay-backdrop, none);
     border: var(--combobox-content-border-width) solid var(--combobox-content-border-color);
     border-radius: var(--combobox-content-radius);
     box-shadow: var(--combobox-content-shadow);
     overflow: hidden;
     display: flex;
     flex-direction: column;
-    animation: vds-fade-in var(--combobox-content-transition-duration) var(--combobox-content-transition-easing);
+    transform-origin: var(--vds-popover-content-transform-origin, center);
+    transition:
+      opacity var(--combobox-content-fade-duration) var(--combobox-content-transition-easing-out),
+      scale var(--combobox-content-transition-duration) var(--combobox-content-transition-easing);
+
+    @starting-style {
+      opacity: 0;
+      scale: var(--combobox-content-enter-scale);
+    }
   }
 
   .vds-combobox-content[data-state="closed"] {
-    animation: vds-fade-out var(--vds-duration-fastest, 50ms) var(--vds-ease-in, cubic-bezier(0.4, 0, 1, 1));
+    opacity: 0;
+    scale: var(--combobox-content-exit-scale);
+    transition-duration: var(--combobox-content-transition-duration-out);
+    transition-timing-function: var(--combobox-content-transition-easing-out);
+    /* Keeps the primitive mounted until the transition above has ended. */
+    animation: vds-combobox-exit var(--combobox-content-transition-duration-out);
   }
+
+  @keyframes vds-combobox-exit {
+    to { visibility: visible; }
+  }
+
+  @keyframes vds-combobox-item-in {
+    from { opacity: 0; filter: blur(4px); }
+  }
+
+  /* Rows come into focus one after another as the panel opens, never while
+     filtering. The delay stops growing at the seventh row. */
+  .vds-combobox-options[data-entering] :is(.vds-combobox-item, .vds-combobox-group-heading) {
+    animation: vds-combobox-item-in calc(var(--vds-duration-fast, 100ms) * 1.6) var(--vds-ease-swift, ease-out) backwards;
+    animation-delay: calc(var(--vds-duration-fast, 100ms) * (0.3 + 0.14 * var(--_combobox-order, 6)));
+  }
+
+  .vds-combobox-options[data-entering] :is(.vds-combobox-item, [data-virtual-row]) {
+    &:nth-child(1) { --_combobox-order: 0; }
+    &:nth-child(2) { --_combobox-order: 1; }
+    &:nth-child(3) { --_combobox-order: 2; }
+    &:nth-child(4) { --_combobox-order: 3; }
+    &:nth-child(5) { --_combobox-order: 4; }
+    &:nth-child(6) { --_combobox-order: 5; }
+  }
+
+  /* A virtual row passes its place on to the only item it holds. */
+  .vds-combobox-options[data-entering] [data-virtual-row] > .vds-combobox-item { --_combobox-order: inherit; }
 
   /* ── Input (search row) ── */
   .vds-combobox-input-wrap {
@@ -275,7 +323,33 @@
 
   .vds-combobox-options {
     /* scroll surface set via inline style (maxHeight) from the component */
+    position: relative;
+    isolation: isolate;
     overscroll-behavior: contain;
+  }
+
+  /* One highlight that travels between rows; see useTravelingHighlight. */
+  .vds-combobox-options::before {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    top: 0;
+    left: 0;
+    inline-size: var(--_highlight-w, 0);
+    block-size: var(--_highlight-h, 0);
+    translate: var(--_highlight-x, 0) var(--_highlight-y, 0);
+    border-radius: var(--_highlight-radius, 0);
+    background-color: var(--_highlight-bg, transparent);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity var(--vds-duration-fast, 100ms) ease-out;
+  }
+
+  .vds-combobox-options[data-highlight]::before { opacity: 1; }
+  .vds-combobox-options[data-highlight="travel"]::before {
+    transition:
+      opacity var(--vds-duration-fast, 100ms) ease-out,
+      translate var(--vds-spring-quick-duration, 250ms) var(--vds-spring-quick, ease-out);
   }
 
   /* ── Item ── */
@@ -303,6 +377,10 @@
     background-color: var(--combobox-item-bg-highlighted);
   }
 
+  .vds-combobox-options[data-highlight] .vds-combobox-item[data-highlighted="true"] {
+    background-color: transparent;
+  }
+
   .vds-combobox-item[aria-selected="true"]:not([data-highlighted="true"]) {
     background-color: var(--combobox-item-bg-selected);
   }
@@ -323,6 +401,15 @@
     align-items: center;
     color: var(--combobox-item-indicator-color);
     flex: none;
+    transition:
+      opacity var(--vds-duration-fast, 100ms) ease-out,
+      scale var(--vds-spring-press-duration, 200ms) var(--vds-spring-press, ease-out);
+
+    @starting-style {
+      opacity: 0;
+      scale: 0.5;
+    }
+    @media (prefers-reduced-motion: reduce) { transition: none; }
   }
 
   /* ── Group ── */
@@ -385,8 +472,9 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .vds-combobox-content, .vds-combobox-spinner > svg, .vds-combobox-loading-spinner > svg { animation: none !important; }
+  .vds-combobox-spinner > svg, .vds-combobox-loading-spinner > svg { animation: none !important; }
   .vds-combobox-trigger:active { scale: 1 !important; }
+  .vds-combobox-content { scale: 1 !important; }
 }
 
 [data-vds-no-micro] .vds-combobox-trigger:active { scale: 1; transition: none; }

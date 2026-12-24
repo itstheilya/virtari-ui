@@ -25,7 +25,7 @@ All documentation sections importing this package (some demonstrate another pack
 - `card/4` — Pricing Layout; source `apps/docs/src/pages/CardPage.tsx` lines 185–264.
 - `card/5` — Nested surfaces; source `apps/docs/src/pages/CardPage.tsx` lines 266–282.
 - `card/6` — Usage; source `apps/docs/src/pages/CardPage.tsx` lines 284–315.
-- `data-table-users/page` — data-table-users page; source `apps/docs/src/pages/DataTableUsersPage.tsx` lines 1–1553.
+- `data-table-users/page` — data-table-users page; source `apps/docs/src/pages/DataTableUsersPage.tsx` lines 1–1554.
 - `design-guidelines/1` — {copy("Make every field understandable", "هر فیلد را قابل‌فهم کنید")}; source `apps/docs/src/pages/DesignGuidelinesPage.tsx` lines 61–69.
 - `design-guidelines/2` — {copy("Give actions a clear hierarchy", "به اقدام‌ها سلسله‌مراتب بدهید")}; source `apps/docs/src/pages/DesignGuidelinesPage.tsx` lines 70–77.
 - `design-guidelines/3` — {copy("Make keyboard use predictable", "کار با کیبورد را پیش‌بینی‌پذیر کنید")}; source `apps/docs/src/pages/DesignGuidelinesPage.tsx` lines 78–88.
@@ -56,13 +56,13 @@ All documentation sections importing this package (some demonstrate another pack
 - `flow/3` — Layered Layout; source `apps/docs/src/pages/FlowPage.tsx` lines 805–810.
 - `flow/4` — Persistence + Handoff; source `apps/docs/src/pages/FlowPage.tsx` lines 812–817.
 - `flow/5` — Best Practices 2026; source `apps/docs/src/pages/FlowPage.tsx` lines 819–828.
-- `introduction/1` — {label("Principles in practice", "اصول در عمل")}; source `apps/docs/src/pages/IntroductionPage.tsx` lines 33–40.
-- `introduction/2` — {label("Three surface styles, one system", "سه سبک سطح، یک سیستم")}; source `apps/docs/src/pages/IntroductionPage.tsx` lines 41–44.
-- `introduction/3` — {label("Fields on colored surfaces", "ورودی‌ها روی سطوح رنگی")}; source `apps/docs/src/pages/IntroductionPage.tsx` lines 45–54.
-- `introduction/4` — {t("whatIs.title")}; source `apps/docs/src/pages/IntroductionPage.tsx` lines 55–68.
-- `introduction/5` — {t("cssFeatures.title")}; source `apps/docs/src/pages/IntroductionPage.tsx` lines 70–82.
-- `introduction/6` — {t("quickStart.title")}; source `apps/docs/src/pages/IntroductionPage.tsx` lines 84–88.
-- `introduction/7` — {t("architecture.title")}; source `apps/docs/src/pages/IntroductionPage.tsx` lines 90–92.
+- `introduction/1` — {label("Principles in practice", "اصول در عمل")}; source `apps/docs/src/pages/IntroductionPage.tsx` lines 27–34.
+- `introduction/2` — {label("Five surface styles, one system", "پنج سبک سطح، یک سیستم")}; source `apps/docs/src/pages/IntroductionPage.tsx` lines 35–38.
+- `introduction/3` — {label("Fields on colored surfaces", "ورودی‌ها روی سطوح رنگی")}; source `apps/docs/src/pages/IntroductionPage.tsx` lines 39–48.
+- `introduction/4` — {t("whatIs.title")}; source `apps/docs/src/pages/IntroductionPage.tsx` lines 49–62.
+- `introduction/5` — {t("cssFeatures.title")}; source `apps/docs/src/pages/IntroductionPage.tsx` lines 64–76.
+- `introduction/6` — {t("quickStart.title")}; source `apps/docs/src/pages/IntroductionPage.tsx` lines 78–82.
+- `introduction/7` — {t("architecture.title")}; source `apps/docs/src/pages/IntroductionPage.tsx` lines 84–86.
 - `nav/1` — One nav, many shapes; source `apps/docs/src/pages/NavPage.tsx` lines 168–196.
 - `nav/2` — Icons — icon, label, badge, kbd; source `apps/docs/src/pages/NavPage.tsx` lines 206–256.
 - `nav/3` — Sidebar — declarative API; source `apps/docs/src/pages/NavPage.tsx` lines 266–324.

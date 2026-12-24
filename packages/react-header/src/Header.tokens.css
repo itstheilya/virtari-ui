@@ -17,13 +17,13 @@
 
     /* Z-index stack — top row sits above main, which sits above bottom.
        Above typical content (10..20) but below modal / toast (40+). */
-    --header-z-top:    32;
-    --header-z-main:   31;
-    --header-z-bottom: 30;
+    --header-z-top:    calc(var(--vds-z-sticky, 1100) + 2);
+    --header-z-main:   calc(var(--vds-z-sticky, 1100) + 1);
+    --header-z-bottom: var(--vds-z-sticky, 1100);
 
     /* Motion */
-    --header-transition-duration: var(--vds-duration-normal, 200ms);
-    --header-transition-easing:   var(--vds-ease-out, cubic-bezier(0, 0, 0.2, 1));
+    --header-transition-duration: var(--vds-duration-slower, 400ms);
+    --header-transition-easing:   var(--vds-ease-fluid, cubic-bezier(0.22, 1, 0.36, 1));
   }
 
   /* ─────────────────────────────────────────────
@@ -39,7 +39,8 @@
     --row-section-item-gap: var(--vds-space-3, 0.75rem);
     --row-container-width: var(--vds-container-width-default, 80rem);
 
-    --row-background:     var(--vds-color-surface, #ffffff);
+    --row-background:     var(--vds-navigation-bg, var(--vds-color-surface, #ffffff));
+    --row-backdrop:       var(--vds-navigation-backdrop, none);
     --row-text-color:     var(--vds-color-text, #111827);
     --row-border-color:   var(--vds-color-border-muted, #e5e7eb);
     --row-border-block-end: 1px solid var(--row-border-color);
@@ -61,6 +62,9 @@
   /* ─────────────────────────────────────────────
    * 4. Row background presets
    * ───────────────────────────────────────────── */
+  .vds-header__row:is([data-background="none"], [data-background="subtle"], [data-background="muted"], [data-background="emphasis"], [data-transparent="true"]) {
+    --row-backdrop: none;
+  }
   .vds-header__row[data-background="none"] {
     --row-background: transparent;
     --row-border-block-end: 0;

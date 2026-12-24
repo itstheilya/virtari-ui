@@ -7,6 +7,7 @@ import { cn } from "../../../lib/utils";
 
 import { useDataTableContext } from "../DataTableContext";
 import { stickyAttr } from "../utils/sticky";
+import { totalRowCount } from "../utils/row-position";
 import type { DataTableStickyMode } from "../utils/sticky";
 
 export interface DataTablePaginationProps {
@@ -40,10 +41,7 @@ export function DataTablePagination({
 }: DataTablePaginationProps) {
   const { table, rowCount, mode, size: tableSize } = useDataTableContext();
   const { pageIndex, pageSize } = table.getState().pagination;
-  const total =
-    mode === "server"
-      ? (rowCount ?? 0)
-      : table.getFilteredRowModel().rows.length;
+  const total = totalRowCount(table, mode, rowCount);
   const resolvedSize = size ?? tableSize;
 
   const style =

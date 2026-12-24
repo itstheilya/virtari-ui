@@ -44,9 +44,16 @@ Source: `packages/react-collapsible/src/Collapsible.tsx`
 export function CollapsibleContent({ className, ref, ...props }: CollapsibleContentProps);
 ```
 
+Source: `packages/react-collapsible/src/useHeightHandoff.ts`
+
+```tsx
+export function useHeightHandoff<T extends HTMLElement>();
+```
+
 ## Source files
 
 - `packages/react-collapsible/src/Collapsible.css`
 - `packages/react-collapsible/src/Collapsible.tsx`
 - `packages/react-collapsible/src/index.ts`
+- `packages/react-collapsible/src/useHeightHandoff.ts`
 - `packages/react-collapsible/package.json`

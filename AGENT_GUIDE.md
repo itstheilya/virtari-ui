@@ -1,18 +1,20 @@
 # Virtari Design System — Agent Integration Guide
 
-Complete reference for an AI coding agent on how to consume `@virtari-packages/*` in a React project.
+Reference for an AI coding agent on how to consume the published `@virtari-packages/*` packages in a React project.
+
+> **Read first.** The primary way to use Virtari is as source installed by the CLI (`virtari init`, `virtari add <item>`), described in `docs/source-registry.md`. A project that has a `virtari.json` imports from its local target and must not import `@virtari-packages/*`; this guide then applies only for its token and component conventions. In both modes the design rules in `docs/design-rules.md` are binding, and `virtari check` must pass before work is reported as done.
 
 ---
 
 ## 1. What this is
 
-A private React + CSS design system published to **GitHub Packages** under the `Virtari-Packages` organization. 49 independent packages, all under the scope `@virtari-packages/*`. Every package ships ESM + CJS + CSS.
+A private React + CSS design system published to **GitHub Packages** under the `Virtari-Packages` organization. Independent packages, all under the scope `@virtari-packages/*`; `ai/catalog.json` and `virtari list` hold the current inventory. Every package ships ESM + CJS + CSS.
 
 Three architectural rules that matter for every component:
 
-- **Token-driven.** Every color, radius, spacing, typography value comes from a CSS custom property like `--vds-color-primary-500`. Override that variable and the component reflects it instantly, no rebuild.
+- **Token-driven.** Every color, radius, spacing, typography value comes from a CSS custom property like `--vds-color-primary-solid` or `--vds-radius-control`. Override the brand primitives and every component reflects it instantly, no rebuild.
 - **Logical properties + RTL-safe.** Components use `margin-inline`, `padding-block`, `inset-inline-start` — they flip correctly when the host document sets `dir="rtl"`.
-- **Styles live in `@layer design-system.components`.** Consumer CSS can always override without `!important`.
+- **Styles live in cascade layers** (components in `@layer design-system.components`). Unlayered consumer CSS wins over every normal Virtari declaration, so `!important` is never needed.
 
 ---
 
@@ -71,19 +73,20 @@ pnpm add @virtari-packages/react-button @virtari-packages/react-input @virtari-p
 
 ## 4. Bootstrap the app
 
-Do this **once** at the entry file (`main.tsx` / `app/layout.tsx` / whichever is your root). Order matters: tokens → core → utilities → component styles.
+Do this **once** at the entry file (`main.tsx` / `app/layout.tsx` / whichever is your root). The convention is core → tokens → component styles → utilities. Core declares the cascade layer order, so load it first.
 
 ```ts
 // src/main.tsx
+import "@virtari-packages/core";                    // reset + CSS layer order (first)
 import "@virtari-packages/tokens";                  // CSS custom properties
-import "@virtari-packages/core";                    // reset + CSS layers
-import "@virtari-packages/utilities";               // utility classes (optional but recommended)
 
 // per-component styles — one import per component you render
 import "@virtari-packages/react-button/styles";
 import "@virtari-packages/react-input/styles";
 import "@virtari-packages/react-dialog/styles";
 // …
+
+import "@virtari-packages/utilities";               // utility classes (optional)
 
 // your own theme overrides (always last)
 import "./styles/theme.css";
@@ -160,58 +163,52 @@ export function SignIn() {
 All visual atoms read from `--vds-*` CSS custom properties. Override them at the scope you want.
 
 ### App-wide brand change
+Brand color is a twelve-step primitive scale per intent, set under a `data-brand` attribute. The semantic roles that components consume (`--vds-color-primary-solid`, `--vds-color-primary-bg`, `--vds-color-primary-text`, ...) are derived from it. Generate the scale with the Color Engine (`docs/color-engine.md`) or start from `packages/tokens/src/brands/_template.css`; do not hand-pick single steps.
+
 ```css
 /* src/styles/theme.css */
+@layer tokens.brand {
+  [data-brand="acme"] {
+    --vds-color-primary-1:  oklch(0.985 0.005 265);
+    /* … steps 2 to 11 from the Color Engine … */
+    --vds-color-primary-12: oklch(0.260 0.140 265);
+  }
+}
+
 :root {
-  /* Primary ramp — 10 shades */
-  --vds-color-primary-50:  oklch(97% 0.02 265);
-  --vds-color-primary-100: oklch(94% 0.05 265);
-  --vds-color-primary-200: oklch(88% 0.10 265);
-  --vds-color-primary-300: oklch(80% 0.14 265);
-  --vds-color-primary-400: oklch(70% 0.18 265);
-  --vds-color-primary-500: oklch(62% 0.20 265);  /* main brand */
-  --vds-color-primary-600: oklch(54% 0.20 265);
-  --vds-color-primary-700: oklch(46% 0.18 265);
-  --vds-color-primary-800: oklch(38% 0.14 265);
-  --vds-color-primary-900: oklch(30% 0.10 265);
-
-  /* Shape */
-  --vds-radius-element: 0.75rem;   /* buttons, inputs */
-  --vds-radius-surface: 1rem;      /* cards, dialogs */
-
-  /* Typography */
-  --vds-font-sans: "Vazirmatn", "Inter", system-ui, sans-serif;
+  --vds-font-sans: "Inter", system-ui, sans-serif;
 }
 ```
+```html
+<html data-brand="acme" data-theme="light">
+```
+
+Steps 1 and 2 are canvas, 3 to 5 component fills, 6 to 8 borders, 9 and 10 solid fills, 11 and 12 text. Application code never consumes a numbered step; it consumes the semantic roles.
 
 ### Dark mode (switch at runtime)
-```css
-[data-theme="dark"] {
-  --vds-color-bg-default: oklch(18% 0.01 260);
-  --vds-color-text-default: oklch(96% 0.005 260);
-  /* override any other semantic token you need */
-}
-```
+Dark values ship with the tokens. Switch the attribute; do not redefine colors.
 ```ts
 document.documentElement.dataset.theme = "dark";
 ```
+A brand needs its own dark scale under `[data-brand="acme"][data-theme="dark"], [data-theme="dark"] [data-brand="acme"]` (and the same pair for `dark-oled`), as in the template. A brand scoped to a wrapper needs `data-theme` on that same wrapper, because the semantic roles are resolved where `data-theme` is set.
 
-### Scoped override (one subtree)
-```tsx
-<section style={{ "--vds-color-primary-500": "#10b981" }}>
-  <Button>Green button, rest of the app unchanged</Button>
-</section>
+### Shape, surface and scoped overrides
+```html
+<html data-radius="soft" data-surface-style="tonal">
 ```
+`data-radius` is `sharp`, `soft`, `round` or `pill`; `data-surface-style` is `bordered`, `tonal` or `elevated`. Any of these attributes can also be set on a wrapper to scope it to one subtree. Portalled content sits outside that wrapper, so set the attribute on the portalled content as well.
 
 ### Key token namespaces
-- `--vds-color-{intent}-{50..900}` — intent = primary | success | warning | danger | info | accent | contrast
-- `--vds-color-bg-*` / `--vds-color-text-*` / `--vds-color-border-*` — semantic layers
-- `--vds-space-{0..96}` — spacing scale
-- `--vds-size-{sm|md|lg|xl}` — component height scale
-- `--vds-radius-{element|surface|pill|full}`
-- `--vds-font-{sans|mono}`, `--vds-text-{xs..4xl}`
-- `--vds-shadow-{sm|md|lg|xl}`
-- `--vds-z-{base|sticky|dropdown|overlay|modal|popover|toast|tooltip}`
+- `--vds-color-{intent}-{solid|bg|text}`, `--vds-color-border-{intent}` and `--vds-color-on-{intent}` — intent = primary | success | warning | danger | info | accent
+- `--vds-color-bg*` / `--vds-color-surface*` / `--vds-color-text*` / `--vds-color-border*` — semantic layers
+- `--vds-space-{0..96}` — spacing scale; prefer the roles `--vds-surface-padding-*`, `--vds-slot-gap`, `--vds-stack-gap`, `--vds-cluster-gap`, `--vds-label-gap`
+- `--vds-size-{2xs..3xl}` — component height scale
+- `--vds-radius-{control|button|card|dialog|badge|full}` and the other component radius roles
+- `--vds-font-{sans|mono}`, `--vds-text-{xs..6xl}`, `--vds-leading-*`, `--vds-font-weight-*`
+- `--vds-elevation-{flat|resting|raised|floating|modal}`
+- `--vds-z-{base|docked|sticky|banner|overlay|modal|dropdown|popover|toast|tooltip}`
+
+The lookup tables that say which role to use where are in `docs/design-rules.md`.
 
 Full list lives in `@virtari-packages/tokens/dist/tokens.css`.
 
@@ -241,8 +238,8 @@ Tailwind-style atomic classes, driven by the same tokens. All use logical proper
 ```
 
 Prefixes:
-- `vds-u-m{i|b|is|ie|bs|be}-*` — margin (inline/block/start/end)
-- `vds-u-p{i|b|is|ie|bs|be}-*` — padding
+- margin: `vds-u-m-*`, `vds-u-mi-*`, `vds-u-mb-*`, `vds-u-mis-*`, `vds-u-mie-*`, `vds-u-mbs-*`, `vds-u-mbe-*` (all, inline, block, then start/end). `mb` is margin-block, not margin-bottom.
+- padding: the same fragments with `p`
 - `vds-u-gap-{0..16}` / `vds-u-gap-x-*` / `vds-u-gap-y-*`
 - `vds-u-w-*` (inline-size) / `vds-u-h-*` (block-size)
 - `vds-u-flex`, `vds-u-grid`, `vds-u-grid-cols-{1..12}`, etc.
@@ -251,6 +248,8 @@ Prefixes:
 ---
 
 ## 9. Package catalog
+
+This list is not exhaustive and can lag behind the repository. `virtari list`, `ai/catalog.json` and `ai/skills/virtari-design-system/references/index.md` are generated from source and always complete; check them before concluding that a component does not exist.
 
 ### Foundations
 - `@virtari-packages/tokens` — CSS custom properties (required)
@@ -297,7 +296,7 @@ Prefixes:
 - `@virtari-packages/react-card`
 
 ### Layout / navigation
-- `@virtari-packages/react-layout` — `Row`, `Col`, `Stack`, `Container`, grid primitives
+- `@virtari-packages/react-layout` — `Main`, `Section`, `Container`, `Stack`, `Cluster`, `Row`, `Col`, `Grid`, `Center`, and a two-pane split `Sidebar`
 - `@virtari-packages/react-scroll-area`
 - `@virtari-packages/react-accordion`
 - `@virtari-packages/react-collapsible`
@@ -322,13 +321,19 @@ Prefixes:
 
 3. **Vite dep-scan failures after first install.** Vite sometimes caches a broken dep-scan. Fix with `pnpm exec vite --force` once, then it's fine.
 
-4. **RTL bugs.** Don't use `left`/`right`/`top`/`bottom` in consumer CSS. Use `inset-inline-start` / `inset-block-end` etc. If a component has a visible RTL glitch, it's a package bug.
+4. **RTL bugs.** Don't use `left`/`right` properties in consumer CSS. Use `inset-inline-start` / `inset-block-end` etc. If a component has a visible RTL glitch, it's a package bug.
 
-5. **Specificity conflicts.** Components already live in `@layer design-system.components`. Write your overrides either in a later layer (`@layer app {}`) or outside layers — plain selectors always beat layered ones. Never use `!important`.
+5. **Specificity conflicts.** Components live in `@layer design-system.components`. Write your overrides either in a later layer (`@layer app {}`) or outside layers — plain selectors beat every normal layered declaration. Never use `!important`.
 
 6. **Mixing scopes.** The scope is `@virtari-packages` (with the `-packages` suffix). Any import or install using bare `@virtari/*` will fail with `ENOENT` / `404`.
 
 7. **Tree-shaking CSS.** CSS imports are `sideEffects: true`. Don't remove them — your bundler will, and styles will vanish.
+
+---
+
+8. **Overlapping components.** Caused by `position: absolute`, negative margins, fixed heights on text containers or fixed pixel widths. Lay siblings out with `Stack`, `Cluster`, `Row` or `Grid` and a gap; see the layout rules in `docs/design-rules.md`.
+
+9. **Guessed names.** There is no Tailwind parser: `vds-u-gap-[13px]`, `hover:vds-u-flex` and `--vds-space-13` do not exist. `virtari check` reports the closest real name.
 
 ---
 

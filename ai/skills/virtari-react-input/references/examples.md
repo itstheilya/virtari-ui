@@ -67,7 +67,7 @@ All documentation sections importing this package (some demonstrate another pack
 - `chip/15` — Usage; source `apps/docs/src/pages/ChipPage.tsx` lines 646–670.
 - `color-generator/1` — Build your color system; source `apps/docs/src/pages/ColorGeneratorPage.tsx` lines 151–155.
 - `colors/1` — {copy("Color catalog", "فهرست رنگ‌ها")}; source `apps/docs/src/pages/ColorsPage.tsx` lines 43–62.
-- `data-table-users/page` — data-table-users page; source `apps/docs/src/pages/DataTableUsersPage.tsx` lines 1–1553.
+- `data-table-users/page` — data-table-users page; source `apps/docs/src/pages/DataTableUsersPage.tsx` lines 1–1554.
 - `design-guidelines/1` — {copy("Make every field understandable", "هر فیلد را قابل‌فهم کنید")}; source `apps/docs/src/pages/DesignGuidelinesPage.tsx` lines 61–69.
 - `design-guidelines/2` — {copy("Give actions a clear hierarchy", "به اقدام‌ها سلسله‌مراتب بدهید")}; source `apps/docs/src/pages/DesignGuidelinesPage.tsx` lines 70–77.
 - `design-guidelines/3` — {copy("Make keyboard use predictable", "کار با کیبورد را پیش‌بینی‌پذیر کنید")}; source `apps/docs/src/pages/DesignGuidelinesPage.tsx` lines 78–88.
@@ -121,18 +121,18 @@ All documentation sections importing this package (some demonstrate another pack
 - `flag/2` — Size ramp; source `apps/docs/src/pages/FlagPage.tsx` lines 51–62.
 - `flag/3` — Rounded variants; source `apps/docs/src/pages/FlagPage.tsx` lines 64–72.
 - `flag/4` — Sub-region flags; source `apps/docs/src/pages/FlagPage.tsx` lines 74–85.
-- `flag/5` — Dynamic <Flag code=…>; source `apps/docs/src/pages/FlagPage.tsx` lines 87–110.
-- `flag/6` — Usage; source `apps/docs/src/pages/FlagPage.tsx` lines 112–122.
-- `flag/7` — License; source `apps/docs/src/pages/FlagPage.tsx` lines 124–128.
+- `flag/5` — Dynamic <Flag code=…>; source `apps/docs/src/pages/FlagPage.tsx` lines 87–111.
+- `flag/6` — Usage; source `apps/docs/src/pages/FlagPage.tsx` lines 113–123.
+- `flag/7` — License; source `apps/docs/src/pages/FlagPage.tsx` lines 125–129.
 - `flow/1` — Virtari React Flow; source `apps/docs/src/pages/FlowPage.tsx` lines 781–796.
 - `flow/2` — Workflow Builder; source `apps/docs/src/pages/FlowPage.tsx` lines 798–803.
 - `flow/3` — Layered Layout; source `apps/docs/src/pages/FlowPage.tsx` lines 805–810.
 - `flow/4` — Persistence + Handoff; source `apps/docs/src/pages/FlowPage.tsx` lines 812–817.
 - `flow/5` — Best Practices 2026; source `apps/docs/src/pages/FlowPage.tsx` lines 819–828.
-- `form/1` — Overview; source `apps/docs/src/pages/FormPage.tsx` lines 230–237.
-- `form/2` — Signup form; source `apps/docs/src/pages/FormPage.tsx` lines 239–244.
-- `form/3` — Mixed controls; source `apps/docs/src/pages/FormPage.tsx` lines 246–251.
-- `form/4` — Usage; source `apps/docs/src/pages/FormPage.tsx` lines 253–296.
+- `form/1` — Overview; source `apps/docs/src/pages/FormPage.tsx` lines 228–235.
+- `form/2` — Signup form; source `apps/docs/src/pages/FormPage.tsx` lines 237–242.
+- `form/3` — Mixed controls; source `apps/docs/src/pages/FormPage.tsx` lines 244–249.
+- `form/4` — Usage; source `apps/docs/src/pages/FormPage.tsx` lines 251–294.
 - `gray-shade-maker/page` — gray-shade-maker page; source `apps/docs/src/pages/GrayShadeMakerPage.tsx` lines 1–155.
 - `icons/1` — Browse; source `apps/docs/src/pages/IconsPage.tsx` lines 120–204.
 - `icons/2` — Grid; source `apps/docs/src/pages/IconsPage.tsx` lines 206–215.
@@ -165,10 +165,10 @@ All documentation sections importing this package (some demonstrate another pack
 - `sidebar/9` — App shell — Header + Sidebar + scrollable content; source `apps/docs/src/pages/SidebarPage.tsx` lines 922–1006.
 - `sidebar/10` — API; source `apps/docs/src/pages/SidebarPage.tsx` lines 1014–1055.
 - `sidebar/11` — Accessibility; source `apps/docs/src/pages/SidebarPage.tsx` lines 1061–1102.
-- `sizing/1` — Size System; source `apps/docs/src/pages/SizingPage.tsx` lines 30–42.
-- `sizing/2` — Height-Ramp Components; source `apps/docs/src/pages/SizingPage.tsx` lines 44–72.
-- `sizing/3` — Proportional Components; source `apps/docs/src/pages/SizingPage.tsx` lines 74–108.
-- `sizing/4` — Target size guidance; source `apps/docs/src/pages/SizingPage.tsx` lines 110–114.
+- `sizing/1` — Size System; source `apps/docs/src/pages/SizingPage.tsx` lines 30–43.
+- `sizing/2` — Height-Ramp Components; source `apps/docs/src/pages/SizingPage.tsx` lines 45–73.
+- `sizing/3` — Proportional Components; source `apps/docs/src/pages/SizingPage.tsx` lines 75–109.
+- `sizing/4` — Target size guidance; source `apps/docs/src/pages/SizingPage.tsx` lines 111–115.
 - `tokens-reference/1` — {text("Every definition, with its scope", "هر تعریف، همراه با محدودهٔ اثر")}; source `apps/docs/src/pages/TokensReferencePage.tsx` lines 25–29.
 - `tokens-reference/2` — {text("Token reference", "مرجع توکن‌ها")}; source `apps/docs/src/pages/TokensReferencePage.tsx` lines 30–54.
 - `utilities/1` — {text("Use the actual class, with its exact value", "نام واقعی کلاس و مقدار دقیق آن")}; source `apps/docs/src/pages/UtilitiesPage.tsx` lines 31–35.

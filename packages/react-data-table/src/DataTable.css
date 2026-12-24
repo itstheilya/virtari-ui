@@ -318,7 +318,8 @@
     .vds-data-table-cell:focus-visible,
   .vds-data-table[data-interaction-mode="grid"]
     .vds-data-table-header-cell:focus-visible {
-    outline: none;
+    outline: var(--vds-focus-ring-width) solid var(--vds-color-ring);
+    outline-offset: -2px;
     box-shadow: 0 0 0 4px var(--vds-color-primary-a4), 0 0 12px 2px var(--vds-color-primary-a2);
 
     @media (forced-colors: active) {
@@ -344,6 +345,7 @@
     backdrop-filter: blur(2px);
     z-index: 4;
     pointer-events: all;
+    animation: vds-data-table-fade 200ms var(--vds-ease-out, ease-out);
   }
   .vds-data-table-loading-label {
     color: var(--vds-color-text, #111827);
@@ -446,7 +448,8 @@
   }
   .vds-data-table-global-filter:focus-visible {
     border-color: var(--data-table-focus-ring-color);
-    outline: none;
+    outline: var(--vds-focus-ring-width) solid var(--vds-color-ring);
+    outline-offset: -1px;
     box-shadow: 0 0 0 4px var(--vds-color-primary-a4), 0 0 12px 2px var(--vds-color-primary-a2);
     @media (forced-colors: active) {
       outline: 2px solid Highlight;
@@ -525,7 +528,8 @@
   }
   .vds-data-table-sort-trigger:focus-visible {
     border-radius: var(--vds-radius-action, var(--vds-radius-element, 0.375rem));
-    outline: none;
+    outline: var(--vds-focus-ring-width) solid var(--vds-color-ring);
+    outline-offset: -2px;
     box-shadow: 0 0 0 4px var(--vds-color-primary-a4), 0 0 12px 2px var(--vds-color-primary-a2);
     @media (forced-colors: active) {
       outline: 2px solid Highlight;
@@ -592,7 +596,8 @@
     .vds-data-table-resize-handle-line {
     inline-size: var(--data-table-resize-line-width-active);
     background-color: var(--data-table-resize-line-color-active);
-    outline: none;
+    outline: var(--vds-focus-ring-width) solid var(--vds-color-ring);
+    outline-offset: var(--vds-focus-ring-offset);
     box-shadow: 0 0 0 4px var(--vds-color-primary-a4), 0 0 12px 2px var(--vds-color-primary-a2);
     @media (forced-colors: active) {
       outline: 2px solid Highlight;
@@ -734,16 +739,20 @@
   }
 
   /* RTL: flip the shadow directions — left/right physical values reversed. */
-  .vds-data-table[dir="rtl"]
-    .vds-data-table-cell[data-pinned-last],
-  .vds-data-table[dir="rtl"]
-    .vds-data-table-header-cell[data-pinned-last] {
+  .vds-data-table:is([data-scrolled-x="middle"], [data-scrolled-x="end"]):dir(rtl)
+    :is(
+      .vds-data-table-cell,
+      .vds-data-table-header-cell,
+      .vds-data-table-footer-cell
+    )[data-pinned-last] {
     box-shadow: var(--data-table-pin-shadow-right);
   }
-  .vds-data-table[dir="rtl"]
-    .vds-data-table-cell[data-pinned-first],
-  .vds-data-table[dir="rtl"]
-    .vds-data-table-header-cell[data-pinned-first] {
+  .vds-data-table:is([data-scrolled-x="middle"], [data-scrolled-x="start"]):dir(rtl)
+    :is(
+      .vds-data-table-cell,
+      .vds-data-table-header-cell,
+      .vds-data-table-footer-cell
+    )[data-pinned-first] {
     box-shadow: var(--data-table-pin-shadow-left);
   }
 
@@ -773,7 +782,8 @@
     color: var(--vds-color-primary-solid, #6366f1);
   }
   .vds-data-table-filter-trigger:focus-visible {
-    outline: none;
+    outline: var(--vds-focus-ring-width) solid var(--vds-color-ring);
+    outline-offset: -2px;
     box-shadow: 0 0 0 4px var(--vds-color-primary-a4), 0 0 12px 2px var(--vds-color-primary-a2);
 
     @media (forced-colors: active) {
@@ -851,7 +861,8 @@
     color: var(--vds-color-primary-solid, #6366f1);
   }
   .vds-data-table-pin-trigger:focus-visible {
-    outline: none;
+    outline: var(--vds-focus-ring-width) solid var(--vds-color-ring);
+    outline-offset: -2px;
     box-shadow: 0 0 0 4px var(--vds-color-primary-a4), 0 0 12px 2px var(--vds-color-primary-a2);
 
     @media (forced-colors: active) {
@@ -968,7 +979,8 @@
     background-color: var(--data-table-pagination-button-bg-hover);
   }
   .vds-data-table-row-expand-trigger:focus-visible {
-    outline: none;
+    outline: var(--vds-focus-ring-width) solid var(--vds-color-ring);
+    outline-offset: -2px;
     box-shadow: 0 0 0 4px var(--vds-color-primary-a4), 0 0 12px 2px var(--vds-color-primary-a2);
 
     @media (forced-colors: active) {
@@ -978,8 +990,8 @@
     }
   }
   .vds-data-table-row-expand-icon {
-    transition: transform var(--data-table-transition-duration)
-      var(--data-table-transition-easing);
+    transition: transform var(--vds-spring-press-duration, 590ms)
+      var(--vds-spring-press, ease-out);
   }
   .vds-data-table-row-expand-trigger[data-expanded]
     .vds-data-table-row-expand-icon {
@@ -1075,6 +1087,14 @@
   }
 
   /* ───── SR-only utility ────────────────────────────────────── */
+  /* Zero-height header row that names the columns of the body table. */
+  .vds-data-table-assistive-header th {
+    position: relative;
+    block-size: 0;
+    padding: 0;
+    border: 0;
+    line-height: 0;
+  }
   .vds-data-table-sr-only {
     position: absolute;
     inline-size: 1px;
@@ -1213,6 +1233,16 @@
     padding-block: var(--data-table-bulk-padding-block);
     background-color: var(--data-table-bulk-bg);
     border-block-start: 1px solid var(--data-table-bulk-border);
+    animation:
+      vds-data-table-rise var(--vds-spring-settle-duration, 460ms) var(--vds-spring-settle, ease-out),
+      vds-data-table-fade 200ms var(--vds-ease-out, ease-out);
+  }
+  /* `translate`, not `transform`: smart sticky bands own the latter. */
+  @keyframes vds-data-table-rise {
+    from { translate: 0 12px; }
+  }
+  @keyframes vds-data-table-fade {
+    from { opacity: 0; }
   }
   .vds-data-table-bulk-actions[data-sticky] {
     position: sticky;
@@ -1468,7 +1498,8 @@
     color: var(--vds-color-text, #111827);
   }
   .vds-data-table-actions-cell-trigger:focus-visible {
-    outline: none;
+    outline: var(--vds-focus-ring-width) solid var(--vds-color-ring);
+    outline-offset: -2px;
     box-shadow: 0 0 0 4px var(--vds-color-primary-a4), 0 0 12px 2px var(--vds-color-primary-a2);
 
     @media (forced-colors: active) {
@@ -1748,7 +1779,8 @@
     --chip-background: var(--chip-background-hover);
   }
   .vds-data-table-filter-chip:focus-visible {
-    outline: none;
+    outline: var(--vds-focus-ring-width) solid var(--vds-color-ring);
+    outline-offset: -2px;
     box-shadow: 0 0 0 4px var(--vds-color-primary-a4), 0 0 12px 2px var(--vds-color-primary-a2);
 
     @media (forced-colors: active) {
@@ -1799,7 +1831,8 @@
     background-color: var(--data-table-toolbar-button-bg-hover);
   }
   .vds-data-table-filter-add:focus-visible {
-    outline: none;
+    outline: var(--vds-focus-ring-width) solid var(--vds-color-ring);
+    outline-offset: -2px;
     box-shadow: 0 0 0 4px var(--vds-color-primary-a4), 0 0 12px 2px var(--vds-color-primary-a2);
 
     @media (forced-colors: active) {

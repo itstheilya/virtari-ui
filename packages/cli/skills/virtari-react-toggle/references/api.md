@@ -60,6 +60,8 @@ export function Toggle({
   variant = "default",
   size = "md",
   className,
+  asChild,
+  children,
   ref,
   ...props
 }: ToggleProps);

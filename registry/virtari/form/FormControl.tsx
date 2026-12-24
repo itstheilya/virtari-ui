@@ -1,7 +1,8 @@
-import { forwardRef } from "react";
+import { forwardRef, useContext } from "react";
 import { Slot } from "../../lib/primitives/slot";
 import type { ComponentPropsWithoutRef } from "react";
 
+import { FormItemContext } from "./context";
 import { useFormField } from "./use-form-field";
 
 export interface FormControlProps extends ComponentPropsWithoutRef<typeof Slot> {}
@@ -13,11 +14,13 @@ export interface FormControlProps extends ComponentPropsWithoutRef<typeof Slot> 
  */
 export const FormControl = forwardRef<HTMLElement, FormControlProps>(
   function FormControl(props, ref) {
-    const { error, formItemId, formDescriptionId, formMessageId } =
-      useFormField();
-    const describedBy = error
-      ? `${formDescriptionId} ${formMessageId}`
-      : formDescriptionId;
+    const { error, formItemId } = useFormField();
+    const item = useContext(FormItemContext);
+    // Reference only parts that are rendered, so no id dangles.
+    const describedBy =
+      [item?.descriptionId, error ? item?.messageId : undefined]
+        .filter(Boolean)
+        .join(" ") || undefined;
     return (
       <Slot
         ref={ref}

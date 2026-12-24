@@ -17,6 +17,8 @@
 
     background-color: var(--sidebar-background);
     color: var(--sidebar-text-color);
+    -webkit-backdrop-filter: var(--sidebar-backdrop);
+    backdrop-filter: var(--sidebar-backdrop);
 
     /* Side-specific border (inline-end in `start`, inline-start in `end`) */
     border-inline-end: var(--sidebar-border-inline);
@@ -131,8 +133,9 @@
     appearance: none;
 
     transition:
-      background-color var(--sidebar-transition-duration) var(--sidebar-transition-easing),
-      color var(--sidebar-transition-duration) var(--sidebar-transition-easing);
+      background-color var(--vds-duration-fast, 100ms) var(--vds-ease-out, ease-out),
+      color var(--vds-duration-fast, 100ms) var(--vds-ease-out, ease-out),
+      scale var(--vds-spring-press-duration, 300ms) var(--vds-spring-press, ease-out);
   }
 
   .vds-sidebar-trigger:hover {
@@ -140,6 +143,7 @@
   }
   .vds-sidebar-trigger:active {
     background-color: var(--vds-color-surface-active, color-mix(in oklch, currentColor 14%, transparent));
+    scale: 0.92;
   }
   /* Fallbacks are load-bearing: <SidebarTrigger> may be rendered outside the
      <Sidebar> (in a page header), where the aside's tokens don't inherit. */
@@ -154,18 +158,22 @@
      IconLayoutSidebarLeftExpand) carry their own visual direction, so we
      don't spin them. */
   .vds-sidebar-trigger__chevron {
-    transition: transform var(--sidebar-transition-duration) var(--sidebar-transition-easing);
+    transition: transform var(--vds-spring-settle-duration, 300ms) var(--vds-spring-settle, ease-out);
   }
   .vds-sidebar-trigger[data-collapsed="true"] .vds-sidebar-trigger__chevron {
     transform: rotate(180deg);
   }
-  /* RTL sidebar on end-side: reverse the chevron */
+  /* End side and RTL each mirror the chevron; together they cancel out. */
+  .vds-sidebar[data-side="end"] .vds-sidebar-trigger__chevron,
+  .vds-sidebar-trigger:dir(rtl) .vds-sidebar-trigger__chevron {
+    transform: rotate(180deg);
+  }
   .vds-sidebar[data-side="end"] .vds-sidebar-trigger[data-collapsed="true"] .vds-sidebar-trigger__chevron,
-  [dir="rtl"] .vds-sidebar-trigger[data-collapsed="true"] .vds-sidebar-trigger__chevron {
+  .vds-sidebar-trigger[data-collapsed="true"]:dir(rtl) .vds-sidebar-trigger__chevron,
+  .vds-sidebar[data-side="end"] .vds-sidebar-trigger:dir(rtl) .vds-sidebar-trigger__chevron {
     transform: rotate(0deg);
   }
-  [dir="rtl"] .vds-sidebar-trigger__chevron,
-  .vds-sidebar[data-side="end"] .vds-sidebar-trigger__chevron {
+  .vds-sidebar[data-side="end"] .vds-sidebar-trigger[data-collapsed="true"]:dir(rtl) .vds-sidebar-trigger__chevron {
     transform: rotate(180deg);
   }
 
@@ -185,6 +193,9 @@
     .vds-sidebar-trigger,
     .vds-sidebar-trigger__chevron {
       transition: none;
+    }
+    .vds-sidebar-trigger:active {
+      scale: none;
     }
   }
 }

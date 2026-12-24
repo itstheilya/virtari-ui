@@ -1,4 +1,5 @@
 import { forwardRef } from "react";
+import { useFailedCheckShake } from "../fieldset";
 import { cn, useComposedRefs } from "../../lib/utils";
 import { useEffect, useRef } from "react";
 import type { Ref } from "react";
@@ -35,6 +36,7 @@ export const Textarea = forwardRef<HTMLTextAreaElement, TextareaProps>(function 
   const lastPulseAt = useRef(0);
 
   const mergedRef = useComposedRefs(localRef, ref);
+  useFailedCheckShake(localRef);
 
   useEffect(() => {
     if (!typingPulse) return;

@@ -29,11 +29,16 @@
     --tooltip-arrow-fill: var(--tooltip-surface);
 
     /* Motion */
-    --tooltip-enter-duration: var(--vds-duration-fast, 100ms);
-    --tooltip-exit-duration: var(--vds-duration-fastest, 50ms);
-    --tooltip-enter-ease: var(--vds-ease-out, cubic-bezier(0, 0, 0.2, 1));
-    --tooltip-exit-ease: var(--vds-ease-in, cubic-bezier(0.4, 0, 1, 1));
+    --tooltip-enter-duration: var(--vds-spring-slide-duration, 530ms);
+    --tooltip-enter-ease: var(--vds-spring-slide, cubic-bezier(0.32, 0.72, 0, 1));
+    --tooltip-enter-scale: 0.6;
     --tooltip-enter-translate: 4px;
+    --tooltip-enter-blur: 3px;
+    --tooltip-fade-duration: calc(var(--vds-duration-fast, 100ms) * 1.5);
+    --tooltip-fade-ease: var(--vds-ease-swift, cubic-bezier(0.23, 1, 0.32, 1));
+    --tooltip-exit-duration: var(--vds-duration-fast, 100ms);
+    --tooltip-exit-ease: var(--vds-ease-swift, cubic-bezier(0.23, 1, 0.32, 1));
+    --tooltip-exit-scale: 0.9;
   }
 
   /* ─────────────────────────────────────────────
@@ -42,7 +47,7 @@
   .vds-tooltip-content[data-size="sm"] {
     --tooltip-padding-inline: var(--vds-space-2, 0.5rem);
     --tooltip-padding-block: var(--vds-space-1, 0.25rem);
-    --tooltip-font-size: var(--vds-text-2xs, 0.6875rem);
+    --tooltip-font-size: var(--vds-text-xs, 0.75rem);
     --tooltip-arrow-size: 6px;
   }
 

@@ -36,6 +36,7 @@ const DateFilterSingle = forwardRef<HTMLDivElement, DateFilterProps>(
         <Input
           inputSize="sm"
           type="date"
+          aria-label="Date"
           value={value ?? ""}
           onChange={(e) => setValue(e.target.value || undefined)}
         />

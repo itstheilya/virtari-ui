@@ -1,6 +1,6 @@
 import { useVirtualizer } from "@tanstack/react-virtual";
 import type { Virtualizer } from "@tanstack/react-virtual";
-import { useCallback } from "react";
+import { useCallback, useEffect, useState } from "react";
 import type { MutableRefObject } from "react";
 
 export interface UseDataTableVirtualizerOptions {
@@ -16,6 +16,12 @@ export function useDataTableVirtualizer({
   estimateSize = 40,
   overscan = 8,
 }: UseDataTableVirtualizerOptions): Virtualizer<HTMLElement, Element> {
+  /* Children mount before the scroll area's ref is set, so the first pass has no
+   * element to measure. Render once more when it exists. */
+  const [, setScrollElement] = useState<HTMLElement | null>(null);
+  useEffect(() => {
+    setScrollElement(scrollRef.current);
+  }, [scrollRef]);
   const getScrollElement = useCallback(() => scrollRef.current, [scrollRef]);
   return useVirtualizer<HTMLElement, Element>({
     count,

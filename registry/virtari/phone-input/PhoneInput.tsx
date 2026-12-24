@@ -88,7 +88,6 @@ export const PhoneInput = forwardRef<HTMLInputElement, PhoneInputProps>(function
   const mergedRef = useComposedRefs(inputRef, ref);
   const reactId = useId();
   const triggerId = `${id ?? reactId}-country`;
-  const errorId = `${id ?? reactId}-error`;
   const dialId = `${id ?? reactId}-dial`;
   const liveId = `${id ?? reactId}-announce`;
 
@@ -113,9 +112,11 @@ export const PhoneInput = forwardRef<HTMLInputElement, PhoneInputProps>(function
 
   useFormReset(inputRef, reset, rest.form);
 
-  // Announce country changes in a polite live region so screen readers catch them.
+  // Announce country changes, but stay silent on mount.
+  const announcedCountry = useRef(countryEntry.code);
   useEffect(() => {
-    if (!announceRef.current) return;
+    if (!announceRef.current || announcedCountry.current === countryEntry.code) return;
+    announcedCountry.current = countryEntry.code;
     announceRef.current.textContent =
       `${countryEntry.names.en} selected — dial code ${countryEntry.dialCode}`;
   }, [countryEntry]);
@@ -175,9 +176,8 @@ export const PhoneInput = forwardRef<HTMLInputElement, PhoneInputProps>(function
         disabled={disabled}
         readOnly={readOnly}
         aria-invalid={invalid || undefined}
-        aria-describedby={ariaDescribedBy}
-        aria-errormessage={invalid ? errorId : undefined}
         {...rest}
+        aria-describedby={ariaDescribedBy}
       />
 
       {/* Live region for country-change announcements. */}

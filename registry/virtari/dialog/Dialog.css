@@ -11,10 +11,14 @@
     background-color: var(--dialog-overlay-bg);
     backdrop-filter: blur(var(--dialog-overlay-blur));
     -webkit-backdrop-filter: blur(var(--dialog-overlay-blur));
-    animation: vds-dialog-fade-in var(--dialog-overlay-enter-duration) var(--dialog-overlay-enter-ease);
+    transition: opacity var(--dialog-overlay-enter-duration) var(--dialog-overlay-enter-ease);
+
+    @starting-style { opacity: 0; }
 
     &[data-state="closed"] {
-      animation: vds-dialog-fade-out var(--dialog-overlay-exit-duration) var(--dialog-overlay-exit-ease);
+      opacity: 0;
+      transition: opacity var(--dialog-overlay-exit-duration) var(--dialog-overlay-exit-ease);
+      animation: vds-dialog-exit var(--dialog-overlay-exit-duration);
     }
   }
 
@@ -29,8 +33,9 @@
     position: fixed;
     z-index: var(--vds-z-modal, 1400);
     inset-block-start: 50%;
-    inset-inline-start: 50%;
-    translate: -50% -50%;
+    left: 50%;
+    translate: var(--_dialog-center) calc(var(--_dialog-center) + var(--_dialog-shift, 0px));
+    --_dialog-center: -50%;
 
     display: flex;
     flex-direction: column;
@@ -44,6 +49,8 @@
     max-block-size: var(--dialog-max-height);
 
     background-color: var(--dialog-surface);
+    -webkit-backdrop-filter: var(--vds-overlay-backdrop, none);
+    backdrop-filter: var(--vds-overlay-backdrop, none);
     border: var(--dialog-border-width) solid var(--dialog-border-color);
     border-radius: var(--dialog-radius);
     box-shadow: var(--dialog-shadow);
@@ -68,9 +75,31 @@
     --vds-radius-host-b: var(--dialog-border-width);
     --vds-radius-host-p: 0px;
 
+    /* The pane rises on the press spring, a little past its size, and sinks back
+       without a bounce. Transitions, not keyframes, so an interrupted open or
+       close carries on from where it is; the preset tokens say where from.
+       Adapted from Liquid Glass UI (MIT), see THIRD_PARTY_NOTICES.md. */
+    transition:
+      opacity var(--dialog-fade-duration) var(--dialog-fade-ease),
+      filter var(--dialog-fade-duration) var(--dialog-fade-ease),
+      scale var(--dialog-enter-duration) var(--dialog-enter-ease),
+      translate var(--dialog-enter-duration) var(--dialog-enter-ease);
     animation: var(--dialog-enter-animation) var(--dialog-enter-duration) var(--dialog-enter-ease);
 
+    @starting-style {
+      opacity: 0;
+      scale: var(--dialog-enter-scale);
+      filter: blur(var(--dialog-enter-blur));
+      --_dialog-shift: var(--dialog-enter-shift);
+    }
+
     &[data-state="closed"] {
+      opacity: 0;
+      scale: var(--dialog-exit-scale);
+      --_dialog-shift: calc(var(--dialog-enter-shift) / 2);
+      transition-duration: var(--dialog-exit-duration);
+      transition-timing-function: var(--dialog-exit-ease);
+      /* Keeps the primitive mounted until the transition above has ended. */
       animation: var(--dialog-exit-animation) var(--dialog-exit-duration) var(--dialog-exit-ease);
     }
 
@@ -82,13 +111,13 @@
   /* Full-screen anchoring */
   .vds-dialog-content[data-size="full"] {
     inset: 0;
-    translate: 0 0;
+    --_dialog-center: 0px;
   }
 
   @media (max-width: 40rem) {
     .vds-dialog-content[data-responsive] {
       inset: 0;
-      translate: 0 0;
+      --_dialog-center: 0px;
     }
   }
 
@@ -316,107 +345,29 @@
     );
   }
 
-  /* ─────────────────────────────────────────────
-   * Keyframes — local to Dialog. motion.css
-   * keyframes use `translate: x y` that would
-   * conflict with our -50% -50% centering, so we
-   * define dialog-specific variants that animate
-   * around the centered transform.
-   * ───────────────────────────────────────────── */
-
-  /* Scale */
-  @keyframes vds-dialog-scale-in {
-    from { opacity: 0; scale: 0.95; }
-    to   { opacity: 1; scale: 1; }
-  }
-  @keyframes vds-dialog-scale-out {
-    from { opacity: 1; scale: 1; }
-    to   { opacity: 0; scale: 0.95; }
+  /* Moves nothing: it only lasts as long as the exit transition, because the
+     primitive unmounts a closed dialog when its animation ends. */
+  @keyframes vds-dialog-exit {
+    to { visibility: visible; }
   }
 
-  /* Fade */
-  @keyframes vds-dialog-fade-in {
-    from { opacity: 0; }
-    to   { opacity: 1; }
-  }
-  @keyframes vds-dialog-fade-out {
-    from { opacity: 1; }
-    to   { opacity: 0; }
-  }
-
-  /* Slide — up = enters from bottom edge */
-  @keyframes vds-dialog-slide-in-up {
-    from { opacity: 0; translate: -50% calc(-50% + 1.5rem); }
-    to   { opacity: 1; translate: -50% -50%; }
-  }
-  @keyframes vds-dialog-slide-out-down {
-    from { opacity: 1; translate: -50% -50%; }
-    to   { opacity: 0; translate: -50% calc(-50% + 1.5rem); }
+  @media (prefers-reduced-motion: reduce) {
+    .vds-dialog-content[data-animation] {
+      --dialog-enter-scale: 1;
+      --dialog-exit-scale: 1;
+      --dialog-enter-shift: 0px;
+      --dialog-enter-blur: 0px;
+    }
   }
 
-  /* Slide — down = enters from top edge */
-  @keyframes vds-dialog-slide-in-down {
-    from { opacity: 0; translate: -50% calc(-50% - 1.5rem); }
-    to   { opacity: 1; translate: -50% -50%; }
+  /* Edge to edge: keep the title, close button and footer clear of the notch
+     and the home indicator. */
+  .vds-dialog-content[data-size="full"]:has(> :is(.vds-dialog-header, .vds-dialog-body, .vds-dialog-footer)) {
+    padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
   }
-  @keyframes vds-dialog-slide-out-up {
-    from { opacity: 1; translate: -50% -50%; }
-    to   { opacity: 0; translate: -50% calc(-50% - 1.5rem); }
-  }
-
-  /* Zoom — larger motion than scale */
-  @keyframes vds-dialog-zoom-in {
-    from { opacity: 0; scale: 0.8; }
-    to   { opacity: 1; scale: 1; }
-  }
-  @keyframes vds-dialog-zoom-out {
-    from { opacity: 1; scale: 1; }
-    to   { opacity: 0; scale: 0.8; }
-  }
-
-  /* Bounce — enter overshoots past 1, exit overshoots past 1 briefly
-     then collapses. Pure reverse of the entry motion. */
-  @keyframes vds-dialog-bounce-in {
-    0%   { opacity: 0; scale: 0.3; }
-    60%  { opacity: 1; scale: 1.05; }
-    100% { opacity: 1; scale: 1; }
-  }
-  @keyframes vds-dialog-bounce-out {
-    0%   { opacity: 1; scale: 1; }
-    40%  { opacity: 1; scale: 1.05; }
-    100% { opacity: 0; scale: 0.3; }
-  }
-
-  /* ─────────────────────────────────────────────
-   * Full-screen / responsive anchoring uses
-   * translate: 0 0, so slide keyframes (which
-   * assume -50% center) would drift. Force fade
-   * for those variants.
-   * ───────────────────────────────────────────── */
-  .vds-dialog-content[data-size="full"] {
-    animation-name: vds-dialog-fade-in;
-  }
-  .vds-dialog-content[data-size="full"][data-state="closed"] {
-    animation-name: vds-dialog-fade-out;
-  }
-
   @media (max-width: 40rem) {
-    .vds-dialog-content[data-responsive] {
-      animation-name: vds-dialog-slide-in-up-full;
+    .vds-dialog-content[data-responsive]:has(> :is(.vds-dialog-header, .vds-dialog-body, .vds-dialog-footer)) {
+      padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
     }
-    .vds-dialog-content[data-responsive][data-state="closed"] {
-      animation-name: vds-dialog-slide-out-down-full;
-    }
-  }
-
-  /* Full-anchored slide variants for responsive mode: drawer-like
-     entry from the bottom of the viewport. */
-  @keyframes vds-dialog-slide-in-up-full {
-    from { opacity: 0; translate: 0 1rem; }
-    to   { opacity: 1; translate: 0 0; }
-  }
-  @keyframes vds-dialog-slide-out-down-full {
-    from { opacity: 1; translate: 0 0; }
-    to   { opacity: 0; translate: 0 1rem; }
   }
 }

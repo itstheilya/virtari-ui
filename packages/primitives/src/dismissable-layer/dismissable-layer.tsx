@@ -73,7 +73,7 @@ const DismissableLayer = React.forwardRef<DismissableLayerElement, DismissableLa
     const [node, setNode] = React.useState<DismissableLayerElement | null>(null);
     const ownerDocument = node?.ownerDocument ?? globalThis?.document;
     const [, force] = React.useState({});
-    const composedRefs = useComposedRefs(forwardedRef, (node) => setNode(node));
+    const composedRefs = useComposedRefs(forwardedRef, setNode);
     const layers = Array.from(context.layers);
     const [highestLayerWithOutsidePointerEventsDisabled] = [...context.layersWithOutsidePointerEventsDisabled].slice(-1); // prettier-ignore
     const highestLayerWithOutsidePointerEventsDisabledIndex = layers.indexOf(highestLayerWithOutsidePointerEventsDisabled!); // prettier-ignore
@@ -121,11 +121,13 @@ const DismissableLayer = React.forwardRef<DismissableLayerElement, DismissableLa
       context.layers.add(node);
       dispatchUpdate();
       return () => {
-        if (
-          disableOutsidePointerEvents &&
-          context.layersWithOutsidePointerEventsDisabled.size === 1
-        ) {
-          ownerDocument.body.style.pointerEvents = originalBodyPointerEvents;
+        // Leave the disabled set as soon as the layer closes, not only on unmount.
+        // Layers that finish closing together could otherwise leave the body inert.
+        if (disableOutsidePointerEvents) {
+          context.layersWithOutsidePointerEventsDisabled.delete(node);
+          if (context.layersWithOutsidePointerEventsDisabled.size === 0) {
+            ownerDocument.body.style.pointerEvents = originalBodyPointerEvents;
+          }
         }
       };
     }, [node, ownerDocument, disableOutsidePointerEvents, context]);
@@ -207,6 +209,26 @@ const DismissableLayerBranch = React.forwardRef<
 });
 
 DismissableLayerBranch.displayName = BRANCH_NAME;
+
+/* -----------------------------------------------------------------------------------------------*/
+
+type ScrollShards = Array<React.RefObject<HTMLElement | null>>;
+const ScrollShardsContext = React.createContext<ScrollShards | null>(null);
+
+/**
+ * Registers portalled content as scrollable inside the closest modal layer. The scroll lock
+ * reads the shared list on every wheel or touch event, so no render is needed.
+ */
+function useScrollShard(ref: React.RefObject<HTMLElement | null>) {
+  const shards = React.useContext(ScrollShardsContext);
+  React.useEffect(() => {
+    if (!shards) return;
+    shards.push(ref);
+    return () => {
+      shards.splice(shards.indexOf(ref), 1);
+    };
+  }, [shards, ref]);
+}
 
 /* -----------------------------------------------------------------------------------------------*/
 
@@ -353,6 +375,8 @@ const Branch = DismissableLayerBranch;
 export {
   DismissableLayer,
   DismissableLayerBranch,
+  ScrollShardsContext,
+  useScrollShard,
   //
   Root,
   Branch,

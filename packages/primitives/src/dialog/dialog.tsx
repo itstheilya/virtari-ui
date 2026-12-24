@@ -3,8 +3,9 @@ import { composeEventHandlers } from '../event-handlers';
 import { useComposedRefs } from '../compose-refs';
 import { createContext, createContextScope } from '../context';
 import { useId } from '../id';
+import { useLayoutEffect } from '../use-layout-effect';
 import { useControllableState } from '../use-controllable-state';
-import { DismissableLayer } from '../dismissable-layer';
+import { DismissableLayer, ScrollShardsContext } from '../dismissable-layer';
 import { FocusScope } from '../focus-scope';
 import { Portal as PortalPrimitive } from '../portal';
 import { Presence } from '../presence';
@@ -29,8 +30,13 @@ type DialogContextValue = {
   triggerRef: React.RefObject<HTMLButtonElement | null>;
   contentRef: React.RefObject<DialogContentElement | null>;
   contentId: string;
+  scrollShards: Array<React.RefObject<HTMLElement | null>>;
   titleId: string;
+  /** Undefined until a description is rendered. */
+  describedById: string | undefined;
   descriptionId: string;
+  onTitleIdChange(id: string | undefined): void;
+  onDescribedByIdChange(id: string | undefined): void;
   open: boolean;
   onOpenChange(open: boolean): void;
   onOpenToggle(): void;
@@ -58,6 +64,10 @@ const Dialog: React.FC<DialogProps> = (props: ScopedProps<DialogProps>) => {
   } = props;
   const triggerRef = React.useRef<HTMLButtonElement>(null);
   const contentRef = React.useRef<DialogContentElement>(null);
+  const [scrollShards] = React.useState(() => [contentRef]);
+  const defaultTitleId = useId();
+  const [titleId, setTitleId] = React.useState<string>();
+  const [describedById, setDescribedById] = React.useState<string>();
   const [open, setOpen] = useControllableState({
     prop: openProp,
     defaultProp: defaultOpen ?? false,
@@ -71,14 +81,18 @@ const Dialog: React.FC<DialogProps> = (props: ScopedProps<DialogProps>) => {
       triggerRef={triggerRef}
       contentRef={contentRef}
       contentId={useId()}
-      titleId={useId()}
+      scrollShards={scrollShards}
+      titleId={titleId ?? defaultTitleId}
+      describedById={describedById}
+      onTitleIdChange={setTitleId}
+      onDescribedByIdChange={setDescribedById}
       descriptionId={useId()}
       open={open}
       onOpenChange={setOpen}
       onOpenToggle={React.useCallback(() => setOpen((prevOpen) => !prevOpen), [setOpen])}
       modal={modal}
     >
-      {children}
+      <ScrollShardsContext.Provider value={scrollShards}>{children}</ScrollShardsContext.Provider>
     </DialogProvider>
   );
 };
@@ -105,7 +119,7 @@ const DialogTrigger = React.forwardRef<DialogTriggerElement, DialogTriggerProps>
         type="button"
         aria-haspopup="dialog"
         aria-expanded={context.open}
-        aria-controls={context.contentId}
+        aria-controls={context.open ? context.contentId : undefined}
         data-state={getState(context.open)}
         {...triggerProps}
         ref={composedTriggerRef}
@@ -203,7 +217,7 @@ const DialogOverlayImpl = React.forwardRef<DialogOverlayImplElement, DialogOverl
     return (
       // Make sure `Content` is scrollable even when it doesn't live inside `RemoveScroll`
       // ie. when `Overlay` and `Content` are siblings
-      <RemoveScroll as={Slot} allowPinchZoom shards={[context.contentRef]}>
+      <RemoveScroll as={Slot} allowPinchZoom shards={context.scrollShards}>
         <Primitive.div
           data-state={getState(context.open)}
           {...overlayProps}
@@ -238,11 +252,7 @@ const DialogContent = React.forwardRef<DialogContentElement, DialogContentProps>
     const context = useDialogContext(CONTENT_NAME, props.__scopeDialog);
     return (
       <Presence present={forceMount || context.open}>
-        {context.modal ? (
-          <DialogContentModal {...contentProps} ref={forwardedRef} />
-        ) : (
-          <DialogContentNonModal {...contentProps} ref={forwardedRef} />
-        )}
+        <DialogContentRoot {...contentProps} ref={forwardedRef} />
       </Presence>
     );
   }
@@ -256,17 +266,35 @@ type DialogContentTypeElement = DialogContentImplElement;
 interface DialogContentTypeProps
   extends Omit<DialogContentImplProps, 'trapFocus' | 'disableOutsidePointerEvents'> {}
 
-const DialogContentModal = React.forwardRef<DialogContentTypeElement, DialogContentTypeProps>(
+/**
+ * One component serves both modes. A drawer changes `modal` while open, and swapping
+ * component types would remount its content and discard field values and focus.
+ */
+const DialogContentRoot = React.forwardRef<DialogContentTypeElement, DialogContentTypeProps>(
   (props: ScopedProps<DialogContentTypeProps>, forwardedRef) => {
     const context = useDialogContext(CONTENT_NAME, props.__scopeDialog);
+    const { modal } = context;
     const contentRef = React.useRef<HTMLDivElement>(null);
     const composedRefs = useComposedRefs(forwardedRef, context.contentRef, contentRef);
+    const hasInteractedOutsideRef = React.useRef(false);
+    const hasPointerDownOutsideRef = React.useRef(false);
 
     // aria-hide everything except the content (better supported equivalent to setting aria-modal)
     React.useEffect(() => {
       const content = contentRef.current;
-      if (content) return hideOthers(content);
-    }, []);
+      if (modal && content) return hideOthers(content);
+    }, [modal]);
+
+    // Opening moves focus through `FocusScope`; becoming modal later has to bring it back inside.
+    const prevModalRef = React.useRef(modal);
+    React.useEffect(() => {
+      const content = contentRef.current;
+      const becameModal = modal && !prevModalRef.current;
+      prevModalRef.current = modal;
+      if (becameModal && context.open && !content?.contains(document.activeElement)) {
+        content?.focus({ preventScroll: true });
+      }
+    }, [modal, context.open]);
 
     return (
       <DialogContentImpl
@@ -274,13 +302,22 @@ const DialogContentModal = React.forwardRef<DialogContentTypeElement, DialogCont
         ref={composedRefs}
         // we make sure focus isn't trapped once `DialogContent` has been closed
         // (closed !== unmounted when animating out)
-        trapFocus={context.open}
-        disableOutsidePointerEvents
-        onCloseAutoFocus={composeEventHandlers(props.onCloseAutoFocus, (event) => {
-          event.preventDefault();
-          context.triggerRef.current?.focus();
-        })}
+        trapFocus={modal && context.open}
+        disableOutsidePointerEvents={modal}
+        onCloseAutoFocus={(event) => {
+          props.onCloseAutoFocus?.(event);
+
+          if (!event.defaultPrevented) {
+            if (modal || !hasInteractedOutsideRef.current) context.triggerRef.current?.focus();
+            // Always prevent auto focus because we either focus manually or want user agent focus
+            event.preventDefault();
+          }
+
+          hasInteractedOutsideRef.current = false;
+          hasPointerDownOutsideRef.current = false;
+        }}
         onPointerDownOutside={composeEventHandlers(props.onPointerDownOutside, (event) => {
+          if (!modal) return;
           const originalEvent = event.detail.originalEvent;
           const ctrlLeftClick = originalEvent.button === 0 && originalEvent.ctrlKey === true;
           const isRightClick = originalEvent.button === 2 || ctrlLeftClick;
@@ -291,42 +328,12 @@ const DialogContentModal = React.forwardRef<DialogContentTypeElement, DialogCont
         })}
         // When focus is trapped, a `focusout` event may still happen.
         // We make sure we don't trigger our `onDismiss` in such case.
-        onFocusOutside={composeEventHandlers(props.onFocusOutside, (event) =>
-          event.preventDefault()
-        )}
-      />
-    );
-  }
-);
-
-/* -----------------------------------------------------------------------------------------------*/
-
-const DialogContentNonModal = React.forwardRef<DialogContentTypeElement, DialogContentTypeProps>(
-  (props: ScopedProps<DialogContentTypeProps>, forwardedRef) => {
-    const context = useDialogContext(CONTENT_NAME, props.__scopeDialog);
-    const hasInteractedOutsideRef = React.useRef(false);
-    const hasPointerDownOutsideRef = React.useRef(false);
-
-    return (
-      <DialogContentImpl
-        {...props}
-        ref={forwardedRef}
-        trapFocus={false}
-        disableOutsidePointerEvents={false}
-        onCloseAutoFocus={(event) => {
-          props.onCloseAutoFocus?.(event);
-
-          if (!event.defaultPrevented) {
-            if (!hasInteractedOutsideRef.current) context.triggerRef.current?.focus();
-            // Always prevent auto focus because we either focus manually or want user agent focus
-            event.preventDefault();
-          }
-
-          hasInteractedOutsideRef.current = false;
-          hasPointerDownOutsideRef.current = false;
-        }}
+        onFocusOutside={composeEventHandlers(props.onFocusOutside, (event) => {
+          if (modal) event.preventDefault();
+        })}
         onInteractOutside={(event) => {
           props.onInteractOutside?.(event);
+          if (modal) return;
 
           if (!event.defaultPrevented) {
             hasInteractedOutsideRef.current = true;
@@ -385,8 +392,6 @@ const DialogContentImpl = React.forwardRef<DialogContentImplElement, DialogConte
   (props: ScopedProps<DialogContentImplProps>, forwardedRef) => {
     const { __scopeDialog, trapFocus, onOpenAutoFocus, onCloseAutoFocus, ...contentProps } = props;
     const context = useDialogContext(CONTENT_NAME, __scopeDialog);
-    const contentRef = React.useRef<HTMLDivElement>(null);
-    const composedRefs = useComposedRefs(forwardedRef, contentRef);
 
     // Make sure the whole tree has focus guards as our `Dialog` will be
     // the last element in the DOM (because of the `Portal`)
@@ -404,20 +409,15 @@ const DialogContentImpl = React.forwardRef<DialogContentImplElement, DialogConte
           <DismissableLayer
             role="dialog"
             id={context.contentId}
-            aria-describedby={context.descriptionId}
+            aria-describedby={context.describedById}
             aria-labelledby={context.titleId}
             data-state={getState(context.open)}
             {...contentProps}
-            ref={composedRefs}
+            ref={forwardedRef}
             onDismiss={() => context.onOpenChange(false)}
           />
         </FocusScope>
-        {process.env.NODE_ENV !== 'production' && (
-          <>
-            <TitleWarning titleId={context.titleId} />
-            <DescriptionWarning contentRef={contentRef} descriptionId={context.descriptionId} />
-          </>
-        )}
+        {process.env.NODE_ENV !== 'production' && <TitleWarning titleId={context.titleId} />}
       </>
     );
   }
@@ -437,6 +437,12 @@ const DialogTitle = React.forwardRef<DialogTitleElement, DialogTitleProps>(
   (props: ScopedProps<DialogTitleProps>, forwardedRef) => {
     const { __scopeDialog, ...titleProps } = props;
     const context = useDialogContext(TITLE_NAME, __scopeDialog);
+    const { onTitleIdChange } = context;
+    useLayoutEffect(() => {
+      if (!props.id) return;
+      onTitleIdChange(props.id);
+      return () => onTitleIdChange(undefined);
+    }, [props.id, onTitleIdChange]);
     return <Primitive.h2 id={context.titleId} {...titleProps} ref={forwardedRef} />;
   }
 );
@@ -457,7 +463,13 @@ const DialogDescription = React.forwardRef<DialogDescriptionElement, DialogDescr
   (props: ScopedProps<DialogDescriptionProps>, forwardedRef) => {
     const { __scopeDialog, ...descriptionProps } = props;
     const context = useDialogContext(DESCRIPTION_NAME, __scopeDialog);
-    return <Primitive.p id={context.descriptionId} {...descriptionProps} ref={forwardedRef} />;
+    const { onDescribedByIdChange } = context;
+    const id = props.id || context.descriptionId;
+    useLayoutEffect(() => {
+      onDescribedByIdChange(id);
+      return () => onDescribedByIdChange(undefined);
+    }, [id, onDescribedByIdChange]);
+    return <Primitive.p {...descriptionProps} id={id} ref={forwardedRef} />;
   }
 );
 
@@ -520,29 +532,6 @@ For more information, see https://virtari.dev/docs/${titleWarningContext.docsSlu
       if (!hasTitle) console.error(MESSAGE);
     }
   }, [MESSAGE, titleId]);
-
-  return null;
-};
-
-const DESCRIPTION_WARNING_NAME = 'DialogDescriptionWarning';
-
-type DescriptionWarningProps = {
-  contentRef: React.RefObject<DialogContentElement | null>;
-  descriptionId?: string;
-};
-
-const DescriptionWarning: React.FC<DescriptionWarningProps> = ({ contentRef, descriptionId }) => {
-  const descriptionWarningContext = useWarningContext(DESCRIPTION_WARNING_NAME);
-  const MESSAGE = `Warning: Missing \`Description\` or \`aria-describedby={undefined}\` for {${descriptionWarningContext.contentName}}.`;
-
-  React.useEffect(() => {
-    const describedById = contentRef.current?.getAttribute('aria-describedby');
-    // if we have an id and the user hasn't set aria-describedby={undefined}
-    if (descriptionId && describedById) {
-      const hasDescription = document.getElementById(descriptionId);
-      if (!hasDescription) console.warn(MESSAGE);
-    }
-  }, [MESSAGE, contentRef, descriptionId]);
 
   return null;
 };

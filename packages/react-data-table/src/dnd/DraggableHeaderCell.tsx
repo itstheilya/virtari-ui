@@ -5,6 +5,7 @@ import { CSS } from "@dnd-kit/utilities";
 import type { Header } from "@tanstack/react-table";
 import { cn } from "@virtari-packages/utils";
 
+import { columnLabel } from "../utils/column-label";
 import {
   DataTableHeaderCell,
   type DataTableHeaderCellProps,
@@ -25,8 +26,16 @@ export const DataTableDraggableHeaderCell = forwardRef<
   { header, className, dragHandle, style, children, ...props },
   ref,
 ) {
-  const { attributes, listeners, setNodeRef, transform, isDragging } =
-    useSortable({ id: (header as Header<unknown, unknown>).column.id });
+  const {
+    attributes,
+    listeners,
+    setNodeRef,
+    setActivatorNodeRef,
+    transform,
+    isDragging,
+  } = useSortable({ id: (header as Header<unknown, unknown>).column.id });
+  /* The cell must stay a columnheader for its table semantics and aria-sort. */
+  const { role, "aria-pressed": ariaPressed, ...cellAttributes } = attributes;
 
   const dragStyle: CSSProperties = {
     transform: CSS.Translate.toString(transform),
@@ -40,6 +49,7 @@ export const DataTableDraggableHeaderCell = forwardRef<
     <DataTableHeaderCell
       ref={(node) => {
         setNodeRef(node);
+        if (!dragHandle) setActivatorNodeRef(node);
         if (typeof ref === "function") ref(node);
         else if (ref)
           (ref as React.MutableRefObject<HTMLTableCellElement | null>).current =
@@ -49,13 +59,20 @@ export const DataTableDraggableHeaderCell = forwardRef<
       className={cn("vds-data-table-header-cell-draggable", className)}
       data-dragging={isDragging ? "" : undefined}
       style={{ ...dragStyle, ...style }}
-      {...attributes}
-      {...(dragHandle ? {} : listeners)}
+      {...(dragHandle ? {} : { ...cellAttributes, ...listeners })}
       {...props}
     >
       {dragHandle ? (
         <>
-          <span {...listeners} className="vds-data-table-drag-handle">
+          <span
+            ref={setActivatorNodeRef}
+            {...cellAttributes}
+            role={role}
+            aria-pressed={ariaPressed}
+            aria-label={`Reorder ${columnLabel(header.column)} column`}
+            {...listeners}
+            className="vds-data-table-drag-handle"
+          >
             {dragHandle}
           </span>
           {children}

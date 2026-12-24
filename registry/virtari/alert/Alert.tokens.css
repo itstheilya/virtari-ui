@@ -102,7 +102,7 @@
     --alert-border-color: transparent;
     --alert-text-color: var(--vds-color-on-info, #ffffff);
     --alert-title-color: var(--vds-color-on-info, #ffffff);
-    --alert-description-color: color-mix(in oklch, var(--vds-color-on-info, #ffffff) 88%, transparent);
+    --alert-description-color: var(--vds-color-on-info, #ffffff);
     --alert-icon-color: var(--vds-color-on-info, #ffffff);
   }
 
@@ -111,7 +111,7 @@
     --alert-border-color: transparent;
     --alert-text-color: var(--vds-color-on-success, #ffffff);
     --alert-title-color: var(--vds-color-on-success, #ffffff);
-    --alert-description-color: color-mix(in oklch, var(--vds-color-on-success, #ffffff) 88%, transparent);
+    --alert-description-color: var(--vds-color-on-success, #ffffff);
     --alert-icon-color: var(--vds-color-on-success, #ffffff);
   }
 
@@ -120,7 +120,7 @@
     --alert-border-color: transparent;
     --alert-text-color: var(--vds-color-on-warning, #111827);
     --alert-title-color: var(--vds-color-on-warning, #111827);
-    --alert-description-color: color-mix(in oklch, var(--vds-color-on-warning, #111827) 88%, transparent);
+    --alert-description-color: var(--vds-color-on-warning, #111827);
     --alert-icon-color: var(--vds-color-on-warning, #111827);
   }
 
@@ -129,7 +129,7 @@
     --alert-border-color: transparent;
     --alert-text-color: var(--vds-color-on-danger, #ffffff);
     --alert-title-color: var(--vds-color-on-danger, #ffffff);
-    --alert-description-color: color-mix(in oklch, var(--vds-color-on-danger, #ffffff) 88%, transparent);
+    --alert-description-color: var(--vds-color-on-danger, #ffffff);
     --alert-icon-color: var(--vds-color-on-danger, #ffffff);
   }
 

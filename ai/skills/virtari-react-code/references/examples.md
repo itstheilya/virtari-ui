@@ -52,8 +52,8 @@ All documentation sections importing this package (some demonstrate another pack
 - `bottom-nav/5` — Centre FAB; source `apps/docs/src/pages/BottomNavPage.tsx` lines 212–240.
 - `bottom-nav/6` — Floating + elevated; source `apps/docs/src/pages/BottomNavPage.tsx` lines 242–264.
 - `bottom-nav/7` — RTL; source `apps/docs/src/pages/BottomNavPage.tsx` lines 266–275.
-- `bottom-nav/8` — Playground; source `apps/docs/src/pages/BottomNavPage.tsx` lines 277–351.
-- `bottom-nav/9` — Usage; source `apps/docs/src/pages/BottomNavPage.tsx` lines 353–368.
+- `bottom-nav/8` — Playground; source `apps/docs/src/pages/BottomNavPage.tsx` lines 277–352.
+- `bottom-nav/9` — Usage; source `apps/docs/src/pages/BottomNavPage.tsx` lines 354–369.
 - `breadcrumb/1` — Default; source `apps/docs/src/pages/BreadcrumbPage.tsx` lines 78–101.
 - `breadcrumb/2` — Variants; source `apps/docs/src/pages/BreadcrumbPage.tsx` lines 103–115.
 - `breadcrumb/3` — Sizes; source `apps/docs/src/pages/BreadcrumbPage.tsx` lines 117–129.
@@ -236,18 +236,18 @@ All documentation sections importing this package (some demonstrate another pack
 - `flag/2` — Size ramp; source `apps/docs/src/pages/FlagPage.tsx` lines 51–62.
 - `flag/3` — Rounded variants; source `apps/docs/src/pages/FlagPage.tsx` lines 64–72.
 - `flag/4` — Sub-region flags; source `apps/docs/src/pages/FlagPage.tsx` lines 74–85.
-- `flag/5` — Dynamic <Flag code=…>; source `apps/docs/src/pages/FlagPage.tsx` lines 87–110.
-- `flag/6` — Usage; source `apps/docs/src/pages/FlagPage.tsx` lines 112–122.
-- `flag/7` — License; source `apps/docs/src/pages/FlagPage.tsx` lines 124–128.
+- `flag/5` — Dynamic <Flag code=…>; source `apps/docs/src/pages/FlagPage.tsx` lines 87–111.
+- `flag/6` — Usage; source `apps/docs/src/pages/FlagPage.tsx` lines 113–123.
+- `flag/7` — License; source `apps/docs/src/pages/FlagPage.tsx` lines 125–129.
 - `flow/1` — Virtari React Flow; source `apps/docs/src/pages/FlowPage.tsx` lines 781–796.
 - `flow/2` — Workflow Builder; source `apps/docs/src/pages/FlowPage.tsx` lines 798–803.
 - `flow/3` — Layered Layout; source `apps/docs/src/pages/FlowPage.tsx` lines 805–810.
 - `flow/4` — Persistence + Handoff; source `apps/docs/src/pages/FlowPage.tsx` lines 812–817.
 - `flow/5` — Best Practices 2026; source `apps/docs/src/pages/FlowPage.tsx` lines 819–828.
-- `form/1` — Overview; source `apps/docs/src/pages/FormPage.tsx` lines 230–237.
-- `form/2` — Signup form; source `apps/docs/src/pages/FormPage.tsx` lines 239–244.
-- `form/3` — Mixed controls; source `apps/docs/src/pages/FormPage.tsx` lines 246–251.
-- `form/4` — Usage; source `apps/docs/src/pages/FormPage.tsx` lines 253–296.
+- `form/1` — Overview; source `apps/docs/src/pages/FormPage.tsx` lines 228–235.
+- `form/2` — Signup form; source `apps/docs/src/pages/FormPage.tsx` lines 237–242.
+- `form/3` — Mixed controls; source `apps/docs/src/pages/FormPage.tsx` lines 244–249.
+- `form/4` — Usage; source `apps/docs/src/pages/FormPage.tsx` lines 251–294.
 - `header/1` — Structure; source `apps/docs/src/pages/HeaderPage.tsx` lines 148–174.
 - `header/2` — Basic — single row; source `apps/docs/src/pages/HeaderPage.tsx` lines 176–205.
 - `header/3` — All three rows — sticky: always; source `apps/docs/src/pages/HeaderPage.tsx` lines 207–270.
@@ -275,13 +275,13 @@ All documentation sections importing this package (some demonstrate another pack
 - `input/5` — Password; source `apps/docs/src/pages/InputPage.tsx` lines 48–53.
 - `input/6` — Optional typing feedback; source `apps/docs/src/pages/InputPage.tsx` lines 54–54.
 - `input/7` — Usage; source `apps/docs/src/pages/InputPage.tsx` lines 55–83.
-- `introduction/1` — {label("Principles in practice", "اصول در عمل")}; source `apps/docs/src/pages/IntroductionPage.tsx` lines 33–40.
-- `introduction/2` — {label("Three surface styles, one system", "سه سبک سطح، یک سیستم")}; source `apps/docs/src/pages/IntroductionPage.tsx` lines 41–44.
-- `introduction/3` — {label("Fields on colored surfaces", "ورودی‌ها روی سطوح رنگی")}; source `apps/docs/src/pages/IntroductionPage.tsx` lines 45–54.
-- `introduction/4` — {t("whatIs.title")}; source `apps/docs/src/pages/IntroductionPage.tsx` lines 55–68.
-- `introduction/5` — {t("cssFeatures.title")}; source `apps/docs/src/pages/IntroductionPage.tsx` lines 70–82.
-- `introduction/6` — {t("quickStart.title")}; source `apps/docs/src/pages/IntroductionPage.tsx` lines 84–88.
-- `introduction/7` — {t("architecture.title")}; source `apps/docs/src/pages/IntroductionPage.tsx` lines 90–92.
+- `introduction/1` — {label("Principles in practice", "اصول در عمل")}; source `apps/docs/src/pages/IntroductionPage.tsx` lines 27–34.
+- `introduction/2` — {label("Five surface styles, one system", "پنج سبک سطح، یک سیستم")}; source `apps/docs/src/pages/IntroductionPage.tsx` lines 35–38.
+- `introduction/3` — {label("Fields on colored surfaces", "ورودی‌ها روی سطوح رنگی")}; source `apps/docs/src/pages/IntroductionPage.tsx` lines 39–48.
+- `introduction/4` — {t("whatIs.title")}; source `apps/docs/src/pages/IntroductionPage.tsx` lines 49–62.
+- `introduction/5` — {t("cssFeatures.title")}; source `apps/docs/src/pages/IntroductionPage.tsx` lines 64–76.
+- `introduction/6` — {t("quickStart.title")}; source `apps/docs/src/pages/IntroductionPage.tsx` lines 78–82.
+- `introduction/7` — {t("architecture.title")}; source `apps/docs/src/pages/IntroductionPage.tsx` lines 84–86.
 - `kbd/1` — Single Keys; source `apps/docs/src/pages/KbdPage.tsx` lines 8–17.
 - `kbd/2` — Keyboard Shortcuts; source `apps/docs/src/pages/KbdPage.tsx` lines 19–42.
 - `kbd/3` — Platform comparison; source `apps/docs/src/pages/KbdPage.tsx` lines 44–59.
@@ -344,12 +344,12 @@ All documentation sections importing this package (some demonstrate another pack
 - `pagination/6` — Usage; source `apps/docs/src/pages/PaginationPage.tsx` lines 161–188.
 - `phone-input/1` — Overview; source `apps/docs/src/pages/PhoneInputPage.tsx` lines 13–20.
 - `phone-input/2` — Uncontrolled and normalized; source `apps/docs/src/pages/PhoneInputPage.tsx` lines 22–29.
-- `phone-input/3` — Controlled; source `apps/docs/src/pages/PhoneInputPage.tsx` lines 31–44.
-- `phone-input/4` — Size ramp; source `apps/docs/src/pages/PhoneInputPage.tsx` lines 46–60.
-- `phone-input/5` — States; source `apps/docs/src/pages/PhoneInputPage.tsx` lines 62–74.
-- `phone-input/6` — Preferred countries; source `apps/docs/src/pages/PhoneInputPage.tsx` lines 76–85.
-- `phone-input/7` — Restricted countries; source `apps/docs/src/pages/PhoneInputPage.tsx` lines 87–94.
-- `phone-input/8` — Usage; source `apps/docs/src/pages/PhoneInputPage.tsx` lines 96–109.
+- `phone-input/3` — Controlled; source `apps/docs/src/pages/PhoneInputPage.tsx` lines 31–45.
+- `phone-input/4` — Size ramp; source `apps/docs/src/pages/PhoneInputPage.tsx` lines 47–61.
+- `phone-input/5` — States; source `apps/docs/src/pages/PhoneInputPage.tsx` lines 63–75.
+- `phone-input/6` — Preferred countries; source `apps/docs/src/pages/PhoneInputPage.tsx` lines 77–87.
+- `phone-input/7` — Restricted countries; source `apps/docs/src/pages/PhoneInputPage.tsx` lines 89–96.
+- `phone-input/8` — Usage; source `apps/docs/src/pages/PhoneInputPage.tsx` lines 98–113.
 - `popover/1` — Basic; source `apps/docs/src/pages/PopoverPage.tsx` lines 9–33.
 - `popover/2` — Placements; source `apps/docs/src/pages/PopoverPage.tsx` lines 35–56.
 - `popover/3` — Usage; source `apps/docs/src/pages/PopoverPage.tsx` lines 58–69.
@@ -360,7 +360,7 @@ All documentation sections importing this package (some demonstrate another pack
 - `progress/5` — Indeterminate; source `apps/docs/src/pages/ProgressPage.tsx` lines 91–98.
 - `progress/6` — With Label; source `apps/docs/src/pages/ProgressPage.tsx` lines 101–108.
 - `progress/7` — Showcase; source `apps/docs/src/pages/ProgressPage.tsx` lines 111–117.
-- `progress/8` — Usage; source `apps/docs/src/pages/ProgressPage.tsx` lines 120–148.
+- `progress/8` — Usage; source `apps/docs/src/pages/ProgressPage.tsx` lines 120–151.
 - `radio-group/1` — States; source `apps/docs/src/pages/RadioGroupPage.tsx` lines 305–319.
 - `radio-group/2` — Radio Group — Vertical; source `apps/docs/src/pages/RadioGroupPage.tsx` lines 321–371.
 - `radio-group/3` — Radio Group — Horizontal; source `apps/docs/src/pages/RadioGroupPage.tsx` lines 373–436.
@@ -415,7 +415,7 @@ All documentation sections importing this package (some demonstrate another pack
 - `separator/1` — Horizontal; source `apps/docs/src/pages/SeparatorPage.tsx` lines 8–14.
 - `separator/2` — Vertical; source `apps/docs/src/pages/SeparatorPage.tsx` lines 16–24.
 - `separator/3` — Decorative; source `apps/docs/src/pages/SeparatorPage.tsx` lines 26–34.
-- `separator/4` — Usage; source `apps/docs/src/pages/SeparatorPage.tsx` lines 36–47.
+- `separator/4` — Usage; source `apps/docs/src/pages/SeparatorPage.tsx` lines 36–50.
 - `sidebar/1` — Structure; source `apps/docs/src/pages/SidebarPage.tsx` lines 451–491.
 - `sidebar/2` — Basic — collapse + filter search; source `apps/docs/src/pages/SidebarPage.tsx` lines 514–557.
 - `sidebar/3` — Submenu + dropdown behaviour; source `apps/docs/src/pages/SidebarPage.tsx` lines 565–600.
@@ -427,10 +427,10 @@ All documentation sections importing this package (some demonstrate another pack
 - `sidebar/9` — App shell — Header + Sidebar + scrollable content; source `apps/docs/src/pages/SidebarPage.tsx` lines 922–1006.
 - `sidebar/10` — API; source `apps/docs/src/pages/SidebarPage.tsx` lines 1014–1055.
 - `sidebar/11` — Accessibility; source `apps/docs/src/pages/SidebarPage.tsx` lines 1061–1102.
-- `sizing/1` — Size System; source `apps/docs/src/pages/SizingPage.tsx` lines 30–42.
-- `sizing/2` — Height-Ramp Components; source `apps/docs/src/pages/SizingPage.tsx` lines 44–72.
-- `sizing/3` — Proportional Components; source `apps/docs/src/pages/SizingPage.tsx` lines 74–108.
-- `sizing/4` — Target size guidance; source `apps/docs/src/pages/SizingPage.tsx` lines 110–114.
+- `sizing/1` — Size System; source `apps/docs/src/pages/SizingPage.tsx` lines 30–43.
+- `sizing/2` — Height-Ramp Components; source `apps/docs/src/pages/SizingPage.tsx` lines 45–73.
+- `sizing/3` — Proportional Components; source `apps/docs/src/pages/SizingPage.tsx` lines 75–109.
+- `sizing/4` — Target size guidance; source `apps/docs/src/pages/SizingPage.tsx` lines 111–115.
 - `skeleton/1` — Shapes; source `apps/docs/src/pages/SkeletonPage.tsx` lines 8–15.
 - `skeleton/2` — Card Layout; source `apps/docs/src/pages/SkeletonPage.tsx` lines 17–26.
 - `skeleton/3` — Usage; source `apps/docs/src/pages/SkeletonPage.tsx` lines 28–39.
@@ -490,10 +490,10 @@ All documentation sections importing this package (some demonstrate another pack
 - `tag-input/1` — Default; source `apps/docs/src/pages/TagInputPage.tsx` lines 16–29.
 - `tag-input/2` — Email validation; source `apps/docs/src/pages/TagInputPage.tsx` lines 31–42.
 - `tag-input/3` — Max tags; source `apps/docs/src/pages/TagInputPage.tsx` lines 44–55.
-- `tag-input/4` — Sizes; source `apps/docs/src/pages/TagInputPage.tsx` lines 57–71.
-- `tag-input/5` — Disabled; source `apps/docs/src/pages/TagInputPage.tsx` lines 73–81.
-- `tag-input/6` — Invalid; source `apps/docs/src/pages/TagInputPage.tsx` lines 83–92.
-- `tag-input/7` — Usage; source `apps/docs/src/pages/TagInputPage.tsx` lines 94–111.
+- `tag-input/4` — Sizes; source `apps/docs/src/pages/TagInputPage.tsx` lines 57–72.
+- `tag-input/5` — Disabled; source `apps/docs/src/pages/TagInputPage.tsx` lines 74–83.
+- `tag-input/6` — Invalid; source `apps/docs/src/pages/TagInputPage.tsx` lines 85–95.
+- `tag-input/7` — Usage; source `apps/docs/src/pages/TagInputPage.tsx` lines 97–117.
 - `textarea/1` — Basic; source `apps/docs/src/pages/TextareaPage.tsx` lines 33–37.
 - `textarea/2` — Field API; source `apps/docs/src/pages/TextareaPage.tsx` lines 39–69.
 - `textarea/3` — Sizes; source `apps/docs/src/pages/TextareaPage.tsx` lines 71–77.

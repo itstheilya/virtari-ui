@@ -11,9 +11,9 @@
    *    each `--toast-*` local reads them first and only
    *    then falls back to the design-system default.
    *
-   *    `--vds-toast-y`, `-scale`, `-opacity` and
-   *    `-drag-x` are NOT theming tokens: ToastItem.tsx
-   *    writes them per frame. They stay untouched.
+   *    `--vds-toast-y`, `-scale`, `-opacity`, `-height`,
+   *    `-drag-x`, `-swipe-to` and `-swipe-duration` are
+   *    NOT theming tokens: ToastItem.tsx writes them.
    * ───────────────────────────────────────────── */
   .vds-toaster {
     /* Viewport geometry */
@@ -30,7 +30,7 @@
     --toast-min-height-with-actions: 5rem;
     --toast-surface: var(--vds-overlay-bg, var(--vds-color-surface, #ffffff));
     --toast-border-width: 1px;
-    --toast-border-color: var(--vds-surface-border, var(--vds-color-border-muted, #e5e7eb));
+    --toast-border-color: var(--vds-overlay-border, var(--vds-color-border-muted, #e5e7eb));
     --toast-border-color-stacked: var(--vds-color-border, #d1d5db);
     --toast-surface-stacked: color-mix(
       in oklch,
@@ -88,10 +88,10 @@
     --toast-focus-ring-color: var(--vds-color-ring, #6366f1);
 
     /* Motion */
-    --toast-ease: var(--vds-toast-ease, var(--vds-ease-ios, cubic-bezier(0.32, 0.72, 0, 1)));
-    --toast-duration: var(--vds-toast-duration, var(--vds-duration-slower, 400ms));
+    --toast-ease: var(--vds-toast-ease, var(--vds-ease-fluid, cubic-bezier(0.22, 1, 0.36, 1)));
+    --toast-duration: var(--vds-toast-duration, 450ms);
     --toast-enter-distance: var(--vds-toast-enter-distance, 32px);
-    --toast-exit-distance: var(--vds-toast-exit-distance, 48px);
+    --toast-exit-distance: var(--vds-toast-exit-distance, 0px);
   }
 
   /* ─────────────────────────────────────────────
@@ -113,7 +113,6 @@
       --toast-offset-inline: var(--vds-space-3, 0.75rem);
       --toast-offset-block: var(--vds-space-3, 0.75rem);
       --toast-enter-distance: 24px;
-      --toast-exit-distance: 36px;
 
       --toast-radius: var(--toast-radius-compact);
       --toast-min-height: 3.5rem;
@@ -122,7 +121,7 @@
       --toast-padding-block: var(--vds-space-3, 0.75rem);
       --toast-content-gap: var(--vds-space-2-5, 0.625rem);
       --toast-icon-size: 1rem;
-      --toast-close-size: 1.25rem;
+      --toast-close-size: 1.5rem;
       --toast-actions-gap: var(--vds-space-1-5, 0.375rem);
       --toast-actions-margin-block-start: var(--vds-space-2-5, 0.625rem);
       --toast-action-min-block-size: 2.25rem;

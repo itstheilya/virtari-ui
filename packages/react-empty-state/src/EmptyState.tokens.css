@@ -9,7 +9,7 @@
 
     /* ─── Typography ─── */
     --empty-state-title-size:   var(--vds-text-lg, 1.125rem);
-    --empty-state-title-weight: var(--vds-font-semibold, 600);
+    --empty-state-title-weight: var(--vds-font-weight-semibold, 600);
     --empty-state-title-color:  var(--vds-color-text, currentColor);
     --empty-state-desc-size:    var(--vds-text-sm, 0.875rem);
     --empty-state-desc-color:   var(--vds-color-text-muted, currentColor);

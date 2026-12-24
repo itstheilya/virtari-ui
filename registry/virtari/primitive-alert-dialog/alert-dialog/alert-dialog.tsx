@@ -253,10 +253,13 @@ Alternatively, you can use your own component as a description by assigning it a
 For more information, see https://virtari.dev/docs/alert-dialog`;
 
   React.useEffect(() => {
-    const hasDescription = document.getElementById(
-      contentRef.current?.getAttribute('aria-describedby')!
-    );
-    if (!hasDescription) console.warn(MESSAGE);
+    // The description registers its ID during the first commit, so check after it settles.
+    const timer = window.setTimeout(() => {
+      const describedById = contentRef.current?.getAttribute('aria-describedby');
+      const hasDescription = describedById && document.getElementById(describedById);
+      if (contentRef.current && !hasDescription) console.warn(MESSAGE);
+    });
+    return () => window.clearTimeout(timer);
   }, [MESSAGE, contentRef]);
 
   return null;

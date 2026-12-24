@@ -35,12 +35,10 @@ import { Section } from "../components";
 
 const signupSchema = z
   .object({
-    email: z.string().email("Enter a valid email address"),
+    email: z.email("Enter a valid email address"),
     password: z.string().min(8, "Password must be at least 8 characters"),
     confirm: z.string(),
-    agree: z.literal(true, {
-      errorMap: () => ({ message: "You must accept the terms" }),
-    }),
+    agree: z.literal(true, { error: "You must accept the terms" }),
   })
   .refine((d) => d.password === d.confirm, {
     path: ["confirm"],

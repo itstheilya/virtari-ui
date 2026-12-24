@@ -6,3 +6,4 @@ export type {
   FieldMetaAlign,
   FieldMetaLayout,
 } from "./Field";
+export { useFailedCheckShake } from "@virtari-packages/utils";

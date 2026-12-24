@@ -1,5 +1,6 @@
 import { cn } from "../../lib/utils";
 import type { ReactNode, Ref } from "react";
+import { isSameDay } from "@internationalized/date";
 import type { DateRange } from "@react-stately/datepicker";
 import { RadioGroup, RadioField } from "../radio-group";
 import type { DateValue } from "./date-utils";
@@ -49,7 +50,7 @@ export function DatePickerPresets({
       ref={ref}
       label={label}
       className={cn("vds-date-picker-presets-list", className)}
-      value={selectedId}
+      value={selectedId ?? ""}
       onValueChange={(nextId) => {
         const preset = presets.find((item) => item.id === nextId);
         if (preset) onSelect(preset.value);
@@ -100,7 +101,7 @@ export function DateRangePickerPresets({
       ref={ref}
       label={label}
       className={cn("vds-date-picker-presets-list", className)}
-      value={selectedId}
+      value={selectedId ?? ""}
       onValueChange={(nextId) => {
         const preset = presets.find((item) => item.id === nextId);
         if (preset) onSelect(preset.value);
@@ -118,6 +119,7 @@ export function DateRangePickerPresets({
   );
 }
 
+/* Calendar systems may differ, so compare the day itself. */
 function sameDay(a: DateValue, b: DateValue): boolean {
-  return a.year === b.year && a.month === b.month && a.day === b.day;
+  return isSameDay(a, b);
 }

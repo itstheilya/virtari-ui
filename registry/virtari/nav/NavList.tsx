@@ -1,5 +1,5 @@
 import { cn } from "../../lib/utils";
-import type { ElementType, HTMLAttributes, Ref } from "react";
+import { useId, type ElementType, type HTMLAttributes, type Ref } from "react";
 import { NavLevelContext, useNavContext, useNavLevel } from "./context";
 
 /* ──────────────────────────────────────────────
@@ -56,11 +56,9 @@ export function NavList({
  * Used in sidebars ("Foundations", "Form Controls", etc.).
  * ────────────────────────────────────────────── */
 
-let groupIdCounter = 0;
 function useGroupLabelId(explicit?: string) {
-  if (explicit) return explicit;
-  // Deterministic-enough per-mount id. Not shared across SSR / client so use a stable ref.
-  return `vds-nav-group-${groupIdCounter++}`;
+  const id = useId();
+  return explicit ?? `vds-nav-group-${id}`;
 }
 
 export interface NavGroupProps extends HTMLAttributes<HTMLDivElement> {

@@ -5,7 +5,9 @@ description: "Use when building, reviewing, or troubleshooting @virtari-packages
 
 # @virtari-packages/react-toast
 
-Use the existing package and its composition API. Verify the installed version against this snapshot (1.1.0); do not invent exports, class names, CSS variables, or Tailwind utilities. In a source-owned application with `virtari.json`, import from its configured local target; package-name import guidance below applies only to package-consumer mode.
+Use the existing package and its composition API. Verify the installed version against this snapshot (1.1.0); do not invent exports, class names, CSS variables, or Tailwind utilities.
+
+**In a project that has `virtari.json`, import this from the local target, for example `<target>/components/<item>`.** Every `@virtari-packages/*` import path below applies only to package-consumer mode, and `virtari check` rejects it in a source-owned project. For props, the component's `.tsx` file in the target is short and authoritative.
 
 ## Workflow
 
@@ -28,6 +30,6 @@ Use the existing package and its composition API. Verify the installed version a
 
 - Multiple Toaster instances share one global store and modify its duration/cap settings; they do not create independent notification channels.
 - toast.confirm is a notification action helper and does not provide AlertDialog focus trapping or blocking confirmation semantics.
-- The current Toaster listens globally for Escape and dismisses the latest dismissible toast. Test coexistence with an open dialog so the same Escape does not unexpectedly dismiss unrelated UI.
+- One Escape press closes one layer. The Toaster dismisses the latest toast on Escape only when that toast is dismissible and no other layer handled the key; do not add a second global Escape listener.
 
 Related package IDs: `react-alert`, `react-alert-dialog`, `react-button`, `react-spinner`. Discover their focused skills from the catalog; do not load all packages at once.

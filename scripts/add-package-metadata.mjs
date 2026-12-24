@@ -94,6 +94,8 @@ function updatePackage(pkgDir) {
   const dirName = path.basename(pkgDir);
 
   if (!pkg.name) return null;
+  // Public npm packages own their registry and metadata.
+  if (pkg.publishConfig?.access === "public") return null;
 
   pkg.description ??= describe(pkg.name);
   pkg.license = LICENSE;

@@ -151,6 +151,10 @@ export interface InputFieldProps
   showCounter?: boolean;
   counterFormatter?: (current: number, maxLength?: number) => ReactNode;
   revealable?: boolean;
+  /** A clear button that buds off the field's end while there is text. */
+  clearable?: boolean;
+  /** Accessible name of the clear button. Default: "Clear". */
+  clearLabel?: string;
   showStrengthMeter?: boolean;
   strengthFormatter?: (score: number, value: string) => ReactNode;
   afterControl?: ReactNode;

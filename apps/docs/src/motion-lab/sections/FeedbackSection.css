@@ -1,0 +1,37 @@
+/* react-alert is not a docs dependency yet, so it is read from its source. */
+@import "../../../../../packages/react-alert/src/Alert.css";
+@import "@virtari-packages/react-file-upload/styles";
+@import "@virtari-packages/react-tree-view/styles";
+@import "@virtari-packages/react-empty-state/styles";
+@import "@virtari-packages/react-timeline/styles";
+
+.lab-feedback-panel {
+  inline-size: min(100%, 420px);
+  padding: 16px;
+  border-radius: 20px;
+  background: var(--vds-surface-bg);
+  box-shadow: var(--vds-surface-shadow);
+  -webkit-backdrop-filter: var(--vds-surface-backdrop, none);
+  backdrop-filter: var(--vds-surface-backdrop, none);
+}
+.lab-feedback-stack { display: flex; flex-direction: column; gap: 12px; inline-size: min(100%, 420px); }
+.lab-feedback-row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.lab-feedback-spread { justify-content: space-between; }
+.lab-feedback-center { justify-content: center; }
+.lab-feedback-top { align-self: flex-start; }
+.lab-feedback-text { color: var(--vds-color-text-muted); font-size: 14px; line-height: 1.55; }
+.lab-feedback-figure { font-size: 28px; font-weight: 600; font-variant-numeric: tabular-nums; }
+.lab-feedback-slide {
+  display: flex; flex-direction: column; gap: 4px;
+  block-size: 190px; padding: 20px;
+  color: var(--vds-color-on-primary-container, var(--vds-color-text));
+  background: var(--vds-color-primary-container, var(--vds-color-surface-container-high));
+}
+.lab-feedback-slide:is([data-tone="1"], [data-tone="3"]) {
+  color: var(--vds-color-text);
+  background: var(--vds-color-surface-container-high);
+}
+.lab-feedback-slide strong { font-size: 20px; }
+.lab-feedback-task { display: grid; grid-template-columns: 40px 1fr; gap: 4px 12px; align-items: center; min-block-size: 108px; }
+.lab-feedback-task p, .lab-feedback-lines { grid-column: 1 / -1; }
+.lab-feedback-fixed { min-block-size: 330px; }

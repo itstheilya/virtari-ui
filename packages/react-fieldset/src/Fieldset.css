@@ -109,6 +109,29 @@
     min-inline-size: 0;
   }
 
+  /* The error opens its own row out of the field, then the text lands in it. */
+  .vds-field-meta-row[data-kind="error"] {
+    display: grid;
+    grid-template-rows: 1fr;
+    transition: grid-template-rows var(--vds-duration-normal, 200ms) var(--vds-ease-out, ease-out);
+
+    @starting-style { grid-template-rows: 0fr; }
+
+    & > .vds-field-meta-slot {
+      min-block-size: 0;
+      overflow-y: clip;
+    }
+  }
+
+  .vds-field-meta-item--error {
+    animation:
+      vds-field-error-land var(--vds-spring-settle-duration, 300ms) var(--vds-spring-settle, ease-out),
+      vds-field-error-show var(--vds-duration-normal, 200ms) var(--vds-ease-out, ease-out);
+  }
+
+  @keyframes vds-field-error-land { from { translate: 0 -0.375rem; } }
+  @keyframes vds-field-error-show { from { opacity: 0; } }
+
   .vds-field-meta-slot {
     display: flex;
     align-items: flex-start;

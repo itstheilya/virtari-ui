@@ -125,7 +125,7 @@ export function ColorGeneratorPage() {
     if (!style) { style = document.createElement("style"); style.id = STYLE_ID; document.head.append(style); }
     style.textContent = themeToCss(theme);
     const targets = [document.documentElement, document.querySelector<HTMLElement>(".docs-app")].filter(Boolean) as HTMLElement[];
-    const apply = (target: HTMLElement) => { target.setAttribute("data-brand", "custom"); setThemeVariables(target, theme, target.dataset.theme === "dark" ? "dark" : "light"); };
+    const apply = (target: HTMLElement) => { target.setAttribute("data-brand", "custom"); setThemeVariables(target, theme, target.dataset.theme?.startsWith("dark") ? "dark" : "light"); };
     targets.forEach(apply);
     const observers = targets.map(target => { const observer = new MutationObserver(() => apply(target)); observer.observe(target, { attributes: true, attributeFilter: ["data-theme"] }); return observer; });
     return () => { observers.forEach(observer => observer.disconnect()); targets.forEach(clearThemeVariables); };

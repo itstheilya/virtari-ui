@@ -13,7 +13,6 @@ permissions:
   contents: write
   packages: write
   pull-requests: write
-  id-token: write
 
 jobs:
   release:
@@ -26,7 +25,7 @@ jobs:
           fetch-depth: 0
 
       - name: Setup pnpm
-        uses: pnpm/action-setup@v4
+        uses: pnpm/action-setup@b906affcce14559ad1aafd4ab0e942779e9f58b1 # v4.3.0
         with:
           version: 10
 
@@ -45,7 +44,7 @@ jobs:
         run: pnpm run build
 
       - name: Create Release Pull Request or publish
-        uses: changesets/action@v1
+        uses: changesets/action@a45c4d594aa4e2c509dc14a9f2b3b67ba3780d0d # v1.9.0
         with:
           publish: pnpm run release
           version: pnpm run version

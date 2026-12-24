@@ -115,6 +115,9 @@ export interface DataTableOptions<TData, TValue = unknown>
     DataTableStatePairs {
   columns: ColumnDef<TData, TValue>[];
   data: TData[];
+  /** Stable row id. Without it rows are identified by their index in `data`,
+   * so selection and expansion do not survive reordering or server paging. */
+  getRowId?: (row: TData, index: number, parent?: Row<TData>) => string;
 }
 
 export type DataTableInstance<TData> = Table<TData>;

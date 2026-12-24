@@ -43,7 +43,8 @@
         var(--pill-checkbox-transition-easing),
       color var(--pill-checkbox-transition-duration)
         var(--pill-checkbox-transition-easing),
-      box-shadow 180ms ease-out;
+      box-shadow 180ms ease-out,
+      scale var(--vds-spring-press-duration, 300ms) var(--vds-spring-press, ease-out);
     @media (prefers-reduced-motion: reduce) {
       transition-duration: 0s;
     }
@@ -53,6 +54,13 @@
   .vds-pill-checkbox-item:hover:not(:disabled):not([data-state="checked"]) {
     background-color: var(--pill-checkbox-item-bg-hover);
     border-color: var(--pill-checkbox-item-border-color-hover);
+  }
+
+  /* ── Press ── */
+  .vds-pill-checkbox-item:active:not(:disabled) {
+    scale: 0.96;
+    transition-duration: 60ms;
+    @media (prefers-reduced-motion: reduce) { scale: 1; }
   }
 
   /* ── Checked ── */
@@ -110,7 +118,13 @@
   .vds-pill-checkbox-indicator svg { inline-size: 100%; block-size: 100%; }
   .vds-pill-checkbox-mixed { display: none; }
   .vds-pill-checkbox-item[data-state="checked"] .vds-pill-checkbox-indicator,
-  .vds-pill-checkbox-item[data-state="indeterminate"] .vds-pill-checkbox-indicator { visibility: visible; }
+  .vds-pill-checkbox-item[data-state="indeterminate"] .vds-pill-checkbox-indicator {
+    visibility: visible;
+    animation:
+      vds-check-draw 220ms var(--vds-ease-swift, ease-out),
+      vds-check-land var(--vds-spring-press-duration, 300ms) var(--vds-spring-press, ease-out);
+    @media (prefers-reduced-motion: reduce) { animation: none; }
+  }
   .vds-pill-checkbox-item[data-state="indeterminate"] .vds-pill-checkbox-check { display: none; }
   .vds-pill-checkbox-item[data-state="indeterminate"] .vds-pill-checkbox-mixed { display: block; }
 }

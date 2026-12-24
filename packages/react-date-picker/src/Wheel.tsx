@@ -166,26 +166,33 @@ export function ScrollWheel({
       velocity: 0,
       velocityTime: performance.now(),
     };
-    setDragging(true);
-    try {
-      wheel.setPointerCapture(event.pointerId);
-    } catch {
-      /* noop */
-    }
   };
 
   const handlePointerMove = (event: ReactPointerEvent<HTMLDivElement>) => {
     const wheel = wheelRef.current;
     const dragState = dragStateRef.current;
     if (!wheel || !dragState.active || dragState.pointerId !== event.pointerId) return;
+    if (event.buttons === 0) {
+      /* The button was released outside the wheel before a drag began. */
+      dragState.active = false;
+      return;
+    }
 
     event.preventDefault();
     event.stopPropagation();
 
     const now = performance.now();
     const delta = event.clientY - dragState.startY;
-    if (Math.abs(delta) > 3) {
+    if (!dragState.moved) {
+      if (Math.abs(delta) <= 3) return;
       dragState.moved = true;
+      setDragging(true);
+      /* Capturing on press would send the click to the wheel, not the item. */
+      try {
+        wheel.setPointerCapture(event.pointerId);
+      } catch {
+        /* noop */
+      }
     }
     const dt = Math.max(1, now - dragState.velocityTime);
     dragState.velocity = (event.clientY - dragState.lastY) / dt;
@@ -206,6 +213,7 @@ export function ScrollWheel({
       /* noop */
     }
     dragState.active = false;
+    if (!dragState.moved) return;
     setDragging(false);
 
     const flick = Math.max(-6, Math.min(6, Math.round(dragState.velocity * -60)));

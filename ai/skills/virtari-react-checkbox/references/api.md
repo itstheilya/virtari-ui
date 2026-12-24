@@ -192,6 +192,7 @@ export function CheckboxGroup({
   children,
   ref,
   id: idProp,
+  "aria-describedby": ariaDescribedBy,
   ...rest
 }: CheckboxGroupProps);
 ```

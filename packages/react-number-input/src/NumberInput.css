@@ -21,7 +21,8 @@
 
 @layer design-system.components {
   .vds-number-input {
-    box-shadow: var(--vds-field-shadow, none);
+    position: relative;
+    box-shadow: inset 0 -1px 0 var(--_field-line, var(--vds-field-indicator, transparent)), var(--vds-field-shadow, 0 0 transparent);
     box-sizing: border-box;
     min-inline-size: 0;
     display: flex;
@@ -38,7 +39,8 @@
 
     &:focus-within {
       border-color: var(--vds-color-primary-9);
-      outline: none;
+      outline: var(--vds-focus-ring-width) solid var(--vds-color-ring);
+      outline-offset: -1px;
       box-shadow: 0 0 0 4px var(--vds-color-primary-a4), 0 0 12px 2px var(--vds-color-primary-a2);
       @media (forced-colors: active) {
         outline: 2px solid Highlight;
@@ -49,8 +51,10 @@
 
     &[data-invalid] {
       border-color: var(--vds-color-danger-9);
+      --_field-line: transparent;
       &:focus-within {
-        outline: none;
+        outline: var(--vds-focus-ring-width) solid var(--vds-color-ring-error);
+        outline-offset: -1px;
         box-shadow: 0 0 0 4px var(--vds-color-danger-a4), 0 0 12px 2px var(--vds-color-danger-a2);
 
         @media (forced-colors: active) {
@@ -149,25 +153,74 @@
     }
   }
 
+  .vds-number-input__field,
+  .vds-number-input__digits {
+    font-variant-numeric: tabular-nums;
+    font-kerning: none;
+  }
+
+  .vds-number-input__field[data-rolling] {
+    color: transparent;
+    -webkit-text-fill-color: transparent;
+    caret-color: var(--vds-color-text);
+  }
+
+  .vds-number-input__digits {
+    --_roll-from: 0.52em;
+    --_roll-to: -0.52em;
+    position: absolute;
+    inset-block: 0;
+    box-sizing: border-box;
+    display: flex;
+    align-items: center;
+    padding-inline: var(--_ni-px);
+    font-family: var(--vds-font-sans);
+    font-size: var(--_ni-font-size);
+    line-height: var(--vds-control-line-height, 1.5);
+    color: var(--vds-color-text);
+    white-space: pre;
+    pointer-events: none;
+
+    &:empty { display: none; }
+    &[data-direction="down"] {
+      --_roll-from: -0.52em;
+      --_roll-to: 0.52em;
+    }
+    /* Digits read left to right in either direction. */
+    &:dir(rtl) { flex-direction: row-reverse; justify-content: flex-end; }
+    .vds-number-input[data-stepper="inline"] > & { justify-content: center; }
+  }
+
+  .vds-number-input__digit {
+    position: relative;
+    direction: ltr;
+
+    & > span { display: inline-block; }
+    & > [data-old] {
+      position: absolute;
+      inset: 0;
+      text-align: center;
+      animation: vds-number-digit-out 155ms var(--vds-ease-in, ease-in) calc(var(--_turn, 0) * 40ms) both;
+    }
+    &[data-changed] > :first-child {
+      --_wait: calc(var(--_turn, 0) * 40ms + 50ms);
+      animation:
+        vds-number-digit-land var(--vds-spring-press-duration, 300ms) var(--vds-spring-press, ease-out) var(--_wait) both,
+        vds-number-digit-show 150ms var(--vds-ease-out, ease-out) var(--_wait) both;
+    }
+  }
+
+  @keyframes vds-number-digit-land { from { translate: 0 var(--_roll-from); scale: 0.7; } }
+  @keyframes vds-number-digit-show { from { opacity: 0; filter: blur(2px); } }
+  @keyframes vds-number-digit-out {
+    to { translate: 0 var(--_roll-to); scale: 0.7; opacity: 0; filter: blur(2px); }
+  }
+
   .vds-number-input__steppers {
     display: flex;
     flex-direction: column;
     border-inline-start: 1px solid var(--vds-color-border-muted);
     flex-shrink: 0;
-  }
-
-  @keyframes ni-step-up-press {
-    0%   { transform: translateY(0) scale(1); }
-    35%  { transform: translateY(-1px) scale(0.94); }
-    70%  { transform: translateY(0.5px) scale(1.015); }
-    100% { transform: translateY(0) scale(1); }
-  }
-
-  @keyframes ni-step-down-press {
-    0%   { transform: translateY(0) scale(1); }
-    35%  { transform: translateY(1px) scale(0.94); }
-    70%  { transform: translateY(-0.5px) scale(1.015); }
-    100% { transform: translateY(0) scale(1); }
   }
 
   .vds-number-input__step {
@@ -189,6 +242,16 @@
       block-size: var(--_ni-stepper-icon);
       flex-shrink: 0;
       pointer-events: none;
+      transition:
+        translate var(--vds-spring-press-duration, 300ms) var(--vds-spring-press, ease-out),
+        scale var(--vds-spring-press-duration, 300ms) var(--vds-spring-press, ease-out);
+    }
+
+    /* The arrow gives the way it points, then springs back. */
+    &:active:not(:disabled) > svg {
+      translate: 0 var(--_step-give, 0px);
+      scale: 0.86;
+      transition-duration: 60ms;
     }
 
     &:hover:not(:disabled) {
@@ -207,29 +270,12 @@
     }
 
     &.vds-number-input__step--up {
+      --_step-give: -2px;
       border-block-end: 1px solid var(--vds-color-border-muted);
-
-      &:active:not(:disabled) > svg {
-        animation: ni-step-up-press 140ms var(--vds-ease-out) forwards;
-      }
     }
 
     &.vds-number-input__step--down {
-      &:active:not(:disabled) > svg {
-        animation: ni-step-down-press 140ms var(--vds-ease-out) forwards;
-      }
-    }
-
-    &.vds-number-input__step--dec {
-      &:active:not(:disabled) > svg {
-        animation: ni-step-down-press 140ms var(--vds-ease-out) forwards;
-      }
-    }
-
-    &.vds-number-input__step--inc {
-      &:active:not(:disabled) > svg {
-        animation: ni-step-up-press 140ms var(--vds-ease-out) forwards;
-      }
+      --_step-give: 2px;
     }
   }
 
@@ -238,7 +284,13 @@
       transition: none;
     }
 
-    .vds-number-input .vds-number-input__step:active:not(:disabled) > svg,
+    .vds-number-input__step > svg,
+    .vds-number-input__step:active:not(:disabled) > svg {
+      translate: 0 0;
+      scale: 1;
+      transition: none;
+    }
+
     .vds-number-input__field.vds-field--pulse {
       animation: none;
     }
@@ -248,5 +300,6 @@
 @layer design-system.components {
   .vds-number-input:hover:not(:disabled):not([data-disabled]):not([aria-invalid="true"]):not([data-invalid]):not(:focus-within) {
     border-color: var(--vds-field-border-hover, var(--vds-color-neutral-10));
+    --_field-line: var(--vds-field-indicator-hover, transparent);
   }
 }

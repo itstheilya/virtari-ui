@@ -20,10 +20,11 @@ import { Slot } from "@virtari-packages/primitives/slot";
 import {
   useDropzone,
   type DropzoneOptions,
+  type DropzoneRootProps,
   type FileRejection as DzFileRejection,
 } from "react-dropzone";
-import { cn } from "@virtari-packages/utils";
-import { IconX } from "@virtari-packages/react-icons";
+import { bindListMotion, cn, useComposedRefs, useFormReset } from "@virtari-packages/utils";
+import { IconCheck, IconX } from "@virtari-packages/react-icons";
 import { Progress } from "@virtari-packages/react-progress";
 
 import {
@@ -96,14 +97,23 @@ export const FileUploadRoot = forwardRef<HTMLDivElement, FileUploadRootProps>(
     const handleDrop = useCallback(
       (accepted: File[], rejected: DzFileRejection[]) => {
         const nextRejections = rejected.map(mapRejection);
+        // The dropzone checks one selection; files already held also use capacity.
+        const room =
+          multiple && maxFiles !== undefined
+            ? Math.max(0, maxFiles - files.length)
+            : accepted.length;
+        for (const file of accepted.slice(room)) {
+          nextRejections.push({
+            file,
+            reason: "too-many-files",
+            message: "Too many files",
+          });
+        }
         setRejections(nextRejections);
         if (nextRejections.length > 0) onReject?.(nextRejections);
-        if (accepted.length === 0) return;
+        if (accepted.length === 0 || room === 0) return;
         if (multiple) {
-          const combined = [...files, ...accepted];
-          const capped =
-            maxFiles !== undefined ? combined.slice(0, maxFiles) : combined;
-          setFiles(capped);
+          setFiles([...files, ...accepted.slice(0, room)]);
         } else {
           setFiles(accepted.slice(0, 1));
         }
@@ -166,6 +176,10 @@ export const FileUploadRoot = forwardRef<HTMLDivElement, FileUploadRootProps>(
           className={cn("vds-file-upload", className)}
           {...props}
         >
+          {/* Lives on the root so a Trigger works without a Dropzone. */}
+          <input
+            {...dropzone.getInputProps({ "aria-label": "File upload" })}
+          />
           {children}
         </div>
       </FileUploadContext.Provider>
@@ -193,9 +207,10 @@ export const FileUploadDropzone = forwardRef<
   FileUploadDropzoneProps
 >(function FileUploadDropzone({ className, children, ...props }, ref) {
   const { dropzone, disabled } = useFileUploadContext();
-  const { getRootProps, getInputProps, isDragActive, isDragAccept, isDragReject } =
+  const { getRootProps, isDragActive, isDragAccept, isDragReject } =
     dropzone;
-  const rootProps = getRootProps();
+  // Prop getters compose consumer handlers with the dropzone's own.
+  const rootProps = getRootProps<DropzoneRootProps>(props);
   return (
     <div
       {...rootProps}
@@ -210,9 +225,7 @@ export const FileUploadDropzone = forwardRef<
       data-drag-reject={isDragReject ? "" : undefined}
       data-disabled={disabled ? "" : undefined}
       className={cn("vds-file-upload-dropzone", className)}
-      {...props}
     >
-      <input {...getInputProps()} />
       {typeof children === "function"
         ? children({ isDragActive, isDragAccept, isDragReject })
         : children}
@@ -238,7 +251,7 @@ export const FileUploadTrigger = forwardRef<
 ) {
   const { dropzone, disabled } = useFileUploadContext();
   const Comp = asChild ? Slot : "button";
-  const isDisabled = disabledProp ?? disabled;
+  const isDisabled = disabled || disabledProp;
   return (
     <Comp
       ref={ref as never}
@@ -256,16 +269,35 @@ export const FileUploadTrigger = forwardRef<
 });
 
 /* ────────────────────────────────────────────────────────────
- * List — just a semantic <ul>
+ * List — a semantic <ul> whose rows move as files come and go
  * ──────────────────────────────────────────────────────────── */
 
 export interface FileUploadListProps extends HTMLAttributes<HTMLUListElement> {}
 
 export const FileUploadList = forwardRef<HTMLUListElement, FileUploadListProps>(
   function FileUploadList({ className, ...props }, ref) {
+    const listRef = useRef<HTMLUListElement>(null);
+    const composedRef = useComposedRefs(ref, listRef);
+
+    useEffect(() => {
+      const list = listRef.current;
+      if (!list) return;
+      return bindListMotion(list, {
+        container: list,
+        items: () => ([...list.children] as HTMLElement[]).filter((el) => !el.inert),
+        ghost: (item, { top, width }) => {
+          const copy = item.cloneNode(true) as HTMLElement;
+          copy.classList.add("vds-file-upload-item-ghost");
+          copy.style.insetBlockStart = `${top}px`;
+          copy.style.inlineSize = `${width}px`;
+          return copy;
+        },
+      });
+    }, []);
+
     return (
       <ul
-        ref={ref}
+        ref={composedRef}
         className={cn("vds-file-upload-list", className)}
         {...props}
       />
@@ -336,16 +368,17 @@ export const FileUploadItemRemove = forwardRef<
   HTMLButtonElement,
   FileUploadItemRemoveProps
 >(function FileUploadItemRemove(
-  { className, onClick, children, ...props },
+  { className, onClick, children, disabled: disabledProp, ...props },
   ref,
 ) {
   const { file } = useFileUploadItemContext();
-  const { removeFile } = useFileUploadContext();
+  const { removeFile, disabled } = useFileUploadContext();
   return (
     <button
       ref={ref}
       type="button"
       aria-label={`Remove ${file.name}`}
+      disabled={disabled || disabledProp}
       className={cn("vds-file-upload-item-remove", className)}
       onClick={(e) => {
         onClick?.(e);
@@ -368,14 +401,21 @@ export function FileUploadItemProgress({
   className,
   value,
 }: FileUploadItemProgressProps) {
-  const { progress } = useFileUploadItemContext();
+  const { file, progress } = useFileUploadItemContext();
   const effective = value ?? progress;
   if (effective === undefined) return null;
   return (
-    <Progress
-      value={effective}
+    <span
       className={cn("vds-file-upload-item-progress", className)}
-    />
+      data-state={effective >= 100 ? "done" : "uploading"}
+    >
+      <Progress aria-label={`${file.name} upload progress`} value={effective} />
+      <IconCheck
+        className="vds-file-upload-item-done"
+        size={18}
+        aria-hidden="true"
+      />
+    </span>
   );
 }
 
@@ -395,6 +435,9 @@ export const FileUploadInput = forwardRef<HTMLInputElement, FileUploadInputProps
     ref,
   ) {
     const [label, setLabel] = useState("No file chosen");
+    const localRef = useRef<HTMLInputElement>(null);
+    const mergedRef = useComposedRefs(localRef, ref);
+    useFormReset(localRef, () => setLabel("No file chosen"), props.form);
 
     function handleChange(e: ChangeEvent<HTMLInputElement>) {
       const fl = e.target.files;
@@ -413,7 +456,7 @@ export const FileUploadInput = forwardRef<HTMLInputElement, FileUploadInputProps
         data-disabled={disabled ? "" : undefined}
       >
         <input
-          ref={ref}
+          ref={mergedRef}
           type="file"
           accept={accept}
           multiple={multiple}

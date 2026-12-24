@@ -12,7 +12,12 @@ import {
   type Ref,
 } from "react";
 import * as ScrollAreaPrimitive from "../../lib/primitives/scroll-area";
-import { cn, useComposedRefs, useDirection } from "../../lib/utils";
+import {
+  cn,
+  prefersReducedMotion,
+  useComposedRefs,
+  useDirection,
+} from "../../lib/utils";
 import { ScrollAreaArrow } from "./ScrollAreaArrow";
 import { useDragScroll } from "./hooks/use-drag-scroll";
 import { useEdgeState, type EdgeState } from "./hooks/use-edge-state";
@@ -76,6 +81,11 @@ export interface ScrollAreaProps
   /** Pause marquee on hover / focus-within. Default true. */
   marqueePauseOnHover?: boolean;
 
+  /** Name of the button that stops the marquee. Default "Pause animation". */
+  marqueePauseLabel?: string;
+  /** Name of the button that starts the marquee again. Default "Play animation". */
+  marqueePlayLabel?: string;
+
   /** Force-hide the styled scrollbar even when drag/arrows/marquee aren't on. */
   hideScrollbar?: boolean;
 
@@ -120,6 +130,8 @@ export function ScrollArea({
   marqueeDuration,
   marqueeDirection,
   marqueePauseOnHover = true,
+  marqueePauseLabel = "Pause animation",
+  marqueePlayLabel = "Play animation",
   hideScrollbar,
   type = "smart",
   scrollHideDelay = 900,
@@ -129,6 +141,7 @@ export function ScrollArea({
   ref,
   ...rootProps
 }: ScrollAreaProps) {
+  const [marqueePaused, setMarqueePaused] = useState(false);
   const rootRef = useRef<HTMLDivElement>(null);
   const inheritedDirection = useDirection(rootRef);
   const viewportRef = useRef<HTMLDivElement>(null);
@@ -214,17 +227,18 @@ export function ScrollArea({
         arrowStep === "page"
           ? Math.max(pageSize * 0.85, 32)
           : Math.max(arrowStep, 0);
+      const behavior = prefersReducedMotion() ? "auto" : "smooth";
       if (isVertical) {
         viewport.scrollBy({
           top: side === "end" ? step : -step,
-          behavior: "smooth",
+          behavior,
         });
       } else {
         // Horizontal: in LTR, "end" = +scrollLeft. In RTL (negative-scroll
         // model used by modern browsers), "end" = -scrollLeft.
         const baseSign = side === "end" ? 1 : -1;
         const sign = rtl ? -baseSign : baseSign;
-        viewport.scrollBy({ left: sign * step, behavior: "smooth" });
+        viewport.scrollBy({ left: sign * step, behavior });
       }
     },
     [arrowStep, orientation],
@@ -260,6 +274,7 @@ export function ScrollArea({
       data-arrow-placement={showArrows ? arrowPlacement : undefined}
       data-arrow-appearance={showArrows ? arrowAppearance : undefined}
       data-marquee={marquee ? "true" : undefined}
+      data-marquee-paused={marquee && marqueePaused ? "true" : undefined}
       data-marquee-pause-on-hover={
         marquee && marqueePauseOnHover ? "true" : undefined
       }
@@ -317,6 +332,19 @@ export function ScrollArea({
         <ScrollAreaPrimitive.Corner className="vds-scroll-area-corner" />
       </ScrollAreaPrimitive.Root>
 
+      {marquee && (
+        <button
+          type="button"
+          className="vds-scroll-area-marquee-toggle"
+          aria-label={marqueePaused ? marqueePlayLabel : marqueePauseLabel}
+          onClick={() => setMarqueePaused((paused) => !paused)}
+        >
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d={marqueePaused ? "M8 5v14l11-7z" : "M7 5h4v14H7zM13 5h4v14h-4z"} />
+          </svg>
+        </button>
+      )}
+
       {showArrows && (
         <ScrollAreaArrow
           side="end"
@@ -347,11 +375,23 @@ function renderMarqueeItems(children: ReactNode) {
         key={`${copy}-${i}`}
         className="vds-scroll-area-marquee-item"
         aria-hidden={copy === 1 ? "true" : undefined}
+        // Still clickable, but not a second tab stop hidden from assistive tech.
+        ref={copy === 1 ? removeTabStops : undefined}
       >
         {child}
       </div>
     )),
   );
+}
+
+function removeTabStops(node: HTMLElement | null) {
+  node
+    ?.querySelectorAll<HTMLElement>(
+      "a[href], button, input, select, textarea, [tabindex]",
+    )
+    .forEach((element) => {
+      element.tabIndex = -1;
+    });
 }
 
 /* ── ScrollBar ───────────────────────────────────────── */

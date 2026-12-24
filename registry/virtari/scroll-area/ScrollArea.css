@@ -121,9 +121,7 @@
     );
   }
   /* RTL flips physical direction so "inline-start" stays on the right edge. */
-  :dir(rtl).vds-scroll-area-root[data-mask="true"][data-orientation="horizontal"]
-    .vds-scroll-area,
-  :dir(rtl) .vds-scroll-area-root[data-mask="true"][data-orientation="horizontal"]
+  .vds-scroll-area-root[data-mask="true"][data-orientation="horizontal"]:dir(rtl)
     .vds-scroll-area {
     mask-image: linear-gradient(
       to left,
@@ -212,6 +210,41 @@
     -webkit-mask-image:
       linear-gradient(
         to right,
+        var(--scroll-area-mask-inline-start) 0,
+        black var(--scroll-area-mask-size),
+        black calc(100% - var(--scroll-area-mask-size)),
+        var(--scroll-area-mask-inline-end) 100%
+      ),
+      linear-gradient(
+        to bottom,
+        var(--scroll-area-mask-block-start) 0,
+        black var(--scroll-area-mask-size),
+        black calc(100% - var(--scroll-area-mask-size)),
+        var(--scroll-area-mask-block-end) 100%
+      );
+    -webkit-mask-composite: source-in;
+  }
+  .vds-scroll-area-root[data-mask="true"][data-orientation="both"]:dir(rtl)
+    .vds-scroll-area {
+    mask-image:
+      linear-gradient(
+        to left,
+        var(--scroll-area-mask-inline-start) 0,
+        black var(--scroll-area-mask-size),
+        black calc(100% - var(--scroll-area-mask-size)),
+        var(--scroll-area-mask-inline-end) 100%
+      ),
+      linear-gradient(
+        to bottom,
+        var(--scroll-area-mask-block-start) 0,
+        black var(--scroll-area-mask-size),
+        black calc(100% - var(--scroll-area-mask-size)),
+        var(--scroll-area-mask-block-end) 100%
+      );
+    mask-composite: intersect;
+    -webkit-mask-image:
+      linear-gradient(
+        to left,
         var(--scroll-area-mask-inline-start) 0,
         black var(--scroll-area-mask-size),
         black calc(100% - var(--scroll-area-mask-size)),
@@ -340,14 +373,19 @@
         var(--scroll-area-transition-ease),
       opacity var(--scroll-area-transition-duration)
         var(--scroll-area-transition-ease),
-      transform var(--scroll-area-transition-duration)
-        var(--scroll-area-transition-ease);
+      scale var(--vds-spring-press-duration, 590ms)
+        var(--vds-spring-press, ease-out);
   }
   .vds-scroll-area-arrow:hover:not(:disabled) {
     background-color: var(--scroll-area-arrow-bg-hover);
   }
   .vds-scroll-area-arrow:active:not(:disabled) {
     background-color: var(--scroll-area-arrow-bg-active);
+    scale: 0.94;
+
+    @media (prefers-reduced-motion: reduce) {
+      scale: none;
+    }
   }
   .vds-scroll-area-arrow:disabled {
     color: var(--scroll-area-arrow-color-disabled);
@@ -415,8 +453,7 @@
   }
 
   /* RTL chevron flip for horizontal arrows. */
-  :dir(rtl) .vds-scroll-area-arrow[data-side="start"] svg,
-  :dir(rtl) .vds-scroll-area-arrow[data-side="end"] svg {
+  .vds-scroll-area-arrow:dir(rtl) svg {
     transform: scaleX(-1);
   }
   .vds-scroll-area-root[data-orientation="vertical"]
@@ -485,6 +522,42 @@
     animation-play-state: paused;
   }
 
+  .vds-scroll-area-root[data-marquee-paused="true"] .vds-scroll-area-marquee {
+    animation-play-state: paused;
+  }
+
+  /* Hidden until the marquee is hovered or focused; always there on touch. */
+  .vds-scroll-area-marquee-toggle {
+    position: absolute;
+    z-index: 1;
+    inset-block-end: var(--vds-space-1);
+    inset-inline-end: var(--vds-space-1);
+    display: grid;
+    place-items: center;
+    inline-size: var(--vds-target-min, 1.5rem);
+    block-size: var(--vds-target-min, 1.5rem);
+    padding: 0;
+    color: var(--scroll-area-arrow-color);
+    background-color: var(--vds-color-surface);
+    border: 1px solid var(--vds-color-border-interactive);
+    border-radius: var(--vds-radius-full);
+    cursor: pointer;
+  }
+  .vds-scroll-area-marquee-toggle > svg {
+    inline-size: 0.875rem;
+    block-size: 0.875rem;
+  }
+  .vds-scroll-area-marquee-toggle:focus-visible {
+    outline: var(--vds-focus-ring-width) solid var(--vds-color-ring);
+    outline-offset: var(--vds-focus-ring-offset);
+  }
+  @media (hover: hover) {
+    .vds-scroll-area-root:not(:hover, :focus-within, [data-marquee-paused="true"])
+      > .vds-scroll-area-marquee-toggle {
+      opacity: 0;
+    }
+  }
+
   @keyframes vds-scroll-area-marquee-x {
     from {
       transform: translate3d(0, 0, 0);
@@ -524,6 +597,13 @@
     }
     .vds-scroll-area-marquee {
       animation: none;
+    }
+    .vds-scroll-area-marquee-toggle {
+      display: none;
+    }
+    /* The strip stands still, so what is past the edge must be reachable. */
+    .vds-scroll-area-root[data-marquee="true"] .vds-scroll-area-viewport {
+      overflow: auto !important;
     }
   }
 }

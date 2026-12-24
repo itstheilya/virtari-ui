@@ -38,14 +38,17 @@ export function useWheelHorizontal(
       // Only intercept if there's actually horizontal room to scroll.
       const overflow = viewport.scrollWidth - viewport.clientWidth;
       if (overflow <= 0) return;
-      const atStart = viewport.scrollLeft <= 0;
-      const atEnd = viewport.scrollLeft >= overflow;
+      // scrollLeft runs from 0 to -overflow in RTL.
+      const sign = getComputedStyle(viewport).direction === "rtl" ? -1 : 1;
+      const position = viewport.scrollLeft * sign;
+      const atStart = position <= 0;
+      const atEnd = position >= overflow - 1;
       // If we'd just eat the event without scrolling further in that
       // direction, release it to the page so the outer scroll can take over.
       if ((e.deltaY < 0 && atStart) || (e.deltaY > 0 && atEnd)) return;
 
       e.preventDefault();
-      viewport.scrollLeft += e.deltaY;
+      viewport.scrollLeft += sign * e.deltaY;
     };
 
     viewport.addEventListener("wheel", onWheel, { passive: false });

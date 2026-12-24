@@ -404,11 +404,13 @@
     border: 1px solid var(--timeline-card-border);
     border-radius: var(--timeline-card-radius);
     background-color: var(--timeline-card-bg);
+    -webkit-backdrop-filter: var(--vds-surface-backdrop, none);
+    backdrop-filter: var(--vds-surface-backdrop, none);
     box-shadow: var(--timeline-card-shadow);
     transition:
       border-color var(--timeline-transition),
       box-shadow var(--timeline-transition),
-      transform var(--timeline-transition);
+      transform var(--vds-spring-slide-duration, 530ms) var(--vds-spring-slide, ease-out);
   }
 
   .vds-timeline-item:has(> .vds-timeline-content > .vds-timeline-card) {
@@ -422,7 +424,11 @@
   .vds-timeline-item[data-interactive] .vds-timeline-content:hover {
     border-color: var(--timeline-tone-border);
     box-shadow: var(--timeline-card-shadow-hover);
-    transform: translateY(-1px);
+    transform: translateY(-2px);
+
+    @media (prefers-reduced-motion: reduce) {
+      transform: none;
+    }
   }
 
   .vds-timeline-item[data-interactive] .vds-timeline-indicator {
@@ -653,6 +659,11 @@
     .vds-timeline-item[data-effect] .vds-timeline-indicator::before,
     .vds-timeline-item[data-effect] .vds-timeline-indicator::after {
       animation: none;
+    }
+    /* A still ring keeps the live step apart from the others. */
+    .vds-timeline-item[data-effect="pulse"] .vds-timeline-indicator::before,
+    .vds-timeline-item[data-effect="ping"] .vds-timeline-indicator::before {
+      opacity: 0.55;
     }
   }
 

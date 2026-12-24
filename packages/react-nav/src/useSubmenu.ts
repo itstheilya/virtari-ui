@@ -10,6 +10,7 @@ import {
   useFocus,
   useHover,
   useInteractions,
+  useTransitionStatus,
 } from "@floating-ui/react";
 import { useCallback, useId, useRef, useState } from "react";
 import type {
@@ -21,11 +22,12 @@ import type {
 interface Options {
   mode: NavSubmenuMode;
   orientation: "vertical" | "horizontal";
+  direction?: "ltr" | "rtl";
   /** Controlled `open` state — overrides internal state when provided. */
   open?: boolean;
   /** Notification when open changes (controlled or uncontrolled). */
   onOpenChange?: (open: boolean) => void;
-  /** Placement override for popover mode. Defaults: `bottom-start` for horizontal nav, `right-start` for nested popovers in vertical nav. */
+  /** Placement override for popover mode. Defaults: `bottom-start` for horizontal nav, the inline-end side for vertical nav (`right-start`, or `left-start` in RTL). */
   placement?:
     | "top"
     | "top-start"
@@ -55,6 +57,7 @@ interface Options {
 export function useSubmenu({
   mode,
   orientation,
+  direction,
   open: openProp,
   onOpenChange,
   placement,
@@ -73,7 +76,12 @@ export function useSubmenu({
   );
 
   const resolvedPlacement =
-    placement ?? (orientation === "horizontal" ? "bottom-start" : "right-start");
+    placement ??
+    (orientation === "horizontal"
+      ? "bottom-start"
+      : direction === "rtl"
+        ? "left-start"
+        : "right-start");
 
   const floatingState = useFloating({
     open,
@@ -82,6 +90,11 @@ export function useSubmenu({
     strategy: "fixed",
     middleware: [offset(6), flip({ padding: 8 }), shift({ padding: 8 })],
     whileElementsMounted: autoUpdate,
+  });
+
+  // Keeps a closing panel in the page while it fades (--submenu-close-duration).
+  const { isMounted } = useTransitionStatus(floatingState.context, {
+    duration: { open: 0, close: 120 },
   });
 
   const click = useClick(floatingState.context, {
@@ -132,7 +145,7 @@ export function useSubmenu({
           context: floatingState.context,
           getReferenceProps,
           getFloatingProps,
-          isMounted: open,
+          isMounted,
           isPositioned: floatingState.isPositioned,
         }
       : null;

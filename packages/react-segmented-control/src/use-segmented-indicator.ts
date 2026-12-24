@@ -1,4 +1,5 @@
 import { useLayoutEffect, type RefObject } from "react";
+import { dragSelection, createTravel, type TravelBox } from "@virtari-packages/utils";
 
 export function useSegmentedIndicator(
   listRef: RefObject<HTMLDivElement | null>,
@@ -7,30 +8,55 @@ export function useSegmentedIndicator(
     const list = listRef.current;
     if (!list) return;
 
-    const measure = () => {
+    // Added to a physical x: `::after` is anchored at the inline start, which
+    // is the right edge in RTL, while offsets and translate are physical.
+    let anchor = (_box: TravelBox) => 0;
+    const travel = createTravel(({ box, dx, dy, sx, sy }) => {
+      list.style.setProperty("--tabs-indicator-tx", `${box.x + anchor(box)}px`);
+      list.style.setProperty("--tabs-indicator-ty", `${box.y}px`);
+      list.style.setProperty("--tabs-indicator-w", `${box.w}px`);
+      list.style.setProperty("--tabs-indicator-h", `${box.h}px`);
+      list.style.setProperty("--tabs-indicator-dx", `${dx.toFixed(2)}px`);
+      list.style.setProperty("--tabs-indicator-dy", `${dy.toFixed(2)}px`);
+      list.style.setProperty("--tabs-indicator-sx", sx.toFixed(4));
+      list.style.setProperty("--tabs-indicator-sy", sy.toFixed(4));
+    }, 4);
+    const boxOf = (item: HTMLElement): TravelBox => ({
+      x: item.offsetLeft,
+      y: item.offsetTop,
+      w: item.offsetWidth,
+      h: item.offsetHeight,
+    });
+    let last: HTMLElement | null = null;
+
+    const measure = (landing = false) => {
       const el = listRef.current;
-      if (!el) return;
+      if (!el || el.hasAttribute("data-dragging")) return;
+      // A finger may drag along the row only where the row itself cannot scroll.
+      el.toggleAttribute(
+        "data-touch-drag",
+        el.dataset.orientation !== "vertical" && el.scrollWidth <= el.clientWidth + 1,
+      );
       const active = el.querySelector<HTMLElement>('[data-state="checked"]');
       if (!active) {
         el.style.setProperty("--tabs-indicator-ready", "0");
+        last = null;
+        travel.hide();
         return;
       }
 
       const rtl = getComputedStyle(el).direction === "rtl";
-      const tx = rtl
-        ? active.offsetLeft + active.offsetWidth - el.clientWidth
-        : active.offsetLeft;
-      el.style.setProperty("--tabs-indicator-tx", `${tx}px`);
-      el.style.setProperty("--tabs-indicator-ty", `${active.offsetTop}px`);
-      el.style.setProperty("--tabs-indicator-w", `${active.offsetWidth}px`);
-      el.style.setProperty("--tabs-indicator-h", `${active.offsetHeight}px`);
+      const width = el.clientWidth;
+      anchor = (box) => (rtl ? box.w - width : 0);
       el.style.setProperty("--tabs-indicator-ready", "1");
+      travel.to(boxOf(active), landing || (last !== null && last !== active));
+      last = active;
     };
 
     let rafId = 0;
     const update = () => {
       if (rafId) cancelAnimationFrame(rafId);
-      rafId = requestAnimationFrame(measure);
+      rafId = requestAnimationFrame(() => measure());
     };
 
     const ro = new ResizeObserver(update);
@@ -57,6 +83,15 @@ export function useSegmentedIndicator(
       mo.observe(ancestor, { attributes: true, attributeFilter: ["dir"] });
     }
 
+    const undrag = dragSelection(list, travel, {
+      items: () => Array.from(list.querySelectorAll<HTMLElement>('[role="radio"]')),
+      selected: () => last,
+      boxOf,
+      vertical: () => list.dataset.orientation === "vertical",
+      settle: () => measure(true),
+      give: 4,
+    });
+
     window.addEventListener("resize", update);
     measure();
     update();
@@ -65,6 +100,8 @@ export function useSegmentedIndicator(
       if (rafId) cancelAnimationFrame(rafId);
       mo.disconnect();
       ro.disconnect();
+      undrag();
+      travel.stop();
       window.removeEventListener("resize", update);
     };
   }, [listRef]);

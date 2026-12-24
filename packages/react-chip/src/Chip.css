@@ -3,6 +3,8 @@
 @layer design-system.components {
   /* ── Root ── */
   .vds-chip {
+    position: relative;
+    isolation: isolate;
     display: inline-flex;
     align-items: center;
     justify-content: center;
@@ -32,7 +34,8 @@
     transition:
       background-color var(--chip-transition-duration) var(--chip-transition-easing),
       border-color var(--chip-transition-duration) var(--chip-transition-easing),
-      color var(--chip-transition-duration) var(--chip-transition-easing);
+      color var(--chip-transition-duration) var(--chip-transition-easing),
+      scale var(--vds-spring-press-duration, 300ms) var(--vds-spring-press, ease-out);
   }
 
   /* ── Interactive root (button element) ── */
@@ -42,6 +45,42 @@
     appearance: none;
     text-decoration: none;
   }
+
+  .vds-chip:is([data-interactive="true"], button, a):active:not(:has(.vds-chip-remove:active)) {
+    scale: 0.95;
+  }
+
+  /* Press light, under the content and clipped by its own corners. */
+  .vds-chip:is([data-interactive="true"], button, a)::after {
+    content: "";
+    position: absolute;
+    inset: calc(-1 * var(--chip-border-width));
+    z-index: -1;
+    border-radius: inherit;
+    background: radial-gradient(circle 5rem at var(--vds-press-x, 50%) var(--vds-press-y, 50%), var(--vds-press-light), transparent);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity var(--vds-press-light-out) var(--vds-ease-out);
+  }
+  .vds-chip[data-pressed]:not(:has(.vds-chip-remove:active))::after {
+    opacity: 1;
+    transition: opacity var(--vds-press-light-in) var(--vds-ease-swift);
+  }
+
+  /* ── Coming and going ── */
+  .vds-chip[data-motion="enter"] {
+    animation:
+      vds-chip-grow var(--vds-spring-bud-duration, 300ms) var(--vds-spring-bud, ease-out),
+      vds-chip-show var(--vds-duration-normal, 200ms) var(--vds-ease-out, ease-out);
+  }
+  .vds-chip[data-motion="exit"] {
+    pointer-events: none;
+    animation: vds-chip-leave 160ms var(--vds-ease-in-out, ease-in-out) forwards;
+  }
+
+  @keyframes vds-chip-grow { from { scale: 0.6; } }
+  @keyframes vds-chip-show { from { opacity: 0; filter: blur(4px); } }
+  @keyframes vds-chip-leave { to { opacity: 0; scale: 0.8; filter: blur(4px); } }
 
   .vds-chip[data-interactive="true"]:focus-visible,
   button.vds-chip:focus-visible,
@@ -103,6 +142,7 @@
 
   /* ── Remove button ── */
   .vds-chip-remove {
+    position: relative;
     display: inline-flex;
     align-items: center;
     justify-content: center;
@@ -121,7 +161,23 @@
     cursor: pointer;
     appearance: none;
 
-    transition: background-color var(--chip-transition-duration) var(--chip-transition-easing);
+    transition:
+      background-color var(--chip-transition-duration) var(--chip-transition-easing),
+      scale var(--vds-spring-press-duration, 300ms) var(--vds-spring-press, ease-out);
+  }
+
+  /* The press area reaches the minimum target even when the control is smaller. */
+  .vds-chip-remove::before {
+    content: "";
+    position: absolute;
+    inset-block-start: 50%;
+    inset-inline-start: 50%;
+    inline-size: max(100%, var(--vds-target-min, 1.5rem));
+    block-size: max(100%, var(--vds-target-min, 1.5rem));
+    translate: -50% -50%;
+  }
+  .vds-chip-remove:dir(rtl)::before {
+    translate: 50% -50%;
   }
 
   .vds-chip-remove:hover {
@@ -130,6 +186,7 @@
 
   .vds-chip-remove:active {
     background-color: var(--chip-remove-bg-active);
+    scale: 0.88;
   }
 
   .vds-chip-remove:focus-visible {
@@ -140,5 +197,12 @@
   .vds-chip-remove > svg {
     inline-size: var(--chip-remove-icon-size);
     block-size: var(--chip-remove-icon-size);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .vds-chip[data-motion] { animation: none; }
+    .vds-chip[data-motion="exit"] { opacity: 0; }
+    .vds-chip:is([data-interactive="true"], button, a):active:not(:has(.vds-chip-remove:active)),
+    .vds-chip-remove:active { scale: 1; }
   }
 }

@@ -17,10 +17,14 @@ export function getLibPhone(): typeof LibPhone | null {
 export function loadLibPhone(): Promise<typeof LibPhone> {
   if (cached) return Promise.resolve(cached);
   if (inflight) return inflight;
-  inflight = import("libphonenumber-js/min").then((mod) => {
-    cached = mod;
-    inflight = null;
-    return mod;
-  });
+  inflight = import("libphonenumber-js/min")
+    .then((mod) => {
+      cached = mod;
+      return mod;
+    })
+    .finally(() => {
+      // A failed chunk load must not block later attempts.
+      inflight = null;
+    });
   return inflight;
 }

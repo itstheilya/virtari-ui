@@ -329,17 +329,18 @@ export function BottomNavPage() {
           <Row>
             <span className="docs-size-label">animatedIndicator</span>
             <Switch
+              aria-label="Animated indicator"
               checked={animatedIndicator}
               onCheckedChange={setAnimatedIndicator}
             />
           </Row>
           <Row>
             <span className="docs-size-label">safeArea</span>
-            <Switch checked={safeArea} onCheckedChange={setSafeArea} />
+            <Switch aria-label="Safe area" checked={safeArea} onCheckedChange={setSafeArea} />
           </Row>
           <Row>
             <span className="docs-size-label">elevated</span>
-            <Switch checked={elevated} onCheckedChange={setElevated} />
+            <Switch aria-label="Elevated" checked={elevated} onCheckedChange={setElevated} />
           </Row>
 
           <PhoneFrame>

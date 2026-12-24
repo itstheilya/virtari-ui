@@ -9,9 +9,49 @@
     padding: 0;
   }
 
+  /* ── Branch (animates between shut and the height of its rows) ── */
+  .vds-tree-view-branch {
+    display: grid;
+    grid-template-rows: 1fr;
+    transition: grid-template-rows var(--vds-spring-settle-duration, 460ms) var(--vds-spring-settle, ease-out);
+
+    > .vds-tree-view-group {
+      min-block-size: 0;
+      overflow: hidden;
+      transition: opacity 300ms var(--vds-ease-fluid, ease-out), filter 300ms var(--vds-ease-fluid, ease-out);
+    }
+  }
+  .vds-tree-view-branch[data-state="closed"] {
+    grid-template-rows: 0fr;
+    pointer-events: none;
+    transition: grid-template-rows var(--vds-spring-quick-duration, 250ms) var(--vds-spring-quick, ease-out);
+
+    > .vds-tree-view-group {
+      opacity: 0;
+      filter: blur(2px);
+      transition-duration: 150ms;
+    }
+  }
+  @starting-style {
+    .vds-tree-view-branch:not([data-still]) {
+      grid-template-rows: 0fr;
+    }
+    .vds-tree-view-branch:not([data-still]) > .vds-tree-view-group {
+      opacity: 0;
+      filter: blur(2px);
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .vds-tree-view-branch[data-state],
+    .vds-tree-view-branch[data-state] > .vds-tree-view-group {
+      transition: none;
+    }
+  }
+
   /* ── Item ── */
   .vds-tree-view-item {
     user-select: none;
+    outline: none;
   }
 
   /* ── Row (the clickable/focusable row) ── */
@@ -24,7 +64,6 @@
     border-radius: var(--tree-item-radius);
     color: var(--tree-item-color);
     cursor: pointer;
-    outline: none;
     transition:
       background-color var(--tree-transition),
       color var(--tree-transition);
@@ -38,7 +77,7 @@
     background-color: var(--tree-item-bg-active);
   }
 
-  .vds-tree-view-row:focus-visible {
+  .vds-tree-view-item:focus-visible > .vds-tree-view-row {
     outline: var(--tree-focus-ring-width) solid var(--tree-focus-ring-color);
     outline-offset: var(--tree-focus-ring-offset);
   }
@@ -82,11 +121,11 @@
     rotate: 90deg;
   }
 
-  :dir(rtl) .vds-tree-view-toggle > svg {
+  .vds-tree-view-toggle:dir(rtl) > svg {
     rotate: 180deg;
   }
 
-  :dir(rtl) .vds-tree-view-toggle[data-expanded] > svg {
+  .vds-tree-view-toggle[data-expanded]:dir(rtl) > svg {
     rotate: 90deg;
   }
 

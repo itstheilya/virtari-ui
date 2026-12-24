@@ -85,6 +85,9 @@
 ## packages/tokens/src/index.css
 
 ```css
+/* Keep in sync with core/src/layers.css so tokens and core can load in either order. */
+@layer reset, tokens, base, components, design-system, utilities;
+
 @import "./fonts.css";
 @import "./colors.css";
 @import "./spacing.css";

@@ -173,6 +173,12 @@ export function PaginationDefault({
 }: PaginationDefaultProps);
 ```
 
+Source: `packages/react-pagination/src/use-pages-motion.ts`
+
+```tsx
+export function usePagesMotion(listRef: RefObject<HTMLUListElement | null>, page: number);
+```
+
 Source: `packages/react-pagination/src/use-pagination.ts`
 
 ```tsx
@@ -196,5 +202,6 @@ export function computePageRange(
 - `packages/react-pagination/src/Pagination.css`
 - `packages/react-pagination/src/Pagination.tokens.css`
 - `packages/react-pagination/src/Pagination.tsx`
+- `packages/react-pagination/src/use-pages-motion.ts`
 - `packages/react-pagination/src/use-pagination.ts`
 - `packages/react-pagination/package.json`

@@ -151,6 +151,12 @@ Source: `packages/react-yoopta-editor/src/elements/CarouselElements.tsx`
 export function CarouselListItemElement(renderProps: PluginElementRenderProps);
 ```
 
+Source: `packages/react-yoopta-editor/src/elements/EmbedElement.tsx`
+
+```tsx
+export function EmbedElement({ attributes, children, element }: PluginElementRenderProps);
+```
+
 Source: `packages/react-yoopta-editor/src/elements/FileElement.tsx`
 
 ```tsx
@@ -161,6 +167,12 @@ Source: `packages/react-yoopta-editor/src/elements/ImageElement.tsx`
 
 ```tsx
 export function ImageElement(renderProps: PluginElementRenderProps);
+```
+
+Source: `packages/react-yoopta-editor/src/elements/LinkElement.tsx`
+
+```tsx
+export function LinkElement({ attributes, children, element }: PluginElementRenderProps);
 ```
 
 Source: `packages/react-yoopta-editor/src/elements/MediaPicker.tsx`
@@ -211,6 +223,12 @@ export function MediaPicker({
 }: MediaPickerProps);
 ```
 
+Source: `packages/react-yoopta-editor/src/elements/TableElement.tsx`
+
+```tsx
+export function TableElement({ attributes, children }: PluginElementRenderProps);
+```
+
 Source: `packages/react-yoopta-editor/src/elements/TabsElements.tsx`
 
 ```tsx
@@ -245,6 +263,24 @@ Source: `packages/react-yoopta-editor/src/elements/VideoElement.tsx`
 
 ```tsx
 export function VideoElement(renderProps: PluginElementRenderProps);
+```
+
+Source: `packages/react-yoopta-editor/src/safe-url.ts`
+
+```tsx
+export function safeLinkUrl(value: unknown);
+```
+
+Source: `packages/react-yoopta-editor/src/safe-url.ts`
+
+```tsx
+export function safeFileUrl(value: unknown);
+```
+
+Source: `packages/react-yoopta-editor/src/safe-url.ts`
+
+```tsx
+export function safeFrameUrl(value: unknown);
 ```
 
 Source: `packages/react-yoopta-editor/src/YooptaEditor.tsx`
@@ -289,15 +325,19 @@ export function YooptaEditor({
 - `packages/react-yoopta-editor/src/css.d.ts`
 - `packages/react-yoopta-editor/src/elements/AccordionElements.tsx`
 - `packages/react-yoopta-editor/src/elements/CarouselElements.tsx`
+- `packages/react-yoopta-editor/src/elements/EmbedElement.tsx`
 - `packages/react-yoopta-editor/src/elements/FileElement.tsx`
 - `packages/react-yoopta-editor/src/elements/ImageElement.tsx`
+- `packages/react-yoopta-editor/src/elements/LinkElement.tsx`
 - `packages/react-yoopta-editor/src/elements/MediaPicker.tsx`
+- `packages/react-yoopta-editor/src/elements/TableElement.tsx`
 - `packages/react-yoopta-editor/src/elements/TabsElements.tsx`
 - `packages/react-yoopta-editor/src/elements/TodoListElement.tsx`
 - `packages/react-yoopta-editor/src/elements/VideoElement.tsx`
 - `packages/react-yoopta-editor/src/index.ts`
 - `packages/react-yoopta-editor/src/marks.ts`
 - `packages/react-yoopta-editor/src/plugins.ts`
+- `packages/react-yoopta-editor/src/safe-url.ts`
 - `packages/react-yoopta-editor/src/starter-content.ts`
 - `packages/react-yoopta-editor/src/uploads.ts`
 - `packages/react-yoopta-editor/src/YooptaEditor.css`

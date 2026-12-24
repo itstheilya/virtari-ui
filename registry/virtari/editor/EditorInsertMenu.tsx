@@ -1,4 +1,4 @@
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import {
   useLexicalComposerContext,
 } from "@lexical/react/LexicalComposerContext";
@@ -243,19 +243,21 @@ function TableDimensionStepper({
           color="contrast"
           size="xs"
           className="vds-editor-table-builder-stepper-button"
+          aria-label={`Remove from ${label.toLowerCase()}`}
           disabled={value <= MIN_TABLE_DIMENSION}
           onMouseDown={(event) => event.preventDefault()}
           onClick={() => onChange(clampTableDimension(value - 1))}
         >
           <Icon icon={IconMinus} size="sm" />
         </Button>
-        <span className="vds-editor-table-builder-stepper-value">{value}</span>
+        <span className="vds-editor-table-builder-stepper-value" aria-live="polite">{value}</span>
         <Button
           type="button"
           variant="ghost"
           color="contrast"
           size="xs"
           className="vds-editor-table-builder-stepper-button"
+          aria-label={`Add to ${label.toLowerCase()}`}
           disabled={value >= MAX_TABLE_DIMENSION}
           onMouseDown={(event) => event.preventDefault()}
           onClick={() => onChange(clampTableDimension(value + 1))}
@@ -275,11 +277,17 @@ function TableBuilderPanel({
   onInsert: (rows: number, columns: number) => void;
 }) {
   const { close } = useEditorDropdown();
+  const panelRef = useRef<HTMLDivElement | null>(null);
   const [rows, setRows] = useState(3);
   const [columns, setColumns] = useState(3);
 
+  // Opening the builder unmounts the menu item that held focus.
+  useEffect(() => {
+    panelRef.current?.focus({ preventScroll: true });
+  }, []);
+
   return (
-    <div className="vds-editor-table-builder">
+    <div ref={panelRef} tabIndex={-1} className="vds-editor-table-builder">
       <div className="vds-editor-table-builder-header">
         <span className="vds-editor-table-builder-title">Build Table</span>
         <span className="vds-editor-table-builder-summary">
@@ -387,6 +395,7 @@ export function EditorInsertMenu({
               compact ? "vds-editor-insert-trigger-compact" : null,
             )}
             aria-label={label}
+            tabIndex={compact ? -1 : undefined}
             aria-controls={controlsId}
             aria-expanded={open}
             disabled={readOnly}

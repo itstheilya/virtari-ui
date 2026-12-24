@@ -13,7 +13,7 @@ function rgb(color: string) { context.clearRect(0,0,1,1); context.fillStyle=colo
 function luminance(color: number[]) { return color.slice(0,3).map(x=>{x/=255; return x<=0.04045?x/12.92:((x+0.055)/1.055)**2.4;}).reduce((sum,x,i)=>sum+x*[0.2126,0.7152,0.0722][i],0); }
 function background(element: Element): number[] { const layers: number[][]=[]; let current:Element|null=element; while(current){ layers.unshift(rgb(getComputedStyle(current).backgroundColor)); current=current.parentElement;} return layers.reduce((base,layer)=>layer.slice(0,3).map((v,i)=>v*layer[3]/255+base[i]*(1-layer[3]/255)),[255,255,255]); }
 function App() {
- const [report,setReport]=useState('Running'); const [value,setValue]=useState(source); const [highlight,setHighlight]=useState([2]);
+ const [report,setReport]=useState('Running'); const [value,setValue]=useState(source); const [highlight,setHighlight]=useState([2]); const [viewed,setViewed]=useState(source);
  useEffect(()=>{ (async()=>{
    await document.fonts.ready; await frames(); const results:string[]=[];
    const check=(name:string,ok:boolean)=>results.push(`${ok?'PASS':'FAIL'} ${name}`);
@@ -36,6 +36,8 @@ function App() {
    check('wrap prevents horizontal overflow',wrapped.scrollWidth<=wrapped.clientWidth+1);
    check('editor has accessible source label',!!document.querySelector('.cm-content[aria-label="Editable source"]'));
    check('unknown grammar preserves plain text',document.querySelector('#unknown code')?.textContent==='plain <unsafe> & text');
+   setViewed('const replaced = true;\n'+source); await frames();
+   check('editor highlight survives a code change',document.querySelectorAll('#editor-view .cm-line-highlighted').length===1);
    setHighlight([]); await frames();
    check('editor highlight clears',!document.querySelector('#editor-view .cm-line-highlighted'));
    check('page does not overflow horizontally',document.documentElement.scrollWidth<=window.innerWidth+1);
@@ -49,7 +51,7 @@ function App() {
  <div id="height"><CodeBlock renderer="static" code={source.repeat(10)} maxHeight={100}/></div>
  <div id="wrapped" style={{width:180}}><CodeBlock renderer="static" wrap code={'x'.repeat(300)}/><InlineCode>{'identifier'.repeat(20)}</InlineCode></div>
  <div id="unknown"><CodeBlock renderer="static" language="unknown" code="plain <unsafe> & text"/></div>
- <div id="editor-view"><CodeBlock code={source} language="tsx" highlightLines={highlight}/></div>
+ <div id="editor-view"><CodeBlock code={viewed} language="tsx" highlightLines={highlight}/></div>
  <CodeEditor value={value} onValueChange={setValue} editorLabel="Editable source" language="tsx"/>
  </main>;
 }

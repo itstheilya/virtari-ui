@@ -208,10 +208,16 @@ export function NavTrigger({
   }
 
   const { id, open, setOpen, floating } = submenu;
-  const referenceProps =
-    floating?.getReferenceProps({
-      onClick: () => setOpen(!open),
-    }) ?? { onClick: () => setOpen(!open) };
+  // Popover interactions already toggle on click; inline mode owns its toggle.
+  const triggerProps = floating
+    ? floating.getReferenceProps(rest as React.HTMLProps<Element>)
+    : {
+        ...rest,
+        onClick: (event: React.MouseEvent<HTMLButtonElement>) => {
+          rest.onClick?.(event);
+          if (!event.defaultPrevented) setOpen(!open);
+        },
+      };
 
   const mergedRef = (el: HTMLButtonElement | null) => {
     if (floating) floating.refs.setReference(el);
@@ -227,12 +233,11 @@ export function NavTrigger({
       type={asChild ? undefined : (type ?? "button")}
       className={cn("vds-nav__trigger", className)}
       aria-expanded={open}
-      aria-controls={id}
+      aria-controls={open || !floating ? id : undefined}
       aria-disabled={disabled || undefined}
       disabled={asChild ? undefined : disabled}
       data-active={active || undefined}
-      {...referenceProps}
-      {...rest}
+      {...triggerProps}
     >
       {children}
     </Comp>
@@ -320,6 +325,7 @@ export function NavItem({
   const submenuState = useSubmenu({
     mode: resolvedMode,
     orientation: navCtx.orientation,
+    direction: navCtx.direction,
     open,
     onOpenChange,
     placement,

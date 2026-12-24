@@ -1,5 +1,5 @@
 // AUTO-GENERATED. DO NOT EDIT. Source: flag-icons/flags/4x3/gb-nir.svg
-import type { FC } from "react";
+import { useId, type FC } from "react";
 import { cn } from "../../../../lib/utils";
 import type { FlagCoreProps } from "../../Flag";
 
@@ -10,7 +10,10 @@ const FlagGbNir: FC<FlagCoreProps> = ({
   className,
   style,
   ...rest
-}) => (
+}) => {
+  const uid = `${useId().replace(/[^\w-]/g, "")}-`;
+
+  return (
   <svg
     xmlns="http://www.w3.org/2000/svg"
     viewBox="0 0 640 480"
@@ -28,8 +31,8 @@ const FlagGbNir: FC<FlagCoreProps> = ({
     {title ? <title>{title}</title> : null}
     <path fill="#fff" d="M0 0h640v480H0z"/>
   <rect fill="#fff" fillRule="evenodd" rx="0" ry="0"/>
-  <rect id="gb-nir-a" width="640" height="96" y="192" fill="#c00" fillRule="evenodd" rx="0" ry="0"/>
-  <use xlinkHref="#gb-nir-a" width="600" height="300" transform="matrix(0 .75 -1 0 560 0)"/>
+  <rect id={`${uid}gb-nir-a`} width="640" height="96" y="192" fill="#c00" fillRule="evenodd" rx="0" ry="0"/>
+  <use xlinkHref={`#${uid}gb-nir-a`} width="600" height="300" transform="matrix(0 .75 -1 0 560 0)"/>
   <path fill="#ebeae3" fillRule="evenodd" stroke="#000" strokeWidth=".5" d="M355.2 146.6c3-4.8 1.2-8-3.4-8.9 0 0-14.9 4.8-31 5.3-16 .5-35-4-35-4-3.5 2.1-2.7 7.2-1 10.4 0 0 16.8 5.6 36 5a111 111 0 0 0 30.1-5.5c3.7-1.2 4.3-2.2 4.3-2.3z"/>
   <path fill="#fff" stroke="#161111" strokeWidth="1.6" d="m320 357.6-30.9-64.2-70.9 5.4 40-58.8-40-58.8 71 5.4 30.8-64.1 30.9 64 70.9-5.3-40 58.8 40 58.8-71-5.4z"/>
   <path fill="#b02320" fillRule="evenodd" stroke="#000" strokeWidth="1.3" d="M319.5 122.2c38.8 6.4 37.4 8.2 37.4 8.2l10.1-30.2s1.1-6-1.7-9.6-10.5-1.6-10.5-1.6-1-4.9-4.5-6c-3.4-1.2-16 4.5-20 5.8s-6 2.5-11.5 2.4c-5.5 0-15.4-5-17.3-6-1.7-.9-4.4-1.8-6.9-1.7-2.4 0-5 .7-6.3 2.4s-1.2 3.9-1.2 3.9-2-1.3-5.2-1.3-5 .4-6.5 2.1-3.4 6.5-3.4 6.5l3.6 8.2.2 11.3 7.5 12z"/>
@@ -157,6 +160,7 @@ const FlagGbNir: FC<FlagCoreProps> = ({
     <path fill="none" d="M307.4 239.2q5.2-2 10.6-3.6c4.3-1.2 8.5-3 13-3.6q3-.9 6.4-1m-36.1 42c.4-.3 1 .2 1.4.3q1 .4 2 .3h4q2.5.1 4.3-1m10 .6 1.6.9c.8.3 1.8.4 7.3 0 3.5.2 6.5-2.8 7.4-3.6"/>
   </g>
   </svg>
-);
+  );
+};
 
 export default FlagGbNir;

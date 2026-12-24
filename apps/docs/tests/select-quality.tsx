@@ -10,6 +10,13 @@ import { Select, SelectField, SelectTrigger, SelectValue, SelectContent, SelectI
 const items = [{value:'prop-disabled',label:'Unavailable via item prop'},{value:'disabled', label:'Unavailable', disabled:true}, {value:'a',label:'Alpha'}, {value:'b',label:'Beta — a very long label فارسی با توضیح کامل that wraps in narrow menus'}];
 const longItems=Array.from({length:50},(_,i)=>({value:String(i),label:'Option '+i+' — a long line فارسی that needs several lines in this popup'}));
 const wait = () => new Promise(resolve => setTimeout(resolve,250));
+let searchCalls=0;
+function AsyncCombo() {
+ const people=[{value:'ada',label:'Ada'},{value:'bob',label:'Bob'}];
+ const [query,setQuery]=useState('');
+ const [results,setResults]=useState(people);
+ return <Combobox items={results} defaultValue="ada" loading={query==='loading'} onSearchChange={next=>{searchCalls++;setQuery(next);if(searchCalls<200)setResults(people.filter(person=>next==='loading'||person.label.toLowerCase().includes(next)));}}><ComboboxTrigger id="async" aria-label="Async"/><ComboboxContent><ComboboxInput/><ComboboxList><ComboboxOptions>{item=><ComboboxItem key={item.value} value={item.value}>{item.label}</ComboboxItem>}</ComboboxOptions></ComboboxList></ComboboxContent></Combobox>;
+}
 async function run() {
  const checks:string[]=[];
  const check=(ok:boolean,label:string)=>checks.push(`${ok?'PASS':'FAIL'} ${label}`);
@@ -58,6 +65,28 @@ async function run() {
   }
   search.dispatchEvent(new KeyboardEvent('keydown',{key:'Escape',bubbles:true,cancelable:true})); await wait();
  }
+ const press=(el:HTMLElement,key:string)=>el.dispatchEvent(new KeyboardEvent('keydown',{key,bubbles:true,cancelable:true}));
+ const pointerClick=(el:HTMLElement)=>{el.dispatchEvent(new PointerEvent('pointerdown',{bubbles:true,cancelable:true,button:0}));el.focus();el.click();};
+ const type=async(value:string)=>{const el=document.querySelector<HTMLInputElement>('.vds-combobox-input')!;Object.getOwnPropertyDescriptor(HTMLInputElement.prototype,'value')!.set!.call(el,value);el.dispatchEvent(new Event('input',{bubbles:true}));await wait();return el;};
+ const scroll=document.getElementById('scroll')!;
+ pointerClick(scroll); await wait();
+ check(scroll.getAttribute('aria-expanded')==='true','Trigger click opens');
+ pointerClick(scroll); await wait();
+ check(scroll.getAttribute('aria-expanded')==='false','Second trigger click closes');
+ pointerClick(scroll); await wait();
+ let query=await type('Option'); for(let i=0;i<4;i++) press(query,'ArrowDown'); await wait();
+ query=await type('Option 1');
+ check(document.getElementById(query.getAttribute('aria-activedescendant')!)?.textContent?.startsWith('Option 1 ')===true,'Typing highlights the best match');
+ press(query,'Escape'); await wait();
+ check(scroll.getAttribute('aria-expanded')==='true'&&query.value==='','First Escape clears the query');
+ press(query,'Escape'); await wait();
+ check(scroll.getAttribute('aria-expanded')==='false','Second Escape closes');
+ const remote=document.getElementById('async')!; const callsBefore=searchCalls;
+ pointerClick(remote); await wait(); await type('b'); await wait();
+ check(searchCalls-callsBefore===1,'Inline search handler runs once per query');
+ check(remote.textContent!.includes('Ada'),'Async results keep the selected label');
+ press(await type('loading'),'Enter'); await wait();
+ check(remote.textContent!.includes('Ada')&&remote.getAttribute('aria-expanded')==='true','Enter ignores options hidden by loading');
  document.querySelector('#report')!.textContent=checks.join('\n');
 }
 function Combo({id,searchable=true,disabled=false,virtualized=false,data=items}:{id:string;searchable?:boolean;disabled?:boolean;virtualized?:boolean;data?:typeof items}) {
@@ -68,6 +97,6 @@ function App(){
  const [appearance,setAppearance]=useState('tonal');
  const [dir,setDir]=useState<'ltr'|'rtl'>('ltr');
  const [selected,setSelected]=useState('b');
- return <main style={{padding:24,maxInlineSize:700}}><h1>Select package quality</h1><button onClick={run}>Run checks</button><button onClick={()=>{const next=theme==='light'?'dark':theme==='dark'?'dark-oled':'light';setTheme(next);document.documentElement.dataset.theme=next;}}>Theme: {theme}</button><button onClick={()=>{const next=appearance==='tonal'?'bordered':appearance==='bordered'?'elevated':'tonal';setAppearance(next);document.documentElement.dataset.surfaceStyle=next;}}>Surface: {appearance}</button><button onClick={()=>{const next=dir==='ltr'?'rtl':'ltr';setDir(next);document.documentElement.dir=next;}}>Direction: {dir}</button><form id="audit-form" style={{display:'grid',gridTemplateColumns:'minmax(0,1fr)',gap:16,maxInlineSize:280,marginBlock:24}}><div id="select-slot"><Select value={selected} onValueChange={setSelected} dir={dir}><SelectTrigger clearable onClear={()=>setSelected('')} aria-label="Long select"><SelectValue placeholder="Choose"/></SelectTrigger><SelectContent>{items.map(item=><SelectItem key={item.value} value={item.value} disabled={item.disabled}>{item.label}</SelectItem>)}</SelectContent></Select></div><SelectField controlId="labelled" label="Billing plan" invalid error="Choose a plan">{({controlId,describedBy,invalid})=><Select><SelectTrigger id={controlId} aria-describedby={describedBy} invalid={invalid}><SelectValue placeholder="Choose a plan"/></SelectTrigger><SelectContent><SelectItem value="a">Alpha</SelectItem></SelectContent></Select>}</SelectField><Combo id="searchable"/><Combo id="no-search" searchable={false}/><Combo id="disabled" disabled/><Combo id="scroll" data={longItems}/><Combo id="virtual" data={longItems} virtualized/>{(['soft','outline','ghost','filled'] as const).map(appearance=><Select key={appearance}><SelectTrigger appearance={appearance} aria-label={appearance}><SelectValue placeholder={appearance}/></SelectTrigger><SelectContent><SelectItem value="a">Alpha</SelectItem></SelectContent></Select>)}</form><pre id="report" style={{whiteSpace:'pre-wrap'}}>Ready</pre></main>;
+ return <main style={{padding:24,maxInlineSize:700}}><h1>Select package quality</h1><button onClick={run}>Run checks</button><button onClick={()=>{const next=theme==='light'?'dark':theme==='dark'?'dark-oled':'light';setTheme(next);document.documentElement.dataset.theme=next;}}>Theme: {theme}</button><button onClick={()=>{const next=appearance==='tonal'?'bordered':appearance==='bordered'?'elevated':'tonal';setAppearance(next);document.documentElement.dataset.surfaceStyle=next;}}>Surface: {appearance}</button><button onClick={()=>{const next=dir==='ltr'?'rtl':'ltr';setDir(next);document.documentElement.dir=next;}}>Direction: {dir}</button><form id="audit-form" style={{display:'grid',gridTemplateColumns:'minmax(0,1fr)',gap:16,maxInlineSize:280,marginBlock:24}}><div id="select-slot"><Select value={selected} onValueChange={setSelected} dir={dir}><SelectTrigger clearable onClear={()=>setSelected('')} aria-label="Long select"><SelectValue placeholder="Choose"/></SelectTrigger><SelectContent>{items.map(item=><SelectItem key={item.value} value={item.value} disabled={item.disabled}>{item.label}</SelectItem>)}</SelectContent></Select></div><SelectField controlId="labelled" label="Billing plan" invalid error="Choose a plan">{({controlId,describedBy,invalid})=><Select><SelectTrigger id={controlId} aria-describedby={describedBy} invalid={invalid}><SelectValue placeholder="Choose a plan"/></SelectTrigger><SelectContent><SelectItem value="a">Alpha</SelectItem></SelectContent></Select>}</SelectField><Combo id="searchable"/><Combo id="no-search" searchable={false}/><Combo id="disabled" disabled/><Combo id="scroll" data={longItems}/><Combo id="virtual" data={longItems} virtualized/><AsyncCombo/>{(['soft','outline','ghost','filled'] as const).map(appearance=><Select key={appearance}><SelectTrigger appearance={appearance} aria-label={appearance}><SelectValue placeholder={appearance}/></SelectTrigger><SelectContent><SelectItem value="a">Alpha</SelectItem></SelectContent></Select>)}</form><pre id="report" style={{whiteSpace:'pre-wrap'}}>Ready</pre></main>;
 }
 createRoot(document.getElementById('root')!).render(<App/>);

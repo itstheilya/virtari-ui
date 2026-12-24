@@ -113,10 +113,14 @@ export function YooptaEditor({
         onPathChange={onPathChange}
         style={{ width: "100%", paddingBottom: 100 }}
       >
-        <Toolbar />
-        <SlashMenu />
-        <BlockActions />
-        <TableHoverActions />
+        {!readOnly && (
+          <>
+            <Toolbar />
+            <SlashMenu />
+            <BlockActions />
+            <TableHoverActions />
+          </>
+        )}
       </BaseYooptaEditor>
     </div>
   );

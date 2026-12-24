@@ -183,6 +183,7 @@ export function EditorSlashMenu({
         .filter((item) => {
           if (!normalizedQuery) return true;
           const haystack = [
+            item.key,
             item.title,
             item.description ?? "",
             ...(item.keywords ?? []),
@@ -203,7 +204,8 @@ export function EditorSlashMenu({
       onQueryChange={setQueryString}
       triggerFn={checkForSlashTriggerMatch}
       anchorClassName="vds-editor-slash-anchor"
-      onSelectOption={(option, _textNode, closeMenu) => {
+      onSelectOption={(option, queryNode, closeMenu) => {
+        queryNode?.remove();
         option.item.run(editor);
         closeMenu();
       }}
@@ -220,7 +222,12 @@ export function EditorSlashMenu({
                 {menuOptions.map((option, index) => (
                   <button
                     key={option.key}
+                    ref={option.setRefElement}
+                    id={`typeahead-item-${index}`}
                     type="button"
+                    role="option"
+                    aria-selected={selectedIndex === index}
+                    tabIndex={-1}
                     className="vds-editor-slash-option"
                     data-active={selectedIndex === index || undefined}
                     onMouseDown={(event) => {

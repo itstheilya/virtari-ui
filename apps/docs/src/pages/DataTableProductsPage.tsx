@@ -335,6 +335,7 @@ export function DataTableProductsPage() {
         stickyHeader
         stickyOffset={DOCS_STICKY_TOP_OFFSET}
         columnResizeMode="onChange"
+        getRowId={(row) => String(row.id)}
         rowSelection={rowSelection}
         onRowSelectionChange={setRowSelection}
         sorting={sorting}

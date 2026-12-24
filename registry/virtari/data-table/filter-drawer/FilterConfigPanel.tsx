@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useId, useState } from "react";
 import { Button } from "../../button";
 import { Input } from "../../input";
 import { cn } from "../../../lib/utils";
@@ -55,13 +55,23 @@ export function FilterConfigPanel({
   const [comparison, setComparison] = useState<ComparisonOperator>(
     operators[0]!.value,
   );
-  const [value, setValue] = useState<string>("");
+  const [value, setValue] = useState<string>(
+    field.type === "boolean" ? "true" : "",
+  );
   const [value2, setValue2] = useState<string>("");
+
+  const id = useId();
+  const inputType =
+    field.type === "number"
+      ? "number"
+      : field.type === "date" || field.type === "date-range"
+        ? "date"
+        : "text";
 
   const canAdd =
     comparison === "between"
       ? value !== "" && value2 !== ""
-      : value !== "" || field.type === "boolean";
+      : value !== "";
 
   const handleAdd = () => {
     const cond: FilterCondition = {
@@ -72,7 +82,9 @@ export function FilterConfigPanel({
       value:
         field.type === "number" ? Number(value) :
         field.type === "boolean" ? value === "true" :
-        value,
+        field.type === "select"
+          ? (field.options?.find((opt) => String(opt.value) === value)?.value ?? value)
+          : value,
       value2:
         comparison === "between"
           ? field.type === "number"
@@ -86,8 +98,9 @@ export function FilterConfigPanel({
   return (
     <div className="vds-data-table-filter-config">
       <div className="vds-data-table-filter-config-row">
-        <label className="vds-data-table-filter-config-label">Operator</label>
+        <label htmlFor={`${id}-operator`} className="vds-data-table-filter-config-label">Operator</label>
         <select
+          id={`${id}-operator`}
           value={comparison}
           onChange={(e) => setComparison(e.target.value as ComparisonOperator)}
           className="vds-data-table-filter-config-select"
@@ -101,9 +114,10 @@ export function FilterConfigPanel({
       </div>
 
       <div className="vds-data-table-filter-config-row">
-        <label className="vds-data-table-filter-config-label">Value</label>
+        <label htmlFor={`${id}-value`} className="vds-data-table-filter-config-label">Value</label>
         {field.type === "select" ? (
           <select
+            id={`${id}-value`}
             value={String(value)}
             onChange={(e) => setValue(e.target.value)}
             className="vds-data-table-filter-config-select"
@@ -117,6 +131,7 @@ export function FilterConfigPanel({
           </select>
         ) : field.type === "boolean" ? (
           <select
+            id={`${id}-value`}
             value={value}
             onChange={(e) => setValue(e.target.value)}
             className="vds-data-table-filter-config-select"
@@ -126,8 +141,9 @@ export function FilterConfigPanel({
           </select>
         ) : (
           <Input
+            id={`${id}-value`}
             inputSize="sm"
-            type={field.type === "number" ? "number" : field.type === "date" ? "date" : "text"}
+            type={inputType}
             value={value}
             onChange={(e) => setValue(e.target.value)}
             placeholder={field.placeholder}
@@ -137,10 +153,11 @@ export function FilterConfigPanel({
 
       {comparison === "between" && (
         <div className="vds-data-table-filter-config-row">
-          <label className="vds-data-table-filter-config-label">And</label>
+          <label htmlFor={`${id}-value2`} className="vds-data-table-filter-config-label">And</label>
           <Input
+            id={`${id}-value2`}
             inputSize="sm"
-            type={field.type === "number" ? "number" : field.type === "date" ? "date" : "text"}
+            type={inputType}
             value={value2}
             onChange={(e) => setValue2(e.target.value)}
           />

@@ -13,7 +13,7 @@ Thanks for working on Virtari. This guide covers the day-to-day workflow, conven
 
 ```bash
 git clone https://github.com/itstheilya/virtari-ui.git
-cd virtari-design-system
+cd virtari-ui
 pnpm install
 pnpm run build
 pnpm run dev
@@ -66,7 +66,7 @@ The docs app consumes packages through their `dist/` via the `exports` map in ea
 
 1. `cp -R packages/react-button packages/react-<name>` as a starting skeleton.
 2. Rename files, class prefixes, and the `name` field in `package.json`.
-3. Run `pnpm run sync:metadata` — this normalizes `description`, `repository`, `keywords`, `publishConfig`, and regenerates `README.md` + `LICENSE`.
+3. Run `node scripts/add-package-metadata.mjs` to normalize `description`, `repository`, `keywords` and `publishConfig`, then `pnpm license:sync`. Write the package `README.md` by hand; `sync:metadata` replaces every internal package README with a generic one.
 4. Add the new page to [`apps/docs`](./apps/docs/src/pages) and register it in `apps/docs/src/App.tsx`.
 5. `pnpm install` to link the workspace.
 6. `pnpm changeset` to record the change.
@@ -79,28 +79,28 @@ Virtari is **not** on the public npm registry. Packages are published to **GitHu
 
 ### Scope & ownership
 
-GitHub Packages requires the npm scope to match the GitHub owner. Our packages are scoped `@virtari`, so this repository must be owned by either:
+GitHub Packages requires the npm scope to match the GitHub owner. Our packages are scoped `@virtari-packages`, so this repository must be owned by either:
 
-- a **GitHub organization named `virtari`**, _or_
+- a **GitHub organization named `virtari-packages`**, _or_
 - a user/org, with the scope in every `package.json` renamed to match that owner.
 
 If you need to switch scope, edit the scope everywhere:
 
 ```bash
-# example: rename @virtari → @iammrtrick
+# example: rename @virtari-packages → @iammrtrick
 node -e "
   const fs=require('fs'),path=require('path');
   for (const d of fs.readdirSync('packages')) {
     const p=path.join('packages',d,'package.json');
     if (!fs.existsSync(p)) continue;
     let s=fs.readFileSync(p,'utf8');
-    s=s.replace(/@virtari\\//g,'@iammrtrick/');
+    s=s.replace(/@virtari-packages\\//g,'@iammrtrick/');
     fs.writeFileSync(p,s);
   }
 "
 ```
 
-Also update the internal `@virtari-packages:registry=…` lines in consumer `.npmrc` files and any hard-coded scope references (e.g. in the Release workflow's `Setup Node` step: `scope: "@virtari"`).
+Also update the internal `@virtari-packages:registry=…` lines in consumer `.npmrc` files and any hard-coded scope references (e.g. in the Release workflow's `Setup Node` step: `scope: "@virtari-packages"`).
 
 ### Consumer setup
 
@@ -171,7 +171,7 @@ git push --follow-tags
 
 ## CI
 
-[`.github/workflows/ci.yml`](./.github/workflows/ci.yml) runs `pnpm install`, `pnpm run build`, and `pnpm run typecheck` on every PR and push to `main`. A red CI blocks release.
+[`.github/workflows/ci.yml`](./.github/workflows/ci.yml) installs, audits, builds, typechecks and verifies the license, comments, AI catalog, MCP server, source registry and docs build on every PR and push to `main`. The browser fixtures in `apps/docs/tests` are not run by CI. The Release workflow starts independently of CI, so require the CI check before merging.
 
 ## Commit style
 

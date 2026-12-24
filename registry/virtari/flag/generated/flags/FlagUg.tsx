@@ -1,5 +1,5 @@
 // AUTO-GENERATED. DO NOT EDIT. Source: flag-icons/flags/4x3/ug.svg
-import type { FC } from "react";
+import { useId, type FC } from "react";
 import { cn } from "../../../../lib/utils";
 import type { FlagCoreProps } from "../../Flag";
 
@@ -10,7 +10,10 @@ const FlagUg: FC<FlagCoreProps> = ({
   className,
   style,
   ...rest
-}) => (
+}) => {
+  const uid = `${useId().replace(/[^\w-]/g, "")}-`;
+
+  return (
   <svg
     xmlns="http://www.w3.org/2000/svg"
     viewBox="0 0 640 480"
@@ -27,11 +30,11 @@ const FlagUg: FC<FlagCoreProps> = ({
   >
     {title ? <title>{title}</title> : null}
     <defs>
-    <clipPath id="ug-a">
+    <clipPath id={`${uid}ug-a`}>
       <path fillOpacity=".7" d="M-85.3 0h682.6v512H-85.3z"/>
     </clipPath>
   </defs>
-  <g clipPath="url(#ug-a)" transform="translate(80)scale(.9375)">
+  <g clipPath={`url(#${uid}ug-a)`} transform="translate(80)scale(.9375)">
     <path fill="#ffe700" fillRule="evenodd" d="M-128 341.4h768v85.3h-768z"/>
     <path fill="#000001" fillRule="evenodd" d="M-128 256h768v85.3h-768z"/>
     <path fill="#de3908" fillRule="evenodd" d="M-128 170.7h768V256h-768z"/>
@@ -55,6 +58,7 @@ const FlagUg: FC<FlagCoreProps> = ({
     <path fill="#de3908" fillRule="evenodd" d="M-128 426.7h768V512h-768z"/>
   </g>
   </svg>
-);
+  );
+};
 
 export default FlagUg;

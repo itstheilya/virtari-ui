@@ -1,12 +1,16 @@
 @layer tokens {
-  :root {
-    --vds-shadow-xs: 0 1px 2px 0 oklch(0 0 0 / 0.05);
-    --vds-shadow-sm: 0 1px 3px 0 oklch(0 0 0 / 0.1), 0 1px 2px -1px oklch(0 0 0 / 0.1);
-    --vds-shadow-md: 0 4px 6px -1px oklch(0 0 0 / 0.1), 0 2px 4px -2px oklch(0 0 0 / 0.1);
-    --vds-shadow-lg: 0 10px 15px -3px oklch(0 0 0 / 0.1), 0 4px 6px -4px oklch(0 0 0 / 0.1);
-    --vds-shadow-xl: 0 20px 25px -5px oklch(0 0 0 / 0.1), 0 8px 10px -6px oklch(0 0 0 / 0.1);
-    --vds-shadow-2xl: 0 25px 50px -12px oklch(0 0 0 / 0.25);
-    --vds-shadow-inner: inset 0 2px 4px 0 oklch(0 0 0 / 0.05);
+  /* Shadow ink and strength come from the theme (colors/semantic/background.css):
+     light uses the neutral hue at strength 1, dark uses black at strength 3
+     because a 10% shadow carries no information on a dark canvas. */
+  :root,
+  [data-theme] {
+    --vds-shadow-xs: 0 1px 2px 0 oklch(var(--vds-shadow-ink) / calc(0.05 * var(--vds-shadow-strength)));
+    --vds-shadow-sm: 0 1px 3px 0 oklch(var(--vds-shadow-ink) / calc(0.1 * var(--vds-shadow-strength))), 0 1px 2px -1px oklch(var(--vds-shadow-ink) / calc(0.1 * var(--vds-shadow-strength)));
+    --vds-shadow-md: 0 4px 6px -1px oklch(var(--vds-shadow-ink) / calc(0.1 * var(--vds-shadow-strength))), 0 2px 4px -2px oklch(var(--vds-shadow-ink) / calc(0.1 * var(--vds-shadow-strength)));
+    --vds-shadow-lg: 0 10px 15px -3px oklch(var(--vds-shadow-ink) / calc(0.1 * var(--vds-shadow-strength))), 0 4px 6px -4px oklch(var(--vds-shadow-ink) / calc(0.1 * var(--vds-shadow-strength)));
+    --vds-shadow-xl: 0 20px 25px -5px oklch(var(--vds-shadow-ink) / calc(0.1 * var(--vds-shadow-strength))), 0 8px 10px -6px oklch(var(--vds-shadow-ink) / calc(0.1 * var(--vds-shadow-strength)));
+    --vds-shadow-2xl: 0 25px 50px -12px oklch(var(--vds-shadow-ink) / calc(0.25 * var(--vds-shadow-strength)));
+    --vds-shadow-inner: inset 0 2px 4px 0 oklch(var(--vds-shadow-ink) / calc(0.05 * var(--vds-shadow-strength)));
     --vds-shadow-none: 0 0 0 0 transparent;
   }
 }

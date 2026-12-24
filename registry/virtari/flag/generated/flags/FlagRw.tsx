@@ -1,5 +1,5 @@
 // AUTO-GENERATED. DO NOT EDIT. Source: flag-icons/flags/4x3/rw.svg
-import type { FC } from "react";
+import { useId, type FC } from "react";
 import { cn } from "../../../../lib/utils";
 import type { FlagCoreProps } from "../../Flag";
 
@@ -10,7 +10,10 @@ const FlagRw: FC<FlagCoreProps> = ({
   className,
   style,
   ...rest
-}) => (
+}) => {
+  const uid = `${useId().replace(/[^\w-]/g, "")}-`;
+
+  return (
   <svg
     xmlns="http://www.w3.org/2000/svg"
     viewBox="0 0 640 480"
@@ -30,14 +33,15 @@ const FlagRw: FC<FlagCoreProps> = ({
   <path fill="#fad201" d="M0 0h640v360H0z"/>
   <path fill="#00a1de" d="M0 0h640v240H0z"/>
   <g transform="translate(511 125.4)scale(.66667)">
-    <g id="rw-b">
-      <path id="rw-a" fill="#e5be01" d="M116.1 0 35.7 4.7l76.4 25.4-78.8-16.3L100.6 58l-72-36.2L82 82.1 21.9 28.6l36.2 72-44.3-67.3L30 112 4.7 35.7 0 116.1-1-1z"/>
-      <use xlinkHref="#rw-a" width="100%" height="100%" transform="scale(1 -1)"/>
+    <g id={`${uid}rw-b`}>
+      <path id={`${uid}rw-a`} fill="#e5be01" d="M116.1 0 35.7 4.7l76.4 25.4-78.8-16.3L100.6 58l-72-36.2L82 82.1 21.9 28.6l36.2 72-44.3-67.3L30 112 4.7 35.7 0 116.1-1-1z"/>
+      <use xlinkHref={`#${uid}rw-a`} width="100%" height="100%" transform="scale(1 -1)"/>
     </g>
-    <use xlinkHref="#rw-b" width="100%" height="100%" transform="scale(-1 1)"/>
+    <use xlinkHref={`#${uid}rw-b`} width="100%" height="100%" transform="scale(-1 1)"/>
     <circle r="34.3" fill="#e5be01" stroke="#00a1de" strokeWidth="3.4"/>
   </g>
   </svg>
-);
+  );
+};
 
 export default FlagRw;

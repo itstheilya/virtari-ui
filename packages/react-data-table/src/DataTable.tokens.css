@@ -29,12 +29,7 @@
     --data-table-header-bg:            var(--vds-color-surface, #ffffff);
     --data-table-row-bg:               var(--vds-color-surface, #ffffff);
     --data-table-row-bg-alt:           var(--vds-color-surface-raised, #f9fafb);
-    --data-table-row-bg-hover:
-      color-mix(
-        in oklch,
-        var(--vds-color-surface-hover, #f3f4f6),
-        transparent 30%
-      );
+    --data-table-row-bg-hover:         var(--vds-color-surface-hover, #f3f4f6);
     --data-table-row-bg-selected:      var(--vds-color-primary-bg, #eef2ff);
     --data-table-row-bg-selected-hover:var(--vds-color-primary-bg, #eef2ff);
     --data-table-footer-bg:            var(--vds-color-surface-raised, #f9fafb);

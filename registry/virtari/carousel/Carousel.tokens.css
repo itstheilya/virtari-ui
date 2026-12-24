@@ -51,6 +51,10 @@
     --carousel-transition-duration: var(--vds-duration-fast, 180ms);
     --carousel-transition-easing: var(--vds-ease-out, cubic-bezier(0, 0, 0.2, 1));
 
+    /* The active dot growing out of one place and into the next. */
+    --carousel-bullet-duration: 400ms;
+    --carousel-bullet-easing: cubic-bezier(0.645, 0.045, 0.355, 1);
+
     /* ── Focus ── */
     --carousel-focus-ring-color: var(--vds-color-ring, var(--carousel-color-solid));
     --carousel-focus-ring-width: 2px;

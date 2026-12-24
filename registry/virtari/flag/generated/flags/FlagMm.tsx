@@ -1,5 +1,5 @@
 // AUTO-GENERATED. DO NOT EDIT. Source: flag-icons/flags/4x3/mm.svg
-import type { FC } from "react";
+import { useId, type FC } from "react";
 import { cn } from "../../../../lib/utils";
 import type { FlagCoreProps } from "../../Flag";
 
@@ -10,7 +10,10 @@ const FlagMm: FC<FlagCoreProps> = ({
   className,
   style,
   ...rest
-}) => (
+}) => {
+  const uid = `${useId().replace(/[^\w-]/g, "")}-`;
+
+  return (
   <svg
     xmlns="http://www.w3.org/2000/svg"
     viewBox="0 0 640 480"
@@ -30,13 +33,14 @@ const FlagMm: FC<FlagCoreProps> = ({
   <path fill="#34b233" d="M0 160h640v320H0z"/>
   <path fill="#ea2839" d="M0 320h640v160H0z"/>
   <g transform="translate(320 256.9)scale(176.87999)">
-    <path id="mm-a" fill="#fff" d="m0-1 .3 1h-.6z"/>
-    <use xlinkHref="#mm-a" width="100%" height="100%" transform="rotate(-144)"/>
-    <use xlinkHref="#mm-a" width="100%" height="100%" transform="rotate(-72)"/>
-    <use xlinkHref="#mm-a" width="100%" height="100%" transform="rotate(72)"/>
-    <use xlinkHref="#mm-a" width="100%" height="100%" transform="rotate(144)"/>
+    <path id={`${uid}mm-a`} fill="#fff" d="m0-1 .3 1h-.6z"/>
+    <use xlinkHref={`#${uid}mm-a`} width="100%" height="100%" transform="rotate(-144)"/>
+    <use xlinkHref={`#${uid}mm-a`} width="100%" height="100%" transform="rotate(-72)"/>
+    <use xlinkHref={`#${uid}mm-a`} width="100%" height="100%" transform="rotate(72)"/>
+    <use xlinkHref={`#${uid}mm-a`} width="100%" height="100%" transform="rotate(144)"/>
   </g>
   </svg>
-);
+  );
+};
 
 export default FlagMm;

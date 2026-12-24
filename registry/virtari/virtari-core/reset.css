@@ -23,6 +23,13 @@
   label,
   select {
     -webkit-tap-highlight-color: transparent;
+  }
+
+  /* Links keep the long-press menu: open in a new tab, copy, share. */
+  button,
+  [role="button"],
+  label,
+  select {
     -webkit-touch-callout: none;
   }
 

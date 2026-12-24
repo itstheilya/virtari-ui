@@ -63,6 +63,8 @@ export function EditorModeSwitcher({
             key={mode}
             value={mode}
             className="vds-editor-mode-trigger"
+            // The editor surface is not a tab panel owned by these tabs.
+            aria-controls={undefined}
             aria-label={`${label} mode`}
           >
             <Icon icon={MODE_ICONS[mode]} size="sm" />

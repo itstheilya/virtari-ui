@@ -32,6 +32,8 @@ export interface TextProps extends React.HTMLAttributes<HTMLElement> {
   truncate?: boolean;
   wrap?: TextWrap;
   asChild?: boolean;
+  /** Associates `as="label"` with a control id. */
+  htmlFor?: string;
   ref?: Ref<HTMLElement>;
 }
 

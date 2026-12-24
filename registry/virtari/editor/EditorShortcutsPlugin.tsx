@@ -54,7 +54,17 @@ export function EditorShortcutsPlugin() {
           return false;
         }
 
-        const key = event.key.toLowerCase();
+        // Shift and Option can replace event.key with a symbol. Fall back to
+        // the physical key when the layout does not produce a letter.
+        const physicalKey = event.code?.match(/^(?:Digit|Key)(\w)$/)?.[1];
+        const key = (
+          physicalKey && !/^[a-z]$/i.test(event.key) ? physicalKey : event.key
+        ).toLowerCase();
+
+        // AltGr reports Ctrl+Alt while the user is typing a character.
+        if (event.getModifierState("AltGraph")) {
+          return false;
+        }
 
         if (event.altKey && !event.shiftKey) {
           switch (key) {

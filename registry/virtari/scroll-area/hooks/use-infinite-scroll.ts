@@ -1,4 +1,4 @@
-import { useEffect, type RefObject } from "react";
+import { useEffect, useRef, type RefObject } from "react";
 
 interface UseInfiniteScrollOptions {
   enabled: boolean;
@@ -17,7 +17,7 @@ interface UseInfiniteScrollOptions {
  * root-margin that equals the threshold, so the sentinel is considered
  * intersecting *before* it physically enters the viewport.
  *
- * Re-arms only after the sentinel leaves the intersection again, so
+ * Re-arms after the sentinel leaves the intersection or the content grows, so
  * `onEndReached` fires once per "reach the end" event, not continuously
  * while the user idles at the bottom.
  */
@@ -26,10 +26,17 @@ export function useInfiniteScroll(
   sentinelRef: RefObject<HTMLElement | null>,
   { enabled, orientation, threshold, onEndReached }: UseInfiniteScrollOptions,
 ) {
+  // Inline callbacks change identity every render; re-observing for that would
+  // report the same end again.
+  const callbackRef = useRef(onEndReached);
+  useEffect(() => {
+    callbackRef.current = onEndReached;
+  });
+
   useEffect(() => {
     const viewport = viewportRef.current;
     const sentinel = sentinelRef.current;
-    if (!viewport || !sentinel || !enabled || !onEndReached) return;
+    if (!viewport || !sentinel || !enabled) return;
 
     let armed = true;
 
@@ -50,7 +57,7 @@ export function useInfiniteScroll(
           if (entry.isIntersecting) {
             if (armed) {
               armed = false;
-              onEndReached();
+              callbackRef.current?.();
             }
           } else {
             // Left the intersection — ready to fire again next time we enter.
@@ -62,8 +69,31 @@ export function useInfiniteScroll(
     );
 
     observer.observe(sentinel);
+
+    // A short page can leave the sentinel inside the threshold, where it never
+    // exits to re-arm. Growing content counts as a new end.
+    const content = sentinel.parentElement;
+    let extent = Infinity;
+    const growth = new ResizeObserver(() => {
+      if (!content) return;
+      const next =
+        orientation === "horizontal"
+          ? content.scrollWidth
+          : orientation === "both"
+          ? content.scrollWidth + content.scrollHeight
+          : content.scrollHeight;
+      if (next > extent && !armed) {
+        armed = true;
+        observer.unobserve(sentinel);
+        observer.observe(sentinel);
+      }
+      extent = next;
+    });
+    if (content) growth.observe(content);
+
     return () => {
+      growth.disconnect();
       observer.disconnect();
     };
-  }, [viewportRef, sentinelRef, enabled, orientation, threshold, onEndReached]);
+  }, [viewportRef, sentinelRef, enabled, orientation, threshold]);
 }

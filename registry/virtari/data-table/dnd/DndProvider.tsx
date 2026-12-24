@@ -1,6 +1,7 @@
 import { DndContext } from "@dnd-kit/core";
 import type { DndContextProps } from "@dnd-kit/core";
 import { SortableContext } from "@dnd-kit/sortable";
+import { useId } from "react";
 import type { ReactNode } from "react";
 import type { ColumnOrderState } from "@tanstack/react-table";
 
@@ -24,8 +25,10 @@ export function DataTableDndProvider({
   const { sensors, handleDragEnd, strategy, items } = useColumnDnd({
     onColumnOrderChange,
   });
+  const id = useId();
   return (
     <DndContext
+      id={id}
       sensors={overrideSensors ?? sensors}
       onDragEnd={handleDragEnd}
       {...dndContextProps}

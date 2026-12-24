@@ -153,10 +153,11 @@ export function ActionMenu({
             }}
             onKeyDown={onKeyDown}
             placeholder={mode.kind === "insert" ? "Insert block" : "Turn into"}
+            aria-label={mode.kind === "insert" ? "Insert block" : "Turn into"}
             className="vds-yoo-action-menu-input"
           />
         </div>
-        <div ref={listRef} className="vds-yoo-action-menu-list" role="listbox">
+        <div ref={listRef} className="vds-yoo-action-menu-list" role="listbox" aria-label="Block types">
           {items.length === 0 ? (
             <div className="vds-yoo-action-menu-empty">No blocks</div>
           ) : (

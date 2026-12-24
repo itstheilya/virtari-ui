@@ -101,12 +101,12 @@ export function CodeBlock({
     return list;
   }, [wrap, highlightLines, diff, resolvedLang, codeLabel, filename]);
 
-  /* Push the highlightLines effect whenever the array changes. */
+  /* Replacing the document drops its decorations, so reapply on code changes too. */
   useEffect(() => {
     const view = cmRef.current?.view;
     if (!view) return;
     view.dispatch({ effects: setHighlightedLines.of(highlightLines ?? []) });
-  }, [highlightLines, renderer]);
+  }, [code, highlightLines, renderer]);
 
   const showHeader = Boolean(filename) || copyable;
   const normalizedMaxHeight = normalizeMaxHeight(maxHeight);

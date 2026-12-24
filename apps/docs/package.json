@@ -11,6 +11,7 @@
     "@dnd-kit/core": "^6.1.0",
     "@dnd-kit/sortable": "^8.0.0",
     "@dnd-kit/utilities": "^3.2.0",
+    "@fontsource-variable/mona-sans": "5.3.1",
     "@hookform/resolvers": "^5.9.1",
     "@tabler/icons": "^3.0.0",
     "@tabler/icons-react": "^3.0.0",
@@ -80,11 +81,11 @@
     "@virtari-packages/react-toast": "workspace:*",
     "@virtari-packages/react-toggle": "workspace:*",
     "@virtari-packages/react-tooltip": "workspace:*",
+    "@virtari-packages/react-tree-view": "workspace:*",
     "@virtari-packages/react-yoopta-editor": "workspace:*",
     "@virtari-packages/tokens": "workspace:*",
     "@virtari-packages/utilities": "workspace:*",
     "@virtari-packages/utils": "workspace:*",
-    "virtari-color-engine": "workspace:*",
     "@xyflow/react": "^12.10.2",
     "@yoopta/accordion": "^6.0.3",
     "@yoopta/blockquote": "^6.0.3",
@@ -109,24 +110,26 @@
     "@yoopta/table-of-contents": "^6.0.3",
     "@yoopta/tabs": "^6.0.3",
     "@yoopta/video": "^6.0.3",
-    "i18next": "^23.16.8",
+    "i18next": "^26.7.2",
     "is-hotkey": "^0.2.0",
-    "katex": "^0.16.11",
+    "katex": "0.18.10",
     "prismjs": "^1.30.0",
     "react": "^19.2.5",
     "react-dom": "^19.2.5",
     "react-hook-form": "^7.87.0",
-    "react-i18next": "^15.7.4",
+    "react-i18next": "^17.1.13",
     "slate": "^0.120.0",
     "slate-dom": "^0.119.0",
     "slate-react": "^0.120.0",
-    "zod": "^3.25.0"
+    "virtari-color-engine": "workspace:*",
+    "zod": "^4.6.7"
   },
   "devDependencies": {
+    "@internationalized/date": "^3.5.6",
     "@types/react": "^19.2.14",
     "@types/react-dom": "^19.2.3",
     "@vitejs/plugin-react": "^6.0.1",
     "typescript": "^5.5.0",
-    "vite": "^8.2.2"
+    "vite": "^8.4.6"
   }
 }

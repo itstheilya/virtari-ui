@@ -32,7 +32,7 @@ import type {
 } from "@tanstack/react-table";
 import { flexRender } from "@tanstack/react-table";
 import { Checkbox } from "../checkbox";
-import { cn } from "../../lib/utils";
+import { cn, useComposedRefs } from "../../lib/utils";
 import {
   IconArrowsSort,
   IconChevronRight,
@@ -44,8 +44,16 @@ import {
   useDataTableContext,
 } from "./DataTableContext";
 import { composeRefs } from "./utils/compose-refs";
-import { buildColumnSizeVars } from "./utils/css-vars";
-import { boolAttr, pinnedAttr, rowPinnedAttr, sortedAttr } from "./utils/data-attrs";
+import { columnLabel } from "./utils/column-label";
+import { buildColumnSizeVars, columnVar } from "./utils/css-vars";
+import {
+  boolAttr,
+  pinnedAttr,
+  pinOffsetStyle,
+  rowPinnedAttr,
+  sortedAttr,
+} from "./utils/data-attrs";
+import { pageOffset, rowPosition, totalRowCount } from "./utils/row-position";
 import { useDataTable } from "./use-data-table";
 import { useControllableState } from "./use-controllable-state";
 import { useColumnResize } from "./use-column-resize";
@@ -56,7 +64,7 @@ import { stickyAttr } from "./utils/sticky";
 import type { DataTableStickyMode } from "./utils/sticky";
 import { useDataTableStickyStack } from "./utils/use-sticky-stack";
 import { useDataTableVirtualizer } from "./virtualizer";
-import { useKeyboardGridNav } from "./use-keyboard-grid-nav";
+import { ensureGridTabStop, useKeyboardGridNav } from "./use-keyboard-grid-nav";
 import { useSrAnnouncements } from "./utils/announce";
 import type {
   DataTableBorderMode,
@@ -119,6 +127,9 @@ type SimpleProps<TData, TValue = unknown> = {
   table?: never;
   columns: ColumnDef<TData, TValue>[];
   data: TData[];
+  /** Stable row id. Without it rows are identified by their index in `data`,
+   * so selection and expansion do not survive reordering or server paging. */
+  getRowId?: (row: TData, index: number, parent?: Row<TData>) => string;
 };
 
 export type DataTableRootProps<TData, TValue = unknown> =
@@ -182,12 +193,17 @@ function DataTableRootRender<TData>({
     onChange: onViewModeChange,
   });
   /* Stage 11 — server-side mode: fire onDataRequest whenever any server-driven
-   * state changes. Debounced 150ms to avoid firing on every key press. */
+   * state changes. Debounced 150ms to avoid firing on every key press.
+   * An inline handler changes identity on every render, so it is read through
+   * a ref instead of triggering another request. */
+  const onDataRequestRef = useRef(onDataRequest);
+  onDataRequestRef.current = onDataRequest;
+  const requestsData = mode === "server" && onDataRequest !== undefined;
   useEffect(() => {
-    if (mode !== "server" || !onDataRequest) return;
+    if (!requestsData) return;
     const id = window.setTimeout(() => {
       const s = table.getState();
-      onDataRequest({
+      onDataRequestRef.current?.({
         sorting: s.sorting,
         columnFilters: s.columnFilters,
         globalFilter: s.globalFilter ?? "",
@@ -198,8 +214,7 @@ function DataTableRootRender<TData>({
     return () => window.clearTimeout(id);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [
-    mode,
-    onDataRequest,
+    requestsData,
     table.getState().sorting,
     table.getState().columnFilters,
     table.getState().globalFilter,
@@ -245,20 +260,6 @@ function DataTableRootRender<TData>({
   );
 }
 
-/** Compute sticky-offset style for a pinned column cell. Returns empty
- * object for non-pinned columns. Uses TanStack's cumulative getStart/getAfter.
- */
-function pinOffsetStyle(column: Column<unknown, unknown>): CSSProperties {
-  const pinned = column.getIsPinned();
-  if (pinned === "left") {
-    return { left: `${column.getStart("left")}px` };
-  }
-  if (pinned === "right") {
-    return { right: `${column.getAfter("right")}px` };
-  }
-  return {};
-}
-
 /** Inner div split so we can read context (resizing flag) next to the DOM. */
 function DataTableRootDiv({
   size,
@@ -296,7 +297,6 @@ function DataTableRootDiv({
     | false;
   const scrolledX = useHorizontalScrollShadow(scrollRef);
   useDataTableStickyStack(rootRef);
-  useKeyboardGridNav(interactionMode === "grid", scrollRef);
   const announcement = useSrAnnouncements(table);
   const rootStyle =
     stickyOffset === undefined && stickyBottomOffset === undefined
@@ -343,6 +343,7 @@ function DataTableRootDiv({
 function DataTableSimpleRoot<TData, TValue>({
   columns,
   data,
+  getRowId,
   size = "md",
   interactionMode = "table",
   bordered = "rows",
@@ -364,6 +365,7 @@ function DataTableSimpleRoot<TData, TValue>({
   style,
   children,
   forwardedRef,
+  defaultPagination,
   ...statePairs
 }: DataTableRootOwnProps &
   SimpleProps<TData, TValue> & {
@@ -372,9 +374,16 @@ function DataTableSimpleRoot<TData, TValue>({
   const table = useDataTable<TData, TValue>({
     columns,
     data,
+    getRowId,
     mode,
     columnResizeMode,
     rowCount,
+    /* Virtual rows replace paging unless the consumer configures pages. */
+    defaultPagination:
+      defaultPagination ??
+      (virtualization !== false && mode === "client"
+        ? { pageIndex: 0, pageSize: Number.MAX_SAFE_INTEGER }
+        : undefined),
     ...(statePairs as DataTableStatePairs),
   });
   return (
@@ -518,7 +527,7 @@ export const DataTableToolbar = forwardRef<HTMLDivElement, DataTableToolbarProps
     },
     ref,
   ) {
-    const { tableId } = useDataTableContext();
+    const { tableId, viewMode } = useDataTableContext();
     const stickyStyle =
       stickyOffset === undefined
         ? style
@@ -530,7 +539,7 @@ export const DataTableToolbar = forwardRef<HTMLDivElement, DataTableToolbarProps
       <div
         ref={ref}
         role="toolbar"
-        aria-controls={tableId}
+        aria-controls={viewMode === "table" ? tableId : undefined}
         data-sticky={stickyAttr(sticky)}
         data-sticky-axis="top"
         className={cn("vds-data-table-toolbar", className)}
@@ -623,7 +632,7 @@ function DataTableColGroup() {
         <col
           key={column.id}
           data-column-id={column.id}
-          style={{ width: `var(--col-${column.id})` }}
+          style={{ width: columnVar(column.id) }}
         />
       ))}
     </colgroup>
@@ -637,9 +646,12 @@ export const DataTableScrollArea = forwardRef<
   { className, children, scrollDrag = true, ...props },
   ref,
 ) {
-  const { scrollRef, stickyHeader } = useDataTableContext();
+  const { scrollRef, stickyHeader, interactionMode } = useDataTableContext();
+  useKeyboardGridNav(interactionMode === "grid", scrollRef);
   const headerScrollRef = useRef<HTMLDivElement | null>(null);
   useScrollDrag(scrollRef, scrollDrag);
+  /* A stable ref: the virtualizer reads it while children commit. */
+  const viewportRef = useComposedRefs(scrollRef, ref);
 
   const childArray = Children.toArray(children);
   const tableIndex = childArray.findIndex(isDataTableTableElement);
@@ -741,7 +753,7 @@ export const DataTableScrollArea = forwardRef<
         </div>
       )}
       <div
-        ref={composeRefs(scrollRef, ref)}
+        ref={viewportRef}
         data-scroll-drag={scrollDrag ? "" : undefined}
         className={cn("vds-data-table-scroll-area", className)}
         {...props}
@@ -767,9 +779,11 @@ export const DataTableTable = forwardRef<HTMLTableElement, DataTableTableProps>(
     { className, style, children, __vdsRenderMode = "full", ...props },
     ref,
   ) {
-    const { table, interactionMode, tableId } = useDataTableContext();
+    const { table, interactionMode, tableId, mode, rowCount } =
+      useDataTableContext();
     const sizeVars = useMemo(() => buildColumnSizeVars(table), [
       table,
+      table.options.columns,
       // Re-evaluate when any column size changes
       table.getState().columnSizing,
       table.getState().columnOrder,
@@ -787,16 +801,60 @@ export const DataTableTable = forwardRef<HTMLTableElement, DataTableTableProps>(
               ? "grid"
               : undefined
         }
+        aria-rowcount={
+          __vdsRenderMode === "header"
+            ? undefined
+            : mode === "server" &&
+                (rowCount ?? table.options.rowCount) === undefined
+              ? -1
+              : table.getHeaderGroups().length +
+                totalRowCount(table, mode, rowCount)
+        }
         className={cn("vds-data-table-table", className)}
         style={{ ...sizeVars, ...style }}
         {...props}
       >
         <DataTableColGroup />
+        {__vdsRenderMode === "body" && <DataTableAssistiveHeader />}
         {children}
       </table>
     );
   },
 );
+
+/* The sticky header is a separate <table>, so the body table repeats the column
+ * names for assistive technology. */
+function DataTableAssistiveHeader() {
+  const { table } = useDataTableContext();
+  return (
+    <thead role="rowgroup" className="vds-data-table-assistive-header">
+      <tr role="row" aria-rowindex={table.getHeaderGroups().length}>
+        {table.getVisibleLeafColumns().map((column) => {
+          const sort = column.getIsSorted();
+          const label = columnLabel(column);
+          return (
+            <th
+              key={column.id}
+              role="columnheader"
+              scope="col"
+              aria-sort={
+                sort === "asc"
+                  ? "ascending"
+                  : sort === "desc"
+                    ? "descending"
+                    : undefined
+              }
+            >
+              <span className="vds-data-table-sr-only">
+                {label.startsWith("_") ? null : label}
+              </span>
+            </th>
+          );
+        })}
+      </tr>
+    </thead>
+  );
+}
 
 /* ────────────────────────────────────────────────────────────
  * Header — auto-renders rows by default; render-prop override supported
@@ -931,7 +989,7 @@ export const DataTableHeaderCell = forwardRef<
           minInlineSize: `${header.getSize()}px`,
         } as CSSProperties)
       : ({
-          ["--col-size" as string]: `var(--col-${column.id})`,
+          ["--col-size" as string]: columnVar(column.id),
         } as CSSProperties);
   const ariaSort: ThHTMLAttributes<HTMLTableCellElement>["aria-sort"] =
     sort === "asc" ? "ascending" : sort === "desc" ? "descending" : canSort ? "none" : undefined;
@@ -993,13 +1051,13 @@ export interface DataTableBodyProps<TData = unknown>
   emptyMessage?: ReactNode;
 }
 
-/* Inner body that takes `rows` directly; the wrapper below swaps between
- * a regular version and a memo'd version during active resize.
- * This is the TanStack `column-resizing-performant` pattern — during drag,
- * the memoized body sees the same `rows` reference and skips re-rendering,
- * while only the `<table style>` inline vars (the widths) change. */
+/* Inner body that takes `rows` directly. During an active resize it sees the
+ * same `rows` reference and skips re-rendering, while only the `<table style>`
+ * inline vars (the widths) change. The component type stays the same so that
+ * starting or ending a resize never remounts the rows. */
 interface InnerBodyProps {
   rows: Row<unknown>[];
+  frozen: boolean;
   children?:
     | ReactNode
     | ((rows: Row<unknown>[]) => ReactNode);
@@ -1023,7 +1081,11 @@ function DataTableBodyInner({ rows, children }: InnerBodyProps) {
   );
 }
 
-const DataTableBodyInnerMemo = memo(DataTableBodyInner) as typeof DataTableBodyInner;
+const DataTableBodyInnerMemo = memo(
+  DataTableBodyInner,
+  (prev, next) =>
+    next.frozen && prev.rows === next.rows && prev.children === next.children,
+);
 
 export const DataTableBody = forwardRef<
   HTMLTableSectionElement,
@@ -1072,8 +1134,6 @@ export const DataTableBody = forwardRef<
     );
   }
 
-  const Inner = isResizing ? DataTableBodyInnerMemo : DataTableBodyInner;
-
   return (
     <tbody
       ref={ref}
@@ -1081,7 +1141,11 @@ export const DataTableBody = forwardRef<
       className={cn("vds-data-table-body", className)}
       {...props}
     >
-      <Inner rows={rows} children={children as InnerBodyProps["children"]} />
+      <DataTableBodyInnerMemo
+        rows={rows}
+        frozen={isResizing}
+        children={children as InnerBodyProps["children"]}
+      />
     </tbody>
   );
 });
@@ -1107,7 +1171,7 @@ const DataTableBodyVirtualized = forwardRef<
   { rows, virtualizationOptions, className, ...props },
   ref,
 ) {
-  const { scrollRef } = useDataTableContext();
+  const { scrollRef, interactionMode } = useDataTableContext();
   const virt = useDataTableVirtualizer({
     count: rows.length,
     scrollRef,
@@ -1121,6 +1185,9 @@ const DataTableBodyVirtualized = forwardRef<
     items.length > 0 ? totalSize - (items[items.length - 1]!.end ?? 0) : 0;
   const { table } = useDataTableContext();
   const colCount = table.getVisibleFlatColumns().length || 1;
+  useEffect(() => {
+    if (interactionMode === "grid") ensureGridTabStop(scrollRef.current);
+  });
 
   return (
     <tbody
@@ -1141,8 +1208,11 @@ const DataTableBodyVirtualized = forwardRef<
       {items.map((vi) => {
         const row = rows[vi.index];
         if (!row) return null;
+        const RowComponent = row.getIsGrouped()
+          ? DataTableGroupHeaderRow
+          : DataTableRow;
         return (
-          <DataTableRow
+          <RowComponent
             key={row.id}
             row={row}
             data-index={vi.index}
@@ -1175,6 +1245,8 @@ export interface DataTableRowProps<TData = unknown>
 
 export const DataTableRow = forwardRef<HTMLTableRowElement, DataTableRowProps>(
   function DataTableRow({ row, className, children, ...props }, ref) {
+    const { table } = useDataTableContext();
+    const position = rowPosition(table, row);
     const selected = row.getIsSelected();
     const expanded = row.getIsExpanded();
     const pinned = rowPinnedAttr(row as Row<unknown>);
@@ -1190,7 +1262,11 @@ export const DataTableRow = forwardRef<HTMLTableRowElement, DataTableRowProps>(
         ref={ref}
         role="row"
         aria-selected={selected || undefined}
-        aria-rowindex={row.index + 1}
+        aria-rowindex={
+          position < 0
+            ? undefined
+            : table.getHeaderGroups().length + pageOffset(table) + position + 1
+        }
         data-expanded={boolAttr(expanded)}
         data-pinned={pinned}
         data-index={row.index}
@@ -1218,14 +1294,14 @@ export const DataTableCell = forwardRef<
   HTMLTableCellElement,
   DataTableCellProps
 >(function DataTableCell({ cell, className, style, children, ...props }, ref) {
-  const { interactionMode } = useDataTableContext();
+  const { interactionMode, table } = useDataTableContext();
   const column = cell.column;
   const pin = pinnedAttr(column);
   /* Grid mode uses roving tabindex — the first cell gets tabIndex=0 and
    * the rest get -1; arrow-key handler swaps which cell is tabbable. */
   const isFirstGridCell =
     interactionMode === "grid" &&
-    cell.row.index === 0 &&
+    rowPosition(table, cell.row) === 0 &&
     column.getIndex() === 0;
   return (
     <td
@@ -1244,7 +1320,7 @@ export const DataTableCell = forwardRef<
       data-column-id={column.id}
       className={cn("vds-data-table-cell", className)}
       style={{
-        ["--col-size" as string]: `var(--col-${column.id})`,
+        ["--col-size" as string]: columnVar(column.id),
         ...pinOffsetStyle(column as Column<unknown, unknown>),
         ...style,
       }}
@@ -1354,7 +1430,7 @@ export const DataTableFooterCell = forwardRef<
           minInlineSize: `${header.getSize()}px`,
         } as CSSProperties)
       : ({
-          ["--col-size" as string]: `var(--col-${column.id})`,
+          ["--col-size" as string]: columnVar(column.id),
         } as CSSProperties);
   return (
     <td
@@ -1461,18 +1537,15 @@ export const DataTableSortTrigger = forwardRef<
     },
     [column, onClick],
   );
+  const next = column.getNextSortingOrder();
   const nextLabel =
-    sort === undefined
-      ? "ascending"
-      : sort === "asc"
-        ? "descending"
-        : "no sort";
+    next === "asc" ? "ascending" : next === "desc" ? "descending" : "no sort";
   return (
     <button
       ref={ref}
       type="button"
       data-sorted={sort}
-      aria-label={`Sort by column, ${nextLabel}`}
+      aria-description={`Activate to sort: ${nextLabel}`}
       className={cn("vds-data-table-sort-trigger", className)}
       onClick={handleClick}
       {...props}
@@ -1551,16 +1624,25 @@ export const DataTableGlobalFilter = forwardRef<
   const [local, setLocal] = useState<string>(
     value ?? defaultValue ?? currentTableValue,
   );
+  const lastTableValue = useRef(currentTableValue);
 
   /* Keep local state in sync with a controlled `value` prop. */
   useEffect(() => {
     if (value !== undefined) setLocal(value);
   }, [value]);
 
+  /* Follow resets made outside this input, but not its own commits. */
+  useEffect(() => {
+    if (currentTableValue === lastTableValue.current) return;
+    lastTableValue.current = currentTableValue;
+    if (value === undefined) setLocal(currentTableValue);
+  }, [currentTableValue, value]);
+
   /* Debounced commit to the table + consumer. */
   useEffect(() => {
     if (local === currentTableValue) return;
     const id = window.setTimeout(() => {
+      lastTableValue.current = local;
       table.setGlobalFilter(local);
       onValueChange?.(local);
     }, debounceMs);
@@ -1679,7 +1761,15 @@ export const DataTableResizeHandle = forwardRef<
   const { isResizing, onKeyDownAdjust, currentSize, minSize, maxSize } =
     useColumnResize(header);
   const { fit } = useAutoFitColumn(header.column.id);
-  const columnName = String(header.column.columnDef.header ?? header.column.id);
+  const columnName = columnLabel(header.column);
+  /* A drag toward the inline end widens the column in both directions. */
+  const syncResizeDirection = (handle: HTMLElement) => {
+    const { table } = header.getContext();
+    const direction =
+      getComputedStyle(handle).direction === "rtl" ? "rtl" : "ltr";
+    if (table.options.columnResizeDirection === direction) return;
+    table.setOptions((prev) => ({ ...prev, columnResizeDirection: direction }));
+  };
 
   return (
     <div
@@ -1701,10 +1791,12 @@ export const DataTableResizeHandle = forwardRef<
       }}
       onMouseDown={(e) => {
         e.stopPropagation();
+        syncResizeDirection(e.currentTarget);
         header.getResizeHandler()(e);
       }}
       onTouchStart={(e) => {
         e.stopPropagation();
+        syncResizeDirection(e.currentTarget);
         header.getResizeHandler()(e);
       }}
       onDoubleClick={(e) => {
@@ -1962,7 +2054,7 @@ export function DataTableColumnVisibility({
     >
       {columns.map((col) => {
         const visible = col.getIsVisible();
-        const label = String(col.columnDef.header ?? col.id);
+        const label = columnLabel(col);
         return (
           <li key={col.id}>
             <label className="vds-data-table-column-visibility-item">

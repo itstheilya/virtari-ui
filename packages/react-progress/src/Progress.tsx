@@ -38,6 +38,7 @@ export interface ProgressProps
 export function Progress({
   className,
   value,
+  max,
   color = "primary",
   variant,
   size = "md",
@@ -53,6 +54,10 @@ export function Progress({
     ? {}
     : ({ "--progress-fill-color": color } as CSSProperties);
 
+  const maximum = typeof max === "number" && max > 0 ? max : 100;
+  const isDeterminate = typeof value === "number" && value >= 0 && value <= maximum;
+  const percent = isDeterminate ? (value / maximum) * 100 : 0;
+
   const animatedValue =
     animated === true ? "pulse" : animated === false ? undefined : animated;
 
@@ -65,16 +70,17 @@ export function Progress({
       data-size={size}
       data-animated={animatedValue}
       value={value}
+      max={max}
       style={{ ...customStyle, ...style }}
       {...props}
     >
       <ProgressPrimitive.Indicator
         className="vds-progress-indicator"
-        style={{ inlineSize: `${value ?? 0}%` }}
+        style={{ "--_progress": `${percent}%` } as CSSProperties}
       />
-      {showLabel && value != null && (
+      {showLabel && isDeterminate && (
         <span className="vds-progress-label" aria-hidden>
-          {Math.round(value)}%
+          {Math.round(percent)}%
         </span>
       )}
     </ProgressPrimitive.Root>

@@ -1,5 +1,5 @@
 import * as React from 'react';
-import { composeRefs } from '../compose-refs';
+import { useComposedRefs } from '../compose-refs';
 
 declare module 'react' {
   interface ReactElement {
@@ -104,12 +104,15 @@ interface SlotCloneProps {
       ? use(originalChildren._payload)
       : originalChildren;
 
+    const childrenRef = React.isValidElement(children) ? getElementRef(children) : undefined;
+    // Keep the callback stable so consumer refs are not detached on every render.
+    const composedRef = useComposedRefs(forwardedRef, childrenRef);
+
     if (React.isValidElement(children)) {
-      const childrenRef = getElementRef(children);
       const props = mergeProps(slotProps, children.props as AnyProps);
       // do not pass ref to React.Fragment for React 19 compatibility
       if (children.type !== React.Fragment) {
-        props.ref = forwardedRef ? composeRefs(forwardedRef, childrenRef) : childrenRef;
+        props.ref = forwardedRef ? composedRef : childrenRef;
       }
       return React.cloneElement(children, props);
     }

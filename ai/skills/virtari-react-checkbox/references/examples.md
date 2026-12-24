@@ -12,7 +12,7 @@ All documentation sections importing this package (some demonstrate another pack
 - `checkbox/6` — Checkbox Cards — Icon Grid; source `apps/docs/src/pages/CheckboxPage.tsx` lines 534–589.
 - `checkbox/7` — Pill Checkbox; source `apps/docs/src/pages/CheckboxPage.tsx` lines 591–674.
 - `checkbox/8` — Usage; source `apps/docs/src/pages/CheckboxPage.tsx` lines 676–724.
-- `data-table-users/page` — data-table-users page; source `apps/docs/src/pages/DataTableUsersPage.tsx` lines 1–1553.
+- `data-table-users/page` — data-table-users page; source `apps/docs/src/pages/DataTableUsersPage.tsx` lines 1–1554.
 - `dialog/1` — Overview; source `apps/docs/src/pages/DialogPage.tsx` lines 132–155.
 - `dialog/2` — Basic; source `apps/docs/src/pages/DialogPage.tsx` lines 163–186.
 - `dialog/3` — Anatomy; source `apps/docs/src/pages/DialogPage.tsx` lines 194–212.
@@ -52,17 +52,17 @@ All documentation sections importing this package (some demonstrate another pack
 - `drawer/18` — Playground; source `apps/docs/src/pages/DrawerPage.tsx` lines 1723–1728.
 - `drawer/19` — Installation & imports; source `apps/docs/src/pages/DrawerPage.tsx` lines 1730–1742.
 - `drawer/20` — API reference; source `apps/docs/src/pages/DrawerPage.tsx` lines 1744–1788.
-- `form/1` — Overview; source `apps/docs/src/pages/FormPage.tsx` lines 230–237.
-- `form/2` — Signup form; source `apps/docs/src/pages/FormPage.tsx` lines 239–244.
-- `form/3` — Mixed controls; source `apps/docs/src/pages/FormPage.tsx` lines 246–251.
-- `form/4` — Usage; source `apps/docs/src/pages/FormPage.tsx` lines 253–296.
+- `form/1` — Overview; source `apps/docs/src/pages/FormPage.tsx` lines 228–235.
+- `form/2` — Signup form; source `apps/docs/src/pages/FormPage.tsx` lines 237–242.
+- `form/3` — Mixed controls; source `apps/docs/src/pages/FormPage.tsx` lines 244–249.
+- `form/4` — Usage; source `apps/docs/src/pages/FormPage.tsx` lines 251–294.
 - `label/1` — With Input; source `apps/docs/src/pages/LabelPage.tsx` lines 10–15.
 - `label/2` — With Checkbox; source `apps/docs/src/pages/LabelPage.tsx` lines 17–24.
 - `label/3` — Disabled; source `apps/docs/src/pages/LabelPage.tsx` lines 26–31.
 - `label/4` — Usage; source `apps/docs/src/pages/LabelPage.tsx` lines 33–39.
-- `sizing/1` — Size System; source `apps/docs/src/pages/SizingPage.tsx` lines 30–42.
-- `sizing/2` — Height-Ramp Components; source `apps/docs/src/pages/SizingPage.tsx` lines 44–72.
-- `sizing/3` — Proportional Components; source `apps/docs/src/pages/SizingPage.tsx` lines 74–108.
-- `sizing/4` — Target size guidance; source `apps/docs/src/pages/SizingPage.tsx` lines 110–114.
+- `sizing/1` — Size System; source `apps/docs/src/pages/SizingPage.tsx` lines 30–43.
+- `sizing/2` — Height-Ramp Components; source `apps/docs/src/pages/SizingPage.tsx` lines 45–73.
+- `sizing/3` — Proportional Components; source `apps/docs/src/pages/SizingPage.tsx` lines 75–109.
+- `sizing/4` — Target size guidance; source `apps/docs/src/pages/SizingPage.tsx` lines 111–115.
 
 MCP: `get_record({collection:"examples",id:"<example ID>"})`; then `read_source` for full page context. A section fragment may reference imports, state, helper components, assets, docs CSS or shared page scaffolding.

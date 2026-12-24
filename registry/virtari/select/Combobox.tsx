@@ -1,4 +1,4 @@
-import { cn, useComposedRefs, useFormReset } from "../../lib/utils";
+import { cn, useComposedRefs, useFormReset, useTravelingHighlight } from "../../lib/utils";
 import * as PopoverPrimitive from "../../lib/primitives/popover";
 import {
   Chip,
@@ -286,7 +286,7 @@ export const ComboboxTrigger = forwardRef<HTMLDivElement, ComboboxTriggerProps>(
         aria-haspopup="listbox"
         aria-expanded={open}
         aria-controls={listId}
-        aria-activedescendant={!searchable && open && highlightedIndex >= 0 ? getItemId(highlightedIndex) : undefined}
+        aria-activedescendant={!searchable && open && !loading && highlightedIndex >= 0 ? getItemId(highlightedIndex) : undefined}
         aria-disabled={disabled || undefined}
         aria-invalid={invalid || undefined}
         aria-busy={loading || undefined}
@@ -404,11 +404,12 @@ export const ComboboxContent = forwardRef<HTMLDivElement, ComboboxContentProps>(
   onOpenAutoFocus,
   onCloseAutoFocus,
   onInteractOutside,
+  onEscapeKeyDown,
   onKeyDownCapture,
   ...props
 }, ref) {
   const { size } = useComboboxVisual();
-  const { inputRef, triggerRef, searchable } = useComboboxContext();
+  const { inputRef, triggerRef, searchable, searchQuery, setSearchQuery } = useComboboxContext();
   const leaveFocus = useRef(false);
 
   return (
@@ -433,7 +434,21 @@ export const ComboboxContent = forwardRef<HTMLDivElement, ComboboxContentProps>(
         }}
         onInteractOutside={(e) => {
           onInteractOutside?.(e);
-          if (!e.defaultPrevented) leaveFocus.current = true;
+          if (e.defaultPrevented) return;
+          // The trigger toggles itself; dismissing here would reopen on click.
+          const target = e.target as HTMLElement;
+          if (triggerRef.current?.contains(target) && !target.closest("button")) {
+            e.preventDefault();
+            return;
+          }
+          leaveFocus.current = true;
+        }}
+        onEscapeKeyDown={(e) => {
+          onEscapeKeyDown?.(e);
+          if (e.defaultPrevented || !searchQuery) return;
+          // First Escape clears the query; the next one closes the popup.
+          e.preventDefault();
+          setSearchQuery("");
         }}
         onKeyDownCapture={(e) => {
           onKeyDownCapture?.(e);
@@ -482,6 +497,7 @@ export const ComboboxInput = forwardRef<HTMLInputElement, ComboboxInputProps>(fu
     getItemId,
     searchable,
     filteredItems,
+    loading,
   } = useComboboxContext();
 
   const setRef = useComposedRefs(inputRef, ref);
@@ -489,7 +505,7 @@ export const ComboboxInput = forwardRef<HTMLInputElement, ComboboxInputProps>(fu
   if (!searchable) return null;
 
   const activeId =
-    highlightedIndex >= 0 && highlightedIndex < filteredItems.length
+    !loading && highlightedIndex >= 0 && highlightedIndex < filteredItems.length
       ? getItemId(highlightedIndex)
       : undefined;
 
@@ -575,6 +591,14 @@ export function ComboboxOptions({
   maxHeight = 280,
 }: ComboboxOptionsProps) {
   const { filteredItems, virtualized, loading } = useComboboxContext();
+  const highlightRef = useTravelingHighlight('[data-highlighted="true"]', "--combobox-item-bg-highlighted");
+  // This mounts as the panel opens. Rows that mount later, while filtering or
+  // scrolling, must appear at once.
+  const [entering, setEntering] = useState(true);
+  useEffect(() => {
+    const timer = window.setTimeout(() => setEntering(false), 400);
+    return () => window.clearTimeout(timer);
+  }, []);
 
   if (loading || filteredItems.length === 0) return null;
 
@@ -585,13 +609,17 @@ export function ComboboxOptions({
         estimateSize={estimateSize}
         maxHeight={maxHeight}
         renderItem={children}
+        highlightRef={highlightRef}
+        entering={entering}
       />
     );
   }
 
   return (
     <div
+      ref={highlightRef}
       className="vds-combobox-options"
+      data-entering={entering || undefined}
       style={{ maxBlockSize: maxHeight, overflowY: "auto" }}
     >
       {filteredItems.map((item, index) => children(item, index))}
@@ -604,6 +632,8 @@ interface VirtualOptionsProps {
   estimateSize: number;
   maxHeight: number | string;
   renderItem: (item: ComboboxItemData, index: number) => ReactNode;
+  highlightRef: Ref<HTMLDivElement>;
+  entering: boolean;
 }
 
 function VirtualOptions({
@@ -611,8 +641,11 @@ function VirtualOptions({
   estimateSize,
   maxHeight,
   renderItem,
+  highlightRef,
+  entering,
 }: VirtualOptionsProps) {
   const scrollRef = useRef<HTMLDivElement | null>(null);
+  const setRef = useComposedRefs(scrollRef, highlightRef);
   const virtualizer = useComboboxVirtualizer({
     count: items.length,
     scrollRef,
@@ -631,8 +664,9 @@ function VirtualOptions({
 
   return (
     <div
-      ref={scrollRef}
+      ref={setRef}
       className="vds-combobox-options"
+      data-entering={entering || undefined}
       style={{ maxBlockSize: maxHeight, overflowY: "auto", position: "relative" }}
     >
       <div style={{ blockSize: totalSize, position: "relative" }}>
@@ -731,6 +765,8 @@ export const ComboboxItem = forwardRef<HTMLDivElement, ComboboxItemProps>(functi
       role="option"
       aria-selected={selected}
       aria-disabled={itemDisabled || undefined}
+      aria-setsize={virtualized && index >= 0 ? filteredItems.length : undefined}
+      aria-posinset={virtualized && index >= 0 ? index + 1 : undefined}
       className={cn("vds-combobox-item", className)}
       data-highlighted={highlighted ? "true" : undefined}
       onPointerDown={(e) => {

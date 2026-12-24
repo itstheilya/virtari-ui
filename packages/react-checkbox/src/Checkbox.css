@@ -4,34 +4,18 @@
 @import "./CheckboxCard.css";
 @import "./PillCheckbox.css";
 
-@keyframes vds-control-pop {
-  0%   { scale: 0.86; }
-  62%  { scale: 1.12; }
-  100% { scale: 1; }
-}
+@keyframes vds-control-pop { from { scale: 0.86; } }
 
-@keyframes vds-check-bounce-in {
-  0%   { opacity: 0; scale: 0.15; rotate: -14deg; }
-  40%  { opacity: 1; scale: 1.28; rotate: 6deg; }
-  68%  { scale: 0.91; rotate: -1deg; }
-  100% { scale: 1; rotate: 0deg; }
-}
-
-@keyframes vds-indeterminate-slide-in {
-  0%   { opacity: 0; scale: 0.4 1; translate: -30% 0; }
-  55%  { opacity: 1; scale: 1.1 1; translate: 0 0; }
-  80%  { scale: 0.95 1; }
-  100% { scale: 1; }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  @keyframes vds-control-pop        { 0% { scale: 0.86; } 100% { scale: 1; } }
-  @keyframes vds-check-bounce-in    { 0% { opacity: 0; } 100% { opacity: 1; scale: 1; rotate: 0deg; } }
-  @keyframes vds-indeterminate-slide-in { 0% { opacity: 0; } 100% { opacity: 1; } }
-}
+/* The mark is uncovered from its first stroke to its last, as if drawn. */
+@keyframes vds-check-draw { from { clip-path: inset(-10% 100% -10% -10%); } to { clip-path: inset(-10%); } }
+@keyframes vds-check-land { from { scale: 0.6; } }
+@keyframes vds-dash-draw { from { scale: 0 1; } }
+/* Keeps the indicator mounted while its mark leaves. */
+@keyframes vds-check-leave { to { opacity: 0; } }
 
 @layer design-system.components {
   .vds-checkbox {
+    position: relative;
     box-sizing: border-box;
     display: inline-flex;
     align-items: center;
@@ -50,9 +34,23 @@
       background-color var(--checkbox-transition-duration) var(--checkbox-transition-easing),
       border-color var(--checkbox-transition-duration) var(--checkbox-transition-easing),
       box-shadow 180ms ease-out,
-      scale 180ms var(--vds-ease-spring);
+      scale var(--vds-spring-press-duration, 300ms) var(--vds-spring-press, ease-out);
     @media (prefers-reduced-motion: reduce) { transition-duration: 0s;
     }
+  }
+
+  /* The press area reaches the minimum target even when the control is smaller. */
+  .vds-checkbox::before {
+    content: "";
+    position: absolute;
+    inset-block-start: 50%;
+    inset-inline-start: 50%;
+    inline-size: max(100%, var(--vds-target-min, 1.5rem));
+    block-size: max(100%, var(--vds-target-min, 1.5rem));
+    translate: -50% -50%;
+  }
+  .vds-checkbox:dir(rtl)::before {
+    translate: 50% -50%;
   }
 
   /* ── Active press ── */
@@ -72,7 +70,7 @@
   .vds-checkbox[data-state="indeterminate"] {
     background-color: var(--checkbox-bg-checked);
     border-color: var(--checkbox-border-color-checked);
-    animation: vds-control-pop 300ms var(--vds-ease-spring);
+    animation: vds-control-pop var(--vds-spring-press-duration, 300ms) var(--vds-spring-press, ease-out);
   }
 
   .vds-checkbox[data-state="checked"]:hover:not(:disabled),
@@ -104,10 +102,16 @@
     line-height: 1;
     inline-size: 100%;
     block-size: 100%;
+
+    &[data-state="unchecked"] {
+      animation: vds-check-leave 110ms var(--vds-ease-out, ease-out) forwards;
+    }
   }
 
+  /* While leaving, `display` waits for the fade so the right mark goes out. */
   .vds-checkbox-glyph {
     display: none;
+    transition: display 110ms allow-discrete;
     align-items: center;
     justify-content: center;
     inline-size: 100%;
@@ -126,18 +130,22 @@
 
   .vds-checkbox[data-state="checked"] .vds-checkbox-glyph--checked {
     display: flex;
-    animation: vds-check-bounce-in 340ms var(--vds-ease-spring);
+    animation:
+      vds-check-draw 220ms var(--vds-ease-swift, ease-out),
+      vds-check-land var(--vds-spring-press-duration, 300ms) var(--vds-spring-press, ease-out);
   }
 
   .vds-checkbox[data-state="indeterminate"] .vds-checkbox-glyph--indeterminate {
     display: flex;
-    animation: vds-indeterminate-slide-in 300ms var(--vds-ease-spring);
+    animation: vds-dash-draw var(--vds-spring-press-duration, 300ms) var(--vds-spring-press, ease-out);
+    transition: none;
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
   .vds-checkbox:active:not(:disabled) { scale: 1; transition: none; }
-  .vds-checkbox[data-state], .vds-checkbox .vds-checkbox-glyph { animation: none; }
+  .vds-checkbox[data-state], .vds-checkbox .vds-checkbox-glyph, .vds-checkbox .vds-checkbox-indicator { animation: none; }
+  .vds-checkbox .vds-checkbox-glyph { transition: none; }
 }
 
 @media (forced-colors: active) {

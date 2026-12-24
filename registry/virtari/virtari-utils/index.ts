@@ -11,3 +11,18 @@ export {
   type ParsedCombo,
   type UseHotkeyOptions,
 } from "./useHotkey";
+export {
+  SPRINGS,
+  stepSpring,
+  rubberBand,
+  animateFrames,
+  prefersReducedMotion,
+  type Spring,
+  type SpringConfig,
+} from "./spring";
+export { useLiquidPress, type LiquidPressOptions } from "./useLiquidPress";
+export { createTravel, type Travel, type TravelBox, type TravelFrame } from "./travel";
+export { dragSelection, type DragSelectionOptions } from "./dragSelection";
+export { bindListMotion, type ListMotionOptions } from "./listMotion";
+export { useFailedCheckShake } from "./useFailedCheckShake";
+export { useTravelingHighlight } from "./useTravelingHighlight";

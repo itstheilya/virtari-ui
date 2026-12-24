@@ -22,10 +22,10 @@
     --bottom-nav-z-index: var(--vds-z-banner, 1200);
 
     /* Surface */
-    --bottom-nav-background: var(--vds-surface-bg, var(--vds-color-surface, #fff));
-    --bottom-nav-border-color: var(--vds-surface-border, var(--vds-color-border-muted, #e5e7eb));
+    --bottom-nav-background: var(--vds-navigation-bg, var(--vds-color-surface, #fff));
+    --bottom-nav-border-color: var(--vds-navigation-border, var(--vds-color-border-muted, #e5e7eb));
     --bottom-nav-border-block-start-width: 1px;
-    --bottom-nav-shadow: var(--vds-surface-shadow, var(--vds-shadow-none, 0 0 0 0 transparent));
+    --bottom-nav-shadow: var(--vds-navigation-shadow, var(--vds-shadow-none, 0 0 0 0 transparent));
 
     /* ── Radius nesting host ──
      * The bar draws the corner; items, the FAB and the sliding indicator are
@@ -44,8 +44,8 @@
     --bottom-nav-font-weight: var(--vds-font-weight-medium, 500);
 
     /* Motion */
-    --bottom-nav-transition-duration: var(--vds-duration-normal, 200ms);
-    --bottom-nav-transition-easing: var(--vds-ease-out, cubic-bezier(0, 0, 0.2, 1));
+    --bottom-nav-transition-duration: var(--vds-duration-slower, 400ms);
+    --bottom-nav-transition-easing: var(--vds-ease-fluid, cubic-bezier(0.22, 1, 0.36, 1));
     --bottom-nav-hide-translate: calc(100% + var(--bottom-nav-safe-area));
 
     /* Sliding indicator (material / underline).

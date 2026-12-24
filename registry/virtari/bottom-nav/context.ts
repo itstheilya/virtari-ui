@@ -30,6 +30,8 @@ export function matchesCurrent(
   strategy: BottomNavMatchStrategy,
 ): boolean {
   if (!href || !currentPath) return false;
-  if (strategy === "startsWith") return currentPath.startsWith(href);
-  return currentPath === href;
+  if (currentPath === href) return true;
+  // The root path prefixes every route, so it only matches exactly.
+  if (strategy === "exact" || href === "/") return false;
+  return currentPath.startsWith(href.endsWith("/") ? href : `${href}/`);
 }

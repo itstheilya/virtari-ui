@@ -15,7 +15,12 @@ function App() {
   const [report, setReport] = useState('Checking package…');
   const [panel, setPanel] = useState('b');
   useEffect(() => { void (async () => {
-    await document.fonts.ready; await pause();
+    // Fonts load only after first layout and then resize the triggers, so
+    // measure once they have arrived and the indicator has settled.
+    for (let i = 0; i < 40; i++) {
+      await document.fonts.ready; await pause();
+      if (document.fonts.status === 'loaded' && !document.getAnimations().length) break;
+    }
     const lines: string[] = [];
     const check = (label: string, ok: boolean) => lines.push(`${ok ? 'PASS' : 'FAIL'} ${label}`);
     const close = (a: number, b: number) => Math.abs(a - b) <= 1;
@@ -34,7 +39,7 @@ function App() {
         check(`${label}: multiline content fits`, item.scrollWidth <= item.clientWidth + 1 && itemBox.height >= contentBox.height);
         check(`${label}: label vertically centered`, close(contentBox.top + contentBox.height / 2, itemBox.top + itemBox.height / 2));
         check(`${label}: inset trigger and indicator radii`, close(innerRadius, expected) && close(indicatorRadius, expected));
-        check(`${label}: indicator fills active item`, close(parseFloat(indicator.width), itemBox.width) && close(parseFloat(indicator.height), itemBox.height));
+        check(`${label}: indicator fills active item (${indicator.width} × ${indicator.height} / ${itemBox.width} × ${itemBox.height})`, close(parseFloat(indicator.width), itemBox.width) && close(parseFloat(indicator.height), itemBox.height));
         const tx = styles.direction === 'rtl' ? item.offsetLeft + item.offsetWidth - list.clientWidth : item.offsetLeft;
         check(`${label}: indicator follows active position`, close(parseFloat(styles.getPropertyValue('--tabs-indicator-tx')), tx) && close(parseFloat(styles.getPropertyValue('--tabs-indicator-ty')), item.offsetTop));
         check(`${label}: intrinsic SVG has a reserved icon size`, close(content.querySelector('svg')!.getBoundingClientRect().width, 18));

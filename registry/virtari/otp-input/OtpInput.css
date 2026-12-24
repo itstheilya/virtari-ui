@@ -17,8 +17,72 @@
     }
   }
 
+  .vds-otp-input__cell {
+    position: relative;
+    display: flex;
+    min-inline-size: 0;
+    flex: 0 0 var(--_otp-slot-size);
+  }
+
+  /* The copy that rises into the cell while the input's own text is hidden. */
+  .vds-otp-input__digit {
+    position: absolute;
+    inset: 0;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    font-family: var(--vds-font-sans);
+    font-size: var(--_otp-font-size);
+    font-weight: var(--vds-font-weight-semibold);
+    font-variant-numeric: tabular-nums;
+    line-height: var(--vds-control-line-height, 1.5);
+    color: var(--vds-color-text);
+    pointer-events: none;
+
+    &[data-mask] { -webkit-text-security: disc; }
+  }
+
+  .vds-otp-input__cell[data-filling] {
+    & > .vds-otp-input__slot {
+      color: transparent;
+      -webkit-text-fill-color: transparent;
+    }
+
+    & > .vds-otp-input__digit {
+      --_otp-wait: calc(var(--_otp-turn, 0) * 40ms);
+      display: flex;
+      animation:
+        vds-otp-digit-land var(--vds-spring-press-duration, 300ms) var(--vds-spring-press, ease-out) var(--_otp-wait) both,
+        vds-otp-digit-show 140ms var(--vds-ease-out, ease-out) var(--_otp-wait) both;
+    }
+  }
+
+  @keyframes vds-otp-digit-land { from { translate: 0 0.45em; scale: 0.6; } }
+  @keyframes vds-otp-digit-show { from { opacity: 0; filter: blur(3px); } }
+
+  /* ── Accepted: a hop runs through the cells and leaves them in the success color ── */
+  .vds-otp-input[data-valid] {
+    & .vds-otp-input__cell {
+      animation: vds-otp-pass 460ms var(--vds-ease-in-out, ease-in-out) calc(var(--_otp-index, 0) * 45ms);
+      @media (prefers-reduced-motion: reduce) { animation: none; }
+    }
+
+    & .vds-otp-input__slot:not([aria-invalid="true"]) {
+      border-color: var(--vds-color-success-9);
+      --_field-line: transparent;
+      background-color: color-mix(in oklch, var(--vds-color-success-9) 12%, var(--vds-field-bg, var(--vds-color-surface-field, var(--vds-color-surface))));
+      transition-duration: var(--vds-duration-slow);
+      transition-delay: calc(var(--_otp-index, 0) * 45ms);
+      @media (prefers-reduced-motion: reduce) { transition-delay: 0s; }
+    }
+  }
+
+  @keyframes vds-otp-pass {
+    40% { translate: 0 -0.25rem; }
+  }
+
   .vds-otp-input__slot {
-    box-shadow: var(--vds-field-shadow, none);
+    box-shadow: inset 0 -1px 0 var(--_field-line, var(--vds-field-indicator, transparent)), var(--vds-field-shadow, 0 0 transparent);
     box-sizing: border-box;
     margin: 0;
     padding: 0;
@@ -26,10 +90,10 @@
     inline-size: var(--_otp-slot-size);
     min-block-size: var(--_otp-slot-size);
     min-inline-size: 0;
-    flex: 0 0 var(--_otp-slot-size);
+    flex: 1 1 auto;
     text-align: center;
     font-size: var(--_otp-font-size);
-    font-weight: var(--vds-font-semibold);
+    font-weight: var(--vds-font-weight-semibold);
     font-family: var(--vds-font-sans);
     font-variant-numeric: tabular-nums;
     font-feature-settings: "tnum";
@@ -59,6 +123,7 @@
       /* neutral-10, not border-strong (neutral-8): the resting boundary is now
          neutral-9, so border-strong would make hover *lighter* than rest. */
       border-color: var(--vds-field-border-hover, var(--vds-color-neutral-10));
+      --_field-line: var(--vds-field-indicator-hover, transparent);
       background-color: var(--vds-field-bg, var(--vds-color-surface-field, var(--vds-color-surface)));
     }
 
@@ -66,7 +131,8 @@
       /* Box-shadow ring is deliberate here: adjacent slots sit --_otp-gap
          apart and an outline would collide between them. */
       border-color: var(--vds-color-primary-9);
-      outline: none;
+      outline: var(--vds-focus-ring-width) solid var(--vds-color-ring);
+      outline-offset: -1px;
       box-shadow: 0 0 0 4px var(--vds-color-primary-a4), 0 0 12px 2px var(--vds-color-primary-a2);
       @media (forced-colors: active) {
         outline: 2px solid Highlight;
@@ -77,8 +143,10 @@
 
     &[aria-invalid="true"] {
       border-color: var(--vds-color-danger-9);
+      --_field-line: transparent;
       &:focus-visible {
-        outline: none;
+        outline: var(--vds-focus-ring-width) solid var(--vds-color-ring-error);
+        outline-offset: -1px;
         box-shadow: 0 0 0 4px var(--vds-color-danger-a4), 0 0 12px 2px var(--vds-color-danger-a2);
 
         @media (forced-colors: active) {
@@ -93,8 +161,9 @@
       }
     }
 
-    &[data-filled]:not(:focus-visible):not([aria-invalid="true"]) {
+    &[data-filled]:not(:focus-visible):not([aria-invalid="true"]):where(:not([data-valid] *)) {
       border-color: var(--vds-field-border-hover, var(--vds-color-neutral-10));
+      --_field-line: var(--vds-field-indicator-hover, transparent);
     }
 
     &[data-mask] {

@@ -134,50 +134,66 @@ export function useDataTablePreferences({
 
   const preferences = controlled ? (value ?? {}) : internal;
 
+  /* Two table states can change in one event, so patches build on the latest. */
+  const latestRef = useRef(preferences);
+  latestRef.current = preferences;
+  const onValueChangeRef = useRef(onValueChange);
+  onValueChangeRef.current = onValueChange;
+  const adapterRef = useRef(adapter);
+  adapterRef.current = adapter;
+  /* Saving before the stored state arrives would overwrite it with defaults. */
+  const [loading, setLoading] = useState(() => Boolean(adapter?.load));
+
   const commit = useCallback(
     (next: DataTablePreferenceState) => {
+      latestRef.current = next;
       if (!controlled) setInternal(next);
-      onValueChange?.(next);
+      onValueChangeRef.current?.(next);
     },
-    [controlled, onValueChange],
+    [controlled],
   );
 
   const updatePreferences = useCallback(
     (patch: DataTablePreferenceState) => {
-      commit({ ...preferences, ...patch });
+      commit({ ...latestRef.current, ...patch });
     },
-    [commit, preferences],
+    [commit],
   );
 
   const resetPreferences = useCallback(() => {
     const next = initialRef.current;
-    if (!controlled) setInternal(next);
-    onValueChange?.(next);
+    commit(next);
     clearStorage(storageKey);
-    void adapter?.clear?.();
-  }, [adapter, controlled, onValueChange, storageKey]);
+    void adapterRef.current?.clear?.();
+  }, [commit, storageKey]);
 
+  /* Load once: an inline adapter is a new object on every render. */
   useEffect(() => {
     let active = true;
-    const loaded = adapter?.load?.();
-    if (!loaded) return;
-    Promise.resolve(loaded).then((next) => {
-      if (!active || !next) return;
-      commit({ ...initialRef.current, ...next });
-    });
+    Promise.resolve()
+      .then(() => adapterRef.current?.load?.())
+      .then((next) => {
+        if (active && next) commit({ ...initialRef.current, ...next });
+      })
+      .catch(() => {
+        /* Persistence must never break table interactions. */
+      })
+      .finally(() => {
+        if (active) setLoading(false);
+      });
     return () => {
       active = false;
     };
-  }, [adapter, commit]);
+  }, [commit]);
 
   useEffect(() => {
-    if (!autoSave) return;
+    if (!autoSave || loading) return;
     const id = window.setTimeout(() => {
       writeStorage(storageKey, preferences);
-      void adapter?.save?.(preferences);
+      void adapterRef.current?.save?.(preferences);
     }, debounceMs);
     return () => window.clearTimeout(id);
-  }, [adapter, autoSave, debounceMs, preferences, storageKey]);
+  }, [autoSave, debounceMs, loading, preferences, storageKey]);
 
   const statePairs = useMemo<DataTablePreferenceStatePairs>(
     () => ({

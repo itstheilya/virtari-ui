@@ -53,14 +53,14 @@
     margin: 0;
     color: var(--vds-form-description-color);
     font-size: var(--vds-form-description-size);
-    line-height: var(--vds-line-height-snug, 1.375);
+    line-height: var(--vds-leading-snug, 1.375);
   }
 
   .vds-form-item-message {
     margin: 0;
     color: var(--vds-form-message-color);
     font-size: var(--vds-form-message-size);
-    line-height: var(--vds-line-height-snug, 1.375);
+    line-height: var(--vds-leading-snug, 1.375);
     display: grid;
     grid-template-rows: 0fr;
     transition: grid-template-rows var(--vds-form-feedback-transition-duration)
@@ -92,5 +92,8 @@
   .vds-form-item-message[data-visible] .vds-form-item-message-body {
     opacity: 1;
     transform: translateY(0);
+    transition:
+      opacity var(--vds-duration-normal, 200ms) var(--vds-ease-out, ease-out),
+      transform var(--vds-spring-settle-duration, 300ms) var(--vds-spring-settle, ease-out);
   }
 }

@@ -130,7 +130,7 @@ function activateNeighbor(
     root.querySelectorAll<HTMLButtonElement>(
       '[role="tab"]:not([disabled]):not([data-disabled])',
     ),
-  );
+  ).filter((t) => t.closest(".vds-tabs") === root);
   if (triggers.length === 0) return false;
   const activeIdx = triggers.findIndex(
     (t) => t.getAttribute("data-state") === "active",
@@ -141,6 +141,10 @@ function activateNeighbor(
       ? Math.min(activeIdx + 1, triggers.length - 1)
       : Math.max(activeIdx - 1, 0);
   if (nextIdx === activeIdx) return false;
+  // Triggers select on mousedown; focus alone does nothing in manual mode.
+  triggers[nextIdx].dispatchEvent(
+    new MouseEvent("mousedown", { bubbles: true, cancelable: true, button: 0 }),
+  );
   triggers[nextIdx].click();
   triggers[nextIdx].focus({ preventScroll: true });
   return true;

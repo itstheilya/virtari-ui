@@ -8,6 +8,7 @@ import {
   type DateSegment,
 } from "@react-stately/datepicker";
 import { useLocale } from "@react-aria/i18n";
+import { LocaleScope } from "./locale-scope";
 import { createCalendar, resolveLocale, type CalendarSystem, type DateValue } from "./date-utils";
 import type { DatePickerSize, DatePickerAppearance } from "./context";
 
@@ -45,7 +46,17 @@ export interface DateFieldProps {
   ref?: Ref<HTMLDivElement>;
 }
 
-export const DateField = forwardRef<HTMLDivElement, DateFieldProps>(function DateField({
+export const DateField = forwardRef<HTMLDivElement, DateFieldProps>(
+  function DateField(props, ref) {
+    return (
+      <LocaleScope locale={props.locale}>
+        <DateFieldContent {...props} ref={ref} />
+      </LocaleScope>
+    );
+  },
+);
+
+const DateFieldContent = forwardRef<HTMLDivElement, DateFieldProps>(function DateFieldContent({
   size = "md",
   appearance = "soft",
   invalid,

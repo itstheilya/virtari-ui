@@ -57,6 +57,7 @@ Source: `packages/react-avatar/src/Avatar.tsx`
 export interface AvatarProps
   extends React.ComponentPropsWithoutRef<typeof AvatarPrimitive.Root> {
   src?: string;
+  /** Defaults to `fallback`; pass "" when adjacent text already names the person. */
   alt?: string;
   fallback: string;
   size?: AvatarSize;

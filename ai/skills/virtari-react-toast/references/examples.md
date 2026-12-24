@@ -21,7 +21,7 @@ All documentation sections importing this package (some demonstrate another pack
 - `badge/15` — Accessibility; source `apps/docs/src/pages/BadgePage.tsx` lines 732–761.
 - `color-generator/1` — Build your color system; source `apps/docs/src/pages/ColorGeneratorPage.tsx` lines 151–155.
 - `colors/1` — {copy("Color catalog", "فهرست رنگ‌ها")}; source `apps/docs/src/pages/ColorsPage.tsx` lines 43–62.
-- `data-table-orders/page` — data-table-orders page; source `apps/docs/src/pages/DataTableOrdersPage.tsx` lines 1–490.
+- `data-table-orders/page` — data-table-orders page; source `apps/docs/src/pages/DataTableOrdersPage.tsx` lines 1–491.
 - `data-table/1` — Basic; source `apps/docs/src/pages/DataTablePage.tsx` lines 1087–1092.
 - `data-table/2` — Excel-like resize; source `apps/docs/src/pages/DataTablePage.tsx` lines 1093–1098.
 - `data-table/3` — Virtualized 10,000 rows; source `apps/docs/src/pages/DataTablePage.tsx` lines 1099–1104.
@@ -40,8 +40,8 @@ All documentation sections importing this package (some demonstrate another pack
 - `data-table/16` — Cell primitives library; source `apps/docs/src/pages/DataTablePage.tsx` lines 1177–1182.
 - `data-table/17` — Filter drawer (advanced); source `apps/docs/src/pages/DataTablePage.tsx` lines 1183–1188.
 - `data-table/18` — Customize view drawer; source `apps/docs/src/pages/DataTablePage.tsx` lines 1189–1194.
-- `data-table-products/page` — data-table-products page; source `apps/docs/src/pages/DataTableProductsPage.tsx` lines 1–454.
-- `data-table-users/page` — data-table-users page; source `apps/docs/src/pages/DataTableUsersPage.tsx` lines 1–1553.
+- `data-table-products/page` — data-table-products page; source `apps/docs/src/pages/DataTableProductsPage.tsx` lines 1–455.
+- `data-table-users/page` — data-table-users page; source `apps/docs/src/pages/DataTableUsersPage.tsx` lines 1–1554.
 - `flow/1` — Virtari React Flow; source `apps/docs/src/pages/FlowPage.tsx` lines 781–796.
 - `flow/2` — Workflow Builder; source `apps/docs/src/pages/FlowPage.tsx` lines 798–803.
 - `flow/3` — Layered Layout; source `apps/docs/src/pages/FlowPage.tsx` lines 805–810.

@@ -121,6 +121,8 @@ export interface ButtonGroupContextValue {
   variant?: ButtonVariant;
   size?: ButtonSize;
   disabled?: boolean;
+  /** Members share one body, so the group moves instead of each button. */
+  attached?: boolean;
 }
 ```
 

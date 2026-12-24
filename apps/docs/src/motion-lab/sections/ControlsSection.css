@@ -1,0 +1,24 @@
+@import "@virtari-packages/react-form/styles";
+@import "@virtari-packages/react-tag-input/styles";
+@import "@virtari-packages/react-color-picker/styles";
+
+/* A plain panel over the stage's shapes, so fields sit on a surface. */
+.lab-controls-panel {
+  box-sizing: border-box;
+  display: grid;
+  gap: 16px;
+  inline-size: min(100%, 340px);
+  padding: 20px;
+  border-radius: 20px;
+  background: var(--vds-surface-bg);
+  -webkit-backdrop-filter: var(--vds-surface-backdrop, none);
+  backdrop-filter: var(--vds-surface-backdrop, none);
+  box-shadow: var(--vds-surface-shadow);
+}
+.lab-controls-panel--fit { inline-size: min(100%, 320px); padding: 8px; }
+.lab-controls-row { display: flex; align-items: center; justify-content: space-between; gap: 16px; font-size: 14px; }
+.lab-controls-row--start { justify-content: flex-start; flex-wrap: wrap; }
+.lab-controls-stack { display: grid; gap: 12px; }
+.lab-controls-status { min-block-size: 20px; font-size: 13px; color: var(--vds-color-text-muted); }
+/* Room for the value above a held thumb. */
+.lab-controls-slider .lab-controls-stack { gap: 28px; }

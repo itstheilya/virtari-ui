@@ -380,4 +380,13 @@
       stroke-dashoffset: -18;
     }
   }
+
+  @media (prefers-reduced-motion: reduce) {
+    .vds-flow *,
+    .vds-flow *::before,
+    .vds-flow *::after {
+      transition: none;
+      animation: none;
+    }
+  }
 }

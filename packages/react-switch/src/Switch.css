@@ -62,7 +62,8 @@
     }
 
     &:focus-visible {
-      outline: none;
+      outline: var(--vds-focus-ring-width) solid var(--vds-color-ring);
+      outline-offset: var(--vds-focus-ring-offset);
       box-shadow: 0 0 0 4px var(--vds-color-primary-a4), 0 0 12px 2px var(--vds-color-primary-a2);
       @media (forced-colors: active) {
         outline: 2px solid Highlight;
@@ -105,6 +106,20 @@
     }
   }
 
+  /* The press area reaches the minimum target even when the control is smaller. */
+  .vds-switch::before {
+    content: "";
+    position: absolute;
+    inset-block-start: 50%;
+    inset-inline-start: 50%;
+    inline-size: max(100%, var(--vds-target-min, 1.5rem));
+    block-size: max(100%, var(--vds-target-min, 1.5rem));
+    translate: -50% -50%;
+  }
+  .vds-switch:dir(rtl)::before {
+    translate: 50% -50%;
+  }
+
   .vds-switch-thumb {
     display: block;
     position: absolute;
@@ -115,7 +130,9 @@
     box-shadow: var(--vds-shadow-sm);
     inline-size: var(--_switch-thumb-size);
     block-size: var(--_switch-thumb-size);
-    transition: translate var(--vds-duration-normal) var(--vds-ease-spring);
+    transition:
+      translate var(--vds-spring-slide-duration, 300ms) var(--vds-spring-slide, ease-out),
+      scale var(--vds-spring-press-duration, 300ms) var(--vds-spring-press, ease-out);
     translate: var(--_switch-thumb-translate) -50%;
     pointer-events: none;
 
@@ -131,8 +148,29 @@
       translate: var(--_switch-thumb-checked-translate) -50%;
     }
 
+    /* The deeper shadow of a lifted knob, faded in so no shadow is animated. */
+    &::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      box-shadow: var(--vds-shadow-md);
+      opacity: 0;
+      transition: opacity var(--vds-duration-normal) var(--vds-ease-out);
+      @media (forced-colors: active) { display: none; }
+    }
+
+    /* Held, the knob lifts off the track and widens. */
+    .vds-switch:is(:active, [data-dragging]):not(:disabled) > & {
+      scale: 1.26 1.12;
+      @media (prefers-reduced-motion: reduce) { scale: 1; }
+
+      &::after { opacity: 1; }
+    }
+
     .vds-switch[data-dragging] > & {
-      transition: none;
+      transition: scale var(--vds-spring-press-duration, 300ms) var(--vds-spring-press, ease-out);
+      @media (prefers-reduced-motion: reduce) { transition: none; }
     }
   }
 }

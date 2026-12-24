@@ -111,6 +111,7 @@ function FloatingToolbarButton({
           size="xs"
           className="vds-editor-floating-button"
           aria-label={label}
+          aria-pressed={active}
           onMouseDown={(event) => event.preventDefault()}
           onClick={onClick}
         >
@@ -487,6 +488,7 @@ export function EditorFloatingToolbar({
           <div className="vds-editor-floating-link-row">
             <Input
               ref={linkInputRef}
+              aria-label="Link URL"
               inputSize="xs"
               className="vds-editor-floating-link-input"
               value={linkValue}

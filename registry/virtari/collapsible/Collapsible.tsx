@@ -1,6 +1,7 @@
-import { cn } from "../../lib/utils";
+import { cn, useComposedRefs } from "../../lib/utils";
 import type { ComponentRef, Ref } from "react";
 import * as CollapsiblePrimitive from "../../lib/primitives/collapsible";
+import { useHeightHandoff } from "./useHeightHandoff";
 
 /* ── Collapsible ── */
 export const Collapsible = CollapsiblePrimitive.Root;
@@ -15,9 +16,10 @@ export interface CollapsibleContentProps
 }
 
 export function CollapsibleContent({ className, ref, ...props }: CollapsibleContentProps) {
+  const composedRef = useComposedRefs(ref, useHeightHandoff<HTMLDivElement>());
   return (
     <CollapsiblePrimitive.Content
-      ref={ref}
+      ref={composedRef}
       className={cn("vds-collapsible-content", className)}
       {...props}
     />

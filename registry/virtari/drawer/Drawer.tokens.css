@@ -29,13 +29,18 @@
       color-mix(in oklch, var(--drawer-surface), white 4%),
       var(--drawer-surface)
     );
-    --drawer-header-surface: var(--vds-color-surface-sunken, #f9fafb);
+    /* Lets the glass through, and stays solid in every other surface style. */
+    --drawer-header-surface: color-mix(
+      in oklch,
+      var(--vds-color-surface-sunken, #f9fafb) calc(100% - var(--_vds-surface-glass, 0) * 65%),
+      transparent
+    );
     --drawer-footer-background: linear-gradient(
       180deg,
       color-mix(in oklch, var(--drawer-surface), transparent 8%),
       color-mix(in oklch, var(--drawer-surface), black 2%)
     );
-    --drawer-border-color: var(--vds-surface-border, var(--vds-color-border-muted, #e5e7eb));
+    --drawer-border-color: var(--vds-overlay-border, var(--vds-color-border-muted, #e5e7eb));
     --drawer-section-border: 1px solid var(--drawer-border-color);
 
     /* Typography */
