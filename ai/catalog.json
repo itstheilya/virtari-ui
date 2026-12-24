@@ -165341,13 +165341,14 @@
         "react-code"
       ],
       "sourceId": "apps/docs/src/pages/ChartsPage.tsx",
-      "startLine": 8,
-      "endLine": 17,
-      "code": "<Section\n        title=\"All charts\"\n        description=\"Point at a mark, use the arrow keys, or press a legend item to hide a series. The table button in each card shows the same data as text.\"\n      >\n        <div className=\"docs-chart-grid\">\n          {CHART_DEMOS.map((demo) => (\n            <div key={demo.id} id={`chart-${demo.id}`} data-wide={demo.wide || undefined}>{demo.render()}</div>\n          ))}\n        </div>\n      </Section>",
+      "startLine": 11,
+      "endLine": 20,
+      "code": "<Section\n          title=\"All charts\"\n          description=\"Point at a mark, use the arrow keys, or press a legend item to hide a series. The table button in each card shows the same data as text.\"\n        >\n          <div className=\"docs-chart-grid\">\n            {CHART_DEMOS.map((demo) => (\n              <div key={demo.id} id={`chart-${demo.id}`} data-wide={demo.wide || undefined}>{demo.render()}</div>\n            ))}\n          </div>\n        </Section>",
       "imports": [
         "import { CodeBlock as VirtariCodeBlock } from \"@virtari-packages/react-code\";",
         "import { CHART_DEMOS } from \"../components/ChartGallery\";",
-        "import { Section } from \"../components\";"
+        "import { Section } from \"../components\";",
+        "import { PreviewPage } from \"../components/Section\";"
       ]
     },
     {
@@ -165358,13 +165359,14 @@
         "react-code"
       ],
       "sourceId": "apps/docs/src/pages/ChartsPage.tsx",
-      "startLine": 19,
-      "endLine": 43,
+      "startLine": 23,
+      "endLine": 47,
       "code": "<Section title=\"Usage\" description=\"Pass rows and name the fields to draw. Colors, legend, tooltip, table and motion come with the chart.\">\n        <VirtariCodeBlock\n          language=\"tsx\"\n          code={`import { ChartCard, LineChart } from \"@virtari-packages/react-charts\";\nimport \"@virtari-packages/react-charts/styles\";\n\nconst rows = [\n  { month: \"Jan\", revenue: 42100, previous: 36400 },\n  { month: \"Feb\", revenue: 45800, previous: 38100 },\n];\n\n<ChartCard title=\"Revenue\" value={87900} change={0.18} format={{ currency: \"USD\" }}>\n  <LineChart\n    data={rows}\n    x=\"month\"\n    series={[\n      { key: \"revenue\", label: \"This year\" },\n      { key: \"previous\", label: \"Last year\", color: \"neutral\", dashed: true },\n    ]}\n    format={{ currency: \"USD\", notation: \"compact\" }}\n    measure\n  />\n</ChartCard>`}\n        />\n      </Section>",
       "imports": [
         "import { CodeBlock as VirtariCodeBlock } from \"@virtari-packages/react-code\";",
         "import { CHART_DEMOS } from \"../components/ChartGallery\";",
-        "import { Section } from \"../components\";"
+        "import { Section } from \"../components\";",
+        "import { PreviewPage } from \"../components/Section\";"
       ]
     },
     {
@@ -177500,8 +177502,8 @@
     },
     {
       "id": "apps/docs/src/pages/ChartsPage.tsx",
-      "sha256": "eaba86d0a872dadaf627839f83b081e684a2ed39e2315b63ab221ade07c44d1a",
-      "bytes": 1538,
+      "sha256": "691adc6b1b10a6e5c63572a6d59984dc324243bffca29cc2a6b991178dcb4ad6",
+      "bytes": 1750,
       "kind": "tsx"
     },
     {
@@ -177949,6 +177951,12 @@
       "kind": "ts"
     },
     {
+      "id": "apps/docs/src/site/ChartSpecimen.tsx",
+      "sha256": "7b374834f7592c87e48dd4910ebca515a3f59b1a6697c6756131833dc97d36a2",
+      "bytes": 917,
+      "kind": "tsx"
+    },
+    {
       "id": "apps/docs/src/site/ComponentsPage.tsx",
       "sha256": "d077b2cf5a7a55c85a932bf0ffe0374de71a82060f7bc655e5e4a28c8c0850e4",
       "bytes": 1825,
@@ -178016,7 +178024,7 @@
     },
     {
       "id": "apps/docs/src/site/catalog.ts",
-      "sha256": "20e2cdcb7dc35b89c9c22ecb49a8279b7516b09e3f7bed60cec53b8fe0ffec8f",
+      "sha256": "0cfc328af5bbd0a2277ef054ae8f8f76ff973c1742f35bdbd1d8734988e7b628",
       "bytes": 765,
       "kind": "ts"
     },
@@ -178028,8 +178036,8 @@
     },
     {
       "id": "apps/docs/src/site/specimens.tsx",
-      "sha256": "96c58d6f6a241fcebb4634ac5b8bb22919dfb9c694e95462dffe885cb235210d",
-      "bytes": 27871,
+      "sha256": "9e286f7df02fcee53d1fad6efab7745b90998405f2c2c20011825e06ea090175",
+      "bytes": 28124,
       "kind": "tsx"
     },
     {
@@ -178088,8 +178096,8 @@
     },
     {
       "id": "apps/docs/src/styles/site.css",
-      "sha256": "ea4ea3cf032a3ff09500260a8ebd7fd92806a3826f07d5fc2df57d4596df1335",
-      "bytes": 23374,
+      "sha256": "18a2674c4bc2691c8574e0106aa94e2bf26f7c1fe574c2f21eacf8d3d075ffab",
+      "bytes": 23411,
       "kind": "css"
     },
     {
