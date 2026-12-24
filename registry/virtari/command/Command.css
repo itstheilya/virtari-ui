@@ -12,6 +12,15 @@
     --dialog-width: var(--command-dialog-width);
   }
 
+  /* Opened many times a day, so it is in place sooner than a dialog. */
+  .vds-dialog-content.vds-command-dialog[data-animation="scale"] {
+    --dialog-enter-duration: var(--vds-spring-slide-duration, 330ms);
+    --dialog-enter-ease: var(--vds-spring-slide, cubic-bezier(0.32, 0.72, 0, 1));
+    --dialog-enter-scale: 0.96;
+    --dialog-fade-duration: calc(var(--vds-duration-fast, 100ms) * 1.2);
+    --dialog-exit-duration: calc(var(--vds-duration-fast, 100ms) * 1.2);
+  }
+
   .vds-dialog-content.vds-command-dialog:not(:has(> .vds-dialog-header)):not(
       :has(> .vds-dialog-body)
     ) {
@@ -27,10 +36,12 @@
   .vds-command {
     display: flex;
     flex-direction: column;
+    --vds-control-backdrop: none;
     background-color: var(--vds-command-bg);
     -webkit-backdrop-filter: var(--vds-overlay-backdrop, none);
     backdrop-filter: var(--vds-overlay-backdrop, none);
     border-radius: var(--vds-command-radius);
+    box-shadow: var(--vds-surface-rim, 0 0 0 0 transparent);
     overflow: hidden;
   }
 
@@ -44,6 +55,7 @@
     border-radius: var(--vds-radius-flush);
     /* The dialog around it is already the surface, and already glass. */
     background-color: transparent;
+    box-shadow: none;
     -webkit-backdrop-filter: none;
     backdrop-filter: none;
   }
@@ -87,11 +99,11 @@
   .vds-command-dialog .vds-command-list {
     box-sizing: border-box;
     block-size: calc(var(--cmdk-list-height, 0px) + 2 * var(--vds-command-list-padding));
-    transition: block-size calc(var(--vds-duration-fast, 100ms) * 2.4) var(--vds-ease-swift, ease-out);
+    transition: block-size var(--vds-duration-normal, 200ms) var(--vds-ease-swift, ease-out);
   }
 
   @keyframes vds-command-item-in {
-    from { opacity: 0; filter: blur(4px); }
+    from { opacity: 0; filter: blur(3px); }
   }
 
   /* Results come into focus one after another as the palette opens, never while
@@ -106,8 +118,8 @@
     & :is(.vds-command-group, .vds-command-item):nth-child(6) { --_command-order: 5; }
 
     & :is([cmdk-group-heading], .vds-command-item, .vds-command-separator) {
-      animation: vds-command-item-in calc(var(--vds-duration-fast, 100ms) * 1.6) var(--vds-ease-swift, ease-out) backwards;
-      animation-delay: calc(var(--vds-duration-fast, 100ms) * (0.4 + 0.14 * var(--_command-order, 6)));
+      animation: vds-command-item-in calc(var(--vds-duration-fast, 100ms) * 1.2) var(--vds-ease-swift, ease-out) backwards;
+      animation-delay: calc(var(--vds-duration-fast, 100ms) * (0.12 * var(--_command-order, 6)));
     }
   }
 
@@ -132,7 +144,7 @@
   .vds-command-list[data-highlight="travel"]::before {
     transition:
       opacity var(--vds-duration-fast, 100ms) ease-out,
-      translate var(--vds-spring-quick-duration, 250ms) var(--vds-spring-quick, ease-out);
+      translate var(--vds-spring-quick-duration, 190ms) var(--vds-spring-quick, ease-out);
   }
 
   /* Group */

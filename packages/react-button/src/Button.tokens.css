@@ -30,7 +30,27 @@
     --button-press-scale: 0.96;
     --button-hover-scale: 1.02;
     --button-press-transition: scale var(--vds-spring-press-duration, 300ms) var(--vds-spring-press, ease-out);
-    --button-light: var(--vds-press-light, color-mix(in oklch, currentColor 16%, transparent));
+    --button-press-in: scale var(--vds-spring-quick-duration, 190ms) var(--vds-spring-quick, ease-out);
+
+    /* ── Glass ──
+     * Liquid style only. --button-lit is 0% in every other style, so each
+     * mix below then resolves to the plain look. */
+    --button-fill: var(--vds-control-solid-fill, 100%);
+    --button-lit: calc(100% - var(--vds-control-solid-fill, 100%));
+    /* A filled glass is cast a little deeper, so the light behind it does not
+     * wash out white ink. Warning and contrast stay as they are: their ink can be dark. */
+    --button-sink: 1.1;
+    --button-backdrop: var(--vds-control-backdrop, none);
+    --button-rim: var(--vds-control-rim, 0 0 0 0 transparent);
+    --button-clear: color-mix(in oklch, var(--vds-color-bg, #fff) calc(var(--button-lit) * 5), transparent);
+    /* On glass a press flashes in the button's own hue, then holds at a level
+     * its label can bear (--button-light-hold). */
+    --button-light: color-mix(
+      in oklch,
+      oklch(from var(--button-color-solid) 0.97 calc(c * 0.45) h / 0.6) min(100%, var(--button-lit) * 10),
+      var(--vds-press-light, color-mix(in oklch, currentColor 16%, transparent))
+    );
+    --button-light-hold: calc(100% - var(--button-lit) * 6);
 
     /* ── Focus ── */
     --button-focus-ring-color: var(--vds-color-ring, var(--button-color-solid));
@@ -85,9 +105,9 @@
      * on-solid ink. A generic white hover overlay in dark mode reduces
      * contrast under white labels, so it cannot serve this filled surface.
      * ===================================================================== */
-    --button-bg:             var(--button-color-solid);
-    --button-bg-hover:       var(--button-color-solid-hover);
-    --button-bg-active:      var(--button-color-solid-active);
+    --button-bg: color-mix(in oklch, #000 calc(var(--button-lit) * var(--button-sink)), var(--button-color-solid));
+    --button-bg-hover: color-mix(in oklch, #000 calc(var(--button-lit) * var(--button-sink)), var(--button-color-solid-hover));
+    --button-bg-active: color-mix(in oklch, #000 calc(var(--button-lit) * var(--button-sink)), var(--button-color-solid-active));
     --button-overlay-hover:  transparent;
     --button-overlay-active: transparent;
     --button-text:         var(--button-color-on-solid);
@@ -119,6 +139,7 @@
   }
 
   .vds-button[data-color="warning"] {
+    --button-sink: 0;
     --button-color-solid:        var(--vds-color-warning-solid, #f59e0b);
     --button-color-solid-hover:  var(--vds-color-warning-solid-hover, #d97706);
     --button-color-solid-active: var(
@@ -185,6 +206,7 @@
    * raw steps left (4 / 5) are the hover/active rungs of the muted background,
    * which the neutral family has no role for yet. */
   .vds-button[data-color="contrast"] {
+    --button-sink: 0;
     --button-color-solid:        var(--vds-color-bg-inverse, #0a0a0a);
     --button-color-solid-hover:  var(--vds-color-neutral-11, #262626);
     --button-color-solid-active: oklch(from var(--button-color-solid) calc(l * 0.85) c h);
@@ -207,7 +229,8 @@
    * avoid stacking with the bg swap and muddying the tinted look. */
 
   .vds-button[data-variant="outline"] {
-    --button-bg:            transparent;
+    --button-fill:          min(100%, var(--vds-control-fill, 100%) * 1.2);
+    --button-bg:            var(--button-clear);
     --button-bg-hover:      var(--button-color-bg-hover);
     --button-bg-active:     var(--button-color-bg-active);
     --button-overlay-hover:  transparent;
@@ -221,6 +244,7 @@
   }
 
   .vds-button[data-variant="ghost"] {
+    --button-fill:          min(100%, var(--vds-control-fill, 100%) * 1.2);
     --button-bg:            transparent;
     --button-bg-hover:      var(--button-color-bg-hover);
     --button-bg-active:     var(--button-color-bg-active);
@@ -235,6 +259,7 @@
   }
 
   .vds-button[data-variant="soft"] {
+    --button-fill:          min(100%, var(--vds-control-fill, 100%) * 1.2);
     --button-bg:            var(--button-color-bg);
     --button-bg-hover:      var(--button-color-bg-hover);
     --button-bg-active:     var(--button-color-bg-active);
@@ -265,6 +290,12 @@
     --button-border:        transparent;
     --button-border-hover:  transparent;
     --button-border-active: transparent;
+  }
+
+  /* Pressed glass is denser: its label keeps its contrast under the press light. */
+  .vds-button:is([data-variant="outline"], [data-variant="ghost"], [data-variant="soft"]):active {
+    --button-fill: min(100%, var(--vds-control-fill, 100%) * 1.45);
+    --button-text-active: color-mix(in oklab, var(--vds-color-text) calc(var(--button-lit) * 1.5), var(--button-color-text));
   }
 
   /* Step 11 warning ink loses contrast on the stronger pressed tint.

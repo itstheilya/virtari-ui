@@ -596,7 +596,7 @@ export function ComboboxOptions({
   // scrolling, must appear at once.
   const [entering, setEntering] = useState(true);
   useEffect(() => {
-    const timer = window.setTimeout(() => setEntering(false), 400);
+    const timer = window.setTimeout(() => setEntering(false), 250);
     return () => window.clearTimeout(timer);
   }, []);
 

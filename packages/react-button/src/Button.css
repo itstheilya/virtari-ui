@@ -21,7 +21,7 @@
     padding-block-end: var(--button-padding-block);
 
     /* Optional consumer overlay; built-in states use paired color roles. */
-    background-color: var(--button-bg);
+    background-color: color-mix(in oklch, var(--button-bg) var(--button-fill), transparent);
     background-image: linear-gradient(
       var(--button-overlay, transparent),
       var(--button-overlay, transparent)
@@ -29,6 +29,8 @@
     color: var(--button-text);
     border: var(--button-border-width) solid var(--button-border);
     border-radius: var(--button-radius);
+    -webkit-backdrop-filter: var(--button-backdrop);
+    backdrop-filter: var(--button-backdrop);
 
     font-family: var(--button-font-family);
     font-size: var(--button-font-size);
@@ -55,7 +57,7 @@
 
   /* Interaction states */
   .vds-button:hover:not(:disabled):not([aria-disabled="true"]) {
-    background-color: var(--button-bg-hover);
+    background-color: color-mix(in oklch, var(--button-bg-hover) var(--button-fill), transparent);
     --button-overlay: var(--button-overlay-hover);
     color: var(--button-text-hover);
     border-color: var(--button-border-hover);
@@ -70,12 +72,12 @@
   }
 
   .vds-button:active:not(:disabled):not([aria-disabled="true"]) {
-    background-color: var(--button-bg-active);
+    background-color: color-mix(in oklch, var(--button-bg-active) var(--button-fill), transparent);
     --button-overlay: var(--button-overlay-active);
     color: var(--button-text-active);
     border-color: var(--button-border-active);
     scale: var(--button-press-scale);
-    --button-press-transition: scale var(--vds-spring-press-duration, 300ms) var(--vds-spring-press, ease-out);
+    --button-press-transition: var(--button-press-in);
   }
 
   /* Press light: starts where the pointer landed and spreads as it fades. It is
@@ -87,6 +89,15 @@
     border-radius: inherit;
     overflow: clip;
     pointer-events: none;
+    /* Glass catches light along its top and gives some back at the bottom. The
+       rim sits here because the button's own inset shadow starts inside its border. */
+    background-image: linear-gradient(
+      color-mix(in oklch, #fff calc(var(--button-lit) * 2.4), transparent),
+      transparent 34%,
+      transparent 78%,
+      color-mix(in oklch, #fff calc(var(--button-lit) * 1.2), transparent)
+    );
+    box-shadow: var(--button-rim);
   }
 
   .vds-button-light::before {
@@ -101,20 +112,63 @@
     border-radius: 50%;
     background: radial-gradient(closest-side, var(--button-light), transparent);
     opacity: 0;
+    filter: opacity(100%);
     transition:
-      opacity var(--vds-press-light-out, 420ms) var(--vds-ease-out, ease-out),
-      scale var(--vds-press-light-out, 420ms) var(--vds-ease-swift, ease-out);
+      opacity var(--vds-press-light-out, 320ms) var(--vds-ease-out, ease-out),
+      filter var(--vds-press-light-out, 320ms) var(--vds-ease-out, ease-out),
+      scale var(--vds-press-light-out, 320ms) var(--vds-ease-swift, ease-out);
   }
 
   .vds-button[data-pressed] > .vds-button-light::before {
     opacity: 1;
     scale: 1;
-    transition: opacity var(--vds-press-light-in, 240ms) var(--vds-ease-swift, ease-out);
-    animation: vds-button-light-in var(--vds-press-light-in, 240ms) var(--vds-ease-swift, ease-out);
+    /* Held longer than a tap, the light settles to the hold level. */
+    filter: opacity(var(--button-light-hold));
+    transition:
+      opacity var(--vds-press-light-in, 120ms) var(--vds-ease-swift, ease-out),
+      filter calc(var(--vds-press-light-in, 120ms) * 2) var(--vds-ease-out, ease-out) var(--vds-press-light-in, 120ms);
+    animation: vds-button-light-in var(--vds-press-light-in, 120ms) var(--vds-ease-swift, ease-out);
+  }
+
+  /* The edge nearest the press lights up: light that entered leaves at the rim. */
+  .vds-button-light::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    padding: 1.5px;
+    border-radius: inherit;
+    background: radial-gradient(
+      circle 4rem at var(--vds-press-x, 50%) var(--vds-press-y, 50%),
+      color-mix(in oklch, #fff min(100%, var(--button-lit) * 7), transparent),
+      transparent
+    );
+    mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+    opacity: 0;
+    transition: opacity var(--vds-press-light-out, 320ms) var(--vds-ease-out, ease-out);
+  }
+  .vds-button[data-pressed] > .vds-button-light::after {
+    opacity: 1;
+    transition: opacity var(--vds-press-light-in, 120ms) var(--vds-ease-swift, ease-out);
   }
 
   .vds-button[data-variant="link"] > .vds-button-light {
     display: none;
+  }
+
+  /* Ghost and link show no glass at rest. A ghost turns to glass under the pointer. */
+  .vds-button[data-variant="link"],
+  .vds-button[data-variant="ghost"]:not(:hover, :active) {
+    --button-backdrop: none;
+    --button-rim: 0 0 0 0 transparent;
+  }
+  .vds-button[data-variant="ghost"]:not(:hover, :active) > .vds-button-light,
+  .vds-button:is([data-effect="shine"], [data-effect="candy"]) > .vds-button-light {
+    background-image: none;
+  }
+
+  /* The outline stays whole: its light sits inside the border. */
+  .vds-button[data-variant="outline"] > .vds-button-light {
+    inset: 0;
   }
 
   .vds-button:focus-visible {
@@ -148,8 +202,8 @@
     gap: var(--button-gap);
     min-inline-size: 0;
     transition:
-      opacity var(--vds-duration-normal, 200ms) var(--vds-ease-swift, ease-out),
-      visibility var(--vds-duration-normal, 200ms);
+      opacity var(--vds-duration-fast, 100ms) var(--vds-ease-out, ease-out),
+      visibility var(--vds-duration-fast, 100ms);
   }
 
   .vds-button-label {

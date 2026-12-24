@@ -15,7 +15,7 @@
     padding: var(--_copy-btn-padding);
     border-radius: var(--_copy-btn-radius);
     border: none;
-    background: transparent;
+    background-color: color-mix(in oklch, var(--_copy-btn-bg) var(--vds-control-fill, 100%), transparent);
     color: var(--vds-color-text-muted);
     font-size: var(--_copy-btn-font-size);
     font-family: var(--vds-font-sans);
@@ -25,7 +25,18 @@
       background-color var(--vds-duration-fast) var(--vds-ease-out),
       scale var(--vds-spring-press-duration) var(--vds-spring-press);
 
-    &:active:not(:disabled) { scale: 0.94; }
+    &:active:not(:disabled) {
+      scale: 0.94;
+      transition-duration: var(--vds-duration-fast), var(--vds-duration-fast), var(--vds-spring-quick-duration);
+      transition-timing-function: var(--vds-ease-out), var(--vds-ease-out), var(--vds-spring-quick);
+    }
+
+    /* Ghost turns to glass under the pointer, the other two always are. */
+    &:is([data-variant="outline"], [data-variant="soft"], :hover:not(:disabled)) {
+      -webkit-backdrop-filter: var(--vds-control-backdrop, none);
+      backdrop-filter: var(--vds-control-backdrop, none);
+      box-shadow: var(--vds-control-rim, 0 0 0 0 transparent);
+    }
 
     &:focus-visible {
       outline: 2px solid var(--vds-color-ring);
@@ -41,27 +52,28 @@
 
     &[data-variant="ghost"] {
       &:hover:not(:disabled) {
-        background-color: var(--vds-color-surface-hover);
+        --_copy-btn-bg: var(--vds-color-surface-hover);
         color: var(--vds-color-text);
       }
       &:active:not(:disabled) {
-        background-color: var(--vds-color-surface-active);
+        --_copy-btn-bg: var(--vds-color-surface-active);
       }
     }
 
     &[data-variant="outline"] {
+      --_copy-btn-bg: var(--_copy-btn-clear);
       border: 1px solid var(--vds-color-border);
       &:hover:not(:disabled) {
-        background-color: var(--vds-color-surface-hover);
+        --_copy-btn-bg: var(--vds-color-surface-hover);
         color: var(--vds-color-text);
       }
     }
 
     &[data-variant="soft"] {
-      background-color: var(--vds-color-bg-muted);
+      --_copy-btn-bg: var(--vds-color-bg-muted);
       color: var(--vds-color-text);
       &:hover:not(:disabled) {
-        background-color: var(--vds-color-surface-active);
+        --_copy-btn-bg: var(--vds-color-surface-active);
       }
     }
 
@@ -80,7 +92,7 @@
     inset: 0;
     z-index: -1;
     border-radius: inherit;
-    background: radial-gradient(circle 4rem at var(--vds-press-x, 50%) var(--vds-press-y, 50%), var(--vds-press-light), transparent);
+    background: radial-gradient(circle 4rem at var(--vds-press-x, 50%) var(--vds-press-y, 50%), var(--_copy-btn-light), transparent);
     opacity: 0;
     pointer-events: none;
     transition: opacity var(--vds-press-light-out) var(--vds-ease-out);
@@ -106,7 +118,9 @@
         filter var(--vds-duration-normal) var(--vds-ease-swift);
     }
 
+    /* The old icon leaves twice as fast as the new one comes. */
     & > svg[data-shown="false"] {
+      transition-duration: var(--vds-duration-fast);
       opacity: 0;
       scale: 0.25;
       filter: blur(4px);

@@ -1,0 +1,26 @@
+{
+  "id": "native-core",
+  "category": "foundation",
+  "description": "Provider, theme hooks, Surface, text plumbing, field context and the portal every overlay uses.",
+  "guidance": [
+    "Put one VirtariProvider at the root of the app. It includes GestureHandlerRootView and SafeAreaProvider, so do not add them again.",
+    "Read the theme with useTheme(). Share styles with createStyles((t) => ({ ... })). Change the theme for a region with ThemeScope.",
+    "Draw panels, bars and floating layers with Surface and its role. It follows the surface mode, glass included.",
+    "useReducedMotion() and useDirection() give the resolved settings. Pass the first to springTo and use the second for transforms and gestures.",
+    "To build a control, pass children through controlText(), publish ink and sizes with ContentStyleContext, and read the surrounding field with useFieldControl().",
+    "Portal draws above the page and keeps theme and direction. Overlay from native-primitives is usually what you want."
+  ],
+  "pitfalls": [
+    "A Portal keeps no context except theme, direction and host. A component must provide its own context again inside.",
+    "A native modal route is another window. Put a PortalHost inside it.",
+    "Without glass on the provider, glass and liquid-glass surfaces are drawn solid.",
+    "Hooks outside a provider return the default light theme instead of failing. Overlays do fail, with a message."
+  ],
+  "related": [
+    "native-tokens",
+    "native-glass",
+    "native-primitives",
+    "native-text",
+    "native-color-engine"
+  ]
+}

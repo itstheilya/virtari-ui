@@ -49,6 +49,13 @@
     box-shadow: var(--tabs-trigger-shadow-active);
   }
 
+  /* The item under a dragged selection reads as the checked one. */
+  .vds-segmented-control
+    .vds-tabs-list[data-dragging]
+    .vds-tabs-trigger[data-state="checked"]:not([data-drag-over]) {
+    color: var(--tabs-trigger-color);
+  }
+
   /* When the animated indicator paints the background, suppress the trigger's own */
   .vds-segmented-control
     .vds-tabs-list[data-animated="true"]
@@ -64,7 +71,6 @@
       [data-disabled]
     ) {
     background-color: transparent;
-    color: var(--tabs-trigger-color-active);
   }
 
   /* ── Disabled ─────────────────────────────────────────────────────────── */

@@ -1,0 +1,21 @@
+{
+  "id": "native-toggle",
+  "category": "actions",
+  "description": "A button that stays pressed, such as Bold or Favorite.",
+  "guidance": [
+    "Use pressed and onPressedChange, or defaultPressed. The label must name the thing, not the state: Bold, not Turn bold on.",
+    "variant is default or outline. Sizes run from 2xs to 2xl, and md is 44 points on touch.",
+    "A lone icon makes it square and needs accessibilityLabel. Icons take the control's size and color.",
+    "While on it has a tint and a solid edge in both variants, so the state does not rest on the tint alone.",
+    "It is announced as a toggle button with a checked state on phones, and as a button with aria-pressed in a browser."
+  ],
+  "pitfalls": [
+    "For a setting use native-switch. For one choice of several use SegmentedRadio.",
+    "Do not change the label or swap words between states: the pressed state is already spoken."
+  ],
+  "related": [
+    "native-button",
+    "native-switch",
+    "native-radio-group"
+  ]
+}

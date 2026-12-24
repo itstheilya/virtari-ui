@@ -23,6 +23,8 @@
     color: var(--combobox-trigger-text-color);
 
     background-color: var(--combobox-trigger-bg);
+    -webkit-backdrop-filter: var(--combobox-trigger-backdrop, none);
+    backdrop-filter: var(--combobox-trigger-backdrop, none);
     border: var(--combobox-trigger-border-width) solid var(--combobox-trigger-border-color);
     border-radius: var(--combobox-trigger-radius);
 
@@ -32,9 +34,9 @@
     transition:
       background-color var(--combobox-trigger-transition-duration) var(--combobox-trigger-transition-easing),
       border-color var(--combobox-trigger-transition-duration) var(--combobox-trigger-transition-easing),
-      box-shadow 180ms ease-out,
+      box-shadow calc(var(--vds-duration-fast, 100ms) * 1.2) ease-out,
       color var(--combobox-trigger-transition-duration) var(--combobox-trigger-transition-easing),
-      scale var(--vds-spring-press-duration, 140ms) var(--vds-spring-press, ease-out);
+      scale var(--vds-spring-press-duration, 340ms) var(--vds-spring-press, ease-out);
     @media (prefers-reduced-motion: reduce) {
       transition-duration: 0s;
     }
@@ -63,7 +65,7 @@
 
   .vds-combobox-trigger:active:not(:disabled):not([aria-disabled="true"]) {
     scale: 0.992;
-    transition: scale 60ms var(--combobox-trigger-transition-easing);
+    transition: scale var(--vds-duration-fastest, 50ms) var(--combobox-trigger-transition-easing);
   }
 
   .vds-combobox-trigger:disabled,
@@ -140,7 +142,7 @@
     opacity: var(--combobox-trigger-icon-opacity);
     flex: none;
     transition:
-      transform var(--vds-spring-slide-duration, 200ms) var(--vds-spring-slide, ease-out),
+      transform var(--vds-spring-slide-duration, 330ms) var(--vds-spring-slide, ease-out),
       opacity var(--combobox-trigger-transition-duration) var(--combobox-trigger-transition-easing);
   }
 
@@ -163,7 +165,7 @@
     cursor: pointer;
     appearance: none;
     transition: background-color var(--combobox-trigger-transition-duration) var(--combobox-trigger-transition-easing),
-      box-shadow 180ms ease-out;
+      box-shadow calc(var(--vds-duration-fast, 100ms) * 1.2) ease-out;
     @media (prefers-reduced-motion: reduce) {
       transition-duration: 0s;
     }
@@ -210,6 +212,7 @@
   .vds-combobox-content {
     box-sizing: border-box;
     z-index: var(--combobox-content-z-index);
+    --vds-control-backdrop: none;
     min-inline-size: min(var(--combobox-content-min-inline-size), calc(100vw - 1rem));
     /* Match trigger width when wider */
     inline-size: var(--vds-popover-trigger-width, auto);
@@ -249,14 +252,14 @@
   }
 
   @keyframes vds-combobox-item-in {
-    from { opacity: 0; filter: blur(4px); }
+    from { opacity: 0; filter: blur(3px); }
   }
 
   /* Rows come into focus one after another as the panel opens, never while
      filtering. The delay stops growing at the seventh row. */
   .vds-combobox-options[data-entering] :is(.vds-combobox-item, .vds-combobox-group-heading) {
-    animation: vds-combobox-item-in calc(var(--vds-duration-fast, 100ms) * 1.6) var(--vds-ease-swift, ease-out) backwards;
-    animation-delay: calc(var(--vds-duration-fast, 100ms) * (0.3 + 0.14 * var(--_combobox-order, 6)));
+    animation: vds-combobox-item-in calc(var(--vds-duration-fast, 100ms) * 1.2) var(--vds-ease-swift, ease-out) backwards;
+    animation-delay: calc(var(--vds-duration-fast, 100ms) * (0.12 * var(--_combobox-order, 6)));
   }
 
   .vds-combobox-options[data-entering] :is(.vds-combobox-item, [data-virtual-row]) {
@@ -349,7 +352,7 @@
   .vds-combobox-options[data-highlight="travel"]::before {
     transition:
       opacity var(--vds-duration-fast, 100ms) ease-out,
-      translate var(--vds-spring-quick-duration, 250ms) var(--vds-spring-quick, ease-out);
+      translate var(--vds-spring-quick-duration, 190ms) var(--vds-spring-quick, ease-out);
   }
 
   /* ── Item ── */
@@ -403,7 +406,7 @@
     flex: none;
     transition:
       opacity var(--vds-duration-fast, 100ms) ease-out,
-      scale var(--vds-spring-press-duration, 200ms) var(--vds-spring-press, ease-out);
+      scale var(--vds-spring-press-duration, 340ms) var(--vds-spring-press, ease-out);
 
     @starting-style {
       opacity: 0;

@@ -1,0 +1,20 @@
+{
+  "id": "native-timeline",
+  "category": "display",
+  "description": "Events in order along a line, vertical or horizontal, with status marks, cards, badges and times.",
+  "guidance": [
+    "Compose TimelineItem from TimelineIndicator, TimelineConnector and TimelineContent, with TimelineOppositeContent if you need it. Inside the content use TimelineTitle, TimelineDescription, TimelineMeta, TimelineMedia, TimelineBadge and TimelineTime, or a TimelineCard around them.",
+    "status is complete, active, pending, error or warning. It picks the color, draws a sign in an indicator without children and is spoken. Leave it out for a plain history. tone changes only the color.",
+    "Pass statusLabels on Timeline in the app's language.",
+    "align center and alternate put content on both sides from a window width of 768. On a phone they are drawn like start, with the opposite content above the content.",
+    "A horizontal timeline scrolls, with steps at least 160 points wide.",
+    "Give an item onPress to make all of it one button. It replaces the web's interactive.",
+    "effect pulse, ping and spotlight play for about five seconds and then rest as a still ring. Reduced motion shows the ring at once."
+  ],
+  "pitfalls": [
+    "The parts must be direct children of TimelineItem, and items direct children of Timeline, because the layout reads them by type.",
+    "Do not put buttons inside an item that has onPress. A screen reader reaches only the item.",
+    "A timeline does not work out states or dates. For steps the user moves through use native-stepper."
+  ],
+  "related": ["native-stepper", "native-card", "native-badge"]
+}

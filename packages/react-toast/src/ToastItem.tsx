@@ -482,7 +482,7 @@ export const ToastItem = memo(function ToastItem({
         const to = Math.sign(x) * (node.offsetWidth + 48);
         const time = Math.abs(to - x) / Math.max(Math.abs(velocity), 1.5);
         node.style.setProperty("--vds-toast-swipe-to", `${to}px`);
-        node.style.setProperty("--vds-toast-swipe-duration", `${Math.min(240, Math.max(120, time))}ms`);
+        node.style.setProperty("--vds-toast-swipe-duration", `${Math.min(200, Math.max(120, time))}ms`);
         softClose(x > 0 ? "right" : "left");
       } else {
         springBack(toast.dismissible ? velocity : 0);
@@ -667,6 +667,7 @@ export const ToastItem = memo(function ToastItem({
               className="vds-toast__close"
               aria-label={closeLabel}
               onPointerDown={(e) => e.stopPropagation()}
+              onClick={() => softClose(null)}
             >
               <CloseIcon />
             </ToastPrimitive.Close>

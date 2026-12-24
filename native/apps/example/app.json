@@ -1,0 +1,11 @@
+{
+  "expo": {
+    "name": "Virtari Native",
+    "slug": "virtari-native",
+    "scheme": "virtari-native",
+    "userInterfaceStyle": "automatic",
+    "ios": { "supportsTablet": true, "bundleIdentifier": "com.virtari.native.example" },
+    "android": { "package": "com.virtari.nativeexample" },
+    "web": { "bundler": "metro", "output": "single" }
+  }
+}

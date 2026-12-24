@@ -1,0 +1,25 @@
+{
+  "id": "native-checkbox",
+  "category": "forms",
+  "description": "Independent choices as bare boxes, labeled rows, cards and pills.",
+  "guidance": [
+    "Use CheckboxField for a label with help text and CheckboxCard for a selectable panel. The whole row or card is one checkbox, so any part of it takes the press.",
+    "State is checked, defaultChecked and onCheckedChange. `indeterminate` is for a parent of a partly chosen list, and a press turns it into true.",
+    "CheckboxGroup supplies label, description, error, required and orientation, and passes disabled and the error state down. A checkbox's own disabled or error wins, including disabled={false}. Each checkbox keeps its own value.",
+    "CheckboxCard takes label, description, trailing and badge. Giving it an icon switches it to the centered icon-grid layout; set layout to override that. Put cards side by side in a row and give each style={{ flex: 1 }}.",
+    "PillCheckbox holds PillCheckboxItem children for filters. The check slides in without changing the pill's width, so neighbors do not move. Name the group with accessibilityLabel.",
+    "Name and hint come from the words in label, description, trailing and badge. Set accessibilityLabel or accessibilityHint when those are custom components whose text cannot be read, and translate requiredLabel, which is spoken in place of the asterisk."
+  ],
+  "pitfalls": [
+    "CheckboxGroup.required only marks and announces the group. Check the rule yourself and pass the message as error.",
+    "A bare Checkbox has no visible label. Give it accessibilityLabel or put it in a Field; its 14 to 22 point box gets a finger-sized hit area, so leave space around it.",
+    "There is no name or form serialization on native. Keep the values in state.",
+    "ChoiceRow, ChoiceCard, ChoiceChip and ChoiceGroupFrame are exported for native-radio-group. Use the checkbox and radio components in application code."
+  ],
+  "related": [
+    "native-radio-group",
+    "native-switch",
+    "native-toggle",
+    "native-icons"
+  ]
+}

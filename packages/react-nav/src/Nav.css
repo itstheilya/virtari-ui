@@ -139,21 +139,22 @@
   /* Hover */
   .vds-nav__link:hover,
   .vds-nav__trigger:hover {
-    background-color: var(--item-background-hover);
+    background-color: color-mix(in oklch, var(--item-background-hover) var(--vds-control-fill, 100%), transparent);
     color: var(--item-color-hover);
   }
 
   /* Active / pressed */
   .vds-nav__link:active,
   .vds-nav__trigger:active {
-    background-color: var(--item-background-active);
+    background-color: color-mix(in oklch, var(--item-background-active) var(--vds-control-fill, 100%), transparent);
   }
 
   /* Current page (aria-current="page" OR data-active="true") */
   .vds-nav__link[aria-current="page"],
   .vds-nav__link[data-active="true"],
   .vds-nav__trigger[data-active="true"] {
-    background-color: var(--item-background-current);
+    background-color: color-mix(in oklch, var(--item-background-current) var(--vds-control-fill, 100%), transparent);
+    box-shadow: var(--item-rim);
     color: var(--item-color-current);
     border-color: var(--item-border-color-current);
   }
@@ -195,7 +196,7 @@
     background-color: var(--vds-color-primary-solid, #6366f1);
     scale: 0 1;
     transition:
-      scale var(--vds-spring-settle-duration, 300ms) var(--vds-spring-settle, ease-out),
+      scale var(--vds-spring-quick-duration, 190ms) var(--vds-spring-quick, ease-out),
       opacity var(--item-transition-duration) var(--item-transition-easing);
     opacity: 0;
   }
@@ -241,7 +242,7 @@
     /* Real semantic role. The old `--vds-color-primary-subtle` never existed,
      * so this fell through to `transparent` and the active item lost its
      * background entirely. */
-    background-color: var(--vds-color-primary-bg, #e0e7ff);
+    background-color: color-mix(in oklch, var(--vds-color-primary-bg, #e0e7ff) var(--vds-control-fill, 100%), transparent);
   }
 
   /* ────────────────────────────────
@@ -349,7 +350,7 @@
     transform-origin: bottom;
     opacity: 0;
     transition:
-      transform var(--vds-spring-settle-duration, 300ms) var(--vds-spring-settle, ease-out),
+      transform var(--vds-spring-quick-duration, 190ms) var(--vds-spring-quick, ease-out),
       opacity var(--item-transition-duration) var(--item-transition-easing);
   }
   .vds-nav[data-variant="tab"] .vds-nav__link:hover,
@@ -388,14 +389,14 @@
   .vds-nav[data-variant="lift"] .vds-nav__link:hover,
   .vds-nav[data-variant="lift"] .vds-nav__trigger:hover {
     transform: translateY(-1px);
-    box-shadow: var(--vds-shadow-sm, 0 1px 2px 0 rgb(0 0 0 / 0.05));
-    background-color: var(--vds-color-surface, #fff);
+    box-shadow: var(--vds-control-rim, 0 0 0 0 transparent), var(--vds-shadow-sm, 0 1px 2px 0 rgb(0 0 0 / 0.05));
+    background-color: color-mix(in oklch, var(--vds-color-surface, #fff) var(--vds-control-fill, 100%), transparent);
   }
   .vds-nav[data-variant="lift"] .vds-nav__link[aria-current="page"],
   .vds-nav[data-variant="lift"] .vds-nav__link[data-active="true"],
   .vds-nav[data-variant="lift"] .vds-nav__trigger[data-active="true"] {
-    background-color: var(--vds-color-surface, #fff);
-    box-shadow: var(--vds-shadow-sm, 0 1px 2px 0 rgb(0 0 0 / 0.05));
+    background-color: color-mix(in oklch, var(--vds-color-surface, #fff) var(--vds-control-fill, 100%), transparent);
+    box-shadow: var(--vds-control-rim, 0 0 0 0 transparent), var(--vds-shadow-sm, 0 1px 2px 0 rgb(0 0 0 / 0.05));
     color: var(--vds-color-primary-solid, #6366f1);
   }
 
@@ -574,6 +575,11 @@
     backdrop-filter: var(--vds-overlay-backdrop, none);
   }
 
+  /* The panel is the glass; what lies on it is not blurred again. */
+  :is(.vds-nav__submenu[data-mode="popover"], .vds-nav__mega) > * {
+    --vds-control-backdrop: none;
+  }
+
   .vds-nav__popover-header {
     display: flex;
     align-items: center;
@@ -612,7 +618,7 @@
       vds-nav-cut var(--vds-spring-settle-duration, 300ms) var(--vds-ease-fluid, ease-out);
   }
   :is(.vds-nav__submenu, .vds-nav__mega)[data-motion="morph"] > * {
-    animation: vds-nav-swap var(--submenu-open-duration, 300ms) var(--vds-ease-swift, ease-out);
+    animation: vds-nav-swap var(--vds-duration-normal, 200ms) var(--vds-ease-swift, ease-out);
   }
   :is(.vds-nav__submenu[data-mode="popover"], .vds-nav__mega)[data-state="closed"] {
     pointer-events: none;
@@ -815,7 +821,7 @@
   /* The rail opens up again: what was hidden comes back with the width. */
   .vds-nav[data-collapsed="false"]
     :is(.vds-nav__label, .vds-nav__badge, .vds-nav__kbd, .vds-nav__chevron, .vds-nav__group-label) {
-    animation: vds-nav-unveil var(--vds-duration-slow, 300ms) var(--vds-ease-swift, ease-out);
+    animation: vds-nav-unveil var(--vds-duration-normal, 200ms) var(--vds-ease-swift, ease-out);
   }
   @keyframes vds-nav-unveil {
     from {

@@ -12,6 +12,7 @@
     --alert-padding-block: var(--vds-space-3, 0.75rem);
     --alert-radius: var(--vds-radius-alert, 0.5rem);
     --alert-border-width: 1px;
+    --alert-fill: var(--vds-control-fill, 100%);
 
     /* Typography */
     --alert-font-family: var(--vds-font-sans, ui-sans-serif, system-ui, sans-serif);
@@ -97,6 +98,10 @@
   /* ─────────────────────────────────────────────
    * 3. Solid appearance — emphasis bg + on-color text
    * ───────────────────────────────────────────── */
+  /* Stays solid on glass too: its text has no contrast to give away. The rim shows the glass. */
+  .vds-alert[data-appearance="solid"] {
+    --alert-fill: 100%;
+  }
   .vds-alert[data-appearance="solid"][data-variant="info"] {
     --alert-background: var(--vds-color-info-solid, #06b6d4);
     --alert-border-color: transparent;
@@ -137,7 +142,10 @@
    * 4. Outline appearance — transparent bg + intent border/text
    * ───────────────────────────────────────────── */
   .vds-alert[data-appearance="outline"] {
-    --alert-background: transparent;
+    /* Clear, except on glass: there it takes the share of surface the other
+       alerts give up, or its text would stand on whatever is behind. */
+    --alert-background: color-mix(in oklch, var(--vds-color-surface, #ffffff) calc(100% - var(--vds-control-fill, 100%)), transparent);
+    --alert-fill: 100%;
   }
   .vds-alert[data-appearance="outline"][data-variant="info"] {
     --alert-border-color: var(--vds-color-info-solid, #06b6d4);

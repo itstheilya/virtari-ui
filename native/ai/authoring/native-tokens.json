@@ -1,0 +1,20 @@
+{
+  "id": "native-tokens",
+  "category": "foundation",
+  "description": "The Virtari theme for React Native: color roles, spacing, sizes, radii, type, shadows, layers and spring laws, resolved from the web tokens.",
+  "guidance": [
+    "Applications read it through useTheme() from native-core, which re-exports this package.",
+    "createTheme(options) makes a theme outside React, for example for a navigation library. The same options return the same object.",
+    "Names follow the web: --vds-color-text-muted is color.textMuted, --vds-space-2-5 is space[2.5], --vds-stack-gap is spacing.stackGap.",
+    "size is the touch ramp by default. The compact density brings the web's pointer ramp."
+  ],
+  "pitfalls": [
+    "generated.ts is produced from the web tokens by scripts/build-tokens.mjs. Do not edit it.",
+    "Values are fixed numbers. Changing a web token has no effect here until the file is built again.",
+    "palette is for building tokens, not for application code."
+  ],
+  "related": [
+    "native-core",
+    "native-color-engine"
+  ]
+}

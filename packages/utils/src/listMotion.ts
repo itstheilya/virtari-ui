@@ -56,7 +56,7 @@ export function bindListMotion(list: HTMLElement, { items, container, ghost }: L
     // Nothing stayed: another page or another query, not a change to this list.
     if (before.size > 0 && removed.length === before.size) return;
 
-    const travel = spring(container, "settle", 460);
+    const travel = spring(container, "settle", 350);
     if (Math.abs(from - height) > 1) {
       resizing = container.animate([{ blockSize: `${from}px` }, { blockSize: `${height}px` }], travel);
       resizing.onfinish = () => {

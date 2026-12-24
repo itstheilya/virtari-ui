@@ -13,23 +13,23 @@
   .vds-tree-view-branch {
     display: grid;
     grid-template-rows: 1fr;
-    transition: grid-template-rows var(--vds-spring-settle-duration, 460ms) var(--vds-spring-settle, ease-out);
+    transition: grid-template-rows var(--vds-spring-settle-duration, 350ms) var(--vds-spring-settle, ease-out);
 
     > .vds-tree-view-group {
       min-block-size: 0;
       overflow: hidden;
-      transition: opacity 300ms var(--vds-ease-fluid, ease-out), filter 300ms var(--vds-ease-fluid, ease-out);
+      transition: opacity var(--vds-duration-normal, 200ms) var(--vds-ease-fluid, ease-out), filter var(--vds-duration-normal, 200ms) var(--vds-ease-fluid, ease-out);
     }
   }
   .vds-tree-view-branch[data-state="closed"] {
     grid-template-rows: 0fr;
     pointer-events: none;
-    transition: grid-template-rows var(--vds-spring-quick-duration, 250ms) var(--vds-spring-quick, ease-out);
+    transition: grid-template-rows var(--vds-spring-quick-duration, 190ms) var(--vds-spring-quick, ease-out);
 
     > .vds-tree-view-group {
       opacity: 0;
       filter: blur(2px);
-      transition-duration: 150ms;
+      transition-duration: var(--vds-duration-fast, 100ms);
     }
   }
   @starting-style {
@@ -85,6 +85,7 @@
   /* ── Selected ── */
   .vds-tree-view-item[aria-selected="true"] > .vds-tree-view-row {
     background-color: var(--tree-selected-bg);
+    box-shadow: var(--vds-control-rim, 0 0 0 0 transparent);
     color: var(--tree-selected-color);
   }
 

@@ -63,6 +63,7 @@
   .vds-pagination-prev:dir(rtl) .vds-pagination-chevron { --_pagination-nudge: 2px; }
   .vds-pagination-button:active:not(:disabled) .vds-pagination-chevron {
     translate: var(--_pagination-nudge) 0;
+    transition: translate var(--vds-spring-quick-duration, 190ms) var(--vds-spring-quick, ease-out);
   }
   .vds-pagination-button:hover:not(:disabled) {
     background-color: var(--vds-pagination-button-bg-hover);
@@ -124,6 +125,7 @@
     inline-size: var(--vds-pagination-active-w, 0);
     translate: var(--vds-pagination-active-x, 0) 0;
     background-color: var(--vds-pagination-button-bg-active);
+    box-shadow: var(--vds-control-rim, 0 0 0 0 transparent);
     border-radius: var(--vds-pagination-button-radius);
     pointer-events: none;
   }

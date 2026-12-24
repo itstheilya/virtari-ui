@@ -61,7 +61,7 @@
     text-transform: inherit;
     cursor: pointer;
     overflow: hidden;
-    transition: box-shadow 180ms ease-out;
+    transition: box-shadow var(--vds-duration-fast, 100ms) var(--vds-ease-out, ease-out);
     @media (prefers-reduced-motion: reduce) {
       transition-duration: 0s;
     }
@@ -92,31 +92,27 @@
   }
 
   .vds-slot-counter[data-direction="up"] .vds-slot-counter-current {
-    animation: vds-slot-in-up 260ms cubic-bezier(0.2, 0.7, 0.2, 1) both;
+    animation: vds-slot-in-up var(--vds-spring-settle-duration, 300ms) var(--vds-spring-settle, ease-out), vds-calendar-month-show var(--vds-duration-fast, 100ms) var(--vds-ease-out, ease-out);
   }
   .vds-slot-counter[data-direction="up"] .vds-slot-counter-prev {
-    animation: vds-slot-out-up 260ms cubic-bezier(0.4, 0, 0.8, 0.4) both;
+    animation: vds-slot-out-up 120ms var(--vds-ease-in, ease-in) both;
   }
   .vds-slot-counter[data-direction="down"] .vds-slot-counter-current {
-    animation: vds-slot-in-down 260ms cubic-bezier(0.2, 0.7, 0.2, 1) both;
+    animation: vds-slot-in-down var(--vds-spring-settle-duration, 300ms) var(--vds-spring-settle, ease-out), vds-calendar-month-show var(--vds-duration-fast, 100ms) var(--vds-ease-out, ease-out);
   }
   .vds-slot-counter[data-direction="down"] .vds-slot-counter-prev {
-    animation: vds-slot-out-down 260ms cubic-bezier(0.4, 0, 0.8, 0.4) both;
+    animation: vds-slot-out-down 120ms var(--vds-ease-in, ease-in) both;
   }
 
   @keyframes vds-slot-in-up {
-    from { transform: translateY(85%); opacity: 0; }
-    60%  { opacity: 1; }
-    to   { transform: translateY(0); opacity: 1; }
+    from { transform: translateY(85%); }
   }
   @keyframes vds-slot-out-up {
     from { transform: translateY(0); opacity: 1; }
     to   { transform: translateY(-90%); opacity: 0; }
   }
   @keyframes vds-slot-in-down {
-    from { transform: translateY(-85%); opacity: 0; }
-    60%  { opacity: 1; }
-    to   { transform: translateY(0); opacity: 1; }
+    from { transform: translateY(-85%); }
   }
   @keyframes vds-slot-out-down {
     from { transform: translateY(0); opacity: 1; }
@@ -162,15 +158,15 @@
     transition:
       background-color var(--calendar-transition-duration) var(--calendar-transition-easing),
       color var(--calendar-transition-duration) var(--calendar-transition-easing),
-      scale var(--vds-spring-press-duration, 300ms) var(--vds-spring-press, ease-out),
-      box-shadow 180ms ease-out;
+      scale var(--_give, var(--vds-spring-press-duration, 300ms) var(--vds-spring-press, ease-out)),
+      box-shadow var(--vds-duration-fast, 100ms) var(--vds-ease-out, ease-out);
     @media (prefers-reduced-motion: reduce) {
       transition-duration: 0s;
     }
   }
 
   .vds-calendar-nav:hover:not(:disabled) {
-    background: var(--calendar-nav-bg-hover);
+    background: color-mix(in oklch, var(--calendar-nav-bg-hover) var(--vds-control-fill, 100%), transparent);
     color: var(--calendar-nav-color-hover);
   }
 
@@ -231,7 +227,7 @@
     & > .vds-calendar-month {
       animation:
         vds-calendar-month-in var(--vds-spring-settle-duration, 300ms) var(--vds-spring-settle, ease-out),
-        vds-calendar-month-show 200ms var(--vds-ease-out, ease-out);
+        vds-calendar-month-show 120ms var(--vds-ease-out, ease-out);
       @media (prefers-reduced-motion: reduce) { animation-duration: 0s; }
     }
 
@@ -240,7 +236,7 @@
       inset-block-start: 0;
       inset-inline: 0;
       pointer-events: none;
-      animation: vds-calendar-month-out 140ms var(--vds-ease-in-out, ease-in-out) forwards;
+      animation: vds-calendar-month-out 110ms var(--vds-ease-in-out, ease-in-out) forwards;
     }
   }
 
@@ -278,14 +274,14 @@
     font-size: var(--calendar-cell-font-size);
     font-weight: var(--calendar-cell-font-weight);
     cursor: pointer;
-    transition: box-shadow 180ms ease-out;
+    transition: box-shadow var(--vds-duration-fast, 100ms) var(--vds-ease-out, ease-out);
     @media (prefers-reduced-motion: reduce) {
       transition-duration: 0s;
     }
   }
 
   .vds-calendar-selector-item:hover {
-    background: var(--calendar-cell-bg-hover);
+    background: color-mix(in oklch, var(--calendar-cell-bg-hover) var(--vds-control-fill, 100%), transparent);
   }
 
   .vds-calendar-selector-item:focus-visible {
@@ -361,6 +357,7 @@
        note there. Uses the purpose-built token instead of a raw primitive. */
     border-radius: var(--time-picker-surface-inner-radius);
     background: var(--time-picker-wheel-selection-bg);
+    box-shadow: var(--vds-control-rim, 0 0 0 0 transparent);
     pointer-events: none;
   }
 
@@ -399,26 +396,28 @@
     font-weight: var(--vds-font-weight-medium, 500);
     cursor: pointer;
     transition:
-      background-color var(--date-field-transition-duration) var(--date-field-transition-easing),
-      color var(--date-field-transition-duration) var(--date-field-transition-easing),
-      border-color var(--date-field-transition-duration) var(--date-field-transition-easing),
-      box-shadow 180ms ease-out;
+      background-color var(--date-field-transition-duration, 100ms) var(--date-field-transition-easing, ease-out),
+      color var(--date-field-transition-duration, 100ms) var(--date-field-transition-easing, ease-out),
+      border-color var(--date-field-transition-duration, 100ms) var(--date-field-transition-easing, ease-out),
+      box-shadow var(--vds-duration-fast, 100ms) var(--vds-ease-out, ease-out);
     @media (prefers-reduced-motion: reduce) {
       transition-duration: 0s;
     }
   }
 
   .vds-calendar-year-action--secondary {
-    background: var(--vds-color-bg-subtle, #f3f4f6);
+    background: color-mix(in oklch, var(--vds-color-bg-subtle, #f3f4f6) var(--vds-control-fill, 100%), transparent);
+    box-shadow: var(--vds-control-rim, 0 0 0 0 transparent);
     color: var(--vds-color-text, #111827);
   }
 
   .vds-calendar-year-action--secondary:hover {
-    background: var(--vds-color-bg-muted, #e5e7eb);
+    background: color-mix(in oklch, var(--vds-color-bg-muted, #e5e7eb) var(--vds-control-fill, 100%), transparent);
   }
 
   .vds-calendar-year-action--primary {
     background: var(--vds-color-primary-10, #4f46e5);
+    box-shadow: var(--vds-control-rim, 0 0 0 0 transparent);
     color: var(--vds-color-primary-contrast, #ffffff);
   }
 
@@ -472,8 +471,8 @@
     transition:
       background-color var(--calendar-transition-duration) var(--calendar-transition-easing),
       color var(--calendar-transition-duration) var(--calendar-transition-easing),
-      scale var(--vds-spring-press-duration, 300ms) var(--vds-spring-press, ease-out),
-      box-shadow 180ms ease-out;
+      scale var(--_give, var(--vds-spring-press-duration, 300ms) var(--vds-spring-press, ease-out)),
+      box-shadow var(--vds-duration-fast, 100ms) var(--vds-ease-out, ease-out);
     @media (prefers-reduced-motion: reduce) {
       transition-duration: 0s;
     }
@@ -482,6 +481,7 @@
   .vds-calendar-nav:active:not(:disabled),
   .vds-calendar-cell:active:not([data-disabled]):not([data-unavailable]) {
     scale: 0.88;
+    --_give: var(--vds-spring-quick-duration, 190ms) var(--vds-spring-quick, ease-out);
     @media (prefers-reduced-motion: reduce) { scale: 1; }
   }
 
@@ -490,7 +490,7 @@
   }
 
   .vds-calendar-cell:hover:not([data-disabled]):not([data-unavailable]) {
-    background: var(--calendar-cell-bg-hover);
+    background: color-mix(in oklch, var(--calendar-cell-bg-hover) var(--vds-control-fill, 100%), transparent);
   }
 
   .vds-calendar-cell:focus-visible {
@@ -531,6 +531,11 @@
   .vds-calendar:not(.vds-calendar-range) .vds-calendar-cell[data-selected="true"] {
     background: var(--calendar-cell-selected-bg);
     color: var(--calendar-cell-selected-text);
+  }
+
+  .vds-calendar-selector-item[data-selected="true"]:not(:focus-visible),
+  .vds-calendar-cell[data-selected="true"]:not(:focus-visible) {
+    box-shadow: var(--vds-control-rim, 0 0 0 0 transparent);
   }
 
   .vds-calendar:not(.vds-calendar-range) .vds-calendar-cell[data-selected="true"]:hover {

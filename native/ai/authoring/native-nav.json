@@ -1,0 +1,30 @@
+{
+  "id": "native-nav",
+  "category": "navigation",
+  "description": "Navigation landmark with links, groups, badges and submenus that unfold in place, open as a popover, or shrink to an icon rail.",
+  "guidance": [
+    "It knows no router. Give Nav currentPath and onNavigate={router.push}, and each NavItem an href. Or give an item onPress and active.",
+    "For a router's own link component, wrap ours: <Link href=\"/a\" asChild><NavLink>…</NavLink></Link>. NavLink also takes asChild.",
+    "Use the props of NavItem (label, icon, badge, submenu) for ordinary items, and NavLink, NavTrigger and NavSubmenu as children for anything else.",
+    "Vertical navigation unfolds submenus in place, horizontal navigation opens them as a popover. Change it with submenu on Nav or submenuMode on one item.",
+    "Inside a native-sidebar, Nav becomes a rail by itself and closes the drawer after a link was followed. Outside one, set collapsed.",
+    "In a rail the label and badge are still read out, a badge shows as a dot, and submenus open beside the icon with the label as heading.",
+    "NavMega shows as many of its columns as fit, usually two on a phone.",
+    "The underline, reveal, dot and tab variants mark the current item with a line or dot and are made for horizontal navigation."
+  ],
+  "pitfalls": [
+    "There is no hover on touch, so what the web variants show on hover appears under the finger. filled shows a quiet block at rest.",
+    "NavKbd and keyboard shortcuts are left out.",
+    "A label is one line and ends in an ellipsis.",
+    "Horizontal navigation scrolls sideways, but does not bring the current item into view.",
+    "Lists inside a popover always unfold in place and use the ghost variant. There is no popover out of a popover.",
+    "An icon rail shows no tooltip. Use icons people know.",
+    "For switching views on one screen use native-tabs, and for three to five top-level places on a phone use native-bottom-nav."
+  ],
+  "related": [
+    "native-sidebar",
+    "native-header",
+    "native-tabs",
+    "native-bottom-nav"
+  ]
+}

@@ -80,10 +80,9 @@ export interface ScrollAreaProps
   marqueeDirection?: MarqueeDirection;
   /** Pause marquee on hover / focus-within. Default true. */
   marqueePauseOnHover?: boolean;
-
-  /** Name of the button that stops the marquee. Default "Pause animation". */
+  /** Accessible label of the marquee button while the content moves. */
   marqueePauseLabel?: string;
-  /** Name of the button that starts the marquee again. Default "Play animation". */
+  /** Accessible label of the marquee button while it stands still. */
   marqueePlayLabel?: string;
 
   /** Force-hide the styled scrollbar even when drag/arrows/marquee aren't on. */
@@ -141,7 +140,6 @@ export function ScrollArea({
   ref,
   ...rootProps
 }: ScrollAreaProps) {
-  const [marqueePaused, setMarqueePaused] = useState(false);
   const rootRef = useRef<HTMLDivElement>(null);
   const inheritedDirection = useDirection(rootRef);
   const viewportRef = useRef<HTMLDivElement>(null);
@@ -172,6 +170,11 @@ export function ScrollArea({
     atBlockStart: true,
     atBlockEnd: true,
   });
+
+  const [marqueePaused, setMarqueePaused] = useState(false);
+  // Under reduced motion the marquee is a plain scroller, which the keyboard must reach.
+  const [still, setStill] = useState(false);
+  useEffect(() => setStill(prefersReducedMotion()), []);
 
   // Arrows only apply to single-axis orientations — showing arrows with
   // two-axis scrolling is ambiguous. Marquee also overrides arrows.
@@ -302,7 +305,7 @@ export function ScrollArea({
         <ScrollAreaPrimitive.Viewport
           {...viewportProps}
           ref={mergedViewportRef}
-          tabIndex={viewportProps?.tabIndex ?? (marquee ? -1 : 0)}
+          tabIndex={viewportProps?.tabIndex ?? (marquee && !still ? -1 : 0)}
           className={cn("vds-scroll-area-viewport", viewportProps?.className)}
         >
           {marquee ? (

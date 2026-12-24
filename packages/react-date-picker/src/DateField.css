@@ -58,7 +58,7 @@
     transition:
       background-color var(--date-field-transition-duration) var(--date-field-transition-easing),
       border-color var(--date-field-transition-duration) var(--date-field-transition-easing),
-      box-shadow 180ms ease-out;
+      box-shadow var(--vds-duration-fast, 100ms) var(--vds-ease-out, ease-out);
     @media (prefers-reduced-motion: reduce) {
       transition-duration: 0s;
     }
@@ -171,7 +171,7 @@
     transition:
       background-color var(--date-field-transition-duration) var(--date-field-transition-easing),
       color var(--date-field-transition-duration) var(--date-field-transition-easing),
-      box-shadow 180ms ease-out;
+      box-shadow var(--vds-duration-fast, 100ms) var(--vds-ease-out, ease-out);
     @media (prefers-reduced-motion: reduce) {
       transition-duration: 0s;
     }
@@ -366,12 +366,13 @@
     background: var(--time-picker-surface-bg);
     -webkit-backdrop-filter: var(--vds-overlay-backdrop, none);
     backdrop-filter: var(--vds-overlay-backdrop, none);
+    --vds-control-backdrop: none;
     box-shadow: var(--time-picker-surface-shadow);
     overflow: hidden;
     transform-origin: var(--vds-popover-content-transform-origin, 50% 0);
     animation:
       vds-time-picker-open var(--vds-spring-settle-duration, 300ms) var(--vds-spring-settle, ease-out),
-      vds-time-picker-show 160ms var(--date-field-transition-easing);
+      vds-time-picker-show 120ms var(--date-field-transition-easing);
   }
 
   .vds-time-picker-panel {
@@ -415,6 +416,7 @@
        to. Now it moves with `data-radius` like every other corner here. */
     border-radius: var(--time-picker-surface-inner-radius);
     background: var(--time-picker-wheel-selection-bg);
+    box-shadow: var(--vds-control-rim, 0 0 0 0 transparent);
     pointer-events: none;
   }
 
@@ -528,7 +530,7 @@
       transform var(--vds-spring-press-duration, 300ms) var(--vds-spring-press, ease-out),
       opacity var(--date-field-transition-duration) var(--date-field-transition-easing),
       background-color var(--date-field-transition-duration) var(--date-field-transition-easing),
-      box-shadow 180ms ease-out;
+      box-shadow var(--vds-duration-fast, 100ms) var(--vds-ease-out, ease-out);
   }
 
   /* Stepped fade by distance from the active (center) row.
@@ -634,7 +636,7 @@
     opacity: 1;
     transform: translateY(0);
     transition:
-      opacity var(--vds-duration-normal, 200ms) var(--vds-ease-out, ease-out),
+      opacity var(--vds-duration-fast, 100ms) var(--vds-ease-out, ease-out),
       transform var(--vds-spring-settle-duration, 300ms) var(--vds-spring-settle, ease-out);
   }
 

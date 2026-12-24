@@ -11,16 +11,20 @@ export function useSegmentedIndicator(
     // Added to a physical x: `::after` is anchored at the inline start, which
     // is the right edge in RTL, while offsets and translate are physical.
     let anchor = (_box: TravelBox) => 0;
-    const travel = createTravel(({ box, dx, dy, sx, sy }) => {
-      list.style.setProperty("--tabs-indicator-tx", `${box.x + anchor(box)}px`);
-      list.style.setProperty("--tabs-indicator-ty", `${box.y}px`);
-      list.style.setProperty("--tabs-indicator-w", `${box.w}px`);
-      list.style.setProperty("--tabs-indicator-h", `${box.h}px`);
-      list.style.setProperty("--tabs-indicator-dx", `${dx.toFixed(2)}px`);
-      list.style.setProperty("--tabs-indicator-dy", `${dy.toFixed(2)}px`);
-      list.style.setProperty("--tabs-indicator-sx", sx.toFixed(4));
-      list.style.setProperty("--tabs-indicator-sy", sy.toFixed(4));
-    }, 4);
+    const travel = createTravel(
+      ({ box, dx, dy, sx, sy }) => {
+        list.style.setProperty("--tabs-indicator-tx", `${box.x + anchor(box)}px`);
+        list.style.setProperty("--tabs-indicator-ty", `${box.y}px`);
+        list.style.setProperty("--tabs-indicator-w", `${box.w}px`);
+        list.style.setProperty("--tabs-indicator-h", `${box.h}px`);
+        list.style.setProperty("--tabs-indicator-dx", `${dx.toFixed(2)}px`);
+        list.style.setProperty("--tabs-indicator-dy", `${dy.toFixed(2)}px`);
+        list.style.setProperty("--tabs-indicator-sx", sx.toFixed(4));
+        list.style.setProperty("--tabs-indicator-sy", sy.toFixed(4));
+      },
+      // Clear glass is a lens: it rises further under the press.
+      () => (getComputedStyle(list).getPropertyValue("--vds-control-fill").trim().startsWith("100") ? 4 : 10),
+    );
     const boxOf = (item: HTMLElement): TravelBox => ({
       x: item.offsetLeft,
       y: item.offsetTop,
@@ -32,10 +36,18 @@ export function useSegmentedIndicator(
     const measure = (landing = false) => {
       const el = listRef.current;
       if (!el || el.hasAttribute("data-dragging")) return;
+      const all = Array.from(el.querySelectorAll<HTMLElement>('[role="radio"]'));
+      const [start, end] = all.reduce(
+        ([low, high], item) => [Math.min(low, item.offsetLeft), Math.max(high, item.offsetLeft + item.offsetWidth)],
+        [Infinity, 0],
+      );
+      // Nothing to scroll: the lens may rise past the edge of the track.
+      const fits = start >= 0 && end <= el.clientWidth + 1;
+      el.toggleAttribute("data-fits", fits);
       // A finger may drag along the row only where the row itself cannot scroll.
       el.toggleAttribute(
         "data-touch-drag",
-        el.dataset.orientation !== "vertical" && el.scrollWidth <= el.clientWidth + 1,
+        el.dataset.orientation !== "vertical" && fits,
       );
       const active = el.querySelector<HTMLElement>('[data-state="checked"]');
       if (!active) {
@@ -89,7 +101,7 @@ export function useSegmentedIndicator(
       boxOf,
       vertical: () => list.dataset.orientation === "vertical",
       settle: () => measure(true),
-      give: 4,
+      give: 12,
     });
 
     window.addEventListener("resize", update);

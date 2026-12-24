@@ -26,6 +26,7 @@
     /* Colors — soft appearance (default) */
     --select-trigger-bg: var(--vds-field-bg, var(--vds-color-surface-field, var(--vds-color-surface, #ffffff)));
     --select-trigger-shadow: inset 0 -1px 0 var(--_field-line, var(--vds-field-indicator, transparent)), var(--vds-field-shadow, 0 0 transparent);
+    --select-trigger-backdrop: var(--vds-control-backdrop, none);
     --select-trigger-bg-hover: var(--vds-field-bg, var(--vds-color-surface-hover, #f9fafb));
     --select-trigger-border-color: var(--vds-field-border, var(--vds-color-border-interactive, #6b7280));
     --select-trigger-border-color-hover: var(--vds-field-border-hover, var(--vds-color-neutral-10, #4b5563));
@@ -57,12 +58,13 @@
     --select-content-padding-block: 0;
     --select-content-z-index: var(--vds-z-dropdown, 1500);
 
-    --select-content-transition-duration: var(--vds-spring-slide-duration, 530ms);
-    --select-content-transition-duration-out: calc(var(--vds-duration-fast, 100ms) * 1.4);
+    --select-content-transition-duration: var(--vds-spring-slide-duration, 330ms);
+    --select-content-transition-duration-out: calc(var(--vds-duration-fast, 100ms) * 1.2);
     --select-content-transition-easing: var(--vds-spring-slide, cubic-bezier(0.32, 0.72, 0, 1));
     --select-content-transition-easing-out: var(--vds-ease-swift, cubic-bezier(0.23, 1, 0.32, 1));
-    --select-content-fade-duration: calc(var(--vds-duration-fast, 100ms) * 1.4);
-    --select-content-enter-scale: 0.92 0.45;
+    --select-content-fade-duration: calc(var(--vds-duration-fast, 100ms) * 1.2);
+    --select-content-enter-scale: 0.94 0.6;
+    --select-content-exit-scale: 0.97 0.92;
   }
 
   /* ── Item ── */
@@ -76,7 +78,8 @@
     --select-item-bg: transparent;
     --select-item-bg-highlighted: var(--vds-color-neutral-a4, var(--vds-color-bg-muted, #f3f4f6));
     --select-item-text-color: var(--vds-color-text, #111827);
-    --select-item-indicator-color: var(--vds-color-primary-9, #6366f1);
+    /* Moves towards the text shade as the panel turns to glass. */
+    --select-item-indicator-color: color-mix(in oklch, var(--vds-color-primary-9, #6366f1) calc(2 * var(--vds-control-fill, 100%) - 100%), var(--vds-color-primary-text, #4338ca));
 
     --select-item-transition-duration: var(--vds-duration-fastest, 50ms);
     --select-item-transition-easing: var(--vds-ease-out, cubic-bezier(0, 0, 0.2, 1));
@@ -114,25 +117,27 @@
   :is(.vds-select-trigger, .vds-select-control)[data-appearance="outline"] {
     --select-trigger-border-color: var(--vds-outline-field-border, var(--vds-color-neutral-a6));
     --select-trigger-border-color-hover: var(--vds-outline-field-border-hover, var(--vds-color-neutral-a8));
-    --select-trigger-bg: transparent;
-    --select-trigger-shadow: none;
-    --select-trigger-bg-hover: var(--vds-color-surface-hover, #f9fafb);
+    /* Unfilled, except in the liquid style, where text needs some glass behind it. */
+    --select-trigger-bg: color-mix(in oklch, transparent var(--vds-control-fill, 100%), var(--vds-color-surface-field, #ffffff));
+    --select-trigger-shadow: var(--vds-control-rim, 0 0 0 0 transparent);
+    --select-trigger-bg-hover: color-mix(in oklch, var(--vds-color-surface-hover, #f9fafb) var(--vds-control-fill, 100%), transparent);
   }
 
   /* ghost — borderless until hover */
   :is(.vds-select-trigger, .vds-select-control)[data-appearance="ghost"] {
     --select-trigger-bg: transparent;
     --select-trigger-shadow: none;
-    --select-trigger-bg-hover: var(--vds-color-bg-muted, #f3f4f6);
+    --select-trigger-backdrop: none;
+    --select-trigger-bg-hover: color-mix(in oklch, var(--vds-color-bg-muted, #f3f4f6) var(--vds-control-solid-fill, 100%), transparent);
     --select-trigger-border-color: transparent;
     --select-trigger-border-color-hover: transparent;
   }
 
   /* filled — muted filled surface */
   :is(.vds-select-trigger, .vds-select-control)[data-appearance="filled"] {
-    --select-trigger-bg: var(--vds-color-bg-muted, #f3f4f6);
-    --select-trigger-shadow: none;
-    --select-trigger-bg-hover: var(--vds-color-bg-subtle, #e5e7eb);
+    --select-trigger-bg: color-mix(in oklch, var(--vds-color-bg-muted, #f3f4f6) var(--vds-control-fill, 100%), transparent);
+    --select-trigger-shadow: var(--vds-control-rim, 0 0 0 0 transparent);
+    --select-trigger-bg-hover: color-mix(in oklch, var(--vds-color-bg-subtle, #e5e7eb) var(--vds-control-fill, 100%), transparent);
     --select-trigger-border-color: transparent;
     --select-trigger-border-color-hover: transparent;
   }
@@ -210,7 +215,8 @@
   /* Placeholder — dimmer icon too, per plan */
   :is(.vds-select-trigger, .vds-select-control)[data-placeholder] {
     --select-trigger-text-color: var(--select-trigger-placeholder-color);
-    --select-trigger-icon-opacity: 0.7;
+    /* Dimmed, but not in the liquid style: there it would fall below 3:1. */
+    --select-trigger-icon-opacity: calc(0.7 + 0.4 * max(0, var(--_vds-surface-glass, 0) - 1));
   }
 
   /* Item — disabled + selected */

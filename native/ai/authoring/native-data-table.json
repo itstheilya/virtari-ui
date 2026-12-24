@@ -1,0 +1,33 @@
+{
+  "id": "native-data-table",
+  "category": "data",
+  "description": "Data table with sorting, search, filters, selection, paging, endless loading, resizing, cell editing, swipe actions and a card view.",
+  "guidance": [
+    "Give DataTable.Root columns, data and getRowId, or a table from useDataTable. Without children it draws the view for viewMode. Add DataTable.Toolbar, SearchField, Filters.Select, ColumnVisibility, SortMenu, Views, Pagination and BulkActions as you need them.",
+    "The state engine is part of the package and follows the TanStack names used on the web: columns with accessorKey, accessorFn, header, cell and footer, and controlled, default and on…Change props for each state. Keep columns and data references stable.",
+    "Always pass getRowId when rows can be sorted, paged, deleted or reloaded. Selection is stored by that id.",
+    "Pagination shows ten rows by default. With virtualization all rows are listed, unless pagination or defaultPagination is given. A virtualized view is 480 points high unless style gives it a height or flex: 1.",
+    "For endless data set hasMore, loadingMore and onEndReached, with virtualization. onEndReached runs once for each new last row, a rejected promise allows another try, and a Load more button is always there too.",
+    "On phones prefer viewMode=\"auto\", which draws a card per row under 480 points. The first data column is the title. Set card on a column to title, field, corner or hidden. Cards have no headings, so add DataTable.SortMenu.",
+    "swipeActions returns start and end actions for a row. Pulling only uncovers them. Holding the row opens the same actions as a menu, and screen readers offer them on the cell that names the row.",
+    "For editing, use EditableCell as the column's cell, set interactive: true and save in onCellEdit. Reject the promise to keep the editor open with an error.",
+    "Use selectColumn() for checkboxes. getRowLabel names a row for screen readers.",
+    "Tap a heading to sort, hold it to sort by a second column. Drag its edge to resize. With many columns use columnResizeMode=\"onEnd\".",
+    "With mode=\"server\" pass the current page and rowCount and fetch in onDataRequest, which runs once at the start and 150 ms after a change. Drop stale answers yourself.",
+    "Pass labels to translate every built-in word."
+  ],
+  "pitfalls": [
+    "A table that scrolls sideways has no swipe, because both are the same movement. Holding the row still works.",
+    "columnPinning takes start and end, not left and right.",
+    "onCellEdit does not change your data. Update it yourself.",
+    "A cell with its own controls needs interactive: true, or it may be read as the plain name of its row.",
+    "A row is drawn again only when its data, selection or columns change. A cell renderer that reads other state must get it through columns or context.",
+    "DataTable.Table draws its own header and rows. There are no Header, Body, Row or Cell parts to compose: use column definitions.",
+    "There is no grouping, row expanding, row pinning, column reordering by drag, board view, filter drawer or stored preferences."
+  ],
+  "related": [
+    "native-table",
+    "native-button",
+    "native-text"
+  ]
+}

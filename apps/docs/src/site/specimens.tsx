@@ -1,4 +1,4 @@
-import { useState, type ReactNode } from "react";
+import { lazy, Suspense, useState, type ReactNode } from "react";
 import { parseDate } from "@internationalized/date";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@virtari-packages/react-accordion";
 import { AlertDialog, AlertDialogAction, AlertDialogCancel, AlertDialogContent, AlertDialogDescription, AlertDialogFooter, AlertDialogHeader, AlertDialogTitle, AlertDialogTrigger } from "@virtari-packages/react-alert-dialog";
@@ -11,7 +11,6 @@ import { ButtonGroup } from "@virtari-packages/react-button-group";
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from "@virtari-packages/react-card";
 import { CheckboxField } from "@virtari-packages/react-checkbox";
 import { Chip, ChipLabel } from "@virtari-packages/react-chip";
-import { CodeBlock } from "@virtari-packages/react-code";
 import { Collapsible, CollapsibleContent, CollapsibleTrigger } from "@virtari-packages/react-collapsible";
 import { Command } from "@virtari-packages/react-command";
 import { Calendar } from "@virtari-packages/react-date-picker";
@@ -52,6 +51,9 @@ import { toast } from "@virtari-packages/react-toast";
 import { Toggle } from "@virtari-packages/react-toggle";
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "@virtari-packages/react-tooltip";
 import { useSite } from "./useSite";
+
+/* The code viewer brings its language parsers, so it loads only where it is shown. */
+const CodeBlock = lazy(() => import("@virtari-packages/react-code").then(module => ({ default: module.CodeBlock })));
 
 /* One small, real composition per component. The gallery shows them at rest and each
    component page opens with the same one, live. */
@@ -109,7 +111,7 @@ export const SPECIMENS: Record<string, Specimen> = {
   textarea: s(say => narrow(<TextareaField label={say("Message", "پیام")} rows={3} defaultValue={say("The new version is ready for you to try.", "نسخهٔ تازه آمادهٔ امتحان است.")} />)),
   editor: s(say => <Card className="sp-narrow"><CardContent><ButtonGroup size="sm" variant="ghost" color="contrast"><Button aria-label={say("Bold", "ضخیم")}><IconBold size={16} /></Button><Button aria-label={say("Italic", "مورب")}><IconItalic size={16} /></Button><Button aria-label={say("Underline", "زیرخط")}><IconUnderline size={16} /></Button></ButtonGroup><Separator /><Text as="p" size="3">{say("Write ", "بنویسید ")}<strong>{say("rich text", "متن غنی")}</strong>{say(" with tables, lists and commands.", " با جدول، فهرست و فرمان.")}</Text></CardContent></Card>),
   "yoopta-editor": s(say => <div className="sp-narrow sp-stack"><Heading level={3} size="5">{say("Meeting notes", "یادداشت جلسه")}</Heading><CheckboxField label={say("Share the draft", "اشتراک پیش‌نویس")} defaultChecked /><CheckboxField label={say("Book the room", "رزرو اتاق")} /></div>),
-  code: { wide: true, render: () => <div className="sp-wide" dir="ltr"><CodeBlock renderer="static" language="tsx" filename="App.tsx" code={'<Button color="primary">\n  Publish\n</Button>'} /></div> },
+  code: { wide: true, render: () => <div className="sp-wide" dir="ltr"><Suspense fallback={null}><CodeBlock renderer="static" language="tsx" filename="App.tsx" code={'<Button color="primary">\n  Publish\n</Button>'} /></Suspense></div> },
   select: s(say => narrow(<Select defaultValue="fra"><SelectTrigger aria-label={say("Region", "منطقه")}><SelectValue /></SelectTrigger><SelectContent><SelectItem value="fra">{say("Frankfurt", "فرانکفورت")}</SelectItem><SelectItem value="tyo">{say("Tokyo", "توکیو")}</SelectItem><SelectItem value="yyz">{say("Toronto", "تورنتو")}</SelectItem></SelectContent></Select>)),
   checkbox: s(say => <div className="sp-stack"><CheckboxField label={say("Product updates", "به‌روزرسانی محصول")} defaultChecked /><CheckboxField label={say("Weekly summary", "خلاصهٔ هفتگی")} /></div>),
   "radio-group": s(say => <RadioGroup defaultValue="team" aria-label={say("Visibility", "نمایش برای")}><RadioField value="me" label={say("Only me", "فقط من")} /><RadioField value="team" label={say("My team", "تیم من")} /></RadioGroup>),

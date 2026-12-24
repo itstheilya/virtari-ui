@@ -56,11 +56,14 @@ export function useAlertPresence<T extends HTMLElement>(open: boolean) {
     for (const animation of running.current) animation.cancel();
     const rest = read();
 
-    const easing = (name: string) => {
+    const spring = (name: string, duration: number) => {
       const value = style.getPropertyValue(`--vds-spring-${name}`).trim();
-      return value && CSS.supports("transition-timing-function", value) ? value : "cubic-bezier(0.22, 1, 0.36, 1)";
+      return {
+        duration: parseFloat(style.getPropertyValue(`--vds-spring-${name}-duration`)) || duration,
+        easing: value && CSS.supports("transition-timing-function", value) ? value : "cubic-bezier(0.22, 1, 0.36, 1)",
+      };
     };
-    const box = { duration: open ? 460 : 250, easing: easing(open ? "settle" : "quick"), fill: "forwards" as const };
+    const box = { ...(open ? spring("settle", 350) : spring("quick", 190)), fill: "forwards" as const };
     const from = interrupted ? onScreen.box : open ? shut : rest;
     const clip = { overflow: "clip" };
     running.current = [
@@ -70,7 +73,7 @@ export function useAlertPresence<T extends HTMLElement>(open: boolean) {
           { opacity: interrupted ? onScreen.opacity : open ? 0 : 1, scale: interrupted ? onScreen.scale : open ? "0.96" : "1" },
           { opacity: open ? 1 : 0, scale: open ? "1" : "0.98" },
         ],
-        { duration: open ? 240 : 150, easing: "ease-out", fill: "forwards" },
+        { duration: open ? 150 : 120, easing: "ease-out", fill: "forwards" },
       ),
     ];
     const current = running.current;

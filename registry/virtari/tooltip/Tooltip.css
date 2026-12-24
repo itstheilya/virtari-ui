@@ -12,10 +12,12 @@
     padding-block: var(--tooltip-padding-block);
 
     background-color: var(--tooltip-surface);
+    -webkit-backdrop-filter: var(--vds-control-backdrop, none);
+    backdrop-filter: var(--vds-control-backdrop, none);
     color: var(--tooltip-color);
     border: 1px solid var(--tooltip-border-color);
     border-radius: var(--tooltip-radius);
-    box-shadow: var(--tooltip-shadow);
+    box-shadow: var(--vds-control-rim, 0 0 0 0 transparent), var(--tooltip-shadow);
 
     font-family: var(--tooltip-font-family);
     font-size: var(--tooltip-font-size);

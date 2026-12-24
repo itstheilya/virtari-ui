@@ -49,11 +49,11 @@
     }
 
     & > .vds-otp-input__digit {
-      --_otp-wait: calc(var(--_otp-turn, 0) * 40ms);
+      --_otp-wait: calc(var(--_otp-turn, 0) * 16ms);
       display: flex;
       animation:
         vds-otp-digit-land var(--vds-spring-press-duration, 300ms) var(--vds-spring-press, ease-out) var(--_otp-wait) both,
-        vds-otp-digit-show 140ms var(--vds-ease-out, ease-out) var(--_otp-wait) both;
+        vds-otp-digit-show var(--vds-duration-fast, 100ms) var(--vds-ease-out, ease-out) var(--_otp-wait) both;
     }
   }
 
@@ -63,7 +63,7 @@
   /* ── Accepted: a hop runs through the cells and leaves them in the success color ── */
   .vds-otp-input[data-valid] {
     & .vds-otp-input__cell {
-      animation: vds-otp-pass 460ms var(--vds-ease-in-out, ease-in-out) calc(var(--_otp-index, 0) * 45ms);
+      animation: vds-otp-pass 340ms var(--vds-ease-in-out, ease-in-out) calc(var(--_otp-index, 0) * 16ms);
       @media (prefers-reduced-motion: reduce) { animation: none; }
     }
 
@@ -71,8 +71,8 @@
       border-color: var(--vds-color-success-9);
       --_field-line: transparent;
       background-color: color-mix(in oklch, var(--vds-color-success-9) 12%, var(--vds-field-bg, var(--vds-color-surface-field, var(--vds-color-surface))));
-      transition-duration: var(--vds-duration-slow);
-      transition-delay: calc(var(--_otp-index, 0) * 45ms);
+      transition-duration: var(--vds-duration-fast);
+      transition-delay: calc(var(--_otp-index, 0) * 16ms);
       @media (prefers-reduced-motion: reduce) { transition-delay: 0s; }
     }
   }
@@ -82,6 +82,9 @@
   }
 
   .vds-otp-input__slot {
+    /* Glass has no fill to stand out by, so its edge is drawn. Nothing in the other styles. */
+    --_glass-edge: min(100%, (100% - var(--vds-control-fill, 100%)) * 9);
+    --_glass-line: color-mix(in oklch, var(--vds-color-text-muted) 55%, var(--vds-color-border-interactive));
     box-shadow: inset 0 -1px 0 var(--_field-line, var(--vds-field-indicator, transparent)), var(--vds-field-shadow, 0 0 transparent);
     box-sizing: border-box;
     margin: 0;
@@ -99,7 +102,7 @@
     font-feature-settings: "tnum";
     color: var(--vds-color-text);
     background-color: var(--vds-field-bg, var(--vds-color-surface-field, var(--vds-color-surface)));
-    border: var(--_otp-border-w) solid var(--vds-field-border, var(--vds-color-border-interactive, var(--vds-color-neutral-9)));
+    border: var(--_otp-border-w) solid color-mix(in oklch, var(--_glass-line) var(--_glass-edge), var(--vds-field-border, var(--vds-color-border-interactive, var(--vds-color-neutral-9))));
     border-radius: var(--_otp-radius);
     caret-color: var(--vds-color-primary-9);
     appearance: none;
@@ -107,7 +110,7 @@
     transition:
       background-color var(--vds-duration-fast) var(--vds-ease-out),
       border-color var(--vds-duration-fast) var(--vds-ease-out),
-      box-shadow 180ms ease-out;
+      box-shadow var(--vds-duration-fast, 100ms) var(--vds-ease-out, ease-out);
     -webkit-touch-callout: default;
     -webkit-user-select: text;
     user-select: text;
@@ -122,7 +125,7 @@
     &:hover:not(:disabled) {
       /* neutral-10, not border-strong (neutral-8): the resting boundary is now
          neutral-9, so border-strong would make hover *lighter* than rest. */
-      border-color: var(--vds-field-border-hover, var(--vds-color-neutral-10));
+      border-color: color-mix(in oklch, var(--vds-color-text-muted) var(--_glass-edge), var(--vds-field-border-hover, var(--vds-color-neutral-10)));
       --_field-line: var(--vds-field-indicator-hover, transparent);
       background-color: var(--vds-field-bg, var(--vds-color-surface-field, var(--vds-color-surface)));
     }
@@ -155,14 +158,14 @@
           box-shadow: none;
         }
       }
-      transition: box-shadow 180ms ease-out;
+      transition: box-shadow var(--vds-duration-fast, 100ms) var(--vds-ease-out, ease-out);
       @media (prefers-reduced-motion: reduce) {
         transition-duration: 0s;
       }
     }
 
     &[data-filled]:not(:focus-visible):not([aria-invalid="true"]):where(:not([data-valid] *)) {
-      border-color: var(--vds-field-border-hover, var(--vds-color-neutral-10));
+      border-color: color-mix(in oklch, var(--vds-color-text-muted) var(--_glass-edge), var(--vds-field-border-hover, var(--vds-color-neutral-10)));
       --_field-line: var(--vds-field-indicator-hover, transparent);
     }
 

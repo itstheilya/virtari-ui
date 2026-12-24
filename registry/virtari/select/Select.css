@@ -25,6 +25,8 @@
     color: var(--select-trigger-text-color);
 
     background-color: var(--select-trigger-bg);
+    -webkit-backdrop-filter: var(--select-trigger-backdrop, none);
+    backdrop-filter: var(--select-trigger-backdrop, none);
     border: var(--select-trigger-border-width) solid var(--select-trigger-border-color);
     border-radius: var(--select-trigger-radius);
 
@@ -33,9 +35,9 @@
     transition:
       background-color var(--select-trigger-transition-duration) var(--select-trigger-transition-easing),
       border-color var(--select-trigger-transition-duration) var(--select-trigger-transition-easing),
-      box-shadow 180ms ease-out,
+      box-shadow calc(var(--vds-duration-fast, 100ms) * 1.2) ease-out,
       color var(--select-trigger-transition-duration) var(--select-trigger-transition-easing),
-      scale var(--vds-spring-press-duration, 140ms) var(--vds-spring-press, ease-out);
+      scale var(--vds-spring-press-duration, 340ms) var(--vds-spring-press, ease-out);
     @media (prefers-reduced-motion: reduce) {
       transition-duration: 0s;
     }
@@ -64,7 +66,7 @@
 
   .vds-select-trigger:active:not(:disabled):not([data-disabled]) {
     scale: 0.992;
-    transition: scale 60ms var(--select-trigger-transition-easing);
+    transition: scale var(--vds-duration-fastest, 50ms) var(--select-trigger-transition-easing);
   }
 }
 
@@ -119,7 +121,7 @@
     inline-size: 0.875rem;
     justify-content: center;
     transition:
-      transform var(--vds-spring-slide-duration, 200ms) var(--vds-spring-slide, ease-out),
+      transform var(--vds-spring-slide-duration, 330ms) var(--vds-spring-slide, ease-out),
       opacity var(--select-trigger-transition-duration) var(--select-trigger-transition-easing);
   }
 
@@ -143,7 +145,7 @@
     cursor: pointer;
     appearance: none;
     transition: background-color var(--select-trigger-transition-duration) var(--select-trigger-transition-easing),
-      box-shadow 180ms ease-out;
+      box-shadow calc(var(--vds-duration-fast, 100ms) * 1.2) ease-out;
     @media (prefers-reduced-motion: reduce) {
       transition-duration: 0s;
     }
@@ -198,6 +200,7 @@
     max-inline-size: min(var(--vds-select-content-available-width, 100vw), calc(100vw - 1rem));
     max-block-size: var(--vds-select-content-available-height, 80vh);
     z-index: var(--select-content-z-index);
+    --vds-control-backdrop: none;
     background-color: var(--select-content-bg);
     -webkit-backdrop-filter: var(--vds-overlay-backdrop, none);
     backdrop-filter: var(--vds-overlay-backdrop, none);
@@ -211,14 +214,17 @@
       scale var(--select-content-transition-duration) var(--select-content-transition-easing);
   }
 
+  /* The primitive frees the page at once and plays this on an inert copy of the
+     panel. A copy has no earlier style to transition from, so this is a keyframe. */
   .vds-select-content[data-state="closed"] {
-    opacity: 0;
-    transition-duration: var(--select-content-transition-duration-out);
-    animation: vds-select-exit var(--select-content-transition-duration-out);
+    transition: none;
+    animation: vds-select-exit var(--select-content-transition-duration-out) var(--select-content-transition-easing-out) forwards;
   }
 
+  .vds-select-content:not([data-position="popper"]) { --select-content-exit-scale: 1; }
+
   @keyframes vds-select-exit {
-    to { visibility: visible; }
+    to { opacity: 0; scale: var(--select-content-exit-scale); }
   }
 
   @starting-style {
@@ -229,12 +235,12 @@
   }
 
   @keyframes vds-select-item-in {
-    from { opacity: 0; filter: blur(4px); }
+    from { opacity: 0; filter: blur(3px); }
   }
 
   /* Order in the stagger. It stops growing at the seventh row, so a long list
      is ready as soon as a short one. A group passes its own place on. */
-  .vds-select-content[data-position="popper"] :is(.vds-select-viewport, [role="group"]) > * {
+  .vds-select-content[data-position="popper"]:not([data-state="closed"]) :is(.vds-select-viewport, [role="group"]) > * {
     --_select-order: 6;
 
     &:nth-child(1) { --_select-order: 0; }
@@ -247,10 +253,10 @@
     &[role="group"] { --_select-group-order: var(--_select-order); }
 
     &:not([role="group"]) {
-      animation: vds-select-item-in calc(var(--vds-duration-fast, 100ms) * 1.6) var(--vds-ease-swift, ease-out) backwards;
+      animation: vds-select-item-in calc(var(--vds-duration-fast, 100ms) * 1.2) var(--vds-ease-swift, ease-out) backwards;
       animation-delay: calc(
         var(--vds-duration-fast, 100ms) *
-        (0.3 + 0.14 * min(var(--_select-group-order, 0) + var(--_select-order), 6))
+        (0.12 * min(var(--_select-group-order, 0) + var(--_select-order), 6))
       );
     }
   }
@@ -278,7 +284,7 @@
   .vds-select-viewport[data-highlight="travel"]::before {
     transition:
       opacity var(--vds-duration-fast, 100ms) ease-out,
-      translate var(--vds-spring-quick-duration, 250ms) var(--vds-spring-quick, ease-out);
+      translate var(--vds-spring-quick-duration, 190ms) var(--vds-spring-quick, ease-out);
   }
 
   .vds-select-viewport {

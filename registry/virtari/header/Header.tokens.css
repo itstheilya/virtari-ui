@@ -22,7 +22,7 @@
     --header-z-bottom: var(--vds-z-sticky, 1100);
 
     /* Motion */
-    --header-transition-duration: var(--vds-duration-slower, 400ms);
+    --header-transition-duration: var(--vds-duration-slow, 300ms);
     --header-transition-easing:   var(--vds-ease-fluid, cubic-bezier(0.22, 1, 0.36, 1));
   }
 

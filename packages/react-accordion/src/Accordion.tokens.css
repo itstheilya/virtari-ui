@@ -39,12 +39,12 @@
     --accordion-icon-color:     var(--vds-color-text-muted, #6b7280);
 
     /* ── Motion ── */
-    --accordion-transition-duration: var(--vds-duration-normal, 200ms);
+    --accordion-transition-duration: var(--vds-duration-fast, 100ms);
     --accordion-transition-easing:   var(--vds-ease-out, cubic-bezier(0, 0, 0.2, 1));
     /* Panel height: a spring on the way in, shorter and flat on the way out. */
-    --accordion-expand-duration:   var(--vds-spring-slide-duration, 530ms);
+    --accordion-expand-duration:   var(--vds-spring-slide-duration, 330ms);
     --accordion-expand-easing:     var(--vds-spring-slide, cubic-bezier(0.22, 1, 0.36, 1));
-    --accordion-collapse-duration: var(--vds-spring-quick-duration, 250ms);
+    --accordion-collapse-duration: var(--vds-spring-quick-duration, 190ms);
     --accordion-collapse-easing:   var(--vds-spring-quick, cubic-bezier(0.22, 1, 0.36, 1));
 
     /* ── Focus ──
@@ -157,6 +157,9 @@
     --accordion-content-padding-inline:    var(--vds-space-4, 1rem);
     border: 1px solid var(--accordion-color-border);
     border-radius: var(--accordion-item-radius);
+    -webkit-backdrop-filter: var(--vds-control-backdrop, none);
+    backdrop-filter: var(--vds-control-backdrop, none);
+    box-shadow: var(--vds-control-rim, 0 0 0 0 transparent);
     overflow: clip;
   }
   .vds-accordion[data-variant="bordered"] .vds-accordion-item {
@@ -183,7 +186,10 @@
   .vds-accordion[data-variant="separated"] .vds-accordion-item {
     border: 1px solid var(--accordion-color-border);
     border-radius: var(--accordion-item-radius);
-    background-color: var(--vds-color-surface, transparent);
+    background-color: color-mix(in oklch, var(--vds-color-surface, transparent) var(--vds-control-fill, 100%), transparent);
+    -webkit-backdrop-filter: var(--vds-control-backdrop, none);
+    backdrop-filter: var(--vds-control-backdrop, none);
+    box-shadow: var(--vds-control-rim, 0 0 0 0 transparent);
     overflow: clip;
     transition: border-color var(--accordion-transition-duration) var(--accordion-transition-easing),
                 box-shadow var(--accordion-transition-duration) var(--accordion-transition-easing);
@@ -204,12 +210,15 @@
     --accordion-content-padding-inline:    var(--vds-space-4, 1rem);
   }
   .vds-accordion[data-variant="filled"] .vds-accordion-item {
-    background-color: var(--vds-color-bg-subtle, rgb(0 0 0 / 0.025));
+    background-color: color-mix(in oklch, var(--vds-color-bg-subtle, rgb(0 0 0 / 0.025)) var(--vds-control-fill, 100%), transparent);
     border-radius: var(--accordion-item-radius);
+    -webkit-backdrop-filter: var(--vds-control-backdrop, none);
+    backdrop-filter: var(--vds-control-backdrop, none);
+    box-shadow: var(--vds-control-rim, 0 0 0 0 transparent);
     overflow: clip;
   }
   .vds-accordion[data-variant="filled"] .vds-accordion-item[data-state="open"] {
-    background-color: var(--vds-color-bg-muted, rgb(0 0 0 / 0.05));
+    background-color: color-mix(in oklch, var(--vds-color-bg-muted, rgb(0 0 0 / 0.05)) var(--vds-control-fill, 100%), transparent);
   }
 
   /* ghost — no frame at all, only hover tint on the trigger. */
@@ -236,7 +245,10 @@
     --accordion-content-padding-inline: var(--vds-space-5, 1.25rem);
     border: 1px solid var(--accordion-color-border);
     border-radius: var(--accordion-item-radius);
-    background-color: var(--vds-color-surface, transparent);
+    background-color: color-mix(in oklch, var(--vds-color-surface, transparent) var(--vds-control-fill, 100%), transparent);
+    -webkit-backdrop-filter: var(--vds-control-backdrop, none);
+    backdrop-filter: var(--vds-control-backdrop, none);
+    box-shadow: var(--vds-control-rim, 0 0 0 0 transparent);
     overflow: clip;
   }
   .vds-accordion[data-variant="contained"] .vds-accordion-item {

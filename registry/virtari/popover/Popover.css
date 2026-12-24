@@ -2,6 +2,7 @@
 
 @layer design-system.components {
   .vds-popover-content {
+    --vds-control-backdrop: none;
     z-index: var(--popover-z);
     background-color: var(--popover-surface);
     -webkit-backdrop-filter: var(--vds-overlay-backdrop, none);

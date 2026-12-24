@@ -3,12 +3,20 @@
  * speed and thins across it, then gathers as it lands.
  * Adapted from Liquid Glass UI (MIT), see THIRD_PARTY_NOTICES.md.
  */
-import { SPRINGS, animateFrames, prefersReducedMotion, stepSpring, type Spring } from "./spring";
+import { SPRINGS, animateFrames, prefersReducedMotion, stepSpring, type Spring, type SpringConfig } from "./spring";
 
 /** Physical px from the top left of the element that holds the selection. */
 export type TravelBox = { x: number; y: number; w: number; h: number };
 /** `box` is where the selection rests; the rest moves it from there, about its centre. */
-export type TravelFrame = { box: TravelBox; dx: number; dy: number; sx: number; sy: number };
+export type TravelFrame = {
+  box: TravelBox;
+  dx: number;
+  dy: number;
+  sx: number;
+  sy: number;
+  /** False on the last frame, when it has come to rest. */
+  moving: boolean;
+};
 
 export interface Travel {
   /** Rest on `box`. It is simply there when `animate` is false or nothing was shown before. */
@@ -29,10 +37,23 @@ const PER_SPEED = 1 / 4200;
 const SIZE = { omega: 25, zeta: 1 };
 const FLEX = { omega: 26, zeta: 0.6 };
 const LEAN = { omega: 26, zeta: 1 };
+/** A neighbour is reached quickly; a far place takes a little longer and does not overshoot. */
+const NEAR = SPRINGS.slide;
+const FAR = { omega: 17, zeta: 0.96 };
+const NEAR_PX = 140;
+const FAR_PX = 640;
+
+function springFor(distance: number): SpringConfig {
+  const t = Math.min(1, Math.max(0, (distance - NEAR_PX) / (FAR_PX - NEAR_PX)));
+  return { omega: NEAR.omega + (FAR.omega - NEAR.omega) * t, zeta: NEAR.zeta + (FAR.zeta - NEAR.zeta) * t };
+}
+
+/** Nothing left that an eye could see: within 0.1 px, and slow. */
+const atRest = (s: Spring, target: number) => Math.abs(s.x - target) < 0.1 && Math.abs(s.v) < 4;
 
 const spring = (x = 0): Spring => ({ x, v: 0 });
 
-export function createTravel(draw: (frame: TravelFrame) => void, liftBy = 0): Travel {
+export function createTravel(draw: (frame: TravelFrame) => void, liftBy: number | (() => number) = 0): Travel {
   const x = spring();
   const y = spring();
   const w = spring();
@@ -44,9 +65,10 @@ export function createTravel(draw: (frame: TravelFrame) => void, liftBy = 0): Tr
   let goal = { x: 0, y: 0 };
   let held = false;
   let raised = 0;
+  let landing: SpringConfig = NEAR;
   let halt: (() => void) | null = null;
 
-  const paint = () => {
+  const paint = (moving = false) => {
     if (!box) return;
     const sideways = Math.abs(x.v) >= Math.abs(y.v);
     const along = 1 + flex.x;
@@ -61,25 +83,29 @@ export function createTravel(draw: (frame: TravelFrame) => void, liftBy = 0): Tr
       dy: y.x - (box.y + box.h / 2) + (sideways ? 0 : back * h.x),
       sx,
       sy,
+      moving,
     });
   };
   const run = () => {
     halt ??= animateFrames((dt) => {
       if (!box) return false;
-      const by = held ? SPRINGS.drag : SPRINGS.settle;
-      const a = stepSpring(x, goal.x, by, dt);
-      const b = stepSpring(y, goal.y, by, dt);
-      const c = stepSpring(w, box.w, SIZE, dt);
-      const d = stepSpring(h, box.h, SIZE, dt);
+      const by = held ? SPRINGS.drag : landing;
+      stepSpring(x, goal.x, by, dt);
+      stepSpring(y, goal.y, by, dt);
+      stepSpring(w, box.w, SIZE, dt);
+      stepSpring(h, box.h, SIZE, dt);
       const speed = Math.abs(x.v) >= Math.abs(y.v) ? x.v : y.v;
       const want = REACH * Math.tanh((Math.abs(speed) * PER_SPEED) / REACH);
-      const e = stepSpring(flex, want, FLEX, dt);
-      const f = stepSpring(lean, Math.sign(speed) * want, LEAN, dt);
-      const g = stepSpring(rise, raised, SPRINGS.press, dt);
-      const moving = a || b || c || d || e || f || g;
-      paint();
-      if (!moving) halt = null;
-      return moving;
+      stepSpring(flex, want, FLEX, dt);
+      stepSpring(lean, Math.sign(speed) * want, LEAN, dt);
+      stepSpring(rise, raised, SPRINGS.press, dt);
+      if (atRest(x, goal.x) && atRest(y, goal.y) && atRest(w, box.w) && atRest(h, box.h) && atRest(rise, raised) && Math.abs(flex.x) < 0.002) {
+        halt = null;
+        rest();
+        return false;
+      }
+      paint(true);
+      return true;
     });
   };
   const stop = () => {
@@ -112,6 +138,7 @@ export function createTravel(draw: (frame: TravelFrame) => void, liftBy = 0): Tr
       held = false;
       box = next;
       goal = { x: next.x + next.w / 2, y: next.y + next.h / 2 };
+      landing = springFor(Math.hypot(goal.x - x.x, goal.y - y.x));
       if (flat) {
         // Not laid out (a closed panel, say): be there the next time it is measured.
         box = null;
@@ -134,8 +161,10 @@ export function createTravel(draw: (frame: TravelFrame) => void, liftBy = 0): Tr
       run();
     },
     lift(on) {
-      raised = on ? liftBy : 0;
-      if (box && liftBy && !prefersReducedMotion()) run();
+      const next = on ? (typeof liftBy === "function" ? liftBy() : liftBy) : 0;
+      if (next === raised) return;
+      raised = next;
+      if (box && !prefersReducedMotion()) run();
     },
     centre: () => ({ x: x.x, y: y.x }),
     hide() {

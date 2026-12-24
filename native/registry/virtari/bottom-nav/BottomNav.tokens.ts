@@ -1,0 +1,49 @@
+import type { Intent, TextSize, Theme } from "../../lib/core";
+import { withAlpha } from "../../lib/utils";
+
+export type BottomNavVariant = "material" | "ios" | "floating" | "underline";
+export type BottomNavSize = "sm" | "md" | "lg";
+export type BottomNavFabColor = Extract<Intent, "primary" | "accent" | "success">;
+
+export const BOTTOM_NAV_SIZES: Record<BottomNavSize, { height: "xl" | "2xl" | "3xl"; icon: number; text: TextSize }> = {
+  sm: { height: "xl", icon: 20, text: "xs" },
+  md: { height: "2xl", icon: 24, text: "xs" },
+  lg: { height: "3xl", icon: 26, text: "sm" },
+};
+
+/** The material pill reaches this far past the icon on each side, and this far above and below. */
+export const PILL_REACH = { x: 16, y: 4 };
+/** The underline: share of the item it spans, and its thickness. */
+export const UNDERLINE = { span: 0.48, thickness: 3 };
+export const FAB = { size: 56, icon: 24, lift: 22 };
+export const BADGE = { size: 16, dot: 8, ring: 2, text: 10 };
+/** Space between a floating bar and the screen edges. */
+export const FLOAT_MARGIN = { side: 24, bottom: 12 };
+
+/** How the selected item is marked. `none` leaves it to color and weight. */
+export type BottomNavMark = "pill" | "capsule" | "underline" | "none";
+
+export function bottomNavPaint(theme: Theme, variant: BottomNavVariant) {
+  const mark: BottomNavMark = variant === "material" ? "pill" : variant === "floating" ? "capsule" : variant === "underline" ? "underline" : "none";
+  const barRadius = variant === "floating" ? theme.radius.bottomNav : 0;
+  const inset = theme.space[2];
+  return {
+    mark,
+    barRadius,
+    inset,
+    itemRadius: variant === "floating" ? Math.max(0, barRadius - theme.space[1]) : theme.radius.navItem,
+    ink: theme.color.textMuted,
+    inkActive: theme.color.primaryText,
+    // Translucent, so the same mark sits on a solid bar and on glass.
+    markFill: mark === "underline" ? theme.color.primarySolid
+      : mark === "capsule" ? withAlpha(theme.color.text, theme.stateOpacity.hover)
+      : withAlpha(theme.color.primarySolid, theme.stateOpacity.pressed),
+    markRadius: mark === "capsule" ? Math.max(0, barRadius - theme.space[1]) : theme.radius.full,
+  };
+}
+export type BottomNavPaint = ReturnType<typeof bottomNavPaint>;
+
+export function fabPaint(theme: Theme, color: BottomNavFabColor, pressed: boolean) {
+  const name = `${color[0]!.toUpperCase()}${color.slice(1)}` as "Primary";
+  return { fill: pressed ? theme.color[`${color}SolidActive`] : theme.color[`${color}Solid`], ink: theme.color[`on${name}`] };
+}

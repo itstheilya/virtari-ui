@@ -56,14 +56,14 @@
     cursor: pointer;
     user-select: none;
     transition: background-color var(--vds-duration-fast, 100ms) var(--vds-ease-out, ease-out),
-      box-shadow 180ms ease-out;
+      box-shadow var(--vds-duration-fast, 100ms) var(--vds-ease-out, ease-out);
     @media (prefers-reduced-motion: reduce) {
       transition-duration: 0s;
     }
   }
 
   .vds-phone-input-country:hover:not(:disabled) {
-    background-color: var(--phone-input-country-bg-hover);
+    background-color: color-mix(in oklch, var(--phone-input-country-bg-hover) var(--vds-control-fill, 100%), transparent);
   }
 
   .vds-phone-input-country:focus-visible {
@@ -110,7 +110,7 @@
   .vds-phone-input-country [data-landing] {
     animation:
       vds-phone-country-land var(--vds-spring-press-duration, 300ms) var(--vds-spring-press, ease-out),
-      vds-phone-country-show 140ms var(--vds-ease-out, ease-out);
+      vds-phone-country-show var(--vds-duration-fast, 100ms) var(--vds-ease-out, ease-out);
     @media (prefers-reduced-motion: reduce) { animation: none; }
   }
 

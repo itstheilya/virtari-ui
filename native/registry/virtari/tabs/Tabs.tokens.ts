@@ -1,0 +1,104 @@
+import type { ControlSize, TextSize, Theme } from "../../lib/core";
+import type { TravelBox } from "../../lib/primitives";
+
+export type TabsVariant = "underline" | "line" | "pills" | "segmented" | "boxed" | "bordered" | "solid" | "soft" | "ghost";
+export type TabsSize = ControlSize;
+export type TabsOrientation = "horizontal" | "vertical";
+
+export const TABS_SIZES: Record<TabsSize, { padding: keyof Theme["space"]; text: TextSize; gap: number; icon: number }> = {
+  "2xs": { padding: 2, text: "xs", gap: 4, icon: 14 },
+  xs: { padding: 2.5, text: "xs", gap: 4, icon: 14 },
+  sm: { padding: 3, text: "sm", gap: 6, icon: 16 },
+  md: { padding: 4, text: "sm", gap: 8, icon: 18 },
+  lg: { padding: 5, text: "base", gap: 8, icon: 20 },
+  xl: { padding: 6, text: "base", gap: 8, icon: 20 },
+  "2xl": { padding: 7, text: "lg", gap: 10, icon: 22 },
+  "3xl": { padding: 8, text: "xl", gap: 12, icon: 24 },
+};
+
+/** Thickness of the underline and of the top line. */
+export const LINE = 2;
+/** Points the line thickens while a finger holds it. A filled indicator grows by 4. */
+export const LINE_LIFT = 2;
+/** Space kept beside a tab that is scrolled into view, so the next one peeks in. */
+export const SCROLL_PEEK = 24;
+/** How far a new panel travels as it arrives. */
+export const CONTENT_TRAVEL = 16;
+
+/** `edge` is a line along one side, `fill` covers the tab, `box` is a browser tab open toward the panel. */
+export type IndicatorShape = "edge" | "fill" | "box";
+
+export interface TabsPaint {
+  gap: number;
+  /** Padding of the track. Only the segmented track has any. */
+  inset: number;
+  trackFill: string;
+  trackRadius: number;
+  /** The side a hairline runs along, in reading terms. */
+  rule: "after" | "before" | null;
+  triggerRadius: number;
+  triggerBorder: string | null;
+  ink: string;
+  inkActive: string;
+  shape: IndicatorShape;
+  /** Which side an `edge` or the open side of a `box` is on. */
+  side: "after" | "before";
+  indicatorFill: string;
+  indicatorBorder: string | null;
+  indicatorRadius: number;
+  indicatorShadow: string | null;
+  ruleColor: string;
+}
+
+export function tabsPaint(theme: Theme, variant: TabsVariant, vertical: boolean): TabsPaint {
+  const { color, radius, space } = theme;
+  const base: TabsPaint = {
+    gap: space[1], inset: 0, trackFill: "transparent", trackRadius: 0, rule: null,
+    triggerRadius: radius.tabsTrigger, triggerBorder: null, ink: color.textMuted, inkActive: color.text,
+    shape: "fill", side: "after", indicatorFill: color.primarySolid, indicatorBorder: null,
+    indicatorRadius: radius.tabsTrigger, indicatorShadow: null, ruleColor: color.borderMuted,
+  };
+  switch (variant) {
+    case "underline":
+      return { ...base, gap: vertical ? 0 : space[4], rule: "after", triggerRadius: 0, shape: "edge", side: "after", indicatorRadius: LINE / 2 };
+    case "line":
+      return { ...base, gap: vertical ? 0 : space[4], rule: "before", triggerRadius: 0, shape: "edge", side: "before", indicatorRadius: LINE / 2 };
+    case "pills":
+      return { ...base, triggerRadius: radius.badge, indicatorRadius: radius.badge, inkActive: color.onPrimary };
+    case "segmented": {
+      // A column of short rows would curve under its first and last label as a capsule.
+      const track = vertical ? radius.control : radius.segmented;
+      const tile = Math.max(0, track - space[1]);
+      return {
+        ...base, gap: 0, inset: space[1], trackFill: color.bgMuted, trackRadius: track, triggerRadius: tile,
+        // On a dark track the tile is the lighter of the two, as a raised thing is.
+        indicatorFill: theme.isDark ? theme.palette.neutral[6] : color.surface, indicatorRadius: tile,
+        // Tone alone is 1.1:1 against the track, so the tile also casts a shadow and carries a line.
+        indicatorShadow: theme.shadow.sm, indicatorBorder: color.border,
+      };
+    }
+    case "boxed":
+      return {
+        ...base, gap: 0, rule: "after", triggerRadius: radius.tabsBoxed, shape: "box", side: "after",
+        indicatorFill: color.surface, indicatorBorder: color.border, indicatorRadius: radius.tabsBoxed, ruleColor: color.border,
+      };
+    case "bordered":
+      return { ...base, triggerBorder: color.border, inkActive: color.onPrimary };
+    case "solid":
+      return { ...base, inkActive: color.onPrimary };
+    case "soft":
+      return { ...base, indicatorFill: color.primaryBg, inkActive: color.primaryText };
+    case "ghost":
+      return { ...base, indicatorFill: color.bgMuted };
+  }
+}
+
+/** Where the indicator rests on a tab. Boxes are measured from the physical left. */
+export function indicatorBox(paint: TabsPaint, vertical: boolean, rtl: boolean): (item: TravelBox) => TravelBox {
+  if (paint.shape !== "edge") return (item) => item;
+  const far = paint.side === "after";
+  if (!vertical) return (item) => ({ x: item.x, w: item.w, h: LINE, y: far ? item.y + item.h - LINE : item.y });
+  // In a column the line sits toward the panel, which is the end side for an underline.
+  const right = far !== rtl;
+  return (item) => ({ y: item.y, h: item.h, w: LINE, x: right ? item.x + item.w - LINE : item.x });
+}

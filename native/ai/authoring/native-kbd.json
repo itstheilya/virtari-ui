@@ -1,0 +1,19 @@
+{
+  "id": "native-kbd",
+  "category": "display",
+  "description": "Keycaps and shortcuts, for tablets and phones with a keyboard attached.",
+  "guidance": [
+    "Use Kbd for literal keys and KbdShortcut with combo, such as mod+shift+k. mod is Command on Apple keyboards and Control elsewhere.",
+    "iPhone and iPad show Mac signs, Android shows words, and a browser is asked. Set platform only for a known other computer or for documentation.",
+    "KbdShortcut speaks the English key names. Pass accessibilityLabel in the app's language to replace them.",
+    "Shortcuts read left to right in right-to-left screens too."
+  ],
+  "pitfalls": [
+    "It only displays. It does not listen for keys.",
+    "Most phones have no keyboard. Show shortcuts on tablets or in a help screen, never as the only way to do something."
+  ],
+  "related": [
+    "native-text",
+    "native-button"
+  ]
+}

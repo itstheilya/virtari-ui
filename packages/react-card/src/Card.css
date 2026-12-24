@@ -8,7 +8,7 @@
     min-inline-size: 0;
     overflow-wrap: anywhere;
     color: var(--card-text-color);
-    background-color: var(--card-background);
+    background-color: color-mix(in oklch, var(--card-background) var(--card-fill), transparent);
     border: var(--card-border-width) solid var(--card-border-color);
     --card-effective-radius: min(
       var(--card-radius),
@@ -43,7 +43,7 @@
       border-color var(--card-transition-duration) var(--card-transition-easing),
       box-shadow var(--card-transition-duration) var(--card-transition-easing),
       transform var(--card-transition-duration) var(--card-transition-easing),
-      scale var(--vds-spring-press-duration, 300ms) var(--vds-spring-press, ease-out);
+      var(--card-press-transition);
   }
 
   .vds-card[data-interactive] {
@@ -54,6 +54,7 @@
   /* A press on a control inside the card belongs to that control. */
   .vds-card[data-interactive]:active:not(:has(:is(a, button, input, select, textarea, label, [role="button"]):active)) {
     scale: var(--card-press-scale);
+    --card-press-transition: scale var(--vds-spring-quick-duration, 190ms) var(--vds-spring-quick, ease-out);
   }
 
   /* Press light, under the content and clipped by the card. */
@@ -62,7 +63,7 @@
     position: absolute;
     inset: 0;
     z-index: -1;
-    background: radial-gradient(circle 12rem at var(--vds-press-x, 50%) var(--vds-press-y, 50%), var(--vds-press-light), transparent);
+    background: radial-gradient(circle 12rem at var(--vds-press-x, 50%) var(--vds-press-y, 50%), var(--card-light), transparent);
     opacity: 0;
     pointer-events: none;
     transition: opacity var(--vds-press-light-out) var(--vds-ease-out);
@@ -78,9 +79,17 @@
     -webkit-backdrop-filter: var(--vds-surface-backdrop, none);
     backdrop-filter: var(--vds-surface-backdrop, none);
   }
+  .vds-card:is([data-variant="outline"], [data-variant="soft"]) {
+    -webkit-backdrop-filter: var(--vds-control-backdrop, none);
+    backdrop-filter: var(--vds-control-backdrop, none);
+  }
+  /* Content of a blurred card is not blurred again. */
+  .vds-card:not([data-variant="ghost"]) > * {
+    --vds-control-backdrop: none;
+  }
 
   .vds-card[data-interactive]:hover {
-    background-color: var(--card-background-hover);
+    background-color: color-mix(in oklch, var(--card-background-hover) var(--card-fill), transparent);
     border-color: var(--card-border-color-hover);
     box-shadow: var(--card-shadow-hover);
     transform: translateY(var(--card-hover-translate-y));

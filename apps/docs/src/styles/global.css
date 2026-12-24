@@ -1,9 +1,9 @@
 /* Foundation — imported once at app root */
 @import "@virtari-packages/core";
 @import "@virtari-packages/tokens";
-@import "@virtari-packages/utilities";
 
-/* Component styles */
+/* Component styles. The editors, flow, data table and color picker are large, so
+   the pages that show them import those stylesheets themselves. */
 @import "@virtari-packages/react-button/styles";
 @import "@virtari-packages/react-button/styles/effects";
 @import "@virtari-packages/react-button/styles/animations";
@@ -26,9 +26,6 @@
 @import "@virtari-packages/react-tooltip/styles";
 @import "@virtari-packages/react-popover/styles";
 @import "@virtari-packages/react-dropdown-menu/styles";
-@import "@virtari-packages/react-editor/styles";
-@import "@virtari-packages/react-yoopta-editor/tokens";
-@import "@virtari-packages/react-yoopta-editor/styles";
 @import "@virtari-packages/react-alert-dialog/styles";
 @import "@virtari-packages/react-toast/styles";
 @import "@virtari-packages/react-radio-group/styles";
@@ -62,13 +59,10 @@
 @import "@virtari-packages/react-code/styles";
 @import "@virtari-packages/react-carousel/tokens";
 @import "@virtari-packages/react-carousel/styles";
-@import "@virtari-packages/react-color-picker/styles";
 @import "@virtari-packages/react-command/styles";
-@import "@virtari-packages/react-data-table/styles";
 @import "@virtari-packages/react-empty-state/styles";
 @import "@virtari-packages/react-fieldset/styles";
 @import "@virtari-packages/react-file-upload/styles";
-@import "@virtari-packages/react-flow/styles";
 @import "@virtari-packages/react-form/styles";
 @import "@virtari-packages/react-pagination/styles";
 @import "@virtari-packages/react-stepper/styles";
