@@ -105,7 +105,7 @@ export function Carousel({
   const go = useCallback((index: number, velocity = 0) => {
     const next = track.loop ? index : Math.max(0, Math.min(track.maxIndex, index));
     place.current = next;
-    offset.value = springTo(restOf(next, track), "settle", reduced, velocity);
+    offset.value = springTo(restOf(next, track), "glide", reduced, velocity);
     const shown = track.loop ? wrap(next, count) : next;
     setActive((now) => { if (now !== shown) queueMicrotask(() => report(shown)); return shown; });
   }, [track, reduced, offset, count, report]);

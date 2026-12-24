@@ -4,7 +4,7 @@ export type TooltipSize = "sm" | "md" | "lg";
 export type TooltipVariant = "default" | "inverted" | "info" | "success" | "warning" | "danger";
 
 export const TOOLTIP_MAX = 288;
-export const TOOLTIP_MOTION = { spring: "slide", enter: 0.6, exit: 0.9, shift: 4, time: 100 } as const;
+export const TOOLTIP_MOTION = { spring: "quick", enter: 0.8, exit: 0.9, shift: 4, time: 100 } as const;
 
 export const TOOLTIP_SIZES: Record<TooltipSize, { inline: keyof Theme["space"]; block: keyof Theme["space"]; text: TextSize; arrow: number }> = {
   sm: { inline: 2, block: 1, text: "xs", arrow: 6 },

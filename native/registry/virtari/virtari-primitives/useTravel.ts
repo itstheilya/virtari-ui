@@ -57,6 +57,8 @@ export interface Travel {
 
 const REACH = 0.24;
 const PER_SPEED = 1 / 4200;
+/** Seconds a released indicator coasts, which is what makes a flick count. */
+const COAST = 0.12;
 const identity = (box: TravelBox) => box;
 
 export function useTravel({ value, onSelect, orientation = "horizontal", draggable = true, boxOf = identity, lift = 4, give = 12, scrolls = false }: TravelOptions): Travel {
@@ -71,6 +73,7 @@ export function useTravel({ value, onSelect, orientation = "horizontal", draggab
   const flex = useSharedValue(0), lean = useSharedValue(0), rise = useSharedValue(0);
   const shown = useSharedValue(false);
   const dragging = useSharedValue(false);
+  const coast = useSharedValue(0);
   const active = useSharedValue<string | null>(value);
   const from = useSharedValue(0);
   const start = useSharedValue({ x: 0, y: 0 });
@@ -86,8 +89,8 @@ export function useTravel({ value, onSelect, orientation = "horizontal", draggab
     const move = animate && shown.value && !reduced;
     placed.value = !move;
     if (!move) flex.value = lean.value = 0;
-    x.value = move ? springTo(item.x + item.w / 2, "settle") : item.x + item.w / 2;
-    y.value = move ? springTo(item.y + item.h / 2, "settle") : item.y + item.h / 2;
+    x.value = move ? springTo(item.x + item.w / 2, "slide") : item.x + item.w / 2;
+    y.value = move ? springTo(item.y + item.h / 2, "slide") : item.y + item.h / 2;
     w.value = move ? withSpring(item.w, SIZE) : item.w;
     h.value = move ? withSpring(item.h, SIZE) : item.h;
     shown.value = true;
@@ -164,7 +167,7 @@ export function useTravel({ value, onSelect, orientation = "horizontal", draggab
       if (across > 12 && across > along) { held.value = false; GestureStateManager.fail(event.handlerTag); }
       else if (along > 4) GestureStateManager.activate(event.handlerTag);
     },
-    onActivate: () => { "worklet"; dragging.value = true; placed.value = false; scheduleOnRN(onDrag); },
+    onActivate: () => { "worklet"; dragging.value = true; coast.value = 0; placed.value = false; scheduleOnRN(onDrag); },
     onUpdate: (event) => {
       "worklet";
       const point = vertical ? event.y : event.x;
@@ -188,6 +191,7 @@ export function useTravel({ value, onSelect, orientation = "horizontal", draggab
       w.value = reduced ? over.w : withSpring(over.w, SIZE);
       h.value = reduced ? over.h : withSpring(over.h, SIZE);
     },
+    onDeactivate: (event) => { "worklet"; coast.value = (vertical ? event.velocityY : event.velocityX) * COAST; },
     onFinalize: (event) => {
       "worklet";
       rise.value = springTo(0, "press", reduced);
@@ -195,7 +199,15 @@ export function useTravel({ value, onSelect, orientation = "horizontal", draggab
       dragging.value = false;
       // Let go far off the track, the drag is called off.
       const across = Math.abs(vertical ? event.x - start.value.x : event.y - start.value.y);
-      scheduleOnRN(commit, event.canceled || across > 96 ? null : active.value);
+      if (event.canceled || across > 96) { scheduleOnRN(commit, null); return; }
+      // A flick moves on by one item at most, and never onto a disabled one.
+      const centre = (entry: Item) => { "worklet"; return vertical ? entry.y + entry.h / 2 : entry.x + entry.w / 2; };
+      const row = items.value.filter((entry) => !entry.disabled).sort((a, b) => centre(a) - centre(b));
+      const here = row.findIndex((entry) => entry.value === active.value);
+      const landing = (vertical ? y.value : x.value) + coast.value;
+      const next = row[here + (landing > centre(row[here]!) ? 1 : -1)];
+      const lands = next && Math.abs(landing - centre(next)) < Math.abs(landing - centre(row[here]!)) ? next : row[here];
+      scheduleOnRN(commit, lands?.value ?? active.value);
     },
   });
 
