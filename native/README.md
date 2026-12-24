@@ -1,0 +1,151 @@
+# Virtari Native
+
+Virtari for React Native and Expo. The same components, parts, props and tokens as the web packages, rewritten for touch: springs, controls you can grab and drag, finger-sized targets, safe areas, the keyboard, right-to-left and real Liquid Glass on iOS 26.
+
+`@virtari-packages/react-tabs` is `@virtari-packages/native-tabs`. If you know one, you can guess the other. Where a phone has a better idiom, the native one uses it, and the component's skill says so.
+
+Needs Expo SDK 58 or React Native 0.88 with the New Architecture, React 19, Reanimated 4 and Gesture Handler 3. Earlier versions are not tested.
+
+## Install
+
+### As source in your app
+
+The [Virtari CLI](../packages/cli) copies editable source into the project. In the root of an Expo app:
+
+```sh
+npx virtari init --registry https://raw.githubusercontent.com/itstheilya/virtari-ui/main/native/registry.json
+npx virtari add button card layout input
+npx expo install --fix
+```
+
+`init` saves the registry address in `virtari.json`, so `add`, `list` and `diff` use it from then on. It also adds the [AI skills](#ai-tools) for React Native when the project depends on `react-native` or `expo`. `virtari-all` installs every component. `npx virtari list` shows the names.
+
+Import from the copied source:
+
+```tsx
+import { VirtariProvider } from "./src/virtari/lib/core";
+import { Button } from "./src/virtari/components/button";
+```
+
+### As packages
+
+The packages are published to the GitHub registry, for people with access to it:
+
+```sh
+npm install @virtari-packages/native-core @virtari-packages/native-button
+npx expo install react-native-reanimated react-native-worklets react-native-gesture-handler react-native-safe-area-context react-native-svg
+```
+
+They ship TypeScript source, which Metro compiles with the app.
+
+## Provider
+
+Put one at the root. It includes `GestureHandlerRootView` and `SafeAreaProvider`.
+
+```tsx
+import { VirtariProvider } from "@virtari-packages/native-core";
+
+export default function App() {
+  return (
+    <VirtariProvider theme="system">
+      <Home />
+    </VirtariProvider>
+  );
+}
+```
+
+| Prop | Values | Default |
+| --- | --- | --- |
+| `theme` | `system`, `light`, `dark`, `dark-oled` | `system` |
+| `surfaceStyle` | `tonal`, `bordered`, `elevated`, `glass`, `liquid-glass` | `tonal` |
+| `radius` | `sharp`, `soft`, `round`, `pill` | `soft` |
+| `density` | `touch`, `compact` (the web's pointer sizes, for tablets with a trackpad) | `touch` |
+| `dir` | `ltr`, `rtl` | the device's direction |
+| `motion` | `system`, `full`, `reduced` | `system` |
+| `colors`, `fonts`, `glass` | see below | |
+
+A screen that the system presents in its own window, such as a native modal route, needs a `<PortalHost>` around its content. Otherwise overlays opened there appear behind it.
+
+## Theming
+
+```tsx
+const theme = useTheme();
+<View style={{ gap: theme.spacing.stackGap, padding: theme.spacing.slotGap }} />
+```
+
+Names follow the web tokens: `--vds-color-text-muted` is `theme.color.textMuted`, `--vds-space-2-5` is `theme.space[2.5]`. `createStyles((t) => ({ … }))` builds shared styles once per theme. `ThemeScope` changes the theme for one part of a screen.
+
+[docs/design-rules.md](docs/design-rules.md) has every lookup table, the recipes and the layout rules.
+
+## Brand
+
+```tsx
+import { createBrand } from "@virtari-packages/native-color-engine";
+
+const brand = createBrand({ primary: "#7c3aed" });
+
+<VirtariProvider colors={brand}>
+```
+
+`createBrand` works out every role that follows the primary color, for light, dark and OLED, and keeps text and solids readable. Create it outside a component or in `useMemo`. For single changes pass role names: `colors={{ primarySolid: "#7c3aed", onPrimary: "#ffffff" }}`, or one map per scheme.
+
+## Glass
+
+```tsx
+import { expoGlass } from "@virtari-packages/native-glass";
+
+<VirtariProvider surfaceStyle="liquid-glass" glass={expoGlass}>
+```
+
+It needs `expo-blur` and `expo-glass-effect` (`npx expo install expo-blur expo-glass-effect`). `glass` blurs panels, bars and overlays. `liquid-glass` keeps content solid and floats bars, menus and sheets above it.
+
+| Device | What is drawn |
+| --- | --- |
+| iOS 26 and later | the system's Liquid Glass, tinted so text stays readable |
+| Earlier iOS, web | a blur under the same tint |
+| Android | a nearly opaque tint, no blur |
+| Reduce Transparency or higher contrast on, or no `glass` prop | solid surfaces |
+
+## Fonts
+
+Load the files with `expo-font`, then name them:
+
+```tsx
+<VirtariProvider fonts={{ sans: { normal: "Inter-Regular", medium: "Inter-Medium", semibold: "Inter-SemiBold", bold: "Inter-Bold" } }}>
+```
+
+Give one file per weight. Android does not make bold out of a regular file. Persian and Arabic need a font that has those letters.
+
+## Right-to-left
+
+The provider follows the device, or takes `dir="rtl"`. Layout mirrors by itself with `start` and `end` styles. Directional icons take `directional`. For your own gestures and transforms, read `useDirection()`. Changing `dir` while the app runs mirrors Virtari and plain views; parts drawn by the system, such as the back swipe, follow the app's own setting (`I18nManager`) after a restart.
+
+## AI tools
+
+```sh
+npx virtari skills add --area react-native
+npx virtari add virtari-ai
+cat src/virtari/ai/AGENTS.md >> AGENTS.md
+```
+
+The skills come with the CLI and land in `.agents/skills`. Start with `virtari-react-native`; there is one per component as `virtari-native-<name>`, one per foundation as `virtari-foundation-native-<name>`. The `virtari-ai` item adds the design-rule checker, `src/virtari/ai/virtari-native-check.mjs`, and the project contract for React Native. Claude Code reads `CLAUDE.md`: copy `src/virtari/ai/CLAUDE.md` to the root, or add `@AGENTS.md` to the one you have. Optional: merge `src/virtari/ai/claude-settings.json` into `.claude/settings.json`, and the check runs after every edit.
+
+Run the check yourself and in CI:
+
+```sh
+node src/virtari/ai/virtari-native-check.mjs
+```
+
+It exits 1 on any finding. It needs the project's `typescript`, which Expo's TypeScript template has. `--rules` lists the rules, `--json` prints data, `--no-allow` ignores exceptions.
+
+## Limits
+
+- The components are checked in Chromium through React Native Web and with Jest. Try blur, shadows, haptics, screen readers and the feel of gestures on real devices before a release.
+- Android has no glass blur.
+- Theme values are fixed when the package is built. They do not follow a web stylesheet.
+- Flow editors, rich text editors and other parts that depend on a browser are reduced or missing. Each component's skill lists its limits.
+- React Native Web is used for previews. Use the `react-*` packages for a website.
+
+## Work on it
+
+See [AGENTS.md](AGENTS.md). MIT licensed, with [third-party notices](THIRD_PARTY_NOTICES.md).

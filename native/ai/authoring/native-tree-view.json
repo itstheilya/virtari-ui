@@ -1,0 +1,25 @@
+{
+  "id": "native-tree-view",
+  "category": "navigation",
+  "description": "Nested rows that unfold in place, with optional single or multiple selection.",
+  "guidance": [
+    "Nest TreeViewItem in TreeViewItem. Every id must be unique in the tree.",
+    "With selectionMode single or multiple, the row selects and the arrow unfolds, so a folder can be selected while it stays closed. With none, the whole row unfolds.",
+    "Control it with expandedIds and selectedIds, or start with defaultExpandedIds and defaultSelectedIds.",
+    "Screen readers hear the level and state of a row and unfold it with an accessibility action. Translate labels (level, expand, collapse).",
+    "On web the tree is one Tab stop with arrow keys, Home, End and typing to find a row."
+  ],
+  "pitfalls": [
+    "All open rows are rendered. For thousands of rows, use a virtualized list.",
+    "Selecting a parent does not select its children, and there is no half-selected state.",
+    "Closed branches unmount, so state inside a label is lost.",
+    "Every level moves in by 20 points. Beyond about five levels a phone has little room left for the label, which wraps to two lines.",
+    "Phones have no tree role, so rows are announced as buttons with a level.",
+    "Rows cannot be dragged to a new place."
+  ],
+  "related": [
+    "native-accordion",
+    "native-nav",
+    "native-breadcrumb"
+  ]
+}

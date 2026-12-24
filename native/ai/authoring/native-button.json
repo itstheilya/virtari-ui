@@ -1,0 +1,17 @@
+{
+  "id": "native-button",
+  "category": "actions",
+  "description": "Press action with intent colors, five variants, icon slots and a loading state.",
+  "guidance": [
+    "color says what the action means, variant says how loud it is. The default is primary, solid, md. Use one solid button per view.",
+    "Put icons in leftSection and rightSection and the label in children. Icons take the button's color and size by themselves.",
+    "An icon-only button needs accessibilityLabel. It warns in development without one.",
+    "loading blocks presses, keeps the button's width and is announced as busy. Pass loadingText in the app's language.",
+    "A button stretches in a column like any React Native view. Use alignSelf or a Cluster to let it hug its label, and fullWidth to make it fill a row."
+  ],
+  "pitfalls": [
+    "Do not use variant for danger. Use color=\"danger\".",
+    "Do not add your own press opacity or scale. The button already springs under the finger."
+  ],
+  "related": ["native-button-group", "native-icons", "native-copy-button"]
+}

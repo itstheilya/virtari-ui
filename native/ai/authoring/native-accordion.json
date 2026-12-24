@@ -1,0 +1,19 @@
+{
+  "id": "native-accordion",
+  "category": "overlays",
+  "description": "A group of rows that open in place, one at a time or several, and FAQAccordion for a list of questions.",
+  "guidance": [
+    "Compose Accordion with AccordionItem (value), AccordionTrigger and AccordionContent. type is required: single works with a string, multiple with a list of strings. In single mode pass collapsible to let the open item close.",
+    "Set variant, size, color, iconType and iconPosition on the group. A trigger can override the icon, an item can override the color.",
+    "Variants: plain and ghost for settings inside a panel, contained or bordered for one framed group, separated or filled for cards of their own. contained and separated follow the surface style, so they turn to glass where panels do.",
+    "Plain words in a trigger or content are styled for you. Pass elements for anything richer.",
+    "Closed content is unmounted. Pass forceMount to AccordionContent to keep the state of a form inside.",
+    "FAQAccordion takes items with id, question and answer. It keeps its own state."
+  ],
+  "pitfalls": [
+    "Do not put a button inside AccordionTrigger. The whole row is one button and a screen reader would not reach the second one.",
+    "Items must be direct children of Accordion. In a fragment the dividers between them are lost.",
+    "There is no headingLevel and no structured data: a phone reader announces one role per element, and here it is the button."
+  ],
+  "related": ["native-collapsible", "native-text", "native-icons"]
+}

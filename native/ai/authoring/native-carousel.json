@@ -1,0 +1,22 @@
+{
+  "id": "native-carousel",
+  "category": "data",
+  "description": "Slides that follow the finger and land on a spring, with dots, buttons, looping and autoplay that can be paused.",
+  "guidance": [
+    "Put one element per slide inside Carousel. CarouselSlide fills its place and wraps plain words. All slides are as tall as the tallest.",
+    "Dots are on by default. They are one control: tap one, slide a finger along them, or swipe up and down with a screen reader. Turn them off only when navigation is on. Over ten pages a number is drawn.",
+    "slidesPerView={1.2} with spaceBetween lets the next slide peek in. centeredSlides keeps the active one in the middle.",
+    "onSlideChange gives the index. The ref has slideTo, slideNext, slidePrev, play, pause and activeIndex.",
+    "autoplay always draws a pause button. It stops when somebody swipes or presses, waits while a finger is down, and does not start with reduced motion or a screen reader.",
+    "effect is slide, fade or coverflow. orientation vertical needs a height on the carousel.",
+    "Pass prevLabel, nextLabel, pauseLabel, playLabel and slideLabel in the app's language, and accessibilityLabel to say what the slides are."
+  ],
+  "pitfalls": [
+    "Every slide is mounted. Use a horizontal FlatList for dozens of heavy slides.",
+    "Swiper's options and events do not exist here: no thumbs, grid, zoom, free mode, scrollbar or virtual slides.",
+    "Do not nest a horizontal scroller or a horizontal slider in a slide. Both want the same finger movement.",
+    "A vertical carousel inside a vertically scrolling screen competes with the page. Prefer horizontal there.",
+    "loop needs more slides than are visible at once, otherwise it is ignored."
+  ],
+  "related": ["native-scroll-area", "native-button", "native-card"]
+}

@@ -1,0 +1,32 @@
+{
+  "id": "native-select",
+  "category": "forms",
+  "description": "Select for one value, Combobox for search and several values, and SelectField for a label, help and error. Short lists open as a menu, long ones as a sheet with search.",
+  "guidance": [
+    "Compose Select > SelectTrigger > SelectValue, and SelectContent with SelectItem. value, defaultValue and onValueChange belong on Select. size, appearance, loading, clearable and invalid belong on SelectTrigger. An empty string is no selection.",
+    "SelectContent chooses its form from the number of items: up to eight open as a menu under the field, more open as a bottom sheet with search. Force it with presentation=\"menu\" or \"sheet\", and turn search on or off with searchable.",
+    "In a menu, hold the field, slide to an item and let go. A sheet closes when it is pulled down by its top, or by the list once that is at its start.",
+    "Wrap the control in SelectField, or any field that provides FieldContext. The trigger takes its name, hint, error, required, disabled and read-only state from there, and the sheet takes its title. Without a field, pass accessibilityLabel.",
+    "Give SelectItem a textValue when its children are more than text. Search and screen readers use it.",
+    "clearable shows a button while something is selected. It empties the value itself, then calls onClear. The web only calls onClear.",
+    "Combobox takes items with stable value and label strings. Compose ComboboxTrigger and ComboboxContent with ComboboxInput, ComboboxList, ComboboxOptions and ComboboxEmpty. multiple uses an array of values, keeps the sheet open and shows a Done button.",
+    "Search ignores case, accents and the difference between Persian and Arabic letters. Replace it with filter. To search on a server, pass onSearchChange and update items and loading yourself; items are then shown as given.",
+    "ComboboxOptions draws only the rows near the screen, so thousands of items are fine. There is no virtualized prop.",
+    "Translate the built-in words: searchPlaceholder, emptyMessage, closeLabel, doneLabel, clearLabel and removeLabel.",
+    "The search field waits for a tap, so the keyboard does not cover the list at once. Set autoFocus on ComboboxInput when typing is the only sensible start."
+  ],
+  "pitfalls": [
+    "Select keeps every item in memory and does not draw rows on demand. Use Combobox for more than about a hundred items.",
+    "ComboboxOptions expects rows of one height. Rows of different heights still scroll, but the sheet may open a little beside the current choice.",
+    "Fetching, cancelling old requests and required-field checks are up to the app. When results are replaced, keep the chosen item in items, or the field shows its value instead of its label.",
+    "The crosses on chips are for touch. A screen reader removes a chip through the actions of the field.",
+    "There is no name or form prop. React Native has no form submission."
+  ],
+  "related": [
+    "native-dropdown-menu",
+    "native-fieldset",
+    "native-input",
+    "native-language-picker",
+    "native-command"
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "id": "native-primitives",
+  "category": "foundation",
+  "description": "Behaviour without a look of its own: Pressable, Overlay, presence, anchoring, Collapse, FieldFrame and the draggable selection.",
+  "guidance": [
+    "Use these to build a component that Virtari does not have. For a screen, use the finished components.",
+    "Pressable brings the press spring and light, the focus ring, the disabled state and a press area of at least 44 points. Pick scale: control, icon, wide, card or none.",
+    "Overlay with usePresence makes anything that opens over the page. Render it while presence.mounted is true. Back and Escape close the topmost layer only.",
+    "useAnchor places content next to its trigger, flips it when there is no room and keeps it inside the safe area and above the keyboard.",
+    "FieldFrame draws the fill, the 3:1 edge, the status and the focus ring of an editable control.",
+    "useTravel moves a selection indicator on a spring and lets a finger drag it between items."
+  ],
+  "pitfalls": [
+    "Pressable has no role by default. Set accessibilityRole and a name.",
+    "Pressable with an asChild child has no press spring or light. The child draws its own feedback.",
+    "Content placed by useAnchor must be absolutely positioned and is invisible until it is measured.",
+    "On Android a press area cannot reach outside the parent's bounds."
+  ],
+  "related": [
+    "native-core",
+    "native-utils",
+    "native-button",
+    "native-dialog",
+    "native-popover"
+  ]
+}

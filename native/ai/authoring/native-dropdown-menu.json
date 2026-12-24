@@ -1,0 +1,27 @@
+{
+  "id": "native-dropdown-menu",
+  "category": "overlays",
+  "description": "Menu of actions that grows out of its trigger, with submenus, checkbox and radio items, and slide-to-choose.",
+  "guidance": [
+    "Compose DropdownMenu > DropdownMenuTrigger asChild around a Button, then DropdownMenuContent with DropdownMenuItem, Label, Separator and Group. Content draws itself above the page, so it needs no portal.",
+    "A tap opens the menu. Holding the trigger opens it too, and the same finger can slide to an item and let go to choose it. An open menu that fits the screen also lets a finger slide between rows. This works without any setup.",
+    "Use onSelect for the action. The menu then closes. Set closeOnSelect={false} on items that are often changed together, such as filters. This replaces the web's event.preventDefault().",
+    "DropdownMenuCheckboxItem takes checked and onCheckedChange. DropdownMenuRadioGroup takes value and onValueChange, with DropdownMenuRadioItem value inside. The check sits at the end of the row, so labels stay aligned.",
+    "Use color=\"danger\" for actions that are hard to undo, and say what is deleted in the words. Put them last, after a separator.",
+    "DropdownMenuSub unfolds inside the menu, because a phone has no room beside it. A held finger that rests on the row opens it. Use one level at most.",
+    "Put icons in leftSection and short hints in rightSection. They take the row's color and size.",
+    "The menu flips to the side with more room, stays inside the safe area and scrolls when it is taller than the screen. align=\"end\" suits a trigger at the end of a row."
+  ],
+  "pitfalls": [
+    "Do not use a menu for a form value. Use native-select.",
+    "An icon-only trigger needs accessibilityLabel.",
+    "While a menu is long enough to scroll, a drag inside it scrolls. Sliding from the trigger still works for the rows in view, and does not scroll by itself.",
+    "A held finger does not open the menu while a surrounding list is already scrolling: the finger must rest for about a fifth of a second first."
+  ],
+  "related": [
+    "native-button",
+    "native-select",
+    "native-popover",
+    "native-command"
+  ]
+}

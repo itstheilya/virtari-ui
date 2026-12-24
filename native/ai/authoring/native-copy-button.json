@@ -1,0 +1,21 @@
+{
+  "id": "native-copy-button",
+  "category": "actions",
+  "description": "Copies text to the clipboard and shows the result in place.",
+  "guidance": [
+    "Pass text. Add label for words beside the icon; without one the button is named by copyLabel, so say what is copied, such as Copy link.",
+    "The icon turns into a check for feedbackMs, 2000 by default, and copiedLabel replaces the label. The button keeps room for both, so it does not jump.",
+    "A failed copy shows an alert icon and announces errorLabel. onCopied and onCopyError report the real outcome.",
+    "The size prop is `size`, not copyButtonSize as on the web: 2xs, xs, sm (default), md and lg. The small drawing keeps a finger-sized hit area.",
+    "Translate copyLabel, copiedLabel and errorLabel. The result is announced once and the button's name does not change."
+  ],
+  "pitfalls": [
+    "It needs expo-clipboard in the app, which is native code: rebuild after installing.",
+    "onPress runs before copying and preventDefault cancels it. It does not mean the copy worked.",
+    "The announcement uses the phone's screen reader service. In a browser the result is only shown."
+  ],
+  "related": [
+    "native-button",
+    "native-icons"
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "id": "native-segmented-control",
+  "category": "forms",
+  "description": "One choice out of two to five, all visible, on a track whose tile can be dragged.",
+  "guidance": [
+    "SegmentedControl owns value, defaultValue and onValueChange. Each SegmentedControlItem has a string value and its label as children; icon puts a glyph before the label.",
+    "It is a radio group to assistive technology. Name it with accessibilityLabel, or put it in a Field, whose label, description, disabled and read-only state it picks up.",
+    "The tile springs to the selected segment and can be picked up and dragged to another. Set draggable={false} inside something that itself pans sideways.",
+    "size is sm, md or lg and is the height of the whole control: md is 44 points. fullWidth fills the row with equal segments. orientation=\"vertical\" stacks them.",
+    "disabled dims the whole control. disabled on one item dims only it, and a drag skips it. readOnly shows the selection and refuses to change it."
+  ],
+  "pitfalls": [
+    "SegmentedControlItem must be a direct child of SegmentedControl, because the tile is placed from the measured box of each segment.",
+    "It looks and moves exactly like Tabs with variant=\"segmented\", because it is built on that list. Use Tabs when the choice swaps a panel.",
+    "Without fullWidth, segments that do not fit scroll sideways. Keep to five short labels, or use a select.",
+    "There is no arrow-key movement between segments. With a keyboard every segment is its own stop."
+  ],
+  "related": ["native-tabs", "native-radio-group", "native-toggle"]
+}
