@@ -96,6 +96,8 @@ All documentation sections importing this package (some demonstrate another pack
 - `carousel/9` — Thumbs gallery; source `apps/docs/src/pages/CarouselPage.tsx` lines 421–471.
 - `carousel/10` — All nav variants; source `apps/docs/src/pages/CarouselPage.tsx` lines 474–510.
 - `carousel/11` — Usage; source `apps/docs/src/pages/CarouselPage.tsx` lines 513–530.
+- `charts/1` — All charts; source `apps/docs/src/pages/ChartsPage.tsx` lines 8–17.
+- `charts/2` — Usage; source `apps/docs/src/pages/ChartsPage.tsx` lines 19–43.
 - `checkbox/1` — States; source `apps/docs/src/pages/CheckboxPage.tsx` lines 298–313.
 - `checkbox/2` — Sizes; source `apps/docs/src/pages/CheckboxPage.tsx` lines 315–348.
 - `checkbox/3` — Nested Checkbox (Parent-Child); source `apps/docs/src/pages/CheckboxPage.tsx` lines 350–358.

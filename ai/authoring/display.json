@@ -274,6 +274,35 @@
         "This is not a focus-revealing skip-link primitive. Do not hide ordinary keyboard-focusable controls with it without implementing an appropriate visible focus treatment."
       ],
       "related": ["core", "react-icons", "react-button", "react-kbd"]
+    },
+    {
+      "id": "react-charts",
+      "category": "display",
+      "description": "Draw 19 animated, accessible chart types on Recharts with one shared legend, tooltip, headline card, table view and color order.",
+      "guidance": [
+        "Pick by question: LineChart for change over time, AreaChart for parts over time, BarChart for comparing, RankChart for a ranking that reorders, RangeChart for spread, CandlestickChart for prices, WaterfallChart for steps between two totals, DonutChart for up to five parts, TreemapChart for many, RingChart and GaugeChart for progress, FunnelChart for drop-off, SankeyChart for flows, ScatterChart for two measures, HeatmapChart for busy times or a calendar, StatusChart for uptime, LiveChart for streaming data, RadarChart for profiles, Sparkline beside a number.",
+        "Wrap a chart in ChartCard with title, and optionally value, change, caption and format. The card names the chart, its headline follows the pointer, and it brings the table view. Outside a card pass label to the chart.",
+        "Row charts take data, x (the field with the label) and series as [{ key, label }]. Leave color out so slots 1, 2, 3 are assigned in order. Set color only to positive, negative or neutral, or to keep one entity the same color across charts.",
+        "Set format to number, compact, percent, Intl options such as { currency: 'USD' }, or a function. The same format is used by the axis, tooltip, table and spoken summary.",
+        "Mark last year or a plan with { color: 'neutral', dashed: true }. LineChart takes forecast ({ from, low, high }) and goal, and measure lets people drag across the plot to compare two points.",
+        "Import @virtari-packages/react-charts/styles once. Install react-is with the same version as react, because Recharts needs it.",
+        "docs/charts.md has the full rules, sizes and color values. React Native uses the same names and props from @virtari-packages/native-charts."
+      ],
+      "pitfalls": [
+        "Never draw two units on two value axes. Use two charts.",
+        "Never cycle or generate a ninth color. Group the rest as Other.",
+        "Keep data, series and handlers stable between renders (module constants or useMemo); new arrays on every render restart the update animation.",
+        "LiveChart needs a value in x that is unique to each row, and new rows appended at the end. Give interval the real pace of the data.",
+        "FunnelChart, DonutChart, RingChart and TreemapChart take slices as { key, label, value }, not rows.",
+        "Charts draw in the browser. Server rendering outputs the frame, legend and summary without marks."
+      ],
+      "related": [
+        "charts-core",
+        "react-card",
+        "react-segmented-control",
+        "react-data-table",
+        "tokens"
+      ]
     }
   ]
 }
