@@ -13,12 +13,7 @@ Copy the source into an app that is [set up for Virtari Native](https://github.c
 npx virtari add tooltip
 ```
 
-Or, with access to the package registry:
-
-```sh
-npm install @virtari-packages/native-tooltip
-npx expo install react-native-reanimated react-native-svg
-```
+It uses `react-native-reanimated`, `react-native-svg`. The package itself is not on a registry yet.
 
 The app needs one `VirtariProvider` at its root. See the [Virtari Native README](https://github.com/itstheilya/virtari-ui/tree/main/native#readme).
 

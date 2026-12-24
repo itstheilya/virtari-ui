@@ -4,7 +4,7 @@ import { Button } from "@virtari-packages/react-button";
 import { prefersReducedMotion } from "@virtari-packages/utils";
 
 const TASKS = ["Send the invoice to Mina", "Review the release notes", "Book the photo studio"];
-const TURN = 640;
+const TURN = 460;
 const INPUT = ["pointerdown", "wheel", "keydown"] as const;
 
 /**
@@ -23,7 +23,7 @@ export function PageTurn() {
     if (!el || prefersReducedMotion()) return change();
     if (!document.startViewTransition) {
       change();
-      el.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 200, easing: "ease-out" });
+      el.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 150, easing: "ease-out" });
       return;
     }
     const box = el.getBoundingClientRect();

@@ -158,7 +158,7 @@ A surface mode answers one question: how does a surface separate from what is be
 | `bordered` | line | Canvas and every surface share one fill. Container borders are quiet; control borders are strong (3:1). Never the same weight for both, no resting shadows, and never a border directly inside a bordered parent. | Lines give the sharpest structure for data-heavy screens, and the two weights tell people what is a container and what can be typed in or pressed. |
 | `elevated` | shadow | Three levels only: resting, raised or hover, overlay. In dark, height is shown by a lighter surface, because a shadow on black carries no information. | Shadow reads as physical height, which suits card-based and marketing layouts. |
 | `glass`, where installed | blur over the app's own backdrop | Primary text on any glass; secondary text only on thick glass (overlays). Solid fills stay opaque. At most two glass layers. No glass field inside a glass card. | Text sits over colors you do not control, so opacity has a calculated floor and is never chosen by eye. |
-| `liquid-glass`, where installed | a floating control layer | Only bars, navigation, toolbars, floating buttons, segmented controls, menus, popovers, sheets and toasts. Never cards, tables, forms or fields. Primary text only; hierarchy comes from size and weight. Never liquid on liquid. One tinted element per view, and it is opaque. | Controls feel like a layer that content scrolls under; it is used sparingly because every translucent control competes with the content beneath it. |
+| `liquid-glass` | everything is glass | Surfaces, controls, bars and overlays bring their own translucent fill, tone filter and rim. Do not add `backdrop-filter`, lower a fill's opacity or put a blurred surface inside another. One tinted element per view. Prefer `tonal` or `glass` for reading-heavy pages. | Every translucent control competes with the content beneath it; the built-in fills keep text contrast, custom ones do not. |
 
 In every mode:
 
@@ -196,7 +196,7 @@ Use `Text` and `Heading`. In CSS use `--vds-text-xs` to `--vds-text-6xl`, `--vds
 | Duration | `--vds-duration-fastest` 50, `-fast` 100, `-normal` 200, `-slow` 300, `-slower` 400, `-slowest` 500ms |
 | Easing | `--vds-ease-out` (entering), `--vds-ease-in`, `--vds-ease-in-out`, `--vds-ease-spring`, `--vds-ease-bounce`, `--vds-ease-ios` |
 
-Always name the animated properties: a transition with no property animates everything. Entering surfaces ease out; dismissal is direct. The duration tokens become 0ms under `prefers-reduced-motion`, so motion built from them is already safe; motion built from raw values is not.
+Always name the animated properties: a transition with no property animates everything. Entering surfaces ease out; dismissal is direct. Springs (`--vds-spring-press`, `-quick`, `-slide`, `-settle`, `-glide`, `-bud`, `-gel`, `-swell`) are used with their own `-duration` token and only on `translate`, `scale` or `rotate`; [motion](./motion.md) says which one and why. The duration tokens become 0ms under `prefers-reduced-motion`, so motion built from them is already safe; motion built from raw values is not.
 
 ### Breakpoints
 

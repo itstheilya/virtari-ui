@@ -58,7 +58,7 @@ export const CommandList = forwardRef<HTMLDivElement, CommandListProps>(
     // Results that mount later, while typing, must appear at once.
     const [entering, setEntering] = useState(true);
     useEffect(() => {
-      const timer = window.setTimeout(() => setEntering(false), 450);
+      const timer = window.setTimeout(() => setEntering(false), 250);
       return () => window.clearTimeout(timer);
     }, []);
     return (

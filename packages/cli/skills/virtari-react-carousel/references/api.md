@@ -146,7 +146,7 @@ export interface CarouselProps
   /** Where the pagination sits. */
   paginationPosition?: CarouselPaginationPosition;
 
-  /** Enable autoplay (or pass Swiper's AutoplayOptions). */
+  /** Enable autoplay (or pass Swiper's AutoplayOptions). Comes with a pause button, waits while hovered or focused, and stays off under reduced motion. */
   autoplay?: boolean | AutoplayOptions;
   /** Name of the button that stops autoplay. Default "Pause slides". */
   pauseLabel?: string;

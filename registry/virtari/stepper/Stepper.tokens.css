@@ -37,33 +37,33 @@
     --stepper-tone-ring: color-mix(in oklab, var(--stepper-tone-solid) 18%, transparent);
 
     /* Status: pending */
-    --stepper-pending-bg: var(--vds-color-surface, #fff);
+    --stepper-pending-bg: color-mix(in oklch, var(--vds-color-surface, #fff) var(--vds-control-fill, 100%), transparent);
     --stepper-pending-text: var(--vds-color-text-subtle, #6b7280);
     --stepper-pending-border: var(--vds-color-border-muted, #e5e7eb);
     --stepper-pending-shadow: var(--vds-shadow-xs, 0 1px 2px rgb(0 0 0 / 0.05));
 
     /* Status: active */
-    --stepper-active-bg: var(--stepper-tone-solid);
+    --stepper-active-bg: color-mix(in oklch, var(--stepper-tone-solid) calc(80% + var(--vds-control-solid-fill, 100%) * 0.2), transparent);
     --stepper-active-text: var(--stepper-tone-on);
     --stepper-active-border: var(--stepper-tone-solid);
     --stepper-active-ring: var(--stepper-tone-ring);
     --stepper-active-shadow: 0 10px 22px -14px var(--stepper-tone-solid);
 
     /* Status: complete */
-    --stepper-complete-bg: var(--stepper-tone-solid);
+    --stepper-complete-bg: color-mix(in oklch, var(--stepper-tone-solid) calc(80% + var(--vds-control-solid-fill, 100%) * 0.2), transparent);
     --stepper-complete-text: var(--stepper-tone-on);
     --stepper-complete-border: var(--stepper-tone-solid);
     --stepper-complete-shadow: var(--vds-shadow-xs, 0 1px 2px rgb(0 0 0 / 0.05));
 
     /* Status: error */
-    --stepper-error-bg: var(--vds-color-danger-solid, #ef4444);
+    --stepper-error-bg: color-mix(in oklch, var(--vds-color-danger-solid, #ef4444) calc(80% + var(--vds-control-solid-fill, 100%) * 0.2), transparent);
     --stepper-error-text: var(--vds-color-on-danger, #fff);
     --stepper-error-border: var(--vds-color-danger-solid, #ef4444);
     --stepper-error-ring: color-mix(in oklab, var(--vds-color-danger-solid, #ef4444) 18%, transparent);
 
     /* Surface */
     --stepper-card-bg: var(--vds-surface-bg, var(--vds-color-surface, #fff));
-    --stepper-card-bg-hover: var(--vds-color-surface-hover, #f3f4f6);
+    --stepper-card-bg-hover: color-mix(in oklch, var(--vds-color-surface-hover, #f3f4f6) var(--vds-control-fill, 100%), transparent);
     --stepper-card-border: var(--vds-color-border-muted, #e5e7eb);
     --stepper-card-radius: var(--vds-radius-card, 0.75rem);
     --stepper-card-shadow: var(--vds-surface-shadow, var(--vds-shadow-xs, 0 1px 2px rgb(0 0 0 / 0.05)));
@@ -76,10 +76,10 @@
     --stepper-desc-color: var(--vds-color-text-muted, #6b7280);
 
     /* Motion */
-    --stepper-transition: var(--vds-transition-base, 200ms ease-out);
+    --stepper-transition: 150ms var(--vds-ease-out, ease-out);
     --stepper-transition-spring: var(--vds-spring-settle-duration, 300ms) var(--vds-spring-settle, cubic-bezier(0.22, 1.2, 0.36, 1));
     --stepper-entrance-duration: var(--vds-duration-slow, 300ms);
-    --stepper-stagger: 42ms;
+    --stepper-stagger: 20ms;
   }
 
   .vds-stepper[data-tone="neutral"] {
@@ -149,29 +149,29 @@
   }
 
   .vds-stepper[data-variant="soft"] {
-    --stepper-pending-bg: var(--vds-color-bg-subtle, #f9fafb);
+    --stepper-pending-bg: color-mix(in oklch, var(--vds-color-bg-subtle, #f9fafb) var(--vds-control-fill, 100%), transparent);
     --stepper-pending-border: transparent;
-    --stepper-pending-shadow: none;
-    --stepper-active-bg: var(--stepper-tone-bg);
+    --stepper-pending-shadow: 0 0 0 0 transparent;
+    --stepper-active-bg: color-mix(in oklch, var(--stepper-tone-bg) var(--vds-control-fill, 100%), transparent);
     --stepper-active-text: var(--stepper-tone-text);
     --stepper-active-border: var(--stepper-tone-border);
     --stepper-active-shadow: none;
-    --stepper-complete-bg: var(--stepper-tone-bg);
+    --stepper-complete-bg: color-mix(in oklch, var(--stepper-tone-bg) var(--vds-control-fill, 100%), transparent);
     --stepper-complete-text: var(--stepper-tone-text);
     --stepper-complete-border: var(--stepper-tone-border);
-    --stepper-complete-shadow: none;
+    --stepper-complete-shadow: 0 0 0 0 transparent;
   }
 
   .vds-stepper[data-variant="outlined"] {
     --stepper-pending-bg: transparent;
-    --stepper-pending-shadow: none;
-    --stepper-active-bg: var(--vds-color-surface, #fff);
+    --stepper-pending-shadow: 0 0 0 0 transparent;
+    --stepper-active-bg: color-mix(in oklch, var(--vds-color-surface, #fff) var(--vds-control-fill, 100%), transparent);
     --stepper-active-text: var(--stepper-tone-text);
     --stepper-active-border: var(--stepper-tone-solid);
-    --stepper-complete-bg: var(--vds-color-surface, #fff);
+    --stepper-complete-bg: color-mix(in oklch, var(--vds-color-surface, #fff) var(--vds-control-fill, 100%), transparent);
     --stepper-complete-text: var(--stepper-tone-text);
     --stepper-complete-border: var(--stepper-tone-solid);
-    --stepper-complete-shadow: none;
+    --stepper-complete-shadow: 0 0 0 0 transparent;
   }
 
   .vds-stepper[data-variant="minimal"] {
@@ -180,9 +180,9 @@
     --stepper-connector-size: 2px;
     --stepper-pending-bg: transparent;
     --stepper-pending-border: var(--vds-color-border-muted, #e5e7eb);
-    --stepper-pending-shadow: none;
+    --stepper-pending-shadow: 0 0 0 0 transparent;
     --stepper-active-shadow: none;
-    --stepper-complete-shadow: none;
+    --stepper-complete-shadow: 0 0 0 0 transparent;
   }
 
   .vds-stepper[data-variant="cards"] {

@@ -30,13 +30,13 @@
     --popover-z: var(--vds-z-popover, 1500);
 
     /* Motion */
-    --popover-enter-duration: var(--vds-spring-slide-duration, 530ms);
+    --popover-enter-duration: var(--vds-spring-slide-duration, 330ms);
     --popover-enter-ease: var(--vds-spring-slide, cubic-bezier(0.32, 0.72, 0, 1));
-    --popover-enter-scale: 0.8;
-    --popover-enter-blur: 6px;
-    --popover-fade-duration: var(--vds-duration-normal, 200ms);
+    --popover-enter-scale: 0.88;
+    --popover-enter-blur: 3px;
+    --popover-fade-duration: calc(var(--vds-duration-fast, 100ms) * 1.2);
     --popover-fade-ease: var(--vds-ease-swift, cubic-bezier(0.23, 1, 0.32, 1));
-    --popover-exit-duration: calc(var(--vds-duration-fast, 100ms) * 1.5);
+    --popover-exit-duration: calc(var(--vds-duration-fast, 100ms) * 1.2);
     --popover-exit-ease: var(--vds-ease-swift, cubic-bezier(0.23, 1, 0.32, 1));
     --popover-exit-scale: 0.94;
   }

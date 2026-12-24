@@ -23,7 +23,7 @@
   position: absolute; inset-block: 0; inset-inline: var(--slide-size); display: grid; place-items: center; white-space: nowrap;
   opacity: calc(1 - var(--slide-progress, 0) * 1.6);
 }
-.lab-press-slide:not([data-state="idle"]) .lab-press-slide-label { opacity: 1; color: var(--vds-color-on-primary, #fff); animation: lab-press-label-in var(--vds-duration-slow) var(--vds-ease-swift); }
+.lab-press-slide:not([data-state="idle"]) .lab-press-slide-label { opacity: 1; color: var(--vds-color-on-primary, #fff); animation: lab-press-label-in var(--vds-duration-normal) var(--vds-ease-swift); }
 .lab-press-slide[data-state="success"] .lab-press-slide-label { color: var(--vds-color-on-success, #fff); }
 /* The fill ends under the thumb; clipping a full bar keeps its round end undistorted. */
 .lab-press-slide-fill {
@@ -31,7 +31,7 @@
   --_rest: calc(100% - var(--slide-size) + 2 * var(--slide-inset) - var(--slide-x, 0px));
   clip-path: inset(0 var(--_rest) 0 0 round 999px);
   opacity: min(1, calc(var(--slide-progress, 0) * 8));
-  transition: background-color var(--vds-duration-slow) var(--vds-ease-out);
+  transition: background-color var(--vds-duration-fast) var(--vds-ease-out);
 }
 [dir="rtl"] .lab-press-slide-fill { clip-path: inset(0 0 0 var(--_rest) round 999px); }
 .lab-press-slide[data-state="success"] .lab-press-slide-fill { background: var(--vds-color-success-solid); }
@@ -40,14 +40,14 @@
 .lab-press-slide-thumb {
   position: absolute; inset-block-start: var(--slide-inset); inset-inline-start: var(--slide-inset);
   inline-size: calc(var(--slide-size) - 2 * var(--slide-inset)); aspect-ratio: 1; border-radius: 50%;
-  display: grid; background: #fff; color: #1c1c28; box-shadow: 0 1px 3px rgb(0 0 0 / 0.25);
+  display: grid; background: color-mix(in oklch, #fff var(--vds-control-solid-fill, 100%), transparent); color: #1c1c28; box-shadow: var(--vds-control-rim, 0 0 0 0 transparent), 0 1px 3px rgb(0 0 0 / 0.25);
   cursor: grab; touch-action: pan-y; user-select: none;
   translate: calc(var(--slide-x, 0px) * var(--slide-dir)) 0;
   /* Speed stretches the thumb along its way, like a drop. */
   transform: scale(calc(1 + var(--slide-stretch, 0)), calc(1 - var(--slide-stretch, 0) * 0.6));
   transition: scale var(--vds-spring-press-duration) var(--vds-spring-press);
 }
-.lab-press-slide[data-held] .lab-press-slide-thumb { cursor: grabbing; scale: 1.06; }
+.lab-press-slide[data-held] .lab-press-slide-thumb { cursor: grabbing; scale: 1.06; transition: scale var(--vds-spring-quick-duration) var(--vds-spring-quick); }
 .lab-press-slide:not([data-state="idle"]) .lab-press-slide-thumb { cursor: default; }
 .lab-press-slide-icon {
   grid-area: 1 / 1; display: grid; place-items: center;

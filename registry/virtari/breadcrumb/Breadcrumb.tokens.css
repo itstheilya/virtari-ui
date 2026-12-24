@@ -13,6 +13,7 @@
     --breadcrumb-item-border-color: transparent;
     --breadcrumb-item-bg: transparent;
     --breadcrumb-item-bg-hover: transparent;
+    --breadcrumb-item-rim: none;
 
     /* Typography */
     --breadcrumb-font-family: var(--vds-font-sans, ui-sans-serif, system-ui, sans-serif);
@@ -97,8 +98,9 @@
   .vds-breadcrumb[data-variant="soft"] {
     --breadcrumb-item-padding-inline: var(--breadcrumb-pill-padding-inline);
     --breadcrumb-item-padding-block: var(--breadcrumb-pill-padding-block);
-    --breadcrumb-item-bg: var(--vds-color-bg-muted, #e5e7eb);
-    --breadcrumb-item-bg-hover: var(--vds-color-surface-hover, #f3f4f6);
+    --breadcrumb-item-bg: color-mix(in oklch, var(--vds-color-bg-muted, #e5e7eb) var(--vds-control-fill, 100%), transparent);
+    --breadcrumb-item-bg-hover: color-mix(in oklch, var(--vds-color-surface-hover, #f3f4f6) var(--vds-control-fill, 100%), transparent);
+    --breadcrumb-item-rim: var(--vds-control-rim, 0 0 0 0 transparent);
     --breadcrumb-link-color: var(--vds-color-text, #111827);
     --breadcrumb-link-color-hover: var(--vds-color-primary-text, #4f46e5);
   }

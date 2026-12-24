@@ -101,7 +101,7 @@ Until every rule above has an automatic check, these hold without exception:
 5. **Start and end, never left and right**: `marginStart`, `paddingEnd`, `start`, `end`. Layout mirrors by itself; transforms, gestures and measured positions do not, so multiply those by `useDirection() === "rtl" ? -1 : 1`.
 6. **Text grows.** Never a fixed `height` on a box that holds text; use `minHeight`. Never turn off font scaling.
 7. **Springs move things, fades fade them.** Exits are shorter than entrances and never bounce. Pass `useReducedMotion()` to every `springTo`. Never animate a text color with a spring.
-8. **Glass comes from `Surface`.** Never draw your own blur, never put a field or a card on liquid glass, never glass inside glass.
+8. **Glass comes from `Surface`.** Never draw your own blur, never lower a fill's opacity, never glass inside glass. Which parts are glass in each surface style is decided by the theme, not by the screen.
 9. **Status is never color alone.** Add an icon, text or shape. A solid fill takes only its own `on…` ink.
 10. **Overlays** use `usePresence`, `Overlay` and `Surface role="overlay"`, with `useAnchor` when they belong to a trigger, and render only while `presence.mounted`.
 
@@ -115,7 +115,7 @@ Set `surfaceStyle` once on the provider. Components and `Surface` draw the mode;
 | `bordered` | line | data-heavy screens: tables, settings, admin tools | the same border weight on a container and a control, a resting shadow, or a border directly inside a bordered parent |
 | `elevated` | shadow | card-based and marketing layouts | more than three heights (resting, raised or hover, overlay), or a shadow as the only cue in dark |
 | `glass` | blur over the application's own backdrop | media-rich or branded screens where surfaces sit over imagery or color | more than two glass layers, a glass field inside a glass card, or secondary text on thin glass |
-| `liquid-glass` | a floating control layer that content scrolls under | bars, navigation, toolbars, floating buttons, segmented controls, menus, popovers, sheets and toasts | cards, tables, forms or fields; liquid on liquid; more than one tinted element per view |
+| `liquid-glass` | translucent glass on every surface, control, bar and overlay, each with its own fill, tone filter and rim | applications that want the whole interface in glass over a colorful or moving backdrop; prefer tonal or glass for reading-heavy pages | your own backdrop-filter; a fill with lowered opacity; a blurred surface inside another; more than one tinted element per view |
 
 ## Motion
 
@@ -123,6 +123,7 @@ Set `surfaceStyle` once on the provider. Components and `Surface` draw the mode;
 | --- | --- | --- | --- |
 | bud | A small part arriving from its body: chip, tag, clear button. | `--vds-spring-bud` with `--vds-spring-bud-duration` | `springTo(value, "bud", reduced)` |
 | gel | A pulled control swinging back to rest. | `--vds-spring-gel` with `--vds-spring-gel-duration` | `springTo(value, "gel", reduced)` |
+| glide | A large surface travelling: dialog, drawer, sidebar, carousel, progress. | `--vds-spring-glide` with `--vds-spring-glide-duration` | not available |
 | press | A control under a finger, a dialog arriving, a checkmark landing. | `--vds-spring-press` with `--vds-spring-press-duration` | `springTo(value, "press", reduced)` |
 | quick | Leaving: closing height, a highlight moving between rows. No bounce. | `--vds-spring-quick` with `--vds-spring-quick-duration` | `springTo(value, "quick", reduced)` |
 | settle | A selection landing: tab indicator, sidebar, disclosure, list rows. | `--vds-spring-settle` with `--vds-spring-settle-duration` | `springTo(value, "settle", reduced)` |

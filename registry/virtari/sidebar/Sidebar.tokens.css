@@ -56,8 +56,8 @@
     --sidebar-rail-padding-inline: var(--vds-space-2, 0.5rem);
 
     /* Motion */
-    --sidebar-transition-duration: var(--vds-spring-settle-duration, 300ms);
-    --sidebar-transition-easing:   var(--vds-spring-settle, cubic-bezier(0, 0, 0.2, 1));
+    --sidebar-transition-duration: var(--vds-spring-glide-duration, 430ms);
+    --sidebar-transition-easing:   var(--vds-spring-glide, cubic-bezier(0.32, 0.72, 0, 1));
 
     /* Z-index — below Header (30-32) so Header overlays it when they stack */
     --sidebar-z: calc(var(--vds-z-sticky, 1100) - 1);

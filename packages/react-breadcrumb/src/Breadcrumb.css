@@ -38,6 +38,7 @@
     padding-inline: var(--breadcrumb-item-padding-inline);
     padding-block: var(--breadcrumb-item-padding-block);
     background-color: var(--breadcrumb-item-bg);
+    box-shadow: var(--breadcrumb-item-rim);
     border: var(--breadcrumb-item-border-width) solid var(--breadcrumb-item-border-color);
     line-height: 1;
     overflow: hidden;
@@ -123,7 +124,8 @@
   }
 
   .vds-breadcrumb[data-variant="solid"] .vds-breadcrumb__page {
-    background-color: var(--vds-color-primary-solid, #6366f1);
+    background-color: color-mix(in oklch, var(--vds-color-primary-solid, #6366f1) calc(70% + var(--vds-control-solid-fill, 100%) * 0.3), transparent);
+    box-shadow: var(--vds-control-rim, 0 0 0 0 transparent);
   }
 
   .vds-breadcrumb__separator {

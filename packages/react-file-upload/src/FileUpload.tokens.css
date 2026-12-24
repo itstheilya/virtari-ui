@@ -47,8 +47,8 @@
     --vds-file-upload-focus-ring-color:
       var(--vds-color-ring, #6366f1);
 
-    --vds-file-upload-transition-duration: 150ms;
-    --vds-file-upload-transition-easing: cubic-bezier(0.4, 0, 0.2, 1);
+    --vds-file-upload-transition-duration: var(--vds-duration-fast, 100ms);
+    --vds-file-upload-transition-easing: var(--vds-ease-out, cubic-bezier(0, 0, 0.2, 1));
 
     --vds-file-upload-input-border: 1px solid
       var(--vds-color-border-interactive, #6b7280);

@@ -748,9 +748,7 @@ function SlotCounter({ value, order, backward }: { value: string; order?: number
     const goesBack = before !== undefined && order !== undefined ? order < before : backward;
     setDirection(goesBack ? -1 : 1);
     priorValue.current = value;
-    setPrev(oldValue);
-    const t = window.setTimeout(() => setPrev(null), 260);
-    return () => window.clearTimeout(t);
+    setPrev(prefersReducedMotion() ? null : oldValue);
     // `backward` only matters at the moment the value changes.
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [value]);
@@ -758,7 +756,7 @@ function SlotCounter({ value, order, backward }: { value: string; order?: number
   return (
     <span className="vds-slot-counter" data-direction={direction === -1 ? "down" : "up"}>
       {prev !== null ? (
-        <span key={`out-${prev}`} className="vds-slot-counter-prev" aria-hidden="true">
+        <span key={`out-${prev}`} className="vds-slot-counter-prev" aria-hidden="true" onAnimationEnd={() => setPrev(null)}>
           {prev}
         </span>
       ) : null}

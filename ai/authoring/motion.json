@@ -27,7 +27,7 @@
     { "id": "--vds-spring-settle", "use": "A selection landing: tab indicator, sidebar, disclosure, list rows." },
     { "id": "--vds-spring-bud", "use": "A small part arriving from its body: chip, tag, clear button." },
     { "id": "--vds-spring-gel", "use": "A pulled control swinging back to rest." },
-    { "id": "--vds-spring-glide", "optional": true, "use": "A large surface travelling: dialog, drawer, sidebar, carousel, progress." },
+    { "id": "--vds-spring-glide", "use": "A large surface travelling: dialog, drawer, sidebar, carousel, progress." },
     { "id": "--vds-spring-quick", "use": "Leaving: closing height, a highlight moving between rows. No bounce." },
     { "id": "--vds-press-light", "use": "The soft highlight that starts where the pointer landed. Virtari pressables draw it; application code does not." },
     { "id": "--vds-press-light-in", "use": "How long the press light takes to appear. Used by Virtari pressables." },

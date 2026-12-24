@@ -1,5 +1,5 @@
 import { cn, useComposedRefs, useDirection, useTravelingHighlight } from "../../lib/utils";
-import type { ComponentRef, Ref } from "react";
+import { useLayoutEffect, useState, type ComponentRef, type Ref } from "react";
 import * as DropdownMenuPrimitive from "../../lib/primitives/dropdown-menu";
 import { DirectionProvider } from "../../lib/primitives/direction";
 
@@ -119,18 +119,47 @@ export interface DropdownMenuSubContentProps
   ref?: Ref<ComponentRef<typeof DropdownMenuPrimitive.SubContent>>;
 }
 
+const SCREEN_MARGIN = 8;
+
+/**
+ * On a phone a submenu can be too wide for either side of its parent. It then
+ * slides over the parent, just far enough to stay on the screen: the offset
+ * shrinks by what is missing on the roomier side, and may become negative.
+ */
+function useFittingOffset(sideOffset: number) {
+  const [content, setContent] = useState<HTMLElement | null>(null);
+  const [offset, setOffset] = useState(sideOffset);
+
+  useLayoutEffect(() => {
+    if (!content) return;
+    const fit = () => {
+      const trigger = document.getElementById(content.getAttribute("aria-labelledby") ?? "");
+      if (!trigger) return;
+      const { left, right } = trigger.getBoundingClientRect();
+      const room = Math.max(left, document.documentElement.clientWidth - right) - SCREEN_MARGIN;
+      setOffset(Math.min(sideOffset, Math.floor(room - content.offsetWidth)));
+    };
+    fit();
+    window.addEventListener("resize", fit);
+    return () => window.removeEventListener("resize", fit);
+  }, [content, sideOffset]);
+
+  return [offset, setContent] as const;
+}
+
 export function DropdownMenuSubContent({
   className,
   sideOffset = 4,
   ref,
   ...props
 }: DropdownMenuSubContentProps) {
-  const contentRef = useComposedRefs<HTMLDivElement>(useTravelingHighlight(HIGHLIGHTED, HIGHLIGHT_COLOR), ref);
+  const [offset, fitRef] = useFittingOffset(sideOffset);
+  const contentRef = useComposedRefs<HTMLDivElement>(useTravelingHighlight(HIGHLIGHTED, HIGHLIGHT_COLOR), fitRef, ref);
   return (
     <DropdownMenuPrimitive.Portal>
       <DropdownMenuPrimitive.SubContent
         ref={contentRef}
-        sideOffset={sideOffset}
+        sideOffset={offset}
         className={cn("vds-dropdown-menu-content", className)}
         {...props}
       />

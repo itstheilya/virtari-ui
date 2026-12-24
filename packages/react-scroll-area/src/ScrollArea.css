@@ -359,10 +359,12 @@
     block-size: var(--scroll-area-arrow-size);
     padding: 0;
     color: var(--scroll-area-arrow-color);
-    background-color: var(--scroll-area-arrow-bg);
+    background-color: color-mix(in oklch, var(--scroll-area-arrow-bg) var(--vds-control-fill, 100%), transparent);
+    -webkit-backdrop-filter: var(--vds-control-backdrop, none);
+    backdrop-filter: var(--vds-control-backdrop, none);
     border: 1px solid var(--scroll-area-arrow-border-color);
     border-radius: var(--scroll-area-arrow-radius);
-    box-shadow: var(--scroll-area-arrow-shadow);
+    box-shadow: var(--vds-control-rim, 0 0 0 0 transparent), var(--scroll-area-arrow-shadow);
     cursor: pointer;
     appearance: none;
     align-self: center;
@@ -373,15 +375,18 @@
         var(--scroll-area-transition-ease),
       opacity var(--scroll-area-transition-duration)
         var(--scroll-area-transition-ease),
-      scale var(--vds-spring-press-duration, 590ms)
+      scale var(--vds-spring-press-duration, 340ms)
         var(--vds-spring-press, ease-out);
   }
   .vds-scroll-area-arrow:hover:not(:disabled) {
-    background-color: var(--scroll-area-arrow-bg-hover);
+    background-color: color-mix(in oklch, var(--scroll-area-arrow-bg-hover) var(--vds-control-fill, 100%), transparent);
   }
   .vds-scroll-area-arrow:active:not(:disabled) {
     background-color: var(--scroll-area-arrow-bg-active);
-    scale: 0.94;
+    scale: 0.92;
+    /* Down faster than back up. */
+    transition-duration: var(--scroll-area-transition-duration), var(--scroll-area-transition-duration), var(--scroll-area-transition-duration), var(--vds-spring-quick-duration, 190ms);
+    transition-timing-function: var(--scroll-area-transition-ease), var(--scroll-area-transition-ease), var(--scroll-area-transition-ease), var(--vds-spring-quick, ease-out);
 
     @media (prefers-reduced-motion: reduce) {
       scale: none;
@@ -508,16 +513,13 @@
     padding-block-end: var(--scroll-area-marquee-gap);
     animation-name: vds-scroll-area-marquee-y;
   }
-  /* In RTL the animation runs the other way so the visual motion matches the
-     inline-start→inline-end reading direction. */
-  :dir(rtl) .vds-scroll-area-root[data-orientation="horizontal"]
-    .vds-scroll-area-marquee {
-    animation-direction: reverse;
+  /* In RTL the strip overflows to the left, so it travels to the right. */
+  .vds-scroll-area-root[data-orientation="horizontal"]:dir(rtl) .vds-scroll-area-marquee {
+    animation-name: vds-scroll-area-marquee-x-rtl;
   }
 
-  .vds-scroll-area-root[data-marquee="true"][data-marquee-pause-on-hover="true"]:hover
-    .vds-scroll-area-marquee,
-  .vds-scroll-area-root[data-marquee="true"][data-marquee-pause-on-hover="true"]:focus-within
+  /* On the strip, not the root: after "play" the button keeps hover and focus. */
+  .vds-scroll-area-root[data-marquee-pause-on-hover="true"] > .vds-scroll-area:is(:hover, :focus-within)
     .vds-scroll-area-marquee {
     animation-play-state: paused;
   }
@@ -566,6 +568,14 @@
       transform: translate3d(-50%, 0, 0);
     }
   }
+  @keyframes vds-scroll-area-marquee-x-rtl {
+    from {
+      transform: translate3d(0, 0, 0);
+    }
+    to {
+      transform: translate3d(50%, 0, 0);
+    }
+  }
   @keyframes vds-scroll-area-marquee-y {
     from {
       transform: translate3d(0, 0, 0);
@@ -598,12 +608,13 @@
     .vds-scroll-area-marquee {
       animation: none;
     }
-    .vds-scroll-area-marquee-toggle {
-      display: none;
-    }
     /* The strip stands still, so what is past the edge must be reachable. */
     .vds-scroll-area-root[data-marquee="true"] .vds-scroll-area-viewport {
       overflow: auto !important;
+    }
+    .vds-scroll-area-marquee-item[aria-hidden="true"],
+    .vds-scroll-area-marquee-toggle {
+      display: none;
     }
   }
 }

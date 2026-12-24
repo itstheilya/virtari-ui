@@ -26,6 +26,12 @@
     --badge-transition-duration: var(--vds-duration-fast, 120ms);
     --badge-transition-easing: var(--vds-ease-out, cubic-bezier(0, 0, 0.2, 1));
 
+    /* ── Glass (liquid style only) ──
+     * Badges are small and many: a dense fill and a lit rim, never a blur. */
+    --badge-fill: calc(100% - (100% - var(--vds-control-solid-fill, 100%)) * 0.5);
+    --badge-sink: 0.8;
+    --badge-rim: var(--vds-control-rim, 0 0 0 0 transparent);
+
     /* ── Focus (interactive only) ── */
     --badge-focus-ring-color: var(--vds-color-ring, var(--badge-color-solid));
     --badge-focus-ring-width: 2px;
@@ -72,6 +78,7 @@
   }
 
   .vds-badge[data-color="warning"] {
+    --badge-sink: 0;
     --badge-color-solid:        var(--vds-color-warning-solid, #f59e0b);
     --badge-color-solid-hover:  var(--vds-color-warning-solid-hover, #d97706);
     --badge-color-on-solid:     var(--vds-color-on-warning, #111);
@@ -136,15 +143,16 @@
    * ========================================================================= */
 
   .vds-badge[data-variant="solid"] {
-    --badge-bg:       var(--badge-color-solid);
-    --badge-bg-hover: var(--badge-color-solid-hover);
+    /* Cast a little deeper, so what shows through does not wash out the ink. */
+    --badge-bg:       color-mix(in oklch, #000 calc((100% - var(--vds-control-solid-fill, 100%)) * var(--badge-sink)), var(--badge-color-solid));
+    --badge-bg-hover: color-mix(in oklch, #000 calc((100% - var(--vds-control-solid-fill, 100%)) * var(--badge-sink)), var(--badge-color-solid-hover));
     --badge-text:     var(--badge-color-on-solid);
     --badge-border:   transparent;
     --badge-dot:      var(--badge-color-on-solid);
   }
 
   .vds-badge[data-variant="outline"] {
-    --badge-bg:       transparent;
+    --badge-bg:       color-mix(in oklch, var(--vds-color-bg, #fff) min(100%, (100% - var(--vds-control-solid-fill, 100%)) * 10), transparent);
     --badge-bg-hover: var(--badge-color-bg);
     --badge-text:     var(--badge-color-text);
     --badge-border:   var(--badge-color-border);
@@ -157,6 +165,7 @@
     --badge-bg-hover: var(--badge-color-bg);
     --badge-text:     var(--badge-color-text);
     --badge-border:   transparent;
+    --badge-rim:      0 0 0 0 transparent;
   }
 
   /* Soft-outline hybrid — soft bg with a translucent tint of the color border.
@@ -218,5 +227,6 @@
     --badge-height:         var(--badge-dot-size);
     --badge-padding-inline: 0;
     --badge-border-width:   0;
+    --badge-rim:            0 0 0 0 transparent;
   }
 }

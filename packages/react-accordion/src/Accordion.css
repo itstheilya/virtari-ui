@@ -23,6 +23,12 @@
     color: inherit;
   }
 
+  /* One pane of glass: what sits on it is not blurred again. */
+  .vds-accordion-header,
+  .vds-accordion-content {
+    --vds-control-backdrop: none;
+  }
+
   /* ── Trigger (the clickable row) ── */
   .vds-accordion-trigger {
     display: flex;
@@ -83,7 +89,7 @@
   }
   .vds-accordion-trigger[data-state="open"] .vds-accordion-icon,
   .vds-accordion-trigger[data-state="open"] .vds-accordion-icon > svg {
-    transition-duration: var(--vds-spring-press-duration, 590ms), var(--accordion-transition-duration);
+    transition-duration: var(--vds-spring-press-duration, 340ms), var(--accordion-transition-duration);
     transition-timing-function: var(--vds-spring-press, ease-out), var(--accordion-transition-easing);
   }
 
@@ -158,15 +164,15 @@
 
   /* The answer clears as it comes and is gone before the panel has closed. */
   .vds-accordion-content > .vds-accordion-content-inner {
-    transition: opacity 300ms var(--vds-ease-fluid, ease-out), filter 300ms var(--vds-ease-fluid, ease-out);
+    transition: opacity var(--vds-duration-normal, 200ms) var(--vds-ease-fluid, ease-out), filter var(--vds-duration-normal, 200ms) var(--vds-ease-fluid, ease-out);
   }
   .vds-accordion-content[data-entering] > .vds-accordion-content-inner {
-    animation: vds-accordion-clear 300ms var(--vds-ease-fluid, ease-out);
+    animation: vds-accordion-clear var(--vds-duration-normal, 200ms) var(--vds-ease-fluid, ease-out);
   }
   .vds-accordion-content[data-state="closed"] > .vds-accordion-content-inner {
     opacity: 0;
     filter: blur(2px);
-    transition: opacity 150ms var(--accordion-transition-easing), filter 150ms var(--accordion-transition-easing);
+    transition: opacity var(--vds-duration-fast, 100ms) var(--accordion-transition-easing), filter var(--vds-duration-fast, 100ms) var(--accordion-transition-easing);
   }
 
   .vds-accordion-content-inner {

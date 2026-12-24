@@ -16,7 +16,10 @@
     padding-inline: var(--chip-padding-inline);
     padding-block: var(--chip-padding-block);
 
-    background-color: var(--chip-background);
+    background-color: color-mix(in oklch, var(--chip-background) var(--chip-fill), transparent);
+    -webkit-backdrop-filter: var(--chip-backdrop);
+    backdrop-filter: var(--chip-backdrop);
+    box-shadow: var(--chip-rim);
     border: var(--chip-border-width) solid var(--chip-border-color);
     border-radius: var(--chip-radius);
     color: var(--chip-text-color);
@@ -35,7 +38,7 @@
       background-color var(--chip-transition-duration) var(--chip-transition-easing),
       border-color var(--chip-transition-duration) var(--chip-transition-easing),
       color var(--chip-transition-duration) var(--chip-transition-easing),
-      scale var(--vds-spring-press-duration, 300ms) var(--vds-spring-press, ease-out);
+      var(--chip-press-transition);
   }
 
   /* ── Interactive root (button element) ── */
@@ -48,6 +51,7 @@
 
   .vds-chip:is([data-interactive="true"], button, a):active:not(:has(.vds-chip-remove:active)) {
     scale: 0.95;
+    --chip-press-transition: scale var(--vds-spring-quick-duration, 190ms) var(--vds-spring-quick, ease-out);
   }
 
   /* Press light, under the content and clipped by its own corners. */
@@ -57,7 +61,7 @@
     inset: calc(-1 * var(--chip-border-width));
     z-index: -1;
     border-radius: inherit;
-    background: radial-gradient(circle 5rem at var(--vds-press-x, 50%) var(--vds-press-y, 50%), var(--vds-press-light), transparent);
+    background: radial-gradient(circle 5rem at var(--vds-press-x, 50%) var(--vds-press-y, 50%), var(--chip-light), transparent);
     opacity: 0;
     pointer-events: none;
     transition: opacity var(--vds-press-light-out) var(--vds-ease-out);
@@ -71,11 +75,11 @@
   .vds-chip[data-motion="enter"] {
     animation:
       vds-chip-grow var(--vds-spring-bud-duration, 300ms) var(--vds-spring-bud, ease-out),
-      vds-chip-show var(--vds-duration-normal, 200ms) var(--vds-ease-out, ease-out);
+      vds-chip-show calc(var(--vds-duration-fast, 100ms) * 1.5) var(--vds-ease-out, ease-out);
   }
   .vds-chip[data-motion="exit"] {
     pointer-events: none;
-    animation: vds-chip-leave 160ms var(--vds-ease-in-out, ease-in-out) forwards;
+    animation: vds-chip-leave calc(var(--vds-duration-fast, 100ms) * 1.2) var(--vds-ease-in-out, ease-in-out) forwards;
   }
 
   @keyframes vds-chip-grow { from { scale: 0.6; } }
@@ -163,7 +167,7 @@
 
     transition:
       background-color var(--chip-transition-duration) var(--chip-transition-easing),
-      scale var(--vds-spring-press-duration, 300ms) var(--vds-spring-press, ease-out);
+      var(--chip-press-transition);
   }
 
   /* The press area reaches the minimum target even when the control is smaller. */
@@ -187,6 +191,7 @@
   .vds-chip-remove:active {
     background-color: var(--chip-remove-bg-active);
     scale: 0.88;
+    --chip-press-transition: scale var(--vds-spring-quick-duration, 190ms) var(--vds-spring-quick, ease-out);
   }
 
   .vds-chip-remove:focus-visible {

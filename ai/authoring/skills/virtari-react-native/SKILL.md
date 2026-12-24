@@ -76,7 +76,7 @@ Until every rule above has an automatic check, these hold without exception:
 5. **Start and end, never left and right**: `marginStart`, `paddingEnd`, `start`, `end`. Layout mirrors by itself; transforms, gestures and measured positions do not, so multiply those by `useDirection() === "rtl" ? -1 : 1`.
 6. **Text grows.** Never a fixed `height` on a box that holds text; use `minHeight`. Never turn off font scaling.
 7. **Springs move things, fades fade them.** Exits are shorter than entrances and never bounce. Pass `useReducedMotion()` to every `springTo`. Never animate a text color with a spring.
-8. **Glass comes from `Surface`.** Never draw your own blur, never put a field or a card on liquid glass, never glass inside glass.
+8. **Glass comes from `Surface`.** Never draw your own blur, never lower a fill's opacity, never glass inside glass. Which parts are glass in each surface style is decided by the theme, not by the screen.
 9. **Status is never color alone.** Add an icon, text or shape. A solid fill takes only its own `on…` ink.
 10. **Overlays** use `usePresence`, `Overlay` and `Surface role="overlay"`, with `useAnchor` when they belong to a trigger, and render only while `presence.mounted`.
 

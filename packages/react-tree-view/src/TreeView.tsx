@@ -165,7 +165,8 @@ export function TreeViewGroup({ className, children, ref, ...props }: TreeViewGr
 /* ── TreeBranch ── keeps a closing branch mounted until it has shut ── */
 
 /** Matches the closing time in TreeView.css. */
-const CLOSE_MS = 250;
+/** Matches `--vds-spring-quick-duration`. */
+const CLOSE_MS = 190;
 
 function TreeBranch({ open, children }: { open: boolean; children: ReactNode }) {
   const [mounted, setMounted] = useState(open);

@@ -44,7 +44,7 @@
     --bottom-nav-font-weight: var(--vds-font-weight-medium, 500);
 
     /* Motion */
-    --bottom-nav-transition-duration: var(--vds-duration-slower, 400ms);
+    --bottom-nav-transition-duration: var(--vds-duration-slow, 300ms);
     --bottom-nav-transition-easing: var(--vds-ease-fluid, cubic-bezier(0.22, 1, 0.36, 1));
     --bottom-nav-hide-translate: calc(100% + var(--bottom-nav-safe-area));
 
@@ -57,7 +57,8 @@
     --bottom-nav-indicator-inline-size: 64%;
     --bottom-nav-indicator-radius: var(--vds-radius-full, 9999px);
     --bottom-nav-indicator-position: center;
-    --bottom-nav-indicator-duration: var(--vds-duration-normal, 200ms);
+    --bottom-nav-indicator-duration: var(--vds-duration-fast, 100ms);
+    --bottom-nav-indicator-held-shadow: 0 0 0 0 transparent;
     --bottom-nav-indicator-easing: var(--vds-ease-out, cubic-bezier(0, 0, 0.2, 1));
   }
 
@@ -80,8 +81,9 @@
     --item-label-line-height: var(--vds-leading-tight, 1.25);
     --item-label-display: inline-block;
 
-    --item-color: var(--vds-color-text-muted, #6b7280);
-    --item-color-active: var(--vds-color-primary-solid, #6366f1);
+    --item-color: color-mix(in oklch, var(--vds-color-text-muted, #6b7280) var(--vds-control-fill, 100%), var(--vds-color-text, #111827));
+    /* On see-through glass the accent leans to its text role, which reads there. */
+    --item-color-active: color-mix(in oklch, var(--vds-color-primary-solid, #6366f1) calc(var(--vds-control-fill, 100%) * 2 - 100%), color-mix(in oklch, var(--vds-color-primary-text, #3730a3) 70%, var(--vds-color-text, #111827)));
     --item-color-disabled: var(--vds-color-text-disabled, #9ca3af);
 
     --item-background: transparent;

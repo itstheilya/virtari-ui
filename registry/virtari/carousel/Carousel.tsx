@@ -1,5 +1,5 @@
 import { cn, prefersReducedMotion, useDirection } from "../../lib/utils";
-import { useEffect, useRef, useState, type Ref, type ReactNode, type ComponentPropsWithoutRef } from "react";
+import { useEffect, useRef, useState, type FocusEvent, type Ref, type ReactNode, type ComponentPropsWithoutRef } from "react";
 import {
   Button,
   type ButtonColor,
@@ -43,7 +43,7 @@ import {
   Virtual,
   Zoom,
 } from "swiper/modules";
-import { Momentum, SETTLE_MS } from "./momentum";
+import { Momentum, SLIDE_MS } from "./momentum";
 
 /** Intent palette — drives nav/pagination chrome only. */
 export type CarouselColor =
@@ -172,7 +172,7 @@ export interface CarouselProps
   /** Where the pagination sits. */
   paginationPosition?: CarouselPaginationPosition;
 
-  /** Enable autoplay (or pass Swiper's AutoplayOptions). */
+  /** Enable autoplay (or pass Swiper's AutoplayOptions). Comes with a pause button, waits while hovered or focused, and stays off under reduced motion. */
   autoplay?: boolean | AutoplayOptions;
   /** Name of the button that stops autoplay. Default "Pause slides". */
   pauseLabel?: string;
@@ -339,10 +339,10 @@ export function Carousel({
   const direction = useDirection(rootRef);
 
   /* A slide change is a jump under reduced motion. Read after mount: the server cannot know. */
-  const [speed, setSpeed] = useState(SETTLE_MS);
+  const [speed, setSpeed] = useState(SLIDE_MS);
   useEffect(() => {
     const query = window.matchMedia?.("(prefers-reduced-motion: reduce)");
-    const update = () => setSpeed(prefersReducedMotion() ? 0 : SETTLE_MS);
+    const update = () => setSpeed(prefersReducedMotion() ? 0 : SLIDE_MS);
     update();
     query?.addEventListener("change", update);
     return () => query?.removeEventListener("change", update);

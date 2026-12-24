@@ -126,7 +126,7 @@
   .vds-field-meta-item--error {
     animation:
       vds-field-error-land var(--vds-spring-settle-duration, 300ms) var(--vds-spring-settle, ease-out),
-      vds-field-error-show var(--vds-duration-normal, 200ms) var(--vds-ease-out, ease-out);
+      vds-field-error-show var(--vds-duration-fast, 100ms) var(--vds-ease-out, ease-out);
   }
 
   @keyframes vds-field-error-land { from { translate: 0 -0.375rem; } }

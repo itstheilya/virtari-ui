@@ -64,16 +64,18 @@
     {
       "id": "liquid-glass",
       "name": "Liquid glass",
-      "separatesBy": "a floating control layer that content scrolls under",
-      "useFor": "bars, navigation, toolbars, floating buttons, segmented controls, menus, popovers, sheets and toasts",
-      "never": "cards, tables, forms or fields; liquid on liquid; more than one tinted element per view",
-      "description": "Only the control layer is glass; content stays on plain surfaces. Primary text only, with hierarchy from size and weight. The one tinted element per view is opaque.",
+      "separatesBy": "translucent glass on every surface, control, bar and overlay, each with its own fill, tone filter and rim",
+      "useFor": "applications that want the whole interface in glass over a colorful or moving backdrop; prefer tonal or glass for reading-heavy pages",
+      "never": "your own backdrop-filter; a fill with lowered opacity; a blurred surface inside another; more than one tinted element per view",
+      "description": "Everything is glass. Surfaces, controls, bars and overlays bring their own translucent fill, tone filter and rim, so text contrast is kept by the built-in fills.",
       "guidance": [
-        "Content surfaces (cards, tables, forms) keep the tonal treatment in this mode. Do not try to make them translucent.",
-        "Leave room for content to pass under bars and bottom navigation, and let the component own its press and merge motion."
+        "Use the components and the surface roles as they are. The mode makes cards, fields, bars and overlays translucent by itself.",
+        "Leave room for content to pass under bars and bottom navigation, and let the component own its press and merge motion.",
+        "Keep one tinted element per view."
       ],
       "pitfalls": [
-        "Every translucent control competes with the content beneath it. If a view needs more than a bar, a navigation and one floating action in glass, the mode is wrong for that view."
+        "Every translucent control competes with the content beneath it. The built-in fills keep text contrast; a custom fill or a lowered opacity does not.",
+        "A blurred surface inside another blurred surface loses its edge. Do not nest your own glass."
       ]
     }
   ]

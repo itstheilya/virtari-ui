@@ -8,9 +8,12 @@
     position: fixed;
     inset: 0;
     z-index: var(--vds-z-overlay, 1300);
-    background-color: var(--dialog-overlay-bg);
-    backdrop-filter: blur(var(--dialog-overlay-blur));
-    -webkit-backdrop-filter: blur(var(--dialog-overlay-blur));
+    /* Clear glass needs something to show, so the liquid style lightens the scrim
+       and drops its blur: a blurred page costs a lot and hides the glass. */
+    --_dialog-overlay-blur: calc(var(--dialog-overlay-blur) * max(0, 1 - 2 * max(0, var(--_vds-surface-glass, 0) - 1)));
+    background-color: color-mix(in oklch, var(--dialog-overlay-bg) var(--vds-control-fill, 100%), transparent);
+    -webkit-backdrop-filter: blur(var(--_dialog-overlay-blur));
+    backdrop-filter: blur(var(--_dialog-overlay-blur));
     transition: opacity var(--dialog-overlay-enter-duration) var(--dialog-overlay-enter-ease);
 
     @starting-style { opacity: 0; }
@@ -36,6 +39,7 @@
     left: 50%;
     translate: var(--_dialog-center) calc(var(--_dialog-center) + var(--_dialog-shift, 0px));
     --_dialog-center: -50%;
+    --vds-control-backdrop: none;
 
     display: flex;
     flex-direction: column;
@@ -75,8 +79,7 @@
     --vds-radius-host-b: var(--dialog-border-width);
     --vds-radius-host-p: 0px;
 
-    /* The pane rises on the press spring, a little past its size, and sinks back
-       without a bounce. Transitions, not keyframes, so an interrupted open or
+    /* The pane glides up to its size and sinks back faster, never past its place. Transitions, not keyframes, so an interrupted open or
        close carries on from where it is; the preset tokens say where from.
        Adapted from Liquid Glass UI (MIT), see THIRD_PARTY_NOTICES.md. */
     transition:

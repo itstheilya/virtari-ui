@@ -29,14 +29,7 @@ import { Button } from "./src/virtari/components/button";
 
 ### As packages
 
-The packages are published to the GitHub registry, for people with access to it:
-
-```sh
-npm install @virtari-packages/native-core @virtari-packages/native-button
-npx expo install react-native-reanimated react-native-worklets react-native-gesture-handler react-native-safe-area-context react-native-svg
-```
-
-They ship TypeScript source, which Metro compiles with the app.
+Not available yet. `native/` is a separate workspace that the release workflow does not cover, so `@virtari-packages/native-*` is not on a registry. Install the source with the CLI, as above. Examples that import from `@virtari-packages/native-*` work the same from the copied source.
 
 ## Provider
 

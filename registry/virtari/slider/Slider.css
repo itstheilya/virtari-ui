@@ -27,7 +27,8 @@
     flex-grow: 1;
     block-size: var(--vds-space-1);
     border-radius: var(--vds-radius-full);
-    background-color: var(--vds-color-bg-muted);
+    /* On glass the groove borrows some of the edge color, or it would disappear. */
+    background-color: color-mix(in oklch, var(--vds-color-border-interactive) calc((100% - var(--vds-control-fill, 100%)) * 1.4), var(--vds-color-bg-muted));
     overflow: hidden;
 
     &[data-orientation="vertical"] {
@@ -73,6 +74,7 @@
 
   .vds-slider-thumb {
     --_slider-swell: 1;
+    --_lift: var(--vds-spring-press-duration, 300ms) var(--vds-spring-press, ease-out);
     position: relative;
     scale: var(--_slider-swell);
     transform: scale(
@@ -83,12 +85,13 @@
     inline-size: var(--vds-space-5);
     block-size: var(--vds-space-5);
     border-radius: var(--vds-radius-full);
-    background-color: var(--vds-color-white);
+    background-color: color-mix(in oklch, var(--vds-color-white) var(--vds-control-solid-fill, 100%), transparent);
     border: 2px solid var(--vds-color-primary-9);
-    box-shadow: var(--vds-shadow-sm);
+    box-shadow: var(--vds-control-rim, 0 0 0 0 transparent), var(--vds-shadow-sm);
     transition:
-      box-shadow 180ms ease-out,
-      scale var(--vds-spring-press-duration, 300ms) var(--vds-spring-press, ease-out);
+      box-shadow var(--vds-duration-fast, 100ms) var(--vds-ease-out, ease-out),
+      background-color var(--vds-duration-fast, 100ms) var(--vds-ease-out, ease-out),
+      scale var(--_lift);
 
     @media (hover: hover) {
       &:hover { --_slider-swell: 1.1; }
@@ -97,6 +100,9 @@
     /* The thumb in hand is the focused one: the primitive focuses it on press. */
     .vds-slider[data-held] &:focus {
       --_slider-swell: 1.3;
+      --_lift: var(--vds-spring-quick-duration, 190ms) var(--vds-spring-quick, ease-out);
+      /* In liquid glass it clears into a lens over the track. */
+      background-color: color-mix(in oklch, var(--vds-color-white) max(0%, 100% - (100% - var(--vds-control-fill, 100%)) * 2), transparent);
     }
 
     &:focus-visible {
@@ -165,9 +171,9 @@
       translateY(0.75rem) scale(0.5);
     opacity: 0;
     transition:
-      transform 140ms var(--vds-ease-in, ease-in),
+      transform var(--vds-duration-fast, 100ms) var(--vds-ease-in, ease-in),
       scale var(--vds-spring-press-duration, 300ms) var(--vds-spring-press, ease-out),
-      opacity 120ms var(--vds-ease-out, ease-out);
+      opacity var(--vds-duration-fast, 100ms) var(--vds-ease-out, ease-out);
 
     .vds-slider[data-held] .vds-slider-thumb:focus > &,
     .vds-slider-thumb:focus-visible > & {
@@ -182,10 +188,10 @@
       transition:
         transform var(--vds-spring-press-duration, 300ms) var(--vds-spring-press, ease-out),
         scale var(--vds-spring-press-duration, 300ms) var(--vds-spring-press, ease-out),
-        opacity 120ms var(--vds-ease-out, ease-out);
+        opacity var(--vds-duration-fast, 100ms) var(--vds-ease-out, ease-out);
     }
 
     /* Mid-glide the stretch changes every frame; easing it would trail behind. */
-    @media (prefers-reduced-motion: reduce) { transition: opacity 120ms linear; }
+    @media (prefers-reduced-motion: reduce) { transition: opacity 100ms linear; }
   }
 }

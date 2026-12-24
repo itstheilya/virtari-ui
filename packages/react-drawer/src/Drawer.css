@@ -2,8 +2,8 @@
 
 @layer design-system.components {
   .vds-drawer-overlay {
-    --vds-drawer-duration: var(--vds-duration-slower);
-    --vds-drawer-ease: var(--vds-ease-ios);
+    --vds-drawer-duration: var(--vds-spring-glide-duration);
+    --vds-drawer-ease: var(--vds-spring-glide);
     --vds-drawer-close-duration: var(--vds-duration-slow);
     --vds-drawer-close-ease: var(--vds-ease-ios);
     position: fixed;
@@ -21,10 +21,10 @@
   }
 
   .vds-drawer-content {
-    --vds-drawer-open-ease: cubic-bezier(0.22, 1.08, 0.36, 1);
+    --vds-control-backdrop: none;
     --vds-drawer-radius: var(--vds-radius-drawer);
-    --vds-drawer-duration: var(--vds-duration-slower);
-    --vds-drawer-ease: var(--vds-ease-ios);
+    --vds-drawer-duration: var(--vds-spring-glide-duration);
+    --vds-drawer-ease: var(--vds-spring-glide);
     --vds-drawer-close-duration: var(--vds-duration-slow);
     --vds-drawer-close-ease: var(--vds-ease-ios);
     --vds-drawer-shadow: var(--vds-overlay-shadow, var(--vds-shadow-xl));
@@ -477,9 +477,9 @@
     transform: scale(1);
     box-shadow: 0 0 0 0 var(--vds-color-primary-a3);
     transition:
-      transform 280ms cubic-bezier(0.22, 1, 0.36, 1),
-      box-shadow 280ms var(--vds-ease-out),
-      background-color 280ms var(--vds-ease-out);
+      transform var(--vds-spring-press-duration) var(--vds-spring-press),
+      box-shadow calc(var(--vds-duration-fast) * 1.5) var(--vds-ease-out),
+      background-color calc(var(--vds-duration-fast) * 1.5) var(--vds-ease-out);
 
     .vds-drawer-handle:hover & {
       background-color: var(--vds-drawer-handle-color-active);
@@ -636,8 +636,8 @@
   }
 
   [data-vds-drawer-wrapper] {
-    --vds-drawer-duration: var(--vds-duration-slower);
-    --vds-drawer-ease: var(--vds-ease-ios);
+    --vds-drawer-duration: var(--vds-spring-glide-duration);
+    --vds-drawer-ease: var(--vds-spring-glide);
     --vds-drawer-close-duration: var(--vds-duration-slow);
     --vds-drawer-close-ease: var(--vds-ease-ios);
     transition:

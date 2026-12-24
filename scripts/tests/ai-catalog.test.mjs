@@ -148,7 +148,9 @@ test('every checked rule, surface mode and motion role is a catalog record tied 
     if(m.kind==='spring') {assert.ok(tokenNames.has(m.pairWith),`${m.id}: a spring needs its own duration`);assert.ok(m.use,m.id);}
     if(m.kind==='duration') assert.equal(m.reducedMotionValue,'0ms',m.id);
   }
-  assert.equal(catalog.motion.filter(m=>m.kind==='spring').length,7);
+  const springs=new Set([...read('packages/tokens/src/motion.css').matchAll(/(--vds-spring-[a-z]+):/g)].map(m=>m[1]));
+  assert.deepEqual(catalog.motion.filter(m=>m.kind==='spring').map(m=>m.name).sort(),[...springs].sort());
+  assert.ok(springs.size>=7);
 });
 
 test('icons and charts are searchable records derived from source',()=>{

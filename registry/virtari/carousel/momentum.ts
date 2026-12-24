@@ -1,8 +1,8 @@
 import { SPRINGS, stepSpring } from "../../lib/utils";
 import type { Swiper as SwiperInstance, SwiperModule } from "swiper/types";
 
-/** How long a slide takes to come to rest. Matches `--vds-spring-settle-duration`. */
-export const SETTLE_MS = 460;
+/** How long a slide takes to come to rest. Matches `--vds-spring-glide-duration`. */
+export const SLIDE_MS = 430;
 const STEPS = 24;
 /** Movement over the last moments is the speed of the release. */
 const VELOCITY_WINDOW = 80; // ms
@@ -11,14 +11,14 @@ const VELOCITY_WINDOW = 80; // ms
 const FLICK = 0.25;
 
 /**
- * The settle spring as a CSS easing that starts at the speed of the finger.
+ * The glide spring as a CSS easing that starts at the speed of the finger.
  * `velocity` is in distances per second: 1 covers the whole way in a second.
  */
 function releaseEasing(velocity: number): string {
   const spring = { x: 0, v: Math.max(-8, Math.min(14, velocity)) };
   const points = [0];
   for (let i = 1; i < STEPS; i++) {
-    stepSpring(spring, 1, SPRINGS.settle, SETTLE_MS / 1000 / STEPS);
+    stepSpring(spring, 1, SPRINGS.glide, SLIDE_MS / 1000 / STEPS);
     points.push(Number(spring.x.toFixed(4)));
   }
   return `linear(${points.join(", ")}, 1)`;
