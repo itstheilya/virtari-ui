@@ -36,7 +36,7 @@ function DemoInterface({ demo, setDemo }: DemoProps) {
       <Card className="cut-tasks">
         <CardHeader>
           <div className="cut-row"><CardTitle>{say("Launch week", "هفتهٔ عرضه")}</CardTitle><Badge color={share === 100 ? "success" : "primary"} variant="soft">{number(demo.done.length)} / {number(TASKS.length)}</Badge></div>
-          <CardDescription>{say("Friday 14 March, 9:00", "جمعه ۲۴ اسفند، ساعت ۹")}</CardDescription>
+          <CardDescription>{say("Friday 12 March, 9:00", "جمعه ۲۱ اسفند، ساعت ۹")}</CardDescription>
         </CardHeader>
         <CardContent>
           <Progress value={share} size="sm" aria-label={say("Tasks done", "کارهای انجام‌شده")} />
@@ -93,16 +93,19 @@ export function CutStage({ dark, radius }: { dark: boolean; radius?: string }) {
   const [active, setActive] = useState<SurfaceStyle>("glass");
   const [demo, setDemo] = useState<Demo>({ done: ["copy", "price"], view: "month", budget: 124, share: true, quiet: false, dock: 0 });
   const total = SURFACES.length - 1 + WEIGHT;
+  const activeIndex = SURFACES.findIndex(surface => surface.id === active);
   let cursor = 0;
   const slices = SURFACES.map((surface, index) => {
     const start = cursor;
     cursor += (surface.id === active ? WEIGHT : 1) / total * 100;
-    return { surface, start: index === 0 ? -40 : start, end: index === SURFACES.length - 1 ? 140 : cursor, mid: (start + cursor) / 2 };
+    /* Neighbors alternate between light and dark; the open slice follows the site theme. */
+    const theme = (index - activeIndex) % 2 === 0 ? dark : !dark;
+    return { surface, theme: theme ? "dark" : "light", start: index === 0 ? -40 : start, end: index === SURFACES.length - 1 ? 140 : cursor };
   });
   return (
     <div className="cut-stage">
-      {slices.map(({ surface, start, end }) => (
-        <div key={surface.id} className="cut-slice" data-theme={dark ? "dark" : "light"} data-surface-style={surface.id} data-radius={radius}
+      {slices.map(({ surface, theme, start, end }) => (
+        <div key={surface.id} className="cut-slice" data-theme={theme} data-surface-style={surface.id} data-radius={radius}
           data-current={surface.id === active || undefined} style={{ "--from": `${start}%`, "--to": `${end}%` } as CSSProperties}
           onClick={surface.id === active ? undefined : () => setActive(surface.id)}>
           {(surface.id === "glass" || surface.id === "liquid-glass") && <Facets />}

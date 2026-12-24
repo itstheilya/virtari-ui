@@ -29,10 +29,12 @@
     --vds-color-icon-on-info:    var(--vds-color-on-info);
     --vds-color-icon-on-accent:  var(--vds-color-on-accent);
 
-    /* ─── Intent-colored icons (status indicators, alerts) ─── */
-    --vds-color-icon-primary: var(--vds-color-primary-9);
-    --vds-color-icon-success: var(--vds-color-success-9);
-    --vds-color-icon-warning: var(--vds-color-warning-9);
+    /* ─── Intent-colored icons (status indicators, alerts) ───
+       Step 11, the ink step: step 9 is a fill and misses 3:1 as an icon
+       on raised surfaces (warning-9 is 2.57:1 on the light canvas). */
+    --vds-color-icon-primary: var(--vds-color-primary-11);
+    --vds-color-icon-success: var(--vds-color-success-11);
+    --vds-color-icon-warning: var(--vds-color-warning-11);
     --vds-color-icon-danger:  var(--vds-color-danger-9);
     --vds-color-icon-info:    var(--vds-color-info-9);
     --vds-color-icon-accent:  var(--vds-color-accent-9);

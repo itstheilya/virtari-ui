@@ -2,7 +2,7 @@ import { CodeBlock as VirtariCodeBlock, InlineCode } from "@virtari-packages/rea
 import { Trans, useTranslation } from "react-i18next";
 import { Badge } from "@virtari-packages/react-badge";
 import { Card, CardHeader, CardTitle, CardDescription, CardContent } from "@virtari-packages/react-card";
-import { Grid, Cluster, Stack } from "@virtari-packages/react-layout";
+import { Grid, Cluster } from "@virtari-packages/react-layout";
 import { Button } from "@virtari-packages/react-button";
 import { IconPalette, IconLayout, IconTypography, IconArrowRight } from "@virtari-packages/react-icons";
 import { Section } from "../components";
@@ -15,21 +15,15 @@ export function IntroductionPage() {
   const label = (en: string, persian: string) => fa ? persian : en;
   const href = (page: string) => fa ? `#/fa/${page}` : `#/${page}`;
   const principles = [
-    { icon: <IconPalette size={24}/>, title: label("Color with purpose", "رنگ هدفمند"), body: label("Tonal surfaces create hierarchy. Primary color marks the action and the current destination.", "سطوح رنگی سلسله‌مراتب می‌سازند؛ رنگ اصلی، اقدام و مقصد فعال را مشخص می‌کند."), path: "colors" },
+    { icon: <IconPalette size={24}/>, title: label("Color with purpose", "رنگ هدفمند"), body: label("Gray steps create hierarchy. Primary color marks the action and the current destination.", "پله‌های خاکستری سلسله‌مراتب می‌سازند؛ رنگ اصلی، اقدام و مقصد فعال را مشخص می‌کند."), path: "colors" },
     { icon: <IconLayout size={24}/>, title: label("A shared rhythm", "ریتم مشترک"), body: label("Space follows relationships: tight within a control, generous between groups. Components do the work.", "فاصله از رابطه می‌آید: کم درون کنترل، بیشتر میان گروه‌ها. این قواعد در کامپوننت‌ها مشترک‌اند."), path: "composition" },
     { icon: <IconTypography size={24}/>, title: label("Every script belongs", "جا برای هر زبان"), body: label("Centered line boxes, logical spacing, and flexible controls give every script room to breathe.", "خطوط متن وسط‌چین، فاصله‌گذاری منطقی و کنترل‌های منعطف، به هر خط و زبان فضای کافی می‌دهند."), path: "typography" },
   ];
 
   return (
     <>
-      <Card variant="soft" size="lg" className="docs-language-hero">
-        <CardContent><Stack gap="lg">
-          <Badge color="primary" variant="soft">{label("The Virtari design language", "زبان طراحی ویرتاری")}</Badge>
-          <p className="docs-language-statement">{label("Expressive by nature.\nConsistent by design.", "بیانی زنده.\nطراحی یکپارچه.")}</p>
-          <p className="docs-prose">{label("Inspired by Material’s clarity, shaped by Virtari. One foundation for surfaces, typography, space, and motion — composed from the components you use.", "با الهام از وضوح متریال و با هویت ویرتاری. مبنایی مشترک برای سطح، تایپوگرافی، فاصله و حرکت؛ ساخته‌شده از همان کامپوننت‌هایی که استفاده می‌کنید.")}</p>
-          <Cluster><Button asChild rightSection={<IconArrowRight className="docs-directional-icon" size={18}/>}><a href={href("colors")}>{label("Explore foundations", "کشف مبانی")}</a></Button><Button asChild color="contrast" variant="ghost"><a href={href("button")}>{label("Browse components", "مرور کامپوننت‌ها")}</a></Button></Cluster>
-        </Stack></CardContent>
-      </Card>
+      <p className="docs-statement">{label("Virtari is one set of components that changes material without changing behavior. Pick a surface style, set your brand color, and every control, card and menu follows.", "ویرتاری یک مجموعه کامپوننت است که جنس سطح آن عوض می‌شود، اما رفتارش نه. سبک سطح و رنگ برند را انتخاب کنید تا همهٔ کنترل‌ها، کارت‌ها و منوها با آن هماهنگ شوند.")}</p>
+      <Cluster><Button asChild rightSection={<IconArrowRight className="docs-directional-icon" size={18}/>}><a href={href("components")}>{label("Browse components", "مرور کامپوننت‌ها")}</a></Button><Button asChild color="contrast" variant="ghost"><a href={href("colors")}>{label("Read about color", "دربارهٔ رنگ")}</a></Button></Cluster>
       <Section title={label("Principles in practice", "اصول در عمل")}>
         <Grid className="docs-principles-grid" gap="md" minItemWidth="13rem">
           {principles.map(principle => <Card key={principle.path} variant="soft" className="docs-principle-card">
@@ -38,8 +32,8 @@ export function IntroductionPage() {
           </Card>)}
         </Grid>
       </Section>
-      <Section title={label("Three surface styles, one system", "سه سبک سطح، یک سیستم")}>
-        <p className="docs-prose">{label("The same fields and nested cards in each style. Change radius in Settings to compare their shape together.", "همان ورودی‌ها و کارت‌های تو‌در‌تو در هر سه سبک. با تغییر رادیوس در تنظیمات، شکل همه را هم‌زمان مقایسه کنید.")}</p>
+      <Section title={label("Five surface styles, one system", "پنج سبک سطح، یک سیستم")}>
+        <p className="docs-prose">{label("The same fields and nested cards in each style. Change radius in Settings to compare their shape together.", "همان ورودی‌ها و کارت‌های تو‌در‌تو در هر پنج سبک. با تغییر رادیوس در تنظیمات، شکل همه را هم‌زمان مقایسه کنید.")}</p>
         <SurfaceStylesExample/>
       </Section>
       <Section title={label("Fields on colored surfaces", "ورودی‌ها روی سطوح رنگی")}
@@ -82,7 +76,7 @@ export function IntroductionPage() {
       </Section>
 
       <Section title={t("quickStart.title")} description={t("quickStart.description")}>
-        <VirtariCodeBlock renderer="static" language="shell" filename={label("Add editable source", "افزودن سورس قابل‌ویرایش")} code="pnpm dlx virtari@latest init\npnpm dlx virtari@latest add button" />
+        <VirtariCodeBlock renderer="static" language="shell" filename={label("Add editable source", "افزودن سورس قابل‌ویرایش")} code={"pnpm dlx virtari@latest init\npnpm dlx virtari@latest add button"} />
         <VirtariCodeBlock renderer="static" language="tsx" filename="App.tsx" code={'import "./virtari/styles/index.css";\nimport { Button } from "./virtari/components/button";\n\nexport function App() {\n  return <Button variant="outline">Continue</Button>;\n}'} />
         <Button asChild variant="soft" rightSection={<IconArrowRight className="docs-directional-icon" size={16}/>}><a href={href("installation")}>{label("Read the installation guide", "مشاهدهٔ راهنمای نصب")}</a></Button>
       </Section>

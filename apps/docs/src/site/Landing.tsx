@@ -11,7 +11,6 @@ import { Slider } from "@virtari-packages/react-slider";
 import { Switch } from "@virtari-packages/react-switch";
 import { IconArrowRight, IconChevronRight } from "@virtari-packages/react-icons";
 import { formatOklch, gamutMap, generateColorScale, oklchToRgb, rgbToHex, type ColorStep } from "virtari-color-engine";
-import { Logo } from "../components/branding/Logo";
 import { COMPONENT_COUNT } from "./catalog";
 import { CutStage } from "./CutStage";
 import { Facets } from "./Facets";
@@ -25,7 +24,7 @@ const INSTALL = "pnpm dlx virtari@latest init";
 const LIGHT = [[.99, .002], [.975, .004], [.95, .006], [.925, .008], [.895, .01], [.86, .012], [.81, .014], [.735, .017], [.58, .02], [.53, .02], [.44, .018], [.2, .015]];
 const DARK = [[.178, .008], [.21, .009], [.245, .01], [.275, .011], [.305, .012], [.345, .013], [.395, .014], [.46, .015], [.53, .016], [.585, .016], [.78, .012], [.94, .006]];
 const BRANDS: [name: string, fa: string, hue: number][] = [["Virtari blue", "آبی ویرتاری", 265], ["Teal", "سبزآبی", 185], ["Clay", "آجری", 45], ["Rose", "گلی", 5], ["Violet", "بنفش", 300]];
-const ROLES: [span: number, en: string, fa: string][] = [[2, "Canvas", "بوم"], [3, "Fills", "سطح کنترل"], [3, "Borders", "خط‌ها"], [2, "Solids and marks", "رنگ یکدست و نشانه"], [2, "Text", "متن"]];
+const ROLES: [span: number, en: string, fa: string][] = [[2, "Canvas", "بوم"], [3, "Fills", "سطح کنترل"], [3, "Borders", "خط‌ها"], [2, "Solids", "یکدست"], [2, "Text", "متن"]];
 
 function themeVariables(hue: number, theme: "light" | "dark") {
   const seed = rgbToHex(oklchToRgb(gamutMap({ l: .55, c: .2, h: hue })));
@@ -59,7 +58,7 @@ function GrayBand() {
         <div className="gray-control">
           <div className="cut-row"><span id="hue-label">{say("Brand hue", "فام برند")}</span><output>{number(hue)}°</output></div>
           <Slider aria-label={say("Brand hue", "فام برند")} min={0} max={359} value={[hue]} onValueChange={([value]) => setHue(value)} />
-          <div className="gray-brands">{BRANDS.map(([en, fa, value]) => <button key={value} type="button" aria-pressed={hue === value} onClick={() => setHue(value)}><i style={{ background: `oklch(.55 .19 ${value})` }} />{pick([en, fa])}</button>)}</div>
+          <div className="gray-brands">{BRANDS.map(([en, fa, value]) => <Button key={value} size="sm" variant="outline" color="contrast" aria-pressed={hue === value} onClick={() => setHue(value)} leftSection={<i style={{ background: `oklch(.55 .19 ${value})` }} />}>{pick([en, fa])}</Button>)}</div>
         </div>
       </div>
       <div className="gray-ramps" aria-hidden="true">
@@ -95,7 +94,7 @@ function SurfaceRules({ dark }: { dark: boolean }) {
   );
 }
 
-const WALL = ["button", "date-picker", "tabs", "switch", "command", "slider", "select", "card", "otp-input", "toast", "table", "tag-input", "accordion", "avatar"];
+const WALL = ["button", "date-picker", "tabs", "switch", "command", "slider", "select", "card", "otp-input", "toast", "table", "tag-input", "accordion", "dropdown-menu", "avatar"];
 
 function Directions() {
   const { say } = useSite();
@@ -169,22 +168,5 @@ export function Landing({ dark, radius }: { dark: boolean; radius?: string }) {
       <Directions />
       <Ownership />
     </main>
-  );
-}
-
-export function SiteFooter() {
-  const { say, href } = useSite();
-  const columns: [string, [string, string][]][] = [
-    [say("Start", "شروع"), [["installation", say("Install", "نصب")], ["introduction", say("Introduction", "معرفی")], ["guidelines", say("Guidelines", "راهنمای طراحی")]]],
-    [say("Foundations", "پایه‌ها"), [["colors", say("Colors", "رنگ‌ها")], ["typography", say("Typography", "تایپوگرافی")], ["icons", say("Icons", "آیکون‌ها")]]],
-    [say("Tools", "ابزارها"), [["color-generator", say("Color generator", "سازندهٔ رنگ")], ["gray-shade-maker", say("Gray shade maker", "سازندهٔ خاکستری")], ["ai-integration", say("AI tools", "ابزار هوش مصنوعی")]]],
-  ];
-  return (
-    <footer className="site-footer">
-      <div className="site-wrap">
-        <div className="footer-brand"><Logo height={36} title="Virtari" /><p>{say("Open source under the MIT license.", "متن‌باز با مجوز MIT.")} <a href="https://github.com/itstheilya/virtari-ui">GitHub</a></p></div>
-        {columns.map(([title, links]) => <nav key={title} aria-label={title}><h2>{title}</h2><ul>{links.map(([page, name]) => <li key={page}><a href={href(page)}>{name}</a></li>)}</ul></nav>)}
-      </div>
-    </footer>
   );
 }

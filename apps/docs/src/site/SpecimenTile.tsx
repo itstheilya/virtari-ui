@@ -8,9 +8,9 @@ export function SpecimenTile({ id }: { id: string }) {
   const { href } = useSite();
   const specimen = SPECIMENS[id];
   return (
-    <a className="tile" href={href(id)} data-wide={specimen?.wide || undefined}>
-      <span className="tile-shot" inert aria-hidden="true">{specimen?.render()}</span>
-      <span className="tile-name">{t(`nav:${id}`, { defaultValue: id })}</span>
-    </a>
+    <div className="tile" data-tile={id} data-wide={specimen?.wide || undefined}>
+      <div className="tile-shot" inert aria-hidden="true">{(specimen?.rest ?? specimen?.render)?.()}</div>
+      <a className="tile-name" href={href(id)}>{t(`nav:${id}`, { defaultValue: id })}</a>
+    </div>
   );
 }
