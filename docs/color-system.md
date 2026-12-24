@@ -58,7 +58,7 @@ Measured (light / dark / OLED):
 Rules for gray:
 
 - Every gray comes from `--vds-color-neutral-*` or `--vds-color-neutral-a*`. No hex grays, no gray `var()` fallbacks, no `color-mix` with primary to make a surface.
-- Semantic surfaces map straight to steps: `bg` = 1, `surface-container-low` = 2, `surface-container` = 3, `surface-container-high` = 4, `surface-field` = 3.
+- Semantic surfaces map straight to steps: `bg` = 1, `surface-container-low` = 2, `surface-container` = 3, `surface-container-high` = 4, `surface-field` = `neutral-a3`, and `surface-hover` and `surface-active` = `neutral-a3` and `neutral-a4`: translucent, so they stay visible on any parent, including navigation and glass.
 - `text` = 12, `text-muted` = 11 (subtle and placeholder alias to it), `text-disabled` = 9.
 - Shadows use the gray hue too: `oklch(0.2 0.03 var(--vds-neutral-hue) / alpha)` in light, black in dark.
 
@@ -76,7 +76,7 @@ Each mode answers one question differently: how does a surface separate from wha
 | Surface (card, panel) | 2 / 2 | 1 / 1 | 1 / 3 | 1 at 72% / 2 at 72%, blurred | same as tonal (content is never liquid) |
 | Navigation (sidebar, header) | 3 / 2 | 1 / 1 | 1 / 3 | 1 at 72% / 2 at 72% | liquid: 1 at 66% / 2 at 66% |
 | Overlay (menu, popover, dialog) | 1 / 4 | 1 / 2 | 1 / 4 | thick: 1 at 82% / 2 at 82% | liquid: 1 at 66% / 2 at 66% |
-| Field fill | 3 / 3 | 1 / 1 | 1 / 2 | neutral-a3 | same as tonal |
+| Field fill | neutral-a3 | 1 / 1 | 1 / 2 | neutral-a3 | same as tonal |
 | Surface border | none | step 6 | none (dark: white-a2 top highlight) | rim: white-a8 / white-a2 inner top edge, neutral-a3 outline | specular rim: white-a9 to white-a2 gradient / white-a4 to white-a1 |
 | Surface shadow | none | none | shadow-sm (dark: 3x alpha) | soft shadow-md | soft shadow-lg |
 | Overlay shadow | shadow-lg | shadow-md + step 6 border | shadow-lg | shadow-lg | shadow-xl |
