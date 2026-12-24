@@ -83,6 +83,8 @@ export function buildMotion(authoredMotion, tokens, nativeSpringSource) {
   }
   for (const entry of authoredMotion) {
     const record = records.get(entry.id);
+    // An optional entry describes a role that another change is about to add.
+    if (!record && entry.optional) continue;
     if (!record) throw new Error(`Authored motion role ${entry.id} is not a token in motion.css or transition.css`);
     record.use = entry.use;
   }
