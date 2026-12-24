@@ -24,21 +24,6 @@ export const colors = {
     "surfaceActive": "rgba(0, 22, 55, 0.09)",
     "surfaceSelected": "#e5ebf9",
     "surfaceInverse": "#13161d",
-    "modeNavTonal": "#eceef3",
-    "modeOverlaySolid": "#fbfcfd",
-    "modeOverlayBordered": "#fbfcfd",
-    "modeCanvasElevated": "#f5f7fa",
-    "modeSurfaceElevated": "#fbfcfd",
-    "modeFieldElevated": "#fbfcfd",
-    "modeElevatedHighlight": "transparent",
-    "modeElevatedOutline": "transparent",
-    "modeCanvasGlass": "#f5f7fa",
-    "glass": "rgba(251, 252, 254, 0.722)",
-    "glassThick": "rgba(251, 253, 253, 0.82)",
-    "glassLiquid": "rgba(250, 252, 253, 0.659)",
-    "glassClear": "rgba(251, 251, 251, 0.251)",
-    "glassRim": "rgba(255, 255, 255, 0.8)",
-    "glassDim": "rgba(0, 0, 0, 0.451)",
     "scrim": "rgba(0, 0, 0, 0.502)",
     "scrimLight": "rgba(0, 0, 0, 0.2)",
     "scrimStrong": "rgba(0, 0, 0, 0.702)",
@@ -282,21 +267,6 @@ export const colors = {
     "surfaceActive": "rgba(255, 255, 255, 0.11)",
     "surfaceSelected": "#121f3d",
     "surfaceInverse": "#e9ebef",
-    "modeNavTonal": "#16181d",
-    "modeOverlaySolid": "#25282d",
-    "modeOverlayBordered": "#16181d",
-    "modeCanvasElevated": "#0f1115",
-    "modeSurfaceElevated": "#1e2025",
-    "modeFieldElevated": "#16181d",
-    "modeElevatedHighlight": "rgba(255, 255, 255, 0.059)",
-    "modeElevatedOutline": "transparent",
-    "modeCanvasGlass": "#0f1115",
-    "glass": "rgba(22, 24, 29, 0.722)",
-    "glassThick": "rgba(22, 24, 29, 0.82)",
-    "glassLiquid": "rgba(21, 24, 29, 0.659)",
-    "glassClear": "rgba(24, 24, 28, 0.251)",
-    "glassRim": "rgba(245, 255, 255, 0.102)",
-    "glassDim": "rgba(0, 0, 0, 0.451)",
     "scrim": "rgba(0, 0, 0, 0.502)",
     "scrimLight": "rgba(0, 0, 0, 0.2)",
     "scrimStrong": "rgba(0, 0, 0, 0.702)",
@@ -540,21 +510,6 @@ export const colors = {
     "surfaceActive": "rgba(255, 255, 255, 0.11)",
     "surfaceSelected": "#121f3d",
     "surfaceInverse": "#eceef3",
-    "modeNavTonal": "#090b0f",
-    "modeOverlaySolid": "#1e2026",
-    "modeOverlayBordered": "#090b0f",
-    "modeCanvasElevated": "#000000",
-    "modeSurfaceElevated": "#14161b",
-    "modeFieldElevated": "#090b0f",
-    "modeElevatedHighlight": "rgba(255, 255, 255, 0.059)",
-    "modeElevatedOutline": "rgba(245, 255, 255, 0.102)",
-    "modeCanvasGlass": "#000000",
-    "glass": "rgba(8, 11, 15, 0.722)",
-    "glassThick": "rgba(9, 11, 15, 0.82)",
-    "glassLiquid": "rgba(9, 11, 15, 0.659)",
-    "glassClear": "rgba(8, 12, 16, 0.251)",
-    "glassRim": "rgba(245, 255, 255, 0.102)",
-    "glassDim": "rgba(0, 0, 0, 0.451)",
     "scrim": "rgba(0, 0, 0, 0.502)",
     "scrimLight": "rgba(0, 0, 0, 0.2)",
     "scrimStrong": "rgba(0, 0, 0, 0.702)",
@@ -2062,31 +2017,35 @@ export const easings = {
 
 export const springLaws = {
   "press": {
-    "omega": 16,
-    "zeta": 0.6
+    "omega": 25,
+    "zeta": 0.66
   },
   "swell": {
-    "omega": 17,
-    "zeta": 0.42
+    "omega": 20,
+    "zeta": 0.55
   },
   "slide": {
-    "omega": 14,
-    "zeta": 0.75
+    "omega": 23,
+    "zeta": 0.82
   },
   "settle": {
-    "omega": 15.708,
-    "zeta": 0.85
+    "omega": 21,
+    "zeta": 0.84
+  },
+  "glide": {
+    "omega": 16,
+    "zeta": 0.96
   },
   "bud": {
-    "omega": 10.8,
-    "zeta": 0.75
+    "omega": 18,
+    "zeta": 0.7
   },
   "gel": {
-    "omega": 12.566,
+    "omega": 15.708,
     "zeta": 0.58
   },
   "quick": {
-    "omega": 31.46,
+    "omega": 42,
     "zeta": 1
   },
   "drag": {

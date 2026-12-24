@@ -126,6 +126,22 @@ export function CutStage({ dark, radius }: { dark: boolean; radius?: string }) {
   const openIndex = cuts === EVEN ? 3 : widths.indexOf(Math.max(...widths));
   const active = SURFACES[openIndex].id;
 
+  /* Bends the picture at the glass edges while the liquid slice is the open one. Moving a cut
+     repaints every lens, so they step aside during a drag and return after it. */
+  const lenses = useRef<{ on(): void; off(): void } | null>(null);
+  useEffect(() => {
+    if (active !== "liquid-glass") return;
+    let left = false;
+    void import("./refraction").then(({ enableLiquidGlass }) => {
+      const slice = stage.current?.querySelector<HTMLElement>('.cut-slice[data-surface-style="liquid-glass"]');
+      if (!slice || left) return;
+      let stop: (() => void) | undefined;
+      lenses.current = { on() { stop ??= enableLiquidGlass(slice); }, off() { stop?.(); stop = undefined; } };
+      lenses.current.on();
+    });
+    return () => { left = true; lenses.current?.off(); lenses.current = null; };
+  }, [active]);
+
   /* Each cut is written on the two slices it touches and on its own handle, never on a shared
      parent: an inherited value would restyle five whole interfaces on every pointer move. */
   function paint(next: number[]) {
@@ -156,8 +172,8 @@ export function CutStage({ dark, radius }: { dark: boolean; radius?: string }) {
       {cuts.map((cut, index) => (
         <Seam key={index} stage={stage} value={cut} min={GAP * (index + 1)} max={100 - GAP * (cuts.length - index)}
           label={say(`Cut between ${SURFACES[index].name[0]} and ${SURFACES[index + 1].name[0]}`, `برش میان ${SURFACES[index].name[1]} و ${SURFACES[index + 1].name[1]}`)}
-          onMove={value => paint(push(cuts, index, value))}
-          onCommit={value => setCuts(push(cuts, index, value))} />
+          onMove={value => { lenses.current?.off(); paint(push(cuts, index, value)); }}
+          onCommit={value => { setCuts(push(cuts, index, value)); lenses.current?.on(); }} />
       ))}
       <div className="cut-tabs">
         <SegmentedControl value={active} onValueChange={value => setCuts(opened(SURFACES.findIndex(surface => surface.id === value)))} aria-label={say("Surface style", "سبک سطح")}>

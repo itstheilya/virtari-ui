@@ -9,6 +9,7 @@ import { StdioClientTransport } from '@modelcontextprotocol/client/stdio';
 const entry = fileURLToPath(new URL('../dist/server.mjs', import.meta.url));
 const snapshot = JSON.parse(fs.readFileSync(new URL('../dist/data/catalog.json', import.meta.url), 'utf8'));
 const sourceSnapshot = JSON.parse(fs.readFileSync(new URL('../dist/data/sources.json', import.meta.url), 'utf8'));
+const hasNative = fs.existsSync(new URL('../dist/virtari-native-check.mjs', import.meta.url));
 const payload = result => {
   assert.ok(!result.isError, JSON.stringify(result));
   assert.deepEqual(JSON.parse(result.content[0].text), result.structuredContent);
@@ -26,7 +27,7 @@ for (const era of ['legacy', 'modern']) test(`Official client STDIO: ${era}, out
   assert.equal(client.getServerVersion().name, 'virtari-design-system');
   assert.equal(Boolean(client.getDiscoverResult()), era === 'modern');
   const tools = await client.listTools();
-  assert.deepEqual(tools.tools.map(tool => tool.name).sort(), ['get_record', 'list_records', 'read_source']);
+  assert.deepEqual(tools.tools.map(tool => tool.name).sort(), ['check_code', 'get_record', 'get_started', 'list_records', 'read_source']);
   for (const tool of tools.tools) {
     assert.equal(tool.annotations.readOnlyHint, true);
     assert.equal(tool.annotations.openWorldHint, false);
@@ -35,7 +36,7 @@ for (const era of ['legacy', 'modern']) test(`Official client STDIO: ${era}, out
   }
 
   await t.test('all collections enumerate without duplicates or lost final page', async () => {
-    for (const collection of ['packages', 'sections', 'tokens', 'utilities', 'examples', 'sources']) {
+    for (const collection of ['packages', 'sections', 'tokens', 'utilities', 'examples', 'sources', 'rules', 'modes', 'motion', 'icons', 'charts', 'skills']) {
       const first = payload(await client.callTool({ name: 'list_records', arguments: { collection, limit: 7 } }));
       assert.equal(first.total, snapshot[collection].length);
       assert.equal(first.items.length, Math.min(7, first.total));
@@ -107,13 +108,86 @@ for (const era of ['legacy', 'modern']) test(`Official client STDIO: ${era}, out
     assert.equal(ok.record.id, 'react-button');
   });
 
+  await t.test('rules, surface modes, motion, icons and skills answer by exact name', async () => {
+    const rules = payload(await client.callTool({ name: 'list_records', arguments: { collection: 'rules', platform: 'react', limit: 50 } }));
+    assert.equal(rules.total, snapshot.rules.filter(rule => rule.area === 'react').length);
+    assert.ok(rules.items.every(rule => rule.area === 'react' && rule.failsOn && rule.doInstead));
+    const design = payload(await client.callTool({ name: 'list_records', arguments: { collection: 'rules', platform: 'design-file', limit: 50 } }));
+    assert.ok(design.total > 0 && design.items.every(rule => rule.id.startsWith('VDF')));
+    const modes = payload(await client.callTool({ name: 'list_records', arguments: { collection: 'modes' } }));
+    assert.deepEqual(modes.items.map(mode => mode.id).sort(), ['bordered', 'elevated', 'glass', 'liquid-glass', 'tonal']);
+    assert.ok(modes.items.every(mode => mode.react.includes(`data-surface-style="${mode.id}"`) && mode.useFor && mode.never));
+    const icons = payload(await client.callTool({ name: 'list_records', arguments: { collection: 'icons', query: 'arrow left', limit: 5 } }));
+    assert.equal(icons.items[0].id, 'IconArrowLeft');
+    const spring = payload(await client.callTool({ name: 'list_records', arguments: { collection: 'motion', query: 'spring' } }));
+    assert.ok(spring.total > 0 && spring.items.every(role => role.use || role.kind === 'spring-duration'));
+    const skill = payload(await client.callTool({ name: 'get_record', arguments: { collection: 'skills', id: 'virtari-design-file' } }));
+    assert.equal(skill.record.area, 'design-file');
+    const reference = skill.record.referenceIds.find(id => id.endsWith('references/rules.md'));
+    assert.match(payload(await client.callTool({ name: 'read_source', arguments: { id: reference } })).text, /VDF001/);
+    const reactPackages = payload(await client.callTool({ name: 'list_records', arguments: { collection: 'packages', platform: 'react', limit: 1 } }));
+    assert.equal(reactPackages.total, snapshot.packages.filter(pkg => pkg.platform === 'react').length);
+  });
+
+  await t.test('get_started returns the method, the rules and the check for each area', async () => {
+    for (const area of ['react', 'design-file']) {
+      const start = payload(await client.callTool({ name: 'get_started', arguments: { area } }));
+      assert.equal(start.available, true);
+      assert.ok(start.instructions.length > 500);
+      assert.deepEqual(start.rules.map(rule => rule.id), snapshot.rules.filter(rule => rule.area === area).map(rule => rule.id));
+      assert.equal(start.surfaceModes.length, 5);
+      assert.ok(start.skills.length > 0 && start.skills.every(record => record.id !== start.skillId));
+    }
+    const native = payload(await client.callTool({ name: 'get_started', arguments: { area: 'react-native' } }));
+    assert.equal(native.available, hasNative);
+    assert.equal(native.packages.length, snapshot.packages.filter(pkg => pkg.platform === 'react-native').length);
+    assert.equal((await client.callTool({ name: 'get_started', arguments: { area: 'vue' } })).isError, true);
+  });
+
+  await t.test('check_code reports findings with their fix and passes clean code', async () => {
+    const bad = payload(await client.callTool({ name: 'check_code', arguments: { files: [
+      { path: 'src/Card.css', content: '.card { color: #ff0000; margin-left: -4px; padding: var(--vds-space-999); }\n' },
+      { path: 'src/Card.tsx', content: 'export const Card = () => <div className="flex p-4 vds-u-nope"><button>Go</button></div>;\n' },
+    ] } }));
+    assert.equal(bad.ok, false);
+    assert.equal(bad.files, 2);
+    const found = new Set(bad.findings.map(entry => entry.rule));
+    for (const rule of found) assert.ok(snapshot.rules.some(record => record.id === rule), rule);
+    assert.ok(found.size >= 5, [...found].join(' '));
+    assert.ok(bad.findings.every(entry => entry.fix && entry.line >= 1 && ['src/Card.css', 'src/Card.tsx'].includes(entry.file)));
+    const good = payload(await client.callTool({ name: 'check_code', arguments: { files: [
+      { path: 'src/Card.css', content: '.card { color: var(--vds-color-text); padding: var(--vds-space-4); border-radius: var(--vds-radius-card); }\n' },
+    ] } }));
+    assert.deepEqual([good.ok, good.findings.length], [true, 0]);
+    assert.ok(good.inventory.tokens > 500 && good.inventory.utilities > 1000);
+    for (const args of [{ files: [] }, { files: [{ path: 'a.css' }] }, { files: [{ path: 'a.css', content: '' }], platform: 'vue' }, { files: [{ path: 'a.css', content: '' }], cwd: '/' }]) {
+      assert.equal((await client.callTool({ name: 'check_code', arguments: args })).isError, true);
+    }
+  });
+
+  await t.test('check_code runs the React Native check when the snapshot holds it', async () => {
+    const files = [{ path: '../../outside/Screen.tsx', content: 'import { View } from "react-native";\nexport const Screen = () => <View style={{ backgroundColor: "#ff0000", marginLeft: 13 }} />;\n' }];
+    const outcome = await client.callTool({ name: 'check_code', arguments: { platform: 'react-native', files } });
+    if (!hasNative) return assert.equal(outcome.isError, true);
+    const bad = payload(outcome);
+    assert.equal(bad.ok, false);
+    assert.ok(bad.findings.some(entry => entry.rule === 'VDN001'));
+    assert.ok(bad.findings.every(entry => entry.file === files[0].path && snapshot.rules.some(record => record.id === entry.rule)));
+    const good = payload(await client.callTool({ name: 'check_code', arguments: { platform: 'react-native', files: [{ path: 'Screen.tsx', content: 'import { View } from "react-native";\nimport { useTheme } from "@virtari-packages/native-core";\nexport function Screen() {\n  const theme = useTheme();\n  return <View style={{ backgroundColor: theme.color.bg, padding: theme.spacing.insetSurface }} />;\n}\n' }] } }));
+    assert.deepEqual([good.ok, good.findings], [true, []]);
+    assert.ok(good.inventory.tokens > 100);
+  });
+
   await t.test('resource discovery, encoded IDs, source chunks and prompt validation', async () => {
     const resources = await client.listResources();
     assert.ok(resources.resources.some(resource => resource.uri === 'virtari://catalog'));
     const summary = JSON.parse((await client.readResource({ uri: 'virtari://catalog' })).contents[0].text);
     assert.equal(summary.collections.packages, snapshot.packages.length);
     const templates = await client.listResourceTemplates();
-    assert.equal(templates.resourceTemplates.length, 2);
+    assert.equal(templates.resourceTemplates.length, 3);
+    const skill = await client.readResource({ uri: 'virtari://skill/virtari-react-review' });
+    assert.equal(skill.contents[0].text, snapshot.skills.find(record => record.id === 'virtari-react-review').body);
+    await assert.rejects(client.readResource({ uri: 'virtari://skill/no-such-skill' }));
     const id = 'packages/react-input/src/index.ts';
     const resource = await client.readResource({ uri: `virtari://record/sources/${encodeURIComponent(id)}` });
     assert.equal(JSON.parse(resource.contents[0].text).record.id, id);
@@ -122,10 +196,12 @@ for (const era of ['legacy', 'modern']) test(`Official client STDIO: ${era}, out
     await assert.rejects(client.readResource({ uri: 'virtari://source/..%2Fprivate/0/20' }));
     await assert.rejects(client.readResource({ uri: `virtari://source/${encodeURIComponent(id)}/0/32001` }));
     const prompts = await client.listPrompts();
-    assert.deepEqual(prompts.prompts.map(prompt => prompt.name).sort(), ['virtari_build', 'virtari_review']);
+    assert.deepEqual(prompts.prompts.map(prompt => prompt.name).sort(), ['virtari_build', 'virtari_design_file', 'virtari_review']);
     const prompt = await client.getPrompt({ name: 'virtari_build', arguments: { task: 'Build a login form', packageId: 'react-input' } });
     assert.equal(prompt.messages[0].role, 'user');
     assert.match(prompt.messages[0].content.text, /react-input/);
+    const design = await client.getPrompt({ name: 'virtari_design_file', arguments: { task: 'Add a Tag page' } });
+    assert.match(design.messages[0].content.text, /get_started\(area="design-file"\)/);
     await assert.rejects(client.getPrompt({ name: 'virtari_review', arguments: {} }));
     await assert.rejects(client.getPrompt({ name: 'virtari_review', arguments: { task: 'Review', packageId: '../private' } }));
   });

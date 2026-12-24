@@ -10,7 +10,7 @@ export const PEEK = 10;
 export const FIRST_HEIGHT = 64;
 export const ICON = 20;
 export const CLOSE = 24;
-export const ENTER_DISTANCE = 24;
+export const ENTER_DISTANCE = 32;
 /** Seconds a released toast would glide on. Where that ends decides, so a short flick counts like a long slow swipe. */
 export const GLIDE = 0.2;
 /** Less than this is a slip of the finger. */

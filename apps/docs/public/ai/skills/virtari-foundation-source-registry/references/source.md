@@ -7565,11 +7565,12 @@ function parseArguments(argv) {
     install: true,
     skills: true,
     skillsDir: undefined,
+    area: undefined,
     json: false,
   };
   for (let index = 0; index < argv.length; index += 1) {
     const argument = argv[index];
-    if (argument === "--cwd" || argument === "--registry" || argument === "--target" || argument === "--skills-dir") {
+    if (argument === "--cwd" || argument === "--registry" || argument === "--target" || argument === "--skills-dir" || argument === "--area") {
       const value = argv[index + 1];
       if (!value || value.startsWith("--")) fail(`${argument} requires a value.`);
       options[argument === "--skills-dir" ? "skillsDir" : argument.slice(2)] = value;
@@ -7598,9 +7599,13 @@ Usage:
   virtari diff <item...> [--json]
   virtari doctor [--json]
   virtari check [path...] [--inventory <dir>] [--ignore <path>] [--no-allow] [--rules] [--json]
-  virtari skills list [--json]
-  virtari skills add [skill...] [--skills-dir .agents/skills] [--overwrite] [--dry-run]
-  virtari skills sync [skill...] [--skills-dir .agents/skills] [--dry-run]
+  virtari skills list [--area <area>] [--json]
+  virtari skills add [skill...] [--area <area>] [--skills-dir .agents/skills] [--overwrite] [--dry-run]
+  virtari skills sync [skill...] [--area <area>] [--skills-dir .agents/skills] [--dry-run]
+
+Skill areas are react, react-native, design-file and all. Without a skill
+name or --area, the React and design file skills are installed, and the
+React Native skills as well when package.json depends on react-native or expo.
 
 Init installs portable AI skills and a project contract by default. Every
 installed component remains ordinary source code. Use --dry-run to preview
@@ -7770,6 +7775,38 @@ async function listBundledSkills() {
     .sort();
 }
 
+const SKILL_AREAS = ["react", "react-native", "design-file", "all"];
+
+// index.json is generated with the bundle; a bundle without it has one area.
+async function readSkillIndex() {
+  const file = path.join(SKILLS_ROOT, "index.json");
+  if (!existsSync(file)) return new Map();
+  return new Map(JSON.parse(await readFile(file, "utf8")).map((entry) => [entry.name, entry]));
+}
+
+async function projectUsesReactNative(cwd) {
+  const file = path.join(cwd, "package.json");
+  if (!existsSync(file)) return false;
+  try {
+    const manifest = JSON.parse(await readFile(file, "utf8"));
+    const dependencies = { ...manifest.dependencies, ...manifest.devDependencies, ...manifest.peerDependencies };
+    return "react-native" in dependencies || "expo" in dependencies;
+  } catch {
+    return false;
+  }
+}
+
+async function skillsForArea(available, area, cwd) {
+  if (area && !SKILL_AREAS.includes(area)) fail(`Unknown skill area: ${area}. Use ${SKILL_AREAS.join(", ")}.`);
+  if (area === "all") return available;
+  const index = await readSkillIndex();
+  const areas = area ? [area] : ["react", "design-file", ...(await projectUsesReactNative(cwd) ? ["react-native"] : [])];
+  return available.filter((name) => {
+    const entry = index.get(name);
+    return !entry || entry.area === "all" || areas.includes(entry.area);
+  });
+}
+
 async function listFilesRecursive(directory, prefix = "") {
   const files = [];
   for (const entry of await readdir(directory, { withFileTypes: true })) {
@@ -7782,12 +7819,14 @@ async function listFilesRecursive(directory, prefix = "") {
 
 function agentContract(skillsDirectory, target = SOURCE_PREFIX) {
   const example = `import { Button } from "${path.posix.join(target.replace(/\\/g, "/"), "components/button")}"`;
-  const router = path.posix.join(skillsDirectory.replace(/\\/g, "/"), "virtari-design-system/SKILL.md");
+  const skill = (name) => path.posix.join(skillsDirectory.replace(/\\/g, "/"), name, "SKILL.md");
+  const router = skill("virtari-design-system");
   const rules = path.posix.join(skillsDirectory.replace(/\\/g, "/"), "virtari-foundation-design-rules/references/source.md");
   return `${AGENT_CONTRACT_START}
 ## Virtari UI contract
 
 Before implementing or reviewing UI, read \`${router}\` and follow its discovery-first workflow. The lookup tables for spacing, size, shape, color, elevation and motion are in \`${rules}\`; look values up there instead of estimating them.
+The rules below are for React and CSS. For work in the Virtari design file read \`${skill("virtari-design-file")}\` instead, and for React Native read \`${skill("virtari-react-native")}\` when that skill is installed.
 Search the local Virtari target or Registry before creating a component. Add an existing component with the Virtari CLI instead of cloning it with raw markup.
 When no component exists, compose Virtari layout primitives and exact utilities. Reusable component CSS must consume existing Virtari semantic variables; do not invent foundation variables, spacing values, colors, radii, shadows, or motion constants in application code.
 
@@ -7836,9 +7875,9 @@ async function writeClaudePointer(cwd, dryRun) {
   return true;
 }
 
-async function installSkills({ cwd, config, names, skillsDirectory, overwrite, dryRun }) {
+async function installSkills({ cwd, config, names, area, skillsDirectory, overwrite, dryRun }) {
   const available = await listBundledSkills();
-  const requested = names.length ? names : available;
+  const requested = names.length ? names : await skillsForArea(available, area, cwd);
   const unknown = requested.filter((name) => !available.includes(name));
   if (unknown.length) fail(`Unknown Virtari skill: ${unknown.join(", ")}`);
   const relativeRoot = skillsDirectory ?? config?.skills?.directory ?? DEFAULT_SKILLS_DIRECTORY;
@@ -8006,7 +8045,7 @@ async function commandInit(options) {
   const result = await installPlan({ cwd: options.cwd, registryData, config, plan, overwrite: options.overwrite, dryRun: options.dryRun, install: options.install && config.install !== false });
   const skillsEnabled = options.skills && config.skills?.install !== false;
   const skillResult = skillsEnabled
-    ? await installSkills({ cwd: options.cwd, config, names: [], skillsDirectory: options.skillsDir, overwrite: options.overwrite, dryRun: options.dryRun })
+    ? await installSkills({ cwd: options.cwd, config, names: [], area: options.area, skillsDirectory: options.skillsDir, overwrite: options.overwrite, dryRun: options.dryRun })
     : null;
   console.log(`Initialized Virtari in ${path.relative(process.cwd(), options.cwd) || "."} (${result.written} files).`);
   if (skillResult) console.log(`${options.dryRun ? "Would install" : "Installed"} ${skillResult.skills.length} AI skills in ${skillResult.directory} (${skillResult.written} files, ${skillResult.unchanged} unchanged).`);
@@ -8040,9 +8079,10 @@ async function commandList(options) {
 
 async function commandSkills(action, names, options) {
   if (action === "list") {
-    const rows = await listBundledSkills();
+    const rows = options.area ? await skillsForArea(await listBundledSkills(), options.area, options.cwd) : await listBundledSkills();
+    const index = await readSkillIndex();
     if (options.json) console.log(JSON.stringify(rows, null, 2));
-    else for (const name of rows) console.log(name);
+    else for (const name of rows) console.log(index.has(name) ? `${name.padEnd(44)} ${index.get(name).area}` : name);
     return;
   }
   if (action !== "add" && action !== "sync") fail('Skills requires "list", "add", or "sync".');
@@ -8051,6 +8091,7 @@ async function commandSkills(action, names, options) {
     cwd: options.cwd,
     config,
     names,
+    area: options.area,
     skillsDirectory: options.skillsDir,
     overwrite: action === "sync" ? true : options.overwrite,
     dryRun: options.dryRun,

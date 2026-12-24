@@ -1,9 +1,9 @@
 {
   "name": "@virtari-packages/mcp",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "private": true,
   "type": "module",
-  "description": "Read-only MCP access to the generated Virtari design-system knowledge catalog.",
+  "description": "Read-only MCP access to the generated Virtari design-system knowledge catalog for React, React Native and the design file, with the design-rule check.",
   "engines": { "node": ">=20" },
   "bin": { "virtari-mcp": "./dist/server.mjs" },
   "files": ["dist", "README.md"],
@@ -14,6 +14,7 @@
   },
   "dependencies": {
     "@modelcontextprotocol/server": "2.6.0",
+    "typescript": "^5.5.0",
     "zod": "4.6.7"
   },
   "devDependencies": { "@modelcontextprotocol/client": "2.6.0" }

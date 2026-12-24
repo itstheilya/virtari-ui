@@ -6,6 +6,7 @@ import crypto from 'node:crypto';
 import { fileURLToPath } from 'node:url';
 import ts from 'typescript';
 import postcss from 'postcss';
+import { RULES, checkSources, inventoryFromStyles } from '../../packages/cli/bin/check.mjs';
 
 const root=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'../..');
 const read=p=>fs.readFileSync(path.join(root,p),'utf8').replace(/\r\n/g,'\n');
@@ -14,13 +15,17 @@ const sources=JSON.parse(read('ai/sources.json'));
 function files(dir) {return fs.readdirSync(path.join(root,dir),{withFileTypes:true}).flatMap(e=>e.isDirectory()?files(`${dir}/${e.name}`):[`${dir}/${e.name}`]);}
 
 test('every workspace design-system package has reviewed guidance and valid relations',()=>{
-  const packageIds=fs.readdirSync(path.join(root,'packages')).filter(p=>fs.existsSync(path.join(root,'packages',p,'package.json'))).sort();
+  const webIds=fs.readdirSync(path.join(root,'packages')).filter(p=>fs.existsSync(path.join(root,'packages',p,'package.json')));
+  const nativeIds=fs.existsSync(path.join(root,'native/packages'))?fs.readdirSync(path.join(root,'native/packages')).filter(p=>fs.existsSync(path.join(root,'native/packages',p,'src'))):[];
+  const packageIds=[...webIds,...nativeIds].sort();
   assert.deepEqual(catalog.packages.map(p=>p.id).sort(),packageIds);
   for(const p of catalog.packages) {
     assert.notEqual(p.category,'pending',p.id);
     assert.ok(p.guidance.length>=2,`${p.id}: missing real guidance`);
     assert.ok(p.pitfalls.length,`${p.id}: missing limitations`);
-    assert.deepEqual(p.exports,JSON.parse(read(`packages/${p.id}/package.json`)).exports);
+    assert.equal(p.platform,nativeIds.includes(p.id)?'react-native':p.id.startsWith('react-')||p.id==='primitives'?'react':'web',p.id);
+    // A native package is consumed from source and may have no manifest of its own.
+    if(p.platform!=='react-native') assert.deepEqual(p.exports,JSON.parse(read(`packages/${p.id}/package.json`)).exports);
     for(const id of p.related) assert.ok(packageIds.includes(id),`${p.id} -> ${id}`);
     for(const id of p.sourceIds) assert.ok(Object.hasOwn(sources,id),id);
     for(const id of p.exampleIds) assert.ok(catalog.examples.some(e=>e.id===id&&e.packageIds.includes(p.id)),id);
@@ -64,7 +69,9 @@ test('all docs pages and every Section example remain available with complete pa
 
 test('skill metadata is discoverable, compact and all local Markdown links resolve',()=>{
   const skillFiles=files('ai/skills').filter(p=>p.endsWith('/SKILL.md'));
-  assert.equal(skillFiles.length,catalog.packages.length+catalog.sections.length+1);
+  const authoredSkills=catalog.skills.filter(s=>s.kind==='workflow');
+  assert.equal(skillFiles.length,catalog.packages.length+catalog.sections.length+1+authoredSkills.length);
+  assert.deepEqual(catalog.skills.map(s=>s.path).sort(),skillFiles.slice().sort());
   for(const p of skillFiles) {
     const content=read(p),match=content.match(/^---\nname: ([^\n]+)\ndescription: (.+)\n---\n/);
     assert.ok(match,`${p}: invalid metadata`);
@@ -117,4 +124,73 @@ test('static documentation and UI use the same catalog snapshot',()=>{
   assert.deepEqual(JSON.parse(read('apps/docs/public/ai/sources.json')),sources);
   assert.deepEqual(JSON.parse(read('apps/docs/src/data/generatedUtilities.json')).utilities,catalog.utilities);
   assert.deepEqual(JSON.parse(read('apps/docs/src/data/generatedTokens.json')).tokens,catalog.tokens);
+});
+
+test('every checked rule, surface mode and motion role is a catalog record tied to its source',()=>{
+  const react=catalog.rules.filter(r=>r.area==='react');
+  assert.deepEqual(react.map(r=>r.id).sort(),Object.keys(RULES).sort());
+  for(const r of react) {assert.equal(r.name,RULES[r.id].name);assert.equal(r.fix,RULES[r.id].fix);assert.equal(r.checkedBy,'virtari check');}
+  for(const r of catalog.rules) {
+    assert.ok(['react','react-native','design-file'].includes(r.area),r.id);
+    assert.ok(r.failsOn.length>5&&r.doInstead.length>5,r.id);
+    assert.ok(Object.hasOwn(sources,r.sourceId),r.id);
+  }
+  const design=catalog.rules.filter(r=>r.area==='design-file');
+  assert.ok(design.length>=10);
+  assert.ok(design.some(r=>r.checkedBy.startsWith('design.audit'))&&design.some(r=>!r.automatic));
+  const styles=new Set(Array.from(read('packages/tokens/src/surface-styles.css').matchAll(/\[data-surface-style="([a-z-]+)"\]/g),m=>m[1]));
+  assert.deepEqual(catalog.modes.map(m=>m.id).sort(),[...styles].sort());
+  assert.equal(catalog.modes.length,5);
+  for(const m of catalog.modes) {assert.ok(m.separatesBy&&m.useFor&&m.never&&m.guidance.length&&m.pitfalls.length,m.id);assert.ok(m.tokenNames.length,m.id);}
+  const tokenNames=new Set(catalog.tokens.map(t=>t.name));
+  for(const m of catalog.motion) {
+    assert.ok(tokenNames.has(m.name),m.id);
+    if(m.kind==='spring') {assert.ok(tokenNames.has(m.pairWith),`${m.id}: a spring needs its own duration`);assert.ok(m.use,m.id);}
+    if(m.kind==='duration') assert.equal(m.reducedMotionValue,'0ms',m.id);
+  }
+  const springs=new Set([...read('packages/tokens/src/motion.css').matchAll(/(--vds-spring-[a-z]+):/g)].map(m=>m[1]));
+  assert.deepEqual(catalog.motion.filter(m=>m.kind==='spring').map(m=>m.name).sort(),[...springs].sort());
+  assert.ok(springs.size>=7);
+});
+
+test('icons and charts are searchable records derived from source',()=>{
+  const exported=JSON.parse(sources['ai/dependencies/tabler-icons-react-exports.json']).symbols.filter(s=>s.kind==='export'&&/^Icon[A-Z0-9]/.test(s.name));
+  assert.equal(catalog.icons.length,exported.length);
+  const search=catalog.icons.find(i=>i.id==='IconSearch');
+  assert.deepEqual(search,{id:'IconSearch',name:'IconSearch',style:'outline',keywords:['search']});
+  assert.deepEqual(catalog.icons.find(i=>i.id==='IconArrowLeft').keywords,['arrow','left']);
+  assert.ok(catalog.icons.some(i=>i.style==='filled'));
+  const colors=catalog.charts.filter(c=>c.kind==='color');
+  for(let n=1;n<=8;n++) assert.ok(colors.some(c=>c.name===`--vds-color-chart-${n}`),`chart ${n}`);
+  for(const c of catalog.charts.filter(c=>c.kind==='component')) assert.ok(catalog.packages.some(p=>p.id===c.packageId),c.id);
+});
+
+test('authored skills cover the three areas and their recipes pass the design-rule check',()=>{
+  const index=JSON.parse(read('ai/skills/index.json'));
+  assert.deepEqual(index.map(s=>s.name),catalog.skills.map(s=>s.id));
+  for(const area of ['react','design-file']) assert.ok(catalog.skills.some(s=>s.area===area&&s.kind==='workflow'),area);
+  const native=catalog.packages.some(p=>p.platform==='react-native');
+  assert.equal(catalog.skills.some(s=>s.id==='virtari-react-native'),native,'the native area skill exists exactly when native packages do');
+  if(native) for(const p of catalog.packages.filter(p=>p.platform==='react-native')) assert.equal(catalog.skills.find(s=>s.packageId===p.id).area,'react-native');
+  const router=catalog.skills.find(s=>s.id==='virtari-design-system');
+  assert.match(router.body,/virtari-design-file/);
+  for(const s of catalog.skills) {
+    assert.ok(s.body.length>200,s.id);
+    assert.ok(!/\{\{[a-z:-]+\}\}/.test(s.body),`${s.id}: unfilled block`);
+    for(const id of s.referenceIds??[]) assert.equal(sources[id],read(id),id);
+  }
+  // Recipes are real files: they must pass the same check a consumer project runs,
+  // and import only names the packages export.
+  const inventory=inventoryFromStyles(catalog.sources.filter(x=>x.kind==='css'&&x.id.startsWith('packages/')).map(x=>sources[x.id]));
+  for(const u of catalog.utilities) {inventory.classes.add(u.className);if(u.className.includes('vds-u-')) inventory.utilities.add(u.className);}
+  const recipes=files('ai/authoring/skills').filter(p=>/\.(tsx|css)$/.test(p));
+  assert.ok(recipes.length>=4);
+  const result=checkSources({files:recipes.map(p=>({path:p,text:read(p)})),inventory,sourceOwned:true,allow:false});
+  assert.deepEqual(result.findings,[]);
+  for(const p of recipes.filter(p=>p.endsWith('.tsx'))) for(const m of read(p).matchAll(/import\s*\{([^}]+)\}\s*from\s*"\.\.\/virtari\/components\/([a-z-]+)"/g)) {
+    const pkg=catalog.packages.find(x=>x.id===`react-${m[2]}`);
+    assert.ok(pkg,`${p}: no package for ${m[2]}`);
+    const names=new Set([...pkg.publicSymbols.map(x=>x.name),...pkg.externalReexports.flatMap(e=>JSON.parse(sources[e.symbolsSourceId]).symbols.map(x=>x.name))]);
+    for(const name of m[1].split(',').map(x=>x.trim().replace(/^type\s+/,'')).filter(Boolean)) assert.ok(names.has(name),`${p}: ${name} is not exported by ${pkg.id}`);
+  }
 });

@@ -15,6 +15,7 @@ const VERBS: { id: string; name: [string, string]; items: Hint[] }[] = [
     ["switch", "Click it, or focus it and press Space.", "کلیک کنید، یا رویش بروید و Space بزنید."],
     ["checkbox", "The whole label is the target.", "تمام برچسب قابل کلیک است."]] },
   { id: "slide", name: ["Drag", "کشیدن"], items: [
+    ["tabs", "Hold the selected tab and slide it along.", "تب انتخاب‌شده را نگه دارید و بکشید."],
     ["slider", "Two handles. Home and End jump to the limits.", "دو دستگیره. Home و End به دو سر می‌پرند."],
     ["drawer", "Open it, then throw it down to close.", "بازش کنید، بعد به پایین پرتش کنید تا بسته شود."],
     ["scroll-area", "Drag the thumb, the wheel still works.", "دستگیره را بکشید؛ چرخ ماوس هم کار می‌کند."]] },

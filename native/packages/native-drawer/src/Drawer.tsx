@@ -186,7 +186,7 @@ function Panel({ onGone, handleLabel = "Resize", closeLabel = "Close", style, ch
     const { target: to } = live.current;
     if (to === null) return;
     goal.value = to;
-    at.value = animate ? springTo(to, "settle", reduced) : to;
+    at.value = animate ? springTo(to, "glide", reduced) : to;
     if (reduced) veil.value = fadeTo(1, "fast");
   }, [at, goal, veil, reduced]);
 
@@ -318,7 +318,7 @@ function Panel({ onGone, handleLabel = "Resize", closeLabel = "Close", style, ch
         return;
       }
       goal.value = snaps[landing]!;
-      at.value = springTo(snaps[landing]!, "settle", reduced, velocity * 1000, release);
+      at.value = springTo(snaps[landing]!, "glide", reduced, velocity * 1000, release);
       if (landing !== index) scheduleOnRN(requestSnap, landing);
     },
   });
