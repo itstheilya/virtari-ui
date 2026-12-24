@@ -44,11 +44,13 @@ const SAMPLES = {
   VDS013: ["A.tsx", 'export const A = () => <div className="flex gap-4 p-6" />;'],
   VDS014: ["a.css", "@media (min-width: 700px) { .a { display: none; } }"],
   VDS015: ["a.css", ".a { color: var(--vds-color-primary-500); }"],
+  VDS016: ["a.css", ".a { background: color-mix(in oklch, var(--vds-color-primary-solid) 8%, var(--vds-color-bg)); }"],
   VDS020: ["a.css", ".a { margin-left: var(--vds-space-2); }"],
   VDS021: ["a.css", ".a { position: absolute; }"],
   VDS022: ["a.css", ".a { margin-block-start: calc(var(--vds-space-2) * -1); }"],
   VDS023: ["a.css", ".a { display: none !important; }"],
   VDS024: ["a.css", ".a:focus { outline: none; }"],
+  VDS025: ["A.tsx", 'export const A = () => <Card data-surface-style="elevated">x</Card>;'],
   VDS030: ["A.tsx", "export const A = () => <button>Go</button>;"],
   VDS031: ["A.tsx", 'import { Button } from "@virtari-packages/react-button";\nexport const A = Button;', { "virtari.json": '{"$schema":"local","target":"src/virtari"}' }],
   VDS032: ["A.tsx", "export const A = () => <Slider defaultValue={[3]} />;"],
@@ -76,7 +78,8 @@ test("token-based code passes with no findings", async (t) => {
   max-inline-size: var(--vds-surface-width-md);
   min-block-size: var(--vds-size-lg);
   color: var(--vds-color-text);
-  background: color-mix(in oklch, var(--vds-color-primary-solid) 12%, transparent);
+  background: var(--vds-color-primary-bg);
+  outline-color: color-mix(in oklch, var(--vds-color-ring) 60%, transparent);
   border: 1px solid var(--vds-color-border);
   border-radius: var(--vds-radius-card);
   box-shadow: var(--vds-elevation-raised);
@@ -91,7 +94,7 @@ test("token-based code passes with no findings", async (t) => {
 `,
     "src/Panel.tsx": `export function Panel({ wide }: { wide: boolean }) {
   return (
-    <Stack gap="md" className="panel vds-u-flex md:vds-u-grid-cols-3" style={{ gap: "var(--vds-space-4)", zIndex: 1, flex: 1, opacity: wide ? 1 : 0 }}>
+    <Stack gap="md" data-surface-style="bordered" className="panel vds-u-flex md:vds-u-grid-cols-3" style={{ gap: "var(--vds-space-4)", zIndex: 1, flex: 1, opacity: wide ? 1 : 0 }}>
       <Slider aria-label="Volume" defaultValue={[3]} />
       <Button aria-label="Add"><IconPlus /></Button>
       <input type="hidden" name="token" />

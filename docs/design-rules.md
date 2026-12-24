@@ -145,6 +145,26 @@ The pixel values change with `data-radius` (`sharp`, `soft`, `round`, `pill`), w
 - Disabled parts that the roles cannot reach use `opacity: var(--vds-opacity-disabled)`, never a literal opacity.
 - Theming means overriding existing `--vds-*` tokens at `:root`, `[data-theme]`, `[data-brand]` or a scoped wrapper. It never means writing a color into a component.
 
+### Surface modes
+
+A surface mode answers one question: how does a surface separate from what is behind it? The mode is set with `data-surface-style` once, on the document root or one large region. It is never set on a single card or control and never mixed between sibling surfaces. The tokens resolve every fill, border and shadow for the active mode, so application code uses the same roles in every mode and never writes a mode's values itself.
+
+| Mode | Separates by | Rules | Why |
+| --- | --- | --- | --- |
+| `tonal` (default) | lightness | Each nested level is exactly one step lighter or darker than its parent. No border and no shadow on a resting surface. Fields are filled, with a 3:1 line along the bottom edge. | Tone alone is calm and dense, and works the same in light and dark because it never depends on a shadow being visible. |
+| `bordered` | line | Canvas and every surface share one fill. Container borders are quiet; control borders are strong (3:1). Never the same weight for both, no resting shadows, and never a border directly inside a bordered parent. | Lines give the sharpest structure for data-heavy screens, and the two weights tell people what is a container and what can be typed in or pressed. |
+| `elevated` | shadow | Three levels only: resting, raised or hover, overlay. In dark, height is shown by a lighter surface, because a shadow on black carries no information. | Shadow reads as physical height, which suits card-based and marketing layouts. |
+| `glass`, where installed | blur over the app's own backdrop | Primary text on any glass; secondary text only on thick glass (overlays). Solid fills stay opaque. At most two glass layers. No glass field inside a glass card. | Text sits over colors you do not control, so opacity has a calculated floor and is never chosen by eye. |
+| `liquid-glass`, where installed | a floating control layer | Only bars, navigation, toolbars, floating buttons, segmented controls, menus, popovers, sheets and toasts. Never cards, tables, forms or fields. Primary text only; hierarchy comes from size and weight. Never liquid on liquid. One tinted element per view, and it is opaque. | Controls feel like a layer that content scrolls under; it is used sparingly because every translucent control competes with the content beneath it. |
+
+In every mode:
+
+- An overlay (menu, popover, dialog, toast) always carries a shadow. It floats over unknown content, and that is about stacking, not style.
+- Every gray comes from the one neutral scale through a role. No hex grays, no gray fallback in `var()`, and no `color-mix()` to make a surface.
+- A field always has a 3:1 cue: a full border in `bordered`, a bottom line in the other modes. The field component draws it; never remove it and never add a second one.
+- The translucent modes fall back to solid tonal values under `prefers-reduced-transparency`, `prefers-contrast: more`, `forced-colors` and where `backdrop-filter` is unsupported. Application code never writes its own `backdrop-filter`.
+- Every dark rule applies to `dark-oled` as well.
+
 ### Elevation and layers
 
 | Thing | Shadow | Layer |
@@ -212,11 +232,13 @@ Overlapping components always come from taking a box out of the layout or from s
 | VDS013 | foreign-utility | Tailwind-style classes (`flex gap-4 p-6`) that no stylesheet defines | layout primitives or `vds-u-*` |
 | VDS014 | unknown-breakpoint | `@media` and `@custom-media` widths other than the five breakpoints | 640, 768, 1024, 1280, 1536px |
 | VDS015 | primitive-color | `var(--vds-color-primary-9)` and other numbered ramp steps | a semantic color role |
+| VDS016 | mixed-surface | a `background` built with `color-mix()` | a surface role; all surfaces come from one neutral scale |
 | VDS020 | physical-direction | `margin-left`, `padding-right`, `left`, `right`, `text-align: left`, `border-top-left-radius`, four-value shorthands with different left and right sides | logical properties |
 | VDS021 | out-of-flow | `position: absolute` or `fixed` in CSS, style objects, custom properties, or the `vds-u-absolute` and `vds-u-fixed` utilities | layout primitives and overlay components |
 | VDS022 | displaced-box | negative margins, negative insets, `translate` and `matrix` transforms | change the parent's gap or padding role |
 | VDS023 | important | `!important` | plain selectors; Virtari styles are layered and lose to them |
 | VDS024 | focus-removed | `outline: none`, `0`, `transparent` or `hidden`, except under `:focus:not(:focus-visible)` | keep the shared focus ring |
+| VDS025 | surface-mode | `data-surface-style` with a value the installed tokens do not define, or set on a single card, field or control | set the mode once, on the root or a large region |
 | VDS030 | raw-element | raw `<button>`, `<input>`, `<select>`, `<textarea>`, `<dialog>`, `<table>`, `<hr>`, also through `createElement`, `as=` or `motion.*`; `role="button"` and similar on a plain element; click handlers on non-interactive elements | the Virtari component |
 | VDS031 | package-import | importing `@virtari-packages/*` in a project that has `virtari.json` | import from the local target |
 | VDS032 | unnamed-control | a form control with no `id`, wrapping label or field, `aria-label` or `aria-labelledby`; an icon-only or empty button with no `aria-label` | a bound `Label`, or `aria-label`; for `Select`, name the `SelectTrigger` |
@@ -245,6 +267,7 @@ When a design genuinely needs a value that no token expresses, the fix is to add
 These still need eyes, and step 4 of the loop exists for them:
 
 - whether the right role was chosen (a `danger` fill on a decorative badge passes the checker)
+- whether a surface mode's rules hold: one step between nested levels, no double borders, at most two glass layers
 - contrast of a pairing that is not in the color table
 - overlap caused by content, such as a long translated label in a narrow column, or by stacking items in one grid cell
 - raw values that arrive at runtime: computed in JavaScript, returned from a function, or passed as numeric props

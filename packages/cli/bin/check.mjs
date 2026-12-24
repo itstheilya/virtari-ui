@@ -24,11 +24,13 @@ export const RULES = {
   VDS013: { name: "foreign-utility", fix: "This looks like a Tailwind class and no stylesheet defines it. Use a Virtari layout primitive (Stack, Cluster, Row, Grid) or the matching vds-u-* utility." },
   VDS014: { name: "unknown-breakpoint", fix: "Use the Virtari breakpoints only: 640, 768, 1024, 1280 or 1536px (40, 48, 64, 80, 96rem), or the sm: md: lg: xl: 2xl: utility prefixes." },
   VDS015: { name: "primitive-color", fix: "Use a semantic role (--vds-color-text, --vds-color-surface-*, --vds-color-{intent}-bg|solid|text, --vds-color-border-{intent}, --vds-color-on-{intent}) instead of a numbered ramp step. Ramp steps exist to be themed, not consumed." },
+  VDS016: { name: "mixed-surface", fix: "Do not build a background with color-mix(). Every surface comes from one neutral scale through a role: --vds-color-bg, --vds-surface-bg, --vds-color-surface-container(-low|-high), --vds-field-bg, --vds-overlay-bg, or --vds-color-{intent}-bg for a status tint." },
   VDS020: { name: "physical-direction", fix: "Use logical properties so the layout survives RTL: margin-inline-start, padding-inline-end, inset-inline-start, border-inline-end, text-align: start|end, border-start-start-radius." },
   VDS021: { name: "out-of-flow", fix: "Do not position application content with absolute or fixed (in CSS, a style object or the vds-u-absolute / vds-u-fixed utilities); it is the main cause of overlapping components. Use Stack, Cluster, Row, Grid or the overlay components (Dialog, Drawer, Popover, Tooltip, Toast), which position themselves. A corner badge goes at the end of a Cluster with justify between in the card header." },
   VDS022: { name: "displaced-box", fix: "Do not move a box out of its layout slot with a negative margin, a negative inset or a translate. Change the gap or padding role on the parent instead." },
   VDS023: { name: "important", fix: "Remove !important. Virtari styles live in cascade layers, so unlayered application CSS already wins over every normal Virtari declaration." },
   VDS024: { name: "focus-removed", fix: "Never remove the focus outline. Keep the shared :focus-visible ring (2px, var(--vds-color-ring)); if a component needs another shape, draw an equally visible replacement with var(--vds-focus-ring-width) and var(--vds-color-ring)." },
+  VDS025: { name: "surface-mode", fix: "Set data-surface-style once, on the document root or a large region, to a mode the installed tokens define. Never set it on a single card, field or control, and never mix modes between sibling surfaces." },
   VDS030: { name: "raw-element", fix: "Use the Virtari component instead of the raw element, a role attribute or a click handler on a non-interactive element (`virtari add <item>` if it is not installed yet)." },
   VDS031: { name: "package-import", fix: "This project owns its Virtari source. Import from the local target named in virtari.json, not from the published @virtari-packages scope." },
   VDS032: { name: "unnamed-control", fix: "Give the control an accessible name: a visible Label bound by id/htmlFor, a wrapping label or Field, or a non-empty aria-label / aria-labelledby. For Select, name the SelectTrigger. Icon-only buttons always need aria-label." },
@@ -171,11 +173,13 @@ export function readInventory(directories) {
   const tokens = new Map();
   const utilities = new Set();
   const classes = new Set();
+  const surfaceStyles = new Set();
   for (const directory of directories) {
     walk(directory, (file) => {
       if (!STYLE_EXTENSIONS.has(path.extname(file))) return;
       const text = stripCssComments(readFileSync(file, "utf8"), false);
       for (const match of text.matchAll(/(?<![\w-])(--vds-[a-z0-9-]+)\s*:\s*([^;{}]+)/gi)) if (!tokens.has(match[1])) tokens.set(match[1], match[2].trim());
+      for (const match of text.matchAll(/\[data-surface-style=["']?([a-z-]+)["']?\]/g)) surfaceStyles.add(match[1]);
       for (const match of text.matchAll(/\.((?:\\.|[a-zA-Z0-9_-])+)/g)) {
         const name = match[1].replace(/\\(.)/g, "$1");
         if (/^(?:[a-z0-9]+:)?vds-u-/.test(name)) utilities.add(name);
@@ -183,7 +187,7 @@ export function readInventory(directories) {
       }
     }, new Set(["node_modules", ".git"]));
   }
-  return { tokens, utilities, classes };
+  return { tokens, utilities, classes, surfaceStyles };
 }
 
 function spacingScale(inventory) {
@@ -286,6 +290,8 @@ export function checkDeclaration(property, rawValue, context, scope = {}) {
 
   const color = lower === "content" ? null : hasRawColor(value, COLOR_PROPERTY.test(lower));
   if (color && !SHADOW_PROPERTY.test(lower)) add("VDS001", `${prop} uses the raw color ${color}.`);
+
+  if (/^background(-color)?$/.test(lower) && /\bcolor-mix\(/i.test(value)) add("VDS016", `${prop} mixes its own surface color.`);
 
   if (PHYSICAL_PROPERTY.test(lower)) add("VDS020", `${prop} is a physical left/right property.`);
   if (PHYSICAL_VALUE_PROPERTY.test(lower) && /(^|[\s-])(left|right)(\s|$)/i.test(value)) add("VDS020", `${prop}: ${value} is a physical direction.`);
@@ -729,6 +735,12 @@ function scanMarkup(file, text, context, emit, withBlocks) {
     const element = match[1].toLowerCase();
     if (element === "input" && /(?<![\w-])type\s*=\s*\{?\s*["']?hidden\b/i.test(tag)) continue;
     emit("VDS030", `Raw <${element}> element; use ${RAW_ELEMENTS[element]}.`, match.index);
+  }
+  for (const match of text.matchAll(/(?<![\w-])data-surface-style\s*=\s*\{?\s*(["'])([^"']*)\1/g)) {
+    const owner = enclosingTag(text, match.index);
+    const known = context.inventory.surfaceStyles;
+    if (known.size && !known.has(match[2])) emit("VDS025", `data-surface-style="${match[2]}" is not an installed mode. Installed: ${[...known].sort().join(", ")}.`, match.index);
+    else if (owner && /^(Card\w*|Input\w*|Textarea|Select\w*|Button\w*|Badge|Chip|Alert|Table\w*|DataTable|Checkbox\w*|Switch|Toggle|input|button|select|textarea|td|tr|li)$/.test(owner.name)) emit("VDS025", `data-surface-style is set on a single <${owner.name}>; a mode belongs to the app or a large region.`, match.index);
   }
   for (const match of text.matchAll(/\bcreateElement\(\s*["'](button|input|select|textarea|dialog|table|hr)["']|(?<![\w-])as\s*=\s*\{?\s*["'](button|input|select|textarea)["']|<motion\.(button|input|select|textarea)\b/g)) {
     const element = match[1] ?? match[2] ?? match[3];

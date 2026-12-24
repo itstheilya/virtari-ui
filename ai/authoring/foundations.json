@@ -10,6 +10,7 @@
         "Choose spacing by relationship: icon and label 4 or 8px, label and helper 6px, closely related siblings 12px, form fields, cards in a grid and surface slots 16px, surface edge and sections 24px. The gap prop means different distances on Stack, Cluster, Row and Section; read the gap table. A gap inside a group is always smaller than the gap between groups.",
         "Spacing between siblings comes from gap on the parent (Stack, Cluster, Row, Grid). Children do not carry outer margins, and a Card, Dialog or Drawer already pads its own slots.",
         "Choose color by role and use only the background and ink pairs in the color table. A solid fill takes only its --vds-color-on-* ink. Never consume numbered ramp steps.",
+        "A surface mode (data-surface-style) is set once on the root or a large region and decides how surfaces separate: tonal by lightness, bordered by line, elevated by shadow. Use the same roles in every mode; never write a mode's fills, borders or shadows by hand, and never build a surface with color-mix().",
         "Every checked rule has an ID from VDS001 to VDS090 with the failing pattern and the replacement. The checker prints the nearest real token or utility name for a wrong one.",
         "Use virtari check --rules to print every rule, --json for tooling, and --no-allow to audit a project with every exception ignored."
       ],
