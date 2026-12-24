@@ -169,7 +169,7 @@
     --tabs-list-padding-inline: var(--vds-space-1, 0.25rem);
     --tabs-list-padding-block: var(--vds-space-1, 0.25rem);
     --tabs-indicator-display: block;
-    --tabs-indicator-color: var(--vds-color-surface, #ffffff);
+    --tabs-indicator-color: var(--vds-color-segment-selected, var(--vds-color-surface, #ffffff));
     /* The indicator is an ::after on the list, and a pseudo-element is not a
      * child — the nesting channel's `--vds-radius-inset` is registered
      * `inherits: false`, so it never reaches it. It re-runs the subtraction
@@ -206,7 +206,7 @@
         )
       )
     );
-    --tabs-trigger-bg-active: var(--vds-color-surface, #ffffff);
+    --tabs-trigger-bg-active: var(--tabs-indicator-color);
     --tabs-trigger-color-active: var(--vds-color-text, #111827);
     --tabs-trigger-shadow-active: var(--vds-shadow-sm, 0 1px 2px 0 rgb(0 0 0 / 0.05));
   }

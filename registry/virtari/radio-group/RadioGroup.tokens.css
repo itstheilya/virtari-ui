@@ -246,7 +246,7 @@
     --segmented-item-color: var(--vds-color-text-muted, #6b7280);
     --segmented-item-color-hover: var(--vds-color-text, #111827);
 
-    --segmented-item-checked-bg: var(--vds-color-surface, #ffffff);
+    --segmented-item-checked-bg: var(--vds-color-segment-selected, var(--vds-color-surface, #ffffff));
     --segmented-item-checked-color: var(--vds-color-text, #111827);
     --segmented-item-checked-shadow:
       0 1px 2px 0 color-mix(in oklch, currentColor 10%, transparent);

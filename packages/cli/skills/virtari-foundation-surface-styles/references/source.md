@@ -307,6 +307,8 @@
     /* ─── Surface-mode inputs ───
        Theme-dependent picks that ../../surface-styles.css combines per
        data-surface-style. Light values here, dark values below. */
+    /* The selected segment of a tab strip: always lighter than its track. */
+    --vds-color-segment-selected:       var(--vds-color-neutral-1);
     --vds-color-mode-nav-tonal:         var(--vds-color-neutral-3);
     --vds-color-mode-overlay-solid:     var(--vds-color-neutral-1);
     --vds-color-mode-overlay-bordered:  var(--vds-color-neutral-1);
@@ -350,6 +352,7 @@
   [data-theme="dark-oled"] {
     /* Higher is lighter in dark. Sunken sits below the canvas. */
     --vds-color-surface-sunken: color-mix(in oklch, var(--vds-color-neutral-1), black 25%);
+    --vds-color-segment-selected:       var(--vds-color-neutral-5);
     --vds-color-mode-nav-tonal:         var(--vds-color-neutral-2);
     --vds-color-mode-overlay-solid:     var(--vds-color-neutral-4);
     --vds-color-mode-overlay-bordered:  var(--vds-color-neutral-2);
