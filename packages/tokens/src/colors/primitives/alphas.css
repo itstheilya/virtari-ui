@@ -50,15 +50,21 @@
     --vds-color-white-a11: oklch(1 0 0 / 0.90);
     --vds-color-white-a12: oklch(1 0 0 / 0.95);
 
+    /* Fills and quiet lines (a1 to a8) use a slate ink so they land on the
+       solid neutral steps instead of a warmer gray: a3 over step 1 is step 3,
+       a4 is step 4. a9 to a12 stay black because they carry the 3:1 and text
+       contrast guarantees, and a tinted ink would cost them about 0.3:1. */
+    --vds-neutral-alpha-ink: 0.2 calc(0.08 * var(--vds-neutral-chroma)) var(--vds-neutral-hue);
+
     /* ─── Neutral alpha — light (black tint, industry-tuned) ─── */
-    --vds-color-neutral-a1:  oklch(0 0 0 / 0.012);
-    --vds-color-neutral-a2:  oklch(0 0 0 / 0.024);
-    --vds-color-neutral-a3:  oklch(0 0 0 / 0.059);
-    --vds-color-neutral-a4:  oklch(0 0 0 / 0.090);
-    --vds-color-neutral-a5:  oklch(0 0 0 / 0.122);
-    --vds-color-neutral-a6:  oklch(0 0 0 / 0.149);
-    --vds-color-neutral-a7:  oklch(0 0 0 / 0.192);
-    --vds-color-neutral-a8:  oklch(0 0 0 / 0.267);
+    --vds-color-neutral-a1:  oklch(var(--vds-neutral-alpha-ink) / 0.012);
+    --vds-color-neutral-a2:  oklch(var(--vds-neutral-alpha-ink) / 0.024);
+    --vds-color-neutral-a3:  oklch(var(--vds-neutral-alpha-ink) / 0.059);
+    --vds-color-neutral-a4:  oklch(var(--vds-neutral-alpha-ink) / 0.090);
+    --vds-color-neutral-a5:  oklch(var(--vds-neutral-alpha-ink) / 0.122);
+    --vds-color-neutral-a6:  oklch(var(--vds-neutral-alpha-ink) / 0.149);
+    --vds-color-neutral-a7:  oklch(var(--vds-neutral-alpha-ink) / 0.192);
+    --vds-color-neutral-a8:  oklch(var(--vds-neutral-alpha-ink) / 0.267);
     --vds-color-neutral-a9:  oklch(0 0 0 / 0.447);
     --vds-color-neutral-a10: oklch(0 0 0 / 0.486);
     --vds-color-neutral-a11: oklch(0 0 0 / 0.608);

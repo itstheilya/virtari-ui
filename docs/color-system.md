@@ -60,6 +60,7 @@ Rules for gray:
 - Every gray comes from `--vds-color-neutral-*` or `--vds-color-neutral-a*`. No hex grays, no gray `var()` fallbacks, no `color-mix` with primary to make a surface.
 - Semantic surfaces map straight to steps: `bg` = 1, `surface-container-low` = 2, `surface-container` = 3, `surface-container-high` = 4, `surface-field` = `neutral-a3`, and `surface-hover` and `surface-active` = `neutral-a3` and `neutral-a4`: translucent, so they stay visible on any parent, including navigation and glass.
 - `text` = 12, `text-muted` = 11 (subtle and placeholder alias to it), `text-disabled` = 9.
+- Light `neutral-a1` to `a8` use a slate ink (`oklch(0.2 0.08 hue)`), so a translucent fill lands on the solid steps: a3 over step 1 is #ECEEF2 against step 3 at #ECEEF3. `a9` to `a12` stay black to keep their contrast.
 - Shadows use the gray hue too: `oklch(0.2 0.03 var(--vds-neutral-hue) / alpha)` in light, black in dark.
 
 ## 3. The five surface modes
@@ -91,7 +92,7 @@ Overlays carry a shadow in every solid mode. A transient layer floats over unkno
 - Adjacent levels differ by exactly one neutral step. Never skip, never reuse the parent's step.
 - No borders and no shadows on resting surfaces. A divider inside a surface is step 6.
 - Dark: higher is lighter (1, 2, 3, 4). OLED: canvas pure black, same ladder.
-- Fields are filled (step 3) with a 1px bottom line at 3:1.
+- Fields are filled (`neutral-a3`, which lands on step 3 over the canvas) with a 1px bottom line at 3:1.
 - Reasoning: tone alone is calm and dense, and it works the same in light and dark because it never depends on a shadow being visible.
 
 **bordered** — separation by line.
