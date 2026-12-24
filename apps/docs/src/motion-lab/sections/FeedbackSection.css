@@ -14,6 +14,8 @@
   -webkit-backdrop-filter: var(--vds-surface-backdrop, none);
   backdrop-filter: var(--vds-surface-backdrop, none);
 }
+/* The panel is the glass; what sits on it is not blurred again. */
+.lab-feedback-panel > * { --vds-control-backdrop: none; }
 .lab-feedback-stack { display: flex; flex-direction: column; gap: 12px; inline-size: min(100%, 420px); }
 .lab-feedback-row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
 .lab-feedback-spread { justify-content: space-between; }
@@ -25,13 +27,24 @@
   display: flex; flex-direction: column; gap: 4px;
   block-size: 190px; padding: 20px;
   color: var(--vds-color-on-primary-container, var(--vds-color-text));
-  background: var(--vds-color-primary-container, var(--vds-color-surface-container-high));
+  background: color-mix(in oklch, var(--vds-color-primary-container, var(--vds-color-surface-container-high)) var(--vds-control-fill, 100%), transparent);
+  -webkit-backdrop-filter: var(--vds-control-backdrop, none);
+  backdrop-filter: var(--vds-control-backdrop, none);
+  border-radius: var(--vds-radius-card, 12px);
+  box-shadow: var(--vds-control-rim, 0 0 0 0 transparent);
 }
 .lab-feedback-slide:is([data-tone="1"], [data-tone="3"]) {
   color: var(--vds-color-text);
-  background: var(--vds-color-surface-container-high);
+  background: color-mix(in oklch, var(--vds-color-surface-container-high) var(--vds-control-fill, 100%), transparent);
 }
 .lab-feedback-slide strong { font-size: 20px; }
 .lab-feedback-task { display: grid; grid-template-columns: 40px 1fr; gap: 4px 12px; align-items: center; min-block-size: 108px; }
 .lab-feedback-task p, .lab-feedback-lines { grid-column: 1 / -1; }
 .lab-feedback-fixed { min-block-size: 330px; }
+.lab-feedback-place {
+  padding: 6px 14px;
+  border-radius: 999px;
+  font-size: 14px;
+  background: color-mix(in oklch, var(--vds-color-surface-container-high) var(--vds-control-fill, 100%), transparent);
+  box-shadow: var(--vds-control-rim, 0 0 0 0 transparent);
+}

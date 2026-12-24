@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { SegmentedControl, SegmentedControlItem } from "@virtari-packages/react-segmented-control";
+import GlassSection from "./sections/GlassSection";
 import PressSection from "./sections/PressSection";
 import TravelSection from "./sections/TravelSection";
 import SurfacesSection from "./sections/SurfacesSection";
@@ -8,6 +9,7 @@ import FeedbackSection from "./sections/FeedbackSection";
 import { Status } from "./Status";
 
 const SECTIONS = [
+  { id: "glass", title: "Liquid glass", note: "Glass that bends the page at its rounded edges. Chrome and Edge draw the bend; other browsers keep the blur.", body: GlassSection },
   { id: "press", title: "Press", note: "Buttons, chips, cards and anything a finger lands on.", body: PressSection },
   { id: "travel", title: "Travel", note: "A selection that moves from one place to the next.", body: TravelSection },
   { id: "surfaces", title: "Surfaces", note: "Panels that open out of the control that called them.", body: SurfacesSection },
@@ -19,7 +21,7 @@ const only = new URLSearchParams(location.search).get("section");
 
 export function MotionLab() {
   const [theme, setTheme] = useState("light");
-  const [surface, setSurface] = useState("liquid");
+  const [surface, setSurface] = useState("liquid-glass");
   const [dir, setDir] = useState("ltr");
   useEffect(() => {
     const root = document.documentElement;
@@ -38,7 +40,7 @@ export function MotionLab() {
             <SegmentedControlItem value="dark">Dark</SegmentedControlItem>
           </SegmentedControl>
           <SegmentedControl size="sm" value={surface} onValueChange={setSurface} aria-label="Surface style">
-            <SegmentedControlItem value="liquid">Liquid</SegmentedControlItem>
+            <SegmentedControlItem value="liquid-glass">Liquid</SegmentedControlItem>
             <SegmentedControlItem value="glass">Glass</SegmentedControlItem>
             <SegmentedControlItem value="tonal">Tonal</SegmentedControlItem>
             <SegmentedControlItem value="bordered">Bordered</SegmentedControlItem>

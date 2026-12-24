@@ -21,6 +21,9 @@
 
 @layer design-system.components {
   .vds-number-input {
+    /* Glass has no fill to stand out by, so its edge is drawn. Nothing in the other styles. */
+    --_glass-edge: min(100%, (100% - var(--vds-control-fill, 100%)) * 9);
+    --_glass-line: color-mix(in oklch, var(--vds-color-text-muted) 55%, var(--vds-color-border-interactive));
     position: relative;
     box-shadow: inset 0 -1px 0 var(--_field-line, var(--vds-field-indicator, transparent)), var(--vds-field-shadow, 0 0 transparent);
     box-sizing: border-box;
@@ -29,13 +32,13 @@
     align-items: stretch;
     inline-size: 100%;
     min-block-size: var(--_ni-height);
-    border: 1px solid var(--vds-field-border, var(--vds-color-border-interactive, var(--vds-color-neutral-9)));
+    border: 1px solid color-mix(in oklch, var(--_glass-line) var(--_glass-edge), var(--vds-field-border, var(--vds-color-border-interactive, var(--vds-color-neutral-9))));
     border-radius: var(--_ni-radius);
     background-color: var(--vds-field-bg, var(--vds-color-surface-field, var(--vds-color-surface)));
     overflow: hidden;
     transition:
       border-color var(--vds-duration-fast) var(--vds-ease-out),
-      box-shadow 180ms ease-out;
+      box-shadow var(--vds-duration-fast, 100ms) var(--vds-ease-out, ease-out);
 
     &:focus-within {
       border-color: var(--vds-color-primary-9);
@@ -63,7 +66,7 @@
           box-shadow: none;
         }
       }
-      transition: box-shadow 180ms ease-out;
+      transition: box-shadow var(--vds-duration-fast, 100ms) var(--vds-ease-out, ease-out);
       @media (prefers-reduced-motion: reduce) {
         transition-duration: 0s;
       }
@@ -200,13 +203,13 @@
       position: absolute;
       inset: 0;
       text-align: center;
-      animation: vds-number-digit-out 155ms var(--vds-ease-in, ease-in) calc(var(--_turn, 0) * 40ms) both;
+      animation: vds-number-digit-out 110ms var(--vds-ease-in, ease-in) calc(var(--_turn, 0) * 30ms) both;
     }
     &[data-changed] > :first-child {
-      --_wait: calc(var(--_turn, 0) * 40ms + 50ms);
+      --_wait: calc(var(--_turn, 0) * 30ms + 20ms);
       animation:
         vds-number-digit-land var(--vds-spring-press-duration, 300ms) var(--vds-spring-press, ease-out) var(--_wait) both,
-        vds-number-digit-show 150ms var(--vds-ease-out, ease-out) var(--_wait) both;
+        vds-number-digit-show 100ms var(--vds-ease-out, ease-out) var(--_wait) both;
     }
   }
 
@@ -243,24 +246,24 @@
       flex-shrink: 0;
       pointer-events: none;
       transition:
-        translate var(--vds-spring-press-duration, 300ms) var(--vds-spring-press, ease-out),
-        scale var(--vds-spring-press-duration, 300ms) var(--vds-spring-press, ease-out);
+        translate var(--_give, var(--vds-spring-press-duration, 300ms) var(--vds-spring-press, ease-out)),
+        scale var(--_give, var(--vds-spring-press-duration, 300ms) var(--vds-spring-press, ease-out));
     }
 
     /* The arrow gives the way it points, then springs back. */
     &:active:not(:disabled) > svg {
       translate: 0 var(--_step-give, 0px);
       scale: 0.86;
-      transition-duration: 60ms;
+      --_give: var(--vds-spring-quick-duration, 190ms) var(--vds-spring-quick, ease-out);
     }
 
     &:hover:not(:disabled) {
-      background-color: var(--vds-color-surface-hover);
+      background-color: color-mix(in oklch, var(--vds-color-surface-hover) var(--vds-control-fill, 100%), transparent);
       color: var(--vds-color-text);
     }
 
     &:active:not(:disabled) {
-      background-color: var(--vds-color-primary-3);
+      background-color: color-mix(in oklch, var(--vds-color-primary-3) var(--vds-control-fill, 100%), transparent);
       color: var(--vds-color-primary-11);
     }
 
@@ -299,7 +302,7 @@
 
 @layer design-system.components {
   .vds-number-input:hover:not(:disabled):not([data-disabled]):not([aria-invalid="true"]):not([data-invalid]):not(:focus-within) {
-    border-color: var(--vds-field-border-hover, var(--vds-color-neutral-10));
+    border-color: color-mix(in oklch, var(--vds-color-text-muted) var(--_glass-edge), var(--vds-field-border-hover, var(--vds-color-neutral-10)));
     --_field-line: var(--vds-field-indicator-hover, transparent);
   }
 }

@@ -371,7 +371,7 @@ export function getReleaseTiming(
 
   const spring = { x: 0, v: clamp((velocity * 1000) / distance, -4, 40) };
   const config = closing ? RELEASE_CLOSE : SPRINGS.settle;
-  const maxMs = closing ? 280 : 560;
+  const maxMs = closing ? 280 : 420;
   // Past fully open there is no more drawer, only a gap at the screen edge.
   const stopsAtTarget = closing || (distance > 0 && to >= fullSize - 1);
   const points = [0];

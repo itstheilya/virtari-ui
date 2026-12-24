@@ -7,6 +7,7 @@ import { InputField } from "@virtari-packages/react-input";
 import { Label } from "@virtari-packages/react-label";
 import { NumberInputField } from "@virtari-packages/react-number-input";
 import { OtpInput } from "@virtari-packages/react-otp-input";
+import { PhoneInput } from "@virtari-packages/react-phone-input";
 import { RadioField, RadioGroup, SegmentedRadio, SegmentedRadioItem } from "@virtari-packages/react-radio-group";
 import { Slider } from "@virtari-packages/react-slider";
 import { Switch } from "@virtari-packages/react-switch";
@@ -196,44 +197,66 @@ function Tags() {
   );
 }
 
+function Phone() {
+  const [number, setNumber] = useState<string | undefined>();
+  return (
+    <div className="lab-controls-panel">
+      <div className="lab-controls-stack">
+        <Label htmlFor="lab-phone">Phone number</Label>
+        <PhoneInput
+          id="lab-phone"
+          label="Phone number"
+          defaultCountry="de"
+          preferredCountries={["de", "us", "ir"]}
+          onChange={(next) => setNumber(next.isValid ? next.e164 ?? undefined : undefined)}
+        />
+      </div>
+      <span className="lab-controls-status" role="status">{number ? `We will text ${number}.` : "Enter a full number."}</span>
+    </div>
+  );
+}
+
 export default function ControlsSection() {
   return (
     <>
-      <Demo title="Switch" hint="Press and hold a knob, drag it past the end, then let go." spec="Lift: press spring, 590 ms, scale 1.26 by 1.12. Travel: slide spring, 530 ms.">
+      <Demo title="Switch" hint="Press and hold a knob, drag it past the end, then let go." spec="Down: quick spring, 190 ms, scale 1.26 by 1.12. In Liquid 1.53 by 1.39 and clear. Up: press spring, 340 ms. Travel: slide spring, 330 ms.">
         <Switches />
       </Demo>
-      <Demo title="Checkbox and radio" hint="Check a task, then clear it. Pick another repeat." spec="Mark drawn in 220 ms while it lands on the press spring, 590 ms. Leaves in 110 ms.">
+      <Demo title="Checkbox and radio" hint="Check a task, then clear it. Pick another repeat." spec="Mark drawn on the quick spring, 190 ms, and lands on the press spring, 340 ms. Leaves in 100 ms.">
         <Choices />
       </Demo>
-      <Demo title="Segments and pills" hint="Pick a view and watch the tile travel." spec="Slide spring, 530 ms. Press scale 0.96.">
+      <Demo title="Segments and pills" hint="Pick a view and watch the tile travel." spec="Slide spring, 330 ms, 90% there after 134 ms. Press scale 0.96, quick down, press spring up.">
         <Pills />
       </Demo>
-      <Demo title="Slider" hint="Hold a thumb, throw it, or click far along the track." spec="Held scale 1.3 on the press spring. Glides on the settle spring and stretches up to 12%.">
+      <Demo title="Slider" hint="Hold a thumb, throw it, or click far along the track." spec="Held scale 1.3 on the quick spring, clear in Liquid. Glides on the settle spring, 350 ms, and stretches up to 12%.">
         <Sliders />
       </Demo>
-      <Demo title="Failed check" hint="Send the invite as it is, more than once. Then clear the email." spec="Shake: 0, -2, 2, -2, 2, 0 px in 200 ms. Clear button: bud spring, 680 ms, out in 150 ms.">
+      <Demo title="Failed check" hint="Send the invite as it is, more than once. Then clear the email." spec="Shake: 0, -2, 2, -2, 2, 0 px in 200 ms. Clear button: bud spring, 400 ms, out in 110 ms.">
         <Invite />
       </Demo>
-      <Demo title="Password and search" hint="Show the password, make it longer, then clear the search." spec="Icon and strength: press and settle springs. Clear: 150 ms out.">
+      <Demo title="Password and search" hint="Show the password, make it longer, then clear the search." spec="Icon and strength: press and settle springs. Clear: 110 ms out.">
         <Password />
       </Demo>
-      <Demo title="Numbers" hint="Step up from 9, and add to 975." spec="Old digit out in 155 ms, new one on the press spring after 50 ms, 40 ms apart.">
+      <Demo title="Numbers" hint="Step up from 9, and add to 975." spec="Old digit out in 110 ms, new one on the press spring after 20 ms, 30 ms apart.">
         <Amounts />
       </Demo>
-      <Demo title="Sign-in code" hint="Type any six digits, or paste 123456." spec="Digits land on the press spring, 40 ms apart when pasted. Accepted: a 4 px hop, 45 ms apart.">
+      <Demo title="Sign-in code" hint="Type any six digits, or paste 123456." spec="Digits land on the press spring, 16 ms apart when pasted. Accepted: a 4 px hop in 340 ms, 16 ms apart.">
         <Code />
       </Demo>
-      <Demo title="Tags" hint="Add a tag with Enter, then remove the first one." spec="In: bud spring, 680 ms. Out: 160 ms. The rest move on the slide spring, 530 ms.">
+      <Demo title="Tags" hint="Add a tag with Enter, then remove the first one." spec="In: bud spring, 400 ms. The rest close the gap on the slide spring, 330 ms.">
         <Tags />
       </Demo>
-      <Demo wide title="Calendar" hint="Turn the months back and forth, then open the date field." spec="New month from its own side, 32 px, settle spring, 460 ms. Old month out in 140 ms.">
+      <Demo wide title="Calendar" hint="Turn the months back and forth, then open the date field." spec="New month from its own side, 32 px, settle spring, 350 ms. Old month out in 110 ms.">
         <div className="lab-controls-panel lab-controls-panel--fit"><Calendar aria-label="Due date" /></div>
-        <div className="lab-controls-stack">
+        <div className="lab-controls-panel lab-controls-panel--fit">
           <DatePicker label="Due date" />
         </div>
       </Demo>
-      <Demo title="Color" hint="Hold the color thumb and move it. Press a swatch." spec="Held thumb scale 1.35, swatch 0.9, press spring, 590 ms.">
+      <Demo title="Color" hint="Hold the color thumb and move it. Press a swatch." spec="Held thumb scale 1.35, swatch 0.9. Quick spring down, press spring back, 340 ms.">
         <ColorPicker defaultValue="#6366f1" aria-label="Label color" />
+      </Demo>
+      <Demo title="Phone number" hint="Open the country list, pick another one, then type a number." spec="Arrow: slide spring, 330 ms. New flag and code land on the press spring, 340 ms.">
+        <Phone />
       </Demo>
     </>
   );

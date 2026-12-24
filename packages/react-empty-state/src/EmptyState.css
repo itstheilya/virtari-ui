@@ -71,18 +71,18 @@
      actions follow it up. */
   .vds-empty-state-icon {
     animation:
-      vds-empty-state-grow var(--vds-spring-press-duration, 590ms) var(--vds-spring-press, ease-out) backwards,
-      vds-empty-state-fade 200ms var(--vds-ease-out, ease-out) backwards;
+      vds-empty-state-grow var(--vds-spring-press-duration, 340ms) var(--vds-spring-press, ease-out) backwards,
+      vds-empty-state-fade 150ms var(--vds-ease-out, ease-out) backwards;
   }
   .vds-empty-state-title,
   .vds-empty-state-description,
   .vds-empty-state-actions {
     animation:
-      vds-empty-state-rise 400ms var(--vds-ease-fluid, ease-out) var(--_empty-state-delay, 40ms) backwards,
-      vds-empty-state-fade 240ms var(--vds-ease-out, ease-out) var(--_empty-state-delay, 40ms) backwards;
+      vds-empty-state-rise var(--vds-spring-settle-duration, 350ms) var(--vds-spring-settle, ease-out) var(--_empty-state-delay, 25ms) backwards,
+      vds-empty-state-fade 150ms var(--vds-ease-out, ease-out) var(--_empty-state-delay, 25ms) backwards;
   }
-  .vds-empty-state-description { --_empty-state-delay: 80ms; }
-  .vds-empty-state-actions { --_empty-state-delay: 120ms; }
+  .vds-empty-state-description { --_empty-state-delay: 50ms; }
+  .vds-empty-state-actions { --_empty-state-delay: 75ms; }
 
   @keyframes vds-empty-state-grow {
     from { scale: 0.8; }

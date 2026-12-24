@@ -8,7 +8,10 @@
     inline-size: 100%;
     block-size: var(--progress-height);
     border-radius: var(--progress-radius);
-    background-color: var(--progress-track-bg);
+    background-color: color-mix(in oklch, var(--progress-track-bg) var(--vds-control-solid-fill, 100%), transparent);
+    -webkit-backdrop-filter: var(--vds-control-backdrop, none);
+    backdrop-filter: var(--vds-control-backdrop, none);
+    box-shadow: var(--vds-control-rim, 0 0 0 0 transparent);
     overflow: hidden;
     isolation: isolate;
   }
@@ -21,7 +24,7 @@
     block-size: 100%;
     inline-size: 100%;
     translate: calc(var(--_progress, 0%) - 100%) 0;
-    background-color: var(--progress-fill-color);
+    background-color: color-mix(in oklch, var(--progress-fill-color) var(--vds-control-solid-fill, 100%), transparent);
     border-radius: inherit;
     transition:
       translate var(--progress-transition-duration) var(--progress-transition-easing),

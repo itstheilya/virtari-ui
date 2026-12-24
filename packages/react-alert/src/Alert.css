@@ -11,7 +11,10 @@
     padding-inline: var(--alert-padding-inline);
     padding-block: var(--alert-padding-block);
 
-    background-color: var(--alert-background);
+    background-color: color-mix(in oklch, var(--alert-background) var(--alert-fill), transparent);
+    -webkit-backdrop-filter: var(--vds-control-backdrop, none);
+    backdrop-filter: var(--vds-control-backdrop, none);
+    box-shadow: var(--vds-control-rim, 0 0 0 0 transparent);
     border: var(--alert-border-width) solid var(--alert-border-color);
     border-radius: var(--alert-radius);
     color: var(--alert-text-color);
@@ -24,6 +27,11 @@
       background-color var(--alert-transition-duration) var(--alert-transition-easing),
       border-color var(--alert-transition-duration) var(--alert-transition-easing),
       color var(--alert-transition-duration) var(--alert-transition-easing);
+  }
+
+  /* The glass is the alert itself, not blurred again by what sits on it. */
+  .vds-alert > * {
+    --vds-control-backdrop: none;
   }
 
   /* When no icon is rendered, collapse first column */

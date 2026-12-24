@@ -226,10 +226,10 @@ const NOTES = [
 export default function SurfacesSection() {
   return (
     <>
-      <Demo title="Menu" hint="Open it, move over the rows, then open Move to board." spec="Grows from its button, slide spring 530 ms, in place by 250 ms. Rows 14 ms apart. Leaves in 140 ms.">
+      <Demo title="Menu" hint="Open it, move over the rows, then open Move to board." spec="Grows from its button on the slide spring, in place by 150 ms. Rows 12 ms apart. Leaves in 120 ms.">
         <TaskMenu />
       </Demo>
-      <Demo title="Popover" hint="Open it, then press the button again halfway." spec="Scale 0.8 and a 6 px blur, slide spring. Leaves in 150 ms, and turns back from where it is.">
+      <Demo title="Popover" hint="Open it, then press the button again halfway." spec="Scale 0.88 and a 3 px blur, slide spring, in place by 150 ms. Leaves in 120 ms, and turns back from where it is.">
         <Popover>
           <PopoverTrigger asChild><Button variant="soft">Wallet balance</Button></PopoverTrigger>
           <PopoverContent>
@@ -242,25 +242,25 @@ export default function SurfacesSection() {
           </PopoverContent>
         </Popover>
       </Demo>
-      <Demo title="Tooltip" hint="Rest on one button, then move along the row." spec="The first buds from its button at scale 0.6. The next ones switch at once.">
+      <Demo title="Tooltip" hint="Rest on one button, then move along the row." spec="The first grows from its button at scale 0.8 in 190 ms. The next ones switch at once.">
         <Tooltips />
       </Demo>
-      <Demo title="Dialog" hint="Open and close it, also quickly." spec="Press spring 590 ms from scale 0.92, a little past its size. Sinks to 0.97 in 150 ms.">
+      <Demo title="Dialog" hint="Open and close it, also quickly." spec="Glide spring 430 ms from scale 0.94, never past its size. Sinks to 0.97 in 140 ms.">
         <RenameDialog>Rename board</RenameDialog>
         <DeleteDialog />
       </Demo>
-      <Demo title="Dialog presets" hint="Compare where each one comes from." spec="Slide and zoom use the slide spring, bounce the press spring. All leave the same way.">
+      <Demo title="Dialog presets" hint="Compare where each one comes from." spec="All glide, only bounce uses the press spring. They leave in 140 ms.">
         <RenameDialog animation="slide-up">Slide up</RenameDialog>
         <RenameDialog animation="slide-down">Slide down</RenameDialog>
         <RenameDialog animation="zoom">Zoom</RenameDialog>
         <RenameDialog animation="bounce">Bounce</RenameDialog>
         <RenameDialog animation="fade">Fade</RenameDialog>
       </Demo>
-      <Demo title="Drawer" hint="Drag it by the header, flick it up or down, or catch it while it moves." spec="After a release it keeps the speed of your hand, settle spring. Closes in at most 300 ms.">
+      <Demo title="Drawer" hint="Drag it by the header, flick it up or down, or catch it while it moves." spec="Opens on the glide spring, 430 ms. After a release it keeps the speed of your hand. Closes in at most 300 ms.">
         <WalletDrawer direction="bottom">From the bottom</WalletDrawer>
         <WalletDrawer direction="right">From the side</WalletDrawer>
       </Demo>
-      <Demo title="Select" hint="Open it, then use the arrow keys." spec="Unrolls from the field. One highlight travels between rows, quick spring 250 ms.">
+      <Demo title="Select" hint="Open it, then use the arrow keys." spec="Unrolls from the field and folds back in 120 ms. One highlight travels between rows, quick spring 190 ms.">
         <div className="lab-surfaces-field">
           <Select defaultValue="week">
             <SelectTrigger aria-label="Remind me"><SelectValue /></SelectTrigger>
@@ -285,10 +285,10 @@ export default function SurfacesSection() {
         <PersonField />
         <InvoiceField />
       </Demo>
-      <Demo title="Command palette" hint="Open it, type, and use the arrow keys." spec="The field arrives first, the results open under it in 240 ms and follow the number of matches.">
+      <Demo title="Command palette" hint="Open it, type, and use the arrow keys." spec="The field arrives first, the results open under it in 200 ms and follow the number of matches.">
         <Palette />
       </Demo>
-      <Demo wide title="Over a busy page" hint="Open the panels over the text and check that you can still read them." spec="Overlay glass: 24 px blur, a 78 percent fill and a lit rim.">
+      <Demo wide title="Over a busy page" hint="Open the panels over the text and check that you can still read them." spec="Glass: 24 px blur, 78 percent fill. Liquid: 14 px blur, 62 percent fill. Both have a lit rim.">
         <div className="lab-surfaces-page">
           <div className="lab-surfaces-row"><TaskMenu label="Note actions" /><RenameDialog>Rename</RenameDialog></div>
           {NOTES.map(([title, text]) => <div key={title}><b>{title}</b>{text}<i /></div>)}

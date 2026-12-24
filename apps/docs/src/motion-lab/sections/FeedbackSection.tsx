@@ -9,6 +9,8 @@ import { Collapsible, CollapsibleContent, CollapsibleTrigger } from "@virtari-pa
 import { EmptyState, EmptyStateActions, EmptyStateDescription, EmptyStateIcon, EmptyStateTitle } from "@virtari-packages/react-empty-state";
 import { FileUpload } from "@virtari-packages/react-file-upload";
 import { IconInbox, IconInfoCircle, IconTrash } from "@virtari-packages/react-icons";
+import { CodeBlock } from "@virtari-packages/react-code";
+import { ScrollArea } from "@virtari-packages/react-scroll-area";
 import { Progress } from "@virtari-packages/react-progress";
 import { Skeleton, SkeletonSwap } from "@virtari-packages/react-skeleton";
 import { Spinner } from "@virtari-packages/react-spinner";
@@ -28,6 +30,8 @@ export default function FeedbackSection() {
       <CollapsibleDemo />
       <ToastDemo />
       <CarouselDemo />
+      <AutoplayDemo />
+      <MarqueeDemo />
       <ProgressDemo />
       <SkeletonDemo />
       <UploadDemo />
@@ -36,13 +40,14 @@ export default function FeedbackSection() {
       <AlertDemo />
       <EmptyDemo />
       <WaitingDemo />
+      <CodeDemo />
     </>
   );
 }
 
 function AccordionDemo() {
   return (
-    <Demo title="Accordion" hint="Open a question, then press it again before it has finished." spec="Open: slide spring, 530 ms, words clear from a 2 px blur. Close: 250 ms, no bounce.">
+    <Demo title="Accordion" hint="Open a question, then press it again before it has finished." spec="Open: slide spring, 330 ms, 90% there in 134 ms. Words clear in 200 ms. Close: 190 ms, no bounce.">
       <div className="lab-feedback-stack lab-feedback-top lab-feedback-fixed" id="fb-accordion">
         <Accordion type="single" collapsible variant="separated" defaultValue="share">
           <AccordionItem value="share">
@@ -69,7 +74,7 @@ function AccordionDemo() {
 
 function CollapsibleDemo() {
   return (
-    <Demo title="Collapsible" hint="Show the details, and watch the total below move along." spec="Open: settle spring, 460 ms. Close: 250 ms. Turning round half way keeps the height.">
+    <Demo title="Collapsible" hint="Show the details, and watch the total below move along." spec="Open: settle spring, 350 ms, 90% there in 150 ms. Close: 190 ms. Turning round half way keeps the height.">
       <div className="lab-feedback-panel lab-feedback-top" id="fb-collapsible">
         <Collapsible>
           <div className="lab-feedback-row lab-feedback-spread">
@@ -98,7 +103,7 @@ function ToastDemo() {
     toast.undo(`Task ${count.current} archived`, "You can find it in the archive.", () => {});
   };
   return (
-    <Demo title="Toast" hint="Add a few, hover the stack, then swipe one away or let it go half way." spec="Arrive: from 0.8 on the press spring, 590 ms. Restack: 450 ms. Leave: 150 ms, in place.">
+    <Demo title="Toast" hint="Add a few, hover the stack, then swipe one away, let it go half way or press Escape." spec="Arrive: from 0.8 on the press spring, 340 ms. Restack: settle spring, 350 ms. Leave: 130 ms, in place. Escape closes one.">
       <div className="lab-feedback-row lab-feedback-center">
       <Button onClick={archive}>Archive a task</Button>
       <Button variant="soft" onClick={save}>Save the note</Button>
@@ -120,7 +125,7 @@ const TIPS = [
 
 function CarouselDemo() {
   return (
-    <Demo title="Carousel" hint="Drag slowly and look at the dots, then flick. Pull past the last slide." spec="Release: settle spring from the speed of your finger, 460 ms. Dot: 400 ms.">
+    <Demo title="Carousel" hint="Drag slowly and look at the dots, then flick. Pull past the last slide." spec="Release: glide spring from the speed of your finger, 430 ms, 90% there in 231 ms. Dot: 330 ms.">
       <div style={{ inlineSize: "min(100%, 420px)" }} id="fb-carousel">
         <Carousel pagination navigation variant="inside" size="sm" spaceBetween={12}>
           {TIPS.map(([title, text], i) => (
@@ -134,10 +139,54 @@ function CarouselDemo() {
   );
 }
 
+function AutoplayDemo() {
+  return (
+    <Demo title="Slides that move by themselves" hint="Pause them with the button, or hold them by hovering." spec="One slide every 3 s. Hover and keyboard focus wait. Off with reduced motion.">
+      <div style={{ inlineSize: "min(100%, 420px)" }} id="fb-autoplay">
+        <Carousel autoplay pagination loop variant="inside" size="sm" spaceBetween={12} pauseLabel="Pause the tips" playLabel="Play the tips">
+          {TIPS.map(([title, text], i) => (
+            <CarouselSlide key={title}>
+              <div className="lab-feedback-slide" data-tone={i}><strong>{title}</strong><span>{text}</span></div>
+            </CarouselSlide>
+          ))}
+        </Carousel>
+      </div>
+    </Demo>
+  );
+}
+
+const PLACES = ["Lisbon", "Berlin", "Oslo", "Toronto", "Seoul", "Lima", "Nairobi", "Perth"];
+
+function MarqueeDemo() {
+  return (
+    <Demo title="Moving strip" hint="Stop it with the button. It also waits while you hover it." spec="24 s for one round. With reduced motion it stands still and scrolls by hand.">
+      <div style={{ inlineSize: "min(100%, 420px)" }} id="fb-marquee">
+        <ScrollArea marquee mask orientation="horizontal" marqueeDuration={24} marqueePauseLabel="Stop the strip" marqueePlayLabel="Move the strip">
+          {PLACES.map((place) => <span key={place} className="lab-feedback-place">{place}</span>)}
+        </ScrollArea>
+      </div>
+    </Demo>
+  );
+}
+
+const SAMPLE = `const total = items
+  .filter((item) => item.paid)
+  .reduce((sum, item) => sum + item.price, 0);`;
+
+function CodeDemo() {
+  return (
+    <Demo wide title="Code" hint="Copy it. In Liquid the frame and the header are glass, the code stays calm." spec="Color and focus: 100 ms. Nothing moves.">
+      <div style={{ inlineSize: "100%" }} id="fb-code">
+        <CodeBlock renderer="static" language="ts" filename="total.ts" code={SAMPLE} showLineNumbers />
+      </div>
+    </Demo>
+  );
+}
+
 function ProgressDemo() {
   const [value, setValue] = useState(32);
   return (
-    <Demo title="Progress" hint="Change the value, quickly too." spec="Moves in 460 ms, slowing into place. Never passes the value or 100%.">
+    <Demo title="Progress" hint="Change the value, quickly too." spec="Glide spring, 430 ms, 90% there in 231 ms. Never passes the value or 100%.">
       <div className="lab-feedback-stack" id="fb-progress">
         <span className="lab-feedback-figure">{value} of 100 GB</span>
         <Progress value={value} size="lg" aria-label="Storage used" />
@@ -158,7 +207,7 @@ function SkeletonDemo() {
     return () => clearTimeout(timer);
   }, [loading]);
   return (
-    <Demo title="Skeleton to content" hint="Reload the task. Nothing around it moves." spec="Placeholder out: 200 ms. Content in: 300 ms from a 2 px blur, on top of it.">
+    <Demo title="Skeleton to content" hint="Reload the task. Nothing around it moves." spec="Placeholder out: 150 ms. Content in: 200 ms from a 2 px blur, on top of it.">
       <div className="lab-feedback-panel" id="fb-skeleton">
         <SkeletonSwap
           loading={loading}
@@ -205,7 +254,7 @@ function UploadDemo() {
   };
 
   return (
-    <Demo title="File upload" hint="Add files, wait for the tick, then remove the first one." spec="Row in: settle spring, 460 ms. Bar to tick: 200 ms, then the press spring. Row out: 150 ms.">
+    <Demo title="File upload" hint="Add files, wait for the tick, then remove the first one." spec="Row in: settle spring. Bar to tick: after 280 ms, press spring, 340 ms. Row out: 150 ms.">
       <div className="lab-feedback-stack lab-feedback-top" id="fb-upload">
         <FileUpload.Root multiple files={files} onFilesChange={setFiles}>
           <FileUpload.Dropzone>Drop files here</FileUpload.Dropzone>
@@ -239,8 +288,8 @@ function TableDemo() {
     setRows((all) => [{ id, name: `New payment ${id}`, amount: 10 + ((id * 37) % 90) }, ...all]);
   };
   return (
-    <Demo wide title="Table rows" hint="Add a payment, remove one, or sort by amount." spec="Rows travel on the settle spring, 460 ms. A removed row fades in 150 ms.">
-      <div style={{ inlineSize: "min(100%, 640px)" }} className="lab-feedback-top" id="fb-table">
+    <Demo wide title="Table rows" hint="Add a payment, remove one, or sort by amount." spec="Rows travel on the settle spring. A removed row fades in 150 ms.">
+      <div style={{ inlineSize: "100%" }} className="lab-feedback-top" id="fb-table">
         <div className="lab-feedback-row" style={{ paddingBlockEnd: 12 }}>
           <Button size="sm" onClick={add}>Add a payment</Button>
           <Button size="sm" variant="soft" onClick={() => setRows((all) => [...all].sort((a, b) => b.amount - a.amount))}>Sort by amount</Button>
@@ -266,7 +315,7 @@ function TableDemo() {
 
 function TreeDemo() {
   return (
-    <Demo title="Tree view" hint="Open and close folders, or use the arrow keys." spec="Branch: settle spring, 460 ms. Arrow: press spring. Close: 250 ms.">
+    <Demo title="Tree view" hint="Open and close folders, or use the arrow keys." spec="Branch: settle spring, 350 ms. Arrow: press spring, 340 ms. Close: 190 ms.">
       <div className="lab-feedback-panel lab-feedback-top" style={{ minBlockSize: 280 }} id="fb-tree">
         <TreeView aria-label="Files" defaultExpandedIds={["work"]}>
           <TreeViewItem id="work" label="Work">
@@ -289,7 +338,7 @@ function TreeDemo() {
 function AlertDemo() {
   const [open, setOpen] = useState(true);
   return (
-    <Demo title="Alert" hint="Dismiss it and bring it back." spec="Open: settle spring, 460 ms. Close: 250 ms. What is below moves with it.">
+    <Demo title="Alert" hint="Dismiss it and bring it back." spec="Open: settle spring, 350 ms. Close: 190 ms. What is below moves with it.">
       <div className="lab-feedback-stack lab-feedback-top" id="fb-alert">
         <Alert open={open} variant="warning">
           <AlertIcon><IconInfoCircle /></AlertIcon>
@@ -310,7 +359,7 @@ function AlertDemo() {
 function EmptyDemo() {
   const [messages, setMessages] = useState(2);
   return (
-    <Demo title="Empty state" hint="Clear the inbox." spec="Plays once. Icon: press spring from 0.8. Text and button follow 40 ms apart.">
+    <Demo title="Empty state" hint="Clear the inbox." spec="Plays once. Icon: press spring from 0.8. Text and button follow 25 ms apart, all there in 425 ms.">
       <div className="lab-feedback-panel" id="fb-empty" style={{ minBlockSize: 270 }}>
         {messages > 0 ? (
           <div className="lab-feedback-stack">

@@ -29,7 +29,7 @@
     --timeline-indicator-bg: var(--vds-color-surface, #fff);
     --timeline-indicator-border: var(--timeline-tone-border);
     --timeline-indicator-color: var(--vds-color-text-subtle, #6b7280);
-    --timeline-indicator-shadow: none;
+    --timeline-indicator-shadow: 0 0 0 0 transparent;
 
     position: relative;
     inline-size: 100%;
@@ -157,9 +157,9 @@
     block-size: var(--timeline-indicator-size);
     border: var(--timeline-indicator-border-width) solid var(--timeline-indicator-border);
     border-radius: var(--timeline-indicator-radius);
-    background-color: var(--timeline-indicator-bg);
+    background-color: color-mix(in oklch, var(--timeline-indicator-bg) var(--vds-control-solid-fill, 100%), transparent);
     color: var(--timeline-indicator-color);
-    box-shadow: var(--timeline-indicator-shadow);
+    box-shadow: var(--vds-control-rim, 0 0 0 0 transparent), var(--timeline-indicator-shadow);
     flex: none;
     font-size: var(--timeline-meta-size);
     font-weight: var(--vds-font-weight-semibold, 600);
@@ -378,6 +378,8 @@
     border: 1px solid var(--timeline-card-border);
     border-radius: var(--timeline-card-radius);
     background-color: var(--timeline-card-bg);
+    -webkit-backdrop-filter: var(--vds-control-backdrop, none);
+    backdrop-filter: var(--vds-control-backdrop, none);
     box-shadow: var(--timeline-card-shadow);
   }
 
@@ -410,7 +412,12 @@
     transition:
       border-color var(--timeline-transition),
       box-shadow var(--timeline-transition),
-      transform var(--vds-spring-slide-duration, 530ms) var(--vds-spring-slide, ease-out);
+      transform var(--vds-spring-slide-duration, 330ms) var(--vds-spring-slide, ease-out);
+  }
+
+  .vds-timeline-card > *,
+  .vds-timeline[data-variant="card"] .vds-timeline-content > * {
+    --vds-control-backdrop: none;
   }
 
   .vds-timeline-item:has(> .vds-timeline-content > .vds-timeline-card) {
@@ -423,7 +430,7 @@
   .vds-timeline-item[data-interactive] .vds-timeline-card:hover,
   .vds-timeline-item[data-interactive] .vds-timeline-content:hover {
     border-color: var(--timeline-tone-border);
-    box-shadow: var(--timeline-card-shadow-hover);
+    box-shadow: var(--vds-control-rim, 0 0 0 0 transparent), var(--timeline-card-shadow-hover);
     transform: translateY(-2px);
 
     @media (prefers-reduced-motion: reduce) {
@@ -500,7 +507,8 @@
     padding-inline: var(--vds-space-2, 0.5rem);
     border: 1px solid var(--timeline-badge-border);
     border-radius: var(--vds-radius-full, 9999px);
-    background-color: var(--timeline-badge-bg);
+    background-color: color-mix(in oklch, var(--timeline-badge-bg) calc(50% + var(--vds-control-solid-fill, 100%) / 2), transparent);
+    box-shadow: var(--vds-control-rim, 0 0 0 0 transparent);
     color: var(--timeline-badge-color);
     font-size: var(--timeline-meta-size);
     font-weight: var(--vds-font-weight-semibold, 600);
@@ -602,6 +610,7 @@
 
   .vds-timeline-item[data-effect="glow"] .vds-timeline-indicator {
     box-shadow:
+      var(--vds-control-rim, 0 0 0 0 transparent),
       var(--timeline-indicator-shadow),
       0 0 0 var(--timeline-ring-size) var(--timeline-tone-ring),
       0 0 1.5rem color-mix(in oklab, var(--timeline-tone-solid) 32%, transparent);

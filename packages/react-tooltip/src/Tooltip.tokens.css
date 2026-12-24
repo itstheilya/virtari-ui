@@ -13,7 +13,8 @@
     --tooltip-max-width: 18rem;
 
     /* Surface */
-    --tooltip-surface: var(--vds-color-surface-inverse, #111827);
+    --tooltip-fill: var(--vds-color-surface-inverse, #111827);
+    --tooltip-surface: color-mix(in oklch, var(--tooltip-fill) var(--vds-control-solid-fill, 100%), transparent);
     --tooltip-color: var(--vds-color-text-inverse, #ffffff);
     --tooltip-shadow: var(--vds-shadow-md, 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1));
     --tooltip-border-color: transparent;
@@ -29,12 +30,12 @@
     --tooltip-arrow-fill: var(--tooltip-surface);
 
     /* Motion */
-    --tooltip-enter-duration: var(--vds-spring-slide-duration, 530ms);
-    --tooltip-enter-ease: var(--vds-spring-slide, cubic-bezier(0.32, 0.72, 0, 1));
-    --tooltip-enter-scale: 0.6;
+    --tooltip-enter-duration: var(--vds-spring-quick-duration, 190ms);
+    --tooltip-enter-ease: var(--vds-spring-quick, cubic-bezier(0.23, 1, 0.32, 1));
+    --tooltip-enter-scale: 0.8;
     --tooltip-enter-translate: 4px;
-    --tooltip-enter-blur: 3px;
-    --tooltip-fade-duration: calc(var(--vds-duration-fast, 100ms) * 1.5);
+    --tooltip-enter-blur: 2px;
+    --tooltip-fade-duration: var(--vds-duration-fast, 100ms);
     --tooltip-fade-ease: var(--vds-ease-swift, cubic-bezier(0.23, 1, 0.32, 1));
     --tooltip-exit-duration: var(--vds-duration-fast, 100ms);
     --tooltip-exit-ease: var(--vds-ease-swift, cubic-bezier(0.23, 1, 0.32, 1));
@@ -64,29 +65,35 @@
    * 3. Variants — surface intent
    * ───────────────────────────────────────────── */
   .vds-tooltip-content[data-variant="inverted"] {
-    --tooltip-surface: var(--vds-color-surface, #ffffff);
+    --tooltip-fill: var(--vds-color-surface, #ffffff);
     --tooltip-color: var(--vds-color-text, #111827);
     --tooltip-border-color: var(--vds-color-border-muted, #e5e7eb);
     --tooltip-shadow: var(--vds-shadow-lg, 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1));
   }
 
+  /* The intent colors stay solid in the liquid style: their text has no contrast
+     to spare for glass. */
+  .vds-tooltip-content:is([data-variant="info"], [data-variant="success"], [data-variant="warning"], [data-variant="danger"]) {
+    --tooltip-surface: var(--tooltip-fill);
+  }
+
   .vds-tooltip-content[data-variant="info"] {
-    --tooltip-surface: var(--vds-color-info-solid, #0ea5e9);
+    --tooltip-fill: var(--vds-color-info-solid, #0ea5e9);
     --tooltip-color: var(--vds-color-on-info, #ffffff);
   }
 
   .vds-tooltip-content[data-variant="success"] {
-    --tooltip-surface: var(--vds-color-success-solid, #16a34a);
+    --tooltip-fill: var(--vds-color-success-solid, #16a34a);
     --tooltip-color: var(--vds-color-on-success, #ffffff);
   }
 
   .vds-tooltip-content[data-variant="warning"] {
-    --tooltip-surface: var(--vds-color-warning-solid, #f59e0b);
+    --tooltip-fill: var(--vds-color-warning-solid, #f59e0b);
     --tooltip-color: var(--vds-color-on-warning, #1f2937);
   }
 
   .vds-tooltip-content[data-variant="danger"] {
-    --tooltip-surface: var(--vds-color-danger-solid, #ef4444);
+    --tooltip-fill: var(--vds-color-danger-solid, #ef4444);
     --tooltip-color: var(--vds-color-on-danger, #ffffff);
   }
 }

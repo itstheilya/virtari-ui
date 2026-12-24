@@ -61,13 +61,13 @@ function deriveStatus(index: number, activeStep: number): StepperStepStatus {
 /**
  * Progress crosses the steps between the old and the new one in order: a line
  * fills, the step at its end lights up, the next line starts. Going back takes
- * half as long. However many steps, the last leaves within 360 ms.
+ * half as long. However many steps, the last leaves within 240 ms.
  */
 function travelDelays(index: number, from: number, to: number) {
   const legs = Math.abs(to - from);
   if (!legs || index < Math.min(from, to) || index > Math.max(from, to)) return null;
   const forward = to > from;
-  const leg = Math.min(forward ? 140 : 70, 360 / legs);
+  const leg = Math.min(forward ? 100 : 50, 240 / legs);
   const line = forward ? index - from : from - 1 - index;
   return { line: Math.max(0, line) * leg, step: Math.abs(index - from) * leg };
 }
@@ -155,7 +155,7 @@ export function StepperStep({
       style={
         {
           "--stepper-step-index": index,
-          "--stepper-step-delay": `${index * 42}ms`,
+          "--stepper-step-delay": `${Math.min(index * 20, 80)}ms`,
           "--stepper-travel-delay": travel ? `${Math.round(travel.line)}ms` : undefined,
           "--stepper-arrive-delay": travel ? `${Math.round(travel.step)}ms` : undefined,
           ...style,

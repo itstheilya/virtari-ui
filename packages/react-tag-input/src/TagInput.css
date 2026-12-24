@@ -19,7 +19,7 @@
     cursor: text;
     transition:
       border-color var(--tag-input-transition),
-      box-shadow 180ms ease-out;
+      box-shadow var(--vds-duration-fast, 100ms) var(--vds-ease-out, ease-out);
     @media (prefers-reduced-motion: reduce) {
       transition-duration: 0s;
     }
@@ -38,7 +38,7 @@
   }
 
   .vds-tag-input[data-invalid]{
-    transition: box-shadow 180ms ease-out;
+    transition: box-shadow var(--vds-duration-fast, 100ms) var(--vds-ease-out, ease-out);
 
     @media (prefers-reduced-motion: reduce) {
       transition-duration: 0s;
@@ -90,7 +90,7 @@
 
 @layer design-system.components {
   .vds-tag-input:hover:not(:disabled):not([data-disabled]):not([aria-invalid="true"]):not([data-invalid]):not(:focus-within) {
-    border-color: var(--vds-field-border-hover, var(--vds-color-neutral-10));
+    border-color: color-mix(in oklch, var(--vds-color-text-muted) var(--_glass-edge), var(--vds-field-border-hover, var(--vds-color-neutral-10)));
     --_field-line: var(--vds-field-indicator-hover, transparent);
   }
 }
