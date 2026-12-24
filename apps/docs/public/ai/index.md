@@ -6,9 +6,19 @@ Load foundation CSS in this order: `@virtari-packages/core` first (it declares c
 
 ## Start with a skill
 
-Open `ai/skills/virtari-design-system/SKILL.md` to choose a package or foundation skill. Each package has `ai/skills/virtari-<package-folder>/SKILL.md`; foundation skills cover colors, shape, spacing, sizing, typography, motion, surfaces, imports, CSS utilities, layout, scrolling/focus and JavaScript utilities.
+Open `ai/skills/virtari-design-system/SKILL.md` first. It sends you to the skill for your area:
 
-For consumer projects, the public CLI carries the same generated bundle. `virtari init` installs all skills under `.agents/skills` and adds a managed `AGENTS.md` block by default. `virtari skills list`, `virtari skills add`, and `virtari skills sync` provide explicit discovery, focused installation, and refresh workflows. The managed contract requires component discovery before implementation and prohibits application-local token or utility invention.
+| Area | Start skill | Task skills | Check |
+| --- | --- | --- | --- |
+| React | `virtari-design-system` | `virtari-react-new-project`, `virtari-react-screens`, `virtari-react-theming`, `virtari-react-review` | `virtari check`, rules `VDS` |
+| React Native | `virtari-react-native` | `virtari-react-native-screens`, `virtari-react-native-review` | `node scripts/virtari-native-check.mjs`, rules `VDN` |
+| Design file | `virtari-design-file` | `virtari-design-file-components` | `design.audit` and the overlap audit, rules `VDF` |
+
+`virtari-design-to-code` and `virtari-charts` serve every area. The React Native skills are generated once the `native/` workspace is in the repository. `ai/skills/index.json` lists every skill with its area and kind.
+
+Each package has `ai/skills/virtari-<package-folder>/SKILL.md`; foundation skills cover colors, shape, spacing, sizing, typography, motion, surfaces, imports, CSS utilities, layout, scrolling/focus and JavaScript utilities.
+
+For consumer projects, the public CLI carries the same generated bundle. `virtari init` installs all skills under `.agents/skills` and adds a managed `AGENTS.md` block by default. `virtari skills list`, `virtari skills add`, and `virtari skills sync` provide explicit discovery, focused installation, and refresh workflows. `--area react|react-native|design-file|all` chooses the set; without it a project receives the React and design file skills, and the React Native skills too when its `package.json` depends on `react-native` or `expo`. The managed contract requires component discovery before implementation and prohibits application-local token or utility invention.
 
 Copy the **entire selected skill directory**, including `references`, to the skill location supported by your AI host when the host does not read project-local skills. A repository copy is also directly readable by coding agents. The router's index names other skills; install the selected ones alongside it as needed. References include export maps, source type declarations, package rules, known limitations and dedicated documentation examples.
 
@@ -40,19 +50,22 @@ This is a common host configuration shape, not part of the MCP wire specificatio
 
 Tools share a small contract:
 
-1. `list_records`: choose `packages`, `sections`, `tokens`, `utilities`, `examples` or `sources`; search/filter, then follow `nextOffset`.
-2. `get_record`: retrieve one exact collection ID.
-3. `read_source`: read an allowlisted source ID in bounded text chunks. Continue until the full needed context is read.
+1. `get_started`: call first with `react`, `react-native` or `design-file`. It returns the working method, the rules and the check for that area.
+2. `list_records`: choose `packages`, `sections`, `tokens`, `utilities`, `examples`, `sources`, `rules`, `modes`, `motion`, `icons`, `charts` or `skills`; search/filter (also by `platform`), then follow `nextOffset`.
+3. `get_record`: retrieve one exact collection ID.
+4. `read_source`: read an allowlisted source ID in bounded text chunks. Continue until the full needed context is read.
+5. `check_code`: run the design-rule check on code passed as text, for React and CSS or, with `platform: "react-native"`, for Virtari Native. It returns each finding with its line and fix.
 
 For example, find `react-input`, inspect its exported API and pitfalls, retrieve an example ID, then read the complete page to obtain imports and helper state. Token results include scope, conditions and original expressions. Utility IDs are literal class names, such as `md:vds-u-grid-cols-3`. CSS utilities do not support Tailwind's arbitrary-value or state-variant syntax. Core accessibility helpers belong to the core stylesheet.
 
-The server is read-only. It does not write projects, run package scripts, fetch arbitrary URLs, or publish anything. Resources and prompts supplement tools; hosts differ in their support for those optional interaction surfaces. Local stdio is not a remote HTTP endpoint. Browser-only/cloud hosts need a separately deployed compatible service; none is deployed by this repository setup.
+The server is read-only. It does not read or write projects, run package scripts, fetch arbitrary URLs, or publish anything. Resources and prompts supplement tools; hosts differ in their support for those optional interaction surfaces. Local stdio is not a remote HTTP endpoint. Browser-only/cloud hosts need a separately deployed compatible service; none is deployed by this repository setup.
 
 ## Plain files and documentation
 
 - `ai/catalog.json`: versioned records with source IDs and provenance.
 - `ai/sources.json`: source text keyed by the catalog allowlist; no machine-specific paths.
-- `ai/authoring/*.json`: reviewed, domain-specific guidance and current limitations.
+- `ai/authoring/*.json`: reviewed, domain-specific guidance and current limitations. `modes.json` describes the five surface modes, `motion.json` says what each motion role is for, and `skills.json` with `skills/<id>/` holds the task skills.
+- `ai/skills/index.json`: every skill with its area (`react`, `react-native`, `design-file` or `all`) and kind.
 - `ai/contract.md`: schema and ownership conventions.
 - Documentation serves `/llms.txt`, `/ai/index.md`, `/ai/catalog.json`, `/ai/sources.json` and `/ai/skills/...` from the same generated snapshot.
 - The Utilities category exposes exact classes and token definitions for people browsing the documentation.

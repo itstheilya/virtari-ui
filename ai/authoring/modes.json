@@ -1,0 +1,80 @@
+{
+  "modes": [
+    {
+      "id": "tonal",
+      "name": "Tonal",
+      "separatesBy": "lightness",
+      "useFor": "the default: dense product screens that must read the same in light and dark",
+      "never": "a border or a shadow on a resting surface",
+      "description": "Each nested surface is exactly one step lighter or darker than its parent. Fields are filled, with a 3:1 line along the bottom edge.",
+      "guidance": [
+        "Nest by role: canvas, then a surface, then a container inside it. Each level moves one step; do not skip a step to make a card stand out.",
+        "Resting surfaces carry no border and no shadow. An overlay still carries its shadow, because it floats over unknown content."
+      ],
+      "pitfalls": [
+        "Two sibling surfaces on the same level look merged when one of them is given a hand-picked fill. Use the role for its level."
+      ]
+    },
+    {
+      "id": "bordered",
+      "name": "Bordered",
+      "separatesBy": "line",
+      "useFor": "data-heavy screens: tables, settings, admin tools",
+      "never": "the same border weight on a container and a control, a resting shadow, or a border directly inside a bordered parent",
+      "description": "Canvas and every surface share one fill. Container borders are quiet; control borders are strong (3:1), so people can tell what holds content from what can be typed in or pressed.",
+      "guidance": [
+        "Let the component draw its border. A Card inside a Card drops the inner border through the nesting roles; do not add it back.",
+        "Group with spacing first and a Separator second. A box around every group is the commonest bordered-mode mistake."
+      ],
+      "pitfalls": [
+        "A quiet container border is decorative and is not a 3:1 boundary. Do not rely on it to mark an interactive area."
+      ]
+    },
+    {
+      "id": "elevated",
+      "name": "Elevated",
+      "separatesBy": "shadow",
+      "useFor": "card-based and marketing layouts",
+      "never": "more than three heights (resting, raised or hover, overlay), or a shadow as the only cue in dark",
+      "description": "Shadow reads as physical height. In dark, height is shown by a lighter surface as well, because a shadow on black carries no information.",
+      "guidance": [
+        "Use the elevation roles in order: resting for a card, raised for hover or a dragged item, the overlay role for anything that floats.",
+        "Keep the canvas plain. Shadows need a calm background to be read."
+      ],
+      "pitfalls": [
+        "Stacking a shadowed card inside a shadowed card makes both heights unreadable. Nest with the container role instead."
+      ]
+    },
+    {
+      "id": "glass",
+      "name": "Glass",
+      "separatesBy": "blur over the application's own backdrop",
+      "useFor": "media-rich or branded screens where surfaces sit over imagery or color",
+      "never": "more than two glass layers, a glass field inside a glass card, or secondary text on thin glass",
+      "description": "Surfaces are translucent and blur what is behind them. Primary text works on any glass; secondary text only on thick glass (overlays). Solid fills stay opaque.",
+      "guidance": [
+        "Give the page a real backdrop (image, gradient or tinted canvas). Glass over a flat neutral looks like a gray card and costs a blur for nothing.",
+        "The mode falls back to solid tonal values under reduced transparency, increased contrast, forced colors and where backdrop blur is unsupported. Design the screen so that fallback still works."
+      ],
+      "pitfalls": [
+        "Application code never writes its own backdrop-filter. The surface, overlay and navigation roles carry the blur.",
+        "Text sits over colors you do not control, so opacity has a calculated floor. Do not lower a text role's opacity by eye."
+      ]
+    },
+    {
+      "id": "liquid-glass",
+      "name": "Liquid glass",
+      "separatesBy": "a floating control layer that content scrolls under",
+      "useFor": "bars, navigation, toolbars, floating buttons, segmented controls, menus, popovers, sheets and toasts",
+      "never": "cards, tables, forms or fields; liquid on liquid; more than one tinted element per view",
+      "description": "Only the control layer is glass; content stays on plain surfaces. Primary text only, with hierarchy from size and weight. The one tinted element per view is opaque.",
+      "guidance": [
+        "Content surfaces (cards, tables, forms) keep the tonal treatment in this mode. Do not try to make them translucent.",
+        "Leave room for content to pass under bars and bottom navigation, and let the component own its press and merge motion."
+      ],
+      "pitfalls": [
+        "Every translucent control competes with the content beneath it. If a view needs more than a bar, a navigation and one floating action in glass, the mode is wrong for that view."
+      ]
+    }
+  ]
+}

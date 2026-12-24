@@ -1,9 +1,27 @@
 ---
 name: virtari-design-system
-description: Use when starting, implementing, or reviewing any UI in a Virtari project; discovers existing components before composing or creating UI with Virtari tokens and utilities.
+description: Use when starting, implementing, or reviewing any UI in a Virtari project, in React, in React Native or in the Virtari design file; routes to the right area, then discovers existing components before composing or creating UI with Virtari tokens and utilities.
 ---
 
 # Work with Virtari
+
+## Pick the area first
+
+Interface gets made in 2 places. Each has its own rules and its own check, and work is not done until that check passes.
+
+| You are working in | Start with | Done when |
+| --- | --- | --- |
+| React or plain web code | this skill, from "Discover before implementation" on | `virtari check` with no findings |
+| The Virtari design file (the canvas) | `virtari-design-file` | `design.audit` with no high finding, and no overlap |
+
+Component names, variant names and values, token roles and the surface modes are the same everywhere, so a decision made in one area carries to the others. Never mix areas: no CSS variables in React Native, no hand-typed values on the canvas.
+
+Task skills for React:
+
+- `virtari-react-new-project`: start a new application on Virtari, from `virtari init` to the first checked screen.
+- `virtari-react-screens`: build a whole screen (application shell, form, dashboard, table, settings, sign-in) from layout primitives without overlap.
+- `virtari-react-review`: review or repair existing interface against the rules.
+- `virtari-design-to-code`: turn a frame of the design file into React or React Native code.
 
 ## Discover before implementation
 

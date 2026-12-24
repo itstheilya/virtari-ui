@@ -169,25 +169,33 @@ function walk(directory, visit, skip = SKIP_DIRECTORIES, deeper = skip) {
   }
 }
 
-export function readInventory(directories) {
+/** Build the inventory of real tokens, utilities and classes from stylesheet text. */
+export function inventoryFromStyles(stylesheets) {
   const tokens = new Map();
   const utilities = new Set();
   const classes = new Set();
   const surfaceStyles = new Set();
-  for (const directory of directories) {
-    walk(directory, (file) => {
-      if (!STYLE_EXTENSIONS.has(path.extname(file))) return;
-      const text = stripCssComments(readFileSync(file, "utf8"), false);
-      for (const match of text.matchAll(/(?<![\w-])(--vds-[a-z0-9-]+)\s*:\s*([^;{}]+)/gi)) if (!tokens.has(match[1])) tokens.set(match[1], match[2].trim());
-      for (const match of text.matchAll(/\[data-surface-style=["']?([a-z-]+)["']?\]/g)) surfaceStyles.add(match[1]);
-      for (const match of text.matchAll(/\.((?:\\.|[a-zA-Z0-9_-])+)/g)) {
-        const name = match[1].replace(/\\(.)/g, "$1");
-        if (/^(?:[a-z0-9]+:)?vds-u-/.test(name)) utilities.add(name);
-        classes.add(name);
-      }
-    }, new Set(["node_modules", ".git"]));
+  for (const stylesheet of stylesheets) {
+    const text = stripCssComments(stylesheet, false);
+    for (const match of text.matchAll(/(?<![\w-])(--vds-[a-z0-9-]+)\s*:\s*([^;{}]+)/gi)) if (!tokens.has(match[1])) tokens.set(match[1], match[2].trim());
+    for (const match of text.matchAll(/\[data-surface-style=["']?([a-z-]+)["']?\]/g)) surfaceStyles.add(match[1]);
+    for (const match of text.matchAll(/\.((?:\\.|[a-zA-Z0-9_-])+)/g)) {
+      const name = match[1].replace(/\\(.)/g, "$1");
+      if (/^(?:[a-z0-9]+:)?vds-u-/.test(name)) utilities.add(name);
+      classes.add(name);
+    }
   }
   return { tokens, utilities, classes, surfaceStyles };
+}
+
+export function readInventory(directories) {
+  const stylesheets = [];
+  for (const directory of directories) {
+    walk(directory, (file) => {
+      if (STYLE_EXTENSIONS.has(path.extname(file))) stylesheets.push(readFileSync(file, "utf8"));
+    }, new Set(["node_modules", ".git"]));
+  }
+  return inventoryFromStyles(stylesheets);
 }
 
 function spacingScale(inventory) {
@@ -860,22 +868,43 @@ export function runCheck({ cwd = process.cwd(), paths = [], inventory: inventory
   files.sort();
   if (!files.length) notices.push("No files were checked. Pass the directory that holds the application code.");
 
+  const loaded = files.map((absolute) => ({ absolute, relative: toPosix(path.relative(root, absolute)), extension: path.extname(absolute), text: readFileSync(absolute, "utf8") }));
+  const { findings, allowed, context, emitters } = scanLoaded(loaded, inventory, { sourceOwned: Boolean(config?.target), allow });
+  if (context.usedUtilities.length && context.sourceOwned && inventory.utilities.size && !loaded.some((file) => /utilities\/index\.css|@virtari-packages\/utilities/.test(file.text))) {
+    const [file, offset] = context.usedUtilities[0];
+    emitters.get(file)("VDS012", `vds-u-* classes are used, but the utilities stylesheet is never imported. Import "${toPosix(path.relative(root, target))}/styles/utilities/index.css" once at the application entry, after the base stylesheet.`, offset);
+  }
+  findings.sort(byPosition);
+  return { ok: findings.length === 0, files: loaded.length, findings, allowed, notices, inventory: { tokens: inventory.tokens.size, utilities: inventory.utilities.size } };
+}
+
+const byPosition = (a, b) => a.file.localeCompare(b.file) || a.line - b.line || a.column - b.column || a.rule.localeCompare(b.rule);
+
+/**
+ * Check source text that is already in memory. Used by tools that hold code
+ * but no project on disk; `inventory` comes from inventoryFromStyles.
+ */
+export function checkSources({ files = [], inventory, sourceOwned = false, allow = true } = {}) {
+  const notices = [];
+  const loaded = [];
+  for (const file of files) {
+    const relative = toPosix(String(file.path));
+    const extension = path.posix.extname(relative);
+    if (!STYLE_EXTENSIONS.has(extension) && !SCRIPT_EXTENSIONS.has(extension) && !MARKUP_EXTENSIONS.has(extension)) notices.push(`${relative} was not checked: it is not a file type the check reads.`);
+    else loaded.push({ relative, extension, text: String(file.text) });
+  }
+  if (!inventory?.tokens.size) notices.push("The inventory holds no tokens, so unknown-token and unknown-utility checks could not run.");
+  const { findings, allowed } = scanLoaded(loaded, inventory, { sourceOwned, allow });
+  findings.sort(byPosition);
+  return { ok: findings.length === 0, files: loaded.length, findings, allowed, notices, inventory: { tokens: inventory.tokens.size, utilities: inventory.utilities.size } };
+}
+
+function scanLoaded(loaded, inventory, { sourceOwned, allow }) {
   const appClasses = new Set();
-  const loaded = files.map((absolute) => {
-    const extension = path.extname(absolute);
-    const text = readFileSync(absolute, "utf8");
+  for (const { extension, text } of loaded) {
     if (STYLE_EXTENSIONS.has(extension)) for (const match of stripCssComments(text, extension === ".scss" || extension === ".less").matchAll(/\.((?:\\.|[a-zA-Z0-9_-])+)(?=[^;{}]*\{)/g)) appClasses.add(match[1].replace(/\\(.)/g, "$1"));
-    return { absolute, relative: toPosix(path.relative(root, absolute)), extension, text };
-  });
-
-  const context = {
-    inventory,
-    scale: spacingScale(inventory),
-    appClasses,
-    sourceOwned: Boolean(config?.target),
-    usedUtilities: [],
-  };
-
+  }
+  const context = { inventory, scale: spacingScale(inventory), appClasses, sourceOwned, usedUtilities: [] };
   const findings = [];
   const allowed = [];
   const emitters = new Map();
@@ -911,12 +940,7 @@ export function runCheck({ cwd = process.cwd(), paths = [], inventory: inventory
     }
     if (allow) for (const entries of allowances.values()) for (const entry of entries) if (!entry.used) emit("VDS090", `This virtari-allow ${entry.rule} comment matches no ${entry.rule} finding on the line it covers. It must be a one-line comment directly above that line; otherwise remove it.`, starts[entry.line - 1]);
   }
-  if (context.usedUtilities.length && context.sourceOwned && inventory.utilities.size && !loaded.some((file) => /utilities\/index\.css|@virtari-packages\/utilities/.test(file.text))) {
-    const [file, offset] = context.usedUtilities[0];
-    emitters.get(file)("VDS012", `vds-u-* classes are used, but the utilities stylesheet is never imported. Import "${toPosix(path.relative(root, target))}/styles/utilities/index.css" once at the application entry, after the base stylesheet.`, offset);
-  }
-  findings.sort((a, b) => a.file.localeCompare(b.file) || a.line - b.line || a.column - b.column || a.rule.localeCompare(b.rule));
-  return { ok: findings.length === 0, files: loaded.length, findings, allowed, notices, inventory: { tokens: inventory.tokens.size, utilities: inventory.utilities.size } };
+  return { findings, allowed, context, emitters };
 }
 
 const HELP = `Virtari design-rule check

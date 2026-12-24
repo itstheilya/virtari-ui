@@ -5,6 +5,8 @@ import { fileURLToPath } from 'node:url';
 import ts from 'typescript';
 import postcss from 'postcss';
 import { rules, BREAKPOINTS } from '../packages/utilities/scripts/generate.mjs';
+import { RULES as CHECK_RULES } from '../packages/cli/bin/check.mjs';
+import { readRuleTables, buildModes, buildMotion, buildIcons, buildCharts, assertRealNames } from './ai-catalog-extensions.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const check = process.argv.includes('--check');
@@ -23,7 +25,24 @@ const emit = (p, content) => outputs.set(p, typeof content === 'string' ? conten
 const parse = id => ts.createSourceFile(id, sources[source(id)], ts.ScriptTarget.Latest, true, id.endsWith('x') ? ts.ScriptKind.TSX : ts.ScriptKind.TS);
 const authored = files('ai/authoring').filter(p => p.endsWith('.json')).map(p => JSON.parse(read(p)));
 const guidance = authored.flatMap(x => x.packages ?? []);
-const sections = authored.flatMap(x => x.sections ?? []);
+const sections = authored.flatMap(x => x.sections ?? []).filter(s => !s.optional || s.sourcePaths.every(exists));
+const authoredModes = authored.flatMap(x => x.modes ?? []);
+const authoredMotion = authored.flatMap(x => x.motion ?? []);
+const authoredSkills = authored.flatMap(x => x.skills ?? []);
+// Virtari Native is a separate workspace under native/. Its packages, their
+// guidance (one JSON file per package) and its example pages join the same
+// catalog when the folder exists, marked with platform "react-native".
+const NATIVE = 'native';
+const nativeRoot = exists(`${NATIVE}/package.json`) ? JSON.parse(read(`${NATIVE}/package.json`)) : null;
+const nativeAuthored = files(`${NATIVE}/ai/authoring`).filter(p => p.endsWith('.json')).map(p => JSON.parse(read(p)));
+const nativeGuidance = nativeAuthored.flatMap(data => data.packages ?? (data.id ? [data] : []));
+// Native foundation sections name their sources relative to native/ and get their own skill names.
+for (const section of nativeAuthored.flatMap(data => data.sections ?? [])) {
+  const sourcePaths = section.sourcePaths.map(p => `${NATIVE}/${p}`);
+  if (sourcePaths.every(exists)) sections.push({ ...section, id: `native-${section.id}`, area: 'react-native', sourcePaths });
+}
+const warnings = [];
+unique(sections, 'section');
 function unique(records, label) {
   const seen = new Set();
   for (const x of records) { if (seen.has(x.id)) throw new Error(`Duplicate ${label}: ${x.id}`); seen.add(x.id); }
@@ -48,16 +67,12 @@ function externalIndex(module,from) {
   const result={module,version:data.version,symbolCount:symbols.length,symbolsSourceId:sourceId};
   dependencyIndexes.set(module,result);return result;
 }
-for (const id of fs.readdirSync(path.join(root, 'packages')).sort()) {
-  if (!exists(`packages/${id}/package.json`)) continue;
-  const pkg = JSON.parse(read(`packages/${id}/package.json`));
-  const authoredPackage = guidance.find(x => x.id === id);
-  if (!authoredPackage) throw new Error(`Missing authored guidance: ${id}`);
-  const sourceIds = files(`packages/${id}/src`).filter(p => /\.(tsx?|css)$/.test(p));
-  sourceIds.push(`packages/${id}/package.json`);
-  if (exists(`packages/${id}/scripts/generate.mjs`)) sourceIds.push(`packages/${id}/scripts/generate.mjs`);
+function addPackage(base, id, pkg, authoredPackage, platform) {
+  const sourceIds = files(`${base}/${id}/src`).filter(p => /\.(tsx?|css)$/.test(p));
+  if (exists(`${base}/${id}/package.json`)) sourceIds.push(`${base}/${id}/package.json`);
+  if (exists(`${base}/${id}/scripts/generate.mjs`)) sourceIds.push(`${base}/${id}/scripts/generate.mjs`);
   sourceIds.forEach(source);
-  const publicSymbols = [], externalReexports = [], declarations = [];
+  const publicSymbols = [], externalReexports = [], declarations = [], forwarded = [];
   const visitBarrel = (p, entrypoint, seen = new Set()) => {
     if (seen.has(p) || !exists(p)) return;
     seen.add(p);
@@ -70,7 +85,10 @@ for (const id of fs.readdirSync(path.join(root, 'packages')).sort()) {
           const target = [stem+'.ts',stem+'.tsx',stem+'/index.ts',stem+'/index.tsx'].find(exists);
           if (target) visitBarrel(target, entrypoint, seen);
         } else if (!node.exportClause && node.moduleSpecifier && ts.isStringLiteral(node.moduleSpecifier)) {
-          externalReexports.push({...externalIndex(node.moduleSpecifier.text,p),entrypoint,sourceId:p});
+          // A native barrel forwards sibling workspace packages; those are catalog packages already.
+          if (platform === 'react-native' && node.moduleSpecifier.text.startsWith('@virtari-packages/')) forwarded.push(node.moduleSpecifier.text.split('/')[1]);
+          else if (platform === 'react-native') { try { externalReexports.push({...externalIndex(node.moduleSpecifier.text,p),entrypoint,sourceId:p}); } catch { warnings.push(`${id}: dependency ${node.moduleSpecifier.text} is not installed here, so its forwarded names are not indexed`); } }
+          else externalReexports.push({...externalIndex(node.moduleSpecifier.text,p),entrypoint,sourceId:p});
         }
       } else if (node.modifiers?.some(m => m.kind === ts.SyntaxKind.ExportKeyword)) {
         if (node.name?.text) publicSymbols.push({ name:node.name.text, kind:ts.isTypeAliasDeclaration(node)||ts.isInterfaceDeclaration(node)?'type':'export',entrypoint,sourceId:p });
@@ -82,10 +100,12 @@ for (const id of fs.readdirSync(path.join(root, 'packages')).sort()) {
   for (const [sub, target] of Object.entries(pkg.exports ?? {})) {
     const js=exportLeaves(target).find(p=>/\.(m?js)$/.test(p));
     if(!js) continue;
-    const stem=`packages/${id}/`+js.replace(/^\.\/dist\//,'src/').replace(/\.(m?js)$/,'');
+    const stem=`${base}/${id}/`+js.replace(/^\.\/dist\//,'src/').replace(/\.(m?js)$/,'');
     const p=[stem+'.ts',stem+'.tsx'].find(exists);
     if(p) visitBarrel(p,sub==='.'?pkg.name:pkg.name+sub.slice(1));
   }
+  // Native packages are consumed from source, so their barrel is src/index.ts whatever the export map says.
+  if (platform === 'react-native' && !publicSymbols.length) for (const p of [`${base}/${id}/src/index.ts`, `${base}/${id}/src/index.tsx`]) visitBarrel(p, pkg.name);
   for (const p of sourceIds.filter(p => /\.tsx?$/.test(p))) {
     for (const node of parse(p).statements) {
       if(!node.modifiers?.some(m=>m.kind===ts.SyntaxKind.ExportKeyword)) continue;
@@ -95,8 +115,29 @@ for (const id of fs.readdirSync(path.join(root, 'packages')).sort()) {
   }
   types.set(id,declarations);
   const symbolKeys = new Set();
-  packages.push({id,name:pkg.name,version:pkg.version,category:authoredPackage?.category ?? 'pending',description:authoredPackage?.description ?? pkg.description ?? id,exports:pkg.exports,publicSymbols:publicSymbols.filter(s => {const k=s.entrypoint+':'+s.name;if(symbolKeys.has(k)) return false;symbolKeys.add(k);return true;}),externalReexports,sourceIds,exampleIds:[],guidance:authoredPackage?.guidance ?? [],pitfalls:authoredPackage?.pitfalls ?? [],related:authoredPackage?.related ?? [],skill:`ai/skills/virtari-${id}/SKILL.md`});
+  packages.push({id,name:pkg.name,version:pkg.version,platform,category:authoredPackage?.category ?? 'pending',description:authoredPackage?.description ?? pkg.description ?? id,exports:pkg.exports,publicSymbols:publicSymbols.filter(s => {const k=s.entrypoint+':'+s.name;if(symbolKeys.has(k)) return false;symbolKeys.add(k);return true;}),externalReexports,sourceIds,exampleIds:[],guidance:authoredPackage?.guidance ?? [],pitfalls:authoredPackage?.pitfalls ?? [],related:[...new Set([...(authoredPackage?.related ?? []), ...forwarded])],skill:`ai/skills/virtari-${id}/SKILL.md`});
 }
+const webPlatform = id => id.startsWith('react-') || id === 'primitives' ? 'react' : 'web';
+for (const id of fs.readdirSync(path.join(root, 'packages')).sort()) {
+  if (!exists(`packages/${id}/package.json`)) continue;
+  const authoredPackage = guidance.find(x => x.id === id);
+  if (!authoredPackage) throw new Error(`Missing authored guidance: ${id}`);
+  addPackage('packages', id, JSON.parse(read(`packages/${id}/package.json`)), authoredPackage, webPlatform(id));
+}
+const nativeIds = exists(`${NATIVE}/packages`) ? fs.readdirSync(path.join(root, NATIVE, 'packages')).sort().filter(id => exists(`${NATIVE}/packages/${id}/src`)) : [];
+const nativeFallback = id => {
+  warnings.push(`${id}: no guidance in ${NATIVE}/ai/authoring/${id}.json, so its skill carries only the shared native conventions`);
+  return { category: 'native', description: `Virtari Native ${id.replace(/^native-/, '').replaceAll('-', ' ')} for React Native.`, guidance: ['Read the exported names and prop types in the API reference before use; this package has no reviewed guidance yet.', 'Follow the shared native conventions: every value comes from the theme, every pressable is the Virtari Pressable, and layout uses start and end.'], pitfalls: ['Do not assume the web package\'s props all exist here. Check the native source.'], related: [] };
+};
+for (const id of nativeIds) {
+  const manifest = exists(`${NATIVE}/packages/${id}/package.json`) ? JSON.parse(read(`${NATIVE}/packages/${id}/package.json`)) : {};
+  const pkg = { name: `@virtari-packages/${id}`, version: nativeRoot?.version ?? '0.0.0', exports: { '.': './src/index.ts' }, ...manifest };
+  const authoredPackage = nativeGuidance.find(x => x.id === id) ?? nativeFallback(id);
+  addPackage(`${NATIVE}/packages`, id, pkg, authoredPackage, 'react-native');
+}
+// Native packages land one by one, so a relation to one that is not here yet is dropped, not fatal.
+for (const p of packages.filter(x => x.platform === 'react-native')) p.related = p.related.filter(r => r !== p.id && packages.some(x => x.id === r));
+for (const p of nativeGuidance) if (!packages.some(x => x.id === p.id)) warnings.push(`${NATIVE}/ai/authoring names ${p.id}, which has no package folder yet`);
 for (const p of guidance) if (!packages.some(x => x.id === p.id)) throw new Error(`Unknown authored package ${p.id}`);
 for (const p of packages) for (const r of p.related) if (!packages.some(x => x.id === r)) throw new Error(`Unknown related package ${p.id} -> ${r}`);
 for (const s of sections) {
@@ -176,24 +217,52 @@ for (const p of files('apps/docs/src/pages').filter(p => /\.tsx$/.test(p))) {
   // Pages with custom/factory demos remain readable even without Section wrappers.
   if (!number) examples.push({id:`${page}/page`,title:`${page} page`,page,packageIds,sourceId:p,startLine:1,endLine:sources[p].split('\n').length,code:null,imports});
 }
+// Native example pages: one record per <Demo>, or the whole page when it has none.
+for (const p of files(`${NATIVE}/apps/example/src/pages`).filter(p => /Page\.tsx$/.test(p))) {
+  source(p);
+  const ast = parse(p);
+  const imports = ast.statements.filter(ts.isImportDeclaration).map(n => n.getText());
+  const packageIds = packages.filter(pkg => pkg.platform === 'react-native' && ast.statements.some(n => ts.isImportDeclaration(n)&&ts.isStringLiteral(n.moduleSpecifier)&&(n.moduleSpecifier.text===pkg.name||n.moduleSpecifier.text.startsWith(pkg.name+'/')))).map(pkg=>pkg.id);
+  const page = 'native-' + path.posix.basename(p,'.tsx').replace(/Page$/,'').replace(/([a-z0-9])([A-Z])/g,'$1-$2').toLowerCase();
+  let number = 0;
+  const walk = node => {
+    if ((ts.isJsxElement(node) && node.openingElement.tagName.getText() === 'Demo') || (ts.isJsxSelfClosingElement(node) && node.tagName.getText() === 'Demo')) {
+      number++;
+      const attributes = (ts.isJsxElement(node) ? node.openingElement : node).attributes.properties;
+      const attr = attributes.find(a => ts.isJsxAttribute(a)&&a.name.getText()==='title');
+      const title = attr?.initializer ? (ts.isStringLiteral(attr.initializer) ? attr.initializer.text : attr.initializer.getText()) : `Example ${number}`;
+      examples.push({id:`${page}/${number}`,title,page,packageIds,sourceId:p,startLine:ast.getLineAndCharacterOfPosition(node.getStart()).line+1,endLine:ast.getLineAndCharacterOfPosition(node.end).line+1,code:node.getText(),imports});
+    }
+    ts.forEachChild(node,walk);
+  };
+  walk(ast);
+  if (!number) examples.push({id:`${page}/page`,title:`${page} page`,page,packageIds,sourceId:p,startLine:1,endLine:sources[p].split('\n').length,code:null,imports});
+}
 for (const p of files('apps/docs/src').filter(p => /\.(tsx?|css|json)$/.test(p)&&!p.includes('/data/generated'))) source(p);
+for (const p of files(`${NATIVE}/docs`).filter(p => p.endsWith('.md'))) source(p);
 for (const p of files('docs').filter(p => p.endsWith('.md'))) source(p);
 for (const p of packages) p.exampleIds = examples.filter(x => x.packageIds.includes(p.id)).map(x=>x.id);
 const bullet = items => items.map(x => `- ${x}`).join('\n');
 const fence = (text,lang='') => `${'`'.repeat(Math.max(3,...Array.from(text.matchAll(/`+/g),m=>m[0].length+1)))}${lang}\n${text}\n${'`'.repeat(Math.max(3,...Array.from(text.matchAll(/`+/g),m=>m[0].length+1)))}`;
+const nativeDocs = files(`${NATIVE}/docs`).filter(p => p.endsWith('.md'));
+const nativeSkillBody = p => {
+  const twin = packages.find(x => x.id === 'react-' + p.id.slice('native-'.length));
+  return `# ${p.name}\n\nReact Native package of Virtari Native (snapshot ${p.version}). ${twin ? `It mirrors the web package \`${twin.name}\`: the same exports, part names, prop names, values and defaults wherever they make sense on a phone. Where the two differ, this skill and the native source win.` : 'It has no web twin; the native source is the only contract.'} Do not invent exports, props or theme keys.\n\n## Workflow\n\n1. Read [API and entry points](references/api.md) for the exact exported names and prop types. Import from \`${p.name}\`.\n2. Apply the package guidance below. [Examples](references/examples.md) are pages of the Virtari Native example app, so they need \`VirtariProvider\` above them.\n3. Read [the native conventions](references/design.md) before writing styles, motion, gestures or an overlay. Every color, space, size, radius, type size, shadow and spring comes from the theme (\`useTheme()\`), never from a literal.\n4. With MCP, call \`get_record\` with collection \`packages\`, id \`${p.id}\`, then \`read_source\` for the returned source IDs. \`list_records\` with \`platform: "react-native"\` lists every native package.\n5. Check the result in light and dark, right-to-left, with large text, with reduced motion, and in the glass surface modes. Give every pressable a role, a name and a state.\n\n## Integration rules\n\n${bullet(p.guidance)}\n\n## Known limits and mistakes to avoid\n\n${bullet(p.pitfalls.length?p.pitfalls:['Check the source contracts before adding unsupported behavior.'])}\n\nRelated package IDs: ${p.related.map(r=>'`'+r+'`').join(', ') || 'none'}. Discover their focused skills from the catalog; do not load all packages at once.\n`;
+};
 for (const p of packages) {
   const dir = path.posix.dirname(p.skill), name = path.posix.basename(dir);
-  const entrypoints = Object.keys(p.exports ?? {}).map(k => k==='.' ? p.name : p.name+k.slice(1));
-  const primaryPages = [...new Set(examples.filter(e => e.page === p.id.replace(/^react-/, '') || (p.id==='react-text' && e.page==='heading')).map(e=>e.sourceId))];
-  emit(p.skill,`---\nname: ${name}\ndescription: ${JSON.stringify(`Use when building, reviewing, or troubleshooting ${p.name}. ${p.description}`.slice(0,1024))}\n---\n\n# ${p.name}\n\nUse the existing package and its composition API. Verify the installed version against this snapshot (${p.version}); do not invent exports, class names, CSS variables, or Tailwind utilities.\n\n**In a project that has \`virtari.json\`, import this from the local target, for example \`<target>/components/<item>\`.** Every \`@virtari-packages/*\` import path below applies only to package-consumer mode, and \`virtari check\` rejects it in a source-owned project. For props, the component's \`.tsx\` file in the target is short and authoritative.\n\n## Workflow\n\n1. Read [API and entry points](references/api.md) for exact public names, CSS imports and source types. Before recreating this behavior, inspect \`virtari.json\` and the configured local target. If \`virtari list\` shows a matching registry item but it is absent locally, install that exact item with \`virtari add <item>\` and import the installed source.\n2. Apply the package guidance below; use [examples](references/examples.md) for existing compositions. Examples may require their page helpers and docs scaffolding.\n3. Read [design rules](references/design.md) before changing shape, spacing, surfaces, or interaction. Consume existing \`--vds-*\` semantic variables and exact \`vds-u-*\` utilities.\n4. For complete repository context, use MCP \`get_record\` with collection \`packages\`, id \`${p.id}\`, then \`read_source\` for the returned source IDs. Without MCP, use the source paths in the checked-out repository.\n5. Check keyboard, focus, accessible naming, disabled/error states, RTL and theme behavior applicable to the change. Preserve native form behavior and consumer event handlers.\n\n## Integration rules\n\n${bullet(p.guidance)}\n\n## Known limits and mistakes to avoid\n\n${bullet(p.pitfalls.length?p.pitfalls:['Check the source contracts before adding unsupported behavior.'])}\n\nRelated package IDs: ${p.related.map(r=>'`'+r+'`').join(', ') || 'none'}. Discover their focused skills from the catalog; do not load all packages at once.\n`);
-  emit(`${dir}/references/api.md`,`# ${p.name} API snapshot\n\nVersion: ${p.version}. Export entry points (exact package.json map):\n\n${fence(JSON.stringify(p.exports ?? {},null,2),'json')}\n\nUse CSS entry points only if they appear in this map. Foundation CSS packages export their stylesheet at the package root. Primitive imports use subpaths.\n\n## Public symbols\n\n${p.publicSymbols.length? p.publicSymbols.map(s=>`- \`${s.name}\` (${s.kind}) from \`${s.entrypoint}\`; source: \`${s.sourceId}\`.`).join('\n'):'This package has no inventoried JavaScript barrel exports; use its package export map.'}\n\n## Source type declarations\n\n${types.get(p.id).map(d=>`Source: \`${d.sourceId}\`\n\n${fence(d.code,'tsx')}`).join('\n\n')}\n\n## Source files\n\n${bullet(p.sourceIds.map(s=>'`'+s+'`'))}\n`);
+  const native = p.platform === 'react-native';
+  const primaryPages = [...new Set(examples.filter(e => native ? e.page === p.id : e.page === p.id.replace(/^react-/, '') || (p.id==='react-text' && e.page==='heading')).map(e=>e.sourceId))];
+  if (native) emit(p.skill,`---\nname: ${name}\ndescription: ${JSON.stringify(`Use when building, reviewing, or troubleshooting ${p.name} in a React Native or Expo app. ${p.description}`.slice(0,1024))}\n---\n\n${nativeSkillBody(p)}`);
+  else emit(p.skill,`---\nname: ${name}\ndescription: ${JSON.stringify(`Use when building, reviewing, or troubleshooting ${p.name}. ${p.description}`.slice(0,1024))}\n---\n\n# ${p.name}\n\nUse the existing package and its composition API. Verify the installed version against this snapshot (${p.version}); do not invent exports, class names, CSS variables, or Tailwind utilities.\n\n**In a project that has \`virtari.json\`, import this from the local target, for example \`<target>/components/<item>\`.** Every \`@virtari-packages/*\` import path below applies only to package-consumer mode, and \`virtari check\` rejects it in a source-owned project. For props, the component's \`.tsx\` file in the target is short and authoritative.\n\n## Workflow\n\n1. Read [API and entry points](references/api.md) for exact public names, CSS imports and source types. Before recreating this behavior, inspect \`virtari.json\` and the configured local target. If \`virtari list\` shows a matching registry item but it is absent locally, install that exact item with \`virtari add <item>\` and import the installed source.\n2. Apply the package guidance below; use [examples](references/examples.md) for existing compositions. Examples may require their page helpers and docs scaffolding.\n3. Read [design rules](references/design.md) before changing shape, spacing, surfaces, or interaction. Consume existing \`--vds-*\` semantic variables and exact \`vds-u-*\` utilities.\n4. For complete repository context, use MCP \`get_record\` with collection \`packages\`, id \`${p.id}\`, then \`read_source\` for the returned source IDs. Without MCP, use the source paths in the checked-out repository.\n5. Check keyboard, focus, accessible naming, disabled/error states, RTL and theme behavior applicable to the change. Preserve native form behavior and consumer event handlers.\n\n## Integration rules\n\n${bullet(p.guidance)}\n\n## Known limits and mistakes to avoid\n\n${bullet(p.pitfalls.length?p.pitfalls:['Check the source contracts before adding unsupported behavior.'])}\n\nRelated package IDs: ${p.related.map(r=>'`'+r+'`').join(', ') || 'none'}. Discover their focused skills from the catalog; do not load all packages at once.\n`);
+  emit(`${dir}/references/api.md`,`# ${p.name} API snapshot\n\nVersion: ${p.version}. Export entry points (exact package.json map):\n\n${fence(JSON.stringify(p.exports ?? {},null,2),'json')}\n\n${native?'React Native packages ship no stylesheet. Styles are objects built from the theme.':'Use CSS entry points only if they appear in this map. Foundation CSS packages export their stylesheet at the package root. Primitive imports use subpaths.'}\n\n## Public symbols\n\n${p.publicSymbols.length? p.publicSymbols.map(s=>`- \`${s.name}\` (${s.kind}) from \`${s.entrypoint}\`; source: \`${s.sourceId}\`.`).join('\n'):'This package has no inventoried JavaScript barrel exports; use its package export map.'}\n\n## Source type declarations\n\n${types.get(p.id).map(d=>`Source: \`${d.sourceId}\`\n\n${fence(d.code,'tsx')}`).join('\n\n')}\n\n## Source files\n\n${bullet(p.sourceIds.map(s=>'`'+s+'`'))}\n`);
   if(p.externalReexports.length) {
     outputs.set(`${dir}/references/api.md`,outputs.get(`${dir}/references/api.md`)+`\n## Dependency re-exports\n\nThis package also forwards dependency exports. Explicit local exports take precedence over export-star names. Read [dependency names](external-exports.md) only when selecting a forwarded symbol.\n`);
     emit(`${dir}/references/external-exports.md`,p.externalReexports.map(e=>`## ${e.module} ${e.version}\n\nForwarded by \`${e.entrypoint}\`; ${e.symbolCount} dependency names. MCP source ID: \`${e.symbolsSourceId}\`.\n\n${fence(sources[e.symbolsSourceId],'json')}`).join('\n\n'));
   }
   const exampleLinks = primaryPages.map(s => {const dest=`examples/${path.posix.basename(s)}.md`; emit(`${dir}/references/${dest}`,`# Original documentation page\n\nSource ID: \`${s}\`. This is source context, not a standalone app. Preserve required state/helpers; replace documentation wrappers with application layout.\n\n${fence(sources[s],'tsx')}\n`); return `- [${path.posix.basename(s)}](${dest})`;});
   emit(`${dir}/references/examples.md`,`# Existing examples\n\n${exampleLinks.join('\n') || 'No dedicated page matches this package. Use the catalog-linked examples below and retrieve their full source via MCP or the repository.'}\n\nAll documentation sections importing this package (some demonstrate another package):\n\n${bullet(examples.filter(e=>e.packageIds.includes(p.id)).map(e=>`\`${e.id}\` — ${e.title}; source \`${e.sourceId}\` lines ${e.startLine}–${e.endLine}.`))}\n\nMCP: \`get_record({collection:"examples",id:"<example ID>"})\`; then \`read_source\` for full page context. A section fragment may reference imports, state, helper components, assets, docs CSS or shared page scaffolding.\n`);
-  const designDocs=['docs/design-language.md','docs/surface-styles.md','docs/color-system.md','docs/nested-surfaces.md','docs/radius-audit.md','docs/component-quality.md','docs/source-registry.md'].filter(exists);
+  const designDocs=native?nativeDocs:['docs/design-language.md','docs/surface-styles.md','docs/color-system.md','docs/nested-surfaces.md','docs/radius-audit.md','docs/component-quality.md','docs/source-registry.md'].filter(exists);
   emit(`${dir}/references/design.md`,`# Shared design contracts\n\nRead only the contract relevant to your change:\n\n${designDocs.map(s=>`- [${path.posix.basename(s)}](${path.posix.basename(s)})`).join('\n')}\n`);
   for(const s of designDocs) emit(`${dir}/references/${path.posix.basename(s)}`,read(s));
 }
@@ -208,11 +277,78 @@ for (const s of sections) {
     emit(`${dir}/references/classes.md`,`# Exact base classes\n\nImport the owning stylesheet: accessibility helpers use core; vds-u-* classes use utilities. Responsive versions apply only to vds-u-* classes.\n\n| Class | Category | Declarations |\n| --- | --- | --- |\n${utilities.filter(u=>!u.breakpoint).map(u=>`| \`${u.className}\` | ${u.category} | ${u.declarations.map(d=>'`'+d.property+': '+d.value+'`').join('; ')} |`).join('\n')}\n`);
   }
 }
+// Derived collections. Rule tables are read from every Markdown document that marks one.
+const ruleDocuments = Object.keys(sources).filter(p => p.endsWith('.md') && (p.startsWith('docs/') || p.startsWith(`${NATIVE}/docs/`))).sort().map(p => [p, sources[p]]);
+const ruleRecords = readRuleTables(ruleDocuments, CHECK_RULES);
+unique(ruleRecords, 'rule');
+for (const id of Object.keys(CHECK_RULES)) if (!ruleRecords.some(r => r.id === id)) throw new Error(`Checker rule ${id} is missing from the rule table in docs/design-rules.md`);
+const optionalSource = p => exists(p) ? sources[source(p)] : null;
+const modes = buildModes(authoredModes, tokens, optionalSource(`${NATIVE}/packages/native-tokens/src/createTheme.ts`));
+const motion = buildMotion(authoredMotion, tokens, optionalSource(`${NATIVE}/packages/native-tokens/src/generated.ts`));
+const iconExports = Object.keys(sources).find(p => /^ai\/dependencies\/tabler-icons-react-exports\.json$/.test(p));
+const icons = buildIcons(iconExports ? JSON.parse(sources[iconExports]) : null);
+const charts = buildCharts(packages, tokens);
+const tokenNames = new Set(tokens.map(t => t.name)), utilityNames = new Set(utilities.map(u => u.id));
+const byPlatform = platform => packages.filter(p => p.platform === platform);
+const table = (head, rows) => `| ${head.join(' | ')} |\n| ${head.map(() => '---').join(' | ')} |\n${rows.map(r => `| ${r.map(c => String(c).replaceAll('|', '\\|')).join(' | ')} |`).join('\n')}`;
+const ruleTable = area => { const rows = ruleRecords.filter(r => r.area === area); return rows.length ? table(['ID', 'Fails on', 'Do instead', 'Checked by'], rows.map(r => [r.id, r.failsOn, r.doInstead, r.checkedBy])) : 'No rule table for this area is in the repository yet.'; };
+// Blocks an authored skill can place with {{name}}, so lists never go stale by hand.
+const blocks = {
+  'react-packages': byPlatform('react').map(p => `- \`virtari-${p.id}\`: ${p.description}`).join('\n'),
+  'native-packages': byPlatform('react-native').map(p => `- \`virtari-${p.id}\`: ${p.description}`).join('\n') || 'No Virtari Native package is in this snapshot.',
+  'chart-packages': packages.filter(p => /chart/.test(p.id)).map(p => `- \`virtari-${p.id}\` (${p.platform}): ${p.description}`).join('\n') || 'No chart package is in this snapshot. Do not draw charts by hand; the chart color roles below are all that exists so far.',
+  'chart-colors': charts.filter(c => c.kind === 'color' && /chart-\d+$/.test(c.name)).map(c => `\`${c.name}\``).join(', '),
+  'rules:react': ruleTable('react'),
+  'rules:react-native': ruleTable('react-native'),
+  'rules:design-file': ruleTable('design-file'),
+  'surface-modes': table(['Mode', 'Separates by', 'Use for', 'Never'], modes.map(m => [`\`${m.id}\``, m.separatesBy, m.useFor, m.never])),
+  'springs': table(['Spring', 'Use for', 'Web', 'React Native'], motion.filter(m => m.kind === 'spring').map(m => [m.name.slice('--vds-spring-'.length), m.use, `\`${m.name}\` with \`${m.pairWith}\``, m.reactNative ? `\`${m.reactNative}\`` : 'not available'])),
+};
+const skillMeta = new Map();
+for (const p of packages) skillMeta.set(`virtari-${p.id}`, { area: p.platform === 'react-native' ? 'react-native' : 'react', kind: 'package', packageId: p.id });
+for (const s of sections) skillMeta.set(`virtari-foundation-${s.id}`, { area: s.area ?? 'react', kind: 'foundation', sectionId: s.id });
+for (const skill of authoredSkills) {
+  if (!/^virtari-[a-z0-9-]+$/.test(skill.id) || skillMeta.has(skill.id)) throw new Error(`Invalid or duplicate authored skill ${skill.id}`);
+  if (!['design-file', 'react', 'react-native', 'all'].includes(skill.area)) throw new Error(`Authored skill ${skill.id} needs an area`);
+  if ((skill.requires ?? []).some(p => !exists(p))) continue;
+  const base = `ai/authoring/skills/${skill.id}`, referenceIds = [];
+  if (!exists(`${base}/SKILL.md`)) throw new Error(`Missing ${base}/SKILL.md`);
+  for (const file of files(base)) {
+    const content = read(file).replace(/\{\{([a-z:-]+)\}\}/g, (match, key) => { if (!(key in blocks)) throw new Error(`${file} uses unknown block ${match}`); return blocks[key]; });
+    if (file.endsWith('.md')) assertRealNames(file, content, tokenNames, utilityNames);
+    const target = `ai/skills/${skill.id}/${file.slice(base.length + 1)}`;
+    emit(target, content);
+    if (!target.endsWith('/SKILL.md')) { sources[target] = content; referenceIds.push(target); }
+  }
+  skillMeta.set(skill.id, { area: skill.area, kind: 'workflow', referenceIds });
+}
+const has = id => skillMeta.has(id);
+const areaRows = [
+  ['React or plain web code', 'this skill, from "Discover before implementation" on', '`virtari check` with no findings'],
+  ...(has('virtari-design-file') ? [['The Virtari design file (the canvas)', '`virtari-design-file`', '`design.audit` with no high finding, and no overlap']] : []),
+  ...(has('virtari-react-native') ? [['React Native or Expo code', '`virtari-react-native`', 'typecheck, tests and the native rules']] : []),
+];
+const workflowLines = [
+  has('virtari-react-new-project') && '- `virtari-react-new-project`: start a new application on Virtari, from `virtari init` to the first checked screen.',
+  has('virtari-react-screens') && '- `virtari-react-screens`: build a whole screen (application shell, form, dashboard, table, settings, sign-in) from layout primitives without overlap.',
+  has('virtari-react-review') && '- `virtari-react-review`: review or repair existing interface against the rules.',
+  has('virtari-design-to-code') && '- `virtari-design-to-code`: turn a frame of the design file into React or React Native code.',
+].filter(Boolean);
 const routerDir='ai/skills/virtari-design-system';
-emit(`${routerDir}/SKILL.md`,`---\nname: virtari-design-system\ndescription: Use when starting, implementing, or reviewing any UI in a Virtari project; discovers existing components before composing or creating UI with Virtari tokens and utilities.\n---\n\n# Work with Virtari\n\n## Discover before implementation\n\n1. Read \`virtari.json\`. Treat its \`target\` as the authoritative application source. Import \`<target>/styles/index.css\` once at the application entry (core and tokens), and \`<target>/styles/utilities/index.css\` there too when \`vds-u-*\` classes are used. Import components from \`<target>/components/<item>\`.\n2. Search that target for an existing component and inspect its public exports. Also search the registry with \`virtari list\`; with MCP, call \`list_records\` for packages, examples, tokens, and utilities, then \`get_record\` for candidates.\n3. If the registry contains the component but the target does not, run \`virtari add <item>\`. Import the installed editable source. Do not reproduce an available component with raw markup or application-local CSS.\n4. Read \`virtari-foundation-design-rules/references/source.md\` once per task. It holds the lookup tables for spacing, size, shape, color, elevation and motion, and the layout rules that prevent overlapping components. Look values up; never estimate them.\n5. Read the focused package skill from [the discovery index](references/index.md). Use \`read_source\` only when types, behavior, or complete example context are needed.\n\n## Compose when no component exists\n\nStart with semantic HTML and installed Virtari primitives. Prefer Main, Section, Container, Stack, Cluster, Row, Col, Grid, Header, Nav, and existing controls before adding a reusable abstraction. Use exact \`vds-u-*\` utilities from the utility inventory; there is no arbitrary-value or Tailwind parser.\n\nCreate a reusable component only when the composition needs a stable API. Follow the local package structure: \`Component.tsx\`, \`Component.tokens.css\`, \`Component.css\`, and \`index.ts\`. Use a \`vds-<component>\` namespace, native semantics, accessible names, keyboard behavior, visible focus, RTL-safe logical properties, and consumer event-handler composition.\n\nA component token file consumes existing semantic \`--vds-*\` variables. Do not declare new custom properties by default, copy raw colors, spacing, radius, shadow, typography, or motion values, or invent utility classes. When no existing token expresses a reusable need, update the authoritative Virtari token source as a design-system change before using it in application code.\n\n## Verify\n\nRun \`virtari check\` after every UI change and fix every finding before reporting the work as done. It fails on raw colors and lengths, invented tokens and utilities, Tailwind classes, raw form elements, out-of-flow positioning, physical left/right properties, \`!important\`, removed focus outlines and unnamed controls. Do not add a \`virtari-allow\` exception to make it pass without asking the person.\n\nAdapt complete examples with their state and imports; documentation sections are not application shells. Check responsive layout, surfaces, nested radius, text/icon alignment, focus, keyboard, form serialization, disabled/error states, RTL, themes, reduced motion, and high contrast. Match the installed registry revision and documented limitations.\n`);
-emit(`${routerDir}/references/index.md`,`# Discovery index\n\nThese paths are relative to the installed skill bundle root. Load the focused skill that matches the task; do not load every package at once.\n\n## Packages\n\n${packages.map(p=>`- \`virtari-${p.id}/SKILL.md\` — ${p.description}`).join('\n')}\n\n## Foundations\n\n${sections.map(s=>`- \`${path.posix.relative('ai/skills',s.skill)}\` — ${s.description}`).join('\n')}\n`);
-const sourceRecords = Object.keys(sources).sort().map(id=>({id,sha256:hash(sources[id]),bytes:Buffer.byteLength(sources[id]),kind:id.split('.').pop()}));
-const catalog = {schemaVersion:1,packages,sections,tokens,utilities,examples,sources:sourceRecords};
+skillMeta.set('virtari-design-system', { area: 'all', kind: 'router' });
+emit(`${routerDir}/SKILL.md`,`---\nname: virtari-design-system\ndescription: Use when starting, implementing, or reviewing any UI in a Virtari project, in React, in React Native or in the Virtari design file; routes to the right area, then discovers existing components before composing or creating UI with Virtari tokens and utilities.\n---\n\n# Work with Virtari\n\n## Pick the area first\n\nInterface gets made in ${areaRows.length === 1 ? 'one place' : `${areaRows.length} places`}. Each has its own rules and its own check, and work is not done until that check passes.\n\n${table(['You are working in', 'Start with', 'Done when'], areaRows)}\n\nComponent names, variant names and values, token roles and the surface modes are the same everywhere, so a decision made in one area carries to the others. Never mix areas: no CSS variables in React Native, no hand-typed values on the canvas.\n${workflowLines.length ? `\nTask skills for React:\n\n${workflowLines.join('\n')}\n` : ''}\n## Discover before implementation\n\n1. Read \`virtari.json\`. Treat its \`target\` as the authoritative application source. Import \`<target>/styles/index.css\` once at the application entry (core and tokens), and \`<target>/styles/utilities/index.css\` there too when \`vds-u-*\` classes are used. Import components from \`<target>/components/<item>\`.\n2. Search that target for an existing component and inspect its public exports. Also search the registry with \`virtari list\`; with MCP, call \`list_records\` for packages, examples, tokens, and utilities, then \`get_record\` for candidates.\n3. If the registry contains the component but the target does not, run \`virtari add <item>\`. Import the installed editable source. Do not reproduce an available component with raw markup or application-local CSS.\n4. Read \`virtari-foundation-design-rules/references/source.md\` once per task. It holds the lookup tables for spacing, size, shape, color, elevation and motion, and the layout rules that prevent overlapping components. Look values up; never estimate them.\n5. Read the focused package skill from [the discovery index](references/index.md). Use \`read_source\` only when types, behavior, or complete example context are needed.\n\n## Compose when no component exists\n\nStart with semantic HTML and installed Virtari primitives. Prefer Main, Section, Container, Stack, Cluster, Row, Col, Grid, Header, Nav, and existing controls before adding a reusable abstraction. Use exact \`vds-u-*\` utilities from the utility inventory; there is no arbitrary-value or Tailwind parser.\n\nCreate a reusable component only when the composition needs a stable API. Follow the local package structure: \`Component.tsx\`, \`Component.tokens.css\`, \`Component.css\`, and \`index.ts\`. Use a \`vds-<component>\` namespace, native semantics, accessible names, keyboard behavior, visible focus, RTL-safe logical properties, and consumer event-handler composition.\n\nA component token file consumes existing semantic \`--vds-*\` variables. Do not declare new custom properties by default, copy raw colors, spacing, radius, shadow, typography, or motion values, or invent utility classes. When no existing token expresses a reusable need, update the authoritative Virtari token source as a design-system change before using it in application code.\n\n## Verify\n\nRun \`virtari check\` after every UI change and fix every finding before reporting the work as done. It fails on raw colors and lengths, invented tokens and utilities, Tailwind classes, raw form elements, out-of-flow positioning, physical left/right properties, \`!important\`, removed focus outlines and unnamed controls. Do not add a \`virtari-allow\` exception to make it pass without asking the person.\n\nAdapt complete examples with their state and imports; documentation sections are not application shells. Check responsive layout, surfaces, nested radius, text/icon alignment, focus, keyboard, form serialization, disabled/error states, RTL, themes, reduced motion, and high contrast. Match the installed registry revision and documented limitations.\n`);
+const workflowSkills = [...skillMeta].filter(([, meta]) => meta.kind === 'workflow');
+const indexGroup = (title, list) => list.length ? `## ${title}\n\n${list.map(p=>`- \`virtari-${p.id}/SKILL.md\` — ${p.description}`).join('\n')}\n\n` : '';
+emit(`${routerDir}/references/index.md`,`# Discovery index\n\nThese paths are relative to the installed skill bundle root. Load the focused skill that matches the task; do not load every package at once.\n\n${workflowSkills.length ? `## Task and area skills\n\n${workflowSkills.map(([id, meta]) => `- \`${id}/SKILL.md\` (${meta.area})`).join('\n')}\n\n` : ''}${indexGroup('React packages', byPlatform('react'))}${indexGroup('Web foundation packages', byPlatform('web'))}${indexGroup('React Native packages', byPlatform('react-native'))}## Foundations\n\n${sections.map(s=>`- \`${path.posix.relative('ai/skills',s.skill)}\` — ${s.description}`).join('\n')}\n`);
+const sourceRecords = () => Object.keys(sources).sort().map(id=>({id,sha256:hash(sources[id]),bytes:Buffer.byteLength(sources[id]),kind:id.split('.').pop()}));
+const skillRecords = [...outputs].filter(([p]) => /^ai\/skills\/[^/]+\/SKILL\.md$/.test(p)).map(([p, content]) => {
+  const id = p.split('/')[2], front = content.match(/^---\nname: ([^\n]+)\ndescription: (.+)\n---\n/);
+  if (!front || front[1] !== id || !skillMeta.has(id)) throw new Error(`Skill ${p} has invalid metadata`);
+  const description = front[2].startsWith('"') ? JSON.parse(front[2]) : front[2];
+  return { id, name: id, description, ...skillMeta.get(id), path: p, body: content.slice(front[0].length).trim() };
+}).sort((a, b) => a.id.localeCompare(b.id, 'en'));
+emit('ai/skills/index.json', skillRecords.map(({ id, area, kind, description }) => ({ name: id, area, kind, description })));
+const catalog = {schemaVersion:1,packages,sections,tokens,utilities,examples,sources:sourceRecords(),rules:ruleRecords,modes,motion,icons,charts,skills:skillRecords};
 for (const [key, records] of Object.entries(catalog)) if(Array.isArray(records)) unique(records,key);
 emit('ai/catalog.json',catalog);
 emit('ai/sources.json',Object.fromEntries(Object.entries(sources).sort(([a],[b])=>a.localeCompare(b,'en'))));
@@ -243,4 +379,5 @@ for(const p of previous) if(!outputs.has(p)&&exists(p)) {
 if(check) {if(!exists(manifestPath)||read(manifestPath)!==json([...outputs.keys()].sort())) stale.push(manifestPath);}
 else fs.writeFileSync(path.join(root,manifestPath),json([...outputs.keys()].sort()));
 if(stale.length) throw new Error(`Generated AI files are stale. Run pnpm ai:build.\n${stale.slice(0,20).join('\n')}`);
-console.log(`AI catalog ${check?'verified':'generated'}: ${packages.length} packages, ${sections.length} sections, ${tokens.length} declarations, ${utilities.length} classes, ${examples.length} examples, ${sourceRecords.length} sources.`);
+console.log(`AI catalog ${check?'verified':'generated'}: ${packages.length} packages, ${sections.length} sections, ${tokens.length} declarations, ${utilities.length} classes, ${examples.length} examples, ${catalog.sources.length} sources, ${ruleRecords.length} rules, ${modes.length} surface modes, ${motion.length} motion roles, ${icons.length} icons, ${charts.length} chart records, ${skillRecords.length} skills.`);
+for (const warning of [...new Set(warnings)]) console.warn(`warning: ${warning}`);

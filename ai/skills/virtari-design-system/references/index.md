@@ -2,11 +2,19 @@
 
 These paths are relative to the installed skill bundle root. Load the focused skill that matches the task; do not load every package at once.
 
-## Packages
+## Task and area skills
 
-- `virtari-cli/SKILL.md` — Source-first CLI that installs editable Virtari React and CSS files with transitive dependencies, conflict protection, diffing, and health checks.
-- `virtari-color-engine/SKILL.md` — Framework-agnostic OKLCH scale generation, brand-aware neutral recommendations, accent harmony suggestions, WCAG contrast selection and portable Virtari theme export.
-- `virtari-core/SKILL.md` — Global CSS reset, cascade ordering, base typography, focus, native scrolling and visually hidden helpers.
+- `virtari-design-file/SKILL.md` (design-file)
+- `virtari-design-file-components/SKILL.md` (design-file)
+- `virtari-design-to-code/SKILL.md` (all)
+- `virtari-react-new-project/SKILL.md` (react)
+- `virtari-react-screens/SKILL.md` (react)
+- `virtari-react-review/SKILL.md` (react)
+- `virtari-react-theming/SKILL.md` (react)
+- `virtari-charts/SKILL.md` (all)
+
+## React packages
+
 - `virtari-primitives/SKILL.md` — Headless React behavior primitives underlying Virtari components, exposed through explicit package subpaths.
 - `virtari-react-accordion/SKILL.md` — Single or multiple disclosure groups, semantic heading triggers, and a data-driven FAQ wrapper.
 - `virtari-react-alert/SKILL.md` — Compose inline information, success, warning and error messages with icon, title, description and optional dismissal.
@@ -75,6 +83,12 @@ These paths are relative to the installed skill bundle root. Load the focused sk
 - `virtari-react-tree-view/SKILL.md` — Hierarchical item display with controlled expansion and optional single/multiple selection; current keyboard behavior is limited.
 - `virtari-react-visually-hidden/SKILL.md` — Keep short accessible text in the accessibility tree while visually hiding it with the shared core utility.
 - `virtari-react-yoopta-editor/SKILL.md` — Yoopta block editor with Virtari chrome and plugins, distinct document state and extension exports.
+
+## Web foundation packages
+
+- `virtari-cli/SKILL.md` — Source-first CLI that installs editable Virtari React and CSS files with transitive dependencies, conflict protection, diffing, and health checks.
+- `virtari-color-engine/SKILL.md` — Framework-agnostic OKLCH scale generation, brand-aware neutral recommendations, accent harmony suggestions, WCAG contrast selection and portable Virtari theme export.
+- `virtari-core/SKILL.md` — Global CSS reset, cascade ordering, base typography, focus, native scrolling and visually hidden helpers.
 - `virtari-tokens/SKILL.md` — CSS design tokens with theme, surface, radius, spacing, layout, typography and motion roles.
 - `virtari-utilities/SKILL.md` — Finite generated vds-u-* CSS classes for layout, spacing, sizing, positioning, overflow and z-index.
 - `virtari-utils/SKILL.md` — JavaScript and React helpers for class joining, refs, native reset, direction and platform-aware shortcuts.

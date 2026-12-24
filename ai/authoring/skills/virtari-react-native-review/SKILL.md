@@ -1,0 +1,53 @@
+---
+name: virtari-react-native-review
+description: Use when reviewing, auditing or repairing React Native or Expo interface built with Virtari Native, or when components overlap, clip, ignore dark mode, break in right-to-left or feel wrong under the finger; a search list for the mistakes plus the checks that need a running app.
+---
+
+# Review a Virtari Native interface
+
+## 1. Find the mistakes that can be found in text
+
+Run `node scripts/virtari-native-check.mjs --no-allow` in the project first, or with the MCP server pass the files to `check_code` with `platform: "react-native"` and `ignoreExceptions: true`. It reports every rule below with the file, the line and the fix. Where the checker is not installed, run these searches over the application source (not over `node_modules` or the Virtari Native packages). Each hit is a finding unless the line is inside a component's `.tokens.ts` file.
+
+| Search for | Finding | Replace with |
+| --- | --- | --- |
+| `#` followed by 3 to 8 hex digits, `rgb(`, `rgba(`, `hsl(` | raw color | a role on `theme.color` |
+| `padding`, `margin`, `gap`, `top`, `bottom` followed by a number | raw spacing | `theme.space[n]` or a `theme.spacing` role |
+| `fontSize:` or `lineHeight:` followed by a number | raw type | `theme.type(size, weight)` or the `Text` props |
+| `borderRadius:` followed by a number | raw radius | `theme.radius.<role>` |
+| `shadowColor`, `elevation:` followed by a number | hand-made shadow | `Surface`, or `theme.elevation` |
+| `TouchableOpacity`, `TouchableHighlight`, `Pressable` imported from `react-native` | pressable without Virtari feedback | `Pressable` from `@virtari-packages/native-primitives`, or a Virtari component |
+| `marginLeft`, `marginRight`, `paddingLeft`, `paddingRight`, `left:`, `right:`, `textAlign: "left"` | breaks right-to-left | `marginStart`, `paddingEnd`, `start`, `end`, and no fixed text alignment |
+| `position: "absolute"` | content taken out of the flow | a row or column with `gap`; an overlay part for anything that floats |
+| `height:` on a view that contains text | text will clip when it grows | `minHeight` |
+| `allowFontScaling={false}`, `maxFontSizeMultiplier` | blocks large text | remove it and let the layout grow |
+| `withTiming(` or `withSpring(` with literal numbers, `duration:` followed by a number | raw motion | `springTo`, `fadeTo` and the theme's durations |
+| `BlurView`, `expo-blur` | hand-made glass | `Surface`, with `glass` set on the provider |
+| `<Text` imported from `react-native` | text without the theme's type and color | `Text` or `Heading` from `@virtari-packages/native-text` |
+| a `Pressable` or icon button without `accessibilityLabel` and without visible text | unnamed control | add the label through a prop |
+
+{{rules:react-native}}
+
+## 2. Check with the app running
+
+| Setting | What must hold |
+| --- | --- |
+| Dark, and dark OLED | every surface and text changes; nothing stays light |
+| Right-to-left | rows mirror, chevrons and progress point the other way, swipe gestures follow |
+| Largest text size | nothing clips or overlaps; rows grow taller |
+| Reduced motion | nothing slides or bounces; fades may remain |
+| The app's surface style, and glass with reduced transparency on | surfaces still separate from the background, text stays readable |
+| Small phone and tablet | no sideways scroll, no content under the notch or home indicator, a readable column width on the tablet |
+| Keyboard open | the focused field and the primary action are visible |
+| Screen reader | every control announces a role, a name and its state, in a sensible order |
+
+## 3. Repair order
+
+1. Layout: remove absolute positioning and fixed heights, rebuild with rows, columns and `gap`.
+2. Pressables and text: replace with the Virtari parts, which fixes feedback, target size and type at once.
+3. Values: replace each literal with the theme role. Choose by meaning, not by which number matches.
+4. Accessibility names and states.
+
+## Report
+
+Say how many findings of each kind were found and fixed, what remains and why, which settings were looked at on which device or simulator, and what could not be run. Never report a visual check that was not made.
