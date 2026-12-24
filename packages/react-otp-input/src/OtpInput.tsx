@@ -1,4 +1,5 @@
-import { cn, useComposedRefs, useFormReset } from "@virtari-packages/utils";
+import { cn, useComposedRefs, useFormReset, useFailedCheckShake } from "@virtari-packages/utils";
+import { useDigitFill } from "./useDigitFill";
 import {
   forwardRef,
   useState,
@@ -7,6 +8,7 @@ import {
   useId,
   useMemo,
   useRef,
+  type CSSProperties,
   type ClipboardEvent,
   type HTMLAttributes,
   type HTMLInputAutoCompleteAttribute,
@@ -37,6 +39,8 @@ export interface OtpInputProps
   disabled?: boolean;
   readOnly?: boolean;
   invalid?: boolean;
+  /** The code was accepted: the cells turn to the success color one after another. */
+  valid?: boolean;
   autoFocus?: boolean;
   /** Emits a hidden input with the completed code for native form submits. */
   name?: string;
@@ -101,6 +105,7 @@ export const OtpInput = forwardRef<HTMLDivElement, OtpInputProps>(function OtpIn
   disabled = false,
   readOnly = false,
   invalid,
+  valid = false,
   autoFocus = false,
   name,
   required,
@@ -136,6 +141,9 @@ export const OtpInput = forwardRef<HTMLDivElement, OtpInputProps>(function OtpIn
     [value, type, length, normalizeDigits],
   );
   const slots = Array.from({ length }, (_, i) => sanitizedValue[i] ?? "");
+
+  useFailedCheckShake(rootRef);
+  useDigitFill(rootRef, sanitizedValue);
 
   useEffect(() => {
     if (sanitizedValue.length < length) lastCompletedValue.current = null;
@@ -264,6 +272,7 @@ export const OtpInput = forwardRef<HTMLDivElement, OtpInputProps>(function OtpIn
       data-size={size ?? inputSize ?? "md"}
       data-readonly={readOnly || undefined}
       data-complete={sanitizedValue.length === length || undefined}
+      data-valid={(valid && !disabled) || undefined}
       dir={dir}
       {...rootProps}
       onKeyDown={(event) => {
@@ -278,44 +287,46 @@ export const OtpInput = forwardRef<HTMLDivElement, OtpInputProps>(function OtpIn
       }}
     >
       {slots.map((char, i) => (
-        <input
-          key={i}
-          ref={(el) => {
-            inputRefs.current[i] = el;
-          }}
-          type="text"
-          inputMode={type === "numeric" ? "numeric" : "text"}
-          autoComplete={i === 0 ? autoComplete : "off"}
-          autoCapitalize={type === "numeric" ? "none" : "characters"}
-          autoCorrect="off"
-          spellCheck={false}
-          pattern={type === "numeric" ? "[0-9]*" : undefined}
-          maxLength={i === 0 ? length : 1}
-          value={char}
-          required={required}
-          form={form}
-          disabled={disabled}
-          readOnly={readOnly}
-          aria-invalid={resolvedInvalid}
-          aria-label={`${accessibleLabel}, character ${i + 1} of ${length}`}
-          aria-describedby={ariaDescribedBy}
-          aria-errormessage={ariaErrorMessage}
-          autoFocus={autoFocus && i === 0}
-          enterKeyHint={i === length - 1 ? "done" : "next"}
-          className="vds-otp-input__slot"
-          data-filled={char ? "" : undefined}
-          data-mask={mask || undefined}
-          onInput={(e) => {
-            // React skips onChange when the same character is retyped.
-            if (char && e.currentTarget.value === char && !disabled && !readOnly) {
-              focusSlot(Math.min(i + 1, length - 1));
-            }
-          }}
-          onChange={(e) => handleChange(i, e.target.value)}
-          onFocus={(e) => {
-            if (selectOnFocus) e.target.select();
-          }}
-        />
+        <span key={i} className="vds-otp-input__cell" style={{ "--_otp-index": i } as CSSProperties}>
+          <input
+            ref={(el) => {
+              inputRefs.current[i] = el;
+            }}
+            type="text"
+            inputMode={type === "numeric" ? "numeric" : "text"}
+            autoComplete={i === 0 ? autoComplete : "off"}
+            autoCapitalize={type === "numeric" ? "none" : "characters"}
+            autoCorrect="off"
+            spellCheck={false}
+            pattern={type === "numeric" ? "[0-9]*" : undefined}
+            maxLength={i === 0 ? length : 1}
+            value={char}
+            required={required}
+            form={form}
+            disabled={disabled}
+            readOnly={readOnly}
+            aria-invalid={resolvedInvalid}
+            aria-label={`${accessibleLabel}, character ${i + 1} of ${length}`}
+            aria-describedby={ariaDescribedBy}
+            aria-errormessage={ariaErrorMessage}
+            autoFocus={autoFocus && i === 0}
+            enterKeyHint={i === length - 1 ? "done" : "next"}
+            className="vds-otp-input__slot"
+            data-filled={char ? "" : undefined}
+            data-mask={mask || undefined}
+            onInput={(e) => {
+              // React skips onChange when the same character is retyped.
+              if (char && e.currentTarget.value === char && !disabled && !readOnly) {
+                focusSlot(Math.min(i + 1, length - 1));
+              }
+            }}
+            onChange={(e) => handleChange(i, e.target.value)}
+            onFocus={(e) => {
+              if (selectOnFocus) e.target.select();
+            }}
+          />
+          <span className="vds-otp-input__digit" data-mask={mask || undefined} aria-hidden="true" />
+        </span>
       ))}
       {name ? (
         <input type="hidden" name={name} form={form} disabled={disabled} value={sanitizedValue} readOnly />

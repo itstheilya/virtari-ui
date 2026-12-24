@@ -41,3 +41,4 @@ service-account*.json
 # workflow rebuilds before publishing, so it never belongs in git.
 packages/*/dist
 apps/mcp/dist
+apps/docs/dist-lab

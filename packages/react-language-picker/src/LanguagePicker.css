@@ -332,6 +332,15 @@
     display: inline-flex;
     align-items: center;
     color: var(--vds-color-icon-primary, var(--vds-color-primary-solid, #6366f1));
+    transition:
+      opacity var(--vds-duration-fast, 100ms) var(--vds-ease-out, ease-out),
+      scale var(--vds-spring-press-duration, 200ms) var(--vds-spring-press, ease-out);
+
+    @starting-style {
+      opacity: 0;
+      scale: 0.5;
+    }
+    @media (prefers-reduced-motion: reduce) { transition: none; }
   }
 
   .vds-language-picker-drawer-empty {

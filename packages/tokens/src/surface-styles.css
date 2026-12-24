@@ -5,6 +5,9 @@
     --_vds-surface-bordered: 0;
     --_vds-field-strong: 0;
     --_vds-surface-glass: 0;
+    /* Compresses whatever is behind glass towards the theme's own lightness, so
+       text on it keeps its contrast over any content. */
+    --vds-glass-tone: contrast(0.35) brightness(1.4);
     --vds-surface-backdrop: none;
     --vds-overlay-backdrop: none;
     --vds-surface-rim: 0 0 0 0 transparent;
@@ -48,8 +51,8 @@
   [data-surface-style="glass"] {
     --_vds-surface-bordered: 0;
     --_vds-surface-glass: 1;
-    --vds-surface-backdrop: blur(16px) saturate(1.6);
-    --vds-overlay-backdrop: blur(24px) saturate(1.7);
+    --vds-surface-backdrop: blur(16px) saturate(1.8) var(--vds-glass-tone);
+    --vds-overlay-backdrop: blur(24px) saturate(1.8) var(--vds-glass-tone);
     --vds-surface-rim:
       inset 0 1px 0 0 rgb(255 255 255 / 0.28),
       inset 0 0 0 1px rgb(255 255 255 / 0.1),
@@ -58,6 +61,8 @@
     --vds-overlay-shadow: var(--vds-surface-rim), var(--vds-shadow-lg);
     --vds-field-shadow: 0 0 0 0 transparent;
   }
+  [data-theme="light"] { --vds-glass-tone: contrast(0.35) brightness(1.4); }
+  [data-theme="dark"], [data-theme="dark-oled"] { --vds-glass-tone: contrast(0.35) brightness(0.3); }
   [data-field-tone="strong"] { --_vds-field-strong: 1; }
   [data-field-tone="default"] { --_vds-field-strong: 0; }
 
@@ -73,7 +78,7 @@
     --vds-field-border: color-mix(in oklch, var(--vds-color-neutral-a6) calc(var(--_vds-surface-bordered) * 100%), transparent);
     --vds-field-border-hover: color-mix(in oklch, var(--vds-color-neutral-a8) calc(var(--_vds-surface-bordered) * 100%), transparent);
   }
-  /* No blur, or the user asked for less transparency or more contrast: solid fills. */
+  /* No blur, or a preference for less transparency or more contrast: solid fills. */
   @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
     [data-surface-style="glass"] { --_vds-surface-glass: 0; }
   }

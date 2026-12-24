@@ -156,6 +156,7 @@ export function SettingsDrawer({
               <SegmentedControlItem value="bordered">{locale === "fa" ? "بوردر" : "Bordered"}</SegmentedControlItem>
               <SegmentedControlItem value="tonal">{locale === "fa" ? "بدون بوردر" : "Tonal"}</SegmentedControlItem>
               <SegmentedControlItem value="elevated">{locale === "fa" ? "سایه" : "Shadow"}</SegmentedControlItem>
+              <SegmentedControlItem value="glass">{locale === "fa" ? "شیشه" : "Glass"}</SegmentedControlItem>
             </SegmentedControl>
           </Section>
 

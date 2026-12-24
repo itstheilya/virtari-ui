@@ -1,4 +1,4 @@
-import { cn, useComposedRefs } from "@virtari-packages/utils";
+import { cn, useComposedRefs, useLiquidPress } from "@virtari-packages/utils";
 import { useRef } from "react";
 import { useNestedCardRadius } from "./useNestedCardRadius";
 import type { Ref } from "react";
@@ -24,6 +24,8 @@ export function Card({
   const localRef = useRef<HTMLDivElement>(null);
   const composedRef = useComposedRefs(ref, localRef);
   useNestedCardRadius(localRef);
+  // A card holds content, so it is lit and pressed but never pulled.
+  useLiquidPress(localRef, { pull: false, disabled: !interactive });
   return (
     <div
       ref={composedRef}

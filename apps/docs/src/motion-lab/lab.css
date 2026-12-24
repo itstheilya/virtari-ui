@@ -22,3 +22,11 @@
 .lab-caption h3 { font-size: 15px; font-weight: 600; }
 .lab-caption p { font-size: 14px; }
 .lab-caption .lab-spec { font-size: 13px; color: var(--vds-color-text-muted); }
+/* The docs shell locks page scrolling; the lab is a plain page. */
+html:has(.lab), body:has(.lab) { block-size: auto; overflow: visible; }
+.lab-switch { position: fixed; z-index: 60; inset-block-end: 16px; inset-inline: 0; margin-inline: auto; inline-size: max-content; border-radius: 999px; box-shadow: var(--vds-shadow-lg); background: var(--vds-color-bg); }
+.lab-status { margin-block: 20px 0; padding: 16px 20px; border-radius: 16px; background: var(--vds-color-surface-container-low); font-size: 15px; }
+.lab-status h2 { font-size: 16px; font-weight: 600; }
+.lab-status ul { margin: 8px 0 0; padding-inline-start: 20px; list-style: disc; display: grid; gap: 4px; }
+.lab-status p { margin: 0; }
+.lab-loading { padding: 40vh 20px 0; text-align: center; color: var(--vds-color-text-muted); }

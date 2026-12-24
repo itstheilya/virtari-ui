@@ -1,4 +1,4 @@
-import { cn, useComposedRefs, useFormReset } from "@virtari-packages/utils";
+import { cn, useComposedRefs, useFormReset, useTravelingHighlight } from "@virtari-packages/utils";
 import * as PopoverPrimitive from "@virtari-packages/primitives/popover";
 import {
   Chip,
@@ -591,6 +591,14 @@ export function ComboboxOptions({
   maxHeight = 280,
 }: ComboboxOptionsProps) {
   const { filteredItems, virtualized, loading } = useComboboxContext();
+  const highlightRef = useTravelingHighlight('[data-highlighted="true"]', "--combobox-item-bg-highlighted");
+  // This mounts as the panel opens. Rows that mount later, while filtering or
+  // scrolling, must appear at once.
+  const [entering, setEntering] = useState(true);
+  useEffect(() => {
+    const timer = window.setTimeout(() => setEntering(false), 400);
+    return () => window.clearTimeout(timer);
+  }, []);
 
   if (loading || filteredItems.length === 0) return null;
 
@@ -601,13 +609,17 @@ export function ComboboxOptions({
         estimateSize={estimateSize}
         maxHeight={maxHeight}
         renderItem={children}
+        highlightRef={highlightRef}
+        entering={entering}
       />
     );
   }
 
   return (
     <div
+      ref={highlightRef}
       className="vds-combobox-options"
+      data-entering={entering || undefined}
       style={{ maxBlockSize: maxHeight, overflowY: "auto" }}
     >
       {filteredItems.map((item, index) => children(item, index))}
@@ -620,6 +632,8 @@ interface VirtualOptionsProps {
   estimateSize: number;
   maxHeight: number | string;
   renderItem: (item: ComboboxItemData, index: number) => ReactNode;
+  highlightRef: Ref<HTMLDivElement>;
+  entering: boolean;
 }
 
 function VirtualOptions({
@@ -627,8 +641,11 @@ function VirtualOptions({
   estimateSize,
   maxHeight,
   renderItem,
+  highlightRef,
+  entering,
 }: VirtualOptionsProps) {
   const scrollRef = useRef<HTMLDivElement | null>(null);
+  const setRef = useComposedRefs(scrollRef, highlightRef);
   const virtualizer = useComboboxVirtualizer({
     count: items.length,
     scrollRef,
@@ -647,8 +664,9 @@ function VirtualOptions({
 
   return (
     <div
-      ref={scrollRef}
+      ref={setRef}
       className="vds-combobox-options"
+      data-entering={entering || undefined}
       style={{ maxBlockSize: maxHeight, overflowY: "auto", position: "relative" }}
     >
       <div style={{ blockSize: totalSize, position: "relative" }}>

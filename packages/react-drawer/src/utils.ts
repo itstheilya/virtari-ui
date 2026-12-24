@@ -1,3 +1,8 @@
+import { SPRINGS, prefersReducedMotion, stepSpring } from "@virtari-packages/utils";
+
+/* A dismissed drawer leaves a little faster than one that settles, and never bounces. */
+const RELEASE_CLOSE = { omega: 20, zeta: 1 };
+
 export type Direction = "top" | "bottom" | "left" | "right";
 
 export type DrawerSizeMode = "adaptive" | "full" | "fixed";
@@ -346,6 +351,41 @@ export function applyRubberband(openPx: number, drawerSize: number): number {
     return -rubberband(-openPx, drawerSize);
   }
   return openPx;
+}
+
+/**
+ * The motion after a release: a spring that starts at the speed the drawer was
+ * let go with, sampled as a linear() easing so the browser runs it. `velocity`
+ * is in px per ms, positive while opening. Null when there is nothing to
+ * animate; the caller then keeps its default timing.
+ */
+export function getReleaseTiming(
+  from: number,
+  to: number,
+  velocity: number,
+  { closing, fullSize }: { closing: boolean; fullSize: number },
+): { ms: number; ease: string } | null {
+  const distance = to - from;
+  if (Math.abs(distance) < 1 || prefersReducedMotion()) return null;
+  if (!CSS.supports("transition-timing-function", "linear(0, 1)")) return null;
+
+  const spring = { x: 0, v: clamp((velocity * 1000) / distance, -4, 40) };
+  const config = closing ? RELEASE_CLOSE : SPRINGS.settle;
+  const maxMs = closing ? 280 : 560;
+  // Past fully open there is no more drawer, only a gap at the screen edge.
+  const stopsAtTarget = closing || (distance > 0 && to >= fullSize - 1);
+  const points = [0];
+  const step = 20;
+  for (let ms = step; ms <= maxMs; ms += step) {
+    const moving = stepSpring(spring, 1, config, step / 1000);
+    points.push(stopsAtTarget ? Math.min(spring.x, 1) : spring.x);
+    if (!moving || (stopsAtTarget && spring.x >= 1)) break;
+  }
+  points[points.length - 1] = 1;
+  return {
+    ms: (points.length - 1) * step,
+    ease: `linear(${points.map((point) => Number(point.toFixed(3))).join(", ")})`,
+  };
 }
 
 export function getBackgroundTransformOrigin(direction: Direction, rtl = false): string {

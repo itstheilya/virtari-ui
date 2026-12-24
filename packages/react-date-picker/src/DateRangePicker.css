@@ -114,7 +114,12 @@
     box-shadow: var(--date-picker-content-shadow);
     padding: var(--date-picker-content-padding);
     overflow: hidden;
-    animation: vds-fade-in var(--date-picker-content-transition-duration) var(--date-picker-content-transition-easing);
+    -webkit-backdrop-filter: var(--vds-overlay-backdrop, none);
+    backdrop-filter: var(--vds-overlay-backdrop, none);
+    transform-origin: var(--vds-popover-content-transform-origin, 50% 0);
+    animation:
+      vds-date-picker-open var(--vds-spring-settle-duration, 300ms) var(--vds-spring-settle, ease-out),
+      vds-date-picker-show 160ms var(--date-picker-content-transition-easing);
   }
 
   .vds-date-range-picker-content[data-size="2xs"],
@@ -172,7 +177,8 @@
   }
 
   .vds-date-range-picker-content[data-state="closed"] {
-    animation: vds-fade-out calc(var(--date-picker-content-transition-duration) * 0.5) var(--date-picker-content-transition-easing);
+    animation: vds-date-picker-close 130ms var(--vds-ease-in-out, ease-in-out) forwards;
+    @media (prefers-reduced-motion: reduce) { animation-duration: 0s; }
   }
 
   .vds-date-range-picker-content:focus-visible {
@@ -348,6 +354,9 @@
     .vds-date-range-picker-error-body {
     opacity: 1;
     transform: translateY(0);
+    transition:
+      opacity var(--vds-duration-normal, 200ms) var(--vds-ease-out, ease-out),
+      transform var(--vds-spring-settle-duration, 300ms) var(--vds-spring-settle, ease-out);
   }
 
   @media (max-width: 42rem) {

@@ -70,7 +70,8 @@ export interface DragConfig {
   dragHandleOnly: boolean;
   onDragStart: () => void;
   onDragMove: (sizePx: number) => void;
-  onDragEnd: (target: SettleTarget) => void;
+  /** `velocity` in px per ms, positive while opening. */
+  onDragEnd: (target: SettleTarget, velocity: number) => void;
   getContentEl: () => HTMLElement | null;
   getHeaderEl?: () => HTMLElement | null;
   getHandleEl: () => HTMLElement | null;
@@ -296,6 +297,10 @@ export function useDrawerDrag(config: DragConfig) {
 
     if (!state.dragging) {
       state.dragging = true;
+      // Caught while it was still moving: follow from where it is now, not from
+      // where it was when the pointer went down.
+      const live = resolvedConfig.getCurrentSize();
+      if (Math.abs(live - state.startSize) > 0.5) state.startSize = live - sizeDelta;
       resolvedConfig.onDragStart();
     }
 
@@ -343,6 +348,7 @@ export function useDrawerDrag(config: DragConfig) {
         fromMinimized
           ? { kind: "minimized" }
           : { kind: "snap", index: startSnapIndex },
+        0,
       );
       return;
     }
@@ -372,7 +378,7 @@ export function useDrawerDrag(config: DragConfig) {
       fromMinimized,
       target,
     });
-    resolvedConfig.onDragEnd(target);
+    resolvedConfig.onDragEnd(target, velocity);
   }, [computeVelocity, recordSample, reset]);
 
   const bindMouseListeners = useCallback(() => {

@@ -5,6 +5,7 @@ import TravelSection from "./sections/TravelSection";
 import SurfacesSection from "./sections/SurfacesSection";
 import ControlsSection from "./sections/ControlsSection";
 import FeedbackSection from "./sections/FeedbackSection";
+import { Status } from "./Status";
 
 const SECTIONS = [
   { id: "press", title: "Press", note: "Buttons, chips, cards and anything a finger lands on.", body: PressSection },
@@ -48,6 +49,7 @@ export function MotionLab() {
         </div>
       </header>
       <main>
+        {!only && <Status />}
         {SECTIONS.filter((s) => !only || s.id === only).map(({ id, title, note, body: Body }) => (
           <section key={id} id={id} className="lab-section">
             <h2>{title}</h2>

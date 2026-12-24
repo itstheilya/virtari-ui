@@ -15,6 +15,7 @@ import {
   useCallback,
   useId,
   useMemo,
+  useState,
   type KeyboardEvent,
   type MouseEvent,
   type ReactNode,
@@ -225,6 +226,9 @@ function CountryTrigger({
 }) {
   const { open, setOpen, listId, inputRef, triggerRef } = useComboboxContext();
   const entry = countriesByCode[country];
+  // The first country is simply there; every later one lands in its place.
+  const [shown, setShown] = useState({ country, landing: false });
+  if (shown.country !== country) setShown({ country, landing: true });
 
   const setRef = useCallback(
     (el: HTMLButtonElement | null) => {
@@ -278,11 +282,13 @@ function CountryTrigger({
           : (
             <>
               <Flag
+                key={country}
+                data-landing={shown.landing || undefined}
                 code={country}
                 size={size === "2xs" || size === "xs" ? "xs" : "sm"}
                 className="vds-phone-input-flag"
               />
-              <span className="vds-phone-input-dial">
+              <span key={`dial-${country}`} className="vds-phone-input-dial" data-landing={shown.landing || undefined}>
                 <bdi dir="ltr">{entry?.dialCode}</bdi>
               </span>
               <svg

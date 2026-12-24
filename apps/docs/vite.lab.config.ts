@@ -5,10 +5,15 @@ import base from "./vite.config";
 export default mergeConfig(base, {
   // Several people edit components while testing here; reload by hand.
   server: { hmr: false },
+  base: "./",
+  publicDir: false,
   build: {
     outDir: "dist-lab",
-    assetsInlineLimit: 100_000_000,
     cssCodeSplit: false,
-    rollupOptions: { input: "motion-lab.html", output: { codeSplitting: false } },
+    chunkSizeWarningLimit: 8000,
+    rollupOptions: {
+      input: "motion-lab.html",
+      output: { codeSplitting: { groups: [{ name: "flags", test: /react-flag\/src\/generated/ }] } },
+    },
   },
 });

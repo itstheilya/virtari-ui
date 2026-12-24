@@ -61,6 +61,9 @@ export function Progress({
   const animatedValue =
     animated === true ? "pulse" : animated === false ? undefined : animated;
 
+  const max = props.max && props.max > 0 ? props.max : 100;
+  const percent = value == null ? 0 : Math.min(100, Math.max(0, (value / max) * 100));
+
   return (
     <ProgressPrimitive.Root
       ref={ref}
@@ -76,7 +79,7 @@ export function Progress({
     >
       <ProgressPrimitive.Indicator
         className="vds-progress-indicator"
-        style={{ inlineSize: `${percent}%` }}
+        style={{ "--_progress": `${percent}%` } as CSSProperties}
       />
       {showLabel && isDeterminate && (
         <span className="vds-progress-label" aria-hidden>

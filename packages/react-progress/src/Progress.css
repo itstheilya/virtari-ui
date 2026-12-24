@@ -14,15 +14,22 @@
   }
 
   /* ── Indicator (solid — default) ── */
+  /* A full-length bar that slides in under the clipped track, so a new value
+     costs no layout. The easing never passes its target: neither the value nor
+     100% is ever overshot. */
   .vds-progress-indicator {
     block-size: 100%;
-    inline-size: 0%;
+    inline-size: 100%;
+    translate: calc(var(--_progress, 0%) - 100%) 0;
     background-color: var(--progress-fill-color);
     border-radius: inherit;
     transition:
-      inline-size var(--progress-transition-duration) var(--progress-transition-easing),
-      background-color var(--vds-duration-normal, 200ms) var(--progress-transition-easing);
-    will-change: inline-size;
+      translate var(--progress-transition-duration) var(--progress-transition-easing),
+      background-color var(--vds-duration-normal, 200ms) var(--vds-ease-out, ease-out);
+    will-change: translate;
+  }
+  .vds-progress-indicator:dir(rtl) {
+    translate: calc(100% - var(--_progress, 0%)) 0;
   }
 
   /* ── Variant: gradient ── */
@@ -52,9 +59,13 @@
 
   /* ── Indeterminate (data-state driven by the progress primitive) ── */
   .vds-progress[data-state="indeterminate"] .vds-progress-indicator {
-    inline-size: 40% !important;
+    inline-size: 40%;
+    transition: none;
     animation: vds-progress-indeterminate calc(var(--progress-animation-duration) * 1.1) var(--vds-ease-in-out, cubic-bezier(0.4, 0, 0.2, 1)) infinite;
     border-radius: var(--progress-radius);
+  }
+  .vds-progress[data-state="indeterminate"] .vds-progress-indicator:dir(rtl) {
+    animation-direction: reverse;
   }
 
   /* ── Animation: pulse ── */
@@ -106,6 +117,20 @@
     display: none;
   }
 
+  /* ── Reduced motion ── nothing travels. Unknown progress is a full bar that
+     breathes, so it reads as "working" and not as a value of 40%. */
+  @media (prefers-reduced-motion: reduce) {
+    .vds-progress[data-animated],
+    .vds-progress[data-variant] .vds-progress-indicator,
+    .vds-progress[data-animated] .vds-progress-indicator {
+      animation: none;
+    }
+    .vds-progress[data-state="indeterminate"] .vds-progress-indicator {
+      inline-size: 100%;
+      translate: none;
+      animation: vds-progress-breathe 2.4s ease-in-out infinite !important;
+    }
+  }
 }
 
 /* ── Keyframes ── */
@@ -116,9 +141,14 @@
 }
 
 @keyframes vds-progress-indeterminate {
-  0%   { margin-inline-start: -60%; }
-  60%  { margin-inline-start: 100%; }
-  100% { margin-inline-start: 100%; }
+  /* In lengths of the bar itself, which is 40% of the track. */
+  from { translate: -110% 0; }
+  to   { translate: 260% 0; }
+}
+
+@keyframes vds-progress-breathe {
+  0%, 100% { opacity: 0.35; }
+  50%      { opacity: 0.8; }
 }
 
 @keyframes vds-progress-pulse {

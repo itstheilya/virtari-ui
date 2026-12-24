@@ -41,6 +41,11 @@
     /* ── Motion ── */
     --accordion-transition-duration: var(--vds-duration-normal, 200ms);
     --accordion-transition-easing:   var(--vds-ease-out, cubic-bezier(0, 0, 0.2, 1));
+    /* Panel height: a spring on the way in, shorter and flat on the way out. */
+    --accordion-expand-duration:   var(--vds-spring-slide-duration, 530ms);
+    --accordion-expand-easing:     var(--vds-spring-slide, cubic-bezier(0.22, 1, 0.36, 1));
+    --accordion-collapse-duration: var(--vds-spring-quick-duration, 250ms);
+    --accordion-collapse-easing:   var(--vds-spring-quick, cubic-bezier(0.22, 1, 0.36, 1));
 
     /* ── Focus ──
      * `--accordion-focus-ring-offset` goes negative in every variant that

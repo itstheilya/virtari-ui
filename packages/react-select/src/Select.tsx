@@ -1,5 +1,5 @@
 import { createContext, useContext, forwardRef, useRef } from "react";
-import { cn, useDirection, useComposedRefs } from "@virtari-packages/utils";
+import { cn, useDirection, useComposedRefs, useTravelingHighlight } from "@virtari-packages/utils";
 import type { ComponentRef, MouseEvent, ReactNode, Ref } from "react";
 import * as SelectPrimitive from "@virtari-packages/primitives/select";
 import { DirectionProvider } from "@virtari-packages/primitives/direction";
@@ -130,6 +130,7 @@ export const SelectContent = forwardRef<ComponentRef<typeof SelectPrimitive.Cont
   size = "md",
   ...props
 }, ref) {
+  const viewportRef = useTravelingHighlight("[data-highlighted]", "--select-item-bg-highlighted");
   return (
     <SelectPrimitive.Portal>
       <SelectPrimitive.Content
@@ -141,7 +142,7 @@ export const SelectContent = forwardRef<ComponentRef<typeof SelectPrimitive.Cont
         sideOffset={4}
         {...props}
       >
-        <SelectPrimitive.Viewport className="vds-select-viewport">
+        <SelectPrimitive.Viewport ref={viewportRef} className="vds-select-viewport">
           {children}
         </SelectPrimitive.Viewport>
       </SelectPrimitive.Content>

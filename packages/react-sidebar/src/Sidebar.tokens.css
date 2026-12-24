@@ -46,6 +46,8 @@
 
     /* Surfaces */
     --sidebar-background: var(--vds-surface-bg, var(--vds-color-surface-container-low, #ffffff));
+    /* Only the default surface is see-through under the glass style. */
+    --sidebar-backdrop: var(--vds-surface-backdrop, none);
     --sidebar-text-color: var(--vds-color-text, #111827);
     --sidebar-border-color: var(--vds-surface-border, var(--vds-color-border-muted, #e5e7eb));
     --sidebar-border-inline: 1px solid var(--sidebar-border-color);
@@ -54,8 +56,8 @@
     --sidebar-rail-padding-inline: var(--vds-space-2, 0.5rem);
 
     /* Motion */
-    --sidebar-transition-duration: var(--vds-duration-base, 200ms);
-    --sidebar-transition-easing:   var(--vds-ease-out, cubic-bezier(0, 0, 0.2, 1));
+    --sidebar-transition-duration: var(--vds-spring-settle-duration, 300ms);
+    --sidebar-transition-easing:   var(--vds-spring-settle, cubic-bezier(0, 0, 0.2, 1));
 
     /* Z-index — below Header (30-32) so Header overlays it when they stack */
     --sidebar-z: 20;
@@ -103,6 +105,8 @@
   .vds-sidebar[data-background="surface"] { --sidebar-background: var(--vds-color-surface-container-low, #ffffff); }
   .vds-sidebar[data-background="subtle"]  { --sidebar-background: var(--vds-color-bg-subtle, #f9fafb); }
   .vds-sidebar[data-background="muted"]   { --sidebar-background: var(--vds-color-bg-muted, #f3f4f6); }
+
+  .vds-sidebar[data-background] { --sidebar-backdrop: none; }
 
   /* ─────────────────────────────────────────────
    * 5. Bordered — the side-adjacent divider between sidebar and content

@@ -11,6 +11,10 @@ const listeners = new Set<Listener>();
 let defaultDuration = DEFAULT_DURATION;
 let maxToasts = Infinity;
 
+/* Mounted toasts leave with an animation: each registers how to start it. */
+const closers = new Map<string, () => void>();
+const closing = new Set<string>();
+
 export function createToastId(): string {
   return `vds-toast-${++counter}-${Date.now().toString(36)}`;
 }
@@ -55,6 +59,7 @@ export const toastStore = {
 
   add(opts: ToastOptions): string {
     const id = opts.id ?? createToastId();
+    closing.delete(id);
     const type = opts.type ?? "default";
     const toast: ToastData = {
       id,
@@ -116,12 +121,40 @@ export const toastStore = {
     commit(next);
   },
 
+  registerCloser(id: string, close: () => void): () => void {
+    closers.set(id, close);
+    return () => {
+      if (closers.get(id) === close) closers.delete(id);
+    };
+  },
+
+  markClosing(id: string): void {
+    closing.add(id);
+  },
+
+  isClosing(id: string): boolean {
+    return closing.has(id);
+  },
+
+  /** Plays the exit when the toast is on screen, otherwise removes it at once. */
+  close(id: string): void {
+    const close = closers.get(id);
+    if (close) close();
+    else toastStore.remove(id);
+  },
+
+  closeAll(): void {
+    for (const { id } of snapshot) toastStore.close(id);
+  },
+
   remove(id: string): void {
+    closing.delete(id);
     const next = snapshot.filter((t) => t.id !== id);
     if (next.length !== snapshot.length) commit(next);
   },
 
   removeAll(): void {
+    closing.clear();
     if (snapshot.length === 0) return;
     commit([]);
   },

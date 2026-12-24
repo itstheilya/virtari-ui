@@ -1,6 +1,8 @@
+import { useFailedCheckShake } from "@virtari-packages/react-fieldset";
 import { cn, useComposedRefs, useFormReset } from "@virtari-packages/utils";
 import { forwardRef, useCallback, useEffect, useRef, useState } from "react";
 import type { Ref } from "react";
+import { useDigitRoll } from "./useDigitRoll";
 
 function isPrintable(e: KeyboardEvent): boolean {
   return e.key.length === 1 && !e.ctrlKey && !e.metaKey && !e.altKey;
@@ -85,7 +87,10 @@ export const NumberInput = forwardRef<HTMLInputElement, NumberInputProps>(functi
   const ariaInvalid = props["aria-invalid"];
   const resolvedInvalid = invalid ?? (ariaInvalid !== undefined && ariaInvalid !== false && ariaInvalid !== "false");
   const inputRef = useRef<HTMLInputElement>(null);
+  const layerRef = useRef<HTMLSpanElement>(null);
   const mergedRef = useComposedRefs(inputRef, ref);
+  useFailedCheckShake(inputRef, ".vds-number-input");
+  const roll = useDigitRoll(inputRef, layerRef, text);
   const lastKeyAt = useRef(0);
   const lastPulseAt = useRef(0);
   const clamp = useCallback((number: number) => {
@@ -101,10 +106,11 @@ export const NumberInput = forwardRef<HTMLInputElement, NumberInputProps>(functi
     const start = parseNumber(inputRef.current?.value ?? text) ?? 0;
     const amount = Number.isFinite(step) && step > 0 ? step : 1;
     const next = Number((start + direction * amount).toPrecision(15));
+    roll(direction);
     commit(String(clamp(next)));
   };
-  const live = useRef({ disabled, readOnly, step, wheelSnap, clamp, commit });
-  live.current = { disabled, readOnly, step, wheelSnap, clamp, commit };
+  const live = useRef({ disabled, readOnly, step, wheelSnap, clamp, commit, roll });
+  live.current = { disabled, readOnly, step, wheelSnap, clamp, commit, roll };
   useEffect(() => {
     const el = inputRef.current;
     if (!el || !wheelEnabled) return;
@@ -116,6 +122,7 @@ export const NumberInput = forwardRef<HTMLInputElement, NumberInputProps>(functi
       const start = parseNumber(el.value) ?? 0;
       let next = start + (event.deltaY < 0 ? amount : -amount);
       if (p.wheelSnap) next = Math.round(next / amount) * amount;
+      p.roll(event.deltaY < 0 ? 1 : -1);
       p.commit(String(p.clamp(Number(next.toPrecision(15)))));
     };
     el.addEventListener("wheel", wheel, { passive: false });
@@ -157,7 +164,7 @@ export const NumberInput = forwardRef<HTMLInputElement, NumberInputProps>(functi
     onChange={(event) => {
       if (disabled || readOnly) return;
       const raw = event.target.value;
-      if (/^[+-]?(?:\d*\.?\d*)(?:[eE][+-]?\d*)?$/.test(raw)) commit(raw);
+      if (/^[+-]?(?:\d*\.?\d*)(?:[eE][+-]?\d*)?$/.test(raw)) { roll(0); commit(raw); }
     }}
     onBlur={(event) => {
       if (!disabled && !readOnly) {
@@ -181,6 +188,7 @@ export const NumberInput = forwardRef<HTMLInputElement, NumberInputProps>(functi
     data-readonly={readOnly || undefined} data-wheel={wheelEnabled || undefined}>
     {stepper === "inline" ? button(-1, "dec", <IconMinus aria-hidden />) : null}
     {field}
+    <span key="digits" ref={layerRef} className="vds-number-input__digits" aria-hidden="true" />
     {stepper === "inline" ? button(1, "inc", <IconPlus aria-hidden />) : <div className="vds-number-input__steppers">
       {button(1, "up", <IconChevronUp aria-hidden />)}
       {button(-1, "down", <IconChevronDown aria-hidden />)}

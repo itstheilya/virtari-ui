@@ -161,6 +161,7 @@
     transition:
       background-color var(--calendar-transition-duration) var(--calendar-transition-easing),
       color var(--calendar-transition-duration) var(--calendar-transition-easing),
+      scale var(--vds-spring-press-duration, 300ms) var(--vds-spring-press, ease-out),
       box-shadow 180ms ease-out;
     @media (prefers-reduced-motion: reduce) {
       transition-duration: 0s;
@@ -215,6 +216,35 @@
   .vds-calendar-month {
     min-inline-size: 0;
   }
+
+  /* ── Turning the page: the new month comes from the side it lies on ── */
+  .vds-calendar-months[data-turn] {
+    --_turn: 1;
+    position: relative;
+
+    &[data-turn="previous"] { --_turn: -1; }
+    &:dir(rtl) { --_turn: -1; }
+    &[data-turn="previous"]:dir(rtl) { --_turn: 1; }
+
+    & > .vds-calendar-month {
+      animation:
+        vds-calendar-month-in var(--vds-spring-settle-duration, 300ms) var(--vds-spring-settle, ease-out),
+        vds-calendar-month-show 200ms var(--vds-ease-out, ease-out);
+      @media (prefers-reduced-motion: reduce) { animation-duration: 0s; }
+    }
+
+    & > .vds-calendar-month[data-leaving] {
+      position: absolute;
+      inset-block-start: 0;
+      inset-inline: 0;
+      pointer-events: none;
+      animation: vds-calendar-month-out 140ms var(--vds-ease-in-out, ease-in-out) forwards;
+    }
+  }
+
+  @keyframes vds-calendar-month-in { from { translate: calc(var(--_turn) * 2rem) 0; } }
+  @keyframes vds-calendar-month-show { from { opacity: 0; } }
+  @keyframes vds-calendar-month-out { to { translate: calc(var(--_turn) * -1.5rem) 0; opacity: 0; } }
 
   .vds-calendar-month-caption {
     padding-block-end: var(--vds-space-2, 0.5rem);
@@ -438,10 +468,17 @@
     transition:
       background-color var(--calendar-transition-duration) var(--calendar-transition-easing),
       color var(--calendar-transition-duration) var(--calendar-transition-easing),
+      scale var(--vds-spring-press-duration, 300ms) var(--vds-spring-press, ease-out),
       box-shadow 180ms ease-out;
     @media (prefers-reduced-motion: reduce) {
       transition-duration: 0s;
     }
+  }
+
+  .vds-calendar-nav:active:not(:disabled),
+  .vds-calendar-cell:active:not([data-disabled]):not([data-unavailable]) {
+    scale: 0.88;
+    @media (prefers-reduced-motion: reduce) { scale: 1; }
   }
 
   .vds-calendar-cell[hidden] {

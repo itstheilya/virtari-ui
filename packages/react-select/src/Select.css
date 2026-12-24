@@ -35,7 +35,7 @@
       border-color var(--select-trigger-transition-duration) var(--select-trigger-transition-easing),
       box-shadow 180ms ease-out,
       color var(--select-trigger-transition-duration) var(--select-trigger-transition-easing),
-      scale 140ms var(--select-trigger-transition-easing);
+      scale var(--vds-spring-press-duration, 140ms) var(--vds-spring-press, ease-out);
     @media (prefers-reduced-motion: reduce) {
       transition-duration: 0s;
     }
@@ -114,7 +114,7 @@
     inline-size: 0.875rem;
     justify-content: center;
     transition:
-      transform var(--select-trigger-transition-duration) var(--select-trigger-transition-easing),
+      transform var(--vds-spring-slide-duration, 200ms) var(--vds-spring-slide, ease-out),
       opacity var(--select-trigger-transition-duration) var(--select-trigger-transition-easing);
   }
 
@@ -193,23 +193,86 @@
     max-block-size: var(--vds-select-content-available-height, 80vh);
     z-index: var(--select-content-z-index);
     background-color: var(--select-content-bg);
+    -webkit-backdrop-filter: var(--vds-overlay-backdrop, none);
+    backdrop-filter: var(--vds-overlay-backdrop, none);
     border: var(--select-content-border-width) solid var(--select-content-border-color);
     border-radius: var(--select-content-radius);
     box-shadow: var(--select-content-shadow);
     overflow: hidden;
-    animation: vds-fade-in var(--select-content-transition-duration) var(--select-content-transition-easing);
+    transform-origin: var(--vds-select-content-transform-origin, center);
+    transition:
+      opacity var(--select-content-fade-duration) var(--select-content-transition-easing-out),
+      scale var(--select-content-transition-duration) var(--select-content-transition-easing);
   }
 
   .vds-select-content[data-state="closed"] {
-    animation: vds-fade-out var(--select-content-transition-duration-out) var(--select-content-transition-easing-out);
+    opacity: 0;
+    transition-duration: var(--select-content-transition-duration-out);
+    animation: vds-select-exit var(--select-content-transition-duration-out);
   }
 
-  .vds-select-content[data-side="bottom"] {
-    animation: vds-slide-in-from-top var(--select-content-transition-duration) var(--select-content-transition-easing);
+  @keyframes vds-select-exit {
+    to { visibility: visible; }
   }
 
-  .vds-select-content[data-side="top"] {
-    animation: vds-slide-in-from-bottom var(--select-content-transition-duration) var(--select-content-transition-easing);
+  @starting-style {
+    .vds-select-content { opacity: 0; }
+    /* Only a panel hung below or above its trigger grows: the item-aligned one
+       measures its rows as it opens, so it must not be scaled. */
+    .vds-select-content[data-position="popper"] { scale: var(--select-content-enter-scale); }
+  }
+
+  @keyframes vds-select-item-in {
+    from { opacity: 0; filter: blur(4px); }
+  }
+
+  /* Order in the stagger. It stops growing at the seventh row, so a long list
+     is ready as soon as a short one. A group passes its own place on. */
+  .vds-select-content[data-position="popper"] :is(.vds-select-viewport, [role="group"]) > * {
+    --_select-order: 6;
+
+    &:nth-child(1) { --_select-order: 0; }
+    &:nth-child(2) { --_select-order: 1; }
+    &:nth-child(3) { --_select-order: 2; }
+    &:nth-child(4) { --_select-order: 3; }
+    &:nth-child(5) { --_select-order: 4; }
+    &:nth-child(6) { --_select-order: 5; }
+
+    &[role="group"] { --_select-group-order: var(--_select-order); }
+
+    &:not([role="group"]) {
+      animation: vds-select-item-in calc(var(--vds-duration-fast, 100ms) * 1.6) var(--vds-ease-swift, ease-out) backwards;
+      animation-delay: calc(
+        var(--vds-duration-fast, 100ms) *
+        (0.3 + 0.14 * min(var(--_select-group-order, 0) + var(--_select-order), 6))
+      );
+    }
+  }
+
+  /* One highlight that travels between rows; see useTravelingHighlight. */
+  .vds-select-viewport { isolation: isolate; }
+
+  .vds-select-viewport::before {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    top: 0;
+    left: 0;
+    inline-size: var(--_highlight-w, 0);
+    block-size: var(--_highlight-h, 0);
+    translate: var(--_highlight-x, 0) var(--_highlight-y, 0);
+    border-radius: var(--_highlight-radius, 0);
+    background-color: var(--_highlight-bg, transparent);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity var(--vds-duration-fast, 100ms) ease-out;
+  }
+
+  .vds-select-viewport[data-highlight]::before { opacity: 1; }
+  .vds-select-viewport[data-highlight="travel"]::before {
+    transition:
+      opacity var(--vds-duration-fast, 100ms) ease-out,
+      translate var(--vds-spring-quick-duration, 250ms) var(--vds-spring-quick, ease-out);
   }
 
   .vds-select-viewport {
@@ -253,6 +316,10 @@
 
   .vds-select-item[data-highlighted] {
     background-color: var(--select-item-bg-highlighted);
+  }
+
+  .vds-select-viewport[data-highlight] .vds-select-item[data-highlighted] {
+    background-color: transparent;
   }
 
   .vds-select-item[data-disabled] {
@@ -304,6 +371,7 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .vds-select-content, .vds-select-spinner > svg { animation: none !important; }
+  .vds-select-spinner > svg { animation: none !important; }
   .vds-select-trigger:active { scale: 1 !important; }
+  .vds-select-content { scale: 1 !important; }
 }

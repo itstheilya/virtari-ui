@@ -35,7 +35,8 @@
     transition:
       background-color var(--badge-transition-duration) var(--badge-transition-easing),
       border-color     var(--badge-transition-duration) var(--badge-transition-easing),
-      color            var(--badge-transition-duration) var(--badge-transition-easing);
+      color            var(--badge-transition-duration) var(--badge-transition-easing),
+      scale            var(--vds-spring-press-duration, 300ms) var(--vds-spring-press, ease-out);
   }
 
   /* ── Interactive state (button/anchor render) ── */
@@ -49,6 +50,10 @@
     background-color: var(--badge-bg-hover);
   }
 
+  .vds-badge:is([data-interactive="true"], a[href], button:enabled):active:not(:has(.vds-badge-close:active)) {
+    scale: 0.95;
+  }
+
   .vds-badge[data-interactive="true"]:focus-visible,
   .vds-badge:is(a, button):focus-visible {
     outline: var(--badge-focus-ring-width) solid var(--badge-focus-ring-color);
@@ -59,6 +64,41 @@
   .vds-badge-label {
     min-inline-size: 0;
     overflow-wrap: anywhere;
+  }
+
+  /* A new count rolls in while the old one, kept only as generated content,
+     leaves the other way. */
+  .vds-badge-label[data-roll] {
+    position: relative;
+    --_badge-roll: 0.7em;
+  }
+  .vds-badge-label[data-roll="down"] { --_badge-roll: -0.7em; }
+
+  .vds-badge-count {
+    display: inline-block;
+    animation:
+      vds-badge-count-in var(--vds-spring-slide-duration, 300ms) var(--vds-spring-slide, ease-out),
+      vds-badge-count-show var(--vds-duration-normal, 200ms) var(--vds-ease-out, ease-out);
+  }
+
+  .vds-badge-label[data-roll]::after {
+    content: attr(data-from);
+    content: attr(data-from) / "";
+    position: absolute;
+    inset: 0;
+    display: flex;
+    justify-content: center;
+    white-space: nowrap;
+    pointer-events: none;
+    opacity: 0;
+    animation: vds-badge-count-out var(--vds-duration-normal, 200ms) var(--vds-ease-out, ease-out);
+  }
+
+  @keyframes vds-badge-count-in { from { translate: 0 var(--_badge-roll); } }
+  @keyframes vds-badge-count-show { from { opacity: 0; filter: blur(2px); } }
+  @keyframes vds-badge-count-out {
+    from { opacity: 1; }
+    to { opacity: 0; translate: 0 calc(-1 * var(--_badge-roll)); filter: blur(2px); }
   }
 
   .vds-badge-section {
@@ -149,6 +189,9 @@
   @media (prefers-reduced-motion: reduce) {
     .vds-badge,
     .vds-badge-close { transition: none; }
+    .vds-badge:is([data-interactive="true"], a[href], button:enabled):active:not(:has(.vds-badge-close:active)) { scale: 1; }
+    .vds-badge-count,
+    .vds-badge-label[data-roll]::after { animation: none; }
   }
 
   @media (forced-colors: active) {

@@ -18,6 +18,8 @@
     padding-block-end: calc(var(--bottom-nav-padding-block) + var(--bottom-nav-safe-area));
 
     background-color: var(--bottom-nav-background);
+    -webkit-backdrop-filter: var(--vds-surface-backdrop, none);
+    backdrop-filter: var(--vds-surface-backdrop, none);
     border-block-start: var(--bottom-nav-border-block-start-width) solid var(--bottom-nav-border-color);
     border-radius: var(--bottom-nav-radius);
     box-shadow: var(--bottom-nav-shadow);
@@ -67,6 +69,9 @@
   /* Keyboard focus keeps the bar on screen so the focused item is never hidden. */
   .vds-bottom-nav[data-hidden="true"]:not(:has(:focus-visible)) {
     transform: translateY(var(--bottom-nav-hide-translate));
+    /* Leaving is quicker than coming back. */
+    --bottom-nav-transition-duration: var(--vds-duration-normal, 200ms);
+    --bottom-nav-transition-easing: var(--vds-ease-out, cubic-bezier(0, 0, 0.2, 1));
   }
 
   /* ─────────────────────────────────────────────
@@ -98,7 +103,19 @@
     transition:
       color var(--item-transition-duration) var(--item-transition-easing),
       background-color var(--item-transition-duration) var(--item-transition-easing),
-      transform var(--item-transition-duration) var(--item-transition-easing);
+      transform var(--vds-spring-press-duration, 300ms) var(--vds-spring-press, ease-out);
+  }
+
+  /* Sideways drags the selection; the page still scrolls up and down. */
+  .vds-bottom-nav[data-touch-drag] .vds-bottom-nav__item[data-active="true"] {
+    touch-action: pan-y;
+  }
+  .vds-bottom-nav[data-dragging] .vds-bottom-nav__item {
+    cursor: grabbing;
+  }
+  /* The indicator rises under the press, so what it carries does not shrink. */
+  .vds-bottom-nav[data-animated-indicator="true"] .vds-bottom-nav__item[data-active="true"] {
+    --item-press-scale: 1;
   }
 
   .vds-bottom-nav__item:hover:not(:disabled):not([aria-disabled="true"]) {
@@ -233,63 +250,29 @@
   }
 
   /* ─────────────────────────────────────────────
-   * Sliding indicator — positioned absolutely by JS.
-   * Transitions transform + inline-size for smooth slide.
+   * Sliding indicator — useTravelIndicator gives it the active item's box and
+   * carries it there with `translate` and `scale` on a spring. The anchor is
+   * physical because those are measured in physical pixels, in RTL too.
    * ───────────────────────────────────────────── */
   .vds-bottom-nav__sliding-indicator {
     position: absolute;
+    top: 0;
+    left: 0;
     z-index: 0;
     background-color: var(--bottom-nav-indicator-color);
-    border-radius: var(--bottom-nav-indicator-radius);
+    /* Divided by the scale, so corners keep their shape while it stretches. */
+    border-radius: calc(var(--bottom-nav-indicator-radius) / var(--bottom-nav-indicator-sx, 1)) /
+      calc(var(--bottom-nav-indicator-radius) / var(--bottom-nav-indicator-sy, 1));
     pointer-events: none;
     opacity: 0;
+    transition: opacity var(--bottom-nav-indicator-duration) var(--bottom-nav-indicator-easing);
   }
 
   .vds-bottom-nav__sliding-indicator[data-measured="true"] {
     opacity: 1;
   }
 
-  /* Underline — slides horizontally between tabs. The pill-between-tabs
-   * motion reads naturally for an underline (a line tracing across the
-   * row) but feels jittery for a material pill. */
   .vds-bottom-nav[data-variant="underline"] .vds-bottom-nav__sliding-indicator {
-    transition:
-      inset-inline-start var(--bottom-nav-indicator-duration) var(--bottom-nav-indicator-easing),
-      inline-size var(--bottom-nav-indicator-duration) var(--bottom-nav-indicator-easing),
-      opacity var(--bottom-nav-indicator-duration) var(--bottom-nav-indicator-easing),
-      background-color var(--bottom-nav-indicator-duration) var(--bottom-nav-indicator-easing);
-  }
-
-  /* Material — no slide. Each activation the pill snaps to its new
-   * location and opens from the centre outward (scaleX 0.2 → 1). The
-   * remount is driven by a React `key` in BottomNav.tsx so the
-   * @keyframes animation fires fresh on every active change. */
-  .vds-bottom-nav[data-variant="material"] .vds-bottom-nav__sliding-indicator[data-measured="true"] {
-    transform-origin: center;
-    animation: vds-bottom-nav-pill-open var(--bottom-nav-indicator-duration) var(--bottom-nav-indicator-easing) both;
-  }
-
-  @keyframes vds-bottom-nav-pill-open {
-    from {
-      transform: scaleX(0.15);
-      opacity: 0;
-    }
-    to {
-      transform: scaleX(1);
-      opacity: 1;
-    }
-  }
-
-  /* Variant-specific sliding indicator placement.
-   * For material, JS sets inset-block-start + block-size from the active
-   * icon's measured rect — the pill hugs the icon instead of the whole
-   * item (which would leak the label outside the pill). */
-  .vds-bottom-nav[data-variant="material"] .vds-bottom-nav__sliding-indicator {
-    inset-block-start: 0;
-  }
-
-  .vds-bottom-nav[data-variant="underline"] .vds-bottom-nav__sliding-indicator {
-    inset-block-start: 0;
     block-size: var(--bottom-nav-indicator-height);
     background-color: var(--item-color-active, var(--vds-color-primary-solid));
   }
@@ -323,7 +306,7 @@
 
     transition:
       background-color var(--item-transition-duration) var(--item-transition-easing),
-      transform var(--item-transition-duration) var(--item-transition-easing),
+      transform var(--vds-spring-press-duration, 300ms) var(--vds-spring-press, ease-out),
       box-shadow var(--item-transition-duration) var(--item-transition-easing);
   }
 
@@ -430,6 +413,12 @@
       .vds-bottom-nav__item[data-active="true"]
       .vds-bottom-nav__icon::before {
       transition: none !important;
+    }
+    .vds-bottom-nav__item:active:not(:disabled) {
+      transform: none;
+    }
+    .vds-bottom-nav__fab:active {
+      transform: translateY(var(--fab-translate-y));
     }
   }
 }

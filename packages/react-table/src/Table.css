@@ -46,6 +46,13 @@
     table-layout: fixed;
   }
 
+  /* A removed row fading out where it stood (animateRows). */
+  .vds-table__ghost {
+    position: absolute;
+    inset-inline-start: 0;
+    table-layout: fixed;
+  }
+
   /* ── Caption ── */
   .vds-table__caption {
     padding: var(--table-caption-padding);
@@ -212,6 +219,10 @@
   .vds-table__sort-indicator > svg {
     inline-size: 100%;
     block-size: 100%;
+  }
+
+  .vds-table__tbody {
+    transition: opacity var(--vds-duration-normal, 200ms) var(--table-transition-easing);
   }
 
   /* ─────────────────────────────────────────────────────────────────────────

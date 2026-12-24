@@ -61,21 +61,32 @@
     border: var(--toast-border-width) solid var(--toast-border-color);
     border-radius: var(--toast-radius);
     box-shadow: var(--toast-shadow);
-    min-block-size: var(--toast-min-height);
+    block-size: var(--vds-toast-height, auto);
+    box-sizing: border-box;
+    -webkit-backdrop-filter: var(--vds-overlay-backdrop, none);
+    backdrop-filter: var(--vds-overlay-backdrop, none);
     overflow: hidden;
     pointer-events: auto;
     user-select: none;
     cursor: grab;
     /* Allow vertical page scroll while we intercept horizontal drags */
     touch-action: pan-y;
-    transform:
-      translate3d(var(--vds-toast-drag-x, 0px), var(--vds-toast-y, 0px), 0)
-      scale(var(--vds-toast-scale, 1));
+    /* Three independent layers: the place in the stack (translate, scale), the
+       pointer (transform) and the arrival (animated transform). A new toast can
+       then push one that is still arriving without either motion starting over. */
+    translate: 0 var(--vds-toast-y, 0px);
+    scale: var(--vds-toast-scale, 1);
+    transform: translateX(var(--vds-toast-drag-x, 0px));
+    /* Scaled about the edge that shows past the toast in front. */
+    transform-origin: 50% 100%;
     opacity: var(--vds-toast-opacity, 1);
     will-change: transform, opacity;
     transition:
-      transform var(--toast-duration) var(--toast-ease),
-      opacity var(--vds-duration-slow) var(--vds-ease-out),
+      translate var(--toast-duration) var(--toast-ease),
+      scale var(--toast-duration) var(--toast-ease),
+      block-size var(--toast-duration) var(--toast-ease),
+      opacity 250ms var(--vds-ease-out),
+      visibility 0s,
       box-shadow var(--vds-duration-slow) var(--vds-ease-out);
   }
 
@@ -84,54 +95,56 @@
   .vds-toaster[data-position^="bottom"] .vds-toast {
     inset-block-start: auto;
     inset-block-end: 0;
+    transform-origin: 50% 0;
+  }
+
+  /* Pushed past the visible toasts: fades, then leaves the tab order. */
+  .vds-toast[data-hidden] {
+    visibility: hidden;
+    pointer-events: none;
+    transition-delay: 0s, 0s, 0s, 0s, 250ms, 0s;
   }
 
   /* ------------------------------------------------------------------ */
-  /*  Entrance — from the anchor edge                                     */
+  /*  Arrival and exit. Adapted from Liquid Glass UI (MIT), see           */
+  /*  THIRD_PARTY_NOTICES.md: grows from 0.8 on the press spring, leaves   */
+  /*  where it stands in 150ms while its words blur away.                  */
   /* ------------------------------------------------------------------ */
 
-  .vds-toast[data-state="open"] {
-    animation: vds-toast-enter-top var(--vds-duration-slow) var(--vds-ease-ios);
+  .vds-toast[data-state="open"]:not([data-arrived]) {
+    --_toast-enter-y: calc(-1 * var(--toast-enter-distance));
+    animation:
+      vds-toast-arrive var(--vds-spring-press-duration, 590ms) var(--vds-spring-press, ease-out),
+      vds-toast-fade 200ms var(--vds-ease-out);
+  }
+  .vds-toaster[data-position^="bottom"] .vds-toast[data-state="open"]:not([data-arrived]) {
+    --_toast-enter-y: var(--toast-enter-distance);
+  }
+  .vds-toast[data-state="open"][data-from-back]:not([data-arrived]) {
+    animation: vds-toast-fade 200ms var(--vds-ease-out);
   }
 
-  .vds-toaster[data-position^="bottom"] .vds-toast[data-state="open"] {
-    animation-name: vds-toast-enter-bottom;
-  }
-
-  /* Type-specific entrance flair — only for the newest toast */
-  .vds-toast[data-state="open"][data-index="0"][data-type="error"] {
-    animation-name: vds-toast-enter-top-shake;
-  }
-  .vds-toaster[data-position^="bottom"] .vds-toast[data-state="open"][data-index="0"][data-type="error"] {
-    animation-name: vds-toast-enter-bottom-shake;
-  }
-
-  /* ------------------------------------------------------------------ */
-  /*  Exit — back to the anchor edge                                      */
-  /* ------------------------------------------------------------------ */
-
+  /* One animation on the toast itself: the primitive unmounts when it ends. */
   .vds-toast[data-state="closed"] {
-    animation: vds-toast-exit-top var(--vds-duration-normal) var(--vds-ease-in) forwards;
+    --_toast-exit-y: calc(-1 * var(--toast-exit-distance));
+    animation: vds-toast-leave 150ms var(--vds-ease-out) forwards;
     pointer-events: none;
   }
-
-  .vds-toaster[data-position^="bottom"] .vds-toast[data-state="closed"]:not([data-swipe-exit]) {
-    animation-name: vds-toast-exit-bottom;
+  .vds-toaster[data-position^="bottom"] .vds-toast[data-state="closed"] {
+    --_toast-exit-y: var(--toast-exit-distance);
+  }
+  .vds-toast[data-state="closed"] .vds-toast__content {
+    filter: blur(6px);
+    transition: filter 150ms var(--vds-ease-out);
   }
 
-  /* Swipe exit — fly horizontally (wins over position-based exit) */
-  .vds-toast[data-state="closed"][data-swipe-exit="left"] {
-    animation: vds-toast-swipe-out-left var(--vds-duration-normal) var(--vds-ease-out) forwards;
-  }
-  .vds-toast[data-state="closed"][data-swipe-exit="right"] {
-    animation: vds-toast-swipe-out-right var(--vds-duration-normal) var(--vds-ease-out) forwards;
+  /* Swiped: carries on in the direction and at the speed of the finger. */
+  .vds-toast[data-state="closed"][data-swipe-exit] {
+    animation: vds-toast-swipe-out var(--vds-toast-swipe-duration, 200ms) linear forwards;
   }
 
-  /* While dragging — no transition, snap to pointer */
   .vds-toast[data-dragging] {
-    transition: none;
     cursor: grabbing;
-    animation: none;
   }
 
   /* Stacked (behind the newest) */
@@ -140,9 +153,14 @@
     border-color: var(--toast-border-color-stacked);
   }
 
+  /* In a closed stack only the front toast is read; the others are edges. */
+  .vds-toast--stacked:not([data-expanded]) .vds-toast__content {
+    opacity: 0;
+  }
+
   /* Has actions — taller */
-  .vds-toast--has-actions {
-    min-block-size: var(--toast-min-height-with-actions);
+  .vds-toast--has-actions .vds-toast__content {
+    min-block-size: calc(var(--toast-min-height-with-actions) - 2 * var(--toast-border-width));
   }
 
   /* Hover elevation (only on the top toast, only on hover-capable devices) */
@@ -178,6 +196,9 @@
     padding-block: var(--toast-padding-block);
     padding-inline: var(--toast-padding-inline);
     position: relative;
+    box-sizing: border-box;
+    min-block-size: calc(var(--toast-min-height) - 2 * var(--toast-border-width));
+    transition: opacity 200ms var(--vds-ease-out);
   }
 
   .vds-toast__icon {
@@ -445,36 +466,24 @@
   /* ------------------------------------------------------------------ */
 
   /* Continuous spin for the loading icon — applies regardless of stack
-     position or open/closed state. Matching the specificity of the per-type
-     entrance rules below so it isn't overridden on the newest toast. */
-  .vds-toast[data-type="loading"] .vds-toast__icon > svg,
-  .vds-toast[data-index="0"][data-state="open"][data-type="loading"] .vds-toast__icon > svg {
+     position or open/closed state. */
+  .vds-toast[data-type="loading"] .vds-toast__icon > svg {
     animation: vds-toast-spin 1s linear infinite;
   }
 
   /* ------------------------------------------------------------------ */
-  /*  Icon entrance animations (per type, newest toast only)              */
+  /*  Icon entrance. Tied to the type only, so it also plays when a       */
+  /*  loading toast turns into its result, never when the stack moves.    */
   /* ------------------------------------------------------------------ */
 
-  .vds-toast[data-index="0"][data-state="open"][data-type="success"] .vds-toast__icon > svg,
-  .vds-toast[data-index="0"][data-state="open"][data-type="default"] .vds-toast__icon > svg {
-    animation: vds-toast-icon-fade var(--vds-duration-normal) var(--vds-ease-out) 40ms both;
+  .vds-toast:is([data-type="success"], [data-type="warning"], [data-type="info"]) .vds-toast__icon > svg {
+    animation:
+      vds-toast-icon-pop var(--vds-spring-press-duration, 590ms) var(--vds-spring-press, ease-out) 80ms backwards,
+      vds-toast-fade 200ms var(--vds-ease-out) 80ms backwards;
   }
 
-  .vds-toast[data-index="0"][data-state="open"][data-type="error"] .vds-toast__icon > svg {
-    animation: vds-toast-icon-shake var(--vds-duration-normal) var(--vds-ease-out) 40ms both;
-  }
-
-  .vds-toast[data-index="0"][data-state="open"][data-type="warning"] .vds-toast__icon > svg {
-    animation: vds-toast-icon-pulse var(--vds-duration-normal) var(--vds-ease-out) 40ms both;
-  }
-
-  .vds-toast[data-index="0"][data-state="open"][data-type="info"] .vds-toast__icon > svg {
-    animation: vds-toast-icon-slide var(--vds-duration-normal) var(--vds-ease-out) 40ms both;
-  }
-
-  :dir(rtl) .vds-toast[data-index="0"][data-state="open"][data-type="info"] .vds-toast__icon > svg {
-    animation-name: vds-toast-icon-slide-rtl;
+  .vds-toast[data-type="error"] .vds-toast__icon > svg {
+    animation: vds-toast-icon-shake 320ms var(--vds-ease-out) 160ms;
   }
 
   /* ------------------------------------------------------------------ */
@@ -486,146 +495,35 @@
     to { transform: rotate(360deg); }
   }
 
-  @keyframes vds-toast-enter-top {
-    from {
-      transform: translate3d(0, calc(-1 * var(--toast-enter-distance)), 0) scale(0.94);
-      opacity: 0;
-    }
-    to {
-      transform:
-        translate3d(var(--vds-toast-drag-x, 0px), var(--vds-toast-y, 0px), 0)
-        scale(var(--vds-toast-scale, 1));
-      opacity: var(--vds-toast-opacity, 1);
-    }
+  @keyframes vds-toast-arrive {
+    from { transform: translateY(var(--_toast-enter-y)) scale(0.8); }
   }
 
-  @keyframes vds-toast-enter-bottom {
-    from {
-      transform: translate3d(0, var(--toast-enter-distance), 0) scale(0.94);
-      opacity: 0;
-    }
-    to {
-      transform:
-        translate3d(var(--vds-toast-drag-x, 0px), var(--vds-toast-y, 0px), 0)
-        scale(var(--vds-toast-scale, 1));
-      opacity: var(--vds-toast-opacity, 1);
-    }
+  @keyframes vds-toast-fade {
+    from { opacity: 0; }
   }
 
-  @keyframes vds-toast-enter-top-shake {
-    0% {
-      transform: translate3d(0, calc(-1 * var(--toast-enter-distance)), 0) scale(0.94);
-      opacity: 0;
-    }
-    55% {
-      transform: translate3d(-3px, var(--vds-toast-y, 0px), 0) scale(var(--vds-toast-scale, 1));
-      opacity: 1;
-    }
-    100% {
-      transform:
-        translate3d(var(--vds-toast-drag-x, 0px), var(--vds-toast-y, 0px), 0)
-        scale(var(--vds-toast-scale, 1));
-      opacity: var(--vds-toast-opacity, 1);
-    }
+  @keyframes vds-toast-leave {
+    to { transform: translateY(var(--_toast-exit-y)) scale(1.03); opacity: 0; }
   }
 
-  @keyframes vds-toast-enter-bottom-shake {
-    0% {
-      transform: translate3d(0, var(--toast-enter-distance), 0) scale(0.94);
-      opacity: 0;
-    }
-    55% {
-      transform: translate3d(-3px, var(--vds-toast-y, 0px), 0) scale(var(--vds-toast-scale, 1));
-      opacity: 1;
-    }
-    100% {
-      transform:
-        translate3d(var(--vds-toast-drag-x, 0px), var(--vds-toast-y, 0px), 0)
-        scale(var(--vds-toast-scale, 1));
-      opacity: var(--vds-toast-opacity, 1);
-    }
+  @keyframes vds-toast-swipe-out {
+    to { transform: translateX(var(--vds-toast-swipe-to)); opacity: 0; }
   }
 
-  @keyframes vds-toast-exit-top {
-    from {
-      transform: translate3d(0, var(--vds-toast-y, 0px), 0) scale(var(--vds-toast-scale, 1));
-      opacity: var(--vds-toast-opacity, 1);
-    }
-    to {
-      transform:
-        translate3d(0, calc(var(--vds-toast-y, 0px) - var(--toast-exit-distance)), 0)
-        scale(0.92);
-      opacity: 0;
-    }
-  }
-
-  @keyframes vds-toast-exit-bottom {
-    from {
-      transform: translate3d(0, var(--vds-toast-y, 0px), 0) scale(var(--vds-toast-scale, 1));
-      opacity: var(--vds-toast-opacity, 1);
-    }
-    to {
-      transform:
-        translate3d(0, calc(var(--vds-toast-y, 0px) + var(--toast-exit-distance)), 0)
-        scale(0.92);
-      opacity: 0;
-    }
-  }
-
-  @keyframes vds-toast-swipe-out-left {
-    from {
-      transform:
-        translate3d(var(--vds-toast-drag-x, 0px), var(--vds-toast-y, 0px), 0)
-        scale(var(--vds-toast-scale, 1));
-      opacity: 1;
-    }
-    to {
-      transform:
-        translate3d(-120%, var(--vds-toast-y, 0px), 0)
-        scale(0.9);
-      opacity: 0;
-    }
-  }
-
-  @keyframes vds-toast-swipe-out-right {
-    from {
-      transform:
-        translate3d(var(--vds-toast-drag-x, 0px), var(--vds-toast-y, 0px), 0)
-        scale(var(--vds-toast-scale, 1));
-      opacity: 1;
-    }
-    to {
-      transform:
-        translate3d(120%, var(--vds-toast-y, 0px), 0)
-        scale(0.9);
-      opacity: 0;
-    }
-  }
-
-  @keyframes vds-toast-icon-fade {
-    from { transform: scale(0.9); opacity: 0; }
-    to { transform: scale(1); opacity: 1; }
+  @keyframes vds-toast-icon-pop {
+    from { transform: scale(0.4); }
   }
 
   @keyframes vds-toast-icon-shake {
     0%, 100% { transform: translateX(0); }
-    25% { transform: translateX(-1.5px); }
-    75% { transform: translateX(1.5px); }
+    20% { transform: translateX(-2px); }
+    50% { transform: translateX(2px); }
+    75% { transform: translateX(-1px); }
   }
 
-  @keyframes vds-toast-icon-pulse {
-    0%, 100% { transform: scale(1); opacity: 1; }
-    50% { transform: scale(1.12); opacity: 0.9; }
-  }
-
-  @keyframes vds-toast-icon-slide {
-    from { transform: translateX(-5px) scale(0.95); opacity: 0; }
-    to { transform: translateX(0) scale(1); opacity: 1; }
-  }
-
-  @keyframes vds-toast-icon-slide-rtl {
-    from { transform: translateX(5px) scale(0.95); opacity: 0; }
-    to { transform: translateX(0) scale(1); opacity: 1; }
+  @keyframes vds-toast-breathe {
+    50% { opacity: 0.4; }
   }
 
   /* ------------------------------------------------------------------ */
@@ -690,16 +588,29 @@
     }
   }
 
-  /* Reduced motion */
+  /* Reduced motion: toasts fade where they stand, a loading icon breathes. */
   @media (prefers-reduced-motion: reduce) {
-    .vds-toast,
-    .vds-toast[data-state],
-    .vds-toast[data-swipe-exit],
-    .vds-toast__icon > svg,
-    .vds-toast__progress-ring-progress {
-      animation-duration: 1ms !important;
-      animation-delay: 0ms !important;
-      transition-duration: 1ms !important;
+    .vds-toast {
+      transition: opacity 150ms var(--vds-ease-out);
     }
+    .vds-toast[data-state="open"]:not([data-arrived]) {
+      animation: vds-toast-fade 150ms var(--vds-ease-out);
+    }
+    .vds-toast[data-state="closed"],
+    .vds-toast[data-state="closed"][data-swipe-exit] {
+      animation: vds-toast-leave-still 100ms var(--vds-ease-out) forwards;
+    }
+    .vds-toast[data-state="closed"] .vds-toast__content {
+      filter: none;
+    }
+    .vds-toast[data-type] .vds-toast__icon > svg {
+      animation: none;
+    }
+    .vds-toast[data-type="loading"] .vds-toast__icon > svg {
+      animation: vds-toast-breathe 2.4s ease-in-out infinite;
+    }
+  }
+  @keyframes vds-toast-leave-still {
+    to { opacity: 0; }
   }
 }
