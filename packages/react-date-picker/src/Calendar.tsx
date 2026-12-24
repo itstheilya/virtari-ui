@@ -1,4 +1,4 @@
-import { cn, useComposedRefs } from "@virtari-packages/utils";
+import { cn, prefersReducedMotion, useComposedRefs } from "@virtari-packages/utils";
 import {
   useCallback,
   useEffect,
@@ -10,6 +10,7 @@ import {
   type HTMLAttributes,
   type ReactNode,
   type Ref,
+  type RefObject,
 } from "react";
 import {
   useCalendar,
@@ -366,6 +367,13 @@ function CalendarFrame({
       ),
     [state.visibleRange.start, visibleMonthCount],
   );
+  // Which way the last page turned, kept only until the months have landed.
+  const pageStart = state.visibleRange.start;
+  const [paging, setPaging] = useState<{ start: CalendarDate; turn: "next" | "previous" | null }>({ start: pageStart, turn: null });
+  const pageOrder = pageStart.compare(paging.start);
+  if (pageOrder !== 0) setPaging({ start: pageStart, turn: pageOrder > 0 ? "next" : "previous" });
+  const monthsRef = useRef<HTMLDivElement>(null);
+  useLeavingMonth(monthsRef, pageStart.toString(), view === "days" && visibleMonthCount === 1);
   const focusedDate = state.focusedDate;
   const monthLabel = monthFormatter.format(focusedDate.toDate("UTC"));
   const monthOptions = getMonthOptions(focusedDate, monthFormatter);
@@ -429,7 +437,7 @@ function CalendarFrame({
             className="vds-calendar-heading-button"
             onClick={() => setView((current) => current === "months" ? "days" : "months")}
           >
-            <SlotCounter value={monthLabel} />
+            <SlotCounter value={monthLabel} backward={paging.turn === "previous"} />
           </button>
           <button
             type="button"
@@ -451,7 +459,17 @@ function CalendarFrame({
       </div>
 
       {view === "days" ? (
-        <div className="vds-calendar-months" data-month-count={monthStartDates.length}>
+        <div
+          ref={monthsRef}
+          className="vds-calendar-months"
+          data-month-count={monthStartDates.length}
+          data-turn={paging.turn ?? undefined}
+          onAnimationEnd={(event) => {
+            if ((event.target as HTMLElement).parentElement === monthsRef.current && event.animationName === "vds-calendar-month-in") {
+              setPaging((current) => ({ ...current, turn: null }));
+            }
+          }}
+        >
           {monthStartDates.map((startDate) => (
             <div key={startDate.toString()} className="vds-calendar-month">
               {monthStartDates.length > 1 ? (
@@ -544,6 +562,25 @@ function CalendarFrame({
       {footer ? <div className="vds-calendar-footer">{footer}</div> : null}
     </div>
   );
+}
+
+/** Lets the month that was just replaced slide out beside the one coming in. */
+function useLeavingMonth(hostRef: RefObject<HTMLDivElement | null>, pageKey: string, enabled: boolean) {
+  const lastMonth = useRef<HTMLElement | null>(null);
+  useLayoutEffect(() => {
+    const host = hostRef.current;
+    const leaving = lastMonth.current;
+    lastMonth.current = enabled ? host?.querySelector<HTMLElement>(":scope > .vds-calendar-month") ?? null : null;
+    if (!enabled || !host || !leaving || leaving.isConnected || prefersReducedMotion()) return;
+    const ghost = leaving.cloneNode(true) as HTMLElement;
+    ghost.querySelectorAll("[id]").forEach((el) => el.removeAttribute("id"));
+    ghost.setAttribute("aria-hidden", "true");
+    ghost.setAttribute("data-leaving", "");
+    ghost.inert = true;
+    ghost.addEventListener("animationend", () => ghost.remove());
+    host.append(ghost);
+    return () => ghost.remove();
+  }, [hostRef, pageKey, enabled]);
 }
 
 interface CalendarGridProps {
@@ -697,7 +734,7 @@ function getPrimaryValue(
 /** Slot-machine counter: when `value` changes, slides the old value up and
  *  animates the new value in from below. Returns to a static, animation-free
  *  state once the transition completes. */
-function SlotCounter({ value, order }: { value: string; order?: number }) {
+function SlotCounter({ value, order, backward }: { value: string; order?: number; backward?: boolean }) {
   const [prev, setPrev] = useState<string | null>(null);
   const [direction, setDirection] = useState<1 | -1>(1);
   const priorValue = useRef(value);
@@ -706,13 +743,16 @@ function SlotCounter({ value, order }: { value: string; order?: number }) {
   useLayoutEffect(() => {
     if (priorValue.current === value) return;
     const oldValue = priorValue.current;
-    const a = priorOrder.current;
+    const before = priorOrder.current;
     priorOrder.current = order;
-    setDirection(a !== undefined && order !== undefined && order < a ? -1 : 1);
+    const goesBack = before !== undefined && order !== undefined ? order < before : backward;
+    setDirection(goesBack ? -1 : 1);
     priorValue.current = value;
     setPrev(oldValue);
     const t = window.setTimeout(() => setPrev(null), 260);
     return () => window.clearTimeout(t);
+    // `backward` only matters at the moment the value changes.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [value]);
 
   return (

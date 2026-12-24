@@ -116,6 +116,16 @@ export interface NumberInputFieldProps
 }
 ```
 
+Source: `packages/react-number-input/src/useDigitRoll.ts`
+
+```tsx
+export function useDigitRoll(
+  inputRef: RefObject<HTMLInputElement | null>,
+  layerRef: RefObject<HTMLElement | null>,
+  text: string,
+);
+```
+
 ## Source files
 
 - `packages/react-number-input/src/index.ts`
@@ -123,4 +133,5 @@ export interface NumberInputFieldProps
 - `packages/react-number-input/src/NumberInput.tokens.css`
 - `packages/react-number-input/src/NumberInput.tsx`
 - `packages/react-number-input/src/NumberInputField.tsx`
+- `packages/react-number-input/src/useDigitRoll.ts`
 - `packages/react-number-input/package.json`

@@ -1,13 +1,20 @@
-import { cn, useDirection } from "../../lib/utils";
-import type { ComponentRef, Ref } from "react";
+import { cn, useComposedRefs, useDirection } from "../../lib/utils";
+import { useRef, useState, type ComponentRef, type ReactNode, type Ref } from "react";
 import * as SliderPrimitive from "../../lib/primitives/slider";
 import { DirectionProvider } from "../../lib/primitives/direction";
+import { useSliderGlide } from "./useSliderGlide";
 
 /* ── Slider ── */
 export interface SliderProps
   extends React.ComponentPropsWithoutRef<typeof SliderPrimitive.Root> {
   /** Accessible name per thumb. A range defaults to "Minimum" and "Maximum". */
   thumbLabels?: string[];
+  /**
+   * Shows the value above a thumb while it is held or reached by keyboard. Pass
+   * a function to format it. The text is visual only: pair a formatted value
+   * with the same wording in your label or `aria-valuetext`.
+   */
+  showValue?: boolean | ((value: number) => ReactNode);
   ref?: Ref<ComponentRef<typeof SliderPrimitive.Root>>;
 }
 
@@ -25,6 +32,8 @@ export function Slider({
   "aria-labelledby": ariaLabelledBy,
   "aria-describedby": ariaDescribedBy,
   "aria-valuetext": ariaValueText,
+  showValue = false,
+  onValueChange,
   ...props
 }: SliderProps) {
   const thumbValues =
@@ -33,6 +42,11 @@ export function Slider({
       : Array.isArray(defaultValue)
         ? defaultValue
         : [min];
+  const [internalValue, setInternalValue] = useState(defaultValue ?? [min]);
+  const shownValues = value ?? internalValue;
+  const rootRef = useRef<ComponentRef<typeof SliderPrimitive.Root>>(null);
+  const composedRef = useComposedRefs(rootRef, ref);
+  useSliderGlide(rootRef);
   /* Auto-detect direction so the range fill anchors to inline-start and
      keyboard arrows mirror in RTL. DirectionProvider is the primitives' designated
      channel for passing direction down to primitives. Explicit `dir` wins. */
@@ -50,7 +64,7 @@ export function Slider({
   return (
     <DirectionProvider dir={dir ?? autoDir}>
       <SliderPrimitive.Root
-        ref={ref}
+        ref={composedRef}
         className={cn("vds-slider", className)}
         value={value}
         defaultValue={defaultValue}
@@ -61,6 +75,10 @@ export function Slider({
         aria-label={isRange ? ariaLabel : undefined}
         aria-labelledby={isRange ? ariaLabelledBy : undefined}
         {...props}
+        onValueChange={(next) => {
+          setInternalValue(next);
+          onValueChange?.(next);
+        }}
       >
         <SliderPrimitive.Track className="vds-slider-track">
           <SliderPrimitive.Range className="vds-slider-range" />
@@ -72,7 +90,13 @@ export function Slider({
             {...thumbName(i)}
             aria-describedby={ariaDescribedBy}
             aria-valuetext={isRange ? undefined : ariaValueText}
-          />
+          >
+            {showValue && shownValues[i] !== undefined ? (
+              <span className="vds-slider-value" aria-hidden="true">
+                {typeof showValue === "function" ? showValue(shownValues[i]) : shownValues[i]}
+              </span>
+            ) : null}
+          </SliderPrimitive.Thumb>
         ))}
       </SliderPrimitive.Root>
     </DirectionProvider>

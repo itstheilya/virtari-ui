@@ -35,6 +35,7 @@ Use CSS entry points only if they appear in this map. Foundation CSS packages ex
 - `FieldProps` (type) from `@virtari-packages/react-fieldset`; source: `packages/react-fieldset/src/index.ts`.
 - `FieldMetaAlign` (type) from `@virtari-packages/react-fieldset`; source: `packages/react-fieldset/src/index.ts`.
 - `FieldMetaLayout` (type) from `@virtari-packages/react-fieldset`; source: `packages/react-fieldset/src/index.ts`.
+- `useFailedCheckShake` (export) from `@virtari-packages/react-fieldset`; source: `packages/react-fieldset/src/index.ts`.
 
 ## Source type declarations
 

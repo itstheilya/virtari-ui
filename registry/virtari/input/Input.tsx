@@ -1,4 +1,5 @@
 import { forwardRef } from "react";
+import { useFailedCheckShake } from "../fieldset";
 import { cn, useComposedRefs } from "../../lib/utils";
 import { useEffect, useRef } from "react";
 import type { Ref } from "react";
@@ -24,6 +25,9 @@ export interface InputProps
   ref?: Ref<HTMLInputElement>;
 }
 
+/** What a failed check shakes: the field with its icons and addons, else the bare input. */
+const SHAKE_HOST = ".vds-input-field-control, .vds-input-wrapper, .vds-input-group";
+
 function isPrintable(e: React.KeyboardEvent): boolean {
   return e.key.length === 1 && !e.ctrlKey && !e.metaKey && !e.altKey;
 }
@@ -41,6 +45,7 @@ export const Input = forwardRef<HTMLInputElement, InputProps>(function Input({
   const lastPulseAt = useRef(0);
 
   const mergedRef = useComposedRefs(localRef, ref);
+  useFailedCheckShake(localRef, SHAKE_HOST);
 
   useEffect(() => {
     if (!typingPulse) return;

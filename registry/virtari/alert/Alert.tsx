@@ -1,6 +1,7 @@
-import { cn } from "../../lib/utils";
+import { cn, useComposedRefs } from "../../lib/utils";
 import type { Ref } from "react";
 import { Slot } from "../../lib/primitives/slot";
+import { useAlertPresence } from "./useAlertPresence";
 
 /* ── Types ── */
 
@@ -14,6 +15,11 @@ export interface AlertProps extends React.HTMLAttributes<HTMLDivElement> {
   variant?: AlertVariant;
   size?: AlertSize;
   appearance?: AlertAppearance;
+  /**
+   * Set it to open and close the alert with a motion that moves what is below it
+   * along, instead of rendering it conditionally. Default: `true`.
+   */
+  open?: boolean;
   asChild?: boolean;
   ref?: Ref<HTMLDivElement>;
 }
@@ -22,6 +28,7 @@ export function Alert({
   variant = "info",
   size = "md",
   appearance = "soft",
+  open = true,
   asChild = false,
   className,
   ref,
@@ -29,11 +36,15 @@ export function Alert({
   ...props
 }: AlertProps) {
   const Comp = asChild ? Slot : "div";
+  const presence = useAlertPresence<HTMLDivElement>(open);
+  const composedRef = useComposedRefs(ref, presence.ref);
   const resolvedRole = role ?? (variant === "danger" ? "alert" : "status");
+
+  if (!presence.mounted) return null;
 
   return (
     <Comp
-      ref={ref}
+      ref={composedRef}
       className={cn("vds-alert", className)}
       data-variant={variant}
       data-size={size}

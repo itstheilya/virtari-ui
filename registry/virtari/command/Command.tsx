@@ -1,7 +1,7 @@
-import { forwardRef } from "react";
+import { forwardRef, useEffect, useState } from "react";
 import type { ComponentPropsWithoutRef, ReactNode } from "react";
 import { Command as CommandPrimitive } from "cmdk";
-import { cn, controlText } from "../../lib/utils";
+import { cn, controlText, useComposedRefs, useTravelingHighlight } from "../../lib/utils";
 import { KbdShortcut } from "../kbd";
 
 /* ────────────────────────────────────────────────────────────
@@ -53,9 +53,18 @@ export interface CommandListProps
 
 export const CommandList = forwardRef<HTMLDivElement, CommandListProps>(
   function CommandList({ className, ...props }, ref) {
+    const highlightRef = useTravelingHighlight('[cmdk-item][data-selected="true"]', "--vds-command-item-bg-selected");
+    const listRef = useComposedRefs<HTMLDivElement>(highlightRef, ref);
+    // Results that mount later, while typing, must appear at once.
+    const [entering, setEntering] = useState(true);
+    useEffect(() => {
+      const timer = window.setTimeout(() => setEntering(false), 450);
+      return () => window.clearTimeout(timer);
+    }, []);
     return (
       <CommandPrimitive.List
-        ref={ref}
+        ref={listRef}
+        data-entering={entering || undefined}
         className={cn("vds-command-list", className)}
         {...props}
       />

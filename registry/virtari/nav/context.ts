@@ -158,6 +158,24 @@ export function useNavPopoverCloser(): NavPopoverCloser | null {
 }
 
 /* ──────────────────────────────────────────────
+ * NavPanelContext — the popover panel a <Nav>
+ * showed last, so the next one can grow out of it.
+ * ────────────────────────────────────────────── */
+
+export interface NavPanelRecord {
+  trigger: HTMLElement | null;
+  /** The panel while it is open. */
+  panel: HTMLElement | null;
+  /** Where it was when it closed, and when that was. */
+  box: DOMRect | null;
+  closedAt: number;
+  close: () => void;
+}
+
+export const NavPanelContext =
+  createContext<React.RefObject<NavPanelRecord | null> | null>(null);
+
+/* ──────────────────────────────────────────────
  * Helpers
  * ────────────────────────────────────────────── */
 

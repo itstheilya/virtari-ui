@@ -1,5 +1,5 @@
-import { cn, controlText } from "@virtari-packages/utils";
-import type { ComponentRef, Ref } from "react";
+import { cn, controlText, useComposedRefs, useLiquidPress } from "@virtari-packages/utils";
+import { useRef, type ComponentRef, type Ref } from "react";
 import * as TogglePrimitive from "@virtari-packages/primitives/toggle";
 
 export type ToggleVariant = "default" | "outline";
@@ -22,9 +22,12 @@ export function Toggle({
   ref,
   ...props
 }: ToggleProps) {
+  const localRef = useRef<ComponentRef<typeof TogglePrimitive.Root>>(null);
+  const composedRef = useComposedRefs(ref, localRef);
+  useLiquidPress(localRef);
   return (
     <TogglePrimitive.Root
-      ref={ref}
+      ref={composedRef}
       className={cn("vds-toggle", className)}
       data-variant={variant}
       data-size={size}

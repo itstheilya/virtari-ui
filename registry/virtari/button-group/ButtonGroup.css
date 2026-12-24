@@ -1,3 +1,5 @@
+@import "./ButtonGroup.tokens.css";
+
 @layer design-system.components {
   /* =========================================================================
    * ButtonGroup — layout-only wrapper around a row/column of <Button>s.
@@ -49,6 +51,22 @@
    * ========================================================================= */
   .vds-button-group[data-attached] {
     gap: 0;
+    transition: scale var(--vds-spring-press-duration, 300ms) var(--vds-spring-press, ease-out);
+  }
+
+  /* One body presses as one: a member scaling alone would open the seams. */
+  .vds-button-group[data-attached] > .vds-button {
+    --button-hover-scale: 1;
+    --button-press-scale: 1;
+  }
+
+  .vds-button-group[data-attached][data-pressed] {
+    scale: 0.98;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .vds-button-group[data-attached],
+    .vds-button-group[data-attached][data-pressed] { transition: none; scale: 1; }
   }
 
   /* A loading Button renders its live status after itself; it is still last. */

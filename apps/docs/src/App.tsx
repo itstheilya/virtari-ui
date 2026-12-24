@@ -152,7 +152,7 @@ function writeHash(locale: Locale, page: string) {
 
 export type RadiusMode = "sharp" | "soft" | "round" | "pill";
 export type Direction = "ltr" | "rtl";
-export type SurfaceStyle = "bordered" | "tonal" | "elevated";
+export type SurfaceStyle = "bordered" | "tonal" | "elevated" | "glass";
 
 const SETTINGS_KEY = "virtari.docs.settings";
 const RADIUS_MODES: RadiusMode[] = ["sharp", "soft", "round", "pill"];
@@ -182,7 +182,7 @@ function readSettings(): Settings {
     const parsed = JSON.parse(raw) as Partial<Settings>;
     return {
       dark: typeof parsed.dark === "boolean" ? parsed.dark : DEFAULT_SETTINGS.dark,
-      surfaceStyle: ["bordered", "tonal", "elevated"].includes(parsed.surfaceStyle ?? "") ? parsed.surfaceStyle! : DEFAULT_SETTINGS.surfaceStyle,
+      surfaceStyle: ["bordered", "tonal", "elevated", "glass"].includes(parsed.surfaceStyle ?? "") ? parsed.surfaceStyle! : DEFAULT_SETTINGS.surfaceStyle,
       radius: RADIUS_MODES.includes(parsed.radius as RadiusMode)
         ? (parsed.radius as RadiusMode)
         : DEFAULT_SETTINGS.radius,

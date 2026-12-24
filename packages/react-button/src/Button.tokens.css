@@ -27,7 +27,10 @@
     /* ── Motion ── */
     --button-transition-duration: var(--vds-duration-fast, 100ms);
     --button-transition-easing: var(--vds-ease-out, cubic-bezier(0, 0, 0.2, 1));
-    --button-press-scale: 0.98;
+    --button-press-scale: 0.96;
+    --button-hover-scale: 1.02;
+    --button-press-transition: scale var(--vds-spring-press-duration, 300ms) var(--vds-spring-press, ease-out);
+    --button-light: var(--vds-press-light, color-mix(in oklch, currentColor 16%, transparent));
 
     /* ── Focus ── */
     --button-focus-ring-color: var(--vds-color-ring, var(--button-color-solid));

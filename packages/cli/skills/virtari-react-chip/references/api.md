@@ -71,6 +71,12 @@ export interface ChipProps extends React.HTMLAttributes<HTMLSpanElement> {
   interactive?: boolean;
   disabled?: boolean;
   asChild?: boolean;
+  /**
+   * Plays the chip in or out, for lists that add and remove chips. After
+   * `"exit"`, unmount it in `onAnimationEnd`; with reduced motion no animation
+   * runs, so unmount it directly.
+   */
+  motion?: "enter" | "exit";
   ref?: Ref<HTMLSpanElement>;
 }
 ```
@@ -85,6 +91,7 @@ export function Chip({
   interactive = false,
   disabled = false,
   asChild = false,
+  motion,
   className,
   ref,
   children,

@@ -373,14 +373,19 @@
         var(--scroll-area-transition-ease),
       opacity var(--scroll-area-transition-duration)
         var(--scroll-area-transition-ease),
-      transform var(--scroll-area-transition-duration)
-        var(--scroll-area-transition-ease);
+      scale var(--vds-spring-press-duration, 590ms)
+        var(--vds-spring-press, ease-out);
   }
   .vds-scroll-area-arrow:hover:not(:disabled) {
     background-color: var(--scroll-area-arrow-bg-hover);
   }
   .vds-scroll-area-arrow:active:not(:disabled) {
     background-color: var(--scroll-area-arrow-bg-active);
+    scale: 0.94;
+
+    @media (prefers-reduced-motion: reduce) {
+      scale: none;
+    }
   }
   .vds-scroll-area-arrow:disabled {
     color: var(--scroll-area-arrow-color-disabled);
@@ -556,6 +561,10 @@
     }
     .vds-scroll-area-marquee {
       animation: none;
+    }
+    /* The strip stands still, so what is past the edge must be reachable. */
+    .vds-scroll-area-root[data-marquee="true"] .vds-scroll-area-viewport {
+      overflow: auto !important;
     }
   }
 }

@@ -23,8 +23,8 @@ import {
   type DropzoneRootProps,
   type FileRejection as DzFileRejection,
 } from "react-dropzone";
-import { cn, useComposedRefs, useFormReset } from "@virtari-packages/utils";
-import { IconX } from "@virtari-packages/react-icons";
+import { bindListMotion, cn, useComposedRefs, useFormReset } from "@virtari-packages/utils";
+import { IconCheck, IconX } from "@virtari-packages/react-icons";
 import { Progress } from "@virtari-packages/react-progress";
 
 import {
@@ -269,16 +269,35 @@ export const FileUploadTrigger = forwardRef<
 });
 
 /* ────────────────────────────────────────────────────────────
- * List — just a semantic <ul>
+ * List — a semantic <ul> whose rows move as files come and go
  * ──────────────────────────────────────────────────────────── */
 
 export interface FileUploadListProps extends HTMLAttributes<HTMLUListElement> {}
 
 export const FileUploadList = forwardRef<HTMLUListElement, FileUploadListProps>(
   function FileUploadList({ className, ...props }, ref) {
+    const listRef = useRef<HTMLUListElement>(null);
+    const composedRef = useComposedRefs(ref, listRef);
+
+    useEffect(() => {
+      const list = listRef.current;
+      if (!list) return;
+      return bindListMotion(list, {
+        container: list,
+        items: () => ([...list.children] as HTMLElement[]).filter((el) => !el.inert),
+        ghost: (item, { top, width }) => {
+          const copy = item.cloneNode(true) as HTMLElement;
+          copy.classList.add("vds-file-upload-item-ghost");
+          copy.style.insetBlockStart = `${top}px`;
+          copy.style.inlineSize = `${width}px`;
+          return copy;
+        },
+      });
+    }, []);
+
     return (
       <ul
-        ref={ref}
+        ref={composedRef}
         className={cn("vds-file-upload-list", className)}
         {...props}
       />
@@ -386,11 +405,17 @@ export function FileUploadItemProgress({
   const effective = value ?? progress;
   if (effective === undefined) return null;
   return (
-    <Progress
-      aria-label={`${file.name} upload progress`}
-      value={effective}
+    <span
       className={cn("vds-file-upload-item-progress", className)}
-    />
+      data-state={effective >= 100 ? "done" : "uploading"}
+    >
+      <Progress aria-label={`${file.name} upload progress`} value={effective} />
+      <IconCheck
+        className="vds-file-upload-item-done"
+        size={18}
+        aria-hidden="true"
+      />
+    </span>
   );
 }
 

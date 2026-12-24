@@ -4,8 +4,15 @@ import {
   type FloatingContext,
 } from "@floating-ui/react";
 import { cn } from "../../lib/utils";
-import type { CSSProperties, HTMLAttributes, ReactNode, Ref } from "react";
-import { useNavContext, useNavSubmenuContext } from "./context";
+import { useRef, type CSSProperties, type HTMLAttributes, type ReactNode, type Ref } from "react";
+import { useNavContext, useNavSubmenuContext, type NavSubmenuContextValue } from "./context";
+import { usePanelMotion } from "./usePanelMotion";
+
+/** Lets the hook run for as long as the panel is in the page. */
+function PanelMotion({ panelRef, ctx }: { panelRef: React.RefObject<HTMLElement | null>; ctx: NavSubmenuContextValue }) {
+  usePanelMotion(panelRef, ctx);
+  return null;
+}
 
 /* ──────────────────────────────────────────────
  * NavSubmenu
@@ -30,6 +37,7 @@ export function NavSubmenu({
 }: NavSubmenuProps) {
   const navCtx = useNavContext();
   const ctx = useNavSubmenuContext();
+  const panelRef = useRef<HTMLDivElement | null>(null);
   if (!ctx) {
     throw new Error(
       "vds-nav: <NavSubmenu> must be rendered inside <NavItem>.",
@@ -56,7 +64,7 @@ export function NavSubmenu({
   }
 
   // Popover mode — portal + floating UI
-  if (!open || !floating) return null;
+  if (!floating?.isMounted) return null;
 
   // Keep the submenu invisible until Floating UI has computed its real
   // position. Without this the panel paints one frame at the viewport's
@@ -71,7 +79,7 @@ export function NavSubmenu({
       : "translate3d(0px, 0px, 0px)";
   const mergedStyle: CSSProperties = {
     ...floating.floatingStyles,
-    visibility: floating.isPositioned ? undefined : "hidden",
+    visibility: floating.isPositioned || !open ? undefined : "hidden",
     // Keep the computed floating transform available to CSS animations.
     // Animating `transform` on the positioned element without this causes
     // the submenu to animate from the viewport origin instead of its anchor.
@@ -83,6 +91,8 @@ export function NavSubmenu({
 
   const setFloatingRef = (el: HTMLDivElement | null) => {
     floating.refs.setFloating(el);
+    // The callback runs with null on every render; the element stays the same.
+    if (el) panelRef.current = el;
     if (typeof ref === "function") ref(el);
     else if (ref && typeof ref === "object") {
       (ref as React.MutableRefObject<HTMLDivElement | null>).current = el;
@@ -106,12 +116,13 @@ export function NavSubmenu({
           data-collapsed-root={navCtx.collapsed ? "true" : undefined}
           data-has-heading={showPopoverHeading ? "true" : undefined}
           data-nav-size={navCtx.size}
-          data-state="open"
+          data-state={open ? "open" : "closed"}
           aria-labelledby={headingId}
           style={mergedStyle}
           {...floatingProps}
           {...rest}
         >
+          <PanelMotion panelRef={panelRef} ctx={ctx} />
           {showPopoverHeading ? (
             <div className="vds-nav__popover-header">
               <span id={headingId} className="vds-nav__popover-title">
@@ -159,6 +170,7 @@ export function NavMega({
 }: NavMegaProps) {
   const navCtx = useNavContext();
   const ctx = useNavSubmenuContext();
+  const panelRef = useRef<HTMLDivElement | null>(null);
   if (!ctx) {
     throw new Error(
       "vds-nav: <NavMega> must be rendered inside <NavItem>.",
@@ -168,7 +180,7 @@ export function NavMega({
 
   // Mega is only ever shown in popover mode; force popover behavior even if
   // the parent NavItem is nominally in inline mode.
-  if (!open || !floating) return null;
+  if (!floating?.isMounted) return null;
 
   const showPopoverHeading =
     navCtx.collapsed && popoverHeading !== undefined && popoverHeading !== null;
@@ -185,7 +197,7 @@ export function NavMega({
     // Same flash-guard as <NavSubmenu>: keep the panel hidden until
     // Floating UI computes its real position, otherwise it paints one
     // frame at the viewport's top-left and then jumps to the anchor.
-    visibility: floating.isPositioned ? undefined : "hidden",
+    visibility: floating.isPositioned || !open ? undefined : "hidden",
     "--vds-nav-floating-transform": animationBaseTransform,
     ...style,
     "--mega-cols": columns,
@@ -205,6 +217,8 @@ export function NavMega({
 
   const setFloatingRef = (el: HTMLDivElement | null) => {
     floating.refs.setFloating(el);
+    // The callback runs with null on every render; the element stays the same.
+    if (el) panelRef.current = el;
     if (typeof ref === "function") ref(el);
     else if (ref && typeof ref === "object") {
       (ref as React.MutableRefObject<HTMLDivElement | null>).current = el;
@@ -229,12 +243,13 @@ export function NavMega({
           data-has-heading={showPopoverHeading ? "true" : undefined}
           data-layout={layout}
           data-nav-size={navCtx.size}
-          data-state="open"
+          data-state={open ? "open" : "closed"}
           aria-labelledby={headingId}
           style={mergedStyle}
           {...floatingProps}
           {...rest}
         >
+          <PanelMotion panelRef={panelRef} ctx={ctx} />
           {showPopoverHeading ? (
             <div className="vds-nav__popover-header">
               <span id={headingId} className="vds-nav__popover-title">

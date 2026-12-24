@@ -1,7 +1,10 @@
-import { cn, useDirection } from "@virtari-packages/utils";
+import { cn, useComposedRefs, useDirection, useTravelingHighlight } from "@virtari-packages/utils";
 import type { ComponentRef, Ref } from "react";
 import * as DropdownMenuPrimitive from "@virtari-packages/primitives/dropdown-menu";
 import { DirectionProvider } from "@virtari-packages/primitives/direction";
+
+const HIGHLIGHTED = "[data-highlighted]";
+const HIGHLIGHT_COLOR = "--dropdown-menu-item-bg-highlighted";
 
 /* ── Root ──
  * Auto-threads the active text direction into the menu primitive so submenu placement,
@@ -37,10 +40,11 @@ export function DropdownMenuContent({
   ref,
   ...props
 }: DropdownMenuContentProps) {
+  const contentRef = useComposedRefs<HTMLDivElement>(useTravelingHighlight(HIGHLIGHTED, HIGHLIGHT_COLOR), ref);
   return (
     <DropdownMenuPrimitive.Portal>
       <DropdownMenuPrimitive.Content
-        ref={ref}
+        ref={contentRef}
         sideOffset={sideOffset}
         className={cn("vds-dropdown-menu-content", className)}
         {...props}
@@ -66,6 +70,71 @@ export function DropdownMenuItem({
       className={cn("vds-dropdown-menu-item", className)}
       {...props}
     />
+  );
+}
+
+/* ── Submenu ── */
+export const DropdownMenuSub = DropdownMenuPrimitive.Sub;
+
+export interface DropdownMenuSubTriggerProps
+  extends React.ComponentPropsWithoutRef<typeof DropdownMenuPrimitive.SubTrigger> {
+  ref?: Ref<ComponentRef<typeof DropdownMenuPrimitive.SubTrigger>>;
+}
+
+export function DropdownMenuSubTrigger({
+  className,
+  children,
+  ref,
+  ...props
+}: DropdownMenuSubTriggerProps) {
+  return (
+    <DropdownMenuPrimitive.SubTrigger
+      ref={ref}
+      className={cn("vds-dropdown-menu-item", className)}
+      {...props}
+    >
+      {children}
+      <svg
+        className="vds-dropdown-menu-sub-chevron"
+        width="12"
+        height="12"
+        viewBox="0 0 12 12"
+        fill="none"
+        aria-hidden="true"
+      >
+        <path
+          d="M4.5 3L7.5 6L4.5 9"
+          stroke="currentColor"
+          strokeWidth="1.5"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+        />
+      </svg>
+    </DropdownMenuPrimitive.SubTrigger>
+  );
+}
+
+export interface DropdownMenuSubContentProps
+  extends React.ComponentPropsWithoutRef<typeof DropdownMenuPrimitive.SubContent> {
+  ref?: Ref<ComponentRef<typeof DropdownMenuPrimitive.SubContent>>;
+}
+
+export function DropdownMenuSubContent({
+  className,
+  sideOffset = 4,
+  ref,
+  ...props
+}: DropdownMenuSubContentProps) {
+  const contentRef = useComposedRefs<HTMLDivElement>(useTravelingHighlight(HIGHLIGHTED, HIGHLIGHT_COLOR), ref);
+  return (
+    <DropdownMenuPrimitive.Portal>
+      <DropdownMenuPrimitive.SubContent
+        ref={contentRef}
+        sideOffset={sideOffset}
+        className={cn("vds-dropdown-menu-content", className)}
+        {...props}
+      />
+    </DropdownMenuPrimitive.Portal>
   );
 }
 

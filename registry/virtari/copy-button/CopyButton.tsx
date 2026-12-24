@@ -1,4 +1,4 @@
-import { cn } from "../../lib/utils";
+import { cn, useComposedRefs, useLiquidPress } from "../../lib/utils";
 import { forwardRef, useEffect, useRef, useState } from "react";
 import type { Ref } from "react";
 import { IconCheck, IconCopy } from "../icons";
@@ -47,6 +47,9 @@ export const CopyButton = forwardRef<HTMLButtonElement, CopyButtonProps>(functio
   const [status, setStatus] = useState<"idle" | "copied" | "error">("idle");
   const timer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
   const request = useRef(0);
+  const localRef = useRef<HTMLButtonElement>(null);
+  const composedRef = useComposedRefs(forwardedRef ?? suppliedRef, localRef);
+  useLiquidPress(localRef);
   useEffect(() => {
     setStatus("idle");
     return () => { request.current++; clearTimeout(timer.current); };
@@ -75,7 +78,7 @@ export const CopyButton = forwardRef<HTMLButtonElement, CopyButtonProps>(functio
   return (
     <button
       {...props}
-      ref={forwardedRef ?? suppliedRef}
+      ref={composedRef}
       type={props.type ?? "button"}
       className={cn("vds-copy-button", className)}
       data-variant={variant}
@@ -88,14 +91,11 @@ export const CopyButton = forwardRef<HTMLButtonElement, CopyButtonProps>(functio
       onClick={handleCopy}
     >
       <span className="vds-copy-button__icon" aria-hidden="true">
-        {copied ? (
-          <IconCheck aria-hidden focusable={false} />
-        ) : (
-          <IconCopy aria-hidden focusable={false} />
-        )}
+        <IconCopy aria-hidden focusable={false} data-shown={!copied} />
+        <IconCheck aria-hidden focusable={false} data-shown={copied} />
       </span>
       {label && (
-        <span className="vds-copy-button__label">
+        <span className="vds-copy-button__label vds-control-text">
           {feedback || label}
         </span>
       )}

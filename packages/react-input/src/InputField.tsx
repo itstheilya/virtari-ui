@@ -8,6 +8,7 @@ import {
 import {
   IconEye,
   IconEyeOff,
+  IconX,
 } from "@virtari-packages/react-icons";
 import { cn, useComposedRefs, useFormReset } from "@virtari-packages/utils";
 import { useId, useState, useRef } from "react";
@@ -39,6 +40,10 @@ export interface InputFieldProps
   showCounter?: boolean;
   counterFormatter?: (current: number, maxLength?: number) => ReactNode;
   revealable?: boolean;
+  /** A clear button that buds off the field's end while there is text. */
+  clearable?: boolean;
+  /** Accessible name of the clear button. Default: "Clear". */
+  clearLabel?: string;
   showStrengthMeter?: boolean;
   strengthFormatter?: (score: number, value: string) => ReactNode;
   afterControl?: ReactNode;
@@ -82,6 +87,8 @@ export const InputField = forwardRef<HTMLInputElement, InputFieldProps>(function
   showCounter,
   counterFormatter = defaultCounterFormatter,
   revealable = false,
+  clearable = false,
+  clearLabel = "Clear",
   showStrengthMeter = false,
   strengthFormatter = defaultStrengthFormatter,
   afterControl,
@@ -108,6 +115,7 @@ export const InputField = forwardRef<HTMLInputElement, InputFieldProps>(function
   const errorId = hasFieldContent(error) ? `${controlId}-error` : undefined;
   const resolvedInvalid = invalid ?? (ariaInvalid !== undefined ? isInvalid(ariaInvalid) : hasFieldContent(error));
   const [revealed, setRevealed] = useState(false);
+  const [swapped, setSwapped] = useState(false);
   const [pwAnim, setPwAnim] = useState<"reveal" | "hide" | null>(null);
   const [uncontrolledValue, setUncontrolledValue] = useState(
     resolveTextValue(defaultValue),
@@ -130,6 +138,16 @@ export const InputField = forwardRef<HTMLInputElement, InputFieldProps>(function
   );
 
   const canReveal = revealable && type === "password";
+  const canClear = clearable && !canReveal;
+  const clearVisible = canClear && currentLength > 0 && !disabled && !props.readOnly;
+  const clear = () => {
+    const input = localRef.current;
+    if (!input) return;
+    // Through the native setter, so onChange and form libraries hear a normal edit.
+    Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, "value")?.set?.call(input, "");
+    input.dispatchEvent(new Event("input", { bubbles: true }));
+    input.focus();
+  };
   const resolvedType = canReveal && revealed ? "text" : type;
   const strengthScore =
     showStrengthMeter && type === "password"
@@ -187,7 +205,8 @@ export const InputField = forwardRef<HTMLInputElement, InputFieldProps>(function
     >
       <div
         className="vds-input-field-control"
-        data-has-action={canReveal || undefined}
+        data-has-action={canReveal || canClear || undefined}
+        data-clearable={canClear || undefined}
         data-pw-anim={pwAnim ?? undefined}
         onAnimationEnd={() => setPwAnim(null)}
       >
@@ -218,8 +237,10 @@ export const InputField = forwardRef<HTMLInputElement, InputFieldProps>(function
             aria-label={revealed ? "Hide password" : "Show password"}
             aria-pressed={revealed}
             disabled={disabled}
+            data-swapped={swapped || undefined}
             onClick={() => {
               const next = !revealed;
+              setSwapped(true);
               setRevealed(next);
               setPwAnim(next ? "reveal" : "hide");
             }}
@@ -229,6 +250,19 @@ export const InputField = forwardRef<HTMLInputElement, InputFieldProps>(function
             ) : (
               <IconEye size={16} stroke={1.75} aria-hidden />
             )}
+          </button>
+        ) : null}
+
+        {canClear ? (
+          <button
+            type="button"
+            className="vds-input-field-action vds-input-field-clear"
+            aria-label={clearLabel}
+            data-visible={clearVisible || undefined}
+            disabled={!clearVisible}
+            onClick={clear}
+          >
+            <IconX size={16} stroke={1.75} aria-hidden />
           </button>
         ) : null}
       </div>

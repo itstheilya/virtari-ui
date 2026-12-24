@@ -274,6 +274,12 @@ export function FAQAccordion({
 }: FAQAccordionProps);
 ```
 
+Source: `packages/react-accordion/src/useHeightHandoff.ts`
+
+```tsx
+export function useHeightHandoff<T extends HTMLElement>();
+```
+
 ## Source files
 
 - `packages/react-accordion/src/Accordion.css`
@@ -281,4 +287,5 @@ export function FAQAccordion({
 - `packages/react-accordion/src/Accordion.tsx`
 - `packages/react-accordion/src/FAQAccordion.tsx`
 - `packages/react-accordion/src/index.ts`
+- `packages/react-accordion/src/useHeightHandoff.ts`
 - `packages/react-accordion/package.json`

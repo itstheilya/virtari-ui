@@ -254,7 +254,8 @@ export interface DragConfig {
   dragHandleOnly: boolean;
   onDragStart: () => void;
   onDragMove: (sizePx: number) => void;
-  onDragEnd: (target: SettleTarget) => void;
+  /** `velocity` in px per ms, positive while opening. */
+  onDragEnd: (target: SettleTarget, velocity: number) => void;
   getContentEl: () => HTMLElement | null;
   getHeaderEl?: () => HTMLElement | null;
   getHandleEl: () => HTMLElement | null;
@@ -564,6 +565,17 @@ Source: `packages/react-drawer/src/utils.ts`
 
 ```tsx
 export function applyRubberband(openPx: number, drawerSize: number): number;
+```
+
+Source: `packages/react-drawer/src/utils.ts`
+
+```tsx
+export function getReleaseTiming(
+  from: number,
+  to: number,
+  velocity: number,
+  { closing, fullSize }: { closing: boolean; fullSize: number },
+): { ms: number; ease: string } | null;
 ```
 
 Source: `packages/react-drawer/src/utils.ts`

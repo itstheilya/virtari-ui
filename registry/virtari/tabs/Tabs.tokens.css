@@ -39,8 +39,6 @@
     --tabs-indicator-radius: 0px;
     --tabs-indicator-inset: 0px;
     --tabs-indicator-display: none;
-    --tabs-indicator-transition-duration: var(--vds-duration-fast, 100ms);
-    --tabs-indicator-transition-ease: var(--vds-ease-out, cubic-bezier(0, 0, 0.2, 1));
   }
 
   /* ── Trigger ── */
@@ -96,9 +94,9 @@
     --tabs-content-focus-ring-radius: var(--vds-radius-control, var(--vds-radius-element, 0.375rem));
 
     /* Enter animation when a panel becomes active */
-    --tabs-content-enter-duration: var(--vds-duration-fast, 100ms);
-    --tabs-content-enter-ease: var(--vds-ease-out, cubic-bezier(0, 0, 0.2, 1));
-    --tabs-content-enter-translate: 0.5rem;
+    --tabs-content-enter-duration: var(--vds-duration-slow, 300ms);
+    --tabs-content-enter-ease: var(--vds-ease-swift, cubic-bezier(0.23, 1, 0.32, 1));
+    --tabs-content-enter-translate: 1rem;
   }
 
   /* ── Root (Tabs) wrapper ── */
@@ -109,10 +107,10 @@
 
   /* ── Panels carousel ── */
   .vds-tabs-panels {
-    --tabs-panels-transition-duration: 320ms;
+    --tabs-panels-transition-duration: 420ms;
     --tabs-panels-transition-ease: var(
-      --vds-ease-out,
-      cubic-bezier(0.2, 0.9, 0.25, 1)
+      --vds-ease-fluid,
+      cubic-bezier(0.22, 1, 0.36, 1)
     );
     --tabs-panels-padding-block: var(--vds-space-4, 1rem);
   }

@@ -2,10 +2,8 @@ import { cn } from "@virtari-packages/utils";
 import {
   forwardRef,
   useCallback,
-  useLayoutEffect,
   useMemo,
   useRef,
-  useState,
   type CSSProperties,
   type ElementType,
   type HTMLAttributes,
@@ -19,6 +17,7 @@ import {
   type BottomNavVariant,
 } from "./context";
 import { useAutoHide } from "./useAutoHide";
+import { useTravelIndicator } from "./use-travel-indicator";
 
 export type { BottomNavVariant, BottomNavSize, BottomNavMatchStrategy };
 
@@ -52,7 +51,8 @@ export interface BottomNavProps extends HTMLAttributes<HTMLElement> {
   autoHide?: boolean;
   /**
    * Slide a shared-element indicator between items on active change.
-   * Applies to `"material"` and `"underline"` variants. Default `true`.
+   * Applies to `"material"` and `"underline"` variants, where a held pointer
+   * can also drag it to another item. Default `true`.
    */
   animatedIndicator?: boolean;
   /**
@@ -101,16 +101,6 @@ export const BottomNav = forwardRef<HTMLElement, BottomNavProps>(
 
     const localRef = useRef<HTMLElement | null>(null);
     const indicatorRef = useRef<HTMLSpanElement | null>(null);
-    const activeItemRef = useRef<HTMLElement | null>(null);
-    const [indicatorMeasured, setIndicatorMeasured] = useState(false);
-    /**
-     * Increments whenever the active item changes — used as a React `key`
-     * on the material sliding indicator so the pill-open @keyframes
-     * restarts from `scaleX(0.15)` on every activation (React remounts
-     * the element on key change).
-     */
-    const [pillKey, setPillKey] = useState(0);
-
     const setRef = useCallback(
       (node: HTMLElement | null) => {
         localRef.current = node;
@@ -133,119 +123,7 @@ export const BottomNav = forwardRef<HTMLElement, BottomNavProps>(
     const showSlidingIndicator =
       animatedIndicator && (variant === "material" || variant === "underline");
 
-    // Measure the active item and position the sliding indicator.
-    useLayoutEffect(() => {
-      if (!showSlidingIndicator) {
-        setIndicatorMeasured(false);
-        return;
-      }
-      const root = localRef.current;
-      const indicator = indicatorRef.current;
-      if (!root || !indicator) return;
-
-      const measure = () => {
-        const activeItem = root.querySelector<HTMLElement>(
-          '.vds-bottom-nav__item[data-active="true"]',
-        );
-        if (!activeItem) {
-          setIndicatorMeasured(false);
-          activeItemRef.current = null;
-          indicator.style.opacity = "0";
-          return;
-        }
-
-        // Bump pillKey whenever the active item element identity changes.
-        // For the material variant this is the remount trigger that restarts
-        // the scaleX-open animation. Underline/floating ignore this key
-        // (they keep a stable span and rely on CSS transitions).
-        if (activeItem !== activeItemRef.current) {
-          activeItemRef.current = activeItem;
-          setPillKey((k) => k + 1);
-        }
-
-        const rootRect = root.getBoundingClientRect();
-        const itemRect = activeItem.getBoundingClientRect();
-        const iconHost = activeItem.querySelector<HTMLElement>(
-          ".vds-bottom-nav__icon",
-        );
-        const iconRect = iconHost?.getBoundingClientRect();
-
-        // Logical inline-start so RTL flips correctly.
-        const isRtl = window.getComputedStyle(root).direction === "rtl";
-        const itemStart = isRtl
-          ? rootRect.right - itemRect.right
-          : itemRect.left - rootRect.left;
-
-        let inlineSize: number;
-        let blockSize: number | null = null;
-        let blockStart: number | null = null;
-        let centeredStart: number;
-
-        if (variant === "material") {
-          // Pill hugs the icon. Block-size is bounded to the icon's
-          // block extent so the pill's top/bottom never cross into the
-          // item's inner padding or the label underneath.
-          const iconW = iconRect?.width ?? 24;
-          const iconH = iconRect?.height ?? 24;
-          inlineSize = iconW + 32;
-          blockSize = iconH + 8;
-
-          // Vertically center on the icon — item center would overlap the label.
-          if (iconRect) {
-            const iconCenterY =
-              iconRect.top - rootRect.top + iconRect.height / 2;
-            blockStart = iconCenterY - blockSize / 2;
-          }
-          centeredStart = itemStart + (itemRect.width - inlineSize) / 2;
-        } else if (variant === "underline") {
-          inlineSize = itemRect.width * 0.48;
-          centeredStart = itemStart + (itemRect.width - inlineSize) / 2;
-        } else {
-          inlineSize = itemRect.width;
-          centeredStart = itemStart;
-        }
-
-        indicator.style.setProperty(
-          "inset-inline-start",
-          `${Math.round(centeredStart)}px`,
-        );
-        indicator.style.setProperty(
-          "inline-size",
-          `${Math.round(inlineSize)}px`,
-        );
-        if (blockSize != null) {
-          indicator.style.setProperty("block-size", `${Math.round(blockSize)}px`);
-        } else {
-          indicator.style.removeProperty("block-size");
-        }
-        if (blockStart != null) {
-          indicator.style.setProperty(
-            "inset-block-start",
-            `${Math.round(blockStart)}px`,
-          );
-        } else {
-          indicator.style.removeProperty("inset-block-start");
-        }
-        setIndicatorMeasured(true);
-      };
-
-      // Measure on mount, on current path change, and on resize.
-      measure();
-
-      const ro = new ResizeObserver(() => measure());
-      ro.observe(root);
-
-      window.addEventListener("resize", measure);
-      return () => {
-        ro.disconnect();
-        window.removeEventListener("resize", measure);
-      };
-      // `pillKey` is included so that when the material indicator remounts
-      // (React replaces the span via a key change), this effect re-runs and
-      // re-applies the inline position/size styles to the fresh DOM node.
-      // Without it the new span would mount without measurements and nothing
-      // would render.
-    }, [showSlidingIndicator, currentPath, variant, size, children, pillKey]);
+    useTravelIndicator(localRef, indicatorRef, showSlidingIndicator, variant);
 
     const mergedStyle: CSSProperties = {
       ...style,
@@ -274,14 +152,8 @@ export const BottomNav = forwardRef<HTMLElement, BottomNavProps>(
           {children}
           {showSlidingIndicator && (
             <span
-              // Re-key the material pill on each active-item change so
-              // React remounts the element and the CSS `@keyframes`
-              // pill-open animation fires fresh ("opens from centre").
-              // Underline keeps a stable key — it slides via transitions.
-              key={variant === "material" ? `pill-${pillKey}` : "slider"}
               ref={indicatorRef}
               className="vds-bottom-nav__sliding-indicator"
-              data-measured={indicatorMeasured ? "true" : undefined}
               aria-hidden="true"
             />
           )}

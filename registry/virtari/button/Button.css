@@ -8,6 +8,7 @@
     justify-content: center;
     gap: var(--button-gap);
     position: relative;
+    isolation: isolate;
     vertical-align: middle;
 
     box-sizing: border-box;
@@ -49,7 +50,7 @@
       color            var(--button-transition-duration) var(--button-transition-easing),
       box-shadow       var(--button-transition-duration) var(--button-transition-easing),
       opacity          var(--button-transition-duration) var(--button-transition-easing),
-      scale            var(--button-transition-duration) var(--button-transition-easing);
+      var(--button-press-transition);
   }
 
   /* Interaction states */
@@ -60,12 +61,60 @@
     border-color: var(--button-border-hover);
   }
 
+  /* A fine pointer swells the button a little; touch goes straight to the press. */
+  @media (hover: hover) and (pointer: fine) {
+    .vds-button:hover:not(:disabled):not([aria-disabled="true"]) {
+      scale: var(--button-hover-scale);
+      --button-press-transition: scale var(--vds-spring-swell-duration, 300ms) var(--vds-spring-swell, ease-out);
+    }
+  }
+
   .vds-button:active:not(:disabled):not([aria-disabled="true"]) {
     background-color: var(--button-bg-active);
     --button-overlay: var(--button-overlay-active);
     color: var(--button-text-active);
     border-color: var(--button-border-active);
     scale: var(--button-press-scale);
+    --button-press-transition: scale var(--vds-spring-press-duration, 300ms) var(--vds-spring-press, ease-out);
+  }
+
+  /* Press light: starts where the pointer landed and spreads as it fades. It is
+     clipped here, not on the button, so badges and focus rings stay whole. */
+  .vds-button-light {
+    position: absolute;
+    inset: calc(-1 * var(--button-border-width));
+    z-index: -1;
+    border-radius: inherit;
+    overflow: clip;
+    pointer-events: none;
+  }
+
+  .vds-button-light::before {
+    content: "";
+    position: absolute;
+    left: var(--vds-press-x, 50%);
+    top: var(--vds-press-y, 50%);
+    inline-size: clamp(4.5rem, 100%, 15rem);
+    aspect-ratio: 1;
+    translate: -50% -50%;
+    scale: 1.6;
+    border-radius: 50%;
+    background: radial-gradient(closest-side, var(--button-light), transparent);
+    opacity: 0;
+    transition:
+      opacity var(--vds-press-light-out, 420ms) var(--vds-ease-out, ease-out),
+      scale var(--vds-press-light-out, 420ms) var(--vds-ease-swift, ease-out);
+  }
+
+  .vds-button[data-pressed] > .vds-button-light::before {
+    opacity: 1;
+    scale: 1;
+    transition: opacity var(--vds-press-light-in, 240ms) var(--vds-ease-swift, ease-out);
+    animation: vds-button-light-in var(--vds-press-light-in, 240ms) var(--vds-ease-swift, ease-out);
+  }
+
+  .vds-button[data-variant="link"] > .vds-button-light {
+    display: none;
   }
 
   .vds-button:focus-visible {
@@ -77,6 +126,7 @@
   .vds-button[data-variant="link"] {
     text-decoration: underline;
     text-underline-offset: 0.2em;
+    --button-hover-scale: 1;
   }
   .vds-button[data-variant="link"]:hover:not(:disabled):not([aria-disabled="true"]) {
     text-decoration-thickness: 2px;
@@ -97,6 +147,9 @@
     justify-content: center;
     gap: var(--button-gap);
     min-inline-size: 0;
+    transition:
+      opacity var(--vds-duration-normal, 200ms) var(--vds-ease-swift, ease-out),
+      visibility var(--vds-duration-normal, 200ms);
   }
 
   .vds-button-label {
@@ -115,6 +168,8 @@
   }
 
   .vds-button[data-icon-only] {
+    --button-hover-scale: 1.04;
+    --button-press-scale: 0.92;
     padding-inline: 0;
     inline-size: var(--button-height);
     aspect-ratio: 1;
@@ -123,6 +178,9 @@
 
   .vds-button[data-full-width] {
     inline-size: 100%;
+    /* A percentage of a full row is a lot of pixels. */
+    --button-hover-scale: 1;
+    --button-press-scale: 0.985;
   }
 
   .vds-button[aria-busy="true"] {
@@ -131,6 +189,7 @@
 
   .vds-button[aria-busy="true"] > .vds-button-content {
     visibility: hidden;
+    opacity: 0;
   }
 
   /* Spinner */
@@ -140,6 +199,7 @@
     align-items: center;
     justify-content: center;
     inset: 0;
+    animation: vds-button-spinner-in var(--vds-duration-normal, 200ms) var(--vds-ease-swift, ease-out);
   }
 
   .vds-button-spinner::after {
@@ -173,10 +233,27 @@
   }
 
   @media (prefers-reduced-motion: reduce) {
-    .vds-button { transition-duration: 0s; --button-press-scale: 1; }
+    .vds-button,
+    .vds-button:is([data-full-width], [data-icon-only]) {
+      transition-duration: 0s;
+      --button-press-scale: 1;
+      --button-hover-scale: 1;
+    }
+    .vds-button-content { transition: none; }
+    .vds-button-spinner { animation: none; }
+    .vds-button-light::before,
+    .vds-button[data-pressed] > .vds-button-light::before { scale: 1; animation: none; }
   }
 
   /* Keyframes */
+  @keyframes vds-button-light-in {
+    from { scale: 0.4; }
+  }
+
+  @keyframes vds-button-spinner-in {
+    from { opacity: 0; scale: 0.5; }
+  }
+
   @keyframes vds-button-spin {
     to {
       rotate: 360deg;

@@ -1,4 +1,5 @@
 import { useLayoutEffect, type RefObject } from "react";
+import { createTravel, type TravelBox } from "../../lib/utils";
 
 export function useTabsIndicator(
   listRef: RefObject<HTMLDivElement | null>,
@@ -14,8 +15,33 @@ export function useTabsIndicator(
       list.style.removeProperty("--tabs-indicator-ty");
       list.style.removeProperty("--tabs-indicator-w");
       list.style.removeProperty("--tabs-indicator-h");
+      list.style.removeProperty("--tabs-indicator-dx");
+      list.style.removeProperty("--tabs-indicator-dy");
+      list.style.removeProperty("--tabs-indicator-sx");
+      list.style.removeProperty("--tabs-indicator-sy");
       return;
     }
+
+    // Added to a physical x: `::after` is anchored at the inline start, which
+    // is the right edge in RTL, while offsets and translate are physical.
+    let anchor = (_box: TravelBox) => 0;
+    const travel = createTravel(({ box, dx, dy, sx, sy }) => {
+      list.style.setProperty("--tabs-indicator-tx", `${box.x + anchor(box)}px`);
+      list.style.setProperty("--tabs-indicator-ty", `${box.y}px`);
+      list.style.setProperty("--tabs-indicator-w", `${box.w}px`);
+      list.style.setProperty("--tabs-indicator-h", `${box.h}px`);
+      list.style.setProperty("--tabs-indicator-dx", `${dx.toFixed(2)}px`);
+      list.style.setProperty("--tabs-indicator-dy", `${dy.toFixed(2)}px`);
+      list.style.setProperty("--tabs-indicator-sx", sx.toFixed(4));
+      list.style.setProperty("--tabs-indicator-sy", sy.toFixed(4));
+    }, 4);
+    const boxOf = (item: HTMLElement): TravelBox => ({
+      x: item.offsetLeft,
+      y: item.offsetTop,
+      w: item.offsetWidth,
+      h: item.offsetHeight,
+    });
+    let last: HTMLElement | null = null;
 
     const measure = () => {
       const el = listRef.current;
@@ -25,30 +51,20 @@ export function useTabsIndicator(
       );
       if (!active) {
         el.style.setProperty("--tabs-indicator-ready", "0");
+        last = null;
+        travel.hide();
         return;
       }
 
-      /* offsetLeft/offsetTop are scroll-independent content-coordinate values
-         (measured from the offsetParent's inside-border). The list has
-         `position: relative`, so it IS the offsetParent. Since ::after is
-         anchored at `inset-inline-start: 0` on the padding box, `translate`
-         lands it at the trigger's position — whether the list is scrolled or
-         not.
-
-         In RTL, `inset-inline-start` resolves to the physical right edge
-         while `offsetLeft`/`translateX` are physical-left. To make the
-         physical translate land on the active trigger's physical-left edge,
-         negate the delta from the right anchor: offsetLeft + offsetWidth -
-         clientWidth. */
+      /* offsetLeft/offsetTop are scroll-independent and measured from the
+         list, which is `position: relative`, so the indicator lands on the
+         trigger whether the list is scrolled or not. */
       const rtl = getComputedStyle(el).direction === "rtl";
-      const tx = rtl
-        ? active.offsetLeft + active.offsetWidth - el.clientWidth
-        : active.offsetLeft;
-      el.style.setProperty("--tabs-indicator-tx", `${tx}px`);
-      el.style.setProperty("--tabs-indicator-ty", `${active.offsetTop}px`);
-      el.style.setProperty("--tabs-indicator-w", `${active.offsetWidth}px`);
-      el.style.setProperty("--tabs-indicator-h", `${active.offsetHeight}px`);
+      const width = el.clientWidth;
+      anchor = (box) => (rtl ? box.w - width : 0);
       el.style.setProperty("--tabs-indicator-ready", "1");
+      travel.to(boxOf(active), last !== null && last !== active);
+      last = active;
     };
 
     let rafId = 0;
@@ -82,6 +98,13 @@ export function useTabsIndicator(
       mo.observe(ancestor, { attributes: true, attributeFilter: ["dir"] });
     }
 
+    const press = (e: PointerEvent) => {
+      if (e.button === 0 && e.target instanceof Node && last?.contains(e.target)) travel.lift(true);
+    };
+    const release = () => travel.lift(false);
+    list.addEventListener("pointerdown", press);
+    window.addEventListener("pointerup", release);
+    window.addEventListener("pointercancel", release);
     window.addEventListener("resize", update);
     measure();
     update();
@@ -90,6 +113,10 @@ export function useTabsIndicator(
       if (rafId) cancelAnimationFrame(rafId);
       mo.disconnect();
       ro.disconnect();
+      travel.stop();
+      list.removeEventListener("pointerdown", press);
+      window.removeEventListener("pointerup", release);
+      window.removeEventListener("pointercancel", release);
       window.removeEventListener("resize", update);
     };
   }, [listRef, enabled]);

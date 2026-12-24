@@ -253,6 +253,12 @@ export function useTabsAutoScroll(
 );
 ```
 
+Source: `packages/react-tabs/src/use-tabs-direction.ts`
+
+```tsx
+export function useTabsDirection(rootRef: RefObject<HTMLElement | null>);
+```
+
 Source: `packages/react-tabs/src/use-tabs-indicator.ts`
 
 ```tsx
@@ -281,6 +287,7 @@ export function useTabsSwipe(
 - `packages/react-tabs/src/use-carousel-swipe.ts`
 - `packages/react-tabs/src/use-responsive-orientation.ts`
 - `packages/react-tabs/src/use-tabs-auto-scroll.ts`
+- `packages/react-tabs/src/use-tabs-direction.ts`
 - `packages/react-tabs/src/use-tabs-indicator.ts`
 - `packages/react-tabs/src/use-tabs-swipe.ts`
 - `packages/react-tabs/package.json`

@@ -58,10 +58,17 @@ export interface TagInputProps
 }
 ```
 
+Source: `packages/react-tag-input/src/useTagTravel.ts`
+
+```tsx
+export function useTagTravel(rootRef: RefObject<HTMLElement | null>, value: string[]);
+```
+
 ## Source files
 
 - `packages/react-tag-input/src/index.ts`
 - `packages/react-tag-input/src/TagInput.css`
 - `packages/react-tag-input/src/TagInput.tokens.css`
 - `packages/react-tag-input/src/TagInput.tsx`
+- `packages/react-tag-input/src/useTagTravel.ts`
 - `packages/react-tag-input/package.json`

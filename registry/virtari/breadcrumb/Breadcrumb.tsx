@@ -5,13 +5,16 @@ import {
   Fragment,
   isValidElement,
   useContext,
+  useLayoutEffect,
   useMemo,
+  useRef,
   type ReactElement,
   type ReactNode,
   type Ref,
+  type RefObject,
 } from "react";
 import { Slot } from "../../lib/primitives/slot";
-import { cn } from "../../lib/utils";
+import { cn, prefersReducedMotion, useComposedRefs } from "../../lib/utils";
 import {
   IconChevronRight,
   IconPointFilled,
@@ -168,6 +171,29 @@ export function Breadcrumb({
   );
 }
 
+/** Going a level deeper, the new crumb slides out from the one before it. */
+function useCrumbArrival(listRef: RefObject<HTMLOListElement | null>) {
+  useLayoutEffect(() => {
+    const list = listRef.current;
+    if (!list) return;
+    const observer = new MutationObserver((changes) => {
+      if (prefersReducedMotion()) return;
+      const added = changes.flatMap((change) => Array.from(change.addedNodes));
+      const removed = changes.some((change) => change.removedNodes.length > 0);
+      const css = getComputedStyle(list);
+      const easing = css.getPropertyValue("--vds-ease-swift").trim() || "ease-out";
+      const from = css.direction === "rtl" ? 8 : -8;
+      for (const node of added) {
+        // A trail that is replaced rather than extended has not gone deeper.
+        if (!(node instanceof HTMLElement) || removed || !node.animate) continue;
+        node.animate([{ opacity: 0, translate: `${from}px 0`, filter: "blur(2px)" }, { opacity: 1, translate: "0 0", filter: "blur(0)" }], { duration: 300, easing });
+      }
+    });
+    observer.observe(list, { childList: true });
+    return () => observer.disconnect();
+  }, [listRef]);
+}
+
 /* ── BreadcrumbList (<ol>) ── */
 
 export interface BreadcrumbListProps
@@ -180,9 +206,12 @@ export function BreadcrumbList({
   ref,
   ...props
 }: BreadcrumbListProps) {
+  const listRef = useRef<HTMLOListElement>(null);
+  const composedRef = useComposedRefs(listRef, ref);
+  useCrumbArrival(listRef);
   return (
     <ol
-      ref={ref}
+      ref={composedRef}
       className={cn("vds-breadcrumb__list", className)}
       {...props}
     />

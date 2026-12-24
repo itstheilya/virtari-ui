@@ -44,8 +44,8 @@
     --bottom-nav-font-weight: var(--vds-font-weight-medium, 500);
 
     /* Motion */
-    --bottom-nav-transition-duration: var(--vds-duration-normal, 200ms);
-    --bottom-nav-transition-easing: var(--vds-ease-out, cubic-bezier(0, 0, 0.2, 1));
+    --bottom-nav-transition-duration: var(--vds-duration-slower, 400ms);
+    --bottom-nav-transition-easing: var(--vds-ease-fluid, cubic-bezier(0.22, 1, 0.36, 1));
     --bottom-nav-hide-translate: calc(100% + var(--bottom-nav-safe-area));
 
     /* Sliding indicator (material / underline).

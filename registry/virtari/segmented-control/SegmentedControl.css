@@ -24,6 +24,18 @@
     overflow-y: visible;
   }
 
+  /* ── Dragging the selection ───────────────────────────────────────────────
+   * The page still scrolls up and down from the selected item; sideways is
+   * the drag. Set only where the row itself has nothing to scroll. */
+  .vds-segmented-control
+    .vds-tabs-list[data-touch-drag]
+    .vds-tabs-trigger[data-state="checked"] {
+    touch-action: pan-y;
+  }
+  .vds-segmented-control .vds-tabs-list[data-dragging] .vds-tabs-trigger {
+    cursor: grabbing;
+  }
+
   /* ── State bridge ──────────────────────────────────────────────────────────
    * RadioGroup items carry data-state="checked" (not "active").
    * Tabs CSS targets [data-state="active"] — we bridge that gap here.

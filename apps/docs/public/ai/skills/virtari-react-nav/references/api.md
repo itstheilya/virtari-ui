@@ -199,6 +199,20 @@ export function useNavPopoverCloser(): NavPopoverCloser | null;
 Source: `packages/react-nav/src/context.ts`
 
 ```tsx
+export interface NavPanelRecord {
+  trigger: HTMLElement | null;
+  /** The panel while it is open. */
+  panel: HTMLElement | null;
+  /** Where it was when it closed, and when that was. */
+  box: DOMRect | null;
+  closedAt: number;
+  close: () => void;
+}
+```
+
+Source: `packages/react-nav/src/context.ts`
+
+```tsx
 export function isActivePath(
   href: string | undefined,
   currentPath: string | undefined,
@@ -604,6 +618,12 @@ export function NavMegaSection({
 }: NavMegaSectionProps);
 ```
 
+Source: `packages/react-nav/src/usePanelMotion.ts`
+
+```tsx
+export function usePanelMotion(panelRef: RefObject<HTMLElement | null>, ctx: NavSubmenuContextValue);
+```
+
 Source: `packages/react-nav/src/useSubmenu.ts`
 
 ```tsx
@@ -627,5 +647,6 @@ export function useSubmenu({
 - `packages/react-nav/src/NavItem.tsx`
 - `packages/react-nav/src/NavList.tsx`
 - `packages/react-nav/src/NavSubmenu.tsx`
+- `packages/react-nav/src/usePanelMotion.ts`
 - `packages/react-nav/src/useSubmenu.ts`
 - `packages/react-nav/package.json`

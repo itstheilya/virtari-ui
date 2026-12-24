@@ -1742,6 +1742,11 @@ publishing with OIDC.
           "path": "registry/virtari/accordion/index.ts",
           "type": "registry:file",
           "target": "~/src/virtari/components/accordion/index.ts"
+        },
+        {
+          "path": "registry/virtari/accordion/useHeightHandoff.ts",
+          "type": "registry:file",
+          "target": "~/src/virtari/components/accordion/useHeightHandoff.ts"
         }
       ],
       "docs": "Import from \"./src/virtari/components/accordion\". Source and styles are installed into your project and can be edited."
@@ -1778,6 +1783,11 @@ publishing with OIDC.
           "path": "registry/virtari/alert/index.ts",
           "type": "registry:file",
           "target": "~/src/virtari/components/alert/index.ts"
+        },
+        {
+          "path": "registry/virtari/alert/useAlertPresence.ts",
+          "type": "registry:file",
+          "target": "~/src/virtari/components/alert/useAlertPresence.ts"
         }
       ],
       "docs": "Import from \"./src/virtari/components/alert\". Source and styles are installed into your project and can be edited."
@@ -1932,6 +1942,11 @@ publishing with OIDC.
           "path": "registry/virtari/bottom-nav/index.ts",
           "type": "registry:file",
           "target": "~/src/virtari/components/bottom-nav/index.ts"
+        },
+        {
+          "path": "registry/virtari/bottom-nav/use-travel-indicator.ts",
+          "type": "registry:file",
+          "target": "~/src/virtari/components/bottom-nav/use-travel-indicator.ts"
         },
         {
           "path": "registry/virtari/bottom-nav/useAutoHide.ts",
@@ -2142,6 +2157,11 @@ publishing with OIDC.
           "path": "registry/virtari/carousel/index.ts",
           "type": "registry:file",
           "target": "~/src/virtari/components/carousel/index.ts"
+        },
+        {
+          "path": "registry/virtari/carousel/momentum.ts",
+          "type": "registry:file",
+          "target": "~/src/virtari/components/carousel/momentum.ts"
         }
       ],
       "docs": "Import from \"./src/virtari/components/carousel\". Source and styles are installed into your project and can be edited."
@@ -2386,6 +2406,11 @@ publishing with OIDC.
           "path": "registry/virtari/collapsible/index.ts",
           "type": "registry:file",
           "target": "~/src/virtari/components/collapsible/index.ts"
+        },
+        {
+          "path": "registry/virtari/collapsible/useHeightHandoff.ts",
+          "type": "registry:file",
+          "target": "~/src/virtari/components/collapsible/useHeightHandoff.ts"
         }
       ],
       "docs": "Import from \"./src/virtari/components/collapsible\". Source and styles are installed into your project and can be edited."
@@ -5560,6 +5585,11 @@ publishing with OIDC.
           "target": "~/src/virtari/components/nav/NavSubmenu.tsx"
         },
         {
+          "path": "registry/virtari/nav/usePanelMotion.ts",
+          "type": "registry:file",
+          "target": "~/src/virtari/components/nav/usePanelMotion.ts"
+        },
+        {
           "path": "registry/virtari/nav/useSubmenu.ts",
           "type": "registry:file",
           "target": "~/src/virtari/components/nav/useSubmenu.ts"
@@ -5605,6 +5635,11 @@ publishing with OIDC.
           "path": "registry/virtari/number-input/NumberInputField.tsx",
           "type": "registry:file",
           "target": "~/src/virtari/components/number-input/NumberInputField.tsx"
+        },
+        {
+          "path": "registry/virtari/number-input/useDigitRoll.ts",
+          "type": "registry:file",
+          "target": "~/src/virtari/components/number-input/useDigitRoll.ts"
         }
       ],
       "docs": "Import from \"./src/virtari/components/number-input\". Source and styles are installed into your project and can be edited."
@@ -5640,6 +5675,11 @@ publishing with OIDC.
           "path": "registry/virtari/otp-input/OtpInput.tsx",
           "type": "registry:file",
           "target": "~/src/virtari/components/otp-input/OtpInput.tsx"
+        },
+        {
+          "path": "registry/virtari/otp-input/useDigitFill.ts",
+          "type": "registry:file",
+          "target": "~/src/virtari/components/otp-input/useDigitFill.ts"
         }
       ],
       "docs": "Import from \"./src/virtari/components/otp-input\". Source and styles are installed into your project and can be edited."
@@ -5682,6 +5722,11 @@ publishing with OIDC.
           "path": "registry/virtari/pagination/Pagination.tsx",
           "type": "registry:file",
           "target": "~/src/virtari/components/pagination/Pagination.tsx"
+        },
+        {
+          "path": "registry/virtari/pagination/use-pages-motion.ts",
+          "type": "registry:file",
+          "target": "~/src/virtari/components/pagination/use-pages-motion.ts"
         },
         {
           "path": "registry/virtari/pagination/use-pagination.ts",
@@ -5923,6 +5968,11 @@ publishing with OIDC.
           "path": "registry/virtari/radio-group/useRadioDirection.ts",
           "type": "registry:file",
           "target": "~/src/virtari/components/radio-group/useRadioDirection.ts"
+        },
+        {
+          "path": "registry/virtari/radio-group/useTileTravel.ts",
+          "type": "registry:file",
+          "target": "~/src/virtari/components/radio-group/useTileTravel.ts"
         }
       ],
       "docs": "Import from \"./src/virtari/components/radio-group\". Source and styles are installed into your project and can be edited."
@@ -6208,6 +6258,11 @@ publishing with OIDC.
           "path": "registry/virtari/skeleton/Skeleton.tsx",
           "type": "registry:file",
           "target": "~/src/virtari/components/skeleton/Skeleton.tsx"
+        },
+        {
+          "path": "registry/virtari/skeleton/SkeletonSwap.tsx",
+          "type": "registry:file",
+          "target": "~/src/virtari/components/skeleton/SkeletonSwap.tsx"
         }
       ],
       "docs": "Import from \"./src/virtari/components/skeleton\". Source and styles are installed into your project and can be edited."
@@ -6240,6 +6295,11 @@ publishing with OIDC.
           "path": "registry/virtari/slider/Slider.tsx",
           "type": "registry:file",
           "target": "~/src/virtari/components/slider/Slider.tsx"
+        },
+        {
+          "path": "registry/virtari/slider/useSliderGlide.ts",
+          "type": "registry:file",
+          "target": "~/src/virtari/components/slider/useSliderGlide.ts"
         }
       ],
       "docs": "Import from \"./src/virtari/components/slider\". Source and styles are installed into your project and can be edited."
@@ -6445,6 +6505,11 @@ publishing with OIDC.
           "target": "~/src/virtari/components/tabs/use-tabs-auto-scroll.ts"
         },
         {
+          "path": "registry/virtari/tabs/use-tabs-direction.ts",
+          "type": "registry:file",
+          "target": "~/src/virtari/components/tabs/use-tabs-direction.ts"
+        },
+        {
           "path": "registry/virtari/tabs/use-tabs-indicator.ts",
           "type": "registry:file",
           "target": "~/src/virtari/components/tabs/use-tabs-indicator.ts"
@@ -6489,6 +6554,11 @@ publishing with OIDC.
           "path": "registry/virtari/tag-input/TagInput.tsx",
           "type": "registry:file",
           "target": "~/src/virtari/components/tag-input/TagInput.tsx"
+        },
+        {
+          "path": "registry/virtari/tag-input/useTagTravel.ts",
+          "type": "registry:file",
+          "target": "~/src/virtari/components/tag-input/useTagTravel.ts"
         }
       ],
       "docs": "Import from \"./src/virtari/components/tag-input\". Source and styles are installed into your project and can be edited."
@@ -7286,6 +7356,11 @@ publishing with OIDC.
           "target": "~/src/virtari/lib/utils/controlText.ts"
         },
         {
+          "path": "registry/virtari/virtari-utils/dragSelection.ts",
+          "type": "registry:file",
+          "target": "~/src/virtari/lib/utils/dragSelection.ts"
+        },
+        {
           "path": "registry/virtari/virtari-utils/index.ts",
           "type": "registry:file",
           "target": "~/src/virtari/lib/utils/index.ts"
@@ -7301,6 +7376,21 @@ publishing with OIDC.
           "target": "~/src/virtari/lib/utils/keyboardPlatform.ts"
         },
         {
+          "path": "registry/virtari/virtari-utils/listMotion.ts",
+          "type": "registry:file",
+          "target": "~/src/virtari/lib/utils/listMotion.ts"
+        },
+        {
+          "path": "registry/virtari/virtari-utils/spring.ts",
+          "type": "registry:file",
+          "target": "~/src/virtari/lib/utils/spring.ts"
+        },
+        {
+          "path": "registry/virtari/virtari-utils/travel.ts",
+          "type": "registry:file",
+          "target": "~/src/virtari/lib/utils/travel.ts"
+        },
+        {
           "path": "registry/virtari/virtari-utils/useComposedRefs.ts",
           "type": "registry:file",
           "target": "~/src/virtari/lib/utils/useComposedRefs.ts"
@@ -7311,6 +7401,11 @@ publishing with OIDC.
           "target": "~/src/virtari/lib/utils/useDirection.ts"
         },
         {
+          "path": "registry/virtari/virtari-utils/useFailedCheckShake.ts",
+          "type": "registry:file",
+          "target": "~/src/virtari/lib/utils/useFailedCheckShake.ts"
+        },
+        {
           "path": "registry/virtari/virtari-utils/useFormReset.ts",
           "type": "registry:file",
           "target": "~/src/virtari/lib/utils/useFormReset.ts"
@@ -7319,6 +7414,16 @@ publishing with OIDC.
           "path": "registry/virtari/virtari-utils/useHotkey.ts",
           "type": "registry:file",
           "target": "~/src/virtari/lib/utils/useHotkey.ts"
+        },
+        {
+          "path": "registry/virtari/virtari-utils/useLiquidPress.ts",
+          "type": "registry:file",
+          "target": "~/src/virtari/lib/utils/useLiquidPress.ts"
+        },
+        {
+          "path": "registry/virtari/virtari-utils/useTravelingHighlight.ts",
+          "type": "registry:file",
+          "target": "~/src/virtari/lib/utils/useTravelingHighlight.ts"
         }
       ],
       "registryDependencies": [
@@ -7482,21 +7587,27 @@ Usage:
   virtari list [--json]
   virtari diff <item...> [--json]
   virtari doctor [--json]
+  virtari check [path...] [--inventory <dir>] [--ignore <path>] [--no-allow] [--rules] [--json]
   virtari skills list [--json]
   virtari skills add [skill...] [--skills-dir .agents/skills] [--overwrite] [--dry-run]
   virtari skills sync [skill...] [--skills-dir .agents/skills] [--dry-run]
 
 Init installs portable AI skills and a project contract by default. Every
 installed component remains ordinary source code. Use --dry-run to preview
-changes and diff before updating edited components.`);
+changes and diff before updating edited components. Check fails on values
+and patterns that break the Virtari design rules; run it after every UI change.`);
 }
 
 function isUrl(value) {
   return /^https?:\/\//i.test(value);
 }
 
-function requestHeaders() {
-  const token = process.env.VIRTARI_REGISTRY_TOKEN ?? process.env.GITHUB_TOKEN;
+// A credential is only ever sent over https. GITHUB_TOKEN goes to GitHub hosts
+// alone; VIRTARI_REGISTRY_TOKEN is the explicit opt-in for another registry host.
+function requestHeaders(url) {
+  const { protocol, hostname } = new URL(url);
+  const github = /^(?:github\.com|api\.github\.com|(?:[a-z0-9-]+\.)*githubusercontent\.com)$/i.test(hostname);
+  const token = protocol !== "https:" ? undefined : process.env.VIRTARI_REGISTRY_TOKEN ?? (github ? process.env.GITHUB_TOKEN : undefined);
   return {
     "user-agent": `virtari-cli/${CLI_MANIFEST.version}`,
     ...(token ? { authorization: `Bearer ${token}` } : {}),
@@ -7507,7 +7618,7 @@ async function request(url) {
   let lastError;
   for (let attempt = 0; attempt < 2; attempt += 1) {
     try {
-      const response = await fetch(url, { headers: requestHeaders(), signal: AbortSignal.timeout(20_000) });
+      const response = await fetch(url, { headers: requestHeaders(url), signal: AbortSignal.timeout(20_000) });
       if (response.ok || response.status < 500) return response;
       lastError = new Error(`HTTP ${response.status}`);
     } catch (error) {
@@ -7562,7 +7673,8 @@ function validateRegistry(registry) {
     names.add(item.name);
     if (item.files && !Array.isArray(item.files)) fail(`Invalid files for ${item.name}.`);
     for (const file of item.files ?? []) {
-      if (!file.path || path.posix.isAbsolute(file.path) || file.path.split("/").includes("..") || file.path.includes("://")) fail(`Unsafe registry source path in ${item.name}: ${file.path}`);
+      if (typeof file.path !== "string" || !file.path || path.posix.isAbsolute(file.path) || path.win32.isAbsolute(file.path) || file.path.includes("\\") || file.path.split("/").includes("..") || file.path.includes("://")) fail(`Unsafe registry source path in ${item.name}: ${file.path}`);
+      if (file.target != null && (typeof file.target !== "string" || file.target.includes("\\"))) fail(`Unsafe registry target in ${item.name}: ${file.target}`);
     }
   }
 }
@@ -7612,10 +7724,12 @@ function resolveItems(registry, requested) {
 
 function safeDestination(cwd, targetRoot, declaredTarget) {
   if (!declaredTarget?.startsWith("~/")) fail(`Registry file target must start with ~/: ${declaredTarget}`);
-  const projectPath = declaredTarget.slice(2).replace(/^src\/virtari(?=\/|$)/, targetRoot.replace(/\\/g, "/"));
-  const destination = path.resolve(cwd, projectPath);
-  const prefix = `${path.resolve(cwd)}${path.sep}`;
-  if (destination !== path.resolve(cwd) && !destination.startsWith(prefix)) fail(`Registry target escapes the project: ${declaredTarget}`);
+  // Registry files may only land inside the configured source directory, never
+  // elsewhere in the project (for example .git/hooks or package.json).
+  const relative = /^~\/src\/virtari\/(.+)$/.exec(declaredTarget)?.[1];
+  const root = path.resolve(cwd, targetRoot);
+  const destination = relative ? path.resolve(root, relative) : null;
+  if (!destination || !destination.startsWith(`${root}${path.sep}`)) fail(`Registry target escapes the project's Virtari source directory: ${declaredTarget}`);
   return destination;
 }
 
@@ -7656,20 +7770,36 @@ async function listFilesRecursive(directory, prefix = "") {
   return files;
 }
 
-function agentContract(skillsDirectory) {
+function agentContract(skillsDirectory, target = SOURCE_PREFIX) {
+  const example = `import { Button } from "${path.posix.join(target.replace(/\\/g, "/"), "components/button")}"`;
   const router = path.posix.join(skillsDirectory.replace(/\\/g, "/"), "virtari-design-system/SKILL.md");
+  const rules = path.posix.join(skillsDirectory.replace(/\\/g, "/"), "virtari-foundation-design-rules/references/source.md");
   return `${AGENT_CONTRACT_START}
 ## Virtari UI contract
 
-Before implementing or reviewing UI, read \`${router}\` and follow its discovery-first workflow.
+Before implementing or reviewing UI, read \`${router}\` and follow its discovery-first workflow. The lookup tables for spacing, size, shape, color, elevation and motion are in \`${rules}\`; look values up there instead of estimating them.
 Search the local Virtari target or Registry before creating a component. Add an existing component with the Virtari CLI instead of cloning it with raw markup.
 When no component exists, compose Virtari layout primitives and exact utilities. Reusable component CSS must consume existing Virtari semantic variables; do not invent foundation variables, spacing values, colors, radii, shadows, or motion constants in application code.
+
+Hard rules. Each is enforced by \`npx virtari check\`:
+
+- Never write a raw value: no hex, rgb or named colors, and no px, rem or em for spacing, size, radius, shadow, type, z-index or motion (1px and 2px borders excepted). Use \`var(--vds-*)\` roles.
+- Never guess a name. A \`--vds-*\` token or \`vds-u-*\` class must exist in the installed source. There are no Tailwind classes, arbitrary values or \`hover:\` variants.
+- Never use numbered color steps such as \`--vds-color-primary-9\` or \`--vds-color-primary-500\`; use semantic roles, and pair a solid fill only with its \`--vds-color-on-*\` ink.
+- Never write a raw \`<button>\`, \`<input>\`, \`<select>\`, \`<textarea>\`, \`<dialog>\`, \`<table>\` or \`<hr>\`, or a click handler on a \`<div>\`. Use the Virtari component.
+- Never position application content with \`absolute\` or \`fixed\` (the \`vds-u-absolute\` and \`vds-u-fixed\` utilities included), a negative margin or a \`translate\` nudge, and never give a text container a fixed height. Lay siblings out with Stack, Cluster, Row or Grid and a gap. This is what prevents overlapping components.
+- Never use \`left\`/\`right\` properties, \`!important\` or \`outline: none\`. Every control has an accessible name.
+- Never add a \`virtari-allow\` exception to make the check pass. Ask the person first.
+
+After every UI change run \`npx virtari check\` and fix every finding before reporting the work as done. Then look at the result at 375, 768 and 1280px, in light and dark, and in RTL: nothing may overlap, clip or scroll sideways. If you cannot render the page, say so and list what was not looked at.
+
+Import components from the local target in \`virtari.json\` (for example \`${example}\`), never from \`@virtari-packages/*\`. Import \`<target>/styles/index.css\` once at the application entry, and \`<target>/styles/utilities/index.css\` as well when \`vds-u-*\` classes are used.
 ${AGENT_CONTRACT_END}`;
 }
 
-async function writeAgentContract(cwd, skillsDirectory, dryRun) {
+async function writeAgentContract(cwd, skillsDirectory, dryRun, target) {
   const destination = path.join(cwd, AGENT_CONTRACT_PATH);
-  const block = agentContract(skillsDirectory);
+  const block = agentContract(skillsDirectory, target);
   if (!existsSync(destination)) {
     if (!dryRun) await atomicWrite(destination, `${block}\n`);
     return true;
@@ -7683,6 +7813,16 @@ async function writeAgentContract(cwd, skillsDirectory, dryRun) {
     : `${current.slice(0, start)}${block}${current.slice(end + AGENT_CONTRACT_END.length)}`;
   if (next === current) return false;
   if (!dryRun) await atomicWrite(destination, next);
+  return true;
+}
+
+// Claude Code reads CLAUDE.md rather than AGENTS.md, so point it at the contract.
+async function writeClaudePointer(cwd, dryRun) {
+  const destination = path.join(cwd, "CLAUDE.md");
+  const pointer = `${AGENT_CONTRACT_START}\n@${AGENT_CONTRACT_PATH}\n${AGENT_CONTRACT_END}`;
+  const current = existsSync(destination) ? await readFile(destination, "utf8") : "";
+  if (current.includes(`@${AGENT_CONTRACT_PATH}`)) return false;
+  if (!dryRun) await atomicWrite(destination, current ? `${current.trimEnd()}\n\n${pointer}\n` : `${pointer}\n`);
   return true;
 }
 
@@ -7710,7 +7850,8 @@ async function installSkills({ cwd, config, names, skillsDirectory, overwrite, d
   }
   if (conflicts.length) fail(`Edited skill files would be overwritten:\n${conflicts.map((file) => `  ${file}`).join("\n")}\nPass --overwrite only after reviewing local changes.`);
   if (!dryRun) for (const [destination, content] of changed) await atomicWrite(destination, content);
-  const contractChanged = await writeAgentContract(cwd, relativeRoot, dryRun);
+  const contractChanged = await writeAgentContract(cwd, relativeRoot, dryRun, config?.target);
+  await writeClaudePointer(cwd, dryRun);
   return { skills: requested, written: changed.length, unchanged: unchanged.length, contractChanged, directory: relativeRoot };
 }
 
@@ -7824,6 +7965,9 @@ async function commandInit(options) {
   const configPath = path.join(options.cwd, CONFIG_NAME);
   let config = await readConfig(options.cwd, false);
   if (!config) {
+    const declaredTarget = options.target ?? SOURCE_PREFIX;
+    const resolvedTarget = safeProjectDirectory(options.cwd, declaredTarget, "--target");
+    if (resolvedTarget === options.cwd || declaredTarget.includes("\\") || declaredTarget.split("/").some((part) => part === ".git" || part === "node_modules")) fail("--target must be a dedicated source directory inside the project.");
     config = {
       $schema: `https://raw.githubusercontent.com/itstheilya/virtari-ui/cli-v${CLI_MANIFEST.version}/virtari.schema.json`,
       target: options.target ?? SOURCE_PREFIX,
@@ -7956,6 +8100,10 @@ async function commandDoctor(options) {
 }
 
 async function main() {
+  if (process.argv[2] === "check") {
+    const { runCli } = await import("./check.mjs");
+    return runCli(process.argv.slice(3));
+  }
   const { positional, options } = parseArguments(process.argv.slice(2));
   if (options.version) {
     console.log(CLI_MANIFEST.version);

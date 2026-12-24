@@ -115,7 +115,9 @@
     box-shadow: var(--vds-shadow-sm);
     inline-size: var(--_switch-thumb-size);
     block-size: var(--_switch-thumb-size);
-    transition: translate var(--vds-duration-normal) var(--vds-ease-spring);
+    transition:
+      translate var(--vds-spring-slide-duration, 300ms) var(--vds-spring-slide, ease-out),
+      scale var(--vds-spring-press-duration, 300ms) var(--vds-spring-press, ease-out);
     translate: var(--_switch-thumb-translate) -50%;
     pointer-events: none;
 
@@ -131,8 +133,29 @@
       translate: var(--_switch-thumb-checked-translate) -50%;
     }
 
+    /* The deeper shadow of a lifted knob, faded in so no shadow is animated. */
+    &::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      box-shadow: var(--vds-shadow-md);
+      opacity: 0;
+      transition: opacity var(--vds-duration-normal) var(--vds-ease-out);
+      @media (forced-colors: active) { display: none; }
+    }
+
+    /* Held, the knob lifts off the track and widens. */
+    .vds-switch:is(:active, [data-dragging]):not(:disabled) > & {
+      scale: 1.26 1.12;
+      @media (prefers-reduced-motion: reduce) { scale: 1; }
+
+      &::after { opacity: 1; }
+    }
+
     .vds-switch[data-dragging] > & {
-      transition: none;
+      transition: scale var(--vds-spring-press-duration, 300ms) var(--vds-spring-press, ease-out);
+      @media (prefers-reduced-motion: reduce) { transition: none; }
     }
   }
 }

@@ -52,7 +52,33 @@
     }
   }
 
+  /* While gliding, the range is painted by a strip clipped to where the thumbs
+     appear to be; its own box already sits at the new value. */
+  .vds-slider[data-gliding] .vds-slider-range {
+    background-color: transparent;
+
+    &::after {
+      content: "";
+      position: absolute;
+      inset-block: 0;
+      left: -9999px;
+      right: -9999px;
+      background-color: var(--_slider-range-bg);
+      clip-path: inset(
+        0 calc(9999px - var(--_slider-shift-right, 0px))
+        0 calc(9999px + var(--_slider-shift-left, 0px))
+      );
+    }
+  }
+
   .vds-slider-thumb {
+    --_slider-swell: 1;
+    position: relative;
+    scale: var(--_slider-swell);
+    transform: scale(
+      calc(1 + var(--_slider-stretch, 0)),
+      calc(1 - var(--_slider-stretch, 0) * 0.45)
+    );
     display: block;
     inline-size: var(--vds-space-5);
     block-size: var(--vds-space-5);
@@ -62,10 +88,15 @@
     box-shadow: var(--vds-shadow-sm);
     transition:
       box-shadow 180ms ease-out,
-      scale var(--vds-duration-fast) var(--vds-ease-out);
+      scale var(--vds-spring-press-duration, 300ms) var(--vds-spring-press, ease-out);
 
-    &:hover {
-      scale: 1.1;
+    @media (hover: hover) {
+      &:hover { --_slider-swell: 1.1; }
+    }
+
+    /* The thumb in hand is the focused one: the primitive focuses it on press. */
+    .vds-slider[data-held] &:focus {
+      --_slider-swell: 1.3;
     }
 
     &:focus-visible {
@@ -84,11 +115,62 @@
     }
 
     .vds-slider[data-disabled] &:hover {
-      scale: 1;
+      --_slider-swell: 1;
     }
 
     @media (prefers-reduced-motion: reduce) {
       transition-duration: 0s;
+      .vds-slider &, .vds-slider[data-held] &:focus { --_slider-swell: 1; }
     }
+  }
+
+  .vds-slider-value {
+    position: absolute;
+    inset-block-end: calc(100% + var(--vds-space-2));
+    left: 50%;
+    min-inline-size: var(--vds-space-6);
+    padding: var(--vds-space-0-5) var(--vds-space-2);
+    border-radius: var(--vds-radius-full);
+    background-color: var(--vds-color-primary-9);
+    color: var(--vds-color-on-solid);
+    font-family: var(--vds-font-sans);
+    font-size: var(--vds-text-xs);
+    font-weight: var(--vds-font-weight-semibold, 600);
+    font-variant-numeric: tabular-nums;
+    line-height: 1.4;
+    text-align: center;
+    white-space: nowrap;
+    pointer-events: none;
+    transform-origin: 50% 100%;
+    /* `scale` undoes the thumb's swell; `transform` undoes its stretch and moves the bubble. */
+    scale: calc(1 / var(--_slider-swell));
+    translate: -50% 0;
+    transform:
+      scale(calc(1 / (1 + var(--_slider-stretch, 0))), calc(1 / (1 - var(--_slider-stretch, 0) * 0.45)))
+      translateY(0.75rem) scale(0.5);
+    opacity: 0;
+    transition:
+      transform 140ms var(--vds-ease-in, ease-in),
+      scale var(--vds-spring-press-duration, 300ms) var(--vds-spring-press, ease-out),
+      opacity 120ms var(--vds-ease-out, ease-out);
+
+    .vds-slider[data-held] .vds-slider-thumb:focus > &,
+    .vds-slider-thumb:focus-visible > & {
+      transform:
+        scale(calc(1 / (1 + var(--_slider-stretch, 0))), calc(1 / (1 - var(--_slider-stretch, 0) * 0.45)))
+        translateY(0) scale(1);
+      opacity: 1;
+    }
+
+    .vds-slider[data-held] .vds-slider-thumb:focus > &,
+    .vds-slider-thumb:focus-visible > & {
+      transition:
+        transform var(--vds-spring-press-duration, 300ms) var(--vds-spring-press, ease-out),
+        scale var(--vds-spring-press-duration, 300ms) var(--vds-spring-press, ease-out),
+        opacity 120ms var(--vds-ease-out, ease-out);
+    }
+
+    /* Mid-glide the stretch changes every frame; easing it would trail behind. */
+    @media (prefers-reduced-motion: reduce) { transition: opacity 120ms linear; }
   }
 }

@@ -1,8 +1,10 @@
-import { cn } from "@virtari-packages/utils";
+import { cn, useComposedRefs, bindListMotion } from "@virtari-packages/utils";
 import {
   createContext,
   useContext,
+  useEffect,
   useId,
+  useRef,
   type Ref,
   type ReactNode,
 } from "react";
@@ -87,6 +89,11 @@ export interface TableProps
   hoverable?: boolean;
   /** Dim the tbody while data is loading. Default: `false`. */
   loading?: boolean;
+  /**
+   * Animate rows as they are added, removed or reordered. Give rows a stable
+   * `key`. Expects one <TableBody>. Default: `false`.
+   */
+  animateRows?: boolean;
   /** Forward props onto the inner <table> (e.g., `id`, `aria-label`). */
   tableProps?: React.TableHTMLAttributes<HTMLTableElement>;
   /** Ref onto the inner <table>. */
@@ -108,6 +115,7 @@ export function Table({
   stickyHeader = false,
   hoverable = false,
   loading = false,
+  animateRows = false,
   tableProps,
   tableRef,
   ref,
@@ -116,11 +124,24 @@ export function Table({
   ...props
 }: TableProps) {
   const captionId = useId();
+  const rootRef = useRef<HTMLDivElement>(null);
+  const composedRef = useComposedRefs(ref, rootRef);
+
+  useEffect(() => {
+    const root = rootRef.current;
+    const body = root?.querySelector("tbody");
+    if (!animateRows || !root || !body) return;
+    return bindListMotion(body, {
+      container: root,
+      items: () => [...body.rows],
+      ghost: (row, box) => ghostRow(root, body, row as HTMLTableRowElement, box),
+    });
+  }, [animateRows]);
 
   return (
     <TableContext.Provider value={{ captionId }}>
       <div
-        ref={ref}
+        ref={composedRef}
         className={cn("vds-table", className)}
         data-variant={variant}
         data-rows={rows}
@@ -145,6 +166,29 @@ export function Table({
       </div>
     </TableContext.Provider>
   );
+}
+
+/** A removed row on its own, in a table with the column widths it had. */
+function ghostRow(
+  root: HTMLElement,
+  body: HTMLTableSectionElement,
+  row: HTMLTableRowElement,
+  { top, width }: { top: number; width: number },
+): HTMLElement {
+  const table = document.createElement("table");
+  table.className = "vds-table__element vds-table__ghost";
+  const section = table.createTBody();
+  section.className = body.className;
+  const copy = row.cloneNode(true) as HTMLTableRowElement;
+  section.append(copy);
+  const reference = [...root.querySelectorAll("tr")].find((tr) => tr.cells.length === copy.cells.length);
+  [...copy.cells].forEach((cell, i) => {
+    if (reference) cell.style.inlineSize = `${reference.cells[i].offsetWidth}px`;
+    cell.style.boxSizing = "border-box";
+  });
+  table.style.insetBlockStart = `${top}px`;
+  table.style.inlineSize = `${width}px`;
+  return table;
 }
 
 /* ─────────────────────────────────────────────────────────────────────────

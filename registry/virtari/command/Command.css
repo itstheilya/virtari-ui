@@ -28,6 +28,8 @@
     display: flex;
     flex-direction: column;
     background-color: var(--vds-command-bg);
+    -webkit-backdrop-filter: var(--vds-overlay-backdrop, none);
+    backdrop-filter: var(--vds-overlay-backdrop, none);
     border-radius: var(--vds-command-radius);
     overflow: hidden;
   }
@@ -40,6 +42,10 @@
      palette is. */
   .vds-command-dialog > .vds-command {
     border-radius: var(--vds-radius-flush);
+    /* The dialog around it is already the surface, and already glass. */
+    background-color: transparent;
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
   }
 
   /* Input */
@@ -72,6 +78,61 @@
     max-block-size: var(--vds-command-list-max-block-size);
     overflow-y: auto;
     padding: var(--vds-command-list-padding);
+    position: relative;
+    isolation: isolate;
+  }
+
+  /* In the palette the field arrives first and the results open under it, then
+     follow the number of matches. cmdk publishes the height of what is inside. */
+  .vds-command-dialog .vds-command-list {
+    box-sizing: border-box;
+    block-size: calc(var(--cmdk-list-height, 0px) + 2 * var(--vds-command-list-padding));
+    transition: block-size calc(var(--vds-duration-fast, 100ms) * 2.4) var(--vds-ease-swift, ease-out);
+  }
+
+  @keyframes vds-command-item-in {
+    from { opacity: 0; filter: blur(4px); }
+  }
+
+  /* Results come into focus one after another as the palette opens, never while
+     typing. The delay stops growing at the seventh one. */
+  .vds-command-dialog .vds-command-list[data-entering] {
+    & .vds-command-group { --_command-order: 6; }
+    & :is(.vds-command-group, .vds-command-item):nth-child(1) { --_command-order: 0; }
+    & :is(.vds-command-group, .vds-command-item):nth-child(2) { --_command-order: 1; }
+    & :is(.vds-command-group, .vds-command-item):nth-child(3) { --_command-order: 2; }
+    & :is(.vds-command-group, .vds-command-item):nth-child(4) { --_command-order: 3; }
+    & :is(.vds-command-group, .vds-command-item):nth-child(5) { --_command-order: 4; }
+    & :is(.vds-command-group, .vds-command-item):nth-child(6) { --_command-order: 5; }
+
+    & :is([cmdk-group-heading], .vds-command-item, .vds-command-separator) {
+      animation: vds-command-item-in calc(var(--vds-duration-fast, 100ms) * 1.6) var(--vds-ease-swift, ease-out) backwards;
+      animation-delay: calc(var(--vds-duration-fast, 100ms) * (0.4 + 0.14 * var(--_command-order, 6)));
+    }
+  }
+
+  /* One highlight that travels between results; see useTravelingHighlight. */
+  .vds-command-list::before {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    top: 0;
+    left: 0;
+    inline-size: var(--_highlight-w, 0);
+    block-size: var(--_highlight-h, 0);
+    translate: var(--_highlight-x, 0) var(--_highlight-y, 0);
+    border-radius: var(--_highlight-radius, 0);
+    background-color: var(--_highlight-bg, transparent);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity var(--vds-duration-fast, 100ms) ease-out;
+  }
+
+  .vds-command-list[data-highlight]::before { opacity: 1; }
+  .vds-command-list[data-highlight="travel"]::before {
+    transition:
+      opacity var(--vds-duration-fast, 100ms) ease-out,
+      translate var(--vds-spring-quick-duration, 250ms) var(--vds-spring-quick, ease-out);
   }
 
   /* Group */
@@ -110,6 +171,9 @@
   }
   .vds-command-item:hover:not([data-disabled="true"]) {
     background-color: var(--vds-command-item-bg-hover);
+  }
+  .vds-command-list[data-highlight] .vds-command-item[data-selected="true"] {
+    background-color: transparent;
   }
   .vds-command-item[data-disabled="true"] {
     opacity: var(--vds-opacity-disabled, 0.5);

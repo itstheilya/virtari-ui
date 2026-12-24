@@ -1,4 +1,4 @@
-import { cn, useComposedRefs } from "../../lib/utils";
+import { cn, prefersReducedMotion, useComposedRefs } from "../../lib/utils";
 import {
   Children,
   useState,
@@ -18,7 +18,10 @@ export type { TreeSelectionMode };
 const ENABLED_ITEMS = '[role="treeitem"]:not([aria-disabled="true"])';
 
 function enabledItems(tree: Element | null | undefined) {
-  return Array.from(tree?.querySelectorAll<HTMLElement>(ENABLED_ITEMS) ?? []);
+  // A closing branch stays mounted until its exit ends; its items are already out of reach.
+  return Array.from(tree?.querySelectorAll<HTMLElement>(ENABLED_ITEMS) ?? []).filter(
+    (item) => !item.closest('.vds-tree-view-branch[data-state="closed"]'),
+  );
 }
 
 /* ── TreeView ── */
@@ -159,6 +162,38 @@ export function TreeViewGroup({ className, children, ref, ...props }: TreeViewGr
   );
 }
 
+/* ── TreeBranch ── keeps a closing branch mounted until it has shut ── */
+
+/** Matches the closing time in TreeView.css. */
+const CLOSE_MS = 250;
+
+function TreeBranch({ open, children }: { open: boolean; children: ReactNode }) {
+  const [mounted, setMounted] = useState(open);
+  // Open from the start: shown as it is, without an entrance.
+  const [still, setStill] = useState(open);
+  if (open && !mounted) setMounted(true);
+  if (!open && still) setStill(false);
+
+  useEffect(() => {
+    if (open) return;
+    const timer = setTimeout(() => setMounted(false), prefersReducedMotion() ? 0 : CLOSE_MS);
+    return () => clearTimeout(timer);
+  }, [open]);
+
+  if (!open && !mounted) return null;
+  return (
+    <div
+      className="vds-tree-view-branch"
+      data-state={open ? "open" : "closed"}
+      data-still={still || undefined}
+    >
+      <ul role="group" className="vds-tree-view-group">
+        {children}
+      </ul>
+    </div>
+  );
+}
+
 /* ── TreeViewItem ── */
 
 export interface TreeViewItemProps extends HTMLAttributes<HTMLLIElement> {
@@ -289,11 +324,9 @@ export function TreeViewItem({
         )}
         <span id={labelId} className="vds-tree-view-label">{label}</span>
       </div>
-      {hasChildren && isExpanded && (
+      {hasChildren && (
         <TreeViewContext value={{ ...context, level: level + 1 }}>
-          <ul role="group" className="vds-tree-view-group">
-            {children}
-          </ul>
+          <TreeBranch open={isExpanded}>{children}</TreeBranch>
         </TreeViewContext>
       )}
     </li>

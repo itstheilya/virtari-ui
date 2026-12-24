@@ -25,9 +25,16 @@
         var(--vds-file-upload-transition-easing),
       border-color var(--vds-file-upload-transition-duration)
         var(--vds-file-upload-transition-easing),
-      box-shadow 180ms ease-out;
+      box-shadow 180ms ease-out,
+      scale var(--vds-spring-press-duration, 590ms) var(--vds-spring-press, ease-out);
     @media (prefers-reduced-motion: reduce) {
       transition-duration: 0s;
+    }
+  }
+  /* Leans towards a file held over it. */
+  .vds-file-upload-dropzone[data-drag-active]:not([data-drag-reject]) {
+    @media (prefers-reduced-motion: no-preference) {
+      scale: 1.015;
     }
   }
   .vds-file-upload-dropzone[data-drag-active] {
@@ -55,6 +62,7 @@
 
   /* List */
   .vds-file-upload-list {
+    position: relative;
     list-style: none;
     margin: 0;
     padding: 0;
@@ -74,6 +82,14 @@
     border: var(--vds-file-upload-item-border);
     border-radius: var(--vds-file-upload-item-radius);
     min-inline-size: 0;
+    -webkit-backdrop-filter: var(--vds-surface-backdrop, none);
+    backdrop-filter: var(--vds-surface-backdrop, none);
+  }
+  /* A removed row fading out where it stood. */
+  .vds-file-upload-item-ghost {
+    position: absolute;
+    inset-inline-start: 0;
+    box-sizing: border-box;
   }
 
   .vds-file-upload-item-name {
@@ -93,6 +109,45 @@
 
   .vds-file-upload-item-progress {
     flex: 0 0 6rem;
+    display: grid;
+    align-items: center;
+
+    > * {
+      grid-area: 1 / 1;
+    }
+    > .vds-progress {
+      transition: opacity 200ms ease-out;
+    }
+  }
+  .vds-file-upload-item-done {
+    justify-self: end;
+    color: var(--vds-color-success-text, #166534);
+    opacity: 0;
+    scale: 0.4;
+  }
+  /* The bar reaches its end first; then it makes way for a tick, in the same
+     room, so the row keeps its layout. */
+  .vds-file-upload-item-progress[data-state="done"] {
+    > .vds-progress {
+      opacity: 0;
+      transition-delay: 320ms;
+    }
+    > .vds-file-upload-item-done {
+      opacity: 1;
+      scale: 1;
+      transition:
+        opacity 200ms ease-out 400ms,
+        scale var(--vds-spring-press-duration, 590ms) var(--vds-spring-press, ease-out) 400ms;
+
+      @media (prefers-reduced-motion: reduce) {
+        transition: none;
+      }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      > .vds-progress {
+        transition: none;
+      }
+    }
   }
 
   .vds-file-upload-item-remove {

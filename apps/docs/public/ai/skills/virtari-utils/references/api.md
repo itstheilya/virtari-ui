@@ -38,6 +38,25 @@ Use CSS entry points only if they appear in this map. Foundation CSS packages ex
 - `matchesCombo` (export) from `@virtari-packages/utils`; source: `packages/utils/src/index.ts`.
 - `ParsedCombo` (type) from `@virtari-packages/utils`; source: `packages/utils/src/index.ts`.
 - `UseHotkeyOptions` (type) from `@virtari-packages/utils`; source: `packages/utils/src/index.ts`.
+- `SPRINGS` (export) from `@virtari-packages/utils`; source: `packages/utils/src/index.ts`.
+- `stepSpring` (export) from `@virtari-packages/utils`; source: `packages/utils/src/index.ts`.
+- `rubberBand` (export) from `@virtari-packages/utils`; source: `packages/utils/src/index.ts`.
+- `animateFrames` (export) from `@virtari-packages/utils`; source: `packages/utils/src/index.ts`.
+- `prefersReducedMotion` (export) from `@virtari-packages/utils`; source: `packages/utils/src/index.ts`.
+- `Spring` (type) from `@virtari-packages/utils`; source: `packages/utils/src/index.ts`.
+- `SpringConfig` (type) from `@virtari-packages/utils`; source: `packages/utils/src/index.ts`.
+- `useLiquidPress` (export) from `@virtari-packages/utils`; source: `packages/utils/src/index.ts`.
+- `LiquidPressOptions` (type) from `@virtari-packages/utils`; source: `packages/utils/src/index.ts`.
+- `createTravel` (export) from `@virtari-packages/utils`; source: `packages/utils/src/index.ts`.
+- `Travel` (type) from `@virtari-packages/utils`; source: `packages/utils/src/index.ts`.
+- `TravelBox` (type) from `@virtari-packages/utils`; source: `packages/utils/src/index.ts`.
+- `TravelFrame` (type) from `@virtari-packages/utils`; source: `packages/utils/src/index.ts`.
+- `dragSelection` (export) from `@virtari-packages/utils`; source: `packages/utils/src/index.ts`.
+- `DragSelectionOptions` (type) from `@virtari-packages/utils`; source: `packages/utils/src/index.ts`.
+- `bindListMotion` (export) from `@virtari-packages/utils`; source: `packages/utils/src/index.ts`.
+- `ListMotionOptions` (type) from `@virtari-packages/utils`; source: `packages/utils/src/index.ts`.
+- `useFailedCheckShake` (export) from `@virtari-packages/utils`; source: `packages/utils/src/index.ts`.
+- `useTravelingHighlight` (export) from `@virtari-packages/utils`; source: `packages/utils/src/index.ts`.
 
 ## Source type declarations
 
@@ -51,6 +70,29 @@ Source: `packages/utils/src/controlText.ts`
 
 ```tsx
 export function controlText(children: ReactNode): ReactNode;
+```
+
+Source: `packages/utils/src/dragSelection.ts`
+
+```tsx
+export interface DragSelectionOptions {
+  /** Every item, disabled ones included, in order. */
+  items: () => HTMLElement[];
+  selected: () => HTMLElement | null;
+  /** Where the selection rests on an item. */
+  boxOf: (item: HTMLElement) => TravelBox;
+  vertical: () => boolean;
+  /** Put the selection back on the selected item. */
+  settle: () => void;
+  /** How far it can be pulled past the first and last item (px). */
+  give: number;
+}
+```
+
+Source: `packages/utils/src/dragSelection.ts`
+
+```tsx
+export function dragSelection(host: HTMLElement, travel: Travel, options: DragSelectionOptions): () => void;
 ```
 
 Source: `packages/utils/src/keyboard.ts`
@@ -89,6 +131,96 @@ Source: `packages/utils/src/keyboardPlatform.ts`
 export function useKeyboardPlatform(): KeyboardPlatform;
 ```
 
+Source: `packages/utils/src/listMotion.ts`
+
+```tsx
+export interface ListMotionOptions {
+  /** The rows that may move, in order. */
+  items: () => HTMLElement[];
+  /** Holds the rows, and grows or shrinks with them. */
+  container: HTMLElement;
+  /** Puts a copy of a removed row back where it stood, out of the layout and lying on the container. */
+  ghost: (item: HTMLElement, box: { top: number; width: number }) => HTMLElement;
+}
+```
+
+Source: `packages/utils/src/listMotion.ts`
+
+```tsx
+export function bindListMotion(list: HTMLElement, { items, container, ghost }: ListMotionOptions): () => void;
+```
+
+Source: `packages/utils/src/spring.ts`
+
+```tsx
+export type Spring = { x: number; v: number };
+```
+
+Source: `packages/utils/src/spring.ts`
+
+```tsx
+export type SpringConfig = { omega: number; zeta: number };
+```
+
+Source: `packages/utils/src/spring.ts`
+
+```tsx
+export function stepSpring(s: Spring, target: number, { omega, zeta }: SpringConfig, dt: number): boolean;
+```
+
+Source: `packages/utils/src/spring.ts`
+
+```tsx
+export function rubberBand(offset: number, limit: number, resistance = 0.55): number;
+```
+
+Source: `packages/utils/src/spring.ts`
+
+```tsx
+export function prefersReducedMotion(): boolean;
+```
+
+Source: `packages/utils/src/spring.ts`
+
+```tsx
+export function animateFrames(step: (dt: number) => boolean): () => void;
+```
+
+Source: `packages/utils/src/travel.ts`
+
+```tsx
+export type TravelBox = { x: number; y: number; w: number; h: number };
+```
+
+Source: `packages/utils/src/travel.ts`
+
+```tsx
+export type TravelFrame = { box: TravelBox; dx: number; dy: number; sx: number; sy: number };
+```
+
+Source: `packages/utils/src/travel.ts`
+
+```tsx
+export interface Travel {
+  /** Rest on `box`. It is simply there when `animate` is false or nothing was shown before. */
+  to(box: TravelBox, animate: boolean): void;
+  /** Follow a held pointer: `box` gives the size, `at` the centre along the row (or column). */
+  follow(box: TravelBox, at: number, vertical: boolean): void;
+  /** Pressed, it rises by a few px. */
+  lift(on: boolean): void;
+  /** Its centre, where it is drawn now. */
+  centre(): { x: number; y: number };
+  hide(): void;
+  stop(): void;
+}
+```
+
+Source: `packages/utils/src/travel.ts`
+
+```tsx
+export function createTravel(draw: (frame: TravelFrame) => void, liftBy = 0): Travel;
+```
+
 Source: `packages/utils/src/useComposedRefs.ts`
 
 ```tsx
@@ -105,6 +237,12 @@ Source: `packages/utils/src/useDirection.ts`
 
 ```tsx
 export function useDirection(ref?: RefObject<Element | null>): Direction;
+```
+
+Source: `packages/utils/src/useFailedCheckShake.ts`
+
+```tsx
+export function useFailedCheckShake(ref: RefObject<HTMLElement | null>, host?: string);
 ```
 
 Source: `packages/utils/src/useFormReset.ts`
@@ -168,15 +306,44 @@ export function useHotkey(
 ): void;
 ```
 
+Source: `packages/utils/src/useLiquidPress.ts`
+
+```tsx
+export interface LiquidPressOptions {
+  /** Let a held pointer pull the control a few pixels, then swing back. Default true. */
+  pull?: boolean;
+  disabled?: boolean;
+}
+```
+
+Source: `packages/utils/src/useLiquidPress.ts`
+
+```tsx
+export function useLiquidPress(ref: RefObject<HTMLElement | null>, { pull = true, disabled = false }: LiquidPressOptions = {});
+```
+
+Source: `packages/utils/src/useTravelingHighlight.ts`
+
+```tsx
+export function useTravelingHighlight(selector: string, colorProperty: string);
+```
+
 ## Source files
 
 - `packages/utils/src/cn.ts`
 - `packages/utils/src/controlText.ts`
+- `packages/utils/src/dragSelection.ts`
 - `packages/utils/src/index.ts`
 - `packages/utils/src/keyboard.ts`
 - `packages/utils/src/keyboardPlatform.ts`
+- `packages/utils/src/listMotion.ts`
+- `packages/utils/src/spring.ts`
+- `packages/utils/src/travel.ts`
 - `packages/utils/src/useComposedRefs.ts`
 - `packages/utils/src/useDirection.ts`
+- `packages/utils/src/useFailedCheckShake.ts`
 - `packages/utils/src/useFormReset.ts`
 - `packages/utils/src/useHotkey.ts`
+- `packages/utils/src/useLiquidPress.ts`
+- `packages/utils/src/useTravelingHighlight.ts`
 - `packages/utils/package.json`

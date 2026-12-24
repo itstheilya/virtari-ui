@@ -76,7 +76,7 @@ export function Progress({
     >
       <ProgressPrimitive.Indicator
         className="vds-progress-indicator"
-        style={{ inlineSize: `${percent}%` }}
+        style={{ "--_progress": `${percent}%` } as CSSProperties}
       />
       {showLabel && isDeterminate && (
         <span className="vds-progress-label" aria-hidden>

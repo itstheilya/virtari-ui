@@ -1,23 +1,41 @@
 @layer design-system.components {
+  /* Height runs on a spring; the content fades and clears from a slight blur.
+     Closing is shorter and never bounces. --vds-disclosure-from is set by
+     useHeightHandoff when a running motion is turned around. */
   .vds-collapsible-content {
     overflow: hidden;
 
     &[data-state="open"] {
-      animation: vds-collapsible-expand var(--vds-duration-normal) var(--vds-ease-out);
+      animation:
+        vds-collapsible-expand var(--vds-spring-settle-duration, 460ms) var(--vds-spring-settle, ease-out),
+        vds-collapsible-clear 300ms var(--vds-ease-fluid, ease-out);
     }
 
+    /* One animation only: the primitive unmounts when the first one ends. */
     &[data-state="closed"] {
-      animation: vds-collapsible-collapse var(--vds-duration-normal) var(--vds-ease-out);
+      animation: vds-collapsible-collapse var(--vds-spring-quick-duration, 250ms) var(--vds-spring-quick, ease-out);
     }
   }
 
   @keyframes vds-collapsible-expand {
-    from { block-size: 0; }
+    from { block-size: var(--vds-disclosure-from, 0px); }
     to { block-size: var(--vds-collapsible-content-height); }
   }
 
+  @keyframes vds-collapsible-clear {
+    from { opacity: var(--vds-disclosure-from-opacity, 0); filter: blur(2px); }
+    to { opacity: 1; filter: blur(0); }
+  }
+
   @keyframes vds-collapsible-collapse {
-    from { block-size: var(--vds-collapsible-content-height); }
-    to { block-size: 0; }
+    from { block-size: var(--vds-disclosure-from, var(--vds-collapsible-content-height)); opacity: var(--vds-disclosure-from-opacity, 1); filter: blur(0); }
+    60% { opacity: 0; }
+    to { block-size: 0; opacity: 0; filter: blur(2px); }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .vds-collapsible-content[data-state] {
+      animation: none;
+    }
   }
 }

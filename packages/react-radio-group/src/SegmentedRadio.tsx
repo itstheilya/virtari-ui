@@ -1,7 +1,8 @@
-import { cn } from "@virtari-packages/utils";
-import type { ComponentRef, Ref } from "react";
+import { cn, useComposedRefs } from "@virtari-packages/utils";
+import { useRef, type ComponentRef, type Ref } from "react";
 import * as RadioGroupPrimitive from "@virtari-packages/primitives/radio-group";
 import { useRadioDirection } from "./useRadioDirection";
+import { useTileTravel } from "./useTileTravel";
 
 export type SegmentedRadioSize = "sm" | "md" | "lg";
 
@@ -25,7 +26,9 @@ export function SegmentedRadio({
   ref,
   ...props
 }: SegmentedRadioProps) {
-  const { direction, composedRef } = useRadioDirection(dir, ref);
+  const rootRef = useRef<ComponentRef<typeof RadioGroupPrimitive.Root>>(null);
+  const { direction, composedRef } = useRadioDirection(dir, useComposedRefs(rootRef, ref));
+  useTileTravel(rootRef);
   return (
     <RadioGroupPrimitive.Root
       ref={composedRef}

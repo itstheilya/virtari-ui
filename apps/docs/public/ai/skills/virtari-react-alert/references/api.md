@@ -66,6 +66,11 @@ export interface AlertProps extends React.HTMLAttributes<HTMLDivElement> {
   variant?: AlertVariant;
   size?: AlertSize;
   appearance?: AlertAppearance;
+  /**
+   * Set it to open and close the alert with a motion that moves what is below it
+   * along, instead of rendering it conditionally. Default: `true`.
+   */
+  open?: boolean;
   asChild?: boolean;
   ref?: Ref<HTMLDivElement>;
 }
@@ -78,6 +83,7 @@ export function Alert({
   variant = "info",
   size = "md",
   appearance = "soft",
+  open = true,
   asChild = false,
   className,
   ref,
@@ -183,10 +189,17 @@ export function AlertClose({
 }: AlertCloseProps);
 ```
 
+Source: `packages/react-alert/src/useAlertPresence.ts`
+
+```tsx
+export function useAlertPresence<T extends HTMLElement>(open: boolean);
+```
+
 ## Source files
 
 - `packages/react-alert/src/Alert.css`
 - `packages/react-alert/src/Alert.tokens.css`
 - `packages/react-alert/src/Alert.tsx`
 - `packages/react-alert/src/index.ts`
+- `packages/react-alert/src/useAlertPresence.ts`
 - `packages/react-alert/package.json`

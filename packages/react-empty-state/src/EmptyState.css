@@ -66,4 +66,40 @@
     flex-wrap: wrap;
     gap: var(--empty-state-actions-gap);
   }
+
+  /* ── Entrance ── once, when it appears: the icon grows in, the words and
+     actions follow it up. */
+  .vds-empty-state-icon {
+    animation:
+      vds-empty-state-grow var(--vds-spring-press-duration, 590ms) var(--vds-spring-press, ease-out) backwards,
+      vds-empty-state-fade 200ms var(--vds-ease-out, ease-out) backwards;
+  }
+  .vds-empty-state-title,
+  .vds-empty-state-description,
+  .vds-empty-state-actions {
+    animation:
+      vds-empty-state-rise 400ms var(--vds-ease-fluid, ease-out) var(--_empty-state-delay, 40ms) backwards,
+      vds-empty-state-fade 240ms var(--vds-ease-out, ease-out) var(--_empty-state-delay, 40ms) backwards;
+  }
+  .vds-empty-state-description { --_empty-state-delay: 80ms; }
+  .vds-empty-state-actions { --_empty-state-delay: 120ms; }
+
+  @keyframes vds-empty-state-grow {
+    from { scale: 0.8; }
+  }
+  @keyframes vds-empty-state-rise {
+    from { translate: 0 8px; }
+  }
+  @keyframes vds-empty-state-fade {
+    from { opacity: 0; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .vds-empty-state .vds-empty-state-icon,
+    .vds-empty-state .vds-empty-state-title,
+    .vds-empty-state .vds-empty-state-description,
+    .vds-empty-state .vds-empty-state-actions {
+      animation: none;
+    }
+  }
 }

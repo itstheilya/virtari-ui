@@ -280,6 +280,9 @@ importers:
       '@virtari-packages/react-tooltip':
         specifier: workspace:*
         version: link:../../packages/react-tooltip
+      '@virtari-packages/react-tree-view':
+        specifier: workspace:*
+        version: link:../../packages/react-tree-view
       '@virtari-packages/react-yoopta-editor':
         specifier: workspace:*
         version: link:../../packages/react-yoopta-editor

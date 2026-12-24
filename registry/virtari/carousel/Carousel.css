@@ -78,7 +78,7 @@
     block-size: 100%;
     box-sizing: content-box;
     transition-property: transform;
-    transition-timing-function: var(--carousel-transition-easing);
+    transition-timing-function: var(--vds-spring-settle, cubic-bezier(0.22, 1, 0.36, 1));
     will-change: transform;
   }
 
@@ -226,20 +226,28 @@
   }
 
   /* ── Bullets ── */
+  /* --_dot is how much of the active dot this one is, 0 to 1. While the track is
+   * dragged, momentum.ts hands it over from one dot to the next. */
   .vds-carousel :where(.swiper-pagination-bullet) {
-    inline-size: var(--carousel-bullet-size);
+    --_dot: 0;
+    --_dot-size: calc(var(--carousel-bullet-size) + (var(--carousel-bullet-active-size) - var(--carousel-bullet-size)) * var(--_dot));
+    inline-size: var(--_dot-size);
     block-size: var(--carousel-bullet-size);
     display: inline-block;
     border: 0;
     margin: 0;
     border-radius: var(--carousel-bullet-radius);
-    background-color: var(--carousel-bullet-bg);
+    background-color: color-mix(in oklch, var(--carousel-bullet-active-bg) calc(var(--_dot) * 100%), var(--carousel-bullet-bg));
     opacity: 1;
     pointer-events: auto;
     cursor: pointer;
     transition:
       background-color var(--carousel-transition-duration) var(--carousel-transition-easing),
-      inline-size      var(--carousel-transition-duration) var(--carousel-transition-easing);
+      inline-size      var(--carousel-bullet-duration) var(--carousel-bullet-easing),
+      block-size       var(--carousel-bullet-duration) var(--carousel-bullet-easing);
+  }
+  .vds-carousel :where(.swiper-pagination-bullet[style*="--_dot"]) {
+    transition: none;
   }
   .vds-carousel :where(.swiper-pagination-bullet):hover {
     background-color: var(--carousel-bullet-bg-hover);
@@ -249,7 +257,9 @@
     outline-offset: var(--carousel-focus-ring-offset);
   }
   .vds-carousel :where(.swiper-pagination-bullet-active) {
-    inline-size: var(--carousel-bullet-active-size);
+    --_dot: 1;
+  }
+  .vds-carousel :where(.swiper-pagination-bullet-active):hover {
     background-color: var(--carousel-bullet-active-bg);
   }
 
@@ -266,11 +276,7 @@
   }
   .vds-carousel[data-orientation="vertical"] :where(.swiper-pagination-bullet) {
     inline-size: var(--carousel-bullet-size);
-    block-size: var(--carousel-bullet-size);
-  }
-  .vds-carousel[data-orientation="vertical"] :where(.swiper-pagination-bullet-active) {
-    block-size: var(--carousel-bullet-active-size);
-    inline-size: var(--carousel-bullet-size);
+    block-size: var(--_dot-size);
   }
 
   /* ── Fraction ── */
@@ -404,6 +410,10 @@
     to { transform: rotate(360deg); }
   }
 
+  @keyframes vds-carousel-breathe {
+    50% { opacity: 0.4; }
+  }
+
   .vds-carousel :where(.swiper-zoom-container) {
     inline-size: 100%;
     block-size: 100%;
@@ -448,7 +458,7 @@
       transition-duration: 0.01ms !important;
     }
     .vds-carousel :where(.swiper-lazy-preloader) {
-      animation-duration: 1.5s;
+      animation: vds-carousel-breathe 2.4s ease-in-out infinite;
     }
   }
 }

@@ -46,7 +46,7 @@ async function run() {
  check(near(v.height,160)&&near(track.height,160)&&near(thumb.x+thumb.width/2,track.x+track.width/2)&&near(thumb.y+thumb.height/2,track.y+track.height/2),'Vertical slider fills its height and centers its thumb');
 
  const bar=$('#max'),fill=$('#max .vds-progress-indicator');
- check(near(fill.getBoundingClientRect().width,bar.getBoundingClientRect().width/2)&&bar.textContent==='50%'&&bar.getAttribute('aria-valuetext')==='50%','Progress fill and label respect max');
+ check(near(fill.getBoundingClientRect().right-bar.getBoundingClientRect().left,bar.getBoundingClientRect().width/2)&&bar.textContent==='50%'&&bar.getAttribute('aria-valuetext')==='50%','Progress fill and label respect max');
  check($('#over').dataset.state==='indeterminate'&&!$('#over').textContent,'Out-of-range progress does not paint a false percentage');
  for(const id of ['max','rtl-progress']) {
   const box=document.getElementById(id)!.getBoundingClientRect(),label=$(`#${id} .vds-progress-label`).getBoundingClientRect();
@@ -60,7 +60,7 @@ async function run() {
  check(removed===0&&chipClicks===0&&($('#disabled-remove') as HTMLButtonElement).disabled,'Disabled chip disables its actions');
  $('#enabled-remove').click(); check(removed===1,'Enabled chip can be removed');
  const toggle=$('#text-toggle'),iconToggle=$('#icon-toggle').getBoundingClientRect();
- check(toggle.scrollWidth<=toggle.clientWidth&&toggle.clientWidth>60,'Icon and text toggle contains its label');
+ check([...toggle.children].every(child=>{const a=child.getBoundingClientRect(),b=toggle.getBoundingClientRect();return a.left>=b.left&&a.right<=b.right;})&&toggle.clientWidth>60,'Icon and text toggle contains its label');
  check(near(iconToggle.width,iconToggle.height),'Icon-only toggle stays square');
  const last=getComputedStyle($('#loading-last'));
  check(parseFloat(last.borderInlineEndWidth)>0&&last.borderStartEndRadius!=='0px','Loading last button keeps the outer edge of an attached group');

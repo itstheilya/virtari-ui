@@ -26,6 +26,8 @@
     display: block;
     inline-size: 100%;
     background-color: var(--row-background);
+    -webkit-backdrop-filter: var(--row-backdrop);
+    backdrop-filter: var(--row-backdrop);
     color: var(--row-text-color);
     border-block-end: var(--row-border-block-end);
     transition:
@@ -48,7 +50,8 @@
     padding-inline: var(--row-padding-inline);
     transition:
       block-size var(--header-transition-duration) var(--header-transition-easing),
-      padding-block var(--header-transition-duration) var(--header-transition-easing);
+      padding-block var(--header-transition-duration) var(--header-transition-easing),
+      opacity var(--vds-duration-normal, 200ms) var(--vds-ease-out, ease-out);
   }
 
   /* Center mode — dead-centered middle section, outer columns equally weighted */
@@ -103,6 +106,8 @@
      Keyboard focus reveals smart and collapsed rows so it is never hidden. */
   .vds-header__row[data-sticky="smart"][data-hidden="true"]:not(:has(:focus-visible)) {
     transform: translateY(-100%);
+    /* Leaving is quicker than coming back. */
+    transition-duration: var(--vds-duration-normal, 200ms);
     pointer-events: none;
   }
 
@@ -117,6 +122,7 @@
     > .vds-header__row-inner {
     block-size: 0;
     padding-block: 0;
+    opacity: 0;
   }
 
   /* ── Section (start / center / end) ── */
