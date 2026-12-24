@@ -15,10 +15,11 @@ const law = ({ omega, zeta }: { omega: number; zeta: number }): WithSpringConfig
 });
 
 /**
- * press: a control under a finger, a dialog. swell: growth that wobbles.
- * slide: menus, a switch knob, an accordion. settle: a selection landing.
- * bud: a small part arriving. gel: a pulled control swinging back.
- * quick: closing, no bounce. drag: following a finger.
+ * quick: pressing down, a highlight between rows, closing. press: letting go of a press,
+ * a toast, a check mark. slide: menus, a switch knob, a selection indicator, an accordion.
+ * glide: dialogs, drawers, sheets, sidebars, a carousel. settle: lists making room.
+ * bud: a small part arriving. swell: growth. gel: a pulled control swinging back.
+ * drag: following a finger.
  * Springs move things. Opacity and color use `fadeTo`.
  */
 export const SPRINGS = Object.fromEntries(

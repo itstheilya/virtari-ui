@@ -31,7 +31,7 @@ export function PickerSheet({ open, onDismiss, title, at, footer, triggerRef, ch
   const [height, setHeight] = useState(0);
   const [room, setRoom] = useState(0);
   const [needed, setNeeded] = useState(0);
-  const presence = usePresence(open, { spring: "slide", exit: 220, ready: height > 0 });
+  const presence = usePresence(open, { spring: "glide", exit: 220, ready: height > 0 });
   const pulled = useSharedValue(0);
 
   useEffect(() => { if (open) pulled.value = 0; }, [open, pulled]);

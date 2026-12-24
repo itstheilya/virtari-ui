@@ -24,15 +24,15 @@ export interface DialogMotion { spring: SpringName; enter: number; exit: number;
 
 /** Where it comes from, and on which spring. Every preset leaves quickly and without a bounce. */
 export const DIALOG_MOTION: Record<DialogAnimation | "full", DialogMotion> = {
-  scale: { spring: "press", enter: 0.92, exit: 0.97, shift: 0, time: 150 },
-  fade: { spring: "press", enter: 1, exit: 1, shift: 0, time: 150 },
-  "slide-up": { spring: "slide", enter: 1, exit: 1, shift: 40, time: 150 },
-  "slide-down": { spring: "slide", enter: 1, exit: 1, shift: -40, time: 150 },
-  zoom: { spring: "slide", enter: 0.75, exit: 0.9, shift: 0, time: 150 },
-  bounce: { spring: "press", enter: 0.5, exit: 0.85, shift: 0, time: 150 },
+  scale: { spring: "glide", enter: 0.94, exit: 0.97, shift: 0, time: 140 },
+  fade: { spring: "quick", enter: 1, exit: 1, shift: 0, time: 140 },
+  "slide-up": { spring: "glide", enter: 1, exit: 1, shift: 40, time: 140 },
+  "slide-down": { spring: "glide", enter: 1, exit: 1, shift: -40, time: 140 },
+  zoom: { spring: "glide", enter: 0.75, exit: 0.9, shift: 0, time: 140 },
+  bounce: { spring: "press", enter: 0.5, exit: 0.85, shift: 0, time: 140 },
   none: { spring: "quick", enter: 1, exit: 1, shift: 0, time: 0 },
   // A dialog that fills the screen has no edge to grow from, so it only rises.
-  full: { spring: "settle", enter: 1, exit: 1, shift: 24, time: 150 },
+  full: { spring: "glide", enter: 1, exit: 1, shift: 24, time: 140 },
 };
 
 /** Strength of the backdrop, as a share of the theme's scrim. */

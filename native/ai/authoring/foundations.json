@@ -47,16 +47,16 @@
       "tokens": ["elevation", "shadow", "layer"],
       "sourcePaths": ["packages/native-tokens/src/surfaces.ts", "packages/native-core/src/surface.tsx", "packages/native-core/src/portal.tsx", "packages/native-glass/src/expoGlass.tsx"],
       "guidance": [
-        "Set surfaceStyle once: tonal (default) separates by lightness, bordered by line, elevated by shadow, glass by blur, and liquid-glass floats bars, menus and sheets over solid content.",
+        "Set surfaceStyle once: tonal (default) separates by lightness, bordered by line, elevated by shadow, glass by blur, and liquid-glass by blur with a bright rim, thinner on the bars, menus and sheets that float.",
         "Draw a panel with Surface role=\"surface\", a bar with role=\"navigation\" and a floating layer with role=\"overlay\". It resolves fill, border, inner light and shadow for the mode.",
         "Glass also needs glass={expoGlass} from native-glass on the provider. Without it, glass surfaces are drawn solid.",
-        "iOS 26 draws the system's Liquid Glass. Earlier iOS and the web blur under a tint. Android draws a nearly opaque tint without blur.",
+        "iOS 26 draws the system's Liquid Glass on bars and overlays and a blur on cards. Earlier iOS and the web blur under a tint. Android draws a nearly opaque tint without blur.",
         "Reduce Transparency, Increase Contrast and high contrast text turn glass solid with a border. That happens by itself.",
         "Surface role=\"navigation\" that touches the screen edge takes flat, which drops its shadow."
       ],
       "pitfalls": [
-        "Do not put cards, tables, forms or fields on liquid glass, and never stack liquid on liquid.",
-        "Only primary text keeps its contrast on liquid glass. Surface turns muted text primary there; make hierarchy with size and weight.",
+        "Do not put a long list of cards on liquid glass without measuring it on a slow device: every card is a blur. Never stack liquid on liquid.",
+        "Only primary text keeps its contrast on floating liquid glass. Surface turns muted text primary there; make hierarchy with size and weight.",
         "A glass bar over a plain canvas looks flat. Let content scroll behind it.",
         "Do not import expo-blur or expo-glass-effect in application code.",
         "zIndex orders siblings only. To float above the page, use an overlay component or Portal."
@@ -111,7 +111,7 @@
       "sourcePaths": ["packages/native-utils/src/spring.ts", "packages/native-primitives/src/usePresence.ts", "packages/native-primitives/src/useTravel.ts", "packages/native-primitives/src/Collapse.tsx"],
       "guidance": [
         "Virtari components already move. Do not add press, enter or exit motion to them.",
-        "Move things with springTo(value, name, reduced). press is for a control under a finger, slide for menus, settle for a selection landing, bud for a small part arriving, quick for closing.",
+        "Move things with springTo(value, name, reduced). quick is for pressing down and closing, press for letting go, slide for menus and selection indicators, glide for dialogs, drawers and sheets, settle for lists making room, bud for a small part arriving.",
         "Fade with fadeTo(value, \"fast\"). Opacity and color never use a spring.",
         "Pass useReducedMotion() on. It follows the device unless the provider's motion prop says otherwise.",
         "Collapse opens content in the page. usePresence keeps an overlay mounted until its exit has finished. useTravel is the indicator that can be dragged between items.",

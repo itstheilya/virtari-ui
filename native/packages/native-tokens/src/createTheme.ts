@@ -10,7 +10,7 @@ const SYSTEM_MONO = Platform.OS === "ios" ? "ui-monospace" : "monospace";
 
 export type ColorScheme = "light" | "dark" | "dark-oled";
 export type RadiusMode = "sharp" | "soft" | "round" | "pill";
-/** `glass` blurs panels too. `liquid-glass` keeps content solid and floats bars, menus and sheets above it. */
+/** `glass` blurs panels too. `liquid-glass` does too, with a bright rim, and draws bars, menus and sheets in the system's own Liquid Glass. */
 export type SurfaceStyle = "tonal" | "bordered" | "elevated" | "glass" | "liquid-glass";
 /** `touch` lifts the control ramp to finger size. `compact` is the web pointer ramp, for tablets with a trackpad. */
 export type Density = "touch" | "compact";

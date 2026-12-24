@@ -113,7 +113,7 @@ export function Badge({
       disabled={disabled}
       onPress={onPress}
       onLongPress={onLongPress}
-      scale="control"
+      scale="chip"
       light
       radius={radius}
       style={box}
