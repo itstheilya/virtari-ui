@@ -8,7 +8,7 @@
    *   text              = body copy             (neutral-12)
    *   text-muted        = secondary copy        (neutral-11)
    *   text-subtle       = supporting copy       (neutral-11)
-   *   text-disabled     = disabled copy         (neutral-8)
+   *   text-disabled     = disabled copy         (neutral-9)
    *   text-placeholder  = form placeholders     (neutral-11)
    *   text-inverse      = text on bg-inverse    (neutral-1)
    *   text-link / hover / visited               (primary-11/10/12)
@@ -23,7 +23,7 @@
     --vds-color-text-muted:    var(--vds-color-neutral-11);
     /* Supporting copy remains ordinary readable text on tonal surfaces. */
     --vds-color-text-subtle:   var(--vds-color-neutral-11);
-    --vds-color-text-disabled: var(--vds-color-neutral-8);
+    --vds-color-text-disabled: var(--vds-color-neutral-9);
 
     /* ─── Form placeholders ───
      * Placeholder text is real content — it carries the format hint, and

@@ -58,12 +58,19 @@
     --vds-color-border-success:        var(--vds-color-success-7);
     --vds-color-border-success-strong: var(--vds-color-success-9);
     --vds-color-border-warning:        var(--vds-color-warning-7);
-    --vds-color-border-warning-strong: var(--vds-color-warning-9);
+    --vds-color-border-warning-strong: var(--vds-color-warning-11);
     --vds-color-border-danger:         var(--vds-color-danger-7);
     --vds-color-border-danger-strong:  var(--vds-color-danger-9);
     --vds-color-border-info:           var(--vds-color-info-7);
     --vds-color-border-info-strong:    var(--vds-color-info-9);
     --vds-color-border-accent:         var(--vds-color-accent-7);
     --vds-color-border-accent-strong:  var(--vds-color-accent-9);
+  }
+
+  /* Light warning-9 is 2.57:1 against the canvas, so the strong warning
+     border uses the ink step in light and the solid step in dark. */
+  [data-theme="dark"],
+  [data-theme="dark-oled"] {
+    --vds-color-border-warning-strong: var(--vds-color-warning-9);
   }
 }
