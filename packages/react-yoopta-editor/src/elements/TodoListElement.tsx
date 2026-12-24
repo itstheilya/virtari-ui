@@ -20,6 +20,7 @@ export function TodoListElement(renderProps: PluginElementRenderProps) {
   const toggle = (e: React.MouseEvent) => {
     e.preventDefault();
     e.stopPropagation();
+    if (editor.readOnly) return;
     const slate = Blocks.getBlockSlate(editor, { id: blockId });
     if (!slate) return;
     try {
@@ -48,6 +49,7 @@ export function TodoListElement(renderProps: PluginElementRenderProps) {
           onClick={toggle}
           className="vds-yoopta-editor__todo-check"
           aria-checked={checked}
+          aria-readonly={editor.readOnly || undefined}
           aria-label={checked ? "Mark as not done" : "Mark as done"}
           role="checkbox"
         >

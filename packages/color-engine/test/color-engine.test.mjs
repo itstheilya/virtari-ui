@@ -4,6 +4,7 @@ import {
   NEUTRAL_PALETTE_PRESETS,
   chooseForeground,
   contrastRatio,
+  formatOklch,
   generateColorScale,
   generateNeutralScale,
   generateVirtariTheme,
@@ -91,4 +92,21 @@ test("rejects unsafe or incomplete imported neutral scales", () => {
   const { 12: _missing, ...incomplete } = valid;
   assert.throws(() => parseNeutralImport(JSON.stringify({ light: incomplete })), /steps 1–12/);
   assert.throws(() => themeToCss(generateVirtariTheme({ primary: "#4F46E5" }), { brand: 'bad"] body' }), /brand names/);
+});
+
+test("reformatting a serialized color does not change it", () => {
+  for (let step = 0; step <= 400; step += 1) {
+    const value = formatOklch({ l: 0.6, c: step / 10_000, h: 270 });
+    assert.equal(parseOklch(value).c, step / 10_000);
+    assert.equal(formatOklch(parseOklch(value)), value);
+  }
+});
+
+test("keeps gray brand colors neutral", () => {
+  for (const seed of ["#000000", "#808080", "#FFFFFF"]) {
+    for (const theme of ["light", "dark"]) {
+      for (const value of Object.values(generateColorScale(seed, theme))) assert.equal(parseOklch(value).c, 0, `${seed}: ${value}`);
+    }
+    assert.equal(recommendNeutralPalette(seed).chroma, 0);
+  }
 });

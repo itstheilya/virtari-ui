@@ -21,7 +21,7 @@ const EDITOR_DROPDOWN_OPEN_EVENT = "vds-editor-dropdown-open";
 
 interface EditorDropdownRenderProps {
   buttonRef: RefObject<HTMLButtonElement | null>;
-  controlsId: string;
+  controlsId: string | undefined;
   open: boolean;
   setOpen: (open: boolean) => void;
   toggle: () => void;
@@ -48,7 +48,7 @@ interface EditorDropdownItemProps {
 
 interface EditorDropdownContextValue {
   close: (options?: { restoreFocus?: boolean }) => void;
-  registerItem: (itemRef: RefObject<HTMLButtonElement | null>) => void;
+  registerItem: (itemRef: RefObject<HTMLButtonElement | null>) => () => void;
 }
 
 const EditorDropdownContext = createContext<EditorDropdownContextValue | null>(
@@ -81,9 +81,7 @@ export function EditorDropdownItem({
 
   const { close, registerItem } = context;
 
-  useEffect(() => {
-    registerItem(itemRef);
-  }, [registerItem]);
+  useEffect(() => registerItem(itemRef), [registerItem]);
 
   return (
     <button
@@ -101,6 +99,16 @@ export function EditorDropdownItem({
     >
       {children}
     </button>
+  );
+}
+
+function getFocusableControls(container: HTMLElement) {
+  return Array.from(
+    container.querySelectorAll<HTMLElement>(
+      "button:not(:disabled), input:not(:disabled), textarea:not(:disabled), select:not(:disabled), a[href], [tabindex]",
+    ),
+  ).filter(
+    (element) => element.tabIndex >= 0 && element.getClientRects().length > 0,
   );
 }
 
@@ -221,6 +229,10 @@ export function EditorDropdown({
         if (!itemsRef.current.includes(itemRef)) {
           itemsRef.current = [...itemsRef.current, itemRef];
         }
+
+        return () => {
+          itemsRef.current = itemsRef.current.filter((item) => item !== itemRef);
+        };
       },
     }),
     [closeWithOptions],
@@ -372,12 +384,31 @@ export function EditorDropdown({
     }
 
     const currentItem = itemsRef.current[highlightedIndex]?.current;
+
+    if (itemsRef.current.length === 0) {
+      panelRef.current?.focus({ preventScroll: true });
+      return;
+    }
+
     currentItem?.focus();
   }, [autoFocusItems, highlightedIndex, open]);
 
   function handleKeyDown(event: KeyboardEvent<HTMLDivElement>) {
+    if (event.defaultPrevented) {
+      return;
+    }
+
     if (itemsRef.current.length === 0) {
-      if (event.key === "Escape" || event.key === "Tab") {
+      // Panels without menu items hold regular controls: Tab moves through
+      // them and leaves the panel only from its first or last control.
+      const controls = getFocusableControls(event.currentTarget);
+      const edge = event.shiftKey ? controls[0] : controls.at(-1);
+      const leavesPanel =
+        event.key === "Tab" &&
+        (document.activeElement === edge ||
+          (event.shiftKey && document.activeElement === event.currentTarget));
+
+      if (event.key === "Escape" || leavesPanel) {
         event.preventDefault();
         closeWithOptions({ restoreFocus: true });
       }
@@ -421,7 +452,7 @@ export function EditorDropdown({
     <>
       {trigger({
         buttonRef,
-        controlsId: panelId,
+        controlsId: open ? panelId : undefined,
         open,
         setOpen: setDropdownOpen,
         toggle: () => setDropdownOpen(!open),
@@ -433,6 +464,7 @@ export function EditorDropdown({
               <div
                 id={panelId}
                 ref={panelRef}
+                tabIndex={-1}
                 className={className}
                 style={{
                   position: "fixed",

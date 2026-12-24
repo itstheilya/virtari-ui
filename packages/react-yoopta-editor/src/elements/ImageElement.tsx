@@ -83,6 +83,14 @@ export function ImageElement(renderProps: PluginElementRenderProps) {
     [editor, blockId],
   );
 
+  if (!hasSrc && editor.readOnly) {
+    return (
+      <div {...attributes} contentEditable={false}>
+        <span style={{ display: "none" }}>{children}</span>
+      </div>
+    );
+  }
+
   if (!hasSrc) {
     return (
       <div {...attributes} contentEditable={false} className="vds-yoopta-editor__upload">

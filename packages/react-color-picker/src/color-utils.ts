@@ -188,7 +188,8 @@ export function rgbaToDisplayString(color: RgbaColor, format: ColorPickerFormat)
 
 function parseHexColor(input: string): RgbaColor | null {
   const value = input.trim().replace(/^#/, "");
-  if (![3, 4, 6, 8].includes(value.length)) return null;
+  // Named colors such as "red" also have a valid hex length.
+  if (!/^[\da-f]+$/i.test(value) || ![3, 4, 6, 8].includes(value.length)) return null;
 
   if (value.length === 3 || value.length === 4) {
     const [r, g, b, a = "F"] = value.split("");
@@ -221,6 +222,7 @@ function parseHueValue(input: string) {
   const raw = Number.parseFloat(token);
   if (!Number.isFinite(raw)) return null;
   if (token.endsWith("turn")) return normalizeDegrees(raw * 360);
+  if (token.endsWith("grad")) return normalizeDegrees(raw * 0.9);
   if (token.endsWith("rad")) return normalizeDegrees((raw * 180) / Math.PI);
   return normalizeDegrees(raw);
 }
@@ -274,6 +276,7 @@ function parseRgbColor(input: string): RgbaColor | null {
     alpha = parsedAlpha;
   }
 
+  if (parts.length < 3) return null;
   const channels = parts.slice(0, 3).map(parseRgbChannel);
   if (channels.some((channel) => channel == null)) return null;
 
@@ -326,7 +329,28 @@ function parseBrowserColor(input: string): RgbaColor | null {
   node.style.color = "";
   node.style.color = input.trim();
   if (!node.style.color) return null;
-  return parseRgbColor(node.style.color);
+  return parseRgbColor(node.style.color) ?? readCanvasColor(node.style.color);
+}
+
+/** Convert colors the browser keeps in another space (OKLCH, color()) to sRGB. */
+function readCanvasColor(input: string): RgbaColor | null {
+  const canvas = document.createElement("canvas");
+  canvas.width = 1;
+  canvas.height = 1;
+  const context = canvas.getContext("2d", { willReadFrequently: true });
+  if (!context) return null;
+
+  // An unsupported color leaves fillStyle at its previous value.
+  context.fillStyle = "#000000";
+  context.fillStyle = input;
+  const fromBlack = context.fillStyle;
+  context.fillStyle = "#ffffff";
+  context.fillStyle = input;
+  if (context.fillStyle !== fromBlack) return null;
+
+  context.fillRect(0, 0, 1, 1);
+  const [r, g, b, a] = context.getImageData(0, 0, 1, 1).data;
+  return normalizeRgba({ r, g, b, a: a / 255 });
 }
 
 export function parseColorString(input: string): RgbaColor | null {
