@@ -140,6 +140,7 @@
 .sp-stack { display: grid; gap: 14px; }
 .sp-narrow { inline-size: 260px; max-inline-size: 100%; }
 .sp-wide { inline-size: 100%; max-inline-size: 460px; min-inline-size: 0; }
+.sp-chart { min-block-size: 220px; }
 .sp-number { inline-size: 150px; }
 .sp-grow { flex: 1; }
 .sp-swatches, .sp-slides { display: flex; }
