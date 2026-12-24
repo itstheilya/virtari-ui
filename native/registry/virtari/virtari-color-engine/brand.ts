@@ -62,9 +62,10 @@ function overrides(options: CreateBrandOptions, scheme: ColorScheme): ColorOverr
   const p = family("primary", options.primary, name, base);
   const accent = options.accent ?? (options.accentStrategy && suggestAccents(options.primary).find((item) => item.strategy === options.accentStrategy)?.color);
   const a = accent ? family("accent", accent, name, base) : null;
+  const chart = name === "light" ? p.solid : p.step("10");
   return {
     primary: p.solid, primarySolid: p.solid, primaryEmphasis: p.solid, iconPrimary: p.solid, borderPrimaryStrong: p.solid,
-    ring: p.solid, borderFocus: p.solid, borderInputFocus: p.solid, chart1: p.solid,
+    ring: p.solid, borderFocus: p.solid, borderInputFocus: p.solid,
     primarySolidHover: p.hover, primarySolidHoverTone: p.hover,
     primarySolidActive: p.active, primarySolidActiveTone: p.active,
     onPrimary: p.on, iconOnPrimary: p.on, primaryOnEmphasis: p.on, primaryContrast: p.on,
@@ -77,9 +78,10 @@ function overrides(options: CreateBrandOptions, scheme: ColorScheme): ColorOverr
     textLinkHover: p.linkHover,
     onPrimaryContainer: p.onContainer, textLinkVisited: p.onContainer,
     selectionBg: fade(p.solid, name === "light" ? 0.12 : 0.16),
-    chart1Muted: fade(p.solid, 0.3), chart1Strong: strong(p.solid),
+    chart1: chart, chart1Muted: fade(chart, 0.3), chart1Strong: strong(chart),
+    chartScale1: p.step(name === "light" ? "5" : "6"), chartScale2: p.step("7"), chartScale3: p.step("8"), chartScale4: chart, chartScale5: p.step("11"),
     ...(a ? {
-      accent: a.solid, accentSolid: a.solid, accentEmphasis: a.solid, iconAccent: a.solid, borderAccentStrong: a.solid, chart3: a.solid,
+      accent: a.solid, accentSolid: a.solid, accentEmphasis: a.solid, iconAccent: a.solid, borderAccentStrong: a.solid,
       accentSolidHover: a.hover, accentSolidHoverTone: a.hover,
       accentSolidActive: a.active, accentSolidActiveTone: a.active,
       onAccent: a.on, iconOnAccent: a.on, accentOnEmphasis: a.on,
@@ -88,7 +90,6 @@ function overrides(options: CreateBrandOptions, scheme: ColorScheme): ColorOverr
       accentBgHover: a.step("4"), accentBgActive: a.step("5"),
       borderAccent: a.step("7"),
       accentText: a.text, accentTextMuted: a.text, accentMutedText: a.text,
-      chart3Muted: fade(a.solid, 0.3), chart3Strong: strong(a.solid),
     } : null),
   };
 }

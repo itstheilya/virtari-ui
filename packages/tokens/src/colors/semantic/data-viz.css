@@ -2,43 +2,60 @@
   /*
    * ── Data visualization semantic layer ──
    *
-   * Defines the canonical chart-{1..8} primitives, then derives the
-   * muted / strong variants from them via color-mix.
+   * chart-1 follows the brand. chart-2 to chart-8 are fixed hues, so a series
+   * never borrows a status color. The order is what keeps neighbors apart for
+   * color-blind readers: assign slots 1, 2, 3… and never skip or cycle.
+   * Lowest difference between neighbors under protan and deutan vision, and
+   * between any two of the first four, is 13 (OKLab x100; 8 is the target).
+   * Every slot is 3:1 or better on neutral steps 1 to 2 in light, 1 to 4 in dark.
    *
-   * chart-1/2/3/5/6 alias onto intent step-9 solids, so brand re-tinting
-   * (packages/tokens/src/brands/*.css) automatically propagates to every
-   * chart series and every derived variant. chart-4/7/8 are non-intent
-   * hues (violet / teal / yellow) that fill out an 8-way categorical
-   * palette and carry literal OKLCH values, tuned per theme.
-   *
-   * The primitives are declared at :where(:root, [data-theme], [data-brand])
-   * — zero-specificity, so brand layers keep the upper hand — and matched by
-   * a dark override. That way the aliases re-resolve against the in-scope
-   * intent-9 and the literals swap to their dark tuning at every nested
-   * theme / brand scope, not just the document root.
+   * Declared at zero specificity so brand layers keep the upper hand, and
+   * matched by a dark override at every nested theme or brand scope.
    */
 
-  /* ─── Canonical chart primitives ─── */
+  /* ─── Categorical ─── */
   :where(:root, [data-theme], [data-brand]) {
-    /* Intent-aliased series — re-tint automatically with the active brand. */
     --vds-color-chart-1: var(--vds-color-primary-9);
-    --vds-color-chart-2: var(--vds-color-success-9);
-    --vds-color-chart-3: var(--vds-color-accent-9);
-    --vds-color-chart-5: var(--vds-color-info-9);
-    --vds-color-chart-6: var(--vds-color-danger-9);
+    --vds-color-chart-2: oklch(0.617 0.110 181); /* teal */
+    --vds-color-chart-3: oklch(0.601 0.174 44);  /* orange */
+    --vds-color-chart-4: oklch(0.500 0.210 345); /* magenta */
+    --vds-color-chart-5: oklch(0.616 0.134 238); /* sky */
+    --vds-color-chart-6: oklch(0.655 0.134 79);  /* amber */
+    --vds-color-chart-7: oklch(0.654 0.206 295); /* violet */
+    --vds-color-chart-8: oklch(0.542 0.178 141); /* green */
 
-    /* Non-intent literal hues — light tuning (step-9 lightness/chroma). */
-    --vds-color-chart-4: oklch(0.560 0.185 300); /* violet */
-    --vds-color-chart-7: oklch(0.620 0.105 185); /* teal */
-    --vds-color-chart-8: oklch(0.780 0.150 95);  /* yellow */
+    /* ─── One-hue scale, low to high, for heatmaps and ordered steps ─── */
+    --vds-color-chart-scale-0: var(--vds-color-neutral-a3);
+    --vds-color-chart-scale-1: var(--vds-color-primary-5);
+    --vds-color-chart-scale-2: var(--vds-color-primary-7);
+    --vds-color-chart-scale-3: var(--vds-color-primary-8);
+    --vds-color-chart-scale-4: var(--vds-color-primary-9);
+    --vds-color-chart-scale-5: var(--vds-color-primary-11);
+
+    /* ─── Better, worse, and context marks ─── */
+    --vds-color-chart-positive: var(--vds-color-success-9);
+    --vds-color-chart-negative: var(--vds-color-danger-9);
+    --vds-color-chart-neutral: var(--vds-color-neutral-9);
+    --vds-color-chart-grid: var(--vds-color-neutral-a3);
+    --vds-color-chart-track: var(--vds-color-neutral-a3);
   }
 
-  /* Dark tuning for the literal hues (the aliases re-resolve on their own). */
   [data-theme="dark"],
   [data-theme="dark-oled"] {
-    --vds-color-chart-4: oklch(0.640 0.180 300);
-    --vds-color-chart-7: oklch(0.690 0.100 185);
-    --vds-color-chart-8: oklch(0.820 0.150 95);
+    --vds-color-chart-1: var(--vds-color-primary-10);
+    --vds-color-chart-2: oklch(0.700 0.134 171);
+    --vds-color-chart-3: oklch(0.700 0.174 54);
+    --vds-color-chart-4: oklch(0.576 0.210 353);
+    --vds-color-chart-5: oklch(0.700 0.130 225);
+    --vds-color-chart-6: oklch(0.603 0.122 82);
+    --vds-color-chart-7: oklch(0.595 0.210 305);
+    --vds-color-chart-8: oklch(0.660 0.202 138);
+
+    --vds-color-chart-scale-1: var(--vds-color-primary-6);
+    --vds-color-chart-scale-2: var(--vds-color-primary-7);
+    --vds-color-chart-scale-3: var(--vds-color-primary-8);
+    --vds-color-chart-scale-4: var(--vds-color-primary-10);
+    --vds-color-chart-scale-5: var(--vds-color-primary-11);
   }
 
   :root,

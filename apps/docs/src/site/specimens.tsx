@@ -54,6 +54,8 @@ import { useSite } from "./useSite";
 
 /* The code viewer brings its language parsers, so it loads only where it is shown. */
 const CodeBlock = lazy(() => import("@virtari-packages/react-code").then(module => ({ default: module.CodeBlock })));
+/* Recharts is large, so it loads with the specimen. */
+const ChartSpecimen = lazy(() => import("./ChartSpecimen"));
 
 /* One small, real composition per component. The gallery shows them at rest and each
    component page opens with the same one, live. */
@@ -161,6 +163,7 @@ export const SPECIMENS: Record<string, Specimen> = {
   timeline: s(say => <Timeline size="sm"><TimelineItem status="complete"><TimelineIndicator /><TimelineConnector /><TimelineContent><TimelineTitle>{say("Packed", "بسته‌بندی")}</TimelineTitle><TimelineDescription>{say("Monday", "دوشنبه")}</TimelineDescription></TimelineContent></TimelineItem><TimelineItem status="active"><TimelineIndicator /><TimelineContent><TimelineTitle>{say("On its way", "در راه")}</TimelineTitle><TimelineDescription>{say("Today", "امروز")}</TimelineDescription></TimelineContent></TimelineItem></Timeline>),
   flow: s(say => <div className="sp-line sp-flow"><Card size="sm"><CardContent>{say("Request", "درخواست")}</CardContent></Card><i /><Card size="sm"><CardContent>{say("Approve", "تأیید")}</CardContent></Card></div>),
   carousel: { render: () => <div className="sp-slides">{[9, 10, 11].map(step => <i key={step} style={{ background: `var(--vds-color-primary-${step})` }} />)}</div> },
+  charts: { wide: true, render: () => <div className="sp-wide sp-chart"><Suspense fallback={null}><ChartSpecimen /></Suspense></div> },
   table: s(say => <div className="sp-wide"><Table><TableHeader><TableRow><TableHead>{say("Project", "پروژه")}</TableHead><TableHead>{say("Status", "وضعیت")}</TableHead><TableHead>{say("Owner", "مسئول")}</TableHead></TableRow></TableHeader><TableBody><TableRow><TableCell>{say("Website", "وب‌سایت")}</TableCell><TableCell><Badge color="success">{say("Live", "فعال")}</Badge></TableCell><TableCell>Sara</TableCell></TableRow><TableRow><TableCell>{say("Mobile app", "اپ موبایل")}</TableCell><TableCell><Badge color="warning">{say("In review", "در بررسی")}</Badge></TableCell><TableCell>Milan</TableCell></TableRow></TableBody></Table></div>, true),
   pagination: s(say => line(<ButtonGroup variant="outline" color="contrast"><Button>{say("1", "۱")}</Button><Button color="primary" variant="solid">{say("2", "۲")}</Button><Button>{say("3", "۳")}</Button></ButtonGroup>)),
 };

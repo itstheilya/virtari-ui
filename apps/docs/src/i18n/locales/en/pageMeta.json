@@ -299,6 +299,10 @@
     "title": "Stepper",
     "description": "Multi-step progress indicator with variants, semantic tones, connector styles, and motion presets."
   },
+  "charts": {
+    "title": "Charts",
+    "description": "Nineteen animated charts on Recharts with one legend, tooltip, table view and motion system. They follow the theme, the surface mode and the reading direction."
+  },
   "timeline": {
     "title": "Timeline",
     "description": "Sequential event display — compound indicator, connector, content, and time slots. Grid-based layout with RTL support."

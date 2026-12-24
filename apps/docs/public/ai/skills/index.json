@@ -6,6 +6,12 @@
     "description": "Use when adding a chart, graph, sparkline, stat with a trend or any data visualization to a Virtari interface in React, React Native or the design file; covers the chart packages, the chart color roles and the rules that keep charts readable without relying on color."
   },
   {
+    "name": "virtari-charts-core",
+    "area": "react",
+    "kind": "package",
+    "description": "Use when building, reviewing, or troubleshooting @virtari-packages/charts-core. Chart types, number formats, springs, mark sizes and path geometry shared by the web and React Native charts, without DOM or React."
+  },
+  {
     "name": "virtari-cli",
     "area": "react",
     "kind": "package",
@@ -682,6 +688,12 @@
     "area": "react",
     "kind": "package",
     "description": "Use when building, reviewing, or troubleshooting @virtari-packages/react-carousel. Swiper-backed carousel with Virtari navigation, pagination, effects and horizontal or vertical tracks."
+  },
+  {
+    "name": "virtari-react-charts",
+    "area": "react",
+    "kind": "package",
+    "description": "Use when building, reviewing, or troubleshooting @virtari-packages/react-charts. Draw 19 animated, accessible chart types on Recharts with one shared legend, tooltip, headline card, table view and color order."
   },
   {
     "name": "virtari-react-checkbox",

@@ -11600,6 +11600,282 @@
       "line": 143
     },
     {
+      "id": "packages/react-charts/src/Charts.css:5:5",
+      "name": "--_chart-surface",
+      "value": "var(--chart-surface)",
+      "selector": ".vds-chart",
+      "conditions": [
+        "@layer design-system.components"
+      ],
+      "category": "component",
+      "sourceId": "packages/react-charts/src/Charts.css",
+      "line": 5
+    },
+    {
+      "id": "packages/react-charts/src/Charts.css:440:5",
+      "name": "--_status-ok",
+      "value": "var(--vds-color-chart-positive)",
+      "selector": ".vds-chart[data-kind=\"status\"]",
+      "conditions": [
+        "@layer design-system.components"
+      ],
+      "category": "component",
+      "sourceId": "packages/react-charts/src/Charts.css",
+      "line": 440
+    },
+    {
+      "id": "packages/react-charts/src/Charts.css:441:5",
+      "name": "--_status-warning",
+      "value": "var(--vds-color-chart-6)",
+      "selector": ".vds-chart[data-kind=\"status\"]",
+      "conditions": [
+        "@layer design-system.components"
+      ],
+      "category": "component",
+      "sourceId": "packages/react-charts/src/Charts.css",
+      "line": 441
+    },
+    {
+      "id": "packages/react-charts/src/Charts.css:442:5",
+      "name": "--_status-down",
+      "value": "var(--vds-color-chart-negative)",
+      "selector": ".vds-chart[data-kind=\"status\"]",
+      "conditions": [
+        "@layer design-system.components"
+      ],
+      "category": "component",
+      "sourceId": "packages/react-charts/src/Charts.css",
+      "line": 442
+    },
+    {
+      "id": "packages/react-charts/src/Charts.css:443:5",
+      "name": "--_status-none",
+      "value": "var(--vds-color-chart-track)",
+      "selector": ".vds-chart[data-kind=\"status\"]",
+      "conditions": [
+        "@layer design-system.components"
+      ],
+      "category": "component",
+      "sourceId": "packages/react-charts/src/Charts.css",
+      "line": 443
+    },
+    {
+      "id": "packages/react-charts/src/Charts.tokens.css:8:5",
+      "name": "--chart-surface",
+      "value": "var(--vds-surface-bg, #fff)",
+      "selector": ".vds-chart,\n  .vds-chart-card,\n  .vds-chart-spark,\n  .vds-chart-headline,\n  .vds-chart-live",
+      "conditions": [
+        "@layer design-system.components"
+      ],
+      "category": "component",
+      "sourceId": "packages/react-charts/src/Charts.tokens.css",
+      "line": 8
+    },
+    {
+      "id": "packages/react-charts/src/Charts.tokens.css:10:5",
+      "name": "--chart-text",
+      "value": "var(--vds-color-text)",
+      "selector": ".vds-chart,\n  .vds-chart-card,\n  .vds-chart-spark,\n  .vds-chart-headline,\n  .vds-chart-live",
+      "conditions": [
+        "@layer design-system.components"
+      ],
+      "category": "component",
+      "sourceId": "packages/react-charts/src/Charts.tokens.css",
+      "line": 10
+    },
+    {
+      "id": "packages/react-charts/src/Charts.tokens.css:11:5",
+      "name": "--chart-text-muted",
+      "value": "var(--vds-color-text-muted)",
+      "selector": ".vds-chart,\n  .vds-chart-card,\n  .vds-chart-spark,\n  .vds-chart-headline,\n  .vds-chart-live",
+      "conditions": [
+        "@layer design-system.components"
+      ],
+      "category": "component",
+      "sourceId": "packages/react-charts/src/Charts.tokens.css",
+      "line": 11
+    },
+    {
+      "id": "packages/react-charts/src/Charts.tokens.css:12:5",
+      "name": "--chart-font-size",
+      "value": "var(--vds-text-xs, 0.75rem)",
+      "selector": ".vds-chart,\n  .vds-chart-card,\n  .vds-chart-spark,\n  .vds-chart-headline,\n  .vds-chart-live",
+      "conditions": [
+        "@layer design-system.components"
+      ],
+      "category": "component",
+      "sourceId": "packages/react-charts/src/Charts.tokens.css",
+      "line": 12
+    },
+    {
+      "id": "packages/react-charts/src/Charts.tokens.css:13:5",
+      "name": "--chart-legend-font-size",
+      "value": "var(--vds-text-sm, 0.875rem)",
+      "selector": ".vds-chart,\n  .vds-chart-card,\n  .vds-chart-spark,\n  .vds-chart-headline,\n  .vds-chart-live",
+      "conditions": [
+        "@layer design-system.components"
+      ],
+      "category": "component",
+      "sourceId": "packages/react-charts/src/Charts.tokens.css",
+      "line": 13
+    },
+    {
+      "id": "packages/react-charts/src/Charts.tokens.css:14:5",
+      "name": "--chart-headline-size",
+      "value": "var(--vds-text-3xl, 1.875rem)",
+      "selector": ".vds-chart,\n  .vds-chart-card,\n  .vds-chart-spark,\n  .vds-chart-headline,\n  .vds-chart-live",
+      "conditions": [
+        "@layer design-system.components"
+      ],
+      "category": "component",
+      "sourceId": "packages/react-charts/src/Charts.tokens.css",
+      "line": 14
+    },
+    {
+      "id": "packages/react-charts/src/Charts.tokens.css:15:5",
+      "name": "--chart-gap",
+      "value": "var(--vds-space-4, 1rem)",
+      "selector": ".vds-chart,\n  .vds-chart-card,\n  .vds-chart-spark,\n  .vds-chart-headline,\n  .vds-chart-live",
+      "conditions": [
+        "@layer design-system.components"
+      ],
+      "category": "component",
+      "sourceId": "packages/react-charts/src/Charts.tokens.css",
+      "line": 15
+    },
+    {
+      "id": "packages/react-charts/src/Charts.tokens.css:17:5",
+      "name": "--chart-tip-bg",
+      "value": "var(--vds-overlay-bg)",
+      "selector": ".vds-chart,\n  .vds-chart-card,\n  .vds-chart-spark,\n  .vds-chart-headline,\n  .vds-chart-live",
+      "conditions": [
+        "@layer design-system.components"
+      ],
+      "category": "component",
+      "sourceId": "packages/react-charts/src/Charts.tokens.css",
+      "line": 17
+    },
+    {
+      "id": "packages/react-charts/src/Charts.tokens.css:18:5",
+      "name": "--chart-tip-border",
+      "value": "var(--vds-overlay-border, var(--vds-color-border))",
+      "selector": ".vds-chart,\n  .vds-chart-card,\n  .vds-chart-spark,\n  .vds-chart-headline,\n  .vds-chart-live",
+      "conditions": [
+        "@layer design-system.components"
+      ],
+      "category": "component",
+      "sourceId": "packages/react-charts/src/Charts.tokens.css",
+      "line": 18
+    },
+    {
+      "id": "packages/react-charts/src/Charts.tokens.css:19:5",
+      "name": "--chart-tip-shadow",
+      "value": "var(--vds-overlay-shadow)",
+      "selector": ".vds-chart,\n  .vds-chart-card,\n  .vds-chart-spark,\n  .vds-chart-headline,\n  .vds-chart-live",
+      "conditions": [
+        "@layer design-system.components"
+      ],
+      "category": "component",
+      "sourceId": "packages/react-charts/src/Charts.tokens.css",
+      "line": 19
+    },
+    {
+      "id": "packages/react-charts/src/Charts.tokens.css:20:5",
+      "name": "--chart-tip-backdrop",
+      "value": "var(--vds-overlay-backdrop, none)",
+      "selector": ".vds-chart,\n  .vds-chart-card,\n  .vds-chart-spark,\n  .vds-chart-headline,\n  .vds-chart-live",
+      "conditions": [
+        "@layer design-system.components"
+      ],
+      "category": "component",
+      "sourceId": "packages/react-charts/src/Charts.tokens.css",
+      "line": 20
+    },
+    {
+      "id": "packages/react-charts/src/Charts.tokens.css:21:5",
+      "name": "--chart-tip-radius",
+      "value": "var(--vds-radius-control, 0.75rem)",
+      "selector": ".vds-chart,\n  .vds-chart-card,\n  .vds-chart-spark,\n  .vds-chart-headline,\n  .vds-chart-live",
+      "conditions": [
+        "@layer design-system.components"
+      ],
+      "category": "component",
+      "sourceId": "packages/react-charts/src/Charts.tokens.css",
+      "line": 21
+    },
+    {
+      "id": "packages/react-charts/src/Charts.tokens.css:24:5",
+      "name": "--chart-glide",
+      "value": "var(--vds-spring-quick-duration, 250ms) var(--vds-ease-fluid, cubic-bezier(0.22, 1, 0.36, 1))",
+      "selector": ".vds-chart,\n  .vds-chart-card,\n  .vds-chart-spark,\n  .vds-chart-headline,\n  .vds-chart-live",
+      "conditions": [
+        "@layer design-system.components"
+      ],
+      "category": "component",
+      "sourceId": "packages/react-charts/src/Charts.tokens.css",
+      "line": 24
+    },
+    {
+      "id": "packages/react-charts/src/Charts.tokens.css:25:5",
+      "name": "--chart-land",
+      "value": "var(--vds-spring-settle-duration, 460ms) var(--vds-spring-settle, cubic-bezier(0.32, 0.72, 0, 1))",
+      "selector": ".vds-chart,\n  .vds-chart-card,\n  .vds-chart-spark,\n  .vds-chart-headline,\n  .vds-chart-live",
+      "conditions": [
+        "@layer design-system.components"
+      ],
+      "category": "component",
+      "sourceId": "packages/react-charts/src/Charts.tokens.css",
+      "line": 25
+    },
+    {
+      "id": "packages/react-charts/src/Charts.tokens.css:26:5",
+      "name": "--chart-pop",
+      "value": "var(--vds-spring-bud-duration, 680ms) var(--vds-spring-bud, cubic-bezier(0.32, 0.72, 0, 1))",
+      "selector": ".vds-chart,\n  .vds-chart-card,\n  .vds-chart-spark,\n  .vds-chart-headline,\n  .vds-chart-live",
+      "conditions": [
+        "@layer design-system.components"
+      ],
+      "category": "component",
+      "sourceId": "packages/react-charts/src/Charts.tokens.css",
+      "line": 26
+    },
+    {
+      "id": "packages/react-charts/src/Charts.tokens.css:27:5",
+      "name": "--chart-fade",
+      "value": "var(--vds-transition-base, 200ms ease-out)",
+      "selector": ".vds-chart,\n  .vds-chart-card,\n  .vds-chart-spark,\n  .vds-chart-headline,\n  .vds-chart-live",
+      "conditions": [
+        "@layer design-system.components"
+      ],
+      "category": "component",
+      "sourceId": "packages/react-charts/src/Charts.tokens.css",
+      "line": 27
+    },
+    {
+      "id": "packages/react-charts/src/Charts.tokens.css:29:5",
+      "name": "--chart-dim",
+      "value": "0.22",
+      "selector": ".vds-chart,\n  .vds-chart-card,\n  .vds-chart-spark,\n  .vds-chart-headline,\n  .vds-chart-live",
+      "conditions": [
+        "@layer design-system.components"
+      ],
+      "category": "component",
+      "sourceId": "packages/react-charts/src/Charts.tokens.css",
+      "line": 29
+    },
+    {
+      "id": "packages/react-charts/src/Charts.tokens.css:30:5",
+      "name": "--chart-rank-row",
+      "value": "2.75rem",
+      "selector": ".vds-chart,\n  .vds-chart-card,\n  .vds-chart-spark,\n  .vds-chart-headline,\n  .vds-chart-live",
+      "conditions": [
+        "@layer design-system.components"
+      ],
+      "category": "component",
+      "sourceId": "packages/react-charts/src/Charts.tokens.css",
+      "line": 30
+    },
+    {
       "id": "packages/react-checkbox/src/Checkbox.css:30:5",
       "name": "--_give",
       "value": "var(--vds-spring-press-duration, 300ms) var(--vds-spring-press, ease-out)",
@@ -63497,9 +63773,81 @@
       "line": 74
     },
     {
-      "id": "packages/tokens/src/colors/semantic/data-viz.css:24:5",
+      "id": "packages/tokens/src/colors/semantic/data-viz.css:18:5",
       "name": "--vds-color-chart-1",
       "value": "var(--vds-color-primary-9)",
+      "selector": ":where(:root, [data-theme], [data-brand])",
+      "conditions": [
+        "@layer tokens"
+      ],
+      "category": "colors",
+      "sourceId": "packages/tokens/src/colors/semantic/data-viz.css",
+      "line": 18
+    },
+    {
+      "id": "packages/tokens/src/colors/semantic/data-viz.css:19:5",
+      "name": "--vds-color-chart-2",
+      "value": "oklch(0.617 0.110 181)",
+      "selector": ":where(:root, [data-theme], [data-brand])",
+      "conditions": [
+        "@layer tokens"
+      ],
+      "category": "colors",
+      "sourceId": "packages/tokens/src/colors/semantic/data-viz.css",
+      "line": 19
+    },
+    {
+      "id": "packages/tokens/src/colors/semantic/data-viz.css:20:5",
+      "name": "--vds-color-chart-3",
+      "value": "oklch(0.601 0.174 44)",
+      "selector": ":where(:root, [data-theme], [data-brand])",
+      "conditions": [
+        "@layer tokens"
+      ],
+      "category": "colors",
+      "sourceId": "packages/tokens/src/colors/semantic/data-viz.css",
+      "line": 20
+    },
+    {
+      "id": "packages/tokens/src/colors/semantic/data-viz.css:21:5",
+      "name": "--vds-color-chart-4",
+      "value": "oklch(0.500 0.210 345)",
+      "selector": ":where(:root, [data-theme], [data-brand])",
+      "conditions": [
+        "@layer tokens"
+      ],
+      "category": "colors",
+      "sourceId": "packages/tokens/src/colors/semantic/data-viz.css",
+      "line": 21
+    },
+    {
+      "id": "packages/tokens/src/colors/semantic/data-viz.css:22:5",
+      "name": "--vds-color-chart-5",
+      "value": "oklch(0.616 0.134 238)",
+      "selector": ":where(:root, [data-theme], [data-brand])",
+      "conditions": [
+        "@layer tokens"
+      ],
+      "category": "colors",
+      "sourceId": "packages/tokens/src/colors/semantic/data-viz.css",
+      "line": 22
+    },
+    {
+      "id": "packages/tokens/src/colors/semantic/data-viz.css:23:5",
+      "name": "--vds-color-chart-6",
+      "value": "oklch(0.655 0.134 79)",
+      "selector": ":where(:root, [data-theme], [data-brand])",
+      "conditions": [
+        "@layer tokens"
+      ],
+      "category": "colors",
+      "sourceId": "packages/tokens/src/colors/semantic/data-viz.css",
+      "line": 23
+    },
+    {
+      "id": "packages/tokens/src/colors/semantic/data-viz.css:24:5",
+      "name": "--vds-color-chart-7",
+      "value": "oklch(0.654 0.206 295)",
       "selector": ":where(:root, [data-theme], [data-brand])",
       "conditions": [
         "@layer tokens"
@@ -63510,8 +63858,8 @@
     },
     {
       "id": "packages/tokens/src/colors/semantic/data-viz.css:25:5",
-      "name": "--vds-color-chart-2",
-      "value": "var(--vds-color-success-9)",
+      "name": "--vds-color-chart-8",
+      "value": "oklch(0.542 0.178 141)",
       "selector": ":where(:root, [data-theme], [data-brand])",
       "conditions": [
         "@layer tokens"
@@ -63521,33 +63869,9 @@
       "line": 25
     },
     {
-      "id": "packages/tokens/src/colors/semantic/data-viz.css:26:5",
-      "name": "--vds-color-chart-3",
-      "value": "var(--vds-color-accent-9)",
-      "selector": ":where(:root, [data-theme], [data-brand])",
-      "conditions": [
-        "@layer tokens"
-      ],
-      "category": "colors",
-      "sourceId": "packages/tokens/src/colors/semantic/data-viz.css",
-      "line": 26
-    },
-    {
-      "id": "packages/tokens/src/colors/semantic/data-viz.css:27:5",
-      "name": "--vds-color-chart-5",
-      "value": "var(--vds-color-info-9)",
-      "selector": ":where(:root, [data-theme], [data-brand])",
-      "conditions": [
-        "@layer tokens"
-      ],
-      "category": "colors",
-      "sourceId": "packages/tokens/src/colors/semantic/data-viz.css",
-      "line": 27
-    },
-    {
       "id": "packages/tokens/src/colors/semantic/data-viz.css:28:5",
-      "name": "--vds-color-chart-6",
-      "value": "var(--vds-color-danger-9)",
+      "name": "--vds-color-chart-scale-0",
+      "value": "var(--vds-color-neutral-a3)",
       "selector": ":where(:root, [data-theme], [data-brand])",
       "conditions": [
         "@layer tokens"
@@ -63557,9 +63881,33 @@
       "line": 28
     },
     {
+      "id": "packages/tokens/src/colors/semantic/data-viz.css:29:5",
+      "name": "--vds-color-chart-scale-1",
+      "value": "var(--vds-color-primary-5)",
+      "selector": ":where(:root, [data-theme], [data-brand])",
+      "conditions": [
+        "@layer tokens"
+      ],
+      "category": "colors",
+      "sourceId": "packages/tokens/src/colors/semantic/data-viz.css",
+      "line": 29
+    },
+    {
+      "id": "packages/tokens/src/colors/semantic/data-viz.css:30:5",
+      "name": "--vds-color-chart-scale-2",
+      "value": "var(--vds-color-primary-7)",
+      "selector": ":where(:root, [data-theme], [data-brand])",
+      "conditions": [
+        "@layer tokens"
+      ],
+      "category": "colors",
+      "sourceId": "packages/tokens/src/colors/semantic/data-viz.css",
+      "line": 30
+    },
+    {
       "id": "packages/tokens/src/colors/semantic/data-viz.css:31:5",
-      "name": "--vds-color-chart-4",
-      "value": "oklch(0.560 0.185 300)",
+      "name": "--vds-color-chart-scale-3",
+      "value": "var(--vds-color-primary-8)",
       "selector": ":where(:root, [data-theme], [data-brand])",
       "conditions": [
         "@layer tokens"
@@ -63570,8 +63918,8 @@
     },
     {
       "id": "packages/tokens/src/colors/semantic/data-viz.css:32:5",
-      "name": "--vds-color-chart-7",
-      "value": "oklch(0.620 0.105 185)",
+      "name": "--vds-color-chart-scale-4",
+      "value": "var(--vds-color-primary-9)",
       "selector": ":where(:root, [data-theme], [data-brand])",
       "conditions": [
         "@layer tokens"
@@ -63582,8 +63930,8 @@
     },
     {
       "id": "packages/tokens/src/colors/semantic/data-viz.css:33:5",
-      "name": "--vds-color-chart-8",
-      "value": "oklch(0.780 0.150 95)",
+      "name": "--vds-color-chart-scale-5",
+      "value": "var(--vds-color-primary-11)",
       "selector": ":where(:root, [data-theme], [data-brand])",
       "conditions": [
         "@layer tokens"
@@ -63593,10 +63941,46 @@
       "line": 33
     },
     {
+      "id": "packages/tokens/src/colors/semantic/data-viz.css:36:5",
+      "name": "--vds-color-chart-positive",
+      "value": "var(--vds-color-success-9)",
+      "selector": ":where(:root, [data-theme], [data-brand])",
+      "conditions": [
+        "@layer tokens"
+      ],
+      "category": "colors",
+      "sourceId": "packages/tokens/src/colors/semantic/data-viz.css",
+      "line": 36
+    },
+    {
+      "id": "packages/tokens/src/colors/semantic/data-viz.css:37:5",
+      "name": "--vds-color-chart-negative",
+      "value": "var(--vds-color-danger-9)",
+      "selector": ":where(:root, [data-theme], [data-brand])",
+      "conditions": [
+        "@layer tokens"
+      ],
+      "category": "colors",
+      "sourceId": "packages/tokens/src/colors/semantic/data-viz.css",
+      "line": 37
+    },
+    {
+      "id": "packages/tokens/src/colors/semantic/data-viz.css:38:5",
+      "name": "--vds-color-chart-neutral",
+      "value": "var(--vds-color-neutral-9)",
+      "selector": ":where(:root, [data-theme], [data-brand])",
+      "conditions": [
+        "@layer tokens"
+      ],
+      "category": "colors",
+      "sourceId": "packages/tokens/src/colors/semantic/data-viz.css",
+      "line": 38
+    },
+    {
       "id": "packages/tokens/src/colors/semantic/data-viz.css:39:5",
-      "name": "--vds-color-chart-4",
-      "value": "oklch(0.640 0.180 300)",
-      "selector": "[data-theme=\"dark\"],\n  [data-theme=\"dark-oled\"]",
+      "name": "--vds-color-chart-grid",
+      "value": "var(--vds-color-neutral-a3)",
+      "selector": ":where(:root, [data-theme], [data-brand])",
       "conditions": [
         "@layer tokens"
       ],
@@ -63606,9 +63990,9 @@
     },
     {
       "id": "packages/tokens/src/colors/semantic/data-viz.css:40:5",
-      "name": "--vds-color-chart-7",
-      "value": "oklch(0.690 0.100 185)",
-      "selector": "[data-theme=\"dark\"],\n  [data-theme=\"dark-oled\"]",
+      "name": "--vds-color-chart-track",
+      "value": "var(--vds-color-neutral-a3)",
+      "selector": ":where(:root, [data-theme], [data-brand])",
       "conditions": [
         "@layer tokens"
       ],
@@ -63617,22 +64001,34 @@
       "line": 40
     },
     {
-      "id": "packages/tokens/src/colors/semantic/data-viz.css:41:5",
-      "name": "--vds-color-chart-8",
-      "value": "oklch(0.820 0.150 95)",
+      "id": "packages/tokens/src/colors/semantic/data-viz.css:45:5",
+      "name": "--vds-color-chart-1",
+      "value": "var(--vds-color-primary-10)",
       "selector": "[data-theme=\"dark\"],\n  [data-theme=\"dark-oled\"]",
       "conditions": [
         "@layer tokens"
       ],
       "category": "colors",
       "sourceId": "packages/tokens/src/colors/semantic/data-viz.css",
-      "line": 41
+      "line": 45
+    },
+    {
+      "id": "packages/tokens/src/colors/semantic/data-viz.css:46:5",
+      "name": "--vds-color-chart-2",
+      "value": "oklch(0.700 0.134 171)",
+      "selector": "[data-theme=\"dark\"],\n  [data-theme=\"dark-oled\"]",
+      "conditions": [
+        "@layer tokens"
+      ],
+      "category": "colors",
+      "sourceId": "packages/tokens/src/colors/semantic/data-viz.css",
+      "line": 46
     },
     {
       "id": "packages/tokens/src/colors/semantic/data-viz.css:47:5",
-      "name": "--vds-color-chart-1-muted",
-      "value": "color-mix(in oklch, var(--vds-color-chart-1) 30%, transparent)",
-      "selector": ":root,\n  [data-theme]",
+      "name": "--vds-color-chart-3",
+      "value": "oklch(0.700 0.174 54)",
+      "selector": "[data-theme=\"dark\"],\n  [data-theme=\"dark-oled\"]",
       "conditions": [
         "@layer tokens"
       ],
@@ -63642,9 +64038,9 @@
     },
     {
       "id": "packages/tokens/src/colors/semantic/data-viz.css:48:5",
-      "name": "--vds-color-chart-2-muted",
-      "value": "color-mix(in oklch, var(--vds-color-chart-2) 30%, transparent)",
-      "selector": ":root,\n  [data-theme]",
+      "name": "--vds-color-chart-4",
+      "value": "oklch(0.576 0.210 353)",
+      "selector": "[data-theme=\"dark\"],\n  [data-theme=\"dark-oled\"]",
       "conditions": [
         "@layer tokens"
       ],
@@ -63654,9 +64050,9 @@
     },
     {
       "id": "packages/tokens/src/colors/semantic/data-viz.css:49:5",
-      "name": "--vds-color-chart-3-muted",
-      "value": "color-mix(in oklch, var(--vds-color-chart-3) 30%, transparent)",
-      "selector": ":root,\n  [data-theme]",
+      "name": "--vds-color-chart-5",
+      "value": "oklch(0.700 0.130 225)",
+      "selector": "[data-theme=\"dark\"],\n  [data-theme=\"dark-oled\"]",
       "conditions": [
         "@layer tokens"
       ],
@@ -63666,9 +64062,9 @@
     },
     {
       "id": "packages/tokens/src/colors/semantic/data-viz.css:50:5",
-      "name": "--vds-color-chart-4-muted",
-      "value": "color-mix(in oklch, var(--vds-color-chart-4) 30%, transparent)",
-      "selector": ":root,\n  [data-theme]",
+      "name": "--vds-color-chart-6",
+      "value": "oklch(0.603 0.122 82)",
+      "selector": "[data-theme=\"dark\"],\n  [data-theme=\"dark-oled\"]",
       "conditions": [
         "@layer tokens"
       ],
@@ -63678,9 +64074,9 @@
     },
     {
       "id": "packages/tokens/src/colors/semantic/data-viz.css:51:5",
-      "name": "--vds-color-chart-5-muted",
-      "value": "color-mix(in oklch, var(--vds-color-chart-5) 30%, transparent)",
-      "selector": ":root,\n  [data-theme]",
+      "name": "--vds-color-chart-7",
+      "value": "oklch(0.595 0.210 305)",
+      "selector": "[data-theme=\"dark\"],\n  [data-theme=\"dark-oled\"]",
       "conditions": [
         "@layer tokens"
       ],
@@ -63690,9 +64086,9 @@
     },
     {
       "id": "packages/tokens/src/colors/semantic/data-viz.css:52:5",
-      "name": "--vds-color-chart-6-muted",
-      "value": "color-mix(in oklch, var(--vds-color-chart-6) 30%, transparent)",
-      "selector": ":root,\n  [data-theme]",
+      "name": "--vds-color-chart-8",
+      "value": "oklch(0.660 0.202 138)",
+      "selector": "[data-theme=\"dark\"],\n  [data-theme=\"dark-oled\"]",
       "conditions": [
         "@layer tokens"
       ],
@@ -63701,22 +64097,10 @@
       "line": 52
     },
     {
-      "id": "packages/tokens/src/colors/semantic/data-viz.css:53:5",
-      "name": "--vds-color-chart-7-muted",
-      "value": "color-mix(in oklch, var(--vds-color-chart-7) 30%, transparent)",
-      "selector": ":root,\n  [data-theme]",
-      "conditions": [
-        "@layer tokens"
-      ],
-      "category": "colors",
-      "sourceId": "packages/tokens/src/colors/semantic/data-viz.css",
-      "line": 53
-    },
-    {
       "id": "packages/tokens/src/colors/semantic/data-viz.css:54:5",
-      "name": "--vds-color-chart-8-muted",
-      "value": "color-mix(in oklch, var(--vds-color-chart-8) 30%, transparent)",
-      "selector": ":root,\n  [data-theme]",
+      "name": "--vds-color-chart-scale-1",
+      "value": "var(--vds-color-primary-6)",
+      "selector": "[data-theme=\"dark\"],\n  [data-theme=\"dark-oled\"]",
       "conditions": [
         "@layer tokens"
       ],
@@ -63725,10 +64109,34 @@
       "line": 54
     },
     {
+      "id": "packages/tokens/src/colors/semantic/data-viz.css:55:5",
+      "name": "--vds-color-chart-scale-2",
+      "value": "var(--vds-color-primary-7)",
+      "selector": "[data-theme=\"dark\"],\n  [data-theme=\"dark-oled\"]",
+      "conditions": [
+        "@layer tokens"
+      ],
+      "category": "colors",
+      "sourceId": "packages/tokens/src/colors/semantic/data-viz.css",
+      "line": 55
+    },
+    {
+      "id": "packages/tokens/src/colors/semantic/data-viz.css:56:5",
+      "name": "--vds-color-chart-scale-3",
+      "value": "var(--vds-color-primary-8)",
+      "selector": "[data-theme=\"dark\"],\n  [data-theme=\"dark-oled\"]",
+      "conditions": [
+        "@layer tokens"
+      ],
+      "category": "colors",
+      "sourceId": "packages/tokens/src/colors/semantic/data-viz.css",
+      "line": 56
+    },
+    {
       "id": "packages/tokens/src/colors/semantic/data-viz.css:57:5",
-      "name": "--vds-color-chart-1-strong",
-      "value": "color-mix(in oklch, var(--vds-color-chart-1), black 15%)",
-      "selector": ":root,\n  [data-theme]",
+      "name": "--vds-color-chart-scale-4",
+      "value": "var(--vds-color-primary-10)",
+      "selector": "[data-theme=\"dark\"],\n  [data-theme=\"dark-oled\"]",
       "conditions": [
         "@layer tokens"
       ],
@@ -63738,9 +64146,9 @@
     },
     {
       "id": "packages/tokens/src/colors/semantic/data-viz.css:58:5",
-      "name": "--vds-color-chart-2-strong",
-      "value": "color-mix(in oklch, var(--vds-color-chart-2), black 15%)",
-      "selector": ":root,\n  [data-theme]",
+      "name": "--vds-color-chart-scale-5",
+      "value": "var(--vds-color-primary-11)",
+      "selector": "[data-theme=\"dark\"],\n  [data-theme=\"dark-oled\"]",
       "conditions": [
         "@layer tokens"
       ],
@@ -63749,69 +64157,9 @@
       "line": 58
     },
     {
-      "id": "packages/tokens/src/colors/semantic/data-viz.css:59:5",
-      "name": "--vds-color-chart-3-strong",
-      "value": "color-mix(in oklch, var(--vds-color-chart-3), black 15%)",
-      "selector": ":root,\n  [data-theme]",
-      "conditions": [
-        "@layer tokens"
-      ],
-      "category": "colors",
-      "sourceId": "packages/tokens/src/colors/semantic/data-viz.css",
-      "line": 59
-    },
-    {
-      "id": "packages/tokens/src/colors/semantic/data-viz.css:60:5",
-      "name": "--vds-color-chart-4-strong",
-      "value": "color-mix(in oklch, var(--vds-color-chart-4), black 15%)",
-      "selector": ":root,\n  [data-theme]",
-      "conditions": [
-        "@layer tokens"
-      ],
-      "category": "colors",
-      "sourceId": "packages/tokens/src/colors/semantic/data-viz.css",
-      "line": 60
-    },
-    {
-      "id": "packages/tokens/src/colors/semantic/data-viz.css:61:5",
-      "name": "--vds-color-chart-5-strong",
-      "value": "color-mix(in oklch, var(--vds-color-chart-5), black 15%)",
-      "selector": ":root,\n  [data-theme]",
-      "conditions": [
-        "@layer tokens"
-      ],
-      "category": "colors",
-      "sourceId": "packages/tokens/src/colors/semantic/data-viz.css",
-      "line": 61
-    },
-    {
-      "id": "packages/tokens/src/colors/semantic/data-viz.css:62:5",
-      "name": "--vds-color-chart-6-strong",
-      "value": "color-mix(in oklch, var(--vds-color-chart-6), black 15%)",
-      "selector": ":root,\n  [data-theme]",
-      "conditions": [
-        "@layer tokens"
-      ],
-      "category": "colors",
-      "sourceId": "packages/tokens/src/colors/semantic/data-viz.css",
-      "line": 62
-    },
-    {
-      "id": "packages/tokens/src/colors/semantic/data-viz.css:63:5",
-      "name": "--vds-color-chart-7-strong",
-      "value": "color-mix(in oklch, var(--vds-color-chart-7), black 15%)",
-      "selector": ":root,\n  [data-theme]",
-      "conditions": [
-        "@layer tokens"
-      ],
-      "category": "colors",
-      "sourceId": "packages/tokens/src/colors/semantic/data-viz.css",
-      "line": 63
-    },
-    {
       "id": "packages/tokens/src/colors/semantic/data-viz.css:64:5",
-      "name": "--vds-color-chart-8-strong",
-      "value": "color-mix(in oklch, var(--vds-color-chart-8), black 15%)",
+      "name": "--vds-color-chart-1-muted",
+      "value": "color-mix(in oklch, var(--vds-color-chart-1) 30%, transparent)",
       "selector": ":root,\n  [data-theme]",
       "conditions": [
         "@layer tokens"
@@ -63821,10 +64169,58 @@
       "line": 64
     },
     {
+      "id": "packages/tokens/src/colors/semantic/data-viz.css:65:5",
+      "name": "--vds-color-chart-2-muted",
+      "value": "color-mix(in oklch, var(--vds-color-chart-2) 30%, transparent)",
+      "selector": ":root,\n  [data-theme]",
+      "conditions": [
+        "@layer tokens"
+      ],
+      "category": "colors",
+      "sourceId": "packages/tokens/src/colors/semantic/data-viz.css",
+      "line": 65
+    },
+    {
+      "id": "packages/tokens/src/colors/semantic/data-viz.css:66:5",
+      "name": "--vds-color-chart-3-muted",
+      "value": "color-mix(in oklch, var(--vds-color-chart-3) 30%, transparent)",
+      "selector": ":root,\n  [data-theme]",
+      "conditions": [
+        "@layer tokens"
+      ],
+      "category": "colors",
+      "sourceId": "packages/tokens/src/colors/semantic/data-viz.css",
+      "line": 66
+    },
+    {
+      "id": "packages/tokens/src/colors/semantic/data-viz.css:67:5",
+      "name": "--vds-color-chart-4-muted",
+      "value": "color-mix(in oklch, var(--vds-color-chart-4) 30%, transparent)",
+      "selector": ":root,\n  [data-theme]",
+      "conditions": [
+        "@layer tokens"
+      ],
+      "category": "colors",
+      "sourceId": "packages/tokens/src/colors/semantic/data-viz.css",
+      "line": 67
+    },
+    {
+      "id": "packages/tokens/src/colors/semantic/data-viz.css:68:5",
+      "name": "--vds-color-chart-5-muted",
+      "value": "color-mix(in oklch, var(--vds-color-chart-5) 30%, transparent)",
+      "selector": ":root,\n  [data-theme]",
+      "conditions": [
+        "@layer tokens"
+      ],
+      "category": "colors",
+      "sourceId": "packages/tokens/src/colors/semantic/data-viz.css",
+      "line": 68
+    },
+    {
       "id": "packages/tokens/src/colors/semantic/data-viz.css:69:5",
-      "name": "--vds-color-chart-1-strong",
-      "value": "color-mix(in oklch, var(--vds-color-chart-1), white 15%)",
-      "selector": "[data-theme=\"dark\"],\n  [data-theme=\"dark-oled\"]",
+      "name": "--vds-color-chart-6-muted",
+      "value": "color-mix(in oklch, var(--vds-color-chart-6) 30%, transparent)",
+      "selector": ":root,\n  [data-theme]",
       "conditions": [
         "@layer tokens"
       ],
@@ -63834,9 +64230,9 @@
     },
     {
       "id": "packages/tokens/src/colors/semantic/data-viz.css:70:5",
-      "name": "--vds-color-chart-2-strong",
-      "value": "color-mix(in oklch, var(--vds-color-chart-2), white 15%)",
-      "selector": "[data-theme=\"dark\"],\n  [data-theme=\"dark-oled\"]",
+      "name": "--vds-color-chart-7-muted",
+      "value": "color-mix(in oklch, var(--vds-color-chart-7) 30%, transparent)",
+      "selector": ":root,\n  [data-theme]",
       "conditions": [
         "@layer tokens"
       ],
@@ -63846,9 +64242,9 @@
     },
     {
       "id": "packages/tokens/src/colors/semantic/data-viz.css:71:5",
-      "name": "--vds-color-chart-3-strong",
-      "value": "color-mix(in oklch, var(--vds-color-chart-3), white 15%)",
-      "selector": "[data-theme=\"dark\"],\n  [data-theme=\"dark-oled\"]",
+      "name": "--vds-color-chart-8-muted",
+      "value": "color-mix(in oklch, var(--vds-color-chart-8) 30%, transparent)",
+      "selector": ":root,\n  [data-theme]",
       "conditions": [
         "@layer tokens"
       ],
@@ -63857,34 +64253,10 @@
       "line": 71
     },
     {
-      "id": "packages/tokens/src/colors/semantic/data-viz.css:72:5",
-      "name": "--vds-color-chart-4-strong",
-      "value": "color-mix(in oklch, var(--vds-color-chart-4), white 15%)",
-      "selector": "[data-theme=\"dark\"],\n  [data-theme=\"dark-oled\"]",
-      "conditions": [
-        "@layer tokens"
-      ],
-      "category": "colors",
-      "sourceId": "packages/tokens/src/colors/semantic/data-viz.css",
-      "line": 72
-    },
-    {
-      "id": "packages/tokens/src/colors/semantic/data-viz.css:73:5",
-      "name": "--vds-color-chart-5-strong",
-      "value": "color-mix(in oklch, var(--vds-color-chart-5), white 15%)",
-      "selector": "[data-theme=\"dark\"],\n  [data-theme=\"dark-oled\"]",
-      "conditions": [
-        "@layer tokens"
-      ],
-      "category": "colors",
-      "sourceId": "packages/tokens/src/colors/semantic/data-viz.css",
-      "line": 73
-    },
-    {
       "id": "packages/tokens/src/colors/semantic/data-viz.css:74:5",
-      "name": "--vds-color-chart-6-strong",
-      "value": "color-mix(in oklch, var(--vds-color-chart-6), white 15%)",
-      "selector": "[data-theme=\"dark\"],\n  [data-theme=\"dark-oled\"]",
+      "name": "--vds-color-chart-1-strong",
+      "value": "color-mix(in oklch, var(--vds-color-chart-1), black 15%)",
+      "selector": ":root,\n  [data-theme]",
       "conditions": [
         "@layer tokens"
       ],
@@ -63894,9 +64266,9 @@
     },
     {
       "id": "packages/tokens/src/colors/semantic/data-viz.css:75:5",
-      "name": "--vds-color-chart-7-strong",
-      "value": "color-mix(in oklch, var(--vds-color-chart-7), white 15%)",
-      "selector": "[data-theme=\"dark\"],\n  [data-theme=\"dark-oled\"]",
+      "name": "--vds-color-chart-2-strong",
+      "value": "color-mix(in oklch, var(--vds-color-chart-2), black 15%)",
+      "selector": ":root,\n  [data-theme]",
       "conditions": [
         "@layer tokens"
       ],
@@ -63906,6 +64278,162 @@
     },
     {
       "id": "packages/tokens/src/colors/semantic/data-viz.css:76:5",
+      "name": "--vds-color-chart-3-strong",
+      "value": "color-mix(in oklch, var(--vds-color-chart-3), black 15%)",
+      "selector": ":root,\n  [data-theme]",
+      "conditions": [
+        "@layer tokens"
+      ],
+      "category": "colors",
+      "sourceId": "packages/tokens/src/colors/semantic/data-viz.css",
+      "line": 76
+    },
+    {
+      "id": "packages/tokens/src/colors/semantic/data-viz.css:77:5",
+      "name": "--vds-color-chart-4-strong",
+      "value": "color-mix(in oklch, var(--vds-color-chart-4), black 15%)",
+      "selector": ":root,\n  [data-theme]",
+      "conditions": [
+        "@layer tokens"
+      ],
+      "category": "colors",
+      "sourceId": "packages/tokens/src/colors/semantic/data-viz.css",
+      "line": 77
+    },
+    {
+      "id": "packages/tokens/src/colors/semantic/data-viz.css:78:5",
+      "name": "--vds-color-chart-5-strong",
+      "value": "color-mix(in oklch, var(--vds-color-chart-5), black 15%)",
+      "selector": ":root,\n  [data-theme]",
+      "conditions": [
+        "@layer tokens"
+      ],
+      "category": "colors",
+      "sourceId": "packages/tokens/src/colors/semantic/data-viz.css",
+      "line": 78
+    },
+    {
+      "id": "packages/tokens/src/colors/semantic/data-viz.css:79:5",
+      "name": "--vds-color-chart-6-strong",
+      "value": "color-mix(in oklch, var(--vds-color-chart-6), black 15%)",
+      "selector": ":root,\n  [data-theme]",
+      "conditions": [
+        "@layer tokens"
+      ],
+      "category": "colors",
+      "sourceId": "packages/tokens/src/colors/semantic/data-viz.css",
+      "line": 79
+    },
+    {
+      "id": "packages/tokens/src/colors/semantic/data-viz.css:80:5",
+      "name": "--vds-color-chart-7-strong",
+      "value": "color-mix(in oklch, var(--vds-color-chart-7), black 15%)",
+      "selector": ":root,\n  [data-theme]",
+      "conditions": [
+        "@layer tokens"
+      ],
+      "category": "colors",
+      "sourceId": "packages/tokens/src/colors/semantic/data-viz.css",
+      "line": 80
+    },
+    {
+      "id": "packages/tokens/src/colors/semantic/data-viz.css:81:5",
+      "name": "--vds-color-chart-8-strong",
+      "value": "color-mix(in oklch, var(--vds-color-chart-8), black 15%)",
+      "selector": ":root,\n  [data-theme]",
+      "conditions": [
+        "@layer tokens"
+      ],
+      "category": "colors",
+      "sourceId": "packages/tokens/src/colors/semantic/data-viz.css",
+      "line": 81
+    },
+    {
+      "id": "packages/tokens/src/colors/semantic/data-viz.css:86:5",
+      "name": "--vds-color-chart-1-strong",
+      "value": "color-mix(in oklch, var(--vds-color-chart-1), white 15%)",
+      "selector": "[data-theme=\"dark\"],\n  [data-theme=\"dark-oled\"]",
+      "conditions": [
+        "@layer tokens"
+      ],
+      "category": "colors",
+      "sourceId": "packages/tokens/src/colors/semantic/data-viz.css",
+      "line": 86
+    },
+    {
+      "id": "packages/tokens/src/colors/semantic/data-viz.css:87:5",
+      "name": "--vds-color-chart-2-strong",
+      "value": "color-mix(in oklch, var(--vds-color-chart-2), white 15%)",
+      "selector": "[data-theme=\"dark\"],\n  [data-theme=\"dark-oled\"]",
+      "conditions": [
+        "@layer tokens"
+      ],
+      "category": "colors",
+      "sourceId": "packages/tokens/src/colors/semantic/data-viz.css",
+      "line": 87
+    },
+    {
+      "id": "packages/tokens/src/colors/semantic/data-viz.css:88:5",
+      "name": "--vds-color-chart-3-strong",
+      "value": "color-mix(in oklch, var(--vds-color-chart-3), white 15%)",
+      "selector": "[data-theme=\"dark\"],\n  [data-theme=\"dark-oled\"]",
+      "conditions": [
+        "@layer tokens"
+      ],
+      "category": "colors",
+      "sourceId": "packages/tokens/src/colors/semantic/data-viz.css",
+      "line": 88
+    },
+    {
+      "id": "packages/tokens/src/colors/semantic/data-viz.css:89:5",
+      "name": "--vds-color-chart-4-strong",
+      "value": "color-mix(in oklch, var(--vds-color-chart-4), white 15%)",
+      "selector": "[data-theme=\"dark\"],\n  [data-theme=\"dark-oled\"]",
+      "conditions": [
+        "@layer tokens"
+      ],
+      "category": "colors",
+      "sourceId": "packages/tokens/src/colors/semantic/data-viz.css",
+      "line": 89
+    },
+    {
+      "id": "packages/tokens/src/colors/semantic/data-viz.css:90:5",
+      "name": "--vds-color-chart-5-strong",
+      "value": "color-mix(in oklch, var(--vds-color-chart-5), white 15%)",
+      "selector": "[data-theme=\"dark\"],\n  [data-theme=\"dark-oled\"]",
+      "conditions": [
+        "@layer tokens"
+      ],
+      "category": "colors",
+      "sourceId": "packages/tokens/src/colors/semantic/data-viz.css",
+      "line": 90
+    },
+    {
+      "id": "packages/tokens/src/colors/semantic/data-viz.css:91:5",
+      "name": "--vds-color-chart-6-strong",
+      "value": "color-mix(in oklch, var(--vds-color-chart-6), white 15%)",
+      "selector": "[data-theme=\"dark\"],\n  [data-theme=\"dark-oled\"]",
+      "conditions": [
+        "@layer tokens"
+      ],
+      "category": "colors",
+      "sourceId": "packages/tokens/src/colors/semantic/data-viz.css",
+      "line": 91
+    },
+    {
+      "id": "packages/tokens/src/colors/semantic/data-viz.css:92:5",
+      "name": "--vds-color-chart-7-strong",
+      "value": "color-mix(in oklch, var(--vds-color-chart-7), white 15%)",
+      "selector": "[data-theme=\"dark\"],\n  [data-theme=\"dark-oled\"]",
+      "conditions": [
+        "@layer tokens"
+      ],
+      "category": "colors",
+      "sourceId": "packages/tokens/src/colors/semantic/data-viz.css",
+      "line": 92
+    },
+    {
+      "id": "packages/tokens/src/colors/semantic/data-viz.css:93:5",
       "name": "--vds-color-chart-8-strong",
       "value": "color-mix(in oklch, var(--vds-color-chart-8), white 15%)",
       "selector": "[data-theme=\"dark\"],\n  [data-theme=\"dark-oled\"]",
@@ -63914,7 +64442,7 @@
       ],
       "category": "colors",
       "sourceId": "packages/tokens/src/colors/semantic/data-viz.css",
-      "line": 76
+      "line": 93
     },
     {
       "id": "packages/tokens/src/colors/semantic/icon.css:18:5",
