@@ -18,7 +18,7 @@
     /* Surface */
     --popover-surface: var(--vds-overlay-bg, var(--vds-color-surface-overlay, #ffffff));
     --popover-border-width: 1px;
-    --popover-border-color: var(--vds-surface-border, var(--vds-color-border-muted, #e5e7eb));
+    --popover-border-color: var(--vds-overlay-border, var(--vds-color-border-muted, #e5e7eb));
     --popover-radius: var(--vds-radius-surface, 0.75rem);
     --popover-shadow: var(--vds-overlay-shadow, var(
       --vds-shadow-lg,
@@ -27,7 +27,7 @@
     ));
 
     /* Layering */
-    --popover-z: var(--vds-z-popover, 1200);
+    --popover-z: var(--vds-z-popover, 1500);
 
     /* Motion */
     --popover-enter-duration: var(--vds-spring-slide-duration, 530ms);

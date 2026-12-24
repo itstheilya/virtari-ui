@@ -40,7 +40,7 @@
       color-mix(in oklch, var(--drawer-surface), transparent 8%),
       color-mix(in oklch, var(--drawer-surface), black 2%)
     );
-    --drawer-border-color: var(--vds-surface-border, var(--vds-color-border-muted, #e5e7eb));
+    --drawer-border-color: var(--vds-overlay-border, var(--vds-color-border-muted, #e5e7eb));
     --drawer-section-border: 1px solid var(--drawer-border-color);
 
     /* Typography */

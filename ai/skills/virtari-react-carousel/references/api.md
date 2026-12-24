@@ -148,6 +148,10 @@ export interface CarouselProps
 
   /** Enable autoplay (or pass Swiper's AutoplayOptions). */
   autoplay?: boolean | AutoplayOptions;
+  /** Name of the button that stops autoplay. Default "Pause slides". */
+  pauseLabel?: string;
+  /** Name of the button that starts autoplay again. Default "Play slides". */
+  playLabel?: string;
   /** Show drag scrollbar. */
   scrollbar?: boolean | SwiperProps["scrollbar"];
   /** Keyboard nav (default: true). */
@@ -204,6 +208,8 @@ export function Carousel({
   paginationLook = "bullets",
   paginationPosition = "bottom",
   autoplay,
+  pauseLabel = "Pause slides",
+  playLabel = "Play slides",
   scrollbar,
   keyboard = true,
   mousewheel,
@@ -222,6 +228,9 @@ export function Carousel({
   className,
   children,
   ref,
+  onSwiper,
+  onAutoplayStart,
+  onAutoplayStop,
   ...swiperProps
 }: CarouselProps);
 ```

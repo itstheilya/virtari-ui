@@ -34,7 +34,8 @@
   }
 
   /* Dark tuning for the literal hues (the aliases re-resolve on their own). */
-  [data-theme="dark"] {
+  [data-theme="dark"],
+  [data-theme="dark-oled"] {
     --vds-color-chart-4: oklch(0.640 0.180 300);
     --vds-color-chart-7: oklch(0.690 0.100 185);
     --vds-color-chart-8: oklch(0.820 0.150 95);
@@ -63,7 +64,8 @@
     --vds-color-chart-8-strong: color-mix(in oklch, var(--vds-color-chart-8), black 15%);
   }
 
-  [data-theme="dark"] {
+  [data-theme="dark"],
+  [data-theme="dark-oled"] {
     --vds-color-chart-1-strong: color-mix(in oklch, var(--vds-color-chart-1), white 15%);
     --vds-color-chart-2-strong: color-mix(in oklch, var(--vds-color-chart-2), white 15%);
     --vds-color-chart-3-strong: color-mix(in oklch, var(--vds-color-chart-3), white 15%);

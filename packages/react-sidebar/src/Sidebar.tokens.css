@@ -45,11 +45,11 @@
     --sidebar-footer-min-block-size: 0;
 
     /* Surfaces */
-    --sidebar-background: var(--vds-surface-bg, var(--vds-color-surface-container-low, #ffffff));
+    --sidebar-background: var(--vds-navigation-bg, var(--vds-color-surface-container-low, #ffffff));
     /* Only the default surface is see-through under the glass style. */
-    --sidebar-backdrop: var(--vds-surface-backdrop, none);
+    --sidebar-backdrop: var(--vds-navigation-backdrop, none);
     --sidebar-text-color: var(--vds-color-text, #111827);
-    --sidebar-border-color: var(--vds-surface-border, var(--vds-color-border-muted, #e5e7eb));
+    --sidebar-border-color: var(--vds-navigation-border, var(--vds-color-border-muted, #e5e7eb));
     --sidebar-border-inline: 1px solid var(--sidebar-border-color);
 
     /* Rail gutter (inline padding when collapsed — smaller so icons center) */

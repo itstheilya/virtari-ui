@@ -15,7 +15,7 @@
     font-size: var(--vds-text-base);
     line-height: var(--vds-leading-normal);
     color: var(--vds-color-text);
-    background-color: var(--vds-color-bg);
+    background-color: var(--vds-canvas-bg, var(--vds-color-bg));
   }
 
   /* The system-wide focus indicator. Geometry from the shared tokens

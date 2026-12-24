@@ -60,13 +60,14 @@
     --card-focus-ring-offset: 2px;
   }
 
-  /* A nested surface stays visible in tonal mode without inventing a border. */
+  /* A nested surface stays visible in tonal mode without inventing a border.
+     Elevated cards already sit a step higher in dark, so theirs starts one step up. */
   .vds-card[data-nested-card]:not([data-variant]) {
-    --card-background: var(--vds-surface-nested-bg, var(--vds-color-surface-container));
+    --card-background: var(--vds-surface-nested-bg, color-mix(in oklch, var(--vds-color-surface-container-high) calc(var(--_vds-surface-elevated, 0) * 100%), var(--vds-color-surface-container)));
   }
 
   .vds-card[data-nested-card]:not([data-card-depth="1"]):not([data-variant]) {
-    --card-background: var(--vds-surface-nested-bg-high, var(--vds-color-surface-container-high));
+    --card-background: var(--vds-surface-nested-bg-high, color-mix(in oklch, var(--vds-color-neutral-5) calc(var(--_vds-surface-elevated, 0) * 100%), var(--vds-color-surface-container-high)));
   }
 
   .vds-card[data-variant="outline"] {

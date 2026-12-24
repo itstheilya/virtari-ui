@@ -46,6 +46,10 @@
     border-color: var(--select-trigger-border-color-hover);
   }
 
+  .vds-select-trigger:hover:not(:disabled):not([aria-disabled="true"]):not([aria-invalid="true"]) {
+    --_field-line: var(--vds-field-indicator-hover, transparent);
+  }
+
   .vds-select-trigger:focus-visible {
     border-color: var(--select-trigger-focus-border-color);
     outline: var(--vds-focus-ring-width) solid var(--vds-color-ring);

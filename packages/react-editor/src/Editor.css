@@ -22,6 +22,8 @@
     border: var(--_vds-editor-border-width) solid var(--vds-editor-border);
     border-radius: var(--vds-editor-radius);
     background: var(--vds-editor-bg);
+    /* Outside the box: the bands inside sit flush and would cover an inset line. */
+    box-shadow: 0 1px 0 var(--vds-field-indicator, transparent);
     color: var(--vds-editor-text);
     --_vds-editor-border-width: 1px;
 

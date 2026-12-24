@@ -23,7 +23,7 @@
     --date-field-line-height: var(--vds-leading-normal, 1.5);
 
     --date-field-bg: var(--vds-field-bg, var(--vds-color-surface-field, var(--vds-color-surface, #ffffff)));
-    --date-field-shadow: var(--vds-field-shadow, none);
+    --date-field-shadow: inset 0 -1px 0 var(--_field-line, var(--vds-field-indicator, transparent)), var(--vds-field-shadow, 0 0 transparent);
     --date-field-bg-hover: var(--vds-field-bg, var(--vds-color-surface-hover, #f9fafb));
     --date-field-border-color: var(--vds-field-border, var(--vds-color-border-interactive, #6b7280));
     --date-field-border-color-hover: var(--vds-field-border-hover, var(--vds-color-neutral-10, #4b5563));
@@ -163,12 +163,20 @@
     --date-field-font-size: var(--vds-text-xl, 1.25rem);
   }
 
+  .vds-date-field:has(> .vds-date-field-group:hover),
+  .vds-time-field:has(> .vds-time-field-group:hover),
+  .vds-date-picker-group:hover,
+  .vds-date-range-picker-group:hover {
+    --_field-line: var(--vds-field-indicator-hover, transparent);
+  }
+
   /* ── Invalid ── */
   .vds-date-field[data-invalid="true"],
   .vds-time-field[data-invalid="true"],
   .vds-date-picker[data-invalid="true"] .vds-date-picker-group,
   .vds-date-range-picker[data-invalid="true"] .vds-date-range-picker-group {
     --date-field-border-color: var(--vds-color-danger-solid, #ef4444);
+    --_field-line: transparent;
     --date-field-border-color-hover: var(--vds-color-danger-solid-hover, #dc2626);
     --date-field-focus-ring-color: var(--vds-color-danger-solid, #ef4444);
     --date-field-focus-border-color: var(--vds-color-danger-solid, #ef4444);

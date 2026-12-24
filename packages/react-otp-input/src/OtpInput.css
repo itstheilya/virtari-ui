@@ -69,6 +69,7 @@
 
     & .vds-otp-input__slot:not([aria-invalid="true"]) {
       border-color: var(--vds-color-success-9);
+      --_field-line: transparent;
       background-color: color-mix(in oklch, var(--vds-color-success-9) 12%, var(--vds-field-bg, var(--vds-color-surface-field, var(--vds-color-surface))));
       transition-duration: var(--vds-duration-slow);
       transition-delay: calc(var(--_otp-index, 0) * 45ms);
@@ -81,7 +82,7 @@
   }
 
   .vds-otp-input__slot {
-    box-shadow: var(--vds-field-shadow, none);
+    box-shadow: inset 0 -1px 0 var(--_field-line, var(--vds-field-indicator, transparent)), var(--vds-field-shadow, 0 0 transparent);
     box-sizing: border-box;
     margin: 0;
     padding: 0;
@@ -122,6 +123,7 @@
       /* neutral-10, not border-strong (neutral-8): the resting boundary is now
          neutral-9, so border-strong would make hover *lighter* than rest. */
       border-color: var(--vds-field-border-hover, var(--vds-color-neutral-10));
+      --_field-line: var(--vds-field-indicator-hover, transparent);
       background-color: var(--vds-field-bg, var(--vds-color-surface-field, var(--vds-color-surface)));
     }
 
@@ -141,6 +143,7 @@
 
     &[aria-invalid="true"] {
       border-color: var(--vds-color-danger-9);
+      --_field-line: transparent;
       &:focus-visible {
         outline: var(--vds-focus-ring-width) solid var(--vds-color-ring-error);
         outline-offset: -1px;
@@ -160,6 +163,7 @@
 
     &[data-filled]:not(:focus-visible):not([aria-invalid="true"]):where(:not([data-valid] *)) {
       border-color: var(--vds-field-border-hover, var(--vds-color-neutral-10));
+      --_field-line: var(--vds-field-indicator-hover, transparent);
     }
 
     &[data-mask] {

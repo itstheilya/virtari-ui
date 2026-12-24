@@ -12,7 +12,9 @@
     padding-inline: var(--popover-padding-inline);
     padding-block: var(--popover-padding-block);
     min-inline-size: var(--popover-min-width);
-    max-inline-size: var(--popover-max-width);
+    max-inline-size: min(var(--popover-max-width), var(--vds-popover-content-available-width, 100vw));
+    max-block-size: var(--vds-popover-content-available-height, none);
+    overflow-y: auto;
 
     /* Not a concentricity host (packages/tokens/src/radii/nesting.css): the
        popover's padding (16px, 12px at size="sm") meets or exceeds its own

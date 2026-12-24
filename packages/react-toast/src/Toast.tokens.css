@@ -30,7 +30,7 @@
     --toast-min-height-with-actions: 5rem;
     --toast-surface: var(--vds-overlay-bg, var(--vds-color-surface, #ffffff));
     --toast-border-width: 1px;
-    --toast-border-color: var(--vds-surface-border, var(--vds-color-border-muted, #e5e7eb));
+    --toast-border-color: var(--vds-overlay-border, var(--vds-color-border-muted, #e5e7eb));
     --toast-border-color-stacked: var(--vds-color-border, #d1d5db);
     --toast-surface-stacked: color-mix(
       in oklch,

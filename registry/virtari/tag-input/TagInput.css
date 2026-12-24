@@ -27,7 +27,8 @@
 
   .vds-tag-input:focus-within {
     border-color: var(--tag-input-ring-color);
-    outline: none;
+    outline: var(--vds-focus-ring-width) solid var(--vds-color-ring);
+    outline-offset: -1px;
     box-shadow: 0 0 0 4px var(--vds-color-primary-a4), 0 0 12px 2px var(--vds-color-primary-a2);
     @media (forced-colors: active) {
       outline: 2px solid Highlight;
@@ -46,7 +47,8 @@
 
   .vds-tag-input[data-invalid]:focus-within {
     border-color: var(--vds-color-danger-9, #ef4444);
-    outline: none;
+    outline: var(--vds-focus-ring-width) solid var(--vds-color-ring-error);
+    outline-offset: -1px;
     box-shadow: 0 0 0 4px var(--vds-color-danger-a4), 0 0 12px 2px var(--vds-color-danger-a2);
     @media (forced-colors: active) {
       outline: 2px solid Highlight;
@@ -89,5 +91,6 @@
 @layer design-system.components {
   .vds-tag-input:hover:not(:disabled):not([data-disabled]):not([aria-invalid="true"]):not([data-invalid]):not(:focus-within) {
     border-color: var(--vds-field-border-hover, var(--vds-color-neutral-10));
+    --_field-line: var(--vds-field-indicator-hover, transparent);
   }
 }

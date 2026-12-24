@@ -39,9 +39,8 @@
     --row-section-item-gap: var(--vds-space-3, 0.75rem);
     --row-container-width: var(--vds-container-width-default, 80rem);
 
-    /* The surface color, let through by as much as the glass style asks for. */
-    --row-background:     color-mix(in oklch, var(--vds-color-surface, #ffffff) calc(100% - var(--_vds-surface-glass, 0) * 32%), transparent);
-    --row-backdrop:       var(--vds-surface-backdrop, none);
+    --row-background:     var(--vds-navigation-bg, var(--vds-color-surface, #ffffff));
+    --row-backdrop:       var(--vds-navigation-backdrop, none);
     --row-text-color:     var(--vds-color-text, #111827);
     --row-border-color:   var(--vds-color-border-muted, #e5e7eb);
     --row-border-block-end: 1px solid var(--row-border-color);

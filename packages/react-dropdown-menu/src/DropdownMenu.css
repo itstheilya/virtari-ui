@@ -13,7 +13,7 @@
     background-color: var(--vds-overlay-bg, var(--vds-color-surface));
     -webkit-backdrop-filter: var(--vds-overlay-backdrop, none);
     backdrop-filter: var(--vds-overlay-backdrop, none);
-    border: 1px solid var(--vds-surface-border, var(--vds-color-border-muted));
+    border: 1px solid var(--vds-overlay-border, var(--vds-color-border-muted));
     border-radius: var(--vds-radius-surface);
     box-shadow: var(--vds-overlay-shadow, var(--vds-shadow-lg));
     overflow: hidden auto;

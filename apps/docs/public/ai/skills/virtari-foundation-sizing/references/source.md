@@ -39,6 +39,23 @@
     /* Focus Ring Geometry */
     --vds-focus-ring-width:  2px;
     --vds-focus-ring-offset: 2px;
+
+    /* Smallest area that accepts a press. Small controls extend theirs to it. */
+    --vds-target-min: 1.5rem;
+  }
+
+  /* Fingers need more room than a cursor, so every size name grows a step. */
+  @media (pointer: coarse) {
+    :root {
+      --vds-size-2xs: 2rem;
+      --vds-size-xs: 2.25rem;
+      --vds-size-sm: 2.5rem;
+      --vds-size-md: 2.75rem;
+      --vds-size-lg: 3rem;
+      --vds-size-xl: 3.25rem;
+      --vds-size-2xl: 3.5rem;
+      --vds-target-min: 2.25rem;
+    }
   }
 }
 

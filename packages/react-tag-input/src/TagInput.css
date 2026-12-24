@@ -91,5 +91,6 @@
 @layer design-system.components {
   .vds-tag-input:hover:not(:disabled):not([data-disabled]):not([aria-invalid="true"]):not([data-invalid]):not(:focus-within) {
     border-color: var(--vds-field-border-hover, var(--vds-color-neutral-10));
+    --_field-line: var(--vds-field-indicator-hover, transparent);
   }
 }

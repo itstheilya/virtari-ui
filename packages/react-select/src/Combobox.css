@@ -45,6 +45,10 @@
     border-color: var(--combobox-trigger-border-color-hover);
   }
 
+  .vds-combobox-trigger:hover:not(:disabled):not([aria-disabled="true"]):not([aria-invalid="true"]) {
+    --_field-line: var(--vds-field-indicator-hover, transparent);
+  }
+
   .vds-combobox-trigger:focus-visible {
     border-color: var(--combobox-trigger-focus-border-color);
     outline: var(--vds-focus-ring-width) solid var(--vds-color-ring);

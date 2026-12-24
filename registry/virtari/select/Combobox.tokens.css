@@ -25,7 +25,7 @@
 
     /* Colors (soft appearance default) */
     --combobox-trigger-bg: var(--vds-field-bg, var(--vds-color-surface-field, var(--vds-color-surface, #ffffff)));
-    --combobox-trigger-shadow: var(--vds-field-shadow, none);
+    --combobox-trigger-shadow: inset 0 -1px 0 var(--_field-line, var(--vds-field-indicator, transparent)), var(--vds-field-shadow, 0 0 transparent);
     --combobox-trigger-bg-hover: var(--vds-field-bg, var(--vds-color-surface-hover, #f9fafb));
     --combobox-trigger-border-color: var(--vds-field-border, var(--vds-color-border-interactive, #6b7280));
     --combobox-trigger-border-color-hover: var(--vds-field-border-hover, var(--vds-color-neutral-10, #4b5563));
@@ -50,7 +50,7 @@
   /* ── Content (popover panel) ── */
   .vds-combobox-content {
     --combobox-content-bg: var(--vds-overlay-bg, var(--vds-color-surface, #ffffff));
-    --combobox-content-border-color: var(--vds-surface-border, var(--vds-color-border-muted, #e5e7eb));
+    --combobox-content-border-color: var(--vds-overlay-border, var(--vds-color-border-muted, #e5e7eb));
     --combobox-content-border-width: 1px;
     --combobox-content-radius: var(--vds-radius-select-content, var(--vds-radius-element, 0.5rem));
     --combobox-content-shadow: var(--vds-overlay-shadow, var(--vds-shadow-lg));
@@ -203,6 +203,7 @@
    * ───────────────────────────────────────────── */
   .vds-combobox-trigger[aria-invalid="true"] {
     --combobox-trigger-border-color: var(--vds-color-danger-solid, #ef4444);
+    --_field-line: transparent;
     --combobox-trigger-border-color-hover: var(--vds-color-danger-solid-hover, #dc2626);
     --combobox-trigger-focus-ring-color: var(--vds-color-danger-solid, #ef4444);
     --combobox-trigger-focus-border-color: var(--vds-color-danger-solid, #ef4444);

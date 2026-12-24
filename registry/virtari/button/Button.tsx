@@ -177,7 +177,7 @@ export const Button = forwardRef<HTMLButtonElement, ButtonProps>(function Button
           data-icon-only={iconOnly || undefined}
           aria-busy={loading || undefined}
           aria-disabled={isDisabled || undefined}
-          aria-label={loading ? loadingText : undefined}
+          aria-label={loading && !hasTextContent ? loadingText : undefined}
           {...props}
           onClickCapture={(event) => {
             if (isDisabled) { event.preventDefault(); event.stopPropagation(); return; }
@@ -205,7 +205,7 @@ export const Button = forwardRef<HTMLButtonElement, ButtonProps>(function Button
           disabled={isDisabled}
           aria-busy={loading || undefined}
           aria-disabled={isDisabled || undefined}
-          aria-label={loading ? loadingText : undefined}
+          aria-label={loading && !hasTextContent ? loadingText : undefined}
           {...props}
         >
           {buttonContent}

@@ -16,7 +16,7 @@
     --vds-color-ring-offset:  var(--vds-color-neutral-1);
     --vds-color-ring-error:   var(--vds-color-danger-9);
     --vds-color-ring-success: var(--vds-color-success-9);
-    --vds-color-ring-warning: var(--vds-color-warning-9);
+    --vds-color-ring-warning: var(--vds-color-warning-11);
 
     /* ─── Skeleton / loading ─── */
     --vds-color-skeleton:          var(--vds-color-neutral-3);
@@ -32,5 +32,14 @@
     /* ─── Text selection ─── */
     --vds-color-selection-bg:   var(--vds-color-primary-a4);
     --vds-color-selection-text: var(--vds-color-text-selection);
+  }
+
+  /* primary-9 is 3.26:1 on a raised dark surface; primary-10 holds 4.6:1
+     or better on every dark surface. Light warning-9 is 2.57:1, so the
+     light warning ring uses the ink step and dark keeps the solid. */
+  [data-theme="dark"],
+  [data-theme="dark-oled"] {
+    --vds-color-ring: var(--vds-color-primary-10);
+    --vds-color-ring-warning: var(--vds-color-warning-9);
   }
 }
