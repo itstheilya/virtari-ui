@@ -27,6 +27,7 @@ import { LineChart } from "@virtari-packages/native-charts";
 
 - Pick by question. Change over time: LineChart, AreaChart or RangeChart. Comparison: BarChart or RankChart. Share of a whole: DonutChart, or TreemapChart past six parts. Progress: RingChart or GaugeChart. Steps that lose people: FunnelChart. Movement between places: SankeyChart. Patterns by day or hour: HeatmapChart. Uptime: StatusChart.
 - Wrap a chart in ChartCard. Its title names the chart for a screen reader, its headline follows the finger, and it adds the table view. Outside a card, pass label.
+- A complete chart: <ChartCard title="Revenue" value={87900} change={0.18} format={{ currency: "USD" }}><LineChart data={rows} x="month" series={[{ key: "revenue", label: "This year" }, { key: "previous", label: "Last year", color: "neutral", dashed: true }]} format={{ currency: "USD", notation: "compact" }} measure /></ChartCard>.
 - Rows are plain objects and series pick fields by key. The props and data are the same as in react-charts, so one data hook can feed both.
 - Pass format and locale instead of writing numbers yourself. The axis, tooltip, headline, table and screen reader text all follow them.
 - A sideways drag reads the chart, an upward drag scrolls the page and a tap keeps the reading. With measure, two fingers compare two points of a LineChart. A tap on the legend hides a series and a long press shows it alone.
