@@ -91,6 +91,7 @@ export function FlagPage() {
         <Stack>
           <Input
             inputSize="md"
+            aria-label="ISO country code"
             placeholder="Type an ISO code like ir, us, gb-eng…"
             value={query}
             onChange={(e) => setQuery(e.target.value)}

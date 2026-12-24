@@ -62,6 +62,18 @@
 @import "@virtari-packages/react-code/styles";
 @import "@virtari-packages/react-carousel/tokens";
 @import "@virtari-packages/react-carousel/styles";
+@import "@virtari-packages/react-color-picker/styles";
+@import "@virtari-packages/react-command/styles";
+@import "@virtari-packages/react-data-table/styles";
+@import "@virtari-packages/react-empty-state/styles";
+@import "@virtari-packages/react-fieldset/styles";
+@import "@virtari-packages/react-file-upload/styles";
+@import "@virtari-packages/react-flow/styles";
+@import "@virtari-packages/react-form/styles";
+@import "@virtari-packages/react-pagination/styles";
+@import "@virtari-packages/react-stepper/styles";
+@import "@virtari-packages/react-tag-input/styles";
+@import "@virtari-packages/react-timeline/styles";
 
 /* Docs app styles */
 @import "./docs.css";

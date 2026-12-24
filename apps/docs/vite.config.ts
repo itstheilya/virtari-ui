@@ -1,11 +1,30 @@
-import { readFileSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
 import { createRequire } from "node:module";
+import path from "node:path";
 import { fileURLToPath, URL } from "node:url";
 import { defineConfig } from "vite";
 import react from "@vitejs/plugin-react";
 
 const require = createRequire(import.meta.url);
 const prismGlobalScript = readFileSync(require.resolve("prismjs/prism.js"), "utf8");
+
+/** Follows a dependency chain from a workspace package to an installed
+    package's root, so aliases do not name a version or store path. */
+function packageRoot(workspacePackage: string, ...chain: string[]) {
+  let root = fileURLToPath(new URL(`../../packages/${workspacePackage}`, import.meta.url));
+  for (const name of chain) {
+    let directory = path.dirname(createRequire(path.join(root, "package.json")).resolve(name));
+    const isRoot = () => existsSync(path.join(directory, "package.json"))
+      && JSON.parse(readFileSync(path.join(directory, "package.json"), "utf8")).name === name;
+    while (!isRoot()) {
+      const parent = path.dirname(directory);
+      if (parent === directory) throw new Error(`Cannot find the package root of ${name}`);
+      directory = parent;
+    }
+    root = directory;
+  }
+  return root;
+}
 
 export default defineConfig({
   plugins: [
@@ -49,8 +68,8 @@ export default defineConfig({
       { find: /^@virtari-packages\/primitives\/radio-group$/, replacement: fileURLToPath(new URL("../../packages/primitives/src/radio-group/index.ts", import.meta.url)) },
       { find: /^attr-accept$/, replacement: fileURLToPath(new URL("./src/shims/attrAccept.ts", import.meta.url)) },
       { find: /^prop-types$/, replacement: fileURLToPath(new URL("./src/shims/propTypes.ts", import.meta.url)) },
-      { find: /^file-selector$/, replacement: fileURLToPath(new URL("../../node_modules/.pnpm/file-selector@2.1.2/node_modules/file-selector/dist/es2015/index.js", import.meta.url)) },
-      { find: /^react-dropzone$/, replacement: fileURLToPath(new URL("../../node_modules/.pnpm/react-dropzone@14.4.1_react@19.2.5/node_modules/react-dropzone/dist/es/index.js", import.meta.url)) },
+      { find: /^file-selector$/, replacement: path.join(packageRoot("react-file-upload", "react-dropzone", "file-selector"), "dist/es2015/index.js") },
+      { find: /^react-dropzone$/, replacement: path.join(packageRoot("react-file-upload", "react-dropzone"), "dist/es/index.js") },
       { find: /^use-sync-external-store\/shim\/with-selector(?:\.js)?$/, replacement: fileURLToPath(new URL("./src/shims/useSyncExternalStoreWithSelector.ts", import.meta.url)) },
       { find: /^use-sync-external-store\/shim(?:\/index\.js)?$/, replacement: fileURLToPath(new URL("./src/shims/useSyncExternalStoreShim.ts", import.meta.url)) },
       { find: /^@uiw\/react-codemirror$/, replacement: fileURLToPath(new URL("../../packages/react-code/node_modules/@uiw/react-codemirror", import.meta.url)) },
@@ -60,8 +79,8 @@ export default defineConfig({
       { find: /^@codemirror\/commands$/, replacement: fileURLToPath(new URL("../../packages/react-code/node_modules/@codemirror/commands", import.meta.url)) },
       { find: /^@codemirror\/search$/, replacement: fileURLToPath(new URL("../../packages/react-code/node_modules/@codemirror/search", import.meta.url)) },
       { find: /^@codemirror\/autocomplete$/, replacement: fileURLToPath(new URL("../../packages/react-code/node_modules/@codemirror/autocomplete", import.meta.url)) },
-      { find: /^@codemirror\/lint$/, replacement: fileURLToPath(new URL("../../node_modules/.pnpm/@codemirror+lint@6.9.5/node_modules/@codemirror/lint", import.meta.url)) },
-      { find: /^@codemirror\/theme-one-dark$/, replacement: fileURLToPath(new URL("../../node_modules/.pnpm/@codemirror+theme-one-dark@6.1.3/node_modules/@codemirror/theme-one-dark", import.meta.url)) },
+      { find: /^@codemirror\/lint$/, replacement: packageRoot("react-code", "@codemirror/lang-javascript", "@codemirror/lint") },
+      { find: /^@codemirror\/theme-one-dark$/, replacement: packageRoot("react-code", "@uiw/react-codemirror", "@codemirror/theme-one-dark") },
       { find: /^@codemirror\/lang-javascript$/, replacement: fileURLToPath(new URL("../../packages/react-code/node_modules/@codemirror/lang-javascript", import.meta.url)) },
       { find: /^@codemirror\/lang-css$/, replacement: fileURLToPath(new URL("../../packages/react-code/node_modules/@codemirror/lang-css", import.meta.url)) },
       { find: /^@codemirror\/lang-html$/, replacement: fileURLToPath(new URL("../../packages/react-code/node_modules/@codemirror/lang-html", import.meta.url)) },

@@ -1,174 +1,102 @@
-import { useState, useEffect, useSyncExternalStore } from "react";
+import { lazy, Suspense, useState, useEffect, useSyncExternalStore, type ComponentType } from "react";
 import { useTranslation } from "react-i18next";
 import { Toaster } from "@virtari-packages/react-toast";
+import { Spinner } from "@virtari-packages/react-spinner";
 import { Sidebar, MobileSidebar, Layout } from "./components";
+import { NotFound, PageErrorBoundary, PageReady } from "./components/PageState";
 import { SUPPORTED_LOCALES, isLocale, DEFAULT_LOCALE, type Locale } from "./i18n";
-import {
-  PAGE_META,
-  IntroductionPage,
-  SourceInstallationPage,
-  DesignGuidelinesPage,
-  BrandingPage,
-  ButtonPage,
-  ButtonGroupPage,
-  BadgePage,
-  InputPage,
-  NumberInputPage,
-  OtpInputPage,
-  TextareaPage,
-  EditorPage,
-  YooptaEditorPage,
-  SwitchPage,
-  CheckboxPage,
-  TogglePage,
-  AvatarPage,
-  TabsPage,
-  SelectPage,
-  DialogPage,
-  DrawerPage,
-  ColorsPage,
-  GrayShadeMakerPage,
-  ColorGeneratorPage,
-  TypographyPage,
-  SizingPage,
-  TooltipPage,
-  PopoverPage,
-  DropdownMenuPage,
-  AlertDialogPage,
-  ToastPage,
-  RadioGroupPage,
-  LabelPage,
-  SeparatorPage,
-  SliderPage,
-  ProgressPage,
-  ScrollAreaPage,
-  AccordionPage,
-  CollapsiblePage,
-  SkeletonPage,
-  SpinnerPage,
-  CardPage,
-  KbdPage,
-  ChipPage,
-  CodePage,
-  ColorPickerPage,
-  CompositionPage,
-  DatePickerPage,
-  DataTablePage,
-  DataTableUsersPage,
-  DataTableProductsPage,
-  DataTableOrdersPage,
-  TablePage,
-  LayoutPage,
-  HeaderPage,
-  NavPage,
-  SidebarPage,
-  UtilitiesPage,
-  TokensReferencePage,
-  AiIntegrationPage,
-  RTLPage,
-  IconsPage,
-  HeadingPage,
-  TextPage,
-  BreadcrumbPage,
-  FlagPage,
-  PhoneInputPage,
-  LanguagePickerPage,
-  BottomNavPage,
-  PaginationPage,
-  FormPage,
-  FileUploadPage,
-  CommandPage,
-  EmptyStatePage,
-  FieldsetPage,
-  StepperPage,
-  TimelinePage,
-  TagInputPage,
-  CarouselPage,
-  FlowPage,
-} from "./pages";
 
-const PAGES: Record<string, () => React.JSX.Element> = {
-  introduction: IntroductionPage,
-  installation: SourceInstallationPage,
-  guidelines: DesignGuidelinesPage,
-  brand: BrandingPage,
-  sizing: SizingPage,
-  colors: ColorsPage,
-  "gray-shade-maker": GrayShadeMakerPage,
-  "color-generator": ColorGeneratorPage,
-  typography: TypographyPage,
-  button: ButtonPage,
-  "button-group": ButtonGroupPage,
-  badge: BadgePage,
-  input: InputPage,
-  "number-input": NumberInputPage,
-  "otp-input": OtpInputPage,
-  textarea: TextareaPage,
-  editor: EditorPage,
-  "yoopta-editor": YooptaEditorPage,
-  select: SelectPage,
-  checkbox: CheckboxPage,
-  "radio-group": RadioGroupPage,
-  switch: SwitchPage,
-  toggle: TogglePage,
-  slider: SliderPage,
-  label: LabelPage,
-  separator: SeparatorPage,
-  avatar: AvatarPage,
-  tabs: TabsPage,
-  dialog: DialogPage,
-  drawer: DrawerPage,
-  "alert-dialog": AlertDialogPage,
-  "dropdown-menu": DropdownMenuPage,
-  popover: PopoverPage,
-  tooltip: TooltipPage,
-  toast: ToastPage,
-  progress: ProgressPage,
-  accordion: AccordionPage,
-  collapsible: CollapsiblePage,
-  "scroll-area": ScrollAreaPage,
-  card: CardPage,
-  skeleton: SkeletonPage,
-  spinner: SpinnerPage,
-  kbd: KbdPage,
-  chip: ChipPage,
-  code: CodePage,
-  "color-picker": ColorPickerPage,
-  composition: CompositionPage,
-  layout: LayoutPage,
-  header: HeaderPage,
-  nav: NavPage,
-  sidebar: SidebarPage,
-  breadcrumb: BreadcrumbPage,
-  "date-picker": DatePickerPage,
-  "data-table": DataTablePage,
-  "data-table-users": DataTableUsersPage,
-  "data-table-products": DataTableProductsPage,
-  "data-table-orders": DataTableOrdersPage,
-  table: TablePage,
-  utilities: UtilitiesPage,
-  "tokens-reference": TokensReferencePage,
-  "ai-integration": AiIntegrationPage,
-  rtl: RTLPage,
-  icons: IconsPage,
-  heading: HeadingPage,
-  text: TextPage,
-  flag: FlagPage,
-  "phone-input": PhoneInputPage,
-  "language-picker": LanguagePickerPage,
-  "bottom-nav": BottomNavPage,
-  pagination: PaginationPage,
-  form: FormPage,
-  "file-upload": FileUploadPage,
-  command: CommandPage,
-  "empty-state": EmptyStatePage,
-  fieldset: FieldsetPage,
-  stepper: StepperPage,
-  timeline: TimelinePage,
-  "tag-input": TagInputPage,
-  carousel: CarouselPage,
-  flow: FlowPage,
+/* Each page is its own chunk: the icon manifest, editors and token catalog
+   are only downloaded by the pages that show them. */
+const PAGES: Record<string, ComponentType> = {
+  introduction: lazy(() => import("./pages/IntroductionPage").then((m) => ({ default: m.IntroductionPage }))),
+  installation: lazy(() => import("./pages/SourceInstallationPage").then((m) => ({ default: m.SourceInstallationPage }))),
+  guidelines: lazy(() => import("./pages/DesignGuidelinesPage").then((m) => ({ default: m.DesignGuidelinesPage }))),
+  brand: lazy(() => import("./pages/BrandingPage").then((m) => ({ default: m.BrandingPage }))),
+  sizing: lazy(() => import("./pages/SizingPage").then((m) => ({ default: m.SizingPage }))),
+  colors: lazy(() => import("./pages/ColorsPage").then((m) => ({ default: m.ColorsPage }))),
+  "gray-shade-maker": lazy(() => import("./pages/GrayShadeMakerPage").then((m) => ({ default: m.GrayShadeMakerPage }))),
+  "color-generator": lazy(() => import("./pages/ColorGeneratorPage").then((m) => ({ default: m.ColorGeneratorPage }))),
+  typography: lazy(() => import("./pages/TypographyPage").then((m) => ({ default: m.TypographyPage }))),
+  button: lazy(() => import("./pages/ButtonPage").then((m) => ({ default: m.ButtonPage }))),
+  "button-group": lazy(() => import("./pages/ButtonGroupPage").then((m) => ({ default: m.ButtonGroupPage }))),
+  badge: lazy(() => import("./pages/BadgePage").then((m) => ({ default: m.BadgePage }))),
+  input: lazy(() => import("./pages/InputPage").then((m) => ({ default: m.InputPage }))),
+  "number-input": lazy(() => import("./pages/NumberInputPage").then((m) => ({ default: m.NumberInputPage }))),
+  "otp-input": lazy(() => import("./pages/OtpInputPage").then((m) => ({ default: m.OtpInputPage }))),
+  textarea: lazy(() => import("./pages/TextareaPage").then((m) => ({ default: m.TextareaPage }))),
+  editor: lazy(() => import("./pages/EditorPage").then((m) => ({ default: m.EditorPage }))),
+  "yoopta-editor": lazy(() => import("./pages/YooptaEditorPage").then((m) => ({ default: m.YooptaEditorPage }))),
+  select: lazy(() => import("./pages/SelectPage").then((m) => ({ default: m.SelectPage }))),
+  checkbox: lazy(() => import("./pages/CheckboxPage").then((m) => ({ default: m.CheckboxPage }))),
+  "radio-group": lazy(() => import("./pages/RadioGroupPage").then((m) => ({ default: m.RadioGroupPage }))),
+  "segmented-control": lazy(() => import("./pages/SegmentedControlPage").then((m) => ({ default: m.SegmentedControlPage }))),
+  switch: lazy(() => import("./pages/SwitchPage").then((m) => ({ default: m.SwitchPage }))),
+  toggle: lazy(() => import("./pages/TogglePage").then((m) => ({ default: m.TogglePage }))),
+  slider: lazy(() => import("./pages/SliderPage").then((m) => ({ default: m.SliderPage }))),
+  label: lazy(() => import("./pages/LabelPage").then((m) => ({ default: m.LabelPage }))),
+  separator: lazy(() => import("./pages/SeparatorPage").then((m) => ({ default: m.SeparatorPage }))),
+  avatar: lazy(() => import("./pages/AvatarPage").then((m) => ({ default: m.AvatarPage }))),
+  tabs: lazy(() => import("./pages/TabsPage").then((m) => ({ default: m.TabsPage }))),
+  dialog: lazy(() => import("./pages/DialogPage").then((m) => ({ default: m.DialogPage }))),
+  drawer: lazy(() => import("./pages/DrawerPage").then((m) => ({ default: m.DrawerPage }))),
+  "alert-dialog": lazy(() => import("./pages/AlertDialogPage").then((m) => ({ default: m.AlertDialogPage }))),
+  "dropdown-menu": lazy(() => import("./pages/DropdownMenuPage").then((m) => ({ default: m.DropdownMenuPage }))),
+  popover: lazy(() => import("./pages/PopoverPage").then((m) => ({ default: m.PopoverPage }))),
+  tooltip: lazy(() => import("./pages/TooltipPage").then((m) => ({ default: m.TooltipPage }))),
+  toast: lazy(() => import("./pages/ToastPage").then((m) => ({ default: m.ToastPage }))),
+  progress: lazy(() => import("./pages/ProgressPage").then((m) => ({ default: m.ProgressPage }))),
+  accordion: lazy(() => import("./pages/AccordionPage").then((m) => ({ default: m.AccordionPage }))),
+  collapsible: lazy(() => import("./pages/CollapsiblePage").then((m) => ({ default: m.CollapsiblePage }))),
+  "scroll-area": lazy(() => import("./pages/ScrollAreaPage").then((m) => ({ default: m.ScrollAreaPage }))),
+  card: lazy(() => import("./pages/CardPage").then((m) => ({ default: m.CardPage }))),
+  skeleton: lazy(() => import("./pages/SkeletonPage").then((m) => ({ default: m.SkeletonPage }))),
+  spinner: lazy(() => import("./pages/SpinnerPage").then((m) => ({ default: m.SpinnerPage }))),
+  kbd: lazy(() => import("./pages/KbdPage").then((m) => ({ default: m.KbdPage }))),
+  chip: lazy(() => import("./pages/ChipPage").then((m) => ({ default: m.ChipPage }))),
+  code: lazy(() => import("./pages/CodePage").then((m) => ({ default: m.CodePage }))),
+  "color-picker": lazy(() => import("./pages/ColorPickerPage").then((m) => ({ default: m.ColorPickerPage }))),
+  composition: lazy(() => import("./pages/CompositionPage").then((m) => ({ default: m.CompositionPage }))),
+  layout: lazy(() => import("./pages/LayoutPage").then((m) => ({ default: m.LayoutPage }))),
+  header: lazy(() => import("./pages/HeaderPage").then((m) => ({ default: m.HeaderPage }))),
+  nav: lazy(() => import("./pages/NavPage").then((m) => ({ default: m.NavPage }))),
+  sidebar: lazy(() => import("./pages/SidebarPage").then((m) => ({ default: m.SidebarPage }))),
+  breadcrumb: lazy(() => import("./pages/BreadcrumbPage").then((m) => ({ default: m.BreadcrumbPage }))),
+  "date-picker": lazy(() => import("./pages/DatePickerPage").then((m) => ({ default: m.DatePickerPage }))),
+  "data-table": lazy(() => import("./pages/DataTablePage").then((m) => ({ default: m.DataTablePage }))),
+  "data-table-users": lazy(() => import("./pages/DataTableUsersPage").then((m) => ({ default: m.DataTableUsersPage }))),
+  "data-table-products": lazy(() => import("./pages/DataTableProductsPage").then((m) => ({ default: m.DataTableProductsPage }))),
+  "data-table-orders": lazy(() => import("./pages/DataTableOrdersPage").then((m) => ({ default: m.DataTableOrdersPage }))),
+  table: lazy(() => import("./pages/TablePage").then((m) => ({ default: m.TablePage }))),
+  utilities: lazy(() => import("./pages/UtilitiesPage").then((m) => ({ default: m.UtilitiesPage }))),
+  "tokens-reference": lazy(() => import("./pages/TokensReferencePage").then((m) => ({ default: m.TokensReferencePage }))),
+  "ai-integration": lazy(() => import("./pages/AiIntegrationPage").then((m) => ({ default: m.AiIntegrationPage }))),
+  rtl: lazy(() => import("./pages/RTLPage").then((m) => ({ default: m.RTLPage }))),
+  icons: lazy(() => import("./pages/IconsPage").then((m) => ({ default: m.IconsPage }))),
+  heading: lazy(() => import("./pages/HeadingPage").then((m) => ({ default: m.HeadingPage }))),
+  text: lazy(() => import("./pages/TextPage").then((m) => ({ default: m.TextPage }))),
+  flag: lazy(() => import("./pages/FlagPage").then((m) => ({ default: m.FlagPage }))),
+  "phone-input": lazy(() => import("./pages/PhoneInputPage").then((m) => ({ default: m.PhoneInputPage }))),
+  "language-picker": lazy(() => import("./pages/LanguagePickerPage").then((m) => ({ default: m.LanguagePickerPage }))),
+  "bottom-nav": lazy(() => import("./pages/BottomNavPage").then((m) => ({ default: m.BottomNavPage }))),
+  pagination: lazy(() => import("./pages/PaginationPage").then((m) => ({ default: m.PaginationPage }))),
+  form: lazy(() => import("./pages/FormPage").then((m) => ({ default: m.FormPage }))),
+  "file-upload": lazy(() => import("./pages/FileUploadPage").then((m) => ({ default: m.FileUploadPage }))),
+  command: lazy(() => import("./pages/CommandPage").then((m) => ({ default: m.CommandPage }))),
+  "empty-state": lazy(() => import("./pages/EmptyStatePage").then((m) => ({ default: m.EmptyStatePage }))),
+  fieldset: lazy(() => import("./pages/FieldsetPage").then((m) => ({ default: m.FieldsetPage }))),
+  stepper: lazy(() => import("./pages/StepperPage").then((m) => ({ default: m.StepperPage }))),
+  timeline: lazy(() => import("./pages/TimelinePage").then((m) => ({ default: m.TimelinePage }))),
+  "tag-input": lazy(() => import("./pages/TagInputPage").then((m) => ({ default: m.TagInputPage }))),
+  carousel: lazy(() => import("./pages/CarouselPage").then((m) => ({ default: m.CarouselPage }))),
+  flow: lazy(() => import("./pages/FlowPage").then((m) => ({ default: m.FlowPage }))),
 };
+
+const NOT_FOUND = "not-found";
+
+function resolvePage(id: string) {
+  return Object.hasOwn(PAGES, id) ? id : NOT_FOUND;
+}
 
 /* Hash format: #/[locale]/[page] — locale is optional; missing locale
    means default (en). Examples:
@@ -176,19 +104,19 @@ const PAGES: Record<string, () => React.JSX.Element> = {
    - #/fa/introduction    → { locale: "fa", page: "introduction" }
    - #/en/button          → { locale: "en", page: "button" } */
 function parseHash(): { locale: Locale; page: string } {
-  const raw = window.location.hash.replace(/^#\/?/, "");
+  const raw = window.location.hash.replace(/^#\/?/, "").replace(/\/+$/, "");
   if (!raw) return { locale: DEFAULT_LOCALE, page: "introduction" };
   const [first, ...rest] = raw.split("/");
   if (isLocale(first)) {
     const page = rest.join("/");
     return {
       locale: first,
-      page: page && page in PAGES ? page : "introduction",
+      page: page ? resolvePage(page) : "introduction",
     };
   }
   return {
     locale: DEFAULT_LOCALE,
-    page: first in PAGES ? first : "introduction",
+    page: resolvePage(first),
   };
 }
 
@@ -206,10 +134,19 @@ function useHashRoute() {
   );
 }
 
-function writeHash(locale: Locale, page: string) {
+/* fa defaults to rtl, en to ltr — users can still override direction. */
+function defaultDirection(locale: Locale): Direction {
+  return locale === "fa" ? "rtl" : "ltr";
+}
+
+function hashFor(locale: Locale, page: string) {
   /* `en` stays un-prefixed so existing links keep working; `fa` is always
      prefixed so the URL unambiguously reflects the locale. */
-  const next = locale === DEFAULT_LOCALE ? `#/${page}` : `#/${locale}/${page}`;
+  return locale === DEFAULT_LOCALE ? `#/${page}` : `#/${locale}/${page}`;
+}
+
+function writeHash(locale: Locale, page: string) {
+  const next = hashFor(locale, page);
   if (window.location.hash !== next) window.location.hash = next;
 }
 
@@ -270,18 +207,20 @@ function readSettings(): Settings {
 export default function App() {
   const { i18n, t } = useTranslation();
   const saved = readSettings();
+  const route = useHashRoute();
+  const [hashLocale, activePage] = route.split("|") as [Locale, string];
   const [dark, setDark] = useState(() => saved.dark);
   const [radius, setRadius] = useState<RadiusMode>(() => saved.radius);
   const [surfaceStyle, setSurfaceStyle] = useState<SurfaceStyle>(() => saved.surfaceStyle);
-  const [direction, setDirection] = useState<Direction>(() => saved.direction);
-  const [locale, setLocaleState] = useState<Locale>(() => saved.locale);
+  const [direction, setDirection] = useState<Direction>(() =>
+    window.location.hash && hashLocale !== saved.locale ? defaultDirection(hashLocale) : saved.direction,
+  );
+  const [locale, setLocaleState] = useState<Locale>(() => (window.location.hash ? hashLocale : saved.locale));
   const [microInteractions, setMicroInteractions] = useState(() => saved.microInteractions);
   const [sidebarOpen, setSidebarOpen] = useState(false);
+  const [readyPage, setReadyPage] = useState<string | null>(null);
 
-  const route = useHashRoute();
-  const [hashLocale, activePage] = route.split("|") as [Locale, string];
-
-  const Page = PAGES[activePage] ?? IntroductionPage;
+  const Page = activePage === NOT_FOUND ? NotFound : PAGES[activePage];
 
   /* Localized meta — falls back to the id if a translation is missing. */
   const meta = {
@@ -292,16 +231,21 @@ export default function App() {
   /* First load: prime the hash from saved locale. */
   useEffect(() => {
     if (!window.location.hash) {
-      writeHash(locale, "introduction");
+      /* Replace, so Back leaves the site instead of returning to an empty hash. */
+      window.location.replace(hashFor(locale, "introduction"));
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
   /* Keep the hash locale and the state locale in sync. Hash is source of
      truth for navigation (deep links), state is source of truth for the
-     switcher UI. When either side changes, reconcile. */
+     switcher UI. When either side changes, reconcile. The live hash is read
+     because the route snapshot only catches up on the hashchange event. */
   useEffect(() => {
-    if (hashLocale !== locale) setLocaleState(hashLocale);
+    const next = parseHash().locale;
+    if (next === locale) return;
+    setLocaleState(next);
+    setDirection(defaultDirection(next));
   }, [hashLocale, locale]);
 
   /* Switch i18next language + set dir and lang attributes.
@@ -338,13 +282,11 @@ export default function App() {
 
   function handleLocaleChange(next: Locale) {
     setLocaleState(next);
-    /* fa defaults to rtl, en to ltr — users can still override direction */
-    setDirection(next === "fa" ? "rtl" : "ltr");
+    setDirection(defaultDirection(next));
     writeHash(next, activePage);
   }
 
-  const hrefFor = (page: string) =>
-    locale === DEFAULT_LOCALE ? `#/${page}` : `#/${locale}/${page}`;
+  const hrefFor = (page: string) => hashFor(locale, page);
 
   return (
     <div
@@ -378,11 +320,17 @@ export default function App() {
         onLocaleChange={handleLocaleChange}
         microInteractions={microInteractions}
         onMicroInteractionsChange={setMicroInteractions}
+        contentReady={readyPage === activePage}
         title={meta.title}
         description={meta.description}
         onToggleSidebar={() => setSidebarOpen((v) => !v)}
       >
-        <Page />
+        <PageErrorBoundary>
+          <Suspense fallback={<Spinner label={t("page.loading")} />}>
+            <Page />
+            <PageReady page={activePage} onReady={setReadyPage} />
+          </Suspense>
+        </PageErrorBoundary>
       </Layout>
       <Toaster />
     </div>

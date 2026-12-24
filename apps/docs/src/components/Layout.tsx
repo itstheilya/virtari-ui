@@ -29,6 +29,8 @@ type Props = {
   microInteractions: boolean; onMicroInteractionsChange: (v: boolean) => void;
   title: string; description: string; children: ReactNode; sidebar: ReactNode;
   onToggleSidebar: () => void; activePage: string;
+  /** True once the lazy page has rendered, so its headings can be indexed. */
+  contentReady: boolean;
   hrefFor: (page: string) => string; onNavigate: (page: string) => void;
 };
 
@@ -69,7 +71,7 @@ export function Layout(p: Props) {
     };
     main?.addEventListener("scroll", update, { passive: true });
     return () => { cancelAnimationFrame(frame); main?.removeEventListener("scroll", update); };
-  }, [p.activePage, p.title, p.locale]);
+  }, [p.activePage, p.title, p.locale, p.contentReady]);
 
   function goToSection(index: number) {
     const heading = sections[index];

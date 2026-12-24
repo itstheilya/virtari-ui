@@ -15,7 +15,7 @@ export function PhoneInputPage() {
         description="A complete tel input: country picker, dial-code prefix, format-as-you-type, Persian/Arabic digit normalization, full ARIA and autofill hints. Composed on top of <Input> + <Combobox>."
       >
         <div style={{ maxInlineSize: "24rem" }}>
-          <PhoneInput placeholder="Phone number" />
+          <PhoneInput aria-label="Phone number" placeholder="Phone number" />
         </div>
       </Section>
 
@@ -24,7 +24,7 @@ export function PhoneInputPage() {
         description="The default is United States (+1). Persian and Arabic numerals are still converted to ASCII before US formatting; try ۲۰۲۵۵۵۰۱۲۳."
       >
         <div style={{ maxInlineSize: "24rem" }}>
-          <PhoneInput placeholder="For example, 202 555 0123" />
+          <PhoneInput aria-label="Phone number with digit normalization" placeholder="For example, 202 555 0123" />
         </div>
       </Section>
 
@@ -35,6 +35,7 @@ export function PhoneInputPage() {
         <Stack>
           <div style={{ maxInlineSize: "24rem" }}>
             <PhoneInput
+              aria-label="Phone number with parsed value"
               onChange={setCtrl}
               preferredCountries={["us", "gb", "ir", "de", "fr"]}
             />
@@ -52,7 +53,7 @@ export function PhoneInputPage() {
             <Row key={s}>
               <span className="docs-size-label">{s}</span>
               <div style={{ maxInlineSize: "22rem", inlineSize: "100%" }}>
-                <PhoneInput size={s} />
+                <PhoneInput size={s} aria-label={`Phone number, size ${s}`} />
               </div>
             </Row>
           ))}
@@ -62,13 +63,13 @@ export function PhoneInputPage() {
       <Section title="States">
         <Stack>
           <div style={{ maxInlineSize: "22rem" }}>
-            <PhoneInput placeholder="Normal" />
+            <PhoneInput aria-label="Normal phone number" placeholder="Normal" />
           </div>
           <div style={{ maxInlineSize: "22rem" }}>
-            <PhoneInput invalid placeholder="Invalid" />
+            <PhoneInput invalid aria-label="Invalid phone number" placeholder="Invalid" />
           </div>
           <div style={{ maxInlineSize: "22rem" }}>
-            <PhoneInput disabled placeholder="Disabled" />
+            <PhoneInput disabled aria-label="Disabled phone number" placeholder="Disabled" />
           </div>
         </Stack>
       </Section>
@@ -79,6 +80,7 @@ export function PhoneInputPage() {
       >
         <div style={{ maxInlineSize: "24rem" }}>
           <PhoneInput
+            aria-label="Phone number with preferred countries"
             preferredCountries={["us", "gb", "ir", "de", "fr", "ae", "sa"]}
           />
         </div>
@@ -89,14 +91,16 @@ export function PhoneInputPage() {
         description="Use allowedCountries to limit the picker. US remains the fallback when available; when it is excluded, the first valid allowed country is selected."
       >
         <div style={{ maxInlineSize: "24rem" }}>
-          <PhoneInput allowedCountries={["gb", "de", "fr"]} />
+          <PhoneInput aria-label="Phone number with restricted countries" allowedCountries={["gb", "de", "fr"]} />
         </div>
       </Section>
 
       <Section title="Usage">
         <VirtariCodeBlock renderer="static" language="tsx" code={`import { PhoneInput } from "@virtari-packages/react-phone-input";
 
+<label htmlFor="phone">Phone number</label>
 <PhoneInput
+  id="phone"
   preferredCountries={["us", "gb", "ir"]}
   allowedCountries={["us", "gb", "ir"]} // optional restriction; US is the default
   onChange={({ country, national, e164, isValid }) => { … }}

@@ -79,6 +79,14 @@
     "title": "Radio Group",
     "description": "Single-choice primitive with 3 sizes, error state, cards (row + icon-grid), segmented button group, and pill filters."
   },
+  "segmented-control": {
+    "title": "Segmented Control",
+    "description": "Compact single choice between a few related options, with sizes, icons and full-width layout."
+  },
+  "not-found": {
+    "title": "Page not found",
+    "description": ""
+  },
   "switch": {
     "title": "Switch",
     "description": "Toggle control for binary states."

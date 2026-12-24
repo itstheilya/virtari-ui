@@ -15,12 +15,12 @@ export function TagInputPage() {
     <>
       <Section title="Default" description="Press Enter or comma to add a tag. Backspace removes the last tag.">
         <div style={{ maxWidth: "28rem" }}>
-          <Label>Topics</Label>
+          <Label htmlFor="tags-topics" style={{ display: "block", marginBlockEnd: "var(--vds-space-1)" }}>Topics</Label>
           <TagInput
+            id="tags-topics"
             value={tags}
             onChange={setTags}
             placeholder="Add tag…"
-            style={{ marginBlockStart: "var(--vds-space-1)" }}
           />
           <p style={{ fontSize: "var(--vds-text-xs)", color: "var(--vds-color-text-muted)", marginBlockStart: "var(--vds-space-1)" }}>
             Tags: {tags.join(", ") || "none"}
@@ -30,26 +30,26 @@ export function TagInputPage() {
 
       <Section title="Email validation" description="Custom validate function rejects invalid emails.">
         <div style={{ maxWidth: "28rem" }}>
-          <Label>Recipients</Label>
+          <Label htmlFor="tags-recipients" style={{ display: "block", marginBlockEnd: "var(--vds-space-1)" }}>Recipients</Label>
           <TagInput
+            id="tags-recipients"
             value={emailTags}
             onChange={setEmailTags}
             placeholder="email@example.com"
             validate={(tag) => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(tag)}
-            style={{ marginBlockStart: "var(--vds-space-1)" }}
           />
         </div>
       </Section>
 
-      <Section title="Max tags" description="Hides input once limit is reached.">
+      <Section title="Max tags" description="The input becomes read-only once the limit is reached; remove a tag to add another.">
         <div style={{ maxWidth: "28rem" }}>
-          <Label>Fruits (max 3)</Label>
+          <Label htmlFor="tags-fruits" style={{ display: "block", marginBlockEnd: "var(--vds-space-1)" }}>Fruits (max 3)</Label>
           <TagInput
+            id="tags-fruits"
             value={limitedTags}
             onChange={setLimitedTags}
             maxTags={3}
             placeholder="Add fruit…"
-            style={{ marginBlockStart: "var(--vds-space-1)" }}
           />
         </div>
       </Section>
@@ -58,8 +58,9 @@ export function TagInputPage() {
         <div style={{ display: "flex", flexDirection: "column", gap: "var(--vds-space-3)", maxWidth: "28rem" }}>
           {(["sm", "md", "lg"] as const).map((size) => (
             <div key={size}>
-              <Label style={{ marginBlockEnd: "var(--vds-space-1)" }}>Size {size}</Label>
+              <Label htmlFor={`tags-${size}`} style={{ display: "block", marginBlockEnd: "var(--vds-space-1)" }}>Size {size}</Label>
               <TagInput
+                id={`tags-${size}`}
                 value={["one", "two"]}
                 onChange={() => {}}
                 size={size}
@@ -73,6 +74,7 @@ export function TagInputPage() {
       <Section title="Disabled">
         <div style={{ maxWidth: "28rem" }}>
           <TagInput
+            aria-label="Disabled tags"
             value={["locked", "read-only"]}
             onChange={() => {}}
             disabled
@@ -83,6 +85,7 @@ export function TagInputPage() {
       <Section title="Invalid">
         <div style={{ maxWidth: "28rem" }}>
           <TagInput
+            aria-label="Invalid tags"
             value={["error"]}
             onChange={() => {}}
             invalid
@@ -92,12 +95,15 @@ export function TagInputPage() {
       </Section>
 
       <Section title="Usage">
-        <VirtariCodeBlock renderer="static" language="tsx" code={`import { TagInput } from "@virtari-packages/react-tag-input";
+        <VirtariCodeBlock renderer="static" language="tsx" code={`import { Label } from "@virtari-packages/react-label";
+import { TagInput } from "@virtari-packages/react-tag-input";
 import "@virtari-packages/react-tag-input/styles";
 
 const [tags, setTags] = useState(["react", "design"]);
 
+<Label htmlFor="topics">Topics</Label>
 <TagInput
+  id="topics"
   value={tags}
   onChange={setTags}
   placeholder="Add tag…"

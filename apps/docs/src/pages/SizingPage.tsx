@@ -18,10 +18,10 @@ const HEIGHT_RAMP = [
   { size: "2xs" as const, px: "24px", wcag: "Dense", note: "Dense UI only" },
   { size: "xs" as const, px: "28px", wcag: "Compact", note: "Tables, toolbars" },
   { size: "sm" as const, px: "32px", wcag: "Compact", note: "Secondary actions" },
-  { size: "md" as const, px: "40px", wcag: "Default", note: "Default" },
-  { size: "lg" as const, px: "44px", wcag: "Touch", note: "Primary CTA" },
-  { size: "xl" as const, px: "52px", wcag: "Touch", note: "Hero sections" },
-  { size: "2xl" as const, px: "64px", wcag: "Touch", note: "Landing pages" },
+  { size: "md" as const, px: "36px", wcag: "Default", note: "Default" },
+  { size: "lg" as const, px: "40px", wcag: "Comfortable", note: "Primary CTA" },
+  { size: "xl" as const, px: "44px", wcag: "Touch", note: "Hero sections" },
+  { size: "2xl" as const, px: "52px", wcag: "Touch", note: "Landing pages" },
 ];
 
 export function SizingPage() {
@@ -35,10 +35,11 @@ export function SizingPage() {
 --vds-size-2xs: 1.5rem;   /* 24px */
 --vds-size-xs:  1.75rem;  /* 28px */
 --vds-size-sm:  2rem;     /* 32px */
---vds-size-md:  2.5rem;   /* 40px */  ← default
---vds-size-lg:  2.75rem;  /* 44px */
---vds-size-xl:  3.25rem;  /* 52px */
---vds-size-2xl: 4rem;     /* 64px */`} />
+--vds-size-md:  2.25rem;  /* 36px */  ← default
+--vds-size-lg:  2.5rem;   /* 40px */
+--vds-size-xl:  2.75rem;  /* 44px */
+--vds-size-2xl: 3.25rem;  /* 52px */
+--vds-size-3xl: 4rem;     /* 64px */`} />
       </Section>
 
       <Section
@@ -109,7 +110,7 @@ export function SizingPage() {
 
       <Section title="Target size guidance" description="A height token alone does not establish accessibility compliance. Evaluate the complete clickable area, both dimensions, nearby targets and the final interaction.">
         <p className="docs-prose">WCAG 2.2 target size (minimum) uses 24 × 24 CSS pixels, with exceptions such as sufficient spacing. The enhanced criterion uses 44 × 44 CSS pixels. Small visible controls can have a larger clickable label; do not equate a 14px checkbox mark with the entire target.</p>
-        <p className="docs-prose">For touch-focused interfaces, start with lg or larger, then check the final target size, spacing, text enlargement and keyboard behavior. CSS pixels, Apple points and Android density-independent pixels are different platform units.</p>
+        <p className="docs-prose">For touch-focused interfaces, start with xl (44px) or larger, then check the final target size, spacing, text enlargement and keyboard behavior. CSS pixels, Apple points and Android density-independent pixels are different platform units.</p>
         <p className="docs-prose"><a href="https://www.w3.org/WAI/WCAG22/Understanding/target-size-minimum.html">W3C: target size minimum</a>{" · "}<a href="https://www.w3.org/WAI/WCAG22/Understanding/target-size-enhanced.html">W3C: target size enhanced</a></p>
       </Section>
     </>

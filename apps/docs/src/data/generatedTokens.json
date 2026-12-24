@@ -4190,20 +4190,8 @@
       "line": 220
     },
     {
-      "id": "packages/react-bottom-nav/src/BottomNav.css:119:5",
-      "name": "--item-background-hover",
-      "value": "transparent",
-      "selector": ".vds-bottom-nav[data-variant=\"material\"] .vds-bottom-nav__item[data-active=\"true\"],\n  .vds-bottom-nav[data-variant=\"underline\"] .vds-bottom-nav__item[data-active=\"true\"],\n  .vds-bottom-nav[data-variant=\"floating\"] .vds-bottom-nav__item[data-active=\"true\"]",
-      "conditions": [
-        "@layer design-system.components"
-      ],
-      "category": "component",
-      "sourceId": "packages/react-bottom-nav/src/BottomNav.css",
-      "line": 119
-    },
-    {
       "id": "packages/react-bottom-nav/src/BottomNav.css:120:5",
-      "name": "--item-background-active",
+      "name": "--item-background-hover",
       "value": "transparent",
       "selector": ".vds-bottom-nav[data-variant=\"material\"] .vds-bottom-nav__item[data-active=\"true\"],\n  .vds-bottom-nav[data-variant=\"underline\"] .vds-bottom-nav__item[data-active=\"true\"],\n  .vds-bottom-nav[data-variant=\"floating\"] .vds-bottom-nav__item[data-active=\"true\"]",
       "conditions": [
@@ -4214,7 +4202,19 @@
       "line": 120
     },
     {
-      "id": "packages/react-bottom-nav/src/BottomNav.css:347:5",
+      "id": "packages/react-bottom-nav/src/BottomNav.css:121:5",
+      "name": "--item-background-active",
+      "value": "transparent",
+      "selector": ".vds-bottom-nav[data-variant=\"material\"] .vds-bottom-nav__item[data-active=\"true\"],\n  .vds-bottom-nav[data-variant=\"underline\"] .vds-bottom-nav__item[data-active=\"true\"],\n  .vds-bottom-nav[data-variant=\"floating\"] .vds-bottom-nav__item[data-active=\"true\"]",
+      "conditions": [
+        "@layer design-system.components"
+      ],
+      "category": "component",
+      "sourceId": "packages/react-bottom-nav/src/BottomNav.css",
+      "line": 121
+    },
+    {
+      "id": "packages/react-bottom-nav/src/BottomNav.css:352:5",
       "name": "--fab-notch-radius",
       "value": "calc(var(--fab-size) / 2 + 6px)",
       "selector": ".vds-bottom-nav[data-has-fab-notch=\"true\"]",
@@ -4223,7 +4223,7 @@
       ],
       "category": "component",
       "sourceId": "packages/react-bottom-nav/src/BottomNav.css",
-      "line": 347
+      "line": 352
     },
     {
       "id": "packages/react-bottom-nav/src/BottomNav.tokens.css:10:5",
@@ -6411,7 +6411,7 @@
       "line": 110
     },
     {
-      "id": "packages/react-button/src/Button.css:57:5",
+      "id": "packages/react-button/src/Button.css:58:5",
       "name": "--button-overlay",
       "value": "var(--button-overlay-hover)",
       "selector": ".vds-button:hover:not(:disabled):not([aria-disabled=\"true\"])",
@@ -6420,10 +6420,10 @@
       ],
       "category": "component",
       "sourceId": "packages/react-button/src/Button.css",
-      "line": 57
+      "line": 58
     },
     {
-      "id": "packages/react-button/src/Button.css:64:5",
+      "id": "packages/react-button/src/Button.css:65:5",
       "name": "--button-overlay",
       "value": "var(--button-overlay-active)",
       "selector": ".vds-button:active:not(:disabled):not([aria-disabled=\"true\"])",
@@ -6432,10 +6432,10 @@
       ],
       "category": "component",
       "sourceId": "packages/react-button/src/Button.css",
-      "line": 64
+      "line": 65
     },
     {
-      "id": "packages/react-button/src/Button.css:120:5",
+      "id": "packages/react-button/src/Button.css:121:5",
       "name": "--button-min-width",
       "value": "var(--button-height)",
       "selector": ".vds-button[data-icon-only]",
@@ -6444,10 +6444,10 @@
       ],
       "category": "component",
       "sourceId": "packages/react-button/src/Button.css",
-      "line": 120
+      "line": 121
     },
     {
-      "id": "packages/react-button/src/Button.css:175:44",
+      "id": "packages/react-button/src/Button.css:176:44",
       "name": "--button-press-scale",
       "value": "1",
       "selector": ".vds-button",
@@ -6457,7 +6457,7 @@
       ],
       "category": "component",
       "sourceId": "packages/react-button/src/Button.css",
-      "line": 175
+      "line": 176
     },
     {
       "id": "packages/react-button/src/Button.tokens.css:10:5",
@@ -16733,57 +16733,9 @@
       "line": 686
     },
     {
-      "id": "packages/react-data-table/src/DataTable.css:915:5",
+      "id": "packages/react-data-table/src/DataTable.css:919:5",
       "name": "--vds-pagination-bg",
       "value": "var(--data-table-pagination-bg)",
-      "selector": ".vds-data-table-pagination",
-      "conditions": [
-        "@layer design-system.components"
-      ],
-      "category": "component",
-      "sourceId": "packages/react-data-table/src/DataTable.css",
-      "line": 915
-    },
-    {
-      "id": "packages/react-data-table/src/DataTable.css:916:5",
-      "name": "--vds-pagination-padding-inline",
-      "value": "var(--data-table-pagination-padding-inline)",
-      "selector": ".vds-data-table-pagination",
-      "conditions": [
-        "@layer design-system.components"
-      ],
-      "category": "component",
-      "sourceId": "packages/react-data-table/src/DataTable.css",
-      "line": 916
-    },
-    {
-      "id": "packages/react-data-table/src/DataTable.css:917:5",
-      "name": "--vds-pagination-padding-block",
-      "value": "var(--data-table-pagination-padding-block)",
-      "selector": ".vds-data-table-pagination",
-      "conditions": [
-        "@layer design-system.components"
-      ],
-      "category": "component",
-      "sourceId": "packages/react-data-table/src/DataTable.css",
-      "line": 917
-    },
-    {
-      "id": "packages/react-data-table/src/DataTable.css:918:5",
-      "name": "--vds-pagination-gap",
-      "value": "var(--data-table-pagination-gap)",
-      "selector": ".vds-data-table-pagination",
-      "conditions": [
-        "@layer design-system.components"
-      ],
-      "category": "component",
-      "sourceId": "packages/react-data-table/src/DataTable.css",
-      "line": 918
-    },
-    {
-      "id": "packages/react-data-table/src/DataTable.css:919:5",
-      "name": "--vds-pagination-button-size",
-      "value": "var(--data-table-pagination-button-size)",
       "selector": ".vds-data-table-pagination",
       "conditions": [
         "@layer design-system.components"
@@ -16794,8 +16746,8 @@
     },
     {
       "id": "packages/react-data-table/src/DataTable.css:920:5",
-      "name": "--vds-pagination-button-bg",
-      "value": "var(--data-table-pagination-button-bg)",
+      "name": "--vds-pagination-padding-inline",
+      "value": "var(--data-table-pagination-padding-inline)",
       "selector": ".vds-data-table-pagination",
       "conditions": [
         "@layer design-system.components"
@@ -16806,8 +16758,8 @@
     },
     {
       "id": "packages/react-data-table/src/DataTable.css:921:5",
-      "name": "--vds-pagination-button-bg-hover",
-      "value": "var(--data-table-pagination-button-bg-hover)",
+      "name": "--vds-pagination-padding-block",
+      "value": "var(--data-table-pagination-padding-block)",
       "selector": ".vds-data-table-pagination",
       "conditions": [
         "@layer design-system.components"
@@ -16818,8 +16770,8 @@
     },
     {
       "id": "packages/react-data-table/src/DataTable.css:922:5",
-      "name": "--vds-pagination-button-bg-active",
-      "value": "var(--data-table-pagination-button-bg-active)",
+      "name": "--vds-pagination-gap",
+      "value": "var(--data-table-pagination-gap)",
       "selector": ".vds-data-table-pagination",
       "conditions": [
         "@layer design-system.components"
@@ -16830,8 +16782,8 @@
     },
     {
       "id": "packages/react-data-table/src/DataTable.css:923:5",
-      "name": "--vds-pagination-button-color",
-      "value": "var(--data-table-pagination-button-color)",
+      "name": "--vds-pagination-button-size",
+      "value": "var(--data-table-pagination-button-size)",
       "selector": ".vds-data-table-pagination",
       "conditions": [
         "@layer design-system.components"
@@ -16842,8 +16794,8 @@
     },
     {
       "id": "packages/react-data-table/src/DataTable.css:924:5",
-      "name": "--vds-pagination-button-color-active",
-      "value": "var(--data-table-pagination-button-color-active)",
+      "name": "--vds-pagination-button-bg",
+      "value": "var(--data-table-pagination-button-bg)",
       "selector": ".vds-data-table-pagination",
       "conditions": [
         "@layer design-system.components"
@@ -16853,9 +16805,21 @@
       "line": 924
     },
     {
+      "id": "packages/react-data-table/src/DataTable.css:925:5",
+      "name": "--vds-pagination-button-bg-hover",
+      "value": "var(--data-table-pagination-button-bg-hover)",
+      "selector": ".vds-data-table-pagination",
+      "conditions": [
+        "@layer design-system.components"
+      ],
+      "category": "component",
+      "sourceId": "packages/react-data-table/src/DataTable.css",
+      "line": 925
+    },
+    {
       "id": "packages/react-data-table/src/DataTable.css:926:5",
-      "name": "--vds-pagination-button-radius",
-      "value": "var(--data-table-pagination-button-radius)",
+      "name": "--vds-pagination-button-bg-active",
+      "value": "var(--data-table-pagination-button-bg-active)",
       "selector": ".vds-data-table-pagination",
       "conditions": [
         "@layer design-system.components"
@@ -16865,9 +16829,21 @@
       "line": 926
     },
     {
+      "id": "packages/react-data-table/src/DataTable.css:927:5",
+      "name": "--vds-pagination-button-color",
+      "value": "var(--data-table-pagination-button-color)",
+      "selector": ".vds-data-table-pagination",
+      "conditions": [
+        "@layer design-system.components"
+      ],
+      "category": "component",
+      "sourceId": "packages/react-data-table/src/DataTable.css",
+      "line": 927
+    },
+    {
       "id": "packages/react-data-table/src/DataTable.css:928:5",
-      "name": "--vds-pagination-info-color",
-      "value": "var(--data-table-footer-color)",
+      "name": "--vds-pagination-button-color-active",
+      "value": "var(--data-table-pagination-button-color-active)",
       "selector": ".vds-data-table-pagination",
       "conditions": [
         "@layer design-system.components"
@@ -16877,7 +16853,31 @@
       "line": 928
     },
     {
-      "id": "packages/react-data-table/src/DataTable.css:1558:5",
+      "id": "packages/react-data-table/src/DataTable.css:930:5",
+      "name": "--vds-pagination-button-radius",
+      "value": "var(--data-table-pagination-button-radius)",
+      "selector": ".vds-data-table-pagination",
+      "conditions": [
+        "@layer design-system.components"
+      ],
+      "category": "component",
+      "sourceId": "packages/react-data-table/src/DataTable.css",
+      "line": 930
+    },
+    {
+      "id": "packages/react-data-table/src/DataTable.css:932:5",
+      "name": "--vds-pagination-info-color",
+      "value": "var(--data-table-footer-color)",
+      "selector": ".vds-data-table-pagination",
+      "conditions": [
+        "@layer design-system.components"
+      ],
+      "category": "component",
+      "sourceId": "packages/react-data-table/src/DataTable.css",
+      "line": 932
+    },
+    {
+      "id": "packages/react-data-table/src/DataTable.css:1570:5",
       "name": "--chip-height",
       "value": "1.5rem",
       "selector": ".vds-data-table-filter-drawer-chip",
@@ -16886,10 +16886,10 @@
       ],
       "category": "component",
       "sourceId": "packages/react-data-table/src/DataTable.css",
-      "line": 1558
+      "line": 1570
     },
     {
-      "id": "packages/react-data-table/src/DataTable.css:1559:5",
+      "id": "packages/react-data-table/src/DataTable.css:1571:5",
       "name": "--chip-padding-inline",
       "value": "var(--vds-space-2, 0.5rem)",
       "selector": ".vds-data-table-filter-drawer-chip",
@@ -16898,10 +16898,10 @@
       ],
       "category": "component",
       "sourceId": "packages/react-data-table/src/DataTable.css",
-      "line": 1559
+      "line": 1571
     },
     {
-      "id": "packages/react-data-table/src/DataTable.css:1560:5",
+      "id": "packages/react-data-table/src/DataTable.css:1572:5",
       "name": "--chip-font-size",
       "value": "var(--vds-text-xs, 0.75rem)",
       "selector": ".vds-data-table-filter-drawer-chip",
@@ -16910,10 +16910,10 @@
       ],
       "category": "component",
       "sourceId": "packages/react-data-table/src/DataTable.css",
-      "line": 1560
+      "line": 1572
     },
     {
-      "id": "packages/react-data-table/src/DataTable.css:1729:5",
+      "id": "packages/react-data-table/src/DataTable.css:1741:5",
       "name": "--chip-height",
       "value": "1.5rem",
       "selector": ".vds-data-table-filter-chip",
@@ -16922,10 +16922,10 @@
       ],
       "category": "component",
       "sourceId": "packages/react-data-table/src/DataTable.css",
-      "line": 1729
+      "line": 1741
     },
     {
-      "id": "packages/react-data-table/src/DataTable.css:1730:5",
+      "id": "packages/react-data-table/src/DataTable.css:1742:5",
       "name": "--chip-padding-inline",
       "value": "var(--vds-space-2, 0.5rem)",
       "selector": ".vds-data-table-filter-chip",
@@ -16934,10 +16934,10 @@
       ],
       "category": "component",
       "sourceId": "packages/react-data-table/src/DataTable.css",
-      "line": 1730
+      "line": 1742
     },
     {
-      "id": "packages/react-data-table/src/DataTable.css:1731:5",
+      "id": "packages/react-data-table/src/DataTable.css:1743:5",
       "name": "--chip-gap",
       "value": "var(--vds-space-1, 0.25rem)",
       "selector": ".vds-data-table-filter-chip",
@@ -16946,10 +16946,10 @@
       ],
       "category": "component",
       "sourceId": "packages/react-data-table/src/DataTable.css",
-      "line": 1731
+      "line": 1743
     },
     {
-      "id": "packages/react-data-table/src/DataTable.css:1732:5",
+      "id": "packages/react-data-table/src/DataTable.css:1744:5",
       "name": "--chip-font-size",
       "value": "var(--vds-text-xs, 0.75rem)",
       "selector": ".vds-data-table-filter-chip",
@@ -16958,10 +16958,10 @@
       ],
       "category": "component",
       "sourceId": "packages/react-data-table/src/DataTable.css",
-      "line": 1732
+      "line": 1744
     },
     {
-      "id": "packages/react-data-table/src/DataTable.css:1733:5",
+      "id": "packages/react-data-table/src/DataTable.css:1745:5",
       "name": "--chip-background",
       "value": "var(--data-table-toolbar-button-bg-hover)",
       "selector": ".vds-data-table-filter-chip",
@@ -16970,10 +16970,10 @@
       ],
       "category": "component",
       "sourceId": "packages/react-data-table/src/DataTable.css",
-      "line": 1733
+      "line": 1745
     },
     {
-      "id": "packages/react-data-table/src/DataTable.css:1734:5",
+      "id": "packages/react-data-table/src/DataTable.css:1746:5",
       "name": "--chip-background-hover",
       "value": "color-mix(\n      in oklch,\n      var(--data-table-toolbar-button-bg-hover),\n      var(--data-table-cell-color) 6%\n    )",
       "selector": ".vds-data-table-filter-chip",
@@ -16982,10 +16982,10 @@
       ],
       "category": "component",
       "sourceId": "packages/react-data-table/src/DataTable.css",
-      "line": 1734
+      "line": 1746
     },
     {
-      "id": "packages/react-data-table/src/DataTable.css:1739:5",
+      "id": "packages/react-data-table/src/DataTable.css:1751:5",
       "name": "--chip-border-color",
       "value": "var(--vds-color-border-muted, var(--vds-color-border, #d1d5db))",
       "selector": ".vds-data-table-filter-chip",
@@ -16994,10 +16994,10 @@
       ],
       "category": "component",
       "sourceId": "packages/react-data-table/src/DataTable.css",
-      "line": 1739
+      "line": 1751
     },
     {
-      "id": "packages/react-data-table/src/DataTable.css:1740:5",
+      "id": "packages/react-data-table/src/DataTable.css:1752:5",
       "name": "--chip-text-color",
       "value": "var(--data-table-cell-color)",
       "selector": ".vds-data-table-filter-chip",
@@ -17006,10 +17006,10 @@
       ],
       "category": "component",
       "sourceId": "packages/react-data-table/src/DataTable.css",
-      "line": 1740
+      "line": 1752
     },
     {
-      "id": "packages/react-data-table/src/DataTable.css:1748:5",
+      "id": "packages/react-data-table/src/DataTable.css:1760:5",
       "name": "--chip-background",
       "value": "var(--chip-background-hover)",
       "selector": ".vds-data-table-filter-chip:hover",
@@ -17018,7 +17018,7 @@
       ],
       "category": "component",
       "sourceId": "packages/react-data-table/src/DataTable.css",
-      "line": 1748
+      "line": 1760
     },
     {
       "id": "packages/react-data-table/src/DataTable.tokens.css:11:5",
@@ -18617,7 +18617,7 @@
       "line": 313
     },
     {
-      "id": "packages/react-date-picker/src/Calendar.css:206:48",
+      "id": "packages/react-date-picker/src/Calendar.css:210:48",
       "name": "--calendar-month-count",
       "value": "1",
       "selector": ".vds-calendar-months[data-month-count=\"1\"]",
@@ -18626,10 +18626,10 @@
       ],
       "category": "component",
       "sourceId": "packages/react-date-picker/src/Calendar.css",
-      "line": 206
+      "line": 210
     },
     {
-      "id": "packages/react-date-picker/src/Calendar.css:207:48",
+      "id": "packages/react-date-picker/src/Calendar.css:211:48",
       "name": "--calendar-month-count",
       "value": "2",
       "selector": ".vds-calendar-months[data-month-count=\"2\"]",
@@ -18638,10 +18638,10 @@
       ],
       "category": "component",
       "sourceId": "packages/react-date-picker/src/Calendar.css",
-      "line": 207
+      "line": 211
     },
     {
-      "id": "packages/react-date-picker/src/Calendar.css:208:48",
+      "id": "packages/react-date-picker/src/Calendar.css:212:48",
       "name": "--calendar-month-count",
       "value": "3",
       "selector": ".vds-calendar-months[data-month-count=\"3\"]",
@@ -18650,10 +18650,10 @@
       ],
       "category": "component",
       "sourceId": "packages/react-date-picker/src/Calendar.css",
-      "line": 208
+      "line": 212
     },
     {
-      "id": "packages/react-date-picker/src/Calendar.css:209:48",
+      "id": "packages/react-date-picker/src/Calendar.css:213:48",
       "name": "--calendar-month-count",
       "value": "4",
       "selector": ".vds-calendar-months[data-month-count=\"4\"]",
@@ -18662,10 +18662,10 @@
       ],
       "category": "component",
       "sourceId": "packages/react-date-picker/src/Calendar.css",
-      "line": 209
+      "line": 213
     },
     {
-      "id": "packages/react-date-picker/src/Calendar.css:285:5",
+      "id": "packages/react-date-picker/src/Calendar.css:289:5",
       "name": "--time-picker-wheel-height",
       "value": "11rem",
       "selector": ".vds-calendar-year-wheel",
@@ -18674,24 +18674,12 @@
       ],
       "category": "component",
       "sourceId": "packages/react-date-picker/src/Calendar.css",
-      "line": 285
-    },
-    {
-      "id": "packages/react-date-picker/src/Calendar.css:286:5",
-      "name": "--time-picker-wheel-item-height",
-      "value": "2.5rem",
-      "selector": ".vds-calendar-year-wheel",
-      "conditions": [
-        "@layer design-system.components"
-      ],
-      "category": "component",
-      "sourceId": "packages/react-date-picker/src/Calendar.css",
-      "line": 286
+      "line": 289
     },
     {
       "id": "packages/react-date-picker/src/Calendar.css:290:5",
-      "name": "--time-picker-surface-inner-radius",
-      "value": "var(--vds-radius-time-picker-inner, 0.5rem)",
+      "name": "--time-picker-wheel-item-height",
+      "value": "2.5rem",
       "selector": ".vds-calendar-year-wheel",
       "conditions": [
         "@layer design-system.components"
@@ -18701,7 +18689,19 @@
       "line": 290
     },
     {
-      "id": "packages/react-date-picker/src/Calendar.css:291:5",
+      "id": "packages/react-date-picker/src/Calendar.css:294:5",
+      "name": "--time-picker-surface-inner-radius",
+      "value": "var(--vds-radius-time-picker-inner, 0.5rem)",
+      "selector": ".vds-calendar-year-wheel",
+      "conditions": [
+        "@layer design-system.components"
+      ],
+      "category": "component",
+      "sourceId": "packages/react-date-picker/src/Calendar.css",
+      "line": 294
+    },
+    {
+      "id": "packages/react-date-picker/src/Calendar.css:295:5",
       "name": "--time-picker-wheel-font-size",
       "value": "var(--vds-text-lg, 1.125rem)",
       "selector": ".vds-calendar-year-wheel",
@@ -18710,10 +18710,10 @@
       ],
       "category": "component",
       "sourceId": "packages/react-date-picker/src/Calendar.css",
-      "line": 291
+      "line": 295
     },
     {
-      "id": "packages/react-date-picker/src/Calendar.css:292:5",
+      "id": "packages/react-date-picker/src/Calendar.css:296:5",
       "name": "--time-picker-wheel-muted-text",
       "value": "var(--vds-color-text-muted, #6b7280)",
       "selector": ".vds-calendar-year-wheel",
@@ -18722,10 +18722,10 @@
       ],
       "category": "component",
       "sourceId": "packages/react-date-picker/src/Calendar.css",
-      "line": 292
+      "line": 296
     },
     {
-      "id": "packages/react-date-picker/src/Calendar.css:293:5",
+      "id": "packages/react-date-picker/src/Calendar.css:297:5",
       "name": "--time-picker-wheel-hover-text",
       "value": "color-mix(\n      in oklab,\n      var(--vds-color-text, #111827) 72%,\n      var(--vds-color-text-muted, #6b7280)\n    )",
       "selector": ".vds-calendar-year-wheel",
@@ -18734,10 +18734,10 @@
       ],
       "category": "component",
       "sourceId": "packages/react-date-picker/src/Calendar.css",
-      "line": 293
+      "line": 297
     },
     {
-      "id": "packages/react-date-picker/src/Calendar.css:298:5",
+      "id": "packages/react-date-picker/src/Calendar.css:302:5",
       "name": "--time-picker-wheel-selected-text",
       "value": "var(--vds-color-text, #111827)",
       "selector": ".vds-calendar-year-wheel",
@@ -18746,10 +18746,10 @@
       ],
       "category": "component",
       "sourceId": "packages/react-date-picker/src/Calendar.css",
-      "line": 298
+      "line": 302
     },
     {
-      "id": "packages/react-date-picker/src/Calendar.css:299:5",
+      "id": "packages/react-date-picker/src/Calendar.css:303:5",
       "name": "--time-picker-wheel-selection-bg",
       "value": "color-mix(\n      in oklab,\n      var(--vds-color-ring, var(--vds-color-primary-9, #6366f1)) 18%,\n      transparent\n    )",
       "selector": ".vds-calendar-year-wheel",
@@ -18758,10 +18758,10 @@
       ],
       "category": "component",
       "sourceId": "packages/react-date-picker/src/Calendar.css",
-      "line": 299
+      "line": 303
     },
     {
-      "id": "packages/react-date-picker/src/Calendar.css:304:5",
+      "id": "packages/react-date-picker/src/Calendar.css:308:5",
       "name": "--vds-year-wheel-height",
       "value": "var(--time-picker-wheel-height)",
       "selector": ".vds-calendar-year-wheel",
@@ -18770,7 +18770,7 @@
       ],
       "category": "component",
       "sourceId": "packages/react-date-picker/src/Calendar.css",
-      "line": 304
+      "line": 308
     },
     {
       "id": "packages/react-date-picker/src/Calendar.tokens.css:11:5",
@@ -19589,35 +19589,9 @@
       "line": 235
     },
     {
-      "id": "packages/react-date-picker/src/DateField.css:641:7",
+      "id": "packages/react-date-picker/src/DateField.css:643:7",
       "name": "--dialog-width",
       "value": "100vw",
-      "selector": ".vds-dialog-content.vds-picker-mobile-surface.vds-picker-mobile-dialog",
-      "conditions": [
-        "@layer design-system.components",
-        "@media (max-width: 42rem)"
-      ],
-      "category": "component",
-      "sourceId": "packages/react-date-picker/src/DateField.css",
-      "line": 641
-    },
-    {
-      "id": "packages/react-date-picker/src/DateField.css:642:7",
-      "name": "--dialog-max-width",
-      "value": "100vw",
-      "selector": ".vds-dialog-content.vds-picker-mobile-surface.vds-picker-mobile-dialog",
-      "conditions": [
-        "@layer design-system.components",
-        "@media (max-width: 42rem)"
-      ],
-      "category": "component",
-      "sourceId": "packages/react-date-picker/src/DateField.css",
-      "line": 642
-    },
-    {
-      "id": "packages/react-date-picker/src/DateField.css:643:7",
-      "name": "--dialog-max-height",
-      "value": "100dvh",
       "selector": ".vds-dialog-content.vds-picker-mobile-surface.vds-picker-mobile-dialog",
       "conditions": [
         "@layer design-system.components",
@@ -19628,35 +19602,35 @@
       "line": 643
     },
     {
-      "id": "packages/react-date-picker/src/DateField.css:660:7",
-      "name": "--time-picker-wheel-height",
-      "value": "11.5rem",
-      "selector": ".vds-time-picker-wheels",
+      "id": "packages/react-date-picker/src/DateField.css:644:7",
+      "name": "--dialog-max-width",
+      "value": "100vw",
+      "selector": ".vds-dialog-content.vds-picker-mobile-surface.vds-picker-mobile-dialog",
       "conditions": [
         "@layer design-system.components",
         "@media (max-width: 42rem)"
       ],
       "category": "component",
       "sourceId": "packages/react-date-picker/src/DateField.css",
-      "line": 660
+      "line": 644
     },
     {
-      "id": "packages/react-date-picker/src/DateField.css:661:7",
-      "name": "--time-picker-wheel-item-height",
-      "value": "2.75rem",
-      "selector": ".vds-time-picker-wheels",
+      "id": "packages/react-date-picker/src/DateField.css:645:7",
+      "name": "--dialog-max-height",
+      "value": "100dvh",
+      "selector": ".vds-dialog-content.vds-picker-mobile-surface.vds-picker-mobile-dialog",
       "conditions": [
         "@layer design-system.components",
         "@media (max-width: 42rem)"
       ],
       "category": "component",
       "sourceId": "packages/react-date-picker/src/DateField.css",
-      "line": 661
+      "line": 645
     },
     {
       "id": "packages/react-date-picker/src/DateField.css:662:7",
-      "name": "--time-picker-wheel-font-size",
-      "value": "var(--vds-text-xl, 1.25rem)",
+      "name": "--time-picker-wheel-height",
+      "value": "11.5rem",
       "selector": ".vds-time-picker-wheels",
       "conditions": [
         "@layer design-system.components",
@@ -19667,7 +19641,33 @@
       "line": 662
     },
     {
-      "id": "packages/react-date-picker/src/DateField.css:677:7",
+      "id": "packages/react-date-picker/src/DateField.css:663:7",
+      "name": "--time-picker-wheel-item-height",
+      "value": "2.75rem",
+      "selector": ".vds-time-picker-wheels",
+      "conditions": [
+        "@layer design-system.components",
+        "@media (max-width: 42rem)"
+      ],
+      "category": "component",
+      "sourceId": "packages/react-date-picker/src/DateField.css",
+      "line": 663
+    },
+    {
+      "id": "packages/react-date-picker/src/DateField.css:664:7",
+      "name": "--time-picker-wheel-font-size",
+      "value": "var(--vds-text-xl, 1.25rem)",
+      "selector": ".vds-time-picker-wheels",
+      "conditions": [
+        "@layer design-system.components",
+        "@media (max-width: 42rem)"
+      ],
+      "category": "component",
+      "sourceId": "packages/react-date-picker/src/DateField.css",
+      "line": 664
+    },
+    {
+      "id": "packages/react-date-picker/src/DateField.css:679:7",
       "name": "--time-picker-wheel-height",
       "value": "10rem",
       "selector": ".vds-time-picker-wheels",
@@ -19677,10 +19677,10 @@
       ],
       "category": "component",
       "sourceId": "packages/react-date-picker/src/DateField.css",
-      "line": 677
+      "line": 679
     },
     {
-      "id": "packages/react-date-picker/src/DateField.css:678:7",
+      "id": "packages/react-date-picker/src/DateField.css:680:7",
       "name": "--time-picker-wheel-font-size",
       "value": "var(--vds-text-lg, 1.125rem)",
       "selector": ".vds-time-picker-wheels",
@@ -19690,7 +19690,7 @@
       ],
       "category": "component",
       "sourceId": "packages/react-date-picker/src/DateField.css",
-      "line": 678
+      "line": 680
     },
     {
       "id": "packages/react-date-picker/src/DateField.tokens.css:15:5",
@@ -23985,8 +23985,8 @@
     },
     {
       "id": "packages/react-editor/src/Editor.css:343:7",
-      "name": "--select-content-border-color",
-      "value": "var(--vds-editor-border-soft)",
+      "name": "--select-content-radius",
+      "value": "var(--vds-radius-select-content)",
       "selector": ".vds-editor-toolbar-select-content",
       "conditions": [
         "@layer design-system.components"
@@ -23996,33 +23996,33 @@
       "line": 343
     },
     {
-      "id": "packages/react-editor/src/Editor.css:344:7",
-      "name": "--select-content-shadow",
-      "value": "var(--vds-editor-shadow-lg)",
-      "selector": ".vds-editor-toolbar-select-content",
+      "id": "packages/react-editor/src/Editor.css:347:7",
+      "name": "--select-item-padding-inline",
+      "value": "var(--vds-space-2, 0.5rem)",
+      "selector": ".vds-editor-toolbar-select-item",
       "conditions": [
         "@layer design-system.components"
       ],
       "category": "component",
       "sourceId": "packages/react-editor/src/Editor.css",
-      "line": 344
+      "line": 347
     },
     {
-      "id": "packages/react-editor/src/Editor.css:345:7",
-      "name": "--select-content-radius",
-      "value": "var(--vds-radius-select-content)",
-      "selector": ".vds-editor-toolbar-select-content",
+      "id": "packages/react-editor/src/Editor.css:348:7",
+      "name": "--select-item-padding-block",
+      "value": "var(--vds-space-1-5, 0.375rem)",
+      "selector": ".vds-editor-toolbar-select-item",
       "conditions": [
         "@layer design-system.components"
       ],
       "category": "component",
       "sourceId": "packages/react-editor/src/Editor.css",
-      "line": 345
+      "line": 348
     },
     {
       "id": "packages/react-editor/src/Editor.css:349:7",
-      "name": "--select-item-padding-inline",
-      "value": "var(--vds-space-2, 0.5rem)",
+      "name": "--select-item-radius",
+      "value": "var(--vds-radius-action, var(--vds-radius-element))",
       "selector": ".vds-editor-toolbar-select-item",
       "conditions": [
         "@layer design-system.components"
@@ -24032,31 +24032,7 @@
       "line": 349
     },
     {
-      "id": "packages/react-editor/src/Editor.css:350:7",
-      "name": "--select-item-padding-block",
-      "value": "var(--vds-space-1-5, 0.375rem)",
-      "selector": ".vds-editor-toolbar-select-item",
-      "conditions": [
-        "@layer design-system.components"
-      ],
-      "category": "component",
-      "sourceId": "packages/react-editor/src/Editor.css",
-      "line": 350
-    },
-    {
-      "id": "packages/react-editor/src/Editor.css:351:7",
-      "name": "--select-item-radius",
-      "value": "var(--vds-radius-action, var(--vds-radius-element))",
-      "selector": ".vds-editor-toolbar-select-item",
-      "conditions": [
-        "@layer design-system.components"
-      ],
-      "category": "component",
-      "sourceId": "packages/react-editor/src/Editor.css",
-      "line": 351
-    },
-    {
-      "id": "packages/react-editor/src/Editor.css:385:5",
+      "id": "packages/react-editor/src/Editor.css:383:5",
       "name": "--input-height",
       "value": "2rem",
       "selector": ".vds-editor-toolbar-link-input",
@@ -24065,12 +24041,24 @@
       ],
       "category": "component",
       "sourceId": "packages/react-editor/src/Editor.css",
-      "line": 385
+      "line": 383
+    },
+    {
+      "id": "packages/react-editor/src/Editor.css:384:5",
+      "name": "--input-font-size",
+      "value": "var(--vds-text-xs, 0.75rem)",
+      "selector": ".vds-editor-toolbar-link-input",
+      "conditions": [
+        "@layer design-system.components"
+      ],
+      "category": "component",
+      "sourceId": "packages/react-editor/src/Editor.css",
+      "line": 384
     },
     {
       "id": "packages/react-editor/src/Editor.css:386:5",
-      "name": "--input-font-size",
-      "value": "var(--vds-text-xs, 0.75rem)",
+      "name": "--input-radius",
+      "value": "max(0px, calc(var(--vds-editor-toolbar-radius) - 1px))",
       "selector": ".vds-editor-toolbar-link-input",
       "conditions": [
         "@layer design-system.components"
@@ -24080,21 +24068,33 @@
       "line": 386
     },
     {
-      "id": "packages/react-editor/src/Editor.css:388:5",
-      "name": "--input-radius",
-      "value": "max(0px, calc(var(--vds-editor-toolbar-radius) - 1px))",
-      "selector": ".vds-editor-toolbar-link-input",
+      "id": "packages/react-editor/src/Editor.css:402:5",
+      "name": "--button-height",
+      "value": "2rem",
+      "selector": ".vds-editor-toolbar-text-button",
       "conditions": [
         "@layer design-system.components"
       ],
       "category": "component",
       "sourceId": "packages/react-editor/src/Editor.css",
-      "line": 388
+      "line": 402
+    },
+    {
+      "id": "packages/react-editor/src/Editor.css:403:5",
+      "name": "--button-padding-inline",
+      "value": "var(--vds-space-2, 0.5rem)",
+      "selector": ".vds-editor-toolbar-text-button",
+      "conditions": [
+        "@layer design-system.components"
+      ],
+      "category": "component",
+      "sourceId": "packages/react-editor/src/Editor.css",
+      "line": 403
     },
     {
       "id": "packages/react-editor/src/Editor.css:404:5",
-      "name": "--button-height",
-      "value": "2rem",
+      "name": "--button-radius",
+      "value": "var(--vds-editor-radius-control-sm, var(--vds-editor-toolbar-radius))",
       "selector": ".vds-editor-toolbar-text-button",
       "conditions": [
         "@layer design-system.components"
@@ -24105,8 +24105,8 @@
     },
     {
       "id": "packages/react-editor/src/Editor.css:405:5",
-      "name": "--button-padding-inline",
-      "value": "var(--vds-space-2, 0.5rem)",
+      "name": "--button-gap",
+      "value": "var(--vds-space-1, 0.25rem)",
       "selector": ".vds-editor-toolbar-text-button",
       "conditions": [
         "@layer design-system.components"
@@ -24116,33 +24116,33 @@
       "line": 405
     },
     {
-      "id": "packages/react-editor/src/Editor.css:406:5",
-      "name": "--button-radius",
-      "value": "var(--vds-editor-radius-control-sm, var(--vds-editor-toolbar-radius))",
-      "selector": ".vds-editor-toolbar-text-button",
+      "id": "packages/react-editor/src/Editor.css:424:5",
+      "name": "--button-height",
+      "value": "2.25rem",
+      "selector": ".vds-editor-insert-trigger",
       "conditions": [
         "@layer design-system.components"
       ],
       "category": "component",
       "sourceId": "packages/react-editor/src/Editor.css",
-      "line": 406
+      "line": 424
     },
     {
-      "id": "packages/react-editor/src/Editor.css:407:5",
-      "name": "--button-gap",
-      "value": "var(--vds-space-1, 0.25rem)",
-      "selector": ".vds-editor-toolbar-text-button",
+      "id": "packages/react-editor/src/Editor.css:425:5",
+      "name": "--button-padding-inline",
+      "value": "var(--vds-space-3, 0.75rem)",
+      "selector": ".vds-editor-insert-trigger",
       "conditions": [
         "@layer design-system.components"
       ],
       "category": "component",
       "sourceId": "packages/react-editor/src/Editor.css",
-      "line": 407
+      "line": 425
     },
     {
       "id": "packages/react-editor/src/Editor.css:426:5",
-      "name": "--button-height",
-      "value": "2.25rem",
+      "name": "--button-radius",
+      "value": "var(--vds-editor-radius-control, var(--vds-editor-toolbar-radius))",
       "selector": ".vds-editor-insert-trigger",
       "conditions": [
         "@layer design-system.components"
@@ -24153,8 +24153,8 @@
     },
     {
       "id": "packages/react-editor/src/Editor.css:427:5",
-      "name": "--button-padding-inline",
-      "value": "var(--vds-space-3, 0.75rem)",
+      "name": "--button-bg",
+      "value": "var(--vds-editor-insert-accent-bg)",
       "selector": ".vds-editor-insert-trigger",
       "conditions": [
         "@layer design-system.components"
@@ -24165,8 +24165,8 @@
     },
     {
       "id": "packages/react-editor/src/Editor.css:428:5",
-      "name": "--button-radius",
-      "value": "var(--vds-editor-radius-control, var(--vds-editor-toolbar-radius))",
+      "name": "--button-bg-hover",
+      "value": "var(--vds-editor-insert-accent-bg-hover)",
       "selector": ".vds-editor-insert-trigger",
       "conditions": [
         "@layer design-system.components"
@@ -24177,8 +24177,8 @@
     },
     {
       "id": "packages/react-editor/src/Editor.css:429:5",
-      "name": "--button-bg",
-      "value": "var(--vds-editor-insert-accent-bg)",
+      "name": "--button-bg-active",
+      "value": "color-mix(\n      in oklch,\n      var(--vds-color-primary-solid, #2563eb) 48%,\n      var(--vds-editor-bg)\n    )",
       "selector": ".vds-editor-insert-trigger",
       "conditions": [
         "@layer design-system.components"
@@ -24188,32 +24188,32 @@
       "line": 429
     },
     {
-      "id": "packages/react-editor/src/Editor.css:430:5",
-      "name": "--button-bg-hover",
-      "value": "var(--vds-editor-insert-accent-bg-hover)",
+      "id": "packages/react-editor/src/Editor.css:434:5",
+      "name": "--button-text",
+      "value": "var(--vds-editor-insert-accent-fg)",
       "selector": ".vds-editor-insert-trigger",
       "conditions": [
         "@layer design-system.components"
       ],
       "category": "component",
       "sourceId": "packages/react-editor/src/Editor.css",
-      "line": 430
+      "line": 434
     },
     {
-      "id": "packages/react-editor/src/Editor.css:431:5",
-      "name": "--button-bg-active",
-      "value": "color-mix(\n      in oklch,\n      var(--vds-color-primary-solid, #2563eb) 48%,\n      var(--vds-editor-bg)\n    )",
+      "id": "packages/react-editor/src/Editor.css:435:5",
+      "name": "--button-text-hover",
+      "value": "var(--vds-editor-insert-accent-fg)",
       "selector": ".vds-editor-insert-trigger",
       "conditions": [
         "@layer design-system.components"
       ],
       "category": "component",
       "sourceId": "packages/react-editor/src/Editor.css",
-      "line": 431
+      "line": 435
     },
     {
       "id": "packages/react-editor/src/Editor.css:436:5",
-      "name": "--button-text",
+      "name": "--button-text-active",
       "value": "var(--vds-editor-insert-accent-fg)",
       "selector": ".vds-editor-insert-trigger",
       "conditions": [
@@ -24225,8 +24225,8 @@
     },
     {
       "id": "packages/react-editor/src/Editor.css:437:5",
-      "name": "--button-text-hover",
-      "value": "var(--vds-editor-insert-accent-fg)",
+      "name": "--button-border",
+      "value": "var(--vds-editor-insert-accent-border)",
       "selector": ".vds-editor-insert-trigger",
       "conditions": [
         "@layer design-system.components"
@@ -24237,8 +24237,8 @@
     },
     {
       "id": "packages/react-editor/src/Editor.css:438:5",
-      "name": "--button-text-active",
-      "value": "var(--vds-editor-insert-accent-fg)",
+      "name": "--button-border-hover",
+      "value": "var(--vds-editor-insert-accent-border)",
       "selector": ".vds-editor-insert-trigger",
       "conditions": [
         "@layer design-system.components"
@@ -24249,7 +24249,7 @@
     },
     {
       "id": "packages/react-editor/src/Editor.css:439:5",
-      "name": "--button-border",
+      "name": "--button-border-active",
       "value": "var(--vds-editor-insert-accent-border)",
       "selector": ".vds-editor-insert-trigger",
       "conditions": [
@@ -24261,8 +24261,8 @@
     },
     {
       "id": "packages/react-editor/src/Editor.css:440:5",
-      "name": "--button-border-hover",
-      "value": "var(--vds-editor-insert-accent-border)",
+      "name": "--button-color-bg",
+      "value": "var(--vds-editor-insert-accent-bg)",
       "selector": ".vds-editor-insert-trigger",
       "conditions": [
         "@layer design-system.components"
@@ -24273,8 +24273,8 @@
     },
     {
       "id": "packages/react-editor/src/Editor.css:441:5",
-      "name": "--button-border-active",
-      "value": "var(--vds-editor-insert-accent-border)",
+      "name": "--button-color-bg-hover",
+      "value": "var(--vds-editor-insert-accent-bg-hover)",
       "selector": ".vds-editor-insert-trigger",
       "conditions": [
         "@layer design-system.components"
@@ -24285,8 +24285,8 @@
     },
     {
       "id": "packages/react-editor/src/Editor.css:442:5",
-      "name": "--button-color-bg",
-      "value": "var(--vds-editor-insert-accent-bg)",
+      "name": "--button-color-bg-active",
+      "value": "color-mix(\n      in oklch,\n      var(--vds-color-primary-solid, #2563eb) 48%,\n      var(--vds-editor-bg)\n    )",
       "selector": ".vds-editor-insert-trigger",
       "conditions": [
         "@layer design-system.components"
@@ -24296,33 +24296,33 @@
       "line": 442
     },
     {
-      "id": "packages/react-editor/src/Editor.css:443:5",
-      "name": "--button-color-bg-hover",
-      "value": "var(--vds-editor-insert-accent-bg-hover)",
+      "id": "packages/react-editor/src/Editor.css:447:5",
+      "name": "--button-color-text",
+      "value": "var(--vds-editor-insert-accent-fg)",
       "selector": ".vds-editor-insert-trigger",
       "conditions": [
         "@layer design-system.components"
       ],
       "category": "component",
       "sourceId": "packages/react-editor/src/Editor.css",
-      "line": 443
+      "line": 447
     },
     {
-      "id": "packages/react-editor/src/Editor.css:444:5",
-      "name": "--button-color-bg-active",
-      "value": "color-mix(\n      in oklch,\n      var(--vds-color-primary-solid, #2563eb) 48%,\n      var(--vds-editor-bg)\n    )",
+      "id": "packages/react-editor/src/Editor.css:448:5",
+      "name": "--button-color-text-hover",
+      "value": "var(--vds-editor-insert-accent-fg)",
       "selector": ".vds-editor-insert-trigger",
       "conditions": [
         "@layer design-system.components"
       ],
       "category": "component",
       "sourceId": "packages/react-editor/src/Editor.css",
-      "line": 444
+      "line": 448
     },
     {
       "id": "packages/react-editor/src/Editor.css:449:5",
-      "name": "--button-color-text",
-      "value": "var(--vds-editor-insert-accent-fg)",
+      "name": "--button-color-border",
+      "value": "var(--vds-editor-insert-accent-border)",
       "selector": ".vds-editor-insert-trigger",
       "conditions": [
         "@layer design-system.components"
@@ -24332,31 +24332,7 @@
       "line": 449
     },
     {
-      "id": "packages/react-editor/src/Editor.css:450:5",
-      "name": "--button-color-text-hover",
-      "value": "var(--vds-editor-insert-accent-fg)",
-      "selector": ".vds-editor-insert-trigger",
-      "conditions": [
-        "@layer design-system.components"
-      ],
-      "category": "component",
-      "sourceId": "packages/react-editor/src/Editor.css",
-      "line": 450
-    },
-    {
-      "id": "packages/react-editor/src/Editor.css:451:5",
-      "name": "--button-color-border",
-      "value": "var(--vds-editor-insert-accent-border)",
-      "selector": ".vds-editor-insert-trigger",
-      "conditions": [
-        "@layer design-system.components"
-      ],
-      "category": "component",
-      "sourceId": "packages/react-editor/src/Editor.css",
-      "line": 451
-    },
-    {
-      "id": "packages/react-editor/src/Editor.css:468:5",
+      "id": "packages/react-editor/src/Editor.css:466:5",
       "name": "--button-height",
       "value": "1.5rem",
       "selector": ".vds-editor-insert-trigger-compact",
@@ -24365,10 +24341,10 @@
       ],
       "category": "component",
       "sourceId": "packages/react-editor/src/Editor.css",
-      "line": 468
+      "line": 466
     },
     {
-      "id": "packages/react-editor/src/Editor.css:469:5",
+      "id": "packages/react-editor/src/Editor.css:467:5",
       "name": "--button-padding-inline",
       "value": "0",
       "selector": ".vds-editor-insert-trigger-compact",
@@ -24377,12 +24353,36 @@
       ],
       "category": "component",
       "sourceId": "packages/react-editor/src/Editor.css",
-      "line": 469
+      "line": 467
+    },
+    {
+      "id": "packages/react-editor/src/Editor.css:481:5",
+      "name": "--vds-editor-mode-list-padding",
+      "value": "var(--vds-space-1, 0.25rem)",
+      "selector": ".vds-editor-mode-list",
+      "conditions": [
+        "@layer design-system.components"
+      ],
+      "category": "component",
+      "sourceId": "packages/react-editor/src/Editor.css",
+      "line": 481
+    },
+    {
+      "id": "packages/react-editor/src/Editor.css:482:5",
+      "name": "--tabs-list-bg",
+      "value": "color-mix(in oklch, var(--vds-editor-bg) 92%, transparent)",
+      "selector": ".vds-editor-mode-list",
+      "conditions": [
+        "@layer design-system.components"
+      ],
+      "category": "component",
+      "sourceId": "packages/react-editor/src/Editor.css",
+      "line": 482
     },
     {
       "id": "packages/react-editor/src/Editor.css:483:5",
-      "name": "--vds-editor-mode-list-padding",
-      "value": "var(--vds-space-1, 0.25rem)",
+      "name": "--tabs-list-radius",
+      "value": "var(--vds-editor-toolbar-radius)",
       "selector": ".vds-editor-mode-list",
       "conditions": [
         "@layer design-system.components"
@@ -24393,8 +24393,8 @@
     },
     {
       "id": "packages/react-editor/src/Editor.css:484:5",
-      "name": "--tabs-list-bg",
-      "value": "color-mix(in oklch, var(--vds-editor-bg) 92%, transparent)",
+      "name": "--tabs-list-padding-inline",
+      "value": "var(--vds-editor-mode-list-padding)",
       "selector": ".vds-editor-mode-list",
       "conditions": [
         "@layer design-system.components"
@@ -24405,8 +24405,8 @@
     },
     {
       "id": "packages/react-editor/src/Editor.css:485:5",
-      "name": "--tabs-list-radius",
-      "value": "var(--vds-editor-toolbar-radius)",
+      "name": "--tabs-list-padding-block",
+      "value": "var(--vds-editor-mode-list-padding)",
       "selector": ".vds-editor-mode-list",
       "conditions": [
         "@layer design-system.components"
@@ -24417,8 +24417,8 @@
     },
     {
       "id": "packages/react-editor/src/Editor.css:486:5",
-      "name": "--tabs-list-padding-inline",
-      "value": "var(--vds-editor-mode-list-padding)",
+      "name": "--tabs-indicator-color",
+      "value": "var(--vds-editor-bg)",
       "selector": ".vds-editor-mode-list",
       "conditions": [
         "@layer design-system.components"
@@ -24429,8 +24429,8 @@
     },
     {
       "id": "packages/react-editor/src/Editor.css:487:5",
-      "name": "--tabs-list-padding-block",
-      "value": "var(--vds-editor-mode-list-padding)",
+      "name": "--tabs-indicator-radius",
+      "value": "max(0px, calc(\n      var(--vds-editor-toolbar-radius) - var(--vds-editor-mode-list-padding)\n    ))",
       "selector": ".vds-editor-mode-list",
       "conditions": [
         "@layer design-system.components"
@@ -24440,33 +24440,33 @@
       "line": 487
     },
     {
-      "id": "packages/react-editor/src/Editor.css:488:5",
-      "name": "--tabs-indicator-color",
-      "value": "var(--vds-editor-bg)",
+      "id": "packages/react-editor/src/Editor.css:490:5",
+      "name": "--tabs-trigger-height",
+      "value": "2rem",
       "selector": ".vds-editor-mode-list",
       "conditions": [
         "@layer design-system.components"
       ],
       "category": "component",
       "sourceId": "packages/react-editor/src/Editor.css",
-      "line": 488
+      "line": 490
     },
     {
-      "id": "packages/react-editor/src/Editor.css:489:5",
-      "name": "--tabs-indicator-radius",
-      "value": "max(0px, calc(\n      var(--vds-editor-toolbar-radius) - var(--vds-editor-mode-list-padding)\n    ))",
+      "id": "packages/react-editor/src/Editor.css:491:5",
+      "name": "--tabs-trigger-padding-inline",
+      "value": "var(--vds-space-2-5, 0.625rem)",
       "selector": ".vds-editor-mode-list",
       "conditions": [
         "@layer design-system.components"
       ],
       "category": "component",
       "sourceId": "packages/react-editor/src/Editor.css",
-      "line": 489
+      "line": 491
     },
     {
       "id": "packages/react-editor/src/Editor.css:492:5",
-      "name": "--tabs-trigger-height",
-      "value": "2rem",
+      "name": "--tabs-trigger-radius",
+      "value": "max(0px, calc(\n      var(--vds-editor-toolbar-radius) - var(--vds-editor-mode-list-padding)\n    ))",
       "selector": ".vds-editor-mode-list",
       "conditions": [
         "@layer design-system.components"
@@ -24476,33 +24476,33 @@
       "line": 492
     },
     {
-      "id": "packages/react-editor/src/Editor.css:493:5",
-      "name": "--tabs-trigger-padding-inline",
-      "value": "var(--vds-space-2-5, 0.625rem)",
+      "id": "packages/react-editor/src/Editor.css:495:5",
+      "name": "--tabs-trigger-bg-hover",
+      "value": "transparent",
       "selector": ".vds-editor-mode-list",
       "conditions": [
         "@layer design-system.components"
       ],
       "category": "component",
       "sourceId": "packages/react-editor/src/Editor.css",
-      "line": 493
+      "line": 495
     },
     {
-      "id": "packages/react-editor/src/Editor.css:494:5",
-      "name": "--tabs-trigger-radius",
-      "value": "max(0px, calc(\n      var(--vds-editor-toolbar-radius) - var(--vds-editor-mode-list-padding)\n    ))",
+      "id": "packages/react-editor/src/Editor.css:496:5",
+      "name": "--tabs-trigger-bg-active",
+      "value": "var(--vds-editor-bg)",
       "selector": ".vds-editor-mode-list",
       "conditions": [
         "@layer design-system.components"
       ],
       "category": "component",
       "sourceId": "packages/react-editor/src/Editor.css",
-      "line": 494
+      "line": 496
     },
     {
       "id": "packages/react-editor/src/Editor.css:497:5",
-      "name": "--tabs-trigger-bg-hover",
-      "value": "transparent",
+      "name": "--tabs-trigger-color-active",
+      "value": "var(--vds-editor-text)",
       "selector": ".vds-editor-mode-list",
       "conditions": [
         "@layer design-system.components"
@@ -24513,8 +24513,8 @@
     },
     {
       "id": "packages/react-editor/src/Editor.css:498:5",
-      "name": "--tabs-trigger-bg-active",
-      "value": "var(--vds-editor-bg)",
+      "name": "--tabs-trigger-color",
+      "value": "var(--vds-editor-text-muted)",
       "selector": ".vds-editor-mode-list",
       "conditions": [
         "@layer design-system.components"
@@ -24525,7 +24525,7 @@
     },
     {
       "id": "packages/react-editor/src/Editor.css:499:5",
-      "name": "--tabs-trigger-color-active",
+      "name": "--tabs-trigger-color-hover",
       "value": "var(--vds-editor-text)",
       "selector": ".vds-editor-mode-list",
       "conditions": [
@@ -24537,8 +24537,8 @@
     },
     {
       "id": "packages/react-editor/src/Editor.css:500:5",
-      "name": "--tabs-trigger-color",
-      "value": "var(--vds-editor-text-muted)",
+      "name": "--tabs-trigger-shadow-active",
+      "value": "0 8px 20px -18px color-mix(\n      in oklch,\n      black 28%,\n      transparent\n    )",
       "selector": ".vds-editor-mode-list",
       "conditions": [
         "@layer design-system.components"
@@ -24548,33 +24548,33 @@
       "line": 500
     },
     {
-      "id": "packages/react-editor/src/Editor.css:501:5",
-      "name": "--tabs-trigger-color-hover",
-      "value": "var(--vds-editor-text)",
-      "selector": ".vds-editor-mode-list",
+      "id": "packages/react-editor/src/Editor.css:515:5",
+      "name": "--vds-editor-border",
+      "value": "var(--vds-color-border, #d4d4d8)",
+      "selector": ".vds-editor-dropdown,\n  .vds-editor-menu,\n  .vds-editor-insert-menu,\n  .vds-editor-color-panel",
       "conditions": [
         "@layer design-system.components"
       ],
       "category": "component",
       "sourceId": "packages/react-editor/src/Editor.css",
-      "line": 501
+      "line": 515
     },
     {
-      "id": "packages/react-editor/src/Editor.css:502:5",
-      "name": "--tabs-trigger-shadow-active",
-      "value": "0 8px 20px -18px color-mix(\n      in oklch,\n      black 28%,\n      transparent\n    )",
-      "selector": ".vds-editor-mode-list",
+      "id": "packages/react-editor/src/Editor.css:516:5",
+      "name": "--vds-editor-border-strong",
+      "value": "var(--vds-color-border-strong, #a1a1aa)",
+      "selector": ".vds-editor-dropdown,\n  .vds-editor-menu,\n  .vds-editor-insert-menu,\n  .vds-editor-color-panel",
       "conditions": [
         "@layer design-system.components"
       ],
       "category": "component",
       "sourceId": "packages/react-editor/src/Editor.css",
-      "line": 502
+      "line": 516
     },
     {
       "id": "packages/react-editor/src/Editor.css:517:5",
-      "name": "--vds-editor-border",
-      "value": "var(--vds-color-border, #d4d4d8)",
+      "name": "--vds-editor-bg",
+      "value": "var(--vds-field-bg, var(--vds-color-surface, #ffffff))",
       "selector": ".vds-editor-dropdown,\n  .vds-editor-menu,\n  .vds-editor-insert-menu,\n  .vds-editor-color-panel",
       "conditions": [
         "@layer design-system.components"
@@ -24585,8 +24585,8 @@
     },
     {
       "id": "packages/react-editor/src/Editor.css:518:5",
-      "name": "--vds-editor-border-strong",
-      "value": "var(--vds-color-border-strong, #a1a1aa)",
+      "name": "--vds-editor-bg-muted",
+      "value": "var(--vds-color-surface-raised, #f5f7fb)",
       "selector": ".vds-editor-dropdown,\n  .vds-editor-menu,\n  .vds-editor-insert-menu,\n  .vds-editor-color-panel",
       "conditions": [
         "@layer design-system.components"
@@ -24597,8 +24597,8 @@
     },
     {
       "id": "packages/react-editor/src/Editor.css:519:5",
-      "name": "--vds-editor-bg",
-      "value": "var(--vds-field-bg, var(--vds-color-surface, #ffffff))",
+      "name": "--vds-editor-text",
+      "value": "var(--vds-color-text, #111827)",
       "selector": ".vds-editor-dropdown,\n  .vds-editor-menu,\n  .vds-editor-insert-menu,\n  .vds-editor-color-panel",
       "conditions": [
         "@layer design-system.components"
@@ -24609,8 +24609,8 @@
     },
     {
       "id": "packages/react-editor/src/Editor.css:520:5",
-      "name": "--vds-editor-bg-muted",
-      "value": "var(--vds-color-surface-raised, #f5f7fb)",
+      "name": "--vds-editor-text-muted",
+      "value": "var(--vds-color-text-muted, #475569)",
       "selector": ".vds-editor-dropdown,\n  .vds-editor-menu,\n  .vds-editor-insert-menu,\n  .vds-editor-color-panel",
       "conditions": [
         "@layer design-system.components"
@@ -24621,8 +24621,8 @@
     },
     {
       "id": "packages/react-editor/src/Editor.css:521:5",
-      "name": "--vds-editor-text",
-      "value": "var(--vds-color-text, #111827)",
+      "name": "--vds-editor-text-subtle",
+      "value": "var(--vds-color-text-subtle, #64748b)",
       "selector": ".vds-editor-dropdown,\n  .vds-editor-menu,\n  .vds-editor-insert-menu,\n  .vds-editor-color-panel",
       "conditions": [
         "@layer design-system.components"
@@ -24633,8 +24633,8 @@
     },
     {
       "id": "packages/react-editor/src/Editor.css:522:5",
-      "name": "--vds-editor-text-muted",
-      "value": "var(--vds-color-text-muted, #475569)",
+      "name": "--vds-editor-toolbar-button-fg-active",
+      "value": "var(--vds-color-primary-text, #1d4ed8)",
       "selector": ".vds-editor-dropdown,\n  .vds-editor-menu,\n  .vds-editor-insert-menu,\n  .vds-editor-color-panel",
       "conditions": [
         "@layer design-system.components"
@@ -24645,8 +24645,8 @@
     },
     {
       "id": "packages/react-editor/src/Editor.css:523:5",
-      "name": "--vds-editor-text-subtle",
-      "value": "var(--vds-color-text-subtle, #64748b)",
+      "name": "--vds-editor-panel-bg",
+      "value": "color-mix(\n      in oklch,\n      var(--vds-editor-bg) 96%,\n      var(--vds-editor-bg-muted)\n    )",
       "selector": ".vds-editor-dropdown,\n  .vds-editor-menu,\n  .vds-editor-insert-menu,\n  .vds-editor-color-panel",
       "conditions": [
         "@layer design-system.components"
@@ -24656,31 +24656,7 @@
       "line": 523
     },
     {
-      "id": "packages/react-editor/src/Editor.css:524:5",
-      "name": "--vds-editor-toolbar-button-fg-active",
-      "value": "var(--vds-color-primary-text, #1d4ed8)",
-      "selector": ".vds-editor-dropdown,\n  .vds-editor-menu,\n  .vds-editor-insert-menu,\n  .vds-editor-color-panel",
-      "conditions": [
-        "@layer design-system.components"
-      ],
-      "category": "component",
-      "sourceId": "packages/react-editor/src/Editor.css",
-      "line": 524
-    },
-    {
-      "id": "packages/react-editor/src/Editor.css:525:5",
-      "name": "--vds-editor-panel-bg",
-      "value": "color-mix(\n      in oklch,\n      var(--vds-editor-bg) 96%,\n      var(--vds-editor-bg-muted)\n    )",
-      "selector": ".vds-editor-dropdown,\n  .vds-editor-menu,\n  .vds-editor-insert-menu,\n  .vds-editor-color-panel",
-      "conditions": [
-        "@layer design-system.components"
-      ],
-      "category": "component",
-      "sourceId": "packages/react-editor/src/Editor.css",
-      "line": 525
-    },
-    {
-      "id": "packages/react-editor/src/Editor.css:633:5",
+      "id": "packages/react-editor/src/Editor.css:631:5",
       "name": "--button-padding-inline",
       "value": "0",
       "selector": ".vds-editor-table-builder-stepper-button",
@@ -24689,12 +24665,36 @@
       ],
       "category": "component",
       "sourceId": "packages/react-editor/src/Editor.css",
-      "line": 633
+      "line": 631
+    },
+    {
+      "id": "packages/react-editor/src/Editor.css:836:5",
+      "name": "--button-height",
+      "value": "auto",
+      "selector": ".vds-editor-insert-option",
+      "conditions": [
+        "@layer design-system.components"
+      ],
+      "category": "component",
+      "sourceId": "packages/react-editor/src/Editor.css",
+      "line": 836
+    },
+    {
+      "id": "packages/react-editor/src/Editor.css:837:5",
+      "name": "--button-padding-inline",
+      "value": "var(--vds-space-2, 0.5rem)",
+      "selector": ".vds-editor-insert-option",
+      "conditions": [
+        "@layer design-system.components"
+      ],
+      "category": "component",
+      "sourceId": "packages/react-editor/src/Editor.css",
+      "line": 837
     },
     {
       "id": "packages/react-editor/src/Editor.css:838:5",
-      "name": "--button-height",
-      "value": "auto",
+      "name": "--button-padding-block",
+      "value": "var(--vds-space-2, 0.5rem)",
       "selector": ".vds-editor-insert-option",
       "conditions": [
         "@layer design-system.components"
@@ -24705,8 +24705,8 @@
     },
     {
       "id": "packages/react-editor/src/Editor.css:839:5",
-      "name": "--button-padding-inline",
-      "value": "var(--vds-space-2, 0.5rem)",
+      "name": "--button-radius",
+      "value": "var(--vds-editor-radius-control, 0.5rem)",
       "selector": ".vds-editor-insert-option",
       "conditions": [
         "@layer design-system.components"
@@ -24716,33 +24716,33 @@
       "line": 839
     },
     {
-      "id": "packages/react-editor/src/Editor.css:840:5",
-      "name": "--button-padding-block",
-      "value": "var(--vds-space-2, 0.5rem)",
-      "selector": ".vds-editor-insert-option",
+      "id": "packages/react-editor/src/Editor.css:890:5",
+      "name": "--color-picker-max-width",
+      "value": "15.75rem",
+      "selector": ".vds-editor-color-picker",
       "conditions": [
         "@layer design-system.components"
       ],
       "category": "component",
       "sourceId": "packages/react-editor/src/Editor.css",
-      "line": 840
+      "line": 890
     },
     {
-      "id": "packages/react-editor/src/Editor.css:841:5",
-      "name": "--button-radius",
-      "value": "var(--vds-editor-radius-control, 0.5rem)",
-      "selector": ".vds-editor-insert-option",
+      "id": "packages/react-editor/src/Editor.css:891:5",
+      "name": "--color-picker-padding",
+      "value": "var(--vds-space-1, 0.25rem)",
+      "selector": ".vds-editor-color-picker",
       "conditions": [
         "@layer design-system.components"
       ],
       "category": "component",
       "sourceId": "packages/react-editor/src/Editor.css",
-      "line": 841
+      "line": 891
     },
     {
       "id": "packages/react-editor/src/Editor.css:892:5",
-      "name": "--color-picker-max-width",
-      "value": "15.75rem",
+      "name": "--color-picker-gap",
+      "value": "var(--vds-space-2, 0.5rem)",
       "selector": ".vds-editor-color-picker",
       "conditions": [
         "@layer design-system.components"
@@ -24753,8 +24753,8 @@
     },
     {
       "id": "packages/react-editor/src/Editor.css:893:5",
-      "name": "--color-picker-padding",
-      "value": "var(--vds-space-1, 0.25rem)",
+      "name": "--color-picker-saturation-block",
+      "value": "8rem",
       "selector": ".vds-editor-color-picker",
       "conditions": [
         "@layer design-system.components"
@@ -24764,33 +24764,33 @@
       "line": 893
     },
     {
-      "id": "packages/react-editor/src/Editor.css:894:5",
-      "name": "--color-picker-gap",
-      "value": "var(--vds-space-2, 0.5rem)",
-      "selector": ".vds-editor-color-picker",
+      "id": "packages/react-editor/src/Editor.css:1027:5",
+      "name": "--vds-code-radius",
+      "value": "0px",
+      "selector": ".vds-editor-source-code",
       "conditions": [
         "@layer design-system.components"
       ],
       "category": "component",
       "sourceId": "packages/react-editor/src/Editor.css",
-      "line": 894
+      "line": 1027
     },
     {
-      "id": "packages/react-editor/src/Editor.css:895:5",
-      "name": "--color-picker-saturation-block",
-      "value": "8rem",
-      "selector": ".vds-editor-color-picker",
+      "id": "packages/react-editor/src/Editor.css:1028:5",
+      "name": "--vds-code-border-width",
+      "value": "0px",
+      "selector": ".vds-editor-source-code",
       "conditions": [
         "@layer design-system.components"
       ],
       "category": "component",
       "sourceId": "packages/react-editor/src/Editor.css",
-      "line": 895
+      "line": 1028
     },
     {
       "id": "packages/react-editor/src/Editor.css:1029:5",
-      "name": "--vds-code-radius",
-      "value": "0px",
+      "name": "--vds-code-bg",
+      "value": "var(--vds-editor-source-bg)",
       "selector": ".vds-editor-source-code",
       "conditions": [
         "@layer design-system.components"
@@ -24800,31 +24800,7 @@
       "line": 1029
     },
     {
-      "id": "packages/react-editor/src/Editor.css:1030:5",
-      "name": "--vds-code-border-width",
-      "value": "0px",
-      "selector": ".vds-editor-source-code",
-      "conditions": [
-        "@layer design-system.components"
-      ],
-      "category": "component",
-      "sourceId": "packages/react-editor/src/Editor.css",
-      "line": 1030
-    },
-    {
-      "id": "packages/react-editor/src/Editor.css:1031:5",
-      "name": "--vds-code-bg",
-      "value": "var(--vds-editor-source-bg)",
-      "selector": ".vds-editor-source-code",
-      "conditions": [
-        "@layer design-system.components"
-      ],
-      "category": "component",
-      "sourceId": "packages/react-editor/src/Editor.css",
-      "line": 1031
-    },
-    {
-      "id": "packages/react-editor/src/Editor.css:1106:7",
+      "id": "packages/react-editor/src/Editor.css:1104:7",
       "name": "--vds-editor-content-padding-inline-start",
       "value": "3.25rem",
       "selector": ".vds-editor",
@@ -24834,10 +24810,10 @@
       ],
       "category": "component",
       "sourceId": "packages/react-editor/src/Editor.css",
-      "line": 1106
+      "line": 1104
     },
     {
-      "id": "packages/react-editor/src/Editor.css:1107:7",
+      "id": "packages/react-editor/src/Editor.css:1105:7",
       "name": "--vds-editor-content-padding-inline-end",
       "value": "var(--vds-space-3, 0.75rem)",
       "selector": ".vds-editor",
@@ -24847,10 +24823,10 @@
       ],
       "category": "component",
       "sourceId": "packages/react-editor/src/Editor.css",
-      "line": 1107
+      "line": 1105
     },
     {
-      "id": "packages/react-editor/src/Editor.css:1111:7",
+      "id": "packages/react-editor/src/Editor.css:1109:7",
       "name": "--vds-editor-block-tools-edge-outset",
       "value": "-0.75rem",
       "selector": ".vds-editor[data-block-tools-placement=\"edge\"]",
@@ -24860,10 +24836,10 @@
       ],
       "category": "component",
       "sourceId": "packages/react-editor/src/Editor.css",
-      "line": 1111
+      "line": 1109
     },
     {
-      "id": "packages/react-editor/src/Editor.css:1112:7",
+      "id": "packages/react-editor/src/Editor.css:1110:7",
       "name": "--vds-editor-content-padding-inline-start",
       "value": "2.75rem",
       "selector": ".vds-editor[data-block-tools-placement=\"edge\"]",
@@ -24873,12 +24849,36 @@
       ],
       "category": "component",
       "sourceId": "packages/react-editor/src/Editor.css",
-      "line": 1112
+      "line": 1110
+    },
+    {
+      "id": "packages/react-editor/src/Editor.css:1339:5",
+      "name": "--vds-editor-border",
+      "value": "var(--vds-color-border, #d4d4d8)",
+      "selector": ".vds-editor-media-dialog",
+      "conditions": [
+        "@layer design-system.components"
+      ],
+      "category": "component",
+      "sourceId": "packages/react-editor/src/Editor.css",
+      "line": 1339
+    },
+    {
+      "id": "packages/react-editor/src/Editor.css:1340:5",
+      "name": "--vds-editor-border-strong",
+      "value": "var(--vds-color-border-strong, #a1a1aa)",
+      "selector": ".vds-editor-media-dialog",
+      "conditions": [
+        "@layer design-system.components"
+      ],
+      "category": "component",
+      "sourceId": "packages/react-editor/src/Editor.css",
+      "line": 1340
     },
     {
       "id": "packages/react-editor/src/Editor.css:1341:5",
-      "name": "--vds-editor-border",
-      "value": "var(--vds-color-border, #d4d4d8)",
+      "name": "--vds-editor-bg",
+      "value": "var(--vds-field-bg, var(--vds-color-surface, #ffffff))",
       "selector": ".vds-editor-media-dialog",
       "conditions": [
         "@layer design-system.components"
@@ -24889,8 +24889,8 @@
     },
     {
       "id": "packages/react-editor/src/Editor.css:1342:5",
-      "name": "--vds-editor-border-strong",
-      "value": "var(--vds-color-border-strong, #a1a1aa)",
+      "name": "--vds-editor-bg-muted",
+      "value": "var(--vds-color-surface-raised, #f5f7fb)",
       "selector": ".vds-editor-media-dialog",
       "conditions": [
         "@layer design-system.components"
@@ -24901,8 +24901,8 @@
     },
     {
       "id": "packages/react-editor/src/Editor.css:1343:5",
-      "name": "--vds-editor-bg",
-      "value": "var(--vds-field-bg, var(--vds-color-surface, #ffffff))",
+      "name": "--vds-editor-text",
+      "value": "var(--vds-color-text, #111827)",
       "selector": ".vds-editor-media-dialog",
       "conditions": [
         "@layer design-system.components"
@@ -24913,8 +24913,8 @@
     },
     {
       "id": "packages/react-editor/src/Editor.css:1344:5",
-      "name": "--vds-editor-bg-muted",
-      "value": "var(--vds-color-surface-raised, #f5f7fb)",
+      "name": "--vds-editor-text-muted",
+      "value": "var(--vds-color-text-muted, #475569)",
       "selector": ".vds-editor-media-dialog",
       "conditions": [
         "@layer design-system.components"
@@ -24925,8 +24925,8 @@
     },
     {
       "id": "packages/react-editor/src/Editor.css:1345:5",
-      "name": "--vds-editor-text",
-      "value": "var(--vds-color-text, #111827)",
+      "name": "--vds-editor-text-subtle",
+      "value": "var(--vds-color-text-subtle, #64748b)",
       "selector": ".vds-editor-media-dialog",
       "conditions": [
         "@layer design-system.components"
@@ -24936,33 +24936,33 @@
       "line": 1345
     },
     {
-      "id": "packages/react-editor/src/Editor.css:1346:5",
-      "name": "--vds-editor-text-muted",
-      "value": "var(--vds-color-text-muted, #475569)",
+      "id": "packages/react-editor/src/Editor.css:1348:5",
+      "name": "--dialog-width",
+      "value": "34rem",
       "selector": ".vds-editor-media-dialog",
       "conditions": [
         "@layer design-system.components"
       ],
       "category": "component",
       "sourceId": "packages/react-editor/src/Editor.css",
-      "line": 1346
+      "line": 1348
     },
     {
-      "id": "packages/react-editor/src/Editor.css:1347:5",
-      "name": "--vds-editor-text-subtle",
-      "value": "var(--vds-color-text-subtle, #64748b)",
+      "id": "packages/react-editor/src/Editor.css:1349:5",
+      "name": "--dialog-title-font-size",
+      "value": "var(--vds-text-lg, 1.125rem)",
       "selector": ".vds-editor-media-dialog",
       "conditions": [
         "@layer design-system.components"
       ],
       "category": "component",
       "sourceId": "packages/react-editor/src/Editor.css",
-      "line": 1347
+      "line": 1349
     },
     {
       "id": "packages/react-editor/src/Editor.css:1350:5",
-      "name": "--dialog-width",
-      "value": "34rem",
+      "name": "--dialog-description-font-size",
+      "value": "var(--vds-text-xs, 0.75rem)",
       "selector": ".vds-editor-media-dialog",
       "conditions": [
         "@layer design-system.components"
@@ -24973,8 +24973,8 @@
     },
     {
       "id": "packages/react-editor/src/Editor.css:1351:5",
-      "name": "--dialog-title-font-size",
-      "value": "var(--vds-text-lg, 1.125rem)",
+      "name": "--dialog-padding-inline",
+      "value": "var(--vds-space-4, 1rem)",
       "selector": ".vds-editor-media-dialog",
       "conditions": [
         "@layer design-system.components"
@@ -24985,8 +24985,8 @@
     },
     {
       "id": "packages/react-editor/src/Editor.css:1352:5",
-      "name": "--dialog-description-font-size",
-      "value": "var(--vds-text-xs, 0.75rem)",
+      "name": "--dialog-padding-block",
+      "value": "var(--vds-space-4, 1rem)",
       "selector": ".vds-editor-media-dialog",
       "conditions": [
         "@layer design-system.components"
@@ -24996,31 +24996,7 @@
       "line": 1352
     },
     {
-      "id": "packages/react-editor/src/Editor.css:1353:5",
-      "name": "--dialog-padding-inline",
-      "value": "var(--vds-space-4, 1rem)",
-      "selector": ".vds-editor-media-dialog",
-      "conditions": [
-        "@layer design-system.components"
-      ],
-      "category": "component",
-      "sourceId": "packages/react-editor/src/Editor.css",
-      "line": 1353
-    },
-    {
-      "id": "packages/react-editor/src/Editor.css:1354:5",
-      "name": "--dialog-padding-block",
-      "value": "var(--vds-space-4, 1rem)",
-      "selector": ".vds-editor-media-dialog",
-      "conditions": [
-        "@layer design-system.components"
-      ],
-      "category": "component",
-      "sourceId": "packages/react-editor/src/Editor.css",
-      "line": 1354
-    },
-    {
-      "id": "packages/react-editor/src/Editor.css:1357:5",
+      "id": "packages/react-editor/src/Editor.css:1355:5",
       "name": "--dialog-slot-gap",
       "value": "var(--vds-space-3, 0.75rem)",
       "selector": ".vds-editor-media-dialog",
@@ -25029,10 +25005,10 @@
       ],
       "category": "component",
       "sourceId": "packages/react-editor/src/Editor.css",
-      "line": 1357
+      "line": 1355
     },
     {
-      "id": "packages/react-editor/src/Editor.css:1453:5",
+      "id": "packages/react-editor/src/Editor.css:1451:5",
       "name": "--vds-code-radius",
       "value": "var(--vds-editor-radius-block, 0.5rem)",
       "selector": ".vds-editor-media-code",
@@ -25041,10 +25017,10 @@
       ],
       "category": "component",
       "sourceId": "packages/react-editor/src/Editor.css",
-      "line": 1453
+      "line": 1451
     },
     {
-      "id": "packages/react-editor/src/Editor.css:1601:5",
+      "id": "packages/react-editor/src/Editor.css:1599:5",
       "name": "--vds-editor-task-marker-size",
       "value": "1rem",
       "selector": ".vds-editor-list-item-checked,\n  .vds-editor-list-item-unchecked",
@@ -25053,12 +25029,36 @@
       ],
       "category": "component",
       "sourceId": "packages/react-editor/src/Editor.css",
-      "line": 1601
+      "line": 1599
+    },
+    {
+      "id": "packages/react-editor/src/Editor.css:1695:5",
+      "name": "--button-height",
+      "value": "1.75rem",
+      "selector": ".vds-editor-table-hover-button",
+      "conditions": [
+        "@layer design-system.components"
+      ],
+      "category": "component",
+      "sourceId": "packages/react-editor/src/Editor.css",
+      "line": 1695
+    },
+    {
+      "id": "packages/react-editor/src/Editor.css:1696:5",
+      "name": "--button-padding-inline",
+      "value": "0",
+      "selector": ".vds-editor-table-hover-button",
+      "conditions": [
+        "@layer design-system.components"
+      ],
+      "category": "component",
+      "sourceId": "packages/react-editor/src/Editor.css",
+      "line": 1696
     },
     {
       "id": "packages/react-editor/src/Editor.css:1697:5",
-      "name": "--button-height",
-      "value": "1.75rem",
+      "name": "--button-radius",
+      "value": "var(--vds-radius-full, 9999px)",
       "selector": ".vds-editor-table-hover-button",
       "conditions": [
         "@layer design-system.components"
@@ -25068,31 +25068,7 @@
       "line": 1697
     },
     {
-      "id": "packages/react-editor/src/Editor.css:1698:5",
-      "name": "--button-padding-inline",
-      "value": "0",
-      "selector": ".vds-editor-table-hover-button",
-      "conditions": [
-        "@layer design-system.components"
-      ],
-      "category": "component",
-      "sourceId": "packages/react-editor/src/Editor.css",
-      "line": 1698
-    },
-    {
-      "id": "packages/react-editor/src/Editor.css:1699:5",
-      "name": "--button-radius",
-      "value": "var(--vds-radius-full, 9999px)",
-      "selector": ".vds-editor-table-hover-button",
-      "conditions": [
-        "@layer design-system.components"
-      ],
-      "category": "component",
-      "sourceId": "packages/react-editor/src/Editor.css",
-      "line": 1699
-    },
-    {
-      "id": "packages/react-editor/src/Editor.css:1779:5",
+      "id": "packages/react-editor/src/Editor.css:1777:5",
       "name": "--button-height",
       "value": "1.75rem",
       "selector": ".vds-editor-comments-close",
@@ -25101,10 +25077,10 @@
       ],
       "category": "component",
       "sourceId": "packages/react-editor/src/Editor.css",
-      "line": 1779
+      "line": 1777
     },
     {
-      "id": "packages/react-editor/src/Editor.css:1780:5",
+      "id": "packages/react-editor/src/Editor.css:1778:5",
       "name": "--button-padding-inline",
       "value": "0.35rem",
       "selector": ".vds-editor-comments-close",
@@ -25113,10 +25089,10 @@
       ],
       "category": "component",
       "sourceId": "packages/react-editor/src/Editor.css",
-      "line": 1780
+      "line": 1778
     },
     {
-      "id": "packages/react-editor/src/Editor.css:1906:5",
+      "id": "packages/react-editor/src/Editor.css:1904:5",
       "name": "--_vds-editor-slash-menu-padding",
       "value": "var(--vds-space-2, 0.5rem)",
       "selector": ".vds-editor-slash-menu",
@@ -25125,10 +25101,10 @@
       ],
       "category": "component",
       "sourceId": "packages/react-editor/src/Editor.css",
-      "line": 1906
+      "line": 1904
     },
     {
-      "id": "packages/react-editor/src/Editor.css:1907:5",
+      "id": "packages/react-editor/src/Editor.css:1905:5",
       "name": "--_vds-editor-slash-menu-border-width",
       "value": "1px",
       "selector": ".vds-editor-slash-menu",
@@ -25137,12 +25113,36 @@
       ],
       "category": "component",
       "sourceId": "packages/react-editor/src/Editor.css",
-      "line": 1907
+      "line": 1905
+    },
+    {
+      "id": "packages/react-editor/src/Editor.css:1911:5",
+      "name": "--vds-radius-host-r",
+      "value": "var(--vds-editor-radius-popover, 1rem)",
+      "selector": ".vds-editor-slash-menu",
+      "conditions": [
+        "@layer design-system.components"
+      ],
+      "category": "component",
+      "sourceId": "packages/react-editor/src/Editor.css",
+      "line": 1911
+    },
+    {
+      "id": "packages/react-editor/src/Editor.css:1912:5",
+      "name": "--vds-radius-host-b",
+      "value": "var(--_vds-editor-slash-menu-border-width)",
+      "selector": ".vds-editor-slash-menu",
+      "conditions": [
+        "@layer design-system.components"
+      ],
+      "category": "component",
+      "sourceId": "packages/react-editor/src/Editor.css",
+      "line": 1912
     },
     {
       "id": "packages/react-editor/src/Editor.css:1913:5",
-      "name": "--vds-radius-host-r",
-      "value": "var(--vds-editor-radius-popover, 1rem)",
+      "name": "--vds-radius-host-p",
+      "value": "var(--_vds-editor-slash-menu-padding)",
       "selector": ".vds-editor-slash-menu",
       "conditions": [
         "@layer design-system.components"
@@ -25152,33 +25152,33 @@
       "line": 1913
     },
     {
-      "id": "packages/react-editor/src/Editor.css:1914:5",
-      "name": "--vds-radius-host-b",
-      "value": "var(--_vds-editor-slash-menu-border-width)",
-      "selector": ".vds-editor-slash-menu",
+      "id": "packages/react-editor/src/Editor.css:1999:5",
+      "name": "--button-height",
+      "value": "2.125rem",
+      "selector": ".vds-editor-floating-button",
       "conditions": [
         "@layer design-system.components"
       ],
       "category": "component",
       "sourceId": "packages/react-editor/src/Editor.css",
-      "line": 1914
+      "line": 1999
     },
     {
-      "id": "packages/react-editor/src/Editor.css:1915:5",
-      "name": "--vds-radius-host-p",
-      "value": "var(--_vds-editor-slash-menu-padding)",
-      "selector": ".vds-editor-slash-menu",
+      "id": "packages/react-editor/src/Editor.css:2000:5",
+      "name": "--button-padding-inline",
+      "value": "0",
+      "selector": ".vds-editor-floating-button",
       "conditions": [
         "@layer design-system.components"
       ],
       "category": "component",
       "sourceId": "packages/react-editor/src/Editor.css",
-      "line": 1915
+      "line": 2000
     },
     {
       "id": "packages/react-editor/src/Editor.css:2001:5",
-      "name": "--button-height",
-      "value": "2.125rem",
+      "name": "--button-radius",
+      "value": "var(--vds-editor-radius-control-sm, 0.5rem)",
       "selector": ".vds-editor-floating-button",
       "conditions": [
         "@layer design-system.components"
@@ -25188,33 +25188,33 @@
       "line": 2001
     },
     {
-      "id": "packages/react-editor/src/Editor.css:2002:5",
-      "name": "--button-padding-inline",
-      "value": "0",
-      "selector": ".vds-editor-floating-button",
+      "id": "packages/react-editor/src/Editor.css:2028:5",
+      "name": "--input-height",
+      "value": "1.875rem",
+      "selector": ".vds-editor-floating-link-input",
       "conditions": [
         "@layer design-system.components"
       ],
       "category": "component",
       "sourceId": "packages/react-editor/src/Editor.css",
-      "line": 2002
+      "line": 2028
     },
     {
-      "id": "packages/react-editor/src/Editor.css:2003:5",
-      "name": "--button-radius",
-      "value": "var(--vds-editor-radius-control-sm, 0.5rem)",
-      "selector": ".vds-editor-floating-button",
+      "id": "packages/react-editor/src/Editor.css:2029:5",
+      "name": "--input-font-size",
+      "value": "var(--vds-text-xs, 0.75rem)",
+      "selector": ".vds-editor-floating-link-input",
       "conditions": [
         "@layer design-system.components"
       ],
       "category": "component",
       "sourceId": "packages/react-editor/src/Editor.css",
-      "line": 2003
+      "line": 2029
     },
     {
       "id": "packages/react-editor/src/Editor.css:2030:5",
-      "name": "--input-height",
-      "value": "1.875rem",
+      "name": "--input-radius",
+      "value": "var(--vds-editor-radius-control, 0.5rem)",
       "selector": ".vds-editor-floating-link-input",
       "conditions": [
         "@layer design-system.components"
@@ -25224,33 +25224,33 @@
       "line": 2030
     },
     {
-      "id": "packages/react-editor/src/Editor.css:2031:5",
-      "name": "--input-font-size",
-      "value": "var(--vds-text-xs, 0.75rem)",
-      "selector": ".vds-editor-floating-link-input",
+      "id": "packages/react-editor/src/Editor.css:2035:5",
+      "name": "--button-height",
+      "value": "1.875rem",
+      "selector": ".vds-editor-floating-link-action",
       "conditions": [
         "@layer design-system.components"
       ],
       "category": "component",
       "sourceId": "packages/react-editor/src/Editor.css",
-      "line": 2031
+      "line": 2035
     },
     {
-      "id": "packages/react-editor/src/Editor.css:2032:5",
-      "name": "--input-radius",
+      "id": "packages/react-editor/src/Editor.css:2036:5",
+      "name": "--button-radius",
       "value": "var(--vds-editor-radius-control, 0.5rem)",
-      "selector": ".vds-editor-floating-link-input",
+      "selector": ".vds-editor-floating-link-action",
       "conditions": [
         "@layer design-system.components"
       ],
       "category": "component",
       "sourceId": "packages/react-editor/src/Editor.css",
-      "line": 2032
+      "line": 2036
     },
     {
       "id": "packages/react-editor/src/Editor.css:2037:5",
-      "name": "--button-height",
-      "value": "1.875rem",
+      "name": "--button-padding-inline",
+      "value": "var(--vds-space-2, 0.5rem)",
       "selector": ".vds-editor-floating-link-action",
       "conditions": [
         "@layer design-system.components"
@@ -25261,8 +25261,8 @@
     },
     {
       "id": "packages/react-editor/src/Editor.css:2038:5",
-      "name": "--button-radius",
-      "value": "var(--vds-editor-radius-control, 0.5rem)",
+      "name": "--button-gap",
+      "value": "var(--vds-space-1, 0.25rem)",
       "selector": ".vds-editor-floating-link-action",
       "conditions": [
         "@layer design-system.components"
@@ -25272,31 +25272,7 @@
       "line": 2038
     },
     {
-      "id": "packages/react-editor/src/Editor.css:2039:5",
-      "name": "--button-padding-inline",
-      "value": "var(--vds-space-2, 0.5rem)",
-      "selector": ".vds-editor-floating-link-action",
-      "conditions": [
-        "@layer design-system.components"
-      ],
-      "category": "component",
-      "sourceId": "packages/react-editor/src/Editor.css",
-      "line": 2039
-    },
-    {
-      "id": "packages/react-editor/src/Editor.css:2040:5",
-      "name": "--button-gap",
-      "value": "var(--vds-space-1, 0.25rem)",
-      "selector": ".vds-editor-floating-link-action",
-      "conditions": [
-        "@layer design-system.components"
-      ],
-      "category": "component",
-      "sourceId": "packages/react-editor/src/Editor.css",
-      "line": 2040
-    },
-    {
-      "id": "packages/react-editor/src/Editor.css:2045:5",
+      "id": "packages/react-editor/src/Editor.css:2043:5",
       "name": "--button-padding-inline",
       "value": "0",
       "selector": ".vds-editor-floating-link-icon-action",
@@ -25305,12 +25281,36 @@
       ],
       "category": "component",
       "sourceId": "packages/react-editor/src/Editor.css",
-      "line": 2045
+      "line": 2043
+    },
+    {
+      "id": "packages/react-editor/src/Editor.css:2049:5",
+      "name": "--tooltip-font-size",
+      "value": "var(--vds-text-xs, 0.75rem)",
+      "selector": ".vds-editor-floating-tooltip",
+      "conditions": [
+        "@layer design-system.components"
+      ],
+      "category": "component",
+      "sourceId": "packages/react-editor/src/Editor.css",
+      "line": 2049
+    },
+    {
+      "id": "packages/react-editor/src/Editor.css:2050:5",
+      "name": "--tooltip-padding-inline",
+      "value": "var(--vds-space-2, 0.5rem)",
+      "selector": ".vds-editor-floating-tooltip",
+      "conditions": [
+        "@layer design-system.components"
+      ],
+      "category": "component",
+      "sourceId": "packages/react-editor/src/Editor.css",
+      "line": 2050
     },
     {
       "id": "packages/react-editor/src/Editor.css:2051:5",
-      "name": "--tooltip-font-size",
-      "value": "var(--vds-text-xs, 0.75rem)",
+      "name": "--tooltip-padding-block",
+      "value": "var(--vds-space-1, 0.25rem)",
       "selector": ".vds-editor-floating-tooltip",
       "conditions": [
         "@layer design-system.components"
@@ -25320,33 +25320,33 @@
       "line": 2051
     },
     {
-      "id": "packages/react-editor/src/Editor.css:2052:5",
-      "name": "--tooltip-padding-inline",
-      "value": "var(--vds-space-2, 0.5rem)",
-      "selector": ".vds-editor-floating-tooltip",
+      "id": "packages/react-editor/src/Editor.css:2124:5",
+      "name": "--button-height",
+      "value": "var(--vds-editor-block-tools-size)",
+      "selector": ".vds-editor-block-insert .vds-editor-insert-trigger",
       "conditions": [
         "@layer design-system.components"
       ],
       "category": "component",
       "sourceId": "packages/react-editor/src/Editor.css",
-      "line": 2052
+      "line": 2124
     },
     {
-      "id": "packages/react-editor/src/Editor.css:2053:5",
-      "name": "--tooltip-padding-block",
-      "value": "var(--vds-space-1, 0.25rem)",
-      "selector": ".vds-editor-floating-tooltip",
+      "id": "packages/react-editor/src/Editor.css:2125:5",
+      "name": "--button-padding-inline",
+      "value": "0",
+      "selector": ".vds-editor-block-insert .vds-editor-insert-trigger",
       "conditions": [
         "@layer design-system.components"
       ],
       "category": "component",
       "sourceId": "packages/react-editor/src/Editor.css",
-      "line": 2053
+      "line": 2125
     },
     {
       "id": "packages/react-editor/src/Editor.css:2126:5",
-      "name": "--button-height",
-      "value": "var(--vds-editor-block-tools-size)",
+      "name": "--button-radius",
+      "value": "var(--vds-editor-radius-control-sm, 0.375rem)",
       "selector": ".vds-editor-block-insert .vds-editor-insert-trigger",
       "conditions": [
         "@layer design-system.components"
@@ -25357,8 +25357,8 @@
     },
     {
       "id": "packages/react-editor/src/Editor.css:2127:5",
-      "name": "--button-padding-inline",
-      "value": "0",
+      "name": "--button-bg",
+      "value": "var(--vds-editor-insert-accent-bg)",
       "selector": ".vds-editor-block-insert .vds-editor-insert-trigger",
       "conditions": [
         "@layer design-system.components"
@@ -25369,8 +25369,8 @@
     },
     {
       "id": "packages/react-editor/src/Editor.css:2128:5",
-      "name": "--button-radius",
-      "value": "var(--vds-editor-radius-control-sm, 0.375rem)",
+      "name": "--button-bg-hover",
+      "value": "var(--vds-editor-insert-accent-bg-hover)",
       "selector": ".vds-editor-block-insert .vds-editor-insert-trigger",
       "conditions": [
         "@layer design-system.components"
@@ -25381,8 +25381,8 @@
     },
     {
       "id": "packages/react-editor/src/Editor.css:2129:5",
-      "name": "--button-bg",
-      "value": "var(--vds-editor-insert-accent-bg)",
+      "name": "--button-bg-active",
+      "value": "color-mix(\n      in oklch,\n      var(--vds-color-primary-solid, #2563eb) 48%,\n      var(--vds-editor-bg)\n    )",
       "selector": ".vds-editor-block-insert .vds-editor-insert-trigger",
       "conditions": [
         "@layer design-system.components"
@@ -25392,32 +25392,32 @@
       "line": 2129
     },
     {
-      "id": "packages/react-editor/src/Editor.css:2130:5",
-      "name": "--button-bg-hover",
-      "value": "var(--vds-editor-insert-accent-bg-hover)",
+      "id": "packages/react-editor/src/Editor.css:2134:5",
+      "name": "--button-text",
+      "value": "var(--vds-editor-insert-accent-fg)",
       "selector": ".vds-editor-block-insert .vds-editor-insert-trigger",
       "conditions": [
         "@layer design-system.components"
       ],
       "category": "component",
       "sourceId": "packages/react-editor/src/Editor.css",
-      "line": 2130
+      "line": 2134
     },
     {
-      "id": "packages/react-editor/src/Editor.css:2131:5",
-      "name": "--button-bg-active",
-      "value": "color-mix(\n      in oklch,\n      var(--vds-color-primary-solid, #2563eb) 48%,\n      var(--vds-editor-bg)\n    )",
+      "id": "packages/react-editor/src/Editor.css:2135:5",
+      "name": "--button-text-hover",
+      "value": "var(--vds-editor-insert-accent-fg)",
       "selector": ".vds-editor-block-insert .vds-editor-insert-trigger",
       "conditions": [
         "@layer design-system.components"
       ],
       "category": "component",
       "sourceId": "packages/react-editor/src/Editor.css",
-      "line": 2131
+      "line": 2135
     },
     {
       "id": "packages/react-editor/src/Editor.css:2136:5",
-      "name": "--button-text",
+      "name": "--button-text-active",
       "value": "var(--vds-editor-insert-accent-fg)",
       "selector": ".vds-editor-block-insert .vds-editor-insert-trigger",
       "conditions": [
@@ -25429,8 +25429,8 @@
     },
     {
       "id": "packages/react-editor/src/Editor.css:2137:5",
-      "name": "--button-text-hover",
-      "value": "var(--vds-editor-insert-accent-fg)",
+      "name": "--button-border",
+      "value": "var(--vds-editor-insert-accent-border)",
       "selector": ".vds-editor-block-insert .vds-editor-insert-trigger",
       "conditions": [
         "@layer design-system.components"
@@ -25441,8 +25441,8 @@
     },
     {
       "id": "packages/react-editor/src/Editor.css:2138:5",
-      "name": "--button-text-active",
-      "value": "var(--vds-editor-insert-accent-fg)",
+      "name": "--button-border-hover",
+      "value": "var(--vds-editor-insert-accent-border)",
       "selector": ".vds-editor-block-insert .vds-editor-insert-trigger",
       "conditions": [
         "@layer design-system.components"
@@ -25453,7 +25453,7 @@
     },
     {
       "id": "packages/react-editor/src/Editor.css:2139:5",
-      "name": "--button-border",
+      "name": "--button-border-active",
       "value": "var(--vds-editor-insert-accent-border)",
       "selector": ".vds-editor-block-insert .vds-editor-insert-trigger",
       "conditions": [
@@ -25464,33 +25464,33 @@
       "line": 2139
     },
     {
-      "id": "packages/react-editor/src/Editor.css:2140:5",
-      "name": "--button-border-hover",
-      "value": "var(--vds-editor-insert-accent-border)",
-      "selector": ".vds-editor-block-insert .vds-editor-insert-trigger",
+      "id": "packages/react-editor/src/Editor.css:2353:5",
+      "name": "--field-gap",
+      "value": "var(--vds-space-2, 0.5rem)",
+      "selector": ".vds-field",
       "conditions": [
         "@layer design-system.components"
       ],
       "category": "component",
       "sourceId": "packages/react-editor/src/Editor.css",
-      "line": 2140
+      "line": 2353
     },
     {
-      "id": "packages/react-editor/src/Editor.css:2141:5",
-      "name": "--button-border-active",
-      "value": "var(--vds-editor-insert-accent-border)",
-      "selector": ".vds-editor-block-insert .vds-editor-insert-trigger",
+      "id": "packages/react-editor/src/Editor.css:2354:5",
+      "name": "--field-label-gap",
+      "value": "var(--vds-space-1, 0.25rem)",
+      "selector": ".vds-field",
       "conditions": [
         "@layer design-system.components"
       ],
       "category": "component",
       "sourceId": "packages/react-editor/src/Editor.css",
-      "line": 2141
+      "line": 2354
     },
     {
       "id": "packages/react-editor/src/Editor.css:2355:5",
-      "name": "--field-gap",
-      "value": "var(--vds-space-2, 0.5rem)",
+      "name": "--field-label-size",
+      "value": "var(--vds-text-sm, 0.875rem)",
       "selector": ".vds-field",
       "conditions": [
         "@layer design-system.components"
@@ -25501,8 +25501,8 @@
     },
     {
       "id": "packages/react-editor/src/Editor.css:2356:5",
-      "name": "--field-label-gap",
-      "value": "var(--vds-space-1, 0.25rem)",
+      "name": "--field-label-weight",
+      "value": "var(--vds-font-medium, 500)",
       "selector": ".vds-field",
       "conditions": [
         "@layer design-system.components"
@@ -25513,8 +25513,8 @@
     },
     {
       "id": "packages/react-editor/src/Editor.css:2357:5",
-      "name": "--field-label-size",
-      "value": "var(--vds-text-sm, 0.875rem)",
+      "name": "--field-label-color",
+      "value": "var(--vds-color-text, currentColor)",
       "selector": ".vds-field",
       "conditions": [
         "@layer design-system.components"
@@ -25525,8 +25525,8 @@
     },
     {
       "id": "packages/react-editor/src/Editor.css:2358:5",
-      "name": "--field-label-weight",
-      "value": "var(--vds-font-medium, 500)",
+      "name": "--field-required-color",
+      "value": "var(--vds-color-danger-solid, #ef4444)",
       "selector": ".vds-field",
       "conditions": [
         "@layer design-system.components"
@@ -25537,8 +25537,8 @@
     },
     {
       "id": "packages/react-editor/src/Editor.css:2359:5",
-      "name": "--field-label-color",
-      "value": "var(--vds-color-text, currentColor)",
+      "name": "--field-meta-gap",
+      "value": "var(--vds-space-2, 0.5rem)",
       "selector": ".vds-field",
       "conditions": [
         "@layer design-system.components"
@@ -25549,8 +25549,8 @@
     },
     {
       "id": "packages/react-editor/src/Editor.css:2360:5",
-      "name": "--field-required-color",
-      "value": "var(--vds-color-danger-solid, #ef4444)",
+      "name": "--field-meta-stack-gap",
+      "value": "var(--vds-space-1, 0.25rem)",
       "selector": ".vds-field",
       "conditions": [
         "@layer design-system.components"
@@ -25561,8 +25561,8 @@
     },
     {
       "id": "packages/react-editor/src/Editor.css:2361:5",
-      "name": "--field-meta-gap",
-      "value": "var(--vds-space-2, 0.5rem)",
+      "name": "--field-meta-size",
+      "value": "var(--vds-text-xs, 0.75rem)",
       "selector": ".vds-field",
       "conditions": [
         "@layer design-system.components"
@@ -25573,8 +25573,8 @@
     },
     {
       "id": "packages/react-editor/src/Editor.css:2362:5",
-      "name": "--field-meta-stack-gap",
-      "value": "var(--vds-space-1, 0.25rem)",
+      "name": "--field-meta-line-height",
+      "value": "var(--vds-leading-snug, 1.375)",
       "selector": ".vds-field",
       "conditions": [
         "@layer design-system.components"
@@ -25585,8 +25585,8 @@
     },
     {
       "id": "packages/react-editor/src/Editor.css:2363:5",
-      "name": "--field-meta-size",
-      "value": "var(--vds-text-xs, 0.75rem)",
+      "name": "--field-description-color",
+      "value": "var(--vds-color-text-muted, currentColor)",
       "selector": ".vds-field",
       "conditions": [
         "@layer design-system.components"
@@ -25597,8 +25597,8 @@
     },
     {
       "id": "packages/react-editor/src/Editor.css:2364:5",
-      "name": "--field-meta-line-height",
-      "value": "var(--vds-leading-snug, 1.375)",
+      "name": "--field-error-color",
+      "value": "var(--vds-color-danger-text-muted, #dc2626)",
       "selector": ".vds-field",
       "conditions": [
         "@layer design-system.components"
@@ -25609,8 +25609,8 @@
     },
     {
       "id": "packages/react-editor/src/Editor.css:2365:5",
-      "name": "--field-description-color",
-      "value": "var(--vds-color-text-muted, currentColor)",
+      "name": "--field-counter-color",
+      "value": "var(--vds-color-text-subtle, currentColor)",
       "selector": ".vds-field",
       "conditions": [
         "@layer design-system.components"
@@ -25620,31 +25620,7 @@
       "line": 2365
     },
     {
-      "id": "packages/react-editor/src/Editor.css:2366:5",
-      "name": "--field-error-color",
-      "value": "var(--vds-color-danger-text-muted, #dc2626)",
-      "selector": ".vds-field",
-      "conditions": [
-        "@layer design-system.components"
-      ],
-      "category": "component",
-      "sourceId": "packages/react-editor/src/Editor.css",
-      "line": 2366
-    },
-    {
-      "id": "packages/react-editor/src/Editor.css:2367:5",
-      "name": "--field-counter-color",
-      "value": "var(--vds-color-text-subtle, currentColor)",
-      "selector": ".vds-field",
-      "conditions": [
-        "@layer design-system.components"
-      ],
-      "category": "component",
-      "sourceId": "packages/react-editor/src/Editor.css",
-      "line": 2367
-    },
-    {
-      "id": "packages/react-editor/src/Editor.css:2373:5",
+      "id": "packages/react-editor/src/Editor.css:2371:5",
       "name": "--field-label-color",
       "value": "var(--vds-color-danger-text, #ef4444)",
       "selector": ".vds-field[data-invalid]",
@@ -25653,7 +25629,7 @@
       ],
       "category": "component",
       "sourceId": "packages/react-editor/src/Editor.css",
-      "line": 2373
+      "line": 2371
     },
     {
       "id": "packages/react-editor/src/Editor.tokens.css:3:5",
@@ -26702,7 +26678,7 @@
     {
       "id": "packages/react-empty-state/src/EmptyState.tokens.css:12:5",
       "name": "--empty-state-title-weight",
-      "value": "var(--vds-font-semibold, 600)",
+      "value": "var(--vds-font-weight-semibold, 600)",
       "selector": ".vds-empty-state",
       "conditions": [
         "@layer design-system.components"
@@ -26990,7 +26966,7 @@
     {
       "id": "packages/react-fieldset/src/Fieldset.tokens.css:17:5",
       "name": "--fieldset-legend-weight",
-      "value": "var(--vds-font-semibold, 600)",
+      "value": "var(--vds-font-weight-semibold, 600)",
       "selector": ".vds-fieldset",
       "conditions": [
         "@layer design-system.components"
@@ -28596,16 +28572,16 @@
       "line": 17
     },
     {
-      "id": "packages/react-header/src/Header.css:113:5",
+      "id": "packages/react-header/src/Header.css:114:5",
       "name": "--row-border-block-end",
       "value": "0",
-      "selector": ".vds-header__row[data-sticky=\"collapse\"][data-collapsed=\"true\"]",
+      "selector": ".vds-header__row[data-sticky=\"collapse\"][data-collapsed=\"true\"]:not(:has(:focus-visible))",
       "conditions": [
         "@layer design-system.components"
       ],
       "category": "component",
       "sourceId": "packages/react-header/src/Header.css",
-      "line": 113
+      "line": 114
     },
     {
       "id": "packages/react-header/src/Header.tokens.css:9:5",
@@ -52956,7 +52932,7 @@
       "value": "640px",
       "selector": ":root,\n  [data-theme]",
       "conditions": [
-        "@layer design-system.tokens"
+        "@layer tokens"
       ],
       "category": "breakpoints",
       "sourceId": "packages/tokens/src/breakpoints.css",
@@ -52968,7 +52944,7 @@
       "value": "768px",
       "selector": ":root,\n  [data-theme]",
       "conditions": [
-        "@layer design-system.tokens"
+        "@layer tokens"
       ],
       "category": "breakpoints",
       "sourceId": "packages/tokens/src/breakpoints.css",
@@ -52980,7 +52956,7 @@
       "value": "1024px",
       "selector": ":root,\n  [data-theme]",
       "conditions": [
-        "@layer design-system.tokens"
+        "@layer tokens"
       ],
       "category": "breakpoints",
       "sourceId": "packages/tokens/src/breakpoints.css",
@@ -52992,7 +52968,7 @@
       "value": "1280px",
       "selector": ":root,\n  [data-theme]",
       "conditions": [
-        "@layer design-system.tokens"
+        "@layer tokens"
       ],
       "category": "breakpoints",
       "sourceId": "packages/tokens/src/breakpoints.css",
@@ -53004,7 +52980,7 @@
       "value": "1536px",
       "selector": ":root,\n  [data-theme]",
       "conditions": [
-        "@layer design-system.tokens"
+        "@layer tokens"
       ],
       "category": "breakpoints",
       "sourceId": "packages/tokens/src/breakpoints.css",
