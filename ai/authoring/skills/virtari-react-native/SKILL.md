@@ -11,7 +11,7 @@ Virtari Native is the same design system as the web packages, built for React Na
 
 1. **Discover.** Find the native package in the list below, or with the MCP server call `list_records` with collection `packages` and `platform: "react-native"`. Read its skill (`virtari-native-<name>`) for the exact exports and props. If a web component has no native package yet, compose it from the foundation below; do not port web source by hand.
 2. **Compose.** Build screens from Virtari components, `View` rows and columns with gaps from the theme, and `Surface` for anything with a background. See `virtari-react-native-screens`.
-3. **Check.** Run `node scripts/virtari-native-check.mjs` in the project, or with the MCP server pass the files to `check_code` with `platform: "react-native"`. Fix every finding, then run the project's typecheck and tests. Do not report the work as done while the check fails, and do not add a `virtari-allow` comment without asking the person.
+3. **Check.** Run `node src/virtari/ai/virtari-native-check.mjs` in the project (the checker is installed there by `npx virtari add virtari-ai`; in the Virtari repository it is `native/scripts/virtari-native-check.mjs`), or with the MCP server pass the files to `check_code` with `platform: "react-native"`. Fix every finding, then run the project's typecheck and tests. Do not report the work as done while the check fails, and do not add a `virtari-allow` comment without asking the person.
 4. **Look.** Light and dark, right-to-left, the largest system text size, reduced motion, and the surface style the app ships with. On a small phone and a tablet. If you cannot run the app, say so in the report.
 
 ## Set up once

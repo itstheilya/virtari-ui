@@ -78,4 +78,4 @@ Loading (a spinner or skeleton in place of content, the button's `loading` for a
 
 ## Before reporting
 
-Run `node scripts/virtari-native-check.mjs` (or `check_code` with `platform: "react-native"` on the MCP server) until it reports no finding, then typecheck and tests. Look at the screen in light and dark, right-to-left, with the largest text size and with the keyboard open. Nothing may overlap, clip or sit under a system bar.
+Run `node src/virtari/ai/virtari-native-check.mjs` (or `check_code` with `platform: "react-native"` on the MCP server) until it reports no finding, then typecheck and tests. Look at the screen in light and dark, right-to-left, with the largest text size and with the keyboard open. Nothing may overlap, clip or sit under a system bar.

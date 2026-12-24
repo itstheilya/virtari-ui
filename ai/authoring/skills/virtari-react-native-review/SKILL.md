@@ -7,7 +7,7 @@ description: Use when reviewing, auditing or repairing React Native or Expo inte
 
 ## 1. Find the mistakes that can be found in text
 
-Run `node scripts/virtari-native-check.mjs --no-allow` in the project first, or with the MCP server pass the files to `check_code` with `platform: "react-native"` and `ignoreExceptions: true`. It reports every rule below with the file, the line and the fix. Where the checker is not installed, run these searches over the application source (not over `node_modules` or the Virtari Native packages). Each hit is a finding unless the line is inside a component's `.tokens.ts` file.
+Run `node src/virtari/ai/virtari-native-check.mjs --no-allow` in the project first, or with the MCP server pass the files to `check_code` with `platform: "react-native"` and `ignoreExceptions: true`. It reports every rule below with the file, the line and the fix. Where the checker is not installed, run these searches over the application source (not over `node_modules` or the Virtari Native packages). Each hit is a finding unless the line is inside a component's `.tokens.ts` file.
 
 | Search for | Finding | Replace with |
 | --- | --- | --- |

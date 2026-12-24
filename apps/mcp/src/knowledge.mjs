@@ -109,7 +109,7 @@ export function readSource(knowledge, { id, offset = 0, length = 12000 }) {
 
 const START = {
   react: { skill: 'virtari-design-system', check: 'Call check_code with the files you wrote, or run `virtari check` in the project. Work is done when there are no findings.' },
-  'react-native': { skill: 'virtari-react-native', check: 'Call check_code with platform "react-native" and the files you wrote, or run `node scripts/virtari-native-check.mjs` in the project. Work is done when there are no findings and the screen was looked at.', unchecked: 'This snapshot has no React Native checker. Run `node scripts/virtari-native-check.mjs` in the project, or compare the code with every react-native rule by hand.' },
+  'react-native': { skill: 'virtari-react-native', check: 'Call check_code with platform "react-native" and the files you wrote, or run `node src/virtari/ai/virtari-native-check.mjs` in the project. Work is done when there are no findings and the screen was looked at.', unchecked: 'This snapshot has no React Native checker. Run `node src/virtari/ai/virtari-native-check.mjs` in the project, or compare the code with every react-native rule by hand.' },
   'design-file': { skill: 'virtari-design-file', check: 'In the design tool run design.audit on every edited page and fix every high finding; check that no two layers overlap.' },
 };
 
