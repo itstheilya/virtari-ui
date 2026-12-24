@@ -254,7 +254,8 @@
   .vds-table__tr[aria-selected="true"] > .vds-table__td[data-sticky="end"],
   .vds-table__tr[aria-selected="true"] > .vds-table__th[data-sticky="start"],
   .vds-table__tr[aria-selected="true"] > .vds-table__th[data-sticky="end"] {
-    background-color: var(--table-row-bg-selected);
+    /* Layered, because the tint can be translucent and rows scroll behind. */
+    background-image: linear-gradient(var(--table-row-bg-selected), var(--table-row-bg-selected));
   }
   /* Striped rows keep zebra under sticky. */
   .vds-table[data-rows="striped"]

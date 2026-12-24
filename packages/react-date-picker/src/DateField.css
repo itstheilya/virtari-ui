@@ -364,6 +364,8 @@
     border: 1px solid var(--time-picker-surface-border-color);
     border-radius: var(--time-picker-surface-radius);
     background: var(--time-picker-surface-bg);
+    -webkit-backdrop-filter: var(--vds-overlay-backdrop, none);
+    backdrop-filter: var(--vds-overlay-backdrop, none);
     box-shadow: var(--time-picker-surface-shadow);
     overflow: hidden;
     transform-origin: var(--vds-popover-content-transform-origin, 50% 0);

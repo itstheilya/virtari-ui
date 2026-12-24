@@ -251,7 +251,9 @@
     --vds-color-surface-container-low:  var(--vds-color-neutral-2);
     --vds-color-surface-container:      var(--vds-color-neutral-3);
     --vds-color-surface-container-high: var(--vds-color-neutral-4);
-    --vds-color-surface-field:          var(--vds-color-neutral-3);
+    /* Translucent, so a field stays visible on any parent, including a
+       navigation surface that is itself step 3. */
+    --vds-color-surface-field:          var(--vds-color-neutral-a3);
     --vds-color-primary-container: var(--vds-color-primary-4);
     --vds-color-on-primary-container: var(--vds-color-primary-12);
     --vds-color-on-surface-variant: var(--vds-color-neutral-11);
@@ -259,8 +261,9 @@
     --vds-color-surface-sunken:   var(--vds-color-surface-container);
     --vds-color-surface-raised:   var(--vds-color-surface-container-low);
     --vds-color-surface-overlay:  var(--vds-color-surface-container-low);
-    --vds-color-surface-hover:    var(--vds-color-neutral-3);
-    --vds-color-surface-active:   var(--vds-color-neutral-4);
+    /* Translucent: an opaque step is darker than a dark overlay and blocks glass. */
+    --vds-color-surface-hover:    var(--vds-color-neutral-a3);
+    --vds-color-surface-active:   var(--vds-color-neutral-a4);
     --vds-color-surface-selected: var(--vds-color-primary-3);
     --vds-color-surface-inverse:  var(--vds-color-neutral-12);
 

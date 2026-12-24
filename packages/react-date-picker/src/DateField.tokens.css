@@ -50,9 +50,9 @@
     --date-field-trigger-size: 1rem;
     --date-field-trigger-color: var(--vds-color-text-muted, #6b7280);
 
-    --time-picker-surface-bg: var(--vds-color-surface-field, var(--vds-color-surface, #ffffff));
-    --time-picker-surface-border-color: var(--vds-color-border-muted, #e5e7eb);
-    --time-picker-surface-shadow: var(--vds-shadow-lg, 0 18px 45px rgb(15 23 42 / 0.18));
+    --time-picker-surface-bg: var(--vds-overlay-bg, var(--vds-color-surface, #ffffff));
+    --time-picker-surface-border-color: var(--vds-overlay-border, var(--vds-color-border-muted, #e5e7eb));
+    --time-picker-surface-shadow: var(--vds-overlay-shadow, var(--vds-shadow-lg, 0 18px 45px rgb(15 23 42 / 0.18)));
     --time-picker-surface-radius: var(--vds-radius-time-picker-surface, 0.75rem);
     --time-picker-surface-inner-radius: var(--vds-radius-time-picker-inner, 0.5rem);
     --time-picker-wheel-surface-bg: color-mix(in oklab, var(--vds-color-bg-subtle, #f8fafc) 90%, var(--vds-color-surface-field, var(--vds-color-surface, #ffffff)));

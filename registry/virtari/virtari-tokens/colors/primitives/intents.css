@@ -122,7 +122,7 @@
     --vds-color-primary-8:  oklch(0.500 0.180 265);
     --vds-color-primary-9:  oklch(0.575 0.200 265);
     --vds-color-primary-10: oklch(0.665 0.195 265);
-    --vds-color-primary-11: oklch(0.760 0.180 265);
+    --vds-color-primary-11: oklch(0.768 0.175 265);
     --vds-color-primary-12: oklch(0.910 0.080 265);
 
     /* Success */
@@ -164,7 +164,7 @@
     --vds-color-danger-8:  oklch(0.500 0.180 25);
     --vds-color-danger-9:  oklch(0.585 0.200 25);
     --vds-color-danger-10: oklch(0.670 0.195 25);
-    --vds-color-danger-11: oklch(0.770 0.175 25);
+    --vds-color-danger-11: oklch(0.792 0.155 25);
     --vds-color-danger-12: oklch(0.910 0.085 25);
 
     /* Info */
