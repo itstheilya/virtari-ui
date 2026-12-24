@@ -1,5 +1,5 @@
 // AUTO-GENERATED. DO NOT EDIT. Source: flag-icons/flags/4x3/jo.svg
-import type { FC } from "react";
+import { useId, type FC } from "react";
 import { cn } from "../../../../lib/utils";
 import type { FlagCoreProps } from "../../Flag";
 
@@ -10,7 +10,10 @@ const FlagJo: FC<FlagCoreProps> = ({
   className,
   style,
   ...rest
-}) => (
+}) => {
+  const uid = `${useId().replace(/[^\w-]/g, "")}-`;
+
+  return (
   <svg
     xmlns="http://www.w3.org/2000/svg"
     viewBox="0 0 640 480"
@@ -27,11 +30,11 @@ const FlagJo: FC<FlagCoreProps> = ({
   >
     {title ? <title>{title}</title> : null}
     <defs>
-    <clipPath id="jo-a">
+    <clipPath id={`${uid}jo-a`}>
       <path fillOpacity=".7" d="M-117.8 0h682.6v512h-682.6z"/>
     </clipPath>
   </defs>
-  <g clipPath="url(#jo-a)" transform="translate(110.5)scale(.9375)">
+  <g clipPath={`url(#${uid}jo-a)`} transform="translate(110.5)scale(.9375)">
     <g fillRule="evenodd" strokeWidth="1pt">
       <path fill="#000001" d="M-117.8 0h1024v170.7h-1024z"/>
       <path fill="#fff" d="M-117.8 170.7h1024v170.6h-1024z"/>
@@ -41,6 +44,7 @@ const FlagJo: FC<FlagCoreProps> = ({
     </g>
   </g>
   </svg>
-);
+  );
+};
 
 export default FlagJo;

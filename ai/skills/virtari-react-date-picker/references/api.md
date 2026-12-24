@@ -191,20 +191,7 @@ export interface CalendarProps extends CalendarVisualProps {
 Source: `packages/react-date-picker/src/Calendar.tsx`
 
 ```tsx
-export function Calendar({
-  size = "md",
-  appearance = "soft",
-  invalid,
-  calendar,
-  locale,
-  footer,
-  className,
-  onViewChange,
-  apiRef,
-  hideInternalActions,
-  ref,
-  ...props
-}: CalendarProps);
+export function Calendar(props: CalendarProps);
 ```
 
 Source: `packages/react-date-picker/src/Calendar.tsx`
@@ -232,20 +219,7 @@ export interface RangeCalendarProps extends CalendarVisualProps {
 Source: `packages/react-date-picker/src/Calendar.tsx`
 
 ```tsx
-export function RangeCalendar({
-  size = "md",
-  appearance = "soft",
-  invalid,
-  calendar,
-  locale,
-  footer,
-  className,
-  onViewChange,
-  apiRef,
-  hideInternalActions,
-  ref,
-  ...props
-}: RangeCalendarProps);
+export function RangeCalendar(props: RangeCalendarProps);
 ```
 
 Source: `packages/react-date-picker/src/context.ts`
@@ -482,6 +456,18 @@ export interface DateRangePickerPresetRenderProps {
 }
 ```
 
+Source: `packages/react-date-picker/src/locale-scope.tsx`
+
+```tsx
+export function LocaleScope({
+  locale,
+  children,
+}: {
+  locale?: string;
+  children: ReactNode;
+});
+```
+
 Source: `packages/react-date-picker/src/picker-overlay.tsx`
 
 ```tsx
@@ -524,6 +510,12 @@ export function useResponsiveCalendarMonthCount(
 Source: `packages/react-date-picker/src/picker-overlay.tsx`
 
 ```tsx
+export function useFocusReturn(getTarget: () => HTMLElement | null | undefined);
+```
+
+Source: `packages/react-date-picker/src/picker-overlay.tsx`
+
+```tsx
 export function PickerActionBar({
   onApply,
   onCancel,
@@ -553,6 +545,8 @@ export function MobilePickerSurface({
   footerClassName,
   children,
   footer,
+  dir,
+  onCloseAutoFocus,
 }: MobilePickerSurfaceProps);
 ```
 
@@ -780,6 +774,7 @@ export function ScrollWheel({
 - `packages/react-date-picker/src/DateRangePicker.tokens.css`
 - `packages/react-date-picker/src/DateRangePicker.tsx`
 - `packages/react-date-picker/src/index.ts`
+- `packages/react-date-picker/src/locale-scope.tsx`
 - `packages/react-date-picker/src/picker-overlay.tsx`
 - `packages/react-date-picker/src/Presets.tsx`
 - `packages/react-date-picker/src/TimeField.css`

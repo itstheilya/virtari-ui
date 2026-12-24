@@ -142,7 +142,7 @@ function WorkflowNodeCard({
       <FlowNodeBody>
         <FlowNodeDescription>{data.description}</FlowNodeDescription>
         {data.preview ? (
-          <Input className="nodrag nopan" inputSize="sm" readOnly value={data.preview} />
+          <Input className="nodrag nopan" inputSize="sm" aria-label="Preview" readOnly value={data.preview} />
         ) : null}
         {data.metrics?.length ? (
           <FlowNodeStats>

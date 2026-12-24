@@ -4,6 +4,8 @@
   .vds-drawer-overlay {
     --vds-drawer-duration: var(--vds-duration-slower);
     --vds-drawer-ease: var(--vds-ease-ios);
+    --vds-drawer-close-duration: var(--vds-duration-slow);
+    --vds-drawer-close-ease: var(--vds-ease-ios);
     position: fixed;
     inset: 0;
     z-index: var(--vds-z-overlay);
@@ -23,6 +25,8 @@
     --vds-drawer-radius: var(--vds-radius-drawer);
     --vds-drawer-duration: var(--vds-duration-slower);
     --vds-drawer-ease: var(--vds-ease-ios);
+    --vds-drawer-close-duration: var(--vds-duration-slow);
+    --vds-drawer-close-ease: var(--vds-ease-ios);
     --vds-drawer-shadow: var(--vds-overlay-shadow, var(--vds-shadow-xl));
     --vds-drawer-shadow-minimized:
       0 0 0 1px color-mix(in oklch, var(--vds-color-border-muted), transparent 40%),
@@ -45,6 +49,8 @@
     box-sizing: border-box;
     padding: 0;
     background: var(--drawer-background);
+    -webkit-backdrop-filter: var(--vds-overlay-backdrop, none);
+    backdrop-filter: var(--vds-overlay-backdrop, none);
     outline: none;
     overflow: hidden;
     overscroll-behavior: contain;
@@ -632,6 +638,8 @@
   [data-vds-drawer-wrapper] {
     --vds-drawer-duration: var(--vds-duration-slower);
     --vds-drawer-ease: var(--vds-ease-ios);
+    --vds-drawer-close-duration: var(--vds-duration-slow);
+    --vds-drawer-close-ease: var(--vds-ease-ios);
     transition:
       transform var(--vds-drawer-duration) var(--vds-drawer-ease),
       border-radius var(--vds-drawer-duration) var(--vds-drawer-ease);

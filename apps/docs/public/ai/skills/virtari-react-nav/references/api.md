@@ -116,6 +116,8 @@ export interface NavContextValue {
    *     collapsed rail can't meaningfully host an inline (accordion) expansion.
    */
   collapsed: boolean;
+  /** Resolved text direction, used to place and mark up portaled submenus. */
+  direction?: "ltr" | "rtl";
 }
 ```
 
@@ -192,6 +194,20 @@ Source: `packages/react-nav/src/context.ts`
 
 ```tsx
 export function useNavPopoverCloser(): NavPopoverCloser | null;
+```
+
+Source: `packages/react-nav/src/context.ts`
+
+```tsx
+export interface NavPanelRecord {
+  trigger: HTMLElement | null;
+  /** The panel while it is open. */
+  panel: HTMLElement | null;
+  /** Where it was when it closed, and when that was. */
+  box: DOMRect | null;
+  closedAt: number;
+  close: () => void;
+}
 ```
 
 Source: `packages/react-nav/src/context.ts`
@@ -602,12 +618,19 @@ export function NavMegaSection({
 }: NavMegaSectionProps);
 ```
 
+Source: `packages/react-nav/src/usePanelMotion.ts`
+
+```tsx
+export function usePanelMotion(panelRef: RefObject<HTMLElement | null>, ctx: NavSubmenuContextValue);
+```
+
 Source: `packages/react-nav/src/useSubmenu.ts`
 
 ```tsx
 export function useSubmenu({
   mode,
   orientation,
+  direction,
   open: openProp,
   onOpenChange,
   placement,
@@ -624,5 +647,6 @@ export function useSubmenu({
 - `packages/react-nav/src/NavItem.tsx`
 - `packages/react-nav/src/NavList.tsx`
 - `packages/react-nav/src/NavSubmenu.tsx`
+- `packages/react-nav/src/usePanelMotion.ts`
 - `packages/react-nav/src/useSubmenu.ts`
 - `packages/react-nav/package.json`

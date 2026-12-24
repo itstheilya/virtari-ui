@@ -1,4 +1,4 @@
-import { forwardRef, useCallback, useId, useMemo } from "react";
+import { forwardRef, useCallback, useId, useMemo, useRef } from "react";
 import type {
   ButtonHTMLAttributes,
   HTMLAttributes,
@@ -20,6 +20,7 @@ import {
   usePaginationContext,
   type PaginationSize,
 } from "./context";
+import { usePagesMotion } from "./use-pages-motion";
 import { computePageRange } from "./use-pagination";
 
 /* ────────────────────────────────────────────────────────────
@@ -63,9 +64,11 @@ export const PaginationRoot = forwardRef<HTMLElement, PaginationRootProps>(
     const setPage = useCallback(
       (next: number) => {
         const clamped = Math.max(0, Math.min(next, pageCount - 1));
-        if (clamped !== clampedPage) onPageChange(clamped);
+        /* Compare with the raw page: an out-of-range page is only displayed as
+         * the last one, so choosing that page must still update the owner. */
+        if (clamped !== page) onPageChange(clamped);
       },
-      [clampedPage, pageCount, onPageChange],
+      [page, pageCount, onPageChange],
     );
 
     const setPageSize = useCallback(
@@ -255,7 +258,11 @@ export function PaginationPageSize({
     size: rootSize,
   } = usePaginationContext();
   const labelId = useId();
-  const effectiveOptions = options ?? pageSizeOptions;
+  const listedOptions = options ?? pageSizeOptions;
+  /* The select is blank when its value has no matching option. */
+  const effectiveOptions = listedOptions.includes(pageSize)
+    ? listedOptions
+    : [...listedOptions, pageSize].sort((a, b) => a - b);
   const effectiveSize = (size ?? rootSize) as SelectSize;
   return (
     <div className={cn("vds-pagination-page-size", className)}>
@@ -308,8 +315,11 @@ export function PaginationPages({
     setPage,
   } = usePaginationContext();
   const items = computePageRange(page, pageCount, siblingCount ?? rootSibling);
+  const listRef = useRef<HTMLUListElement>(null);
+  usePagesMotion(listRef, page);
   return (
     <ul
+      ref={listRef}
       dir="ltr"
       className={cn("vds-pagination-pages", className)}
     >

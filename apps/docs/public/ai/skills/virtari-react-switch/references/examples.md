@@ -26,8 +26,8 @@ All documentation sections importing this package (some demonstrate another pack
 - `bottom-nav/5` — Centre FAB; source `apps/docs/src/pages/BottomNavPage.tsx` lines 212–240.
 - `bottom-nav/6` — Floating + elevated; source `apps/docs/src/pages/BottomNavPage.tsx` lines 242–264.
 - `bottom-nav/7` — RTL; source `apps/docs/src/pages/BottomNavPage.tsx` lines 266–275.
-- `bottom-nav/8` — Playground; source `apps/docs/src/pages/BottomNavPage.tsx` lines 277–351.
-- `bottom-nav/9` — Usage; source `apps/docs/src/pages/BottomNavPage.tsx` lines 353–368.
+- `bottom-nav/8` — Playground; source `apps/docs/src/pages/BottomNavPage.tsx` lines 277–352.
+- `bottom-nav/9` — Usage; source `apps/docs/src/pages/BottomNavPage.tsx` lines 354–369.
 - `button/1` — Live playground; source `apps/docs/src/pages/ButtonPage.tsx` lines 214–316.
 - `button/2` — Variants; source `apps/docs/src/pages/ButtonPage.tsx` lines 322–354.
 - `button/3` — Colors; source `apps/docs/src/pages/ButtonPage.tsx` lines 360–380.
@@ -73,7 +73,7 @@ All documentation sections importing this package (some demonstrate another pack
 - `data-table/16` — Cell primitives library; source `apps/docs/src/pages/DataTablePage.tsx` lines 1177–1182.
 - `data-table/17` — Filter drawer (advanced); source `apps/docs/src/pages/DataTablePage.tsx` lines 1183–1188.
 - `data-table/18` — Customize view drawer; source `apps/docs/src/pages/DataTablePage.tsx` lines 1189–1194.
-- `data-table-users/page` — data-table-users page; source `apps/docs/src/pages/DataTableUsersPage.tsx` lines 1–1553.
+- `data-table-users/page` — data-table-users page; source `apps/docs/src/pages/DataTableUsersPage.tsx` lines 1–1554.
 - `drawer/1` — Overview; source `apps/docs/src/pages/DrawerPage.tsx` lines 1297–1307.
 - `drawer/2` — Quick start; source `apps/docs/src/pages/DrawerPage.tsx` lines 1309–1347.
 - `drawer/3` — Anatomy; source `apps/docs/src/pages/DrawerPage.tsx` lines 1349–1379.
@@ -110,10 +110,10 @@ All documentation sections importing this package (some demonstrate another pack
 - `number-input/6` — Mouse Wheel; source `apps/docs/src/pages/NumberInputPage.tsx` lines 220–225.
 - `number-input/7` — States; source `apps/docs/src/pages/NumberInputPage.tsx` lines 227–234.
 - `number-input/8` — Usage; source `apps/docs/src/pages/NumberInputPage.tsx` lines 236–263.
-- `sizing/1` — Size System; source `apps/docs/src/pages/SizingPage.tsx` lines 30–42.
-- `sizing/2` — Height-Ramp Components; source `apps/docs/src/pages/SizingPage.tsx` lines 44–72.
-- `sizing/3` — Proportional Components; source `apps/docs/src/pages/SizingPage.tsx` lines 74–108.
-- `sizing/4` — Target size guidance; source `apps/docs/src/pages/SizingPage.tsx` lines 110–114.
+- `sizing/1` — Size System; source `apps/docs/src/pages/SizingPage.tsx` lines 30–43.
+- `sizing/2` — Height-Ramp Components; source `apps/docs/src/pages/SizingPage.tsx` lines 45–73.
+- `sizing/3` — Proportional Components; source `apps/docs/src/pages/SizingPage.tsx` lines 75–109.
+- `sizing/4` — Target size guidance; source `apps/docs/src/pages/SizingPage.tsx` lines 111–115.
 - `switch/1` — Sizes; source `apps/docs/src/pages/SwitchPage.tsx` lines 10–17.
 - `switch/2` — States; source `apps/docs/src/pages/SwitchPage.tsx` lines 19–26.
 - `switch/3` — Labels and form reset; source `apps/docs/src/pages/SwitchPage.tsx` lines 28–37.

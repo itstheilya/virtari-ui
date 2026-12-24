@@ -1,5 +1,5 @@
 // AUTO-GENERATED. DO NOT EDIT. Source: flag-icons/flags/4x3/aw.svg
-import type { FC } from "react";
+import { useId, type FC } from "react";
 import { cn } from "../../../../lib/utils";
 import type { FlagCoreProps } from "../../Flag";
 
@@ -10,7 +10,10 @@ const FlagAw: FC<FlagCoreProps> = ({
   className,
   style,
   ...rest
-}) => (
+}) => {
+  const uid = `${useId().replace(/[^\w-]/g, "")}-`;
+
+  return (
   <svg
     xmlns="http://www.w3.org/2000/svg"
     viewBox="0 0 640 480"
@@ -27,11 +30,11 @@ const FlagAw: FC<FlagCoreProps> = ({
   >
     {title ? <title>{title}</title> : null}
     <defs>
-    <clipPath id="aw-a">
+    <clipPath id={`${uid}aw-a`}>
       <path fillOpacity=".7" d="M0 0h288v216H0z"/>
     </clipPath>
   </defs>
-  <g clipPath="url(#aw-a)" transform="scale(2.2222)">
+  <g clipPath={`url(#${uid}aw-a)`} transform="scale(2.2222)">
     <path fill="#39c" d="M0 0v216h324V0z"/>
     <path fill="#ff0" d="M0 144v12h324v-12zm0 24v12h324v-12z"/>
   </g>
@@ -211,6 +214,7 @@ const FlagAw: FC<FlagCoreProps> = ({
   <path fill="#ccf" d="m139.7 231.8 3 3zm5.9 0 3 3z"/>
   <path fill="#9cc" d="m139.7 234.7 3 3zm5.9 0 3 3zm-3 6 3 2.9z"/>
   </svg>
-);
+  );
+};
 
 export default FlagAw;

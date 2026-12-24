@@ -79,22 +79,18 @@ export function DataTableCustomizeDrawer({
   const handleDragEnd = (event: DragEndEvent) => {
     const { active, over } = event;
     if (!over || active.id === over.id) return;
-    setColumns((prev) => {
-      const oldIndex = prev.findIndex((c) => c.id === active.id);
-      const newIndex = prev.findIndex((c) => c.id === over.id);
-      if (oldIndex < 0 || newIndex < 0) return prev;
-      const next = arrayMove(prev, oldIndex, newIndex);
-      onColumnsChange(next);
-      return next;
-    });
+    const oldIndex = columns.findIndex((c) => c.id === active.id);
+    const newIndex = columns.findIndex((c) => c.id === over.id);
+    if (oldIndex < 0 || newIndex < 0) return;
+    const next = arrayMove(columns, oldIndex, newIndex);
+    setColumns(next);
+    onColumnsChange(next);
   };
 
   const toggleVisibility = (id: string, visible: boolean) => {
-    setColumns((prev) => {
-      const next = prev.map((c) => (c.id === id ? { ...c, visible } : c));
-      onColumnsChange(next);
-      return next;
-    });
+    const next = columns.map((c) => (c.id === id ? { ...c, visible } : c));
+    setColumns(next);
+    onColumnsChange(next);
   };
 
   const handleReset = () => {
@@ -134,6 +130,7 @@ export function DataTableCustomizeDrawer({
               value={search}
               onChange={(e) => setSearch(e.target.value)}
               placeholder="Search columns…"
+              aria-label="Search columns"
             />
 
             <DndContext
@@ -199,7 +196,7 @@ function SortableColumnItem({ column, onToggle }: SortableColumnItemProps) {
         type="button"
         {...attributes}
         {...listeners}
-        aria-label="Drag to reorder"
+        aria-label={`Reorder ${column.label}`}
         className="vds-data-table-customize-item-drag"
       >
         <IconGripVertical size={14} stroke={1.75} aria-hidden focusable={false} />

@@ -150,6 +150,11 @@ export interface TableProps
   hoverable?: boolean;
   /** Dim the tbody while data is loading. Default: `false`. */
   loading?: boolean;
+  /**
+   * Animate rows as they are added, removed or reordered. Give rows a stable
+   * `key`. Expects one <TableBody>. Default: `false`.
+   */
+  animateRows?: boolean;
   /** Forward props onto the inner <table> (e.g., `id`, `aria-label`). */
   tableProps?: React.TableHTMLAttributes<HTMLTableElement>;
   /** Ref onto the inner <table>. */
@@ -175,6 +180,7 @@ export function Table({
   stickyHeader = false,
   hoverable = false,
   loading = false,
+  animateRows = false,
   tableProps,
   tableRef,
   ref,

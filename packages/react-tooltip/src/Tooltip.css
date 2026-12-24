@@ -23,14 +23,22 @@
     line-height: var(--tooltip-line-height);
     text-wrap: pretty;
 
-    user-select: none;
-    pointer-events: none;
-    will-change: transform, opacity;
-
-    animation: vds-tooltip-in var(--tooltip-enter-duration) var(--tooltip-enter-ease) forwards;
+    /* Buds out of its trigger. Only a delayed open has a starting style: moving
+       on to a neighbouring trigger shows the next tooltip at once. */
+    transform-origin: var(--vds-tooltip-content-transform-origin, center);
+    transition:
+      opacity var(--tooltip-fade-duration) var(--tooltip-fade-ease),
+      filter var(--tooltip-fade-duration) var(--tooltip-fade-ease),
+      scale var(--tooltip-enter-duration) var(--tooltip-enter-ease),
+      translate var(--tooltip-enter-duration) var(--tooltip-enter-ease);
 
     &[data-state="closed"] {
-      animation: vds-tooltip-out var(--tooltip-exit-duration) var(--tooltip-exit-ease) forwards;
+      opacity: 0;
+      scale: var(--tooltip-exit-scale);
+      transition-duration: var(--tooltip-exit-duration);
+      transition-timing-function: var(--tooltip-exit-ease);
+      /* Keeps the primitive mounted until the transition above has ended. */
+      animation: vds-tooltip-exit var(--tooltip-exit-duration);
     }
 
     &:focus-visible {
@@ -38,30 +46,18 @@
     }
   }
 
-  /* ─────────────────────────────────────────────
-   * Per-side directional slide on enter
-   * (the keyframes share opacity 0→1 + a small
-   *  translate from the trigger toward the side)
-   * ───────────────────────────────────────────── */
-  .vds-tooltip-content[data-side="top"] {
-    animation-name: vds-tooltip-in-from-bottom;
-    &[data-state="closed"] { animation-name: vds-tooltip-out-to-bottom; }
-  }
-  .vds-tooltip-content[data-side="bottom"] {
-    animation-name: vds-tooltip-in-from-top;
-    &[data-state="closed"] { animation-name: vds-tooltip-out-to-top; }
-  }
-  /* Logical side animations — `data-side` is resolved physical (flipped by
-     the primitive under dir="rtl"); the keyframes themselves flip their translate
-     direction under :dir(rtl) via --tooltip-x-inline, so the motion always
-     points from the trigger toward the content's resting position. */
-  .vds-tooltip-content[data-side="left"] {
-    animation-name: vds-tooltip-in-from-inline-end;
-    &[data-state="closed"] { animation-name: vds-tooltip-out-to-inline-end; }
-  }
-  .vds-tooltip-content[data-side="right"] {
-    animation-name: vds-tooltip-in-from-inline-start;
-    &[data-state="closed"] { animation-name: vds-tooltip-out-to-inline-start; }
+  .vds-tooltip-content[data-side="top"] { --_tooltip-from: 0 var(--tooltip-enter-translate); }
+  .vds-tooltip-content[data-side="bottom"] { --_tooltip-from: 0 calc(var(--tooltip-enter-translate) * -1); }
+  .vds-tooltip-content[data-side="left"] { --_tooltip-from: var(--tooltip-enter-translate) 0; }
+  .vds-tooltip-content[data-side="right"] { --_tooltip-from: calc(var(--tooltip-enter-translate) * -1) 0; }
+
+  @starting-style {
+    .vds-tooltip-content[data-state="delayed-open"] {
+      opacity: 0;
+      scale: var(--tooltip-enter-scale);
+      translate: var(--_tooltip-from, 0 0);
+      filter: blur(var(--tooltip-enter-blur));
+    }
   }
 
   /* ─────────────────────────────────────────────
@@ -73,74 +69,16 @@
     block-size: calc(var(--tooltip-arrow-size) / 2);
   }
 
-  /* Reduced motion — keep just a fade */
   @media (prefers-reduced-motion: reduce) {
-    .vds-tooltip-content,
-    .vds-tooltip-content[data-side] {
-      animation-name: vds-tooltip-in;
-      animation-duration: 0ms;
-    }
-    .vds-tooltip-content[data-state="closed"],
-    .vds-tooltip-content[data-side][data-state="closed"] {
-      animation-name: vds-tooltip-out;
-      animation-duration: 0ms;
+    .vds-tooltip-content {
+      --tooltip-enter-scale: 1;
+      --tooltip-exit-scale: 1;
+      --tooltip-enter-translate: 0px;
+      --tooltip-enter-blur: 0px;
     }
   }
 
-  /* ─────────────────────────────────────────────
-   * Keyframes (scoped to the component)
-   * ───────────────────────────────────────────── */
-  @keyframes vds-tooltip-in {
-    from { opacity: 0; }
-    to   { opacity: 1; }
-  }
-  @keyframes vds-tooltip-out {
-    from { opacity: 1; }
-    to   { opacity: 0; }
-  }
-
-  @keyframes vds-tooltip-in-from-top {
-    from { opacity: 0; transform: translateY(calc(var(--tooltip-enter-translate) * -1)); }
-    to   { opacity: 1; transform: translateY(0); }
-  }
-  @keyframes vds-tooltip-out-to-top {
-    from { opacity: 1; transform: translateY(0); }
-    to   { opacity: 0; transform: translateY(calc(var(--tooltip-enter-translate) * -1)); }
-  }
-
-  @keyframes vds-tooltip-in-from-bottom {
-    from { opacity: 0; transform: translateY(var(--tooltip-enter-translate)); }
-    to   { opacity: 1; transform: translateY(0); }
-  }
-  @keyframes vds-tooltip-out-to-bottom {
-    from { opacity: 1; transform: translateY(0); }
-    to   { opacity: 0; transform: translateY(var(--tooltip-enter-translate)); }
-  }
-
-  /* Inline-axis keyframes use a CSS variable so the translate direction
-     mirrors automatically in RTL without duplicating the rules. */
-  .vds-tooltip-content {
-    --tooltip-x-inline: calc(var(--tooltip-enter-translate) * -1);
-  }
-  :where([dir="rtl"]) .vds-tooltip-content {
-    --tooltip-x-inline: var(--tooltip-enter-translate);
-  }
-
-  @keyframes vds-tooltip-in-from-inline-start {
-    from { opacity: 0; transform: translateX(var(--tooltip-x-inline)); }
-    to   { opacity: 1; transform: translateX(0); }
-  }
-  @keyframes vds-tooltip-out-to-inline-start {
-    from { opacity: 1; transform: translateX(0); }
-    to   { opacity: 0; transform: translateX(var(--tooltip-x-inline)); }
-  }
-
-  @keyframes vds-tooltip-in-from-inline-end {
-    from { opacity: 0; transform: translateX(calc(var(--tooltip-x-inline) * -1)); }
-    to   { opacity: 1; transform: translateX(0); }
-  }
-  @keyframes vds-tooltip-out-to-inline-end {
-    from { opacity: 1; transform: translateX(0); }
-    to   { opacity: 0; transform: translateX(calc(var(--tooltip-x-inline) * -1)); }
+  @keyframes vds-tooltip-exit {
+    to { visibility: visible; }
   }
 }

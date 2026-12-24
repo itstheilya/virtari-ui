@@ -139,6 +139,7 @@ export function FlowCanvas<
   defaultEdgeOptions,
   fitView = true,
   fitViewOptions,
+  id,
   maxZoom = 1.2,
   minZoom = 0.72,
   showBackground = true,

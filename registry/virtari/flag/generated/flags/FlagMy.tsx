@@ -1,5 +1,5 @@
 // AUTO-GENERATED. DO NOT EDIT. Source: flag-icons/flags/4x3/my.svg
-import type { FC } from "react";
+import { useId, type FC } from "react";
 import { cn } from "../../../../lib/utils";
 import type { FlagCoreProps } from "../../Flag";
 
@@ -10,7 +10,10 @@ const FlagMy: FC<FlagCoreProps> = ({
   className,
   style,
   ...rest
-}) => (
+}) => {
+  const uid = `${useId().replace(/[^\w-]/g, "")}-`;
+
+  return (
   <svg
     xmlns="http://www.w3.org/2000/svg"
     viewBox="0 0 640 480"
@@ -26,7 +29,7 @@ const FlagMy: FC<FlagCoreProps> = ({
     {...rest}
   >
     {title ? <title>{title}</title> : null}
-    <g clipPath="url(#my-a)">
+    <g clipPath={`url(#${uid}my-a)`}>
     <path fill="#C00" d="M0 0h640v480H0z"/>
     <path fill="#C00" d="M0 0h640v34.3H0z"/>
     <path fill="#fff" d="M0 34.3h640v34.3H0z"/>
@@ -46,11 +49,12 @@ const FlagMy: FC<FlagCoreProps> = ({
     <path fill="#FC0" d="m207.5 73.8 6 40.7 23-34-12.4 39.2 35.5-20.8-28.1 30 41-3.2-38.3 14.8 38.3 14.8-41-3.2 28.1 30-35.5-20.8 12.3 39.3-23-34.1-6 40.7-5.9-40.7-23 34 12.4-39.2-35.5 20.8 28-30-41 3.2 38.4-14.8-38.3-14.8 41 3.2-28.1-30 35.5 20.8-12.4-39.3 23 34.1zm-33.3 1.7a71 71 0 0 0-100 65 71 71 0 0 0 100 65 80 80 0 0 1-83.2 6.2 80 80 0 0 1-43.4-71.2 80 80 0 0 1 126.6-65"/>
   </g>
   <defs>
-    <clipPath id="my-a">
+    <clipPath id={`${uid}my-a`}>
       <path fill="#fff" d="M0 0h640v480H0z"/>
     </clipPath>
   </defs>
   </svg>
-);
+  );
+};
 
 export default FlagMy;

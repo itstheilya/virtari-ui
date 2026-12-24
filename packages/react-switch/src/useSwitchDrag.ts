@@ -1,10 +1,13 @@
 import { useCallback, useEffect, useMemo, useRef } from "react";
 import { flushSync } from "react-dom";
+import { prefersReducedMotion, rubberBand } from "@virtari-packages/utils";
 
 const DRAG_THRESHOLD_PX = 6;
 const VELOCITY_WINDOW_MS = 80;
 const VELOCITY_THRESHOLD_PX_PER_MS = 0.3;
 const SAMPLE_CAPACITY = 4;
+/** How far a knob pulled past the end of its track can give, in px. */
+const OVERPULL_PX = 5;
 const CLICK_SUPPRESSION_TTL_MS = 500;
 
 interface VelocitySample {
@@ -247,8 +250,9 @@ export function useSwitchDrag(config: SwitchDragConfig): SwitchDragBinding {
         Math.max(session.startTranslate + deltaX, session.minTranslate),
         session.maxTranslate,
       );
+      const over = prefersReducedMotion() ? 0 : rubberBand(session.startTranslate + deltaX - next, OVERPULL_PX);
       const thumb = thumbElRef.current;
-      if (thumb) thumb.style.translate = `${next}px -50%`;
+      if (thumb) thumb.style.translate = `${(next + over).toFixed(2)}px -50%`;
     };
 
     const releaseCapture = (session: DragSession) => {

@@ -34,6 +34,7 @@ import {
   useMemo,
   useRef,
   useState,
+  useSyncExternalStore,
   type CSSProperties,
   type ComponentProps,
   type HTMLAttributes,
@@ -152,6 +153,18 @@ interface ActiveStopSnapshot {
   color: RgbaColor;
 }
 
+/** Follow a pointer drag until it ends, including canceled gestures. */
+function trackPointerDrag(onMove: (event: PointerEvent) => void) {
+  const stop = () => {
+    window.removeEventListener("pointermove", onMove);
+    window.removeEventListener("pointerup", stop);
+    window.removeEventListener("pointercancel", stop);
+  };
+  window.addEventListener("pointermove", onMove);
+  window.addEventListener("pointerup", stop);
+  window.addEventListener("pointercancel", stop);
+}
+
 function toFiniteNumber(value: number, fallback = 0) {
   return Number.isFinite(value) ? value : fallback;
 }
@@ -250,18 +263,11 @@ function SliderControl({
   }
 
   function handlePointerDown(event: ReactPointerEvent<HTMLDivElement>) {
-    if (disabled) return;
+    if (disabled || event.button !== 0) return;
     event.preventDefault();
     updateFromClientX(event.clientX);
 
-    const move = (nativeEvent: PointerEvent) => updateFromClientX(nativeEvent.clientX);
-    const up = () => {
-      window.removeEventListener("pointermove", move);
-      window.removeEventListener("pointerup", up);
-    };
-
-    window.addEventListener("pointermove", move);
-    window.addEventListener("pointerup", up, { once: true });
+    trackPointerDrag((nativeEvent) => updateFromClientX(nativeEvent.clientX));
   }
 
   function handleKeyDown(event: KeyboardEvent<HTMLDivElement>) {
@@ -295,6 +301,7 @@ function SliderControl({
       aria-valuemin={min}
       aria-valuemax={max}
       aria-valuenow={safeRound(safeValue, 2, min)}
+      aria-disabled={disabled || undefined}
       className={cn("vds-color-picker-slider", className)}
       data-disabled={disabled ? "true" : undefined}
       onPointerDown={handlePointerDown}
@@ -303,7 +310,8 @@ function SliderControl({
       <span className="vds-color-picker-slider-track" style={{ background }} />
       <span
         className="vds-color-picker-slider-thumb"
-        style={{ insetInlineStart: `${toFiniteNumber(percent, 0)}%` }}
+        // Color axes run left to right in every writing direction.
+        style={{ left: `${toFiniteNumber(percent, 0)}%` }}
       />
     </div>
   );
@@ -364,9 +372,12 @@ function NumberField({
   className,
   onWheel,
   onKeyDown,
+  onBlur,
   ...props
 }: NumberFieldProps) {
   const ref = useRef<HTMLInputElement>(null);
+  // Keep unfinished text ("", "12.") visible until the field loses focus.
+  const [draft, setDraft] = useState<string | null>(null);
 
   // Native wheel listener (passive=false so we can preventDefault).
   useEffect(() => {
@@ -383,6 +394,7 @@ function NumberField({
       if (typeof min === "number") next = Math.max(min, next);
       if (typeof max === "number") next = Math.min(max, next);
       const precision = magnitude < 1 ? 2 : 0;
+      setDraft(null);
       onValueChange(String(round(next, precision)));
     };
     node.addEventListener("wheel", handler, { passive: false });
@@ -401,6 +413,7 @@ function NumberField({
     let next = current + magnitude * direction;
     if (typeof min === "number") next = Math.max(min, next);
     if (typeof max === "number") next = Math.min(max, next);
+    setDraft(null);
     onValueChange(String(round(next, 0)));
   }
 
@@ -410,8 +423,15 @@ function NumberField({
       inputSize={inputSize}
       type="text"
       inputMode="decimal"
-      value={value}
-      onChange={(event) => onValueChange(event.currentTarget.value)}
+      value={draft ?? value}
+      onChange={(event) => {
+        setDraft(event.currentTarget.value);
+        onValueChange(event.currentTarget.value);
+      }}
+      onBlur={(event) => {
+        setDraft(null);
+        onBlur?.(event);
+      }}
       onKeyDown={handleKeyDown}
       onWheel={onWheel}
       className={cn("vds-color-picker-input", className)}
@@ -425,20 +445,45 @@ function HexField({
   className,
   inputSize = "xs",
   onValueChange,
+  onBlur,
   ...props
 }: Omit<ComponentProps<typeof Input>, "onChange" | "value"> & {
   value: string;
   onValueChange: (raw: string) => void;
 }) {
+  const [draft, setDraft] = useState<string | null>(null);
+
   return (
     <Input
       inputSize={inputSize}
       type="text"
-      value={value}
-      onChange={(event) => onValueChange(event.currentTarget.value)}
+      value={draft ?? value}
+      onChange={(event) => {
+        setDraft(event.currentTarget.value);
+        onValueChange(event.currentTarget.value);
+      }}
+      onBlur={(event) => {
+        setDraft(null);
+        onBlur?.(event);
+      }}
       className={cn("vds-color-picker-input vds-color-picker-input--hex", className)}
       {...props}
     />
+  );
+}
+
+function isSameRgb(left: RgbaColor, right: RgbaColor) {
+  return left.r === right.r && left.g === right.g && left.b === right.b;
+}
+
+const subscribeToNothing = () => () => {};
+
+/** False during server rendering and hydration, then the browser's support. */
+function useEyeDropperAvailable() {
+  return useSyncExternalStore(
+    subscribeToNothing,
+    () => typeof window.EyeDropper === "function",
+    () => false,
   );
 }
 
@@ -482,18 +527,29 @@ function SolidEditor({
 }: SolidEditorProps) {
   const saturationRef = useRef<HTMLDivElement>(null);
   const labelId = useId();
-  const hsva = rgbaToHsva(color);
-  const hsla = rgbaToHsla(color);
-  const fields = getFieldDescriptors(color, format);
-  const eyeDropperSupported =
-    allowEyedropper && typeof window !== "undefined" && typeof window.EyeDropper === "function";
+  // RGB drops hue for grays and saturation for black. Keep the last chosen
+  // HSV position for as long as it still describes the current color.
+  const [chosenHsva, setChosenHsva] = useState<HsvaColor | null>(null);
+  const hsva =
+    chosenHsva && isSameRgb(hsvaToRgba(chosenHsva), color)
+      ? { ...chosenHsva, a: color.a }
+      : rgbaToHsva(color);
+  const hsla = { ...rgbaToHsla(color), h: hsva.h };
+  const fields = getFieldDescriptors(color, format, hsla, hsva);
+  const eyeDropperAvailable = useEyeDropperAvailable();
+  const eyeDropperSupported = allowEyedropper && eyeDropperAvailable;
+
+  function changeHsva(next: HsvaColor) {
+    setChosenHsva(next);
+    onColorChange(hsvaToRgba(next));
+  }
 
   const saturationStyle = {
     "--color-picker-hue": `${hsva.h}deg`,
   } as CSSProperties;
 
   function handleSaturationPointerDown(event: ReactPointerEvent<HTMLDivElement>) {
-    if (disabled) return;
+    if (disabled || event.button !== 0) return;
     event.preventDefault();
 
     const update = (clientX: number, clientY: number) => {
@@ -501,17 +557,11 @@ function SolidEditor({
       if (!rect) return;
       const nextS = clamp(((clientX - rect.left) / rect.width) * 100, 0, 100);
       const nextV = clamp(100 - ((clientY - rect.top) / rect.height) * 100, 0, 100);
-      onColorChange(hsvaToRgba({ ...hsva, s: nextS, v: nextV }));
+      changeHsva({ ...hsva, s: nextS, v: nextV });
     };
 
     update(event.clientX, event.clientY);
-    const move = (e: PointerEvent) => update(e.clientX, e.clientY);
-    const up = () => {
-      window.removeEventListener("pointermove", move);
-      window.removeEventListener("pointerup", up);
-    };
-    window.addEventListener("pointermove", move);
-    window.addEventListener("pointerup", up, { once: true });
+    trackPointerDrag((e) => update(e.clientX, e.clientY));
   }
 
   function handleSaturationKeyDown(event: KeyboardEvent<HTMLDivElement>) {
@@ -523,7 +573,7 @@ function SolidEditor({
     if (event.key === "ArrowUp") next = { ...hsva, v: clamp(hsva.v + 1, 0, 100) };
     if (!next) return;
     event.preventDefault();
-    onColorChange(hsvaToRgba(next));
+    changeHsva(next);
   }
 
   async function handleEyeDropper() {
@@ -578,8 +628,11 @@ function SolidEditor({
     if (format === "hsl") {
       const next = Number.parseFloat(raw);
       if (!Number.isFinite(next)) return;
+      if (index === 0) {
+        changeHsva({ ...hsva, h: clamp(next, 0, 360) });
+        return;
+      }
       const draft: HslaColor = { ...hsla };
-      if (index === 0) draft.h = next;
       if (index === 1) draft.s = clamp(next, 0, 100);
       if (index === 2) draft.l = clamp(next, 0, 100);
       if (index === 3) draft.a = clamp(next / 100, 0, 1);
@@ -589,11 +642,11 @@ function SolidEditor({
     const next = Number.parseFloat(raw);
     if (!Number.isFinite(next)) return;
     const draft: HsvaColor = { ...hsva };
-    if (index === 0) draft.h = next;
+    if (index === 0) draft.h = clamp(next, 0, 360);
     if (index === 1) draft.s = clamp(next, 0, 100);
     if (index === 2) draft.v = clamp(next, 0, 100);
     if (index === 3) draft.a = clamp(next / 100, 0, 1);
-    onColorChange(hsvaToRgba(draft));
+    changeHsva(draft);
   }
 
   return (
@@ -614,7 +667,7 @@ function SolidEditor({
         <span
           className="vds-color-picker-saturation-thumb"
           style={{
-            insetInlineStart: `${toFiniteNumber(hsva.s, 0)}%`,
+            left: `${toFiniteNumber(hsva.s, 0)}%`,
             insetBlockStart: `${toFiniteNumber(100 - hsva.v, 0)}%`,
           }}
         />
@@ -645,7 +698,7 @@ function SolidEditor({
             step={1}
             disabled={disabled}
             background="linear-gradient(90deg, #FF0000 0%, #FFFF00 17%, #00FF00 33%, #00FFFF 50%, #0000FF 67%, #FF00FF 83%, #FF0000 100%)"
-            onChange={(nextHue) => onColorChange(hsvaToRgba({ ...hsva, h: nextHue }))}
+            onChange={(nextHue) => changeHsva({ ...hsva, h: nextHue })}
           />
         </div>
 
@@ -821,6 +874,7 @@ export const ColorPicker = forwardRef<HTMLDivElement, ColorPickerProps>(function
   const [codeError, setCodeError] = useState<string | null>(null);
   const [copied, setCopied] = useState(false);
   const gradientTrackRef = useRef<HTMLDivElement>(null);
+  const stopDraggedRef = useRef(false);
   const activeStopSnapshotRef = useRef<ActiveStopSnapshot | null>(null);
   const lastGradientTypeRef = useRef<Exclude<ColorPickerType, "solid">>(
     initialValue.type === "solid" ? "linear" : initialValue.type,
@@ -850,8 +904,6 @@ export const ColorPicker = forwardRef<HTMLDivElement, ColorPickerProps>(function
   const activeColor = getActiveColor(currentValue, activeStopId);
   const cssValue = serializeColorPickerValue(currentValue);
   const internalMode: InternalMode = activeType === "solid" ? "solid" : "gradient";
-  const eyeDropperSupported =
-    allowEyedropper && typeof window !== "undefined" && typeof window.EyeDropper === "function";
   const swatchColors = swatches
     .map((swatch) => parseColorString(swatch))
     .filter((swatch): swatch is RgbaColor => swatch != null);
@@ -959,7 +1011,7 @@ export const ColorPicker = forwardRef<HTMLDivElement, ColorPickerProps>(function
   }
 
   function handleGradientTrackPointerDown(event: ReactPointerEvent<HTMLDivElement>) {
-    if (disabled || currentValue.type === "solid") return;
+    if (disabled || event.button !== 0 || currentValue.type === "solid") return;
     if ((event.target as HTMLElement).closest("[data-stop-handle]")) return;
     const rect = gradientTrackRef.current?.getBoundingClientRect();
     if (!rect) return;
@@ -971,7 +1023,7 @@ export const ColorPicker = forwardRef<HTMLDivElement, ColorPickerProps>(function
   }
 
   function handleStopPointerDown(stopId: string, event: ReactPointerEvent<HTMLButtonElement>) {
-    if (disabled || currentValue.type === "solid") return;
+    if (disabled || event.button !== 0 || currentValue.type === "solid") return;
     event.preventDefault();
     setActiveStopId(stopId);
 
@@ -984,16 +1036,13 @@ export const ColorPicker = forwardRef<HTMLDivElement, ColorPickerProps>(function
       emitValue(updateStopPosition(currentValue, stopId, position), stopId);
     };
 
-    const move = (e: PointerEvent) => {
+    stopDraggedRef.current = false;
+    trackPointerDrag((e) => {
       if (Math.abs(e.clientX - startX) > 2) moved = true;
-      if (moved) update(e.clientX);
-    };
-    const up = () => {
-      window.removeEventListener("pointermove", move);
-      window.removeEventListener("pointerup", up);
-    };
-    window.addEventListener("pointermove", move);
-    window.addEventListener("pointerup", up, { once: true });
+      if (!moved) return;
+      stopDraggedRef.current = true;
+      update(e.clientX);
+    });
   }
 
   function handleStopKeyDown(stop: ColorStop, event: KeyboardEvent<HTMLButtonElement>) {
@@ -1017,8 +1066,12 @@ export const ColorPicker = forwardRef<HTMLDivElement, ColorPickerProps>(function
 
   async function handleCopyCss() {
     if (typeof navigator === "undefined" || !navigator.clipboard) return;
-    await navigator.clipboard.writeText(cssValue);
-    setCopied(true);
+    try {
+      await navigator.clipboard.writeText(cssValue);
+      setCopied(true);
+    } catch {
+      // Permission denied: leave the button in its idle state.
+    }
   }
 
   function handleCodeApply() {
@@ -1056,7 +1109,17 @@ export const ColorPicker = forwardRef<HTMLDivElement, ColorPickerProps>(function
     }
     if (field === "hex") {
       const color = parseColorString(raw.startsWith("#") ? raw : `#${raw}`);
-      if (color) emitValue(updateStopById(currentValue, stopId, { color }), stopId);
+      const stop = currentValue.stops.find((item) => item.id === stopId);
+      if (color && stop) {
+        // Only an 8-digit value sets alpha explicitly.
+        const hasAlpha = allowAlpha && /^#?[\da-f]{8}$/i.test(raw.trim());
+        emitValue(
+          updateStopById(currentValue, stopId, {
+            color: { ...color, a: hasAlpha ? color.a : stop.color.a },
+          }),
+          stopId,
+        );
+      }
       return;
     }
     const alpha = Number.parseFloat(raw);
@@ -1109,7 +1172,7 @@ export const ColorPicker = forwardRef<HTMLDivElement, ColorPickerProps>(function
               /* Draws the track corner the mode buttons subtract from —
                  see the host block in ColorPicker.css. */
               data-radius-host=""
-              role="tablist"
+              role="group"
               aria-label="Picker mode"
             >
               {MODE_OPTIONS.map((option) => {
@@ -1164,7 +1227,7 @@ export const ColorPicker = forwardRef<HTMLDivElement, ColorPickerProps>(function
           onFormatChange={setCurrentFormat}
           onColorChange={applyActiveColor}
           allowAlpha={allowAlpha}
-          allowEyedropper={eyeDropperSupported}
+          allowEyedropper={allowEyedropper}
           disabled={disabled}
         />
       ) : currentView !== "code" && isGradient ? (
@@ -1248,11 +1311,16 @@ export const ColorPicker = forwardRef<HTMLDivElement, ColorPickerProps>(function
                 className="vds-color-picker-stop"
                 data-active={stop.id === activeStopId ? "true" : undefined}
                 style={{
-                  insetInlineStart: `${toFiniteNumber(stop.position, 0)}%`,
+                  left: `${toFiniteNumber(stop.position, 0)}%`,
                   "--color-picker-stop-color": rgbaToHexString(stop.color, stop.color.a < 1),
                 } as CSSProperties}
                 aria-label={`Gradient stop at ${safeRound(stop.position, 1)} percent`}
                 onClick={() => {
+                  // The click that ends a drag must not open the color editor.
+                  if (stopDraggedRef.current) {
+                    stopDraggedRef.current = false;
+                    return;
+                  }
                   setActiveStopId(stop.id);
                   setOpenStopId(stop.id);
                 }}
@@ -1392,7 +1460,7 @@ export const ColorPicker = forwardRef<HTMLDivElement, ColorPickerProps>(function
                         onFormatChange={setCurrentFormat}
                         onColorChange={(next) => applyStopColor(stop.id, next)}
                         allowAlpha={allowAlpha}
-                        allowEyedropper={eyeDropperSupported}
+                        allowEyedropper={allowEyedropper}
                         disabled={disabled}
                       />
                     </PopoverContent>
@@ -1512,7 +1580,7 @@ export const ColorPicker = forwardRef<HTMLDivElement, ColorPickerProps>(function
       ) : null}
 
       {currentView !== "code" && swatchColors.length ? (
-        <div className="vds-color-picker-swatches" aria-label="Swatches">
+        <div className="vds-color-picker-swatches" role="group" aria-label="Swatches">
           {swatchColors.map((swatch, index) => (
             <button
               key={`${swatch.r}-${swatch.g}-${swatch.b}-${swatch.a}-${index}`}
@@ -1556,8 +1624,13 @@ export const ColorPicker = forwardRef<HTMLDivElement, ColorPickerProps>(function
           </div>
           <PickerTextarea
             className="vds-color-picker-code-input"
+            aria-label="CSS color value"
+            aria-invalid={codeError ? true : undefined}
             value={codeDraft}
-            onChange={(event) => setCodeDraft(event.currentTarget.value)}
+            onChange={(event) => {
+              setCodeDraft(event.currentTarget.value);
+              setCodeError(null);
+            }}
             onKeyDown={(event) => {
               if ((event.metaKey || event.ctrlKey) && event.key === "Enter") {
                 event.preventDefault();
@@ -1567,14 +1640,19 @@ export const ColorPicker = forwardRef<HTMLDivElement, ColorPickerProps>(function
             spellCheck={false}
             disabled={disabled}
           />
-          {codeError ? <span className="vds-color-picker-code-error">{codeError}</span> : null}
+          {codeError ? <span role="alert" className="vds-color-picker-code-error">{codeError}</span> : null}
         </div>
       ) : null}
     </div>
   );
 });
 
-function getFieldDescriptors(color: RgbaColor, format: ColorPickerFormat): FieldDescriptor[] {
+function getFieldDescriptors(
+  color: RgbaColor,
+  format: ColorPickerFormat,
+  hsl: HslaColor,
+  hsb: HsvaColor,
+): FieldDescriptor[] {
   if (format === "hex") {
     return [
       {
@@ -1609,7 +1687,6 @@ function getFieldDescriptors(color: RgbaColor, format: ColorPickerFormat): Field
     ];
   }
   if (format === "hsl") {
-    const hsl = rgbaToHsla(color);
     return [
       { label: "H", value: String(safeRound(hsl.h, 0)), inputMode: "decimal", min: 0, max: 360 },
       {
@@ -1638,7 +1715,6 @@ function getFieldDescriptors(color: RgbaColor, format: ColorPickerFormat): Field
       },
     ];
   }
-  const hsb = rgbaToHsva(color);
   return [
     { label: "H", value: String(safeRound(hsb.h, 0)), inputMode: "decimal", min: 0, max: 360 },
     {

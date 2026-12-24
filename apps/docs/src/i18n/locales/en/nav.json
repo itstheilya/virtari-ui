@@ -23,6 +23,7 @@
   "select": "Select",
   "checkbox": "Checkbox",
   "radio-group": "Radio Group",
+  "segmented-control": "Segmented Control",
   "switch": "Switch",
   "toggle": "Toggle",
   "slider": "Slider",

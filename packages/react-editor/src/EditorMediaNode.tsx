@@ -11,6 +11,7 @@ import {
   type SerializedLexicalNode,
 } from "lexical";
 import type { ReactNode } from "react";
+import { sanitizeMediaSource } from "./safe-url";
 
 export type EditorMediaKind = "embed" | "image" | "video";
 
@@ -212,7 +213,7 @@ export class EditorMediaNode extends DecoratorNode<ReactNode> {
   constructor(kind: EditorMediaKind, src = "", alt = "", key?: NodeKey) {
     super(key);
     this.__kind = kind;
-    this.__src = src;
+    this.__src = sanitizeMediaSource(kind, src);
     this.__alt = alt;
   }
 

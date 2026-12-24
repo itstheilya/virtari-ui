@@ -16,7 +16,11 @@ export function useAutoFitColumn(columnId: string): UseAutoFitColumnResult {
   const { table, scrollRef } = useDataTableContext();
   const column = table.getColumn(columnId);
   const minSize = column?.columnDef.minSize ?? 40;
-  const maxSize = column?.columnDef.maxSize ?? 800;
+  const configuredMax = column?.columnDef.maxSize;
+  const maxSize =
+    configuredMax === undefined || configuredMax >= Number.MAX_SAFE_INTEGER
+      ? 800
+      : configuredMax;
 
   const measure = useCallback((): number => {
     const scroll = scrollRef.current;
@@ -25,7 +29,9 @@ export function useAutoFitColumn(columnId: string): UseAutoFitColumnResult {
     /* Collect the visible header + body cells for this column via
      * data-column-id selector; we only measure DOM in the viewport
      * (virtualized windows only render visible rows — this is the intent). */
-    const headerCell = scroll.querySelector<HTMLElement>(
+    /* A sticky header is rendered outside the scroll area. */
+    const root = scroll.closest<HTMLElement>(".vds-data-table") ?? scroll;
+    const headerCell = root.querySelector<HTMLElement>(
       `.vds-data-table-header-cell[data-column-id="${CSS.escape(columnId)}"]`,
     );
     const bodyCells = Array.from(

@@ -8,6 +8,7 @@ import {
 } from "react";
 import * as TabsPrimitive from "@virtari-packages/primitives/tabs";
 import { useTabsIndicator } from "./use-tabs-indicator";
+import { useTabsDirection } from "./use-tabs-direction";
 import { useTabsSwipe } from "./use-tabs-swipe";
 import { useTabsAutoScroll } from "./use-tabs-auto-scroll";
 import {
@@ -76,6 +77,7 @@ export function Tabs({
     collapseAt,
   );
 
+  useTabsDirection(rootRef);
   useTabsSwipe(rootRef, {
     enabled: swipeable && effectiveOrientation === "horizontal",
     threshold: swipeThreshold,

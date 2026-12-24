@@ -1,7 +1,8 @@
-import { cn } from "../../lib/utils";
+import { cn, useComposedRefs, useLiquidPress } from "../../lib/utils";
 import {
   forwardRef,
   useMemo,
+  useRef,
   type ComponentPropsWithoutRef,
   type ReactNode,
 } from "react";
@@ -48,14 +49,18 @@ export const ButtonGroup = forwardRef<HTMLDivElement, ButtonGroupProps>(
     ref,
   ) {
     const ctx = useMemo(
-      () => ({ color, variant, size, disabled }),
-      [color, variant, size, disabled],
+      () => ({ color, variant, size, disabled, attached }),
+      [color, variant, size, disabled, attached],
     );
+    // Attached buttons are one body: the group follows the pointer, not one member.
+    const localRef = useRef<HTMLDivElement>(null);
+    const composedRef = useComposedRefs(ref, localRef);
+    useLiquidPress(localRef, { disabled: !attached || disabled });
 
     return (
       <ButtonGroupContext.Provider value={ctx}>
         <div
-          ref={ref}
+          ref={composedRef}
           role="group"
           className={cn("vds-button-group", className)}
           data-orientation={orientation}

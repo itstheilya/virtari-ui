@@ -5,11 +5,13 @@ import {
   useRef,
   useState,
   useSyncExternalStore,
+  type FocusEvent,
+  type MouseEvent,
 } from "react";
 import * as ToastPrimitive from "../../lib/primitives/toast";
 import { cn } from "../../lib/utils";
 import { toastStore } from "./store";
-import { ToastItem } from "./ToastItem";
+import { ToastItem, type ToastLayout } from "./ToastItem";
 import type { ToastData, ToasterProps, ToastPosition } from "./types";
 
 const SWIPE_DIRECTION_MAP: Record<
@@ -30,6 +32,14 @@ function getServerSnapshot(): readonly ToastData[] {
   return EMPTY;
 }
 
+const DEFAULT_HEIGHT = 64;
+/** Space between the toasts of an open stack. */
+const GAP = 16;
+/** How far each toast of a closed stack shows past the one in front of it. */
+const PEEK = 10;
+/** Long enough to cross the space between two toasts without closing the stack. */
+const LEAVE_DELAY = 150;
+
 const DEFAULT_HOTKEY = Object.freeze(["F8"]);
 
 export function Toaster({
@@ -38,7 +48,7 @@ export function Toaster({
   visibleToasts = 3,
   expand = false,
   hotkey,
-  swipeThreshold = 50,
+  swipeThreshold,
   dir,
   className,
   closeLabel = "Close notification",
@@ -65,6 +75,17 @@ export function Toaster({
   const [isExpanded, setIsExpanded] = useState(expand);
   const hoverTimeout = useRef<number | null>(null);
 
+  const [leaving, setLeaving] = useState<ReadonlySet<string>>(() => new Set());
+  const onLeavingChange = useCallback((id: string, isLeaving: boolean) => {
+    setLeaving((prev) => {
+      if (prev.has(id) === isLeaving) return prev;
+      const next = new Set(prev);
+      if (isLeaving) next.add(id);
+      else next.delete(id);
+      return next;
+    });
+  }, []);
+
   const reportHeight = useCallback((id: string, height: number) => {
     setHeights((prev) => {
       if (prev.get(id) === height) return prev;
@@ -90,40 +111,62 @@ export function Toaster({
     });
   }, [toasts]);
 
-  const visibleList = useMemo(() => {
-    if (toasts.length === 0) return EMPTY;
-    return toasts.slice(-visibleToasts).reverse();
-  }, [toasts, visibleToasts]);
-
   const isBottom = position.startsWith("bottom");
 
-  const toastsWithOffsets = useMemo(() => {
-    const out: Array<{ toast: ToastData; offset: number; index: number }> = [];
+  /* Where each toast stood last time. One that leaves keeps that place while
+     the others already close up, and one pushed past `visibleToasts` stays
+     mounted long enough to fade. */
+  const placed = useRef<Map<string, ToastLayout>>(new Map());
+
+  const items = useMemo(() => {
+    const staying = toasts.filter((t) => !leaving.has(t.id));
+    const stack = staying.slice(-visibleToasts).reverse();
+    const pushedOut = staying[staying.length - visibleToasts - 1];
+    if (pushedOut && placed.current.has(pushedOut.id)) stack.push(pushedOut);
+
+    const frontHeight = stack[0] && heights.get(stack[0].id);
     let cumulative = 0;
-    for (let i = 0; i < visibleList.length; i++) {
-      const t = visibleList[i];
-      const offsetMagnitude = i === 0 ? 0 : cumulative;
-      out.push({
-        toast: t,
-        index: i,
-        offset: isBottom ? -offsetMagnitude : offsetMagnitude,
-      });
-      const h = heights.get(t.id) ?? 64;
-      cumulative += isExpanded ? h + 16 : Math.max(20, h * 0.3);
+    const out = stack.map((toast, index) => {
+      const own = heights.get(toast.id);
+      const distance = isExpanded ? cumulative : index * PEEK;
+      cumulative += (own ?? DEFAULT_HEIGHT) + GAP;
+      const layout: ToastLayout = {
+        index,
+        offset: isBottom ? -distance : distance,
+        height: isExpanded ? own : (frontHeight ?? own),
+        expanded: isExpanded,
+        hidden: index >= visibleToasts,
+      };
+      return { toast, layout };
+    });
+    for (const toast of toasts) {
+      const layout = leaving.has(toast.id) && placed.current.get(toast.id);
+      if (layout) out.push({ toast, layout });
     }
     return out;
-  }, [visibleList, heights, isExpanded, isBottom]);
+  }, [toasts, leaving, visibleToasts, heights, isExpanded, isBottom]);
 
   useEffect(() => {
-    const onKey = (event: KeyboardEvent) => {
-      if (event.key !== "Escape") return;
-      const list = toastStore.getSnapshot();
-      if (list.length === 0) return;
-      const top = list[list.length - 1];
-      if (top.dismissible) toastStore.remove(top.id);
-    };
-    document.addEventListener("keydown", onKey, { passive: true });
-    return () => document.removeEventListener("keydown", onKey);
+    placed.current = new Map(items.map(({ toast, layout }) => [toast.id, layout]));
+  }, [items]);
+
+  useEffect(() => {
+    setLeaving((prev) => {
+      const next = new Set(toasts.filter((t) => prev.has(t.id)).map((t) => t.id));
+      return next.size === prev.size ? prev : next;
+    });
+  }, [toasts]);
+
+  const viewportRef = useRef<HTMLOListElement>(null);
+
+  /* Toasts sit in the layer stack, so this runs only when no newer dialog or
+     menu owns Escape. The focused toast goes first, otherwise the newest. */
+  const handleEscape = useCallback((focusedId?: string) => {
+    const list = toastStore.getSnapshot().filter((t) => !toastStore.isClosing(t.id));
+    const target = focusedId ? list.find((t) => t.id === focusedId) : list[list.length - 1];
+    if (!target?.dismissible) return;
+    if (viewportRef.current?.contains(document.activeElement)) viewportRef.current.focus();
+    toastStore.close(target.id);
   }, []);
 
   const canHover = useCallback(() => {
@@ -148,9 +191,30 @@ export function Toaster({
     if (!canHover()) return;
     hoverTimeout.current = window.setTimeout(
       () => setIsExpanded(expand),
-      50,
+      LEAVE_DELAY,
     );
   }, [canHover, expand]);
+
+  /* A closed stack hides all but its newest toast, so keyboard focus opens it. */
+  const handleFocus = useCallback((event: FocusEvent<HTMLOListElement>) => {
+    if (event.target.matches(":focus-visible")) setIsExpanded(true);
+  }, []);
+  const handleBlur = useCallback(
+    (event: FocusEvent<HTMLOListElement>) => {
+      if (event.currentTarget.contains(event.relatedTarget)) return;
+      setIsExpanded(expand);
+    },
+    [expand],
+  );
+
+  /* No hover on touch: a tap opens the stack, another closes it. */
+  const handleClick = useCallback(
+    (event: MouseEvent<HTMLOListElement>) => {
+      if (canHover() || (event.target as Element).closest("button, a, input, textarea, select")) return;
+      setIsExpanded((open) => expand || !open);
+    },
+    [canHover, expand],
+  );
 
   useEffect(() => {
     return () => {
@@ -167,10 +231,10 @@ export function Toaster({
     <ToastPrimitive.Provider
       duration={duration}
       swipeDirection={swipeDirection}
-      swipeThreshold={swipeThreshold}
       label={label}
     >
       <ToastPrimitive.Viewport
+        ref={viewportRef}
         className={cn("vds-toaster", `vds-toaster--${position}`, className)}
         data-position={position}
         data-expanded={isExpanded || undefined}
@@ -178,18 +242,22 @@ export function Toaster({
         hotkey={effectiveHotkey as unknown as string[]}
         onMouseEnter={handleMouseEnter}
         onMouseLeave={handleMouseLeave}
+        onFocus={handleFocus}
+        onBlur={handleBlur}
+        onClick={handleClick}
       >
-        {toastsWithOffsets.map(({ toast, index, offset }) => (
+        {items.map(({ toast, layout }) => (
           <ToastItem
             key={toast.id}
             toast={toast}
-            index={index}
-            expanded={isExpanded}
-            offset={offset}
+            layout={layout}
             reportHeight={reportHeight}
+            onLeavingChange={onLeavingChange}
             closeLabel={closeLabel}
             timerMode={timerMode}
             pauseMode={pauseMode}
+            swipeThreshold={swipeThreshold}
+            onEscape={handleEscape}
           />
         ))}
       </ToastPrimitive.Viewport>

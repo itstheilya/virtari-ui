@@ -1,11 +1,13 @@
-import { forwardRef } from "react";
+import { forwardRef, useEffect, useRef } from "react";
 import type { TdHTMLAttributes } from "react";
-import type { Cell } from "@tanstack/react-table";
+import type { Cell, Column } from "@tanstack/react-table";
 import { flexRender } from "@tanstack/react-table";
-import { cn } from "@virtari-packages/utils";
+import { cn, useComposedRefs } from "@virtari-packages/utils";
 
 import { useDataTableContext } from "../DataTableContext";
-import { pinnedAttr } from "../utils/data-attrs";
+import { columnVar } from "../utils/css-vars";
+import { pinnedAttr, pinOffsetStyle } from "../utils/data-attrs";
+import { rowPosition } from "../utils/row-position";
 import { CellEditor } from "./CellEditor";
 import type { CellEditorMode } from "./CellEditor";
 import { useCellEdit } from "./use-cell-edit";
@@ -20,7 +22,7 @@ export interface EditableCellProps<TData = unknown, TValue = unknown>
 
 export const EditableCell = forwardRef<HTMLTableCellElement, EditableCellProps>(
   function EditableCell({ cell, mode = "text", getValue, className, style, ...props }, ref) {
-    const { interactionMode } = useDataTableContext();
+    const { interactionMode, table } = useDataTableContext();
     const column = cell.column;
     const pin = pinnedAttr(column);
     const initial = (getValue ?? (() => cell.getValue() as string | number))();
@@ -29,22 +31,53 @@ export const EditableCell = forwardRef<HTMLTableCellElement, EditableCellProps>(
       { initialValue: initial },
     );
 
+    const cellRef = useRef<HTMLTableCellElement | null>(null);
+    const mergedRef = useComposedRefs(cellRef, ref);
+    const wasEditing = useRef(false);
+    useEffect(() => {
+      const closed = wasEditing.current && !edit.editing;
+      wasEditing.current = edit.editing;
+      const node = cellRef.current;
+      /* Removing the focused editor drops focus on the document body. */
+      if (closed && node?.ownerDocument.activeElement === node?.ownerDocument.body) {
+        node?.focus();
+      }
+    }, [edit.editing]);
+    const isTabStop =
+      interactionMode !== "grid" ||
+      (rowPosition(table, cell.row) === 0 && column.getIndex() === 0);
+
     return (
       <td
-        ref={ref}
+        ref={mergedRef}
         role={interactionMode === "grid" ? "gridcell" : "cell"}
+        tabIndex={isTabStop && !edit.editing ? 0 : -1}
         data-pinned={pin}
+        data-pinned-last={
+          pin === "left" && column.getIsLastColumn("left") ? "" : undefined
+        }
+        data-pinned-first={
+          pin === "right" && column.getIsFirstColumn("right") ? "" : undefined
+        }
         data-column-id={column.id}
         data-editing={edit.editing ? "" : undefined}
         aria-busy={edit.isPending || undefined}
         className={cn("vds-data-table-cell", "vds-data-table-cell-editable", className)}
         style={{
-          ["--col-size" as string]: `var(--col-${column.id})`,
+          ["--col-size" as string]: columnVar(column.id),
+          ...pinOffsetStyle(column as Column<unknown, unknown>),
           ...style,
         }}
         onDoubleClick={(e) => {
           e.preventDefault();
           if (!edit.editing) edit.start();
+        }}
+        onKeyDown={(e) => {
+          if (e.target !== e.currentTarget || edit.editing) return;
+          if (e.key === "Enter" || e.key === "F2") {
+            e.preventDefault();
+            edit.start();
+          }
         }}
         {...props}
       >

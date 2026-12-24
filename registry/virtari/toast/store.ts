@@ -11,13 +11,23 @@ const listeners = new Set<Listener>();
 let defaultDuration = DEFAULT_DURATION;
 let maxToasts = Infinity;
 
+/* Mounted toasts leave with an animation: each registers how to start it. */
+const closers = new Map<string, () => void>();
+const closing = new Set<string>();
+
 export function createToastId(): string {
   return `vds-toast-${++counter}-${Date.now().toString(36)}`;
 }
 
-function resolveDuration(type: ToastData["type"], requested?: number): number {
+/** Time to reach an action by keyboard or switch, and to read what went wrong. */
+const ACTION_DURATION = 10000;
+const ERROR_DURATION = 8000;
+
+function resolveDuration(type: ToastData["type"], requested?: number, hasActions = false): number {
   if (requested !== undefined) return Math.max(0, requested);
   if (type === "loading") return 0;
+  if (hasActions && defaultDuration > 0) return Math.max(defaultDuration, ACTION_DURATION);
+  if (type === "error" && defaultDuration > 0) return Math.max(defaultDuration, ERROR_DURATION);
   return defaultDuration;
 }
 
@@ -55,6 +65,7 @@ export const toastStore = {
 
   add(opts: ToastOptions): string {
     const id = opts.id ?? createToastId();
+    closing.delete(id);
     const type = opts.type ?? "default";
     const toast: ToastData = {
       id,
@@ -63,7 +74,11 @@ export const toastStore = {
       description: opts.description,
       action: opts.action,
       actions: opts.actions,
-      duration: resolveDuration(type, opts.duration),
+      duration: resolveDuration(
+        type,
+        opts.duration,
+        Boolean(opts.action || opts.actions?.primary || opts.actions?.secondary),
+      ),
       dismissible: opts.dismissible ?? true,
       icon: opts.icon,
       createdAt: Date.now(),
@@ -96,7 +111,7 @@ export const toastStore = {
       patch.duration !== undefined
         ? Math.max(0, patch.duration)
         : leavingLoading
-        ? defaultDuration
+        ? resolveDuration(nextType)
         : current.duration;
 
     const updated: ToastData = {
@@ -116,12 +131,40 @@ export const toastStore = {
     commit(next);
   },
 
+  registerCloser(id: string, close: () => void): () => void {
+    closers.set(id, close);
+    return () => {
+      if (closers.get(id) === close) closers.delete(id);
+    };
+  },
+
+  markClosing(id: string): void {
+    closing.add(id);
+  },
+
+  isClosing(id: string): boolean {
+    return closing.has(id);
+  },
+
+  /** Plays the exit when the toast is on screen, otherwise removes it at once. */
+  close(id: string): void {
+    const close = closers.get(id);
+    if (close) close();
+    else toastStore.remove(id);
+  },
+
+  closeAll(): void {
+    for (const { id } of snapshot) toastStore.close(id);
+  },
+
   remove(id: string): void {
+    closing.delete(id);
     const next = snapshot.filter((t) => t.id !== id);
     if (next.length !== snapshot.length) commit(next);
   },
 
   removeAll(): void {
+    closing.clear();
     if (snapshot.length === 0) return;
     commit([]);
   },

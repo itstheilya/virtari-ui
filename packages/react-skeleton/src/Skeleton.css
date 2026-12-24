@@ -5,7 +5,7 @@
       opacity: 1;
     }
     50% {
-      opacity: 0.4;
+      opacity: var(--_skeleton-low, 0.4);
     }
   }
 
@@ -23,6 +23,45 @@
 
     &[data-circle] {
       border-radius: var(--vds-radius-full);
+    }
+  }
+
+  /* ── SkeletonSwap ── the placeholder dissolves over the content that replaces
+     it: both are on the page at once, so nothing jumps and nothing is blank. */
+  .vds-skeleton-swap {
+    position: relative;
+  }
+  .vds-skeleton-swap-placeholder[data-leaving] {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+    animation: vds-skeleton-leave 200ms var(--vds-ease-out, ease-out) forwards;
+
+    .vds-skeleton {
+      animation-play-state: paused;
+    }
+  }
+  .vds-skeleton-swap[data-swapped] > .vds-skeleton-swap-content {
+    animation: vds-skeleton-arrive 300ms var(--vds-ease-fluid, ease-out);
+  }
+
+  @keyframes vds-skeleton-leave {
+    to { opacity: 0; }
+  }
+  @keyframes vds-skeleton-arrive {
+    from { opacity: 0; filter: blur(2px); }
+  }
+
+  /* The pulse is only opacity; slower and shallower it stays calm. */
+  @media (prefers-reduced-motion: reduce) {
+    .vds-skeleton {
+      --_skeleton-low: 0.65;
+      animation-duration: 3s;
+    }
+    .vds-skeleton-swap-placeholder[data-leaving],
+    .vds-skeleton-swap[data-swapped] > .vds-skeleton-swap-content {
+      animation-duration: 1ms;
     }
   }
 }

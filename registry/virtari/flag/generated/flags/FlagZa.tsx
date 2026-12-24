@@ -1,5 +1,5 @@
 // AUTO-GENERATED. DO NOT EDIT. Source: flag-icons/flags/4x3/za.svg
-import type { FC } from "react";
+import { useId, type FC } from "react";
 import { cn } from "../../../../lib/utils";
 import type { FlagCoreProps } from "../../Flag";
 
@@ -10,7 +10,10 @@ const FlagZa: FC<FlagCoreProps> = ({
   className,
   style,
   ...rest
-}) => (
+}) => {
+  const uid = `${useId().replace(/[^\w-]/g, "")}-`;
+
+  return (
   <svg
     xmlns="http://www.w3.org/2000/svg"
     viewBox="0 0 640 480"
@@ -27,11 +30,11 @@ const FlagZa: FC<FlagCoreProps> = ({
   >
     {title ? <title>{title}</title> : null}
     <defs>
-    <clipPath id="za-a">
+    <clipPath id={`${uid}za-a`}>
       <path fillOpacity=".7" d="M-71.9 0h682.7v512H-71.9z"/>
     </clipPath>
   </defs>
-  <g clipPath="url(#za-a)" transform="translate(67.4)scale(.93748)">
+  <g clipPath={`url(#${uid}za-a)`} transform="translate(67.4)scale(.93748)">
     <g fillRule="evenodd" strokeWidth="1pt">
       <path fill="#000001" d="M-71.9 407.8V104.4L154 256.1z"/>
       <path fill="#000c8a" d="m82.2 512.1 253.6-170.6H696V512H82.2z"/>
@@ -42,6 +45,7 @@ const FlagZa: FC<FlagCoreProps> = ({
     </g>
   </g>
   </svg>
-);
+  );
+};
 
 export default FlagZa;

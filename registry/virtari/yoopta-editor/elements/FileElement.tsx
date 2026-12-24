@@ -5,6 +5,7 @@ import type { PluginElementRenderProps } from "@yoopta/editor";
 import { FileUpload } from "../../file-upload";
 import { IconPaperclip, IconLoader2, IconAlertCircle, IconDownload } from "../../icons";
 import { fileUpload } from "../uploads";
+import { safeFileUrl } from "../safe-url";
 
 type FileProps = {
   src?: string | null;
@@ -46,6 +47,14 @@ export function FileElement(renderProps: PluginElementRenderProps) {
     [upload, editor, blockId],
   );
 
+  if (!hasSrc && editor.readOnly) {
+    return (
+      <div {...attributes} contentEditable={false}>
+        <span style={{ display: "none" }}>{children}</span>
+      </div>
+    );
+  }
+
   if (!hasSrc) {
     return (
       <div {...attributes} contentEditable={false} className="vds-yoopta-editor__upload">
@@ -81,7 +90,7 @@ export function FileElement(renderProps: PluginElementRenderProps) {
   return (
     <div {...attributes} className="vds-yoopta-editor__file-card">
       <a
-        href={props.src ?? "#"}
+        href={safeFileUrl(props.src)}
         target="_blank"
         rel="noopener noreferrer"
         download={props.name ?? undefined}

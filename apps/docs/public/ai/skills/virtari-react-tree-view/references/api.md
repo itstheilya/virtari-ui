@@ -48,6 +48,9 @@ export interface TreeViewContextValue {
   selectionMode: TreeSelectionMode;
   toggleExpand: (id: string) => void;
   toggleSelect: (id: string) => void;
+  /** Row currently in the page tab order (roving tabindex). */
+  tabStopId: string | undefined;
+  setTabStopId: (id: string) => void;
   level: number;
 }
 ```
@@ -127,6 +130,8 @@ export function TreeViewItem({
   disabled = false,
   className,
   children,
+  onFocus,
+  onKeyDown,
   ref,
   ...props
 }: TreeViewItemProps);

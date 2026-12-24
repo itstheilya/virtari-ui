@@ -27,6 +27,6 @@ All documentation sections importing this package (some demonstrate another pack
 - `separator/1` — Horizontal; source `apps/docs/src/pages/SeparatorPage.tsx` lines 8–14.
 - `separator/2` — Vertical; source `apps/docs/src/pages/SeparatorPage.tsx` lines 16–24.
 - `separator/3` — Decorative; source `apps/docs/src/pages/SeparatorPage.tsx` lines 26–34.
-- `separator/4` — Usage; source `apps/docs/src/pages/SeparatorPage.tsx` lines 36–47.
+- `separator/4` — Usage; source `apps/docs/src/pages/SeparatorPage.tsx` lines 36–50.
 
 MCP: `get_record({collection:"examples",id:"<example ID>"})`; then `read_source` for full page context. A section fragment may reference imports, state, helper components, assets, docs CSS or shared page scaffolding.

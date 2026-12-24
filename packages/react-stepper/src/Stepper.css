@@ -138,6 +138,19 @@
       color var(--stepper-transition),
       box-shadow var(--stepper-transition),
       transform var(--stepper-transition-spring);
+    /* The line gets here first, then the step lights up. */
+    transition-delay:
+      var(--stepper-arrive-delay, 0ms), var(--stepper-arrive-delay, 0ms),
+      var(--stepper-arrive-delay, 0ms), var(--stepper-arrive-delay, 0ms), 0ms;
+  }
+
+  .vds-stepper-step[data-arrived] .vds-stepper-indicator {
+    animation: vds-stepper-land var(--vds-spring-press-duration, 300ms) var(--vds-ease-out, ease-out)
+      var(--stepper-arrive-delay, 0ms);
+  }
+  .vds-stepper-step[data-arrived] .vds-stepper-indicator > * {
+    animation: vds-stepper-mark var(--vds-spring-press-duration, 300ms) var(--vds-spring-press, ease-out)
+      var(--stepper-arrive-delay, 0ms) backwards;
   }
 
   .vds-stepper-indicator > svg {
@@ -177,6 +190,7 @@
     transition:
       background var(--stepper-transition),
       transform var(--stepper-transition-spring);
+    transition-delay: var(--stepper-travel-delay, 0ms);
   }
 
   :where([dir="rtl"]) .vds-stepper[data-orientation="horizontal"] .vds-stepper-connector::before {
@@ -299,6 +313,8 @@
     border-radius: var(--stepper-card-radius);
     background-color: var(--stepper-card-bg);
     box-shadow: var(--stepper-card-shadow);
+    -webkit-backdrop-filter: var(--vds-surface-backdrop, none);
+    backdrop-filter: var(--vds-surface-backdrop, none);
   }
 
   .vds-stepper[data-variant="cards"] .vds-stepper-step[data-status="active"] .vds-stepper-content {
@@ -374,6 +390,7 @@
     .vds-stepper *::after {
       animation: none !important;
       transition-duration: 0ms !important;
+      transition-delay: 0ms !important;
     }
   }
 
@@ -414,6 +431,21 @@
     }
     to {
       transform: scale(1);
+    }
+  }
+
+  @keyframes vds-stepper-land {
+    25% {
+      transform: scale(0.88);
+      animation-timing-function: var(--vds-spring-press, ease-out);
+    }
+  }
+
+  /* The new mark waits unseen until its step is reached. */
+  @keyframes vds-stepper-mark {
+    from {
+      opacity: 0;
+      scale: 0.5;
     }
   }
 

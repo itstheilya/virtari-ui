@@ -77,7 +77,8 @@ export interface BottomNavProps extends HTMLAttributes<HTMLElement> {
   autoHide?: boolean;
   /**
    * Slide a shared-element indicator between items on active change.
-   * Applies to `"material"` and `"underline"` variants. Default `true`.
+   * Applies to `"material"` and `"underline"` variants, where a held pointer
+   * can also drag it to another item. Default `true`.
    */
   animatedIndicator?: boolean;
   /**
@@ -206,6 +207,17 @@ export function matchesCurrent(
 ): boolean;
 ```
 
+Source: `packages/react-bottom-nav/src/use-travel-indicator.ts`
+
+```tsx
+export function useTravelIndicator(
+  hostRef: RefObject<HTMLElement | null>,
+  indicatorRef: RefObject<HTMLElement | null>,
+  enabled: boolean,
+  variant: BottomNavVariant,
+);
+```
+
 Source: `packages/react-bottom-nav/src/useAutoHide.ts`
 
 ```tsx
@@ -222,5 +234,6 @@ export function useAutoHide(enabled: boolean): boolean;
 - `packages/react-bottom-nav/src/BottomNavItem.tsx`
 - `packages/react-bottom-nav/src/context.ts`
 - `packages/react-bottom-nav/src/index.ts`
+- `packages/react-bottom-nav/src/use-travel-indicator.ts`
 - `packages/react-bottom-nav/src/useAutoHide.ts`
 - `packages/react-bottom-nav/package.json`

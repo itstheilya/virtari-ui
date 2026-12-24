@@ -10,6 +10,7 @@ import { cn } from "../../lib/utils";
 import {
   DEFAULT_MARKDOWN_TRANSFORMERS,
   resolveEditorFeatures,
+  resolveMarkdownTransformers,
 } from "./defaults";
 import { EditorCommentsPanel } from "./EditorCommentsPanel";
 import { EditorComposer } from "./EditorComposer";
@@ -88,6 +89,7 @@ export function Editor({
   initialValue,
   initialValueFormat = "json",
   onChange,
+  changeSerialization,
   onError,
   autoFocus,
   features,
@@ -152,6 +154,7 @@ export function Editor({
   const appliedModeRef = useRef<EditorMode>("rich-text");
   const commentSelectionRef = useRef<RangeSelection | null>(null);
   const sourceValueRef = useRef("");
+  const enteredSourceRef = useRef("");
   const [uncontrolledMode, setUncontrolledMode] =
     useState<EditorMode>(defaultMode);
   const [surfaceElement, setSurfaceElement] = useState<HTMLDivElement | null>(null);
@@ -164,8 +167,10 @@ export function Editor({
   const activeMode = mode ?? uncontrolledMode;
   const resolvedFeatures = resolveEditorFeatures(preset, features);
   const blockToolsPlacement = blockTools?.placement ?? "inside";
-  const resolvedMarkdownTransformers =
-    markdownTransformers ?? DEFAULT_MARKDOWN_TRANSFORMERS;
+  const resolvedMarkdownTransformers = resolveMarkdownTransformers(
+    markdownTransformers ?? DEFAULT_MARKDOWN_TRANSFORMERS,
+    resolvedFeatures,
+  );
   const metricsCharset =
     resolvedFeatures.characterLimit?.charset ?? "UTF-16";
 
@@ -218,7 +223,12 @@ export function Editor({
     try {
       appliedModeRef.current = nextMode;
 
-      if (previousMode !== "rich-text") {
+      // Markdown and HTML cannot represent every node, so an unedited source
+      // view must leave the document alone.
+      if (
+        previousMode !== "rich-text" &&
+        sourceValueRef.current !== enteredSourceRef.current
+      ) {
         applySourceValue(
           internalEditorRef.current,
           sourceValueRef.current,
@@ -235,6 +245,7 @@ export function Editor({
         );
 
         sourceValueRef.current = nextSource;
+        enteredSourceRef.current = nextSource;
         setSourceValue(nextSource);
       }
 
@@ -256,7 +267,7 @@ export function Editor({
     }
 
     applyModeToEditor(activeMode);
-  }, [activeMode, resolvedMarkdownTransformers]);
+  }, [activeMode]);
 
   function handleModeChange(nextMode: EditorMode) {
     if (nextMode === activeMode) {
@@ -393,6 +404,7 @@ export function Editor({
       initialValueFormat={initialValueFormat}
       activeMode={activeMode}
       onChange={handleComposerChange}
+      changeSerialization={changeSerialization}
       onError={onError}
       autoFocus={autoFocus}
       features={features}

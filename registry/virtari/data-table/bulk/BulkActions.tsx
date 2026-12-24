@@ -52,7 +52,8 @@ export const DataTableBulkActions = forwardRef<
   ref,
 ) {
   const { table } = useDataTableContext();
-  const selectedRows = table.getSelectedRowModel().rows as Row<unknown>[];
+  /* flatRows also holds selected child rows whose parent is not selected. */
+  const selectedRows = table.getSelectedRowModel().flatRows as Row<unknown>[];
   const selectedCount = selectedRows.length;
 
   const shouldShow =
@@ -61,7 +62,7 @@ export const DataTableBulkActions = forwardRef<
 
   if (!shouldShow) return null;
 
-  const clearSelection = () => table.resetRowSelection();
+  const clearSelection = () => table.resetRowSelection(true);
   const stickyStyle =
     stickyOffset === undefined
       ? style
@@ -110,7 +111,7 @@ export const DataTableBulkCount = forwardRef<
   DataTableBulkCountProps
 >(function DataTableBulkCount({ count, label, className, ...props }, ref) {
   const { table } = useDataTableContext();
-  const n = count ?? table.getSelectedRowModel().rows.length;
+  const n = count ?? table.getSelectedRowModel().flatRows.length;
   return (
     <span
       ref={ref}
@@ -141,7 +142,7 @@ export const DataTableBulkClear = forwardRef<
       type="button"
       onClick={(e) => {
         onClick?.(e);
-        if (!e.defaultPrevented) table.resetRowSelection();
+        if (!e.defaultPrevented) table.resetRowSelection(true);
       }}
       className={cn("vds-data-table-bulk-clear", className)}
       {...props}
@@ -199,8 +200,7 @@ export function DataTableSelectAllAcrossPages({
   const { table } = useDataTableContext();
   const pageRowCount = table.getRowModel().rows.length;
   const allOnPageSelected =
-    pageRowCount > 0 &&
-    table.getSelectedRowModel().rows.length === pageRowCount;
+    pageRowCount > 0 && table.getIsAllPageRowsSelected();
   const visible =
     (allOnPageSelected && !isAllAcrossPagesSelected && totalCount > pageRowCount) ||
     isAllAcrossPagesSelected;

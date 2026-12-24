@@ -1,5 +1,5 @@
-import { cn } from "@virtari-packages/utils";
-import { useRef, type Ref, type ReactNode, type ComponentPropsWithoutRef } from "react";
+import { cn, prefersReducedMotion, useDirection } from "@virtari-packages/utils";
+import { useEffect, useRef, useState, type Ref, type ReactNode, type ComponentPropsWithoutRef } from "react";
 import {
   Button,
   type ButtonColor,
@@ -11,6 +11,8 @@ import {
   IconChevronRight,
   IconChevronUp,
   IconChevronDown,
+  IconPlayerPause,
+  IconPlayerPlay,
 } from "@virtari-packages/react-icons";
 import { Swiper, SwiperSlide } from "swiper/react";
 import type { SwiperProps, SwiperRef } from "swiper/react";
@@ -41,6 +43,7 @@ import {
   Virtual,
   Zoom,
 } from "swiper/modules";
+import { Momentum, SETTLE_MS } from "./momentum";
 
 /** Intent palette — drives nav/pagination chrome only. */
 export type CarouselColor =
@@ -171,6 +174,10 @@ export interface CarouselProps
 
   /** Enable autoplay (or pass Swiper's AutoplayOptions). */
   autoplay?: boolean | AutoplayOptions;
+  /** Name of the button that stops autoplay. Default "Pause slides". */
+  pauseLabel?: string;
+  /** Name of the button that starts autoplay again. Default "Play slides". */
+  playLabel?: string;
   /** Show drag scrollbar. */
   scrollbar?: boolean | SwiperProps["scrollbar"];
   /** Keyboard nav (default: true). */
@@ -231,7 +238,7 @@ function resolveModules(
     | "effect"
   >,
 ): SwiperOptions["modules"] {
-  const list: unknown[] = [A11y];
+  const list: unknown[] = [A11y, Momentum];
   if (props.navigation) list.push(Navigation);
   if (props.pagination) list.push(Pagination);
   if (props.autoplay) list.push(Autoplay);
@@ -295,6 +302,8 @@ export function Carousel({
   paginationLook = "bullets",
   paginationPosition = "bottom",
   autoplay,
+  pauseLabel = "Pause slides",
+  playLabel = "Play slides",
   scrollbar,
   keyboard = true,
   mousewheel,
@@ -313,10 +322,33 @@ export function Carousel({
   className,
   children,
   ref,
+  onSwiper,
+  onAutoplayStart,
+  onAutoplayStop,
   ...swiperProps
 }: CarouselProps) {
-  const prevRef = useRef<HTMLButtonElement | null>(null);
-  const nextRef = useRef<HTMLButtonElement | null>(null);
+  const [swiper, setSwiper] = useState<SwiperInstance | null>(null);
+  const [playing, setPlaying] = useState(false);
+  /* State, not refs: Swiper starts before the buttons exist, and only binds
+     them when a later render hands them over. */
+  const [prevEl, setPrevEl] = useState<HTMLButtonElement | null>(null);
+  const [nextEl, setNextEl] = useState<HTMLButtonElement | null>(null);
+
+  /* Swiper reads the direction once, so a new one needs a new instance. */
+  const rootRef = useRef<HTMLDivElement>(null);
+  const direction = useDirection(rootRef);
+
+  /* A slide change is a jump under reduced motion. Read after mount: the server cannot know. */
+  const [speed, setSpeed] = useState(SETTLE_MS);
+  useEffect(() => {
+    const query = window.matchMedia?.("(prefers-reduced-motion: reduce)");
+    const update = () => setSpeed(prefersReducedMotion() ? 0 : SETTLE_MS);
+    update();
+    query?.addEventListener("change", update);
+    return () => query?.removeEventListener("change", update);
+  }, []);
+
+  const autoplays = Boolean(autoplay) && speed !== 0;
 
   const modules = resolveModules({
     navigation,
@@ -345,6 +377,7 @@ export function Carousel({
 
   return (
     <div
+      ref={rootRef}
       className={cn("vds-carousel", className)}
       data-color={color}
       data-variant={variant}
@@ -359,29 +392,41 @@ export function Carousel({
 
       <div className="vds-carousel-track">
         <Swiper
+          key={direction}
           ref={ref}
           modules={modules}
+          speed={speed}
+          resistanceRatio={0.7}
+          longSwipesRatio={0.35}
           direction={isVertical ? "vertical" : "horizontal"}
-          dir={rtl ? "rtl" : undefined}
+          dir={direction}
           navigation={
             navigation
               ? {
-                  prevEl: prevRef.current,
-                  nextEl: nextRef.current,
+                  prevEl,
+                  nextEl,
                   disabledClass: "vds-carousel-nav--disabled",
                   hiddenClass: "vds-carousel-nav--hidden",
                   lockClass: "vds-carousel-nav--locked",
                 }
               : undefined
           }
-          onBeforeInit={(swiper) => {
-            if (navigation && typeof swiper.params.navigation === "object" && swiper.params.navigation) {
-              swiper.params.navigation.prevEl = prevRef.current;
-              swiper.params.navigation.nextEl = nextRef.current;
-            }
-          }}
           pagination={resolvePagination(pagination)}
-          autoplay={autoplay as SwiperProps["autoplay"]}
+          autoplay={(autoplays
+            ? { pauseOnMouseEnter: true, ...(typeof autoplay === "object" ? autoplay : undefined) }
+            : false) as SwiperProps["autoplay"]}
+          onSwiper={(instance) => {
+            setSwiper(instance);
+            onSwiper?.(instance);
+          }}
+          onAutoplayStart={(instance) => {
+            setPlaying(true);
+            onAutoplayStart?.(instance);
+          }}
+          onAutoplayStop={(instance) => {
+            setPlaying(false);
+            onAutoplayStop?.(instance);
+          }}
           scrollbar={scrollbar as SwiperProps["scrollbar"]}
           keyboard={keyboard as SwiperProps["keyboard"]}
           mousewheel={mousewheel as SwiperProps["mousewheel"]}
@@ -401,7 +446,7 @@ export function Carousel({
         {navigation && (
           <>
             <Button
-              ref={prevRef}
+              ref={setPrevEl}
               type="button"
               color={buttonColor}
               variant={buttonVariant}
@@ -413,7 +458,7 @@ export function Carousel({
               {prevIcon ?? <PrevIcon size={iconSizeFor(size)} {...iconStrokeProps} />}
             </Button>
             <Button
-              ref={nextRef}
+              ref={setNextEl}
               type="button"
               color={buttonColor}
               variant={buttonVariant}
@@ -425,6 +470,22 @@ export function Carousel({
               {nextIcon ?? <NextIcon size={iconSizeFor(size)} {...iconStrokeProps} />}
             </Button>
           </>
+        )}
+        {autoplays && (
+          <Button
+            type="button"
+            color={buttonColor}
+            variant={buttonVariant}
+            size="xs"
+            iconOnly
+            aria-label={playing ? pauseLabel : playLabel}
+            className="vds-carousel-autoplay"
+            onClick={() => (playing ? swiper?.autoplay.stop() : swiper?.autoplay.start())}
+          >
+            {playing
+              ? <IconPlayerPause size={14} {...iconStrokeProps} />
+              : <IconPlayerPlay size={14} {...iconStrokeProps} />}
+          </Button>
         )}
       </div>
 

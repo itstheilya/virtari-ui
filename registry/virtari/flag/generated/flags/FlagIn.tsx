@@ -1,5 +1,5 @@
 // AUTO-GENERATED. DO NOT EDIT. Source: flag-icons/flags/4x3/in.svg
-import type { FC } from "react";
+import { useId, type FC } from "react";
 import { cn } from "../../../../lib/utils";
 import type { FlagCoreProps } from "../../Flag";
 
@@ -10,7 +10,10 @@ const FlagIn: FC<FlagCoreProps> = ({
   className,
   style,
   ...rest
-}) => (
+}) => {
+  const uid = `${useId().replace(/[^\w-]/g, "")}-`;
+
+  return (
   <svg
     xmlns="http://www.w3.org/2000/svg"
     viewBox="0 0 640 480"
@@ -33,23 +36,24 @@ const FlagIn: FC<FlagCoreProps> = ({
     <circle r="20" fill="#008"/>
     <circle r="17.5" fill="#fff"/>
     <circle r="3.5" fill="#008"/>
-    <g id="in-d">
-      <g id="in-c">
-        <g id="in-b">
-          <g id="in-a" fill="#008">
+    <g id={`${uid}in-d`}>
+      <g id={`${uid}in-c`}>
+        <g id={`${uid}in-b`}>
+          <g id={`${uid}in-a`} fill="#008">
             <circle r=".9" transform="rotate(7.5 -8.8 133.5)"/>
             <path d="M0 17.5.6 7 0 2l-.6 5z"/>
           </g>
-          <use xlinkHref="#in-a" width="100%" height="100%" transform="rotate(15)"/>
+          <use xlinkHref={`#${uid}in-a`} width="100%" height="100%" transform="rotate(15)"/>
         </g>
-        <use xlinkHref="#in-b" width="100%" height="100%" transform="rotate(30)"/>
+        <use xlinkHref={`#${uid}in-b`} width="100%" height="100%" transform="rotate(30)"/>
       </g>
-      <use xlinkHref="#in-c" width="100%" height="100%" transform="rotate(60)"/>
+      <use xlinkHref={`#${uid}in-c`} width="100%" height="100%" transform="rotate(60)"/>
     </g>
-    <use xlinkHref="#in-d" width="100%" height="100%" transform="rotate(120)"/>
-    <use xlinkHref="#in-d" width="100%" height="100%" transform="rotate(-120)"/>
+    <use xlinkHref={`#${uid}in-d`} width="100%" height="100%" transform="rotate(120)"/>
+    <use xlinkHref={`#${uid}in-d`} width="100%" height="100%" transform="rotate(-120)"/>
   </g>
   </svg>
-);
+  );
+};
 
 export default FlagIn;

@@ -11,6 +11,8 @@
     border: var(--radio-card-border-width) solid var(--radio-card-border-color);
     border-radius: var(--radio-card-radius);
     background-color: var(--radio-card-bg);
+    -webkit-backdrop-filter: var(--vds-surface-backdrop, none);
+    backdrop-filter: var(--vds-surface-backdrop, none);
     color: var(--radio-card-label-color);
     cursor: pointer;
     transition:
@@ -19,7 +21,8 @@
       border-color var(--radio-card-transition-duration)
         var(--radio-card-transition-easing),
       box-shadow var(--radio-card-transition-duration)
-        var(--radio-card-transition-easing);
+        var(--radio-card-transition-easing),
+      scale var(--vds-spring-press-duration, 300ms) var(--vds-spring-press, ease-out);
     isolation: isolate;
   }
 
@@ -27,6 +30,13 @@
   .vds-radio-card:hover:not([data-disabled]) {
     background-color: var(--radio-card-bg-hover);
     border-color: var(--radio-card-border-color-hover);
+  }
+
+  /* ── Press ── */
+  .vds-radio-card:active:not([data-disabled]) {
+    scale: 0.985;
+    transition-duration: 80ms;
+    @media (prefers-reduced-motion: reduce) { scale: 1; }
   }
 
   /* ── Focus-within (inner radio owns the focus ring) ── */

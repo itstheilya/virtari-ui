@@ -24,6 +24,8 @@ Use CSS entry points only if they appear in this map. Foundation CSS packages ex
 
 - `Skeleton` (export) from `@virtari-packages/react-skeleton`; source: `packages/react-skeleton/src/index.ts`.
 - `SkeletonProps` (type) from `@virtari-packages/react-skeleton`; source: `packages/react-skeleton/src/index.ts`.
+- `SkeletonSwap` (export) from `@virtari-packages/react-skeleton`; source: `packages/react-skeleton/src/index.ts`.
+- `SkeletonSwapProps` (type) from `@virtari-packages/react-skeleton`; source: `packages/react-skeleton/src/index.ts`.
 
 ## Source type declarations
 
@@ -55,9 +57,35 @@ export function Skeleton({
 }: SkeletonProps);
 ```
 
+Source: `packages/react-skeleton/src/SkeletonSwap.tsx`
+
+```tsx
+export interface SkeletonSwapProps extends React.HTMLAttributes<HTMLDivElement> {
+  /** While true the placeholder shows; when it turns false the content fades in over it. */
+  loading: boolean;
+  /** Skeletons laid out like the content they stand for. */
+  placeholder: ReactNode;
+  ref?: Ref<HTMLDivElement>;
+}
+```
+
+Source: `packages/react-skeleton/src/SkeletonSwap.tsx`
+
+```tsx
+export function SkeletonSwap({
+  loading,
+  placeholder,
+  className,
+  children,
+  ref,
+  ...props
+}: SkeletonSwapProps);
+```
+
 ## Source files
 
 - `packages/react-skeleton/src/index.ts`
 - `packages/react-skeleton/src/Skeleton.css`
 - `packages/react-skeleton/src/Skeleton.tsx`
+- `packages/react-skeleton/src/SkeletonSwap.tsx`
 - `packages/react-skeleton/package.json`

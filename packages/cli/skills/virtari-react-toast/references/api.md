@@ -204,7 +204,7 @@ export function Toaster({
   visibleToasts = 3,
   expand = false,
   hotkey,
-  swipeThreshold = 50,
+  swipeThreshold,
   dir,
   className,
   closeLabel = "Close notification",
@@ -213,6 +213,20 @@ export function Toaster({
   timerMode = "parallel",
   pauseMode = "hover",
 }: ToasterProps);
+```
+
+Source: `packages/react-toast/src/ToastItem.tsx`
+
+```tsx
+export interface ToastLayout {
+  index: number;
+  offset: number;
+  /** Measured height in px. Closed, every toast is as tall as the front one. */
+  height: number | undefined;
+  expanded: boolean;
+  /** Pushed past `visibleToasts`: faded out, its timer on hold. */
+  hidden: boolean;
+}
 ```
 
 Source: `packages/react-toast/src/types.ts`

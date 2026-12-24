@@ -67,7 +67,8 @@
   }
 
   .vds-phone-input-country:focus-visible {
-    outline: none;
+    outline: var(--vds-focus-ring-width) solid var(--vds-color-ring);
+    outline-offset: -2px;
     box-shadow: 0 0 0 4px var(--vds-color-primary-a4), 0 0 12px 2px var(--vds-color-primary-a2);
 
     @media (forced-colors: active) {
@@ -83,7 +84,7 @@
   }
 
   .vds-phone-input-country[aria-expanded="true"] .vds-phone-input-caret {
-    transform: rotate(180deg);
+    rotate: 180deg;
   }
 
   .vds-phone-input-flag {
@@ -103,8 +104,18 @@
     color: var(--vds-color-text-muted, #6b7280);
     flex: none;
     margin-inline-start: auto;
-    transition: transform var(--vds-duration-fast, 100ms) var(--vds-ease-out, ease-out);
+    transition: rotate var(--vds-spring-slide-duration, 300ms) var(--vds-spring-slide, ease-out);
   }
+
+  .vds-phone-input-country [data-landing] {
+    animation:
+      vds-phone-country-land var(--vds-spring-press-duration, 300ms) var(--vds-spring-press, ease-out),
+      vds-phone-country-show 140ms var(--vds-ease-out, ease-out);
+    @media (prefers-reduced-motion: reduce) { animation: none; }
+  }
+
+  @keyframes vds-phone-country-land { from { translate: 0 0.375rem; scale: 0.8; } }
+  @keyframes vds-phone-country-show { from { opacity: 0; } }
 
   /* Country picker popover — option row (flag · name · dial) */
   .vds-phone-input-option {

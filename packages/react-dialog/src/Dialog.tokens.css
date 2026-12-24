@@ -11,7 +11,7 @@
     --dialog-surface: var(--vds-overlay-bg, var(--vds-color-surface-overlay, #ffffff));
     --dialog-shadow: var(--vds-overlay-shadow, var(--vds-shadow-xl, 0 20px 25px -5px rgb(0 0 0 / 0.1), 0 8px 10px -6px rgb(0 0 0 / 0.1)));
     --dialog-border-width: 1px;
-    --dialog-border-color: var(--vds-surface-border, var(--vds-color-border, #e5e7eb));
+    --dialog-border-color: var(--vds-overlay-border, var(--vds-color-border, #e5e7eb));
     --dialog-padding-inline: var(--vds-surface-padding-inline, var(--vds-space-6, 1.5rem));
     --dialog-padding-block: var(--vds-surface-padding-block, var(--vds-space-6, 1.5rem));
     /* The one seam token: gap between adjacent slots, and the flex gap of the
@@ -39,12 +39,19 @@
     --dialog-description-color: var(--vds-color-text-muted, #6b7280);
 
     /* Motion */
-    --dialog-enter-duration: var(--vds-duration-normal, 200ms);
-    --dialog-exit-duration: var(--vds-duration-fast, 100ms);
-    --dialog-enter-ease: var(--vds-ease-spring, cubic-bezier(0.22, 1.2, 0.36, 1));
-    --dialog-exit-ease: var(--vds-ease-in, cubic-bezier(0.4, 0, 1, 1));
-    --dialog-enter-animation: vds-dialog-scale-in;
-    --dialog-exit-animation: vds-dialog-scale-out;
+    --dialog-enter-duration: var(--vds-spring-press-duration, 590ms);
+    --dialog-enter-ease: var(--vds-spring-press, cubic-bezier(0.22, 1.2, 0.36, 1));
+    --dialog-enter-scale: 0.92;
+    --dialog-enter-shift: 0px;
+    --dialog-enter-blur: 4px;
+    --dialog-fade-duration: var(--vds-duration-normal, 200ms);
+    --dialog-fade-ease: var(--vds-ease-out, cubic-bezier(0, 0, 0.2, 1));
+    --dialog-exit-duration: calc(var(--vds-duration-fast, 100ms) * 1.5);
+    --dialog-exit-ease: var(--vds-ease-swift, cubic-bezier(0.23, 1, 0.32, 1));
+    --dialog-exit-scale: 0.97;
+    /* Set these to your own keyframes to replace the transitions above. */
+    --dialog-enter-animation: none;
+    --dialog-exit-animation: vds-dialog-exit;
 
     /* Intent accent strip (top border) */
     --dialog-intent-accent-color: transparent;
@@ -78,7 +85,7 @@
     --dialog-overlay-bg: var(--vds-color-scrim, rgb(0 0 0 / 0.6));
     --dialog-overlay-blur: 0px;
     --dialog-overlay-enter-duration: var(--vds-duration-normal, 200ms);
-    --dialog-overlay-exit-duration: var(--vds-duration-fast, 100ms);
+    --dialog-overlay-exit-duration: calc(var(--vds-duration-fast, 100ms) * 1.5);
     --dialog-overlay-enter-ease: var(--vds-ease-out, cubic-bezier(0, 0, 0.2, 1));
     --dialog-overlay-exit-ease: var(--vds-ease-in, cubic-bezier(0.4, 0, 1, 1));
   }
@@ -87,7 +94,7 @@
    * 2. Sizes — only geometry tokens change.
    *    `md` is the base, so it needs no block of its own.
    *    Resolved widths: sm 24rem/384px · md 32rem/512px ·
-   *    lg 48rem/768px · xl 64rem/1024px · full 100vw,
+   *    lg 48rem/768px · xl 64rem/1024px · full 100%,
    *    each clamped by --dialog-max-width on narrow viewports.
    * ───────────────────────────────────────────── */
   .vds-dialog-content[data-size="sm"] {
@@ -110,8 +117,8 @@
   }
 
   .vds-dialog-content[data-size="full"] {
-    --dialog-width: 100vw;
-    --dialog-max-width: 100vw;
+    --dialog-width: 100%;
+    --dialog-max-width: 100%;
     --dialog-max-height: 100dvh;
     --dialog-radius: 0;
     --dialog-border-width: 0;
@@ -119,67 +126,54 @@
   }
 
   /* ─────────────────────────────────────────────
-   * 3. Animations — swap keyframes + ease + duration
+   * 3. Animations — where the dialog comes from, and on which spring.
+   *    `scale` is the base and needs no block of its own.
+   *    Every preset leaves on the same quick exit, without a bounce.
    * ───────────────────────────────────────────── */
-  /* Each preset wires enter & exit to be mirror images:
-     - same keyframe family, reversed direction
-     - same easing, matched duration (exit slightly faster to feel snappy) */
-
-  .vds-dialog-content[data-animation="scale"] {
-    --dialog-enter-animation: vds-dialog-scale-in;
-    --dialog-exit-animation: vds-dialog-scale-out;
-    --dialog-enter-ease: var(--vds-ease-spring, cubic-bezier(0.22, 1.2, 0.36, 1));
-    --dialog-exit-ease: var(--vds-ease-spring, cubic-bezier(0.22, 1.2, 0.36, 1));
-  }
-
   .vds-dialog-content[data-animation="fade"] {
-    --dialog-enter-animation: vds-dialog-fade-in;
-    --dialog-exit-animation: vds-dialog-fade-out;
-    --dialog-enter-ease: var(--vds-ease-out, cubic-bezier(0, 0, 0.2, 1));
-    --dialog-exit-ease: var(--vds-ease-in, cubic-bezier(0.4, 0, 1, 1));
+    --dialog-enter-scale: 1;
+    --dialog-exit-scale: 1;
+    --dialog-enter-blur: 0px;
   }
 
-  .vds-dialog-content[data-animation="slide-up"] {
-    --dialog-enter-animation: vds-dialog-slide-in-up;
-    --dialog-exit-animation: vds-dialog-slide-out-down;
-    --dialog-enter-duration: var(--vds-duration-slow, 300ms);
-    --dialog-exit-duration: var(--vds-duration-normal, 200ms);
-    --dialog-enter-ease: var(--vds-ease-ios, cubic-bezier(0.32, 0.72, 0, 1));
-    --dialog-exit-ease: var(--vds-ease-ios, cubic-bezier(0.32, 0.72, 0, 1));
+  .vds-dialog-content[data-animation="slide-up"],
+  .vds-dialog-content[data-animation="slide-down"] {
+    --dialog-enter-scale: 1;
+    --dialog-exit-scale: 1;
+    --dialog-enter-shift: 2.5rem;
+    --dialog-enter-duration: var(--vds-spring-slide-duration, 530ms);
+    --dialog-enter-ease: var(--vds-spring-slide, cubic-bezier(0.32, 0.72, 0, 1));
   }
 
   .vds-dialog-content[data-animation="slide-down"] {
-    --dialog-enter-animation: vds-dialog-slide-in-down;
-    --dialog-exit-animation: vds-dialog-slide-out-up;
-    --dialog-enter-duration: var(--vds-duration-slow, 300ms);
-    --dialog-exit-duration: var(--vds-duration-normal, 200ms);
-    --dialog-enter-ease: var(--vds-ease-ios, cubic-bezier(0.32, 0.72, 0, 1));
-    --dialog-exit-ease: var(--vds-ease-ios, cubic-bezier(0.32, 0.72, 0, 1));
+    --dialog-enter-shift: -2.5rem;
   }
 
   .vds-dialog-content[data-animation="zoom"] {
-    --dialog-enter-animation: vds-dialog-zoom-in;
-    --dialog-exit-animation: vds-dialog-zoom-out;
-    --dialog-enter-duration: var(--vds-duration-slow, 300ms);
-    --dialog-exit-duration: var(--vds-duration-normal, 200ms);
-    --dialog-enter-ease: var(--vds-ease-spring, cubic-bezier(0.22, 1.2, 0.36, 1));
-    --dialog-exit-ease: var(--vds-ease-spring, cubic-bezier(0.22, 1.2, 0.36, 1));
+    --dialog-enter-scale: 0.75;
+    --dialog-exit-scale: 0.9;
+    --dialog-enter-duration: var(--vds-spring-slide-duration, 530ms);
+    --dialog-enter-ease: var(--vds-spring-slide, cubic-bezier(0.32, 0.72, 0, 1));
   }
 
   .vds-dialog-content[data-animation="bounce"] {
-    --dialog-enter-animation: vds-dialog-bounce-in;
-    --dialog-exit-animation: vds-dialog-bounce-out;
-    --dialog-enter-duration: var(--vds-duration-slower, 400ms);
-    --dialog-exit-duration: var(--vds-duration-slow, 300ms);
-    --dialog-enter-ease: var(--vds-ease-bounce, cubic-bezier(0.34, 1.56, 0.64, 1));
-    --dialog-exit-ease: var(--vds-ease-bounce, cubic-bezier(0.34, 1.56, 0.64, 1));
+    --dialog-enter-scale: 0.5;
+    --dialog-exit-scale: 0.85;
   }
 
   .vds-dialog-content[data-animation="none"] {
-    --dialog-enter-animation: vds-dialog-fade-in;
-    --dialog-exit-animation: vds-dialog-fade-out;
     --dialog-enter-duration: 0ms;
+    --dialog-fade-duration: 0ms;
     --dialog-exit-duration: 0ms;
+  }
+
+  /* A dialog that fills the screen has no edge to grow from: it only rises. */
+  .vds-dialog-content[data-size="full"] {
+    --dialog-enter-scale: 1;
+    --dialog-exit-scale: 1;
+    --dialog-enter-shift: 1.5rem;
+    --dialog-enter-duration: var(--vds-spring-settle-duration, 460ms);
+    --dialog-enter-ease: var(--vds-spring-settle, cubic-bezier(0.32, 0.72, 0, 1));
   }
 
   /* ─────────────────────────────────────────────
@@ -238,8 +232,11 @@
    * ───────────────────────────────────────────── */
   @media (max-width: 40rem) {
     .vds-dialog-content[data-responsive] {
-      --dialog-width: 100vw;
-      --dialog-max-width: 100vw;
+      --dialog-width: 100%;
+      --dialog-max-width: 100%;
+      --dialog-enter-scale: 1;
+      --dialog-exit-scale: 1;
+      --dialog-enter-shift: 1.5rem;
       --dialog-max-height: 100dvh;
       --dialog-radius: 0;
       --dialog-border-width: 0;

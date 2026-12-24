@@ -2,7 +2,17 @@
 
 Start with `ai/skills/virtari-design-system/SKILL.md`, then read the focused package or foundation skill for the task. Package source and export maps are authoritative; the generated catalog is a searchable snapshot. Do not assume generic README snippets describe the current API.
 
-Reuse existing Virtari components and semantic token roles. Check `docs/design-language.md`, `docs/surface-styles.md` and `docs/nested-surfaces.md` for design changes. Preserve native form semantics, consumer handlers, focus, keyboard navigation, RTL and scoped theme behavior. Package guidance records known limitations; documentation does not mean those limitations are fixed.
+## Design rules
+
+`docs/design-rules.md` is the single rule set for building interface with Virtari: the lookup tables for spacing, size, shape, color, elevation, type and motion, the layout rules that prevent overlapping components, and every checked rule ID. Look values up there; never estimate one.
+
+`node packages/cli/bin/check.mjs <path> --inventory packages` (published as `virtari check`) enforces the rules: raw colors and lengths, invented `--vds-*` tokens and `vds-u-*` classes, Tailwind classes, raw form elements, `position: absolute|fixed`, negative margins, physical left/right properties, `!important`, removed focus outlines and unnamed controls. Run it on any application or example code you write and fix every finding before reporting the work as done. Do not add a `virtari-allow` exception to make it pass without asking the person.
+
+When a rule changes, change `docs/design-rules.md` and `packages/cli/bin/check.mjs` together; `packages/cli/tests/check.test.mjs` fails if the rule table and the checker differ, or if any guide names a token or utility that does not exist.
+
+## Working rules
+
+Reuse existing Virtari components and semantic token roles. Check `docs/design-language.md`, `docs/surface-styles.md`, `docs/color-system.md` and `docs/nested-surfaces.md` for design changes. Preserve native form semantics, consumer handlers, focus, keyboard navigation, RTL and scoped theme behavior. Package guidance records known limitations; documentation does not mean those limitations are fixed.
 
 For component or documentation quality work, follow `docs/component-quality.md`. Page review ownership and evidence live under `docs/page-audit/`; package defects must be corrected in the package so consumers receive the fix.
 

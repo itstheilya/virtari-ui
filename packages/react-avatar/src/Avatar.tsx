@@ -23,6 +23,7 @@ export type AvatarColor =
 export interface AvatarProps
   extends React.ComponentPropsWithoutRef<typeof AvatarPrimitive.Root> {
   src?: string;
+  /** Defaults to `fallback`; pass "" when adjacent text already names the person. */
   alt?: string;
   fallback: string;
   size?: AvatarSize;
@@ -82,7 +83,7 @@ export function Avatar({
       <AvatarPrimitive.Image
         className="vds-avatar-image"
         src={src}
-        alt={alt}
+        alt={alt ?? fallback}
       />
       <AvatarPrimitive.Fallback className="vds-avatar-fallback">
         {fallback}

@@ -325,6 +325,12 @@ Source: `packages/react-radio-group/src/useRadioDirection.ts`
 export function useRadioDirection(dir: "ltr" | "rtl" | undefined, ref: Ref<HTMLDivElement> | undefined);
 ```
 
+Source: `packages/react-radio-group/src/useTileTravel.ts`
+
+```tsx
+export function useTileTravel(rootRef: RefObject<HTMLElement | null>);
+```
+
 ## Source files
 
 - `packages/react-radio-group/src/context.ts`
@@ -341,4 +347,5 @@ export function useRadioDirection(dir: "ltr" | "rtl" | undefined, ref: Ref<HTMLD
 - `packages/react-radio-group/src/SegmentedRadio.css`
 - `packages/react-radio-group/src/SegmentedRadio.tsx`
 - `packages/react-radio-group/src/useRadioDirection.ts`
+- `packages/react-radio-group/src/useTileTravel.ts`
 - `packages/react-radio-group/package.json`

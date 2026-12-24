@@ -587,6 +587,7 @@ export function DataTableUsersPage() {
         columnResizeMode="onChange"
         viewMode={viewMode}
         onViewModeChange={setViewMode}
+        getRowId={(row) => String(row.id)}
         rowSelection={rowSelection}
         onRowSelectionChange={setRowSelection}
         sorting={sorting}

@@ -1,5 +1,5 @@
 // AUTO-GENERATED. DO NOT EDIT. Source: flag-icons/flags/4x3/ki.svg
-import type { FC } from "react";
+import { useId, type FC } from "react";
 import { cn } from "../../../../lib/utils";
 import type { FlagCoreProps } from "../../Flag";
 
@@ -10,7 +10,10 @@ const FlagKi: FC<FlagCoreProps> = ({
   className,
   style,
   ...rest
-}) => (
+}) => {
+  const uid = `${useId().replace(/[^\w-]/g, "")}-`;
+
+  return (
   <svg
     xmlns="http://www.w3.org/2000/svg"
     viewBox="0 0 640 480"
@@ -27,11 +30,11 @@ const FlagKi: FC<FlagCoreProps> = ({
   >
     {title ? <title>{title}</title> : null}
     <defs>
-    <clipPath id="ki-a">
+    <clipPath id={`${uid}ki-a`}>
       <path fillOpacity=".7" d="M-86.3 0h682.6v512H-86.3z"/>
     </clipPath>
   </defs>
-  <g clipPath="url(#ki-a)" transform="translate(81)scale(.9375)">
+  <g clipPath={`url(#${uid}ki-a)`} transform="translate(81)scale(.9375)">
     <path fill="#e73e2d" fillRule="evenodd" d="M-164.3 0h835.8v306.5h-835.8z"/>
     <path fill="#fec74a" fillRule="evenodd" stroke="#d8aa3f" strokeWidth="1.7" d="M204.3 282.1c-19.4-15.2-55.6-10-61.6-51.3 27.7 21.5 22.7-1.2 64 19.3z"/>
     <path fill="#fec74a" fillRule="evenodd" stroke="#d8aa3f" strokeWidth="1.7" d="M209.5 263.4c-13.9-20.4-50-26.6-43-67.7 19.9 28.9 22 5.7 55.2 37.9z"/>
@@ -61,6 +64,7 @@ const FlagKi: FC<FlagCoreProps> = ({
     <path fill="none" stroke="#d9a43e" strokeLinecap="round" strokeWidth="1.8" d="M317.9 72.5 351 74m-36.7 4 24.1 2"/>
   </g>
   </svg>
-);
+  );
+};
 
 export default FlagKi;

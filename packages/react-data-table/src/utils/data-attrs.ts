@@ -1,3 +1,4 @@
+import type { CSSProperties } from "react";
 import type { Column, Header, Row } from "@tanstack/react-table";
 
 export function sortedAttr(
@@ -28,4 +29,19 @@ export function rowPinnedAttr(row: Row<unknown>): "top" | "bottom" | undefined {
  */
 export function boolAttr(value: boolean): "" | undefined {
   return value ? "" : undefined;
+}
+
+/**
+ * Sticky offset for a pinned column cell. TanStack's "left" group is laid out
+ * at the inline start and "right" at the inline end, so the offsets are logical.
+ */
+export function pinOffsetStyle(column: Column<unknown, unknown>): CSSProperties {
+  const pinned = column.getIsPinned();
+  if (pinned === "left") {
+    return { insetInlineStart: `${column.getStart("left")}px` };
+  }
+  if (pinned === "right") {
+    return { insetInlineEnd: `${column.getAfter("right")}px` };
+  }
+  return {};
 }

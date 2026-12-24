@@ -42,11 +42,41 @@
         var(--card-transition-easing),
       border-color var(--card-transition-duration) var(--card-transition-easing),
       box-shadow var(--card-transition-duration) var(--card-transition-easing),
-      transform var(--card-transition-duration) var(--card-transition-easing);
+      transform var(--card-transition-duration) var(--card-transition-easing),
+      scale var(--vds-spring-press-duration, 300ms) var(--vds-spring-press, ease-out);
   }
 
   .vds-card[data-interactive] {
     cursor: pointer;
+    isolation: isolate;
+  }
+
+  /* A press on a control inside the card belongs to that control. */
+  .vds-card[data-interactive]:active:not(:has(:is(a, button, input, select, textarea, label, [role="button"]):active)) {
+    scale: var(--card-press-scale);
+  }
+
+  /* Press light, under the content and clipped by the card. */
+  .vds-card[data-interactive]::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: radial-gradient(circle 12rem at var(--vds-press-x, 50%) var(--vds-press-y, 50%), var(--vds-press-light), transparent);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity var(--vds-press-light-out) var(--vds-ease-out);
+  }
+  .vds-card[data-interactive][data-pressed]:not(:has(:is(a, button, input, select, textarea, label, [role="button"]):active))::after {
+    /* Softer than on a button: small muted text sits on it. */
+    opacity: 0.6;
+    transition: opacity var(--vds-press-light-in) var(--vds-ease-swift);
+  }
+
+  /* Glass softens what lies behind the outermost card only. */
+  .vds-card:not([data-variant]):not([data-nested-card]) {
+    -webkit-backdrop-filter: var(--vds-surface-backdrop, none);
+    backdrop-filter: var(--vds-surface-backdrop, none);
   }
 
   .vds-card[data-interactive]:hover {
@@ -64,6 +94,7 @@
   @media (prefers-reduced-motion: reduce) {
     .vds-card[data-interactive] {
       --card-hover-translate-y: 0px;
+      --card-press-scale: 1;
       transition: none;
     }
   }

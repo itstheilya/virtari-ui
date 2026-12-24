@@ -190,25 +190,24 @@
     content: "";
     position: absolute;
     inset-block-end: 0;
-    inset-inline-start: 50%;
-    inline-size: 0;
+    inset-inline: var(--item-padding-inline);
     block-size: 2px;
     background-color: var(--vds-color-primary-solid, #6366f1);
-    transform: translateX(-50%);
+    scale: 0 1;
     transition:
-      inline-size var(--item-transition-duration) var(--item-transition-easing),
+      scale var(--vds-spring-settle-duration, 300ms) var(--vds-spring-settle, ease-out),
       opacity var(--item-transition-duration) var(--item-transition-easing);
     opacity: 0;
   }
   .vds-nav[data-variant="reveal"] .vds-nav__link:hover::after,
   .vds-nav[data-variant="reveal"] .vds-nav__trigger:hover::after {
-    inline-size: calc(100% - (var(--item-padding-inline) * 2));
+    scale: 1;
     opacity: 0.6;
   }
   .vds-nav[data-variant="reveal"] .vds-nav__link[aria-current="page"]::after,
   .vds-nav[data-variant="reveal"] .vds-nav__link[data-active="true"]::after,
   .vds-nav[data-variant="reveal"] .vds-nav__trigger[data-active="true"]::after {
-    inline-size: calc(100% - (var(--item-padding-inline) * 2));
+    scale: 1;
     opacity: 1;
   }
   .vds-nav[data-variant="reveal"] .vds-nav__link:hover,
@@ -302,7 +301,7 @@
     transform: translateX(-50%) scale(0);
     opacity: 0;
     transition:
-      transform var(--item-transition-duration) var(--item-transition-easing),
+      transform var(--vds-spring-press-duration, 300ms) var(--vds-spring-press, ease-out),
       opacity var(--item-transition-duration) var(--item-transition-easing);
   }
   .vds-nav[data-variant="dot"] .vds-nav__link:hover,
@@ -350,7 +349,7 @@
     transform-origin: bottom;
     opacity: 0;
     transition:
-      transform var(--item-transition-duration) var(--item-transition-easing),
+      transform var(--vds-spring-settle-duration, 300ms) var(--vds-spring-settle, ease-out),
       opacity var(--item-transition-duration) var(--item-transition-easing);
   }
   .vds-nav[data-variant="tab"] .vds-nav__link:hover,
@@ -470,7 +469,7 @@
     margin-inline-start: auto;
     color: var(--item-chevron-color);
     transform: rotate(var(--item-chevron-rotation));
-    transition: transform var(--item-transition-duration) var(--item-transition-easing);
+    transition: transform var(--vds-spring-settle-duration, 300ms) var(--vds-spring-settle, ease-out);
   }
   /* Vertical / inline: chevron points down; open rotates to up-ish. */
   .vds-nav__item[data-orientation="vertical"] .vds-nav__trigger[aria-expanded="true"] > .vds-nav__chevron {
@@ -510,9 +509,9 @@
     grid-template-rows: 0fr;
     visibility: hidden;
     transition:
-      grid-template-rows var(--submenu-open-duration, 220ms)
+      grid-template-rows var(--vds-duration-normal, 200ms)
         var(--submenu-open-easing, cubic-bezier(0.2, 0, 0, 1)),
-      visibility 0s linear var(--submenu-open-duration, 220ms);
+      visibility 0s linear var(--vds-duration-normal, 200ms);
   }
 
   .vds-nav__submenu[data-mode="inline"][data-state="open"] {
@@ -527,6 +526,11 @@
   .vds-nav__submenu[data-mode="inline"] > .vds-nav__list {
     overflow: hidden;
     min-block-size: 0;
+    opacity: 0;
+    translate: 0 -0.375rem;
+    transition:
+      opacity var(--vds-duration-fast, 100ms) var(--vds-ease-out, ease-out),
+      translate var(--submenu-open-duration) var(--submenu-open-easing);
 
     /* The clip that makes the 0fr→1fr height animation possible would also
      * trim the focus ring off every item in here — items are full-bleed, so
@@ -547,6 +551,12 @@
     inline-size: calc(100% + 2 * var(--nav-ring-reach));
   }
 
+  .vds-nav__submenu[data-mode="inline"][data-state="open"] > .vds-nav__list {
+    opacity: 1;
+    translate: 0;
+    transition-duration: var(--vds-duration-normal, 200ms), var(--submenu-open-duration);
+  }
+
   /* ────────────────────────────────
    * Submenu — popover (floating)
    * position/transform set inline by Floating UI
@@ -560,9 +570,8 @@
     box-shadow: var(--submenu-shadow);
     padding: var(--submenu-padding);
     z-index: var(--submenu-z-index);
-
-    /* Enter animation */
-    animation: vds-nav-enter var(--submenu-open-duration) var(--submenu-open-easing);
+    -webkit-backdrop-filter: var(--vds-overlay-backdrop, none);
+    backdrop-filter: var(--vds-overlay-backdrop, none);
   }
 
   .vds-nav__popover-header {
@@ -587,18 +596,71 @@
     text-overflow: ellipsis;
   }
 
-  @keyframes vds-nav-enter {
+  /* ── Panel motion (submenu and mega), chosen by usePanelMotion ──
+   * grow:  the first panel swells out of its trigger.
+   * morph: the panel takes over from the one before it. It starts in that
+   *        panel's place, cut to its size, and opens to its own; the content
+   *        slides in from the side it lies on. */
+  :is(.vds-nav__submenu, .vds-nav__mega)[data-motion="grow"] {
+    animation:
+      vds-nav-grow var(--vds-spring-settle-duration, 300ms) var(--vds-spring-settle, ease-out),
+      vds-nav-fade var(--vds-duration-fast, 100ms) var(--vds-ease-out, ease-out);
+  }
+  :is(.vds-nav__submenu, .vds-nav__mega)[data-motion="morph"] {
+    animation:
+      vds-nav-travel var(--vds-spring-settle-duration, 300ms) var(--vds-spring-settle, ease-out),
+      vds-nav-cut var(--vds-spring-settle-duration, 300ms) var(--vds-ease-fluid, ease-out);
+  }
+  :is(.vds-nav__submenu, .vds-nav__mega)[data-motion="morph"] > * {
+    animation: vds-nav-swap var(--submenu-open-duration, 300ms) var(--vds-ease-swift, ease-out);
+  }
+  :is(.vds-nav__submenu[data-mode="popover"], .vds-nav__mega)[data-state="closed"] {
+    pointer-events: none;
+    animation: vds-nav-leave var(--submenu-close-duration, 120ms) var(--vds-ease-out, ease-out) forwards;
+  }
+  /* Closed before it was ever placed: never show it at the page's corner. */
+  :is(.vds-nav__submenu[data-mode="popover"], .vds-nav__mega)[data-state="closed"]:not([data-motion]) {
+    visibility: hidden;
+  }
+
+  /* Floating UI places the panel with `transform`, so scale is written after it. */
+  @keyframes vds-nav-grow {
     from {
+      transform: var(--vds-nav-floating-transform, translate3d(0px, 0px, 0px)) scale(0.9, 0.82);
+    }
+  }
+  @keyframes vds-nav-fade {
+    from { opacity: 0; }
+  }
+  @keyframes vds-nav-leave {
+    to {
       opacity: 0;
-      transform:
-        var(--vds-nav-floating-transform, translate3d(0px, 0px, 0px))
-        translateY(-4px) scale(0.98);
+      transform: var(--vds-nav-floating-transform, translate3d(0px, 0px, 0px)) scale(0.98);
+    }
+  }
+  @keyframes vds-nav-travel {
+    from { translate: var(--_panel-x, 0) var(--_panel-y, 0); }
+    to { translate: 0 0; }
+  }
+  /* The cut has the panel's own round corners. Once it is as large as the
+     panel it opens past the edge, which lets the shadow out. */
+  @keyframes vds-nav-cut {
+    from {
+      clip-path: inset(0 var(--_panel-right, 0px) var(--_panel-bottom, 0px) 0 round var(--vds-radius-surface, 0.75rem));
+    }
+    70% {
+      clip-path: inset(0 0 0 0 round var(--vds-radius-surface, 0.75rem));
+      animation-timing-function: var(--vds-ease-out, ease-out);
     }
     to {
-      opacity: 1;
-      transform:
-        var(--vds-nav-floating-transform, translate3d(0px, 0px, 0px))
-        translateY(0) scale(1);
+      clip-path: inset(-40px -40px -40px -40px round calc(var(--vds-radius-surface, 0.75rem) + 40px));
+    }
+  }
+  @keyframes vds-nav-swap {
+    from {
+      opacity: 0;
+      translate: calc(var(--_panel-side, 0) * 0.75rem) 0;
+      filter: blur(2px);
     }
   }
 
@@ -625,7 +687,7 @@
 
   /* Items inside popover submenus reset their indent */
   .vds-nav__submenu[data-mode="popover"] .vds-nav__item {
-    --item-indent: 0;
+    --item-indent: 0px;
   }
 
   .vds-nav__submenu[data-mode="popover"][data-collapsed-root="true"] {
@@ -647,8 +709,8 @@
     box-shadow: var(--mega-shadow);
     padding: var(--mega-padding);
     z-index: var(--mega-z-index);
-
-    animation: vds-nav-enter var(--submenu-open-duration) var(--submenu-open-easing);
+    -webkit-backdrop-filter: var(--vds-overlay-backdrop, none);
+    backdrop-filter: var(--vds-overlay-backdrop, none);
   }
 
   .vds-nav__mega[data-columns] {
@@ -750,6 +812,18 @@
     display: none;
   }
 
+  /* The rail opens up again: what was hidden comes back with the width. */
+  .vds-nav[data-collapsed="false"]
+    :is(.vds-nav__label, .vds-nav__badge, .vds-nav__kbd, .vds-nav__chevron, .vds-nav__group-label) {
+    animation: vds-nav-unveil var(--vds-duration-slow, 300ms) var(--vds-ease-swift, ease-out);
+  }
+  @keyframes vds-nav-unveil {
+    from {
+      opacity: 0;
+      translate: var(--vds-slide-x-inline, -0.5rem) 0;
+    }
+  }
+
   /* Smooth-ish collapse — transition padding + size on items so the icons
      glide to center while the parent rail width animates. */
   .vds-nav__link,
@@ -803,14 +877,24 @@
    * ──────────────────────────────── */
   @media (prefers-reduced-motion: reduce) {
     .vds-nav__submenu[data-mode="popover"],
-    .vds-nav__mega {
-      animation: none;
+    .vds-nav__submenu[data-mode="popover"] > *,
+    .vds-nav__mega,
+    .vds-nav__mega > *,
+    .vds-nav[data-collapsed="false"] :is(.vds-nav__label, .vds-nav__badge, .vds-nav__kbd, .vds-nav__chevron, .vds-nav__group-label) {
+      animation: none !important;
+    }
+    .vds-nav__submenu[data-mode="popover"][data-state="closed"],
+    .vds-nav__mega[data-state="closed"] {
+      visibility: hidden;
     }
     .vds-nav__submenu[data-mode="inline"],
+    .vds-nav__submenu[data-mode="inline"] > .vds-nav__list,
     .vds-nav__chevron,
     .vds-nav__link,
-    .vds-nav__trigger {
-      transition: none;
+    .vds-nav__link::after,
+    .vds-nav__trigger,
+    .vds-nav__trigger::after {
+      transition: none !important;
     }
     .vds-nav[data-variant="lift"] .vds-nav__link:hover,
     .vds-nav[data-variant="lift"] .vds-nav__trigger:hover {

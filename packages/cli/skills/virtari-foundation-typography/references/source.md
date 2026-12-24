@@ -83,7 +83,7 @@
     font-size: var(--vds-text-base);
     line-height: var(--vds-leading-normal);
     color: var(--vds-color-text);
-    background-color: var(--vds-color-bg);
+    background-color: var(--vds-canvas-bg, var(--vds-color-bg));
   }
 
   /* The system-wide focus indicator. Geometry from the shared tokens
@@ -164,6 +164,12 @@
   .vds-textarea,
   .vds-select-trigger {
     font-size: max(1rem, var(--_input-font-size, var(--_textarea-font-size, var(--_select-font-size, 1rem))));
+  }
+  .vds-number-input__field,
+  .vds-tag-input-field,
+  .vds-combobox-input,
+  .vds-command-input {
+    font-size: max(1rem, 1em);
   }
 }
 

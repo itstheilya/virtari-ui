@@ -22,24 +22,34 @@ export function useFlowPersistence<
 
   const save = useCallback(() => {
     if (typeof window === "undefined") return false;
-    const snapshot = reactFlow.toObject();
-    window.localStorage.setItem(storageKey, JSON.stringify(snapshot));
-    return true;
+    try {
+      const snapshot = reactFlow.toObject();
+      window.localStorage.setItem(storageKey, JSON.stringify(snapshot));
+      return true;
+    } catch {
+      // Storage can be full or blocked.
+      return false;
+    }
   }, [reactFlow, storageKey]);
 
   const restore = useCallback(async () => {
     if (typeof window === "undefined") return false;
-    const raw = window.localStorage.getItem(storageKey);
-    if (!raw) return false;
-
-    const snapshot = JSON.parse(raw) as {
+    let snapshot: {
       edges?: EdgeType[];
       nodes?: NodeType[];
       viewport?: { x?: number; y?: number; zoom?: number };
-    };
+    } | null;
 
-    setNodes(snapshot.nodes ?? []);
-    setEdges(snapshot.edges ?? []);
+    try {
+      snapshot = JSON.parse(window.localStorage.getItem(storageKey) ?? "null");
+    } catch {
+      return false;
+    }
+
+    if (!snapshot || !Array.isArray(snapshot.nodes)) return false;
+
+    setNodes(snapshot.nodes);
+    setEdges(Array.isArray(snapshot.edges) ? snapshot.edges : []);
     await reactFlow.setViewport({
       x: snapshot.viewport?.x ?? 0,
       y: snapshot.viewport?.y ?? 0,
@@ -50,7 +60,11 @@ export function useFlowPersistence<
 
   const clear = useCallback(() => {
     if (typeof window === "undefined") return;
-    window.localStorage.removeItem(storageKey);
+    try {
+      window.localStorage.removeItem(storageKey);
+    } catch {
+      // Storage can be blocked.
+    }
   }, [storageKey]);
 
   return { clear, restore, save };

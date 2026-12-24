@@ -34,19 +34,21 @@
   :root,
   [data-theme] {
     /* ─── Backgrounds ─── */
-    --vds-color-bg:          color-mix(in oklch, var(--vds-color-neutral-1) 96%, var(--vds-color-primary-3));
+    /* Surfaces are neutral steps, never a gray mixed with primary: the
+       neutral scale already carries the brand hue. */
+    --vds-color-bg:          var(--vds-color-neutral-1);
     --vds-color-bg-subtle:   var(--vds-color-neutral-2);
     --vds-color-bg-muted:    var(--vds-color-neutral-3);
     --vds-color-bg-disabled: var(--vds-color-neutral-3);
     --vds-color-bg-inverse:  var(--vds-color-neutral-12);
 
     /* ─── Surfaces / elevation ─── */
-    /* Tonal containment separates permanent navigation, content, fields and
-       transient surfaces without making every boundary a heavy border. */
-    --vds-color-surface-container-low: color-mix(in oklch, var(--vds-color-neutral-2) 82%, var(--vds-color-primary-3));
-    --vds-color-surface-container: color-mix(in oklch, var(--vds-color-neutral-3) 84%, var(--vds-color-primary-3));
-    --vds-color-surface-container-high: color-mix(in oklch, var(--vds-color-neutral-4) 88%, var(--vds-color-primary-4));
-    --vds-color-surface-field: color-mix(in oklch, var(--vds-color-neutral-3) 90%, var(--vds-color-primary-3));
+    --vds-color-surface-container-low:  var(--vds-color-neutral-2);
+    --vds-color-surface-container:      var(--vds-color-neutral-3);
+    --vds-color-surface-container-high: var(--vds-color-neutral-4);
+    /* Translucent, so a field stays visible on any parent, including a
+       navigation surface that is itself step 3. */
+    --vds-color-surface-field:          var(--vds-color-neutral-a3);
     --vds-color-primary-container: var(--vds-color-primary-4);
     --vds-color-on-primary-container: var(--vds-color-primary-12);
     --vds-color-on-surface-variant: var(--vds-color-neutral-11);
@@ -54,10 +56,35 @@
     --vds-color-surface-sunken:   var(--vds-color-surface-container);
     --vds-color-surface-raised:   var(--vds-color-surface-container-low);
     --vds-color-surface-overlay:  var(--vds-color-surface-container-low);
-    --vds-color-surface-hover:    var(--vds-color-neutral-3);
-    --vds-color-surface-active:   var(--vds-color-neutral-4);
+    /* Translucent: an opaque step is darker than a dark overlay and blocks glass. */
+    --vds-color-surface-hover:    var(--vds-color-neutral-a3);
+    --vds-color-surface-active:   var(--vds-color-neutral-a4);
     --vds-color-surface-selected: var(--vds-color-primary-3);
     --vds-color-surface-inverse:  var(--vds-color-neutral-12);
+
+    /* ─── Surface-mode inputs ───
+       Theme-dependent picks that ../../surface-styles.css combines per
+       data-surface-style. Light values here, dark values below. */
+    --vds-color-mode-nav-tonal:         var(--vds-color-neutral-3);
+    --vds-color-mode-overlay-solid:     var(--vds-color-neutral-1);
+    --vds-color-mode-overlay-bordered:  var(--vds-color-neutral-1);
+    --vds-color-mode-canvas-elevated:   var(--vds-color-neutral-2);
+    --vds-color-mode-surface-elevated:  var(--vds-color-neutral-1);
+    --vds-color-mode-field-elevated:    var(--vds-color-neutral-1);
+    --vds-color-mode-elevated-highlight: transparent;
+    --vds-color-mode-elevated-outline:  transparent;
+    --vds-color-mode-canvas-glass:      var(--vds-color-neutral-2);
+    /* Glass opacity floors are computed, not chosen by eye (docs/color-system.md):
+       72% keeps primary text at 4.5:1 over any backdrop, 82% keeps secondary
+       text there too, 66% is the lowest fill that still holds primary text. */
+    --vds-color-glass:        color-mix(in oklch, var(--vds-color-neutral-1) 72%, transparent);
+    --vds-color-glass-thick:  color-mix(in oklch, var(--vds-color-neutral-1) 82%, transparent);
+    --vds-color-glass-liquid: color-mix(in oklch, var(--vds-color-neutral-1) 66%, transparent);
+    --vds-color-glass-clear:  color-mix(in oklch, var(--vds-color-neutral-1) 25%, transparent);
+    --vds-color-glass-rim:    var(--vds-color-white-a10);
+    --vds-color-glass-dim:    oklch(0 0 0 / 0.45);
+    --vds-shadow-ink: 0.2 0.03 var(--vds-neutral-hue);
+    --vds-shadow-strength: 1;
 
     /* ─── Scrim (canonical) ───
        Always black alpha — shadows/scrims must not invert in dark.
@@ -76,5 +103,31 @@
     /* ─── Highlight tints (glass/frost overlays on media) ─── */
     --vds-color-highlight-tint:        var(--vds-color-white-a3);
     --vds-color-highlight-tint-strong: var(--vds-color-white-a7);
+  }
+  [data-theme="dark"],
+  [data-theme="dark-oled"] {
+    /* Higher is lighter in dark. Sunken sits below the canvas. */
+    --vds-color-surface-sunken: color-mix(in oklch, var(--vds-color-neutral-1), black 25%);
+    --vds-color-mode-nav-tonal:         var(--vds-color-neutral-2);
+    --vds-color-mode-overlay-solid:     var(--vds-color-neutral-4);
+    --vds-color-mode-overlay-bordered:  var(--vds-color-neutral-2);
+    --vds-color-mode-canvas-elevated:   var(--vds-color-neutral-1);
+    --vds-color-mode-surface-elevated:  var(--vds-color-neutral-3);
+    --vds-color-mode-field-elevated:    var(--vds-color-neutral-2);
+    --vds-color-mode-elevated-highlight: oklch(1 0 0 / 0.06);
+    --vds-color-mode-canvas-glass:      var(--vds-color-neutral-1);
+    --vds-color-glass:        color-mix(in oklch, var(--vds-color-neutral-2) 72%, transparent);
+    --vds-color-glass-thick:  color-mix(in oklch, var(--vds-color-neutral-2) 82%, transparent);
+    --vds-color-glass-liquid: color-mix(in oklch, var(--vds-color-neutral-2) 66%, transparent);
+    --vds-color-glass-clear:  color-mix(in oklch, var(--vds-color-neutral-2) 25%, transparent);
+    --vds-color-glass-rim:    var(--vds-color-white-a2);
+    /* Shadows barely read on dark: pure black ink at three times the alpha. */
+    --vds-shadow-ink: 0 0 0;
+    --vds-shadow-strength: 3;
+  }
+  [data-theme="dark-oled"] {
+    --vds-color-surface-sunken: var(--vds-color-bg);
+    /* Shadows vanish on pure black, so elevated surfaces get a hairline. */
+    --vds-color-mode-elevated-outline: var(--vds-color-white-a2);
   }
 }

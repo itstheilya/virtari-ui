@@ -2,7 +2,7 @@
 set -Eeuo pipefail
 
 DOMAIN="${DOMAIN:-virtari.iamilya.com}"
-URL="${URL:-https://$DOMAIN}"
+URL="${URL:-https://design.virtari.com}"
 WEB_ROOT="${WEB_ROOT:-/var/www/sites/$DOMAIN}"
 
 echo "Checking local static release..."
@@ -15,6 +15,7 @@ echo "Checking HTTPS headers..."
 curl -fsSI "$URL/" >/dev/null
 
 echo "Checking docs shell..."
-curl -fsS "$URL/" | grep -qi '<div id="root">'
+page="$(curl -fsS "$URL/")"
+grep -qi '<div id="root">' <<<"$page"
 
 echo "OK: $URL is serving the Virtari docs frontend."

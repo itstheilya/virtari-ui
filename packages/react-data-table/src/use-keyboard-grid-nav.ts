@@ -1,6 +1,30 @@
 import { useCallback, useEffect } from "react";
 import type { MutableRefObject } from "react";
 
+const CELL_SELECTOR =
+  ".vds-data-table-cell, .vds-data-table-header-cell";
+
+/* Controls that use the arrow, Home and End keys themselves. */
+const OWNS_KEYS =
+  "input:not([type='checkbox']):not([type='button']), textarea, select, [contenteditable=''], [contenteditable='true'], [role='combobox'], [role='slider'], [role='separator'], [role='radio'], [role='menu'], [role='listbox']";
+
+/** Paging, filtering and virtual scrolling can remove the active cell. */
+export function ensureGridTabStop(scroll: HTMLElement | null): void {
+  if (!scroll) return;
+  const cells = Array.from(
+    scroll.querySelectorAll<HTMLElement>(".vds-data-table-cell"),
+  );
+  const stops = cells.filter((cell) => cell.tabIndex === 0);
+  const active = stops.find((cell) => cell.contains(document.activeElement)) ??
+    stops[stops.length - 1] ??
+    cells[0];
+  if (!active) return;
+  for (const cell of stops) {
+    if (cell !== active) cell.setAttribute("tabindex", "-1");
+  }
+  active.setAttribute("tabindex", "0");
+}
+
 /**
  * Roving-tabindex arrow-key navigation for `interactionMode="grid"`.
  *
@@ -27,9 +51,10 @@ export function useKeyboardGridNav(
       const scroll = scrollRef.current;
       if (!scroll) return;
       const target = e.target as HTMLElement | null;
-      if (!target) return;
+      if (!target || e.defaultPrevented) return;
+      if (target.closest(OWNS_KEYS)) return;
       const currentCell = target.closest(
-        '.vds-data-table-cell, .vds-data-table-header-cell',
+        CELL_SELECTOR,
       ) as HTMLElement | null;
       if (!currentCell) return;
       const currentRow = currentCell.closest(
@@ -47,9 +72,7 @@ export function useKeyboardGridNav(
 
       const siblingCells = (row: HTMLElement): HTMLElement[] =>
         Array.from(
-          row.querySelectorAll<HTMLElement>(
-            '.vds-data-table-cell, .vds-data-table-header-cell',
-          ),
+          row.querySelectorAll<HTMLElement>(CELL_SELECTOR),
         );
       const cellIndex = siblingCells(currentRow).indexOf(currentCell);
       const allRows = Array.from(
@@ -61,11 +84,12 @@ export function useKeyboardGridNav(
 
       switch (e.key) {
         case "ArrowRight":
-          move(siblingCells(currentRow)[cellIndex + 1]);
+        case "ArrowLeft": {
+          const rtl = getComputedStyle(currentRow).direction === "rtl";
+          const step = (e.key === "ArrowRight") === rtl ? -1 : 1;
+          move(siblingCells(currentRow)[cellIndex + step]);
           return;
-        case "ArrowLeft":
-          move(siblingCells(currentRow)[cellIndex - 1]);
-          return;
+        }
         case "ArrowDown": {
           const nextRow = allRows[rowIndex + 1];
           if (nextRow) move(siblingCells(nextRow)[cellIndex]);
@@ -118,4 +142,8 @@ export function useKeyboardGridNav(
     el.addEventListener("keydown", handler as EventListener);
     return () => el.removeEventListener("keydown", handler as EventListener);
   }, [enabled, handler, scrollRef]);
+
+  useEffect(() => {
+    if (enabled) ensureGridTabStop(scrollRef.current);
+  });
 }

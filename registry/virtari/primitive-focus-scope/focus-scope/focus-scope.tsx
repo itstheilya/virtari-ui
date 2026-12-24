@@ -57,7 +57,7 @@ const FocusScope = React.forwardRef<FocusScopeElement, FocusScopeProps>((props, 
   const onMountAutoFocus = useCallbackRef(onMountAutoFocusProp);
   const onUnmountAutoFocus = useCallbackRef(onUnmountAutoFocusProp);
   const lastFocusedElementRef = React.useRef<HTMLElement | null>(null);
-  const composedRefs = useComposedRefs(forwardedRef, (node) => setContainer(node));
+  const composedRefs = useComposedRefs(forwardedRef, setContainer);
 
   const focusScope = React.useRef({
     paused: false,
@@ -175,7 +175,12 @@ const FocusScope = React.forwardRef<FocusScopeElement, FocusScopeProps>((props, 
       if (!loop && !trapped) return;
       if (focusScope.paused) return;
 
-      const isTabKey = event.key === 'Tab' && !event.altKey && !event.ctrlKey && !event.metaKey;
+      const isTabKey =
+        event.key === 'Tab' &&
+        !event.altKey &&
+        !event.ctrlKey &&
+        !event.metaKey &&
+        !event.nativeEvent.isComposing;
       const focusedElement = document.activeElement as HTMLElement | null;
 
       if (isTabKey && focusedElement) {

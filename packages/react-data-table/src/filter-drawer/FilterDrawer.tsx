@@ -90,9 +90,11 @@ export function DataTableFilterDrawer({
           },
         ];
       }
-      const next = [...prev];
-      next[next.length - 1]!.conditions.push(cond);
-      return next;
+      return prev.map((group, index) =>
+        index === prev.length - 1
+          ? { ...group, conditions: [...group.conditions, cond] }
+          : group,
+      );
     });
     setConfigField(null);
   };
@@ -175,6 +177,7 @@ export function DataTableFilterDrawer({
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
                 placeholder="Search filters..."
+                aria-label="Search filters"
               />
 
               {activeCount > 0 && (
@@ -262,7 +265,7 @@ export function DataTableFilterDrawer({
               </Button>
               <Button
                 onClick={handleApply}
-                disabled={activeCount === 0}
+                disabled={activeCount === 0 && countConditions(externalGroups) === 0}
                 data-intent="primary"
                 variant="solid"
                 color="primary"

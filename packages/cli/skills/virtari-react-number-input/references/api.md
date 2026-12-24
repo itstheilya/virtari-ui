@@ -116,32 +116,14 @@ export interface NumberInputFieldProps
 }
 ```
 
-Source: `packages/react-number-input/src/NumberInputField.tsx`
+Source: `packages/react-number-input/src/useDigitRoll.ts`
 
 ```tsx
-export function NumberInputField({
-  label,
-  description,
-  error,
-  counter,
-  metaLayout,
-  descriptionAlign,
-  errorAlign,
-  counterAlign,
-  labelProps,
-  className,
-  style,
-  numberInputClassName,
-  numberInputStyle,
-  invalid,
-  ref,
-  id,
-  required,
-  disabled,
-  "aria-describedby": ariaDescribedBy,
-  "aria-invalid": ariaInvalid,
-  ...props
-}: NumberInputFieldProps);
+export function useDigitRoll(
+  inputRef: RefObject<HTMLInputElement | null>,
+  layerRef: RefObject<HTMLElement | null>,
+  text: string,
+);
 ```
 
 ## Source files
@@ -151,4 +133,5 @@ export function NumberInputField({
 - `packages/react-number-input/src/NumberInput.tokens.css`
 - `packages/react-number-input/src/NumberInput.tsx`
 - `packages/react-number-input/src/NumberInputField.tsx`
+- `packages/react-number-input/src/useDigitRoll.ts`
 - `packages/react-number-input/package.json`

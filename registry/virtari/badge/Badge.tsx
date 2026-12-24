@@ -1,6 +1,6 @@
 import { cn } from "../../lib/utils";
 import type { Ref, ReactNode, MouseEvent } from "react";
-import { cloneElement, isValidElement } from "react";
+import { cloneElement, isValidElement, useState } from "react";
 import { Slot, Slottable } from "../../lib/primitives/slot";
 
 /** Intent palette — orthogonal to variant. */
@@ -78,6 +78,30 @@ function resolveLegacy(
   }
 }
 
+const COUNT = /^\p{Nd}[\p{Nd}.,٬٫]*\+?$/u;
+
+/** A label that is a number rolls to its next value: up when it grows, down when it shrinks. */
+function BadgeLabel({ children }: { children?: ReactNode }) {
+  const text = typeof children === "number" || typeof children === "string" ? String(children) : null;
+  const [shown, setShown] = useState({ text, from: null as string | null, up: true, turn: 0 });
+  if (text !== shown.text) {
+    const counts = text !== null && shown.text !== null && COUNT.test(text) && COUNT.test(shown.text);
+    setShown({
+      text,
+      from: counts ? shown.text : null,
+      // Same script, so longer or later in code point order is larger.
+      up: counts && (text.length - shown.text!.length || (text > shown.text! ? 1 : -1)) > 0,
+      turn: shown.turn + 1,
+    });
+  }
+  if (shown.from === null) return <span className="vds-badge-label vds-control-text">{children}</span>;
+  return (
+    <span key={shown.turn} className="vds-badge-label vds-control-text" data-roll={shown.up ? "up" : "down"} data-from={shown.from}>
+      <span className="vds-badge-count">{children}</span>
+    </span>
+  );
+}
+
 export function Badge({
   color = "primary",
   variant = "soft",
@@ -104,7 +128,7 @@ export function Badge({
   // A label wrapper lets long text shrink without compressing either icon slot.
   const content = asChild && isValidElement<{ children?: ReactNode }>(children)
     ? cloneElement(children, undefined, dotOnly ? null : <span className="vds-badge-label vds-control-text">{children.props.children}</span>)
-    : <span className="vds-badge-label vds-control-text">{children}</span>;
+    : <BadgeLabel>{children}</BadgeLabel>;
 
   return (
     <Comp

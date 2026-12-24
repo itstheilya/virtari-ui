@@ -165,6 +165,15 @@ export function useEditorContext();
 Source: `packages/react-editor/src/defaults.ts`
 
 ```tsx
+export function resolveMarkdownTransformers(
+  transformers: Transformer[],
+  features: ResolvedEditorFeatureOptions,
+);
+```
+
+Source: `packages/react-editor/src/defaults.ts`
+
+```tsx
 export function resolveEditorFeatures(
   preset: EditorPreset,
   features?: EditorFeatureOptions,
@@ -187,6 +196,7 @@ export function applySerializedEditorValue(
   value: string | SerializedEditorState | null | undefined,
   format: EditorValueFormat,
   markdownTransformers: Transformer[],
+  options?: EditorUpdateOptions,
 );
 ```
 
@@ -635,6 +645,7 @@ export function Editor({
   initialValue,
   initialValueFormat = "json",
   onChange,
+  changeSerialization,
   onError,
   autoFocus,
   features,
@@ -714,7 +725,7 @@ export function EditorComposer({
   autoFocus = false,
   features,
   linkMatchers = DEFAULT_LINK_MATCHERS,
-  markdownTransformers = DEFAULT_MARKDOWN_TRANSFORMERS,
+  markdownTransformers: requestedMarkdownTransformers = DEFAULT_MARKDOWN_TRANSFORMERS,
   editorRef,
   children,
 }: EditorComposerProps);
@@ -816,6 +827,7 @@ export function EditorField({
   id,
   readOnly,
   "aria-describedby": ariaDescribedBy,
+  "aria-labelledby": ariaLabelledBy,
   "aria-invalid": ariaInvalid,
   ...props
 }: EditorFieldProps);
@@ -985,6 +997,21 @@ Source: `packages/react-editor/src/EditorTrailingParagraphPlugin.tsx`
 
 ```tsx
 export function EditorTrailingParagraphPlugin();
+```
+
+Source: `packages/react-editor/src/safe-url.ts`
+
+```tsx
+export function isSafeLinkUrl(value: string);
+```
+
+Source: `packages/react-editor/src/safe-url.ts`
+
+```tsx
+export function sanitizeMediaSource(
+  kind: "embed" | "image" | "video",
+  value: string | null | undefined,
+);
 ```
 
 Source: `packages/react-editor/src/types.ts`
@@ -1402,6 +1429,7 @@ export interface EditorProps
 - `packages/react-editor/src/EditorTrailingParagraphPlugin.tsx`
 - `packages/react-editor/src/index.core.ts`
 - `packages/react-editor/src/index.ts`
+- `packages/react-editor/src/safe-url.ts`
 - `packages/react-editor/src/theme.ts`
 - `packages/react-editor/src/types.ts`
 - `packages/react-editor/package.json`

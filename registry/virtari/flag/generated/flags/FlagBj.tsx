@@ -1,5 +1,5 @@
 // AUTO-GENERATED. DO NOT EDIT. Source: flag-icons/flags/4x3/bj.svg
-import type { FC } from "react";
+import { useId, type FC } from "react";
 import { cn } from "../../../../lib/utils";
 import type { FlagCoreProps } from "../../Flag";
 
@@ -10,7 +10,10 @@ const FlagBj: FC<FlagCoreProps> = ({
   className,
   style,
   ...rest
-}) => (
+}) => {
+  const uid = `${useId().replace(/[^\w-]/g, "")}-`;
+
+  return (
   <svg
     xmlns="http://www.w3.org/2000/svg"
     viewBox="0 0 640 480"
@@ -27,11 +30,11 @@ const FlagBj: FC<FlagCoreProps> = ({
   >
     {title ? <title>{title}</title> : null}
     <defs>
-    <clipPath id="bj-a">
+    <clipPath id={`${uid}bj-a`}>
       <path fill="gray" d="M67.6-154h666v666h-666z"/>
     </clipPath>
   </defs>
-  <g clipPath="url(#bj-a)" transform="matrix(.961 0 0 .7207 -65 111)">
+  <g clipPath={`url(#${uid}bj-a)`} transform="matrix(.961 0 0 .7207 -65 111)">
     <g fillRule="evenodd" strokeWidth="1pt">
       <path fill="#319400" d="M0-154h333v666H0z"/>
       <path fill="#ffd600" d="M333-154h666v333H333z"/>
@@ -39,6 +42,7 @@ const FlagBj: FC<FlagCoreProps> = ({
     </g>
   </g>
   </svg>
-);
+  );
+};
 
 export default FlagBj;

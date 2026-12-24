@@ -5,7 +5,7 @@ import {
   type FieldProps,
 } from "../fieldset";
 import { cn } from "../../lib/utils";
-import { useId } from "react";
+import { forwardRef, useId } from "react";
 import type { CSSProperties, Ref } from "react";
 import {
   NumberInput,
@@ -38,7 +38,7 @@ function isInvalid(value: AriaInvalidValue) {
   return value !== undefined && value !== false && value !== "false";
 }
 
-export function NumberInputField({
+export const NumberInputField = forwardRef<HTMLInputElement, NumberInputFieldProps>(function NumberInputField({
   label,
   description,
   error,
@@ -53,14 +53,13 @@ export function NumberInputField({
   numberInputClassName,
   numberInputStyle,
   invalid,
-  ref,
   id,
   required,
   disabled,
   "aria-describedby": ariaDescribedBy,
   "aria-invalid": ariaInvalid,
   ...props
-}: NumberInputFieldProps) {
+}, ref) {
   const generatedId = useId();
   const controlId = id ?? `vds-number-input-field-${generatedId}`;
   const descriptionId = hasFieldContent(description)
@@ -111,4 +110,4 @@ export function NumberInputField({
       />
     </Field>
   );
-}
+});

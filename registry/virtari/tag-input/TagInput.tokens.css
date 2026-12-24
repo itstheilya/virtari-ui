@@ -7,7 +7,7 @@
 
     /* ─── Surface ─── */
     --tag-input-bg:            var(--vds-field-bg, var(--vds-color-surface-field, var(--vds-color-surface, #ffffff)));
-    --tag-input-shadow: var(--vds-field-shadow, none);
+    --tag-input-shadow: inset 0 -1px 0 var(--_field-line, var(--vds-field-indicator, transparent)), var(--vds-field-shadow, 0 0 transparent);
     --tag-input-border-color:  var(--vds-field-border, var(--vds-color-border-interactive, #6b7280));
     --tag-input-border-width:  1px;
     --tag-input-radius:        var(--vds-radius-input, var(--vds-radius-element, 0.5rem));
@@ -43,7 +43,8 @@
 
   /* ─── States ─── */
   .vds-tag-input[data-invalid] {
-    --tag-input-border-color: var(--vds-color-danger-7, #fca5a5);
+    --tag-input-border-color: var(--vds-color-danger-9, #ef4444);
+    --_field-line: transparent;
   }
 
   .vds-tag-input[data-disabled] {

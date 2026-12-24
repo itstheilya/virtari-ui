@@ -1,8 +1,6 @@
 import {
   type ComponentPropsWithoutRef,
   type ComponentRef,
-  type ForwardedRef,
-  type MutableRefObject,
   type ReactNode,
   forwardRef,
   useCallback,
@@ -13,7 +11,7 @@ import {
   useState,
 } from "react";
 import * as DialogPrimitive from "@virtari-packages/primitives/dialog";
-import { cn } from "@virtari-packages/utils";
+import { cn, useComposedRefs } from "@virtari-packages/utils";
 import { DrawerProvider, useDrawerContext } from "./DrawerContext";
 import { useDrawerDrag } from "./useDrawerDrag";
 import {
@@ -24,6 +22,7 @@ import {
   getDefaultAdaptiveSize,
   getElementSize,
   getOverlayProgress,
+  getReleaseTiming,
   getVisualTransform,
   getViewportInfo,
   getViewportSize,
@@ -63,13 +62,13 @@ function parseDurationMs(value: string, fallback: number): number {
   return n;
 }
 
-function readDrawerTiming(el: HTMLElement | null): { ms: number; ease: string } {
+function readDrawerTiming(el: HTMLElement | null, closing = false): { ms: number; ease: string } {
   if (!el || typeof window === "undefined") {
     return { ms: DEFAULT_SPRING_MS, ease: DEFAULT_SPRING_EASE };
   }
   const cs = getComputedStyle(el);
-  const rawDuration = cs.getPropertyValue("--vds-drawer-duration");
-  const rawEase = cs.getPropertyValue("--vds-drawer-ease").trim();
+  const rawDuration = cs.getPropertyValue(closing ? "--vds-drawer-close-duration" : "--vds-drawer-duration");
+  const rawEase = cs.getPropertyValue(closing ? "--vds-drawer-close-ease" : "--vds-drawer-ease").trim();
   return {
     ms: parseDurationMs(rawDuration, DEFAULT_SPRING_MS),
     ease: rawEase || DEFAULT_SPRING_EASE,
@@ -85,16 +84,6 @@ function composeHandlers<E>(
     const prevented = typeof event === "object" && event !== null && "defaultPrevented" in event &&
       Boolean((event as { defaultPrevented?: boolean }).defaultPrevented);
     if (!prevented) internal(event);
-  };
-}
-
-function mergeRefs<T>(...refs: Array<ForwardedRef<T> | undefined>) {
-  return (node: T | null) => {
-    for (const ref of refs) {
-      if (!ref) continue;
-      if (typeof ref === "function") ref(node);
-      else (ref as MutableRefObject<T | null>).current = node;
-    }
   };
 }
 
@@ -334,7 +323,7 @@ export function Drawer({
       if (!isSnapControlled) setInternalSnap(resolvedDefaultSnap);
       return;
     }
-    const { ms } = readDrawerTiming(contentRef.current);
+    const { ms } = readDrawerTiming(contentRef.current, true);
     closeTimerRef.current = window.setTimeout(() => {
       setPresent(false);
       setDragging(false);
@@ -451,10 +440,11 @@ export const DrawerOverlay = forwardRef<
   DrawerOverlayProps
 >(function DrawerOverlay({ className, ...props }, forwardedRef) {
   const { overlayRef, open, activeSnapPoint, minimizedSize } = useDrawerContext();
+  const composedRef = useComposedRefs(overlayRef, forwardedRef);
   const overlayVisible = open && (minimizedSize === undefined || activeSnapPoint !== minimizedSize);
   return (
     <DialogPrimitive.Overlay
-      ref={mergeRefs(overlayRef, forwardedRef)}
+      ref={composedRef}
       className={cn("vds-drawer-overlay", className)}
       data-open={overlayVisible || undefined}
       {...props}
@@ -528,6 +518,7 @@ export const DrawerContent = forwardRef<
     snapSkipThreshold,
   } = useDrawerContext();
 
+  const composedRef = useComposedRefs(contentRef, forwardedRef);
   const [layout, setLayout] = useState<DrawerLayout>({
     totalSize: 0,
     snaps: [],
@@ -546,6 +537,11 @@ export const DrawerContent = forwardRef<
   const writeFrameRef = useRef(0);
   const openAnimRef = useRef(0);
   const hasOpenedRef = useRef(false);
+  /* The drawer's own motion, while it lasts: where it is going, until when, and
+     the timing a release gave it in place of the default. */
+  const destinationRef = useRef<number | null>(null);
+  const movingUntilRef = useRef(0);
+  const releaseTimingRef = useRef<{ ms: number; ease: string } | null>(null);
   const pendingResizeSizeRef = useRef<PendingResizeSizeAnimation | null>(null);
   const resizeSizeAnimatingRef = useRef(false);
   const resizeCleanupTimerRef = useRef(0);
@@ -565,18 +561,29 @@ export const DrawerContent = forwardRef<
 
   const activeStageKind: "snap" | "minimized" = activeState.kind === "minimized" ? "minimized" : "snap";
 
-  const setAnimated = useCallback((animated: boolean, opening = false) => {
+  /** Where the drawer is on screen while it moves on its own, else null. */
+  const readMovingSize = useCallback((): number | null => {
+    const contentEl = contentRef.current;
+    if (!contentEl || performance.now() >= movingUntilRef.current) return null;
+    const total = layoutRef.current.totalSize;
+    return clamp(total - Math.abs(getComputedMainTranslate(contentEl, direction)), 0, total);
+  }, [contentRef, direction]);
+
+  const setAnimated = useCallback((animated: boolean, phase: "opening" | "closing" | "settling" = "settling") => {
     const contentEl = contentRef.current;
     const overlayEl = overlayRef.current;
     const wrapperEl = getWrapperEl();
     if (!animated) {
+      movingUntilRef.current = 0;
+      destinationRef.current = null;
       setTransition(contentEl, "none");
       setTransition(overlayEl, "none");
       if (scaleBackground) setTransition(wrapperEl, "none");
       return;
     }
-    const { ms, ease } = readDrawerTiming(contentEl);
-    const moveEase = opening && contentEl
+    const { ms, ease } = releaseTimingRef.current ?? readDrawerTiming(contentEl, phase === "closing");
+    movingUntilRef.current = performance.now() + ms + 32;
+    const moveEase = phase === "opening" && !releaseTimingRef.current && contentEl
       ? getComputedStyle(contentEl).getPropertyValue("--vds-drawer-open-ease").trim() || ease
       : ease;
     setTransition(contentEl, `transform ${ms}ms ${moveEase}, block-size ${ms}ms ${ease}, inline-size ${ms}ms ${ease}`);
@@ -709,7 +716,7 @@ export const DrawerContent = forwardRef<
     const target = activeState.kind === "minimized"
       ? layout.minimized?.size ?? layout.totalSize
       : layout.snaps[activeState.index]?.size ?? layout.totalSize;
-    const current = writeFrameRef.current ? pendingSizeRef.current : currentSizeRef.current;
+    const current = readMovingSize() ?? (writeFrameRef.current ? pendingSizeRef.current : currentSizeRef.current);
     const resizeAnimation = pendingResizeSizeRef.current;
     const shrinkResize =
       resizeAnimation && resizeAnimation.from > resizeAnimation.to
@@ -737,7 +744,14 @@ export const DrawerContent = forwardRef<
       return;
     }
 
+    // A render while it is already on its way there must not restart it.
+    if (destinationRef.current === target && readMovingSize() !== null && !resizeAnimation) {
+      applySize(target, true);
+      return;
+    }
+
     if (Math.abs(target - current) < 0.5 && !resizeAnimation) {
+      releaseTimingRef.current = null;
       setAnimated(false);
       applySize(target, true);
       return;
@@ -758,9 +772,17 @@ export const DrawerContent = forwardRef<
     }
     if (contentEl) void contentEl.offsetHeight;
 
-    setAnimated(true, current <= 0.5 && target > current && !resizeAnimation);
+    setAnimated(true, current <= 0.5 && target > current && !resizeAnimation ? "opening" : "settling");
     if (contentEl) void contentEl.offsetHeight;
     if (openAnimRef.current) cancelAnimationFrame(openAnimRef.current);
+    if (releaseTimingRef.current && !resizeAnimation) {
+      // Let go of: carry straight on, a frame of rest would show as a hitch.
+      releaseTimingRef.current = null;
+      openAnimRef.current = 0;
+      destinationRef.current = target;
+      applySize(target, true);
+      return;
+    }
     openAnimRef.current = requestAnimationFrame(() => {
       openAnimRef.current = requestAnimationFrame(() => {
         openAnimRef.current = 0;
@@ -792,6 +814,8 @@ export const DrawerContent = forwardRef<
           pendingResizeSizeRef.current = null;
           return;
         }
+        destinationRef.current = target;
+        movingUntilRef.current = performance.now() + readDrawerTiming(contentEl).ms + 32;
         applySize(target, true);
       });
     });
@@ -804,6 +828,7 @@ export const DrawerContent = forwardRef<
     layout.minimized,
     layout.snaps,
     layout.totalSize,
+    readMovingSize,
     setAnimated,
     writeVisualSize,
   ]);
@@ -1216,15 +1241,18 @@ export const DrawerContent = forwardRef<
 
     if (!open) {
       hasOpenedRef.current = false;
-      setAnimated(true);
+      setAnimated(true, "closing");
+      releaseTimingRef.current = null;
       applySize(0, true);
       return;
     }
 
     if (!hasOpenedRef.current) {
       hasOpenedRef.current = true;
+      // Opened again before it had closed: come back from where it is.
+      const from = readMovingSize() ?? 0;
       setAnimated(false);
-      applySize(0, true);
+      applySize(from, true);
       openAnimRef.current = requestAnimationFrame(() => {
         openAnimRef.current = requestAnimationFrame(() => settleToSnap(true));
       });
@@ -1235,17 +1263,20 @@ export const DrawerContent = forwardRef<
       flushPendingSize();
       settleToSnap(true);
     }
-  }, [applySize, dragging, flushPendingSize, layout.totalSize, open, present, setAnimated, settleToSnap]);
+  }, [applySize, dragging, flushPendingSize, layout.totalSize, open, present, readMovingSize, setAnimated, settleToSnap]);
 
+  // Runs when the drawer finishes closing and when it unmounts while open.
   useEffect(() => {
-    if (present) return;
-    const wrapperEl = getWrapperEl();
-    if (!wrapperEl) return;
-    wrapperEl.style.transition = "";
-    wrapperEl.style.transform = "";
-    wrapperEl.style.borderRadius = "";
-    wrapperEl.style.transformOrigin = "";
-  }, [present]);
+    if (!present || !scaleBackground) return;
+    return () => {
+      const wrapperEl = getWrapperEl();
+      if (!wrapperEl) return;
+      wrapperEl.style.transition = "";
+      wrapperEl.style.transform = "";
+      wrapperEl.style.borderRadius = "";
+      wrapperEl.style.transformOrigin = "";
+    };
+  }, [present, scaleBackground]);
 
   const drag = useDrawerDrag({
     direction,
@@ -1254,7 +1285,8 @@ export const DrawerContent = forwardRef<
     currentSnapIndex: activeState.kind === "snap" ? activeState.index : 0,
     fromMinimized: activeState.kind === "minimized",
     minimizedSize: layout.minimized?.size ?? null,
-    getCurrentSize: () => writeFrameRef.current ? pendingSizeRef.current : currentSizeRef.current,
+    getCurrentSize: () =>
+      readMovingSize() ?? (writeFrameRef.current ? pendingSizeRef.current : currentSizeRef.current),
     closeThreshold,
     velocityThreshold,
     snapBehavior,
@@ -1264,13 +1296,27 @@ export const DrawerContent = forwardRef<
     dragHandleOnly,
       onDragStart: () => {
         draggingRef.current = true;
+        releaseTimingRef.current = null;
+        cancelAnimationFrame(openAnimRef.current);
       setDragging(true);
+      const caught = readMovingSize();
       setAnimated(false);
+      if (caught !== null) applySize(caught, true);
     },
     onDragMove: (sizePx) => applySize(sizePx),
-    onDragEnd: (target) => {
+    onDragEnd: (target, velocity) => {
       flushPendingSize();
       setDragging(false);
+      const closing = target.kind === "close";
+      const targetSize = closing
+        ? 0
+        : target.kind === "minimized"
+          ? layout.minimized?.size ?? layout.totalSize
+          : layout.snaps[target.index]?.size ?? layout.totalSize;
+      releaseTimingRef.current = getReleaseTiming(currentSizeRef.current, targetSize, velocity, {
+        closing,
+        fullSize: layout.totalSize,
+      });
 
       debugDrawer("drag:apply-target", {
         target,
@@ -1281,7 +1327,7 @@ export const DrawerContent = forwardRef<
       });
 
       if (target.kind === "close") {
-        setAnimated(true);
+        setAnimated(true, "closing");
         applySize(0, true);
         onOpenChange(false);
         return;
@@ -1321,7 +1367,7 @@ export const DrawerContent = forwardRef<
       <DrawerOverlay forceMount={present ? true : undefined} />
       <DialogPrimitive.Content
         forceMount={present ? true : undefined}
-        ref={mergeRefs(contentRef, forwardedRef)}
+        ref={composedRef}
         className={cn("vds-drawer-content", className)}
         data-direction={direction}
         data-open={open || undefined}
@@ -1383,6 +1429,7 @@ export const DrawerHandle = forwardRef<HTMLDivElement, DrawerHandleProps>(functi
   } = useDrawerContext();
   const minimized = minimizedSize !== undefined && activeSnapPoint === minimizedSize;
   const resolvedPlacement = placement ?? indicator;
+  const composedRef = useComposedRefs(handleRef, forwardedRef);
 
   useLayoutEffect(() => {
     setMountedIndicator(resolvedPlacement);
@@ -1395,7 +1442,7 @@ export const DrawerHandle = forwardRef<HTMLDivElement, DrawerHandleProps>(functi
 
   return (
     <div
-      ref={mergeRefs(handleRef, forwardedRef)}
+      ref={composedRef}
       className={cn("vds-drawer-handle", className)}
       data-direction={direction}
       data-placement={resolvedPlacement}
@@ -1417,9 +1464,10 @@ export const DrawerHeader = forwardRef<HTMLDivElement, DrawerHeaderProps>(functi
   forwardedRef,
 ) {
   const { headerRef, headerVariant } = useDrawerContext();
+  const composedRef = useComposedRefs(headerRef, forwardedRef);
   return (
     <div
-      ref={mergeRefs(headerRef, forwardedRef)}
+      ref={composedRef}
       className={cn("vds-drawer-header", className)}
       data-variant={variant ?? headerVariant}
       {...props}
@@ -1466,9 +1514,10 @@ export const DrawerBody = forwardRef<HTMLDivElement, DrawerBodyProps>(function D
   forwardedRef,
 ) {
   const { bodyRef } = useDrawerContext();
+  const composedRef = useComposedRefs(bodyRef, forwardedRef);
   return (
     <div
-      ref={mergeRefs(bodyRef, forwardedRef)}
+      ref={composedRef}
       className={cn("vds-drawer-body", className)}
       data-vds-drawer-scroll-region=""
       {...props}

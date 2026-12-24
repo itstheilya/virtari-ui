@@ -15,6 +15,7 @@ import {
 } from "@xyflow/react";
 import {
   useEffect,
+  useId,
   useMemo,
   useState,
   type HTMLAttributes,
@@ -105,6 +106,7 @@ export function FlowCanvas<
   defaultEdgeOptions,
   fitView = true,
   fitViewOptions,
+  id,
   maxZoom = 1.2,
   minZoom = 0.72,
   showBackground = true,
@@ -117,6 +119,8 @@ export function FlowCanvas<
   children,
   ...props
 }: FlowCanvasProps<NodeType, EdgeType>) {
+  // React Flow derives marker, pattern and description ids from this value.
+  const generatedId = `vds-flow-${useId().replace(/[^\w-]/g, "")}`;
   const resolvedColorMode = useDocumentColorMode(colorMode);
 
   const mergedEdgeOptions = useMemo<DefaultEdgeOptions>(
@@ -145,6 +149,7 @@ export function FlowCanvas<
       connectionLineType={connectionLineType}
       defaultEdgeOptions={mergedEdgeOptions}
       fitView={fitView}
+      id={id ?? generatedId}
       fitViewOptions={{ padding: 0.18, ...(fitViewOptions ?? {}) }}
       maxZoom={maxZoom}
       minZoom={minZoom}

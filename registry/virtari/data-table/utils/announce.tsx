@@ -16,7 +16,7 @@ export function useSrAnnouncements<TData>(table: Table<TData>): string {
   const sorting = table.getState().sorting;
   const columnFilters = table.getState().columnFilters;
   const globalFilter = (table.getState().globalFilter as string) ?? "";
-  const selectedCount = table.getSelectedRowModel().rows.length;
+  const selectedCount = table.getSelectedRowModel().flatRows.length;
 
   /* Memo the active filter description string. */
   const filterCount = useMemo(

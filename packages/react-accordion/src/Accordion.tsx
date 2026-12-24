@@ -1,4 +1,4 @@
-import { cn } from "@virtari-packages/utils";
+import { cn, useComposedRefs } from "@virtari-packages/utils";
 import {
   createContext,
   createElement,
@@ -15,6 +15,7 @@ import {
   IconArrowDown,
   IconCaretDownFilled,
 } from "@virtari-packages/react-icons";
+import { useHeightHandoff } from "./useHeightHandoff";
 
 /** Shape/frame variant — orthogonal to color and size. */
 export type AccordionVariant =
@@ -260,9 +261,10 @@ export function AccordionContent({
   ref,
   ...props
 }: AccordionContentProps) {
+  const composedRef = useComposedRefs(ref, useHeightHandoff<HTMLDivElement>());
   return (
     <AccordionPrimitive.Content
-      ref={ref}
+      ref={composedRef}
       className={cn("vds-accordion-content", className)}
       {...props}
     >

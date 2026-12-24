@@ -74,8 +74,8 @@ export function SidebarTrigger({
       aria-label={label}
       disabled={disabled}
       onClick={(e) => {
-        if (!disabled) ctx?.toggle();
         onClick?.(e);
+        if (!disabled && !e.defaultPrevented) ctx?.toggle();
       }}
       {...rest}
     >

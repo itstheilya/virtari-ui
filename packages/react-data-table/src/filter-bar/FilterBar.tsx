@@ -123,7 +123,8 @@ export function DataTableFilterChipItem({
         if (!filter.disabled) onClick?.(filter);
       }}
       onKeyDown={(event) => {
-        if (filter.disabled) return;
+        /* Keys pressed on the remove button belong to that button. */
+        if (filter.disabled || event.target !== event.currentTarget) return;
         if (event.key === "Enter" || event.key === " ") {
           event.preventDefault();
           onClick?.(filter);
@@ -141,7 +142,7 @@ export function DataTableFilterChipItem({
       )}
       {onRemove && (
         <ChipRemove
-          aria-label={filter.removeLabel ?? `Remove ${String(filter.label)} filter`}
+          aria-label={filter.removeLabel ?? `Remove ${typeof filter.label === "string" ? filter.label : filter.id} filter`}
           onClick={(event) => {
             event.stopPropagation();
             onRemove(filter.id);

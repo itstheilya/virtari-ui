@@ -91,6 +91,22 @@ function jsxSafeChildren(svgInner, { preserveStyles = false } = {}) {
   );
 }
 
+// Several flags can be on one page, and one flag can be there more than once.
+// Prefix every id and its references so an instance never resolves to another.
+function scopeIds(body) {
+  const ids = new Set([...body.matchAll(/\sid="([^"]+)"/g)].map((match) => match[1]));
+  if (ids.size === 0) return { body, scoped: false };
+  const scopedBody = body
+    .replace(/(\s)id="([^"]+)"/g, (_match, space, id) => `${space}id={\`\${uid}${id}\`}`)
+    .replace(/([A-Za-z]+)="#([^"]+)"/g, (match, name, id) =>
+      ids.has(id) ? `${name}={\`#\${uid}${id}\`}` : match,
+    )
+    .replace(/([A-Za-z]+)="url\(#([^)"]+)\)"/g, (match, name, id) =>
+      ids.has(id) ? `${name}={\`url(#\${uid}${id})\`}` : match,
+    );
+  return { body: scopedBody, scoped: true };
+}
+
 async function main() {
   if (!existsSync(sourceDir)) {
     throw new Error(
@@ -122,7 +138,9 @@ async function main() {
       continue;
     }
     const rawAttrs = svgMatch[1];
-    const body = jsxSafeChildren(svgMatch[2].trim(), { preserveStyles: hasOverride });
+    const { body, scoped } = scopeIds(
+      jsxSafeChildren(svgMatch[2].trim(), { preserveStyles: hasOverride }),
+    );
 
     // Keep only viewBox from the original. Everything else (xmlns, width, height)
     // we re-declare on our controlled wrapper.
@@ -130,7 +148,7 @@ async function main() {
     const viewBox = viewBoxMatch ? viewBoxMatch[1] : "0 0 640 480";
 
     const out = `// AUTO-GENERATED. DO NOT EDIT. Source: ${sourceLabel}
-import type { FC } from "react";
+import ${scoped ? "{ useId, type FC }" : "type { FC }"} from "react";
 import { cn } from "@virtari-packages/utils";
 import type { FlagCoreProps } from "../../Flag";
 
@@ -141,7 +159,10 @@ const ${componentName}: FC<FlagCoreProps> = ({
   className,
   style,
   ...rest
-}) => (
+}) => ${scoped ? `{
+  const uid = \`\${useId().replace(/[^\\w-]/g, "")}-\`;
+
+  return (` : "("}
   <svg
     xmlns="http://www.w3.org/2000/svg"
     viewBox="${viewBox}"
@@ -159,7 +180,7 @@ const ${componentName}: FC<FlagCoreProps> = ({
     {title ? <title>{title}</title> : null}
     ${body}
   </svg>
-);
+${scoped ? "  );\n};" : ");"}
 
 export default ${componentName};
 `;

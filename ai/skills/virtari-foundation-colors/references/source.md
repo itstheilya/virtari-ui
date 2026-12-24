@@ -34,65 +34,75 @@
 
 ```css
 @layer tokens.base {
-  /* Neutral 12-step scale */
+  /*
+   * Neutral 12-step scale: "Virtari Slate".
+   *
+   * One gray family for the whole system. Every step shares one hue, which
+   * defaults to the primary hue (265) so grays and brand color sit together.
+   * Chroma is low at both ends and peaks in the middle steps: backgrounds
+   * stay clean, borders and secondary text carry a little of the brand.
+   *
+   * Step roles: 1-2 canvas and surfaces, 3-5 component fills, 6-8 borders,
+   * 9-10 solids and 3:1 marks, 11-12 text.
+   *
+   * Brands retint every gray with two numbers and nothing else:
+   *   --vds-neutral-hue     the hue angle (set it to the brand primary hue)
+   *   --vds-neutral-chroma  0 = pure gray, 1 = default, keep it at or below 1.5
+   * Do not build a surface by mixing a gray with primary; pick a step.
+   */
 
   :root,
   [data-theme="light"] {
-    /* ── Absolute anchors ──
-     * Used by alpha primitives, shadows, scrims, and any component
-     * that truly wants pure black or white regardless of theme. */
+    --vds-neutral-hue: 265;
+    --vds-neutral-chroma: 1;
+
+    /* Absolute anchors for alpha primitives, shadows and scrims. */
     --vds-color-white: oklch(1 0 0);
     --vds-color-black: oklch(0 0 0);
 
-    /* ── Neutral solids (light, default) ── */
-    --vds-color-neutral-1:  oklch(0.985 0.002 270);
-    --vds-color-neutral-2:  oklch(0.975 0.003 270);
-    --vds-color-neutral-3:  oklch(0.945 0.004 270);
-    --vds-color-neutral-4:  oklch(0.920 0.005 270);
-    --vds-color-neutral-5:  oklch(0.890 0.006 270);
-    --vds-color-neutral-6:  oklch(0.855 0.007 270);
-    --vds-color-neutral-7:  oklch(0.810 0.008 270);
-    --vds-color-neutral-8:  oklch(0.745 0.010 270);
-    --vds-color-neutral-9:  oklch(0.580 0.014 270);
-    --vds-color-neutral-10: oklch(0.530 0.014 270);
-    --vds-color-neutral-11: oklch(0.430 0.013 270);
-    --vds-color-neutral-12: oklch(0.180 0.012 270);
+    --vds-color-neutral-1:  oklch(0.990 calc(0.002 * var(--vds-neutral-chroma)) var(--vds-neutral-hue));
+    --vds-color-neutral-2:  oklch(0.975 calc(0.004 * var(--vds-neutral-chroma)) var(--vds-neutral-hue));
+    --vds-color-neutral-3:  oklch(0.950 calc(0.006 * var(--vds-neutral-chroma)) var(--vds-neutral-hue));
+    --vds-color-neutral-4:  oklch(0.925 calc(0.008 * var(--vds-neutral-chroma)) var(--vds-neutral-hue));
+    --vds-color-neutral-5:  oklch(0.895 calc(0.010 * var(--vds-neutral-chroma)) var(--vds-neutral-hue));
+    --vds-color-neutral-6:  oklch(0.860 calc(0.012 * var(--vds-neutral-chroma)) var(--vds-neutral-hue));
+    --vds-color-neutral-7:  oklch(0.810 calc(0.014 * var(--vds-neutral-chroma)) var(--vds-neutral-hue));
+    --vds-color-neutral-8:  oklch(0.735 calc(0.017 * var(--vds-neutral-chroma)) var(--vds-neutral-hue));
+    --vds-color-neutral-9:  oklch(0.580 calc(0.020 * var(--vds-neutral-chroma)) var(--vds-neutral-hue));
+    --vds-color-neutral-10: oklch(0.530 calc(0.020 * var(--vds-neutral-chroma)) var(--vds-neutral-hue));
+    --vds-color-neutral-11: oklch(0.440 calc(0.018 * var(--vds-neutral-chroma)) var(--vds-neutral-hue));
+    --vds-color-neutral-12: oklch(0.200 calc(0.015 * var(--vds-neutral-chroma)) var(--vds-neutral-hue));
   }
 
-  /* ── Neutral solids (dark) ── */
   [data-theme="dark"] {
-    --vds-color-neutral-1:  oklch(0.178 0.005 270);
-    --vds-color-neutral-2:  oklch(0.210 0.005 270);
-    --vds-color-neutral-3:  oklch(0.245 0.006 270);
-    --vds-color-neutral-4:  oklch(0.275 0.007 270);
-    --vds-color-neutral-5:  oklch(0.305 0.008 270);
-    --vds-color-neutral-6:  oklch(0.345 0.009 270);
-    --vds-color-neutral-7:  oklch(0.395 0.010 270);
-    --vds-color-neutral-8:  oklch(0.460 0.011 270);
-    --vds-color-neutral-9:  oklch(0.530 0.013 270);
-    --vds-color-neutral-10: oklch(0.580 0.013 270);
-    --vds-color-neutral-11: oklch(0.720 0.011 270);
-    --vds-color-neutral-12: oklch(0.930 0.008 270);
+    --vds-color-neutral-1:  oklch(0.178 calc(0.008 * var(--vds-neutral-chroma)) var(--vds-neutral-hue));
+    --vds-color-neutral-2:  oklch(0.210 calc(0.009 * var(--vds-neutral-chroma)) var(--vds-neutral-hue));
+    --vds-color-neutral-3:  oklch(0.245 calc(0.010 * var(--vds-neutral-chroma)) var(--vds-neutral-hue));
+    --vds-color-neutral-4:  oklch(0.275 calc(0.011 * var(--vds-neutral-chroma)) var(--vds-neutral-hue));
+    --vds-color-neutral-5:  oklch(0.305 calc(0.012 * var(--vds-neutral-chroma)) var(--vds-neutral-hue));
+    --vds-color-neutral-6:  oklch(0.345 calc(0.013 * var(--vds-neutral-chroma)) var(--vds-neutral-hue));
+    --vds-color-neutral-7:  oklch(0.395 calc(0.014 * var(--vds-neutral-chroma)) var(--vds-neutral-hue));
+    --vds-color-neutral-8:  oklch(0.460 calc(0.015 * var(--vds-neutral-chroma)) var(--vds-neutral-hue));
+    --vds-color-neutral-9:  oklch(0.530 calc(0.016 * var(--vds-neutral-chroma)) var(--vds-neutral-hue));
+    --vds-color-neutral-10: oklch(0.585 calc(0.016 * var(--vds-neutral-chroma)) var(--vds-neutral-hue));
+    --vds-color-neutral-11: oklch(0.780 calc(0.012 * var(--vds-neutral-chroma)) var(--vds-neutral-hue));
+    --vds-color-neutral-12: oklch(0.940 calc(0.006 * var(--vds-neutral-chroma)) var(--vds-neutral-hue));
   }
 
-  /*
-   * Optional OLED variant — overrides ONLY canvas to pure black.
-   * Keeps elevation ladder so hierarchy doesn't collapse.
-   * Activate with [data-theme="dark-oled"] on <html>.
-   */
+  /* OLED keeps the dark ladder and puts the canvas on pure black. */
   [data-theme="dark-oled"] {
     --vds-color-neutral-1:  oklch(0 0 0);
-    --vds-color-neutral-2:  oklch(0.150 0.005 270);
-    --vds-color-neutral-3:  oklch(0.200 0.006 270);
-    --vds-color-neutral-4:  oklch(0.245 0.007 270);
-    --vds-color-neutral-5:  oklch(0.285 0.008 270);
-    --vds-color-neutral-6:  oklch(0.330 0.009 270);
-    --vds-color-neutral-7:  oklch(0.385 0.010 270);
-    --vds-color-neutral-8:  oklch(0.455 0.011 270);
-    --vds-color-neutral-9:  oklch(0.525 0.013 270);
-    --vds-color-neutral-10: oklch(0.580 0.013 270);
-    --vds-color-neutral-11: oklch(0.720 0.011 270);
-    --vds-color-neutral-12: oklch(0.945 0.008 270);
+    --vds-color-neutral-2:  oklch(0.150 calc(0.008 * var(--vds-neutral-chroma)) var(--vds-neutral-hue));
+    --vds-color-neutral-3:  oklch(0.200 calc(0.010 * var(--vds-neutral-chroma)) var(--vds-neutral-hue));
+    --vds-color-neutral-4:  oklch(0.245 calc(0.011 * var(--vds-neutral-chroma)) var(--vds-neutral-hue));
+    --vds-color-neutral-5:  oklch(0.285 calc(0.012 * var(--vds-neutral-chroma)) var(--vds-neutral-hue));
+    --vds-color-neutral-6:  oklch(0.330 calc(0.013 * var(--vds-neutral-chroma)) var(--vds-neutral-hue));
+    --vds-color-neutral-7:  oklch(0.385 calc(0.014 * var(--vds-neutral-chroma)) var(--vds-neutral-hue));
+    --vds-color-neutral-8:  oklch(0.455 calc(0.015 * var(--vds-neutral-chroma)) var(--vds-neutral-hue));
+    --vds-color-neutral-9:  oklch(0.525 calc(0.016 * var(--vds-neutral-chroma)) var(--vds-neutral-hue));
+    --vds-color-neutral-10: oklch(0.585 calc(0.016 * var(--vds-neutral-chroma)) var(--vds-neutral-hue));
+    --vds-color-neutral-11: oklch(0.780 calc(0.012 * var(--vds-neutral-chroma)) var(--vds-neutral-hue));
+    --vds-color-neutral-12: oklch(0.950 calc(0.006 * var(--vds-neutral-chroma)) var(--vds-neutral-hue));
   }
 }
 
@@ -225,7 +235,7 @@
     --vds-color-primary-8:  oklch(0.500 0.180 265);
     --vds-color-primary-9:  oklch(0.575 0.200 265);
     --vds-color-primary-10: oklch(0.665 0.195 265);
-    --vds-color-primary-11: oklch(0.760 0.180 265);
+    --vds-color-primary-11: oklch(0.768 0.175 265);
     --vds-color-primary-12: oklch(0.910 0.080 265);
 
     /* Success */
@@ -267,7 +277,7 @@
     --vds-color-danger-8:  oklch(0.500 0.180 25);
     --vds-color-danger-9:  oklch(0.585 0.200 25);
     --vds-color-danger-10: oklch(0.670 0.195 25);
-    --vds-color-danger-11: oklch(0.770 0.175 25);
+    --vds-color-danger-11: oklch(0.792 0.155 25);
     --vds-color-danger-12: oklch(0.910 0.085 25);
 
     /* Info */
@@ -371,15 +381,21 @@
     --vds-color-white-a11: oklch(1 0 0 / 0.90);
     --vds-color-white-a12: oklch(1 0 0 / 0.95);
 
+    /* Fills and quiet lines (a1 to a8) use a slate ink so they land on the
+       solid neutral steps instead of a warmer gray: a3 over step 1 is step 3,
+       a4 is step 4. a9 to a12 stay black because they carry the 3:1 and text
+       contrast guarantees, and a tinted ink would cost them about 0.3:1. */
+    --vds-neutral-alpha-ink: 0.2 calc(0.08 * var(--vds-neutral-chroma)) var(--vds-neutral-hue);
+
     /* ─── Neutral alpha — light (black tint, industry-tuned) ─── */
-    --vds-color-neutral-a1:  oklch(0 0 0 / 0.012);
-    --vds-color-neutral-a2:  oklch(0 0 0 / 0.024);
-    --vds-color-neutral-a3:  oklch(0 0 0 / 0.059);
-    --vds-color-neutral-a4:  oklch(0 0 0 / 0.090);
-    --vds-color-neutral-a5:  oklch(0 0 0 / 0.122);
-    --vds-color-neutral-a6:  oklch(0 0 0 / 0.149);
-    --vds-color-neutral-a7:  oklch(0 0 0 / 0.192);
-    --vds-color-neutral-a8:  oklch(0 0 0 / 0.267);
+    --vds-color-neutral-a1:  oklch(var(--vds-neutral-alpha-ink) / 0.012);
+    --vds-color-neutral-a2:  oklch(var(--vds-neutral-alpha-ink) / 0.024);
+    --vds-color-neutral-a3:  oklch(var(--vds-neutral-alpha-ink) / 0.059);
+    --vds-color-neutral-a4:  oklch(var(--vds-neutral-alpha-ink) / 0.090);
+    --vds-color-neutral-a5:  oklch(var(--vds-neutral-alpha-ink) / 0.122);
+    --vds-color-neutral-a6:  oklch(var(--vds-neutral-alpha-ink) / 0.149);
+    --vds-color-neutral-a7:  oklch(var(--vds-neutral-alpha-ink) / 0.192);
+    --vds-color-neutral-a8:  oklch(var(--vds-neutral-alpha-ink) / 0.267);
     --vds-color-neutral-a9:  oklch(0 0 0 / 0.447);
     --vds-color-neutral-a10: oklch(0 0 0 / 0.486);
     --vds-color-neutral-a11: oklch(0 0 0 / 0.608);
@@ -478,7 +494,7 @@
     --vds-color-neutral-a7:  oklch(1 0 0 / 0.230);
     --vds-color-neutral-a8:  oklch(1 0 0 / 0.330);
     --vds-color-neutral-a9:  oklch(1 0 0 / 0.390);
-    --vds-color-neutral-a10: oklch(1 0 0 / 0.450);
+    --vds-color-neutral-a10: oklch(1 0 0 / 0.520);
     --vds-color-neutral-a11: oklch(1 0 0 / 0.690);
     --vds-color-neutral-a12: oklch(1 0 0 / 0.930);
 
@@ -617,8 +633,8 @@
      * `text` everywhere else. Spinner and friends still want the intent
      * shape, so provide it. Steps match the intent contract: 9 = solid,
      * 3 = muted component background. */
-    --vds-color-neutral-solid:       var(--vds-color-neutral-9);
-    --vds-color-neutral-solid-hover: var(--vds-color-neutral-10);
+    --vds-color-neutral-solid:       var(--vds-color-neutral-10);
+    --vds-color-neutral-solid-hover: var(--vds-color-neutral-11);
     --vds-color-neutral-bg:          var(--vds-color-neutral-3);
     --vds-color-neutral-text:        var(--vds-color-neutral-11);
 

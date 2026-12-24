@@ -10,6 +10,7 @@ import {
 } from "@react-stately/datepicker";
 import { useLocale } from "@react-aria/i18n";
 import * as PopoverPrimitive from "@virtari-packages/primitives/popover";
+import { LocaleScope } from "./locale-scope";
 import { createCalendar, resolveLocale, type CalendarSystem, type DateValue } from "./date-utils";
 import type { DatePickerSize, DatePickerAppearance } from "./context";
 import { RangeCalendar, type CalendarView, type CalendarHandle } from "./Calendar";
@@ -22,6 +23,7 @@ import {
   type MobilePickerSizeMode,
   type PickerOverlayMode,
   PickerActionBar,
+  useFocusReturn,
   useIsMobileViewport,
   useResponsiveCalendarMonthCount,
 } from "./picker-overlay";
@@ -82,7 +84,17 @@ export interface DateRangePickerPresetRenderProps {
   setValue: (value: DateRange | null) => void;
 }
 
-export const DateRangePicker = forwardRef<HTMLDivElement, DateRangePickerProps>(function DateRangePicker({
+export const DateRangePicker = forwardRef<HTMLDivElement, DateRangePickerProps>(
+  function DateRangePicker(props, ref) {
+    return (
+      <LocaleScope locale={props.locale}>
+        <DateRangePickerContent {...props} ref={ref} />
+      </LocaleScope>
+    );
+  },
+);
+
+const DateRangePickerContent = forwardRef<HTMLDivElement, DateRangePickerProps>(function DateRangePickerContent({
   size = "md",
   appearance = "soft",
   invalid,
@@ -144,6 +156,9 @@ export const DateRangePicker = forwardRef<HTMLDivElement, DateRangePickerProps>(
   }, [state.isOpen]);
 
   const groupRef = useRef<HTMLDivElement>(null);
+  const focusReturn = useFocusReturn(() =>
+    groupRef.current?.querySelector<HTMLElement>(".vds-date-range-picker-trigger"),
+  );
   const {
     labelProps,
     groupProps,
@@ -167,7 +182,7 @@ export const DateRangePicker = forwardRef<HTMLDivElement, DateRangePickerProps>(
   const startFieldRef = useRef<HTMLDivElement>(null);
   const startInputRef = useRef<HTMLInputElement>(null);
   const { fieldProps: innerStartFieldProps, inputProps: startInputProps } = useDateField(
-    startFieldProps,
+    { ...startFieldProps, inputRef: startInputRef },
     startFieldState,
     startFieldRef,
   );
@@ -180,7 +195,7 @@ export const DateRangePicker = forwardRef<HTMLDivElement, DateRangePickerProps>(
   const endFieldRef = useRef<HTMLDivElement>(null);
   const endInputRef = useRef<HTMLInputElement>(null);
   const { fieldProps: innerEndFieldProps, inputProps: endInputProps } = useDateField(
-    endFieldProps,
+    { ...endFieldProps, inputRef: endInputRef },
     endFieldState,
     endFieldRef,
   );
@@ -464,7 +479,9 @@ export const DateRangePicker = forwardRef<HTMLDivElement, DateRangePickerProps>(
               sticky="always"
               className="vds-date-range-picker-content"
               data-size={size}
+              dir={direction}
               onOpenAutoFocus={(event) => event.preventDefault()}
+              {...focusReturn}
             >
               {overlayBody}
             </PopoverPrimitive.Content>
@@ -490,6 +507,8 @@ export const DateRangePicker = forwardRef<HTMLDivElement, DateRangePickerProps>(
                 : label ?? "Select range"
           }
           presentation={resolvedOverlayMode}
+          dir={direction}
+          onCloseAutoFocus={focusReturn.onCloseAutoFocus}
           sizeMode={effectiveSizeMode}
           dialogSize={
             mobileView === "date"

@@ -172,6 +172,9 @@ export interface LanguagePickerProps {
   className?: string;
   id?: string;
   style?: CSSProperties;
+  /** Accessible name of the trigger. Defaults to "Language" in the UI locale. */
+  "aria-label"?: string;
+  "aria-labelledby"?: string;
   ref?: Ref<HTMLDivElement>;
 }
 ```
@@ -202,6 +205,8 @@ export function LanguagePicker({
   className,
   id,
   style,
+  "aria-label": ariaLabel,
+  "aria-labelledby": ariaLabelledBy,
   ref,
 }: LanguagePickerProps);
 ```

@@ -1,5 +1,5 @@
 // AUTO-GENERATED. DO NOT EDIT. Source: flag-icons/flags/4x3/om.svg
-import type { FC } from "react";
+import { useId, type FC } from "react";
 import { cn } from "../../../../lib/utils";
 import type { FlagCoreProps } from "../../Flag";
 
@@ -10,7 +10,10 @@ const FlagOm: FC<FlagCoreProps> = ({
   className,
   style,
   ...rest
-}) => (
+}) => {
+  const uid = `${useId().replace(/[^\w-]/g, "")}-`;
+
+  return (
   <svg
     xmlns="http://www.w3.org/2000/svg"
     viewBox="0 0 640 480"
@@ -27,11 +30,11 @@ const FlagOm: FC<FlagCoreProps> = ({
   >
     {title ? <title>{title}</title> : null}
     <defs>
-    <clipPath id="om-a">
+    <clipPath id={`${uid}om-a`}>
       <path fillOpacity=".7" d="M0 0h640v480H0z"/>
     </clipPath>
   </defs>
-  <g clipPath="url(#om-a)">
+  <g clipPath={`url(#${uid}om-a)`}>
     <path fill="#ef2d29" fillRule="evenodd" d="M-3.3-21.6H699v553H-3.3z"/>
     <path fill="#009025" fillRule="evenodd" d="M174.6 317.3h535.7V525H174.6z"/>
     <path fill="#fff" fillRule="evenodd" d="M174.6-35.4h564.9v190h-565z"/>
@@ -140,6 +143,7 @@ const FlagOm: FC<FlagCoreProps> = ({
     </g>
   </g>
   </svg>
-);
+  );
+};
 
 export default FlagOm;

@@ -33,6 +33,7 @@ import {
 import type { LexicalEditor } from "lexical";
 import { insertMediaBlock } from "./editor-utils";
 import type { EditorMediaKind } from "./EditorMediaNode";
+import { sanitizeMediaSource } from "./safe-url";
 
 type MediaDialogMode = "code" | "embed" | "upload" | "url";
 
@@ -122,8 +123,14 @@ function getYouTubeId(url: URL) {
 }
 
 function getFirstUrl(value: string) {
-  const iframeSrc = value.match(/<iframe[^>]+src=["']([^"']+)["']/i)?.[1];
-  if (iframeSrc) return iframeSrc;
+  if (/<iframe\b/i.test(value)) {
+    // Parsing decodes entities such as &amp; in copied embed code.
+    const iframe = new DOMParser()
+      .parseFromString(value, "text/html")
+      .querySelector("iframe[src]");
+    const iframeSrc = iframe?.getAttribute("src")?.trim();
+    if (iframeSrc) return iframeSrc;
+  }
 
   return value.match(/https?:\/\/[^\s"'<>]+/i)?.[0] ?? "";
 }
@@ -142,7 +149,10 @@ function normalizeEmbedUrl(value: string) {
 
   const hostname = url.hostname.replace(/^www\./, "").toLowerCase();
 
-  if (hostname === "youtu.be" || hostname.endsWith("youtube.com")) {
+  // Embed code already points at the player; rewriting it breaks the address.
+  if (/\/embed(?:\/|$)/.test(url.pathname)) return candidate;
+
+  if (hostname === "youtu.be" || hostname === "youtube.com" || hostname.endsWith(".youtube.com")) {
     const id = getYouTubeId(url);
     return id ? `https://www.youtube.com/embed/${id}` : candidate;
   }
@@ -163,8 +173,7 @@ function normalizeEmbedUrl(value: string) {
   }
 
   if (hostname === "open.spotify.com") {
-    const path = url.pathname.replace(/^\/embed\//, "/");
-    return `https://open.spotify.com/embed${path}`;
+    return `https://open.spotify.com/embed${url.pathname}`;
   }
 
   if (hostname === "soundcloud.com") {
@@ -266,6 +275,8 @@ export function EditorMediaDialog({
       } else {
         src = normalizedEmbed;
       }
+
+      src = sanitizeMediaSource(kind, src);
 
       if (!src) {
         setError("Add a valid source.");
@@ -416,6 +427,7 @@ export function EditorMediaDialog({
                 inputSize="sm"
                 value={url}
                 onChange={(event) => setUrl(event.currentTarget.value)}
+                aria-label="Image URL"
                 placeholder="https://example.com/image.png"
               />
             </TabsContent>
@@ -425,6 +437,7 @@ export function EditorMediaDialog({
                 inputSize="sm"
                 value={url}
                 onChange={(event) => setUrl(event.currentTarget.value)}
+                aria-label="Embed URL"
                 placeholder="Paste a video, post, prototype, audio, map, or iframe URL"
               />
               {normalizedEmbed ? (
@@ -446,6 +459,7 @@ export function EditorMediaDialog({
                 onValueChange={setEmbedCode}
                 language="html"
                 filename="embed.html"
+                editorLabel="Embed code"
                 copyable={false}
                 showLineNumbers={false}
                 wrap
@@ -479,7 +493,7 @@ export function EditorMediaDialog({
             />
           </label>
 
-          {error ? <div className="vds-editor-media-error">{error}</div> : null}
+          {error ? <div role="alert" className="vds-editor-media-error">{error}</div> : null}
         </DialogBody>
 
         <DialogFooter>

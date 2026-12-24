@@ -65,6 +65,8 @@ export interface OtpInputProps
   disabled?: boolean;
   readOnly?: boolean;
   invalid?: boolean;
+  /** The code was accepted: the cells turn to the success color one after another. */
+  valid?: boolean;
   autoFocus?: boolean;
   /** Emits a hidden input with the completed code for native form submits. */
   name?: string;
@@ -82,10 +84,17 @@ export interface OtpInputProps
 }
 ```
 
+Source: `packages/react-otp-input/src/useDigitFill.ts`
+
+```tsx
+export function useDigitFill(rootRef: RefObject<HTMLElement | null>, value: string);
+```
+
 ## Source files
 
 - `packages/react-otp-input/src/index.ts`
 - `packages/react-otp-input/src/OtpInput.css`
 - `packages/react-otp-input/src/OtpInput.tokens.css`
 - `packages/react-otp-input/src/OtpInput.tsx`
+- `packages/react-otp-input/src/useDigitFill.ts`
 - `packages/react-otp-input/package.json`

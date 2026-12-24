@@ -40,7 +40,9 @@ release_dir="$RELEASES_DIR/$timestamp-$short_sha"
 
 mkdir -p "$release_dir"
 cp -a apps/docs/dist/. "$release_dir"/
-ln -sfn "$release_dir" "$CURRENT_LINK"
+# Rename over the link so no request sees a missing web root.
+ln -sfn "$release_dir" "$CURRENT_LINK.next"
+mv -Tf "$CURRENT_LINK.next" "$CURRENT_LINK"
 
 find "$RELEASES_DIR" -mindepth 1 -maxdepth 1 -type d \
   | sort -r \

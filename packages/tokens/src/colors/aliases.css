@@ -22,8 +22,8 @@
      * `text` everywhere else. Spinner and friends still want the intent
      * shape, so provide it. Steps match the intent contract: 9 = solid,
      * 3 = muted component background. */
-    --vds-color-neutral-solid:       var(--vds-color-neutral-9);
-    --vds-color-neutral-solid-hover: var(--vds-color-neutral-10);
+    --vds-color-neutral-solid:       var(--vds-color-neutral-10);
+    --vds-color-neutral-solid-hover: var(--vds-color-neutral-11);
     --vds-color-neutral-bg:          var(--vds-color-neutral-3);
     --vds-color-neutral-text:        var(--vds-color-neutral-11);
 

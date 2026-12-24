@@ -58,6 +58,8 @@ export function RadioCard({
   const inputId = idProp ?? `vds-radio-card-${reactId}`;
   const labelId = `${inputId}-label`;
   const descriptionId = `${inputId}-description`;
+  const badgeId = `${inputId}-badge`;
+  const trailingId = `${inputId}-trailing`;
   const { "aria-label": ariaLabel, "aria-labelledby": ariaLabelledBy,
     "aria-describedby": ariaDescribedBy, ...restRadioProps } = radioProps;
 
@@ -80,7 +82,7 @@ export function RadioCard({
               <span id={descriptionId} className="vds-radio-card-description">{description}</span>
             ) : null}
             {badge ? (
-              <span className="vds-radio-card-badge">{badge}</span>
+              <span id={badgeId} className="vds-radio-card-badge">{badge}</span>
             ) : null}
           </span>
         </div>
@@ -95,14 +97,14 @@ export function RadioCard({
               <span id={labelId} className="vds-radio-card-label">{label}</span>
             ) : null}
             {trailing ? (
-              <span className="vds-radio-card-trailing">{trailing}</span>
+              <span id={trailingId} className="vds-radio-card-trailing">{trailing}</span>
             ) : null}
           </span>
           {description ? (
             <span id={descriptionId} className="vds-radio-card-description">{description}</span>
           ) : null}
           {badge ? (
-            <span className="vds-radio-card-badge">{badge}</span>
+            <span id={badgeId} className="vds-radio-card-badge">{badge}</span>
           ) : null}
         </span>
       </div>
@@ -128,7 +130,7 @@ export function RadioCard({
         {...restRadioProps}
         aria-label={ariaLabel}
         aria-labelledby={ariaLabelledBy ?? (ariaLabel || children || !label ? undefined : labelId)}
-        aria-describedby={[ariaDescribedBy, !children && description ? descriptionId : null].filter(Boolean).join(" ") || undefined}
+        aria-describedby={[ariaDescribedBy, ...(children ? [] : [description ? descriptionId : null, badge ? badgeId : null, trailing && resolvedLayout === "row" ? trailingId : null])].filter(Boolean).join(" ") || undefined}
       />
 
       {children ? (

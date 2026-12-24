@@ -46,6 +46,13 @@
     table-layout: fixed;
   }
 
+  /* A removed row fading out where it stood (animateRows). */
+  .vds-table__ghost {
+    position: absolute;
+    inset-inline-start: 0;
+    table-layout: fixed;
+  }
+
   /* ── Caption ── */
   .vds-table__caption {
     padding: var(--table-caption-padding);
@@ -214,6 +221,10 @@
     block-size: 100%;
   }
 
+  .vds-table__tbody {
+    transition: opacity var(--vds-duration-normal, 200ms) var(--table-transition-easing);
+  }
+
   /* ─────────────────────────────────────────────────────────────────────────
    * Sticky columns — inset to the scroll container's start/end edge.
    * The cell must paint its own background so rows behind don't bleed through.
@@ -243,7 +254,8 @@
   .vds-table__tr[aria-selected="true"] > .vds-table__td[data-sticky="end"],
   .vds-table__tr[aria-selected="true"] > .vds-table__th[data-sticky="start"],
   .vds-table__tr[aria-selected="true"] > .vds-table__th[data-sticky="end"] {
-    background-color: var(--table-row-bg-selected);
+    /* Layered, because the tint can be translucent and rows scroll behind. */
+    background-image: linear-gradient(var(--table-row-bg-selected), var(--table-row-bg-selected));
   }
   /* Striped rows keep zebra under sticky. */
   .vds-table[data-rows="striped"]

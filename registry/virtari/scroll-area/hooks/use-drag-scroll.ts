@@ -68,16 +68,15 @@ export function useDragScroll(
       startScrollTop = viewport.scrollTop;
       axisLocked = axis === "both" ? null : axis;
       moved = false;
-
-      try {
-        viewport.setPointerCapture(e.pointerId);
-      } catch {
-        // Some environments can throw if capture is already released; ignore.
-      }
     };
 
     const onPointerMove = (e: PointerEvent) => {
       if (pointerId !== e.pointerId) return;
+      // Released outside the viewport before the drag captured the pointer.
+      if (e.pointerType === "mouse" && e.buttons === 0) {
+        cleanup();
+        return;
+      }
       const dx = e.clientX - startX;
       const dy = e.clientY - startY;
       const absDx = Math.abs(dx);
@@ -91,6 +90,13 @@ export function useDragScroll(
       if (!moved && (absDx > threshold || absDy > threshold)) {
         moved = true;
         root.setAttribute("data-dragging", "true");
+        // Capturing on pointerdown would retarget plain clicks to the viewport,
+        // so buttons and links inside would never activate.
+        try {
+          viewport.setPointerCapture(e.pointerId);
+        } catch {
+          // Some environments can throw if capture is already released; ignore.
+        }
       }
 
       if (axisLocked === "x" && (axis === "x" || axis === "both")) {

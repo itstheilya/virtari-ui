@@ -11,12 +11,15 @@
     border: var(--checkbox-card-border-width) solid var(--checkbox-card-border-color);
     border-radius: var(--checkbox-card-radius);
     background-color: var(--checkbox-card-bg);
+    -webkit-backdrop-filter: var(--vds-surface-backdrop, none);
+    backdrop-filter: var(--vds-surface-backdrop, none);
     color: var(--checkbox-card-label-color);
     cursor: pointer;
     transition:
       background-color var(--checkbox-card-transition-duration) var(--checkbox-card-transition-easing),
       border-color var(--checkbox-card-transition-duration) var(--checkbox-card-transition-easing),
-      box-shadow var(--checkbox-card-transition-duration) var(--checkbox-card-transition-easing);
+      box-shadow var(--checkbox-card-transition-duration) var(--checkbox-card-transition-easing),
+      scale var(--vds-spring-press-duration, 300ms) var(--vds-spring-press, ease-out);
     isolation: isolate;
   }
 
@@ -24,6 +27,13 @@
   .vds-checkbox-card:hover:not([data-disabled]) {
     background-color: var(--checkbox-card-bg-hover);
     border-color: var(--checkbox-card-border-color-hover);
+  }
+
+  /* ── Press ── */
+  .vds-checkbox-card:active:not([data-disabled]) {
+    scale: 0.985;
+    transition-duration: 80ms;
+    @media (prefers-reduced-motion: reduce) { scale: 1; }
   }
 
   /* ── Focus-within (the inner Checkbox owns the focus ring) ── */

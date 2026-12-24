@@ -4,6 +4,7 @@ import {
   cloneElement,
   isValidElement,
   useContext,
+  useState,
   type CSSProperties,
   type HTMLAttributes,
   type ReactElement,
@@ -55,6 +56,20 @@ function deriveStatus(index: number, activeStep: number): StepperStepStatus {
   if (index < activeStep) return "complete";
   if (index === activeStep) return "active";
   return "pending";
+}
+
+/**
+ * Progress crosses the steps between the old and the new one in order: a line
+ * fills, the step at its end lights up, the next line starts. Going back takes
+ * half as long. However many steps, the last leaves within 360 ms.
+ */
+function travelDelays(index: number, from: number, to: number) {
+  const legs = Math.abs(to - from);
+  if (!legs || index < Math.min(from, to) || index > Math.max(from, to)) return null;
+  const forward = to > from;
+  const leg = Math.min(forward ? 140 : 70, 360 / legs);
+  const line = forward ? index - from : from - 1 - index;
+  return { line: Math.max(0, line) * leg, step: Math.abs(index - from) * leg };
 }
 
 function renderDefaultIndicator(status: StepperStepStatus, index: number, indicator?: ReactNode) {
@@ -124,9 +139,10 @@ export function StepperStep({
   ref,
   ...props
 }: StepperStepProps) {
-  const { activeStep, totalSteps } = useContext(StepperContext);
+  const { activeStep, totalSteps, fromStep } = useContext(StepperContext);
   const resolvedStatus = status ?? deriveStatus(index, activeStep);
   const isLast = index === totalSteps - 1;
+  const travel = travelDelays(index, fromStep, activeStep);
 
   return (
     <li
@@ -134,11 +150,14 @@ export function StepperStep({
       className={cn("vds-stepper-step", className)}
       data-status={resolvedStatus}
       data-last={isLast || undefined}
+      data-arrived={travel ? "" : undefined}
       aria-current={resolvedStatus === "active" ? "step" : undefined}
       style={
         {
           "--stepper-step-index": index,
           "--stepper-step-delay": `${index * 42}ms`,
+          "--stepper-travel-delay": travel ? `${Math.round(travel.line)}ms` : undefined,
+          "--stepper-arrive-delay": travel ? `${Math.round(travel.step)}ms` : undefined,
           ...style,
         } as CSSProperties
       }
@@ -174,9 +193,11 @@ export function Stepper({
 }: StepperProps) {
   const steps = Children.toArray(children);
   const totalSteps = steps.length;
+  const [moved, setMoved] = useState({ from: activeStep, to: activeStep });
+  if (moved.to !== activeStep) setMoved({ from: moved.to, to: activeStep });
 
   return (
-    <StepperContext.Provider value={{ activeStep, orientation, size, totalSteps }}>
+    <StepperContext.Provider value={{ activeStep, orientation, size, totalSteps, fromStep: moved.from }}>
       <ol
         ref={ref}
         className={cn("vds-stepper", className)}

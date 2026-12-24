@@ -6,6 +6,7 @@ import { IconVideo, IconLink } from "../../icons";
 
 import { MediaPicker } from "./MediaPicker";
 import { videoUpload } from "../uploads";
+import { safeFrameUrl } from "../safe-url";
 
 type VideoSettings = {
   controls?: boolean;
@@ -110,6 +111,14 @@ export function VideoElement(renderProps: PluginElementRenderProps) {
     [editor, blockId],
   );
 
+  if (!hasFileSrc && !isEmbed && editor.readOnly) {
+    return (
+      <div {...attributes} contentEditable={false}>
+        <span style={{ display: "none" }}>{children}</span>
+      </div>
+    );
+  }
+
   if (!hasFileSrc && !isEmbed) {
     return (
       <div {...attributes} contentEditable={false} className="vds-yoopta-editor__upload">
@@ -139,7 +148,7 @@ export function VideoElement(renderProps: PluginElementRenderProps) {
     return (
       <div {...attributes} className="vds-yoopta-editor__media">
         <iframe
-          src={props.src ?? ""}
+          src={safeFrameUrl(props.src)}
           width={typeof sizes.width === "number" ? sizes.width : "100%"}
           height={typeof sizes.height === "number" ? sizes.height : 450}
           allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"

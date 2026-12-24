@@ -2,7 +2,7 @@ import * as React from 'react';
 import { composeEventHandlers } from '../event-handlers';
 import { useComposedRefs } from '../compose-refs';
 import { createContextScope } from '../context';
-import { DismissableLayer } from '../dismissable-layer';
+import { DismissableLayer, useScrollShard } from '../dismissable-layer';
 import { useFocusGuards } from '../focus-guards';
 import { FocusScope } from '../focus-scope';
 import { useId } from '../id';
@@ -144,7 +144,7 @@ const PopoverTrigger = React.forwardRef<PopoverTriggerElement, PopoverTriggerPro
         type="button"
         aria-haspopup="dialog"
         aria-expanded={context.open}
-        aria-controls={context.contentId}
+        aria-controls={context.open ? context.contentId : undefined}
         data-state={getState(context.open)}
         {...triggerProps}
         ref={composedTriggerRef}
@@ -301,11 +301,14 @@ const PopoverContentNonModal = React.forwardRef<PopoverContentTypeElement, Popov
     const context = usePopoverContext(CONTENT_NAME, props.__scopePopover);
     const hasInteractedOutsideRef = React.useRef(false);
     const hasPointerDownOutsideRef = React.useRef(false);
+    const contentRef = React.useRef<HTMLDivElement>(null);
+    const composedRefs = useComposedRefs(forwardedRef, contentRef);
+    useScrollShard(contentRef);
 
     return (
       <PopoverContentImpl
         {...props}
-        ref={forwardedRef}
+        ref={composedRefs}
         trapFocus={false}
         disableOutsidePointerEvents={false}
         onCloseAutoFocus={(event) => {

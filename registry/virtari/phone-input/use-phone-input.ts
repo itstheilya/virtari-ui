@@ -95,9 +95,14 @@ export function usePhoneInput({
   useEffect(() => {
     if (libReady) return;
     let mounted = true;
-    loadLibPhone().then(() => {
-      if (mounted) setLibReady(true);
-    });
+    loadLibPhone().then(
+      () => {
+        if (mounted) setLibReady(true);
+      },
+      () => {
+        /* Keep the unformatted fallback; the next mount retries. */
+      },
+    );
     return () => {
       mounted = false;
     };
@@ -195,12 +200,13 @@ export function usePhoneInput({
     (nextCountry: CountryCode) => {
       if (!isAllowedCountry(nextCountry, allowed)) return;
       setInternalCountry(nextCountry);
-      const stripped = stripDialPrefix(currentRaw, countryEntry.dialCode);
+      const raw = normalize ? normalizeDigits(currentRaw) : currentRaw;
+      const stripped = stripDialPrefix(raw, countryEntry.dialCode);
       if (!isControlled) setInternalRaw(stripped);
       const lib = getLibPhone();
       if (lib) {
         const ayt = new lib.AsYouType(nextCountry.toUpperCase() as never);
-        const national = ayt.input(normalize ? normalizeDigits(stripped) : stripped);
+        const national = ayt.input(stripped);
         const number = ayt.getNumber();
         const isValid = number?.isValid() ?? false;
         onChange?.({

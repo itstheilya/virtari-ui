@@ -1,5 +1,5 @@
 // AUTO-GENERATED. DO NOT EDIT. Source: flag-icons/flags/4x3/pk.svg
-import type { FC } from "react";
+import { useId, type FC } from "react";
 import { cn } from "../../../../lib/utils";
 import type { FlagCoreProps } from "../../Flag";
 
@@ -10,7 +10,10 @@ const FlagPk: FC<FlagCoreProps> = ({
   className,
   style,
   ...rest
-}) => (
+}) => {
+  const uid = `${useId().replace(/[^\w-]/g, "")}-`;
+
+  return (
   <svg
     xmlns="http://www.w3.org/2000/svg"
     viewBox="0 0 640 480"
@@ -27,11 +30,11 @@ const FlagPk: FC<FlagCoreProps> = ({
   >
     {title ? <title>{title}</title> : null}
     <defs>
-    <clipPath id="pk-a">
+    <clipPath id={`${uid}pk-a`}>
       <path fillOpacity=".7" d="M-52.3 0h682.6v512H-52.3z"/>
     </clipPath>
   </defs>
-  <g fillRule="evenodd" strokeWidth="1pt" clipPath="url(#pk-a)" transform="translate(49)scale(.9375)">
+  <g fillRule="evenodd" strokeWidth="1pt" clipPath={`url(#${uid}pk-a)`} transform="translate(49)scale(.9375)">
     <path fill="#0c590b" d="M-95 0h768v512H-95z"/>
     <path fill="#fff" d="M-95 0H97.5v512H-95z"/>
     <g fill="#fff">
@@ -40,6 +43,7 @@ const FlagPk: FC<FlagCoreProps> = ({
     </g>
   </g>
   </svg>
-);
+  );
+};
 
 export default FlagPk;

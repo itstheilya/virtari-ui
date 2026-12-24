@@ -23,7 +23,7 @@ export function SeparatorPage() {
         </Row>
       </Section>
 
-      <Section title="Decorative" description="Separators can be decorative (aria-hidden) or semantic.">
+      <Section title="Decorative" description="Separators are decorative by default and hidden from assistive technology.">
         <div style={{ maxInlineSize: "24rem" }}>
           <h4 style={{ margin: "0 0 var(--vds-space-2)" }}>Section Title</h4>
           <Separator decorative />
@@ -42,8 +42,11 @@ export function SeparatorPage() {
 // Vertical
 <Separator orientation="vertical" />
 
-// Decorative (aria-hidden)
-<Separator decorative />`} />
+// With label
+<Separator label="Or" />
+
+// Semantic: exposes role="separator" (decorative by default)
+<Separator decorative={false} />`} />
       </Section>
     </>
   );

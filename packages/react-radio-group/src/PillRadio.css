@@ -43,7 +43,8 @@
         var(--pill-radio-transition-easing),
       color var(--pill-radio-transition-duration)
         var(--pill-radio-transition-easing),
-      box-shadow 180ms ease-out;
+      box-shadow 180ms ease-out,
+      scale var(--vds-spring-press-duration, 300ms) var(--vds-spring-press, ease-out);
     @media (prefers-reduced-motion: reduce) {
       transition-duration: 0s;
     }
@@ -53,6 +54,13 @@
   .vds-pill-radio-item:hover:not(:disabled):not([data-state="checked"]) {
     background-color: var(--pill-radio-item-bg-hover);
     border-color: var(--pill-radio-item-border-color-hover);
+  }
+
+  /* ── Press ── */
+  .vds-pill-radio-item:active:not(:disabled) {
+    scale: 0.96;
+    transition-duration: 60ms;
+    @media (prefers-reduced-motion: reduce) { scale: 1; }
   }
 
   /* ── Checked (selected) ── */

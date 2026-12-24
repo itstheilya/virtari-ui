@@ -52,6 +52,8 @@ export interface NavContextValue {
    *     collapsed rail can't meaningfully host an inline (accordion) expansion.
    */
   collapsed: boolean;
+  /** Resolved text direction, used to place and mark up portaled submenus. */
+  direction?: "ltr" | "rtl";
 }
 
 export const NAV_DEFAULT: NavContextValue = {
@@ -156,6 +158,24 @@ export function useNavPopoverCloser(): NavPopoverCloser | null {
 }
 
 /* ──────────────────────────────────────────────
+ * NavPanelContext — the popover panel a <Nav>
+ * showed last, so the next one can grow out of it.
+ * ────────────────────────────────────────────── */
+
+export interface NavPanelRecord {
+  trigger: HTMLElement | null;
+  /** The panel while it is open. */
+  panel: HTMLElement | null;
+  /** Where it was when it closed, and when that was. */
+  box: DOMRect | null;
+  closedAt: number;
+  close: () => void;
+}
+
+export const NavPanelContext =
+  createContext<React.RefObject<NavPanelRecord | null> | null>(null);
+
+/* ──────────────────────────────────────────────
  * Helpers
  * ────────────────────────────────────────────── */
 
@@ -174,6 +194,8 @@ export function isActivePath(
   if (strategy === "exact") return href === currentPath;
   // startsWith: treat trailing slashes loosely so "/foo" matches "/foo/bar" but not "/foobar"
   if (currentPath === href) return true;
+  // The root path prefixes every route, so it only matches exactly.
+  if (href === "/") return false;
   const normalized = href.endsWith("/") ? href : `${href}/`;
   return currentPath.startsWith(normalized);
 }

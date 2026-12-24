@@ -78,7 +78,6 @@ import {
   $isElementNode,
   $isRangeSelection,
   $setSelection,
-  CLEAR_EDITOR_COMMAND,
   COMMAND_PRIORITY_LOW,
   CAN_REDO_COMMAND,
   CAN_UNDO_COMMAND,
@@ -99,6 +98,7 @@ import type {
   EditorValueFormat,
 } from "./types";
 import { applySerializedEditorValue } from "./defaults";
+import { isSafeLinkUrl } from "./safe-url";
 import {
   $createEditorMediaNode,
   type EditorMediaKind,
@@ -846,6 +846,10 @@ export function applyLink(
 ) {
   const formattedUrl = formatUrl(url);
 
+  if (!isSafeLinkUrl(formattedUrl)) {
+    return;
+  }
+
   editor.update(() => {
     const selection = resolveRangeSelection(selectionSnapshot);
 
@@ -896,8 +900,14 @@ export function clearLink(
 }
 
 export function clearEditor(editor: LexicalEditor) {
+  // A regular update stays undoable; CLEAR_EDITOR_COMMAND also drops history.
+  editor.update(() => {
+    const paragraph = $createParagraphNode();
+
+    $getRoot().clear().append(paragraph);
+    paragraph.select();
+  });
   editor.focus();
-  editor.dispatchCommand(CLEAR_EDITOR_COMMAND, undefined);
 }
 
 function resolveRangeSelection(
@@ -963,7 +973,10 @@ export function applySourceValue(
   format: Extract<EditorValueFormat, "html" | "markdown">,
   markdownTransformers: Transformer[],
 ) {
-  applySerializedEditorValue(editor, value, format, markdownTransformers);
+  // Mode switches read the state back immediately, so commit synchronously.
+  applySerializedEditorValue(editor, value, format, markdownTransformers, {
+    discrete: true,
+  });
 }
 
 export function undo(editor: LexicalEditor) {
@@ -1065,14 +1078,12 @@ function resolveInsertionTargetNode(targetBlockElement?: HTMLElement | null) {
 function createListBlock(kind: Extract<EditorBlockType, "bullet" | "number" | "check">) {
   const list = $createListNode(kind);
   const item = $createListItemNode(kind === "check" ? false : undefined);
-  const paragraph = createSelectableParagraph();
 
-  item.append(paragraph);
   list.append(item);
 
   return {
     nodes: [list],
-    focusNode: paragraph,
+    focusNode: item,
   };
 }
 

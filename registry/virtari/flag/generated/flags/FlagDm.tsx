@@ -1,5 +1,5 @@
 // AUTO-GENERATED. DO NOT EDIT. Source: flag-icons/flags/4x3/dm.svg
-import type { FC } from "react";
+import { useId, type FC } from "react";
 import { cn } from "../../../../lib/utils";
 import type { FlagCoreProps } from "../../Flag";
 
@@ -10,7 +10,10 @@ const FlagDm: FC<FlagCoreProps> = ({
   className,
   style,
   ...rest
-}) => (
+}) => {
+  const uid = `${useId().replace(/[^\w-]/g, "")}-`;
+
+  return (
   <svg
     xmlns="http://www.w3.org/2000/svg"
     viewBox="0 0 640 480"
@@ -27,11 +30,11 @@ const FlagDm: FC<FlagCoreProps> = ({
   >
     {title ? <title>{title}</title> : null}
     <defs>
-    <clipPath id="dm-a">
+    <clipPath id={`${uid}dm-a`}>
       <path fillOpacity=".7" d="M-85 0h682.7v512H-85z"/>
     </clipPath>
   </defs>
-  <g fillRule="evenodd" clipPath="url(#dm-a)" transform="translate(79.7)scale(.94)">
+  <g fillRule="evenodd" clipPath={`url(#${uid}dm-a)`} transform="translate(79.7)scale(.94)">
     <path fill="#108c00" d="M-258.3 0H769.2v512H-258.3z"/>
     <path fill="#ffd600" d="M-260 178.2H772.6v50.1H-260z"/>
     <path fill="#ffd600" d="M181 0h48.5v512h-48.4z"/>
@@ -177,6 +180,7 @@ const FlagDm: FC<FlagCoreProps> = ({
     </g>
   </g>
   </svg>
-);
+  );
+};
 
 export default FlagDm;

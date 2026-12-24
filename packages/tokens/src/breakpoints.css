@@ -1,4 +1,4 @@
-@layer design-system.tokens {
+@layer tokens {
   :root,
   [data-theme] {
     --vds-breakpoint-sm: 640px;

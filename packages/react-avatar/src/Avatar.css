@@ -60,6 +60,16 @@
     inline-size: 100%;
     block-size: 100%;
     object-fit: cover;
+    /* The picture arrives after its initials: it sharpens into place. */
+    animation: vds-avatar-image-in var(--vds-duration-slow, 300ms) var(--vds-ease-swift, ease-out);
+  }
+
+  @keyframes vds-avatar-image-in {
+    from { opacity: 0.4; scale: 1.08; filter: blur(4px); }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .vds-avatar-image { animation: none; }
   }
 
   .vds-avatar-fallback {

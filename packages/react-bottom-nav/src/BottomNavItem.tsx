@@ -74,7 +74,7 @@ export const BottomNavItem = forwardRef<HTMLElement, BottomNavItemProps>(
     const sharedProps = {
       className: cn("vds-bottom-nav__item", className),
       "data-active": isActive ? ("true" as const) : undefined,
-      "aria-current": isActive && isAnchor ? ("page" as const) : undefined,
+      "aria-current": isActive ? (isAnchor ? ("page" as const) : true) : undefined,
       "aria-disabled": disabled || undefined,
       onClick: handleClick,
       ...rest,
@@ -90,11 +90,14 @@ export const BottomNavItem = forwardRef<HTMLElement, BottomNavItemProps>(
 
     const body = (
       <span className="vds-bottom-nav__item-inner">
-        <span
-          className="vds-bottom-nav__icon"
-          aria-hidden={label ? "true" : undefined}
-        >
-          {icon}
+        <span className="vds-bottom-nav__icon">
+          {/* The badge stays outside the hidden glyph so its count is announced. */}
+          <span
+            className="vds-bottom-nav__glyph"
+            aria-hidden={label ? "true" : undefined}
+          >
+            {icon}
+          </span>
           {renderedBadge}
         </span>
         {label != null && (

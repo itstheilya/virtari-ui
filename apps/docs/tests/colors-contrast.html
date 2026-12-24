@@ -19,7 +19,9 @@ for(const intent of intents){
 pairs.push(['on-primary-container','primary-container'],['text-inverse','bg-inverse'],['text-inverse','surface-inverse']);
 const canvas=document.createElement('canvas');canvas.width=canvas.height=1;
 const ctx=canvas.getContext('2d',{willReadFrequently:true});
-function luminance(color){ctx.clearRect(0,0,1,1);ctx.fillStyle=color;ctx.fillRect(0,0,1,1);return [...ctx.getImageData(0,0,1,1).data].slice(0,3).map(v=>v/255).map(v=>v<=.04045?v/12.92:((v+.055)/1.055)**2.4).reduce((sum,v,i)=>sum+v*[.2126,.7152,.0722][i],0);}
+// Field, hover and active fills are translucent, so measure them over every solid level they can sit on.
+const unders=['bg','surface-container','surface-container-high','surface-overlay'];
+function luminance(...layers){ctx.clearRect(0,0,1,1);for(const color of layers){ctx.fillStyle=color;ctx.fillRect(0,0,1,1);}return [...ctx.getImageData(0,0,1,1).data].slice(0,3).map(v=>v/255).map(v=>v<=.04045?v/12.92:((v+.055)/1.055)**2.4).reduce((sum,v,i)=>sum+v*[.2126,.7152,.0722][i],0);}
 const results=[];
 for(const parent of themes){
  const host=document.createElement('div');host.dataset.theme=parent;document.querySelector('#samples').append(host);
@@ -28,9 +30,11 @@ for(const parent of themes){
   const title=document.createElement('h2');title.textContent=`${theme} inside ${parent}`;scope.append(title);
   const examples=document.createElement('div');examples.className='samples';scope.append(examples);
   const probe=document.createElement('span');scope.append(probe);
+  const bases=unders.map(role=>{probe.style.backgroundColor=`var(--vds-color-${role})`;return getComputedStyle(probe).backgroundColor;});
   for(const [fg,bg] of pairs){
    probe.style.color=`var(--vds-color-${fg})`;probe.style.backgroundColor=`var(--vds-color-${bg})`;
-   const css=getComputedStyle(probe),a=luminance(css.color),b=luminance(css.backgroundColor),ratio=(Math.max(a,b)+.05)/(Math.min(a,b)+.05);
+   const {color,backgroundColor}=getComputedStyle(probe),a=luminance(color);
+   const ratio=Math.min(...bases.map(base=>{const b=luminance(base,backgroundColor);return (Math.max(a,b)+.05)/(Math.min(a,b)+.05);}));
    results.push(`${ratio>=4.5?'PASS':'FAIL'} ${theme} inside ${parent}: ${fg} / ${bg}: ${ratio.toFixed(2)}:1`);
   }
   probe.remove();

@@ -24,6 +24,9 @@ import type { YooptaPlugin, SlateElement } from "@yoopta/editor";
 import { ImageElement } from "./elements/ImageElement";
 import { VideoElement } from "./elements/VideoElement";
 import { FileElement } from "./elements/FileElement";
+import { EmbedElement } from "./elements/EmbedElement";
+import { LinkElement } from "./elements/LinkElement";
+import { TableElement } from "./elements/TableElement";
 import {
   AccordionListElement,
   AccordionItemElement,
@@ -62,7 +65,9 @@ export const YOOPTA_PLUGINS: AnyPlugin[] = [
   }) as unknown as AnyPlugin,
   Code.Code as unknown as AnyPlugin,
   Code.CodeGroup as unknown as AnyPlugin,
-  Table as unknown as AnyPlugin,
+  Table.extend({
+    elements: { table: { render: TableElement as never } },
+  }) as unknown as AnyPlugin,
   Accordion.extend({
     elements: {
       "accordion-list": { render: AccordionListElement as never },
@@ -80,7 +85,9 @@ export const YOOPTA_PLUGINS: AnyPlugin[] = [
   HeadingThree as unknown as AnyPlugin,
   Blockquote as unknown as AnyPlugin,
   Callout as unknown as AnyPlugin,
-  Link as unknown as AnyPlugin,
+  Link.extend({
+    elements: { link: { render: LinkElement as never } },
+  }) as unknown as AnyPlugin,
   NumberedList as unknown as AnyPlugin,
   BulletedList as unknown as AnyPlugin,
   TodoList.extend({
@@ -88,7 +95,9 @@ export const YOOPTA_PLUGINS: AnyPlugin[] = [
       "todo-list": { render: TodoListElement as never },
     },
   }) as unknown as AnyPlugin,
-  Embed as unknown as AnyPlugin,
+  Embed.extend({
+    elements: { embed: { render: EmbedElement as never } },
+  }) as unknown as AnyPlugin,
   Emoji as unknown as AnyPlugin,
   YImage as unknown as AnyPlugin,
   Video.extend({
@@ -120,28 +129,8 @@ export const YOOPTA_PLUGINS: AnyPlugin[] = [
   }) as unknown as AnyPlugin,
   Mention.extend({
     options: {
-      onSearch: async (query, trigger) => {
-        try {
-          if (trigger.type === "page") {
-            const res = await fetch(`https://jsonplaceholder.typicode.com/posts?q=${query}`);
-            const data = (await res.json()) as { id: number; title: string; body: string }[];
-            return data.slice(0, 8).map((post) => ({
-              id: String(post.id),
-              name: post.title,
-              avatar: post.body,
-            }));
-          }
-          const res = await fetch(`https://jsonplaceholder.typicode.com/users?q=${query}`);
-          const data = (await res.json()) as { id: number; name: string }[];
-          return data.slice(0, 8).map((user) => ({
-            id: String(user.id),
-            name: user.name,
-            avatar: "",
-          }));
-        } catch {
-          return [];
-        }
-      },
+      // The host application owns the directory; typed text never leaves the page.
+      onSearch: async () => [],
       triggers: [
         { char: "@", type: "user" },
         { char: "#", type: "page" },

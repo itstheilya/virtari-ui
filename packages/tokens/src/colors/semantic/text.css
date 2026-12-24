@@ -8,10 +8,10 @@
    *   text              = body copy             (neutral-12)
    *   text-muted        = secondary copy        (neutral-11)
    *   text-subtle       = supporting copy       (neutral-11)
-   *   text-disabled     = disabled copy         (neutral-8)
+   *   text-disabled     = disabled copy         (neutral-9)
    *   text-placeholder  = form placeholders     (neutral-11)
    *   text-inverse      = text on bg-inverse    (neutral-1)
-   *   text-link / hover / visited               (primary-11/10/12)
+   *   text-link / hover / visited               (primary-11/11 towards 12/12)
    *   text-selection    = default selection text
    *   on-solid          = text on solid neutral bg (always white)
    */
@@ -23,7 +23,7 @@
     --vds-color-text-muted:    var(--vds-color-neutral-11);
     /* Supporting copy remains ordinary readable text on tonal surfaces. */
     --vds-color-text-subtle:   var(--vds-color-neutral-11);
-    --vds-color-text-disabled: var(--vds-color-neutral-8);
+    --vds-color-text-disabled: var(--vds-color-neutral-9);
 
     /* ─── Form placeholders ───
      * Placeholder text is real content — it carries the format hint, and
@@ -36,7 +36,7 @@
 
     /* ─── Hyperlinks ─── */
     --vds-color-text-link:         var(--vds-color-primary-11);
-    --vds-color-text-link-hover:   var(--vds-color-primary-10);
+    --vds-color-text-link-hover:   color-mix(in oklch, var(--vds-color-primary-11) 60%, var(--vds-color-primary-12));
     --vds-color-text-link-visited: var(--vds-color-primary-12);
 
     /* ─── Inverse (text on bg-inverse / surface-inverse) ─── */

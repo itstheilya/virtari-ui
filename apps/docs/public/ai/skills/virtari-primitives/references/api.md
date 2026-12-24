@@ -630,6 +630,8 @@ Use CSS entry points only if they appear in this map. Foundation CSS packages ex
 - `DismissableLayer` (export) from `@virtari-packages/primitives/dismissable-layer`; source: `packages/primitives/src/dismissable-layer/index.ts`.
 - `DismissableLayerBranch` (export) from `@virtari-packages/primitives/dismissable-layer`; source: `packages/primitives/src/dismissable-layer/index.ts`.
 - `Root` (export) from `@virtari-packages/primitives/dismissable-layer`; source: `packages/primitives/src/dismissable-layer/index.ts`.
+- `ScrollShardsContext` (export) from `@virtari-packages/primitives/dismissable-layer`; source: `packages/primitives/src/dismissable-layer/index.ts`.
+- `useScrollShard` (export) from `@virtari-packages/primitives/dismissable-layer`; source: `packages/primitives/src/dismissable-layer/index.ts`.
 - `DismissableLayerProps` (type) from `@virtari-packages/primitives/dismissable-layer`; source: `packages/primitives/src/dismissable-layer/index.ts`.
 - `Arrow` (export) from `@virtari-packages/primitives/dropdown-menu`; source: `packages/primitives/src/dropdown-menu/index.ts`.
 - `CheckboxItem` (export) from `@virtari-packages/primitives/dropdown-menu`; source: `packages/primitives/src/dropdown-menu/index.ts`.

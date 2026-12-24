@@ -144,12 +144,27 @@
     }
   }
 
-  /* ── Reduced motion ── */
+  /* ── Reduced motion ── the shape stands still and breathes, so it still
+     reads as "working" in every variant. */
+  @keyframes vds-sp-breathe {
+    0%, 100% { opacity: 1; }
+    50%      { opacity: 0.4; }
+  }
+
   @media (prefers-reduced-motion: reduce) {
-    .vds-spinner,
-    .vds-spinner * {
-      animation-duration: 0.01ms !important;
-      animation-iteration-count: 1 !important;
+    .vds-spinner[data-variant] {
+      animation: vds-sp-breathe 2.4s ease-in-out infinite;
+    }
+    .vds-spinner[data-variant] > *,
+    .vds-spinner[data-variant]::before,
+    .vds-spinner[data-variant]::after {
+      animation: none;
+    }
+    .vds-spinner[data-variant="ripple"]::after {
+      transform: scale(0.5);
+    }
+    .vds-spinner[data-variant="bars"] .vds-spinner__bar:nth-child(odd) {
+      transform: scaleY(0.6);
     }
   }
 }

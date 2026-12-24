@@ -1,0 +1,86 @@
+import { prefersReducedMotion } from "../../lib/utils";
+import { useEffect, useLayoutEffect, useRef, useState } from "react";
+
+const useIsomorphicLayoutEffect = typeof window === "undefined" ? useEffect : useLayoutEffect;
+
+/** The space the parent keeps under this node, which goes when the node goes. */
+function gapBelow(node: HTMLElement): number {
+  if (!node.parentElement || !node.nextElementSibling) return 0;
+  const style = getComputedStyle(node.parentElement);
+  return /flex|grid/.test(style.display) ? parseFloat(style.rowGap) || 0 : 0;
+}
+
+/**
+ * Keeps an alert mounted while it closes, and moves its height so that what is
+ * below follows. An alert that is open from the start is simply there.
+ */
+export function useAlertPresence<T extends HTMLElement>(open: boolean) {
+  const ref = useRef<T>(null);
+  const [mounted, setMounted] = useState(open);
+  const [wasOpen, setWasOpen] = useState(open);
+  const running = useRef<Animation[]>([]);
+  const changed = useRef(false);
+
+  if (wasOpen !== open) {
+    setWasOpen(open);
+    if (open) setMounted(true);
+  }
+
+  useIsomorphicLayoutEffect(() => {
+    const node = ref.current;
+    if (!changed.current) {
+      changed.current = true;
+      return;
+    }
+    if (!node || typeof node.animate !== "function" || prefersReducedMotion()) {
+      setMounted(open);
+      return;
+    }
+
+    // Turned around half way, it carries on from what is on screen.
+    const interrupted = running.current.some((animation) => animation.playState === "running");
+    const style = getComputedStyle(node);
+    const shut = {
+      blockSize: "0px",
+      paddingBlock: "0px",
+      borderBlockWidth: "0px",
+      marginBlockEnd: `${-gapBelow(node)}px`,
+    };
+    const read = () => ({
+      blockSize: style.blockSize,
+      paddingBlock: style.paddingBlock,
+      borderBlockWidth: style.borderBlockWidth,
+      marginBlockEnd: style.marginBlockEnd,
+    });
+    const onScreen = { box: read(), opacity: style.opacity, scale: style.scale };
+    for (const animation of running.current) animation.cancel();
+    const rest = read();
+
+    const easing = (name: string) => {
+      const value = style.getPropertyValue(`--vds-spring-${name}`).trim();
+      return value && CSS.supports("transition-timing-function", value) ? value : "cubic-bezier(0.22, 1, 0.36, 1)";
+    };
+    const box = { duration: open ? 460 : 250, easing: easing(open ? "settle" : "quick"), fill: "forwards" as const };
+    const from = interrupted ? onScreen.box : open ? shut : rest;
+    const clip = { overflow: "clip" };
+    running.current = [
+      node.animate([{ ...from, ...clip }, { ...(open ? rest : shut), ...clip }], box),
+      node.animate(
+        [
+          { opacity: interrupted ? onScreen.opacity : open ? 0 : 1, scale: interrupted ? onScreen.scale : open ? "0.96" : "1" },
+          { opacity: open ? 1 : 0, scale: open ? "1" : "0.98" },
+        ],
+        { duration: open ? 240 : 150, easing: "ease-out", fill: "forwards" },
+      ),
+    ];
+    const current = running.current;
+    current[0].onfinish = () => {
+      if (!open) return setMounted(false);
+      for (const animation of current) animation.cancel();
+    };
+  }, [open]);
+
+  useEffect(() => () => running.current.forEach((animation) => animation.cancel()), []);
+
+  return { ref, mounted };
+}

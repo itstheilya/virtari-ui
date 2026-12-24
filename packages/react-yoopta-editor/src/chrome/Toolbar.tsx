@@ -195,6 +195,8 @@ export function Toolbar() {
                 className="vds-yoo-toolbar-button"
                 data-active={highlightActive ? "" : undefined}
                 title="Highlight"
+                aria-label="Highlight"
+                aria-pressed={highlightActive}
                 onClick={() => setHighlightOpen((v) => !v)}
                 onContextMenu={(e) => {
                   e.preventDefault();
@@ -283,6 +285,8 @@ function ToolbarFormatButton({
       className="vds-yoo-toolbar-button"
       data-active={active ? "" : undefined}
       title={title}
+      aria-label={title}
+      aria-pressed={active}
       onClick={onClick}
     >
       {children}
