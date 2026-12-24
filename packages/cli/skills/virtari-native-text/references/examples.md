@@ -1,0 +1,226 @@
+# Existing examples
+
+No dedicated page matches this package. Use the catalog-linked examples below and retrieve their full source via MCP or the repository.
+
+All documentation sections importing this package (some demonstrate another package):
+
+- `native-accordion/1` — FAQ; source `native/apps/example/src/pages/AccordionPage.tsx` lines 25–34.
+- `native-accordion/2` — {`Variant: ${variant}`}; source `native/apps/example/src/pages/AccordionPage.tsx` lines 36–38.
+- `native-accordion/3` — Sizes; source `native/apps/example/src/pages/AccordionPage.tsx` lines 40–42.
+- `native-accordion/4` — Indicators and colors; source `native/apps/example/src/pages/AccordionPage.tsx` lines 43–53.
+- `native-accordion/5` — Rich content; source `native/apps/example/src/pages/AccordionPage.tsx` lines 54–72.
+- `native-alert-dialog/1` — Delete a project; source `native/apps/example/src/pages/AlertDialogPage.tsx` lines 23–36.
+- `native-alert-dialog/2` — Intents; source `native/apps/example/src/pages/AlertDialogPage.tsx` lines 37–53.
+- `native-alert-dialog/3` — Work that takes a moment; source `native/apps/example/src/pages/AlertDialogPage.tsx` lines 54–66.
+- `native-alert/1` — Dismiss; source `native/apps/example/src/pages/AlertPage.tsx` lines 23–32.
+- `native-alert/2` — {appearance}; source `native/apps/example/src/pages/AlertPage.tsx` lines 34–41.
+- `native-alert/3` — Sizes; source `native/apps/example/src/pages/AlertPage.tsx` lines 43–51.
+- `native-alert/4` — With an action; source `native/apps/example/src/pages/AlertPage.tsx` lines 52–62.
+- `native-avatar/1` — Pictures; source `native/apps/example/src/pages/AvatarPage.tsx` lines 16–16.
+- `native-avatar/2` — Initials; source `native/apps/example/src/pages/AvatarPage.tsx` lines 17–17.
+- `native-avatar/3` — Colors; source `native/apps/example/src/pages/AvatarPage.tsx` lines 18–20.
+- `native-avatar/4` — A picture that fails; source `native/apps/example/src/pages/AvatarPage.tsx` lines 21–21.
+- `native-avatar/5` — In a list; source `native/apps/example/src/pages/AvatarPage.tsx` lines 22–32.
+- `native-badge/1` — {variant}; source `native/apps/example/src/pages/BadgePage.tsx` lines 24–26.
+- `native-badge/2` — Sizes and shapes; source `native/apps/example/src/pages/BadgePage.tsx` lines 28–31.
+- `native-badge/3` — Sections; source `native/apps/example/src/pages/BadgePage.tsx` lines 32–38.
+- `native-badge/4` — Counts; source `native/apps/example/src/pages/BadgePage.tsx` lines 39–46.
+- `native-badge/5` — Removable; source `native/apps/example/src/pages/BadgePage.tsx` lines 47–52.
+- `native-badge/6` — Status dots; source `native/apps/example/src/pages/BadgePage.tsx` lines 53–60.
+- `native-bottom-nav/1` — Over content; source `native/apps/example/src/pages/BottomNavPage.tsx` lines 53–55.
+- `native-bottom-nav/2` — Variants; source `native/apps/example/src/pages/BottomNavPage.tsx` lines 56–60.
+- `native-bottom-nav/3` — With an action; source `native/apps/example/src/pages/BottomNavPage.tsx` lines 61–65.
+- `native-bottom-nav/4` — Sizes; source `native/apps/example/src/pages/BottomNavPage.tsx` lines 66–71.
+- `native-bottom-nav/5` — Icons only, and a disabled item; source `native/apps/example/src/pages/BottomNavPage.tsx` lines 72–78.
+- `native-breadcrumb/1` — In a file browser; source `native/apps/example/src/pages/BreadcrumbPage.tsx` lines 30–36.
+- `native-breadcrumb/2` — Long trails; source `native/apps/example/src/pages/BreadcrumbPage.tsx` lines 37–40.
+- `native-breadcrumb/3` — Variants; source `native/apps/example/src/pages/BreadcrumbPage.tsx` lines 41–41.
+- `native-breadcrumb/4` — Separators; source `native/apps/example/src/pages/BreadcrumbPage.tsx` lines 42–42.
+- `native-breadcrumb/5` — Sizes; source `native/apps/example/src/pages/BreadcrumbPage.tsx` lines 43–43.
+- `native-breadcrumb/6` — From parts; source `native/apps/example/src/pages/BreadcrumbPage.tsx` lines 44–56.
+- `native-card/1` — Variants; source `native/apps/example/src/pages/CardPage.tsx` lines 17–26.
+- `native-card/2` — Pressable; source `native/apps/example/src/pages/CardPage.tsx` lines 27–37.
+- `native-card/3` — Sections and media; source `native/apps/example/src/pages/CardPage.tsx` lines 38–52.
+- `native-card/4` — Nested; source `native/apps/example/src/pages/CardPage.tsx` lines 53–61.
+- `native-card/5` — Sizes; source `native/apps/example/src/pages/CardPage.tsx` lines 62–69.
+- `native-carousel/1` — Swipe; source `native/apps/example/src/pages/CarouselPage.tsx` lines 26–26.
+- `native-carousel/2` — Buttons and loop; source `native/apps/example/src/pages/CarouselPage.tsx` lines 27–27.
+- `native-carousel/3` — Autoplay; source `native/apps/example/src/pages/CarouselPage.tsx` lines 28–28.
+- `native-carousel/4` — Next one peeks in; source `native/apps/example/src/pages/CarouselPage.tsx` lines 29–41.
+- `native-carousel/5` — Coverflow; source `native/apps/example/src/pages/CarouselPage.tsx` lines 42–42.
+- `native-carousel/6` — Fade; source `native/apps/example/src/pages/CarouselPage.tsx` lines 43–43.
+- `native-carousel/7` — {`Buttons: ${variant}`}; source `native/apps/example/src/pages/CarouselPage.tsx` lines 45–45.
+- `native-carousel/8` — Vertical, many slides; source `native/apps/example/src/pages/CarouselPage.tsx` lines 47–47.
+- `native-code/1` — Inline; source `native/apps/example/src/pages/CodePage.tsx` lines 42–46.
+- `native-code/2` — Block; source `native/apps/example/src/pages/CodePage.tsx` lines 48–59.
+- `native-code/3` — Diff and wrap; source `native/apps/example/src/pages/CodePage.tsx` lines 61–63.
+- `native-code/4` — Variants; source `native/apps/example/src/pages/CodePage.tsx` lines 65–72.
+- `native-code/5` — Sizes; source `native/apps/example/src/pages/CodePage.tsx` lines 74–76.
+- `native-code/6` — Editor; source `native/apps/example/src/pages/CodePage.tsx` lines 78–80.
+- `native-code/7` — Editor states; source `native/apps/example/src/pages/CodePage.tsx` lines 82–86.
+- `native-collapsible/1` — Show more; source `native/apps/example/src/pages/CollapsiblePage.tsx` lines 19–31.
+- `native-collapsible/2` — Closed and disabled; source `native/apps/example/src/pages/CollapsiblePage.tsx` lines 32–45.
+- `native-color-picker/1` — Brand color; source `native/apps/example/src/pages/ColorPickerPage.tsx` lines 23–35.
+- `native-color-picker/2` — Gradient; source `native/apps/example/src/pages/ColorPickerPage.tsx` lines 36–41.
+- `native-color-picker/3` — Appearance; source `native/apps/example/src/pages/ColorPickerPage.tsx` lines 42–45.
+- `native-color-picker/4` — States; source `native/apps/example/src/pages/ColorPickerPage.tsx` lines 46–48.
+- `native-command/1` — Palette; source `native/apps/example/src/pages/CommandPage.tsx` lines 41–53.
+- `native-command/2` — On the page; source `native/apps/example/src/pages/CommandPage.tsx` lines 54–59.
+- `native-command/3` — Loading; source `native/apps/example/src/pages/CommandPage.tsx` lines 60–65.
+- `native-copy-button/1` — On a value; source `native/apps/example/src/pages/CopyButtonPage.tsx` lines 12–17.
+- `native-copy-button/2` — Variants; source `native/apps/example/src/pages/CopyButtonPage.tsx` lines 18–20.
+- `native-copy-button/3` — Sizes; source `native/apps/example/src/pages/CopyButtonPage.tsx` lines 21–24.
+- `native-data-table/1` — Orders; source `native/apps/example/src/pages/DataTablePage.tsx` lines 58–78.
+- `native-data-table/2` — Swipe actions; source `native/apps/example/src/pages/DataTablePage.tsx` lines 87–99.
+- `native-data-table/3` — Endless rows; source `native/apps/example/src/pages/DataTablePage.tsx` lines 107–116.
+- `native-data-table/4` — Editing; source `native/apps/example/src/pages/DataTablePage.tsx` lines 128–139.
+- `native-data-table/5` — Totals and cards; source `native/apps/example/src/pages/DataTablePage.tsx` lines 150–153.
+- `native-data-table/6` — Loading and empty; source `native/apps/example/src/pages/DataTablePage.tsx` lines 160–166.
+- `native-date-picker/1` — Date picker; source `native/apps/example/src/pages/DatePickerPage.tsx` lines 29–49.
+- `native-date-picker/2` — Date range picker; source `native/apps/example/src/pages/DatePickerPage.tsx` lines 51–77.
+- `native-date-picker/3` — Calendar; source `native/apps/example/src/pages/DatePickerPage.tsx` lines 79–81.
+- `native-date-picker/4` — Range calendar; source `native/apps/example/src/pages/DatePickerPage.tsx` lines 83–86.
+- `native-date-picker/5` — Date field and time field; source `native/apps/example/src/pages/DatePickerPage.tsx` lines 88–95.
+- `native-date-picker/6` — Persian calendar; source `native/apps/example/src/pages/DatePickerPage.tsx` lines 97–105.
+- `native-date-picker/7` — Sizes; source `native/apps/example/src/pages/DatePickerPage.tsx` lines 107–111.
+- `native-date-picker/8` — Appearance; source `native/apps/example/src/pages/DatePickerPage.tsx` lines 113–117.
+- `native-date-picker/9` — States; source `native/apps/example/src/pages/DatePickerPage.tsx` lines 119–127.
+- `native-dialog/1` — Rename a workspace; source `native/apps/example/src/pages/DialogPage.tsx` lines 38–53.
+- `native-dialog/2` — Long content; source `native/apps/example/src/pages/DialogPage.tsx` lines 54–67.
+- `native-dialog/3` — Sizes; source `native/apps/example/src/pages/DialogPage.tsx` lines 68–70.
+- `native-dialog/4` — Animations; source `native/apps/example/src/pages/DialogPage.tsx` lines 71–73.
+- `native-dialog/5` — Intents; source `native/apps/example/src/pages/DialogPage.tsx` lines 74–76.
+- `native-drawer/1` — Checkout; source `native/apps/example/src/pages/DrawerPage.tsx` lines 49–68.
+- `native-drawer/2` — Snap points; source `native/apps/example/src/pages/DrawerPage.tsx` lines 69–79.
+- `native-drawer/3` — Now playing; source `native/apps/example/src/pages/DrawerPage.tsx` lines 80–88.
+- `native-drawer/4` — Sides; source `native/apps/example/src/pages/DrawerPage.tsx` lines 89–91.
+- `native-drawer/5` — Sizes; source `native/apps/example/src/pages/DrawerPage.tsx` lines 92–99.
+- `native-drawer/6` — Handles; source `native/apps/example/src/pages/DrawerPage.tsx` lines 100–108.
+- `native-dropdown-menu/1` — Menu of actions; source `native/apps/example/src/pages/DropdownMenuPage.tsx` lines 29–43.
+- `native-dropdown-menu/2` — Choices; source `native/apps/example/src/pages/DropdownMenuPage.tsx` lines 44–61.
+- `native-dropdown-menu/3` — In a list; source `native/apps/example/src/pages/DropdownMenuPage.tsx` lines 62–86.
+- `native-editor/1` — Document; source `native/apps/example/src/pages/EditorPage.tsx` lines 40–54.
+- `native-editor/2` — Markdown; source `native/apps/example/src/pages/EditorPage.tsx` lines 56–58.
+- `native-editor/3` — Empty; source `native/apps/example/src/pages/EditorPage.tsx` lines 60–62.
+- `native-editor/4` — Plain and read only; source `native/apps/example/src/pages/EditorPage.tsx` lines 64–66.
+- `native-editor/5` — States; source `native/apps/example/src/pages/EditorPage.tsx` lines 68–71.
+- `native-file-upload/1` — Attachments; source `native/apps/example/src/pages/FileUploadPage.tsx` lines 52–65.
+- `native-file-upload/2` — Item states; source `native/apps/example/src/pages/FileUploadPage.tsx` lines 66–75.
+- `native-file-upload/3` — Validation; source `native/apps/example/src/pages/FileUploadPage.tsx` lines 76–82.
+- `native-file-upload/4` — Your own button; source `native/apps/example/src/pages/FileUploadPage.tsx` lines 83–88.
+- `native-file-upload/5` — Input; source `native/apps/example/src/pages/FileUploadPage.tsx` lines 89–95.
+- `native-flag/1` — Sizes; source `native/apps/example/src/pages/FlagPage.tsx` lines 14–17.
+- `native-flag/2` — Shape; source `native/apps/example/src/pages/FlagPage.tsx` lines 18–22.
+- `native-flag/3` — With words; source `native/apps/example/src/pages/FlagPage.tsx` lines 23–32.
+- `native-flag/4` — All codes; source `native/apps/example/src/pages/FlagPage.tsx` lines 33–37.
+- `native-flow/1` — Pipeline; source `native/apps/example/src/pages/FlowPage.tsx` lines 78–96.
+- `native-flow/2` — Connect; source `native/apps/example/src/pages/FlowPage.tsx` lines 98–109.
+- `native-flow/3` — Read only; source `native/apps/example/src/pages/FlowPage.tsx` lines 111–116.
+- `native-form/1` — With form state; source `native/apps/example/src/pages/FormPage.tsx` lines 102–104.
+- `native-form/2` — Without a form library; source `native/apps/example/src/pages/FormPage.tsx` lines 105–107.
+- `native-header/1` — Large title; source `native/apps/example/src/pages/HeaderPage.tsx` lines 74–74.
+- `native-header/2` — Rows that react; source `native/apps/example/src/pages/HeaderPage.tsx` lines 75–78.
+- `native-header/3` — Over a picture; source `native/apps/example/src/pages/HeaderPage.tsx` lines 79–89.
+- `native-header/4` — Still, with rows and fills; source `native/apps/example/src/pages/HeaderPage.tsx` lines 90–98.
+- `native-kbd/1` — Keys; source `native/apps/example/src/pages/KbdPage.tsx` lines 13–13.
+- `native-kbd/2` — Shortcuts; source `native/apps/example/src/pages/KbdPage.tsx` lines 14–20.
+- `native-kbd/3` — A known platform; source `native/apps/example/src/pages/KbdPage.tsx` lines 21–21.
+- `native-layout/1` — Row and Col; source `native/apps/example/src/pages/LayoutPage.tsx` lines 32–42.
+- `native-layout/2` — Row, flex; source `native/apps/example/src/pages/LayoutPage.tsx` lines 43–49.
+- `native-layout/3` — Grid; source `native/apps/example/src/pages/LayoutPage.tsx` lines 50–56.
+- `native-layout/4` — Stack and Cluster; source `native/apps/example/src/pages/LayoutPage.tsx` lines 57–69.
+- `native-layout/5` — Sidebar; source `native/apps/example/src/pages/LayoutPage.tsx` lines 70–74.
+- `native-layout/6` — Container and Center; source `native/apps/example/src/pages/LayoutPage.tsx` lines 75–81.
+- `native-layout/7` — Section; source `native/apps/example/src/pages/LayoutPage.tsx` lines 82–94.
+- `native-nav/1` — In a panel; source `native/apps/example/src/pages/NavPage.tsx` lines 56–61.
+- `native-nav/2` — Horizontal; source `native/apps/example/src/pages/NavPage.tsx` lines 62–80.
+- `native-nav/3` — Block variants; source `native/apps/example/src/pages/NavPage.tsx` lines 81–89.
+- `native-nav/4` — Marked variants; source `native/apps/example/src/pages/NavPage.tsx` lines 90–96.
+- `native-nav/5` — Sizes; source `native/apps/example/src/pages/NavPage.tsx` lines 97–102.
+- `native-number-input/1` — Booking; source `native/apps/example/src/pages/NumberInputPage.tsx` lines 19–23.
+- `native-number-input/2` — Drag to change; source `native/apps/example/src/pages/NumberInputPage.tsx` lines 24–28.
+- `native-number-input/3` — Steppers; source `native/apps/example/src/pages/NumberInputPage.tsx` lines 29–32.
+- `native-number-input/4` — Digits; source `native/apps/example/src/pages/NumberInputPage.tsx` lines 33–36.
+- `native-number-input/5` — Sizes; source `native/apps/example/src/pages/NumberInputPage.tsx` lines 37–41.
+- `native-number-input/6` — States; source `native/apps/example/src/pages/NumberInputPage.tsx` lines 42–50.
+- `native-pagination/1` — Orders; source `native/apps/example/src/pages/PaginationPage.tsx` lines 17–27.
+- `native-pagination/2` — Sizes; source `native/apps/example/src/pages/PaginationPage.tsx` lines 28–32.
+- `native-pagination/3` — Few pages, and words on the buttons; source `native/apps/example/src/pages/PaginationPage.tsx` lines 33–41.
+- `native-pagination/4` — Previous and next only; source `native/apps/example/src/pages/PaginationPage.tsx` lines 42–50.
+- `native-phone-input/1` — Contact; source `native/apps/example/src/pages/PhoneInputPage.tsx` lines 19–23.
+- `native-phone-input/2` — Some countries only; source `native/apps/example/src/pages/PhoneInputPage.tsx` lines 24–26.
+- `native-phone-input/3` — Sizes; source `native/apps/example/src/pages/PhoneInputPage.tsx` lines 27–31.
+- `native-phone-input/4` — States; source `native/apps/example/src/pages/PhoneInputPage.tsx` lines 32–37.
+- `native-popover/1` — Share a board; source `native/apps/example/src/pages/PopoverPage.tsx` lines 29–42.
+- `native-popover/2` — Sizes; source `native/apps/example/src/pages/PopoverPage.tsx` lines 43–45.
+- `native-popover/3` — Placement; source `native/apps/example/src/pages/PopoverPage.tsx` lines 46–49.
+- `native-popover/4` — Own anchor; source `native/apps/example/src/pages/PopoverPage.tsx` lines 50–58.
+- `native-popover/5` — Long content; source `native/apps/example/src/pages/PopoverPage.tsx` lines 59–64.
+- `native-progress/1` — Live value; source `native/apps/example/src/pages/ProgressPage.tsx` lines 14–22.
+- `native-progress/2` — Unknown length; source `native/apps/example/src/pages/ProgressPage.tsx` lines 23–26.
+- `native-progress/3` — Sizes; source `native/apps/example/src/pages/ProgressPage.tsx` lines 27–30.
+- `native-progress/4` — Colors; source `native/apps/example/src/pages/ProgressPage.tsx` lines 31–35.
+- `native-progress/5` — Striped and gradient; source `native/apps/example/src/pages/ProgressPage.tsx` lines 36–40.
+- `native-progress/6` — Pulse and glow; source `native/apps/example/src/pages/ProgressPage.tsx` lines 41–44.
+- `native-progress/7` — Own words; source `native/apps/example/src/pages/ProgressPage.tsx` lines 45–47.
+- `native-radio-group/1` — Segmented; source `native/apps/example/src/pages/RadioGroupPage.tsx` lines 17–29.
+- `native-radio-group/2` — Fields; source `native/apps/example/src/pages/RadioGroupPage.tsx` lines 30–41.
+- `native-radio-group/3` — Cards; source `native/apps/example/src/pages/RadioGroupPage.tsx` lines 42–53.
+- `native-radio-group/4` — Pills; source `native/apps/example/src/pages/RadioGroupPage.tsx` lines 54–60.
+- `native-scroll-area/1` — Edge fades; source `native/apps/example/src/pages/ScrollAreaPage.tsx` lines 25–25.
+- `native-scroll-area/2` — Arrows outside; source `native/apps/example/src/pages/ScrollAreaPage.tsx` lines 26–26.
+- `native-scroll-area/3` — Arrows inside; source `native/apps/example/src/pages/ScrollAreaPage.tsx` lines 27–27.
+- `native-scroll-area/4` — Panel that loads more; source `native/apps/example/src/pages/ScrollAreaPage.tsx` lines 28–33.
+- `native-scroll-area/5` — Marquee; source `native/apps/example/src/pages/ScrollAreaPage.tsx` lines 34–34.
+- `native-scroll-area/6` — Both directions; source `native/apps/example/src/pages/ScrollAreaPage.tsx` lines 35–41.
+- `native-segmented-control/1` — View switch; source `native/apps/example/src/pages/SegmentedControlPage.tsx` lines 20–27.
+- `native-segmented-control/2` — Full width; source `native/apps/example/src/pages/SegmentedControlPage.tsx` lines 28–35.
+- `native-segmented-control/3` — Sizes; source `native/apps/example/src/pages/SegmentedControlPage.tsx` lines 36–46.
+- `native-segmented-control/4` — States; source `native/apps/example/src/pages/SegmentedControlPage.tsx` lines 47–61.
+- `native-segmented-control/5` — Vertical; source `native/apps/example/src/pages/SegmentedControlPage.tsx` lines 62–68.
+- `native-separator/1` — Horizontal; source `native/apps/example/src/pages/SeparatorPage.tsx` lines 12–16.
+- `native-separator/2` — Vertical; source `native/apps/example/src/pages/SeparatorPage.tsx` lines 17–21.
+- `native-separator/3` — With words; source `native/apps/example/src/pages/SeparatorPage.tsx` lines 22–27.
+- `native-sidebar/1` — Phone: a drawer; source `native/apps/example/src/pages/SidebarPage.tsx` lines 79–81.
+- `native-sidebar/2` — Tablet: a column; source `native/apps/example/src/pages/SidebarPage.tsx` lines 82–84.
+- `native-sidebar/3` — At the end, on a muted fill; source `native/apps/example/src/pages/SidebarPage.tsx` lines 85–87.
+- `native-sidebar/4` — Drawer from the end; source `native/apps/example/src/pages/SidebarPage.tsx` lines 88–90.
+- `native-skeleton/1` — Shapes; source `native/apps/example/src/pages/SkeletonPage.tsx` lines 17–22.
+- `native-skeleton/2` — Swap; source `native/apps/example/src/pages/SkeletonPage.tsx` lines 23–41.
+- `native-slider/1` — Single; source `native/apps/example/src/pages/SliderPage.tsx` lines 17–23.
+- `native-slider/2` — Range; source `native/apps/example/src/pages/SliderPage.tsx` lines 24–30.
+- `native-slider/3` — Marks; source `native/apps/example/src/pages/SliderPage.tsx` lines 31–34.
+- `native-slider/4` — Vertical; source `native/apps/example/src/pages/SliderPage.tsx` lines 35–41.
+- `native-slider/5` — Disabled and inverted; source `native/apps/example/src/pages/SliderPage.tsx` lines 42–45.
+- `native-spinner/1` — {variant}; source `native/apps/example/src/pages/SpinnerPage.tsx` lines 17–17.
+- `native-spinner/2` — Colors; source `native/apps/example/src/pages/SpinnerPage.tsx` lines 19–19.
+- `native-spinner/3` — Speeds; source `native/apps/example/src/pages/SpinnerPage.tsx` lines 20–20.
+- `native-spinner/4` — With words; source `native/apps/example/src/pages/SpinnerPage.tsx` lines 21–28.
+- `native-switch/1` — Settings; source `native/apps/example/src/pages/SwitchPage.tsx` lines 15–27.
+- `native-switch/2` — Sizes; source `native/apps/example/src/pages/SwitchPage.tsx` lines 28–31.
+- `native-switch/3` — States; source `native/apps/example/src/pages/SwitchPage.tsx` lines 32–40.
+- `native-table/1` — Invoices; source `native/apps/example/src/pages/TablePage.tsx` lines 44–72.
+- `native-table/2` — Frames; source `native/apps/example/src/pages/TablePage.tsx` lines 73–73.
+- `native-table/3` — Rows; source `native/apps/example/src/pages/TablePage.tsx` lines 74–74.
+- `native-table/4` — Sizes; source `native/apps/example/src/pages/TablePage.tsx` lines 75–75.
+- `native-table/5` — Density; source `native/apps/example/src/pages/TablePage.tsx` lines 76–79.
+- `native-table/6` — Pinned header; source `native/apps/example/src/pages/TablePage.tsx` lines 80–90.
+- `native-table/7` — Long text; source `native/apps/example/src/pages/TablePage.tsx` lines 91–99.
+- `native-tabs/1` — Settings; source `native/apps/example/src/pages/TabsPage.tsx` lines 36–49.
+- `native-tabs/2` — Variants; source `native/apps/example/src/pages/TabsPage.tsx` lines 51–64.
+- `native-tabs/3` — Sizes; source `native/apps/example/src/pages/TabsPage.tsx` lines 66–78.
+- `native-tabs/4` — Full width; source `native/apps/example/src/pages/TabsPage.tsx` lines 80–88.
+- `native-tabs/5` — Scrolling list; source `native/apps/example/src/pages/TabsPage.tsx` lines 90–97.
+- `native-tabs/6` — Swipe the panel; source `native/apps/example/src/pages/TabsPage.tsx` lines 99–110.
+- `native-tabs/7` — Vertical; source `native/apps/example/src/pages/TabsPage.tsx` lines 112–127.
+- `native-tabs/8` — Without a travelling indicator; source `native/apps/example/src/pages/TabsPage.tsx` lines 129–137.
+- `native-toast/1` — Types; source `native/apps/example/src/pages/ToastPage.tsx` lines 16–24.
+- `native-toast/2` — Actions; source `native/apps/example/src/pages/ToastPage.tsx` lines 25–30.
+- `native-toast/3` — Promise; source `native/apps/example/src/pages/ToastPage.tsx` lines 31–36.
+- `native-toast/4` — Stack; source `native/apps/example/src/pages/ToastPage.tsx` lines 37–44.
+- `native-tree-view/1` — Pick one; source `native/apps/example/src/pages/TreeViewPage.tsx` lines 35–40.
+- `native-tree-view/2` — Pick several; source `native/apps/example/src/pages/TreeViewPage.tsx` lines 41–46.
+- `native-tree-view/3` — Only to look around; source `native/apps/example/src/pages/TreeViewPage.tsx` lines 47–52.
+- `native-visually-hidden/1` — Words behind a drawing; source `native/apps/example/src/pages/VisuallyHiddenPage.tsx` lines 12–24.
+
+MCP: `get_record({collection:"examples",id:"<example ID>"})`; then `read_source` for full page context. A section fragment may reference imports, state, helper components, assets, docs CSS or shared page scaffolding.

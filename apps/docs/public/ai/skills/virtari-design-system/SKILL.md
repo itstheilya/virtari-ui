@@ -7,12 +7,13 @@ description: Use when starting, implementing, or reviewing any UI in a Virtari p
 
 ## Pick the area first
 
-Interface gets made in 2 places. Each has its own rules and its own check, and work is not done until that check passes.
+Interface gets made in 3 places. Each has its own rules and its own check, and work is not done until that check passes.
 
 | You are working in | Start with | Done when |
 | --- | --- | --- |
 | React or plain web code | this skill, from "Discover before implementation" on | `virtari check` with no findings |
 | The Virtari design file (the canvas) | `virtari-design-file` | `design.audit` with no high finding, and no overlap |
+| React Native or Expo code | `virtari-react-native` | typecheck, tests and the native rules |
 
 Component names, variant names and values, token roles and the surface modes are the same everywhere, so a decision made in one area carries to the others. Never mix areas: no CSS variables in React Native, no hand-typed values on the canvas.
 

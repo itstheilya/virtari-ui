@@ -90,6 +90,54 @@
     "description": "Use when implementing or reviewing Virtari Motion, transitions and effects. Reusable duration/easing pairs with reduced-motion behavior and explicit effect roles."
   },
   {
+    "name": "virtari-foundation-native-accessibility",
+    "area": "react-native",
+    "kind": "foundation",
+    "description": "Use when implementing or reviewing Virtari Accessibility and right-to-left. Names, roles, states, targets, text scaling and mirrored layout."
+  },
+  {
+    "name": "virtari-foundation-native-design-rules",
+    "area": "react-native",
+    "kind": "foundation",
+    "description": "Use when implementing or reviewing Virtari Design rules, recipes and lookup tables. The loop, the recipes, every lookup table and the rules the checker enforces."
+  },
+  {
+    "name": "virtari-foundation-native-layout",
+    "area": "react-native",
+    "kind": "foundation",
+    "description": "Use when implementing or reviewing Virtari Layout, safe area and keyboard. Screens that neither overlap nor clip on any phone, with the keyboard open and text enlarged."
+  },
+  {
+    "name": "virtari-foundation-native-motion",
+    "area": "react-native",
+    "kind": "foundation",
+    "description": "Use when implementing or reviewing Virtari Motion. The named springs, fades, reduced motion and gestures."
+  },
+  {
+    "name": "virtari-foundation-native-spacing-size",
+    "area": "react-native",
+    "kind": "foundation",
+    "description": "Use when implementing or reviewing Virtari Spacing, size and shape. Relationship spacing, the space scale, the touch control ramp, radius roles and width roles."
+  },
+  {
+    "name": "virtari-foundation-native-surfaces-glass",
+    "area": "react-native",
+    "kind": "foundation",
+    "description": "Use when implementing or reviewing Virtari Surfaces, glass and elevation. The five surface modes, the Surface component, glass on each platform, shadows and layers."
+  },
+  {
+    "name": "virtari-foundation-native-theme-colors",
+    "area": "react-native",
+    "kind": "foundation",
+    "description": "Use when implementing or reviewing Virtari Theme, colors and brand. The provider, the semantic color roles in three schemes, and how to rebrand."
+  },
+  {
+    "name": "virtari-foundation-native-type",
+    "area": "react-native",
+    "kind": "foundation",
+    "description": "Use when implementing or reviewing Virtari Typography. Text and Heading steps, theme.type(), custom fonts and joined scripts."
+  },
+  {
     "name": "virtari-foundation-shape",
     "area": "react",
     "kind": "foundation",
@@ -130,6 +178,438 @@
     "area": "react",
     "kind": "foundation",
     "description": "Use when implementing or reviewing Virtari Typography, bidi and text alignment. Shared font, text-size and line-box roles without universal optical-offset assumptions."
+  },
+  {
+    "name": "virtari-native-accordion",
+    "area": "react-native",
+    "kind": "package",
+    "description": "Use when building, reviewing, or troubleshooting @virtari-packages/native-accordion in a React Native or Expo app. A group of rows that open in place, one at a time or several, and FAQAccordion for a list of questions."
+  },
+  {
+    "name": "virtari-native-alert",
+    "area": "react-native",
+    "kind": "package",
+    "description": "Use when building, reviewing, or troubleshooting @virtari-packages/native-alert in a React Native or Expo app. Message in the page about something that happened, in four severities."
+  },
+  {
+    "name": "virtari-native-alert-dialog",
+    "area": "react-native",
+    "kind": "package",
+    "description": "Use when building, reviewing, or troubleshooting @virtari-packages/native-alert-dialog in a React Native or Expo app. Confirmation that has to be answered, with action and cancel buttons in the right colors."
+  },
+  {
+    "name": "virtari-native-avatar",
+    "area": "react-native",
+    "kind": "package",
+    "description": "Use when building, reviewing, or troubleshooting @virtari-packages/native-avatar in a React Native or Expo app. Round picture of a person with initials as a fallback and stable identity colors."
+  },
+  {
+    "name": "virtari-native-badge",
+    "area": "react-native",
+    "kind": "package",
+    "description": "Use when building, reviewing, or troubleshooting @virtari-packages/native-badge in a React Native or Expo app. Short status, count, dot or removable tag with separate intent and appearance."
+  },
+  {
+    "name": "virtari-native-bottom-nav",
+    "area": "react-native",
+    "kind": "package",
+    "description": "Use when building, reviewing, or troubleshooting @virtari-packages/native-bottom-nav in a React Native or Expo app. The bar of three to five destinations at the bottom of a phone screen, with a mark that slides and can be dragged, badges, an action button and glass."
+  },
+  {
+    "name": "virtari-native-breadcrumb",
+    "area": "react-native",
+    "kind": "package",
+    "description": "Use when building, reviewing, or troubleshooting @virtari-packages/native-breadcrumb in a React Native or Expo app. Trail of links to the levels above the current screen, with a menu for the folded middle."
+  },
+  {
+    "name": "virtari-native-button",
+    "area": "react-native",
+    "kind": "package",
+    "description": "Use when building, reviewing, or troubleshooting @virtari-packages/native-button in a React Native or Expo app. Press action with intent colors, five variants, icon slots and a loading state."
+  },
+  {
+    "name": "virtari-native-button-group",
+    "area": "react-native",
+    "kind": "package",
+    "description": "Use when building, reviewing, or troubleshooting @virtari-packages/native-button-group in a React Native or Expo app. Related buttons in a row or column, separate or joined into one bar."
+  },
+  {
+    "name": "virtari-native-card",
+    "area": "react-native",
+    "kind": "package",
+    "description": "Use when building, reviewing, or troubleshooting @virtari-packages/native-card in a React Native or Expo app. Surface for one group of content, with header, content and footer sections and concentric nested corners."
+  },
+  {
+    "name": "virtari-native-carousel",
+    "area": "react-native",
+    "kind": "package",
+    "description": "Use when building, reviewing, or troubleshooting @virtari-packages/native-carousel in a React Native or Expo app. Slides that follow the finger and land on a spring, with dots, buttons, looping and autoplay that can be paused."
+  },
+  {
+    "name": "virtari-native-checkbox",
+    "area": "react-native",
+    "kind": "package",
+    "description": "Use when building, reviewing, or troubleshooting @virtari-packages/native-checkbox in a React Native or Expo app. Independent choices as bare boxes, labeled rows, cards and pills."
+  },
+  {
+    "name": "virtari-native-chip",
+    "area": "react-native",
+    "kind": "package",
+    "description": "Use when building, reviewing, or troubleshooting @virtari-packages/native-chip in a React Native or Expo app. Compact label for a person, filter or selection, with icon, label and remove parts."
+  },
+  {
+    "name": "virtari-native-code",
+    "area": "react-native",
+    "kind": "package",
+    "description": "Use when building, reviewing, or troubleshooting @virtari-packages/native-code in a React Native or Expo app. Inline code, read-only code blocks and a code editor built on a text input, highlighted by a small built-in tokenizer."
+  },
+  {
+    "name": "virtari-native-collapsible",
+    "area": "react-native",
+    "kind": "package",
+    "description": "Use when building, reviewing, or troubleshooting @virtari-packages/native-collapsible in a React Native or Expo app. One region that opens and closes in place, with a trigger that announces its state."
+  },
+  {
+    "name": "virtari-native-color-engine",
+    "area": "react-native",
+    "kind": "package",
+    "description": "Use when building, reviewing, or troubleshooting @virtari-packages/native-color-engine in a React Native or Expo app. OKLCH color scales, contrast checks and accent suggestions in plain JavaScript, and createBrand, which turns a brand color into theme overrides."
+  },
+  {
+    "name": "virtari-native-color-picker",
+    "area": "react-native",
+    "kind": "package",
+    "description": "Use when building, reviewing, or troubleshooting @virtari-packages/native-color-picker in a React Native or Expo app. Color and gradient editor with a draggable area, sliders, value fields and swatches."
+  },
+  {
+    "name": "virtari-native-command",
+    "area": "react-native",
+    "kind": "package",
+    "description": "Use when building, reviewing, or troubleshooting @virtari-packages/native-command in a React Native or Expo app. Command palette with fuzzy search, groups and keywords, in a bottom sheet or on the page."
+  },
+  {
+    "name": "virtari-native-copy-button",
+    "area": "react-native",
+    "kind": "package",
+    "description": "Use when building, reviewing, or troubleshooting @virtari-packages/native-copy-button in a React Native or Expo app. Copies text to the clipboard and shows the result in place."
+  },
+  {
+    "name": "virtari-native-core",
+    "area": "react-native",
+    "kind": "package",
+    "description": "Use when building, reviewing, or troubleshooting @virtari-packages/native-core in a React Native or Expo app. Provider, theme hooks, Surface, text plumbing, field context and the portal every overlay uses."
+  },
+  {
+    "name": "virtari-native-data-table",
+    "area": "react-native",
+    "kind": "package",
+    "description": "Use when building, reviewing, or troubleshooting @virtari-packages/native-data-table in a React Native or Expo app. Data table with sorting, search, filters, selection, paging, endless loading, resizing, cell editing, swipe actions and a card view."
+  },
+  {
+    "name": "virtari-native-date-picker",
+    "area": "react-native",
+    "kind": "package",
+    "description": "Use when building, reviewing, or troubleshooting @virtari-packages/native-date-picker in a React Native or Expo app. Calendar, range calendar, typed date and time fields, and date pickers that open in a bottom sheet, in any calendar system of @internationalized/date."
+  },
+  {
+    "name": "virtari-native-dialog",
+    "area": "react-native",
+    "kind": "package",
+    "description": "Use when building, reviewing, or troubleshooting @virtari-packages/native-dialog in a React Native or Expo app. Modal dialog that stays above the keyboard, with fixed header and footer, a scrolling body and a built-in close button."
+  },
+  {
+    "name": "virtari-native-drawer",
+    "area": "react-native",
+    "kind": "package",
+    "description": "Use when building, reviewing, or troubleshooting @virtari-packages/native-drawer in a React Native or Expo app. Panel from any edge that follows the finger, with snap points, a scrolling body that hands over to the drag, and keyboard avoidance."
+  },
+  {
+    "name": "virtari-native-dropdown-menu",
+    "area": "react-native",
+    "kind": "package",
+    "description": "Use when building, reviewing, or troubleshooting @virtari-packages/native-dropdown-menu in a React Native or Expo app. Menu of actions that grows out of its trigger, with submenus, checkbox and radio items, and slide-to-choose."
+  },
+  {
+    "name": "virtari-native-editor",
+    "area": "react-native",
+    "kind": "package",
+    "description": "Use when building, reviewing, or troubleshooting @virtari-packages/native-editor in a React Native or Expo app. A block editor made of native text inputs: paragraphs, headings, lists, to-dos, quotes, code, dividers and images, inline marks stored as ranges, a formatting bar above the keyboard, and Markdown in and out."
+  },
+  {
+    "name": "virtari-native-empty-state",
+    "area": "react-native",
+    "kind": "package",
+    "description": "Use when building, reviewing, or troubleshooting @virtari-packages/native-empty-state in a React Native or Expo app. What to show when there is nothing: a picture, a reason and a next step."
+  },
+  {
+    "name": "virtari-native-fieldset",
+    "area": "react-native",
+    "kind": "package",
+    "description": "Use when building, reviewing, or troubleshooting @virtari-packages/native-fieldset in a React Native or Expo app. Field wires a label, helper text, error and counter to the control inside it; Fieldset groups fields under a legend."
+  },
+  {
+    "name": "virtari-native-file-upload",
+    "area": "react-native",
+    "kind": "package",
+    "description": "Use when building, reviewing, or troubleshooting @virtari-packages/native-file-upload in a React Native or Expo app. File picking with limits, validation messages and a list with thumbnails, progress, retry and remove."
+  },
+  {
+    "name": "virtari-native-flag",
+    "area": "react-native",
+    "kind": "package",
+    "description": "Use when building, reviewing, or troubleshooting @virtari-packages/native-flag in a React Native or Expo app. Country and region flags at one size and shape. They use the device's own flag emoji, so more than 250 flags add almost nothing to the app."
+  },
+  {
+    "name": "virtari-native-flow",
+    "area": "react-native",
+    "kind": "package",
+    "description": "Use when building, reviewing, or troubleshooting @virtari-packages/native-flow in a React Native or Expo app. A node canvas that pans and pinches, with nodes a finger can drag, SVG edges, handles, controls, a mini map, a layered layout helper and persistence."
+  },
+  {
+    "name": "virtari-native-form",
+    "area": "react-native",
+    "kind": "package",
+    "description": "Use when building, reviewing, or troubleshooting @virtari-packages/native-form in a React Native or Expo app. Form scope with next-field and submit behaviour, plus FormField, FormItem, FormLabel, FormControl, FormDescription and FormMessage."
+  },
+  {
+    "name": "virtari-native-glass",
+    "area": "react-native",
+    "kind": "package",
+    "description": "Use when building, reviewing, or troubleshooting @virtari-packages/native-glass in a React Native or Expo app. The glass material for VirtariProvider, drawn by the system on iOS 26 and by a blur elsewhere."
+  },
+  {
+    "name": "virtari-native-header",
+    "area": "react-native",
+    "kind": "package",
+    "description": "Use when building, reviewing, or troubleshooting @virtari-packages/native-header in a React Native or Expo app. App bar with rows for actions, titles and filters, a large title that collapses on scroll, and rows that hide or stay."
+  },
+  {
+    "name": "virtari-native-icons",
+    "area": "react-native",
+    "kind": "package",
+    "description": "Use when building, reviewing, or troubleshooting @virtari-packages/native-icons in a React Native or Expo app. Icon wrapper that takes any Tabler icon and follows the control it sits in."
+  },
+  {
+    "name": "virtari-native-input",
+    "area": "react-native",
+    "kind": "package",
+    "description": "Use when building, reviewing, or troubleshooting @virtari-packages/native-input in a React Native or Expo app. Single-line text field with icons, addons, a clear button, password reveal and a password strength meter."
+  },
+  {
+    "name": "virtari-native-kbd",
+    "area": "react-native",
+    "kind": "package",
+    "description": "Use when building, reviewing, or troubleshooting @virtari-packages/native-kbd in a React Native or Expo app. Keycaps and shortcuts, for tablets and phones with a keyboard attached."
+  },
+  {
+    "name": "virtari-native-label",
+    "area": "react-native",
+    "kind": "package",
+    "description": "Use when building, reviewing, or troubleshooting @virtari-packages/native-label in a React Native or Expo app. Text that names a control, with a required marker and press-to-focus."
+  },
+  {
+    "name": "virtari-native-language-picker",
+    "area": "react-native",
+    "kind": "package",
+    "description": "Use when building, reviewing, or troubleshooting @virtari-packages/native-language-picker in a React Native or Expo app. Language choice in a sheet with search, from a catalog of about 240 languages and regional variants, with names in English, Persian, Arabic and the language itself."
+  },
+  {
+    "name": "virtari-native-layout",
+    "area": "react-native",
+    "kind": "package",
+    "description": "Use when building, reviewing, or troubleshooting @virtari-packages/native-layout in a React Native or Expo app. Page and flow primitives: Section, Main, Row, Col, Container, Stack, Cluster, Grid, Sidebar and Center."
+  },
+  {
+    "name": "virtari-native-nav",
+    "area": "react-native",
+    "kind": "package",
+    "description": "Use when building, reviewing, or troubleshooting @virtari-packages/native-nav in a React Native or Expo app. Navigation landmark with links, groups, badges and submenus that unfold in place, open as a popover, or shrink to an icon rail."
+  },
+  {
+    "name": "virtari-native-number-input",
+    "area": "react-native",
+    "kind": "package",
+    "description": "Use when building, reviewing, or troubleshooting @virtari-packages/native-number-input in a React Native or Expo app. Number field with plus and minus buttons that repeat while held, optional sideways drag, limits and local digits."
+  },
+  {
+    "name": "virtari-native-otp-input",
+    "area": "react-native",
+    "kind": "package",
+    "description": "Use when building, reviewing, or troubleshooting @virtari-packages/native-otp-input in a React Native or Expo app. One-time code entry: one real text field under a row of cells, with SMS autofill, paste, and refused and accepted states."
+  },
+  {
+    "name": "virtari-native-pagination",
+    "area": "react-native",
+    "kind": "package",
+    "description": "Use when building, reviewing, or troubleshooting @virtari-packages/native-pagination in a React Native or Expo app. Page controls for a list or table: previous and next, page numbers with a highlight that can be dragged, a range, and rows per page."
+  },
+  {
+    "name": "virtari-native-phone-input",
+    "area": "react-native",
+    "kind": "package",
+    "description": "Use when building, reviewing, or troubleshooting @virtari-packages/native-phone-input in a React Native or Expo app. Phone number field with a searchable country sheet, formatting while typing and an E.164 result."
+  },
+  {
+    "name": "virtari-native-popover",
+    "area": "react-native",
+    "kind": "package",
+    "description": "Use when building, reviewing, or troubleshooting @virtari-packages/native-popover in a React Native or Expo app. Small interactive panel that grows out of its trigger and stays on screen."
+  },
+  {
+    "name": "virtari-native-primitives",
+    "area": "react-native",
+    "kind": "package",
+    "description": "Use when building, reviewing, or troubleshooting @virtari-packages/native-primitives in a React Native or Expo app. Behaviour without a look of its own: Pressable, Overlay, presence, anchoring, Collapse, FieldFrame and the draggable selection."
+  },
+  {
+    "name": "virtari-native-progress",
+    "area": "react-native",
+    "kind": "package",
+    "description": "Use when building, reviewing, or troubleshooting @virtari-packages/native-progress in a React Native or Expo app. How much is done, as a bar or a ring, or that work goes on when the amount is unknown."
+  },
+  {
+    "name": "virtari-native-radio-group",
+    "area": "react-native",
+    "kind": "package",
+    "description": "Use when building, reviewing, or troubleshooting @virtari-packages/native-radio-group in a React Native or Expo app. One choice out of a few, as radios, cards, pills or a segmented bar with a draggable tile."
+  },
+  {
+    "name": "virtari-native-scroll-area",
+    "area": "react-native",
+    "kind": "package",
+    "description": "Use when building, reviewing, or troubleshooting @virtari-packages/native-scroll-area in a React Native or Expo app. A scrolling region with edge fades, arrow buttons, an end-reached callback, or a marquee that can be dragged and paused."
+  },
+  {
+    "name": "virtari-native-segmented-control",
+    "area": "react-native",
+    "kind": "package",
+    "description": "Use when building, reviewing, or troubleshooting @virtari-packages/native-segmented-control in a React Native or Expo app. One choice out of two to five, all visible, on a track whose tile can be dragged."
+  },
+  {
+    "name": "virtari-native-select",
+    "area": "react-native",
+    "kind": "package",
+    "description": "Use when building, reviewing, or troubleshooting @virtari-packages/native-select in a React Native or Expo app. Select for one value, Combobox for search and several values, and SelectField for a label, help and error. Short lists open as a menu, long ones as a sheet with search."
+  },
+  {
+    "name": "virtari-native-separator",
+    "area": "react-native",
+    "kind": "package",
+    "description": "Use when building, reviewing, or troubleshooting @virtari-packages/native-separator in a React Native or Expo app. Thin line between regions, horizontal or vertical, with optional words in the middle."
+  },
+  {
+    "name": "virtari-native-sidebar",
+    "area": "react-native",
+    "kind": "package",
+    "description": "Use when building, reviewing, or troubleshooting @virtari-packages/native-sidebar in a React Native or Expo app. Side navigation that is a drawer following the finger on phones and a column that folds into an icon rail on tablets."
+  },
+  {
+    "name": "virtari-native-skeleton",
+    "area": "react-native",
+    "kind": "package",
+    "description": "Use when building, reviewing, or troubleshooting @virtari-packages/native-skeleton in a React Native or Expo app. Placeholder shapes while content loads, and a crossfade to the real content."
+  },
+  {
+    "name": "virtari-native-slider",
+    "area": "react-native",
+    "kind": "package",
+    "description": "Use when building, reviewing, or troubleshooting @virtari-packages/native-slider in a React Native or Expo app. Picks a number or a range by dragging, with marks, a value bubble and a vertical layout."
+  },
+  {
+    "name": "virtari-native-spinner",
+    "area": "react-native",
+    "kind": "package",
+    "description": "Use when building, reviewing, or troubleshooting @virtari-packages/native-spinner in a React Native or Expo app. Activity of unknown length in six shapes, five sizes and three speeds."
+  },
+  {
+    "name": "virtari-native-stepper",
+    "area": "react-native",
+    "kind": "package",
+    "description": "Use when building, reviewing, or troubleshooting @virtari-packages/native-stepper in a React Native or Expo app. Progress through a few numbered steps, across or down, with a status every step says aloud."
+  },
+  {
+    "name": "virtari-native-switch",
+    "area": "react-native",
+    "kind": "package",
+    "description": "Use when building, reviewing, or troubleshooting @virtari-packages/native-switch in a React Native or Expo app. An on or off setting that takes effect at once, tapped or dragged."
+  },
+  {
+    "name": "virtari-native-table",
+    "area": "react-native",
+    "kind": "package",
+    "description": "Use when building, reviewing, or troubleshooting @virtari-packages/native-table in a React Native or Expo app. Table parts for small, hand-written tables, with measured columns, sideways scrolling, pinned columns, density, striping and selected rows."
+  },
+  {
+    "name": "virtari-native-tabs",
+    "area": "react-native",
+    "kind": "package",
+    "description": "Use when building, reviewing, or troubleshooting @virtari-packages/native-tabs in a React Native or Expo app. Tabs with nine looks, an indicator that travels on a spring and can be dragged, a list that scrolls, and panels that swipe."
+  },
+  {
+    "name": "virtari-native-tag-input",
+    "area": "react-native",
+    "kind": "package",
+    "description": "Use when building, reviewing, or troubleshooting @virtari-packages/native-tag-input in a React Native or Expo app. Text field that turns words into removable tags, with paste, validation and spoken feedback."
+  },
+  {
+    "name": "virtari-native-text",
+    "area": "react-native",
+    "kind": "package",
+    "description": "Use when building, reviewing, or troubleshooting @virtari-packages/native-text in a React Native or Expo app. Text and Heading with the Virtari type scale, tones and direction-aware alignment."
+  },
+  {
+    "name": "virtari-native-textarea",
+    "area": "react-native",
+    "kind": "package",
+    "description": "Use when building, reviewing, or troubleshooting @virtari-packages/native-textarea in a React Native or Expo app. Multi-line text field that grows with its text between minRows and maxRows."
+  },
+  {
+    "name": "virtari-native-timeline",
+    "area": "react-native",
+    "kind": "package",
+    "description": "Use when building, reviewing, or troubleshooting @virtari-packages/native-timeline in a React Native or Expo app. Events in order along a line, vertical or horizontal, with status marks, cards, badges and times."
+  },
+  {
+    "name": "virtari-native-toast",
+    "area": "react-native",
+    "kind": "package",
+    "description": "Use when building, reviewing, or troubleshooting @virtari-packages/native-toast in a React Native or Expo app. Short messages above the app that can be swiped away, stacked, updated by a promise and answered with an action."
+  },
+  {
+    "name": "virtari-native-toggle",
+    "area": "react-native",
+    "kind": "package",
+    "description": "Use when building, reviewing, or troubleshooting @virtari-packages/native-toggle in a React Native or Expo app. A button that stays pressed, such as Bold or Favorite."
+  },
+  {
+    "name": "virtari-native-tokens",
+    "area": "react-native",
+    "kind": "package",
+    "description": "Use when building, reviewing, or troubleshooting @virtari-packages/native-tokens in a React Native or Expo app. The Virtari theme for React Native: color roles, spacing, sizes, radii, type, shadows, layers and spring laws, resolved from the web tokens."
+  },
+  {
+    "name": "virtari-native-tooltip",
+    "area": "react-native",
+    "kind": "package",
+    "description": "Use when building, reviewing, or troubleshooting @virtari-packages/native-tooltip in a React Native or Expo app. Short extra words about a control: hold it, hover it or focus it."
+  },
+  {
+    "name": "virtari-native-tree-view",
+    "area": "react-native",
+    "kind": "package",
+    "description": "Use when building, reviewing, or troubleshooting @virtari-packages/native-tree-view in a React Native or Expo app. Nested rows that unfold in place, with optional single or multiple selection."
+  },
+  {
+    "name": "virtari-native-utils",
+    "area": "react-native",
+    "kind": "package",
+    "description": "Use when building, reviewing, or troubleshooting @virtari-packages/native-utils in a React Native or Expo app. Springs, fades and the small hooks every Virtari Native component is built with."
+  },
+  {
+    "name": "virtari-native-visually-hidden",
+    "area": "react-native",
+    "kind": "package",
+    "description": "Use when building, reviewing, or troubleshooting @virtari-packages/native-visually-hidden in a React Native or Expo app. Text that a screen reader speaks and nobody sees."
   },
   {
     "name": "virtari-primitives",
@@ -358,6 +838,24 @@
     "area": "react",
     "kind": "package",
     "description": "Use when building, reviewing, or troubleshooting @virtari-packages/react-layout. Semantic page regions and composable Stack, Cluster, Grid, split Sidebar and Center arrangements."
+  },
+  {
+    "name": "virtari-react-native",
+    "area": "react-native",
+    "kind": "workflow",
+    "description": "Use when building, changing or reviewing a React Native or Expo interface with Virtari Native; covers the provider, reading every value from the theme, the web-to-native name map, surfaces and glass, motion, discovery of native packages and the checks that must pass."
+  },
+  {
+    "name": "virtari-react-native-review",
+    "area": "react-native",
+    "kind": "workflow",
+    "description": "Use when reviewing, auditing or repairing React Native or Expo interface built with Virtari Native, or when components overlap, clip, ignore dark mode, break in right-to-left or feel wrong under the finger; a search list for the mistakes plus the checks that need a running app."
+  },
+  {
+    "name": "virtari-react-native-screens",
+    "area": "react-native",
+    "kind": "workflow",
+    "description": "Use when building a whole screen in a React Native or Expo app with Virtari Native, such as a list, a form, a settings screen, a detail screen or a tab layout; gives the screen skeleton, spacing by relationship, safe areas, keyboard and scrolling rules that keep content from overlapping."
   },
   {
     "name": "virtari-react-nav",
