@@ -5,6 +5,7 @@
       "id": "charts-core",
       "name": "@virtari-packages/charts-core",
       "version": "0.0.0",
+      "platform": "web",
       "category": "tooling",
       "description": "Chart types, number formats, springs, mark sizes and path geometry shared by the web and React Native charts, without DOM or React.",
       "exports": {
@@ -6071,6 +6072,7 @@
       "id": "react-charts",
       "name": "@virtari-packages/react-charts",
       "version": "0.0.0",
+      "platform": "react",
       "category": "display",
       "description": "Draw 19 animated, accessible chart types on Recharts with one shared legend, tooltip, headline card, table view and color order.",
       "exports": {
@@ -200264,8 +200266,8 @@
     },
     {
       "id": "native/packages/native-color-engine/src/brand.ts",
-      "sha256": "9abc0d560fe83bfe0740db3f1f322a9df9289a6c110db31340e862ef2d590195",
-      "bytes": 5996,
+      "sha256": "1bf500b393a5e4090dc6d7ded0965b56489cdfe948300a8878555f0fbb481d1d",
+      "bytes": 6116,
       "kind": "ts"
     },
     {
@@ -202562,8 +202564,8 @@
     },
     {
       "id": "native/packages/native-tokens/src/generated.ts",
-      "sha256": "3e71b97a86296915d67ba5f81642a28bd1c6f1d5e3b312d81a7c1aa15f8f319b",
-      "bytes": 55301,
+      "sha256": "b2ff11fca72c6f182803ba593f15f8591afc6f7495f87825ea30cfb25fd79c13",
+      "bytes": 56461,
       "kind": "ts"
     },
     {
@@ -202691,6 +202693,48 @@
       "sha256": "394e4379328c1655fe11a0f15ab44e4c2dea258173b85957c3841f1967bd4190",
       "bytes": 75074,
       "kind": "mjs"
+    },
+    {
+      "id": "packages/charts-core/package.json",
+      "sha256": "409f061657c6782fdd066188c1db2227755e807bc2c0f22a54cdecfb8a3d4799",
+      "bytes": 1321,
+      "kind": "json"
+    },
+    {
+      "id": "packages/charts-core/src/describe.ts",
+      "sha256": "4050a3b22025eaacb97ed454ef0a5ceda7c4c7ba622f617773864ca7d64f0141",
+      "bytes": 1015,
+      "kind": "ts"
+    },
+    {
+      "id": "packages/charts-core/src/format.ts",
+      "sha256": "d30b8775f973292abcca7e17aeeeedb60ad5b3f4778ebaa21ac4f72dc9629a18",
+      "bytes": 1499,
+      "kind": "ts"
+    },
+    {
+      "id": "packages/charts-core/src/geometry.ts",
+      "sha256": "734e3b3fa3a98c93b7e0c4667fa957ed257986f6be12709ec9e3a4af4b0ef20d",
+      "bytes": 6082,
+      "kind": "ts"
+    },
+    {
+      "id": "packages/charts-core/src/index.ts",
+      "sha256": "f87e548ab25f554b2287802ff52f21298c01cefcd39f4386d4ba5fd6aff46604",
+      "bytes": 133,
+      "kind": "ts"
+    },
+    {
+      "id": "packages/charts-core/src/motion.ts",
+      "sha256": "2422c0435d3e01730b2b8e48c277f23be885e3da2ef564a91cc33d780d2c4aaf",
+      "bytes": 1576,
+      "kind": "ts"
+    },
+    {
+      "id": "packages/charts-core/src/types.ts",
+      "sha256": "5e8f6be6844f1fe1534d43285f57a5fbe1ee8ebd572c9ff17a2cc8fbd56c865d",
+      "bytes": 1083,
+      "kind": "ts"
     },
     {
       "id": "packages/cli/bin/virtari.mjs",
@@ -267351,13 +267395,237 @@
   ],
   "charts": [
     {
+      "id": "charts-core/CHART_MOTION",
+      "kind": "component",
+      "name": "CHART_MOTION",
+      "packageId": "charts-core",
+      "platform": "web",
+      "entrypoint": "@virtari-packages/charts-core",
+      "sourceId": "packages/charts-core/src/motion.ts"
+    },
+    {
+      "id": "charts-core/CHART_MARKS",
+      "kind": "component",
+      "name": "CHART_MARKS",
+      "packageId": "charts-core",
+      "platform": "web",
+      "entrypoint": "@virtari-packages/charts-core",
+      "sourceId": "packages/charts-core/src/geometry.ts"
+    },
+    {
+      "id": "react-charts/LineChart",
+      "kind": "component",
+      "name": "LineChart",
+      "packageId": "react-charts",
+      "platform": "react",
+      "entrypoint": "@virtari-packages/react-charts",
+      "sourceId": "packages/react-charts/src/index.ts"
+    },
+    {
+      "id": "react-charts/AreaChart",
+      "kind": "component",
+      "name": "AreaChart",
+      "packageId": "react-charts",
+      "platform": "react",
+      "entrypoint": "@virtari-packages/react-charts",
+      "sourceId": "packages/react-charts/src/index.ts"
+    },
+    {
+      "id": "react-charts/BarChart",
+      "kind": "component",
+      "name": "BarChart",
+      "packageId": "react-charts",
+      "platform": "react",
+      "entrypoint": "@virtari-packages/react-charts",
+      "sourceId": "packages/react-charts/src/index.ts"
+    },
+    {
+      "id": "react-charts/RangeChart",
+      "kind": "component",
+      "name": "RangeChart",
+      "packageId": "react-charts",
+      "platform": "react",
+      "entrypoint": "@virtari-packages/react-charts",
+      "sourceId": "packages/react-charts/src/index.ts"
+    },
+    {
+      "id": "react-charts/WaterfallChart",
+      "kind": "component",
+      "name": "WaterfallChart",
+      "packageId": "react-charts",
+      "platform": "react",
+      "entrypoint": "@virtari-packages/react-charts",
+      "sourceId": "packages/react-charts/src/index.ts"
+    },
+    {
+      "id": "react-charts/CandlestickChart",
+      "kind": "component",
+      "name": "CandlestickChart",
+      "packageId": "react-charts",
+      "platform": "react",
+      "entrypoint": "@virtari-packages/react-charts",
+      "sourceId": "packages/react-charts/src/index.ts"
+    },
+    {
+      "id": "react-charts/ScatterChart",
+      "kind": "component",
+      "name": "ScatterChart",
+      "packageId": "react-charts",
+      "platform": "react",
+      "entrypoint": "@virtari-packages/react-charts",
+      "sourceId": "packages/react-charts/src/index.ts"
+    },
+    {
+      "id": "react-charts/LiveChart",
+      "kind": "component",
+      "name": "LiveChart",
+      "packageId": "react-charts",
+      "platform": "react",
+      "entrypoint": "@virtari-packages/react-charts",
+      "sourceId": "packages/react-charts/src/index.ts"
+    },
+    {
+      "id": "react-charts/Sparkline",
+      "kind": "component",
+      "name": "Sparkline",
+      "packageId": "react-charts",
+      "platform": "react",
+      "entrypoint": "@virtari-packages/react-charts",
+      "sourceId": "packages/react-charts/src/index.ts"
+    },
+    {
+      "id": "react-charts/DonutChart",
+      "kind": "component",
+      "name": "DonutChart",
+      "packageId": "react-charts",
+      "platform": "react",
+      "entrypoint": "@virtari-packages/react-charts",
+      "sourceId": "packages/react-charts/src/index.ts"
+    },
+    {
+      "id": "react-charts/RingChart",
+      "kind": "component",
+      "name": "RingChart",
+      "packageId": "react-charts",
+      "platform": "react",
+      "entrypoint": "@virtari-packages/react-charts",
+      "sourceId": "packages/react-charts/src/index.ts"
+    },
+    {
+      "id": "react-charts/GaugeChart",
+      "kind": "component",
+      "name": "GaugeChart",
+      "packageId": "react-charts",
+      "platform": "react",
+      "entrypoint": "@virtari-packages/react-charts",
+      "sourceId": "packages/react-charts/src/index.ts"
+    },
+    {
+      "id": "react-charts/RadarChart",
+      "kind": "component",
+      "name": "RadarChart",
+      "packageId": "react-charts",
+      "platform": "react",
+      "entrypoint": "@virtari-packages/react-charts",
+      "sourceId": "packages/react-charts/src/index.ts"
+    },
+    {
+      "id": "react-charts/FunnelChart",
+      "kind": "component",
+      "name": "FunnelChart",
+      "packageId": "react-charts",
+      "platform": "react",
+      "entrypoint": "@virtari-packages/react-charts",
+      "sourceId": "packages/react-charts/src/index.ts"
+    },
+    {
+      "id": "react-charts/SankeyChart",
+      "kind": "component",
+      "name": "SankeyChart",
+      "packageId": "react-charts",
+      "platform": "react",
+      "entrypoint": "@virtari-packages/react-charts",
+      "sourceId": "packages/react-charts/src/index.ts"
+    },
+    {
+      "id": "react-charts/TreemapChart",
+      "kind": "component",
+      "name": "TreemapChart",
+      "packageId": "react-charts",
+      "platform": "react",
+      "entrypoint": "@virtari-packages/react-charts",
+      "sourceId": "packages/react-charts/src/index.ts"
+    },
+    {
+      "id": "react-charts/HeatmapChart",
+      "kind": "component",
+      "name": "HeatmapChart",
+      "packageId": "react-charts",
+      "platform": "react",
+      "entrypoint": "@virtari-packages/react-charts",
+      "sourceId": "packages/react-charts/src/index.ts"
+    },
+    {
+      "id": "react-charts/StatusChart",
+      "kind": "component",
+      "name": "StatusChart",
+      "packageId": "react-charts",
+      "platform": "react",
+      "entrypoint": "@virtari-packages/react-charts",
+      "sourceId": "packages/react-charts/src/index.ts"
+    },
+    {
+      "id": "react-charts/RankChart",
+      "kind": "component",
+      "name": "RankChart",
+      "packageId": "react-charts",
+      "platform": "react",
+      "entrypoint": "@virtari-packages/react-charts",
+      "sourceId": "packages/react-charts/src/index.ts"
+    },
+    {
+      "id": "react-charts/ChartCard",
+      "kind": "component",
+      "name": "ChartCard",
+      "packageId": "react-charts",
+      "platform": "react",
+      "entrypoint": "@virtari-packages/react-charts",
+      "sourceId": "packages/react-charts/src/index.ts"
+    },
+    {
+      "id": "react-charts/ChartValue",
+      "kind": "component",
+      "name": "ChartValue",
+      "packageId": "react-charts",
+      "platform": "react",
+      "entrypoint": "@virtari-packages/react-charts",
+      "sourceId": "packages/react-charts/src/index.ts"
+    },
+    {
+      "id": "react-charts/ChartDelta",
+      "kind": "component",
+      "name": "ChartDelta",
+      "packageId": "react-charts",
+      "platform": "react",
+      "entrypoint": "@virtari-packages/react-charts",
+      "sourceId": "packages/react-charts/src/index.ts"
+    },
+    {
       "id": "--vds-color-chart-1",
       "kind": "color",
       "name": "--vds-color-chart-1",
       "value": "var(--vds-color-primary-9)",
-      "scopedValues": [],
+      "scopedValues": [
+        {
+          "selector": "[data-theme=\"dark\"],\n  [data-theme=\"dark-oled\"]",
+          "conditions": [
+            "@layer tokens"
+          ],
+          "value": "var(--vds-color-primary-10)"
+        }
+      ],
       "sourceId": "packages/tokens/src/colors/semantic/data-viz.css",
-      "line": 24
+      "line": 18
     },
     {
       "id": "--vds-color-chart-1-muted",
@@ -267366,7 +267634,7 @@
       "value": "color-mix(in oklch, var(--vds-color-chart-1) 30%, transparent)",
       "scopedValues": [],
       "sourceId": "packages/tokens/src/colors/semantic/data-viz.css",
-      "line": 47
+      "line": 64
     },
     {
       "id": "--vds-color-chart-1-strong",
@@ -267383,16 +267651,24 @@
         }
       ],
       "sourceId": "packages/tokens/src/colors/semantic/data-viz.css",
-      "line": 57
+      "line": 74
     },
     {
       "id": "--vds-color-chart-2",
       "kind": "color",
       "name": "--vds-color-chart-2",
-      "value": "var(--vds-color-success-9)",
-      "scopedValues": [],
+      "value": "oklch(0.617 0.110 181)",
+      "scopedValues": [
+        {
+          "selector": "[data-theme=\"dark\"],\n  [data-theme=\"dark-oled\"]",
+          "conditions": [
+            "@layer tokens"
+          ],
+          "value": "oklch(0.700 0.134 171)"
+        }
+      ],
       "sourceId": "packages/tokens/src/colors/semantic/data-viz.css",
-      "line": 25
+      "line": 19
     },
     {
       "id": "--vds-color-chart-2-muted",
@@ -267401,7 +267677,7 @@
       "value": "color-mix(in oklch, var(--vds-color-chart-2) 30%, transparent)",
       "scopedValues": [],
       "sourceId": "packages/tokens/src/colors/semantic/data-viz.css",
-      "line": 48
+      "line": 65
     },
     {
       "id": "--vds-color-chart-2-strong",
@@ -267418,16 +267694,24 @@
         }
       ],
       "sourceId": "packages/tokens/src/colors/semantic/data-viz.css",
-      "line": 58
+      "line": 75
     },
     {
       "id": "--vds-color-chart-3",
       "kind": "color",
       "name": "--vds-color-chart-3",
-      "value": "var(--vds-color-accent-9)",
-      "scopedValues": [],
+      "value": "oklch(0.601 0.174 44)",
+      "scopedValues": [
+        {
+          "selector": "[data-theme=\"dark\"],\n  [data-theme=\"dark-oled\"]",
+          "conditions": [
+            "@layer tokens"
+          ],
+          "value": "oklch(0.700 0.174 54)"
+        }
+      ],
       "sourceId": "packages/tokens/src/colors/semantic/data-viz.css",
-      "line": 26
+      "line": 20
     },
     {
       "id": "--vds-color-chart-3-muted",
@@ -267436,7 +267720,7 @@
       "value": "color-mix(in oklch, var(--vds-color-chart-3) 30%, transparent)",
       "scopedValues": [],
       "sourceId": "packages/tokens/src/colors/semantic/data-viz.css",
-      "line": 49
+      "line": 66
     },
     {
       "id": "--vds-color-chart-3-strong",
@@ -267453,24 +267737,24 @@
         }
       ],
       "sourceId": "packages/tokens/src/colors/semantic/data-viz.css",
-      "line": 59
+      "line": 76
     },
     {
       "id": "--vds-color-chart-4",
       "kind": "color",
       "name": "--vds-color-chart-4",
-      "value": "oklch(0.560 0.185 300)",
+      "value": "oklch(0.500 0.210 345)",
       "scopedValues": [
         {
           "selector": "[data-theme=\"dark\"],\n  [data-theme=\"dark-oled\"]",
           "conditions": [
             "@layer tokens"
           ],
-          "value": "oklch(0.640 0.180 300)"
+          "value": "oklch(0.576 0.210 353)"
         }
       ],
       "sourceId": "packages/tokens/src/colors/semantic/data-viz.css",
-      "line": 31
+      "line": 21
     },
     {
       "id": "--vds-color-chart-4-muted",
@@ -267479,7 +267763,7 @@
       "value": "color-mix(in oklch, var(--vds-color-chart-4) 30%, transparent)",
       "scopedValues": [],
       "sourceId": "packages/tokens/src/colors/semantic/data-viz.css",
-      "line": 50
+      "line": 67
     },
     {
       "id": "--vds-color-chart-4-strong",
@@ -267496,16 +267780,24 @@
         }
       ],
       "sourceId": "packages/tokens/src/colors/semantic/data-viz.css",
-      "line": 60
+      "line": 77
     },
     {
       "id": "--vds-color-chart-5",
       "kind": "color",
       "name": "--vds-color-chart-5",
-      "value": "var(--vds-color-info-9)",
-      "scopedValues": [],
+      "value": "oklch(0.616 0.134 238)",
+      "scopedValues": [
+        {
+          "selector": "[data-theme=\"dark\"],\n  [data-theme=\"dark-oled\"]",
+          "conditions": [
+            "@layer tokens"
+          ],
+          "value": "oklch(0.700 0.130 225)"
+        }
+      ],
       "sourceId": "packages/tokens/src/colors/semantic/data-viz.css",
-      "line": 27
+      "line": 22
     },
     {
       "id": "--vds-color-chart-5-muted",
@@ -267514,7 +267806,7 @@
       "value": "color-mix(in oklch, var(--vds-color-chart-5) 30%, transparent)",
       "scopedValues": [],
       "sourceId": "packages/tokens/src/colors/semantic/data-viz.css",
-      "line": 51
+      "line": 68
     },
     {
       "id": "--vds-color-chart-5-strong",
@@ -267531,16 +267823,24 @@
         }
       ],
       "sourceId": "packages/tokens/src/colors/semantic/data-viz.css",
-      "line": 61
+      "line": 78
     },
     {
       "id": "--vds-color-chart-6",
       "kind": "color",
       "name": "--vds-color-chart-6",
-      "value": "var(--vds-color-danger-9)",
-      "scopedValues": [],
+      "value": "oklch(0.655 0.134 79)",
+      "scopedValues": [
+        {
+          "selector": "[data-theme=\"dark\"],\n  [data-theme=\"dark-oled\"]",
+          "conditions": [
+            "@layer tokens"
+          ],
+          "value": "oklch(0.603 0.122 82)"
+        }
+      ],
       "sourceId": "packages/tokens/src/colors/semantic/data-viz.css",
-      "line": 28
+      "line": 23
     },
     {
       "id": "--vds-color-chart-6-muted",
@@ -267549,7 +267849,7 @@
       "value": "color-mix(in oklch, var(--vds-color-chart-6) 30%, transparent)",
       "scopedValues": [],
       "sourceId": "packages/tokens/src/colors/semantic/data-viz.css",
-      "line": 52
+      "line": 69
     },
     {
       "id": "--vds-color-chart-6-strong",
@@ -267566,24 +267866,24 @@
         }
       ],
       "sourceId": "packages/tokens/src/colors/semantic/data-viz.css",
-      "line": 62
+      "line": 79
     },
     {
       "id": "--vds-color-chart-7",
       "kind": "color",
       "name": "--vds-color-chart-7",
-      "value": "oklch(0.620 0.105 185)",
+      "value": "oklch(0.654 0.206 295)",
       "scopedValues": [
         {
           "selector": "[data-theme=\"dark\"],\n  [data-theme=\"dark-oled\"]",
           "conditions": [
             "@layer tokens"
           ],
-          "value": "oklch(0.690 0.100 185)"
+          "value": "oklch(0.595 0.210 305)"
         }
       ],
       "sourceId": "packages/tokens/src/colors/semantic/data-viz.css",
-      "line": 32
+      "line": 24
     },
     {
       "id": "--vds-color-chart-7-muted",
@@ -267592,7 +267892,7 @@
       "value": "color-mix(in oklch, var(--vds-color-chart-7) 30%, transparent)",
       "scopedValues": [],
       "sourceId": "packages/tokens/src/colors/semantic/data-viz.css",
-      "line": 53
+      "line": 70
     },
     {
       "id": "--vds-color-chart-7-strong",
@@ -267609,24 +267909,24 @@
         }
       ],
       "sourceId": "packages/tokens/src/colors/semantic/data-viz.css",
-      "line": 63
+      "line": 80
     },
     {
       "id": "--vds-color-chart-8",
       "kind": "color",
       "name": "--vds-color-chart-8",
-      "value": "oklch(0.780 0.150 95)",
+      "value": "oklch(0.542 0.178 141)",
       "scopedValues": [
         {
           "selector": "[data-theme=\"dark\"],\n  [data-theme=\"dark-oled\"]",
           "conditions": [
             "@layer tokens"
           ],
-          "value": "oklch(0.820 0.150 95)"
+          "value": "oklch(0.660 0.202 138)"
         }
       ],
       "sourceId": "packages/tokens/src/colors/semantic/data-viz.css",
-      "line": 33
+      "line": 25
     },
     {
       "id": "--vds-color-chart-8-muted",
@@ -267635,7 +267935,7 @@
       "value": "color-mix(in oklch, var(--vds-color-chart-8) 30%, transparent)",
       "scopedValues": [],
       "sourceId": "packages/tokens/src/colors/semantic/data-viz.css",
-      "line": 54
+      "line": 71
     },
     {
       "id": "--vds-color-chart-8-strong",
@@ -267652,7 +267952,146 @@
         }
       ],
       "sourceId": "packages/tokens/src/colors/semantic/data-viz.css",
-      "line": 64
+      "line": 81
+    },
+    {
+      "id": "--vds-color-chart-grid",
+      "kind": "color",
+      "name": "--vds-color-chart-grid",
+      "value": "var(--vds-color-neutral-a3)",
+      "scopedValues": [],
+      "sourceId": "packages/tokens/src/colors/semantic/data-viz.css",
+      "line": 39
+    },
+    {
+      "id": "--vds-color-chart-negative",
+      "kind": "color",
+      "name": "--vds-color-chart-negative",
+      "value": "var(--vds-color-danger-9)",
+      "scopedValues": [],
+      "sourceId": "packages/tokens/src/colors/semantic/data-viz.css",
+      "line": 37
+    },
+    {
+      "id": "--vds-color-chart-neutral",
+      "kind": "color",
+      "name": "--vds-color-chart-neutral",
+      "value": "var(--vds-color-neutral-9)",
+      "scopedValues": [],
+      "sourceId": "packages/tokens/src/colors/semantic/data-viz.css",
+      "line": 38
+    },
+    {
+      "id": "--vds-color-chart-positive",
+      "kind": "color",
+      "name": "--vds-color-chart-positive",
+      "value": "var(--vds-color-success-9)",
+      "scopedValues": [],
+      "sourceId": "packages/tokens/src/colors/semantic/data-viz.css",
+      "line": 36
+    },
+    {
+      "id": "--vds-color-chart-scale-0",
+      "kind": "color",
+      "name": "--vds-color-chart-scale-0",
+      "value": "var(--vds-color-neutral-a3)",
+      "scopedValues": [],
+      "sourceId": "packages/tokens/src/colors/semantic/data-viz.css",
+      "line": 28
+    },
+    {
+      "id": "--vds-color-chart-scale-1",
+      "kind": "color",
+      "name": "--vds-color-chart-scale-1",
+      "value": "var(--vds-color-primary-5)",
+      "scopedValues": [
+        {
+          "selector": "[data-theme=\"dark\"],\n  [data-theme=\"dark-oled\"]",
+          "conditions": [
+            "@layer tokens"
+          ],
+          "value": "var(--vds-color-primary-6)"
+        }
+      ],
+      "sourceId": "packages/tokens/src/colors/semantic/data-viz.css",
+      "line": 29
+    },
+    {
+      "id": "--vds-color-chart-scale-2",
+      "kind": "color",
+      "name": "--vds-color-chart-scale-2",
+      "value": "var(--vds-color-primary-7)",
+      "scopedValues": [
+        {
+          "selector": "[data-theme=\"dark\"],\n  [data-theme=\"dark-oled\"]",
+          "conditions": [
+            "@layer tokens"
+          ],
+          "value": "var(--vds-color-primary-7)"
+        }
+      ],
+      "sourceId": "packages/tokens/src/colors/semantic/data-viz.css",
+      "line": 30
+    },
+    {
+      "id": "--vds-color-chart-scale-3",
+      "kind": "color",
+      "name": "--vds-color-chart-scale-3",
+      "value": "var(--vds-color-primary-8)",
+      "scopedValues": [
+        {
+          "selector": "[data-theme=\"dark\"],\n  [data-theme=\"dark-oled\"]",
+          "conditions": [
+            "@layer tokens"
+          ],
+          "value": "var(--vds-color-primary-8)"
+        }
+      ],
+      "sourceId": "packages/tokens/src/colors/semantic/data-viz.css",
+      "line": 31
+    },
+    {
+      "id": "--vds-color-chart-scale-4",
+      "kind": "color",
+      "name": "--vds-color-chart-scale-4",
+      "value": "var(--vds-color-primary-9)",
+      "scopedValues": [
+        {
+          "selector": "[data-theme=\"dark\"],\n  [data-theme=\"dark-oled\"]",
+          "conditions": [
+            "@layer tokens"
+          ],
+          "value": "var(--vds-color-primary-10)"
+        }
+      ],
+      "sourceId": "packages/tokens/src/colors/semantic/data-viz.css",
+      "line": 32
+    },
+    {
+      "id": "--vds-color-chart-scale-5",
+      "kind": "color",
+      "name": "--vds-color-chart-scale-5",
+      "value": "var(--vds-color-primary-11)",
+      "scopedValues": [
+        {
+          "selector": "[data-theme=\"dark\"],\n  [data-theme=\"dark-oled\"]",
+          "conditions": [
+            "@layer tokens"
+          ],
+          "value": "var(--vds-color-primary-11)"
+        }
+      ],
+      "sourceId": "packages/tokens/src/colors/semantic/data-viz.css",
+      "line": 33
+    },
+    {
+      "id": "--vds-color-chart-track",
+      "kind": "color",
+      "name": "--vds-color-chart-track",
+      "value": "var(--vds-color-neutral-a3)",
+      "scopedValues": [],
+      "sourceId": "packages/tokens/src/colors/semantic/data-viz.css",
+      "line": 40
     }
   ],
   "skills": [
@@ -267664,7 +268103,17 @@
       "kind": "workflow",
       "referenceIds": [],
       "path": "ai/skills/virtari-charts/SKILL.md",
-      "body": "# Charts in Virtari\n\n## Use the chart package\n\nNo chart package is in this snapshot. Do not draw charts by hand; the chart color roles below are all that exists so far.\n\nRead the package skill before writing chart code. Do not bring a second chart library into an application that has the Virtari one, and do not draw a chart from raw SVG when a chart component exists for it.\n\n## Chart colors\n\nSeries colors are the roles `--vds-color-chart-1`, `--vds-color-chart-2`, `--vds-color-chart-3`, `--vds-color-chart-4`, `--vds-color-chart-5`, `--vds-color-chart-6`, `--vds-color-chart-7`, `--vds-color-chart-8`. Each has a `-muted` form for areas and backgrounds and a `-strong` form for emphasis. They are tuned per theme, so a chart follows light, dark and dark OLED without extra code. In React Native read the same roles from the theme; in the design file bind the Charts variables of the Theme collection.\n\n1. Assign colors in order: the first series takes chart 1, the second chart 2. Keep the same series on the same color across a whole product.\n2. One series needs one color. Do not color each bar of a single series differently.\n3. Good and bad are not chart colors. Use the success and danger roles for meaning, and say the meaning in words or with an icon as well.\n4. More than six series in one chart is too many to tell apart. Group the smallest into \"Other\", or split the chart.\n\n## Rules that keep a chart readable\n\n- Never rely on color alone. Add direct labels, a legend with distinct markers, or patterns; many people cannot tell two of the colors apart.\n- Every chart has a title that says what it shows, and a text alternative: a summary sentence or a table of the same data.\n- Axes use the text roles and the border role for grid lines; grid lines are quiet. Numbers use tabular figures and the application's number format.\n- A chart sits in a `Card` or a plain region and fills its width. Give it a height with a size or aspect-ratio token, never a pixel value, and never let it overlap its legend: the legend is a sibling in a `Stack` or `Cluster`.\n- Tooltips come from the chart component or the Virtari `Tooltip`. Do not position one by hand.\n- Motion follows the motion roles: series enter once, with no bounce, and not at all under reduced motion.\n- Empty and loading states are part of the chart: `EmptyState` when there is no data, `Skeleton` while loading.\n\n## A stat with a trend\n\nA number with its change is not a chart. Build it from `Text` and an icon: the value, then an up or down icon with the words and the percentage, toned by whether the change is good. See the stat cards in `virtari-react-screens`."
+      "body": "# Charts in Virtari\n\n## Use the chart package\n\n- `virtari-charts-core` (web): Chart types, number formats, springs, mark sizes and path geometry shared by the web and React Native charts, without DOM or React.\n- `virtari-react-charts` (react): Draw 19 animated, accessible chart types on Recharts with one shared legend, tooltip, headline card, table view and color order.\n\nRead the package skill before writing chart code. Do not bring a second chart library into an application that has the Virtari one, and do not draw a chart from raw SVG when a chart component exists for it.\n\n## Chart colors\n\nSeries colors are the roles `--vds-color-chart-1`, `--vds-color-chart-2`, `--vds-color-chart-3`, `--vds-color-chart-4`, `--vds-color-chart-5`, `--vds-color-chart-6`, `--vds-color-chart-7`, `--vds-color-chart-8`. Each has a `-muted` form for areas and backgrounds and a `-strong` form for emphasis. They are tuned per theme, so a chart follows light, dark and dark OLED without extra code. In React Native read the same roles from the theme; in the design file bind the Charts variables of the Theme collection.\n\n1. Assign colors in order: the first series takes chart 1, the second chart 2. Keep the same series on the same color across a whole product.\n2. One series needs one color. Do not color each bar of a single series differently.\n3. Good and bad are not chart colors. Use the success and danger roles for meaning, and say the meaning in words or with an icon as well.\n4. More than six series in one chart is too many to tell apart. Group the smallest into \"Other\", or split the chart.\n\n## Rules that keep a chart readable\n\n- Never rely on color alone. Add direct labels, a legend with distinct markers, or patterns; many people cannot tell two of the colors apart.\n- Every chart has a title that says what it shows, and a text alternative: a summary sentence or a table of the same data.\n- Axes use the text roles and the border role for grid lines; grid lines are quiet. Numbers use tabular figures and the application's number format.\n- A chart sits in a `Card` or a plain region and fills its width. Give it a height with a size or aspect-ratio token, never a pixel value, and never let it overlap its legend: the legend is a sibling in a `Stack` or `Cluster`.\n- Tooltips come from the chart component or the Virtari `Tooltip`. Do not position one by hand.\n- Motion follows the motion roles: series enter once, with no bounce, and not at all under reduced motion.\n- Empty and loading states are part of the chart: `EmptyState` when there is no data, `Skeleton` while loading.\n\n## A stat with a trend\n\nA number with its change is not a chart. Build it from `Text` and an icon: the value, then an up or down icon with the words and the percentage, toned by whether the change is good. See the stat cards in `virtari-react-screens`."
+    },
+    {
+      "id": "virtari-charts-core",
+      "name": "virtari-charts-core",
+      "description": "Use when building, reviewing, or troubleshooting @virtari-packages/charts-core. Chart types, number formats, springs, mark sizes and path geometry shared by the web and React Native charts, without DOM or React.",
+      "area": "react",
+      "kind": "package",
+      "packageId": "charts-core",
+      "path": "ai/skills/virtari-charts-core/SKILL.md",
+      "body": "# @virtari-packages/charts-core\n\nUse the existing package and its composition API. Verify the installed version against this snapshot (0.0.0); do not invent exports, class names, CSS variables, or Tailwind utilities.\n\n**In a project that has `virtari.json`, import this from the local target, for example `<target>/components/<item>`.** Every `@virtari-packages/*` import path below applies only to package-consumer mode, and `virtari check` rejects it in a source-owned project. For props, the component's `.tsx` file in the target is short and authoritative.\n\n## Workflow\n\n1. Read [API and entry points](references/api.md) for exact public names, CSS imports and source types. Before recreating this behavior, inspect `virtari.json` and the configured local target. If `virtari list` shows a matching registry item but it is absent locally, install that exact item with `virtari add <item>` and import the installed source.\n2. Apply the package guidance below; use [examples](references/examples.md) for existing compositions. Examples may require their page helpers and docs scaffolding.\n3. Read [design rules](references/design.md) before changing shape, spacing, surfaces, or interaction. Consume existing `--vds-*` semantic variables and exact `vds-u-*` utilities.\n4. For complete repository context, use MCP `get_record` with collection `packages`, id `charts-core`, then `read_source` for the returned source IDs. Without MCP, use the source paths in the checked-out repository.\n5. Check keyboard, focus, accessible naming, disabled/error states, RTL and theme behavior applicable to the change. Preserve native form behavior and consumer event handlers.\n\n## Integration rules\n\n- Applications rarely import this package. Use react-charts on the web and native-charts in React Native.\n- Import toCalendar to turn dated values into the rows, columns, columnLabels and cells of HeatmapChart, and createFormatter to write numbers the way the charts do.\n- When building a new chart, take sizes from CHART_MARKS, durations from CHART_MOTION and easing from springEase so it matches the others.\n\n## Known limits and mistakes to avoid\n\n- Functions marked worklet also run on the UI thread in React Native, so they must not call Intl or read outside state.\n\nRelated package IDs: `react-charts`, `tokens`. Discover their focused skills from the catalog; do not load all packages at once."
     },
     {
       "id": "virtari-cli",
@@ -268797,6 +269246,16 @@
       "packageId": "react-carousel",
       "path": "ai/skills/virtari-react-carousel/SKILL.md",
       "body": "# @virtari-packages/react-carousel\n\nUse the existing package and its composition API. Verify the installed version against this snapshot (0.3.0); do not invent exports, class names, CSS variables, or Tailwind utilities.\n\n**In a project that has `virtari.json`, import this from the local target, for example `<target>/components/<item>`.** Every `@virtari-packages/*` import path below applies only to package-consumer mode, and `virtari check` rejects it in a source-owned project. For props, the component's `.tsx` file in the target is short and authoritative.\n\n## Workflow\n\n1. Read [API and entry points](references/api.md) for exact public names, CSS imports and source types. Before recreating this behavior, inspect `virtari.json` and the configured local target. If `virtari list` shows a matching registry item but it is absent locally, install that exact item with `virtari add <item>` and import the installed source.\n2. Apply the package guidance below; use [examples](references/examples.md) for existing compositions. Examples may require their page helpers and docs scaffolding.\n3. Read [design rules](references/design.md) before changing shape, spacing, surfaces, or interaction. Consume existing `--vds-*` semantic variables and exact `vds-u-*` utilities.\n4. For complete repository context, use MCP `get_record` with collection `packages`, id `react-carousel`, then `read_source` for the returned source IDs. Without MCP, use the source paths in the checked-out repository.\n5. Check keyboard, focus, accessible naming, disabled/error states, RTL and theme behavior applicable to the change. Preserve native form behavior and consumer event handlers.\n\n## Integration rules\n\n- Compose Carousel with CarouselSlide children. The ref is CarouselRef/SwiperRef: access the engine through ref.current.swiper or onSwiper, not a DOM-element ref.\n- Import the package /styles entry; it includes Carousel.tokens.css and the minimal Swiper track CSS. Effect-specific Swiper CSS is still needed for effects such as fade, cube or coverflow. Import button styles for the navigation controls in applications that do not already load them globally.\n- Use orientation='vertical' with a definite container block size. The wrapper fills its parent; an unconstrained height does not define a usable vertical viewport.\n- Navigation is a boolean and defaults to false; enable it deliberately and use prevIcon/nextIcon plus localized prevLabel/nextLabel to customize its controls. Pagination accepts a boolean or Swiper PaginationOptions; paginationLook and paginationPosition only change its appearance.\n- The wrapper selects Swiper modules from feature props. Use effect, autoplay, keyboard, mousewheel, freeMode, thumbs, grid, virtual and zoom rather than a modules prop, which is omitted from the public API.\n- Use rtl for explicit direction and verify the inherited direction when composing in scoped RTL layouts. color affects navigation and pagination chrome; it does not recolor slide content. variant and shape are carousel-specific axes, not the Button variant API.\n\n## Known limits and mistakes to avoid\n\n- Reduced-motion CSS shortens transitions but does not stop the Swiper autoplay timer. Applications enabling autoplay must also provide pause behavior and respect the user's motion preference.\n- The forwarded Swiper props are spread after the wrapper's onBeforeInit. Supplying onBeforeInit replaces the internal callback that binds navigation refs; preserve that wiring or avoid replacing it.\n- The wrapper className is applied to its outer div while most other inherited Swiper attributes are forwarded to the inner Swiper. Do not assume the ref, className and style target the same element.\n- Swiper integration is interactive browser behavior. Validate actual hydration, keyboard focus and effect CSS in the consuming framework; the package does not provide a separate SSR adapter.\n\nRelated package IDs: `react-button`, `react-icons`, `react-card`, `tokens`. Discover their focused skills from the catalog; do not load all packages at once."
+    },
+    {
+      "id": "virtari-react-charts",
+      "name": "virtari-react-charts",
+      "description": "Use when building, reviewing, or troubleshooting @virtari-packages/react-charts. Draw 19 animated, accessible chart types on Recharts with one shared legend, tooltip, headline card, table view and color order.",
+      "area": "react",
+      "kind": "package",
+      "packageId": "react-charts",
+      "path": "ai/skills/virtari-react-charts/SKILL.md",
+      "body": "# @virtari-packages/react-charts\n\nUse the existing package and its composition API. Verify the installed version against this snapshot (0.0.0); do not invent exports, class names, CSS variables, or Tailwind utilities.\n\n**In a project that has `virtari.json`, import this from the local target, for example `<target>/components/<item>`.** Every `@virtari-packages/*` import path below applies only to package-consumer mode, and `virtari check` rejects it in a source-owned project. For props, the component's `.tsx` file in the target is short and authoritative.\n\n## Workflow\n\n1. Read [API and entry points](references/api.md) for exact public names, CSS imports and source types. Before recreating this behavior, inspect `virtari.json` and the configured local target. If `virtari list` shows a matching registry item but it is absent locally, install that exact item with `virtari add <item>` and import the installed source.\n2. Apply the package guidance below; use [examples](references/examples.md) for existing compositions. Examples may require their page helpers and docs scaffolding.\n3. Read [design rules](references/design.md) before changing shape, spacing, surfaces, or interaction. Consume existing `--vds-*` semantic variables and exact `vds-u-*` utilities.\n4. For complete repository context, use MCP `get_record` with collection `packages`, id `react-charts`, then `read_source` for the returned source IDs. Without MCP, use the source paths in the checked-out repository.\n5. Check keyboard, focus, accessible naming, disabled/error states, RTL and theme behavior applicable to the change. Preserve native form behavior and consumer event handlers.\n\n## Integration rules\n\n- Pick by question: LineChart for change over time, AreaChart for parts over time, BarChart for comparing, RankChart for a ranking that reorders, RangeChart for spread, CandlestickChart for prices, WaterfallChart for steps between two totals, DonutChart for up to five parts, TreemapChart for many, RingChart and GaugeChart for progress, FunnelChart for drop-off, SankeyChart for flows, ScatterChart for two measures, HeatmapChart for busy times or a calendar, StatusChart for uptime, LiveChart for streaming data, RadarChart for profiles, Sparkline beside a number.\n- Wrap a chart in ChartCard with title, and optionally value, change, caption and format. The card names the chart, its headline follows the pointer, and it brings the table view. Outside a card pass label to the chart.\n- Row charts take data, x (the field with the label) and series as [{ key, label }]. Leave color out so slots 1, 2, 3 are assigned in order. Set color only to positive, negative or neutral, or to keep one entity the same color across charts.\n- Set format to number, compact, percent, Intl options such as { currency: 'USD' }, or a function. The same format is used by the axis, tooltip, table and spoken summary.\n- Mark last year or a plan with { color: 'neutral', dashed: true }. LineChart takes forecast ({ from, low, high }) and goal, and measure lets people drag across the plot to compare two points.\n- Import @virtari-packages/react-charts/styles once. Install react-is with the same version as react, because Recharts needs it.\n- docs/charts.md has the full rules, sizes and color values. React Native uses the same names and props from @virtari-packages/native-charts.\n\n## Known limits and mistakes to avoid\n\n- Never draw two units on two value axes. Use two charts.\n- Never cycle or generate a ninth color. Group the rest as Other.\n- Keep data, series and handlers stable between renders (module constants or useMemo); new arrays on every render restart the update animation.\n- LiveChart needs a value in x that is unique to each row, and new rows appended at the end. Give interval the real pace of the data.\n- FunnelChart, DonutChart, RingChart and TreemapChart take slices as { key, label, value }, not rows.\n- Charts draw in the browser. Server rendering outputs the frame, legend and summary without marks.\n\nRelated package IDs: `charts-core`, `react-card`, `react-segmented-control`, `react-data-table`, `tokens`. Discover their focused skills from the catalog; do not load all packages at once."
     },
     {
       "id": "virtari-react-checkbox",
