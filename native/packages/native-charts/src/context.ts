@@ -20,3 +20,15 @@ export interface ChartCardContextValue {
 /** Set by ChartCard. A chart inside a card is named by its title and drives its headline. */
 export const ChartCardContext = createContext<ChartCardContextValue | null>(null);
 export const useChartCard = () => useContext(ChartCardContext);
+
+let release: (() => void) | null = null;
+
+/** A tap leaves its reading on screen, so the next chart that is touched closes it. */
+export function claimReading(clear: () => void) {
+  if (release !== clear) release?.();
+  release = clear;
+}
+
+export function dropReading(clear: () => void) {
+  if (release === clear) release = null;
+}

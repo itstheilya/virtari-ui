@@ -3,9 +3,10 @@ import { useCallback, useEffect, useState, type ReactNode } from "react";
 import { Platform, StyleSheet, View } from "react-native";
 import { GestureDetector, useHoverGesture, usePanGesture, useSimultaneousGestures, useTapGesture } from "react-native-gesture-handler";
 import { useSharedValue } from "react-native-reanimated";
-import { Canvas } from "react-native-skia";
+import { Canvas, Group } from "react-native-skia";
 import { scheduleOnRN } from "react-native-worklets";
 import type { FrameState } from "./ChartFrame";
+import { claimReading, dropReading } from "./context";
 
 interface MarkPlotProps {
   state: FrameState;
@@ -43,6 +44,11 @@ export function MarkPlot({ state, height, count, active, onActive, hit, words, o
     if (next !== null) onPress?.(next);
   });
   const leave = useEvent(() => onActive(null));
+  useEffect(() => {
+    if (active === null) return;
+    claimReading(leave);
+    return () => dropReading(leave);
+  }, [active, leave]);
 
   const pan = usePanGesture({
     activeOffsetX: [-6, 6],
@@ -62,7 +68,11 @@ export function MarkPlot({ state, height, count, active, onActive, hit, words, o
 
   return (
     <View style={{ height }} onLayout={(event) => { setWidth(event.nativeEvent.layout.width); onWidth?.(event.nativeEvent.layout.width); }}>
-      {width > 0 && <Canvas style={{ width, height }}>{children(width)}</Canvas>}
+      {width > 0 && (
+        <Canvas style={{ position: "absolute", left: -BLEED, top: -BLEED, width: width + BLEED * 2, height: height + BLEED * 2 }}>
+          <Group transform={SHIFT}>{children(width)}</Group>
+        </Canvas>
+      )}
       <GestureDetector gesture={gesture} touchAction="pan-y">
         <View
           accessible accessibilityRole="adjustable" accessibilityLabel={state.description} accessibilityValue={{ text: words }}
@@ -74,6 +84,9 @@ export function MarkPlot({ state, height, count, active, onActive, hit, words, o
     </View>
   );
 }
+/** The canvas is a little larger than the plot, so an active mark at the edge can grow. */
+const BLEED = 6;
+const SHIFT = [{ translateX: BLEED }, { translateY: BLEED }];
 const ACTIONS = [{ name: "increment" }, { name: "decrement" }];
 
 /** Which mark is being read, told to the card headline as well. */

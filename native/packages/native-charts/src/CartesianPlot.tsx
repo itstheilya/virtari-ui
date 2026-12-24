@@ -2,8 +2,8 @@ import {
   CHART_MARKS, CHART_MOTION, createFormatter, formatChange, relativeChange, seriesLabel, toNumber, type ChartFormat, type ChartRow, type ChartSeries,
 } from "@virtari-packages/charts-core";
 import { Surface, useTheme } from "@virtari-packages/native-core";
-import { fadeTo, springTo } from "@virtari-packages/native-utils";
-import { useCallback, useMemo, useRef, useState, type ReactNode } from "react";
+import { fadeTo, springTo, useEvent } from "@virtari-packages/native-utils";
+import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { PixelRatio, StyleSheet, Text, View } from "react-native";
 import Animated, { ReduceMotion, useAnimatedReaction, useAnimatedStyle, useDerivedValue, useSharedValue, withTiming, type SharedValue } from "react-native-reanimated";
 import { Circle, DashPathEffect, Group, Line, Rect, RoundedRect, vec } from "react-native-skia";
@@ -12,7 +12,7 @@ import { CartesianChart, useChartPressState, type ChartPressState } from "victor
 import type { FrameState } from "./ChartFrame";
 import { FloatingTip, TipPanel, type TipRow } from "./ChartTooltip";
 import { CHART, chartColor, chartSurface, useChartStyles } from "./Charts.tokens";
-import type { ActivePoint } from "./context";
+import { claimReading, dropReading, type ActivePoint } from "./context";
 import { FLUID } from "./motion";
 import { niceTicks } from "./ticks";
 
@@ -222,7 +222,7 @@ function PlotBody(props: PlotBodyProps) {
       <AxisLabels box={box} width={width} side={side} foot={foot} sideways={sideways} rtl={rtl} labels={labels} values={values} ticks={scale.ticks.map(y)} at={at} band={band} slide={props.slide} />
       {goal?.label ? <GoalLabel goal={goal} box={box} at={y(goal.value)} sideways={sideways} rtl={rtl} /> : null}
       {overlay ? <View pointerEvents="none" style={StyleSheet.absoluteFill}>{overlay(plot)}</View> : null}
-      <Reader {...props} cursor={cursorState} active={active} spoken={spoken} second={second} at={at} />
+      <Reader {...props} cursor={cursorState} active={active} spoken={spoken} first={first} second={second} at={at} />
     </>
   );
 }
@@ -396,8 +396,8 @@ function Slider({ shift, step, children }: { shift?: SharedValue<number>; step: 
 const styles2 = StyleSheet.create({ absolute: { position: "absolute" } });
 
 /** Everything that has to know the active row in React: tooltip, headline and screen reader. */
-function Reader({ state, data, x, labels, rows, title, footer, value, box, width, sideways, measure, cursor, active, spoken, second, at }: Omit<PlotBodyProps, "cursor"> & {
-  cursor: Cursor; active: SharedValue<number>; spoken: SharedValue<number>; second: Press; at: (i: number) => number;
+function Reader({ state, data, x, labels, rows, title, footer, value, box, width, sideways, measure, cursor, active, spoken, first, second, at }: Omit<PlotBodyProps, "cursor"> & {
+  cursor: Cursor; active: SharedValue<number>; spoken: SharedValue<number>; first: Press; second: Press; at: (i: number) => number;
 }) {
   const theme = state.theme;
   const styles = useChartStyles();
@@ -414,6 +414,17 @@ function Reader({ state, data, x, labels, rows, title, footer, value, box, width
   }, []);
   useAnimatedReaction(() => active.value, (now, before) => { if (now !== (before ?? -1)) scheduleOnRN(report, now); });
   useAnimatedReaction(() => (second.isActive.value ? second.matchedIndex.value : -1), (now, before) => { if (now !== (before ?? -1)) scheduleOnRN(setOther, now); });
+
+  const clear = useEvent(() => {
+    first.isSelected.value = false;
+    spoken.value = -1;
+  });
+  const reading = index >= 0;
+  useEffect(() => {
+    if (!reading) return;
+    claimReading(clear);
+    return () => dropReading(clear);
+  }, [reading, clear]);
 
   const spotX = useDerivedValue(() => (sideways ? box.left + (place(cursor, 1) || 0) * box.width * 0.6 : box.left + (place(cursor, 0) || 0) * box.width));
   const spotY = useDerivedValue(() => box.top + (place(cursor, sideways ? 0 : 1) || 0) * box.height - (sideways ? 12 : 0));
