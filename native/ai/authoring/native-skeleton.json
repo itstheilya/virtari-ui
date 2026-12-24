@@ -1,0 +1,22 @@
+{
+  "id": "native-skeleton",
+  "category": "feedback",
+  "description": "Placeholder shapes while content loads, and a crossfade to the real content.",
+  "guidance": [
+    "Lay skeletons out like the content they stand for, so nothing moves when it arrives. width and height take points or percentages. The default is a full-width line of 16 points.",
+    "circle needs only one of width and height.",
+    "Wrap both states in SkeletonSwap with loading and placeholder. The placeholder dissolves over the content while the content fades in.",
+    "SkeletonSwap marks its region as busy. The shapes themselves are hidden from screen readers.",
+    "The pulse is opacity only. Reduced motion makes it slower and shallower."
+  ],
+  "pitfalls": [
+    "Outside SkeletonSwap, set accessibilityState={{ busy: true }} on the region yourself.",
+    "Nothing is announced when loading ends. Announce it yourself when the user is waiting for it.",
+    "Going back to loading shows the placeholder at once and unmounts the content."
+  ],
+  "related": [
+    "native-spinner",
+    "native-avatar",
+    "native-card"
+  ]
+}

@@ -1,0 +1,81 @@
+import { Suspense, useState } from "react";
+import { Platform, ScrollView, View } from "react-native";
+import { StatusBar } from "expo-status-bar";
+import { SafeAreaView } from "react-native-safe-area-context";
+import { VirtariProvider, useTheme, type ColorScheme, type Direction, type RadiusMode, type SurfaceStyle } from "@virtari-packages/native-core";
+import { Button } from "@virtari-packages/native-button";
+import { expoGlass } from "@virtari-packages/native-glass";
+import { Heading, Text } from "@virtari-packages/native-text";
+import { pages } from "./pages";
+
+interface Settings { theme: "system" | ColorScheme; style: SurfaceStyle; radius: RadiusMode; dir: Direction; motion: "system" | "reduced" }
+const THEMES: Settings["theme"][] = ["system", "light", "dark", "dark-oled"];
+const STYLES: SurfaceStyle[] = ["tonal", "bordered", "elevated", "glass", "liquid-glass"];
+const RADII: RadiusMode[] = ["soft", "sharp", "round", "pill"];
+const next = <T,>(list: readonly T[], value: T) => list[(list.indexOf(value) + 1) % list.length]!;
+
+/** On web, `?page=Button&theme=dark&style=glass&radius=pill&dir=rtl&motion=reduced` opens a page in that state. */
+function fromAddress(): { page: string | null; settings: Settings } {
+  const query = new URLSearchParams(Platform.OS === "web" ? window.location.search : "");
+  return {
+    page: query.get("page"),
+    settings: {
+      theme: (query.get("theme") as Settings["theme"]) ?? "system",
+      style: (query.get("style") as SurfaceStyle) ?? "tonal",
+      radius: (query.get("radius") as RadiusMode) ?? "soft",
+      dir: (query.get("dir") as Direction) ?? "ltr",
+      motion: (query.get("motion") as Settings["motion"]) ?? "system",
+    },
+  };
+}
+
+export function App() {
+  const [start] = useState(fromAddress);
+  const [settings, setSettings] = useState(start.settings);
+  const [page, setPage] = useState(start.page);
+  return (
+    <VirtariProvider theme={settings.theme} surfaceStyle={settings.style} radius={settings.radius} dir={settings.dir} motion={settings.motion} glass={expoGlass}>
+      <Shell page={page} setPage={setPage} settings={settings} change={(patch) => setSettings((now) => ({ ...now, ...patch }))} />
+    </VirtariProvider>
+  );
+}
+
+function Shell({ page, setPage, settings, change }: { page: string | null; setPage: (page: string | null) => void; settings: Settings; change: (patch: Partial<Settings>) => void }) {
+  const theme = useTheme();
+  const Page = page ? pages[page] : undefined;
+  return (
+    <SafeAreaView style={{ flex: 1 }}>
+      <StatusBar style={theme.isDark ? "light" : "dark"} />
+      <ScrollView
+        contentContainerStyle={{ padding: theme.space[4], gap: theme.spacing.gapSection, width: "100%", maxWidth: theme.layout.containerWidthSm, alignSelf: "center" }}
+        keyboardShouldPersistTaps="handled"
+      >
+        {Page ? (
+          <>
+            <View style={{ gap: theme.spacing.stackGap }}>
+              <Button variant="ghost" size="sm" style={{ alignSelf: "flex-start" }} onPress={() => setPage(null)}>All components</Button>
+              <Heading level={1} size="6">{page}</Heading>
+            </View>
+            <Suspense fallback={null}><Page /></Suspense>
+          </>
+        ) : (
+          <>
+            <Heading level={1} size="6">Virtari Native</Heading>
+            <Text tone="muted">Every setting below applies to the whole app, so each component can be checked in every mode.</Text>
+            <View style={{ flexDirection: "row", flexWrap: "wrap", gap: theme.spacing.clusterGap }}>
+              <Button size="sm" variant="soft" onPress={() => change({ theme: next(THEMES, settings.theme) })}>{`Theme: ${settings.theme}`}</Button>
+              <Button size="sm" variant="soft" onPress={() => change({ style: next(STYLES, settings.style) })}>{`Surface: ${settings.style}`}</Button>
+              <Button size="sm" variant="soft" onPress={() => change({ radius: next(RADII, settings.radius) })}>{`Radius: ${settings.radius}`}</Button>
+              <Button size="sm" variant="soft" onPress={() => change({ dir: settings.dir === "ltr" ? "rtl" : "ltr" })}>{`Direction: ${settings.dir}`}</Button>
+            </View>
+            <View style={{ gap: theme.spacing.labelGap }}>
+              {Object.keys(pages).sort().map((name) => (
+                <Button key={name} variant="ghost" color="contrast" fullWidth style={{ alignItems: "flex-start" }} onPress={() => setPage(name)}>{name}</Button>
+              ))}
+            </View>
+          </>
+        )}
+      </ScrollView>
+    </SafeAreaView>
+  );
+}

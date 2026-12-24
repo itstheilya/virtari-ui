@@ -1,0 +1,24 @@
+{
+  "id": "native-breadcrumb",
+  "category": "navigation",
+  "description": "Trail of links to the levels above the current screen, with a menu for the folded middle.",
+  "guidance": [
+    "Give items with label and href, and onNavigate={router.push}. An item can have its own onPress instead. The last item is the current page.",
+    "Set maxItems on phones. 3 keeps the first step, a menu and the current page. itemsBeforeCollapse and itemsAfterCollapse choose what stays.",
+    "Compose BreadcrumbList, BreadcrumbItem, BreadcrumbLink, BreadcrumbSeparator and BreadcrumbPage when items are not enough.",
+    "Translate currentLabel, ellipsisLabel and accessibilityLabel."
+  ],
+  "pitfalls": [
+    "Most phone screens need a back button, not a breadcrumb. Use it for deep trees such as files, and on tablets.",
+    "A long trail wraps onto a second line. Labels end in an ellipsis after about 18 letters.",
+    "The underline variant is always underlined, because touch has no hover.",
+    "There is no JSON-LD. An app has no search results page.",
+    "An item without href and onPress is plain text, and disabled in the menu."
+  ],
+  "related": [
+    "native-header",
+    "native-nav",
+    "native-tree-view",
+    "native-dropdown-menu"
+  ]
+}

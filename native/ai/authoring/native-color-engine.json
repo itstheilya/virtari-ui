@@ -1,0 +1,24 @@
+{
+  "id": "native-color-engine",
+  "category": "foundations",
+  "description": "OKLCH color scales, contrast checks and accent suggestions in plain JavaScript, and createBrand, which turns a brand color into theme overrides.",
+  "guidance": [
+    "createBrand({ primary: \"#7c3aed\" }) returns { light, dark, \"dark-oled\" }. Pass it to VirtariProvider or ThemeScope as colors. The scheme then picks its own map.",
+    "It sets every role that follows primary: solid with its hover and active tones, tints, text, links, borders, container, focus ring, selection, the first chart color and the ink on the solid.",
+    "Pass accent, or accentStrategy to have one suggested, to move the accent roles too. Without either they keep Virtari's own accent.",
+    "Text reaches 4.5:1 on the canvas and on the brand's tints. Ink reaches 4.5:1 on the solid, hover and active fills. Rings, icons and strong borders reach 3:1 on the canvas.",
+    "generateColorScale, generateNeutralScale, suggestAccents, recommendNeutralPalette, chooseForeground, contrastRatio and generateVirtariTheme give the same results as the web package virtari-color-engine.",
+    "Create a brand once, outside the component or in useMemo. For a live picker, rebuild it in onValueCommit."
+  ],
+  "pitfalls": [
+    "The brand color is not used unchanged. Hue and chroma are kept and lightness follows the scale, as on the web, so a light yellow becomes a darker one.",
+    "createBrand changes roles, not theme.palette. Neutral surfaces, fields and glass keep Virtari's gray.",
+    "Colors must be 3 or 6 digit hex. Anything else throws.",
+    "There is no CSS export. Use the web package for that."
+  ],
+  "related": [
+    "native-color-picker",
+    "native-core",
+    "native-tokens"
+  ]
+}

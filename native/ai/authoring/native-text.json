@@ -1,0 +1,21 @@
+{
+  "id": "native-text",
+  "category": "typography",
+  "description": "Text and Heading with the Virtari type scale, tones and direction-aware alignment.",
+  "guidance": [
+    "size is a string step from \"1\" to \"9\". Text defaults to \"3\", which is 16 points.",
+    "tone picks readable ink: default, muted, subtle, the intents, or inherit to take the color of the surrounding control.",
+    "Heading level sets the announced level and the size. Set size to change only the look. Do not skip levels.",
+    "truncate keeps one line with an ellipsis. align takes start, center, end or justify and follows the direction.",
+    "Phones start one step below the web, so a level 1 heading is 36 points."
+  ],
+  "pitfalls": [
+    "Text in a row does not shrink by itself. Give it style={{ flexShrink: 1 }} or let the row wrap.",
+    "Do not turn off font scaling.",
+    "Heading drops its negative letter spacing in right-to-left, because it breaks joined letters."
+  ],
+  "related": [
+    "native-core",
+    "native-icons"
+  ]
+}

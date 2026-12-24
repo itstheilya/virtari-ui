@@ -1,0 +1,69 @@
+import type { ReactNode, Ref } from "react";
+import { StyleSheet, type ViewProps } from "react-native";
+import { useFieldControl, type Direction, type FieldControlProps } from "../../lib/core";
+import { SelectionRoot, TabsList, TabsTrigger, type TabsTriggerProps } from "../tabs";
+import type { ViewRef } from "../../lib/utils";
+import { SEGMENTED_SIZES, SEGMENTED_VARIANT, type SegmentedControlSize } from "./SegmentedControl.tokens";
+
+export interface SegmentedControlProps extends Omit<ViewProps, "ref" | "role">, Pick<FieldControlProps, "disabled" | "readOnly"> {
+  value?: string;
+  defaultValue?: string;
+  onValueChange?: (value: string) => void;
+  /** The whole control is `md`, 44 points, on touch. */
+  size?: SegmentedControlSize;
+  /** Fills the row, with equal segments. */
+  fullWidth?: boolean;
+  orientation?: "horizontal" | "vertical";
+  dir?: Direction;
+  /** The selection can be picked up and dragged to another segment. Default true. */
+  draggable?: boolean;
+  ref?: Ref<ViewRef>;
+}
+
+/** One choice out of two to five, all visible. A radio group to assistive technology. */
+export function SegmentedControl({
+  value, defaultValue, onValueChange, size = "md", fullWidth = false, orientation = "horizontal", dir, draggable = true,
+  disabled, readOnly, accessibilityLabel, accessibilityLabelledBy, accessibilityHint, style, children, ref, ...props
+}: SegmentedControlProps) {
+  const field = useFieldControl({ disabled, readOnly, accessibilityLabel, accessibilityLabelledBy, accessibilityHint });
+  return (
+    <SelectionRoot
+      itemRole="radio"
+      value={value}
+      defaultValue={defaultValue}
+      onValueChange={onValueChange}
+      orientation={orientation}
+      dir={dir}
+      disabled={field.disabled}
+      readOnly={field.readOnly}
+      style={fullWidth ? styles.fill : styles.hug}
+    >
+      <TabsList
+        {...props}
+        {...field.accessibilityProps}
+        ref={ref}
+        variant={SEGMENTED_VARIANT}
+        size={SEGMENTED_SIZES[size]}
+        fullWidth={fullWidth}
+        draggable={draggable}
+        style={style}
+      >
+        {children}
+      </TabsList>
+    </SelectionRoot>
+  );
+}
+
+export interface SegmentedControlItemProps extends TabsTriggerProps {
+  /** Shown before the label, in the label's color and size. */
+  icon?: ReactNode;
+}
+
+export function SegmentedControlItem({ icon, children, ...props }: SegmentedControlItemProps) {
+  return <TabsTrigger {...props}>{icon}{children}</TabsTrigger>;
+}
+
+const styles = StyleSheet.create({
+  fill: { alignSelf: "stretch" },
+  hug: { alignSelf: "flex-start", maxWidth: "100%" },
+});

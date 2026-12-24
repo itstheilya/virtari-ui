@@ -1,0 +1,27 @@
+/** Every word the picker shows or speaks. Pass translations through the `labels` prop. */
+export const defaultLabels = {
+  type: "Fill type",
+  solid: "Solid",
+  linear: "Linear",
+  radial: "Radial",
+  format: "Color format",
+  color: "Current color",
+  saturation: "Saturation",
+  brightness: "Brightness",
+  lightness: "Lightness",
+  chroma: "Chroma",
+  hue: "Hue",
+  alpha: "Alpha",
+  red: "Red",
+  green: "Green",
+  blue: "Blue",
+  hex: "Hex",
+  swatches: "Swatches",
+  gradient: "Gradient",
+  angle: "Angle",
+  stop: (index: number, color: string) => `Stop ${index}, ${color}`,
+  addStop: "Add stop",
+  removeStop: "Remove stop",
+  reverse: "Reverse",
+};
+export type ColorPickerLabels = typeof defaultLabels;

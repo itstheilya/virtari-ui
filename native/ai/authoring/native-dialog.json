@@ -1,0 +1,27 @@
+{
+  "id": "native-dialog",
+  "category": "overlays",
+  "description": "Modal dialog that stays above the keyboard, with fixed header and footer, a scrolling body and a built-in close button.",
+  "guidance": [
+    "Compose Dialog, DialogTrigger asChild and DialogContent. Content draws its own backdrop and places itself, so there is no DialogPortal or DialogOverlay.",
+    "Always give it a DialogTitle. For a short message put Title, Description and Footer straight into Content. For anything longer use DialogHeader, DialogBody and DialogFooter: the body then scrolls between the other two.",
+    "The dialog shrinks and moves by what the keyboard covers, and scrolls the focused field into view.",
+    "size is the widest it may be: sm 384, md 512, lg 768, xl 1024 or full. A phone is narrower than all of them, so there sm mainly means tighter padding. size full, or responsive on phones, fills the screen and keeps clear of the notch and home indicator.",
+    "Put the main action last in DialogFooter. The buttons stack with the main one on top when the dialog is very narrow or text is enlarged.",
+    "showCloseButton draws the X. Pass closeButtonLabel in the app's language. DialogClose asChild makes any button close it.",
+    "preventCloseOnOutsideClick blocks a tap outside. preventCloseOnEscape blocks Escape, the Android back button and the VoiceOver escape gesture.",
+    "To close after asynchronous work, control open yourself."
+  ],
+  "pitfalls": [
+    "With both prevent props set there must be a visible button that closes it.",
+    "Do not put a ScrollView or a list inside DialogBody. DialogBody already scrolls.",
+    "There is no blurred backdrop: backdrop is default, light or none, and none still blocks the page. Dialogs are always modal.",
+    "For choosing from options or a form on a phone, a bottom Drawer is easier to reach with a thumb."
+  ],
+  "related": [
+    "native-alert-dialog",
+    "native-drawer",
+    "native-button",
+    "native-popover"
+  ]
+}
