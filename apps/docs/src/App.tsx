@@ -230,7 +230,7 @@ function writeHash(locale: Locale, page: string) {
 export type RadiusMode = "auto" | "sharp" | "soft" | "round" | "pill";
 export type Direction = "ltr" | "rtl";
 export type SurfaceStyle = "bordered" | "tonal" | "elevated" | "glass" | "liquid-glass";
-/** Crystal is liquid glass that holds still while the page moves, so it is a mode of that style and not a style of its own. */
+/** Crystal is liquid glass that holds still while the page moves. The engine knows it as a mode of that style; a reader picks it on its own. */
 export type SurfaceChoice = SurfaceStyle | "crystal";
 const SURFACE_CHOICES: SurfaceChoice[] = ["bordered", "tonal", "elevated", "glass", "liquid-glass", "crystal"];
 
@@ -373,8 +373,8 @@ export default function App({ start }: { start?: Partial<Settings> } = {}) {
     root.setAttribute("data-theme", dark ? "dark" : "light");
     document.querySelector('meta[name="theme-color"]')?.setAttribute("content", dark ? "#0a0a0a" : "#ffffff");
     root.setAttribute("data-surface-style", material);
-    if (crystal) root.setAttribute("data-vds-liquid-mode", "crystal");
-    else root.removeAttribute("data-vds-liquid-mode");
+    /* Said either way, so liquid glass stays liquid on a phone and crystal is only ever a choice. */
+    root.setAttribute("data-vds-liquid-mode", crystal ? "crystal" : "liquid");
     if (radius !== "auto") root.setAttribute("data-radius", radius);
     else root.removeAttribute("data-radius");
     root.setAttribute("dir", direction);

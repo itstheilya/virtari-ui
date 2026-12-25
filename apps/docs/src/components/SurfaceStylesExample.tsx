@@ -14,7 +14,7 @@ export function SurfaceStylesExample() {
   const modes = SURFACE_CHOICES.map(surface => ({
     id: surface.id,
     label: surface.name[fa ? 1 : 0],
-    wear: surface.id === "crystal" ? { "data-surface-style": "liquid-glass", "data-vds-liquid-mode": "crystal" } : { "data-surface-style": surface.id },
+    wear: surface.id === "crystal" ? { "data-surface-style": "liquid-glass", "data-vds-liquid-mode": "crystal" } : { "data-surface-style": surface.id, "data-vds-liquid-mode": "liquid" },
   }));
 
   return (
