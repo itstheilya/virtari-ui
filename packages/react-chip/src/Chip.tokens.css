@@ -8,17 +8,17 @@
   .vds-chip {
     /* Layout — md default, on the shared control-height ramp so an unsized
      * Chip lines up with an unsized Input/Button/Select in a filter row. */
-    --chip-height: var(--vds-size-md, 2.25rem);
+    --chip-height: var(--vds-size-md);
     --chip-gap: var(--vds-gap-icon, 0.5rem);
-    --chip-padding-inline: var(--vds-space-3, 0.75rem);
+    --chip-padding-inline: var(--vds-space-3);
     --chip-padding-block: 0;
     --chip-radius: var(--vds-radius-chip, 9999px);
     --chip-border-width: 1px;
 
     /* Typography */
     --chip-font-family: var(--vds-font-sans, ui-sans-serif, system-ui, sans-serif);
-    --chip-font-size: var(--vds-text-sm, 0.875rem);
-    --chip-font-weight: var(--vds-font-weight-medium, 500);
+    --chip-font-size: var(--vds-text-sm);
+    --chip-font-weight: var(--vds-font-weight-medium);
     --chip-line-height: var(--vds-control-line-height, 1.5);
     --chip-letter-spacing: var(--vds-tracking-normal, 0);
 
@@ -31,19 +31,19 @@
      * the arc closes, i.e. a circle. */
     --chip-icon-size: var(--vds-icon-beside-sm, 1.25rem);
     --chip-icon-radius: var(--vds-radius-full, 9999px);
-    --chip-icon-inset-inline-start: calc(var(--vds-space-1, 0.25rem) * -1);
+    --chip-icon-inset-inline-start: calc(var(--vds-space-1) * -1);
 
     /* Remove button */
     --chip-remove-size: 1rem;
     --chip-remove-radius: var(--vds-radius-full, 9999px);
     --chip-remove-icon-size: 0.625rem;
-    --chip-remove-inset-inline-end: calc(var(--vds-space-1, 0.25rem) * -1);
+    --chip-remove-inset-inline-end: calc(var(--vds-space-1) * -1);
     --chip-remove-bg: transparent;
     --chip-remove-bg-hover: color-mix(in oklch, currentColor 20%, transparent);
     --chip-remove-bg-active: color-mix(in oklch, currentColor 30%, transparent);
 
     /* Motion */
-    --chip-transition-duration: var(--vds-duration-fast, 100ms);
+    --chip-transition-duration: var(--vds-duration-fast);
     --chip-transition-easing: var(--vds-ease-out, cubic-bezier(0, 0, 0.2, 1));
 
     --chip-press-transition: scale var(--vds-spring-press-duration, 300ms) var(--vds-spring-press, ease-out);
@@ -52,7 +52,7 @@
      * many: a dense fill and a lit rim. One you press is a control and gets the blur. */
     --chip-fill: calc(100% - (100% - var(--vds-control-solid-fill, 100%)) * 0.5);
     --chip-lit: calc(100% - var(--vds-control-solid-fill, 100%));
-    --chip-clear: color-mix(in oklch, var(--vds-color-bg, #fff) min(100%, var(--chip-lit) * 10), transparent);
+    --chip-clear: color-mix(in oklch, var(--vds-color-bg) min(100%, var(--chip-lit) * 10), transparent);
     /* A filled chip is cast a little deeper, so what shows through does not wash
      * out white ink. */
     --chip-sink: 0.8;
@@ -61,17 +61,17 @@
     --chip-light: color-mix(in oklch, oklch(from currentColor 1 0 0 / clamp(0.08, (0.62 - l) * 4, 0.7)) min(100%, var(--chip-lit) * 10), color-mix(in oklch, currentColor 9%, transparent));
 
     /* Focus */
-    --chip-focus-ring-color: var(--vds-color-ring, #6366f1);
+    --chip-focus-ring-color: var(--vds-color-ring);
     --chip-focus-ring-width: 2px;
     --chip-focus-ring-offset: 2px;
 
     /* Default variant — neutral soft */
-    --chip-background: var(--vds-color-bg-muted, #e5e7eb);
-    --chip-background-hover: var(--vds-color-surface-hover, #f3f4f6);
-    --chip-background-active: var(--vds-color-surface-active, #e5e7eb);
+    --chip-background: var(--vds-color-bg-muted);
+    --chip-background-hover: var(--vds-color-surface-hover);
+    --chip-background-active: var(--vds-color-surface-active);
     --chip-border-color: transparent;
-    --chip-text-color: var(--vds-color-text, #111827);
-    --chip-icon-color: var(--vds-color-text-muted, #6b7280);
+    --chip-text-color: var(--vds-color-text);
+    --chip-icon-color: var(--vds-color-text-muted);
   }
 
   .vds-chip:is([data-interactive="true"], button, a) {
@@ -89,43 +89,43 @@
    *    Muted intent background + muted-text color
    * ───────────────────────────────────────────── */
   .vds-chip[data-variant="primary"] {
-    --chip-background: var(--vds-color-primary-bg, #e0e7ff);
-    --chip-background-hover: color-mix(in oklch, var(--vds-color-primary-bg, #e0e7ff), var(--vds-color-primary-solid, #6366f1) 10%);
-    --chip-background-active: color-mix(in oklch, var(--vds-color-primary-bg, #e0e7ff), var(--vds-color-primary-solid, #6366f1) 18%);
-    --chip-text-color: var(--vds-color-primary-text, #3730a3);
-    --chip-icon-color: var(--vds-color-primary-solid, #6366f1);
+    --chip-background: var(--vds-color-primary-bg);
+    --chip-background-hover: color-mix(in oklch, var(--vds-color-primary-bg), var(--vds-color-primary-solid) 10%);
+    --chip-background-active: color-mix(in oklch, var(--vds-color-primary-bg), var(--vds-color-primary-solid) 18%);
+    --chip-text-color: var(--vds-color-primary-text);
+    --chip-icon-color: var(--vds-color-primary-solid);
   }
 
   .vds-chip[data-variant="success"] {
-    --chip-background: var(--vds-color-success-bg, #dcfce7);
-    --chip-background-hover: color-mix(in oklch, var(--vds-color-success-bg, #dcfce7), var(--vds-color-success-solid, #22c55e) 10%);
-    --chip-background-active: color-mix(in oklch, var(--vds-color-success-bg, #dcfce7), var(--vds-color-success-solid, #22c55e) 18%);
-    --chip-text-color: var(--vds-color-success-text, #166534);
-    --chip-icon-color: var(--vds-color-success-solid, #22c55e);
+    --chip-background: var(--vds-color-success-bg);
+    --chip-background-hover: color-mix(in oklch, var(--vds-color-success-bg), var(--vds-color-success-solid) 10%);
+    --chip-background-active: color-mix(in oklch, var(--vds-color-success-bg), var(--vds-color-success-solid) 18%);
+    --chip-text-color: var(--vds-color-success-text);
+    --chip-icon-color: var(--vds-color-success-solid);
   }
 
   .vds-chip[data-variant="warning"] {
-    --chip-background: var(--vds-color-warning-bg, #fef3c7);
-    --chip-background-hover: color-mix(in oklch, var(--vds-color-warning-bg, #fef3c7), var(--vds-color-warning-solid, #f59e0b) 10%);
-    --chip-background-active: color-mix(in oklch, var(--vds-color-warning-bg, #fef3c7), var(--vds-color-warning-solid, #f59e0b) 18%);
-    --chip-text-color: var(--vds-color-warning-text, #78350f);
-    --chip-icon-color: var(--vds-color-warning-solid, #f59e0b);
+    --chip-background: var(--vds-color-warning-bg);
+    --chip-background-hover: color-mix(in oklch, var(--vds-color-warning-bg), var(--vds-color-warning-solid) 10%);
+    --chip-background-active: color-mix(in oklch, var(--vds-color-warning-bg), var(--vds-color-warning-solid) 18%);
+    --chip-text-color: var(--vds-color-warning-text);
+    --chip-icon-color: var(--vds-color-warning-solid);
   }
 
   .vds-chip[data-variant="danger"] {
-    --chip-background: var(--vds-color-danger-bg, #fee2e2);
-    --chip-background-hover: color-mix(in oklch, var(--vds-color-danger-bg, #fee2e2), var(--vds-color-danger-solid, #ef4444) 10%);
-    --chip-background-active: color-mix(in oklch, var(--vds-color-danger-bg, #fee2e2), var(--vds-color-danger-solid, #ef4444) 18%);
-    --chip-text-color: var(--vds-color-danger-text, #991b1b);
-    --chip-icon-color: var(--vds-color-danger-solid, #ef4444);
+    --chip-background: var(--vds-color-danger-bg);
+    --chip-background-hover: color-mix(in oklch, var(--vds-color-danger-bg), var(--vds-color-danger-solid) 10%);
+    --chip-background-active: color-mix(in oklch, var(--vds-color-danger-bg), var(--vds-color-danger-solid) 18%);
+    --chip-text-color: var(--vds-color-danger-text);
+    --chip-icon-color: var(--vds-color-danger-solid);
   }
 
   .vds-chip[data-variant="info"] {
-    --chip-background: var(--vds-color-info-bg, #cffafe);
-    --chip-background-hover: color-mix(in oklch, var(--vds-color-info-bg, #cffafe), var(--vds-color-info-solid, #06b6d4) 10%);
-    --chip-background-active: color-mix(in oklch, var(--vds-color-info-bg, #cffafe), var(--vds-color-info-solid, #06b6d4) 18%);
-    --chip-text-color: var(--vds-color-info-text, #155e75);
-    --chip-icon-color: var(--vds-color-info-solid, #06b6d4);
+    --chip-background: var(--vds-color-info-bg);
+    --chip-background-hover: color-mix(in oklch, var(--vds-color-info-bg), var(--vds-color-info-solid) 10%);
+    --chip-background-active: color-mix(in oklch, var(--vds-color-info-bg), var(--vds-color-info-solid) 18%);
+    --chip-text-color: var(--vds-color-info-text);
+    --chip-icon-color: var(--vds-color-info-solid);
   }
 
   /* ─────────────────────────────────────────────
@@ -133,51 +133,51 @@
    * ───────────────────────────────────────────── */
   .vds-chip[data-appearance="solid"][data-variant="default"],
   .vds-chip[data-appearance="solid"]:not([data-variant]) {
-    --chip-background: var(--vds-color-text, #111827);
-    --chip-background-hover: color-mix(in oklch, var(--vds-color-text, #111827), white 10%);
-    --chip-background-active: color-mix(in oklch, var(--vds-color-text, #111827), white 18%);
-    --chip-text-color: var(--vds-color-surface, #ffffff);
-    --chip-icon-color: var(--vds-color-surface, #ffffff);
+    --chip-background: var(--vds-color-text);
+    --chip-background-hover: color-mix(in oklch, var(--vds-color-text), white 10%);
+    --chip-background-active: color-mix(in oklch, var(--vds-color-text), white 18%);
+    --chip-text-color: var(--vds-color-surface);
+    --chip-icon-color: var(--vds-color-surface);
   }
 
   .vds-chip[data-appearance="solid"][data-variant="primary"] {
-    --chip-background: color-mix(in oklch, #000 calc(var(--chip-lit) * var(--chip-sink)), var(--vds-color-primary-solid, #6366f1));
-    --chip-background-hover: color-mix(in oklch, #000 calc(var(--chip-lit) * var(--chip-sink)), var(--vds-color-primary-solid-hover, #4f46e5));
-    --chip-background-active: color-mix(in oklch, #000 calc(var(--chip-lit) * var(--chip-sink)), var(--vds-color-primary-solid-active, #4338ca));
-    --chip-text-color: var(--vds-color-on-primary, #ffffff);
-    --chip-icon-color: var(--vds-color-on-primary, #ffffff);
+    --chip-background: color-mix(in oklch, #000 calc(var(--chip-lit) * var(--chip-sink)), var(--vds-color-primary-solid));
+    --chip-background-hover: color-mix(in oklch, #000 calc(var(--chip-lit) * var(--chip-sink)), var(--vds-color-primary-solid-hover));
+    --chip-background-active: color-mix(in oklch, #000 calc(var(--chip-lit) * var(--chip-sink)), var(--vds-color-primary-solid-active));
+    --chip-text-color: var(--vds-color-on-primary);
+    --chip-icon-color: var(--vds-color-on-primary);
   }
 
   .vds-chip[data-appearance="solid"][data-variant="success"] {
-    --chip-background: color-mix(in oklch, #000 calc(var(--chip-lit) * var(--chip-sink)), var(--vds-color-success-solid, #22c55e));
-    --chip-background-hover: color-mix(in oklch, #000 calc(var(--chip-lit) * var(--chip-sink)), var(--vds-color-success-solid-hover, #16a34a));
-    --chip-background-active: color-mix(in oklch, #000 calc(var(--chip-lit) * var(--chip-sink)), var(--vds-color-success-solid-active, #15803d));
-    --chip-text-color: var(--vds-color-on-success, #ffffff);
-    --chip-icon-color: var(--vds-color-on-success, #ffffff);
+    --chip-background: color-mix(in oklch, #000 calc(var(--chip-lit) * var(--chip-sink)), var(--vds-color-success-solid));
+    --chip-background-hover: color-mix(in oklch, #000 calc(var(--chip-lit) * var(--chip-sink)), var(--vds-color-success-solid-hover));
+    --chip-background-active: color-mix(in oklch, #000 calc(var(--chip-lit) * var(--chip-sink)), var(--vds-color-success-solid-active));
+    --chip-text-color: var(--vds-color-on-success);
+    --chip-icon-color: var(--vds-color-on-success);
   }
 
   .vds-chip[data-appearance="solid"][data-variant="warning"] {
-    --chip-background: var(--vds-color-warning-solid, #f59e0b);
-    --chip-background-hover: var(--vds-color-warning-solid-hover, #d97706);
-    --chip-background-active: var(--vds-color-warning-solid-active, #b45309);
-    --chip-text-color: var(--vds-color-on-warning, #111827);
-    --chip-icon-color: var(--vds-color-on-warning, #111827);
+    --chip-background: var(--vds-color-warning-solid);
+    --chip-background-hover: var(--vds-color-warning-solid-hover);
+    --chip-background-active: var(--vds-color-warning-solid-active);
+    --chip-text-color: var(--vds-color-on-warning);
+    --chip-icon-color: var(--vds-color-on-warning);
   }
 
   .vds-chip[data-appearance="solid"][data-variant="danger"] {
-    --chip-background: color-mix(in oklch, #000 calc(var(--chip-lit) * var(--chip-sink)), var(--vds-color-danger-solid, #ef4444));
-    --chip-background-hover: color-mix(in oklch, #000 calc(var(--chip-lit) * var(--chip-sink)), var(--vds-color-danger-solid-hover, #dc2626));
-    --chip-background-active: color-mix(in oklch, #000 calc(var(--chip-lit) * var(--chip-sink)), var(--vds-color-danger-solid-active, #b91c1c));
-    --chip-text-color: var(--vds-color-on-danger, #ffffff);
-    --chip-icon-color: var(--vds-color-on-danger, #ffffff);
+    --chip-background: color-mix(in oklch, #000 calc(var(--chip-lit) * var(--chip-sink)), var(--vds-color-danger-solid));
+    --chip-background-hover: color-mix(in oklch, #000 calc(var(--chip-lit) * var(--chip-sink)), var(--vds-color-danger-solid-hover));
+    --chip-background-active: color-mix(in oklch, #000 calc(var(--chip-lit) * var(--chip-sink)), var(--vds-color-danger-solid-active));
+    --chip-text-color: var(--vds-color-on-danger);
+    --chip-icon-color: var(--vds-color-on-danger);
   }
 
   .vds-chip[data-appearance="solid"][data-variant="info"] {
-    --chip-background: color-mix(in oklch, #000 calc(var(--chip-lit) * var(--chip-sink)), var(--vds-color-info-solid, #06b6d4));
-    --chip-background-hover: color-mix(in oklch, #000 calc(var(--chip-lit) * var(--chip-sink)), var(--vds-color-info-solid-hover, #0891b2));
-    --chip-background-active: color-mix(in oklch, #000 calc(var(--chip-lit) * var(--chip-sink)), var(--vds-color-info-solid-active, #0e7490));
-    --chip-text-color: var(--vds-color-on-info, #ffffff);
-    --chip-icon-color: var(--vds-color-on-info, #ffffff);
+    --chip-background: color-mix(in oklch, #000 calc(var(--chip-lit) * var(--chip-sink)), var(--vds-color-info-solid));
+    --chip-background-hover: color-mix(in oklch, #000 calc(var(--chip-lit) * var(--chip-sink)), var(--vds-color-info-solid-hover));
+    --chip-background-active: color-mix(in oklch, #000 calc(var(--chip-lit) * var(--chip-sink)), var(--vds-color-info-solid-active));
+    --chip-text-color: var(--vds-color-on-info);
+    --chip-icon-color: var(--vds-color-on-info);
   }
 
   /* ─────────────────────────────────────────────
@@ -189,53 +189,53 @@
     --chip-background: var(--chip-clear);
     --chip-background-hover: color-mix(in oklch, currentColor 8%, var(--chip-clear));
     --chip-background-active: color-mix(in oklch, currentColor 14%, var(--chip-clear));
-    --chip-border-color: var(--vds-color-border, #d1d5db);
+    --chip-border-color: var(--vds-color-border);
   }
   .vds-chip[data-appearance="outline"][data-variant="primary"] {
-    --chip-border-color: var(--vds-color-primary-solid, #6366f1);
-    --chip-text-color: var(--vds-color-primary-text, #6366f1);
-    --chip-icon-color: var(--vds-color-primary-solid, #6366f1);
+    --chip-border-color: var(--vds-color-primary-solid);
+    --chip-text-color: var(--vds-color-primary-text);
+    --chip-icon-color: var(--vds-color-primary-solid);
   }
   .vds-chip[data-appearance="outline"][data-variant="success"] {
-    --chip-border-color: var(--vds-color-success-solid, #22c55e);
-    --chip-text-color: var(--vds-color-success-text, #22c55e);
-    --chip-icon-color: var(--vds-color-success-solid, #22c55e);
+    --chip-border-color: var(--vds-color-success-solid);
+    --chip-text-color: var(--vds-color-success-text);
+    --chip-icon-color: var(--vds-color-success-solid);
   }
   .vds-chip[data-appearance="outline"][data-variant="warning"] {
-    --chip-border-color: var(--vds-color-warning-solid, #f59e0b);
-    --chip-text-color: var(--vds-color-warning-text, #f59e0b);
-    --chip-icon-color: var(--vds-color-warning-solid, #f59e0b);
+    --chip-border-color: var(--vds-color-warning-solid);
+    --chip-text-color: var(--vds-color-warning-text);
+    --chip-icon-color: var(--vds-color-warning-solid);
   }
   .vds-chip[data-appearance="outline"][data-variant="danger"] {
-    --chip-border-color: var(--vds-color-danger-solid, #ef4444);
-    --chip-text-color: var(--vds-color-danger-text, #ef4444);
-    --chip-icon-color: var(--vds-color-danger-solid, #ef4444);
+    --chip-border-color: var(--vds-color-danger-solid);
+    --chip-text-color: var(--vds-color-danger-text);
+    --chip-icon-color: var(--vds-color-danger-solid);
   }
   .vds-chip[data-appearance="outline"][data-variant="info"] {
-    --chip-border-color: var(--vds-color-info-solid, #06b6d4);
-    --chip-text-color: var(--vds-color-info-text, #06b6d4);
-    --chip-icon-color: var(--vds-color-info-solid, #06b6d4);
+    --chip-border-color: var(--vds-color-info-solid);
+    --chip-text-color: var(--vds-color-info-text);
+    --chip-icon-color: var(--vds-color-info-solid);
   }
 
   /* ─────────────────────────────────────────────
    * 5. Sizes — redefine layout tokens only
    * ───────────────────────────────────────────── */
   .vds-chip[data-size="sm"] {
-    --chip-height: var(--vds-size-sm, 2rem);
-    --chip-padding-inline: var(--vds-space-2-5, 0.625rem);
+    --chip-height: var(--vds-size-sm);
+    --chip-padding-inline: var(--vds-space-2-5);
     --chip-gap: var(--vds-gap-icon-compact, 0.25rem);
-    --chip-font-size: var(--vds-text-xs, 0.75rem);
-    --chip-icon-size: var(--vds-icon-beside-xs, 1rem);
+    --chip-font-size: var(--vds-text-xs);
+    --chip-icon-size: var(--vds-icon-beside-xs);
     --chip-remove-size: 0.875rem;
     --chip-remove-icon-size: 0.5rem;
   }
 
   .vds-chip[data-size="lg"] {
-    --chip-height: var(--vds-size-lg, 2.5rem);
-    --chip-padding-inline: var(--vds-space-4, 1rem);
+    --chip-height: var(--vds-size-lg);
+    --chip-padding-inline: var(--vds-space-4);
     --chip-gap: var(--vds-gap-icon, 0.5rem);
-    --chip-font-size: var(--vds-text-base, 1rem);
-    --chip-icon-size: var(--vds-icon-beside-base, 1.375rem);
+    --chip-font-size: var(--vds-text-base);
+    --chip-icon-size: var(--vds-icon-beside-base);
     --chip-remove-size: 1.25rem;
     --chip-remove-icon-size: 0.75rem;
   }
@@ -254,9 +254,9 @@
    * 7. Disabled state
    * ───────────────────────────────────────────── */
   .vds-chip[aria-disabled="true"] {
-    --chip-background: var(--vds-color-bg-disabled, #f3f4f6);
-    --chip-border-color: var(--vds-color-border-disabled, #e5e7eb);
-    --chip-text-color: var(--vds-color-text-disabled, #9ca3af);
-    --chip-icon-color: var(--vds-color-text-disabled, #9ca3af);
+    --chip-background: var(--vds-color-bg-disabled);
+    --chip-border-color: var(--vds-color-border-disabled);
+    --chip-text-color: var(--vds-color-text-disabled);
+    --chip-icon-color: var(--vds-color-text-disabled);
   }
 }

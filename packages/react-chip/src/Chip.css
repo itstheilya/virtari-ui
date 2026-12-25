@@ -79,11 +79,11 @@
   .vds-chip[data-motion="enter"] {
     animation:
       vds-chip-grow var(--vds-spring-bud-duration, 300ms) var(--vds-spring-bud, ease-out),
-      vds-chip-show calc(var(--vds-duration-fast, 100ms) * 1.5) var(--vds-ease-out, ease-out);
+      vds-chip-show calc(var(--vds-duration-fast) * 1.5) var(--vds-ease-out, ease-out);
   }
   .vds-chip[data-motion="exit"] {
     pointer-events: none;
-    animation: vds-chip-leave calc(var(--vds-duration-fast, 100ms) * 1.2) var(--vds-ease-in-out, ease-in-out) forwards;
+    animation: vds-chip-leave calc(var(--vds-duration-fast) * 1.2) var(--vds-ease-in-out, ease-in-out) forwards;
   }
 
   @keyframes vds-chip-grow { from { scale: 0.6; } }
