@@ -127,6 +127,7 @@ Set `surfaceStyle` once on the provider, never as a string. A glass mode brings 
 | `elevated` | shadow | card-based and marketing layouts | more than three heights (resting, raised or hover, overlay), or a shadow as the only cue in dark |
 | `glass` | blur over the application's own backdrop | media-rich or branded screens where surfaces sit over imagery or color | more than two glass layers, a glass field inside a glass card, or secondary text on thin glass |
 | `liquid-glass` | translucent glass on every surface, control, bar and overlay, each with its own fill, tone filter and rim | applications that want the whole interface in glass over a colorful or moving backdrop; prefer tonal or glass for reading-heavy pages | your own backdrop-filter; a fill with lowered opacity; a blurred surface inside another; more than one tinted element per view |
+| `crystal-glass` | the glass of liquid glass, live where the finger is and drawn once everywhere else | long pages on phones, and older or weaker devices, in an application that wants the look of liquid glass | as a silent replacement for liquid glass; together with useLiquidGlass(); your own backdrop-filter; a fill with lowered opacity |
 
 ## Motion
 

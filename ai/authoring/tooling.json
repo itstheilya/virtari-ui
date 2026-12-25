@@ -106,6 +106,27 @@
       ],
       "related": [
         "tokens",
+        "core",
+        "surface-crystal-glass"
+      ]
+    },
+    {
+      "id": "surface-crystal-glass",
+      "category": "foundation",
+      "description": "The Crystal glass surface mode as its own install: liquid glass that is light enough for a long page on a phone. What moves under the finger is live, the rest is drawn once.",
+      "guidance": [
+        "Install it with `virtari init --surface crystal-glass` or `virtari add surface-crystal-glass`; the CLI brings liquid glass with it and adds both stylesheets after the tokens. As a package, import `@virtari-packages/surface-liquid-glass` and then `@virtari-packages/surface-crystal-glass`.",
+        "Set data-surface-style=\"liquid-glass\" on the document root and call useCrystalGlass() once, near the root of the app, in place of useLiquidGlass().",
+        "When people can choose between the two, call useCrystalGlass({ mode: \"liquid\" }) and set data-vds-liquid-mode=\"crystal\" when they pick Crystal glass."
+      ],
+      "pitfalls": [
+        "Do not switch someone from liquid glass to Crystal glass without saying so. They are two looks, and the choice belongs to the product or the person.",
+        "Do not call useLiquidGlass() and useCrystalGlass() in the same app.",
+        "Do not install it in an application that only uses liquid glass."
+      ],
+      "related": [
+        "surface-liquid-glass",
+        "tokens",
         "core"
       ]
     },

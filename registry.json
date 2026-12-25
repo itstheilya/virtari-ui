@@ -8403,6 +8403,47 @@
       "docs": "The Virtari CLI adds \"../surfaces/bordered/index.css\" to src/virtari/styles/index.css. With another CLI, add that import after the tokens. Then set data-surface-style=\"bordered\" on the document root."
     },
     {
+      "name": "surface-crystal-glass",
+      "type": "registry:style",
+      "title": "Surface Crystal Glass",
+      "description": "Crystal glass for Virtari: liquid glass that is light enough for a long page on a phone. What moves under the finger is live, the rest is drawn once. Install only the modes an application uses.",
+      "author": "Virtari",
+      "registryDependencies": [
+        "itstheilya/virtari-ui/surface-liquid-glass#cli-v0.2.0",
+        "itstheilya/virtari-ui/virtari-base#cli-v0.2.0",
+        "itstheilya/virtari-ui/virtari-license#cli-v0.2.0",
+        "itstheilya/virtari-ui/virtari-tokens#cli-v0.2.0"
+      ],
+      "files": [
+        {
+          "path": "registry/virtari/surface-crystal-glass/effect.ts",
+          "type": "registry:file",
+          "target": "~/src/virtari/surfaces/crystal-glass/effect.ts"
+        },
+        {
+          "path": "registry/virtari/surface-crystal-glass/index.css",
+          "type": "registry:file",
+          "target": "~/src/virtari/surfaces/crystal-glass/index.css"
+        },
+        {
+          "path": "registry/virtari/surface-crystal-glass/plan.ts",
+          "type": "registry:file",
+          "target": "~/src/virtari/surfaces/crystal-glass/plan.ts"
+        },
+        {
+          "path": "registry/virtari/surface-crystal-glass/react.ts",
+          "type": "registry:file",
+          "target": "~/src/virtari/surfaces/crystal-glass/react.ts"
+        },
+        {
+          "path": "registry/virtari/surface-crystal-glass/still.ts",
+          "type": "registry:file",
+          "target": "~/src/virtari/surfaces/crystal-glass/still.ts"
+        }
+      ],
+      "docs": "The Virtari CLI adds \"../surfaces/crystal-glass/index.css\" to src/virtari/styles/index.css. With another CLI, add that import after the tokens. Keep it after the import of liquid glass, which it builds on. Then set data-surface-style=\"liquid-glass\" on the document root and call useCrystalGlass() from \"../surfaces/crystal-glass/effect\" once."
+    },
+    {
       "name": "surface-elevated",
       "type": "registry:style",
       "title": "Surface Elevated",
@@ -8504,11 +8545,6 @@
           "path": "registry/virtari/surface-liquid-glass/react.ts",
           "type": "registry:file",
           "target": "~/src/virtari/surfaces/liquid-glass/react.ts"
-        },
-        {
-          "path": "registry/virtari/surface-liquid-glass/still.ts",
-          "type": "registry:file",
-          "target": "~/src/virtari/surfaces/liquid-glass/still.ts"
         }
       ],
       "docs": "The Virtari CLI adds \"../surfaces/liquid-glass/index.css\" to src/virtari/styles/index.css. With another CLI, add that import after the tokens. Then set data-surface-style=\"liquid-glass\" on the document root."

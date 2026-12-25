@@ -87,9 +87,10 @@ One row per package. Read the package skill for exact exports and props.
 | Skill | Main exports | Use for |
 | --- | --- | --- |
 | `virtari-surface-bordered` | no component | The bordered surface mode as its own install, for data-heavy screens such as tables, settings and admin tools. Surfaces separate by a line. |
+| `virtari-surface-crystal-glass` | no component | The Crystal glass surface mode as its own install: liquid glass that is light enough for a long page on a phone. What moves under the finger is live, the rest is drawn once. |
 | `virtari-surface-elevated` | no component | The elevated surface mode as its own install, for card-based and marketing layouts. Surfaces separate by a shadow. |
 | `virtari-surface-glass` | no component | The glass surface mode as its own install, for interfaces over media or a colorful backdrop. Surfaces separate by a blurred backdrop. |
-| `virtari-surface-liquid-glass` | `GlassPart`, `GlassMaterial`, `GlassOptics`, `GlassLook`, `GlassSurface` | The liquid glass surface mode as its own install, for interfaces that should look like one lit sheet of glass. Surfaces separate by liquid glass, on surfaces and controls. |
+| `virtari-surface-liquid-glass` | `GlassPart`, `GlassMaterial`, `GlassOptics`, `GlassLook`, `GlassSurface`, `GlassPlan`, `GlassPlanHost` | The liquid glass surface mode as its own install, for interfaces that should look like one lit sheet of glass. Surfaces separate by liquid glass, on surfaces and controls. |
 
 ## foundations
 

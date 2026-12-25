@@ -102,6 +102,7 @@ These paths are relative to the installed skill bundle root. Load the focused sk
 - `virtari-core/SKILL.md` — Global CSS reset, cascade ordering, base typography, focus, native scrolling and visually hidden helpers.
 - `virtari-shaders-core/SKILL.md` — Shader sources, palettes, strengths and cost limits shared by the web and React Native shader packs, without DOM or React.
 - `virtari-surface-bordered/SKILL.md` — The bordered surface mode as its own install, for data-heavy screens such as tables, settings and admin tools. Surfaces separate by a line.
+- `virtari-surface-crystal-glass/SKILL.md` — The Crystal glass surface mode as its own install: liquid glass that is light enough for a long page on a phone. What moves under the finger is live, the rest is drawn once.
 - `virtari-surface-elevated/SKILL.md` — The elevated surface mode as its own install, for card-based and marketing layouts. Surfaces separate by a shadow.
 - `virtari-surface-glass/SKILL.md` — The glass surface mode as its own install, for interfaces over media or a colorful backdrop. Surfaces separate by a blurred backdrop.
 - `virtari-surface-liquid-glass/SKILL.md` — The liquid glass surface mode as its own install, for interfaces that should look like one lit sheet of glass. Surfaces separate by liquid glass, on surfaces and controls.

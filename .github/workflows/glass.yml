@@ -4,6 +4,7 @@ on:
   pull_request:
     paths:
       - "packages/surface-liquid-glass/**"
+      - "packages/surface-crystal-glass/**"
       - "packages/react-shaders/**"
       - "apps/docs/src/motion-lab/**"
       - "scripts/check-glass-engines.mjs"

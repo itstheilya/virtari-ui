@@ -524,7 +524,7 @@ async function createOutput() {
       docs: info.directory.startsWith("react-")
         ? `Import from "./src/virtari/components/${info.item}". Source and styles are installed into your project and can be edited.`
         : isSurface(info.directory)
-          ? `The Virtari CLI adds "../surfaces/${info.directory.slice(8)}/index.css" to src/virtari/styles/index.css. With another CLI, add that import after the tokens. Then set data-surface-style="${info.directory.slice(8)}" on the document root.`
+          ? `The Virtari CLI adds "../surfaces/${info.directory.slice(8)}/index.css" to src/virtari/styles/index.css. With another CLI, add that import after the tokens. ${info.directory === "surface-crystal-glass" ? `Keep it after the import of liquid glass, which it builds on. Then set data-surface-style="liquid-glass" on the document root and call useCrystalGlass() from "../surfaces/crystal-glass/effect" once.` : `Then set data-surface-style="${info.directory.slice(8)}" on the document root.`}`
           : undefined,
     });
   }

@@ -8462,6 +8462,47 @@ Read [source-registry.md](../../virtari-design-system/references/source-registry
       "docs": "The Virtari CLI adds \"../surfaces/bordered/index.css\" to src/virtari/styles/index.css. With another CLI, add that import after the tokens. Then set data-surface-style=\"bordered\" on the document root."
     },
     {
+      "name": "surface-crystal-glass",
+      "type": "registry:style",
+      "title": "Surface Crystal Glass",
+      "description": "Crystal glass for Virtari: liquid glass that is light enough for a long page on a phone. What moves under the finger is live, the rest is drawn once. Install only the modes an application uses.",
+      "author": "Virtari",
+      "registryDependencies": [
+        "itstheilya/virtari-ui/surface-liquid-glass#cli-v0.2.0",
+        "itstheilya/virtari-ui/virtari-base#cli-v0.2.0",
+        "itstheilya/virtari-ui/virtari-license#cli-v0.2.0",
+        "itstheilya/virtari-ui/virtari-tokens#cli-v0.2.0"
+      ],
+      "files": [
+        {
+          "path": "registry/virtari/surface-crystal-glass/effect.ts",
+          "type": "registry:file",
+          "target": "~/src/virtari/surfaces/crystal-glass/effect.ts"
+        },
+        {
+          "path": "registry/virtari/surface-crystal-glass/index.css",
+          "type": "registry:file",
+          "target": "~/src/virtari/surfaces/crystal-glass/index.css"
+        },
+        {
+          "path": "registry/virtari/surface-crystal-glass/plan.ts",
+          "type": "registry:file",
+          "target": "~/src/virtari/surfaces/crystal-glass/plan.ts"
+        },
+        {
+          "path": "registry/virtari/surface-crystal-glass/react.ts",
+          "type": "registry:file",
+          "target": "~/src/virtari/surfaces/crystal-glass/react.ts"
+        },
+        {
+          "path": "registry/virtari/surface-crystal-glass/still.ts",
+          "type": "registry:file",
+          "target": "~/src/virtari/surfaces/crystal-glass/still.ts"
+        }
+      ],
+      "docs": "The Virtari CLI adds \"../surfaces/crystal-glass/index.css\" to src/virtari/styles/index.css. With another CLI, add that import after the tokens. Keep it after the import of liquid glass, which it builds on. Then set data-surface-style=\"liquid-glass\" on the document root and call useCrystalGlass() from \"../surfaces/crystal-glass/effect\" once."
+    },
+    {
       "name": "surface-elevated",
       "type": "registry:style",
       "title": "Surface Elevated",
@@ -8563,11 +8604,6 @@ Read [source-registry.md](../../virtari-design-system/references/source-registry
           "path": "registry/virtari/surface-liquid-glass/react.ts",
           "type": "registry:file",
           "target": "~/src/virtari/surfaces/liquid-glass/react.ts"
-        },
-        {
-          "path": "registry/virtari/surface-liquid-glass/still.ts",
-          "type": "registry:file",
-          "target": "~/src/virtari/surfaces/liquid-glass/still.ts"
         }
       ],
       "docs": "The Virtari CLI adds \"../surfaces/liquid-glass/index.css\" to src/virtari/styles/index.css. With another CLI, add that import after the tokens. Then set data-surface-style=\"liquid-glass\" on the document root."
@@ -9367,8 +9403,9 @@ Usage:
   virtari skills sync [skill...] [--area <area>] [--skills-dir .agents/skills] [--overwrite] [--dry-run]
 
 Surface modes are tonal (the default, always installed), bordered, elevated,
-glass and liquid-glass. Each is installed on its own: name one with --surface,
-or add it later with virtari add surface-<mode>.
+glass, liquid-glass and crystal-glass. Each is installed on its own: name one
+with --surface, or add it later with virtari add surface-<mode>. In React,
+crystal-glass brings liquid-glass with it, because it draws with the same glass.
 
 Skills follow what the project uses. Init and skills add install the start,
 task and foundation skills of the project's areas (React and the design file,
@@ -9915,7 +9952,7 @@ async function mergeDependencies(cwd, dependencies, dryRun) {
   return added;
 }
 
-const SURFACE_MODES = ["tonal", "bordered", "elevated", "glass", "liquid-glass"];
+const SURFACE_MODES = ["tonal", "bordered", "elevated", "glass", "liquid-glass", "crystal-glass"];
 
 function surfaceItems(value) {
   const modes = (value ?? "tonal").split(",").map((mode) => mode.trim()).filter(Boolean);
@@ -10038,7 +10075,10 @@ function printSurfaceHelp(items, registry, config) {
     if (!name.startsWith("surface-")) continue;
     const mode = name.slice(8);
     const exported = mode.replace(/-([a-z])/g, (_, letter) => letter.toUpperCase());
-    if (native) console.log(`Turn on ${mode} with <VirtariProvider surfaceStyle={${exported}}>, after import { ${exported} } from "${(config?.target ?? SOURCE_PREFIX).replace(/\/$/, "")}/surfaces/${mode}".`);
+    const source = `${(config?.target ?? SOURCE_PREFIX).replace(/\/$/, "")}/surfaces/${mode}`;
+    if (native) console.log(`Turn on ${mode} with <VirtariProvider surfaceStyle={${exported}}>, after import { ${exported} } from "${source}".`);
+    // Crystal glass is a way to draw liquid glass, so it is turned on by its hook and not by a value of its own.
+    else if (mode === "crystal-glass") console.log(`Turn on ${mode} with data-surface-style="liquid-glass" on the <html> element and useCrystalGlass() from "${source}/effect", once, near the root of the app.`);
     else console.log(`Turn on ${mode} with data-surface-style="${mode}" on the <html> element.`);
   }
 }

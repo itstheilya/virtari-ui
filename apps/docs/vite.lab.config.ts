@@ -20,7 +20,7 @@ export default mergeConfig(base, {
             { name: "flags", test: /react-flag\/src\/generated/, priority: 3 },
             { name: "lab", tags: ["$initial"], priority: 2 },
             // The glass draws the first screen: it must not wait for every component.
-            { name: "glass", test: /surface-liquid-glass/, priority: 4 },
+            { name: "glass", test: /surface-(liquid|crystal)-glass/, priority: 4 },
             { name: "phone", test: /libphonenumber|react-phone-input/, priority: 3 },
             { name: "docs", priority: 1 },
           ],

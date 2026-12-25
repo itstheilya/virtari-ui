@@ -825,6 +825,23 @@ export function textBehind(host: Element) {
 }
 let probe: HTMLCanvasElement | undefined
 
+/**
+ * How opaque an element is. A canvas that has just been drawn often fades in over what stood there
+ * before it. The picture of the page is not taken again for every step of that fade, so it has both
+ * as they will be when the fade is over.
+ */
+function opacityOf(element: Element, style: CSSStyleDeclaration): number {
+  const now = Number(style.opacity)
+  if (now === 1 && !(element.nextElementSibling instanceof HTMLCanvasElement)) return 1
+  if (!(element instanceof HTMLCanvasElement || element.nextElementSibling instanceof HTMLCanvasElement)) return now
+  for (const animation of element.getAnimations()) {
+    if (!(animation instanceof CSSTransition) || animation.transitionProperty !== 'opacity') continue
+    const end = Number((animation.effect as KeyframeEffect | null)?.getKeyframes().at(-1)?.opacity)
+    if (Number.isFinite(end)) return end
+  }
+  return now
+}
+
 export function drawDom(ctx: CanvasRenderingContext2D, root: Element, options: DomSnapshotOptions) {
   const { origin, region, pinnedIn, behind, skip, onStale, cacheKey = document.documentElement.className, found } = options
   const originX = origin.left
@@ -840,7 +857,7 @@ export function drawDom(ctx: CanvasRenderingContext2D, root: Element, options: D
     // (Each of these is read once: a computed value is worked out again on every read.)
     const display = style.display
     if (display === 'none' || style.visibility === 'hidden') return
-    const opacity = parentOpacity * Number(style.opacity)
+    const opacity = parentOpacity * opacityOf(element, style)
     if (opacity < 0.01) return
     const position = isDeferred || element === root ? '' : style.position
     if (position === 'fixed' || position === 'sticky') {
