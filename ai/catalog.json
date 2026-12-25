@@ -199010,8 +199010,8 @@
     },
     {
       "id": "apps/docs/src/components/Layout.tsx",
-      "sha256": "ee5135f81e140f1e8d18abb9d9b6038bf691c3771f773dcc3a0aa9c9afdd8224",
-      "bytes": 6562,
+      "sha256": "4f4fdac816f6e6237bcb56d5b953293035d174bf3632d15ad7da993096d1b6a7",
+      "bytes": 7087,
       "kind": "tsx"
     },
     {
@@ -199946,8 +199946,8 @@
     },
     {
       "id": "apps/docs/src/styles/shell.css",
-      "sha256": "bb758fcf975e84103e6ee07d66a810a52a2a0ac5da473e9a35280a04bbb93d2a",
-      "bytes": 7998,
+      "sha256": "806a87eb16045ea10f5d7e1ee24cdec6a04896ae80a33e9c447584d6740c42d1",
+      "bytes": 8909,
       "kind": "css"
     },
     {
