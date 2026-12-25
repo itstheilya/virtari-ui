@@ -69,6 +69,10 @@ All documentation sections importing this package (some demonstrate another pack
 - `native-color-picker/3` — Appearance; source `native/apps/example/src/pages/ColorPickerPage.tsx` lines 44–47.
 - `native-color-picker/4` — From a button; source `native/apps/example/src/pages/ColorPickerPage.tsx` lines 48–57.
 - `native-color-picker/5` — States; source `native/apps/example/src/pages/ColorPickerPage.tsx` lines 58–60.
+- `native-color-ring/1` — Basic; source `native/apps/example/src/pages/ColorRingPage.tsx` lines 18–23.
+- `native-color-ring/2` — Marks; source `native/apps/example/src/pages/ColorRingPage.tsx` lines 24–31.
+- `native-color-ring/3` — Your own middle; source `native/apps/example/src/pages/ColorRingPage.tsx` lines 32–34.
+- `native-color-ring/4` — Disabled; source `native/apps/example/src/pages/ColorRingPage.tsx` lines 35–37.
 - `native-copy-button/1` — On a value; source `native/apps/example/src/pages/CopyButtonPage.tsx` lines 12–17.
 - `native-copy-button/2` — Variants; source `native/apps/example/src/pages/CopyButtonPage.tsx` lines 18–20.
 - `native-copy-button/3` — Sizes; source `native/apps/example/src/pages/CopyButtonPage.tsx` lines 21–24.

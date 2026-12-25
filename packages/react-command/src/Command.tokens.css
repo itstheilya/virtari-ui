@@ -3,6 +3,7 @@
      the result list needs the room. 40rem = 640px. */
   .vds-command-dialog {
     --command-dialog-width: 40rem;
+    --command-dialog-top: clamp(var(--vds-space-4, 1rem), 12dvh, 8rem);
   }
 
   .vds-command {
@@ -16,13 +17,15 @@
     --vds-command-input-fg: var(--vds-color-text, #111827);
     --vds-command-input-placeholder-fg:
       var(--vds-color-text-muted, #6b7280);
-    --vds-command-input-padding-inline: var(--vds-space-3, 0.75rem);
+    --vds-command-input-padding-inline: var(--vds-space-4, 1rem);
+    --vds-command-input-gap: var(--vds-space-3, 0.75rem);
+    --vds-command-input-font-size: var(--vds-text-sm, 0.875rem);
     --vds-command-input-padding-block: var(--vds-space-3, 0.75rem);
     --vds-command-input-border-block-end: 1px solid
       var(--vds-color-border-default, var(--vds-color-border, #e5e7eb));
 
     --vds-command-list-max-block-size: 20rem;
-    --vds-command-list-padding: var(--vds-space-1, 0.25rem);
+    --vds-command-list-padding: var(--vds-space-2, 0.5rem);
 
     --vds-command-item-padding-inline: var(--vds-space-3, 0.75rem);
     --vds-command-item-padding-block: var(--vds-space-2, 0.5rem);
