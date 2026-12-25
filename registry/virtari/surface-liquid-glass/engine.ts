@@ -189,46 +189,37 @@ export type GlassLens = {
      */
     radial?: number
     /**
-     * Bezel bend, as Glisse's glass bends a picture (github.com/0kzh/glisse, MIT): a point a share
-     * x of the bevel's width in from the edge shows what lies `bend × (1 − √((2 − x) x))` further
-     * in, along the way in from the rim. `depth` is the bevel's width and `bend` the pull at the
-     * very edge, both in CSS px (a bevel as wide as half the glass is a dome: a lens; a negative
-     * bend pulls outwards). `zoom` magnifies about the centre (1 = not at all). `split` is how far
-     * apart the colours are read along the bend, as a share of it (Glisse: 0.2 × its dispersion).
-     * `shine` is the light on the rim, 0–1: a white line 1.2px wide, lit from the upper left and,
-     * as its echo, the lower right. `refract`, `magnify`, `radial` and the bend band are then unused.
+     * Bezel bend, as Glisse's glass bends a picture (github.com/0kzh/glisse, MIT): a point a
+     * share x of the bevel in from the edge shows what lies `bend × (1 − √((2 − x) x))` further
+     * in. `depth`: the bevel's width, `bend`: the pull at the very edge (CSS px; negative pulls
+     * outwards), `zoom` magnifies about the centre, `split`: how far the colours part, as a share
+     * of the bend, `shine` (0–1): the white line on the rim. `refract`, `magnify`, `radial` and
+     * the bend band are then unused.
      */
     bezel?: { depth: number; bend: number; zoom?: number; split?: number; shine?: number }
     /**
-     * The lifted lens of a tab bar (GlassTabBar), a capsule that bends its picture its own way
-     * (tabLens in the shader): `back` is the page with the bar on it, bent round the lens and not
-     * magnified; `front` the labels alone, magnified by `zoom` and curled in at the rim. `lift` is
-     * how far it is up (0–1), `size` how much of its size it has. The bend is measured for a lens
-     * 78px tall: `px` is how many CSS px one of its px takes on another (default 1). The other bends are then unused;
-     * the light, the rim and the shadow are the lens's as on any glass.
+     * The lifted lens of a tab bar (GlassTabBar; tabLens in the shader): `back` is the page with
+     * the bar on it, bent round the lens; `front` the labels alone, magnified by `zoom` and
+     * curled in at the rim. `lift`: how far it is up (0–1), `size`: how much of its size it has,
+     * `px`: CSS px to one px of the 78px tall lens it was measured on (default 1). The other
+     * bends are then unused.
      */
     tab?: { lift: number; size: number; zoom: number; dark: boolean; px?: number }
     /**
-     * Glass that travels over a page changing under it (a slide's thumb over its track): the
-     * painter paints all of it on every frame, and the glass reads only what lies under its body,
-     * bent `refract` at most, and as far again as its blur gathers. Only that part of the
-     * picture is uploaded; the rest of the texture keeps what it last held, which the glass never
-     * reads (and once it would, the whole picture is painted again). Glass whose reading that does
-     * not bound (a bezel, a radial bend, a frost, a blob or droplets, glass melted into another)
-     * uploads its whole picture as before.
+     * For glass that travels over a changing page (a slide's thumb over its track): only the part
+     * of the picture under its body, as far as its bend and blur reach, is uploaded. Glass whose
+     * reading that does not bound (a bezel, a radial bend, a frost, a blob, droplets, melted
+     * glass) uploads all of it.
      */
     part?: boolean
   }
   /**
-   * What the rim mirrors, while the glass is clear: the page around it (see MIRROR). `paint` draws it into a context
-   * whose origin is the canvas's top-left (one unit = one CSS px), `reach` CSS px past the canvas
-   * on every side; leave the glass itself out. `height` is the glass's own height at rest, in CSS
-   * px: the rim looks about that far. A neighbour brighter or more colourful than the surface
-   * shows on the rim that faces it, and the rim light's far side takes its colour. Without it the
-   * glass mirrors the surface colour alone, which shows nothing. The picture is small and taken
-   * rarely: when sizes and colours are re-read and when the canvas changes size, a few times a
-   * second at most. `live` takes it again while the glass moves, too. A picture that shows
-   * something new does not replace the last one at once: the rim goes over to it (MIRROR.fade).
+   * What the rim mirrors while the glass is clear (see MIRROR). `paint` draws the page around it
+   * into a context whose origin is the canvas's top-left (CSS px), `reach` px past the canvas on
+   * every side, without the glass itself. `height`: the glass's height at rest, about as far as
+   * the rim looks. Left out, the glass mirrors the surface colour alone. The picture is small and
+   * taken rarely; `live` takes it again while the glass moves. The rim fades to a new one
+   * (MIRROR.fade).
    */
   reflection?: { paint: (around: CanvasRenderingContext2D, reach: number) => void; height: number; live?: boolean }
   /** Fine-tuning of the look. Every field defaults to the kit's own value, noted in brackets. */
@@ -288,13 +279,11 @@ export type GlassView = {
    */
   repaint?: boolean
   /**
-   * What surrounds the glass, when it changes and neither the glass nor what lies behind it
-   * does, as a box that scrolls beside it. `'moving'` while it changes: the picture the rim
-   * mirrors (see `reflection`) is not taken until it rests, whoever asks for it. `'changed'` (and
-   * wake the engine) once it has come to rest: that picture is taken again, and nothing else is
-   * read. The glasses told so on one frame go over to their new pictures together, a frame apart.
-   * The engine sets both itself for a box that scrolls beside glass that mirrors (AROUND_REST);
-   * whoever changes the surroundings some other way sets `'changed'`.
+   * What surrounds the glass has changed, and neither the glass nor what lies behind it has.
+   * `'moving'` while it changes: the rim's picture (`reflection`) waits. `'changed'` (and wake
+   * the engine) once it rests: that picture alone is taken again. The engine sets both for a box
+   * that scrolls beside glass that mirrors (AROUND_REST); whoever changes the surroundings
+   * another way sets `'changed'`.
    */
   around?: 'moving' | 'changed'
   visible: boolean
@@ -357,23 +346,17 @@ export type GlassEngine = {
   /** Schedule a frame (call after changing state the springs read). */
   wake: () => void
   /**
-   * Hands the engine a motion that resizes or moves glass from outside it (a spring on a host's
-   * height, written to the DOM). `step` is called at the start of every frame, before any glass
-   * is measured or drawn, with the seconds since the last one, and says whether it still moves:
-   * the glass is then drawn as its host is on that same frame. A loop of its own beside the
-   * engine's runs after the glass has drawn, and the glass shows the frame before. A motion
-   * that rests is let go of; the function returned lets go of it sooner.
+   * Hands the engine a motion that resizes or moves glass from outside (a spring on a host's
+   * height). `step` runs at the start of every frame, before any glass is measured or drawn, with
+   * the seconds since the last one, and says whether it still moves. A loop of its own would run
+   * after the glass has drawn, one frame late. The function returned lets go of it.
    */
   drive: (step: (dt: number) => boolean) => () => void
   /**
-   * Lights a glass at its centre with no press behind it, for one that answers what has ended by
-   * itself (see the rule above GLOW). A button takes the light of a press (GLOW: it comes up,
-   * holds a moment and fades as it spreads): GlassLayer calls it with the swell of a `pulse`. A
-   * surface takes the soft light of a choice made in it (GLOW's `select` values). `on`: the
-   * element the light is measured on when it is not the canvas's parent (a thumb in its track);
-   * `press: true` gives a surface the button's light, spilling past its edge as an open
-   * surface's does (a thumb that has ended a slide: white glass shows a light only around itself).
-   * `brief: true` times it by GLOW_BRIEF: it peaks at once and fades fast.
+   * Lights a glass at its centre with no press behind it (see the rule above GLOW): a button with
+   * the light of a press, a surface with that of a choice. `on`: the element the light is
+   * measured on when it is not the canvas's parent; `press: true` gives a surface the button's
+   * light, spilling past its edge; `brief: true` times it by GLOW_BRIEF.
    */
   light: (view: GlassView, how?: { on?: HTMLElement; press?: boolean; brief?: boolean }) => void
   /**
@@ -674,12 +657,10 @@ export function cohesionSoftness(height: number) {
 
 /**
  * Budding: a row of droplets let out of a body's end as one chain (GlassLayer with more than one
- * `data-vds-glass-drop`; GlassSearch's layers). The body pulls back, and its end leaves the first
- * droplet behind where that one belongs: it swells there and pinches off. The others come out
- * of the first one's far side as one small string, and grow as they spread to their places,
- * letting go of each other on the way. Going back in is one quick motion (SPRINGS.budIn). Each
- * droplet's own element rides with it (GlassLayer writes where it is and how far out). These
- * values are the look: do not tune them casually.
+ * `data-vds-glass-drop`; GlassSearch's layers). The first swells at the body's end and pinches
+ * off; the others come out of its far side and part on the way to their places. Going back in is
+ * one quick motion (SPRINGS.budIn). Each droplet's element rides with it. These values are the
+ * look: do not tune them casually.
  */
 export const BUD = {
   /**
@@ -711,10 +692,10 @@ export const HANDED_ON = new WeakSet<Event>()
 
 /**
  * The kit's two tempos. `default`: every motion at the time it was made with. `quick`: the same
- * motions in less time, after Emil Kowalski's rules for interface motion: a list or a menu that opens
- * is in place within 2% by 250 ms and gone by 200 (closing a little faster than opening), a
- * disclosure by 300, a label that changes by 250. Only the time changes, never the shape. The page's tempo is `setGlassTempo`'s
- * (it also marks <html data-vds-glass-tempo>); a component's `tempo` prop overrides it for that one.
+ * motions in less time, after Emil Kowalski's rules for interface motion: a menu is in place by
+ * 250 ms and gone by 200, a disclosure by 300, a label by 250. The page's tempo is
+ * `setGlassTempo`'s (it marks <html data-vds-glass-tempo>); a component's `tempo` prop overrides
+ * it.
  */
 export type GlassTempo = 'default' | 'quick'
 /** What `quick` plays the motions at. Popups: × their pace. Menu: its spring times (seconds). */
@@ -807,12 +788,10 @@ export const GOOEY = {
 }
 
 /**
- * The morphing popup: a control that becomes its surface. The surface (Card's glass, as in the
- * gooey popup) comes out over the control itself: round all the way, a little past its own box,
- * then settled, while the control lets go of its label and its glass gives way to the card. The
- * surface's content comes into focus inside it as it grows. Closing is a calmer motion of its
- * own: the content goes first and the surface slides back into the control, slowing as it lands. Used by GlassPopup with `opening: 'morph'` (`glass-popup.tsx`). These values are the
- * look: do not tune them casually.
+ * The morphing popup: a control that becomes its surface (GlassPopup with `opening: 'morph'`,
+ * `glass-popup.tsx`). The surface comes out over the control, round, a little past its box, then
+ * settled; its content comes into focus as it grows. Closing is calmer: the content goes first
+ * and the surface slides back. These values are the look: do not tune them casually.
  */
 export const MORPH = {
   /** The side that grows the most: its speed, and damping (below 1 it lands past the surface and comes back). */
@@ -873,14 +852,11 @@ export const MORPH = {
   /** Asked to close, the surface stays as it is this long (seconds) before it goes back in. */
   closeDelay: 0,
   /**
-   * `closeSoft: 1`: closing is a motion of its own (`0`: the opening played backwards). The
-   * surface goes back into the control on one spring with no bounce (`closeSpeed`), slowing as it
-   * lands, and the control stays still: it is not thrown, does not swell and does not light up. The content
-   * does not wait for the glass: it is gone `closeFade` seconds after the close begins. A choice's
-   * light comes into the control with the surface and narrows to `closeGlowReach` (× the control's
-   * height) as it does, so it does not flood the control. `closeKick`:
-   * with the opening played backwards, how much of the throw the control takes once the surface
-   * is back in (× `kick`; 0 = it stays still).
+   * `closeSoft: 1`: closing is a motion of its own (`0`: the opening backwards): the surface goes
+   * back on one spring with no bounce (`closeSpeed`), the control stays still, and the content is
+   * gone after `closeFade` seconds. A choice's light narrows to `closeGlowReach` (× the control's
+   * height) on the way. `closeKick`: with the opening played backwards, the share of `kick` the
+   * control takes at the end.
    */
   closeSoft: 1,
   closeSpeed: 14,
@@ -1019,7 +995,7 @@ uniform vec4 uBlob;
 uniform vec2 uBlobShape, uBlobNeck, uBlobFade;
 uniform float uRim, uCaustic, uInner, uTopRefl, uTopBase, uRimWidth, uFresnel;
 uniform float uShadow, uShadowSoft, uShadowOffset, uShadowFlush;
-uniform float uLightMix, uEdgeClear;
+uniform float uLightMix, uEdgeClear, uDeep;
 uniform vec3 uSurface, uColor, uBorder;
 uniform float uBorderWidth, uBorderAlpha;
 // An outline (GlassLens.outline): its colour and opacity, and its width.
@@ -1515,6 +1491,27 @@ void main() {
     return;
   }
 #endif
+
+  // Deep in a glass there is no bevel, no rim, no shadow and nothing it mirrors: only the page, its
+  // frost, the tint and the light from above. On a card that is nearly all of it, so it is worked
+  // out here and the rest of the shader is left alone. (The same values as below come to there.)
+  if (uDeep > 0.0 && dist < -uDeep) {
+    bool bezel = uBezel.x > 0.0;
+    vec2 body = vec2(uBodyX, 0.0);
+    vec2 at = uCenter + (bezel ? body + (local - body) / uBezel.z : local / (uMag + 1.0));
+    float lod = bezel ? 0.0 : max(uBlurCenter + uBlurShift, 0.0);
+    vec3 glass = uFrostPass.x > 1.5 ? frostPicture() : uFrostBlur > 0.0 ? frosted(at, uFrostBlur) : backdrop(toUv(at), lod);
+    if (pre) {
+      outColor = vec4(glass, 1.0);
+      return;
+    }
+    if (uSaturation != 1.0) glass = max(mix(vec3(dot(glass, vec3(0.2126, 0.7152, 0.0722))), glass, uSaturation), 0.0);
+    float top = (1.0 - smoothstep(-0.05, 0.75, local.y / uHalf.y)) * (1.0 - (local.x - uBodyX) / uHalf.x * 0.12) * uTopRefl * 0.6 + uTopBase;
+    glass = mix(glass * dim(1.0 - vec3(1.0, 1.0, 0.72) * top), uColor, uFrost);
+    vec4 fg = texture(uFront, gl_FragCoord.xy / uSize) * uFrost;
+    outColor = fg + vec4(clamp(glass, 0.0, 1.0), 1.0) * (1.0 - fg.a);
+    return;
+  }
 
   // Melted into other glass (COHESION), both canvases draw one body: each its own side of the line
   // where the two glasses are as near (side: how much nearer the nearest neighbour is here). What
@@ -2205,14 +2202,11 @@ function createEngine(): GlassEngine | null {
     return true
   }
   /**
-   * Puts a canvas into a picture, on the texture unit that is active. Its storage is made once
-   * for a size (with every mip level, where the picture is seen blurred) and a canvas of that size
-   * is then written into it in place: asking for a new image on every upload makes the GPU give
-   * the texture new storage each time.
-   * With `part`, only that part of the canvas is written, once the storage is there: the part it
-   * wrote is returned, null for all of it. (The part is copied into a canvas of its own size and
-   * that one is uploaded: browsers do not agree on which part of a canvas a sub-rectangle upload
-   * takes once it is flipped, as these are.)
+   * Puts a canvas into a picture, on the active texture unit. The storage is made once for a size
+   * and then written in place: a new image on every upload makes the GPU give it new storage each
+   * time. With `part`, only that part is written, once the storage is there; returns the part
+   * written, null for all of it. (It goes through a canvas of its own: browsers disagree on
+   * sub-rectangles of a flipped upload.)
    */
   const upload = (to: Picture, from: HTMLCanvasElement, mipmapped: boolean, part?: Part | null): Part | null => {
     const w = from.width
@@ -2278,13 +2272,10 @@ function createEngine(): GlassEngine | null {
     return l
   }
   /**
-   * Glass frosted all over shows nothing of the page sharper than its frost: every reading of the
-   * page is at mip level log2(0.8 × the frost's softness in device px) − 0.5 or above (frosted in
-   * FRAGMENT). The levels beneath that are never read. So the page is painted that many halvings
-   * smaller to begin with, `most` at most, and the shader reads it that many levels lower
-   * (uBackSkip): a quarter or a sixteenth of the pixels to paint, upload and build mipmaps from,
-   * on every frame of live glass. Glass that shows the page sharp anywhere (no frost, a frost
-   * mixed with the sharp bend, a blob with a glass of its own) keeps the full picture.
+   * Glass frosted all over reads the page at mip level log2(0.8 × the frost's softness in device
+   * px) − 0.5 or above (frosted in FRAGMENT). So the page is painted that many halvings smaller,
+   * `most` at most, and read that many levels lower (uBackSkip). Glass that shows the page sharp
+   * anywhere keeps the full picture.
    */
   const BACK_SKIP = { most: 2 }
   const backSkipOf = (m: GlassLens, dpr: number) => {
@@ -2301,13 +2292,11 @@ function createEngine(): GlassEngine | null {
   const around = layer()
   if (!around.ctx) return null
   /**
-   * `busy`: a picture is due (or was taken) while something on the page moved or was lit: it is taken once all is still.
-   * `pic` is the picture the glass reads. While the rim goes over to a new one (MIRROR.fade) it is
-   * two pictures mixed: `was`, what it held when that began, and `next`, the new one. `since`:
-   * when it began (0 = it is not under way), `over`: how long it takes (ms), `even`: at an even
-   * pace (`live` glass, whose pictures follow one another) and not as a breath, `dx`, `dy`:
-   * where `was` lies from the new picture, in its widths and heights. `glance`: the last picture
-   * taken, very small, to tell whether the next one shows anything new.
+   * `busy`: a picture is due while something moved or was lit: it is taken once all is still.
+   * `pic` is what the glass reads; during a fade (MIRROR.fade) it is `was` mixed with `next`.
+   * `since`: when the fade began (0: none), `over`: its length (ms), `even`: at an even pace
+   * (`live` glass), `dx`, `dy`: where `was` lies from the new picture, in its widths and heights.
+   * `glance`: the last picture, very small, to tell whether the next shows anything new.
    */
   type Mirrored = {
     pic: Picture
@@ -2587,9 +2576,12 @@ function createEngine(): GlassEngine | null {
   }
   /** What a view's canvas shows now: its uniforms (empty = nothing usable) and its CSS box. */
   const shown = new WeakMap<GlassView, { sent: number[]; box: string }>()
+  /** The views whose first frame has been put off once (see `draw`). */
+  const met = new WeakSet<GlassView>()
 
   const views = new Set<GlassView>()
   const reduced = window.matchMedia('(prefers-reduced-motion: reduce)')
+  const coarse = window.matchMedia('(pointer: coarse)')
   // Animation turned off on the page: the nearest `data-motion` around a canvas is "none"
   // ("full" inside it turns it on again). Kept per view until an attribute changes or the
   // view is read again.
@@ -2697,14 +2689,11 @@ function createEngine(): GlassEngine | null {
     return stepSpring(s.glow, target, held ? { omega: (2 * Math.PI) / Math.max(LIGHT.rise, 0.01), zeta: clamp(1 - LIGHT.riseBounce, 0.05, 1) } : { omega: (2 * Math.PI) / Math.max(LIGHT.fade, 0.01), zeta: 1 }, dt)
   }
 
-  // The flash of a press on a button (GLOW): the rule above GLOW, applied. A view that says
-  // `button: true` is lit where a press lands on it (or at its centre, by Space / Enter): the
-  // light comes up, holds for as long as the press does (`hold` at least) and fades as it
-  // spreads. Each button keeps its own: how bright, how far it has spread, where it landed (from
-  // the host's centre, px), how long it still holds, how many presses' worth is asked for, how
-  // small the glass is (which set of values it takes), its height, and what holds it.
-  // A surface keeps one too, for a choice pressed in it (`choice`): the same light with GLOW's
-  // `select` values, measured in the choice's own height.
+  // The flash of a press on a button (the rule above GLOW, applied). Each button keeps its own: how
+  // bright, how far it has spread, where it landed (from the host's centre, px), how long it still
+  // holds, how many presses' worth is asked for, how small the glass is (which set of values it
+  // takes), its height, and what holds it. A surface keeps one too, for a choice pressed in it
+  // (`choice`): GLOW's `select` values, measured in the choice's own height.
   type Flash = { glow: Spring; spread: Spring; x: number; y: number; hold: number; level: number; small: number; height: number; by: number; key: boolean; choice: boolean; halo: boolean; brief: boolean }
   /** What counts as a choice inside a surface. */
   const CHOICES = ':is([role=option],[role=menuitem],[data-vds-glass-item],[data-vds-glass-pick])'
@@ -3083,14 +3072,11 @@ function createEngine(): GlassEngine | null {
   }
 
   /**
-   * Where glass with `refraction.part` reads its picture of the page, in device px of its canvas:
-   * null where that is not bounded (see `part`), or is most of the canvas anyway.
-   * The shader reads the page (`bent` in FRAGMENT) only where the glass covers the pixel, within
-   * under 1.5 CSS px of its edge, at `uCenter + local / (uMag·h + 1)`, pushed `refract·(1 + 0.35
-   * uDisp)` design units at most, and down the mip levels to max(blurCenter, blurEdge) +
-   * uBlurShift: a reading of level k and its neighbours come from within 2^(k+2) px of level 0,
-   * on canvases of odd sizes too. The part is rounded out to PART.grain px, so that the canvas it
-   * is copied into (which only grows) reaches its size in a few steps.
+   * Where glass with `refraction.part` reads its picture of the page, in device px of its canvas;
+   * null where that is not bounded, or is most of the canvas. The shader (`bent` in FRAGMENT)
+   * reads within 1.5 CSS px of the glass's edge, at `uCenter + local / (uMag·h + 1)`, pushed
+   * `refract·(1 + 0.35 uDisp)` design units at most; mip level k reaches 2^(k+2) px of level 0.
+   * Rounded out to PART.grain px.
    */
   const PART = { grain: 32, most: 0.85 }
   const partOf = (v: GlassView, m: GlassLens, dpr: number, devW: number, devH: number, skip: number): Part | null => {
@@ -3165,15 +3151,34 @@ function createEngine(): GlassEngine | null {
     return (x1 - x0) * (y1 - y0) < SHOWN.most * devW * devH ? { x: x0, y: y0, w: x1 - x0, h: y1 - y0 } : null
   }
 
+  /**
+   * How deep in the glass (design units) nothing of its rim is left, so that the shader takes its
+   * short way (uDeep in FRAGMENT). 0: never, for glass that is more than frost and a tint, or too
+   * small to have such a middle.
+   */
+  const deepOf = (m: GlassLens, dpr: number, melted: number, glows: boolean, lit: boolean) => {
+    const r = m.refraction
+    if (!r || melted || glows || lit || m.face || m.frame || r.tab || (r.radial ?? 0) > 0 || clamp(r.blurMix ?? 1) < 1) return 0
+    if (m.blob || (m.droplet && m.droplet.r > 0) || m.droplets?.length) return 0
+    const half = Math.min(m.hx, m.hy) / m.unit
+    const k = m.tune ?? {}
+    const bevel = Math.max(m.bevel, 2)
+    const px = 1 / (m.unit * dpr)
+    const reached = m.reflection ? clamp(m.reflection.height * MIRROR.reach, MIRROR.reachMin, Math.max(MIRROR.reachMin, MIRROR.reachMax)) : 0
+    const mirrors = (Math.max(0.01, MIRROR.depth) * Math.max(1, Math.min(m.hx, m.hy, reached || Infinity))) / m.unit
+    const lines = 7 * Math.max(1.1 * px, 1) * Math.max(0.05, k.rimWidth ?? 1) + ((m.borderWidth ?? 0) + 3) / m.unit
+    const deep = Math.max(1.2 * bevel + 3, bevel * 0.35 * Math.max(0.05, k.bendDepth ?? 1), m.band ?? 0, (r.bezel?.depth ?? 0) / m.unit, mirrors, lines, 4 * FROST_PASS.most * px) + 1
+    return deep < 0.8 * half ? deep : 0
+  }
+
   /** What a cursor's light changes on a frame, and nothing else. */
   const TURNS = new Set(['uLightDir', 'uLightMix'])
   /**
    * Where the light shows when it alone has turned, in device px of the canvas: four strips along
-   * the rim. The middle of the glass is the same as before, and on a card it is nearly all of it.
-   * A strip is as deep as the rim's own line (`rimLine` in FRAGMENT ends 3.4 of its widths in), the
-   * soft edge of light past it (`soft`, CSS px), and the bow of a round corner, which stands off
-   * both sides by 0.3 of its radius. Null: the strips would be most of the glass, or the light
-   * reaches further than the rim (a melted, faced or framed glass).
+   * the rim. A strip is as deep as the rim's line (3.4 of its widths, `rimLine` in FRAGMENT), the
+   * soft light past it (`soft`, CSS px) and the bow of a round corner (0.3 of its radius). Null:
+   * the strips would be most of the glass, or the light reaches past the rim (melted, faced or
+   * framed glass).
    */
   const RIM = { soft: 6, pad: 3, most: 0.5 }
   const rimOf = (m: GlassLens, dpr: number, devW: number, devH: number, melted: number): Shown[] | null => {
@@ -3280,19 +3285,21 @@ function createEngine(): GlassEngine | null {
           p.at = now
         }
       }
+      // The first picture of the page has told the glass more than it knew (there is text behind
+      // it): it comes in on the next frame as it should be, instead of being drawn twice.
+      if (layers && v.dirty && !on.sent.length && !met.has(v)) {
+        met.add(v)
+        p.w = 0
+        wake()
+        return
+      }
     }
     sent.length = names.length = sizes.length = 0
-    // The surroundings, for the reflection. The picture is taken when it is first needed, and
-    // again when sizes and colours are re-read or the canvas changes size, AROUND_EVERY apart at
-    // most (a change that comes sooner waits its turn). A scroll takes none: what surrounds the
-    // glass rides along. Until then the picture stays where it was taken, even if the canvas has
-    // moved since.
-    // Only clear glass mirrors: in full while its own colour covers it no more than a clear
-    // button's tint does (0.6), less as the cover grows, and not at all once the glass is its
-    // own colour (tinted glass, a lens frosted over at rest, a control painted in its fill).
-    // Unlit glass mirrors nothing either. Glass that mirrors nothing takes no picture.
-    // (Unlit is a strength of 1e-4, never 0: the shadow is divided by it. A mirror that faint is
-    // under a thousandth of a level on screen, and its picture was a walk of the page for nothing.)
+    // The surroundings, for the reflection: taken when first needed, and again when sizes and colours
+    // are re-read or the canvas changes size, AROUND_EVERY apart at most. A scroll takes none. Only
+    // clear glass mirrors: in full up to a cover of 0.6 (a clear button's tint), less as it grows,
+    // not at all once the glass is its own colour. Glass that is unlit, or mirrors nothing, takes no
+    // picture. (Unlit is a strength of 1e-4, never 0: the shadow is divided by it.)
     const clear = r ? clamp((1 - (m.face?.kitLight ?? r.frost)) / 0.4) : 0
     const mirror = m.strength * Math.max(0, m.tune?.mirror ?? 1) * clear
     /** The face's own light reads the surroundings, further out than the kit's. */
@@ -3380,7 +3387,9 @@ function createEngine(): GlassEngine | null {
         // goes on from what it shows on this frame. `live` glass takes one picture after another,
         // and goes from each to the next at an even pace, in the time between two.
         if (a.since && now - a.since >= a.over) settle(a)
-        const over = Math.max(0, f.live ? Math.min(MIRROR.fade, AROUND_EVERY) : MIRROR.fade)
+        // (On a phone a large glass takes it at once: a fade is a whole card drawn five times over
+        // for a change of colour on its rim.)
+        const over = coarse.matches && devW * devH >= FROST_PASS.area ? 0 : Math.max(0, f.live ? Math.min(MIRROR.fade, AROUND_EVERY) : MIRROR.fade)
         const same = a.pic.tex !== null && a.w === aw && a.h === ah && a.reach === reach
         const glanced = over > 0 ? glanceOf(around.canvas) : null
         if (same && glanced && a.glance && unlike(glanced, a.glance) && mixerOf()) {
@@ -3579,6 +3588,7 @@ function createEngine(): GlassEngine | null {
       }
       set(NEAR_PAIR[i], near![i * NEAR_VALUES + NEAR_VALUES - 2], near![i * NEAR_VALUES + NEAR_VALUES - 1])
     }
+    set('uDeep', deepOf(m, dpr, count, !!glow, !!light))
     // The same layers and the same uniforms as the frame on the canvas: nothing to draw.
     if (fresh && on.sent.length === sent.length && sent.every((value, i) => value === on.sent[i])) return
     const turned = fresh && on.sent.length === sent.length && sent.every((value, i) => value === on.sent[i] || TURNS.has(names[i >> 2]))
@@ -3843,15 +3853,11 @@ function createEngine(): GlassEngine | null {
     wake()
   }
 
-  // A box that scrolls within a rim's reach changes what that rim mirrors, under the glass or
-  // beside it (a column of slides next to a button), and tells the glass nothing. So the engine
-  // listens for every glass that mirrors, whatever it is made of. No picture of the surroundings
-  // is taken while the box scrolls, not even one the glass asks for itself (a dot chosen in it):
-  // once no scroll has been heard for AROUND_REST the box has come to rest, and every glass
-  // beside it takes its picture again, one for the whole scroll (see `around` on GlassView). A
-  // box is measured against the glass once, on the first scroll of a run; after that a scroll
-  // costs nothing. A page that scrolls takes the glass and its surroundings along, and a box
-  // with the glass inside it is its owner's to follow: neither is heard here.
+  // A box that scrolls within a rim's reach changes what that rim mirrors and tells the glass
+  // nothing, so the engine listens for every glass that mirrors. No picture of the surroundings is
+  // taken while it scrolls; once no scroll has been heard for AROUND_REST, every glass beside it
+  // takes one (see `around` on GlassView). A box is measured against the glass once, on the first
+  // scroll of a run. A page that scrolls, or a box with the glass inside it, is not heard here.
   const AROUND_REST = 120
   const scrolling = { at: 0, timer: 0, boxes: new Set<Element>(), beside: new Set<GlassView>() }
   const rested = () => {

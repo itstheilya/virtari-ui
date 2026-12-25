@@ -43,6 +43,12 @@ export type GlassLevels = { luma: number; contrast: number; bright: number; deta
 Source: `packages/surface-liquid-glass/src/adapt.ts`
 
 ```tsx
+export function printOf(picture: HTMLCanvasElement): number | null;
+```
+
+Source: `packages/surface-liquid-glass/src/adapt.ts`
+
+```tsx
 export function readLevels(picture: HTMLCanvasElement, box: { x: number; y: number; w: number; h: number }, scale: number, fill: string): GlassLevels | null;
 ```
 
@@ -253,46 +259,37 @@ export type GlassLens = {
      */
     radial?: number
     /**
-     * Bezel bend, as Glisse's glass bends a picture (github.com/0kzh/glisse, MIT): a point a share
-     * x of the bevel's width in from the edge shows what lies `bend × (1 − √((2 − x) x))` further
-     * in, along the way in from the rim. `depth` is the bevel's width and `bend` the pull at the
-     * very edge, both in CSS px (a bevel as wide as half the glass is a dome: a lens; a negative
-     * bend pulls outwards). `zoom` magnifies about the centre (1 = not at all). `split` is how far
-     * apart the colours are read along the bend, as a share of it (Glisse: 0.2 × its dispersion).
-     * `shine` is the light on the rim, 0–1: a white line 1.2px wide, lit from the upper left and,
-     * as its echo, the lower right. `refract`, `magnify`, `radial` and the bend band are then unused.
+     * Bezel bend, as Glisse's glass bends a picture (github.com/0kzh/glisse, MIT): a point a
+     * share x of the bevel in from the edge shows what lies `bend × (1 − √((2 − x) x))` further
+     * in. `depth`: the bevel's width, `bend`: the pull at the very edge (CSS px; negative pulls
+     * outwards), `zoom` magnifies about the centre, `split`: how far the colours part, as a share
+     * of the bend, `shine` (0–1): the white line on the rim. `refract`, `magnify`, `radial` and
+     * the bend band are then unused.
      */
     bezel?: { depth: number; bend: number; zoom?: number; split?: number; shine?: number }
     /**
-     * The lifted lens of a tab bar (GlassTabBar), a capsule that bends its picture its own way
-     * (tabLens in the shader): `back` is the page with the bar on it, bent round the lens and not
-     * magnified; `front` the labels alone, magnified by `zoom` and curled in at the rim. `lift` is
-     * how far it is up (0–1), `size` how much of its size it has. The bend is measured for a lens
-     * 78px tall: `px` is how many CSS px one of its px takes on another (default 1). The other bends are then unused;
-     * the light, the rim and the shadow are the lens's as on any glass.
+     * The lifted lens of a tab bar (GlassTabBar; tabLens in the shader): `back` is the page with
+     * the bar on it, bent round the lens; `front` the labels alone, magnified by `zoom` and
+     * curled in at the rim. `lift`: how far it is up (0–1), `size`: how much of its size it has,
+     * `px`: CSS px to one px of the 78px tall lens it was measured on (default 1). The other
+     * bends are then unused.
      */
     tab?: { lift: number; size: number; zoom: number; dark: boolean; px?: number }
     /**
-     * Glass that travels over a page changing under it (a slide's thumb over its track): the
-     * painter paints all of it on every frame, and the glass reads only what lies under its body,
-     * bent `refract` at most, and as far again as its blur gathers. Only that part of the
-     * picture is uploaded; the rest of the texture keeps what it last held, which the glass never
-     * reads (and once it would, the whole picture is painted again). Glass whose reading that does
-     * not bound (a bezel, a radial bend, a frost, a blob or droplets, glass melted into another)
-     * uploads its whole picture as before.
+     * For glass that travels over a changing page (a slide's thumb over its track): only the part
+     * of the picture under its body, as far as its bend and blur reach, is uploaded. Glass whose
+     * reading that does not bound (a bezel, a radial bend, a frost, a blob, droplets, melted
+     * glass) uploads all of it.
      */
     part?: boolean
   }
   /**
-   * What the rim mirrors, while the glass is clear: the page around it (see MIRROR). `paint` draws it into a context
-   * whose origin is the canvas's top-left (one unit = one CSS px), `reach` CSS px past the canvas
-   * on every side; leave the glass itself out. `height` is the glass's own height at rest, in CSS
-   * px: the rim looks about that far. A neighbour brighter or more colourful than the surface
-   * shows on the rim that faces it, and the rim light's far side takes its colour. Without it the
-   * glass mirrors the surface colour alone, which shows nothing. The picture is small and taken
-   * rarely: when sizes and colours are re-read and when the canvas changes size, a few times a
-   * second at most. `live` takes it again while the glass moves, too. A picture that shows
-   * something new does not replace the last one at once: the rim goes over to it (MIRROR.fade).
+   * What the rim mirrors while the glass is clear (see MIRROR). `paint` draws the page around it
+   * into a context whose origin is the canvas's top-left (CSS px), `reach` px past the canvas on
+   * every side, without the glass itself. `height`: the glass's height at rest, about as far as
+   * the rim looks. Left out, the glass mirrors the surface colour alone. The picture is small and
+   * taken rarely; `live` takes it again while the glass moves. The rim fades to a new one
+   * (MIRROR.fade).
    */
   reflection?: { paint: (around: CanvasRenderingContext2D, reach: number) => void; height: number; live?: boolean }
   /** Fine-tuning of the look. Every field defaults to the kit's own value, noted in brackets. */
@@ -356,13 +353,11 @@ export type GlassView = {
    */
   repaint?: boolean
   /**
-   * What surrounds the glass, when it changes and neither the glass nor what lies behind it
-   * does, as a box that scrolls beside it. `'moving'` while it changes: the picture the rim
-   * mirrors (see `reflection`) is not taken until it rests, whoever asks for it. `'changed'` (and
-   * wake the engine) once it has come to rest: that picture is taken again, and nothing else is
-   * read. The glasses told so on one frame go over to their new pictures together, a frame apart.
-   * The engine sets both itself for a box that scrolls beside glass that mirrors (AROUND_REST);
-   * whoever changes the surroundings some other way sets `'changed'`.
+   * What surrounds the glass has changed, and neither the glass nor what lies behind it has.
+   * `'moving'` while it changes: the rim's picture (`reflection`) waits. `'changed'` (and wake
+   * the engine) once it rests: that picture alone is taken again. The engine sets both for a box
+   * that scrolls beside glass that mirrors (AROUND_REST); whoever changes the surroundings
+   * another way sets `'changed'`.
    */
   around?: 'moving' | 'changed'
   visible: boolean
@@ -429,23 +424,17 @@ export type GlassEngine = {
   /** Schedule a frame (call after changing state the springs read). */
   wake: () => void
   /**
-   * Hands the engine a motion that resizes or moves glass from outside it (a spring on a host's
-   * height, written to the DOM). `step` is called at the start of every frame, before any glass
-   * is measured or drawn, with the seconds since the last one, and says whether it still moves:
-   * the glass is then drawn as its host is on that same frame. A loop of its own beside the
-   * engine's runs after the glass has drawn, and the glass shows the frame before. A motion
-   * that rests is let go of; the function returned lets go of it sooner.
+   * Hands the engine a motion that resizes or moves glass from outside (a spring on a host's
+   * height). `step` runs at the start of every frame, before any glass is measured or drawn, with
+   * the seconds since the last one, and says whether it still moves. A loop of its own would run
+   * after the glass has drawn, one frame late. The function returned lets go of it.
    */
   drive: (step: (dt: number) => boolean) => () => void
   /**
-   * Lights a glass at its centre with no press behind it, for one that answers what has ended by
-   * itself (see the rule above GLOW). A button takes the light of a press (GLOW: it comes up,
-   * holds a moment and fades as it spreads): GlassLayer calls it with the swell of a `pulse`. A
-   * surface takes the soft light of a choice made in it (GLOW's `select` values). `on`: the
-   * element the light is measured on when it is not the canvas's parent (a thumb in its track);
-   * `press: true` gives a surface the button's light, spilling past its edge as an open
-   * surface's does (a thumb that has ended a slide: white glass shows a light only around itself).
-   * `brief: true` times it by GLOW_BRIEF: it peaks at once and fades fast.
+   * Lights a glass at its centre with no press behind it (see the rule above GLOW): a button with
+   * the light of a press, a surface with that of a choice. `on`: the element the light is
+   * measured on when it is not the canvas's parent; `press: true` gives a surface the button's
+   * light, spilling past its edge; `brief: true` times it by GLOW_BRIEF.
    */
   light: (view: GlassView, how?: { on?: HTMLElement; press?: boolean; brief?: boolean }) => void
   /**
@@ -626,14 +615,13 @@ export type GlassOptics = {
   refraction?: number
   /**
    * How the rim bends. `edge` (default): along the rim, as deep as the bevel. `radial`: towards
-   * the centre, by 6.5% of the viewport × `refraction`, fading over half the glass (`bendCurve`
-   * sets how fast, `bendDepth` how far), and the frost blurs the bent picture: the SVG card's rim.
-   * `bezel`: straight in from the rim, as light bends through a rounded bezel (Glisse's glass,
+   * the centre, by 6.5% of the viewport × `refraction`, over half the glass (`bendCurve`: how
+   * fast, `bendDepth`: how far). `bezel`: straight in from the rim (Glisse's glass,
    * github.com/0kzh/glisse, MIT). `bendDepth` is then the bevel's width as a share of half the
-   * glass's shorter side (0–1; 1 is a dome: a lens; left out: 0.3 of the shorter side, 36px at
-   * most), `refraction` how far the rim bends as a share of that width (default 2; half of it is
-   * the pull at the very edge; below 0 it bends the other way), `dispersion` how far the colours
-   * split (default 0.6) and `zoom` how much the middle magnifies. `bendCurve` and `magnify` are unused.
+   * shorter side (1 is a dome; default 0.3 of the shorter side, 36px at most), `refraction` the
+   * bend as a share of that width (default 2; below 0 it bends the other way), `dispersion` the
+   * split of the colours (default 0.6) and `zoom` how much the middle magnifies; `bendCurve` and
+   * `magnify` are unused.
    */
   bendMode?: 'edge' | 'radial' | 'bezel'
   /** × how far in from the rim the bend reaches (default 1). */
@@ -764,6 +752,11 @@ export type DomSnapshotOptions = {
    * is pinned to the viewport is no part of the page around, and would be left behind by a scroll.
    */
   pinnedIn?: { left: number; top: number; right: number; bottom: number }
+  /**
+   * The picture is of what lies behind this element: a fixed or sticky one painted over it (a bar
+   * the page scrolls under) is left out.
+   */
+  behind?: Element
   /** Return true to leave an element and everything inside it out. */
   skip?: (element: Element) => boolean
   /** Called when an image or an SVG that was not ready has loaded: draw again. */
