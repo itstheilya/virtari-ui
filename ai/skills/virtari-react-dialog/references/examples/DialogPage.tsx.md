@@ -844,8 +844,8 @@ function AccessibilitySection() {
             the trigger was removed).
           </li>
           <li>
-            <strong>Scroll lock.</strong> Body scrolling is disabled while the
-            dialog is open via <VirtariInlineCode>react-remove-scroll</VirtariInlineCode>.
+            <strong>Scroll lock.</strong> The page behind stays still while the
+            dialog is open. A scrollbar that takes room stays in place, so nothing shifts.
           </li>
           <li>
             <strong>Dismissal.</strong> Escape, outside-click, and any{" "}

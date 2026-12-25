@@ -13,6 +13,7 @@ import { useId } from '../id';
 import * as PopperPrimitive from '../popper';
 import { createPopperScope } from '../popper';
 import { Portal as PortalPrimitive } from '../portal';
+import { ScrollLock } from '../scroll-lock';
 import { Primitive } from '../primitive';
 import { controlName } from '../control-name';
 import { createSlot } from '../slot';
@@ -22,7 +23,6 @@ import { useLayoutEffect } from '../use-layout-effect';
 import { usePrevious } from '../use-previous';
 import { VISUALLY_HIDDEN_STYLES } from '../visually-hidden';
 import { hideOthers } from 'aria-hidden';
-import { RemoveScroll } from 'react-remove-scroll';
 
 import type { Scope } from '../context';
 
@@ -805,7 +805,7 @@ const SelectContentImpl = React.forwardRef<
         isPositioned={isPositioned}
         searchRef={searchRef}
       >
-        <RemoveScroll as={Slot} allowPinchZoom>
+        <ScrollLock as={Slot} allowPinchZoom>
           <FocusScope
             asChild
             // we make sure we're not trapping once it's been closed
@@ -882,7 +882,7 @@ const SelectContentImpl = React.forwardRef<
               />
             </DismissableLayer>
           </FocusScope>
-        </RemoveScroll>
+        </ScrollLock>
       </SelectContentProvider>
     );
   }

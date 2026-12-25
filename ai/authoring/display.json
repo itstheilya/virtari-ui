@@ -230,16 +230,17 @@
     {
       "id": "react-skeleton",
       "category": "feedback",
-      "description": "Reserve loading geometry using rectangular or circular placeholders sized to the forthcoming content.",
+      "description": "Reserve loading geometry using rectangular or circular placeholders sized to the forthcoming content, lit by one wave of light.",
       "guidance": [
         "Set width and height to CSS strings or numbers interpreted as pixels. With neither specified the CSS default is full inline width and 1rem block height.",
         "Use circle with equal width and height for an avatar placeholder. The regular skeleton follows --vds-radius-md and circle uses the full-radius token.",
+        "Wrap the skeletons of one region in SkeletonGroup: one light passes over all of them together, in the reading direction. Use animation=wave on a Skeleton that stands alone; the default is pulse, and none holds it still. Do not put real content inside a SkeletonGroup, because the wave dims everything in it and the group is hidden from assistive technology.",
         "Treat skeleton shapes as decorative and place aria-busy on the region being updated. Supply one useful loading announcement separately if needed rather than repeating a status label on every skeleton.",
         "Reserve dimensions close to the final content to reduce layout movement when loading finishes."
       ],
       "pitfalls": [
         "Skeleton is a div and does not set aria-hidden, aria-busy or a status role automatically.",
-        "Its CSS includes an infinite opacity pulse and no local reduced-motion rule. A consumer must not assume this component alone handles the preference."
+        "With reduced motion or data-motion=none the wave stops and the skeleton only changes opacity slowly. Do not add a second animation on top of it."
       ],
       "related": ["react-avatar", "react-card", "react-spinner", "react-visually-hidden"]
     },

@@ -17,6 +17,7 @@ import { Button } from "@virtari-packages/react-button";
 import { InputField } from "@virtari-packages/react-input";
 import { Badge } from "@virtari-packages/react-badge";
 import { Section } from "../components";
+import { cornerInside } from "../components/cornerInside";
 
 const gridStyle: CSSProperties = {
   display: "grid",
@@ -87,6 +88,7 @@ export function CardPage() {
             ...gridStyle,
             padding: "var(--vds-space-4)",
             borderRadius: "var(--vds-radius-card)",
+            ...cornerInside("var(--vds-space-4)", "var(--vds-radius-card)", false),
             background: "var(--vds-color-bg-subtle)",
           }}
         >

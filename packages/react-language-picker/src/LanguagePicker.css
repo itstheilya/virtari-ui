@@ -55,14 +55,15 @@
     align-self: flex-start;
     min-inline-size: 0;
     max-inline-size: 100%;
-    overflow: hidden;
+    /* Cut at the end of the line only: Arabic script reaches below a tight line box. */
+    overflow: clip visible;
     text-overflow: ellipsis;
     white-space: nowrap;
     font-weight: var(--_lp-subtitle-weight);
     font-size: var(--language-picker-trigger-subtitle-font-size);
     color: var(--_lp-subtitle-color);
     font-family: var(--_lp-script-stack);
-    line-height: 1.12;
+    line-height: 1.3;
     /* plaintext so a Persian `فارسی` reads RTL inside an LTR trigger (and
      * vice-versa) without flipping layout. */
     unicode-bidi: plaintext;
@@ -137,6 +138,7 @@
   }
 
   .vds-language-picker-option-primary {
+    max-inline-size: 100%;
     overflow: hidden;
     text-overflow: ellipsis;
     white-space: nowrap;
@@ -202,6 +204,7 @@
   }
 
   .vds-language-label-primary {
+    max-inline-size: 100%;
     overflow: hidden;
     text-overflow: ellipsis;
     white-space: nowrap;

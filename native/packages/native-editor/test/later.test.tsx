@@ -3,7 +3,8 @@ import { useState } from "react";
 import { fireEvent, render, screen } from "@virtari-packages/native-test";
 import { Editor, addMark, fromHTML, fromMarkdown, isTextBlock, isUnknownBlock, normalizeMarks, toHTML, toMarkdown, toPlainText, type EditorBlock, type EditorMark, type EditorValue } from "../src";
 
-const video = { id: "v", type: "video", text: "A <clip> -->", src: "https://a.b/v.mp4", align: "center", source: { format: "web", data: { loop: true } } } as unknown as EditorBlock;
+// A type no release knows yet. It was "video" until the editor learned to draw one.
+const video = { id: "v", type: "hologram", text: "A <clip> -->", src: "https://a.b/v.mp4", align: "center", source: { format: "web", data: { loop: true } } } as unknown as EditorBlock;
 const later = { type: "size", start: 0, end: 3, value: "24px" } as unknown as EditorMark;
 const doc = (): EditorValue => ({ version: 1, blocks: [{ id: "a", type: "paragraph", text: "hey", marks: [later] }, video, { id: "z", type: "paragraph", text: "end" }] });
 const input = (id: string) => screen.getByTestId(`editor-block-${id}`);
@@ -16,7 +17,7 @@ function Host() {
 
 test("an unknown block is shown as a note, has no input, and is saved untouched after an edit beside it", async () => {
   await render(<Host />);
-  expect(screen.getByText("This block cannot be shown here (video)")).toBeTruthy();
+  expect(screen.getByText("This block cannot be shown here (hologram)")).toBeTruthy();
   expect(screen.queryByTestId("editor-block-v")).toBeNull();
   await fireEvent.changeText(input("z"), "end of it");
   expect(last.blocks[1]).toBe(video);

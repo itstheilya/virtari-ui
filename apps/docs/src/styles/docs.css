@@ -308,7 +308,7 @@
 }
 
 .docs-icons-toggle button[data-active] {
-  background-color: var(--vds-color-bg-subtle, var(--vds-color-bg));
+  background-color: var(--vds-color-neutral-a3);
   color: var(--vds-color-text);
 }
 
@@ -346,7 +346,7 @@
 }
 
 .docs-icons-tile:hover {
-  background-color: var(--vds-color-bg-subtle, var(--vds-color-bg));
+  background-color: var(--vds-color-neutral-a3);
   border-color: var(--vds-color-border-muted);
 }
 
@@ -395,7 +395,7 @@
 }
 /* Introduction uses the same Card, Grid, Badge and Button primitives as consumers. */
 .docs-language-statement { margin: 0; white-space: pre-line; font-size: clamp(28px, 3vw, 42px); font-weight: 650; line-height: 1.25; letter-spacing: -.025em; color: var(--vds-color-on-primary-container, var(--vds-color-primary-12)); }
-.docs-principle-card { background: var(--vds-color-surface-container-low, var(--vds-color-bg-subtle)); }
+.docs-principle-card { background: var(--vds-surface-bg); }
 .docs-principle-card .vds-card-content { margin-block-start: auto; }
 .docs-principle-icon { display: grid; place-items: center; inline-size: 44px; block-size: 44px; background: var(--vds-color-primary-a3); color: var(--vds-color-primary-11); border-radius: var(--vds-radius-control-action); margin-block-end: 12px; }
 .docs-principle-card .vds-card-description { line-height: 1.75; }

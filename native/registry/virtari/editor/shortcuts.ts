@@ -1,5 +1,5 @@
 /* Hardware keyboard shortcuts, as on the web editor. */
-import type { EditorBlockType, EditorToggleMark } from "./types";
+import type { EditorBlockType, EditorToggleMark } from "../../lib/editor-document";
 
 export interface KeyInfo { key: string; code?: string; metaKey?: boolean; ctrlKey?: boolean; shiftKey?: boolean; altKey?: boolean }
 

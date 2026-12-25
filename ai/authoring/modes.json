@@ -77,6 +77,23 @@
         "Every translucent control competes with the content beneath it. The built-in fills keep text contrast; a custom fill or a lowered opacity does not.",
         "A blurred surface inside another blurred surface loses its edge. Do not nest your own glass."
       ]
+    },
+    {
+      "id": "crystal-glass",
+      "surfaceStyle": "liquid-glass",
+      "drawnBy": "useCrystalGlass",
+      "name": "Crystal glass",
+      "separatesBy": "the glass of liquid glass, live where the finger is and drawn once everywhere else",
+      "useFor": "long pages on phones, and older or weaker devices, in an application that wants the look of liquid glass",
+      "never": "as a silent replacement for liquid glass; together with useLiquidGlass(); your own backdrop-filter; a fill with lowered opacity",
+      "description": "A lighter mode with an install of its own. The selection of tabs and bars and the knobs of switches and sliders bend light while they move. Buttons and cards are drawn once while the page rests, and bars and menus keep a frosted look, so scrolling draws nothing.",
+      "guidance": [
+        "Choose it for the product, or offer it beside liquid glass as a choice. Liquid glass never becomes Crystal glass by itself.",
+        "Everything else follows liquid glass: the same components, roles, attribute value and fallbacks."
+      ],
+      "pitfalls": [
+        "Glass that is drawn once does not follow a background that keeps moving behind it. Use liquid glass where that movement matters."
+      ]
     }
   ]
 }

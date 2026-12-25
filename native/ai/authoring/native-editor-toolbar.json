@@ -29,5 +29,5 @@
     "ToolbarColorPanel checks contrast for hex and rgb() values. Any other color format gets a white check on a dark disc.",
     "The bar has no picker for images, files or dates. A menu's panel is any node, but it stays inside the bar: for something larger open a Drawer or Dialog from an action."
   ],
-  "related": ["native-editor", "native-editor-rich", "native-tooltip", "native-primitives", "native-color-picker"]
+  "related": ["native-editor", "native-tooltip", "native-primitives", "native-color-picker"]
 }

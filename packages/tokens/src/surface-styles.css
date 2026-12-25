@@ -41,8 +41,8 @@
   :root, [data-theme], [data-surface-style], [data-field-tone] {
     /* Page background. App shells use this, not --vds-color-bg: elevated and
        glass need a canvas one step away from their surfaces. */
-    --vds-canvas-bg: var(--_vds-elevated-canvas-bg, var(--_vds-glass-canvas-bg, var(--_vds-liquid-canvas-bg, var(--vds-color-bg))));
-    --vds-surface-bg: var(--_vds-bordered-surface-bg, var(--_vds-elevated-surface-bg, var(--_vds-glass-surface-bg, var(--_vds-liquid-surface-bg, var(--vds-color-surface-container-low)))));
+    --vds-canvas-bg: var(--_vds-bordered-canvas-bg, var(--_vds-elevated-canvas-bg, var(--_vds-glass-canvas-bg, var(--_vds-liquid-canvas-bg, var(--vds-color-mode-canvas-tonal)))));
+    --vds-surface-bg: var(--_vds-bordered-surface-bg, var(--_vds-elevated-surface-bg, var(--_vds-glass-surface-bg, var(--_vds-liquid-surface-bg, var(--vds-color-mode-surface-tonal)))));
     --vds-navigation-bg: var(--_vds-bordered-navigation-bg, var(--_vds-elevated-navigation-bg, var(--_vds-glass-navigation-bg, var(--_vds-liquid-navigation-bg, var(--vds-color-mode-nav-tonal)))));
     --vds-overlay-bg: var(--_vds-bordered-overlay-bg, var(--_vds-glass-overlay-bg, var(--_vds-liquid-overlay-bg, var(--vds-color-mode-overlay-solid))));
     --vds-surface-border: var(--_vds-bordered-surface-border, var(--_vds-elevated-surface-border, var(--_vds-glass-surface-border, var(--_vds-liquid-surface-border, transparent))));

@@ -1,8 +1,8 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { useControllableState, useEvent, type TextInputRef } from "../../lib/utils";
 import { createHistory, recordHistory, travelHistory } from "./history";
-import { createEditorValue, getUnit, isTextBlock, replaceBlock, withUnitText, type EditorUnit } from "./model";
-import type { EditorBlock, EditorSelection, EditorText, EditorTyping, EditorValue } from "./types";
+import { createEditorValue, getUnit, isTextBlock, replaceBlock, withUnitText, type EditorUnit } from "../../lib/editor-document";
+import type { EditorBlock, EditorSelection, EditorText, EditorTyping, EditorValue } from "../../lib/editor-document";
 
 export interface Caret extends EditorSelection { key: string | null }
 interface Snapshot { value: EditorValue; caret: Caret }

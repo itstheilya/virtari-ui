@@ -1,6 +1,29 @@
 /* Virtari's own site: landing page, gallery, header and footer. Every color is a token role. */
 .site-wrap { max-inline-size: 1344px; margin-inline: auto; padding-inline: var(--site-gutter); }
-.site-loading { min-block-size: 100dvh; display: grid; place-items: center; }
+/* A page on its way: its real title, and one wave of light over the shape of the rest. As high as the window, so the
+   footer does not show and then jump. A page that is there at once is never announced by a flash of gray. */
+.page-wait { box-sizing: border-box; min-block-size: 100dvh; }
+/* The page is built under its skeleton, in the same cell, and comes forward when all of it is there. */
+.page-stack { display: grid; grid-template-columns: minmax(0, 1fr); }
+.page-stack > * { grid-area: 1 / 1; box-sizing: border-box; inline-size: 100%; min-inline-size: 0; }
+/* Hidden by a mask of no size. Glass takes no notice of that kind and draws the page behind it as it will be, and unlike
+   a filter it leaves fixed parts where they are. */
+.page-wait ~ * { mask: linear-gradient(transparent, transparent) 0 0 / 1px 1px no-repeat; pointer-events: none; }
+.backdrop > .vds-shader { --shader-reveal: 0s; }
+/* In view, because a shader out of view is not drawn. */
+.keep-light { position: fixed; inset-block-end: 0; inset-inline-start: 0; inline-size: 1px; block-size: 1px; overflow: hidden; opacity: 0; pointer-events: none; }
+.wait-part { animation: page-in var(--vds-duration-normal) var(--vds-ease-out) 90ms backwards; }
+.docs-main .wait-part { margin-block-start: var(--site-gap-block); }
+.wait-stage { display: grid; margin-block-start: var(--site-gap-part); min-block-size: 400px; align-content: center; justify-items: center; border-radius: var(--vds-radius-dialog); background: var(--frame-bg); box-shadow: var(--frame-edge); }
+.wait-card { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: var(--site-gap-block) var(--site-gap); inline-size: min(100% - 2 * var(--site-gap-block), 24rem); }
+.wait-card > :nth-child(n + 3) { grid-column: 1 / -1; }
+.wait-lines { display: grid; gap: var(--site-gap); }
+.wait-sample { display: grid; justify-items: center; inline-size: 100%; }
+.wait-text { display: grid; gap: var(--site-gap-section); margin-block-start: var(--site-gap-section); }
+.wait-tile { display: grid; gap: 12px; }
+.wait-hero { display: grid; align-content: center; gap: var(--site-gap-section); min-block-size: calc(100dvh - 2 * var(--site-header)); }
+.wait-hero .wait-lines { gap: clamp(16px, 2.4vw, 32px); }
+.wait-actions { display: flex; gap: var(--site-gap); }
 
 /* Header */
 .site-header {
@@ -56,7 +79,7 @@
    sides and one rising at the end. It is a part like the sections: each reads its own palette, so the brand ring retints the air. It is laid along the page, not pinned. */
 .docs-app[data-page="home"] { position: relative; isolation: isolate; background: none; }
 /* After the first page, the next one comes in softly instead of being cut to. */
-.docs-app[data-moved] :is(.landing, .gallery, .docs-workspace) { animation: page-in var(--vds-duration-slow) var(--vds-ease-out); }
+.docs-app[data-moved]:not([data-surface-style="glass"], [data-surface-style="liquid-glass"]) :is(.landing, .gallery:not(.page-wait), .docs-page-actions, .docs-stage, .docs-content) { animation: page-in var(--vds-duration-slow) var(--vds-ease-out); }
 /* A long page is laid out as it is reached, so opening it does not hold up the header on its way. */
 .gallery > section { content-visibility: auto; contain-intrinsic-block-size: auto 1200px; }
 @keyframes page-in { from { opacity: 0; } }
@@ -112,7 +135,7 @@
 .landing :is(h1, h2):lang(fa) { letter-spacing: 0; line-height: 1.3; font-weight: 700; }
 .landing p { margin: 0; font-size: var(--site-body); line-height: 1.6; color: var(--vds-color-text-muted); text-wrap: pretty; }
 .site-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; }
-.site-command { display: inline-flex; align-items: center; gap: 8px; max-inline-size: 100%; min-block-size: 40px; padding-inline: 16px 4px; border-radius: var(--site-cap); background: var(--vds-color-surface-container); color: var(--vds-color-text); }
+.site-command { display: inline-flex; align-items: center; gap: 8px; max-inline-size: 100%; min-block-size: 40px; padding-inline: 16px 4px; border-radius: var(--site-cap); background: var(--vds-color-neutral-a3); color: var(--vds-color-text); }
 .site-command code { font-family: var(--vds-font-mono); font-size: 14px; overflow-x: auto; white-space: nowrap; scrollbar-width: none; }
 .sec { padding-block-end: var(--sec); }
 .sec-head { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 20px 32px; margin-block-end: clamp(28px, 3vw, 44px); }
@@ -120,6 +143,10 @@
 
 /* Tiles */
 .wall-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 280px), 1fr)); gap: var(--vds-space-8) var(--site-gap-block); grid-auto-flow: dense; }
+/* Components without a web version have no live tile. */
+.native-only { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 280px), 1fr)); gap: var(--site-gap-block); }
+.native-only a { display: grid; align-content: start; gap: var(--vds-space-1); padding: var(--vds-space-5); border-radius: var(--vds-radius-card); background: var(--frame-bg); box-shadow: var(--frame-edge); color: var(--vds-color-text); text-decoration: none; }
+.native-only span { font-size: var(--site-small); line-height: var(--site-leading); color: var(--vds-color-text-muted); }
 /* The name is the link; its hit area covers the whole tile. */
 .tile { position: relative; display: grid; gap: 12px; min-inline-size: 0; }
 /* A tile is a ground, so a surface on it steps back towards the canvas. */
@@ -128,6 +155,8 @@
 /* One frame and one light for every specimen: the gallery tile, the wall and the stage of a component page.
    The ground is a step under the page and lit from above, so a surface standing on it reads as raised. */
 .docs-app { --frame-bg: linear-gradient(var(--vds-color-surface-container-low), var(--vds-color-bg-muted)); --frame-edge: inset 0 0 0 1px var(--vds-color-neutral-a3), inset 0 1px 0 var(--vds-color-white-a9); }
+/* In dark a card is lighter than what it stands on, so the frame stays at the page's own color. */
+.docs-app[data-theme="dark"] { --frame-bg: var(--vds-color-bg); }
 .docs-app[data-theme="dark"] { --frame-edge: inset 0 0 0 1px var(--vds-color-neutral-a3), inset 0 1px 0 var(--vds-color-white-a3); }
 [data-theme="dark"] .tile-shot { --vds-surface-bg: var(--vds-color-surface-container-high); }
 :is([data-surface-style="bordered"], [data-surface-style="glass"], [data-surface-style="liquid-glass"]) .tile-shot { --vds-surface-bg: initial; }
@@ -159,6 +188,7 @@
 .sp-num { font-variant-numeric: tabular-nums; }
 /* A plain surface for a specimen that has none of its own. */
 .sp-card { inline-size: 280px; max-inline-size: 100%; padding: 16px; border-radius: var(--vds-radius-card); background: var(--vds-surface-bg); border: 1px solid var(--vds-surface-border, transparent); box-shadow: var(--vds-surface-shadow); backdrop-filter: var(--vds-surface-backdrop); text-align: start; }
+.sp-card > * { --vds-radius-fit: max(var(--vds-radius-xs), var(--vds-radius-card) - 1px - 16px); }
 .sp-set { display: grid; padding-block: 4px; }
 .sp-set > * { min-block-size: 48px; }
 .sp-set > * + * { border-block-start: 1px solid var(--vds-color-border-muted); }
@@ -168,19 +198,24 @@
 .sp-price { display: flex; align-items: baseline; gap: 8px; margin: 0; font-family: var(--site-display); font-size: 36px; font-weight: 620; line-height: 1.1; letter-spacing: -.02em; color: var(--vds-color-text); font-variant-numeric: tabular-nums; }
 .sp-price small { font-family: var(--vds-font-sans, inherit); font-size: 14px; font-weight: 400; letter-spacing: 0; color: var(--vds-color-text-muted); }
 .sp-swatches, .sp-slides, .sp-dots { display: flex; align-items: center; }
-.sp-swatches { border-radius: var(--vds-radius-md); overflow: hidden; }
+.sp-swatches { border-radius: min(var(--vds-radius-md), var(--vds-radius-fit)); overflow: hidden; }
 .sp-swatches i { inline-size: 30px; block-size: 104px; }
 .sp-swatches i[data-on] { box-shadow: inset 0 0 0 3px var(--vds-color-white); }
 .sp-drop { display: grid; justify-items: center; gap: 8px; padding: 22px 24px; border: 1.5px dashed var(--vds-color-border-interactive); border-radius: var(--vds-radius-card); color: var(--vds-color-text-muted); }
 .sp-file { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: 12px; padding: 12px 14px; border-radius: var(--vds-radius-card); background: var(--vds-surface-bg); border: 1px solid var(--vds-surface-border, transparent); box-shadow: var(--vds-surface-shadow); color: var(--vds-color-text-muted); }
 .sp-file .sp-stack { gap: 8px; }
 .sp-command { inline-size: 300px; max-inline-size: 100%; }
-.sp-command.vds-card { padding: 0; }
+.sp-command.vds-card { padding: 0; --card-padding-inline: 0px; }
+.sp-command > .vds-command { --vds-command-radius: var(--vds-radius-flush); }
 .sp-bar { display: flex; align-items: center; gap: 4px; inline-size: 100%; max-inline-size: 520px; padding: 10px 12px 10px 20px; border-radius: var(--vds-radius-button); background: var(--vds-navigation-bg); border: 1px solid var(--vds-navigation-border, transparent); box-shadow: var(--vds-navigation-shadow, none); backdrop-filter: var(--vds-navigation-backdrop); }
 .sp-bar strong { margin-inline-end: 12px; }
+/* Three short steps fit a phone without the room a step usually keeps for its text. */
+.sp-wide .vds-stepper { --stepper-horizontal-item-min: 0px; grid-auto-columns: minmax(0, 1fr); }
 .sp-phone { inline-size: 380px; max-inline-size: 100%; }
 .sp-side { display: grid; gap: 10px; inline-size: 220px; padding: 14px 8px 8px; border-radius: var(--vds-radius-card); background: var(--vds-navigation-bg); border: 1px solid var(--vds-navigation-border, transparent); box-shadow: var(--vds-navigation-shadow, none); backdrop-filter: var(--vds-navigation-backdrop); text-align: start; }
 .sp-side > :first-child { padding-inline: 12px; }
+/* The card's corner less its border and padding, or the rounder shape items have of their own. */
+.sp-side .vds-nav__item { --item-radius: max(var(--vds-radius-nav-item), var(--vds-radius-card) - 9px); }
 .sp-scroll { block-size: 148px; }
 .sp-well { inline-size: 220px; padding-inline-end: 8px; }
 .sp-flow { flex-wrap: nowrap; gap: 0; }
@@ -203,7 +238,7 @@
 .tile-shot > .sp-sheet { align-self: end; }
 .sp-handle { justify-self: center; inline-size: 40px; block-size: 4px; border-radius: 4px; background: var(--vds-color-border-strong); }
 .sp-menu { gap: 2px; padding: 6px; inline-size: 216px; border-radius: var(--vds-radius-surface); }
-.sp-item { display: flex; align-items: center; gap: 10px; padding: 9px 12px; border-radius: var(--vds-radius-md); }
+.sp-item { display: flex; align-items: center; gap: 10px; padding: 9px 12px; border-radius: max(var(--vds-radius-xs), calc(var(--vds-radius-surface) - 7px)); }
 .sp-item[data-active] { background: var(--vds-color-surface-hover); }
 .sp-toast { grid-template-columns: auto 1fr auto; align-items: center; padding: 10px 10px 10px 16px; }
 .sp-toast strong { font-size: 14px; }
@@ -213,7 +248,7 @@
 
 /* Try it: one row of choices, four live components that answer it */
 .try-space { min-block-size: 1600px; }
-.wall-panel { display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; padding: 16px; }
+.wall-panel { display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; padding: var(--wall-pad); --wall-pad: 16px; }
 .wall-verbs .vds-tabs-trigger { --tabs-trigger-padding-inline: 2px; font-size: var(--site-label); white-space: nowrap; }
 .wall-cells { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: minmax(0, 1fr); gap: 24px 16px; }
 .wall-cells li { display: grid; gap: 12px; min-inline-size: 0; animation: try-in 420ms var(--vds-ease-fluid) both; }
@@ -221,7 +256,7 @@
 .landing .wall-cells p { margin-inline: 8px; font-size: var(--site-label); line-height: var(--site-leading-tight); }
 .wall-cells p a { margin-inline-end: 4px; color: var(--vds-color-text); font-weight: 600; text-decoration: none; }
 .wall-cells p a:hover { text-decoration: underline; text-underline-offset: 4px; }
-.well { display: grid; grid-template-columns: minmax(0, 1fr); place-items: center; block-size: 256px; padding: 20px; overflow: hidden; border-radius: max(calc(var(--panel-r) - 12px), var(--vds-radius-sm)); background: var(--well-bg); box-shadow: var(--frame-edge); }
+.well { display: grid; grid-template-columns: minmax(0, 1fr); place-items: center; block-size: 256px; padding: 20px; overflow: hidden; border-radius: max(calc(var(--panel-r) - 1px - var(--wall-pad, 20px)), var(--vds-radius-xs)); background: var(--well-bg); box-shadow: var(--frame-edge); }
 .well > * { max-inline-size: calc(100% / var(--fit, 1)); zoom: var(--fit, 1); }
 /* An overlay is shown with the button that opens it, and both have to fit. */
 .well > .sp-shown { --fit: .8; }
@@ -244,7 +279,7 @@
 .hue-brands i { inline-size: 12px; block-size: 12px; border-radius: 50%; }
 .hue-brands [aria-pressed="false"] { border-color: var(--vds-color-border-muted); }
 .hue-themes { display: grid; grid-template-columns: minmax(0, 1fr); gap: 10px; }
-.hue-theme { display: grid; gap: 8px; padding: 16px; border-radius: max(calc(var(--panel-r) - 10px), var(--vds-radius-sm)); background: var(--vds-color-bg); color: var(--vds-color-text); box-shadow: inset 0 0 0 1px var(--vds-color-border-muted); }
+.hue-theme { display: grid; gap: 8px; padding: 16px; border-radius: max(calc(var(--panel-r) - 21px), var(--vds-radius-xs)); background: var(--vds-color-bg); color: var(--vds-color-text); box-shadow: inset 0 0 0 1px var(--vds-color-border-muted); }
 .hue-ramp { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); block-size: 22px; overflow: hidden; border-radius: var(--site-cap); box-shadow: 0 0 0 1px var(--vds-color-border-muted); }
 .hue-sample { display: flex; align-items: center; gap: 12px; margin-block-start: 6px; }
 .hue-sample > * { flex: none; white-space: nowrap; }
@@ -296,7 +331,7 @@
 @media (min-width: 640px) {
   .try-space { min-block-size: 1062px; }
   .landing :is(.sec-head, .own-copy, .hue-copy) p { font-size: var(--site-lead); }
-  .wall-panel { gap: 20px; padding: 20px; }
+  .wall-panel { gap: 20px; --wall-pad: 20px; }
   .wall-cells { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px 20px; padding-block-end: 8px; }
   .well { block-size: 288px; }
   .hue-panel { padding: 40px; }
@@ -349,7 +384,7 @@
   .wall-cells li { animation: none; } .app-panel { transition: none; }
 }
 .surface-example { position: relative; isolation: isolate; overflow: hidden; padding: 20px; border-radius: var(--vds-radius-card); background: var(--vds-canvas-bg); box-shadow: inset 0 0 0 1px var(--vds-color-border-muted); }
-.surface-example > .vds-card { position: relative; }
+.surface-example > .vds-card { position: relative; --vds-radius-fit: max(var(--vds-radius-xs), var(--vds-radius-card) - 20px); }
 
 /* Backdrop */
 /* One picture, three layers: screen(X, folds * Y). X and Y are a radial gradient each, `folds` is a grey light map

@@ -4,33 +4,33 @@
 
 All documentation sections importing this package (some demonstrate another package):
 
-- `header/1` — Structure; source `apps/docs/src/pages/HeaderPage.tsx` lines 148–174.
-- `header/2` — Basic — single row; source `apps/docs/src/pages/HeaderPage.tsx` lines 176–205.
-- `header/3` — All three rows — sticky: always; source `apps/docs/src/pages/HeaderPage.tsx` lines 207–270.
-- `header/4` — Smart sticky — hides on scroll down, returns on scroll up; source `apps/docs/src/pages/HeaderPage.tsx` lines 272–298.
-- `header/5` — Collapse sticky — smoothly shrinks to zero; source `apps/docs/src/pages/HeaderPage.tsx` lines 300–339.
-- `header/6` — Mixed modes — collapse + always + smart; source `apps/docs/src/pages/HeaderPage.tsx` lines 341–405.
-- `header/7` — Transparent mode; source `apps/docs/src/pages/HeaderPage.tsx` lines 407–454.
-- `header/8` — Center mode; source `apps/docs/src/pages/HeaderPage.tsx` lines 456–482.
-- `header/9` — stickyOffset — banner above the header; source `apps/docs/src/pages/HeaderPage.tsx` lines 484–489.
-- `header/10` — API; source `apps/docs/src/pages/HeaderPage.tsx` lines 491–537.
-- `header/11` — Accessibility; source `apps/docs/src/pages/HeaderPage.tsx` lines 539–570.
-- `nav/1` — One nav, many shapes; source `apps/docs/src/pages/NavPage.tsx` lines 168–196.
-- `nav/2` — Icons — icon, label, badge, kbd; source `apps/docs/src/pages/NavPage.tsx` lines 206–256.
-- `nav/3` — Sidebar — declarative API; source `apps/docs/src/pages/NavPage.tsx` lines 266–324.
-- `nav/4` — Sidebar — compound API; source `apps/docs/src/pages/NavPage.tsx` lines 334–396.
-- `nav/5` — Groups & separators; source `apps/docs/src/pages/NavPage.tsx` lines 406–440.
-- `nav/6` — Collapsed rail — minimize the sidebar; source `apps/docs/src/pages/NavPage.tsx` lines 452–537.
-- `nav/7` — Nested — arbitrary depth; source `apps/docs/src/pages/NavPage.tsx` lines 547–598.
-- `nav/8` — Menubar — horizontal with popover submenus; source `apps/docs/src/pages/NavPage.tsx` lines 641–678.
-- `nav/9` — Mega menu — multi-column dropdown; source `apps/docs/src/pages/NavPage.tsx` lines 688–772.
-- `nav/10` — Variants — ten hover decorations; source `apps/docs/src/pages/NavPage.tsx` lines 809–897.
-- `nav/11` — Tree lines — file-tree style nesting; source `apps/docs/src/pages/NavPage.tsx` lines 907–975.
-- `nav/12` — Sizes — sm, md, lg; source `apps/docs/src/pages/NavPage.tsx` lines 987–1020.
-- `nav/13` — States — active, disabled; source `apps/docs/src/pages/NavPage.tsx` lines 1030–1070.
-- `nav/14` — currentPath — auto aria-current; source `apps/docs/src/pages/NavPage.tsx` lines 1083–1123.
-- `nav/15` — API; source `apps/docs/src/pages/NavPage.tsx` lines 1133–1189.
-- `nav/16` — Accessibility; source `apps/docs/src/pages/NavPage.tsx` lines 1199–1233.
+- `header/1` — Structure; source `apps/docs/src/pages/HeaderPage.tsx` lines 149–175.
+- `header/2` — Basic — single row; source `apps/docs/src/pages/HeaderPage.tsx` lines 177–206.
+- `header/3` — All three rows — sticky: always; source `apps/docs/src/pages/HeaderPage.tsx` lines 208–271.
+- `header/4` — Smart sticky — hides on scroll down, returns on scroll up; source `apps/docs/src/pages/HeaderPage.tsx` lines 273–299.
+- `header/5` — Collapse sticky — smoothly shrinks to zero; source `apps/docs/src/pages/HeaderPage.tsx` lines 301–340.
+- `header/6` — Mixed modes — collapse + always + smart; source `apps/docs/src/pages/HeaderPage.tsx` lines 342–406.
+- `header/7` — Transparent mode; source `apps/docs/src/pages/HeaderPage.tsx` lines 408–455.
+- `header/8` — Center mode; source `apps/docs/src/pages/HeaderPage.tsx` lines 457–483.
+- `header/9` — stickyOffset — banner above the header; source `apps/docs/src/pages/HeaderPage.tsx` lines 485–490.
+- `header/10` — API; source `apps/docs/src/pages/HeaderPage.tsx` lines 492–538.
+- `header/11` — Accessibility; source `apps/docs/src/pages/HeaderPage.tsx` lines 540–571.
+- `nav/1` — One nav, many shapes; source `apps/docs/src/pages/NavPage.tsx` lines 170–198.
+- `nav/2` — Icons — icon, label, badge, kbd; source `apps/docs/src/pages/NavPage.tsx` lines 208–258.
+- `nav/3` — Sidebar — declarative API; source `apps/docs/src/pages/NavPage.tsx` lines 268–326.
+- `nav/4` — Sidebar — compound API; source `apps/docs/src/pages/NavPage.tsx` lines 336–398.
+- `nav/5` — Groups & separators; source `apps/docs/src/pages/NavPage.tsx` lines 408–442.
+- `nav/6` — Collapsed rail — minimize the sidebar; source `apps/docs/src/pages/NavPage.tsx` lines 454–539.
+- `nav/7` — Nested — arbitrary depth; source `apps/docs/src/pages/NavPage.tsx` lines 549–600.
+- `nav/8` — Menubar — horizontal with popover submenus; source `apps/docs/src/pages/NavPage.tsx` lines 643–680.
+- `nav/9` — Mega menu — multi-column dropdown; source `apps/docs/src/pages/NavPage.tsx` lines 690–774.
+- `nav/10` — Variants — ten hover decorations; source `apps/docs/src/pages/NavPage.tsx` lines 811–899.
+- `nav/11` — Tree lines — file-tree style nesting; source `apps/docs/src/pages/NavPage.tsx` lines 909–977.
+- `nav/12` — Sizes — sm, md, lg; source `apps/docs/src/pages/NavPage.tsx` lines 989–1022.
+- `nav/13` — States — active, disabled; source `apps/docs/src/pages/NavPage.tsx` lines 1032–1072.
+- `nav/14` — currentPath — auto aria-current; source `apps/docs/src/pages/NavPage.tsx` lines 1085–1125.
+- `nav/15` — API; source `apps/docs/src/pages/NavPage.tsx` lines 1135–1191.
+- `nav/16` — Accessibility; source `apps/docs/src/pages/NavPage.tsx` lines 1201–1235.
 - `shaders/1` — {say("All shaders", "همهٔ شیدرها")}; source `apps/docs/src/pages/ShadersPage.tsx` lines 303–334.
 - `shaders/2` — {say("Playground", "زمین بازی")}; source `apps/docs/src/pages/ShadersPage.tsx` lines 337–400.
 - `shaders/3` — {say("In real places", "در جاهای واقعی")}; source `apps/docs/src/pages/ShadersPage.tsx` lines 405–528.

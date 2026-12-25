@@ -236,8 +236,7 @@
       .vds-select-spinner > svg,
       .vds-combobox-spinner > svg,
       .vds-combobox-loading-spinner > svg,
-      .vds-carousel .swiper-lazy-preloader,
-      .vds-yoopta-editor__upload-spinner
+      .vds-carousel .swiper-lazy-preloader
     ) {
       animation: vds-motion-breathe 2.4s ease-in-out infinite !important;
     }
@@ -252,8 +251,8 @@
     &:is(.vds-spinner[data-variant="bars"] .vds-spinner__bar:nth-child(odd)) {
       transform: scaleY(0.6);
     }
-    /* A skeleton is only opacity: slower and shallower it stays calm. */
-    &.vds-skeleton {
+    /* A skeleton only fades: slower, shallower. */
+    &:is(.vds-skeleton, .vds-skeleton-group) {
       --_skeleton-low: 0.65;
       animation-duration: 3s !important;
       animation-iteration-count: infinite !important;

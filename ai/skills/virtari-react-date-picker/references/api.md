@@ -516,6 +516,12 @@ export function useFocusReturn(getTarget: () => HTMLElement | null | undefined);
 Source: `packages/react-date-picker/src/picker-overlay.tsx`
 
 ```tsx
+export function useOpenToggle(open: boolean, setOpen: (open: boolean) => void);
+```
+
+Source: `packages/react-date-picker/src/picker-overlay.tsx`
+
+```tsx
 export function focusPickerOnOpen(event: Event);
 ```
 

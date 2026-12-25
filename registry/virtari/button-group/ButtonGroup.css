@@ -29,7 +29,6 @@
   }
   .vds-button-group[data-full-width] > .vds-button {
     flex: 1 1 0;
-    min-inline-size: 0;
   }
 
   /* ─────────────────────────────────────────────

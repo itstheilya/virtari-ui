@@ -46,15 +46,15 @@ All documentation sections importing this package (some demonstrate another pack
 - `badge/13` — Composition patterns; source `apps/docs/src/pages/BadgePage.tsx` lines 667–700.
 - `badge/14` — API reference; source `apps/docs/src/pages/BadgePage.tsx` lines 706–726.
 - `badge/15` — Accessibility; source `apps/docs/src/pages/BadgePage.tsx` lines 732–761.
-- `bottom-nav/1` — Overview; source `apps/docs/src/pages/BottomNavPage.tsx` lines 157–164.
-- `bottom-nav/2` — Variants; source `apps/docs/src/pages/BottomNavPage.tsx` lines 166–185.
-- `bottom-nav/3` — Sizes; source `apps/docs/src/pages/BottomNavPage.tsx` lines 187–201.
-- `bottom-nav/4` — Badges; source `apps/docs/src/pages/BottomNavPage.tsx` lines 203–210.
-- `bottom-nav/5` — Centre FAB; source `apps/docs/src/pages/BottomNavPage.tsx` lines 212–240.
-- `bottom-nav/6` — Floating + elevated; source `apps/docs/src/pages/BottomNavPage.tsx` lines 242–264.
-- `bottom-nav/7` — RTL; source `apps/docs/src/pages/BottomNavPage.tsx` lines 266–275.
-- `bottom-nav/8` — Playground; source `apps/docs/src/pages/BottomNavPage.tsx` lines 277–352.
-- `bottom-nav/9` — Usage; source `apps/docs/src/pages/BottomNavPage.tsx` lines 354–369.
+- `bottom-nav/1` — Overview; source `apps/docs/src/pages/BottomNavPage.tsx` lines 161–168.
+- `bottom-nav/2` — Variants; source `apps/docs/src/pages/BottomNavPage.tsx` lines 170–189.
+- `bottom-nav/3` — Sizes; source `apps/docs/src/pages/BottomNavPage.tsx` lines 191–205.
+- `bottom-nav/4` — Badges; source `apps/docs/src/pages/BottomNavPage.tsx` lines 207–214.
+- `bottom-nav/5` — Centre FAB; source `apps/docs/src/pages/BottomNavPage.tsx` lines 216–244.
+- `bottom-nav/6` — Floating + elevated; source `apps/docs/src/pages/BottomNavPage.tsx` lines 246–268.
+- `bottom-nav/7` — RTL; source `apps/docs/src/pages/BottomNavPage.tsx` lines 270–279.
+- `bottom-nav/8` — Playground; source `apps/docs/src/pages/BottomNavPage.tsx` lines 281–356.
+- `bottom-nav/9` — Usage; source `apps/docs/src/pages/BottomNavPage.tsx` lines 358–373.
 - `breadcrumb/1` — Default; source `apps/docs/src/pages/BreadcrumbPage.tsx` lines 78–101.
 - `breadcrumb/2` — Variants; source `apps/docs/src/pages/BreadcrumbPage.tsx` lines 103–115.
 - `breadcrumb/3` — Sizes; source `apps/docs/src/pages/BreadcrumbPage.tsx` lines 117–129.
@@ -80,12 +80,12 @@ All documentation sections importing this package (some demonstrate another pack
 - `button/13` — Polymorphic via asChild; source `apps/docs/src/pages/ButtonPage.tsx` lines 760–790.
 - `button/14` — API reference; source `apps/docs/src/pages/ButtonPage.tsx` lines 796–821.
 - `button/15` — Accessibility; source `apps/docs/src/pages/ButtonPage.tsx` lines 827–856.
-- `card/1` — Structured Form; source `apps/docs/src/pages/CardPage.tsx` lines 48–74.
-- `card/2` — Variants; source `apps/docs/src/pages/CardPage.tsx` lines 76–140.
-- `card/3` — Adaptive Sizes; source `apps/docs/src/pages/CardPage.tsx` lines 142–183.
-- `card/4` — Pricing Layout; source `apps/docs/src/pages/CardPage.tsx` lines 185–264.
-- `card/5` — Nested surfaces; source `apps/docs/src/pages/CardPage.tsx` lines 266–282.
-- `card/6` — Usage; source `apps/docs/src/pages/CardPage.tsx` lines 284–315.
+- `card/1` — Structured Form; source `apps/docs/src/pages/CardPage.tsx` lines 49–75.
+- `card/2` — Variants; source `apps/docs/src/pages/CardPage.tsx` lines 77–142.
+- `card/3` — Adaptive Sizes; source `apps/docs/src/pages/CardPage.tsx` lines 144–185.
+- `card/4` — Pricing Layout; source `apps/docs/src/pages/CardPage.tsx` lines 187–266.
+- `card/5` — Nested surfaces; source `apps/docs/src/pages/CardPage.tsx` lines 268–284.
+- `card/6` — Usage; source `apps/docs/src/pages/CardPage.tsx` lines 286–317.
 - `carousel/1` — Playground; source `apps/docs/src/pages/CarouselPage.tsx` lines 169–235.
 - `carousel/2` — Multiple slides per view; source `apps/docs/src/pages/CarouselPage.tsx` lines 238–259.
 - `carousel/3` — Autoplay with progress bar; source `apps/docs/src/pages/CarouselPage.tsx` lines 262–299.
@@ -138,11 +138,11 @@ All documentation sections importing this package (some demonstrate another pack
 - `collapsible/1` — Basic; source `apps/docs/src/pages/CollapsiblePage.tsx` lines 16–42.
 - `collapsible/2` — Default Open; source `apps/docs/src/pages/CollapsiblePage.tsx` lines 44–57.
 - `collapsible/3` — Usage; source `apps/docs/src/pages/CollapsiblePage.tsx` lines 59–70.
-- `color-picker/1` — Controlled solid color; source `apps/docs/src/pages/ColorPickerPage.tsx` lines 98–122.
-- `color-picker/2` — Gradient authoring; source `apps/docs/src/pages/ColorPickerPage.tsx` lines 124–181.
-- `color-picker/3` — Code mode and constrained palettes; source `apps/docs/src/pages/ColorPickerPage.tsx` lines 183–223.
-- `color-picker/4` — Surface appearance; source `apps/docs/src/pages/ColorPickerPage.tsx` lines 225–282.
-- `color-picker/5` — Usage; source `apps/docs/src/pages/ColorPickerPage.tsx` lines 284–309.
+- `color-picker/1` — Controlled solid color; source `apps/docs/src/pages/ColorPickerPage.tsx` lines 100–124.
+- `color-picker/2` — Gradient authoring; source `apps/docs/src/pages/ColorPickerPage.tsx` lines 126–183.
+- `color-picker/3` — Code mode and constrained palettes; source `apps/docs/src/pages/ColorPickerPage.tsx` lines 185–225.
+- `color-picker/4` — Surface appearance; source `apps/docs/src/pages/ColorPickerPage.tsx` lines 227–285.
+- `color-picker/5` — Usage; source `apps/docs/src/pages/ColorPickerPage.tsx` lines 287–312.
 - `color-ring/1` — Basic; source `apps/docs/src/pages/ColorRingPage.tsx` lines 20–24.
 - `color-ring/2` — Color value; source `apps/docs/src/pages/ColorRingPage.tsx` lines 26–34.
 - `color-ring/3` — Marks; source `apps/docs/src/pages/ColorRingPage.tsx` lines 36–45.
@@ -151,11 +151,11 @@ All documentation sections importing this package (some demonstrate another pack
 - `color-ring/6` — Disabled; source `apps/docs/src/pages/ColorRingPage.tsx` lines 63–67.
 - `color-ring/7` — Usage; source `apps/docs/src/pages/ColorRingPage.tsx` lines 69–89.
 - `colors/1` — {copy("Color catalog", "فهرست رنگ‌ها")}; source `apps/docs/src/pages/ColorsPage.tsx` lines 43–62.
-- `command/1` — Overview; source `apps/docs/src/pages/CommandPage.tsx` lines 273–280.
-- `command/2` — Inline palette; source `apps/docs/src/pages/CommandPage.tsx` lines 282–287.
-- `command/3` — CommandDialog with a keyboard shortcut; source `apps/docs/src/pages/CommandPage.tsx` lines 289–294.
-- `command/4` — Async search; source `apps/docs/src/pages/CommandPage.tsx` lines 296–301.
-- `command/5` — Usage; source `apps/docs/src/pages/CommandPage.tsx` lines 303–328.
+- `command/1` — Overview; source `apps/docs/src/pages/CommandPage.tsx` lines 276–283.
+- `command/2` — Inline palette; source `apps/docs/src/pages/CommandPage.tsx` lines 285–290.
+- `command/3` — CommandDialog with a keyboard shortcut; source `apps/docs/src/pages/CommandPage.tsx` lines 292–297.
+- `command/4` — Async search; source `apps/docs/src/pages/CommandPage.tsx` lines 299–304.
+- `command/5` — Usage; source `apps/docs/src/pages/CommandPage.tsx` lines 306–331.
 - `composition/1` — Stack; source `apps/docs/src/pages/CompositionPage.tsx` lines 28–44.
 - `composition/2` — Cluster; source `apps/docs/src/pages/CompositionPage.tsx` lines 46–65.
 - `composition/3` — Grid; source `apps/docs/src/pages/CompositionPage.tsx` lines 67–82.
@@ -263,17 +263,17 @@ All documentation sections importing this package (some demonstrate another pack
 - `form/2` — Signup form; source `apps/docs/src/pages/FormPage.tsx` lines 237–242.
 - `form/3` — Mixed controls; source `apps/docs/src/pages/FormPage.tsx` lines 244–249.
 - `form/4` — Usage; source `apps/docs/src/pages/FormPage.tsx` lines 251–294.
-- `header/1` — Structure; source `apps/docs/src/pages/HeaderPage.tsx` lines 148–174.
-- `header/2` — Basic — single row; source `apps/docs/src/pages/HeaderPage.tsx` lines 176–205.
-- `header/3` — All three rows — sticky: always; source `apps/docs/src/pages/HeaderPage.tsx` lines 207–270.
-- `header/4` — Smart sticky — hides on scroll down, returns on scroll up; source `apps/docs/src/pages/HeaderPage.tsx` lines 272–298.
-- `header/5` — Collapse sticky — smoothly shrinks to zero; source `apps/docs/src/pages/HeaderPage.tsx` lines 300–339.
-- `header/6` — Mixed modes — collapse + always + smart; source `apps/docs/src/pages/HeaderPage.tsx` lines 341–405.
-- `header/7` — Transparent mode; source `apps/docs/src/pages/HeaderPage.tsx` lines 407–454.
-- `header/8` — Center mode; source `apps/docs/src/pages/HeaderPage.tsx` lines 456–482.
-- `header/9` — stickyOffset — banner above the header; source `apps/docs/src/pages/HeaderPage.tsx` lines 484–489.
-- `header/10` — API; source `apps/docs/src/pages/HeaderPage.tsx` lines 491–537.
-- `header/11` — Accessibility; source `apps/docs/src/pages/HeaderPage.tsx` lines 539–570.
+- `header/1` — Structure; source `apps/docs/src/pages/HeaderPage.tsx` lines 149–175.
+- `header/2` — Basic — single row; source `apps/docs/src/pages/HeaderPage.tsx` lines 177–206.
+- `header/3` — All three rows — sticky: always; source `apps/docs/src/pages/HeaderPage.tsx` lines 208–271.
+- `header/4` — Smart sticky — hides on scroll down, returns on scroll up; source `apps/docs/src/pages/HeaderPage.tsx` lines 273–299.
+- `header/5` — Collapse sticky — smoothly shrinks to zero; source `apps/docs/src/pages/HeaderPage.tsx` lines 301–340.
+- `header/6` — Mixed modes — collapse + always + smart; source `apps/docs/src/pages/HeaderPage.tsx` lines 342–406.
+- `header/7` — Transparent mode; source `apps/docs/src/pages/HeaderPage.tsx` lines 408–455.
+- `header/8` — Center mode; source `apps/docs/src/pages/HeaderPage.tsx` lines 457–483.
+- `header/9` — stickyOffset — banner above the header; source `apps/docs/src/pages/HeaderPage.tsx` lines 485–490.
+- `header/10` — API; source `apps/docs/src/pages/HeaderPage.tsx` lines 492–538.
+- `header/11` — Accessibility; source `apps/docs/src/pages/HeaderPage.tsx` lines 540–571.
 - `heading/1` — Levels; source `apps/docs/src/pages/HeadingPage.tsx` lines 13–24.
 - `heading/2` — Size scale; source `apps/docs/src/pages/HeadingPage.tsx` lines 26–34.
 - `heading/3` — Weights; source `apps/docs/src/pages/HeadingPage.tsx` lines 36–44.
@@ -291,7 +291,7 @@ All documentation sections importing this package (some demonstrate another pack
 - `input/6` — Optional typing feedback; source `apps/docs/src/pages/InputPage.tsx` lines 54–54.
 - `input/7` — Usage; source `apps/docs/src/pages/InputPage.tsx` lines 55–83.
 - `introduction/1` — {label("Principles in practice", "اصول در عمل")}; source `apps/docs/src/pages/IntroductionPage.tsx` lines 28–35.
-- `introduction/2` — {label("Five surface styles, one system", "پنج سبک سطح، یک سیستم")}; source `apps/docs/src/pages/IntroductionPage.tsx` lines 36–39.
+- `introduction/2` — {label("Six surface styles, one system", "شش سبک سطح، یک سیستم")}; source `apps/docs/src/pages/IntroductionPage.tsx` lines 36–39.
 - `introduction/3` — {label("Fields on colored surfaces", "ورودی‌ها روی سطوح رنگی")}; source `apps/docs/src/pages/IntroductionPage.tsx` lines 40–49.
 - `introduction/4` — {t("whatIs.title")}; source `apps/docs/src/pages/IntroductionPage.tsx` lines 50–63.
 - `introduction/5` — {t("cssFeatures.title")}; source `apps/docs/src/pages/IntroductionPage.tsx` lines 65–77.
@@ -323,22 +323,22 @@ All documentation sections importing this package (some demonstrate another pack
 - `layout/8` — Container — standalone max-width; source `apps/docs/src/pages/LayoutPage.tsx` lines 224–235.
 - `layout/9` — Token architecture; source `apps/docs/src/pages/LayoutPage.tsx` lines 237–260.
 - `layout/10` — API; source `apps/docs/src/pages/LayoutPage.tsx` lines 262–317.
-- `nav/1` — One nav, many shapes; source `apps/docs/src/pages/NavPage.tsx` lines 168–196.
-- `nav/2` — Icons — icon, label, badge, kbd; source `apps/docs/src/pages/NavPage.tsx` lines 206–256.
-- `nav/3` — Sidebar — declarative API; source `apps/docs/src/pages/NavPage.tsx` lines 266–324.
-- `nav/4` — Sidebar — compound API; source `apps/docs/src/pages/NavPage.tsx` lines 334–396.
-- `nav/5` — Groups & separators; source `apps/docs/src/pages/NavPage.tsx` lines 406–440.
-- `nav/6` — Collapsed rail — minimize the sidebar; source `apps/docs/src/pages/NavPage.tsx` lines 452–537.
-- `nav/7` — Nested — arbitrary depth; source `apps/docs/src/pages/NavPage.tsx` lines 547–598.
-- `nav/8` — Menubar — horizontal with popover submenus; source `apps/docs/src/pages/NavPage.tsx` lines 641–678.
-- `nav/9` — Mega menu — multi-column dropdown; source `apps/docs/src/pages/NavPage.tsx` lines 688–772.
-- `nav/10` — Variants — ten hover decorations; source `apps/docs/src/pages/NavPage.tsx` lines 809–897.
-- `nav/11` — Tree lines — file-tree style nesting; source `apps/docs/src/pages/NavPage.tsx` lines 907–975.
-- `nav/12` — Sizes — sm, md, lg; source `apps/docs/src/pages/NavPage.tsx` lines 987–1020.
-- `nav/13` — States — active, disabled; source `apps/docs/src/pages/NavPage.tsx` lines 1030–1070.
-- `nav/14` — currentPath — auto aria-current; source `apps/docs/src/pages/NavPage.tsx` lines 1083–1123.
-- `nav/15` — API; source `apps/docs/src/pages/NavPage.tsx` lines 1133–1189.
-- `nav/16` — Accessibility; source `apps/docs/src/pages/NavPage.tsx` lines 1199–1233.
+- `nav/1` — One nav, many shapes; source `apps/docs/src/pages/NavPage.tsx` lines 170–198.
+- `nav/2` — Icons — icon, label, badge, kbd; source `apps/docs/src/pages/NavPage.tsx` lines 208–258.
+- `nav/3` — Sidebar — declarative API; source `apps/docs/src/pages/NavPage.tsx` lines 268–326.
+- `nav/4` — Sidebar — compound API; source `apps/docs/src/pages/NavPage.tsx` lines 336–398.
+- `nav/5` — Groups & separators; source `apps/docs/src/pages/NavPage.tsx` lines 408–442.
+- `nav/6` — Collapsed rail — minimize the sidebar; source `apps/docs/src/pages/NavPage.tsx` lines 454–539.
+- `nav/7` — Nested — arbitrary depth; source `apps/docs/src/pages/NavPage.tsx` lines 549–600.
+- `nav/8` — Menubar — horizontal with popover submenus; source `apps/docs/src/pages/NavPage.tsx` lines 643–680.
+- `nav/9` — Mega menu — multi-column dropdown; source `apps/docs/src/pages/NavPage.tsx` lines 690–774.
+- `nav/10` — Variants — ten hover decorations; source `apps/docs/src/pages/NavPage.tsx` lines 811–899.
+- `nav/11` — Tree lines — file-tree style nesting; source `apps/docs/src/pages/NavPage.tsx` lines 909–977.
+- `nav/12` — Sizes — sm, md, lg; source `apps/docs/src/pages/NavPage.tsx` lines 989–1022.
+- `nav/13` — States — active, disabled; source `apps/docs/src/pages/NavPage.tsx` lines 1032–1072.
+- `nav/14` — currentPath — auto aria-current; source `apps/docs/src/pages/NavPage.tsx` lines 1085–1125.
+- `nav/15` — API; source `apps/docs/src/pages/NavPage.tsx` lines 1135–1191.
+- `nav/16` — Accessibility; source `apps/docs/src/pages/NavPage.tsx` lines 1201–1235.
 - `number-input/1` — Sizes; source `apps/docs/src/pages/NumberInputPage.tsx` lines 109–125.
 - `number-input/2` — Stepper variants; source `apps/docs/src/pages/NumberInputPage.tsx` lines 127–147.
 - `number-input/3` — Field API; source `apps/docs/src/pages/NumberInputPage.tsx` lines 149–183.
@@ -377,35 +377,35 @@ All documentation sections importing this package (some demonstrate another pack
 - `progress/6` — With Label; source `apps/docs/src/pages/ProgressPage.tsx` lines 101–108.
 - `progress/7` — Showcase; source `apps/docs/src/pages/ProgressPage.tsx` lines 111–117.
 - `progress/8` — Usage; source `apps/docs/src/pages/ProgressPage.tsx` lines 120–151.
-- `radio-group/1` — States; source `apps/docs/src/pages/RadioGroupPage.tsx` lines 305–319.
-- `radio-group/2` — Radio Group — Vertical; source `apps/docs/src/pages/RadioGroupPage.tsx` lines 321–371.
-- `radio-group/3` — Radio Group — Horizontal; source `apps/docs/src/pages/RadioGroupPage.tsx` lines 373–436.
-- `radio-group/4` — Radio Cards; source `apps/docs/src/pages/RadioGroupPage.tsx` lines 438–483.
-- `radio-group/5` — Radio Cards — Icon Grid; source `apps/docs/src/pages/RadioGroupPage.tsx` lines 485–544.
-- `radio-group/6` — Segmented Radio (Button Group); source `apps/docs/src/pages/RadioGroupPage.tsx` lines 546–593.
-- `radio-group/7` — Pill Radio; source `apps/docs/src/pages/RadioGroupPage.tsx` lines 595–629.
-- `radio-group/8` — Rich Content Cards; source `apps/docs/src/pages/RadioGroupPage.tsx` lines 631–737.
-- `radio-group/9` — Segmented Control; source `apps/docs/src/pages/RadioGroupPage.tsx` lines 739–789.
-- `radio-group/10` — Usage; source `apps/docs/src/pages/RadioGroupPage.tsx` lines 791–834.
+- `radio-group/1` — States; source `apps/docs/src/pages/RadioGroupPage.tsx` lines 307–321.
+- `radio-group/2` — Radio Group — Vertical; source `apps/docs/src/pages/RadioGroupPage.tsx` lines 323–373.
+- `radio-group/3` — Radio Group — Horizontal; source `apps/docs/src/pages/RadioGroupPage.tsx` lines 375–438.
+- `radio-group/4` — Radio Cards; source `apps/docs/src/pages/RadioGroupPage.tsx` lines 440–485.
+- `radio-group/5` — Radio Cards — Icon Grid; source `apps/docs/src/pages/RadioGroupPage.tsx` lines 487–546.
+- `radio-group/6` — Segmented Radio (Button Group); source `apps/docs/src/pages/RadioGroupPage.tsx` lines 548–595.
+- `radio-group/7` — Pill Radio; source `apps/docs/src/pages/RadioGroupPage.tsx` lines 597–631.
+- `radio-group/8` — Rich Content Cards; source `apps/docs/src/pages/RadioGroupPage.tsx` lines 633–739.
+- `radio-group/9` — Segmented Control; source `apps/docs/src/pages/RadioGroupPage.tsx` lines 741–791.
+- `radio-group/10` — Usage; source `apps/docs/src/pages/RadioGroupPage.tsx` lines 793–836.
 - `rtl/1` — Overview; source `apps/docs/src/pages/RTLPage.tsx` lines 75–87.
 - `rtl/2` — Font — Vazirmatn weights; source `apps/docs/src/pages/RTLPage.tsx` lines 89–129.
 - `rtl/3` — Button + Input — side by side; source `apps/docs/src/pages/RTLPage.tsx` lines 131–153.
 - `rtl/4` — Spinner; source `apps/docs/src/pages/RTLPage.tsx` lines 155–175.
 - `rtl/5` — Tabs; source `apps/docs/src/pages/RTLPage.tsx` lines 177–207.
 - `rtl/6` — Audited components; source `apps/docs/src/pages/RTLPage.tsx` lines 209–238.
-- `scroll-area/1` — Vertical; source `apps/docs/src/pages/ScrollAreaPage.tsx` lines 15–22.
-- `scroll-area/2` — Horizontal; source `apps/docs/src/pages/ScrollAreaPage.tsx` lines 24–31.
-- `scroll-area/3` — Drag to scroll; source `apps/docs/src/pages/ScrollAreaPage.tsx` lines 33–44.
-- `scroll-area/4` — Edge mask; source `apps/docs/src/pages/ScrollAreaPage.tsx` lines 46–58.
-- `scroll-area/5` — Arrows — outer (default); source `apps/docs/src/pages/ScrollAreaPage.tsx` lines 60–72.
-- `scroll-area/6` — Arrows — inner; source `apps/docs/src/pages/ScrollAreaPage.tsx` lines 74–87.
-- `scroll-area/7` — Arrows — appear on hover; source `apps/docs/src/pages/ScrollAreaPage.tsx` lines 89–103.
-- `scroll-area/8` — Vertical + arrows + mask; source `apps/docs/src/pages/ScrollAreaPage.tsx` lines 105–117.
-- `scroll-area/9` — Infinite scroll; source `apps/docs/src/pages/ScrollAreaPage.tsx` lines 119–124.
-- `scroll-area/10` — Marquee (auto-play); source `apps/docs/src/pages/ScrollAreaPage.tsx` lines 126–140.
-- `scroll-area/11` — Marquee — reverse direction; source `apps/docs/src/pages/ScrollAreaPage.tsx` lines 142–169.
-- `scroll-area/12` — Size ramp; source `apps/docs/src/pages/ScrollAreaPage.tsx` lines 171–186.
-- `scroll-area/13` — Usage; source `apps/docs/src/pages/ScrollAreaPage.tsx` lines 188–211.
+- `scroll-area/1` — Vertical; source `apps/docs/src/pages/ScrollAreaPage.tsx` lines 17–24.
+- `scroll-area/2` — Horizontal; source `apps/docs/src/pages/ScrollAreaPage.tsx` lines 26–33.
+- `scroll-area/3` — Drag to scroll; source `apps/docs/src/pages/ScrollAreaPage.tsx` lines 35–46.
+- `scroll-area/4` — Edge mask; source `apps/docs/src/pages/ScrollAreaPage.tsx` lines 48–60.
+- `scroll-area/5` — Arrows — outer (default); source `apps/docs/src/pages/ScrollAreaPage.tsx` lines 62–74.
+- `scroll-area/6` — Arrows — inner; source `apps/docs/src/pages/ScrollAreaPage.tsx` lines 76–89.
+- `scroll-area/7` — Arrows — appear on hover; source `apps/docs/src/pages/ScrollAreaPage.tsx` lines 91–105.
+- `scroll-area/8` — Vertical + arrows + mask; source `apps/docs/src/pages/ScrollAreaPage.tsx` lines 107–119.
+- `scroll-area/9` — Infinite scroll; source `apps/docs/src/pages/ScrollAreaPage.tsx` lines 121–126.
+- `scroll-area/10` — Marquee (auto-play); source `apps/docs/src/pages/ScrollAreaPage.tsx` lines 128–142.
+- `scroll-area/11` — Marquee — reverse direction; source `apps/docs/src/pages/ScrollAreaPage.tsx` lines 144–171.
+- `scroll-area/12` — Size ramp; source `apps/docs/src/pages/ScrollAreaPage.tsx` lines 173–188.
+- `scroll-area/13` — Usage; source `apps/docs/src/pages/ScrollAreaPage.tsx` lines 190–213.
 - `segmented-control/1` — Default; source `apps/docs/src/pages/SegmentedControlPage.tsx` lines 15–26.
 - `segmented-control/2` — Sizes; source `apps/docs/src/pages/SegmentedControlPage.tsx` lines 28–40.
 - `segmented-control/3` — Full width; source `apps/docs/src/pages/SegmentedControlPage.tsx` lines 42–48.
@@ -456,8 +456,9 @@ All documentation sections importing this package (some demonstrate another pack
 - `sizing/3` — Proportional Components; source `apps/docs/src/pages/SizingPage.tsx` lines 75–109.
 - `sizing/4` — Target size guidance; source `apps/docs/src/pages/SizingPage.tsx` lines 111–115.
 - `skeleton/1` — Shapes; source `apps/docs/src/pages/SkeletonPage.tsx` lines 8–15.
-- `skeleton/2` — Card Layout; source `apps/docs/src/pages/SkeletonPage.tsx` lines 17–26.
-- `skeleton/3` — Usage; source `apps/docs/src/pages/SkeletonPage.tsx` lines 28–39.
+- `skeleton/2` — Wave; source `apps/docs/src/pages/SkeletonPage.tsx` lines 17–29.
+- `skeleton/3` — Card Layout; source `apps/docs/src/pages/SkeletonPage.tsx` lines 31–40.
+- `skeleton/4` — Usage; source `apps/docs/src/pages/SkeletonPage.tsx` lines 42–62.
 - `slider/1` — Basic; source `apps/docs/src/pages/SliderPage.tsx` lines 8–12.
 - `slider/2` — Range; source `apps/docs/src/pages/SliderPage.tsx` lines 14–18.
 - `slider/3` — Disabled; source `apps/docs/src/pages/SliderPage.tsx` lines 20–24.
@@ -476,13 +477,13 @@ All documentation sections importing this package (some demonstrate another pack
 - `spinner/6` — Variant × Size matrix; source `apps/docs/src/pages/SpinnerPage.tsx` lines 193–242.
 - `spinner/7` — Usage; source `apps/docs/src/pages/SpinnerPage.tsx` lines 245–273.
 - `spinner/8` — Token overrides; source `apps/docs/src/pages/SpinnerPage.tsx` lines 276–285.
-- `stepper/1` — Interactive Card Stepper; source `apps/docs/src/pages/StepperPage.tsx` lines 58–99.
-- `stepper/2` — Soft Fulfillment; source `apps/docs/src/pages/StepperPage.tsx` lines 101–117.
-- `stepper/3` — Variants; source `apps/docs/src/pages/StepperPage.tsx` lines 119–146.
-- `stepper/4` — Animation Presets; source `apps/docs/src/pages/StepperPage.tsx` lines 148–171.
-- `stepper/5` — Vertical; source `apps/docs/src/pages/StepperPage.tsx` lines 173–193.
-- `stepper/6` — Usage; source `apps/docs/src/pages/StepperPage.tsx` lines 195–212.
-- `stepper/7` — Props; source `apps/docs/src/pages/StepperPage.tsx` lines 214–231.
+- `stepper/1` — Interactive Card Stepper; source `apps/docs/src/pages/StepperPage.tsx` lines 59–100.
+- `stepper/2` — Soft Fulfillment; source `apps/docs/src/pages/StepperPage.tsx` lines 102–118.
+- `stepper/3` — Variants; source `apps/docs/src/pages/StepperPage.tsx` lines 120–147.
+- `stepper/4` — Animation Presets; source `apps/docs/src/pages/StepperPage.tsx` lines 149–172.
+- `stepper/5` — Vertical; source `apps/docs/src/pages/StepperPage.tsx` lines 174–194.
+- `stepper/6` — Usage; source `apps/docs/src/pages/StepperPage.tsx` lines 196–213.
+- `stepper/7` — Props; source `apps/docs/src/pages/StepperPage.tsx` lines 215–232.
 - `switch/1` — Sizes; source `apps/docs/src/pages/SwitchPage.tsx` lines 10–17.
 - `switch/2` — States; source `apps/docs/src/pages/SwitchPage.tsx` lines 19–26.
 - `switch/3` — Labels and form reset; source `apps/docs/src/pages/SwitchPage.tsx` lines 28–37.
@@ -539,13 +540,13 @@ All documentation sections importing this package (some demonstrate another pack
 - `theme-switch/5` — Usage; source `apps/docs/src/pages/ThemeSwitchPage.tsx` lines 89–101.
 - `theme-switch/6` — Light, dark or system; source `apps/docs/src/pages/ThemeSwitchPage.tsx` lines 103–121.
 - `theme-switch/7` — No flash on load; source `apps/docs/src/pages/ThemeSwitchPage.tsx` lines 123–127.
-- `timeline/1` — Timeline Patterns; source `apps/docs/src/pages/TimelinePage.tsx` lines 543–551.
-- `timeline/2` — Company Timeline; source `apps/docs/src/pages/TimelinePage.tsx` lines 553–558.
-- `timeline/3` — Dates Into Projection; source `apps/docs/src/pages/TimelinePage.tsx` lines 560–565.
-- `timeline/4` — Launch Milestones; source `apps/docs/src/pages/TimelinePage.tsx` lines 567–574.
-- `timeline/5` — Connector Modes + Effects; source `apps/docs/src/pages/TimelinePage.tsx` lines 576–581.
-- `timeline/6` — Activity Feed; source `apps/docs/src/pages/TimelinePage.tsx` lines 583–588.
-- `timeline/7` — Usage; source `apps/docs/src/pages/TimelinePage.tsx` lines 590–629.
+- `timeline/1` — Timeline Patterns; source `apps/docs/src/pages/TimelinePage.tsx` lines 544–552.
+- `timeline/2` — Company Timeline; source `apps/docs/src/pages/TimelinePage.tsx` lines 554–559.
+- `timeline/3` — Dates Into Projection; source `apps/docs/src/pages/TimelinePage.tsx` lines 561–566.
+- `timeline/4` — Launch Milestones; source `apps/docs/src/pages/TimelinePage.tsx` lines 568–575.
+- `timeline/5` — Connector Modes + Effects; source `apps/docs/src/pages/TimelinePage.tsx` lines 577–582.
+- `timeline/6` — Activity Feed; source `apps/docs/src/pages/TimelinePage.tsx` lines 584–589.
+- `timeline/7` — Usage; source `apps/docs/src/pages/TimelinePage.tsx` lines 591–630.
 - `toast/1` — Live Toaster controls; source `apps/docs/src/pages/ToastPage.tsx` lines 261–382.
 - `toast/2` — Variants; source `apps/docs/src/pages/ToastPage.tsx` lines 388–451.
 - `toast/3` — Positions; source `apps/docs/src/pages/ToastPage.tsx` lines 461–489.
@@ -586,8 +587,5 @@ All documentation sections importing this package (some demonstrate another pack
 - `wave/4` — Where it begins; source `apps/docs/src/pages/WavePage.tsx` lines 57–64.
 - `wave/5` — Any theme control; source `apps/docs/src/pages/WavePage.tsx` lines 66–77.
 - `wave/6` — Usage; source `apps/docs/src/pages/WavePage.tsx` lines 79–94.
-- `yoopta-editor/1` — Overview; source `apps/docs/src/pages/YooptaEditorPage.tsx` lines 17–29.
-- `yoopta-editor/2` — Live playground; source `apps/docs/src/pages/YooptaEditorPage.tsx` lines 31–47.
-- `yoopta-editor/3` — Output (JSON); source `apps/docs/src/pages/YooptaEditorPage.tsx` lines 49–54.
 
 MCP: `get_record({collection:"examples",id:"<example ID>"})`; then `read_source` for full page context. A section fragment may reference imports, state, helper components, assets, docs CSS or shared page scaffolding.

@@ -24,6 +24,7 @@
     --dropdown-menu-padding: var(--vds-space-1);
     padding: var(--dropdown-menu-padding);
     min-inline-size: var(--dropdown-menu-min-inline-size);
+    max-inline-size: min(var(--vds-dropdown-menu-content-available-width, 100vw), calc(100vw - 1rem));
 
     /* The menu grows out of its trigger, then its items come into focus one
        after another. Transitions, not keyframes, so an interrupted open or
@@ -99,6 +100,8 @@
     top: 0;
     left: 0;
     inline-size: var(--_highlight-w, 0);
+    /* A width measured before the scrollbar came must not scroll the list sideways. */
+    max-inline-size: calc(100% - var(--_highlight-x, 0px));
     block-size: var(--_highlight-h, 0);
     translate: var(--_highlight-x, 0) var(--_highlight-y, 0);
     border-radius: var(--_highlight-radius, 0);
@@ -117,11 +120,8 @@
 
   .vds-dropdown-menu-item {
     --dropdown-menu-item-bg-highlighted: var(--vds-color-neutral-a4, var(--vds-color-bg-muted));
-    /* The panel's corner less its border and padding, at most the item role. */
-    border-radius: min(
-      var(--vds-radius-nav-item),
-      max(0px, calc(var(--dropdown-menu-radius) - 1px - var(--dropdown-menu-padding)))
-    );
+    /* The panel's corner less its border and padding. */
+    border-radius: max(0px, var(--dropdown-menu-radius) - 1px - var(--dropdown-menu-padding));
     display: flex;
     align-items: center;
     gap: var(--vds-space-2);

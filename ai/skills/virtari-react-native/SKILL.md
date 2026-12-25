@@ -60,7 +60,7 @@ const useStyles = createStyles((t) => ({
 | hover | the pressed state; `onHoverIn` exists only with a pointer |
 | `asChild` | `asChild`, through `Slot` or `Pressable` |
 
-The foundation packages: `native-core` (provider, `useTheme`, `createStyles`, `Surface`, `useDirection`, `useReducedMotion`, `Portal`, field context), `native-tokens` (the theme), `native-utils` (`springTo`, `fadeTo`, `useControllableState`, ref types), `native-primitives` (`Pressable`, `Slot`, `Overlay`, `usePresence`, `useAnchor`, `Collapse`, `FieldFrame`), `native-travel` (`useTravel`, the selection that slides and can be dragged), `native-icons` (`<Icon icon={IconCheck} />`), `native-text` (`Text`, `Heading`), and one package per surface mode other than tonal: `native-surface-bordered`, `native-surface-elevated`, `native-surface-glass`, `native-surface-liquid-glass`.
+The foundation packages: `native-core` (provider, `useTheme`, `createStyles`, `Surface`, `useDirection`, `useReducedMotion`, `Portal`, field context), `native-tokens` (the theme), `native-utils` (`springTo`, `fadeTo`, `useControllableState`, ref types), `native-primitives` (`Pressable`, `Slot`, `Overlay`, `usePresence`, `useAnchor`, `Collapse`, `FieldFrame`), `native-travel` (`useTravel`, the selection that slides and can be dragged), `native-icons` (`<Icon icon={IconCheck} />`), `native-text` (`Text`, `Heading`), and one package per surface mode other than tonal: `native-surface-bordered`, `native-surface-elevated`, `native-surface-glass`, `native-surface-liquid-glass`, `native-surface-crystal-glass`.
 
 ## Rules
 
@@ -99,24 +99,24 @@ Until every rule above has an automatic check, these hold without exception:
 3. **Never a bare string in a `View`.** Text goes in `Text` or `Heading` from `native-text`.
 4. **Everything has a role, a name and a state**: `accessibilityRole`, `accessibilityLabel` for anything without visible text, `accessibilityState`. Words come from props, so they can be translated.
 5. **Start and end, never left and right**: `marginStart`, `paddingEnd`, `start`, `end`. Layout mirrors by itself; transforms, gestures and measured positions do not, so multiply those by `useDirection() === "rtl" ? -1 : 1`.
-6. **Nested corners follow the container.** Inner radius = outer radius minus the gap (border plus padding), never below zero: `innerRadius(outer, gap, own)` from `native-core`. `own` is the role the part keeps when the gap is larger than the corner. With several levels, one level at a time. Components do this themselves.
+6. **Nested corners follow the container.** Inner radius = outer radius minus the gap (border plus padding), never below zero: `innerRadius(outer, gap, own)` from `native-core`. `own` is the least it returns. With several levels, one level at a time. A card or another part with several lines is never rounder than this, also in `round`; fields and one-line controls keep their role. Components do this themselves; for your own part in a surface use `useCorner(role)`, and wrap the children of your own surface in `CornerInside`.
 7. **Text grows.** Never a fixed `height` on a box that holds text; use `minHeight`. Never turn off font scaling.
 8. **Springs move things, fades fade them.** Exits are shorter than entrances and never bounce. Pass `useReducedMotion()` to every `springTo`. Never animate a text color with a spring.
 9. **Glass comes from `Surface`.** Never draw your own blur, never lower a fill's opacity, never glass inside glass. Which parts are glass in each surface style is decided by the theme, not by the screen.
 10. **Status is never color alone.** Add an icon, text or shape. A solid fill takes only its own `on…` ink.
 11. **Overlays** use `usePresence`, `Overlay` and `Surface role="overlay"`, with `useAnchor` when they belong to a trigger, and render only while `presence.mounted`.
 
-## The five surface modes
+## The surface modes
 
-Tonal is built in. Every other mode is installed on its own, with `npx virtari add surface-<mode>` (or `npx virtari init --surface <mode>`), and exports one object: `bordered`, `elevated`, `glass` or `liquidGlass`. Install only the mode the app ships.
+Tonal is built in. Every other mode is installed on its own, with `npx virtari add surface-<mode>` (or `npx virtari init --surface <mode>`), and exports one object: `bordered`, `elevated`, `glass`, `liquidGlass` or `crystalGlass`. Install only the mode the app ships.
 
 ```tsx
-import { crystalGlass } from "./virtari/surfaces/liquid-glass"; // or @virtari-packages/native-surface-liquid-glass
+import { liquidGlass } from "./virtari/surfaces/liquid-glass"; // or @virtari-packages/native-surface-liquid-glass
 
-<VirtariProvider surfaceStyle={crystalGlass}>
+<VirtariProvider surfaceStyle={liquidGlass}>
 ```
 
-`crystalGlass` is light enough to scroll on a phone: moving selections, bars and overlays are live, and the rest holds still while things move. `liquidGlass`, from the same package, makes every piece live. Choose it only when the person asks for that.
+`liquidGlass` makes every piece live, on every device. `crystalGlass` is a mode of its own, light enough to scroll on a phone: moving selections, bars and overlays are live, and the rest holds still while things move. Use the one the person named and never swap one for the other. When nobody named one, `crystalGlass` suits an app with long lists.
 
 Set `surfaceStyle` once on the provider, never as a string. A glass mode brings its own material. Components and `Surface` draw the mode; application code uses the same roles in every mode and never imports a mode inside a component.
 
@@ -127,6 +127,7 @@ Set `surfaceStyle` once on the provider, never as a string. A glass mode brings 
 | `elevated` | shadow | card-based and marketing layouts | more than three heights (resting, raised or hover, overlay), or a shadow as the only cue in dark |
 | `glass` | blur over the application's own backdrop | media-rich or branded screens where surfaces sit over imagery or color | more than two glass layers, a glass field inside a glass card, or secondary text on thin glass |
 | `liquid-glass` | translucent glass on every surface, control, bar and overlay, each with its own fill, tone filter and rim | applications that want the whole interface in glass over a colorful or moving backdrop; prefer tonal or glass for reading-heavy pages | your own backdrop-filter; a fill with lowered opacity; a blurred surface inside another; more than one tinted element per view |
+| `crystal-glass` | the glass of liquid glass, live where the finger is and drawn once everywhere else | long pages on phones, and older or weaker devices, in an application that wants the look of liquid glass | as a silent replacement for liquid glass; together with useLiquidGlass(); your own backdrop-filter; a fill with lowered opacity |
 
 ## Motion
 
@@ -172,7 +173,8 @@ Set `surfaceStyle` once on the provider, never as a string. A glass mode brings 
 - `virtari-native-drawer`: Panel from any edge that follows the finger, with snap points, a scrolling body that hands over to the drag, and keyboard avoidance.
 - `virtari-native-dropdown-menu`: Menu of actions that grows out of its trigger, with submenus, checkbox and radio items, and slide-to-choose.
 - `virtari-native-editor`: A block editor made of native text inputs, with no outside dependency, that runs in Expo Go: headings, nested lists, to-dos, quotes, callouts, toggles, tables, code, images, your own blocks, marks with colors, mentions, comments, find and replace, block selection, and Markdown and HTML in and out.
-- `virtari-native-editor-rich`: RichEditor and RichText: a rich text editor that is one native text input, built on react-native-enriched-html, with HTML in and out, a themed document, mentions, images, links, colors and a formatting bar. An optional package that needs a development build.
+- `virtari-native-editor-document`: The document every Virtari editor can open, as plain TypeScript with no React and no react-native: its types, the functions that change it, and HTML and Markdown in and out. For a converter, a server or a reader that must not load the editor.
+- `virtari-native-editor-formats`: Opens and saves documents that were not made on a phone: Lexical JSON of the web editor (react-editor) and Yoopta JSON of the block editor Virtari had on the web before to the native editor's document and back with nothing lost, plus one door that tells which format a stored document is in. Plain TypeScript that stands on native-editor-document alone: no React, no react-native and none of the editor's components come with it, so a server can run it.
 - `virtari-native-editor-toolbar`: The formatting bar that editors share: groups of tools above the keyboard or above the document, panels for blocks, colors and choices, a list of suggestions, and a link row.
 - `virtari-native-empty-state`: What to show when there is nothing: a picture, a reason and a next step.
 - `virtari-native-error-page`: A full-height, centered screen for a crash, a missing page, no access, no connection or maintenance, and the error boundary that shows it.
@@ -211,6 +213,7 @@ Set `surfaceStyle` once on the provider, never as a string. A glass mode brings 
 - `virtari-native-spinner`: Activity of unknown length in six shapes, five sizes and three speeds.
 - `virtari-native-stepper`: Progress through a few numbered steps, across or down, with a status every step says aloud.
 - `virtari-native-surface-bordered`: The bordered surface mode for Virtari Native: surfaces separate by a line.
+- `virtari-native-surface-crystal-glass`: The crystal glass surface mode for Virtari Native: liquid glass that is light enough to scroll. Moving selections, bars and overlays are live glass, and controls, fields and cards hold still while the page moves.
 - `virtari-native-surface-elevated`: The elevated surface mode for Virtari Native: surfaces separate by a shadow.
 - `virtari-native-surface-glass`: The glass surface mode for Virtari Native: surfaces separate by a blurred backdrop, drawn with expo-blur.
 - `virtari-native-surface-liquid-glass`: The liquid glass surface mode for Virtari Native: clear glass with a lit rim on cards, bars, overlays and controls. The system's Liquid Glass on iOS 26, a thin blur before it, a lens on Android and a toned backdrop on the web.

@@ -32,6 +32,15 @@
   initial-value: 0px;
 }
 
+/* The roundest corner a part with several lines may have inside the nearest
+ * surface: a card, an option, a code block. It passes through wrappers without
+ * a corner. Fields and one-line controls keep their own role. */
+@property --vds-radius-fit {
+  syntax: "<length>";
+  inherits: true;
+  initial-value: 9999px;
+}
+
 @layer tokens {
   /*
    * `max(0px, …)` clamps the subtraction. A host rounder than it is deep
@@ -48,6 +57,11 @@
     );
     --vds-radius-inset: max(
       0px,
+      var(--vds-radius-host-r) - var(--vds-radius-host-b) -
+        var(--vds-radius-host-p)
+    );
+    --vds-radius-fit: max(
+      var(--vds-radius-xs),
       var(--vds-radius-host-r) - var(--vds-radius-host-b) -
         var(--vds-radius-host-p)
     );

@@ -1,0 +1,669 @@
+{
+  "l1": {
+    "id": "l1",
+    "type": "HeadingTwo",
+    "value": [
+      {
+        "id": "l1-0",
+        "type": "heading-two",
+        "children": [
+          {
+            "text": "What was lost between editors"
+          }
+        ],
+        "props": {
+          "nodeType": "block"
+        }
+      }
+    ],
+    "meta": {
+      "align": "left",
+      "depth": 0,
+      "order": 0
+    }
+  },
+  "l2": {
+    "id": "l2",
+    "type": "Paragraph",
+    "value": [
+      {
+        "id": "l2-0",
+        "type": "paragraph",
+        "children": [
+          {
+            "text": "Ask "
+          },
+          {
+            "id": "l2-0-i0",
+            "type": "mention",
+            "children": [
+              {
+                "text": "",
+                "bold": true
+              }
+            ],
+            "props": {
+              "id": "7",
+              "name": "bo",
+              "type": "user",
+              "nodeType": "inlineVoid"
+            }
+          },
+          {
+            "text": " and "
+          },
+          {
+            "id": "l2-0-i1",
+            "type": "mention",
+            "children": [
+              {
+                "text": "",
+                "italic": true,
+                "highlight": {
+                  "color": "var(--vds-color-danger-text)"
+                }
+              }
+            ],
+            "props": {
+              "id": "t1",
+              "name": "tag",
+              "type": "page",
+              "nodeType": "inlineVoid"
+            }
+          },
+          {
+            "text": " about "
+          },
+          {
+            "id": "l2-0-i2",
+            "type": "math-inline",
+            "children": [
+              {
+                "text": ""
+              }
+            ],
+            "props": {
+              "latex": "x^2",
+              "nodeType": "inlineVoid"
+            }
+          },
+          {
+            "text": " "
+          },
+          {
+            "text": "now",
+            "comments": [
+              "c1"
+            ]
+          }
+        ],
+        "props": {
+          "nodeType": "block"
+        }
+      }
+    ],
+    "meta": {
+      "align": "left",
+      "depth": 0,
+      "order": 1
+    }
+  },
+  "faq": {
+    "id": "faq",
+    "type": "Accordion",
+    "value": [
+      {
+        "id": "faq-0",
+        "type": "accordion-list",
+        "children": [
+          {
+            "id": "l3",
+            "type": "accordion-list-item",
+            "children": [
+              {
+                "id": "l3-h",
+                "type": "accordion-list-item-heading",
+                "children": [
+                  {
+                    "text": "First question"
+                  }
+                ],
+                "props": {
+                  "nodeType": "block"
+                }
+              },
+              {
+                "id": "l4",
+                "type": "accordion-list-item-content",
+                "children": [
+                  {
+                    "text": "First answer"
+                  }
+                ],
+                "props": {
+                  "nodeType": "block"
+                }
+              }
+            ],
+            "props": {
+              "nodeType": "block",
+              "isExpanded": false
+            }
+          },
+          {
+            "id": "l5",
+            "type": "accordion-list-item",
+            "children": [
+              {
+                "id": "l5-h",
+                "type": "accordion-list-item-heading",
+                "children": [
+                  {
+                    "text": "Second question"
+                  }
+                ],
+                "props": {
+                  "nodeType": "block"
+                }
+              },
+              {
+                "id": "l6",
+                "type": "accordion-list-item-content",
+                "children": [
+                  {
+                    "text": "Second answer"
+                  }
+                ],
+                "props": {
+                  "nodeType": "block"
+                }
+              }
+            ],
+            "props": {
+              "nodeType": "block",
+              "isExpanded": true
+            }
+          }
+        ],
+        "props": {
+          "nodeType": "block"
+        }
+      }
+    ],
+    "meta": {
+      "align": "left",
+      "depth": 0,
+      "order": 2
+    }
+  },
+  "l7": {
+    "id": "l7",
+    "type": "Paragraph",
+    "value": [
+      {
+        "id": "l7-0",
+        "type": "paragraph",
+        "children": [
+          {
+            "text": "Media that sits deeper and to one side"
+          }
+        ],
+        "props": {
+          "nodeType": "block"
+        }
+      }
+    ],
+    "meta": {
+      "align": "left",
+      "depth": 0,
+      "order": 3
+    }
+  },
+  "l8": {
+    "id": "l8",
+    "type": "Video",
+    "value": [
+      {
+        "id": "l8-0",
+        "type": "video",
+        "children": [
+          {
+            "text": ""
+          }
+        ],
+        "props": {
+          "fit": "contain",
+          "settings": {
+            "controls": true,
+            "loop": false,
+            "muted": false,
+            "autoPlay": false
+          },
+          "provider": null,
+          "poster": "https://example.org/p.jpg",
+          "src": "https://example.org/v.mp4",
+          "srcSet": null,
+          "bgColor": null,
+          "sizes": {
+            "width": 650,
+            "height": 366
+          },
+          "nodeType": "void",
+          "vds": {
+            "caption": "Watch",
+            "text": "A clip",
+            "sized": false
+          }
+        }
+      }
+    ],
+    "meta": {
+      "align": "center",
+      "depth": 2,
+      "order": 4
+    }
+  },
+  "l9": {
+    "id": "l9",
+    "type": "Image",
+    "value": [
+      {
+        "id": "l9-0",
+        "type": "image",
+        "children": [
+          {
+            "text": ""
+          }
+        ],
+        "props": {
+          "id": null,
+          "alt": "A picture",
+          "fit": "contain",
+          "src": "https://example.org/a.png",
+          "srcSet": null,
+          "bgColor": null,
+          "sizes": {
+            "width": 650,
+            "height": 325
+          },
+          "nodeType": "void",
+          "vds": {
+            "align": "end"
+          }
+        }
+      }
+    ],
+    "meta": {
+      "align": "left",
+      "depth": 1,
+      "order": 5
+    }
+  },
+  "l10": {
+    "id": "l10",
+    "type": "Embed",
+    "value": [
+      {
+        "id": "l10-0",
+        "type": "embed",
+        "children": [
+          {
+            "text": ""
+          }
+        ],
+        "props": {
+          "provider": {
+            "type": "unknown",
+            "id": "",
+            "url": "https://www.youtube.com/embed/x",
+            "embedUrl": "https://www.youtube.com/embed/x"
+          },
+          "sizes": {
+            "width": 650,
+            "height": 400
+          },
+          "nodeType": "void",
+          "vds": {
+            "text": "A page"
+          }
+        }
+      }
+    ],
+    "meta": {
+      "align": "left",
+      "depth": 1,
+      "order": 6
+    }
+  },
+  "l11": {
+    "id": "l11",
+    "type": "Paragraph",
+    "value": [
+      {
+        "id": "l11-0",
+        "type": "paragraph",
+        "children": [
+          {
+            "text": "Left on purpose"
+          }
+        ],
+        "props": {
+          "nodeType": "block",
+          "vds": {
+            "align": "left"
+          }
+        }
+      }
+    ],
+    "meta": {
+      "align": "left",
+      "depth": 0,
+      "order": 7
+    }
+  },
+  "l12": {
+    "id": "l12",
+    "type": "TodoList",
+    "value": [
+      {
+        "id": "l12-0",
+        "type": "todo-list",
+        "children": [
+          {
+            "text": "done"
+          }
+        ],
+        "props": {
+          "nodeType": "block",
+          "checked": true
+        }
+      }
+    ],
+    "meta": {
+      "align": "left",
+      "depth": 0,
+      "order": 8
+    }
+  },
+  "l13": {
+    "id": "l13",
+    "type": "TodoList",
+    "value": [
+      {
+        "id": "l13-0",
+        "type": "todo-list",
+        "children": [
+          {
+            "text": "open"
+          }
+        ],
+        "props": {
+          "nodeType": "block",
+          "checked": false
+        }
+      }
+    ],
+    "meta": {
+      "align": "left",
+      "depth": 0,
+      "order": 9
+    }
+  },
+  "l14": {
+    "id": "l14",
+    "type": "Tabs",
+    "value": [
+      {
+        "id": "l14-0",
+        "type": "tabs-container",
+        "children": [
+          {
+            "id": "l14-l",
+            "type": "tabs-list",
+            "children": [
+              {
+                "id": "p1",
+                "type": "tabs-item-heading",
+                "children": [
+                  {
+                    "text": "One"
+                  }
+                ]
+              },
+              {
+                "id": "p2",
+                "type": "tabs-item-heading",
+                "children": [
+                  {
+                    "text": "Two"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "p1-c",
+            "type": "tabs-item-content",
+            "children": [
+              {
+                "text": "First",
+                "bold": true
+              },
+              {
+                "text": " panel"
+              }
+            ],
+            "props": {
+              "referenceId": "p1"
+            }
+          },
+          {
+            "id": "p2-c",
+            "type": "tabs-item-content",
+            "children": [
+              {
+                "text": "Second panel"
+              }
+            ],
+            "props": {
+              "referenceId": "p2"
+            }
+          }
+        ],
+        "props": {
+          "nodeType": "block",
+          "activeTabId": "p1"
+        }
+      }
+    ],
+    "meta": {
+      "align": "left",
+      "depth": 0,
+      "order": 10
+    }
+  },
+  "l15": {
+    "id": "l15",
+    "type": "Carousel",
+    "value": [
+      {
+        "id": "l15-0",
+        "type": "carousel-container",
+        "children": [
+          {
+            "id": "s1",
+            "type": "carousel-list-item",
+            "children": [
+              {
+                "id": "s1-p",
+                "type": "image",
+                "children": [
+                  {
+                    "text": ""
+                  }
+                ],
+                "props": {
+                  "id": null,
+                  "src": "https://example.org/1.png",
+                  "alt": "one",
+                  "srcSet": null,
+                  "bgColor": null,
+                  "fit": "cover",
+                  "sizes": {
+                    "width": 650,
+                    "height": 366
+                  },
+                  "nodeType": "void"
+                }
+              }
+            ],
+            "props": {
+              "nodeType": "block",
+              "order": 0,
+              "vds": {
+                "title": {
+                  "text": "Slide with words"
+                },
+                "body": {
+                  "text": "and a picture"
+                },
+                "sized": false
+              }
+            }
+          },
+          {
+            "id": "s2",
+            "type": "carousel-list-item",
+            "children": [
+              {
+                "text": "Words only"
+              }
+            ],
+            "props": {
+              "nodeType": "block",
+              "order": 1
+            }
+          }
+        ],
+        "props": {
+          "nodeType": "block"
+        }
+      }
+    ],
+    "meta": {
+      "align": "left",
+      "depth": 0,
+      "order": 11
+    }
+  },
+  "l16": {
+    "id": "l16",
+    "type": "Table",
+    "value": [
+      {
+        "id": "l16-0",
+        "type": "table",
+        "children": [
+          {
+            "id": "l16-r0",
+            "type": "table-row",
+            "children": [
+              {
+                "id": "a1",
+                "type": "table-data-cell",
+                "children": [
+                  {
+                    "text": "h"
+                  }
+                ],
+                "props": {
+                  "asHeader": true
+                }
+              },
+              {
+                "id": "a2",
+                "type": "table-data-cell",
+                "children": [
+                  {
+                    "text": "k"
+                  }
+                ],
+                "props": {
+                  "asHeader": true
+                }
+              }
+            ]
+          },
+          {
+            "id": "l16-r1",
+            "type": "table-row",
+            "children": [
+              {
+                "id": "b1",
+                "type": "table-data-cell",
+                "children": [
+                  {
+                    "text": "center"
+                  }
+                ],
+                "props": {
+                  "asHeader": false,
+                  "align": "center"
+                }
+              },
+              {
+                "id": "b2",
+                "type": "table-data-cell",
+                "children": [
+                  {
+                    "text": "left"
+                  }
+                ],
+                "props": {
+                  "asHeader": false,
+                  "align": "left"
+                }
+              }
+            ]
+          }
+        ],
+        "props": {
+          "headerRow": true,
+          "headerColumn": false,
+          "columnWidths": [
+            200,
+            200
+          ]
+        }
+      }
+    ],
+    "meta": {
+      "align": "left",
+      "depth": 0,
+      "order": 12
+    }
+  },
+  "l17": {
+    "id": "l17",
+    "type": "Paragraph",
+    "value": [
+      {
+        "id": "l17-0",
+        "type": "paragraph",
+        "children": [
+          {
+            "text": "Seven deep"
+          }
+        ],
+        "props": {
+          "nodeType": "block"
+        }
+      }
+    ],
+    "meta": {
+      "align": "left",
+      "depth": 7,
+      "order": 13
+    }
+  }
+}

@@ -28,10 +28,11 @@ Use CSS entry points only if they appear in this map. Foundation CSS packages ex
 - `GlassLayerOptions` (type) from `@virtari-packages/surface-liquid-glass/effect`; source: `packages/surface-liquid-glass/src/effect.ts`.
 - `GlassMaterial` (type) from `@virtari-packages/surface-liquid-glass/effect`; source: `packages/surface-liquid-glass/src/effect.ts`.
 - `GlassOptics` (type) from `@virtari-packages/surface-liquid-glass/effect`; source: `packages/surface-liquid-glass/src/effect.ts`.
-- `LiquidGlassMode` (type) from `@virtari-packages/surface-liquid-glass/effect`; source: `packages/surface-liquid-glass/src/effect.ts`.
-- `LiquidGlassOptions` (type) from `@virtari-packages/surface-liquid-glass/effect`; source: `packages/surface-liquid-glass/src/effect.ts`.
 - `GlassLook` (type) from `@virtari-packages/surface-liquid-glass/effect`; source: `packages/surface-liquid-glass/src/effect.ts`.
 - `GlassSurface` (type) from `@virtari-packages/surface-liquid-glass/effect`; source: `packages/surface-liquid-glass/src/effect.ts`.
+- `GlassPlan` (type) from `@virtari-packages/surface-liquid-glass/effect`; source: `packages/surface-liquid-glass/src/effect.ts`.
+- `GlassPlanHost` (type) from `@virtari-packages/surface-liquid-glass/effect`; source: `packages/surface-liquid-glass/src/effect.ts`.
+- `LiquidGlassOptions` (type) from `@virtari-packages/surface-liquid-glass/effect`; source: `packages/surface-liquid-glass/src/effect.ts`.
 - `enableLiquidGlass` (export) from `@virtari-packages/surface-liquid-glass/effect`; source: `packages/surface-liquid-glass/src/effect.ts`.
 
 ## Source type declarations
@@ -75,7 +76,52 @@ export function legibleCover(levels: GlassLevels, dark: boolean, tint?: readonly
 Source: `packages/surface-liquid-glass/src/effect.ts`
 
 ```tsx
-export function enableLiquidGlass(root?: Document | HTMLElement | null, { mode = 'auto' }: LiquidGlassOptions = {}): () => void;
+export type GlassPlan = (host: GlassPlanHost) => {
+  /** The parts to draw now, of all parts there are. `on`: whether glass may be drawn at all. */
+  choose: (parts: HTMLElement[], on: boolean) => HTMLElement[]
+  /** A layer takes its marks along as it goes: the plan sets its own again. */
+  mark: (parts: HTMLElement[]) => void
+  /** Says more about the glass of one part. */
+  options?: (el: HTMLElement) => GlassLayerOptions | undefined
+  /** Whether a drawn part looks again at what moves behind it by itself. */
+  looks?: (el: HTMLElement) => boolean
+  /** The renderer has arrived. */
+  ready?: () => void
+  /** The theme or the direction has changed. */
+  turned?: () => void
+  stop: () => void
+}
+```
+
+Source: `packages/surface-liquid-glass/src/effect.ts`
+
+```tsx
+export type GlassPlanHost = {
+  scope: HTMLElement
+  /** Matches a liquid glass root. */
+  root: string
+  part: (el: HTMLElement) => GlassPart | undefined
+  /** Goes over the page again, at once or with the next frame. */
+  sync: () => void
+  soon: () => void
+  /** The renderer, once it is there. */
+  engine: () => typeof import('./follow-lens') | null
+}
+```
+
+Source: `packages/surface-liquid-glass/src/effect.ts`
+
+```tsx
+export type LiquidGlassOptions = {
+  /** From a mode that builds on this one. */
+  plan?: GlassPlan
+}
+```
+
+Source: `packages/surface-liquid-glass/src/effect.ts`
+
+```tsx
+export function enableLiquidGlass(root?: Document | HTMLElement | null, { plan: makePlan }: LiquidGlassOptions = {}): () => void;
 ```
 
 Source: `packages/surface-liquid-glass/src/engine.ts`
@@ -821,54 +867,13 @@ export type GlassPart = {
   selector: string
   /** Read once when the glass is made. Null: this one keeps its CSS look. */
   options: (el: HTMLElement) => GlassLayerOptions | null
-  /** What it is as light glass (still.ts). Default `control`. */
-  still?: (el: HTMLElement) => StillGlass
 }
 ```
 
 Source: `packages/surface-liquid-glass/src/react.ts`
 
 ```tsx
-export function useLiquidGlass({ mode = 'auto' }: LiquidGlassOptions = {});
-```
-
-Source: `packages/surface-liquid-glass/src/still.ts`
-
-```tsx
-export type LiquidGlassMode = 'auto' | 'liquid' | 'crystal'
-```
-
-Source: `packages/surface-liquid-glass/src/still.ts`
-
-```tsx
-export type LiquidGlassOptions = {
-  /** Default `auto`. `data-vds-liquid-mode` on the element with `data-surface-style`, or above it, goes first. */
-  mode?: LiquidGlassMode
-}
-```
-
-Source: `packages/surface-liquid-glass/src/still.ts`
-
-```tsx
-export type StillGlass = 'control' | 'tinted' | 'card' | 'bar' | 'pane'
-```
-
-Source: `packages/surface-liquid-glass/src/still.ts`
-
-```tsx
-export function resolveMode(root: Element, fallback: LiquidGlassMode = 'auto'): 'liquid' | 'crystal';
-```
-
-Source: `packages/surface-liquid-glass/src/still.ts`
-
-```tsx
-export function markStill(el: HTMLElement, kind: StillGlass, options: GlassLayerOptions);
-```
-
-Source: `packages/surface-liquid-glass/src/still.ts`
-
-```tsx
-export function unmarkStill(el: HTMLElement);
+export function useLiquidGlass({ plan }: LiquidGlassOptions = {});
 ```
 
 ## Source files
@@ -883,5 +888,4 @@ export function unmarkStill(el: HTMLElement);
 - `packages/surface-liquid-glass/src/page-picture.ts`
 - `packages/surface-liquid-glass/src/parts.ts`
 - `packages/surface-liquid-glass/src/react.ts`
-- `packages/surface-liquid-glass/src/still.ts`
 - `packages/surface-liquid-glass/package.json`

@@ -330,6 +330,10 @@
     backdrop-filter: var(--vds-surface-backdrop, none);
   }
 
+  :where(.vds-stepper[data-variant="cards"] .vds-stepper-content) > * {
+    --vds-radius-fit: max(var(--vds-radius-xs, 0px), var(--stepper-card-radius) - 1px - var(--stepper-content-padding));
+  }
+
   .vds-stepper[data-variant="cards"] .vds-stepper-content > * {
     --vds-control-backdrop: none;
   }

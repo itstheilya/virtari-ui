@@ -1,7 +1,7 @@
 import { pickFor, tonalSurfaces, type ColorScheme, type Material, type SurfaceMode } from "../../lib/tokens";
 import { alpha, seeThrough } from "../glass";
 import { LiquidLens } from "./LiquidLens";
-import { CrystalMaterial, LiquidMaterial, hasSystemGlass } from "./LiquidMaterial";
+import { LiquidMaterial, hasSystemGlass } from "./LiquidMaterial";
 
 /*
  * The share of the surface color that keeps text, and the 88% ink muted text takes, at 4.5:1 over black, white and any strong color
@@ -12,7 +12,7 @@ import { CrystalMaterial, LiquidMaterial, hasSystemGlass } from "./LiquidMateria
 export const LIQUID_FLOOR = { light: 0.56, dark: 0.72 } as const;
 
 /** A soft low shadow under a card, a longer one under a bar, a wide one under what opens over the page. */
-function liquidShadows(scheme: ColorScheme) {
+export function liquidShadows(scheme: ColorScheme) {
   const dark = scheme !== "light";
   const ink = (a: number) => (dark ? `rgba(0, 0, 0, ${Math.min(1, a * 3).toFixed(2)})` : `rgba(18, 22, 37, ${a})`);
   return {
@@ -22,15 +22,16 @@ function liquidShadows(scheme: ColorScheme) {
   };
 }
 
-const liquidMode = (crystal: boolean): SurfaceMode => ({
+/** Everything is live glass with a lit rim: cards, bars, overlays, and the controls and fields on the page. Every glass in view is drawn again while the page scrolls. It stays this on every device. */
+export const liquidGlass: SurfaceMode = {
   name: "liquid-glass",
-  material: crystal ? CrystalMaterial : LiquidMaterial,
+  material: LiquidMaterial,
   glassControls: true,
   lens: LiquidLens,
   // Liquid glass is round, as on the web: capsule controls, 24 point boxes of text, 28 point cards.
   radius: {
     button: 9999, buttonGroup: 9999, toggle: 9999, copyButton: 9999, input: 9999, dateField: 9999, segmented: 9999, tabsTrigger: 9999, bottomNav: 9999, navItem: 9999, action: 9999, controlAction: 9999, paginationButton: 9999, toastAction: 9999,
-    control: 24, textarea: 24, surface: 24, alert: 24, command: 24, selectContent: 24, dateContent: 24, card: 28, checkboxCard: 28, radioCard: 28, dialog: 28, alertDialog: 28, colorPicker: 28, drawer: 28, toast: 28,
+    control: 24, textarea: 24, surface: 24, dataTable: 24, alert: 24, command: 24, selectContent: 24, dateContent: 24, card: 28, checkboxCard: 28, radioCard: 28, dialog: 28, alertDialog: 28, colorPicker: 28, drawer: 28, toast: 28,
   },
   table(scheme, n, plain) {
     const pick = pickFor(scheme), tonal = tonalSurfaces(scheme, n), cast = liquidShadows(scheme);
@@ -41,29 +42,20 @@ const liquidMode = (crystal: boolean): SurfaceMode => ({
       const made = seeThrough(scheme, n, plain, "liquid", floor, base, shadow ?? "");
       return plain ? made : { ...made, border: null, rim: null, shadow };
     };
-    // The system's glass casts the short shadow of a card or a bar itself, and a card of crystal glass is not made of it.
+    // The system's glass casts the short shadow of a card or a bar itself.
     // The wide one of an overlay is ours everywhere.
     const low = (shadow: string) => (hasSystemGlass ? null : shadow);
     return {
       canvas: pick(n[2], n[1]),
-      surface: sheet(tonal.surface, crystal ? cast.surface : low(cast.surface)),
+      surface: sheet(tonal.surface, low(cast.surface)),
       navigation: sheet(tonal.navigation, low(cast.navigation)),
       overlay: sheet(tonal.overlay, cast.overlay),
       field: plain ? tonal.field : { fill: alpha(pick(n[1], n[2]), 0.82), cue: "border", line: n.a9, lineHover: n.a10, shadow: null },
     };
   },
-});
+};
 
-/** Everything is live glass with a lit rim: cards, bars, overlays, and the controls and fields on the page. Every glass in view is drawn again while the page scrolls. */
-export const liquidGlass: SurfaceMode = liquidMode(false);
-
-/**
- * Liquid glass a phone can scroll, and the one to choose for an app. Moving selections, bars and overlays are live glass.
- * Controls, fields, tracks and cards hold still: they keep the page they last bent until it rests again (Android 13 and
- * later), or are a tint with a shine and a lit rim.
- */
-export const crystalGlass: SurfaceMode = liquidMode(true);
-
-export { CrystalMaterial, LIQUID_OPTICS, LiquidMaterial, crystalRim, hasSystemGlass, liquidRim } from "./LiquidMaterial";
+export { BEHIND, LIQUID_OPTICS, LiquidMaterial, hasSystemGlass, liquidRim, physicalCorners } from "./LiquidMaterial";
 export { LiquidLens } from "./LiquidLens";
-export { ANDROID_GLASS_FROST, ANDROID_GLASS_OVER_TEXT, androidGlass, type AndroidGlassKind } from "./AndroidGlass";
+export { glassTint } from "./color";
+export { ANDROID_GLASS_FROST, ANDROID_GLASS_OVER_TEXT, AndroidGlassView, androidGlass, androidLight, type AndroidGlassKind, type AndroidGlassProps } from "./AndroidGlass";

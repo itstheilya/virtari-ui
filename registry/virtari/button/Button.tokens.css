@@ -217,8 +217,8 @@
     --button-color-solid-active: oklch(from var(--button-color-solid) calc(l * 0.85) c h);
     --button-color-on-solid:     var(--vds-color-text-inverse, #fafafa);
     --button-color-bg:           var(--vds-color-neutral-bg, #e5e5e5);
-    --button-color-bg-hover:     var(--vds-color-neutral-4, #d4d4d4);
-    --button-color-bg-active:    var(--vds-color-neutral-5, #a3a3a3);
+    --button-color-bg-hover:     var(--vds-color-neutral-a5, #d4d4d4);
+    --button-color-bg-active:    var(--vds-color-neutral-a6, #a3a3a3);
     --button-color-text:         var(--vds-color-text, #0a0a0a);
     --button-color-border:       var(--vds-color-bg-inverse, #0a0a0a);
   }
@@ -280,10 +280,10 @@
 
   .vds-button[data-variant="link"] {
     --button-height:        auto;
-    --button-padding-inline: 0;
+    --button-padding-inline: 0px;
     --button-padding-block: 0;
     --button-optical-offset: 0;
-    --button-min-width:     0;
+    --button-min-width:     0px;
     --button-bg:            transparent;
     --button-bg-hover:      transparent;
     --button-bg-active:     transparent;
@@ -383,9 +383,9 @@
   /* Link size changes typography, not inline-action padding or height. */
   .vds-button[data-variant="link"][data-size] {
     --button-height: auto;
-    --button-padding-inline: 0;
+    --button-padding-inline: 0px;
     --button-padding-block: 0;
-    --button-min-width: 0;
+    --button-min-width: 0px;
   }
 
   /* =========================================================================

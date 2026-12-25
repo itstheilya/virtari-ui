@@ -29,7 +29,7 @@ Use the existing package and its composition API. Verify the installed version a
 - Do not install a mode the application does not use, and do not copy its rules into application CSS.
 - Do not import the effect in an application that offers other modes without loading it on demand, because then every visitor downloads it.
 
-Related package IDs: `tokens`, `core`. Discover their focused skills from the catalog; do not load all packages at once.
+Related package IDs: `tokens`, `core`, `surface-crystal-glass`. Discover their focused skills from the catalog; do not load all packages at once.
 
 ## Always
 

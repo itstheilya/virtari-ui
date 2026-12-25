@@ -118,6 +118,8 @@
     --tabs-trigger-bg-hover: transparent;
   }
   .vds-tabs-list[data-orientation="vertical"] {
+    /* Never narrower than the longest word of a label. */
+    min-inline-size: min-content;
     max-inline-size: 100%;
     overflow-x: visible;
     overflow-y: auto;
@@ -699,6 +701,7 @@
     border-end-end-radius: 0;
     margin-block-end: 0;
     margin-inline-end: calc(-1 * var(--tabs-list-border-width));
+    inline-size: calc(100% + var(--tabs-list-border-width));
     padding-block-end: var(--tabs-trigger-padding-block);
     padding-inline-end: calc(
       var(--tabs-trigger-padding-inline) + var(--tabs-list-border-width)
@@ -754,7 +757,7 @@
     /* In vertical mode, long labels wrap to the next line instead of
        forcing a horizontal scroll. Height expands to fit content. */
     white-space: normal;
-    overflow-wrap: anywhere;
+    overflow-wrap: break-word;
     min-inline-size: 0;
     text-align: start;
     block-size: auto;
@@ -818,9 +821,9 @@
   }
   .vds-tabs-list[data-full-width="true"] .vds-tabs-trigger {
     flex: 1 1 0;
-    min-inline-size: 0;
+    min-inline-size: auto;
     white-space: normal;
-    overflow-wrap: anywhere;
+    overflow-wrap: break-word;
     padding-block: max(var(--tabs-trigger-padding-block), var(--vds-space-1, 0.25rem));
   }
 

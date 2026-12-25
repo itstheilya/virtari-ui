@@ -5,11 +5,8 @@ import '@virtari-packages/tokens';
 import '@virtari-packages/react-editor/tokens';
 import '@virtari-packages/react-editor/styles';
 import '@virtari-packages/react-color-picker/styles';
-import '@virtari-packages/react-yoopta-editor/tokens';
-import '@virtari-packages/react-yoopta-editor/styles';
 import { ColorPicker, parseColorString } from '@virtari-packages/react-color-picker';
 import { Editor } from '@virtari-packages/react-editor';
-import { YooptaEditor, type YooptaContentValue } from '@virtari-packages/react-yoopta-editor';
 
 const wait = (ms = 80) => new Promise(resolve => setTimeout(resolve, ms));
 const text = (value: string, format = 0) => ({ type: 'text', version: 1, text: value, format, style: '', mode: 'normal', detail: 0 });
@@ -21,18 +18,6 @@ const unsafeLexical = JSON.stringify({ root: { type: 'root', ...block, children:
   ] },
   { type: 'vds-editor-media', version: 1, kind: 'embed', alt: 'Unsafe embed', src: 'javascript:parent.document.title="changed"' },
 ] } });
-const unsafeYoopta = {
-  p1: { id: 'p1', type: 'Paragraph', meta: { order: 0, depth: 0 }, value: [{ id: 'p1e', type: 'paragraph', props: { nodeType: 'block' }, children: [
-    { text: 'See ' },
-    { id: 'l1', type: 'link', props: { nodeType: 'inline', url: 'javascript:alert(1)', target: '_self' }, children: [{ text: 'unsafe' }] },
-    { text: ' and ' },
-    { id: 'l2', type: 'link', props: { nodeType: 'inline', url: 'https://example.com/', target: '_blank' }, children: [{ text: 'safe' }] },
-    { text: '.' },
-  ] }] },
-  e1: { id: 'e1', type: 'Embed', meta: { order: 1, depth: 0 }, value: [{ id: 'e1e', type: 'embed', props: { nodeType: 'void', provider: { type: 'x', id: 'x', url: 'x', embedUrl: 'javascript:alert(1)' }, sizes: { width: 200, height: 80 } }, children: [{ text: '' }] }] },
-  t1: { id: 't1', type: 'TodoList', meta: { order: 2, depth: 0 }, value: [{ id: 't1e', type: 'todo-list', props: { nodeType: 'block', checked: false }, children: [{ text: 'Task' }] }] },
-} as unknown as YooptaContentValue;
-
 function setInput(input: HTMLInputElement, value: string) {
   Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, 'value')!.set!.call(input, value);
   input.dispatchEvent(new Event('input', { bubbles: true }));
@@ -72,23 +57,11 @@ function App() {
     document.execCommand('insertText', false, '!'); await wait(300);
     check('editor change output has no script URL', output.current.includes('example.com') && !/script:/i.test(output.current));
 
-    const yooptaLinks = [...document.querySelectorAll<HTMLAnchorElement>('#yoopta a')];
-    check('block editor neutralizes script links', yooptaLinks.length === 2 && !yooptaLinks[0].hasAttribute('href') && yooptaLinks[1].href === 'https://example.com/');
-    const frame = find('#yoopta iframe');
-    check('block editor neutralizes script embeds', !!frame && !frame.hasAttribute('src'));
-    const todo = find('#yoopta [role="checkbox"]');
-    todo.click(); await wait();
-    check('read-only task stays unchecked', find('#yoopta [role="checkbox"]').getAttribute('aria-checked') === 'false');
-    const paragraph = find('#yoopta p');
-    getSelection()!.selectAllChildren(paragraph); await wait();
-    check('read-only selection shows no toolbar', !document.querySelector('.vds-yoo-toolbar'));
-    getSelection()!.removeAllRanges();
     setReport(results.join('\n'));
   })(); }, []);
   return <main style={{ padding: 16, maxWidth: 900, margin: 'auto' }}><h1>Rich content quality</h1><pre id="results">{report}</pre>
     <div id="picker"><ColorPicker mode="solid" defaultFormat="hex" value={color} onValueChange={setColor} /></div><output id="picker-value">{color}</output>
     <div id="lexical"><Editor initialValue={unsafeLexical} initialValueFormat="json" changeSerialization={{ html: true, markdown: true }} onChange={payload => { output.current = JSON.stringify([payload.html, payload.markdown, payload.json]); }} /></div>
-    <div id="yoopta"><YooptaEditor value={unsafeYoopta} readOnly /></div>
   </main>;
 }
 createRoot(document.getElementById('root')!).render(<App />);

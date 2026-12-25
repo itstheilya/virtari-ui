@@ -3,6 +3,7 @@ import { useState } from "react";
 import { ColorPicker } from "@virtari-packages/react-color-picker";
 import "@virtari-packages/react-color-picker/styles";
 import { Section } from "../components";
+import { cornerInside } from "../components/cornerInside";
 
 const LINEAR_DEFAULT = "linear-gradient(90deg, #D9D9D9 0%, #737373 100%)";
 const RADIAL_DEFAULT = "radial-gradient(circle at 24% 22%, #FFD166 0%, #EF476F 42%, #1B1035 100%)";
@@ -31,7 +32,8 @@ function PreviewCard({
           position: "relative",
           minBlockSize: "10rem",
           padding: "var(--vds-space-4)",
-          borderRadius: "var(--vds-radius-card, 1rem)",
+          borderRadius: "var(--vds-radius-card)",
+          ...cornerInside("var(--vds-space-4)"),
           border: "1px solid color-mix(in oklch, var(--vds-color-border) 58%, transparent)",
           background: value,
           overflow: "hidden",
@@ -264,6 +266,7 @@ export function ColorPickerPage() {
               gap: "var(--vds-space-2)",
               padding: "var(--vds-space-4)",
               borderRadius: "var(--vds-radius-card)",
+              ...cornerInside("var(--vds-space-4)", "var(--vds-radius-card)", false),
               background: "var(--vds-color-bg-subtle)",
             }}
           >

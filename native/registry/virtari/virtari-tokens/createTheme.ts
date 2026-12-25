@@ -11,7 +11,7 @@ const SYSTEM_MONO = Platform.OS === "ios" ? "ui-monospace" : "monospace";
 export type ColorScheme = "light" | "dark" | "dark-oled";
 export type RadiusMode = "sharp" | "soft" | "round" | "pill";
 /** The name of a surface mode, as `theme.surfaceStyle` reports it. Every mode but `tonal` is a `native-surface-<mode>` package. */
-export type SurfaceStyle = "tonal" | "bordered" | "elevated" | "glass" | "liquid-glass";
+export type SurfaceStyle = "tonal" | "bordered" | "elevated" | "glass" | "liquid-glass" | "crystal-glass";
 /** `touch` lifts the control ramp to finger size. `compact` is the web pointer ramp, for tablets with a trackpad. */
 export type Density = "touch" | "compact";
 
@@ -129,6 +129,12 @@ function modeId(mode: SurfaceMode): number {
   return id;
 }
 
+/**
+ * In round and pill a table is as round as a surface. The web holds it at 8 pixels for its scrollbar and sticky header;
+ * here the frame clips its cells.
+ */
+const corners = (mode: keyof typeof radii) => (mode === "round" || mode === "pill" ? { ...radii[mode], dataTable: radii[mode].surface } : radii[mode]);
+
 export function createTheme(options: ThemeOptions = {}): Theme {
   const mode = options.surfaceStyle ?? tonal;
   if (typeof mode?.table !== "function") throw new Error("surfaceStyle takes a mode object, such as `glass` from @virtari-packages/native-surface-glass, not its name.");
@@ -183,7 +189,7 @@ export function createTheme(options: ThemeOptions = {}): Theme {
     spacing,
     size: density === "touch" ? touchSizes : pointerSizes,
     targetMin: density === "touch" ? 44 : 24,
-    radius: mode.radius && options.radius === undefined ? { ...radii[radius], ...mode.radius } : radii[radius],
+    radius: mode.radius && options.radius === undefined ? { ...corners(radius), ...mode.radius } : corners(radius),
     shadow: shadows,
     elevation,
     layer: layers,

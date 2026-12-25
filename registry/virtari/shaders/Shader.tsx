@@ -252,6 +252,7 @@ export function Shader<P extends string = string>({
   return (
     <div {...rest} ref={composed} className={cn("vds-shader", className)} data-fill={fill || undefined} style={style}>
       <div ref={art} className="vds-shader__art" data-fade={fade === "none" ? undefined : fade} aria-hidden="true" style={{ "--shader-strength": strengthValue, "--shader-grain": grainValue } as CSSProperties}>
+        <div className="vds-shader__plain" />
         <canvas ref={canvas} className="vds-shader__canvas" />
         {grainValue > 0 && <div ref={noise} className="vds-shader__grain" />}
       </div>

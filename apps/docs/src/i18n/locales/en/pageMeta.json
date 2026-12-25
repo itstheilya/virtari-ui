@@ -59,10 +59,6 @@
     "title": "Rich Text Editor",
     "description": "Lexical-powered editor with core/pro presets, optional productivity layers, slash commands, tables, markdown/html output, and token-driven styling."
   },
-  "yoopta-editor": {
-    "title": "Block Editor (Yoopta)",
-    "description": "Notion-style block editor wrapped with Virtari tokens — slash menu, floating toolbar, drag-and-drop blocks, 20 plugins (paragraph, headings, lists, callout, code, table, image, video, embed, math, mention, emoji, accordion, tabs, steps, carousel, TOC)."
-  },
   "code": {
     "title": "Code",
     "description": "Read-only code, a live editor, and inline snippets with shared syntax colors, line highlighting, diff cues, and clipboard feedback."
@@ -350,5 +346,13 @@
   "color-generator": {
     "title": "Color Generator",
     "description": "Turn brand colors and neutral shades into an accessible, live Virtari theme."
+  },
+  "sheet": {
+    "title": "Sheet",
+    "description": "The panel for a choice: a bottom sheet on a phone, a popover next to its button on a tablet."
+  },
+  "editor-toolbar": {
+    "title": "Editor Toolbar",
+    "description": "The formatting bar of a rich text editor, above the keyboard or on top of the text."
   }
 }

@@ -30,6 +30,7 @@ import "@virtari-packages/react-stepper/styles";
 import "@virtari-packages/react-stepper/tokens";
 import { Button } from "@virtari-packages/react-button";
 import { Section } from "../components";
+import { cornerInside } from "../components/cornerInside";
 
 type IconComponent = ComponentType<{
   size?: number;
@@ -260,6 +261,7 @@ const showcaseFrameStyle: CSSProperties = {
   padding: "var(--vds-space-5)",
   border: "1px solid var(--vds-color-border-muted)",
   borderRadius: "var(--vds-radius-card)",
+  ...cornerInside("var(--vds-space-5)"),
   background:
     "linear-gradient(180deg, var(--vds-color-surface), var(--vds-color-bg-subtle))",
   boxShadow: "var(--vds-shadow-sm)",

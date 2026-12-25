@@ -1,9 +1,9 @@
 /* Pasted text: what blocks it holds, and how they join the block they are pasted into. */
-import { fromHTML, looksLikeHtml } from "./html";
-import { fromMarkdown } from "./markdown-read";
-import { joinText, sliceText, withMarks } from "./marks";
-import { createBlock, headingLevel, isListBlock, isTextBlock } from "./model";
-import type { EditorBlock, EditorBlockType, EditorMarkType } from "./types";
+import { fromHTML, looksLikeHtml } from "@virtari-packages/native-editor-document";
+import { fromMarkdown } from "@virtari-packages/native-editor-document";
+import { joinText, sliceText, withMarks } from "@virtari-packages/native-editor-document";
+import { createBlock, headingLevel, isListBlock, isTextBlock } from "@virtari-packages/native-editor-document";
+import type { EditorBlock, EditorBlockType, EditorMarkType } from "@virtari-packages/native-editor-document";
 
 /** Reads pasted text as HTML when it is HTML, otherwise as Markdown in which every line is its own block. */
 export function pasteBlocks(text: string): EditorBlock[] {

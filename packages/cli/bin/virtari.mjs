@@ -92,8 +92,9 @@ Usage:
   virtari skills sync [skill...] [--area <area>] [--skills-dir .agents/skills] [--overwrite] [--dry-run]
 
 Surface modes are tonal (the default, always installed), bordered, elevated,
-glass and liquid-glass. Each is installed on its own: name one with --surface,
-or add it later with virtari add surface-<mode>.
+glass, liquid-glass and crystal-glass. Each is installed on its own: name one
+with --surface, or add it later with virtari add surface-<mode>. In React,
+crystal-glass brings liquid-glass with it, because it draws with the same glass.
 
 Skills follow what the project uses. Init and skills add install the start,
 task and foundation skills of the project's areas (React and the design file,
@@ -640,7 +641,7 @@ async function mergeDependencies(cwd, dependencies, dryRun) {
   return added;
 }
 
-const SURFACE_MODES = ["tonal", "bordered", "elevated", "glass", "liquid-glass"];
+const SURFACE_MODES = ["tonal", "bordered", "elevated", "glass", "liquid-glass", "crystal-glass"];
 
 function surfaceItems(value) {
   const modes = (value ?? "tonal").split(",").map((mode) => mode.trim()).filter(Boolean);
@@ -763,7 +764,10 @@ function printSurfaceHelp(items, registry, config) {
     if (!name.startsWith("surface-")) continue;
     const mode = name.slice(8);
     const exported = mode.replace(/-([a-z])/g, (_, letter) => letter.toUpperCase());
-    if (native) console.log(`Turn on ${mode} with <VirtariProvider surfaceStyle={${exported}}>, after import { ${exported} } from "${(config?.target ?? SOURCE_PREFIX).replace(/\/$/, "")}/surfaces/${mode}".`);
+    const source = `${(config?.target ?? SOURCE_PREFIX).replace(/\/$/, "")}/surfaces/${mode}`;
+    if (native) console.log(`Turn on ${mode} with <VirtariProvider surfaceStyle={${exported}}>, after import { ${exported} } from "${source}".`);
+    // Crystal glass is a way to draw liquid glass, so it is turned on by its hook and not by a value of its own.
+    else if (mode === "crystal-glass") console.log(`Turn on ${mode} with data-surface-style="liquid-glass" on the <html> element and useCrystalGlass() from "${source}/effect", once, near the root of the app.`);
     else console.log(`Turn on ${mode} with data-surface-style="${mode}" on the <html> element.`);
   }
 }

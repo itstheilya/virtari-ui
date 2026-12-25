@@ -121,19 +121,28 @@ A part inside a rounded container follows the container's curve. There is one fo
 | Case | Inner radius |
 | --- | --- |
 | The gap is smaller than the outer radius | outer radius minus the gap. A 24 point panel with 4 points of padding holds 20 point rows. |
-| The gap is as large as the outer radius, or larger | The curves are too far apart to be seen as one. The part keeps its own role from the table above, no rounder than the container. It does not become square. |
+| The gap is as large as the outer radius, or larger | A part with several lines takes the smallest corner, `theme.radius.xs`. It does not become square. |
+| A card, an option card, a code block, a table or any other part with several lines | The formula sets the most as well as the least, in every radius mode. `round` does not make it a capsule. |
+| An item in a menu, a submenu or a sheet with a list | The formula alone, in every radius mode. Pressed, hovered and selected share one corner. In a list of your own, `useItemCorner(gap, role)` gives it. |
+| A navigation item or a tree row on a surface with little padding | Its own role, but never squarer than the formula: `useRowCorner(role)`. |
 | The container is a capsule | The part inside is a capsule too: `theme.radius.full` minus any gap is still full. |
-| A one-line part in a large surface | Its own role. A capsule button in a card is right; the formula sets the least a corner needs, not the most. |
-| The part can hold several lines or rows | A capsule only while it is one line high: `Math.min(theme.radius.input, theme.radius[7])` stops at 24. |
+| A field or a one-line control in a large surface | Its own role. A capsule button in a card is right, and a text area has the corner of the fields beside it. |
+| A field can hold several lines or rows | A capsule only while it is one line high: `Math.min(theme.radius.input, theme.radius[7])` stops at 24. |
 | Several levels | One level at a time, each from the result of the level around it: 28, a gap of 12, 16, a gap of 8, 8. Never from the outermost corner. |
 | The part touches the edge (gap 0) | The container clips it with `overflow: "hidden"`, or it takes the outer radius minus the border. |
 | Unequal padding | The larger gap of the two sides that meet in that corner. |
 
-Virtari components work this out themselves: segmented controls, tabs, menus, field actions, bottom navigation and `Card` in `Card`. Do not set their inner corners. For a view of your own use `innerRadius(outer, gap, own)` from `@virtari-packages/native-core`; `own` is the role it keeps when the gap is larger than the corner:
+Virtari components work this out themselves: segmented controls, tabs, menus, field actions and bottom navigation, and every card, option card, accordion, alert, code block, table, timeline, stepper and color picker inside a `Card`, `Dialog`, `Drawer`, `Sheet`, `Popover` or another surface. Do not set their inner corners.
+
+For a part of your own inside such a surface, `useCorner(role)` from `@virtari-packages/native-core` gives its role or less. A surface of your own wraps its children in `CornerInside`, so what is inside follows it:
 
 ```tsx
-const tile = innerRadius(theme.radius.card, theme.space[2], theme.radius.xs);
+<View style={{ padding: theme.space[2], borderRadius: theme.radius.card }}>
+  <CornerInside outer={theme.radius.card} gap={theme.space[2]}>{children}</CornerInside>
+</View>
 ```
+
+`innerRadius(outer, gap, own)` is the formula by itself, for two corners in one component; `own` is the least it returns.
 
 ### Color: pick by role
 
@@ -167,7 +176,7 @@ const tile = innerRadius(theme.radius.card, theme.space[2], theme.radius.xs);
 
 `{intent}` is `primary`, `success`, `warning`, `danger`, `info` or `accent`; `{Intent}` is the same word capitalized.
 
-- A page of text (`Editor`, `RichEditor`, `CodeEditor`) gets no frame while it is edited: the caret already marks the place.
+- A page of text (`Editor`, `CodeEditor`) gets no frame while it is edited: the caret already marks the place.
 - Use the pairs in the table. Any other pairing has not been checked for contrast. Body text needs 4.5:1; control boundaries, icons, focus rings and selected indicators need 3:1.
 - A solid fill takes only its own `theme.color.on{Intent}` ink. `theme.color.onWarning` is dark and the others are light, so never hard-code white.
 - The solid step is not text ink. Status text uses `theme.color.{intent}Text`, never `theme.color.{intent}Solid` or `theme.color.{intent}`.
@@ -178,7 +187,7 @@ const tile = innerRadius(theme.radius.card, theme.space[2], theme.radius.xs);
 
 ### Surface modes
 
-A surface mode answers one question: how does a surface separate from what is behind it? Tonal is built in; every other mode is installed on its own (`npx virtari add surface-<mode>`, or the `native-surface-<mode>` package) and exports one mode object: `bordered`, `elevated`, `glass`, `liquidGlass`. The mode is set with `surfaceStyle={…}` once, on `VirtariProvider` or on a `ThemeScope` around one large region. It is never set for a single card or control and never mixed between sibling surfaces. `Surface` and the components resolve every fill, border and shadow for the active mode, so application code never writes a mode's values itself.
+A surface mode answers one question: how does a surface separate from what is behind it? Tonal is built in; every other mode is installed on its own (`npx virtari add surface-<mode>`, or the `native-surface-<mode>` package) and exports one mode object: `bordered`, `elevated`, `glass`, `liquidGlass`, `crystalGlass`. The mode is set with `surfaceStyle={…}` once, on `VirtariProvider` or on a `ThemeScope` around one large region. It is never set for a single card or control and never mixed between sibling surfaces. `Surface` and the components resolve every fill, border and shadow for the active mode, so application code never writes a mode's values itself.
 
 | Mode | Separates by | Rules | Why |
 | --- | --- | --- | --- |
@@ -190,18 +199,19 @@ A surface mode answers one question: how does a surface separate from what is be
 
 A glass mode brings its own material, so nothing else is passed to the provider. What is drawn depends on the device:
 
-| Device | `glass` | `liquidGlass` |
-| --- | --- | --- |
-| iOS 26 and later | a blur under a tint at the contrast floor | the system's Liquid Glass for bars, overlays and the drop, light glass for the rest |
-| Earlier iOS, web | a blur under the tint | a blur for bars and overlays, light glass for the rest |
-| Android 12 and later | a nearly opaque tint without blur | the same as earlier iOS, with a bending lens for the drop from Android 13 |
-| Earlier Android | a nearly opaque tint without blur | light glass, and a nearly opaque tint without blur for bars and overlays |
-| Reduce Transparency or higher contrast on | solid surfaces with a border | solid surfaces with a border |
+| Device | `glass` | `liquidGlass` | `crystalGlass` |
+| --- | --- | --- | --- |
+| iOS 26 and later | a blur under a tint at the contrast floor | the system's Liquid Glass | the same for bars, overlays and the drop, light glass for the rest |
+| Earlier iOS, web | a blur under the tint | a blur under a clear tint with a lit rim | the same for bars and overlays, light glass for the rest |
+| Android 13 and later | a nearly opaque tint without blur | a bending lens | the same, and what scrolls keeps its picture while it moves |
+| Android 12 | a nearly opaque tint without blur | a blur | the same for bars and overlays, light glass for the rest |
+| Earlier Android | a nearly opaque tint without blur | a nearly opaque tint | the same for bars and overlays, light glass for the rest |
+| Reduce Transparency or higher contrast on | solid surfaces with a border | solid surfaces with a border | solid surfaces with a border |
 
 - An overlay always carries a shadow. It floats over unknown content, and that is about stacking, not style.
 - A field always has a 3:1 cue: a full border in `bordered` and `liquid-glass`, a bottom line in the other modes. The field component draws it; never remove it and never add a second one.
 - `Surface` never blurs inside another glass surface, and it turns secondary text primary on floating liquid glass. Do not work around either.
-- Liquid glass comes in two weights. `crystalGlass` is the one for an app: moving selections, held knobs, bars and overlays are live glass, and buttons, fields, tracks and cards hold still while the page scrolls. `liquidGlass` makes every piece live. Never pass `liquidGlass` to a page that scrolls a list of cards.
+- Liquid glass and crystal glass are two modes, and the person chooses. Never put one in the place of the other. In `crystalGlass` moving selections, held knobs, bars and overlays are live glass, and buttons, fields, tracks and cards hold still while the page scrolls. `liquidGlass` makes every piece live, on every device: measure a page that scrolls a list of cards on a slow phone, and say so if it drops frames.
 - For glass bars, content must scroll behind the bar, or there is nothing to blur.
 
 ### Elevation and layers

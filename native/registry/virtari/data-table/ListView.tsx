@@ -1,6 +1,6 @@
 import { memo, useCallback, useState, type ReactNode } from "react";
 import { FlatList, Platform, StyleSheet, View, type ListRenderItemInfo, type StyleProp, type ViewStyle } from "react-native";
-import { Surface, useTheme } from "../../lib/core";
+import { Surface, useTheme, useCorner } from "../../lib/core";
 import { Pressable } from "../../lib/primitives";
 import { SELECTED_STRIPE, tableAccent, tableColors } from "../table";
 import { Text } from "../text";
@@ -39,11 +39,12 @@ export function DataTableListView<TData>({ renderItem: draw, emptyMessage, skipC
   ), [columns, skipped, rowSelection, draw]);
   const renderItem = useCallback(({ item, index }: ListRenderItemInfo<Row<TData>>) => render(item, index), [render]);
   const gap = theme.spacing.stackGap;
+  const radius = useCorner(theme.radius.card);
 
   if (!rows.length) {
     return (
       <View style={style} onLayout={(event) => setBox(event.nativeEvent.layout)}>
-        <Surface radius={theme.radius.card} style={styles.clip}>
+        <Surface radius={radius} style={styles.clip}>
           {loading ? <Skeleton widths={[box.width * 0.6, box.width * 0.4]} height={metrics.minHeight + 12} /> : <DataTableEmpty>{emptyMessage}</DataTableEmpty>}
         </Surface>
       </View>
@@ -93,7 +94,7 @@ function CardInner<TData>({ row, index, columns, skipped, selected, draw }: Card
   const before = corners.filter((column) => shown.indexOf(column) < at), after = corners.filter((column) => shown.indexOf(column) >= at);
   const fields = shown.filter((column) => column !== title && !corners.includes(column));
   const accent = tableAccent(theme, "primary");
-  const radius = theme.radius.card;
+  const radius = useCorner(theme.radius.card);
 
   const body = draw ? draw(row, index) : (
     <>

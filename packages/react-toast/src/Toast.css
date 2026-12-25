@@ -459,7 +459,7 @@
     border-color: var(--vds-color-primary-bg);
   }
   .vds-toast--loading .vds-toast__icon {
-    color: var(--vds-color-primary-solid);
+    color: var(--vds-color-primary-text);
   }
 
   .vds-toast--default .vds-toast__icon {
@@ -480,7 +480,7 @@
     color: var(--vds-color-info-solid);
   }
   .vds-toast--loading .vds-toast__progress-ring {
-    color: var(--vds-color-primary-solid);
+    color: var(--vds-color-primary-text);
   }
 
   /* ------------------------------------------------------------------ */

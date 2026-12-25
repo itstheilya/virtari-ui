@@ -1,4 +1,5 @@
 import { createTheme, type SurfaceRole } from "@virtari-packages/native-tokens";
+import { buttonGlass } from "@virtari-packages/native-button";
 import { GLASS_MUTED_INK } from "@virtari-packages/native-core";
 import { LIQUID_FLOOR, LIQUID_OPTICS, liquidGlass } from "../src";
 import { glassTint, parseColor } from "../src/color";
@@ -36,18 +37,23 @@ describe.each(["light", "dark", "dark-oled"] as const)("muted ink, the weakest t
   // The glow inside the rim is strongest at the edge, where it has half its color. No text is nearer than that,
   // and most of it has no glow under it at all.
   const glow = [255, 255, 255, LIQUID_OPTICS.rim[dark ? "dark" : "light"] * 0.2 * 0.5];
-  // The shine of still glass has fallen to half where the first line of a card or a button begins.
-  const shine = [255, 255, 255, LIQUID_OPTICS.shine[dark ? "dark" : "light"] * 0.5];
   // The dye of a toggle that is on: 30% of the primary.
   const dye = `rgba(${parse(theme.color.primarySolid).slice(0, 3).join(", ")}, 0.3)`;
   const read = (ground: Rgb) => contrast(over([...ink, GLASS_MUTED_INK], ground), ground);
   const worst = (ground: (backdrop: Rgb) => Rgb) => Math.min(...backdrops.flatMap((backdrop) => [read(ground(backdrop)), read(over(glow, ground(backdrop)))]));
 
-  test.each(Object.keys(PIECES) as SurfaceRole[])("%s holds 4.5:1 under the tint alone, as iOS before 26 blends it, and with the shine of still glass", (role) => {
+  test.each(Object.keys(PIECES) as SurfaceRole[])("%s holds 4.5:1 under the tint alone, as iOS before 26 blends it", (role) => {
     const fill = parse(theme.surface[role].fill);
     expect(fill[3]).toBe(LIQUID_FLOOR[dark ? "dark" : "light"]);
     expect(worst((backdrop) => over(fill, backdrop))).toBeGreaterThanOrEqual(4.5);
-    expect(Math.min(...backdrops.map((backdrop) => read(over(shine, over(fill, backdrop)))))).toBeGreaterThanOrEqual(4.5);
+  });
+
+  test("the label of a clear button, in every color, holds 4.5:1 under the tint alone and on the web", () => {
+    for (const name of ["primary", "danger", "warning", "success", "info", "accent", "contrast"] as const) for (const variant of ["outline", "soft"] as const) {
+      const glass = buttonGlass(theme, name, variant)!, label = parse(glass.ink).slice(0, 3) as Rgb, base = theme.surface.navigation.fill, { saturate, tint } = LIQUID_OPTICS.web.control;
+      const grounds = backdrops.flatMap((backdrop) => [over(parse(glassTint(base, null, glass.dye)), backdrop), over(parse(glassTint(base, tint, glass.dye)), toned(backdrop, dark, saturate))]);
+      expect(Math.min(...grounds.map((ground) => contrast(label, ground)))).toBeGreaterThanOrEqual(4.5);
+    }
   });
 
   test.each(Object.entries(PIECES))("%s holds 4.5:1 on the web's toned backdrop, with and without a dye", (role, piece) => {

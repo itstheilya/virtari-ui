@@ -1,6 +1,6 @@
 /* What typing turns into: inline Markdown, links, and the word after `@` or `#`. */
-import { addMark, changeText, hasMark, markAt } from "./marks";
-import type { EditorSelection, EditorText, EditorToggleMark } from "./types";
+import { addMark, changeText, hasMark, markAt } from "@virtari-packages/native-editor-document";
+import type { EditorSelection, EditorText, EditorToggleMark } from "@virtari-packages/native-editor-document";
 
 const PAIRS: Array<[string, EditorToggleMark]> = [["**", "bold"], ["__", "bold"], ["~~", "strike"], ["`", "code"], ["*", "italic"], ["_", "italic"]];
 

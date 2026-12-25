@@ -3,7 +3,7 @@ import { AccessibilityInfo, Text as RNText, View, type StyleProp, type TextStyle
 import IconCheck from "@tabler/icons-react-native/IconCheck";
 import IconCopy from "@tabler/icons-react-native/IconCopy";
 import IconX from "@tabler/icons-react-native/IconX";
-import { ContentStyleContext, controlText, useTheme, type Theme } from "../../lib/core";
+import { ContentStyleContext, controlText, useTheme, useCorner, type Theme } from "../../lib/core";
 import { Icon } from "../icons";
 import { Pressable } from "../../lib/primitives";
 import type { ViewRef } from "../../lib/utils";
@@ -112,6 +112,7 @@ export function CodeFrame({
 }: CodeFrameProps & { source: string; language?: string; children: ReactNode }) {
   const theme = useTheme();
   const { metrics, chrome } = useCodeText(size, variant);
+  const corner = useCorner(chrome.radius);
   const copy = copyable && onCopy;
   const title = filename ?? (language && !/^(plaintext|text|txt)$/.test(language) ? language : undefined);
   const header = Boolean(title) || Boolean(copy);
@@ -122,7 +123,7 @@ export function CodeFrame({
       {...props}
       ref={ref}
       style={[
-        { backgroundColor: chrome.background, borderRadius: chrome.radius, borderWidth: chrome.borderWidth, borderColor: chrome.border, overflow: "hidden" },
+        { backgroundColor: chrome.background, borderRadius: corner, borderWidth: chrome.borderWidth, borderColor: chrome.border, overflow: "hidden" },
         style,
       ]}
     >

@@ -8,6 +8,8 @@ export interface SkeletonProps extends React.HTMLAttributes<HTMLDivElement> {
   height?: string | number;
   /** Render as a circle (sets border-radius to 50%) */
   circle?: boolean;
+  /** `wave` passes a soft light over it, `none` holds it still. Default: `pulse`. Inside a `SkeletonGroup` the group moves instead. */
+  animation?: "pulse" | "wave" | "none";
   ref?: Ref<HTMLDivElement>;
 }
 
@@ -15,6 +17,7 @@ export function Skeleton({
   width,
   height,
   circle = false,
+  animation = "pulse",
   className,
   style,
   ref,
@@ -25,6 +28,7 @@ export function Skeleton({
       ref={ref}
       className={cn("vds-skeleton", className)}
       data-circle={circle || undefined}
+      data-animation={animation === "pulse" ? undefined : animation}
       style={
         {
           "--_skeleton-w": typeof width === "number" ? `${width}px` : width,

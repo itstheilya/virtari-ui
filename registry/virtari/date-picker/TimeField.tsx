@@ -38,6 +38,7 @@ import {
   focusPickerOnOpen,
   useFocusReturn,
   useIsMobileViewport,
+  useOpenToggle,
 } from "./picker-overlay";
 
 export interface TimeFieldProps {
@@ -195,16 +196,18 @@ const TimeFieldContent = forwardRef<HTMLDivElement, TimeFieldProps>(function Tim
     />
   );
 
+  const { pressProps, toggle } = useOpenToggle(pickerOpen, setPickerOpen);
   const openOrDelegate = () => {
     if (delegatedToParent) {
       onTriggerClick?.();
     } else {
-      setPickerOpen(true);
+      toggle();
     }
   };
   const fieldGroup = (
     <div
       {...fieldProps}
+      {...pressProps}
       ref={mergedRef}
       className="vds-time-field-group"
       data-surface-trigger={usesSurfaceField ? "true" : undefined}

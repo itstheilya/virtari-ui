@@ -60,6 +60,7 @@
 }
 
 .shaders-frame[data-padded] {
+  --vds-radius-fit: max(var(--vds-radius-xs), var(--vds-radius-card) - 1px - var(--vds-surface-padding-inline));
   align-content: center;
   padding: var(--vds-surface-padding-block) var(--vds-surface-padding-inline);
 }
@@ -107,8 +108,11 @@
   min-block-size: var(--vds-surface-width-sm);
 }
 
+.shaders-upsell { --vds-radius-fit: max(var(--vds-radius-xs), var(--vds-radius-card) - 1px - var(--vds-space-2)); }
+
 .shaders-shell-main {
   padding: var(--vds-surface-padding-block) var(--vds-surface-padding-inline);
+  --vds-radius-fit: max(var(--vds-radius-xs), var(--vds-radius-card) - 1px - var(--vds-surface-padding-inline));
   min-inline-size: 0;
 }
 
@@ -146,7 +150,7 @@
 .shaders-edge,
 .shaders-melt {
   overflow: clip;
-  border-radius: var(--vds-radius-control);
+  border-radius: min(var(--vds-radius-control), var(--vds-radius-fit));
   border: 1px solid var(--vds-color-border);
   background: var(--vds-color-bg);
   --shader-ground: var(--vds-color-bg);
@@ -166,6 +170,6 @@
   grid-column: 2;
   align-items: center;
   padding-inline: var(--vds-surface-padding-inline);
-  background: var(--vds-color-surface-container);
+  background: var(--vds-color-surface-container-high);
   user-select: none;
 }

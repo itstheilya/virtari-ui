@@ -14,7 +14,8 @@
     box-sizing: border-box;
     /* Enlarged text keeps its full line box even though the label is trimmed. */
     min-block-size: max(var(--button-height), calc(1lh + 2 * var(--button-border-width)));
-    min-inline-size: var(--button-min-width);
+    /* In a tight row a label may wrap between words, never inside one. */
+    min-inline-size: auto;
     max-inline-size: 100%;
     padding-inline: var(--button-padding-inline);
     padding-block-start: var(--button-padding-block);
@@ -28,7 +29,8 @@
     );
     color: var(--button-text);
     border: var(--button-border-width) solid var(--button-border);
-    border-radius: var(--button-radius);
+    /* A capsule up to the tallest size. A label that wraps keeps this corner. */
+    border-radius: min(var(--button-radius), calc(var(--vds-size-3xl, 4rem) / 2));
     -webkit-backdrop-filter: var(--button-backdrop);
     backdrop-filter: var(--button-backdrop);
 
@@ -40,7 +42,7 @@
 
     text-decoration: none;
     white-space: normal;
-    overflow-wrap: anywhere;
+    overflow-wrap: break-word;
     text-align: center;
     cursor: pointer;
     user-select: none;
@@ -215,7 +217,7 @@
     align-items: center;
     justify-content: center;
     gap: var(--button-gap);
-    min-inline-size: 0;
+    min-inline-size: calc(var(--button-min-width) - 2 * (var(--button-padding-inline) + var(--button-border-width)));
     /* The label leaves into a blur as the spinner comes, and comes back out of it. */
     transition:
       opacity var(--vds-duration-normal, 200ms) var(--vds-ease-out, ease-out),
@@ -245,7 +247,9 @@
     inline-size: var(--button-height);
     aspect-ratio: 1;
     --button-min-width: var(--button-height);
+    min-inline-size: var(--button-min-width);
   }
+  .vds-button[data-icon-only] > .vds-button-content { min-inline-size: 0; }
 
   .vds-button[data-full-width] {
     inline-size: 100%;

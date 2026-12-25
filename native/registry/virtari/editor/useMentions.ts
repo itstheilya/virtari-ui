@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import type { IconComponent } from "../icons";
 import { mentionQuery, type MentionQuery } from "./typing";
-import type { EditorSelection, EditorText } from "./types";
+import type { EditorSelection, EditorText } from "../../lib/editor-document";
 
 export interface EditorMentionItem {
   id: string;

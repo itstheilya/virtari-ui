@@ -11,7 +11,6 @@ import { PhoneInput } from '@virtari-packages/react-phone-input';
 import { loadLibPhone } from '../../../packages/react-phone-input/src/lazy-libphonenumber';
 import { Select, SelectTrigger, SelectValue, SelectContent, SelectItem, Combobox, ComboboxTrigger, ComboboxContent, ComboboxInput, ComboboxList, ComboboxItem } from '@virtari-packages/react-select';
 import { DateField, TimeField, DatePicker, DateRangePicker } from '@virtari-packages/react-date-picker';
-import { YooptaEditor } from '@virtari-packages/react-yoopta-editor';
 import { CellEditor } from '../../../packages/react-data-table/src/editing/CellEditor';
 import { CalendarDate, Time } from '@internationalized/date';
 import { Checkbox } from '@virtari-packages/react-checkbox';
@@ -233,14 +232,6 @@ async function run() {
   let country='';await mount(<form><PhoneInput name="phone" defaultCountry="us" defaultValue="4155552671" onChange={v=>country=v.country}/></form>);
   await fill(input(),'+447911123456');host.querySelector('form')!.reset();await tick();
   assert(country==='us'&&new FormData(host.querySelector('form')!).get('phone')==='+14155552671','Reset number or reported country differs from default');
- });
- await test('YooptaEditor: external value and readonly preserve latest document',async()=>{
-  const doc=(text:string)=>({one:{id:'one',type:'Paragraph',meta:{order:0,depth:0},value:[{id:'p',type:'paragraph',children:[{text}]}]}});
-  function EditorTest(){const[v,set]=useState<any>(doc('Initial document'));const[locked,lock]=useState(false);return <><button data-load onClick={()=>set(doc('Replacement document'))}>Load document</button><button data-lock onClick={()=>lock(!locked)}>Toggle readonly</button><YooptaEditor value={v} onChange={set} readOnly={locked}/></>}
-  await mount(<EditorTest/>);await tick();(host.querySelector('[data-load]') as HTMLButtonElement).click();await tick();
-  assert(host.querySelector('.vds-yoopta-editor')?.textContent?.includes('Replacement document'),'External document ignored: '+host.querySelector('.vds-yoopta-editor')?.textContent);
-  (host.querySelector('[data-lock]') as HTMLButtonElement).click();await tick();assert(host.querySelector('.vds-yoopta-editor')?.textContent?.includes('Replacement document'),'Readonly restored initial content');
-  assert(!host.querySelector('.vds-yoopta-editor [contenteditable=true]'),'Readonly still editable');
  });
  const textFile=(name:string)=>new File([name],name,{type:'text/plain'});
  async function choose(names:string[]) {

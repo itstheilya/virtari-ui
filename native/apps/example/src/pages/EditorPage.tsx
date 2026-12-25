@@ -111,6 +111,59 @@ Hidden until opened.
 - [x] Checked
 - [ ] Open`);
 
+/** What the web editors can write and the phone must show: every block and mark that came after the first release. */
+const EVERYTHING: EditorValue = {
+  version: 1,
+  blocks: [
+    { id: "e-title", type: "h2", text: "Everything a web document holds" },
+    { id: "e-toc", type: "toc", text: "" },
+    { id: "e-marks", type: "paragraph", text: "Water is H2O, energy is E = mc2, a note1 and a variable xmax. Serif, large, shouting and inline a2 + b2 = c2.", marks: [
+      { type: "sub", start: 10, end: 11 }, { type: "sup", start: 30, end: 31 }, { type: "sup", start: 39, end: 40 }, { type: "sub", start: 57, end: 60 },
+      { type: "font", start: 62, end: 67, value: "Georgia" }, { type: "size", start: 69, end: 74, value: "22px" }, { type: "case", start: 76, end: 84, value: "uppercase" },
+      { type: "math", start: 96, end: 108, value: "a^2 + b^2 = c^2" },
+    ] },
+    { id: "e-h-media", type: "h3", text: "Media" },
+    { id: "e-video", type: "video", text: "Product tour", src: "https://example.com/tour.mp4", poster: "https://picsum.photos/seed/tour/640/360", caption: "A video opens in the player of the app" },
+    { id: "e-file", type: "file", text: "release-plan-2026.pdf", src: "https://example.com/release-plan.pdf", bytes: 1482394 },
+    { id: "e-page", type: "embed", kind: "page", text: "Release dashboard", src: "https://status.example.com/releases" },
+    { id: "e-math", type: "math", text: "\\int_0^1 x^2 \\, dx = \\frac{1}{3}" },
+    { id: "e-h-table", type: "h3", text: "Merged cells" },
+    { id: "e-table", type: "table", text: "", table: {
+      header: true,
+      widths: [120, 96, 96, 140],
+      rows: [
+        [{ id: "t11", text: "Package" }, { id: "t12", text: "Tests", colSpan: 2, align: "center" }, { id: "t13", text: "" }, { id: "t14", text: "Owner" }],
+        [{ id: "t21", text: "Editors", rowSpan: 2, background: "blue", header: true }, { id: "t22", text: "Unit" }, { id: "t23", text: "Pass", background: "green" }, { id: "t24", text: "Ada" }],
+        [{ id: "t31", text: "" }, { id: "t32", text: "Device" }, { id: "t33", text: "Open", background: "yellow" }, { id: "t34", text: "Alan", align: "end" }],
+      ],
+    } },
+    { id: "e-h-parts", type: "h3", text: "Tabs, steps and slides" },
+    { id: "e-tabs", type: "tabs", text: "", items: [
+      { id: "tab-ios", title: { text: "iOS" }, body: { text: "Open the project in Xcode and press Run.", marks: [{ type: "bold", start: 36, end: 39 }] } },
+      { id: "tab-android", title: { text: "Android" }, body: { text: "Start an emulator, then run the app from Android Studio." } },
+      { id: "tab-web", title: { text: "Web" }, body: { text: "Run the web script and open the address it prints." } },
+    ] },
+    { id: "e-steps", type: "steps", text: "", items: [
+      { id: "step-1", title: { text: "Install" }, body: { text: "Add the packages to the app." } },
+      { id: "step-2", title: { text: "Wrap" }, body: { text: "Put one provider around the screens." } },
+      { id: "step-3", title: { text: "Write" }, body: { text: "Open a document from the server and edit it." } },
+    ] },
+    { id: "e-carousel", type: "carousel", text: "", items: [
+      { id: "slide-1", title: { text: "Light" }, body: { text: "The same document in the light theme." }, image: { src: "https://picsum.photos/seed/light/640/360", alt: "A sample photo" } },
+      { id: "slide-2", title: { text: "Dark" }, body: { text: "And in the dark theme." }, image: { src: "https://picsum.photos/seed/dark/640/360", alt: "Another sample photo" } },
+    ] },
+    { id: "e-h-lists", type: "h3", text: "One accordion, and a list that starts at 4" },
+    { id: "e-q1", type: "toggle", text: "Does a web document open on a phone?", group: "faq" },
+    { id: "e-a1", type: "paragraph", text: "Yes. What the phone cannot edit is kept and saved back.", indent: 1 },
+    { id: "e-q2", type: "toggle", text: "Is a formula typeset?", group: "faq", collapsed: true },
+    { id: "e-a2", type: "paragraph", text: "Not here: the LaTeX is shown, and an app can bring a typesetter.", indent: 1 },
+    { id: "e-q3", type: "toggle", text: "Can merged cells be edited?", group: "faq", collapsed: true },
+    { id: "e-a3", type: "paragraph", text: "Yes, rows and columns keep the merges whole.", indent: 1 },
+    { id: "e-n4", type: "number", text: "Fourth, because the list goes on from another page", startAt: 4 },
+    { id: "e-n5", type: "number", text: "Fifth" },
+  ],
+};
+
 export function EditorPage() {
   const theme = useTheme();
   const editor = useRef<EditorHandle>(null);
@@ -120,6 +173,8 @@ export function EditorPage() {
   const [format, setFormat] = useState<"markdown" | "html">("markdown");
   const output = useMemo(() => (format === "markdown" ? toMarkdown(value) : toHTML(value)), [format, value]);
   const photo = useRef(0);
+  const [everything, setEverything] = useState(EVERYTHING);
+  const [reading, setReading] = useState(false);
 
   return (
     <>
@@ -160,6 +215,21 @@ export function EditorPage() {
           <Button size="sm" variant="ghost" onPress={() => setValue(fromMarkdown(NOTES))}>Reset</Button>
         </DemoRow>
         {threads.length ? <Text size="2" tone="muted">{threads.map((thread) => `"${thread.quote}": ${thread.body}`).join("\n")}</Text> : null}
+      </Demo>
+
+      <Demo title="Everything from the web" description="Video, file, web page, formula, table of contents, tabs, steps, slides, merged and colored cells, one accordion, a list that starts at 4, and raised, lowered, sized and cased text. A document from either web editor opens like this.">
+        <DemoRow>
+          <Button size="sm" variant={reading ? "soft" : "solid"} onPress={() => setReading(false)}>Edit</Button>
+          <Button size="sm" variant={reading ? "solid" : "soft"} onPress={() => setReading(true)}>Read</Button>
+          <Button size="sm" variant="ghost" onPress={() => setEverything(EVERYTHING)}>Reset</Button>
+        </DemoRow>
+        <Editor
+          value={everything}
+          onValueChange={setEverything}
+          readOnly={reading}
+          accessibilityLabel="Everything from the web"
+          blockTypes={["paragraph", "h2", "h3", "bullet", "number", "check", "quote", "callout", "toggle", "code", "divider", "table", "video", "toc", "tabs", "steps", "math"]}
+        />
       </Demo>
 
       <Demo title="Markdown and HTML" description="toMarkdown and toHTML of the document above. fromMarkdown and fromHTML read them back.">

@@ -6,7 +6,7 @@ Source ID: `native/apps/example/src/pages/TreeViewPage.tsx`. This is source cont
 import { useState } from "react";
 import IconFile from "@tabler/icons-react-native/IconFile";
 import IconFolder from "@tabler/icons-react-native/IconFolder";
-import { Surface, useTheme } from "@virtari-packages/native-core";
+import { CornerInside, Surface, useTheme } from "@virtari-packages/native-core";
 import { Icon } from "@virtari-packages/native-icons";
 import { Text } from "@virtari-packages/native-text";
 import { TreeView, TreeViewItem } from "@virtari-packages/native-tree-view";
@@ -39,7 +39,9 @@ export function TreeViewPage() {
     <>
       <Demo title="Pick one" description="The arrow unfolds, the row selects. A folder can be selected while it stays closed.">
         <Surface radius={theme.radius.card} style={panel}>
-          <TreeView accessibilityLabel="Files" selectionMode="single" defaultExpandedIds={["src", "components"]} selectedIds={picked} onSelectionChange={setPicked}><Files /></TreeView>
+          <CornerInside outer={theme.radius.card} gap={theme.space[2]}>
+            <TreeView accessibilityLabel="Files" selectionMode="single" defaultExpandedIds={["src", "components"]} selectedIds={picked} onSelectionChange={setPicked}><Files /></TreeView>
+          </CornerInside>
         </Surface>
         <Text size="2" tone="muted">{`Selected: ${picked[0] ?? "nothing"}`}</Text>
       </Demo>

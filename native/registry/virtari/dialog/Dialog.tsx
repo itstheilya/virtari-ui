@@ -3,7 +3,7 @@ import { Platform, StyleSheet, View, type ScrollViewProps, type StyleProp, type 
 import Animated, { useAnimatedStyle, useDerivedValue } from "react-native-reanimated";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import IconX from "@tabler/icons-react-native/IconX";
-import { ContentStyleContext, Surface, controlText, useDirection, useReducedMotion, useTheme } from "../../lib/core";
+import { ContentStyleContext, Surface, controlText, useDirection, useReducedMotion, useTheme, CornerInside } from "../../lib/core";
 import { Icon } from "../icons";
 import { Overlay, Pressable, usePresence, useWindowClass, type PressableProps } from "../../lib/primitives";
 import { Heading, Text, type HeadingProps, type TextProps } from "../text";
@@ -168,7 +168,7 @@ function Panel({
                           full ? { minHeight: room } : null,
                         ]}
                       >
-                        {controlText(children)}
+                        <CornerInside outer={radius} gap={metrics.padding}>{controlText(children)}</CornerInside>
                       </ModalScroll>
                       {showCloseButton ? <DialogCloseIcon accessibilityLabel={closeButtonLabel} /> : null}
                     </PanelContext.Provider>

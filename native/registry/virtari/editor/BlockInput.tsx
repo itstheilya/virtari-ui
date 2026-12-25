@@ -3,7 +3,7 @@ import { Platform, Text as RNText, TextInput, View, type TextStyle } from "react
 import { useTheme } from "../../lib/core";
 import type { TextInputRef } from "../../lib/utils";
 import { markedText } from "./BlockText";
-import type { EditorDecoration, EditorSelection, EditorText } from "./types";
+import type { EditorDecoration, EditorSelection, EditorText } from "../../lib/editor-document";
 
 const WEB = Platform.OS === "web";
 
@@ -103,7 +103,7 @@ export function BlockInput({ unitKey, unit, style, editable, placeholder, access
       <View style={FILL}>
         <TextInput {...shared} selection={selection} onChangeText={change} style={[style, INPUT]}>
           {/* The system takes the text of the document again only when what React draws has changed. A spacing of 0 looks the same and counts as a change. */}
-          <RNText style={resync % 2 ? RESYNC : undefined}>{lead}{markedText(unit, theme, { comments, decorations })}</RNText>
+          <RNText style={resync % 2 ? RESYNC : undefined}>{lead}{markedText(unit, theme, { comments, decorations, input: true, size: style.fontSize })}</RNText>
         </TextInput>
         {guard && placeholder && !unit.text ? <RNText aria-hidden pointerEvents="none" numberOfLines={1} style={[style, OVER, { color: theme.color.textPlaceholder }]}>{placeholder}</RNText> : null}
       </View>
@@ -123,7 +123,7 @@ export function BlockInput({ unitKey, unit, style, editable, placeholder, access
         }}
         style={[style, INPUT, OVER, { color: "transparent", caretColor: theme.color.text, outlineWidth: 0, outlineStyle: "none" } as unknown as TextStyle]}
       />
-      <RNText aria-hidden pointerEvents="none" style={style}>{markedText(unit, theme, { neutral: true, comments, decorations })}{"\u200b"}</RNText>
+      <RNText aria-hidden pointerEvents="none" style={style}>{markedText(unit, theme, { neutral: true, comments, decorations, size: style.fontSize })}{"\u200b"}</RNText>
     </View>
   );
 }

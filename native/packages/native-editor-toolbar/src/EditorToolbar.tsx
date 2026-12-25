@@ -6,7 +6,7 @@ import IconChevronLeft from "@tabler/icons-react-native/IconChevronLeft";
 import IconChevronRight from "@tabler/icons-react-native/IconChevronRight";
 import IconKeyboardHide from "@tabler/icons-react-native/IconKeyboardHide";
 import IconX from "@tabler/icons-react-native/IconX";
-import { BaseText, ContentStyleContext, Portal, Surface, useDirection, useReducedMotion, useTheme } from "@virtari-packages/native-core";
+import { BaseText, ContentStyleContext, CornerInside, Portal, Surface, useCorner, useDirection, useItemCorner, useReducedMotion, useTheme } from "@virtari-packages/native-core";
 import { Icon, type IconComponent } from "@virtari-packages/native-icons";
 import { Pressable, useDismissKey, useKeyboardInset, usePresence, useWindowClass } from "@virtari-packages/native-primitives";
 import { Tooltip, TooltipContent, TooltipTrigger } from "@virtari-packages/native-tooltip";
@@ -190,6 +190,7 @@ interface SuggestionsProps {
 
 function Suggestions({ items, label, empty, chips, onPick }: SuggestionsProps) {
   const theme = useTheme();
+  const corner = useItemCorner(theme.space[2], theme.radius.navItem);
   const rows = items.map((item) => (
     <Pressable
       key={item.key}
@@ -199,7 +200,7 @@ function Suggestions({ items, label, empty, chips, onPick }: SuggestionsProps) {
       onPress={() => onPick(item.key)}
       scale={chips ? "control" : "wide"}
       light={theme.color.text}
-      radius={theme.radius.navItem}
+      radius={chips ? theme.radius.navItem : corner}
       ringInset
       style={({ pressed, hovered }) => ({
         flexDirection: "row", alignItems: "center", gap: chips ? theme.space[2] : theme.space[3], minHeight: theme.targetMin,
@@ -246,6 +247,8 @@ export function EditorToolbar({
   const windowClass = useWindowClass();
   const labels = { ...EDITOR_TOOLBAR_LABELS, ...ownLabels };
   const docked = placement === "keyboard";
+  // Above the text it stands inside the frame of the editor.
+  const corner = useCorner(theme.radius.card);
   const presence = usePresence(open, { spring: "slide", exit: TOOLBAR.exit });
   const mounted = docked ? presence.mounted : open;
   const keyboard = useKeyboardInset(docked && mounted);
@@ -430,8 +433,8 @@ export function EditorToolbar({
 
   if (!docked) {
     return (
-      <Surface role="navigation" flat radius={theme.radius.card} testID={testID} onLayout={(event) => setWidth(event.nativeEvent.layout.width)} {...keepFocus}>
-        {body}
+      <Surface role="navigation" flat radius={corner} testID={testID} onLayout={(event) => setWidth(event.nativeEvent.layout.width)} {...keepFocus}>
+        <CornerInside outer={corner} gap={theme.space[2]}>{body}</CornerInside>
       </Surface>
     );
   }
@@ -443,7 +446,7 @@ export function EditorToolbar({
       <Animated.View pointerEvents={open ? "box-none" : "none"} onLayout={(event) => setWidth(event.nativeEvent.layout.width)} {...keepFocus} style={[styles.dock, rise]}>
         {wide ? (
           <View pointerEvents="box-none" style={[sides, { alignItems: "center", paddingBottom: lift + bottomSafe }]}>
-            <Surface role="navigation" radius={theme.radius.card} testID={testID} style={{ width: "100%", maxWidth: theme.layout.containerWidthMd }}>{body}</Surface>
+            <Surface role="navigation" radius={theme.radius.card} testID={testID} style={{ width: "100%", maxWidth: theme.layout.containerWidthMd }}><CornerInside outer={theme.radius.card} gap={theme.space[2]}>{body}</CornerInside></Surface>
           </View>
         ) : (
           <Surface role="navigation" flat flush testID={testID} style={[sides, { paddingBottom: bottomSafe, borderTopWidth: 1, borderTopColor: theme.color.borderSubtle }]}>{body}</Surface>
