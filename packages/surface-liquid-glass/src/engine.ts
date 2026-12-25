@@ -2038,7 +2038,11 @@ void main() {
   float inside = min(uHalf.x, uHalf.y);
   vec3 seen = vec3(0.0);
   vec3 under = mirrors ? vec3(0.0) : uSurface;
+  // (Deep in the glass there is no rim to light and nothing to mirror: what surrounds it is not read,
+  // which is most of a card.)
+  bool rimmed = into < 1.0 || rimLine > 0.0 || fresnel * front * uFresnel > 1e-4;
   for (int i = 0; i < 3; i++) {
+    if (!rimmed) break;
     float ahead = look * (0.4 + 0.3 * float(i));
     vec2 at = rimAt + dir * ahead;
     seen += (around(at, mirrorShape.z) * 0.4 + around(at + across, mirrorShape.z) * 0.3 + around(at - across, mirrorShape.z) * 0.3) * uSeen[i];
@@ -2485,6 +2489,8 @@ function createEngine(): GlassEngine | null {
    * (ms: a hover's way out, once the pointer has gone).
    */
   const POINTER_NEAR = { reach: 48, after: 600 }
+  /** The steps the cursor's light turns in, in degrees: for glass within `reach` px of the cursor, and for the rest. */
+  const AIM = { reach: 48, near: 0.5, far: 4 }
   gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, true)
   gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, true)
   /**
@@ -2917,8 +2923,12 @@ function createEngine(): GlassEngine | null {
     // The light turns in half-degree steps (one step is less than a level of rim light on an
     // 8-bit screen), and stays put while it is off: a cursor moving far away, or over glass
     // without cursor light, leaves the frame as it is.
+    // Glass the cursor is not near turns in larger steps (AIM): every glass on screen was drawn
+    // anew for each move of the mouse, whatever it was over.
     const mix = m.cursorLight || m.face?.follow ? pointer.mix : 0
-    const aim = mix > 0 && d > 0.5 ? (Math.round(Math.atan2(dy, dx) * (360 / Math.PI)) * Math.PI) / 360 : -Math.PI / 2
+    const away = Math.abs(dx) > m.width / 2 + AIM.reach || Math.abs(dy) > m.height / 2 + AIM.reach
+    const step = ((away ? AIM.far : AIM.near) * Math.PI) / 180
+    const aim = mix > 0 && d > 0.5 ? Math.round(Math.atan2(dy, dx) / step) * step : -Math.PI / 2
     return { aim, mix }
   }
   /** A glass's light of a press (LIGHT) as its shader takes it (uLight): centre and radius (canvas px, from the lens centre) and how white; null while it is out. */
@@ -3197,6 +3207,38 @@ function createEngine(): GlassEngine | null {
     return (x1 - x0) * (y1 - y0) < SHOWN.most * devW * devH ? { x: x0, y: y0, w: x1 - x0, h: y1 - y0 } : null
   }
 
+  /** What a cursor's light changes on a frame, and nothing else. */
+  const TURNS = new Set(['uLightDir', 'uLightMix'])
+  /**
+   * Where the light shows when it alone has turned, in device px of the canvas: four strips along
+   * the rim. The middle of the glass is the same as before, and on a card it is nearly all of it.
+   * A strip is as deep as the rim's own line (`rimLine` in FRAGMENT ends 3.4 of its widths in), the
+   * soft edge of light past it (`soft`, CSS px), and the bow of a round corner, which stands off
+   * both sides by 0.3 of its radius. Null: the strips would be most of the glass, or the light
+   * reaches further than the rim (a melted, faced or framed glass).
+   */
+  const RIM = { soft: 6, pad: 3, most: 0.5 }
+  const rimOf = (m: GlassLens, dpr: number, devW: number, devH: number, melted: number): Shown[] | null => {
+    if (melted || m.blob || m.face || m.frame || m.refraction?.tab || (m.droplet && m.droplet.r > 0) || m.droplets?.length) return null
+    const line = Math.max(1.1 / (m.unit * dpr), 1) * Math.max(0.05, m.tune?.rimWidth ?? 1) * m.unit
+    const round = Math.min(Math.max(m.radius, ...(m.corners ?? [0])), m.hx, m.hy)
+    const deep = Math.ceil((3.4 * line + RIM.soft + 0.3 * round) * dpr) + 1
+    const x0 = Math.max(0, Math.floor((m.cx + m.bodyX - m.hx) * dpr) - RIM.pad)
+    const x1 = Math.min(devW, Math.ceil((m.cx + m.bodyX + m.hx) * dpr) + RIM.pad)
+    const y0 = Math.max(0, Math.floor((m.cy - m.hy) * dpr) - RIM.pad)
+    const y1 = Math.min(devH, Math.ceil((m.cy + m.hy) * dpr) + RIM.pad)
+    const thick = deep + RIM.pad
+    const [w, h] = [x1 - x0, y1 - y0]
+    const inner = (w - 2 * thick) * (h - 2 * thick)
+    if (w <= 2 * thick || h <= 2 * thick || inner < RIM.most * w * h) return null
+    return [
+      { x: x0, y: y0, w, h: thick },
+      { x: x0, y: y1 - thick, w, h: thick },
+      { x: x0, y: y0 + thick, w: thick, h: h - 2 * thick },
+      { x: x1 - thick, y: y0 + thick, w: thick, h: h - 2 * thick },
+    ]
+  }
+
   /**
    * `kept`: nothing asked for this frame but a picture of the surroundings on its way to the next: the page's picture is kept, whatever its age.
    * `lightOnly`: only the light moved; the page's picture is kept too while the pointer is not near (POINTER_NEAR).
@@ -3252,7 +3294,9 @@ function createEngine(): GlassEngine | null {
       const held = holds(p.held, part)
       if (pointer.active && Math.abs(pointer.x - m.screenX) <= m.width / 2 + POINTER_NEAR.reach && Math.abs(pointer.y - m.screenY) <= m.height / 2 + POINTER_NEAR.reach) p.near = now
       const away = lightOnly && now - p.near > POINTER_NEAR.after
-      fresh = !repaint && sized && held && (kept || away || now - p.at < REPAINT_EVERY)
+      // (What lies behind a large glass is not what the cursor on it changes: it is looked at less often.)
+      const every = lightOnly && devW * devH >= FROST_PASS.area ? 4 * REPAINT_EVERY : REPAINT_EVERY
+      fresh = !repaint && sized && held && (kept || away || now - p.at < every)
       if (!fresh) {
         // The page's picture, smaller where the frost never reads it at full size (BACK_SKIP),
         // and fitted to its canvas, so that it covers the glass's canvas exactly as before.
@@ -3579,6 +3623,7 @@ function createEngine(): GlassEngine | null {
     }
     // The same layers and the same uniforms as the frame on the canvas: nothing to draw.
     if (fresh && on.sent.length === sent.length && sent.every((value, i) => value === on.sent[i])) return
+    const turned = fresh && on.sent.length === sent.length && sent.every((value, i) => value === on.sent[i] || TURNS.has(names[i >> 2]))
     on.sent = sent.slice()
     // The shared GL canvas only grows; each view is drawn into its bottom-left corner.
     if (glCanvas.width < devW || glCanvas.height < devH) {
@@ -3620,6 +3665,8 @@ function createEngine(): GlassEngine | null {
     // The frost's own pass (FROST_PASS): on large, softly frosted glass the frost is drawn first,
     // into a smaller picture that the glass then reads.
     const sigma = r && !blob?.material ? Math.max(0, r.blur ?? 0) * Math.min(1, Math.max(0.05, k.frostEdge ?? 1)) * dpr : 0
+    // Only the light has turned: the rim alone is drawn again.
+    const rim = turned ? rimOf(m, dpr, devW, devH, count) : null
     const texel = sigma >= FROST_PASS.sigma && 4 * m.hx * m.hy * dpr * dpr >= FROST_PASS.area ? Math.min(FROST_PASS.most, Math.floor(sigma / FROST_PASS.texel)) : 0
     const fw = texel >= 2 ? Math.ceil(devW / texel) + 1 : 0
     const fh = texel >= 2 ? Math.ceil(devH / texel) + 1 : 0
@@ -3634,7 +3681,15 @@ function createEngine(): GlassEngine | null {
       gl.invalidateFramebuffer(gl.FRAMEBUFFER, [gl.COLOR_ATTACHMENT0])
       gl.viewport(0, 0, fw, fh)
       gl.uniform4f(drawing.frostPassAt, 1, texel, sx, sy)
-      gl.drawArrays(gl.TRIANGLES, 0, 3)
+      if (rim) {
+        // (Two texels more on every side: the glass reads between them.)
+        gl.enable(gl.SCISSOR_TEST)
+        for (const part of rim) {
+          gl.scissor(Math.floor(part.x / texel) - 2, Math.floor((devH - part.y - part.h) / texel) - 2, Math.ceil(part.w / texel) + 5, Math.ceil(part.h / texel) + 5)
+          gl.drawArrays(gl.TRIANGLES, 0, 3)
+        }
+        gl.disable(gl.SCISSOR_TEST)
+      } else gl.drawArrays(gl.TRIANGLES, 0, 3)
       gl.bindFramebuffer(gl.FRAMEBUFFER, null)
       gl.viewport(0, 0, devW, devH)
       gl.bindTexture(gl.TEXTURE_2D, frostPic.tex)
@@ -3643,6 +3698,20 @@ function createEngine(): GlassEngine | null {
     } else if (drawing.frostPassHeld) {
       gl.uniform4f(drawing.frostPassAt, 0, 1, 0, 0)
       drawing.frostPassHeld = 0
+    }
+    if (rim) {
+      gl.enable(gl.SCISSOR_TEST)
+      for (const part of rim) {
+        gl.scissor(part.x, devH - part.y - part.h, part.w, part.h)
+        gl.drawArrays(gl.TRIANGLES, 0, 3)
+      }
+      gl.disable(gl.SCISSOR_TEST)
+      for (const { x, y, w, h } of rim) {
+        v.ctx.clearRect(x, y, w, h)
+        v.ctx.drawImage(glCanvas, x, glCanvas.height - devH + y, w, h, x, y, w, h)
+      }
+      v.drawn?.()
+      return
     }
     // Only where this frame is anything but empty (see `shownOf`): the rest of the canvas is cleared.
     const only = shownOf(m, dpr, devW, devH, count, !!glow?.halo)
