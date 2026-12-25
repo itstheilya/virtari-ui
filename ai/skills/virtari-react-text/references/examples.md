@@ -38,6 +38,11 @@ All documentation sections importing this package (some demonstrate another pack
 - `heading/4` — Tone; source `apps/docs/src/pages/HeadingPage.tsx` lines 46–54.
 - `heading/5` — Truncate & wrap; source `apps/docs/src/pages/HeadingPage.tsx` lines 56–69.
 - `heading/6` — Usage; source `apps/docs/src/pages/HeadingPage.tsx` lines 71–82.
+- `shaders/1` — {say("All shaders", "همهٔ شیدرها")}; source `apps/docs/src/pages/ShadersPage.tsx` lines 275–306.
+- `shaders/2` — {say("Playground", "زمین بازی")}; source `apps/docs/src/pages/ShadersPage.tsx` lines 309–372.
+- `shaders/3` — {say("In real places", "در جاهای واقعی")}; source `apps/docs/src/pages/ShadersPage.tsx` lines 375–498.
+- `shaders/4` — {say("Rules of use", "قاعده‌های استفاده")}; source `apps/docs/src/pages/ShadersPage.tsx` lines 500–549.
+- `shaders/5` — {say("Usage", "استفاده")}; source `apps/docs/src/pages/ShadersPage.tsx` lines 551–578.
 - `text/1` — Size scale; source `apps/docs/src/pages/TextPage.tsx` lines 17–25.
 - `text/2` — Weights; source `apps/docs/src/pages/TextPage.tsx` lines 27–35.
 - `text/3` — Tone; source `apps/docs/src/pages/TextPage.tsx` lines 37–45.

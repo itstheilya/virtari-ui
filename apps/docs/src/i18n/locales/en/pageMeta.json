@@ -303,6 +303,10 @@
     "title": "Stepper",
     "description": "Multi-step progress indicator with variants, semantic tones, connector styles, and motion presets."
   },
+  "shaders": {
+    "title": "Shaders",
+    "description": "Themed backgrounds and textures drawn on the graphics chip, for chosen places: a hero, a card header, an empty state, one marked card. They follow the theme, the brand color and the reading direction, and rest when out of view."
+  },
   "charts": {
     "title": "Charts",
     "description": "Nineteen animated charts on Recharts with one legend, tooltip, table view and motion system. They follow the theme, the surface mode and the reading direction."

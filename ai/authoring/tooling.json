@@ -106,6 +106,27 @@
         "tokens",
         "core"
       ]
+    },
+    {
+      "id": "shaders-core",
+      "category": "tooling",
+      "description": "Shader sources, palettes, strengths and cost limits shared by the web and React Native shader packs, without DOM or React.",
+      "guidance": [
+        "Applications rarely import this package. Use react-shaders on the web, which re-exports everything here, and native-shaders in React Native.",
+        "Read SHADER_PALETTES, SHADER_STRENGTH and each shader's params (default, min, max) to build a picker or to validate values; paramsOf clamps values into the four numbers a shader receives.",
+        "createPalette gives a named palette for a ground, a brand hue and a theme; paletteFrom spreads one to four OKLab colors of your own. rgbToLab and hueOf convert the inputs.",
+        "A new shader is one file in src/shaders with one named export equal to its name and one line in index.ts. Its source defines vec4 shade(vec2 uv, vec2 p, vec2 px, float t) in the part of GLSL that WebGL 1 and SkSL share, takes colors only from the uniforms, and has at most four params. docs/shaders.md is the contract.",
+        "Run pnpm --filter @virtari-packages/shaders-core test, then node packages/react-shaders/scripts/check.mjs, which compiles every shader in Chromium and measures text contrast on quiet."
+      ],
+      "pitfalls": [
+        "No preprocessor, derivatives, textures, variable array indexes or loops without constant bounds, and no helper named like a shared function: every helper starts with the name of the shader.",
+        "Never write a color in a shader. Palettes keep lightness moving one way from the ground and neighbors within 75 degrees of hue; a literal color breaks both in one of the themes.",
+        "toGlsl and toSksl throw on a name in uses that the shared library does not have."
+      ],
+      "related": [
+        "react-shaders",
+        "tokens"
+      ]
     }
   ],
   "sections": [

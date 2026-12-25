@@ -54,6 +54,7 @@ export const pages: Record<string, ComponentType | undefined> = {
   SegmentedControl: lazy(() => import("./SegmentedControlPage").then((page) => ({ default: page.SegmentedControlPage }))),
   Select: lazy(() => import("./SelectPage").then((page) => ({ default: page.SelectPage }))),
   Separator: lazy(() => import("./SeparatorPage").then((page) => ({ default: page.SeparatorPage }))),
+  Shaders: lazy(() => import("./ShadersPage").then((page) => ({ default: page.ShadersPage }))),
   Sidebar: lazy(() => import("./SidebarPage").then((page) => ({ default: page.SidebarPage }))),
   Skeleton: lazy(() => import("./SkeletonPage").then((page) => ({ default: page.SkeletonPage }))),
   Slider: lazy(() => import("./SliderPage").then((page) => ({ default: page.SliderPage }))),

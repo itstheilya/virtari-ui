@@ -67,6 +67,7 @@
     "@virtari-packages/react-segmented-control": "workspace:*",
     "@virtari-packages/react-select": "workspace:*",
     "@virtari-packages/react-separator": "workspace:*",
+    "@virtari-packages/react-shaders": "workspace:*",
     "@virtari-packages/react-sidebar": "workspace:*",
     "@virtari-packages/react-skeleton": "workspace:*",
     "@virtari-packages/react-slider": "workspace:*",
