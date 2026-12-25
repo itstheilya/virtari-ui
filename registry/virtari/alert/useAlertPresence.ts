@@ -1,4 +1,5 @@
 import { prefersReducedMotion } from "../../lib/utils/spring";
+import { readDuration } from "../../lib/utils/motion";
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
 
 const useIsomorphicLayoutEffect = typeof window === "undefined" ? useEffect : useLayoutEffect;
@@ -78,7 +79,7 @@ export function useAlertPresence<T extends HTMLElement>(open: boolean) {
     const spring = (name: string, duration: number) => {
       const value = style.getPropertyValue(`--vds-spring-${name}`).trim();
       return {
-        duration: parseFloat(style.getPropertyValue(`--vds-spring-${name}-duration`)) || duration,
+        duration: readDuration(style, `--vds-spring-${name}-duration`, duration),
         easing: value && CSS.supports("transition-timing-function", value) ? value : "cubic-bezier(0.22, 1, 0.36, 1)",
       };
     };

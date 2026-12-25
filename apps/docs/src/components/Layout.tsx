@@ -16,7 +16,7 @@ import { NAV_ITEMS, DOC_PATHS, getInstallItem } from "./navigation";
 import { isComponentPage } from "../site/catalog";
 import { Backdrop } from "../site/Backdrop";
 import { Specimen } from "../site/Specimen";
-import { GLASS, SURFACE_CHOICES } from "../site/surfaces";
+import { GLASS, SURFACES } from "../site/surfaces";
 import { NATIVE_INSTEAD, NATIVE_ONLY, hasNative, useNativeDoc, type Platform } from "../site/platform";
 import { useSite } from "../site/useSite";
 import type { SurfaceChoice } from "../App";
@@ -128,7 +128,7 @@ export function Layout(p: LayoutProps) {
             {/* A menu, not a row of tabs: many samples have a row of tabs of their own. */}
             <Select value={p.surfaceStyle} onValueChange={value => p.onSurfaceStyleChange(value as SurfaceChoice)}>
               <SelectTrigger className="docs-stage-style" size="sm" aria-label={say("Surface style for every preview", "سبک سطح همهٔ نمونه‌ها")}><SelectValue /></SelectTrigger>
-              <SelectContent>{SURFACE_CHOICES.map(surface => <SelectItem key={surface.id} value={surface.id}>{pick(surface.name)}</SelectItem>)}</SelectContent>
+              <SelectContent>{SURFACES.map(surface => <SelectItem key={surface.id} value={surface.id}>{pick(surface.name)}</SelectItem>)}</SelectContent>
             </Select>
           </div>
           <div className="docs-stage-body" data-vds-liquid={FLOATS.has(p.activePage) ? undefined : "on"}><Specimen id={p.activePage} /></div>

@@ -499,9 +499,10 @@ export type GlassEngine = {
    * Lights a glass at its centre with no press behind it (see the rule above GLOW): a button with
    * the light of a press, a surface with that of a choice. `on`: the element the light is
    * measured on when it is not the canvas's parent; `press: true` gives a surface the button's
-   * light, spilling past its edge; `brief: true` times it by GLOW_BRIEF.
+   * light, spilling past its edge; `brief: true` times it by GLOW_BRIEF; `much`: how much of a
+   * press it is (GLOW.select when left out).
    */
-  light: (view: GlassView, how?: { on?: HTMLElement; press?: boolean; brief?: boolean }) => void
+  light: (view: GlassView, how?: { on?: HTMLElement; press?: boolean; brief?: boolean; much?: number }) => void
   /**
    * Whether a light is still on this glass (a press's, or one `light` gave it). Glass that is only
    * drawn while it moves (a lens that has landed) stays until this is false: taken away sooner,

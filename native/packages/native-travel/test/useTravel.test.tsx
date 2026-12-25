@@ -262,3 +262,32 @@ test("a finger that moves on as the lens comes to its item does not yank it over
   await wait(900);
   expect(travel.shape.x.value).toBeCloseTo(244, 0);
 });
+
+test.each([["with a lens", { motion: "full", surfaceStyle: lensMode }], ["without one", { motion: "full" }]] as const)("a label counts as on the fill only while the resting fill is under it, %s", async (_, provider) => {
+  const view = await mount({ solid: true }, provider);
+  const grounds = () => ["a", "b", "c"].map((id) => travel.ground(id));
+  await wait(50);
+  expect(grounds()).toEqual(["fill", "page", "page"]);
+  const seen = new Set<string>();
+  await act(async () => { travel.onItemPress("c")(); });
+  await view.rerender(<Row solid value="c" />);
+  for (let i = 0; i < 100; i++) {
+    const { x } = travel.shape;
+    // No label takes the color of the fill while the fill is far from it.
+    if (x.value < 200) expect(travel.ground("c")).not.toBe("fill");
+    seen.add(travel.ground("c"));
+    await wait(16);
+  }
+  expect(seen).toContain("page");
+  expect(grounds()).toEqual(["page", "page", "fill"]);
+});
+
+test("a selection whose item was laid out anew at the same moment is not stretched by the jump", async () => {
+  const view = await mount();
+  await act(async () => { travel.onItemPress("b")(); });
+  await view.rerender(<Row value="b" />);
+  await act(async () => { travel.onItemLayout("b")({ nativeEvent: { layout: { x: 0, y: 0, width: 100, height: 40 } } } as never); });
+  await wait(1500);
+  expect(travel.shape.x.value).toBeCloseTo(50, 0);
+  expect(travel.shape.flex.value).toBeCloseTo(0, 2);
+});

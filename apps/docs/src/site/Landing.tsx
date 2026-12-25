@@ -24,7 +24,7 @@ export function Landing({ dark, surfaceStyle, choice, onSurfaceStyleChange }: La
   return (
     <main id="main" tabIndex={-1} className="landing" data-theme={theme} data-surface-style={surfaceStyle}>
       <div className="room" aria-hidden="true" {...part} />
-      <div className="part" {...part}><Hero dark={dark} surfaceStyle={surfaceStyle} onSurfaceStyleChange={onSurfaceStyleChange} /></div>
+      <div className="part" {...part}><Hero dark={dark} surfaceStyle={choice} onSurfaceStyleChange={onSurfaceStyleChange} /></div>
       <div className="part" {...part}><section className="site-wrap sec stage-space" aria-label={say("One interface in six surface modes", "یک رابط در شش سبک سطح")}>
         <Stage dark={dark} worn={choice} onWear={onSurfaceStyleChange} />
       </section></div>

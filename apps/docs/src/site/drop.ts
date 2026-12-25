@@ -1,8 +1,8 @@
 /* The drop on the landing headline: one lens of liquid glass with a small satellite, drawn in WebGL over the
    real heading. The canvas is only as large as the drop and travels with it; everything else stays DOM. */
 
-export type DropMode = "tonal" | "bordered" | "elevated" | "glass" | "liquid-glass";
-const MODES: DropMode[] = ["tonal", "bordered", "elevated", "glass", "liquid-glass"];
+export type DropMode = "tonal" | "bordered" | "elevated" | "glass" | "liquid-glass" | "crystal";
+const MODES: DropMode[] = ["tonal", "bordered", "elevated", "glass", "liquid-glass", "crystal"];
 
 export type DropParts = {
   /** The hero section: pointer bounds, colors and the lamp are read from it. */
@@ -35,7 +35,7 @@ uniform vec4 TR,LAMP;
 uniform vec3 BG,INK,TINT,ACC,TONAL,TONALINK,RAISED,LINE;
 uniform vec2 LAMPA;
 uniform float DPR,RAD,SR,SQ,K,BEV,DEPTH,DARK,STR,TS;
-uniform float M[5];
+uniform float M[6];
 out vec4 o;
 float box(vec2 p,vec2 b,float r){vec2 q=abs(p)-b+r;return length(max(q,0.))+min(max(q.x,q.y),0.)-r;}
 float smin(float a,float b,float k){float h=max(k-abs(a-b),0.)/k;return min(a,b)-h*h*h*k/6.;}
@@ -63,7 +63,8 @@ vec3 env(vec3 r){
 void main(){
   vec2 p=O+vec2(gl_FragCoord.x,R.y-gl_FragCoord.y)/DPR;
   float d=sd(p);float q=BEV/40.;
-  float deep=M[4],frost=M[3],lift=M[2],line=M[1],tone=M[0];
+  /* Crystal is the same glass, cut flatter and with a clear line on its edge. */
+  float still=M[5],deep=M[4]+still,frost=M[3],lift=M[2],line=M[1],tone=M[0];
   if(d>0.){
     if(d>74.*q){o=vec4(0.);return;}
     float sh=smoothstep(52.*q,-26.*q,sd(p-vec2(0.,22.*q)))*.55+smoothstep(12.*q,-4.*q,sd(p-vec2(0.,5.*q)))*.35;
@@ -105,6 +106,7 @@ void main(){
     c+=mix(vec3(1.),TINT,.6)*rim*.5*DARK;
     c=mix(c,mix(TINT,vec3(1.),.25),rim*.55*(1.-DARK));
     c+=vec3(1.)*smoothstep(1.6,0.,-d)*.35*max(dot(g,normalize(vec2(-.5,-.85))),0.);
+    c+=vec3(1.)*smoothstep(2.6,1.2,-d)*mix(.55,.4,DARK)*still/max(deep,.001);
     col+=c*deep;al+=deep;
   }
   if(frost>.002){
@@ -188,7 +190,7 @@ export class Drop {
   private stretch = 1; private stretchV = 0; private dirX = 1; private dirY = 0;
   private goal: { x: number; y: number } | null = null;
   private drag: { id: number; ox: number; oy: number; px: number; py: number; trail: [number, number, number][] } | null = null;
-  private weights = [0, 0, 0, 0, 1];
+  private weights = [0, 0, 0, 0, 1, 0];
   private mode: DropMode = "liquid-glass";
   private round = 1; private roundGoal = 1;
   private calmQuery = matchMedia("(prefers-reduced-motion: reduce)");
@@ -605,19 +607,21 @@ export class Drop {
       if (still) this.vx = this.vy = 0; else busy = true;
     }
 
+    /* Crystal holds its shape: it follows the hand without swinging, stretching or flowing together. */
+    const firm = this.mode === "crystal", loose = firm ? 900 : 120, swing = firm ? 1 : .42;
     const perch = this.perch(this.round);
     const ax = this.x + perch.dx, ay = this.y + perch.dy;
     if (calm) { this.sx = ax; this.sy = ay; this.svx = this.svy = 0; this.stretch = 1; this.stretchV = 0; this.join = REST_JOIN; }
     else {
-      [this.sx, this.svx] = spring(this.sx, this.svx, ax, 120, .42, dt);
-      [this.sy, this.svy] = spring(this.sy, this.svy, ay, 120, .42, dt);
+      [this.sx, this.svx] = spring(this.sx, this.svx, ax, loose, swing, dt);
+      [this.sy, this.svy] = spring(this.sy, this.svy, ay, loose, swing, dt);
       /* It may trail and part from the lens, but stays inside the canvas that carries both. */
       const far = Math.hypot(this.sx - ax, this.sy - ay);
       const spare = this.margin - satellite.r - lens.h * .12;
       this.sx = clamp(this.sx, this.x - lens.w / 2 - spare, this.x + lens.w / 2 + spare);
       this.sy = clamp(this.sy, this.y - lens.h / 2 - spare, this.y + lens.h / 2 + spare);
       const speed = Math.hypot(this.vx, this.vy);
-      const lively = Math.min(1, (speed + Math.hypot(this.svx, this.svy)) / 260);
+      const lively = firm ? 0 : Math.min(1, (speed + Math.hypot(this.svx, this.svy)) / 260);
       this.join += (REST_JOIN + (FULL_JOIN - REST_JOIN) * lively - this.join) * (1 - Math.exp(-dt * (lively > .5 ? 12 : 5)));
       if (Math.abs(this.join - REST_JOIN) < .01) this.join = REST_JOIN; else busy = true;
       if (speed > 30) {
@@ -626,7 +630,7 @@ export class Drop {
         const length = Math.hypot(this.dirX, this.dirY) || 1;
         this.dirX /= length; this.dirY /= length;
       }
-      [this.stretch, this.stretchV] = spring(this.stretch, this.stretchV, 1 + Math.min(.2, speed / 7000), 210, .36, dt);
+      [this.stretch, this.stretchV] = spring(this.stretch, this.stretchV, firm ? 1 : 1 + Math.min(.2, speed / 7000), 210, .36, dt);
       this.stretch = clamp(this.stretch, .86, 1.28);
       if (far > .25 || Math.hypot(this.svx, this.svy) > 3 || Math.abs(this.stretch - 1) > .002 || Math.abs(this.stretchV) > .02) busy = true;
       else { this.sx = ax; this.sy = ay; this.svx = this.svy = 0; this.stretch = 1; this.stretchV = 0; }
@@ -674,8 +678,9 @@ export class Drop {
     gl.uniform1f(u.K, this.satellite.r * this.join);
     gl.uniform2f(u.SD, this.dirX, this.dirY);
     gl.uniform1f(u.STR, this.stretch);
-    gl.uniform1f(u.BEV, lens.h * .24);
-    gl.uniform1f(u.DEPTH, lens.h * .21);
+    const still = this.weights[5];
+    gl.uniform1f(u.BEV, lens.h * (.24 - .13 * still));
+    gl.uniform1f(u.DEPTH, lens.h * (.21 - .06 * still));
     gl.uniform4f(u.TR, s.x, s.y, s.scale / this.sheet.width, s.scale / this.sheet.height);
     gl.uniform1f(u.TS, s.scale);
     gl.uniform4f(u.LAMP, this.lamp.x, this.lamp.y, this.lamp.r, 0);

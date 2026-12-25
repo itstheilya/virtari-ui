@@ -119,7 +119,7 @@ export interface TabsPaint {
   triggerBorder: string | null;
   ink: string;
   inkActive: string;
-  /** The selected label while its indicator is a clear lens: what was ink on a solid fill would be lost on glass. */
+  /** A label the indicator is partly under, or has become a clear lens over: ink made for a solid fill would be lost there. */
   inkRaised: string;
   shape: IndicatorShape;
   /** Which side an `edge` or the open side of a `box` is on. */

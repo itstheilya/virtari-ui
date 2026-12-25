@@ -1,5 +1,6 @@
 import { useCallback, useLayoutEffect, useRef, type RefObject } from "react";
 import { prefersReducedMotion } from "../../lib/utils/spring";
+import { readDuration } from "../../lib/utils/motion";
 
 const TAG = ":scope > [data-tag]:not([data-motion='exit'])";
 
@@ -16,7 +17,7 @@ export function useTagTravel(rootRef: RefObject<HTMLElement | null>, value: stri
     const root = rootRef.current;
     if (!root || !places) return;
     const styles = getComputedStyle(root);
-    const duration = parseFloat(styles.getPropertyValue("--vds-spring-slide-duration")) || 300;
+    const duration = readDuration(styles, "--vds-spring-slide-duration", 300);
     const easing = styles.getPropertyValue("--vds-spring-slide").trim();
     const frame = root.getBoundingClientRect();
 

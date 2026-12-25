@@ -16,8 +16,8 @@ export function paginationPaint(theme: Theme, glass = false) {
   return {
     ink: theme.color.text,
     inkActive: glass ? theme.color.onPrimary : theme.color.primaryText,
-    /** The current page while its fill is a clear lens. */
-    inkRaised: theme.color.primaryText,
+    /** The current page while its fill is on its way or is a clear lens. It reads on the page and on the fill. */
+    inkRaised: theme.color.text,
     inkMuted: theme.color.textMuted,
     activeFill: glass ? theme.color.primarySolid : theme.color.primaryBg,
     pressedFill: theme.color.surfaceHover,
