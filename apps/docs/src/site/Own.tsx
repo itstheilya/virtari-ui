@@ -65,7 +65,7 @@ export function Own() {
               <div className="own-made" aria-live="polite"><Button {...values}>{label}</Button></div>
               <div className="own-props" dir="ltr">{NAMES.map(name => (
                 <SelectField key={name} label={name}>{({ controlId }) => (
-                  <Select value={values[name]} onValueChange={next => { setValues(now => ({ ...now, [name]: next })); setEdited(name); }}>
+                  <Select dir="ltr" value={values[name]} onValueChange={next => { setValues(now => ({ ...now, [name]: next })); setEdited(name); }}>
                     <SelectTrigger id={controlId}><SelectValue /></SelectTrigger>
                     <SelectContent>{PROPS[name].map(value => <SelectItem key={value} value={value}>{value}</SelectItem>)}</SelectContent>
                   </Select>

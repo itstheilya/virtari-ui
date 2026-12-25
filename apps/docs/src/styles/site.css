@@ -57,7 +57,7 @@
 
 /* Landing: one room. A single layer of light lies behind header, page and footer; nothing has a band of its own.
    It is as long as the page, so the light changes as you go down: plain behind the hero, then quiet lights at the
-   sides and one rising at the end. It is a part like the sections: each reads its own palette, so the brand dial retints the air. It is laid along the page, not pinned. */
+   sides and one rising at the end. It is a part like the sections: each reads its own palette, so the brand ring retints the air. It is laid along the page, not pinned. */
 .docs-app[data-page="home"] { position: relative; isolation: isolate; background: none; }
 /* After the first page, the next one comes in softly instead of being cut to. */
 .docs-app[data-moved] :is(.landing, .gallery, .docs-workspace) { animation: page-in var(--vds-duration-slow) var(--vds-ease-out); }
@@ -108,7 +108,6 @@
   border-radius: var(--panel-r); background: var(--panel-bg); border: 1px solid var(--vds-surface-border, transparent);
   box-shadow: inset 0 1px 0 var(--panel-edge), var(--panel-lift); backdrop-filter: blur(48px) saturate(1.5);
 }
-.goo-defs { position: absolute; inline-size: 0; block-size: 0; }
 
 /* Type */
 .landing h1, .landing h2 { margin: 0; font-family: var(--site-display); font-weight: 600; letter-spacing: -.035em; text-wrap: balance; color: var(--vds-color-text); }
@@ -243,23 +242,7 @@
 /* While the ring turns every color changes on every frame. A color transition would start again each time, on every
    part of the page, and trail behind; the turn itself is the transition. */
 .landing [data-live] * { transition-property: none; }
-.dial { position: relative; justify-self: center; inline-size: min(100%, 340px); aspect-ratio: 1; }
-.dial-ring.vds-slider { position: absolute; inset: 0; inline-size: auto; block-size: auto; border-radius: 50%; touch-action: none; cursor: grab; }
-.dial-ring.vds-slider > * { opacity: 0; pointer-events: none; }
-.dial[data-held] .dial-ring { cursor: grabbing; }
-.dial-goo { position: absolute; inset: 0; filter: url("#site-goo"); }
-/* A color wheel shows every hue by definition; lightness and chroma are those the brand seed uses. */
-.dial-band { position: absolute; inset: 6%; border-radius: 50%; background: conic-gradient(in oklch longer hue, oklch(.68 .17 0), oklch(.68 .17 360)); mask: radial-gradient(closest-side, transparent 81%, #000 82%); }
-.dial-bead, .dial-dot { position: absolute; inset: 0; pointer-events: none; }
-.dial-bead::before, .dial-dot::before { content: ""; position: absolute; inset-block-start: 2.2%; left: 50%; inline-size: 16%; aspect-ratio: 1; translate: -50%; border-radius: 50%; }
-.dial-bead::before { background: oklch(.68 .17 calc(var(--dial-hue) * 1deg)); transition: scale 240ms var(--vds-ease-out); }
-.dial-bead[data-late]::before { scale: .72; }
-.dial[data-held] .dial-bead:not([data-late])::before { scale: 1.18; }
-.dial-dot::before { scale: .36; background: var(--vds-color-white); box-shadow: 0 1px 3px var(--vds-color-black-a6); }
-.dial-core { position: absolute; inset: 25%; display: grid; place-content: center; justify-items: center; gap: 2px; border-radius: 50%; color: var(--vds-color-on-primary); background: linear-gradient(transparent 35%, var(--vds-color-black-a4)), var(--vds-color-primary-solid); box-shadow: inset 0 1px 0 var(--vds-color-white-a6), 0 28px 56px -18px color-mix(in oklch, var(--vds-color-primary-solid) 70%, transparent); }
-.dial-core output { font-family: var(--site-display); font-size: clamp(34px, 9vw, 52px); font-weight: 560; line-height: 1; letter-spacing: -.03em; font-variant-numeric: tabular-nums; }
-.dial-core span { font-size: 13px; font-weight: 500; }
-.dial:has(:focus-visible) .dial-ring { outline: 2px solid var(--vds-color-ring); outline-offset: 2px; }
+.hue-ring { justify-self: center; }
 .hue-side { display: grid; gap: 16px; min-inline-size: 0; }
 .hue-brands { display: flex; flex-wrap: wrap; gap: 8px; }
 .hue-brands i { inline-size: 12px; block-size: 12px; border-radius: 50%; }
@@ -268,6 +251,7 @@
 .hue-theme { display: grid; gap: 8px; padding: 16px; border-radius: max(calc(var(--panel-r) - 10px), var(--vds-radius-sm)); background: var(--vds-color-bg); color: var(--vds-color-text); box-shadow: inset 0 0 0 1px var(--vds-color-border-muted); }
 .hue-ramp { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); block-size: 22px; overflow: hidden; border-radius: var(--site-cap); box-shadow: 0 0 0 1px var(--vds-color-border-muted); }
 .hue-sample { display: flex; align-items: center; gap: 12px; margin-block-start: 6px; }
+.hue-sample > * { flex: none; white-space: nowrap; }
 .hue-sample .vds-progress { flex: 1; min-inline-size: 0; }
 
 /* Source you own: a centered code window, the result beside the code that makes it */
@@ -280,7 +264,10 @@
 .own-edit > * { min-inline-size: 0; }
 .own-result { display: grid; grid-template-rows: minmax(136px, 1fr) auto; border-radius: var(--own-r); background: var(--vds-color-black-a5); color: var(--vds-color-text); }
 .own-made { display: grid; place-items: center; }
-.own-props { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; padding: 16px; }
+.own-props { display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; padding: 16px; }
+/* The name stands beside its field, so no value is cut short. */
+.own-props > * { display: grid; grid-template-columns: 72px minmax(0, 1fr); align-items: center; }
+.own-props > * > :first-child { margin: 0; }
 .own-facts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px clamp(16px, 4vw, 64px); inline-size: 100%; max-inline-size: 1040px; margin: 0; text-align: center; }
 .own-facts dt { font-family: var(--site-display); font-size: clamp(40px, 5vw, 76px); font-weight: 560; line-height: 1; letter-spacing: -.035em; font-variant-numeric: tabular-nums; }
 .own-facts dd { margin: 10px auto 0; max-inline-size: 22ch; font-size: 15px; line-height: 1.4; color: var(--vds-color-text-muted); }
@@ -316,7 +303,7 @@
   .wall-cells { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px 20px; padding-block-end: 8px; }
   .well { block-size: 288px; }
   .hue-panel { padding: 40px; }
-  .hue-themes { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .hue-themes { grid-template-columns: repeat(auto-fit, minmax(min(100%, 256px), 1fr)); }
   .charts-space { min-block-size: 1180px; }
   .charts-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
   .charts-grid > :first-child { grid-column: 1 / -1; }
@@ -324,9 +311,9 @@
 }
 @media (min-width: 1024px) {
   .well > * { zoom: calc(var(--fit, 1) * 1.1); max-inline-size: calc(100% / var(--fit, 1) / 1.1); }
-  .hue-panel { grid-template-columns: minmax(0, 400px) minmax(0, 1fr); grid-template-areas: "dial copy" "dial side"; align-items: center; gap: 28px clamp(40px, 6vw, 96px); padding: 56px; padding-inline-end: 64px; }
+  .hue-panel { grid-template-columns: minmax(0, 400px) minmax(0, 1fr); grid-template-areas: "ring copy" "ring side"; align-items: center; gap: 28px clamp(40px, 6vw, 96px); padding: 56px; padding-inline-end: 64px; }
   .hue-copy { grid-area: copy; align-self: end; }
-  .dial { grid-area: dial; inline-size: 100%; }
+  .hue-ring { grid-area: ring; }
   .hue-side { grid-area: side; align-self: start; }
   .charts-space { min-block-size: 850px; }
   .charts-grid { grid-template-columns: minmax(0, 2fr) minmax(0, 1fr) minmax(0, 1fr); }

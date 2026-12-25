@@ -159,6 +159,7 @@ Set `surfaceStyle` once on the provider, never as a string. A glass mode brings 
 - `virtari-native-collapsible`: One region that opens and closes in place, with a trigger that announces its state.
 - `virtari-native-color-engine`: OKLCH color scales, contrast checks and accent suggestions in plain JavaScript, and createBrand, which turns a brand color into theme overrides.
 - `virtari-native-color-picker`: Color and gradient editor with a draggable area, sliders, value fields and swatches.
+- `virtari-native-color-ring`: Picks a hue by turning a liquid bead around a ring, with the same motion as on the web.
 - `virtari-native-command`: Command palette with fuzzy search, groups and keywords, in a bottom sheet or on the page.
 - `virtari-native-copy-button`: Copies text to the clipboard and shows the result in place.
 - `virtari-native-core`: Provider, theme hooks, Surface, text plumbing, field context and the portal every overlay uses.
