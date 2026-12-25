@@ -1,71 +1,67 @@
-import { useState } from "react";
+import { useState, type CSSProperties } from "react";
 import { Button } from "@virtari-packages/react-button";
 import { SegmentedControl, SegmentedControlItem } from "@virtari-packages/react-segmented-control";
 import { IconChevronRight } from "@virtari-packages/react-icons";
 import { useTranslation } from "react-i18next";
-import { CATALOG, COMPONENT_COUNT } from "./catalog";
-import { GooPick } from "./Goo";
+import { COMPONENT_COUNT } from "./catalog";
 import { SPECIMENS } from "./specimens";
 import { useSite } from "./useSite";
 
 type Hint = [id: string, en: string, fa: string];
 const VERBS: { id: string; name: [string, string]; items: Hint[] }[] = [
   { id: "press", name: ["Press", "فشار"], items: [
-    ["button", "Press and hold. The shape answers before you let go.", "فشار دهید و نگه دارید. دکمه پیش از رها کردن پاسخ می‌دهد."],
+    ["button", "The shape answers before you let go.", "پیش از رها کردن پاسخ می‌دهد."],
     ["toggle", "Each one keeps its own state.", "هر کدام حالت خودش را نگه می‌دارد."],
-    ["switch", "Click it, or focus it and press Space.", "کلیک کنید، یا رویش بروید و Space بزنید."],
+    ["accordion", "Grows to the real content.", "تا اندازهٔ واقعی محتوا باز می‌شود."],
     ["checkbox", "The whole label is the target.", "تمام برچسب قابل کلیک است."]] },
   { id: "slide", name: ["Drag", "کشیدن"], items: [
-    ["tabs", "Hold the selected tab and slide it along.", "تب انتخاب‌شده را نگه دارید و بکشید."],
-    ["slider", "Two handles. Home and End jump to the limits.", "دو دستگیره. Home و End به دو سر می‌پرند."],
-    ["drawer", "Open it, then throw it down to close.", "بازش کنید، بعد به پایین پرتش کنید تا بسته شود."],
-    ["scroll-area", "Drag the thumb, the wheel still works.", "دستگیره را بکشید؛ چرخ ماوس هم کار می‌کند."]] },
+    ["switch", "Take the thumb across, or press it.", "دستگیره را ببرید آن طرف، یا فشارش دهید."],
+    ["slider", "Home and End jump to the limits.", "Home و End به دو سر می‌پرند."],
+    ["drawer", "Open it, then throw it down.", "بازش کنید و به پایین پرتش کنید."],
+    ["scroll-area", "Drag the thumb or use the wheel.", "دستگیره را بکشید یا چرخ ماوس."]] },
   { id: "type", name: ["Type", "تایپ"], items: [
-    ["otp-input", "Paste a full code into any box.", "کد کامل را در هر خانه‌ای بچسبانید."],
+    ["otp-input", "Paste a full code into any box.", "کد کامل را در هر خانه بچسبانید."],
     ["tag-input", "Type a word and press Enter.", "کلمه‌ای بنویسید و Enter بزنید."],
-    ["phone-input", "Persian and Latin digits both work.", "رقم فارسی و لاتین هر دو کار می‌کند."],
-    ["textarea", "Resize it from the corner.", "از گوشه اندازه‌اش را تغییر دهید."]] },
+    ["phone-input", "Persian and Latin digits work.", "رقم فارسی و لاتین کار می‌کند."],
+    ["textarea", "Resize it from the corner.", "از گوشه اندازه‌اش را عوض کنید."]] },
   { id: "pick", name: ["Pick", "انتخاب"], items: [
     ["select", "Open it and type a letter to jump.", "بازش کنید و با یک حرف بپرید."],
-    ["date-picker", "Arrow keys move by day, Page Up by month.", "کلیدهای جهت روزبه‌روز و Page Up ماه‌به‌ماه می‌رود."],
-    ["radio-group", "One stop for Tab, arrows inside.", "با Tab یک توقف، داخلش با کلیدهای جهت."],
-    ["segmented-control", "The indicator travels to your choice.", "نشانگر به سمت انتخاب شما می‌رود."]] },
+    ["date-picker", "Arrows move by day.", "کلیدهای جهت روزبه‌روز می‌رود."],
+    ["radio-group", "One stop for Tab, arrows inside.", "با Tab یک توقف، داخلش جهت‌ها."],
+    ["language-picker", "Each language in its own name.", "هر زبان با نام خودش."]] },
   { id: "open", name: ["Open", "باز کردن"], items: [
-    ["dialog", "Focus moves in, and returns when it closes.", "فوکوس داخل می‌رود و با بستن برمی‌گردد."],
-    ["dropdown-menu", "Works with arrows and first letters.", "با کلیدهای جهت و حرف اول کار می‌کند."],
-    ["popover", "Finds room on the side that has it.", "سمتی باز می‌شود که جا هست."],
-    ["accordion", "Height animates to the real content.", "ارتفاع تا اندازهٔ واقعی محتوا حرکت می‌کند."]] },
+    ["dialog", "Focus moves in, and returns.", "فوکوس داخل می‌رود و برمی‌گردد."],
+    ["dropdown-menu", "Works with arrows and letters.", "با کلیدهای جهت و حروف کار می‌کند."],
+    ["popover", "Opens on the side that has room.", "سمتی باز می‌شود که جا هست."],
+    ["tooltip", "Point at it, or reach it with Tab.", "رویش بروید یا با Tab به آن برسید."]] },
 ];
 
-/** One working component at a time, chosen by what your hand does, then the way to all of them. */
+/** Choose what your hand does and four working components answer, side by side. One choice, nothing under it. */
 export function TryWall() {
   const { say, pick, href, number } = useSite();
   const { t } = useTranslation();
   const [verb, setVerb] = useState("press");
-  const [chosen, setChosen] = useState<Record<string, string>>({});
   const { items } = VERBS.find(entry => entry.id === verb)!;
-  const [id, en, fa] = items.find(item => item[0] === chosen[verb]) ?? items[0];
   return (
     <section className="site-wrap sec wall" aria-labelledby="wall-title">
-      <div className="panel wall-panel">
-        <div className="wall-copy">
+      <div className="sec-head">
+        <div>
           <h2 id="wall-title">{say("Every one of them is live.", "همه‌شان زنده‌اند.")}</h2>
-          <p>{say("Choose a gesture and try it.", "یک حرکت انتخاب کنید و امتحانش کنید.")}</p>
-          <SegmentedControl className="wall-verbs" fullWidth value={verb} onValueChange={setVerb} aria-label={say("Interaction", "نوع تعامل")}>
-            {VERBS.map(entry => <SegmentedControlItem key={entry.id} value={entry.id}>{pick(entry.name)}</SegmentedControlItem>)}
-          </SegmentedControl>
-          <GooPick label={say("Component", "کامپوننت")} value={id} onChange={next => setChosen(now => ({ ...now, [verb]: next }))}
-            options={items.map(([item]) => ({ id: item, label: t(`nav:${item}`) }))} />
-          <p className="wall-hint" aria-live="polite">{say(en, fa)} <a href={href(id)}>{say("Read the docs", "مستندات")}</a></p>
+          <p>{say("Choose what your hand does, then try it.", "بگویید دستتان چه کار می‌کند، بعد امتحان کنید.")}</p>
         </div>
-        <div className="well" data-try={id} key={id}>{SPECIMENS[id].render()}</div>
-      </div>
-      <nav className="index" aria-label={say("All components by group", "همهٔ کامپوننت‌ها به تفکیک گروه")}>
-        <ul>{CATALOG.map(group => (
-          <li key={group.groupKey}><a href={href("components")}><span>{t(group.groupKey)}</span><em>{number(group.items.length)}</em></a></li>
-        ))}</ul>
         <Button asChild variant="soft" rightSection={<IconChevronRight className="docs-directional-icon" size={16} />}><a href={href("components")}>{say(`All ${COMPONENT_COUNT} components`, `هر ${number(COMPONENT_COUNT)} کامپوننت`)}</a></Button>
-      </nav>
+      </div>
+      <div className="panel wall-panel">
+        <SegmentedControl className="wall-verbs" size="lg" fullWidth value={verb} onValueChange={setVerb} aria-label={say("What your hand does", "کاری که دست می‌کند")}>
+          {VERBS.map(entry => <SegmentedControlItem key={entry.id} value={entry.id}>{pick(entry.name)}</SegmentedControlItem>)}
+        </SegmentedControl>
+        <ul className="wall-cells" key={verb}>{items.map(([id, en, fa]) => (
+          <li key={id} data-try={id}>
+            <div className="well" style={{ "--fit": SPECIMENS[id].fit } as CSSProperties}>{SPECIMENS[id].render()}</div>
+            <p><a href={href(id)}>{t(`nav:${id}`)}</a> {say(en, fa)}</p>
+          </li>
+        ))}</ul>
+      </div>
     </section>
   );
 }

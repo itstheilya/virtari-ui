@@ -125,7 +125,7 @@
   /* ── underline (default) ── */
   .vds-tabs-list[data-variant="underline"] {
     --tabs-list-gap: var(--vds-space-4, 1rem);
-    --tabs-list-border-width: 1px;
+    --tabs-list-rule-width: 1px;
     --tabs-indicator-display: block;
     --tabs-indicator-thickness: 2px;
     --tabs-indicator-inset: 0;
@@ -137,7 +137,7 @@
   /* ── line (top) ── */
   .vds-tabs-list[data-variant="line"] {
     --tabs-list-gap: var(--vds-space-4, 1rem);
-    --tabs-list-border-width: 1px;
+    --tabs-list-rule-width: 1px;
     --tabs-indicator-display: block;
     --tabs-indicator-thickness: 2px;
     --tabs-indicator-inset: 0;

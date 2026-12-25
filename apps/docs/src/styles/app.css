@@ -73,21 +73,18 @@
 .app-lists li > span { display: grid; min-inline-size: 0; }
 .app-lists .app-thumb { inline-size: 36px; block-size: 36px; border-radius: var(--vds-radius-sm); }
 
-/* A phone shows one tab at a time; the others keep their place, so the screen never jumps. */
+/* A phone shows one part at a time; the others keep their place, so the screen never jumps. */
 @container app (max-width: 599.98px) {
   .app-panel { grid-area: 1 / 1; transition: opacity var(--vds-transition-base), visibility var(--vds-transition-base); }
   .app :is(.vds-button, .vds-toggle) { min-block-size: 44px; min-inline-size: 44px; }
   .app .vds-tabs-trigger { --tabs-trigger-height: 44px; }
   .app[data-tab="player"] .app-panel:not([data-panel="player"]), .app[data-tab="queue"] .app-panel:not([data-panel="queue"]), .app[data-tab="sound"] .app-panel:not([data-panel="sound"]) { visibility: hidden; opacity: 0; }
 }
-/* The three tabs still fit in one line each on a 320 px phone. */
 @container app (max-width: 279.98px) {
   .app-main { padding-inline: 12px; }
-  .app .app-tabs .vds-tabs-trigger { --tabs-trigger-padding-inline: 4px; --tabs-trigger-font-size: 13px; }
 }
 @container app (min-width: 600px) {
   .app-main { grid-template-rows: minmax(0, 1fr); padding: 24px 24px 20px; }
-  .app-tabs { display: none; }
   .app-panels { grid-template-columns: minmax(0, 1.12fr) minmax(0, 1fr); grid-template-rows: auto minmax(0, 1fr); gap: 16px; }
   .app-panel[data-panel="player"] { grid-column: 1 / -1; }
   .app-player .vds-card-content { grid-template-columns: 216px minmax(0, 1fr); align-items: stretch; gap: 28px; }
@@ -98,12 +95,11 @@
   .app-keys { grid-row: auto; grid-column: auto; gap: 8px; }
   .app-list li { min-block-size: 44px; }
   .app-sets label { min-block-size: 52px; }
-  .app-dock.vds-bottom-nav { justify-self: center; inline-size: min(440px, 100% - 48px); margin-block-end: 20px; }
+  .app-dock.vds-bottom-nav { display: none; }
 }
 @container app (min-width: 840px) {
   .app { grid-template-columns: 208px minmax(0, 1fr); grid-template-rows: minmax(0, 1fr); }
   .app-side { display: grid; grid-template-rows: auto auto minmax(0, 1fr); align-content: start; gap: 20px; padding: 24px 12px; background: var(--vds-navigation-bg); border-inline-end: 1px solid var(--vds-navigation-border, var(--vds-color-border-muted)); backdrop-filter: var(--vds-navigation-backdrop); }
   .app-lists { align-self: end; }
   .app-main { padding: 20px 24px; }
-  .app-dock.vds-bottom-nav { display: none; }
 }

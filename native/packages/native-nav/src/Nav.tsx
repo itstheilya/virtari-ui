@@ -34,6 +34,8 @@ export function Nav({
   const host = useContext(NavHostContext);
   const collapsed = orientation === "vertical" && (ownCollapsed ?? host?.collapsed ?? false);
   const horizontal = orientation === "horizontal";
+  // A line belongs on the bottom edge of the bar the navigation is in, so the items take the bar's full height.
+  const lined = horizontal && (variant === "underline" || variant === "reveal" || variant === "tab");
   const submenuMode = submenu ?? (horizontal ? "popover" : "inline");
   const value = useMemo<NavContextValue>(
     () => ({ orientation, submenuMode, variant, size, currentPath, matchStrategy, collapsed, tree, onNavigate }),
@@ -46,7 +48,7 @@ export function Nav({
         ref={ref}
         role="navigation"
         style={[
-          horizontal ? { flexDirection: "row", flexShrink: 1 } : { gap: theme.spacing.gapSection },
+          horizontal ? { flexDirection: "row", flexShrink: 1, alignSelf: lined ? "stretch" : undefined } : { gap: theme.spacing.gapSection },
           collapsed && host?.collapsed === undefined ? { width: theme.size[NAV_SIZES[size].height] } : null,
           style,
         ]}
@@ -58,7 +60,7 @@ export function Nav({
             keyboardShouldPersistTaps="handled"
             // Room for the focus ring and shadow, which a scroller cuts off.
             style={{ flexShrink: 1, flexGrow: 0, margin: -theme.space[1] }}
-            contentContainerStyle={{ alignItems: "center", gap: theme.space[1], padding: theme.space[1] }}
+            contentContainerStyle={{ alignItems: lined ? "stretch" : "center", gap: theme.space[1], padding: theme.space[1] }}
           >
             {children}
           </ScrollView>

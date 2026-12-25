@@ -28,6 +28,7 @@ export const RULES = {
   VDN022: { name: "displaced-box", fix: "Do not move a box out of its layout slot with a negative margin, a negative inset or a fixed translate. Change the gap or padding role on the parent instead." },
   VDN025: { name: "surface-mode", fix: "Set surfaceStyle once, to a mode object such as {bordered}, on VirtariProvider or on a ThemeScope around a large region. Never set it for a single card, field or control, and never mix modes between sibling surfaces." },
   VDN026: { name: "own-glass", fix: "Glass comes from Surface and from the components that use it. Pass a glass mode to VirtariProvider, such as surfaceStyle={glass} from native-surface-glass; never draw a BlurView, a GlassView or a backdropFilter in application code." },
+  VDN027: { name: "stacked-selectors", fix: "Keep one tab-like selector and show the second level another way: the items together, headings on one screen, a Select in the panel's header, or a screen of its own. The main parts of an app go in BottomNav." },
   VDN030: { name: "raw-element", fix: "Use the Virtari component instead of the React Native one, a role attribute or a press handler on a non-interactive element." },
   VDN031: { name: "package-import", fix: "This project owns its Virtari source. Import from the local target named in virtari.json, not from the published @virtari-packages scope." },
   VDN032: { name: "unnamed-control", fix: "Give the control an accessible name: a Field or *Field component with a label around it, or a non-empty accessibilityLabel. A placeholder is not a name. Icon-only buttons always need accessibilityLabel." },
@@ -603,6 +604,33 @@ function checkSource(ts, file, context, emit) {
     }
     return icons > 0 || children.length === 0 || children.every((child) => ts.isJsxText(child));
   };
+  const isUpright = (opening) => { const value = attributes(opening).map.get("orientation")?.value; return Boolean(value && value !== true && ts.isStringLiteralLike(value) && value.text === "vertical"); };
+  const openingOf = (node) => (ts.isJsxElement(node) ? node.openingElement : ts.isJsxSelfClosingElement(node) ? node : null);
+  const meaningful = (children) => children.filter((child) => !(ts.isJsxText(child) ? !child.text.trim() : ts.isJsxExpression(child) && !child.expression));
+  /** A wrapper says nothing itself, so what stands first in it stands where it stands. */
+  const PLAIN_WRAPPER = /^(Tabs|TabsPanels|Stack|Col|Card|CardContent|Container|Section|View)$/;
+  const firstSelector = (child) => {
+    const opening = child && openingOf(child);
+    if (!opening) return null;
+    const name = originalName(opening.tagName);
+    if (/^(SegmentedControl|TabsList)$/.test(name)) return isUpright(opening) ? null : opening;
+    if (!PLAIN_WRAPPER.test(name) || (name === "Tabs" && isUpright(opening))) return null;
+    return firstSelector(meaningful(childrenOf(opening))[0]);
+  };
+  /** A second row of tabs directly under this one: next to it in a column, or first in the panel of its tabs. */
+  const selectorUnder = (opening, panel) => {
+    const element = ts.isJsxSelfClosingElement(opening) ? opening : opening.parent;
+    for (let parent = element.parent; parent && !isFunction(parent); parent = parent.parent) {
+      if (ts.isJsxElement(parent) && originalName(parent.openingElement.tagName) === "Tabs") { if (isUpright(parent.openingElement)) return null; break; }
+    }
+    if (isUpright(opening)) return null;
+    if (panel) return firstSelector(meaningful(childrenOf(opening))[0]);
+    const parent = element.parent;
+    if (!parent || !(ts.isJsxElement(parent) || ts.isJsxFragment(parent))) return null;
+    if (ts.isJsxElement(parent) && /^(Cluster|Row)$/.test(originalName(parent.openingElement.tagName))) return null;
+    const siblings = meaningful(parent.children);
+    return firstSelector(siblings[siblings.indexOf(element) + 1]);
+  };
   const insideField = (node) => {
     for (let parent = node.parent; parent && !isFunction(parent); parent = parent.parent) {
       if (ts.isJsxElement(parent) && parent.openingElement !== node) {
@@ -678,6 +706,11 @@ function checkSource(ts, file, context, emit) {
         const fixed = (themePath(value)?.length ?? 0) > 1 || literals(value).some((entry) => (typeof entry.value === "number" && entry.value !== 0) || isLength(entry.value));
         if (fixed && holdsText(opening)) report("VDN034", `<${elementName(tag)}> holds text and has a fixed height.`, height);
       }
+    }
+
+    if (/^(SegmentedControl|TabsList|TabsContent)$/.test(name) && !isRN(tag)) {
+      const second = selectorUnder(opening, name === "TabsContent");
+      if (second) report("VDN027", `<${second.tagName.getText()}> stands directly under ${name === "TabsContent" ? "the tabs of its panel" : `another <${name}>`}.`, second);
     }
 
     if (!spread && !(isRN(tag) && rawElement(name))) {

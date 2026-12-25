@@ -758,21 +758,23 @@ export function RadioGroupPage() {
           </div>
 
           <div style={cardFrame}>
-            <span style={rowLabelStyle}>Full width + Disabled</span>
-            <div style={{ display: "flex", flexDirection: "column", gap: "var(--vds-space-4)" }}>
-              <SegmentedControl defaultValue="weekly" aria-label="Range — full width" fullWidth>
-                <SegmentedControlItem value="daily">Daily</SegmentedControlItem>
-                <SegmentedControlItem value="weekly">Weekly</SegmentedControlItem>
-                <SegmentedControlItem value="monthly">Monthly</SegmentedControlItem>
-                <SegmentedControlItem value="yearly">Yearly</SegmentedControlItem>
-              </SegmentedControl>
-              <SegmentedControl defaultValue="weekly" aria-label="Range — disabled" fullWidth disabled>
-                <SegmentedControlItem value="daily">Daily</SegmentedControlItem>
-                <SegmentedControlItem value="weekly">Weekly</SegmentedControlItem>
-                <SegmentedControlItem value="monthly">Monthly</SegmentedControlItem>
-                <SegmentedControlItem value="yearly">Yearly</SegmentedControlItem>
-              </SegmentedControl>
-            </div>
+            <span style={rowLabelStyle}>Full width</span>
+            <SegmentedControl defaultValue="weekly" aria-label="Range, full width" fullWidth>
+              <SegmentedControlItem value="daily">Daily</SegmentedControlItem>
+              <SegmentedControlItem value="weekly">Weekly</SegmentedControlItem>
+              <SegmentedControlItem value="monthly">Monthly</SegmentedControlItem>
+              <SegmentedControlItem value="yearly">Yearly</SegmentedControlItem>
+            </SegmentedControl>
+          </div>
+
+          <div style={cardFrame}>
+            <span style={rowLabelStyle}>Disabled</span>
+            <SegmentedControl defaultValue="weekly" aria-label="Range, disabled" fullWidth disabled>
+              <SegmentedControlItem value="daily">Daily</SegmentedControlItem>
+              <SegmentedControlItem value="weekly">Weekly</SegmentedControlItem>
+              <SegmentedControlItem value="monthly">Monthly</SegmentedControlItem>
+              <SegmentedControlItem value="yearly">Yearly</SegmentedControlItem>
+            </SegmentedControl>
           </div>
 
           <div style={cardFrame}>

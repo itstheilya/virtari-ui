@@ -49,16 +49,20 @@ export function SegmentedControlPage() {
           ))}
         </View>
       </Demo>
-      <Demo title="States">
+      <Demo title="One item disabled">
         <SegmentedControl accessibilityLabel="One disabled" defaultValue="a">
           <SegmentedControlItem value="a">Monthly</SegmentedControlItem>
           <SegmentedControlItem value="b">Yearly</SegmentedControlItem>
           <SegmentedControlItem value="c" disabled>Lifetime</SegmentedControlItem>
         </SegmentedControl>
+      </Demo>
+      <Demo title="Disabled">
         <SegmentedControl accessibilityLabel="Disabled" defaultValue="a" disabled>
           <SegmentedControlItem value="a">Disabled</SegmentedControlItem>
           <SegmentedControlItem value="b">Control</SegmentedControlItem>
         </SegmentedControl>
+      </Demo>
+      <Demo title="Read only">
         <SegmentedControl accessibilityLabel="Read only" defaultValue="b" readOnly>
           <SegmentedControlItem value="a">Read</SegmentedControlItem>
           <SegmentedControlItem value="b">Only</SegmentedControlItem>

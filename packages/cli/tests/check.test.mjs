@@ -51,6 +51,8 @@ const SAMPLES = {
   VDS023: ["a.css", ".a { display: none !important; }"],
   VDS024: ["a.css", ".a:focus { outline: none; }"],
   VDS025: ["A.tsx", 'export const A = () => <Card data-surface-style="elevated">x</Card>;'],
+  VDS026: ["A.tsx", 'export const A = () => <Stack><SegmentedControl aria-label="Group" /><SegmentedControl aria-label="Item" /></Stack>;'],
+  VDS027: ["a.css", ".nav a[data-current] { text-decoration: underline; }"],
   VDS030: ["A.tsx", "export const A = () => <button>Go</button>;"],
   VDS031: ["A.tsx", 'import { Button } from "@virtari-packages/react-button";\nexport const A = Button;', { "virtari.json": '{"$schema":"local","target":"src/virtari"}' }],
   VDS032: ["A.tsx", "export const A = () => <Slider defaultValue={[3]} />;"],
@@ -64,6 +66,20 @@ test("every rule has a failing sample, and the sample trips exactly that rule", 
     const result = runCheck({ cwd, inventory });
     assert.ok(rulesOf(result).includes(rule), `${rule} was not reported for: ${content}\n${JSON.stringify(result.findings)}`);
     if (rule !== "VDS090") assert.deepEqual(rulesOf(result), [rule], `${rule} sample tripped other rules`);
+  }
+});
+
+test("a selector may stand beside another, or in a page's side list, but not under one", async (t) => {
+  const cases = {
+    "SideBySide.tsx": [0, 'export const A = () => <Cluster><SegmentedControl aria-label="Period" /><SegmentedControl aria-label="View" /></Cluster>;'],
+    "SideList.tsx": [0, 'export const A = () => <Tabs orientation="vertical"><TabsList><TabsTrigger value="a">A</TabsTrigger></TabsList><TabsContent value="a"><SegmentedControl aria-label="View" /></TabsContent></Tabs>;'],
+    "Titled.tsx": [0, 'export const A = () => <Stack><SegmentedControl aria-label="Period" /><Heading level={2}>Orders</Heading><SegmentedControl aria-label="View" /></Stack>;'],
+    "Panel.tsx": [1, 'export const A = () => <Tabs><TabsList><TabsTrigger value="a">A</TabsTrigger></TabsList><TabsContent value="a"><Stack><SegmentedControl aria-label="View" /></Stack></TabsContent></Tabs>;'],
+    "Nested.tsx": [1, 'export const A = () => <Tabs><TabsList><TabsTrigger value="a">A</TabsTrigger></TabsList><TabsContent value="b">B</TabsContent><TabsContent value="a">{/* more */}<Tabs><TabsList><TabsTrigger value="c">C</TabsTrigger></TabsList></Tabs></TabsContent></Tabs>;'],
+  };
+  for (const [name, [count, content]] of Object.entries(cases)) {
+    const cwd = await project(t, { [`src/${name}`]: content });
+    assert.equal(runCheck({ cwd, inventory }).findings.filter((finding) => finding.rule === "VDS026").length, count, name);
   }
 });
 

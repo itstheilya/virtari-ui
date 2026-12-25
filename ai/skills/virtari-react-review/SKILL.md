@@ -41,6 +41,8 @@ Then run it again without `--no-allow` and read the `allowed` list. Each `virtar
 | VDS023 | `!important` | plain selectors; Virtari styles are layered and lose to them | virtari check |
 | VDS024 | `outline: none`, `0`, `transparent` or `hidden`, except under `:focus:not(:focus-visible)` | keep the shared focus ring | virtari check |
 | VDS025 | `data-surface-style` with a value the installed tokens do not define, or set on a single card, field or control | set the mode once, on the root or a large region | virtari check |
+| VDS026 | a horizontal `TabsList` or `SegmentedControl` directly under another one, or first in the panel of horizontal tabs | one selector, and the second level as in "One level of selection" | virtari check |
+| VDS027 | `text-decoration: underline` or `text-underline-offset` on a selector for the current item (`[aria-current]`, `[data-current]`, `[data-active]`, `[aria-selected]`) | `Nav variant="underline"` inside `Header`, or `Tabs`, which put the marker on the bar's line | virtari check |
 | VDS030 | raw `<button>`, `<input>`, `<select>`, `<textarea>`, `<dialog>`, `<table>`, `<hr>`, also through `createElement`, `as=` or `motion.*`; `role="button"` and similar on a plain element; click handlers on non-interactive elements | the Virtari component | virtari check |
 | VDS031 | importing `@virtari-packages/*` in a project that has `virtari.json` | import from the local target | virtari check |
 | VDS032 | a form control with no `id`, wrapping label or field, `aria-label` or `aria-labelledby`; an icon-only or empty button with no `aria-label` | a bound `Label`, or `aria-label`; for `Select`, name the `SelectTrigger` | virtari check |

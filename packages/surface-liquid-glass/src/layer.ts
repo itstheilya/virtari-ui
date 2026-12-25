@@ -351,7 +351,7 @@ export function createGlassLayer(host: HTMLElement, options: GlassLayerOptions =
   const mount = alongside ? host.parentElement : host
   if (!mount) return null
   // Under everything the host draws itself at z-index -1 (a selection indicator).
-  canvas.style.cssText = 'position:absolute;z-index:-2;max-width:none;pointer-events:none;width:0;height:0'
+  canvas.style.cssText = 'position:absolute;z-index:-2;max-width:none;zoom:1;pointer-events:none;width:0;height:0'
   if (alongside) {
     mount.insertBefore(canvas, host)
     mounts.set(mount, (mounts.get(mount) ?? 0) + 1)

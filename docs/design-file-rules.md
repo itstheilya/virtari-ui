@@ -25,6 +25,8 @@ Work on the canvas is done when `design.audit` reports no high finding on every 
 | VDF016 | contrast | text below 4.5:1, or 3:1 for large text, in any Theme mode | use the text role that belongs to that surface role | design.audit color.contrast |
 | VDF017 | default-name | a layer still named Frame 12 or Rectangle 3 | name it after its part: Label, Icon, Track, Thumb | design.audit naming.auto |
 | VDF018 | mode-by-hand | a dark, glass or pill version built by retyping values | switch the variable mode on the frame (Theme, Surface style, Radius) | review |
+| VDF019 | stacked-selectors | two rows of tabs, segments or pills one under the other | keep one row; show the second level as the items together, headings, a Select in the panel header or a list beside the panel | review |
+| VDF020 | floating-marker | a line marker that floats inside a header or tab bar, above its bottom line | make the item fill the height of the bar and place the marker on the bar's bottom stroke; a bar with no stroke uses a filled marker | review |
 <!-- virtari-rules:end -->
 
 ## Why these rules

@@ -30,6 +30,8 @@ A screen that follows this order cannot overlap, because nothing in it is positi
 | One centered column (sign-in) | `Center maxWidth` | absolute centering or `margin: auto` |
 | Content beside a fixed-width panel | the layout `Sidebar` primitive | floats or absolute panels |
 | Application navigation | `Sidebar` from `components/sidebar`, `Header`, `Nav`; a `Drawer` below 768px | a fixed-position sidebar |
+| A second level under tabs | the items together in a `Grid`, headings on one page, a `Select` in the panel header, or a vertical list beside the panel | a second row of tabs or segments (`VDS026`) |
+| Tabs or navigation with a line marker in a header | `Nav variant="underline"` or `TabsList variant="underline"` directly in the `Header`, which lay the marker on its bottom line | a wrapper with padding that lifts the line off the border (`VDS027`) |
 | Something above the page (menu, dialog, toast, tooltip) | the overlay component | `position: absolute` or `fixed` and a `z-index` |
 | A label or badge on the corner of a card | a `Badge` at the end of a `Cluster justify="between"` in the card header | an absolutely positioned ribbon |
 
