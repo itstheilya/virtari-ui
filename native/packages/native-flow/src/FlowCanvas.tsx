@@ -717,11 +717,11 @@ export function FlowCanvas({
         </View>
       </GestureDetector>
       {showControls ? (
-        <Surface role="overlay" radius={theme.radius.control} style={[styles.controls, { margin: theme.space[3] }]}>
+        <Surface role="overlay" radius={theme.radius.segmented} style={[styles.controls, { margin: theme.space[3] }]}>
           <ContentStyleContext.Provider value={quiet}>
             {([[labels.zoomIn, IconPlus, () => zoomBy(FLOW.zoomStep)], [labels.zoomOut, IconMinus, () => zoomBy(1 / FLOW.zoomStep)], [labels.fitView, IconMaximize, () => fit()]] as const).map(([name, icon, run]) => (
               <Pressable
-                key={name} accessibilityRole="button" accessibilityLabel={name} onPress={run} scale="icon" light radius={theme.radius.control} ringInset
+                key={name} accessibilityRole="button" accessibilityLabel={name} onPress={run} scale="icon" light radius={theme.radius.segmented} ringInset
                 style={({ pressed, hovered }) => ({ width: FLOW.control, height: FLOW.control, alignItems: "center", justifyContent: "center", backgroundColor: pressed || hovered ? theme.color.surfaceHover : "transparent" })}
               >
                 <Icon icon={icon} />

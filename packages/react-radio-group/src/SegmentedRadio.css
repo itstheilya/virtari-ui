@@ -35,6 +35,8 @@
   }
 
   .vds-segmented-radio[data-orientation="vertical"] {
+    /* A tall capsule would curve under the first and last label. */
+    --segmented-radius: min(var(--vds-radius-segmented, 0.5rem), var(--vds-radius-7, 1.5rem));
     grid-auto-flow: row;
     flex-direction: column;
     align-items: stretch;

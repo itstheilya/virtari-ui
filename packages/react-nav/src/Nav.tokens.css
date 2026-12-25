@@ -160,8 +160,7 @@
   /* Radius nesting, for the record: the popover panel is 12px-round with a
    * 1px border and 8px of padding, so the concentric target for an item is
    * 12 − 1 − 8 = 3px against the 6px an item actually draws. Deliberately not
-   * reconciled. Nav's padded-panel style floats items *inside* the frame —
-   * the alternative to Select's flush contract (`padding: 0` + `radius: 0`) —
+   * reconciled. Nav's padded-panel style floats items *inside* the frame,
    * and only the first and last item are corner-adjacent at all; flattening
    * every item to 3px to serve those two would be a redesign, and reaching
    * the element that draws the corner (panel > ul > li > link) would take

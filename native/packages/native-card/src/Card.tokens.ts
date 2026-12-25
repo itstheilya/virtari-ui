@@ -1,4 +1,4 @@
-import type { Theme } from "@virtari-packages/native-core";
+import { innerRadius, type Theme } from "@virtari-packages/native-core";
 import type { HeadingSize, TextSize } from "@virtari-packages/native-text";
 import { withAlpha } from "@virtari-packages/native-utils";
 
@@ -28,7 +28,7 @@ export function cardPaint(theme: Theme, variant: CardVariant, depth: number): { 
 }
 
 /** Concentric corners: the inner curve follows the outer one at the distance between them. */
-export const nestedRadius = (theme: Theme, outer: number, inset: number) => Math.min(outer, Math.max(theme.radius.xs, outer - inset));
+export const nestedRadius = (theme: Theme, outer: number, inset: number) => innerRadius(outer, inset, theme.radius.xs);
 
 /** About 70 characters of body text, the longest line that still reads well. */
 export const readingWidth = (theme: Theme) => Math.round(70 * theme.fontSize.base * 0.5625);

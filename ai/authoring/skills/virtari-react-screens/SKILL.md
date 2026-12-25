@@ -35,6 +35,8 @@ A screen that follows this order cannot overlap, because nothing in it is positi
 
 A `Card`, `Dialog` and `Drawer` pad their own slots. Do not add padding inside `CardContent`, and do not put a `Card` directly inside a `Card`.
 
+Nested corners follow one formula: inner radius = outer radius minus the gap (border plus padding), never below zero. When the gap is as large as the outer radius, the part keeps its own role; inside a capsule it is a capsule; with several levels, subtract one level at a time. Virtari components do this themselves. For your own element write it with the same tokens as the container, such as `max(var(--vds-radius-xs), calc(var(--vds-radius-card) - var(--vds-space-2)))`. The table of cases is under Radius hierarchy in `virtari-foundation-design-rules`.
+
 ## Complete screens
 
 These files pass `virtari check` and type-check against the packages. Copy the structure, not the copy text. Imports are written for a project whose `virtari.json` target is `src/virtari` with the screens in `src/app`; adjust the relative path.

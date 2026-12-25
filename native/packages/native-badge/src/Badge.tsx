@@ -41,7 +41,7 @@ export function Badge({
 }: BadgeProps) {
   const theme = useTheme();
   const metrics = BADGE_SIZES[size];
-  const radius = shape === "square" ? theme.radius.navItem : theme.radius.badge;
+  const radius = shape === "square" ? Math.min(theme.radius.navItem, theme.radius[4]) : theme.radius.badge;
   const words = readableText(children);
 
   if (dotOnly) {

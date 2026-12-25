@@ -31,4 +31,5 @@ Work on the canvas is done when `design.audit` reports no high finding on every 
 
 - **Auto layout everywhere.** Overlapping and misaligned components come from layers placed by hand. A parent with auto layout cannot overlap its children, and it grows when a state is added.
 - **Variables everywhere.** A bound value follows the theme, the surface mode and the radius mode. A typed value is right in one mode and wrong in the others.
+- **Nested corners follow the container.** Inner radius = outer radius minus the gap (border plus padding), never below zero. When the gap is as large as the outer radius the layer keeps its own Radius role; inside a capsule it is a capsule; several levels are subtracted one at a time. Bind the variable nearest to the result.
 - **The code's names.** When the property is `Color` with the value `primary`, a design can be turned into `color="primary"` without guessing.

@@ -64,7 +64,7 @@ export function Popup({ label, items, align = "start", point, open: given, onOpe
                     accessibilityLabel={item.state ? `${item.label}, ${item.state}` : item.label}
                     disabled={item.disabled}
                     onPress={() => { if (!item.stay) setOpen(false); item.onPress(); }}
-                    radius={theme.radius.md}
+                    radius={theme.radius.navItem}
                     ringInset
                     style={({ pressed, hovered }) => [
                       styles.item,

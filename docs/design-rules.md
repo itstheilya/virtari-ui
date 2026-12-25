@@ -99,14 +99,42 @@ An interactive target is never smaller than 24px, and never smaller than 44px on
 
 | Thing | Token | Default mode |
 | --- | --- | --- |
-| Text field, select, textarea | `--vds-radius-control` | 12px |
+| Text field, select | `--vds-radius-input` | 12px |
+| Text area, vertical group of fields | `--vds-radius-control` | 12px |
 | Button, toggle, tab | `--vds-radius-button` | 20px |
 | Card, panel, content group | `--vds-radius-card` | 20px |
 | Dialog, drawer, sheet | `--vds-radius-dialog` | 28px |
 | Badge, chip, avatar | `--vds-radius-badge`, `--vds-radius-full` | full |
 | Checkbox, kbd, tooltip | `--vds-radius-checkbox`, `--vds-radius-kbd`, `--vds-radius-tooltip` | at most 8px |
 
-The pixel values change with `data-radius` (`sharp`, `soft`, `round`, `pill`), which is why the token is used and never the number. A surface nested inside another surface has a smaller radius than its parent. `Card` inside `Card` computes this itself; do not set the inner radius by hand.
+The pixel values change with `data-radius` (`sharp`, `soft`, `round`, `pill`), which is why the token is used and never the number. In `round` and `pill` every one-line control is a full capsule: button, field, tab, segmented control, toggle, menu row, page number, calendar day. Text areas, cards, dialogs and other surfaces keep a finite corner (16 to 32px), and a checkbox stays a rounded square so that it is not taken for a radio.
+
+### Radius hierarchy
+
+A part inside a rounded container follows the container's curve. There is one formula:
+
+`inner radius = outer radius - gap`, where the gap is the container's border plus its padding, and the result is never below zero.
+
+| Case | Inner radius |
+| --- | --- |
+| The gap is smaller than the outer radius | outer radius minus the gap. A 24px panel with a 1px border and 4px of padding holds 19px rows. |
+| The gap is as large as the outer radius, or larger | The curves are too far apart to be seen as one. The part keeps its own role from the table above, no rounder than the container. It does not become square. |
+| The container is a capsule | The part inside is a capsule too: `--vds-radius-full` minus any gap is still full. |
+| A one-line part in a large surface | Its own role. A capsule button in a card is right; the formula sets the least a corner needs, not the most. |
+| The part can hold several lines or rows | A capsule only while it is one line high: `min(var(--vds-radius-input), var(--vds-radius-7))` stops at 24px. |
+| Several levels | One level at a time, each from the result of the level around it: 28px, 12px gap, 16px, 8px gap, 8px. Never from the outermost corner. |
+| The part touches the edge (gap 0) | The container clips it with `overflow: hidden`, or it takes the outer radius minus the border. |
+| Unequal padding | The larger gap of the two sides that meet in that corner. |
+
+Virtari components work this out themselves: segmented controls, tabs, menus, select and command lists, field actions, bottom navigation and `Card` in `Card`. Do not set their inner corners. For an element of your own, subtract with tokens, and keep the result of each level in an `--app-*` property for the next:
+
+```css
+.panel { border-radius: var(--vds-radius-card); padding: var(--vds-space-2); }
+.panel__tile {
+  --app-tile-radius: max(var(--vds-radius-xs), calc(var(--vds-radius-card) - var(--vds-space-2)));
+  border-radius: var(--app-tile-radius);
+}
+```
 
 ### Color: pick by role
 
@@ -288,6 +316,7 @@ When a design genuinely needs a value that no token expresses, the fix is to add
 These still need eyes, and step 4 of the loop exists for them:
 
 - whether the right role was chosen (a `danger` fill on a decorative badge passes the checker)
+- whether nested corners follow the radius hierarchy
 - whether a surface mode's rules hold: one step between nested levels, no double borders, at most two glass layers
 - contrast of a pairing that is not in the color table
 - overlap caused by content, such as a long translated label in a narrow column, or by stacking items in one grid cell
