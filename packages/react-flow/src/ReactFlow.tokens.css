@@ -33,6 +33,9 @@
    * resolved root radius when a canvas is inside a different radius mode. */
   :root,
   [data-radius] {
+    --flow-focus-ring-color: var(--vds-color-ring, #6366f1);
+    --flow-focus-ring-width: 2px;
+    --flow-focus-ring-offset: 2px;
     --flow-radius: var(--vds-radius-card, var(--vds-radius-surface, 0.75rem));
     --flow-panel-radius: var(--vds-radius-control, var(--vds-radius-md, 0.5rem));
   }

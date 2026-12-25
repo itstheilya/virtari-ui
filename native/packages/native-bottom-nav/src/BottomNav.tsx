@@ -258,7 +258,7 @@ export function BottomNavBadge({ dot = false, count, max = 99, style, children, 
       ]}
     >
       {bare ? null : (
-        <BaseText style={[theme.type(BADGE.text, "semibold", 1.2), { color: theme.color.onDanger }]}>
+        <BaseText maxFontSizeMultiplier={1.3} style={[theme.type(BADGE.text, "semibold", 1.2), { color: theme.color.onDanger }]}>
           {children ?? (count! > max ? `${max}+` : String(count))}
         </BaseText>
       )}

@@ -89,6 +89,8 @@ export function Layout(p: LayoutProps) {
           </div>
         </div>
         {component && <div className="docs-stage">
+          {/* Names the sample for heading navigation: its own titles are h3, and would follow the h1 directly. */}
+          <h2 className="site-hidden-heading">{say("Live preview", "پیش‌نمایش زنده")}</h2>
           <Mesh small />
           <div className="docs-stage-body"><Specimen id={p.activePage} /></div>
           <div className="docs-stage-bar">
@@ -99,7 +101,7 @@ export function Layout(p: LayoutProps) {
         </div>}
         {sections.length > 1 && <Collapsible className="docs-mobile-toc"><CollapsibleTrigger asChild><Button color="contrast" variant="soft" size="lg" fullWidth>{say("On this page", "در این صفحه")}</Button></CollapsibleTrigger><CollapsibleContent>{sectionLinks}</CollapsibleContent></Collapsible>}
         <PreviewPage value={component ? p.activePage : null}>
-          <div className="docs-content" ref={contentRef} key={p.activePage}>{p.children}</div>
+          <div className="docs-content" data-loading={p.contentReady ? undefined : ""} ref={contentRef} key={p.activePage}>{p.children}</div>
         </PreviewPage>
         <nav className="docs-pager" aria-label={say("More pages", "صفحه‌های دیگر")}>
           {previous && <a href={p.hrefFor(previous)}><IconArrowLeft className="docs-directional-icon" size={20}/><span><small>{say("Previous", "قبلی")}</small>{pageLabel(previous)}</span></a>}

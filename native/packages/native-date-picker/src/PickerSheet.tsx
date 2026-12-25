@@ -4,7 +4,7 @@ import { GestureDetector, usePanGesture } from "react-native-gesture-handler";
 import Animated, { useAnimatedStyle, useSharedValue } from "react-native-reanimated";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { scheduleOnRN } from "react-native-worklets";
-import { Surface, controlText, useReducedMotion, useTheme } from "@virtari-packages/native-core";
+import { Surface, controlText, readableText, useReducedMotion, useTheme } from "@virtari-packages/native-core";
 import { Button } from "@virtari-packages/native-button";
 import { Overlay, usePresence } from "@virtari-packages/native-primitives";
 import { springTo, type ViewRef } from "@virtari-packages/native-utils";
@@ -57,12 +57,16 @@ export function PickerSheet({ open, onDismiss, title, at, footer, triggerRef, ch
   }));
 
   if (!presence.mounted) return null;
+  const name = readableText(title) || undefined;
   const radius = theme.radius.drawer;
   return (
     <Overlay open={open} onDismiss={onDismiss} modal scrim={presence.opacity} layer={theme.layer.modal} triggerRef={triggerRef} style={styles.dock}>
       <Animated.View
         onLayout={(event) => setHeight(event.nativeEvent.layout.height)}
         onAccessibilityEscape={onDismiss}
+        role="dialog"
+        aria-label={name}
+        accessibilityLabel={name}
         style={[styles.sheet, { maxWidth: theme.layout.surfaceWidthMd, maxHeight: screen.height * SHEET.maxHeight }, moving]}
       >
         <Surface role="overlay" radius={[radius, radius, 0, 0]} style={[styles.surface, { paddingBottom: insets.bottom }]}>

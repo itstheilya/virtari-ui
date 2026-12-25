@@ -174,20 +174,26 @@
 .sp-tip span { padding: 6px 10px; border-radius: 8px; background: var(--vds-color-bg-inverse); color: var(--vds-color-text-inverse); font-size: 13px; }
 
 /* Charts */
-.charts-space { min-block-size: 960px; }
+/* Reserved for the section that loads later, so the page below does not jump: about its height once the cards stack. */
+.charts-space { min-block-size: 1100px; }
+@media (max-width: 760px) { .charts-space { min-block-size: 1450px; } }
 .charts { padding-block-end: clamp(72px, 10vw, 144px); }
 .charts-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
 .charts-grid > :first-child { grid-column: 1 / -1; }
 @media (max-width: 760px) { .charts-grid { grid-template-columns: minmax(0, 1fr); } }
 
 /* Try it */
+/* Four tiles are one row, then two rows, then one column. */
 .try-space { min-block-size: 864px; }
+@media (max-width: 1235px) { .try-space { min-block-size: 1150px; } }
+@media (max-width: 608px) { .try-space { min-block-size: 1970px; } }
 .try-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 270px), 1fr)); gap: 32px 20px; margin-block-end: 40px; animation: try-in 320ms var(--vds-ease-out) both; }
 @keyframes try-in { from { opacity: 0; transform: translateY(12px); } }
 .try { min-inline-size: 0; }
 .try .tile-shot { block-size: 300px; }
-.try h3 { margin: 16px 0 4px; font-size: 17px; font-weight: 600; }
-.try h3 a { color: var(--vds-color-text); text-decoration-thickness: 1px; text-underline-offset: 4px; text-decoration-color: var(--vds-color-border-strong); }
+/* Only the tile's own name: a sample inside may have headings too. */
+.try > h3 { margin: 16px 0 4px; font-size: 17px; font-weight: 600; }
+.try > h3 a { color: var(--vds-color-text); text-decoration-thickness: 1px; text-underline-offset: 4px; text-decoration-color: var(--vds-color-border-strong); }
 .try p { font-size: 15px; }
 [data-try="date-picker"] > * { zoom: .8; }
 

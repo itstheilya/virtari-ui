@@ -11,6 +11,10 @@ test("the trigger says what is chosen, and the sheet changes it only on Apply", 
   expect(screen.queryByRole("button", { name: "Apply" })).toBeNull();
 
   await fireEvent.press(trigger);
+  // The sheet is a dialog named after its title.
+  let sheet = day("December 8, 2026").parent;
+  while (sheet && sheet.props.role !== "dialog") sheet = sheet.parent;
+  expect(sheet?.props.accessibilityLabel).toBe("Due date");
   await fireEvent.press(day("December 8, 2026"));
   await fireEvent.press(screen.getByRole("button", { name: "Cancel" }));
   expect(onChange).not.toHaveBeenCalled();

@@ -84,7 +84,13 @@ function Sheet({ open, onClose, country, onSelect, items, pinned, locale, labels
 
   return (
     <Overlay open={open} onDismiss={close} modal scrim={opacity} layer={theme.layer.dropdown} triggerRef={triggerRef} style={styles.place}>
-      <Animated.View style={[{ height: height + SHEET.spill, marginBottom: -SHEET.spill, width: "100%", maxWidth: theme.layout.surfaceWidthMd }, slide]}>
+      <Animated.View
+        role="dialog"
+        aria-label={labels.country}
+        accessibilityLabel={labels.country}
+        onAccessibilityEscape={close}
+        style={[{ height: height + SHEET.spill, marginBottom: -SHEET.spill, width: "100%", maxWidth: theme.layout.surfaceWidthMd }, slide]}
+      >
         {/* A tall sheet full of text takes the thicker content glass in liquid glass, where muted text stays readable. */}
         <Surface
           role={theme.surfaceStyle === "liquid-glass" ? "surface" : "overlay"}
