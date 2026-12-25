@@ -131,6 +131,20 @@ export function buildCharts(packages, tokens) {
 }
 
 /** Fail when an authored skill names a token or utility that the source does not define. */
+const CHOICE_BLOCK = /<!--\s*virtari-components:start\s*-->([\s\S]*?)<!--\s*virtari-components:end\s*-->/g;
+
+/** The component choice tables of a document, with every component they name verified as an exported symbol. */
+export function readComponentChoices(label, text, symbols) {
+  const tables = [...text.matchAll(CHOICE_BLOCK)].map(block => block[1].trim());
+  for (const tableText of tables) for (const row of tableText.split('\n').slice(2)) {
+    const use = row.split('|')[2] ?? '';
+    for (const match of use.matchAll(/`([A-Z][A-Za-z0-9]+)`/g)) {
+      if (!symbols.has(match[1])) throw new Error(`${label} tells agents to use ${match[1]}, which no Virtari package exports`);
+    }
+  }
+  return tables;
+}
+
 export function assertRealNames(label, text, tokenNames, utilityNames) {
   for (const match of text.matchAll(/--vds-[a-z0-9-]+(\*|\{)?/g)) {
     const name = match[0];

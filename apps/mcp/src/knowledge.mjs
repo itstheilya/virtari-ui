@@ -118,7 +118,7 @@ export function getStarted(knowledge, area, { nativeCheck = true } = {}) {
   if (!Object.hasOwn(START, area)) throw new LookupError(`Unknown area: ${area}. Use one of ${AREAS.join(', ')}.`);
   const { catalog, indexes } = knowledge;
   const skill = indexes.get('skills').get(START[area].skill) ?? null;
-  const rules = catalog.rules.filter(rule => rule.area === area).map(rule => summarize('rules', rule));
+  const rules = catalog.rules.filter(rule => rule.area === area || rule.area === 'all').map(rule => summarize('rules', rule));
   const skills = catalog.skills.filter(record => (record.area === area || record.area === 'all') && record.kind !== 'package' && record.id !== skill?.id && record.id !== START.react.skill).map(record => summarize('skills', record));
   const packagePlatform = area === 'design-file' ? null : area;
   return {
@@ -131,6 +131,7 @@ export function getStarted(knowledge, area, { nativeCheck = true } = {}) {
     skills,
     packages: packagePlatform ? catalog.packages.filter(pkg => pkg.platform === packagePlatform).map(pkg => ({ id: pkg.id, description: pkg.description })) : [],
     surfaceModes: catalog.modes.map(mode => ({ id: mode.id, separatesBy: mode.separatesBy, useFor: mode.useFor })),
+    componentDecisions: indexes.get('skills').has('virtari-component-decisions') ? 'Before choosing, creating, wrapping or editing a component, read get_record(collection "skills", id "virtari-component-decisions"): the choice table, the ladder from use to create, the edit rules and the class rules.' : null,
     next: 'Read one focused skill with get_record(collection "skills"), a component with get_record(collection "packages"), and exact names with list_records on tokens, utilities, icons, motion, modes and charts.',
   };
 }

@@ -304,6 +304,7 @@ function agentContract(skillsDirectory, target = SOURCE_PREFIX) {
 
 Before implementing or reviewing UI, read \`${router}\` and follow its discovery-first workflow. The lookup tables for spacing, size, shape, color, elevation and motion are in \`${rules}\`; look values up there instead of estimating them.
 The rules below are for React and CSS. For work in the Virtari design file read \`${skill("virtari-design-file")}\` instead, and for React Native read \`${skill("virtari-react-native")}\` when that skill is installed.
+Before choosing, creating, wrapping or editing a component read \`${skill("virtari-component-decisions")}\`: use, configure, compose, wrap, and only then create or edit. Never edit an installed component to change its look, never select its internal classes, and never declare a name that starts with \`vds-\`.
 Search the local Virtari target or Registry before creating a component. Add an existing component with the Virtari CLI instead of cloning it with raw markup.
 When no component exists, compose Virtari layout primitives and exact utilities. Reusable component CSS must consume existing Virtari semantic variables; do not invent foundation variables, spacing values, colors, radii, shadows, or motion constants in application code.
 

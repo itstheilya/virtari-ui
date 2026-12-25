@@ -22,6 +22,7 @@ Task skills for React:
 - `virtari-react-new-project`: start a new application on Virtari, from `virtari init` to the first checked screen.
 - `virtari-react-screens`: build a whole screen (application shell, form, dashboard, table, settings, sign-in) from layout primitives without overlap.
 - `virtari-react-review`: review or repair existing interface against the rules.
+- `virtari-component-decisions`: read before choosing, creating, wrapping or editing any component. It holds the choice table, the ladder from use to create, the edit rules and the class rules.
 - `virtari-design-to-code`: turn a frame of the design file into React or React Native code.
 
 ## Discover before implementation

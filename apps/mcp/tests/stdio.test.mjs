@@ -110,10 +110,11 @@ for (const era of ['legacy', 'modern']) test(`Official client STDIO: ${era}, out
 
   await t.test('rules, surface modes, motion, icons and skills answer by exact name', async () => {
     const rules = payload(await client.callTool({ name: 'list_records', arguments: { collection: 'rules', platform: 'react', limit: 50 } }));
-    assert.equal(rules.total, snapshot.rules.filter(rule => rule.area === 'react').length);
-    assert.ok(rules.items.every(rule => rule.area === 'react' && rule.failsOn && rule.doInstead));
+    assert.equal(rules.total, snapshot.rules.filter(rule => ['react', 'all'].includes(rule.area)).length);
+    assert.ok(rules.items.every(rule => ['react', 'all'].includes(rule.area) && rule.failsOn && rule.doInstead));
+    assert.ok(rules.items.some(rule => rule.id === 'VCP001'));
     const design = payload(await client.callTool({ name: 'list_records', arguments: { collection: 'rules', platform: 'design-file', limit: 50 } }));
-    assert.ok(design.total > 0 && design.items.every(rule => rule.id.startsWith('VDF')));
+    assert.ok(design.total > 0 && design.items.every(rule => /^(VDF|VCP)\d{3}$/.test(rule.id)) && design.items.some(rule => rule.id.startsWith('VDF')));
     const modes = payload(await client.callTool({ name: 'list_records', arguments: { collection: 'modes' } }));
     assert.deepEqual(modes.items.map(mode => mode.id).sort(), ['bordered', 'elevated', 'glass', 'liquid-glass', 'tonal']);
     assert.ok(modes.items.every(mode => mode.react.includes(`data-surface-style="${mode.id}"`) && mode.useFor && mode.never));
@@ -134,7 +135,8 @@ for (const era of ['legacy', 'modern']) test(`Official client STDIO: ${era}, out
       const start = payload(await client.callTool({ name: 'get_started', arguments: { area } }));
       assert.equal(start.available, true);
       assert.ok(start.instructions.length > 500);
-      assert.deepEqual(start.rules.map(rule => rule.id), snapshot.rules.filter(rule => rule.area === area).map(rule => rule.id));
+      assert.deepEqual(start.rules.map(rule => rule.id), snapshot.rules.filter(rule => rule.area === area || rule.area === 'all').map(rule => rule.id));
+      assert.match(start.componentDecisions, /virtari-component-decisions/);
       assert.equal(start.surfaceModes.length, 5);
       assert.ok(start.skills.length > 0 && start.skills.every(record => record.id !== start.skillId));
     }

@@ -1,0 +1,46 @@
+---
+name: virtari-component-decisions
+description: Use before adding, choosing, creating, wrapping, restyling or editing any component in a Virtari project in React, React Native or the design file; decides which existing component fits a need, when a new component is allowed, when installed Virtari source may be edited and which class names may be written, with rule IDs to cite in a review.
+---
+
+# Component decisions in Virtari
+
+Follow this before the first line of interface code. The complete rules are in [component-rules.md](references/component-rules.md); read it whenever a step below is not obvious.
+
+## The ladder
+
+Take the first step that solves the need, and name it in the report.
+
+1. **Use** the existing component. Find it in the table below, in the full lists ([React](references/components-react.md), [React Native](references/components-react-native.md)), with `virtari list`, or with the MCP server (`list_records`, collection `packages`).
+2. **Configure** it with its props, variants, sizes and parts. Read its skill (`virtari-react-<name>` or `virtari-native-<name>`) for the exact names. A different look is a prop or a theme setting.
+3. **Compose** existing components and layout components in the screen's own file.
+4. **Wrap** a composition that is needed twice in one application component, in the application's own folder.
+5. **Create** a new component only when all five conditions hold: searched, not only a look, needed twice or owning behavior, built from Virtari, complete in every state.
+6. **Edit** installed Virtari source only for a defect that can be shown or for behavior the person asked for that nothing else can give. Run `virtari diff <item>` before and after, and list the files.
+
+Never: change a component's look by editing it, reach into its classes or DOM from application CSS, declare a name that starts with `vds-`, open a modal from a modal, or add a `virtari-allow` comment to pass a check.
+
+## Which component for which need
+
+{{component-choices}}
+
+A need that is not in the table is looked up in the full component list before anything is built.
+
+## Classes
+
+- `vds-u-*`: only literal utilities that exist. Layout, spacing, sizing and overflow.
+- The application's own classes: CSS Modules or one application prefix, every value a token.
+- `className` or `style` on a Virtari component: only to place it in its parent, never to change its look.
+- React Native has no classes: `useTheme()` and `createStyles`. The design file has none: instances and properties.
+
+## Rules to cite
+
+{{rules:all}}
+
+## Before reporting
+
+- [ ] The ladder step is named; for a new component the five conditions are written out.
+- [ ] Every component is the one the table names for that need.
+- [ ] No file in the Virtari target changed, or the change is allowed and listed.
+- [ ] No selector reaches into a component and no own name starts with `vds-`.
+- [ ] The check for the platform passes with no new exception.

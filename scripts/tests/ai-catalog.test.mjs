@@ -131,10 +131,12 @@ test('every checked rule, surface mode and motion role is a catalog record tied 
   assert.deepEqual(react.map(r=>r.id).sort(),Object.keys(RULES).sort());
   for(const r of react) {assert.equal(r.name,RULES[r.id].name);assert.equal(r.fix,RULES[r.id].fix);assert.equal(r.checkedBy,'virtari check');}
   for(const r of catalog.rules) {
-    assert.ok(['react','react-native','design-file'].includes(r.area),r.id);
+    assert.ok(['react','react-native','design-file','all'].includes(r.area),r.id);
     assert.ok(r.failsOn.length>5&&r.doInstead.length>5,r.id);
     assert.ok(Object.hasOwn(sources,r.sourceId),r.id);
   }
+  const component=catalog.rules.filter(r=>r.area==='all');
+  assert.ok(component.length>=10&&component.every(r=>/^VCP\d{3}$/.test(r.id)&&r.sourceId==='docs/component-rules.md'&&!r.automatic));
   const design=catalog.rules.filter(r=>r.area==='design-file');
   assert.ok(design.length>=10);
   assert.ok(design.some(r=>r.checkedBy.startsWith('design.audit'))&&design.some(r=>!r.automatic));

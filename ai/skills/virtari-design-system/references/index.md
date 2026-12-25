@@ -11,6 +11,7 @@ These paths are relative to the installed skill bundle root. Load the focused sk
 - `virtari-react-screens/SKILL.md` (react)
 - `virtari-react-review/SKILL.md` (react)
 - `virtari-react-theming/SKILL.md` (react)
+- `virtari-component-decisions/SKILL.md` (all)
 - `virtari-charts/SKILL.md` (all)
 - `virtari-react-native/SKILL.md` (react-native)
 - `virtari-react-native-screens/SKILL.md` (react-native)

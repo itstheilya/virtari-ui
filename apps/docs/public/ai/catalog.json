@@ -198931,6 +198931,24 @@
       "kind": "md"
     },
     {
+      "id": "ai/skills/virtari-component-decisions/references/component-rules.md",
+      "sha256": "ee0b23c7e12cb10ccb7cc40f807d4272f40bd37b7ab14fb59337dfd4eacb4098",
+      "bytes": 17496,
+      "kind": "md"
+    },
+    {
+      "id": "ai/skills/virtari-component-decisions/references/components-react-native.md",
+      "sha256": "1dd06da48787fe406783707648d72da3624f6b89e9ce22de193b5a87d697dd14",
+      "bytes": 16718,
+      "kind": "md"
+    },
+    {
+      "id": "ai/skills/virtari-component-decisions/references/components-react.md",
+      "sha256": "6825eefba167d5c6fd02d5d9fb39c27901f892f4cead453a8e3307da01d1f138",
+      "bytes": 16836,
+      "kind": "md"
+    },
+    {
       "id": "ai/skills/virtari-design-file/references/overlap-audit.mjs",
       "sha256": "8b09126a2b6f511b4eac31ef8a81b1585181bb0512d5cb4175f81a707b7116b9",
       "bytes": 3368,
@@ -199993,6 +200011,12 @@
       "kind": "md"
     },
     {
+      "id": "docs/component-rules.md",
+      "sha256": "b734a2110c21917cf2c097e93b50c5b17cfe011b55b250992890008ed10093ca",
+      "bytes": 17468,
+      "kind": "md"
+    },
+    {
       "id": "docs/control-typography.md",
       "sha256": "0ffab04ac580d0c8f64b625352f8620979a9bf42cc9990c5a8305e788264a369",
       "bytes": 1642,
@@ -200018,8 +200042,8 @@
     },
     {
       "id": "docs/design-rules.md",
-      "sha256": "4dc3d09f837fbd2b12dab67084fdcfe6ab0a83887215ebc42bac5e2071f88314",
-      "bytes": 25483,
+      "sha256": "245e6dd56694ef4caa0114465481d03b3aca57cb2e1256596498b8d91559611f",
+      "bytes": 25726,
       "kind": "md"
     },
     {
@@ -203768,8 +203792,8 @@
     },
     {
       "id": "packages/cli/bin/virtari.mjs",
-      "sha256": "468f9d0fd45c90da5448d428488ad9de9fa358ffaf73bc211f6fb62024a24aa7",
-      "bytes": 34001,
+      "sha256": "9fc3bedd54d518309234b84cb7a9b8f529a8bfb2083166f9a5fc2d7196cf01d4",
+      "bytes": 34312,
       "kind": "mjs"
     },
     {
@@ -210428,6 +210452,149 @@
     }
   ],
   "rules": [
+    {
+      "id": "VCP001",
+      "name": "unsearched",
+      "area": "all",
+      "checkedBy": "review",
+      "automatic": false,
+      "failsOn": "interface built without first searching the choice table, the component list or `virtari list`",
+      "doInstead": "search first, and name in the report what was searched for",
+      "fix": "search first, and name in the report what was searched for",
+      "sourceId": "docs/component-rules.md"
+    },
+    {
+      "id": "VCP002",
+      "name": "clone",
+      "area": "all",
+      "checkedBy": "review",
+      "automatic": false,
+      "failsOn": "an existing component rebuilt from markup, `View`s or shapes",
+      "doInstead": "install the component and use it",
+      "fix": "install the component and use it",
+      "sourceId": "docs/component-rules.md"
+    },
+    {
+      "id": "VCP003",
+      "name": "wrong-component",
+      "area": "all",
+      "checkedBy": "review",
+      "automatic": false,
+      "failsOn": "a component used for a need that the choice table gives to another one, such as `Dialog` for a destructive confirmation or `Tooltip` with a button inside",
+      "doInstead": "use the component in the table's middle column",
+      "fix": "use the component in the table's middle column",
+      "sourceId": "docs/component-rules.md"
+    },
+    {
+      "id": "VCP004",
+      "name": "unjustified-component",
+      "area": "all",
+      "checkedBy": "review",
+      "automatic": false,
+      "failsOn": "a new component for which one of the five conditions does not hold",
+      "doInstead": "go back up the ladder: configure, compose or wrap",
+      "fix": "go back up the ladder: configure, compose or wrap",
+      "sourceId": "docs/component-rules.md"
+    },
+    {
+      "id": "VCP005",
+      "name": "look-as-component",
+      "area": "all",
+      "checkedBy": "review",
+      "automatic": false,
+      "failsOn": "a new component that differs from an existing one only in look",
+      "doInstead": "a prop, a variant or a theme setting",
+      "fix": "a prop, a variant or a theme setting",
+      "sourceId": "docs/component-rules.md"
+    },
+    {
+      "id": "VCP006",
+      "name": "misplaced-component",
+      "area": "all",
+      "checkedBy": "review",
+      "automatic": false,
+      "failsOn": "an application's own component created inside the Virtari target, or named like a Virtari component",
+      "doInstead": "the application's own component folder and a name that says what it is for",
+      "fix": "the application's own component folder and a name that says what it is for",
+      "sourceId": "docs/component-rules.md"
+    },
+    {
+      "id": "VCP007",
+      "name": "look-edit",
+      "area": "all",
+      "checkedBy": "review",
+      "automatic": false,
+      "failsOn": "installed Virtari source edited to change color, spacing, size, radius, shadow, type or motion",
+      "doInstead": "props, theme attributes or semantic tokens",
+      "fix": "props, theme attributes or semantic tokens",
+      "sourceId": "docs/component-rules.md"
+    },
+    {
+      "id": "VCP008",
+      "name": "unreported-edit",
+      "area": "all",
+      "checkedBy": "review",
+      "automatic": false,
+      "failsOn": "installed Virtari source edited without a defect or a request from the person, or without the changed files listed in the report",
+      "doInstead": "make only the two allowed kinds of edit, run `virtari diff`, and report the files",
+      "fix": "make only the two allowed kinds of edit, run `virtari diff`, and report the files",
+      "sourceId": "docs/component-rules.md"
+    },
+    {
+      "id": "VCP009",
+      "name": "reach-in",
+      "area": "all",
+      "checkedBy": "review",
+      "automatic": false,
+      "failsOn": "application CSS that selects a component's internal classes, parts or state attributes, or `className` or `style` on a component that changes its look",
+      "doInstead": "props, parts, theme attributes, tokens",
+      "fix": "props, parts, theme attributes, tokens",
+      "sourceId": "docs/component-rules.md"
+    },
+    {
+      "id": "VCP010",
+      "name": "reserved-prefix",
+      "area": "all",
+      "checkedBy": "review",
+      "automatic": false,
+      "failsOn": "an application class, token or component name that starts with `vds-` or `--vds-`",
+      "doInstead": "the application's own prefix",
+      "fix": "the application's own prefix",
+      "sourceId": "docs/component-rules.md"
+    },
+    {
+      "id": "VCP011",
+      "name": "incomplete-component",
+      "area": "all",
+      "checkedBy": "review",
+      "automatic": false,
+      "failsOn": "a new component without its states, keyboard support, accessible name, right-to-left, reduced motion or narrow-width behavior",
+      "doInstead": "add what is missing before reporting the work as done",
+      "fix": "add what is missing before reporting the work as done",
+      "sourceId": "docs/component-rules.md"
+    },
+    {
+      "id": "VCP012",
+      "name": "nested-modal",
+      "area": "all",
+      "checkedBy": "review",
+      "automatic": false,
+      "failsOn": "a dialog, drawer or alert dialog opened from another one",
+      "doInstead": "steps inside one dialog, or a full page",
+      "fix": "steps inside one dialog, or a full page",
+      "sourceId": "docs/component-rules.md"
+    },
+    {
+      "id": "VCP013",
+      "name": "weakened-check",
+      "area": "all",
+      "checkedBy": "review",
+      "automatic": false,
+      "failsOn": "a `virtari-allow` comment, a deleted or loosened test, or a changed rule added to make a check pass",
+      "doInstead": "fix the cause, or ask the person",
+      "fix": "fix the cause, or ask the person",
+      "sourceId": "docs/component-rules.md"
+    },
     {
       "id": "VDF001",
       "name": "no-auto-layout",
@@ -269384,6 +269551,20 @@
       "body": "# virtari-color-engine\n\nUse the existing package and its composition API. Verify the installed version against this snapshot (0.1.0); do not invent exports, class names, CSS variables, or Tailwind utilities.\n\n**In a project that has `virtari.json`, import this from the local target, for example `<target>/components/<item>`.** Every `@virtari-packages/*` import path below applies only to package-consumer mode, and `virtari check` rejects it in a source-owned project. For props, the component's `.tsx` file in the target is short and authoritative.\n\n## Workflow\n\n1. Read [API and entry points](references/api.md) for exact public names, CSS imports and source types. Before recreating this behavior, inspect `virtari.json` and the configured local target. If `virtari list` shows a matching registry item but it is absent locally, install that exact item with `virtari add <item>` and import the installed source.\n2. Apply the package guidance below; use [examples](references/examples.md) for existing compositions. Examples may require their page helpers and docs scaffolding.\n3. Read [design rules](references/design.md) before changing shape, spacing, surfaces, or interaction. Consume existing `--vds-*` semantic variables and exact `vds-u-*` utilities.\n4. For complete repository context, use MCP `get_record` with collection `packages`, id `color-engine`, then `read_source` for the returned source IDs. Without MCP, use the source paths in the checked-out repository.\n5. Check keyboard, focus, accessible naming, disabled/error states, RTL and theme behavior applicable to the change. Preserve native form behavior and consumer event handlers.\n\n## Integration rules\n\n- Install 'virtari-color-engine' for headless use, or add its editable source through the Virtari source registry.\n- Use NEUTRAL_PALETTE_PRESETS for curated named gray foundations and recommendNeutralPalette(primary, accent?) for an automatic brand-aware neutral tint.\n- Use generateNeutralScale for tinted gray palettes, suggestAccents for color-theory candidates and generateVirtariTheme for complete light, dark and dark-oled token documents.\n- For a No Accent system, pass neutralAccent: true. Components retain their accent token roles, but those roles resolve to the neutral scale; do not introduce another brand color role.\n- Use themeToCss or themeToJson for portable outputs. The CSS export binds Virtari primitive scales and the canonical on-primary and on-accent foreground roles.\n- Use chooseForeground and contrastRatio for opaque sRGB pairs, then validate the final composited interface in its real states.\n\n## Known limits and mistakes to avoid\n\n- The contrast result covers the supplied color pair; it does not establish page-level WCAG conformance.\n- Do not present WCAG 3 or APCA as stable conformance standards.\n- Virtari color themes use Primary, Accent and Neutral roles. Keep Accent naming consistent across code and documentation.\n- Do not create parallel color variables when a generated Virtari role already exists.\n\nRelated package IDs: `tokens`, `react-color-picker`, `react-layout`. Discover their focused skills from the catalog; do not load all packages at once."
     },
     {
+      "id": "virtari-component-decisions",
+      "name": "virtari-component-decisions",
+      "description": "Use before adding, choosing, creating, wrapping, restyling or editing any component in a Virtari project in React, React Native or the design file; decides which existing component fits a need, when a new component is allowed, when installed Virtari source may be edited and which class names may be written, with rule IDs to cite in a review.",
+      "area": "all",
+      "kind": "workflow",
+      "referenceIds": [
+        "ai/skills/virtari-component-decisions/references/components-react-native.md",
+        "ai/skills/virtari-component-decisions/references/components-react.md",
+        "ai/skills/virtari-component-decisions/references/component-rules.md"
+      ],
+      "path": "ai/skills/virtari-component-decisions/SKILL.md",
+      "body": "# Component decisions in Virtari\n\nFollow this before the first line of interface code. The complete rules are in [component-rules.md](references/component-rules.md); read it whenever a step below is not obvious.\n\n## The ladder\n\nTake the first step that solves the need, and name it in the report.\n\n1. **Use** the existing component. Find it in the table below, in the full lists ([React](references/components-react.md), [React Native](references/components-react-native.md)), with `virtari list`, or with the MCP server (`list_records`, collection `packages`).\n2. **Configure** it with its props, variants, sizes and parts. Read its skill (`virtari-react-<name>` or `virtari-native-<name>`) for the exact names. A different look is a prop or a theme setting.\n3. **Compose** existing components and layout components in the screen's own file.\n4. **Wrap** a composition that is needed twice in one application component, in the application's own folder.\n5. **Create** a new component only when all five conditions hold: searched, not only a look, needed twice or owning behavior, built from Virtari, complete in every state.\n6. **Edit** installed Virtari source only for a defect that can be shown or for behavior the person asked for that nothing else can give. Run `virtari diff <item>` before and after, and list the files.\n\nNever: change a component's look by editing it, reach into its classes or DOM from application CSS, declare a name that starts with `vds-`, open a modal from a modal, or add a `virtari-allow` comment to pass a check.\n\n## Which component for which need\n\n| Need | Use | Not |\n| --- | --- | --- |\n| Start an action | `Button`. One solid button per view; the others are outline, soft or ghost. | A link styled as a button, a clickable `div`. |\n| Go to another page | A link, or `Button` with `asChild` around the link. | `Button` with a click handler that changes the address. |\n| Several actions that belong together | `ButtonGroup` | Buttons with hand-set margins. |\n| An action that stays on, such as bold or mute | `Toggle` | `Button` with its own pressed color. |\n| Copy a value | `CopyButton` | `Button` with a copy icon and its own state. |\n| A setting that applies at once | `Switch` | `Checkbox`. |\n| A yes or no that is sent with a form | `Checkbox` | `Switch`. |\n| One of two to five options, all visible | `RadioGroup`; `SegmentedControl` when it switches a view | `Select` for two or three options. |\n| One of many options | `Select`; `Combobox` when it must be searched, hold several values or load options | `RadioGroup` with more than seven items. |\n| One line of text | `Input`; `PasswordInput` for a password | `Textarea` with one row. |\n| Several lines of plain text | `Textarea` | An editor. |\n| A number with steps or limits | `NumberInput` | `Input` with `type=\"number\"`. |\n| A value on a range, where the exact number matters less | `Slider` | `NumberInput`. |\n| A one-time code | `OtpInput` | Several `Input` fields. |\n| A telephone number | `PhoneInput` | `Input` with a hand-made country list. |\n| A date, a time or a date range | `DatePicker`, `DateRangePicker`, `DateField`, `TimeField` | `Input` with a typed date. |\n| A list of free tags | `TagInput` | `Input` plus hand-placed chips. |\n| A color | `ColorPicker` | A native color input. |\n| Files | `FileUploadRoot` with its parts | A raw file input. |\n| A language | `LanguagePicker` | `Select` with a hand-made list. |\n| Label, help text, error and counter around a control | `Field` inside `Fieldset`; `FormField` inside `Form` when the project uses React Hook Form | A `Label` and loose text placed by hand. |\n| A question that must be answered, or a destructive confirmation | `AlertDialog` | `Dialog`, a browser confirm. |\n| A focused task or short form above the page | `Dialog` | A dialog opened from a dialog. |\n| A side panel, or a sheet from the bottom on a phone | `Drawer` | `Dialog` stretched to the edge. |\n| A small interactive panel attached to a control | `Popover` | `Tooltip` with buttons inside. |\n| A list of actions behind one trigger | `DropdownMenu` | `Popover` with buttons, `Select`. |\n| A short text hint for a control, above all an icon button | `Tooltip`. It never holds anything that can be clicked. | `Popover`, the `title` attribute. |\n| Search and run commands | `CommandRoot` with its parts | `Dialog` with an `Input` and a list. |\n| A message that stays in the page | `Alert` | A toast. |\n| A short message about something that just happened | A toast through `Toaster` | `Alert`, `AlertDialog`. |\n| Several sections that open and close | `Accordion` | Stacked `Collapsible`s. |\n| One part that opens and closes | `Collapsible` | `Accordion` with one item. |\n| Switch between views of the same thing | `Tabs` | `SegmentedControl` with hand-shown panels, navigation links. |\n| Steps in a fixed order | `Stepper` | `Tabs`. |\n| The application's main navigation on a wide screen | `Sidebar` with `Nav` | A hand-built column of buttons. |\n| The application's main navigation on a phone | `BottomNav`, at most five items | `Tabs`, a hidden sidebar only. |\n| The bar at the top of the application | `Header` | A `div` with flex. |\n| Where this page sits in a hierarchy | `Breadcrumb` | Text with slashes. |\n| Pages of a long list | `PaginationDefault` or the pagination parts | `Button`s with numbers. |\n| A hierarchy that opens and closes, such as folders | `TreeView` | Nested `Accordion`s. |\n| A group of related content with its own surface | `Card` with its parts | A `div` with a background and a shadow. |\n| A status, a count or a short state label | `Badge` | `Chip`. |\n| A thing a person chose or can remove, such as a filter or a recipient | `Chip` | `Badge` with a hand-made close button. |\n| A person or a team | `Avatar` | An image with a hand-set radius. |\n| A country | `Flag` | An emoji or an image file. |\n| Any text | `Text` | A bare element with its own font size. |\n| A key or a shortcut | `Kbd`, `KbdShortcut` | Text in a hand-made box. |\n| Code | `InlineCode`, `CodeBlock`; `CodeEditor` when it can be edited | A bare `pre`. |\n| A line between regions | `Separator` | A border on a neighbor, a bare `hr`. |\n| An icon | `Icon` with an exported Tabler icon | An inline SVG, an icon font, an emoji. |\n| Events in time order | `Timeline` | A list with hand-drawn lines. |\n| Rows and columns of plain data | `Table` with its parts | `div` rows. |\n| Data that is sorted, filtered, paged, edited or very long | `DataTable` | `Table` with hand-written sorting. |\n| A chart or a number with its change | `ChartCard` and the chart components; see the `virtari-charts` skill | A second chart library, hand-drawn SVG. |\n| Slides | `Carousel` | A scroll container with hand-made arrows. |\n| A node diagram | `FlowCanvas` | Absolutely placed boxes. |\n| Waiting for content whose shape is known | `Skeleton` | `Spinner` in the middle of the page. |\n| A short wait of unknown length inside a control or a small region | `Spinner`, or the `loading` prop of `Button` | `Skeleton`. |\n| Progress that can be measured | `Progress` | `Spinner`. |\n| Nothing to show yet, or no results | `EmptyState` | Centered grey text. |\n| Rich text | `EditorComposer` | `Textarea` with formatting buttons. |\n| A page region with width and padding | `Section` | A `div` with a fixed maximum width. |\n| Children in a column | `Stack` | Margins between children. |\n| Children in a row that may wrap | `Cluster` | A flex `div` with margins. |\n| Equal cells that wrap by available width | `Grid` | Fixed-width columns. |\n| Columns with spans that change by breakpoint | `Row` | A hand-written media query. |\n| A region that scrolls inside the page | `ScrollArea` | `overflow: auto` on a fixed-height `div`. |\n| Text only for screen readers | `VisuallyHidden` | A hand-written clip rule. |\n\nA need that is not in the table is looked up in the full component list before anything is built.\n\n## Classes\n\n- `vds-u-*`: only literal utilities that exist. Layout, spacing, sizing and overflow.\n- The application's own classes: CSS Modules or one application prefix, every value a token.\n- `className` or `style` on a Virtari component: only to place it in its parent, never to change its look.\n- React Native has no classes: `useTheme()` and `createStyles`. The design file has none: instances and properties.\n\n## Rules to cite\n\n| ID | Fails on | Do instead | Checked by |\n| --- | --- | --- | --- |\n| VCP001 | interface built without first searching the choice table, the component list or `virtari list` | search first, and name in the report what was searched for | review |\n| VCP002 | an existing component rebuilt from markup, `View`s or shapes | install the component and use it | review |\n| VCP003 | a component used for a need that the choice table gives to another one, such as `Dialog` for a destructive confirmation or `Tooltip` with a button inside | use the component in the table's middle column | review |\n| VCP004 | a new component for which one of the five conditions does not hold | go back up the ladder: configure, compose or wrap | review |\n| VCP005 | a new component that differs from an existing one only in look | a prop, a variant or a theme setting | review |\n| VCP006 | an application's own component created inside the Virtari target, or named like a Virtari component | the application's own component folder and a name that says what it is for | review |\n| VCP007 | installed Virtari source edited to change color, spacing, size, radius, shadow, type or motion | props, theme attributes or semantic tokens | review |\n| VCP008 | installed Virtari source edited without a defect or a request from the person, or without the changed files listed in the report | make only the two allowed kinds of edit, run `virtari diff`, and report the files | review |\n| VCP009 | application CSS that selects a component's internal classes, parts or state attributes, or `className` or `style` on a component that changes its look | props, parts, theme attributes, tokens | review |\n| VCP010 | an application class, token or component name that starts with `vds-` or `--vds-` | the application's own prefix | review |\n| VCP011 | a new component without its states, keyboard support, accessible name, right-to-left, reduced motion or narrow-width behavior | add what is missing before reporting the work as done | review |\n| VCP012 | a dialog, drawer or alert dialog opened from another one | steps inside one dialog, or a full page | review |\n| VCP013 | a `virtari-allow` comment, a deleted or loosened test, or a changed rule added to make a check pass | fix the cause, or ask the person | review |\n\n## Before reporting\n\n- [ ] The ladder step is named; for a new component the five conditions are written out.\n- [ ] Every component is the one the table names for that need.\n- [ ] No file in the Virtari target changed, or the change is allowed and listed.\n- [ ] No selector reaches into a component and no own name starts with `vds-`.\n- [ ] The check for the platform passes with no new exception."
+    },
+    {
       "id": "virtari-core",
       "name": "virtari-core",
       "description": "Use when building, reviewing, or troubleshooting @virtari-packages/core. Global CSS reset, cascade ordering, base typography, focus, native scrolling and visually hidden helpers.",
@@ -269423,7 +269604,7 @@
       "area": "all",
       "kind": "router",
       "path": "ai/skills/virtari-design-system/SKILL.md",
-      "body": "# Work with Virtari\n\n## Pick the area first\n\nInterface gets made in 3 places. Each has its own rules and its own check, and work is not done until that check passes.\n\n| You are working in | Start with | Done when |\n| --- | --- | --- |\n| React or plain web code | this skill, from \"Discover before implementation\" on | `virtari check` with no findings |\n| The Virtari design file (the canvas) | `virtari-design-file` | `design.audit` with no high finding, and no overlap |\n| React Native or Expo code | `virtari-react-native` | typecheck, tests and the native rules |\n\nComponent names, variant names and values, token roles and the surface modes are the same everywhere, so a decision made in one area carries to the others. Never mix areas: no CSS variables in React Native, no hand-typed values on the canvas.\n\nTask skills for React:\n\n- `virtari-react-new-project`: start a new application on Virtari, from `virtari init` to the first checked screen.\n- `virtari-react-screens`: build a whole screen (application shell, form, dashboard, table, settings, sign-in) from layout primitives without overlap.\n- `virtari-react-review`: review or repair existing interface against the rules.\n- `virtari-design-to-code`: turn a frame of the design file into React or React Native code.\n\n## Discover before implementation\n\n1. Read `virtari.json`. Treat its `target` as the authoritative application source. Import `<target>/styles/index.css` once at the application entry (core and tokens), and `<target>/styles/utilities/index.css` there too when `vds-u-*` classes are used. Import components from `<target>/components/<item>`.\n2. Search that target for an existing component and inspect its public exports. Also search the registry with `virtari list`; with MCP, call `list_records` for packages, examples, tokens, and utilities, then `get_record` for candidates.\n3. If the registry contains the component but the target does not, run `virtari add <item>`. Import the installed editable source. Do not reproduce an available component with raw markup or application-local CSS.\n4. Read `virtari-foundation-design-rules/references/source.md` once per task. It holds the lookup tables for spacing, size, shape, color, elevation and motion, and the layout rules that prevent overlapping components. Look values up; never estimate them.\n5. Read the focused package skill from [the discovery index](references/index.md). Use `read_source` only when types, behavior, or complete example context are needed.\n\n## Compose when no component exists\n\nStart with semantic HTML and installed Virtari primitives. Prefer Main, Section, Container, Stack, Cluster, Row, Col, Grid, Header, Nav, and existing controls before adding a reusable abstraction. Use exact `vds-u-*` utilities from the utility inventory; there is no arbitrary-value or Tailwind parser.\n\nCreate a reusable component only when the composition needs a stable API. Follow the local package structure: `Component.tsx`, `Component.tokens.css`, `Component.css`, and `index.ts`. Use a `vds-<component>` namespace, native semantics, accessible names, keyboard behavior, visible focus, RTL-safe logical properties, and consumer event-handler composition.\n\nA component token file consumes existing semantic `--vds-*` variables. Do not declare new custom properties by default, copy raw colors, spacing, radius, shadow, typography, or motion values, or invent utility classes. When no existing token expresses a reusable need, update the authoritative Virtari token source as a design-system change before using it in application code.\n\n## Verify\n\nRun `virtari check` after every UI change and fix every finding before reporting the work as done. It fails on raw colors and lengths, invented tokens and utilities, Tailwind classes, raw form elements, out-of-flow positioning, physical left/right properties, `!important`, removed focus outlines and unnamed controls. Do not add a `virtari-allow` exception to make it pass without asking the person.\n\nAdapt complete examples with their state and imports; documentation sections are not application shells. Check responsive layout, surfaces, nested radius, text/icon alignment, focus, keyboard, form serialization, disabled/error states, RTL, themes, reduced motion, and high contrast. Match the installed registry revision and documented limitations."
+      "body": "# Work with Virtari\n\n## Pick the area first\n\nInterface gets made in 3 places. Each has its own rules and its own check, and work is not done until that check passes.\n\n| You are working in | Start with | Done when |\n| --- | --- | --- |\n| React or plain web code | this skill, from \"Discover before implementation\" on | `virtari check` with no findings |\n| The Virtari design file (the canvas) | `virtari-design-file` | `design.audit` with no high finding, and no overlap |\n| React Native or Expo code | `virtari-react-native` | typecheck, tests and the native rules |\n\nComponent names, variant names and values, token roles and the surface modes are the same everywhere, so a decision made in one area carries to the others. Never mix areas: no CSS variables in React Native, no hand-typed values on the canvas.\n\nTask skills for React:\n\n- `virtari-react-new-project`: start a new application on Virtari, from `virtari init` to the first checked screen.\n- `virtari-react-screens`: build a whole screen (application shell, form, dashboard, table, settings, sign-in) from layout primitives without overlap.\n- `virtari-react-review`: review or repair existing interface against the rules.\n- `virtari-component-decisions`: read before choosing, creating, wrapping or editing any component. It holds the choice table, the ladder from use to create, the edit rules and the class rules.\n- `virtari-design-to-code`: turn a frame of the design file into React or React Native code.\n\n## Discover before implementation\n\n1. Read `virtari.json`. Treat its `target` as the authoritative application source. Import `<target>/styles/index.css` once at the application entry (core and tokens), and `<target>/styles/utilities/index.css` there too when `vds-u-*` classes are used. Import components from `<target>/components/<item>`.\n2. Search that target for an existing component and inspect its public exports. Also search the registry with `virtari list`; with MCP, call `list_records` for packages, examples, tokens, and utilities, then `get_record` for candidates.\n3. If the registry contains the component but the target does not, run `virtari add <item>`. Import the installed editable source. Do not reproduce an available component with raw markup or application-local CSS.\n4. Read `virtari-foundation-design-rules/references/source.md` once per task. It holds the lookup tables for spacing, size, shape, color, elevation and motion, and the layout rules that prevent overlapping components. Look values up; never estimate them.\n5. Read the focused package skill from [the discovery index](references/index.md). Use `read_source` only when types, behavior, or complete example context are needed.\n\n## Compose when no component exists\n\nStart with semantic HTML and installed Virtari primitives. Prefer Main, Section, Container, Stack, Cluster, Row, Col, Grid, Header, Nav, and existing controls before adding a reusable abstraction. Use exact `vds-u-*` utilities from the utility inventory; there is no arbitrary-value or Tailwind parser.\n\nCreate a reusable component only when the composition needs a stable API. Follow the local package structure: `Component.tsx`, `Component.tokens.css`, `Component.css`, and `index.ts`. Use a `vds-<component>` namespace, native semantics, accessible names, keyboard behavior, visible focus, RTL-safe logical properties, and consumer event-handler composition.\n\nA component token file consumes existing semantic `--vds-*` variables. Do not declare new custom properties by default, copy raw colors, spacing, radius, shadow, typography, or motion values, or invent utility classes. When no existing token expresses a reusable need, update the authoritative Virtari token source as a design-system change before using it in application code.\n\n## Verify\n\nRun `virtari check` after every UI change and fix every finding before reporting the work as done. It fails on raw colors and lengths, invented tokens and utilities, Tailwind classes, raw form elements, out-of-flow positioning, physical left/right properties, `!important`, removed focus outlines and unnamed controls. Do not add a `virtari-allow` exception to make it pass without asking the person.\n\nAdapt complete examples with their state and imports; documentation sections are not application shells. Check responsive layout, surfaces, nested radius, text/icon alignment, focus, keyboard, form serialization, disabled/error states, RTL, themes, reduced motion, and high contrast. Match the installed registry revision and documented limitations."
     },
     {
       "id": "virtari-design-to-code",

@@ -14,7 +14,7 @@ Open `ai/skills/virtari-design-system/SKILL.md` first. It sends you to the skill
 | React Native | `virtari-react-native` | `virtari-react-native-screens`, `virtari-react-native-review` | `node src/virtari/ai/virtari-native-check.mjs`, rules `VDN` |
 | Design file | `virtari-design-file` | `virtari-design-file-components` | `design.audit` and the overlap audit, rules `VDF` |
 
-`virtari-design-to-code` and `virtari-charts` serve every area. The React Native skills are generated once the `native/` workspace is in the repository. `ai/skills/index.json` lists every skill with its area and kind.
+`virtari-component-decisions`, `virtari-design-to-code` and `virtari-charts` serve every area. `virtari-component-decisions` is read before any component is chosen, created or edited: it carries the choice table and rules `VCP` from `docs/component-rules.md`, and a generated list of every package per platform. The React Native skills are generated once the `native/` workspace is in the repository. `ai/skills/index.json` lists every skill with its area and kind.
 
 Each package has `ai/skills/virtari-<package-folder>/SKILL.md`; foundation skills cover colors, shape, spacing, sizing, typography, motion, surfaces, imports, CSS utilities, layout, scrolling/focus and JavaScript utilities.
 

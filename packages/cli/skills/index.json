@@ -24,6 +24,12 @@
     "description": "Use when building, reviewing, or troubleshooting virtari-color-engine. Framework-agnostic OKLCH scale generation, brand-aware neutral recommendations, accent harmony suggestions, WCAG contrast selection and portable Virtari theme export."
   },
   {
+    "name": "virtari-component-decisions",
+    "area": "all",
+    "kind": "workflow",
+    "description": "Use before adding, choosing, creating, wrapping, restyling or editing any component in a Virtari project in React, React Native or the design file; decides which existing component fits a need, when a new component is allowed, when installed Virtari source may be edited and which class names may be written, with rule IDs to cite in a review."
+  },
+  {
     "name": "virtari-core",
     "area": "react",
     "kind": "package",

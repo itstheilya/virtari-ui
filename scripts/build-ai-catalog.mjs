@@ -6,7 +6,7 @@ import ts from 'typescript';
 import postcss from 'postcss';
 import { rules, BREAKPOINTS } from '../packages/utilities/scripts/generate.mjs';
 import { RULES as CHECK_RULES } from '../packages/cli/bin/check.mjs';
-import { readRuleTables, buildModes, buildMotion, buildIcons, buildCharts, assertRealNames } from './ai-catalog-extensions.mjs';
+import { readRuleTables, buildModes, buildMotion, buildIcons, buildCharts, assertRealNames, readComponentChoices } from './ai-catalog-extensions.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const check = process.argv.includes('--check');
@@ -293,7 +293,21 @@ const byPlatform = platform => packages.filter(p => p.platform === platform);
 const table = (head, rows) => `| ${head.join(' | ')} |\n| ${head.map(() => '---').join(' | ')} |\n${rows.map(r => `| ${r.map(c => String(c).replaceAll('|', '\\|')).join(' | ')} |`).join('\n')}`;
 const ruleTable = area => { const rows = ruleRecords.filter(r => r.area === area); return rows.length ? table(['ID', 'Fails on', 'Do instead', 'Checked by'], rows.map(r => [r.id, r.failsOn, r.doInstead, r.checkedBy])) : 'No rule table for this area is in the repository yet.'; };
 // Blocks an authored skill can place with {{name}}, so lists never go stale by hand.
+const publicNames = new Set(packages.flatMap(p => p.publicSymbols.map(s => s.name)));
+const componentChoices = readComponentChoices('docs/component-rules.md', optionalSource('docs/component-rules.md') ?? '', publicNames);
+const NOT_A_COMPONENT = /(Props|Variant|Size|Color|Type|Value|Options|Mode|Position|Align|Layout|Shape|Tone|Kind|Strategy|Status|Orientation|Context|Detail|Format|Entry|Appearance|Animation|Effect|Speed|Side|Background|Gap|Gutter|Padding|Width|Justify|Cols|Span|Weight|Leading|Wrap|Element|Code|Ref|Instance|Input|Slice|Series|Curve|Forecast|Spring|Config)$/;
+// Every package of one platform by category, so "which components exist" is never typed by hand.
+const componentMap = platform => {
+  const list = byPlatform(platform).concat(platform === 'react' ? byPlatform('web') : []);
+  if (!list.length) return 'No package of this platform is in this snapshot.';
+  const main = p => p.publicSymbols.map(s => s.name).filter(name => /^[A-Z][a-z]/.test(name) && (!NOT_A_COMPONENT.test(name) || /Input$/.test(name))).slice(0, 8);
+  return [...new Set(list.map(p => p.category))].sort().map(category => `## ${category}\n\n${table(['Skill', 'Main exports', 'Use for'], list.filter(p => p.category === category).map(p => [`\`virtari-${p.id}\``, main(p).map(name => `\`${name}\``).join(', ') || 'no component', p.description]))}`).join('\n\n');
+};
 const blocks = {
+  'component-choices': componentChoices.join('\n\n') || 'The component choice table is in docs/component-rules.md.',
+  'component-map:react': componentMap('react'),
+  'component-map:react-native': componentMap('react-native'),
+  'rules:all': ruleTable('all'),
   'react-packages': byPlatform('react').map(p => `- \`virtari-${p.id}\`: ${p.description}`).join('\n'),
   'native-packages': byPlatform('react-native').map(p => `- \`virtari-${p.id}\`: ${p.description}`).join('\n') || 'No Virtari Native package is in this snapshot.',
   'chart-packages': packages.filter(p => /chart/.test(p.id)).map(p => `- \`virtari-${p.id}\` (${p.platform}): ${p.description}`).join('\n') || 'No chart package is in this snapshot. Do not draw charts by hand; the chart color roles below are all that exists so far.',
@@ -324,8 +338,10 @@ for (const skill of authoredSkills) {
   for (const { from, as } of skill.include ?? []) {
     if (!exists(from)) continue;
     const target = `ai/skills/${skill.id}/${as}`;
-    emit(target, read(from));
-    sources[target] = read(from);
+    // Links to sibling documents would not resolve inside a skill, so they become the document's repository path.
+    const text = read(from).replace(/\[([^\]]+)\]\(\.\/([^)#]+)(#[^)]*)?\)/g, (match, label, file) => `${label} (\`${path.posix.join(path.posix.dirname(from), file)}\`)`);
+    emit(target, text);
+    sources[target] = text;
     referenceIds.push(target);
   }
   skillMeta.set(skill.id, { area: skill.area, kind: 'workflow', referenceIds });
@@ -340,6 +356,7 @@ const workflowLines = [
   has('virtari-react-new-project') && '- `virtari-react-new-project`: start a new application on Virtari, from `virtari init` to the first checked screen.',
   has('virtari-react-screens') && '- `virtari-react-screens`: build a whole screen (application shell, form, dashboard, table, settings, sign-in) from layout primitives without overlap.',
   has('virtari-react-review') && '- `virtari-react-review`: review or repair existing interface against the rules.',
+  has('virtari-component-decisions') && '- `virtari-component-decisions`: read before choosing, creating, wrapping or editing any component. It holds the choice table, the ladder from use to create, the edit rules and the class rules.',
   has('virtari-design-to-code') && '- `virtari-design-to-code`: turn a frame of the design file into React or React Native code.',
 ].filter(Boolean);
 const routerDir='ai/skills/virtari-design-system';
