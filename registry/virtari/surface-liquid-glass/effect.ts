@@ -8,7 +8,7 @@
 import type { FollowLens, FollowLensKind } from './follow-lens'
 import type { GlassLayer } from './layer'
 import { GLASS_PARTS, type GlassPart } from './parts'
-import { TOUCH, markStill, resolveMode, unmarkStill, type LiquidGlassMode, type LiquidGlassOptions } from './still'
+import { TOUCH, markStill, resolveMode, unmarkStill, type LiquidGlassOptions } from './still'
 
 export { useLiquidGlass } from './react'
 export { GLASS_PARTS, type GlassPart } from './parts'
