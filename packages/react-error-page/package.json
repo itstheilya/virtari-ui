@@ -1,0 +1,71 @@
+{
+  "name": "@virtari-packages/react-error-page",
+  "version": "0.1.0",
+  "description": "Virtari error page: a full-height, centered screen for a crash, a missing page, no access, no connection or maintenance, and the error boundary that shows it.",
+  "license": "MIT",
+  "author": "Virtari",
+  "homepage": "https://github.com/itstheilya/virtari-ui/tree/main/packages/react-error-page#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/itstheilya/virtari-ui.git",
+    "directory": "packages/react-error-page"
+  },
+  "bugs": {
+    "url": "https://github.com/itstheilya/virtari-ui/issues"
+  },
+  "keywords": [
+    "virtari",
+    "design-system",
+    "react",
+    "ui",
+    "components",
+    "error-page",
+    "error-boundary"
+  ],
+  "type": "module",
+  "sideEffects": [
+    "*.css"
+  ],
+  "exports": {
+    ".": {
+      "import": {
+        "types": "./dist/index.d.ts",
+        "default": "./dist/index.js"
+      },
+      "require": {
+        "types": "./dist/index.d.cts",
+        "default": "./dist/index.cjs"
+      }
+    },
+    "./styles": "./dist/ErrorPage.css",
+    "./tokens": "./dist/ErrorPage.tokens.css"
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "publishConfig": {
+    "access": "restricted",
+    "registry": "https://npm.pkg.github.com"
+  },
+  "scripts": {
+    "build": "tsup && postcss src/ErrorPage.tokens.css -o dist/ErrorPage.tokens.css && postcss src/ErrorPage.css -o dist/ErrorPage.css",
+    "clean": "rm -rf dist",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@virtari-packages/utils": "workspace:*"
+  },
+  "peerDependencies": {
+    "react": "^18.0.0 || ^19.0.0",
+    "react-dom": "^18.0.0 || ^19.0.0"
+  },
+  "devDependencies": {
+    "@types/react": "^19.2.14",
+    "@types/react-dom": "^19.2.3",
+    "react": "^19.2.5",
+    "tsup": "^8.0.0",
+    "typescript": "^5.5.0"
+  }
+}

@@ -40,10 +40,14 @@
     max-inline-size: none;
   }
 
-  /* Full-height alignment: when section fills the viewport, let the
-     inner container stretch vertically so children can use
-     flex: 1 or align themselves. */
+  /* Full-height alignment: the inner container takes the height the padding
+     leaves, so the band is exactly the viewport and children can use flex: 1
+     or align themselves. */
+  .vds-section[data-full-height="true"] {
+    display: flex;
+    flex-direction: column;
+  }
   .vds-section[data-full-height="true"] > .vds-section__inner {
-    min-block-size: inherit;
+    flex: 1 0 auto;
   }
 }

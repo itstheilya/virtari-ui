@@ -126,6 +126,10 @@ All documentation sections importing this package (some demonstrate another pack
 - `empty-state/4` — Without icon; source `apps/docs/src/pages/EmptyStatePage.tsx` lines 76–86.
 - `empty-state/5` — Usage; source `apps/docs/src/pages/EmptyStatePage.tsx` lines 88–109.
 - `empty-state/6` — Props; source `apps/docs/src/pages/EmptyStatePage.tsx` lines 111–133.
+- `error-page/1` — Kinds; source `apps/docs/src/pages/ErrorPagePage.tsx` lines 71–89.
+- `error-page/2` — Crash with an error boundary; source `apps/docs/src/pages/ErrorPagePage.tsx` lines 91–116.
+- `error-page/3` — Usage; source `apps/docs/src/pages/ErrorPagePage.tsx` lines 118–143.
+- `error-page/4` — Below a header; source `apps/docs/src/pages/ErrorPagePage.tsx` lines 145–149.
 - `file-upload/1` — Overview; source `apps/docs/src/pages/FileUploadPage.tsx` lines 253–260.
 - `file-upload/2` — Button trigger; source `apps/docs/src/pages/FileUploadPage.tsx` lines 262–267.
 - `file-upload/3` — Single image — avatar picker; source `apps/docs/src/pages/FileUploadPage.tsx` lines 269–274.

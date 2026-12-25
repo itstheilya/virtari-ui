@@ -1911,6 +1911,56 @@
       ]
     },
     {
+      "name": "error-page",
+      "type": "registry:ui",
+      "title": "Error Page",
+      "description": "A full-height, centered screen for a crash, a missing page, no access, no connection or maintenance, and the error boundary that shows it.",
+      "registryDependencies": [
+        "@virtari-native/collapsible",
+        "@virtari-native/icons",
+        "@virtari-native/text",
+        "@virtari-native/virtari-core",
+        "@virtari-native/virtari-license",
+        "@virtari-native/virtari-primitives",
+        "@virtari-native/virtari-utils"
+      ],
+      "dependencies": [
+        "@tabler/icons-react-native@^3.62.0",
+        "react-native-reanimated@4.7.1",
+        "react-native-safe-area-context@~5.11.1",
+        "react-native-svg@15.16.0"
+      ],
+      "docs": "Import from \"./src/virtari/components/error-page\". The source is yours to edit.",
+      "author": "Virtari",
+      "files": [
+        {
+          "path": "registry/virtari/error-page/ErrorBoundary.tsx",
+          "type": "registry:file",
+          "target": "~/src/virtari/components/error-page/ErrorBoundary.tsx"
+        },
+        {
+          "path": "registry/virtari/error-page/ErrorPage.tokens.ts",
+          "type": "registry:file",
+          "target": "~/src/virtari/components/error-page/ErrorPage.tokens.ts"
+        },
+        {
+          "path": "registry/virtari/error-page/ErrorPage.tsx",
+          "type": "registry:file",
+          "target": "~/src/virtari/components/error-page/ErrorPage.tsx"
+        },
+        {
+          "path": "registry/virtari/error-page/ErrorPageArt.tsx",
+          "type": "registry:file",
+          "target": "~/src/virtari/components/error-page/ErrorPageArt.tsx"
+        },
+        {
+          "path": "registry/virtari/error-page/index.ts",
+          "type": "registry:file",
+          "target": "~/src/virtari/components/error-page/index.ts"
+        }
+      ]
+    },
+    {
       "name": "fieldset",
       "type": "registry:ui",
       "title": "Fieldset",
@@ -5303,6 +5353,7 @@
         "@virtari-native/editor-rich",
         "@virtari-native/editor-toolbar",
         "@virtari-native/empty-state",
+        "@virtari-native/error-page",
         "@virtari-native/fieldset",
         "@virtari-native/file-upload",
         "@virtari-native/flag",

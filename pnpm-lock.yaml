@@ -175,6 +175,9 @@ importers:
       '@virtari-packages/react-empty-state':
         specifier: workspace:*
         version: link:../../packages/react-empty-state
+      '@virtari-packages/react-error-page':
+        specifier: workspace:*
+        version: link:../../packages/react-error-page
       '@virtari-packages/react-fieldset':
         specifier: workspace:*
         version: link:../../packages/react-fieldset
@@ -1481,6 +1484,31 @@ importers:
       '@types/react':
         specifier: ^19.2.14
         version: 19.2.14
+      react:
+        specifier: ^19.2.5
+        version: 19.2.5
+      tsup:
+        specifier: ^8.0.0
+        version: 8.5.1(postcss@8.5.28)(typescript@5.9.3)(yaml@2.8.3)
+      typescript:
+        specifier: ^5.5.0
+        version: 5.9.3
+
+  packages/react-error-page:
+    dependencies:
+      '@virtari-packages/utils':
+        specifier: workspace:*
+        version: link:../utils
+      react-dom:
+        specifier: ^18.0.0 || ^19.0.0
+        version: 19.2.5(react@19.2.5)
+    devDependencies:
+      '@types/react':
+        specifier: ^19.2.14
+        version: 19.2.14
+      '@types/react-dom':
+        specifier: ^19.2.3
+        version: 19.2.5(@types/react@19.2.14)
       react:
         specifier: ^19.2.5
         version: 19.2.5

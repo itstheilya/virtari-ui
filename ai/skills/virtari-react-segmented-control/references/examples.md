@@ -10,6 +10,10 @@ All documentation sections importing this package (some demonstrate another pack
 - `design-guidelines/3` — {copy("Make keyboard use predictable", "کار با کیبورد را پیش‌بینی‌پذیر کنید")}; source `apps/docs/src/pages/DesignGuidelinesPage.tsx` lines 78–88.
 - `design-guidelines/4` — {copy("Compose patterns, not copies", "الگوها را ترکیب کنید، کپی نسازید")}; source `apps/docs/src/pages/DesignGuidelinesPage.tsx` lines 89–91.
 - `design-guidelines/5` — {copy("Design the complete state", "حالت کامل را طراحی کنید")}; source `apps/docs/src/pages/DesignGuidelinesPage.tsx` lines 92–101.
+- `error-page/1` — Kinds; source `apps/docs/src/pages/ErrorPagePage.tsx` lines 71–89.
+- `error-page/2` — Crash with an error boundary; source `apps/docs/src/pages/ErrorPagePage.tsx` lines 91–116.
+- `error-page/3` — Usage; source `apps/docs/src/pages/ErrorPagePage.tsx` lines 118–143.
+- `error-page/4` — Below a header; source `apps/docs/src/pages/ErrorPagePage.tsx` lines 145–149.
 - `radio-group/1` — States; source `apps/docs/src/pages/RadioGroupPage.tsx` lines 305–319.
 - `radio-group/2` — Radio Group — Vertical; source `apps/docs/src/pages/RadioGroupPage.tsx` lines 321–371.
 - `radio-group/3` — Radio Group — Horizontal; source `apps/docs/src/pages/RadioGroupPage.tsx` lines 373–436.

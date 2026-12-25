@@ -67,6 +67,7 @@
 @import "@virtari-packages/react-carousel/styles";
 @import "@virtari-packages/react-command/styles";
 @import "@virtari-packages/react-empty-state/styles";
+@import "@virtari-packages/react-error-page/styles";
 @import "@virtari-packages/react-fieldset/styles";
 @import "@virtari-packages/react-file-upload/styles";
 @import "@virtari-packages/react-form/styles";

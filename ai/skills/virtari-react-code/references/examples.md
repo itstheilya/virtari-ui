@@ -225,6 +225,10 @@ All documentation sections importing this package (some demonstrate another pack
 - `empty-state/4` — Without icon; source `apps/docs/src/pages/EmptyStatePage.tsx` lines 76–86.
 - `empty-state/5` — Usage; source `apps/docs/src/pages/EmptyStatePage.tsx` lines 88–109.
 - `empty-state/6` — Props; source `apps/docs/src/pages/EmptyStatePage.tsx` lines 111–133.
+- `error-page/1` — Kinds; source `apps/docs/src/pages/ErrorPagePage.tsx` lines 71–89.
+- `error-page/2` — Crash with an error boundary; source `apps/docs/src/pages/ErrorPagePage.tsx` lines 91–116.
+- `error-page/3` — Usage; source `apps/docs/src/pages/ErrorPagePage.tsx` lines 118–143.
+- `error-page/4` — Below a header; source `apps/docs/src/pages/ErrorPagePage.tsx` lines 145–149.
 - `fieldset/1` — Default; source `apps/docs/src/pages/FieldsetPage.tsx` lines 12–33.
 - `fieldset/2` — Required legend; source `apps/docs/src/pages/FieldsetPage.tsx` lines 35–45.
 - `fieldset/3` — Invalid state; source `apps/docs/src/pages/FieldsetPage.tsx` lines 47–56.

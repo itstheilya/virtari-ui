@@ -50,6 +50,7 @@ One row per package. Read the package skill for exact exports and props.
 | --- | --- | --- |
 | `virtari-native-alert` | `Alert`, `AlertActions`, `AlertClose`, `AlertContent`, `AlertDescription`, `AlertIcon`, `AlertTitle` | Message in the page about something that happened, in four severities. |
 | `virtari-native-empty-state` | `EmptyState`, `EmptyStateActions`, `EmptyStateDescription`, `EmptyStateIcon`, `EmptyStateTitle` | What to show when there is nothing: a picture, a reason and a next step. |
+| `virtari-native-error-page` | `ErrorPage`, `ErrorPageActions`, `ErrorPageDescription`, `ErrorPageDetails`, `ErrorPageMedia`, `ErrorPageTitle`, `ErrorPageFill`, `ErrorPageArt` | A full-height, centered screen for a crash, a missing page, no access, no connection or maintenance, and the error boundary that shows it. |
 | `virtari-native-progress` | `Progress` | How much is done, as a bar or a ring, or that work goes on when the amount is unknown. |
 | `virtari-native-skeleton` | `Skeleton`, `SkeletonSwap` | Placeholder shapes while content loads, and a crossfade to the real content. |
 | `virtari-native-spinner` | `Spinner` | Activity of unknown length in six shapes, five sizes and three speeds. |

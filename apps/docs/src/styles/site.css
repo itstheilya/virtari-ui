@@ -103,8 +103,8 @@
 .gallery { padding-block: 56px 128px; }
 .gallery-head { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 24px; }
 .gallery-search { inline-size: min(100%, 320px); }
-.gallery section { margin-block-start: 64px; }
-.gallery h2 { margin: 0 0 20px; font-family: var(--site-display); font-size: 24px; font-weight: 620; }
+.gallery > section { margin-block-start: 64px; }
+.gallery > section > h2 { margin: 0 0 20px; font-family: var(--site-display); font-size: 24px; font-weight: 620; }
 
 /* Specimens */
 .sp-line { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 12px; }

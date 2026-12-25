@@ -57,10 +57,12 @@
   },
   "page": {
     "loading": "Loading page",
+    "notFoundCode": "Error 404",
     "notFoundHint": "This address does not match a documentation page. Use search or the navigation to find it.",
     "backHome": "Go to Introduction",
     "errorTitle": "This page could not be shown",
     "errorHint": "The documentation may have been updated since you opened it. Reload to get the current version.",
+    "errorDetails": "Technical details",
     "reload": "Reload"
   },
   "layout": {

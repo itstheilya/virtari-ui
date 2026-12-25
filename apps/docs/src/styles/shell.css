@@ -1,6 +1,7 @@
 /* The documentation shell. The document itself scrolls; the rail and outline stick. */
 .docs-app {
   --site-header: 64px;
+  --error-page-offset: var(--site-header);
   --site-gutter: clamp(16px, 4vw, 48px);
   --site-display: var(--vds-font-sans);
   /* The radius setting, for the shapes that are the site's own: a factor for panels, and the corner of capsules. */

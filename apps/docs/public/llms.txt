@@ -40,6 +40,7 @@ Repository-generated reference for the current Virtari packages. Read individual
 - [@virtari-packages/react-dropdown-menu](/ai/skills/virtari-react-dropdown-menu/SKILL.md): Portaled action menu with primitive keyboard navigation, item selection and direction-aware placement.
 - [@virtari-packages/react-editor](/ai/skills/virtari-react-editor/SKILL.md): Lexical rich-text editor with a composable core, optional productivity chrome, source modes and field integration.
 - [@virtari-packages/react-empty-state](/ai/skills/virtari-react-empty-state/SKILL.md): Compose empty or no-results views with a decorative illustration, clear title, description and recovery actions.
+- [@virtari-packages/react-error-page](/ai/skills/virtari-react-error-page/SKILL.md): Show a full-height, centered page for a crash, a missing page, no access, no connection or maintenance, and catch render errors with the error boundary that shows it.
 - [@virtari-packages/react-fieldset](/ai/skills/virtari-react-fieldset/SKILL.md): Native field grouping and reusable label/control/help/error/counter layout.
 - [@virtari-packages/react-file-upload](/ai/skills/virtari-react-file-upload/SKILL.md): File selection/dropzone composition, previews and application-driven upload progress.
 - [@virtari-packages/react-flag](/ai/skills/virtari-react-flag/SKILL.md): Render supported country and region SVG flags through static named imports or lazy code-based selection.
@@ -123,6 +124,7 @@ Repository-generated reference for the current Virtari packages. Read individual
 - [@virtari-packages/native-editor-rich](/ai/skills/virtari-native-editor-rich/SKILL.md): RichEditor and RichText: a rich text editor that is one native text input, built on react-native-enriched-html, with HTML in and out, a themed document, mentions, images, links, colors and a formatting bar. An optional package that needs a development build.
 - [@virtari-packages/native-editor-toolbar](/ai/skills/virtari-native-editor-toolbar/SKILL.md): The formatting bar that editors share: groups of tools above the keyboard or above the document, panels for blocks, colors and choices, a list of suggestions, and a link row.
 - [@virtari-packages/native-empty-state](/ai/skills/virtari-native-empty-state/SKILL.md): What to show when there is nothing: a picture, a reason and a next step.
+- [@virtari-packages/native-error-page](/ai/skills/virtari-native-error-page/SKILL.md): A full-height, centered screen for a crash, a missing page, no access, no connection or maintenance, and the error boundary that shows it.
 - [@virtari-packages/native-fieldset](/ai/skills/virtari-native-fieldset/SKILL.md): Field wires a label, helper text, error and counter to the control inside it; Fieldset groups fields under a legend.
 - [@virtari-packages/native-file-upload](/ai/skills/virtari-native-file-upload/SKILL.md): File picking with limits, validation messages and a list with thumbnails, progress, retry and remove.
 - [@virtari-packages/native-flag](/ai/skills/virtari-native-flag/SKILL.md): Country and region flags at one size and shape. They use the device's own flag emoji, so more than 250 flags add almost nothing to the app.
