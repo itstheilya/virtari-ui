@@ -29,6 +29,7 @@
     "weight:update": "node scripts/measure-weight.mjs --update-budget",
     "license:sync": "node scripts/check-license.mjs --write",
     "license:check": "node scripts/check-license.mjs",
+    "changesets:check": "node scripts/check-changesets.mjs",
     "comments:fix": "node scripts/check-source-comments.mjs --write",
     "comments:check": "node scripts/check-source-comments.mjs",
     "release:cli:check": "node scripts/check-cli-release.mjs && pnpm registry:check && pnpm registry:test && pnpm --filter virtari pack --dry-run"

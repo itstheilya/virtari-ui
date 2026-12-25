@@ -24,8 +24,12 @@ const LENSES: [string, FollowLensKind][] = [
   ['.vds-slider', 'slider'],
 ]
 const LENS_SELECTOR = LENSES.map(([selector]) => selector).join(',')
-/** Glass over something that keeps drawing looks at it again this often, in ms. */
-const PICTURE_EVERY = 120
+/**
+ * Glass over something that keeps drawing looks at it again every `least` ms. On a device that
+ * needs long to draw that, the wait grows to `share` times what it took over two frames
+ * (`frames`, ms), up to `most`: the glass follows less often, and the page stays free to answer.
+ */
+const PICTURE = { least: 120, most: 1000, share: 4, frames: 34 }
 /** A part's look is read when its glass is made: a change of these makes it anew. */
 const LOOK = ['data-variant', 'data-effect', 'data-animation', 'data-surface', 'data-vds-liquid']
 
@@ -175,6 +179,7 @@ export function enableLiquidGlass(root?: Document | HTMLElement | null): () => v
   // Something behind the glass has drawn itself (a shader, a canvas): what stands in front of it looks again.
   const drew = new Set<Element>()
   let look = 0
+  let pictureWait = PICTURE.least
   const pictured = (event: Event) => {
     if (event.target instanceof Element) drew.add(event.target)
     look ||= window.setTimeout(() => {
@@ -185,8 +190,19 @@ export function enableLiquidGlass(root?: Document | HTMLElement | null): () => v
         const r = el.getBoundingClientRect()
         return areas.some((a) => r.left < a.right && r.right > a.left && r.top < a.bottom && r.bottom > a.top)
       }
-      for (const [el, { layer }] of layers) if (over(el)) layer.refresh()
-    }, PICTURE_EVERY)
+      let any = false
+      for (const [el, { layer }] of layers) {
+        if (!over(el)) continue
+        layer.refresh()
+        any = true
+      }
+      if (!any) return
+      const from = performance.now()
+      requestAnimationFrame(() => requestAnimationFrame(() => {
+        const late = Math.max(0, performance.now() - from - PICTURE.frames)
+        pictureWait = Math.min(PICTURE.most, PICTURE.least + late * PICTURE.share)
+      }))
+    }, pictureWait)
   }
   watcher.observe(scope, { childList: true, subtree: true, attributes: true, attributeFilter: ['data-surface-style', 'data-animated', ...LOOK] })
   themes.observe(document.documentElement, { attributes: true, subtree: true, attributeFilter: ['data-theme', 'data-brand', 'data-radius', 'data-size', 'dir'] })
