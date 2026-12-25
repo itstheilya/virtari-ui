@@ -2,10 +2,11 @@
 /*
  * Checks the shader pack in Chromium: every shader compiles, the component
  * survives resizing, theme changes, many instances and remounting, it stops
- * drawing when it should, and text stays readable on `quiet`.
+ * drawing when it should, a shader that reads input answers a pointer or a
+ * scroll and rests again, and text stays readable on `quiet`.
  *
  *   node scripts/check.mjs                  everything
- *   node scripts/check.mjs --only=contrast  one part: compile, component, loop or contrast
+ *   node scripts/check.mjs --only=contrast  one part: compile, component, input, loop or contrast
  *   node scripts/check.mjs --shader=mesh,silk --theme=dark
  *   node scripts/check.mjs --json=/tmp/shaders.json     the contrast numbers as a file
  *   node scripts/check.mjs --unlisted       also the shader files that index.ts does not export yet
@@ -37,7 +38,7 @@ for (const arg of process.argv.slice(2)) {
   const match = arg.match(/^--([\w-]+)(?:=(.*))?$/);
   if (match) options[match[1]] = match[2] ?? "true";
 }
-const parts = options.only?.split(",") ?? ["compile", "component", "loop", "contrast"];
+const parts = options.only?.split(",") ?? ["compile", "component", "input", "loop", "contrast"];
 const themes = options.theme?.split(",") ?? ["light", "dark"];
 /** WCAG 2.2, 1.4.3: body text against its background. */
 const AA = 4.5;
@@ -102,6 +103,7 @@ function range(data, under) {
 
 window.lab = {
   names: all.map((shader) => shader.name),
+  inputs: Object.fromEntries(all.map((shader) => [shader.name, shader.input ?? []])),
   kinds: Object.fromEntries(all.map((shader) => [shader.name, shader.kind])),
   stills: Object.fromEntries(all.map((shader) => [shader.name, shader.still])),
   limitsOf: (name) => byName.get(name).params,
@@ -263,7 +265,7 @@ const first = await open();
 const all = await first.lab(() => window.lab.names);
 const names = options.shader ? options.shader.split(",") : all;
 for (const name of names) if (!all.includes(name)) throw new Error(`No shader named ${name}`);
-const { palettes, strengths, kinds, stills, limits } = await first.lab(() => ({ palettes: window.lab.palettes, strengths: window.lab.strengths, kinds: window.lab.kinds, stills: window.lab.stills, limits: window.lab.limits }));
+const { palettes, strengths, inputs, kinds, stills, limits } = await first.lab(() => ({ palettes: window.lab.palettes, strengths: window.lab.strengths, inputs: window.lab.inputs, kinds: window.lab.kinds, stills: window.lab.stills, limits: window.lab.limits }));
 console.log(`Shaders: ${names.join(", ")}\nPalettes: ${palettes.join(", ")}\n`);
 
 if (parts.includes("compile")) {
@@ -273,12 +275,20 @@ if (parts.includes("compile")) {
     const result = await lab((shader) => window.lab.compile(shader), name);
     check(`${name} compiles in WebGL 1`, result.ok, result.log);
   }
-  // Each shader as the component draws it, at two moments.
-  await lab((list) => window.lab.show(list.flatMap((shader) => [0, 9].map((offset) => ({ id: `${shader}-${offset}`, shader, props: { palette: "dusk", strength: "vivid", time: window.lab.stills[shader] + offset } })))), names);
-  check("every shader draws its first frame", await ready());
-  const frames = Object.fromEntries(await lab((list) => list.map((shader) => [shader, [window.lab.read(`${shader}-0`), window.lab.read(`${shader}-9`)]]), names));
+  // Each shader as the component draws it, at two moments. A few at a time, so that a slow processor keeps up.
+  const frames = {};
+  let drawn = true;
+  for (let index = 0; index < names.length; index += 6) {
+    const some = names.slice(index, index + 6);
+    await lab((list) => window.lab.show(list.flatMap((shader) => [0, 9].map((offset) => ({ id: `${shader}-${offset}`, shader, props: { palette: "dusk", strength: "vivid", time: window.lab.stills[shader] + offset } })))), some);
+    drawn = (await ready()) && drawn;
+    Object.assign(frames, Object.fromEntries(await lab((list) => list.map((shader) => [shader, [window.lab.read(`${shader}-0`), window.lab.read(`${shader}-9`)]]), some)));
+  }
+  check("every shader draws its first frame", drawn);
   for (const name of names) {
     const [still, later] = frames[name];
+    // One that only answers a touch is empty until then. The input part looks at it.
+    if (inputs[name].length && still.alpha === 0 && still.high === still.low) continue;
     check(`${name} draws a picture`, still.high - still.low > 0.01, `luminance ${still.low.toFixed(3)} to ${still.high.toFixed(3)}`);
     let moves = still.sum !== later.sum;
     if (!moves) {
@@ -301,7 +311,8 @@ if (parts.includes("compile")) {
 if (parts.includes("component")) {
   console.log("Component");
   const { page, errors, ready, during, lab } = first;
-  const name = names[0];
+  // Drawn at one canvas pixel per CSS pixel, which the sizes below count on.
+  const name = "mesh";
 
   await lab((shader) => window.lab.show([{ id: "one", shader, width: 300, height: 200 }]), name);
   check("draws when mounted", await ready());
@@ -350,8 +361,9 @@ if (parts.includes("component")) {
   check("right-to-left mirrors the picture", (await lab(() => window.lab.read("one"))).sum !== ltr.sum);
   await lab(() => { document.documentElement.dir = "ltr"; });
 
-  // Twenty at once, of every shader in turn, in different sizes.
-  const twenty = Array.from({ length: 20 }, (_, index) => ({ id: `many-${index}`, shader: names[index % names.length], width: 120 + (index % 5) * 30, height: 80 + (index % 3) * 30, props: { palette: palettes[index % palettes.length], seed: index } }));
+  // Twenty at once, of every shader in turn, in different sizes. Not one that is empty until it is touched.
+  const resting = names.filter((shader) => !(kinds[shader] === "detail" && inputs[shader].includes("trail")));
+  const twenty = Array.from({ length: 20 }, (_, index) => ({ id: `many-${index}`, shader: resting[index % resting.length], width: 120 + (index % 5) * 30, height: 80 + (index % 3) * 30, props: { palette: palettes[index % palettes.length], seed: index } }));
   await lab((list) => window.lab.show(list), twenty);
   check("twenty at once all draw", await ready());
   const pictures = await lab((list) => list.map((item) => window.lab.read(item.id)), twenty);
@@ -475,6 +487,58 @@ if (parts.includes("loop")) {
   check("unmounting stops the loop", after.draws === 0 && after.frames === 0, `${after.draws} draws, ${after.frames} frames`);
   check("no errors while animating", errors.length === 0, errors.join(" | "));
   await page.close();
+}
+
+if (parts.includes("input")) {
+  const reactive = names.filter((name) => inputs[name].length);
+  if (reactive.length) console.log("Input");
+  for (const reducedMotion of reactive.length ? ["no-preference", "reduce"] : []) {
+    const { page, errors, ready, during, lab } = await open({ hardware: true, reducedMotion });
+    for (const name of reactive) {
+      const scrolls = inputs[name].includes("scroll");
+      // Time is held, so only the input can change the picture.
+      await lab(([shader, spacer]) => { scrollTo(0, 0); window.lab.show([{ id: "one", key: shader, shader, width: 200, height: 160, props: { palette: "dusk", strength: "vivid", time: 9 }, style: { marginBlockEnd: 1200 } }], { spacer }); }, [name, scrolls ? 500 : 0]);
+      await ready();
+      await page.waitForTimeout(100);
+      const rest = (await lab(() => window.lab.read("one"))).sum;
+      if (scrolls) {
+        await page.mouse.move(600, 300);
+        await page.mouse.wheel(0, 260);
+        await page.waitForTimeout(150);
+      } else {
+        const box = await page.locator("#one").boundingBox();
+        await page.mouse.move(box.x + 50, box.y + 60);
+        await page.mouse.down();
+        await page.mouse.move(box.x + 130, box.y + 100, { steps: 8 });
+        await page.waitForTimeout(100);
+      }
+      const held = await lab(() => window.lab.read("one"));
+      if (reducedMotion === "reduce") {
+        check(`${name} holds still under reduced motion`, held.sum === rest);
+        await page.mouse.up();
+        continue;
+      }
+      check(`${name} answers ${scrolls ? "scrolling" : "a press and drag"}`, held.sum !== rest && held.high - held.low > 0.005);
+      await page.mouse.up();
+      await page.mouse.move(900, 700);
+      await page.waitForTimeout(3600);
+      const after = await during(400);
+      check(`${name} rests again`, after.draws === 0 && after.frames === 0, `${after.draws} draws, ${after.frames} frames`);
+      if (!scrolls) check(`${name} returns to its picture at rest`, (await lab(() => window.lab.read("one"))).sum === rest);
+    }
+    if (reducedMotion === "reduce") {
+      // The state of a control is not decoration: it shows without movement too.
+      await lab(() => { window.level = 0.2; window.lab.show([{ id: "one", key: "level", shader: "level", width: 200, height: 30, props: { strength: "vivid", params: () => ({ value: window.level }) } }]); });
+      await ready();
+      const low = (await lab(() => window.lab.read("one"))).sum;
+      await lab(() => { window.level = 0.9; });
+      await page.waitForTimeout(250);
+      check("driven numbers show under reduced motion", (await lab(() => window.lab.read("one"))).sum !== low);
+      check("driven numbers that do not change draw nothing", (await during(400)).draws === 0);
+    }
+    check("no errors while reacting", errors.length === 0, errors.join(" | "));
+    await page.close();
+  }
 }
 
 if (parts.includes("contrast")) {

@@ -27,6 +27,7 @@ import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@
 import { Heading, Text } from "@virtari-packages/react-text";
 import { useId, useRef, useState, type ReactNode } from "react";
 import { Section } from "../components";
+import { ShaderInputDemos } from "./ShaderInputDemos";
 import { PreviewPage } from "../components/Section";
 import { useSite } from "../site/useSite";
 
@@ -54,11 +55,37 @@ const ABOUT: Record<string, { what: Copy; where: Copy }> = {
   wake: { what: ["Liquid light around a divider that can be dragged.", "نوری سیال دور جداکننده‌ای که می‌شود آن را کشید."], where: ["A draggable divider. Drive x, pull and open from its spring.", "جداکنندهٔ کشیدنی. x و pull و open را از فنر آن بدهید."] },
   halo: { what: ["Soft light around the inside edge of a rounded box. The middle stays clear.", "نوری نرم دور لبهٔ داخلی یک جعبهٔ گرد. میانه خالی می‌ماند."], where: ["One highlighted card or a prompt field. Set radius to the radius of the box.", "یک کارت برجسته یا فیلد پرامپت. radius را برابر شعاع جعبه بگذارید."] },
   smoke: { what: ["Calm billowing volume, lit softly from above. The quietest field.", "حجمی آرام و موج‌دار با نوری نرم از بالا. آرام‌ترین زمینه."], where: ["Behind text, on a long page or in a dialog.", "پشت متن، در صفحهٔ بلند یا دیالوگ."] },
+  chrome: { what: ["Polished liquid metal that reflects a soft studio. It dents under the pointer.", "فلزی مایع و صیقلی که نور نرم استودیو را بازمی‌تاباند و زیر نشانگر گود می‌شود."], where: ["A hero or one feature card.", "هیرو یا یک کارت ویژگی."] },
+  caustics: { what: ["The net of light on the floor of clear water. A press sends a ring through it.", "تور نور روی کف آب زلال. هر لمس حلقه‌ای در آن می‌فرستد."], where: ["A hero, a media area or an empty state.", "هیرو، جای رسانه یا حالت خالی."] },
+  foam: { what: ["Soft bubbles packed together that make room for the pointer.", "حباب‌های نرم کنار هم که برای نشانگر جا باز می‌کنند."], where: ["A large feature card or an empty state.", "کارت بزرگ ویژگی یا حالت خالی."] },
+  pins: { what: ["Rounded pillars that rise in a slow wave and under the pointer.", "ستون‌های گردی که با موجی آرام و زیر نشانگر بالا می‌آیند."], where: ["A hero or a feature card that invites touch.", "هیرو یا کارت ویژگی که به لمس دعوت می‌کند."] },
+  filaments: { what: ["A glowing web of fluid threads, some sharp and some soft.", "شبکه‌ای درخشان از رشته‌های روان، بعضی تیز و بعضی محو."], where: ["A section about connections, data or AI.", "بخشی دربارهٔ ارتباط، داده یا هوش مصنوعی."] },
+  nebula: { what: ["A deep cloud of light with fine points in it. In light themes it is mist.", "ابری عمیق از نور با نقطه‌های ریز. در پوستهٔ روشن مه است."], where: ["A hero or a sign-in page.", "هیرو یا صفحهٔ ورود."] },
+  dust: { what: ["Large and small motes that float out of focus at several depths.", "ذره‌های کوچک و بزرگ و محو که در چند عمق شناورند."], where: ["Behind a heading, or over an image area.", "پشت تیتر یا روی جای تصویر."] },
+  ripple: { what: ["Calm water. A press sends out rings and a drag leaves a bow wave.", "آبی آرام. لمس حلقه می‌فرستد و کشیدن موج به جا می‌گذارد."], where: ["A hero, a card or a stage that is touched.", "هیرو، کارت یا صحنه‌ای که لمس می‌شود."] },
+  trail: { what: ["Glossy liquid that follows the finger and gathers into a drop. Empty until it is touched.", "مایعی براق که دنبال انگشت می‌آید و به قطره جمع می‌شود. تا لمس نشود خالی است."], where: ["A layer over a card, a canvas or a media area.", "لایه‌ای روی کارت، بوم یا جای رسانه."] },
+  cloth: { what: ["Satin that dents under the finger and is pulled along by a drag.", "ساتنی که زیر انگشت گود می‌شود و با کشیدن همراهش می‌آید."], where: ["A large card, a sheet or a drawer that is pulled.", "کارت بزرگ، شیت یا کشویی که کشیده می‌شود."] },
+  stir: { what: ["Marbled ink that a drag swirls. It settles again by itself.", "مرکب مرمری که با کشیدن هم می‌خورد و خودش آرام می‌شود."], where: ["A hero, a cover or a playful empty state.", "هیرو، کاور یا حالت خالی بازیگوش."] },
+  filings: { what: ["Short rounded needles that turn towards the finger, as iron does to a magnet.", "سوزن‌های کوتاه و گرد که مثل براده به آهن‌ربا رو به انگشت می‌چرخند."], where: ["A texture for a section or a drop area.", "بافتی برای بخش یا جای رها کردن فایل."] },
+  relief: { what: ["A soft embossed surface. The finger is the lamp.", "سطحی برجسته و نرم. انگشت همان چراغ است."], where: ["A hero, a feature card or a cover.", "هیرو، کارت ویژگی یا کاور."] },
+  portal: { what: ["Rounded frames of light in depth. Scrolling moves you through them.", "قاب‌های گرد نور در عمق. اسکرول شما را از میانشان می‌برد."], where: ["A section about space, immersion or a launch.", "بخشی دربارهٔ فضا، غوطه‌وری یا رونمایی."] },
+  strata: { what: ["Soft layers of dunes with haze between them. They part as you scroll.", "لایه‌های نرم تپه با مه میانشان. با اسکرول از هم فاصله می‌گیرند."], where: ["A hero, or the foot of a long page.", "هیرو یا پایین یک صفحهٔ بلند."] },
+  current: { what: ["Fine strands that curl at rest and pull straight with the speed of the scroll.", "رشته‌های ریزی که در آرامش می‌پیچند و با سرعت اسکرول صاف می‌شوند."], where: ["A section that is scrolled past, over a plain surface.", "بخشی که از آن رد می‌شوند، روی سطح ساده."] },
+  melt: { what: ["Thick liquid that hangs from the top edge and drips as you scroll.", "مایعی غلیظ که از لبهٔ بالا آویزان است و با اسکرول می‌چکد."], where: ["Between two sections. The upper one takes the third palette color.", "میان دو بخش. بخش بالا رنگ سوم پالت را می‌گیرد."] },
+  pull: { what: ["A drop that stretches from the top edge, lets go and becomes a loader.", "قطره‌ای که از لبهٔ بالا کش می‌آید، جدا می‌شود و لودر می‌شود."], where: ["Pull to refresh. Drive pull and busy.", "کشیدن برای تازه‌سازی. pull و busy را بدهید."] },
+  swipe: { what: ["The liquid front behind a row that is swiped aside.", "جبههٔ مایع پشت ردیفی که کنار کشیده می‌شود."], where: ["A list row with a swipe action. Drive reach, y, speed and commit.", "ردیف فهرست با کار کشیدنی. reach و y و speed و commit را بدهید."] },
+  level: { what: ["Liquid that fills a track or a tank and sloshes with the change.", "مایعی که یک نوار یا مخزن را پر می‌کند و با تغییر موج می‌زند."], where: ["Beside a slider, a progress bar or a quota. Drive value and slosh.", "کنار اسلایدر، نوار پیشرفت یا سهمیه. value و slosh را بدهید."] },
+  edge: { what: ["The liquid bulge at an edge when there is nothing more to scroll.", "برآمدگی مایع در لبه، وقتی چیزی برای اسکرول نمانده است."], where: ["The end of a list, or a sheet that starts to open. Drive pull and at.", "انتهای فهرست یا شیتی که باز می‌شود. pull و at را بدهید."] },
+  reveal: { what: ["A lit liquid front that covers the box from the place that was pressed.", "جبهه‌ای مایع و روشن که از جای لمس کل جعبه را می‌پوشاند."], where: ["Opening a page or a section. Drive progress from 0 to 1.", "باز شدن صفحه یا بخش. progress را از ۰ تا ۱ ببرید."] },
+  voice: { what: ["A thread of light that wakes, speaks and rests again.", "رشته‌ای از نور که بیدار می‌شود، حرف می‌زند و آرام می‌گیرد."], where: ["Listening, recording or an answer of an assistant. Drive level.", "شنیدن، ضبط یا پاسخ دستیار. level را بدهید."] },
 };
 const KIND: Record<ShaderDefinition["kind"], { name: Copy; what: Copy; where: Copy }> = {
   field: { name: ["Field", "زمینه"], what: ["Smooth color that fills the box.", "رنگ نرمی که کل جعبه را پر می‌کند."], where: ["A background for a chosen place.", "پس‌زمینهٔ یک جای مشخص."] },
   detail: { name: ["Detail", "جزئیات"], what: ["Fine lines or dots that leave the surface visible.", "خط‌ها یا نقطه‌های ریز که سطح را پیدا می‌گذارند."], where: ["A texture over a surface, without text on it.", "بافتی روی سطح، بدون متن روی آن."] },
 };
+
+/* Shaders that show the state of a control, in a state worth seeing. */
+const TILE_PARAMS: Record<string, Record<string, number>> = { wake: { open: 0.8, pull: 0.5 }, level: { upright: 1 }, pull: { pull: 0.66 } };
 
 /* The gallery leads with the brand, and shows other palettes in between. */
 const GALLERY_PALETTES: readonly ShaderPaletteName[] = ["brand", "spark", "brand", "pearl", "ink", "brand", "spark", "dusk", "tide", "neutral"];
@@ -77,7 +104,6 @@ function codeFor(shader: ShaderDefinition, state: { palette: ShaderPaletteName; 
   if (state.scale !== DEFAULTS.scale) props.push(`scale={${state.scale}}`);
   if (state.seed !== DEFAULTS.seed) props.push(`seed={${state.seed}}`);
   if (state.grain !== null && state.grain !== (shader.grain ?? 0)) props.push(`grain={${state.grain}}`);
-  if (shader.pointer) props.push("interactive");
   const changed = Object.entries(shader.params).filter(([key, param]) => state.values[key] !== undefined && state.values[key] !== param.default);
   if (changed.length) props.push(`params={{ ${changed.map(([key]) => `${key}: ${state.values[key]}`).join(", ")} }}`);
   const tag = props.join(" ").length > 72 ? `<Shader\n  ${props.join("\n  ")}\n>` : `<Shader ${props.join(" ")}>`;
@@ -280,8 +306,8 @@ export function ShadersPage() {
       <Section
         title={say("All shaders", "همهٔ شیدرها")}
         description={say(
-          "Each tile rests on its best frame and moves only under the pointer. Open one to change it.",
-          "هر کاشی روی بهترین فریمش می‌ماند و فقط زیر نشانگر حرکت می‌کند. یکی را باز کنید تا تغییرش دهید.",
+          "Each tile rests on its best frame and moves only under the pointer. trail stays empty until then. Open one to change it.",
+          "هر کاشی روی بهترین فریمش می‌ماند و فقط زیر نشانگر حرکت می‌کند. trail تا آن وقت خالی است. یکی را باز کنید تا تغییرش دهید.",
         )}
       >
         <div className="shaders-gallery">
@@ -291,7 +317,7 @@ export function ShadersPage() {
               <Card key={item.name} className="shaders-tile" onPointerEnter={(event) => event.pointerType !== "touch" && setHoverMoving(true)} onPointerLeave={() => setHoverMoving(false)}>
                 <CardHeader>
                   <div className="shaders-tile-art">
-                    <Shader fill shader={item} palette={tilePalette} strength="vivid" motion="hover" params={item.name === "wake" ? { open: 0.8, pull: 0.5 } : undefined} />
+                    <Shader fill shader={item} palette={tilePalette} strength="vivid" motion="hover" params={TILE_PARAMS[item.name]} />
                   </div>
                   <Cluster justify="between" align="center" gap="sm">
                     <CardTitle><span dir="ltr">{item.name}</span></CardTitle>
@@ -320,7 +346,7 @@ export function ShadersPage() {
         >
           <Stack gap="md">
             <Shader
-              shader={shader} palette={palette} strength={strength} motion={hoverMoving ? "still" : motion} scale={scale} seed={seed} grain={grain ?? undefined} params={values} interactive={shader.pointer}
+              shader={shader} palette={palette} strength={strength} motion={hoverMoving ? "still" : motion} scale={scale} seed={seed} grain={grain ?? undefined} params={values}
               className="shaders-stage" data-text={sample || undefined}
             >
               {sample && (
@@ -376,6 +402,8 @@ export function ShadersPage() {
           </Stack>
         </Section>
       </div>
+
+      <ShaderInputDemos />
 
       <Section
         title={say("In real places", "در جاهای واقعی")}
@@ -518,7 +546,7 @@ export function ShadersPage() {
             },
             {
               title: say("Not behind work", "نه پشت کار"),
-              body: say("No shader behind a table, a form, a chart or a long text, and none on a control. It is for a hero, a header, an empty state or one marked card.", "پشت جدول، فرم، نمودار یا متن بلند شیدر نگذارید، روی کنترل هم نه. جای آن هیرو، سربرگ، حالت خالی یا یک کارت برجسته است."),
+              body: say("No shader behind a table, a form, a chart or a long text, and none on a control, except the ones made to show its state. It is for a hero, a header, an empty state or one marked card.", "پشت جدول، فرم، نمودار یا متن بلند شیدر نگذارید، روی کنترل هم نه، مگر آن‌ها که برای نشان دادن حالتش ساخته شده‌اند. جای آن هیرو، سربرگ، حالت خالی یا یک کارت برجسته است."),
             },
             {
               title: say("It gives way", "کنار می‌کشد"),
