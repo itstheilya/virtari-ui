@@ -160,6 +160,7 @@ Set `surfaceStyle` once on the provider, never as a string. A glass mode brings 
 - `virtari-native-collapsible`: One region that opens and closes in place, with a trigger that announces its state.
 - `virtari-native-color-engine`: OKLCH color scales, contrast checks and accent suggestions in plain JavaScript, and createBrand, which turns a brand color into theme overrides.
 - `virtari-native-color-picker`: Color and gradient editor with a draggable area, sliders, value fields and swatches.
+- `virtari-native-color-ring`: Picks a hue by turning a liquid bead around a ring, with the same motion as on the web.
 - `virtari-native-command`: Command palette with fuzzy search, groups and keywords, in a bottom sheet or on the page.
 - `virtari-native-copy-button`: Copies text to the clipboard and shows the result in place.
 - `virtari-native-core`: Provider, theme hooks, Surface, text plumbing, field context and the portal every overlay uses.
@@ -219,7 +220,7 @@ Set `surfaceStyle` once on the provider, never as a string. A glass mode brings 
 - `virtari-native-tag-input`: Text field that turns words into removable tags, with paste, validation and spoken feedback.
 - `virtari-native-text`: Text and Heading with the Virtari type scale, tones and direction-aware alignment.
 - `virtari-native-textarea`: Multi-line text field that grows with its text between minRows and maxRows.
-- `virtari-native-theme-switch`: Eight animated switches between the light and the dark theme, with the same drawings as on the web.
+- `virtari-native-theme-switch`: Nine animated switches between the light and the dark theme, with the same drawings as on the web.
 - `virtari-native-theme-transition`: Changes the theme of the whole app behind a wave, dripping paint, a ripple, a circle or blinds, or through water that bends the screen, drawn with Skia.
 - `virtari-native-timeline`: Events in order along a line, vertical or horizontal, with status marks, cards, badges and times.
 - `virtari-native-toast`: Short messages above the app that can be swiped away, stacked, updated by a promise and answered with an action.

@@ -143,6 +143,13 @@ All documentation sections importing this package (some demonstrate another pack
 - `color-picker/3` — Code mode and constrained palettes; source `apps/docs/src/pages/ColorPickerPage.tsx` lines 183–223.
 - `color-picker/4` — Surface appearance; source `apps/docs/src/pages/ColorPickerPage.tsx` lines 225–282.
 - `color-picker/5` — Usage; source `apps/docs/src/pages/ColorPickerPage.tsx` lines 284–309.
+- `color-ring/1` — Basic; source `apps/docs/src/pages/ColorRingPage.tsx` lines 20–24.
+- `color-ring/2` — Color value; source `apps/docs/src/pages/ColorRingPage.tsx` lines 26–34.
+- `color-ring/3` — Marks; source `apps/docs/src/pages/ColorRingPage.tsx` lines 36–45.
+- `color-ring/4` — Sizes; source `apps/docs/src/pages/ColorRingPage.tsx` lines 47–53.
+- `color-ring/5` — Your own middle; source `apps/docs/src/pages/ColorRingPage.tsx` lines 55–61.
+- `color-ring/6` — Disabled; source `apps/docs/src/pages/ColorRingPage.tsx` lines 63–67.
+- `color-ring/7` — Usage; source `apps/docs/src/pages/ColorRingPage.tsx` lines 69–89.
 - `colors/1` — {copy("Color catalog", "فهرست رنگ‌ها")}; source `apps/docs/src/pages/ColorsPage.tsx` lines 43–62.
 - `command/1` — Overview; source `apps/docs/src/pages/CommandPage.tsx` lines 273–280.
 - `command/2` — Inline palette; source `apps/docs/src/pages/CommandPage.tsx` lines 282–287.

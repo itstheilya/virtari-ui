@@ -3,31 +3,32 @@ import type { Theme } from "../../lib/core";
 export type SwitchSize = "sm" | "md" | "lg";
 interface Geometry { width: number; height: number; knob: number }
 
-/* The knob fills the track but for an even gap, so the two curves stay concentric. */
+/* The knob is a pill, 1.4 times as wide as it is tall, and fills the track but for an even gap, so the two curves stay concentric. */
 export const SWITCH_GAP = 2;
+const KNOB_WIDE = 1.4;
 const touch: Record<SwitchSize, Geometry> = {
-  sm: { width: 40, height: 24, knob: 20 },
-  md: { width: 48, height: 28, knob: 24 },
-  lg: { width: 56, height: 32, knob: 28 },
+  sm: { width: 50, height: 24, knob: 20 },
+  md: { width: 58, height: 28, knob: 24 },
+  lg: { width: 66, height: 32, knob: 28 },
 };
 const compact: Record<SwitchSize, Geometry> = {
-  sm: { width: 32, height: 18, knob: 14 },
-  md: { width: 44, height: 24, knob: 20 },
-  lg: { width: 56, height: 32, knob: 28 },
+  sm: { width: 38, height: 18, knob: 14 },
+  md: { width: 50, height: 24, knob: 20 },
+  lg: { width: 66, height: 32, knob: 28 },
 };
-export const switchGeometry = ({ density }: Theme, size: SwitchSize) => (density === "touch" ? touch : compact)[size];
+export const switchGeometry = ({ density }: Theme, size: SwitchSize) => {
+  const box = (density === "touch" ? touch : compact)[size];
+  return { ...box, wide: box.knob * KNOB_WIDE };
+};
 
-/** How a held knob widens and lifts. */
-export const HELD = { x: 0.26, y: 0.12 };
+/** How much a held knob grows without a lens. */
+export const HELD = 0.12;
 /**
- * The held knob as a lens: 1.55 times as tall as the knob, 125 to 79 wide to tall and no wider than 125/137 of the track.
- * A knob that crosses by itself is one too until it is within `landed` of the way from its end.
+ * The held knob as a lens: 1.6 times the knob, and no wider than 0.91 of the track. It shows the whole track at 0.84, with the
+ * page around it. A knob that crosses by itself is one too until it is within `landed` of the way from its end.
  */
-export const LENS = { tall: 1.55, wide: 125 / 79, ofTrack: 125 / 137, landed: 0.08 };
-export const switchLens = ({ width, knob }: Geometry) => {
-  const tall = knob * LENS.tall;
-  return { x: Math.min(tall * LENS.wide, width * LENS.ofTrack) / knob - 1, y: LENS.tall - 1 };
-};
+export const LENS = { grown: 1.6, ofTrack: 0.91, zoom: 0.84, landed: 0.08 };
+export const switchLens = ({ width, wide }: ReturnType<typeof switchGeometry>) => ({ x: Math.min(LENS.grown, (width * LENS.ofTrack) / wide) - 1, y: LENS.grown - 1 });
 
 /** Points the knob can be pulled past the end of its track. */
 export const OVERPULL = 5;

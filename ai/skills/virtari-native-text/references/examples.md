@@ -67,6 +67,10 @@ All documentation sections importing this package (some demonstrate another pack
 - `native-color-picker/3` — Appearance; source `native/apps/example/src/pages/ColorPickerPage.tsx` lines 44–47.
 - `native-color-picker/4` — From a button; source `native/apps/example/src/pages/ColorPickerPage.tsx` lines 48–57.
 - `native-color-picker/5` — States; source `native/apps/example/src/pages/ColorPickerPage.tsx` lines 58–60.
+- `native-color-ring/1` — Basic; source `native/apps/example/src/pages/ColorRingPage.tsx` lines 18–23.
+- `native-color-ring/2` — Marks; source `native/apps/example/src/pages/ColorRingPage.tsx` lines 24–31.
+- `native-color-ring/3` — Your own middle; source `native/apps/example/src/pages/ColorRingPage.tsx` lines 32–34.
+- `native-color-ring/4` — Disabled; source `native/apps/example/src/pages/ColorRingPage.tsx` lines 35–37.
 - `native-command/1` — Palette; source `native/apps/example/src/pages/CommandPage.tsx` lines 41–53.
 - `native-command/2` — On the page; source `native/apps/example/src/pages/CommandPage.tsx` lines 54–59.
 - `native-command/3` — Loading; source `native/apps/example/src/pages/CommandPage.tsx` lines 60–65.
@@ -227,9 +231,9 @@ All documentation sections importing this package (some demonstrate another pack
 - `native-tabs/6` — Swipe the panel; source `native/apps/example/src/pages/TabsPage.tsx` lines 99–110.
 - `native-tabs/7` — Vertical; source `native/apps/example/src/pages/TabsPage.tsx` lines 112–127.
 - `native-tabs/8` — Without a travelling indicator; source `native/apps/example/src/pages/TabsPage.tsx` lines 129–137.
-- `native-theme-switch/1` — Looks; source `native/apps/example/src/pages/ThemeSwitchPage.tsx` lines 27–36.
-- `native-theme-switch/2` — Sizes; source `native/apps/example/src/pages/ThemeSwitchPage.tsx` lines 37–41.
-- `native-theme-switch/3` — Disabled; source `native/apps/example/src/pages/ThemeSwitchPage.tsx` lines 42–44.
+- `native-theme-switch/1` — Looks; source `native/apps/example/src/pages/ThemeSwitchPage.tsx` lines 28–37.
+- `native-theme-switch/2` — Sizes; source `native/apps/example/src/pages/ThemeSwitchPage.tsx` lines 38–42.
+- `native-theme-switch/3` — Disabled; source `native/apps/example/src/pages/ThemeSwitchPage.tsx` lines 43–45.
 - `native-toast/1` — Types; source `native/apps/example/src/pages/ToastPage.tsx` lines 16–24.
 - `native-toast/2` — Actions; source `native/apps/example/src/pages/ToastPage.tsx` lines 25–30.
 - `native-toast/3` — Promise; source `native/apps/example/src/pages/ToastPage.tsx` lines 31–36.

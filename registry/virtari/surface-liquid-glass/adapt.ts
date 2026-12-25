@@ -31,6 +31,33 @@ const smooth = (from: number, to: number, x: number) => {
 const busyOf = (levels: GlassLevels) => smooth(0.1, 0.4, levels.detail)
 
 let reader: CanvasRenderingContext2D | null | undefined
+let printer: CanvasRenderingContext2D | null | undefined
+/**
+ * A number that stands for a picture of the page, read at `PRINT` px across: two pictures with the
+ * same one look the same behind a glass. Null where the picture may not be read.
+ */
+const PRINT = 160
+export function printOf(picture: HTMLCanvasElement): number | null {
+  if (printer === undefined) printer = document.createElement('canvas').getContext('2d', { willReadFrequently: true })
+  if (!printer) return null
+  const scale = Math.min(1, PRINT / Math.max(picture.width, picture.height))
+  const w = Math.max(1, Math.round(picture.width * scale))
+  const h = Math.max(1, Math.round(picture.height * scale))
+  if (printer.canvas.width !== w || printer.canvas.height !== h) {
+    printer.canvas.width = w
+    printer.canvas.height = h
+  } else printer.clearRect(0, 0, w, h)
+  printer.drawImage(picture, 0, 0, w, h)
+  try {
+    const data = new Uint32Array(printer.getImageData(0, 0, w, h).data.buffer)
+    let print = 2166136261
+    for (const pixel of data) print = Math.imul(print ^ pixel, 16777619)
+    return print >>> 0
+  } catch {
+    return null
+  }
+}
+
 /** Reads a box of a picture (px of that picture; `scale`: how many of them make a CSS px) over the colour that shows where it is empty. */
 export function readLevels(picture: HTMLCanvasElement, box: { x: number; y: number; w: number; h: number }, scale: number, fill: string): GlassLevels | null {
   if (reader === undefined) reader = document.createElement('canvas').getContext('2d', { willReadFrequently: true })

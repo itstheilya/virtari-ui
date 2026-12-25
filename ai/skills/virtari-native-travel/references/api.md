@@ -59,6 +59,8 @@ export interface GlassDropProps {
   /** Share the drop lengthens by with its own speed, as a slider's thumb does. */
   stretch?: SharedValue<number>;
   vertical?: boolean;
+  /** How large the glass shows what lies under it. Below 1 a whole track fits into it, with the page around. */
+  zoom?: number;
 }
 ```
 

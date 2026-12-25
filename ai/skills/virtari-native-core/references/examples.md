@@ -69,6 +69,10 @@ All documentation sections importing this package (some demonstrate another pack
 - `native-color-picker/3` — Appearance; source `native/apps/example/src/pages/ColorPickerPage.tsx` lines 44–47.
 - `native-color-picker/4` — From a button; source `native/apps/example/src/pages/ColorPickerPage.tsx` lines 48–57.
 - `native-color-picker/5` — States; source `native/apps/example/src/pages/ColorPickerPage.tsx` lines 58–60.
+- `native-color-ring/1` — Basic; source `native/apps/example/src/pages/ColorRingPage.tsx` lines 18–23.
+- `native-color-ring/2` — Marks; source `native/apps/example/src/pages/ColorRingPage.tsx` lines 24–31.
+- `native-color-ring/3` — Your own middle; source `native/apps/example/src/pages/ColorRingPage.tsx` lines 32–34.
+- `native-color-ring/4` — Disabled; source `native/apps/example/src/pages/ColorRingPage.tsx` lines 35–37.
 - `native-copy-button/1` — On a value; source `native/apps/example/src/pages/CopyButtonPage.tsx` lines 12–17.
 - `native-copy-button/2` — Variants; source `native/apps/example/src/pages/CopyButtonPage.tsx` lines 18–20.
 - `native-copy-button/3` — Sizes; source `native/apps/example/src/pages/CopyButtonPage.tsx` lines 21–24.
@@ -254,9 +258,9 @@ All documentation sections importing this package (some demonstrate another pack
 - `native-textarea/3` — Sizes; source `native/apps/example/src/pages/TextareaPage.tsx` lines 22–28.
 - `native-textarea/4` — States; source `native/apps/example/src/pages/TextareaPage.tsx` lines 29–35.
 - `native-textarea/5` — TextareaField; source `native/apps/example/src/pages/TextareaPage.tsx` lines 36–47.
-- `native-theme-switch/1` — Looks; source `native/apps/example/src/pages/ThemeSwitchPage.tsx` lines 27–36.
-- `native-theme-switch/2` — Sizes; source `native/apps/example/src/pages/ThemeSwitchPage.tsx` lines 37–41.
-- `native-theme-switch/3` — Disabled; source `native/apps/example/src/pages/ThemeSwitchPage.tsx` lines 42–44.
+- `native-theme-switch/1` — Looks; source `native/apps/example/src/pages/ThemeSwitchPage.tsx` lines 28–37.
+- `native-theme-switch/2` — Sizes; source `native/apps/example/src/pages/ThemeSwitchPage.tsx` lines 38–42.
+- `native-theme-switch/3` — Disabled; source `native/apps/example/src/pages/ThemeSwitchPage.tsx` lines 43–45.
 - `native-tooltip/1` — Toolbar; source `native/apps/example/src/pages/TooltipPage.tsx` lines 33–42.
 - `native-tooltip/2` — Sides; source `native/apps/example/src/pages/TooltipPage.tsx` lines 43–45.
 - `native-tooltip/3` — Sizes; source `native/apps/example/src/pages/TooltipPage.tsx` lines 46–48.

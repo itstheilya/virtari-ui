@@ -38,6 +38,7 @@ These paths are relative to the installed skill bundle root. Load the focused sk
 - `virtari-react-code/SKILL.md` — Render inline code, read-only code blocks and controlled CodeMirror editors with Virtari styling.
 - `virtari-react-collapsible/SKILL.md` — Minimal single disclosure with primitive open state, trigger semantics and animated content.
 - `virtari-react-color-picker/SKILL.md` — Solid/gradient color editing with serialization utilities and configurable picker chrome.
+- `virtari-react-color-ring/SKILL.md` — Picks a hue by turning a liquid bead around a ring, by touch, mouse or keyboard.
 - `virtari-react-command/SKILL.md` — cmdk-based searchable command collection with optional controlled dialog and platform-aware shortcut hints.
 - `virtari-react-copy-button/SKILL.md` — Clipboard action with native button semantics, built-in icons and a temporary copied label.
 - `virtari-react-data-table/SKILL.md` — Composable TanStack table with controlled state, server requests, virtualization, editing, filters, alternate views and optional drag-and-drop.
@@ -129,6 +130,7 @@ These paths are relative to the installed skill bundle root. Load the focused sk
 - `virtari-native-collapsible/SKILL.md` — One region that opens and closes in place, with a trigger that announces its state.
 - `virtari-native-color-engine/SKILL.md` — OKLCH color scales, contrast checks and accent suggestions in plain JavaScript, and createBrand, which turns a brand color into theme overrides.
 - `virtari-native-color-picker/SKILL.md` — Color and gradient editor with a draggable area, sliders, value fields and swatches.
+- `virtari-native-color-ring/SKILL.md` — Picks a hue by turning a liquid bead around a ring, with the same motion as on the web.
 - `virtari-native-command/SKILL.md` — Command palette with fuzzy search, groups and keywords, in a bottom sheet or on the page.
 - `virtari-native-copy-button/SKILL.md` — Copies text to the clipboard and shows the result in place.
 - `virtari-native-core/SKILL.md` — Provider, theme hooks, Surface, text plumbing, field context and the portal every overlay uses.
@@ -188,7 +190,7 @@ These paths are relative to the installed skill bundle root. Load the focused sk
 - `virtari-native-tag-input/SKILL.md` — Text field that turns words into removable tags, with paste, validation and spoken feedback.
 - `virtari-native-text/SKILL.md` — Text and Heading with the Virtari type scale, tones and direction-aware alignment.
 - `virtari-native-textarea/SKILL.md` — Multi-line text field that grows with its text between minRows and maxRows.
-- `virtari-native-theme-switch/SKILL.md` — Eight animated switches between the light and the dark theme, with the same drawings as on the web.
+- `virtari-native-theme-switch/SKILL.md` — Nine animated switches between the light and the dark theme, with the same drawings as on the web.
 - `virtari-native-theme-transition/SKILL.md` — Changes the theme of the whole app behind a wave, dripping paint, a ripple, a circle or blinds, or through water that bends the screen, drawn with Skia.
 - `virtari-native-timeline/SKILL.md` — Events in order along a line, vertical or horizontal, with status marks, cards, badges and times.
 - `virtari-native-toast/SKILL.md` — Short messages above the app that can be swiped away, stacked, updated by a promise and answered with an action.

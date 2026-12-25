@@ -1,22 +1,23 @@
 import { createContext, useContext, type ReactNode } from "react";
 import { StyleSheet, View } from "react-native";
-import Animated, { useAnimatedProps, useAnimatedStyle, useDerivedValue } from "react-native-reanimated";
+import Animated, { useAnimatedProps, useAnimatedStyle, useDerivedValue, type SharedValue } from "react-native-reanimated";
 import Svg, { Circle, G, Path, Rect } from "react-native-svg";
 import { useTheme } from "@virtari-packages/native-core";
 import { fadeTo, springTo } from "@virtari-packages/native-utils";
-import { PILL_GAP, SKY, pillPaint, type ThemeSwitchLook } from "./ThemeSwitch.tokens";
+import { Liquid } from "./Liquid";
+import { PILL_GAP, SKY, pillPaint, type ThemeSwitchLook, type ThemeSwitchWords } from "./ThemeSwitch.tokens";
 
 /* Each drawing is a stack of still pictures. Only the views around them move, so
    nothing is drawn again while it animates, except the bite out of a moon. */
 
-export interface Scene { dark: boolean; reduced: boolean; width: number; height: number; ink: string }
+export interface Scene { dark: boolean; reduced: boolean; width: number; height: number; ink: string; /** Where a finger or a spring of its own has the drawing, 0 light and 1 dark. */ at?: SharedValue<number> }
 export const SceneContext = createContext<Scene>({ dark: false, reduced: true, width: 0, height: 0, ink: "transparent" });
 
 type Spring = "glide" | "gel" | "slide";
 /** 0 in light and 1 in dark, on a spring. */
-function useTurn(spring: Spring) {
-  const { dark, reduced } = useContext(SceneContext);
-  return useDerivedValue(() => springTo(dark ? 1 : 0, spring, reduced));
+export function useTurn(spring: Spring) {
+  const { dark, reduced, at } = useContext(SceneContext);
+  return useDerivedValue(() => (at ? at.value : springTo(dark ? 1 : 0, spring, reduced)));
 }
 
 interface Pose { x?: number; y?: number; scale?: number; rotate?: number; opacity?: number }
@@ -36,7 +37,8 @@ function Layer({ grid, light = {}, dark = {}, spring = "glide", around, children
   const scene = useContext(SceneContext);
   const unit = scene.height / grid[1];
   const at = useTurn(spring);
-  const shown = useDerivedValue(() => fadeTo((scene.dark ? dark.opacity : light.opacity) ?? 1, "slow", "out", scene.reduced));
+  const hold = scene.at, from = light.opacity ?? 1, to = dark.opacity ?? 1;
+  const shown = useDerivedValue(() => (hold ? from + (to - from) * Math.min(1, Math.max(0, hold.value * 1.7)) : fadeTo((scene.dark ? dark.opacity : light.opacity) ?? 1, "slow", "out", scene.reduced)));
   const style = useAnimatedStyle(() => {
     const mix = (a = 0, b = 0) => a + (b - a) * at.value;
     return {
@@ -226,7 +228,7 @@ function Face({ from, children }: { from: number; children: ReactNode }) {
   return <Animated.View style={[StyleSheet.absoluteFill, styles.face, turned]}><Svg width={width} height={height} viewBox="0 0 24 24" style={styles.open}>{children}</Svg></Animated.View>;
 }
 
-export const LOOKS: Record<ThemeSwitchLook, () => ReactNode> = { sky: Sky, pill: Pill, dial: Dial, morph: Morph, eclipse: Eclipse, horizon: Horizon, bulb: Bulb, coin: Coin };
+export const LOOKS: Record<ThemeSwitchLook, (props: { words: ThemeSwitchWords }) => ReactNode> = { sky: Sky, pill: Pill, dial: Dial, morph: Morph, eclipse: Eclipse, horizon: Horizon, bulb: Bulb, coin: Coin, liquid: ({ words }) => <Liquid words={words}><Morph /></Liquid> };
 
 const styles = StyleSheet.create({
   open: { overflow: "visible" },

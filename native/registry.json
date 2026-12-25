@@ -1001,6 +1001,57 @@
       ]
     },
     {
+      "name": "color-ring",
+      "type": "registry:ui",
+      "title": "Color Ring",
+      "description": "Picks a hue by turning a liquid bead around a ring, with the same motion as on the web.",
+      "registryDependencies": [
+        "@virtari-native/virtari-core",
+        "@virtari-native/virtari-license",
+        "@virtari-native/virtari-utils"
+      ],
+      "dependencies": [
+        "react-native-gesture-handler@~3.3.0",
+        "react-native-reanimated@4.7.1",
+        "react-native-svg@15.16.0",
+        "react-native-worklets@0.13.3"
+      ],
+      "docs": "Import from \"./src/virtari/components/color-ring\". The source is yours to edit.",
+      "author": "Virtari",
+      "files": [
+        {
+          "path": "registry/virtari/color-ring/ColorRing.tokens.ts",
+          "type": "registry:file",
+          "target": "~/src/virtari/components/color-ring/ColorRing.tokens.ts"
+        },
+        {
+          "path": "registry/virtari/color-ring/ColorRing.tsx",
+          "type": "registry:file",
+          "target": "~/src/virtari/components/color-ring/ColorRing.tsx"
+        },
+        {
+          "path": "registry/virtari/color-ring/color.ts",
+          "type": "registry:file",
+          "target": "~/src/virtari/components/color-ring/color.ts"
+        },
+        {
+          "path": "registry/virtari/color-ring/drawing.ts",
+          "type": "registry:file",
+          "target": "~/src/virtari/components/color-ring/drawing.ts"
+        },
+        {
+          "path": "registry/virtari/color-ring/index.ts",
+          "type": "registry:file",
+          "target": "~/src/virtari/components/color-ring/index.ts"
+        },
+        {
+          "path": "registry/virtari/color-ring/turn.ts",
+          "type": "registry:file",
+          "target": "~/src/virtari/components/color-ring/turn.ts"
+        }
+      ]
+    },
+    {
       "name": "command",
       "type": "registry:ui",
       "title": "Command",
@@ -4966,20 +5017,28 @@
       "name": "theme-switch",
       "type": "registry:ui",
       "title": "Theme Switch",
-      "description": "Eight animated switches between the light and the dark theme, with the same drawings as on the web.",
+      "description": "Nine animated switches between the light and the dark theme, with the same drawings as on the web.",
       "registryDependencies": [
         "@virtari-native/virtari-core",
         "@virtari-native/virtari-license",
         "@virtari-native/virtari-primitives",
+        "@virtari-native/virtari-travel",
         "@virtari-native/virtari-utils"
       ],
       "dependencies": [
+        "react-native-gesture-handler@~3.3.0",
         "react-native-reanimated@4.7.1",
-        "react-native-svg@15.16.0"
+        "react-native-svg@15.16.0",
+        "react-native-worklets@0.13.3"
       ],
       "docs": "Import from \"./src/virtari/components/theme-switch\". The source is yours to edit.",
       "author": "Virtari",
       "files": [
+        {
+          "path": "registry/virtari/theme-switch/Liquid.tsx",
+          "type": "registry:file",
+          "target": "~/src/virtari/components/theme-switch/Liquid.tsx"
+        },
         {
           "path": "registry/virtari/theme-switch/ThemeSwitch.tokens.ts",
           "type": "registry:file",
@@ -5432,6 +5491,7 @@
         "@virtari-native/code",
         "@virtari-native/collapsible",
         "@virtari-native/color-picker",
+        "@virtari-native/color-ring",
         "@virtari-native/command",
         "@virtari-native/copy-button",
         "@virtari-native/data-table",

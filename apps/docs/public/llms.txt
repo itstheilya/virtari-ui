@@ -31,6 +31,7 @@ Repository-generated reference for the current Virtari packages. Read individual
 - [@virtari-packages/react-code](/ai/skills/virtari-react-code/SKILL.md): Render inline code, read-only code blocks and controlled CodeMirror editors with Virtari styling.
 - [@virtari-packages/react-collapsible](/ai/skills/virtari-react-collapsible/SKILL.md): Minimal single disclosure with primitive open state, trigger semantics and animated content.
 - [@virtari-packages/react-color-picker](/ai/skills/virtari-react-color-picker/SKILL.md): Solid/gradient color editing with serialization utilities and configurable picker chrome.
+- [@virtari-packages/react-color-ring](/ai/skills/virtari-react-color-ring/SKILL.md): Picks a hue by turning a liquid bead around a ring, by touch, mouse or keyboard.
 - [@virtari-packages/react-command](/ai/skills/virtari-react-command/SKILL.md): cmdk-based searchable command collection with optional controlled dialog and platform-aware shortcut hints.
 - [@virtari-packages/react-copy-button](/ai/skills/virtari-react-copy-button/SKILL.md): Clipboard action with native button semantics, built-in icons and a temporary copied label.
 - [@virtari-packages/react-data-table](/ai/skills/virtari-react-data-table/SKILL.md): Composable TanStack table with controlled state, server requests, virtualization, editing, filters, alternate views and optional drag-and-drop.
@@ -112,6 +113,7 @@ Repository-generated reference for the current Virtari packages. Read individual
 - [@virtari-packages/native-collapsible](/ai/skills/virtari-native-collapsible/SKILL.md): One region that opens and closes in place, with a trigger that announces its state.
 - [@virtari-packages/native-color-engine](/ai/skills/virtari-native-color-engine/SKILL.md): OKLCH color scales, contrast checks and accent suggestions in plain JavaScript, and createBrand, which turns a brand color into theme overrides.
 - [@virtari-packages/native-color-picker](/ai/skills/virtari-native-color-picker/SKILL.md): Color and gradient editor with a draggable area, sliders, value fields and swatches.
+- [@virtari-packages/native-color-ring](/ai/skills/virtari-native-color-ring/SKILL.md): Picks a hue by turning a liquid bead around a ring, with the same motion as on the web.
 - [@virtari-packages/native-command](/ai/skills/virtari-native-command/SKILL.md): Command palette with fuzzy search, groups and keywords, in a bottom sheet or on the page.
 - [@virtari-packages/native-copy-button](/ai/skills/virtari-native-copy-button/SKILL.md): Copies text to the clipboard and shows the result in place.
 - [@virtari-packages/native-core](/ai/skills/virtari-native-core/SKILL.md): Provider, theme hooks, Surface, text plumbing, field context and the portal every overlay uses.
@@ -171,7 +173,7 @@ Repository-generated reference for the current Virtari packages. Read individual
 - [@virtari-packages/native-tag-input](/ai/skills/virtari-native-tag-input/SKILL.md): Text field that turns words into removable tags, with paste, validation and spoken feedback.
 - [@virtari-packages/native-text](/ai/skills/virtari-native-text/SKILL.md): Text and Heading with the Virtari type scale, tones and direction-aware alignment.
 - [@virtari-packages/native-textarea](/ai/skills/virtari-native-textarea/SKILL.md): Multi-line text field that grows with its text between minRows and maxRows.
-- [@virtari-packages/native-theme-switch](/ai/skills/virtari-native-theme-switch/SKILL.md): Eight animated switches between the light and the dark theme, with the same drawings as on the web.
+- [@virtari-packages/native-theme-switch](/ai/skills/virtari-native-theme-switch/SKILL.md): Nine animated switches between the light and the dark theme, with the same drawings as on the web.
 - [@virtari-packages/native-theme-transition](/ai/skills/virtari-native-theme-transition/SKILL.md): Changes the theme of the whole app behind a wave, dripping paint, a ripple, a circle or blinds, or through water that bends the screen, drawn with Skia.
 - [@virtari-packages/native-timeline](/ai/skills/virtari-native-timeline/SKILL.md): Events in order along a line, vertical or horizontal, with status marks, cards, badges and times.
 - [@virtari-packages/native-toast](/ai/skills/virtari-native-toast/SKILL.md): Short messages above the app that can be swiped away, stacked, updated by a promise and answered with an action.

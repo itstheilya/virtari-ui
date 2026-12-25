@@ -32,6 +32,13 @@ All documentation sections importing this package (some demonstrate another pack
 - `code/10` — Live editor; source `apps/docs/src/pages/CodePage.tsx` lines 406–450.
 - `code/11` — Inline code; source `apps/docs/src/pages/CodePage.tsx` lines 453–463.
 - `code/12` — In context — embedded inside a Card; source `apps/docs/src/pages/CodePage.tsx` lines 466–483.
+- `color-ring/1` — Basic; source `apps/docs/src/pages/ColorRingPage.tsx` lines 20–24.
+- `color-ring/2` — Color value; source `apps/docs/src/pages/ColorRingPage.tsx` lines 26–34.
+- `color-ring/3` — Marks; source `apps/docs/src/pages/ColorRingPage.tsx` lines 36–45.
+- `color-ring/4` — Sizes; source `apps/docs/src/pages/ColorRingPage.tsx` lines 47–53.
+- `color-ring/5` — Your own middle; source `apps/docs/src/pages/ColorRingPage.tsx` lines 55–61.
+- `color-ring/6` — Disabled; source `apps/docs/src/pages/ColorRingPage.tsx` lines 63–67.
+- `color-ring/7` — Usage; source `apps/docs/src/pages/ColorRingPage.tsx` lines 69–89.
 - `heading/1` — Levels; source `apps/docs/src/pages/HeadingPage.tsx` lines 13–24.
 - `heading/2` — Size scale; source `apps/docs/src/pages/HeadingPage.tsx` lines 26–34.
 - `heading/3` — Weights; source `apps/docs/src/pages/HeadingPage.tsx` lines 36–44.

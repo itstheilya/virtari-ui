@@ -31,6 +31,7 @@ class VirtariLiquidGlassModule : Module() {
       Prop("still") { view: VirtariGlassView, value: Boolean? -> view.layer.setStill(value == true) }
       Prop("frost") { view: VirtariGlassView, value: Float? -> view.layer.setFrost(value ?: -1f) }
       Prop("pressed") { view: VirtariGlassView, value: Boolean? -> view.layer.setPressed(value == true) }
+      Prop("zoom") { view: VirtariGlassView, value: Float? -> view.layer.setZoom(value ?: 1.12f) }
       Prop("lift") { view: VirtariGlassView, value: Float? -> view.layer.setLift(value ?: 1f) }
       OnViewDidUpdateProps { view: VirtariGlassView -> view.layer.commit() }
     }

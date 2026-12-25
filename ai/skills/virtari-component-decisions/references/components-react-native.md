@@ -62,6 +62,7 @@ One row per package. Read the package skill for exact exports and props.
 | --- | --- | --- |
 | `virtari-native-checkbox` | `Checkbox`, `CheckboxCard`, `CheckboxField`, `CheckboxGroup`, `PillCheckbox`, `PillCheckboxItem`, `CheckedState`, `ChoiceCard` | Independent choices as bare boxes, labeled rows, cards and pills. |
 | `virtari-native-color-picker` | `ColorPicker`, `ColorFill`, `ColorPickerLabels`, `ColorPickerSwatch`, `ColorStop` | Color and gradient editor with a draggable area, sliders, value fields and swatches. |
+| `virtari-native-color-ring` | `ColorRing` | Picks a hue by turning a liquid bead around a ring, with the same motion as on the web. |
 | `virtari-native-date-picker` | `Calendar`, `RangeCalendar`, `CalendarView`, `CalendarHandle`, `CalendarLabels`, `DateField`, `TimeField`, `TimePickerEditor` | Calendar, range calendar, typed date and time fields, and date pickers that open in a bottom sheet, in any calendar system of @internationalized/date. |
 | `virtari-native-fieldset` | `Fieldset`, `FieldsetLegend`, `FieldsetDescription`, `Field`, `FieldMessage`, `FieldGrid`, `FieldLabelPlacement`, `FormScopePlaceProvider` | Field wires a label, helper text, error and counter to the control inside it; Fieldset groups fields under a legend. |
 | `virtari-native-file-upload` | `FileUploadErrors`, `FileUploadInput`, `FileUploadItem`, `FileUploadList`, `FileUploadPreview`, `FileUploadRoot`, `FileUploadTrigger`, `FileAccept` | File picking with limits, validation messages and a list with thumbnails, progress, retry and remove. |
@@ -79,7 +80,7 @@ One row per package. Read the package skill for exact exports and props.
 | `virtari-native-switch` | `Switch` | An on or off setting that takes effect at once, tapped or dragged. |
 | `virtari-native-tag-input` | `TagInput`, `TagInputLabels`, `TagRejection` | Text field that turns words into removable tags, with paste, validation and spoken feedback. |
 | `virtari-native-textarea` | `Textarea`, `TextareaField` | Multi-line text field that grows with its text between minRows and maxRows. |
-| `virtari-native-theme-switch` | `ThemeSwitch`, `ThemeSwitchLook` | Eight animated switches between the light and the dark theme, with the same drawings as on the web. |
+| `virtari-native-theme-switch` | `ThemeSwitch`, `ThemeSwitchLook`, `ThemeSwitchWords` | Nine animated switches between the light and the dark theme, with the same drawings as on the web. |
 
 ## foundation
 
