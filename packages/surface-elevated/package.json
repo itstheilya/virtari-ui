@@ -1,6 +1,6 @@
 {
   "name": "@virtari-packages/surface-elevated",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "The elevated surface mode for Virtari: separate surfaces by a shadow. Install only the modes an application uses.",
   "license": "MIT",
   "author": "Virtari",

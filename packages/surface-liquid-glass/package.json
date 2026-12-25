@@ -1,6 +1,6 @@
 {
   "name": "@virtari-packages/surface-liquid-glass",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "The liquid-glass surface mode for Virtari: draw surfaces and controls as liquid glass. Install only the modes an application uses.",
   "license": "MIT",
   "author": "Virtari",

@@ -1,6 +1,6 @@
 {
   "name": "@virtari-packages/react-wave",
-  "version": "0.0.0",
+  "version": "0.1.0",
   "description": "Virtari wave: a wave of color that carries a theme, a changing box or a confirmation, and bends what it passes.",
   "license": "MIT",
   "author": "Virtari",

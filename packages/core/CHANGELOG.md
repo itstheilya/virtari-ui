@@ -1,5 +1,49 @@
 # @virtari-packages/core
 
+## 0.4.0
+
+### Minor Changes
+
+- f2badbc: Add static package code rendering, accessible clipboard feedback and shared rendered-field metadata. Improve semantic text contrast, control composition, native form reset, keyboard behavior, nested surfaces and containment in reviewed packages.
+
+  Center control text with shared browser font metrics and separate icon/text slots; preserve ordinary line-box fallback where text-box trimming is unsupported.
+
+### Patch Changes
+
+- aeb16a1: Unify field and container appearance through bordered, tonal and elevated surface roles. Preserve semantic focus and invalid cues and stable control geometry. Add smart ScrollArea visibility and viewport access, quiet native desktop scrollbars, mode-aware nested card radii and tones, and flex-gap Stack spacing.
+- e6aa726: Fix defects found in a full review (forms, overlays, data table, date picker, navigation, editors and color parsing), add spring-based motion, and add the `virtari check` design rules.
+
+  Keyboard focus is a solid outline again, with the soft halo kept as decoration. Small controls get larger touch targets, autoplaying carousels and marquees get a pause button (`pauseLabel`, `playLabel`, `marqueePauseLabel`, `marqueePlayLabel`), toasts with actions stay for 10 seconds, and fields, menus and navigation use the color roles of the active surface mode.
+
+- 9b5353a: Establish the Virtari design language with tonal surface roles, purpose-based shape and spacing tokens, and consistent control typography. Remove global optical nudges, allow enlarged text to fit, and standardize logical icon slots across form controls. Existing component APIs and theme modes remain available; defaults intentionally change visually. InputIcon gains an optional logical side.
+- Updated dependencies [4ec22f1]
+- Updated dependencies [c2f01f0]
+- Updated dependencies [aeb16a1]
+- Updated dependencies [d6baaae]
+- Updated dependencies [55a26b0]
+- Updated dependencies [5c080c2]
+- Updated dependencies [2030b9d]
+- Updated dependencies [5914a38]
+- Updated dependencies [84b707a]
+- Updated dependencies [f2badbc]
+- Updated dependencies [476658e]
+- Updated dependencies [aa2600f]
+- Updated dependencies [809f4b4]
+- Updated dependencies [0c1908a]
+- Updated dependencies [e6aa726]
+- Updated dependencies [9de190c]
+- Updated dependencies [1c6c565]
+- Updated dependencies [16a1ed7]
+- Updated dependencies [26c4dc7]
+- Updated dependencies [e617764]
+- Updated dependencies [800f0f5]
+- Updated dependencies [8b9ba15]
+- Updated dependencies [1a14d0a]
+- Updated dependencies [655bc97]
+- Updated dependencies [d7df0c9]
+- Updated dependencies [9b5353a]
+  - @virtari-packages/tokens@0.7.0
+
 ## 0.3.5
 
 ### Patch Changes
@@ -14,6 +58,7 @@
 - 374334c: Fix the token foundations: undefined names, dark-mode contrast, and the missing interior-spacing and radius-composition tiers.
 
   **Contrast (behavioural — colours change)**
+
   - `--vds-color-on-warning` was `neutral-12`, which is dark ink in light mode and near-white in dark. Every warning solid rendered white-on-amber at 2.19:1 as soon as the theme flipped. It now points at `--vds-color-black`, which is mode-independent like amber itself: 7.78:1 in both modes.
   - Dark-mode `{primary,success,info,danger,accent}-9` carried white text at 3.27–4.01:1. Lightness lowered to the highest value on the scale's grid that still clears 4.5:1, with hue and chroma held exactly: primary `0.610→0.575`, success `0.610→0.545`, danger `0.620→0.585`, info `0.620→0.555`, accent `0.665→0.580`. `warning-9` is unchanged — it carries black ink.
   - `--vds-color-text-placeholder` moves from `neutral-9` (4.11:1 light / 3.57:1 dark) to `neutral-11` (7.77:1 / 7.60:1).
@@ -21,6 +66,7 @@
   - `color-scheme` on bare `:root` narrows from `light dark` to `light`. Nothing in the system implements `prefers-color-scheme`, so the wider value made the browser darken the surfaces it owns — scrollbars, form controls, autofill, `<select>` popups — while every token stayed light. `[data-theme="dark"]` still declares `dark`.
 
   **New tokens**
+
   - `colors/aliases.css` defines the ~40 names components were already typing but that resolved to nothing, so those `var()` lookups stopped falling through to hardcoded hex: bare intent names (`--vds-color-primary`), the `*-emphasis` / `*-on-emphasis` / `*-muted` / `*-muted-text` / `*-subtle` families, `--vds-color-neutral-solid` / `-bg`, the `overlay*` spelling of `scrim*`, and the `sky-11` / `emerald-11` / `violet-11` syntax-highlight hues used by `react-editor`.
   - `--vds-color-border-interactive` (`neutral-9`) — the first neutral step that clears WCAG 1.4.11's 3:1 for the boundary of an operable control. `--vds-color-border` is a divider weight (1.73:1) and was being used for both.
   - `--vds-opacity-disabled` — one disabled opacity, replacing eight ad-hoc values.
@@ -29,10 +75,12 @@
   - `--vds-surface-width-{xs,sm,md,lg,xl,2xl}` in `sizing.css` — overlay widths. Dialogs had been sized with `--vds-space-*`, which couples every overlay's width to the spacing ramp.
 
   **Radius**
+
   - `--vds-radius-0` was unitless `0`, which is a `<number>`, not a `<length>` — so any `calc()` subtracting a length from it was invalid and dropped the whole declaration. Now `0px`.
   - New `radii/nesting.css` adds the concentricity channel: a container opts in with `data-radius-host` and publishes `--vds-radius-host-r/-b/-p`; its direct children read `--vds-radius-inset` or `--vds-radius-flush`. Registered with `inherits: false` so it reaches exactly one level. Infrastructure — no component is migrated onto it yet.
 
   **core**
+
   - `*::-webkit-scrollbar-thumb` hardcoded `border-radius: 999px`, bypassing `--vds-radius-scrollbar-thumb`, which exists specifically to stop an 8px-thick thumb from rendering as a capsule. It now uses the token.
   - The `:focus-visible` ring reads `--vds-focus-ring-width` / `-offset` instead of `2px` literals.
 
