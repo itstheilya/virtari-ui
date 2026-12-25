@@ -55,6 +55,7 @@
     /* Typography */
     --tabs-trigger-font-family: var(--vds-font-sans, ui-sans-serif, system-ui, sans-serif);
     --tabs-trigger-font-size: var(--vds-text-sm, 0.875rem);
+    --tabs-trigger-icon-size: var(--vds-icon-beside-sm, 1.25rem);
     --tabs-trigger-font-weight: var(--vds-font-weight-medium, 500);
     --tabs-trigger-line-height: var(--vds-control-line-height, 1);
 
@@ -313,18 +314,21 @@
     --tabs-trigger-padding-inline: var(--vds-space-2, 0.5rem);
     --tabs-trigger-gap: var(--vds-space-1, 0.25rem);
     --tabs-trigger-font-size: var(--vds-text-xs, 0.75rem);
+    --tabs-trigger-icon-size: var(--vds-icon-beside-xs, 1rem);
   }
   .vds-tabs-list[data-size="xs"] .vds-tabs-trigger {
     --tabs-trigger-height: var(--vds-size-xs, 1.75rem);
     --tabs-trigger-padding-inline: var(--vds-space-2-5, 0.625rem);
     --tabs-trigger-gap: var(--vds-space-1, 0.25rem);
     --tabs-trigger-font-size: var(--vds-text-xs, 0.75rem);
+    --tabs-trigger-icon-size: var(--vds-icon-beside-xs, 1rem);
   }
   .vds-tabs-list[data-size="sm"] .vds-tabs-trigger {
     --tabs-trigger-height: var(--vds-size-sm, 2rem);
     --tabs-trigger-padding-inline: var(--vds-space-3, 0.75rem);
     --tabs-trigger-gap: var(--vds-space-1-5, 0.375rem);
     --tabs-trigger-font-size: var(--vds-text-sm, 0.875rem);
+    --tabs-trigger-icon-size: var(--vds-icon-beside-sm, 1.25rem);
   }
   /* md — default. The base .vds-tabs-trigger block above *is* the md step, so
      restating it here would only add a higher-specificity copy that consumer
@@ -336,23 +340,27 @@
     --tabs-trigger-padding-inline: var(--vds-space-5, 1.25rem);
     --tabs-trigger-gap: var(--vds-space-2, 0.5rem);
     --tabs-trigger-font-size: var(--vds-text-base, 1rem);
+    --tabs-trigger-icon-size: var(--vds-icon-beside-base, 1.375rem);
   }
   .vds-tabs-list[data-size="xl"] .vds-tabs-trigger {
     --tabs-trigger-height: var(--vds-size-xl, 2.75rem);
     --tabs-trigger-padding-inline: var(--vds-space-6, 1.5rem);
     --tabs-trigger-gap: var(--vds-space-2, 0.5rem);
     --tabs-trigger-font-size: var(--vds-text-base, 1rem);
+    --tabs-trigger-icon-size: var(--vds-icon-beside-base, 1.375rem);
   }
   .vds-tabs-list[data-size="2xl"] .vds-tabs-trigger {
     --tabs-trigger-height: var(--vds-size-2xl, 3.25rem);
     --tabs-trigger-padding-inline: var(--vds-space-7, 1.75rem);
     --tabs-trigger-gap: var(--vds-space-2-5, 0.625rem);
     --tabs-trigger-font-size: var(--vds-text-lg, 1.125rem);
+    --tabs-trigger-icon-size: var(--vds-icon-beside-lg, 1.5rem);
   }
   .vds-tabs-list[data-size="3xl"] .vds-tabs-trigger {
     --tabs-trigger-height: var(--vds-size-3xl, 4rem);
     --tabs-trigger-padding-inline: var(--vds-space-8, 2rem);
     --tabs-trigger-gap: var(--vds-space-3, 0.75rem);
     --tabs-trigger-font-size: var(--vds-text-xl, 1.25rem);
+    --tabs-trigger-icon-size: var(--vds-icon-beside-xl, 1.75rem);
   }
 }

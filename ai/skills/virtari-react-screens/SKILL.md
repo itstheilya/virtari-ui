@@ -58,6 +58,7 @@ These files pass `virtari check` and type-check against the packages. Copy the s
 - **Sidebar on desktop, drawer on phones.** The sidebar is hidden below 768px with a media query and the same navigation component renders inside a `Drawer`.
 - **Trend that does not rely on color.** An icon and the words "Up" or "Down" next to the number; `tone` follows good or bad, not up or down.
 - **Icon-only button.** `iconOnly` with an `aria-label`.
+- **Icon beside text.** `<Heading leftSection={<IconUsers />}>`, `<Text leftSection={<IconCheck />}>`, `<Button leftSection={<IconPlus />}>`, `<InputField leftSection={<IconSearch />}>`. The icon never has a `size`: the text decides it (12px text takes 16, 14 takes 20, 16 takes 22, 18 takes 24, 20 takes 28, 24 takes 32).
 - **Highlighted card.** A border color role on the card. Not a shadow, a scale or a tinted fill.
 
 ## When the layout fights back

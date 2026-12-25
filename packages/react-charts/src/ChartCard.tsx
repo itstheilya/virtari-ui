@@ -63,7 +63,7 @@ export function ChartCard({
                   setView(view === "chart" ? "table" : "chart");
                 }}
               >
-                {view === "chart" ? <IconTable size={16} aria-hidden="true" /> : <IconChartHistogram size={16} aria-hidden="true" />}
+                {view === "chart" ? <IconTable aria-hidden="true" /> : <IconChartHistogram aria-hidden="true" />}
               </Button>
             )}
           </div>

@@ -53,7 +53,7 @@ export function ChartDay() {
       <div className="sec-head">
         <div><h2 id="charts-title">{say("Point at an hour. Three charts answer.", "روی یک ساعت بروید. سه نمودار پاسخ می‌دهند.")}</h2>
           <p>{say("One day in a café, drawn with Virtari charts.", "یک روز در یک کافه، با نمودارهای ویرتاری.")}</p></div>
-        <Button asChild variant="soft" rightSection={<IconChevronRight className="docs-directional-icon" size={16} />}><a href={href("charts")}>{say("All charts", "همهٔ نمودارها")}</a></Button>
+        <Button asChild variant="soft" rightSection={<IconChevronRight className="docs-directional-icon" />}><a href={href("charts")}>{say("All charts", "همهٔ نمودارها")}</a></Button>
       </div>
       <div className="charts-grid">
         <Day onHour={onHour} />

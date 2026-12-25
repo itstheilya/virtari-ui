@@ -379,7 +379,7 @@ export function IconProvider({ children, size, color, stroke }: IconDefaults & {
 
 export interface IconProps {
   icon: IconComponent;
-  /** Inside a control it follows the control's size. */
+  /** Only for an icon that stands alone. A control, such as a button, a tab or a chip, sizes its own icons and ignores this. */
   size?: IconSize;
   /** Inside a control it follows the label. */
   color?: IconColor;
@@ -408,7 +408,7 @@ export function Icon({ icon: Glyph, size, color, stroke, label, directional = fa
   const theme = useTheme();
   const defaults = useIconDefaults();
   const content = useContentStyle();
-  const chosen = size ?? defaults.size ?? content.iconSize ?? "md";
+  const chosen = (content.ownsIcons ? content.iconSize : undefined) ?? size ?? defaults.size ?? content.iconSize ?? "md";
   const mirrored = useDirection() === "rtl" && directional;
   const px = typeof chosen === "number" ? chosen : SIZES[chosen];
   return (
@@ -421,7 +421,7 @@ export function Icon({ icon: Glyph, size, color, stroke, label, directional = fa
       importantForAccessibility={label ? "yes" : "no-hide-descendants"}
       style={[{ width: px, height: px, flexShrink: 0 }, mirrored ? { transform: [{ scaleX: -1 }] } : null, style]}
     >
-      <Glyph size={px} color={ink(theme, color ?? defaults.color, content.color)} strokeWidth={stroke ?? defaults.stroke ?? 1.5} />
+      <Glyph size={px} color={ink(theme, color ?? defaults.color, content.color)} strokeWidth={stroke ?? defaults.stroke ?? (content.ownsIcons ? 1.75 : 1.5)} />
     </View>
   );
 }

@@ -121,11 +121,26 @@
     color: var(--select-trigger-icon-color);
     opacity: var(--select-trigger-icon-opacity);
     flex: none;
-    inline-size: 0.875rem;
+    inline-size: var(--select-trigger-icon-size);
     justify-content: center;
     transition:
       transform var(--vds-spring-slide-duration, 330ms) var(--vds-spring-slide, ease-out),
       opacity var(--select-trigger-transition-duration) var(--select-trigger-transition-easing);
+  }
+
+  .vds-select-icon > svg {
+    inline-size: 100%;
+    block-size: auto;
+  }
+
+  /* The control sizes its icons, also an `Icon` with a size of its own, so an
+     icon always fits the text beside it. */
+  .vds-select-item > span:not(.vds-select-item-indicator),
+  .vds-select-trigger-value { --vds-icon-stroke: var(--vds-icon-beside-stroke, 1.75); }
+  .vds-select-item > span:not(.vds-select-item-indicator) > svg,
+  .vds-select-trigger .vds-select-trigger-value :is(svg, span > svg) {
+    inline-size: var(--select-value-icon-size);
+    block-size: var(--select-value-icon-size);
   }
 
   .vds-select-trigger[data-state="open"] .vds-select-icon {
@@ -170,8 +185,8 @@
   }
 
   .vds-select-clear > svg {
-    inline-size: 0.625rem;
-    block-size: 0.625rem;
+    inline-size: var(--select-trigger-icon-size);
+    block-size: var(--select-trigger-icon-size);
   }
 
   /* ── Spinner (loading) ── */
@@ -179,8 +194,8 @@
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    inline-size: 0.875rem;
-    block-size: 0.875rem;
+    inline-size: var(--select-trigger-icon-size);
+    block-size: var(--select-trigger-icon-size);
     color: var(--select-trigger-icon-color);
     opacity: var(--select-trigger-icon-opacity);
     flex: none;

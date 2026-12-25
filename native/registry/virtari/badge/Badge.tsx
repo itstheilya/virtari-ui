@@ -97,7 +97,7 @@ export function Badge({
             backgroundColor: pressed || hovered ? withAlpha(badgePaint(theme, color, variant, false).ink, 0.16) : "transparent",
           })}
         >
-          <Icon icon={IconX} size={metrics.icon} stroke={2.5} />
+          <ContentStyleContext.Provider value={{ color: badgePaint(theme, color, variant, false).ink }}><Icon icon={IconX} size={metrics.icon - 2} stroke={2.5} /></ContentStyleContext.Provider>
         </Pressable>
       ) : rightSection}
     </Label>
@@ -134,7 +134,7 @@ const removeKeys = (remove: () => void): object | null => (Platform.OS !== "web"
 function Label({ color, size, children }: { color: string; size: BadgeSize; children: ReactNode }) {
   const theme = useTheme();
   const { text, icon } = BADGE_SIZES[size];
-  const value = useMemo(() => ({ color, iconSize: icon, text: theme.type(text, "medium") }), [color, icon, text, theme]);
+  const value = useMemo(() => ({ color, iconSize: icon, ownsIcons: true, text: theme.type(text, "medium") }), [color, icon, text, theme]);
   return <ContentStyleContext.Provider value={value}>{children}</ContentStyleContext.Provider>;
 }
 

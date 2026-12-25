@@ -6,14 +6,14 @@ export type ButtonVariant = "solid" | "outline" | "ghost" | "soft" | "link";
 export type ButtonSize = ControlSize;
 
 export const BUTTON_SIZES: Record<ButtonSize, { padding: keyof Theme["space"]; text: TextSize; gap: number; icon: number }> = {
-  "2xs": { padding: 2, text: "xs", gap: 4, icon: 14 },
-  xs: { padding: 2.5, text: "xs", gap: 4, icon: 14 },
-  sm: { padding: 3, text: "sm", gap: 8, icon: 16 },
+  "2xs": { padding: 2, text: "xs", gap: 4, icon: 16 },
+  xs: { padding: 2.5, text: "xs", gap: 4, icon: 16 },
+  sm: { padding: 3, text: "sm", gap: 8, icon: 20 },
   md: { padding: 4, text: "sm", gap: 8, icon: 20 },
-  lg: { padding: 5, text: "base", gap: 8, icon: 20 },
-  xl: { padding: 6, text: "base", gap: 8, icon: 20 },
-  "2xl": { padding: 7, text: "lg", gap: 12, icon: 22 },
-  "3xl": { padding: 8, text: "xl", gap: 12, icon: 24 },
+  lg: { padding: 5, text: "base", gap: 8, icon: 22 },
+  xl: { padding: 6, text: "base", gap: 8, icon: 22 },
+  "2xl": { padding: 7, text: "lg", gap: 12, icon: 24 },
+  "3xl": { padding: 8, text: "xl", gap: 12, icon: 28 },
 };
 
 interface Palette { solid: string; solidActive: string; onSolid: string; tint: string; tintActive: string; text: string; border: string }

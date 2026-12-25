@@ -4,13 +4,13 @@ export type ToggleVariant = "default" | "outline";
 export type ToggleSize = Exclude<ControlSize, "3xl">;
 
 export const TOGGLE_SIZES: Record<ToggleSize, { padding: keyof Theme["space"]; text: TextSize; gap: number; icon: number }> = {
-  "2xs": { padding: 2, text: "xs", gap: 4, icon: 14 },
-  xs: { padding: 2, text: "xs", gap: 4, icon: 14 },
-  sm: { padding: 2.5, text: "sm", gap: 8, icon: 16 },
+  "2xs": { padding: 2, text: "xs", gap: 4, icon: 16 },
+  xs: { padding: 2, text: "xs", gap: 4, icon: 16 },
+  sm: { padding: 2.5, text: "sm", gap: 8, icon: 20 },
   md: { padding: 3, text: "sm", gap: 8, icon: 20 },
-  lg: { padding: 4, text: "base", gap: 8, icon: 20 },
-  xl: { padding: 5, text: "lg", gap: 8, icon: 20 },
-  "2xl": { padding: 6, text: "xl", gap: 12, icon: 24 },
+  lg: { padding: 4, text: "base", gap: 8, icon: 22 },
+  xl: { padding: 5, text: "lg", gap: 8, icon: 24 },
+  "2xl": { padding: 6, text: "xl", gap: 12, icon: 28 },
 };
 
 /** On is a tint and an edge at 3:1, because the tint alone is too faint to tell the state. */

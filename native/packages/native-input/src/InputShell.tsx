@@ -5,7 +5,7 @@ import { ContentStyleContext, ControlGlass, GlassInk, useFieldControl, useGlassT
 import { useFailedCheckShake } from "@virtari-packages/native-fieldset";
 import { Pressable, fieldFrameStyle, useFieldGlass } from "@virtari-packages/native-primitives";
 import type { ViewRef } from "@virtari-packages/native-utils";
-import { INPUT_SIZES, inputFontSize, type InputSize } from "./Input.tokens";
+import { inputFontSize, inputIconSize, type InputSize } from "./Input.tokens";
 
 export interface ShellState {
   size: InputSize;
@@ -50,12 +50,11 @@ export function InputShell({ size, multiline = false, style, frameStyle, childre
   }), [shown.size, shown.invalid, shown.disabled, shown.readOnly, sync]);
   const glass = useFieldGlass(shown.disabled);
   const theme = useGlassTheme(glass);
-  const metrics = INPUT_SIZES[shown.size];
   const content = useMemo(() => ({
     color: shown.disabled ? theme.color.textDisabled : theme.color.textMuted,
-    iconSize: metrics.icon,
+    iconSize: inputIconSize(theme, shown.size),
     text: { ...theme.type(inputFontSize(theme, shown.size)) },
-  }), [theme, shown.disabled, shown.size, metrics]);
+  }), [theme, shown.disabled, shown.size]);
   const shake = useFailedCheckShake(shown.invalid, synced !== null);
   // A field of several lines has its own corner, so a mode with capsule fields keeps it a box.
   const radius = multiline ? theme.radius.textarea : theme.radius.input;

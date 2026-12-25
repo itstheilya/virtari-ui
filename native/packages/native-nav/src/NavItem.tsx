@@ -144,7 +144,7 @@ function Body({ paint, current, children }: { paint: NavPaint; current: boolean;
   const { size, variant } = useNavContext();
   const metrics = NAV_SIZES[size];
   const value = useMemo(() => ({
-    color: paint.ink, iconSize: metrics.icon, text: theme.type(metrics.text, variant === "none" && current ? "bold" : "medium"),
+    color: paint.ink, iconSize: metrics.icon, ownsIcons: true, text: theme.type(metrics.text, variant === "none" && current ? "bold" : "medium"),
   }), [paint.ink, metrics, theme, variant, current]);
   return (
     <PaintContext.Provider value={paint}>

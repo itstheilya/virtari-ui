@@ -227,6 +227,8 @@
 
   .vds-radio-group-error-icon {
     flex-shrink: 0;
+    inline-size: var(--vds-icon-beside-xs, 1rem);
+    block-size: var(--vds-icon-beside-xs, 1rem);
     color: currentColor;
   }
 

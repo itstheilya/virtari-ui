@@ -285,6 +285,17 @@
     color: var(--dialog-title-color);
   }
 
+  /* An icon in the title takes its size from the title. */
+  .vds-dialog-title.vds-dialog-title > svg {
+    --vds-icon-stroke: var(--vds-icon-beside-stroke, 1.75);
+    display: inline-block;
+    inline-size: var(--dialog-title-icon-size);
+    block-size: var(--dialog-title-icon-size);
+    margin-block: min(0px, calc((1lh - var(--dialog-title-icon-size)) / 2));
+    margin-inline-end: 0.25em;
+    vertical-align: calc(0.36em - var(--dialog-title-icon-size) / 2);
+  }
+
   .vds-dialog-description {
     margin: 0;
     font-size: var(--dialog-description-font-size);

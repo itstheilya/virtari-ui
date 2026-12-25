@@ -12,7 +12,7 @@
     --badge-gap: var(--vds-space-1, 0.25rem);
     --badge-border-width: 1px;
     --badge-radius: var(--vds-radius-badge, 9999px);
-    --badge-icon-size: 0.75rem;
+    --badge-icon-size: 0.875rem;
     --badge-dot-size: 0.375rem;
 
     /* ── Typography ── */
@@ -188,7 +188,7 @@
     --badge-padding-inline: var(--vds-space-1-5, 0.375rem);
     --badge-font-size:      0.625rem; /* 10px */
     --badge-gap:            var(--vds-space-1, 0.25rem);
-    --badge-icon-size:      0.625rem;
+    --badge-icon-size:      0.75rem;
     --badge-dot-size:       0.3125rem;
   }
 
@@ -197,7 +197,7 @@
     --badge-padding-inline: var(--vds-space-1-5, 0.375rem);
     --badge-font-size:      var(--vds-text-xs, 0.6875rem);
     --badge-gap:            var(--vds-space-1, 0.25rem);
-    --badge-icon-size:      0.6875rem;
+    --badge-icon-size:      0.875rem;
     --badge-dot-size:       0.3125rem;
   }
 
@@ -208,7 +208,7 @@
     --badge-padding-inline: var(--vds-space-2-5, 0.625rem);
     --badge-font-size:      var(--vds-text-sm, 0.875rem);
     --badge-gap:            var(--vds-space-2, 0.5rem);
-    --badge-icon-size:      0.875rem;
+    --badge-icon-size:      1rem;
     --badge-dot-size:       0.4375rem;
   }
 

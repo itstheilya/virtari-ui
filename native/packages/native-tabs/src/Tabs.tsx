@@ -372,7 +372,7 @@ export function TabsTrigger({ value, disabled: ownDisabled, style, children, onP
   // `travel` is a new object on every render of the list, its functions are not.
   const removeItem = travel?.removeItem;
   useEffect(() => () => { removeItem?.(value); forget(value); }, [removeItem, forget, value]);
-  const content = useMemo(() => ({ color: ink, iconSize: metrics.icon, text: theme.type(metrics.text, "medium") }), [ink, metrics, theme]);
+  const content = useMemo(() => ({ color: ink, iconSize: metrics.icon, ownsIcons: true, text: theme.type(metrics.text, "medium") }), [ink, metrics, theme]);
   const choose = travel ? travel.onItemPress(value) : () => tabs.select(value);
   const measured = travel?.onItemLayout(value, disabled);
 

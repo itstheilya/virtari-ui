@@ -119,6 +119,10 @@ export interface HeadingProps extends React.HTMLAttributes<HTMLHeadingElement> {
   tracking?: HeadingTracking;
   truncate?: boolean;
   wrap?: HeadingWrap;
+  /** An icon before the text. It takes its size from the text, so give it none. */
+  leftSection?: ReactNode;
+  /** An icon after the text. */
+  rightSection?: ReactNode;
   asChild?: boolean;
   ref?: Ref<HTMLHeadingElement>;
 }
@@ -137,11 +141,20 @@ export function Heading({
   tracking,
   truncate = false,
   wrap,
+  leftSection,
+  rightSection,
   asChild = false,
   className,
+  children,
   ref,
   ...props
 }: HeadingProps);
+```
+
+Source: `packages/react-text/src/sections.tsx`
+
+```tsx
+export function withSections(name: string, children: ReactNode, asChild: boolean, left: ReactNode, right: ReactNode): ReactNode;
 ```
 
 Source: `packages/react-text/src/Text.tsx`
@@ -207,6 +220,10 @@ export interface TextProps extends React.HTMLAttributes<HTMLElement> {
   leading?: TextLeading;
   truncate?: boolean;
   wrap?: TextWrap;
+  /** An icon before the text. It takes its size from the text, so give it none. */
+  leftSection?: ReactNode;
+  /** An icon after the text. */
+  rightSection?: ReactNode;
   asChild?: boolean;
   /** Associates `as="label"` with a control id. */
   htmlFor?: string;
@@ -226,8 +243,11 @@ export function Text({
   leading,
   truncate = false,
   wrap,
+  leftSection,
+  rightSection,
   asChild = false,
   className,
+  children,
   ref,
   ...props
 }: TextProps);
@@ -239,6 +259,7 @@ export function Text({
 - `packages/react-text/src/Heading.tokens.css`
 - `packages/react-text/src/Heading.tsx`
 - `packages/react-text/src/index.ts`
+- `packages/react-text/src/sections.tsx`
 - `packages/react-text/src/Text.css`
 - `packages/react-text/src/Text.tokens.css`
 - `packages/react-text/src/Text.tsx`

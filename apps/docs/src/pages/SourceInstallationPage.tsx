@@ -3,6 +3,7 @@ import { Button } from "@virtari-packages/react-button";
 import { CodeBlock, InlineCode } from "@virtari-packages/react-code";
 import { Cluster, Stack } from "@virtari-packages/react-layout";
 import { IconArrowRight, IconCheck } from "@virtari-packages/react-icons";
+import { Text } from "@virtari-packages/react-text";
 import { useTranslation } from "react-i18next";
 import { Section } from "../components";
 
@@ -63,7 +64,7 @@ export function SourceInstallationPage() {
 
     <Section title={text("What is copied", "چه چیزهایی کپی می‌شوند")}>
       <Stack gap="sm">
-        {guarantees.map(item => <Cluster key={item} align="start"><IconCheck aria-hidden="true" size={18}/><span>{item}</span></Cluster>)}
+        {guarantees.map(item => <Text key={item} leftSection={<IconCheck aria-hidden="true"/>}>{item}</Text>)}
       </Stack>
       <CodeBlock renderer="static" language="plaintext" code={"src/virtari/\n├── LICENSE\n├── styles/\n│   ├── index.css\n│   ├── core/\n│   └── tokens/\n├── components/\n│   └── button/\n└── lib/\n\n.agents/skills/\n├── virtari-design-system/\n├── virtari-react-button/\n└── ...\n\nAGENTS.md"} />
       <CodeBlock renderer="static" language="shell" filename={text("Manage AI skills", "مدیریت اسکیل‌های AI")} code={"pnpm dlx virtari@latest skills list\npnpm dlx virtari@latest skills add\npnpm dlx virtari@latest skills sync"} />
@@ -76,8 +77,8 @@ export function SourceInstallationPage() {
 
     <Section title={text("Use the shadcn CLI", "استفاده با CLI خود shadcn")}>
       <p className="docs-prose">{text("The public registry also follows shadcn's GitHub registry protocol. Pinning the release tag keeps installation reproducible.", "رجیستری عمومی با پروتکل GitHub رجیستری shadcn هم سازگار است. پین‌کردن تگ انتشار، نصب را قابل‌بازتولید نگه می‌دارد.")}</p>
-      <CodeBlock renderer="static" language="shell" code="pnpm dlx shadcn@latest add itstheilya/virtari-ui/button#cli-v0.1.9" />
-      <Button asChild variant="soft" rightSection={<IconArrowRight className="docs-directional-icon" size={16}/>}><a href={href("button")}>{text("Open component documentation", "مشاهدهٔ مستندات کامپوننت‌ها")}</a></Button>
+      <CodeBlock renderer="static" language="shell" code="pnpm dlx shadcn@latest add itstheilya/virtari-ui/button#cli-v0.2.0" />
+      <Button asChild variant="soft" rightSection={<IconArrowRight className="docs-directional-icon"/>}><a href={href("button")}>{text("Open component documentation", "مشاهدهٔ مستندات کامپوننت‌ها")}</a></Button>
     </Section>
   </>;
 }

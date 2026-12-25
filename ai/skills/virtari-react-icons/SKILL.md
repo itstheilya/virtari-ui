@@ -19,7 +19,7 @@ Use the existing package and its composition API. Verify the installed version a
 
 ## Integration rules
 
-- Import Icon and a named Tabler component from this package, then pass the component through icon, for example Icon icon={IconSearch}. Use xs/sm/md/lg/xl sizes for shared sizing or a number for an explicit size.
+- Import Icon and a named Tabler component from this package, then pass the component through icon, for example Icon icon={IconSearch}. Give a size (xs/sm/md/lg/xl or a number) only to an icon that stands alone. Beside text, in a control, a field, a Heading, a Text or a Label, leave it out: the component sizes the icon to fit the text.
 - IconProvider supplies size, color and stroke defaults. An explicit Icon prop wins; nested providers replace the context value rather than merging each property with their parent.
 - Use semantic color current/muted/subtle/primary/secondary/success/warning/danger/info. secondary intentionally uses the subtle icon role. Icons inherit currentColor by default.
 - The icons are Tabler Icons by Paweł Kuna (MIT). Credit them as such, never as icons drawn by Virtari, and keep THIRD_PARTY_NOTICES.md in a project that ships them.
@@ -37,6 +37,7 @@ Related package IDs: `react-button`, `react-input`, `react-text`, `tokens`. Disc
 - Never write a raw value: no hex, rgb or named color, and no px, rem or em for spacing, size, radius, shadow, type, z-index or motion (1px and 2px borders excepted). Use `var(--vds-*)` semantic roles, never numbered color steps.
 - Never guess a name. A `--vds-*` token or `vds-u-*` class must exist in the installed source. There are no Tailwind classes, arbitrary values or `hover:` variants.
 - Never write a raw `<button>`, `<input>`, `<select>`, `<textarea>`, `<dialog>`, `<table>` or `<hr>` when the Virtari component exists. Search the target, then `virtari list`, before creating one.
+- Never give an icon beside text a `size`: the component that holds the text sets it. Beside a heading or a line of text, use `leftSection` of `Heading` or `Text`.
 - Never position application content with `absolute` or `fixed`, a negative margin or a `translate` nudge. Lay siblings out with Stack, Cluster, Row or Grid and a gap.
 - Never use `left`/`right` properties, `!important` or `outline: none`. Every control has an accessible name.
 - Done means `virtari check` reports no finding. The lookup tables and every rule are in `virtari-foundation-design-rules`; the shared design contracts are kept once, in the `virtari-design-system` skill, which is installed next to this one; [design contracts](references/design.md) links to them.

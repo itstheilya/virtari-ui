@@ -42,6 +42,7 @@
       sans-serif
     );
     --card-title-font-size: var(--vds-text-lg, 1.125rem);
+    --card-title-icon-size: var(--vds-icon-beside-lg, 1.5rem);
     --card-title-font-weight: var(--vds-font-weight-semibold, 600);
     --card-title-line-height: var(--vds-leading-tight, 1.25);
     --card-description-font-size: var(--vds-text-sm, 0.875rem);
@@ -131,6 +132,7 @@
     --card-section-gap: var(--vds-space-2-5, 0.625rem);
     --card-footer-gap: var(--vds-space-2, 0.5rem);
     --card-title-font-size: var(--vds-text-base, 1rem);
+    --card-title-icon-size: var(--vds-icon-beside-base, 1.375rem);
     --card-description-font-size: var(--vds-text-xs, 0.75rem);
   }
 
@@ -153,6 +155,7 @@
     --card-header-gap: var(--vds-space-2, 0.5rem);
     --card-footer-gap: var(--vds-space-4, 1rem);
     --card-title-font-size: var(--vds-text-xl, 1.25rem);
+    --card-title-icon-size: var(--vds-icon-beside-xl, 1.75rem);
     --card-description-font-size: var(--vds-text-base, 1rem);
   }
 }

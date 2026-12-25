@@ -50,6 +50,7 @@ const SAMPLES = {
   VDN033: { bad: [jsx(UI("Text", "text"), "<Text allowFontScaling={false}>Hi</Text>"), jsx(UI("Text", "text"), "<Text maxFontSizeMultiplier={1.2}>Hi</Text>")], good: [jsx(UI("Text", "text"), "<Text maxFontSizeMultiplier={2.5}>Hi</Text>")] },
   VDN034: { bad: [`${RN("View")}\n${UI("Text", "text")}\nexport const A = () => { const theme = useTheme(); return <View style={{ height: theme.size.sm }}><Text>Hi</Text></View>; };`, `${RN("View")}\n${UI("Text", "text")}\nexport const A = ({ theme }: { theme: Theme }) => <View style={{ height: theme.size.md }}><Text>Hi</Text></View>;`], good: [`${RN("View, ScrollView")}\n${UI("Text", "text")}\nexport const A = ({ theme }: { theme: Theme }) => <><View style={{ minHeight: theme.size.md }}><Text>Hi</Text></View><View style={{ height: "100%" }}><Text>Hi</Text></View><View style={{ height: theme.size.md }}><ScrollView><Text>Hi</Text></ScrollView></View></>;`] },
   VDN035: { bad: ['import { IconCheck } from "@tabler/icons-react-native";\nexport const A = IconCheck;'], good: ['import IconCheck from "@tabler/icons-react-native/IconCheck";\nimport type { Icon } from "@tabler/icons-react-native";\nexport const A = IconCheck;'] },
+  VDN037: { bad: [jsx(`${UI("Heading", "text")}\n${UI("Icon", "icons")}`, '<Heading leftSection={<Icon icon={X} size="md" />}>Team</Heading>'), jsx(`${UI("Button", "button")}\n${UI("Icon", "icons")}`, '<Button leftSection={<Icon icon={X} size="sm" />}>Add</Button>'), jsx(`${UI("Button", "button")}\n${UI("Icon", "icons")}`, '<Button accessibilityLabel="Add"><Icon icon={X} size={16} /></Button>')], good: [jsx(`${UI("Heading", "text")}\n${UI("Icon", "icons")}`, '<Heading leftSection={<Icon icon={X} />}>Team</Heading>'), jsx(`${UI("Button", "button")}\n${UI("Icon", "icons")}`, '<Button leftSection={<Icon icon={X} />}>Add</Button>'), jsx(UI("Icon", "icons"), '<Icon icon={X} size="sm" />')] },
   VDN036: { bad: [jsx(RN("View"), "<View>Hello</View>"), jsx(UI("Surface", "core"), '<Surface>{"Hello"}</Surface>')], good: [jsx(`${RN("View")}\n${UI("Button", "button")}`, "<View>{children}<Button>Save</Button></View>")] },
   VDN090: { bad: ["// virtari-allow VDN021\nexport const a = 1;", "// virtari-allow VDN021: chart cursor follows the finger\nexport const a = 1;", "// virtari-allow VDN021: too short\nexport const a = 1;"], good: ["// The virtari-allow comment is explained in the rules.\nexport const a = 'virtari-allow VDN021';"] },
 };
@@ -92,7 +93,7 @@ export function Screen({ tone, ...props }: { tone: string }) {
         <Image source={{ uri: "https://example.com/a.png", width: 320, height: 200 }} style={{ width: "100%", aspectRatio: 16 / 9 }} />
         <Field label="Name"><Input /></Field>
         <Surface role="surface" radius={theme.radius.card} style={{ padding: theme.spacing.slotGap, borderColor: color.border }}><Text>Hi</Text></Surface>
-        <Button accessibilityLabel="Add" size="lg"><Icon icon={IconPlus} size="sm" color="danger" /></Button>
+        <Button accessibilityLabel="Add" size="lg"><Icon icon={IconPlus} color="danger" /></Button>
       </ScrollView>
       <FlatList data={items} renderItem={({ item }) => <Text>{item}</Text>} ItemSeparatorComponent={() => <View style={styles.line} />} />
     </SafeAreaView>

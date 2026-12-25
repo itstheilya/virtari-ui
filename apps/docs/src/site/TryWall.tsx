@@ -49,7 +49,7 @@ export function TryWall() {
           <h2 id="wall-title">{say("Every one of them is live.", "همه‌شان زنده‌اند.")}</h2>
           <p>{say("Choose what your hand does, then try it.", "بگویید دستتان چه کار می‌کند، بعد امتحان کنید.")}</p>
         </div>
-        <Button asChild variant="soft" rightSection={<IconChevronRight className="docs-directional-icon" size={16} />}><a href={href("components")}>{say(`All ${COMPONENT_COUNT} components`, `هر ${number(COMPONENT_COUNT)} کامپوننت`)}</a></Button>
+        <Button asChild variant="soft" rightSection={<IconChevronRight className="docs-directional-icon" />}><a href={href("components")}>{say(`All ${COMPONENT_COUNT} components`, `هر ${number(COMPONENT_COUNT)} کامپوننت`)}</a></Button>
       </div>
       <div className="panel wall-panel">
         <SegmentedControl className="wall-verbs" size="lg" fullWidth value={verb} onValueChange={setVerb} aria-label={say("What your hand does", "کاری که دست می‌کند")}>

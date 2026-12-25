@@ -108,7 +108,6 @@ export function CheckboxGroup({
         >
           <span className="vds-checkbox-group-error-body">
             <IconAlertCircle
-              size={14}
               stroke={2}
               aria-hidden
               focusable={false}

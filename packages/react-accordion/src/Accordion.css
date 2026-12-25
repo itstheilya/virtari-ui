@@ -69,6 +69,17 @@
     cursor: not-allowed;
   }
 
+  /* An icon in the label takes its size from the label. */
+  .vds-accordion-trigger-label.vds-accordion-trigger-label > svg {
+    --vds-icon-stroke: var(--vds-icon-beside-stroke, 1.75);
+    display: inline-block;
+    inline-size: var(--accordion-label-icon-size);
+    block-size: var(--accordion-label-icon-size);
+    margin-block: min(0px, calc((1lh - var(--accordion-label-icon-size)) / 2));
+    margin-inline-end: 0.25em;
+    vertical-align: calc(0.36em - var(--accordion-label-icon-size) / 2);
+  }
+
   /* ── Icon indicator (generic wrapper) ── */
   .vds-accordion-icon {
     display: inline-flex;
@@ -93,7 +104,8 @@
     transition-timing-function: var(--vds-spring-press, ease-out), var(--accordion-transition-easing);
   }
 
-  .vds-accordion-icon > svg {
+  .vds-accordion-icon.vds-accordion-icon > svg {
+    --vds-icon-stroke: var(--vds-icon-beside-stroke, 1.75);
     inline-size: 100%;
     block-size: 100%;
   }

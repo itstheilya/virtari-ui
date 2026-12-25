@@ -218,7 +218,7 @@ export function Carousel({
         onPress={() => press(step)}
         style={(state) => [{ borderRadius: shape === "square" ? theme.radius.controlAction : theme.radius.full }, filled && !(state.pressed || state.hovered) ? { backgroundColor: theme.color.bg } : null]}
       >
-        {(back ? prevIcon : nextIcon) ?? <Icon icon={glyph} size={metrics.icon} stroke={1.75} directional={!vertical} />}
+        {(back ? prevIcon : nextIcon) ?? <Icon icon={glyph} stroke={1.75} directional={!vertical} />}
       </Button>
     );
   };

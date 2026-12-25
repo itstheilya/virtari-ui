@@ -132,7 +132,6 @@ export function RadioGroup({
         >
           <span className="vds-radio-group-error-body">
             <IconAlertCircle
-              size={14}
               stroke={2}
               aria-hidden
               focusable={false}

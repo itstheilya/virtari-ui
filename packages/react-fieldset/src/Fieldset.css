@@ -33,6 +33,14 @@
     inline-size: max-content;
   }
 
+  /* An icon in the legend takes its size from the legend. */
+  .vds-fieldset-legend.vds-fieldset-legend > svg {
+    --vds-icon-stroke: var(--vds-icon-beside-stroke, 1.75);
+    flex: none;
+    inline-size: var(--vds-icon-beside-sm, 1.25rem);
+    block-size: var(--vds-icon-beside-sm, 1.25rem);
+  }
+
   .vds-fieldset-required {
     color: var(--fieldset-required-color);
     font-size: 0.9em;

@@ -6,14 +6,14 @@ export type TabsSize = ControlSize;
 export type TabsOrientation = "horizontal" | "vertical";
 
 export const TABS_SIZES: Record<TabsSize, { padding: keyof Theme["space"]; text: TextSize; gap: number; icon: number }> = {
-  "2xs": { padding: 2, text: "xs", gap: 4, icon: 14 },
-  xs: { padding: 2.5, text: "xs", gap: 4, icon: 14 },
-  sm: { padding: 3, text: "sm", gap: 6, icon: 16 },
-  md: { padding: 4, text: "sm", gap: 8, icon: 18 },
-  lg: { padding: 5, text: "base", gap: 8, icon: 20 },
-  xl: { padding: 6, text: "base", gap: 8, icon: 20 },
-  "2xl": { padding: 7, text: "lg", gap: 10, icon: 22 },
-  "3xl": { padding: 8, text: "xl", gap: 12, icon: 24 },
+  "2xs": { padding: 2, text: "xs", gap: 4, icon: 16 },
+  xs: { padding: 2.5, text: "xs", gap: 4, icon: 16 },
+  sm: { padding: 3, text: "sm", gap: 6, icon: 20 },
+  md: { padding: 4, text: "sm", gap: 8, icon: 20 },
+  lg: { padding: 5, text: "base", gap: 8, icon: 22 },
+  xl: { padding: 6, text: "base", gap: 8, icon: 22 },
+  "2xl": { padding: 7, text: "lg", gap: 10, icon: 24 },
+  "3xl": { padding: 8, text: "xl", gap: 12, icon: 28 },
 };
 
 /** Thickness of the underline and of the top line. */

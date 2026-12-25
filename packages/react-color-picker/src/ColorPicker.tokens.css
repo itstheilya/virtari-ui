@@ -58,7 +58,7 @@
      * HexField, NumberField, and add/remove buttons share one height. */
     --color-picker-control-height: 1.5rem;
     --color-picker-control-height-lg: 1.75rem;
-    --color-picker-icon-size: 1rem;
+    --color-picker-icon-size: var(--vds-icon-beside-xs, 1rem);
     --color-picker-slider-height: 0.625rem;
     --color-picker-thumb-size: 0.875rem;
     --color-picker-stop-size: 0.875rem;

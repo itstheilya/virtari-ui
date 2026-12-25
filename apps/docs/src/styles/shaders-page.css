@@ -24,16 +24,7 @@
 .shaders-stage-text,
 .shaders-hero-text { max-inline-size: var(--vds-surface-width-md); }
 
-.shaders-verdict {
-  display: grid;
-  grid-template-columns: auto minmax(0, 1fr);
-  align-items: center;
-  gap: var(--vds-gap-icon);
-  flex: 1 1 var(--vds-sidebar-width-md);
-  margin: 0;
-  min-inline-size: 0;
-  color: var(--vds-color-text-muted);
-}
+.shaders-verdict { flex: 1 1 var(--vds-sidebar-width-md); min-inline-size: 0; }
 
 .shaders-controls {
   display: grid;
@@ -87,13 +78,6 @@
   margin: 0;
   padding: 0;
   list-style: none;
-}
-
-.shaders-list > li {
-  display: grid;
-  grid-template-columns: auto minmax(0, 1fr);
-  align-items: center;
-  gap: var(--vds-gap-icon);
 }
 
 .shaders-empty {

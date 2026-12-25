@@ -31,6 +31,7 @@ Render the screen at 375, 768 and 1280 wide, in light and dark, and with `dir="r
 | Does the corner of every nested part follow its container (inner radius = outer radius minus the gap (border plus padding), never below zero)? | the same radius on both levels, a part squarer than the container it sits in, or a card or option drawn as a capsule |
 | Is each color the right role, not just a valid token? | a status color used for decoration, or muted text on a tinted surface |
 | Can every control be reached and operated by keyboard, with a visible focus ring, and does a focused text field show its ink edge without a ring or glow? | a `div` with a click handler, or an outline removed by a parent's `overflow` |
+| Is every icon as large as its text asks for (16 beside 12px text, 20 beside 14, 22 beside 16, 24 beside 18, 28 beside 20, 32 beside 24)? | a `size` on the icon, or an icon placed next to a `Heading` or `Text` instead of in its `leftSection` |
 | Does every control have a visible label or an accessible name? | a placeholder used as a label, or an icon-only button without `aria-label` |
 | Do empty, loading, error and disabled states exist? | only the full state was built |
 | Throw inside a page and open an unknown address. Is the error page as tall as its window or region, in its exact middle, with a way on? | no `ErrorBoundary`, or an `EmptyState` or `Alert` in place of `ErrorPage` |

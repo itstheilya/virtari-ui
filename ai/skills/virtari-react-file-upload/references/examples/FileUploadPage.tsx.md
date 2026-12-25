@@ -201,7 +201,7 @@ function ButtonTriggerDemo() {
           onFilesChange={(fs) => setFile(fs[0] ?? null)}
         >
           <FileUpload.Trigger asChild>
-            <Button variant="outline" size="sm" leftSection={<IconUpload size={16} aria-hidden="true" />}>
+            <Button variant="outline" size="sm" leftSection={<IconUpload aria-hidden="true" />}>
               Choose file
             </Button>
           </FileUpload.Trigger>
@@ -221,7 +221,7 @@ function ButtonTriggerDemo() {
           onFilesChange={setMultiFiles}
         >
           <FileUpload.Trigger asChild>
-            <Button variant="soft" size="sm" leftSection={<IconUpload size={16} aria-hidden="true" />}>
+            <Button variant="soft" size="sm" leftSection={<IconUpload aria-hidden="true" />}>
               Choose images
             </Button>
           </FileUpload.Trigger>
@@ -239,7 +239,7 @@ function ButtonTriggerDemo() {
       <div style={{ display: "flex", alignItems: "center", gap: "var(--vds-space-3, 0.75rem)" }}>
         <FileUpload.Root disabled>
           <FileUpload.Trigger asChild>
-            <Button variant="outline" size="sm" disabled leftSection={<IconUpload size={16} aria-hidden="true" />}>
+            <Button variant="outline" size="sm" disabled leftSection={<IconUpload aria-hidden="true" />}>
               Choose file
             </Button>
           </FileUpload.Trigger>

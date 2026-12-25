@@ -73,7 +73,7 @@
     --combobox-input-gap: var(--vds-space-2);
     --combobox-input-padding-inline: var(--vds-space-2-5);
     --combobox-input-padding-block: var(--vds-space-2);
-    --combobox-input-icon-size: 0.875rem;
+    --combobox-input-icon-size: var(--vds-icon-beside-sm);
     --combobox-input-icon-color: var(--vds-color-text-muted);
     --combobox-input-text-color: var(--vds-color-text);
     --combobox-input-placeholder-color: var(--vds-color-text-placeholder);

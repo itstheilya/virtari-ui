@@ -153,7 +153,7 @@ export function DashboardPage() {
                       aria-label="Open navigation"
                       className="dashboard__menu"
                     >
-                      <Icon icon={IconMenu2} size="sm" />
+                      <Icon icon={IconMenu2} />
                     </Button>
                   </DrawerTrigger>
                   <DrawerContent>
@@ -191,12 +191,12 @@ export function DashboardPage() {
                           {s.value}
                         </Text>
                         <Cluster gap="xs" align="center">
-                          <Icon
-                            icon={s.up ? IconTrendingUp : IconTrendingDown}
-                            size="sm"
-                            color={s.good ? "success" : "danger"}
-                          />
-                          <Text as="span" size="2" tone={s.good ? "success" : "danger"}>
+                          <Text
+                            as="span"
+                            size="2"
+                            tone={s.good ? "success" : "danger"}
+                            leftSection={<Icon icon={s.up ? IconTrendingUp : IconTrendingDown} />}
+                          >
                             {s.up ? "Up" : "Down"} {s.trend}
                           </Text>
                           <Text as="span" size="2" tone="muted">
@@ -213,7 +213,7 @@ export function DashboardPage() {
             <Cluster gap="md" align="center">
               <InputWrapper className="dashboard__search">
                 <InputIcon side="start">
-                  <Icon icon={IconSearch} size="sm" />
+                  <Icon icon={IconSearch} />
                 </InputIcon>
                 <Input
                   type="search"
@@ -237,7 +237,7 @@ export function DashboardPage() {
               </Select>
               <DatePicker aria-label="Order date" />
               <Button variant="outline" iconOnly aria-label="Refresh orders">
-                <Icon icon={IconRefresh} size="sm" />
+                <Icon icon={IconRefresh} />
               </Button>
             </Cluster>
 

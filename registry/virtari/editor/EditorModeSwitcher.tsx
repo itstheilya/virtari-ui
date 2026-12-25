@@ -67,7 +67,7 @@ export function EditorModeSwitcher({
             aria-controls={undefined}
             aria-label={`${label} mode`}
           >
-            <Icon icon={MODE_ICONS[mode]} size="sm" />
+            <Icon icon={MODE_ICONS[mode]} />
             <span>{label}</span>
           </TabsTrigger>
         );

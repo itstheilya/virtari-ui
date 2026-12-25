@@ -47,7 +47,7 @@ export function Chip({
   const paint = useMemo(() => chipPaint(theme, variant, appearance, false, disabled), [theme, variant, appearance, disabled]);
 
   const chip = useMemo(() => ({ size, paint, disabled, interactive, words, setRemove }), [size, paint, disabled, interactive, words, setRemove]);
-  const content = useMemo(() => ({ color: paint.ink, iconSize: metrics.icon, text: theme.type(metrics.text, "medium") }), [paint.ink, metrics, theme]);
+  const content = useMemo(() => ({ color: paint.ink, iconSize: metrics.icon, ownsIcons: true, text: theme.type(metrics.text, "medium") }), [paint.ink, metrics, theme]);
   const body = (
     <ChipContext.Provider value={chip}>
       <ContentStyleContext.Provider value={content}>{controlText(children, { style: styles.label })}</ContentStyleContext.Provider>
@@ -129,7 +129,7 @@ export function ChipIcon({ style, children, ref, ...props }: ChipIconProps) {
   const theme = useTheme();
   const { size, paint } = useChip("ChipIcon");
   const icon = CHIP_SIZES[size].icon;
-  const value = useMemo(() => ({ color: paint.icon, iconSize: icon }), [paint.icon, icon]);
+  const value = useMemo(() => ({ color: paint.icon, iconSize: icon, ownsIcons: true }), [paint.icon, icon]);
   return (
     <View
       aria-hidden
@@ -165,6 +165,7 @@ export function ChipRemove({ onPress, disabled: ownDisabled, accessibilityLabel,
   const theme = useTheme();
   const chip = useChip("ChipRemove");
   const metrics = CHIP_SIZES[chip.size];
+  const cross = useMemo(() => ({ color: chip.paint.ink, iconSize: metrics.cross, ownsIcons: true }), [chip.paint.ink, metrics]);
   const disabled = chip.disabled || !!ownDisabled;
   const label = accessibilityLabel ?? `Remove ${chip.words}`.trim();
   const run = useEvent(() => onPress?.());
@@ -188,7 +189,7 @@ export function ChipRemove({ onPress, disabled: ownDisabled, accessibilityLabel,
         style,
       ]}
     >
-      {children ?? <Icon icon={IconX} size={metrics.cross} stroke={2.5} />}
+      <ContentStyleContext.Provider value={cross}>{children ?? <Icon icon={IconX} stroke={2.5} />}</ContentStyleContext.Provider>
     </Pressable>
   );
 }

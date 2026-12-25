@@ -339,7 +339,7 @@ function TableDimensionStepper({
           onMouseDown={(event) => event.preventDefault()}
           onClick={() => onChange(clampTableDimension(value - 1))}
         >
-          <Icon icon={IconMinus} size="sm" />
+          <Icon icon={IconMinus} />
         </Button>
         <span className="vds-editor-table-builder-stepper-value" aria-live="polite">{value}</span>
         <Button
@@ -353,7 +353,7 @@ function TableDimensionStepper({
           onMouseDown={(event) => event.preventDefault()}
           onClick={() => onChange(clampTableDimension(value + 1))}
         >
-          <Icon icon={IconPlus} size="sm" />
+          <Icon icon={IconPlus} />
         </Button>
       </div>
     </div>
@@ -490,9 +490,9 @@ export function EditorInsertMenu({
             aria-controls={controlsId}
             aria-expanded={open}
             disabled={readOnly}
-            leftSection={<Icon icon={IconPlus} size="sm" />}
+            leftSection={<Icon icon={IconPlus} />}
             rightSection={
-              compact ? undefined : <Icon icon={IconChevronDown} size="xs" />
+              compact ? undefined : <Icon icon={IconChevronDown} />
             }
             onMouseDown={(event) => {
               event.preventDefault();

@@ -301,8 +301,11 @@
     flex-shrink: 0;
   }
 
-  .vds-button-label > svg,
-  .vds-button-section > svg {
+  /* The control sizes its icons, also an `Icon` with a size of its own, so an
+     icon always fits the text beside it. */
+  .vds-button-content { --vds-icon-stroke: var(--vds-icon-beside-stroke, 1.75); }
+  .vds-button :is(.vds-button-label, .vds-button-section) > svg,
+  .vds-button :is(.vds-button-label, .vds-button-section) > span:not([class*="vds-"]) > svg:only-child {
     display: block;
     inline-size: var(--button-icon-size);
     block-size: var(--button-icon-size);

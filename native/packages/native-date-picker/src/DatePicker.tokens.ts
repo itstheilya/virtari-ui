@@ -17,13 +17,13 @@ export const CALENDAR_SIZES: Record<DatePickerSize, { cell: number; text: TextSi
 };
 
 export const FIELD_SIZES: Record<DatePickerSize, { text: TextSize; icon: number }> = {
-  "2xs": { text: "xs", icon: 14 },
-  xs: { text: "xs", icon: 14 },
-  sm: { text: "sm", icon: 16 },
-  md: { text: "base", icon: 20 },
-  lg: { text: "base", icon: 20 },
-  xl: { text: "lg", icon: 22 },
-  "2xl": { text: "lg", icon: 22 },
+  "2xs": { text: "xs", icon: 16 },
+  xs: { text: "xs", icon: 16 },
+  sm: { text: "sm", icon: 20 },
+  md: { text: "base", icon: 22 },
+  lg: { text: "base", icon: 22 },
+  xl: { text: "lg", icon: 24 },
+  "2xl": { text: "lg", icon: 24 },
 };
 
 export const CALENDAR = {

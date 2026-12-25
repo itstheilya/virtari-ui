@@ -155,7 +155,7 @@ export interface InputFieldProps
   clearable?: boolean;
   /** Accessible name of the clear button. Default: "Clear". */
   clearLabel?: string;
-  /** Inside the field before the text: an `InputIcon`. The text makes room for it. */
+  /** Inside the field before the text: an icon without a size, or an `InputIcon`. The text makes room for it. */
   leftSection?: ReactNode;
   showStrengthMeter?: boolean;
   strengthFormatter?: (score: number, value: string) => ReactNode;

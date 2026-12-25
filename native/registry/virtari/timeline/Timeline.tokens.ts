@@ -10,9 +10,9 @@ export type TimelineItemStatus = "complete" | "active" | "pending" | "error" | "
 
 type Step = keyof Theme["space"];
 const SIZES: Record<TimelineSize, { indicator: number; icon: number; title: TextStep; body: TextStep; end: Step }> = {
-  sm: { indicator: 24, icon: 14, title: "1", body: "1", end: 4 },
-  md: { indicator: 32, icon: 16, title: "2", body: "2", end: 6 },
-  lg: { indicator: 40, icon: 20, title: "3", body: "2", end: 8 },
+  sm: { indicator: 24, icon: 16, title: "1", body: "1", end: 4 },
+  md: { indicator: 32, icon: 20, title: "2", body: "2", end: 6 },
+  lg: { indicator: 40, icon: 22, title: "3", body: "2", end: 8 },
 };
 const DENSITY: Record<TimelineDensity, { gap: Step; side: Step; end: Step | null; card: Step }> = {
   compact: { gap: 2, side: 2, end: 4, card: 3 },

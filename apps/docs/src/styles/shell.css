@@ -149,7 +149,7 @@ html, body { margin: 0; background: var(--vds-canvas-bg, var(--vds-color-bg)); }
 .docs-pager a > span { min-inline-size: 0; overflow-wrap: anywhere; }
 .docs-pager a[data-next] { grid-column: 2; justify-content: flex-end; text-align: end; }
 .docs-pager small { display: block; font-size: var(--vds-text-xs); font-weight: var(--vds-font-weight-normal); color: var(--vds-color-text-muted); }
-.docs-pager svg { flex: none; transition: translate var(--vds-transition-base); }
+.docs-pager svg { flex: none; inline-size: var(--vds-icon-beside-base); block-size: var(--vds-icon-beside-base); transition: translate var(--vds-transition-base); }
 .docs-pager a:hover svg { translate: -4px; }
 .docs-pager a[data-next]:hover svg { translate: 4px; }
 /* The arrows are mirrored in right-to-left, so they lean the other way too. */

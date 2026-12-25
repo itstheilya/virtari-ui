@@ -194,6 +194,7 @@
 .settings-row { display: flex; align-items: center; gap: var(--vds-space-3); min-block-size: 60px; padding-inline: var(--vds-space-3); cursor: pointer; }
 .settings-row + .settings-row { border-block-start: 1px solid var(--vds-color-border-muted); }
 .settings-row-icon { display: inline-flex; flex: none; color: var(--vds-color-text-muted); }
+.settings-row-icon svg { inline-size: var(--vds-icon-beside-sm); block-size: var(--vds-icon-beside-sm); }
 .settings-row-text { display: grid; flex: 1; min-inline-size: 0; font-size: var(--vds-text-sm); font-weight: var(--vds-font-weight-medium); line-height: var(--site-leading-tight); }
 .settings-row-text > * { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
 .settings-row-text small { font-size: var(--vds-text-xs); font-weight: var(--vds-font-weight-normal); color: var(--vds-color-text-muted); }

@@ -20,6 +20,8 @@
     /* Typography */
     --select-trigger-font-family: var(--vds-font-sans, ui-sans-serif, system-ui, sans-serif);
     --select-trigger-font-size: var(--vds-text-sm);
+    --select-trigger-icon-size: 1rem;
+    --select-value-icon-size: var(--vds-icon-beside-sm);
     --select-trigger-font-weight: var(--vds-font-weight-normal);
     --select-trigger-line-height: var(--vds-control-line-height, 1.5);
 
@@ -77,6 +79,7 @@
       var(--select-content-radius, var(--vds-radius-select-content, 1.25rem)) - var(--select-content-border-width, 1px) - var(--select-content-padding, var(--vds-space-1))
     );
     --select-item-font-size: var(--vds-text-sm);
+    --select-value-icon-size: var(--vds-icon-beside-sm);
 
     --select-item-bg: transparent;
     --select-item-bg-highlighted: var(--vds-color-neutral-a4, var(--vds-color-bg-muted));
@@ -154,32 +157,44 @@
     --select-trigger-height: var(--vds-size-2xs);
     --select-trigger-padding-inline: var(--vds-space-1-5);
     --select-trigger-font-size: var(--vds-text-xs);
+    --select-trigger-icon-size: 0.875rem;
+    --select-value-icon-size: var(--vds-icon-beside-xs);
   }
   :is(.vds-select-trigger, .vds-select-control)[data-size="xs"] {
     --select-trigger-height: var(--vds-size-xs);
     --select-trigger-padding-inline: var(--vds-space-2);
     --select-trigger-font-size: var(--vds-text-xs);
+    --select-trigger-icon-size: 0.875rem;
+    --select-value-icon-size: var(--vds-icon-beside-xs);
   }
   :is(.vds-select-trigger, .vds-select-control)[data-size="sm"] {
     --select-trigger-height: var(--vds-size-sm);
     --select-trigger-padding-inline: var(--vds-space-2-5);
     --select-trigger-font-size: var(--vds-text-sm);
+    --select-trigger-icon-size: 1rem;
+    --select-value-icon-size: var(--vds-icon-beside-sm);
   }
   /* md uses defaults */
   :is(.vds-select-trigger, .vds-select-control)[data-size="lg"] {
     --select-trigger-height: var(--vds-size-lg);
     --select-trigger-padding-inline: var(--vds-space-4);
     --select-trigger-font-size: var(--vds-text-base);
+    --select-trigger-icon-size: 1.125rem;
+    --select-value-icon-size: var(--vds-icon-beside-base);
   }
   :is(.vds-select-trigger, .vds-select-control)[data-size="xl"] {
     --select-trigger-height: var(--vds-size-xl);
     --select-trigger-padding-inline: var(--vds-space-5);
     --select-trigger-font-size: var(--vds-text-lg);
+    --select-trigger-icon-size: 1.25rem;
+    --select-value-icon-size: var(--vds-icon-beside-lg);
   }
   :is(.vds-select-trigger, .vds-select-control)[data-size="2xl"] {
     --select-trigger-height: var(--vds-size-2xl);
     --select-trigger-padding-inline: var(--vds-space-6);
     --select-trigger-font-size: var(--vds-text-xl);
+    --select-trigger-icon-size: 1.375rem;
+    --select-value-icon-size: var(--vds-icon-beside-xl);
   }
 
   /* Size ramp also affects item padding/text for readability parity */
@@ -187,12 +202,14 @@
   .vds-select-content[data-size="xs"] .vds-select-item {
     --select-item-padding-block: var(--vds-space-1-5);
     --select-item-font-size: var(--vds-text-xs);
+    --select-value-icon-size: var(--vds-icon-beside-xs);
   }
   .vds-select-content[data-size="lg"] .vds-select-item,
   .vds-select-content[data-size="xl"] .vds-select-item,
   .vds-select-content[data-size="2xl"] .vds-select-item {
     --select-item-padding-block: var(--vds-space-2-5);
     --select-item-font-size: var(--vds-text-base);
+    --select-value-icon-size: var(--vds-icon-beside-base);
   }
 
   /* ─────────────────────────────────────────────

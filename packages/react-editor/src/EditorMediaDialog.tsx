@@ -323,31 +323,31 @@ export function EditorMediaDialog({
             >
               {showUpload ? (
                 <TabsTrigger value="upload">
-                  <Icon icon={IconUpload} size="xs" />
+                  <Icon icon={IconUpload} />
                   Upload
                 </TabsTrigger>
               ) : null}
               {kind === "image" ? (
                 <TabsTrigger value="url">
-                  <Icon icon={IconLink} size="xs" />
+                  <Icon icon={IconLink} />
                   URL
                 </TabsTrigger>
               ) : null}
               {kind === "video" ? (
                 <TabsTrigger value="embed">
-                  <Icon icon={IconVideo} size="xs" />
+                  <Icon icon={IconVideo} />
                   Embed
                 </TabsTrigger>
               ) : null}
               {kind === "embed" ? (
                 <TabsTrigger value="embed">
-                  <Icon icon={IconWorld} size="xs" />
+                  <Icon icon={IconWorld} />
                   URL
                 </TabsTrigger>
               ) : null}
               {showCode ? (
                 <TabsTrigger value="code">
-                  <Icon icon={IconCode} size="xs" />
+                  <Icon icon={IconCode} />
                   Code
                 </TabsTrigger>
               ) : null}

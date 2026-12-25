@@ -31,4 +31,11 @@
     white-space: nowrap;
     user-select: none;
   }
+
+  /* A key is a small box, so its icon stays close to the size of a letter. */
+  .vds-kbd.vds-kbd > svg {
+    --vds-icon-stroke: var(--vds-icon-beside-stroke, 1.75);
+    inline-size: 0.875rem;
+    block-size: 0.875rem;
+  }
 }

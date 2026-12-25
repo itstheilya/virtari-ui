@@ -107,9 +107,9 @@ export function GrayShadeMakerPage() {
     <div className="gray-maker-intro">
       <p className="docs-prose">{text("Build a neutral foundation in OKLCH. Start from a tested palette, refine its temperature, then export matching light and dark tokens.", "یک پایهٔ خنثی در OKLCH بسازید. از یک پالت آزموده شروع کنید، دمای آن را تنظیم کنید و توکن‌های هماهنگ روشن و تیره تحویل بگیرید.")}</p>
       <Cluster gap="sm" className="gray-maker-actions">
-        <Button type="button" size="sm" color="contrast" variant="outline" leftSection={<IconRefresh size={16} aria-hidden />} onClick={() => setSettings(DEFAULT_SETTINGS)}>{text("Reset settings", "بازنشانی تنظیمات")}</Button>
-        <Button type="button" size="sm" color="contrast" variant="outline" leftSection={<IconDownload size={16} aria-hidden />} onClick={() => downloadText(serializeCss(light, dark), "virtari-neutral-scale.css", "text/css;charset=utf-8")}>{text("Download CSS", "دریافت CSS")}</Button>
-        <Button type="button" size="sm" leftSection={<IconDownload size={16} aria-hidden />} onClick={() => downloadText(serialize(), "virtari-neutral-scale.json", "application/json;charset=utf-8")}>{text("Download JSON", "دریافت JSON")}</Button>
+        <Button type="button" size="sm" color="contrast" variant="outline" leftSection={<IconRefresh aria-hidden />} onClick={() => setSettings(DEFAULT_SETTINGS)}>{text("Reset settings", "بازنشانی تنظیمات")}</Button>
+        <Button type="button" size="sm" color="contrast" variant="outline" leftSection={<IconDownload aria-hidden />} onClick={() => downloadText(serializeCss(light, dark), "virtari-neutral-scale.css", "text/css;charset=utf-8")}>{text("Download CSS", "دریافت CSS")}</Button>
+        <Button type="button" size="sm" leftSection={<IconDownload aria-hidden />} onClick={() => downloadText(serialize(), "virtari-neutral-scale.json", "application/json;charset=utf-8")}>{text("Download JSON", "دریافت JSON")}</Button>
       </Cluster>
     </div>
 
@@ -117,7 +117,7 @@ export function GrayShadeMakerPage() {
       <div className="gray-maker-section-head"><div><h2 id="gray-maker-presets">{text("Choose a starting palette", "انتخاب پالت پایه")}</h2><p>{text("Each option is a complete 12-step neutral scale, not a single gray.", "هر گزینه یک طیف خنثی کامل ۱۲ مرحله‌ای است، نه یک خاکستری منفرد.")}</p></div></div>
       <div className="gray-maker-presets">{NEUTRAL_PALETTE_PRESETS.map(preset => {
         const preview = generateNeutralScale("light", { hue: preset.hue, chroma: preset.chroma, oled: settings.oled });
-        return <Button key={preset.id} type="button" color="contrast" variant="soft" className="gray-maker-preset" aria-pressed={activePreset === preset.id} onClick={() => update({ hue: preset.hue, chroma: preset.chroma })}><span><strong>{preset.label}</strong><small>{preset.description}</small></span><PaletteStrip scale={preview} label={preset.label} />{activePreset === preset.id && <IconCheck size={17} aria-hidden />}</Button>;
+        return <Button key={preset.id} type="button" color="contrast" variant="soft" className="gray-maker-preset" aria-pressed={activePreset === preset.id} onClick={() => update({ hue: preset.hue, chroma: preset.chroma })}><span><strong>{preset.label}</strong><small>{preset.description}</small></span><PaletteStrip scale={preview} label={preset.label} />{activePreset === preset.id && <IconCheck aria-hidden />}</Button>;
       })}</div>
     </section>
 
@@ -145,7 +145,7 @@ export function GrayShadeMakerPage() {
       </section>
     </div>
 
-    <div className="gray-maker-footer"><div><strong>{text("24 neutral tokens", "۲۴ توکن خنثی")}</strong><span>{text("Light and dark · Virtari JSON and CSS", "روشن و تیره · JSON و CSS ویرتاری")}</span></div><Button type="button" color="contrast" variant="outline" leftSection={<IconCopy size={16} aria-hidden />} onClick={copyPalette}>{text("Copy JSON", "کپی JSON")}</Button></div>
+    <div className="gray-maker-footer"><div><strong>{text("24 neutral tokens", "۲۴ توکن خنثی")}</strong><span>{text("Light and dark · Virtari JSON and CSS", "روشن و تیره · JSON و CSS ویرتاری")}</span></div><Button type="button" color="contrast" variant="outline" leftSection={<IconCopy aria-hidden />} onClick={copyPalette}>{text("Copy JSON", "کپی JSON")}</Button></div>
   </Stack>;
 }
 

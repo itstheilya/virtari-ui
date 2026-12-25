@@ -43,7 +43,7 @@ function FilterChip({
       <button type="button" onClick={() => setOn((v) => !v)} aria-pressed={on}>
         {on && (
           <ChipIcon>
-            <IconCheck size={14} stroke={2.25} />
+            <IconCheck stroke={2.25} />
           </ChipIcon>
         )}
         <ChipLabel>{label}</ChipLabel>
@@ -126,11 +126,11 @@ function TagInput() {
 
 /* ─── Multi-select filter bar — toggleable category chips ─── */
 const CATEGORIES = [
-  { id: "all", label: "All", icon: <IconWorld size={14} /> },
-  { id: "design", label: "Design", icon: <IconPalette size={14} /> },
-  { id: "engineering", label: "Engineering", icon: <IconCode size={14} /> },
-  { id: "product", label: "Product", icon: <IconSparkles size={14} /> },
-  { id: "trending", label: "Trending", icon: <IconFlame size={14} /> },
+  { id: "all", label: "All", icon: <IconWorld /> },
+  { id: "design", label: "Design", icon: <IconPalette /> },
+  { id: "engineering", label: "Engineering", icon: <IconCode /> },
+  { id: "product", label: "Product", icon: <IconSparkles /> },
+  { id: "trending", label: "Trending", icon: <IconFlame /> },
 ] as const;
 
 function CategoryFilter() {
@@ -183,7 +183,7 @@ function ActiveFilters() {
     <Row>
       <Chip size="sm" variant="info" appearance="outline">
         <ChipIcon>
-          <IconFilter size={12} stroke={2} />
+          <IconFilter stroke={2} />
         </ChipIcon>
         <ChipLabel>{filters.length} filters</ChipLabel>
       </Chip>
@@ -207,7 +207,7 @@ function ActiveFilters() {
       >
         <button type="button" onClick={() => setFilters([])}>
           <ChipIcon>
-            <IconX size={12} stroke={2.25} />
+            <IconX stroke={2.25} />
           </ChipIcon>
           <ChipLabel>Clear all</ChipLabel>
         </button>
@@ -320,31 +320,31 @@ export function ChipPage() {
         <Row>
           <Chip variant="success">
             <ChipIcon>
-              <IconCheck size={14} stroke={2.25} />
+              <IconCheck stroke={2.25} />
             </ChipIcon>
             <ChipLabel>Verified</ChipLabel>
           </Chip>
           <Chip variant="warning">
             <ChipIcon>
-              <IconStar size={14} stroke={2.25} />
+              <IconStar stroke={2.25} />
             </ChipIcon>
             <ChipLabel>Featured</ChipLabel>
           </Chip>
           <Chip variant="danger">
             <ChipIcon>
-              <IconFlame size={14} stroke={2.25} />
+              <IconFlame stroke={2.25} />
             </ChipIcon>
             <ChipLabel>Hot</ChipLabel>
           </Chip>
           <Chip variant="info">
             <ChipIcon>
-              <IconTag size={14} stroke={2.25} />
+              <IconTag stroke={2.25} />
             </ChipIcon>
             <ChipLabel>New</ChipLabel>
           </Chip>
           <Chip>
             <ChipIcon>
-              <IconClock size={14} stroke={2.25} />
+              <IconClock stroke={2.25} />
             </ChipIcon>
             <ChipLabel>3 min read</ChipLabel>
           </Chip>
@@ -401,7 +401,7 @@ export function ChipPage() {
           </Chip>
           <Chip variant="success">
             <ChipIcon>
-              <IconCheck size={14} stroke={2.25} />
+              <IconCheck stroke={2.25} />
             </ChipIcon>
             <ChipLabel>shipped</ChipLabel>
             <ChipRemove aria-label="Remove shipped" />
@@ -422,7 +422,7 @@ export function ChipPage() {
           <Chip asChild variant="primary" interactive>
             <button type="button">
               <ChipIcon>
-                <IconPlus size={14} stroke={2.25} />
+                <IconPlus stroke={2.25} />
               </ChipIcon>
               <ChipLabel>Add filter</ChipLabel>
             </button>
@@ -430,7 +430,7 @@ export function ChipPage() {
           <Chip asChild variant="info" appearance="outline" interactive>
             <a href="#/chip" onClick={(e) => e.preventDefault()}>
               <ChipIcon>
-                <IconSearch size={14} stroke={2.25} />
+                <IconSearch stroke={2.25} />
               </ChipIcon>
               <ChipLabel>Browse all</ChipLabel>
             </a>
@@ -451,7 +451,7 @@ export function ChipPage() {
           </Chip>
           <Chip variant="primary" disabled>
             <ChipIcon>
-              <IconHeart size={14} stroke={2.25} />
+              <IconHeart stroke={2.25} />
             </ChipIcon>
             <ChipLabel>Favorited</ChipLabel>
           </Chip>
@@ -547,19 +547,19 @@ export function ChipPage() {
             <Row>
               <Chip size="sm" variant="danger" appearance="solid">
                 <ChipIcon>
-                  <IconFlame size={12} stroke={2.25} />
+                  <IconFlame stroke={2.25} />
                 </ChipIcon>
                 <ChipLabel>Trending</ChipLabel>
               </Chip>
               <Chip size="sm" variant="success">
                 <ChipIcon>
-                  <IconCheck size={12} stroke={2.25} />
+                  <IconCheck stroke={2.25} />
                 </ChipIcon>
                 <ChipLabel>In stock</ChipLabel>
               </Chip>
               <Chip size="sm" variant="info" appearance="outline">
                 <ChipIcon>
-                  <IconShoppingCart size={12} stroke={2.25} />
+                  <IconShoppingCart stroke={2.25} />
                 </ChipIcon>
                 <ChipLabel>Free shipping</ChipLabel>
               </Chip>
@@ -600,13 +600,13 @@ export function ChipPage() {
             <Row>
               <Chip size="sm" variant="warning" appearance="solid">
                 <ChipIcon>
-                  <IconStar size={12} stroke={2.25} />
+                  <IconStar stroke={2.25} />
                 </ChipIcon>
                 <ChipLabel>Only 3 left</ChipLabel>
               </Chip>
               <Chip size="sm" variant="default">
                 <ChipIcon>
-                  <IconMapPin size={12} stroke={2.25} />
+                  <IconMapPin stroke={2.25} />
                 </ChipIcon>
                 <ChipLabel>Ships from Tehran</ChipLabel>
               </Chip>
@@ -623,19 +623,19 @@ export function ChipPage() {
         <Row>
           <Chip variant="info" appearance="outline">
             <ChipIcon>
-              <IconCalendar size={14} stroke={2.25} />
+              <IconCalendar stroke={2.25} />
             </ChipIcon>
             <ChipLabel>Apr 24, 2026</ChipLabel>
           </Chip>
           <Chip variant="default">
             <ChipIcon>
-              <IconMapPin size={14} stroke={2.25} />
+              <IconMapPin stroke={2.25} />
             </ChipIcon>
             <ChipLabel>Remote</ChipLabel>
           </Chip>
           <Chip variant="primary" appearance="outline">
             <ChipIcon>
-              <IconWorld size={14} stroke={2.25} />
+              <IconWorld stroke={2.25} />
             </ChipIcon>
             <ChipLabel>English · Persian</ChipLabel>
           </Chip>
@@ -656,7 +656,7 @@ export function ChipPage() {
 
 // With icon + removable
 <Chip variant="primary">
-  <ChipIcon><IconTag size={14} /></ChipIcon>
+  <ChipIcon><IconTag /></ChipIcon>
   <ChipLabel>react</ChipLabel>
   <ChipRemove aria-label="Remove react" onClick={handleRemove} />
 </Chip>

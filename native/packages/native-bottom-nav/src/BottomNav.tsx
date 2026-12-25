@@ -234,7 +234,7 @@ export function BottomNavItem({
 
   const count = typeof badge === "number" ? badge : null;
   const words = [accessibilityLabel ?? label, count === null ? null : badgeLabel ?? `${count} unread`].filter(Boolean).join(", ");
-  const content = useMemo(() => ({ color: ink, iconSize: metrics.icon }), [ink, metrics.icon]);
+  const content = useMemo(() => ({ color: ink, ownsIcons: true, iconSize: metrics.icon }), [ink, metrics.icon]);
   const web = Platform.OS === "web";
   // Through the mark, which drops the press a browser reports when a drag ends.
   const guarded = travel?.onItemPress(id);
@@ -329,7 +329,7 @@ export function BottomNavFab({ icon, label, color = "primary", style, ...props }
   const theme = useTheme();
   const { layout } = useBottomNav();
   const ink = fabPaint(theme, color, false).ink;
-  const content = useMemo(() => ({ color: ink, iconSize: FAB.icon }), [ink]);
+  const content = useMemo(() => ({ color: ink, ownsIcons: true, iconSize: FAB.icon }), [ink]);
   return (
     // The lift is on the slot: the button's own press spring would replace a transform given to it.
     <View style={layout === "rail" ? styles.fabRail : [styles.fabSlot, layout === "bar" ? styles.lifted : null]}>

@@ -1,6 +1,6 @@
-import { useEffect, useLayoutEffect, useRef, type ReactNode, type Ref } from "react";
+import { useEffect, useLayoutEffect, useMemo, useRef, type ReactNode, type Ref } from "react";
 import { I18nManager, Platform, TextInput, View, type StyleProp, type TextInputProps, type TextStyle, type ViewStyle } from "react-native";
-import { controlText, useDirection, useFieldControl, useTheme, type FieldControlProps } from "../../lib/core";
+import { ContentStyleContext, controlText, useContentStyle, useDirection, useFieldControl, useTheme, type FieldControlProps } from "../../lib/core";
 import { useFieldTarget } from "../fieldset";
 import { composeHandlers, mergeRefs, withAlpha, type TextInputRef, type ViewRef } from "../../lib/utils";
 import { ADDON_WASH, INPUT_SIZES, INPUT_TYPES, inputFontSize, textStart, type InputSize, type InputType } from "./Input.tokens";
@@ -134,6 +134,8 @@ export interface InputIconProps {
 export const InputIcon = iconSlot(function InputIcon({ side = "start", style, children, ref }: InputIconProps) {
   const theme = useTheme();
   const metrics = INPUT_SIZES[useShell()?.state.size ?? "md"];
+  const content = useContentStyle();
+  const icon = useMemo(() => ({ ...content, ownsIcons: true }), [content]);
   const inset = theme.space[metrics.inset];
   // The input keeps its own inset, so the icon pulls it in to leave only the icon gap between them.
   const pull = metrics.iconGap - inset;
@@ -146,7 +148,7 @@ export const InputIcon = iconSlot(function InputIcon({ side = "start", style, ch
       pointerEvents="none"
       style={[{ alignSelf: "center" }, side === "start" ? { marginStart: inset, marginEnd: pull } : { marginEnd: inset, marginStart: pull }, style]}
     >
-      {children}
+      <ContentStyleContext.Provider value={icon}>{children}</ContentStyleContext.Provider>
     </View>
   );
 });

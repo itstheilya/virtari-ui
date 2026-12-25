@@ -7166,6 +7166,11 @@ Read [source-registry.md](../../virtari-design-system/references/source-registry
           "target": "~/src/virtari/components/text/index.ts"
         },
         {
+          "path": "registry/virtari/text/sections.tsx",
+          "type": "registry:file",
+          "target": "~/src/virtari/components/text/sections.tsx"
+        },
+        {
           "path": "registry/virtari/text/Text.css",
           "type": "registry:file",
           "target": "~/src/virtari/components/text/Text.css"
@@ -9738,6 +9743,7 @@ Hard rules. Each is enforced by \`npx virtari check\`:
 - Never guess a name. A \`--vds-*\` token or \`vds-u-*\` class must exist in the installed source. There are no Tailwind classes, arbitrary values or \`hover:\` variants.
 - Never use numbered color steps such as \`--vds-color-primary-9\` or \`--vds-color-primary-500\`; use semantic roles, and pair a solid fill only with its \`--vds-color-on-*\` ink.
 - Never write a raw \`<button>\`, \`<input>\`, \`<select>\`, \`<textarea>\`, \`<dialog>\`, \`<table>\` or \`<hr>\`, or a click handler on a \`<div>\`. Use the Virtari component.
+- Never give an icon beside text a \`size\`: the component that holds the text sets it. Beside a heading or a line of text, use \`leftSection\` of \`Heading\` or \`Text\`.
 - Never position application content with \`absolute\` or \`fixed\` (the \`vds-u-absolute\` and \`vds-u-fixed\` utilities included), a negative margin or a \`translate\` nudge, and never give a text container a fixed height. Lay siblings out with Stack, Cluster, Row or Grid and a gap. This is what prevents overlapping components.
 - Never use \`left\`/\`right\` properties, \`!important\` or \`outline: none\`. Every control has an accessible name.
 - Never add a \`virtari-allow\` exception to make the check pass. Ask the person first.

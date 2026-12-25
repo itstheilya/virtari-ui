@@ -498,7 +498,7 @@ export function Carousel({
               className="vds-carousel-nav vds-carousel-nav--prev"
               data-position="prev"
             >
-              {prevIcon ?? <PrevIcon size={iconSizeFor(size)} data-lean={isVertical ? "up" : "start"} {...iconStrokeProps} />}
+              {prevIcon ?? <PrevIcon data-lean={isVertical ? "up" : "start"} {...iconStrokeProps} />}
             </Button>
             <Button
               ref={setNextEl}
@@ -510,7 +510,7 @@ export function Carousel({
               className="vds-carousel-nav vds-carousel-nav--next"
               data-position="next"
             >
-              {nextIcon ?? <NextIcon size={iconSizeFor(size)} data-lean={isVertical ? "down" : "end"} {...iconStrokeProps} />}
+              {nextIcon ?? <NextIcon data-lean={isVertical ? "down" : "end"} {...iconStrokeProps} />}
             </Button>
           </>
         )}
@@ -526,8 +526,8 @@ export function Carousel({
             onClick={() => (playing ? swiper?.autoplay.stop() : swiper?.autoplay.start())}
           >
             {playing
-              ? <IconPlayerPause size={14} {...iconStrokeProps} />
-              : <IconPlayerPlay size={14} {...iconStrokeProps} />}
+              ? <IconPlayerPause {...iconStrokeProps} />
+              : <IconPlayerPlay {...iconStrokeProps} />}
           </Button>
         )}
       </div>
@@ -535,17 +535,6 @@ export function Carousel({
       {bottomSlot}
     </div>
   );
-}
-
-/** Map carousel size → numeric pixel size for the Tabler icon. */
-function iconSizeFor(size: CarouselSize): number {
-  switch (size) {
-    case "xs": return 14;
-    case "sm": return 16;
-    case "lg": return 22;
-    case "md":
-    default: return 18;
-  }
 }
 
 /* -------------------------------------------------------------------------- */

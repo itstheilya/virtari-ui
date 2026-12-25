@@ -71,7 +71,7 @@ export function Toggle({ pressed, defaultPressed = false, onPressedChange, varia
 
 function Content({ color, size, children }: { color: string; size: ToggleSize; children: ReactNode }) {
   const theme = useTheme();
-  const value = useMemo(() => ({ color, iconSize: TOGGLE_SIZES[size].icon, text: theme.type(TOGGLE_SIZES[size].text, "medium") }), [color, size, theme]);
+  const value = useMemo(() => ({ color, iconSize: TOGGLE_SIZES[size].icon, ownsIcons: true, text: theme.type(TOGGLE_SIZES[size].text, "medium") }), [color, size, theme]);
   return <ContentStyleContext.Provider value={value}>{controlText(children, { style: styles.label })}</ContentStyleContext.Provider>;
 }
 

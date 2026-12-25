@@ -25,6 +25,7 @@ React Native packages ship no stylesheet. Styles are objects built from the them
 - `ThemeScopeProps` (type) from `@virtari-packages/native-core`; source: `native/packages/native-core/src/theme.tsx`.
 - `ThemeScope` (export) from `@virtari-packages/native-core`; source: `native/packages/native-core/src/theme.tsx`.
 - `ContentStyle` (type) from `@virtari-packages/native-core`; source: `native/packages/native-core/src/text.tsx`.
+- `ICON_BESIDE` (export) from `@virtari-packages/native-core`; source: `native/packages/native-core/src/text.tsx`.
 - `ContentStyleContext` (export) from `@virtari-packages/native-core`; source: `native/packages/native-core/src/text.tsx`.
 - `useContentStyle` (export) from `@virtari-packages/native-core`; source: `native/packages/native-core/src/text.tsx`.
 - `BaseTextProps` (type) from `@virtari-packages/native-core`; source: `native/packages/native-core/src/text.tsx`.
@@ -247,6 +248,8 @@ export interface ContentStyle {
   color?: string;
   text?: StyleProp<TextStyle>;
   iconSize?: number;
+  /** The component sizes its icons to fit its text: `iconSize` wins over an `Icon`'s own size. */
+  ownsIcons?: boolean;
 }
 ```
 

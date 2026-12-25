@@ -4,6 +4,20 @@
        icons, groups, and sections on the same hierarchy across surfaces. */
     --vds-gap-icon-compact: var(--vds-space-1);
     --vds-gap-icon: var(--vds-space-2);
+    /* An icon beside text: one icon size per text step, about as tall as the
+       line of the text. The component sets it, never the icon. */
+    --vds-icon-beside-xs: 1rem;
+    --vds-icon-beside-sm: 1.25rem;
+    --vds-icon-beside-base: 1.375rem;
+    --vds-icon-beside-lg: 1.5rem;
+    --vds-icon-beside-xl: 1.75rem;
+    --vds-icon-beside-2xl: 2rem;
+    --vds-icon-beside-3xl: 2.25rem;
+    --vds-icon-beside-4xl: 2.75rem;
+    --vds-icon-beside-5xl: 3.5rem;
+    --vds-icon-beside-6xl: 4.25rem;
+    /* Drawn as heavy as the medium weight of a label. */
+    --vds-icon-beside-stroke: 1.75;
     --vds-gap-related: var(--vds-space-3);
     --vds-gap-group: var(--vds-space-4);
     --vds-gap-section: var(--vds-space-6);

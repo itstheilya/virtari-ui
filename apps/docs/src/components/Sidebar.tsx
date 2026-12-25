@@ -49,7 +49,7 @@ export function MobileSidebar({ open, onOpenChange, ...props }: NavigationProps 
       <DrawerHeader>
         <DrawerTitle>{t("brand.wordmark")}</DrawerTitle>
         <DrawerDescription>{t("sidebar.mobileDescription")}</DrawerDescription>
-        <DrawerClose asChild><Button className="docs-mobile-close" variant="ghost" color="contrast" size="xl" aria-label={t("sidebar.close")}><IconX size={18}/></Button></DrawerClose>
+        <DrawerClose asChild><Button className="docs-mobile-close" variant="ghost" color="contrast" size="xl" aria-label={t("sidebar.close")}><IconX/></Button></DrawerClose>
       </DrawerHeader>
       <DrawerBody data-nav-scroll><NavigationTree {...props} onFollow={() => onOpenChange(false)} /></DrawerBody>
     </DrawerContent>

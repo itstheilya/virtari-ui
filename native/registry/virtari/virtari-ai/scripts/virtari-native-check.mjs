@@ -36,6 +36,7 @@ export const RULES = {
   VDN034: { name: "fixed-text-box", fix: "Never give a box that holds text a fixed height. Use minHeight with a size role, so the box grows when text wraps or the person enlarges it." },
   VDN035: { name: "icon-index-import", fix: "Import each icon by itself: import IconCheck from \"@tabler/icons-react-native/IconCheck\". The package index loads thousands of icons." },
   VDN036: { name: "bare-text", fix: "React Native crashes on text outside a text component. Wrap it in Text or Heading." },
+  VDN037: { name: "hand-sized-icon", fix: "Remove size from the icon: <Icon icon={IconPlus} />. Beside a text, give it to the text: <Heading leftSection={<Icon icon={IconPlus} />}>. The component sizes its icons to fit its text. For a larger icon, choose a larger size of the component." },
   VDN090: { name: "allow-without-reason", fix: "Write the exception as a one-line comment directly above the line: `virtari-allow VDN0NN: <why this case cannot follow the rule>`, with one rule ID and a reason of at least three words. One comment waives one finding." },
 };
 
@@ -71,6 +72,9 @@ const STROKE_PROPERTY = /^(border\w*|outline)Width$/;
 const MOTION_PROPERTY = /^(transition|animation)(Duration|Delay|TimingFunction)$/;
 const PHYSICAL_PROPERTY = /^(left|right)$|^(margin|padding)(Left|Right)$|^border(Left|Right)(Width|Color)$|^border(Top|Bottom)(Left|Right)Radius$/;
 const COLOR_PROP = /^(color|fill|stroke|backgroundColor|tintColor|\w+Color)$/;
+/* Controls that size the icons in their props and children. Only the props are read where the children may be anything. */
+const ICON_CONTROLS = /^(Button|IconButton|Toggle|ToggleGroupItem|TabsTrigger|SegmentedControlItem|Chip|ChipIcon|Badge|NavIcon|NavItem|InputIcon|DropdownMenuItem|SelectItem|BottomNavItem|Heading|Text|CardTitle|AlertIcon|StepperIndicator|TimelineIndicator|Kbd)$/;
+const ICON_CONTROLS_PROPS_ONLY = /^(NavItem|BottomNavItem)$/;
 const STYLE_PROP = /^style$|Style$/;
 const HEX_COLOR = /^#(?:[0-9a-f]{8}|[0-9a-f]{6}|[0-9a-f]{3,4})$/i;
 const COLOR_FUNCTION = /^(rgba?|hsla?|hwb|lab|lch|oklab|oklch|color)\s*\(/i;
@@ -642,6 +646,18 @@ function checkSource(ts, file, context, emit) {
     }
     return false;
   };
+  /** The control that sizes the icon at `opening`: the nearest one that holds it as a child or in a prop. */
+  const iconControl = (opening) => {
+    for (let node = opening.parent, prop = false; node; node = node.parent) {
+      if (ts.isJsxAttribute(node)) prop = true;
+      const owner = openingOf(node);
+      if (!owner || owner === opening) continue;
+      const name = originalName(owner.tagName);
+      if (ICON_CONTROLS.test(name) && (prop || !ICON_CONTROLS_PROPS_ONLY.test(name))) return name;
+      if (isVirtari(owner.tagName) || prop) return null;
+    }
+    return null;
+  };
   const holdsText = (opening) => {
     if (TEXT_ELEMENT.test(originalName(opening.tagName))) return true;
     let found = false;
@@ -684,6 +700,7 @@ function checkSource(ts, file, context, emit) {
       else if (COLOR_PROP.test(prop)) checkColor(prop, value);
       else if (/^(gap|padding|paddingInline|paddingBlock|rowGap|columnGap|gutter)$/.test(prop) && !isRN(tag)) raw("VDN002", prop, value, spaceHint);
       else if (prop === "radius" && !/^(RadialGradient|Circle)$/.test(name)) raw("VDN004", prop, value);
+      else if (prop === "size" && /^Icon/.test(name) && iconControl(opening)) report("VDN037", `<${name}> in <${iconControl(opening)}> has a size of its own.`, node);
       else if (prop === "size" && (isVirtari(tag) || /^Icon/.test(name))) raw("VDN003", prop, value);
       else if (prop === "allowFontScaling" && value.kind === K.FalseKeyword) report("VDN033", "allowFontScaling={false} ignores the person's text size.", node);
       else if (prop === "maxFontSizeMultiplier") { for (const entry of literals(value)) if (typeof entry.value === "number" && entry.value > 0 && entry.value < 2) report("VDN033", `maxFontSizeMultiplier={${entry.value}} caps text below twice its size.`, node); }

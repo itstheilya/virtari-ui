@@ -19,6 +19,7 @@
     --alert-font-size: var(--vds-text-sm, 0.875rem);
     --alert-line-height: var(--vds-leading-normal, 1.5);
     --alert-title-font-size: var(--vds-text-sm, 0.875rem);
+    --alert-icon-size: var(--vds-icon-beside-sm, 1.25rem);
     --alert-title-font-weight: var(--vds-font-weight-semibold, 600);
     --alert-title-line-height: var(--vds-leading-snug, 1.375);
     --alert-description-font-size: var(--vds-text-sm, 0.875rem);
@@ -26,8 +27,7 @@
     --alert-title-description-gap: var(--vds-space-1, 0.25rem);
 
     /* Icon */
-    --alert-icon-size: 1.25rem;
-    --alert-icon-inset-block-start: 0.125rem;
+    --alert-icon-inset-block-start: 0rem;
 
     /* Close button */
     --alert-close-size: 1.5rem;
@@ -169,8 +169,8 @@
     --alert-padding-block: var(--vds-space-2, 0.5rem);
     --alert-font-size: var(--vds-text-xs, 0.75rem);
     --alert-title-font-size: var(--vds-text-xs, 0.75rem);
+    --alert-icon-size: var(--vds-icon-beside-xs, 1rem);
     --alert-description-font-size: var(--vds-text-xs, 0.75rem);
-    --alert-icon-size: 1rem;
     --alert-close-size: 1.25rem;
     --alert-close-icon-size: 0.875rem;
   }
@@ -181,9 +181,9 @@
     --alert-padding-block: var(--vds-space-4, 1rem);
     --alert-font-size: var(--vds-text-base, 1rem);
     --alert-title-font-size: var(--vds-text-base, 1rem);
+    --alert-icon-size: var(--vds-icon-beside-base, 1.375rem);
     --alert-description-font-size: var(--vds-text-sm, 0.875rem);
     --alert-title-description-gap: var(--vds-space-2, 0.5rem);
-    --alert-icon-size: 1.5rem;
     --alert-close-size: 1.75rem;
     --alert-close-icon-size: 1.125rem;
   }

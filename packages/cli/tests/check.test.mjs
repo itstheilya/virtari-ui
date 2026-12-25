@@ -56,6 +56,7 @@ const SAMPLES = {
   VDS030: ["A.tsx", "export const A = () => <button>Go</button>;"],
   VDS031: ["A.tsx", 'import { Button } from "@virtari-packages/react-button";\nexport const A = Button;', { "virtari.json": '{"$schema":"local","target":"src/virtari"}' }],
   VDS032: ["A.tsx", "export const A = () => <Slider defaultValue={[3]} />;"],
+  VDS033: ["A.tsx", "export const A = () => <Button leftSection={<IconPlus size={16} />}>Add</Button>;"],
   VDS090: ["a.css", "/* virtari-allow VDS021 */\n.a { position: absolute; }"],
 };
 
@@ -66,6 +67,29 @@ test("every rule has a failing sample, and the sample trips exactly that rule", 
     const result = runCheck({ cwd, inventory });
     assert.ok(rulesOf(result).includes(rule), `${rule} was not reported for: ${content}\n${JSON.stringify(result.findings)}`);
     if (rule !== "VDS090") assert.deepEqual(rulesOf(result), [rule], `${rule} sample tripped other rules`);
+  }
+});
+
+test("a control sizes its own icons, and an icon elsewhere may have a size", async (t) => {
+  const cases = {
+    "Child.tsx": [1, 'export const A = () => <Button><Icon icon={IconPlus} size="sm" /> Add</Button>;'],
+    "Lucide.tsx": [1, 'export const A = () => <Toggle aria-label="Bold"><Bold size={16} /></Toggle>;'],
+    "Style.tsx": [1, 'export const A = () => <TabsTrigger value="a"><IconUser style={{ inlineSize: "var(--vds-space-4)" }} /> Me</TabsTrigger>;'],
+    "Svg.tsx": [1, 'export const A = () => <Badge leftSection={<svg width="16" height="16" viewBox="0 0 24 24" />}>New</Badge>;'],
+    "Both.tsx": [2, 'export const A = () => <Button leftSection={<IconPlus size={14} />} rightSection={<IconArrowRight size={14} />}>Go</Button>;'],
+    "Nested.tsx": [1, 'export const A = () => <NavItem label="Docs"><NavSubmenu><NavItem href="/a" label="A" icon={<IconBook size={16} />} /></NavSubmenu></NavItem>;'],
+    "Trigger.tsx": [1, 'export const A = () => <Button leftSection={<IconBook size={16} />}><Badge leftSection={<IconBell />}>1</Badge> Docs</Button>;'],
+    "Own.tsx": [0, 'export const A = () => <Button leftSection={<IconPlus />}><Icon icon={IconPlus} stroke={2} /> Add</Button>;'],
+    "Heading.tsx": [2, 'export const A = () => <Heading leftSection={<IconUsers size={20} />}><Icon icon={IconPlus} size="sm" /> Team</Heading>;'],
+    "Row.tsx": [1, 'export const A = () => <Cluster gap="sm"><IconUsers size={20} /><Text>Team</Text></Cluster>;'],
+    "RowOwn.tsx": [0, 'export const A = () => <><Text leftSection={<IconUsers />}>Team</Text><Cluster><IconFile size={48} /><Button>Open</Button></Cluster></>;'],
+    "Alone.tsx": [0, 'export const A = () => <EmptyStateIcon><IconPlus size={16} /> <Icon icon={IconPlus} size="lg" /></EmptyStateIcon>;'],
+    "After.tsx": [0, 'export const A = () => <><Button>Go</Button><IconPlus size={16} /></>;'],
+    "Avatar.tsx": [0, 'export const A = () => <Button leftSection={<Avatar size="xs" name="Ada" />}>Ada</Button>;'],
+  };
+  for (const [name, [count, content]] of Object.entries(cases)) {
+    const cwd = await project(t, { [`src/${name}`]: content });
+    assert.equal(runCheck({ cwd, inventory }).findings.filter((finding) => finding.rule === "VDS033").length, count, name);
   }
 });
 

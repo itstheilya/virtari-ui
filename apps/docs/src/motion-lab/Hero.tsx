@@ -29,9 +29,9 @@ export function Hero() {
       </SegmentedControl>
       <h1 className="lab-hero__hint">Hold a tab and drag it along</h1>
       <div className="lab-hero__row">
-        <Button size="xl" variant="outline" color="contrast"><IconPlayerPlay size={20} aria-hidden /> Play</Button>
+        <Button size="xl" variant="outline" color="contrast"><IconPlayerPlay aria-hidden /> Play</Button>
         <Button size="xl">Get started</Button>
-        <Button size="xl" variant="outline" color="contrast" iconOnly aria-label="Like"><IconHeart size={22} aria-hidden /></Button>
+        <Button size="xl" variant="outline" color="contrast" iconOnly aria-label="Like"><IconHeart aria-hidden /></Button>
       </div>
       <Card className="lab-hero__card">
         <CardTitle>{range === "Day" ? "Today" : `This ${range.toLowerCase()}`}</CardTitle>
@@ -39,7 +39,7 @@ export function Hero() {
       </Card>
       <BottomNav className="lab-hero__nav" position="static" variant="floating" aria-label="Example app">
         {NAV.map(([name, Icon]) => (
-          <BottomNavItem key={name} href={`#${name}`} icon={<Icon size={22} />} label={name} active={place === name} onClick={(e) => { e.preventDefault(); setPlace(name); }} />
+          <BottomNavItem key={name} href={`#${name}`} icon={<Icon />} label={name} active={place === name} onClick={(e) => { e.preventDefault(); setPlace(name); }} />
         ))}
       </BottomNav>
       <SegmentedControl className="lab-hero__scenes" value={scene} onValueChange={(next) => setScene(next as Scene)} aria-label="Background">
