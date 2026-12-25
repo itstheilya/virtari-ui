@@ -316,7 +316,7 @@ Source: `native/packages/native-charts/src/ChartFrame.tsx`
 export interface ChartBaseProps {
   /** Accessible name. Inside a ChartCard the card title is used when this is left out. */
   label?: string;
-  /** Plot height in points. */
+  /** Plot height in points. Left out, charts that default to 260 grow with their own width, up to 416, so they are not a thin strip on a tablet. */
   height?: number;
   /** How values are written: a preset, Intl options, or your own function. */
   format?: ChartFormat;
@@ -369,7 +369,7 @@ Source: `native/packages/native-charts/src/ChartFrame.tsx`
 ```tsx
 export function ChartFrame({
   kind, series = NO_SERIES, legend, toggleable = true, table, summary, children,
-  label, height = CHART_MARKS.height, format, locale, onActiveChange, style, ref,
+  label, height: ownHeight, format, locale, onActiveChange, style, ref,
 }: ChartFrameProps);
 ```
 

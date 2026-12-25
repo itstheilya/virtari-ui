@@ -64,7 +64,7 @@
     --vds-color-border-info:           var(--vds-color-info-7);
     --vds-color-border-info-strong:    var(--vds-color-info-9);
     --vds-color-border-accent:         var(--vds-color-accent-7);
-    --vds-color-border-accent-strong:  var(--vds-color-accent-9);
+    --vds-color-border-accent-strong:  var(--vds-color-accent-11);
   }
 
   /* Light warning-9 is 2.57:1 against the canvas, so the strong warning

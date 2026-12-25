@@ -19,7 +19,8 @@ React Native package of Virtari Native (snapshot 0.1.0). It mirrors the web pack
 
 - Build a screen as Main, then Section, then Row and Col. Use Stack for things under one another, Cluster for things side by side that wrap, Grid for equal cards, Sidebar for a side column that stacks by itself.
 - Row is a 12 column grid. Set span for a phone and spanSm, spanMd, spanLg, spanXl for windows from 640, 768, 1024 and 1280 points. A width that is not set takes the nearest smaller one. A Col without span is one column, so give every Col a span or set cols.
-- Spans follow the window width, so they also react to rotation and split screen.
+- Spans follow the window width, so they also react to rotation and split screen. Row container makes them follow the row's own width instead, with the same 640, 768, 1024 and 1280 steps. Use it for a row inside a side column, a card or a split pane on a tablet.
+- Before a container row is measured it takes the width its parents imply: the window, narrowed by the Section, Container, Center and Col around it. In those the first frame is already right; under a parent with its own fixed width it corrects itself after one layout.
 - Section on a phone usually wants padding="sm" and gutter="sm". The defaults are the web's 64 and 24 points.
 - Section background="emphasis" flips the color scheme of everything inside, so text and buttons keep their contrast without extra props.
 - Sizes are numbers of points or percentages: minItemWidth={160}, minColWidth={160}, sideWidth={240}, basis="50%". CSS units do not exist here.
@@ -33,6 +34,7 @@ React Native package of Virtari Native (snapshot 0.1.0). It mirrors the web pack
 - None of these scroll. Put a ScrollView around Main.
 - Do not add margins between children. Use gap.
 - This Sidebar is a layout split. The app's side navigation is native-sidebar.
+- Row container needs the row to be as wide as its parent, which it is by default. Do not give it a width from its content.
 
 Related package IDs: `native-card`, `native-scroll-area`, `native-separator`, `native-sidebar`. Discover their focused skills from the catalog; do not load all packages at once.
 

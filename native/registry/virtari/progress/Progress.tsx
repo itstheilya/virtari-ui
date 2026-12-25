@@ -1,5 +1,5 @@
-import type { ReactNode, Ref } from "react";
-import { StyleSheet, View, type StyleProp, type ViewProps, type ViewStyle } from "react-native";
+import { useEffect, useRef, type ReactNode, type Ref } from "react";
+import { AccessibilityInfo, StyleSheet, View, type StyleProp, type ViewProps, type ViewStyle } from "react-native";
 import Animated, { useAnimatedStyle, type SharedValue } from "react-native-reanimated";
 import { BaseText, useReducedMotion, useTheme } from "../../lib/core";
 import { withAlpha, type ViewRef } from "../../lib/utils";
@@ -51,6 +51,15 @@ export function Progress({
   if (process.env.NODE_ENV !== "production" && !props.accessibilityLabel && !props["aria-label"] && !props.accessibilityLabelledBy && !props["aria-labelledby"]) {
     console.warn("Virtari Progress: say what is progressing with accessibilityLabel.");
   }
+
+  // Every step read out would never stop talking, so a reader hears the end only, on iOS and Android alike.
+  const done = part === 1;
+  const wasDone = useRef(done);
+  const name = props.accessibilityLabel ?? props["aria-label"];
+  useEffect(() => {
+    if (done && !wasDone.current) AccessibilityInfo.announceForAccessibility([name, words].filter(Boolean).join(", "));
+    wasDone.current = done;
+  }, [done, name, words]);
 
   const ring = shape === "circular" ? RINGS[size] : null;
   const height = BAR_HEIGHTS[size];

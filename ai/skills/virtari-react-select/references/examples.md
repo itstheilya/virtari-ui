@@ -144,6 +144,11 @@ All documentation sections importing this package (some demonstrate another pack
 - `select/13` — Combobox states; source `apps/docs/src/pages/SelectPage.tsx` lines 575–633.
 - `select/14` — Usage — Select; source `apps/docs/src/pages/SelectPage.tsx` lines 637–662.
 - `select/15` — Usage — Combobox; source `apps/docs/src/pages/SelectPage.tsx` lines 664–703.
+- `shaders/1` — {say("All shaders", "همهٔ شیدرها")}; source `apps/docs/src/pages/ShadersPage.tsx` lines 275–306.
+- `shaders/2` — {say("Playground", "زمین بازی")}; source `apps/docs/src/pages/ShadersPage.tsx` lines 309–372.
+- `shaders/3` — {say("In real places", "در جاهای واقعی")}; source `apps/docs/src/pages/ShadersPage.tsx` lines 375–498.
+- `shaders/4` — {say("Rules of use", "قاعده‌های استفاده")}; source `apps/docs/src/pages/ShadersPage.tsx` lines 500–549.
+- `shaders/5` — {say("Usage", "استفاده")}; source `apps/docs/src/pages/ShadersPage.tsx` lines 551–578.
 - `sizing/1` — Size System; source `apps/docs/src/pages/SizingPage.tsx` lines 30–43.
 - `sizing/2` — Height-Ramp Components; source `apps/docs/src/pages/SizingPage.tsx` lines 45–73.
 - `sizing/3` — Proportional Components; source `apps/docs/src/pages/SizingPage.tsx` lines 75–109.

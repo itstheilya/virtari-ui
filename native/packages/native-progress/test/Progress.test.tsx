@@ -1,3 +1,4 @@
+import { AccessibilityInfo } from "react-native";
 import { render, screen } from "@virtari-packages/native-test";
 import { Progress } from "../src";
 
@@ -29,4 +30,15 @@ test("warns without a name", async () => {
   await render(<Progress value={1} />);
   expect(warn).toHaveBeenCalledWith(expect.stringContaining("accessibilityLabel"));
   warn.mockRestore();
+});
+
+test("only the end is announced", async () => {
+  const announce = jest.spyOn(AccessibilityInfo, "announceForAccessibility").mockImplementation(() => undefined);
+  announce.mockClear();
+  const view = await render(<Progress accessibilityLabel="Upload" value={40} />);
+  await view.rerender(<Progress accessibilityLabel="Upload" value={80} />);
+  expect(announce).not.toHaveBeenCalled();
+  await view.rerender(<Progress accessibilityLabel="Upload" value={100} />);
+  expect(announce).toHaveBeenCalledTimes(1);
+  expect(announce).toHaveBeenCalledWith("Upload, 100%");
 });

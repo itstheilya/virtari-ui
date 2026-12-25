@@ -31,3 +31,6 @@ export function crumbPaint({ color }: Theme, variant: BreadcrumbVariant, kind: "
     ink: kind === "link" && (pressed || variant === "soft") ? (pressed && variant === "soft" ? color.primaryText : color.text) : color.textMuted,
   };
 }
+
+/** `maxItems="auto"`: a trail narrower than `three` points keeps three steps, narrower than `five` keeps five. */
+export const AUTO_FOLD = { three: 480, five: 840 };

@@ -18,9 +18,9 @@ export function AiIntegrationPage() {
       <p className="docs-prose">{text(`The catalog holds ${AI_COUNTS.packages} packages and ${AI_COUNTS.skills} skills for three areas: React, React Native and the Virtari design file.`, `این فهرست ${AI_COUNTS.packages.toLocaleString("fa-IR")} پکیج و ${AI_COUNTS.skills.toLocaleString("fa-IR")} اسکیل در سه حوزه دارد: ری‌اکت، ری‌اکت نیتیو و فایل طراحی ویرتاری.`)}</p>
       <ul className="docs-reference-links">
         <li><a className="docs-reference-link" href="/llms.txt">llms.txt</a> — {text("compact discovery index", "فهرست کوتاه برای کشف منابع")}</li>
-        <li><a className="docs-reference-link" href="/ai/index.md">AI index</a> — {text("packages, foundations and skills", "پکیج‌ها، مبانی و اسکیل‌ها")}</li>
+        <li><a className="docs-reference-link" href="/ai/index.md">{text("AI index", "نمایهٔ هوش مصنوعی")}</a> — {text("packages, foundations and skills", "پکیج‌ها، مبانی و اسکیل‌ها")}</li>
         <li><a className="docs-reference-link" href="/ai/catalog.json">catalog.json</a> — {text("searchable records and provenance", "رکوردها و اطلاعات منبع")}</li>
-        <li><a className="docs-reference-link" href="/ai/skills/virtari-design-system/SKILL.md">Virtari router skill</a> — {text("start here to choose a focused skill", "شروع انتخاب اسکیل مرتبط")}</li>
+        <li><a className="docs-reference-link" href="/ai/skills/virtari-design-system/SKILL.md">{text("Virtari router skill", "اسکیل اصلی ویرتاری")}</a> — {text("start here to choose a focused skill", "شروع انتخاب اسکیل مرتبط")}</li>
       </ul>
     </Section>
     <Section title={text("Install project-aware skills", "نصب اسکیل‌های آگاه از پروژه")}>

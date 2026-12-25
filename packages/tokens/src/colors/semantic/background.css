@@ -67,7 +67,7 @@
        inputs in its surface-* package. Light values here, dark values below. */
     /* The selected segment of a tab strip: always lighter than its track. */
     --vds-color-segment-selected:       var(--vds-color-neutral-1);
-    --vds-color-mode-nav-tonal:         var(--vds-color-neutral-3);
+    --vds-color-mode-nav-tonal:         var(--vds-color-neutral-2);
     --vds-color-mode-overlay-solid:     var(--vds-color-neutral-1);
     --vds-shadow-ink: 0.2 0.03 var(--vds-neutral-hue);
     --vds-shadow-strength: 1;

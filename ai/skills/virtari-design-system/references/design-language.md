@@ -1,6 +1,6 @@
 # Virtari design language
 
-Virtari uses the hierarchy and tonal containment of Material 3 Expressive as a reference, expressed through its own indigo brand, web components, typography, and existing APIs. This is a design language, not an MUI skin or an Android component port.
+Virtari uses the hierarchy and tonal containment of Material 3 Expressive as a reference, expressed through its own ultraviolet brand, web components, typography, and existing APIs. This is a design language, not an MUI skin or an Android component port.
 
 ## Rules
 

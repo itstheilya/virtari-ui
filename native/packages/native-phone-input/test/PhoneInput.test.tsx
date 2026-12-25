@@ -1,5 +1,6 @@
 import { useState } from "react";
-import { fireEvent, render, screen } from "@virtari-packages/native-test";
+import { Dimensions } from "react-native";
+import { act, fireEvent, render, screen } from "@virtari-packages/native-test";
 import { FieldContext } from "@virtari-packages/native-core";
 import { PhoneInput, countries, isValidPhone, toE164 } from "../src";
 import { searchCountries } from "../src/countries";
@@ -52,7 +53,11 @@ test("backspace gets past the marks that formatting adds", () => {
 test("the sheet searches by name, code and script, and picks", async () => {
   await render(<PhoneInput label="Mobile" />);
   await fireEvent.press(screen.getByRole("button", { name: /Country: United States/ }));
+  // A screen reader hears a named dialog and can close it with its escape gesture.
   const search = screen.getByLabelText("Search by country or code");
+  let sheet = search.parent;
+  while (sheet && sheet.props.role !== "dialog") sheet = sheet.parent;
+  expect(sheet?.props).toMatchObject({ accessibilityLabel: "Country", onAccessibilityEscape: expect.any(Function) });
   await fireEvent.changeText(search, "zzz");
   expect(screen.getByText("No matching country")).toBeTruthy();
   await fireEvent.changeText(search, "german");
@@ -72,4 +77,23 @@ test("helpers", () => {
   expect(toE164("٠٩١٢١٢٣٤٥٦٧", "ir")).toBe("+989121234567");
   expect(isValidPhone("+1 415 555 2671")).toBe(true);
   expect(isValidPhone("12", "us")).toBe(false);
+});
+
+const setWindow = (width: number, height: number) => act(async () => { Dimensions.set({ window: { width, height, scale: 2, fontScale: 1 }, screen: { width, height, scale: 2, fontScale: 1 } }); });
+
+test.each([[820, 1180], [844, 390]])("in a %i by %i window the country list keeps its title, close button and search through a turn", async (width, height) => {
+  await setWindow(width, height);
+  try {
+    await render(<PhoneInput label="Mobile" />);
+    await fireEvent.press(screen.getByRole("button", { name: /Country: United States/ }));
+    expect(screen.getByRole("header", { name: "Country" })).toBeTruthy();
+    await fireEvent.changeText(screen.getByLabelText("Search by country or code"), "german");
+    await setWindow(height, width);
+    expect(screen.getByLabelText("Search by country or code").props.value).toBe("german");
+    expect(screen.getByRole("button", { name: "Close" })).toBeTruthy();
+    await fireEvent.press(screen.getByRole("radio", { name: "Germany, +49" }));
+    expect(screen.getByRole("button", { name: /Country: Germany/, hidden: true })).toBeTruthy();
+  } finally {
+    await setWindow(750, 1334);
+  }
 });

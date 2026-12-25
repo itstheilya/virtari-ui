@@ -25,6 +25,7 @@ React Native package of Virtari Native (snapshot 0.1.0). It mirrors the web pack
 - CodeEditor reads its Field: label, hint, disabled, read-only and invalid come from the surrounding field when the props are not set.
 - tokenize(code, language) returns lines of { text, role } and CodeSpans renders one line, for highlighting elsewhere. KNOWN_LANGUAGES lists what is highlighted: javascript, typescript, jsx, tsx, json, css, html, xml, markdown, python, go, rust, sql, yaml and bash, with their short names. Any other language is shown as plain text.
 - Code is always laid out left to right, also in a right-to-left app. The header and caption follow the app's direction.
+- Long lines scroll sideways inside the block while the page scrolls up and down, on Android too: the sideways scrollers are marked nestedScrollEnabled. On a wide screen the block takes the width it is given; put it in a Container or a Col to keep it beside its text.
 
 ## Known limits and mistakes to avoid
 

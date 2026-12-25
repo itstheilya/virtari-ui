@@ -20,7 +20,7 @@ React Native package of Virtari Native (snapshot 0.1.0). It mirrors the web pack
 - Compose TimelineItem from TimelineIndicator, TimelineConnector and TimelineContent, with TimelineOppositeContent if you need it. Inside the content use TimelineTitle, TimelineDescription, TimelineMeta, TimelineMedia, TimelineBadge and TimelineTime, or a TimelineCard around them.
 - status is complete, active, pending, error or warning. It picks the color, draws a sign in an indicator without children and is spoken. Leave it out for a plain history. tone changes only the color.
 - Pass statusLabels on Timeline in the app's language.
-- align center and alternate put content on both sides from a window width of 768. On a phone they are drawn like start, with the opposite content above the content.
+- align center and alternate put content on both sides while the timeline itself is at least 768 points wide. Narrower, on a phone or in a side column of a tablet, they are drawn like start, with the opposite content above the content. It follows rotation and split view.
 - A horizontal timeline scrolls, with steps at least 160 points wide.
 - Give an item onPress to make all of it one button. It replaces the web's interactive.
 - effect pulse, ping and spotlight play for about five seconds and then rest as a still ring. Reduced motion shows the ring at once.

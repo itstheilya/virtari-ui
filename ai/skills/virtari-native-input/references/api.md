@@ -226,7 +226,7 @@ Source: `native/packages/native-input/src/InputField.tsx`
 
 ```tsx
 export function InputField({
-  label, description, error, afterControl, requiredLabel, metaLayout, descriptionAlign, errorAlign, counterAlign, labelProps,
+  label, description, error, afterControl, requiredLabel, metaLayout, descriptionAlign, errorAlign, counterAlign, labelProps, labelPlacement,
   counter, showCounter = false, counterFormatter = defaultCounterFormatter, clearable = false, clearLabel = "Clear", leftSection, rightSection,
   invalid, required, disabled, readOnly, style, value, defaultValue, onChangeText, maxLength, size, ref, ...props
 }: InputFieldProps);
@@ -342,7 +342,7 @@ export function PasswordInput({
   revealable = true, revealed, defaultRevealed = false, onRevealedChange, showStrengthMeter = true, showStrengthBar = true,
   showRequirements = false, showFeedback = false, requirements, requirementsLabel, strengthStandard, minLength, strongLength,
   strengthOptions, strengthFormatter, onStrengthChange, strengthLabel, strengthStyle, showPasswordLabel = "Show password",
-  hidePasswordLabel = "Hide password", metLabel, unmetLabel, style, size, value, defaultValue, onChangeText, ...props
+  hidePasswordLabel = "Hide password", metLabel, unmetLabel, style, size, value, defaultValue, onChangeText, onSelectionChange, ref, ...props
 }: PasswordInputProps);
 ```
 
@@ -363,7 +363,7 @@ Source: `native/packages/native-input/src/PasswordInputField.tsx`
 
 ```tsx
 export function PasswordInputField({
-  label, description, error, requiredLabel, metaLayout, descriptionAlign, errorAlign, counterAlign, labelProps,
+  label, description, error, requiredLabel, metaLayout, descriptionAlign, errorAlign, counterAlign, labelProps, labelPlacement,
   counter, showCounter = false, counterFormatter = defaultCounterFormatter, invalid, required, disabled, readOnly, style,
   value, defaultValue, onChangeText, maxLength, ref, ...props
 }: PasswordInputFieldProps);

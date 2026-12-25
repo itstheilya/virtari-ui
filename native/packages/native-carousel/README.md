@@ -34,6 +34,8 @@ From the example page (`Swipe`):
 - Put one element per slide inside Carousel. CarouselSlide fills its place and wraps plain words. All slides are as tall as the tallest.
 - Dots are on by default. They are one control: tap one, slide a finger along them, or swipe up and down with a screen reader. Turn them off only when navigation is on. Over ten pages a number is drawn.
 - slidesPerView={1.2} with spaceBetween lets the next slide peek in. centeredSlides keeps the active one in the middle.
+- minSlideWidth makes it responsive to its own width: as many slides as fit at that width are shown, never fewer than slidesPerView, and a peeking part such as the .2 of 1.2 is kept. One card on a phone becomes three on a tablet without reading the window.
+- After a rotation, a split or any other change of width the same slide is put back in place, without an animation.
 - onSlideChange gives the index. The ref has slideTo, slideNext, slidePrev, play, pause and activeIndex.
 - autoplay always draws a pause button. It stops when somebody swipes or presses, waits while a finger is down, and does not start with reduced motion or a screen reader.
 - effect is slide, fade or coverflow. orientation vertical needs a height on the carousel.

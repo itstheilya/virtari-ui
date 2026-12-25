@@ -53,13 +53,13 @@
     --vds-overlay-border: var(--_vds-bordered-overlay-border, var(--_vds-glass-overlay-border, var(--_vds-liquid-overlay-border, var(--vds-color-neutral-a3))));
     --vds-field-rest-bg: var(--_vds-bordered-field-rest-bg, var(--_vds-elevated-field-rest-bg, var(--_vds-glass-field-rest-bg, var(--_vds-liquid-field-rest-bg, var(--vds-color-surface-field)))));
     --vds-field-bg: color-mix(in oklch, var(--vds-color-neutral-a4) calc(var(--_vds-field-strong) * 100%), var(--vds-field-rest-bg));
-    /* Every mode gives a field one boundary cue at 3:1 or better (WCAG 1.4.11):
-       a bottom line here, a full border in bordered and on liquid glass. neutral-a9
-       measures 3.2:1 (light) to 4.5:1 (dark) on steps 1 to 4. */
+    /* Fields are quiet at rest: fill only here, a soft border in bordered and on
+       liquid glass. The 3:1 boundary arrives with focus, an invalid state, and
+       for anyone who asks for more contrast (the prefers-contrast block below). */
     --vds-field-border: var(--_vds-bordered-field-border, var(--_vds-liquid-field-border, transparent));
     --vds-field-border-hover: var(--_vds-bordered-field-border-hover, var(--_vds-liquid-field-border-hover, transparent));
-    --vds-field-indicator: var(--_vds-bordered-field-indicator, var(--_vds-liquid-field-indicator, var(--vds-color-neutral-a9)));
-    --vds-field-indicator-hover: var(--_vds-bordered-field-indicator-hover, var(--_vds-liquid-field-indicator-hover, var(--vds-color-neutral-a10)));
+    --vds-field-indicator: var(--_vds-bordered-field-indicator, var(--_vds-liquid-field-indicator, transparent));
+    --vds-field-indicator-hover: var(--_vds-bordered-field-indicator-hover, var(--_vds-liquid-field-indicator-hover, transparent));
     /* Overlays float over unknown content, so they keep a shadow in every mode. */
     --vds-surface-shadow: var(--_vds-elevated-surface-shadow, var(--_vds-glass-surface-shadow, var(--_vds-liquid-surface-shadow, 0 0 0 0 transparent)));
     --vds-navigation-shadow: var(--_vds-elevated-navigation-shadow, var(--_vds-glass-navigation-shadow, var(--_vds-liquid-navigation-shadow, 0 0 0 0 transparent)));
@@ -105,8 +105,8 @@
 ```css
 @layer tokens {
   /*
-   * Bordered: a surface separates by its line. One fill everywhere, step 6 on
-   * containers (decorative, not a control boundary), neutral-a9 on controls.
+   * Bordered: a surface separates by its line. One fill everywhere, quiet neutral-a4 on
+   * containers and neutral-a6 on controls. Focus and more contrast bring the 3:1 edge.
    */
   :root, [data-theme] {
     --vds-color-mode-overlay-bordered: var(--vds-color-neutral-1);
@@ -126,12 +126,12 @@
     --_vds-bordered-surface-bg: var(--_vds-on-bordered) var(--vds-color-bg);
     --_vds-bordered-navigation-bg: var(--_vds-on-bordered) var(--vds-color-bg);
     --_vds-bordered-overlay-bg: var(--_vds-on-bordered) var(--vds-color-mode-overlay-bordered);
-    --_vds-bordered-surface-border: var(--_vds-on-bordered) var(--vds-color-neutral-6);
-    --_vds-bordered-navigation-border: var(--_vds-on-bordered) var(--vds-color-neutral-6);
-    --_vds-bordered-overlay-border: var(--_vds-on-bordered) var(--vds-color-neutral-6);
+    --_vds-bordered-surface-border: var(--_vds-on-bordered) var(--vds-color-neutral-a4);
+    --_vds-bordered-navigation-border: var(--_vds-on-bordered) var(--vds-color-neutral-a4);
+    --_vds-bordered-overlay-border: var(--_vds-on-bordered) var(--vds-color-neutral-a4);
     --_vds-bordered-field-rest-bg: var(--_vds-on-bordered) var(--vds-color-bg);
-    --_vds-bordered-field-border: var(--_vds-on-bordered) var(--vds-color-neutral-a9);
-    --_vds-bordered-field-border-hover: var(--_vds-on-bordered) var(--vds-color-neutral-a10);
+    --_vds-bordered-field-border: var(--_vds-on-bordered) var(--vds-color-neutral-a6);
+    --_vds-bordered-field-border-hover: var(--_vds-on-bordered) var(--vds-color-neutral-a8);
     --_vds-bordered-field-indicator: var(--_vds-on-bordered) transparent;
     --_vds-bordered-field-indicator-hover: var(--_vds-on-bordered) transparent;
     --_vds-bordered-overlay-shadow: var(--_vds-on-bordered)
@@ -276,9 +276,9 @@
       --vds-surface-rim: 0 0 0 0 transparent;
     }
     [data-theme], [data-surface-style], [data-field-tone] {
-      --_vds-glass-surface-border: var(--_vds-on-glass-solid) var(--vds-color-neutral-6);
-      --_vds-glass-navigation-border: var(--_vds-on-glass-solid) var(--vds-color-neutral-6);
-      --_vds-glass-overlay-border: var(--_vds-on-glass-solid) var(--vds-color-neutral-6);
+      --_vds-glass-surface-border: var(--_vds-on-glass-solid) var(--vds-color-neutral-a5);
+      --_vds-glass-navigation-border: var(--_vds-on-glass-solid) var(--vds-color-neutral-a5);
+      --_vds-glass-overlay-border: var(--_vds-on-glass-solid) var(--vds-color-neutral-a5);
     }
   }
   @media (prefers-reduced-transparency: reduce), (prefers-contrast: more), (forced-colors: active) {
@@ -293,9 +293,9 @@
       --vds-surface-rim: 0 0 0 0 transparent;
     }
     [data-theme], [data-surface-style], [data-field-tone] {
-      --_vds-glass-surface-border: var(--_vds-on-glass-solid) var(--vds-color-neutral-6);
-      --_vds-glass-navigation-border: var(--_vds-on-glass-solid) var(--vds-color-neutral-6);
-      --_vds-glass-overlay-border: var(--_vds-on-glass-solid) var(--vds-color-neutral-6);
+      --_vds-glass-surface-border: var(--_vds-on-glass-solid) var(--vds-color-neutral-a5);
+      --_vds-glass-navigation-border: var(--_vds-on-glass-solid) var(--vds-color-neutral-a5);
+      --_vds-glass-overlay-border: var(--_vds-on-glass-solid) var(--vds-color-neutral-a5);
     }
   }
 }
@@ -409,9 +409,9 @@
       --vds-surface-rim: 0 0 0 0 transparent;
     }
     [data-theme], [data-surface-style], [data-field-tone] {
-      --_vds-liquid-surface-border: var(--_vds-on-liquid-solid) var(--vds-color-neutral-6);
-      --_vds-liquid-navigation-border: var(--_vds-on-liquid-solid) var(--vds-color-neutral-6);
-      --_vds-liquid-overlay-border: var(--_vds-on-liquid-solid) var(--vds-color-neutral-6);
+      --_vds-liquid-surface-border: var(--_vds-on-liquid-solid) var(--vds-color-neutral-a5);
+      --_vds-liquid-navigation-border: var(--_vds-on-liquid-solid) var(--vds-color-neutral-a5);
+      --_vds-liquid-overlay-border: var(--_vds-on-liquid-solid) var(--vds-color-neutral-a5);
     }
   }
   @media (prefers-reduced-transparency: reduce), (prefers-contrast: more), (forced-colors: active) {
@@ -430,9 +430,9 @@
       --vds-surface-rim: 0 0 0 0 transparent;
     }
     [data-theme], [data-surface-style], [data-field-tone] {
-      --_vds-liquid-surface-border: var(--_vds-on-liquid-solid) var(--vds-color-neutral-6);
-      --_vds-liquid-navigation-border: var(--_vds-on-liquid-solid) var(--vds-color-neutral-6);
-      --_vds-liquid-overlay-border: var(--_vds-on-liquid-solid) var(--vds-color-neutral-6);
+      --_vds-liquid-surface-border: var(--_vds-on-liquid-solid) var(--vds-color-neutral-a5);
+      --_vds-liquid-navigation-border: var(--_vds-on-liquid-solid) var(--vds-color-neutral-a5);
+      --_vds-liquid-overlay-border: var(--_vds-on-liquid-solid) var(--vds-color-neutral-a5);
     }
   }
 }
@@ -511,7 +511,7 @@
        inputs in its surface-* package. Light values here, dark values below. */
     /* The selected segment of a tab strip: always lighter than its track. */
     --vds-color-segment-selected:       var(--vds-color-neutral-1);
-    --vds-color-mode-nav-tonal:         var(--vds-color-neutral-3);
+    --vds-color-mode-nav-tonal:         var(--vds-color-neutral-2);
     --vds-color-mode-overlay-solid:     var(--vds-color-neutral-1);
     --vds-shadow-ink: 0.2 0.03 var(--vds-neutral-hue);
     --vds-shadow-strength: 1;
@@ -621,7 +621,7 @@
     --vds-color-border-info:           var(--vds-color-info-7);
     --vds-color-border-info-strong:    var(--vds-color-info-9);
     --vds-color-border-accent:         var(--vds-color-accent-7);
-    --vds-color-border-accent-strong:  var(--vds-color-accent-9);
+    --vds-color-border-accent-strong:  var(--vds-color-accent-11);
   }
 
   /* Light warning-9 is 2.57:1 against the canvas, so the strong warning

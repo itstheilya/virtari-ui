@@ -25,6 +25,8 @@ React Native package of Virtari Native (snapshot 0.1.0). It mirrors the web pack
 - pick replaces the document picker, for a photo library or camera. Return UploadFile objects, or null when cancelled.
 - FileUpload.Input is one form row that stands alone and shows its own errors. It takes its name from the surrounding field or accessibilityLabel.
 - Item exposes Name, Size, Status, Progress, Retry and Remove for a custom row.
+- FileUpload.List lays the files out in columns once it is wide: as many as fit with at least minColumnWidth (default 320) each, up to columns (default 3). It goes by its own width. columns={1} keeps one column.
+- Adding and removing a file, and the end of an upload, are announced on iOS and Android. FileUpload.Errors is a live region that stays mounted.
 
 ## Known limits and mistakes to avoid
 
@@ -34,6 +36,7 @@ React Native package of Virtari Native (snapshot 0.1.0). It mirrors the web pack
 - A file is identified by its uri. Picking the same uri twice adds it once.
 - A provider may leave out the size. Such a file passes the size limits, so check again on the server.
 - The success and error states need status or error. Progress at 100 alone goes back to showing the size.
+- In columns, a removed file closes its own cell before the others move up. Custom children of List must be FileUpload.Item for the columns to apply.
 
 Related package IDs: `native-button`, `native-icons`, `native-core`. Discover their focused skills from the catalog; do not load all packages at once.
 

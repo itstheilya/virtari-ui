@@ -1,7 +1,7 @@
 {
   "name": "@virtari-packages/native-bottom-nav",
   "version": "0.1.0",
-  "description": "The bar of three to five destinations at the bottom of a phone screen, with a mark that slides and can be dragged, badges, an action button and glass.",
+  "description": "The bar of three to five destinations at the bottom of a phone screen, which becomes a side rail on tablets and a low bar on a phone held sideways, with a mark that slides and can be dragged, badges, an action button and glass.",
   "license": "MIT",
   "author": "Virtari",
   "homepage": "https://github.com/itstheilya/virtari-ui/tree/main/native/packages/native-bottom-nav#readme",

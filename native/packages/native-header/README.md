@@ -37,7 +37,9 @@ From the example page (`Large title`):
 - With scroll, each row has a sticky mode: none scrolls away, always stays, smart returns on the way up, collapse folds past collapseAt.
 - For the iOS pattern use HeaderMain sticky="always" with a HeaderTitle, and a HeaderLargeTitle with the same words. The small title fades in when the large one has left.
 - transparent="at-top" keeps the header clear until the page moves under it.
-- It pads the status bar by itself. Set safeArea={false} inside a safe area view.
+- It pads the status bar by itself, and the sides when a notch or camera is there in landscape. Set safeArea={false} inside a safe area view.
+- In a window under 480 points high, such as a phone on its side, a row without height is 48 points instead of 56. A height you set is kept.
+- Rows are centred and at most 1280 points wide (width="xl"), so on a tablet the bar lines up with a Section of the same width. Set width or contained={false} to change it.
 
 ## Limits and mistakes to avoid
 

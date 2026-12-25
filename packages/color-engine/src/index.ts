@@ -88,7 +88,7 @@ export const NEUTRAL_PALETTE_PRESETS: readonly NeutralPalettePreset[] = [
   { id: "plum-smoke", label: "Plum Smoke", description: "Elegant violet neutral", hue: 310, chroma: 0.016 },
   { id: "aubergine", label: "Aubergine", description: "Dark purple editorial cast", hue: 325, chroma: 0.024 },
   { id: "orchid-ash", label: "Orchid Ash", description: "Modern purple gray", hue: 290, chroma: 0.018 },
-  { id: "balanced", label: "Balanced", description: "Virtari Slate, the default neutral", hue: 265, chroma: 0.012 },
+  { id: "balanced", label: "Balanced", description: "Virtari gray, the default neutral", hue: 292, chroma: 0.012 },
 ] as const;
 
 // The "Virtari Slate" neutral curve. These mirror packages/tokens/src/colors/primitives/neutral.css
@@ -220,7 +220,7 @@ function toScale(values: string[]): ColorScale {
 }
 
 export function generateNeutralScale(theme: ThemeName = "light", options: NeutralScaleOptions = {}): ColorScale {
-  const hue = normalizeHue(options.hue ?? 265);
+  const hue = normalizeHue(options.hue ?? 292);
   const chroma = clamp(options.chroma ?? NEUTRAL_CHROMA_REFERENCE, 0, 0.04);
   const oled = theme === "dark" && Boolean(options.oled);
   const lightness = theme === "light" ? LIGHT_LIGHTNESS : oled ? OLED_LIGHTNESS : DARK_LIGHTNESS;
@@ -365,7 +365,7 @@ export interface GenerateThemeOptions {
 export function generateVirtariTheme(options: GenerateThemeOptions): VirtariColorTheme {
   const suggested = suggestAccents(options.primary);
   const accent = options.accent ?? suggested.find(item => item.strategy === (options.accentStrategy ?? "complementary"))?.color ?? suggested[0].color;
-  const neutralHue = options.neutral?.hue ?? 265;
+  const neutralHue = options.neutral?.hue ?? 292;
   const neutralChroma = options.neutral?.chroma ?? 0.012;
   const build = (theme: ThemeName) => {
     const primary = generateColorScale(options.primary, theme);

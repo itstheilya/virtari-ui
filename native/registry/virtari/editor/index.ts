@@ -1,9 +1,26 @@
-export { Editor, type EditorHandle, type EditorImage, type EditorProps } from "./Editor";
-export { EDITOR_LABELS, type EditorLabels } from "./labels";
+export { COLOR_KEYS, highlightColor, readColor, textColor } from "./colors";
+export { findMatches, replaceMatches, type EditorFindOptions, type EditorMatch } from "./find";
+export { createHistory, recordHistory, travelHistory, type EditorHistory } from "./history";
+export { fromHTML } from "./html";
+export { toHTML } from "./html-write";
 export { fromMarkdown, toMarkdown } from "./markdown";
+export type { MarkdownOptions } from "./markdown-read";
 export {
-  addMark, changeText, createBlock, createBlockId, createEditorValue, diffText, editorMetrics, hasMark, isTextBlock, linkAt, mergeBlocks, moveBlock,
-  normalizeMarks, ordinalOf, removeMark, segmentsOf, setBlockType, shortcutFor, splitBlock, toPlainText, toggleMark,
-  type EditorBlock, type EditorBlockType, type EditorMark, type EditorMarkType, type EditorMetrics, type EditorSegment, type EditorSelection,
-  type EditorValue, type TextChange,
+  addMark, cellKey, changeText, childrenEnd, clearMarks, cloneBlock, createBlock, createBlockId, createEditorValue, createTable, deleteWholeMentions, diffText,
+  duplicateBlocks, editTable, editorMetrics, getUnit, hasMark, headingLevel, hiddenBlocks, indentBlock, isListBlock, isTextBlock, joinText, linkAt, markAt,
+  mergeBlocks, moveBlock, moveBlockNear, moveBlocks, nextCell, normalizeMarks, ordinalLabel, ordinalOf, ordinalsOf, removeBlocks, removeMark, segmentsOf,
+  setBlockType, shortcutFor, sliceText, splitBlock, toPlainText, toggleMark, MAX_INDENT,
+  type EditorAlignment, type EditorBlock, type EditorBlockType, type EditorCalloutTone, type EditorColorKey, type EditorCommentThread, type EditorDecoration,
+  type EditorImageWidth, type EditorMark, type EditorMarkType, type EditorMetrics, type EditorSegment, type EditorSelection, type EditorTable,
+  type EditorTableAction, type EditorTableCell, type EditorText, type EditorToggleMark, type EditorTyping, type EditorUnit, type EditorValue, type TextChange,
 } from "./model";
+export { limitBlocks, pasteBlocks, pasteInto } from "./paste";
+export { isSafeLinkUrl, safeImageSource } from "./safe-url";
+export { autoLink, inlineShortcut, insertMention, mentionQuery, type MentionQuery } from "./typing";
+export { Editor, type EditorHandle, type EditorProps } from "./Editor";
+export { EDITOR_LABELS, type EditorLabels } from "./labels";
+export type { EditorBlockRenderProps, EditorBlockRenderer } from "./row-types";
+export { shortcutOf, type EditorShortcut } from "./shortcuts";
+export { ALL_TOOLS as EDITOR_TOOLS, type EditorTool } from "./tools";
+export type { EditorCopy, EditorImage } from "./useActions";
+export type { EditorMentionItem, EditorMentionSource } from "./useMentions";

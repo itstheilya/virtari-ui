@@ -190,6 +190,11 @@ All documentation sections importing this package (some demonstrate another pack
 - `rtl/4` — Spinner; source `apps/docs/src/pages/RTLPage.tsx` lines 154–174.
 - `rtl/5` — Tabs; source `apps/docs/src/pages/RTLPage.tsx` lines 176–206.
 - `rtl/6` — Audited components; source `apps/docs/src/pages/RTLPage.tsx` lines 208–237.
+- `shaders/1` — {say("All shaders", "همهٔ شیدرها")}; source `apps/docs/src/pages/ShadersPage.tsx` lines 275–306.
+- `shaders/2` — {say("Playground", "زمین بازی")}; source `apps/docs/src/pages/ShadersPage.tsx` lines 309–372.
+- `shaders/3` — {say("In real places", "در جاهای واقعی")}; source `apps/docs/src/pages/ShadersPage.tsx` lines 375–498.
+- `shaders/4` — {say("Rules of use", "قاعده‌های استفاده")}; source `apps/docs/src/pages/ShadersPage.tsx` lines 500–549.
+- `shaders/5` — {say("Usage", "استفاده")}; source `apps/docs/src/pages/ShadersPage.tsx` lines 551–578.
 - `sidebar/1` — Structure; source `apps/docs/src/pages/SidebarPage.tsx` lines 451–491.
 - `sidebar/2` — Basic — collapse + filter search; source `apps/docs/src/pages/SidebarPage.tsx` lines 514–557.
 - `sidebar/3` — Submenu + dropdown behaviour; source `apps/docs/src/pages/SidebarPage.tsx` lines 565–600.
@@ -222,6 +227,13 @@ All documentation sections importing this package (some demonstrate another pack
 - `switch/2` — States; source `apps/docs/src/pages/SwitchPage.tsx` lines 19–26.
 - `switch/3` — Labels and form reset; source `apps/docs/src/pages/SwitchPage.tsx` lines 28–37.
 - `switch/4` — Usage; source `apps/docs/src/pages/SwitchPage.tsx` lines 39–50.
+- `theme-switch/1` — Looks; source `apps/docs/src/pages/ThemeSwitchPage.tsx` lines 47–58.
+- `theme-switch/2` — Page transitions; source `apps/docs/src/pages/ThemeSwitchPage.tsx` lines 60–71.
+- `theme-switch/3` — Sizes; source `apps/docs/src/pages/ThemeSwitchPage.tsx` lines 73–79.
+- `theme-switch/4` — Disabled; source `apps/docs/src/pages/ThemeSwitchPage.tsx` lines 81–86.
+- `theme-switch/5` — Usage; source `apps/docs/src/pages/ThemeSwitchPage.tsx` lines 88–100.
+- `theme-switch/6` — Light, dark or system; source `apps/docs/src/pages/ThemeSwitchPage.tsx` lines 102–116.
+- `theme-switch/7` — No flash on load; source `apps/docs/src/pages/ThemeSwitchPage.tsx` lines 118–122.
 - `toast/1` — Live Toaster controls; source `apps/docs/src/pages/ToastPage.tsx` lines 261–382.
 - `toast/2` — Variants; source `apps/docs/src/pages/ToastPage.tsx` lines 388–451.
 - `toast/3` — Positions; source `apps/docs/src/pages/ToastPage.tsx` lines 461–489.

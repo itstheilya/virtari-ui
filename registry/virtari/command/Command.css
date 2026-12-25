@@ -152,6 +152,11 @@
     display: flex;
     flex-direction: column;
   }
+  /* A group whose items are all filtered out is hidden by attribute; the
+     flex display above would otherwise keep its heading on screen. */
+  .vds-command-group[hidden] {
+    display: none;
+  }
   .vds-command-group [cmdk-group-heading] {
     padding-inline: var(--vds-command-group-heading-padding-inline);
     padding-block: var(--vds-command-group-heading-padding-block);

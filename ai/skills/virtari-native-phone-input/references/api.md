@@ -90,7 +90,7 @@ export interface CountrySheetProps {
 Source: `native/packages/native-phone-input/src/CountrySheet.tsx`
 
 ```tsx
-export function CountrySheet(props: CountrySheetProps);
+export function CountrySheet({ open, onClose, country, onSelect, items, pinned, locale, labels, triggerRef }: CountrySheetProps);
 ```
 
 Source: `native/packages/native-phone-input/src/labels.ts`

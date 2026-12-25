@@ -98,7 +98,7 @@ Source: `native/packages/native-header/src/Header.tsx`
 export interface HeaderProps extends Omit<ViewProps, "ref" | "role"> {
   /** From `useHeaderScroll()`. The header then floats over the scroller, and its rows can react to it. */
   scroll?: HeaderScroll;
-  /** Stay clear of the status bar. Default true. */
+  /** Stay clear of the status bar, and of a notch or camera at the sides when the device is held sideways. Default true. */
   safeArea?: boolean;
   /** Space above, for a banner over the header. */
   topOffset?: number;
@@ -145,7 +145,7 @@ export interface HeaderRowProps extends Omit<ViewProps, "ref"> {
   /** Widest the content gets. Default `xl`. */
   width?: HeaderWidth;
   gap?: HeaderGap;
-  /** Default `md`, 56 points. */
+  /** Default `md`, 56 points, and `sm`, 48 points, in a window under 480 points high. */
   height?: HeaderHeight;
   /** Exact least height. Wins over `height`. */
   minHeight?: number;
@@ -164,7 +164,7 @@ Source: `native/packages/native-header/src/HeaderRow.tsx`
 
 ```tsx
 export function HeaderRow({
-  slot, sticky = "none", center = false, background = "none", gutter = "sm", width = "xl", gap = "sm", height = "md", minHeight, contained = true,
+  slot, sticky = "none", center = false, background = "none", gutter = "sm", width = "xl", gap = "sm", height, minHeight, contained = true,
   collapseAt, smartThreshold = 4, style, children, ref, ...props
 }: HeaderRowProps);
 ```

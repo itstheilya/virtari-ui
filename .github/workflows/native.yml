@@ -54,7 +54,7 @@ jobs:
         run: pnpm typecheck
 
       - name: Verify generated packages and registry
-        run: node scripts/build-charts-core.mjs --check && node scripts/build-packages.mjs --check --strict && node scripts/build-registry.mjs --check
+        run: node scripts/build-charts-core.mjs --check && node scripts/build-shaders-core.mjs --check && node scripts/build-packages.mjs --check --strict && node scripts/build-registry.mjs --check
 
       - name: Test components
         run: pnpm test --ci

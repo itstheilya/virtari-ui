@@ -1,6 +1,7 @@
 import { AccessibilityInfo } from "react-native";
 import { act, fireEvent, render, screen } from "@virtari-packages/native-test";
-import { Alert, AlertClose, AlertContent, AlertDescription, AlertIcon, AlertTitle, type AlertVariant } from "../src";
+import { ALERT_ACTIONS_BESIDE } from "../src/Alert.tokens";
+import { Alert, AlertActions, AlertClose, AlertContent, AlertDescription, AlertIcon, AlertTitle, type AlertVariant } from "../src";
 
 const body = <><AlertIcon /><AlertContent><AlertTitle>Could not save</AlertTitle><AlertDescription>Try again.</AlertDescription></AlertContent></>;
 let announce: jest.SpyInstance;
@@ -28,4 +29,22 @@ test("close asks to be dismissed, and open={false} takes it away", async () => {
   await view.rerender(at(false));
   await act(async () => { await new Promise((resolve) => setTimeout(resolve, 400)); });
   expect(screen.queryByText("Could not save", { includeHiddenElements: true })).toBeNull();
+});
+
+test("actions sit under the words while the alert is narrow and beside them once it is wide", async () => {
+  const { Text } = jest.requireActual("react-native");
+  await render(
+    <Alert testID="alert" live="off">
+      <AlertIcon />
+      <AlertContent><AlertTitle>Trial ends</AlertTitle></AlertContent>
+      <AlertClose testID="close" onPress={() => {}} />
+      <AlertActions testID="actions"><Text>Later</Text></AlertActions>
+    </Alert>,
+  );
+  const order = () => screen.getByTestId("alert").children.map((child) => (typeof child === "string" ? child : child.props.testID));
+  expect(screen.getByTestId("actions")).toHaveStyle({ width: "100%" });
+  expect(order().slice(-2)).toEqual(["close", "actions"]);
+  await fireEvent(screen.getByTestId("alert"), "layout", { nativeEvent: { layout: { x: 0, y: 0, width: ALERT_ACTIONS_BESIDE, height: 60 } } });
+  expect(screen.getByTestId("actions")).toHaveStyle({ flexShrink: 0, alignSelf: "center" });
+  expect(order().slice(-2)).toEqual(["actions", "close"]);
 });

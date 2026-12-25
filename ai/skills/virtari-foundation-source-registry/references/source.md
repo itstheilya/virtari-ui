@@ -3023,6 +3023,11 @@ Read [source-registry.md](../../virtari-design-system/references/source-registry
           "target": "~/src/virtari/components/data-table/utils/sticky.ts"
         },
         {
+          "path": "registry/virtari/data-table/utils/use-opener-focus.ts",
+          "type": "registry:file",
+          "target": "~/src/virtari/components/data-table/utils/use-opener-focus.ts"
+        },
+        {
           "path": "registry/virtari/data-table/utils/use-scroll-drag.ts",
           "type": "registry:file",
           "target": "~/src/virtari/components/data-table/utils/use-scroll-drag.ts"
@@ -6365,6 +6370,59 @@ Read [source-registry.md](../../virtari-design-system/references/source-registry
       "docs": "Import from \"./src/virtari/components/separator\". Source and styles are installed into your project and can be edited."
     },
     {
+      "name": "shaders",
+      "type": "registry:ui",
+      "title": "Shaders",
+      "description": "Shaders source component with Virtari tokens, behavior, and editable styles.",
+      "author": "Virtari",
+      "registryDependencies": [
+        "itstheilya/virtari-ui/util-cn#cli-v0.1.9",
+        "itstheilya/virtari-ui/util-use-composed-refs#cli-v0.1.9",
+        "itstheilya/virtari-ui/util-use-direction#cli-v0.1.9",
+        "itstheilya/virtari-ui/virtari-base#cli-v0.1.9",
+        "itstheilya/virtari-ui/virtari-license#cli-v0.1.9",
+        "itstheilya/virtari-ui/virtari-shaders-core#cli-v0.1.9"
+      ],
+      "files": [
+        {
+          "path": "registry/virtari/shaders/color.ts",
+          "type": "registry:file",
+          "target": "~/src/virtari/components/shaders/color.ts"
+        },
+        {
+          "path": "registry/virtari/shaders/gl.ts",
+          "type": "registry:file",
+          "target": "~/src/virtari/components/shaders/gl.ts"
+        },
+        {
+          "path": "registry/virtari/shaders/index.ts",
+          "type": "registry:file",
+          "target": "~/src/virtari/components/shaders/index.ts"
+        },
+        {
+          "path": "registry/virtari/shaders/Shader.css",
+          "type": "registry:file",
+          "target": "~/src/virtari/components/shaders/Shader.css"
+        },
+        {
+          "path": "registry/virtari/shaders/Shader.tokens.css",
+          "type": "registry:file",
+          "target": "~/src/virtari/components/shaders/Shader.tokens.css"
+        },
+        {
+          "path": "registry/virtari/shaders/Shader.tsx",
+          "type": "registry:file",
+          "target": "~/src/virtari/components/shaders/Shader.tsx"
+        },
+        {
+          "path": "registry/virtari/shaders/ticker.ts",
+          "type": "registry:file",
+          "target": "~/src/virtari/components/shaders/ticker.ts"
+        }
+      ],
+      "docs": "Import from \"./src/virtari/components/shaders\". Source and styles are installed into your project and can be edited."
+    },
+    {
       "name": "sidebar",
       "type": "registry:ui",
       "title": "Sidebar",
@@ -6850,6 +6908,63 @@ Read [source-registry.md](../../virtari-design-system/references/source-registry
       "docs": "Import from \"./src/virtari/components/textarea\". Source and styles are installed into your project and can be edited."
     },
     {
+      "name": "theme-switch",
+      "type": "registry:ui",
+      "title": "Theme Switch",
+      "description": "Theme Switch source component with Virtari tokens, behavior, and editable styles.",
+      "author": "Virtari",
+      "registryDependencies": [
+        "itstheilya/virtari-ui/util-cn#cli-v0.1.9",
+        "itstheilya/virtari-ui/util-spring#cli-v0.1.9",
+        "itstheilya/virtari-ui/util-use-composed-refs#cli-v0.1.9",
+        "itstheilya/virtari-ui/virtari-base#cli-v0.1.9",
+        "itstheilya/virtari-ui/virtari-license#cli-v0.1.9"
+      ],
+      "files": [
+        {
+          "path": "registry/virtari/theme-switch/geometry.ts",
+          "type": "registry:file",
+          "target": "~/src/virtari/components/theme-switch/geometry.ts"
+        },
+        {
+          "path": "registry/virtari/theme-switch/index.ts",
+          "type": "registry:file",
+          "target": "~/src/virtari/components/theme-switch/index.ts"
+        },
+        {
+          "path": "registry/virtari/theme-switch/looks.tsx",
+          "type": "registry:file",
+          "target": "~/src/virtari/components/theme-switch/looks.tsx"
+        },
+        {
+          "path": "registry/virtari/theme-switch/refraction.ts",
+          "type": "registry:file",
+          "target": "~/src/virtari/components/theme-switch/refraction.ts"
+        },
+        {
+          "path": "registry/virtari/theme-switch/ThemeSwitch.css",
+          "type": "registry:file",
+          "target": "~/src/virtari/components/theme-switch/ThemeSwitch.css"
+        },
+        {
+          "path": "registry/virtari/theme-switch/ThemeSwitch.tsx",
+          "type": "registry:file",
+          "target": "~/src/virtari/components/theme-switch/ThemeSwitch.tsx"
+        },
+        {
+          "path": "registry/virtari/theme-switch/themeTransition.ts",
+          "type": "registry:file",
+          "target": "~/src/virtari/components/theme-switch/themeTransition.ts"
+        },
+        {
+          "path": "registry/virtari/theme-switch/useTheme.ts",
+          "type": "registry:file",
+          "target": "~/src/virtari/components/theme-switch/useTheme.ts"
+        }
+      ],
+      "docs": "Import from \"./src/virtari/components/theme-switch\". Source and styles are installed into your project and can be edited."
+    },
+    {
       "name": "timeline",
       "type": "registry:ui",
       "title": "Timeline",
@@ -7293,6 +7408,118 @@ Read [source-registry.md](../../virtari-design-system/references/source-registry
         }
       ],
       "docs": "Import from \"./src/virtari/components/yoopta-editor\". Source and styles are installed into your project and can be edited."
+    },
+    {
+      "name": "virtari-shaders-core",
+      "type": "registry:lib",
+      "title": "Shaders Core",
+      "description": "Shader sources, palettes and settings shared by the Virtari web and React Native shader packs. No DOM and no React.",
+      "author": "Virtari",
+      "files": [
+        {
+          "path": "registry/virtari/virtari-shaders-core/compose.ts",
+          "type": "registry:file",
+          "target": "~/src/virtari/lib/shaders-core/compose.ts"
+        },
+        {
+          "path": "registry/virtari/virtari-shaders-core/glsl.ts",
+          "type": "registry:file",
+          "target": "~/src/virtari/lib/shaders-core/glsl.ts"
+        },
+        {
+          "path": "registry/virtari/virtari-shaders-core/grain.ts",
+          "type": "registry:file",
+          "target": "~/src/virtari/lib/shaders-core/grain.ts"
+        },
+        {
+          "path": "registry/virtari/virtari-shaders-core/index.ts",
+          "type": "registry:file",
+          "target": "~/src/virtari/lib/shaders-core/index.ts"
+        },
+        {
+          "path": "registry/virtari/virtari-shaders-core/palettes.ts",
+          "type": "registry:file",
+          "target": "~/src/virtari/lib/shaders-core/palettes.ts"
+        },
+        {
+          "path": "registry/virtari/virtari-shaders-core/settings.ts",
+          "type": "registry:file",
+          "target": "~/src/virtari/lib/shaders-core/settings.ts"
+        },
+        {
+          "path": "registry/virtari/virtari-shaders-core/shaders/aurora.ts",
+          "type": "registry:file",
+          "target": "~/src/virtari/lib/shaders-core/shaders/aurora.ts"
+        },
+        {
+          "path": "registry/virtari/virtari-shaders-core/shaders/contour.ts",
+          "type": "registry:file",
+          "target": "~/src/virtari/lib/shaders-core/shaders/contour.ts"
+        },
+        {
+          "path": "registry/virtari/virtari-shaders-core/shaders/dots.ts",
+          "type": "registry:file",
+          "target": "~/src/virtari/lib/shaders-core/shaders/dots.ts"
+        },
+        {
+          "path": "registry/virtari/virtari-shaders-core/shaders/film.ts",
+          "type": "registry:file",
+          "target": "~/src/virtari/lib/shaders-core/shaders/film.ts"
+        },
+        {
+          "path": "registry/virtari/virtari-shaders-core/shaders/fluted.ts",
+          "type": "registry:file",
+          "target": "~/src/virtari/lib/shaders-core/shaders/fluted.ts"
+        },
+        {
+          "path": "registry/virtari/virtari-shaders-core/shaders/gel.ts",
+          "type": "registry:file",
+          "target": "~/src/virtari/lib/shaders-core/shaders/gel.ts"
+        },
+        {
+          "path": "registry/virtari/virtari-shaders-core/shaders/halo.ts",
+          "type": "registry:file",
+          "target": "~/src/virtari/lib/shaders-core/shaders/halo.ts"
+        },
+        {
+          "path": "registry/virtari/virtari-shaders-core/shaders/index.ts",
+          "type": "registry:file",
+          "target": "~/src/virtari/lib/shaders-core/shaders/index.ts"
+        },
+        {
+          "path": "registry/virtari/virtari-shaders-core/shaders/liquid.ts",
+          "type": "registry:file",
+          "target": "~/src/virtari/lib/shaders-core/shaders/liquid.ts"
+        },
+        {
+          "path": "registry/virtari/virtari-shaders-core/shaders/mesh.ts",
+          "type": "registry:file",
+          "target": "~/src/virtari/lib/shaders-core/shaders/mesh.ts"
+        },
+        {
+          "path": "registry/virtari/virtari-shaders-core/shaders/silk.ts",
+          "type": "registry:file",
+          "target": "~/src/virtari/lib/shaders-core/shaders/silk.ts"
+        },
+        {
+          "path": "registry/virtari/virtari-shaders-core/shaders/smoke.ts",
+          "type": "registry:file",
+          "target": "~/src/virtari/lib/shaders-core/shaders/smoke.ts"
+        },
+        {
+          "path": "registry/virtari/virtari-shaders-core/shaders/wake.ts",
+          "type": "registry:file",
+          "target": "~/src/virtari/lib/shaders-core/shaders/wake.ts"
+        },
+        {
+          "path": "registry/virtari/virtari-shaders-core/types.ts",
+          "type": "registry:file",
+          "target": "~/src/virtari/lib/shaders-core/types.ts"
+        }
+      ],
+      "registryDependencies": [
+        "itstheilya/virtari-ui/virtari-license#cli-v0.1.9"
+      ]
     },
     {
       "name": "surface-bordered",
@@ -7981,6 +8208,7 @@ Read [source-registry.md](../../virtari-design-system/references/source-registry
         "itstheilya/virtari-ui/segmented-control#cli-v0.1.9",
         "itstheilya/virtari-ui/select#cli-v0.1.9",
         "itstheilya/virtari-ui/separator#cli-v0.1.9",
+        "itstheilya/virtari-ui/shaders#cli-v0.1.9",
         "itstheilya/virtari-ui/sidebar#cli-v0.1.9",
         "itstheilya/virtari-ui/skeleton#cli-v0.1.9",
         "itstheilya/virtari-ui/slider#cli-v0.1.9",
@@ -7992,6 +8220,7 @@ Read [source-registry.md](../../virtari-design-system/references/source-registry
         "itstheilya/virtari-ui/tag-input#cli-v0.1.9",
         "itstheilya/virtari-ui/text#cli-v0.1.9",
         "itstheilya/virtari-ui/textarea#cli-v0.1.9",
+        "itstheilya/virtari-ui/theme-switch#cli-v0.1.9",
         "itstheilya/virtari-ui/timeline#cli-v0.1.9",
         "itstheilya/virtari-ui/toast#cli-v0.1.9",
         "itstheilya/virtari-ui/toggle#cli-v0.1.9",
@@ -8410,6 +8639,7 @@ function agentContract(skillsDirectory, target = SOURCE_PREFIX) {
 
 Before implementing or reviewing UI, read \`${router}\` and follow its discovery-first workflow. The lookup tables for spacing, size, shape, color, elevation and motion are in \`${rules}\`; look values up there instead of estimating them.
 The rules below are for React and CSS. For work in the Virtari design file read \`${skill("virtari-design-file")}\` instead, and for React Native read \`${skill("virtari-react-native")}\` when that skill is installed.
+Before choosing, creating, wrapping or editing a component read \`${skill("virtari-component-decisions")}\`: use, configure, compose, wrap, and only then create or edit. Never edit an installed component to change its look, never select its internal classes, and never declare a name that starts with \`vds-\`.
 Search the local Virtari target or Registry before creating a component. Add an existing component with the Virtari CLI instead of cloning it with raw markup.
 When no component exists, compose Virtari layout primitives and exact utilities. Reusable component CSS must consume existing Virtari semantic variables; do not invent foundation variables, spacing values, colors, radii, shadows, or motion constants in application code.
 

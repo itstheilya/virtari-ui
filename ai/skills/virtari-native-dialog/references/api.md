@@ -172,7 +172,7 @@ export interface DialogContentProps extends Omit<ViewProps, "role" | "ref" | "st
   /** Colored strip along the top. The title still has to say what it means. */
   intent?: DialogIntent;
   backdrop?: DialogBackdrop;
-  /** Fills the screen on phones. */
+  /** Fills the window when it is narrow or short: a phone either way up, or a small split window. */
   responsive?: boolean;
   showCloseButton?: boolean;
   closeButtonLabel?: string;

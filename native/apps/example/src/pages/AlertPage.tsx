@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { View } from "react-native";
-import { Alert, AlertClose, AlertContent, AlertDescription, AlertIcon, AlertTitle, type AlertAppearance, type AlertSize, type AlertVariant } from "@virtari-packages/native-alert";
+import { Alert, AlertActions, AlertClose, AlertContent, AlertDescription, AlertIcon, AlertTitle, type AlertAppearance, type AlertSize, type AlertVariant } from "@virtari-packages/native-alert";
 import { Button } from "@virtari-packages/native-button";
 import { useTheme } from "@virtari-packages/native-core";
 import { Text } from "@virtari-packages/native-text";
@@ -49,14 +49,18 @@ export function AlertPage() {
           </Alert>
         ))}
       </Demo>
-      <Demo title="With an action">
+      <Demo title="With actions" description="Under the words while the alert is narrow, beside them once it is wide.">
         <Alert variant="warning" live="off">
           <AlertIcon />
           <AlertContent>
             <AlertTitle>Your trial ends tomorrow</AlertTitle>
             <AlertDescription>Pick a plan to keep your projects.</AlertDescription>
-            <Button size="xs" color="warning" style={{ alignSelf: "flex-start", marginTop: theme.space[1.5] }}>See plans</Button>
           </AlertContent>
+          <AlertClose onPress={() => {}} />
+          <AlertActions>
+            <Button size="sm" variant="ghost" color="warning">Later</Button>
+            <Button size="sm" color="warning">See plans</Button>
+          </AlertActions>
         </Alert>
         <Alert live="off"><AlertIcon /><Text size="2" tone="inherit" style={{ flex: 1 }}>One line, without a title.</Text></Alert>
       </Demo>

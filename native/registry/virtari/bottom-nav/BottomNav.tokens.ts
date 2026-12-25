@@ -17,6 +17,8 @@ export const PILL_REACH = { x: 16, y: 4 };
 export const UNDERLINE = { span: 0.48, thickness: 3 };
 export const FAB = { size: 56, icon: 24, lift: 22 };
 export const BADGE = { size: 16, dot: 8, ring: 2, text: 10 };
+/** Width of the side rail, safe area apart. */
+export const RAIL_WIDTH = 80;
 /** Space between a floating bar and the screen edges. */
 export const FLOAT_MARGIN = { side: 24, bottom: 12 };
 

@@ -1,20 +1,29 @@
-import { useCallback, useEffect, useImperativeHandle, useLayoutEffect, useMemo, useRef, useState, type Ref } from "react";
-import { Keyboard, Linking, View, type StyleProp, type ViewStyle } from "react-native";
-import { useSharedValue } from "react-native-reanimated";
-import { useFieldControl, useTheme } from "../../lib/core";
-import { fieldFrameStyle } from "../../lib/primitives";
-import { useControllableState, useEvent, type TextInputRef } from "../../lib/utils";
-import { EditorBlockRow, type BlockHandlers, type DragState } from "./EditorBlock";
-import { EditorToolbar } from "./EditorToolbar";
-import { EDITOR_LABELS, type EditorLabels } from "./labels";
+import { useEffect, useImperativeHandle, useLayoutEffect, useMemo, useRef, useState, type Ref, type RefObject } from "react";
+import { Keyboard, Linking, Platform, ScrollView, View, type StyleProp, type ViewStyle } from "react-native";
+import { useDirection, useFieldControl, useTheme } from "../../lib/core";
+import { EditorToolbar, ToolbarLinkEntry, type ToolbarSuggestion } from "../editor-toolbar";
+import { fieldFrameStyle, useWindowClass } from "../../lib/primitives";
+import { useEvent, type ScrollViewRef } from "../../lib/utils";
+import { CommentEntry } from "./CommentEntry";
+import { useEditorCore } from "./core";
+import { EDITOR, blockText } from "./Editor.tokens";
+import { EditorBlockRow } from "./EditorBlock";
+import { FindBar } from "./FindBar";
+import { toHTML } from "./html-write";
+import { mergeLabels, type EditorLabels } from "./labels";
 import { toMarkdown } from "./markdown";
-import {
-  addMark, changeText, createBlock, createEditorValue, diffText, hasMark, isTextBlock, linkAt, mergeBlocks, moveBlock, ordinalOf, removeMark,
-  setBlockType, shortcutFor, toggleMark,
-  type EditorBlock, type EditorBlockType, type EditorMarkType, type EditorSelection, type EditorValue,
-} from "./model";
-
-export interface EditorImage { src: string; alt?: string; aspectRatio?: number }
+import { TOGGLE_MARKS, getUnit, hasMark, hiddenBlocks, isTextBlock, markAt, moveBlockNear, ordinalsOf } from "./model";
+import type { BlockHandlers, EditorBlockRenderer, RowShared } from "./row-types";
+import { shortcutOf, type KeyInfo } from "./shortcuts";
+import { StatusBar } from "./StatusBar";
+import { ALL_TOOLS, blockChoices, chooseBlock, editorTools, type EditorTool } from "./tools";
+import { insertMention } from "./typing";
+import type { EditorAlignment, EditorBlock, EditorBlockType, EditorCommentThread, EditorMarkType, EditorTableAction, EditorToggleMark, EditorValue } from "./types";
+import { useActions, type EditorCopy, type EditorImage } from "./useActions";
+import { useEditing } from "./useEditing";
+import { useFind } from "./useFind";
+import { useMentions, type EditorMentionSource } from "./useMentions";
+import { useScrolling } from "./useScrolling";
 
 export interface EditorHandle {
   focus: () => void;
@@ -22,18 +31,32 @@ export interface EditorHandle {
   undo: () => void;
   redo: () => void;
   /** Applies to the selection in the focused block, or to what is typed next when nothing is selected. */
-  toggleMark: (type: Exclude<EditorMarkType, "link">) => void;
-  /** Turns the focused block into another kind. A divider or image is inserted after it. */
+  toggleMark: (type: EditorToggleMark) => void;
+  /** Colors the selection or what is typed next. Null removes the color. */
+  setColor: (type: "color" | "highlight", color: string | null) => void;
+  /** Turns the focused block into another kind. A divider, image or table is inserted after it. */
   setBlockType: (type: EditorBlockType) => void;
+  setAlignment: (align: EditorAlignment) => void;
+  indent: () => void;
+  outdent: () => void;
+  /** Adds blocks after the focused one, or at the end. */
+  insertBlocks: (blocks: EditorBlock[]) => void;
+  /** Changes the table the caret is in. */
+  editTable: (action: EditorTableAction | "remove") => void;
+  /** Starts block selection with these blocks chosen, or ends it with null. */
+  selectBlocks: (ids: string[] | null) => void;
+  openFind: (query?: string) => void;
+  closeFind: () => void;
   getValue: () => EditorValue;
   toMarkdown: () => string;
+  toHTML: () => string;
 }
 
 export interface EditorProps {
   value?: EditorValue;
   defaultValue?: EditorValue;
   onValueChange?: (value: EditorValue) => void;
-  /** Shows the document as text. Links can be pressed. */
+  /** Shows the document as text. Links can be pressed, toggles open and close. */
   readOnly?: boolean;
   disabled?: boolean;
   /** Shown in an empty document. */
@@ -41,18 +64,45 @@ export interface EditorProps {
   autoFocus?: boolean;
   /** `field` has the frame of an input. `plain` has none, for a full-screen document. */
   variant?: "field" | "plain";
-  /** The formatting bar above the keyboard. Default true. */
+  /** The formatting bar. Default true. */
   toolbar?: boolean;
+  /** Where the bar is: on the keyboard, or above the document. `auto` picks the keyboard in a compact window and the top in a wider one. Default `auto`. */
+  toolbarPlacement?: "auto" | "keyboard" | "top";
+  /** The features the bar offers, which also limits shortcuts and what a paste keeps. Default all. */
+  tools?: EditorTool[];
   /** Typing `/` at the start of an empty block offers block types in the bar. Default true. */
   slashMenu?: boolean;
-  /** `# `, `- `, `1. `, `[] `, `> `, three backticks and `---` at the start of a paragraph change its type. Default true. */
+  /** `# `, `- `, `1. `, `[] `, `> `, three backticks and `---` at the start of a paragraph change its type, and `**bold**`, `_italic_`, `` `code` `` and `~~strike~~` become marks. Default true. */
   markdownShortcuts?: boolean;
-  /** A grip beside every block to reorder it with a finger. Default true. */
+  /** A web or mail address followed by a space becomes a link. Default true. */
+  autoLinks?: boolean;
+  /** A grip beside every block to reorder it with a finger, and to choose blocks. Default true. */
   draggableBlocks?: boolean;
   /** Block types the bar offers, in order. `image` is offered only with `onRequestImage`. */
   blockTypes?: EditorBlockType[];
   /** Called when an image is asked for. Open your picker, upload, and resolve with the address, or with nothing to cancel. */
   onRequestImage?: () => Promise<EditorImage | null | undefined>;
+  /** Blocks of your own, by `kind`. Each draws an `embed` block; one with a `label` is offered in the block list. */
+  renderBlock?: Record<string, EditorBlockRenderer>;
+  /** People, tags and the like: what to offer after `@`, `#` or another character. */
+  mentions?: EditorMentionSource[];
+  /** Notes on ranges of text. Open ones are painted; give `onCommentsChange` to let people add them. */
+  comments?: EditorCommentThread[];
+  onCommentsChange?: (comments: EditorCommentThread[]) => void;
+  /** A commented range was pressed in a read-only document. */
+  onCommentPress?: (id: string) => void;
+  /** The most characters the document may hold. More is not accepted. */
+  maxLength?: number;
+  /** Words and characters under the document. Default false. */
+  statusBar?: boolean;
+  /** The editor scrolls its own content. Give it a height or `flex: 1` through `style`. */
+  scroll?: boolean;
+  /** The scroll view the editor sits in, so it can keep the caret in view and scroll while a block is dragged. */
+  scrollRef?: RefObject<ScrollViewRef | null>;
+  /** Block selection copies. Default: the clipboard on web, the share sheet on iOS and Android. */
+  onCopyBlocks?: (copy: EditorCopy) => void;
+  /** Android only: opens each block with an invisible character, for a keyboard that reports no key for Backspace at the start. It stops such a block from starting with a capital by itself. Default false. */
+  backspaceGuard?: boolean;
   /** Level a read-only "Heading 1" is announced at, so the document fits under the screen's own title. Default 2. */
   headingLevel?: number;
   /** A link was pressed in a read-only document. Default opens it with `Linking`. */
@@ -68,9 +118,8 @@ export interface EditorProps {
   testID?: string;
 }
 
-const ALL_BLOCKS: EditorBlockType[] = ["paragraph", "h1", "h2", "h3", "bullet", "number", "check", "quote", "code", "divider", "image"];
-const HISTORY = 100;
-const COALESCE = 1000;
+const ALL_BLOCKS: EditorBlockType[] = ["paragraph", "h1", "h2", "h3", "h4", "h5", "h6", "bullet", "number", "check", "quote", "callout", "toggle", "code", "divider", "table", "image"];
+const WEB = Platform.OS === "web";
 
 /**
  * A block editor made of native text inputs: one per block, so the system
@@ -79,387 +128,260 @@ const COALESCE = 1000;
  */
 export function Editor({
   value: given, defaultValue, onValueChange, readOnly: ownReadOnly, disabled: ownDisabled, placeholder, autoFocus = false, variant = "field",
-  toolbar = true, slashMenu = true, markdownShortcuts = true, draggableBlocks = true, blockTypes = ALL_BLOCKS, onRequestImage, onLinkPress, headingLevel = 2,
-  onFocus, onBlur, labels: ownLabels, accessibilityLabel, invalid: ownInvalid, style, ref, testID,
+  toolbar = true, toolbarPlacement = "auto", tools = ALL_TOOLS, slashMenu = true, markdownShortcuts = true, autoLinks = true, draggableBlocks = true,
+  blockTypes = ALL_BLOCKS, onRequestImage, renderBlock, mentions, comments, onCommentsChange, onCommentPress, maxLength, statusBar = false, scroll = false,
+  scrollRef: outerScroll, onCopyBlocks, backspaceGuard = false, onLinkPress, headingLevel = 2, onFocus, onBlur, labels: ownLabels, accessibilityLabel,
+  invalid: ownInvalid, style, ref, testID,
 }: EditorProps) {
   const theme = useTheme();
+  const rtl = useDirection() === "rtl";
+  const window = useWindowClass();
   const field = useFieldControl({ accessibilityLabel, disabled: ownDisabled, readOnly: ownReadOnly, invalid: ownInvalid });
   const editable = !field.readOnly && !field.disabled;
-  const labels = useMemo<EditorLabels>(() => ({
-    ...EDITOR_LABELS, ...ownLabels, blocks: { ...EDITOR_LABELS.blocks, ...ownLabels?.blocks }, marks: { ...EDITOR_LABELS.marks, ...ownLabels?.marks },
-  }), [ownLabels]);
-  const [initial] = useState(() => defaultValue ?? createEditorValue());
-  const [value, setValue] = useControllableState<EditorValue>({ value: given, defaultValue: initial, onChange: onValueChange });
-  const latest = useRef(value);
-  latest.current = value;
+  const labels = useMemo(() => mergeLabels(ownLabels), [ownLabels]);
+  const core = useEditorCore({ value: given, defaultValue, onValueChange });
+  const { value, latest, caret, focused, selection, typing } = core;
 
-  const inputs = useRef(new Map<string, TextInputRef>());
-  const [focused, setFocused] = useState<string | null>(null);
-  const [selection, setSelection] = useState<EditorSelection>({ start: 0, end: 0 });
-  const caret = useRef<{ id: string | null } & EditorSelection>({ id: null, start: 0, end: 0 });
-  /** Marks switched on or off for the next characters typed. */
-  const [typing, setTyping] = useState<Partial<Record<EditorMarkType, boolean>>>({});
-  const expected = useRef<number | null>(null);
-  const [forced, setForced] = useState<({ id: string } & EditorSelection) | null>(null);
-  const wanted = useRef<{ id: string; at: number } | null>(null);
-  const [link, setLink] = useState<{ id: string; href: string; range: EditorSelection; existing: boolean } | null>(null);
-  const history = useRef<{ past: EditorValue[]; future: EditorValue[]; key: string; time: number }>({ past: [], future: [], key: "", time: 0 });
-  const [steps, setSteps] = useState({ undo: false, redo: false });
+  const offered = useMemo(() => blockTypes.filter((type) => type !== "image" || Boolean(onRequestImage)), [blockTypes, onRequestImage]);
+  const marks = useMemo<EditorMarkType[]>(() => [...(["bold", "italic", "underline", "strike", "code", "link", "color", "highlight"] as const).filter((type) => tools.includes(type)), "mention", "comment"], [tools]);
+  const current = getUnit(value, focused);
+  const marksEnabled = current !== null && (Boolean(current.cell) || (isTextBlock(current.block) && current.block.type !== "code"));
+  const slashes = slashMenu && tools.includes("blocks") && offered.length > 1;
+  const slash = slashes && current && !current.cell && current.block.type !== "code" ? /^\/([\w ]*)$/.exec(current.block.text)?.[1] ?? null : null;
 
-  const from = useSharedValue(-1), to = useSharedValue(-1), y = useSharedValue(0);
-  const rows = useSharedValue<Array<{ y: number; h: number }>>([]);
-  const drag = useMemo<DragState>(() => ({ from, to, y, rows }), [from, to, y, rows]);
+  const actions = useActions(core, { slash, onRequestImage, renderBlock, comments, onCommentsChange, onCopyBlocks });
+  const input = useEditing(core, { markdownShortcuts, autoLinks, blockTypes: offered, marks, maxLength, onFocus, onBlur });
+  const find = useFind(core);
+  const mention = useMentions(editable ? mentions : undefined, marksEnabled ? current!.text : null, selection);
+  const { picked, entry } = actions;
+
+  const placement = toolbarPlacement === "auto" ? (window.size === "compact" ? "keyboard" : "top") : toolbarPlacement;
+  const [inset, setInset] = useState(0);
+  const innerScroll = useRef<ScrollViewRef>(null);
+  const scrollRef = scroll ? innerScroll : outerScroll;
+  const { drag, reveal, dragStart, dragScroll } = useScrolling(scrollRef, inset, window.height);
+
+  const hidden = useMemo(() => hiddenBlocks(value.blocks), [value.blocks]);
+  const ordinals = useMemo(() => { const numbers = ordinalsOf(value.blocks); return new Map(value.blocks.map((block, index) => [block.id, numbers[index]!])); }, [value.blocks]);
+  const visible = useMemo(() => (hidden.size ? value.blocks.filter((block) => !hidden.has(block.id)) : value.blocks), [value.blocks, hidden]);
+  const shown = useRef(visible);
+  shown.current = visible;
   const boxes = useRef(new Map<string, { y: number; h: number }>());
-
-  /** Stores a change. Changes with the same `key` inside a second share one undo step, so a word is not undone letter by letter. */
-  const commit = useCallback((next: EditorValue, key = "") => {
-    const now = Date.now(), log = history.current;
-    if (!key || key !== log.key || now - log.time > COALESCE) {
-      log.past.push(latest.current);
-      if (log.past.length > HISTORY) log.past.shift();
-    }
-    log.future = [];
-    log.key = key;
-    log.time = now;
-    setSteps({ undo: true, redo: false });
-    latest.current = next;
-    setValue(next);
-  }, [setValue]);
-
-  const replace = useCallback((id: string, blocks: EditorBlock[], key?: string) => {
-    const current = latest.current;
-    commit({ ...current, blocks: current.blocks.flatMap((block) => (block.id === id ? blocks : [block])) }, key);
-  }, [commit]);
-
-  const focusBlock = useCallback((id: string, at: number) => { wanted.current = { id, at }; }, []);
-  // Runs after every render: a block that was just created has its input only now.
-  useEffect(() => {
-    const target = wanted.current;
-    if (!target) return;
-    const input = inputs.current.get(target.id);
-    if (!input) return;
-    wanted.current = null;
-    input.focus();
-    caret.current = { id: target.id, start: target.at, end: target.at };
-    setSelection({ start: target.at, end: target.at });
-    setForced({ id: target.id, start: target.at, end: target.at });
-  });
+  const publishRows = useEvent(() => { drag.rows.value = shown.current.map((block) => boxes.current.get(block.id) ?? { y: 0, h: 0 }); });
+  // The move has been committed, so the rows are in their new places and the offsets that showed it must go in the same frame.
+  useLayoutEffect(() => {
+    drag.from.value = -1;
+    drag.to.value = -1;
+    drag.y.value = 0;
+    drag.scrolled.value = 0;
+    publishRows();
+  }, [visible, drag, publishRows]);
 
   useEffect(() => {
     if (!autoFocus || !editable) return;
     const first = latest.current.blocks.find(isTextBlock);
-    if (first) focusBlock(first.id, first.text.length);
-    setSteps((now) => ({ ...now }));
+    if (first) core.focusUnit(first.id, first.text.length);
   // Only on mount.
   // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
-  const publishRows = useCallback(() => {
-    rows.value = latest.current.blocks.map((block) => boxes.current.get(block.id) ?? { y: 0, h: 0 });
-  }, [rows]);
-  // The move has been committed, so the rows are in their new places and the offsets that showed it must go in the same frame.
-  useLayoutEffect(() => {
-    from.value = -1;
-    to.value = -1;
-    y.value = 0;
-    publishRows();
-  }, [value.blocks, from, to, y, publishRows]);
+  // The caret stays above the keyboard and the bar: after typing, after the caret moves, and when the keyboard comes up.
+  const length = current?.text.text.length ?? 0;
+  useEffect(() => {
+    if (!focused || !current || !scrollRef) return;
+    void reveal(core.inputs.current.get(focused), blockText(theme, current.cell ? "paragraph" : current.block.type).lineHeight ?? 24, selection.end, length);
+  // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [focused, selection.end, length, inset, scrollRef]);
 
-  const blurTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
-  useEffect(() => () => { if (blurTimer.current) clearTimeout(blurTimer.current); }, []);
-
-  const change = useEvent((id: string, text: string) => {
-    const block = latest.current.blocks.find((item) => item.id === id);
-    if (!block || block.text === text) return;
-    const edit = diffText(block.text, text);
-    expected.current = edit.at + edit.inserted.length;
-
-    if (block.type === "code") {
-      // Enter twice at the end of a code block leaves it.
-      if (edit.inserted === "\n" && edit.at + 1 === text.length && text.endsWith("\n\n")) {
-        const after = createBlock();
-        replace(id, [{ ...block, text: text.slice(0, -2) }, after]);
-        focusBlock(after.id, 0);
-      } else replace(id, [{ ...block, text }], `type:${id}`);
-      return;
-    }
-
-    if (edit.inserted.includes("\n")) {
-      if (!block.text && block.type !== "paragraph") { replace(id, [setBlockType(block, "paragraph")]); focusBlock(id, 0); return; }
-      const follows: EditorBlockType = block.type === "bullet" || block.type === "number" || block.type === "check" || block.type === "quote" ? block.type : "paragraph";
-      if (edit.at === 0 && edit.inserted === "\n" && !edit.removed) {
-        // Enter at the very start pushes the block down. It keeps its input, and so its focus.
-        replace(id, [createBlock(follows), block]);
-        focusBlock(id, 0);
-        return;
-      }
-      const whole = changeText(block, text, typing);
-      const pieces: EditorBlock[] = [];
-      let start = 0;
-      const cut = (end: number) => {
-        const marks = (whole.marks ?? []).filter((mark) => mark.end > start && mark.start < end).map((mark) => ({ ...mark, start: Math.max(mark.start, start) - start, end: Math.min(mark.end, end) - start }));
-        const fields = marks.length ? { text: whole.text.slice(start, end), marks } : { text: whole.text.slice(start, end) };
-        if (pieces.length) pieces.push(createBlock(follows, follows === "check" ? { ...fields, checked: false } : fields));
-        else { const { marks: _marks, ...rest } = block; pieces.push({ ...rest, ...fields }); }
-        start = end + 1;
-      };
-      for (let i = edit.at; i < edit.at + edit.inserted.length; i++) if (whole.text[i] === "\n") cut(i);
-      cut(whole.text.length);
-      replace(id, pieces);
-      const last = pieces[pieces.length - 1]!;
-      focusBlock(last.id, edit.inserted.length - edit.inserted.lastIndexOf("\n") - 1);
-      return;
-    }
-
-    if (markdownShortcuts && block.type === "paragraph" && !edit.removed) {
-      const type = shortcutFor(text);
-      if (type && blockTypes.includes(type)) {
-        if (type === "divider") {
-          const after = createBlock();
-          replace(id, [createBlock("divider"), after]);
-          focusBlock(after.id, 0);
-        } else {
-          replace(id, [setBlockType({ id, type: "paragraph", text: "" }, type)]);
-          focusBlock(id, 0);
-        }
-        return;
-      }
-    }
-    replace(id, [changeText(block, text, typing)], `type:${id}`);
-  });
-
-  const select = useEvent((id: string, next: EditorSelection) => {
-    if (forced?.id === id) setForced(null);
-    caret.current = { id, ...next };
-    if (focused === id && (next.start !== selection.start || next.end !== selection.end)) setSelection(next);
-    // The caret went somewhere typing did not put it, so what was armed for the next character no longer applies.
-    if (expected.current !== next.start || next.start !== next.end) { if (Object.keys(typing).length) setTyping({}); }
-    expected.current = null;
-  });
-
-  const key = useEvent((id: string, pressed: string): boolean => {
-    if (pressed !== "Backspace" || caret.current.id !== id || caret.current.start !== 0 || caret.current.end !== 0) return false;
-    const { blocks } = latest.current;
-    const index = blocks.findIndex((block) => block.id === id);
-    const block = blocks[index];
-    if (!block) return false;
-    if (block.type !== "paragraph") {
-      if (block.type === "code" && block.text) return false;
-      replace(id, [setBlockType(block, "paragraph")]);
-      focusBlock(id, 0);
-      return true;
-    }
-    const previous = blocks[index - 1];
-    if (!previous) return false;
-    if (!isTextBlock(previous)) { replace(previous.id, []); return true; }
-    const merged = previous.type === "code" ? { ...previous, text: previous.text + block.text } : mergeBlocks(previous, block);
-    commit({ ...latest.current, blocks: blocks.flatMap((item) => (item.id === id ? [] : item.id === previous.id ? [merged] : [item])) });
-    focusBlock(previous.id, previous.text.length);
-    return true;
-  });
-
-  const focus = useEvent((id: string) => {
-    if (blurTimer.current) { clearTimeout(blurTimer.current); blurTimer.current = null; }
-    if (focused === null) onFocus?.();
-    if (focused !== id) {
-      setFocused(id);
-      setTyping({});
-      if (caret.current.id !== id) {
-        const end = latest.current.blocks.find((block) => block.id === id)?.text.length ?? 0;
-        caret.current = { id, start: end, end };
-      }
-      setSelection({ start: caret.current.start, end: caret.current.end });
-    }
-  });
-  const blur = useEvent((id: string) => {
-    // Focus moving to another block blurs this one first. Waiting a moment keeps the bar from leaving and coming back.
-    if (blurTimer.current) clearTimeout(blurTimer.current);
-    blurTimer.current = setTimeout(() => {
-      blurTimer.current = null;
-      setFocused((now) => {
-        if (now === id) onBlur?.();
-        return now === id ? null : now;
-      });
-    }, 80);
-  });
-
-  const check = useEvent((id: string) => {
-    const block = latest.current.blocks.find((item) => item.id === id);
-    if (block) replace(id, [{ ...block, checked: !block.checked }]);
-  });
-  const remove = useEvent((id: string) => {
-    const { blocks } = latest.current;
-    replace(id, blocks.length === 1 ? [createBlock()] : []);
-  });
+  const openLink = useEvent((href: string) => { if (onLinkPress) onLinkPress(href); else void Linking.openURL(href).catch(() => {}); });
+  const pressComment = useEvent((id: string) => onCommentPress?.(id));
   const layout = useEvent((id: string, top: number, height: number) => {
     const known = boxes.current.get(id);
     if (known && Math.abs(known.y - top) < 0.5 && Math.abs(known.h - height) < 0.5) return;
     boxes.current.set(id, { y: top, h: height });
-    if (from.value < 0) publishRows();
+    if (drag.from.value < 0) publishRows();
   });
-  const dragEnd = useEvent((start: number, end: number) => {
-    if (start === end) { from.value = -1; to.value = -1; y.value = 0; return; }
-    commit(moveBlock(latest.current, start, end));
+  const near = (from: number, to: number) => {
+    const moved = shown.current[from], target = shown.current[to];
+    return moved && target ? moveBlockNear(latest.current, moved.id, target.id, to > from ? "after" : "before") : latest.current;
+  };
+  const dragEnd = useEvent((from: number, to: number) => {
+    dragScroll(0);
+    if (from === to) { drag.from.value = -1; drag.to.value = -1; drag.y.value = 0; drag.scrolled.value = 0; return; }
+    core.commit(near(from, to));
   });
   const step = useEvent((id: string, by: number) => {
-    const index = latest.current.blocks.findIndex((block) => block.id === id);
-    const moved = moveBlock(latest.current, index, index + by);
-    if (moved !== latest.current) commit(moved);
+    const from = shown.current.findIndex((block) => block.id === id);
+    core.commit(near(from, from + by));
   });
-  const openLink = useEvent((href: string) => { if (onLinkPress) onLinkPress(href); else void Linking.openURL(href).catch(() => {}); });
-  const register = useCallback((id: string, input: TextInputRef | null) => {
-    if (input) inputs.current.set(id, input);
-    else inputs.current.delete(id);
-  }, []);
-  const handlers = useMemo<BlockHandlers>(() => ({ register, change, select, key, focus, blur, check, remove, layout, dragEnd, step, link: openLink }),
-    [register, change, select, key, focus, blur, check, remove, layout, dragEnd, step, openLink]);
+  const pick = useEvent((id: string) => { hide(); actions.pick(id); });
+  const tableAt = useEvent((id: string, action: EditorTableAction, row: number, column: number) => actions.table(action, id, row, column));
+  const handlers = useMemo<BlockHandlers>(() => ({
+    ...input, check: actions.check, fold: actions.fold, remove: actions.remove, patch: actions.patch, table: tableAt, layout, dragStart, dragScroll, dragEnd, step, pick,
+    link: openLink, comment: pressComment,
+  }), [input, actions.check, actions.fold, actions.remove, actions.patch, tableAt, layout, dragStart, dragScroll, dragEnd, step, pick, openLink, pressComment]);
 
-  const current = value.blocks.find((block) => block.id === focused) ?? null;
-  const marksEnabled = current !== null && isTextBlock(current) && current.type !== "code";
+  const open = useMemo(() => comments?.filter((thread) => thread.status === "open").map((thread) => thread.id).join("\n"), [comments]);
+  const openComments = useMemo(() => (open === undefined ? undefined : new Set(open ? open.split("\n") : [])), [open]);
+  const selecting = picked !== null;
+  const several = value.blocks.length > 1;
+  const shared = useMemo<RowShared>(() => ({
+    editable, draggable: editable && draggableBlocks && several, guard: backspaceGuard && Platform.OS === "android", rtl, headingLevel, labels, drag, on: handlers, renderBlock, comments: openComments,
+  }), [editable, draggableBlocks, several, backspaceGuard, rtl, headingLevel, labels, drag, handlers, renderBlock, openComments]);
+
   const active = useMemo(() => {
-    const result: Partial<Record<EditorMarkType, boolean>> = {};
+    const result: Partial<Record<EditorToggleMark | "link", boolean>> & { color?: string; highlight?: string } = {};
     if (!current || !marksEnabled) return result;
-    for (const type of ["bold", "italic", "strike", "code"] as const) result[type] = typing[type] ?? hasMark(current, type, selection);
-    result.link = Boolean(linkAt(current, selection));
+    for (const type of TOGGLE_MARKS) result[type] = typing[type] ?? hasMark(current.text, type, selection);
+    result.link = Boolean(markAt(current.text, "link", selection));
+    const at = selection.start === selection.end ? { start: Math.max(0, selection.start - 1), end: selection.start } : selection;
+    for (const type of ["color", "highlight"] as const) result[type] = typing[type] === null ? undefined : typing[type] ?? (at.end > at.start ? markAt(current.text, type, at)?.color : undefined);
     return result;
   }, [current, marksEnabled, typing, selection]);
-  const slash = slashMenu && current && current.type !== "code" ? /^\/(\w*)$/.exec(current.text)?.[1] ?? null : null;
 
-  const mark = useEvent((type: Exclude<EditorMarkType, "link">) => {
-    const block = latest.current.blocks.find((item) => item.id === caret.current.id);
-    if (!block || !isTextBlock(block) || block.type === "code") return;
-    const range = { start: caret.current.start, end: caret.current.end };
-    if (range.start === range.end) setTyping((now) => ({ ...now, [type]: !(now[type] ?? hasMark(block, type, range)) }));
-    else replace(block.id, [toggleMark(block, type, range)]);
-  });
-
-  const turnInto = useEvent((type: EditorBlockType) => {
-    const block = latest.current.blocks.find((item) => item.id === (focused ?? caret.current.id));
-    if (!block) return;
-    const text = slash !== null ? "" : block.text;
-    const base: EditorBlock = slash !== null ? { id: block.id, type: block.type, text: "" } : block;
-    if (type === "divider" || type === "image") {
-      const insert = (made: EditorBlock) => {
-        const after = createBlock();
-        // An empty paragraph gives its place to the new block.
-        replace(block.id, text || block.type !== "paragraph" ? [base, made, after] : [made, after]);
-        focusBlock(after.id, 0);
-      };
-      if (type === "divider") { insert(createBlock("divider")); return; }
-      void onRequestImage?.().then((image) => {
-        if (image?.src) insert(createBlock("image", { text: image.alt ?? "", src: image.src, ...(image.aspectRatio ? { aspectRatio: image.aspectRatio } : null) }));
-      }, () => {});
-      return;
-    }
-    replace(block.id, [setBlockType(base, type)]);
-    focusBlock(block.id, Math.min(caret.current.start, text.length));
-  });
-
-  const linkOpen = useEvent(() => {
-    const block = latest.current.blocks.find((item) => item.id === caret.current.id);
-    if (!block) return;
-    const range = { start: caret.current.start, end: caret.current.end };
-    const existing = linkAt(block, range);
-    if (!existing && range.start === range.end) return;
-    setLink({ id: block.id, href: existing?.href ?? "", range: existing && range.start === range.end ? { start: existing.start, end: existing.end } : range, existing: Boolean(existing) });
-  });
-  const linkDone = useEvent((href: string | null) => {
-    if (!link) return;
-    const block = latest.current.blocks.find((item) => item.id === link.id);
-    if (block && href !== null) replace(block.id, [href ? addMark(block, { type: "link", ...link.range, href }) : removeMark(block, "link", link.range)]);
-    setLink(null);
-    focusBlock(link.id, link.range.end);
-  });
-
-  const travel = useEvent((direction: "undo" | "redo") => {
-    const log = history.current;
-    const source = direction === "undo" ? log.past : log.future, sink = direction === "undo" ? log.future : log.past;
-    const next = source.pop();
-    if (!next) return;
-    sink.push(latest.current);
-    log.key = "";
-    setSteps({ undo: log.past.length > 0, redo: log.future.length > 0 });
-    latest.current = next;
-    setValue(next);
-    const at = next.blocks.find((block) => block.id === caret.current.id) ?? next.blocks.find(isTextBlock);
-    if (at && focused !== null) focusBlock(at.id, Math.min(caret.current.start, at.text.length));
-  });
   const hide = useEvent(() => {
-    if (focused) inputs.current.get(focused)?.blur();
+    if (focused) core.inputs.current.get(focused)?.blur();
     Keyboard.dismiss();
+  });
+  const openFind = useEvent((query?: string) => { if (query !== undefined) find.search(query); find.setOpen(true); });
+  const undo = useEvent(() => core.travel("undo"));
+  const redo = useEvent(() => core.travel("redo"));
+
+  const run = useEvent((event: { nativeEvent: KeyInfo; preventDefault?: () => void }) => {
+    const shortcut = shortcutOf(event.nativeEvent);
+    if (!shortcut || !editable) return;
+    const allowed = shortcut.do === "mark" ? tools.includes(shortcut.mark) : shortcut.do === "block" ? tools.includes("blocks") && offered.includes(shortcut.block)
+      : shortcut.do === "undo" || shortcut.do === "redo" ? tools.includes("history") : shortcut.do === "indent" || shortcut.do === "outdent" ? tools.includes("indent") : tools.includes(shortcut.do);
+    if (!allowed) return;
+    event.preventDefault?.();
+    switch (shortcut.do) {
+      case "mark": actions.mark(shortcut.mark); break;
+      case "block": actions.turnInto(shortcut.block); break;
+      case "link": actions.linkOpen(); break;
+      case "undo": undo(); break;
+      case "redo": redo(); break;
+      case "find": openFind(); break;
+      case "indent": actions.indent(1); break;
+      case "outdent": actions.indent(-1); break;
+    }
   });
 
   useImperativeHandle(ref, () => ({
     focus: () => {
-      const target = latest.current.blocks.find((block) => block.id === caret.current.id) ?? [...latest.current.blocks].reverse().find(isTextBlock);
-      if (target) inputs.current.get(target.id)?.focus();
+      const target = getUnit(latest.current, caret.current.key) ?? getUnit(latest.current, [...latest.current.blocks].reverse().find(isTextBlock)?.id);
+      if (target) core.inputs.current.get(target.key)?.focus();
     },
     blur: hide,
-    undo: () => travel("undo"),
-    redo: () => travel("redo"),
-    toggleMark: mark,
-    setBlockType: turnInto,
+    undo,
+    redo,
+    toggleMark: actions.mark,
+    setColor: actions.color,
+    setBlockType: actions.turnInto,
+    setAlignment: actions.align,
+    indent: () => actions.indent(1),
+    outdent: () => actions.indent(-1),
+    insertBlocks: actions.insert,
+    editTable: actions.table,
+    selectBlocks: actions.setPicked,
+    openFind,
+    closeFind: () => find.setOpen(false),
     getValue: () => latest.current,
     toMarkdown: () => toMarkdown(latest.current),
-  }), [hide, travel, mark, turnInto]);
+    toHTML: () => toHTML(latest.current),
+  }), [hide, undo, redo, actions.mark, actions.color, actions.turnInto, actions.align, actions.indent, actions.insert, actions.table, actions.setPicked, openFind, find, latest, caret, core]);
 
-  const offered = useMemo(() => blockTypes.filter((type) => type !== "image" || Boolean(onRequestImage)), [blockTypes, onRequestImage]);
+  // The bar is built again only when something it shows has changed, not on every letter typed.
+  const toolState = { theme, rtl, labels, tools, blockTypes: offered, renderBlock, current, selection, active, typing, steps: core.steps, comments: Boolean(onCommentsChange), actions, onUndo: undo, onRedo: redo, onFind: openFind };
+  const toolsNow = useRef(toolState);
+  toolsNow.current = toolState;
+  const grid = current?.cell ? current.block.table : undefined;
+  const signature = JSON.stringify([
+    picked, current?.block.id, current?.block.type, current?.block.align, current?.block.indent, current?.cell, grid?.rows.length, grid?.rows[0]?.length, grid?.header,
+    selection.start !== selection.end, active, core.steps, Boolean(onCommentsChange),
+  ]);
+  // eslint-disable-next-line react-hooks/exhaustive-deps
+  const groups = useMemo(() => editorTools(toolsNow.current), [signature, theme, rtl, labels, tools, offered, renderBlock]);
+  const items = mention && !(mention.loading && !mention.items.length) ? mention.items : null;
+  const suggestions = useMemo<ToolbarSuggestion[] | null>(() => {
+    if (selecting) return null;
+    if (slash !== null) {
+      const wanted = slash.trim().toLowerCase();
+      return blockChoices({ blockTypes: offered, renderBlock, labels }).filter((choice) => choice.label.toLowerCase().includes(wanted)).map(({ key, label, icon }) => ({ key, label, icon }));
+    }
+    return items ? items.map((item) => ({ key: item.id, label: item.label, description: item.description, icon: item.icon, leading: item.leading })) : null;
+  }, [selecting, slash, items, offered, renderBlock, labels]);
+  const suggest = useEvent((key: string) => {
+    if (slash !== null) { chooseBlock(actions, key); return; }
+    const item = mention?.items.find((candidate) => candidate.id === key);
+    if (!item || !mention || !current) return;
+    const made = insertMention(current.text, mention.query, item, mention.query.trigger);
+    core.setText(current, made.unit);
+    core.focusUnit(current.key, made.caret);
+  });
+
   const empty = value.blocks.length === 1 && value.blocks[0]!.type === "paragraph" && !value.blocks[0]!.text;
   const framed = variant === "field";
+  const barOpen = placement === "top" || focused !== null || entry !== null || selecting;
+  const slashed = slash !== null;
+  const bar = useMemo(() => (toolbar && editable ? (
+    <EditorToolbar
+      open={barOpen}
+      placement={placement}
+      groups={groups}
+      entry={entry?.kind === "link"
+        ? <ToolbarLinkEntry href={entry.href} existing={entry.existing} onApply={(href) => actions.linkDone(href)} onRemove={() => actions.linkDone("")} onCancel={() => actions.linkDone(null)} />
+        : entry?.kind === "comment" ? <CommentEntry labels={labels.comment} onDone={actions.commentDone} /> : undefined}
+      suggestions={suggestions}
+      onSuggestion={suggest}
+      suggestionsLabel={slashed ? labels.turnInto : labels.mentions}
+      suggestionsEmpty={slashed ? undefined : labels.noResults}
+      onHide={hide}
+      onInsetChange={setInset}
+      labels={{ toolbar: labels.toolbar, hideKeyboard: labels.hideKeyboard }}
+    />
+  ) : null), [toolbar, editable, barOpen, placement, groups, entry, suggestions, suggest, slashed, labels, hide, actions.linkDone, actions.commentDone]);
+
+  const rows = visible.map((block, index) => (
+    <EditorBlockRow
+      key={block.id}
+      block={block}
+      index={index}
+      last={index === visible.length - 1}
+      ordinal={ordinals.get(block.id) ?? 0}
+      previous={visible[index - 1]?.type}
+      placeholder={empty ? placeholder ?? (slashes ? labels.placeholder : labels.placeholderPlain) : focused === block.id && block.type !== "paragraph" ? labels.blocks[block.type] : undefined}
+      forced={core.forced && (core.forced.key === block.id || core.forced.key.startsWith(`${block.id}/`)) ? core.forced : undefined}
+      resync={core.resync && (core.resync.key === block.id || core.resync.key.startsWith(`${block.id}/`)) ? core.resync : undefined}
+      found={find.found.get(block.id)}
+      selecting={selecting}
+      selected={selecting && picked.includes(block.id)}
+      shared={shared}
+    />
+  ));
+  // In a document without a frame, lines stay a readable length on a wide screen.
+  const column = <View style={framed ? undefined : { width: "100%", maxWidth: EDITOR.measure, alignSelf: "center" }}>{rows}</View>;
 
   return (
     <View
       testID={testID}
       accessibilityLabel={field.accessibilityProps.accessibilityLabel ?? labels.editor}
       accessibilityHint={field.accessibilityProps.accessibilityHint}
+      {...({ onKeyDown: run } as object)}
       style={[
         framed ? [fieldFrameStyle(theme, { focused: focused !== null, disabled: field.disabled, readOnly: field.readOnly, status: field.invalid ? "error" : undefined, radius: theme.radius.textarea }), { padding: theme.space[3], minHeight: theme.size.md * 2 }] : null,
         field.disabled ? { opacity: theme.opacity.disabled } : null,
         style,
       ]}
     >
-      {value.blocks.map((block, index) => (
-        <EditorBlockRow
-          key={block.id}
-          block={block}
-          index={index}
-          count={value.blocks.length}
-          ordinal={block.type === "number" ? ordinalOf(value.blocks, index) : 0}
-          previous={value.blocks[index - 1]?.type}
-          editable={editable}
-          draggable={editable && draggableBlocks && value.blocks.length > 1}
-          placeholder={empty ? placeholder ?? labels.placeholder : focused === block.id && block.type !== "paragraph" ? labels.blocks[block.type] : undefined}
-          forced={forced?.id === block.id ? forced : undefined}
-          headingLevel={headingLevel}
-          labels={labels}
-          drag={drag}
-          on={handlers}
-        />
-      ))}
-      {toolbar && editable ? (
-        <EditorToolbar
-          open={focused !== null || link !== null}
-          labels={labels}
-          active={active}
-          marksEnabled={marksEnabled}
-          linkEnabled={Boolean(active.link) || selection.start !== selection.end}
-          blockType={current?.type ?? null}
-          blockTypes={offered}
-          slash={slash}
-          link={link ? link.href : null}
-          canUndo={steps.undo}
-          canRedo={steps.redo}
-          onMark={mark}
-          onBlock={turnInto}
-          onLinkOpen={linkOpen}
-          onLinkApply={linkDone}
-          onLinkRemove={() => linkDone("")}
-          onLinkCancel={() => linkDone(null)}
-          onUndo={() => travel("undo")}
-          onRedo={() => travel("redo")}
-          onHide={hide}
-        />
-      ) : null}
+      {placement === "top" ? bar : null}
+      {find.open ? <FindBar find={find} labels={labels} editable={editable} /> : null}
+      {scroll ? (
+        <ScrollView ref={innerScroll} keyboardShouldPersistTaps="handled" keyboardDismissMode={WEB ? "none" : "interactive"} nestedScrollEnabled style={{ flex: 1 }} contentContainerStyle={{ paddingBottom: inset }}>
+          {column}
+        </ScrollView>
+      ) : column}
+      {statusBar ? <StatusBar value={value} maxLength={maxLength} labels={labels.status} /> : null}
+      {placement === "keyboard" ? bar : null}
     </View>
   );
 }

@@ -1,5 +1,5 @@
 import { useEffect, useRef, type ReactNode } from "react";
-import { AccessibilityInfo, BackHandler, Platform, Pressable as RNPressable, StyleSheet, View, type StyleProp, type ViewStyle } from "react-native";
+import { AccessibilityInfo, BackHandler, Platform, Pressable as RNPressable, StyleSheet, View, type KeyDownEvent, type StyleProp, type ViewStyle } from "react-native";
 import Animated, { useAnimatedStyle, type SharedValue } from "react-native-reanimated";
 import { Portal, useTheme } from "../core";
 import { useEvent, type ViewRef } from "../utils";
@@ -35,10 +35,12 @@ export function useDismissKey(active: boolean, onDismiss: () => void) {
 
 const FOCUSABLE = 'a[href],button:not([disabled]),input:not([disabled]),select,textarea,[tabindex]:not([tabindex="-1"])';
 
-function moveFocus(view: ViewRef | null) {
+function moveFocus(view: ViewRef | null, keys = false) {
   if (!view) return;
-  if (Platform.OS === "web") (view as unknown as HTMLElement).focus?.({ preventScroll: true });
-  else AccessibilityInfo.sendAccessibilityEvent(view as never, "focus");
+  if (Platform.OS === "web") { (view as unknown as HTMLElement).focus?.({ preventScroll: true }); return; }
+  AccessibilityInfo.sendAccessibilityEvent(view as never, "focus");
+  // A hardware keyboard has a focus of its own, apart from the screen reader's.
+  if (keys) (view as { focus?: () => void }).focus?.();
 }
 
 export interface OverlayProps {
@@ -83,7 +85,7 @@ export function Overlay({ open, onDismiss, modal = false, dismissOnPressOutside 
     return () => {
       cancelAnimationFrame(frame);
       if (before) before.focus?.({ preventScroll: true });
-      else moveFocus(triggerRef?.current ?? null);
+      else moveFocus(triggerRef?.current ?? null, true);
     };
   }, [open, autoFocus, triggerRef]);
 
@@ -119,7 +121,14 @@ export function Overlay({ open, onDismiss, modal = false, dismissOnPressOutside 
           onPress={dismissOnPressOutside ? onDismiss : undefined}
         />
       ) : null}
-      <View ref={content} collapsable={false} {...(Platform.OS === "web" ? { tabIndex: -1 as const } : null)} pointerEvents={open ? "box-none" : "none"} style={[StyleSheet.absoluteFill, webOutline, style]}>
+      <View
+        ref={content}
+        collapsable={false}
+        // Android back and the browser are handled above. A hardware keyboard on a tablet sends Escape to the view that has focus, which is in here.
+        {...(Platform.OS === "web" ? { tabIndex: -1 as const } : { onKeyDown: (event: KeyDownEvent) => { if (event.nativeEvent.key === "Escape" && open && dismissOnBack) onDismiss(); } })}
+        pointerEvents={open ? "box-none" : "none"}
+        style={[StyleSheet.absoluteFill, webOutline, style]}
+      >
         {children}
       </View>
     </Portal>

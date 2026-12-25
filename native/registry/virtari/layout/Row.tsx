@@ -33,6 +33,8 @@ export interface RowProps extends Omit<ViewProps, "ref"> {
   autoFit?: boolean;
   /** Narrowest column of `autoFit`, in points. */
   minColWidth?: number;
+  /** Spans follow the row's own width instead of the window's, for a row in a side column or a split pane. */
+  container?: boolean;
   style?: StyleProp<ViewStyle>;
   children?: ReactNode;
   ref?: Ref<ViewRef>;
@@ -40,7 +42,7 @@ export interface RowProps extends Omit<ViewProps, "ref"> {
 
 const isCol = (child: ReactElement): child is ReactElement<ColProps> => child.type === Col;
 
-/** The span for a window width: the widest breakpoint that is set wins. */
+/** The span for a width: the widest breakpoint that is set wins. */
 function spanAt(width: number, breakpoint: Theme["breakpoint"], { span, spanSm, spanMd, spanLg, spanXl }: ColProps): ColSpan {
   return (width >= breakpoint.xl ? spanXl : undefined)
     ?? (width >= breakpoint.lg ? spanLg : undefined)
@@ -51,7 +53,7 @@ function spanAt(width: number, breakpoint: Theme["breakpoint"], { span, spanSm, 
 
 export function Row({
   mode = "grid", cols = 12, gap = "md", colGap = gap, rowGap = gap, align, justify, wrap = false, reverse = false,
-  autoFit = false, minColWidth, style, children, ...props
+  autoFit = false, minColWidth, container = false, style, children, ...props
 }: RowProps) {
   const theme = useTheme();
   const window = useWindowDimensions();
@@ -85,9 +87,9 @@ export function Row({
   }
 
   const stretched = align === undefined || align === "stretch";
-  const cells = list.map((child) => {
+  const cellsAt = (width: number) => list.map((child) => {
     if (!isCol(child)) return { span: 1, node: stretched ? fillCell(child) : child };
-    const span = autoFit ? 1 : spanAt(window.width, theme.breakpoint, child.props);
+    const span = autoFit ? 1 : spanAt(width, theme.breakpoint, child.props);
     return {
       span: span === "full" ? Infinity : span === "auto" ? 1 : span,
       start: autoFit ? undefined : child.props.start,
@@ -100,7 +102,7 @@ export function Row({
       <Tracks
         {...props}
         style={style}
-        cells={cells}
+        cells={container && !autoFit ? cellsAt : cellsAt(window.width)}
         cols={autoFit ? { min: minColWidth ?? theme.layout.rowMinCol } : cols}
         colGap={across}
         rowGap={between}

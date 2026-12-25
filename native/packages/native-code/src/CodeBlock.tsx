@@ -78,7 +78,8 @@ export function CodeBlock({
         {...directionProps("ltr")}
       >
         {wrap ? <View style={LTR}>{rows}</View> : (
-          <ScrollView horizontal style={LTR} contentContainerStyle={GROW} showsHorizontalScrollIndicator={false}>{rows}</ScrollView>
+          // Android hands a sideways drag to this scroller only when it is marked as nested inside the page's own.
+          <ScrollView horizontal nestedScrollEnabled style={LTR} contentContainerStyle={GROW} showsHorizontalScrollIndicator={false}>{rows}</ScrollView>
         )}
       </Body>
     </CodeFrame>

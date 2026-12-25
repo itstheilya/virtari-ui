@@ -36,12 +36,12 @@ export const INPUT_TYPES: Record<InputType, Partial<TextInputProps>> = {
   email: { inputMode: "email", autoCapitalize: "none", autoCorrect: false, spellCheck: false, autoComplete: "email", textContentType: "emailAddress" },
   password: { secureTextEntry: true, autoCapitalize: "none", autoCorrect: false, spellCheck: false, autoComplete: "current-password", textContentType: "password" },
   "new-password": { secureTextEntry: true, autoCapitalize: "none", autoCorrect: false, spellCheck: false, autoComplete: "new-password", textContentType: "newPassword" },
-  tel: { inputMode: "tel", autoComplete: "tel", textContentType: "telephoneNumber" },
+  tel: { inputMode: "tel", autoCorrect: false, autoComplete: "tel", textContentType: "telephoneNumber" },
   url: { inputMode: "url", autoCapitalize: "none", autoCorrect: false, spellCheck: false, autoComplete: "url", textContentType: "URL" },
   number: { inputMode: "numeric" },
   decimal: { inputMode: "decimal" },
-  search: { inputMode: "search", autoCorrect: false, enterKeyHint: "search" },
-  "one-time-code": { inputMode: "numeric", autoComplete: "one-time-code", textContentType: "oneTimeCode" },
+  search: { inputMode: "search", autoCapitalize: "none", autoCorrect: false, enterKeyHint: "search" },
+  "one-time-code": { inputMode: "numeric", autoCorrect: false, autoComplete: "one-time-code", textContentType: "oneTimeCode" },
 };
 
 /** The clear button and the eye: how far they shrink away, and how fast they leave. */

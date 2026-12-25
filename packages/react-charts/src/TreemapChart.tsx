@@ -47,7 +47,7 @@ function TreemapPlot({ data, coloring, percent, state, onSelect }: {
     const w = Math.max(0, node.width - 3);
     const h = Math.max(0, node.height - 3);
     /* Mixed into the surface, so one hue runs from quiet to full in every theme. */
-    const share = Math.round(22 + 78 * Math.sqrt(item.value / max));
+    const share = Math.round(22 + 78 * Math.sqrt(Math.max(0, item.value) / max));
     const fill = coloring === "categorical" ? chartColor(item.color, index) : `color-mix(in oklab, var(--vds-color-chart-1) ${share}%, var(--_chart-surface))`;
     const x = state.rtl ? width - node.x - node.width : node.x;
     const label = seriesLabel(item);

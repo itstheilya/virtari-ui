@@ -19,6 +19,7 @@ For people and AI agents who change the packages in `native/`. Building an app w
 | `packages/native-*/package.json`, `README.md`, `LICENSE` | generated. A `version` that is already there is kept. |
 | `packages/native-tokens/src/generated.ts` | generated from the web tokens by `scripts/build-tokens.mjs` |
 | `packages/native-charts-core/src` | copied from the web's `packages/charts-core/src` by `scripts/build-charts-core.mjs` |
+| `packages/native-shaders-core/src` | copied from the web's `packages/shaders-core/src` by `scripts/build-shaders-core.mjs`. Run it after a shader is added or changed on the web. |
 | `apps/example/src/pages/<Name>Page.tsx` | the example page, also the source of the skill's examples |
 | `ai/authoring/native-<name>.json` | guidance, limits and related packages, written by hand |
 | `ai/authoring/foundations.json` | guidance for the foundation skills, written by hand |

@@ -1,4 +1,4 @@
-import { CHART_MARKS, createFormatter, describeSeries, type ChartColor } from "../../lib/charts-core";
+import { CHART_MARKS, createFormatter, describeSeries, toNumber, type ChartColor } from "../../lib/charts-core";
 import { useTheme } from "../../lib/core";
 import { useEffect, useMemo, useState } from "react";
 import { View } from "react-native";
@@ -30,9 +30,12 @@ export function Sparkline({ label, values, variant = "area", color, height = 36,
   const paint = chartColor(theme, color);
   const surface = chartSurface(theme);
   const count = values.length;
-  const low = variant === "bars" ? 0 : Math.min(...values);
-  const span = Math.max(...values) - low || 1;
-  const ys = values.map((value) => 1 - (value - low) / span);
+  /* A missing value is a gap in the line. It must not take the scale with it. */
+  const numbers = values.map(toNumber);
+  const known = numbers.filter((value) => !Number.isNaN(value));
+  const low = variant === "bars" ? 0 : Math.min(...known);
+  const span = Math.max(...known) - low || 1;
+  const ys = numbers.map((value) => 1 - (value - low) / span);
   const xs = values.map((_, i) => (count > 1 ? i / (count - 1) : 0.5));
   const curve = { box, xs, ys, color: paint, curve: "smooth" as const, rtl: false };
   return (
@@ -40,7 +43,7 @@ export function Sparkline({ label, values, variant = "area", color, height = 36,
       accessible accessibilityRole="image" accessibilityLabel={`${label}. ${describeSeries(rows, "at", [{ key: "value", label }], write)}`}
       style={[{ height, minWidth: 64, alignSelf: "stretch" }, style]} onLayout={(event) => setWidth(event.nativeEvent.layout.width)}
     >
-      {width > 0 && count > 0 && (
+      {width > 0 && known.length > 0 && (
         <Canvas style={{ width, height }}>
           {variant === "bars" ? (
             <BarsMark

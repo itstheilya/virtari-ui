@@ -44,6 +44,9 @@ export function CarouselPage() {
           ))}
         </Carousel>
       </Demo>
+      <Demo title="As many as fit" description="minSlideWidth shows more slides when the carousel is wide, and keeps the part that peeks in.">
+        <Carousel slidesPerView={1.2} minSlideWidth={220} spaceBetween={12} paginationPosition="outside" accessibilityLabel="Fitted">{pictures(8, 120)}</Carousel>
+      </Demo>
       <Demo title="Coverflow"><Carousel effect="coverflow" slidesPerView={1.6} centeredSlides initialSlide={1} paginationPosition="outside" accessibilityLabel="Coverflow">{pictures(5)}</Carousel></Demo>
       <Demo title="Fade"><Carousel effect="fade" color="neutral" accessibilityLabel="Fade">{pictures(3)}</Carousel></Demo>
       {VARIANTS.map((variant) => (

@@ -1,5 +1,5 @@
-import { useEffect, useMemo, type ReactNode, type Ref } from "react";
-import { StyleSheet, View, type StyleProp, type ViewProps, type ViewStyle } from "react-native";
+import { useEffect, useMemo, useRef, type ReactNode, type Ref } from "react";
+import { AccessibilityInfo, Platform, StyleSheet, View, type StyleProp, type ViewProps, type ViewStyle } from "react-native";
 import Animated, { useAnimatedStyle, useSharedValue } from "react-native-reanimated";
 import IconAlertCircle from "@tabler/icons-react-native/IconAlertCircle";
 import IconCheck from "@tabler/icons-react-native/IconCheck";
@@ -227,6 +227,14 @@ export function ChoiceGroupFrame({ label, description, error, required = false, 
   const theme = useTheme();
   const words = readableText(label);
   const dim = disabled ? { opacity: theme.opacity.disabled } : null;
+  // Android and the web speak the live region. iOS has none, so a new error is told, once.
+  const failure = error ? readableText(error) : "";
+  const spoken = useRef(failure);
+  useEffect(() => {
+    if (failure === spoken.current) return;
+    spoken.current = failure;
+    if (failure && Platform.OS === "ios") AccessibilityInfo.announceForAccessibilityWithOptions(failure, { queue: true });
+  }, [failure]);
   return (
     <View {...props} ref={ref} role={role} accessibilityLabel={accessibilityLabel ?? (words || undefined)} style={[{ gap: theme.spacing.labelGap }, style]}>
       {label || description ? (
@@ -245,14 +253,17 @@ export function ChoiceGroupFrame({ label, description, error, required = false, 
         </View>
       ) : null}
       <View style={[{ gap: theme.spacing.clusterGap }, orientation === "horizontal" ? [styles.wrap, { columnGap: theme.spacing.slotGap }] : null]}>{children}</View>
-      <Collapse open={Boolean(error)}>
-        <View accessibilityLiveRegion="polite" style={[styles.error, { gap: theme.space[1] }]}>
-          <Tinted color={theme.color.dangerText} size="xs" icon={14}>
-            <Icon icon={IconAlertCircle} />
-            {error}
-          </Tinted>
-        </View>
-      </Collapse>
+      {/* The region is there before its words: one that arrives together with them is not always spoken. */}
+      <View accessibilityLiveRegion="polite" aria-live="polite">
+        <Collapse open={Boolean(error)}>
+          <View style={[styles.error, { gap: theme.space[1] }]}>
+            <Tinted color={theme.color.dangerText} size="xs" icon={14}>
+              <Icon icon={IconAlertCircle} />
+              {error}
+            </Tinted>
+          </View>
+        </Collapse>
+      </View>
     </View>
   );
 }

@@ -69,3 +69,20 @@ test("Section and Main keep the web defaults", async () => {
   expect(styleOf("main").paddingVertical).toBe(0);
   expect(screen.getByTestId("main").props.nativeID).toBe("main");
 });
+
+test("a container row takes its spans from its own width, and guesses it before it is measured", async () => {
+  await render(
+    <Row cols={2}>
+      <Col span={1}>
+        <Row container testID="inner"><Col testID="narrow" span={12} spanSm={6} /></Row>
+      </Col>
+      <Container maxInlineSize={700} gutter="none"><Row container><Col testID="bounded" span={12} spanSm={6} /></Row></Container>
+    </Row>,
+  );
+  // Half of a 750 point window, less the gap, is under 640. The window alone would give 50%.
+  expect(cellOf("narrow").width).toBe("100%");
+  expect(cellOf("bounded").width).toBe("100%");
+  // The measured box includes half a gap on each side.
+  await fireEvent(screen.getByTestId("narrow").parent!.parent!, "layout", { nativeEvent: { layout: { x: 0, y: 0, width: 700 + 16, height: 40 } } });
+  expect(cellOf("narrow").width).toBe("50%");
+});

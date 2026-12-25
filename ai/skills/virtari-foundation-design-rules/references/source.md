@@ -278,6 +278,10 @@ These still need eyes, and step 4 of the loop exists for them:
 - keyboard order, focus return after an overlay closes, heading levels and screen-reader wording
 - whether every control has its states: rest, hover, active, focus-visible, disabled, read-only, invalid
 
+## Component rules
+
+Which component to use for a need, when a new component may be made, when an installed one may be edited and which classes may be written are in [component-rules.md](./component-rules.md), with rules `VCP001` to `VCP018`.
+
 ## Rules for the design file
 
 The same rules apply on the canvas, where the checker cannot run. They have their own IDs, `VDF001` to `VDF018`, in [design-file-rules.md](./design-file-rules.md): what fails, what to do instead, and whether the design tool's audit, the overlap audit or a review finds it. The `virtari-design-file` skill is the working method, and its `references/overlap-audit.mjs` checks overlap, spacing between variants and spill on a page read from the design tool.

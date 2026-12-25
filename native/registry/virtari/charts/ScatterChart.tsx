@@ -76,10 +76,13 @@ function ScatterPlot({ data, fields, group, titled, nameOf, state, hideValues, g
   const spots = data.map((row) => {
     const share = (toNumber(row[fx.key]) - across.min) / (across.max - across.min || 1);
     const weight = fs ? (toNumber(row[fs.key]) - small) / (large - small || 1) : 0;
+    const rise = (toNumber(row[fy.key]) - down.min) / (down.max - down.min || 1);
+    /* A row without both numbers has no place, so it is not drawn and a finger cannot find it. */
+    const placed = Number.isFinite(share) && Number.isFinite(rise);
     return {
-      x: rtl ? 1 - share : share, y: 1 - (toNumber(row[fy.key]) - down.min) / (down.max - down.min || 1),
-      r: Math.sqrt((fs ? AREA[0] + (AREA[1] - AREA[0]) * weight : PLAIN) / Math.PI),
-      on: !group || shown.has(String(row[group])),
+      x: placed ? (rtl ? 1 - share : share) : 0, y: placed ? 1 - rise : 0,
+      r: placed ? Math.sqrt((fs ? AREA[0] + (AREA[1] - AREA[0]) * (weight || 0) : PLAIN) / Math.PI) : 0,
+      on: placed && (!group || shown.has(String(row[group]))),
     };
   });
   const side = hideValues ? [] : down.ticks.map(fy.write);

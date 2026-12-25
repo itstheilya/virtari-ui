@@ -311,6 +311,23 @@
     --flow-handle-size: 0.82rem;
   }
 
+  /* React Flow removes the outline of a node or edge that has keyboard focus
+     and only draws its own on its built-in node types. */
+  .vds-flow .react-flow__node:focus-visible .vds-flow-node {
+    outline: var(--flow-focus-ring-width) solid var(--flow-focus-ring-color);
+    outline-offset: var(--flow-focus-ring-offset);
+  }
+  /* An outline is not drawn around an SVG group. The wide, otherwise invisible
+     path that takes the pointer is colored instead; FlowBadgeEdge uses its halo. */
+  .vds-flow .react-flow__edge:focus-visible {
+    --_flow-edge-halo: var(--flow-focus-ring-color);
+    --_flow-edge-halo-opacity: 1;
+  }
+  .vds-flow .react-flow__edge:focus-visible .react-flow__edge-interaction {
+    stroke: color-mix(in oklab, var(--flow-focus-ring-color) 40%, transparent);
+    stroke-opacity: 1;
+  }
+
   .vds-flow-edge-halo {
     stroke: color-mix(in oklab, var(--flow-edge-color) 28%, transparent);
     stroke-width: calc(var(--flow-edge-width) + 7px);

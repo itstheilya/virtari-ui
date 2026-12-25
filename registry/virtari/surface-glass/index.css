@@ -73,9 +73,9 @@
       --vds-surface-rim: 0 0 0 0 transparent;
     }
     [data-theme], [data-surface-style], [data-field-tone] {
-      --_vds-glass-surface-border: var(--_vds-on-glass-solid) var(--vds-color-neutral-6);
-      --_vds-glass-navigation-border: var(--_vds-on-glass-solid) var(--vds-color-neutral-6);
-      --_vds-glass-overlay-border: var(--_vds-on-glass-solid) var(--vds-color-neutral-6);
+      --_vds-glass-surface-border: var(--_vds-on-glass-solid) var(--vds-color-neutral-a5);
+      --_vds-glass-navigation-border: var(--_vds-on-glass-solid) var(--vds-color-neutral-a5);
+      --_vds-glass-overlay-border: var(--_vds-on-glass-solid) var(--vds-color-neutral-a5);
     }
   }
   @media (prefers-reduced-transparency: reduce), (prefers-contrast: more), (forced-colors: active) {
@@ -90,9 +90,9 @@
       --vds-surface-rim: 0 0 0 0 transparent;
     }
     [data-theme], [data-surface-style], [data-field-tone] {
-      --_vds-glass-surface-border: var(--_vds-on-glass-solid) var(--vds-color-neutral-6);
-      --_vds-glass-navigation-border: var(--_vds-on-glass-solid) var(--vds-color-neutral-6);
-      --_vds-glass-overlay-border: var(--_vds-on-glass-solid) var(--vds-color-neutral-6);
+      --_vds-glass-surface-border: var(--_vds-on-glass-solid) var(--vds-color-neutral-a5);
+      --_vds-glass-navigation-border: var(--_vds-on-glass-solid) var(--vds-color-neutral-a5);
+      --_vds-glass-overlay-border: var(--_vds-on-glass-solid) var(--vds-color-neutral-a5);
     }
   }
 }

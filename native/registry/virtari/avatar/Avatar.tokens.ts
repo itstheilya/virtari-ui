@@ -12,6 +12,9 @@ export const AVATAR_SIZES: Record<AvatarSize, { side: keyof Theme["space"]; text
   xl: { side: 16, text: "xl" },
 };
 
+/** How far the circle and its initials follow the text size setting. */
+export const AVATAR_GROWTH = 2;
+
 const FAMILIES = { "1": "primary", "2": "success", "3": "warning", "4": "danger", "5": "info", "6": "accent" } as const;
 /* Pink and violet complete the eight identity colors. They mean nothing, so the semantic palettes do not have them. */
 const PINK = { light: { background: "#fbe6ef", ink: "#941862" }, dark: { background: "#3c1329", ink: "#ffa3d3" } };

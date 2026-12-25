@@ -21,12 +21,17 @@ React Native package of Virtari Native (snapshot 0.1.0). It mirrors the web pack
 - attached joins them: inner corners are square, outlines share one line, and filled buttons are parted by a hairline. The bar gives under a finger as one body.
 - Without attached a row wraps when it runs out of room. fullWidth fills the width with equal shares; use it for a pair of answers at the bottom of a screen.
 - Name the group with accessibilityLabel when the buttons alone do not say what they act on.
+- fullWidth stacks the buttons in a column when their labels would not fit side by side in equal shares, and goes back to a row when they do. The fit is judged from the length of the labels, their size and the reader's text size, by the group's own width.
+- An attached row that hugs its buttons becomes a joined column when the buttons drawn are wider than the room it was given. It is tried as a row again when the window changes size or the text size changes.
+- On a tablet a fullWidth group fills its container like every other control. Put the screen's content in a Container or a column of limited width instead of capping the group.
 
 ## Known limits and mistakes to avoid
 
 - With attached or fullWidth the group passes style and press handlers to its direct children, so they must be Button or accept the same props. Fragments are fine.
 - It has no selected value. Use SegmentedRadio for a choice.
-- An attached row does not wrap. Its labels wrap instead, so keep it to a few short buttons.
+- The fit of a fullWidth group is an estimate of the label width, not a measurement. A label a little longer than estimated wraps to two lines inside its button instead of stacking.
+- An attached row draws once as a row before it turns into a column, and it goes back to a row only when the window or the text size changes, not when a parent alone grows.
+- Buttons with custom children that are not text count as icon buttons when the fit is judged.
 
 Related package IDs: `native-button`, `native-radio-group`, `native-toggle`. Discover their focused skills from the catalog; do not load all packages at once.
 

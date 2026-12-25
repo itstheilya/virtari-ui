@@ -1,6 +1,6 @@
 /* Virtari's own site: landing page, gallery, header and footer.
    The only fixed colors belong to the backdrop pictures; everything else is a role. */
-.site-mesh { position: absolute; inset: 0; inline-size: 100%; block-size: 100%; object-fit: cover; z-index: -1; user-select: none; filter: var(--mesh-filter, none); }
+.site-mesh { position: absolute; inset: 0; inline-size: 100%; block-size: 100%; object-fit: cover; z-index: -1; user-select: none; filter: var(--mesh-filter, hue-rotate(27deg)); }
 .site-wrap { max-inline-size: 1344px; margin-inline: auto; padding-inline: var(--site-gutter); }
 .site-loading { min-block-size: 100dvh; display: grid; place-items: center; }
 
@@ -32,7 +32,7 @@
 .hero-copy { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: 24px clamp(32px, 6vw, 96px); align-items: end; padding-block: clamp(32px, 5vw, 72px) clamp(28px, 3.4vw, 48px); }
 
 .hero { position: relative; isolation: isolate; overflow: hidden; padding-block-end: clamp(20px, 5vw, 72px); }
-.hero-mesh { position: absolute; inset-inline: -4%; inset-block-end: 0; inline-size: 108%; max-inline-size: none; block-size: 100%; object-fit: cover; object-position: 50% 100%; z-index: -1; filter: var(--mesh-filter, none); animation: mesh-drift 44s ease-in-out infinite alternate; }
+.hero-mesh { position: absolute; inset-inline: -4%; inset-block-end: 0; inline-size: 108%; max-inline-size: none; block-size: 100%; object-fit: cover; object-position: 50% 100%; z-index: -1; filter: var(--mesh-filter, hue-rotate(27deg)); animation: mesh-drift 44s ease-in-out infinite alternate; }
 @keyframes mesh-drift { from { transform: translate3d(-3%, 0, 0); } to { transform: translate3d(3%, 1.5%, 0) scale(1.04); } }
 
 /* Not inherited: moving a cut restyles a slice, not the whole interface inside it. */
@@ -41,13 +41,13 @@
 @property --at { syntax: "<percentage>"; inherits: false; initial-value: 50%; }
 .cut-stage, .mirror-stage { --s: calc(var(--h) * .2186); position: relative; block-size: var(--h); --cut-move: 620ms cubic-bezier(.2, .9, .25, 1); }
 :is(.cut-stage, .mirror-stage)[data-dragging] { --cut-move: 0s; cursor: ew-resize; user-select: none; }
-.cut-stage { --h: 640px; overflow: hidden; contain: layout paint; inline-size: min(1344px, 100% - 2 * var(--site-gutter)); margin-inline: auto; border-radius: 28px; box-shadow: 0 40px 100px -30px oklch(.25 .1 265 / .45); }
+.cut-stage { --h: 640px; overflow: hidden; contain: layout paint; inline-size: min(1344px, 100% - 2 * var(--site-gutter)); margin-inline: auto; border-radius: 28px; box-shadow: 0 40px 100px -30px oklch(.25 .1 292 / .45); }
 /* As wide as the stage, so a percentage translate is a percentage of the stage. */
 .seam { position: absolute; inset: 0; transform: translateX(var(--at)); pointer-events: none; outline: none; transition: transform var(--cut-move); }
 .seam-bar { position: absolute; inset-block: 0; left: -13px; inline-size: 26px; transform: skewX(-23.61deg); display: grid; justify-items: center; align-content: end; padding-block-end: 84px; cursor: ew-resize; touch-action: pan-y; pointer-events: auto; }
 .seam-bar::before { content: ""; position: absolute; inset-block: 0; left: 12px; inline-size: 2px; background: oklch(1 0 0 / .85); box-shadow: 0 0 0 .5px oklch(0 0 0 / .18); }
 .seam-grip { position: relative; inline-size: 14px; block-size: 56px; border-radius: 8px; background: oklch(1 0 0); box-shadow: 0 2px 10px oklch(0 0 0 / .35), inset 0 0 0 1px oklch(0 0 0 / .08); transition: scale var(--vds-transition-base); }
-.seam-grip::before { content: ""; position: absolute; inset: 18px 5px; border-inline: 1.5px solid oklch(.45 .02 265); }
+.seam-grip::before { content: ""; position: absolute; inset: 18px 5px; border-inline: 1.5px solid oklch(.45 .02 292); }
 .seam:is(:hover, :active) .seam-grip { scale: 1.18; }
 .seam:focus-visible .seam-grip { outline: 3px solid var(--vds-color-ring); outline-offset: 3px; }
 .cut-slice {
@@ -174,20 +174,26 @@
 .sp-tip span { padding: 6px 10px; border-radius: 8px; background: var(--vds-color-bg-inverse); color: var(--vds-color-text-inverse); font-size: 13px; }
 
 /* Charts */
-.charts-space { min-block-size: 960px; }
+/* Reserved for the section that loads later, so the page below does not jump: about its height once the cards stack. */
+.charts-space { min-block-size: 1100px; }
+@media (max-width: 760px) { .charts-space { min-block-size: 1450px; } }
 .charts { padding-block-end: clamp(72px, 10vw, 144px); }
 .charts-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
 .charts-grid > :first-child { grid-column: 1 / -1; }
 @media (max-width: 760px) { .charts-grid { grid-template-columns: minmax(0, 1fr); } }
 
 /* Try it */
+/* Four tiles are one row, then two rows, then one column. */
 .try-space { min-block-size: 864px; }
+@media (max-width: 1235px) { .try-space { min-block-size: 1150px; } }
+@media (max-width: 608px) { .try-space { min-block-size: 1970px; } }
 .try-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 270px), 1fr)); gap: 32px 20px; margin-block-end: 40px; animation: try-in 320ms var(--vds-ease-out) both; }
 @keyframes try-in { from { opacity: 0; transform: translateY(12px); } }
 .try { min-inline-size: 0; }
 .try .tile-shot { block-size: 300px; }
-.try h3 { margin: 16px 0 4px; font-size: 17px; font-weight: 600; }
-.try h3 a { color: var(--vds-color-text); text-decoration-thickness: 1px; text-underline-offset: 4px; text-decoration-color: var(--vds-color-border-strong); }
+/* Only the tile's own name: a sample inside may have headings too. */
+.try > h3 { margin: 16px 0 4px; font-size: 17px; font-weight: 600; }
+.try > h3 a { color: var(--vds-color-text); text-decoration-thickness: 1px; text-underline-offset: 4px; text-decoration-color: var(--vds-color-border-strong); }
 .try p { font-size: 15px; }
 [data-try="date-picker"] > * { zoom: .8; }
 
@@ -197,7 +203,7 @@
 .glass-frame { position: relative; isolation: isolate; overflow: hidden; block-size: 620px; display: grid; place-items: center; cursor: grab; touch-action: pan-y; contain: layout paint; user-select: none; }
 .glass-frame:active { cursor: grabbing; }
 .glass-frame:focus-visible { outline: 3px solid var(--vds-color-ring); outline-offset: -6px; }
-.glass-frame > img { position: absolute; inset: -25%; inline-size: 150%; block-size: 150%; max-inline-size: none; object-fit: cover; z-index: -1; pointer-events: none; will-change: translate; filter: var(--mesh-filter, none); }
+.glass-frame > img { position: absolute; inset: -25%; inline-size: 150%; block-size: 150%; max-inline-size: none; object-fit: cover; z-index: -1; pointer-events: none; will-change: translate; filter: var(--mesh-filter, hue-rotate(27deg)); }
 .glass-card { inline-size: min(440px, 100% - 40px); pointer-events: none; }
 .glass-card .vds-card { background: var(--vds-surface-bg); }
 .landing .glass-card p { color: var(--vds-color-text); font-size: 18px; }

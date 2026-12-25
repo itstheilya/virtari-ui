@@ -30,7 +30,7 @@ export interface HeaderRowProps extends Omit<ViewProps, "ref"> {
   /** Widest the content gets. Default `xl`. */
   width?: HeaderWidth;
   gap?: HeaderGap;
-  /** Default `md`, 56 points. */
+  /** Default `md`, 56 points, and `sm`, 48 points, in a window under 480 points high. */
   height?: HeaderHeight;
   /** Exact least height. Wins over `height`. */
   minHeight?: number;
@@ -74,7 +74,7 @@ function useSticky(mode: HeaderStickyMode, height: number, before: number, colla
 }
 
 export function HeaderRow({
-  slot, sticky = "none", center = false, background = "none", gutter = "sm", width = "xl", gap = "sm", height = "md", minHeight, contained = true,
+  slot, sticky = "none", center = false, background = "none", gutter = "sm", width = "xl", gap = "sm", height, minHeight, contained = true,
   collapseAt, smartThreshold = 4, style, children, ref, ...props
 }: HeaderRowProps) {
   const theme = useTheme();
@@ -98,7 +98,7 @@ export function HeaderRow({
             style={[
               {
                 flexDirection: "row", alignItems: "center", alignSelf: "center", width: "100%", maxWidth: contained ? headerWidth(theme, width) : undefined,
-                minHeight: minHeight ?? HEADER_HEIGHTS[height], paddingHorizontal: headerGutter(theme, gutter), columnGap: value.gap,
+                minHeight: minHeight ?? HEADER_HEIGHTS[height ?? (header.short ? "sm" : "md")], paddingHorizontal: headerGutter(theme, gutter), columnGap: value.gap,
               },
               style,
             ]}

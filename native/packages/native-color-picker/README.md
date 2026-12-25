@@ -50,6 +50,8 @@ From the example page (`Brand color`):
 - Every area, slider and gradient pin is an adjustable. Screen reader increment and decrement move it by 5. On web the arrow keys move by 1 and Page Up and Page Down by 10.
 - In gradient mode, press the bar to add a stop, drag a pin to move it, and edit the chosen stop in the same color editor below. There is no popover per stop.
 - Translate with labels. One-letter captions are the first letter of each label.
+- The picker is an editor, not an overlay. To open it from a button, put a flat one in a Popover: <PopoverContent size="lg" matchWidth contentStyle={{ padding: theme.space[3] }}><ColorPicker appearance="flat" /></PopoverContent>. It opens at the trigger in every window and scrolls when the window is low.
+- It fills the width it is given up to 400 points, so it fits a narrow column on a tablet as well as a phone.
 
 ## Limits and mistakes to avoid
 

@@ -1,6 +1,6 @@
 ---
 name: virtari-native-sidebar
-description: "Use when building, reviewing, or troubleshooting @virtari-packages/native-sidebar in a React Native or Expo app. Side navigation that is a drawer following the finger on phones and a column that folds into an icon rail on tablets."
+description: "Use when building, reviewing, or troubleshooting @virtari-packages/native-sidebar in a React Native or Expo app. Side navigation that is a drawer following the finger on phones, an icon rail on medium windows and a full column on wide ones."
 ---
 
 # @virtari-packages/native-sidebar
@@ -18,7 +18,8 @@ React Native package of Virtari Native (snapshot 0.1.0). It mirrors the web pack
 ## Integration rules
 
 - Wrap the screen in SidebarProvider, with the Sidebar and the page as its children in reading order. A SidebarTrigger anywhere inside then works, and the drawer can be pulled from the screen edge.
-- presentation="auto" docks from theme.breakpoint.md (768 points) up. Set docked or drawer to force one.
+- presentation="auto" follows the window, not the device: a drawer under 600 points wide, a rail from 600, the full column from 840. It changes with rotation, split view and an unfolded foldable. Set docked or drawer to force one.
+- State survives a change of window: the drawer is out again when the window gets narrow again, and the wide column keeps its own folded state while a medium window starts as a rail. A controlled collapsed wins everywhere.
 - The drawer uses open, defaultOpen and onOpenChange. The column uses collapsed, defaultCollapsed and onCollapsedChange. Put them on SidebarProvider, or on Sidebar when there is no provider.
 - Drag the inner edge of the column to fold and unfold it. draggable={false} turns that off and the drag that closes the drawer.
 - Build it from SidebarHeader, SidebarBody, SidebarSeparator and SidebarFooter. SidebarBody scrolls.
@@ -34,6 +35,7 @@ React Native package of Virtari Native (snapshot 0.1.0). It mirrors the web pack
 - A drawer ignores background and bordered: it is always an overlay surface. It leaves at least 56 points of the page uncovered.
 - Always place a SidebarTrigger or another close button in the drawer. Screen-reader users cannot rely on the drag.
 - The Ctrl+B shortcut of the web version does not exist.
+- When the window crosses 600 points the content moves between the drawer and the column and is mounted again. Keep state that must survive, such as an open submenu, in the app (NavItem open and onOpenChange).
 
 Related package IDs: `native-nav`, `native-header`, `native-drawer`, `native-bottom-nav`. Discover their focused skills from the catalog; do not load all packages at once.
 

@@ -283,7 +283,12 @@ function List({
           keyboardShouldPersistTaps="handled"
           scrollEventThrottle={16}
           onScroll={(event: NativeSyntheticEvent<NativeScrollEvent>) => { view.current.offset = event.nativeEvent.contentOffset.x; }}
-          onLayout={(event: LayoutChangeEvent) => { view.current.width = event.nativeEvent.layout.width; settle(); }}
+          onLayout={(event: LayoutChangeEvent) => {
+            const resized = view.current.placed && view.current.width !== event.nativeEvent.layout.width;
+            view.current.width = event.nativeEvent.layout.width;
+            // After a rotation or a split the selected tab may be outside the new width.
+            if (resized && autoScroll) reveal(value, "centre", false); else settle();
+          }}
           onContentSizeChange={(width: number) => { view.current.content = width; settle(); }}
           style={styles.scroller}
           contentContainerStyle={fullWidth ? styles.grow : null}
