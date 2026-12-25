@@ -178,7 +178,7 @@ const tile = innerRadius(theme.radius.card, theme.space[2], theme.radius.xs);
 
 ### Surface modes
 
-A surface mode answers one question: how does a surface separate from what is behind it? Tonal is built in; every other mode is installed on its own (`npx virtari add surface-<mode>`, or the `native-surface-<mode>` package) and exports one mode object: `bordered`, `elevated`, `glass`, `liquidGlass`. The mode is set with `surfaceStyle={…}` once, on `VirtariProvider` or on a `ThemeScope` around one large region. It is never set for a single card or control and never mixed between sibling surfaces. `Surface` and the components resolve every fill, border and shadow for the active mode, so application code never writes a mode's values itself.
+A surface mode answers one question: how does a surface separate from what is behind it? Tonal is built in; every other mode is installed on its own (`npx virtari add surface-<mode>`, or the `native-surface-<mode>` package) and exports one mode object: `bordered`, `elevated`, `glass`, `liquidGlass`, `crystalGlass`. The mode is set with `surfaceStyle={…}` once, on `VirtariProvider` or on a `ThemeScope` around one large region. It is never set for a single card or control and never mixed between sibling surfaces. `Surface` and the components resolve every fill, border and shadow for the active mode, so application code never writes a mode's values itself.
 
 | Mode | Separates by | Rules | Why |
 | --- | --- | --- | --- |
@@ -190,13 +190,14 @@ A surface mode answers one question: how does a surface separate from what is be
 
 A glass mode brings its own material, so nothing else is passed to the provider. What is drawn depends on the device:
 
-| Device | `glass` | `liquidGlass` |
-| --- | --- | --- |
-| iOS 26 and later | a blur under a tint at the contrast floor | the system's Liquid Glass for bars, overlays and the drop, light glass for the rest |
-| Earlier iOS, web | a blur under the tint | a blur for bars and overlays, light glass for the rest |
-| Android 12 and later | a nearly opaque tint without blur | the same as earlier iOS, with a bending lens for the drop from Android 13 |
-| Earlier Android | a nearly opaque tint without blur | light glass, and a nearly opaque tint without blur for bars and overlays |
-| Reduce Transparency or higher contrast on | solid surfaces with a border | solid surfaces with a border |
+| Device | `glass` | `liquidGlass` | `crystalGlass` |
+| --- | --- | --- | --- |
+| iOS 26 and later | a blur under a tint at the contrast floor | the system's Liquid Glass | the same for bars, overlays and the drop, light glass for the rest |
+| Earlier iOS, web | a blur under the tint | a blur under a clear tint with a lit rim | the same for bars and overlays, light glass for the rest |
+| Android 13 and later | a nearly opaque tint without blur | a bending lens | the same, and what scrolls keeps its picture while it moves |
+| Android 12 | a nearly opaque tint without blur | a blur | the same for bars and overlays, light glass for the rest |
+| Earlier Android | a nearly opaque tint without blur | a nearly opaque tint | the same for bars and overlays, light glass for the rest |
+| Reduce Transparency or higher contrast on | solid surfaces with a border | solid surfaces with a border | solid surfaces with a border |
 
 - An overlay always carries a shadow. It floats over unknown content, and that is about stacking, not style.
 - A field always has a 3:1 cue: a full border in `bordered` and `liquid-glass`, a bottom line in the other modes. The field component draws it; never remove it and never add a second one.

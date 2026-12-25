@@ -19,6 +19,7 @@
     "@internationalized/date": "^3.12.0",
     "@tabler/icons-react-native": "^3.62.0",
     "@virtari-packages/native-fonts": "workspace:*",
+    "@virtari-packages/native-surface-crystal-glass": "workspace:*",
     "@virtari-packages/native-surface-liquid-glass": "workspace:*",
     "d3-hierarchy": "^3.1.2",
     "d3-sankey": "^0.12.3",

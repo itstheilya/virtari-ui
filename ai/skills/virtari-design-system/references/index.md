@@ -180,6 +180,7 @@ These paths are relative to the installed skill bundle root. Load the focused sk
 - `virtari-native-spinner/SKILL.md` — Activity of unknown length in six shapes, five sizes and three speeds.
 - `virtari-native-stepper/SKILL.md` — Progress through a few numbered steps, across or down, with a status every step says aloud.
 - `virtari-native-surface-bordered/SKILL.md` — The bordered surface mode for Virtari Native: surfaces separate by a line.
+- `virtari-native-surface-crystal-glass/SKILL.md` — The crystal glass surface mode for Virtari Native: liquid glass that is light enough to scroll. Moving selections, bars and overlays are live glass, and controls, fields and cards hold still while the page moves.
 - `virtari-native-surface-elevated/SKILL.md` — The elevated surface mode for Virtari Native: surfaces separate by a shadow.
 - `virtari-native-surface-glass/SKILL.md` — The glass surface mode for Virtari Native: surfaces separate by a blurred backdrop, drawn with expo-blur.
 - `virtari-native-surface-liquid-glass/SKILL.md` — The liquid glass surface mode for Virtari Native: clear glass with a lit rim on cards, bars, overlays and controls. The system's Liquid Glass on iOS 26, a thin blur before it, a lens on Android and a toned backdrop on the web.
@@ -220,7 +221,7 @@ These paths are relative to the installed skill bundle root. Load the focused sk
 - `virtari-foundation-source-registry/SKILL.md` — Use Virtari as editable project source through its CLI or the shadcn-compatible GitHub registry.
 - `virtari-foundation-native-design-rules/SKILL.md` — The loop, the recipes, every lookup table and the rules the checker enforces.
 - `virtari-foundation-native-theme-colors/SKILL.md` — The provider, the semantic color roles in three schemes, and how to rebrand.
-- `virtari-foundation-native-surfaces-glass/SKILL.md` — The five surface modes, the Surface component, glass on each platform, shadows and layers.
+- `virtari-foundation-native-surfaces-glass/SKILL.md` — The surface modes, the Surface component, glass on each platform, shadows and layers.
 - `virtari-foundation-native-spacing-size/SKILL.md` — Relationship spacing, the space scale, the touch control ramp, radius roles and width roles.
 - `virtari-foundation-native-type/SKILL.md` — Text and Heading steps, theme.type(), the Virtari typefaces, custom fonts and joined scripts.
 - `virtari-foundation-native-motion/SKILL.md` — The named springs, fades, reduced motion and gestures.

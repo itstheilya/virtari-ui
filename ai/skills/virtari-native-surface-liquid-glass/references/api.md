@@ -14,19 +14,23 @@ React Native packages ship no stylesheet. Styles are objects built from the them
 ## Public symbols
 
 - `LIQUID_FLOOR` (export) from `@virtari-packages/native-surface-liquid-glass`; source: `native/packages/native-surface-liquid-glass/src/index.ts`.
+- `liquidShadows` (export) from `@virtari-packages/native-surface-liquid-glass`; source: `native/packages/native-surface-liquid-glass/src/index.ts`.
 - `liquidGlass` (export) from `@virtari-packages/native-surface-liquid-glass`; source: `native/packages/native-surface-liquid-glass/src/index.ts`.
-- `crystalGlass` (export) from `@virtari-packages/native-surface-liquid-glass`; source: `native/packages/native-surface-liquid-glass/src/index.ts`.
-- `CrystalMaterial` (export) from `@virtari-packages/native-surface-liquid-glass`; source: `native/packages/native-surface-liquid-glass/src/index.ts`.
+- `BEHIND` (export) from `@virtari-packages/native-surface-liquid-glass`; source: `native/packages/native-surface-liquid-glass/src/index.ts`.
 - `LIQUID_OPTICS` (export) from `@virtari-packages/native-surface-liquid-glass`; source: `native/packages/native-surface-liquid-glass/src/index.ts`.
 - `LiquidMaterial` (export) from `@virtari-packages/native-surface-liquid-glass`; source: `native/packages/native-surface-liquid-glass/src/index.ts`.
-- `crystalRim` (export) from `@virtari-packages/native-surface-liquid-glass`; source: `native/packages/native-surface-liquid-glass/src/index.ts`.
 - `hasSystemGlass` (export) from `@virtari-packages/native-surface-liquid-glass`; source: `native/packages/native-surface-liquid-glass/src/index.ts`.
 - `liquidRim` (export) from `@virtari-packages/native-surface-liquid-glass`; source: `native/packages/native-surface-liquid-glass/src/index.ts`.
+- `physicalCorners` (export) from `@virtari-packages/native-surface-liquid-glass`; source: `native/packages/native-surface-liquid-glass/src/index.ts`.
 - `LiquidLens` (export) from `@virtari-packages/native-surface-liquid-glass`; source: `native/packages/native-surface-liquid-glass/src/index.ts`.
+- `glassTint` (export) from `@virtari-packages/native-surface-liquid-glass`; source: `native/packages/native-surface-liquid-glass/src/index.ts`.
 - `ANDROID_GLASS_FROST` (export) from `@virtari-packages/native-surface-liquid-glass`; source: `native/packages/native-surface-liquid-glass/src/index.ts`.
 - `ANDROID_GLASS_OVER_TEXT` (export) from `@virtari-packages/native-surface-liquid-glass`; source: `native/packages/native-surface-liquid-glass/src/index.ts`.
+- `AndroidGlassView` (export) from `@virtari-packages/native-surface-liquid-glass`; source: `native/packages/native-surface-liquid-glass/src/index.ts`.
 - `androidGlass` (export) from `@virtari-packages/native-surface-liquid-glass`; source: `native/packages/native-surface-liquid-glass/src/index.ts`.
+- `androidLight` (export) from `@virtari-packages/native-surface-liquid-glass`; source: `native/packages/native-surface-liquid-glass/src/index.ts`.
 - `AndroidGlassKind` (type) from `@virtari-packages/native-surface-liquid-glass`; source: `native/packages/native-surface-liquid-glass/src/index.ts`.
+- `AndroidGlassProps` (type) from `@virtari-packages/native-surface-liquid-glass`; source: `native/packages/native-surface-liquid-glass/src/index.ts`.
 
 ## Source type declarations
 
@@ -111,6 +115,12 @@ Source: `native/packages/native-surface-liquid-glass/src/color.ts`
 export function glassTint(tint: string, opacity: number | null, dye?: string): string;
 ```
 
+Source: `native/packages/native-surface-liquid-glass/src/index.ts`
+
+```tsx
+export function liquidShadows(scheme: ColorScheme);
+```
+
 Source: `native/packages/native-surface-liquid-glass/src/LiquidMaterial.tsx`
 
 ```tsx
@@ -120,7 +130,7 @@ export function liquidRim(dark: boolean);
 Source: `native/packages/native-surface-liquid-glass/src/LiquidMaterial.tsx`
 
 ```tsx
-export function crystalRim(dark: boolean);
+export function physicalCorners(style: StyleProp<ViewStyle>, radius: number): [number, number, number, number] | undefined;
 ```
 
 ## Source files

@@ -10,7 +10,7 @@ const SYSTEM_MONO = Platform.OS === "ios" ? "ui-monospace" : "monospace";
 
 export type ColorScheme = "light" | "dark" | "dark-oled";
 export type RadiusMode = "sharp" | "soft" | "round" | "pill";
-/** The name of a surface mode, as `theme.surfaceStyle` reports it. Every mode but `tonal` is a `native-surface-<mode>` package; `crystal-glass` comes with `native-surface-liquid-glass`. */
+/** The name of a surface mode, as `theme.surfaceStyle` reports it. Every mode but `tonal` is a `native-surface-<mode>` package. */
 export type SurfaceStyle = "tonal" | "bordered" | "elevated" | "glass" | "liquid-glass" | "crystal-glass";
 /** `touch` lifts the control ramp to finger size. `compact` is the web pointer ramp, for tablets with a trackpad. */
 export type Density = "touch" | "compact";

@@ -80,6 +80,9 @@ importers:
       '@virtari-packages/native-fonts':
         specifier: workspace:*
         version: link:../../packages/native-fonts
+      '@virtari-packages/native-surface-crystal-glass':
+        specifier: workspace:*
+        version: link:../../packages/native-surface-crystal-glass
       '@virtari-packages/native-surface-liquid-glass':
         specifier: workspace:*
         version: link:../../packages/native-surface-liquid-glass
@@ -1114,6 +1117,15 @@ importers:
 
   packages/native-surface-bordered:
     dependencies:
+      '@virtari-packages/native-tokens':
+        specifier: workspace:*
+        version: link:../native-tokens
+
+  packages/native-surface-crystal-glass:
+    dependencies:
+      '@virtari-packages/native-surface-liquid-glass':
+        specifier: workspace:*
+        version: link:../native-surface-liquid-glass
       '@virtari-packages/native-tokens':
         specifier: workspace:*
         version: link:../native-tokens

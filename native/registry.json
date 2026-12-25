@@ -4610,6 +4610,31 @@
       ]
     },
     {
+      "name": "surface-crystal-glass",
+      "type": "registry:lib",
+      "title": "Surface Crystal Glass",
+      "description": "The crystal glass surface mode for Virtari Native: liquid glass that is light enough to scroll. Moving selections, bars and overlays are live glass, and controls, fields and cards hold still while the page moves.",
+      "registryDependencies": [
+        "@virtari-native/surface-liquid-glass",
+        "@virtari-native/virtari-license",
+        "@virtari-native/virtari-tokens"
+      ],
+      "docs": "Import its mode from \"./src/virtari/surfaces/crystal-glass\" and pass it to the provider: <VirtariProvider surfaceStyle={…}>. Install only the modes the app uses.",
+      "author": "Virtari",
+      "files": [
+        {
+          "path": "registry/virtari/surface-crystal-glass/CrystalMaterial.tsx",
+          "type": "registry:file",
+          "target": "~/src/virtari/surfaces/crystal-glass/CrystalMaterial.tsx"
+        },
+        {
+          "path": "registry/virtari/surface-crystal-glass/index.ts",
+          "type": "registry:file",
+          "target": "~/src/virtari/surfaces/crystal-glass/index.ts"
+        }
+      ]
+    },
+    {
       "name": "surface-elevated",
       "type": "registry:lib",
       "title": "Surface Elevated",
