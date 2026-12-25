@@ -28,15 +28,15 @@ All documentation sections importing this package (some demonstrate another pack
 - `badge/13` — Composition patterns; source `apps/docs/src/pages/BadgePage.tsx` lines 624–657.
 - `badge/14` — API reference; source `apps/docs/src/pages/BadgePage.tsx` lines 663–683.
 - `badge/15` — Accessibility; source `apps/docs/src/pages/BadgePage.tsx` lines 689–718.
-- `bottom-nav/1` — Overview; source `apps/docs/src/pages/BottomNavPage.tsx` lines 157–164.
-- `bottom-nav/2` — Variants; source `apps/docs/src/pages/BottomNavPage.tsx` lines 166–185.
-- `bottom-nav/3` — Sizes; source `apps/docs/src/pages/BottomNavPage.tsx` lines 187–201.
-- `bottom-nav/4` — Badges; source `apps/docs/src/pages/BottomNavPage.tsx` lines 203–210.
-- `bottom-nav/5` — Centre FAB; source `apps/docs/src/pages/BottomNavPage.tsx` lines 212–240.
-- `bottom-nav/6` — Floating + elevated; source `apps/docs/src/pages/BottomNavPage.tsx` lines 242–264.
-- `bottom-nav/7` — RTL; source `apps/docs/src/pages/BottomNavPage.tsx` lines 266–275.
-- `bottom-nav/8` — Playground; source `apps/docs/src/pages/BottomNavPage.tsx` lines 277–352.
-- `bottom-nav/9` — Usage; source `apps/docs/src/pages/BottomNavPage.tsx` lines 354–369.
+- `bottom-nav/1` — Overview; source `apps/docs/src/pages/BottomNavPage.tsx` lines 161–168.
+- `bottom-nav/2` — Variants; source `apps/docs/src/pages/BottomNavPage.tsx` lines 170–189.
+- `bottom-nav/3` — Sizes; source `apps/docs/src/pages/BottomNavPage.tsx` lines 191–205.
+- `bottom-nav/4` — Badges; source `apps/docs/src/pages/BottomNavPage.tsx` lines 207–214.
+- `bottom-nav/5` — Centre FAB; source `apps/docs/src/pages/BottomNavPage.tsx` lines 216–244.
+- `bottom-nav/6` — Floating + elevated; source `apps/docs/src/pages/BottomNavPage.tsx` lines 246–268.
+- `bottom-nav/7` — RTL; source `apps/docs/src/pages/BottomNavPage.tsx` lines 270–279.
+- `bottom-nav/8` — Playground; source `apps/docs/src/pages/BottomNavPage.tsx` lines 281–356.
+- `bottom-nav/9` — Usage; source `apps/docs/src/pages/BottomNavPage.tsx` lines 358–373.
 - `button/1` — Live playground; source `apps/docs/src/pages/ButtonPage.tsx` lines 214–316.
 - `button/2` — Variants; source `apps/docs/src/pages/ButtonPage.tsx` lines 322–354.
 - `button/3` — Colors; source `apps/docs/src/pages/ButtonPage.tsx` lines 360–380.

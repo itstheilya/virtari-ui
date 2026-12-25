@@ -139,6 +139,7 @@
   }
 
   .vds-language-picker-option-primary {
+    max-inline-size: 100%;
     overflow: hidden;
     text-overflow: ellipsis;
     white-space: nowrap;
@@ -204,6 +205,7 @@
   }
 
   .vds-language-label-primary {
+    max-inline-size: 100%;
     overflow: hidden;
     text-overflow: ellipsis;
     white-space: nowrap;

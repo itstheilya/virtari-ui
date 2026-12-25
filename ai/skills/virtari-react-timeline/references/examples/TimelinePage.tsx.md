@@ -50,6 +50,7 @@ import "@virtari-packages/react-timeline/styles";
 import "@virtari-packages/react-timeline/tokens";
 import { Button } from "@virtari-packages/react-button";
 import { Section } from "../components";
+import { cornerInside } from "../components/cornerInside";
 
 type IconComponent = ComponentType<{
   size?: number;
@@ -681,6 +682,7 @@ const panelActionsStyle: CSSProperties = {
 };
 
 const panelBodyStyle: CSSProperties = {
+  ...cornerInside("var(--vds-space-5)"),
   minInlineSize: 0,
   overflow: "hidden",
   padding: "var(--vds-space-4) var(--vds-space-5)",
@@ -706,6 +708,7 @@ const horizontalFrameStyle: CSSProperties = {
   padding: "var(--vds-space-4)",
   border: "1px solid var(--vds-color-border-muted)",
   borderRadius: "var(--vds-radius-card)",
+  ...cornerInside("var(--vds-space-4)"),
   background: "var(--vds-color-surface)",
   overflow: "hidden",
 };
@@ -722,6 +725,7 @@ const effectsPanelStyle: CSSProperties = {
   padding: "var(--vds-space-4)",
   border: "1px solid var(--vds-color-border-muted)",
   borderRadius: "var(--vds-radius-card)",
+  ...cornerInside("var(--vds-space-4)"),
   background: "var(--vds-color-surface)",
 };
 
@@ -741,6 +745,7 @@ const activityShellStyle: CSSProperties = {
   padding: "var(--vds-space-5)",
   border: "1px solid var(--vds-color-border-muted)",
   borderRadius: "var(--vds-radius-card)",
+  ...cornerInside("var(--vds-space-5)"),
   background: "var(--vds-color-surface)",
   boxShadow: "var(--vds-shadow-sm)",
 };

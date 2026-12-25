@@ -86,10 +86,10 @@
     --combobox-item-gap: var(--vds-space-2);
     --combobox-item-padding-inline: var(--vds-space-2-5);
     --combobox-item-padding-block: var(--vds-space-2);
-    /* The panel's corner less its border and padding, at most the item role. */
-    --combobox-item-radius: min(
-      var(--vds-radius-nav-item, 0.5rem),
-      max(0px, calc(var(--combobox-content-radius, var(--vds-radius-select-content, 1.25rem)) - 1px - var(--combobox-content-padding, var(--vds-space-1))))
+    /* The panel's corner less its border and padding. */
+    --combobox-item-radius: max(
+      0px,
+      var(--combobox-content-radius, var(--vds-radius-select-content, 1.25rem)) - 1px - var(--combobox-content-padding, var(--vds-space-1))
     );
     --combobox-item-font-size: var(--vds-text-sm);
 

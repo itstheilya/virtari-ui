@@ -1,6 +1,6 @@
 import { useEffect, useImperativeHandle, useLayoutEffect, useMemo, useRef, useState, type Ref, type RefObject } from "react";
 import { Keyboard, Linking, Platform, ScrollView, View, type StyleProp, type ViewStyle } from "react-native";
-import { useDirection, useFieldControl, useTheme } from "@virtari-packages/native-core";
+import { CornerInside, useDirection, useFieldControl, useTheme } from "@virtari-packages/native-core";
 import { EditorToolbar, ToolbarLinkEntry, type ToolbarSuggestion } from "@virtari-packages/native-editor-toolbar";
 import { fieldFrameStyle, useWindowClass } from "@virtari-packages/native-primitives";
 import { useEvent, type ScrollViewRef, type ViewRef } from "@virtari-packages/native-utils";
@@ -399,7 +399,7 @@ export function Editor({
         style,
       ]}
     >
-      {placement === "top" ? bar : null}
+      {placement === "top" ? framed ? <CornerInside outer={theme.radius.textarea} gap={theme.space[3]}>{bar}</CornerInside> : bar : null}
       {find.open ? <FindBar find={find} labels={labels} editable={editable} /> : null}
       {scroll ? (
         <ScrollView ref={innerScroll} keyboardShouldPersistTaps="handled" keyboardDismissMode={WEB ? "none" : "interactive"} nestedScrollEnabled style={{ flex: 1 }} contentContainerStyle={{ paddingBottom: inset }}>

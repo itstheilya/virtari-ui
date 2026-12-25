@@ -21,6 +21,7 @@ import {
   IconUsers,
 } from "@virtari-packages/react-icons";
 import { Section, Stack } from "../components";
+import { cornerInside } from "../components/cornerInside";
 
 /* ────────────────────────────────────────────────────────────
  * Inline showcase — Command.Root embedded in the page
@@ -34,7 +35,8 @@ function InlineCommand() {
         style={{
           maxInlineSize: "28rem",
           border: "1px solid var(--vds-color-border-default, #e5e7eb)",
-          borderRadius: "var(--vds-command-radius, 0.75rem)",
+          borderRadius: "var(--vds-radius-command)",
+          ...cornerInside("0px", "var(--vds-radius-command)"),
           overflow: "hidden",
         }}
       >
@@ -224,7 +226,8 @@ function AsyncCommand() {
         style={{
           maxInlineSize: "28rem",
           border: "1px solid var(--vds-color-border-default, #e5e7eb)",
-          borderRadius: "var(--vds-command-radius, 0.75rem)",
+          borderRadius: "var(--vds-radius-command)",
+          ...cornerInside("0px", "var(--vds-radius-command)"),
           overflow: "hidden",
         }}
       >

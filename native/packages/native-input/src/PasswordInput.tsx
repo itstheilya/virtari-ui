@@ -4,7 +4,7 @@ import Animated, { useAnimatedStyle, useSharedValue } from "react-native-reanima
 import IconCheck from "@tabler/icons-react-native/IconCheck";
 import IconEye from "@tabler/icons-react-native/IconEye";
 import IconEyeOff from "@tabler/icons-react-native/IconEyeOff";
-import { BaseText, ContentStyleContext, useReducedMotion, useTheme } from "@virtari-packages/native-core";
+import { BaseText, ContentStyleContext, useReducedMotion, useTheme, useCorner } from "@virtari-packages/native-core";
 import { Icon } from "@virtari-packages/native-icons";
 import { composeHandlers, fadeTo, mergeRefs, springTo, useControllableState, useEvent, type TextInputRef, type ViewRef } from "@virtari-packages/native-utils";
 import { Input, type InputProps } from "./Input";
@@ -75,13 +75,14 @@ export function PasswordStrengthMeter({
   const word = strengthFormatter ? strengthFormatter(analysis) : analysis.label;
   const active = analysis.length === 0 ? 0 : Math.max(1, Math.min(STRENGTH.segments, Math.ceil(analysis.percent / (100 / STRENGTH.segments))));
   const small = theme.type("xs");
+  const radius = useCorner(theme.radius.control);
   return (
     <View
       {...props}
       ref={ref}
       style={[
         { gap: theme.space[3] },
-        showRequirements ? { padding: theme.space[3], borderRadius: theme.radius.control, backgroundColor: theme.color.surfaceRaised } : null,
+        showRequirements ? { padding: theme.space[3], borderRadius: radius, backgroundColor: theme.color.surfaceRaised } : null,
         style,
       ]}
     >

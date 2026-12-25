@@ -6,7 +6,7 @@ import IconCaretDownFilled from "@tabler/icons-react-native/IconCaretDownFilled"
 import IconChevronDown from "@tabler/icons-react-native/IconChevronDown";
 import IconMinus from "@tabler/icons-react-native/IconMinus";
 import IconPlus from "@tabler/icons-react-native/IconPlus";
-import { ContentStyleContext, Surface, controlText, useControlGlass, useReducedMotion, useTheme } from "@virtari-packages/native-core";
+import { ContentStyleContext, Surface, controlText, useControlGlass, useReducedMotion, useTheme, useCorner, CornerInside } from "@virtari-packages/native-core";
 import { Icon } from "@virtari-packages/native-icons";
 import { Collapse, Pressable, type PressableProps } from "@virtari-packages/native-primitives";
 import { Text, type TextStep } from "@virtari-packages/native-text";
@@ -85,7 +85,7 @@ export function Accordion(all: AccordionProps) {
       {list.map((child, index) => <LastContext.Provider key={(child as { key?: string }).key ?? index} value={index === list.length - 1}>{child}</LastContext.Provider>)}
     </RootContext.Provider>
   );
-  const radius = theme.radius.card;
+  const radius = useCorner(theme.radius.card);
   // In liquid glass a bordered group is one sheet of glass too, as on the web.
   const glass = useControlGlass();
   if (variant === "contained" || (variant === "bordered" && glass)) {
@@ -126,7 +126,7 @@ export function AccordionItem({ value, disabled: own, color: ownColor, style, ch
   const disabled = own ?? root.disabled;
   const color = ownColor ?? root.color;
   const item = useMemo(() => ({ value, open, disabled, color, id }), [value, open, disabled, color, id]);
-  const radius = theme.radius.card;
+  const radius = useCorner(theme.radius.card);
   const inside = <ItemContext.Provider value={item}>{children}</ItemContext.Provider>;
   const glass = useControlGlass();
 
@@ -264,10 +264,13 @@ export function AccordionContent({ forceMount, style, children }: AccordionConte
   const item = useRequired(ItemContext, "AccordionContent", "AccordionItem");
   const metrics = ACCORDION_SIZES[root.size];
   const frame = ACCORDION_VARIANTS[root.variant];
+  const outer = useCorner(theme.radius.card);
+  const framed = root.variant !== "plain" && root.variant !== "ghost";
+  const words = <Words size={metrics.body} color={theme.color.textMuted}>{children}</Words>;
   return (
     <Collapse open={item.open} spring="slide" forceMount={forceMount} nativeID={item.id}>
       <View style={[{ paddingTop: theme.space[1], paddingBottom: theme.space[metrics.block ?? frame.block], paddingHorizontal: theme.space[frame.inline] }, style]}>
-        <Words size={metrics.body} color={theme.color.textMuted}>{children}</Words>
+        {framed ? <CornerInside outer={outer} gap={theme.space[frame.inline] + 1}>{words}</CornerInside> : words}
       </View>
     </Collapse>
   );

@@ -44,12 +44,12 @@ All documentation sections importing this package (some demonstrate another pack
 - `button/13` — Polymorphic via asChild; source `apps/docs/src/pages/ButtonPage.tsx` lines 760–790.
 - `button/14` — API reference; source `apps/docs/src/pages/ButtonPage.tsx` lines 796–821.
 - `button/15` — Accessibility; source `apps/docs/src/pages/ButtonPage.tsx` lines 827–856.
-- `card/1` — Structured Form; source `apps/docs/src/pages/CardPage.tsx` lines 48–74.
-- `card/2` — Variants; source `apps/docs/src/pages/CardPage.tsx` lines 76–140.
-- `card/3` — Adaptive Sizes; source `apps/docs/src/pages/CardPage.tsx` lines 142–183.
-- `card/4` — Pricing Layout; source `apps/docs/src/pages/CardPage.tsx` lines 185–264.
-- `card/5` — Nested surfaces; source `apps/docs/src/pages/CardPage.tsx` lines 266–282.
-- `card/6` — Usage; source `apps/docs/src/pages/CardPage.tsx` lines 284–315.
+- `card/1` — Structured Form; source `apps/docs/src/pages/CardPage.tsx` lines 49–75.
+- `card/2` — Variants; source `apps/docs/src/pages/CardPage.tsx` lines 77–142.
+- `card/3` — Adaptive Sizes; source `apps/docs/src/pages/CardPage.tsx` lines 144–185.
+- `card/4` — Pricing Layout; source `apps/docs/src/pages/CardPage.tsx` lines 187–266.
+- `card/5` — Nested surfaces; source `apps/docs/src/pages/CardPage.tsx` lines 268–284.
+- `card/6` — Usage; source `apps/docs/src/pages/CardPage.tsx` lines 286–317.
 - `chip/1` — Variants; source `apps/docs/src/pages/ChipPage.tsx` lines 223–235.
 - `chip/2` — Appearances; source `apps/docs/src/pages/ChipPage.tsx` lines 238–295.
 - `chip/3` — Sizes; source `apps/docs/src/pages/ChipPage.tsx` lines 298–313.

@@ -250,6 +250,10 @@ function CountryTrigger({
     if (disabled) return;
     if (e.key === "ArrowDown" || e.key === "Enter" || e.key === " ") {
       e.preventDefault();
+      if (open && e.key !== "ArrowDown") {
+        setOpen(false);
+        return;
+      }
       setOpen(true);
       requestAnimationFrame(() => inputRef.current?.focus());
     }

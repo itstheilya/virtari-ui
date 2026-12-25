@@ -273,6 +273,8 @@
     top: 0;
     left: 0;
     inline-size: var(--_highlight-w, 0);
+    /* A width measured before the scrollbar came must not scroll the list sideways. */
+    max-inline-size: calc(100% - var(--_highlight-x, 0px));
     block-size: var(--_highlight-h, 0);
     translate: var(--_highlight-x, 0) var(--_highlight-y, 0);
     border-radius: var(--_highlight-radius, 0);

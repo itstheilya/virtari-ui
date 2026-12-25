@@ -26,6 +26,7 @@ import {
   focusPickerOnOpen,
   useFocusReturn,
   useIsMobileViewport,
+  useOpenToggle,
 } from "./picker-overlay";
 
 export interface DatePickerProps {
@@ -165,7 +166,8 @@ const DatePickerContent = forwardRef<HTMLDivElement, DatePickerProps>(function D
     state,
     groupRef,
   );
-  const triggerButtonProps = toButtonProps(buttonProps);
+  const { pressProps, toggle } = useOpenToggle(state.isOpen, state.setOpen);
+  const triggerButtonProps = toButtonProps({ ...buttonProps, onPress: toggle });
 
   const fieldState = useDateFieldState({
     ...fieldProps,
@@ -365,6 +367,7 @@ const DatePickerContent = forwardRef<HTMLDivElement, DatePickerProps>(function D
       )}
       <button
         {...triggerButtonProps}
+        {...pressProps}
         type="button"
         className="vds-date-picker-trigger"
         aria-label={triggerButtonProps["aria-label"] ?? "Open calendar"}

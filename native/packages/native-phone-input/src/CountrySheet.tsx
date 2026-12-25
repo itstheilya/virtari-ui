@@ -2,7 +2,7 @@ import { useCallback, useMemo, useState } from "react";
 import { FlatList, Keyboard, StyleSheet, View } from "react-native";
 import IconCheck from "@tabler/icons-react-native/IconCheck";
 import IconSearch from "@tabler/icons-react-native/IconSearch";
-import { BaseText, useTheme } from "@virtari-packages/native-core";
+import { BaseText, useItemCorner, useTheme } from "@virtari-packages/native-core";
 import { Flag } from "@virtari-packages/native-flag";
 import { Icon } from "@virtari-packages/native-icons";
 import { InputField, InputIcon } from "@virtari-packages/native-input";
@@ -99,6 +99,7 @@ function CountryList({ country, onSelect, items, pinned, locale, labels }: Pick<
 
 function CountryRow({ entry, name, selected, divided, onSelect }: { entry: CountryEntry; name: string; selected: boolean; divided: boolean; onSelect: (code: CountryCode) => void }) {
   const theme = useTheme();
+  const radius = useItemCorner(theme.space[2], theme.radius.navItem);
   return (
     <>
       {divided ? <View style={{ height: 1, marginVertical: theme.space[2], marginHorizontal: theme.space[2], backgroundColor: theme.color.borderMuted }} /> : null}
@@ -107,7 +108,7 @@ function CountryRow({ entry, name, selected, divided, onSelect }: { entry: Count
         accessibilityLabel={`${name}, ${entry.dialCode}`}
         accessibilityState={{ checked: selected }}
         onPress={() => onSelect(entry.code)}
-        radius={theme.radius.navItem}
+        radius={radius}
         ringInset
         style={({ pressed, hovered }) => [
           styles.row,
