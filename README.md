@@ -141,7 +141,7 @@ Override any token at the scope you want — document, section, or single compon
 :root {
   --vds-color-primary-9: #6b46ff;
   --vds-radius-element: 0.75rem;
-  --vds-font-sans: "Vazirmatn", "Inter", system-ui, sans-serif;
+  --vds-font-sans: "Geist", "Vazirmatn", system-ui, sans-serif;
 }
 
 [data-theme="dark"] {
@@ -207,5 +207,7 @@ license notice. Registry installs place the notice at `src/virtari/LICENSE`.
 ## License
 
 Source code and documentation are [MIT licensed](./LICENSE) © 2026 Virtari.
+The icons are [Tabler Icons](https://tabler.io/icons) (MIT). Their license and those of
+the other projects Virtari builds on are in [third-party notices](./THIRD_PARTY_NOTICES.md).
 The Virtari logo, wordmark, symbol, and app-icon artwork are proprietary and
 excluded from MIT; see [Virtari brand assets](./BRAND_ASSETS_LICENSE.md).

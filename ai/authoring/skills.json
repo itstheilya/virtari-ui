@@ -4,6 +4,7 @@
     {"id": "virtari-design-file-components", "area": "design-file"},
     {"id": "virtari-design-to-code", "area": "all"},
     {"id": "virtari-react-new-project", "area": "react"},
+    {"id": "virtari-react-migration", "area": "react"},
     {"id": "virtari-react-screens", "area": "react"},
     {"id": "virtari-react-review", "area": "react"},
     {"id": "virtari-react-theming", "area": "react"},

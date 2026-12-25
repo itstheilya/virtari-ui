@@ -22,6 +22,7 @@ React Native package of Virtari Native (snapshot 0.1.0). It mirrors the web pack
 - Sizes are xs 12, sm 16, md 20, lg 24 and xl 32. Colors are default, muted, subtle, disabled and the intents.
 - Give label when the icon carries meaning by itself. Without it, it is hidden from screen readers.
 - Give directional to arrows and chevrons that point along the reading direction. They mirror in right-to-left.
+- The icons are Tabler Icons by Paweł Kuna (MIT). Credit them as such, never as icons drawn by Virtari, and keep THIRD_PARTY_NOTICES.md in an app that ships them.
 - Your own SVG component works when it takes size, color and strokeWidth.
 
 ## Known limits and mistakes to avoid

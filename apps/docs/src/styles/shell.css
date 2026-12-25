@@ -11,8 +11,6 @@
    Its picture is set under "Backdrop" in site.css. */
 .docs-app[data-surface-style="liquid-glass"] { isolation: isolate; background: none; }
 .docs-app[data-surface-style="liquid-glass"]::before { content: ""; position: fixed; inset: 0; z-index: -1; }
-/* Inter for Latin; Vazirmatn picks up Persian and Arabic, which Inter does not cover. */
-:root { --vds-font-sans: "Inter", "Vazirmatn", ui-sans-serif, system-ui, sans-serif; }
 html { scroll-padding-block-start: 88px; }
 html, body { margin: 0; background: var(--vds-canvas-bg, var(--vds-color-bg)); }
 .docs-app :is(main):focus { outline: none; }

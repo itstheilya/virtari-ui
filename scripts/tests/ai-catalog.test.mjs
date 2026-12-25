@@ -3,6 +3,8 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
 import crypto from 'node:crypto';
+import os from 'node:os';
+import { spawnSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import ts from 'typescript';
 import postcss from 'postcss';
@@ -234,4 +236,33 @@ test('generated knowledge is committed once, and a shared document has one copy 
       assert.match(read(`ai/skills/${s.name}/SKILL.md`),/\n## Always\n\n- /,`${s.name}: the rules that always apply are in SKILL.md`);
     }
   }
+});
+
+test('the migration scan reports what an upgrade affects and writes nothing',()=>{
+  const dir=fs.mkdtempSync(path.join(os.tmpdir(),'virtari-scan-'));
+  const write=(name,text)=>{fs.mkdirSync(path.dirname(path.join(dir,name)),{recursive:true});fs.writeFileSync(path.join(dir,name),text);};
+  const sha=text=>crypto.createHash('sha256').update(text).digest('hex');
+  try {
+    write('package.json','{"dependencies":{"@virtari-packages/react-select":"^1.1.0"}}');
+    write('virtari.json',JSON.stringify({target:'src/virtari',registry:'https://raw.githubusercontent.com/itstheilya/virtari-ui/cli-v0.1.9/registry.json'}));
+    write('src/virtari/a.css','a {}\r\n');
+    write('src/virtari/b.css','b { color: red }\n');
+    write('src/virtari/c.css','c {}\n');
+    write('.virtari/installed.json',JSON.stringify({items:{button:{files:['a','b','c'].map(n=>({path:`src/virtari/${n}.css`,hash:sha(`${n} {}\n`)}))},'virtari-all':{files:[]}}}));
+    write('index.html','<html data-surface-style="bordered">');
+    write('src/app.css','.sale { background: var(--vds-color-accent-solid); color: var(--vds-color-white); }\n.ok { background: var(--vds-color-accent-solid); color: var(--vds-color-on-accent); }\n.x { animation: vds-dialog-fade-in 1s; }\n.y { font-family: "Inter", sans-serif; }\n');
+    const before=fs.readdirSync(dir,{recursive:true}).sort();
+    const run=spawnSync(process.execPath,[path.join(root,'ai/skills/virtari-react-migration/references/migration-scan.mjs'),dir,'--json'],{encoding:'utf8'});
+    assert.equal(run.status,0,run.stderr);
+    const report=JSON.parse(run.stdout);
+    assert.equal(report.install,'both');
+    assert.equal(report.release,'0.1.9');
+    assert.deepEqual(report.items,['button']);
+    assert.deepEqual(report.edited,['src/virtari/b.css']);
+    assert.deepEqual(report.lineEndings,['src/virtari/a.css']);
+    assert.deepEqual(report.packages.map(p=>p.item),['select']);
+    assert.deepEqual(report.surfaces.map(s=>[s.mode,s.installed]),[['bordered',false]]);
+    assert.deepEqual(report.findings.map(f=>[f.id,f.line]).sort(),[['accent-ink',1],['old-font',4],['removed-keyframe',3]]);
+    assert.deepEqual(fs.readdirSync(dir,{recursive:true}).sort(),before);
+  } finally { fs.rmSync(dir,{recursive:true,force:true}); }
 });
