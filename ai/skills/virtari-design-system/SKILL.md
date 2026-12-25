@@ -20,6 +20,7 @@ Component names, variant names and values, token roles and the surface modes are
 Task skills for React:
 
 - `virtari-react-new-project`: start a new application on Virtari, from `virtari init` to the first checked screen.
+- `virtari-react-migration`: move a project from an earlier Virtari version, or from the `@virtari-packages/*` packages, to the current one.
 - `virtari-react-screens`: build a whole screen (application shell, form, dashboard, table, settings, sign-in) from layout primitives without overlap.
 - `virtari-react-review`: review or repair existing interface against the rules.
 - `virtari-component-decisions`: read before choosing, creating, wrapping or editing any component. It holds the choice table, the ladder from use to create, the edit rules and the class rules.

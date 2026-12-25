@@ -77,6 +77,23 @@ Read [source-registry.md](../../virtari-design-system/references/source-registry
       ]
     },
     {
+      "name": "virtari-notices",
+      "type": "registry:file",
+      "title": "Third-party notices",
+      "description": "The licenses of the icons, flags, motion and data that Virtari source includes or adapts.",
+      "author": "Virtari",
+      "files": [
+        {
+          "path": "registry/virtari/virtari-notices/THIRD_PARTY_NOTICES.md",
+          "type": "registry:file",
+          "target": "~/src/virtari/THIRD_PARTY_NOTICES.md"
+        }
+      ],
+      "registryDependencies": [
+        "itstheilya/virtari-ui/virtari-license#cli-v0.1.9"
+      ]
+    },
+    {
       "name": "virtari-base",
       "type": "registry:base",
       "title": "Virtari Base",
@@ -1669,7 +1686,8 @@ Read [source-registry.md](../../virtari-design-system/references/source-registry
         "itstheilya/virtari-ui/util-spring#cli-v0.1.9",
         "itstheilya/virtari-ui/util-use-composed-refs#cli-v0.1.9",
         "itstheilya/virtari-ui/virtari-base#cli-v0.1.9",
-        "itstheilya/virtari-ui/virtari-license#cli-v0.1.9"
+        "itstheilya/virtari-ui/virtari-license#cli-v0.1.9",
+        "itstheilya/virtari-ui/virtari-notices#cli-v0.1.9"
       ],
       "dependencies": [
         "@tabler/icons-react@^3.0.0"
@@ -2343,7 +2361,8 @@ Read [source-registry.md](../../virtari-design-system/references/source-registry
         "itstheilya/virtari-ui/primitive-checkbox#cli-v0.1.9",
         "itstheilya/virtari-ui/util-cn#cli-v0.1.9",
         "itstheilya/virtari-ui/virtari-base#cli-v0.1.9",
-        "itstheilya/virtari-ui/virtari-license#cli-v0.1.9"
+        "itstheilya/virtari-ui/virtari-license#cli-v0.1.9",
+        "itstheilya/virtari-ui/virtari-notices#cli-v0.1.9"
       ],
       "dependencies": [
         "@tabler/icons-react@^3.0.0"
@@ -2767,7 +2786,8 @@ Read [source-registry.md](../../virtari-design-system/references/source-registry
         "itstheilya/virtari-ui/util-cn#cli-v0.1.9",
         "itstheilya/virtari-ui/util-use-composed-refs#cli-v0.1.9",
         "itstheilya/virtari-ui/virtari-base#cli-v0.1.9",
-        "itstheilya/virtari-ui/virtari-license#cli-v0.1.9"
+        "itstheilya/virtari-ui/virtari-license#cli-v0.1.9",
+        "itstheilya/virtari-ui/virtari-notices#cli-v0.1.9"
       ],
       "dependencies": [
         "@dnd-kit/core@^6.1.0",
@@ -3148,7 +3168,8 @@ Read [source-registry.md](../../virtari-design-system/references/source-registry
         "itstheilya/virtari-ui/util-spring#cli-v0.1.9",
         "itstheilya/virtari-ui/util-use-composed-refs#cli-v0.1.9",
         "itstheilya/virtari-ui/virtari-base#cli-v0.1.9",
-        "itstheilya/virtari-ui/virtari-license#cli-v0.1.9"
+        "itstheilya/virtari-ui/virtari-license#cli-v0.1.9",
+        "itstheilya/virtari-ui/virtari-notices#cli-v0.1.9"
       ],
       "dependencies": [
         "@internationalized/date@^3.5.6",
@@ -3289,7 +3310,8 @@ Read [source-registry.md](../../virtari-design-system/references/source-registry
         "itstheilya/virtari-ui/primitive-dialog#cli-v0.1.9",
         "itstheilya/virtari-ui/util-cn#cli-v0.1.9",
         "itstheilya/virtari-ui/virtari-base#cli-v0.1.9",
-        "itstheilya/virtari-ui/virtari-license#cli-v0.1.9"
+        "itstheilya/virtari-ui/virtari-license#cli-v0.1.9",
+        "itstheilya/virtari-ui/virtari-notices#cli-v0.1.9"
       ],
       "dependencies": [
         "@tabler/icons-react@^3.0.0"
@@ -3385,7 +3407,8 @@ Read [source-registry.md](../../virtari-design-system/references/source-registry
         "itstheilya/virtari-ui/util-use-direction#cli-v0.1.9",
         "itstheilya/virtari-ui/util-use-traveling-highlight#cli-v0.1.9",
         "itstheilya/virtari-ui/virtari-base#cli-v0.1.9",
-        "itstheilya/virtari-ui/virtari-license#cli-v0.1.9"
+        "itstheilya/virtari-ui/virtari-license#cli-v0.1.9",
+        "itstheilya/virtari-ui/virtari-notices#cli-v0.1.9"
       ],
       "files": [
         {
@@ -3761,7 +3784,8 @@ Read [source-registry.md](../../virtari-design-system/references/source-registry
       "registryDependencies": [
         "itstheilya/virtari-ui/util-cn#cli-v0.1.9",
         "itstheilya/virtari-ui/virtari-base#cli-v0.1.9",
-        "itstheilya/virtari-ui/virtari-license#cli-v0.1.9"
+        "itstheilya/virtari-ui/virtari-license#cli-v0.1.9",
+        "itstheilya/virtari-ui/virtari-notices#cli-v0.1.9"
       ],
       "files": [
         {
@@ -5364,7 +5388,8 @@ Read [source-registry.md](../../virtari-design-system/references/source-registry
       "registryDependencies": [
         "itstheilya/virtari-ui/util-cn#cli-v0.1.9",
         "itstheilya/virtari-ui/virtari-base#cli-v0.1.9",
-        "itstheilya/virtari-ui/virtari-license#cli-v0.1.9"
+        "itstheilya/virtari-ui/virtari-license#cli-v0.1.9",
+        "itstheilya/virtari-ui/virtari-notices#cli-v0.1.9"
       ],
       "dependencies": [
         "@tabler/icons-react@^3.0.0"
@@ -5828,7 +5853,8 @@ Read [source-registry.md](../../virtari-design-system/references/source-registry
         "itstheilya/virtari-ui/util-use-composed-refs#cli-v0.1.9",
         "itstheilya/virtari-ui/util-use-form-reset#cli-v0.1.9",
         "itstheilya/virtari-ui/virtari-base#cli-v0.1.9",
-        "itstheilya/virtari-ui/virtari-license#cli-v0.1.9"
+        "itstheilya/virtari-ui/virtari-license#cli-v0.1.9",
+        "itstheilya/virtari-ui/virtari-notices#cli-v0.1.9"
       ],
       "files": [
         {
@@ -5976,7 +6002,8 @@ Read [source-registry.md](../../virtari-design-system/references/source-registry
         "itstheilya/virtari-ui/util-use-composed-refs#cli-v0.1.9",
         "itstheilya/virtari-ui/util-use-form-reset#cli-v0.1.9",
         "itstheilya/virtari-ui/virtari-base#cli-v0.1.9",
-        "itstheilya/virtari-ui/virtari-license#cli-v0.1.9"
+        "itstheilya/virtari-ui/virtari-license#cli-v0.1.9",
+        "itstheilya/virtari-ui/virtari-notices#cli-v0.1.9"
       ],
       "dependencies": [
         "libphonenumber-js@^1.11.0"
@@ -6124,7 +6151,8 @@ Read [source-registry.md](../../virtari-design-system/references/source-registry
         "itstheilya/virtari-ui/util-use-composed-refs#cli-v0.1.9",
         "itstheilya/virtari-ui/util-use-direction#cli-v0.1.9",
         "itstheilya/virtari-ui/virtari-base#cli-v0.1.9",
-        "itstheilya/virtari-ui/virtari-license#cli-v0.1.9"
+        "itstheilya/virtari-ui/virtari-license#cli-v0.1.9",
+        "itstheilya/virtari-ui/virtari-notices#cli-v0.1.9"
       ],
       "dependencies": [
         "@tabler/icons-react@^3.0.0"
@@ -6341,7 +6369,8 @@ Read [source-registry.md](../../virtari-design-system/references/source-registry
         "itstheilya/virtari-ui/util-use-form-reset#cli-v0.1.9",
         "itstheilya/virtari-ui/util-use-traveling-highlight#cli-v0.1.9",
         "itstheilya/virtari-ui/virtari-base#cli-v0.1.9",
-        "itstheilya/virtari-ui/virtari-license#cli-v0.1.9"
+        "itstheilya/virtari-ui/virtari-license#cli-v0.1.9",
+        "itstheilya/virtari-ui/virtari-notices#cli-v0.1.9"
       ],
       "dependencies": [
         "@tabler/icons-react@^3.0.0",
@@ -7075,7 +7104,8 @@ Read [source-registry.md](../../virtari-design-system/references/source-registry
         "itstheilya/virtari-ui/util-cn#cli-v0.1.9",
         "itstheilya/virtari-ui/util-spring#cli-v0.1.9",
         "itstheilya/virtari-ui/virtari-base#cli-v0.1.9",
-        "itstheilya/virtari-ui/virtari-license#cli-v0.1.9"
+        "itstheilya/virtari-ui/virtari-license#cli-v0.1.9",
+        "itstheilya/virtari-ui/virtari-notices#cli-v0.1.9"
       ],
       "dependencies": [
         "@tabler/icons-react@^3.0.0"
@@ -7654,6 +7684,7 @@ Read [source-registry.md](../../virtari-design-system/references/source-registry
       "registryDependencies": [
         "itstheilya/virtari-ui/virtari-base#cli-v0.1.9",
         "itstheilya/virtari-ui/virtari-license#cli-v0.1.9",
+        "itstheilya/virtari-ui/virtari-notices#cli-v0.1.9",
         "itstheilya/virtari-ui/virtari-tokens#cli-v0.1.9"
       ],
       "files": [
@@ -7939,7 +7970,8 @@ Read [source-registry.md](../../virtari-design-system/references/source-registry
         }
       ],
       "registryDependencies": [
-        "itstheilya/virtari-ui/virtari-license#cli-v0.1.9"
+        "itstheilya/virtari-ui/virtari-license#cli-v0.1.9",
+        "itstheilya/virtari-ui/virtari-notices#cli-v0.1.9"
       ]
     },
     {
@@ -8091,7 +8123,8 @@ Read [source-registry.md](../../virtari-design-system/references/source-registry
       "author": "Virtari",
       "registryDependencies": [
         "itstheilya/virtari-ui/util-spring#cli-v0.1.9",
-        "itstheilya/virtari-ui/virtari-license#cli-v0.1.9"
+        "itstheilya/virtari-ui/virtari-license#cli-v0.1.9",
+        "itstheilya/virtari-ui/virtari-notices#cli-v0.1.9"
       ],
       "files": [
         {
@@ -8109,7 +8142,8 @@ Read [source-registry.md](../../virtari-design-system/references/source-registry
       "author": "Virtari",
       "registryDependencies": [
         "itstheilya/virtari-ui/util-spring#cli-v0.1.9",
-        "itstheilya/virtari-ui/virtari-license#cli-v0.1.9"
+        "itstheilya/virtari-ui/virtari-license#cli-v0.1.9",
+        "itstheilya/virtari-ui/virtari-notices#cli-v0.1.9"
       ],
       "files": [
         {
@@ -8162,7 +8196,8 @@ Read [source-registry.md](../../virtari-design-system/references/source-registry
       "author": "Virtari",
       "registryDependencies": [
         "itstheilya/virtari-ui/util-motion#cli-v0.1.9",
-        "itstheilya/virtari-ui/virtari-license#cli-v0.1.9"
+        "itstheilya/virtari-ui/virtari-license#cli-v0.1.9",
+        "itstheilya/virtari-ui/virtari-notices#cli-v0.1.9"
       ],
       "files": [
         {
@@ -8180,7 +8215,8 @@ Read [source-registry.md](../../virtari-design-system/references/source-registry
       "author": "Virtari",
       "registryDependencies": [
         "itstheilya/virtari-ui/util-spring#cli-v0.1.9",
-        "itstheilya/virtari-ui/virtari-license#cli-v0.1.9"
+        "itstheilya/virtari-ui/virtari-license#cli-v0.1.9",
+        "itstheilya/virtari-ui/virtari-notices#cli-v0.1.9"
       ],
       "files": [
         {
@@ -8232,7 +8268,8 @@ Read [source-registry.md](../../virtari-design-system/references/source-registry
       "author": "Virtari",
       "registryDependencies": [
         "itstheilya/virtari-ui/util-spring#cli-v0.1.9",
-        "itstheilya/virtari-ui/virtari-license#cli-v0.1.9"
+        "itstheilya/virtari-ui/virtari-license#cli-v0.1.9",
+        "itstheilya/virtari-ui/virtari-notices#cli-v0.1.9"
       ],
       "files": [
         {
@@ -9236,6 +9273,26 @@ async function commandInit(options) {
   if (withSkills) await installItemSkills({ cwd: options.cwd, config, registryData, items: result.items, base: true, options });
 }
 
+// A project keeps the release it was installed from, so add and diff compare with
+// that one. Without a word about it, an old project reads as up to date.
+function olderRelease(source) {
+  const [, release, native] = /\/cli-v(\d+\.\d+\.\d+)\/(native\/)?registry\.json$/.exec(source ?? "") ?? [];
+  if (!release) return null;
+  const parts = (version) => version.split("-")[0].split(".").map(Number);
+  const [from, to] = [parts(release), parts(CLI_MANIFEST.version)];
+  const index = from.findIndex((part, position) => part !== to[position]);
+  return index >= 0 && from[index] < to[index] ? { release, native: Boolean(native) } : null;
+}
+
+// On stderr, so --json output stays parseable.
+function printOlderRelease(source) {
+  const older = olderRelease(source);
+  if (!older) return;
+  console.error(`\nThis project follows Virtari ${older.release}, and this CLI is ${CLI_MANIFEST.version}. ${CONFIG_NAME} pins the release, so newer source is not compared or installed.
+To move: virtari init --registry ${older.native ? DEFAULT_NATIVE_REGISTRY : DEFAULT_REGISTRY}
+Then run virtari add with every installed item.${older.native ? "" : " For the full steps: virtari skills add virtari-react-migration"}`);
+}
+
 async function loadContext(options) {
   const config = await readConfig(options.cwd);
   const registryData = await readJson(options.registry ?? config.registry ?? DEFAULT_REGISTRY, options.cwd);
@@ -9258,6 +9315,7 @@ async function commandAdd(names, options) {
     const contract = path.join(options.cwd, AGENT_CONTRACT_PATH);
     if (config.skills?.install === true || (existsSync(contract) && (await readFile(contract, "utf8")).includes(AGENT_CONTRACT_START))) await writeAgentContract(options.cwd, config.skills?.directory ?? DEFAULT_SKILLS_DIRECTORY, options.dryRun, config.target);
   }
+  printOlderRelease(registryData.source);
 }
 
 async function commandList(options) {
@@ -9389,8 +9447,9 @@ async function commandDiff(names, options) {
     if (state === "same") continue;
     result.push({ path: relative, status: "modified", item: file.item, local: state, ...unifiedDiff(current, file.content, `${relative} (installed)`, `${file.source} (registry)`) });
   }
+  const older = olderRelease(registryData.source);
   if (options.json) console.log(JSON.stringify(result, null, 2));
-  else if (!result.length) console.log("Installed source matches the registry.");
+  else if (!result.length) console.log(older ? `Installed source matches Virtari ${older.release}, not the current release.` : "Installed source matches the registry.");
   else {
     const modified = result.filter((entry) => entry.status === "modified");
     for (const entry of result) console.log(entry.status === "missing" ? `missing   ${entry.path}  (add would create it)` : `modified  ${entry.path}  (+${entry.added} -${entry.removed}; ${DIFF_LOCAL[entry.local]})`);
@@ -9399,6 +9458,7 @@ async function commandDiff(names, options) {
       for (const entry of modified) console.log(`\n${entry.patch.trimEnd()}`);
     }
   }
+  printOlderRelease(registryData.source);
 }
 
 async function scanForInternalImports(directory) {
@@ -9433,6 +9493,7 @@ async function commandDoctor(options) {
   if (options.json) console.log(JSON.stringify(result, null, 2));
   else if (result.ok) console.log(`Virtari source is healthy at ${config.target}.`);
   else for (const issue of issues) console.log(`issue  ${issue}`);
+  printOlderRelease(config.registry);
   if (!result.ok) process.exitCode = 1;
 }
 

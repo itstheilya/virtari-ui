@@ -59,7 +59,8 @@
     "dist",
     "LICENSE",
     "ATTRIBUTION.md",
-    "README.md"
+    "README.md",
+    "THIRD_PARTY_NOTICES.md"
   ],
   "publishConfig": {
     "access": "restricted",

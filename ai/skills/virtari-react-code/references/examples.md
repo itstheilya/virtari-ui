@@ -375,12 +375,12 @@ All documentation sections importing this package (some demonstrate another pack
 - `radio-group/8` — Rich Content Cards; source `apps/docs/src/pages/RadioGroupPage.tsx` lines 631–737.
 - `radio-group/9` — Segmented Control; source `apps/docs/src/pages/RadioGroupPage.tsx` lines 739–787.
 - `radio-group/10` — Usage; source `apps/docs/src/pages/RadioGroupPage.tsx` lines 789–832.
-- `rtl/1` — Overview; source `apps/docs/src/pages/RTLPage.tsx` lines 75–86.
-- `rtl/2` — Font — Vazirmatn weights; source `apps/docs/src/pages/RTLPage.tsx` lines 88–128.
-- `rtl/3` — Button + Input — side by side; source `apps/docs/src/pages/RTLPage.tsx` lines 130–152.
-- `rtl/4` — Spinner; source `apps/docs/src/pages/RTLPage.tsx` lines 154–174.
-- `rtl/5` — Tabs; source `apps/docs/src/pages/RTLPage.tsx` lines 176–206.
-- `rtl/6` — Audited components; source `apps/docs/src/pages/RTLPage.tsx` lines 208–237.
+- `rtl/1` — Overview; source `apps/docs/src/pages/RTLPage.tsx` lines 75–87.
+- `rtl/2` — Font — Vazirmatn weights; source `apps/docs/src/pages/RTLPage.tsx` lines 89–129.
+- `rtl/3` — Button + Input — side by side; source `apps/docs/src/pages/RTLPage.tsx` lines 131–153.
+- `rtl/4` — Spinner; source `apps/docs/src/pages/RTLPage.tsx` lines 155–175.
+- `rtl/5` — Tabs; source `apps/docs/src/pages/RTLPage.tsx` lines 177–207.
+- `rtl/6` — Audited components; source `apps/docs/src/pages/RTLPage.tsx` lines 209–238.
 - `scroll-area/1` — Vertical; source `apps/docs/src/pages/ScrollAreaPage.tsx` lines 15–22.
 - `scroll-area/2` — Horizontal; source `apps/docs/src/pages/ScrollAreaPage.tsx` lines 24–31.
 - `scroll-area/3` — Drag to scroll; source `apps/docs/src/pages/ScrollAreaPage.tsx` lines 33–44.

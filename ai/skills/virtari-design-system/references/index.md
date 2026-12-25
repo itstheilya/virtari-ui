@@ -8,6 +8,7 @@ These paths are relative to the installed skill bundle root. Load the focused sk
 - `virtari-design-file-components/SKILL.md` (design-file)
 - `virtari-design-to-code/SKILL.md` (all)
 - `virtari-react-new-project/SKILL.md` (react)
+- `virtari-react-migration/SKILL.md` (react)
 - `virtari-react-screens/SKILL.md` (react)
 - `virtari-react-review/SKILL.md` (react)
 - `virtari-react-theming/SKILL.md` (react)
