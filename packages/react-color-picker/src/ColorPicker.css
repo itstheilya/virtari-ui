@@ -63,7 +63,8 @@
     align-items: center;
     gap: 0.125rem;
     padding: var(--vds-space-1, 0.25rem);
-    border-radius: var(--color-picker-panel-radius);
+    border-radius: var(--color-picker-strip-radius);
+    --color-picker-strip-radius: max(var(--color-picker-panel-radius), var(--vds-radius-segmented, 0px));
     background: color-mix(in oklch, var(--color-picker-sunken-bg) var(--vds-control-fill, 100%), transparent);
 
     /* ── Radius nesting host ──
@@ -73,7 +74,7 @@
        and padding and subtract the wrong distance. The buttons were pinned to
        --color-picker-field-radius, which happens to equal the concentric answer
        in round and pill mode and is 2px too round in soft and sharp. */
-    --vds-radius-host-r: var(--color-picker-panel-radius);
+    --vds-radius-host-r: var(--color-picker-strip-radius);
     --vds-radius-host-b: 0px;
     --vds-radius-host-p: var(--vds-space-1, 0.25rem);
   }
@@ -772,6 +773,7 @@
   .vds-color-picker-code-input.vds-textarea {
     min-block-size: 4.5rem;
     padding: 0.5rem;
+    --textarea-radius: max(var(--vds-radius-xs, 0px), var(--color-picker-panel-radius) - var(--color-picker-gap-sm));
     resize: vertical;
     font-family: var(--color-picker-mono-family);
     font-size: var(--color-picker-text-size);

@@ -1,6 +1,6 @@
 @layer design-system.components {
   .vds-editor {
-    --vds-editor-radius: var(--vds-radius-editor-surface, var(--vds-radius-card, 1rem));
+    --vds-editor-radius: min(var(--vds-radius-editor-surface, var(--vds-radius-card, 1rem)), var(--vds-radius-fit, 9999px));
 
     /* Toolbar interior padding. The concentric radius below is derived from
      * these, so retuning the spacing scale keeps the corners parallel. */

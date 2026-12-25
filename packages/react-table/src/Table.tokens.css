@@ -7,7 +7,7 @@
    * ========================================================================= */
   .vds-table {
     /* ── Frame (outer scroll container) ── */
-    --table-radius:           var(--vds-radius-data-table, 0.5rem);
+    --table-radius:           min(var(--vds-radius-data-table, 0.5rem), var(--vds-radius-fit, 9999px));
     --table-border-width:     1px;
     --table-border-color:     var(--vds-color-border-muted, var(--vds-color-border, #e5e7eb));
     --table-bg:               var(--vds-color-surface, #ffffff);

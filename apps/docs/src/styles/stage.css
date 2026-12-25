@@ -2,7 +2,7 @@
 .stage { container: stage / inline-size; display: flex; flex-direction: column; gap: 16px; max-inline-size: 1280px; margin-inline: auto; }
 
 /* Phones pick a mode here; from a tablet up the closed columns are the picker. */
-.stage-bar { position: relative; z-index: 4; border-radius: var(--vds-radius-card); background: var(--vds-color-bg); box-shadow: var(--vds-shadow-md); }
+.stage-bar { position: relative; z-index: 4; border-radius: var(--vds-radius-segmented); background: var(--vds-color-bg); box-shadow: var(--vds-shadow-md); }
 .stage-modes .vds-tabs-trigger { --tabs-trigger-height: 60px; --tabs-trigger-padding-inline: 2px; --tabs-trigger-font-size: 12px; }
 .stage-modes .vds-tabs-trigger-content { flex-direction: column; gap: 6px; }
 .mode-name { white-space: nowrap; }

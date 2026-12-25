@@ -11,7 +11,7 @@ import IconPlus from "@tabler/icons-react-native/IconPlus";
 import IconSearch from "@tabler/icons-react-native/IconSearch";
 import IconUser from "@tabler/icons-react-native/IconUser";
 import { BottomNav, BottomNavFab, BottomNavItem, useAutoHide, useBottomNavLayout, type BottomNavProps, type BottomNavVariant } from "@virtari-packages/native-bottom-nav";
-import { useTheme } from "@virtari-packages/native-core";
+import { CornerInside, innerRadius, useTheme } from "@virtari-packages/native-core";
 import { Icon } from "@virtari-packages/native-icons";
 import { Text } from "@virtari-packages/native-text";
 import { Demo } from "../Demo";
@@ -42,12 +42,14 @@ function Phone() {
     <View style={{ height: 360, borderRadius: theme.radius.card, overflow: "hidden", backgroundColor: theme.surface.canvas, borderWidth: 1, borderColor: theme.color.borderMuted }}>
       <ScrollView onScroll={onScroll} scrollEventThrottle={16} contentContainerStyle={{ padding: theme.space[3], gap: theme.space[3], ...(rail ? { paddingStart: theme.space[32] } : { paddingBottom: theme.space[24] }) }}>
         {tints.map((tint, index) => (
-          <View key={tint} style={{ minHeight: theme.size["3xl"], borderRadius: theme.radius.md, backgroundColor: tint, justifyContent: "center", paddingHorizontal: theme.space[4] }}>
+          <View key={tint} style={{ minHeight: theme.size["3xl"], borderRadius: innerRadius(theme.radius.card, theme.space[3] + 1, theme.radius.xs), backgroundColor: tint, justifyContent: "center", paddingHorizontal: theme.space[4] }}>
             <Text weight="semibold" style={{ color: theme.color.white }}>{`Story ${index + 1}`}</Text>
           </View>
         ))}
       </ScrollView>
-      <Bar name="phone" variant="floating" layout="auto" hidden={hidden} />
+      <CornerInside outer={theme.radius.card} gap={theme.space[3] + 1}>
+        <Bar name="phone" variant="floating" layout="auto" hidden={hidden} />
+      </CornerInside>
     </View>
   );
 }

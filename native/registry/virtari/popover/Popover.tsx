@@ -1,7 +1,7 @@
 import { createContext, useContext, useLayoutEffect, useMemo, useRef, type ReactNode, type Ref } from "react";
 import { ScrollView, StyleSheet, View, type StyleProp, type ViewProps, type ViewStyle } from "react-native";
 import Animated, { useAnimatedStyle } from "react-native-reanimated";
-import { ContentStyleContext, Surface, controlText, useReducedMotion, useTheme } from "../../lib/core";
+import { ContentStyleContext, Surface, controlText, useReducedMotion, useTheme, CornerInside } from "../../lib/core";
 import { Overlay, Pressable, Slot, useAnchor, usePresence, type AnchorAlign, type AnchorSide, type PressableProps } from "../../lib/primitives";
 import { mergeRefs, useControllableState, type ViewRef } from "../../lib/utils";
 import { POPOVER_MOTION, popoverMetrics, type PopoverSize } from "./Popover.tokens";
@@ -147,7 +147,7 @@ export function PopoverContent({ size = "md", side = "bottom", align = "center",
               contentContainerStyle={[{ padding }, contentStyle]}
             >
               <PopoverContext.Provider value={context}>
-                <ContentStyleContext.Provider value={content}>{controlText(children)}</ContentStyleContext.Provider>
+                <ContentStyleContext.Provider value={content}><CornerInside outer={theme.radius.surface} gap={padding}>{controlText(children)}</CornerInside></ContentStyleContext.Provider>
               </PopoverContext.Provider>
             </ScrollView>
           </Surface>

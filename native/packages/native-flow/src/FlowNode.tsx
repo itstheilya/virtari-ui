@@ -1,6 +1,6 @@
 import { useMemo, type ReactNode } from "react";
 import { View, type ViewProps } from "react-native";
-import { ContentStyleContext, Surface, controlText, useTheme, type SurfaceProps } from "@virtari-packages/native-core";
+import { ContentStyleContext, Surface, controlText, useTheme, useCorner, CornerInside, type SurfaceProps } from "@virtari-packages/native-core";
 import { FLOW, toneSolid, toneTint } from "./Flow.tokens";
 import { useFlowNode } from "./context";
 import type { FlowTone } from "./types";
@@ -31,7 +31,7 @@ export function FlowNodeShell({ selected: ownSelected, tone = "primary", style, 
       <View pointerEvents="none" style={{ position: "absolute", top: 0, left: 0, right: 0, height: radius, borderTopLeftRadius: radius, borderTopRightRadius: radius, overflow: "hidden" }}>
         <View style={{ height: FLOW.strip, backgroundColor: toneSolid(theme, tone) }} />
       </View>
-      {children}
+      <CornerInside outer={radius} gap={theme.space[4]}>{children}</CornerInside>
     </Surface>
   );
 }
@@ -81,10 +81,11 @@ export function FlowNodeStats({ style, ...props }: ViewProps) {
 }
 export function FlowNodeStat({ tone = "neutral", style, ...props }: ViewProps & { tone?: FlowTone }) {
   const theme = useTheme();
+  const radius = useCorner(theme.radius.md);
   return (
     <View
       {...props}
-      style={[{ flex: 1, gap: theme.space[0.5], padding: theme.space[2.5], borderRadius: theme.radius.md, borderWidth: 1, borderColor: theme.color.borderSubtle, backgroundColor: toneTint(theme, tone) }, style]}
+      style={[{ flex: 1, gap: theme.space[0.5], padding: theme.space[2.5], borderRadius: radius, borderWidth: 1, borderColor: theme.color.borderSubtle, backgroundColor: toneTint(theme, tone) }, style]}
     />
   );
 }

@@ -1,19 +1,17 @@
 import { Children, Fragment, cloneElement, createContext, isValidElement, useContext, useMemo, type ReactElement, type ReactNode, type Ref } from "react";
 import { StyleSheet, View, type StyleProp, type ViewProps, type ViewStyle } from "react-native";
 import Animated, { useAnimatedStyle, useSharedValue } from "react-native-reanimated";
-import { Surface, controlText, useReducedMotion, useTheme } from "@virtari-packages/native-core";
+import { Surface, controlText, useReducedMotion, useTheme, useCorner, CornerInside } from "@virtari-packages/native-core";
 import { PRESS_SCALE, Pressable, type PressableProps } from "@virtari-packages/native-primitives";
 import { Heading, Text, type HeadingProps, type TextProps } from "@virtari-packages/native-text";
 import { composeHandlers, springTo, withAlpha, type ViewRef } from "@virtari-packages/native-utils";
-import { CARD_SIZES, cardPaint, nestedRadius, readingWidth, type CardSize, type CardVariant } from "./Card.tokens";
+import { CARD_SIZES, cardPaint, readingWidth, type CardSize, type CardVariant } from "./Card.tokens";
 
 const AnimatedSurface = Animated.createAnimatedComponent(Surface);
 
 interface CardScope {
   size: CardSize;
   depth: number;
-  /** Largest radius that is concentric for a card placed here. */
-  radius: number;
 }
 const CardContext = createContext<CardScope | null>(null);
 /** Where a section stands in its card. Null when it is not a direct child, because then the card has padded already. */
@@ -35,7 +33,7 @@ export function Card({ variant = "surface", size = "md", onPress, onLongPress, i
   const reduced = useReducedMotion();
   const parent = useContext(CardContext);
   const depth = parent ? parent.depth + 1 : 0;
-  const radius = Math.min(theme.radius.card, parent?.radius ?? theme.radius.card);
+  const radius = useCorner(theme.radius.card);
   const metrics = CARD_SIZES[size];
 
   const scale = useSharedValue(1);
@@ -44,9 +42,10 @@ export function Card({ variant = "surface", size = "md", onPress, onLongPress, i
   const parts = flatten(children);
   const sectioned = parts.some(isSection);
   const inset = sectioned ? 0 : theme.space[metrics.inline];
-  const scope = useMemo<CardScope>(() => ({ size, depth, radius: nestedRadius(theme, radius, inset) }), [size, depth, theme, radius, inset]);
+  const scope = useMemo<CardScope>(() => ({ size, depth }), [size, depth]);
   const content = (
     <CardContext.Provider value={scope}>
+      <CornerInside outer={radius} gap={inset}>
       {sectioned ? parts.map((part, index) => {
         const last = index === parts.length - 1;
         return isSection(part)
@@ -57,6 +56,7 @@ export function Card({ variant = "surface", size = "md", onPress, onLongPress, i
           <View style={{ paddingHorizontal: theme.space[metrics.inline], paddingVertical: theme.space[metrics.block], flexGrow: 1 }}>{controlText(children)}</View>
         </SectionContext.Provider>
       )}
+      </CornerInside>
     </CardContext.Provider>
   );
   const inner = interactive ? (
@@ -108,7 +108,7 @@ function Section({ style, children, ref, ...props }: CardSectionProps) {
   const place = useContext(SectionContext);
   const metrics = CARD_SIZES[card?.size ?? "md"];
   const inset = place ? theme.space[metrics.inline] : 0;
-  const scope = useMemo(() => (card ? { ...card, radius: nestedRadius(theme, card.radius, inset) } : null), [card, theme, inset]);
+  const outer = useCorner(theme.radius.card);
   return (
     <View
       {...props}
@@ -119,7 +119,7 @@ function Section({ style, children, ref, ...props }: CardSectionProps) {
       ]}
     >
       <SectionContext.Provider value={null}>
-        <CardContext.Provider value={scope}>{controlText(children)}</CardContext.Provider>
+        <CornerInside outer={outer} gap={inset}>{controlText(children)}</CornerInside>
       </SectionContext.Provider>
     </View>
   );

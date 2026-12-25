@@ -117,11 +117,8 @@
 
   .vds-dropdown-menu-item {
     --dropdown-menu-item-bg-highlighted: var(--vds-color-neutral-a4, var(--vds-color-bg-muted));
-    /* The panel's corner less its border and padding, at most the item role. */
-    border-radius: min(
-      var(--vds-radius-nav-item),
-      max(0px, calc(var(--dropdown-menu-radius) - 1px - var(--dropdown-menu-padding)))
-    );
+    /* The panel's corner less its border and padding. */
+    border-radius: max(0px, var(--dropdown-menu-radius) - 1px - var(--dropdown-menu-padding));
     display: flex;
     align-items: center;
     gap: var(--vds-space-2);

@@ -27,12 +27,12 @@ All documentation sections importing this package (some demonstrate another pack
 - `native-badge/4` — Counts; source `native/apps/example/src/pages/BadgePage.tsx` lines 39–46.
 - `native-badge/5` — Removable; source `native/apps/example/src/pages/BadgePage.tsx` lines 47–52.
 - `native-badge/6` — Status dots; source `native/apps/example/src/pages/BadgePage.tsx` lines 53–60.
-- `native-bottom-nav/1` — Over content; source `native/apps/example/src/pages/BottomNavPage.tsx` lines 54–56.
-- `native-bottom-nav/2` — Variants; source `native/apps/example/src/pages/BottomNavPage.tsx` lines 57–61.
-- `native-bottom-nav/3` — Rail and low bar; source `native/apps/example/src/pages/BottomNavPage.tsx` lines 62–71.
-- `native-bottom-nav/4` — With an action; source `native/apps/example/src/pages/BottomNavPage.tsx` lines 72–76.
-- `native-bottom-nav/5` — Sizes; source `native/apps/example/src/pages/BottomNavPage.tsx` lines 77–82.
-- `native-bottom-nav/6` — Icons only, and a disabled item; source `native/apps/example/src/pages/BottomNavPage.tsx` lines 83–89.
+- `native-bottom-nav/1` — Over content; source `native/apps/example/src/pages/BottomNavPage.tsx` lines 56–58.
+- `native-bottom-nav/2` — Variants; source `native/apps/example/src/pages/BottomNavPage.tsx` lines 59–63.
+- `native-bottom-nav/3` — Rail and low bar; source `native/apps/example/src/pages/BottomNavPage.tsx` lines 64–73.
+- `native-bottom-nav/4` — With an action; source `native/apps/example/src/pages/BottomNavPage.tsx` lines 74–78.
+- `native-bottom-nav/5` — Sizes; source `native/apps/example/src/pages/BottomNavPage.tsx` lines 79–84.
+- `native-bottom-nav/6` — Icons only, and a disabled item; source `native/apps/example/src/pages/BottomNavPage.tsx` lines 85–91.
 - `native-breadcrumb/1` — In a file browser; source `native/apps/example/src/pages/BreadcrumbPage.tsx` lines 30–36.
 - `native-breadcrumb/2` — Long trails; source `native/apps/example/src/pages/BreadcrumbPage.tsx` lines 37–41.
 - `native-breadcrumb/3` — Variants; source `native/apps/example/src/pages/BreadcrumbPage.tsx` lines 42–42.
@@ -239,9 +239,9 @@ All documentation sections importing this package (some demonstrate another pack
 - `native-toast/2` — Actions; source `native/apps/example/src/pages/ToastPage.tsx` lines 25–30.
 - `native-toast/3` — Promise; source `native/apps/example/src/pages/ToastPage.tsx` lines 31–36.
 - `native-toast/4` — Stack; source `native/apps/example/src/pages/ToastPage.tsx` lines 37–44.
-- `native-tree-view/1` — Pick one; source `native/apps/example/src/pages/TreeViewPage.tsx` lines 35–40.
-- `native-tree-view/2` — Pick several; source `native/apps/example/src/pages/TreeViewPage.tsx` lines 41–46.
-- `native-tree-view/3` — Only to look around; source `native/apps/example/src/pages/TreeViewPage.tsx` lines 47–52.
+- `native-tree-view/1` — Pick one; source `native/apps/example/src/pages/TreeViewPage.tsx` lines 35–42.
+- `native-tree-view/2` — Pick several; source `native/apps/example/src/pages/TreeViewPage.tsx` lines 43–48.
+- `native-tree-view/3` — Only to look around; source `native/apps/example/src/pages/TreeViewPage.tsx` lines 49–54.
 - `native-visually-hidden/1` — Words behind a drawing; source `native/apps/example/src/pages/VisuallyHiddenPage.tsx` lines 12–24.
 
 MCP: `get_record({collection:"examples",id:"<example ID>"})`; then `read_source` for full page context. A section fragment may reference imports, state, helper components, assets, docs CSS or shared page scaffolding.

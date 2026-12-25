@@ -635,7 +635,8 @@
     border: none;
     text-align: start;
     padding: var(--vds-space-2);
-    border-radius: var(--vds-yoopta-radius-control);
+    /* The menu's corner less its border and padding. */
+    border-radius: max(0px, var(--vds-yoopta-radius-popover) - 1px - 2 * var(--vds-space-1));
     font-family: inherit;
     font-size: var(--vds-text-sm);
     cursor: pointer;
@@ -702,7 +703,8 @@
     border: none;
     text-align: start;
     padding: var(--vds-space-2);
-    border-radius: var(--vds-yoopta-radius-control);
+    /* The menu's corner less its border and padding. */
+    border-radius: max(0px, var(--vds-yoopta-radius-popover) - 1px - var(--vds-space-1));
     font-family: inherit;
     font-size: var(--vds-text-sm);
     cursor: pointer;

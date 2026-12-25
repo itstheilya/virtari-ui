@@ -23,6 +23,7 @@ import {
   IconTable,
 } from "@virtari-packages/react-icons";
 import { Section, Row } from "../components";
+import { cornerInside } from "../components/cornerInside";
 
 /* -------------------------------------------------------------
  * Inline force classes to statically render hover / focus states
@@ -105,6 +106,7 @@ const cardFrame: React.CSSProperties = {
   padding: "var(--vds-space-4)",
   border: "1px solid var(--vds-color-border)",
   borderRadius: "var(--vds-radius-card)",
+  ...cornerInside("var(--vds-space-4)"),
   background: "var(--vds-color-surface)",
   flex: 1,
   minInlineSize: "min(18rem, 100%)",

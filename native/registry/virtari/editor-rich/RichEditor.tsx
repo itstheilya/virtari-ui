@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useImperativeHandle, useMemo, useRef, useState, type ReactNode, type Ref } from "react";
 import { AccessibilityInfo, Image, Keyboard, Platform, View, useWindowDimensions, type LayoutChangeEvent, type ReturnKeyTypeOptions, type StyleProp, type ViewStyle } from "react-native";
-import { BaseText, useFieldControl, useTheme, type FieldControlProps } from "../../lib/core";
+import { BaseText, CornerInside, useFieldControl, useTheme, type FieldControlProps } from "../../lib/core";
 import { EditorToolbar, ToolbarLinkEntry, type EditorToolbarLabels, type ToolbarLinkLabels, type ToolbarSuggestion } from "../editor-toolbar";
 import type { IconComponent } from "../icons";
 import { fieldFrameStyle } from "../../lib/primitives";
@@ -476,7 +476,7 @@ export function RichEditor({
         style,
       ]}
     >
-      {placement === "top" ? bar : null}
+      {placement === "top" ? framed ? <CornerInside outer={theme.radius.textarea} gap={theme.space[2.5]}>{bar}</CornerInside> : bar : null}
       {WEB ? <View style={WEB_FRAME}>{input}</View> : input}
       {count ? (
         <BaseText

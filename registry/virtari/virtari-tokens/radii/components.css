@@ -58,7 +58,6 @@
     /* Color picker. The shell behaves like a small surface, nested panels like
      * code blocks, and compact fields like controls. */
     --vds-radius-color-picker: var(--vds-radius-card);
-    --vds-radius-color-picker-panel: var(--vds-radius-code);
     --vds-radius-color-picker-field: var(--vds-radius-control);
     --vds-radius-color-picker-swatch: var(--vds-radius-xs);
 

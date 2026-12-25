@@ -1047,7 +1047,11 @@
     gap: var(--vds-space-2, 0.5rem);
     padding: var(--vds-space-1, 0.25rem) var(--vds-space-2, 0.5rem);
     cursor: pointer;
-    border-radius: var(--vds-radius-nav-item, var(--vds-radius-element, 0.375rem));
+    /* The panel publishes what its own corner leaves; this list pads once more. */
+    border-radius: max(
+      var(--vds-radius-xs, 0px),
+      min(var(--vds-radius-surface, 0.75rem), var(--vds-radius-fit, 9999px)) - var(--vds-space-2, 0.5rem)
+    );
   }
   .vds-data-table-column-visibility-item:hover {
     background-color: var(--data-table-pagination-button-bg-hover);
@@ -1563,7 +1567,7 @@
     padding: var(--vds-space-3, 0.75rem);
     background-color: var(--vds-color-surface-raised, #f9fafb);
     border: 1px solid var(--vds-color-border-muted, #e5e7eb);
-    border-radius: var(--vds-radius-card, 0.5rem);
+    border-radius: min(var(--vds-radius-card, 0.5rem), var(--vds-radius-fit, 9999px));
   }
   .vds-data-table-filter-drawer-active-header {
     display: flex;

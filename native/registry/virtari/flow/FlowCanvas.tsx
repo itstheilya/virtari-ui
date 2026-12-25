@@ -10,7 +10,7 @@ import { scheduleOnRN } from "react-native-worklets";
 import IconMaximize from "@tabler/icons-react-native/IconMaximize";
 import IconMinus from "@tabler/icons-react-native/IconMinus";
 import IconPlus from "@tabler/icons-react-native/IconPlus";
-import { BaseText, ContentStyleContext, Surface, directionProps, useDirection, useReducedMotion, useTheme } from "../../lib/core";
+import { BaseText, ContentStyleContext, CornerInside, Surface, directionProps, useCorner, useDirection, useReducedMotion, useTheme, innerRadius } from "../../lib/core";
 import { Icon } from "../icons";
 import { Pressable } from "../../lib/primitives";
 import { springTo, useControllableState, useEvent, withAlpha, type ViewRef } from "../../lib/utils";
@@ -308,6 +308,7 @@ function Background({ shared, gap, size, variant }: { shared: Shared; gap: numbe
 
 function MiniMap({ shared, rest, view, label, onMove }: { shared: Shared; rest: Array<FlowBox & { id: string; selected: boolean }>; view: { width: number; height: number }; label: string; onMove: () => void }) {
   const theme = useTheme();
+  const radius = useCorner(theme.radius.control);
   const { tx, ty, scale } = shared;
   const { width, height, padding } = FLOW.miniMap;
   const bounds = useMemo(() => {
@@ -334,8 +335,8 @@ function MiniMap({ shared, rest, view, label, onMove }: { shared: Shared; rest: 
   });
   return (
     <GestureDetector gesture={drag} touchAction="none">
-      <Surface role="overlay" radius={theme.radius.control} accessibilityRole="image" accessibilityLabel={label} style={[styles.map, { width, height, margin: theme.space[3] }]}>
-        <View style={[StyleSheet.absoluteFill, { borderRadius: theme.radius.control, overflow: "hidden", direction: "ltr" }]}>
+      <Surface role="overlay" radius={radius} accessibilityRole="image" accessibilityLabel={label} style={[styles.map, { width, height, margin: theme.space[3] }]}>
+        <View style={[StyleSheet.absoluteFill, { borderRadius: radius, overflow: "hidden", direction: "ltr" }]}>
           {rest.map((box) => (
             <View
               key={box.id}
@@ -688,13 +689,15 @@ export function FlowCanvas({
     return { d: edgeShape("bezier", at.x * s + tx.value, at.y * s + ty.value, box.side, wire.value.x, wire.value.y, box.side === "left" ? "right" : box.side === "right" ? "left" : box.side === "top" ? "bottom" : "top", s, 0).d };
   });
 
+  const corner = useCorner(theme.radius.card);
+  const panel = Math.min(theme.radius.segmented, innerRadius(corner, theme.space[3] + 1, theme.radius.xs));
   const quiet = useMemo(() => ({ color: theme.color.text, iconSize: 18 }), [theme]);
   return (
     <View
       testID={testID}
       accessibilityLabel={labels.canvas}
       onLayout={(event) => setView({ width: event.nativeEvent.layout.width, height: event.nativeEvent.layout.height })}
-      style={[{ minHeight: 240, overflow: "hidden", borderRadius: theme.radius.card, backgroundColor: theme.color.surfaceSunken, borderWidth: 1, borderColor: theme.color.borderSubtle }, style]}
+      style={[{ minHeight: 240, overflow: "hidden", borderRadius: corner, backgroundColor: theme.color.surfaceSunken, borderWidth: 1, borderColor: theme.color.borderSubtle }, style]}
     >
       <GestureDetector gesture={gesture} touchAction="none" userSelect="none">
         <View collapsable={false} {...directionProps("ltr")} style={[StyleSheet.absoluteFill, LTR]}>
@@ -717,11 +720,11 @@ export function FlowCanvas({
         </View>
       </GestureDetector>
       {showControls ? (
-        <Surface role="overlay" radius={theme.radius.segmented} style={[styles.controls, { margin: theme.space[3] }]}>
+        <Surface role="overlay" radius={panel} style={[styles.controls, { margin: theme.space[3] }]}>
           <ContentStyleContext.Provider value={quiet}>
             {([[labels.zoomIn, IconPlus, () => zoomBy(FLOW.zoomStep)], [labels.zoomOut, IconMinus, () => zoomBy(1 / FLOW.zoomStep)], [labels.fitView, IconMaximize, () => fit()]] as const).map(([name, icon, run]) => (
               <Pressable
-                key={name} accessibilityRole="button" accessibilityLabel={name} onPress={run} scale="icon" light radius={theme.radius.segmented} ringInset
+                key={name} accessibilityRole="button" accessibilityLabel={name} onPress={run} scale="icon" light radius={panel} ringInset
                 style={({ pressed, hovered }) => ({ width: FLOW.control, height: FLOW.control, alignItems: "center", justifyContent: "center", backgroundColor: pressed || hovered ? theme.color.surfaceHover : "transparent" })}
               >
                 <Icon icon={icon} />
@@ -730,7 +733,7 @@ export function FlowCanvas({
           </ContentStyleContext.Provider>
         </Surface>
       ) : null}
-      {showMiniMap ? <MiniMap shared={shared} rest={rest} view={view} label={labels.miniMap} onMove={report} /> : null}
+      {showMiniMap ? <CornerInside outer={corner} gap={theme.space[3] + 1}><MiniMap shared={shared} rest={rest} view={view} label={labels.miniMap} onMove={report} /></CornerInside> : null}
       {children}
     </View>
   );

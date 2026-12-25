@@ -19,12 +19,9 @@
     max-block-size: var(--vds-popover-content-available-height, none);
     overflow-y: auto;
 
-    /* Not a concentricity host (packages/tokens/src/radii/nesting.css): the
-       popover's padding (16px, 12px at size="sm") meets or exceeds its own
-       corner (4–16px across the radius modes), so the concentric answer for
-       a child inside it is a square corner everywhere except size="sm" in
-       the roundest modes, where it reaches 3px. The constraint is slack; a
-       host declaration here would publish nothing worth reading. */
+    /* Not a concentricity host (packages/tokens/src/radii/nesting.css): it
+       has no part of its own in its corners. It publishes only the corner
+       that is left for a card or another tall part inside it, below. */
 
     /* The panel grows out of its trigger. Transitions, not keyframes, so an
        interrupted open or close carries on from where it is. */
@@ -52,6 +49,10 @@
     &:focus-visible {
       outline: none;
     }
+  }
+
+  :where(.vds-popover-content) > * {
+    --vds-radius-fit: max(var(--vds-radius-xs, 0px), var(--popover-radius) - var(--popover-border-width) - var(--popover-padding-inline));
   }
 
   @keyframes vds-popover-exit {
