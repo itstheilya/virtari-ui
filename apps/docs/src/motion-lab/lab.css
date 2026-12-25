@@ -1,5 +1,6 @@
 .lab { max-inline-size: 1200px; margin-inline: auto; padding: 24px 20px 96px; color: var(--vds-color-text); }
-.lab-header { position: sticky; inset-block-start: 0; z-index: 10; display: flex; flex-wrap: wrap; gap: 12px 24px; align-items: center; justify-content: space-between; padding-block: 12px; background: var(--vds-color-bg); }
+.lab { display: flow-root; }
+.lab-header { display: flex; flex-wrap: wrap; gap: 12px 24px; align-items: center; justify-content: space-between; padding-block: 0 16px; }
 .lab-header h1 { font-size: 20px; font-weight: 600; }
 .lab-controls { display: flex; flex-wrap: wrap; gap: 8px; }
 .lab-section { padding-block-start: 48px; }
@@ -8,16 +9,12 @@
 .lab-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr)); gap: 28px 20px; }
 .lab-demo { min-inline-size: 0; }
 .lab-demo[data-wide] { grid-column: 1 / -1; }
-/* Flat shapes behind the demos, so glass has something to blur. */
 .lab-stage {
   position: relative; isolation: isolate; overflow: clip;
   display: flex; flex-wrap: wrap; gap: 12px; align-items: center; justify-content: center;
-  min-block-size: 260px; padding: 28px 20px; border-radius: 16px;
-  background: var(--vds-color-surface-container);
+  min-block-size: 260px; padding: 28px 20px; border-radius: 24px;
+  background: var(--vds-color-surface-container-low);
 }
-.lab-stage::before, .lab-stage::after { content: ""; position: absolute; z-index: -1; border-radius: 50%; }
-.lab-stage::before { inline-size: 190px; block-size: 190px; inset: auto auto -40px -30px; background: var(--vds-color-primary); opacity: .55; }
-.lab-stage::after { inline-size: 130px; block-size: 130px; inset: -30px -20px auto auto; background: var(--vds-color-warning, #f5a524); opacity: .5; }
 .lab-caption { padding: 12px 4px 0; }
 .lab-caption h3 { font-size: 15px; font-weight: 600; }
 .lab-caption p { font-size: 14px; }
@@ -25,8 +22,30 @@
 /* The docs shell locks page scrolling; the lab is a plain page. */
 html:has(.lab), body:has(.lab) { block-size: auto; overflow: visible; }
 .lab-switch { position: fixed; z-index: 60; inset-block-end: 16px; inset-inline: 0; margin-inline: auto; inline-size: max-content; border-radius: 999px; box-shadow: var(--vds-shadow-lg); background: var(--vds-color-bg); }
-.lab-status { margin-block: 20px 0; padding: 16px 20px; border-radius: 16px; background: var(--vds-color-surface-container-low); font-size: 15px; }
-.lab-status h2 { font-size: 16px; font-weight: 600; }
-.lab-status ul { margin: 8px 0 0; padding-inline-start: 20px; list-style: disc; display: grid; gap: 4px; }
-.lab-status p { margin: 0; }
 .lab-loading { padding: 40vh 20px 0; text-align: center; color: var(--vds-color-text-muted); }
+
+/* ── The first screen: glass over one background ── */
+.lab-hero {
+  position: relative; isolation: isolate; overflow: clip;
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 24px;
+  min-block-size: min(680px, calc(100svh - 120px)); padding: 40px 16px; border-radius: 32px;
+}
+.lab-hero__scene { position: absolute; inset: 0; z-index: -1; background: var(--vds-color-surface-container-low); }
+/* Fine lines over every background: straight outside the glass, bent at its rim. */
+.lab-hero__scene::after {
+  content: ""; position: absolute; inset: 0;
+  background-image: linear-gradient(var(--vds-color-neutral-a5) 1px, transparent 1px), linear-gradient(90deg, var(--vds-color-neutral-a5) 1px, transparent 1px);
+  background-size: 36px 36px; background-position: center;
+}
+.lab-hero__hint { font-size: 14px; color: var(--vds-color-text); }
+.lab-hero__row { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; }
+.lab-hero__card { inline-size: min(100%, 320px); }
+.lab-hero__nav { inline-size: min(100%, 380px); }
+@media (max-width: 600px) {
+  .lab { padding-inline: 12px; }
+  /* On a phone the settings are one row that scrolls sideways. */
+  .lab-header { padding-block: 0 12px; }
+  .lab-controls > * { flex: none; }
+  .lab-controls { flex-wrap: nowrap; max-inline-size: 100vw; overflow-x: auto; margin-inline: -12px; padding: 12px; scrollbar-width: none; }
+  .lab-hero { border-radius: 24px; padding-inline: 12px; }
+}

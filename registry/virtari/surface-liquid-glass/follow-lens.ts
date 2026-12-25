@@ -493,7 +493,11 @@ function trackLens(m: Mount): FollowLens {
     nodes: [root],
     refresh: () => {
       m.stale()
-      if (!active) look(true)
+      if (active) return
+      look(true)
+      // (After a change of theme or tone the label's colour is still on its way.)
+      clearTimeout(later)
+      later = window.setTimeout(() => !active && look(true), 400)
       m.again()
     },
     destroy: () => {

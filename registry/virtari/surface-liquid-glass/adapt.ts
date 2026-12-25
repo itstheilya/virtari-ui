@@ -185,7 +185,6 @@ export function createAdapting(clear: boolean, dark: boolean) {
 
 /** A share of light (0–1) as CSS writes it, to the light itself, and back. */
 const linear = (c: number) => (c <= 0.04045 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4)
-const written = (l: number) => (l <= 0.0031308 ? l * 12.92 : 1.055 * l ** (1 / 2.4) - 0.055)
 
 /**
  * What keeps text readable on the glass over a strong colour (4.5:1 for the theme's text, muted
@@ -220,8 +219,22 @@ export function legible(face: Pick<GlassFace, 'dark' | 'lift' | 'gain' | 'curve'
   for (let i = 0; i < 8 && through(face, levels.lowR, levels.lowG, levels.lowB, face.lift + lift) < LEGIBLE.light; i++) lift += 0.04
   return { dim: 0, lift }
 }
-/** The same for a dark pane, which has no face but a cover of its own colour: how much of it the brightest part behind it needs. */
-export function legibleCover(levels: GlassLevels) {
-  const bright = 0.2126 * linear(levels.highR) + 0.7152 * linear(levels.highG) + 0.0722 * linear(levels.highB)
-  return bright > LEGIBLE.dark ? 1 - written(LEGIBLE.dark) / written(bright) : 0
+/** The same for glass with no face, only a cover of its own colour (black or white): how much of it the brightest, or the darkest, part behind it needs. */
+export function legibleCover(levels: GlassLevels, dark: boolean) {
+  const [r, g, b] = dark ? [levels.highR, levels.highG, levels.highB] : [levels.lowR, levels.lowG, levels.lowB]
+  const to = dark ? 0 : 1
+  const at = (cover: number) => {
+    const mixed = (c: number) => linear(c + (to - c) * cover)
+    return 0.2126 * mixed(r) + 0.7152 * mixed(g) + 0.0722 * mixed(b)
+  }
+  const reads = (cover: number) => (dark ? at(cover) <= LEGIBLE.dark : at(cover) >= LEGIBLE.light)
+  if (reads(0)) return 0
+  let none = 0
+  let all = 1
+  for (let i = 0; i < 7; i++) {
+    const half = (none + all) / 2
+    if (reads(half)) all = half
+    else none = half
+  }
+  return all
 }

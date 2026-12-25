@@ -124,6 +124,8 @@ export type GlassLayerTuning = {
   droplet?: GlassDroplet
   tint?: number
   blur?: number
+  /** Clear glass over text: the tint and blur it settles into, so its own label stays readable. */
+  overText?: { tint: number; blur: number }
   pulseHold?: number
   restHeight?: number
   optics?: GlassOptics
@@ -197,7 +199,7 @@ const READ_EVERY = 200
  * so what is written on it stays readable. Light glass turns dark under `dark` of mean light, dark
  * glass turns light over `light`; between the two it keeps what it has.
  */
-const FLIP = { dark: 0.2, light: 0.66 }
+const FLIP = { dark: 0.2, light: 0.66, back: 0.45 }
 
 /** How many glasses lie beside a child of this element (see `beside`). */
 const mounts = new WeakMap<Element, number>()
@@ -304,6 +306,7 @@ type State = {
   tint: number
   blur: number
   covers: boolean
+  overText: { tint: number; blur: number }
   optics?: GlassOptics
   restHeight?: number
   surfaced: Exclude<GlassSurface, 'liquid'> | 'clear' | null
@@ -325,7 +328,8 @@ function stateOf(material: GlassMaterial, t: GlassLayerTuning): State {
     tint: t.tint ?? 0.6,
     blur: t.blur ?? 0,
     // Over text the glass covers more, unless its owner says how much (see OVER_TEXT).
-    covers: !surfaced && t.tint === undefined && t.blur === undefined && t.optics?.dark?.tint === undefined,
+    covers: !surfaced && (!!t.overText || (t.tint === undefined && t.blur === undefined && t.optics?.dark?.tint === undefined)),
+    overText: t.overText ?? OVER_TEXT,
     optics: t.optics,
     restHeight: t.restHeight,
     surfaced,
@@ -555,10 +559,13 @@ export function createGlassLayer(host: HTMLElement, options: GlassLayerOptions =
   let adaptingAs = ''
   let readAt = 0
   let readLater = 0
+  /** Looks at the page again after a change of theme. */
+  const again: number[] = []
   /** It moved on the last frame, or has just read something: the next one shows it. */
   let answered = false
   const readPage = (at: { x: number; y: number; a: number; d: number }) => {
     clearTimeout(readLater)
+    again.forEach(clearTimeout)
     const now = performance.now()
     const wait = readAt + READ_EVERY - now
     if (wait > 0) {
@@ -568,7 +575,9 @@ export function createGlassLayer(host: HTMLElement, options: GlassLayerOptions =
     readAt = now
     const levels = readLevels(page.canvas, { x: at.x, y: at.y, w: w * at.a, h: h * at.d }, at.a, page.fill)
     if (!levels) return
-    const turn = darkGlass ? (levels.luma > FLIP.light ? 'light' : null) : levels.luma < FLIP.dark ? 'dark' : null
+    // (Glass that has turned goes back to the theme's own tone sooner than it left it.)
+    const back = darkGlass !== darkTheme
+    const turn = darkGlass ? (levels.luma > (back ? FLIP.back : FLIP.light) ? 'light' : null) : levels.luma < (back ? FLIP.back : FLIP.dark) ? 'dark' : null
     if (turn) {
       // (Read again as the other glass: its colours, its face and its labels.)
       flipped = turn
@@ -718,7 +727,23 @@ export function createGlassLayer(host: HTMLElement, options: GlassLayerOptions =
         }
         const text = getComputedStyle((themed ? host.parentElement : null) ?? host).getPropertyValue('--vds-color-neutral-12').trim()
         const ink = text ? engine.resolveColor(text) : null
+        const wasDark = darkTheme
         darkTheme = ink ? 0.2126 * ink[0] + 0.7152 * ink[1] + 0.0722 * ink[2] > 0.5 : getComputedStyle(document.documentElement).colorScheme.includes('dark')
+        if (darkTheme !== wasDark) {
+          // Another theme: what it read of the page is out of date. What draws itself (a shader, a
+          // canvas, a colour that fades) follows a moment later, so it looks again then.
+          flipped = null
+          seen = null
+          page.stale = true
+          for (const [i, wait] of [250, 900].entries()) {
+            clearTimeout(again[i])
+            again[i] = window.setTimeout(() => {
+              page.stale = true
+              view.dirty = true
+              engine.wake()
+            }, wait)
+          }
+        }
         // The glass takes the host's corners (`rounded-lg`); round enough is a pill. (Inside the border, they are that much tighter.)
         const pxOf = (rounding: string) => Math.max(0, (rounding.endsWith('%') ? (Math.min(ow, oh) * parseFloat(rounding)) / 100 : parseFloat(rounding) || 0) - (inside ? host.clientLeft : 0))
         const px = pxOf(style.borderTopLeftRadius)
@@ -952,12 +977,12 @@ export function createGlassLayer(host: HTMLElement, options: GlassLayerOptions =
       const each = corners ? (corners.map((r) => r * (hy / (h / 2))) as [number, number, number, number]) : undefined
       const { optics: o, covers } = state
       const over = covers || face?.kitLight !== undefined ? cover : 0
-      const tint = over ? lerp(state.tint, Math.max(state.tint, OVER_TEXT.tint), over) : state.tint
-      const blur = over ? lerp(state.blur, Math.max(state.blur, OVER_TEXT.blur), over) : state.blur
+      const tint = over ? lerp(state.tint, Math.max(state.tint, state.overText.tint), over) : state.tint
+      const blur = over ? lerp(state.blur, Math.max(state.blur, state.overText.blur), over) : state.blur
       // How much its own colour covers it. (A face has none; under the kit's light its rim mirrors as much as glass so covered would.)
-      // (A dark pane has no face: its own colour covers as much as its text needs.)
-      const covered = clamp(darkGlass ? (o?.dark?.tint ?? tint) : tint)
-      const own = !face && darkGlass && seen ? Math.max(covered, legibleCover(seen)) : covered
+      // (Clear glass has no face: its own colour covers as much as its text needs.)
+      const covered = clamp(darkGlass ? Math.max(o?.dark?.tint ?? tint, over ? tint : 0) : tint)
+      const own = !face && seen ? Math.max(covered, legibleCover(seen, darkGlass)) : covered
       if (face?.kitLight !== undefined) face.kitLight = own
       // The engine scales the shadow with the light too; divide it back out, so they tune apart.
       const strength = Math.max(clamp(o?.light ?? 1, 0, 3), 1e-4)
@@ -1047,7 +1072,7 @@ export function createGlassLayer(host: HTMLElement, options: GlassLayerOptions =
             const at = placeOf(host.getBoundingClientRect())
             const box = { left: at.x - padX, top: at.y - padTop, width: w + 2 * padX + spare, height: h + padTop + padBottom }
             drawAround(around, (backdrop ? host.closest(backdrop) : null) ?? document.body, box, reach, {
-              skip: (el) => el === host || el.hasAttribute('data-vds-glass-skip') || (!!except && el.matches(except)),
+              skip: (el) => el === host || el === canvas || el.hasAttribute('data-vds-glass-skip') || (!!except && el.matches(except)),
               onStale: dirty,
             })
           },
@@ -1161,7 +1186,7 @@ export function createGlassLayer(host: HTMLElement, options: GlassLayerOptions =
                     region: reach,
                     // (What is pinned to the viewport is pictured where the glass itself is, not in the room around it.)
                     pinnedIn: region,
-                    skip: (el) => el === host || el.hasAttribute('data-vds-glass-skip') || !!view.near?.includes(el) || (!!except && el.matches(except)),
+                    skip: (el) => el === host || el === canvas || el.hasAttribute('data-vds-glass-skip') || !!view.near?.includes(el) || (!!except && el.matches(except)),
                     onStale: () => {
                       page.stale = true
                       view.dirty = true
@@ -1363,6 +1388,7 @@ export function createGlassLayer(host: HTMLElement, options: GlassLayerOptions =
     clearTimeout(page.timer)
     clearTimeout(letGo)
     clearTimeout(readLater)
+    again.forEach(clearTimeout)
     ctx.clearRect(0, 0, canvas.width, canvas.height)
     io.disconnect()
     ro.disconnect()

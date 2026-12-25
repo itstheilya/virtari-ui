@@ -61,7 +61,7 @@ export function legible(face: Pick<GlassFace, 'dark' | 'lift' | 'gain' | 'curve'
 Source: `packages/surface-liquid-glass/src/adapt.ts`
 
 ```tsx
-export function legibleCover(levels: GlassLevels);
+export function legibleCover(levels: GlassLevels, dark: boolean);
 ```
 
 Source: `packages/surface-liquid-glass/src/effect.ts`
@@ -678,6 +678,8 @@ export type GlassLayerTuning = {
   droplet?: GlassDroplet
   tint?: number
   blur?: number
+  /** Clear glass over text: the tint and blur it settles into, so its own label stays readable. */
+  overText?: { tint: number; blur: number }
   pulseHold?: number
   restHeight?: number
   optics?: GlassOptics
