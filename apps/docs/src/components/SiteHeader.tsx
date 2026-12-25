@@ -1,8 +1,9 @@
 import { useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { Button } from "@virtari-packages/react-button";
-import { IconMenu2, IconAdjustmentsHorizontal } from "@virtari-packages/react-icons";
+import { IconMenu2 } from "@virtari-packages/react-icons";
 import { ThemeSwitch } from "@virtari-packages/react-theme-switch";
+import { SettingsButton } from "./SettingsButton";
 import { SettingsDrawer } from "./SettingsDrawer";
 import { SiteSearch, SiteSearchButton } from "./SiteSearch";
 import { Logo } from "./branding/Logo";
@@ -50,7 +51,7 @@ export function SiteHeader(p: HeaderProps) {
       <div className="site-tools">
         <SiteSearchButton onClick={() => setSearchOpen(true)} />
         <ThemeSwitch className="site-theme" look="sky" effect="wave" size="sm" checked={p.dark} onCheckedChange={p.onToggleDark} aria-label={say("Dark theme", "حالت تیره")} />
-        <Button ref={settingsButton} variant="ghost" color="contrast" onClick={() => setSettingsOpen(true)} aria-label={t("settings.open")} aria-expanded={settingsOpen}><IconAdjustmentsHorizontal size={18}/></Button>
+        <SettingsButton ref={settingsButton} open={settingsOpen} onClick={() => setSettingsOpen(true)} />
       </div>
     </header>
     <SiteSearch open={searchOpen} onOpenChange={setSearchOpen} activePage={p.activePage} onNavigate={p.onNavigate} />
