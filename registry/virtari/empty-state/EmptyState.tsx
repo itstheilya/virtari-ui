@@ -1,4 +1,4 @@
-import { cn } from "../../lib/utils";
+import { cn } from "../../lib/utils/cn";
 import type { Ref, HTMLAttributes, ReactNode } from "react";
 
 export type EmptyStateSize = "sm" | "md" | "lg";

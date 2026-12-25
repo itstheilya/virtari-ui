@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState } from "react";
 import { Button } from "../button";
-import { CodeEditor } from "../code";
+import { LazyCodeEditor as CodeEditor } from "./LazyCodeEditor";
 import {
   Dialog,
   DialogBody,

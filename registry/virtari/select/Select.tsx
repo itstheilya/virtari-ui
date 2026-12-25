@@ -1,5 +1,8 @@
 import { createContext, useContext, forwardRef, useRef } from "react";
-import { cn, useDirection, useComposedRefs, useTravelingHighlight } from "../../lib/utils";
+import { cn } from "../../lib/utils/cn";
+import { useDirection } from "../../lib/utils/useDirection";
+import { useComposedRefs } from "../../lib/utils/useComposedRefs";
+import { useTravelingHighlight } from "../../lib/utils/useTravelingHighlight";
 import type { ComponentRef, MouseEvent, ReactNode, Ref } from "react";
 import * as SelectPrimitive from "../../lib/primitives/select";
 import { DirectionProvider } from "../../lib/primitives/direction";

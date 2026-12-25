@@ -5,7 +5,7 @@ import {
   PopoverContent,
   PopoverTrigger,
 } from "../../popover";
-import { cn } from "../../../lib/utils";
+import { cn } from "../../../lib/utils/cn";
 import { IconFilter, IconFilterFilled } from "../../icons";
 
 import { useColumnFilter } from "../use-column-filter";

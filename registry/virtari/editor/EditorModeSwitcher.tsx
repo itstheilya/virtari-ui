@@ -9,7 +9,7 @@ import {
   IconMarkdown,
   IconSourceCode,
 } from "../icons";
-import { cn } from "../../lib/utils";
+import { cn } from "../../lib/utils/cn";
 import type {
   EditorMode,
   EditorModeSwitcherProps,

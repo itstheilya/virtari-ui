@@ -1,6 +1,7 @@
 import { useLayoutEffect, type RefObject } from "react";
 import type { BottomNavVariant } from "./context";
-import { dragSelection, createTravel, type TravelBox } from "../../lib/utils";
+import { dragSelection } from "../../lib/utils/dragSelection";
+import { createTravel, type TravelBox } from "../../lib/utils/travel";
 
 /** Where `el` sits in `host`, untouched by presses and other transforms. */
 function offsetIn(host: HTMLElement, el: HTMLElement) {

@@ -1,5 +1,5 @@
 import { Slot } from "../../lib/primitives/slot";
-import { cn } from "../../lib/utils";
+import { cn } from "../../lib/utils/cn";
 import {
   useCallback,
   useMemo,

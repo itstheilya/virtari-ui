@@ -4,7 +4,7 @@ import {
   hasFieldContent,
   type FieldProps,
 } from "../fieldset";
-import { cn } from "../../lib/utils";
+import { cn } from "../../lib/utils/cn";
 import { forwardRef, useId } from "react";
 import type { CSSProperties, Ref } from "react";
 import {

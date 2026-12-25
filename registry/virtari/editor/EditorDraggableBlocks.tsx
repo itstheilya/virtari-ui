@@ -6,7 +6,7 @@ import {
   Icon,
   IconGripVertical,
 } from "../icons";
-import { cn } from "../../lib/utils";
+import { cn } from "../../lib/utils/cn";
 import { useEditorConfig } from "./context";
 import { EditorInsertMenu } from "./EditorInsertMenu";
 import type { EditorBlockToolsPlacement } from "./types";

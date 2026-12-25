@@ -33,8 +33,8 @@ export const RULES = {
   VDN020: { name: "physical-direction", fix: "Use start and end so the layout survives right-to-left: marginStart, paddingEnd, start, end, borderStartWidth, borderTopStartRadius, and align=\"start\" on Text." },
   VDN021: { name: "out-of-flow", fix: "Do not position application content with absolute or StyleSheet.absoluteFill; it is the main cause of overlapping components. Use Stack, Cluster, Row, Grid or the overlay components (Dialog, Drawer, Popover, Tooltip, Toast), which position themselves. A corner badge goes at the end of a Cluster with justify between in the card header." },
   VDN022: { name: "displaced-box", fix: "Do not move a box out of its layout slot with a negative margin, a negative inset or a fixed translate. Change the gap or padding role on the parent instead." },
-  VDN025: { name: "surface-mode", fix: "Set surfaceStyle once, on VirtariProvider or on a ThemeScope around a large region. Never set it for a single card, field or control, and never mix modes between sibling surfaces." },
-  VDN026: { name: "own-glass", fix: "Glass comes from Surface and from the components that use it. Pass glass={expoGlass} to VirtariProvider and pick surfaceStyle; never draw a BlurView, a GlassView or a backdropFilter in application code." },
+  VDN025: { name: "surface-mode", fix: "Set surfaceStyle once, to a mode object such as {bordered}, on VirtariProvider or on a ThemeScope around a large region. Never set it for a single card, field or control, and never mix modes between sibling surfaces." },
+  VDN026: { name: "own-glass", fix: "Glass comes from Surface and from the components that use it. Pass a glass mode to VirtariProvider, such as surfaceStyle={glass} from native-surface-glass; never draw a BlurView, a GlassView or a backdropFilter in application code." },
   VDN030: { name: "raw-element", fix: "Use the Virtari component instead of the React Native one, a role attribute or a press handler on a non-interactive element." },
   VDN031: { name: "package-import", fix: "This project owns its Virtari source. Import from the local target named in virtari.json, not from the published @virtari-packages scope." },
   VDN032: { name: "unnamed-control", fix: "Give the control an accessible name: a Field or *Field component with a label around it, or a non-empty accessibilityLabel. A placeholder is not a name. Icon-only buttons always need accessibilityLabel." },
@@ -135,16 +135,22 @@ export function loadTypeScript(cwd = process.cwd()) {
 /* ── Inventory: what the installed theme actually defines ────────────────── */
 
 /** Reads a literal object without running it. */
-function evaluate(ts, node) {
+/** The value of a literal. `scope` holds the constants declared before it, which a table may name or spread. */
+function evaluate(ts, node, scope = {}) {
   if (!node) return undefined;
-  if (ts.isAsExpression(node) || ts.isParenthesizedExpression(node) || ts.isSatisfiesExpression(node)) return evaluate(ts, node.expression);
+  if (ts.isAsExpression(node) || ts.isParenthesizedExpression(node) || ts.isSatisfiesExpression(node)) return evaluate(ts, node.expression, scope);
   if (ts.isStringLiteralLike(node)) return node.text;
   if (ts.isNumericLiteral(node)) return Number(node.text);
-  if (ts.isPrefixUnaryExpression(node) && node.operator === ts.SyntaxKind.MinusToken) return -evaluate(ts, node.operand);
-  if (ts.isArrayLiteralExpression(node)) return node.elements.map((element) => evaluate(ts, element));
+  if (ts.isPrefixUnaryExpression(node) && node.operator === ts.SyntaxKind.MinusToken) return -evaluate(ts, node.operand, scope);
+  if (ts.isArrayLiteralExpression(node)) return node.elements.map((element) => evaluate(ts, element, scope));
+  if (ts.isIdentifier(node)) return scope[node.text];
+  if (ts.isPropertyAccessExpression(node)) return evaluate(ts, node.expression, scope)?.[node.name.text];
   if (ts.isObjectLiteralExpression(node)) {
     const result = {};
-    for (const property of node.properties) if (ts.isPropertyAssignment(property)) result[property.name.text] = evaluate(ts, property.initializer);
+    for (const property of node.properties) {
+      if (ts.isPropertyAssignment(property)) result[property.name.text] = evaluate(ts, property.initializer, scope);
+      else if (ts.isSpreadAssignment(property)) Object.assign(result, evaluate(ts, property.expression, scope));
+    }
     return result;
   }
   return undefined;
@@ -169,7 +175,7 @@ export function readInventory(ts, directory) {
   const data = {};
   for (const source of [generated, theme]) for (const statement of source.statements) {
     if (!ts.isVariableStatement(statement)) continue;
-    for (const declaration of statement.declarationList.declarations) data[declaration.name.text] = evaluate(ts, declaration.initializer);
+    for (const declaration of statement.declarationList.declarations) data[declaration.name.text] = evaluate(ts, declaration.initializer, data);
   }
   const members = (source, name) => source?.statements.find((node) => ts.isInterfaceDeclaration(node) && node.name.text === name)?.members.map((member) => member.name.text) ?? [];
   const groups = Object.fromEntries(Object.entries(GROUPS).map(([group, pick]) => [group, Object.keys(pick(data) ?? {})]).filter(([, names]) => names.length));

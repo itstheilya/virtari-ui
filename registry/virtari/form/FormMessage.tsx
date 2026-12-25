@@ -1,6 +1,6 @@
 import { forwardRef, useContext, useEffect } from "react";
 import type { HTMLAttributes, ReactNode } from "react";
-import { cn } from "../../lib/utils";
+import { cn } from "../../lib/utils/cn";
 
 import { FormItemContext } from "./context";
 import { useFormField } from "./use-form-field";

@@ -1,34 +1,7 @@
 // AUTO-GENERATED. DO NOT EDIT. Source: flag-icons/flags/4x3/tf.svg
-import { useId, type FC } from "react";
-import { cn } from "../../../../lib/utils";
-import type { FlagCoreProps } from "../../Flag";
+import { defineScopedFlag } from "../../defineFlag";
 
-const FlagTf: FC<FlagCoreProps> = ({
-  size,
-  rounded = true,
-  title,
-  className,
-  style,
-  ...rest
-}) => {
-  const uid = `${useId().replace(/[^\w-]/g, "")}-`;
-
-  return (
-  <svg
-    xmlns="http://www.w3.org/2000/svg"
-    viewBox="0 0 640 480"
-    className={cn("vds-flag", className)}
-    data-size={typeof size === "string" ? size : undefined}
-    data-rounded={rounded === false ? undefined : rounded === "full" ? "full" : ""}
-    data-code="tf"
-    role={title ? "img" : undefined}
-    aria-hidden={title ? undefined : true}
-    aria-label={title}
-    focusable="false"
-    style={typeof size === "number" ? { inlineSize: size, ...style } : style}
-    {...rest}
-  >
-    {title ? <title>{title}</title> : null}
+const FlagTf = /* @__PURE__ */ defineScopedFlag("tf", "0 0 640 480", (uid) => <>
     <defs>
     <path id={`${uid}tf-a`} fill="#fff" d="m0-21 12.3 38L-20-6.5h40L-12.3 17z"/>
   </defs>
@@ -42,8 +15,6 @@ const FlagTf: FC<FlagCoreProps> = ({
   <use xlinkHref={`#${uid}tf-a`} width="100%" height="100%" x="461" y="328" transform="scale(1.2)"/>
   <use xlinkHref={`#${uid}tf-a`} width="100%" height="100%" x="333" y="227" transform="scale(1.2)"/>
   <use xlinkHref={`#${uid}tf-a`} width="100%" height="100%" x="499" y="227" transform="scale(1.2)"/>
-  </svg>
-  );
-};
+</>);
 
 export default FlagTf;

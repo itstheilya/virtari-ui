@@ -33,7 +33,7 @@ import {
   toggleCheckList,
   toggleNumberList,
 } from "./editor-utils";
-import { cn } from "../../lib/utils";
+import { cn } from "../../lib/utils/cn";
 import type {
   EditorSlashMenuItem,
   EditorSlashMenuProps,

@@ -45,6 +45,16 @@ The `ir` entry renders the historic Lion and Sun flag and keeps the same size,
 rounding, lazy-loading, and accessibility contract as every other flag. Its
 public-domain source and provenance are recorded in [ATTRIBUTION.md](./ATTRIBUTION.md).
 
+### Load flags on demand
+
+`<Flag code="ir" />` loads the artwork of one flag when it first renders. The main entry also exports every flag by name (`FlagIr`, `FlagUs`), and a bundler that cannot prove those exports unused keeps all 271 flags, about 2 MB, in the first bundle. A page that renders flags only through `<Flag code>` should import the entry that has no named flags:
+
+```tsx
+import { Flag, hasFlag, type CountryCode } from "@virtari-packages/react-flag/dynamic";
+```
+
+PhoneInput and LanguagePicker use this entry.
+
 ### Import styles
 
 ```ts

@@ -1,5 +1,5 @@
 import { cn } from "@virtari-packages/utils";
-import { Flag, type CountryCode } from "@virtari-packages/react-flag";
+import { Flag, type CountryCode } from "@virtari-packages/react-flag/dynamic";
 import {
   Combobox,
   ComboboxContent,
