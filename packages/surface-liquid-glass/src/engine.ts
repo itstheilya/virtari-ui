@@ -354,6 +354,11 @@ export type GlassEngine = {
   remove: (view: GlassView) => void
   /** A lens with a `face` or `refraction.tab` is coming: gets its program ready ahead of the first frame that needs it. */
   prepare: () => void
+  /**
+   * Draws one pixel with every program that is in use, so that a driver that finishes a program at
+   * its first draw does it now and not under the first touch. False while they still link: ask again.
+   */
+  rehearse: () => boolean
   /** Schedule a frame (call after changing state the springs read). */
   wake: () => void
   /**
@@ -2607,6 +2612,20 @@ function createEngine(): GlassEngine | null {
     faced = null
     return plain
   }
+  const rehearse = () => {
+    if (dead) return true
+    if (!compiled()) return false
+    const was = drawing
+    for (const of of faced ? [plain, facedOf()] : [plain]) {
+      gl.useProgram(of.program)
+      gl.viewport(0, 0, 1, 1)
+      gl.drawArrays(gl.TRIANGLES, 0, 3)
+    }
+    drawing = was
+    gl.useProgram(was.program)
+    gl.flush()
+    return true
+  }
   const u = (name: string) => {
     const { at } = drawing
     if (!at.has(name)) at.set(name, gl.getUniformLocation(drawing.program, name))
@@ -4259,6 +4278,7 @@ function createEngine(): GlassEngine | null {
 
   return {
     prepare,
+    rehearse,
     add: (v) => {
       views.add(v)
       meltsChanged = true

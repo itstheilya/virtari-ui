@@ -38,7 +38,8 @@
     border: var(--_switch-border-width) solid transparent;
     transition: background-color var(--vds-duration-fast, 100ms) var(--vds-ease-out, ease-out),
       box-shadow var(--vds-duration-fast, 100ms) var(--vds-ease-out, ease-out);
-    touch-action: none;
+    /* Sideways drags the knob; a finger going down the page still scrolls it. */
+    touch-action: pan-y;
     user-select: none;
     -webkit-user-select: none;
     -webkit-tap-highlight-color: transparent;

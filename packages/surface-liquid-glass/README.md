@@ -41,6 +41,23 @@ export function Glass() {
 
 Without React, call `enableLiquidGlass()`. It returns a function that turns the glass off.
 
+### Full or hybrid
+
+| `mode` | What is drawn live |
+| --- | --- |
+| `full` | Every part. |
+| `hybrid` | Only what moves under the finger: the selection of tabs and bars, the knob of a switch or slider. Everything else is light glass: the same tint, rim and shine from the stylesheet, drawn once. Only what the page scrolls under, and what opens over it, blurs the page. |
+| `auto` (default) | `hybrid` on touch screens and small machines, `full` elsewhere. |
+
+```tsx
+useLiquidGlass({ mode: "hybrid" });
+enableLiquidGlass(null, { mode: "full" });
+```
+
+`data-vds-liquid-mode="full"` or `"hybrid"` beside `data-surface-style`, or above it, goes first and may change at any time.
+
+### Good to know
+
 - The script finds Virtari's parts by itself, overlays included. Components need no change.
 - The renderer uses WebGL2, so it works in current Chrome, Safari and Firefox, on phones too. It is about 60 kB compressed and is downloaded the first time the mode is on.
 - Where WebGL2 is missing, and where the user asks for less transparency or more contrast, the stylesheet's look stays.

@@ -13,16 +13,26 @@ import { Pay } from "./scenes/Pay";
 import { Player } from "./scenes/Player";
 import { Settings } from "./scenes/Settings";
 
-const SURFACES = [["liquid-glass", "Liquid glass"], ["glass", "Glass"], ["tonal", "Tonal"], ["bordered", "Bordered"]] as const;
+const SURFACES = [["liquid-glass", "Liquid glass, full"], ["liquid-glass hybrid", "Liquid glass, hybrid"], ["glass", "Glass"], ["tonal", "Tonal"], ["bordered", "Bordered"]] as const;
+
+/** A phone starts on the hybrid, as `auto` would. Both kinds can be chosen, to compare them. */
+function chosenSurface() {
+  const { surfaceStyle = "liquid-glass", vdsLiquidMode } = document.documentElement.dataset;
+  if (surfaceStyle !== "liquid-glass") return surfaceStyle;
+  const hybrid = vdsLiquidMode ? vdsLiquidMode === "hybrid" : matchMedia("(hover: none) and (pointer: coarse)").matches;
+  return hybrid ? "liquid-glass hybrid" : surfaceStyle;
+}
 
 export function MotionLab() {
   const [dark, setDark] = useState(() => document.documentElement.dataset.theme === "dark");
-  const [surface, setSurface] = useState(() => document.documentElement.dataset.surfaceStyle ?? "liquid-glass");
+  const [surface, setSurface] = useState(chosenSurface);
   const [rtl, setRtl] = useState(() => document.documentElement.dir === "rtl");
   const [moving, setMoving] = useState(true);
   useEffect(() => {
     const root = document.documentElement;
-    root.dataset.surfaceStyle = surface;
+    const [style, mode = "full"] = surface.split(" ");
+    root.dataset.vdsLiquidMode = mode;
+    root.dataset.surfaceStyle = style;
     root.dir = rtl ? "rtl" : "ltr";
     root.dataset.motion = moving ? "full" : "none";
   }, [surface, rtl, moving]);
