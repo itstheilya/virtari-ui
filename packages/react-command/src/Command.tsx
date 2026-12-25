@@ -4,9 +4,7 @@ import { Command as CommandPrimitive, defaultFilter, useCommandState } from "cmd
 import { cn, controlText, useComposedRefs, useTravelingHighlight } from "@virtari-packages/utils";
 import { KbdShortcut } from "@virtari-packages/react-kbd";
 
-/* ────────────────────────────────────────────────────────────
- * Root
- * ──────────────────────────────────────────────────────────── */
+/* Root */
 
 export interface CommandRootProps
   extends ComponentPropsWithoutRef<typeof CommandPrimitive> {}
@@ -51,9 +49,7 @@ export const CommandRoot = forwardRef<HTMLDivElement, CommandRootProps>(
   },
 );
 
-/* ────────────────────────────────────────────────────────────
- * Input
- * ──────────────────────────────────────────────────────────── */
+/* Input */
 
 export interface CommandInputProps
   extends ComponentPropsWithoutRef<typeof CommandPrimitive.Input> {
@@ -85,9 +81,7 @@ export const CommandInput = forwardRef<HTMLInputElement, CommandInputProps>(
   },
 );
 
-/* ────────────────────────────────────────────────────────────
- * List, Group, Item, Empty, Loading, Separator, Footer
- * ──────────────────────────────────────────────────────────── */
+/* List, Group, Item, Empty, Loading, Separator, Footer */
 
 /**
  * cmdk sorts the items inside a group but leaves the groups where they are

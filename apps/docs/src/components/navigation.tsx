@@ -1,5 +1,5 @@
 import type { ReactNode } from "react";
-import { IconBook2, IconRuler, IconPalette, IconTypography, IconIcons, IconLayoutBoard, IconLayout, IconLayoutNavbar, IconCompass, IconLayoutBottombar, IconLayoutSidebar, IconTool, IconLanguage, IconClick, IconCursorText, IconNumbers, IconForms, IconSelector, IconSquareCheck, IconCircleDot, IconSunMoon, IconToggleLeft, IconToggleRight, IconAdjustmentsHorizontal, IconCalendar, IconLayoutList, IconCode, IconTag, IconUserCircle, IconCards, IconHeading, IconLetterT, IconSeparatorHorizontal, IconKeyboard, IconProgress, IconSquareRounded, IconLoader2, IconMessage2, IconAlertCircle, IconAlertTriangle, IconMenu, IconBell, IconChevronRight, IconLayoutGrid, IconChevronDown, IconArrowsVertical, IconTable, IconPackage, IconBuildingStore, IconTableRow, IconUpload, IconTerminal2, IconGitBranch, IconCircle, IconChartHistogram, IconSparkles, IconPhone, IconFlag } from "@virtari-packages/react-icons";
+import { IconBook2, IconRuler, IconPalette, IconColorFilter, IconTypography, IconIcons, IconLayoutBoard, IconLayout, IconLayoutNavbar, IconCompass, IconLayoutBottombar, IconLayoutSidebar, IconTool, IconLanguage, IconClick, IconCursorText, IconNumbers, IconForms, IconSelector, IconSquareCheck, IconCircleDot, IconSunMoon, IconToggleLeft, IconToggleRight, IconAdjustmentsHorizontal, IconCalendar, IconLayoutList, IconCode, IconTag, IconUserCircle, IconCards, IconHeading, IconLetterT, IconSeparatorHorizontal, IconKeyboard, IconProgress, IconSquareRounded, IconLoader2, IconMessage2, IconAlertCircle, IconAlertTriangle, IconMenu, IconBell, IconChevronRight, IconLayoutGrid, IconChevronDown, IconArrowsVertical, IconTable, IconPackage, IconBuildingStore, IconTableRow, IconUpload, IconTerminal2, IconGitBranch, IconCircle, IconChartHistogram, IconSparkles, IconPhone, IconFlag } from "@virtari-packages/react-icons";
 
 const navIconProps = { size: 16, stroke: 1.75 } as const;
 
@@ -53,6 +53,7 @@ const ICONS: Record<string, ReactNode> = {
   "phone-input": <IconPhone {...navIconProps} />,
   "language-picker": <IconLanguage {...navIconProps} />,
   "color-picker": <IconPalette {...navIconProps} />,
+  "color-ring": <IconColorFilter {...navIconProps} />,
   card: <IconCards {...navIconProps} />,
   heading: <IconHeading {...navIconProps} />,
   text: <IconLetterT {...navIconProps} />,
@@ -145,6 +146,7 @@ export const NAV_ITEMS: NavGroupData[] = [
       "toggle",
       "slider",
       "color-picker",
+      "color-ring",
       "date-picker",
       "phone-input",
       "language-picker",
