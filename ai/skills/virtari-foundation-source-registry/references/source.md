@@ -2148,6 +2148,11 @@ Read [source-registry.md](../../virtari-design-system/references/source-registry
           "target": "~/src/virtari/components/carousel/Carousel.tsx"
         },
         {
+          "path": "registry/virtari/carousel/effects.ts",
+          "type": "registry:file",
+          "target": "~/src/virtari/components/carousel/effects.ts"
+        },
+        {
           "path": "registry/virtari/carousel/index.ts",
           "type": "registry:file",
           "target": "~/src/virtari/components/carousel/index.ts"
@@ -3669,6 +3674,52 @@ Read [source-registry.md](../../virtari-design-system/references/source-registry
         }
       ],
       "docs": "Import from \"./src/virtari/components/empty-state\". Source and styles are installed into your project and can be edited."
+    },
+    {
+      "name": "error-page",
+      "type": "registry:ui",
+      "title": "Error Page",
+      "description": "Error Page source component with Virtari tokens, behavior, and editable styles.",
+      "author": "Virtari",
+      "registryDependencies": [
+        "itstheilya/virtari-ui/util-cn#cli-v0.2.0",
+        "itstheilya/virtari-ui/util-use-composed-refs#cli-v0.2.0",
+        "itstheilya/virtari-ui/virtari-base#cli-v0.2.0",
+        "itstheilya/virtari-ui/virtari-license#cli-v0.2.0"
+      ],
+      "files": [
+        {
+          "path": "registry/virtari/error-page/ErrorBoundary.tsx",
+          "type": "registry:file",
+          "target": "~/src/virtari/components/error-page/ErrorBoundary.tsx"
+        },
+        {
+          "path": "registry/virtari/error-page/ErrorPage.css",
+          "type": "registry:file",
+          "target": "~/src/virtari/components/error-page/ErrorPage.css"
+        },
+        {
+          "path": "registry/virtari/error-page/ErrorPage.tokens.css",
+          "type": "registry:file",
+          "target": "~/src/virtari/components/error-page/ErrorPage.tokens.css"
+        },
+        {
+          "path": "registry/virtari/error-page/ErrorPage.tsx",
+          "type": "registry:file",
+          "target": "~/src/virtari/components/error-page/ErrorPage.tsx"
+        },
+        {
+          "path": "registry/virtari/error-page/ErrorPageArt.tsx",
+          "type": "registry:file",
+          "target": "~/src/virtari/components/error-page/ErrorPageArt.tsx"
+        },
+        {
+          "path": "registry/virtari/error-page/index.ts",
+          "type": "registry:file",
+          "target": "~/src/virtari/components/error-page/index.ts"
+        }
+      ],
+      "docs": "Import from \"./src/virtari/components/error-page\". Source and styles are installed into your project and can be edited."
     },
     {
       "name": "fieldset",
@@ -6463,6 +6514,7 @@ Read [source-registry.md](../../virtari-design-system/references/source-registry
       "description": "Shaders source component with Virtari tokens, behavior, and editable styles.",
       "author": "Virtari",
       "registryDependencies": [
+        "itstheilya/virtari-ui/shader-mesh#cli-v0.2.0",
         "itstheilya/virtari-ui/util-cn#cli-v0.2.0",
         "itstheilya/virtari-ui/util-use-composed-refs#cli-v0.2.0",
         "itstheilya/virtari-ui/util-use-direction#cli-v0.2.0",
@@ -7499,6 +7551,768 @@ Read [source-registry.md](../../virtari-design-system/references/source-registry
       "docs": "Import from \"./src/virtari/components/yoopta-editor\". Source and styles are installed into your project and can be edited."
     },
     {
+      "name": "shader-aurora",
+      "type": "registry:lib",
+      "title": "Aurora Shader",
+      "description": "The aurora shader, with the Shader component that draws it.",
+      "docs": "Import { aurora } from \"./src/virtari/lib/shaders-core/shaders/aurora\" and pass it to Shader from \"./src/virtari/components/shaders\".",
+      "author": "Virtari",
+      "registryDependencies": [
+        "itstheilya/virtari-ui/shaders#cli-v0.2.0",
+        "itstheilya/virtari-ui/virtari-license#cli-v0.2.0"
+      ],
+      "files": [
+        {
+          "path": "registry/virtari/shader-aurora/aurora.ts",
+          "type": "registry:file",
+          "target": "~/src/virtari/lib/shaders-core/shaders/aurora.ts"
+        }
+      ]
+    },
+    {
+      "name": "shader-caustics",
+      "type": "registry:lib",
+      "title": "Caustics Shader",
+      "description": "The caustics shader, with the Shader component that draws it.",
+      "docs": "Import { caustics } from \"./src/virtari/lib/shaders-core/shaders/caustics\" and pass it to Shader from \"./src/virtari/components/shaders\".",
+      "author": "Virtari",
+      "registryDependencies": [
+        "itstheilya/virtari-ui/shaders#cli-v0.2.0",
+        "itstheilya/virtari-ui/virtari-license#cli-v0.2.0"
+      ],
+      "files": [
+        {
+          "path": "registry/virtari/shader-caustics/caustics.ts",
+          "type": "registry:file",
+          "target": "~/src/virtari/lib/shaders-core/shaders/caustics.ts"
+        }
+      ]
+    },
+    {
+      "name": "shader-chrome",
+      "type": "registry:lib",
+      "title": "Chrome Shader",
+      "description": "The chrome shader, with the Shader component that draws it.",
+      "docs": "Import { chrome } from \"./src/virtari/lib/shaders-core/shaders/chrome\" and pass it to Shader from \"./src/virtari/components/shaders\".",
+      "author": "Virtari",
+      "registryDependencies": [
+        "itstheilya/virtari-ui/shaders#cli-v0.2.0",
+        "itstheilya/virtari-ui/virtari-license#cli-v0.2.0"
+      ],
+      "files": [
+        {
+          "path": "registry/virtari/shader-chrome/chrome.ts",
+          "type": "registry:file",
+          "target": "~/src/virtari/lib/shaders-core/shaders/chrome.ts"
+        }
+      ]
+    },
+    {
+      "name": "shader-cloth",
+      "type": "registry:lib",
+      "title": "Cloth Shader",
+      "description": "The cloth shader, with the Shader component that draws it.",
+      "docs": "Import { cloth } from \"./src/virtari/lib/shaders-core/shaders/cloth\" and pass it to Shader from \"./src/virtari/components/shaders\".",
+      "author": "Virtari",
+      "registryDependencies": [
+        "itstheilya/virtari-ui/shaders#cli-v0.2.0",
+        "itstheilya/virtari-ui/virtari-license#cli-v0.2.0"
+      ],
+      "files": [
+        {
+          "path": "registry/virtari/shader-cloth/cloth.ts",
+          "type": "registry:file",
+          "target": "~/src/virtari/lib/shaders-core/shaders/cloth.ts"
+        }
+      ]
+    },
+    {
+      "name": "shader-contour",
+      "type": "registry:lib",
+      "title": "Contour Shader",
+      "description": "The contour shader, with the Shader component that draws it.",
+      "docs": "Import { contour } from \"./src/virtari/lib/shaders-core/shaders/contour\" and pass it to Shader from \"./src/virtari/components/shaders\".",
+      "author": "Virtari",
+      "registryDependencies": [
+        "itstheilya/virtari-ui/shaders#cli-v0.2.0",
+        "itstheilya/virtari-ui/virtari-license#cli-v0.2.0"
+      ],
+      "files": [
+        {
+          "path": "registry/virtari/shader-contour/contour.ts",
+          "type": "registry:file",
+          "target": "~/src/virtari/lib/shaders-core/shaders/contour.ts"
+        }
+      ]
+    },
+    {
+      "name": "shader-current",
+      "type": "registry:lib",
+      "title": "Current Shader",
+      "description": "The current shader, with the Shader component that draws it.",
+      "docs": "Import { current } from \"./src/virtari/lib/shaders-core/shaders/current\" and pass it to Shader from \"./src/virtari/components/shaders\".",
+      "author": "Virtari",
+      "registryDependencies": [
+        "itstheilya/virtari-ui/shaders#cli-v0.2.0",
+        "itstheilya/virtari-ui/virtari-license#cli-v0.2.0"
+      ],
+      "files": [
+        {
+          "path": "registry/virtari/shader-current/current.ts",
+          "type": "registry:file",
+          "target": "~/src/virtari/lib/shaders-core/shaders/current.ts"
+        }
+      ]
+    },
+    {
+      "name": "shader-dots",
+      "type": "registry:lib",
+      "title": "Dots Shader",
+      "description": "The dots shader, with the Shader component that draws it.",
+      "docs": "Import { dots } from \"./src/virtari/lib/shaders-core/shaders/dots\" and pass it to Shader from \"./src/virtari/components/shaders\".",
+      "author": "Virtari",
+      "registryDependencies": [
+        "itstheilya/virtari-ui/shaders#cli-v0.2.0",
+        "itstheilya/virtari-ui/virtari-license#cli-v0.2.0"
+      ],
+      "files": [
+        {
+          "path": "registry/virtari/shader-dots/dots.ts",
+          "type": "registry:file",
+          "target": "~/src/virtari/lib/shaders-core/shaders/dots.ts"
+        }
+      ]
+    },
+    {
+      "name": "shader-dust",
+      "type": "registry:lib",
+      "title": "Dust Shader",
+      "description": "The dust shader, with the Shader component that draws it.",
+      "docs": "Import { dust } from \"./src/virtari/lib/shaders-core/shaders/dust\" and pass it to Shader from \"./src/virtari/components/shaders\".",
+      "author": "Virtari",
+      "registryDependencies": [
+        "itstheilya/virtari-ui/shaders#cli-v0.2.0",
+        "itstheilya/virtari-ui/virtari-license#cli-v0.2.0"
+      ],
+      "files": [
+        {
+          "path": "registry/virtari/shader-dust/dust.ts",
+          "type": "registry:file",
+          "target": "~/src/virtari/lib/shaders-core/shaders/dust.ts"
+        }
+      ]
+    },
+    {
+      "name": "shader-edge",
+      "type": "registry:lib",
+      "title": "Edge Shader",
+      "description": "The edge shader, with the Shader component that draws it.",
+      "docs": "Import { edge } from \"./src/virtari/lib/shaders-core/shaders/edge\" and pass it to Shader from \"./src/virtari/components/shaders\".",
+      "author": "Virtari",
+      "registryDependencies": [
+        "itstheilya/virtari-ui/shaders#cli-v0.2.0",
+        "itstheilya/virtari-ui/virtari-license#cli-v0.2.0"
+      ],
+      "files": [
+        {
+          "path": "registry/virtari/shader-edge/edge.ts",
+          "type": "registry:file",
+          "target": "~/src/virtari/lib/shaders-core/shaders/edge.ts"
+        }
+      ]
+    },
+    {
+      "name": "shader-filaments",
+      "type": "registry:lib",
+      "title": "Filaments Shader",
+      "description": "The filaments shader, with the Shader component that draws it.",
+      "docs": "Import { filaments } from \"./src/virtari/lib/shaders-core/shaders/filaments\" and pass it to Shader from \"./src/virtari/components/shaders\".",
+      "author": "Virtari",
+      "registryDependencies": [
+        "itstheilya/virtari-ui/shaders#cli-v0.2.0",
+        "itstheilya/virtari-ui/virtari-license#cli-v0.2.0"
+      ],
+      "files": [
+        {
+          "path": "registry/virtari/shader-filaments/filaments.ts",
+          "type": "registry:file",
+          "target": "~/src/virtari/lib/shaders-core/shaders/filaments.ts"
+        }
+      ]
+    },
+    {
+      "name": "shader-filings",
+      "type": "registry:lib",
+      "title": "Filings Shader",
+      "description": "The filings shader, with the Shader component that draws it.",
+      "docs": "Import { filings } from \"./src/virtari/lib/shaders-core/shaders/filings\" and pass it to Shader from \"./src/virtari/components/shaders\".",
+      "author": "Virtari",
+      "registryDependencies": [
+        "itstheilya/virtari-ui/shaders#cli-v0.2.0",
+        "itstheilya/virtari-ui/virtari-license#cli-v0.2.0"
+      ],
+      "files": [
+        {
+          "path": "registry/virtari/shader-filings/filings.ts",
+          "type": "registry:file",
+          "target": "~/src/virtari/lib/shaders-core/shaders/filings.ts"
+        }
+      ]
+    },
+    {
+      "name": "shader-film",
+      "type": "registry:lib",
+      "title": "Film Shader",
+      "description": "The film shader, with the Shader component that draws it.",
+      "docs": "Import { film } from \"./src/virtari/lib/shaders-core/shaders/film\" and pass it to Shader from \"./src/virtari/components/shaders\".",
+      "author": "Virtari",
+      "registryDependencies": [
+        "itstheilya/virtari-ui/shaders#cli-v0.2.0",
+        "itstheilya/virtari-ui/virtari-license#cli-v0.2.0"
+      ],
+      "files": [
+        {
+          "path": "registry/virtari/shader-film/film.ts",
+          "type": "registry:file",
+          "target": "~/src/virtari/lib/shaders-core/shaders/film.ts"
+        }
+      ]
+    },
+    {
+      "name": "shader-fluted",
+      "type": "registry:lib",
+      "title": "Fluted Shader",
+      "description": "The fluted shader, with the Shader component that draws it.",
+      "docs": "Import { fluted } from \"./src/virtari/lib/shaders-core/shaders/fluted\" and pass it to Shader from \"./src/virtari/components/shaders\".",
+      "author": "Virtari",
+      "registryDependencies": [
+        "itstheilya/virtari-ui/shaders#cli-v0.2.0",
+        "itstheilya/virtari-ui/virtari-license#cli-v0.2.0"
+      ],
+      "files": [
+        {
+          "path": "registry/virtari/shader-fluted/fluted.ts",
+          "type": "registry:file",
+          "target": "~/src/virtari/lib/shaders-core/shaders/fluted.ts"
+        }
+      ]
+    },
+    {
+      "name": "shader-foam",
+      "type": "registry:lib",
+      "title": "Foam Shader",
+      "description": "The foam shader, with the Shader component that draws it.",
+      "docs": "Import { foam } from \"./src/virtari/lib/shaders-core/shaders/foam\" and pass it to Shader from \"./src/virtari/components/shaders\".",
+      "author": "Virtari",
+      "registryDependencies": [
+        "itstheilya/virtari-ui/shaders#cli-v0.2.0",
+        "itstheilya/virtari-ui/virtari-license#cli-v0.2.0"
+      ],
+      "files": [
+        {
+          "path": "registry/virtari/shader-foam/foam.ts",
+          "type": "registry:file",
+          "target": "~/src/virtari/lib/shaders-core/shaders/foam.ts"
+        }
+      ]
+    },
+    {
+      "name": "shader-gel",
+      "type": "registry:lib",
+      "title": "Gel Shader",
+      "description": "The gel shader, with the Shader component that draws it.",
+      "docs": "Import { gel } from \"./src/virtari/lib/shaders-core/shaders/gel\" and pass it to Shader from \"./src/virtari/components/shaders\".",
+      "author": "Virtari",
+      "registryDependencies": [
+        "itstheilya/virtari-ui/shaders#cli-v0.2.0",
+        "itstheilya/virtari-ui/virtari-license#cli-v0.2.0"
+      ],
+      "files": [
+        {
+          "path": "registry/virtari/shader-gel/gel.ts",
+          "type": "registry:file",
+          "target": "~/src/virtari/lib/shaders-core/shaders/gel.ts"
+        }
+      ]
+    },
+    {
+      "name": "shader-halo",
+      "type": "registry:lib",
+      "title": "Halo Shader",
+      "description": "The halo shader, with the Shader component that draws it.",
+      "docs": "Import { halo } from \"./src/virtari/lib/shaders-core/shaders/halo\" and pass it to Shader from \"./src/virtari/components/shaders\".",
+      "author": "Virtari",
+      "registryDependencies": [
+        "itstheilya/virtari-ui/shaders#cli-v0.2.0",
+        "itstheilya/virtari-ui/virtari-license#cli-v0.2.0"
+      ],
+      "files": [
+        {
+          "path": "registry/virtari/shader-halo/halo.ts",
+          "type": "registry:file",
+          "target": "~/src/virtari/lib/shaders-core/shaders/halo.ts"
+        }
+      ]
+    },
+    {
+      "name": "shader-level",
+      "type": "registry:lib",
+      "title": "Level Shader",
+      "description": "The level shader, with the Shader component that draws it.",
+      "docs": "Import { level } from \"./src/virtari/lib/shaders-core/shaders/level\" and pass it to Shader from \"./src/virtari/components/shaders\".",
+      "author": "Virtari",
+      "registryDependencies": [
+        "itstheilya/virtari-ui/shaders#cli-v0.2.0",
+        "itstheilya/virtari-ui/virtari-license#cli-v0.2.0"
+      ],
+      "files": [
+        {
+          "path": "registry/virtari/shader-level/level.ts",
+          "type": "registry:file",
+          "target": "~/src/virtari/lib/shaders-core/shaders/level.ts"
+        }
+      ]
+    },
+    {
+      "name": "shader-liquid",
+      "type": "registry:lib",
+      "title": "Liquid Shader",
+      "description": "The liquid shader, with the Shader component that draws it.",
+      "docs": "Import { liquid } from \"./src/virtari/lib/shaders-core/shaders/liquid\" and pass it to Shader from \"./src/virtari/components/shaders\".",
+      "author": "Virtari",
+      "registryDependencies": [
+        "itstheilya/virtari-ui/shaders#cli-v0.2.0",
+        "itstheilya/virtari-ui/virtari-license#cli-v0.2.0"
+      ],
+      "files": [
+        {
+          "path": "registry/virtari/shader-liquid/liquid.ts",
+          "type": "registry:file",
+          "target": "~/src/virtari/lib/shaders-core/shaders/liquid.ts"
+        }
+      ]
+    },
+    {
+      "name": "shader-melt",
+      "type": "registry:lib",
+      "title": "Melt Shader",
+      "description": "The melt shader, with the Shader component that draws it.",
+      "docs": "Import { melt } from \"./src/virtari/lib/shaders-core/shaders/melt\" and pass it to Shader from \"./src/virtari/components/shaders\".",
+      "author": "Virtari",
+      "registryDependencies": [
+        "itstheilya/virtari-ui/shaders#cli-v0.2.0",
+        "itstheilya/virtari-ui/virtari-license#cli-v0.2.0"
+      ],
+      "files": [
+        {
+          "path": "registry/virtari/shader-melt/melt.ts",
+          "type": "registry:file",
+          "target": "~/src/virtari/lib/shaders-core/shaders/melt.ts"
+        }
+      ]
+    },
+    {
+      "name": "shader-mesh",
+      "type": "registry:lib",
+      "title": "Mesh Shader",
+      "description": "The mesh shader, with the Shader component that draws it.",
+      "docs": "Import { mesh } from \"./src/virtari/lib/shaders-core/shaders/mesh\" and pass it to Shader from \"./src/virtari/components/shaders\".",
+      "author": "Virtari",
+      "registryDependencies": [
+        "itstheilya/virtari-ui/virtari-license#cli-v0.2.0",
+        "itstheilya/virtari-ui/virtari-shaders-core#cli-v0.2.0"
+      ],
+      "files": [
+        {
+          "path": "registry/virtari/shader-mesh/mesh.ts",
+          "type": "registry:file",
+          "target": "~/src/virtari/lib/shaders-core/shaders/mesh.ts"
+        }
+      ]
+    },
+    {
+      "name": "shader-nebula",
+      "type": "registry:lib",
+      "title": "Nebula Shader",
+      "description": "The nebula shader, with the Shader component that draws it.",
+      "docs": "Import { nebula } from \"./src/virtari/lib/shaders-core/shaders/nebula\" and pass it to Shader from \"./src/virtari/components/shaders\".",
+      "author": "Virtari",
+      "registryDependencies": [
+        "itstheilya/virtari-ui/shaders#cli-v0.2.0",
+        "itstheilya/virtari-ui/virtari-license#cli-v0.2.0"
+      ],
+      "files": [
+        {
+          "path": "registry/virtari/shader-nebula/nebula.ts",
+          "type": "registry:file",
+          "target": "~/src/virtari/lib/shaders-core/shaders/nebula.ts"
+        }
+      ]
+    },
+    {
+      "name": "shader-pins",
+      "type": "registry:lib",
+      "title": "Pins Shader",
+      "description": "The pins shader, with the Shader component that draws it.",
+      "docs": "Import { pins } from \"./src/virtari/lib/shaders-core/shaders/pins\" and pass it to Shader from \"./src/virtari/components/shaders\".",
+      "author": "Virtari",
+      "registryDependencies": [
+        "itstheilya/virtari-ui/shaders#cli-v0.2.0",
+        "itstheilya/virtari-ui/virtari-license#cli-v0.2.0"
+      ],
+      "files": [
+        {
+          "path": "registry/virtari/shader-pins/pins.ts",
+          "type": "registry:file",
+          "target": "~/src/virtari/lib/shaders-core/shaders/pins.ts"
+        }
+      ]
+    },
+    {
+      "name": "shader-portal",
+      "type": "registry:lib",
+      "title": "Portal Shader",
+      "description": "The portal shader, with the Shader component that draws it.",
+      "docs": "Import { portal } from \"./src/virtari/lib/shaders-core/shaders/portal\" and pass it to Shader from \"./src/virtari/components/shaders\".",
+      "author": "Virtari",
+      "registryDependencies": [
+        "itstheilya/virtari-ui/shaders#cli-v0.2.0",
+        "itstheilya/virtari-ui/virtari-license#cli-v0.2.0"
+      ],
+      "files": [
+        {
+          "path": "registry/virtari/shader-portal/portal.ts",
+          "type": "registry:file",
+          "target": "~/src/virtari/lib/shaders-core/shaders/portal.ts"
+        }
+      ]
+    },
+    {
+      "name": "shader-pull",
+      "type": "registry:lib",
+      "title": "Pull Shader",
+      "description": "The pull shader, with the Shader component that draws it.",
+      "docs": "Import { pull } from \"./src/virtari/lib/shaders-core/shaders/pull\" and pass it to Shader from \"./src/virtari/components/shaders\".",
+      "author": "Virtari",
+      "registryDependencies": [
+        "itstheilya/virtari-ui/shaders#cli-v0.2.0",
+        "itstheilya/virtari-ui/virtari-license#cli-v0.2.0"
+      ],
+      "files": [
+        {
+          "path": "registry/virtari/shader-pull/pull.ts",
+          "type": "registry:file",
+          "target": "~/src/virtari/lib/shaders-core/shaders/pull.ts"
+        }
+      ]
+    },
+    {
+      "name": "shader-relief",
+      "type": "registry:lib",
+      "title": "Relief Shader",
+      "description": "The relief shader, with the Shader component that draws it.",
+      "docs": "Import { relief } from \"./src/virtari/lib/shaders-core/shaders/relief\" and pass it to Shader from \"./src/virtari/components/shaders\".",
+      "author": "Virtari",
+      "registryDependencies": [
+        "itstheilya/virtari-ui/shaders#cli-v0.2.0",
+        "itstheilya/virtari-ui/virtari-license#cli-v0.2.0"
+      ],
+      "files": [
+        {
+          "path": "registry/virtari/shader-relief/relief.ts",
+          "type": "registry:file",
+          "target": "~/src/virtari/lib/shaders-core/shaders/relief.ts"
+        }
+      ]
+    },
+    {
+      "name": "shader-reveal",
+      "type": "registry:lib",
+      "title": "Reveal Shader",
+      "description": "The reveal shader, with the Shader component that draws it.",
+      "docs": "Import { reveal } from \"./src/virtari/lib/shaders-core/shaders/reveal\" and pass it to Shader from \"./src/virtari/components/shaders\".",
+      "author": "Virtari",
+      "registryDependencies": [
+        "itstheilya/virtari-ui/shaders#cli-v0.2.0",
+        "itstheilya/virtari-ui/virtari-license#cli-v0.2.0"
+      ],
+      "files": [
+        {
+          "path": "registry/virtari/shader-reveal/reveal.ts",
+          "type": "registry:file",
+          "target": "~/src/virtari/lib/shaders-core/shaders/reveal.ts"
+        }
+      ]
+    },
+    {
+      "name": "shader-ripple",
+      "type": "registry:lib",
+      "title": "Ripple Shader",
+      "description": "The ripple shader, with the Shader component that draws it.",
+      "docs": "Import { ripple } from \"./src/virtari/lib/shaders-core/shaders/ripple\" and pass it to Shader from \"./src/virtari/components/shaders\".",
+      "author": "Virtari",
+      "registryDependencies": [
+        "itstheilya/virtari-ui/shaders#cli-v0.2.0",
+        "itstheilya/virtari-ui/virtari-license#cli-v0.2.0"
+      ],
+      "files": [
+        {
+          "path": "registry/virtari/shader-ripple/ripple.ts",
+          "type": "registry:file",
+          "target": "~/src/virtari/lib/shaders-core/shaders/ripple.ts"
+        }
+      ]
+    },
+    {
+      "name": "shader-silk",
+      "type": "registry:lib",
+      "title": "Silk Shader",
+      "description": "The silk shader, with the Shader component that draws it.",
+      "docs": "Import { silk } from \"./src/virtari/lib/shaders-core/shaders/silk\" and pass it to Shader from \"./src/virtari/components/shaders\".",
+      "author": "Virtari",
+      "registryDependencies": [
+        "itstheilya/virtari-ui/shaders#cli-v0.2.0",
+        "itstheilya/virtari-ui/virtari-license#cli-v0.2.0"
+      ],
+      "files": [
+        {
+          "path": "registry/virtari/shader-silk/silk.ts",
+          "type": "registry:file",
+          "target": "~/src/virtari/lib/shaders-core/shaders/silk.ts"
+        }
+      ]
+    },
+    {
+      "name": "shader-smoke",
+      "type": "registry:lib",
+      "title": "Smoke Shader",
+      "description": "The smoke shader, with the Shader component that draws it.",
+      "docs": "Import { smoke } from \"./src/virtari/lib/shaders-core/shaders/smoke\" and pass it to Shader from \"./src/virtari/components/shaders\".",
+      "author": "Virtari",
+      "registryDependencies": [
+        "itstheilya/virtari-ui/shaders#cli-v0.2.0",
+        "itstheilya/virtari-ui/virtari-license#cli-v0.2.0"
+      ],
+      "files": [
+        {
+          "path": "registry/virtari/shader-smoke/smoke.ts",
+          "type": "registry:file",
+          "target": "~/src/virtari/lib/shaders-core/shaders/smoke.ts"
+        }
+      ]
+    },
+    {
+      "name": "shader-stir",
+      "type": "registry:lib",
+      "title": "Stir Shader",
+      "description": "The stir shader, with the Shader component that draws it.",
+      "docs": "Import { stir } from \"./src/virtari/lib/shaders-core/shaders/stir\" and pass it to Shader from \"./src/virtari/components/shaders\".",
+      "author": "Virtari",
+      "registryDependencies": [
+        "itstheilya/virtari-ui/shaders#cli-v0.2.0",
+        "itstheilya/virtari-ui/virtari-license#cli-v0.2.0"
+      ],
+      "files": [
+        {
+          "path": "registry/virtari/shader-stir/stir.ts",
+          "type": "registry:file",
+          "target": "~/src/virtari/lib/shaders-core/shaders/stir.ts"
+        }
+      ]
+    },
+    {
+      "name": "shader-strata",
+      "type": "registry:lib",
+      "title": "Strata Shader",
+      "description": "The strata shader, with the Shader component that draws it.",
+      "docs": "Import { strata } from \"./src/virtari/lib/shaders-core/shaders/strata\" and pass it to Shader from \"./src/virtari/components/shaders\".",
+      "author": "Virtari",
+      "registryDependencies": [
+        "itstheilya/virtari-ui/shaders#cli-v0.2.0",
+        "itstheilya/virtari-ui/virtari-license#cli-v0.2.0"
+      ],
+      "files": [
+        {
+          "path": "registry/virtari/shader-strata/strata.ts",
+          "type": "registry:file",
+          "target": "~/src/virtari/lib/shaders-core/shaders/strata.ts"
+        }
+      ]
+    },
+    {
+      "name": "shader-swipe",
+      "type": "registry:lib",
+      "title": "Swipe Shader",
+      "description": "The swipe shader, with the Shader component that draws it.",
+      "docs": "Import { swipe } from \"./src/virtari/lib/shaders-core/shaders/swipe\" and pass it to Shader from \"./src/virtari/components/shaders\".",
+      "author": "Virtari",
+      "registryDependencies": [
+        "itstheilya/virtari-ui/shaders#cli-v0.2.0",
+        "itstheilya/virtari-ui/virtari-license#cli-v0.2.0"
+      ],
+      "files": [
+        {
+          "path": "registry/virtari/shader-swipe/swipe.ts",
+          "type": "registry:file",
+          "target": "~/src/virtari/lib/shaders-core/shaders/swipe.ts"
+        }
+      ]
+    },
+    {
+      "name": "shader-trail",
+      "type": "registry:lib",
+      "title": "Trail Shader",
+      "description": "The trail shader, with the Shader component that draws it.",
+      "docs": "Import { trail } from \"./src/virtari/lib/shaders-core/shaders/trail\" and pass it to Shader from \"./src/virtari/components/shaders\".",
+      "author": "Virtari",
+      "registryDependencies": [
+        "itstheilya/virtari-ui/shaders#cli-v0.2.0",
+        "itstheilya/virtari-ui/virtari-license#cli-v0.2.0"
+      ],
+      "files": [
+        {
+          "path": "registry/virtari/shader-trail/trail.ts",
+          "type": "registry:file",
+          "target": "~/src/virtari/lib/shaders-core/shaders/trail.ts"
+        }
+      ]
+    },
+    {
+      "name": "shader-voice",
+      "type": "registry:lib",
+      "title": "Voice Shader",
+      "description": "The voice shader, with the Shader component that draws it.",
+      "docs": "Import { voice } from \"./src/virtari/lib/shaders-core/shaders/voice\" and pass it to Shader from \"./src/virtari/components/shaders\".",
+      "author": "Virtari",
+      "registryDependencies": [
+        "itstheilya/virtari-ui/shaders#cli-v0.2.0",
+        "itstheilya/virtari-ui/virtari-license#cli-v0.2.0"
+      ],
+      "files": [
+        {
+          "path": "registry/virtari/shader-voice/voice.ts",
+          "type": "registry:file",
+          "target": "~/src/virtari/lib/shaders-core/shaders/voice.ts"
+        }
+      ]
+    },
+    {
+      "name": "shader-wake",
+      "type": "registry:lib",
+      "title": "Wake Shader",
+      "description": "The wake shader, with the Shader component that draws it.",
+      "docs": "Import { wake } from \"./src/virtari/lib/shaders-core/shaders/wake\" and pass it to Shader from \"./src/virtari/components/shaders\".",
+      "author": "Virtari",
+      "registryDependencies": [
+        "itstheilya/virtari-ui/shaders#cli-v0.2.0",
+        "itstheilya/virtari-ui/virtari-license#cli-v0.2.0"
+      ],
+      "files": [
+        {
+          "path": "registry/virtari/shader-wake/wake.ts",
+          "type": "registry:file",
+          "target": "~/src/virtari/lib/shaders-core/shaders/wake.ts"
+        }
+      ]
+    },
+    {
+      "name": "shaders-touch",
+      "type": "registry:block",
+      "title": "Touch Shaders",
+      "description": "The 6 shaders that answer a finger or a mouse: ripple, trail, stir, relief, cloth, filings.",
+      "author": "Virtari",
+      "registryDependencies": [
+        "itstheilya/virtari-ui/shader-cloth#cli-v0.2.0",
+        "itstheilya/virtari-ui/shader-filings#cli-v0.2.0",
+        "itstheilya/virtari-ui/shader-relief#cli-v0.2.0",
+        "itstheilya/virtari-ui/shader-ripple#cli-v0.2.0",
+        "itstheilya/virtari-ui/shader-stir#cli-v0.2.0",
+        "itstheilya/virtari-ui/shader-trail#cli-v0.2.0",
+        "itstheilya/virtari-ui/virtari-license#cli-v0.2.0"
+      ]
+    },
+    {
+      "name": "shaders-scroll",
+      "type": "registry:block",
+      "title": "Scroll Shaders",
+      "description": "The 4 shaders that answer scrolling: portal, strata, current, melt.",
+      "author": "Virtari",
+      "registryDependencies": [
+        "itstheilya/virtari-ui/shader-current#cli-v0.2.0",
+        "itstheilya/virtari-ui/shader-melt#cli-v0.2.0",
+        "itstheilya/virtari-ui/shader-portal#cli-v0.2.0",
+        "itstheilya/virtari-ui/shader-strata#cli-v0.2.0",
+        "itstheilya/virtari-ui/virtari-license#cli-v0.2.0"
+      ]
+    },
+    {
+      "name": "shaders-controls",
+      "type": "registry:block",
+      "title": "Control Shaders",
+      "description": "The 7 shaders that show the state of a control, such as a swiped row or a slider: wake, pull, swipe, level, edge, reveal, voice.",
+      "author": "Virtari",
+      "registryDependencies": [
+        "itstheilya/virtari-ui/shader-edge#cli-v0.2.0",
+        "itstheilya/virtari-ui/shader-level#cli-v0.2.0",
+        "itstheilya/virtari-ui/shader-pull#cli-v0.2.0",
+        "itstheilya/virtari-ui/shader-reveal#cli-v0.2.0",
+        "itstheilya/virtari-ui/shader-swipe#cli-v0.2.0",
+        "itstheilya/virtari-ui/shader-voice#cli-v0.2.0",
+        "itstheilya/virtari-ui/shader-wake#cli-v0.2.0",
+        "itstheilya/virtari-ui/virtari-license#cli-v0.2.0"
+      ]
+    },
+    {
+      "name": "shaders-backgrounds",
+      "type": "registry:block",
+      "title": "Background Shaders",
+      "description": "The 18 shaders for a hero, a card or an empty state: mesh, liquid, silk, aurora, film, smoke, gel, fluted, dots, contour, halo, chrome, caustics, foam, pins, nebula, filaments, dust.",
+      "author": "Virtari",
+      "registryDependencies": [
+        "itstheilya/virtari-ui/shader-aurora#cli-v0.2.0",
+        "itstheilya/virtari-ui/shader-caustics#cli-v0.2.0",
+        "itstheilya/virtari-ui/shader-chrome#cli-v0.2.0",
+        "itstheilya/virtari-ui/shader-contour#cli-v0.2.0",
+        "itstheilya/virtari-ui/shader-dots#cli-v0.2.0",
+        "itstheilya/virtari-ui/shader-dust#cli-v0.2.0",
+        "itstheilya/virtari-ui/shader-filaments#cli-v0.2.0",
+        "itstheilya/virtari-ui/shader-film#cli-v0.2.0",
+        "itstheilya/virtari-ui/shader-fluted#cli-v0.2.0",
+        "itstheilya/virtari-ui/shader-foam#cli-v0.2.0",
+        "itstheilya/virtari-ui/shader-gel#cli-v0.2.0",
+        "itstheilya/virtari-ui/shader-halo#cli-v0.2.0",
+        "itstheilya/virtari-ui/shader-liquid#cli-v0.2.0",
+        "itstheilya/virtari-ui/shader-mesh#cli-v0.2.0",
+        "itstheilya/virtari-ui/shader-nebula#cli-v0.2.0",
+        "itstheilya/virtari-ui/shader-pins#cli-v0.2.0",
+        "itstheilya/virtari-ui/shader-silk#cli-v0.2.0",
+        "itstheilya/virtari-ui/shader-smoke#cli-v0.2.0",
+        "itstheilya/virtari-ui/virtari-license#cli-v0.2.0"
+      ]
+    },
+    {
+      "name": "shaders-all",
+      "type": "registry:block",
+      "title": "All Shaders",
+      "description": "All 35 shaders. Prefer single ones or a group for a smaller app.",
+      "docs": "Import any shader from \"./src/virtari/lib/shaders-core/shaders\".",
+      "author": "Virtari",
+      "registryDependencies": [
+        "itstheilya/virtari-ui/shaders-backgrounds#cli-v0.2.0",
+        "itstheilya/virtari-ui/shaders-controls#cli-v0.2.0",
+        "itstheilya/virtari-ui/shaders-scroll#cli-v0.2.0",
+        "itstheilya/virtari-ui/shaders-touch#cli-v0.2.0",
+        "itstheilya/virtari-ui/virtari-license#cli-v0.2.0"
+      ],
+      "files": [
+        {
+          "path": "registry/virtari/shaders-all/index.ts",
+          "type": "registry:file",
+          "target": "~/src/virtari/lib/shaders-core/shaders/index.ts"
+        }
+      ]
+    },
+    {
       "name": "virtari-shaders-core",
       "type": "registry:lib",
       "title": "Shaders Core",
@@ -7526,6 +8340,11 @@ Read [source-registry.md](../../virtari-design-system/references/source-registry
           "target": "~/src/virtari/lib/shaders-core/index.ts"
         },
         {
+          "path": "registry/virtari/virtari-shaders-core/input.ts",
+          "type": "registry:file",
+          "target": "~/src/virtari/lib/shaders-core/input.ts"
+        },
+        {
           "path": "registry/virtari/virtari-shaders-core/palettes.ts",
           "type": "registry:file",
           "target": "~/src/virtari/lib/shaders-core/palettes.ts"
@@ -7534,71 +8353,6 @@ Read [source-registry.md](../../virtari-design-system/references/source-registry
           "path": "registry/virtari/virtari-shaders-core/settings.ts",
           "type": "registry:file",
           "target": "~/src/virtari/lib/shaders-core/settings.ts"
-        },
-        {
-          "path": "registry/virtari/virtari-shaders-core/shaders/aurora.ts",
-          "type": "registry:file",
-          "target": "~/src/virtari/lib/shaders-core/shaders/aurora.ts"
-        },
-        {
-          "path": "registry/virtari/virtari-shaders-core/shaders/contour.ts",
-          "type": "registry:file",
-          "target": "~/src/virtari/lib/shaders-core/shaders/contour.ts"
-        },
-        {
-          "path": "registry/virtari/virtari-shaders-core/shaders/dots.ts",
-          "type": "registry:file",
-          "target": "~/src/virtari/lib/shaders-core/shaders/dots.ts"
-        },
-        {
-          "path": "registry/virtari/virtari-shaders-core/shaders/film.ts",
-          "type": "registry:file",
-          "target": "~/src/virtari/lib/shaders-core/shaders/film.ts"
-        },
-        {
-          "path": "registry/virtari/virtari-shaders-core/shaders/fluted.ts",
-          "type": "registry:file",
-          "target": "~/src/virtari/lib/shaders-core/shaders/fluted.ts"
-        },
-        {
-          "path": "registry/virtari/virtari-shaders-core/shaders/gel.ts",
-          "type": "registry:file",
-          "target": "~/src/virtari/lib/shaders-core/shaders/gel.ts"
-        },
-        {
-          "path": "registry/virtari/virtari-shaders-core/shaders/halo.ts",
-          "type": "registry:file",
-          "target": "~/src/virtari/lib/shaders-core/shaders/halo.ts"
-        },
-        {
-          "path": "registry/virtari/virtari-shaders-core/shaders/index.ts",
-          "type": "registry:file",
-          "target": "~/src/virtari/lib/shaders-core/shaders/index.ts"
-        },
-        {
-          "path": "registry/virtari/virtari-shaders-core/shaders/liquid.ts",
-          "type": "registry:file",
-          "target": "~/src/virtari/lib/shaders-core/shaders/liquid.ts"
-        },
-        {
-          "path": "registry/virtari/virtari-shaders-core/shaders/mesh.ts",
-          "type": "registry:file",
-          "target": "~/src/virtari/lib/shaders-core/shaders/mesh.ts"
-        },
-        {
-          "path": "registry/virtari/virtari-shaders-core/shaders/silk.ts",
-          "type": "registry:file",
-          "target": "~/src/virtari/lib/shaders-core/shaders/silk.ts"
-        },
-        {
-          "path": "registry/virtari/virtari-shaders-core/shaders/smoke.ts",
-          "type": "registry:file",
-          "target": "~/src/virtari/lib/shaders-core/shaders/smoke.ts"
-        },
-        {
-          "path": "registry/virtari/virtari-shaders-core/shaders/wake.ts",
-          "type": "registry:file",
-          "target": "~/src/virtari/lib/shaders-core/shaders/wake.ts"
         },
         {
           "path": "registry/virtari/virtari-shaders-core/types.ts",
@@ -8377,6 +9131,7 @@ Read [source-registry.md](../../virtari-design-system/references/source-registry
         "itstheilya/virtari-ui/dropdown-menu#cli-v0.2.0",
         "itstheilya/virtari-ui/editor#cli-v0.2.0",
         "itstheilya/virtari-ui/empty-state#cli-v0.2.0",
+        "itstheilya/virtari-ui/error-page#cli-v0.2.0",
         "itstheilya/virtari-ui/fieldset#cli-v0.2.0",
         "itstheilya/virtari-ui/file-upload#cli-v0.2.0",
         "itstheilya/virtari-ui/flag#cli-v0.2.0",
@@ -8402,6 +9157,7 @@ Read [source-registry.md](../../virtari-design-system/references/source-registry
         "itstheilya/virtari-ui/select#cli-v0.2.0",
         "itstheilya/virtari-ui/separator#cli-v0.2.0",
         "itstheilya/virtari-ui/shaders#cli-v0.2.0",
+        "itstheilya/virtari-ui/shaders-all#cli-v0.2.0",
         "itstheilya/virtari-ui/sidebar#cli-v0.2.0",
         "itstheilya/virtari-ui/skeleton#cli-v0.2.0",
         "itstheilya/virtari-ui/slider#cli-v0.2.0",
