@@ -1579,6 +1579,7 @@ export function DataTableSearchField({
   wrapperClassName,
   placeholder = "Search",
   "aria-label": ariaLabel = "Search table",
+  style,
   ...props
 }: DataTableSearchFieldProps);
 ```

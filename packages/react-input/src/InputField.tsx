@@ -44,6 +44,8 @@ export interface InputFieldProps
   clearable?: boolean;
   /** Accessible name of the clear button. Default: "Clear". */
   clearLabel?: string;
+  /** Inside the field before the text: an `InputIcon`. The text makes room for it. */
+  leftSection?: ReactNode;
   showStrengthMeter?: boolean;
   strengthFormatter?: (score: number, value: string) => ReactNode;
   afterControl?: ReactNode;
@@ -89,6 +91,7 @@ export const InputField = forwardRef<HTMLInputElement, InputFieldProps>(function
   revealable = false,
   clearable = false,
   clearLabel = "Clear",
+  leftSection,
   showStrengthMeter = false,
   strengthFormatter = defaultStrengthFormatter,
   afterControl,
@@ -210,6 +213,7 @@ export const InputField = forwardRef<HTMLInputElement, InputFieldProps>(function
         data-pw-anim={pwAnim ?? undefined}
         onAnimationEnd={() => setPwAnim(null)}
       >
+        {leftSection}
         <Input
           {...props}
           ref={mergedRef}
