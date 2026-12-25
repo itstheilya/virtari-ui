@@ -25,11 +25,10 @@
   }
 
   /* ── Dragging the selection ───────────────────────────────────────────────
-   * The page still scrolls up and down from the selected item; sideways is
+   * The page still scrolls up and down from the row; sideways is
    * the drag. Set only where the row itself has nothing to scroll. */
-  .vds-segmented-control
-    .vds-tabs-list[data-touch-drag]
-    .vds-tabs-trigger[data-state="checked"] {
+  .vds-segmented-control .vds-tabs-list[data-touch-drag],
+  .vds-segmented-control .vds-tabs-list[data-touch-drag] .vds-tabs-trigger {
     touch-action: pan-y;
   }
   .vds-segmented-control .vds-tabs-list[data-dragging] .vds-tabs-trigger {

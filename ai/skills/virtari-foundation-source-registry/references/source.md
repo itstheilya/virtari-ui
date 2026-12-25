@@ -7114,6 +7114,11 @@ Read [source-registry.md](../../virtari-design-system/references/source-registry
           "target": "~/src/virtari/components/theme-switch/index.ts"
         },
         {
+          "path": "registry/virtari/theme-switch/liquid.tsx",
+          "type": "registry:file",
+          "target": "~/src/virtari/components/theme-switch/liquid.tsx"
+        },
+        {
           "path": "registry/virtari/theme-switch/looks.tsx",
           "type": "registry:file",
           "target": "~/src/virtari/components/theme-switch/looks.tsx"
@@ -8528,6 +8533,11 @@ Read [source-registry.md](../../virtari-design-system/references/source-registry
           "path": "registry/virtari/surface-liquid-glass/react.ts",
           "type": "registry:file",
           "target": "~/src/virtari/surfaces/liquid-glass/react.ts"
+        },
+        {
+          "path": "registry/virtari/surface-liquid-glass/still.ts",
+          "type": "registry:file",
+          "target": "~/src/virtari/surfaces/liquid-glass/still.ts"
         }
       ],
       "docs": "The Virtari CLI adds \"../surfaces/liquid-glass/index.css\" to src/virtari/styles/index.css. With another CLI, add that import after the tokens. Then set data-surface-style=\"liquid-glass\" on the document root."

@@ -28,6 +28,8 @@ Use CSS entry points only if they appear in this map. Foundation CSS packages ex
 - `GlassLayerOptions` (type) from `@virtari-packages/surface-liquid-glass/effect`; source: `packages/surface-liquid-glass/src/effect.ts`.
 - `GlassMaterial` (type) from `@virtari-packages/surface-liquid-glass/effect`; source: `packages/surface-liquid-glass/src/effect.ts`.
 - `GlassOptics` (type) from `@virtari-packages/surface-liquid-glass/effect`; source: `packages/surface-liquid-glass/src/effect.ts`.
+- `LiquidGlassMode` (type) from `@virtari-packages/surface-liquid-glass/effect`; source: `packages/surface-liquid-glass/src/effect.ts`.
+- `LiquidGlassOptions` (type) from `@virtari-packages/surface-liquid-glass/effect`; source: `packages/surface-liquid-glass/src/effect.ts`.
 - `GlassLook` (type) from `@virtari-packages/surface-liquid-glass/effect`; source: `packages/surface-liquid-glass/src/effect.ts`.
 - `GlassSurface` (type) from `@virtari-packages/surface-liquid-glass/effect`; source: `packages/surface-liquid-glass/src/effect.ts`.
 - `enableLiquidGlass` (export) from `@virtari-packages/surface-liquid-glass/effect`; source: `packages/surface-liquid-glass/src/effect.ts`.
@@ -73,7 +75,7 @@ export function legibleCover(levels: GlassLevels, dark: boolean, tint?: readonly
 Source: `packages/surface-liquid-glass/src/effect.ts`
 
 ```tsx
-export function enableLiquidGlass(root?: Document | HTMLElement | null): () => void;
+export function enableLiquidGlass(root?: Document | HTMLElement | null, { mode = 'auto' }: LiquidGlassOptions = {}): () => void;
 ```
 
 Source: `packages/surface-liquid-glass/src/engine.ts`
@@ -361,6 +363,11 @@ export type GlassView = {
    */
   around?: 'moving' | 'changed'
   visible: boolean
+  /**
+   * Glass that is drawn once and then left: it answers a press and its own changes, but not the
+   * light of a pointer elsewhere, and while the page is hushed (see `hush`) it is not drawn at all.
+   */
+  rest?: boolean
   /** Advance springs; return true while anything still moves. */
   step: (dt: number, reducedMotion: boolean) => boolean
   /** The shape to draw, or null to clear. `refresh`: re-read sizes and colours. */
@@ -421,6 +428,13 @@ export type GlassEngine = {
   remove: (view: GlassView) => void
   /** A lens with a `face` or `refraction.tab` is coming: gets its program ready ahead of the first frame that needs it. */
   prepare: () => void
+  /**
+   * Draws one pixel with every program that is in use, so that a driver that finishes a program at
+   * its first draw does it now and not under the first touch. False while they still link: ask again.
+   */
+  rehearse: () => boolean
+  /** The page scrolls, or a finger is on it: glass at `rest` that is not itself pressed waits until this is false again. */
+  hush: (on: boolean) => void
   /** Schedule a frame (call after changing state the springs read). */
   wake: () => void
   /**
@@ -706,6 +720,8 @@ export type GlassLayerOptions = GlassLayerTuning & {
    * stop, so the glass keeps its rim and its shadow. A host that scrolls its own content is never opened.
    */
   open?: boolean
+  /** Drawn this far before it comes into view (an IntersectionObserver margin), so that a scroll meets it ready. */
+  ahead?: string
 }
 ```
 
@@ -805,13 +821,54 @@ export type GlassPart = {
   selector: string
   /** Read once when the glass is made. Null: this one keeps its CSS look. */
   options: (el: HTMLElement) => GlassLayerOptions | null
+  /** What it is as light glass (still.ts). Default `control`. */
+  still?: (el: HTMLElement) => StillGlass
 }
 ```
 
 Source: `packages/surface-liquid-glass/src/react.ts`
 
 ```tsx
-export function useLiquidGlass();
+export function useLiquidGlass({ mode = 'auto' }: LiquidGlassOptions = {});
+```
+
+Source: `packages/surface-liquid-glass/src/still.ts`
+
+```tsx
+export type LiquidGlassMode = 'auto' | 'liquid' | 'crystal'
+```
+
+Source: `packages/surface-liquid-glass/src/still.ts`
+
+```tsx
+export type LiquidGlassOptions = {
+  /** Default `auto`. `data-vds-liquid-mode` on the element with `data-surface-style`, or above it, goes first. */
+  mode?: LiquidGlassMode
+}
+```
+
+Source: `packages/surface-liquid-glass/src/still.ts`
+
+```tsx
+export type StillGlass = 'control' | 'tinted' | 'card' | 'bar' | 'pane'
+```
+
+Source: `packages/surface-liquid-glass/src/still.ts`
+
+```tsx
+export function resolveMode(root: Element, fallback: LiquidGlassMode = 'auto'): 'liquid' | 'crystal';
+```
+
+Source: `packages/surface-liquid-glass/src/still.ts`
+
+```tsx
+export function markStill(el: HTMLElement, kind: StillGlass, options: GlassLayerOptions);
+```
+
+Source: `packages/surface-liquid-glass/src/still.ts`
+
+```tsx
+export function unmarkStill(el: HTMLElement);
 ```
 
 ## Source files
@@ -826,4 +883,5 @@ export function useLiquidGlass();
 - `packages/surface-liquid-glass/src/page-picture.ts`
 - `packages/surface-liquid-glass/src/parts.ts`
 - `packages/surface-liquid-glass/src/react.ts`
+- `packages/surface-liquid-glass/src/still.ts`
 - `packages/surface-liquid-glass/package.json`

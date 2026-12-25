@@ -79,7 +79,7 @@ One row per package. Read the package skill for exact exports and props.
 | `virtari-react-switch` | `Switch` | Binary switch with primitive form semantics and optional drag interaction. |
 | `virtari-react-tag-input` | `TagInput`, `TagRejection` | Controlled tag-list entry with chips, delimiters and repeated form values. |
 | `virtari-react-textarea` | `Textarea`, `TextareaField` | Native multiline text input and a labeled field wrapper with linked metadata. |
-| `virtari-react-theme-switch` | `ThemeSwitch`, `ThemeSwitchLook`, `ThemePreference`, `VirtariTheme` | Eight animated light and dark switches, and page transitions that bring the new theme in behind a wave. |
+| `virtari-react-theme-switch` | `ThemeSwitch`, `ThemeSwitchLook`, `ThemeSwitchWords`, `ThemeTransitionPlayer`, `ThemePreference`, `VirtariTheme` | Eight animated light and dark switches, and page transitions that bring the new theme in behind a wave. |
 | `virtari-react-toggle` | `Toggle` | A persistent pressed-state action button. |
 
 ## foundation

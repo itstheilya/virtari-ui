@@ -21,6 +21,7 @@ import { SiteThemeContext } from "../siteTheme";
 
 const LOOKS: { look: ThemeSwitchLook; name: string; effect: ThemeTransitionEffect }[] = [
   { look: "sky", name: "Sky", effect: "water" },
+  { look: "liquid", name: "Liquid", effect: "droplet" },
   { look: "dial", name: "Dial", effect: "blinds" },
   { look: "pill", name: "Pill", effect: "circle" },
   { look: "morph", name: "Morph", effect: "ripple" },
@@ -49,7 +50,7 @@ export function ThemeSwitchPage() {
 
   return (
     <>
-      <Section title="Looks" description="Eight drawings of the same switch. Each one here also shows a page transition.">
+      <Section title="Looks" description="Nine drawings of the same switch. Each one here also shows a page transition.">
         <Grid gap="md">
           {LOOKS.map(({ look, name, effect }) => (
             <Card key={look}>
