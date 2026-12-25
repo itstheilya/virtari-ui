@@ -1,8 +1,9 @@
 /** @jest-environment react-native-skia/jestEnv.js */
-import type { SkImage } from "react-native-skia";
+import { FilterMode, MipmapMode, Skia, TileMode, type SkImage } from "react-native-skia";
 import { act, render, screen } from "@virtari-packages/native-test";
 import { Text } from "react-native";
 import { dripRuns, outline, type MovingEffect, type Side } from "../src/geometry";
+import { refraction, sideIndex } from "../src/refraction";
 import { ThemeTransition, useThemeTransition, type StartThemeTransition } from "../src";
 
 const mockPhoto = jest.fn(async (): Promise<SkImage> => { throw new Error("No view to photograph"); });
@@ -11,7 +12,7 @@ jest.mock("react-native-skia", () => ({
   makeImageFromView: () => mockPhoto(),
 }));
 
-const effects: MovingEffect[] = ["wave", "drip", "ripple", "circle", "blinds"];
+const effects: MovingEffect[] = ["wave", "drip", "ripple", "circle", "blinds", "water", "droplet"];
 const sides: Side[] = ["top", "bottom", "left", "right"];
 const width = 390, height = 844;
 
@@ -49,4 +50,22 @@ test("the picture goes on top first, then the theme changes, then the picture op
   await act(async () => { await start(() => { steps.push("theme"); expect(dispose).not.toHaveBeenCalled(); }); await new Promise((done) => setTimeout(done, 100)); });
   expect(steps).toEqual(["picture", "theme"]);
   expect(dispose).toHaveBeenCalledTimes(1);
+});
+
+test.each([["water", "top"], ["water", "bottom"], ["water", "left"], ["water", "right"], ["droplet", "top"]] as const)("the %s shader from the %s keeps the picture ahead of the edge and drops it behind", (effect, side) => {
+  const shader = refraction()!;
+  expect(shader).toBeTruthy();
+  const paper = Skia.Surface.Make(width, height)!;
+  paper.getCanvas().drawColor(Skia.Color("white"));
+  const picture = paper.makeImageSnapshot().makeShaderOptions(TileMode.Clamp, TileMode.Clamp, FilterMode.Linear, MipmapMode.None);
+  const alphaAt = (progress: number) => {
+    const surface = Skia.Surface.Make(width, height)!, paint = Skia.Paint();
+    paint.setShader(shader.makeShaderWithChildren([width, height, 0, 0, progress, sideIndex(effect, side)], [picture]));
+    surface.getCanvas().drawPaint(paint);
+    const pixels = surface.makeImageSnapshot().readPixels()!;
+    return [[2, 2], [width - 3, height - 3], [width / 2, height / 2]].map(([x, y]) => pixels[(Math.round(y!) * width + Math.round(x!)) * 4 + 3]);
+  };
+  expect(alphaAt(0)).toEqual([255, 255, 255]);
+  expect(alphaAt(1)).toEqual([0, 0, 0]);
+  expect(new Set(alphaAt(0.5)).size).toBeGreaterThan(1);
 });

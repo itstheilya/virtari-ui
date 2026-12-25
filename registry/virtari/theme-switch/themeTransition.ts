@@ -1,14 +1,17 @@
 import { flushSync } from "react-dom";
 import { prefersReducedMotion } from "../../lib/utils";
 import { blinds, circle, ripple, sweep, type Side } from "./geometry";
+import { LENS, addLens, canRefract, droplet, water } from "./refraction";
 
-export type ThemeTransitionEffect = "wave" | "drip" | "ripple" | "circle" | "blinds" | "fade" | "none";
+export type ThemeTransitionEffect = "wave" | "drip" | "ripple" | "circle" | "blinds" | "water" | "droplet" | "fade" | "none";
 export type ThemeTransitionSide = "top" | "bottom" | "start" | "end";
 
 export interface ThemeTransitionOptions {
   /**
    * `wave` and `drip` cross the page from one side, `blinds` opens slats from one
-   * side, `ripple` and `circle` grow from `origin`. Default `wave`.
+   * side, `ripple` and `circle` grow from `origin`. `water` and `droplet` are those
+   * two with the page bent by the edge, as through water: they need Chromium, and
+   * are `wave` and `ripple` elsewhere. Default `wave`.
    */
   effect?: ThemeTransitionEffect;
   /** Where `wave`, `drip` and `blinds` begin. Default `top`. */
@@ -21,7 +24,7 @@ export interface ThemeTransitionOptions {
   crest?: string | false;
 }
 
-const DURATION = { wave: 950, drip: 1000, ripple: 850, circle: 550, blinds: 700, fade: 250 };
+const DURATION = { wave: 950, drip: 1000, ripple: 850, circle: 550, blinds: 700, water: 1200, droplet: 1100, fade: 250 };
 const RIBBON = { wave: 26, drip: 14, ripple: 16 };
 const EASE = "cubic-bezier(0.45, 0.05, 0.35, 1)";
 
@@ -39,7 +42,7 @@ const STILL = `:root, :root *${REST}, :root *${REST}::before, :root *${REST}::af
    application gives to its own elements would lift them out of the page. */
 const named = (name: string) => `
 :root { view-transition-name: ${name} !important; }
-:root * { view-transition-name: none !important; }
+:root *:not([style*="${LENS}"]) { view-transition-name: none !important; }
 ::view-transition { pointer-events: none; }
 ::view-transition-group(${OLD}), ${GROUP}, ::view-transition-old(${OLD}), ${PAGE} { animation: none; mix-blend-mode: normal; }`;
 
@@ -71,7 +74,9 @@ function sideOf(from: ThemeTransitionSide): Side {
  * or with reduced motion, the theme changes in one step. Resolves when done.
  */
 export async function startThemeTransition(update: () => void, options: ThemeTransitionOptions = {}): Promise<void> {
-  const { effect = "wave", from = "top", origin, crest = "var(--vds-color-primary-solid)" } = options;
+  const { from = "top", origin, crest = "var(--vds-color-primary-solid)" } = options;
+  let { effect = "wave" } = options;
+  if ((effect === "water" || effect === "droplet") && !canRefract()) effect = effect === "water" ? "wave" : "ripple";
   const apply = () => flushSync(update);
   if (typeof document === "undefined") return update();
 
@@ -82,31 +87,35 @@ export async function startThemeTransition(update: () => void, options: ThemeTra
     return;
   }
 
+  const moving = effect;
   // Measured now, because the update may move the control.
   const point = centerOf(origin, innerWidth, innerHeight);
   sheet.replaceSync(named(OLD));
+  const added: Element[] = [];
   const transition = document.startViewTransition(() => {
     sheet.replaceSync(named(NEW) + STILL);
+    if (moving === "water" || moving === "droplet") added.push(addLens());
     apply();
   });
 
   let running: Animation[] = [];
   try {
     await transition.ready;
-    running = play(effect, sideOf(from), point, options.duration ?? DURATION[effect], crest, sheet);
+    running = play(moving, sideOf(from), point, options.duration ?? DURATION[moving], crest, sheet, added);
   } catch {
     // Skipped, by a newer transition or by the browser. The theme has changed all the same.
   }
   try { await transition.finished; } finally {
     // A finished animation would hold its last frame and apply it to the next transition too.
     running.forEach((each) => each.cancel());
+    added.forEach((each) => each.remove());
     drop();
   }
 }
 
 function play(
   effect: Exclude<ThemeTransitionEffect, "none">, side: Side, { x, y }: { x: number; y: number },
-  duration: number, crest: string | false, sheet: CSSStyleSheet,
+  duration: number, crest: string | false, sheet: CSSStyleSheet, added: Element[],
 ): Animation[] {
   const root = document.documentElement;
   const box = getComputedStyle(root, GROUP);
@@ -122,6 +131,20 @@ function play(
     const px = ([a, b]: readonly [number, number], sign = 1) => `${a * sign}px ${b * sign}px`;
     // The box carries the outline across, and the page inside moves back by as much, so it stands still.
     return [animate(GROUP, { translate: [px(from), px(to)] }), animate(PAGE, { translate: [px(from, -1), px(to, -1)] })];
+  }
+  if (effect === "water" || effect === "droplet") {
+    const { svg, css, lens, clip, frame } = effect === "water" ? water(side, width, height) : droplet(x, y, width, height);
+    added.push(svg);
+    sheet.replaceSync(named(NEW) + css);
+    // The edge and the layer that bends it move at one speed, so they stay together.
+    const edge = animate(GROUP, { clipPath: clip }, "linear");
+    const follow = () => {
+      if (!frame || !svg.isConnected) return;
+      frame(edge.effect?.getComputedTiming().progress ?? 1);
+      requestAnimationFrame(follow);
+    };
+    follow();
+    return [edge, animate(`::view-transition-group(${LENS})`, lens, "linear")];
   }
   sheet.replaceSync(named(NEW) + (effect === "ripple" ? ribbon : ""));
   if (effect === "ripple") {

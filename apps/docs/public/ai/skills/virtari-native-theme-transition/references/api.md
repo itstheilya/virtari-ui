@@ -48,7 +48,7 @@ export type Side = "top" | "bottom" | "left" | "right";
 Source: `native/packages/native-theme-transition/src/geometry.ts`
 
 ```tsx
-export type MovingEffect = "wave" | "drip" | "ripple" | "circle" | "blinds";
+export type MovingEffect = "wave" | "drip" | "ripple" | "circle" | "blinds" | "water" | "droplet";
 ```
 
 Source: `native/packages/native-theme-transition/src/geometry.ts`
@@ -92,7 +92,7 @@ export function ThemeTransition({ children }: ThemeTransitionProps);
 Source: `native/packages/native-theme-transition/src/types.ts`
 
 ```tsx
-export type ThemeTransitionEffect = "wave" | "drip" | "ripple" | "circle" | "blinds" | "fade" | "none";
+export type ThemeTransitionEffect = "wave" | "drip" | "ripple" | "circle" | "blinds" | "water" | "droplet" | "fade" | "none";
 ```
 
 Source: `native/packages/native-theme-transition/src/types.ts`
@@ -107,7 +107,8 @@ Source: `native/packages/native-theme-transition/src/types.ts`
 export interface ThemeTransitionOptions {
   /**
    * `wave` and `drip` cross the screen from one side, `blinds` opens slats from one
-   * side, `ripple` and `circle` grow from `origin`. Default `wave`.
+   * side, `ripple` and `circle` grow from `origin`. `water` and `droplet` are a
+   * shader: the old theme is seen through moving water, which bends it. Default `wave`.
    */
   effect?: ThemeTransitionEffect;
   /** Where `wave`, `drip` and `blinds` begin. Default `top`. */
@@ -142,6 +143,7 @@ export interface ThemeTransitionProps {
 - `native/packages/native-theme-transition/src/context.ts`
 - `native/packages/native-theme-transition/src/geometry.ts`
 - `native/packages/native-theme-transition/src/index.ts`
+- `native/packages/native-theme-transition/src/refraction.ts`
 - `native/packages/native-theme-transition/src/ThemeTransition.tsx`
 - `native/packages/native-theme-transition/src/ThemeTransition.web.tsx`
 - `native/packages/native-theme-transition/src/types.ts`

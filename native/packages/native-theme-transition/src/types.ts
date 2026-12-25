@@ -2,13 +2,14 @@ import type { ReactNode, RefObject } from "react";
 import type { StyleProp, ViewStyle } from "react-native";
 import type { ViewRef } from "@virtari-packages/native-utils";
 
-export type ThemeTransitionEffect = "wave" | "drip" | "ripple" | "circle" | "blinds" | "fade" | "none";
+export type ThemeTransitionEffect = "wave" | "drip" | "ripple" | "circle" | "blinds" | "water" | "droplet" | "fade" | "none";
 export type ThemeTransitionSide = "top" | "bottom" | "start" | "end";
 
 export interface ThemeTransitionOptions {
   /**
    * `wave` and `drip` cross the screen from one side, `blinds` opens slats from one
-   * side, `ripple` and `circle` grow from `origin`. Default `wave`.
+   * side, `ripple` and `circle` grow from `origin`. `water` and `droplet` are a
+   * shader: the old theme is seen through moving water, which bends it. Default `wave`.
    */
   effect?: ThemeTransitionEffect;
   /** Where `wave`, `drip` and `blinds` begin. Default `top`. */

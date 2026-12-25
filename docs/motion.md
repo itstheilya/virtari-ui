@@ -55,7 +55,7 @@ The indicator of Tabs, SegmentedControl and BottomNav can be held and dragged. I
 
 ## Changing the theme
 
-`react-theme-switch` brings a new theme in behind a moving edge. It is the one movement that covers the whole page, so it takes longer than the springs above: 550 ms for a circle, 700 to 1000 ms for the others. The page takes no part in it and stays usable: clicks pass through, and a second press turns the change around. `wave` and `drip` move a fixed outline with `translate` and move the page inside back by as much, so they run without the main thread. React Native has the same effects in `native-theme-transition`.
+`react-theme-switch` brings a new theme in behind a moving edge. It is the one movement that covers the whole page, so it takes longer than the springs above: 550 ms for a circle, 700 to 1000 ms for the others. The page takes no part in it and stays usable: clicks pass through, and a second press turns the change around. `wave` and `drip` move a fixed outline with `translate` and move the page inside back by as much, so they run without the main thread. `water` and `droplet` bend the page along the edge with a displacement filter behind a layer that travels with it. Only Chromium can do that, so other browsers show `wave` and `ripple`. React Native has the same effects in `native-theme-transition`.
 
 ## Light bending at glass edges
 

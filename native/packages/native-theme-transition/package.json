@@ -1,7 +1,7 @@
 {
   "name": "@virtari-packages/native-theme-transition",
   "version": "0.1.0",
-  "description": "Changes the theme of the whole app behind a wave, dripping paint, a ripple, a circle or blinds, drawn with Skia.",
+  "description": "Changes the theme of the whole app behind a wave, dripping paint, a ripple, a circle or blinds, or through water that bends the screen, drawn with Skia.",
   "license": "MIT",
   "author": "Virtari",
   "homepage": "https://github.com/itstheilya/virtari-ui/tree/main/native/packages/native-theme-transition#readme",

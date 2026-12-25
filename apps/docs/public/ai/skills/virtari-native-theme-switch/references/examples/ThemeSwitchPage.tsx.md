@@ -13,13 +13,13 @@ import { AppThemeContext } from "../appTheme";
 import { Demo, DemoRow } from "../Demo";
 
 const LOOKS: { look: ThemeSwitchLook; name: string; effect: ThemeTransitionEffect }[] = [
-  { look: "sky", name: "Sky", effect: "wave" },
+  { look: "sky", name: "Sky", effect: "water" },
   { look: "dial", name: "Dial", effect: "blinds" },
   { look: "pill", name: "Pill", effect: "circle" },
   { look: "morph", name: "Morph", effect: "ripple" },
   { look: "eclipse", name: "Eclipse", effect: "circle" },
   { look: "horizon", name: "Horizon", effect: "wave" },
-  { look: "bulb", name: "Bulb", effect: "ripple" },
+  { look: "bulb", name: "Bulb", effect: "droplet" },
   { look: "coin", name: "Coin", effect: "drip" },
 ];
 

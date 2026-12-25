@@ -1,6 +1,6 @@
 ---
 name: virtari-native-theme-transition
-description: "Use when building, reviewing, or troubleshooting @virtari-packages/native-theme-transition in a React Native or Expo app. Changes the theme of the whole app behind a wave, dripping paint, a ripple, a circle or blinds, drawn with Skia."
+description: "Use when building, reviewing, or troubleshooting @virtari-packages/native-theme-transition in a React Native or Expo app. Changes the theme of the whole app behind a wave, dripping paint, a ripple, a circle or blinds, or through water that bends the screen, drawn with Skia."
 ---
 
 # @virtari-packages/native-theme-transition
@@ -20,6 +20,7 @@ React Native package of Virtari Native (snapshot 0.1.0). It has no web twin; the
 - Put ThemeTransition around the whole app, outside VirtariProvider, so its picture also holds dialogs and the background.
 - Call useThemeTransition inside VirtariProvider. It returns a function that takes the update: start(() => setTheme("dark"), { effect: "wave" }). Options given to the hook are the defaults.
 - wave, drip and blinds start at one side, set with from: top, bottom, start or end. ripple and circle grow from origin, a ref to a view or a point in the window. ThemeSwitch passes itself as the origin.
+- water and droplet are a shader. The old theme is seen through a swell of water from one side, or a ring from origin, that bends it and splits its colors. The new theme behind the water is the live app and is not bent.
 - crest is the ribbon of color ahead of wave, drip and ripple. It defaults to the primary color. Pass false to leave it out.
 - Reduced motion, from the device or from motion="reduced" on the provider, changes the theme in one step. So does effect="none".
 - It needs react-native-skia, react-native-reanimated and react-native-worklets. An app without Skia can use ThemeSwitch alone.

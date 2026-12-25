@@ -234,7 +234,7 @@
       "guidance": [
         "Control ThemeSwitch with checked and onCheckedChange. checked means dark. useTheme supplies both: const { dark, setPreference } = useTheme(); <ThemeSwitch checked={dark} onCheckedChange={(next) => setPreference(next ? \"dark\" : \"light\")} />.",
         "Pick a look: sky, pill and dial are tracks; morph, eclipse, horizon, bulb and coin are icon buttons for a header. Sizes are sm, md and lg.",
-        "effect sets how the page changes. wave and drip cross it from one side, blinds opens slats, ripple and circle grow from the switch, fade blends, none changes in one step. transition takes from, origin, duration and crest, the ribbon of color ahead of wave, drip and ripple.",
+        "effect sets how the page changes. wave and drip cross it from one side, blinds opens slats, ripple and circle grow from the switch, fade blends, none changes in one step. water and droplet bend the page along the edge like light through water, with colored fringes: water crosses from one side and droplet spreads from the switch. transition takes from, origin, duration and crest, the ribbon of color ahead of wave, drip and ripple.",
         "startThemeTransition(update, options) runs the same transition from any control, such as a SegmentedControl with light, system and dark.",
         "useTheme saves the choice in localStorage, follows the system until there is one, keeps other tabs in step and sets data-theme on the root element. Put themeScript() inline in the document head so the saved theme is there before the first paint.",
         "wave and drip only move layers, so they stay smooth while the main thread is busy. Prefer them on heavy pages."
@@ -243,6 +243,7 @@
         "Set the theme inside onCheckedChange or the update callback, synchronously. A theme set later, for example after a request, is not part of the transition.",
         "Do not add a color transition to the whole page. The package turns component color transitions off for the moment of the change.",
         "aria-label defaults to \"Dark mode\". Translate it, and keep it the same in both states.",
+        "water and droplet bend the page only in Chromium browsers. Elsewhere water is wave and droplet is ripple. droplet is placed by script on every frame and filters the whole viewport, so prefer water on heavy pages and on phones.",
         "Without view transitions, with reduced motion or with data-vds-no-micro on the root element, the theme changes in one step. Elements with their own view-transition-name lose it while a theme transition runs."
       ],
       "related": ["react-switch", "react-segmented-control", "tokens"]

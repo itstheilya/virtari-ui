@@ -1,12 +1,12 @@
 import { Skia, type SkPathBuilder } from "react-native-skia";
 
 export type Side = "top" | "bottom" | "left" | "right";
-export type MovingEffect = "wave" | "drip" | "ripple" | "circle" | "blinds";
+export type MovingEffect = "wave" | "drip" | "ripple" | "circle" | "blinds" | "water" | "droplet";
 
 /** Milliseconds for each effect, as on the web. */
-export const DURATION = { wave: 950, drip: 1000, ripple: 850, circle: 550, blinds: 700, fade: 250 } as const;
+export const DURATION = { wave: 950, drip: 1000, ripple: 850, circle: 550, blinds: 700, water: 1200, droplet: 1100, fade: 250 } as const;
 /** Width of the ribbon of color ahead of the new theme. */
-export const RIBBON = { wave: 20, drip: 12, ripple: 14, circle: 0, blinds: 0 } as const;
+export const RIBBON = { wave: 20, drip: 12, ripple: 14, circle: 0, blinds: 0, water: 0, droplet: 0 } as const;
 export const EASE = [0.45, 0.05, 0.35, 1] as const;
 
 export interface Scene {
@@ -39,7 +39,9 @@ export function dripRuns(length: number): [start: number, width: number, reach: 
 export function outline(scene: Scene, runs: readonly (readonly [number, number, number])[], progress: number, behind: number) {
   "worklet";
   const path = Skia.PathBuilder.Make();
-  const { effect, side, width, height, x, y } = scene;
+  const { side, width, height, x, y } = scene;
+  // Without the shader, water is a wave and a droplet is a ripple.
+  const effect = scene.effect === "water" ? "wave" : scene.effect === "droplet" ? "ripple" : scene.effect;
   const ribbon = RIBBON[effect];
 
   if (effect === "circle" || effect === "ripple") {

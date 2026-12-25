@@ -3509,7 +3509,7 @@
       "name": "theme-transition",
       "type": "registry:ui",
       "title": "Theme Transition",
-      "description": "Changes the theme of the whole app behind a wave, dripping paint, a ripple, a circle or blinds, drawn with Skia.",
+      "description": "Changes the theme of the whole app behind a wave, dripping paint, a ripple, a circle or blinds, or through water that bends the screen, drawn with Skia.",
       "registryDependencies": [
         "@virtari-native/virtari-core",
         "@virtari-native/virtari-license",
@@ -3547,6 +3547,11 @@
           "path": "registry/virtari/theme-transition/index.ts",
           "type": "registry:file",
           "target": "~/src/virtari/components/theme-transition/index.ts"
+        },
+        {
+          "path": "registry/virtari/theme-transition/refraction.ts",
+          "type": "registry:file",
+          "target": "~/src/virtari/components/theme-transition/refraction.ts"
         },
         {
           "path": "registry/virtari/theme-transition/types.ts",

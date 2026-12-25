@@ -199,7 +199,7 @@ Set `surfaceStyle` once on the provider. Components and `Surface` draw the mode;
 - `virtari-native-text`: Text and Heading with the Virtari type scale, tones and direction-aware alignment.
 - `virtari-native-textarea`: Multi-line text field that grows with its text between minRows and maxRows.
 - `virtari-native-theme-switch`: Eight animated switches between the light and the dark theme, with the same drawings as on the web.
-- `virtari-native-theme-transition`: Changes the theme of the whole app behind a wave, dripping paint, a ripple, a circle or blinds, drawn with Skia.
+- `virtari-native-theme-transition`: Changes the theme of the whole app behind a wave, dripping paint, a ripple, a circle or blinds, or through water that bends the screen, drawn with Skia.
 - `virtari-native-timeline`: Events in order along a line, vertical or horizontal, with status marks, cards, badges and times.
 - `virtari-native-toast`: Short messages above the app that can be swiped away, stacked, updated by a promise and answered with an action.
 - `virtari-native-toggle`: A button that stays pressed, such as Bold or Favorite.

@@ -1,11 +1,12 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { StyleSheet, View } from "react-native";
 import { Easing, ReduceMotion, cancelAnimation, useDerivedValue, useSharedValue, withTiming, type SharedValue } from "react-native-reanimated";
-import { Canvas, Group, Image, Path, makeImageFromView, type SkImage } from "react-native-skia";
+import { Canvas, Fill, Group, Image, ImageShader, Path, Shader, makeImageFromView, type SkImage, type SkRuntimeEffect } from "react-native-skia";
 import { scheduleOnRN } from "react-native-worklets";
 import type { ViewRef } from "../../lib/utils";
 import { ThemeTransitionContext, type Resolved } from "./context";
 import { DURATION, EASE, dripRuns, outline, type MovingEffect, type Scene } from "./geometry";
+import { refraction, sideIndex } from "./refraction";
 import type { ThemeTransitionProps } from "./types";
 
 interface Shot { image: SkImage; width: number; height: number; scene: Scene | null; crest: string | false; duration: number; end: () => void }
@@ -104,7 +105,21 @@ function Picture({ shot, progress }: { shot: Shot; progress: SharedValue<number>
   const { image, width, height, scene } = shot;
   const picture = <Image image={image} x={0} y={0} width={width} height={height} fit="fill" />;
   const opacity = useDerivedValue(() => 1 - progress.value);
+  const water = scene && (scene.effect === "water" || scene.effect === "droplet") ? refraction() : null;
+  if (scene && water) return <Refracted source={water} shot={shot} scene={scene} progress={progress} />;
   return scene ? <Opening scene={scene} crest={shot.crest} progress={progress}>{picture}</Opening> : <Group opacity={opacity}>{picture}</Group>;
+}
+
+function Refracted({ source, shot, scene, progress }: { source: SkRuntimeEffect; shot: Shot; scene: Scene; progress: SharedValue<number> }) {
+  const { width, height } = shot, side = sideIndex(scene.effect as "water" | "droplet", scene.side);
+  const uniforms = useDerivedValue(() => ({ size: [width, height], origin: [scene.x, scene.y], progress: progress.value, side }));
+  return (
+    <Fill>
+      <Shader source={source} uniforms={uniforms}>
+        <ImageShader image={shot.image} fit="fill" rect={{ x: 0, y: 0, width, height }} />
+      </Shader>
+    </Fill>
+  );
 }
 
 function Opening({ scene, crest, progress, children }: { scene: Scene; crest: string | false; progress: SharedValue<number>; children: React.ReactNode }) {

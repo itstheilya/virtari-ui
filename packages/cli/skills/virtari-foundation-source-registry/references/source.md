@@ -6908,6 +6908,11 @@ publishing with OIDC.
           "target": "~/src/virtari/components/theme-switch/looks.tsx"
         },
         {
+          "path": "registry/virtari/theme-switch/refraction.ts",
+          "type": "registry:file",
+          "target": "~/src/virtari/components/theme-switch/refraction.ts"
+        },
+        {
           "path": "registry/virtari/theme-switch/ThemeSwitch.css",
           "type": "registry:file",
           "target": "~/src/virtari/components/theme-switch/ThemeSwitch.css"

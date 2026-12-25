@@ -168,7 +168,7 @@ These paths are relative to the installed skill bundle root. Load the focused sk
 - `virtari-native-text/SKILL.md` — Text and Heading with the Virtari type scale, tones and direction-aware alignment.
 - `virtari-native-textarea/SKILL.md` — Multi-line text field that grows with its text between minRows and maxRows.
 - `virtari-native-theme-switch/SKILL.md` — Eight animated switches between the light and the dark theme, with the same drawings as on the web.
-- `virtari-native-theme-transition/SKILL.md` — Changes the theme of the whole app behind a wave, dripping paint, a ripple, a circle or blinds, drawn with Skia.
+- `virtari-native-theme-transition/SKILL.md` — Changes the theme of the whole app behind a wave, dripping paint, a ripple, a circle or blinds, or through water that bends the screen, drawn with Skia.
 - `virtari-native-timeline/SKILL.md` — Events in order along a line, vertical or horizontal, with status marks, cards, badges and times.
 - `virtari-native-toast/SKILL.md` — Short messages above the app that can be swiped away, stacked, updated by a promise and answered with an action.
 - `virtari-native-toggle/SKILL.md` — A button that stays pressed, such as Bold or Favorite.

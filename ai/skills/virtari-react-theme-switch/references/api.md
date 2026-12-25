@@ -86,6 +86,45 @@ Source: `packages/react-theme-switch/src/looks.tsx`
 export type ThemeSwitchLook = "sky" | "pill" | "dial" | "morph" | "eclipse" | "horizon" | "bulb" | "coin";
 ```
 
+Source: `packages/react-theme-switch/src/refraction.ts`
+
+```tsx
+export function canRefract(): boolean;
+```
+
+Source: `packages/react-theme-switch/src/refraction.ts`
+
+```tsx
+export function addLens(): HTMLElement;
+```
+
+Source: `packages/react-theme-switch/src/refraction.ts`
+
+```tsx
+export interface Refraction {
+  svg: SVGSVGElement;
+  /** Rules for the layer. */
+  css: string;
+  lens: PropertyIndexedKeyframes;
+  /** Outline of the new theme, which stays in the middle of the layer. */
+  clip: string[];
+  /** For a layer that cannot simply be moved: called on every frame with the progress, 0 to 1. */
+  frame?: (progress: number) => void;
+}
+```
+
+Source: `packages/react-theme-switch/src/refraction.ts`
+
+```tsx
+export function water(side: Side, width: number, height: number): Refraction;
+```
+
+Source: `packages/react-theme-switch/src/refraction.ts`
+
+```tsx
+export function droplet(x: number, y: number, width: number, height: number): Refraction;
+```
+
 Source: `packages/react-theme-switch/src/ThemeSwitch.tsx`
 
 ```tsx
@@ -124,7 +163,7 @@ export function ThemeSwitch({
 Source: `packages/react-theme-switch/src/themeTransition.ts`
 
 ```tsx
-export type ThemeTransitionEffect = "wave" | "drip" | "ripple" | "circle" | "blinds" | "fade" | "none";
+export type ThemeTransitionEffect = "wave" | "drip" | "ripple" | "circle" | "blinds" | "water" | "droplet" | "fade" | "none";
 ```
 
 Source: `packages/react-theme-switch/src/themeTransition.ts`
@@ -139,7 +178,9 @@ Source: `packages/react-theme-switch/src/themeTransition.ts`
 export interface ThemeTransitionOptions {
   /**
    * `wave` and `drip` cross the page from one side, `blinds` opens slats from one
-   * side, `ripple` and `circle` grow from `origin`. Default `wave`.
+   * side, `ripple` and `circle` grow from `origin`. `water` and `droplet` are those
+   * two with the page bent by the edge, as through water: they need Chromium, and
+   * are `wave` and `ripple` elsewhere. Default `wave`.
    */
   effect?: ThemeTransitionEffect;
   /** Where `wave`, `drip` and `blinds` begin. Default `top`. */
@@ -201,6 +242,7 @@ export function themeScript({ storageKey = KEY, defaultPreference = "system", da
 - `packages/react-theme-switch/src/geometry.ts`
 - `packages/react-theme-switch/src/index.ts`
 - `packages/react-theme-switch/src/looks.tsx`
+- `packages/react-theme-switch/src/refraction.ts`
 - `packages/react-theme-switch/src/ThemeSwitch.css`
 - `packages/react-theme-switch/src/ThemeSwitch.tsx`
 - `packages/react-theme-switch/src/themeTransition.ts`

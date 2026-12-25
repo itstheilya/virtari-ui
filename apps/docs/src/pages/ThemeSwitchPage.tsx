@@ -15,13 +15,13 @@ import { Section, Row } from "../components";
 import { SiteThemeContext } from "../siteTheme";
 
 const LOOKS: { look: ThemeSwitchLook; name: string; effect: ThemeTransitionEffect }[] = [
-  { look: "sky", name: "Sky", effect: "wave" },
+  { look: "sky", name: "Sky", effect: "water" },
   { look: "dial", name: "Dial", effect: "blinds" },
   { look: "pill", name: "Pill", effect: "circle" },
   { look: "morph", name: "Morph", effect: "ripple" },
   { look: "eclipse", name: "Eclipse", effect: "circle" },
   { look: "horizon", name: "Horizon", effect: "wave" },
-  { look: "bulb", name: "Bulb", effect: "ripple" },
+  { look: "bulb", name: "Bulb", effect: "droplet" },
   { look: "coin", name: "Coin", effect: "drip" },
 ];
 
@@ -31,6 +31,8 @@ const EFFECTS: { effect: ThemeTransitionEffect; name: string }[] = [
   { effect: "ripple", name: "Ripple" },
   { effect: "circle", name: "Circle" },
   { effect: "blinds", name: "Blinds" },
+  { effect: "water", name: "Water" },
+  { effect: "droplet", name: "Droplet" },
   { effect: "fade", name: "Fade" },
 ];
 
@@ -55,7 +57,7 @@ export function ThemeSwitchPage() {
         </Grid>
       </Section>
 
-      <Section title="Page transitions" description="The new theme comes in behind a moving edge. Wave, Drip and Blinds start at one side. Ripple and Circle grow from the control.">
+      <Section title="Page transitions" description="The new theme comes in behind a moving edge. Wave, Drip and Blinds start at one side. Ripple and Circle grow from the control. Water and Droplet bend the page like light through water, in Chromium browsers.">
         <Row>
           <SegmentedControl aria-label="Side" value={from} onValueChange={(value) => setFrom(value as ThemeTransitionSide)}>
             {SIDES.map((side) => <SegmentedControlItem key={side} value={side}>{side[0].toUpperCase() + side.slice(1)}</SegmentedControlItem>)}
