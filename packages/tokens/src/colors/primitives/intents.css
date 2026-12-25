@@ -10,7 +10,7 @@
    *   warning  amber   h=85   caution (intentionally bright)
    *   danger   red     h=25   destructive / error
    *   info     cyan    h=210  informational
-   *   accent   orange  h=45   secondary CTA / highlight
+   *   accent   violet  h=300  secondary CTA / highlight
    *
    * Brand themes override these in packages/tokens/src/brands/*.css.
    */
@@ -93,19 +93,19 @@
     --vds-color-info-11: oklch(0.430 0.115 210);
     --vds-color-info-12: oklch(0.250 0.075 210);
 
-    /* ── Accent (orange) — light ── */
-    --vds-color-accent-1:  oklch(0.985 0.005 45);
-    --vds-color-accent-2:  oklch(0.970 0.015 45);
-    --vds-color-accent-3:  oklch(0.945 0.030 45);
-    --vds-color-accent-4:  oklch(0.915 0.055 45);
-    --vds-color-accent-5:  oklch(0.880 0.085 45);
-    --vds-color-accent-6:  oklch(0.830 0.115 45);
-    --vds-color-accent-7:  oklch(0.775 0.140 45);
-    --vds-color-accent-8:  oklch(0.720 0.160 45);
-    --vds-color-accent-9:  oklch(0.580 0.180 45);
-    --vds-color-accent-10: oklch(0.530 0.178 45);
-    --vds-color-accent-11: oklch(0.475 0.140 45);
-    --vds-color-accent-12: oklch(0.275 0.090 45);
+    /* ── Accent (violet) — light ── */
+    --vds-color-accent-1:  oklch(0.985 0.005 300);
+    --vds-color-accent-2:  oklch(0.970 0.015 300);
+    --vds-color-accent-3:  oklch(0.945 0.030 300);
+    --vds-color-accent-4:  oklch(0.915 0.045 300);
+    --vds-color-accent-5:  oklch(0.880 0.065 300);
+    --vds-color-accent-6:  oklch(0.830 0.095 300);
+    --vds-color-accent-7:  oklch(0.775 0.135 300);
+    --vds-color-accent-8:  oklch(0.720 0.160 300);
+    --vds-color-accent-9:  oklch(0.580 0.180 300);
+    --vds-color-accent-10: oklch(0.530 0.178 300);
+    --vds-color-accent-11: oklch(0.475 0.140 300);
+    --vds-color-accent-12: oklch(0.275 0.090 300);
   }
 
   /* Intent solids — dark mode */
@@ -182,18 +182,18 @@
     --vds-color-info-12: oklch(0.905 0.075 210);
 
     /* Accent */
-    --vds-color-accent-1:  oklch(0.185 0.020 45);
-    --vds-color-accent-2:  oklch(0.215 0.035 45);
-    --vds-color-accent-3:  oklch(0.245 0.060 45);
-    --vds-color-accent-4:  oklch(0.275 0.085 45);
-    --vds-color-accent-5:  oklch(0.315 0.110 45);
-    --vds-color-accent-6:  oklch(0.360 0.130 45);
-    --vds-color-accent-7:  oklch(0.420 0.150 45);
-    --vds-color-accent-8:  oklch(0.500 0.165 45);
-    --vds-color-accent-9:  oklch(0.580 0.180 45);
-    --vds-color-accent-10: oklch(0.715 0.175 45);
-    --vds-color-accent-11: oklch(0.795 0.155 45);
-    --vds-color-accent-12: oklch(0.920 0.080 45);
+    --vds-color-accent-1:  oklch(0.185 0.020 300);
+    --vds-color-accent-2:  oklch(0.215 0.035 300);
+    --vds-color-accent-3:  oklch(0.245 0.060 300);
+    --vds-color-accent-4:  oklch(0.275 0.085 300);
+    --vds-color-accent-5:  oklch(0.315 0.110 300);
+    --vds-color-accent-6:  oklch(0.360 0.130 300);
+    --vds-color-accent-7:  oklch(0.420 0.150 300);
+    --vds-color-accent-8:  oklch(0.500 0.165 300);
+    --vds-color-accent-9:  oklch(0.580 0.180 300);
+    --vds-color-accent-10: oklch(0.715 0.175 300);
+    --vds-color-accent-11: oklch(0.795 0.120 300);
+    --vds-color-accent-12: oklch(0.920 0.045 300);
   }
 
   /*
@@ -207,6 +207,6 @@
     --vds-color-warning-1: oklch(0.080 0.015 85);
     --vds-color-danger-1:  oklch(0.080 0.015 25);
     --vds-color-info-1:    oklch(0.075 0.012 210);
-    --vds-color-accent-1:  oklch(0.080 0.015 45);
+    --vds-color-accent-1:  oklch(0.080 0.015 300);
   }
 }
