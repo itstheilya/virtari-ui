@@ -108,8 +108,8 @@ export interface Refraction {
   lens: PropertyIndexedKeyframes;
   /** Outline of the new theme, which stays in the middle of the layer. */
   clip: string[];
-  /** For a layer that cannot simply be moved: called on every frame with the progress, 0 to 1. */
-  frame?: (progress: number) => void;
+  /** Called on every frame with the progress, 0 to 1. It moves the ripples. */
+  frame: (progress: number) => void;
 }
 ```
 

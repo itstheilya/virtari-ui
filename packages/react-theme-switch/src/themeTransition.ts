@@ -139,7 +139,7 @@ function play(
     // The edge and the layer that bends it move at one speed, so they stay together.
     const edge = animate(GROUP, { clipPath: clip }, "linear");
     const follow = () => {
-      if (!frame || !svg.isConnected) return;
+      if (!svg.isConnected) return;
       frame(edge.effect?.getComputedTiming().progress ?? 1);
       requestAnimationFrame(follow);
     };

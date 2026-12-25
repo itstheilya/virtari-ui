@@ -2,8 +2,11 @@ import type { Side } from "./geometry";
 
 /**
  * Bends the page along the moving edge, like light through water. The browser
- * does the bending on the GPU with a displacement filter behind a small layer
- * that travels with the edge, so nothing is drawn by script while it runs.
+ * does the bending on the GPU, with a displacement filter behind a layer that
+ * travels with the edge. The water is a raised ridge: it magnifies what is under
+ * it, catches light on one side and is in shade on the other, and its surface
+ * keeps changing, because two patterns of ripples slide through it in opposite
+ * directions.
  */
 export const LENS = "vds-theme-lens";
 const SVG = "http://www.w3.org/2000/svg";
@@ -26,40 +29,30 @@ export function addLens(): HTMLElement {
   return document.body.appendChild(lens);
 }
 
-/** How far a point is pushed, each way from -1 to 1, and how much light it catches. */
-type Bend = (u: number, v: number) => readonly [dx: number, dy: number, light: number];
+/** How far a point is pushed, each way from -1 to 1, and its light: above 0 lit, below 0 in shade. */
+type Bend = (u: number, v: number) => readonly [dx: number, dy: number, light?: number];
+interface Layer { bend: Bend; grid: readonly [width: number, height: number] }
 
-function images(width: number, height: number, bend: Bend) {
+function picture(width: number, height: number, paint: (u: number, v: number, into: Uint8ClampedArray, at: number) => void) {
   const canvas = document.createElement("canvas");
   canvas.width = width;
   canvas.height = height;
-  const context = canvas.getContext("2d")!;
-  const map = context.createImageData(width, height), light = context.createImageData(width, height);
-  for (let y = 0, i = 0; y < height; y++) {
-    for (let x = 0; x < width; x++, i += 4) {
-      const [dx, dy, lit] = bend((x + 0.5) / width, (y + 0.5) / height);
-      map.data[i] = 128 + Math.max(-1, Math.min(1, dx)) * 127;
-      map.data[i + 1] = 128 + Math.max(-1, Math.min(1, dy)) * 127;
-      map.data[i + 2] = 128;
-      map.data[i + 3] = 255;
-      light.data[i] = light.data[i + 1] = light.data[i + 2] = 255;
-      light.data[i + 3] = Math.max(0, Math.min(1, lit)) * 255;
-    }
-  }
-  const url = (data: ImageData) => (context.putImageData(data, 0, 0), canvas.toDataURL());
-  return { map: url(map), light: url(light) };
+  const context = canvas.getContext("2d")!, image = context.createImageData(width, height);
+  for (let y = 0, i = 0; y < height; y++) for (let x = 0; x < width; x++, i += 4) paint((x + 0.5) / width, (y + 0.5) / height, image.data, i);
+  context.putImageData(image, 0, 0);
+  return canvas.toDataURL();
 }
 
 const fade = (t: number) => (Math.abs(t) < 1 ? (1 - t * t) ** 2 : 0);
-/** `t` runs across the edge, -1 behind it and 1 ahead. `swell` is the height of the water there, -1 to 1. */
-function across(t: number, swell: number, reach: number) {
-  const push = fade(t) * (swell * 0.7 - 0.5 * Math.sin(Math.PI * t));
-  // Where the edge between the themes is seen, after the bending.
-  const seen = t + push * reach;
-  return [push, 0.6 * Math.exp(-((seen / 0.07) ** 2))] as const;
-}
+/** `t` runs across the ridge, -1 behind the edge and 1 ahead of it. The ridge magnifies what is under it. */
+const ridge = (t: number) => -0.45 * fade(t) * Math.sin(Math.PI * t);
+/** Light comes from the upper left. A slope that faces it is lit, and one that faces away is in shade. */
+const LIGHT = [-0.45, -0.89] as const;
+const lit = (t: number, aheadX: number, aheadY: number) => 0.24 * 4 * t * (1 - t * t) * (Math.abs(t) < 1 ? 1 : 0) * (aheadX * LIGHT[0] + aheadY * LIGHT[1]) * -1;
+/** The two patterns of ripples. Each is whole turns long, so its picture repeats. */
+const RIPPLES = [{ turns: 3, high: 0.3, slide: 0.12 }, { turns: 5, high: 0.2, slide: -0.1 }] as const;
 
-function filter(id: string, width: number, height: number, bend: Bend, grid: readonly [number, number], strength: number) {
+function filter(id: string, width: number, height: number, layers: readonly Layer[], strength: number) {
   const svg = document.createElementNS(SVG, "svg");
   svg.setAttribute("aria-hidden", "true");
   svg.setAttribute("width", "0");
@@ -73,29 +66,56 @@ function filter(id: string, width: number, height: number, bend: Bend, grid: rea
   };
   const box = { x: 0, y: 0, width, height };
   for (const [key, value] of Object.entries({ id, ...box, filterUnits: "userSpaceOnUse", primitiveUnits: "userSpaceOnUse", "color-interpolation-filters": "sRGB" })) root.setAttribute(key, String(value));
-  const { map, light } = images(grid[0], grid[1], bend);
-  // Outside the picture nothing may move, and that is the middle gray.
-  add("feFlood", { ...box, "flood-color": "rgb(128,128,128)", result: "still" });
-  const pushes = add("feImage", { ...box, href: map, preserveAspectRatio: "none", result: "pushes" });
-  add("feComposite", { in: "pushes", in2: "still", operator: "over", result: "map" });
-  const bends: Element[] = [];
+  // Outside a picture nothing may move, and that is the middle gray.
+  add("feFlood", { ...box, "flood-color": "rgb(128,128,128)", result: "map" });
+  const pictures = layers.map(({ bend, grid }, i) => {
+    const href = picture(grid[0], grid[1], (u, v, into, at) => {
+      const [dx, dy] = bend(u, v);
+      into[at] = 128 + Math.max(-1, Math.min(1, dx)) * 127;
+      into[at + 1] = 128 + Math.max(-1, Math.min(1, dy)) * 127;
+      into[at + 2] = 128;
+      into[at + 3] = 255;
+    });
+    add("feFlood", { ...box, "flood-color": "rgb(128,128,128)", result: "still" });
+    const image = add("feImage", { ...box, href, preserveAspectRatio: "none", result: "picture" });
+    add("feComposite", { in: "picture", in2: "still", operator: "over", result: `pushes${i}` });
+    // The pushes of all pictures add up around the middle gray.
+    add("feComposite", { in: "map", in2: `pushes${i}`, operator: "arithmetic", k2: 1, k3: 1, k4: -0.5, result: "map" });
+    return image;
+  });
   // Red, green and blue bend by different amounts, as in glass, which gives the edge its colors.
-  ["1 0 0 0 0 0 0 0 0 0 0 0 0 0 0", "0 0 0 0 0 0 1 0 0 0 0 0 0 0 0", "0 0 0 0 0 0 0 0 0 0 0 0 1 0 0"].forEach((channel, i) => {
-    bends[i] = add("feDisplacementMap", { in: "SourceGraphic", in2: "map", scale: strength * 2 * (1 + i * 0.12), xChannelSelector: "R", yChannelSelector: "G", result: `bent${i}` });
+  const bends = ["1 0 0 0 0 0 0 0 0 0 0 0 0 0 0", "0 0 0 0 0 0 1 0 0 0 0 0 0 0 0", "0 0 0 0 0 0 0 0 0 0 0 0 1 0 0"].map((channel, i) => {
+    const bent = add("feDisplacementMap", { in: "SourceGraphic", in2: "map", scale: strength * 2 * (1 + i * 0.12), xChannelSelector: "R", yChannelSelector: "G", result: `bent${i}` });
     add("feColorMatrix", { in: `bent${i}`, type: "matrix", values: `${channel} 0 0 0 1 0`, result: `color${i}` });
+    return bent;
   });
   add("feComposite", { in: "color0", in2: "color1", operator: "arithmetic", k2: 1, k3: 1, result: "two" });
   add("feComposite", { in: "two", in2: "color2", operator: "arithmetic", k2: 1, k3: 1, result: "page" });
-  const lights = add("feImage", { ...box, href: light, preserveAspectRatio: "none", result: "light" });
+  const { bend, grid } = layers[0]!;
+  const light = add("feImage", {
+    ...box, preserveAspectRatio: "none", result: "light",
+    href: picture(grid[0], grid[1], (u, v, into, at) => {
+      const amount = bend(u, v)[2] ?? 0;
+      into[at] = into[at + 1] = into[at + 2] = amount > 0 ? 255 : 0;
+      into[at + 3] = Math.min(1, Math.abs(amount)) * 255;
+    }),
+  });
   const merge = add("feMerge", {});
   for (const from of ["page", "light"]) merge.appendChild(document.createElementNS(SVG, "feMergeNode")).setAttribute("in", from);
   document.body.appendChild(svg);
-  /** Moves the pictures inside the layer and sets how far they push. */
-  const place = (x: number, y: number, size: number, push: number) => {
-    for (const image of [pushes, lights]) for (const [key, value] of Object.entries({ x, y, width: size, height: size })) image.setAttribute(key, String(value));
-    bends.forEach((each, i) => each.setAttribute("scale", String(push * 2 * (1 + i * 0.12))));
+  const place = (image: Element, x: number, y: number, wide: number, high: number) => {
+    for (const [key, value] of Object.entries({ x, y, width: wide, height: high })) image.setAttribute(key, String(value));
   };
-  return { svg, place };
+  return {
+    svg,
+    /** Places picture `i`, and the light with the first. */
+    place: (i: number, x: number, y: number, wide: number, high: number) => {
+      place(pictures[i]!, x, y, wide, high);
+      if (!i) place(light, x, y, wide, high);
+    },
+    /** Sets how far the pictures push, in pixels. */
+    push: (amount: number) => bends.forEach((each, i) => each.setAttribute("scale", String(amount * 2 * (1 + i * 0.12)))),
+  };
 }
 
 export interface Refraction {
@@ -105,67 +125,98 @@ export interface Refraction {
   lens: PropertyIndexedKeyframes;
   /** Outline of the new theme, which stays in the middle of the layer. */
   clip: string[];
-  /** For a layer that cannot simply be moved: called on every frame with the progress, 0 to 1. */
-  frame?: (progress: number) => void;
+  /** Called on every frame with the progress, 0 to 1. It moves the ripples. */
+  frame: (progress: number) => void;
 }
 
 let made = 0;
 const GROUP = `::view-transition-group(${LENS})`;
-const layer = (id: string, left: number, top: number, width: number, height: number) =>
-  `${GROUP} { animation: none; inset: ${top}px auto auto ${left}px; width: ${width}px; height: ${height}px; transform: none; transform-origin: 50% 50%; backdrop-filter: url(#${id}); }
+const layer = (id: string, width: number, height: number) =>
+  `${GROUP} { animation: none; inset: 0 auto auto 0; width: ${width}px; height: ${height}px; transform: none; backdrop-filter: url(#${id}); }
 ::view-transition-image-pair(${LENS}) { display: none; }`;
 
-/** A swell of water that crosses the page from one side. */
+/**
+ * A swell of water that crosses the page from one side. The layer moves without
+ * the main thread. Only the ripples inside it are moved by script.
+ */
 export function water(side: Side, width: number, height: number): Refraction {
   const id = `${LENS}-${++made}`;
-  const upright = side === "top" || side === "bottom", flip = side === "bottom" || side === "right";
-  const depth = upright ? height : width;
-  const band = Math.max(140, Math.min(280, depth * 0.3)), strength = band * 0.26, reach = strength / (band / 2);
-  const bend: Bend = (u, v) => {
-    const along = upright ? u : v, t = ((upright ? v : u) * 2 - 1) * (flip ? -1 : 1);
-    const turn = along * Math.PI * 2;
-    const [push, light] = across(t, 0.6 * Math.sin(turn * 1.5 + 0.6) + 0.3 * Math.sin(turn * 4 + 2.1), reach);
-    const slide = fade(t) * 0.3 * Math.cos(turn * 3 + t * 3), ahead = push * (flip ? -1 : 1);
-    return upright ? [slide, ahead, light] : [ahead, slide, light];
+  const upright = side === "top" || side === "bottom", way = side === "bottom" || side === "right" ? -1 : 1;
+  const depth = upright ? height : width, length = upright ? width : height;
+  const band = Math.max(160, Math.min(320, depth * 0.34)), strength = band * 0.22;
+  /** `along` the edge and `t` across it, for a point of a picture. */
+  const point = (u: number, v: number) => [upright ? u : v, ((upright ? v : u) * 2 - 1) * way] as const;
+  const turned = (slide: number, ahead: number) => (upright ? [slide, ahead * way] as const : [ahead * way, slide] as const);
+  const still: Layer = {
+    grid: upright ? [8, 128] : [128, 8],
+    bend: (u, v) => {
+      const [, t] = point(u, v);
+      return [...turned(0, ridge(t)), lit(t, upright ? 0 : way, upright ? way : 0)];
+    },
   };
-  const { svg } = filter(id, upright ? width : band, upright ? band : height, bend, upright ? [320, 96] : [96, 320], strength);
-  const travel = [flip ? depth : -band, flip ? -band : depth];
-  const edge = [depth + band / 2, -band / 2].map((left) => `${left}px`);
-  const inset = (left: string) => `inset(${["top", "right", "bottom", "left"].map((each) => (each === { top: "bottom", bottom: "top", left: "right", right: "left" }[side] ? left : "-1px")).join(" ")})`;
+  const ripples = RIPPLES.map(({ turns, high, slide }, i): Layer => ({
+    // Twice as long as the edge, so it can slide and still cover it.
+    grid: upright ? [512, 64] : [64, 512],
+    bend: (u, v) => {
+      const [along, t] = point(u, v), turn = along * Math.PI * 2 * turns * 2 + i * 1.7;
+      return turned(fade(t) * slide * 2 * Math.cos(turn + t * 3), fade(t) * high * Math.sin(turn));
+    },
+  }));
+  const { svg, place } = filter(id, upright ? width : band, upright ? band : height, [still, ...ripples], strength);
+  const frame = (progress: number) => RIPPLES.forEach((_, i) => {
+    const at = (i ? progress * 0.55 - 1 : -progress * 0.7) * length;
+    if (upright) place(i + 1, at, 0, length * 2, band);
+    else place(i + 1, 0, at, band, length * 2);
+  });
+  frame(0);
+  const travel = [way < 0 ? depth : -band, way < 0 ? -band : depth];
+  const inset = (left: number) => `inset(${["top", "right", "bottom", "left"].map((each) => (each === { top: "bottom", bottom: "top", left: "right", right: "left" }[side] ? `${left}px` : "-1px")).join(" ")})`;
   return {
     svg,
-    css: layer(id, 0, 0, upright ? width : band, upright ? band : height),
+    css: layer(id, upright ? width : band, upright ? band : height),
     lens: { translate: travel.map((at) => (upright ? `0 ${at}px` : `${at}px 0`)) },
-    clip: edge.map(inset),
+    clip: [depth + band / 2, -band / 2].map(inset),
+    frame,
   };
 }
 
-/**
- * A ring that spreads from a point, as from a drop that fell into water. The ring
- * grows, so its pictures are placed again on every frame, which needs the main thread.
- */
+/** A ring that spreads from a point, as from a drop that fell into water. It filters the whole page on every frame. */
 export function droplet(x: number, y: number, width: number, height: number): Refraction {
   const id = `${LENS}-${++made}`;
-  const middle = 0.88, half = 0.12, reach = (Math.hypot(Math.max(x, width - x), Math.max(y, height - y)) + 2) / (middle - half);
+  const middle = 0.86, half = 0.14, reach = (Math.hypot(Math.max(x, width - x), Math.max(y, height - y)) + 2) / (middle - half);
   // The push grows with the ring, so the ring keeps its shape from the first frame.
-  const push = 0.4 * half, give = push / half;
-  const bend: Bend = (u, v) => {
-    const px = u * 2 - 1, py = v * 2 - 1, from = Math.hypot(px, py) || 1, turn = Math.atan2(py, px);
-    const t = (from - middle) / half;
-    if (Math.abs(t) >= 1) return [0, 0, 0];
-    const [ahead, light] = across(t, 0.5 * Math.sin(turn * 7 + 1) + 0.3 * Math.sin(turn * 13), give);
-    const slide = fade(t) * 0.25 * Math.cos(turn * 9);
-    return [(px / from) * ahead - (py / from) * slide, (py / from) * ahead + (px / from) * slide, light];
+  const push = 0.45 * half;
+  const ring = (u: number, v: number) => {
+    const px = u * 2 - 1, py = v * 2 - 1, from = Math.hypot(px, py) || 1;
+    return [px / from, py / from, (from - middle) / half, Math.atan2(py, px)] as const;
   };
-  const { svg, place } = filter(id, width, height, bend, [512, 512], 0);
+  const still: Layer = {
+    grid: [512, 512],
+    bend: (u, v) => {
+      const [outX, outY, t] = ring(u, v), ahead = ridge(t);
+      return [outX * ahead, outY * ahead, lit(t, outX, outY)];
+    },
+  };
+  const ripples = [{ turns: 7, high: 0.3 }, { turns: 12, high: 0.2 }].map(({ turns, high }, i): Layer => ({
+    grid: [384, 384],
+    bend: (u, v) => {
+      const [outX, outY, t, turn] = ring(u, v), ahead = fade(t) * high * Math.sin(turn * turns + i * 1.7), slide = fade(t) * 0.2 * Math.cos(turn * turns);
+      return [outX * ahead - outY * slide, outY * ahead + outX * slide];
+    },
+  }));
+  const { svg, place, push: pushBy } = filter(id, width, height, [still, ...ripples], 0);
   const frame = (progress: number) => {
     const radius = Math.max(0.5, progress * reach);
-    place(x - radius, y - radius, radius * 2, radius * push);
+    // The rings of ripples breathe against each other, which moves the crests around the ring.
+    [1, 1 + 0.035 * Math.sin(progress * 16), 1 - 0.03 * Math.sin(progress * 11 + 1)].forEach((breath, i) => {
+      place(i, x - radius * breath, y - radius * breath, radius * breath * 2, radius * breath * 2);
+    });
+    pushBy(radius * push);
   };
   frame(0);
   return {
     svg,
-    css: layer(id, 0, 0, width, height),
+    css: layer(id, width, height),
     lens: { opacity: [1, 1] },
     clip: [0, reach * middle].map((radius) => `circle(${radius}px at ${x}px ${y}px)`),
     frame,
