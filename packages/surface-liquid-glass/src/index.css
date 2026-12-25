@@ -281,13 +281,12 @@
   --vds-glass-cast: 0 16.5px 36px rgb(0 0 0 / 0.08), 0 28px 70px rgb(0 0 0 / 0.16);
 }
 
-/* ── Light glass ──────────────────────────────────────────────────────────────────────────────
-   The hybrid (still.ts): a part is drawn once by the browser, with the tint, the rim and the shine
-   of the drawn glass, and nothing is drawn again while the page scrolls. Only what stays on the
-   screen while the page moves blurs it: a blur on a part that scrolls is worked out every frame.
-   The covers are computed: full text stays at 4.5:1 over any color behind it, black and white
-   included, without a filter that would make the glass dull. */
-[data-vds-glass-hybrid] {
+/* ── Crystal glass ────────────────────────────────────────────────────────────────────────────
+   How a part looks before its glass is drawn, and how a bar or a pane looks for good (still.ts):
+   the tint, the rim and the shine of the drawn glass. Only what the page passes under blurs it: a
+   blur on a part that scrolls is worked out every frame. The covers are computed: text stays at
+   4.5:1 over any color behind it, without a filter that would make the glass dull. */
+[data-vds-glass-crystal] {
   --vds-control-backdrop: none;
   --vds-surface-backdrop: none;
   --vds-navigation-backdrop: blur(14px) saturate(1.7);
@@ -344,6 +343,13 @@
 :is(.vds-button, .vds-button-group)[data-vds-glass-still]:is([data-variant="soft"], :has(> .vds-button[data-variant="soft"])) {
   --_vds-still-cover: color-mix(in srgb, var(--vds-glass-tint) 72%, transparent);
 }
+/* Drawn as real glass: the picture has the tint, the rim and the shine. */
+[data-vds-glass-still][data-vds-glass-ready]:not([data-vds-glass-still="tinted"], .vds-button) {
+  background-image: linear-gradient(var(--vds-glass-dye, transparent), var(--vds-glass-dye, transparent));
+}
+.vds-button[data-vds-glass-still][data-vds-glass-ready]:not([data-vds-glass-still="tinted"]) {
+  --_vds-still-shine: none;
+}
 /* The state of a button is a wash over its glass. */
 .vds-button[data-vds-glass-still]:not([data-vds-glass-still="tinted"]) {
   background-image: linear-gradient(var(--button-overlay, transparent), var(--button-overlay, transparent)), var(--_vds-still-shine);
@@ -354,6 +360,17 @@
 [data-vds-glass-still]:is([data-vds-glass-still="bar"], [data-vds-glass-still="pane"]) {
   -webkit-backdrop-filter: blur(14px) saturate(1.7);
   backdrop-filter: blur(14px) saturate(1.7);
+}
+/* A bar has no picture of its own, so its rim is as deep as the drawn glass next to it. */
+[data-vds-glass-still="bar"]:not(:focus-visible) {
+  box-shadow:
+    inset 1px 1px 0.5px -0.5px var(--_vds-still-line),
+    inset -1px -1px 0.5px -0.5px var(--_vds-still-line-far),
+    inset 0 0 1.5px 1px var(--_vds-still-band),
+    inset 0 5px 9px -2px var(--_vds-still-depth),
+    inset 0 0 8px 0 var(--_vds-still-depth),
+    0 0 0 0.5px var(--_vds-still-edge),
+    var(--_vds-still-cast);
 }
 [data-vds-glass-still="pane"] {
   --_vds-still-cover: rgb(255 255 255 / 0.68);

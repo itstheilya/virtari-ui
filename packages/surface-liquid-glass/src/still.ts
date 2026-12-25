@@ -1,17 +1,17 @@
-// The light glass of the hybrid: a part is marked, and the stylesheet draws it (index.css, "Light
-// glass"). It has the tint, the rim and the shine of the drawn glass and costs nothing while the
-// page scrolls. What travels between tabs or under a finger is still the real lens.
+// Crystal glass: liquid glass for a page that has to scroll under a finger. What moves with the
+// finger (the selection of tabs and bars, the knob of a switch or slider) is a live lens as ever.
+// What goes by with the page is drawn as real glass once, while the page rests, and left alone.
+// What the page passes under (a bar, a menu) is the stylesheet's, over the browser's own blur.
+// Here is which part is which, and who gets it; effect.ts draws, index.css has the look.
 
 import type { GlassLayerOptions } from './layer'
 
 /**
- * How much of the glass is drawn live.
- *   `full`: every part.
- *   `hybrid`: only what moves under the finger (the selection of tabs and bars, the knob of a
- *   switch or slider). Everything else is light glass, drawn once by the stylesheet.
- *   `auto`: hybrid on touch screens and small machines, full elsewhere.
+ *   `liquid`: every part is drawn live.
+ *   `crystal`: only what moves under the finger is. The rest is real glass that holds still.
+ *   `auto`: crystal on touch screens and small machines, liquid elsewhere.
  */
-export type LiquidGlassMode = 'auto' | 'full' | 'hybrid'
+export type LiquidGlassMode = 'auto' | 'liquid' | 'crystal'
 
 export type LiquidGlassOptions = {
   /** Default `auto`. `data-vds-liquid-mode` on the element with `data-surface-style`, or above it, goes first. */
@@ -23,18 +23,18 @@ export type StillGlass = 'control' | 'tinted' | 'card' | 'bar' | 'pane'
 
 /** A touch screen first of all: there the page scrolls under a finger, on a graphics chip that shares its memory. */
 export const TOUCH = '(hover: none) and (pointer: coarse)'
-/** A machine this small draws the hybrid with a mouse as well: cores, and memory in GB. */
+/** A machine this small gets crystal glass with a mouse as well: cores, and memory in GB. */
 const SMALL = { cores: 2, memory: 2 }
 
-const isMode = (value: unknown): value is LiquidGlassMode => value === 'auto' || value === 'full' || value === 'hybrid'
+const isMode = (value: unknown): value is LiquidGlassMode => value === 'auto' || value === 'liquid' || value === 'crystal'
 
-export function resolveMode(root: Element, fallback: LiquidGlassMode = 'auto'): 'full' | 'hybrid' {
+export function resolveMode(root: Element, fallback: LiquidGlassMode = 'auto'): 'liquid' | 'crystal' {
   const said = root.closest<HTMLElement>('[data-vds-liquid-mode]')?.dataset.vdsLiquidMode
   const mode = isMode(said) ? said : fallback
   if (mode !== 'auto') return mode
   const { hardwareConcurrency: cores, deviceMemory: memory } = navigator as Navigator & { deviceMemory?: number }
   const small = (cores && cores <= SMALL.cores) || (memory && memory <= SMALL.memory)
-  return small || window.matchMedia(TOUCH).matches ? 'hybrid' : 'full'
+  return small || window.matchMedia(TOUCH).matches ? 'crystal' : 'liquid'
 }
 
 const toneOf = (el: Element) => (el.closest<HTMLElement>('[data-theme]')?.dataset.theme?.startsWith('dark') ? 'dark' : 'light')
@@ -55,6 +55,8 @@ export function markStill(el: HTMLElement, kind: StillGlass, options: GlassLayer
   if (kind === 'bar' && had !== 'bar' && had !== 'control') still = floats(el) ? 'bar' : 'control'
   else if (kind === 'bar') still = had!
   if (had !== still) el.dataset.vdsGlassStill = still
+  // Once its glass is drawn, the layer reads the tone.
+  if (el.dataset.vdsGlass !== undefined) return
   const tone = toneOf(el)
   // Painted glass has the label its own colour calls for.
   if (still === 'tinted') delete el.dataset.vdsGlassTone

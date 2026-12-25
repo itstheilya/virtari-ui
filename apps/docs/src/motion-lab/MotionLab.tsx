@@ -13,14 +13,14 @@ import { Pay } from "./scenes/Pay";
 import { Player } from "./scenes/Player";
 import { Settings } from "./scenes/Settings";
 
-const SURFACES = [["liquid-glass", "Liquid glass, full"], ["liquid-glass hybrid", "Liquid glass, hybrid"], ["glass", "Glass"], ["tonal", "Tonal"], ["bordered", "Bordered"]] as const;
+const SURFACES = [["liquid-glass", "Liquid glass"], ["liquid-glass crystal", "Crystal glass"], ["glass", "Glass"], ["tonal", "Tonal"], ["bordered", "Bordered"]] as const;
 
-/** A phone starts on the hybrid, as `auto` would. Both kinds can be chosen, to compare them. */
+/** A phone starts on crystal glass, as `auto` would. Both kinds can be chosen, to compare them. */
 function chosenSurface() {
   const { surfaceStyle = "liquid-glass", vdsLiquidMode } = document.documentElement.dataset;
   if (surfaceStyle !== "liquid-glass") return surfaceStyle;
-  const hybrid = vdsLiquidMode ? vdsLiquidMode === "hybrid" : matchMedia("(hover: none) and (pointer: coarse)").matches;
-  return hybrid ? "liquid-glass hybrid" : surfaceStyle;
+  const crystal = vdsLiquidMode ? vdsLiquidMode === "crystal" : matchMedia("(hover: none) and (pointer: coarse)").matches;
+  return crystal ? "liquid-glass crystal" : surfaceStyle;
 }
 
 export function MotionLab() {
@@ -30,7 +30,7 @@ export function MotionLab() {
   const [moving, setMoving] = useState(true);
   useEffect(() => {
     const root = document.documentElement;
-    const [style, mode = "full"] = surface.split(" ");
+    const [style, mode = "liquid"] = surface.split(" ");
     root.dataset.vdsLiquidMode = mode;
     root.dataset.surfaceStyle = style;
     root.dir = rtl ? "rtl" : "ltr";
@@ -46,7 +46,7 @@ export function MotionLab() {
     <div className="lab">
       <header className="lab-bar">
         <strong className="lab-bar__name">Virtari UI</strong>
-        <ThemeSwitch className="lab-bar__theme" checked={dark} onCheckedChange={turn} />
+        <ThemeSwitch className="lab-bar__theme" look={surface.startsWith("liquid") ? "liquid" : "morph"} size="sm" checked={dark} onCheckedChange={turn} />
         <div className="lab-bar__set">
           <Select value={surface} onValueChange={setSurface}>
             <SelectTrigger className="lab-bar__surface" aria-label="Surface style"><SelectValue /></SelectTrigger>

@@ -21,6 +21,9 @@ import { faceOf } from './face'
 // One chunk: whoever loads the lenses has the layers too.
 export { createGlassLayer } from './layer'
 export { onGlassEngineLost, reviveGlassEngine } from './engine'
+
+/** See `hush` on the engine. */
+export const hushGlass = (on: boolean) => getGlassEngine()?.hush(on)
 /** See `rehearse` on the engine. True as well where there is no engine. */
 export const rehearseGlass = () => getGlassEngine()?.rehearse() ?? true
 
@@ -122,7 +125,7 @@ function mount(host: HTMLElement): Omit<Mount, 'view'> | null {
       }
       back.drawImage(page.canvas, 0, 0, w, h)
       // Light glass is a fill of the stylesheet's (still.ts).
-      if ('vdsGlassStill' in host.dataset) {
+      if ('vdsGlassStill' in host.dataset && !('vdsGlassReady' in host.dataset)) {
         const box = host.getBoundingClientRect()
         const st = getComputedStyle(host)
         back.fillStyle = st.backgroundColor
@@ -1038,7 +1041,7 @@ function knobLens(m: Mount, slider: boolean): FollowLens {
       const p = clamp(press.x, -0.12, 1.15)
       const pc = clamp(press.x)
       // The reference's proportions: the lens of a switch is 1.55 × its knob, that of a slider 120 over 68, and both are wide.
-      const tall = rest.h * (slider ? 120 / 68 : 1.55)
+      const tall = rest.h * (slider ? 120 / 68 : 1.6)
       const wide = slider ? tall * (245 / 120) : Math.min(tall * (125 / 79), host.offsetWidth * (125 / 137))
       const unit = tall / 120
       // A slider's thumb gives way to its own speed, as the component stretches it.
@@ -1078,6 +1081,9 @@ function knobLens(m: Mount, slider: boolean): FollowLens {
         refraction: {
           ...glass.optics,
           magnify: 0,
+          // Over a switch the glass shows the whole track, drawn in a little, with the page around it;
+          // only the last few px at the rim look back in, and carry the track's color round the lens.
+          bezel: slider ? undefined : { depth: Math.max(0.01, 0.12 * tall * pc), bend: 0.62 * tall * pc, zoom: lerp(1, 0.84, pc), split: 0.02 },
           paint: (back) => {
             m.under(back, screen, width, height)
             const fill = (el: Element | null, colour?: string, clip?: DOMRect) => {

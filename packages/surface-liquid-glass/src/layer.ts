@@ -147,6 +147,8 @@ export type GlassLayerOptions = GlassLayerTuning & {
    * stop, so the glass keeps its rim and its shadow. A host that scrolls its own content is never opened.
    */
   open?: boolean
+  /** Drawn this far before it comes into view (an IntersectionObserver margin), so that a scroll meets it ready. */
+  ahead?: string
 }
 export type GlassLayer = {
   host: HTMLElement
@@ -629,6 +631,7 @@ export function createGlassLayer(host: HTMLElement, options: GlassLayerOptions =
     ctx,
     dirty: true,
     visible: false,
+    rest: !!options.ahead,
     // What this glass is, for the light of a press (see GLOW in engine.ts): one that swells is a
     // button and takes the flash of a press; one that holds still (a card) is a surface.
     button: swell,
@@ -1354,10 +1357,14 @@ export function createGlassLayer(host: HTMLElement, options: GlassLayerOptions =
   target.addEventListener('pointercancel', onUp)
   target.addEventListener('pointerenter', onEnter)
   target.addEventListener('pointerleave', onLeave)
+  let seenOnce = false
   const io = new IntersectionObserver(([entry]) => {
+    const first = !view.visible && !seenOnce
     view.visible = entry.isIntersecting
-    dirty()
-  })
+    if (view.visible) seenOnce = true
+    // Drawn ahead of the screen, it is as it was when it comes back.
+    if (first || !options.ahead) dirty()
+  }, { rootMargin: options.ahead ?? '0px' })
   io.observe(host)
   const ro = new ResizeObserver(dirty)
   ro.observe(host)
@@ -1383,6 +1390,8 @@ export function createGlassLayer(host: HTMLElement, options: GlassLayerOptions =
     // The host scrolls its own content: the glass stays, and only its canvas is put back (unless the browser holds it).
     if (box === host) return pinned ? undefined : dirty()
     if (!clear) return
+    // Glass that goes by with the page has the same page behind it.
+    if (options.ahead && (!box || box.contains(host))) return
     if (!box) page.scrolled = true
     else if (box.contains(host)) page.stale = true
     else {

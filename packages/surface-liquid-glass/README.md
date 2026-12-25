@@ -41,20 +41,20 @@ export function Glass() {
 
 Without React, call `enableLiquidGlass()`. It returns a function that turns the glass off.
 
-### Full or hybrid
+### Liquid glass or Crystal glass
 
-| `mode` | What is drawn live |
+| `mode` | What is drawn |
 | --- | --- |
-| `full` | Every part. |
-| `hybrid` | Only what moves under the finger: the selection of tabs and bars, the knob of a switch or slider. Everything else is light glass: the same tint, rim and shine from the stylesheet, drawn once. Only what the page scrolls under, and what opens over it, blurs the page. |
-| `auto` (default) | `hybrid` on touch screens and small machines, `full` elsewhere. |
+| `liquid` | Liquid glass: every part, live. |
+| `crystal` | Crystal glass, for a page that scrolls under a finger. What moves with the finger is live: the selection of tabs and bars, the knob of a switch or slider. What scrolls with the page is drawn as the same real glass once, while the page rests, and then left alone. Bars and menus keep the stylesheet's glass over the browser's own blur. |
+| `auto` (default) | `crystal` on touch screens and small machines, `liquid` elsewhere. |
 
 ```tsx
-useLiquidGlass({ mode: "hybrid" });
-enableLiquidGlass(null, { mode: "full" });
+useLiquidGlass({ mode: "crystal" });
+enableLiquidGlass(null, { mode: "liquid" });
 ```
 
-`data-vds-liquid-mode="full"` or `"hybrid"` beside `data-surface-style`, or above it, goes first and may change at any time.
+`data-vds-liquid-mode="liquid"` or `"crystal"` beside `data-surface-style`, or above it, goes first and may change at any time.
 
 ### Good to know
 
