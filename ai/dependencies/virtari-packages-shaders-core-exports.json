@@ -31,6 +31,10 @@
       "kind": "export"
     },
     {
+      "name": "SIM_CELLS",
+      "kind": "export"
+    },
+    {
       "name": "SURGE_TIME",
       "kind": "export"
     },
@@ -59,7 +63,15 @@
       "kind": "type"
     },
     {
+      "name": "ShaderSim",
+      "kind": "type"
+    },
+    {
       "name": "ShaderStrength",
+      "kind": "type"
+    },
+    {
+      "name": "Sim",
       "kind": "type"
     },
     {
@@ -100,6 +112,10 @@
     },
     {
       "name": "createPalette",
+      "kind": "export"
+    },
+    {
+      "name": "createSim",
       "kind": "export"
     },
     {
@@ -215,6 +231,10 @@
       "kind": "export"
     },
     {
+      "name": "readSim",
+      "kind": "export"
+    },
+    {
       "name": "releaseInput",
       "kind": "export"
     },
@@ -248,6 +268,10 @@
     },
     {
       "name": "stepInput",
+      "kind": "export"
+    },
+    {
+      "name": "stepSim",
       "kind": "export"
     },
     {

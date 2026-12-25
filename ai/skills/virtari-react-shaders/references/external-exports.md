@@ -1,6 +1,6 @@
 ## @virtari-packages/shaders-core 0.0.0
 
-Forwarded by `@virtari-packages/react-shaders`; 73 dependency names. MCP source ID: `ai/dependencies/virtari-packages-shaders-core-exports.json`.
+Forwarded by `@virtari-packages/react-shaders`; 79 dependency names. MCP source ID: `ai/dependencies/virtari-packages-shaders-core-exports.json`.
 
 ```json
 {
@@ -36,6 +36,10 @@ Forwarded by `@virtari-packages/react-shaders`; 73 dependency names. MCP source 
       "kind": "export"
     },
     {
+      "name": "SIM_CELLS",
+      "kind": "export"
+    },
+    {
       "name": "SURGE_TIME",
       "kind": "export"
     },
@@ -64,7 +68,15 @@ Forwarded by `@virtari-packages/react-shaders`; 73 dependency names. MCP source 
       "kind": "type"
     },
     {
+      "name": "ShaderSim",
+      "kind": "type"
+    },
+    {
       "name": "ShaderStrength",
+      "kind": "type"
+    },
+    {
+      "name": "Sim",
       "kind": "type"
     },
     {
@@ -105,6 +117,10 @@ Forwarded by `@virtari-packages/react-shaders`; 73 dependency names. MCP source 
     },
     {
       "name": "createPalette",
+      "kind": "export"
+    },
+    {
+      "name": "createSim",
       "kind": "export"
     },
     {
@@ -220,6 +236,10 @@ Forwarded by `@virtari-packages/react-shaders`; 73 dependency names. MCP source 
       "kind": "export"
     },
     {
+      "name": "readSim",
+      "kind": "export"
+    },
+    {
       "name": "releaseInput",
       "kind": "export"
     },
@@ -253,6 +273,10 @@ Forwarded by `@virtari-packages/react-shaders`; 73 dependency names. MCP source 
     },
     {
       "name": "stepInput",
+      "kind": "export"
+    },
+    {
+      "name": "stepSim",
       "kind": "export"
     },
     {

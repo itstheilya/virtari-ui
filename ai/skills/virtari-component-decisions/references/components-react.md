@@ -144,7 +144,7 @@ One row per package. Read the package skill for exact exports and props.
 | --- | --- | --- |
 | `virtari-charts-core` | `ChartRow`, `SankeyNodeInput`, `SankeyLinkInput`, `Corners`, `WaterfallStep`, `HeatCell`, `CalendarDay` | Chart types, number formats, springs, mark sizes and path geometry shared by the web and React Native charts, without DOM or React. |
 | `virtari-cli` | no component | Source-first CLI that installs editable Virtari source for React and React Native with transitive dependencies, protection of edited files, line diffs, the design-rule check and health checks. |
-| `virtari-shaders-core` | `Lab`, `ShaderParam`, `ShaderDefinition`, `ShaderPalette`, `ShaderStrength`, `ShaderPaletteName`, `ShaderInputState`, `BurstFront` | Shader sources, palettes, strengths and cost limits shared by the web and React Native shader packs, without DOM or React. |
+| `virtari-shaders-core` | `Lab`, `ShaderParam`, `ShaderSim`, `ShaderDefinition`, `ShaderPalette`, `ShaderStrength`, `ShaderPaletteName`, `ShaderInputState` | Shader sources, palettes, strengths and cost limits shared by the web and React Native shader packs, without DOM or React. |
 
 ## utilities
 

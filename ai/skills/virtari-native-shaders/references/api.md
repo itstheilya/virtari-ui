@@ -54,6 +54,12 @@ Source: `native/packages/native-shaders/src/compile.ts`
 export function clampParams(specs: readonly Spec[], values: Partial<Record<string, number>>): Four;
 ```
 
+Source: `native/packages/native-shaders/src/compile.ts`
+
+```tsx
+export function sheetOf(columns: number, rows: number, texels: Uint16Array): SkImage | null;
+```
+
 Source: `native/packages/native-shaders/src/Layer.tsx`
 
 ```tsx

@@ -1,4 +1,4 @@
-import { ENLARGE, VERTEX, toGlsl, type ShaderDefinition, type ShaderPalette } from "@virtari-packages/shaders-core";
+import { ENLARGE, VERTEX, toGlsl, type ShaderDefinition, type ShaderPalette, type Sim } from "@virtari-packages/shaders-core";
 
 /*
  * One WebGL context draws every shader on the page and copies the picture into
@@ -25,6 +25,8 @@ export interface Frame {
   pointer: readonly [number, number, number];
   /** The uniforms of the shader's inputs, from `inputUniforms`. */
   inputs?: Record<string, number | number[]>;
+  /** The matter of a shader that has some. Without it the surface is at rest. */
+  sim?: Sim | null;
   params: readonly [number, number, number, number];
 }
 
@@ -33,6 +35,8 @@ interface Program { handle: WebGLProgram; at: Map<string, WebGLUniformLocation |
 export interface Painter {
   /** `wait` while the shader compiles in the background, `failed` when it can not be drawn. */
   paint(frame: Frame, target: CanvasRenderingContext2D): "done" | "wait" | "failed";
+  /** Whether the browser can hand a shader the grid of a simulation. */
+  matter: boolean;
   /** False when the browser draws on the processor. Then only stills are worth it. */
   fast: boolean;
 }
@@ -58,23 +62,28 @@ function create(): { painter: Painter; release: () => void } | null {
     const named = String(gl.getParameter(gl.RENDERER)), info = /^webkit/i.test(named) ? gl.getExtension("WEBGL_debug_renderer_info") : null;
     fast = !SOFTWARE.test(info ? String(gl.getParameter(info.UNMASKED_RENDERER_WEBGL)) : named);
   }
+  const HALF = gl.getExtension("OES_texture_half_float")?.HALF_FLOAT_OES, matter = Boolean(HALF && gl.getExtension("OES_texture_half_float_linear"));
   const context = gl, surface = gl.canvas as HTMLCanvasElement;
   let parallel: unknown = null, lost = false;
   let programs = new Map<string, Program>();
-  let texture: WebGLTexture | null = null, buffer: WebGLFramebuffer | null = null, held: [number, number] = [0, 0];
+  let texture: WebGLTexture | null = null, grid: WebGLTexture | null = null, buffer: WebGLFramebuffer | null = null, held: [number, number] = [0, 0];
 
   const start = () => {
     programs = new Map();
     held = [0, 0];
+    if (matter) { context.getExtension("OES_texture_half_float"); context.getExtension("OES_texture_half_float_linear"); }
     parallel = context.getExtension("KHR_parallel_shader_compile");
     context.bindBuffer(context.ARRAY_BUFFER, context.createBuffer());
     context.bufferData(context.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), context.STATIC_DRAW);
     context.enableVertexAttribArray(0);
     context.vertexAttribPointer(0, 2, context.FLOAT, false, 0, 0);
-    texture = context.createTexture();
     buffer = context.createFramebuffer();
-    context.bindTexture(context.TEXTURE_2D, texture);
-    for (const [key, value] of [[context.TEXTURE_MIN_FILTER, context.LINEAR], [context.TEXTURE_MAG_FILTER, context.LINEAR], [context.TEXTURE_WRAP_S, context.CLAMP_TO_EDGE], [context.TEXTURE_WRAP_T, context.CLAMP_TO_EDGE]] as const) context.texParameteri(context.TEXTURE_2D, key, value);
+    [texture, grid] = [0, 1].map(() => {
+      const made = context.createTexture();
+      context.bindTexture(context.TEXTURE_2D, made);
+      for (const [key, value] of [[context.TEXTURE_MIN_FILTER, context.LINEAR], [context.TEXTURE_MAG_FILTER, context.LINEAR], [context.TEXTURE_WRAP_S, context.CLAMP_TO_EDGE], [context.TEXTURE_WRAP_T, context.CLAMP_TO_EDGE]] as const) context.texParameteri(context.TEXTURE_2D, key, value);
+      return made;
+    }) as [WebGLTexture, WebGLTexture];
   };
 
   const program = (key: string, source: string): Program => {
@@ -155,9 +164,17 @@ function create(): { painter: Painter; release: () => void } | null {
     for (const [name, value] of Object.entries(frame.inputs ?? {})) set(main, name, ...(typeof value === "number" ? [value] : value));
     set(main, "u_ground", ...palette.ground);
     palette.colors.forEach((color, index) => set(main, `u_c${index + 1}`, ...color));
+    if (shader.sim) {
+      const { sim } = frame;
+      context.bindTexture(context.TEXTURE_2D, grid);
+      if (sim) context.texImage2D(context.TEXTURE_2D, 0, context.RGBA, sim.columns, sim.rows, 0, context.RGBA, HALF!, sim.texels);
+      else context.texImage2D(context.TEXTURE_2D, 0, context.RGBA, 1, 1, 0, context.RGBA, context.UNSIGNED_BYTE, new Uint8Array(4));
+      set(main, "u_grid", sim?.columns ?? 1, sim?.rows ?? 1);
+    }
     context.drawArrays(context.TRIANGLES, 0, 3);
 
     if (enlarge) {
+      context.bindTexture(context.TEXTURE_2D, texture);
       context.bindFramebuffer(context.FRAMEBUFFER, null);
       context.viewport(0, 0, width, height);
       context.useProgram(enlarge.handle);
@@ -177,7 +194,7 @@ function create(): { painter: Painter; release: () => void } | null {
   surface.addEventListener("webglcontextrestored", onRestored);
   start();
   return {
-    painter: { paint, fast },
+    painter: { paint, matter, fast },
     release: () => {
       surface.removeEventListener("webglcontextlost", onLost);
       surface.removeEventListener("webglcontextrestored", onRestored);

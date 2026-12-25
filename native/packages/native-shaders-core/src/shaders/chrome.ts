@@ -4,14 +4,14 @@ import type { ShaderDefinition } from "../types";
 /**
  * Polished liquid metal: a slow, heavy surface that mirrors a studio, with a
  * broad soft lamp, a thin strip light and a dark horizon, tinted by the
- * palette. It dents under the pointer. For a hero, a product band or a large
+ * palette. A finger sends slow waves through it. For a hero, a product band or a large
  * feature card; too strong for behind text.
  */
 export const chrome: ShaderDefinition<"folds" | "relief" | "tint"> = {
   name: "chrome",
   kind: "field",
   resolution: 1,
-  uses: ["ramp"],
+  uses: ["rotate", "ramp"],
   params: {
     folds: { default: 0.5, min: 0, max: 1 },
     relief: { default: 0.55, min: 0, max: 1 },
@@ -20,6 +20,8 @@ export const chrome: ShaderDefinition<"folds" | "relief" | "tint"> = {
   still: 38,
   grain: 0.06,
   input: ["pointer"],
+  // Heavier than water: slow broad waves that die down soon.
+  sim: { kind: "water", reach: 58, depth: 46, speed: 190, tension: 0.4, fade: 0.9, thick: 900, level: 0.4 },
   source: `
 vec4 shade(vec2 uv, vec2 p, vec2 px, float t) {
   t *= 0.04;
@@ -39,11 +41,8 @@ vec4 shade(vec2 uv, vec2 p, vec2 px, float t) {
   }
   g *= 0.8;
 
-  // The finger presses a smooth dent, deeper when it is held, and drags the surface a little.
-  vec2 hand = (u_pointer.xy - 0.5) * u_size / min(u_size.x, u_size.y);
-  vec2 d = (p - hand) / 0.24;
-  float dent = u_pointer.z * exp(-dot(d, d));
-  g += (0.7 + 0.5 * u_hold) * dent * d - 0.6 * dent * u_velocity;
+  // The metal is heavy and thick: a finger sends slow waves through it.
+  g += 1.7 * rotate(sim(uv).yz, -u_angle);
 
   vec3 n = normalize(vec3(-g * (0.4 + 1.3 * u_param.y), 1.0));
   vec3 r = vec3(2.0 * n.z * n.xy, 2.0 * n.z * n.z - 1.0);

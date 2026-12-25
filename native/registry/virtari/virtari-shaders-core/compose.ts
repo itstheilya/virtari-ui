@@ -28,6 +28,27 @@ const INPUTS: Record<ShaderInputKind, string> = {
   scroll: "uniform vec2 u_scroll;\n",
 };
 
+/*
+ * The grid of `sim.ts`. Straight lines between its cells would show as creases
+ * in the light, so it is read with a curve through four places.
+ */
+const SIM = `
+vec3 sim(vec2 uv) {
+  vec2 at = clamp(uv, 0.0, 1.0) * u_grid - 0.5;
+  vec2 f = fract(at);
+  vec2 i = at - f + 0.5;
+  vec2 w0 = (1.0 - f) * (1.0 - f) * (1.0 - f) / 6.0;
+  vec2 w1 = 2.0 / 3.0 - 0.5 * f * f * (2.0 - f);
+  vec2 w3 = f * f * f / 6.0;
+  vec2 g0 = w0 + w1;
+  vec2 g1 = 1.0 - g0;
+  vec2 a = i - 1.0 + w1 / g0;
+  vec2 b = i + 1.0 + w3 / g1;
+  return g0.y * (g0.x * simCell(a) + g1.x * simCell(vec2(b.x, a.y))) + g1.y * (g0.x * simCell(vec2(a.x, b.y)) + g1.x * simCell(b));
+}`;
+const SIM_GLSL = `uniform sampler2D u_sim;\nuniform vec2 u_grid;\nvec3 simCell(vec2 at) { return texture2D(u_sim, at / u_grid).xyz; }${SIM}\n`;
+const SIM_SKSL = `uniform shader u_sim;\nuniform vec2 u_grid;\nvec3 simCell(vec2 at) { return vec3(u_sim.eval(clamp(at, vec2(0.5), u_grid - 0.5)).rgb); }${SIM}\n`;
+
 /** OKLab to sRGB (Björn Ottosson's matrices). */
 const COLOR = `
 vec3 labToRgb(vec3 c) {
@@ -68,13 +89,13 @@ vec4 paint(vec2 at) {
   return vec4(labToRgb(mix(u_ground, v.xyz, u_strength)), a);
 }`;
 
-const body = (shader: ShaderDefinition) => `${UNIFORMS}${(shader.input ?? []).map((kind) => INPUTS[kind]).join("")}${collect(shader.uses)}\n${shader.source}\n${COLOR}${DITHER}${PAINT}`;
+const body = (shader: ShaderDefinition, sim: string) => `${UNIFORMS}${shader.sim ? sim : ""}${(shader.input ?? []).map((kind) => INPUTS[kind]).join("")}${collect(shader.uses)}\n${shader.source}\n${COLOR}${DITHER}${PAINT}`;
 
 export const VERTEX = "attribute vec2 a_position;\nvoid main() { gl_Position = vec4(a_position, 0.0, 1.0); }";
 
 /** WebGL source. A `field` is drawn small with it, and `ENLARGE` puts it on screen. */
 export function toGlsl(shader: ShaderDefinition): string {
-  return `precision highp float;\nuniform float u_flip;\n${body(shader)}
+  return `precision highp float;\nuniform float u_flip;\n${body(shader, SIM_GLSL)}
 void main() {
   vec2 at = vec2(gl_FragCoord.x, u_flip - gl_FragCoord.y) / u_density;
   vec4 v = paint(at);
@@ -99,7 +120,7 @@ void main() {
 
 /** Skia source for React Native. `u_density` is the canvas pixels per point. */
 export function toSksl(shader: ShaderDefinition): string {
-  return `${body(shader)}
+  return `${body(shader, SIM_SKSL)}
 half4 main(vec2 at) {
   vec4 v = paint(at / u_density);
   return half4(half3(dither(v.rgb, floor(at)) * v.a), half(v.a));

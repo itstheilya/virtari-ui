@@ -1,91 +1,69 @@
 import type { ShaderDefinition } from "../types";
 
 /**
- * A calm liquid surface, lit from the top start corner. Each press sends out
- * rings that bend what lies under them and catch the light, and a drag pushes a
- * bow wave ahead of the finger. For a hero, an empty state, a large card or a
- * surface that is pressed, such as a pull to refresh area.
+ * Clear water over a colored floor. Wind waves cross it, each at the speed that
+ * waves of its length have, and a finger moves the water itself: a press sends
+ * out rings that come back from the edge, and a drag leaves a wake. For a hero,
+ * an empty state, a large card or a surface that is pressed, such as a pull to
+ * refresh area.
  */
-export const ripple: ShaderDefinition<"swell" | "rings" | "gloss"> = {
+export const ripple: ShaderDefinition<"swell" | "depth" | "gloss"> = {
   name: "ripple",
   kind: "field",
   resolution: 1,
-  uses: ["noise", "rotate", "ramp"],
+  uses: ["noise", "rotate", "ramp", "wind"],
   params: {
     swell: { default: 0.5, min: 0, max: 1 },
-    rings: { default: 0.6, min: 0, max: 1 },
+    depth: { default: 0.6, min: 0, max: 1 },
     gloss: { default: 0.6, min: 0, max: 1 },
   },
   still: 9,
-  grain: 0.08,
-  input: ["taps", "trail"],
+  grain: 0.05,
+  input: ["pointer"],
+  sim: { kind: "water", reach: 30, depth: 30, speed: 300, tension: 1, fade: 1.6, thick: 90, level: 0.25 },
   source: `
-vec2 rippleAt(vec2 place) {
-  return rotate((place - 0.5) * u_size, -u_angle) / (u_scale * min(u_size.x, u_size.y));
-}
-// One press: a short train of rings around a front that runs outwards and widens.
-float rippleRing(vec2 q, vec3 tap) {
-  float age = max(tap.z, 0.0);
-  float live = step(0.0, tap.z) * smoothstep(2.9, 1.2, age) * smoothstep(0.0, 0.1, age);
-  float x = length(q - rippleAt(tap.xy)) - 0.5 * age;
-  float w = 0.05 + 0.07 * age;
-  float e = (x + 0.6 * w) / w;
-  return live * exp(-e * e) * cos(x * 6.2831853 / (0.11 + 0.05 * age)) / (1.0 + 1.6 * age);
-}
-float rippleHeight(vec2 q, float t) {
-  vec2 v = q * vec2(1.0, 1.55) + vec2(u_seed * 3.7, u_seed * 8.3);
-  float h = (0.2 + 0.8 * u_param.x) * (0.06 * noise(v + vec2(t, 0.6 * t)) + 0.022 * noise(v * 2.2 + vec2(5.0 - 1.4 * t, t)));
-  float k = 0.04 * u_param.y;
-  h += k * (rippleRing(q, u_tap1) + rippleRing(q, u_tap2) + rippleRing(q, u_tap3) + rippleRing(q, u_tap4));
-
-  // A moving finger pushes a curved wave ahead of it, with a second, weaker one behind,
-  // and leaves a shallow furrow along the chain that follows it.
-  vec2 head = rippleAt(u_trail1.xy);
-  vec2 back = rippleAt(u_trail5.xy);
-  vec2 move = head - back;
-  float speed = length(move);
-  float push = u_trail1.z * u_trail5.z * u_trail5.z * smoothstep(0.004, 0.1, speed);
-  vec2 dir = move / max(speed, 0.0001);
-  vec2 d = q - head;
-  float along = dot(d, dir);
-  float across = dir.x * d.y - dir.y * d.x;
-  float x = along - 0.05 + 2.6 * across * across;
-  float bow = exp(-x * x / 0.0011) * cos(x * 70.0) * exp(-across * across / 0.03) * smoothstep(-0.32, -0.02, along);
-  vec2 d3 = q - rippleAt(u_trail3.xy);
-  vec2 d6 = q - rippleAt(u_trail6.xy);
-  float furrow = exp(-dot(d, d) / 0.003) + 0.7 * u_trail3.z * exp(-dot(d3, d3) / 0.004) + 0.45 * u_trail6.z * exp(-dot(d6, d6) / 0.006);
-  return h + k * (1.1 * push * bow - (0.25 + 0.45 * push) * u_trail1.z * furrow);
-}
 vec4 shade(vec2 uv, vec2 p, vec2 px, float t) {
-  t *= 0.045;
-  float e = 0.012;
-  float h0 = rippleHeight(p, t);
-  float hx1 = rippleHeight(p + vec2(e, 0.0), t);
-  float hx2 = rippleHeight(p - vec2(e, 0.0), t);
-  float hy1 = rippleHeight(p + vec2(0.0, e), t);
-  float hy2 = rippleHeight(p - vec2(0.0, e), t);
-  vec2 g = vec2(hx1 - hx2, hy1 - hy2) / (2.0 * e);
-  float bend = -(hx1 + hx2 + hy1 + hy2 - 4.0 * h0) / (e * e);
+  float swell = 0.3 + 1.4 * u_param.x;
+  float deep = 60.0 + 200.0 * u_param.y;
+  // A slow drift under the waves keeps their pattern from repeating.
+  vec2 q = px + 30.0 * vec2(noise(px / 300.0 + vec2(0.03 * t, u_seed)), noise(px / 300.0 + vec2(4.7, 0.03 * t)));
+  vec2 slope;
+  vec3 curve;
+  wind(q, t, slope, curve);
+  // The light that lands here came through the surface a little to the side.
+  wind(q - 0.3 * swell * deep * slope, t, slope, curve);
+  vec2 one = 5.0 / u_size;
+  vec3 left = sim(uv - vec2(one.x, 0.0));
+  vec3 right = sim(uv + vec2(one.x, 0.0));
+  vec3 up = sim(uv - vec2(0.0, one.y));
+  vec3 down = sim(uv + vec2(0.0, one.y));
+  vec2 g = swell * slope + rotate(0.25 * (left.yz + right.yz + up.yz + down.yz), -u_angle);
 
-  vec3 n = normalize(vec3(-g * 2.6, 1.0));
-  vec3 light = normalize(vec3(-0.3, -0.5, 0.82));
-  float lit = dot(n, light) - light.z;
-  // Slopes turned away darken less than the others brighten: no dark smudges on calm water.
-  lit = max(lit, 0.0) + 0.5 * min(lit, 0.0);
-  vec3 mid = normalize(light + vec3(0.0, 0.0, 1.0));
-  float facing = max(dot(n, mid), 0.0);
-  float spec = 0.5 * pow(facing, 18.0) + 0.7 * pow(facing, 120.0);
-
-  // The floor of the pool, seen through the surface, so it shifts where the surface tilts.
-  vec2 seen = p - 0.5 * g;
-  float floorTone = mix(0.5, 0.42, u_dark) + 0.14 * (uv.y - 0.5) + 0.16 * noise(seen * 0.8 + vec2(u_seed * 2.1 + 3.0, 0.5 * t));
+  vec3 n = normalize(vec3(-g, 1.0));
+  // The surface is a lens for the light that reaches the floor: bright where it draws the rays together.
+  // Where the finger bends it hardest the rays would cross many times in one pixel, so there the lens gets weaker.
+  vec3 ring = 0.075 * deep * vec3(right.y - left.y, down.z - up.z, 0.5 * (right.z - left.z + down.y - up.y));
+  vec3 lens = 0.5 * swell * deep * curve + ring / (1.0 + 0.7 * length(ring));
+  float area = (1.0 + lens.x) * (1.0 + lens.y) - lens.z * lens.z;
+  float gather = clamp(1.15 / (0.35 + abs(area)) - 0.85, -0.45, 1.7);
+  vec2 seen = px + 0.12 * deep * n.xy / n.z;
+  float short1 = min(u_size.x, u_size.y);
+  float tone = mix(0.46, 0.4, u_dark) + 0.12 * (uv.y - 0.5) + 0.2 * noise(seen / short1 * 0.9 + vec2(u_seed * 2.1 + 3.0, 0.02 * t));
   float way = 2.0 * u_dark - 1.0;
-  // A crest gathers the light on the floor below it, a trough spreads it.
-  float gather = clamp(bend * 0.035, -1.0, 1.0);
-  vec3 c = ramp(floorTone + way * (mix(0.3, 0.42, u_dark) * lit + 0.16 * gather));
-  float shine = clamp(u_param.z * (mix(1.15, 1.0, u_dark) * spec + 0.25 * max(gather, 0.0)), 0.0, 1.0);
-  c.x = mix(c.x, max(c.x, 0.97), shine);
-  c.yz *= 1.0 - 0.5 * shine;
+  vec3 c = ramp(tone + way * 0.2 * gather);
+  c.x += 0.06 * max(gather, 0.0);
+
+  // What the surface mirrors: a soft sky, brighter ahead, more of it the flatter the look.
+  vec3 back = vec3(-2.0 * n.x * n.z, -2.0 * n.y * n.z, 2.0 * n.z * n.z - 1.0);
+  float fresnel = 0.02 + 0.98 * pow(1.0 - n.z, 1.4);
+  float sky = smoothstep(-0.7, 0.9, dot(back.xy, vec2(-0.35, -0.94)) * 1.6);
+  c.x += (mix(0.10, 0.2, u_dark) * (sky - 0.36)) * (0.35 + 2.5 * fresnel);
+  vec3 sun = normalize(vec3(-0.36, -0.52, 0.78));
+  float facing = max(dot(back, sun), 0.0);
+  float glint = u_param.z * (0.22 * pow(facing, 14.0) + 0.95 * pow(facing, 160.0));
+  glint = clamp(glint, 0.0, 1.0);
+  c.x = mix(c.x, max(c.x, 0.985), glint);
+  c.yz *= 1.0 - 0.7 * glint;
   return vec4(c, 1.0);
 }`,
 };

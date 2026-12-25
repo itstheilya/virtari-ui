@@ -65,6 +65,8 @@ export interface Frame {
   pointer: readonly [number, number, number];
   /** The uniforms of the shader's inputs, from `inputUniforms`. */
   inputs?: Record<string, number | number[]>;
+  /** The matter of a shader that has some. Without it the surface is at rest. */
+  sim?: Sim | null;
   params: readonly [number, number, number, number];
 }
 ```
@@ -75,6 +77,8 @@ Source: `packages/react-shaders/src/gl.ts`
 export interface Painter {
   /** `wait` while the shader compiles in the background, `failed` when it can not be drawn. */
   paint(frame: Frame, target: CanvasRenderingContext2D): "done" | "wait" | "failed";
+  /** Whether the browser can hand a shader the grid of a simulation. */
+  matter: boolean;
   /** False when the browser draws on the processor. Then only stills are worth it. */
   fast: boolean;
 }

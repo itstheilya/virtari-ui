@@ -89,7 +89,7 @@ One row per package. Read the package skill for exact exports and props.
 | `virtari-native-core` | `Direction`, `Environment`, `ThemeScope`, `ContentStyle`, `BaseText`, `FieldState`, `Surface`, `ControlGlass` | Provider, theme hooks, Surface, text plumbing, field context and the portal every overlay uses. |
 | `virtari-native-fonts` | `VirtariFonts`, `FontFiles` | The Virtari typefaces for React Native: Geist, Geist Mono, Vazirmatn for Persian and Readex Pro for Arabic, chosen by language and loaded with expo-font. |
 | `virtari-native-primitives` | `Slot`, `Pressable`, `PressScale`, `PressState`, `PressMotion`, `PressContent`, `Presence`, `Overlay` | Behaviour without a look of its own: Pressable, Overlay, presence, anchoring, Collapse and FieldFrame. |
-| `virtari-native-shaders-core` | `Lab`, `ShaderParam`, `ShaderDefinition`, `ShaderPalette`, `ShaderStrength`, `ShaderPaletteName`, `ShaderInputState`, `BurstFront` | Shader sources, palettes, grain and cost limits, the same as on the web. |
+| `virtari-native-shaders-core` | `Lab`, `ShaderParam`, `ShaderSim`, `ShaderDefinition`, `ShaderPalette`, `ShaderStrength`, `ShaderPaletteName`, `ShaderInputState` | Shader sources, palettes, grain and cost limits, the same as on the web. |
 | `virtari-native-sheet` | `Sheet`, `SheetScroll`, `SheetPresentation` | The panel for a choice: a bottom sheet on a phone, a popover at its trigger on a tablet and a centred panel in a low window. |
 | `virtari-native-surface-bordered` | no component | The bordered surface mode for Virtari Native: surfaces separate by a line. |
 | `virtari-native-surface-elevated` | no component | The elevated surface mode for Virtari Native: surfaces separate by a shadow. |
