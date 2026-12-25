@@ -345,7 +345,6 @@
     }
 
     .vds-editor-toolbar-select-content {
-      --select-content-bg: var(--vds-editor-panel-bg);
       --select-content-radius: var(--vds-radius-select-content);
     }
 
@@ -362,6 +361,11 @@
       align-items: center;
       min-inline-size: 0;
       flex: 1 1 auto;
+    }
+
+    /* The room for the check of the current row, so shortcuts line up in one column. */
+    .vds-editor-toolbar-select-item:not(:has(> .vds-select-item-indicator)) {
+      padding-inline-end: calc(var(--select-item-padding-inline) + var(--select-item-gap) + 0.75rem);
     }
 
   .vds-editor-toolbar-link-row {
@@ -544,13 +548,8 @@
       --vds-radius-select-content,
       var(--vds-radius-element, 0.5rem)
     );
-    background:
-      linear-gradient(
-        180deg,
-        color-mix(in oklch, var(--vds-editor-bg) 98%, transparent),
-        var(--vds-editor-panel-bg)
-      );
-    background-color: var(--vds-editor-bg, #ffffff);
+    /* The color of every floating layer. The editor's own background is a field's, which can let text through. */
+    background-color: var(--vds-overlay-bg, var(--vds-color-surface, #ffffff));
     box-shadow:
       var(--vds-control-rim, 0 0 0 0 transparent),
       0 18px 36px -28px color-mix(in oklch, black 42%, transparent),
@@ -559,6 +558,13 @@
     backdrop-filter: var(--vds-overlay-backdrop, none);
     font-size: var(--vds-text-xs, 0.75rem);
     line-height: var(--vds-leading-snug, 1.375);
+  }
+
+  /* A menu is as wide as its longest row, so a label never makes room for its shortcut. */
+  .vds-editor-menu {
+    inline-size: max-content;
+    min-inline-size: min(13.5rem, calc(100vw - 1rem));
+    max-inline-size: calc(100vw - 1rem);
   }
 
   .vds-editor-color-panel {
@@ -577,6 +583,7 @@
 
   .vds-editor-insert-menu {
     inline-size: min(13.75rem, calc(100vw - 1rem));
+    min-inline-size: 0;
     max-block-size: min(13rem, calc(100vh - 2rem));
   }
 

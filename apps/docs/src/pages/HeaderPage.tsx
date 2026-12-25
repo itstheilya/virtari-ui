@@ -31,14 +31,15 @@ function DemoFrame({
       aria-label={label}
       style={{
         position: "relative",
-        overflowY: "auto",
+        overflow: "auto",
         blockSize: height,
         border: "1px solid var(--vds-color-border-muted)",
         borderRadius: "var(--vds-radius-surface)",
         background: "var(--vds-color-bg)",
       }}
     >
-      {children}
+      {/* A phone shows the example at its own width and scrolls it sideways. */}
+      <div style={{ minInlineSize: "32rem" }}>{children}</div>
     </div>
   );
 }

@@ -335,6 +335,16 @@
         "default": "./dist/scroll-area/index.cjs"
       }
     },
+    "./scroll-lock": {
+      "import": {
+        "types": "./dist/scroll-lock/index.d.ts",
+        "default": "./dist/scroll-lock/index.js"
+      },
+      "require": {
+        "types": "./dist/scroll-lock/index.d.cts",
+        "default": "./dist/scroll-lock/index.cjs"
+      }
+    },
     "./select": {
       "import": {
         "types": "./dist/select/index.d.ts",

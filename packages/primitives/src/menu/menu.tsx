@@ -12,13 +12,13 @@ import * as PopperPrimitive from '../popper';
 import { createPopperScope } from '../popper';
 import { Portal as PortalPrimitive } from '../portal';
 import { Presence } from '../presence';
+import { ScrollLock } from '../scroll-lock';
 import { Primitive, dispatchDiscreteCustomEvent } from '../primitive';
 import * as RovingFocusGroup from '../roving-focus';
 import { createRovingFocusGroupScope } from '../roving-focus';
 import { createSlot } from '../slot';
 import { useCallbackRef } from '../use-callback-ref';
 import { hideOthers } from 'aria-hidden';
-import { RemoveScroll } from 'react-remove-scroll';
 
 import type { Scope } from '../context';
 
@@ -392,7 +392,7 @@ const MenuContentImpl = React.forwardRef<MenuContentImplElement, MenuContentImpl
     const pointerDirRef = React.useRef<Side>('right');
     const lastPointerXRef = React.useRef(0);
 
-    const ScrollLockWrapper = disableOutsideScroll ? RemoveScroll : React.Fragment;
+    const ScrollLockWrapper = disableOutsideScroll ? ScrollLock : React.Fragment;
     const scrollLockWrapperProps = disableOutsideScroll
       ? { as: Slot, allowPinchZoom: true }
       : undefined;

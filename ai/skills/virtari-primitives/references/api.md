@@ -315,6 +315,16 @@ Version: 1.0.0. Export entry points (exact package.json map):
       "default": "./dist/scroll-area/index.cjs"
     }
   },
+  "./scroll-lock": {
+    "import": {
+      "types": "./dist/scroll-lock/index.d.ts",
+      "default": "./dist/scroll-lock/index.js"
+    },
+    "require": {
+      "types": "./dist/scroll-lock/index.d.cts",
+      "default": "./dist/scroll-lock/index.cjs"
+    }
+  },
   "./select": {
     "import": {
       "types": "./dist/select/index.d.ts",
@@ -860,6 +870,8 @@ Use CSS entry points only if they appear in this map. Foundation CSS packages ex
 - `ScrollAreaScrollbarProps` (type) from `@virtari-packages/primitives/scroll-area`; source: `packages/primitives/src/scroll-area/index.ts`.
 - `ScrollAreaThumbProps` (type) from `@virtari-packages/primitives/scroll-area`; source: `packages/primitives/src/scroll-area/index.ts`.
 - `ScrollAreaViewportProps` (type) from `@virtari-packages/primitives/scroll-area`; source: `packages/primitives/src/scroll-area/index.ts`.
+- `ScrollLock` (export) from `@virtari-packages/primitives/scroll-lock`; source: `packages/primitives/src/scroll-lock/index.ts`.
+- `ScrollLockProps` (type) from `@virtari-packages/primitives/scroll-lock`; source: `packages/primitives/src/scroll-lock/index.ts`.
 - `Arrow` (export) from `@virtari-packages/primitives/select`; source: `packages/primitives/src/select/index.ts`.
 - `Content` (export) from `@virtari-packages/primitives/select`; source: `packages/primitives/src/select/index.ts`.
 - `Group` (export) from `@virtari-packages/primitives/select`; source: `packages/primitives/src/select/index.ts`.
@@ -1282,6 +1294,8 @@ export function useIsHydrated();
 - `packages/primitives/src/scroll-area/index.ts`
 - `packages/primitives/src/scroll-area/scroll-area.tsx`
 - `packages/primitives/src/scroll-area/use-state-machine.ts`
+- `packages/primitives/src/scroll-lock/index.ts`
+- `packages/primitives/src/scroll-lock/scroll-lock.tsx`
 - `packages/primitives/src/select/index.ts`
 - `packages/primitives/src/select/select.tsx`
 - `packages/primitives/src/separator/index.ts`
