@@ -8,7 +8,7 @@ All documentation sections importing this package (some demonstrate another pack
 - `shaders/2` — {say("Playground", "زمین بازی")}; source `apps/docs/src/pages/ShadersPage.tsx` lines 335–398.
 - `shaders/3` — {say("In real places", "در جاهای واقعی")}; source `apps/docs/src/pages/ShadersPage.tsx` lines 403–526.
 - `shaders/4` — {say("Rules of use", "قاعده‌های استفاده")}; source `apps/docs/src/pages/ShadersPage.tsx` lines 528–577.
-- `shaders/5` — {say("Usage", "استفاده")}; source `apps/docs/src/pages/ShadersPage.tsx` lines 579–606.
+- `shaders/5` — {say("Usage", "استفاده")}; source `apps/docs/src/pages/ShadersPage.tsx` lines 579–612.
 - `skeleton/1` — Shapes; source `apps/docs/src/pages/SkeletonPage.tsx` lines 8–15.
 - `skeleton/2` — Card Layout; source `apps/docs/src/pages/SkeletonPage.tsx` lines 17–26.
 - `skeleton/3` — Usage; source `apps/docs/src/pages/SkeletonPage.tsx` lines 28–39.

@@ -16,7 +16,27 @@ In a project with `virtari.json`, the pack installs alone, without any other com
 virtari add shaders
 ```
 
-It adds `components/shaders` (the `Shader` component and its two stylesheets) and `lib/shaders-core` (sources, palettes and limits). In package mode install `@virtari-packages/react-shaders` and import `@virtari-packages/react-shaders/styles` once. The only dependencies are React and the Virtari utilities; there is no WebGL library.
+It adds `components/shaders` (the `Shader` component and its two stylesheets), `lib/shaders-core` (palettes, input and limits) and one shader, `mesh`. Add the others you draw one by one, or by use. Each brings the component along.
+
+```sh
+virtari add shader-ripple shader-swipe
+virtari add shaders-touch        # ripple, trail, stir, relief, cloth, filings
+virtari add shaders-scroll       # portal, strata, current, melt
+virtari add shaders-controls     # wake, pull, swipe, level, edge, reveal, voice
+virtari add shaders-backgrounds  # the other 18
+virtari add shaders-all
+```
+
+An installed shader is one file of 1 to 5 KB, imported from that file:
+
+```tsx
+import { Shader } from "./virtari/components/shaders";
+import { ripple } from "./virtari/lib/shaders-core/shaders/ripple";
+```
+
+`shaders-all` also adds `lib/shaders-core/shaders/index.ts`, which exports every one.
+
+React Native has the same items, in its own registry. In package mode install `@virtari-packages/react-shaders` and import `@virtari-packages/react-shaders/styles` once. The only dependencies are React and the Virtari utilities; there is no WebGL library.
 
 ```tsx
 import { Shader, mesh } from "@virtari-packages/react-shaders";
@@ -162,7 +182,7 @@ The numbers are the worst pixel on screen, grain included, over three moments of
 
 ## Writing a shader
 
-One file in `packages/shaders-core/src/shaders`, one named export, one line in `index.ts`. The source defines
+One file in `packages/shaders-core/src/shaders`, one named export, one line in `index.ts`, and one group in `scripts/lib/shader-items.mjs`, from which the registry makes its install item. The source defines
 
 ```glsl
 vec4 shade(vec2 uv, vec2 p, vec2 px, float t)

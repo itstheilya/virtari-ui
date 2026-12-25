@@ -19,7 +19,7 @@ Use the existing package and its composition API. Verify the installed version a
 
 ## Integration rules
 
-- Import Shader and each shader by name (such as mesh, ripple or swipe) and import @virtari-packages/react-shaders/styles once. In a source-owned project run virtari add shaders; it installs alone.
+- Import Shader and each shader by name (such as mesh, ripple or swipe) and import @virtari-packages/react-shaders/styles once. In a source-owned project, virtari add shaders installs the component with mesh only. Add each other shader you draw with virtari add shader-<name>, or a group with shaders-touch, shaders-scroll, shaders-controls or shaders-backgrounds, and import it from <target>/lib/shaders-core/shaders/<name>.
 - Wrap content with <Shader shader={mesh}> to give it a background, or put <Shader fill … /> as the first child of a positioned parent such as Card to lie behind its content.
 - Pick by place: mesh is the default background, smoke the quietest one behind text, silk and aurora for heroes and bands, liquid, gel and film for a hero or one feature card, fluted, dots and contour as texture, halo around one highlighted card or prompt field, chrome, caustics, foam, pins and nebula for one special hero or card, filaments and dust as light texture. docs/shaders.md has the full tables.
 - Use strength="quiet" under text: --vds-color-text and --vds-color-text-muted stay above 4.5:1 in every shader and named palette. soft and vivid are for places with no text on them.

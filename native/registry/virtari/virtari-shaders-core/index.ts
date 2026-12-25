@@ -5,4 +5,3 @@ export { createPalette, hueOf, paletteFrom, rgbToLab, SHADER_PALETTES, type Shad
 export { ENLARGE, VERTEX, toGlsl, toSksl } from "./compose";
 export { createInput, inputUniforms, moveInput, placeInput, pressInput, releaseInput, scrollInput, stepInput, type ShaderInputState } from "./input";
 export { grainTile } from "./grain";
-export * from "./shaders";

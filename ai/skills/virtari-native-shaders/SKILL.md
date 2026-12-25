@@ -18,7 +18,7 @@ React Native package of Virtari Native (snapshot 0.1.0). It mirrors the web pack
 ## Integration rules
 
 - Wrap content, <Shader shader={mesh}><Hero /></Shader>, or put <Shader shader={mesh} fill /> first inside a Card or any other parent so it lies behind the rest. Give a wrapping shader its size with style or with its content.
-- Import each shader by name from the package, such as mesh. Only the ones you import are bundled and compiled.
+- Import each shader by name from the package, such as mesh. Only the ones you import are bundled and compiled. In a source-owned app, virtari add shaders installs the component with mesh only; add each other shader with virtari add shader-<name>, or a group with shaders-touch, shaders-scroll, shaders-controls or shaders-backgrounds, and import it from lib/shaders-core/shaders/<name>.
 - palette takes a name from SHADER_PALETTES, which follows the theme in light, dark and OLED and turns to the hues of the primary and accent colors, or one to four theme colors from faint to strong, such as [theme.color.primaryBg, theme.color.primarySolid].
 - strength is quiet, soft or vivid, or a number from 0 to 1. Keep quiet under body text. fade melts one edge, or all four with edges, into the surface behind.
 - The ground is the canvas, or the panel color with fill. On any other surface pass ground with that surface's theme color, so weak strengths and fades end in the right color.

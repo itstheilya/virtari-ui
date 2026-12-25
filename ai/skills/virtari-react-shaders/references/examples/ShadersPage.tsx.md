@@ -582,6 +582,11 @@ export function ShadersPage() {
       </Section>
 
       <Section title={say("Usage", "استفاده")} description={say("Import the shaders you use by name, so the others stay out of the bundle. Import the styles once.", "شیدرهایی را که لازم دارید با نام وارد کنید تا بقیه وارد باندل نشوند. استایل‌ها را یک بار وارد کنید.")}>
+        <Stack gap="md">
+        <Text as="p" tone="muted" leading="relaxed">{say("As source, install the component and only the shaders you draw. Each is one file of 1 to 5 KB.", "به‌صورت سورس، خود کامپوننت و فقط شیدرهایی را که می‌خواهید نصب کنید. هر کدام یک فایل ۱ تا ۵ کیلوبایتی است.")}</Text>
+        <div dir="ltr"><CodeBlock renderer="static" language="shell" code={`virtari add shaders                      # the component, with mesh
+virtari add shader-ripple shader-swipe   # single shaders
+virtari add shaders-touch                # a group: touch, scroll, controls or backgrounds`} /></div>
         <div dir="ltr">
           <CodeBlock
             renderer="static"
@@ -608,6 +613,7 @@ import "@virtari-packages/react-shaders/styles";
 />`}
           />
         </div>
+        </Stack>
       </Section>
     </PreviewPage.Provider>
   );

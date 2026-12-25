@@ -5,6 +5,7 @@ import path from "node:path";
 import process from "node:process";
 import { promisify } from "node:util";
 import { fileURLToPath } from "node:url";
+import { COMPONENT_NEEDS, EVERY_SHADER, SHADER_CORE, installedCoreIndex, isSharedFile, shaderItems } from "./lib/shader-items.mjs";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const packagesRoot = path.join(root, "packages");
@@ -383,6 +384,21 @@ async function createPrimitiveItems(info, packageByName, output) {
   return items;
 }
 
+async function createShaderItems(info, output) {
+  const items = [];
+  for (const { needs, file, ...item } of shaderItems(info.files, info.targetDirectory)) {
+    const registryRelative = file && posix(path.join("registry", "virtari", item.name, path.posix.basename(file)));
+    if (file) output.set(registryRelative, normalizeSource(await readFile(path.join(info.absolute, "src", file), "utf8")));
+    items.push({
+      ...item,
+      author: "Virtari",
+      registryDependencies: needs.map(registryAddress).sort(),
+      ...(file ? { files: [{ path: registryRelative, type: "registry:file", target: `~/${posix(path.join(info.targetDirectory, file))}` }] } : {}),
+    });
+  }
+  return items;
+}
+
 function itemDescription(info) {
   if (info.directory.startsWith("react-")) return `${titleFrom(info.directory)} source component with Virtari tokens, behavior, and editable styles.`;
   return info.manifest.description ?? `${titleFrom(info.directory)} source files for Virtari.`;
@@ -477,11 +493,17 @@ async function createOutput() {
       if (scriptEntries.has(relative) && styleEntry && !content.includes(`./${styleEntry}`)) {
         content = `import "./${styleEntry}";\n${content}`;
       }
+      if (info.directory === SHADER_CORE) {
+        if (!isSharedFile(relative)) continue;
+        if (relative === "index.ts") content = installedCoreIndex(content);
+      }
       content = normalizeSource(content);
       output.set(registryRelative, content);
       files.push({ path: registryRelative, type: "registry:file", target: `~/${target}` });
     }
+    if (info.directory === SHADER_CORE) items.push(...await createShaderItems(info, output));
     const dependency = await dependencyData(info, packageByName, utilExports);
+    if (info.directory === "react-shaders") dependency.registryDependencies = [...dependency.registryDependencies, ...COMPONENT_NEEDS.map(registryAddress)].sort();
     items.push({
       name: info.item,
       type: registryType(info.directory),
@@ -506,7 +528,7 @@ async function createOutput() {
     title: "Virtari Complete",
     description: "The complete Virtari source component collection. Prefer individual items for smaller applications.",
     author: "Virtari",
-    registryDependencies: [registryAddress("virtari-base"), registryAddress("virtari-utilities"), ...allComponents],
+    registryDependencies: [registryAddress("virtari-base"), registryAddress("virtari-utilities"), ...allComponents, registryAddress(EVERY_SHADER)],
   });
 
   const licenseAddress = registryAddress("virtari-license");

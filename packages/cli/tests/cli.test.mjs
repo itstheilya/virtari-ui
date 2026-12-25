@@ -25,26 +25,9 @@ function run(cwd, args, expectedStatus = 0) {
   return result;
 }
 
-test("init and add install type-safe editable source without internal package imports", async (t) => {
-  const cwd = await fixture(t);
-  run(cwd, ["init", "--registry", registry, "--no-install", "--no-skills"]);
-  run(cwd, ["add", "button", "--no-install"]);
-
-  const button = await readFile(path.join(cwd, "src/virtari/components/button/Button.tsx"), "utf8");
-  const buttonIndex = await readFile(path.join(cwd, "src/virtari/components/button/index.ts"), "utf8");
-  const installedLicense = await readFile(path.join(cwd, "src/virtari/LICENSE"), "utf8");
-  const config = JSON.parse(await readFile(path.join(cwd, "virtari.json"), "utf8"));
-  const manifest = JSON.parse(await readFile(path.join(cwd, "package.json"), "utf8"));
-  assert.equal(config.target, "src/virtari");
-  assert.match(installedLicense, /^MIT License/);
-  assert.match(await readFile(path.join(cwd, "src/virtari/THIRD_PARTY_NOTICES.md"), "utf8"), /Tabler Icons[\s\S]+Copyright \(c\) 2020-2026 Paweł Kuna/);
-  assert.match(button, /\.\.\/\.\.\/lib\/utils/);
-  assert.doesNotMatch(button, /(?:from\s*|import\s*)["']@virtari-packages\//);
-  assert.match(buttonIndex, /import "\.\/Button\.css"/);
-  assert.equal(manifest.dependencies?.["@floating-ui/react-dom"], undefined);
-  assert.equal(await readFile(path.join(cwd, "src/virtari/lib/primitives/slot/slot.tsx"), "utf8").then(() => true), true);
-
-  await writeFile(path.join(cwd, "src/app.tsx"), 'import { Button } from "./virtari/components/button";\nexport const App = () => <Button>Continue</Button>;\n');
+/** Compiles `source` as the application of a project with installed components. */
+async function typecheckApp(cwd, source) {
+  await writeFile(path.join(cwd, "src/app.tsx"), source);
   await writeFile(path.join(cwd, "src/styles.d.ts"), 'declare module "*.css";\n');
   const reactTypes = path.join(repositoryRoot, "apps/docs/node_modules/@types/react").replace(/\\/g, "/");
   await writeFile(path.join(cwd, "tsconfig.json"), JSON.stringify({
@@ -66,6 +49,28 @@ test("init and add install type-safe editable source without internal package im
   }, null, 2));
   const typecheck = spawnSync(process.execPath, [path.join(repositoryRoot, "node_modules/typescript/bin/tsc"), "-p", path.join(cwd, "tsconfig.json")], { cwd: repositoryRoot, encoding: "utf8" });
   assert.equal(typecheck.status, 0, typecheck.stdout || typecheck.stderr);
+}
+
+test("init and add install type-safe editable source without internal package imports", async (t) => {
+  const cwd = await fixture(t);
+  run(cwd, ["init", "--registry", registry, "--no-install", "--no-skills"]);
+  run(cwd, ["add", "button", "--no-install"]);
+
+  const button = await readFile(path.join(cwd, "src/virtari/components/button/Button.tsx"), "utf8");
+  const buttonIndex = await readFile(path.join(cwd, "src/virtari/components/button/index.ts"), "utf8");
+  const installedLicense = await readFile(path.join(cwd, "src/virtari/LICENSE"), "utf8");
+  const config = JSON.parse(await readFile(path.join(cwd, "virtari.json"), "utf8"));
+  const manifest = JSON.parse(await readFile(path.join(cwd, "package.json"), "utf8"));
+  assert.equal(config.target, "src/virtari");
+  assert.match(installedLicense, /^MIT License/);
+  assert.match(await readFile(path.join(cwd, "src/virtari/THIRD_PARTY_NOTICES.md"), "utf8"), /Tabler Icons[\s\S]+Copyright \(c\) 2020-2026 Paweł Kuna/);
+  assert.match(button, /\.\.\/\.\.\/lib\/utils/);
+  assert.doesNotMatch(button, /(?:from\s*|import\s*)["']@virtari-packages\//);
+  assert.match(buttonIndex, /import "\.\/Button\.css"/);
+  assert.equal(manifest.dependencies?.["@floating-ui/react-dom"], undefined);
+  assert.equal(await readFile(path.join(cwd, "src/virtari/lib/primitives/slot/slot.tsx"), "utf8").then(() => true), true);
+
+  await typecheckApp(cwd, 'import { Button } from "./virtari/components/button";\nexport const App = () => <Button>Continue</Button>;\n');
 
   run(cwd, ["doctor"]);
 });
@@ -81,6 +86,19 @@ test("diff detects consumer edits and add refuses to overwrite them", async (t) 
   assert.match(diff.stdout, /"status": "modified"/);
   const add = run(cwd, ["add", "button", "--no-install"], 1);
   assert.match(add.stderr, /Edited files would be overwritten/);
+});
+
+test("a shader installs alone, with the component that draws it and no other shader", async (t) => {
+  const cwd = await fixture(t);
+  run(cwd, ["init", "--registry", registry, "--no-install", "--no-skills"]);
+  run(cwd, ["add", "shader-ripple", "--no-install"]);
+  const core = path.join(cwd, "src/virtari/lib/shaders-core");
+  assert.deepEqual((await readdir(path.join(core, "shaders"))).sort(), ["mesh.ts", "ripple.ts"]);
+  assert.ok(existsSync(path.join(cwd, "src/virtari/components/shaders/Shader.tsx")));
+  assert.doesNotMatch(await readFile(path.join(core, "index.ts"), "utf8"), /\.\/shaders/);
+  await typecheckApp(cwd, 'import { Shader } from "./virtari/components/shaders";\nimport { ripple } from "./virtari/lib/shaders-core/shaders/ripple";\nexport const App = () => <Shader shader={ripple} />;\n');
+  run(cwd, ["add", "shaders-scroll", "--no-install"]);
+  assert.deepEqual((await readdir(path.join(core, "shaders"))).sort(), ["current.ts", "melt.ts", "mesh.ts", "portal.ts", "ripple.ts", "strata.ts"]);
 });
 
 test("registry targets cannot escape the consumer project", async (t) => {
