@@ -72,7 +72,6 @@ function codeFor(shader: ShaderDefinition, state: { palette: ShaderPaletteName; 
   if (state.scale !== DEFAULTS.scale) props.push(`scale={${state.scale}}`);
   if (state.seed !== DEFAULTS.seed) props.push(`seed={${state.seed}}`);
   if (state.grain !== null && state.grain !== (shader.grain ?? 0)) props.push(`grain={${state.grain}}`);
-  if (shader.pointer) props.push("interactive");
   const changed = Object.entries(shader.params).filter(([key, param]) => state.values[key] !== undefined && state.values[key] !== param.default);
   if (changed.length) props.push(`params={{ ${changed.map(([key]) => `${key}: ${state.values[key]}`).join(", ")} }}`);
   const tag = props.join(" ").length > 72 ? `<Shader\n  ${props.join("\n  ")}\n>` : `<Shader ${props.join(" ")}>`;
@@ -315,7 +314,7 @@ export function ShadersPage() {
         >
           <Stack gap="md">
             <Shader
-              shader={shader} palette={palette} strength={strength} motion={hoverMoving ? "still" : motion} scale={scale} seed={seed} grain={grain ?? undefined} params={values} interactive={shader.pointer}
+              shader={shader} palette={palette} strength={strength} motion={hoverMoving ? "still" : motion} scale={scale} seed={seed} grain={grain ?? undefined} params={values}
               className="shaders-stage" data-text={sample || undefined}
             >
               {sample && (

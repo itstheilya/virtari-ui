@@ -3,7 +3,7 @@ import test from "node:test";
 import * as pack from "../dist/index.js";
 
 const {
-  SHADER_LIMITS, SHADER_PALETTES, SHADER_STRENGTH, createPalette, densityFor, grainTile, hueOf, paletteFrom, paramsOf, rgbToLab, strengthOf, toGlsl, toSksl,
+  SHADER_LIMITS, SHADER_PALETTES, SHADER_STRENGTH, createInput, createPalette, densityFor, grainTile, hueOf, paletteFrom, paramsOf, rgbToLab, strengthOf, moveInput, placeInput, pressInput, releaseInput, scrollInput, stepInput, toGlsl, toSksl,
 } = pack;
 
 /** Every shader the package exports, with the name it is exported under. New ones are picked up by themselves. */
@@ -231,8 +231,8 @@ test("every shader states its kind, still frame and grain within range", () => {
       assert.equal(shader.kind, "field", `${shader.name}: only a field is drawn small`);
       assert.ok(shader.resolution > 0 && shader.resolution <= 2, `${shader.name}.resolution`);
     }
-    if (shader.pointer) assert.match(shader.source, /u_pointer/, `${shader.name} says it follows the pointer`);
-    else assert.doesNotMatch(shader.source, /u_pointer/, `${shader.name} reads u_pointer without pointer: true`);
+    const reads = { pointer: /u_pointer|u_velocity|u_hold/, trail: /u_trail\d/, taps: /u_tap\d/, scroll: /u_scroll/ };
+    for (const [kind, pattern] of Object.entries(reads)) assert.equal(pattern.test(shader.source), (shader.input ?? []).includes(kind), `${shader.name} lists ${kind} exactly when it reads it`);
   }
 });
 
@@ -264,4 +264,33 @@ test("every shader source keeps to the part of GLSL that WebGL and Skia share", 
 
 test("an unknown shared function is an error when the source is composed", () => {
   assert.throws(() => toGlsl({ name: "x", kind: "field", source: "", still: 0, params: {}, uses: ["nothing"] }), /Unknown shader function "nothing"/);
+});
+
+test("input follows a finger, swings after a press and comes to rest", () => {
+  const input = createInput();
+  assert.equal(stepInput(input, 0.016), false, "nothing moves at rest");
+  pressInput(input, 0.2, 0.3);
+  assert.deepEqual(input.place.slice(0, 2), [0.2, 0.3], "it starts under the finger instead of flying in");
+  let peak = 0;
+  for (let index = 1; index <= 60; index++) { moveInput(input, 0.2 + index * 0.01, 0.3); stepInput(input, 1 / 60); peak = Math.max(peak, input.hold); }
+  assert.ok(peak > 1, "the press is a spring");
+  assert.ok(input.velocity[0] > 0.1 && Math.abs(input.velocity[1]) < 0.01);
+  assert.ok(input.trail[5][0] < input.trail[0][0], "the chain lags behind");
+  assert.ok(input.taps[0][2] > 0.9 && input.taps[1][2] === -1);
+  releaseInput(input, true);
+  let steps = 0;
+  while (stepInput(input, 1 / 60) && steps < 600) steps++;
+  assert.ok(steps < 300, `it rests after ${steps} frames`);
+  assert.ok(input.place[2] < 0.01 && Math.abs(input.hold) < 0.01);
+});
+
+test("scrolling gives a place and a speed that dies down, and late frames stay stable", () => {
+  const input = createInput();
+  placeInput(input, 0.1);
+  assert.deepEqual(input.scroll, [0.1, 0]);
+  for (let index = 1; index <= 30; index++) { scrollInput(input, 0.1 + index * 0.02, 40); stepInput(input, 1 / 60); }
+  assert.ok(input.scroll[1] > 0.5 && input.scroll[0] > 0.5);
+  pressInput(input, 0.5, 0.5);
+  for (let index = 0; index < 60; index++) { stepInput(input, 0.5); assert.ok(Math.abs(input.hold) < 2); }
+  assert.ok(Math.abs(input.scroll[1]) < 0.01);
 });

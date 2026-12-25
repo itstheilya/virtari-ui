@@ -129,7 +129,22 @@ vec4 shade(vec2 uv, vec2 p, vec2 px, float t)
 | `u_param` | The numbers in `params`, in that order, as `.x` `.y` `.z` `.w`. |
 | `u_size`, `u_density` | Box in CSS pixels, and canvas pixels per CSS pixel. One canvas pixel is `1.0 / u_density` in `px`. |
 | `u_ground`, `u_c1` to `u_c4` | OKLab colors. The ground is the surface behind. `u_c1` is closest to it, `u_c4` furthest. |
-| `u_dark`, `u_seed`, `u_pointer` | 1 in dark themes. The arrangement. Pointer place in `uv`, then its strength from 0 to 1. |
+| `u_dark`, `u_seed` | 1 in dark themes. The arrangement. |
+
+### Input
+
+A shader that reacts lists what it needs in `input`. Only then do these uniforms exist. Both platforms run the same springs, from `input.ts`.
+
+| `input` | Uniforms |
+| --- | --- |
+| `pointer` | `u_pointer` (place in `uv`, then presence 0 to 1), `vec2 u_velocity` (speed, -1 to 1 on each axis), `float u_hold` (0 to 1 while pressed; a spring, so it passes 1 and swings after release) |
+| `trail` | `vec3 u_trail1` to `u_trail6`: points on a chain behind the finger, nearest first, each `uv` and presence |
+| `taps` | `vec3 u_tap1` to `u_tap4`: the last presses, `uv` and seconds since. The age is negative when there is none, and a tap ends after 3 seconds, so fade it out before that |
+| `scroll` | `vec2 u_scroll`: how far the box has passed through the screen, 0 to 1 (0.5 in the middle), and the scroll speed, -1 to 1 |
+
+At rest all of them are calm: presence, speed, hold and scroll speed are 0. The image must look finished then, because that is also what reduced motion, a still and a server without a finger show. Turn a place in `uv` into `p` with `(place - 0.5) * u_size / min(u_size.x, u_size.y)`, which ignores `u_angle` and `u_scale`.
+
+A shader for a control, such as a slider or a swiped row, takes the state of that control through `params`, driven by a function, because only the application knows it.
 
 It returns OKLab color with alpha. `field` shaders return alpha 1. `detail` shaders return 0 where the surface should show.
 
@@ -141,6 +156,6 @@ Rules:
 - A field costs at most about 12 `noise` calls per pixel. Set `resolution` as low as the image allows: 0.3 for soft color, 1 to 1.5 for forms with an outline.
 - Keep `t` moving slowly enough that nothing in the image crosses the box in under about ten seconds, and pick `still` where the frame looks best.
 
-Look at it: `node packages/react-shaders/scripts/shoot.mjs <name>`, then with `--time=0,6,12,18`, `--width=390 --height=760` and `--strength=quiet`.
+Look at it: `node packages/react-shaders/scripts/shoot.mjs <name>`, then with `--time=0,6,12,18`, `--width=390 --height=760` and `--strength=quiet`. A shader with `input` also with `--gesture=tap`, `drag` or `scroll`.
 
 Check it: `pnpm --filter @virtari-packages/shaders-core test` reads every exported shader (name equal to its export, at most four params, defaults inside limits, the shared part of GLSL only). `node packages/react-shaders/scripts/check.mjs` compiles and animates each one in Chromium and measures text contrast on `quiet`; add `--unlisted` to include a file that `index.ts` does not export yet, and `--shader=<name>` for one. It needs Playwright with Chromium.
