@@ -19,11 +19,9 @@
 /* Landing: one room. A single layer of light lies behind header, page and footer; nothing has a band of its own.
    It is as long as the page, so the light changes as you go down: a horizon behind the product window, the body
    of the world under it, two quiet lights further down and one rising at the end.
-   It is drawn from the tokens of `.landing`, so the brand dial retints the air. The coming shader takes this slot.
-   The app shell keeps `will-change: transform` for its drawer, which makes `position: fixed` inside it scroll with
-   the page anyway; the layer is therefore laid along the page instead of being pinned to the screen. */
+   It is drawn from the tokens of `.landing`, so the brand dial retints the air. It is laid along the page, not pinned. */
 /* Padding, not a margin on the header: a margin would collapse through and push the whole page, room included, down. */
-.docs-app[data-page="home"] { isolation: isolate; background: none; padding-block-start: 12px; }
+.docs-app[data-page="home"] { position: relative; isolation: isolate; background: none; padding-block-start: 12px; }
 .landing {
   --site-header: 84px; --sec: clamp(72px, 9vw, 144px);
   /* Above the horizon is air, below it the body of the world the panels hang over. */
@@ -32,7 +30,7 @@
   --room-rim: var(--vds-color-white);
   --room-glow: color-mix(in oklch, var(--vds-color-primary-7) 62%, transparent);
   --room-far: color-mix(in oklch, var(--vds-color-primary-7) 80%, transparent);
-  --room-accent: color-mix(in oklch, var(--vds-color-accent-6) 24%, transparent);
+  --room-accent: color-mix(in oklch, var(--vds-color-accent-6) 55%, transparent);
   --room-grain: .45; --room-r: 170vmax;
   overflow-x: clip;
 }
@@ -42,7 +40,7 @@
   --room-rim: color-mix(in oklch, var(--vds-color-primary-11) 85%, transparent);
   --room-glow: color-mix(in oklch, var(--vds-color-primary-9) 52%, transparent);
   --room-far: color-mix(in oklch, var(--vds-color-primary-9) 30%, transparent);
-  --room-accent: color-mix(in oklch, var(--vds-color-accent-9) 6%, transparent);
+  --room-accent: color-mix(in oklch, var(--vds-color-accent-9) 13%, transparent);
   --room-grain: .7;
 }
 .landing::before, .landing::after { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none; }
@@ -58,6 +56,8 @@
 }
 /* The sky: the shader moves only above the horizon, and its light gathers where the world begins. */
 .landing > .backdrop { inset: 0 0 auto; block-size: 100lvh; background: none; mask-image: radial-gradient(circle var(--room-r) at 50% calc(64lvh + var(--room-r)), transparent 100%, #000 calc(100% + 1px), #000 calc(100% + 14lvh), transparent calc(100% + 62lvh)); }
+/* Held back in dark, so light text keeps 4.5:1 wherever the bright folds drift. */
+.landing[data-theme="dark"] > .backdrop { opacity: .5; }
 /* Fine grain over the light: without it eight-bit gradients this wide show steps. */
 .landing::after { background: url("../assets/mesh/grain.png") 0 0 / var(--bd-grain-size); opacity: var(--room-grain); mix-blend-mode: soft-light; }
 
@@ -99,7 +99,7 @@
 .hero { padding-block: clamp(40px, 7vw, 104px) var(--sec); }
 .hero-copy { display: grid; justify-items: center; gap: clamp(16px, 1.6vw, 24px); margin-block-end: clamp(36px, 5vw, 72px); text-align: center; }
 .hero-copy h1 { max-inline-size: 12ch; }
-.landing .hero-copy p { color: color-mix(in oklch, var(--vds-color-text) 82%, var(--vds-color-text-muted)); max-inline-size: min(40ch, 100% - 24px); font-size: clamp(17px, .5vw + 15px, 22px); line-height: 1.45; }
+.landing .hero-copy p { color: color-mix(in oklch, var(--vds-color-text) 92%, var(--vds-color-text-muted)); max-inline-size: min(40ch, 100% - 24px); font-size: clamp(17px, .5vw + 15px, 22px); line-height: 1.45; }
 .hero-copy .site-actions { justify-content: center; margin-block-start: 8px; }
 
 /* Tiles */
@@ -171,7 +171,7 @@
 .wall-copy > :is(h2, p:not(.wall-hint)) { margin-inline: 8px; }
 .wall-verbs { inline-size: 100%; margin-block-start: 4px; }
 .wall-verbs .vds-tabs-trigger { --tabs-trigger-height: 44px; --tabs-trigger-padding-inline: 2px; --tabs-trigger-font-size: 13px; white-space: nowrap; }
-.well { display: grid; grid-template-columns: minmax(0, 1fr); place-items: center; block-size: 320px; padding: 20px; overflow: hidden; border-radius: calc(var(--panel-r) - 10px); background: var(--well-bg); box-shadow: inset 0 1px 0 var(--vds-color-neutral-a3); animation: try-in 360ms var(--vds-ease-out) both; }
+.well { display: grid; grid-template-columns: minmax(0, 1fr); place-items: center; block-size: 260px; padding: 20px; overflow: hidden; border-radius: calc(var(--panel-r) - 10px); background: var(--well-bg); box-shadow: inset 0 1px 0 var(--vds-color-neutral-a3); animation: try-in 360ms var(--vds-ease-out) both; }
 .well > * { max-inline-size: 100%; }
 @keyframes try-in { from { opacity: 0; transform: scale(.96); } }
 [data-try="date-picker"] > * { zoom: .8; }
@@ -197,7 +197,7 @@
 
 /* Charts: three panels straight on the room, the day twice as wide as its two answers */
 .charts-space { min-block-size: 1590px; }
-.charts-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; }
+.charts-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; align-items: start; }
 .charts-grid > .vds-card { --vds-surface-bg: transparent; padding: clamp(20px, 2vw, 32px); }
 
 /* Brand hue */
@@ -268,7 +268,7 @@
 /* On the landing the header floats: a glass capsule, not a bar. */
 .docs-app[data-page="home"] .site-header {
   inset-block-start: 12px; inline-size: min(100% - 24px, 1248px); margin-inline: auto; padding-inline: 24px 12px; border: 0; border-radius: 999px;
-  background: color-mix(in srgb, var(--vds-color-bg) 70%, transparent); backdrop-filter: blur(32px) saturate(1.6);
+  background: color-mix(in srgb, var(--vds-color-bg) 82%, transparent); backdrop-filter: blur(32px) saturate(1.6);
   box-shadow: inset 0 1px 0 var(--panel-edge), inset 0 0 0 1px var(--vds-color-neutral-a3), 0 16px 40px -24px var(--vds-color-neutral-a8);
 }
 
@@ -279,7 +279,7 @@
   .landing p { font-size: 17px; }
   .wall-panel { padding: 32px 24px 24px; }
   .wall-verbs .vds-tabs-trigger { --tabs-trigger-padding-inline: 6px; --tabs-trigger-font-size: 14px; }
-  .well { block-size: 380px; }
+  .well { block-size: 340px; }
   .hue-panel { padding: 40px; }
   .hue-themes { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .charts-space { min-block-size: 1180px; }
@@ -296,7 +296,7 @@
   .wall-copy > :is(h2, p:not(.wall-hint)), .landing .wall-hint { margin-inline: 0; }
   .wall-verbs { margin-block-start: 12px; }
   .landing .wall-hint { order: 0; }
-  .well { block-size: 520px; }
+  .well { block-size: 400px; }
   .hue-panel { grid-template-columns: minmax(0, 400px) minmax(0, 1fr); grid-template-areas: "dial copy" "dial side"; align-items: center; gap: 28px clamp(40px, 6vw, 96px); padding: 56px; padding-inline-end: 64px; }
   .hue-copy { grid-area: copy; align-self: end; }
   .dial { grid-area: dial; inline-size: 100%; }

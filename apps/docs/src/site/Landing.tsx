@@ -24,13 +24,13 @@ export function Landing({ dark, surfaceStyle, onSurfaceStyleChange }: LandingPro
   const theme = dark ? "dark" : "light";
   const brand = useMemo(() => brandFor(chosen), [chosen]);
   return (
-    <BrandContext value={brand}><main id="main" tabIndex={-1} className="landing" data-theme={theme} data-surface-style={surfaceStyle} style={brand[theme]}>
+    <BrandContext value={brand}><main id="main" tabIndex={-1} className="landing" data-theme={theme} data-brand={chosen ?? undefined} data-surface-style={surfaceStyle} style={brand[theme]}>
       <GooFilter />
       <Backdrop name="hero" moving />
       <section className="hero" aria-labelledby="hero-title">
         <div className="site-wrap hero-copy">
           <h1 id="hero-title">{say("A design system you can touch.", "دیزاین سیستمی که می‌شود لمسش کرد.")}</h1>
-          <p>{say(`${COMPONENT_COUNT} components for React and React Native. Five surface modes. Installed as source you own.`, `${number(COMPONENT_COUNT)} کامپوننت برای ری‌اکت و ری‌اکت نیتیو. پنج سبک سطح. به‌صورت سورس نصب می‌شود و مال شماست.`)}</p>
+          <p>{say(`${COMPONENT_COUNT} components for React and React Native, in five surface modes, installed as source you own.`, `${number(COMPONENT_COUNT)} کامپوننت برای ری‌اکت و ری‌اکت نیتیو، در پنج سبک سطح، به‌صورت سورسی که مال خودتان است.`)}</p>
           <div className="site-actions">
             <Button asChild size="lg"><a href={href("components")}>{say("Browse components", "دیدن کامپوننت‌ها")}</a></Button>
             <Button asChild size="lg" variant="ghost" color="contrast"><a href={href("installation")}>{say("Get started", "شروع کنید")}</a></Button>

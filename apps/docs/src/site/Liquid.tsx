@@ -1,6 +1,7 @@
 import { useEffect, useId, useLayoutEffect, useRef, useState, type KeyboardEvent, type PointerEvent, type RefObject } from "react";
 import { SegmentedControl, SegmentedControlItem } from "@virtari-packages/react-segmented-control";
 import type { SurfaceStyle } from "../App";
+import { IconBookmark, IconHome, IconMessageCircle, IconTicket } from "@virtari-packages/react-icons";
 import { Backdrop } from "./Backdrop";
 import { useBrand } from "./brand";
 import { Liquid as Engine, type Wake } from "./liquid";
@@ -187,7 +188,7 @@ export function Liquid({ mode, onMode, dark, persian, state, wake }: LiquidProps
         {!compact && <div role="tablist" aria-label={say("Surface mode of the interface", "سبک سطح رابط")} aria-owns={SURFACES.map((_, i) => `${id}-tab-${i}`).join(" ")} />}
         {SURFACES.map((surface, i) => {
           const open = i === index, glass = surface.id === "glass" || surface.id === "liquid-glass";
-          const face = <span ref={node => { faces.current[i] = node; }} className="liquid-face-in"><span className="liquid-card"><span className="liquid-name">{pick(surface.name)}</span></span></span>;
+          const face = <span ref={node => { faces.current[i] = node; }} className="liquid-face-in"><span className="liquid-card"><span className="liquid-name">{pick(surface.name)}</span><span className="liquid-rail"><IconHome size={18} /><IconTicket size={18} /><IconBookmark size={18} /><IconMessageCircle size={18} /></span></span></span>;
           return (
             <div key={surface.id} ref={node => { panels.current[i] = node; }} className="liquid-panel" data-open={open || undefined}
               data-theme={theme} data-surface-style={surface.id} style={brand[theme]}>

@@ -57,10 +57,10 @@ export function ChartDay() {
       </div>
       <div className="charts-grid">
         <Day onHour={onHour} />
-        <ChartCard title={say("What they order", "چه سفارش می‌دهند")} description={say(`At ${at}`, `ساعت ${at}`)} tableToggle={tableWords(say)}>
-          <RankChart data={drinks.map((label, index) => ({ key: String(index), label, value: ORDERS[hour][index] }))} locale={locale} />
+        <ChartCard title={say("Items", "اقلام")} description={say(`At ${at}`, `ساعت ${at}`)} tableToggle={tableWords(say)}>
+          <RankChart data={drinks.map((label, index) => ({ key: String(index), label, value: ORDERS[hour][index] })).filter(item => item.value > 0)} locale={locale} />
         </ChartCard>
-        <ChartCard title={say("Where they have it", "کجا می‌خورند")} description={say(`At ${at}`, `ساعت ${at}`)} tableToggle={tableWords(say)}>
+        <ChartCard title={say("Eat in or away", "داخل یا بیرون‌بر")} description={say(`At ${at}`, `ساعت ${at}`)} tableToggle={tableWords(say)}>
           <DonutChart data={places.map((label, index) => ({ key: String(index), label, value: Math.round(TOTALS[hour] * PLACES[hour][index] / 100) }))}
             caption={say("orders", "سفارش")} height={220} locale={locale} />
         </ChartCard>

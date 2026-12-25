@@ -84,7 +84,7 @@ export const StageApp = memo(function StageApp({ persian, state }: { persian: bo
                 <CardDescription>{t("Platform 4, coach 12, bed 31", "سکوی ۴، واگن ۱۲، تخت ۳۱")}</CardDescription>
               </CardHeader>
               <CardContent>
-                <div className="app-route" dir="ltr"><span><b>21:40</b>{t("Madrid", "مادرید")}</span><Progress value={boarded ? 100 : 35} size="sm" aria-label={t("Time until boarding", "زمان تا سوار شدن")} /><span><b>07:30</b>{t("Lisbon", "لیسبون")}</span></div>
+                <div className="app-route"><span><b>{t("21:40", "۲۱:۴۰")}</b>{t("Madrid", "مادرید")}</span><Progress value={boarded ? 100 : 35} size="sm" aria-label={t("Time until boarding", "زمان تا سوار شدن")} /><span><b>{t("07:30", "۰۷:۳۰")}</b>{t("Lisbon", "لیسبون")}</span></div>
                 <Button fullWidth variant={boarded ? "soft" : "solid"} onClick={() => setBoarded(now => !now)}>{boarded ? t("Undo check-in", "لغو پذیرش") : t("Check in", "پذیرش")}</Button>
               </CardContent>
             </Card>

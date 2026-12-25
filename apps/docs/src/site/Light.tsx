@@ -6,6 +6,6 @@ import type { BackdropProps } from "./Backdrop";
 export function Light({ name, wake, moving }: BackdropProps) {
   const motion = moving ? "auto" : "still";
   if (name === "wake") return <Shader fill shader={wakeShader} strength="vivid" motion={motion} params={wake} />;
-  if (name === "hero") return <Shader fill shader={mesh} strength="vivid" motion={motion} />;
+  if (name === "hero") return <Shader fill shader={mesh} palette="spark" strength="vivid" motion={motion} />;
   return <Shader fill shader={liquid} strength="vivid" motion={motion} />;
 }

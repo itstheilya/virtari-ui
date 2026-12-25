@@ -50,7 +50,7 @@ export function TryWall() {
       <div className="panel wall-panel">
         <div className="wall-copy">
           <h2 id="wall-title">{say("Every one of them is live.", "همه‌شان زنده‌اند.")}</h2>
-          <p>{say("Pick what your hand wants to do, then do it.", "انتخاب کنید دستتان چه کاری بکند، بعد انجامش دهید.")}</p>
+          <p>{say("Choose a gesture and try it.", "یک حرکت انتخاب کنید و امتحانش کنید.")}</p>
           <SegmentedControl className="wall-verbs" fullWidth value={verb} onValueChange={setVerb} aria-label={say("Interaction", "نوع تعامل")}>
             {VERBS.map(entry => <SegmentedControlItem key={entry.id} value={entry.id}>{pick(entry.name)}</SegmentedControlItem>)}
           </SegmentedControl>

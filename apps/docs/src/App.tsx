@@ -364,7 +364,7 @@ export default function App() {
         )}
       </PageErrorBoundary>
       <SiteFooter />
-      <Toaster />
+      {activePage !== "toast" && <Toaster />}
     </div>
   );
 }
