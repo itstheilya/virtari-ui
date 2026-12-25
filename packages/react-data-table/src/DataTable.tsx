@@ -87,7 +87,6 @@ import type {
   DataTableServerRequestState,
   DataTableSize,
   DataTableStatePairs,
-  DataTableViewMode,
   DataTableViewModeSetting,
   DataTableVirtualizationOptions,
 } from "./types";

@@ -493,6 +493,9 @@ importers:
       '@virtari-packages/native-primitives':
         specifier: workspace:*
         version: link:../native-primitives
+      '@virtari-packages/native-segmented-control':
+        specifier: workspace:*
+        version: link:../native-segmented-control
       '@virtari-packages/native-table':
         specifier: workspace:*
         version: link:../native-table

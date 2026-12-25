@@ -1585,16 +1585,6 @@
     border-color: transparent;
   }
 
-  .vds-data-table-row-actions {
-    display: inline-flex;
-    align-items: center;
-    justify-content: flex-end;
-    gap: var(--vds-space-1, 0.25rem);
-    inline-size: 100%;
-    min-inline-size: 0;
-    white-space: nowrap;
-  }
-
   .vds-data-table-actions-cell-item-icon {
     display: inline-flex;
     margin-inline-end: var(--vds-space-2, 0.5rem);

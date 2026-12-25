@@ -1,13 +1,16 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import type { Table } from "@tanstack/react-table";
 
+import type { DataTableLabels } from "../labels";
+import { columnLabel } from "./column-label";
+
 /**
  * Visually-hidden `aria-live="polite"` region that announces sort,
  * filter, and selection state changes to screen readers.
  *
  * Must be rendered as a child of the root to share the same focus region.
  */
-export function useSrAnnouncements<TData>(table: Table<TData>): string {
+export function useSrAnnouncements<TData>(table: Table<TData>, labels: DataTableLabels): string {
   const [message, setMessage] = useState<string>("");
   const lastSorted = useRef<string>("");
   const lastFilterCount = useRef<number>(0);
@@ -32,33 +35,36 @@ export function useSrAnnouncements<TData>(table: Table<TData>): string {
       .join(",");
     if (key === lastSorted.current) return;
     lastSorted.current = key;
-    if (!key) setMessage("Sorting cleared.");
+    const first = sorting[0];
+    if (!first) setMessage(labels.sortCleared);
     else {
-      const first = sorting[0]!;
-      const rest = sorting.length > 1 ? `, plus ${sorting.length - 1} more` : "";
+      const column = table.getColumn(first.id);
       setMessage(
-        `Sorted by ${first.id}, ${first.desc ? "descending" : "ascending"}${rest}.`,
+        labels.sortedBy(
+          column ? columnLabel(column as Parameters<typeof columnLabel>[0]) : first.id,
+          first.desc ? "desc" : "asc",
+          sorting.length - 1,
+        ),
       );
     }
-  }, [sorting]);
+  }, [sorting, labels, table]);
 
   useEffect(() => {
     if (filterCount === lastFilterCount.current) return;
     lastFilterCount.current = filterCount;
     const rows = table.getFilteredRowModel().rows.length;
-    if (filterCount === 0) setMessage("Filters cleared.");
-    else setMessage(`${filterCount} filter${filterCount === 1 ? "" : "s"} active. ${rows} result${rows === 1 ? "" : "s"}.`);
-  }, [filterCount, table]);
+    setMessage(
+      filterCount === 0 ? labels.filtersCleared : labels.filtersActive(filterCount, rows),
+    );
+  }, [filterCount, labels, table]);
 
   useEffect(() => {
     if (selectedCount === lastSelectedCount.current) return;
     lastSelectedCount.current = selectedCount;
-    if (selectedCount === 0) setMessage("Selection cleared.");
-    else
-      setMessage(
-        `${selectedCount} row${selectedCount === 1 ? "" : "s"} selected.`,
-      );
-  }, [selectedCount]);
+    setMessage(
+      selectedCount === 0 ? labels.selectionCleared : labels.rowsSelected(selectedCount),
+    );
+  }, [labels, selectedCount]);
 
   return message;
 }

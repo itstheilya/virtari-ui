@@ -6,6 +6,7 @@ import {
   memo,
   useCallback,
   useEffect,
+  useLayoutEffect,
   useMemo,
   useRef,
   useState,
@@ -31,20 +32,32 @@ import type {
   Table,
 } from "@tanstack/react-table";
 import { flexRender } from "@tanstack/react-table";
+import { Button } from "../button";
+import type { ButtonProps } from "../button";
 import { Checkbox } from "../checkbox";
+import { InputField, InputIcon } from "../input";
+import { Spinner } from "../spinner";
 import { cn } from "../../lib/utils/cn";
 import { useComposedRefs } from "../../lib/utils/useComposedRefs";
 import {
   IconArrowsSort,
   IconChevronRight,
   IconChevronUp,
+  IconPin,
+  IconPinnedOff,
+  IconSearch,
 } from "../icons";
 
+import { DataTableColumnMenu } from "./ColumnMenu";
 import {
   DataTableProvider,
   useDataTableContext,
+  useDataTableStatic,
+  type DataTableContextValue,
 } from "./DataTableContext";
-import { composeRefs } from "./utils/compose-refs";
+import { useDataTableDrag } from "./drag-context";
+import { DEFAULT_DATA_TABLE_LABELS } from "./labels";
+import type { DataTableLabels } from "./labels";
 import { columnLabel } from "./utils/column-label";
 import { buildColumnSizeVars, columnVar } from "./utils/css-vars";
 import {
@@ -61,6 +74,7 @@ import { useColumnResize } from "./use-column-resize";
 import { useAutoFitColumn } from "./use-auto-fit-column";
 import { useHorizontalScrollShadow } from "./utils/scroll-sync";
 import { useScrollDrag } from "./utils/use-scroll-drag";
+import { isReorderable } from "./utils/reorder";
 import { stickyAttr } from "./utils/sticky";
 import type { DataTableStickyMode } from "./utils/sticky";
 import { useDataTableStickyStack } from "./utils/use-sticky-stack";
@@ -74,7 +88,7 @@ import type {
   DataTableServerRequestState,
   DataTableSize,
   DataTableStatePairs,
-  DataTableViewMode,
+  DataTableViewModeSetting,
   DataTableVirtualizationOptions,
 } from "./types";
 
@@ -103,9 +117,17 @@ type DataTableRootOwnProps = {
   virtualization?: false | DataTableVirtualizationOptions;
   columnResizeMode?: "onChange" | "onEnd";
   rowCount?: number;
-  viewMode?: DataTableViewMode;
-  defaultViewMode?: DataTableViewMode;
-  onViewModeChange?: (mode: DataTableViewMode) => void;
+  /** `auto` follows the width of the table: the list below `narrowWidth`, the
+   * table above it. A choice in the view toggle replaces it. */
+  viewMode?: DataTableViewModeSetting;
+  defaultViewMode?: DataTableViewModeSetting;
+  onViewModeChange?: (mode: DataTableViewModeSetting) => void;
+  /** Width in pixels under which `auto` shows the list. Default 640. */
+  narrowWidth?: number;
+  /** Words the table writes itself, for another language or another wording. */
+  labels?: Partial<DataTableLabels>;
+  /** Give every data column a menu: sort, pin, move, fit and hide. */
+  columnMenu?: boolean;
   onDataRequest?: (state: DataTableServerRequestState) => void;
   onCellEdit?: (
     row: Row<unknown>,
@@ -139,20 +161,23 @@ export type DataTableRootProps<TData, TValue = unknown> =
 /* Shared renderer that takes a fully-built TanStack table instance. */
 function DataTableRootRender<TData>({
   table,
-  size,
-  interactionMode,
-  bordered,
-  striped,
-  stickyHeader,
+  size = "md",
+  interactionMode = "table",
+  bordered = "rows",
+  striped = false,
+  stickyHeader = true,
   stickyOffset,
   stickyBottomOffset,
-  mode,
-  virtualization,
-  columnResizeMode,
+  mode = "client",
+  virtualization = false,
+  columnResizeMode = "onChange",
   rowCount,
   viewMode,
-  defaultViewMode,
+  defaultViewMode = "table",
   onViewModeChange,
+  narrowWidth = 640,
+  labels,
+  columnMenu = false,
   onCellEdit,
   onDataRequest,
   id,
@@ -160,39 +185,17 @@ function DataTableRootRender<TData>({
   style,
   children,
   forwardedRef,
-}: {
+}: Omit<DataTableRootOwnProps, keyof DataTableStatePairs> & {
   table: Table<TData>;
-  size: DataTableSize;
-  interactionMode: DataTableInteractionMode;
-  bordered: DataTableBorderMode;
-  striped: boolean;
-  stickyHeader: boolean;
-  stickyOffset: CSSProperties["top"] | undefined;
-  stickyBottomOffset: CSSProperties["bottom"] | undefined;
-  mode: DataTableMode;
-  virtualization: false | DataTableVirtualizationOptions;
-  columnResizeMode: "onChange" | "onEnd";
-  rowCount: number | undefined;
-  viewMode?: DataTableViewMode;
-  defaultViewMode?: DataTableViewMode;
-  onViewModeChange?: (mode: DataTableViewMode) => void;
-  onCellEdit?: (
-    row: Row<TData>,
-    columnId: string,
-    next: unknown,
-  ) => void | Promise<void>;
-  onDataRequest?: (state: DataTableServerRequestState) => void;
-  id: string | undefined;
-  className: string | undefined;
-  style: CSSProperties | undefined;
-  children: ReactNode;
   forwardedRef: React.Ref<HTMLDivElement>;
 }) {
-  const [viewModeState, setViewMode] = useControllableState<DataTableViewMode>({
+  const [viewSetting, setViewMode] = useControllableState<DataTableViewModeSetting>({
     value: viewMode,
-    defaultValue: defaultViewMode ?? "table",
+    defaultValue: defaultViewMode,
     onChange: onViewModeChange,
   });
+  const [narrow, setNarrow] = useState(false);
+  const resolvedLabels = useStableLabels(labels);
   /* Stage 11 — server-side mode: fire onDataRequest whenever any server-driven
    * state changes. Debounced 150ms to avoid firing on every key press.
    * An inline handler changes identity on every render, so it is read through
@@ -236,9 +239,11 @@ function DataTableRootRender<TData>({
       virtualization={virtualization}
       columnResizeMode={columnResizeMode}
       rowCount={rowCount}
-      viewMode={viewModeState}
+      viewMode={viewSetting === "auto" ? (narrow ? "list" : "table") : viewSetting}
       setViewMode={setViewMode}
-      onCellEdit={onCellEdit}
+      labels={resolvedLabels}
+      columnMenu={columnMenu}
+      onCellEdit={onCellEdit as DataTableContextValue<TData>["onCellEdit"]}
       onDataRequest={onDataRequest}
     >
       <DataTableRootDiv
@@ -253,12 +258,23 @@ function DataTableRootRender<TData>({
         stickyBottomOffset={stickyBottomOffset}
         mode={mode}
         virtualization={virtualization}
+        narrowWidth={viewSetting === "auto" ? narrowWidth : undefined}
+        onNarrowChange={setNarrow}
         forwardedRef={forwardedRef}
       >
         {children}
       </DataTableRootDiv>
     </DataTableProvider>
   );
+}
+
+/** An inline `labels` object is new on every render, its words are not. */
+function useStableLabels(labels: Partial<DataTableLabels> | undefined): DataTableLabels {
+  const last = useRef<DataTableLabels>(DEFAULT_DATA_TABLE_LABELS);
+  const next = { ...DEFAULT_DATA_TABLE_LABELS, ...labels };
+  const keys = Object.keys(next) as (keyof DataTableLabels)[];
+  if (keys.some((key) => last.current[key] !== next[key])) last.current = next;
+  return last.current;
 }
 
 /** Inner div split so we can read context (resizing flag) next to the DOM. */
@@ -272,6 +288,8 @@ function DataTableRootDiv({
   stickyBottomOffset,
   mode,
   virtualization,
+  narrowWidth,
+  onNarrowChange,
   className,
   style,
   children,
@@ -286,19 +304,30 @@ function DataTableRootDiv({
   stickyBottomOffset: CSSProperties["bottom"] | undefined;
   mode: DataTableMode;
   virtualization: false | DataTableVirtualizationOptions;
+  narrowWidth: number | undefined;
+  onNarrowChange: (narrow: boolean) => void;
   className: string | undefined;
   style: CSSProperties | undefined;
   children: ReactNode;
   forwardedRef: React.Ref<HTMLDivElement>;
 }) {
-  const rootRef = useRef<HTMLDivElement | null>(null);
-  const { table, scrollRef } = useDataTableContext();
+  const { table, scrollRef, rootRef, viewMode, labels } = useDataTableContext();
+  const composedRef = useComposedRefs(rootRef, forwardedRef);
+  useLayoutEffect(() => {
+    const root = rootRef.current;
+    if (!root || narrowWidth === undefined) return;
+    const measure = () => onNarrowChange(root.clientWidth < narrowWidth);
+    measure();
+    const observer = new ResizeObserver(measure);
+    observer.observe(root);
+    return () => observer.disconnect();
+  }, [narrowWidth, onNarrowChange, rootRef]);
   const resizingId = table.getState().columnSizingInfo.isResizingColumn as
     | string
     | false;
   const scrolledX = useHorizontalScrollShadow(scrollRef);
   useDataTableStickyStack(rootRef);
-  const announcement = useSrAnnouncements(table);
+  const announcement = useSrAnnouncements(table, labels);
   const rootStyle =
     stickyOffset === undefined && stickyBottomOffset === undefined
       ? style
@@ -313,7 +342,7 @@ function DataTableRootDiv({
         } as CSSProperties);
   return (
     <div
-      ref={composeRefs(rootRef, forwardedRef)}
+      ref={composedRef}
       className={cn("vds-data-table", className)}
       data-size={size}
       data-interaction-mode={interactionMode}
@@ -321,6 +350,7 @@ function DataTableRootDiv({
       data-striped={boolAttr(striped)}
       data-sticky-header={boolAttr(stickyHeader)}
       data-mode={mode}
+      data-view={viewMode}
       data-virtualized={boolAttr(virtualization !== false)}
       data-resizing={resizingId ? "" : undefined}
       data-scrolled-x={scrolledX}
@@ -341,142 +371,21 @@ function DataTableRootDiv({
 }
 
 /* Simple-API branch: builds the table internally. */
-function DataTableSimpleRoot<TData, TValue>({
-  columns,
-  data,
-  getRowId,
-  size = "md",
-  interactionMode = "table",
-  bordered = "rows",
-  striped = false,
-  stickyHeader = true,
-  stickyOffset,
-  stickyBottomOffset,
-  mode = "client",
-  virtualization = false,
-  columnResizeMode = "onChange",
-  rowCount,
-  viewMode,
-  defaultViewMode,
-  onViewModeChange,
-  onCellEdit,
-  onDataRequest,
-  id,
-  className,
-  style,
-  children,
-  forwardedRef,
-  defaultPagination,
-  ...statePairs
-}: DataTableRootOwnProps &
-  SimpleProps<TData, TValue> & {
-    forwardedRef: React.Ref<HTMLDivElement>;
-  }) {
+function DataTableSimpleRoot<TData, TValue>(
+  props: DataTableRootOwnProps &
+    SimpleProps<TData, TValue> & { forwardedRef: React.Ref<HTMLDivElement> },
+) {
+  const { mode = "client", virtualization = false, defaultPagination } = props;
   const table = useDataTable<TData, TValue>({
-    columns,
-    data,
-    getRowId,
-    mode,
-    columnResizeMode,
-    rowCount,
+    ...props,
     /* Virtual rows replace paging unless the consumer configures pages. */
     defaultPagination:
       defaultPagination ??
       (virtualization !== false && mode === "client"
         ? { pageIndex: 0, pageSize: Number.MAX_SAFE_INTEGER }
         : undefined),
-    ...(statePairs as DataTableStatePairs),
   });
-  return (
-    <DataTableRootRender<TData>
-      table={table}
-      size={size}
-      interactionMode={interactionMode}
-      bordered={bordered}
-      striped={striped}
-      stickyHeader={stickyHeader}
-      stickyOffset={stickyOffset}
-      stickyBottomOffset={stickyBottomOffset}
-      mode={mode}
-      virtualization={virtualization}
-      columnResizeMode={columnResizeMode}
-      rowCount={rowCount}
-      viewMode={viewMode}
-      defaultViewMode={defaultViewMode}
-      onViewModeChange={onViewModeChange}
-      onCellEdit={
-        onCellEdit as
-          | ((row: Row<TData>, columnId: string, next: unknown) => void | Promise<void>)
-          | undefined
-      }
-      onDataRequest={onDataRequest}
-      id={id}
-      className={className}
-      style={style}
-      forwardedRef={forwardedRef}
-    >
-      {children}
-    </DataTableRootRender>
-  );
-}
-
-/* Advanced-API branch: consumer passes the table. */
-function DataTableAdvancedRoot<TData>({
-  table,
-  size = "md",
-  interactionMode = "table",
-  bordered = "rows",
-  striped = false,
-  stickyHeader = true,
-  stickyOffset,
-  stickyBottomOffset,
-  mode = "client",
-  virtualization = false,
-  columnResizeMode = "onChange",
-  rowCount,
-  viewMode,
-  defaultViewMode,
-  onViewModeChange,
-  onCellEdit,
-  onDataRequest,
-  id,
-  className,
-  style,
-  children,
-  forwardedRef,
-}: DataTableRootOwnProps &
-  AdvancedProps<TData> & { forwardedRef: React.Ref<HTMLDivElement> }) {
-  return (
-    <DataTableRootRender<TData>
-      table={table}
-      size={size}
-      interactionMode={interactionMode}
-      bordered={bordered}
-      striped={striped}
-      stickyHeader={stickyHeader}
-      stickyOffset={stickyOffset}
-      stickyBottomOffset={stickyBottomOffset}
-      mode={mode}
-      virtualization={virtualization}
-      columnResizeMode={columnResizeMode}
-      rowCount={rowCount}
-      viewMode={viewMode}
-      defaultViewMode={defaultViewMode}
-      onViewModeChange={onViewModeChange}
-      onCellEdit={
-        onCellEdit as
-          | ((row: Row<TData>, columnId: string, next: unknown) => void | Promise<void>)
-          | undefined
-      }
-      onDataRequest={onDataRequest}
-      id={id}
-      className={className}
-      style={style}
-      forwardedRef={forwardedRef}
-    >
-      {children}
-    </DataTableRootRender>
-  );
+  return <DataTableRootRender<TData> {...props} table={table} />;
 }
 
 export const DataTableRoot = forwardRef(function DataTableRoot<
@@ -488,7 +397,7 @@ export const DataTableRoot = forwardRef(function DataTableRoot<
 ) {
   if ("table" in props && props.table) {
     return (
-      <DataTableAdvancedRoot<TData>
+      <DataTableRootRender<TData>
         {...(props as DataTableRootOwnProps & AdvancedProps<TData>)}
         forwardedRef={ref}
       />
@@ -788,6 +697,7 @@ export const DataTableTable = forwardRef<HTMLTableElement, DataTableTableProps>(
       // Re-evaluate when any column size changes
       table.getState().columnSizing,
       table.getState().columnOrder,
+      table.getState().columnPinning,
       table.getState().columnVisibility,
     ]);
 
@@ -941,14 +851,19 @@ export const DataTableHeaderGroup = forwardRef<
   { headerGroup, className, children, ...props },
   ref,
 ) {
+  const drag = useDataTableDrag();
   const headers = headerGroup.headers as Header<unknown, unknown>[];
   const content =
     typeof children === "function"
       ? (children as (h: Header<unknown, unknown>[]) => ReactNode)(headers)
       : (children ??
-          headers.map((header) => (
-            <DataTableHeaderCell key={header.id} header={header} />
-          )));
+          headers.map((header) => {
+            const Cell =
+              drag?.columns && header.subHeaders.length === 0 && isReorderable(header.column)
+                ? drag.HeaderCell
+                : DataTableHeaderCell;
+            return <Cell key={header.id} header={header} />;
+          }));
   return (
     <tr
       ref={ref}
@@ -978,6 +893,7 @@ export const DataTableHeaderCell = forwardRef<
   { header, className, style, children, ...props },
   ref,
 ) {
+  const { columnMenu } = useDataTableContext();
   const column = header.column;
   const sort = sortedAttr(header);
   const pin = pinnedAttr(column);
@@ -1035,6 +951,9 @@ export const DataTableHeaderCell = forwardRef<
               )
             )}
           </span>
+          {columnMenu && column.accessorFn && header.subHeaders.length === 0 && (
+            <DataTableColumnMenu column={column} />
+          )}
           {canResize && <DataTableResizeHandle header={header} />}
         </>
       )}
@@ -1251,12 +1170,7 @@ export const DataTableRow = forwardRef<HTMLTableRowElement, DataTableRowProps>(
     const selected = row.getIsSelected();
     const expanded = row.getIsExpanded();
     const pinned = rowPinnedAttr(row as Row<unknown>);
-    const cells = row.getVisibleCells() as Cell<unknown, unknown>[];
-    const content =
-      typeof children === "function"
-        ? (children as (cs: Cell<unknown, unknown>[]) => ReactNode)(cells)
-        : (children ??
-            cells.map((cell) => <DataTableCell key={cell.id} cell={cell} />));
+    const state = table.getState();
 
     return (
       <tr
@@ -1275,10 +1189,55 @@ export const DataTableRow = forwardRef<HTMLTableRowElement, DataTableRowProps>(
         className={cn("vds-data-table-row", className)}
         {...props}
       >
-        {content}
+        {typeof children === "function" ? (
+          (children as (cells: Cell<unknown, unknown>[]) => ReactNode)(
+            row.getVisibleCells() as Cell<unknown, unknown>[],
+          )
+        ) : (
+          children ?? (
+            <DataTableRowCells
+              row={row as Row<unknown>}
+              watch={[
+                selected,
+                expanded,
+                pinned,
+                position,
+                row.getCanSelect(),
+                table.options.columns,
+                table.options.meta,
+                state.sorting,
+                state.columnFilters,
+                state.globalFilter,
+                state.columnOrder,
+                state.columnPinning,
+                state.columnVisibility,
+                state.grouping,
+                /* A parent row also shows what is selected below it. */
+                row.subRows.length > 0 ? state.rowSelection : null,
+              ]}
+            />
+          )
+        )}
       </tr>
     );
   },
+);
+
+/* Cells are the costly part of a row. They render again only when something a
+ * cell can show has changed, so selecting one row leaves the others alone. */
+const DataTableRowCells = memo(
+  function DataTableRowCells({ row }: { row: Row<unknown>; watch: unknown[] }) {
+    return (
+      <>
+        {row.getVisibleCells().map((cell) => (
+          <DataTableCell key={cell.id} cell={cell} />
+        ))}
+      </>
+    );
+  },
+  (previous, next) =>
+    previous.row === next.row &&
+    previous.watch.every((value, index) => Object.is(value, next.watch[index])),
 );
 
 /* ────────────────────────────────────────────────────────────
@@ -1295,7 +1254,8 @@ export const DataTableCell = forwardRef<
   HTMLTableCellElement,
   DataTableCellProps
 >(function DataTableCell({ cell, className, style, children, ...props }, ref) {
-  const { interactionMode, table } = useDataTableContext();
+  const { interactionMode } = useDataTableStatic();
+  const { table } = cell.getContext();
   const column = cell.column;
   const pin = pinnedAttr(column);
   /* Grid mode uses roving tabindex — the first cell gets tabIndex=0 and
@@ -1491,9 +1451,10 @@ export const DataTableLoadingOverlay = forwardRef<
   HTMLDivElement,
   DataTableLoadingOverlayProps
 >(function DataTableLoadingOverlay(
-  { open = true, label = "Loading", className, children, ...props },
+  { open = true, label, className, children, ...props },
   ref,
 ) {
+  const { labels } = useDataTableStatic();
   if (!open) return null;
   return (
     <div
@@ -1505,7 +1466,12 @@ export const DataTableLoadingOverlay = forwardRef<
       className={cn("vds-data-table-loading", className)}
       {...props}
     >
-      {children ?? <span className="vds-data-table-loading-label">{label}</span>}
+      {children ?? (
+        <span className="vds-data-table-loading-label">
+          <Spinner size="sm" aria-hidden role="presentation" />
+          {label ?? labels.loading}
+        </span>
+      )}
     </div>
   );
 });
@@ -1538,15 +1504,13 @@ export const DataTableSortTrigger = forwardRef<
     },
     [column, onClick],
   );
-  const next = column.getNextSortingOrder();
-  const nextLabel =
-    next === "asc" ? "ascending" : next === "desc" ? "descending" : "no sort";
+  const { labels } = useDataTableStatic();
   return (
     <button
       ref={ref}
       type="button"
       data-sorted={sort}
-      aria-description={`Activate to sort: ${nextLabel}`}
+      aria-description={labels.sortHint(column.getNextSortingOrder())}
       className={cn("vds-data-table-sort-trigger", className)}
       onClick={handleClick}
       {...props}
@@ -1595,7 +1559,7 @@ function DataTableSortIcon({ sort }: DataTableSortIconProps) {
 export interface DataTableGlobalFilterProps
   extends Omit<
     InputHTMLAttributes<HTMLInputElement>,
-    "value" | "defaultValue" | "onChange"
+    "value" | "defaultValue" | "onChange" | "size"
   > {
   /** Debounce in ms before committing to table state. Default 150. */
   debounceMs?: number;
@@ -1613,13 +1577,13 @@ export const DataTableGlobalFilter = forwardRef<
     value,
     defaultValue,
     onValueChange,
-    placeholder = "Search…",
+    placeholder,
     className,
     ...props
   },
   ref,
 ) {
-  const { table } = useDataTableContext();
+  const { table, labels } = useDataTableContext();
   const currentTableValue =
     (table.getState().globalFilter as string | undefined) ?? "";
   const [local, setLocal] = useState<string>(
@@ -1652,16 +1616,23 @@ export const DataTableGlobalFilter = forwardRef<
   }, [local, debounceMs]);
 
   return (
-    <input
+    <InputField
+      size="sm"
+      aria-label={labels.searchTable}
+      {...props}
       ref={ref}
       type="search"
-      role="searchbox"
-      aria-label="Search table"
-      placeholder={placeholder}
+      placeholder={placeholder ?? labels.search}
       value={local}
       onChange={(e) => setLocal(e.target.value)}
       className={cn("vds-data-table-global-filter", className)}
-      {...props}
+      leftSection={
+        <InputIcon side="start">
+          <IconSearch stroke={1.75} focusable={false} />
+        </InputIcon>
+      }
+      clearable
+      clearLabel={labels.clearSearch}
     />
   );
 });
@@ -1681,7 +1652,7 @@ export function DataTableSelectAllCheckbox({
   className,
   scope = "page",
 }: DataTableSelectAllCheckboxProps) {
-  const { table } = useDataTableContext();
+  const { table, labels } = useDataTableContext();
   const allSelected =
     scope === "all"
       ? table.getIsAllRowsSelected()
@@ -1704,9 +1675,7 @@ export function DataTableSelectAllCheckbox({
       className={cn("vds-data-table-select-all", className)}
       checked={checked}
       aria-label={
-        scope === "all"
-          ? "Select all rows across pages"
-          : "Select all rows on this page"
+        scope === "all" ? labels.selectAllPages : labels.selectPage
       }
       onCheckedChange={() =>
         handler({
@@ -1726,20 +1695,38 @@ export function DataTableRowSelectCheckbox<TData>({
   row,
   className,
 }: DataTableRowSelectCheckboxProps<TData>) {
+  const { labels, selectionAnchor } = useDataTableStatic();
+  const { table } = row.getAllCells()[0]?.getContext() ?? {};
+  const shift = useRef(false);
   const selected = row.getIsSelected();
   const canSelect = row.getCanSelect();
-  const handler = row.getToggleSelectedHandler();
+  const toggle = () => {
+    const rows = table?.getRowModel().rows ?? [];
+    const from = shift.current
+      ? rows.findIndex((other) => other.id === selectionAnchor.current)
+      : -1;
+    const to = rows.findIndex((other) => other.id === row.id);
+    selectionAnchor.current = row.id;
+    shift.current = false;
+    if (from < 0 || to < 0) {
+      row.toggleSelected(!selected);
+      return;
+    }
+    /* Shift selects everything between the last row used and this one. */
+    for (const other of rows.slice(Math.min(from, to), Math.max(from, to) + 1)) {
+      if (other.getCanSelect()) other.toggleSelected(!selected);
+    }
+  };
   return (
     <Checkbox
       className={cn("vds-data-table-row-select", className)}
       checked={selected}
       disabled={!canSelect}
-      aria-label="Select row"
-      onCheckedChange={() =>
-        handler({
-          target: { checked: !selected },
-        } as unknown as React.ChangeEvent<HTMLInputElement>)
-      }
+      aria-label={labels.selectRow}
+      onClick={(event) => {
+        shift.current = event.shiftKey;
+      }}
+      onCheckedChange={toggle}
     />
   );
 }
@@ -1762,7 +1749,7 @@ export const DataTableResizeHandle = forwardRef<
   const { isResizing, onKeyDownAdjust, currentSize, minSize, maxSize } =
     useColumnResize(header);
   const { fit } = useAutoFitColumn(header.column.id);
-  const columnName = columnLabel(header.column);
+  const { labels } = useDataTableStatic();
   /* A drag toward the inline end widens the column in both directions. */
   const syncResizeDirection = (handle: HTMLElement) => {
     const { table } = header.getContext();
@@ -1777,7 +1764,7 @@ export const DataTableResizeHandle = forwardRef<
       ref={ref}
       role="separator"
       aria-orientation="vertical"
-      aria-label={`Resize ${columnName} column`}
+      aria-label={labels.resizeColumn(columnLabel(header.column))}
       aria-valuenow={Math.round(currentSize)}
       aria-valuemin={minSize}
       aria-valuemax={maxSize === Number.POSITIVE_INFINITY ? undefined : maxSize}
@@ -1899,7 +1886,7 @@ export function DataTableColumnGuide() {
  * ──────────────────────────────────────────────────────────── */
 
 export interface DataTablePinColumnTriggerProps<TData = unknown, TValue = unknown>
-  extends Omit<ButtonHTMLAttributes<HTMLButtonElement>, "children"> {
+  extends Omit<ButtonProps, "children"> {
   column: Column<TData, TValue>;
   side: "left" | "right";
   children?: ReactNode;
@@ -1912,27 +1899,45 @@ export const DataTablePinColumnTrigger = forwardRef<
   { column, side, className, children, onClick, ...props },
   ref,
 ) {
-  const pinned = column.getIsPinned();
-  const isPressed = pinned === side;
-  const toggle = () => {
-    column.pin(isPressed ? false : side);
-  };
+  const { labels } = useDataTableStatic();
+  const pressed = column.getIsPinned() === side;
   return (
-    <button
+    <PinButton
       ref={ref}
-      type="button"
-      aria-pressed={isPressed}
-      aria-label={`Pin column to ${side}`}
-      data-pinned={isPressed ? side : undefined}
+      pressed={pressed}
+      side={side}
+      aria-label={side === "left" ? labels.pinStart : labels.pinEnd}
       className={cn("vds-data-table-pin-trigger", className)}
       onClick={(e) => {
         onClick?.(e);
-        if (!e.defaultPrevented) toggle();
+        if (!e.defaultPrevented) column.pin(pressed ? false : side);
       }}
       {...props}
     >
-      {children ?? (isPressed ? "Unpin" : `Pin ${side}`)}
-    </button>
+      {children}
+    </PinButton>
+  );
+});
+
+const PinButton = forwardRef<
+  HTMLButtonElement,
+  ButtonProps & { pressed: boolean; side: string }
+>(function PinButton({ pressed, side, children, ...props }, ref) {
+  const Icon = pressed ? IconPinnedOff : IconPin;
+  return (
+    <Button
+      ref={ref}
+      type="button"
+      size="2xs"
+      variant={pressed ? "soft" : "ghost"}
+      color={pressed ? "primary" : "contrast"}
+      iconOnly={children === undefined}
+      aria-pressed={pressed}
+      data-pinned={pressed ? side : undefined}
+      {...props}
+    >
+      {children ?? <Icon size={14} stroke={1.75} aria-hidden focusable={false} />}
+    </Button>
   );
 });
 
@@ -1942,7 +1947,7 @@ export const DataTablePinColumnTrigger = forwardRef<
  * ──────────────────────────────────────────────────────────── */
 
 export interface DataTableRowExpandTriggerProps<TData = unknown>
-  extends Omit<ButtonHTMLAttributes<HTMLButtonElement>, "children"> {
+  extends Omit<ButtonProps, "children"> {
   row: Row<TData>;
   children?: ReactNode;
 }
@@ -1954,14 +1959,19 @@ export const DataTableRowExpandTrigger = forwardRef<
   { row, className, children, onClick, ...props },
   ref,
 ) {
+  const { labels } = useDataTableStatic();
   const canExpand = row.getCanExpand();
   const expanded = row.getIsExpanded();
   return (
-    <button
+    <Button
       ref={ref}
       type="button"
+      size="2xs"
+      variant="ghost"
+      color="contrast"
+      iconOnly={children === undefined}
       aria-expanded={expanded}
-      aria-label={expanded ? "Collapse row" : "Expand row"}
+      aria-label={expanded ? labels.collapseRow : labels.expandRow}
       disabled={!canExpand}
       data-expanded={expanded ? "" : undefined}
       className={cn("vds-data-table-row-expand-trigger", className)}
@@ -1974,13 +1984,13 @@ export const DataTableRowExpandTrigger = forwardRef<
       {children ?? (
         <IconChevronRight
           className="vds-data-table-row-expand-icon"
-          size={10}
+          size={14}
           stroke={1.75}
           aria-hidden
           focusable={false}
         />
       )}
-    </button>
+    </Button>
   );
 });
 
@@ -1989,7 +1999,7 @@ export const DataTableRowExpandTrigger = forwardRef<
  * ──────────────────────────────────────────────────────────── */
 
 export interface DataTableRowPinTriggerProps<TData = unknown>
-  extends Omit<ButtonHTMLAttributes<HTMLButtonElement>, "children"> {
+  extends Omit<ButtonProps, "children"> {
   row: Row<TData>;
   side: "top" | "bottom";
   children?: ReactNode;
@@ -2002,27 +2012,23 @@ export const DataTableRowPinTrigger = forwardRef<
   { row, side, className, children, onClick, ...props },
   ref,
 ) {
-  const pinned = row.getIsPinned();
-  const isPressed = pinned === side;
-  const toggle = () => {
-    row.pin(isPressed ? false : side);
-  };
+  const { labels } = useDataTableStatic();
+  const pressed = row.getIsPinned() === side;
   return (
-    <button
+    <PinButton
       ref={ref}
-      type="button"
-      aria-pressed={isPressed}
-      aria-label={`Pin row to ${side}`}
-      data-pinned={isPressed ? side : undefined}
+      pressed={pressed}
+      side={side}
+      aria-label={side === "top" ? labels.pinRowTop : labels.pinRowBottom}
       className={cn("vds-data-table-row-pin-trigger", className)}
       onClick={(e) => {
         onClick?.(e);
-        if (!e.defaultPrevented) toggle();
+        if (!e.defaultPrevented) row.pin(pressed ? false : side);
       }}
       {...props}
     >
-      {children ?? (isPressed ? "Unpin" : `Pin ${side}`)}
-    </button>
+      {children}
+    </PinButton>
   );
 });
 
@@ -2043,14 +2049,14 @@ export function DataTableColumnVisibility({
   className,
   filter,
 }: DataTableColumnVisibilityProps) {
-  const { table } = useDataTableContext();
+  const { table, labels } = useDataTableContext();
   const columns = table
     .getAllLeafColumns()
     .filter((c) => c.getCanHide() && (filter ? filter(c as Column<unknown, unknown>) : true));
   return (
     <ul
       role="group"
-      aria-label="Toggle column visibility"
+      aria-label={labels.columnVisibility}
       className={cn("vds-data-table-column-visibility", className)}
     >
       {columns.map((col) => {
@@ -2059,10 +2065,9 @@ export function DataTableColumnVisibility({
         return (
           <li key={col.id}>
             <label className="vds-data-table-column-visibility-item">
-              <input
-                type="checkbox"
+              <Checkbox
                 checked={visible}
-                onChange={(e) => col.toggleVisibility(e.target.checked)}
+                onCheckedChange={(checked) => col.toggleVisibility(checked === true)}
               />
               <span>{label}</span>
             </label>

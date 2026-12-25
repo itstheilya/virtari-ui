@@ -15,7 +15,7 @@ One row per package. Read the package skill for exact exports and props.
 | Skill | Main exports | Use for |
 | --- | --- | --- |
 | `virtari-react-carousel` | `Carousel`, `CarouselSlide`, `CarouselPaginationLook` | Swiper-backed carousel with Virtari navigation, pagination, effects and horizontal or vertical tracks. |
-| `virtari-react-data-table` | `DataTable`, `DataTableBody`, `DataTableCell`, `DataTableColumnGuide`, `DataTableColumnVisibility`, `DataTableEmpty`, `DataTableFooter`, `DataTableFooterCell` | Composable TanStack table with controlled state, server requests, virtualization, editing, filters, alternate views and optional drag-and-drop. |
+| `virtari-react-data-table` | `DataTable`, `DataTableBody`, `DataTableCell`, `DataTableColumnGuide`, `DataTableColumnVisibility`, `DataTableEmpty`, `DataTableFooter`, `DataTableFooterCell` | Data table with sorting, filters, selection, paging, server requests, virtualization and editing, drawn as a table, cards, a list or a board, with optional row, card and column dragging. |
 | `virtari-react-flow` | `FlowCanvas`, `FlowNodeActions`, `FlowNodeBody`, `FlowNodeDescription`, `FlowNodeEyebrow`, `FlowNodeFooter`, `FlowNodeHeader`, `FlowNodeMeta` | React Flow canvas wrapper, node shells, badge edges, simple layered layout and browser persistence helpers. |
 | `virtari-react-table` | `Table`, `TableHeader`, `TableBody`, `TableFooter`, `TableRow`, `TableHead`, `TableCell`, `TableCaption` | Native semantic table primitives with independent frame, row treatment, density, sorting indicators and sticky columns. |
 

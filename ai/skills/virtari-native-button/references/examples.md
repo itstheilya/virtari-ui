@@ -73,12 +73,12 @@ All documentation sections importing this package (some demonstrate another pack
 - `native-command/1` — Palette; source `native/apps/example/src/pages/CommandPage.tsx` lines 41–53.
 - `native-command/2` — On the page; source `native/apps/example/src/pages/CommandPage.tsx` lines 54–59.
 - `native-command/3` — Loading; source `native/apps/example/src/pages/CommandPage.tsx` lines 60–65.
-- `native-data-table/1` — Orders; source `native/apps/example/src/pages/DataTablePage.tsx` lines 58–78.
-- `native-data-table/2` — Swipe actions; source `native/apps/example/src/pages/DataTablePage.tsx` lines 87–99.
-- `native-data-table/3` — Endless rows; source `native/apps/example/src/pages/DataTablePage.tsx` lines 107–116.
-- `native-data-table/4` — Editing; source `native/apps/example/src/pages/DataTablePage.tsx` lines 128–139.
-- `native-data-table/5` — Totals and cards; source `native/apps/example/src/pages/DataTablePage.tsx` lines 150–153.
-- `native-data-table/6` — Loading and empty; source `native/apps/example/src/pages/DataTablePage.tsx` lines 160–166.
+- `native-data-table/1` — Orders; source `native/apps/example/src/pages/DataTablePage.tsx` lines 59–80.
+- `native-data-table/2` — Swipe actions; source `native/apps/example/src/pages/DataTablePage.tsx` lines 89–101.
+- `native-data-table/3` — Endless rows; source `native/apps/example/src/pages/DataTablePage.tsx` lines 109–118.
+- `native-data-table/4` — Editing; source `native/apps/example/src/pages/DataTablePage.tsx` lines 130–141.
+- `native-data-table/5` — Totals and cards; source `native/apps/example/src/pages/DataTablePage.tsx` lines 152–155.
+- `native-data-table/6` — Loading and empty; source `native/apps/example/src/pages/DataTablePage.tsx` lines 162–168.
 - `native-dialog/1` — Rename a workspace; source `native/apps/example/src/pages/DialogPage.tsx` lines 38–53.
 - `native-dialog/2` — Long content; source `native/apps/example/src/pages/DialogPage.tsx` lines 54–67.
 - `native-dialog/3` — Sizes; source `native/apps/example/src/pages/DialogPage.tsx` lines 68–70.

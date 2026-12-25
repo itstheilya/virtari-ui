@@ -2840,8 +2840,10 @@ Read [source-registry.md](../../virtari-design-system/references/source-registry
         "itstheilya/virtari-ui/avatar#cli-v0.2.0",
         "itstheilya/virtari-ui/badge#cli-v0.2.0",
         "itstheilya/virtari-ui/button#cli-v0.2.0",
+        "itstheilya/virtari-ui/card#cli-v0.2.0",
         "itstheilya/virtari-ui/checkbox#cli-v0.2.0",
         "itstheilya/virtari-ui/chip#cli-v0.2.0",
+        "itstheilya/virtari-ui/copy-button#cli-v0.2.0",
         "itstheilya/virtari-ui/drawer#cli-v0.2.0",
         "itstheilya/virtari-ui/dropdown-menu#cli-v0.2.0",
         "itstheilya/virtari-ui/icons#cli-v0.2.0",
@@ -2849,9 +2851,11 @@ Read [source-registry.md](../../virtari-design-system/references/source-registry
         "itstheilya/virtari-ui/pagination#cli-v0.2.0",
         "itstheilya/virtari-ui/popover#cli-v0.2.0",
         "itstheilya/virtari-ui/select#cli-v0.2.0",
+        "itstheilya/virtari-ui/spinner#cli-v0.2.0",
         "itstheilya/virtari-ui/switch#cli-v0.2.0",
         "itstheilya/virtari-ui/tabs#cli-v0.2.0",
         "itstheilya/virtari-ui/util-cn#cli-v0.2.0",
+        "itstheilya/virtari-ui/util-spring#cli-v0.2.0",
         "itstheilya/virtari-ui/util-use-composed-refs#cli-v0.2.0",
         "itstheilya/virtari-ui/virtari-base#cli-v0.2.0",
         "itstheilya/virtari-ui/virtari-license#cli-v0.2.0",
@@ -2922,6 +2926,11 @@ Read [source-registry.md](../../virtari-design-system/references/source-registry
           "target": "~/src/virtari/components/data-table/cells/TextCell.tsx"
         },
         {
+          "path": "registry/virtari/data-table/ColumnMenu.tsx",
+          "type": "registry:file",
+          "target": "~/src/virtari/components/data-table/ColumnMenu.tsx"
+        },
+        {
           "path": "registry/virtari/data-table/customize/CustomizeDrawer.tsx",
           "type": "registry:file",
           "target": "~/src/virtari/components/data-table/customize/CustomizeDrawer.tsx"
@@ -2962,14 +2971,39 @@ Read [source-registry.md](../../virtari-design-system/references/source-registry
           "target": "~/src/virtari/components/data-table/dnd/DndProvider.tsx"
         },
         {
+          "path": "registry/virtari/data-table/dnd/drag-dom.ts",
+          "type": "registry:file",
+          "target": "~/src/virtari/components/data-table/dnd/drag-dom.ts"
+        },
+        {
           "path": "registry/virtari/data-table/dnd/DraggableHeaderCell.tsx",
           "type": "registry:file",
           "target": "~/src/virtari/components/data-table/dnd/DraggableHeaderCell.tsx"
         },
         {
+          "path": "registry/virtari/data-table/dnd/move-context.ts",
+          "type": "registry:file",
+          "target": "~/src/virtari/components/data-table/dnd/move-context.ts"
+        },
+        {
+          "path": "registry/virtari/data-table/dnd/RowDrag.tsx",
+          "type": "registry:file",
+          "target": "~/src/virtari/components/data-table/dnd/RowDrag.tsx"
+        },
+        {
+          "path": "registry/virtari/data-table/dnd/sensors.ts",
+          "type": "registry:file",
+          "target": "~/src/virtari/components/data-table/dnd/sensors.ts"
+        },
+        {
           "path": "registry/virtari/data-table/dnd/use-column-dnd.ts",
           "type": "registry:file",
           "target": "~/src/virtari/components/data-table/dnd/use-column-dnd.ts"
+        },
+        {
+          "path": "registry/virtari/data-table/drag-context.ts",
+          "type": "registry:file",
+          "target": "~/src/virtari/components/data-table/drag-context.ts"
         },
         {
           "path": "registry/virtari/data-table/editing/CellEditor.tsx",
@@ -3042,6 +3076,11 @@ Read [source-registry.md](../../virtari-design-system/references/source-registry
           "target": "~/src/virtari/components/data-table/filters/NumberFilter.tsx"
         },
         {
+          "path": "registry/virtari/data-table/filters/OptionSelect.tsx",
+          "type": "registry:file",
+          "target": "~/src/virtari/components/data-table/filters/OptionSelect.tsx"
+        },
+        {
           "path": "registry/virtari/data-table/filters/SelectFilter.tsx",
           "type": "registry:file",
           "target": "~/src/virtari/components/data-table/filters/SelectFilter.tsx"
@@ -3060,6 +3099,11 @@ Read [source-registry.md](../../virtari-design-system/references/source-registry
           "path": "registry/virtari/data-table/index.ts",
           "type": "registry:file",
           "target": "~/src/virtari/components/data-table/index.ts"
+        },
+        {
+          "path": "registry/virtari/data-table/labels.ts",
+          "type": "registry:file",
+          "target": "~/src/virtari/components/data-table/labels.ts"
         },
         {
           "path": "registry/virtari/data-table/pagination/adapter.tsx",
@@ -3132,6 +3176,11 @@ Read [source-registry.md](../../virtari-design-system/references/source-registry
           "target": "~/src/virtari/components/data-table/utils/announce.tsx"
         },
         {
+          "path": "registry/virtari/data-table/utils/card-layout.ts",
+          "type": "registry:file",
+          "target": "~/src/virtari/components/data-table/utils/card-layout.ts"
+        },
+        {
           "path": "registry/virtari/data-table/utils/column-label.ts",
           "type": "registry:file",
           "target": "~/src/virtari/components/data-table/utils/column-label.ts"
@@ -3140,11 +3189,6 @@ Read [source-registry.md](../../virtari-design-system/references/source-registry
           "path": "registry/virtari/data-table/utils/columns.ts",
           "type": "registry:file",
           "target": "~/src/virtari/components/data-table/utils/columns.ts"
-        },
-        {
-          "path": "registry/virtari/data-table/utils/compose-refs.ts",
-          "type": "registry:file",
-          "target": "~/src/virtari/components/data-table/utils/compose-refs.ts"
         },
         {
           "path": "registry/virtari/data-table/utils/css-vars.ts",
@@ -3160,6 +3204,11 @@ Read [source-registry.md](../../virtari-design-system/references/source-registry
           "path": "registry/virtari/data-table/utils/measure-cell.ts",
           "type": "registry:file",
           "target": "~/src/virtari/components/data-table/utils/measure-cell.ts"
+        },
+        {
+          "path": "registry/virtari/data-table/utils/reorder.ts",
+          "type": "registry:file",
+          "target": "~/src/virtari/components/data-table/utils/reorder.ts"
         },
         {
           "path": "registry/virtari/data-table/utils/row-position.ts",
@@ -3192,6 +3241,11 @@ Read [source-registry.md](../../virtari-design-system/references/source-registry
           "target": "~/src/virtari/components/data-table/views/Board.tsx"
         },
         {
+          "path": "registry/virtari/data-table/views/Cards.tsx",
+          "type": "registry:file",
+          "target": "~/src/virtari/components/data-table/views/Cards.tsx"
+        },
+        {
           "path": "registry/virtari/data-table/views/index.ts",
           "type": "registry:file",
           "target": "~/src/virtari/components/data-table/views/index.ts"
@@ -3200,6 +3254,26 @@ Read [source-registry.md](../../virtari-design-system/references/source-registry
           "path": "registry/virtari/data-table/views/List.tsx",
           "type": "registry:file",
           "target": "~/src/virtari/components/data-table/views/List.tsx"
+        },
+        {
+          "path": "registry/virtari/data-table/views/RowBatch.tsx",
+          "type": "registry:file",
+          "target": "~/src/virtari/components/data-table/views/RowBatch.tsx"
+        },
+        {
+          "path": "registry/virtari/data-table/views/RowCard.tsx",
+          "type": "registry:file",
+          "target": "~/src/virtari/components/data-table/views/RowCard.tsx"
+        },
+        {
+          "path": "registry/virtari/data-table/views/RowParts.tsx",
+          "type": "registry:file",
+          "target": "~/src/virtari/components/data-table/views/RowParts.tsx"
+        },
+        {
+          "path": "registry/virtari/data-table/views/use-view-rows.ts",
+          "type": "registry:file",
+          "target": "~/src/virtari/components/data-table/views/use-view-rows.ts"
         },
         {
           "path": "registry/virtari/data-table/views/ViewModeToggle.tsx",

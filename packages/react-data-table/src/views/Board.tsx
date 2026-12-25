@@ -1,5 +1,5 @@
 import { forwardRef, useId, useMemo, useState } from "react";
-import type { HTMLAttributes, ReactNode } from "react";
+import type { ReactNode } from "react";
 import type { Row } from "@tanstack/react-table";
 import { Badge } from "@virtari-packages/react-badge";
 import type { BadgeColor } from "@virtari-packages/react-badge";
@@ -135,7 +135,7 @@ const BoardLanes = forwardRef<HTMLDivElement, DataTableBoardProps & { groupBy: s
                   <Badge id={headingId} color={lane.color ?? "neutral"} dot>
                     {lane.label}
                   </Badge>
-                  <span className="vds-data-table-lane-count">{items.length.toLocaleString()}</span>
+                  <span className="vds-data-table-lane-count">{labels.laneCount(items.length)}</span>
                 </div>
                 <div role="list" data-drop-axis="block" className="vds-data-table-lane-cards">
                   <RowBatch

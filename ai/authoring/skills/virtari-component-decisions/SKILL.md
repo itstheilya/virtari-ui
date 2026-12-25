@@ -24,6 +24,16 @@ Never: change a component's look by editing it, reach into its classes or DOM fr
 
 {{component-choices}}
 
+### Records: DataTable, Table or cards
+
+Stop at the first yes, and say in the report which one it was.
+
+1. Will people sort, search, filter, page through, select, edit, reorder or switch the view of these records, now or with real data? `DataTable`.
+2. Can there be more than about 50, or a number that grows without a limit? `DataTable`.
+3. Is it a small set of rows and columns that is only read? `Table`. Without columns to compare: `Card`s in a `Grid`.
+
+Never build sorting, selection, paging, a card view, a board or row dragging around `Table` or a loop of `Card`s: `DataTable` has them, from one set of columns. Never use `DataTable` for a few fixed rows. The reasons and the settings to choose are under "Records: when to use DataTable" in [component-rules.md](references/component-rules.md).
+
 A need that is not in the table is looked up in the full component list before anything is built.
 
 ## Install only what is used
@@ -48,6 +58,7 @@ A need that is not in the table is looked up in the full component list before a
 
 - [ ] The ladder step is named; for a new component the five conditions are written out.
 - [ ] Every component is the one the table names for that need.
+- [ ] Every set of records is a `DataTable`, a `Table` or `Card`s for the reason the three questions give.
 - [ ] No file in the Virtari target changed, or the change is allowed and listed.
 - [ ] No selector reaches into a component and no own name starts with `vds-`.
 - [ ] Only the components and the one surface mode the work uses were installed.

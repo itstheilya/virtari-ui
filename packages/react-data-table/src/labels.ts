@@ -33,6 +33,7 @@ export const DEFAULT_DATA_TABLE_LABELS = {
   boardView: "Board",
   noLane: "No value",
   emptyLane: "Nothing here",
+  laneCount: (count: number): string => count.toLocaleString(),
 
   /* Columns */
   sortHint: (next: "asc" | "desc" | false): string =>

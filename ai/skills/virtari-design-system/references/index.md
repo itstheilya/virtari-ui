@@ -41,7 +41,7 @@ These paths are relative to the installed skill bundle root. Load the focused sk
 - `virtari-react-color-ring/SKILL.md` — Picks a hue by turning a liquid bead around a ring, by touch, mouse or keyboard.
 - `virtari-react-command/SKILL.md` — cmdk-based searchable command collection with optional controlled dialog and platform-aware shortcut hints.
 - `virtari-react-copy-button/SKILL.md` — Clipboard action with native button semantics, built-in icons and a temporary copied label.
-- `virtari-react-data-table/SKILL.md` — Composable TanStack table with controlled state, server requests, virtualization, editing, filters, alternate views and optional drag-and-drop.
+- `virtari-react-data-table/SKILL.md` — Data table with sorting, filters, selection, paging, server requests, virtualization and editing, drawn as a table, cards, a list or a board, with optional row, card and column dragging.
 - `virtari-react-date-picker/SKILL.md` — Internationalized date/time fields, calendars and adaptive single/range picker overlays.
 - `virtari-react-dialog/SKILL.md` — Accessible modal or nonmodal dialog with internally portaled content, shared sections and explicit dismissal controls.
 - `virtari-react-drawer/SKILL.md` — Edge drawer with named snap states, minimized stages, floating offsets and guarded pointer/touch dragging.
@@ -135,7 +135,7 @@ These paths are relative to the installed skill bundle root. Load the focused sk
 - `virtari-native-command/SKILL.md` — Command palette with fuzzy search, groups and keywords, in a bottom sheet or on the page.
 - `virtari-native-copy-button/SKILL.md` — Copies text to the clipboard and shows the result in place.
 - `virtari-native-core/SKILL.md` — Provider, theme hooks, Surface, text plumbing, field context and the portal every overlay uses.
-- `virtari-native-data-table/SKILL.md` — Data table with sorting, search, filters, selection, paging, endless loading, resizing, cell editing, swipe actions and a card view.
+- `virtari-native-data-table/SKILL.md` — Data table with sorting, search, filters, selection, paging, endless loading, resizing, cell editing, swipe actions, cards, a compact list, and rows and columns that can be dragged.
 - `virtari-native-date-picker/SKILL.md` — Calendar, range calendar, typed date and time fields, and date pickers that open in a bottom sheet, in any calendar system of @internationalized/date.
 - `virtari-native-dialog/SKILL.md` — Modal dialog that stays above the keyboard, with fixed header and footer, a scrolling body and a built-in close button.
 - `virtari-native-drawer/SKILL.md` — Panel from any edge that follows the finger, with snap points, a scrolling body that hands over to the drag, and keyboard avoidance.

@@ -174,11 +174,8 @@
       var(--vds-color-text, #111827);
 
     /* ── v2: Toolbar buttons ─────────────────────────────────── */
-    --data-table-toolbar-button-bg: transparent;
     --data-table-toolbar-button-bg-hover:
       var(--vds-color-surface-hover, #f3f4f6);
-    --data-table-toolbar-button-color:
-      var(--vds-color-text, #111827);
     --data-table-toolbar-button-color-primary:
       var(--vds-color-primary-solid, #6366f1);
 

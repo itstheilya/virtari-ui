@@ -64,25 +64,24 @@ All documentation sections importing this package (some demonstrate another pack
 - `code/10` — Live editor; source `apps/docs/src/pages/CodePage.tsx` lines 406–450.
 - `code/11` — Inline code; source `apps/docs/src/pages/CodePage.tsx` lines 453–463.
 - `code/12` — In context — embedded inside a Card; source `apps/docs/src/pages/CodePage.tsx` lines 466–483.
-- `data-table/1` — Basic; source `apps/docs/src/pages/DataTablePage.tsx` lines 1087–1092.
-- `data-table/2` — Excel-like resize; source `apps/docs/src/pages/DataTablePage.tsx` lines 1093–1098.
-- `data-table/3` — Virtualized 10,000 rows; source `apps/docs/src/pages/DataTablePage.tsx` lines 1099–1104.
-- `data-table/4` — Row selection + pagination; source `apps/docs/src/pages/DataTablePage.tsx` lines 1105–1110.
-- `data-table/5` — Pinned columns; source `apps/docs/src/pages/DataTablePage.tsx` lines 1111–1116.
-- `data-table/6` — Column reorder (drag-and-drop); source `apps/docs/src/pages/DataTablePage.tsx` lines 1117–1122.
-- `data-table/7` — Server-side; source `apps/docs/src/pages/DataTablePage.tsx` lines 1123–1128.
-- `data-table/8` — Grouping + aggregation; source `apps/docs/src/pages/DataTablePage.tsx` lines 1129–1134.
-- `data-table/9` — Inline cell editing; source `apps/docs/src/pages/DataTablePage.tsx` lines 1135–1140.
-- `data-table/10` — Per-column filters; source `apps/docs/src/pages/DataTablePage.tsx` lines 1141–1146.
-- `data-table/11` — Density, bordered, striped; source `apps/docs/src/pages/DataTablePage.tsx` lines 1147–1152.
-- `data-table/12` — Grid interaction mode (beta); source `apps/docs/src/pages/DataTablePage.tsx` lines 1153–1158.
-- `data-table/13` — View modes — Table / Board / List; source `apps/docs/src/pages/DataTablePage.tsx` lines 1159–1164.
-- `data-table/14` — Bulk actions bar; source `apps/docs/src/pages/DataTablePage.tsx` lines 1165–1170.
-- `data-table/15` — Toolbar action buttons; source `apps/docs/src/pages/DataTablePage.tsx` lines 1171–1176.
-- `data-table/16` — Cell primitives library; source `apps/docs/src/pages/DataTablePage.tsx` lines 1177–1182.
-- `data-table/17` — Filter drawer (advanced); source `apps/docs/src/pages/DataTablePage.tsx` lines 1183–1188.
-- `data-table/18` — Customize view drawer; source `apps/docs/src/pages/DataTablePage.tsx` lines 1189–1194.
-- `data-table-users/page` — data-table-users page; source `apps/docs/src/pages/DataTableUsersPage.tsx` lines 1–1554.
+- `data-table/1` — Table, cards, list and board; source `apps/docs/src/pages/DataTablePage.tsx` lines 1010–1015.
+- `data-table/2` — Basic; source `apps/docs/src/pages/DataTablePage.tsx` lines 1016–1021.
+- `data-table/3` — Excel-like resize; source `apps/docs/src/pages/DataTablePage.tsx` lines 1022–1027.
+- `data-table/4` — Virtualized 10,000 rows; source `apps/docs/src/pages/DataTablePage.tsx` lines 1028–1033.
+- `data-table/5` — Row selection + pagination; source `apps/docs/src/pages/DataTablePage.tsx` lines 1034–1039.
+- `data-table/6` — Pinned columns; source `apps/docs/src/pages/DataTablePage.tsx` lines 1040–1045.
+- `data-table/7` — Server-side; source `apps/docs/src/pages/DataTablePage.tsx` lines 1046–1051.
+- `data-table/8` — Grouping + aggregation; source `apps/docs/src/pages/DataTablePage.tsx` lines 1052–1057.
+- `data-table/9` — Inline cell editing; source `apps/docs/src/pages/DataTablePage.tsx` lines 1058–1063.
+- `data-table/10` — Per-column filters; source `apps/docs/src/pages/DataTablePage.tsx` lines 1064–1069.
+- `data-table/11` — Density, bordered, striped; source `apps/docs/src/pages/DataTablePage.tsx` lines 1070–1075.
+- `data-table/12` — Grid interaction mode (beta); source `apps/docs/src/pages/DataTablePage.tsx` lines 1076–1081.
+- `data-table/13` — Bulk actions bar; source `apps/docs/src/pages/DataTablePage.tsx` lines 1082–1087.
+- `data-table/14` — Toolbar action buttons; source `apps/docs/src/pages/DataTablePage.tsx` lines 1088–1093.
+- `data-table/15` — Cell primitives library; source `apps/docs/src/pages/DataTablePage.tsx` lines 1094–1099.
+- `data-table/16` — Filter drawer (advanced); source `apps/docs/src/pages/DataTablePage.tsx` lines 1100–1105.
+- `data-table/17` — Customize view drawer; source `apps/docs/src/pages/DataTablePage.tsx` lines 1106–1111.
+- `data-table-users/page` — data-table-users page; source `apps/docs/src/pages/DataTableUsersPage.tsx` lines 1–1211.
 - `dialog/1` — Overview; source `apps/docs/src/pages/DialogPage.tsx` lines 132–155.
 - `dialog/2` — Basic; source `apps/docs/src/pages/DialogPage.tsx` lines 163–186.
 - `dialog/3` — Anatomy; source `apps/docs/src/pages/DialogPage.tsx` lines 194–212.

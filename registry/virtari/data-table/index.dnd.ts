@@ -6,6 +6,8 @@ export { DataTableDndProvider } from "./dnd/DndProvider";
 export type { DataTableDndProviderProps } from "./dnd/DndProvider";
 export { DataTableDraggableHeaderCell } from "./dnd/DraggableHeaderCell";
 export type { DataTableDraggableHeaderCellProps } from "./dnd/DraggableHeaderCell";
+export { DataTableRowDragHandle, rowDragColumn } from "./dnd/RowDrag";
+export type { DataTableRowMove } from "./utils/reorder";
 export { useColumnDnd } from "./dnd/use-column-dnd";
 export type {
   UseColumnDndOptions,

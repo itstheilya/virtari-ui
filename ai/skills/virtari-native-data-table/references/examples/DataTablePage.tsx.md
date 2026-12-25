@@ -11,7 +11,7 @@ import IconTrash from "@tabler/icons-react-native/IconTrash";
 import { Button } from "@virtari-packages/native-button";
 import { useDirection } from "@virtari-packages/native-core";
 import {
-  ActionsCell, AvatarCell, DataTable, DateCell, EditableCell, NumberCell, StatusBadgeCell, selectColumn,
+  ActionsCell, AvatarCell, DataTable, DateCell, EditableCell, NumberCell, StatusBadgeCell, rowDragColumn, selectColumn,
   type ColumnDef, type StatusTone,
 } from "@virtari-packages/native-data-table";
 import { Text } from "@virtari-packages/native-text";
@@ -30,7 +30,7 @@ const FEW = makeOrders(4);
 
 const plain: ColumnDef<Order>[] = [
   { accessorKey: "customer", header: "Customer", size: 140 },
-  { accessorKey: "status", header: "Status", size: 128, cell: ({ getValue }) => <StatusBadgeCell tone={tone(getValue())} label={getValue()} /> },
+  { accessorKey: "status", header: "Status", size: 128, card: "badge", cell: ({ getValue }) => <StatusBadgeCell tone={tone(getValue())} label={getValue()} /> },
   { accessorKey: "total", header: "Total", size: 90, numeric: true, cell: ({ getValue }) => <NumberCell value={getValue()} format="currency" locale="en-US" fractionDigits={0} /> },
 ];
 
@@ -50,6 +50,7 @@ export function DataTablePage() {
 function Orders() {
   const [orders, setOrders] = useState(() => makeOrders(42));
   const columns = useMemo<ColumnDef<Order>[]>(() => [
+    rowDragColumn<Order>(),
     selectColumn<Order>(),
     { accessorKey: "customer", header: "Customer", size: 210, cell: ({ row }) => <AvatarCell fallback={initials(row.original.customer)} primary={row.original.customer} secondary={row.original.email} /> },
     ...plain.slice(1),
@@ -60,10 +61,11 @@ function Orders() {
     ) },
   ], []);
   return (
-    <Demo title="Orders" description="Tap a heading to sort, hold it to add a second one, drag its edge to resize. Switch to cards for a narrow screen.">
+    <Demo title="Orders" description="Tap a heading to sort, hold and drag it to move its column, drag its edge to resize. Drag a row by its grip, or press the grip for a menu. The same rows as a table, cards or a compact list.">
       <DataTable.Root<Order>
         columns={columns} data={orders} getRowId={(order) => order.id} getRowLabel={(order) => `${order.id}, ${order.customer}`}
-        defaultPagination={{ pageIndex: 0, pageSize: 5 }} defaultColumnPinning={{ start: ["select"] }}
+        defaultPagination={{ pageIndex: 0, pageSize: 5 }} defaultColumnPinning={{ start: ["__drag", "select"] }}
+        columnReorder onRowReorder={(move) => setOrders(move.data)}
       >
         <DataTable.Toolbar>
           <DataTable.SearchField placeholder="Search orders" />
@@ -154,7 +156,7 @@ function Totals() {
   return (
     <Demo title="Totals and cards" description="A footer in the same grid, and the same data as cards.">
       <DataTable.Root<Order> columns={columns} data={FEW} getRowId={(order) => order.id}><DataTable.Table accessibilityLabel="Totals" /></DataTable.Root>
-      <DataTable.Root<Order> viewMode="list" columns={[selectColumn<Order>(), ...plain]} data={FEW.slice(0, 2)} getRowId={(order) => order.id} defaultRowSelection={{ "#1200": true }} />
+      <DataTable.Root<Order> viewMode="cards" columns={[selectColumn<Order>(), ...plain]} data={FEW.slice(0, 2)} getRowId={(order) => order.id} defaultRowSelection={{ "#1200": true }} />
     </Demo>
   );
 }

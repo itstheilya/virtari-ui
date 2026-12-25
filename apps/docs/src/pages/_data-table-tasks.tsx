@@ -104,6 +104,7 @@ const PERSIAN: Partial<DataTableLabels> = {
   listView: "لیست",
   boardView: "برد",
   emptyLane: "خالی است",
+  laneCount: (count) => count.toLocaleString("fa"),
   resizeColumn: (name) => `تغییر پهنای ستون ${name}`,
   columnMenu: (name) => `گزینه‌های ستون ${name}`,
   sortAscending: "مرتب‌سازی از کم به زیاد",

@@ -60,15 +60,26 @@ export type {
   DataTableToolbarProps,
 } from "./DataTable";
 
-/* Views (table / board / list) */
+/* Column menu */
+export { DataTableColumnMenu } from "./ColumnMenu";
+export type { DataTableColumnMenuProps } from "./ColumnMenu";
+
+/* Built-in words */
+export { DEFAULT_DATA_TABLE_LABELS } from "./labels";
+export type { DataTableLabels } from "./labels";
+
+/* Views (table / cards / list / board) */
 export {
   DataTableBoard,
+  DataTableCards,
   DataTableListView,
   DataTableViewModeToggle,
   DataTableViews,
 } from "./views";
 export type {
+  DataTableBoardLane,
   DataTableBoardProps,
+  DataTableCardsProps,
   DataTableListProps,
   DataTableViewModeToggleProps,
   DataTableViewsProps,
@@ -239,6 +250,8 @@ export type {
   ControlledPair,
   DataTableBaseOptions,
   DataTableBorderMode,
+  DataTableCardPlacement,
+  DataTableColumnMeta,
   DataTableInteractionMode,
   DataTableMode,
   DataTableOptions,
@@ -247,6 +260,7 @@ export type {
   DataTableSize,
   DataTableStatePairs,
   DataTableViewMode,
+  DataTableViewModeSetting,
   DataTableVirtualizationOptions,
 } from "./types";
 
