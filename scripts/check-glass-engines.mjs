@@ -20,17 +20,90 @@ const server = createServer(async (request, response) => {
 await new Promise((done) => server.listen(0, "127.0.0.1", done));
 await mkdir(out, { recursive: true });
 
-// A runner has no graphics card: Firefox draws WebGL in software only when it is told to.
-const browser = await playwright[engine].launch(engine === "firefox" ? { firefoxUserPrefs: { "webgl.force-enabled": true, "webgl.disable-fail-if-major-performance-caveat": true } } : {});
+// A runner has no graphics card. Firefox draws WebGL in software only when it is told to, and
+// WebKit's page can crash with no display: it is tried with a window first, then without one.
+const LAUNCHES = {
+  firefox: [{ firefoxUserPrefs: { "webgl.force-enabled": true, "webgl.disable-fail-if-major-performance-caveat": true } }],
+  webkit: [{ headless: false }, { headless: false, env: { ...process.env, LIBGL_ALWAYS_SOFTWARE: "1", GALLIUM_DRIVER: "llvmpipe" } }, {}],
+}[engine] ?? [{}];
+const home = `http://127.0.0.1:${server.address().port}`;
+/** Whether a page of nothing but WebGL2 draws, and whether the preview opens, in a browser started this way. */
+const probe = async (options) => {
+  const trial = await playwright[engine].launch(options);
+  const attempt = async (run) => {
+    const page = await trial.newPage();
+    try {
+      return await run(page);
+    } catch (error) {
+      return String(error.message).split("\n")[0];
+    } finally {
+      await page.close().catch(() => {});
+    }
+  };
+  const plain = await attempt(async (page) => {
+    await page.goto(`${home}/none`);
+    return page.evaluate(() => {
+      const gl = document.createElement("canvas").getContext("webgl2");
+      if (!gl) return "no WebGL2";
+      gl.clearColor(1, 0, 0, 1);
+      gl.clear(gl.COLOR_BUFFER_BIT);
+      const pixel = new Uint8Array(4);
+      gl.readPixels(0, 0, 1, 1, gl.RGBA, gl.UNSIGNED_BYTE, pixel);
+      return pixel[0] === 255 ? "draws" : "blank";
+    });
+  });
+  const open = (without) => attempt(async (page) => {
+    if (without) await page.addInitScript(() => {
+      const get = HTMLCanvasElement.prototype.getContext;
+      HTMLCanvasElement.prototype.getContext = function (kind, ...rest) { return /webgl/.test(kind) ? null : get.call(this, kind, ...rest); };
+    });
+    await page.goto(`${home}/motion-lab.html`);
+    await page.waitForTimeout(3000);
+    return "opens";
+  });
+  const result = { plain, preview: await open(false), previewWithoutWebGL: await open(true) };
+  await trial.close();
+  return result;
+};
+let launch = LAUNCHES[0];
+if (LAUNCHES.length > 1) for (const options of LAUNCHES) {
+  const result = await probe(options).catch((error) => ({ plain: String(error.message).split("\n")[0] }));
+  console.log(JSON.stringify({ engine, probe: { headless: options.headless ?? true, software: !!options.env }, ...result }));
+  launch = options;
+  if (result.preview === "opens") break;
+}
+const browser = await playwright[engine].launch(launch);
 let failed = false;
 for (const [name, width, height] of [["desktop", 1280, 900], ["phone", 390, 844]]) {
   const page = await browser.newPage({ viewport: { width, height }, deviceScaleFactor: 2, hasTouch: name === "phone" });
   const errors = [];
   page.on("pageerror", (error) => errors.push(error.message));
-  await page.goto(`http://127.0.0.1:${server.address().port}/motion-lab.html`);
+  await page.goto(`${home}/motion-lab.html`);
   const tabs = page.locator(".lab-hero__tabs");
   const ready = await page.locator(".lab-hero__tabs[data-vds-glass-ready], .lab-hero__tabs [data-vds-glass-ready]").first().waitFor({ timeout: 30_000 }).then(() => true, () => false);
-  const shot = (step) => page.screenshot({ path: join(out, `${engine}-${name}-${step}.png`) });
+  const looks = {};
+  /** Keeps the picture, and what the glass tabs look like in it: their mean colour, and how much of the page shows through (0 is a flat, matte bar). */
+  const shot = async (step) => {
+    await page.screenshot({ path: join(out, `${engine}-${name}-${step}.png`) });
+    const picture = (await tabs.screenshot()).toString("base64");
+    looks[step] = await page.evaluate(async (data) => {
+      const image = new Image();
+      image.src = `data:image/png;base64,${data}`;
+      await image.decode();
+      const canvas = Object.assign(document.createElement("canvas"), { width: image.width, height: image.height });
+      const context = canvas.getContext("2d");
+      context.drawImage(image, 0, 0);
+      const { data: px } = context.getImageData(0, 0, image.width, image.height);
+      const mean = [0, 0, 0];
+      const light = [];
+      for (let i = 0; i < px.length; i += 4) {
+        for (let c = 0; c < 3; c++) mean[c] += px[i + c];
+        light.push(0.2126 * px[i] + 0.7152 * px[i + 1] + 0.0722 * px[i + 2]);
+      }
+      const average = light.reduce((a, b) => a + b, 0) / light.length;
+      return { mean: mean.map((c) => Math.round(c / light.length)), spread: +Math.sqrt(light.reduce((a, b) => a + (b - average) ** 2, 0) / light.length).toFixed(1) };
+    }, picture);
+  };
   const frames = () => page.evaluate(() => new Promise((done) => {
     const times = [];
     let last = performance.now();
@@ -70,8 +143,8 @@ for (const [name, width, height] of [["desktop", 1280, 900], ["phone", 390, 844]
     const names = gl?.getExtension("WEBGL_debug_renderer_info");
     return { agent: navigator.userAgent, gpu: gl?.getParameter(names ? names.UNMASKED_RENDERER_WEBGL : gl.RENDERER) ?? "no WebGL2", glass: document.querySelectorAll("[data-vds-glass-ready]").length };
   });
-  console.log(JSON.stringify({ engine, name, ready, moving, ...info, errors }));
-  failed ||= !ready || errors.length > 0;
+  console.log(JSON.stringify({ engine, name, ready, moving, looks, ...info, errors }));
+  failed ||= !ready || errors.length > 0 || Object.values(looks).some((look) => look.spread < 3);
   await page.close();
 }
 await browser.close();
