@@ -5,7 +5,7 @@ description: "Use when installing, updating, checking or troubleshooting Virtari
 
 # virtari
 
-The command line tool that installs Virtari as source the project owns, updates it, and checks application code against the design rules. There is nothing to import from it. This is a snapshot of version 0.1.9; `npx virtari --help` and `npx virtari check --help` in the project describe the installed one.
+The command line tool that installs Virtari as source the project owns, updates it, and checks application code against the design rules. There is nothing to import from it. This is a snapshot of version 0.2.0; `npx virtari --help` and `npx virtari check --help` in the project describe the installed one.
 
 ## Commands
 
