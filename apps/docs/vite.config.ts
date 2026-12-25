@@ -206,6 +206,7 @@ export default defineConfig({
       { find: "@virtari-packages/react-flow", replacement: fileURLToPath(new URL("../../packages/react-flow/src/index.ts", import.meta.url)) },
       { find: "@virtari-packages/react-flag/styles", replacement: fileURLToPath(new URL("../../packages/react-flag/src/Flag.css", import.meta.url)) },
       { find: "@virtari-packages/react-flag/tokens", replacement: fileURLToPath(new URL("../../packages/react-flag/src/Flag.tokens.css", import.meta.url)) },
+      { find: "@virtari-packages/react-flag/dynamic", replacement: fileURLToPath(new URL("../../packages/react-flag/src/dynamic.ts", import.meta.url)) },
       { find: "@virtari-packages/react-flag", replacement: fileURLToPath(new URL("../../packages/react-flag/src/index.ts", import.meta.url)) },
       { find: "@virtari-packages/react-icons/styles", replacement: fileURLToPath(new URL("../../packages/react-icons/src/Icon.css", import.meta.url)) },
       { find: "@virtari-packages/react-icons/tokens", replacement: fileURLToPath(new URL("../../packages/react-icons/src/Icon.tokens.css", import.meta.url)) },
