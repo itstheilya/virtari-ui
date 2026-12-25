@@ -12,7 +12,7 @@ export const elevated: SurfaceMode = {
       surface: solidMaterial(pick(n[1], n[3]), oledEdge, shadow.sm, topLight),
       navigation: solidMaterial(pick(n[1], n[3]), oledEdge, shadow.sm, topLight),
       overlay: solidMaterial(pick(n[1], n[4]), oledEdge, shadow.lg, topLight),
-      field: { fill: pick(n[1], n[2]), cue: "line", line: n.a9, lineHover: n.a10, shadow: shadow.xs },
+      field: { fill: pick(n.a3, n[2]), cue: "line", line: n.a9, lineHover: n.a10, shadow: shadow.xs },
     };
   },
 };
