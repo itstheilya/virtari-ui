@@ -777,8 +777,10 @@ export const ComboboxItem = forwardRef<HTMLDivElement, ComboboxItemProps>(functi
     if (!item || !scroller) return;
     const row = item.getBoundingClientRect();
     const viewport = scroller.getBoundingClientRect();
-    if (row.top < viewport.top) scroller.scrollTop -= viewport.top - row.top;
-    else if (row.bottom > viewport.bottom) scroller.scrollTop += row.bottom - viewport.bottom;
+    // The popup opens scaled down, and scrollTop is in unscaled pixels.
+    const scale = viewport.height / scroller.offsetHeight || 1;
+    if (row.top < viewport.top) scroller.scrollTop -= (viewport.top - row.top) / scale;
+    else if (row.bottom > viewport.bottom) scroller.scrollTop += (row.bottom - viewport.bottom) / scale;
   }, [highlighted, virtualized]);
 
   return (
