@@ -109,10 +109,13 @@ test("colors come from the theme: light, dark and OLED grounds, and the primary 
 });
 
 test("the brand palette turns with the primary color, and a list of theme colors is used as given", async () => {
-  await show();
+  const measure = () => act(async () => art().props.onLayout({ nativeEvent: { layout: { x: 0, y: 0, width: 300, height: 200 } } }));
+  const first = await render(<Shader shader={mesh} />, { colors: { primarySolid: "#2563eb" } });
+  await measure();
   const blue = [...uniforms().u_c3];
+  await first.unmount();
   await render(<Shader shader={mesh} />, { colors: { primarySolid: "#d92d20" } });
-  await act(async () => art().props.onLayout({ nativeEvent: { layout: { x: 0, y: 0, width: 300, height: 200 } } }));
+  await measure();
   const red = uniforms().u_c3;
   expect(Math.hypot(red[1], red[2])).toBeCloseTo(Math.hypot(blue[1], blue[2]), 2);
   expect(red[1]).toBeGreaterThan(0.1);

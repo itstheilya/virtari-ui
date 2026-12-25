@@ -20,6 +20,7 @@ export function toButtonProps(
     onClick,
     onFocus,
     onFocusChange,
+    onKeyDown,
     onPress,
     ...domProps
   } = props;
@@ -31,6 +32,12 @@ export function toButtonProps(
     onClick: chainMouseHandlers(onClick, () => {
       onPress?.(undefined);
     }),
+    onKeyDown: (event) => {
+      onKeyDown?.(event);
+      // The picker group's press handler cancels Enter and Space on a button
+      // inside it, which would stop the browser from clicking this one.
+      if (event.key === "Enter" || event.key === " ") event.stopPropagation();
+    },
     onFocus: chainFocusHandlers(onFocus, () => {
       onFocusChange?.(true);
     }),

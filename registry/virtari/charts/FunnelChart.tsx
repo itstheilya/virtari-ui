@@ -41,7 +41,7 @@ function FunnelPlot({ data, color, kept, overall, state, onSelect }: {
   const text = upright ? 0 : 52;
   const length = upright ? state.height : width;
   const thickness = upright ? width * 0.56 : state.height - text;
-  const step = length / data.length;
+  const step = data.length ? length / data.length : 0;
   const path = funnelPath(values, length, thickness, upright);
   const point = (index: number | null) => {
     setActive(index);

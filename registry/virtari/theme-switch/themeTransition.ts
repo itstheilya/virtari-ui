@@ -1,5 +1,5 @@
 import { flushSync } from "react-dom";
-import { prefersReducedMotion } from "../../lib/utils";
+import { prefersReducedMotion } from "../../lib/utils/spring";
 import { blinds, circle, ripple, sweep, type Side } from "./geometry";
 import { LENS, addLens, canRefract, droplet, water } from "./refraction";
 

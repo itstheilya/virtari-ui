@@ -12,6 +12,8 @@ export function usePull({ position, width, from, grab, release }: DrawerMotion, 
   const armed = useSharedValue(false);
   const held = useSharedValue(0), origin = useSharedValue(0), dragging = useSharedValue(false), speed = useSharedValue(0);
   return usePanGesture({
+    // @ts-expect-error Not in the types. Without it, browsers block scrolling again after every render.
+    touchAction: "pan-y",
     enabled,
     manualActivation: true,
     onTouchesDown: (event) => {

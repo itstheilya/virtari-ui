@@ -3264,6 +3264,155 @@
       ]
     },
     {
+      "name": "shaders",
+      "type": "registry:ui",
+      "title": "Shaders",
+      "description": "Themed backgrounds and textures drawn on the graphics chip with Skia, with the same shaders, palettes and props as the web pack.",
+      "registryDependencies": [
+        "@virtari-native/virtari-core",
+        "@virtari-native/virtari-license",
+        "@virtari-native/virtari-shaders-core",
+        "@virtari-native/virtari-utils"
+      ],
+      "dependencies": [
+        "react-native-reanimated@4.7.1",
+        "react-native-skia@2.15.7",
+        "react-native-worklets@0.13.3"
+      ],
+      "docs": "Import from \"./src/virtari/components/shaders\". The source is yours to edit.",
+      "author": "Virtari",
+      "files": [
+        {
+          "path": "registry/virtari/shaders/Shader.tokens.ts",
+          "type": "registry:file",
+          "target": "~/src/virtari/components/shaders/Shader.tokens.ts"
+        },
+        {
+          "path": "registry/virtari/shaders/Shader.tsx",
+          "type": "registry:file",
+          "target": "~/src/virtari/components/shaders/Shader.tsx"
+        },
+        {
+          "path": "registry/virtari/shaders/index.ts",
+          "type": "registry:file",
+          "target": "~/src/virtari/components/shaders/index.ts"
+        }
+      ]
+    },
+    {
+      "name": "virtari-shaders-core",
+      "type": "registry:lib",
+      "title": "Shaders Core",
+      "description": "Shader sources, palettes, grain and cost limits, the same as on the web.",
+      "docs": "Import from \"./src/virtari/lib/shaders-core\". The source is yours to edit.",
+      "author": "Virtari",
+      "files": [
+        {
+          "path": "registry/virtari/virtari-shaders-core/compose.ts",
+          "type": "registry:file",
+          "target": "~/src/virtari/lib/shaders-core/compose.ts"
+        },
+        {
+          "path": "registry/virtari/virtari-shaders-core/glsl.ts",
+          "type": "registry:file",
+          "target": "~/src/virtari/lib/shaders-core/glsl.ts"
+        },
+        {
+          "path": "registry/virtari/virtari-shaders-core/grain.ts",
+          "type": "registry:file",
+          "target": "~/src/virtari/lib/shaders-core/grain.ts"
+        },
+        {
+          "path": "registry/virtari/virtari-shaders-core/index.ts",
+          "type": "registry:file",
+          "target": "~/src/virtari/lib/shaders-core/index.ts"
+        },
+        {
+          "path": "registry/virtari/virtari-shaders-core/palettes.ts",
+          "type": "registry:file",
+          "target": "~/src/virtari/lib/shaders-core/palettes.ts"
+        },
+        {
+          "path": "registry/virtari/virtari-shaders-core/settings.ts",
+          "type": "registry:file",
+          "target": "~/src/virtari/lib/shaders-core/settings.ts"
+        },
+        {
+          "path": "registry/virtari/virtari-shaders-core/shaders/aurora.ts",
+          "type": "registry:file",
+          "target": "~/src/virtari/lib/shaders-core/shaders/aurora.ts"
+        },
+        {
+          "path": "registry/virtari/virtari-shaders-core/shaders/contour.ts",
+          "type": "registry:file",
+          "target": "~/src/virtari/lib/shaders-core/shaders/contour.ts"
+        },
+        {
+          "path": "registry/virtari/virtari-shaders-core/shaders/dots.ts",
+          "type": "registry:file",
+          "target": "~/src/virtari/lib/shaders-core/shaders/dots.ts"
+        },
+        {
+          "path": "registry/virtari/virtari-shaders-core/shaders/film.ts",
+          "type": "registry:file",
+          "target": "~/src/virtari/lib/shaders-core/shaders/film.ts"
+        },
+        {
+          "path": "registry/virtari/virtari-shaders-core/shaders/fluted.ts",
+          "type": "registry:file",
+          "target": "~/src/virtari/lib/shaders-core/shaders/fluted.ts"
+        },
+        {
+          "path": "registry/virtari/virtari-shaders-core/shaders/gel.ts",
+          "type": "registry:file",
+          "target": "~/src/virtari/lib/shaders-core/shaders/gel.ts"
+        },
+        {
+          "path": "registry/virtari/virtari-shaders-core/shaders/halo.ts",
+          "type": "registry:file",
+          "target": "~/src/virtari/lib/shaders-core/shaders/halo.ts"
+        },
+        {
+          "path": "registry/virtari/virtari-shaders-core/shaders/index.ts",
+          "type": "registry:file",
+          "target": "~/src/virtari/lib/shaders-core/shaders/index.ts"
+        },
+        {
+          "path": "registry/virtari/virtari-shaders-core/shaders/liquid.ts",
+          "type": "registry:file",
+          "target": "~/src/virtari/lib/shaders-core/shaders/liquid.ts"
+        },
+        {
+          "path": "registry/virtari/virtari-shaders-core/shaders/mesh.ts",
+          "type": "registry:file",
+          "target": "~/src/virtari/lib/shaders-core/shaders/mesh.ts"
+        },
+        {
+          "path": "registry/virtari/virtari-shaders-core/shaders/silk.ts",
+          "type": "registry:file",
+          "target": "~/src/virtari/lib/shaders-core/shaders/silk.ts"
+        },
+        {
+          "path": "registry/virtari/virtari-shaders-core/shaders/smoke.ts",
+          "type": "registry:file",
+          "target": "~/src/virtari/lib/shaders-core/shaders/smoke.ts"
+        },
+        {
+          "path": "registry/virtari/virtari-shaders-core/shaders/wake.ts",
+          "type": "registry:file",
+          "target": "~/src/virtari/lib/shaders-core/shaders/wake.ts"
+        },
+        {
+          "path": "registry/virtari/virtari-shaders-core/types.ts",
+          "type": "registry:file",
+          "target": "~/src/virtari/lib/shaders-core/types.ts"
+        }
+      ],
+      "registryDependencies": [
+        "@virtari-native/virtari-license"
+      ]
+    },
+    {
       "name": "sheet",
       "type": "registry:ui",
       "title": "Sheet",
@@ -4345,6 +4494,7 @@
         "@virtari-native/segmented-control",
         "@virtari-native/select",
         "@virtari-native/separator",
+        "@virtari-native/shaders",
         "@virtari-native/sheet",
         "@virtari-native/sidebar",
         "@virtari-native/skeleton",
@@ -4370,6 +4520,7 @@
         "@virtari-native/virtari-core",
         "@virtari-native/virtari-license",
         "@virtari-native/virtari-primitives",
+        "@virtari-native/virtari-shaders-core",
         "@virtari-native/virtari-tokens",
         "@virtari-native/virtari-utils",
         "@virtari-native/visually-hidden"

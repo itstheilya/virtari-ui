@@ -28,7 +28,7 @@ import type { SurfaceStyle } from "../App";
 
 const INSTALL = "pnpm dlx virtari@latest init";
 
-const BRANDS: [name: string, fa: string, hue: number][] = [["Virtari blue", "آبی ویرتاری", 265], ["Teal", "سبزآبی", 185], ["Clay", "آجری", 45], ["Rose", "گلی", 5], ["Violet", "بنفش", 300]];
+const BRANDS: [name: string, fa: string, hue: number][] = [["Virtari violet", "بنفش ویرتاری", 292], ["Teal", "سبزآبی", 185], ["Clay", "آجری", 45], ["Rose", "گلی", 5], ["Blue", "آبی", 255]];
 const ROLES: [span: number, en: string, fa: string][] = [[2, "Canvas", "بوم"], [3, "Fills", "سطح کنترل"], [3, "Borders", "خط‌ها"], [2, "Solids", "یکدست"], [2, "Text", "متن"]];
 
 function GrayBand({ hue, setHue }: { hue: number; setHue: (hue: number) => void }) {

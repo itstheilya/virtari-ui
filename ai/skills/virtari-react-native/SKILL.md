@@ -195,6 +195,8 @@ Set `surfaceStyle` once on the provider, never as a string. A glass mode brings 
 - `virtari-native-segmented-control`: One choice out of two to five, all visible, on a track whose tile can be dragged.
 - `virtari-native-select`: Select for one value, Combobox for search and several values, and SelectField for a label, help and error. Short lists open as a menu, long ones as a sheet with search.
 - `virtari-native-separator`: Thin line between regions, horizontal or vertical, with optional words in the middle.
+- `virtari-native-shaders`: Themed backgrounds and textures drawn on the graphics chip with Skia, with the same shaders, palettes and props as the web pack.
+- `virtari-native-shaders-core`: Shader sources, palettes, grain and cost limits, the same as on the web.
 - `virtari-native-sheet`: The panel for a choice: a bottom sheet on a phone, a popover at its trigger on a tablet and a centred panel in a low window.
 - `virtari-native-sidebar`: Side navigation that is a drawer following the finger on phones, an icon rail on medium windows and a full column on wide ones.
 - `virtari-native-skeleton`: Placeholder shapes while content loads, and a crossfade to the real content.

@@ -33,6 +33,7 @@ One row per package. Read the package skill for exact exports and props.
 | `virtari-react-icons` | `TablerIcon`, `Icon`, `IconProvider`, `IconDefaults` | Use the exported Tabler icon set through a Virtari wrapper with token sizes, semantic colors and accessible labeling. |
 | `virtari-react-kbd` | `Kbd`, `KbdShortcut` | Display semantic keycaps and platform-aware keyboard shortcut labels without binding keyboard events. |
 | `virtari-react-separator` | `Separator` | Separate adjacent regions with decorative or semantic horizontal and vertical rules and optional horizontal labels. |
+| `virtari-react-shaders` | `Shader`, `ShaderPaletteInput` | Draw themed backgrounds and textures on the graphics chip for chosen places: a hero, a card header, an empty state, one marked card. One Shader component, twelve shaders, nine palettes, one shared WebGL context. |
 | `virtari-react-text` | `Text`, `Heading`, `HeadingLevel`, `HeadingTracking` | Apply shared typography while keeping text element semantics and heading levels separate from visual size. |
 | `virtari-react-timeline` | `Timeline`, `TimelineItem`, `TimelineIndicator`, `TimelineConnector`, `TimelineOppositeContent`, `TimelineContent`, `TimelineCard`, `TimelineTitle` | Compose ordered event histories with indicators, connectors, status tones, timestamps and optional content cards. |
 | `virtari-react-visually-hidden` | `VisuallyHidden` | Keep short accessible text in the accessibility tree while visually hiding it with the shared core utility. |
@@ -74,8 +75,9 @@ One row per package. Read the package skill for exact exports and props.
 | `virtari-react-select` | `Select`, `SelectGroup`, `SelectTrigger`, `SelectContent`, `SelectItem`, `SelectLabel`, `SelectSeparator`, `SelectEmpty` | Single-choice Select and searchable, multiple, asynchronous or virtualized Combobox compositions. |
 | `virtari-react-slider` | `Slider` | Primitive-backed numeric slider with automatic thumb rendering and direction support. |
 | `virtari-react-switch` | `Switch` | Binary switch with primitive form semantics and optional drag interaction. |
-| `virtari-react-tag-input` | `TagInput` | Controlled tag-list entry with chips, delimiters and repeated form values. |
+| `virtari-react-tag-input` | `TagInput`, `TagRejection` | Controlled tag-list entry with chips, delimiters and repeated form values. |
 | `virtari-react-textarea` | `Textarea`, `TextareaField` | Native multiline text input and a labeled field wrapper with linked metadata. |
+| `virtari-react-theme-switch` | `ThemeSwitch`, `ThemeSwitchLook`, `ThemePreference`, `VirtariTheme` | Eight animated light and dark switches, and page transitions that bring the new theme in behind a wave. |
 | `virtari-react-toggle` | `Toggle` | A persistent pressed-state action button. |
 
 ## foundation
@@ -139,6 +141,7 @@ One row per package. Read the package skill for exact exports and props.
 | --- | --- | --- |
 | `virtari-charts-core` | `ChartRow`, `SankeyNodeInput`, `SankeyLinkInput`, `Corners`, `WaterfallStep`, `HeatCell`, `CalendarDay` | Chart types, number formats, springs, mark sizes and path geometry shared by the web and React Native charts, without DOM or React. |
 | `virtari-cli` | no component | Source-first CLI that installs editable Virtari React and CSS files with transitive dependencies, conflict protection, diffing, and health checks. |
+| `virtari-shaders-core` | `Lab`, `ShaderParam`, `ShaderDefinition`, `ShaderPalette`, `ShaderStrength`, `ShaderPaletteName` | Shader sources, palettes, strengths and cost limits shared by the web and React Native shader packs, without DOM or React. |
 
 ## utilities
 

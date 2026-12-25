@@ -5,7 +5,7 @@ import Animated, { useAnimatedStyle, useDerivedValue, useSharedValue, type Share
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import Svg, { Path } from "react-native-svg";
 import { scheduleOnRN } from "react-native-worklets";
-import { ContentStyleContext, Surface, controlText, useReducedMotion, useTheme } from "../../lib/core";
+import { ContentStyleContext, Surface, controlText, readableText, useReducedMotion, useTheme } from "../../lib/core";
 import { fadeTo, rubberBand, springTo, useEvent, type ViewRef } from "../../lib/utils";
 import { Overlay, Pressable, useAnchor, useKeyboardInset, usePresence, useWindowClass } from "../../lib/primitives";
 import { sheetMetrics, type SheetMode, type SheetPresentation } from "./Sheet.tokens";
@@ -33,7 +33,7 @@ export interface SheetProps {
   onDismiss: () => void;
   title?: ReactNode;
   description?: ReactNode;
-  /** Leaves out the title row. The sheet still needs `accessibilityLabel`. */
+  /** Leaves out the title row. The title still names the sheet for a screen reader. */
   hideTitle?: boolean;
   accessibilityLabel?: string;
   closeLabel?: string;
@@ -68,6 +68,7 @@ export function Sheet({
   footer, scroll: scrolls = false, contentStyle, width: ownWidth, presentation = "auto", layer, children,
 }: SheetProps) {
   const theme = useTheme();
+  const name = accessibilityLabel ?? (readableText(title).trim() || undefined);
   const metrics = sheetMetrics(theme);
   const reduced = useReducedMotion();
   const insets = useSafeAreaInsets();
@@ -180,8 +181,8 @@ export function Sheet({
               onLayout={(event) => { size.value = event.nativeEvent.layout.height; setMeasured(true); }}
               onAccessibilityEscape={onDismiss}
               role="dialog"
-              aria-label={accessibilityLabel}
-              accessibilityLabel={accessibilityLabel}
+              aria-label={name}
+              accessibilityLabel={name}
               {...(Platform.OS === "web" ? { "aria-modal": true } : null)}
             >
               <Surface role="overlay" radius={rises ? [radius, radius, 0, 0] : radius} style={styles.shrink}>

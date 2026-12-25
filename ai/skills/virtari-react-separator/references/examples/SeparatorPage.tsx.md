@@ -30,7 +30,7 @@ export function SeparatorPage() {
 
       <Section title="Decorative" description="Separators are decorative by default and hidden from assistive technology.">
         <div style={{ maxInlineSize: "24rem" }}>
-          <h4 style={{ margin: "0 0 var(--vds-space-2)" }}>Section Title</h4>
+          <h3 style={{ margin: "0 0 var(--vds-space-2)" }}>Section Title</h3>
           <Separator decorative />
           <p style={{ marginTop: "var(--vds-space-2)" }}>
             This separator is purely decorative and hidden from screen readers.

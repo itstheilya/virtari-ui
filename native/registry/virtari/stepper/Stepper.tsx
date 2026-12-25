@@ -229,7 +229,7 @@ export function StepperIndicator({ index = 0, status = "pending", style, childre
       ]}
     >
       <ContentStyleContext.Provider value={content}>
-        {children ?? (status === "complete" ? <Icon icon={IconCheck} stroke={2.5} /> : status === "error" ? <Icon icon={IconX} stroke={2.5} /> : <BaseText>{index + 1}</BaseText>)}
+        {children ?? (status === "complete" ? <Icon icon={IconCheck} stroke={2.5} /> : status === "error" ? <Icon icon={IconX} stroke={2.5} /> : <BaseText maxFontSizeMultiplier={1.3}>{index + 1}</BaseText>)}
       </ContentStyleContext.Provider>
     </Animated.View>
   );

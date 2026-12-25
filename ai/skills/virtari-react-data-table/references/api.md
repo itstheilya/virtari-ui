@@ -2026,6 +2026,12 @@ export function stickyAxisAttr(
 ): DataTableStickyAxis;
 ```
 
+Source: `packages/react-data-table/src/utils/use-opener-focus.ts`
+
+```tsx
+export function useOpenerFocus();
+```
+
 Source: `packages/react-data-table/src/utils/use-scroll-drag.ts`
 
 ```tsx
@@ -2203,6 +2209,7 @@ export function useDataTableVirtualizer({
 - `packages/react-data-table/src/utils/row-position.ts`
 - `packages/react-data-table/src/utils/scroll-sync.ts`
 - `packages/react-data-table/src/utils/sticky.ts`
+- `packages/react-data-table/src/utils/use-opener-focus.ts`
 - `packages/react-data-table/src/utils/use-scroll-drag.ts`
 - `packages/react-data-table/src/utils/use-sticky-stack.ts`
 - `packages/react-data-table/src/views/Board.tsx`

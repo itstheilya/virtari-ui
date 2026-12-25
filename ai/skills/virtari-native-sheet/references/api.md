@@ -59,7 +59,7 @@ export interface SheetProps {
   onDismiss: () => void;
   title?: ReactNode;
   description?: ReactNode;
-  /** Leaves out the title row. The sheet still needs `accessibilityLabel`. */
+  /** Leaves out the title row. The title still names the sheet for a screen reader. */
   hideTitle?: boolean;
   accessibilityLabel?: string;
   closeLabel?: string;

@@ -70,6 +70,7 @@ These paths are relative to the installed skill bundle root. Load the focused sk
 - `virtari-react-segmented-control/SKILL.md` — Single-value segmented radio control sharing the Tabs segmented track and nested-radius styling.
 - `virtari-react-select/SKILL.md` — Single-choice Select and searchable, multiple, asynchronous or virtualized Combobox compositions.
 - `virtari-react-separator/SKILL.md` — Separate adjacent regions with decorative or semantic horizontal and vertical rules and optional horizontal labels.
+- `virtari-react-shaders/SKILL.md` — Draw themed backgrounds and textures on the graphics chip for chosen places: a hero, a card header, an empty state, one marked card. One Shader component, twelve shaders, nine palettes, one shared WebGL context.
 - `virtari-react-sidebar/SKILL.md` — Application sidebar shell with independent header/body/footer regions, logical placement and controlled or internal collapse state.
 - `virtari-react-skeleton/SKILL.md` — Reserve loading geometry using rectangular or circular placeholders sized to the forthcoming content.
 - `virtari-react-slider/SKILL.md` — Primitive-backed numeric slider with automatic thumb rendering and direction support.
@@ -96,6 +97,7 @@ These paths are relative to the installed skill bundle root. Load the focused sk
 - `virtari-cli/SKILL.md` — Source-first CLI that installs editable Virtari React and CSS files with transitive dependencies, conflict protection, diffing, and health checks.
 - `virtari-color-engine/SKILL.md` — Framework-agnostic OKLCH scale generation, brand-aware neutral recommendations, accent harmony suggestions, WCAG contrast selection and portable Virtari theme export.
 - `virtari-core/SKILL.md` — Global CSS reset, cascade ordering, base typography, focus, native scrolling and visually hidden helpers.
+- `virtari-shaders-core/SKILL.md` — Shader sources, palettes, strengths and cost limits shared by the web and React Native shader packs, without DOM or React.
 - `virtari-surface-bordered/SKILL.md` — The bordered surface mode as its own install, for data-heavy screens such as tables, settings and admin tools. Surfaces separate by a line.
 - `virtari-surface-elevated/SKILL.md` — The elevated surface mode as its own install, for card-based and marketing layouts. Surfaces separate by a shadow.
 - `virtari-surface-glass/SKILL.md` — The glass surface mode as its own install, for interfaces over media or a colorful backdrop. Surfaces separate by a blurred backdrop.
@@ -162,6 +164,8 @@ These paths are relative to the installed skill bundle root. Load the focused sk
 - `virtari-native-segmented-control/SKILL.md` — One choice out of two to five, all visible, on a track whose tile can be dragged.
 - `virtari-native-select/SKILL.md` — Select for one value, Combobox for search and several values, and SelectField for a label, help and error. Short lists open as a menu, long ones as a sheet with search.
 - `virtari-native-separator/SKILL.md` — Thin line between regions, horizontal or vertical, with optional words in the middle.
+- `virtari-native-shaders/SKILL.md` — Themed backgrounds and textures drawn on the graphics chip with Skia, with the same shaders, palettes and props as the web pack.
+- `virtari-native-shaders-core/SKILL.md` — Shader sources, palettes, grain and cost limits, the same as on the web.
 - `virtari-native-sheet/SKILL.md` — The panel for a choice: a bottom sheet on a phone, a popover at its trigger on a tablet and a centred panel in a low window.
 - `virtari-native-sidebar/SKILL.md` — Side navigation that is a drawer following the finger on phones, an icon rail on medium windows and a full column on wide ones.
 - `virtari-native-skeleton/SKILL.md` — Placeholder shapes while content loads, and a crossfade to the real content.
