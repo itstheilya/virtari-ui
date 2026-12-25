@@ -10,6 +10,7 @@ import { EnrichedTextInput, assertEngine, type EnrichedTextInputInstance, type O
 import { RICH_EDITOR_LABELS, fill, type RichEditorLabels } from "./labels";
 import { RICH, richBody, richHtmlStyle, richSelection } from "./RichEditor.tokens";
 import { htmlToText, isSafeHref, isSafeImageSource, sanitizeHtml } from "./sanitize";
+import { engineHtml, readableHtml, richSupport, type RichSupport } from "./support";
 import { RICH_EDITOR_TOOLS, buildTools, clearFormatting, type RichEditorTool, type RichHeadingLevel } from "./tools";
 
 /** The same shape `onRequestImage` has in native-editor. `alt` is not kept: the engine's image has no description. */
@@ -76,6 +77,15 @@ export interface RichEditorHandle {
 export interface RichEditorProps extends Pick<FieldControlProps, "invalid" | "required" | "disabled" | "readOnly" | "accessibilityLabel" | "accessibilityHint"> {
   /** HTML or plain text shown at first. Later changes are ignored: use `ref.setValue`. */
   defaultValue?: string;
+  /**
+   * The document holds what the engine cannot: a table, a list inside a list, a divider, media, a callout, a toggle and the like.
+   * Called before anything can be edited, with what would be lost, for `defaultValue` and for every `setValue`.
+   */
+  onUnsupportedContent?: (support: RichSupport) => void;
+  /**
+   * Such a document is shown read-only, because saving it would save the loss. True lets people edit it anyway. Default false.
+   */
+  allowLossyEditing?: boolean;
   placeholder?: string;
   autoFocus?: boolean;
   /** `field` has the frame of an input. `plain` has none, for a full-screen document. */
@@ -159,7 +169,7 @@ export function richMetrics(text: string): RichEditorMetrics {
  * field. It holds its own document and gives it out as HTML on demand.
  */
 export function RichEditor({
-  defaultValue, placeholder, autoFocus = false, variant = "field", minRows = RICH.minRows, maxRows = Infinity,
+  defaultValue, onUnsupportedContent, allowLossyEditing = false, placeholder, autoFocus = false, variant = "field", minRows = RICH.minRows, maxRows = Infinity,
   toolbar = true, toolbarPlacement = "auto", tools = RICH_EDITOR_TOOLS, headingLevels = ALL_LEVELS,
   onChangeText, onChangeHtml, htmlDelay = RICH.htmlDelay, onRequestImage, onPasteImages, mentions, markdownShortcuts = true, autoLink = true, contextMenuItems,
   maxLength, showCount = false, submitBehavior = "newline", onSubmit, returnKeyType, autoCapitalize, autoCorrect,
@@ -170,14 +180,21 @@ export function RichEditor({
   const theme = useTheme();
   const { fontScale } = useWindowDimensions();
   const field = useFieldControl({ accessibilityLabel, accessibilityHint, invalid: ownInvalid, required: ownRequired, disabled: ownDisabled, readOnly: ownReadOnly });
-  const editable = !field.disabled && !field.readOnly;
+  // What the engine would drop is found before it reads the document, which is the last moment it can be known.
+  const [support, setSupport] = useState(() => richSupport(defaultValue ?? ""));
+  const locked = !support.supported && !allowLossyEditing;
+  const editable = !field.disabled && !field.readOnly && !locked;
+  const warn = useEvent((found: RichSupport) => { if (!found.supported) onUnsupportedContent?.(found); });
+  // Once for the document it opened with.
+  // eslint-disable-next-line react-hooks/exhaustive-deps
+  useEffect(() => warn(support), []);
   const labels = useMemo<RichEditorLabels>(() => ({
     ...RICH_EDITOR_LABELS, ...ownLabels, colors: { ...RICH_EDITOR_LABELS.colors, ...ownLabels?.colors }, fontSizes: { ...RICH_EDITOR_LABELS.fontSizes, ...ownLabels?.fontSizes },
   }), [ownLabels]);
 
   const engine = useRef<EnrichedTextInputInstance>(null);
   // The engine reads `defaultValue` once, and its web build starts over when the string changes.
-  const [initial] = useState(() => colorsForTheme(sanitizeHtml(defaultValue ?? ""), theme));
+  const [initial] = useState(() => colorsForTheme(sanitizeHtml((locked ? readableHtml : engineHtml)(defaultValue ?? "")), theme));
   const text = useRef<string | null>(null);
   const [metrics, setMetrics] = useState(() => richMetrics(htmlToText(initial)));
   const [state, setState] = useState<OnChangeStateEvent | null>(null);
@@ -194,7 +211,10 @@ export function RichEditor({
   const sent = useRef<string | null>(null);
   const timer = useRef<ReturnType<typeof setTimeout> | null>(null);
   const emitHtml = useEvent(onChangeHtml);
-  const readHtml = useCallback(async () => colorsForStorage(await engine.current!.getHTML(), shown.current), []);
+  // A document that is shown but may not be edited is given back as it came: what the engine holds of it is already less.
+  const kept = useRef<string | null>(locked ? defaultValue ?? "" : null);
+  useEffect(() => { if (!locked) kept.current = null; }, [locked]);
+  const readHtml = useCallback(async () => kept.current ?? colorsForStorage(await engine.current!.getHTML(), shown.current), []);
   const flush = useCallback(() => {
     if (timer.current) { clearTimeout(timer.current); timer.current = null; }
     if (!engine.current) return;
@@ -331,7 +351,11 @@ export function RichEditor({
     blur: () => hide(),
     getHTML: readHtml,
     setValue: (html) => {
-      const next = colorsForTheme(sanitizeHtml(html), shown.current);
+      const found = richSupport(html);
+      setSupport(found);
+      kept.current = !found.supported && !allowLossyEditing ? html : null;
+      warn(found);
+      const next = colorsForTheme(sanitizeHtml((kept.current === null ? engineHtml : readableHtml)(html)), shown.current);
       engine.current?.setValue(next);
       // The engine reports the new text itself, but not when it is the same text with other formatting.
       text.current = htmlToText(next);
@@ -342,6 +366,8 @@ export function RichEditor({
       const input = engine.current;
       if (!input) return;
       input.setValue("");
+      kept.current = null;
+      setSupport({ supported: true, lost: [] });
       // An empty document keeps the formats that were on for typing, and a sent message should not make the next one bold.
       clearFormatting(input, state);
       text.current = "";
@@ -468,7 +494,7 @@ export function RichEditor({
       {...(WEB ? { role: "group" as const, "aria-label": name, "aria-description": field.accessibilityProps.accessibilityHint, "aria-invalid": field.invalid || over || undefined, "aria-required": field.required || undefined, "aria-disabled": field.disabled || undefined } : null)}
       style={[
         framed ? [
-          fieldFrameStyle(theme, { focused, disabled: field.disabled, readOnly: field.readOnly, status: field.invalid || over ? "error" : undefined, radius: theme.radius.textarea }),
+          fieldFrameStyle(theme, { focused, disabled: field.disabled, readOnly: field.readOnly || locked, status: field.invalid || over ? "error" : undefined, radius: theme.radius.textarea }),
           { paddingHorizontal: theme.spacing.controlPaddingInline, paddingVertical: theme.space[2.5] },
         ] : null,
         { gap: theme.space[2] },

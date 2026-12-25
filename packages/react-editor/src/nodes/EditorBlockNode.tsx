@@ -9,11 +9,15 @@ import {
   type NodeKey,
   type SerializedLexicalNode,
 } from "lexical";
-import type { ReactNode } from "react";
+import { lazy, Suspense, type ReactNode } from "react";
 import type {
   EditorNativeBlock,
   SerializedEditorBlockNode,
 } from "./serialized";
+
+/* Most documents hold none of these, so what draws them comes with the first one that does. */
+const EditorBlockView = lazy(() => import("./EditorBlockView"));
+const DRAWN = ["carousel", "file", "math", "steps", "tabs", "toc"];
 
 const BLOCK_NAMES: Record<string, string> = {
   carousel: "Carousel",
@@ -126,8 +130,9 @@ function convertBlockElement(element: HTMLElement): DOMConversionOutput | null {
 
 /**
  * A block this editor cannot edit: a file, a formula, tabs, a block of a
- * later release, or a Lexical node whose class is not registered. It is shown
- * as a quiet card and written back exactly as it came.
+ * later release, or a Lexical node whose class is not registered. The types
+ * this release knows look as they do in the other editors, any other is a
+ * quiet card, and all are written back exactly as they came.
  */
 export class EditorBlockNode extends DecoratorNode<ReactNode> {
   __block: EditorNativeBlock;
@@ -230,17 +235,31 @@ export class EditorBlockNode extends DecoratorNode<ReactNode> {
     const name = getEditorBlockName(this.__block);
     const text = getEditorBlockText(this.__block);
     const Tag = this.__inline ? "span" : "div";
-
-    return (
+    const label = `${name}. Shown as it was saved; it cannot be edited here.`;
+    const drawn = DRAWN.includes(this.__block.type);
+    const card = (
       <Tag
         className="vds-editor-block-card"
-        role="group"
-        aria-label={`${name}. Shown as it was saved; it cannot be edited here.`}
+        role={drawn ? undefined : "group"}
+        aria-label={drawn ? undefined : label}
       >
         <span className="vds-editor-block-card-name">{name}</span>
         {text ? (
           <span className="vds-editor-block-card-text">{text}</span>
         ) : null}
+      </Tag>
+    );
+
+    if (!drawn) return card;
+    return (
+      <Tag className="vds-editor-block-view" role="group" aria-label={label}>
+        <Suspense fallback={card}>
+          <EditorBlockView
+            block={this.__block}
+            inline={this.__inline}
+            fallback={card}
+          />
+        </Suspense>
       </Tag>
     );
   }

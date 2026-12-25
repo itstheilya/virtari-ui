@@ -206,21 +206,39 @@ describe("react-editor in Chromium", { skip: chromium ? false : "Playwright is n
 
     test("a block this editor cannot edit is a named card and keeps its data", async () => {
       await mount({ initialValue: JSON.parse(read("lexical/web-blocks.json")) });
-      const cards = await page.locator(".vds-editor-block-card").evaluateAll((nodes) =>
-        nodes.map((node) => [node.querySelector(".vds-editor-block-card-name").textContent, node.querySelector(".vds-editor-block-card-text")?.textContent ?? ""]),
-      );
+      await page.locator(".vds-editor-block-steps").waitFor();
+      const names = await page.locator(".vds-editor-content [role=group][aria-label*='cannot be edited here']").evaluateAll((nodes) => nodes.map((node) => node.getAttribute("aria-label").split(".")[0]));
 
-      assert.deepEqual(cards, [
-        ["File", "report.pdf"],
-        ["Formula", "e = mc^2"],
-        ["Table of contents", ""],
-        ["Tabs", "One\nFirst panel\nTwo\nSecond panel"],
-        ["Steps", "Install\nRun it"],
-        ["Carousel", "Slide"],
-        ["Embed: poll", ""],
-      ]);
-      // No frame, picture or link is made from what a card carries.
+      assert.deepEqual(names, ["File", "Formula", "Table of contents", "Tabs", "Steps", "Carousel", "Embed: poll"]);
+      assert.match(await page.locator(".vds-editor-block-file").textContent(), /report\.pdf/);
+      assert.equal(await page.locator(".vds-editor-block-math").textContent(), "e = mc^2");
+      assert.equal(await page.locator(".vds-editor-block-step").count(), 1);
+      await page.locator(".vds-editor-block-tabs [role=tab]").nth(1).click();
+      assert.equal(await page.locator(".vds-editor-block-tabs [role=tabpanel]:visible").innerText(), "Second panel");
+      // What the editor does not know stays a card, and makes no frame, picture or link.
+      assert.equal(await page.locator(".vds-editor-block-card").count(), 1);
       assert.equal(await page.locator(".vds-editor-block-card :is(a, img, iframe)").count(), 0);
+      assert.deepEqual(await json(), content(JSON.parse(read("lexical/web-blocks.json"))));
+    });
+
+    test("what a drawn block carries is data: no script runs from it and a wrong shape does not break it", async () => {
+      const block = (value) => ({ type: "vds-block", version: 1, block: value });
+
+      await mount({
+        initialValue: state(
+          paragraph("before"),
+          block({ type: "file", text: "x", src: "java\nscript:alert(1)", bytes: "many" }),
+          block({ type: "steps", items: [null, 4, { title: { text: "Go", marks: [{ type: "link", start: 0, end: 2, href: "javascript:alert(1)" }, { type: "color", start: 0, end: 2, color: "url(https://example.org)" }, null] } }] }),
+          block({ type: "carousel", items: [{ image: { src: "javascript:alert(1)" }, body: { text: "Words" } }] }),
+          block({ type: "tabs", items: "none" }),
+          block({ type: "toc" }),
+          paragraph("after"),
+        ),
+      });
+      await page.locator(".vds-editor-block-steps").waitFor();
+      assert.equal(await page.locator(".vds-editor-block-view :is(a, img, iframe)").count(), 0);
+      assert.equal(await page.locator(".vds-editor-block-step").count(), 3);
+      assert.match(await page.locator(".vds-editor-block-contents").textContent(), /No headings/);
     });
 
     test("a node type the editor has no class for is kept in a card, and written back as it came", async () => {
@@ -693,7 +711,7 @@ describe("react-editor in Chromium", { skip: chromium ? false : "Playwright is n
       await mount({ initialValue: stored, readOnly: true });
       assert.equal(await surface().getAttribute("contenteditable"), "false");
       assert.equal(await page.locator(".vds-editor-callout").count(), 2);
-      assert.equal(await page.locator(".vds-editor-block-card").count(), 7);
+      assert.equal(await page.locator("[role=group][aria-label*='cannot be edited here']").count(), 7);
       await page.locator(".vds-editor-callout").first().click();
       await type("x");
       await page.locator(".vds-editor-toggle-control").first().click();

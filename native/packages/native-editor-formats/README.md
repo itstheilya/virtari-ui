@@ -37,7 +37,7 @@ import { detectFormat } from "@virtari-packages/native-editor-formats";
 ## Limits and mistakes to avoid
 
 - Yoopta shows what it has no element for in a plainer form: h4 to h6 as a third-level heading, sub, sup, font, size, case and comments as plain text, a carried block as a paragraph of its text. Nothing is lost, and the native editor shows it in full again.
-- When a block is edited, its node is written new: props of that node the block model does not hold are kept on the node itself and on its text, but unknown props inside the items of tabs, steps and slides are not.
+- When a block is edited, its node is written new: props of that node the block model does not hold are kept on the node itself, on its text and on the elements of each tab, step and slide.
 - Lexical counts a numbered list that directly follows another numbered list as one list. To keep two apart the second is written with its own start.
 - Do not run a value through a function that drops unknown fields between openDocument and saveDocument: without block.source and mark.source the document is still saved, but as a new one, without the web editor's own props.
 - Checked by tests against documents the real editors wrote (editor-documents/ at the repository root) and by loading the output into react-editor and Yoopta in Chromium. Not run on a device.

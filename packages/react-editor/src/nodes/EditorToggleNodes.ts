@@ -114,6 +114,7 @@ export class EditorToggleNode extends ElementNode {
     setDOMUnmanaged(control);
     element.append(control, body);
     applyOpen(element, this.__open);
+    if (this.__group) element.dataset.group = this.__group;
     return element;
   }
 

@@ -6,6 +6,7 @@ import { colorsForTheme } from "./colors";
 import { EnrichedText, assertEngine } from "./engine";
 import { richBody, richSelection, richTextHtmlStyle } from "./RichEditor.tokens";
 import { isSafeHref, sanitizeHtml } from "./sanitize";
+import { readableHtml } from "./support";
 
 export interface RichTextMention { text: string; indicator: string; attributes: Record<string, string> }
 export interface RichTextImage { uri: string; width: number; height: number }
@@ -26,11 +27,14 @@ export interface RichTextProps {
   testID?: string;
 }
 
-/** Shows a document from `RichEditor` with the same look, without an input. */
+/**
+ * Shows a document from `RichEditor` with the same look, without an input. A document from another editor is shown as fully as the
+ * engine can draw it: see `readableHtml` for what tables, toggles, callouts, dividers, captions and video become.
+ */
 export function RichText({ html, onLinkPress, onMentionPress, onImagePress, selectable = false, numberOfLines, accessibilityLabel, style, testID }: RichTextProps) {
   assertEngine("EnrichedTextView");
   const theme = useTheme();
-  const shown = useMemo(() => colorsForTheme(sanitizeHtml(html), theme), [html, theme]);
+  const shown = useMemo(() => colorsForTheme(sanitizeHtml(readableHtml(html)), theme), [html, theme]);
   const htmlStyle = useMemo(() => richTextHtmlStyle(theme), [theme]);
   const textStyle = useMemo(() => StyleSheet.flatten([richBody(theme), style]) as TextStyle, [theme, style]);
   const link = useEvent((event: { url: string }) => {

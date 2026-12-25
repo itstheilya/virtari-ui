@@ -63,10 +63,10 @@ function cleanStyle(style: string): string {
   return kept.length === parts.length && !/&/.test(style) ? style : kept.join("; ");
 }
 
-interface Tag { name: string; closing: boolean; selfClosing: boolean; attributes: Array<[string, string | null]>; end: number }
+export interface Tag { name: string; closing: boolean; selfClosing: boolean; attributes: Array<[string, string | null]>; end: number }
 
 /** Reads one tag starting at `<`. Null when what follows is not a tag. */
-function readTag(html: string, at: number): Tag | null {
+export function readTag(html: string, at: number): Tag | null {
   let i = at + 1;
   const closing = html[i] === "/";
   if (closing) i++;

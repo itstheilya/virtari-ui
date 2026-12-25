@@ -2699,6 +2699,28 @@
     margin: var(--vds-space-3, 0.75rem) 0 0;
   }
 
+  /* Toggles of one group that follow each other stand in one frame, with a line between them. */
+  .vds-editor-toggle[data-group] {
+    margin: var(--vds-space-4, 1rem) 0 0;
+    padding: var(--vds-space-2-5, 0.625rem) var(--vds-space-3, 0.75rem);
+    border: 1px solid var(--vds-color-border, #d4d4d8);
+    border-start-start-radius: var(--vds-editor-radius-block, 0.5rem);
+    border-start-end-radius: var(--vds-editor-radius-block, 0.5rem);
+  }
+
+  .vds-editor-toggle[data-group] .vds-editor-toggle-content > :first-child {
+    margin-block-start: var(--vds-space-2-5, 0.625rem);
+  }
+
+  .vds-editor-toggle[data-group]:has(+ .vds-editor-toggle[data-group]) {
+    border-block-end: 0;
+  }
+
+  .vds-editor-toggle[data-group]:not(:has(+ .vds-editor-toggle[data-group])) {
+    border-end-start-radius: var(--vds-editor-radius-block, 0.5rem);
+    border-end-end-radius: var(--vds-editor-radius-block, 0.5rem);
+  }
+
   .vds-editor-toggle-control {
     display: grid;
     place-items: center start;
@@ -2829,6 +2851,258 @@
     white-space: pre-wrap;
   }
 
+  /* The blocks this editor draws but does not edit, by docs/editor-content.md. */
+  .vds-editor-block-view {
+    color: var(--vds-editor-text);
+    font-size: var(--vds-text-base, 1rem);
+    line-height: var(--vds-leading-relaxed, 1.625);
+  }
+
+  .vds-editor-block-file {
+    display: flex;
+    gap: var(--vds-space-3, 0.75rem);
+    align-items: center;
+    padding: var(--vds-space-3, 0.75rem);
+    border: 1px solid var(--vds-color-border, #d4d4d8);
+    border-radius: var(--vds-editor-radius-block, 0.5rem);
+    background: var(--vds-color-bg-subtle, #f7f6fa);
+    color: var(--vds-editor-text-muted);
+    text-decoration: none;
+  }
+
+  .vds-editor-block-file-icon {
+    display: inline-flex;
+    flex: none;
+    align-items: center;
+    justify-content: center;
+    inline-size: var(--vds-size-sm, 2rem);
+    block-size: var(--vds-size-sm, 2rem);
+    border-radius: var(--vds-radius-control, 0.5rem);
+    background: var(--vds-color-bg-muted, #eeeef3);
+  }
+
+  .vds-editor-block-file-words {
+    display: grid;
+    flex: 1;
+    gap: var(--vds-space-0-5, 0.125rem);
+    min-inline-size: 0;
+  }
+
+  .vds-editor-block-file-name {
+    overflow: hidden;
+    color: var(--vds-editor-text);
+    font-size: var(--vds-text-sm, 0.875rem);
+    font-weight: var(--vds-font-weight-medium, 500);
+    line-height: var(--vds-leading-normal, 1.5);
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .vds-editor-block-file-size {
+    font-size: var(--vds-text-xs, 0.75rem);
+    line-height: var(--vds-leading-normal, 1.5);
+  }
+
+  .vds-editor-block-math {
+    padding: var(--vds-space-3, 0.75rem);
+    border-radius: var(--vds-editor-radius-block, 0.5rem);
+    background: var(--vds-color-bg-subtle, #f7f6fa);
+    font-family: var(--vds-font-mono, ui-monospace, monospace);
+    font-size: var(--vds-text-sm, 0.875rem);
+    overflow-wrap: anywhere;
+    text-align: center;
+    white-space: pre-wrap;
+  }
+
+  /* Between words a formula is text of the line, as a mark is. */
+  span.vds-editor-block-view,
+  span.vds-editor-block-math {
+    padding: 0;
+    border-radius: 0;
+    background: none;
+    color: inherit;
+    font-size: inherit;
+    line-height: inherit;
+  }
+
+  .vds-editor-block-contents {
+    display: grid;
+    padding: var(--vds-space-2, 0.5rem) var(--vds-space-3, 0.75rem);
+    border-radius: var(--vds-editor-radius-block, 0.5rem);
+    background: var(--vds-color-bg-subtle, #f7f6fa);
+  }
+
+  .vds-editor-block-contents-row {
+    display: flex;
+    align-items: center;
+    min-block-size: var(--vds-size-2xs, 1.5rem);
+    margin: 0;
+    padding: var(--vds-space-1, 0.25rem) 0;
+    padding-inline-start: calc(var(--vds-editor-contents-step, 0) * var(--vds-space-4, 1rem));
+    border: 0;
+    border-radius: var(--vds-radius-control, 0.5rem);
+    background: none;
+    color: var(--vds-editor-text-muted);
+    font: inherit;
+    font-size: var(--vds-text-sm, 0.875rem);
+    line-height: var(--vds-leading-normal, 1.5);
+    text-align: start;
+  }
+
+  button.vds-editor-block-contents-row {
+    cursor: pointer;
+  }
+
+  .vds-editor-block-contents-row[data-top] {
+    color: var(--vds-editor-text);
+    font-weight: var(--vds-font-weight-medium, 500);
+  }
+
+  .vds-editor-block-view :is(a, button, [tabindex="0"]):focus-visible {
+    outline: 2px solid var(--vds-editor-border-focus);
+    outline-offset: 2px;
+  }
+
+  .vds-editor-block-tabs {
+    display: grid;
+    gap: var(--vds-space-3, 0.75rem);
+    min-inline-size: 0;
+  }
+
+  .vds-editor-block-item-title,
+  .vds-editor-block-item-body {
+    margin: 0;
+    overflow-wrap: anywhere;
+    white-space: pre-wrap;
+  }
+
+  .vds-editor-block-item-title {
+    font-weight: var(--vds-font-weight-semibold, 600);
+    line-height: var(--vds-leading-snug, 1.375);
+  }
+
+  .vds-editor-block-steps {
+    display: grid;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .vds-editor-block-step {
+    display: flex;
+    gap: var(--vds-space-3, 0.75rem);
+  }
+
+  .vds-editor-block-step-mark {
+    display: flex;
+    flex: none;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .vds-editor-block-step:not(:last-child) > .vds-editor-block-step-mark::after {
+    flex: 1;
+    inline-size: 1px;
+    margin-block: var(--vds-space-1, 0.25rem);
+    background: var(--vds-color-border, #d4d4d8);
+    content: "";
+  }
+
+  .vds-editor-block-step-number {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    inline-size: var(--vds-size-2xs, 1.5rem);
+    block-size: var(--vds-size-2xs, 1.5rem);
+    border-radius: var(--vds-radius-full, 9999px);
+    background: var(--vds-color-primary-bg, #ede9fe);
+    color: var(--vds-color-primary-text, #6d28d9);
+    font-size: var(--vds-text-sm, 0.875rem);
+    font-variant-numeric: tabular-nums;
+    font-weight: var(--vds-font-weight-semibold, 600);
+    line-height: 1;
+  }
+
+  .vds-editor-block-step-words {
+    display: grid;
+    flex: 1;
+    gap: var(--vds-space-1, 0.25rem);
+    align-content: start;
+    min-inline-size: 0;
+    padding-block-start: var(--vds-space-0-5, 0.125rem);
+  }
+
+  .vds-editor-block-step:not(:last-child) > .vds-editor-block-step-words {
+    padding-block-end: var(--vds-space-4, 1rem);
+  }
+
+  .vds-editor-block-carousel {
+    display: grid;
+    gap: var(--vds-space-3, 0.75rem);
+    min-inline-size: 0;
+  }
+
+  .vds-editor-block-slides {
+    display: flex;
+    overflow-x: auto;
+    border-radius: var(--vds-editor-radius-block, 0.5rem);
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+  }
+
+  .vds-editor-block-slides::-webkit-scrollbar {
+    display: none;
+  }
+
+  .vds-editor-block-slide {
+    display: grid;
+    flex: 0 0 100%;
+    gap: var(--vds-space-2, 0.5rem);
+    align-content: start;
+    min-inline-size: 0;
+    scroll-snap-align: start;
+  }
+
+  .vds-editor-block-slide > img {
+    display: block;
+    inline-size: 100%;
+    border-radius: var(--vds-editor-radius-block, 0.5rem);
+    background: var(--vds-color-bg-muted, #eeeef3);
+    object-fit: cover;
+  }
+
+  .vds-editor-block-dots {
+    display: flex;
+    justify-content: center;
+  }
+
+  .vds-editor-block-dot {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    inline-size: var(--vds-size-2xs, 1.5rem);
+    block-size: var(--vds-size-2xs, 1.5rem);
+    padding: 0;
+    border: 0;
+    border-radius: var(--vds-radius-full, 9999px);
+    background: none;
+    cursor: pointer;
+  }
+
+  .vds-editor-block-dot::before {
+    inline-size: 0.375rem;
+    block-size: 0.375rem;
+    border-radius: inherit;
+    background: var(--vds-color-border-strong, #a1a1aa);
+    content: "";
+  }
+
+  .vds-editor-block-dot[aria-current]::before {
+    inline-size: 1rem;
+    background: var(--vds-color-primary-solid, #7c3aed);
+  }
+
   /* The widths the native editor gives a picture: half, three quarters, all. */
   .vds-editor-media-block[data-width="small"] {
     inline-size: 50%;
@@ -2849,9 +3123,16 @@
     .vds-editor-table-scroll,
     .vds-editor-table,
     .vds-editor-media-block,
+    .vds-editor-toggle[data-group],
     .vds-editor-block-card-host:not([data-inline="true"])
   ) + * {
     margin-block-start: var(--vds-space-4, 1rem);
+  }
+
+  .vds-editor-toggle[data-group] + .vds-editor-toggle[data-group] {
+    margin-block-start: 0;
+    border-start-start-radius: 0;
+    border-start-end-radius: 0;
   }
 
   .vds-editor-heading-h1,

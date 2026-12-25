@@ -102,8 +102,9 @@ The frame, the bars and the menus are Virtari controls and take their roles and 
 
 Kept in `scripts/editor-look/known.json`, which the script prints with a count. In short:
 
-- `react-editor` has no node for a file, a formula, contents, tabs, steps, a carousel or a group of toggles; it keeps them and shows a card.
+- `react-editor` draws a file, a formula, contents, tabs, steps and a carousel as the others do, but cannot edit them; it keeps them as they came. A type it does not know is a card.
 - `native-editor-rich` and `RichText` draw with an engine that takes a few values only: no distance between blocks, no line height for headings, no indent, no table, callout or toggle. They are for comments and messages.
+- A formula is typeset in Yoopta only; the others show its source.
 - A mention in Yoopta carries no marks, and what a closed toggle holds beyond one paragraph follows the toggle as blocks, so it stays visible.
 - The native Code component rounds its line height (22 for 22.4), and control sizes are 8px smaller for a mouse than for a finger.
 - While typing in a browser, `native-editor` draws marks without changing the width of letters. On a device it draws them as above.

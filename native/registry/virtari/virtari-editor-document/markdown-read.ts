@@ -85,7 +85,9 @@ export interface MarkdownOptions {
  */
 export function fromMarkdown(markdown: string, { breaks = false }: MarkdownOptions = {}): EditorValue {
   const blocks: EditorBlock[] = [];
-  const lines = markdown.replace(/\r\n?/g, "\n").replace(/\t/g, "    ").split("\n");
+  // A tab is four spaces where it says how deep a line sits. Inside code it stays a tab.
+  const written = markdown.replace(/\r\n?/g, "\n").split("\n");
+  const lines = written.map((line) => line.replace(/\t/g, "    "));
   let paragraph: string[] = [], paragraphIndent = 0, base = 0;
   /** Columns at which the open list levels start. */
   let columns: number[] = [];
@@ -101,18 +103,20 @@ export function fromMarkdown(markdown: string, { breaks = false }: MarkdownOptio
     if (fence) {
       flush();
       const body: string[] = [];
-      for (i++; i < lines.length && !new RegExp(`^\\s*${fence[1]![0] === "`" ? "`" : "~"}{${fence[1]!.length},}\\s*$`).test(lines[i]!); i++) body.push(lines[i]!.slice(Math.min(spaces, /^ */.exec(lines[i]!)![0].length)));
+      for (i++; i < lines.length && !new RegExp(`^\\s*${fence[1]![0] === "`" ? "`" : "~"}{${fence[1]!.length},}\\s*$`).test(lines[i]!); i++) body.push(spaces ? lines[i]!.slice(Math.min(spaces, /^ */.exec(lines[i]!)![0].length)) : written[i]!);
       blocks.push(createBlock("code", { text: body.join("\n"), ...(fence[2] ? { language: fence[2] } : null), ...at(columns.filter((column) => column < spaces).length) }));
       continue;
     }
     if (!line.trim()) { flush(); continue; }
     let match: RegExpExecArray | null;
-    if ((match = /^\s*<details(\s+open)?\s*>\s*(?:<summary>(.*)<\/summary>)?\s*$/i.exec(line))) {
+    if ((match = /^\s*<details(\s[^<>]*)?>\s*(?:<summary>(.*)<\/summary>)?\s*$/i.exec(line))) {
       flush();
       let title = match[2];
+      const given = match[1] ?? "";
       if (title === undefined && (match = /^\s*<summary>(.*)<\/summary>\s*$/i.exec(lines[i + 1] ?? ""))) { title = match[1]; i++; }
       const head = fromHTML(`<p>${title ?? ""}</p>`).blocks[0]!;
-      blocks.push(createBlock("toggle", { text: head.text, ...(head.marks ? { marks: head.marks } : null), ...(/open/i.test(line) ? null : { collapsed: true }), ...at(0) }));
+      const opening = tokenizeHtml(`<details${given}>`)[0], attrs = opening?.type === "open" ? opening.attrs : {};
+      blocks.push(createBlock("toggle", { text: head.text, ...(head.marks ? { marks: head.marks } : null), ...("open" in attrs ? null : { collapsed: true }), ...(attrs["data-group"] ? { group: attrs["data-group"] } : null), ...at(0) }));
       base++;
       columns = [];
       continue;
@@ -167,7 +171,16 @@ export function fromMarkdown(markdown: string, { breaks = false }: MarkdownOptio
       const place = at(columns.length - 1), body = item[3]!;
       const todo = /^\[([ xX])\]\s+(.*)$/.exec(body);
       if (todo && !/\d/.test(item[2]!)) blocks.push(textBlock("check", todo[2]!, { checked: todo[1] !== " ", ...place }));
-      else blocks.push(textBlock(/\d/.test(item[2]!) ? "number" : "bullet", body, place));
+      else if (/\d/.test(item[2]!)) {
+        // The first item of a list says where it starts, when that is not at one.
+        const start = parseInt(item[2]!, 10), level = (place as { indent?: number }).indent ?? 0;
+        // What sits deeper belongs to the item before, so the list goes on past it.
+        let back = blocks.length - 1;
+        while (back >= 0 && (blocks[back]!.indent ?? 0) > level) back--;
+        const before = blocks[back];
+        const opens = !before || (before.indent ?? 0) < level || before.type !== "number";
+        blocks.push(textBlock("number", body, { ...place, ...(opens && start !== 1 && start < 1e9 ? { startAt: start } : null) }));
+      } else blocks.push(textBlock("bullet", body, place));
       continue;
     }
     if ((match = /^\s*>\s?(.*)$/.exec(line))) {
