@@ -22,7 +22,7 @@ jobs:
           npm init -y > /dev/null && npm install playwright@1.61.1 postcss@8 && npx playwright install --with-deps webkit; sudo apt-get install -y gdb > /dev/null
           cp "$GITHUB_WORKSPACE/scripts/hunt.mjs" .; D="$GITHUB_WORKSPACE/apps/docs/dist-lab"
           case ${{ matrix.how }} in
-            plain) timeout 1300 node hunt.mjs "$D";;
+            plain) ulimit -c unlimited; DEBUG=pw:browser timeout 600 node hunt.mjs "$D" 2>&1 | cut -c1-400;;
             screen) timeout 600 xvfb-run -a node hunt.mjs "$D";;
             check) sed -i 's/webkit: \[{ headless: false }.*/webkit: [{}],/' "$GITHUB_WORKSPACE/scripts/check-glass-engines.mjs"; timeout 600 node "$GITHUB_WORKSPACE/scripts/check-glass-engines.mjs" webkit "$D" pictures;;
           esac

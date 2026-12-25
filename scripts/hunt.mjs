@@ -16,21 +16,18 @@ const one = async (route, look, path = "motion-lab.html", launch = {}) => {
   return `${r}${crash} answered until ${last} fonts ${fonts.length} ${[...new Set(fonts)].join(",")}${threads}`;
 };
 const bare = () => "";
-const { default: postcss } = await import("postcss");
-const file = readdirSync(join(site, "assets")).find((f) => /^style.*css$/.test(f)); const sheet = (() => { const r = postcss.parse(readFileSync(join(site, "assets", file), "utf8")); r.walkComments((c) => { c.remove(); }); r.walkAtRules("import", (c) => { c.remove(); }); return r.toString(); })();
-let browser = await webkit.launch(); let n = 0; const T0 = Date.now(); const left = () => 1100 - (Date.now() - T0) / 1000;
-const crashes = async (text) => { n++; edit = () => text; const page = await browser.newPage(); let crash = false; page.on("crash", () => { crash = true; }); let answered = false;
-  const run = (async () => { await page.goto(`${home}/motion-lab.html`, { timeout: 9000 }); for (let i = 0; i < 6; i++) { await page.evaluate(() => new Promise((d) => requestAnimationFrame(() => setTimeout(d, 30)))); await page.waitForTimeout(250); } answered = true; })().catch(() => {});
-  await Promise.race([run, new Promise((d) => setTimeout(d, 9500))]);
-  if (answered && !crash) { await page.close(); return false; }
-  sh("pkill -9 -f WPEWebProcess; pkill -9 -f MiniBrowser"); await Promise.race([browser.close().catch(() => {}), new Promise((d) => setTimeout(d, 1000))]); browser = await webkit.launch(); return true; };
-const ddmin = async (cur, test, label, until) => { let g = 2; while (cur.length > 1 && left() > until) { const size = Math.ceil(cur.length / g); let hit = false; for (let i = 0; i < cur.length && left() > until; i += size) { if (await test(cur.slice(i, i + size))) { cur = cur.slice(i, i + size); g = 2; hit = true; break; } const rest = [...cur.slice(0, i), ...cur.slice(i + size)]; if (g > 2 && (await test(rest))) { cur = rest; g = Math.max(g - 1, 2); hit = true; break; } } if (!hit) { if (g >= cur.length) break; g = Math.min(cur.length, g * 2); } } console.log(label, "trials", n, "left", cur.length, "seconds", Math.round(left())); return cur; };
-const pick = (text, units, keep) => { const r = postcss.parse(text); const s = new Set(keep); units(r).forEach((x, i) => { if (!s.has(i)) x.remove(); }); let again = true; while (again) { again = false; r.walk((x) => { if (x.type !== "decl" && x.nodes && !x.nodes.length) { x.remove(); again = true; } }); } return r.toString(); };
-const all = (r) => { const o = []; r.walkDecls((d) => o.push(d)); return o; };
-const blurs = (r) => all(r).filter((d) => /backdrop-filter$/.test(d.prop));
-const rules = (r) => { const o = []; r.walk((x) => { if ((x.type === "rule" && !x.nodes.some((c) => c.nodes)) || (x.type === "atrule" && (!x.nodes || /font-face|keyframes|property/.test(x.name)))) if (!/keyframes/.test(x.parent?.name ?? "")) o.push(x); }); return o; };
-let c = sheet; console.log("whole", await crashes(c), "without blurs", await crashes(pick(c, blurs, [])));
-const some = async (units, label, until) => { const total = units(postcss.parse(c)).length; const k = await ddmin([...Array(total).keys()], (l) => crashes(pick(c, units, l)), label, until); c = pick(c, units, k); console.log(label, "CSS", c.length, (await crashes(c)) ? "CRASHES" : "ok"); };
-await some(blurs, "blurs", 800); for (const d of blurs(postcss.parse(c))) console.log("KEPT", d.parent.selector, "{", d.toString(), "}");
-await some(rules, "rules", 250); await some(all, "decls", 0); console.log("CSS", c.slice(0, 6000));
+// What the engine itself says: its log, the kernel's line about the crash, and the stack in the core file.
+sh("sudo sysctl -w kernel.core_pattern=/tmp/cores/core.%e.%p kernel.yama.ptrace_scope=0; mkdir -p /tmp/cores; sudo dmesg -C");
+console.log("memory", sh("free -m | head -2"), sh("df -h /dev/shm | tail -1"), sh("nproc"));
+const exe = sh("find /home/runner/.cache/ms-playwright -name WPEWebProcess -type f | head -1").trim(); console.log("exe", exe);
+for (const path of ["motion-lab.html", "motion-lab.html"]) {
+  const browser = await webkit.launch(); const page = await browser.newPage(); let crash = false; page.on("crash", () => { crash = true; }); const t = Date.now();
+  page.goto(`${home}/${path}`).catch(() => {});
+  let peak = 0; while (Date.now() - t < 25000 && !crash) { await new Promise((d) => setTimeout(d, 100)); const m = +sh("ps -eo rss,comm | grep WPEWeb | sort -n | tail -1 | awk '{print $1}'"); peak = Math.max(peak, m); }
+  console.log("RUN", path, crash ? "CRASH" : "no crash event", "after", Date.now() - t, "peak MB", Math.round(peak / 1024));
+  if (!crash) { let ok = false; await Promise.race([page.evaluate(() => 1).then(() => { ok = true; }).catch(() => {}), new Promise((d) => setTimeout(d, 3000))]); console.log("answers", ok); if (!ok) for (const pid of sh("ps -eo pid,comm | grep WPEWeb | awk '{print $1}'").trim().split("\n")) console.log("STACKS", sh("ps -L -o comm,stat,time,wchan:30 -p " + pid), sh(`sudo gdb -batch -p ${pid} -ex "thread apply all bt 25" 2>/dev/null | grep -E '^#|^Thread' | cut -c1-200 | head -260`)); }
+  await new Promise((d) => setTimeout(d, 6000)); console.log("KERNEL", sh("sudo dmesg | tail -12"));
+  for (const core of sh("ls /tmp/cores").trim().split("\n")) if (core) console.log("CORE", core, sh(`sudo gdb -batch "${exe}" /tmp/cores/${core} -ex "info registers rip" -ex "bt 45" 2>/dev/null | grep -vE '^warning|^\\[New|Reading' | cut -c1-240 | tail -60`));
+  sh("sudo rm -f /tmp/cores/*; pkill -9 -f WPEWebProcess; pkill -9 -f MiniBrowser"); await Promise.race([browser.close().catch(() => {}), new Promise((d) => setTimeout(d, 1500))]);
+}
 process.exit(0);
