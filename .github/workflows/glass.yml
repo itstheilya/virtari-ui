@@ -10,6 +10,7 @@ on:
       - "scripts/check-glass-engines.mjs"
       - "scripts/check-glass-selected.mjs"
       - "apps/docs/glass-selected.html"
+      - "apps/docs/vite.selected.config.ts"
       - ".github/workflows/glass.yml"
 
 permissions:
@@ -61,8 +62,9 @@ jobs:
       - name: Selected parts stand out
         if: matrix.engine == 'chromium'
         run: |
+          pnpm --filter @virtari-packages/docs exec vite build -c vite.selected.config.ts
           cd "$RUNNER_TEMP/browser"
-          xvfb-run -a node "$GITHUB_WORKSPACE/scripts/check-glass-selected.mjs" "$GITHUB_WORKSPACE/apps/docs/dist-lab" pictures
+          xvfb-run -a node "$GITHUB_WORKSPACE/scripts/check-glass-selected.mjs" "$GITHUB_WORKSPACE/apps/docs/dist-selected" pictures
 
       - name: Keep the pictures
         if: always()

@@ -12,8 +12,7 @@ export default mergeConfig(base, {
     cssCodeSplit: false,
     chunkSizeWarningLimit: 8000,
     rollupOptions: {
-      // The second page is for scripts/check-glass-selected.mjs.
-      input: ["motion-lab.html", "glass-selected.html"],
+      input: "motion-lab.html",
       // Few files: what the first view needs, the country flags, and everything else.
       output: {
         codeSplitting: {

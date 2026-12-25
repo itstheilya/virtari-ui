@@ -26,7 +26,7 @@ Glass shows the page behind it, so a selection that is only a shade darker disap
 3. **A large part** (CheckboxCard, RadioCard) has an accent edge, an accent wash and its check or dot. **A row in a menu** has the check and an accent label.
 4. **Never one faint sign.** Either the fill differs from its neighbor by 3:1, or at least two signs differ: fill, label color, line, mark.
 
-The fill reaches 3.2:1 in dark. In light a white pill on a track that is still glass reaches 1.4:1, so the shadow and the label carry the rest. `scripts/check-glass-selected.mjs` measures all of this in a browser, in both modes and themes and over a plain and a colorful page. Values to override: `--vds-glass-selected`, `--vds-glass-selected-shadow`, `--vds-glass-selected-ink` and `--vds-glass-track`.
+The fill reaches 3.2:1 in dark. In light a white pill on a track that is still glass reaches about 1.25:1, so the shadow and the label carry the rest. `scripts/check-glass-selected.mjs` measures all of this in a browser, in both modes and themes and over a plain and a colorful page. Values to override: `--vds-glass-selected`, `--vds-glass-selected-shadow` and `--vds-glass-selected-ink`.
 
 A control with no material of its own (underline Tabs, Pagination, Calendar) takes its contrast from what it lies on: put it on a surface when the page is a picture.
 

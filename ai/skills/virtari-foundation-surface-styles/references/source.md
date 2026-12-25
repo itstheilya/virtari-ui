@@ -669,14 +669,12 @@
   --vds-glass-selected: rgb(255 255 255 / 0.94);
   --vds-glass-selected-shadow: 0 0 0 0.5px rgb(30 20 70 / 0.12), 0 1px 2px rgb(30 20 70 / 0.16), 0 3px 8px -2px rgb(30 20 70 / 0.22);
   --vds-glass-selected-ink: var(--vds-color-primary-text);
-  --vds-glass-track: oklch(from var(--vds-color-primary-9) 0.74 min(c, 0.02) h);
 }
 :is([data-theme="dark"], [data-theme="dark-oled"]):is([data-surface-style="liquid-glass"], [data-surface-style="liquid-glass"] *),
 :is([data-theme="dark"], [data-theme="dark-oled"]) [data-surface-style="liquid-glass"] {
   --vds-glass-selected: rgb(112 111 122 / 0.88);
   --vds-glass-selected-shadow: inset 0 0.5px 0 rgb(255 255 255 / 0.3), 0 1px 3px rgb(0 0 0 / 0.5);
   --vds-glass-selected-ink: color-mix(in oklch, var(--vds-color-primary-text) 12%, white);
-  --vds-glass-track: initial;
 }
 [data-surface-style="liquid-glass"] :is(.vds-pill-radio-item, .vds-pill-checkbox-item) {
   --vds-control-fill: 80%;
@@ -803,9 +801,6 @@
    rest and while a lens is drawn in their place (follow-lens.ts). Keep this section last. */
 
 /* On a track of glass the selection rests as a raised pill (Selected, above). */
-:is(.vds-tabs-list[data-variant="segmented"], .vds-segmented-radio, .vds-bottom-nav)[data-vds-glass] {
-  --vds-glass-tint: var(--vds-glass-track);
-}
 .vds-tabs-list[data-variant="segmented"][data-vds-glass-ready] .vds-tabs-trigger {
   --tabs-trigger-color: color-mix(in oklch, var(--vds-color-text) 78%, transparent);
   --tabs-trigger-color-hover: var(--vds-color-text);
@@ -1021,10 +1016,6 @@
 .vds-button-group[data-vds-glass-still]:has(> .vds-button[data-color="info"]) { --vds-glass-group-color: var(--vds-color-info-solid); }
 .vds-button-group[data-vds-glass-still]:has(> .vds-button[data-color="accent"]) { --vds-glass-group-color: var(--vds-color-accent-solid, var(--vds-color-accent-emphasis)); }
 .vds-button-group[data-vds-glass-still]:has(> .vds-button[data-color="contrast"]) { --vds-glass-group-color: var(--vds-color-bg-inverse); }
-/* The track of a selection is a shade darker than other glass, so the raised pill stands out. */
-:is(.vds-tabs-list[data-variant="segmented"], .vds-segmented-radio, .vds-bottom-nav)[data-vds-glass-still][data-vds-glass-tone="light"] {
-  --_vds-still-cover: color-mix(in srgb, var(--vds-glass-track) 72%, transparent);
-}
 .vds-tabs-list[data-variant="segmented"][data-vds-glass-still] .vds-tabs-trigger {
   --tabs-trigger-color: color-mix(in oklch, var(--vds-color-text) 78%, transparent);
   --tabs-trigger-color-hover: var(--vds-color-text);
