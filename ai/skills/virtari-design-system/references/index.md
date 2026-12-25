@@ -81,6 +81,7 @@ These paths are relative to the installed skill bundle root. Load the focused sk
 - `virtari-react-tag-input/SKILL.md` — Controlled tag-list entry with chips, delimiters and repeated form values.
 - `virtari-react-text/SKILL.md` — Apply shared typography while keeping text element semantics and heading levels separate from visual size.
 - `virtari-react-textarea/SKILL.md` — Native multiline text input and a labeled field wrapper with linked metadata.
+- `virtari-react-theme-switch/SKILL.md` — Eight animated light and dark switches, and page transitions that bring the new theme in behind a wave.
 - `virtari-react-timeline/SKILL.md` — Compose ordered event histories with indicators, connectors, status tones, timestamps and optional content cards.
 - `virtari-react-toast/SKILL.md` — Shared-store notifications with one Toaster renderer, action helpers, promise states and low-level toast primitives.
 - `virtari-react-toggle/SKILL.md` — A persistent pressed-state action button.
@@ -177,6 +178,8 @@ These paths are relative to the installed skill bundle root. Load the focused sk
 - `virtari-native-tag-input/SKILL.md` — Text field that turns words into removable tags, with paste, validation and spoken feedback.
 - `virtari-native-text/SKILL.md` — Text and Heading with the Virtari type scale, tones and direction-aware alignment.
 - `virtari-native-textarea/SKILL.md` — Multi-line text field that grows with its text between minRows and maxRows.
+- `virtari-native-theme-switch/SKILL.md` — Eight animated switches between the light and the dark theme, with the same drawings as on the web.
+- `virtari-native-theme-transition/SKILL.md` — Changes the theme of the whole app behind a wave, dripping paint, a ripple, a circle or blinds, or through water that bends the screen, drawn with Skia.
 - `virtari-native-timeline/SKILL.md` — Events in order along a line, vertical or horizontal, with status marks, cards, badges and times.
 - `virtari-native-toast/SKILL.md` — Short messages above the app that can be swiped away, stacked, updated by a promise and answered with an action.
 - `virtari-native-toggle/SKILL.md` — A button that stays pressed, such as Bold or Favorite.

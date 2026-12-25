@@ -87,6 +87,10 @@
     "title": "Page not found",
     "description": ""
   },
+  "theme-switch": {
+    "title": "Theme Switch",
+    "description": "Eight animated light and dark switches, and page transitions that bring the new theme in behind a wave."
+  },
   "switch": {
     "title": "Switch",
     "description": "Toggle control for binary states."

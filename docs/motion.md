@@ -53,6 +53,10 @@ Color, opacity and blur use `--vds-duration-fast` to `--vds-duration-normal` wit
 
 The indicator of Tabs, SegmentedControl and BottomNav can be held and dragged. It stretches with speed, gives 12 px past the ends, moves one item at most on a flick, and lands on the nearest enabled item. Escape cancels. Touch starts a drag only on the selected item, so scrolling keeps working. Clicks and arrow keys work as before. `TabsList draggableIndicator={false}` turns it off.
 
+## Changing the theme
+
+`react-theme-switch` brings a new theme in behind a moving edge. It is the one movement that covers the whole page, so it takes longer than the springs above: 550 ms for a circle, 700 to 1000 ms for the others. The page takes no part in it and stays usable: clicks pass through, and a second press turns the change around. `wave` and `drip` move a fixed outline with `translate` and move the page inside back by as much, so they run without the main thread. `water` and `droplet` bend the page along the edge with a displacement filter behind a layer that travels with it. Only Chromium can do that, so other browsers show `wave` and `ripple`. React Native has the same effects in `native-theme-transition`.
+
 ## Light bending at glass edges
 
 `useLiquidGlass()` or `enableLiquidGlass(root)` from `@virtari-packages/surface-liquid-glass/effect` bends the page at the edges of glass surfaces while `data-surface-style="liquid-glass"` is on. It is optional and only runs in Chromium; other browsers keep the blur. It stays off for coarse pointers, reduced transparency, more contrast and forced colors. `data-vds-liquid` adds an element, `data-vds-liquid="off"` removes one. It costs frame time while scrolling, so measure on your slowest target device before you turn it on for a full page.

@@ -1149,6 +1149,27 @@ importers:
         specifier: workspace:*
         version: link:../native-utils
 
+  packages/native-theme-switch:
+    dependencies:
+      '@virtari-packages/native-core':
+        specifier: workspace:*
+        version: link:../native-core
+      '@virtari-packages/native-primitives':
+        specifier: workspace:*
+        version: link:../native-primitives
+      '@virtari-packages/native-utils':
+        specifier: workspace:*
+        version: link:../native-utils
+
+  packages/native-theme-transition:
+    dependencies:
+      '@virtari-packages/native-core':
+        specifier: workspace:*
+        version: link:../native-core
+      '@virtari-packages/native-utils':
+        specifier: workspace:*
+        version: link:../native-utils
+
   packages/native-timeline:
     dependencies:
       '@virtari-packages/native-core':

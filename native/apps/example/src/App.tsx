@@ -1,5 +1,5 @@
-import { Suspense, useState } from "react";
-import { Platform, ScrollView, View } from "react-native";
+import { Suspense, useMemo, useState } from "react";
+import { Platform, ScrollView, View, useColorScheme } from "react-native";
 import { StatusBar } from "expo-status-bar";
 import { SafeAreaView } from "react-native-safe-area-context";
 import { VirtariProvider, tonal, useTheme, type ColorScheme, type Direction, type RadiusMode, type SurfaceMode, type SurfaceStyle } from "@virtari-packages/native-core";
@@ -9,6 +9,8 @@ import { elevated } from "@virtari-packages/native-surface-elevated";
 import { glass } from "@virtari-packages/native-surface-glass";
 import { liquidGlass } from "@virtari-packages/native-surface-liquid-glass";
 import { Heading, Text } from "@virtari-packages/native-text";
+import { ThemeTransition } from "@virtari-packages/native-theme-transition";
+import { AppThemeContext } from "./appTheme";
 import { pages } from "./pages";
 
 interface Settings { theme: "system" | ColorScheme; style: SurfaceStyle; radius: RadiusMode; dir: Direction; motion: "system" | "reduced" }
@@ -38,10 +40,17 @@ export function App() {
   const [start] = useState(fromAddress);
   const [settings, setSettings] = useState(start.settings);
   const [page, setPage] = useState(start.page);
+  const device = useColorScheme();
+  const dark = settings.theme === "system" ? device === "dark" : settings.theme !== "light";
+  const appTheme = useMemo(() => ({ dark, setDark: (next: boolean) => setSettings((now) => ({ ...now, theme: next ? "dark" : "light" })) }), [dark]);
   return (
+    <ThemeTransition>
+    <AppThemeContext.Provider value={appTheme}>
     <VirtariProvider theme={settings.theme} surfaceStyle={MODES[settings.style]} radius={settings.radius} dir={settings.dir} motion={settings.motion}>
       <Shell page={page} setPage={setPage} settings={settings} change={(patch) => setSettings((now) => ({ ...now, ...patch }))} />
     </VirtariProvider>
+    </AppThemeContext.Provider>
+    </ThemeTransition>
   );
 }
 

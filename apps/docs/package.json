@@ -79,6 +79,7 @@
     "@virtari-packages/react-text": "workspace:*",
     "@virtari-packages/react-textarea": "workspace:*",
     "@virtari-packages/react-timeline": "workspace:*",
+    "@virtari-packages/react-theme-switch": "workspace:*",
     "@virtari-packages/react-toast": "workspace:*",
     "@virtari-packages/react-toggle": "workspace:*",
     "@virtari-packages/react-tooltip": "workspace:*",

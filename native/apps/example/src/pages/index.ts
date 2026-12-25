@@ -64,6 +64,7 @@ export const pages: Record<string, ComponentType | undefined> = {
   Tabs: lazy(() => import("./TabsPage").then((page) => ({ default: page.TabsPage }))),
   TagInput: lazy(() => import("./TagInputPage").then((page) => ({ default: page.TagInputPage }))),
   Textarea: lazy(() => import("./TextareaPage").then((page) => ({ default: page.TextareaPage }))),
+  ThemeSwitch: lazy(() => import("./ThemeSwitchPage").then((page) => ({ default: page.ThemeSwitchPage }))),
   Timeline: lazy(() => import("./TimelinePage").then((page) => ({ default: page.TimelinePage }))),
   Toast: lazy(() => import("./ToastPage").then((page) => ({ default: page.ToastPage }))),
   Toggle: lazy(() => import("./TogglePage").then((page) => ({ default: page.TogglePage }))),

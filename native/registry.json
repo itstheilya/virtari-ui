@@ -3881,6 +3881,101 @@
       ]
     },
     {
+      "name": "theme-switch",
+      "type": "registry:ui",
+      "title": "Theme Switch",
+      "description": "Eight animated switches between the light and the dark theme, with the same drawings as on the web.",
+      "registryDependencies": [
+        "@virtari-native/virtari-core",
+        "@virtari-native/virtari-license",
+        "@virtari-native/virtari-primitives",
+        "@virtari-native/virtari-utils"
+      ],
+      "dependencies": [
+        "react-native-reanimated@4.7.1",
+        "react-native-svg@15.16.0"
+      ],
+      "docs": "Import from \"./src/virtari/components/theme-switch\". The source is yours to edit.",
+      "author": "Virtari",
+      "files": [
+        {
+          "path": "registry/virtari/theme-switch/ThemeSwitch.tokens.ts",
+          "type": "registry:file",
+          "target": "~/src/virtari/components/theme-switch/ThemeSwitch.tokens.ts"
+        },
+        {
+          "path": "registry/virtari/theme-switch/ThemeSwitch.tsx",
+          "type": "registry:file",
+          "target": "~/src/virtari/components/theme-switch/ThemeSwitch.tsx"
+        },
+        {
+          "path": "registry/virtari/theme-switch/index.ts",
+          "type": "registry:file",
+          "target": "~/src/virtari/components/theme-switch/index.ts"
+        },
+        {
+          "path": "registry/virtari/theme-switch/looks.tsx",
+          "type": "registry:file",
+          "target": "~/src/virtari/components/theme-switch/looks.tsx"
+        }
+      ]
+    },
+    {
+      "name": "theme-transition",
+      "type": "registry:ui",
+      "title": "Theme Transition",
+      "description": "Changes the theme of the whole app behind a wave, dripping paint, a ripple, a circle or blinds, or through water that bends the screen, drawn with Skia.",
+      "registryDependencies": [
+        "@virtari-native/virtari-core",
+        "@virtari-native/virtari-license",
+        "@virtari-native/virtari-utils"
+      ],
+      "dependencies": [
+        "react-native-reanimated@4.7.1",
+        "react-native-skia@2.15.7",
+        "react-native-worklets@0.13.3"
+      ],
+      "docs": "Import from \"./src/virtari/components/theme-transition\". The source is yours to edit.",
+      "author": "Virtari",
+      "files": [
+        {
+          "path": "registry/virtari/theme-transition/ThemeTransition.tsx",
+          "type": "registry:file",
+          "target": "~/src/virtari/components/theme-transition/ThemeTransition.tsx"
+        },
+        {
+          "path": "registry/virtari/theme-transition/ThemeTransition.web.tsx",
+          "type": "registry:file",
+          "target": "~/src/virtari/components/theme-transition/ThemeTransition.web.tsx"
+        },
+        {
+          "path": "registry/virtari/theme-transition/context.ts",
+          "type": "registry:file",
+          "target": "~/src/virtari/components/theme-transition/context.ts"
+        },
+        {
+          "path": "registry/virtari/theme-transition/geometry.ts",
+          "type": "registry:file",
+          "target": "~/src/virtari/components/theme-transition/geometry.ts"
+        },
+        {
+          "path": "registry/virtari/theme-transition/index.ts",
+          "type": "registry:file",
+          "target": "~/src/virtari/components/theme-transition/index.ts"
+        },
+        {
+          "path": "registry/virtari/theme-transition/refraction.ts",
+          "type": "registry:file",
+          "target": "~/src/virtari/components/theme-transition/refraction.ts"
+        },
+        {
+          "path": "registry/virtari/theme-transition/types.ts",
+          "type": "registry:file",
+          "target": "~/src/virtari/components/theme-transition/types.ts"
+        }
+      ]
+    },
+    {
       "name": "timeline",
       "type": "registry:ui",
       "title": "Timeline",
@@ -4262,6 +4357,8 @@
         "@virtari-native/tag-input",
         "@virtari-native/text",
         "@virtari-native/textarea",
+        "@virtari-native/theme-switch",
+        "@virtari-native/theme-transition",
         "@virtari-native/timeline",
         "@virtari-native/toast",
         "@virtari-native/toggle",
