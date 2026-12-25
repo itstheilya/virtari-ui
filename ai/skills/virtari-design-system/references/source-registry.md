@@ -93,6 +93,16 @@ pnpm dlx virtari@latest add button --overwrite
 pnpm dlx virtari@latest doctor
 ```
 
+`virtari.json` pins the registry of the release the project was set up with, and
+`add` and `diff` read that one with every later CLI. To move a project to a newer
+release, change it with `init --registry` and update every installed item in the
+same pass. The `virtari-react-migration` skill has the steps, a scan of the
+project and the list of changes:
+
+```bash
+pnpm dlx virtari@latest skills add virtari-react-migration
+```
+
 An ordinary `add` never replaces a changed file. `--overwrite` is explicit and
 should follow review of `diff`. File targets are confined to the project, writes
 are atomic, and the registry cannot invoke arbitrary post-install hooks. Package

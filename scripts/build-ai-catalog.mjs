@@ -380,6 +380,7 @@ const areaRows = [
 ];
 const workflowLines = [
   has('virtari-react-new-project') && '- `virtari-react-new-project`: start a new application on Virtari, from `virtari init` to the first checked screen.',
+  has('virtari-react-migration') && '- `virtari-react-migration`: move a project from an earlier Virtari version, or from the `@virtari-packages/*` packages, to the current one.',
   has('virtari-react-screens') && '- `virtari-react-screens`: build a whole screen (application shell, form, dashboard, table, settings, sign-in) from layout primitives without overlap.',
   has('virtari-react-review') && '- `virtari-react-review`: review or repair existing interface against the rules.',
   has('virtari-component-decisions') && '- `virtari-component-decisions`: read before choosing, creating, wrapping or editing any component. It holds the choice table, the ladder from use to create, the edit rules and the class rules.',
