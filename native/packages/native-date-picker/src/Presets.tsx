@@ -75,7 +75,7 @@ function PresetList({ items, selected, onSelect, label, style, ref }: ListProps)
             accessibilityRole="radio"
             accessibilityLabel={[readableText(item.label), readableText(item.description)].filter(Boolean).join(", ")}
             accessibilityState={{ checked: on }}
-            radius={theme.radius.controlAction}
+            radius={theme.radius.navItem}
             ringInset
             onPress={() => onSelect(item.id)}
             style={(state) => [

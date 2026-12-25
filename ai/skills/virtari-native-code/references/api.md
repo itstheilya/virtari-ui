@@ -224,8 +224,8 @@ Source: `native/packages/native-code/src/CodeFrame.tsx`
 ```tsx
 export function CodeFrame({
   source, language, filename, filenameIcon, variant = "card", size = "md", copyable = true, onCopy,
-  copyLabel, copiedLabel, copyErrorLabel, caption, focused = false, style, children, ref, ...props
-}: CodeFrameProps & { source: string; language?: string; focused?: boolean; children: ReactNode });
+  copyLabel, copiedLabel, copyErrorLabel, caption, style, children, ref, ...props
+}: CodeFrameProps & { source: string; language?: string; children: ReactNode });
 ```
 
 Source: `native/packages/native-code/src/InlineCode.tsx`

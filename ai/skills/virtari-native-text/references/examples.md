@@ -192,8 +192,10 @@ All documentation sections importing this package (some demonstrate another pack
 - `native-segmented-control/1` — View switch; source `native/apps/example/src/pages/SegmentedControlPage.tsx` lines 20–27.
 - `native-segmented-control/2` — Full width; source `native/apps/example/src/pages/SegmentedControlPage.tsx` lines 28–35.
 - `native-segmented-control/3` — Sizes; source `native/apps/example/src/pages/SegmentedControlPage.tsx` lines 36–46.
-- `native-segmented-control/4` — States; source `native/apps/example/src/pages/SegmentedControlPage.tsx` lines 47–61.
-- `native-segmented-control/5` — Vertical; source `native/apps/example/src/pages/SegmentedControlPage.tsx` lines 62–68.
+- `native-segmented-control/4` — One item disabled; source `native/apps/example/src/pages/SegmentedControlPage.tsx` lines 47–53.
+- `native-segmented-control/5` — Disabled; source `native/apps/example/src/pages/SegmentedControlPage.tsx` lines 54–59.
+- `native-segmented-control/6` — Read only; source `native/apps/example/src/pages/SegmentedControlPage.tsx` lines 60–65.
+- `native-segmented-control/7` — Vertical; source `native/apps/example/src/pages/SegmentedControlPage.tsx` lines 66–72.
 - `native-separator/1` — Horizontal; source `native/apps/example/src/pages/SeparatorPage.tsx` lines 12–16.
 - `native-separator/2` — Vertical; source `native/apps/example/src/pages/SeparatorPage.tsx` lines 17–21.
 - `native-separator/3` — With words; source `native/apps/example/src/pages/SeparatorPage.tsx` lines 22–27.
@@ -230,9 +232,9 @@ All documentation sections importing this package (some demonstrate another pack
 - `native-tabs/6` — Swipe the panel; source `native/apps/example/src/pages/TabsPage.tsx` lines 99–110.
 - `native-tabs/7` — Vertical; source `native/apps/example/src/pages/TabsPage.tsx` lines 112–127.
 - `native-tabs/8` — Without a travelling indicator; source `native/apps/example/src/pages/TabsPage.tsx` lines 129–137.
-- `native-theme-switch/1` — Looks; source `native/apps/example/src/pages/ThemeSwitchPage.tsx` lines 27–36.
-- `native-theme-switch/2` — Sizes; source `native/apps/example/src/pages/ThemeSwitchPage.tsx` lines 37–41.
-- `native-theme-switch/3` — Disabled; source `native/apps/example/src/pages/ThemeSwitchPage.tsx` lines 42–44.
+- `native-theme-switch/1` — Looks; source `native/apps/example/src/pages/ThemeSwitchPage.tsx` lines 28–37.
+- `native-theme-switch/2` — Sizes; source `native/apps/example/src/pages/ThemeSwitchPage.tsx` lines 38–42.
+- `native-theme-switch/3` — Disabled; source `native/apps/example/src/pages/ThemeSwitchPage.tsx` lines 43–45.
 - `native-toast/1` — Types; source `native/apps/example/src/pages/ToastPage.tsx` lines 16–24.
 - `native-toast/2` — Actions; source `native/apps/example/src/pages/ToastPage.tsx` lines 25–30.
 - `native-toast/3` — Promise; source `native/apps/example/src/pages/ToastPage.tsx` lines 31–36.

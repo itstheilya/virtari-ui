@@ -1,7 +1,5 @@
 // How a frosted or clear face answers what lies behind it, so what sits on it stays readable.
-// Ported from moerat's Liquid Glass (https://github.com/unzoid/liquid-glass, `core/adapt.ts` and
-// `measure.frag.glsl` at 918891d, MIT: the notice is in glass-surface.tsx), its numbers as they
-// stand. A reading of the page goes in; the face, a little changed, comes out:
+// A reading of the page goes in; the face, a little changed, comes out. Notices: THIRD_PARTY_NOTICES.md.
 //
 // - `frosted` over text draws its tone towards the label's opposite and casts a deeper shadow;
 //   over flat light it casts a fainter one.

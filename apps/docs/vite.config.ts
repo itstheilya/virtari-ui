@@ -317,6 +317,7 @@ export default defineConfig({
       { find: "@virtari-packages/react-switch/styles", replacement: fileURLToPath(new URL("../../packages/react-switch/src/Switch.css", import.meta.url)) },
       { find: "@virtari-packages/react-switch", replacement: fileURLToPath(new URL("../../packages/react-switch/src/index.ts", import.meta.url)) },
       { find: "@virtari-packages/react-theme-switch/styles", replacement: fileURLToPath(new URL("../../packages/react-theme-switch/src/ThemeSwitch.css", import.meta.url)) },
+      { find: "@virtari-packages/react-wave", replacement: fileURLToPath(new URL("../../packages/react-wave/src/index.ts", import.meta.url)) },
       { find: "@virtari-packages/react-theme-switch", replacement: fileURLToPath(new URL("../../packages/react-theme-switch/src/index.ts", import.meta.url)) },
       { find: "@virtari-packages/react-table/styles", replacement: fileURLToPath(new URL("../../packages/react-table/src/Table.css", import.meta.url)) },
       { find: "@virtari-packages/react-table/tokens", replacement: fileURLToPath(new URL("../../packages/react-table/src/Table.tokens.css", import.meta.url)) },

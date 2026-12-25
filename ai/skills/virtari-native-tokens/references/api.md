@@ -56,6 +56,7 @@ React Native packages ship no stylesheet. Styles are objects built from the them
 - `durations` (export) from `@virtari-packages/native-tokens`; source: `native/packages/native-tokens/src/index.ts`.
 - `easings` (export) from `@virtari-packages/native-tokens`; source: `native/packages/native-tokens/src/index.ts`.
 - `springLaws` (export) from `@virtari-packages/native-tokens`; source: `native/packages/native-tokens/src/index.ts`.
+- `innerRadius` (export) from `@virtari-packages/native-tokens`; source: `native/packages/native-tokens/src/innerRadius.ts`.
 
 ## Source type declarations
 
@@ -312,7 +313,7 @@ export interface SurfaceTable {
 Source: `native/packages/native-tokens/src/surfaces.ts`
 
 ```tsx
-export type GlassPiece = "control" | "card" | "pane" | "notice" | "sheet";
+export type GlassPiece = "control" | "bar" | "card" | "pane" | "notice" | "sheet";
 ```
 
 Source: `native/packages/native-tokens/src/surfaces.ts`
@@ -347,6 +348,8 @@ export interface GlassLensProps {
   lift: { value: number };
   dark: boolean;
   radius: number;
+  /** How large it shows what lies under it, where the lens is ours to draw. Default 1.12. Below 1 it draws it in. */
+  zoom?: number;
   /** Fills the shape it is given, which moves and stretches. */
   style: StyleProp<ViewStyle>;
 }
@@ -394,5 +397,6 @@ export function tonalSurfaces(scheme: ColorScheme, n: Neutral): SurfaceTable;
 - `native/packages/native-tokens/src/createTheme.ts`
 - `native/packages/native-tokens/src/generated.ts`
 - `native/packages/native-tokens/src/index.ts`
+- `native/packages/native-tokens/src/innerRadius.ts`
 - `native/packages/native-tokens/src/surfaces.ts`
 - `native/packages/native-tokens/package.json`

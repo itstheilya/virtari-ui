@@ -6,7 +6,7 @@
      * Only components that break under certain modes get a dedicated token.
      * Pattern: min(<what the mode wants>, <this component's breaking point>).
      * min() lets global modes shrink the value (sharp) but never exceed the cap,
-     * so pill mode can't turn a checkbox into a radio or bloat a dialog.
+     * so round mode can't turn a checkbox into a radio or bloat a dialog.
      *
      * Components NOT listed here keep using the generic t-shirt scale
      * or the element/surface/badge aliases — intentional.
@@ -27,8 +27,8 @@
     --vds-radius-kbd: min(var(--vds-radius-xs), var(--vds-radius-3));
 
     /* Default control shell/action aliases. Inputs and fields stay on the
-     * finite control radius; button-like affordances switch to full in pill
-     * mode below. */
+     * finite control radius; both switch to full in round and pill mode
+     * below. */
     --vds-radius-control: var(--vds-radius-md);
     --vds-radius-input: var(--vds-radius-control);
     --vds-radius-control-action: min(var(--vds-radius-control), var(--vds-radius-4));
@@ -60,9 +60,9 @@
     --vds-radius-color-picker: var(--vds-radius-card);
     --vds-radius-color-picker-panel: var(--vds-radius-code);
     --vds-radius-color-picker-field: var(--vds-radius-control);
+    --vds-radius-color-picker-swatch: var(--vds-radius-xs);
 
-    /* Date/time picker. Calendar cells and segment focus rectangles must not
-     * become pills; content surfaces follow popover/card shaping. */
+    /* Date/time picker. Content surfaces follow popover/card shaping. */
     --vds-radius-date-field: var(--vds-radius-input);
     --vds-radius-date-segment: var(--vds-radius-control-action);
     --vds-radius-date-trigger: var(--vds-radius-control-action);
@@ -99,8 +99,8 @@
      * subtract the track border and padding; they do not repeat this radius. */
     --vds-radius-segmented: var(--vds-radius-control);
 
-    /* Nav item — cap at primitive-5 (12px) so pill radius mode rounds items
-     * noticeably but never turns them into full capsules in the sidebar.
+    /* Nav item — at most 12px here; round and pill make a one-line item a
+     * capsule below.
      * data-variant="pill" on <Nav> still overrides to --vds-radius-full explicitly. */
     --vds-radius-nav-item: min(var(--vds-radius-element), var(--vds-radius-5));
     --vds-radius-breadcrumb-item: var(--vds-radius-nav-item);
@@ -138,8 +138,17 @@
     --vds-radius-scrollbar-thumb: min(var(--vds-radius-sm), var(--vds-radius-3));
   }
 
+  /* Round and pill: one-line parts are capsules. Rows that can hold two
+   * lines stop at 24px, still a capsule up to 48px high. */
+  [data-radius="round"],
   [data-radius="pill"] {
-    --vds-radius-input: var(--vds-radius-md);
+    --vds-radius-input: var(--vds-radius-full);
+    --vds-radius-date-field: var(--vds-radius-full);
+    --vds-radius-date-segment: var(--vds-radius-full);
+    --vds-radius-date-trigger: var(--vds-radius-full);
+    --vds-radius-date-cell: var(--vds-radius-full);
+    --vds-radius-color-picker-field: var(--vds-radius-full);
+    --vds-radius-color-picker-swatch: var(--vds-radius-full);
     --vds-radius-button: var(--vds-radius-full);
     --vds-radius-button-group: var(--vds-radius-full);
     --vds-radius-action: var(--vds-radius-full);
@@ -149,5 +158,9 @@
     --vds-radius-segmented: var(--vds-radius-full);
     --vds-radius-tabs-trigger: var(--vds-radius-full);
     --vds-radius-toast-action: var(--vds-radius-full);
+    --vds-radius-nav-item: var(--vds-radius-7);
+    --vds-radius-bottom-nav: var(--vds-radius-full);
+    --vds-radius-tabs-boxed: var(--vds-radius-5);
+    --vds-radius-tooltip: var(--vds-radius-5);
   }
 }

@@ -2,7 +2,7 @@
 .lab { display: flow-root; }
 /* The docs shell locks page scrolling; the lab is a plain page. */
 html:has(.lab), body:has(.lab) { block-size: auto; overflow: visible; }
-.lab-switch { position: fixed; z-index: 60; inset-block-end: 16px; inset-inline: 0; margin-inline: auto; inline-size: max-content; border-radius: 999px; box-shadow: var(--vds-shadow-lg); background: var(--vds-color-bg); }
+.lab-switch { position: fixed; z-index: 60; inset-block-end: 16px; inset-inline: 0; margin-inline: auto; inline-size: max-content; border-radius: 999px; box-shadow: var(--vds-shadow-lg); }
 .lab-loading { padding: 40vh 20px 0; text-align: center; color: var(--vds-color-text-muted); }
 
 /* ── The first screen: glass over one background ── */

@@ -270,7 +270,7 @@ export function Sheet({
 function useSheetPull({ enabled, pull, size, scrollY, letGo }: { enabled: boolean; pull: SharedValue<number>; size: SharedValue<number>; scrollY: SharedValue<number> | null; letGo: (away: boolean) => void }) {
   const from = useSharedValue({ x: 0, y: 0 });
   const live = useSharedValue(false);
-  const speed = useSharedValue(0);
+  const speed = useSharedValue(0), base = useSharedValue(0);
   return usePanGesture({
     enabled,
     manualActivation: true,
@@ -284,15 +284,17 @@ function useSheetPull({ enabled, pull, size, scrollY, letGo }: { enabled: boolea
       const touch = event.changedTouches[0];
       if (!touch || live.value) return;
       const down = touch.absoluteY - from.value.y, across = Math.abs(touch.absoluteX - from.value.x);
-      if (across > 12 && across > Math.abs(down)) GestureStateManager.fail(event.handlerTag);
+      if (across > 8 && across > Math.abs(down)) GestureStateManager.fail(event.handlerTag);
       else if (scrollY && (down < -4 || scrollY.value > 0)) GestureStateManager.fail(event.handlerTag);
-      else if (Math.abs(down) > 6) GestureStateManager.activate(event.handlerTag);
+      else if (Math.abs(down) > 6 && Math.abs(down) >= across) GestureStateManager.activate(event.handlerTag);
     },
-    onActivate: () => { "worklet"; live.value = true; speed.value = 0; },
+    // From where it is: caught on its way back up, it does not jump to the finger.
+    onActivate: (event) => { "worklet"; live.value = true; speed.value = 0; base.value = Math.max(0, pull.value) - event.translationY; },
     onUpdate: (event) => {
       "worklet";
       speed.value = event.velocityY;
-      pull.value = event.translationY > 0 ? event.translationY : rubberBand(event.translationY, 24);
+      const wanted = base.value + event.translationY;
+      pull.value = wanted > 0 ? wanted : rubberBand(wanted, 24);
     },
     onFinalize: (event) => {
       "worklet";

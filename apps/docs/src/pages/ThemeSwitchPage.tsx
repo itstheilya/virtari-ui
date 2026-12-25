@@ -16,6 +16,7 @@ import { SiteThemeContext } from "../siteTheme";
 
 const LOOKS: { look: ThemeSwitchLook; name: string; effect: ThemeTransitionEffect }[] = [
   { look: "sky", name: "Sky", effect: "water" },
+  { look: "liquid", name: "Liquid", effect: "droplet" },
   { look: "dial", name: "Dial", effect: "blinds" },
   { look: "pill", name: "Pill", effect: "circle" },
   { look: "morph", name: "Morph", effect: "ripple" },
@@ -44,7 +45,7 @@ export function ThemeSwitchPage() {
 
   return (
     <>
-      <Section title="Looks" description="Eight drawings of the same switch. Each one here also shows a page transition.">
+      <Section title="Looks" description="Nine drawings of the same switch. The switch turns first and the page follows. Each one here also shows a page transition.">
         <Grid gap="md">
           {LOOKS.map(({ look, name, effect }) => (
             <Card key={look}>
@@ -70,8 +71,8 @@ export function ThemeSwitchPage() {
         </Row>
       </Section>
 
-      <Section title="Sizes" description="sm, md (default), lg.">
-        {(["sm", "md", "lg"] as const).map((size) => (
+      <Section title="Sizes" description="xs, sm, md (default), lg, xl. Each is as high as a Button of the same size.">
+        {(["xs", "sm", "md", "lg", "xl"] as const).map((size) => (
           <Row key={size} style={{ alignItems: "center" }}>
             {LOOKS.map(({ look, name }) => <ThemeSwitch key={look} look={look} size={size} checked={dark} onCheckedChange={setDark} aria-label={`Dark mode, ${name} ${size}`} />)}
           </Row>
@@ -99,15 +100,19 @@ const { dark, setPreference } = useTheme();
 />`} />
       </Section>
 
-      <Section title="Light, dark or system" description="Any control can run a transition. This one offers all three choices.">
-        <VirtariCodeBlock renderer="static" language="tsx" code={`import { startThemeTransition, useTheme, type ThemePreference } from "@virtari-packages/react-theme-switch";
+      <Section title="Light, dark or system" description="Any control can run a transition. It shows the new choice first, then starts the transition with THEME_LEAD, so the choice is seen before the page changes.">
+        <VirtariCodeBlock renderer="static" language="tsx" code={`import { THEME_LEAD, startThemeTransition, useTheme, type ThemePreference } from "@virtari-packages/react-theme-switch";
 
 const { preference, setPreference } = useTheme();
+const [chosen, setChosen] = useState(preference);
 
 <SegmentedControl
   aria-label="Theme"
-  value={preference}
-  onValueChange={(next) => startThemeTransition(() => setPreference(next as ThemePreference), { effect: "wave" })}
+  value={chosen}
+  onValueChange={(next) => {
+    setChosen(next as ThemePreference);
+    void startThemeTransition(() => setPreference(next as ThemePreference), { effect: "wave", lead: THEME_LEAD });
+  }}
 >
   <SegmentedControlItem value="light">Light</SegmentedControlItem>
   <SegmentedControlItem value="system">System</SegmentedControlItem>

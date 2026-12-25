@@ -9,7 +9,7 @@ function load(platform: typeof Platform.OS, found: unknown): { glass: Glass; ask
   jest.isolateModules(() => {
     // eslint-disable-next-line @typescript-eslint/no-require-imports
     require("react-native").Platform.OS = platform;
-    jest.doMock("expo", () => ({ requireOptionalNativeModule: () => (asked++, found), requireNativeView: () => { throw new Error("no such view"); } }));
+    jest.doMock("expo", () => ({ requireOptionalNativeModule: () => (asked++, found), requireNativeView: () => { if (!found) throw new Error("no such view"); return "Glass"; } }));
     // eslint-disable-next-line @typescript-eslint/no-require-imports
     glass = require("../src/AndroidGlass");
   });
@@ -32,5 +32,10 @@ test("Android without the native side (Expo Go, an app not rebuilt) is none, ren
 });
 
 test("a device the native side turns down (Android 11 and older) is none", () => {
-  expect(load("android", { kind: "none" }).glass.androidGlass).toBe("none");
+  const { glass } = load("android", { kind: "none" });
+  expect(glass.androidGlass).toBe("none");
+  expect(glass.AndroidGlassView(props)).toBeNull();
+  // Light glass is two shapes, which every device draws.
+  expect(glass.androidLight).toBe(true);
+  expect(glass.AndroidGlassView({ ...props, finish: "light" })).not.toBeNull();
 });

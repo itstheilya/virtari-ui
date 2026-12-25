@@ -108,8 +108,8 @@ export interface CodeFrameProps extends Omit<ViewProps, "children" | "ref" | "st
 /** Header, body and caption shared by the block and the editor. */
 export function CodeFrame({
   source, language, filename, filenameIcon, variant = "card", size = "md", copyable = true, onCopy,
-  copyLabel, copiedLabel, copyErrorLabel, caption, focused = false, style, children, ref, ...props
-}: CodeFrameProps & { source: string; language?: string; focused?: boolean; children: ReactNode }) {
+  copyLabel, copiedLabel, copyErrorLabel, caption, style, children, ref, ...props
+}: CodeFrameProps & { source: string; language?: string; children: ReactNode }) {
   const theme = useTheme();
   const { metrics, chrome } = useCodeText(size, variant);
   const copy = copyable && onCopy;
@@ -123,7 +123,6 @@ export function CodeFrame({
       ref={ref}
       style={[
         { backgroundColor: chrome.background, borderRadius: chrome.radius, borderWidth: chrome.borderWidth, borderColor: chrome.border, overflow: "hidden" },
-        focused ? { outlineStyle: "solid", outlineWidth: theme.focusRing.width, outlineOffset: theme.focusRing.offset, outlineColor: theme.color.ring } : null,
         style,
       ]}
     >

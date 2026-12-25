@@ -102,14 +102,38 @@ Rules that follow from the tables:
 
 | Thing | Name | Default mode |
 | --- | --- | --- |
-| Text field, select, textarea | `theme.radius.control` | 12 |
+| Text field, select | `theme.radius.input` | 12 |
+| Text area, vertical group of fields | `theme.radius.control` | 12 |
 | Button, toggle, tab | `theme.radius.button` | 20 |
 | Card, panel, content group | `theme.radius.card` | 20 |
 | Dialog, drawer, sheet | `theme.radius.dialog` | 28 |
 | Badge, chip, avatar | `theme.radius.badge`, `theme.radius.full` | full |
 | Checkbox, tooltip | `theme.radius.checkbox`, `theme.radius.tooltip` | 8 |
 
-The numbers change with `radius` on the provider (`sharp`, `soft`, `round`, `pill`), which is why the name is used and never the number. A surface nested inside another surface has a smaller radius than its parent. `Card` inside `Card` computes this itself.
+The numbers change with `radius` on the provider (`sharp`, `soft`, `round`, `pill`), which is why the name is used and never the number. In `round` and `pill` every one-line control is a full capsule: button, field, tab, segmented control, toggle, menu row, calendar day. Text areas, cards, dialogs and other surfaces keep a finite corner (16 to 32), and a checkbox stays a rounded square.
+
+### Radius hierarchy
+
+A part inside a rounded container follows the container's curve. There is one formula:
+
+`inner radius = outer radius - gap`, where the gap is the container's border plus its padding, and the result is never below zero.
+
+| Case | Inner radius |
+| --- | --- |
+| The gap is smaller than the outer radius | outer radius minus the gap. A 24 point panel with 4 points of padding holds 20 point rows. |
+| The gap is as large as the outer radius, or larger | The curves are too far apart to be seen as one. The part keeps its own role from the table above, no rounder than the container. It does not become square. |
+| The container is a capsule | The part inside is a capsule too: `theme.radius.full` minus any gap is still full. |
+| A one-line part in a large surface | Its own role. A capsule button in a card is right; the formula sets the least a corner needs, not the most. |
+| The part can hold several lines or rows | A capsule only while it is one line high: `Math.min(theme.radius.input, theme.radius[7])` stops at 24. |
+| Several levels | One level at a time, each from the result of the level around it: 28, a gap of 12, 16, a gap of 8, 8. Never from the outermost corner. |
+| The part touches the edge (gap 0) | The container clips it with `overflow: "hidden"`, or it takes the outer radius minus the border. |
+| Unequal padding | The larger gap of the two sides that meet in that corner. |
+
+Virtari components work this out themselves: segmented controls, tabs, menus, field actions, bottom navigation and `Card` in `Card`. Do not set their inner corners. For a view of your own use `innerRadius(outer, gap, own)` from `@virtari-packages/native-core`; `own` is the role it keeps when the gap is larger than the corner:
+
+```tsx
+const tile = innerRadius(theme.radius.card, theme.space[2], theme.radius.xs);
+```
 
 ### Color: pick by role
 
@@ -138,10 +162,12 @@ The numbers change with `radius` on the provider (`sharp`, `soft`, `round`, `pil
 | Pressed row, selected row | `theme.color.surfaceActive`, `theme.color.surfaceSelected` |
 | Pressed solid | `theme.color.{intent}SolidActive` |
 | Link | `theme.color.textLink`, underlined |
-| Focus ring | `theme.color.ring`; `Pressable` from `native-primitives` draws it |
+| Keyboard focus on anything that is pressed | `theme.color.ring`; `Pressable` from `native-primitives` draws it |
+| A field while someone types in it | its own edge turns to ink; `FieldFrame` from `native-primitives` draws it from `focused`. No ring and no glow |
 
 `{intent}` is `primary`, `success`, `warning`, `danger`, `info` or `accent`; `{Intent}` is the same word capitalized.
 
+- A page of text (`Editor`, `RichEditor`, `CodeEditor`) gets no frame while it is edited: the caret already marks the place.
 - Use the pairs in the table. Any other pairing has not been checked for contrast. Body text needs 4.5:1; control boundaries, icons, focus rings and selected indicators need 3:1.
 - A solid fill takes only its own `theme.color.on{Intent}` ink. `theme.color.onWarning` is dark and the others are light, so never hard-code white.
 - The solid step is not text ink. Status text uses `theme.color.{intent}Text`, never `theme.color.{intent}Solid` or `theme.color.{intent}`.
@@ -166,14 +192,16 @@ A glass mode brings its own material, so nothing else is passed to the provider.
 
 | Device | `glass` | `liquidGlass` |
 | --- | --- | --- |
-| iOS 26 and later | a blur under a tint at the contrast floor | the system's Liquid Glass under the same tint |
-| Earlier iOS, web | a blur under the tint | a stronger blur under the tint |
-| Android | a nearly opaque tint without blur | a nearly opaque tint without blur |
+| iOS 26 and later | a blur under a tint at the contrast floor | the system's Liquid Glass for bars, overlays and the drop, light glass for the rest |
+| Earlier iOS, web | a blur under the tint | a blur for bars and overlays, light glass for the rest |
+| Android 12 and later | a nearly opaque tint without blur | the same as earlier iOS, with a bending lens for the drop from Android 13 |
+| Earlier Android | a nearly opaque tint without blur | light glass, and a nearly opaque tint without blur for bars and overlays |
 | Reduce Transparency or higher contrast on | solid surfaces with a border | solid surfaces with a border |
 
 - An overlay always carries a shadow. It floats over unknown content, and that is about stacking, not style.
 - A field always has a 3:1 cue: a full border in `bordered` and `liquid-glass`, a bottom line in the other modes. The field component draws it; never remove it and never add a second one.
 - `Surface` never blurs inside another glass surface, and it turns secondary text primary on floating liquid glass. Do not work around either.
+- Liquid glass comes in two weights. `crystalGlass` is the one for an app: moving selections, held knobs, bars and overlays are live glass, and buttons, fields, tracks and cards hold still while the page scrolls. `liquidGlass` makes every piece live. Never pass `liquidGlass` to a page that scrolls a list of cards.
 - For glass bars, content must scroll behind the bar, or there is nothing to blur.
 
 ### Elevation and layers
@@ -238,6 +266,8 @@ The components already move. Do not add press, hover, enter or exit motion on to
 - Exits are shorter than entrances and never bounce.
 - Animate `transform` and `opacity`. Not width, height, margins or offsets.
 - Nothing moves by itself for over five seconds without a pause control, except a busy indicator.
+- A control that changes the theme shows its new state first. The app follows `THEME_LEAD` (240 ms) later, with every effect. `ThemeSwitch` does this by itself; another control sets its own state and then calls the transition after `THEME_LEAD`.
+- A wave (`native-wave`) is for a rare moment that means something: the theme, a box that becomes something else because of an action, an important success. Never for navigation, tabs, menus, a list that refreshes, an error or a destructive action. The result is also written in words.
 - A gesture is never the only way. Add buttons or `accessibilityActions` that do the same.
 
 ### Breakpoints
@@ -291,6 +321,44 @@ Overlapping components always come from taking a box out of the layout or from s
 - After every change of screen or overlay, focus lands somewhere sensible. Virtari overlays return it to their trigger.
 - Reading order follows the order of the code. Do not reverse rows to change the look.
 
+## One level of selection
+
+Two rows of tabs or segments, one under the other, look the same and mean different things. Nobody can tell which one leads. A screen has one tab-like selector.
+
+| The second level is | Show it as |
+| --- | --- |
+| a handful of items | the items themselves, together on the screen |
+| parts of one topic | headings on one scrolling screen |
+| a filter or a period for what is shown | a `Select` in the header of that panel |
+| pages with a life of their own | a list, and a screen for each |
+
+```tsx
+// Wrong: which row leads?
+<Tabs defaultValue="sound">
+  <TabsList><TabsTrigger value="sound">Sound</TabsTrigger></TabsList>
+  <TabsContent value="sound">
+    <SegmentedControl accessibilityLabel="Output">{outputs}</SegmentedControl>
+  </TabsContent>
+</Tabs>
+
+// Right: one row, and a field for the choice inside it.
+<Tabs defaultValue="sound">
+  <TabsList><TabsTrigger value="sound">Sound</TabsTrigger></TabsList>
+  <TabsContent value="sound">
+    <SelectField label="Output"><Select>{outputs}</Select></SelectField>
+  </TabsContent>
+</Tabs>
+```
+
+`BottomNav` is the application's navigation and is not counted, as long as it stands at the bottom and the tabs at the top. The checker reports the clear cases as `VDN027`.
+
+## The marker of the current item
+
+When the marker is a line, it lies on the line of the bar that holds it and the two are one line. It never floats in the middle of the bar, and never sits a few points above the border.
+
+1. `TabsList variant="underline"` and `Nav variant="underline"` inside a `Header` do this by themselves: they take the full height of the row. Do not wrap them in a view with padding or a height.
+2. A bar with no line under it uses a filled marker (`TabsList variant="pills"`, `Nav variant="pill"`), never a loose line.
+
 ## Error pages
 
 An error page is a full-height screen of its own with the message in the exact middle. `ErrorPage` does both.
@@ -323,6 +391,7 @@ An error page is a full-height screen of its own with the message in the exact m
 | VDN022 | displaced-box | negative margins, negative insets, a fixed `translateX` or `translateY` | change the parent's gap or padding role |
 | VDN025 | surface-mode | `surfaceStyle` on a `ThemeScope` around a single card, field or control | set the mode once, on the app or a large region |
 | VDN026 | own-glass | importing `expo-blur`, `expo-glass-effect` or another blur package; `backdropFilter` | `Surface`, and a glass mode on the provider: `surfaceStyle={glass}` |
+| VDN027 | stacked-selectors | a horizontal `TabsList` or `SegmentedControl` directly under another one, or first in the panel of horizontal tabs | one selector, and the second level as in "One level of selection" |
 | VDN030 | raw-element | `Text`, `TextInput`, `Pressable`, `Touchable*`, `Switch`, `Modal`, `Button`, `Alert`, `ActivityIndicator` or `SafeAreaView` from react-native; control roles and press handlers on a `View` or a `Text` | the Virtari component |
 | VDN031 | package-import | importing `@virtari-packages/*` in a project that has `virtari.json` | import from the local target |
 | VDN032 | unnamed-control | a field with no `Field` around it and no `accessibilityLabel`; an icon-only or empty button with no `accessibilityLabel` | a `Field` with a label, or `accessibilityLabel` |

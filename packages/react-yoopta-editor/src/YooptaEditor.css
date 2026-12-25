@@ -32,6 +32,9 @@
   .vds-yoopta-editor [data-yoopta-block] {
     position: relative;
     padding-block: var(--vds-space-1);
+    /* Yoopta clips each block to its own rounded box, so what is drawn at the
+       start edge, such as the bar of a quote, needs room inside it. */
+    padding-inline: var(--vds-space-3);
     border-radius: var(--vds-yoopta-radius-block);
     transition: background-color var(--vds-yoopta-duration) var(--vds-yoopta-ease);
   }
@@ -118,6 +121,24 @@
   }
   .vds-yoopta-editor ol {
     list-style: decimal;
+  }
+  /* Every item of a numbered list is a block with a list of its own, so the
+     count is kept across blocks and starts again after any other block. */
+  .vds-yoopta-editor .yoopta-editor {
+    counter-reset: vds-yoopta-number;
+  }
+  .vds-yoopta-editor .yoopta-block {
+    counter-set: vds-yoopta-number 0;
+  }
+  .vds-yoopta-editor .yoopta-block:has([data-element-type="numbered-list"]) {
+    counter-set: none;
+    counter-increment: vds-yoopta-number;
+  }
+  .vds-yoopta-editor [data-element-type="numbered-list"] {
+    list-style: none;
+  }
+  .vds-yoopta-editor [data-element-type="numbered-list"] > li::marker {
+    content: counter(vds-yoopta-number) ". ";
   }
   .vds-yoopta-editor li {
     padding-block: var(--vds-space-0-5);
@@ -781,7 +802,7 @@
   }
 
   /* TodoList — checkbox + line-through when checked */
-  .vds-yoopta-editor__todo {
+  .vds-yoopta-editor .vds-yoopta-editor__todo {
     list-style: none;
     padding: 0;
     margin: 0;
@@ -954,10 +975,7 @@
   }
 }
 
+/* A page of text needs no frame while it is edited: the caret says where the typing goes. */
 @layer design-system.components {
-  .vds-yoopta-editor { transition: box-shadow 180ms ease-out; }
-  .vds-yoopta-editor:focus-within { outline: var(--vds-focus-ring-width) solid var(--vds-color-ring);
-  outline-offset: -1px; box-shadow: 0 0 0 4px var(--vds-color-primary-a4), 0 0 12px 2px var(--vds-color-primary-a2); }
-  @media (prefers-reduced-motion: reduce) { .vds-yoopta-editor { transition-duration: 0s; } }
-  @media (forced-colors: active) { .vds-yoopta-editor:focus-within { outline: 2px solid Highlight; outline-offset: 2px; box-shadow: none; } }
+  @media (forced-colors: active) { .vds-yoopta-editor:focus-within { outline: 2px solid Highlight; outline-offset: 2px; } }
 }

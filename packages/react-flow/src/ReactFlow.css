@@ -62,7 +62,7 @@
   .vds-flow .react-flow__controls {
     overflow: hidden;
     border: 1px solid var(--flow-border);
-    border-radius: var(--flow-panel-radius);
+    border-radius: var(--flow-controls-radius);
     background: color-mix(in oklab, color-mix(in oklab, var(--vds-color-surface) 90%, transparent) var(--vds-control-fill, 100%), transparent);
     box-shadow: var(--vds-control-rim, 0 0 0 0 transparent), var(--flow-shadow);
     backdrop-filter: blur(18px);

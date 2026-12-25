@@ -1,6 +1,6 @@
 import { controlText, directionProps, useDirection, useEnvironment, useReducedMotion, useTheme } from "@virtari-packages/native-core";
 import {
-  SHADER_LIMITS, createInput, grainTile, inputUniforms, moveInput, paramsOf, placeInput, pressInput, releaseInput, scrollInput, stepInput, strengthOf, toSksl,
+  SHADER_LIMITS, createInput, grainTile, inputUniforms, moveInput, paramsOf, placeInput, pressInput, releaseInput, scrollInput, stepInput, strengthOf,
   type ShaderDefinition, type ShaderInputKind, type ShaderStrength,
 } from "@virtari-packages/native-shaders-core";
 import { withAlpha, type ViewRef } from "@virtari-packages/native-utils";
@@ -9,14 +9,14 @@ import { AppState, PixelRatio, Platform, StyleSheet, View, useWindowDimensions, 
 import { measure, useAnimatedReaction, useAnimatedRef, useDerivedValue, useFrameCallback, useSharedValue, type FrameInfo, type SharedValue } from "react-native-reanimated";
 import {
   AlphaType, Canvas, ColorType, Fill, FilterMode, Group, ImageShader, LinearGradient, MipmapMode, Shader as Effect, Skia, vec,
-  type SkImage, type SkRuntimeEffect,
+  type SkImage,
 } from "react-native-skia";
 import { scheduleOnRN } from "react-native-worklets";
+import { clampParams, compile, phone, specsOf, type Four } from "./compile";
 import { useShaderTouch, type ShaderTouch } from "./touch";
 import { SHADER, canvasPlan, labToColor, readPalette, type ShaderPaletteInput } from "./Shader.tokens";
 
 type ShaderParams<P extends string> = Partial<Record<P, number>>;
-type Four = [number, number, number, number];
 type Three = [number, number, number];
 type Fade = "none" | "top" | "bottom" | "start" | "end" | "edges";
 
@@ -99,18 +99,6 @@ interface Spot {
 }
 const createSpot = (): Spot => ({ seen: true, checked: -1000, shifted: false, height: 0, anchor: null, from: 0, polled: 0, top: null });
 
-const effects = new WeakMap<ShaderDefinition, SkRuntimeEffect | null>();
-/** Compiled once for each shader. Null when the device rejects the source. */
-function compile(shader: ShaderDefinition): SkRuntimeEffect | null {
-  let effect = effects.get(shader);
-  if (effect === undefined) {
-    try { effect = Skia.RuntimeEffect.Make(toSksl(shader)); } catch { effect = null; }
-    if (!effect) console.error(`Virtari shader "${shader.name}" did not compile. A plain gradient is shown instead.`);
-    effects.set(shader, effect);
-  }
-  return effect;
-}
-
 let tile: SkImage | null | undefined;
 /** The grain tile as an image, made once for the app. */
 function grainImage(): SkImage | null {
@@ -122,20 +110,6 @@ function grainImage(): SkImage | null {
   }
   return tile;
 }
-
-interface Spec { key: string; default: number; min: number; max: number }
-/** `paramsOf`, for the UI thread. */
-function clampParams(specs: readonly Spec[], values: Partial<Record<string, number>>): Four {
-  "worklet";
-  const out: Four = [0, 0, 0, 0];
-  for (let index = 0; index < specs.length && index < 4; index++) {
-    const spec = specs[index]!;
-    out[index] = Math.min(spec.max, Math.max(spec.min, values[spec.key] ?? spec.default));
-  }
-  return out;
-}
-
-const phone = () => Platform.OS !== "web" || typeof matchMedia !== "function" || matchMedia("(pointer: coarse)").matches;
 
 /** Alpha masks over a finished layer, in canvas pixels. Only their alpha is used. */
 function FadeMask({ fade, width, height, rtl, color }: { fade: Fade; width: number; height: number; rtl: boolean; color: string }) {
@@ -203,7 +177,7 @@ export function Shader<P extends string = string>({
   const input = useSharedValue(createInput()), spot = useSharedValue(createSpot()), feel = useSharedValue(calm);
   const moving = useSharedValue(false), awake = useSharedValue(false), stamp = useSharedValue(0), taken = useSharedValue(0);
   const own = useShaderTouch(), feed = (touch ?? own).feed;
-  const specs = useMemo<Spec[]>(() => Object.entries<{ default: number; min: number; max: number }>(shader.params).map(([key, value]) => ({ key, default: value.default, min: value.min, max: value.max })), [shader]);
+  const specs = useMemo(() => specsOf(shader), [shader]);
   const call = typeof params === "function" ? params : null;
   const fixed = typeof params === "function" ? null : paramsOf(shader, params);
   const fixedKey = fixed?.join(",");

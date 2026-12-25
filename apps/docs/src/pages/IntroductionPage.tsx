@@ -7,6 +7,7 @@ import { Button } from "@virtari-packages/react-button";
 import { IconPalette, IconLayout, IconTypography, IconArrowRight } from "@virtari-packages/react-icons";
 import { Section } from "../components";
 import { SurfaceStylesExample } from "../components/SurfaceStylesExample";
+import { MAKER_URL } from "../site/maker";
 import { FieldToneExample } from "../components/FieldToneExample";
 
 export function IntroductionPage() {
@@ -83,6 +84,10 @@ export function IntroductionPage() {
 
       <Section title={t("architecture.title")}>
         <VirtariCodeBlock renderer="static" language="plaintext" code={t("architecture.snippet")} />
+      </Section>
+      <Section title={label("Who made it", "سازنده")}>
+        <p className="docs-prose">{label("Ilya designed and built the whole of Virtari Design System: the components for React and React Native, the surface styles, the color system, the design file and the AI skills.", "ایلیا کل Virtari Design System را طراحی کرده و ساخته است: کامپوننت‌های ری‌اکت و ری‌اکت نیتیو، سبک‌های سطح، سیستم رنگ، فایل طراحی و اسکیل‌های هوش مصنوعی.")}</p>
+        <Cluster><Button asChild color="contrast" variant="soft" rightSection={<IconArrowRight className="docs-directional-icon" size={18}/>}><a href={MAKER_URL} rel="author">{label("Visit Ilya's site", "سایت ایلیا")}</a></Button></Cluster>
       </Section>
     </>
   );

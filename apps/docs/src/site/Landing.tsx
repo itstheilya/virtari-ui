@@ -1,6 +1,5 @@
 import { lazy, useLayoutEffect, useState } from "react";
 import { BrandHue } from "./BrandHue";
-import { GooFilter } from "./Goo";
 import { Hero } from "./Hero";
 import { brandHue } from "./hue";
 import { Later } from "./Later";
@@ -24,7 +23,6 @@ export function Landing({ dark, surfaceStyle, onSurfaceStyleChange }: LandingPro
   const part = { "data-theme": theme, "data-surface-style": surfaceStyle };
   return (
     <main id="main" tabIndex={-1} className="landing" data-theme={theme} data-surface-style={surfaceStyle}>
-      <GooFilter />
       <div className="room" aria-hidden="true" {...part} />
       <div className="part" {...part}><Hero dark={dark} surfaceStyle={surfaceStyle} onSurfaceStyleChange={onSurfaceStyleChange} /></div>
       <div className="part" {...part}><section className="site-wrap sec stage-space" aria-label={say("One interface in five surface modes", "یک رابط در پنج سبک سطح")}>

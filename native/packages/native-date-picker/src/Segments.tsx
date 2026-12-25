@@ -137,9 +137,9 @@ export function SegmentedInput({ segments, onSet, labels, name, hint, text, disa
               move(index);
               input.current?.focus();
             }}
-            style={[styles.segment, { paddingHorizontal: theme.space[0.5], backgroundColor: on ? theme.color.primarySolid : "transparent" }]}
+            style={[styles.segment, { paddingHorizontal: theme.space[0.5], backgroundColor: on ? theme.color.selectionBg : "transparent" }]}
           >
-            <BaseText style={[text, styles.figures, { color: on ? theme.color.onPrimary : segment.placeholder ? theme.color.textPlaceholder : disabled ? theme.color.textDisabled : theme.color.text }]}>
+            <BaseText style={[text, styles.figures, { color: on ? theme.color.selectionText : segment.placeholder ? theme.color.textPlaceholder : disabled ? theme.color.textDisabled : theme.color.text }]}>
               {segment.text}
             </BaseText>
           </Pressable>

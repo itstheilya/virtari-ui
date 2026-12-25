@@ -51,11 +51,14 @@
     --_field-line: var(--vds-field-indicator-hover, transparent);
   }
 
-  .vds-combobox-trigger:focus-visible {
+  /* Open, it is the field in use, and says so the way a text field does. */
+  .vds-combobox-trigger[data-state="open"] {
     border-color: var(--combobox-trigger-focus-border-color);
-    outline: var(--vds-focus-ring-width) solid var(--vds-color-ring);
-    outline-offset: -1px;
-    box-shadow: 0 0 0 4px var(--combobox-trigger-focus-alpha), 0 0 12px 2px var(--combobox-trigger-focus-soft-alpha);
+  }
+
+  .vds-combobox-trigger:focus-visible {
+    outline: var(--combobox-trigger-focus-ring-width) solid var(--combobox-trigger-focus-ring-color);
+    outline-offset: var(--combobox-trigger-focus-ring-offset);
     @media (forced-colors: active) {
       outline: 2px solid Highlight;
       outline-offset: 2px;
@@ -176,7 +179,6 @@
   .vds-combobox-clear:focus-visible {
     outline: var(--vds-focus-ring-width) solid var(--vds-color-ring);
     outline-offset: -2px;
-    box-shadow: 0 0 0 4px var(--vds-color-primary-a4), 0 0 12px 2px var(--vds-color-primary-a2);
 
     @media (forced-colors: active) {
       outline: 2px solid Highlight;

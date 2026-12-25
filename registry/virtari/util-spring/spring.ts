@@ -1,7 +1,6 @@
 /*
- * Spring laws and values adapted from Liquid Glass UI (MIT, Copyright (c) 2026
- * Bilal Abdullah Gürşen, https://github.com/bilalgursen/liquid-glass). The pull
- * numbers come from Glass HQ's liquid-glass 0.0.2 (MIT). See THIRD_PARTY_NOTICES.md.
+ * Spring laws, their values, and the pull.
+ * Notices: THIRD_PARTY_NOTICES.md.
  */
 
 export type Spring = { x: number; v: number };

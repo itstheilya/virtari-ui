@@ -204,6 +204,8 @@
   }
 
   .vds-code-static-number {
+    /* The digits get the whole column and the padding comes on top, so line 10 starts where line 9 does. */
+    box-sizing: content-box;
     flex: 0 0 calc(var(--vds-code-line-digits) * 1ch);
     padding-inline-end: var(--vds-code-gutter-padding-inline);
     color: var(--vds-code-gutter-text);
@@ -240,15 +242,17 @@
   outline: none;
 }
 
-.vds-code:has(.cm-focused),
+/* Code being edited has a caret and needs no frame. Code that only scrolls has none, so the keyboard gets the ring. */
 .vds-code:has(.vds-code-static:focus-visible) {
   outline: var(--vds-focus-ring-width) solid var(--vds-color-ring);
   outline-offset: -1px;
-  box-shadow: 0 0 0 4px var(--vds-color-primary-a4), 0 0 12px 2px var(--vds-color-primary-a2);
+}
+
+.vds-code:has(.cm-focused),
+.vds-code:has(.vds-code-static:focus-visible) {
   @media (forced-colors: active) {
     outline: 2px solid Highlight;
     outline-offset: 2px;
-    box-shadow: none;
   }
 }
 

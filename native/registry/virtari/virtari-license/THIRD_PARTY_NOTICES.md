@@ -135,3 +135,13 @@ travelling drop in `native-travel` follow Liquid Glass UI. All are under the MIT
 Copyright (c) 2026 the liquid-glass-native contributors
 Copyright (c) 2026 Bilal Abdullah Gürşen
 Copyright (c) 2026 Kelvin Zhang
+
+## Wave
+https://github.com/Jakubantalik/Libraries.dev
+https://glimm.dev
+
+The ring in `native-wave` and the `burst` shader are adapted from Distortion Waves, and the band in
+`native-wave` and the `surge` shader from glimm. Both are under the MIT License above:
+
+Copyright (c) 2026 Jakub Antalik
+Copyright (c) 2026 Noman Ijaz - iamnoman.com

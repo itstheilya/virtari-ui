@@ -1,4 +1,4 @@
-import type { Intent, TextSize, Theme } from "@virtari-packages/native-core";
+import { innerRadius, type Intent, type TextSize, type Theme } from "@virtari-packages/native-core";
 import { glassPill } from "@virtari-packages/native-travel";
 import { withAlpha } from "@virtari-packages/native-utils";
 
@@ -43,7 +43,7 @@ export function bottomNavPaint(theme: Theme, variant: BottomNavVariant, glassy =
     wide: glassy && mark !== "underline" && mark !== "none",
     barRadius,
     inset,
-    itemRadius: variant === "floating" ? Math.max(0, barRadius - theme.space[1]) : theme.radius.navItem,
+    itemRadius: variant === "floating" ? innerRadius(barRadius, theme.space[1]) : theme.radius.navItem,
     ink: theme.color.textMuted,
     inkActive: theme.color.primaryText,
     // Translucent, so the same mark sits on a solid bar and on glass.
@@ -51,7 +51,7 @@ export function bottomNavPaint(theme: Theme, variant: BottomNavVariant, glassy =
       : glassy && mark !== "none" ? glassPill(theme)
       : mark === "capsule" ? withAlpha(theme.color.text, theme.stateOpacity.hover)
       : withAlpha(theme.color.primarySolid, theme.stateOpacity.pressed),
-    markRadius: glassy && mark === "pill" ? theme.radius.full : mark === "capsule" ? Math.max(0, barRadius - theme.space[1]) : theme.radius.full,
+    markRadius: glassy && mark === "pill" ? theme.radius.full : mark === "capsule" ? innerRadius(barRadius, theme.space[1]) : theme.radius.full,
   };
 }
 export type BottomNavPaint = ReturnType<typeof bottomNavPaint>;

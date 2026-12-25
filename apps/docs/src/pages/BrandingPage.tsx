@@ -6,6 +6,7 @@ import { Button } from "@virtari-packages/react-button";
 import { IconDownload } from "@virtari-packages/react-icons";
 import { Section } from "../components/Section";
 import { Logo } from "../components/branding/Logo";
+import { SiteLogo } from "../components/branding/SiteLogo";
 import { VirtariLogoLoader } from "../components/branding/VirtariLogoLoader";
 
 export function BrandingPage() {
@@ -17,7 +18,23 @@ export function BrandingPage() {
     { variant: "wordmark" as const, title: label("Wordmark", "لوگوتایپ"), file: "virtari-wordmark" },
     { variant: "mark" as const, title: label("Symbol", "نشانه"), file: "virtari-mark" },
   ];
+  const names = [["en", label("English", "انگلیسی")], ["fa", label("Persian", "فارسی")], ["ar", label("Arabic", "عربی")]] as const;
   return <>
+    <Section title="Virtari Design System"
+      description={label("The Virtari mark with the lettering of this design system. In Persian and Arabic the mark stands on the right and the words run to its left.", "نشان ویرتاری با نوشتهٔ مخصوص این دیزاین سیستم. در فارسی و عربی نشان سمت راست است و نوشته به چپ می‌رود.")}>
+      <Grid minItemWidth="17rem" gap="lg">
+        {names.map(([script, title]) => <Card key={script}>
+          <CardHeader><CardTitle>{title}</CardTitle></CardHeader>
+          <CardContent><Stack gap="lg">
+            <div className="docs-brand-preview"><SiteLogo size="lg" script={script} /></div>
+            <Cluster gap="sm">
+              <Button asChild size="sm" variant="soft" color="contrast" leftSection={<IconDownload aria-hidden="true" />}><a href={`/brand/design-system-${script}-dark.svg`} download>{label("Dark SVG", "SVG تیره")}</a></Button>
+              <Button asChild size="sm" variant="soft" color="contrast" leftSection={<IconDownload aria-hidden="true" />}><a href={`/brand/design-system-${script}-light.svg`} download>{label("Light SVG", "SVG روشن")}</a></Button>
+            </Cluster>
+          </Stack></CardContent>
+        </Card>)}
+      </Grid>
+    </Section>
     <Section title={label("One identity, every surface", "یک هویت روی همهٔ سطوح")}
       description={label("The original Virtari vector artwork. Keep its proportions, leave clear space and use one contrasting color.", "فایل برداری اصلی ویرتاری؛ نسبت ابعاد را حفظ کنید، پیرامون آن فضای خالی بگذارید و از یک رنگ خوانا روی زمینه استفاده کنید.")}>
       <Grid minItemWidth="15rem" gap="lg">

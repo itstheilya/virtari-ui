@@ -151,7 +151,6 @@ export function createTheme(options: ThemeOptions = {}): Theme {
     Object.assign(color, {
       ring: overrides.ring ?? overrides.primarySolid,
       borderFocus: overrides.borderFocus ?? overrides.primarySolid,
-      borderInputFocus: overrides.borderInputFocus ?? overrides.primarySolid,
     });
   }
 

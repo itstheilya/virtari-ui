@@ -75,7 +75,7 @@ function drop(dark: boolean) {
  */
 export const LiquidLens: GlassLens = function LiquidLens(props: GlassLensProps) {
   if (hasSystemGlass) return <SystemLens {...props} />;
-  if (Platform.OS === "android" && androidGlass === "lens") return <AndroidGlassView piece="lens" dark={props.dark} radius={props.radius} tint="transparent" lift={props.lift} style={props.style} />;
+  if (Platform.OS === "android" && androidGlass === "lens") return <AndroidGlassView piece="lens" dark={props.dark} radius={props.radius} tint="transparent" lift={props.lift} zoom={props.zoom} style={props.style} />;
   return <DrawnLens {...props} />;
 };
 

@@ -152,7 +152,7 @@ function Panel({
             role={role}
             style={[{ width: full ? "100%" : width }, full ? styles.fill : styles.shrink, pose]}
           >
-            <Surface role="overlay" piece="sheet" radius={radius} flat={full} style={[full ? styles.fill : styles.shrink, full ? styles.borderless : null, style]}>
+            <Surface role="overlay" piece="sheet" radius={radius} flat={full} flush={full} style={[full ? styles.fill : styles.shrink, style]}>
               <View style={[full ? styles.fill : styles.shrink, { borderRadius: Math.max(0, radius - 1), overflow: "hidden", paddingTop: safe.top, paddingBottom: safe.bottom, paddingLeft: safe.left, paddingRight: safe.right }]}>
                 <ModalContext.Provider value={context}>
                   <SectionContext.Provider value={sections}>
@@ -310,7 +310,6 @@ const styles = StyleSheet.create({
   place: { flex: 1, alignItems: "center", justifyContent: "center" },
   shrink: { flexShrink: 1, minHeight: 0 },
   fill: { flex: 1, minHeight: 0 },
-  borderless: { borderWidth: 0 },
   strip: { position: "absolute", top: 0, start: 0, end: 0, height: DIALOG_STRIP },
   close: { position: "absolute", alignItems: "center", justifyContent: "center" },
 });

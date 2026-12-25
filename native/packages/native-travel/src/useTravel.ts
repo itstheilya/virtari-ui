@@ -1,8 +1,8 @@
 /*
  * A selection that travels: it slides on a spring, lengthens with its own speed
  * and thins across it, then gathers as it lands. A finger can pick it up and
- * drag it between items. Port of packages/utils/src/{travel,dragSelection}.ts,
- * adapted from Liquid Glass UI (MIT). See THIRD_PARTY_NOTICES.md.
+ * drag it between items. Port of packages/utils/src/{travel,dragSelection}.ts.
+ * Notices: THIRD_PARTY_NOTICES.md.
  */
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import type { LayoutChangeEvent, ViewStyle } from "react-native";
@@ -70,7 +70,7 @@ export interface Travel {
    * because item boxes are measured from the physical left.
    */
   indicatorStyle: ViewStyle;
-  /** Value under the finger while dragging, otherwise the selected one. For labels that change with it. */
+  /** Value under the selection while dragging, otherwise the selected one. For labels that change with it. */
   active: SharedValue<string | null>;
   dragging: SharedValue<boolean>;
   /**
@@ -95,6 +95,8 @@ const COAST = 0.12;
 const LANDED = 0.06;
 /** Milliseconds a finger rests on another item before the lens comes to it. */
 const HOLD = 100;
+/** Milliseconds the lens takes to come over, during which a finger that moves on does not yank it. */
+const ARRIVE = 260;
 const identity = (box: TravelBox) => box;
 
 export function useTravel({ value, onSelect, orientation = "horizontal", draggable = true, boxOf = identity, lift: grow = 4, give = 12, scrolls = false, lens = true, near, hang = 0 }: TravelOptions): Travel {
@@ -128,6 +130,8 @@ export function useTravel({ value, onSelect, orientation = "horizontal", draggab
   const waiting = useSharedValue<string | null>(null);
   const apart = useSharedValue(false);
   const clock = useSharedValue(0);
+  /** When it set off for the item a finger rests on. Until it is there it follows the finger softly instead of leaping to it. */
+  const cameAt = useSharedValue(-Infinity);
 
   const lift = useDerivedValue<number>(() => {
     // Nothing reads it without a lens, so no spring runs for it there.
@@ -254,6 +258,7 @@ export function useTravel({ value, onSelect, orientation = "horizontal", draggab
     waiting.value = null;
     if (!item) return;
     apart.value = held.value = true;
+    cameAt.value = performance.now();
     placed.value = false;
     if (under.value === null) under.value = active.value;
     from.value = vertical ? item.y + item.h / 2 : item.x + item.w / 2;
@@ -317,30 +322,32 @@ export function useTravel({ value, onSelect, orientation = "horizontal", draggab
         comeOver();
       }
       if (!held.value) return;
-      if (across > 12 && across > along) { held.value = false; GestureStateManager.fail(event.handlerTag); }
-      else if (along > 4) GestureStateManager.activate(event.handlerTag);
+      // A slanted scroll passes the short slop of the drag too: it is a drag only when it goes further along than across.
+      if (across > 8 && across > along) { held.value = false; GestureStateManager.fail(event.handlerTag); }
+      else if (along > 4 && along >= across) GestureStateManager.activate(event.handlerTag);
     },
     onActivate: () => { "worklet"; dragging.value = true; going.value = false; coast.value = 0; placed.value = false; scheduleOnRN(onDrag); },
     onUpdate: (event) => {
       "worklet";
-      const point = vertical ? event.y : event.x;
+      const wanted = from.value + (vertical ? event.y - start.value.y : event.x - start.value.x);
       const enabled = items.value.filter((entry) => !entry.disabled);
       if (!enabled.length) return;
+      // The item under the middle of the selection, not under the finger: held by its edge, it would jump to the next item's size too soon.
       let over = enabled[0]!, least = Infinity, low = Infinity, high = -Infinity;
       for (const entry of enabled) {
         const head = vertical ? entry.hit.y : entry.hit.x, length = vertical ? entry.hit.h : entry.hit.w;
-        const gap = Math.max(head - point, point - head - length, 0);
+        const gap = Math.max(head - wanted, wanted - head - length, 0);
         if (gap < least) { least = gap; over = entry; }
         const centre = vertical ? entry.y + entry.h / 2 : entry.x + entry.w / 2;
         low = Math.min(low, centre);
         high = Math.max(high, centre);
       }
       active.value = over.value;
-      const wanted = from.value + point - (vertical ? start.value.y : start.value.x);
       const kept = Math.min(high, Math.max(low, wanted));
       const at = reduced ? (vertical ? over.y + over.h / 2 : over.x + over.w / 2) : kept + rubberBand(wanted - kept, give);
-      if (vertical) y.value = reduced ? at : withSpring(at, SPRINGS.drag);
-      else x.value = reduced ? at : withSpring(at, SPRINGS.drag);
+      const follow = performance.now() - cameAt.value < ARRIVE ? SPRINGS.slide : SPRINGS.drag;
+      if (vertical) y.value = reduced ? at : withSpring(at, follow);
+      else x.value = reduced ? at : withSpring(at, follow);
       w.value = reduced ? over.w : withSpring(over.w, SIZE);
       h.value = reduced ? over.h : withSpring(over.h, SIZE);
     },

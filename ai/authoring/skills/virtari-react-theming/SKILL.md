@@ -20,6 +20,8 @@ Theming is done with attributes on the root element and by overriding existing t
 
 Set them on `<html>`. Any of them can also be set on one large region (a preview pane, a marketing band); the roles re-resolve inside it. Do not set a theme attribute on a single card or control.
 
+In `round` and `pill` every one-line control is a full capsule (button, field, tab, segmented control, menu row), and text areas, cards and dialogs keep a finite corner. Nested corners are worked out from the container: inner radius = outer radius minus the gap (border plus padding), never below zero. Do not override one level of a component's corners without the other.
+
 ## The five surface modes
 
 Pick one mode for the application. It answers one question: how does a surface separate from what is behind it?

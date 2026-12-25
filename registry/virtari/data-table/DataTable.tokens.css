@@ -303,6 +303,13 @@
       var(--data-table-resize-line-width-active);
   }
 
+  /* A fingertip needs more to hold than the line shows. */
+  @media (pointer: coarse) {
+    .vds-data-table-resize-handle {
+      --data-table-resize-hit-width: 24px;
+    }
+  }
+
   /* Disable width transitions while dragging so it snaps frame-perfect. */
   .vds-data-table[data-resizing] {
     --data-table-transition-duration: 0ms;

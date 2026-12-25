@@ -1,4 +1,4 @@
-import type { ControlSize, TextSize, Theme } from "@virtari-packages/native-core";
+import { innerRadius, type ControlSize, type TextSize, type Theme } from "@virtari-packages/native-core";
 import { glassPill, type TravelBox } from "@virtari-packages/native-travel";
 
 export type TabsVariant = "underline" | "line" | "pills" | "segmented" | "boxed" | "bordered" | "solid" | "soft" | "ghost";
@@ -69,10 +69,10 @@ export function tabsPaint(theme: Theme, variant: TabsVariant, vertical: boolean,
     case "pills":
       return { ...base, triggerRadius: radius.badge, indicatorRadius: radius.badge, inkActive: color.onPrimary };
     case "segmented": {
-      // A column of short rows would curve under its first and last label as a capsule.
+      // A column of short rows would curve under its first and last label as a capsule, so its corner stops at 24.
       // A track of glass is a capsule, and its selection a soft darker pill. Only primary ink reads on it.
-      const track = vertical ? radius.control : glass ? radius.full : radius.segmented;
-      const tile = Math.max(0, track - space[1]);
+      const track = vertical ? Math.min(radius.segmented, radius[7]) : glass ? radius.full : radius.segmented;
+      const tile = innerRadius(track, space[1]);
       if (glass) {
         return {
           ...base, gap: 0, inset: space[1], trackRadius: track, triggerRadius: tile, ink: color.text,

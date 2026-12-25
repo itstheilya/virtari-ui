@@ -21,6 +21,7 @@ class VirtariLiquidGlassModule : Module() {
 
     View(VirtariGlassView::class) {
       Prop("piece") { view: VirtariGlassView, value: String? -> view.layer.setPiece(value) }
+      Prop("finish") { view: VirtariGlassView, value: String? -> view.layer.setFinish(value) }
       Prop("dark") { view: VirtariGlassView, value: Boolean? -> view.layer.setDark(value == true) }
       Prop("radius") { view: VirtariGlassView, value: Float? -> view.layer.setRadius(value ?: 0f) }
       Prop("corners") { view: VirtariGlassView, value: List<Float>? -> view.layer.setCorners(value?.toFloatArray()) }
@@ -30,6 +31,7 @@ class VirtariLiquidGlassModule : Module() {
       Prop("still") { view: VirtariGlassView, value: Boolean? -> view.layer.setStill(value == true) }
       Prop("frost") { view: VirtariGlassView, value: Float? -> view.layer.setFrost(value ?: -1f) }
       Prop("pressed") { view: VirtariGlassView, value: Boolean? -> view.layer.setPressed(value == true) }
+      Prop("zoom") { view: VirtariGlassView, value: Float? -> view.layer.setZoom(value ?: 1.12f) }
       Prop("lift") { view: VirtariGlassView, value: Float? -> view.layer.setLift(value ?: 1f) }
       OnViewDidUpdateProps { view: VirtariGlassView -> view.layer.commit() }
     }

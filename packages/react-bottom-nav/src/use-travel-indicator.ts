@@ -70,7 +70,7 @@ export function useTravelIndicator(
     measure();
 
     // The bar is as wide as its container and never scrolls.
-    host.toggleAttribute("data-touch-drag", true);
+    host.setAttribute("data-touch-drag", "all");
     const undrag = dragSelection(host, travel, {
       items: () => Array.from(host.querySelectorAll<HTMLElement>(".vds-bottom-nav__item")),
       selected: () => last,

@@ -518,7 +518,7 @@ function NavButton({ label, icon, size, hidden, disabled, onPress }: { label: st
       aria-hidden={hidden || undefined}
       importantForAccessibility={hidden ? "no-hide-descendants" : "auto"}
       scale="icon"
-      radius={theme.radius.controlAction}
+      radius={theme.radius.dateTrigger}
       onPress={onPress}
       style={(state) => [
         styles.nav,
@@ -540,7 +540,7 @@ function HeadingButton({ label, open, disabled, onPress, children }: { label: st
       accessibilityState={{ expanded: open }}
       disabled={disabled}
       scale="control"
-      radius={theme.radius.controlAction}
+      radius={theme.radius.dateTrigger}
       onPress={onPress}
       style={(state) => ({
         paddingHorizontal: theme.space[2],

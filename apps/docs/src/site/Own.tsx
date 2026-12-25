@@ -1,7 +1,7 @@
-import { useState } from "react";
+import { lazy, Suspense, useState } from "react";
 import { Button } from "@virtari-packages/react-button";
-import { CopyButton } from "@virtari-packages/react-copy-button";
 import { SegmentedControl, SegmentedControlItem } from "@virtari-packages/react-segmented-control";
+import { Select, SelectContent, SelectField, SelectItem, SelectTrigger, SelectValue } from "@virtari-packages/react-select";
 import { COMPONENT_COUNT } from "./catalog";
 import { AI_COUNTS } from "./counts";
 import { useSite } from "./useSite";
@@ -10,26 +10,34 @@ const INSTALL = "pnpm dlx virtari@latest init";
 /** The React Native registry has its own address, which init saves in the project. */
 const INSTALL_NATIVE = "npx virtari init --registry https://raw.githubusercontent.com/itstheilya/virtari-ui/main/native/registry.json";
 
-const EDITS = {
+/* The code viewer brings its language parsers, so it comes after the page. */
+const CodeBlock = lazy(() => import("@virtari-packages/react-code").then(module => ({ default: module.CodeBlock })));
+
+const PROPS = {
   variant: ["solid", "soft", "outline", "ghost"],
   color: ["primary", "success", "danger", "contrast"],
-  size: ["lg", "xl", "sm", "md"],
+  size: ["sm", "md", "lg", "xl"],
 } as const;
-type Edits = { [Key in keyof typeof EDITS]: number };
+type Name = keyof typeof PROPS;
+type Values = { [Key in Name]: (typeof PROPS)[Key][number] };
+const NAMES = Object.keys(PROPS) as Name[];
 type Platform = "web" | "native";
 
-/** The install command and the copied file, with three values you can press to change. */
+/** The install command, the file it leaves in your project, and the button that file makes. Change a prop and the line changes. */
 export function Own() {
   const { say, href, number } = useSite();
   const [platform, setPlatform] = useState<Platform>("web");
   const native = platform === "native";
   const command = native ? INSTALL_NATIVE : INSTALL;
-  const [at, setAt] = useState<Edits>({ variant: 0, color: 0, size: 0 });
-  const value = <Key extends keyof typeof EDITS>(key: Key) => EDITS[key][at[key]] as (typeof EDITS)[Key][number];
-  const token = (key: keyof typeof EDITS) => (
-    <span>{"      "}{key}="<button type="button" onClick={() => setAt(now => ({ ...now, [key]: (now[key] + 1) % EDITS[key].length }))}
-      aria-label={say(`Change ${key}, now ${value(key)}`, `تغییر ${key}، اکنون ${value(key)}`)}>{value(key)}</button>"{"\n"}</span>
-  );
+  const [values, setValues] = useState<Values>({ variant: "solid", color: "primary", size: "lg" });
+  const [edited, setEdited] = useState<Name | null>(null);
+  const label = say("Book a table", "رزرو میز");
+  const code = [
+    `import { Button } from "${native ? "./src/virtari" : "./virtari"}/components/button";`, "",
+    `export ${native ? "default " : ""}function App() {`, "  return (", "    <Button",
+    ...NAMES.map(name => `      ${name}="${values[name]}"`),
+    "    >", `      ${label}`, "    </Button>", "  );", "}",
+  ].join("\n");
   const facts: [string, string][] = [
     [number(COMPONENT_COUNT), say("React components", "کامپوننت ری‌اکت")],
     [number(AI_COUNTS.nativePackages), say("React Native packages", "پکیج ری‌اکت نیتیو")],
@@ -48,11 +56,24 @@ export function Own() {
             <SegmentedControlItem value="native">React Native</SegmentedControlItem>
           </SegmentedControl>
         </div>
-        <div className="own-command" dir="ltr"><code tabIndex={0} role="group" aria-label={say("Install command", "فرمان نصب")}>{command}</code>
-          <CopyButton text={command} copyLabel={native ? say("Copy React Native install command", "کپی فرمان نصب ری‌اکت نیتیو") : say("Copy React install command", "کپی فرمان نصب ری‌اکت")} /></div>
-        <div className="own-edit"><div><p className="own-hint">{say("Then press an underlined value:", "سپس یک مقدار زیرخط‌دار را فشار دهید:")}</p>
-        <pre dir="ltr"><code>{`import { Button } from "${native ? "./src/virtari" : "./virtari"}/components/button";\n\nexport ${native ? "default " : ""}function App() {\n  return (\n    <Button\n`}{token("variant")}{token("color")}{token("size")}{"    >\n      "}{say("Book a table", "رزرو میز")}{"\n    </Button>\n  );\n}"}</code></pre></div>
-        <div className="own-result" aria-live="polite"><Button variant={value("variant")} color={value("color")} size={value("size")}>{say("Book a table", "رزرو میز")}</Button></div></div>
+        <Suspense fallback={null}>
+          <CodeBlock renderer="static" language="bash" filename={say("Terminal", "ترمینال")} code={command} codeLabel={say("Install command", "فرمان نصب")}
+            copyLabel={native ? say("Copy React Native install command", "کپی فرمان نصب ری‌اکت نیتیو") : say("Copy React install command", "کپی فرمان نصب ری‌اکت")} />
+          <div className="own-edit">
+            <CodeBlock renderer="static" language="tsx" filename="App.tsx" code={code} showLineNumbers highlightLines={edited ? [6 + NAMES.indexOf(edited)] : undefined} copyLabel={say("Copy App.tsx", "کپی App.tsx")} />
+            <div className="own-result">
+              <div className="own-made" aria-live="polite"><Button {...values}>{label}</Button></div>
+              <div className="own-props" dir="ltr">{NAMES.map(name => (
+                <SelectField key={name} label={name}>{({ controlId }) => (
+                  <Select dir="ltr" value={values[name]} onValueChange={next => { setValues(now => ({ ...now, [name]: next })); setEdited(name); }}>
+                    <SelectTrigger id={controlId}><SelectValue /></SelectTrigger>
+                    <SelectContent>{PROPS[name].map(value => <SelectItem key={value} value={value}>{value}</SelectItem>)}</SelectContent>
+                  </Select>
+                )}</SelectField>
+              ))}</div>
+            </div>
+          </div>
+        </Suspense>
       </div>
       <dl className="own-facts">{facts.map(([count, label]) => <div key={label}><dt>{count}</dt><dd>{label}</dd></div>)}</dl>
       <div className="site-actions">

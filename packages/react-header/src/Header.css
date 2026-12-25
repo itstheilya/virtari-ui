@@ -137,6 +137,28 @@
     gap: var(--row-section-item-gap);
     min-inline-size: 0;
   }
+  /* A line under the current item is the row's own bottom line, lit along that item. Navigation that marks with a
+     line, and underlined tabs, therefore take the row's full height and reach over its border. */
+  .vds-header__section {
+    align-self: stretch;
+    --_header-line: 1px;
+  }
+  .vds-header__row:is([data-background="none"], [data-transparent="true"]) .vds-header__section {
+    --_header-line: 0px;
+  }
+  .vds-header__section > .vds-nav[data-orientation="horizontal"]:is([data-variant="underline"], [data-variant="reveal"], [data-variant="tab"]),
+  .vds-header__section > .vds-tabs:has(> .vds-tabs-list[data-variant="underline"][data-orientation="horizontal"]) {
+    display: flex;
+    align-self: stretch;
+    align-items: stretch;
+    margin-block-end: calc(-1 * var(--_header-line));
+  }
+  .vds-header__section > .vds-nav[data-orientation="horizontal"]:is([data-variant="underline"], [data-variant="reveal"], [data-variant="tab"]) > .vds-nav__list {
+    align-items: stretch;
+  }
+  .vds-header__section > .vds-tabs > .vds-tabs-list[data-variant="underline"][data-orientation="horizontal"] {
+    --tabs-list-rule-width: 0px;
+  }
   .vds-header__section[data-side="start"]  { justify-content: flex-start; }
   .vds-header__section[data-side="center"] { justify-content: center; }
   .vds-header__section[data-side="end"]    { justify-content: flex-end; }
