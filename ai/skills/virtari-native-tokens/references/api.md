@@ -312,7 +312,7 @@ export interface SurfaceTable {
 Source: `native/packages/native-tokens/src/surfaces.ts`
 
 ```tsx
-export type GlassPiece = "control" | "card" | "pane" | "notice" | "sheet";
+export type GlassPiece = "control" | "bar" | "card" | "pane" | "notice" | "sheet";
 ```
 
 Source: `native/packages/native-tokens/src/surfaces.ts`

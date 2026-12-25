@@ -14,7 +14,10 @@ React Native packages ship no stylesheet. Styles are objects built from the them
 ## Public symbols
 
 - `LIQUID_FLOOR` (export) from `@virtari-packages/native-surface-liquid-glass`; source: `native/packages/native-surface-liquid-glass/src/index.ts`.
+- `liquidGlassHybrid` (export) from `@virtari-packages/native-surface-liquid-glass`; source: `native/packages/native-surface-liquid-glass/src/index.ts`.
+- `liquidGlassFull` (export) from `@virtari-packages/native-surface-liquid-glass`; source: `native/packages/native-surface-liquid-glass/src/index.ts`.
 - `liquidGlass` (export) from `@virtari-packages/native-surface-liquid-glass`; source: `native/packages/native-surface-liquid-glass/src/index.ts`.
+- `HybridMaterial` (export) from `@virtari-packages/native-surface-liquid-glass`; source: `native/packages/native-surface-liquid-glass/src/index.ts`.
 - `LIQUID_OPTICS` (export) from `@virtari-packages/native-surface-liquid-glass`; source: `native/packages/native-surface-liquid-glass/src/index.ts`.
 - `LiquidMaterial` (export) from `@virtari-packages/native-surface-liquid-glass`; source: `native/packages/native-surface-liquid-glass/src/index.ts`.
 - `hasSystemGlass` (export) from `@virtari-packages/native-surface-liquid-glass`; source: `native/packages/native-surface-liquid-glass/src/index.ts`.
@@ -39,11 +42,16 @@ Source: `native/packages/native-surface-liquid-glass/src/AndroidGlass.tsx`
 export interface AndroidGlassProps {
   piece: GlassPiece | "lens";
   dark: boolean;
+  /**
+   * What it may cost. Default: the lens, which is live. `frost` is a blur under the surface color, live but without the lens.
+   * `light` is the tint at its own opacity with a lit rim: two shapes that never look at what lies behind them.
+   */
+  finish?: "frost" | "light";
   /** Corner radius in points. */
   radius: number;
   /** Physical corners in points: top left, top right, bottom right, bottom left. Wins over `radius`. */
   corners?: readonly [number, number, number, number];
-  /** The surface color. Only its hue is used: each piece carries its own share of it (`ANDROID_GLASS_COVER`). */
+  /** The surface color. Only its hue is used: each piece carries its own share of it (`ANDROID_GLASS_COVER`). `light` uses its opacity too. */
   tint: string;
   /** Translucent color of a state, laid into the glass at its own opacity. */
   dye?: string;

@@ -114,6 +114,8 @@ import { liquidGlass } from "./virtari/surfaces/liquid-glass"; // or @virtari-pa
 <VirtariProvider surfaceStyle={liquidGlass}>
 ```
 
+`liquidGlass` is light enough to scroll on a phone: only moving selections, bars and overlays are live there. Do not choose `liquidGlassFull` unless the person asks for every piece to be live.
+
 Set `surfaceStyle` once on the provider, never as a string. A glass mode brings its own material. Components and `Surface` draw the mode; application code uses the same roles in every mode and never imports a mode inside a component.
 
 | Mode | Separates by | Use for | Never |

@@ -1,10 +1,13 @@
 import { Platform, processColor } from "react-native";
 import { makeMutable } from "react-native-reanimated";
+import { glassTint } from "../src/color";
 import { render, screen } from "@virtari-packages/native-test";
 
 // The module as an Android 13 device loads it, with the native side built in.
 Platform.OS = "android";
 jest.mock("expo", () => ({ ...jest.requireActual("expo"), requireOptionalNativeModule: () => ({ kind: "lens" }), requireNativeView: () => jest.requireActual("react-native").View }));
+// eslint-disable-next-line @typescript-eslint/no-require-imports
+const { HybridMaterial, LiquidMaterial } = require("../src/LiquidMaterial") as typeof import("../src/LiquidMaterial");
 // eslint-disable-next-line @typescript-eslint/no-require-imports
 const { AndroidGlassView, androidGlass } = require("../src/AndroidGlass") as typeof import("../src/AndroidGlass");
 
@@ -32,4 +35,18 @@ test("a lens takes its lift from the shared value as an animated prop: no render
   lift.value = 1;
   await new Promise((done) => setTimeout(done, 50));
   expect(renders).toBe(1);
+});
+
+const layer = { kind: "liquid", dark: false, radius: 20, tint: "rgba(255, 255, 255, 0.56)", style: { position: "absolute", inset: 0 } } as const;
+test.each([["control", "light"], ["card", "light"], ["bar", "frost"], ["pane", "frost"], ["notice", "frost"], ["sheet", "frost"]] as const)("in the hybrid a %s is %s glass", async (piece, finish) => {
+  await render(<HybridMaterial {...layer} piece={piece} />);
+  expect(host().props).toMatchObject({ finish, piece: piece === "bar" ? "control" : piece, tint: processColor(layer.tint) });
+});
+
+test("light glass carries the dye in its tint, and full glass has no finish", async () => {
+  await render(<HybridMaterial {...layer} piece="control" dye="rgba(0, 0, 0, 0.5)" />);
+  expect(host().props).toMatchObject({ finish: "light", tint: processColor(glassTint(layer.tint, null, "rgba(0, 0, 0, 0.5)")) });
+  await render(<LiquidMaterial {...layer} piece="bar" />);
+  expect(host().props).toMatchObject({ piece: "control" });
+  expect(host().props.finish).toBeUndefined();
 });

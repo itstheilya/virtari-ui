@@ -10,6 +10,7 @@ import { Rect } from "react-native-svg";
 import { BaseText, useDirection, useReducedMotion, useTheme } from "../../lib/core";
 import { Button } from "../button";
 import { Icon } from "../icons";
+import { useAxisGate } from "../../lib/travel";
 import { SPRINGS, springTo, useEvent } from "../../lib/utils";
 import { ChannelSlider } from "./ChannelSlider";
 import { ColorFill } from "./ColorFill";
@@ -173,10 +174,12 @@ function Pin({ stop, label, active, span, locked, onSelect, onMove }: PinProps) 
   const drop = useEvent((position: number) => { held.current = false; setReleased((n) => n + 1); onMove(position, true); });
   const grab = useEvent(onSelect);
   const place = (x: number) => { "worklet"; return Math.min(100, Math.max(0, from.value + ((rtl ? -1 : 1) * (x - start.value) * 100) / span)); };
+  const gate = useAxisGate();
   const pan = usePanGesture({
     enabled: !locked,
-    activeOffsetX: [-4, 4],
-    failOffsetY: [-14, 14],
+    manualActivation: true,
+    onTouchesDown: gate.onTouchesDown,
+    onTouchesMove: gate.onTouchesMove,
     hitSlop: (theme.targetMin - PICKER.thumb) / 2,
     // Measured from the touch: the platforms disagree on whether translation counts the way to activation.
     onBegin: (event) => { "worklet"; start.value = event.absoluteX; from.value = at.value; lift.value = springTo(THUMB_LIFT, "press", reduced); },

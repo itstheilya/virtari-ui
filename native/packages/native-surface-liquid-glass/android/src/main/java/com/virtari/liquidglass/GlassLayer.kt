@@ -6,8 +6,10 @@ import android.graphics.Canvas
 import android.graphics.Color
 import android.graphics.ColorMatrix
 import android.graphics.ColorMatrixColorFilter
+import android.graphics.LinearGradient
 import android.graphics.Outline
 import android.graphics.Paint
+import android.graphics.Path
 import android.graphics.Rect
 import android.graphics.RectF
 import android.graphics.RenderEffect
@@ -73,6 +75,12 @@ class GlassLayer(private val host: View) {
   private var still = false
   private var frost = -1f
   private var lift = 1f
+  private var finish = LIVE
+
+  // Light and frosted glass: the outline, the line its rim is drawn on and the paint of it, made once per size.
+  private val whole = Path()
+  private val shape = Path()
+  private var rim: Paint? = null
 
   // The light of a press: how bright, how far it has spread, where it landed (px from the centre).
   private var glow = 0f
@@ -91,7 +99,7 @@ class GlassLayer(private val host: View) {
   private var overTo = 0f
   private var settled = false
   private var leaving = false
-  private val leave = Runnable { leaving = false; aim(0f, false) }
+  private val gone = Runnable { leaving = false; aim(0f, false) }
   private val tick = Choreographer.FrameCallback { now -> step(now) }
 
   fun setPiece(value: String?) = set {
@@ -110,6 +118,11 @@ class GlassLayer(private val host: View) {
   fun setStill(value: Boolean) = set { still = value; if (value) { glow = 0f; white = 0f; hold = 0f; over = overTo } }
   /** The blur of what lies behind, a gaussian deviation in dp. Negative: the piece's own (a pane is frosted, the others are clear and frost themselves over text). */
   fun setFrost(value: Float) = set { frost = value }
+  /**
+   * What the piece costs. Null: the lens, live. "frost": a blur under the surface colour, no lens. "light": the tint
+   * at its own opacity and a lit rim, two shapes that never look at what lies behind them and never draw again by themselves.
+   */
+  fun setFinish(value: String?) = set { finish = when (value) { "light" -> LIGHT; "frost" -> FROST; else -> LIVE } }
   /** A lens only: 0 draws nothing, 1 is the whole drop. Applied at once, for it is animated. */
   fun setLift(value: Float) {
     if (value == lift) return
@@ -138,19 +151,23 @@ class GlassLayer(private val host: View) {
   fun commit() {
     if (!changed) return
     changed = false
+    rim = null
+    if (finish == LIGHT) leave() else if (host.isAttachedToWindow) onAttached()
     apply()
     host.invalidate()
   }
 
   fun onAttached() {
-    if (node == null || coordinator != null) return
+    if (node == null || coordinator != null || finish == LIGHT) return
     GlassBackdrop.slack = 32f * density
     GlassBackdrop.textOverlap = 4f * density
     coordinator = GlassCoordinator.attach(this, host)
     recorded = false
   }
 
-  fun onDetached() {
+  fun onDetached() = leave()
+
+  private fun leave() {
     coordinator?.let { GlassCoordinator.detach(it, this, host) }
     coordinator = null
     if (running) Choreographer.getInstance().removeFrameCallback(tick)
@@ -158,7 +175,7 @@ class GlassLayer(private val host: View) {
     glow = 0f
     white = 0f
     hold = 0f
-    host.removeCallbacks(leave)
+    host.removeCallbacks(gone)
     leaving = false
     settled = false
     over = 0f
@@ -170,6 +187,7 @@ class GlassLayer(private val host: View) {
 
   fun onSizeChanged() {
     recorded = false
+    rim = null
     apply()
   }
 
@@ -183,13 +201,58 @@ class GlassLayer(private val host: View) {
     val w = host.width
     val h = host.height
     if (w <= 0 || h <= 0 || (piece == LENS && lift <= HIDDEN)) return
+    if (finish == LIGHT) return light(canvas, w.toFloat(), h.toFloat())
     if (node == null || !canvas.isHardwareAccelerated) {
       if (piece != LENS) flat(canvas, w.toFloat(), h.toFloat())
       return
     }
     // The first frame after it is attached or resized: the picture is taken here, behind everything already painted.
     if (!recorded && inSight()) record()
-    canvas.drawRenderNode(node)
+    // The lens rounds itself and lights its own rim. A blur does neither.
+    if (finish != FROST) return canvas.drawRenderNode(node)
+    val line = rim ?: rimOf(w.toFloat(), h.toFloat())
+    if (corners == null) canvas.drawRenderNode(node)
+    else {
+      val saved = canvas.save()
+      canvas.clipPath(whole)
+      canvas.drawRenderNode(node)
+      canvas.restoreToCount(saved)
+    }
+    canvas.drawPath(shape, line)
+  }
+
+  /** The tint as it is given, which holds the contrast alone, and the rim. */
+  private fun light(canvas: Canvas, w: Float, h: Float) {
+    val line = rim ?: rimOf(w, h)
+    paint.color = tint
+    canvas.drawPath(whole, paint)
+    canvas.drawPath(shape, line)
+  }
+
+  /**
+   * A line of light along the edge, brightest at the top left, less at the lower right, and nearly gone in the two
+   * corners between them.
+   */
+  private fun rimOf(w: Float, h: Float): Paint {
+    val least = min(w, h) / 2f
+    val c = corners
+    val at = { i: Int -> min((c?.get(i) ?: radius) * density, least) }
+    val round = floatArrayOf(at(0), at(0), at(1), at(1), at(2), at(2), at(3), at(3))
+    val half = density * RIM / 2f
+    whole.rewind()
+    whole.addRoundRect(0f, 0f, w, h, round, Path.Direction.CW)
+    shape.rewind()
+    shape.addRoundRect(half, half, w - half, h - half, FloatArray(8) { max(round[it] - half, 0f) }, Path.Direction.CW)
+    // Along (h, w) the top right and the lower left corner of any shape lie halfway.
+    val k = 2f * w * h / (w * w + h * h)
+    val shine = if (dark) RIM_DARK else RIM_LIGHT
+    val white = { share: Float -> Color.argb((255 * shine * share).toInt(), 255, 255, 255) }
+    return (rim ?: Paint(Paint.ANTI_ALIAS_FLAG)).apply {
+      style = Paint.Style.STROKE
+      strokeWidth = density * RIM
+      shader = LinearGradient(0f, 0f, h * k, w * k, intArrayOf(white(1f), white(0.8f), white(0.2f), white(0.45f), white(0.6f)), floatArrayOf(0f, 0.42f, 0.5f, 0.58f, 1f), Shader.TileMode.CLAMP)
+      rim = this
+    }
   }
 
   /** Whether the picture has to be taken again. Asked before each frame; paints nothing. */
@@ -225,20 +288,20 @@ class GlassLayer(private val host: View) {
   }
 
   /** Clear glass that looks after its own label: a control or a card drawn by the lens, with no frost of its owner's. */
-  private fun clears(): Boolean = kind == GlassSupport.LENS && frost < 0f && (piece == CONTROL || piece == CARD)
+  private fun clears(): Boolean = kind == GlassSupport.LENS && finish == LIVE && frost < 0f && (piece == CONTROL || piece == CARD)
 
   /** How far the glass is frosted for the text behind it, 0 to 1. */
   internal val frosted: Float get() = if (clears()) over else 0f
 
   private fun found(text: Boolean) {
     if (text) {
-      if (leaving) host.removeCallbacks(leave)
+      if (leaving) host.removeCallbacks(gone)
       leaving = false
       aim(1f, true)
     } else if (overTo > 0f && !leaving) {
       // A gap between two lines scrolling by is not the end of the text.
       leaving = true
-      host.postDelayed(leave, OVER_LEAVE_MS)
+      host.postDelayed(gone, OVER_LEAVE_MS)
     }
   }
 
@@ -264,6 +327,7 @@ class GlassLayer(private val host: View) {
   /** Places the node and gives the lens its values. */
   private fun apply() {
     val node = node ?: return
+    if (finish == LIGHT) return
     val w = host.width.toFloat()
     val h = host.height.toFloat()
     if (w <= 0f || h <= 0f) return
@@ -281,21 +345,23 @@ class GlassLayer(private val host: View) {
       CARD -> GlassCover.CARD_TEXT_BLUR * frosted
       else -> 0f
     }) * density
-    val lensEffect = if (Build.VERSION.SDK_INT >= 33 && kind == GlassSupport.LENS) GlassLens.effect(this, w, h, blur) else null
+    val lensEffect = if (Build.VERSION.SDK_INT >= 33 && kind == GlassSupport.LENS && finish == LIVE) GlassLens.effect(this, w, h, blur) else null
     if (lensEffect != null) {
       node.setRenderEffect(lensEffect)
     } else {
-      val r = min(radius * density, min(w, h) / 2f)
+      // (An outline rounds all four corners alike: frosted glass with corners apart is clipped as it is drawn.)
+      val r = if (finish == FROST && corners != null) 0f else min(radius * density, min(w, h) / 2f)
       outline.setRoundRect(0, 0, w.toInt(), h.toInt(), r)
       node.setOutline(outline)
       node.setClipToOutline(true)
-      node.setRenderEffect(GlassBlur.effect(tint, dark, max(blur, GlassBlur.SIGMA * density)))
+      val cover = max(if (dark) GlassBlur.COVER_DARK else GlassBlur.COVER_LIGHT, if (piece == PANE) paneCover else 0f)
+      node.setRenderEffect(GlassBlur.effect(tint, cover, max(blur, GlassBlur.SIGMA * density)))
     }
   }
   private val outline = Outline()
 
   private fun press(x: Float, y: Float) {
-    if (!interactive || still || node == null) return
+    if (!interactive || still || node == null || finish != LIVE) return
     glowX = x - host.width / 2f
     glowY = y - host.height / 2f
     spread = 0f
@@ -304,7 +370,7 @@ class GlassLayer(private val host: View) {
   }
 
   private fun wake() {
-    if (running || still || !host.isAttachedToWindow) return
+    if (running || still || finish != LIVE || !host.isAttachedToWindow) return
     running = true
     lastFrame = 0L
     Choreographer.getInstance().postFrameCallback(tick)
@@ -420,6 +486,13 @@ class GlassLayer(private val host: View) {
     const val LENS = 3
     /** Below this lift a lens draws nothing at all. */
     const val HIDDEN = 0.002f
+    const val LIVE = 0
+    const val FROST = 1
+    const val LIGHT = 2
+    /** The rim of light and frosted glass: its width in dp, and how white it is at its brightest (LIQUID_OPTICS.rim). */
+    const val RIM = 1f
+    const val RIM_LIGHT = 0.9f
+    const val RIM_DARK = 0.38f
     const val LENS_SIDE = 24f
     const val UNIT_TALLEST = 64f
     const val BEZEL_WIDEST = 36f
@@ -475,8 +548,7 @@ internal object GlassBlur {
     return RenderEffect.createBlurEffect(radius, radius, Shader.TileMode.CLAMP)
   }
 
-  fun effect(tint: Int, dark: Boolean, sigma: Float): RenderEffect {
-    val a = if (dark) COVER_DARK else COVER_LIGHT
+  fun effect(tint: Int, a: Float, sigma: Float): RenderEffect {
     val k = 1f - a
     val mix = ColorMatrix(floatArrayOf(
       k, 0f, 0f, 0f, Color.red(tint) * a,

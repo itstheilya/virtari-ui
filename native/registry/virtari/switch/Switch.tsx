@@ -5,7 +5,7 @@ import Animated, { interpolateColor, useAnimatedStyle, useDerivedValue, useShare
 import { scheduleOnRN } from "react-native-worklets";
 import { useDirection, useFieldControl, useGlassLens, useReducedMotion, useTheme } from "../../lib/core";
 import { Pressable, type PressableProps } from "../../lib/primitives";
-import { GlassDrop } from "../../lib/travel";
+import { GlassDrop, useAxisGate } from "../../lib/travel";
 import { composeHandlers, fadeTo, rubberBand, springTo, useControllableState, useEvent } from "../../lib/utils";
 import { GLIDE, HELD, LENS, OVERPULL, SWITCH_GAP, switchGeometry, switchLens, switchPaint, type SwitchSize } from "./Switch.tokens";
 
@@ -82,12 +82,14 @@ export function Switch({
   });
 
   const locked = field.disabled || field.readOnly;
+  const gate = useAxisGate();
   const gesture = usePanGesture({
     // @ts-expect-error Not in the types. Without it, browsers block scrolling again after every render.
     touchAction: "pan-y",
     enabled: dragEnabled && !locked,
-    activeOffsetX: [-4, 4],
-    failOffsetY: [-12, 12],
+    manualActivation: true,
+    onTouchesDown: gate.onTouchesDown,
+    onTouchesMove: gate.onTouchesMove,
     // Measured from here, because platforms disagree on whether a translation counts the slop.
     onBegin: (event) => { "worklet"; start.value = event.x; },
     onActivate: (event) => {

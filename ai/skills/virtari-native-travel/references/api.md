@@ -27,6 +27,8 @@ React Native packages ship no stylesheet. Styles are objects built from the them
 - `DropGrowth` (type) from `@virtari-packages/native-travel`; source: `native/packages/native-travel/src/index.ts`.
 - `GlassDropProps` (type) from `@virtari-packages/native-travel`; source: `native/packages/native-travel/src/index.ts`.
 - `TravelDropProps` (type) from `@virtari-packages/native-travel`; source: `native/packages/native-travel/src/index.ts`.
+- `useAxisGate` (export) from `@virtari-packages/native-travel`; source: `native/packages/native-travel/src/index.ts`.
+- `AxisGateOptions` (type) from `@virtari-packages/native-travel`; source: `native/packages/native-travel/src/index.ts`.
 
 ## Source type declarations
 
@@ -83,6 +85,23 @@ Source: `native/packages/native-travel/src/TravelDrop.tsx`
 
 ```tsx
 export function TravelDrop({ travel, radius, growth = DROP_TRACK }: TravelDropProps);
+```
+
+Source: `native/packages/native-travel/src/useAxisGate.ts`
+
+```tsx
+export interface AxisGateOptions {
+  /** Drags up and down. Default false: sideways. */
+  vertical?: boolean;
+  /** Points a finger may wander before it is asked which way it went. Default 4. */
+  slop?: number;
+}
+```
+
+Source: `native/packages/native-travel/src/useAxisGate.ts`
+
+```tsx
+export function useAxisGate({ vertical = false, slop = 4 }: AxisGateOptions = {});
 ```
 
 Source: `native/packages/native-travel/src/useTravel.ts`
@@ -155,7 +174,7 @@ export interface Travel {
    * because item boxes are measured from the physical left.
    */
   indicatorStyle: ViewStyle;
-  /** Value under the finger while dragging, otherwise the selected one. For labels that change with it. */
+  /** Value under the selection while dragging, otherwise the selected one. For labels that change with it. */
   active: SharedValue<string | null>;
   dragging: SharedValue<boolean>;
   /**
@@ -183,5 +202,6 @@ export function useTravel({ value, onSelect, orientation = "horizontal", draggab
 
 - `native/packages/native-travel/src/index.ts`
 - `native/packages/native-travel/src/TravelDrop.tsx`
+- `native/packages/native-travel/src/useAxisGate.ts`
 - `native/packages/native-travel/src/useTravel.ts`
 - `native/packages/native-travel/package.json`
