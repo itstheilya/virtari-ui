@@ -1,7 +1,7 @@
-import { useId, useRef, useState, type ComponentPropsWithoutRef, type MouseEvent, type Ref } from "react";
+import { useEffect, useId, useRef, useState, type ComponentPropsWithoutRef, type FocusEvent, type MouseEvent, type PointerEvent, type Ref } from "react";
 import { cn, useComposedRefs } from "@virtari-packages/utils";
 import { LOOKS, type ThemeSwitchLook } from "./looks";
-import { startThemeTransition, type ThemeTransitionEffect, type ThemeTransitionOptions } from "./themeTransition";
+import { THEME_LEAD, motionIsOff, startThemeTransition, type ThemeTransitionEffect, type ThemeTransitionOptions, type ThemeTransitionPlayer } from "./themeTransition";
 
 export type { ThemeSwitchLook };
 export type ThemeSwitchSize = "sm" | "md" | "lg";
@@ -10,29 +10,32 @@ export interface ThemeSwitchProps extends Omit<ComponentPropsWithoutRef<"button"
   /** Dark is on. */
   checked?: boolean;
   defaultChecked?: boolean;
-  /** Set the theme here. It runs inside the page transition. */
+  /** Set the theme here. It runs inside the page transition, a moment after the switch has turned. */
   onCheckedChange?: (dark: boolean) => void;
   /** `sky`, `pill` and `dial` are tracks. The others are icon buttons. Default `morph`. */
   look?: ThemeSwitchLook;
   size?: ThemeSwitchSize;
-  /** How the page changes. Default `ripple`, from the switch. */
-  effect?: ThemeTransitionEffect;
+  /** How the page changes, once the switch itself has turned. Default `ripple`, from the switch. `themeWave()` of `react-wave` fits here too. */
+  effect?: ThemeTransitionEffect | ThemeTransitionPlayer;
   /** The other settings of the page transition. */
-  transition?: Omit<ThemeTransitionOptions, "effect">;
+  transition?: Omit<ThemeTransitionOptions, "effect" | "lead">;
   ref?: Ref<HTMLButtonElement>;
 }
 
 /** Turns the dark theme on and off, and carries the new theme across the page. */
 export function ThemeSwitch({
   checked: given, defaultChecked = false, onCheckedChange, look = "morph", size = "md", effect = "ripple", transition,
-  className, onClick, ref, "aria-label": label, "aria-labelledby": labelledBy, ...props
+  className, onClick, onPointerEnter, onPointerDown, onFocus, ref, "aria-label": label, "aria-labelledby": labelledBy, ...props
 }: ThemeSwitchProps) {
   const id = useId();
   const root = useRef<HTMLButtonElement>(null);
   const [own, setOwn] = useState(defaultChecked);
   const checked = given ?? own;
-  /** Where a change that is still on its way will land, so a quick second press turns it back. */
+  /** What the switch shows while the page has not followed yet. A quick second press turns it back. */
+  const [ahead, setAhead] = useState<boolean | null>(null);
   const heading = useRef<boolean | null>(null);
+  const waiting = useRef<{ timer: ReturnType<typeof setTimeout>; change: () => void } | null>(null);
+  const shown = ahead ?? checked;
   const { track, Art } = LOOKS[look];
 
   const handleClick = (event: MouseEvent<HTMLButtonElement>) => {
@@ -40,12 +43,35 @@ export function ThemeSwitch({
     if (event.defaultPrevented) return;
     const next = !(heading.current ?? checked);
     heading.current = next;
-    void startThemeTransition(() => {
-      if (heading.current === next) heading.current = null;
+    setAhead(next);
+    if (waiting.current) {
+      // The page has not started to change, so it does not have to.
+      clearTimeout(waiting.current.timer);
+      waiting.current = null;
+      heading.current = null;
+      setAhead(null);
+      return;
+    }
+    const change = () => {
+      if (heading.current === next) { heading.current = null; setAhead(null); }
       setOwn(next);
       onCheckedChange?.(next);
-    }, { origin: root.current, ...transition, effect });
+    };
+    const start = () => {
+      waiting.current = null;
+      void startThemeTransition(change, { origin: root.current, ...transition, effect });
+    };
+    if (effect === "none" || motionIsOff()) start();
+    else waiting.current = { timer: setTimeout(start, THEME_LEAD), change };
   };
+  // Removed while the page was about to follow: the choice still counts.
+  useEffect(() => () => {
+    if (!waiting.current) return;
+    clearTimeout(waiting.current.timer);
+    waiting.current.change();
+    waiting.current = null;
+  }, []);
+  const prepare = () => { if (typeof effect === "function") effect.prepare?.(); };
 
   return (
     <button
@@ -53,16 +79,19 @@ export function ThemeSwitch({
       ref={useComposedRefs(root, ref)}
       type="button"
       role="switch"
-      aria-checked={checked}
+      aria-checked={shown}
       aria-label={label ?? (labelledBy ? undefined : "Dark mode")}
       aria-labelledby={labelledBy}
       className={cn("vds-theme-switch", className)}
       data-vds-theme-switch=""
-      data-state={checked ? "checked" : "unchecked"}
+      data-state={shown ? "checked" : "unchecked"}
       data-look={look}
       data-track={track ? "" : undefined}
       data-size={size}
       onClick={handleClick}
+      onPointerEnter={(event: PointerEvent<HTMLButtonElement>) => { onPointerEnter?.(event); prepare(); }}
+      onPointerDown={(event: PointerEvent<HTMLButtonElement>) => { onPointerDown?.(event); prepare(); }}
+      onFocus={(event: FocusEvent<HTMLButtonElement>) => { onFocus?.(event); prepare(); }}
     >
       <Art id={id} />
     </button>
