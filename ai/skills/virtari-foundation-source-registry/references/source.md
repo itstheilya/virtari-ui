@@ -7575,6 +7575,62 @@ Read [source-registry.md](../../virtari-design-system/references/source-registry
       "docs": "Import from \"./src/virtari/components/wave\". Source and styles are installed into your project and can be edited."
     },
     {
+      "name": "shader-fluid",
+      "type": "registry:lib",
+      "title": "Shader Fluid",
+      "description": "Simulated matter that a shader moves. It comes with the shaders that use it.",
+      "author": "Virtari",
+      "registryDependencies": [
+        "itstheilya/virtari-ui/shader-grid#cli-v0.1.9",
+        "itstheilya/virtari-ui/virtari-license#cli-v0.1.9",
+        "itstheilya/virtari-ui/virtari-shaders-core#cli-v0.1.9"
+      ],
+      "files": [
+        {
+          "path": "registry/virtari/shader-fluid/fluid.ts",
+          "type": "registry:file",
+          "target": "~/src/virtari/lib/shaders-core/matter/fluid.ts"
+        }
+      ]
+    },
+    {
+      "name": "shader-grid",
+      "type": "registry:lib",
+      "title": "Shader Grid",
+      "description": "Simulated matter that a shader moves. It comes with the shaders that use it.",
+      "author": "Virtari",
+      "registryDependencies": [
+        "itstheilya/virtari-ui/virtari-license#cli-v0.1.9",
+        "itstheilya/virtari-ui/virtari-shaders-core#cli-v0.1.9"
+      ],
+      "files": [
+        {
+          "path": "registry/virtari/shader-grid/grid.ts",
+          "type": "registry:file",
+          "target": "~/src/virtari/lib/shaders-core/matter/grid.ts"
+        }
+      ]
+    },
+    {
+      "name": "shader-water",
+      "type": "registry:lib",
+      "title": "Shader Water",
+      "description": "Simulated matter that a shader moves. It comes with the shaders that use it.",
+      "author": "Virtari",
+      "registryDependencies": [
+        "itstheilya/virtari-ui/shader-grid#cli-v0.1.9",
+        "itstheilya/virtari-ui/virtari-license#cli-v0.1.9",
+        "itstheilya/virtari-ui/virtari-shaders-core#cli-v0.1.9"
+      ],
+      "files": [
+        {
+          "path": "registry/virtari/shader-water/water.ts",
+          "type": "registry:file",
+          "target": "~/src/virtari/lib/shaders-core/matter/water.ts"
+        }
+      ]
+    },
+    {
       "name": "shader-aurora",
       "type": "registry:lib",
       "title": "Aurora Shader",
@@ -7621,6 +7677,7 @@ Read [source-registry.md](../../virtari-design-system/references/source-registry
       "docs": "Import { caustics } from \"./src/virtari/lib/shaders-core/shaders/caustics\" and pass it to Shader from \"./src/virtari/components/shaders\".",
       "author": "Virtari",
       "registryDependencies": [
+        "itstheilya/virtari-ui/shader-water#cli-v0.1.9",
         "itstheilya/virtari-ui/shaders#cli-v0.1.9",
         "itstheilya/virtari-ui/virtari-license#cli-v0.1.9"
       ],
@@ -7640,6 +7697,7 @@ Read [source-registry.md](../../virtari-design-system/references/source-registry
       "docs": "Import { chrome } from \"./src/virtari/lib/shaders-core/shaders/chrome\" and pass it to Shader from \"./src/virtari/components/shaders\".",
       "author": "Virtari",
       "registryDependencies": [
+        "itstheilya/virtari-ui/shader-water#cli-v0.1.9",
         "itstheilya/virtari-ui/shaders#cli-v0.1.9",
         "itstheilya/virtari-ui/virtari-license#cli-v0.1.9"
       ],
@@ -7716,6 +7774,7 @@ Read [source-registry.md](../../virtari-design-system/references/source-registry
       "docs": "Import { dots } from \"./src/virtari/lib/shaders-core/shaders/dots\" and pass it to Shader from \"./src/virtari/components/shaders\".",
       "author": "Virtari",
       "registryDependencies": [
+        "itstheilya/virtari-ui/shader-water#cli-v0.1.9",
         "itstheilya/virtari-ui/shaders#cli-v0.1.9",
         "itstheilya/virtari-ui/virtari-license#cli-v0.1.9"
       ],
@@ -7849,6 +7908,7 @@ Read [source-registry.md](../../virtari-design-system/references/source-registry
       "docs": "Import { foam } from \"./src/virtari/lib/shaders-core/shaders/foam\" and pass it to Shader from \"./src/virtari/components/shaders\".",
       "author": "Virtari",
       "registryDependencies": [
+        "itstheilya/virtari-ui/shader-water#cli-v0.1.9",
         "itstheilya/virtari-ui/shaders#cli-v0.1.9",
         "itstheilya/virtari-ui/virtari-license#cli-v0.1.9"
       ],
@@ -8001,6 +8061,7 @@ Read [source-registry.md](../../virtari-design-system/references/source-registry
       "docs": "Import { pins } from \"./src/virtari/lib/shaders-core/shaders/pins\" and pass it to Shader from \"./src/virtari/components/shaders\".",
       "author": "Virtari",
       "registryDependencies": [
+        "itstheilya/virtari-ui/shader-water#cli-v0.1.9",
         "itstheilya/virtari-ui/shaders#cli-v0.1.9",
         "itstheilya/virtari-ui/virtari-license#cli-v0.1.9"
       ],
@@ -8096,6 +8157,7 @@ Read [source-registry.md](../../virtari-design-system/references/source-registry
       "docs": "Import { ripple } from \"./src/virtari/lib/shaders-core/shaders/ripple\" and pass it to Shader from \"./src/virtari/components/shaders\".",
       "author": "Virtari",
       "registryDependencies": [
+        "itstheilya/virtari-ui/shader-water#cli-v0.1.9",
         "itstheilya/virtari-ui/shaders#cli-v0.1.9",
         "itstheilya/virtari-ui/virtari-license#cli-v0.1.9"
       ],
@@ -8153,6 +8215,7 @@ Read [source-registry.md](../../virtari-design-system/references/source-registry
       "docs": "Import { stir } from \"./src/virtari/lib/shaders-core/shaders/stir\" and pass it to Shader from \"./src/virtari/components/shaders\".",
       "author": "Virtari",
       "registryDependencies": [
+        "itstheilya/virtari-ui/shader-fluid#cli-v0.1.9",
         "itstheilya/virtari-ui/shaders#cli-v0.1.9",
         "itstheilya/virtari-ui/virtari-license#cli-v0.1.9"
       ],
@@ -8430,11 +8493,6 @@ Read [source-registry.md](../../virtari-design-system/references/source-registry
           "path": "registry/virtari/virtari-shaders-core/settings.ts",
           "type": "registry:file",
           "target": "~/src/virtari/lib/shaders-core/settings.ts"
-        },
-        {
-          "path": "registry/virtari/virtari-shaders-core/sim.ts",
-          "type": "registry:file",
-          "target": "~/src/virtari/lib/shaders-core/sim.ts"
         },
         {
           "path": "registry/virtari/virtari-shaders-core/types.ts",

@@ -386,7 +386,7 @@ async function createPrimitiveItems(info, packageByName, output) {
 
 async function createShaderItems(info, output) {
   const items = [];
-  for (const { needs, file, ...item } of shaderItems(info.files, info.targetDirectory)) {
+  for (const { needs, file, ...item } of shaderItems(info.files, info.targetDirectory, (name) => readFileSync(path.join(info.absolute, "src", name), "utf8"))) {
     const registryRelative = file && posix(path.join("registry", "virtari", item.name, path.posix.basename(file)));
     if (file) output.set(registryRelative, normalizeSource(await readFile(path.join(info.absolute, "src", file), "utf8")));
     items.push({

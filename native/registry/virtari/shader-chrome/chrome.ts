@@ -1,4 +1,5 @@
 /* Generated from packages/shaders-core/src. Do not edit. */
+import { water } from "../matter/water";
 import type { ShaderDefinition } from "../types";
 
 /**
@@ -21,7 +22,7 @@ export const chrome: ShaderDefinition<"folds" | "relief" | "tint"> = {
   grain: 0.06,
   input: ["pointer"],
   // Heavier than water: slow broad waves that die down soon.
-  sim: { kind: "water", reach: 58, depth: 46, speed: 190, tension: 0.4, fade: 0.9, thick: 900, level: 0.4 },
+  sim: water({ reach: 58, depth: 46, speed: 190, tension: 0.4, fade: 0.9, thick: 900, level: 0.4 }),
   source: `
 vec4 shade(vec2 uv, vec2 p, vec2 px, float t) {
   t *= 0.04;

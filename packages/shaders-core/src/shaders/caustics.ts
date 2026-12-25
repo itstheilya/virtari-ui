@@ -1,3 +1,4 @@
+import { water, wind } from "../matter/water";
 import type { ShaderDefinition } from "../types";
 
 /**
@@ -10,7 +11,7 @@ export const caustics: ShaderDefinition<"scale" | "focus" | "depth"> = {
   name: "caustics",
   kind: "field",
   resolution: 1.5,
-  uses: ["noise", "rotate", "ramp", "wind"],
+  uses: ["noise", "rotate", "ramp"],
   params: {
     scale: { default: 0.55, min: 0, max: 1 },
     focus: { default: 0.55, min: 0, max: 1 },
@@ -19,8 +20,8 @@ export const caustics: ShaderDefinition<"scale" | "focus" | "depth"> = {
   still: 8,
   grain: 0.05,
   input: ["pointer"],
-  sim: { kind: "water", reach: 34, depth: 26, speed: 300, tension: 0.8, fade: 1.6, thick: 160, level: 0.25 },
-  source: `
+  sim: water({ reach: 34, depth: 26, speed: 300, tension: 0.8, fade: 1.6, thick: 160, level: 0.25 }),
+  source: `${wind}
 vec4 shade(vec2 uv, vec2 p, vec2 px, float t) {
   float swell = 1.0;
   float deep = 90.0 + 160.0 * u_param.y;

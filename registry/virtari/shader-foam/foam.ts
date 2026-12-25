@@ -1,3 +1,4 @@
+import { water } from "../matter/water";
 import type { ShaderDefinition } from "../types";
 
 /**
@@ -18,7 +19,7 @@ export const foam: ShaderDefinition<"cells" | "walls" | "shine"> = {
   still: 6,
   grain: 0.05,
   input: ["pointer"],
-  sim: { kind: "water", reach: 50, depth: 34, speed: 230, tension: 0.4, fade: 1.2, thick: 500, level: 0.4 },
+  sim: water({ reach: 50, depth: 34, speed: 230, tension: 0.4, fade: 1.2, thick: 500, level: 0.4 }),
   source: `
 vec2 foamHash(vec2 cell) {
   vec3 q = fract(vec3(cell.xyx) * vec3(0.1031, 0.1030, 0.0973));
