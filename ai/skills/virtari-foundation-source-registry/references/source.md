@@ -6581,6 +6581,11 @@ Read [source-registry.md](../../virtari-design-system/references/source-registry
           "target": "~/src/virtari/components/shaders/index.ts"
         },
         {
+          "path": "registry/virtari/shaders/layer.ts",
+          "type": "registry:file",
+          "target": "~/src/virtari/components/shaders/layer.ts"
+        },
+        {
           "path": "registry/virtari/shaders/Shader.css",
           "type": "registry:file",
           "target": "~/src/virtari/components/shaders/Shader.css"
@@ -7114,6 +7119,11 @@ Read [source-registry.md](../../virtari-design-system/references/source-registry
           "target": "~/src/virtari/components/theme-switch/index.ts"
         },
         {
+          "path": "registry/virtari/theme-switch/liquid.tsx",
+          "type": "registry:file",
+          "target": "~/src/virtari/components/theme-switch/liquid.tsx"
+        },
+        {
           "path": "registry/virtari/theme-switch/looks.tsx",
           "type": "registry:file",
           "target": "~/src/virtari/components/theme-switch/looks.tsx"
@@ -7399,6 +7409,45 @@ Read [source-registry.md](../../virtari-design-system/references/source-registry
       "docs": "Import from \"./src/virtari/components/visually-hidden\". Source and styles are installed into your project and can be edited."
     },
     {
+      "name": "wave",
+      "type": "registry:ui",
+      "title": "Wave",
+      "description": "Wave source component with Virtari tokens, behavior, and editable styles.",
+      "author": "Virtari",
+      "registryDependencies": [
+        "itstheilya/virtari-ui/shader-burst#cli-v0.2.0",
+        "itstheilya/virtari-ui/shader-surge#cli-v0.2.0",
+        "itstheilya/virtari-ui/shaders#cli-v0.2.0",
+        "itstheilya/virtari-ui/util-spring#cli-v0.2.0",
+        "itstheilya/virtari-ui/virtari-base#cli-v0.2.0",
+        "itstheilya/virtari-ui/virtari-license#cli-v0.2.0",
+        "itstheilya/virtari-ui/virtari-notices#cli-v0.2.0"
+      ],
+      "files": [
+        {
+          "path": "registry/virtari/wave/index.ts",
+          "type": "registry:file",
+          "target": "~/src/virtari/components/wave/index.ts"
+        },
+        {
+          "path": "registry/virtari/wave/lens.ts",
+          "type": "registry:file",
+          "target": "~/src/virtari/components/wave/lens.ts"
+        },
+        {
+          "path": "registry/virtari/wave/theme.ts",
+          "type": "registry:file",
+          "target": "~/src/virtari/components/wave/theme.ts"
+        },
+        {
+          "path": "registry/virtari/wave/wave.ts",
+          "type": "registry:file",
+          "target": "~/src/virtari/components/wave/wave.ts"
+        }
+      ],
+      "docs": "Import from \"./src/virtari/components/wave\". Source and styles are installed into your project and can be edited."
+    },
+    {
       "name": "yoopta-editor",
       "type": "registry:ui",
       "title": "Yoopta Editor",
@@ -7608,6 +7657,26 @@ Read [source-registry.md](../../virtari-design-system/references/source-registry
           "path": "registry/virtari/shader-aurora/aurora.ts",
           "type": "registry:file",
           "target": "~/src/virtari/lib/shaders-core/shaders/aurora.ts"
+        }
+      ]
+    },
+    {
+      "name": "shader-burst",
+      "type": "registry:lib",
+      "title": "Burst Shader",
+      "description": "The burst shader, with the Shader component that draws it.",
+      "docs": "Import { burst } from \"./src/virtari/lib/shaders-core/shaders/burst\" and pass it to Shader from \"./src/virtari/components/shaders\".",
+      "author": "Virtari",
+      "registryDependencies": [
+        "itstheilya/virtari-ui/shaders#cli-v0.2.0",
+        "itstheilya/virtari-ui/virtari-license#cli-v0.2.0",
+        "itstheilya/virtari-ui/virtari-notices#cli-v0.2.0"
+      ],
+      "files": [
+        {
+          "path": "registry/virtari/shader-burst/burst.ts",
+          "type": "registry:file",
+          "target": "~/src/virtari/lib/shaders-core/shaders/burst.ts"
         }
       ]
     },
@@ -8182,6 +8251,26 @@ Read [source-registry.md](../../virtari-design-system/references/source-registry
       ]
     },
     {
+      "name": "shader-surge",
+      "type": "registry:lib",
+      "title": "Surge Shader",
+      "description": "The surge shader, with the Shader component that draws it.",
+      "docs": "Import { surge } from \"./src/virtari/lib/shaders-core/shaders/surge\" and pass it to Shader from \"./src/virtari/components/shaders\".",
+      "author": "Virtari",
+      "registryDependencies": [
+        "itstheilya/virtari-ui/shaders#cli-v0.2.0",
+        "itstheilya/virtari-ui/virtari-license#cli-v0.2.0",
+        "itstheilya/virtari-ui/virtari-notices#cli-v0.2.0"
+      ],
+      "files": [
+        {
+          "path": "registry/virtari/shader-surge/surge.ts",
+          "type": "registry:file",
+          "target": "~/src/virtari/lib/shaders-core/shaders/surge.ts"
+        }
+      ]
+    },
+    {
       "name": "shader-swipe",
       "type": "registry:lib",
       "title": "Swipe Shader",
@@ -8305,6 +8394,18 @@ Read [source-registry.md](../../virtari-design-system/references/source-registry
       ]
     },
     {
+      "name": "shaders-waves",
+      "type": "registry:block",
+      "title": "Wave Shaders",
+      "description": "The 2 shaders that cross a page or a box when it changes, as `playWave` and `useWave` send them: surge, burst.",
+      "author": "Virtari",
+      "registryDependencies": [
+        "itstheilya/virtari-ui/shader-burst#cli-v0.2.0",
+        "itstheilya/virtari-ui/shader-surge#cli-v0.2.0",
+        "itstheilya/virtari-ui/virtari-license#cli-v0.2.0"
+      ]
+    },
+    {
       "name": "shaders-backgrounds",
       "type": "registry:block",
       "title": "Background Shaders",
@@ -8336,7 +8437,7 @@ Read [source-registry.md](../../virtari-design-system/references/source-registry
       "name": "shaders-all",
       "type": "registry:block",
       "title": "All Shaders",
-      "description": "All 35 shaders. Prefer single ones or a group for a smaller app.",
+      "description": "All 37 shaders. Prefer single ones or a group for a smaller app.",
       "docs": "Import any shader from \"./src/virtari/lib/shaders-core/shaders\".",
       "author": "Virtari",
       "registryDependencies": [
@@ -8344,6 +8445,7 @@ Read [source-registry.md](../../virtari-design-system/references/source-registry
         "itstheilya/virtari-ui/shaders-controls#cli-v0.2.0",
         "itstheilya/virtari-ui/shaders-scroll#cli-v0.2.0",
         "itstheilya/virtari-ui/shaders-touch#cli-v0.2.0",
+        "itstheilya/virtari-ui/shaders-waves#cli-v0.2.0",
         "itstheilya/virtari-ui/virtari-license#cli-v0.2.0"
       ],
       "files": [
@@ -8528,6 +8630,11 @@ Read [source-registry.md](../../virtari-design-system/references/source-registry
           "path": "registry/virtari/surface-liquid-glass/react.ts",
           "type": "registry:file",
           "target": "~/src/virtari/surfaces/liquid-glass/react.ts"
+        },
+        {
+          "path": "registry/virtari/surface-liquid-glass/still.ts",
+          "type": "registry:file",
+          "target": "~/src/virtari/surfaces/liquid-glass/still.ts"
         }
       ],
       "docs": "The Virtari CLI adds \"../surfaces/liquid-glass/index.css\" to src/virtari/styles/index.css. With another CLI, add that import after the tokens. Then set data-surface-style=\"liquid-glass\" on the document root."
@@ -9222,6 +9329,7 @@ Read [source-registry.md](../../virtari-design-system/references/source-registry
         "itstheilya/virtari-ui/virtari-license#cli-v0.2.0",
         "itstheilya/virtari-ui/virtari-utilities#cli-v0.2.0",
         "itstheilya/virtari-ui/visually-hidden#cli-v0.2.0",
+        "itstheilya/virtari-ui/wave#cli-v0.2.0",
         "itstheilya/virtari-ui/yoopta-editor#cli-v0.2.0"
       ]
     }
