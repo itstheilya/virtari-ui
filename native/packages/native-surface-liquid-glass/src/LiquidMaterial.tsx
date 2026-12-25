@@ -18,11 +18,11 @@ export const LIQUID_OPTICS = {
    * Share of the surface color in the system's `regular` glass. Large glass keeps its scheme and Apple
    * holds its tone, so it takes the least. A small control flips with what is behind it, and takes more.
    */
-  system: { control: 0.35, card: 0.2, pane: 0.3 },
+  system: { control: 0.35, card: 0.2, pane: 0.3, notice: 0.36, sheet: 0.4 },
   /** `BlurView` intensity before iOS 26: 100 is a radius of about 30 points. */
-  blur: { control: 20, card: 40, pane: 55 },
+  blur: { control: 20, card: 40, pane: 40, notice: 47, sheet: 60 },
   /** The web's backdrop: blur in pixels, saturation, and the tint over the toned backdrop. */
-  web: { control: { blur: 6, saturate: 2, tint: 0.14 }, card: { blur: 16, saturate: 1.8, tint: 0.2 }, pane: { blur: 20, saturate: 1.8, tint: 0.6 } },
+  web: { control: { blur: 6, saturate: 2, tint: 0.14 }, card: { blur: 16, saturate: 1.8, tint: 0.2 }, pane: { blur: 12, saturate: 1.8, tint: 0.62 }, notice: { blur: 14, saturate: 1.8, tint: 0.7 }, sheet: { blur: 18, saturate: 1.8, tint: 0.74 } },
   /** Presses what is behind the glass towards the theme's own lightness (`--_vds-liquid-tone`). */
   tone: { light: "contrast(0.22) brightness(1.7)", dark: "contrast(0.35) brightness(0.3)" },
   /** Rim light (`--_vds-rim-light`). */

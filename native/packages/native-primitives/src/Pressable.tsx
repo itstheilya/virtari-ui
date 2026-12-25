@@ -49,6 +49,9 @@ export interface PressableProps extends Omit<RNPressableProps, "style" | "childr
   ref?: Ref<ViewRef>;
 }
 
+/* React Native holds the press back itself: a touch a scroll view takes within the delay never shows, and a shorter tap shows as it ends. A mouse is not held back. */
+const TOUCH_DELAY = Platform.OS === "web" ? undefined : LIQUID_PRESS.touchDelay;
+
 /** What the moving kind adds to the still one. */
 interface Liquid {
   style: StyleProp<ViewStyle>;
@@ -131,7 +134,7 @@ function LiquidPressable(props: PressableProps) {
   };
   return (
     <PressContentProvider value={moving.shape}>
-      <StillPressable {...props} ref={hostRef} liquid={liquid} />
+      <StillPressable unstable_pressDelay={TOUCH_DELAY} {...props} ref={hostRef} liquid={liquid} />
     </PressContentProvider>
   );
 }

@@ -44,6 +44,14 @@ test.each([["surface", "card"], ["navigation", "control"], ["overlay", "pane"]] 
   expect(StyleSheet.flatten(screen.getByTestId("glass").props.style).borderWidth).toBeUndefined();
 });
 
+test("a dialog and a toast say which piece they are, and cover more than a menu", async () => {
+  const { system } = LIQUID_OPTICS;
+  await render(<Surface role="overlay" piece="sheet" testID="glass" />, { surfaceStyle: liquidGlass });
+  expect(glassOf("glass").props.tintColor).toBe(glassTint(theme.surface.overlay.fill, system.sheet));
+  expect(system.pane).toBeLessThan(system.notice);
+  expect(system.notice).toBeLessThan(system.sheet);
+});
+
 test("a dye goes into the tint of the system's glass, not over it", async () => {
   await render(<ControlGlass radius={12} dye="rgba(119, 34, 242, 0.3)" interactive />, { surfaceStyle: liquidGlass });
   expect(hosts("ExpoGlassEffect")).toBe(1);

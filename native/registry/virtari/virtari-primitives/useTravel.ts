@@ -75,7 +75,7 @@ export interface Travel {
   dragging: SharedValue<boolean>;
   /**
    * 0 at rest, toward 1 while the selection is held, dragged or on its way after a press, and back to 0 as it lands.
-   * It overshoots a little, and stays 0 with reduced motion.
+   * It overshoots a little, and stays 0 with reduced motion and where the selection takes no lens.
    */
   lift: SharedValue<number>;
   /** The item whose label reads as the selected one in place of `value`: the one under a dragged or lifted selection. Null at rest. */
@@ -113,7 +113,7 @@ export function useTravel({ value, onSelect, orientation = "horizontal", draggab
   const coast = useSharedValue(0);
   const active = useSharedValue<string | null>(value);
   const from = useSharedValue(0);
-  const start = useSharedValue({ x: 0, y: 0 });
+  const start = useSharedValue<{ x: number; y: number; id?: number }>({ x: 0, y: 0 });
   /** A finger landed on the selection. On web a failed gesture still reports moves. */
   const held = useSharedValue(false);
   /** Set when the selection is placed rather than moved, so the jump is not read as speed. */
@@ -130,7 +130,8 @@ export function useTravel({ value, onSelect, orientation = "horizontal", draggab
   const clock = useSharedValue(0);
 
   const lift = useDerivedValue<number>(() => {
-    if (reduced) return 0;
+    // Nothing reads it without a lens, so no spring runs for it there.
+    if (!lensed) return 0;
     if (held.value || dragging.value || going.value) return withSpring(1, SPRINGS.press);
     const left = hang - (performance.now() - upAt.value);
     return left > 0 ? withDelay(left, withSpring(0, SPRINGS.press)) : withSpring(0, SPRINGS.press);
@@ -154,7 +155,8 @@ export function useTravel({ value, onSelect, orientation = "horizontal", draggab
   const settle = useCallback((animate: boolean) => {
     const item = value === null ? undefined : boxes.current.get(value);
     active.value = value;
-    if (!item || !(item.w > 0 && item.h > 0)) { shown.value = false; return; }
+    // With nothing to land on it is not on its way either, or the lens would stay up.
+    if (!item || !(item.w > 0 && item.h > 0)) { shown.value = going.value = false; under.value = null; return; }
     const move = animate && shown.value && !reduced;
     placed.value = !move;
     if (!move) flex.value = lean.value = 0;
@@ -268,6 +270,8 @@ export function useTravel({ value, onSelect, orientation = "horizontal", draggab
     manualActivation: true,
     onTouchesDown: (event) => {
       "worklet";
+      // One finger holds the selection. Another one landing must not move where the drag is measured from.
+      if (event.numberOfTouches > 1) return;
       const touch = event.changedTouches[0];
       const item = items.value.find((entry) => entry.value === active.value);
       const grab = item?.hit;
@@ -280,7 +284,7 @@ export function useTravel({ value, onSelect, orientation = "horizontal", draggab
         // Rested on another item, the lens comes over to it. A finger that moves on first may be scrolling.
         const other = items.value.find((entry) => !entry.disabled && inside(entry.hit, touch.x, touch.y, 0));
         if (other) {
-          start.value = { x: touch.x, y: touch.y };
+          start.value = { x: touch.x, y: touch.y, id: touch.id };
           waiting.value = other.value;
           clock.value = 0;
           clock.value = withTiming(1, { duration: HOLD }, (finished) => { "worklet"; if (finished) comeOver(); });
@@ -294,14 +298,14 @@ export function useTravel({ value, onSelect, orientation = "horizontal", draggab
         return;
       }
       held.value = true;
-      start.value = { x: touch.x, y: touch.y };
+      start.value = { x: touch.x, y: touch.y, id: touch.id };
       // From where it is, so one picked up on its way does not jump.
       from.value = shown.value ? (vertical ? y.value : x.value) : vertical ? item.y + item.h / 2 : item.x + item.w / 2;
       if (!reduced && !lensed) rise.value = springTo(grow, "press");
     },
     onTouchesMove: (event) => {
       "worklet";
-      const touch = event.changedTouches[0];
+      const touch = event.changedTouches.find((entry) => entry.id === start.value.id);
       if (!touch || dragging.value) return;
       const along = Math.abs(vertical ? touch.y - start.value.y : touch.x - start.value.x);
       const across = Math.abs(vertical ? touch.x - start.value.x : touch.y - start.value.y);

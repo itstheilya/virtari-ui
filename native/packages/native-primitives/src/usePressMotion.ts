@@ -14,6 +14,8 @@ export const LIQUID_PRESS = {
   /** Glass swells under a press, by `swellMax` a side at most. */
   swell: 1.08,
   swellMax: 6,
+  /** A touch shows its press after this long, so a scroll that begins on a control does not light it. */
+  touchDelay: 40,
   /** A press stays visible at least this long, however short the tap. */
   minPress: 130,
   /** A pulse swells width and height on their own springs, so they settle out of phase like a drop. */
@@ -36,6 +38,8 @@ export const LIQUID_PRESS = {
   resistance: 0.55,
   follow: 0.18,
   followPerPx: 5e-4,
+  /** Let go, it swings back in half a second. */
+  release: { omega: (2 * Math.PI) / 0.5, zeta: 0.58 },
   stretch: 0.5,
   smallStretchMax: 0.2,
   stretchMax: 0.12,
@@ -166,8 +170,8 @@ export function usePressMotion({ to = 1, swell = false, pull = false, reduced = 
       const shown = Date.now() - downAt.current;
       held.current = null;
       if (pulled) {
-        tx.value = springTo(0, "gel", still);
-        ty.value = springTo(0, "gel", still);
+        tx.value = springBy(0, LIQUID_PRESS.release.omega, LIQUID_PRESS.release.zeta, still);
+        ty.value = springBy(0, LIQUID_PRESS.release.omega, LIQUID_PRESS.release.zeta, still);
       }
       if (!glass && goal === 1) return;
       const wait = still ? 0 : Math.max(0, LIQUID_PRESS.minPress - shown);

@@ -12,9 +12,13 @@
     "typecheck": "tsc --noEmit -p ../../tsconfig.json"
   },
   "dependencies": {
+    "@expo-google-fonts/geist": "^0.4.2",
+    "@expo-google-fonts/geist-mono": "^0.4.3",
+    "@expo-google-fonts/vazirmatn": "^0.4.1",
     "@expo/metro-runtime": "~58.0.19",
     "@internationalized/date": "^3.12.0",
     "@tabler/icons-react-native": "^3.62.0",
+    "@virtari-packages/native-fonts": "workspace:*",
     "@virtari-packages/native-surface-liquid-glass": "workspace:*",
     "d3-hierarchy": "^3.1.2",
     "d3-sankey": "^0.12.3",

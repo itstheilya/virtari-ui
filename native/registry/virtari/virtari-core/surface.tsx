@@ -1,6 +1,6 @@
-import { createContext, useContext, useMemo, type ReactNode, type Ref } from "react";
+import { createContext, useContext, type ReactNode, type Ref } from "react";
 import { StyleSheet, View, type ViewProps, type ViewStyle } from "react-native";
-import { createTheme, mergeColors, type SurfaceRole, type Theme } from "../tokens";
+import { createTheme, mergeColors, type GlassPiece, type SurfaceRole, type Theme } from "../tokens";
 import type { ViewRef } from "../utils";
 import { EnvironmentContext, useEnvironment, type Environment } from "./theme";
 
@@ -16,6 +16,8 @@ export interface SurfaceProps extends Omit<ViewProps, "role" | "ref"> {
   flat?: boolean;
   /** Lets the system glass react to touch, where it can. */
   interactive?: boolean;
+  /** Which piece of glass it is, in a mode that tells them apart. Default: from `role`, where an overlay is a `pane`. */
+  piece?: GlassPiece;
   children?: ReactNode;
   ref?: Ref<ViewRef>;
 }
@@ -28,19 +30,25 @@ export const cornerStyle = (radius: NonNullable<SurfaceProps["radius"]>): ViewSt
 export const GLASS_MUTED_INK = 0.88;
 const HEX = /^#[\da-f]{6}$/i;
 
+/** One inked theme per environment, however many controls and surfaces ask for it. */
+const inked = new WeakMap<Environment, Environment>();
+
 /** On liquid glass every muted role moves close to the text color. Hierarchy there comes from size and weight. */
 function useInk(environment: Environment, on: boolean): Environment {
-  return useMemo(() => {
-    if (!on) return environment;
+  if (!on) return environment;
+  let made = inked.get(environment);
+  if (!made) {
     const { text } = environment.theme.color;
     const muted = HEX.test(text) ? `${text}${Math.round(GLASS_MUTED_INK * 255).toString(16)}` : text;
     const options = { ...environment.options, colors: mergeColors(environment.options.colors, { textMuted: muted, textSubtle: muted, textPlaceholder: muted, iconMuted: muted, iconSubtle: muted }) };
-    return { ...environment, options, theme: createTheme(options) };
-  }, [environment, on]);
+    made = { ...environment, options, theme: createTheme(options) };
+    inked.set(environment, made);
+  }
+  return made;
 }
 
 /** A panel, bar or overlay that follows the theme's surface style. */
-export function Surface({ role = "surface", radius = 0, flat = false, interactive, style, children, ref, ...props }: SurfaceProps) {
+export function Surface({ role = "surface", radius = 0, flat = false, interactive, piece = role === "surface" ? "card" : role === "navigation" ? "control" : "pane", style, children, ref, ...props }: SurfaceProps) {
   const environment = useEnvironment();
   const { theme } = environment;
   // The mode brings what draws its blur. A mode without one, and tonal, are painted solid.
@@ -69,7 +77,7 @@ export function Surface({ role = "surface", radius = 0, flat = false, interactiv
       {glass && material.kind !== "solid" ? (
         <Glass
           kind={material.kind}
-          piece={role === "surface" ? "card" : role === "navigation" ? "control" : "pane"}
+          piece={piece}
           dark={theme.isDark}
           radius={typeof radius === "number" ? radius : Math.max(...radius)}
           tint={material.fill}

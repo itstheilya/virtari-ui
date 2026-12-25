@@ -62,6 +62,8 @@ class GlassLayer(private val host: View) {
   private var changed = true
 
   private var piece = CARD
+  private var paneCover = GlassCover.PANE
+  private var paneBlur = GlassCover.PANE_BLUR
   private var dark = false
   private var radius = 0f
   private var corners: FloatArray? = null
@@ -92,7 +94,12 @@ class GlassLayer(private val host: View) {
   private val leave = Runnable { leaving = false; aim(0f, false) }
   private val tick = Choreographer.FrameCallback { now -> step(now) }
 
-  fun setPiece(value: String?) = set { piece = when (value) { "control" -> CONTROL; "pane" -> PANE; "lens" -> LENS; else -> CARD } }
+  fun setPiece(value: String?) = set {
+    piece = when (value) { "control" -> CONTROL; "pane", "notice", "sheet" -> PANE; "lens" -> LENS; else -> CARD }
+    // A menu, a toast and a dialog are one glass, each covering more than the one before.
+    paneCover = when (value) { "sheet" -> GlassCover.SHEET; "notice" -> GlassCover.NOTICE; else -> GlassCover.PANE }
+    paneBlur = when (value) { "sheet" -> GlassCover.SHEET_BLUR; "notice" -> GlassCover.NOTICE_BLUR; else -> GlassCover.PANE_BLUR }
+  }
   fun setDark(value: Boolean) = set { dark = value }
   fun setRadius(value: Float) = set { radius = value }
   /** Top left, top right, bottom right, bottom left, in dp. Null: `radius` in all four. */
@@ -269,7 +276,7 @@ class GlassLayer(private val host: View) {
     if (node.setPosition((-padX).toInt(), (-padTop).toInt(), (w + padX).toInt(), (h + padBottom).toInt())) recorded = false
     region.set(node.left.toFloat(), node.top.toFloat(), node.right.toFloat(), node.bottom.toFloat())
     val blur = (if (frost >= 0f) frost else when (piece) {
-      PANE -> PANE_FROST
+      PANE -> paneBlur
       CONTROL -> GlassCover.CONTROL_TEXT_BLUR * frosted
       CARD -> GlassCover.CARD_TEXT_BLUR * frosted
       else -> 0f
@@ -359,7 +366,7 @@ class GlassLayer(private val host: View) {
     val o = frosted
     val cover = when (piece) {
       CONTROL -> GlassCover.CONTROL + (GlassCover.CONTROL_TEXT - GlassCover.CONTROL) * o
-      PANE -> GlassCover.PANE
+      PANE -> paneCover
       LENS -> 0f
       else -> GlassCover.CARD + (GlassCover.CARD_TEXT - GlassCover.CARD) * o
     }
@@ -414,7 +421,6 @@ class GlassLayer(private val host: View) {
     /** Below this lift a lens draws nothing at all. */
     const val HIDDEN = 0.002f
     const val LENS_SIDE = 24f
-    const val PANE_FROST = 10.25f
     const val UNIT_TALLEST = 64f
     const val BEZEL_WIDEST = 36f
     // GLOW in the kit's engine.

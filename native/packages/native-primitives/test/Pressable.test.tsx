@@ -1,5 +1,5 @@
 import { View } from "react-native";
-import { fireEvent, render, screen } from "@virtari-packages/native-test";
+import { act, fireEvent, render, screen } from "@virtari-packages/native-test";
 import { Pressable } from "../src";
 
 const layout = (width: number, height: number) => ({ nativeEvent: { layout: { x: 0, y: 0, width, height } } });
@@ -68,4 +68,22 @@ test("`under` is drawn first, beneath the light and the content", async () => {
   expect(children[0]).toBe("under");
   expect(children[children.length - 1]).toBe("content");
   expect(children).toHaveLength(3);
+});
+
+test("a touch on a control that moves shows after 40 ms, and one a scroll view takes before that never shows", async () => {
+  jest.useFakeTimers();
+  try {
+    const onPressIn = jest.fn(), onStill = jest.fn();
+    await render(<><Pressable testID="moves" scale="control" onPressIn={onPressIn}><View /></Pressable><Pressable testID="still" onPressIn={onStill}><View /></Pressable></>);
+    const event = { nativeEvent: { pageX: 5, pageY: 5, locationX: 5, locationY: 5, touches: [], changedTouches: [], timestamp: 0 }, currentTarget: 1, persist() {} };
+    const host = (id: string) => screen.getByTestId(id).props as Record<string, (event: unknown) => void>;
+    await act(async () => { host("still").onResponderGrant!(event); });
+    expect(onStill).toHaveBeenCalledTimes(1);
+    await act(async () => { host("moves").onResponderGrant!(event); jest.advanceTimersByTime(30); });
+    expect(onPressIn).not.toHaveBeenCalled();
+    await act(async () => { host("moves").onResponderTerminate!(event); jest.advanceTimersByTime(300); });
+    expect(onPressIn).not.toHaveBeenCalled();
+    await act(async () => { host("moves").onResponderGrant!(event); jest.advanceTimersByTime(45); });
+    expect(onPressIn).toHaveBeenCalledTimes(1);
+  } finally { jest.useRealTimers(); }
 });

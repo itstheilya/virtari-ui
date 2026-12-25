@@ -1,5 +1,5 @@
 import { StyleSheet, View } from "react-native";
-import { makeMutable } from "react-native-reanimated";
+import { getAnimatedStyle, makeMutable } from "react-native-reanimated";
 import { act, render, screen } from "@virtari-packages/native-test";
 import { LiquidLens } from "../src";
 
@@ -18,28 +18,36 @@ const track = (lift: { value: number }, dark = false) => <View testID="track"><L
 beforeEach(() => { jest.useFakeTimers(); });
 afterEach(() => { jest.useRealTimers(); });
 
+/** The system's glass alone, without the drawn drop that stands in for it. */
+const glasses = () => drawn().filter((node) => /ExpoGlassEffect/.test(node.type));
+
 test("the system's lens is not there at rest, is made as clear glass when it lifts, and is taken out again", async () => {
   const lift = makeMutable(0);
+  const standIn = () => (getAnimatedStyle as unknown as (node: unknown) => { opacity: number })(screen.getByTestId("track").children[0]).opacity;
   await render(track(lift));
-  expect(drawn()).toEqual([]);
+  expect(glasses()).toEqual([]);
+  expect(standIn()).toBe(0);
 
   await act(async () => { lift.value = 0.5; jest.advanceTimersByTime(50); });
   // It is mounted without its effect, so that the system can animate the effect in.
-  expect(drawn()[0]!.props.glassEffectStyle).toMatchObject({ style: "none" });
+  expect(glasses()[0]!.props.glassEffectStyle).toMatchObject({ style: "none" });
+  // Until then the drawn drop is seen in its place, so the selection is never gone.
+  expect(standIn()).toBeGreaterThan(0.3);
   await act(async () => { jest.advanceTimersByTime(50); });
-  expect(drawn()).toHaveLength(1);
-  const glass = drawn()[0]!;
+  expect(glasses()).toHaveLength(1);
+  const glass = glasses()[0]!;
   expect(glass.type).toMatch(/ExpoGlassEffect/);
   expect(glass.props).toMatchObject({ glassEffectStyle: { style: "clear", animate: true }, isInteractive: true, colorScheme: "light", pointerEvents: "none", importantForAccessibility: "no-hide-descendants" });
   // Its opacity is never touched, and nothing clips its rim.
   expect(flat(glass.props.style)).toMatchObject({ borderRadius: 18, overflow: "visible" });
   expect(flat(glass.props.style)).not.toHaveProperty("opacity");
 
-  await act(async () => { lift.value = 1; jest.advanceTimersByTime(50); });
-  expect(drawn()).toHaveLength(1);
+  await act(async () => { lift.value = 1; jest.advanceTimersByTime(300); });
+  expect(standIn()).toBe(0);
+  expect(glasses()).toHaveLength(1);
 
   await act(async () => { lift.value = 0; jest.advanceTimersByTime(20); });
-  expect(drawn()[0]!.props.glassEffectStyle).toMatchObject({ style: "none", animate: true });
+  expect(glasses()[0]!.props.glassEffectStyle).toMatchObject({ style: "none", animate: true });
   await act(async () => { jest.advanceTimersByTime(400); });
-  expect(drawn()).toEqual([]);
+  expect(glasses()).toEqual([]);
 });

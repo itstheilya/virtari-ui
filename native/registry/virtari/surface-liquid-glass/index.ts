@@ -56,4 +56,4 @@ export const liquidGlass: SurfaceMode = {
 
 export { LIQUID_OPTICS, LiquidMaterial, hasSystemGlass, liquidRim } from "./LiquidMaterial";
 export { LiquidLens } from "./LiquidLens";
-export { ANDROID_GLASS_OVER_TEXT, androidGlass, type AndroidGlassKind } from "./AndroidGlass";
+export { ANDROID_GLASS_FROST, ANDROID_GLASS_OVER_TEXT, androidGlass, type AndroidGlassKind } from "./AndroidGlass";

@@ -174,6 +174,7 @@ Set `surfaceStyle` once on the provider, never as a string. A glass mode brings 
 - `virtari-native-file-upload`: File picking with limits, validation messages and a list with thumbnails, progress, retry and remove.
 - `virtari-native-flag`: Country and region flags at one size and shape. They use the device's own flag emoji, so more than 250 flags add almost nothing to the app.
 - `virtari-native-flow`: A node canvas that pans and pinches, with nodes a finger can drag, SVG edges, handles, controls, a mini map, a layered layout helper and persistence.
+- `virtari-native-fonts`: The Virtari typefaces for React Native: Geist, Geist Mono, Vazirmatn for Persian and Readex Pro for Arabic, chosen by language and loaded with expo-font.
 - `virtari-native-form`: Form scope with next-field and submit behaviour, a keyboard-safe scroller, plus FormField, FormItem, FormLabel, FormControl, FormDescription and FormMessage.
 - `virtari-native-header`: App bar with rows for actions, titles and filters, a large title that collapses on scroll, and rows that hide or stay.
 - `virtari-native-icons`: Icon wrapper that takes any Tabler icon and follows the control it sits in.
@@ -206,7 +207,7 @@ Set `surfaceStyle` once on the provider, never as a string. A glass mode brings 
 - `virtari-native-surface-bordered`: The bordered surface mode for Virtari Native: surfaces separate by a line.
 - `virtari-native-surface-elevated`: The elevated surface mode for Virtari Native: surfaces separate by a shadow.
 - `virtari-native-surface-glass`: The glass surface mode for Virtari Native: surfaces separate by a blurred backdrop, drawn with expo-blur.
-- `virtari-native-surface-liquid-glass`: The liquid glass surface mode for Virtari Native: the system's Liquid Glass on iOS 26, and the blur of the glass mode elsewhere.
+- `virtari-native-surface-liquid-glass`: The liquid glass surface mode for Virtari Native: clear glass with a lit rim on cards, bars, overlays and controls. The system's Liquid Glass on iOS 26, a thin blur before it, a lens on Android and a toned backdrop on the web.
 - `virtari-native-switch`: An on or off setting that takes effect at once, tapped or dragged.
 - `virtari-native-table`: Table parts for small, hand-written tables, with measured columns, sideways scrolling, pinned columns, density, striping and selected rows.
 - `virtari-native-tabs`: Tabs with nine looks, an indicator that travels on a spring and can be dragged, a list that scrolls, and panels that swipe.

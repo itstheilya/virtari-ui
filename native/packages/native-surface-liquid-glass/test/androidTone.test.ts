@@ -3,7 +3,7 @@ import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { createTheme } from "@virtari-packages/native-core";
 import { liquidGlass } from "../src";
-import { ANDROID_GLASS_COVER, ANDROID_GLASS_OVER_TEXT, GLASS_TONE, glassOver, glassTone, glassUnderBlur } from "../src/AndroidGlass";
+import { ANDROID_GLASS_COVER, ANDROID_GLASS_FROST, ANDROID_GLASS_OVER_TEXT, GLASS_TONE, glassOver, glassTone, glassUnderBlur } from "../src/AndroidGlass";
 
 type Rgb = [number, number, number];
 const rgb = (color: string): Rgb => {
@@ -29,7 +29,7 @@ const next = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
 for (let i = 0; i < 2000; i++) backdrops.push([next(), next(), next()]);
 
 const schemes = ["light", "dark"] as const;
-const pieces = ["control", "card", "pane"] as const;
+const pieces = ["control", "card", "pane", "notice", "sheet"] as const;
 const dyes: (readonly [number, number, number, number] | undefined)[] = [undefined, [119 / 255, 34 / 255, 242 / 255, 0.3], [0, 0, 0, 0.12], [1, 1, 1, 0.12]];
 
 describe.each(schemes)("%s glass", (scheme) => {
@@ -82,7 +82,8 @@ test("the lens is given the same numbers", () => {
     gamma: constant("GAMMA"), lightFloor: constant("LIGHT_FLOOR"), darkCeiling: constant("DARK_CEILING"), lightKnee: constant("LIGHT_KNEE"), darkKnee: constant("DARK_KNEE"),
     blurLight: constant("COVER_LIGHT"), blurDark: constant("COVER_DARK"),
   }).toEqual(GLASS_TONE);
-  expect({ control: constant("CONTROL"), card: constant("CARD"), pane: constant("PANE") }).toEqual(ANDROID_GLASS_COVER);
+  expect({ control: constant("CONTROL"), card: constant("CARD"), pane: constant("PANE"), notice: constant("NOTICE"), sheet: constant("SHEET") }).toEqual(ANDROID_GLASS_COVER);
+  expect({ pane: constant("PANE_BLUR"), notice: constant("NOTICE_BLUR"), sheet: constant("SHEET_BLUR") }).toEqual(ANDROID_GLASS_FROST);
   expect({
     control: { cover: constant("CONTROL_TEXT"), blur: constant("CONTROL_TEXT_BLUR") },
     card: { cover: constant("CARD_TEXT"), blur: constant("CARD_TEXT_BLUR") },

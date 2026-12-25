@@ -127,6 +127,7 @@ Repository-generated reference for the current Virtari packages. Read individual
 - [@virtari-packages/native-file-upload](/ai/skills/virtari-native-file-upload/SKILL.md): File picking with limits, validation messages and a list with thumbnails, progress, retry and remove.
 - [@virtari-packages/native-flag](/ai/skills/virtari-native-flag/SKILL.md): Country and region flags at one size and shape. They use the device's own flag emoji, so more than 250 flags add almost nothing to the app.
 - [@virtari-packages/native-flow](/ai/skills/virtari-native-flow/SKILL.md): A node canvas that pans and pinches, with nodes a finger can drag, SVG edges, handles, controls, a mini map, a layered layout helper and persistence.
+- [@virtari-packages/native-fonts](/ai/skills/virtari-native-fonts/SKILL.md): The Virtari typefaces for React Native: Geist, Geist Mono, Vazirmatn for Persian and Readex Pro for Arabic, chosen by language and loaded with expo-font.
 - [@virtari-packages/native-form](/ai/skills/virtari-native-form/SKILL.md): Form scope with next-field and submit behaviour, a keyboard-safe scroller, plus FormField, FormItem, FormLabel, FormControl, FormDescription and FormMessage.
 - [@virtari-packages/native-header](/ai/skills/virtari-native-header/SKILL.md): App bar with rows for actions, titles and filters, a large title that collapses on scroll, and rows that hide or stay.
 - [@virtari-packages/native-icons](/ai/skills/virtari-native-icons/SKILL.md): Icon wrapper that takes any Tabler icon and follows the control it sits in.
@@ -159,7 +160,7 @@ Repository-generated reference for the current Virtari packages. Read individual
 - [@virtari-packages/native-surface-bordered](/ai/skills/virtari-native-surface-bordered/SKILL.md): The bordered surface mode for Virtari Native: surfaces separate by a line.
 - [@virtari-packages/native-surface-elevated](/ai/skills/virtari-native-surface-elevated/SKILL.md): The elevated surface mode for Virtari Native: surfaces separate by a shadow.
 - [@virtari-packages/native-surface-glass](/ai/skills/virtari-native-surface-glass/SKILL.md): The glass surface mode for Virtari Native: surfaces separate by a blurred backdrop, drawn with expo-blur.
-- [@virtari-packages/native-surface-liquid-glass](/ai/skills/virtari-native-surface-liquid-glass/SKILL.md): The liquid glass surface mode for Virtari Native: the system's Liquid Glass on iOS 26, and the blur of the glass mode elsewhere.
+- [@virtari-packages/native-surface-liquid-glass](/ai/skills/virtari-native-surface-liquid-glass/SKILL.md): The liquid glass surface mode for Virtari Native: clear glass with a lit rim on cards, bars, overlays and controls. The system's Liquid Glass on iOS 26, a thin blur before it, a lens on Android and a toned backdrop on the web.
 - [@virtari-packages/native-switch](/ai/skills/virtari-native-switch/SKILL.md): An on or off setting that takes effect at once, tapped or dragged.
 - [@virtari-packages/native-table](/ai/skills/virtari-native-table/SKILL.md): Table parts for small, hand-written tables, with measured columns, sideways scrolling, pinned columns, density, striping and selected rows.
 - [@virtari-packages/native-tabs](/ai/skills/virtari-native-tabs/SKILL.md): Tabs with nine looks, an indicator that travels on a spring and can be dragged, a list that scrolls, and panels that swipe.

@@ -120,3 +120,19 @@ test("a pull stretches the body along its way and thins it across, within the li
   // Before it is measured nothing divides by zero.
   expect(pressPose(0.96, 1, 1, 4, 4, 0, 0)).toEqual({ sx: 0.96, sy: 0.96 });
 });
+
+test("a pulled control swings back on the web's spring: half a second, damped 0.58", async () => {
+  expect(LIQUID_PRESS.release.omega).toBeCloseTo(12.57, 2);
+  expect(LIQUID_PRESS.release.zeta).toBe(0.58);
+  await render(<Body pull />);
+  motion.measure(60, 44);
+  motion.down(at(30, 20), box(0, 0, 60, 44));
+  motion.move(at(5000, 20));
+  await settle();
+  const pulled = motion.shape.tx.value;
+  motion.up();
+  // A quarter of its period in: about half way back. The faster token spring would be nearly home.
+  await settle(125);
+  expect(motion.shape.tx.value / pulled).toBeGreaterThan(0.35);
+  expect(motion.shape.tx.value / pulled).toBeLessThan(0.75);
+});

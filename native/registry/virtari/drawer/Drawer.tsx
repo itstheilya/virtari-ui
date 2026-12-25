@@ -413,7 +413,7 @@ function Panel({ onGone, handleLabel = "Resize", closeLabel = "Close", style, ch
       onLayout={onPanelLayout}
       style={[styles.panel, place, pose, stage]}
     >
-      <Surface role="overlay" radius={corners} style={[along !== null || staged || !vertical ? styles.grow : styles.shrink, floating ? null : EDGE[direction], style]}>
+      <Surface role="overlay" piece="sheet" radius={corners} style={[along !== null || staged || !vertical ? styles.grow : styles.shrink, floating ? null : EDGE[direction], style]}>
         <View style={[styles.grow, floating ? { borderRadius: radius - 1 } : { borderTopStartRadius: corner(corners, 0), borderTopEndRadius: corner(corners, 1), borderBottomEndRadius: corner(corners, 2), borderBottomStartRadius: corner(corners, 3) }, { overflow: "hidden", paddingStart: rtl ? right : left, paddingEnd: rtl ? left : right }]}>
           {inside && direction === "bottom" ? handle : null}
           <ModalContext.Provider value={context}>

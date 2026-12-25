@@ -33,8 +33,8 @@ describe("liquid glass", () => {
     await render(<>{(["solid", "soft", "outline", "ghost", "link"] as const).map((variant) => <Button key={variant} testID={variant} variant={variant}>{variant}</Button>)}</>, glass);
     const layers = screen.getAllByTestId("glass-control");
     expect(layers).toHaveLength(2);
-    // Soft lays its color in at 35%, outline lays none.
-    expect(layers.map((layer) => layer.props.accessibilityHint)).toEqual([expect.stringMatching(/, 0\.35\)$/), undefined]);
+    // Soft lays its color in at 38%, outline lays none.
+    expect(layers.map((layer) => layer.props.accessibilityHint)).toEqual([expect.stringMatching(/, 0\.38\)$/), undefined]);
     expect(flat("outline").backgroundColor).toBe("transparent");
     expect(flat("soft").backgroundColor).toBe("transparent");
     expect(flat("solid").backgroundColor).not.toBe("transparent");

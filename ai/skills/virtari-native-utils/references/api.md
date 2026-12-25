@@ -21,6 +21,7 @@ React Native packages ship no stylesheet. Styles are objects built from the them
 - `composeHandlers` (export) from `@virtari-packages/native-utils`; source: `native/packages/native-utils/src/hooks.ts`.
 - `SPRINGS` (export) from `@virtari-packages/native-utils`; source: `native/packages/native-utils/src/spring.ts`.
 - `springTo` (export) from `@virtari-packages/native-utils`; source: `native/packages/native-utils/src/spring.ts`.
+- `springBy` (export) from `@virtari-packages/native-utils`; source: `native/packages/native-utils/src/spring.ts`.
 - `fadeTo` (export) from `@virtari-packages/native-utils`; source: `native/packages/native-utils/src/spring.ts`.
 - `rubberBand` (export) from `@virtari-packages/native-utils`; source: `native/packages/native-utils/src/spring.ts`.
 - `ViewRef` (type) from `@virtari-packages/native-utils`; source: `native/packages/native-utils/src/refs.ts`.
@@ -98,6 +99,12 @@ Source: `native/packages/native-utils/src/spring.ts`
 
 ```tsx
 export function springTo(value: number, name: SpringName = "settle", reduced = false, velocity = 0, done?: (finished?: boolean) => void);
+```
+
+Source: `native/packages/native-utils/src/spring.ts`
+
+```tsx
+export function springBy(value: number, omega: number, zeta: number, reduced = false);
 ```
 
 Source: `native/packages/native-utils/src/spring.ts`

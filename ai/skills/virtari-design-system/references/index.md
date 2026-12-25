@@ -144,6 +144,7 @@ These paths are relative to the installed skill bundle root. Load the focused sk
 - `virtari-native-file-upload/SKILL.md` — File picking with limits, validation messages and a list with thumbnails, progress, retry and remove.
 - `virtari-native-flag/SKILL.md` — Country and region flags at one size and shape. They use the device's own flag emoji, so more than 250 flags add almost nothing to the app.
 - `virtari-native-flow/SKILL.md` — A node canvas that pans and pinches, with nodes a finger can drag, SVG edges, handles, controls, a mini map, a layered layout helper and persistence.
+- `virtari-native-fonts/SKILL.md` — The Virtari typefaces for React Native: Geist, Geist Mono, Vazirmatn for Persian and Readex Pro for Arabic, chosen by language and loaded with expo-font.
 - `virtari-native-form/SKILL.md` — Form scope with next-field and submit behaviour, a keyboard-safe scroller, plus FormField, FormItem, FormLabel, FormControl, FormDescription and FormMessage.
 - `virtari-native-header/SKILL.md` — App bar with rows for actions, titles and filters, a large title that collapses on scroll, and rows that hide or stay.
 - `virtari-native-icons/SKILL.md` — Icon wrapper that takes any Tabler icon and follows the control it sits in.
@@ -176,7 +177,7 @@ These paths are relative to the installed skill bundle root. Load the focused sk
 - `virtari-native-surface-bordered/SKILL.md` — The bordered surface mode for Virtari Native: surfaces separate by a line.
 - `virtari-native-surface-elevated/SKILL.md` — The elevated surface mode for Virtari Native: surfaces separate by a shadow.
 - `virtari-native-surface-glass/SKILL.md` — The glass surface mode for Virtari Native: surfaces separate by a blurred backdrop, drawn with expo-blur.
-- `virtari-native-surface-liquid-glass/SKILL.md` — The liquid glass surface mode for Virtari Native: the system's Liquid Glass on iOS 26, and the blur of the glass mode elsewhere.
+- `virtari-native-surface-liquid-glass/SKILL.md` — The liquid glass surface mode for Virtari Native: clear glass with a lit rim on cards, bars, overlays and controls. The system's Liquid Glass on iOS 26, a thin blur before it, a lens on Android and a toned backdrop on the web.
 - `virtari-native-switch/SKILL.md` — An on or off setting that takes effect at once, tapped or dragged.
 - `virtari-native-table/SKILL.md` — Table parts for small, hand-written tables, with measured columns, sideways scrolling, pinned columns, density, striping and selected rows.
 - `virtari-native-tabs/SKILL.md` — Tabs with nine looks, an indicator that travels on a spring and can be dragged, a list that scrolls, and panels that swipe.
@@ -214,7 +215,7 @@ These paths are relative to the installed skill bundle root. Load the focused sk
 - `virtari-foundation-native-theme-colors/SKILL.md` — The provider, the semantic color roles in three schemes, and how to rebrand.
 - `virtari-foundation-native-surfaces-glass/SKILL.md` — The five surface modes, the Surface component, glass on each platform, shadows and layers.
 - `virtari-foundation-native-spacing-size/SKILL.md` — Relationship spacing, the space scale, the touch control ramp, radius roles and width roles.
-- `virtari-foundation-native-type/SKILL.md` — Text and Heading steps, theme.type(), custom fonts and joined scripts.
+- `virtari-foundation-native-type/SKILL.md` — Text and Heading steps, theme.type(), the Virtari typefaces, custom fonts and joined scripts.
 - `virtari-foundation-native-motion/SKILL.md` — The named springs, fades, reduced motion and gestures.
 - `virtari-foundation-native-layout/SKILL.md` — Screens that neither overlap nor clip on any phone, with the keyboard open and text enlarged.
 - `virtari-foundation-native-accessibility/SKILL.md` — Names, roles, states, targets, text scaling and mirrored layout.

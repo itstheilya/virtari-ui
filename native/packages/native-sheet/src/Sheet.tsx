@@ -185,7 +185,7 @@ export function Sheet({
               accessibilityLabel={name}
               {...(Platform.OS === "web" ? { "aria-modal": true } : null)}
             >
-              <Surface role="overlay" radius={rises ? [radius, radius, 0, 0] : radius} style={styles.shrink}>
+              <Surface role="overlay" piece="sheet" radius={rises ? [radius, radius, 0, 0] : radius} style={styles.shrink}>
                 <Animated.View
                   style={[
                     styles.clip,

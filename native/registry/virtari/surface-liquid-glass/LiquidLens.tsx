@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { Platform, StyleSheet } from "react-native";
-import Animated, { useAnimatedReaction, useAnimatedStyle } from "react-native-reanimated";
+import Animated, { useAnimatedReaction, useAnimatedStyle, useSharedValue, withTiming, type SharedValue } from "react-native-reanimated";
 import { scheduleOnRN } from "react-native-worklets";
 import { GlassView } from "expo-glass-effect";
 import type { GlassLens, GlassLensProps } from "../../lib/tokens";
@@ -14,8 +14,12 @@ const MATERIALIZE = 0.2;
  * The system's clear glass. Its opacity is never touched: glass under an opacity below 1 is not drawn.
  * It is mounted when the lift begins, made with the system's own animation, unmade the same way and
  * taken out again. That is two renders a lift and none per frame.
+ * The shape at rest fades sooner than the system makes its glass, so the drawn drop stands in until then:
+ * the selection is never gone between the two.
  */
-function SystemLens({ lift, dark, radius, style }: GlassLensProps) {
+function SystemLens(props: GlassLensProps) {
+  const { lift, dark, radius, style } = props;
+  const glass = useSharedValue(0);
   const [up, setUp] = useState(false), [mounted, setMounted] = useState(false), [made, setMade] = useState(false);
   useAnimatedReaction(() => lift.value > 0.02, (now, before) => { if (now !== before) scheduleOnRN(setUp, now); });
   useEffect(() => {
@@ -29,15 +33,18 @@ function SystemLens({ lift, dark, radius, style }: GlassLensProps) {
     const timer = setTimeout(() => setMounted(false), MATERIALIZE * 1000);
     return () => clearTimeout(timer);
   }, [up]);
-  if (!mounted) return null;
+  useEffect(() => { glass.value = withTiming(made ? 1 : 0, { duration: MATERIALIZE * 1000 }); }, [glass, made]);
   return (
-    <GlassView
+    <>
+    <DrawnLens {...props} glass={glass} />
+    {mounted ? <GlassView
       {...BEHIND}
       glassEffectStyle={{ style: made ? "clear" : "none", animate: true, animationDuration: MATERIALIZE }}
       colorScheme={dark ? "dark" : "light"}
       isInteractive
       style={[style, { borderRadius: radius }, styles.open]}
-    />
+    /> : null}
+    </>
   );
 }
 
@@ -45,8 +52,8 @@ function SystemLens({ lift, dark, radius, style }: GlassLensProps) {
  * A drop without a bend: a lit rim, a red and a blue edge for the split of colours, a glow inside the
  * rim and a soft shadow. Nothing is laid over the middle, so the labels under it keep their contrast.
  */
-function DrawnLens({ lift, dark, radius, style }: GlassLensProps) {
-  const shown = useAnimatedStyle(() => ({ opacity: Math.min(1, Math.max(0, lift.value)) }));
+function DrawnLens({ lift, dark, radius, style, glass }: GlassLensProps & { glass?: SharedValue<number> }) {
+  const shown = useAnimatedStyle(() => ({ opacity: Math.min(1, Math.max(0, lift.value)) * (1 - (glass ? glass.value : 0)) }));
   return <Animated.View {...BEHIND} style={[style, { borderRadius: radius, boxShadow: drop(dark) }, shown]} />;
 }
 

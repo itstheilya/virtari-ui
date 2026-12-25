@@ -27,6 +27,7 @@ React Native package of Virtari Native (snapshot 0.1.0). It mirrors the web pack
 - Item exposes Name, Size, Status, Progress, Retry and Remove for a custom row.
 - FileUpload.List lays the files out in columns once it is wide: as many as fit with at least minColumnWidth (default 320) each, up to columns (default 3). It goes by its own width. columns={1} keeps one column.
 - Adding and removing a file, and the end of an upload, are announced on iOS and Android. FileUpload.Errors is a live region that stays mounted.
+- In liquid glass FileUploadInput is clear glass like the other fields.
 
 ## Known limits and mistakes to avoid
 

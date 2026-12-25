@@ -193,3 +193,34 @@ test("lens: false keeps a selection flat in a mode with a lens", async () => {
   expect(travel.lensed).toBe(false);
   expect(screen.queryByTestId("lens", { includeHiddenElements: true })).toBeNull();
 });
+
+test("a second finger does not move where a drag is measured from", async () => {
+  await mount();
+  await act(async () => { pan.onTouchesDown!(touch(50, 20)); pan.onActivate!({}); pan.onUpdate!({ x: 160, y: 20 }); });
+  await wait(500);
+  const { GestureStateManager } = jest.requireMock("react-native-gesture-handler");
+  GestureStateManager.fail.mockClear();
+  // It lands on another item, then far off the track.
+  await act(async () => { pan.onTouchesDown!({ ...touch(250, 20), numberOfTouches: 2 }); pan.onTouchesDown!({ ...touch(250, 400), numberOfTouches: 2 }); pan.onUpdate!({ x: 160, y: 20 }); });
+  await wait(500);
+  expect(GestureStateManager.fail).not.toHaveBeenCalled();
+  expect(travel.shape.x.value).toBeCloseTo(160, 0);
+  expect(travel.hot).toBe("b");
+});
+
+test("without a lens no spring runs for lift", async () => {
+  await mount({}, { motion: "full", surfaceStyle: tonal });
+  await act(async () => { pan.onTouchesDown!(touch(50, 20)); pan.onActivate!({}); pan.onUpdate!({ x: 160, y: 20 }); });
+  await wait(300);
+  expect(lift()).toBe(0);
+});
+
+test("a selection whose item is gone is not left on its way, so the lens comes down", async () => {
+  const view = await mount();
+  await act(async () => { pan.onTouchesDown!(touch(50, 20)); pan.onActivate!({}); pan.onUpdate!({ x: 160, y: 20 }); });
+  await wait(300);
+  await act(async () => { pan.onDeactivate!({ velocityX: 0, velocityY: 0 }); pan.onFinalize!({ x: 160, y: 20, canceled: true }); travel.removeItem("a"); });
+  await view.rerender(<Row value="gone" />);
+  await wait(1500);
+  expect(lift()).toBeCloseTo(0, 2);
+});

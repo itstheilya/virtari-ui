@@ -29,7 +29,13 @@ internal object GlassTone {
 internal object GlassCover {
   const val CONTROL = 0.14f
   const val CARD = 0.2f
-  const val PANE = 0.6f
+  const val PANE = 0.62f
+  const val NOTICE = 0.7f
+  const val SHEET = 0.74f
+  // The blur of what lies behind a piece that opens over the page (a gaussian deviation in dp).
+  const val PANE_BLUR = 12f
+  const val NOTICE_BLUR = 14f
+  const val SHEET_BLUR = 18f
   // Clear glass over text: the share it takes, and the blur of what lies behind (a gaussian deviation in dp).
   const val CONTROL_TEXT = 0.55f
   const val CONTROL_TEXT_BLUR = 5f
