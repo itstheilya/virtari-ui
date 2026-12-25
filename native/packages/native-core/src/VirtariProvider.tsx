@@ -4,6 +4,7 @@ import { GestureHandlerRootView } from "react-native-gesture-handler";
 import { SafeAreaProvider, initialWindowMetrics } from "react-native-safe-area-context";
 import { createTheme, type ThemeOptions } from "@virtari-packages/native-tokens";
 import { PortalHost } from "./portal";
+import { useSettled } from "./settled";
 import { EnvironmentContext, directionProps, type Direction, type Environment } from "./theme";
 
 export interface VirtariProviderProps extends Omit<ThemeOptions, "scheme" | "highContrast" | "reduceTransparency"> {
@@ -45,10 +46,11 @@ export function VirtariProvider({ theme: wanted = "system", dir, motion = "syste
   const direction: Direction = dir ?? (I18nManager.isRTL ? "rtl" : "ltr");
   const reducedMotion = motion === "reduced" || (motion === "system" && systemReduced);
 
-  const environment = useMemo<Environment>(() => {
+  const made = useMemo<Environment>(() => {
     const options: ThemeOptions = { scheme, radius, surfaceStyle, density, colors, fonts, highContrast, reduceTransparency };
     return { options, theme: createTheme(options), direction, reducedMotion };
   }, [scheme, radius, surfaceStyle, density, colors, fonts, highContrast, reduceTransparency, direction, reducedMotion]);
+  const environment = useSettled(made);
 
   return (
     <GestureHandlerRootView style={styles.fill}>

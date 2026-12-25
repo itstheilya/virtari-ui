@@ -1110,6 +1110,11 @@
           "target": "~/src/virtari/lib/core/portal.tsx"
         },
         {
+          "path": "registry/virtari/virtari-core/settled.ts",
+          "type": "registry:file",
+          "target": "~/src/virtari/lib/core/settled.ts"
+        },
+        {
           "path": "registry/virtari/virtari-core/surface.tsx",
           "type": "registry:file",
           "target": "~/src/virtari/lib/core/surface.tsx"
