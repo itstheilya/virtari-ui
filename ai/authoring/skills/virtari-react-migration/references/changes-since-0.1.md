@@ -12,11 +12,13 @@ Compared with release 0.1.9. The source of 0.1.0 to 0.1.8 is close enough to 0.1
 | Chart colors 2 to 8 are fixed hues in a new order, and no longer equal success, warning and danger | a chart color that carries a meaning, such as chart 2 for "paid" | `--vds-color-chart-positive`, `--vds-color-chart-negative`, `--vds-color-chart-neutral`, or a status role |
 | Popover and dropdown share one layer: the popover moved from 1600 to 1500 | application layers placed between the two by number | the `--vds-z-*` roles, without arithmetic |
 | Many keyframes were removed, among them those of the dialog, toast, tooltip and check mark | `animation` in application CSS with a Virtari name | the spring and duration tokens with the application's own keyframes |
+| Inter and JetBrains Mono are not loaded or named any more | `Inter` or `JetBrains Mono` in application CSS that counted on Virtari loading them | use `--vds-font-sans` and `--vds-font-mono`, or load the font in the application |
 | A few private component variables were removed: the tabs indicator's transition variables, the tooltip's inline offset, the drawer's opening curve | overrides of those names | delete the override |
 
 ## Changes that show, and need a look
 
 - **Colors.** Primary is violet, hue 292, instead of blue, hue 265. Grays take the same hue. Page and container backgrounds are plain grays and no longer mix in primary.
+- **Fonts.** Latin text is Geist and code is Geist Mono, instead of Inter and JetBrains Mono. Latin letters in mixed text used to be Vazirmatn. Persian stays on Vazirmatn. Arabic is Readex Pro, where the page or an element has `lang="ar"`. Letters differ in width, so look at tight buttons, tabs and table columns. To keep the old look, set `--vds-font-sans` on `:root` and load the font in the application. A Content Security Policy needs no change; the fonts still come from Google Fonts.
 - **Fields.** The fill of fields and of hovered rows is a transparent gray instead of a solid one, so it follows what is behind it. A field on a colored band looks different.
 - **Borders and shadows.** Borders in bordered mode are softer. Overlays have a shadow in every mode, and shadows are stronger in dark.
 - **Focus.** Fields show a solid outline together with the halo. An application that removed or replaced the halo now has two rings; delete its rule.
@@ -32,6 +34,10 @@ Compared with release 0.1.9. The source of 0.1.0 to 0.1.8 is close enough to 0.1
 - **Dialog and drawer.** Without a trigger, closing returns focus to the element that had it before. Remove a hand-written focus return if it now fights with this.
 - **Required checkbox, switch and radio group.** A failed native validation moves focus to the visible control.
 - **One-time code.** Each slot sits inside a cell element, so a selector or test that expects slots as direct children fails.
+
+## New files
+
+The installed source has `THIRD_PARTY_NOTICES.md` next to `LICENSE`. It names the authors of the icons (Tabler Icons), flags and motion. Keep it in the repository.
 
 ## Can be removed now
 

@@ -250,7 +250,7 @@ test('the migration scan reports what an upgrade affects and writes nothing',()=
     write('src/virtari/c.css','c {}\n');
     write('.virtari/installed.json',JSON.stringify({items:{button:{files:['a','b','c'].map(n=>({path:`src/virtari/${n}.css`,hash:sha(`${n} {}\n`)}))},'virtari-all':{files:[]}}}));
     write('index.html','<html data-surface-style="bordered">');
-    write('src/app.css','.sale { background: var(--vds-color-accent-solid); color: var(--vds-color-white); }\n.ok { background: var(--vds-color-accent-solid); color: var(--vds-color-on-accent); }\n.x { animation: vds-dialog-fade-in 1s; }\n');
+    write('src/app.css','.sale { background: var(--vds-color-accent-solid); color: var(--vds-color-white); }\n.ok { background: var(--vds-color-accent-solid); color: var(--vds-color-on-accent); }\n.x { animation: vds-dialog-fade-in 1s; }\n.y { font-family: "Inter", sans-serif; }\n');
     const before=fs.readdirSync(dir,{recursive:true}).sort();
     const run=spawnSync(process.execPath,[path.join(root,'ai/skills/virtari-react-migration/references/migration-scan.mjs'),dir,'--json'],{encoding:'utf8'});
     assert.equal(run.status,0,run.stderr);
@@ -262,7 +262,7 @@ test('the migration scan reports what an upgrade affects and writes nothing',()=
     assert.deepEqual(report.lineEndings,['src/virtari/a.css']);
     assert.deepEqual(report.packages.map(p=>p.item),['select']);
     assert.deepEqual(report.surfaces.map(s=>[s.mode,s.installed]),[['bordered',false]]);
-    assert.deepEqual(report.findings.map(f=>[f.id,f.line]).sort(),[['accent-ink',1],['removed-keyframe',3]]);
+    assert.deepEqual(report.findings.map(f=>[f.id,f.line]).sort(),[['accent-ink',1],['old-font',4],['removed-keyframe',3]]);
     assert.deepEqual(fs.readdirSync(dir,{recursive:true}).sort(),before);
   } finally { fs.rmSync(dir,{recursive:true,force:true}); }
 });

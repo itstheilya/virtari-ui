@@ -11,7 +11,7 @@ If this skill is not in the project yet, `npx virtari@latest skills add virtari-
 
 ## Four traps
 
-1. **The registry is pinned.** `virtari.json` names the release the project started on, and `add` and `diff` read from it, whatever the CLI version. Until step 3 changes it, `npx virtari@latest diff button` says "Installed source matches the registry" on an outdated project. That is not proof of being current.
+1. **The registry is pinned.** `virtari.json` names the release the project started on, and `add` and `diff` read from it, whatever the CLI version. Until step 3 changes it, `diff` compares an outdated project with its own old release. The CLI from 0.2.0 on says which release that is; an older one says "Installed source matches the registry", which is not proof of being current.
 2. **Surface modes are separate installs.** `bordered` and `elevated` used to be part of the tokens. A project that sets one of them and does not install it falls back to tonal without an error.
 3. **A partial update mixes two versions.** `init` and `add button` both replace the shared tokens. Every installed item is updated in the same pass.
 4. **Edited files stop the update.** `add` names them and writes nothing. `--overwrite` deletes those edits, so save them first.

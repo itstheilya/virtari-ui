@@ -58,6 +58,7 @@ const files = [];
 
 const REMOVED_KEYFRAMES = /\b(?:vds-(?:bottom-nav-pill-open|check-bounce-in|dialog-(?:bounce|fade|scale|slide|zoom)-(?:in|out)[a-z-]*|indeterminate-slide-in|nav-enter|radio-dot-spring|time-picker-in|toast-(?:enter|exit|icon|swipe-out)-[a-z-]+|tooltip-(?:in|out)[a-z-]*)|ni-step-(?:up|down)-press)\b/g;
 const RULES = [
+  ["old-font", "Virtari no longer loads Inter and never loaded JetBrains Mono; use --vds-font-sans and --vds-font-mono, or load the font", /\bfont(?:-family|Family)?\s*:[^;}\n]*?["'](?:Inter|JetBrains Mono)["']/g],
   ["package-import", "imports a Virtari package; see from-packages.md", /["']@virtari(?:-packages)?\/[^"']+["']/g],
   ["removed-keyframe", "uses a keyframe that no longer exists", REMOVED_KEYFRAMES],
   ["removed-variable", "sets a private variable that no longer exists", /--(?:tabs-indicator-transition-(?:duration|ease)|tooltip-x-inline|vds-drawer-open-ease)\b/g],
