@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState } from "react";
 import { Button } from "@virtari-packages/react-button";
-import { CodeEditor } from "@virtari-packages/react-code";
+import { LazyCodeEditor as CodeEditor } from "./LazyCodeEditor";
 import {
   Dialog,
   DialogBody,
