@@ -2144,6 +2144,16 @@ function createEngine(): GlassEngine | null {
   const glCanvas = document.createElement('canvas')
   const gl = glCanvas.getContext('webgl2', { alpha: true, premultipliedAlpha: true, antialias: false, depth: false, stencil: false })
   if (!gl) return null
+  // What this engine listens to and watches is let go of when its context is lost: a new engine takes its place.
+  const off = new AbortController()
+  const listen = <K extends keyof WindowEventMap>(to: EventTarget, type: K, fn: (e: WindowEventMap[K]) => void, how?: boolean | AddEventListenerOptions) =>
+    to.addEventListener(type, fn as EventListener, { ...(typeof how === 'boolean' ? { capture: how } : how), signal: off.signal })
+  const watchers: MutationObserver[] = []
+  const observe = (fn: MutationCallback, on: Node, how: MutationObserverInit) => {
+    const o = new MutationObserver(fn)
+    o.observe(on, how)
+    watchers.push(o)
+  }
   const compile = (type: number, src: string) => {
     const s = gl.createShader(type)
     if (!s) return null
@@ -2159,17 +2169,27 @@ function createEngine(): GlassEngine | null {
   if (!vs || !fs || !program) return null
   gl.attachShader(program, vs)
   gl.attachShader(program, fs)
+  // The one triangle is read from the same place in every program: no program is asked where.
+  const attr = 0
+  gl.bindAttribLocation(program, attr, 'a')
   gl.linkProgram(program)
+  // Where the browser can link off the main thread, the program is not asked about (nor used)
+  // until it says it is done: asking sooner holds the page up for as long as the linking takes,
+  // which on a phone is a long task in the middle of the page's first draw. See `compiled`.
+  const parallel = gl.getExtension('KHR_parallel_shader_compile')
   // A shader's own status is asked for only when linking fails: every such question waits for
   // the GPU, and a program that linked has answered it.
-  if (!gl.getProgramParameter(program, gl.LINK_STATUS)) {
+  const linkFailed = () => {
+    if (gl.getProgramParameter(program, gl.LINK_STATUS) || gl.isContextLost()) return false
     for (const s of [vs, fs]) if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) console.warn('[virtari] shader failed to compile', gl.getShaderInfoLog(s))
-    return null
+    return true
   }
-  gl.useProgram(program)
+  if (!parallel) {
+    if (linkFailed()) return null
+    gl.useProgram(program)
+  }
   gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer())
   gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW)
-  const attr = gl.getAttribLocation(program, 'a')
   gl.enableVertexAttribArray(attr)
   gl.vertexAttribPointer(attr, 2, gl.FLOAT, false, 0, 0)
 
@@ -2512,8 +2532,10 @@ function createEngine(): GlassEngine | null {
     return { program: of, at: new Map(), held: new Map(), frostPassAt: gl.getUniformLocation(of, 'uFrostPass'), frostPassHeld: 0 }
   }
   /** The kit's own glass, and the one in use now (it, or the one below). */
-  const plain = drawingOf(program)
+  const plain: Drawing = parallel ? { program, at: new Map(), held: new Map(), frostPassAt: null, frostPassHeld: 0 } : drawingOf(program)
   let drawing = plain
+  /** The kit's own program has linked and is in use. */
+  let warm = !parallel
   /**
    * The program with the frosted face and the tab bar's lens in it (FACE in FRAGMENT): a page with
    * neither never compiles it. `prepare` starts on it ahead of its first frame, off the main thread
@@ -2531,6 +2553,23 @@ function createEngine(): GlassEngine | null {
     gl.bindAttribLocation(started, attr, 'a')
     gl.linkProgram(started)
     faced = { started }
+  }
+  /**
+   * Whether every program started has finished linking, asked without waiting for it (see
+   * `parallel`). The first time the kit's own has, it is put in use; one that failed ends the engine.
+   */
+  const compiled = () => {
+    if (!parallel) return true
+    if (!warm) {
+      if (!gl.getProgramParameter(program, parallel.COMPLETION_STATUS_KHR)) return false
+      if (linkFailed()) {
+        end(false)
+        return false
+      }
+      Object.assign(plain, drawingOf(program))
+      warm = true
+    }
+    return !faced || !!faced.ready || gl.getProgramParameter(faced.started, parallel.COMPLETION_STATUS_KHR) === true
   }
   const facedOf = () => {
     prepare()
@@ -3637,6 +3676,11 @@ function createEngine(): GlassEngine | null {
   const frame = (now: number) => {
     raf = 0
     if (dead) return
+    // No glass is drawn while a program still links: the hosts keep the look they have, and the page is not held up.
+    if (!compiled()) {
+      if (!dead) raf = requestAnimationFrame(frame)
+      return
+    }
     const dt = last ? Math.min((now - last) / 1000, 1 / 30) : 1 / 60
     last = now
     const target = pointer.active && !reduced.matches && !(quietPage ??= motionOff(document.documentElement)) ? 1 : 0
@@ -3785,7 +3829,7 @@ function createEngine(): GlassEngine | null {
     scrolling.beside.clear()
     if (any) wake()
   }
-  window.addEventListener(
+  listen(window, 
     'scroll',
     (e) => {
       const box = e.target instanceof Element ? e.target : null
@@ -3809,7 +3853,7 @@ function createEngine(): GlassEngine | null {
     { passive: true, capture: true },
   )
 
-  window.addEventListener(
+  listen(window, 
     'pointermove',
     (e) => {
       if (e.pointerType !== 'mouse') return
@@ -3821,14 +3865,14 @@ function createEngine(): GlassEngine | null {
     },
     { passive: true },
   )
-  document.documentElement.addEventListener('pointerleave', () => {
+  listen(document.documentElement, 'pointerleave', () => {
     pointer.active = false
     pointer.moved = true
     wake()
   })
   // Pull (PULL): a press holds the innermost glass under it that asks to be pulled, and it is
   // followed over the whole window until it lets go.
-  window.addEventListener(
+  listen(window, 
     'pointerdown',
     (e) => {
       if (!PULL.on || e.button !== 0 || reduced.matches || !(e.target instanceof Node) || HANDED_ON.has(e)) return
@@ -3858,7 +3902,7 @@ function createEngine(): GlassEngine | null {
     },
     { passive: true, capture: true },
   )
-  window.addEventListener(
+  listen(window, 
     'pointermove',
     (e) => {
       for (const p of pulls.values()) {
@@ -3877,15 +3921,15 @@ function createEngine(): GlassEngine | null {
       wake()
     }
   }
-  window.addEventListener('pointerup', unhold, { passive: true, capture: true })
-  window.addEventListener('pointercancel', unhold, { passive: true, capture: true })
+  listen(window, 'pointerup', unhold, { passive: true, capture: true })
+  listen(window, 'pointercancel', unhold, { passive: true, capture: true })
   // Pointer light (LIGHT): where the lighting pointer is, what it is over and whether it is held.
   // Which glass that lights is decided when each glass is drawn, so every change asks for a frame.
   const lightMoved = () => {
     pointer.moved = true
     wake()
   }
-  window.addEventListener(
+  listen(window, 
     'pointermove',
     (e) => {
       // Only the held pointer counts (a lens may come under it): one that moves over the page without pressing asks for nothing.
@@ -3897,7 +3941,7 @@ function createEngine(): GlassEngine | null {
     },
     { passive: true, capture: true },
   )
-  window.addEventListener(
+  listen(window, 
     'pointerdown',
     (e) => {
       if (!LIGHT.on || e.button !== 0 || HANDED_ON.has(e)) return
@@ -3915,11 +3959,11 @@ function createEngine(): GlassEngine | null {
     for (const s of lights.values()) s.press = false
     lightMoved()
   }
-  window.addEventListener('pointerup', lift, { passive: true, capture: true })
-  window.addEventListener('pointercancel', lift, { passive: true, capture: true })
+  listen(window, 'pointerup', lift, { passive: true, capture: true })
+  listen(window, 'pointercancel', lift, { passive: true, capture: true })
   // A button's flash (GLOW): a press lights the innermost button under it where it lands, and
   // holds it until that pointer lets go; Space or Enter lights the focused button's centre.
-  window.addEventListener(
+  listen(window, 
     'pointerdown',
     (e) => {
       if (e.button !== 0 || HANDED_ON.has(e) || !(e.target instanceof Node)) return
@@ -3950,8 +3994,8 @@ function createEngine(): GlassEngine | null {
       wake()
     }
   }
-  window.addEventListener('pointerup', unflash, { passive: true, capture: true })
-  window.addEventListener('pointercancel', unflash, { passive: true, capture: true })
+  listen(window, 'pointerup', unflash, { passive: true, capture: true })
+  listen(window, 'pointercancel', unflash, { passive: true, capture: true })
   const flashKey = (e: KeyboardEvent) => {
     if (e.key !== ' ' && e.key !== 'Enter') return
     const down = e.type === 'keydown'
@@ -3986,9 +4030,9 @@ function createEngine(): GlassEngine | null {
     }
     wake()
   }
-  window.addEventListener('keydown', flashKey, true)
-  window.addEventListener('keyup', flashKey, true)
-  window.addEventListener(
+  listen(window, 'keydown', flashKey, true)
+  listen(window, 'keyup', flashKey, true)
+  listen(window, 
     'focusout',
     () => {
       for (const f of flashes.values()) f.key = false
@@ -4012,9 +4056,9 @@ function createEngine(): GlassEngine | null {
     }
     wake()
   }
-  window.addEventListener('keydown', key, true)
-  window.addEventListener('keyup', key, true)
-  window.addEventListener(
+  listen(window, 'keydown', key, true)
+  listen(window, 'keyup', key, true)
+  listen(window, 
     'focusout',
     () => {
       for (const s of lights.values()) s.key = false
@@ -4023,21 +4067,37 @@ function createEngine(): GlassEngine | null {
     true,
   )
   // Theme switches (class="dark", data-theme, color-scheme) re-read every colour.
-  new MutationObserver(invalidateAll).observe(document.documentElement, {
+  observe(invalidateAll, document.documentElement, {
     attributes: true,
     attributeFilter: ['class', 'data-theme', 'style'],
   })
-  new MutationObserver(invalidateAll).observe(document.body, { attributes: true, attributeFilter: ['data-theme'], subtree: true })
-  window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', invalidateAll)
-  new MutationObserver(() => {
-    quiet = new WeakMap()
-    quietPage = undefined
-    wake()
-  }).observe(document.documentElement, { attributes: true, attributeFilter: ['data-motion'], subtree: true })
+  observe(invalidateAll, document.body, { attributes: true, attributeFilter: ['data-theme'], subtree: true })
+  listen(window.matchMedia('(prefers-color-scheme: dark)'), 'change', invalidateAll)
+  observe(
+    () => {
+      quiet = new WeakMap()
+      quietPage = undefined
+      wake()
+    },
+    document.documentElement,
+    { attributes: true, attributeFilter: ['data-motion'], subtree: true },
+  )
   // A radial bend scales with the viewport.
-  window.addEventListener('resize', invalidateAll, { passive: true })
-  glCanvas.addEventListener('webglcontextlost', () => {
+  listen(window, 'resize', invalidateAll, { passive: true })
+  /**
+   * The engine is over (its context was lost, or its program failed): every glass goes back to
+   * the CSS look, and nothing is heard, watched or timed any more. `again`: a new engine may be
+   * tried (see `reviveGlassEngine`); whoever made the glass is told and makes it anew.
+   */
+  function end(again: boolean) {
+    if (dead) return
     dead = true
+    cancelAnimationFrame(raf)
+    raf = 0
+    off.abort()
+    for (const o of watchers) o.disconnect()
+    clearTimeout(scrolling.timer)
+    for (const a of mirrored.values()) clearTimeout(a.timer)
     for (const v of views) {
       v.lost()
       v.ctx.clearRect(0, 0, v.canvas.width, v.canvas.height)
@@ -4051,8 +4111,11 @@ function createEngine(): GlassEngine | null {
     }
     pulls.clear()
     startCoast()
-    engine = undefined
-  })
+    // (null, not undefined: no engine is made behind the back of whoever counts the tries.)
+    engine = null
+    for (const told of [...lostListeners]) told(again)
+  }
+  glCanvas.addEventListener('webglcontextlost', () => end(true))
 
   return {
     prepare,
@@ -4114,6 +4177,23 @@ function createEngine(): GlassEngine | null {
 }
 
 let engine: GlassEngine | null | undefined
+const lostListeners = new Set<(again: boolean) => void>()
+
+/**
+ * Hears the shared engine end (a phone takes the context of a page in the background). By then
+ * every glass is back on its CSS look and draws nothing: destroy it, and once
+ * `reviveGlassEngine` says yes, make it anew. `again` false: it cannot run here at all.
+ */
+export function onGlassEngineLost(listener: (again: boolean) => void) {
+  lostListeners.add(listener)
+  return () => void lostListeners.delete(listener)
+}
+
+/** Tries for a new engine after one was lost: true when there is one. The caller bounds the tries. */
+export function reviveGlassEngine() {
+  if (!engine) engine = undefined
+  return !!getGlassEngine()
+}
 
 /** The shared engine (created on first use, client only). `null` = no WebGL2: use the CSS look. */
 export function getGlassEngine(): GlassEngine | null {

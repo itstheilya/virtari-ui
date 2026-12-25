@@ -3,7 +3,8 @@
 // Three kinds, after Liquid Glass UI (MIT, see THIRD_PARTY_NOTICES.md):
 //   a control (button, field, track, bar) is clear: it bends the page at a bright rim;
 //   a surface on the page (card, panel) is clear too, with a deeper rim that splits the colours;
-//   what opens over the page (menu, dialog, toast) is the pane: a 60% tint over a 10 px frost.
+//   what opens over the page (menu, dialog, toast) is the pane: frosted and covered enough to be
+//   read over a busy page (a menu 74%, a toast 80%, a dialog 82%), inside the same bright frame.
 // Small or numerous parts (rows, chips, badges, table cells, tooltips) get no glass of their own:
 // they keep their translucent CSS, which sits on the glass of the surface they are in.
 
@@ -47,7 +48,22 @@ const PANE: GlassOptics = {
   frostEdge: 1.15,
   dark: { tintColor: '#000000', tint: 0.6, borderColor: '#ffffff', borderAlpha: 0, outlineColor: '#000000', outlineAlpha: 0.17 },
 }
-const pane = (more?: GlassLayerOptions): GlassLayerOptions => ({ surface: 'liquid', tint: 0.6, blur: 10.25, swell: false, optics: PANE, ...more })
+/**
+ * How much of the page a pane lets through. What opens small and close (a menu) covers the least,
+ * a toast lies over whatever the page has there and covers more, a dialog or a sheet the most: the
+ * page behind it is not what is being read. The frame and its light are the same on all three.
+ */
+const paneOf = (cover: number, blur: number) => (more?: GlassLayerOptions): GlassLayerOptions => ({
+  surface: 'liquid',
+  tint: cover,
+  blur,
+  swell: false,
+  optics: { ...PANE, frostMix: 1, dark: { ...PANE.dark, tint: cover } },
+  ...more,
+})
+const pane = paneOf(0.74, 14)
+const notice = paneOf(0.8, 16)
+const sheet = paneOf(0.82, 20)
 /**
  * Clear glass, what everything on the page is made of: what is behind stays sharp, the rim bends it
  * and catches the light. Over text it takes a little more tint and blur, so its label can be read.
@@ -64,20 +80,32 @@ const SURFACES =
 const nested = (el: HTMLElement) => !!el.parentElement?.closest(SURFACES)
 const alone = (make: (el: HTMLElement) => GlassLayerOptions | null) => (el: HTMLElement) => (nested(el) ? null : make(el))
 
+const GROUP = '.vds-button-group[data-attached]:not([data-variant="ghost"], [data-variant="link"])'
 /** Buttons swell under the pointer and are pulled by it; a button in an attached group moves with the group. */
 const button = (el: HTMLElement): GlassLayerOptions | null => {
   const { variant, effect, animation } = el.dataset
   if (variant === 'link' || variant === 'ghost') return null
-  const still = !!animation || effect === 'raised' || effect === 'candy' || !!el.closest('.vds-button-group[data-attached]')
+  // An attached group is one piece of glass (below): its members lie on it.
+  if (el.parentElement?.matches(GROUP)) return null
+  const still = !!animation || effect === 'raised' || effect === 'candy'
   if (variant === 'solid') return { material: 'tinted', pull: !still }
+  // A soft button is clear glass with more of its tint, which the CSS dyes in the button's colour (`--vds-glass-tint`).
+  if (variant === 'soft') return { ...CLEAR, tint: 0.38, pull: !still }
   return { ...CLEAR, pull: !still }
+}
+
+/** One piece for the whole group: painted in the members' colour when they are solid, dyed when soft, clear otherwise. */
+const group = (el: HTMLElement): GlassLayerOptions => {
+  const has = (variant: string) => !!el.querySelector(`:scope > .vds-button[data-variant="${variant}"]`)
+  if (has('solid')) return { material: 'tinted', swell: false, pull: false }
+  return control(has('soft') ? { tint: 0.38 } : undefined)
 }
 
 /** A sheet travels its own length over a page that stays: its picture of the page has that much room, so it is taken once. */
 const drawer = (el: HTMLElement): GlassLayerOptions => {
   const across = el.dataset.direction === 'left' || el.dataset.direction === 'right'
   const room = Math.min(across ? el.offsetWidth : el.offsetHeight, 720)
-  return pane({ slack: across ? { x: room, y: 0, fixedWidth: true } : { x: 0, y: room, fixedWidth: true }, except: '.vds-drawer-overlay' })
+  return sheet({ slack: across ? { x: room, y: 0, fixedWidth: true } : { x: 0, y: room, fixedWidth: true }, except: '.vds-drawer-overlay' })
 }
 
 /** A bar pinned to the screen: the page goes by under it, and it reads this much of it from one picture. */
@@ -86,6 +114,7 @@ const PINNED = { x: 0, y: 240, fixedWidth: true }
 export const GLASS_PARTS: GlassPart[] = [
   // Controls.
   { selector: '.vds-button', options: button },
+  { selector: GROUP, options: group },
   { selector: '.vds-toggle', options: (el) => (el.dataset.variant === 'ghost' ? null : control({ swell: true, pull: false })) },
   // Fields. One welded to an addon keeps its CSS look, as the addon does.
   { selector: '.vds-input', options: (el) => (el.closest('.vds-input-group, .vds-number-input, .vds-otp-input, .vds-color-picker') ? null : control()) },
@@ -103,9 +132,9 @@ export const GLASS_PARTS: GlassPart[] = [
   // (An item grows as it opens, and pushes the ones under it: room in their pictures.)
   { selector: '.vds-accordion[data-variant="separated"] > .vds-accordion-item, .vds-accordion[data-variant="filled"] > .vds-accordion-item', options: alone(() => surface({ slack: { x: 0, y: 96, fixedWidth: true } })) },
   // What opens over the page. The dim behind a dialog is left out of its picture, as it fades in after it.
-  { selector: '.vds-dialog-content', options: () => pane({ open: true, except: '.vds-dialog-overlay' }) },
+  { selector: '.vds-dialog-content', options: () => sheet({ open: true, except: '.vds-dialog-overlay' }) },
   { selector: '.vds-drawer-content', options: drawer },
   { selector: '.vds-popover-content, .vds-dropdown-menu-content, .vds-select-content, .vds-combobox-content, .vds-date-picker-content, .vds-date-range-picker-content, .vds-time-field-picker-content, .vds-nav__submenu[data-mode="popover"], .vds-nav__mega', options: alone(() => pane({ open: true })) },
   { selector: '.vds-command', options: alone(() => pane({ open: true })) },
-  { selector: '.vds-toast', options: () => pane({ slack: { x: 96, y: 240, fixedWidth: true } }) },
+  { selector: '.vds-toast', options: () => notice({ slack: { x: 96, y: 240, fixedWidth: true } }) },
 ]
