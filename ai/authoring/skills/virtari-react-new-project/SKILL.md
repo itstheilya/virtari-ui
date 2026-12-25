@@ -56,6 +56,7 @@ Build one real screen before anything else, using `virtari-react-screens`. The s
 
 ## Keep it healthy
 
+- `virtari.json` pins the release that `add` and `diff` read. To move to a newer one, use `virtari-react-migration`.
 - Update a component with `npx virtari add <item>`. Files you have not edited are updated; if you edited one, the command stops and names it. Read `npx virtari diff <item>`, which prints the lines that differ, then pass `--overwrite` only if your edit may go. The CLI never overwrites an edit silently.
 - `npx virtari doctor` reports a broken or partial installation.
 - Application CSS never declares a new `--vds-*` token. Override existing ones for theming, and use your own prefix for anything new, built from Virtari tokens.

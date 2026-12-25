@@ -10,9 +10,12 @@
     --vds-font-weight-bold: 700;
 
     /* ─── Font families ─── */
-    --vds-font-sans: "Vazirmatn", "Inter", ui-sans-serif, system-ui, -apple-system, sans-serif;
-    --vds-font-latin: "Inter", ui-sans-serif, system-ui, -apple-system, sans-serif;
-    --vds-font-mono: "JetBrains Mono", ui-monospace, "Cascadia Code", monospace;
+    /* Geist comes first so Latin letters and digits use it; it has no
+       Arabic-script glyphs, so Persian falls through to Vazirmatn. */
+    --vds-font-sans: "Geist", "Vazirmatn", ui-sans-serif, system-ui, -apple-system, sans-serif;
+    --vds-font-latin: "Geist", ui-sans-serif, system-ui, -apple-system, sans-serif;
+    --vds-font-arabic: "Readex Pro", "Vazirmatn", ui-sans-serif, system-ui, sans-serif;
+    --vds-font-mono: "Geist Mono", ui-monospace, "Cascadia Code", monospace;
 
     /* ─── Font sizes ─── */
     --vds-text-xs: 0.75rem;
@@ -51,6 +54,16 @@
   :where([dir="rtl"]) {
     --vds-control-line-height: var(--vds-control-line-height-rtl, 1.5);
   }
+
+  /* Arabic follows the language, not the direction: Persian is also
+     right-to-left and stays on Vazirmatn. Only the element that carries the
+     lang attribute (regional tags such as ar-EG match too) declares the stack,
+     so a font set on :root by an app still reaches an Arabic page. It takes
+     the font-family too, because the one it inherits is already resolved. */
+  [lang|="ar"] {
+    --vds-font-sans: "Geist", var(--vds-font-arabic);
+    font-family: var(--vds-font-sans);
+  }
 }
 
 ```
@@ -58,8 +71,13 @@
 ## packages/tokens/src/fonts.css
 
 ```css
-/* Primary sans font: Vazirmatn (Persian/Arabic + Latin) with Inter fallback for Latin polish. */
-@import url("https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap");
+/* Geist for Latin text and Geist Mono for code. Vazirmatn sets Persian, and
+   Readex Pro sets Arabic where the page or an element is marked lang="ar".
+   Google Fonts splits each family by script, so a browser downloads the
+   Arabic-script file of Vazirmatn or Readex Pro only on a page that shows
+   that script in that family. All four families are under the SIL Open Font
+   License 1.1. */
+@import url("https://fonts.googleapis.com/css2?family=Geist:wght@400..700&family=Geist+Mono:wght@400..600&family=Vazirmatn:wght@400..700&family=Readex+Pro:wght@400..700&display=swap");
 
 ```
 
