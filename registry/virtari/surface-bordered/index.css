@@ -18,6 +18,7 @@
 
   /* Declared again at every boundary, see tokens/src/surface-styles.css. */
   [data-theme], [data-surface-style], [data-field-tone] {
+    --_vds-bordered-canvas-bg: var(--_vds-on-bordered) var(--vds-color-bg);
     --_vds-bordered-surface-bg: var(--_vds-on-bordered) var(--vds-color-bg);
     --_vds-bordered-navigation-bg: var(--_vds-on-bordered) var(--vds-color-bg);
     --_vds-bordered-overlay-bg: var(--_vds-on-bordered) var(--vds-color-mode-overlay-bordered);

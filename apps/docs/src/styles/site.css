@@ -112,7 +112,7 @@
 .landing :is(h1, h2):lang(fa) { letter-spacing: 0; line-height: 1.3; font-weight: 700; }
 .landing p { margin: 0; font-size: var(--site-body); line-height: 1.6; color: var(--vds-color-text-muted); text-wrap: pretty; }
 .site-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; }
-.site-command { display: inline-flex; align-items: center; gap: 8px; max-inline-size: 100%; min-block-size: 40px; padding-inline: 16px 4px; border-radius: var(--site-cap); background: var(--vds-color-surface-container); color: var(--vds-color-text); }
+.site-command { display: inline-flex; align-items: center; gap: 8px; max-inline-size: 100%; min-block-size: 40px; padding-inline: 16px 4px; border-radius: var(--site-cap); background: var(--vds-color-neutral-a3); color: var(--vds-color-text); }
 .site-command code { font-family: var(--vds-font-mono); font-size: 14px; overflow-x: auto; white-space: nowrap; scrollbar-width: none; }
 .sec { padding-block-end: var(--sec); }
 .sec-head { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 20px 32px; margin-block-end: clamp(28px, 3vw, 44px); }

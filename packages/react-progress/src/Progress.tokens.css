@@ -5,7 +5,7 @@
     --progress-radius: var(--vds-radius-full, 9999px);
 
     /* Track */
-    --progress-track-bg: var(--vds-color-bg-muted);
+    --progress-track-bg: var(--vds-color-neutral-a3);
 
     /* Fill */
     --progress-fill-color: var(--vds-color-primary-solid);
