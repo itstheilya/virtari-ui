@@ -5,7 +5,7 @@ import Animated, { useAnimatedStyle, useDerivedValue, useSharedValue, type Share
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import Svg, { Path } from "react-native-svg";
 import { scheduleOnRN } from "react-native-worklets";
-import { ContentStyleContext, Surface, controlText, readableText, useReducedMotion, useTheme } from "../../lib/core";
+import { ContentStyleContext, Surface, controlText, readableText, useReducedMotion, useTheme, CornerInside } from "../../lib/core";
 import { fadeTo, rubberBand, springTo, useEvent, type ViewRef } from "../../lib/utils";
 import { Overlay, Pressable, useAnchor, useKeyboardInset, usePresence, useWindowClass } from "../../lib/primitives";
 import { sheetMetrics, type SheetMode, type SheetPresentation } from "./Sheet.tokens";
@@ -239,6 +239,7 @@ export function Sheet({
                   </GestureDetector>
                   <GestureDetector gesture={body} touchAction="pan-y">
                     <View collapsable={false} style={tall ? styles.fill : styles.shrink}>
+                      <CornerInside outer={radius} gap={metrics.gutter}>
                       <SheetScrollContext.Provider value={scroll}>
                         {scrolls ? (
                           <ScrollView
@@ -254,6 +255,7 @@ export function Sheet({
                           </ScrollView>
                         ) : children}
                       </SheetScrollContext.Provider>
+                      </CornerInside>
                     </View>
                   </GestureDetector>
                   {footer ? <View style={[styles.footer, { paddingHorizontal: metrics.gutter, paddingTop: theme.space[3], paddingBottom: theme.space[4] }]}>{footer}</View> : null}

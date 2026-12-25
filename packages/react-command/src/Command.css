@@ -60,7 +60,7 @@
      and only resolves for its direct children, which is exactly what the
      palette is. */
   .vds-command-dialog > .vds-command {
-    border-radius: var(--vds-radius-flush);
+    --vds-command-radius: var(--vds-radius-flush);
     /* The dialog around it is already the surface, and already glass. */
     background-color: transparent;
     box-shadow: none;

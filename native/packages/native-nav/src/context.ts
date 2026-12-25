@@ -15,6 +15,8 @@ export interface NavContextValue {
   /** Icons only. */
   collapsed: boolean;
   tree: boolean;
+  /** Corner of an item in a floating panel: the panel's corner less its padding. */
+  itemRadius?: number;
   onNavigate?: (href: string) => void;
 }
 export const NavContext = createContext<NavContextValue>({

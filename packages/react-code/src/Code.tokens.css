@@ -15,7 +15,7 @@
     /* ── Layout ── */
     --vds-code-padding-block: var(--vds-space-3, 0.75rem);
     --vds-code-padding-inline: var(--vds-space-4, 1rem);
-    --vds-code-radius: var(--vds-radius-code, 0.5rem);
+    --vds-code-radius: min(var(--vds-radius-code, 0.5rem), var(--vds-radius-fit, 9999px));
     --vds-code-border-width: 1px;
     --vds-code-gutter-padding-inline: var(--vds-space-3, 0.75rem);
 

@@ -10,7 +10,7 @@
     --fieldset-bg:            transparent;
 
     /* ─── Shape ─── */
-    --fieldset-border-radius: var(--vds-radius-card, 0.75rem);
+    --fieldset-border-radius: min(var(--vds-radius-card, 0.75rem), var(--vds-radius-fit, 9999px));
 
     /* ─── Legend ─── */
     --fieldset-legend-size:   var(--vds-text-sm, 0.875rem);

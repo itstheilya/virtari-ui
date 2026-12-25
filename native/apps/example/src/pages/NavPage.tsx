@@ -5,7 +5,7 @@ import IconFolder from "@tabler/icons-react-native/IconFolder";
 import IconHome from "@tabler/icons-react-native/IconHome";
 import IconInbox from "@tabler/icons-react-native/IconInbox";
 import IconSettings from "@tabler/icons-react-native/IconSettings";
-import { Surface, useTheme } from "@virtari-packages/native-core";
+import { CornerInside, Surface, useTheme } from "@virtari-packages/native-core";
 import { Icon } from "@virtari-packages/native-icons";
 import { Nav, NavGroup, NavItem, NavList, NavMega, NavMegaSection, NavSeparator, NavSubmenu, type NavSize, type NavVariant } from "@virtari-packages/native-nav";
 import { Text } from "@virtari-packages/native-text";
@@ -55,8 +55,8 @@ export function NavPage() {
     <>
       <Demo title="In a panel" description="Lists unfold in place. As a rail the same items keep their names for screen readers and open submenus beside them.">
         <View style={{ flexDirection: "row", gap: theme.spacing.stackGap, alignItems: "flex-start" }}>
-          <Surface radius={theme.radius.surface} style={{ flex: 1, padding: theme.space[2] }}><Workspace path={path} go={setPath} tree /></Surface>
-          <Surface radius={theme.radius.surface} style={{ padding: theme.space[1.5] }}><Workspace path={path} go={setPath} collapsed /></Surface>
+          <Surface radius={theme.radius.surface} style={{ flex: 1, padding: theme.space[2] }}><CornerInside outer={theme.radius.surface} gap={theme.space[2]}><Workspace path={path} go={setPath} tree /></CornerInside></Surface>
+          <Surface radius={theme.radius.surface} style={{ padding: theme.space[1.5] }}><CornerInside outer={theme.radius.surface} gap={theme.space[1.5]}><Workspace path={path} go={setPath} collapsed /></CornerInside></Surface>
         </View>
       </Demo>
       <Demo title="Horizontal" description="Scrolls sideways when it runs out of room. Submenus open below.">

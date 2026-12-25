@@ -29,7 +29,8 @@
     );
     color: var(--button-text);
     border: var(--button-border-width) solid var(--button-border);
-    border-radius: var(--button-radius);
+    /* A capsule up to the tallest size. A label that wraps keeps this corner. */
+    border-radius: min(var(--button-radius), calc(var(--vds-size-3xl, 4rem) / 2));
     -webkit-backdrop-filter: var(--button-backdrop);
     backdrop-filter: var(--button-backdrop);
 

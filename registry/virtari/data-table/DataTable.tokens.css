@@ -78,7 +78,7 @@
     --data-table-footer-color:          var(--vds-color-text-muted, #6b7280);
 
     /* ── Radii ───────────────────────────────────────────────── */
-    --data-table-radius: var(--vds-radius-data-table, 0.5rem);
+    --data-table-radius: min(var(--vds-radius-data-table, 0.5rem), var(--vds-radius-fit, 9999px));
     --data-table-shadow:
       var(--vds-surface-shadow, var(--vds-shadow-xl, 0 24px 48px -18px rgba(0, 0, 0, 0.42)));
 
