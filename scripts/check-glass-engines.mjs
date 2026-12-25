@@ -104,6 +104,12 @@ for (const [name, width, height] of [["desktop", 1280, 900], ["phone", 390, 844]
       return { mean: mean.map((c) => Math.round(c / light.length)), spread: +Math.sqrt(light.reduce((a, b) => a + (b - average) ** 2, 0) / light.length).toFixed(1) };
     }, picture);
   };
+  /** What the selected pill of the tabs says it is painted in: a picture that shows another color was not repainted. */
+  const pill = () => page.evaluate(() => {
+    const host = document.querySelector(".lab-hero__tabs .vds-tabs-list, .lab-hero__tabs.vds-tabs-list");
+    const { backgroundColor, opacity } = getComputedStyle(host, "::after");
+    return { backgroundColor, opacity, wanted: getComputedStyle(host).getPropertyValue("--vds-glass-selected"), tone: host.dataset.vdsGlassTone, moving: "vdsGlassMoving" in host.dataset };
+  });
   const frames = () => page.evaluate(() => new Promise((done) => {
     const times = [];
     let last = performance.now();
@@ -142,6 +148,12 @@ for (const [name, width, height] of [["desktop", 1280, 900], ["phone", 390, 844]
   await page.mouse.move(2, 2);
   await page.waitForTimeout(1500);
   await shot("before");
+  const rest = await pill();
+  await page.waitForTimeout(2500);
+  await shot("later");
+  await page.evaluate(() => { document.querySelector(".lab-hero__tabs .vds-tabs-list, .lab-hero__tabs.vds-tabs-list").style.setProperty("--nudge", "1"); });
+  await page.waitForTimeout(500);
+  await shot("nudged");
   await page.evaluate(() => {
     const cover = Object.assign(document.createElement("div"), { id: "cover" });
     cover.style.cssText = "position:absolute;inset:0;background:rgb(0 200 60)";
@@ -177,7 +189,7 @@ for (const [name, width, height] of [["desktop", 1280, 900], ["phone", 390, 844]
     const names = gl?.getExtension("WEBGL_debug_renderer_info");
     return { agent: navigator.userAgent, gpu: gl?.getParameter(names ? names.UNMASKED_RENDERER_WEBGL : gl.RENDERER) ?? "no WebGL2", glass: document.querySelectorAll("[data-vds-glass-ready]").length };
   });
-  console.log(JSON.stringify({ engine, name, ready, moving, looks, swap, ...info, errors }));
+  console.log(JSON.stringify({ engine, name, ready, moving, looks, swap, rest, ...info, errors }));
   failed ||= !ready || errors.length > 0 || Object.values(looks).some((look) => look.spread < 3);
   failed ||= swap.covered < 25 || swap.after > 6 || !swap.drawn || swap.off === null || swap.off > 24;
   await page.close();
