@@ -53,7 +53,9 @@
   "scripts": {
     "build": "tsup && postcss src/Shader.tokens.css -o dist/Shader.tokens.css && postcss src/Shader.css -o dist/Shader.css",
     "clean": "rm -rf dist",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "shoot": "node scripts/shoot.mjs",
+    "check:browser": "node scripts/check.mjs"
   },
   "dependencies": {
     "@virtari-packages/shaders-core": "workspace:*",

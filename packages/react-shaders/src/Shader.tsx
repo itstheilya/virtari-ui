@@ -5,7 +5,7 @@ import {
 } from "@virtari-packages/shaders-core";
 import { useEffect, useRef, type CSSProperties, type HTMLAttributes, type Ref } from "react";
 import { readPalette, toCss, type ShaderPaletteInput } from "./color";
-import { borrowPainter } from "./gl";
+import { borrowPainter, type Painter } from "./gl";
 import { addTask } from "./ticker";
 
 type ShaderParams<P extends string> = Partial<Record<P, number>>;
@@ -91,13 +91,14 @@ export function Shader<P extends string = string>({
     const active = (fill ? box.parentElement : box) ?? box;
     let colors: { palette: ShaderPalette; dark: boolean } | null = null;
     let width = 0, height = 0, visible = false, hovered = false, stale = true, stopTask: (() => void) | null = null;
-    let clock = shader.still, before = 0, drawn = 0, late = 0, quality = 1;
+    let clock = shader.still, before = 0, drawn = 0, late = 0, quality = 1, broken = false;
+    let painter: Painter | null = null;
     const pointer: [number, number, number] = [0.5, 0.5, 0], aim: [number, number, number] = [0.5, 0.5, 0];
 
-    const wake = () => { stale = true; if (visible && !stopTask) { before = 0; stopTask = addTask(tick); } };
+    const wake = () => { stale = true; broken = false; if (painter && visible && !stopTask) { before = 0; stopTask = addTask(tick); } };
+    // Without WebGL there is no painter. The plain gradient stays, and still follows the theme.
     const lease = borrowPainter(wake);
-    if (!lease) return;
-    const { painter } = lease;
+    painter = lease?.painter ?? null;
 
     const recolor = () => {
       colors = readPalette(area, props.current.palette);
@@ -107,7 +108,7 @@ export function Shader<P extends string = string>({
     };
     const moves = () => {
       const { motion, time, speed } = props.current;
-      return time === undefined && speed !== 0 && motion !== "still" && !calm.matches && painter.fast && quality > 0 && (motion === "auto" || hovered);
+      return time === undefined && speed !== 0 && motion !== "still" && !calm.matches && !broken && painter!.fast && quality > 0 && (motion === "auto" || hovered);
     };
 
     function tick(now: number) {
@@ -133,13 +134,15 @@ export function Shader<P extends string = string>({
       const w = Math.max(1, Math.round(width * density)), h = Math.max(1, Math.round(height * density));
       if (target!.width !== w || target!.height !== h) { target!.width = w; target!.height = h; }
       const values = typeof params === "function" ? params() : params;
-      const result = painter.paint({
+      const result = painter!.paint({
         shader, palette: colors.palette, dark: colors.dark, width, height, density, time: time ?? clock, scale, angle: (angle * Math.PI) / 180, seed, mirror: rtl,
-        strength: strengthOf(strength), pointer: interactive ? pointer : [0.5, 0.5, 0], params: paramsOf(shader, values),
+        strength: strengthOf(strength, colors.palette), pointer: interactive ? pointer : [0.5, 0.5, 0], params: paramsOf(shader, values),
       }, context!);
       if (result === "wait") return;
       stale = false;
       if (result === "done") area.dataset.ready = "";
+      // It did not compile. The plain gradient stays, and the loop ends with the next frame.
+      else broken = true;
     }
 
     const sizes = new ResizeObserver(([entry]) => {
@@ -168,12 +171,14 @@ export function Shader<P extends string = string>({
     const leave = () => { hovered = false; aim[2] = 0; if (props.current.interactive) wake(); };
 
     recolor();
-    sizes.observe(area);
-    sight.observe(area);
-    active.addEventListener("pointermove", move, { passive: true });
-    active.addEventListener("pointerenter", enter);
-    active.addEventListener("pointerleave", leave);
-    calm.addEventListener("change", wake);
+    if (painter) {
+      sizes.observe(area);
+      sight.observe(area);
+      active.addEventListener("pointermove", move, { passive: true });
+      active.addEventListener("pointerenter", enter);
+      active.addEventListener("pointerleave", leave);
+      calm.addEventListener("change", wake);
+    }
     scheme.addEventListener("change", recolor);
     redraw.current = (fresh) => (fresh ? recolor() : wake());
     return () => {
@@ -187,7 +192,7 @@ export function Shader<P extends string = string>({
       active.removeEventListener("pointerleave", leave);
       calm.removeEventListener("change", wake);
       scheme.removeEventListener("change", recolor);
-      lease.giveBack();
+      lease?.giveBack();
     };
   }, [shader, fill]);
 

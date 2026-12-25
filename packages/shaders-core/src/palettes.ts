@@ -1,6 +1,7 @@
 import type { Lab, ShaderPalette } from "./types";
 
-type Step = readonly [lightness: number, chroma: number, hue: number];
+/** With `accent`, the hue is an offset from the accent hue instead. */
+type Step = readonly [lightness: number, chroma: number, hue: number, from?: "accent"];
 type Steps = readonly [Step, Step, Step, Step];
 interface Recipe {
   /** Hues are offsets from the brand hue. Without it they are absolute. */
@@ -13,13 +14,21 @@ interface Recipe {
  * What keeps these clean:
  * - Lightness only moves one way, away from the ground: down in light, up in dark.
  * - Neighbors are at most 75 degrees of hue apart, so a blend never crosses gray.
+ *   `spark` joins two distant hues on purpose, through a pale step in between.
  * - Chroma peaks where sRGB has room for that hue and drops at both ends.
+ *   A brand hue can turn a color to where sRGB has less room (cyan and green);
+ *   `fit` then lowers its chroma, because clipping in the shader would bend the hue.
  */
 const RECIPES = {
   brand: {
     brand: true,
-    light: [[0.93, 0.035, -35], [0.82, 0.095, -20], [0.68, 0.165, 0], [0.52, 0.21, 12]],
-    dark: [[0.24, 0.06, 10], [0.38, 0.14, 8], [0.56, 0.2, 0], [0.8, 0.11, -35]],
+    light: [[0.93, 0.035, -24], [0.82, 0.095, -12], [0.68, 0.165, 0], [0.52, 0.21, 12]],
+    dark: [[0.24, 0.06, 10], [0.38, 0.14, 8], [0.56, 0.2, 0], [0.8, 0.11, -20]],
+  },
+  spark: {
+    brand: true,
+    light: [[0.95, 0.09, 0, "accent"], [0.9, 0.035, 0], [0.7, 0.16, 0], [0.5, 0.25, 0]],
+    dark: [[0.25, 0.1, 0], [0.45, 0.22, 0], [0.8, 0.09, 0], [0.9, 0.19, 0, "accent"]],
   },
   neutral: {
     brand: true,
@@ -29,7 +38,8 @@ const RECIPES = {
   ink: {
     brand: true,
     light: [[0.93, 0.012, 0], [0.72, 0.04, 0], [0.42, 0.07, 0], [0.2, 0.05, 0]],
-    dark: [[0.17, 0.02, 0], [0.24, 0.04, 0], [0.36, 0.1, 0], [0.66, 0.16, 0]],
+    // The first step stays above a dark card (lightness 0.21), or it would be a dark stain on it.
+    dark: [[0.22, 0.02, 0], [0.27, 0.04, 0], [0.38, 0.1, 0], [0.66, 0.16, 0]],
   },
   pearl: {
     brand: true,
@@ -62,6 +72,29 @@ const toLab = ([l, c, h]: Step, turn: number): Lab => {
   return [l, c * Math.cos(angle), c * Math.sin(angle)];
 };
 
+/** How far a linear sRGB channel may leave 0 to 1 before a brand-turned color is pulled in. */
+const GAMUT_SLACK = 0.06;
+
+const overshoot = ([l, a, b]: Lab): number => {
+  const x = (l + 0.3963377774 * a + 0.2158037573 * b) ** 3;
+  const y = (l - 0.1055613458 * a - 0.0638541728 * b) ** 3;
+  const z = (l - 0.0894841775 * a - 1.291485548 * b) ** 3;
+  const channels = [4.0767416621 * x - 3.3077115913 * y + 0.2309699292 * z, -1.2684380046 * x + 2.6097574011 * y - 0.3413193965 * z, -0.0041960863 * x - 0.7034186147 * y + 1.707614701 * z];
+  return Math.max(...channels.map((value) => Math.max(-value, value - 1)));
+};
+
+/** The same lightness and hue with as much chroma as sRGB can show. */
+function fit(color: Lab): Lab {
+  if (overshoot(color) <= GAMUT_SLACK) return color;
+  let low = 0, high = 1;
+  for (let step = 0; step < 12; step++) {
+    const middle = (low + high) / 2;
+    if (overshoot([color[0], color[1] * middle, color[2] * middle]) <= GAMUT_SLACK) low = middle;
+    else high = middle;
+  }
+  return [color[0], color[1] * low, color[2] * low];
+}
+
 /** sRGB channels 0 to 1 as OKLab. */
 export function rgbToLab(r: number, g: number, b: number): Lab {
   const linear = (v: number) => (v <= 0.04045 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4);
@@ -79,12 +112,12 @@ export function rgbToLab(r: number, g: number, b: number): Lab {
 /** Hue of a color in degrees. */
 export const hueOf = ([, a, b]: Lab): number => (Math.atan2(b, a) * 180) / Math.PI;
 
-/** A named palette on a given ground, turned to the brand hue. */
-export function createPalette(name: ShaderPaletteName, { ground, brandHue, dark }: { ground: Lab; brandHue: number; dark: boolean }): ShaderPalette {
+/** A named palette on a given ground, turned to the brand and accent hues. */
+export function createPalette(name: ShaderPaletteName, { ground, brandHue, accentHue, dark }: { ground: Lab; brandHue: number; accentHue: number; dark: boolean }): ShaderPalette {
   const recipe: Recipe = RECIPES[name];
   const steps = dark ? recipe.dark : recipe.light;
-  const turn = recipe.brand ? brandHue : 0;
-  return { ground, colors: [toLab(steps[0], turn), toLab(steps[1], turn), toLab(steps[2], turn), toLab(steps[3], turn)] };
+  const place = (step: Step): Lab => (recipe.brand ? fit(toLab(step, step[3] ? accentHue : brandHue)) : toLab(step, 0));
+  return { ground, colors: [place(steps[0]), place(steps[1]), place(steps[2]), place(steps[3])] };
 }
 
 /** One to four colors of your own, spread over the four places. The order is kept: tint first. */

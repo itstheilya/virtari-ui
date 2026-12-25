@@ -1,6 +1,6 @@
-import type { ShaderDefinition } from "./types";
+import type { ShaderDefinition, ShaderPalette } from "./types";
 
-/** How far a shader moves from the ground. `quiet` keeps body text on it readable. */
+/** How far a shader moves from the ground. `quiet` is the most it can be; see `strengthOf`. */
 export const SHADER_STRENGTH = { quiet: 0.28, soft: 0.6, vivid: 1 } as const;
 export type ShaderStrength = keyof typeof SHADER_STRENGTH;
 
@@ -14,7 +14,16 @@ export const SHADER_LIMITS = {
   pixels: { phone: 900_000, desktop: 2_600_000 },
 } as const;
 
-export const strengthOf = (value: ShaderStrength | number): number => (typeof value === "number" ? Math.min(1, Math.max(0, value)) : SHADER_STRENGTH[value]);
+/** The largest step in lightness that keeps muted text on the ground at 4.5:1. */
+const QUIET_LIGHTNESS = 0.11;
+
+/** The strength as a number. `quiet` depends on the palette: one that reaches further from the ground is held back more, so text stays readable on all of them. */
+export function strengthOf(value: ShaderStrength | number, palette?: ShaderPalette): number {
+  if (typeof value === "number") return Math.min(1, Math.max(0, value));
+  if (value !== "quiet" || !palette) return SHADER_STRENGTH[value];
+  const reach = Math.max(...palette.colors.map((color) => Math.abs(color[0] - palette.ground[0])));
+  return Math.min(SHADER_STRENGTH.quiet, QUIET_LIGHTNESS / Math.max(reach, 0.01));
+}
 
 /** The four numbers of `u_param`, in the order the definition lists them, inside their limits. */
 export function paramsOf(shader: ShaderDefinition, values: Partial<Record<string, number>> = {}): [number, number, number, number] {

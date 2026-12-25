@@ -238,6 +238,9 @@ importers:
       '@virtari-packages/react-separator':
         specifier: workspace:*
         version: link:../../packages/react-separator
+      '@virtari-packages/react-shaders':
+        specifier: workspace:*
+        version: link:../../packages/react-shaders
       '@virtari-packages/react-sidebar':
         specifier: workspace:*
         version: link:../../packages/react-sidebar

@@ -36,6 +36,8 @@ export interface Painter {
 }
 
 const COMPLETION_STATUS = 0x91b1;
+/** Renderers that draw on the processor. Not every browser refuses them when asked for a fast context. */
+const SOFTWARE = /swiftshader|llvmpipe|softpipe|software|basic render/i;
 let shared: { painter: Painter; release: () => void } | null = null;
 let users = 0, timer = 0;
 const restored = new Set<() => void>();
@@ -49,6 +51,11 @@ function create(): { painter: Painter; release: () => void } | null {
     gl = document.createElement("canvas").getContext("webgl", settings);
   }
   if (!gl) return null;
+  if (fast) {
+    // Chromium names the real renderer only through the extension, Firefox in RENDERER itself.
+    const named = String(gl.getParameter(gl.RENDERER)), info = /^webkit/i.test(named) ? gl.getExtension("WEBGL_debug_renderer_info") : null;
+    fast = !SOFTWARE.test(info ? String(gl.getParameter(info.UNMASKED_RENDERER_WEBGL)) : named);
+  }
   const context = gl, surface = gl.canvas as HTMLCanvasElement;
   let parallel: unknown = null, lost = false;
   let programs = new Map<string, Program>();

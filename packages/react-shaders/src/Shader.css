@@ -20,6 +20,11 @@
     isolation: isolate;
   }
 
+  /* A Card pads its first slot. A shader that fills the card comes before that slot and must not take the padding away. */
+  .vds-card > .vds-shader[data-fill]:first-child + :where(.vds-card-header, .vds-card-content, .vds-card-footer) {
+    padding-block-start: var(--card-padding-block);
+  }
+
   .vds-shader__art {
     position: absolute;
     inset: 0;
@@ -30,7 +35,7 @@
     contain: strict;
   }
 
-  /* Shown until the first frame, without WebGL, and with JavaScript off. */
+  /* Shown until the first frame, without WebGL, and when the shader does not compile. The script sets its colors. */
   .vds-shader__art::before {
     content: "";
     position: absolute;

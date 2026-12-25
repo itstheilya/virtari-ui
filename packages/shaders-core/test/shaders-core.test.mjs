@@ -1,0 +1,267 @@
+import assert from "node:assert/strict";
+import test from "node:test";
+import * as pack from "../dist/index.js";
+
+const {
+  SHADER_LIMITS, SHADER_PALETTES, SHADER_STRENGTH, createPalette, densityFor, grainTile, hueOf, paletteFrom, paramsOf, rgbToLab, strengthOf, toGlsl, toSksl,
+} = pack;
+
+/** Every shader the package exports, with the name it is exported under. New ones are picked up by themselves. */
+const SHADERS = Object.entries(pack).filter(([, value]) => value && typeof value === "object" && typeof value.source === "string");
+
+/** The lightness of the Virtari page and card in each theme, as the browser check measures them. A palette has to clear the nearer one. */
+const GROUNDS = { light: [0.975, 0, 0.002], dark: [0.209, 0.004, -0.01] };
+const BRAND_HUES = Array.from({ length: 24 }, (_, index) => index * 15);
+/** Documented in palettes.ts: neighbors are at most this many degrees of hue apart. */
+const HUE_LIMIT = 75;
+/** How far a linear sRGB channel may leave 0 to 1. The shader clips what is left. */
+const GAMUT_SLACK = 0.06;
+
+const chromaOf = ([, a, b]) => Math.hypot(a, b);
+const hueGap = (from, to) => Math.abs(((hueOf(to) - hueOf(from) + 540) % 360) - 180);
+const toLinearRgb = ([l, a, b]) => {
+  const x = (l + 0.3963377774 * a + 0.2158037573 * b) ** 3;
+  const y = (l - 0.1055613458 * a - 0.0638541728 * b) ** 3;
+  const z = (l - 0.0894841775 * a - 1.291485548 * b) ** 3;
+  return [4.0767416621 * x - 3.3077115913 * y + 0.2309699292 * z, -1.2684380046 * x + 2.6097574011 * y - 0.3413193965 * z, -0.0041960863 * x - 0.7034186147 * y + 1.707614701 * z];
+};
+
+function eachPalette(visit) {
+  for (const name of SHADER_PALETTES) {
+    for (const theme of ["light", "dark"]) {
+      for (const brandHue of BRAND_HUES) {
+        visit(createPalette(name, { ground: GROUNDS[theme], brandHue, accentHue: 130, dark: theme === "dark" }), `${name} ${theme} at brand hue ${brandHue}`, theme);
+      }
+    }
+  }
+}
+
+test("there are named palettes and each gives a ground and four colors", () => {
+  assert.ok(SHADER_PALETTES.length >= 8);
+  assert.equal(new Set(SHADER_PALETTES).size, SHADER_PALETTES.length);
+  assert.ok(SHADER_PALETTES.includes("brand"), "brand is the default of the component");
+  eachPalette((palette, label) => {
+    assert.equal(palette.colors.length, 4, label);
+    for (const color of [palette.ground, ...palette.colors]) {
+      assert.equal(color.length, 3, label);
+      assert.ok(color.every(Number.isFinite), label);
+    }
+  });
+});
+
+test("palette lightness moves one way from the ground: down in light, up in dark", () => {
+  eachPalette((palette, label, theme) => {
+    const steps = [palette.ground, ...palette.colors].map(([l]) => l);
+    for (let index = 1; index < steps.length; index++) {
+      const move = steps[index] - steps[index - 1];
+      assert.ok(theme === "light" ? move < 0 : move > 0, `${label}: step ${index} goes ${move.toFixed(3)}`);
+    }
+  });
+});
+
+test("palettes stay close to the sRGB gamut for every brand hue", () => {
+  eachPalette((palette, label) => {
+    palette.colors.forEach((color, index) => {
+      const over = Math.max(...toLinearRgb(color).map((value) => Math.max(-value, value - 1)));
+      assert.ok(over <= GAMUT_SLACK + 1e-6, `${label}: color ${index + 1} leaves sRGB by ${over.toFixed(3)}`);
+    });
+  });
+});
+
+test("a brand hue with room in sRGB keeps the authored chroma, a narrow one keeps its hue and lightness", () => {
+  const blue = hueOf(rgbToLab(0x48 / 255, 0x66 / 255, 0xe0 / 255));
+  const wide = createPalette("brand", { ground: GROUNDS.light, brandHue: blue, accentHue: 130, dark: false });
+  assert.deepEqual(wide.colors.map((color) => chromaOf(color).toFixed(3)), ["0.035", "0.095", "0.165", "0.210"]);
+  const narrow = createPalette("brand", { ground: GROUNDS.light, brandHue: 190, accentHue: 130, dark: false });
+  assert.ok(chromaOf(narrow.colors[3]) < 0.21, "cyan has less room, so the strongest color loses chroma");
+  assert.equal(narrow.colors[3][0], 0.52);
+  assert.ok(Math.abs(((hueOf(narrow.colors[3]) - 202 + 540) % 360) - 180) < 0.01, "the hue is kept: 190 + 12");
+});
+
+test("neighbor colors are at most 75 degrees of hue apart", () => {
+  eachPalette((palette, label) => {
+    if (label.startsWith("spark")) return;
+    for (let index = 1; index < 4; index++) {
+      // A color with no chroma has no hue to compare.
+      if (chromaOf(palette.colors[index]) < 1e-4 || chromaOf(palette.colors[index - 1]) < 1e-4) continue;
+      const gap = hueGap(palette.colors[index - 1], palette.colors[index]);
+      assert.ok(gap <= HUE_LIMIT + 1e-6, `${label}: colors ${index} and ${index + 1} are ${gap.toFixed(1)} degrees apart`);
+    }
+  });
+});
+
+test("spark passes a pale step between its two hues", () => {
+  for (const dark of [false, true]) {
+    const { colors } = createPalette("spark", { ground: GROUNDS[dark ? "dark" : "light"], brandHue: 292, accentHue: 130, dark });
+    const pale = colors[dark ? 2 : 1], lime = colors[dark ? 3 : 0];
+    assert.ok(chromaOf(pale) < 0.1 && pale[0] >= 0.8);
+    assert.ok(hueGap(lime, [0, Math.cos((130 * Math.PI) / 180), Math.sin((130 * Math.PI) / 180)]) < 0.01);
+  }
+});
+
+test("quiet never moves a palette further than muted text allows", () => {
+  eachPalette((palette, label) => {
+    const reach = Math.max(...palette.colors.map(([l]) => Math.abs(l - palette.ground[0])));
+    assert.ok(strengthOf("quiet", palette) * reach <= 0.11 + 1e-9, label);
+  });
+});
+
+test("brand palettes turn with the brand hue and the others do not", () => {
+  const at = (name, brandHue) => createPalette(name, { ground: GROUNDS.light, brandHue, accentHue: 130, dark: false }).colors[2];
+  assert.ok(hueGap(at("brand", 20), at("brand", 140)) > 100);
+  for (const name of ["dusk", "tide", "ember", "moss"]) assert.deepEqual(at(name, 20), at(name, 140), name);
+});
+
+test("your own colors are spread over four places in the order given", () => {
+  const ground = GROUNDS.light, a = [0.9, 0.02, 0.01], b = [0.6, 0.1, -0.05], c = [0.3, 0.05, 0.1];
+  assert.throws(() => paletteFrom([], ground), /at least one color/);
+  assert.deepEqual(paletteFrom([a], ground).colors, [a, a, a, a]);
+  const two = paletteFrom([a, b], ground).colors;
+  assert.deepEqual([two[0], two[3]], [a, b]);
+  assert.ok(Math.abs(two[1][0] - 0.8) < 1e-9 && Math.abs(two[2][0] - 0.7) < 1e-9);
+  const three = paletteFrom([a, b, c], ground).colors;
+  assert.deepEqual([three[0], three[3]], [a, c]);
+  assert.ok(three[1][0] > three[2][0], "the order is kept");
+  assert.deepEqual(paletteFrom([a, b, c, a], ground).colors.map((color) => color.map((value) => +value.toFixed(9))), [a, b, c, a]);
+  assert.equal(paletteFrom([a, b], ground).ground, ground);
+});
+
+test("rgbToLab and hueOf agree with known colors", () => {
+  const near = (actual, expected, label) => actual.forEach((value, index) => assert.ok(Math.abs(value - expected[index]) < 2e-3, `${label}: ${actual}`));
+  near(rgbToLab(1, 1, 1), [1, 0, 0], "white");
+  near(rgbToLab(0, 0, 0), [0, 0, 0], "black");
+  near(rgbToLab(1, 0, 0), [0.628, 0.2249, 0.1258], "red");
+  near(rgbToLab(0, 0, 1), [0.452, -0.0324, -0.3115], "blue");
+  assert.ok(Math.abs(hueOf(rgbToLab(1, 0, 0)) - 29.2) < 0.2);
+  near(toLinearRgb(rgbToLab(0.2, 0.5, 0.8)).map((value) => (value <= 0.0031308 ? 12.92 * value : 1.055 * value ** (1 / 2.4) - 0.055)), [0.2, 0.5, 0.8], "round trip");
+});
+
+test("strength names are ordered and numbers are kept inside 0 to 1", () => {
+  assert.ok(0 < SHADER_STRENGTH.quiet && SHADER_STRENGTH.quiet < SHADER_STRENGTH.soft && SHADER_STRENGTH.soft < SHADER_STRENGTH.vivid);
+  assert.equal(SHADER_STRENGTH.vivid, 1);
+  for (const name of Object.keys(SHADER_STRENGTH)) assert.equal(strengthOf(name), SHADER_STRENGTH[name]);
+  assert.deepEqual([-1, 0, 0.4, 1, 3].map((value) => strengthOf(value)), [0, 0, 0.4, 1, 1]);
+});
+
+test("paramsOf gives defaults, keeps the order of the definition and clamps to the limits", () => {
+  const shader = { name: "x", kind: "field", source: "", still: 0, params: { first: { default: 0.5, min: 0, max: 1 }, second: { default: 3, min: 2, max: 8 }, third: { default: -1, min: -2, max: 0 } } };
+  assert.deepEqual(paramsOf(shader), [0.5, 3, -1, 0]);
+  assert.deepEqual(paramsOf(shader, {}), [0.5, 3, -1, 0]);
+  assert.deepEqual(paramsOf(shader, { second: 5 }), [0.5, 5, -1, 0]);
+  assert.deepEqual(paramsOf(shader, { third: -9, first: 9, second: 1 }), [1, 2, -2, 0]);
+  assert.deepEqual(paramsOf(shader, { second: undefined, unknown: 4 }), [0.5, 3, -1, 0]);
+  assert.deepEqual(paramsOf({ ...shader, params: {} }, { first: 1 }), [0, 0, 0, 0]);
+});
+
+test("densityFor keeps the wanted density until the box is larger than the budget", () => {
+  assert.equal(densityFor(400, 300, 2, SHADER_LIMITS.pixels.phone), 2);
+  assert.equal(densityFor(400, 300, 1, SHADER_LIMITS.pixels.phone), 1);
+  const large = densityFor(1920, 1080, 2, SHADER_LIMITS.pixels.phone);
+  assert.ok(large < 2);
+  assert.ok(Math.abs(1920 * 1080 * large * large - SHADER_LIMITS.pixels.phone) < 1, "it fills exactly the budget");
+  assert.ok(densityFor(1920, 1080, 2, SHADER_LIMITS.pixels.desktop) > large);
+  assert.ok(Number.isFinite(densityFor(0, 0, 2, SHADER_LIMITS.pixels.phone)), "an empty box does not divide by zero");
+  assert.equal(densityFor(0, 0, 2, SHADER_LIMITS.pixels.phone), 2);
+});
+
+test("the limits are the documented ones", () => {
+  assert.equal(SHADER_LIMITS.fps, 30);
+  assert.equal(SHADER_LIMITS.density, 2);
+  assert.ok(SHADER_LIMITS.pixels.phone < SHADER_LIMITS.pixels.desktop);
+});
+
+test("the grain tile is fine, even and the same every time", () => {
+  const size = 128, tile = grainTile(size);
+  assert.equal(tile.length, size * size * 4);
+  assert.deepEqual(grainTile(size), tile, "the same tile on the server and in the browser");
+  assert.equal(grainTile(32).length, 32 * 32 * 4);
+  let white = 0, signed = 0, total = 0;
+  const value = new Float32Array(size * size);
+  for (let index = 0; index < size * size; index++) {
+    const [r, g, b, a] = tile.subarray(index * 4, index * 4 + 4);
+    assert.ok((r === 0 || r === 255) && r === g && g === b, "only black or white, the amount is in alpha");
+    if (r) white++;
+    value[index] = (r ? 1 : -1) * a;
+    signed += value[index];
+    total += a;
+  }
+  assert.ok(total / (size * size) > 20, "there is grain to see");
+  assert.ok(Math.abs(white / (size * size) - 0.5) < 0.03, "as much white as black, so it does not tint");
+  assert.ok(Math.abs(signed) / total < 0.02, "it neither lightens nor darkens the image");
+  // No blotches: the average over any 8 by 8 block, wrapping at the edges, is far below one pixel's amount.
+  const mean = total / (size * size);
+  let worst = 0;
+  for (let y = 0; y < size; y += 4) {
+    for (let x = 0; x < size; x += 4) {
+      let sum = 0;
+      for (let j = 0; j < 8; j++) for (let i = 0; i < 8; i++) sum += value[((y + j) % size) * size + ((x + i) % size)];
+      worst = Math.max(worst, Math.abs(sum / 64));
+    }
+  }
+  assert.ok(worst < mean * 0.25, `a block averages ${worst.toFixed(1)} against ${mean.toFixed(1)} per pixel`);
+});
+
+test("every shader is exported under its own name, once", () => {
+  assert.ok(SHADERS.some(([key]) => key === "mesh"), "mesh is the default background");
+  for (const [key, shader] of SHADERS) assert.equal(shader.name, key, `export ${key} is named ${shader.name}`);
+  const names = SHADERS.map(([, shader]) => shader.name);
+  assert.equal(new Set(names).size, names.length);
+  for (const name of names) assert.match(name, /^[a-z][a-z0-9]*$/, "a name is one lowercase word, so it is also a valid identifier in the source");
+});
+
+test("every shader has at most four params with defaults inside their limits", () => {
+  for (const [, shader] of SHADERS) {
+    const params = Object.entries(shader.params);
+    assert.ok(params.length <= 4, `${shader.name} has ${params.length} params and u_param holds four`);
+    for (const [key, { default: base, min, max }] of params) {
+      assert.ok([base, min, max].every(Number.isFinite), `${shader.name}.${key}`);
+      assert.ok(min < max, `${shader.name}.${key}: min ${min} is not below max ${max}`);
+      assert.ok(min <= base && base <= max, `${shader.name}.${key}: default ${base} is outside ${min} to ${max}`);
+    }
+    assert.deepEqual(paramsOf(shader).slice(0, params.length), params.map(([, param]) => param.default));
+  }
+});
+
+test("every shader states its kind, still frame and grain within range", () => {
+  for (const [, shader] of SHADERS) {
+    assert.ok(["field", "detail"].includes(shader.kind), shader.name);
+    assert.ok(Number.isFinite(shader.still) && shader.still >= 0, `${shader.name}.still`);
+    if (shader.grain !== undefined) assert.ok(shader.grain >= 0 && shader.grain <= 1, `${shader.name}.grain`);
+    if (shader.resolution !== undefined) {
+      assert.equal(shader.kind, "field", `${shader.name}: only a field is drawn small`);
+      assert.ok(shader.resolution > 0 && shader.resolution <= 1, `${shader.name}.resolution`);
+    }
+    if (shader.pointer) assert.match(shader.source, /u_pointer/, `${shader.name} says it follows the pointer`);
+    else assert.doesNotMatch(shader.source, /u_pointer/, `${shader.name} reads u_pointer without pointer: true`);
+  }
+});
+
+test("every shader source keeps to the part of GLSL that WebGL and Skia share", () => {
+  const builtIn = new Set(["main", "paint", "labToRgb", "dither", "ditherHash", "hash", "noise", "noiseGradient", "fbm", "rotate", "ramp", "rampStep", "mix", "clamp", "smoothstep", "step", "length", "distance", "dot", "cross", "normalize", "fract", "floor", "ceil", "mod", "min", "max", "abs", "sign", "pow", "exp", "log", "sqrt", "sin", "cos", "tan", "atan", "reflect"]);
+  for (const [, shader] of SHADERS) {
+    const { source, name } = shader;
+    assert.match(source, /vec4\s+shade\s*\(\s*vec2\s+uv\s*,\s*vec2\s+p\s*,\s*vec2\s+px\s*,\s*float\s+t\s*\)/, `${name} defines shade(uv, p, px, t)`);
+    assert.doesNotMatch(source, /^\s*#/m, `${name}: no preprocessor`);
+    assert.doesNotMatch(source, /\b(dFdx|dFdy|fwidth|texture2D|texture|sampler2D|gl_FragCoord|gl_FragColor)\b/, `${name}: no derivatives, textures or WebGL names`);
+    assert.doesNotMatch(source, /\bwhile\b/, `${name}: loops have constant bounds`);
+    for (const [, helper] of source.matchAll(/^\s*(?:float|vec[234]|mat[234]|void|int|bool)\s+(\w+)\s*\(/gm)) {
+      if (helper === "shade") continue;
+      assert.ok(helper.startsWith(name), `${name}: helper ${helper} must start with the name of the shader`);
+      assert.ok(!builtIn.has(helper), `${name}: helper ${helper} is named like a shared function`);
+    }
+    for (const param of ["x", "y", "z", "w"].slice(Object.keys(shader.params).length)) {
+      assert.doesNotMatch(source, new RegExp(`u_param\\.${param}\\b`), `${name} reads u_param.${param} and has no param for it`);
+    }
+    for (const compose of [toGlsl, toSksl]) {
+      const text = compose(shader);
+      assert.ok(text.includes(source) && text.includes("vec4 paint(vec2 at)"), `${name} composes`);
+      for (const used of shader.uses ?? []) assert.match(text, new RegExp(`\\b${used}\\s*\\(`), `${name} uses ${used}`);
+    }
+    assert.match(toGlsl(shader), /^precision highp float;/);
+    assert.match(toSksl(shader), /half4 main\(vec2 at\)/);
+  }
+});
+
+test("an unknown shared function is an error when the source is composed", () => {
+  assert.throws(() => toGlsl({ name: "x", kind: "field", source: "", still: 0, params: {}, uses: ["nothing"] }), /Unknown shader function "nothing"/);
+});

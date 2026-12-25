@@ -1,5 +1,5 @@
 import type { ReactNode } from "react";
-import { IconBook2, IconRuler, IconPalette, IconTypography, IconIcons, IconLayoutBoard, IconLayout, IconLayoutNavbar, IconCompass, IconLayoutBottombar, IconLayoutSidebar, IconTool, IconLanguage, IconClick, IconCursorText, IconNumbers, IconForms, IconSelector, IconSquareCheck, IconCircleDot, IconToggleLeft, IconToggleRight, IconAdjustmentsHorizontal, IconCalendar, IconLayoutList, IconCode, IconTag, IconUserCircle, IconCards, IconHeading, IconLetterT, IconSeparatorHorizontal, IconKeyboard, IconProgress, IconSquareRounded, IconLoader2, IconMessage2, IconAlertCircle, IconMenu, IconBell, IconChevronRight, IconLayoutGrid, IconChevronDown, IconArrowsVertical, IconTable, IconPackage, IconBuildingStore, IconTableRow, IconUpload, IconTerminal2, IconGitBranch, IconCircle, IconChartHistogram } from "@virtari-packages/react-icons";
+import { IconBook2, IconRuler, IconPalette, IconTypography, IconIcons, IconLayoutBoard, IconLayout, IconLayoutNavbar, IconCompass, IconLayoutBottombar, IconLayoutSidebar, IconTool, IconLanguage, IconClick, IconCursorText, IconNumbers, IconForms, IconSelector, IconSquareCheck, IconCircleDot, IconToggleLeft, IconToggleRight, IconAdjustmentsHorizontal, IconCalendar, IconLayoutList, IconCode, IconTag, IconUserCircle, IconCards, IconHeading, IconLetterT, IconSeparatorHorizontal, IconKeyboard, IconProgress, IconSquareRounded, IconLoader2, IconMessage2, IconAlertCircle, IconMenu, IconBell, IconChevronRight, IconLayoutGrid, IconChevronDown, IconArrowsVertical, IconTable, IconPackage, IconBuildingStore, IconTableRow, IconUpload, IconTerminal2, IconGitBranch, IconCircle, IconChartHistogram, IconSparkles } from "@virtari-packages/react-icons";
 
 const navIconProps = { size: 16, stroke: 1.75 } as const;
 
@@ -85,6 +85,7 @@ const ICONS: Record<string, ReactNode> = {
   fieldset: <IconForms {...navIconProps} />,
   stepper: <IconProgress {...navIconProps} />,
   charts: <IconChartHistogram {...navIconProps} />,
+  shaders: <IconSparkles {...navIconProps} />,
   timeline: <IconArrowsVertical {...navIconProps} />,
   "tag-input": <IconTag {...navIconProps} />,
   flow: <IconGitBranch {...navIconProps} />,
@@ -163,6 +164,7 @@ export const NAV_ITEMS: NavGroupData[] = [
       "skeleton",
       "spinner",
       "empty-state",
+      "shaders",
     ],
   },
   {

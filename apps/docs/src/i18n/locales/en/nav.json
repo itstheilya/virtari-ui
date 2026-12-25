@@ -74,6 +74,7 @@
   "fieldset": "Fieldset",
   "stepper": "Stepper",
   "charts": "Charts",
+  "shaders": "Shaders",
   "timeline": "Timeline",
   "tag-input": "Tag Input",
   "flow": "React Flow",

@@ -37,8 +37,9 @@ export function readPalette(host: HTMLElement, palette: ShaderPaletteInput): { p
   const ground = readColor(resolve(host, "var(--shader-ground)"), resolve(host, "var(--vds-canvas-bg, Canvas)"));
   const dark = ground[0] < 0.55;
   if (typeof palette !== "string") return { palette: paletteFrom(palette.map((color) => readColor(resolve(host, color))), ground), dark };
-  const brandHue = hueOf(readColor(resolve(host, "var(--vds-color-primary-9, #4866e0)")));
-  return { palette: createPalette(palette, { ground, brandHue, dark }), dark };
+  const hue = (token: string) => hueOf(readColor(resolve(host, token)));
+  const brandHue = hue("var(--vds-color-primary-9)"), accentHue = hue("var(--vds-color-accent-9)");
+  return { palette: createPalette(palette, { ground, brandHue, accentHue, dark }), dark };
 }
 
 /** The colors as CSS, for the plain gradient shown before the first frame and without WebGL. */
