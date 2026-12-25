@@ -451,9 +451,7 @@
     --vds-gap-group: var(--vds-space-4);
     --vds-gap-section: var(--vds-space-6);
 
-    /* Page spacing: the distances between the large parts of a page. Each step
-       is clearly larger than the one before it. The two widest follow the
-       window, so a page needs no breakpoint for them. */
+    /* Page spacing, between the large parts of a page. */
     --vds-page-gap-heading: var(--vds-space-2);
     --vds-page-gap-block: var(--vds-space-6);
     --vds-page-gap-part: var(--vds-space-10);

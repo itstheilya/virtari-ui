@@ -27,7 +27,7 @@ import {
   type Rgb,
   type Spring,
 } from './engine'
-import { createAdapting, legible, legibleCover, readLevels, type GlassLevels } from './adapt'
+import { createAdapting, legible, legibleCover, printOf, readLevels, type GlassLevels } from './adapt'
 import { FROSTED, faceOf, frameOf, labelsOn, type GlassLook, type GlassSurface } from './face'
 
 /** `clear` bends the page behind it. `tinted` is painted in the host's own CSS background colour. */
@@ -63,14 +63,13 @@ export type GlassOptics = {
   refraction?: number
   /**
    * How the rim bends. `edge` (default): along the rim, as deep as the bevel. `radial`: towards
-   * the centre, by 6.5% of the viewport × `refraction`, fading over half the glass (`bendCurve`
-   * sets how fast, `bendDepth` how far), and the frost blurs the bent picture: the SVG card's rim.
-   * `bezel`: straight in from the rim, as light bends through a rounded bezel (Glisse's glass,
+   * the centre, by 6.5% of the viewport × `refraction`, over half the glass (`bendCurve`: how
+   * fast, `bendDepth`: how far). `bezel`: straight in from the rim (Glisse's glass,
    * github.com/0kzh/glisse, MIT). `bendDepth` is then the bevel's width as a share of half the
-   * glass's shorter side (0–1; 1 is a dome: a lens; left out: 0.3 of the shorter side, 36px at
-   * most), `refraction` how far the rim bends as a share of that width (default 2; half of it is
-   * the pull at the very edge; below 0 it bends the other way), `dispersion` how far the colours
-   * split (default 0.6) and `zoom` how much the middle magnifies. `bendCurve` and `magnify` are unused.
+   * shorter side (1 is a dome; default 0.3 of the shorter side, 36px at most), `refraction` the
+   * bend as a share of that width (default 2; below 0 it bends the other way), `dispersion` the
+   * split of the colours (default 0.6) and `zoom` how much the middle magnifies; `bendCurve` and
+   * `magnify` are unused.
    */
   bendMode?: 'edge' | 'radial' | 'bezel'
   /** × how far in from the rim the bend reaches (default 1). */
@@ -175,15 +174,16 @@ export const lightGlass = (host: Element) => lightOf.get(host)?.()
 
 const stretchOf = new WeakMap<Element, (sx: number, sy: number, most: number) => void>()
 /**
- * Tells the glass of `host` that its owner has stretched it (a CSS `scale` of `sx` by `sy`, as
- * GlassTabBar's bar has under a pull), as the engine does for a button's pull: the glass undoes
- * the stretch on its canvas and draws it itself, so its ends stay round and it bends what really
- * lies behind it. `most`: the furthest it is ever stretched, as a share of its size; the canvas
- * keeps that room for good, so call it once (`1, 1`) before the first stretch. Call it on the
- * engine's frame (`engine.drive`), after writing the host's style.
+ * Tells the glass of `host` that its owner has stretched it (a CSS `scale` of `sx` by `sy`): the
+ * glass undoes the stretch on its canvas and draws it itself, so its ends stay round. `most`: the
+ * furthest it is ever stretched, a room the canvas keeps for good, so call it once (`1, 1`)
+ * before the first stretch. Call it on the engine's frame (`engine.drive`), after writing the
+ * host's style.
  */
 export const stretchGlass = (host: Element, sx: number, sy: number, most: number) => stretchOf.get(host)?.(sx, sy, most)
 
+/** From this many device px on, a glass is large: a new picture of the page is compared with the last one before it is drawn. */
+const LARGE = 100_000
 /**
  * Text behind clear glass gets in the way of the glass's own label: there it takes GlassCard's
  * cover and frost, and `in` / `out` are how fast it does and lets go (per second). It lets go
@@ -281,22 +281,16 @@ export function whenSettled(hold: (timer: number) => void, take: () => void) {
   hold(window.setTimeout(settle, SETTLE.after))
 }
 /**
- * Glass that grows frame by frame (`slack`: an accordion's tile opening) would get a canvas of a
- * new size on every one of those frames: a new backing store, new textures, and a box for the
- * page to lay out again. Its canvas grows by this many px at a time instead, upwards: the rows
- * it has to spare lie above the glass, clear. (Room above the start of a page is never scrolled
- * to, and the glass keeps its place from the canvas's bottom, where its pictures are anchored:
- * it is drawn the same to the pixel.)
+ * Glass that grows frame by frame (`slack`: an accordion's tile opening) grows its canvas by this
+ * many px at a time, not on every frame. The spare rows lie above the glass, clear: room above
+ * the start of a page is never scrolled to, and the pictures are anchored at the canvas's bottom.
  */
 const GROW = 24
 /**
- * Glass that grows sideways too (room beside it in its picture: an accordion's pill opening into
- * its card) keeps its canvas's width to steps of this many px, the same way: the columns it has
- * to spare lie past the glass's right edge, clear, and the glass keeps its place from the
- * canvas's left. Glass that never changes width has no use for them (`slack.fixedWidth`), and
- * they are in the way where it stands at the edge of a screen: iOS counts what reaches past the
- * right edge of the viewport into the page's width, even from glass that is pinned to it (a
- * toast), and the whole page can then be dragged sideways.
+ * The same for glass that grows sideways (an accordion's pill opening into its card): its
+ * canvas's width goes in steps of this many px, spare on the right. Glass that never changes
+ * width says `slack.fixedWidth`: at the edge of a screen, iOS counts the spare columns into the
+ * page's width, and the page could be dragged sideways.
  */
 const GROW_WIDE = 128
 
@@ -445,6 +439,8 @@ export function createGlassLayer(host: HTMLElement, options: GlassLayerOptions =
     stale: true,
     /** The surface colour the picture was last filled with. */
     fill: '',
+    /** What the picture of a large glass shows, as one number (printOf). */
+    print: null as number | null,
     // Where the glass and the page were when the picture was taken, and what the walk found:
     // elements pinned to the viewport, and whether everything else scrolls as one piece.
     size: '',
@@ -550,6 +546,10 @@ export function createGlassLayer(host: HTMLElement, options: GlassLayerOptions =
     } else if (covering && !letGo) {
       letGo = window.setTimeout(() => {
         letGo = 0
+        // (What is past the edge of the screen is not pictured: glass on its way out has lost sight
+        // of the text, not left it, and would thin out over ten frames as it goes.)
+        const at = host.getBoundingClientRect()
+        if (!view.visible || at.top < 0 || at.bottom > innerHeight || at.left < 0 || at.right > innerWidth) return
         covering = 0
         engine.wake()
       }, OVER_TEXT.after)
@@ -1103,13 +1103,10 @@ export function createGlassLayer(host: HTMLElement, options: GlassLayerOptions =
                 // How far the glass has gone over the page since the picture was taken.
                 const dx = lx - page.lx + scrollX - page.sx
                 const dy = ly - page.ly + scrollY - page.sy
-                // Scrolling with the page, the glass keeps the same page behind it: the picture it has
-                // is still right. Not when something in it moves by itself, or is pinned to the
-                // viewport (a sticky header) and is in what the glass reads: in the page as it is
-                // now, or in the picture, where it was painted when that was taken.
-                // Without a scroll since, what is pinned is as still as the rest of the page: the
-                // picture is only short of a pinned element the glass has come to since (it holds
-                // those the glass touched when it was taken, and no other).
+                // Scrolling with the page, the glass keeps the same page behind it: the picture it
+                // has is still right, unless something in it moves by itself or is pinned to the
+                // viewport (a sticky header), now or when it was taken. Without a scroll since, the
+                // picture is only short of a pinned element the glass has come to since.
                 const touching = page.pinned.filter((el) => {
                   const b = el.getBoundingClientRect()
                   return b.width > 0 && b.height > 0 && b.right > region.left && b.left < region.right && b.bottom > region.top && b.top < region.bottom
@@ -1120,10 +1117,8 @@ export function createGlassLayer(host: HTMLElement, options: GlassLayerOptions =
                     : page.rigid && !touching.length && !page.pins.some((b) => b.right > dx - padX && b.left < dx + w + padX && b.bottom > dy - padTop && b.top < dy + h + padBottom)
                 const rides = !live && still && page.size === `${target.width}:${target.height}` && Math.abs(dx) < 0.05 && Math.abs(dy) < 0.05
                 // A picture taken with room to spare (`slack`) still holds the page behind glass that
-                // has moved or grown since, as long as all the glass reads lies inside it: the same
-                // picture is read from where the glass now is. Under the same terms as a scroll.
-                // The page is still (that is what `slack` says), so the picture's age is not held
-                // against it: glass asked to draw again where it already was reads the one it has.
+                // has moved or grown since, as long as all the glass reads lies inside it: it is read
+                // from where the glass now is, under the same terms as a scroll, whatever its age.
                 const at = back.getTransform()
                 const moved = key !== page.key
                 // (A twentieth of a px either way, as a scroll is given: glass with no room one way has not moved that way.)
@@ -1144,18 +1139,17 @@ export function createGlassLayer(host: HTMLElement, options: GlassLayerOptions =
                   page.near = view.near
                   page.stale = true
                 }
-                // The page is re-painted when the glass moves over it, and at most every 120 ms otherwise.
-                // `live` reads it again every frame at 60 Hz, and every second or third frame on a faster display.
-                // Not while the page scrolls and the glass rides along (`carried`): nothing behind it
-                // changes then, and a picture every 120 ms of a scroll is a hitch every 120 ms on a
-                // phone. It takes one once the scroll has ended instead, for what the scroll brought in.
-                // (Glass inside its picture takes the next one where it comes to rest, or at once
-                // when the colour of the page itself has changed: a theme.)
+                // The page is re-painted when the glass moves over it, and at most every 120 ms
+                // otherwise. `live` reads it every frame at 60 Hz, and every second or third on a
+                // faster display. Not while the page scrolls and the glass rides along (`carried`):
+                // it takes one once the scroll has ended. (Glass inside its picture takes the next
+                // where it comes to rest, or at once when the page's colour has changed: a theme.)
                 const aged = now - page.at > (live ? 12 : 120)
                 const carried = rides && byScroll
                 const again = !!page.ctx && (page.stale || (holds ? recoloured : (moved && !rides) || (aged && !carried)))
                 clearTimeout(page.timer)
                 page.timer = 0
+                let same = false
                 if (page.ctx && again) {
                   page.stale = false
                   page.key = key
@@ -1191,6 +1185,7 @@ export function createGlassLayer(host: HTMLElement, options: GlassLayerOptions =
                     region: reach,
                     // (What is pinned to the viewport is pictured where the glass itself is, not in the room around it.)
                     pinnedIn: region,
+                    behind: host,
                     skip: (el) => el === host || el === canvas || el.hasAttribute('data-vds-glass-skip') || !!view.near?.includes(el) || (!!except && el.matches(except)),
                     onStale: () => {
                       page.stale = true
@@ -1211,6 +1206,10 @@ export function createGlassLayer(host: HTMLElement, options: GlassLayerOptions =
                     page.painted.push(el)
                     page.pins.push({ left: b.left - lx, top: b.top - ly, right: b.right - lx, bottom: b.bottom - ly })
                   }
+                  // A large glass whose new picture shows what the last one did is not drawn for it.
+                  const print = target.width * target.height >= LARGE ? printOf(page.canvas) : null
+                  same = print !== null && print === page.print
+                  page.print = print
                 }
                 back.save()
                 back.setTransform(1, 0, 0, 1, 0, 0)
@@ -1240,7 +1239,7 @@ export function createGlassLayer(host: HTMLElement, options: GlassLayerOptions =
                 const shifted = read !== page.read
                 page.read = read
                 if (kept && shifted) movedAt = now
-                return again || recoloured || shifted
+                return (again && !same) || recoloured || shifted
               },
               refract: lerp(44, 37, pc) * Math.max(0, o?.refraction ?? 1),
               magnify: Math.max(0, o?.magnify ?? 0),
@@ -1356,14 +1355,11 @@ export function createGlassLayer(host: HTMLElement, options: GlassLayerOptions =
     attributes: true,
     attributeFilter: ['class', 'disabled', 'aria-pressed', 'aria-checked', 'aria-selected', 'aria-expanded', 'data-state'],
   })
-  // A scroll never changes the glass: sizes and colours are not read again. When it is the page
-  // that scrolls, the glass and what lies behind it go by together (`scrolled`). A box that
-  // scrolls with the glass inside it is another matter: the glass has moved in the window and
-  // the page around that box has not, so the picture is taken again (one with room to spare,
-  // read from where the glass now is, would show the page sliding the wrong way). A box that
-  // scrolls under the glass is read as the page behind still glass is, and one that scrolls
-  // elsewhere on the page is nothing to the glass: it draws nothing. (What the rim mirrors of a
-  // box that scrolls beside it is the engine's to take again: see `around` on GlassView.)
+  // A scroll never changes the glass: sizes and colours are not read again. When the page scrolls,
+  // the glass and what lies behind it go by together (`scrolled`). When a box scrolls with the glass
+  // inside it, the picture is taken again: the glass has moved and the page around the box has not. A
+  // box that scrolls under the glass is read as the page behind still glass is; one elsewhere draws
+  // nothing. (What the rim mirrors is the engine's to take: see `around` on GlassView.)
   const onScroll = (e: Event) => {
     const box = e.target instanceof Element ? e.target : null
     // The host scrolls its own content: the glass stays, and only its canvas is put back (unless the browser holds it).
