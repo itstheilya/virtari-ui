@@ -6413,6 +6413,57 @@ publishing with OIDC.
       "docs": "Import from \"./src/virtari/components/separator\". Source and styles are installed into your project and can be edited."
     },
     {
+      "name": "shaders",
+      "type": "registry:ui",
+      "title": "Shaders",
+      "description": "Shaders source component with Virtari tokens, behavior, and editable styles.",
+      "author": "Virtari",
+      "registryDependencies": [
+        "itstheilya/virtari-ui/virtari-base#cli-v0.1.9",
+        "itstheilya/virtari-ui/virtari-license#cli-v0.1.9",
+        "itstheilya/virtari-ui/virtari-shaders-core#cli-v0.1.9",
+        "itstheilya/virtari-ui/virtari-utils#cli-v0.1.9"
+      ],
+      "files": [
+        {
+          "path": "registry/virtari/shaders/color.ts",
+          "type": "registry:file",
+          "target": "~/src/virtari/components/shaders/color.ts"
+        },
+        {
+          "path": "registry/virtari/shaders/gl.ts",
+          "type": "registry:file",
+          "target": "~/src/virtari/components/shaders/gl.ts"
+        },
+        {
+          "path": "registry/virtari/shaders/index.ts",
+          "type": "registry:file",
+          "target": "~/src/virtari/components/shaders/index.ts"
+        },
+        {
+          "path": "registry/virtari/shaders/Shader.css",
+          "type": "registry:file",
+          "target": "~/src/virtari/components/shaders/Shader.css"
+        },
+        {
+          "path": "registry/virtari/shaders/Shader.tokens.css",
+          "type": "registry:file",
+          "target": "~/src/virtari/components/shaders/Shader.tokens.css"
+        },
+        {
+          "path": "registry/virtari/shaders/Shader.tsx",
+          "type": "registry:file",
+          "target": "~/src/virtari/components/shaders/Shader.tsx"
+        },
+        {
+          "path": "registry/virtari/shaders/ticker.ts",
+          "type": "registry:file",
+          "target": "~/src/virtari/components/shaders/ticker.ts"
+        }
+      ],
+      "docs": "Import from \"./src/virtari/components/shaders\". Source and styles are installed into your project and can be edited."
+    },
+    {
       "name": "sidebar",
       "type": "registry:ui",
       "title": "Sidebar",
@@ -7319,6 +7370,118 @@ publishing with OIDC.
       "docs": "Import from \"./src/virtari/components/yoopta-editor\". Source and styles are installed into your project and can be edited."
     },
     {
+      "name": "virtari-shaders-core",
+      "type": "registry:lib",
+      "title": "Shaders Core",
+      "description": "Shader sources, palettes and settings shared by the Virtari web and React Native shader packs. No DOM and no React.",
+      "author": "Virtari",
+      "files": [
+        {
+          "path": "registry/virtari/virtari-shaders-core/compose.ts",
+          "type": "registry:file",
+          "target": "~/src/virtari/lib/shaders-core/compose.ts"
+        },
+        {
+          "path": "registry/virtari/virtari-shaders-core/glsl.ts",
+          "type": "registry:file",
+          "target": "~/src/virtari/lib/shaders-core/glsl.ts"
+        },
+        {
+          "path": "registry/virtari/virtari-shaders-core/grain.ts",
+          "type": "registry:file",
+          "target": "~/src/virtari/lib/shaders-core/grain.ts"
+        },
+        {
+          "path": "registry/virtari/virtari-shaders-core/index.ts",
+          "type": "registry:file",
+          "target": "~/src/virtari/lib/shaders-core/index.ts"
+        },
+        {
+          "path": "registry/virtari/virtari-shaders-core/palettes.ts",
+          "type": "registry:file",
+          "target": "~/src/virtari/lib/shaders-core/palettes.ts"
+        },
+        {
+          "path": "registry/virtari/virtari-shaders-core/settings.ts",
+          "type": "registry:file",
+          "target": "~/src/virtari/lib/shaders-core/settings.ts"
+        },
+        {
+          "path": "registry/virtari/virtari-shaders-core/shaders/aurora.ts",
+          "type": "registry:file",
+          "target": "~/src/virtari/lib/shaders-core/shaders/aurora.ts"
+        },
+        {
+          "path": "registry/virtari/virtari-shaders-core/shaders/contour.ts",
+          "type": "registry:file",
+          "target": "~/src/virtari/lib/shaders-core/shaders/contour.ts"
+        },
+        {
+          "path": "registry/virtari/virtari-shaders-core/shaders/dots.ts",
+          "type": "registry:file",
+          "target": "~/src/virtari/lib/shaders-core/shaders/dots.ts"
+        },
+        {
+          "path": "registry/virtari/virtari-shaders-core/shaders/film.ts",
+          "type": "registry:file",
+          "target": "~/src/virtari/lib/shaders-core/shaders/film.ts"
+        },
+        {
+          "path": "registry/virtari/virtari-shaders-core/shaders/fluted.ts",
+          "type": "registry:file",
+          "target": "~/src/virtari/lib/shaders-core/shaders/fluted.ts"
+        },
+        {
+          "path": "registry/virtari/virtari-shaders-core/shaders/gel.ts",
+          "type": "registry:file",
+          "target": "~/src/virtari/lib/shaders-core/shaders/gel.ts"
+        },
+        {
+          "path": "registry/virtari/virtari-shaders-core/shaders/halo.ts",
+          "type": "registry:file",
+          "target": "~/src/virtari/lib/shaders-core/shaders/halo.ts"
+        },
+        {
+          "path": "registry/virtari/virtari-shaders-core/shaders/index.ts",
+          "type": "registry:file",
+          "target": "~/src/virtari/lib/shaders-core/shaders/index.ts"
+        },
+        {
+          "path": "registry/virtari/virtari-shaders-core/shaders/liquid.ts",
+          "type": "registry:file",
+          "target": "~/src/virtari/lib/shaders-core/shaders/liquid.ts"
+        },
+        {
+          "path": "registry/virtari/virtari-shaders-core/shaders/mesh.ts",
+          "type": "registry:file",
+          "target": "~/src/virtari/lib/shaders-core/shaders/mesh.ts"
+        },
+        {
+          "path": "registry/virtari/virtari-shaders-core/shaders/silk.ts",
+          "type": "registry:file",
+          "target": "~/src/virtari/lib/shaders-core/shaders/silk.ts"
+        },
+        {
+          "path": "registry/virtari/virtari-shaders-core/shaders/smoke.ts",
+          "type": "registry:file",
+          "target": "~/src/virtari/lib/shaders-core/shaders/smoke.ts"
+        },
+        {
+          "path": "registry/virtari/virtari-shaders-core/shaders/wake.ts",
+          "type": "registry:file",
+          "target": "~/src/virtari/lib/shaders-core/shaders/wake.ts"
+        },
+        {
+          "path": "registry/virtari/virtari-shaders-core/types.ts",
+          "type": "registry:file",
+          "target": "~/src/virtari/lib/shaders-core/types.ts"
+        }
+      ],
+      "registryDependencies": [
+        "itstheilya/virtari-ui/virtari-license#cli-v0.1.9"
+      ]
+    },
+    {
       "name": "virtari-tokens",
       "type": "registry:style",
       "title": "Tokens",
@@ -7722,6 +7885,7 @@ publishing with OIDC.
         "itstheilya/virtari-ui/segmented-control#cli-v0.1.9",
         "itstheilya/virtari-ui/select#cli-v0.1.9",
         "itstheilya/virtari-ui/separator#cli-v0.1.9",
+        "itstheilya/virtari-ui/shaders#cli-v0.1.9",
         "itstheilya/virtari-ui/sidebar#cli-v0.1.9",
         "itstheilya/virtari-ui/skeleton#cli-v0.1.9",
         "itstheilya/virtari-ui/slider#cli-v0.1.9",

@@ -45,6 +45,11 @@ All documentation sections importing this package (some demonstrate another pack
 - `introduction/5` — {t("cssFeatures.title")}; source `apps/docs/src/pages/IntroductionPage.tsx` lines 64–76.
 - `introduction/6` — {t("quickStart.title")}; source `apps/docs/src/pages/IntroductionPage.tsx` lines 78–82.
 - `introduction/7` — {t("architecture.title")}; source `apps/docs/src/pages/IntroductionPage.tsx` lines 84–86.
+- `shaders/1` — {say("All shaders", "همهٔ شیدرها")}; source `apps/docs/src/pages/ShadersPage.tsx` lines 275–306.
+- `shaders/2` — {say("Playground", "زمین بازی")}; source `apps/docs/src/pages/ShadersPage.tsx` lines 309–372.
+- `shaders/3` — {say("In real places", "در جاهای واقعی")}; source `apps/docs/src/pages/ShadersPage.tsx` lines 375–498.
+- `shaders/4` — {say("Rules of use", "قاعده‌های استفاده")}; source `apps/docs/src/pages/ShadersPage.tsx` lines 500–549.
+- `shaders/5` — {say("Usage", "استفاده")}; source `apps/docs/src/pages/ShadersPage.tsx` lines 551–578.
 - `tokens-reference/1` — {text("Every definition, with its scope", "هر تعریف، همراه با محدودهٔ اثر")}; source `apps/docs/src/pages/TokensReferencePage.tsx` lines 25–29.
 - `tokens-reference/2` — {text("Token reference", "مرجع توکن‌ها")}; source `apps/docs/src/pages/TokensReferencePage.tsx` lines 30–54.
 - `utilities/1` — {text("Use the actual class, with its exact value", "نام واقعی کلاس و مقدار دقیق آن")}; source `apps/docs/src/pages/UtilitiesPage.tsx` lines 33–37.

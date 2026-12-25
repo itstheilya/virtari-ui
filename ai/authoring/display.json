@@ -307,14 +307,14 @@
     {
       "id": "react-shaders",
       "category": "display",
-      "description": "Draw themed backgrounds and textures on the graphics chip for chosen places: a hero, a card header, an empty state, one marked card. One Shader component, twelve shaders, eight palettes, one shared WebGL context.",
+      "description": "Draw themed backgrounds and textures on the graphics chip for chosen places: a hero, a card header, an empty state, one marked card. One Shader component, twelve shaders, nine palettes, one shared WebGL context.",
       "guidance": [
         "Import Shader and each shader by name (mesh, smoke, silk, aurora, liquid, gel, film, fluted, dots, contour, halo, wake) and import @virtari-packages/react-shaders/styles once. In a source-owned project run virtari add shaders; it installs alone.",
         "Wrap content with <Shader shader={mesh}> to give it a background, or put <Shader fill … /> as the first child of a positioned parent such as Card to lie behind its content.",
         "Pick by place: mesh is the default background, smoke the quietest one behind text, silk and aurora for heroes and bands, liquid, gel and film for a hero or one feature card, fluted, dots and contour as texture, halo around one highlighted card or prompt field, wake around a dragged divider. docs/shaders.md has the full table.",
-        "Use strength=\"quiet\" under text: --vds-color-text stays above 4.5:1 in every shader and palette. Under --vds-color-text-muted use strength={0.14} (0.2 when the palette is not ink), or keep muted text off the shader. soft and vivid are for places with no text on them.",
+        "Use strength=\"quiet\" under text: --vds-color-text and --vds-color-text-muted stay above 4.5:1 in every shader and named palette. soft and vivid are for places with no text on them.",
         "Let at most one shader move in view. Give the others motion=\"still\" or motion=\"hover\". Reduced motion, a software renderer, a fixed time and speed 0 draw one frame.",
-        "palette takes brand, neutral, ink, pearl (these turn with the brand hue), dusk, tide, ember, moss, or one to four CSS colors from faint to strong, which may be var(--vds-…) tokens. The picture follows data-theme, data-brand and the reading direction.",
+        "palette takes brand, spark (brand with the accent as a highlight), neutral, ink, pearl (these turn with the brand hue), dusk, tide, ember, moss, or one to four CSS colors from faint to strong, which may be var(--vds-…) tokens. The picture follows data-theme, data-brand and the reading direction.",
         "Set --shader-ground in CSS when the shader sits on a surface other than the page canvas, or the card when fill is used. fade melts one edge, or all four, into that surface.",
         "Pass params for the shader's own numbers; pass a function to change them on every frame without a render, as wake needs."
       ],

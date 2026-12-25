@@ -64,6 +64,7 @@ Repository-generated reference for the current Virtari packages. Read individual
 - [@virtari-packages/react-segmented-control](/ai/skills/virtari-react-segmented-control/SKILL.md): Single-value segmented radio control sharing the Tabs segmented track and nested-radius styling.
 - [@virtari-packages/react-select](/ai/skills/virtari-react-select/SKILL.md): Single-choice Select and searchable, multiple, asynchronous or virtualized Combobox compositions.
 - [@virtari-packages/react-separator](/ai/skills/virtari-react-separator/SKILL.md): Separate adjacent regions with decorative or semantic horizontal and vertical rules and optional horizontal labels.
+- [@virtari-packages/react-shaders](/ai/skills/virtari-react-shaders/SKILL.md): Draw themed backgrounds and textures on the graphics chip for chosen places: a hero, a card header, an empty state, one marked card. One Shader component, twelve shaders, nine palettes, one shared WebGL context.
 - [@virtari-packages/react-sidebar](/ai/skills/virtari-react-sidebar/SKILL.md): Application sidebar shell with independent header/body/footer regions, logical placement and controlled or internal collapse state.
 - [@virtari-packages/react-skeleton](/ai/skills/virtari-react-skeleton/SKILL.md): Reserve loading geometry using rectangular or circular placeholders sized to the forthcoming content.
 - [@virtari-packages/react-slider](/ai/skills/virtari-react-slider/SKILL.md): Primitive-backed numeric slider with automatic thumb rendering and direction support.
@@ -82,6 +83,7 @@ Repository-generated reference for the current Virtari packages. Read individual
 - [@virtari-packages/react-tree-view](/ai/skills/virtari-react-tree-view/SKILL.md): Hierarchical item display with controlled expansion and optional single/multiple selection; current keyboard behavior is limited.
 - [@virtari-packages/react-visually-hidden](/ai/skills/virtari-react-visually-hidden/SKILL.md): Keep short accessible text in the accessibility tree while visually hiding it with the shared core utility.
 - [@virtari-packages/react-yoopta-editor](/ai/skills/virtari-react-yoopta-editor/SKILL.md): Yoopta block editor with Virtari chrome and plugins, distinct document state and extension exports.
+- [@virtari-packages/shaders-core](/ai/skills/virtari-shaders-core/SKILL.md): Shader sources, palettes, strengths and cost limits shared by the web and React Native shader packs, without DOM or React.
 - [@virtari-packages/tokens](/ai/skills/virtari-tokens/SKILL.md): CSS design tokens with theme, surface, radius, spacing, layout, typography and motion roles.
 - [@virtari-packages/utilities](/ai/skills/virtari-utilities/SKILL.md): Finite generated vds-u-* CSS classes for layout, spacing, sizing, positioning, overflow and z-index.
 - [@virtari-packages/utils](/ai/skills/virtari-utils/SKILL.md): JavaScript and React helpers for class joining, refs, native reset, direction and platform-aware shortcuts.
@@ -140,6 +142,8 @@ Repository-generated reference for the current Virtari packages. Read individual
 - [@virtari-packages/native-segmented-control](/ai/skills/virtari-native-segmented-control/SKILL.md): One choice out of two to five, all visible, on a track whose tile can be dragged.
 - [@virtari-packages/native-select](/ai/skills/virtari-native-select/SKILL.md): Select for one value, Combobox for search and several values, and SelectField for a label, help and error. Short lists open as a menu, long ones as a sheet with search.
 - [@virtari-packages/native-separator](/ai/skills/virtari-native-separator/SKILL.md): Thin line between regions, horizontal or vertical, with optional words in the middle.
+- [@virtari-packages/native-shaders](/ai/skills/virtari-native-shaders/SKILL.md): Themed backgrounds and textures drawn on the graphics chip with Skia, with the same shaders, palettes and props as the web pack.
+- [@virtari-packages/native-shaders-core](/ai/skills/virtari-native-shaders-core/SKILL.md): Shader sources, palettes, grain and cost limits, the same as on the web.
 - [@virtari-packages/native-sidebar](/ai/skills/virtari-native-sidebar/SKILL.md): Side navigation that is a drawer following the finger on phones and a column that folds into an icon rail on tablets.
 - [@virtari-packages/native-skeleton](/ai/skills/virtari-native-skeleton/SKILL.md): Placeholder shapes while content loads, and a crossfade to the real content.
 - [@virtari-packages/native-slider](/ai/skills/virtari-native-slider/SKILL.md): Picks a number or a range by dragging, with marks, a value bubble and a vertical layout.

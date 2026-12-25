@@ -1,7 +1,8 @@
 /* Generated from packages/shaders-core/src. Do not edit. */
 import type { Lab, ShaderPalette } from "./types";
 
-type Step = readonly [lightness: number, chroma: number, hue: number];
+/** With `accent`, the hue is an offset from the accent hue instead. */
+type Step = readonly [lightness: number, chroma: number, hue: number, from?: "accent"];
 type Steps = readonly [Step, Step, Step, Step];
 interface Recipe {
   /** Hues are offsets from the brand hue. Without it they are absolute. */
@@ -14,6 +15,7 @@ interface Recipe {
  * What keeps these clean:
  * - Lightness only moves one way, away from the ground: down in light, up in dark.
  * - Neighbors are at most 75 degrees of hue apart, so a blend never crosses gray.
+ *   `spark` joins two distant hues on purpose, through a pale step in between.
  * - Chroma peaks where sRGB has room for that hue and drops at both ends.
  *   A brand hue can turn a color to where sRGB has less room (cyan and green);
  *   `fit` then lowers its chroma, because clipping in the shader would bend the hue.
@@ -21,8 +23,13 @@ interface Recipe {
 const RECIPES = {
   brand: {
     brand: true,
-    light: [[0.93, 0.035, -35], [0.82, 0.095, -20], [0.68, 0.165, 0], [0.52, 0.21, 12]],
-    dark: [[0.24, 0.06, 10], [0.38, 0.14, 8], [0.56, 0.2, 0], [0.8, 0.11, -35]],
+    light: [[0.93, 0.035, -24], [0.82, 0.095, -12], [0.68, 0.18, 0], [0.52, 0.26, 4]],
+    dark: [[0.24, 0.07, -8], [0.38, 0.18, -2], [0.58, 0.24, 0], [0.8, 0.11, -20]],
+  },
+  spark: {
+    brand: true,
+    light: [[0.96, 0.065, 0, "accent"], [0.9, 0.035, 0], [0.7, 0.16, 0], [0.5, 0.25, 0]],
+    dark: [[0.25, 0.1, 0], [0.45, 0.22, 0], [0.8, 0.09, 0], [0.9, 0.19, 0, "accent"]],
   },
   neutral: {
     brand: true,
@@ -106,12 +113,11 @@ export function rgbToLab(r: number, g: number, b: number): Lab {
 /** Hue of a color in degrees. */
 export const hueOf = ([, a, b]: Lab): number => (Math.atan2(b, a) * 180) / Math.PI;
 
-/** A named palette on a given ground, turned to the brand hue. */
-export function createPalette(name: ShaderPaletteName, { ground, brandHue, dark }: { ground: Lab; brandHue: number; dark: boolean }): ShaderPalette {
+/** A named palette on a given ground, turned to the brand and accent hues. */
+export function createPalette(name: ShaderPaletteName, { ground, brandHue, accentHue, dark }: { ground: Lab; brandHue: number; accentHue: number; dark: boolean }): ShaderPalette {
   const recipe: Recipe = RECIPES[name];
   const steps = dark ? recipe.dark : recipe.light;
-  const turn = recipe.brand ? brandHue : 0;
-  const place = (step: Step): Lab => (recipe.brand ? fit(toLab(step, turn)) : toLab(step, turn));
+  const place = (step: Step): Lab => (recipe.brand ? fit(toLab(step, step[3] ? accentHue : brandHue)) : toLab(step, 0));
   return { ground, colors: [place(steps[0]), place(steps[1]), place(steps[2]), place(steps[3])] };
 }
 

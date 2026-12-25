@@ -27,7 +27,7 @@ function build(shader: ShaderDefinition): Effect {
 /** Draws one frame on the processor and returns its pixels. */
 function draw(shader: ShaderDefinition, time: number, dark = false, size = 24): Uint8Array {
   const effect = build(shader);
-  const palette = createPalette("brand", { ground: dark ? [0.2, 0, 0] : [0.98, 0, 0], brandHue: 265, dark });
+  const palette = createPalette("brand", { ground: dark ? [0.2, 0, 0] : [0.98, 0, 0], brandHue: 265, accentHue: 130, dark });
   const values: Record<string, number[]> = {
     u_size: [size, size], u_time: [time], u_scale: [1], u_angle: [0], u_seed: [0], u_mirror: [0], u_dark: [dark ? 1 : 0], u_strength: [1], u_density: [1],
     u_pointer: [0.5, 0.5, 0], u_param: paramsOf(shader), u_ground: [...palette.ground],
@@ -76,7 +76,7 @@ describe.each(shaders.map((shader) => [shader.name, shader] as const))("%s", (_n
 
 test("every palette gives the four colors a shader reads", () => {
   for (const name of SHADER_PALETTES) for (const dark of [false, true]) {
-    const palette = createPalette(name, { ground: [dark ? 0.2 : 0.98, 0, 0], brandHue: 265, dark });
+    const palette = createPalette(name, { ground: [dark ? 0.2 : 0.98, 0, 0], brandHue: 265, accentHue: 130, dark });
     expect(palette.colors).toHaveLength(4);
     expect(palette.colors.flat().every(Number.isFinite)).toBe(true);
   }

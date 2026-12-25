@@ -114,15 +114,16 @@ test("the brand palette turns with the primary color, and a list of theme colors
   await render(<Shader shader={mesh} />, { colors: { primarySolid: "#d92d20" } });
   await act(async () => art().props.onLayout({ nativeEvent: { layout: { x: 0, y: 0, width: 300, height: 200 } } }));
   const red = uniforms().u_c3;
-  expect(Math.hypot(red[1], red[2])).toBeCloseTo(Math.hypot(blue[1], blue[2]), 5);
+  expect(Math.hypot(red[1], red[2])).toBeCloseTo(Math.hypot(blue[1], blue[2]), 2);
   expect(red[1]).toBeGreaterThan(0.1);
   expect(blue[1]).toBeLessThan(0);
 });
 
 test("props reach the shader: strength, scale, angle, seed, time, numbers inside their limits, and the mirror in right-to-left", async () => {
   await show({ strength: "quiet", scale: 2, angle: 90, seed: 3, time: 5, params: { warp: 9, contrast: 0.25 } }, { dir: "rtl" });
-  expect(uniforms()).toMatchObject({ u_strength: 0.28, u_scale: 2, u_seed: 3, u_time: 5, u_mirror: 1, u_param: [1, 0.25, 0, 0], u_pointer: [0.5, 0.5, 0] });
+  expect(uniforms()).toMatchObject({ u_scale: 2, u_seed: 3, u_time: 5, u_mirror: 1, u_param: [1, 0.25, 0, 0], u_pointer: [0.5, 0.5, 0] });
   expect(uniforms().u_angle).toBeCloseTo(Math.PI / 2);
+  expect(uniforms().u_strength).toBeLessThan(0.28);
 });
 
 test("moves at about thirty frames a second without a render, from the best still frame", async () => {

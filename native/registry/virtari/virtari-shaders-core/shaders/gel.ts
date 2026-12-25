@@ -9,7 +9,7 @@ import type { ShaderDefinition } from "../types";
 export const gel: ShaderDefinition<"gloss" | "glow" | "drift"> = {
   name: "gel",
   kind: "field",
-  resolution: 1,
+  resolution: 1.5,
   uses: ["ramp"],
   params: {
     gloss: { default: 0.6, min: 0, max: 1 },

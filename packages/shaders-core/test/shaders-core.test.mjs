@@ -71,11 +71,11 @@ test("palettes stay close to the sRGB gamut for every brand hue", () => {
 test("a brand hue with room in sRGB keeps the authored chroma, a narrow one keeps its hue and lightness", () => {
   const blue = hueOf(rgbToLab(0x48 / 255, 0x66 / 255, 0xe0 / 255));
   const wide = createPalette("brand", { ground: GROUNDS.light, brandHue: blue, accentHue: 130, dark: false });
-  assert.deepEqual(wide.colors.map((color) => chromaOf(color).toFixed(3)), ["0.035", "0.095", "0.165", "0.210"]);
+  assert.deepEqual(wide.colors.map((color) => chromaOf(color).toFixed(3)), ["0.035", "0.095", "0.179", "0.260"]);
   const narrow = createPalette("brand", { ground: GROUNDS.light, brandHue: 190, accentHue: 130, dark: false });
-  assert.ok(chromaOf(narrow.colors[3]) < 0.21, "cyan has less room, so the strongest color loses chroma");
+  assert.ok(chromaOf(narrow.colors[3]) < 0.26, "cyan has less room, so the strongest color loses chroma");
   assert.equal(narrow.colors[3][0], 0.52);
-  assert.ok(Math.abs(((hueOf(narrow.colors[3]) - 202 + 540) % 360) - 180) < 0.01, "the hue is kept: 190 + 12");
+  assert.ok(Math.abs(((hueOf(narrow.colors[3]) - 194 + 540) % 360) - 180) < 0.01, "the hue is kept: 190 + 4");
 });
 
 test("neighbor colors are at most 75 degrees of hue apart", () => {
@@ -229,7 +229,7 @@ test("every shader states its kind, still frame and grain within range", () => {
     if (shader.grain !== undefined) assert.ok(shader.grain >= 0 && shader.grain <= 1, `${shader.name}.grain`);
     if (shader.resolution !== undefined) {
       assert.equal(shader.kind, "field", `${shader.name}: only a field is drawn small`);
-      assert.ok(shader.resolution > 0 && shader.resolution <= 1, `${shader.name}.resolution`);
+      assert.ok(shader.resolution > 0 && shader.resolution <= 2, `${shader.name}.resolution`);
     }
     if (shader.pointer) assert.match(shader.source, /u_pointer/, `${shader.name} says it follows the pointer`);
     else assert.doesNotMatch(shader.source, /u_pointer/, `${shader.name} reads u_pointer without pointer: true`);

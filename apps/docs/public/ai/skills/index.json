@@ -516,6 +516,18 @@
     "description": "Use when building, reviewing, or troubleshooting @virtari-packages/native-separator in a React Native or Expo app. Thin line between regions, horizontal or vertical, with optional words in the middle."
   },
   {
+    "name": "virtari-native-shaders",
+    "area": "react-native",
+    "kind": "package",
+    "description": "Use when building, reviewing, or troubleshooting @virtari-packages/native-shaders in a React Native or Expo app. Themed backgrounds and textures drawn on the graphics chip with Skia, with the same shaders, palettes and props as the web pack."
+  },
+  {
+    "name": "virtari-native-shaders-core",
+    "area": "react-native",
+    "kind": "package",
+    "description": "Use when building, reviewing, or troubleshooting @virtari-packages/native-shaders-core in a React Native or Expo app. Shader sources, palettes, grain and cost limits, the same as on the web."
+  },
+  {
     "name": "virtari-native-sidebar",
     "area": "react-native",
     "kind": "package",
@@ -972,6 +984,12 @@
     "description": "Use when building, reviewing, or troubleshooting @virtari-packages/react-separator. Separate adjacent regions with decorative or semantic horizontal and vertical rules and optional horizontal labels."
   },
   {
+    "name": "virtari-react-shaders",
+    "area": "react",
+    "kind": "package",
+    "description": "Use when building, reviewing, or troubleshooting @virtari-packages/react-shaders. Draw themed backgrounds and textures on the graphics chip for chosen places: a hero, a card header, an empty state, one marked card. One Shader component, twelve shaders, nine palettes, one shared WebGL context."
+  },
+  {
     "name": "virtari-react-sidebar",
     "area": "react",
     "kind": "package",
@@ -1084,6 +1102,12 @@
     "area": "react",
     "kind": "package",
     "description": "Use when building, reviewing, or troubleshooting @virtari-packages/react-yoopta-editor. Yoopta block editor with Virtari chrome and plugins, distinct document state and extension exports."
+  },
+  {
+    "name": "virtari-shaders-core",
+    "area": "react",
+    "kind": "package",
+    "description": "Use when building, reviewing, or troubleshooting @virtari-packages/shaders-core. Shader sources, palettes, strengths and cost limits shared by the web and React Native shader packs, without DOM or React."
   },
   {
     "name": "virtari-tokens",

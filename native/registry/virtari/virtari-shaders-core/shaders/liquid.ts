@@ -8,7 +8,7 @@ import type { ShaderDefinition } from "../types";
 export const liquid: ShaderDefinition<"amount" | "gloss" | "depth"> = {
   name: "liquid",
   kind: "field",
-  resolution: 0.6,
+  resolution: 1.25,
   uses: ["noise", "ramp"],
   params: {
     amount: { default: 0.5, min: 0, max: 1 },

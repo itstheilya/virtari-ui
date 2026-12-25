@@ -152,7 +152,7 @@ export function Shader<P extends string = string>({
   const paletteKey = typeof palette === "string" ? palette : palette.join("|");
   // eslint-disable-next-line react-hooks/exhaustive-deps -- the key stands for the list
   const colors = useMemo(() => readPalette(theme, palette, fill, ground), [theme, paletteKey, fill, ground]);
-  const strengthValue = strengthOf(strength), grainValue = Math.min(1, Math.max(0, grain ?? shader.grain ?? 0));
+  const strengthValue = strengthOf(strength, colors.palette), grainValue = Math.min(1, Math.max(0, grain ?? shader.grain ?? 0));
   const pixelRatio = PixelRatio.get();
   const plan = box.width > 0 && box.height > 0 ? canvasPlan(box.width, box.height, shader, { pixelRatio, phone: phone(), quality: quality || SHADER.reducedQuality }) : null;
 

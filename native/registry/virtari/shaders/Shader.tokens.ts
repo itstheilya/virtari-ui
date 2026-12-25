@@ -41,13 +41,13 @@ function toLab(color: string, under?: string): Lab {
 
 /**
  * The colors a shader draws with, from the theme: the ground is the canvas, or the panel
- * for a shader that fills one, and named palettes turn to the hue of the primary color.
+ * for a shader that fills one, and named palettes turn to the hues of the primary and accent colors.
  */
 export function readPalette(theme: Theme, palette: ShaderPaletteInput, fill: boolean, ground?: string): { palette: ShaderPalette; dark: boolean } {
   const base = toLab(ground ?? (fill ? theme.surface.surface.fill : theme.surface.canvas), theme.surface.canvas);
   const dark = base[0] < SHADER.darkBelow;
   if (typeof palette !== "string") return { palette: paletteFrom(palette.map((color) => toLab(color)), base), dark };
-  return { palette: createPalette(palette, { ground: base, brandHue: hueOf(toLab(theme.color.primarySolid)), dark }), dark };
+  return { palette: createPalette(palette, { ground: base, brandHue: hueOf(toLab(theme.color.primarySolid)), accentHue: hueOf(toLab(theme.color.accentSolid)), dark }), dark };
 }
 
 /** An OKLab color as a color string, moved towards the ground the way the shader does it. For the plain gradient. */

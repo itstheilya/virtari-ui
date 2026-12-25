@@ -37,6 +37,6 @@ import { SHADER_STRENGTH } from "@virtari-packages/native-shaders-core";
 
 ## Exports
 
-`Lab` (type), `ShaderParam` (type), `ShaderDefinition` (type), `ShaderPalette` (type), `SHADER_STRENGTH`, `ShaderStrength` (type), `SHADER_LIMITS`, `strengthOf`, `paramsOf`, `densityFor`, `createPalette`, `hueOf`, `paletteFrom`, `rgbToLab`, `SHADER_PALETTES`, `ShaderPaletteName` (type), `ENLARGE`, `VERTEX`, `toGlsl`, `toSksl`, `grainTile`, `mesh`.
+`Lab` (type), `ShaderParam` (type), `ShaderDefinition` (type), `ShaderPalette` (type), `SHADER_STRENGTH`, `ShaderStrength` (type), `SHADER_LIMITS`, `strengthOf`, `paramsOf`, `densityFor`, `createPalette`, `hueOf`, `paletteFrom`, `rgbToLab`, `SHADER_PALETTES`, `ShaderPaletteName` (type), `ENLARGE`, `VERTEX`, `toGlsl`, `toSksl`, `grainTile`, `mesh`, `liquid`, `silk`, `aurora`, `film`, `smoke`, `gel`, `fluted`, `dots`, `contour`, `wake`, `halo`.
 
 MIT licensed.

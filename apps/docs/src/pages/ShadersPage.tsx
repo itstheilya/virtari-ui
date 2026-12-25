@@ -55,8 +55,8 @@ const KIND: Record<ShaderDefinition["kind"], { name: Copy; what: Copy; where: Co
   detail: { name: ["Detail", "جزئیات"], what: ["Fine lines or dots that leave the surface visible.", "خط‌ها یا نقطه‌های ریز که سطح را پیدا می‌گذارند."], where: ["A texture over a surface, without text on it.", "بافتی روی سطح، بدون متن روی آن."] },
 };
 
-/* The gallery walks through the palettes so that the page shows all of them. */
-const GALLERY_PALETTES: readonly ShaderPaletteName[] = ["brand", "dusk", "tide", "ember", "pearl", "moss", "ink", "neutral"];
+/* The gallery leads with the brand, and shows other palettes in between. */
+const GALLERY_PALETTES: readonly ShaderPaletteName[] = ["brand", "spark", "brand", "pearl", "ink", "brand", "spark", "dusk", "tide", "neutral"];
 const STRENGTHS = Object.keys(SHADER_STRENGTH) as ShaderStrength[];
 const MOTIONS: readonly Motion[] = ["auto", "hover", "still"];
 const DEFAULTS = { palette: "brand" as ShaderPaletteName, strength: "soft" as ShaderStrength, motion: "auto" as Motion, scale: 1, seed: 0 };
@@ -198,7 +198,7 @@ const SIDEBAR_CODE = `<Sidebar aria-label="Workspace">
   <SidebarFooter>
     <Card size="sm">
       {/* fill: behind the card's own content. Below quiet, for the muted line. */}
-      <Shader fill shader={liquid} strength={0.2} motion="still" />
+      <Shader fill shader={liquid} strength="quiet" motion="still" />
       <CardHeader>
         <CardTitle>Go further with Pro</CardTitle>
         <CardDescription>Unlimited projects and guests.</CardDescription>
@@ -286,7 +286,7 @@ export function ShadersPage() {
               <Card key={item.name} className="shaders-tile" onPointerEnter={(event) => event.pointerType !== "touch" && setHoverMoving(true)} onPointerLeave={() => setHoverMoving(false)}>
                 <CardHeader>
                   <div className="shaders-tile-art">
-                    <Shader fill shader={item} palette={tilePalette} strength="vivid" motion="hover" />
+                    <Shader fill shader={item} palette={tilePalette} strength="vivid" motion="hover" params={item.name === "wake" ? { open: 0.8, pull: 0.5 } : undefined} />
                   </div>
                   <Cluster justify="between" align="center" gap="sm">
                     <CardTitle><span dir="ltr">{item.name}</span></CardTitle>
@@ -332,7 +332,7 @@ export function ShadersPage() {
                 {strength === "quiet" ? <IconCheck size={16} aria-hidden="true" /> : <IconX size={16} aria-hidden="true" />}
                 <Text as="span" size="2" tone="muted">
                   {strength === "quiet"
-                    ? say("quiet is made for body text, which stays above 4.5:1 on every palette. Check the muted line by eye.", "quiet برای متن اصلی است که روی همهٔ پالت‌ها بالای ۴٫۵ به ۱ می‌ماند. خط کم‌رنگ را با چشم بسنجید.")
+                    ? say("quiet keeps body and muted text above 4.5:1 on every named palette.", "quiet متن اصلی و کم‌رنگ را روی همهٔ پالت‌های آماده بالای ۴٫۵ به ۱ نگه می‌دارد.")
                     : say(`${strength} is for places without text on it. Put text on a card, or use quiet.`, `${strength} برای جاهایی است که متنی رویش نیست. متن را روی کارت بگذارید یا از quiet استفاده کنید.`)}
                 </Text>
               </p>
@@ -455,7 +455,7 @@ export function ShadersPage() {
             </Shader>
           </Place>
 
-          <Place title={say("Sidebar panel", "پنل نوار کناری")} code={SIDEBAR_CODE} note={say("One small panel at the foot of the navigation. liquid has bright highlights, so under the muted line its strength is 0.2, a little below quiet.", "یک پنل کوچک در پایین ناوبری. liquid برق‌های روشنی دارد، پس زیر خط کم‌رنگ شدتش ۰٫۲ است، کمی کمتر از quiet.")}>
+          <Place title={say("Sidebar panel", "پنل نوار کناری")} code={SIDEBAR_CODE} note={say("One small panel at the foot of the navigation. quiet keeps the muted line readable.", "یک پنل کوچک در پایین ناوبری. quiet خط کم‌رنگ را خوانا نگه می‌دارد.")}>
             <div className="shaders-shell">
               <Sidebar blockSize="100%" collapsible={false} aria-label={say("Workspace", "فضای کار")}>
                 <SidebarHeader><Text weight="semibold">{say("Northwind", "نورث‌ویند")}</Text></SidebarHeader>
@@ -475,7 +475,7 @@ export function ShadersPage() {
                 </SidebarBody>
                 <SidebarFooter>
                   <Card size="sm" className="shaders-upsell">
-                    <Shader fill shader={liquid} strength={0.2} motion="still" />
+                    <Shader fill shader={liquid} strength="quiet" motion="still" />
                     <CardHeader>
                       <CardTitle>{say("Go further with Pro", "با Pro جلوتر بروید")}</CardTitle>
                       <CardDescription>{say("Unlimited projects and guests.", "پروژه و مهمان نامحدود.")}</CardDescription>
@@ -509,7 +509,7 @@ export function ShadersPage() {
             },
             {
               title: say("quiet under text", "quiet زیر متن"),
-              body: say("Body text stays above 4.5:1 on quiet, in every shader and palette. Muted text does not: it holds on smoke and wake, and elsewhere needs strength={0.14}, or a card of its own.", "متن اصلی روی quiet در همهٔ شیدرها و پالت‌ها بالای ۴٫۵ به ۱ می‌ماند. متن کم‌رنگ نه: روی smoke و wake می‌ماند و جاهای دیگر strength={0.14} یا یک کارت جدا می‌خواهد."),
+              body: say("Body and muted text stay above 4.5:1 on quiet, in every shader and named palette. soft and vivid are for places without text on them.", "متن اصلی و متن کم‌رنگ روی quiet در همهٔ شیدرها و پالت‌های آماده بالای ۴٫۵ به ۱ می‌مانند. soft و vivid برای جاهایی است که متنی رویشان نیست."),
             },
             {
               title: say("Not behind work", "نه پشت کار"),

@@ -129,7 +129,7 @@ export function Shader<P extends string = string>({
       for (const index of [0, 1, 2] as const) pointer[index] += (aim[index] - pointer[index]) * ease;
       if (!colors || !width || !height) return;
 
-      const wanted = shader.kind === "field" ? 1 : Math.min(devicePixelRatio || 1, SHADER_LIMITS.density);
+      const wanted = shader.kind === "field" ? Math.max(1, shader.resolution ?? 1) : Math.min(devicePixelRatio || 1, SHADER_LIMITS.density);
       const density = densityFor(width, height, wanted, touch.matches ? SHADER_LIMITS.pixels.phone : SHADER_LIMITS.pixels.desktop) * (quality || 0.6);
       const w = Math.max(1, Math.round(width * density)), h = Math.max(1, Math.round(height * density));
       if (target!.width !== w || target!.height !== h) { target!.width = w; target!.height = h; }

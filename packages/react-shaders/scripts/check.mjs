@@ -355,7 +355,7 @@ if (parts.includes("component")) {
   await lab((list) => window.lab.show(list), twenty);
   check("twenty at once all draw", await ready());
   const pictures = await lab((list) => list.map((item) => window.lab.read(item.id)), twenty);
-  check("each of the twenty has its own size and a picture", pictures.every((picture, index) => picture.width === twenty[index].width && picture.height === twenty[index].height && picture.high - picture.low > 0.002));
+  check("each of the twenty has its own size and a picture", pictures.every((picture, index) => Math.abs(picture.width / picture.height - twenty[index].width / twenty[index].height) < 0.02 && picture.width >= twenty[index].width && picture.high - picture.low > 0.002));
   check("twenty share one WebGL context", (await lab(() => window.__probe.contexts)) === 1, `${await lab(() => window.__probe.contexts)} contexts`);
 
   await lab(() => window.lab.clear());

@@ -14,7 +14,7 @@ export const smoke: ShaderDefinition<"density" | "billow"> = {
     density: { default: 0.5, min: 0, max: 1 },
     billow: { default: 0.5, min: 0, max: 1 },
   },
-  still: 12,
+  still: 30,
   grain: 0.12,
   source: `
 vec4 shade(vec2 uv, vec2 p, vec2 px, float t) {
