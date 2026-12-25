@@ -165,6 +165,8 @@ Where tone is the only thing between two layers (no border, no visible shadow, n
 | Canvas and a surface or navigation on it | 1.10:1 | Two gray steps apart. Light: step 3 under step 1 (1.13:1). Dark: step 1 under step 3 (1.16:1). OLED: black under step 3 (1.16:1). |
 | A surface and a fill inside it (field, hover, track) | 1.05:1 | `neutral-a3` measures 1.13:1 on a light surface, 1.23:1 on a dark one and 1.12:1 at its weakest, on the OLED canvas. The floor is lower than for layers because the dark Elevated field is one solid step below its surface (1.09:1). |
 
+Muted fills, disabled fills and skeletons (`--vds-color-bg-muted`, `--vds-color-bg-disabled`, `--vds-color-skeleton`) are solid step 4 for this reason: step 3 is the light Tonal canvas and the dark Tonal and Elevated surface, so a step 3 fill vanished there. They stay opaque because sticky bars and step markers must hide what passes behind them; the selected segment of a tab strip is step 1 in light and step 6 in dark, two steps from its track.
+
 One gray step is not enough: steps 1 and 2 measure 1.04:1 in light and 1.06:1 in dark, which is what made Tonal read as one flat sheet. The ratio is used instead of a lightness difference because the same difference in OKLCH lightness is far more visible near black than near white.
 
 The rule applies to Tonal in every theme and to Elevated in dark and OLED, where shadows cannot be seen. Bordered separates by its line, light Elevated by its shadow, and the glass modes by blur and rim, so their fills may sit closer.
