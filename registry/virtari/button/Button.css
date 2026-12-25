@@ -50,9 +50,12 @@
       background-color var(--button-transition-duration) var(--button-transition-easing),
       border-color     var(--button-transition-duration) var(--button-transition-easing),
       color            var(--button-transition-duration) var(--button-transition-easing),
-      box-shadow       var(--button-transition-duration) var(--button-transition-easing),
-      opacity          var(--button-transition-duration) var(--button-transition-easing),
-      var(--button-press-transition);
+      box-shadow       var(--button-shadow-duration, var(--button-transition-duration)) var(--button-transition-easing),
+      opacity          var(--button-transition-duration) var(--button-transition-easing);
+
+    /* The body moves on springs driven by useLiquidPress, which reads these. */
+    --vds-press-scale: var(--button-press-scale);
+    --vds-hover-scale: var(--button-hover-scale);
   }
 
   /* Interaction states */
@@ -63,21 +66,11 @@
     border-color: var(--button-border-hover);
   }
 
-  /* A fine pointer swells the button a little; touch goes straight to the press. */
-  @media (hover: hover) and (pointer: fine) {
-    .vds-button:hover:not(:disabled):not([aria-disabled="true"]) {
-      scale: var(--button-hover-scale);
-      --button-press-transition: scale var(--vds-spring-swell-duration, 300ms) var(--vds-spring-swell, ease-out);
-    }
-  }
-
   .vds-button:active:not(:disabled):not([aria-disabled="true"]) {
     background-color: color-mix(in oklch, var(--button-bg-active) var(--button-fill), transparent);
     --button-overlay: var(--button-overlay-active);
     color: var(--button-text-active);
     border-color: var(--button-border-active);
-    scale: var(--button-press-scale);
-    --button-press-transition: var(--button-press-in);
   }
 
   /* Press light: starts where the pointer landed and spreads as it fades. It is
@@ -100,6 +93,10 @@
     box-shadow: var(--button-rim);
   }
 
+  /* Two lights at the pointer. The sheen eases in under a fine pointer and
+     follows it. The press light blooms from the point that was touched, holds
+     while it is held, then spreads and fades. */
+  .vds-button-sheen,
   .vds-button-light::before {
     content: "";
     position: absolute;
@@ -108,26 +105,44 @@
     inline-size: clamp(4.5rem, 100%, 15rem);
     aspect-ratio: 1;
     translate: -50% -50%;
-    scale: 1.6;
     border-radius: 50%;
-    background: radial-gradient(closest-side, var(--button-light), transparent);
+    /* Even at its heart, then a long soft edge: a lit zone, not a dot. */
+    background: radial-gradient(closest-side, var(--button-light) 30%, transparent);
     opacity: 0;
+  }
+
+  .vds-button-sheen {
+    scale: 1.5;
+    transition:
+      opacity var(--vds-duration-slow, 300ms) var(--vds-ease-out, ease-out),
+      scale var(--vds-duration-slow, 300ms) var(--vds-ease-out, ease-out);
+  }
+  @media (hover: hover) and (pointer: fine) {
+    .vds-button:hover:not(:disabled, [aria-disabled="true"], [data-pressed]) > .vds-button-light > .vds-button-sheen {
+      opacity: var(--button-sheen);
+      scale: 1.25;
+      transition-duration: var(--vds-duration-normal, 200ms);
+    }
+  }
+
+  .vds-button-light::before {
+    scale: 1.9;
     filter: opacity(100%);
     transition:
-      opacity var(--vds-press-light-out, 320ms) var(--vds-ease-out, ease-out),
+      opacity var(--vds-press-light-out, 320ms) var(--vds-ease-out, ease-out) 40ms,
       filter var(--vds-press-light-out, 320ms) var(--vds-ease-out, ease-out),
-      scale var(--vds-press-light-out, 320ms) var(--vds-ease-swift, ease-out);
+      scale calc(var(--vds-press-light-out, 320ms) * 1.4) var(--vds-ease-out, ease-out);
   }
 
   .vds-button[data-pressed] > .vds-button-light::before {
-    opacity: 1;
+    opacity: var(--button-light-peak);
     scale: 1;
     /* Held longer than a tap, the light settles to the hold level. */
     filter: opacity(var(--button-light-hold));
     transition:
-      opacity var(--vds-press-light-in, 120ms) var(--vds-ease-swift, ease-out),
+      opacity calc(var(--vds-press-light-in, 120ms) * 0.5) var(--vds-ease-swift, ease-out),
       filter calc(var(--vds-press-light-in, 120ms) * 2) var(--vds-ease-out, ease-out) var(--vds-press-light-in, 120ms);
-    animation: vds-button-light-in var(--vds-press-light-in, 120ms) var(--vds-ease-swift, ease-out);
+    animation: vds-button-light-in calc(var(--vds-press-light-in, 120ms) * 1.5) var(--vds-spring-quick, ease-out);
   }
 
   /* The edge nearest the press lights up: light that entered leaves at the rim. */
@@ -201,9 +216,11 @@
     justify-content: center;
     gap: var(--button-gap);
     min-inline-size: 0;
+    /* The label leaves into a blur as the spinner comes, and comes back out of it. */
     transition:
-      opacity var(--vds-duration-fast, 100ms) var(--vds-ease-out, ease-out),
-      visibility var(--vds-duration-fast, 100ms);
+      opacity var(--vds-duration-normal, 200ms) var(--vds-ease-out, ease-out),
+      filter var(--vds-duration-normal, 200ms) var(--vds-ease-out, ease-out),
+      visibility var(--vds-duration-normal, 200ms);
   }
 
   .vds-button-label {
@@ -244,6 +261,8 @@
   .vds-button[aria-busy="true"] > .vds-button-content {
     visibility: hidden;
     opacity: 0;
+    filter: blur(4px);
+    transition-duration: var(--vds-duration-fast, 100ms);
   }
 
   /* Spinner */
@@ -253,7 +272,7 @@
     align-items: center;
     justify-content: center;
     inset: 0;
-    animation: vds-button-spinner-in var(--vds-duration-normal, 200ms) var(--vds-ease-swift, ease-out);
+    animation: vds-button-spinner-in var(--vds-spring-bud-duration, 400ms) var(--vds-spring-bud, ease-out);
   }
 
   .vds-button-spinner::after {
@@ -286,6 +305,31 @@
     flex-shrink: 0;
   }
 
+  /* A success draws its check, a moment after the button starts to swell. */
+  .vds-button-check {
+    stroke-dasharray: 1;
+    animation: vds-button-check 420ms cubic-bezier(0.65, 0, 0.35, 1) 120ms both;
+  }
+
+  /* A trailing icon leans 2px the way the text runs when the button is pointed
+     at, and a little further under a press. `data-lean` on any icon picks a
+     way (start, end, up, down) or turns it off (off). */
+  .vds-button :is(.vds-button-section[data-position="end"] > svg:only-child, [data-lean]) {
+    transition: translate var(--vds-spring-swell-duration, 470ms) var(--vds-spring-swell, ease-out);
+  }
+  .vds-button { --button-lean: 0px; --button-lean-way: 1; }
+  .vds-button:dir(rtl) { --button-lean-way: -1; }
+  @media (hover: hover) and (pointer: fine) {
+    .vds-button:hover:not(:disabled, [aria-disabled="true"]) { --button-lean: 2px; }
+  }
+  .vds-button[data-pressed]:not(:disabled, [aria-disabled="true"]) { --button-lean: 3px; }
+  .vds-button :is(.vds-button-section[data-position="end"] > svg:only-child:not([data-lean]), [data-lean=""], [data-lean="end"]) {
+    translate: calc(var(--button-lean) * var(--button-lean-way)) 0;
+  }
+  .vds-button [data-lean="start"] { translate: calc(var(--button-lean) * var(--button-lean-way) * -1) 0; }
+  .vds-button [data-lean="up"] { translate: 0 calc(var(--button-lean) * -1); }
+  .vds-button [data-lean="down"] { translate: 0 var(--button-lean); }
+
   @media (prefers-reduced-motion: reduce) {
     .vds-button,
     .vds-button:is([data-full-width], [data-icon-only]) {
@@ -295,17 +339,41 @@
     }
     .vds-button-content { transition: none; }
     .vds-button-spinner { animation: none; }
+    .vds-button-check { animation: none; }
+    .vds-button :is(.vds-button-section > svg, [data-lean]) { translate: none; transition: none; }
+    .vds-button-sheen,
     .vds-button-light::before,
-    .vds-button[data-pressed] > .vds-button-light::before { scale: 1; animation: none; }
+    .vds-button[data-pressed] > .vds-button-light::before { scale: 1.25; animation: none; }
   }
+
+  /* The same for a page or a region that has turned motion off: light and
+     colour still answer, nothing moves and nothing waits. */
+  [data-motion="none"] .vds-button,
+  [data-motion="none"] .vds-button:is([data-full-width], [data-icon-only]) {
+    transition-duration: 0s;
+    --button-press-scale: 1;
+    --button-hover-scale: 1;
+  }
+  [data-motion="none"] .vds-button-content { transition: none; }
+  [data-motion="none"] :is(.vds-button-spinner, .vds-button-check) { animation: none; }
+  [data-motion="none"] .vds-button :is(.vds-button-section > svg, [data-lean]) { translate: none; transition: none; }
+  [data-motion="none"] :is(.vds-button-sheen, .vds-button-light::before),
+  [data-motion="none"] .vds-button[data-pressed] > .vds-button-light::before { scale: 1.25; animation: none; transition-duration: 0s; }
 
   /* Keyframes */
   @keyframes vds-button-light-in {
-    from { scale: 0.4; }
+    from { scale: 0.25; }
   }
 
   @keyframes vds-button-spinner-in {
-    from { opacity: 0; scale: 0.5; }
+    from { opacity: 0; scale: 0.4; filter: blur(3px); }
+    60% { opacity: 1; filter: blur(0); }
+  }
+
+  @keyframes vds-button-check {
+    /* Hidden until it starts: a round line end of no length is still a dot. */
+    from { stroke-dashoffset: 1; opacity: 0; }
+    30% { opacity: 1; }
   }
 
   @keyframes vds-button-spin {

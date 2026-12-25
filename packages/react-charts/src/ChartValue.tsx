@@ -1,24 +1,45 @@
 import { cn, SPRINGS, animateFrames, prefersReducedMotion, stepSpring } from "@virtari-packages/utils";
 import { createFormatter, formatChange, type ChartFormat } from "@virtari-packages/charts-core";
 import { IconArrowDownRight, IconArrowUpRight, IconMinus } from "@virtari-packages/react-icons";
-import { useEffect, useMemo, useRef, type ComponentPropsWithoutRef } from "react";
+import { useEffect, useMemo, useRef, type ComponentPropsWithoutRef, type CSSProperties } from "react";
+
+/** The longest number in the default format that a tight spot shows in full. */
+const TIGHT_LENGTH = 12;
+
+/**
+ * A formatter for a spot with little room, such as the middle of a ring or a
+ * funnel stage. A number in the default format that is too long is written
+ * compact (123.5B); a format the caller chose is left as it is.
+ */
+export function createTightFormatter(format?: ChartFormat, locale?: string): (value: number) => string {
+  const write = createFormatter(format, locale);
+  if (format !== undefined && format !== "number") return write;
+  const compact = createFormatter("compact", locale);
+  return (value) => {
+    const full = write(value);
+    return full.length > TIGHT_LENGTH ? compact(value) : full;
+  };
+}
 
 export interface ChartValueProps extends Omit<ComponentPropsWithoutRef<"span">, "children"> {
   value: number;
   format?: ChartFormat;
   locale?: string;
+  /** For a spot with little room: writes a long number in the default format compact. Screen readers still get the full one. */
+  tight?: boolean;
 }
 
 /** A number that runs to its new value. Screen readers only get the final one. */
-export function ChartValue({ value, format, locale, className, ...props }: ChartValueProps) {
-  const formatter = useMemo(() => createFormatter(format, locale), [format, locale]);
+export function ChartValue({ value, format, locale, tight, className, style, ...props }: ChartValueProps) {
+  const full = useMemo(() => createFormatter(format, locale), [format, locale]);
+  const formatter = useMemo(() => (tight ? createTightFormatter(format, locale) : full), [tight, format, locale, full]);
   const text = useRef<HTMLSpanElement>(null);
   const spring = useRef({ x: value, v: 0 });
 
   useEffect(() => {
     const node = text.current;
     if (!node) return;
-    if (prefersReducedMotion() || !Number.isFinite(value) || !Number.isFinite(spring.current.x)) {
+    if (prefersReducedMotion(node) || !Number.isFinite(value) || !Number.isFinite(spring.current.x)) {
       spring.current = { x: value, v: 0 };
       node.textContent = formatter(value);
       return;
@@ -34,9 +55,10 @@ export function ChartValue({ value, format, locale, className, ...props }: Chart
   }, [value, formatter]);
 
   return (
-    <span {...props} className={cn("vds-chart-value", className)}>
+    // The length of the final text lets a chart center size the number to its room.
+    <span {...props} className={cn("vds-chart-value", className)} style={{ "--_chars": formatter(value).length, ...style } as CSSProperties}>
       <span ref={text} aria-hidden="true">{formatter(spring.current.x)}</span>
-      <span className="vds-chart-sr">{formatter(value)}</span>
+      <span className="vds-chart-sr">{full(value)}</span>
     </span>
   );
 }

@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { createRoot } from "react-dom/client";
 import { flushSync } from "react-dom";
-import { CommandDialog, CommandInput, CommandList, CommandItem } from "@virtari-packages/react-command";
+import { CommandDialog, CommandRoot, CommandGroup, CommandInput, CommandList, CommandItem } from "@virtari-packages/react-command";
 import { getKeyboardPlatform } from "@virtari-packages/utils";
 import "@virtari-packages/tokens";
 import "@virtari-packages/core";
@@ -30,6 +30,12 @@ function Probe({ customFocus = false }: { customFocus?: boolean }) {
       <CommandList><CommandItem value="sample">Sample action</CommandItem></CommandList>
     </CommandDialog>
   </>;
+}
+function Ranking() {
+  return <CommandRoot label="Ranking"><CommandInput aria-label="Rank" /><CommandList>
+    <CommandGroup heading="Guides"><CommandItem value="Design guidelines">Design guidelines</CommandItem><CommandItem value="Profile" keywords={["slideshow"]}>Profile</CommandItem></CommandGroup>
+    <CommandGroup heading="Components"><CommandItem value="Slider">Slider</CommandItem></CommandGroup>
+  </CommandList></CommandRoot>;
 }
 function App() {
   const [report, setReport] = useState("Ready.");
@@ -64,6 +70,18 @@ function App() {
       check(document.activeElement?.id === "custom-initial", "Consumer can override initial focus with preventDefault");
       document.getElementById("custom-initial")!.click(); await wait(350);
       check(document.activeElement?.id === "consumer-target", "Consumer close focus override is respected");
+      flushSync(() => harness.render(<Ranking />)); await wait();
+      const rank = document.querySelector<HTMLInputElement>("[cmdk-input]")!;
+      const type = async (text: string) => {
+        Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, "value")!.set!.call(rank, text);
+        rank.dispatchEvent(new Event("input", { bubbles: true })); await wait(150);
+        return [...document.querySelectorAll<HTMLElement>("[cmdk-item]")].map(item => item.textContent).join(", ");
+      };
+      const ranked = await type("sli");
+      check(ranked === "Slider, Profile, Design guidelines", `A word start in the label outranks a keyword, then scattered letters, across groups (${ranked})`);
+      check(document.querySelector('[cmdk-item][data-selected="true"]')?.textContent === "Slider", "The best match is the selected one");
+      const cleared = await type("");
+      check(cleared.startsWith("Design guidelines") || cleared.startsWith("Profile"), `Clearing the search restores the authored group order (${cleared})`);
     } catch (error) { lines.push(`FAIL ${String(error)}`); }
     finally { flushSync(() => harness.unmount()); setReport(`${lines.filter(line => line.startsWith("PASS")).length}/${lines.length} passed\n${lines.join("\n")}`); setRunning(false); }
   }

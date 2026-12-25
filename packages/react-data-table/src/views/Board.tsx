@@ -5,7 +5,6 @@ import { flexRender } from "@tanstack/react-table";
 import { cn } from "@virtari-packages/utils";
 
 import { useDataTableContext } from "../DataTableContext";
-import { boolAttr } from "../utils/data-attrs";
 
 /** Card-grid view — each row renders as a card with label:value pairs. */
 export interface DataTableBoardProps
@@ -24,9 +23,6 @@ export const DataTableBoard = forwardRef<HTMLDivElement, DataTableBoardProps>(
   ) {
     const { table } = useDataTableContext();
     const rows = table.getRowModel().rows as Row<unknown>[];
-    const visibleColumns = table
-      .getVisibleLeafColumns()
-      .filter((c) => !skipColumns.includes(c.id));
 
     if (rows.length === 0 && emptyMessage) {
       return (

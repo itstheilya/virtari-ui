@@ -38,6 +38,8 @@ export interface FrameState {
   setFocus: (key: string | null) => void;
   dim: (key: string) => boolean;
   setActive: (point: ActivePoint | null) => void;
+  /** The chart's name, for a plot that takes focus itself. */
+  name: { "aria-label"?: string; "aria-labelledby"?: string };
 }
 
 interface ChartFrameProps extends ChartBaseProps {
@@ -119,6 +121,7 @@ export function ChartFrame({
           {children({
             rtl, format: formatter, height, visible, focus, setFocus, setActive,
             dim: (key) => focus !== null && focus !== key,
+            name: label ? { "aria-label": label } : { "aria-labelledby": card?.titleId },
           })}
         </div>
       )}

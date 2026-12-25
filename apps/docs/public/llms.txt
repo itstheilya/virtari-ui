@@ -10,7 +10,7 @@ Repository-generated reference for the current Virtari packages. Read individual
 ## Packages
 
 - [@virtari-packages/charts-core](/ai/skills/virtari-charts-core/SKILL.md): Chart types, number formats, springs, mark sizes and path geometry shared by the web and React Native charts, without DOM or React.
-- [virtari](/ai/skills/virtari-cli/SKILL.md): Source-first CLI that installs editable Virtari React and CSS files with transitive dependencies, conflict protection, diffing, and health checks.
+- [virtari](/ai/skills/virtari-cli/SKILL.md): Source-first CLI that installs editable Virtari source for React and React Native with transitive dependencies, protection of edited files, line diffs, the design-rule check and health checks.
 - [virtari-color-engine](/ai/skills/virtari-color-engine/SKILL.md): Framework-agnostic OKLCH scale generation, brand-aware neutral recommendations, accent harmony suggestions, WCAG contrast selection and portable Virtari theme export.
 - [@virtari-packages/core](/ai/skills/virtari-core/SKILL.md): Global CSS reset, cascade ordering, base typography, focus, native scrolling and visually hidden helpers.
 - [@virtari-packages/primitives](/ai/skills/virtari-primitives/SKILL.md): Headless React behavior primitives underlying Virtari components, exposed through explicit package subpaths.

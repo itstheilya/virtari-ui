@@ -318,6 +318,24 @@ async function run() {
   await mount(<LanguagePicker value="en" overlay="drawer" aria-label="Site language"/>);trigger=host.querySelector('button')!;
   assert(trigger.getAttribute('aria-label')?.startsWith('Site language: English'),`Drawer name ${trigger.getAttribute('aria-label')}`);
  });
+ await test('FileUploadInput: every visible text can be translated',async()=>{
+  await mount(<FileUploadInput multiple browseLabel="انتخاب" emptyLabel="فایلی انتخاب نشده" filesLabel={count=>`${count} فایل`}/>);
+  const text=()=>`${host.querySelector('.vds-file-upload-input-btn')!.textContent}|${host.querySelector('.vds-file-upload-input-label')!.textContent}`;
+  assert(text()==='انتخاب|فایلی انتخاب نشده',`Empty ${text()}`);await choose(['a.txt','b.txt']);assert(text()==='انتخاب|2 فایل',`Several ${text()}`);
+ });
+ await test('PhoneInput: the country announcement follows locale and can be replaced',async()=>{
+  await mount(<PhoneInput aria-label="Phone" locale="fa"/>);await fill(input(),'+447911123456');
+  const live=()=>host.querySelector('[aria-live]')!.textContent??'';assert(live().includes('انتخاب شد')&&live().includes('+44'),`Persian ${live()}`);
+  await mount(<PhoneInput aria-label="Phone" countryAnnouncement={country=>`Now ${country.name} ${country.dialCode}`}/>);await fill(input(),'+447911123456');
+  assert(/^Now .+ \+44$/.test(live()),`Custom ${live()}`);
+ });
+ await test('LanguagePicker: drawer title and buttons follow uiLocale',async()=>{
+  await mount(<LanguagePicker value="fa" overlay="drawer" uiLocale="fa"/>);host.querySelector('button')!.click();await new Promise(resolve=>setTimeout(resolve,500));
+  const drawer=document.querySelector('[role=dialog]')!;const buttons=[...drawer.querySelectorAll('button')].map(button=>button.textContent);
+  assert(drawer.querySelector('h2')?.textContent==='انتخاب زبان',`Title ${drawer.querySelector('h2')?.textContent}`);
+  assert(buttons.includes('انصراف')&&buttons.includes('اعمال'),`Buttons ${buttons}`);
+  await key(document.activeElement as HTMLElement,'Escape');await new Promise(resolve=>setTimeout(resolve,500));
+ });
  await mount(<div><h2>Manual focus check</h2><Combo/><Input aria-label="Outside combobox"/></div>);
  document.getElementById('status')!.textContent=`Complete: ${results.filter(r=>r.pass).length} passed, ${results.filter(r=>!r.pass).length} failed, ${results.length} total`;
  document.getElementById('results')!.textContent=JSON.stringify(results,null,2);

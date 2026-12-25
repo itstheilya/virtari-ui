@@ -12,7 +12,6 @@ import {
 import {
   forwardRef,
   createContext,
-  useCallback,
   useContext,
   useEffect,
   useLayoutEffect,
@@ -34,6 +33,7 @@ import {
   type UseComboboxProps,
 } from "./use-combobox";
 import { useComboboxVirtualizer } from "./virtualizer";
+import { controlName } from "../../lib/primitives/control-name";
 import type { SelectSize, SelectAppearance } from "./Select";
 
 export type ComboboxSize = SelectSize;
@@ -423,6 +423,7 @@ export const ComboboxContent = forwardRef<HTMLDivElement, ComboboxContentProps>(
         align={align}
         className={cn("vds-combobox-content", className)}
         data-size={size}
+        {...controlName(triggerRef.current)}
         onOpenAutoFocus={(e) => {
           leaveFocus.current = false;
           onOpenAutoFocus?.(e);
@@ -562,13 +563,14 @@ export interface ComboboxListProps extends React.HTMLAttributes<HTMLDivElement> 
 }
 
 export const ComboboxList = forwardRef<HTMLDivElement, ComboboxListProps>(function ComboboxList({ className, children, ...props }, ref) {
-  const { listId, multiple } = useComboboxContext();
+  const { listId, multiple, triggerRef } = useComboboxContext();
   return (
     <div
       ref={ref}
       id={listId}
       role="listbox"
       aria-multiselectable={multiple || undefined}
+      {...controlName(triggerRef.current)}
       className={cn("vds-combobox-list", className)}
       {...props}
     >

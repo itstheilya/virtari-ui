@@ -12,6 +12,7 @@ import {
 } from "react";
 import * as DialogPrimitive from "../../lib/primitives/dialog";
 import { cn } from "../../lib/utils/cn";
+import { prefersReducedMotion } from "../../lib/utils/spring";
 import { useComposedRefs } from "../../lib/utils/useComposedRefs";
 import { DrawerProvider, useDrawerContext } from "./DrawerContext";
 import { useDrawerDrag } from "./useDrawerDrag";
@@ -20,6 +21,7 @@ import {
   debugDrawer,
   findSnapIndexByValue,
   getBackgroundStyles,
+  getBackgroundTransformOrigin,
   getDefaultAdaptiveSize,
   getElementSize,
   getOverlayProgress,
@@ -615,7 +617,7 @@ export const DrawerContent = forwardRef<
     const tension = 1 - Math.exp(-overdrag / Math.max(20, layout.totalSize * 0.05));
     contentEl.style.setProperty("--vds-drawer-overdrag-progress", tension.toFixed(3));
     const extension = stretch && !options?.disableStretch && !keyboardOpenRef.current &&
-      !window.matchMedia("(prefers-reduced-motion: reduce)").matches
+      !prefersReducedMotion(contentEl)
       ? Math.min(14, layout.totalSize * 0.04) * tension : 0;
     if (extension > 0) {
       window.clearTimeout(elasticCleanupRef.current);
@@ -660,14 +662,18 @@ export const DrawerContent = forwardRef<
 
     if (scaleBackground && wrapperEl) {
       if (overlayProgress <= 0.001) {
+        // The origin stays until the drawer has closed: the wrapper is still
+        // easing back, and a new origin would make it jump.
         wrapperEl.style.transform = "";
         wrapperEl.style.borderRadius = "";
-        wrapperEl.style.transformOrigin = "";
       } else {
         const backgroundStyles = getBackgroundStyles(overlayProgress, direction, rtl);
+        // Measured once, before the first scale; later rects are the scaled ones.
+        if (!wrapperEl.style.transformOrigin) {
+          wrapperEl.style.transformOrigin = getBackgroundTransformOrigin(direction, rtl, wrapperEl.getBoundingClientRect());
+        }
         wrapperEl.style.transform = backgroundStyles.transform;
         wrapperEl.style.borderRadius = backgroundStyles.borderRadius;
-        wrapperEl.style.transformOrigin = backgroundStyles.transformOrigin;
       }
     }
   }, [
@@ -1317,6 +1323,7 @@ export const DrawerContent = forwardRef<
       releaseTimingRef.current = getReleaseTiming(currentSizeRef.current, targetSize, velocity, {
         closing,
         fullSize: layout.totalSize,
+        within: contentRef.current,
       });
 
       debugDrawer("drag:apply-target", {

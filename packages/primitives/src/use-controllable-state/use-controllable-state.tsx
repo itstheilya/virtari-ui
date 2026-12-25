@@ -1,6 +1,10 @@
 import * as React from 'react';
 import { useLayoutEffect } from '../use-layout-effect';
 
+// Bundlers replace `process.env.NODE_ENV` with a string. This local type keeps
+// the source compiling in applications that do not load Node types.
+declare const process: { env: { NODE_ENV?: string } };
+
 // Prevent bundlers from trying to optimize the import
 const useInsertionEffect: typeof useLayoutEffect =
   (React as any)[' useInsertionEffect '.trim().toString()] || useLayoutEffect;

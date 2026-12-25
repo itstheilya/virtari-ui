@@ -106,6 +106,7 @@ export function useTabsIndicator(
       },
       // Clear glass is a lens: it rises further under the press.
       () => (getComputedStyle(list).getPropertyValue("--vds-control-fill").trim().startsWith("100") ? 4 : 10),
+      list,
     );
     let last: HTMLElement | null = null;
 

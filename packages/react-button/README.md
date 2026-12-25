@@ -53,6 +53,28 @@ Solid states use paired solid-background and on-solid-text roles. Outline, ghost
 
 Decorative effects are optional: shine, raised, candy and glass apply to solid buttons; outline-glow applies to outline buttons. Glass needs a dark supporting background, and gradient/highlight effects need contrast verification in their actual placement. Prefer the plain variants for ordinary form and navigation actions.
 
+### Motion
+
+A button swells a little under a mouse, goes down under a press with a light that starts where it was touched, can be pulled a few pixels and swings back. None of it needs a prop. See the Buttons section of `docs/motion.md` for every value.
+
+```tsx
+// The label is spelled out of a blur when it changes; the width follows.
+<Button loading={saving} status={saved ? "success" : undefined}>
+  {saved ? "Saved" : "Save"}
+</Button>
+
+// A trailing icon leans 2px the way the text runs. Pick another way, or none.
+<Button rightSection={<ArrowIcon />}>Continue</Button>
+<Button rightSection={<DownloadIcon data-lean="down" />}>Download</Button>
+<Button rightSection={<ChevronIcon data-lean="off" />}>Options</Button>
+```
+
+- `loading` swaps the content for a spinner without changing the width.
+- `status="success"` swells the button once and draws a check in the leading icon slot (in place of the icon of an icon-only button). The check is decoration: say what succeeded in the label or `aria-label`, and clear `status` yourself.
+- A label that is plain text changes letter by letter; in Arabic, Persian and other joined scripts word by word. Screen readers get one text. An icon that changes type or `key` comes in as one piece.
+- `animation="pulse"` and `"bounce"` play three times and stop. Change the prop or the `key` to play them again.
+- Reduced motion, or `data-motion="none"` on any ancestor, removes all movement and keeps the light and colour feedback.
+
 ### Import styles
 
 ```ts

@@ -30,6 +30,10 @@ async function run() {
  check(new FormData(form).get('searchable')==='a','Mouse cannot select disabled data or item');
  const input=document.querySelector<HTMLInputElement>('.vds-combobox-input')!;
  check(!!input.getAttribute('aria-label'),'Search input has an accessible name');
+ const lit=document.querySelector<HTMLElement>('[data-highlight]'),litRow=document.querySelector<HTMLElement>('[role="option"][data-highlighted="true"]');
+ check(!!lit&&!!litRow&&lit.style.getPropertyValue('--_highlight-w')===`${litRow.offsetWidth}px`,`First highlight covers its whole row (${lit?.style.getPropertyValue('--_highlight-w')} of ${litRow?.offsetWidth}px)`);
+ const popup=document.querySelector('.vds-combobox-content')!;
+ check(popup.getAttribute('aria-label')==='searchable'&&popup.querySelector('[role="listbox"]')!.getAttribute('aria-label')==='searchable','Combobox popup and listbox take the trigger name');
  input.dispatchEvent(new KeyboardEvent('keydown',{key:'ArrowDown',bubbles:true,cancelable:true})); await wait();
  input.dispatchEvent(new KeyboardEvent('keydown',{key:'Enter',bubbles:true,cancelable:true})); await wait();
  check(new FormData(form).get('searchable')==='b','Keyboard selection serializes value');
@@ -48,6 +52,11 @@ async function run() {
  check(!new FormData(form).has('disabled'),'Disabled Combobox excluded from form');
  const labelled=document.querySelector('#labelled')!;
  check(labelled.getAttribute('aria-invalid')==='true' && !!document.getElementById(labelled.getAttribute('aria-describedby')!.split(' ')[0]),'SelectField error association');
+ (labelled as HTMLElement).focus(); labelled.dispatchEvent(new KeyboardEvent('keydown',{key:'Enter',bubbles:true,cancelable:true})); await wait();
+ const listbox=document.querySelector('.vds-select-content[role="listbox"]');
+ const listName=listbox?.getAttribute('aria-label')??listbox?.getAttribute('aria-labelledby')?.split(' ').map(id=>document.getElementById(id)?.textContent).join(' ');
+ check(listName==='Billing plan',`Select listbox takes the field label (${listName})`);
+ document.activeElement!.dispatchEvent(new KeyboardEvent('keydown',{key:'Escape',bubbles:true,cancelable:true})); await wait();
  const clear=document.querySelector<HTMLButtonElement>('#select-slot .vds-select-clear')!;
  const value=document.querySelector<HTMLElement>('#select-slot .vds-select-trigger-value')!;
  const cr=clear.getBoundingClientRect(),vr=value.getBoundingClientRect();

@@ -52,7 +52,7 @@ export function bindListMotion(list: HTMLElement, { items, container, ghost }: L
     resizing = null;
     const oldWidth = width;
     measure();
-    if (records.length === 0 || prefersReducedMotion()) return;
+    if (records.length === 0 || prefersReducedMotion(list)) return;
     // Nothing stayed: another page or another query, not a change to this list.
     if (before.size > 0 && removed.length === before.size) return;
 

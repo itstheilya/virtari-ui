@@ -46,6 +46,15 @@ function NestedLayers() {
   </Dialog>;
 }
 
+function Triggerless({ drawer = false }: { drawer?: boolean }) {
+  const [open, setOpen] = useState(false);
+  control.triggerless = setOpen as never;
+  return <><button id="opener">Opened by state</button>
+    {drawer
+      ? <Drawer open={open} onOpenChange={setOpen}><DrawerContent><DrawerTitle>By state</DrawerTitle><DrawerBody><input id="by-state" aria-label="Field" /></DrawerBody></DrawerContent></Drawer>
+      : <Dialog open={open} onOpenChange={setOpen}><DialogContent><DialogTitle>By state</DialogTitle><input id="by-state" aria-label="Field" /></DialogContent></Dialog>}</>;
+}
+
 function References() {
   return <Dialog><DialogTrigger id="ref-dialog">Open</DialogTrigger>
     <DialogContent><DialogTitle>No description</DialogTitle>
@@ -135,6 +144,7 @@ function App() {
         check(resolves(content, "aria-labelledby") && !content.hasAttribute("aria-describedby"), "Dialog without a description has no dangling aria-describedby");
         check(document.activeElement?.id === "first-tab", "Dialog initial focus reaches a leading roving group");
         byId("ref-popover").click(); await wait(200);
+        check(document.querySelector(".vds-popover-content")?.getAttribute("aria-label") === "More", "Popover dialog takes its trigger's name");
         const wheel = new WheelEvent("wheel", { deltaY: 40, bubbles: true, cancelable: true });
         byId("tall").dispatchEvent(wheel);
         check(!wheel.defaultPrevented, "A popover inside a modal dialog can scroll");
@@ -148,6 +158,14 @@ function App() {
         key(byId("ref-input"), "Escape"); await wait(500);
         check(!content.isConnected && document.activeElement === trigger, "Escape closes the dialog and restores focus");
       });
+      for (const drawer of [false, true]) await section(async () => {
+        const name = drawer ? "Drawer" : "Dialog";
+        await show(<Triggerless drawer={drawer} />);
+        byId("opener").focus(); set("triggerless", true); await wait(700);
+        check(!!document.activeElement?.closest('[role="dialog"]'), `${name} opened by state takes focus`);
+        key(document.activeElement!, "Escape"); await wait(900);
+        check(!document.querySelector('[role="dialog"]') && document.activeElement === byId("opener"), `${name} without a trigger returns focus to the element that opened it`);
+      });
       await section(async () => {
         await show(<TabReferences />);
         check(!document.querySelector('[data-tab="spaced"]')!.hasAttribute("aria-controls"), "Tabs without panels omit aria-controls");
@@ -159,6 +177,9 @@ function App() {
         const draft = byId("draft") as HTMLInputElement;
         draft.value = "Unsaved"; draft.focus();
         check(wrapper.style.transform !== "", "Open drawer scales the background");
+        const [originX, originY] = wrapper.style.transformOrigin.split(" ").map(parseFloat);
+        check(Math.abs(originX - (document.documentElement.clientWidth / 2 - wrapper.offsetLeft)) < 1 && Math.abs(originY - (window.scrollY - wrapper.offsetTop)) < 1, `Background scales around the viewport edge, not the wrapper's own top (${wrapper.style.transformOrigin})`);
+        check(getComputedStyle(wrapper).overflow === "clip", "Drawer wrapper clips without becoming a scroll container");
         set("drawer", "mini"); await wait(700);
         check((byId("draft") as HTMLInputElement) === draft && draft.value === "Unsaved", "Minimizing a drawer keeps its fields mounted");
         check(document.body.style.pointerEvents === "", "Minimized drawer releases the page");

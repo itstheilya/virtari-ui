@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { useReducedMotion } from "@virtari-packages/utils";
 
 /**
  * Tracks window scroll direction and returns `true` when the nav should be
@@ -6,11 +7,12 @@ import { useEffect, useState } from "react";
  * the top or after any scroll-up.
  *
  * - Listener is rAF-throttled to one update per frame.
- * - Respects `prefers-reduced-motion` by staying visible (no surprise jumps).
+ * - Stays visible under reduced motion and `data-motion="none"` on `<html>` (no surprise jumps).
  * - SSR-safe: returns `false` until mounted.
  */
 export function useAutoHide(enabled: boolean): boolean {
   const [hidden, setHidden] = useState(false);
+  const reducedMotion = useReducedMotion();
 
   useEffect(() => {
     if (!enabled) {
@@ -20,9 +22,6 @@ export function useAutoHide(enabled: boolean): boolean {
 
     if (typeof window === "undefined") return;
 
-    const reducedMotion = window.matchMedia(
-      "(prefers-reduced-motion: reduce)",
-    ).matches;
     if (reducedMotion) {
       setHidden(false);
       return;
@@ -57,7 +56,7 @@ export function useAutoHide(enabled: boolean): boolean {
 
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
-  }, [enabled]);
+  }, [enabled, reducedMotion]);
 
   return hidden;
 }

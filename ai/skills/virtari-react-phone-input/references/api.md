@@ -106,6 +106,11 @@ export interface PhoneInputProps
   name?: string;
   /** Optional label propagated to the country-trigger `aria-label`. */
   label?: string;
+  /**
+   * What a screen reader hears when the country changes. Defaults to a
+   * sentence in `locale` (English, Persian or Arabic).
+   */
+  countryAnnouncement?: (country: { name: string; dialCode: string }) => string;
   /** Placeholder for the tel input. */
   placeholder?: string;
   /** Placeholder text for the country-search input. */
@@ -149,6 +154,12 @@ export interface PhoneInputCountrySelectProps {
   id?: string;
   className?: string;
 }
+```
+
+Source: `packages/react-phone-input/src/PhoneInputCountrySelect.tsx`
+
+```tsx
+export function resolveLocale(preferred?: "en" | "fa" | "ar"): "en" | "fa" | "ar";
 ```
 
 Source: `packages/react-phone-input/src/PhoneInputCountrySelect.tsx`

@@ -156,6 +156,7 @@ const DatePickerContent = forwardRef<HTMLDivElement, DatePickerProps>(function D
     groupProps,
     fieldProps,
     buttonProps,
+    dialogProps,
     descriptionProps,
     errorMessageProps,
   } = useDatePicker(
@@ -395,6 +396,7 @@ const DatePickerContent = forwardRef<HTMLDivElement, DatePickerProps>(function D
           <PopoverPrimitive.Anchor asChild>{pickerGroup}</PopoverPrimitive.Anchor>
           <PopoverPrimitive.Portal>
             <PopoverPrimitive.Content
+              {...dialogProps}
               sideOffset={6}
               align="start"
               collisionPadding={8}

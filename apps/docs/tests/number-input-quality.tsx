@@ -26,6 +26,9 @@ function App() {
     check('aria-invalid styles shell', document.querySelector('#aria-invalid')!.closest('.vds-number-input')!.hasAttribute('data-invalid'));
     check('aria-invalid false leaves shell valid', !document.querySelector('#aria-valid')!.closest('.vds-number-input')!.hasAttribute('data-invalid'));
     check('readonly step controls hidden', [...document.querySelectorAll<HTMLElement>('#readonly button')].every(button => getComputedStyle(button).display === 'none'));
+    const steps = (id: string) => [...document.querySelectorAll<HTMLElement>(`#${id} button`)].map(button => button.getAttribute('aria-label')).sort().join('|');
+    check('step buttons keep their default names', steps('readonly') === 'Decrease value|Increase value');
+    check('step buttons take translated names', steps('named') === 'افزایش|کاهش');
     check('disabled native control', document.querySelector<HTMLInputElement>('#disabled')!.disabled);
     const persian = document.querySelector<HTMLInputElement>('#persian')!;
     Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, 'value')!.set!.call(persian, '۱۲٫٥');
@@ -52,6 +55,7 @@ function App() {
     <NumberInput id="aria-invalid" aria-label="Native invalid" aria-invalid="true" defaultValue={-1}/>
     <NumberInput id="aria-valid" aria-label="Native valid" aria-invalid="false" defaultValue={2}/>
     <div id="readonly"><NumberInput aria-label="Read only" defaultValue={3} stepper="inline" readOnly/></div>
+    <div id="named"><NumberInput aria-label="تعداد" defaultValue={3} incrementLabel="افزایش" decrementLabel="کاهش"/></div>
     <NumberInput id="disabled" aria-label="Disabled" defaultValue={3} disabled/>
     <NumberInput id="persian" aria-label="Persian digits"/>
     <NumberInput id="keyboard" aria-label="Canceled arrow keys" defaultValue={4} onKeyDown={event => event.preventDefault()}/>

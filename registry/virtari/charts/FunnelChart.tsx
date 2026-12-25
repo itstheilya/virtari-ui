@@ -1,6 +1,7 @@
 import { createFormatter, funnelPath, seriesLabel, type ChartColor, type ChartSlice } from "../../lib/charts-core";
 import { useId, useMemo, useState } from "react";
 import { chartColor } from "./color";
+import { createTightFormatter } from "./ChartValue";
 import { ChartFrame, type ChartBaseProps, type FrameState } from "./ChartFrame";
 import { useSpringValues } from "./spring";
 import { useWidth } from "./useWidth";
@@ -16,6 +17,7 @@ export interface FunnelChartProps extends ChartBaseProps {
 export function FunnelChart({ data, color = 1, onSelect, ...frame }: FunnelChartProps) {
   const write = useMemo(() => createFormatter(frame.format, frame.locale), [frame.format, frame.locale]);
   const percent = useMemo(() => createFormatter("percent", frame.locale), [frame.locale]);
+  const tight = useMemo(() => createTightFormatter(frame.format, frame.locale), [frame.format, frame.locale]);
   const kept = data.map((stage, i) => (i && data[i - 1]!.value ? stage.value / data[i - 1]!.value : 1));
   const overall = data.map((stage) => (data[0]?.value ? stage.value / data[0].value : 0));
   return (
@@ -25,13 +27,13 @@ export function FunnelChart({ data, color = 1, onSelect, ...frame }: FunnelChart
       table={{ head: ["", "Σ", "%", "→ %"], rows: data.map((s, i) => [seriesLabel(s), write(s.value), percent(overall[i]!), i ? percent(kept[i]!) : ""]) }}
       summary={data.map((s, i) => `${seriesLabel(s)} ${write(s.value)} (${percent(overall[i]!)})`).join(", ")}
     >
-      {(state) => <FunnelPlot data={data} color={chartColor(color)} kept={kept.map(percent)} overall={overall.map(percent)} state={state} onSelect={onSelect} />}
+      {(state) => <FunnelPlot data={data} color={chartColor(color)} kept={kept.map(percent)} overall={overall.map(percent)} state={state} tight={tight} onSelect={onSelect} />}
     </ChartFrame>
   );
 }
 
-function FunnelPlot({ data, color, kept, overall, state, onSelect }: {
-  data: readonly ChartSlice[]; color: string; kept: readonly string[]; overall: readonly string[]; state: FrameState; onSelect?: FunnelChartProps["onSelect"];
+function FunnelPlot({ data, color, kept, overall, state, tight, onSelect }: {
+  data: readonly ChartSlice[]; color: string; kept: readonly string[]; overall: readonly string[]; state: FrameState; tight: (value: number) => string; onSelect?: FunnelChartProps["onSelect"];
 }) {
   const id = useId();
   const [ref, width] = useWidth<HTMLDivElement>();
@@ -78,7 +80,7 @@ function FunnelPlot({ data, color, kept, overall, state, onSelect }: {
             {i > 0 && <span className="vds-chart-funnel-kept">{kept[i]}</span>}
             <Stage onPress={onSelect && (() => onSelect(stage, i))} onFocus={() => point(i)} onBlur={() => point(null)}>
               <span className="vds-chart-funnel-name">{seriesLabel(stage)}</span>
-              <span className="vds-chart-funnel-value">{state.format(stage.value)}</span>
+              <span className="vds-chart-funnel-value">{tight(stage.value)}</span>
               <span className="vds-chart-caption">{overall[i]}</span>
             </Stage>
           </li>

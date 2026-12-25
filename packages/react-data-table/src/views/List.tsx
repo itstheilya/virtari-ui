@@ -5,7 +5,6 @@ import { flexRender } from "@tanstack/react-table";
 import { cn } from "@virtari-packages/utils";
 
 import { useDataTableContext } from "../DataTableContext";
-import { boolAttr } from "../utils/data-attrs";
 
 /** Compact vertical-list view — first column is the primary line, the rest
  * are secondary inline fields. Good for mobile or narrow layouts. */

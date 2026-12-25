@@ -9,7 +9,7 @@ import { toast } from "@virtari-packages/react-toast";
 import { PreviewPage } from "./Section";
 import { NAV_ITEMS, DOC_PATHS, getInstallItem } from "./navigation";
 import { isComponentPage } from "../site/catalog";
-import { Mesh } from "../site/Mesh";
+import { Backdrop } from "../site/Backdrop";
 import { Specimen } from "../site/Specimen";
 import { SURFACES } from "../site/surfaces";
 import { useSite } from "../site/useSite";
@@ -96,7 +96,7 @@ export function Layout(p: LayoutProps) {
         {component && <div className="docs-stage" data-floats={FLOATS.has(p.activePage) || undefined}>
           {/* Names the sample for heading navigation: its own titles are h3, and would follow the h1 directly. */}
           <h2 className="site-hidden-heading">{say("Live preview", "پیش‌نمایش زنده")}</h2>
-          <Mesh small />
+          <Backdrop name="glass" />
           <div className="docs-stage-body"><Specimen id={p.activePage} /></div>
           <div className="docs-stage-bar">
             <SegmentedControl size="sm" value={p.surfaceStyle} onValueChange={value => p.onSurfaceStyleChange(value as SurfaceStyle)} aria-label={say("Surface style for every preview", "سبک سطح همهٔ نمونه‌ها")}>

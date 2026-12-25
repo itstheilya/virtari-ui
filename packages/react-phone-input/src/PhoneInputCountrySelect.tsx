@@ -51,7 +51,7 @@ export interface PhoneInputCountrySelectProps {
   className?: string;
 }
 
-function resolveLocale(preferred?: "en" | "fa" | "ar"): "en" | "fa" | "ar" {
+export function resolveLocale(preferred?: "en" | "fa" | "ar"): "en" | "fa" | "ar" {
   if (preferred) return preferred;
   if (typeof document !== "undefined") {
     const lang = (document.documentElement.getAttribute("lang") || "en").toLowerCase();
