@@ -12,12 +12,17 @@
   --hero-lamp: color-mix(in srgb, var(--vds-color-primary-solid) 12%, transparent);
   --hero-lamp-mid: color-mix(in srgb, var(--vds-color-primary-solid) 5%, transparent);
   padding-block: var(--vds-space-6) var(--vds-space-16);
-  background-image: radial-gradient(circle var(--hero-lamp-r, 60vmin) at var(--hero-lamp-x, 70%) var(--hero-lamp-y, 60%), var(--hero-lamp), var(--hero-lamp-mid) 45%, transparent);
+  position: relative;
   overflow-x: clip;
 }
 [data-theme="dark"] .hero, .hero[data-theme="dark"] {
   --hero-lamp: color-mix(in srgb, var(--vds-color-primary-solid) 30%, transparent);
   --hero-lamp-mid: color-mix(in srgb, var(--vds-color-primary-solid) 13%, transparent);
+}
+/* The lamp reaches past the hero, above and below, so its light ends by itself and not at an edge. */
+.hero::before {
+  content: ""; position: absolute; z-index: -1; inset: -96px 0 -50vh; pointer-events: none;
+  background: radial-gradient(circle var(--hero-lamp-r, 60vmin) at var(--hero-lamp-x, 70%) calc(var(--hero-lamp-y, 60%) + 96px), var(--hero-lamp), var(--hero-lamp-mid) 45%, transparent);
 }
 .hero-wrap { display: grid; gap: var(--vds-space-8); }
 
@@ -27,7 +32,6 @@
   margin: 0;
   font-family: var(--site-display);
   font-size: var(--vds-text-6xl);
-  font-stretch: normal;
   font-weight: var(--vds-font-weight-bold);
   line-height: var(--vds-leading-none);
   letter-spacing: var(--vds-tracking-tighter);

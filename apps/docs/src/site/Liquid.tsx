@@ -62,8 +62,11 @@ export function Liquid({ mode, onMode, dark, persian, state, wake }: LiquidProps
     calm.addEventListener("change", still);
     made.measure();
     const size = new ResizeObserver(() => made.measure());
+    /* The radius setting changes the shape and not the size. */
+    const shape = new MutationObserver(() => made.measure());
+    shape.observe(document.documentElement, { attributes: true, attributeFilter: ["data-radius"] });
     size.observe(root.current!);
-    return () => { size.disconnect(); calm.removeEventListener("change", still); made.destroy(); engine.current = null; };
+    return () => { size.disconnect(); shape.disconnect(); calm.removeEventListener("change", still); made.destroy(); engine.current = null; };
   }, []);
 
   /* The faces change element between the two layouts, and the app's direction can change its height. */
@@ -90,16 +93,6 @@ export function Liquid({ mode, onMode, dark, persian, state, wake }: LiquidProps
     soft.forEach(name => window.addEventListener(name, halt, { capture: true, passive: true }));
     return stop;
   }, []);
-
-  /* Bends the picture at the glass edges. Fine pointers only: the library skips phones to save battery.
-     Not while the row moves: the lenses would be recomputed every frame. */
-  useEffect(() => {
-    if (mode !== "liquid-glass" || busy) return;
-    let stop: (() => void) | undefined;
-    let left = false;
-    void import("./refraction").then(({ enableLiquidGlass }) => { if (!left && apps.current[index]) stop = enableLiquidGlass(apps.current[index]!); });
-    return () => { left = true; stop?.(); };
-  }, [mode, busy, index]);
 
   function need(panel: number) {
     if (panel >= 0 && panel < SURFACES.length) setExtra(now => (now.includes(panel) ? now : [...now, panel]));
@@ -195,7 +188,7 @@ export function Liquid({ mode, onMode, dark, persian, state, wake }: LiquidProps
                 : <button type="button" className="liquid-face" role="tab" id={`${id}-tab-${i}`} aria-selected={open} aria-controls={open ? `${id}-app` : undefined}
                     tabIndex={open ? 0 : -1} onKeyDown={keys} onFocus={event => engine.current?.ring(event.currentTarget.matches(":focus-visible"))} onBlur={() => engine.current?.ring(false)} onClick={event => choose(i, heightOf(event.clientY || root.current!.getBoundingClientRect().top + root.current!.clientHeight / 2))}>{face}</button>}
               {(open || extra.includes(i)) && (
-                <div ref={node => { apps.current[i] = node; }} className="liquid-app" id={open ? `${id}-app` : undefined} inert={!open}
+                <div ref={node => { apps.current[i] = node; }} className="liquid-app" data-vds-liquid={busy ? "off" : undefined} id={open ? `${id}-app` : undefined} inert={!open}
                   role={open ? (compact ? "group" : "tabpanel") : undefined} aria-label={open && compact ? pick(surface.name) : undefined} aria-labelledby={open && !compact ? `${id}-tab-${i}` : undefined}
                   dir={persian ? "rtl" : "ltr"} lang={persian ? "fa" : "en"}>
                   {glass && <Backdrop name="glass" />}

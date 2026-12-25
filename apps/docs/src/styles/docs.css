@@ -488,3 +488,5 @@
   gap: var(--vds-gap-group);
 }
 .docs-chart-pair > * { flex: 1 1 14rem; }
+/* Five short words in a narrow drawer. */
+.docs-settings-radius .vds-tabs-trigger { --tabs-trigger-padding-inline: 2px; }

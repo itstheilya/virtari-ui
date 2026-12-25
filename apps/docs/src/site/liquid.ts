@@ -154,12 +154,13 @@ export class Liquid {
     const compact = width < 600;
     const changed = width !== this.width || compact !== this.compact;
     this.width = width; this.height = height;
-    this.rtl = getComputedStyle(this.parts.root).direction === "rtl";
+    const css = getComputedStyle(this.parts.root);
+    this.rtl = css.direction === "rtl";
     if (compact !== this.compact) { this.compact = compact; this.events.onCompact(compact); }
     /* On the narrowest phones every pixel beside the app is taken from it. */
     this.col = compact ? (width < 320 ? 8 : 12) : width < 760 ? 52 : 60;
     this.gap = compact ? (width < 320 ? 4 : 6) : 8;
-    this.radius = compact ? 26 : 32;
+    this.radius = (compact ? 26 : 32) * (Number(css.getPropertyValue("--site-r")) || 1);
     this.spread = compact ? 16 : 26;
     const { col, gap } = this;
     /* One width for every app, so a line drawn across two of them crosses the same words. */

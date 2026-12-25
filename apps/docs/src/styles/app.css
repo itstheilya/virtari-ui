@@ -23,14 +23,14 @@
 .art-line { fill: none; stroke: var(--vds-color-white-a7); stroke-width: 1px; vector-effect: non-scaling-stroke; }
 .art[data-art="1"] { --art-night: color-mix(in oklch, var(--vds-color-primary-9) 30%, var(--vds-color-black)); }
 .art[data-art="3"] { --art-night: color-mix(in oklch, var(--vds-color-primary-9) 62%, var(--vds-color-black)); }
-.app-cover { inline-size: 100%; block-size: 172px; border-radius: calc(var(--vds-radius-card) - 8px); }
-.app-thumb { flex: none; inline-size: 40px; block-size: 40px; border-radius: 10px; }
+.app-cover { inline-size: 100%; block-size: 172px; border-radius: max(calc(var(--vds-radius-card) - 8px), var(--vds-radius-xs)); }
+.app-thumb { flex: none; inline-size: 40px; block-size: 40px; border-radius: var(--vds-radius-sm); }
 
 /* Now playing */
 .app-now { display: grid; grid-template-columns: minmax(0, 1fr); align-content: space-between; gap: 10px; }
 .app-now > .app-row:first-child { min-block-size: 24px; }
 .app-title { display: grid; gap: 2px; min-inline-size: 0; }
-.app-title h3 { margin: 0; overflow: hidden; font-family: var(--site-display); font-stretch: 112%; font-size: 24px; font-weight: 620; line-height: 1.2; letter-spacing: -.015em; white-space: nowrap; text-overflow: ellipsis; color: var(--vds-color-text); }
+.app-title h3 { margin: 0; overflow: hidden; font-family: var(--site-display); font-size: 24px; font-weight: 620; line-height: 1.2; letter-spacing: -.015em; white-space: nowrap; text-overflow: ellipsis; color: var(--vds-color-text); }
 .app-title h3:lang(fa) { letter-spacing: 0; line-height: 1.5; }
 .landing .app .app-title p { font-size: 15px; color: var(--vds-color-text-muted); }
 /* The track as a picture, and the rail that moves through it. */
@@ -53,7 +53,7 @@
 .app-list li[data-current] .app-track strong { color: var(--vds-color-primary-11); }
 
 /* Sound */
-.landing .app .app-figure { font-family: var(--site-display); font-stretch: 112%; font-size: 28px; font-weight: 620; line-height: 1; letter-spacing: -.02em; color: var(--vds-color-text); font-variant-numeric: tabular-nums; }
+.landing .app .app-figure { font-family: var(--site-display); font-size: 28px; font-weight: 620; line-height: 1; letter-spacing: -.02em; color: var(--vds-color-text); font-variant-numeric: tabular-nums; }
 .app-figure small { margin-inline-start: 2px; font-family: var(--vds-font-sans, inherit); font-size: 14px; font-weight: 500; letter-spacing: 0; }
 .app-volume { gap: 8px; }
 .app-volume > .vds-slider { flex: 1; }
@@ -71,7 +71,7 @@
 .app-lists ul { display: grid; gap: 4px; list-style: none; margin: 0; padding: 0; }
 .app-lists li { display: flex; align-items: center; gap: 10px; min-block-size: 48px; }
 .app-lists li > span { display: grid; min-inline-size: 0; }
-.app-lists .app-thumb { inline-size: 36px; block-size: 36px; border-radius: 9px; }
+.app-lists .app-thumb { inline-size: 36px; block-size: 36px; border-radius: var(--vds-radius-sm); }
 
 /* A phone shows one tab at a time; the others keep their place, so the screen never jumps. */
 @container app (max-width: 599.98px) {

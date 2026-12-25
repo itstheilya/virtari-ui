@@ -324,7 +324,7 @@ export class Drop {
     const radius = parseFloat(getComputedStyle(probe).borderStartStartRadius) || 0;
     const full = parseFloat(getComputedStyle(probe).minBlockSize) || 24;
     const mode = document.documentElement.getAttribute("data-radius");
-    const share = mode === "pill" ? 1 : Math.min(mode === "sharp" ? .12 : 1, radius / full);
+    const share = mode === "pill" ? 1 : Math.min(mode === "sharp" ? .12 : mode === "soft" ? .5 : 1, radius / full);
     this.roundGoal = share;
     if (this.calm || !this.width) this.round = share;
     void root;

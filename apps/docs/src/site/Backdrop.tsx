@@ -4,7 +4,7 @@ import type { Wake } from "./liquid";
 
 const Light = lazy(() => import("./Light").then(module => ({ default: module.Light })));
 
-export type BackdropName = "hero" | "glass" | "wake";
+export type BackdropName = "glass" | "wake";
 export type BackdropProps = {
   name?: BackdropName;
   /** For `wake`: the numbers of the seam, read on every frame. */
