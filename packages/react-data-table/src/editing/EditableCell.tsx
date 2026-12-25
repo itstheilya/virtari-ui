@@ -4,7 +4,7 @@ import type { Cell, Column } from "@tanstack/react-table";
 import { flexRender } from "@tanstack/react-table";
 import { cn, useComposedRefs } from "@virtari-packages/utils";
 
-import { useDataTableContext } from "../DataTableContext";
+import { useDataTableStatic } from "../DataTableContext";
 import { columnVar } from "../utils/css-vars";
 import { pinnedAttr, pinOffsetStyle } from "../utils/data-attrs";
 import { rowPosition } from "../utils/row-position";
@@ -22,7 +22,8 @@ export interface EditableCellProps<TData = unknown, TValue = unknown>
 
 export const EditableCell = forwardRef<HTMLTableCellElement, EditableCellProps>(
   function EditableCell({ cell, mode = "text", getValue, className, style, ...props }, ref) {
-    const { interactionMode, table } = useDataTableContext();
+    const { interactionMode } = useDataTableStatic();
+    const { table } = cell.getContext();
     const column = cell.column;
     const pin = pinnedAttr(column);
     const initial = (getValue ?? (() => cell.getValue() as string | number))();

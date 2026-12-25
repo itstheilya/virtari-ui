@@ -5,6 +5,13 @@ export const VIRTUAL_HEIGHT = 480;
 /** `viewMode="auto"` draws cards while the space is narrower than this. */
 export const NARROW = 480;
 
+/** Cards stand side by side while each keeps at least this width. */
+export const CARD_WIDTH = 260;
+/** Points between the finger and the name that travels with it. */
+export const DRAG_LIFT = 64;
+/** How long a heading is held before it can be moved. */
+export const HOLD = 350;
+export const DROP_LINE = 3;
 export const CHECKBOX = 20;
 export const RESIZE_HANDLE = 28;
 export const RESIZE_STEP = 16;

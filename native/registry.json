@@ -1194,10 +1194,11 @@
       "name": "data-table",
       "type": "registry:ui",
       "title": "Data Table",
-      "description": "Data table with sorting, search, filters, selection, paging, endless loading, resizing, cell editing, swipe actions and a card view.",
+      "description": "Data table with sorting, search, filters, selection, paging, endless loading, resizing, cell editing, swipe actions, cards, a compact list, and rows and columns that can be dragged.",
       "registryDependencies": [
         "@virtari-native/button",
         "@virtari-native/icons",
+        "@virtari-native/segmented-control",
         "@virtari-native/table",
         "@virtari-native/text",
         "@virtari-native/virtari-core",
@@ -1228,6 +1229,11 @@
           "path": "registry/virtari/data-table/DataTable.tokens.ts",
           "type": "registry:file",
           "target": "~/src/virtari/components/data-table/DataTable.tokens.ts"
+        },
+        {
+          "path": "registry/virtari/data-table/Drag.tsx",
+          "type": "registry:file",
+          "target": "~/src/virtari/components/data-table/Drag.tsx"
         },
         {
           "path": "registry/virtari/data-table/Editing.tsx",
@@ -1305,6 +1311,11 @@
           "target": "~/src/virtari/components/data-table/context.ts"
         },
         {
+          "path": "registry/virtari/data-table/drag-store.ts",
+          "type": "registry:file",
+          "target": "~/src/virtari/components/data-table/drag-store.ts"
+        },
+        {
           "path": "registry/virtari/data-table/index.ts",
           "type": "registry:file",
           "target": "~/src/virtari/components/data-table/index.ts"
@@ -1313,6 +1324,11 @@
           "path": "registry/virtari/data-table/labels.ts",
           "type": "registry:file",
           "target": "~/src/virtari/components/data-table/labels.ts"
+        },
+        {
+          "path": "registry/virtari/data-table/reorder.ts",
+          "type": "registry:file",
+          "target": "~/src/virtari/components/data-table/reorder.ts"
         },
         {
           "path": "registry/virtari/data-table/types.ts",

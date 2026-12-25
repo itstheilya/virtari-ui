@@ -7,9 +7,10 @@ import { ContentStyleContext, controlText, useDirection, useReducedMotion, useTh
 import { Pressable } from "@virtari-packages/native-primitives";
 import { PinnedCell, SortMark, tableAccent, tableColors } from "@virtari-packages/native-table";
 import { fadeTo, springTo, useEvent } from "@virtari-packages/native-utils";
+import { ColumnPlace } from "./Drag";
 import { flexRender } from "./columns";
 import { useDataTableContext } from "./context";
-import { RESIZE_HANDLE, RESIZE_STEP } from "./DataTable.tokens";
+import { HOLD, RESIZE_HANDLE, RESIZE_STEP } from "./DataTable.tokens";
 import { alignOf, flexAlign, type ColumnLayout } from "./Row";
 import { DEFAULT_MIN_SIZE } from "./useDataTable";
 
@@ -26,7 +27,7 @@ export interface HeaderRowProps<TData> {
 
 export function HeaderRow<TData>({ layout, part, reach = 0, onResizing }: HeaderRowProps<TData>) {
   const theme = useTheme();
-  const { table, metrics, bordered, labels } = useDataTableContext<TData>();
+  const { table, metrics, bordered, labels, columnReorder } = useDataTableContext<TData>();
   const colors = tableColors(theme);
   const sorting = table.getState().sorting;
   const foot = part === "footer";
@@ -48,6 +49,31 @@ export function HeaderRow<TData>({ layout, part, reach = 0, onResizing }: Header
         );
         const state = sorted === "asc" ? "ascending" : sorted === "desc" ? "descending" : "none";
         const rank = sorting.length > 1 && sorted ? sorting.findIndex((item) => item.id === column.id) + 1 : 0;
+        const movable = !foot && columnReorder && column.getCanReorder();
+        const heading = (move?: { held: () => boolean; actions: { name: string; label: string }[]; act: (name: string) => void }) => (sortable ? (
+          <Pressable
+            accessibilityRole="button"
+            accessibilityValue={web ? undefined : { text: { ascending: labels.sortAscending, descending: labels.sortDescending, none: labels.notSorted }[state] }}
+            accessibilityHint={move ? labels.columnHint : labels.sortHint}
+            accessibilityActions={web ? undefined : move ? [{ name: "activate" }, ...move.actions] : [{ name: "longpress", label: labels.sortHint }]}
+            onAccessibilityAction={({ nativeEvent: { actionName } }: AccessibilityActionEvent) => {
+              if (!move) column.toggleSorting(undefined, true);
+              else if (actionName === "activate") column.toggleSorting();
+              else move.act(actionName);
+            }}
+            onPress={() => { if (!move?.held()) column.toggleSorting(); }}
+            // A held heading is being moved, so letting go is not a press.
+            onLongPress={() => { if (!move) column.toggleSorting(undefined, true); }}
+            delayLongPress={move ? HOLD : undefined}
+            ringInset
+            hitSlop={0}
+            style={({ pressed, hovered }) => [styles.sort, { gap: theme.space[1.5], paddingHorizontal: padding, justifyContent: align === "center" ? "center" : "flex-start", flexDirection: align === "end" ? "row-reverse" : "row" }, pressed || hovered ? { backgroundColor: colors.pressed } : null]}
+          >
+            {content}
+            <SortMark direction={state} size={metrics.icon} color={tableAccent(theme, "primary").solid} />
+            {rank ? <ContentStyleContext.Provider value={{ color: ink, text: theme.type("xs", "medium") }}>{controlText(rank)}</ContentStyleContext.Provider> : null}
+          </Pressable>
+        ) : content);
         const props = {
           role: foot ? "cell" as const : "columnheader" as const,
           ...(web && sortable ? { "aria-sort": state } as object : null),
@@ -58,24 +84,9 @@ export function HeaderRow<TData>({ layout, part, reach = 0, onResizing }: Header
           ],
           children: (
             <>
-              {sortable ? (
-                <Pressable
-                  accessibilityRole="button"
-                  accessibilityValue={web ? undefined : { text: { ascending: labels.sortAscending, descending: labels.sortDescending, none: labels.notSorted }[state] }}
-                  accessibilityHint={labels.sortHint}
-                  accessibilityActions={web ? undefined : [{ name: "longpress", label: labels.sortHint }]}
-                  onAccessibilityAction={() => column.toggleSorting(undefined, true)}
-                  onPress={() => column.toggleSorting()}
-                  onLongPress={() => column.toggleSorting(undefined, true)}
-                  ringInset
-                  hitSlop={0}
-                  style={({ pressed, hovered }) => [styles.sort, { gap: theme.space[1.5], paddingHorizontal: padding, justifyContent: align === "center" ? "center" : "flex-start", flexDirection: align === "end" ? "row-reverse" : "row" }, pressed || hovered ? { backgroundColor: colors.pressed } : null]}
-                >
-                  {content}
-                  <SortMark direction={state} size={metrics.icon} color={tableAccent(theme, "primary").solid} />
-                  {rank ? <ContentStyleContext.Provider value={{ color: ink, text: theme.type("xs", "medium") }}>{controlText(rank)}</ContentStyleContext.Provider> : null}
-                </Pressable>
-              ) : content}
+              {movable
+                ? <ColumnPlace column={column} reach={reach}>{(held, actions, act) => heading({ held, actions, act })}</ColumnPlace>
+                : heading()}
               {!foot && column.getCanResize() ? <ResizeHandle column={column} width={width} layout={layout} reach={reach} onResizing={onResizing} /> : null}
             </>
           ),

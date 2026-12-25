@@ -12,7 +12,6 @@ All documentation sections importing this package (some demonstrate another pack
 - `checkbox/6` — Checkbox Cards — Icon Grid; source `apps/docs/src/pages/CheckboxPage.tsx` lines 534–589.
 - `checkbox/7` — Pill Checkbox; source `apps/docs/src/pages/CheckboxPage.tsx` lines 591–674.
 - `checkbox/8` — Usage; source `apps/docs/src/pages/CheckboxPage.tsx` lines 676–724.
-- `data-table-users/page` — data-table-users page; source `apps/docs/src/pages/DataTableUsersPage.tsx` lines 1–1554.
 - `dialog/1` — Overview; source `apps/docs/src/pages/DialogPage.tsx` lines 132–155.
 - `dialog/2` — Basic; source `apps/docs/src/pages/DialogPage.tsx` lines 163–186.
 - `dialog/3` — Anatomy; source `apps/docs/src/pages/DialogPage.tsx` lines 194–212.

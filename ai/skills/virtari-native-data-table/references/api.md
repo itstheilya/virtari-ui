@@ -57,8 +57,14 @@ React Native packages ship no stylesheet. Styles are objects built from the them
 - `EditableCellProps` (type) from `@virtari-packages/native-data-table`; source: `native/packages/native-data-table/src/index.ts`.
 - `UseCellEditResult` (type) from `@virtari-packages/native-data-table`; source: `native/packages/native-data-table/src/index.ts`.
 - `DataTableLabels` (type) from `@virtari-packages/native-data-table`; source: `native/packages/native-data-table/src/index.ts`.
+- `DataTableRowDragHandle` (export) from `@virtari-packages/native-data-table`; source: `native/packages/native-data-table/src/index.ts`.
+- `rowDragColumn` (export) from `@virtari-packages/native-data-table`; source: `native/packages/native-data-table/src/index.ts`.
+- `DataTableRowDragHandleProps` (type) from `@virtari-packages/native-data-table`; source: `native/packages/native-data-table/src/index.ts`.
+- `DataTableCards` (export) from `@virtari-packages/native-data-table`; source: `native/packages/native-data-table/src/index.ts`.
 - `DataTableListView` (export) from `@virtari-packages/native-data-table`; source: `native/packages/native-data-table/src/index.ts`.
 - `DataTableListProps` (type) from `@virtari-packages/native-data-table`; source: `native/packages/native-data-table/src/index.ts`.
+- `DataTableRowMove` (type) from `@virtari-packages/native-data-table`; source: `native/packages/native-data-table/src/index.ts`.
+- `DropEdge` (type) from `@virtari-packages/native-data-table`; source: `native/packages/native-data-table/src/index.ts`.
 - `DataTablePagination` (export) from `@virtari-packages/native-data-table`; source: `native/packages/native-data-table/src/index.ts`.
 - `DataTablePaginationProps` (type) from `@virtari-packages/native-data-table`; source: `native/packages/native-data-table/src/index.ts`.
 - `DataTableRoot` (export) from `@virtari-packages/native-data-table`; source: `native/packages/native-data-table/src/index.ts`.
@@ -105,6 +111,7 @@ React Native packages ship no stylesheet. Styles are objects built from the them
 - `DataTableBorderMode` (type) from `@virtari-packages/native-data-table`; source: `native/packages/native-data-table/src/types.ts`.
 - `DataTableMode` (type) from `@virtari-packages/native-data-table`; source: `native/packages/native-data-table/src/types.ts`.
 - `DataTableViewMode` (type) from `@virtari-packages/native-data-table`; source: `native/packages/native-data-table/src/types.ts`.
+- `DataTableCardPlacement` (type) from `@virtari-packages/native-data-table`; source: `native/packages/native-data-table/src/types.ts`.
 - `DataTableVirtualizationOptions` (type) from `@virtari-packages/native-data-table`; source: `native/packages/native-data-table/src/types.ts`.
 - `CellContext` (type) from `@virtari-packages/native-data-table`; source: `native/packages/native-data-table/src/types.ts`.
 - `HeaderContext` (type) from `@virtari-packages/native-data-table`; source: `native/packages/native-data-table/src/types.ts`.
@@ -373,6 +380,7 @@ export interface DataTableContextValue<TData> {
   mode: DataTableMode;
   virtualization: false | DataTableVirtualizationOptions;
   columnResizeMode: "onChange" | "onEnd";
+  columnReorder: boolean;
   labels: DataTableLabels;
   viewMode: DataTableViewMode;
   setViewMode: (mode: DataTableViewMode) => void;
@@ -395,6 +403,10 @@ export interface RowSettings<TData> extends Pick<DataTableContextValue<TData>, "
   /** Opens a row's actions as a menu at a point of the window. */
   openActions: (row: Row<TData>, point: { x: number; y: number }) => void;
   onCellEdit?: (row: Row<TData>, columnId: string, nextValue: string | number) => void | Promise<void>;
+  /** Moves a row next to another one. Undefined when rows cannot be moved. */
+  onRowMove?: (row: Row<TData>, target: string, edge: DropEdge) => void;
+  /** Sorting decides the order, so rows cannot be moved now. */
+  rowsStay: boolean;
 }
 ```
 
@@ -432,6 +444,89 @@ Source: `native/packages/native-data-table/src/DataTable.tokens.ts`
 
 ```tsx
 export function actionColors({ color }: Theme, name: ActionColor);
+```
+
+Source: `native/packages/native-data-table/src/drag-store.ts`
+
+```tsx
+export function locate(boxes: Box[], x: number, y: number, kind: Kind, rtl: boolean): (Drop & { beside: boolean }) | undefined;
+```
+
+Source: `native/packages/native-data-table/src/drag-store.ts`
+
+```tsx
+export type DragMark = "" | "lifted" | "before" | "after" | "before-beside" | "after-beside";
+```
+
+Source: `native/packages/native-data-table/src/drag-store.ts`
+
+```tsx
+export function createDragStore();
+```
+
+Source: `native/packages/native-data-table/src/drag-store.ts`
+
+```tsx
+export type DragStore = ReturnType<typeof createDragStore>;
+```
+
+Source: `native/packages/native-data-table/src/drag-store.ts`
+
+```tsx
+export function useDragPart(kind: Kind, id: string, enabled: boolean);
+```
+
+Source: `native/packages/native-data-table/src/drag-store.ts`
+
+```tsx
+export function useJustDragged();
+```
+
+Source: `native/packages/native-data-table/src/Drag.tsx`
+
+```tsx
+export function DragLayer({ style, children, ref }: { style?: StyleProp<ViewStyle>; children: ReactNode; ref?: Ref<ViewRef> });
+```
+
+Source: `native/packages/native-data-table/src/Drag.tsx`
+
+```tsx
+export function DropLine({ mark, gap = 0, reach }: { mark: DragMark; gap?: number; reach?: number });
+```
+
+Source: `native/packages/native-data-table/src/Drag.tsx`
+
+```tsx
+export function RowPlace({ id, gap, style, children, role }: { id: string; gap?: number; style?: StyleProp<ViewStyle>; children: ReactNode; role?: "listitem" });
+```
+
+Source: `native/packages/native-data-table/src/Drag.tsx`
+
+```tsx
+export interface DataTableRowDragHandleProps<TData> { row: Row<TData> }
+```
+
+Source: `native/packages/native-data-table/src/Drag.tsx`
+
+```tsx
+export function DataTableRowDragHandle<TData>({ row }: DataTableRowDragHandleProps<TData>);
+```
+
+Source: `native/packages/native-data-table/src/Drag.tsx`
+
+```tsx
+export function rowDragColumn<TData>(): ColumnDef<TData>;
+```
+
+Source: `native/packages/native-data-table/src/Drag.tsx`
+
+```tsx
+export function ColumnPlace<TData>({ column, reach, children }: {
+  column: Column<TData>;
+  /** Length of the line where the column would land. */
+  reach: number;
+  children: (held: () => boolean, actions: { name: string; label: string }[], act: (name: string) => void) => ReactNode;
+});
 ```
 
 Source: `native/packages/native-data-table/src/Editing.tsx`
@@ -536,21 +631,15 @@ Source: `native/packages/native-data-table/src/ListView.tsx`
 
 ```tsx
 export interface DataTableListProps<TData> {
-  /** Draws a whole row your way. The card, its press and its swipe actions stay. */
+  /** Draws a whole row your way. The frame, its press and its swipe actions stay. */
   renderItem?: (row: Row<TData>, index: number) => ReactNode;
   emptyMessage?: ReactNode;
-  /** Columns to leave off the card. */
+  /** Columns to leave out. */
   skipColumns?: string[];
   accessibilityLabel?: string;
-  /** A virtualized list is 480 points high unless you give it a height or `flex: 1`. */
+  /** A virtualized view is 480 points high unless you give it a height or `flex: 1`. */
   style?: StyleProp<ViewStyle>;
 }
-```
-
-Source: `native/packages/native-data-table/src/ListView.tsx`
-
-```tsx
-export function DataTableListView<TData>({ renderItem: draw, emptyMessage, skipColumns, accessibilityLabel, style }: DataTableListProps<TData>);
 ```
 
 Source: `native/packages/native-data-table/src/Pagination.tsx`
@@ -617,6 +706,51 @@ Source: `native/packages/native-data-table/src/Popup.tsx`
 export function Popup({ label, items, align = "start", point, open: given, onOpenChange, children }: PopupProps);
 ```
 
+Source: `native/packages/native-data-table/src/reorder.ts`
+
+```tsx
+export type DropEdge = "before" | "after";
+```
+
+Source: `native/packages/native-data-table/src/reorder.ts`
+
+```tsx
+export interface DataTableRowMove<TData = unknown> {
+  /** The rows that move, in the order they are shown. */
+  rows: Row<TData>[];
+  rowIds: string[];
+  /** Place of the first moved row in `data`, before and after. */
+  fromIndex: number;
+  toIndex: number;
+  /** The rows in their new order. Store this to finish the move. */
+  data: TData[];
+}
+```
+
+Source: `native/packages/native-data-table/src/reorder.ts`
+
+```tsx
+export function moveIds(order: readonly string[], moved: readonly string[], target: string, edge: DropEdge): string[];
+```
+
+Source: `native/packages/native-data-table/src/reorder.ts`
+
+```tsx
+export function planRowMove<TData>(table: DataTableInstance<TData>, id: string, target: string, edge: DropEdge): DataTableRowMove<TData> | undefined;
+```
+
+Source: `native/packages/native-data-table/src/reorder.ts`
+
+```tsx
+export function columnPeers<TData>(table: DataTableInstance<TData>, column: Column<TData>): Column<TData>[];
+```
+
+Source: `native/packages/native-data-table/src/reorder.ts`
+
+```tsx
+export function moveColumn<TData>(table: DataTableInstance<TData>, column: Column<TData>, target: string, edge: DropEdge);
+```
+
 Source: `native/packages/native-data-table/src/Root.tsx`
 
 ```tsx
@@ -635,6 +769,8 @@ Source: `native/packages/native-data-table/src/Root.tsx`
 export interface DataTableViewsProps {
   /** Default `<DataTable.Table />`. */
   table?: ReactNode;
+  /** Default `<DataTable.Cards />`. */
+  cards?: ReactNode;
   /** Default `<DataTable.List />`. */
   list?: ReactNode;
   /** `viewMode="auto"` draws cards while there is less room than this. Default 480. */
@@ -646,7 +782,7 @@ export interface DataTableViewsProps {
 Source: `native/packages/native-data-table/src/Root.tsx`
 
 ```tsx
-export function DataTableViews({ table, list, narrowWidth = NARROW, style }: DataTableViewsProps);
+export function DataTableViews({ table, cards, list, narrowWidth = NARROW, style }: DataTableViewsProps);
 ```
 
 Source: `native/packages/native-data-table/src/Row.tsx`
@@ -666,7 +802,7 @@ export interface ColumnLayout<TData = unknown> {
 Source: `native/packages/native-data-table/src/Row.tsx`
 
 ```tsx
-export function CellContent<TData>({ row, column, spoken, strong = false }: { row: Row<TData>; column: Column<TData>; spoken?: string; strong?: boolean });
+export function CellContent<TData>({ row, column, spoken, strong = false, small = false }: { row: Row<TData>; column: Column<TData>; spoken?: string; strong?: boolean; small?: boolean });
 ```
 
 Source: `native/packages/native-data-table/src/Row.tsx`
@@ -839,13 +975,17 @@ export function DataTableSortMenu({ size = "sm" }: DataTableSortMenuProps);
 Source: `native/packages/native-data-table/src/Toolbar.tsx`
 
 ```tsx
-export interface DataTableViewModeToggleProps { size?: ButtonSize }
+export interface DataTableViewModeToggleProps {
+  /** The views to choose from, in order. Default: all three. */
+  modes?: Exclude<DataTableViewMode, "auto">[];
+  size?: SegmentedControlSize;
+}
 ```
 
 Source: `native/packages/native-data-table/src/Toolbar.tsx`
 
 ```tsx
-export function DataTableViewModeToggle({ size = "sm" }: DataTableViewModeToggleProps);
+export function DataTableViewModeToggle({ modes = ["table", "cards", "list"], size = "sm" }: DataTableViewModeToggleProps);
 ```
 
 Source: `native/packages/native-data-table/src/Toolbar.tsx`
@@ -991,7 +1131,13 @@ export type DataTableMode = "client" | "server";
 Source: `native/packages/native-data-table/src/types.ts`
 
 ```tsx
-export type DataTableViewMode = "table" | "list" | "auto";
+export type DataTableViewMode = "table" | "cards" | "list" | "auto";
+```
+
+Source: `native/packages/native-data-table/src/types.ts`
+
+```tsx
+export type DataTableCardPlacement = "title" | "subtitle" | "badge" | "field" | "corner" | "hidden";
 ```
 
 Source: `native/packages/native-data-table/src/types.ts`
@@ -1075,10 +1221,12 @@ export interface ColumnDef<TData, TValue = any> {
   filterFn?: BuiltInFilterFn | FilterFn<TData>;
   enableHiding?: boolean;
   enableResizing?: boolean;
+  /** With `columnReorder` on the root: whether the column can be moved. Default: every column with data. */
+  enableReordering?: boolean;
   /** The cell holds its own controls. Screen readers then reach them, instead of one name for the row. */
   interactive?: boolean;
-  /** Place on a card. The first data column is the title, a column without data goes to the corner, others are label and value. */
-  card?: "title" | "field" | "corner" | "hidden";
+  /** Place on a card and in the list. The first data column is the title, a column without data goes to the corner, others are label and value. */
+  card?: DataTableCardPlacement;
 }
 ```
 
@@ -1108,6 +1256,7 @@ export interface Column<TData> {
   getIsPinned: () => false | "start" | "end";
   pin: (edge: false | "start" | "end") => void;
   getCanResize: () => boolean;
+  getCanReorder: () => boolean;
   resetSize: () => void;
 }
 ```
@@ -1257,6 +1406,8 @@ export function useDataTable<TData>(options: DataTableOptions<TData>): DataTable
 - `native/packages/native-data-table/src/columns.ts`
 - `native/packages/native-data-table/src/context.ts`
 - `native/packages/native-data-table/src/DataTable.tokens.ts`
+- `native/packages/native-data-table/src/drag-store.ts`
+- `native/packages/native-data-table/src/Drag.tsx`
 - `native/packages/native-data-table/src/Editing.tsx`
 - `native/packages/native-data-table/src/Field.tsx`
 - `native/packages/native-data-table/src/Header.tsx`
@@ -1265,6 +1416,7 @@ export function useDataTable<TData>(options: DataTableOptions<TData>): DataTable
 - `native/packages/native-data-table/src/ListView.tsx`
 - `native/packages/native-data-table/src/Pagination.tsx`
 - `native/packages/native-data-table/src/Popup.tsx`
+- `native/packages/native-data-table/src/reorder.ts`
 - `native/packages/native-data-table/src/Root.tsx`
 - `native/packages/native-data-table/src/Row.tsx`
 - `native/packages/native-data-table/src/Status.tsx`

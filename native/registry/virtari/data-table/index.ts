@@ -1,7 +1,8 @@
 import { DataTableBulkActions, DataTableBulkClear, DataTableBulkCount, DataTableSelectAllAcrossPages } from "./Bulk";
 import { DataTableRowSelectCheckbox, DataTableSelectAllCheckbox } from "./Checkbox";
 import { EditableCell } from "./Editing";
-import { DataTableListView } from "./ListView";
+import { DataTableRowDragHandle } from "./Drag";
+import { DataTableCards, DataTableListView } from "./ListView";
 import { DataTablePagination } from "./Pagination";
 import { DataTableRoot, DataTableViews } from "./Root";
 import { DataTableEmpty, DataTableLoadingOverlay } from "./Status";
@@ -22,7 +23,9 @@ export const DataTable = {
   ViewModeToggle: DataTableViewModeToggle,
   Views: DataTableViews,
   Table: DataTableTable,
+  Cards: DataTableCards,
   List: DataTableListView,
+  RowDragHandle: DataTableRowDragHandle,
   SelectAllCheckbox: DataTableSelectAllCheckbox,
   RowSelectCheckbox: DataTableRowSelectCheckbox,
   EditableCell,
@@ -45,7 +48,9 @@ export { useDataTableContext, type DataTableContextValue, type RowAction, type R
 export type { StatusTone } from "./DataTable.tokens";
 export { EditableCell, useCellEdit, type CellEditorMode, type EditableCellProps, type UseCellEditResult } from "./Editing";
 export type { DataTableLabels } from "./labels";
-export { DataTableListView, type DataTableListProps } from "./ListView";
+export { DataTableRowDragHandle, rowDragColumn, type DataTableRowDragHandleProps } from "./Drag";
+export { DataTableCards, DataTableListView, type DataTableListProps } from "./ListView";
+export type { DataTableRowMove, DropEdge } from "./reorder";
 export { DataTablePagination, type DataTablePaginationProps } from "./Pagination";
 export { DataTableRoot, DataTableViews, type DataTableRootProps, type DataTableViewsProps } from "./Root";
 export { DataTableEmpty, DataTableLoadingOverlay, type DataTableEmptyProps, type DataTableLoadingOverlayProps } from "./Status";

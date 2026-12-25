@@ -1,7 +1,7 @@
 import { useCallback, useRef, useState } from "react";
-import type { Cell } from "@tanstack/react-table";
+import type { Cell, Row } from "@tanstack/react-table";
 
-import { useDataTableContext } from "../DataTableContext";
+import { useDataTableStatic } from "../DataTableContext";
 
 export interface UseCellEditOptions<TValue> {
   initialValue: TValue;
@@ -28,8 +28,7 @@ export function useCellEdit<TData, TValue>(
   cell: Cell<TData, TValue>,
   options: UseCellEditOptions<TValue>,
 ): UseCellEditResult<TValue> {
-  const ctx = useDataTableContext<TData>();
-  const onCellEdit = ctx.onCellEdit;
+  const { onCellEdit } = useDataTableStatic();
 
   const [editing, setEditing] = useState(false);
   const [value, setValue] = useState<TValue>(options.initialValue);
@@ -49,7 +48,7 @@ export function useCellEdit<TData, TValue>(
   const committing = useRef(false);
   const commit = useCallback(async () => {
     if (committing.current) return;
-    const maybePromise = onCellEdit?.(cell.row, cell.column.id, value);
+    const maybePromise = onCellEdit.current?.(cell.row as Row<unknown>, cell.column.id, value);
     if (maybePromise && typeof (maybePromise as Promise<void>).then === "function") {
       committing.current = true;
       setPending(true);

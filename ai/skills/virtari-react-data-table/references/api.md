@@ -91,11 +91,18 @@ Use CSS entry points only if they appear in this map. Foundation CSS packages ex
 - `DataTableSortTriggerProps` (type) from `@virtari-packages/react-data-table`; source: `packages/react-data-table/src/index.ts`.
 - `DataTableTableProps` (type) from `@virtari-packages/react-data-table`; source: `packages/react-data-table/src/index.ts`.
 - `DataTableToolbarProps` (type) from `@virtari-packages/react-data-table`; source: `packages/react-data-table/src/index.ts`.
+- `DataTableColumnMenu` (export) from `@virtari-packages/react-data-table`; source: `packages/react-data-table/src/index.ts`.
+- `DataTableColumnMenuProps` (type) from `@virtari-packages/react-data-table`; source: `packages/react-data-table/src/index.ts`.
+- `DEFAULT_DATA_TABLE_LABELS` (export) from `@virtari-packages/react-data-table`; source: `packages/react-data-table/src/index.ts`.
+- `DataTableLabels` (type) from `@virtari-packages/react-data-table`; source: `packages/react-data-table/src/index.ts`.
 - `DataTableBoard` (export) from `@virtari-packages/react-data-table`; source: `packages/react-data-table/src/index.ts`.
+- `DataTableCards` (export) from `@virtari-packages/react-data-table`; source: `packages/react-data-table/src/index.ts`.
 - `DataTableListView` (export) from `@virtari-packages/react-data-table`; source: `packages/react-data-table/src/index.ts`.
 - `DataTableViewModeToggle` (export) from `@virtari-packages/react-data-table`; source: `packages/react-data-table/src/index.ts`.
 - `DataTableViews` (export) from `@virtari-packages/react-data-table`; source: `packages/react-data-table/src/index.ts`.
+- `DataTableBoardLane` (type) from `@virtari-packages/react-data-table`; source: `packages/react-data-table/src/index.ts`.
 - `DataTableBoardProps` (type) from `@virtari-packages/react-data-table`; source: `packages/react-data-table/src/index.ts`.
+- `DataTableCardsProps` (type) from `@virtari-packages/react-data-table`; source: `packages/react-data-table/src/index.ts`.
 - `DataTableListProps` (type) from `@virtari-packages/react-data-table`; source: `packages/react-data-table/src/index.ts`.
 - `DataTableViewModeToggleProps` (type) from `@virtari-packages/react-data-table`; source: `packages/react-data-table/src/index.ts`.
 - `DataTableViewsProps` (type) from `@virtari-packages/react-data-table`; source: `packages/react-data-table/src/index.ts`.
@@ -210,6 +217,8 @@ Use CSS entry points only if they appear in this map. Foundation CSS packages ex
 - `ControlledPair` (type) from `@virtari-packages/react-data-table`; source: `packages/react-data-table/src/index.ts`.
 - `DataTableBaseOptions` (type) from `@virtari-packages/react-data-table`; source: `packages/react-data-table/src/index.ts`.
 - `DataTableBorderMode` (type) from `@virtari-packages/react-data-table`; source: `packages/react-data-table/src/index.ts`.
+- `DataTableCardPlacement` (type) from `@virtari-packages/react-data-table`; source: `packages/react-data-table/src/index.ts`.
+- `DataTableColumnMeta` (type) from `@virtari-packages/react-data-table`; source: `packages/react-data-table/src/index.ts`.
 - `DataTableInteractionMode` (type) from `@virtari-packages/react-data-table`; source: `packages/react-data-table/src/index.ts`.
 - `DataTableMode` (type) from `@virtari-packages/react-data-table`; source: `packages/react-data-table/src/index.ts`.
 - `DataTableOptions` (type) from `@virtari-packages/react-data-table`; source: `packages/react-data-table/src/index.ts`.
@@ -218,6 +227,7 @@ Use CSS entry points only if they appear in this map. Foundation CSS packages ex
 - `DataTableSize` (type) from `@virtari-packages/react-data-table`; source: `packages/react-data-table/src/index.ts`.
 - `DataTableStatePairs` (type) from `@virtari-packages/react-data-table`; source: `packages/react-data-table/src/index.ts`.
 - `DataTableViewMode` (type) from `@virtari-packages/react-data-table`; source: `packages/react-data-table/src/index.ts`.
+- `DataTableViewModeSetting` (type) from `@virtari-packages/react-data-table`; source: `packages/react-data-table/src/index.ts`.
 - `DataTableVirtualizationOptions` (type) from `@virtari-packages/react-data-table`; source: `packages/react-data-table/src/index.ts`.
 - `createColumnHelper` (export) from `@virtari-packages/react-data-table`; source: `packages/react-data-table/src/index.ts`.
 - `flexRender` (export) from `@virtari-packages/react-data-table`; source: `packages/react-data-table/src/index.ts`.
@@ -245,6 +255,9 @@ Use CSS entry points only if they appear in this map. Foundation CSS packages ex
 - `DataTableDndProviderProps` (type) from `@virtari-packages/react-data-table/dnd`; source: `packages/react-data-table/src/index.dnd.ts`.
 - `DataTableDraggableHeaderCell` (export) from `@virtari-packages/react-data-table/dnd`; source: `packages/react-data-table/src/index.dnd.ts`.
 - `DataTableDraggableHeaderCellProps` (type) from `@virtari-packages/react-data-table/dnd`; source: `packages/react-data-table/src/index.dnd.ts`.
+- `DataTableRowDragHandle` (export) from `@virtari-packages/react-data-table/dnd`; source: `packages/react-data-table/src/index.dnd.ts`.
+- `rowDragColumn` (export) from `@virtari-packages/react-data-table/dnd`; source: `packages/react-data-table/src/index.dnd.ts`.
+- `DataTableRowMove` (type) from `@virtari-packages/react-data-table/dnd`; source: `packages/react-data-table/src/index.dnd.ts`.
 - `useColumnDnd` (export) from `@virtari-packages/react-data-table/dnd`; source: `packages/react-data-table/src/index.dnd.ts`.
 - `UseColumnDndOptions` (type) from `@virtari-packages/react-data-table/dnd`; source: `packages/react-data-table/src/index.dnd.ts`.
 - `UseColumnDndResult` (type) from `@virtari-packages/react-data-table/dnd`; source: `packages/react-data-table/src/index.dnd.ts`.
@@ -291,8 +304,7 @@ export interface DataTableBulkCountProps
 Source: `packages/react-data-table/src/bulk/BulkActions.tsx`
 
 ```tsx
-export interface DataTableBulkClearProps
-  extends ButtonHTMLAttributes<HTMLButtonElement> {}
+export interface DataTableBulkClearProps extends ButtonProps {}
 ```
 
 Source: `packages/react-data-table/src/bulk/BulkActions.tsx`
@@ -584,6 +596,21 @@ export function TextCell({
 }: TextCellProps);
 ```
 
+Source: `packages/react-data-table/src/ColumnMenu.tsx`
+
+```tsx
+export interface DataTableColumnMenuProps {
+  column: Column<unknown, unknown>;
+  className?: string;
+}
+```
+
+Source: `packages/react-data-table/src/ColumnMenu.tsx`
+
+```tsx
+export function DataTableColumnMenu({ column, className }: DataTableColumnMenuProps);
+```
+
 Source: `packages/react-data-table/src/customize/CustomizeDrawer.tsx`
 
 ```tsx
@@ -792,7 +819,7 @@ Source: `packages/react-data-table/src/DataTable.tsx`
 export interface DataTableGlobalFilterProps
   extends Omit<
     InputHTMLAttributes<HTMLInputElement>,
-    "value" | "defaultValue" | "onChange"
+    "value" | "defaultValue" | "onChange" | "size"
   > {
   /** Debounce in ms before committing to table state. Default 150. */
   debounceMs?: number;
@@ -858,7 +885,7 @@ Source: `packages/react-data-table/src/DataTable.tsx`
 
 ```tsx
 export interface DataTablePinColumnTriggerProps<TData = unknown, TValue = unknown>
-  extends Omit<ButtonHTMLAttributes<HTMLButtonElement>, "children"> {
+  extends Omit<ButtonProps, "children"> {
   column: Column<TData, TValue>;
   side: "left" | "right";
   children?: ReactNode;
@@ -869,7 +896,7 @@ Source: `packages/react-data-table/src/DataTable.tsx`
 
 ```tsx
 export interface DataTableRowExpandTriggerProps<TData = unknown>
-  extends Omit<ButtonHTMLAttributes<HTMLButtonElement>, "children"> {
+  extends Omit<ButtonProps, "children"> {
   row: Row<TData>;
   children?: ReactNode;
 }
@@ -879,7 +906,7 @@ Source: `packages/react-data-table/src/DataTable.tsx`
 
 ```tsx
 export interface DataTableRowPinTriggerProps<TData = unknown>
-  extends Omit<ButtonHTMLAttributes<HTMLButtonElement>, "children"> {
+  extends Omit<ButtonProps, "children"> {
   row: Row<TData>;
   side: "top" | "bottom";
   children?: ReactNode;
@@ -929,8 +956,12 @@ export interface DataTableContextValue<TData = unknown> {
   columnResizeMode: "onChange" | "onEnd";
   tableId: string;
   scrollRef: MutableRefObject<HTMLDivElement | null>;
+  rootRef: MutableRefObject<HTMLDivElement | null>;
   rowCount: number | undefined;
+  /** The view on screen. `auto` is already resolved here. */
   viewMode: DataTableViewMode;
+  labels: DataTableLabels;
+  columnMenu: boolean;
   setViewMode: (mode: DataTableViewMode) => void;
   onCellEdit?: (
     row: Row<TData>,
@@ -944,8 +975,23 @@ export interface DataTableContextValue<TData = unknown> {
 Source: `packages/react-data-table/src/DataTableContext.tsx`
 
 ```tsx
+export interface DataTableStaticValue {
+  interactionMode: DataTableInteractionMode;
+  labels: DataTableLabels;
+  /** Row where a Shift selection starts. */
+  selectionAnchor: MutableRefObject<string | null>;
+  onCellEdit: MutableRefObject<
+    | ((row: Row<unknown>, columnId: string, nextValue: unknown) => void | Promise<void>)
+    | undefined
+  >;
+}
+```
+
+Source: `packages/react-data-table/src/DataTableContext.tsx`
+
+```tsx
 export interface DataTableProviderProps<TData>
-  extends Omit<DataTableContextValue<TData>, "tableId" | "scrollRef"> {
+  extends Omit<DataTableContextValue<TData>, "tableId" | "scrollRef" | "rootRef"> {
   id?: string;
   children: ReactNode;
 }
@@ -969,15 +1015,27 @@ export function useDataTableContext<TData = unknown>(): DataTableContextValue<
 >;
 ```
 
+Source: `packages/react-data-table/src/DataTableContext.tsx`
+
+```tsx
+export function useDataTableStatic(): DataTableStaticValue;
+```
+
 Source: `packages/react-data-table/src/dnd/DndProvider.tsx`
 
 ```tsx
-export interface DataTableDndProviderProps {
+export interface DataTableDndProviderProps<TData = unknown> {
   children: ReactNode;
+  /** Let people drag column headers. Default `true`. */
+  columns?: boolean;
   onColumnOrderChange?: (order: ColumnOrderState) => void;
+  /** Turns row dragging on, in the table and in cards, list and board. The
+   * table does not own your data: store `move.data`, or send the move to your
+   * server, and the rows stay where they were dropped. */
+  onRowReorder?: (move: DataTableRowMove<TData>) => void;
   /** Override dnd-kit sensors if needed. */
   sensors?: DndContextProps["sensors"];
-  /** Called on drag start / move — pass through to DndContext if needed. */
+  /** Passed through to DndContext. */
   dndContextProps?: Omit<DndContextProps, "sensors" | "onDragEnd" | "children">;
 }
 ```
@@ -985,12 +1043,61 @@ export interface DataTableDndProviderProps {
 Source: `packages/react-data-table/src/dnd/DndProvider.tsx`
 
 ```tsx
-export function DataTableDndProvider({
+export function DataTableDndProvider<TData = unknown>({
   children,
+  columns = true,
   onColumnOrderChange,
+  onRowReorder,
   sensors: overrideSensors,
   dndContextProps,
-}: DataTableDndProviderProps);
+}: DataTableDndProviderProps<TData>);
+```
+
+Source: `packages/react-data-table/src/dnd/drag-dom.ts`
+
+```tsx
+export interface DropTarget {
+  element: HTMLElement;
+  id?: string;
+  edge: DropEdge;
+  lane?: string;
+  /** The place is next to the element on its line, not above or below it. */
+  beside?: boolean;
+}
+```
+
+Source: `packages/react-data-table/src/dnd/drag-dom.ts`
+
+```tsx
+export function columnCells(root: HTMLElement, id: string): HTMLElement[];
+```
+
+Source: `packages/react-data-table/src/dnd/drag-dom.ts`
+
+```tsx
+export function rowElement(root: HTMLElement, id: string): HTMLElement | null;
+```
+
+Source: `packages/react-data-table/src/dnd/drag-dom.ts`
+
+```tsx
+export function locateColumn(
+  root: HTMLElement,
+  peers: ReadonlySet<string>,
+  x: number,
+): DropTarget | undefined;
+```
+
+Source: `packages/react-data-table/src/dnd/drag-dom.ts`
+
+```tsx
+export function locateRow(root: HTMLElement, x: number, y: number): DropTarget | undefined;
+```
+
+Source: `packages/react-data-table/src/dnd/drag-dom.ts`
+
+```tsx
+export function captureMotion(root: HTMLElement, elements: () => HTMLElement[]): () => void;
 ```
 
 Source: `packages/react-data-table/src/dnd/DraggableHeaderCell.tsx`
@@ -1003,6 +1110,69 @@ export interface DataTableDraggableHeaderCellProps<
   /** Optional visual drag handle; if omitted the entire cell is draggable. */
   dragHandle?: ReactNode;
 }
+```
+
+Source: `packages/react-data-table/src/dnd/move-context.ts`
+
+```tsx
+export type DragData =
+  | { type: "column"; id: string }
+  | { type: "row"; id: string };
+```
+
+Source: `packages/react-data-table/src/dnd/move-context.ts`
+
+```tsx
+export interface MoveContextValue {
+  /** Move a column one place, or next to another one. */
+  moveColumnTo: (id: string, target: string, edge: DropEdge) => void;
+  moveRow: (id: string, target: RowMoveTarget) => DataTableRowMove | undefined;
+  onRowReorder: boolean;
+}
+```
+
+Source: `packages/react-data-table/src/dnd/move-context.ts`
+
+```tsx
+export function useMoves(): MoveContextValue;
+```
+
+Source: `packages/react-data-table/src/dnd/RowDrag.tsx`
+
+```tsx
+export function DraggableRowItem({
+  row,
+  children,
+}: {
+  row: Row<unknown>;
+  children: (binding: DataTableRowDragBinding) => ReactElement;
+});
+```
+
+Source: `packages/react-data-table/src/dnd/RowDrag.tsx`
+
+```tsx
+export interface DataTableRowDragHandleProps {
+  row: Row<unknown>;
+}
+```
+
+Source: `packages/react-data-table/src/dnd/RowDrag.tsx`
+
+```tsx
+export function DataTableRowDragHandle<TData>({ row }: { row: Row<TData> });
+```
+
+Source: `packages/react-data-table/src/dnd/RowDrag.tsx`
+
+```tsx
+export function RowHandle({ row, inItem = false }: { row: Row<unknown>; inItem?: boolean });
+```
+
+Source: `packages/react-data-table/src/dnd/RowDrag.tsx`
+
+```tsx
+export function rowDragColumn<TData>(): ColumnDef<TData, unknown>;
 ```
 
 Source: `packages/react-data-table/src/dnd/use-column-dnd.ts`
@@ -1030,6 +1200,58 @@ Source: `packages/react-data-table/src/dnd/use-column-dnd.ts`
 export function useColumnDnd(
   options: UseColumnDndOptions = {},
 ): UseColumnDndResult;
+```
+
+Source: `packages/react-data-table/src/drag-context.ts`
+
+```tsx
+export interface DataTableRowDragBinding {
+  ref: Ref<HTMLElement>;
+  props: HTMLAttributes<HTMLElement>;
+}
+```
+
+Source: `packages/react-data-table/src/drag-context.ts`
+
+```tsx
+export interface DataTableDragSlots {
+  columns: boolean;
+  rows: boolean;
+  HeaderCell: ComponentType<DataTableHeaderCellProps>;
+  /** Makes a whole card or list item draggable. */
+  RowItem: ComponentType<{
+    row: Row<unknown>;
+    children: (binding: DataTableRowDragBinding) => ReactElement;
+  }>;
+  RowHandle: ComponentType<{ row: Row<unknown>; inItem?: boolean }>;
+  /** Filled by the cards on the board: the lanes a card can be dropped in. */
+  board: MutableRefObject<BoardInfo | null>;
+}
+```
+
+Source: `packages/react-data-table/src/drag-context.ts`
+
+```tsx
+export function useDataTableDrag(): DataTableDragSlots | null;
+```
+
+Source: `packages/react-data-table/src/drag-context.ts`
+
+```tsx
+export interface BoardLaneInfo {
+  key: string;
+  value: unknown;
+  label: string;
+}
+```
+
+Source: `packages/react-data-table/src/drag-context.ts`
+
+```tsx
+export interface BoardInfo {
+  columnId: string;
+  lanes: BoardLaneInfo[];
+}
 ```
 
 Source: `packages/react-data-table/src/editing/CellEditor.tsx`
@@ -1333,6 +1555,18 @@ export interface NumberFilterProps<TData = unknown, TValue = unknown> {
 }
 ```
 
+Source: `packages/react-data-table/src/filters/OptionSelect.tsx`
+
+```tsx
+export interface OptionSelectProps extends Omit<SelectTriggerProps, "children" | "value" | "ref"> {
+  value: string;
+  onValueChange: (value: string) => void;
+  options: readonly { value: string; label: string }[];
+  /** Adds a first option that clears the choice. */
+  emptyLabel?: string;
+}
+```
+
 Source: `packages/react-data-table/src/filters/SelectFilter.tsx`
 
 ```tsx
@@ -1348,7 +1582,7 @@ Source: `packages/react-data-table/src/filters/SelectFilter.tsx`
 export interface SelectFilterProps<TData = unknown, TValue = unknown> {
   column: Column<TData, TValue>;
   options?: (string | SelectFilterOption)[];
-  /** Allow multi-select. Default false. */
+  /** Allow several values. Shows a list of checkboxes. Default false. */
   multiple?: boolean;
   placeholder?: string;
   className?: string;
@@ -1363,6 +1597,18 @@ export interface TextFilterProps<TData = unknown, TValue = unknown> {
   placeholder?: string;
   className?: string;
 }
+```
+
+Source: `packages/react-data-table/src/labels.ts`
+
+```tsx
+export type DataTableLabels = typeof DEFAULT_DATA_TABLE_LABELS;
+```
+
+Source: `packages/react-data-table/src/labels.ts`
+
+```tsx
+export function viewLabel(labels: DataTableLabels, mode: DataTableViewMode): string;
 ```
 
 Source: `packages/react-data-table/src/pagination/adapter.tsx`
@@ -1611,7 +1857,39 @@ export type DataTableMode = "client" | "server";
 Source: `packages/react-data-table/src/types.ts`
 
 ```tsx
-export type DataTableViewMode = "table" | "board" | "list";
+export type DataTableViewMode = "table" | "cards" | "list" | "board";
+```
+
+Source: `packages/react-data-table/src/types.ts`
+
+```tsx
+export type DataTableViewModeSetting = DataTableViewMode | "auto";
+```
+
+Source: `packages/react-data-table/src/types.ts`
+
+```tsx
+export type DataTableCardPlacement =
+  | "title"
+  | "subtitle"
+  | "badge"
+  | "field"
+  | "corner"
+  | "hidden";
+```
+
+Source: `packages/react-data-table/src/types.ts`
+
+```tsx
+export interface DataTableColumnMeta {
+  /** Name of the column in menus, cards and announcements. Needed when `header` is not text. */
+  label?: string;
+  /** Place in cards, list items and board cards. By default the first data
+   * column is the title, columns without data go to the corner and the rest are fields. */
+  card?: DataTableCardPlacement;
+  /** `false` keeps the column where it is. */
+  reorderable?: boolean;
+}
 ```
 
 Source: `packages/react-data-table/src/types.ts`
@@ -1860,25 +2138,38 @@ export function useKeyboardGridNav(
 Source: `packages/react-data-table/src/utils/announce.tsx`
 
 ```tsx
-export function useSrAnnouncements<TData>(table: Table<TData>): string;
+export function useSrAnnouncements<TData>(table: Table<TData>, labels: DataTableLabels): string;
+```
+
+Source: `packages/react-data-table/src/utils/card-layout.ts`
+
+```tsx
+export interface CardLayout {
+  leading: AnyColumn[];
+  title?: AnyColumn;
+  subtitle: AnyColumn[];
+  badge: AnyColumn[];
+  field: AnyColumn[];
+  corner: AnyColumn[];
+}
+```
+
+Source: `packages/react-data-table/src/utils/card-layout.ts`
+
+```tsx
+export function cardLayout(columns: AnyColumn[], skip: readonly string[] = []): CardLayout;
+```
+
+Source: `packages/react-data-table/src/utils/column-label.ts`
+
+```tsx
+export function columnMeta(column: Column<unknown, unknown>): DataTableColumnMeta;
 ```
 
 Source: `packages/react-data-table/src/utils/column-label.ts`
 
 ```tsx
 export function columnLabel(column: Column<unknown, unknown>): string;
-```
-
-Source: `packages/react-data-table/src/utils/compose-refs.ts`
-
-```tsx
-export function setRef<T>(ref: AnyRef<T>, value: T | null): void;
-```
-
-Source: `packages/react-data-table/src/utils/compose-refs.ts`
-
-```tsx
-export function composeRefs<T>(...refs: AnyRef<T>[]): RefCallback<T>;
 ```
 
 Source: `packages/react-data-table/src/utils/css-vars.ts`
@@ -1899,6 +2190,12 @@ Source: `packages/react-data-table/src/utils/css-vars.ts`
 
 ```tsx
 export function columnVar(columnId: string): string;
+```
+
+Source: `packages/react-data-table/src/utils/css-vars.ts`
+
+```tsx
+export function pinVarName(columnId: string): string;
 ```
 
 Source: `packages/react-data-table/src/utils/data-attrs.ts`
@@ -1963,6 +2260,97 @@ export function measureCellWidth(
   span: HTMLSpanElement,
   fudge = 1,
 ): number;
+```
+
+Source: `packages/react-data-table/src/utils/reorder.ts`
+
+```tsx
+export type DropEdge = "before" | "after";
+```
+
+Source: `packages/react-data-table/src/utils/reorder.ts`
+
+```tsx
+export function moveIds(
+  order: readonly string[],
+  moved: readonly string[],
+  target: string | undefined,
+  edge: DropEdge,
+): string[];
+```
+
+Source: `packages/react-data-table/src/utils/reorder.ts`
+
+```tsx
+export function isReorderable(column: Column<unknown, unknown>): boolean;
+```
+
+Source: `packages/react-data-table/src/utils/reorder.ts`
+
+```tsx
+export function fullColumnOrder(table: Table<unknown>): string[];
+```
+
+Source: `packages/react-data-table/src/utils/reorder.ts`
+
+```tsx
+export function columnPeers(table: Table<unknown>, column: Column<unknown, unknown>): string[];
+```
+
+Source: `packages/react-data-table/src/utils/reorder.ts`
+
+```tsx
+export function moveColumn(
+  table: Table<unknown>,
+  id: string,
+  target: string,
+  edge: DropEdge,
+): string[] | undefined;
+```
+
+Source: `packages/react-data-table/src/utils/reorder.ts`
+
+```tsx
+export interface DataTableRowMove<TData = unknown> {
+  /** The rows that move, in the order they are shown. */
+  rows: Row<TData>[];
+  rowIds: string[];
+  /** Place of the first moved row in `data`, before and after. */
+  fromIndex: number;
+  toIndex: number;
+  /** The rows in their new order. Store this to finish the move. On the board
+   * the lane column already holds the new value when it has an `accessorKey`. */
+  data: TData[];
+  /** Set when a card was dropped in another lane of the board. */
+  lane?: { columnId: string; from: unknown; to: unknown };
+}
+```
+
+Source: `packages/react-data-table/src/utils/reorder.ts`
+
+```tsx
+export interface RowMoveTarget {
+  /** Row to land next to. Without it: the start or the end of the data. */
+  overId?: string;
+  edge: DropEdge;
+  lane?: { columnId: string; value: unknown };
+}
+```
+
+Source: `packages/react-data-table/src/utils/reorder.ts`
+
+```tsx
+export function canReorderRows(table: Table<unknown>): boolean;
+```
+
+Source: `packages/react-data-table/src/utils/reorder.ts`
+
+```tsx
+export function planRowMove(
+  table: Table<unknown>,
+  activeId: string,
+  target: RowMoveTarget,
+): DataTableRowMove | undefined;
 ```
 
 Source: `packages/react-data-table/src/utils/row-position.ts`
@@ -2047,12 +2435,37 @@ export function useDataTableStickyStack(
 Source: `packages/react-data-table/src/views/Board.tsx`
 
 ```tsx
-export interface DataTableBoardProps
+export interface DataTableBoardLane {
+  /** Value of the `groupBy` column for the cards in this lane. */
+  value: unknown;
+  label?: string;
+  color?: BadgeColor;
+}
+```
+
+Source: `packages/react-data-table/src/views/Board.tsx`
+
+```tsx
+export interface DataTableBoardProps extends DataTableCardsProps {
+  /** Column whose value decides the lane. Without it the board is a grid of cards. */
+  groupBy?: string;
+  /** Lanes in order. Name them here so that an empty lane stays on the board.
+   * By default there is a lane for every value found in the data. */
+  lanes?: readonly (DataTableBoardLane | string)[];
+  /** Shown at the end of a lane, for example an add button. */
+  renderLaneFooter?: (lane: DataTableBoardLane) => ReactNode;
+}
+```
+
+Source: `packages/react-data-table/src/views/Cards.tsx`
+
+```tsx
+export interface DataTableCardsProps
   extends Omit<HTMLAttributes<HTMLDivElement>, "children"> {
-  /** Override card rendering per row. */
+  /** Replace a whole card, frame included. Try `meta.card` on the columns first. */
   renderCard?: (row: Row<unknown>, index: number) => ReactNode;
   emptyMessage?: ReactNode;
-  /** Hide columns in this list when rendering cards (e.g. `["__select","actions"]`). */
+  /** Column ids to leave out of the cards. */
   skipColumns?: string[];
 }
 ```
@@ -2062,10 +2475,57 @@ Source: `packages/react-data-table/src/views/List.tsx`
 ```tsx
 export interface DataTableListProps
   extends Omit<HTMLAttributes<HTMLDivElement>, "children"> {
+  /** Replace a whole item. Try `meta.card` on the columns first. */
   renderItem?: (row: Row<unknown>, index: number) => ReactNode;
   emptyMessage?: ReactNode;
+  /** Column ids to leave out of the list. */
   skipColumns?: string[];
 }
+```
+
+Source: `packages/react-data-table/src/views/RowBatch.tsx`
+
+```tsx
+export function RowBatch({
+  rows,
+  render,
+}: {
+  rows: Row<unknown>[];
+  render: (row: Row<unknown>, index: number) => ReactNode;
+});
+```
+
+Source: `packages/react-data-table/src/views/RowCard.tsx`
+
+```tsx
+export function RowCard({ row, layout, watch, children }: ItemProps);
+```
+
+Source: `packages/react-data-table/src/views/RowCard.tsx`
+
+```tsx
+export function RowListItem({ row, layout, watch, children }: ItemProps);
+```
+
+Source: `packages/react-data-table/src/views/RowParts.tsx`
+
+```tsx
+export interface RowPartsProps {
+  row: AnyRow;
+  layout: CardLayout;
+  /** Everything a cell can show besides the row itself. */
+  watch: unknown[];
+}
+```
+
+Source: `packages/react-data-table/src/views/use-view-rows.ts`
+
+```tsx
+export function useViewRows(skipColumns: string[] = NONE): {
+  rows: Row<unknown>[];
+  layout: CardLayout;
+  watch: (row: Row<unknown>) => unknown[];
+};
 ```
 
 Source: `packages/react-data-table/src/views/ViewModeToggle.tsx`
@@ -2076,7 +2536,8 @@ export interface DataTableViewModeToggleProps
     TabsProps,
     "children" | "defaultValue" | "onValueChange" | "value"
   > {
-  /** Which modes to show — defaults to all three. */
+  /** Which modes to show — table, cards and list by default. Add
+   * `board` when the board has a `groupBy` column. */
   modes?: DataTableViewMode[];
   /** Custom labels per mode. */
   labels?: Partial<Record<DataTableViewMode, ReactNode>>;
@@ -2092,14 +2553,17 @@ export interface DataTableViewModeToggleProps
 Source: `packages/react-data-table/src/views/Views.tsx`
 
 ```tsx
-export interface DataTableViewsProps {
-  /** Render-prop override. If omitted, auto-dispatches to default Table/Board/List. */
+export interface DataTableViewsProps
+  extends Pick<DataTableBoardProps, "groupBy" | "lanes" | "renderLaneFooter"> {
+  /** Draw every view yourself. */
   children?: (viewMode: DataTableViewMode) => ReactNode;
-  /** Default children for each mode when not using render-prop. */
+  /** The table: `ScrollArea` with `Table`, `Header` and `Body`. It has no default. */
   table?: ReactNode;
-  board?: ReactNode;
+  /** Replace a built-in view. */
+  cards?: ReactNode;
   list?: ReactNode;
-  /** Hide these columns in board/list auto-renders. */
+  board?: ReactNode;
+  /** Column ids to leave out of cards, list and board. */
   skipColumns?: string[];
   emptyMessage?: ReactNode;
 }
@@ -2111,8 +2575,12 @@ Source: `packages/react-data-table/src/views/Views.tsx`
 export function DataTableViews({
   children,
   table,
-  board,
+  cards,
   list,
+  board,
+  groupBy,
+  lanes,
+  renderLaneFooter,
   skipColumns,
   emptyMessage,
 }: DataTableViewsProps);
@@ -2153,6 +2621,7 @@ export function useDataTableVirtualizer({
 - `packages/react-data-table/src/cells/LinkCell.tsx`
 - `packages/react-data-table/src/cells/NumberCell.tsx`
 - `packages/react-data-table/src/cells/TextCell.tsx`
+- `packages/react-data-table/src/ColumnMenu.tsx`
 - `packages/react-data-table/src/customize/CustomizeDrawer.tsx`
 - `packages/react-data-table/src/customize/index.ts`
 - `packages/react-data-table/src/DataTable.css`
@@ -2161,8 +2630,13 @@ export function useDataTableVirtualizer({
 - `packages/react-data-table/src/DataTableContext.tsx`
 - `packages/react-data-table/src/DataTableNamespace.ts`
 - `packages/react-data-table/src/dnd/DndProvider.tsx`
+- `packages/react-data-table/src/dnd/drag-dom.ts`
 - `packages/react-data-table/src/dnd/DraggableHeaderCell.tsx`
+- `packages/react-data-table/src/dnd/move-context.ts`
+- `packages/react-data-table/src/dnd/RowDrag.tsx`
+- `packages/react-data-table/src/dnd/sensors.ts`
 - `packages/react-data-table/src/dnd/use-column-dnd.ts`
+- `packages/react-data-table/src/drag-context.ts`
 - `packages/react-data-table/src/editing/CellEditor.tsx`
 - `packages/react-data-table/src/editing/EditableCell.tsx`
 - `packages/react-data-table/src/editing/index.ts`
@@ -2177,10 +2651,12 @@ export function useDataTableVirtualizer({
 - `packages/react-data-table/src/filters/FilterPopover.tsx`
 - `packages/react-data-table/src/filters/index.ts`
 - `packages/react-data-table/src/filters/NumberFilter.tsx`
+- `packages/react-data-table/src/filters/OptionSelect.tsx`
 - `packages/react-data-table/src/filters/SelectFilter.tsx`
 - `packages/react-data-table/src/filters/TextFilter.tsx`
 - `packages/react-data-table/src/index.dnd.ts`
 - `packages/react-data-table/src/index.ts`
+- `packages/react-data-table/src/labels.ts`
 - `packages/react-data-table/src/pagination/adapter.tsx`
 - `packages/react-data-table/src/pagination/index.ts`
 - `packages/react-data-table/src/preferences.ts`
@@ -2195,20 +2671,26 @@ export function useDataTableVirtualizer({
 - `packages/react-data-table/src/use-data-table.ts`
 - `packages/react-data-table/src/use-keyboard-grid-nav.ts`
 - `packages/react-data-table/src/utils/announce.tsx`
+- `packages/react-data-table/src/utils/card-layout.ts`
 - `packages/react-data-table/src/utils/column-label.ts`
 - `packages/react-data-table/src/utils/columns.ts`
-- `packages/react-data-table/src/utils/compose-refs.ts`
 - `packages/react-data-table/src/utils/css-vars.ts`
 - `packages/react-data-table/src/utils/data-attrs.ts`
 - `packages/react-data-table/src/utils/measure-cell.ts`
+- `packages/react-data-table/src/utils/reorder.ts`
 - `packages/react-data-table/src/utils/row-position.ts`
 - `packages/react-data-table/src/utils/scroll-sync.ts`
 - `packages/react-data-table/src/utils/sticky.ts`
 - `packages/react-data-table/src/utils/use-scroll-drag.ts`
 - `packages/react-data-table/src/utils/use-sticky-stack.ts`
 - `packages/react-data-table/src/views/Board.tsx`
+- `packages/react-data-table/src/views/Cards.tsx`
 - `packages/react-data-table/src/views/index.ts`
 - `packages/react-data-table/src/views/List.tsx`
+- `packages/react-data-table/src/views/RowBatch.tsx`
+- `packages/react-data-table/src/views/RowCard.tsx`
+- `packages/react-data-table/src/views/RowParts.tsx`
+- `packages/react-data-table/src/views/use-view-rows.ts`
 - `packages/react-data-table/src/views/ViewModeToggle.tsx`
 - `packages/react-data-table/src/views/Views.tsx`
 - `packages/react-data-table/src/virtualizer.ts`

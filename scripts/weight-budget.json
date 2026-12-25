@@ -21,7 +21,7 @@
     "color-ring": 172288,
     "command": 331776,
     "copy-button": 186624,
-    "data-table": 1608960,
+    "data-table": 1729000,
     "date-picker": 893952,
     "dialog": 278016,
     "drawer": 371968,
@@ -227,7 +227,7 @@
     },
     "data-table": {
       "jsGzip": 126208,
-      "cssGzip": 46592
+      "cssGzip": 49200
     },
     "date-picker": {
       "jsGzip": 122368,

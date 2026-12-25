@@ -16,8 +16,10 @@ export interface PaginationState { pageIndex: number; pageSize: number }
 export type DataTableSize = "sm" | "md" | "lg";
 export type DataTableBorderMode = "none" | "rows" | "grid";
 export type DataTableMode = "client" | "server";
-/** `list` draws a card per row. `auto` does so while the space is narrower than `narrowWidth`. */
-export type DataTableViewMode = "table" | "list" | "auto";
+/** `cards` draws a card per row, `list` a compact item per row. `auto` draws cards while the space is narrower than `narrowWidth`, and the table above it. */
+export type DataTableViewMode = "table" | "cards" | "list" | "auto";
+/** Place of a column on a card and in the list. */
+export type DataTableCardPlacement = "title" | "subtitle" | "badge" | "field" | "corner" | "hidden";
 export interface DataTableVirtualizationOptions {
   /** Expected row height, to decide how many rows to draw first. Default 48. */
   estimateRowSize?: number;
@@ -71,10 +73,12 @@ export interface ColumnDef<TData, TValue = any> {
   filterFn?: BuiltInFilterFn | FilterFn<TData>;
   enableHiding?: boolean;
   enableResizing?: boolean;
+  /** With `columnReorder` on the root: whether the column can be moved. Default: every column with data. */
+  enableReordering?: boolean;
   /** The cell holds its own controls. Screen readers then reach them, instead of one name for the row. */
   interactive?: boolean;
-  /** Place on a card. The first data column is the title, a column without data goes to the corner, others are label and value. */
-  card?: "title" | "field" | "corner" | "hidden";
+  /** Place on a card and in the list. The first data column is the title, a column without data goes to the corner, others are label and value. */
+  card?: DataTableCardPlacement;
 }
 
 export interface Column<TData> {
@@ -100,6 +104,7 @@ export interface Column<TData> {
   getIsPinned: () => false | "start" | "end";
   pin: (edge: false | "start" | "end") => void;
   getCanResize: () => boolean;
+  getCanReorder: () => boolean;
   resetSize: () => void;
 }
 

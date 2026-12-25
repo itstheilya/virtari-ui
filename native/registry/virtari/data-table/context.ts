@@ -2,6 +2,7 @@ import { createContext, useContext } from "react";
 import type { TableMetrics } from "../table";
 import type { IconComponent } from "../icons";
 import type { ActionColor } from "./DataTable.tokens";
+import type { DropEdge } from "./reorder";
 import type { DataTableLabels } from "./labels";
 import type {
   DataTableBorderMode, DataTableInstance, DataTableMode, DataTableSize, DataTableViewMode, DataTableVirtualizationOptions, Row,
@@ -25,6 +26,7 @@ export interface DataTableContextValue<TData> {
   mode: DataTableMode;
   virtualization: false | DataTableVirtualizationOptions;
   columnResizeMode: "onChange" | "onEnd";
+  columnReorder: boolean;
   labels: DataTableLabels;
   viewMode: DataTableViewMode;
   setViewMode: (mode: DataTableViewMode) => void;
@@ -44,6 +46,10 @@ export interface RowSettings<TData> extends Pick<DataTableContextValue<TData>, "
   /** Opens a row's actions as a menu at a point of the window. */
   openActions: (row: Row<TData>, point: { x: number; y: number }) => void;
   onCellEdit?: (row: Row<TData>, columnId: string, nextValue: string | number) => void | Promise<void>;
+  /** Moves a row next to another one. Undefined when rows cannot be moved. */
+  onRowMove?: (row: Row<TData>, target: string, edge: DropEdge) => void;
+  /** Sorting decides the order, so rows cannot be moved now. */
+  rowsStay: boolean;
 }
 
 // Parts are generic only at the edge: a context cannot be.

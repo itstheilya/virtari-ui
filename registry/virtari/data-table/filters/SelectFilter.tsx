@@ -1,8 +1,12 @@
 import { forwardRef, useMemo } from "react";
 import type { Column } from "@tanstack/react-table";
+import { Checkbox } from "../../checkbox";
 import { cn } from "../../../lib/utils/cn";
 
+import { useDataTableStatic } from "../DataTableContext";
 import { useColumnFilter } from "../use-column-filter";
+import { columnLabel } from "../utils/column-label";
+import { OptionSelect } from "./OptionSelect";
 
 export interface SelectFilterOption {
   value: string;
@@ -12,31 +16,34 @@ export interface SelectFilterOption {
 export interface SelectFilterProps<TData = unknown, TValue = unknown> {
   column: Column<TData, TValue>;
   options?: (string | SelectFilterOption)[];
-  /** Allow multi-select. Default false. */
+  /** Allow several values. Shows a list of checkboxes. Default false. */
   multiple?: boolean;
   placeholder?: string;
   className?: string;
 }
 
-export const SelectFilter = forwardRef<HTMLSelectElement, SelectFilterProps>(
+export const SelectFilter = forwardRef<HTMLButtonElement, SelectFilterProps>(
   function SelectFilter(
     {
       column,
       options,
       multiple = false,
-      placeholder = "All",
+      placeholder,
       className,
     },
     ref,
   ) {
+    const { labels } = useDataTableStatic();
     const { value, setValue } = useColumnFilter<string | string[]>(column);
 
     /* Auto-derive options from faceted unique values when none provided. */
     const facet = options ? undefined : column.getFacetedUniqueValues();
-    const resolvedOptions = useMemo<SelectFilterOption[]>(() => {
+    const resolvedOptions = useMemo<Required<SelectFilterOption>[]>(() => {
       if (options) {
         return options.map((o) =>
-          typeof o === "string" ? { value: o, label: o } : o,
+          typeof o === "string"
+            ? { value: o, label: o }
+            : { value: o.value, label: o.label ?? o.value },
         );
       }
       return Array.from(facet?.keys() ?? [])
@@ -44,40 +51,39 @@ export const SelectFilter = forwardRef<HTMLSelectElement, SelectFilterProps>(
         .map((k) => ({ value: String(k), label: String(k) }));
     }, [options, facet]);
 
+    const name = labels.filterColumn(columnLabel(column as Column<unknown, unknown>));
+    if (multiple) {
+      const chosen = Array.isArray(value) ? value : [];
+      return (
+        <div role="group" aria-label={name} className={cn("vds-data-table-filter-options", className)}>
+          {resolvedOptions.map((option) => (
+            <label key={option.value} className="vds-data-table-column-visibility-item">
+              <Checkbox
+                checked={chosen.includes(option.value)}
+                onCheckedChange={(checked) => {
+                  const next = resolvedOptions
+                    .map((item) => item.value)
+                    .filter((item) => (item === option.value ? checked === true : chosen.includes(item)));
+                  setValue(next.length > 0 ? next : undefined);
+                }}
+              />
+              <span>{option.label}</span>
+            </label>
+          ))}
+        </div>
+      );
+    }
     return (
-      <select
+      <OptionSelect
         ref={ref}
-        multiple={multiple}
-        value={
-          multiple
-            ? Array.isArray(value)
-              ? value
-              : []
-            : typeof value === "string"
-              ? value
-              : ""
-        }
-        aria-label={`Filter ${column.id}`}
+        size="sm"
+        aria-label={name}
         className={cn("vds-data-table-filter-select", className)}
-        onChange={(e) => {
-          if (multiple) {
-            const selected = Array.from(e.target.selectedOptions, (o) =>
-              o.value,
-            );
-            setValue(selected.length ? selected : undefined);
-          } else {
-            const v = e.target.value;
-            setValue(v === "" ? undefined : v);
-          }
-        }}
-      >
-        {!multiple && <option value="">{placeholder}</option>}
-        {resolvedOptions.map((opt) => (
-          <option key={opt.value} value={opt.value}>
-            {opt.label ?? opt.value}
-          </option>
-        ))}
-      </select>
+        value={typeof value === "string" ? value : ""}
+        onValueChange={(next) => setValue(next === "" ? undefined : next)}
+        options={resolvedOptions}
+        emptyLabel={placeholder ?? labels.allOptions}
+      />
     );
   },
 );

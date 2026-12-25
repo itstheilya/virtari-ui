@@ -167,7 +167,7 @@ Set `surfaceStyle` once on the provider, never as a string. A glass mode brings 
 - `virtari-native-command`: Command palette with fuzzy search, groups and keywords, in a bottom sheet or on the page.
 - `virtari-native-copy-button`: Copies text to the clipboard and shows the result in place.
 - `virtari-native-core`: Provider, theme hooks, Surface, text plumbing, field context and the portal every overlay uses.
-- `virtari-native-data-table`: Data table with sorting, search, filters, selection, paging, endless loading, resizing, cell editing, swipe actions and a card view.
+- `virtari-native-data-table`: Data table with sorting, search, filters, selection, paging, endless loading, resizing, cell editing, swipe actions, cards, a compact list, and rows and columns that can be dragged.
 - `virtari-native-date-picker`: Calendar, range calendar, typed date and time fields, and date pickers that open in a bottom sheet, in any calendar system of @internationalized/date.
 - `virtari-native-dialog`: Modal dialog that stays above the keyboard, with fixed header and footer, a scrolling body and a built-in close button.
 - `virtari-native-drawer`: Panel from any edge that follows the finger, with snap points, a scrolling body that hands over to the drag, and keyboard avoidance.

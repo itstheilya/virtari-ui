@@ -33,7 +33,7 @@ export interface StatusBadgeCellProps {
   className?: string;
 }
 
-/** Pre-styled status badge with a colored dot + pill background. */
+/** Status of a row: a tinted badge with a dot, or colored text with a dot. */
 export function StatusBadgeCell({
   tone,
   label,
@@ -42,15 +42,15 @@ export function StatusBadgeCell({
   className,
 }: StatusBadgeCellProps) {
   return (
-    <span
+    <Badge
+      color={tone}
+      variant="soft"
+      dot={withDot}
       data-tone={tone}
-      data-variant={variant}
+      data-status={variant}
       className={cn("vds-data-table-status-cell", className)}
     >
-      {withDot && (
-        <span aria-hidden="true" className="vds-data-table-status-cell-dot" />
-      )}
-      <span>{label}</span>
-    </span>
+      {label}
+    </Badge>
   );
 }

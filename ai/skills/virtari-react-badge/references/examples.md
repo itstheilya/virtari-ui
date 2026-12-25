@@ -4,6 +4,7 @@
 
 All documentation sections importing this package (some demonstrate another package):
 
+- `_data-table-tasks/page` — _data-table-tasks page; source `apps/docs/src/pages/_data-table-tasks.tsx` lines 1–256.
 - `badge/1` — Live playground; source `apps/docs/src/pages/BadgePage.tsx` lines 232–324.
 - `badge/2` — Variants; source `apps/docs/src/pages/BadgePage.tsx` lines 330–350.
 - `badge/3` — Colors; source `apps/docs/src/pages/BadgePage.tsx` lines 356–378.
@@ -32,7 +33,7 @@ All documentation sections importing this package (some demonstrate another pack
 - `color-ring/5` — Your own middle; source `apps/docs/src/pages/ColorRingPage.tsx` lines 55–61.
 - `color-ring/6` — Disabled; source `apps/docs/src/pages/ColorRingPage.tsx` lines 63–67.
 - `color-ring/7` — Usage; source `apps/docs/src/pages/ColorRingPage.tsx` lines 69–89.
-- `data-table-users/page` — data-table-users page; source `apps/docs/src/pages/DataTableUsersPage.tsx` lines 1–1554.
+- `data-table-users/page` — data-table-users page; source `apps/docs/src/pages/DataTableUsersPage.tsx` lines 1–1211.
 - `design-guidelines/1` — {copy("Make every field understandable", "هر فیلد را قابل‌فهم کنید")}; source `apps/docs/src/pages/DesignGuidelinesPage.tsx` lines 61–69.
 - `design-guidelines/2` — {copy("Give actions a clear hierarchy", "به اقدام‌ها سلسله‌مراتب بدهید")}; source `apps/docs/src/pages/DesignGuidelinesPage.tsx` lines 70–77.
 - `design-guidelines/3` — {copy("Make keyboard use predictable", "کار با کیبورد را پیش‌بینی‌پذیر کنید")}; source `apps/docs/src/pages/DesignGuidelinesPage.tsx` lines 78–88.

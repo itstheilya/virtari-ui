@@ -1,10 +1,11 @@
 import { useEffect, useRef, useState } from "react";
-import { StyleSheet, View, type StyleProp, type ViewProps, type ViewStyle } from "react-native";
+import { StyleSheet, View, useWindowDimensions, type StyleProp, type ViewProps, type ViewStyle } from "react-native";
 import IconArrowDown from "@tabler/icons-react-native/IconArrowDown";
 import IconArrowUp from "@tabler/icons-react-native/IconArrowUp";
 import IconArrowsSort from "@tabler/icons-react-native/IconArrowsSort";
 import IconChevronDown from "@tabler/icons-react-native/IconChevronDown";
 import IconColumns3 from "@tabler/icons-react-native/IconColumns3";
+import IconLayoutGrid from "@tabler/icons-react-native/IconLayoutGrid";
 import IconLayoutList from "@tabler/icons-react-native/IconLayoutList";
 import IconSearch from "@tabler/icons-react-native/IconSearch";
 import IconTable from "@tabler/icons-react-native/IconTable";
@@ -13,13 +14,15 @@ import { useTheme, type ControlSize } from "@virtari-packages/native-core";
 import { Button, type ButtonSize } from "@virtari-packages/native-button";
 import { Icon } from "@virtari-packages/native-icons";
 import { Pressable } from "@virtari-packages/native-primitives";
+import { SegmentedControl, SegmentedControlItem, type SegmentedControlSize } from "@virtari-packages/native-segmented-control";
 import { Text } from "@virtari-packages/native-text";
 import { useEvent } from "@virtari-packages/native-utils";
 import { useDataTableContext } from "./context";
+import { NARROW } from "./DataTable.tokens";
 import { parseNumber } from "./Editing";
 import { Field } from "./Field";
 import { Popup } from "./Popup";
-import type { Column } from "./types";
+import type { Column, DataTableViewMode } from "./types";
 
 export interface DataTableToolbarProps extends Omit<ViewProps, "ref"> {}
 
@@ -129,21 +132,24 @@ export function DataTableSortMenu({ size = "sm" }: DataTableSortMenuProps) {
   );
 }
 
-export interface DataTableViewModeToggleProps { size?: ButtonSize }
-export function DataTableViewModeToggle({ size = "sm" }: DataTableViewModeToggleProps) {
-  const theme = useTheme();
+export interface DataTableViewModeToggleProps {
+  /** The views to choose from, in order. Default: all three. */
+  modes?: Exclude<DataTableViewMode, "auto">[];
+  size?: SegmentedControlSize;
+}
+
+const VIEW_ICONS = { table: IconTable, cards: IconLayoutGrid, list: IconLayoutList };
+
+/** Switches between the table, cards and the compact list. */
+export function DataTableViewModeToggle({ modes = ["table", "cards", "list"], size = "sm" }: DataTableViewModeToggleProps) {
   const { viewMode, setViewMode, labels } = useDataTableContext();
+  const narrow = useWindowDimensions().width < NARROW;
+  const shown = viewMode === "auto" ? (narrow ? "cards" : "table") : viewMode;
+  const names = { table: labels.tableView, cards: labels.cardsView, list: labels.listView };
   return (
-    <View role="radiogroup" accessibilityLabel={labels.viewMode} style={[styles.row, { gap: theme.space[1] }]}>
-      {([["table", labels.tableView, IconTable], ["list", labels.listView, IconLayoutList]] as const).map(([mode, label, icon]) => (
-        <Button
-          key={mode} size={size} color={viewMode === mode ? "primary" : "contrast"} variant={viewMode === mode ? "soft" : "ghost"}
-          accessibilityRole="radio" accessibilityState={{ checked: viewMode === mode }} accessibilityLabel={label} onPress={() => setViewMode(mode)}
-        >
-          <Icon icon={icon} />
-        </Button>
-      ))}
-    </View>
+    <SegmentedControl size={size} value={shown} onValueChange={(mode) => setViewMode(mode as DataTableViewMode)} accessibilityLabel={labels.viewMode}>
+      {modes.map((mode) => <SegmentedControlItem key={mode} value={mode} accessibilityLabel={names[mode]} icon={<Icon icon={VIEW_ICONS[mode]} />} />)}
+    </SegmentedControl>
   );
 }
 

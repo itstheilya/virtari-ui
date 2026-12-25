@@ -28,8 +28,6 @@ import {
 } from "@virtari-packages/react-data-table";
 import {
   DataTableCustomizeDrawer,
-  DataTableDndProvider,
-  DataTableDraggableHeaderCell,
   type ColumnConfig,
 } from "@virtari-packages/react-data-table/dnd";
 import "@virtari-packages/react-data-table/styles";
@@ -44,6 +42,7 @@ import {
 import { Switch } from "@virtari-packages/react-switch";
 import { Section, Row } from "../components";
 import { DemoHint } from "./_data-table-shared";
+import { TasksExample } from "./_data-table-tasks";
 
 /* ─────────────────────────────── Dataset ─────────────────────────────── */
 
@@ -258,45 +257,6 @@ function PinnedExample() {
           <DataTable.Body />
         </DataTable.Table>
       </DataTable.ScrollArea>
-    </DataTable.Root>
-  );
-}
-
-/* ─────────────────────────────── 6. Column reorder (dnd) ─────────────────────────────── */
-
-function DndExample() {
-  const [data] = useState(() => makePeople(10));
-  const columns = useMemo<PersonCols>(
-    () => [
-      ch.accessor("firstName", { header: "First", size: 140 }),
-      ch.accessor("lastName", { header: "Last", size: 140 }),
-      ch.accessor("email", { header: "Email", size: 240 }),
-      ch.accessor("role", { header: "Role", size: 120 }),
-    ],
-    [],
-  );
-  return (
-    <DataTable.Root columns={columns} data={data}>
-      <DataTableDndProvider>
-        <DataTable.ScrollArea>
-          <DataTable.Table>
-            <DataTable.Header>
-              {(groups) =>
-                groups.map((g) => (
-                  <DataTable.HeaderGroup key={g.id} headerGroup={g}>
-                    {(headers) =>
-                      headers.map((h) => (
-                        <DataTableDraggableHeaderCell key={h.id} header={h} />
-                      ))
-                    }
-                  </DataTable.HeaderGroup>
-                ))
-              }
-            </DataTable.Header>
-            <DataTable.Body />
-          </DataTable.Table>
-        </DataTable.ScrollArea>
-      </DataTableDndProvider>
     </DataTable.Root>
   );
 }
@@ -648,43 +608,6 @@ function GridModeExample() {
         PageUp/PageDown by 10 rows.
       </DemoHint>
     </>
-  );
-}
-
-/* ─────────────── View modes (table / board / list) ─────────────── */
-
-function ViewModesExample() {
-  const [data] = useState(() => makePeople(12));
-  const columns = useMemo<PersonCols>(
-    () => [
-      ch.accessor("firstName", { header: "First" }),
-      ch.accessor("lastName", { header: "Last" }),
-      ch.accessor("email", { header: "Email", size: 240 }),
-      ch.accessor("role", { header: "Role" }),
-      ch.accessor("status", { header: "Status" }),
-    ],
-    [],
-  );
-  return (
-    <DataTable.Root columns={columns} data={data} defaultViewMode="table">
-      <DataTable.Toolbar>
-        <DataTable.ViewModeToggle />
-        <div style={{ flex: 1 }} />
-        <DataTable.GlobalFilter placeholder="Search…" />
-      </DataTable.Toolbar>
-      <DataTable.Views
-        table={
-          <DataTable.ScrollArea>
-            <DataTable.Table>
-              <DataTable.Header />
-              <DataTable.Body />
-            </DataTable.Table>
-          </DataTable.ScrollArea>
-        }
-        board={<DataTable.Board />}
-        list={<DataTable.List />}
-      />
-    </DataTable.Root>
   );
 }
 
@@ -1090,6 +1013,12 @@ export function DataTablePage() {
   return (
     <>
       <Section
+        title="Table, cards, list and board"
+        description="One set of rows in four views. Drag a row by its grip, a column by its header, and a card to another lane. Every move also has a menu and an Alt + arrow key."
+      >
+        <TasksExample />
+      </Section>
+      <Section
         title="Basic"
         description="Core composition — sort, global filter, ellipsis truncation. Click any header to sort; Shift-click for multi-sort."
       >
@@ -1118,12 +1047,6 @@ export function DataTablePage() {
         description="Sticky left + right rails with auto scroll-shadows."
       >
         <PinnedExample />
-      </Section>
-      <Section
-        title="Column reorder (drag-and-drop)"
-        description="Optional @virtari-packages/react-data-table/dnd subpath. @dnd-kit only loads when imported."
-      >
-        <DndExample />
       </Section>
       <Section
         title="Server-side"
@@ -1160,12 +1083,6 @@ export function DataTablePage() {
         description="interactionMode='grid' enables roving tabindex + arrow-key cell navigation."
       >
         <GridModeExample />
-      </Section>
-      <Section
-        title="View modes — Table / Board / List"
-        description="Three pre-built layouts for the same dataset. Toggle via DataTable.ViewModeToggle — Board and List reuse the column renderers."
-      >
-        <ViewModesExample />
       </Section>
       <Section
         title="Bulk actions bar"

@@ -3,60 +3,60 @@ import type { ReactNode } from "react";
 import { useDataTableContext } from "../DataTableContext";
 import type { DataTableViewMode } from "../types";
 import { DataTableBoard } from "./Board";
+import type { DataTableBoardProps } from "./Board";
+import { DataTableCards } from "./Cards";
 import { DataTableListView } from "./List";
 
-export interface DataTableViewsProps {
-  /** Render-prop override. If omitted, auto-dispatches to default Table/Board/List. */
+export interface DataTableViewsProps
+  extends Pick<DataTableBoardProps, "groupBy" | "lanes" | "renderLaneFooter"> {
+  /** Draw every view yourself. */
   children?: (viewMode: DataTableViewMode) => ReactNode;
-  /** Default children for each mode when not using render-prop. */
+  /** The table: `ScrollArea` with `Table`, `Header` and `Body`. It has no default. */
   table?: ReactNode;
-  board?: ReactNode;
+  /** Replace a built-in view. */
+  cards?: ReactNode;
   list?: ReactNode;
-  /** Hide these columns in board/list auto-renders. */
+  board?: ReactNode;
+  /** Column ids to leave out of cards, list and board. */
   skipColumns?: string[];
   emptyMessage?: ReactNode;
 }
 
-/**
- * View dispatcher — reads `viewMode` from context and renders one of:
- *   - the matching slot (table/board/list) if provided,
- *   - a render-prop fallback,
- *   - or sensible defaults (Board + List auto, Table must be provided).
- *
- * The Table view has no default because consumers usually need to compose
- * their own `<ScrollArea><Table><Header/><Body/></Table></ScrollArea>`.
- */
+/** Shows the view that `viewMode` asks for: the slot you gave it, or the built-in one. */
 export function DataTableViews({
   children,
   table,
-  board,
+  cards,
   list,
+  board,
+  groupBy,
+  lanes,
+  renderLaneFooter,
   skipColumns,
   emptyMessage,
 }: DataTableViewsProps) {
   const { viewMode } = useDataTableContext();
   if (children) return <>{children(viewMode)}</>;
-  if (viewMode === "table") return <>{table}</>;
-  if (viewMode === "board") {
-    return (
-      <>
-        {board ?? (
-          <DataTableBoard
-            skipColumns={skipColumns}
-            emptyMessage={emptyMessage}
-          />
-        )}
-      </>
-    );
+  const shared = { skipColumns, emptyMessage };
+  switch (viewMode) {
+    case "table":
+      return <>{table}</>;
+    case "cards":
+      return <>{cards ?? <DataTableCards {...shared} />}</>;
+    case "list":
+      return <>{list ?? <DataTableListView {...shared} />}</>;
+    case "board":
+      return (
+        <>
+          {board ?? (
+            <DataTableBoard
+              groupBy={groupBy}
+              lanes={lanes}
+              renderLaneFooter={renderLaneFooter}
+              {...shared}
+            />
+          )}
+        </>
+      );
   }
-  return (
-    <>
-      {list ?? (
-        <DataTableListView
-          skipColumns={skipColumns}
-          emptyMessage={emptyMessage}
-        />
-      )}
-    </>
-  );
 }
