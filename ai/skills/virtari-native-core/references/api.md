@@ -46,6 +46,11 @@ React Native packages ship no stylesheet. Styles are objects built from the them
 - `useGlassLens` (export) from `@virtari-packages/native-core`; source: `native/packages/native-core/src/surface.tsx`.
 - `useGlassTheme` (export) from `@virtari-packages/native-core`; source: `native/packages/native-core/src/surface.tsx`.
 - `GlassInk` (export) from `@virtari-packages/native-core`; source: `native/packages/native-core/src/surface.tsx`.
+- `CornerInsideProps` (type) from `@virtari-packages/native-core`; source: `native/packages/native-core/src/corner.tsx`.
+- `CornerInside` (export) from `@virtari-packages/native-core`; source: `native/packages/native-core/src/corner.tsx`.
+- `useCorner` (export) from `@virtari-packages/native-core`; source: `native/packages/native-core/src/corner.tsx`.
+- `useItemCorner` (export) from `@virtari-packages/native-core`; source: `native/packages/native-core/src/corner.tsx`.
+- `useRowCorner` (export) from `@virtari-packages/native-core`; source: `native/packages/native-core/src/corner.tsx`.
 - `Portal` (export) from `@virtari-packages/native-core`; source: `native/packages/native-core/src/index.ts`.
 - `PortalHost` (export) from `@virtari-packages/native-core`; source: `native/packages/native-core/src/index.ts`.
 - `usePortalOrigin` (export) from `@virtari-packages/native-core`; source: `native/packages/native-core/src/index.ts`.
@@ -54,6 +59,36 @@ React Native packages ship no stylesheet. Styles are objects built from the them
 - `VirtariProviderProps` (type) from `@virtari-packages/native-core`; source: `native/packages/native-core/src/index.ts`.
 
 ## Source type declarations
+
+Source: `native/packages/native-core/src/corner.tsx`
+
+```tsx
+export interface CornerInsideProps {
+  /** The corner of the surface around the children. */
+  outer: number;
+  /** Everything between the edge of that surface and the children: border and padding. */
+  gap: number;
+  children?: ReactNode;
+}
+```
+
+Source: `native/packages/native-core/src/corner.tsx`
+
+```tsx
+export function CornerInside({ outer, gap, children }: CornerInsideProps);
+```
+
+Source: `native/packages/native-core/src/corner.tsx`
+
+```tsx
+export function useItemCorner(gap: number, own: number): number;
+```
+
+Source: `native/packages/native-core/src/corner.tsx`
+
+```tsx
+export function useRowCorner(own: number): number;
+```
 
 Source: `native/packages/native-core/src/field.ts`
 
@@ -287,6 +322,7 @@ export function VirtariProvider({ theme: wanted = "system", dir, motion = "syste
 
 ## Source files
 
+- `native/packages/native-core/src/corner.tsx`
 - `native/packages/native-core/src/field.ts`
 - `native/packages/native-core/src/index.ts`
 - `native/packages/native-core/src/portal.tsx`

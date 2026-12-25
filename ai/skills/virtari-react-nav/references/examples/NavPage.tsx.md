@@ -48,6 +48,7 @@ import {
 import { Button } from "@virtari-packages/react-button";
 import { Badge } from "@virtari-packages/react-badge";
 import { Section } from "../components";
+import { cornerInside } from "../components/cornerInside";
 import { formatCombo } from "@virtari-packages/utils";
 
 /* ──────────────────────────────────────────────
@@ -72,6 +73,7 @@ function DemoFrame({
       style={{
         position: "relative",
         padding: padded ? "var(--vds-space-4)" : 0,
+        ...(padded && cornerInside("var(--vds-space-4)", "var(--vds-radius-surface)")),
         border: "1px solid var(--vds-color-border-muted)",
         borderRadius: "var(--vds-radius-surface)",
         background: "var(--vds-color-bg)",
@@ -112,7 +114,7 @@ function SidebarFrame({
             inlineSize: width,
             padding: "var(--vds-space-3)",
             background: "var(--vds-color-bg-subtle)",
-            borderRadius: "var(--vds-radius-surface)",
+            borderRadius: "var(--vds-radius-fit)",
             border: "1px solid var(--vds-color-border-muted)",
             overflowY: "auto",
             transition: "inline-size 200ms var(--vds-ease-out)",

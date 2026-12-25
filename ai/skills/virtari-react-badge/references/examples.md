@@ -20,12 +20,12 @@ All documentation sections importing this package (some demonstrate another pack
 - `badge/13` — Composition patterns; source `apps/docs/src/pages/BadgePage.tsx` lines 667–700.
 - `badge/14` — API reference; source `apps/docs/src/pages/BadgePage.tsx` lines 706–726.
 - `badge/15` — Accessibility; source `apps/docs/src/pages/BadgePage.tsx` lines 732–761.
-- `card/1` — Structured Form; source `apps/docs/src/pages/CardPage.tsx` lines 48–74.
-- `card/2` — Variants; source `apps/docs/src/pages/CardPage.tsx` lines 76–140.
-- `card/3` — Adaptive Sizes; source `apps/docs/src/pages/CardPage.tsx` lines 142–183.
-- `card/4` — Pricing Layout; source `apps/docs/src/pages/CardPage.tsx` lines 185–264.
-- `card/5` — Nested surfaces; source `apps/docs/src/pages/CardPage.tsx` lines 266–282.
-- `card/6` — Usage; source `apps/docs/src/pages/CardPage.tsx` lines 284–315.
+- `card/1` — Structured Form; source `apps/docs/src/pages/CardPage.tsx` lines 49–75.
+- `card/2` — Variants; source `apps/docs/src/pages/CardPage.tsx` lines 77–142.
+- `card/3` — Adaptive Sizes; source `apps/docs/src/pages/CardPage.tsx` lines 144–185.
+- `card/4` — Pricing Layout; source `apps/docs/src/pages/CardPage.tsx` lines 187–266.
+- `card/5` — Nested surfaces; source `apps/docs/src/pages/CardPage.tsx` lines 268–284.
+- `card/6` — Usage; source `apps/docs/src/pages/CardPage.tsx` lines 286–317.
 - `color-ring/1` — Basic; source `apps/docs/src/pages/ColorRingPage.tsx` lines 20–24.
 - `color-ring/2` — Color value; source `apps/docs/src/pages/ColorRingPage.tsx` lines 26–34.
 - `color-ring/3` — Marks; source `apps/docs/src/pages/ColorRingPage.tsx` lines 36–45.
@@ -72,22 +72,22 @@ All documentation sections importing this package (some demonstrate another pack
 - `introduction/6` — {t("quickStart.title")}; source `apps/docs/src/pages/IntroductionPage.tsx` lines 79–83.
 - `introduction/7` — {t("architecture.title")}; source `apps/docs/src/pages/IntroductionPage.tsx` lines 85–87.
 - `introduction/8` — {label("Who made it", "سازنده")}; source `apps/docs/src/pages/IntroductionPage.tsx` lines 88–91.
-- `nav/1` — One nav, many shapes; source `apps/docs/src/pages/NavPage.tsx` lines 168–196.
-- `nav/2` — Icons — icon, label, badge, kbd; source `apps/docs/src/pages/NavPage.tsx` lines 206–256.
-- `nav/3` — Sidebar — declarative API; source `apps/docs/src/pages/NavPage.tsx` lines 266–324.
-- `nav/4` — Sidebar — compound API; source `apps/docs/src/pages/NavPage.tsx` lines 334–396.
-- `nav/5` — Groups & separators; source `apps/docs/src/pages/NavPage.tsx` lines 406–440.
-- `nav/6` — Collapsed rail — minimize the sidebar; source `apps/docs/src/pages/NavPage.tsx` lines 452–537.
-- `nav/7` — Nested — arbitrary depth; source `apps/docs/src/pages/NavPage.tsx` lines 547–598.
-- `nav/8` — Menubar — horizontal with popover submenus; source `apps/docs/src/pages/NavPage.tsx` lines 641–678.
-- `nav/9` — Mega menu — multi-column dropdown; source `apps/docs/src/pages/NavPage.tsx` lines 688–772.
-- `nav/10` — Variants — ten hover decorations; source `apps/docs/src/pages/NavPage.tsx` lines 809–897.
-- `nav/11` — Tree lines — file-tree style nesting; source `apps/docs/src/pages/NavPage.tsx` lines 907–975.
-- `nav/12` — Sizes — sm, md, lg; source `apps/docs/src/pages/NavPage.tsx` lines 987–1020.
-- `nav/13` — States — active, disabled; source `apps/docs/src/pages/NavPage.tsx` lines 1030–1070.
-- `nav/14` — currentPath — auto aria-current; source `apps/docs/src/pages/NavPage.tsx` lines 1083–1123.
-- `nav/15` — API; source `apps/docs/src/pages/NavPage.tsx` lines 1133–1189.
-- `nav/16` — Accessibility; source `apps/docs/src/pages/NavPage.tsx` lines 1199–1233.
+- `nav/1` — One nav, many shapes; source `apps/docs/src/pages/NavPage.tsx` lines 170–198.
+- `nav/2` — Icons — icon, label, badge, kbd; source `apps/docs/src/pages/NavPage.tsx` lines 208–258.
+- `nav/3` — Sidebar — declarative API; source `apps/docs/src/pages/NavPage.tsx` lines 268–326.
+- `nav/4` — Sidebar — compound API; source `apps/docs/src/pages/NavPage.tsx` lines 336–398.
+- `nav/5` — Groups & separators; source `apps/docs/src/pages/NavPage.tsx` lines 408–442.
+- `nav/6` — Collapsed rail — minimize the sidebar; source `apps/docs/src/pages/NavPage.tsx` lines 454–539.
+- `nav/7` — Nested — arbitrary depth; source `apps/docs/src/pages/NavPage.tsx` lines 549–600.
+- `nav/8` — Menubar — horizontal with popover submenus; source `apps/docs/src/pages/NavPage.tsx` lines 643–680.
+- `nav/9` — Mega menu — multi-column dropdown; source `apps/docs/src/pages/NavPage.tsx` lines 690–774.
+- `nav/10` — Variants — ten hover decorations; source `apps/docs/src/pages/NavPage.tsx` lines 811–899.
+- `nav/11` — Tree lines — file-tree style nesting; source `apps/docs/src/pages/NavPage.tsx` lines 909–977.
+- `nav/12` — Sizes — sm, md, lg; source `apps/docs/src/pages/NavPage.tsx` lines 989–1022.
+- `nav/13` — States — active, disabled; source `apps/docs/src/pages/NavPage.tsx` lines 1032–1072.
+- `nav/14` — currentPath — auto aria-current; source `apps/docs/src/pages/NavPage.tsx` lines 1085–1125.
+- `nav/15` — API; source `apps/docs/src/pages/NavPage.tsx` lines 1135–1191.
+- `nav/16` — Accessibility; source `apps/docs/src/pages/NavPage.tsx` lines 1201–1235.
 - `rtl/1` — Overview; source `apps/docs/src/pages/RTLPage.tsx` lines 75–87.
 - `rtl/2` — Font — Vazirmatn weights; source `apps/docs/src/pages/RTLPage.tsx` lines 89–129.
 - `rtl/3` — Button + Input — side by side; source `apps/docs/src/pages/RTLPage.tsx` lines 131–153.

@@ -4,7 +4,7 @@ import { getDocumentAsync } from "expo-document-picker";
 import IconAlertCircle from "@tabler/icons-react-native/IconAlertCircle";
 import IconUpload from "@tabler/icons-react-native/IconUpload";
 import IconX from "@tabler/icons-react-native/IconX";
-import { BaseText, ControlGlass, useFieldControl, useGlassTheme, useTheme, type FieldControlProps } from "../../lib/core";
+import { BaseText, ControlGlass, useFieldControl, useGlassTheme, useTheme, useCorner, type FieldControlProps } from "../../lib/core";
 import { Button, type ButtonProps } from "../button";
 import { Icon } from "../icons";
 import { Pressable, Slot, fieldFrameStyle, useFieldGlass } from "../../lib/primitives";
@@ -167,10 +167,11 @@ export interface FileUploadErrorsProps extends Omit<ViewProps, "ref" | "children
 export function FileUploadErrors({ style, ...props }: FileUploadErrorsProps) {
   const theme = useTheme();
   const { rejections, clearRejections, labels } = useFileUploadContext();
+  const radius = useCorner(theme.radius.alert);
   // The region stays mounted, because one that appears together with its text is not always announced.
   return (
     <View {...props} aria-live="polite" style={rejections.length ? [
-      { flexDirection: "row", gap: theme.space[2], alignItems: "flex-start", backgroundColor: theme.color.dangerBg, borderRadius: theme.radius.alert, paddingVertical: theme.space[2], paddingHorizontal: theme.space[3] },
+      { flexDirection: "row", gap: theme.space[2], alignItems: "flex-start", backgroundColor: theme.color.dangerBg, borderRadius: radius, paddingVertical: theme.space[2], paddingHorizontal: theme.space[3] },
       style,
     ] : { display: "none" }}>
       {rejections.length ? (

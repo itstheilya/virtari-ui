@@ -1,6 +1,6 @@
 import { memo, useCallback, useMemo, useState, type ReactNode } from "react";
 import { FlatList, Platform, StyleSheet, View, type ListRenderItemInfo, type StyleProp, type ViewStyle } from "react-native";
-import { ContentStyleContext, Surface, useTheme } from "@virtari-packages/native-core";
+import { ContentStyleContext, Surface, useCorner, useTheme } from "@virtari-packages/native-core";
 import { Pressable } from "@virtari-packages/native-primitives";
 import { SELECTED_STRIPE, tableAccent, tableColors } from "@virtari-packages/native-table";
 import { Text } from "@virtari-packages/native-text";
@@ -42,6 +42,7 @@ function Items<TData>({ as, renderItem: draw, emptyMessage, skipColumns, accessi
   const skipped = skipColumns?.join("\n") ?? "";
   const places = useMemo(() => placeColumns(columns, skipped.split("\n")), [columns, skipped]);
   const cards = as === "cards";
+  const radius = useCorner(cards ? theme.radius.card : theme.radius.dataTable);
   const gap = cards ? theme.spacing.stackGap : 0;
   const across = cards ? Math.max(1, Math.floor((box.width + gap) / (CARD_WIDTH + gap))) : 1;
   const lines = useMemo(() => Array.from({ length: Math.ceil(rows.length / across) }, (_, line) => rows.slice(line * across, (line + 1) * across)), [rows, across]);
@@ -59,7 +60,7 @@ function Items<TData>({ as, renderItem: draw, emptyMessage, skipColumns, accessi
   if (!rows.length) {
     return (
       <View style={style} onLayout={(event) => setBox(event.nativeEvent.layout)}>
-        <Surface radius={theme.radius.card} style={styles.clip}>
+        <Surface radius={radius} style={styles.clip}>
           {loading ? <Skeleton widths={[box.width * 0.6, box.width * 0.4]} height={metrics.minHeight + 12} /> : <DataTableEmpty>{emptyMessage}</DataTableEmpty>}
         </Surface>
       </View>
@@ -90,8 +91,8 @@ function Items<TData>({ as, renderItem: draw, emptyMessage, skipColumns, accessi
   return (
     <View style={[virtualization && !sized ? { height: VIRTUAL_HEIGHT } : null, style]} onLayout={(event) => setBox(event.nativeEvent.layout)}>
       {cards ? body : (
-        <Surface radius={theme.radius.dataTable} style={bounded ? styles.fill : null}>
-          <View style={[styles.clip, { borderRadius: theme.radius.dataTable }, bounded ? styles.fill : null]}>{body}</View>
+        <Surface radius={radius} style={bounded ? styles.fill : null}>
+          <View style={[styles.clip, { borderRadius: radius }, bounded ? styles.fill : null]}>{body}</View>
         </Surface>
       )}
       <DataTableLoadingOverlay />
@@ -127,7 +128,8 @@ function ItemInner<TData>({ as, row, index, gap, places, shared, selected, last,
   const { before, title, subtitle, badge, field, after } = places;
   const cards = as === "cards";
   const accent = tableAccent(theme, "primary");
-  const radius = cards ? theme.radius.card : 0;
+  const corner = useCorner(theme.radius.card);
+  const radius = cards ? corner : 0;
 
   const heading = title ? (
     <View {...primary}><CellContent strong row={row} column={aligned(title, "start")} /></View>

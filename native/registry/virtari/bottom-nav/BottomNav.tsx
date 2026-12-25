@@ -3,12 +3,12 @@ import { Platform, StyleSheet, View, type GestureResponderEvent, type LayoutChan
 import { GestureDetector } from "react-native-gesture-handler";
 import Animated, { useAnimatedStyle, useSharedValue } from "react-native-reanimated";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
-import { BaseText, ContentStyleContext, Surface, directionProps, useDirection, useGlassLens, useReducedMotion, useTheme } from "../../lib/core";
+import { BaseText, ContentStyleContext, Surface, directionProps, useCorner, useDirection, useGlassLens, useReducedMotion, useTheme } from "../../lib/core";
 import { Pressable, useWindowClass, type PressableProps } from "../../lib/primitives";
 import { DROP_BAR, TravelDrop, useTravel, type TravelBox } from "../../lib/travel";
 import { composeHandlers, springTo, type ViewRef } from "../../lib/utils";
 import {
-  BADGE, BOTTOM_NAV_SIZES, FAB, FLOAT_MARGIN, LENS, PILL_REACH, RAIL_WIDTH, UNDERLINE, bottomNavPaint, fabPaint,
+  BADGE, BOTTOM_NAV_SIZES, FAB, FLOAT_MARGIN, LENS, PILL_REACH, RAIL_WIDTH, UNDERLINE, bottomNavPaint, RAIL_RADIUS, fabPaint,
   type BottomNavFabColor, type BottomNavSize, type BottomNavVariant,
 } from "./BottomNav.tokens";
 import { BottomNavContext, matchesCurrent, useBottomNav, type BottomNavContextValue, type BottomNavLayout, type BottomNavMatchStrategy } from "./context";
@@ -63,7 +63,8 @@ export function BottomNav({
   const rail = layout === "rail";
   // Where the mode has a lens, the mark is a soft pill as wide as its item, which lifts into the lens.
   const glassy = useGlassLens() !== null;
-  const paint = bottomNavPaint(theme, variant, glassy);
+  const corner = useCorner(RAIL_RADIUS);
+  const paint = bottomNavPaint(theme, variant, glassy, rail ? corner : undefined);
   const floating = variant === "floating";
   const marked = animatedIndicator && paint.mark !== "none";
   const iconSize = BOTTOM_NAV_SIZES[size].icon;
@@ -212,7 +213,8 @@ export function BottomNavItem({
   const theme = useTheme();
   const { variant, layout, size, currentPath, matchStrategy, travel, hot, setItem, place } = useBottomNav();
   const id = useId();
-  const paint = bottomNavPaint(theme, variant, useGlassLens() !== null);
+  const corner = useCorner(RAIL_RADIUS);
+  const paint = bottomNavPaint(theme, variant, useGlassLens() !== null, layout === "rail" ? corner : undefined);
   const metrics = BOTTOM_NAV_SIZES[size];
   const active = ownActive ?? matchesCurrent(href, currentPath, matchStrategy);
   // While the mark is dragged, the item under it reads as the active one.

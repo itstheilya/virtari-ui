@@ -773,6 +773,7 @@
   .vds-color-picker-code-input.vds-textarea {
     min-block-size: 4.5rem;
     padding: 0.5rem;
+    --textarea-radius: max(var(--vds-radius-xs, 0px), var(--color-picker-panel-radius) - var(--color-picker-gap-sm));
     resize: vertical;
     font-family: var(--color-picker-mono-family);
     font-size: var(--color-picker-text-size);

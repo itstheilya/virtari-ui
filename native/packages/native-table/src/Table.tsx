@@ -7,7 +7,7 @@ import {
   type LayoutChangeEvent, type StyleProp, type TextStyle, type ViewProps, type ViewStyle,
 } from "react-native";
 import Animated, { useAnimatedStyle, useDerivedValue } from "react-native-reanimated";
-import { ContentStyleContext, Surface, controlText, readableText, useTheme } from "@virtari-packages/native-core";
+import { ContentStyleContext, Surface, controlText, readableText, useTheme, useCorner } from "@virtari-packages/native-core";
 import { Pressable, type PressableProps } from "@virtari-packages/native-primitives";
 import { Text } from "@virtari-packages/native-text";
 import { fadeTo, type ViewRef } from "@virtari-packages/native-utils";
@@ -107,7 +107,7 @@ export function Table({
   const label = accessibilityLabel ?? (caption ? readableText(caption.props.children) || undefined : undefined);
   const flatStyle = StyleSheet.flatten(style) as ViewStyle | undefined;
   const cover = framed ? theme.surface.surface.solid : (flatStyle?.backgroundColor as string | undefined) ?? theme.surface.canvas;
-  const radius = framed ? theme.radius.dataTable : 0;
+  const radius = useCorner(framed ? theme.radius.dataTable : 0);
   const bounded = stickyHeader || flatStyle?.height !== undefined || flatStyle?.maxHeight !== undefined || flatStyle?.flex !== undefined;
 
   const grid = (

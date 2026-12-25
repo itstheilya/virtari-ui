@@ -121,19 +121,28 @@ A part inside a rounded container follows the container's curve. There is one fo
 | Case | Inner radius |
 | --- | --- |
 | The gap is smaller than the outer radius | outer radius minus the gap. A 24 point panel with 4 points of padding holds 20 point rows. |
-| The gap is as large as the outer radius, or larger | The curves are too far apart to be seen as one. The part keeps its own role from the table above, no rounder than the container. It does not become square. |
+| The gap is as large as the outer radius, or larger | A part with several lines takes the smallest corner, `theme.radius.xs`. It does not become square. |
+| A card, an option card, a code block, a table or any other part with several lines | The formula sets the most as well as the least, in every radius mode. `round` does not make it a capsule. |
+| An item in a menu, a submenu or a sheet with a list | The formula alone, in every radius mode. Pressed, hovered and selected share one corner. In a list of your own, `useItemCorner(gap, role)` gives it. |
+| A navigation item or a tree row on a surface with little padding | Its own role, but never squarer than the formula: `useRowCorner(role)`. |
 | The container is a capsule | The part inside is a capsule too: `theme.radius.full` minus any gap is still full. |
-| A one-line part in a large surface | Its own role. A capsule button in a card is right; the formula sets the least a corner needs, not the most. |
-| The part can hold several lines or rows | A capsule only while it is one line high: `Math.min(theme.radius.input, theme.radius[7])` stops at 24. |
+| A field or a one-line control in a large surface | Its own role. A capsule button in a card is right, and a text area has the corner of the fields beside it. |
+| A field can hold several lines or rows | A capsule only while it is one line high: `Math.min(theme.radius.input, theme.radius[7])` stops at 24. |
 | Several levels | One level at a time, each from the result of the level around it: 28, a gap of 12, 16, a gap of 8, 8. Never from the outermost corner. |
 | The part touches the edge (gap 0) | The container clips it with `overflow: "hidden"`, or it takes the outer radius minus the border. |
 | Unequal padding | The larger gap of the two sides that meet in that corner. |
 
-Virtari components work this out themselves: segmented controls, tabs, menus, field actions, bottom navigation and `Card` in `Card`. Do not set their inner corners. For a view of your own use `innerRadius(outer, gap, own)` from `@virtari-packages/native-core`; `own` is the role it keeps when the gap is larger than the corner:
+Virtari components work this out themselves: segmented controls, tabs, menus, field actions and bottom navigation, and every card, option card, accordion, alert, code block, table, timeline, stepper and color picker inside a `Card`, `Dialog`, `Drawer`, `Sheet`, `Popover` or another surface. Do not set their inner corners.
+
+For a part of your own inside such a surface, `useCorner(role)` from `@virtari-packages/native-core` gives its role or less. A surface of your own wraps its children in `CornerInside`, so what is inside follows it:
 
 ```tsx
-const tile = innerRadius(theme.radius.card, theme.space[2], theme.radius.xs);
+<View style={{ padding: theme.space[2], borderRadius: theme.radius.card }}>
+  <CornerInside outer={theme.radius.card} gap={theme.space[2]}>{children}</CornerInside>
+</View>
 ```
+
+`innerRadius(outer, gap, own)` is the formula by itself, for two corners in one component; `own` is the least it returns.
 
 ### Color: pick by role
 
