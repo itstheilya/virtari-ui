@@ -25,6 +25,38 @@
     &[data-circle] {
       border-radius: var(--vds-radius-full);
     }
+    &[data-animation="none"] {
+      animation: none;
+    }
+  }
+
+  /* ── Wave ── one light passes from the start of the line to its end. It is a
+     mask, so a group needs one for all its skeletons and they light up together. */
+  @keyframes vds-skeleton-wave {
+    from {
+      mask-position: 100% 0;
+    }
+    to {
+      mask-position: 0 0;
+    }
+  }
+  .vds-skeleton[data-animation="wave"],
+  .vds-skeleton-group {
+    mask: linear-gradient(90deg, rgb(0 0 0 / 0.38) 34%, #000 50%, rgb(0 0 0 / 0.38) 66%) 100% 0 / 300% 100% no-repeat;
+    animation: vds-skeleton-wave 1.8s cubic-bezier(0.45, 0.05, 0.55, 0.95) infinite;
+
+    &:dir(rtl) {
+      animation-direction: reverse;
+    }
+  }
+  /* The light is the shimmer role; the mask takes it back to rest. */
+  .vds-skeleton[data-animation="wave"],
+  .vds-skeleton-group .vds-skeleton {
+    background-color: color-mix(in oklch, var(--vds-color-skeleton-shimmer) var(--vds-control-solid-fill, 100%), transparent);
+  }
+  .vds-skeleton-group .vds-skeleton {
+    mask: none;
+    animation: none;
   }
 
   /* ── SkeletonSwap ── the placeholder dissolves over the content that replaces
@@ -39,7 +71,8 @@
     pointer-events: none;
     animation: vds-skeleton-leave 150ms var(--vds-ease-out, ease-out) forwards;
 
-    .vds-skeleton {
+    .vds-skeleton,
+    .vds-skeleton-group {
       animation-play-state: paused;
     }
   }
@@ -60,9 +93,22 @@
       --_skeleton-low: 0.65;
       animation-duration: 3s;
     }
+    /* No light travels: the group breathes as one. */
+    .vds-skeleton[data-animation="wave"],
+    .vds-skeleton-group {
+      --_skeleton-low: 0.65;
+      mask: none;
+      animation: vds-skeleton-pulse 3s ease-in-out infinite;
+    }
     .vds-skeleton-swap-placeholder[data-leaving],
     .vds-skeleton-swap[data-swapped] > .vds-skeleton-swap-content {
       animation-duration: 1ms;
     }
+  }
+
+  /* The same where an application turns motion off; tokens/motion.css gives the pace. */
+  [data-motion="none"] :is(.vds-skeleton[data-animation="wave"], .vds-skeleton-group):not([data-motion="none"] [data-motion="full"] *) {
+    mask: none;
+    animation-name: vds-skeleton-pulse;
   }
 }

@@ -6681,6 +6681,11 @@ Read [source-registry.md](../../virtari-design-system/references/source-registry
           "target": "~/src/virtari/components/skeleton/Skeleton.tsx"
         },
         {
+          "path": "registry/virtari/skeleton/SkeletonGroup.tsx",
+          "type": "registry:file",
+          "target": "~/src/virtari/components/skeleton/SkeletonGroup.tsx"
+        },
+        {
           "path": "registry/virtari/skeleton/SkeletonSwap.tsx",
           "type": "registry:file",
           "target": "~/src/virtari/components/skeleton/SkeletonSwap.tsx"

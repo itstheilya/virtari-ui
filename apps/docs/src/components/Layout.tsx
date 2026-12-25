@@ -11,13 +11,13 @@ import { NAV_ITEMS, DOC_PATHS, getInstallItem } from "./navigation";
 import { isComponentPage } from "../site/catalog";
 import { Backdrop } from "../site/Backdrop";
 import { Specimen } from "../site/Specimen";
-import { SURFACES } from "../site/surfaces";
+import { SURFACE_CHOICES } from "../site/surfaces";
 import { useSite } from "../site/useSite";
-import type { SurfaceStyle } from "../App";
+import type { SurfaceChoice } from "../App";
 import type { SiteSettings } from "./SiteHeader";
 
 type LayoutProps = Pick<SiteSettings, "surfaceStyle" | "onSurfaceStyleChange" | "locale"> & {
-  contentReady: boolean; title: string; description: string; children: ReactNode; sidebar: ReactNode;
+  title: string; description: string; children: ReactNode;
   activePage: string; hrefFor: (page: string) => string;
 };
 
@@ -26,7 +26,7 @@ type LayoutProps = Pick<SiteSettings, "surfaceStyle" | "onSurfaceStyleChange" | 
 const FLOATS = new Set(["button", "button-group", "number-input", "otp-input", "select", "segmented-control", "toggle", "language-picker", "tag-input",
   "avatar", "badge", "chip", "card", "kbd", "dialog", "drawer", "alert-dialog", "toast", "command", "header", "bottom-nav", "sidebar", "table", "data-table"]);
 
-const GLASS = new Set<SurfaceStyle>(["glass", "liquid-glass"]);
+const GLASS = new Set<SurfaceChoice>(["glass", "liquid-glass", "crystal"]);
 
 export function Layout(p: LayoutProps) {
   const { t } = useTranslation();
@@ -44,8 +44,6 @@ export function Layout(p: LayoutProps) {
   const pageLabel = (path: string) => t(`nav:${path}`, { defaultValue: path });
 
   useEffect(() => {
-    /* The page chunk may still be loading; its headings are only there once it has. */
-    if (!p.contentReady) return;
     const headings = Array.from(contentRef.current?.querySelectorAll<HTMLElement>(".docs-section-title") ?? []);
     setSections(headings);
     setActiveSection(0);
@@ -60,7 +58,7 @@ export function Layout(p: LayoutProps) {
     };
     window.addEventListener("scroll", update, { passive: true });
     return () => { cancelAnimationFrame(frame); window.removeEventListener("scroll", update); };
-  }, [p.activePage, p.locale, p.contentReady]);
+  }, [p.activePage, p.locale]);
 
   function goToSection(index: number) {
     const heading = sections[index];
@@ -83,8 +81,7 @@ export function Layout(p: LayoutProps) {
   ))}</ul>;
 
   return (
-    <div className="docs-workspace">
-      {p.sidebar}
+    <>
       <main id="main" tabIndex={-1} className="docs-main">
         <header className="docs-page-intro">
           <div className="docs-page-title">
@@ -103,16 +100,16 @@ export function Layout(p: LayoutProps) {
           <div className="docs-stage-bar">
             <h2>{say("Live preview", "پیش‌نمایش زنده")}</h2>
             {/* A menu, not a row of tabs: many samples have a row of tabs of their own. */}
-            <Select value={p.surfaceStyle} onValueChange={value => p.onSurfaceStyleChange(value as SurfaceStyle)}>
+            <Select value={p.surfaceStyle} onValueChange={value => p.onSurfaceStyleChange(value as SurfaceChoice)}>
               <SelectTrigger className="docs-stage-style" size="sm" aria-label={say("Surface style for every preview", "سبک سطح همهٔ نمونه‌ها")}><SelectValue /></SelectTrigger>
-              <SelectContent>{SURFACES.map(surface => <SelectItem key={surface.id} value={surface.id}>{pick(surface.name)}</SelectItem>)}</SelectContent>
+              <SelectContent>{SURFACE_CHOICES.map(surface => <SelectItem key={surface.id} value={surface.id}>{pick(surface.name)}</SelectItem>)}</SelectContent>
             </Select>
           </div>
           <div className="docs-stage-body" data-vds-liquid={FLOATS.has(p.activePage) ? undefined : "on"}><Specimen id={p.activePage} /></div>
         </section>}
         {sections.length > 1 && <Collapsible className="docs-mobile-toc"><CollapsibleTrigger asChild><Button color="contrast" variant="soft" size="xl" fullWidth rightSection={<IconChevronDown size={18}/>}>{say("On this page", "در این صفحه")}</Button></CollapsibleTrigger><CollapsibleContent>{sectionLinks}</CollapsibleContent></Collapsible>}
         <PreviewPage value={component ? p.activePage : null}>
-          <div className="docs-content" data-loading={p.contentReady ? undefined : ""} ref={contentRef} key={p.activePage}>{p.children}</div>
+          <div className="docs-content" ref={contentRef} key={p.activePage}>{p.children}</div>
         </PreviewPage>
         <nav className="docs-pager" aria-label={say("More pages", "صفحه‌های دیگر")}>
           {previous && <a href={p.hrefFor(previous)}><IconArrowLeft className="docs-directional-icon" size={20}/><span><small>{say("Previous", "قبلی")}</small>{pageLabel(previous)}</span></a>}
@@ -122,6 +119,6 @@ export function Layout(p: LayoutProps) {
       <aside className="docs-outline" aria-label={say("Page contents", "فهرست صفحه")}>
         {sections.length > 1 && <><h2>{say("On this page", "در این صفحه")}</h2>{sectionLinks}</>}
       </aside>
-    </div>
+    </>
   );
 }

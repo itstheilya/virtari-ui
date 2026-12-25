@@ -86,7 +86,7 @@ Use the component in the middle column. The right column names the mistake this 
 | A chart or a number with its change | `ChartCard` and the chart components; see the `virtari-charts` skill | A second chart library, hand-drawn SVG. |
 | Slides | `Carousel` | A scroll container with hand-made arrows. |
 | A node diagram | `FlowCanvas` | Absolutely placed boxes. |
-| Waiting for content whose shape is known | `Skeleton` | `Spinner` in the middle of the page. |
+| Waiting for content whose shape is known | `Skeleton`, several of them inside one `SkeletonGroup` | `Spinner` in the middle of the page. |
 | A short wait of unknown length inside a control or a small region | `Spinner`, or the `loading` prop of `Button` | `Skeleton`. |
 | Progress that can be measured | `Progress` | `Spinner`. |
 | Nothing to show yet, or no results | `EmptyState` | Centered grey text, `ErrorPage`. |

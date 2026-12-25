@@ -24,6 +24,8 @@ Use CSS entry points only if they appear in this map. Foundation CSS packages ex
 
 - `Skeleton` (export) from `@virtari-packages/react-skeleton`; source: `packages/react-skeleton/src/index.ts`.
 - `SkeletonProps` (type) from `@virtari-packages/react-skeleton`; source: `packages/react-skeleton/src/index.ts`.
+- `SkeletonGroup` (export) from `@virtari-packages/react-skeleton`; source: `packages/react-skeleton/src/index.ts`.
+- `SkeletonGroupProps` (type) from `@virtari-packages/react-skeleton`; source: `packages/react-skeleton/src/index.ts`.
 - `SkeletonSwap` (export) from `@virtari-packages/react-skeleton`; source: `packages/react-skeleton/src/index.ts`.
 - `SkeletonSwapProps` (type) from `@virtari-packages/react-skeleton`; source: `packages/react-skeleton/src/index.ts`.
 
@@ -39,6 +41,8 @@ export interface SkeletonProps extends React.HTMLAttributes<HTMLDivElement> {
   height?: string | number;
   /** Render as a circle (sets border-radius to 50%) */
   circle?: boolean;
+  /** `wave` passes a soft light over it, `none` holds it still. Default: `pulse`. Inside a `SkeletonGroup` the group moves instead. */
+  animation?: "pulse" | "wave" | "none";
   ref?: Ref<HTMLDivElement>;
 }
 ```
@@ -50,11 +54,26 @@ export function Skeleton({
   width,
   height,
   circle = false,
+  animation = "pulse",
   className,
   style,
   ref,
   ...props
 }: SkeletonProps);
+```
+
+Source: `packages/react-skeleton/src/SkeletonGroup.tsx`
+
+```tsx
+export interface SkeletonGroupProps extends React.HTMLAttributes<HTMLDivElement> {
+  ref?: Ref<HTMLDivElement>;
+}
+```
+
+Source: `packages/react-skeleton/src/SkeletonGroup.tsx`
+
+```tsx
+export function SkeletonGroup({ className, ref, ...props }: SkeletonGroupProps);
 ```
 
 Source: `packages/react-skeleton/src/SkeletonSwap.tsx`
@@ -87,5 +106,6 @@ export function SkeletonSwap({
 - `packages/react-skeleton/src/index.ts`
 - `packages/react-skeleton/src/Skeleton.css`
 - `packages/react-skeleton/src/Skeleton.tsx`
+- `packages/react-skeleton/src/SkeletonGroup.tsx`
 - `packages/react-skeleton/src/SkeletonSwap.tsx`
 - `packages/react-skeleton/package.json`
