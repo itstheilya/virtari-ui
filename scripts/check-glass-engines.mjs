@@ -149,11 +149,6 @@ for (const [name, width, height] of [["desktop", 1280, 900], ["phone", 390, 844]
   await page.waitForTimeout(1500);
   await shot("before");
   const rest = await pill();
-  await page.waitForTimeout(2500);
-  await shot("later");
-  await page.evaluate(() => { document.querySelector(".lab-hero__tabs .vds-tabs-list, .lab-hero__tabs.vds-tabs-list").style.setProperty("--nudge", "1"); });
-  await page.waitForTimeout(500);
-  await shot("nudged");
   await page.evaluate(() => {
     const cover = Object.assign(document.createElement("div"), { id: "cover" });
     cover.style.cssText = "position:absolute;inset:0;background:rgb(0 200 60)";

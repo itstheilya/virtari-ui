@@ -297,7 +297,6 @@ function trackLens(m: Mount): FollowLens {
   let color: Rgb = [1, 1, 1]
   let surface: Rgb = [1, 1, 1]
   let track: Rgb = [1, 1, 1]
-  let pillColor = ''
   let selectedColor = ''
   let later = 0
   const mw = spring()
@@ -335,9 +334,8 @@ function trackLens(m: Mount): FollowLens {
     const st = getComputedStyle(host)
     const pill = getComputedStyle(host, '::after')
     rtl = st.direction === 'rtl'
-    pillColor = pill.backgroundColor
     corner = parseFloat(pill.borderTopLeftRadius) || 0
-    color = rgb(engine.resolveColor(pillColor))
+    color = rgb(engine.resolveColor(pill.backgroundColor))
     const s = engine.resolveColor(surfaceColorOf(host.parentElement))
     const t = engine.resolveColor(st.backgroundColor)
     surface = rgb(s)
@@ -464,7 +462,8 @@ function trackLens(m: Mount): FollowLens {
             m.under(back, screen, width, height)
             if (overGlass && pc < 1) {
               back.globalAlpha = 1 - pc
-              back.fillStyle = pillColor
+              // (Asked for here: the theme may have changed since the lens opened.)
+              back.fillStyle = getComputedStyle(host, '::after').backgroundColor
               back.beginPath()
               back.roundRect(cx - hx, cy - hy, 2 * hx, 2 * hy, radius)
               back.fill()
@@ -593,7 +592,6 @@ function barLens(m: Mount): FollowLens {
   let stopDriving: (() => void) | null = null
   let lost = false
   let accent = ''
-  let pillColor = ''
   const labels = { canvas: document.createElement('canvas'), stale: true }
 
   /** The component's own indicator, where it has one that travels (and can be dragged): the lens goes where it goes. */
@@ -776,7 +774,7 @@ function barLens(m: Mount): FollowLens {
             m.under(back, screen, width, height)
             if (f.up < 1) {
               back.globalAlpha = 1 - f.up
-              back.fillStyle = pillColor
+              back.fillStyle = getComputedStyle(pill).backgroundColor
               back.beginPath()
               back.roundRect(cx - f.w / 2, cy - f.h / 2, f.w, f.h, Math.min(f.w, f.h) / 2)
               back.fill()
@@ -893,7 +891,6 @@ function barLens(m: Mount): FollowLens {
   const page = () => {
     m.stale()
     labels.stale = true
-    pillColor = getComputedStyle(pill).backgroundColor
   }
   const onKey = () => {
     pointed = false
