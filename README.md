@@ -141,7 +141,7 @@ Override any token at the scope you want — document, section, or single compon
 :root {
   --vds-color-primary-9: #6b46ff;
   --vds-radius-element: 0.75rem;
-  --vds-font-sans: "Vazirmatn", "Inter", system-ui, sans-serif;
+  --vds-font-sans: "Geist", "Vazirmatn", system-ui, sans-serif;
 }
 
 [data-theme="dark"] {
