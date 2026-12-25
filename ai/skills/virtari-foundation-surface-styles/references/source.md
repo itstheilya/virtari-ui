@@ -348,6 +348,18 @@
   :root, [data-theme] { --_vds-liquid-tone: contrast(0.22) brightness(1.7); --_vds-rim-light: 0.9; }
   [data-theme="dark"], [data-theme="dark-oled"] { --_vds-liquid-tone: contrast(0.35) brightness(0.3); --_vds-rim-light: 0.38; --_vds-glass-dye-l: 0.32; }
 
+  /* What is selected on glass. A piece of glass says its own tone, so its pill follows it at once. */
+  :root, [data-theme], [data-vds-glass-tone="light"] {
+    --vds-glass-selected: rgb(255 255 255 / 0.94);
+    --vds-glass-selected-shadow: 0 0 0 0.5px rgb(30 20 70 / 0.12), 0 1px 2px rgb(30 20 70 / 0.16), 0 3px 8px -2px rgb(30 20 70 / 0.22);
+    --vds-glass-selected-ink: var(--vds-color-primary-text);
+  }
+  [data-theme="dark"], [data-theme="dark-oled"], [data-vds-glass-tone="dark"] {
+    --vds-glass-selected: rgb(112 111 122 / 0.88);
+    --vds-glass-selected-shadow: inset 0 0.5px 0 rgb(255 255 255 / 0.3), 0 1px 3px rgb(0 0 0 / 0.5);
+    --vds-glass-selected-ink: color-mix(in oklch, var(--vds-color-primary-text) 12%, white);
+  }
+
   /* Empty is on, initial is off: an invalid variable takes the fallback. */
   [data-surface-style] { --_vds-on-liquid: initial; }
   [data-surface-style="liquid-glass"] {
@@ -665,17 +677,6 @@
    raised, nearly opaque part lighter than the track, and the other labels are quieter. A part that
    stands alone is filled with the accent. Never glass on glass. Measured by
    scripts/check-glass-selected.mjs. */
-[data-surface-style="liquid-glass"] {
-  --vds-glass-selected: rgb(255 255 255 / 0.94);
-  --vds-glass-selected-shadow: 0 0 0 0.5px rgb(30 20 70 / 0.12), 0 1px 2px rgb(30 20 70 / 0.16), 0 3px 8px -2px rgb(30 20 70 / 0.22);
-  --vds-glass-selected-ink: var(--vds-color-primary-text);
-}
-:is([data-theme="dark"], [data-theme="dark-oled"]):is([data-surface-style="liquid-glass"], [data-surface-style="liquid-glass"] *),
-:is([data-theme="dark"], [data-theme="dark-oled"]) [data-surface-style="liquid-glass"] {
-  --vds-glass-selected: rgb(112 111 122 / 0.88);
-  --vds-glass-selected-shadow: inset 0 0.5px 0 rgb(255 255 255 / 0.3), 0 1px 3px rgb(0 0 0 / 0.5);
-  --vds-glass-selected-ink: color-mix(in oklch, var(--vds-color-primary-text) 12%, white);
-}
 [data-surface-style="liquid-glass"] :is(.vds-pill-radio-item, .vds-pill-checkbox-item) {
   --vds-control-fill: 80%;
 }
