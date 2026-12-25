@@ -1,6 +1,6 @@
 /** @jest-environment react-native-skia/jestEnv.js */
 import * as pack from "@virtari-packages/native-shaders-core";
-import { SHADER_PALETTES, createInput, createPalette, createSim, inputUniforms, moveInput, paramsOf, pressInput, readSim, scrollInput, stepInput, stepSim, toSksl, type ShaderDefinition, type ShaderInputState, type Sim } from "@virtari-packages/native-shaders-core";
+import { SHADER_PALETTES, createInput, createPalette, inputUniforms, moveInput, paramsOf, pressInput, scrollInput, stepInput, toSksl, type ShaderDefinition, type ShaderInputState, type Sim } from "@virtari-packages/native-shaders-core";
 
 /* The real Skia compiler, as WebAssembly. A shader added to shaders-core is picked up from its export. */
 interface Kit {
@@ -32,12 +32,12 @@ function build(shader: ShaderDefinition): Effect {
 function touched(sim?: Sim | null, shader?: ShaderDefinition): ShaderInputState {
   const input = createInput();
   pressInput(input, 0.3, 0.4);
-  for (let index = 0; index < 12; index++) { moveInput(input, 0.3 + index * 0.03, 0.4); scrollInput(input, 0.5 + index * 0.01, 12); stepInput(input, 1 / 60); if (sim) stepSim(sim, input, 1 / 60, shader!.sim!); }
+  for (let index = 0; index < 12; index++) { moveInput(input, 0.3 + index * 0.03, 0.4); scrollInput(input, 0.5 + index * 0.01, 12); stepInput(input, 1 / 60); if (sim) shader!.sim!.step(sim, input, 1 / 60); }
   return input;
 }
 
 const SIZE = 48;
-const matterOf = (shader: ShaderDefinition) => (shader.sim ? createSim(shader.sim.kind, SIZE, SIZE, 400) : null);
+const matterOf = (shader: ShaderDefinition) => (shader.sim ? shader.sim.create(SIZE, SIZE, 400) : null);
 
 /** Draws one frame on the processor and returns its pixels. */
 function draw(shader: ShaderDefinition, time: number, dark = false, input = createInput(), sim: Sim | null = null, size = SIZE): Uint8Array {
@@ -58,7 +58,7 @@ function draw(shader: ShaderDefinition, time: number, dark = false, input = crea
     uniforms.push(...value);
   }
   const surface = kit.MakeSurface(size, size), paint = new kit.Paint();
-  const cells = sim ? readSim(sim) : new Uint16Array([0, 0, 0, 0x3c00]), [columns, rows] = values.u_grid ?? [1, 1];
+  const cells = sim ? shader.sim!.read(sim) : new Uint16Array([0, 0, 0, 0x3c00]), [columns, rows] = values.u_grid ?? [1, 1];
   // As the component does it: half floats, read as numbers.
   const sheet = shader.sim && kit.MakeImage({ width: columns, height: rows, alphaType: kit.AlphaType.Opaque, colorType: kit.ColorType.RGBA_F16, colorSpace: kit.ColorSpace.SRGB }, new Uint8Array(cells.buffer), columns! * 8)!;
   paint.setShader(sheet ? effect.makeShaderWithChildren(uniforms, [sheet.makeShaderOptions(kit.TileMode.Clamp, kit.TileMode.Clamp, kit.FilterMode.Linear, kit.MipmapMode.None)]) : effect.makeShader(uniforms));

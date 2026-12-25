@@ -31,10 +31,6 @@
       "kind": "export"
     },
     {
-      "name": "SIM_CELLS",
-      "kind": "export"
-    },
-    {
       "name": "SURGE_TIME",
       "kind": "export"
     },
@@ -115,10 +111,6 @@
       "kind": "export"
     },
     {
-      "name": "createSim",
-      "kind": "export"
-    },
-    {
       "name": "current",
       "kind": "export"
     },
@@ -148,6 +140,10 @@
     },
     {
       "name": "film",
+      "kind": "export"
+    },
+    {
+      "name": "fluid",
       "kind": "export"
     },
     {
@@ -231,10 +227,6 @@
       "kind": "export"
     },
     {
-      "name": "readSim",
-      "kind": "export"
-    },
-    {
       "name": "releaseInput",
       "kind": "export"
     },
@@ -268,10 +260,6 @@
     },
     {
       "name": "stepInput",
-      "kind": "export"
-    },
-    {
-      "name": "stepSim",
       "kind": "export"
     },
     {
@@ -316,6 +304,14 @@
     },
     {
       "name": "wake",
+      "kind": "export"
+    },
+    {
+      "name": "water",
+      "kind": "export"
+    },
+    {
+      "name": "wind",
       "kind": "export"
     }
   ]

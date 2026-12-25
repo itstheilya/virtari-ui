@@ -1,3 +1,4 @@
+import { water } from "../matter/water";
 import type { ShaderDefinition } from "../types";
 
 /**
@@ -20,7 +21,7 @@ export const pins: ShaderDefinition<"gap" | "size" | "rise" | "wave"> = {
   still: 6,
   grain: 0.05,
   input: ["pointer"],
-  sim: { kind: "water", reach: 62, depth: 34, speed: 260, tension: 0.5, fade: 1.1, thick: 500, level: 0.5 },
+  sim: water({ reach: 62, depth: 34, speed: 260, tension: 0.5, fade: 1.1, thick: 500, level: 0.5 }),
   source: `
 // How far out the pillar of this cell stands, 0 to 1.
 float pinsHeight(vec2 cell, float t, vec2 hand) {

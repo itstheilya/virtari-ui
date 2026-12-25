@@ -1,6 +1,6 @@
 import { cn, useComposedRefs, useDirection } from "@virtari-packages/utils";
 import {
-  SHADER_LIMITS, SIM_CELLS, createInput, createSim, densityFor, grainTile, inputUniforms, moveInput, paramsOf, placeInput, pressInput, readSim, releaseInput, scrollInput, stepInput, stepSim, strengthOf,
+  SHADER_LIMITS, createInput, densityFor, grainTile, inputUniforms, moveInput, paramsOf, placeInput, pressInput, releaseInput, scrollInput, stepInput, strengthOf,
   type ShaderDefinition, type ShaderPalette, type ShaderStrength, type Sim,
 } from "@virtari-packages/shaders-core";
 import { useEffect, useRef, type CSSProperties, type HTMLAttributes, type Ref } from "react";
@@ -144,9 +144,9 @@ export function Shader<P extends string = string>({
         const seconds = Math.max(passed, 8) / 1000;
         moving = stepInput(input, seconds);
         if (shader.sim && painter!.matter && width && height) {
-          sim ??= createSim(shader.sim.kind, width, height, SIM_CELLS[shader.sim.kind][touch.matches ? "phone" : "desktop"]);
-          if (stepSim(sim, input, seconds, shader.sim)) moving = true;
-          readSim(sim);
+          sim ??= shader.sim.create(width, height, shader.sim.cells[touch.matches ? "phone" : "desktop"]);
+          if (shader.sim.step(sim, input, seconds)) moving = true;
+          shader.sim.read(sim);
         }
       } else sim = null;
       if (!colors || !width || !height) return;

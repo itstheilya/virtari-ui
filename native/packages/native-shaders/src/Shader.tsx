@@ -1,6 +1,6 @@
 import { controlText, directionProps, useDirection, useEnvironment, useReducedMotion, useTheme } from "@virtari-packages/native-core";
 import {
-  SHADER_LIMITS, SIM_CELLS, createInput, createSim, grainTile, inputUniforms, moveInput, paramsOf, placeInput, pressInput, readSim, releaseInput, scrollInput, stepInput, stepSim, strengthOf,
+  SHADER_LIMITS, createInput, grainTile, inputUniforms, moveInput, paramsOf, placeInput, pressInput, releaseInput, scrollInput, stepInput, strengthOf,
   type ShaderDefinition, type ShaderInputKind, type ShaderStrength, type Sim,
 } from "@virtari-packages/native-shaders-core";
 import { withAlpha, type ViewRef } from "@virtari-packages/native-utils";
@@ -182,7 +182,7 @@ export function Shader<P extends string = string>({
   const flatSheet = useMemo(() => (matter ? sheetOf(1, 1, new Uint16Array([0, 0, 0, 0x3c00])) : null), [matter]);
   const sheet = useSharedValue<SkImage | null>(flatSheet), spent = useSharedValue<SkImage | null>(null);
   const cells = useSharedValue(0);
-  const most = matter ? SIM_CELLS[matter.kind][Platform.OS === "web" ? (phone() ? "phone" : "desktop") : "native"] : 0;
+  const most = matter ? matter.cells[Platform.OS === "web" ? (phone() ? "phone" : "desktop") : "native"] : 0;
   const moving = useSharedValue(false), awake = useSharedValue(false), stamp = useSharedValue(0), taken = useSharedValue(0);
   const own = useShaderTouch(), feed = (touch ?? own).feed;
   const specs = useMemo(() => specsOf(shader), [shader]);
@@ -288,9 +288,9 @@ export function Shader<P extends string = string>({
       if (matter && set.steady.u_size[0]! > 0) {
         const size = set.steady.u_size;
         let grid = sim.value;
-        if (!grid || grid.box !== size) sim.value = grid = Object.assign(createSim(matter.kind, size[0]!, size[1]!, cells.value || most), { box: size, steps: 0, cost: 0 });
+        if (!grid || grid.box !== size) sim.value = grid = Object.assign(matter.create(size[0]!, size[1]!, cells.value || most), { box: size, steps: 0, cost: 0 });
         const before = performance.now();
-        if (stepSim(grid, state, seconds, matter)) still = false;
+        if (matter.step(grid, state, seconds)) still = false;
         /* A slow phone shows it in the first steps, when the matter has hardly moved. Then a coarser grid takes over. */
         grid.steps!++;
         if (grid.steps! > 2 && grid.steps! < 9) grid.cost! += performance.now() - before;
@@ -301,7 +301,7 @@ export function Shader<P extends string = string>({
         // The canvas may still be drawing the last one, so the one before it goes.
         spent.value?.dispose();
         spent.value = sheet.value === flatSheet ? null : sheet.value;
-        sheet.value = sheetOf(grid.columns, grid.rows, readSim(grid));
+        sheet.value = sheetOf(grid.columns, grid.rows, matter.read(grid));
       }
       moving.value = !still;
       feel.value = Object.assign({ u_pointer: state.place }, inputUniforms(state, kinds));

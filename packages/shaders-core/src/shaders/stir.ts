@@ -1,3 +1,4 @@
+import { fluid } from "../matter/fluid";
 import type { ShaderDefinition } from "../types";
 
 /**
@@ -19,7 +20,7 @@ export const stir: ShaderDefinition<"ink" | "layers"> = {
   still: 14,
   grain: 0.06,
   input: ["pointer"],
-  sim: { kind: "fluid", reach: 30, depth: 260, speed: 0, tension: 9, fade: 1.4, thick: 0, level: 0.2 },
+  sim: fluid({ reach: 30, depth: 260, speed: 0, tension: 9, fade: 1.4, thick: 0, level: 0.2 }),
   source: `
 vec4 shade(vec2 uv, vec2 p, vec2 px, float t) {
   t *= 0.02;
