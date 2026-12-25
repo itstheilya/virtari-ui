@@ -1,0 +1,22 @@
+name: WebKit crash hunt
+on:
+  push:
+    branches: [claude/webkit-crash-hunt]
+permissions:
+  contents: read
+jobs:
+  hunt:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v6
+      - uses: pnpm/action-setup@b906affcce14559ad1aafd4ab0e942779e9f58b1
+        with: { version: 10 }
+      - uses: actions/setup-node@v6
+        with: { node-version: 24, cache: pnpm }
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm run build && pnpm --filter @virtari-packages/docs exec vite build -c vite.lab.config.ts
+      - run: |
+          mkdir -p "$RUNNER_TEMP/browser" && cd "$RUNNER_TEMP/browser"
+          npm init -y > /dev/null && npm install playwright@1.61.1 postcss@8 && npx playwright install --with-deps webkit
+          cp "$GITHUB_WORKSPACE/scripts/hunt.mjs" . && timeout 600 node hunt.mjs "$GITHUB_WORKSPACE/apps/docs/dist-lab"
