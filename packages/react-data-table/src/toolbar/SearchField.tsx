@@ -1,9 +1,9 @@
 import { useEffect, useRef, useState } from "react";
 import type { InputHTMLAttributes, ReactNode } from "react";
-import { Input } from "@virtari-packages/react-input";
+import { InputField, InputIcon } from "@virtari-packages/react-input";
 import type { InputSize } from "@virtari-packages/react-input";
 import { cn } from "@virtari-packages/utils";
-import { IconSearch, IconX } from "@virtari-packages/react-icons";
+import { IconSearch } from "@virtari-packages/react-icons";
 
 import { useDataTableContext } from "../DataTableContext";
 
@@ -34,6 +34,7 @@ export function DataTableSearchField({
   wrapperClassName,
   placeholder = "Search",
   "aria-label": ariaLabel = "Search table",
+  style,
   ...props
 }: DataTableSearchFieldProps) {
   const { table } = useDataTableContext();
@@ -64,33 +65,21 @@ export function DataTableSearchField({
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [local, debounceMs]);
 
-  const clear = () => setLocal("");
-
   return (
-    <div className={cn("vds-data-table-search-field", wrapperClassName)}>
-      <span className="vds-data-table-search-field-icon" aria-hidden="true">
-        {icon ?? <IconSearch size={14} stroke={1.75} focusable={false} />}
-      </span>
-      <Input
-        inputSize={inputSize}
-        type="search"
-        value={local}
-        onChange={(event) => setLocal(event.target.value)}
-        placeholder={placeholder}
-        aria-label={ariaLabel}
-        className={cn("vds-data-table-search-field-input", className)}
-        {...props}
-      />
-      {clearable && local.length > 0 && (
-        <button
-          type="button"
-          className="vds-data-table-search-field-clear"
-          aria-label="Clear search"
-          onClick={clear}
-        >
-          <IconX size={12} stroke={1.9} aria-hidden focusable={false} />
-        </button>
-      )}
-    </div>
+    <InputField
+      {...props}
+      className={cn("vds-data-table-search-field", wrapperClassName)}
+      inputClassName={className}
+      inputStyle={style}
+      size={inputSize}
+      type="search"
+      value={local}
+      onChange={(event) => setLocal(event.target.value)}
+      placeholder={placeholder}
+      aria-label={ariaLabel}
+      leftSection={<InputIcon side="start">{icon ?? <IconSearch stroke={1.75} focusable={false} />}</InputIcon>}
+      clearable={clearable}
+      clearLabel="Clear search"
+    />
   );
 }

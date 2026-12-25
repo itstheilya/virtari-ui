@@ -57,9 +57,10 @@ jobs:
       - name: Verify documentation
         run: pnpm --filter @virtari-packages/docs exec tsc --noEmit && pnpm --filter @virtari-packages/docs exec vite build
 
-      - name: Measure corners, popups and rows in a browser
+      - name: Measure corners, popups, rows and field icons in a browser
         run: |
           mkdir -p "$RUNNER_TEMP/browser" && cd "$RUNNER_TEMP/browser"
           npm init -y > /dev/null && npm install playwright@1.61.1 && npx playwright install --with-deps chromium
           node "$GITHUB_WORKSPACE/scripts/check-round-corners.mjs" "$GITHUB_WORKSPACE/apps/docs/dist"
           node "$GITHUB_WORKSPACE/scripts/check-popup-layout.mjs" "$GITHUB_WORKSPACE/apps/docs/dist"
+          node "$GITHUB_WORKSPACE/scripts/check-field-icons.mjs" "$GITHUB_WORKSPACE/apps/docs/dist"
