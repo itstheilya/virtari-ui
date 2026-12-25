@@ -36,7 +36,7 @@ Virtari installs as source you own. After setup the components live in your repo
 ## Connect the tools
 
 - **Check.** `npx virtari check` reads the application code and fails on anything that breaks the design rules. Add it to the project's test or lint script and to CI, so it runs without anyone remembering.
-- **Skills.** `npx virtari skills list` shows what is installed; `npx virtari skills sync` refreshes them after an upgrade. `--area react`, `--area react-native` or `--area design-file` limits either command to one area.
+- **Skills.** `init` installs the skills the project needs and `add` brings the skill of each item it installs. `npx virtari skills list` shows every skill the CLI carries; `npx virtari skills sync` refreshes the installed ones after an upgrade. `--area react`, `--area react-native` or `--area design-file` names every skill of one area.
 - **MCP server.** In a checkout of the Virtari repository run `pnpm install`, `pnpm ai:build` and `pnpm mcp:build`, then register `apps/mcp/dist/server.mjs` with the coding agent as a local stdio server:
 
   ```json

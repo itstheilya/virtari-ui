@@ -116,12 +116,12 @@ The provider follows the device, or takes `dir="rtl"`. Layout mirrors by itself 
 ## AI tools
 
 ```sh
-npx virtari skills add --area react-native
+npx virtari skills add
 npx virtari add virtari-ai
 cat src/virtari/ai/AGENTS.md >> AGENTS.md
 ```
 
-The skills come with the CLI and land in `.agents/skills`. Start with `virtari-react-native`; there is one per component as `virtari-native-<name>`, one per foundation as `virtari-foundation-native-<name>`. The `virtari-ai` item adds the design-rule checker, `src/virtari/ai/virtari-native-check.mjs`, and the project contract for React Native. Claude Code reads `CLAUDE.md`: copy `src/virtari/ai/CLAUDE.md` to the root, or add `@AGENTS.md` to the one you have. Optional: merge `src/virtari/ai/claude-settings.json` into `.claude/settings.json`, and the check runs after every edit.
+The skills come with the CLI and land in `.agents/skills`: the area and foundation skills, and the skill of each component as it is installed. `npx virtari skills add --area react-native` installs every native skill at once. Start with `virtari-react-native`; there is one per component as `virtari-native-<name>`, one per foundation as `virtari-foundation-native-<name>`. The `virtari-ai` item adds the design-rule checker, `src/virtari/ai/virtari-native-check.mjs`, and the project contract for React Native. Claude Code reads `CLAUDE.md`: copy `src/virtari/ai/CLAUDE.md` to the root, or add `@AGENTS.md` to the one you have. Optional: merge `src/virtari/ai/claude-settings.json` into `.claude/settings.json`, and the check runs after every edit.
 
 Run the check yourself and in CI:
 

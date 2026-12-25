@@ -8,6 +8,7 @@ From the repository root:
 
 ```sh
 pnpm install
+pnpm build
 pnpm ai:build
 pnpm mcp:build
 pnpm mcp:test

@@ -157,7 +157,9 @@ test("skills add installs the portable bundle and project-wide Virtari contract"
 
   const skills = await readdir(path.join(cwd, ".agents/skills"));
   assert.ok(skills.includes("virtari-design-system"));
-  assert.ok(skills.includes("virtari-react-layout"));
+  assert.ok(skills.includes("virtari-foundation-design-rules"));
+  // Package skills follow installed items, and this project has none.
+  assert.ok(!skills.includes("virtari-react-layout"));
   const router = await readFile(path.join(cwd, ".agents/skills/virtari-design-system/SKILL.md"), "utf8");
   const contract = await readFile(path.join(cwd, "AGENTS.md"), "utf8");
   assert.match(router, /Discover before implementation/);
@@ -208,4 +210,132 @@ test("init --surface installs the named modes and refuses an unknown one", async
   await writeFile(path.join(cwd, "src/page.html"), '<html data-surface-style="glass"></html>\n');
   const check = spawnSync(process.execPath, [cli, "check", "src/page.html"], { cwd, encoding: "utf8" });
   assert.match(check.stdout + check.stderr, /VDS025[\s\S]*Installed: liquid-glass, tonal/);
+});
+
+const skillIndex = JSON.parse(await readFile(path.join(repositoryRoot, "ai/skills/index.json"), "utf8"));
+const installedSkillNames = async (cwd, directory = ".agents/skills") => (await readdir(path.join(cwd, directory))).sort();
+
+async function filesBelow(directory) {
+  const entries = await readdir(directory, { withFileTypes: true });
+  return (await Promise.all(entries.map((entry) => entry.isDirectory() ? filesBelow(path.join(directory, entry.name)) : [path.join(directory, entry.name)]))).flat();
+}
+
+test("init installs the skills a project needs, and every link in them resolves", async (t) => {
+  const cwd = await fixture(t);
+  run(cwd, ["init", "--registry", registry, "--no-install"]);
+  const names = await installedSkillNames(cwd);
+  const expected = skillIndex.filter((skill) => skill.kind !== "package" && skill.area !== "react-native").map((skill) => skill.name);
+  for (const name of expected) assert.ok(names.includes(name), name);
+  // The base brings the tokens and the core, so their skills come with it. No component does.
+  assert.deepEqual(names.filter((name) => !expected.includes(name)), ["virtari-cli", "virtari-core", "virtari-tokens"]);
+
+  const files = await filesBelow(path.join(cwd, ".agents/skills"));
+  let bytes = 0;
+  for (const file of files) {
+    const text = await readFile(file, "utf8");
+    bytes += Buffer.byteLength(text);
+    if (!file.endsWith(".md")) continue;
+    for (const [, target] of text.replace(/^(`{3,})[^\n]*\n[\s\S]*?^\1\s*$/gm, "").matchAll(/\[[^\]]*\]\(([^)]+)\)/g)) {
+      if (/^(https?:|mailto:|#)/.test(target)) continue;
+      assert.ok(existsSync(path.resolve(path.dirname(file), target.split("#")[0])), `${path.relative(cwd, file)}: ${target}`);
+    }
+  }
+  assert.ok(bytes < 1_200_000, `a plain init installed ${bytes} bytes of skills`);
+});
+
+test("add installs the skills of its items and leaves an edited skill alone", async (t) => {
+  const cwd = await fixture(t);
+  run(cwd, ["init", "--registry", registry, "--no-install"]);
+  const router = path.join(cwd, ".agents/skills/virtari-design-system/SKILL.md");
+  await writeFile(router, `${await readFile(router, "utf8")}\nMy note.\n`);
+
+  const added = run(cwd, ["add", "button", "--no-install"]);
+  assert.match(added.stdout, /AI skills for these items/);
+  assert.match(added.stdout, /1 skill files differ from this release/);
+  assert.match(await readFile(router, "utf8"), /My note\.\n$/);
+  const names = await installedSkillNames(cwd);
+  for (const name of ["virtari-react-button", "virtari-primitives", "virtari-utils"]) assert.ok(names.includes(name), name);
+  assert.ok(!names.includes("virtari-react-dialog"));
+
+  // Linked documents are found from the package skill, in the skill that owns them.
+  const design = await readFile(path.join(cwd, ".agents/skills/virtari-react-button/references/design.md"), "utf8");
+  const links = [...design.matchAll(/\]\(([^)]+)\)/g)].map((match) => match[1]);
+  assert.ok(links.length >= 5);
+  for (const link of links) assert.ok(existsSync(path.resolve(cwd, ".agents/skills/virtari-react-button/references", link)), link);
+  assert.deepEqual((await readdir(path.join(cwd, ".agents/skills/virtari-react-button/references"))).filter((name) => /color-system|design-language/.test(name)), []);
+
+  // skills add with no name covers the same set, and a second add changes nothing.
+  assert.match(run(cwd, ["skills", "add", "--dry-run"], 1).stderr, /virtari-design-system[\\/]SKILL\.md[\s\S]*skills sync/);
+  assert.match(run(cwd, ["skills", "add", "--dry-run", "--overwrite"]).stdout, new RegExp(`Would install ${names.length} AI skills .*\\(1 files`));
+  assert.doesNotMatch(run(cwd, ["add", "button", "--no-install"]).stdout, /AI skills for these items in .* \([1-9]/);
+});
+
+test("add installs no skill when the project turned skills off or predates them", async (t) => {
+  const off = await fixture(t);
+  run(off, ["init", "--registry", registry, "--no-install", "--no-skills"]);
+  assert.doesNotMatch(run(off, ["add", "button", "--no-install"]).stdout, /AI skills/);
+  assert.equal(existsSync(path.join(off, ".agents")), false);
+
+  const older = await fixture(t);
+  await writeFile(path.join(older, "virtari.json"), JSON.stringify({ target: "src/virtari", registry, install: true }));
+  run(older, ["add", "button", "--no-install"]);
+  assert.equal(existsSync(path.join(older, ".agents")), false);
+  assert.equal(existsSync(path.join(older, "AGENTS.md")), false);
+});
+
+test("a named skill brings the skill that owns its linked documents, and nothing else", async (t) => {
+  const cwd = await fixture(t);
+  run(cwd, ["skills", "add", "virtari-react-dialog"]);
+  assert.deepEqual(await installedSkillNames(cwd), ["virtari-design-system", "virtari-react-dialog"]);
+  for (const skill of skillIndex.filter((entry) => entry.kind === "package")) {
+    assert.ok(skill.packageId, skill.name);
+    assert.ok(skill.requires?.length, skill.name);
+  }
+});
+
+test("skills sync refreshes what is installed and clears the copies of an older layout", async (t) => {
+  const cwd = await fixture(t);
+  run(cwd, ["skills", "add", "virtari-react-button", "virtari-foundation-colors"]);
+  const before = await installedSkillNames(cwd);
+  // An older CLI copied every shared document into each package skill.
+  const skill = path.join(cwd, ".agents/skills/virtari-react-button");
+  await writeFile(path.join(skill, "SKILL.md"), "older release\n");
+  await writeFile(path.join(skill, "references/design.md"), "- [color-system.md](color-system.md)\n");
+  await writeFile(path.join(skill, "references/color-system.md"), "an older copy\n");
+  await writeFile(path.join(skill, "references/notes.md"), "mine\n");
+
+  const synced = run(cwd, ["skills", "sync"]);
+  assert.match(synced.stdout, /Removed 1 copies of shared documents/);
+  assert.deepEqual(await installedSkillNames(cwd), before);
+  assert.match(await readFile(path.join(skill, "SKILL.md"), "utf8"), /^---\nname: virtari-react-button\n/);
+  assert.equal(existsSync(path.join(skill, "references/color-system.md")), false);
+  assert.equal(await readFile(path.join(skill, "references/notes.md"), "utf8"), "mine\n");
+  assert.ok(existsSync(path.join(cwd, ".agents/skills/virtari-design-system/references/color-system.md")));
+});
+
+test("every registry item maps to the skill of its package, on the web and in React Native", async (t) => {
+  const packageSkills = (area) => skillIndex.filter((skill) => skill.kind === "package" && skill.area === area).map((skill) => skill.name);
+  const web = await fixture(t);
+  run(web, ["init", "--registry", registry, "--no-install"]);
+  const webItems = JSON.parse(await readFile(registry, "utf8")).items.map((item) => item.name);
+  run(web, ["add", ...webItems, "--no-install"]);
+  assert.deepEqual((await installedSkillNames(web)).filter((name) => packageSkills("react").includes(name)), packageSkills("react"));
+  for (const [item, skill] of [["button", "virtari-react-button"], ["primitive-slot", "virtari-primitives"], ["surface-glass", "virtari-surface-glass"], ["virtari-utilities", "virtari-utilities"], ["charts", "virtari-react-charts"]]) {
+    const single = await fixture(t);
+    await writeFile(path.join(single, "virtari.json"), JSON.stringify({ target: "src/virtari", registry, install: true, skills: { install: true } }));
+    run(single, ["add", item, "--no-install"]);
+    assert.ok((await installedSkillNames(single)).includes(skill), `${item} -> ${skill}`);
+  }
+
+  const nativeRegistry = path.join(repositoryRoot, "native/registry.json");
+  if (!existsSync(nativeRegistry)) return;
+  const native = await fixture(t);
+  await writeFile(path.join(native, "package.json"), '{"name":"fixture","private":true,"dependencies":{"react-native":"*"}}\n');
+  run(native, ["init", "--registry", nativeRegistry, "--no-install"]);
+  const nativeItems = JSON.parse(await readFile(nativeRegistry, "utf8")).items.map((item) => item.name);
+  run(native, ["add", ...nativeItems.filter((name) => name !== "virtari-all"), "--no-install"]);
+  const installed = await installedSkillNames(native);
+  assert.deepEqual(installed.filter((name) => packageSkills("react-native").includes(name)), packageSkills("react-native"));
+  assert.ok(installed.includes("virtari-react-native") && installed.includes("virtari-foundation-native-design-rules"));
+  assert.ok(!installed.includes("virtari-react-button"));
 });
