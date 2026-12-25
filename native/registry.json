@@ -451,6 +451,249 @@
       ]
     },
     {
+      "name": "charts",
+      "type": "registry:ui",
+      "title": "Charts",
+      "description": "Nineteen charts drawn with Skia: lines, bars, shares, flows, grids and live data, with the same props and look as the web pack.",
+      "registryDependencies": [
+        "@virtari-native/button",
+        "@virtari-native/icons",
+        "@virtari-native/text",
+        "@virtari-native/virtari-charts-core",
+        "@virtari-native/virtari-core",
+        "@virtari-native/virtari-license",
+        "@virtari-native/virtari-primitives",
+        "@virtari-native/virtari-utils"
+      ],
+      "dependencies": [
+        "@tabler/icons-react-native@^3.62.0",
+        "d3-hierarchy@^3.1.2",
+        "d3-sankey@^0.12.3",
+        "react-native-gesture-handler@~3.3.0",
+        "react-native-reanimated@4.7.1",
+        "react-native-skia@2.15.7",
+        "react-native-worklets@0.13.3",
+        "victory-native@45.0.0"
+      ],
+      "docs": "Import from \"./src/virtari/components/charts\". The source is yours to edit.",
+      "author": "Virtari",
+      "files": [
+        {
+          "path": "registry/virtari/charts/AreaChart.tsx",
+          "type": "registry:file",
+          "target": "~/src/virtari/components/charts/AreaChart.tsx"
+        },
+        {
+          "path": "registry/virtari/charts/BarChart.tsx",
+          "type": "registry:file",
+          "target": "~/src/virtari/components/charts/BarChart.tsx"
+        },
+        {
+          "path": "registry/virtari/charts/CandlestickChart.tsx",
+          "type": "registry:file",
+          "target": "~/src/virtari/components/charts/CandlestickChart.tsx"
+        },
+        {
+          "path": "registry/virtari/charts/CartesianPlot.tsx",
+          "type": "registry:file",
+          "target": "~/src/virtari/components/charts/CartesianPlot.tsx"
+        },
+        {
+          "path": "registry/virtari/charts/CenterValue.tsx",
+          "type": "registry:file",
+          "target": "~/src/virtari/components/charts/CenterValue.tsx"
+        },
+        {
+          "path": "registry/virtari/charts/ChartCard.tsx",
+          "type": "registry:file",
+          "target": "~/src/virtari/components/charts/ChartCard.tsx"
+        },
+        {
+          "path": "registry/virtari/charts/ChartFrame.tsx",
+          "type": "registry:file",
+          "target": "~/src/virtari/components/charts/ChartFrame.tsx"
+        },
+        {
+          "path": "registry/virtari/charts/ChartTooltip.tsx",
+          "type": "registry:file",
+          "target": "~/src/virtari/components/charts/ChartTooltip.tsx"
+        },
+        {
+          "path": "registry/virtari/charts/ChartValue.tsx",
+          "type": "registry:file",
+          "target": "~/src/virtari/components/charts/ChartValue.tsx"
+        },
+        {
+          "path": "registry/virtari/charts/Charts.tokens.ts",
+          "type": "registry:file",
+          "target": "~/src/virtari/components/charts/Charts.tokens.ts"
+        },
+        {
+          "path": "registry/virtari/charts/DonutChart.tsx",
+          "type": "registry:file",
+          "target": "~/src/virtari/components/charts/DonutChart.tsx"
+        },
+        {
+          "path": "registry/virtari/charts/FunnelChart.tsx",
+          "type": "registry:file",
+          "target": "~/src/virtari/components/charts/FunnelChart.tsx"
+        },
+        {
+          "path": "registry/virtari/charts/GaugeChart.tsx",
+          "type": "registry:file",
+          "target": "~/src/virtari/components/charts/GaugeChart.tsx"
+        },
+        {
+          "path": "registry/virtari/charts/HeatmapChart.tsx",
+          "type": "registry:file",
+          "target": "~/src/virtari/components/charts/HeatmapChart.tsx"
+        },
+        {
+          "path": "registry/virtari/charts/LineChart.tsx",
+          "type": "registry:file",
+          "target": "~/src/virtari/components/charts/LineChart.tsx"
+        },
+        {
+          "path": "registry/virtari/charts/LiveChart.tsx",
+          "type": "registry:file",
+          "target": "~/src/virtari/components/charts/LiveChart.tsx"
+        },
+        {
+          "path": "registry/virtari/charts/MarkPlot.tsx",
+          "type": "registry:file",
+          "target": "~/src/virtari/components/charts/MarkPlot.tsx"
+        },
+        {
+          "path": "registry/virtari/charts/RadarChart.tsx",
+          "type": "registry:file",
+          "target": "~/src/virtari/components/charts/RadarChart.tsx"
+        },
+        {
+          "path": "registry/virtari/charts/RangeChart.tsx",
+          "type": "registry:file",
+          "target": "~/src/virtari/components/charts/RangeChart.tsx"
+        },
+        {
+          "path": "registry/virtari/charts/RankChart.tsx",
+          "type": "registry:file",
+          "target": "~/src/virtari/components/charts/RankChart.tsx"
+        },
+        {
+          "path": "registry/virtari/charts/RingChart.tsx",
+          "type": "registry:file",
+          "target": "~/src/virtari/components/charts/RingChart.tsx"
+        },
+        {
+          "path": "registry/virtari/charts/SankeyChart.tsx",
+          "type": "registry:file",
+          "target": "~/src/virtari/components/charts/SankeyChart.tsx"
+        },
+        {
+          "path": "registry/virtari/charts/ScatterChart.tsx",
+          "type": "registry:file",
+          "target": "~/src/virtari/components/charts/ScatterChart.tsx"
+        },
+        {
+          "path": "registry/virtari/charts/Sparkline.tsx",
+          "type": "registry:file",
+          "target": "~/src/virtari/components/charts/Sparkline.tsx"
+        },
+        {
+          "path": "registry/virtari/charts/StatusChart.tsx",
+          "type": "registry:file",
+          "target": "~/src/virtari/components/charts/StatusChart.tsx"
+        },
+        {
+          "path": "registry/virtari/charts/TreemapChart.tsx",
+          "type": "registry:file",
+          "target": "~/src/virtari/components/charts/TreemapChart.tsx"
+        },
+        {
+          "path": "registry/virtari/charts/WaterfallChart.tsx",
+          "type": "registry:file",
+          "target": "~/src/virtari/components/charts/WaterfallChart.tsx"
+        },
+        {
+          "path": "registry/virtari/charts/color.ts",
+          "type": "registry:file",
+          "target": "~/src/virtari/components/charts/color.ts"
+        },
+        {
+          "path": "registry/virtari/charts/context.ts",
+          "type": "registry:file",
+          "target": "~/src/virtari/components/charts/context.ts"
+        },
+        {
+          "path": "registry/virtari/charts/index.ts",
+          "type": "registry:file",
+          "target": "~/src/virtari/components/charts/index.ts"
+        },
+        {
+          "path": "registry/virtari/charts/marks.tsx",
+          "type": "registry:file",
+          "target": "~/src/virtari/components/charts/marks.tsx"
+        },
+        {
+          "path": "registry/virtari/charts/motion.ts",
+          "type": "registry:file",
+          "target": "~/src/virtari/components/charts/motion.ts"
+        },
+        {
+          "path": "registry/virtari/charts/shapes.ts",
+          "type": "registry:file",
+          "target": "~/src/virtari/components/charts/shapes.ts"
+        },
+        {
+          "path": "registry/virtari/charts/ticks.ts",
+          "type": "registry:file",
+          "target": "~/src/virtari/components/charts/ticks.ts"
+        }
+      ]
+    },
+    {
+      "name": "virtari-charts-core",
+      "type": "registry:lib",
+      "title": "Charts Core",
+      "description": "Chart types, number formats, springs, mark sizes and path geometry, the same as on the web.",
+      "docs": "Import from \"./src/virtari/lib/charts-core\". The source is yours to edit.",
+      "author": "Virtari",
+      "files": [
+        {
+          "path": "registry/virtari/virtari-charts-core/describe.ts",
+          "type": "registry:file",
+          "target": "~/src/virtari/lib/charts-core/describe.ts"
+        },
+        {
+          "path": "registry/virtari/virtari-charts-core/format.ts",
+          "type": "registry:file",
+          "target": "~/src/virtari/lib/charts-core/format.ts"
+        },
+        {
+          "path": "registry/virtari/virtari-charts-core/geometry.ts",
+          "type": "registry:file",
+          "target": "~/src/virtari/lib/charts-core/geometry.ts"
+        },
+        {
+          "path": "registry/virtari/virtari-charts-core/index.ts",
+          "type": "registry:file",
+          "target": "~/src/virtari/lib/charts-core/index.ts"
+        },
+        {
+          "path": "registry/virtari/virtari-charts-core/motion.ts",
+          "type": "registry:file",
+          "target": "~/src/virtari/lib/charts-core/motion.ts"
+        },
+        {
+          "path": "registry/virtari/virtari-charts-core/types.ts",
+          "type": "registry:file",
+          "target": "~/src/virtari/lib/charts-core/types.ts"
+        }
+      ],
+      "registryDependencies": [
+        "@virtari-native/virtari-license"
+      ]
+    },
+    {
       "name": "checkbox",
       "type": "registry:ui",
       "title": "Checkbox",
@@ -3546,6 +3789,7 @@
         "@virtari-native/button-group",
         "@virtari-native/card",
         "@virtari-native/carousel",
+        "@virtari-native/charts",
         "@virtari-native/checkbox",
         "@virtari-native/chip",
         "@virtari-native/code",
@@ -3601,6 +3845,7 @@
         "@virtari-native/tooltip",
         "@virtari-native/tree-view",
         "@virtari-native/virtari-base",
+        "@virtari-native/virtari-charts-core",
         "@virtari-native/virtari-color-engine",
         "@virtari-native/virtari-core",
         "@virtari-native/virtari-license",

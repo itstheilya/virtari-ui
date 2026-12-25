@@ -14,6 +14,7 @@ export const pages: Record<string, ComponentType | undefined> = {
   ButtonGroup: lazy(() => import("./ButtonGroupPage").then((page) => ({ default: page.ButtonGroupPage }))),
   Card: lazy(() => import("./CardPage").then((page) => ({ default: page.CardPage }))),
   Carousel: lazy(() => import("./CarouselPage").then((page) => ({ default: page.CarouselPage }))),
+  Charts: lazy(() => import("./ChartsPage").then((page) => ({ default: page.ChartsPage }))),
   Checkbox: lazy(() => import("./CheckboxPage").then((page) => ({ default: page.CheckboxPage }))),
   Chip: lazy(() => import("./ChipPage").then((page) => ({ default: page.ChipPage }))),
   Code: lazy(() => import("./CodePage").then((page) => ({ default: page.CodePage }))),

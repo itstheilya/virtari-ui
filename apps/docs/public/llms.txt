@@ -96,6 +96,8 @@ Repository-generated reference for the current Virtari packages. Read individual
 - [@virtari-packages/native-button-group](/ai/skills/virtari-native-button-group/SKILL.md): Related buttons in a row or column, separate or joined into one bar.
 - [@virtari-packages/native-card](/ai/skills/virtari-native-card/SKILL.md): Surface for one group of content, with header, content and footer sections and concentric nested corners.
 - [@virtari-packages/native-carousel](/ai/skills/virtari-native-carousel/SKILL.md): Slides that follow the finger and land on a spring, with dots, buttons, looping and autoplay that can be paused.
+- [@virtari-packages/native-charts](/ai/skills/virtari-native-charts/SKILL.md): Nineteen charts drawn with Skia: lines, bars, shares, flows, grids and live data, with the same props and look as the web pack.
+- [@virtari-packages/native-charts-core](/ai/skills/virtari-native-charts-core/SKILL.md): Chart types, number formats, springs, mark sizes and path geometry, the same as on the web.
 - [@virtari-packages/native-checkbox](/ai/skills/virtari-native-checkbox/SKILL.md): Independent choices as bare boxes, labeled rows, cards and pills.
 - [@virtari-packages/native-chip](/ai/skills/virtari-native-chip/SKILL.md): Compact label for a person, filter or selection, with icon, label and remove parts.
 - [@virtari-packages/native-code](/ai/skills/virtari-native-code/SKILL.md): Inline code, read-only code blocks and a code editor built on a text input, highlighted by a small built-in tokenizer.

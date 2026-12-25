@@ -9,6 +9,8 @@ description: Use when adding a chart, graph, sparkline, stat with a trend or any
 
 - `virtari-charts-core` (web): Chart types, number formats, springs, mark sizes and path geometry shared by the web and React Native charts, without DOM or React.
 - `virtari-react-charts` (react): Draw 19 animated, accessible chart types on Recharts with one shared legend, tooltip, headline card, table view and color order.
+- `virtari-native-charts` (react-native): Nineteen charts drawn with Skia: lines, bars, shares, flows, grids and live data, with the same props and look as the web pack.
+- `virtari-native-charts-core` (react-native): Chart types, number formats, springs, mark sizes and path geometry, the same as on the web.
 
 Read the package skill before writing chart code. Do not bring a second chart library into an application that has the Virtari one, and do not draw a chart from raw SVG when a chart component exists for it.
 

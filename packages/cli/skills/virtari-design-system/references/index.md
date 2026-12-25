@@ -111,6 +111,8 @@ These paths are relative to the installed skill bundle root. Load the focused sk
 - `virtari-native-button-group/SKILL.md` — Related buttons in a row or column, separate or joined into one bar.
 - `virtari-native-card/SKILL.md` — Surface for one group of content, with header, content and footer sections and concentric nested corners.
 - `virtari-native-carousel/SKILL.md` — Slides that follow the finger and land on a spring, with dots, buttons, looping and autoplay that can be paused.
+- `virtari-native-charts/SKILL.md` — Nineteen charts drawn with Skia: lines, bars, shares, flows, grids and live data, with the same props and look as the web pack.
+- `virtari-native-charts-core/SKILL.md` — Chart types, number formats, springs, mark sizes and path geometry, the same as on the web.
 - `virtari-native-checkbox/SKILL.md` — Independent choices as bare boxes, labeled rows, cards and pills.
 - `virtari-native-chip/SKILL.md` — Compact label for a person, filter or selection, with icon, label and remove parts.
 - `virtari-native-code/SKILL.md` — Inline code, read-only code blocks and a code editor built on a text input, highlighted by a small built-in tokenizer.

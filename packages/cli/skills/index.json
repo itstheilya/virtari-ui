@@ -252,6 +252,18 @@
     "description": "Use when building, reviewing, or troubleshooting @virtari-packages/native-carousel in a React Native or Expo app. Slides that follow the finger and land on a spring, with dots, buttons, looping and autoplay that can be paused."
   },
   {
+    "name": "virtari-native-charts",
+    "area": "react-native",
+    "kind": "package",
+    "description": "Use when building, reviewing, or troubleshooting @virtari-packages/native-charts in a React Native or Expo app. Nineteen charts drawn with Skia: lines, bars, shares, flows, grids and live data, with the same props and look as the web pack."
+  },
+  {
+    "name": "virtari-native-charts-core",
+    "area": "react-native",
+    "kind": "package",
+    "description": "Use when building, reviewing, or troubleshooting @virtari-packages/native-charts-core in a React Native or Expo app. Chart types, number formats, springs, mark sizes and path geometry, the same as on the web."
+  },
+  {
     "name": "virtari-native-checkbox",
     "area": "react-native",
     "kind": "package",
