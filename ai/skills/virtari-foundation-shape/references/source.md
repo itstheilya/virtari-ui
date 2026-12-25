@@ -601,6 +601,50 @@ Overlapping components always come from taking a box out of the layout or from s
 7. Text is never positioned over an image or another surface without a scrim.
 8. Every screen is checked at 375px. Nothing scrolls sideways except a table inside `ScrollArea`.
 
+## One level of selection
+
+A row of tabs, segments or pills says: choose one, and what is below changes. Two such rows on top of each other ask the reader to work out which row rules which, and the second row looks like the answer to the first. **Never stack two tab-like selectors**: not `Tabs` on `Tabs`, not a `SegmentedControl` under `TabsList`, not a row of pill buttons or chips under either, and not a bar of tabs on a phone screen that already has a mode switch above it.
+
+When the content really has two levels, keep one selector and show the other level in one of these ways:
+
+| The second level | Show it as |
+| --- | --- |
+| Two to six small things | all of them together, in a `Grid`. Nothing to choose, nothing hidden. |
+| Parts of one topic that are read one after another | headings on one page, with a list of contents beside it |
+| Five or more destinations | a vertical list beside the panel: `Nav`, or `Tabs orientation="vertical"` |
+| A setting of the panel, such as a period or a view | a `Select` or `DropdownMenu` at the end of the panel's header |
+| Steps in an order | a `Stepper` |
+| The main parts of an app on a phone | `BottomNav` at the bottom, and no tab row for the same choice at the top |
+
+```tsx
+// Wrong: the second row changes with the first, and four of five components are hidden
+<Stack>
+  <SegmentedControl aria-label="Gesture">…</SegmentedControl>
+  <SegmentedControl aria-label="Component">…</SegmentedControl>
+  <Preview id={component} />
+</Stack>
+
+// Right: one choice, and everything it leads to is in view
+<Stack>
+  <SegmentedControl aria-label="Gesture">…</SegmentedControl>
+  <Grid minItemWidth="var(--vds-surface-width-xs)">
+    {components.map((id) => <Preview key={id} id={id} />)}
+  </Grid>
+</Stack>
+```
+
+Two independent settings side by side in one `Cluster`, such as a period and a chart type, are not stacked. If they wrap under each other on a phone, one of them becomes a `Select`.
+
+## The marker of the current item
+
+A bar with a line along its bottom edge has one line, not two. When the current item is marked with a line, that marker **lies on the bar's bottom line and is one with it**: same edge, no gap, and the bar's line does not show through under it. A line that floats in the middle of the bar, under the text, is wrong.
+
+1. The item is as high as the bar. Then its bottom edge is the bar's bottom edge, and the marker needs no measured offset.
+2. `Header` with `Nav variant="underline"`, `"reveal"` or `"tab"` in a section, and `TabsList variant="underline"`, do this by themselves. Do not add padding, a margin or a fixed height around them.
+3. A bar without a bottom line, such as a floating capsule, marks with a fill (`variant="pill"`) or with the text color, never with a line that has nothing to lie on.
+4. The marker is 2px, in `--vds-color-primary-solid`. Selection is also carried by the text color and by `aria-current` or `aria-selected`.
+5. In a column the same holds for the line at the side: the marker lies on the divider between the list and the panel.
+
 ## Error pages
 
 An error page is a full-height section of its own with the message in the exact middle. `ErrorPage` does both; the rules below are about using it.
@@ -648,6 +692,8 @@ An error page is a full-height section of its own with the message in the exact 
 | VDS023 | important | `!important` | plain selectors; Virtari styles are layered and lose to them |
 | VDS024 | focus-removed | `outline: none`, `0`, `transparent` or `hidden`, except under `:focus:not(:focus-visible)` | keep the shared focus ring |
 | VDS025 | surface-mode | `data-surface-style` with a value the installed tokens do not define, or set on a single card, field or control | set the mode once, on the root or a large region |
+| VDS026 | stacked-selectors | a horizontal `TabsList` or `SegmentedControl` directly under another one, or first in the panel of horizontal tabs | one selector, and the second level as in "One level of selection" |
+| VDS027 | floating-marker | `text-decoration: underline` or `text-underline-offset` on a selector for the current item (`[aria-current]`, `[data-current]`, `[data-active]`, `[aria-selected]`) | `Nav variant="underline"` inside `Header`, or `Tabs`, which put the marker on the bar's line |
 | VDS030 | raw-element | raw `<button>`, `<input>`, `<select>`, `<textarea>`, `<dialog>`, `<table>`, `<hr>`, also through `createElement`, `as=` or `motion.*`; `role="button"` and similar on a plain element; click handlers on non-interactive elements | the Virtari component |
 | VDS031 | package-import | importing `@virtari-packages/*` in a project that has `virtari.json` | import from the local target |
 | VDS032 | unnamed-control | a form control with no `id`, wrapping label or field, `aria-label` or `aria-labelledby`; an icon-only or empty button with no `aria-label` | a bound `Label`, or `aria-label`; for `Select`, name the `SelectTrigger` |
@@ -691,7 +737,7 @@ Which component to use for a need, when a new component may be made, when an ins
 
 ## Rules for the design file
 
-The same rules apply on the canvas, where the checker cannot run. They have their own IDs, `VDF001` to `VDF018`, in [design-file-rules.md](./design-file-rules.md): what fails, what to do instead, and whether the design tool's audit, the overlap audit or a review finds it. The `virtari-design-file` skill is the working method, and its `references/overlap-audit.mjs` checks overlap, spacing between variants and spill on a page read from the design tool.
+The same rules apply on the canvas, where the checker cannot run. They have their own IDs, `VDF001` to `VDF020`, in [design-file-rules.md](./design-file-rules.md): what fails, what to do instead, and whether the design tool's audit, the overlap audit or a review finds it. The `virtari-design-file` skill is the working method, and its `references/overlap-audit.mjs` checks overlap, spacing between variants and spill on a page read from the design tool.
 
 React Native has the same rules with `VDN` numbers in `native/docs/design-rules.md`, checked by `native/scripts/virtari-native-check.mjs`.
 
