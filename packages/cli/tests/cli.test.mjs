@@ -37,6 +37,7 @@ test("init and add install type-safe editable source without internal package im
   const manifest = JSON.parse(await readFile(path.join(cwd, "package.json"), "utf8"));
   assert.equal(config.target, "src/virtari");
   assert.match(installedLicense, /^MIT License/);
+  assert.match(await readFile(path.join(cwd, "src/virtari/THIRD_PARTY_NOTICES.md"), "utf8"), /Tabler Icons[\s\S]+Copyright \(c\) 2020-2026 Paweł Kuna/);
   assert.match(button, /\.\.\/\.\.\/lib\/utils/);
   assert.doesNotMatch(button, /(?:from\s*|import\s*)["']@virtari-packages\//);
   assert.match(buttonIndex, /import "\.\/Button\.css"/);
