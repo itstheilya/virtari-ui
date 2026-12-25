@@ -1,4 +1,6 @@
 import { cn } from "@virtari-packages/utils";
+import { IconCheck, IconChevronDown, IconSearch } from "@virtari-packages/react-icons";
+import { InputField, InputIcon } from "@virtari-packages/react-input";
 import type { CountryCode } from "@virtari-packages/react-flag";
 import { Button } from "@virtari-packages/react-button";
 import {
@@ -142,43 +144,11 @@ function extractLocale(next: string | string[]): LocaleTag {
 }
 
 function chevronIcon() {
-  return (
-    <svg
-      width="12"
-      height="12"
-      viewBox="0 0 12 12"
-      fill="none"
-      xmlns="http://www.w3.org/2000/svg"
-    >
-      <path
-        d="M3 4.5L6 7.5L9 4.5"
-        stroke="currentColor"
-        strokeWidth="1.5"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-      />
-    </svg>
-  );
+  return <IconChevronDown size={14} stroke={2} focusable={false} />;
 }
 
 function checkIcon() {
-  return (
-    <svg
-      width="12"
-      height="12"
-      viewBox="0 0 12 12"
-      fill="none"
-      xmlns="http://www.w3.org/2000/svg"
-    >
-      <path
-        d="M10 3L4.5 8.5L2 6"
-        stroke="currentColor"
-        strokeWidth="1.5"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-      />
-    </svg>
-  );
+  return <IconCheck size={14} stroke={2} focusable={false} />;
 }
 
 function LanguagePickerTriggerValue({
@@ -462,31 +432,18 @@ export function LanguagePicker({
               {drawerDescription ? (
                 <DrawerDescription>{drawerDescription}</DrawerDescription>
               ) : null}
-              <div className="vds-language-picker-drawer-search vds-combobox-input-wrap">
-                <span className="vds-combobox-input-icon" aria-hidden="true">
-                  <svg viewBox="0 0 16 16" fill="none">
-                    <circle cx="7" cy="7" r="5" stroke="currentColor" strokeWidth="1.5" />
-                    <path
-                      d="M14 14L11 11"
-                      stroke="currentColor"
-                      strokeWidth="1.5"
-                      strokeLinecap="round"
-                    />
-                  </svg>
-                </span>
-                <input
-                  id={drawerSearchId}
-                  type="text"
-                  autoComplete="off"
-                  spellCheck={false}
-                  className="vds-combobox-input"
-                  aria-label={searchPlaceholderFor(ui)}
-                  placeholder={searchPlaceholderFor(ui)}
-                  value={drawerQuery}
-                  onChange={(event) => setDrawerQuery(event.target.value)}
-                  onKeyDown={handleDrawerListKeyDown}
-                />
-              </div>
+              <InputField
+                id={drawerSearchId}
+                autoComplete="off"
+                spellCheck={false}
+                className="vds-language-picker-drawer-search"
+                leftSection={<InputIcon side="start"><IconSearch /></InputIcon>}
+                aria-label={searchPlaceholderFor(ui)}
+                placeholder={searchPlaceholderFor(ui)}
+                value={drawerQuery}
+                onChange={(event) => setDrawerQuery(event.target.value)}
+                onKeyDown={handleDrawerListKeyDown}
+              />
             </DrawerHeader>
             <DrawerBody className="vds-language-picker-drawer-body">
               <div

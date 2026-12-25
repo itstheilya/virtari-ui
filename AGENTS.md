@@ -10,6 +10,8 @@ Start with `ai/skills/virtari-design-system/SKILL.md`. It names the skill for ea
 
 `docs/component-rules.md` decides which component fits a need, when a new component may be made, when installed source may be edited and which class names may be written (rules `VCP001` onwards, for every area). Its choice table is verified by the AI build: a component name that no package exports fails `pnpm ai:build`. Read it, or the `virtari-component-decisions` skill, before adding or changing any component.
 
+Never draw again what Virtari has. This holds for a part inside a component, a documentation page and an example, on the web and in React Native. Run `pnpm reuse:check`: it fails on every raw button, input, select, table, `kbd`, inline `svg` or React Native control that `scripts/component-reuse.json` does not list with a reason. Replace the element with the component; add an entry only for one of the four reasons in `docs/component-rules.md`, and name it in the report.
+
 The design file has its own rules, `VDF001` onwards, in `docs/design-file-rules.md`; React Native has `VDN` rules in `native/docs/design-rules.md`. The AI catalog reads all three tables, so a rule added to a table reaches the skills and the MCP server with the next `pnpm ai:build`.
 
 When a rule changes, change `docs/design-rules.md` and `packages/cli/bin/check.mjs` together; `packages/cli/tests/check.test.mjs` fails if the rule table and the checker differ, or if any guide names a token or utility that does not exist.

@@ -1604,10 +1604,12 @@
       "title": "Editor",
       "description": "A block editor made of native text inputs, with no outside dependency, that runs in Expo Go: headings, nested lists, to-dos, quotes, callouts, toggles, tables, code, images, your own blocks, marks with colors, mentions, comments, find and replace, block selection, and Markdown and HTML in and out.",
       "registryDependencies": [
+        "@virtari-native/button",
         "@virtari-native/carousel",
         "@virtari-native/code",
         "@virtari-native/editor-toolbar",
         "@virtari-native/icons",
+        "@virtari-native/input",
         "@virtari-native/tabs",
         "@virtari-native/virtari-core",
         "@virtari-native/virtari-editor-document",
@@ -1904,7 +1906,9 @@
       "title": "Editor Toolbar",
       "description": "The formatting bar that editors share: groups of tools above the keyboard or above the document, panels for blocks, colors and choices, a list of suggestions, and a link row.",
       "registryDependencies": [
+        "@virtari-native/button",
         "@virtari-native/icons",
+        "@virtari-native/input",
         "@virtari-native/tooltip",
         "@virtari-native/virtari-core",
         "@virtari-native/virtari-license",
@@ -2946,6 +2950,7 @@
         "@virtari-native/fieldset",
         "@virtari-native/flag",
         "@virtari-native/icons",
+        "@virtari-native/input",
         "@virtari-native/sheet",
         "@virtari-native/virtari-core",
         "@virtari-native/virtari-license",
@@ -3325,6 +3330,7 @@
       "registryDependencies": [
         "@virtari-native/dropdown-menu",
         "@virtari-native/icons",
+        "@virtari-native/input",
         "@virtari-native/sheet",
         "@virtari-native/virtari-core",
         "@virtari-native/virtari-license",

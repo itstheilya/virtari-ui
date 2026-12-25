@@ -284,34 +284,6 @@
   letter-spacing: 0.05em;
 }
 
-.docs-icons-toggle {
-  display: inline-flex;
-  border: 1px solid var(--vds-color-border-muted);
-  border-radius: var(--vds-radius-nav-item);
-  overflow: hidden;
-  background-color: var(--vds-color-surface);
-}
-
-.docs-icons-toggle button {
-  padding: var(--vds-space-2) var(--vds-space-3);
-  font-size: var(--vds-text-sm);
-  font-weight: var(--vds-font-weight-medium);
-  color: var(--vds-color-text-muted);
-  background: transparent;
-  border: 0;
-  cursor: pointer;
-  transition: background-color 120ms ease, color 120ms ease;
-}
-
-.docs-icons-toggle button:hover {
-  color: var(--vds-color-text);
-}
-
-.docs-icons-toggle button[data-active] {
-  background-color: var(--vds-color-neutral-a3);
-  color: var(--vds-color-text);
-}
-
 .docs-icons-count {
   font-size: var(--vds-text-sm);
   color: var(--vds-color-text-muted);

@@ -1,6 +1,7 @@
 import { CodeBlock as VirtariCodeBlock } from "@virtari-packages/react-code";
 import { Spinner } from "@virtari-packages/react-spinner";
 import type { SpinnerVariant, SpinnerColor, SpinnerSize } from "@virtari-packages/react-spinner";
+import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@virtari-packages/react-table";
 import { Section, Row, Stack } from "../components";
 
 const VARIANTS: { value: SpinnerVariant; label: string; desc: string }[] = [
@@ -191,54 +192,37 @@ export function SpinnerPage() {
 
       {/* ── All variants × all sizes matrix ── */}
       <Section title="Variant × Size matrix" description="All combinations at a glance.">
-        <div style={{ overflowX: "auto" }}>
-          <table style={{ borderCollapse: "collapse", fontSize: "var(--vds-text-xs)" }}>
-            <thead>
-              <tr>
-                <th style={{ padding: "var(--vds-space-2) var(--vds-space-4)", textAlign: "start", color: "var(--vds-color-text-subtle)", fontWeight: "var(--vds-font-weight-medium)" }}>
+        <Table size="sm" headerCase="sentence">
+            <TableHeader>
+              <TableRow>
+                <TableHead>
                   variant ↓ / size →
-                </th>
+                </TableHead>
                 {SIZES.map(({ value, px }) => (
-                  <th
-                    key={value}
-                    style={{
-                      padding: "var(--vds-space-2) var(--vds-space-4)",
-                      color: "var(--vds-color-text-subtle)",
-                      fontWeight: "var(--vds-font-weight-medium)",
-                      textAlign: "center",
-                    }}
-                  >
+                  <TableHead key={value} align="center">
                     {value}<br />
                     <span style={{ opacity: 0.6 }}>{px}</span>
-                  </th>
+                  </TableHead>
                 ))}
-              </tr>
-            </thead>
-            <tbody>
+              </TableRow>
+            </TableHeader>
+            <TableBody>
               {VARIANTS.map(({ value: variant, label }) => (
-                <tr key={variant} style={{ borderBlockStart: "1px solid var(--vds-color-border)" }}>
-                  <td style={{ padding: "var(--vds-space-3) var(--vds-space-4)", fontFamily: "var(--vds-font-mono)", color: "var(--vds-color-text-subtle)" }}>
+                <TableRow key={variant}>
+                  <TableCell>
                     {label}
-                  </td>
+                  </TableCell>
                   {SIZES.map(({ value: size }) => (
-                    <td
-                      key={size}
-                      style={{
-                        padding: "var(--vds-space-3) var(--vds-space-4)",
-                        textAlign: "center",
-                        verticalAlign: "middle",
-                      }}
-                    >
+                    <TableCell key={size} align="center">
                       <span style={{ display: "inline-flex", alignItems: "center", justifyContent: "center", minWidth: "3rem" }}>
                         <Spinner variant={variant} size={size} />
                       </span>
-                    </td>
+                    </TableCell>
                   ))}
-                </tr>
+                </TableRow>
               ))}
-            </tbody>
-          </table>
-        </div>
+            </TableBody>
+        </Table>
       </Section>
 
       {/* ── Usage ── */}

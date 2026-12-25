@@ -6,6 +6,7 @@ Source ID: `apps/docs/src/pages/PopoverPage.tsx`. This is source context, not a 
 import { CodeBlock as VirtariCodeBlock } from "@virtari-packages/react-code";
 import { Popover, PopoverTrigger, PopoverContent } from "@virtari-packages/react-popover";
 import { Button } from "@virtari-packages/react-button";
+import { InputField } from "@virtari-packages/react-input";
 import { Section, Row } from "../components";
 
 export function PopoverPage() {
@@ -21,14 +22,8 @@ export function PopoverPage() {
               <div style={{ display: "flex", flexDirection: "column", gap: "var(--vds-space-3)" }}>
                 <h4 style={{ margin: 0, fontWeight: 600 }}>Settings</h4>
                 <div style={{ display: "flex", flexDirection: "column", gap: "var(--vds-space-2)" }}>
-                  <label style={{ fontSize: "0.875rem" }}>
-                    Name
-                    <input type="text" placeholder="Enter name..." style={{ display: "block", width: "100%", marginTop: "4px" }} />
-                  </label>
-                  <label style={{ fontSize: "0.875rem" }}>
-                    Email
-                    <input type="email" placeholder="Enter email..." style={{ display: "block", width: "100%", marginTop: "4px" }} />
-                  </label>
+                  <InputField label="Name" type="text" placeholder="Enter name..." />
+                  <InputField label="Email" type="email" placeholder="Enter email..." />
                 </div>
                 <Button size="sm">Save</Button>
               </div>

@@ -24,6 +24,8 @@ Never: change a component's look by editing it, reach into its classes or DOM fr
 
 {{component-choices}}
 
+**Parts count too.** The table also holds for a part inside another component: the search field of a table, the buttons of a calendar, a shortcut in a menu, a chevron. If Virtari has it, use it there as well. Never draw a second one, not even a small one that looks the same. An icon inside a field goes into `leftSection` of `InputField` or into `InputWrapper` with `InputIcon`, which make room for the text; never lay it over an `Input`.
+
 ### Records: DataTable, Table or cards
 
 Stop at the first yes, and say in the report which one it was.
@@ -57,8 +59,9 @@ A need that is not in the table is looked up in the full component list before a
 ## Before reporting
 
 - [ ] The ladder step is named; for a new component the five conditions are written out.
-- [ ] Every component is the one the table names for that need.
+- [ ] Every component is the one the table names for that need, also for the parts inside another component.
 - [ ] Every set of records is a `DataTable`, a `Table` or `Card`s for the reason the three questions give.
+- [ ] In the Virtari repository, `pnpm reuse:check` passes, and every new entry in `scripts/component-reuse.json` is named with its reason.
 - [ ] No file in the Virtari target changed, or the change is allowed and listed.
 - [ ] No selector reaches into a component and no own name starts with `vds-`.
 - [ ] Only the components and the one surface mode the work uses were installed.

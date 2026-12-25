@@ -73,6 +73,7 @@
     "@virtari-packages/react-chip": "workspace:*",
     "@virtari-packages/react-fieldset": "workspace:*",
     "@virtari-packages/react-icons": "workspace:*",
+    "@virtari-packages/react-spinner": "workspace:*",
     "@virtari-packages/utils": "workspace:*"
   },
   "peerDependencies": {

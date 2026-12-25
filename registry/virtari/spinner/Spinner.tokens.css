@@ -11,8 +11,8 @@
     --spinner-bar-width:   0.1875rem; /* 3px */
 
     /* ── Color — default: primary ── */
-    --spinner-color:       var(--vds-color-primary-solid, #4f46e5);
-    --spinner-track-color: var(--vds-color-primary-bg, #e0e7ff);
+    --spinner-color:       var(--vds-color-primary-solid);
+    --spinner-track-color: var(--vds-color-primary-bg);
 
     /* ── Durations ── */
     --spinner-ring-dur:    0.75s;
@@ -48,28 +48,28 @@
 
     /* ── Colors ── */
     &[data-color="success"] {
-      --spinner-color:       var(--vds-color-success-solid, #16a34a);
-      --spinner-track-color: var(--vds-color-success-bg,    #dcfce7);
+      --spinner-color:       var(--vds-color-success-solid);
+      --spinner-track-color: var(--vds-color-success-bg);
     }
     &[data-color="warning"] {
-      --spinner-color:       var(--vds-color-warning-solid, #d97706);
-      --spinner-track-color: var(--vds-color-warning-bg,    #fef9c3);
+      --spinner-color:       var(--vds-color-warning-solid);
+      --spinner-track-color: var(--vds-color-warning-bg);
     }
     &[data-color="danger"] {
-      --spinner-color:       var(--vds-color-danger-solid,  #dc2626);
-      --spinner-track-color: var(--vds-color-danger-bg,     #fee2e2);
+      --spinner-color:       var(--vds-color-danger-solid);
+      --spinner-track-color: var(--vds-color-danger-bg);
     }
     &[data-color="info"] {
-      --spinner-color:       var(--vds-color-info-solid,    #0ea5e9);
-      --spinner-track-color: var(--vds-color-info-bg,       #e0f2fe);
+      --spinner-color:       var(--vds-color-info-solid);
+      --spinner-track-color: var(--vds-color-info-bg);
     }
     &[data-color="accent"] {
-      --spinner-color:       var(--vds-color-accent-solid,  #7c3aed);
-      --spinner-track-color: var(--vds-color-accent-bg,     #ede9fe);
+      --spinner-color:       var(--vds-color-accent-solid);
+      --spinner-track-color: var(--vds-color-accent-bg);
     }
     &[data-color="neutral"] {
-      --spinner-color:       var(--vds-color-neutral-solid, #4b5563);
-      --spinner-track-color: var(--vds-color-neutral-bg,    #f3f4f6);
+      --spinner-color:       var(--vds-color-neutral-solid);
+      --spinner-track-color: var(--vds-color-neutral-bg);
     }
     &[data-color="current"] {
       --spinner-color:       currentColor;
