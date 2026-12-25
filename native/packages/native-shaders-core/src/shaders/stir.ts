@@ -24,8 +24,8 @@ export const stir: ShaderDefinition<"ink" | "layers" | "swirl"> = {
 vec2 stirAt(vec2 place) {
   return rotate((place - 0.5) * u_size, -u_angle) / (u_scale * min(u_size.x, u_size.y));
 }
-// The ink at q came from further back along the way the finger moved from 'b' to 'a',
-// and it has curled away from the path, one way on each side of it.
+// The finger moved from b to a. The ink at q came from further back along that way,
+// and curled away from the path, one way on each side of it.
 vec2 stirBend(vec2 q, vec3 a3, vec3 b3) {
   vec2 a = stirAt(a3.xy);
   vec2 m = a - stirAt(b3.xy);
