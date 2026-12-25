@@ -4,30 +4,30 @@
 
 All documentation sections importing this package (some demonstrate another package):
 
-- `alert-dialog/1` — Overview; source `apps/docs/src/pages/AlertDialogPage.tsx` lines 68–89.
-- `alert-dialog/2` — Basic; source `apps/docs/src/pages/AlertDialogPage.tsx` lines 97–125.
-- `alert-dialog/3` — Sizes; source `apps/docs/src/pages/AlertDialogPage.tsx` lines 133–159.
-- `alert-dialog/4` — Animations; source `apps/docs/src/pages/AlertDialogPage.tsx` lines 168–208.
-- `alert-dialog/5` — Backdrops; source `apps/docs/src/pages/AlertDialogPage.tsx` lines 216–243.
-- `alert-dialog/6` — Intents; source `apps/docs/src/pages/AlertDialogPage.tsx` lines 251–294.
-- `alert-dialog/7` — Long content; source `apps/docs/src/pages/AlertDialogPage.tsx` lines 302–338.
-- `alert-dialog/8` — Dialog vs AlertDialog; source `apps/docs/src/pages/AlertDialogPage.tsx` lines 346–398.
-- `alert-dialog/9` — Usage; source `apps/docs/src/pages/AlertDialogPage.tsx` lines 418–447.
-- `badge/1` — Live playground; source `apps/docs/src/pages/BadgePage.tsx` lines 232–324.
-- `badge/2` — Variants; source `apps/docs/src/pages/BadgePage.tsx` lines 330–350.
-- `badge/3` — Colors; source `apps/docs/src/pages/BadgePage.tsx` lines 356–378.
-- `badge/4` — Color × Variant matrix; source `apps/docs/src/pages/BadgePage.tsx` lines 384–422.
-- `badge/5` — Sizes; source `apps/docs/src/pages/BadgePage.tsx` lines 428–485.
-- `badge/6` — Shape; source `apps/docs/src/pages/BadgePage.tsx` lines 491–505.
-- `badge/7` — Status dot; source `apps/docs/src/pages/BadgePage.tsx` lines 511–537.
-- `badge/8` — Icons — leading and trailing; source `apps/docs/src/pages/BadgePage.tsx` lines 543–563.
-- `badge/9` — Removable chips; source `apps/docs/src/pages/BadgePage.tsx` lines 573–601.
-- `badge/10` — Interactive; source `apps/docs/src/pages/BadgePage.tsx` lines 607–622.
-- `badge/11` — Polymorphic via asChild; source `apps/docs/src/pages/BadgePage.tsx` lines 628–652.
-- `badge/12` — Long labels and RTL; source `apps/docs/src/pages/BadgePage.tsx` lines 657–662.
-- `badge/13` — Composition patterns; source `apps/docs/src/pages/BadgePage.tsx` lines 667–700.
-- `badge/14` — API reference; source `apps/docs/src/pages/BadgePage.tsx` lines 706–726.
-- `badge/15` — Accessibility; source `apps/docs/src/pages/BadgePage.tsx` lines 732–761.
+- `alert-dialog/1` — Overview; source `apps/docs/src/pages/AlertDialogPage.tsx` lines 69–90.
+- `alert-dialog/2` — Basic; source `apps/docs/src/pages/AlertDialogPage.tsx` lines 98–126.
+- `alert-dialog/3` — Sizes; source `apps/docs/src/pages/AlertDialogPage.tsx` lines 134–160.
+- `alert-dialog/4` — Animations; source `apps/docs/src/pages/AlertDialogPage.tsx` lines 169–209.
+- `alert-dialog/5` — Backdrops; source `apps/docs/src/pages/AlertDialogPage.tsx` lines 217–244.
+- `alert-dialog/6` — Intents; source `apps/docs/src/pages/AlertDialogPage.tsx` lines 252–295.
+- `alert-dialog/7` — Long content; source `apps/docs/src/pages/AlertDialogPage.tsx` lines 303–339.
+- `alert-dialog/8` — Dialog vs AlertDialog; source `apps/docs/src/pages/AlertDialogPage.tsx` lines 347–391.
+- `alert-dialog/9` — Usage; source `apps/docs/src/pages/AlertDialogPage.tsx` lines 399–428.
+- `badge/1` — Live playground; source `apps/docs/src/pages/BadgePage.tsx` lines 217–309.
+- `badge/2` — Variants; source `apps/docs/src/pages/BadgePage.tsx` lines 315–335.
+- `badge/3` — Colors; source `apps/docs/src/pages/BadgePage.tsx` lines 341–363.
+- `badge/4` — Color × Variant matrix; source `apps/docs/src/pages/BadgePage.tsx` lines 369–393.
+- `badge/5` — Sizes; source `apps/docs/src/pages/BadgePage.tsx` lines 399–442.
+- `badge/6` — Shape; source `apps/docs/src/pages/BadgePage.tsx` lines 448–462.
+- `badge/7` — Status dot; source `apps/docs/src/pages/BadgePage.tsx` lines 468–494.
+- `badge/8` — Icons — leading and trailing; source `apps/docs/src/pages/BadgePage.tsx` lines 500–520.
+- `badge/9` — Removable chips; source `apps/docs/src/pages/BadgePage.tsx` lines 530–558.
+- `badge/10` — Interactive; source `apps/docs/src/pages/BadgePage.tsx` lines 564–579.
+- `badge/11` — Polymorphic via asChild; source `apps/docs/src/pages/BadgePage.tsx` lines 585–609.
+- `badge/12` — Long labels and RTL; source `apps/docs/src/pages/BadgePage.tsx` lines 614–619.
+- `badge/13` — Composition patterns; source `apps/docs/src/pages/BadgePage.tsx` lines 624–657.
+- `badge/14` — API reference; source `apps/docs/src/pages/BadgePage.tsx` lines 663–683.
+- `badge/15` — Accessibility; source `apps/docs/src/pages/BadgePage.tsx` lines 689–718.
 - `bottom-nav/1` — Overview; source `apps/docs/src/pages/BottomNavPage.tsx` lines 161–168.
 - `bottom-nav/2` — Variants; source `apps/docs/src/pages/BottomNavPage.tsx` lines 170–189.
 - `bottom-nav/3` — Sizes; source `apps/docs/src/pages/BottomNavPage.tsx` lines 191–205.
@@ -52,6 +52,18 @@ All documentation sections importing this package (some demonstrate another pack
 - `button/13` — Polymorphic via asChild; source `apps/docs/src/pages/ButtonPage.tsx` lines 760–790.
 - `button/14` — API reference; source `apps/docs/src/pages/ButtonPage.tsx` lines 796–821.
 - `button/15` — Accessibility; source `apps/docs/src/pages/ButtonPage.tsx` lines 827–856.
+- `carousel/1` — Playground; source `apps/docs/src/pages/CarouselPage.tsx` lines 172–215.
+- `carousel/2` — Multiple slides per view; source `apps/docs/src/pages/CarouselPage.tsx` lines 218–239.
+- `carousel/3` — Autoplay with progress bar; source `apps/docs/src/pages/CarouselPage.tsx` lines 242–281.
+- `carousel/4` — Pagination styles; source `apps/docs/src/pages/CarouselPage.tsx` lines 284–340.
+- `carousel/5` — Effects; source `apps/docs/src/pages/CarouselPage.tsx` lines 343–398.
+- `carousel/6` — Fade effect; source `apps/docs/src/pages/CarouselPage.tsx` lines 401–420.
+- `carousel/7` — Vertical orientation; source `apps/docs/src/pages/CarouselPage.tsx` lines 423–461.
+- `carousel/8` — Outside nav variant; source `apps/docs/src/pages/CarouselPage.tsx` lines 464–486.
+- `carousel/9` — Free mode (no snap); source `apps/docs/src/pages/CarouselPage.tsx` lines 489–507.
+- `carousel/10` — Thumbs gallery; source `apps/docs/src/pages/CarouselPage.tsx` lines 510–560.
+- `carousel/11` — All nav variants; source `apps/docs/src/pages/CarouselPage.tsx` lines 563–599.
+- `carousel/12` — Usage; source `apps/docs/src/pages/CarouselPage.tsx` lines 602–619.
 - `code/1` — Overview; source `apps/docs/src/pages/CodePage.tsx` lines 235–260.
 - `code/2` — Languages; source `apps/docs/src/pages/CodePage.tsx` lines 263–286.
 - `code/3` — Sizes; source `apps/docs/src/pages/CodePage.tsx` lines 289–305.
@@ -125,9 +137,9 @@ All documentation sections importing this package (some demonstrate another pack
 - `form/2` — Signup form; source `apps/docs/src/pages/FormPage.tsx` lines 237–242.
 - `form/3` — Mixed controls; source `apps/docs/src/pages/FormPage.tsx` lines 244–249.
 - `form/4` — Usage; source `apps/docs/src/pages/FormPage.tsx` lines 251–294.
-- `icons/1` — Browse; source `apps/docs/src/pages/IconsPage.tsx` lines 120–204.
-- `icons/2` — Grid; source `apps/docs/src/pages/IconsPage.tsx` lines 206–215.
-- `icons/3` — Usage; source `apps/docs/src/pages/IconsPage.tsx` lines 217–232.
+- `icons/1` — Browse; source `apps/docs/src/pages/IconsPage.tsx` lines 121–193.
+- `icons/2` — Grid; source `apps/docs/src/pages/IconsPage.tsx` lines 195–204.
+- `icons/3` — Usage; source `apps/docs/src/pages/IconsPage.tsx` lines 206–221.
 - `select/1` — Select — basic; source `apps/docs/src/pages/SelectPage.tsx` lines 197–216.
 - `select/2` — Field API; source `apps/docs/src/pages/SelectPage.tsx` lines 218–255.
 - `select/3` — Appearance; source `apps/docs/src/pages/SelectPage.tsx` lines 257–273.
@@ -167,19 +179,19 @@ All documentation sections importing this package (some demonstrate another pack
 - `table/13` — RTL-safe by default; source `apps/docs/src/pages/TablePage.tsx` lines 714–750.
 - `table/14` — API; source `apps/docs/src/pages/TablePage.tsx` lines 785–855.
 - `table/15` — Usage; source `apps/docs/src/pages/TablePage.tsx` lines 863–892.
-- `toast/1` — Live Toaster controls; source `apps/docs/src/pages/ToastPage.tsx` lines 261–382.
-- `toast/2` — Variants; source `apps/docs/src/pages/ToastPage.tsx` lines 388–451.
-- `toast/3` — Positions; source `apps/docs/src/pages/ToastPage.tsx` lines 461–489.
-- `toast/4` — Title & description combinations; source `apps/docs/src/pages/ToastPage.tsx` lines 495–553.
-- `toast/5` — Action buttons; source `apps/docs/src/pages/ToastPage.tsx` lines 559–655.
-- `toast/6` — toast.promise(); source `apps/docs/src/pages/ToastPage.tsx` lines 670–689.
-- `toast/7` — toast.undo() & toast.confirm(); source `apps/docs/src/pages/ToastPage.tsx` lines 695–749.
-- `toast/8` — Custom content; source `apps/docs/src/pages/ToastPage.tsx` lines 755–833.
-- `toast/9` — Stacking & expand; source `apps/docs/src/pages/ToastPage.tsx` lines 855–868.
-- `toast/10` — Timer mode — sequential queue; source `apps/docs/src/pages/ToastPage.tsx` lines 893–931.
-- `toast/11` — useToast() hook; source `apps/docs/src/pages/ToastPage.tsx` lines 944–979.
-- `toast/12` — Imperative API — full reference; source `apps/docs/src/pages/ToastPage.tsx` lines 985–1024.
-- `toast/13` — Low-level primitives (power users); source `apps/docs/src/pages/ToastPage.tsx` lines 1031–1090.
-- `toast/14` — Accessibility; source `apps/docs/src/pages/ToastPage.tsx` lines 1096–1142.
+- `toast/1` — Live Toaster controls; source `apps/docs/src/pages/ToastPage.tsx` lines 262–383.
+- `toast/2` — Variants; source `apps/docs/src/pages/ToastPage.tsx` lines 389–452.
+- `toast/3` — Positions; source `apps/docs/src/pages/ToastPage.tsx` lines 462–490.
+- `toast/4` — Title & description combinations; source `apps/docs/src/pages/ToastPage.tsx` lines 496–554.
+- `toast/5` — Action buttons; source `apps/docs/src/pages/ToastPage.tsx` lines 560–656.
+- `toast/6` — toast.promise(); source `apps/docs/src/pages/ToastPage.tsx` lines 671–690.
+- `toast/7` — toast.undo() & toast.confirm(); source `apps/docs/src/pages/ToastPage.tsx` lines 696–750.
+- `toast/8` — Custom content; source `apps/docs/src/pages/ToastPage.tsx` lines 756–834.
+- `toast/9` — Stacking & expand; source `apps/docs/src/pages/ToastPage.tsx` lines 856–869.
+- `toast/10` — Timer mode — sequential queue; source `apps/docs/src/pages/ToastPage.tsx` lines 894–932.
+- `toast/11` — useToast() hook; source `apps/docs/src/pages/ToastPage.tsx` lines 945–980.
+- `toast/12` — Imperative API — full reference; source `apps/docs/src/pages/ToastPage.tsx` lines 986–1025.
+- `toast/13` — Low-level primitives (power users); source `apps/docs/src/pages/ToastPage.tsx` lines 1032–1091.
+- `toast/14` — Accessibility; source `apps/docs/src/pages/ToastPage.tsx` lines 1097–1143.
 
 MCP: `get_record({collection:"examples",id:"<example ID>"})`; then `read_source` for full page context. A section fragment may reference imports, state, helper components, assets, docs CSS or shared page scaffolding.

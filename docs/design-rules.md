@@ -446,7 +446,7 @@ These still need eyes, and step 4 of the loop exists for them:
 
 ## Component rules
 
-Which component to use for a need, when a new component may be made, when an installed one may be edited and which classes may be written are in [component-rules.md](./component-rules.md), with rules `VCP001` to `VCP019`.
+Which component to use for a need, when a new component may be made, when an installed one may be edited and which classes may be written are in [component-rules.md](./component-rules.md), with rules `VCP001` to `VCP022`.
 
 ## Rules for the design file
 

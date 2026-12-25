@@ -81,7 +81,7 @@ export function SegmentedRadioItem({ children, onLayout, ...props }: SegmentedRa
   useEffect(() => () => removeItem(value), [removeItem, value]);
   const paint = segmentedPaint(theme, glass);
   const ink = over === value ? paint.inkActive : paint.ink;
-  const content = useMemo(() => ({ color: ink, iconSize: metrics.icon, text: theme.type(metrics.text, "medium") }), [ink, metrics, theme]);
+  const content = useMemo(() => ({ color: ink, ownsIcons: true, iconSize: metrics.icon, text: theme.type(metrics.text, "medium") }), [ink, metrics, theme]);
   const guarded = travel.onItemPress(value);
   return (
     <Pressable
