@@ -1,10 +1,10 @@
 import { Badge } from "@virtari-packages/react-badge";
 import { Button } from "@virtari-packages/react-button";
+import { ColorRing } from "@virtari-packages/react-color-ring";
 import { Progress } from "@virtari-packages/react-progress";
 import { Switch } from "@virtari-packages/react-switch";
 import { seedFor, STEPS } from "./brand";
-import { hueTurn, useChosenHue } from "./hue";
-import { HueDial } from "./HueDial";
+import { brandHue, useChosenHue } from "./hue";
 import { useSite } from "./useSite";
 
 const BRANDS = ([["Violet", "بنفش", 292], ["Blue", "آبی", 255], ["Teal", "سبزآبی", 185], ["Lime", "لیمویی", 128], ["Clay", "آجری", 45], ["Rose", "گلی", 5]] as const).map(([en, fa, hue]) => ({ name: [en, fa] as const, hue, seed: seedFor(hue) }));
@@ -21,10 +21,10 @@ export function BrandHue() {
           <h2 id="hue-title">{say("Turn the color. The room follows.", "رنگ را بچرخانید. همه‌چیز دنبالش می‌آید.")}</h2>
           <p>{say("The grays share their hue with your brand color, so one turn retints this whole page and the light behind it. Lightness never moves, so contrast holds in light and dark.", "خاکستری‌ها فام خود را از رنگ برند می‌گیرند، پس یک چرخش کل این صفحه و نور پشتش را رنگ می‌کند. روشنایی ثابت می‌ماند و کنتراست در روشن و تیره حفظ می‌شود.")}</p>
         </div>
-        <HueDial label={say("Brand hue", "فام برند")} format={shown => `${number(shown)}°`} />
+        <ColorRing className="hue-ring" size="lg" label={say("Brand hue", "فام برند")} formatValue={shown => `${number(shown)}°`} value={hue} onValueCommit={brandHue.choose} onTurn={brandHue.turn} onTurnEnd={brandHue.rest} />
         <div className="hue-side">
           <div className="hue-brands">{BRANDS.map(preset => (
-            <Button key={preset.hue} size="sm" variant="outline" color="contrast" aria-pressed={hue === preset.hue} onClick={() => hueTurn.to(preset.hue)} leftSection={<i style={{ background: preset.seed }} />}>{pick(preset.name)}</Button>
+            <Button key={preset.hue} size="sm" variant="outline" color="contrast" aria-pressed={hue === preset.hue} onClick={() => brandHue.choose(preset.hue)} leftSection={<i style={{ background: preset.seed }} />}>{pick(preset.name)}</Button>
           ))}</div>
           <div className="hue-themes">
             {(["light", "dark"] as const).map(theme => (

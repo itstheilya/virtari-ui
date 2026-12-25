@@ -66,6 +66,13 @@ All documentation sections importing this package (some demonstrate another pack
 - `collapsible/2` — Default Open; source `apps/docs/src/pages/CollapsiblePage.tsx` lines 44–57.
 - `collapsible/3` — Usage; source `apps/docs/src/pages/CollapsiblePage.tsx` lines 59–70.
 - `color-generator/1` — Build your color system; source `apps/docs/src/pages/ColorGeneratorPage.tsx` lines 152–156.
+- `color-ring/1` — Basic; source `apps/docs/src/pages/ColorRingPage.tsx` lines 20–24.
+- `color-ring/2` — Color value; source `apps/docs/src/pages/ColorRingPage.tsx` lines 26–34.
+- `color-ring/3` — Marks; source `apps/docs/src/pages/ColorRingPage.tsx` lines 36–45.
+- `color-ring/4` — Sizes; source `apps/docs/src/pages/ColorRingPage.tsx` lines 47–53.
+- `color-ring/5` — Your own middle; source `apps/docs/src/pages/ColorRingPage.tsx` lines 55–61.
+- `color-ring/6` — Disabled; source `apps/docs/src/pages/ColorRingPage.tsx` lines 63–67.
+- `color-ring/7` — Usage; source `apps/docs/src/pages/ColorRingPage.tsx` lines 69–89.
 - `colors/1` — {copy("Color catalog", "فهرست رنگ‌ها")}; source `apps/docs/src/pages/ColorsPage.tsx` lines 43–62.
 - `command/1` — Overview; source `apps/docs/src/pages/CommandPage.tsx` lines 273–280.
 - `command/2` — Inline palette; source `apps/docs/src/pages/CommandPage.tsx` lines 282–287.

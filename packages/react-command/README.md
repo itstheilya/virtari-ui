@@ -138,6 +138,18 @@ import "@virtari-packages/react-dialog/styles"; // only if you use <CommandDialo
 
 Styles sit in the `design-system.components` cascade layer.
 
+### Search icon, close button and footer
+
+```tsx
+<CommandDialog open={open} onOpenChange={setOpen}>
+  <CommandInput leftSection={<IconSearch size={20} />} rightSection={<CloseButton />} placeholder="Search" />
+  <CommandList>…</CommandList>
+  <CommandFooter>Press Enter to open</CommandFooter>
+</CommandDialog>
+```
+
+The dialog is held by its top edge, so the field stays still while the results change. `--command-dialog-top` sets the distance.
+
 ## Design tokens
 
 Defines `--vds-command-*` tokens for background, border, input, list max-height, item padding/states, group headings, separators, and kbd chips. Selected state uses `[aria-selected="true"]` (cmdk sets this automatically).
