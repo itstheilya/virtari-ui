@@ -96,6 +96,8 @@ html, body { margin: 0; background: var(--vds-canvas-bg, var(--vds-color-bg)); }
 .docs-stage-body { margin: 40px auto 0; inline-size: min(100% - 48px, 34rem); padding: 40px 24px; border-radius: var(--vds-radius-card); background: var(--vds-surface-bg); border: 1px solid var(--vds-surface-border); box-shadow: var(--vds-surface-shadow); backdrop-filter: var(--vds-surface-backdrop); }
 [data-surface-style="liquid-glass"] .docs-stage[data-floats] .docs-stage-body { background: none; border-color: transparent; box-shadow: none; backdrop-filter: none; }
 [data-surface-style="glass"] .docs-stage-body .vds-card { backdrop-filter: none; }
+/* The stage shows the gallery's composition a size up: here it is the subject, there one of many. */
+@media (min-width: 640px) { .docs-stage-body > * { zoom: 1.15; } }
 .docs-stage-bar { display: flex; justify-content: center; padding: 24px; min-inline-size: 0; }
 
 .docs-content { display: flex; flex-direction: column; gap: 64px; margin-block-start: 64px; min-inline-size: 0; }

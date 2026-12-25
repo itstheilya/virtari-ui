@@ -1,0 +1,109 @@
+/* The music app inside the window: one track playing, what comes next, and how it sounds. */
+.app { display: grid; grid-template-columns: minmax(0, 1fr); grid-template-rows: minmax(0, 1fr) auto; }
+.app-side { display: none; }
+.app-main { display: grid; grid-template-columns: minmax(0, 1fr); grid-template-rows: auto minmax(0, 1fr); gap: 14px; padding: 16px; }
+.app-panels { display: grid; grid-template-columns: minmax(0, 1fr); }
+.app-panel { display: grid; grid-template-columns: minmax(0, 1fr); }
+.app-panel > .vds-card { display: grid; grid-template-rows: auto minmax(0, 1fr); align-content: stretch; }
+.app-player.vds-card { grid-template-rows: minmax(0, 1fr); }
+.app .vds-card-content { display: grid; grid-template-columns: minmax(0, 1fr); gap: 14px; }
+.landing .app p { margin: 0; font-size: 14px; line-height: 1.45; }
+.app-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-inline-size: 0; }
+.landing .app .app-cap { font-size: 13px; font-weight: 520; letter-spacing: .01em; color: var(--vds-color-text-muted); }
+.app :is(small, .app-time) { font-size: 13px; line-height: 1.35; color: var(--vds-color-text-muted); font-variant-numeric: tabular-nums; }
+.app strong { font-size: 14px; font-weight: 600; line-height: 1.35; color: var(--vds-color-text); }
+
+/* Record sleeves. The ground is the brand color taken down to night, the same in light and dark:
+   a sleeve is a printed thing and does not follow the theme. */
+.art { display: block; --art-night: color-mix(in oklch, var(--vds-color-primary-9) 46%, var(--vds-color-black)); background: linear-gradient(var(--art-night), color-mix(in oklch, var(--vds-color-primary-9) 72%, var(--vds-color-black))); box-shadow: inset 0 0 0 1px var(--vds-color-white-a3); }
+.art-a { fill: color-mix(in oklch, var(--vds-color-primary-9) 76%, var(--vds-color-white)); }
+.art-b { fill: var(--vds-color-accent-9); }
+.art-c { fill: var(--vds-color-white); opacity: .62; }
+.art-ring { fill: none; stroke: var(--vds-color-white-a5); stroke-width: 1px; vector-effect: non-scaling-stroke; }
+.art-line { fill: none; stroke: var(--vds-color-white-a7); stroke-width: 1px; vector-effect: non-scaling-stroke; }
+.art[data-art="1"] { --art-night: color-mix(in oklch, var(--vds-color-primary-9) 30%, var(--vds-color-black)); }
+.art[data-art="3"] { --art-night: color-mix(in oklch, var(--vds-color-primary-9) 62%, var(--vds-color-black)); }
+.app-cover { inline-size: 100%; block-size: 172px; border-radius: calc(var(--vds-radius-card) - 8px); }
+.app-thumb { flex: none; inline-size: 40px; block-size: 40px; border-radius: 10px; }
+
+/* Now playing */
+.app-now { display: grid; grid-template-columns: minmax(0, 1fr); align-content: space-between; gap: 10px; }
+.app-now > .app-row:first-child { min-block-size: 24px; }
+.app-title { display: grid; gap: 2px; min-inline-size: 0; }
+.app-title h3 { margin: 0; overflow: hidden; font-family: var(--site-display); font-stretch: 112%; font-size: 24px; font-weight: 620; line-height: 1.2; letter-spacing: -.015em; white-space: nowrap; text-overflow: ellipsis; color: var(--vds-color-text); }
+.app-title h3:lang(fa) { letter-spacing: 0; line-height: 1.5; }
+.landing .app .app-title p { font-size: 15px; color: var(--vds-color-text-muted); }
+/* The track as a picture, and the rail that moves through it. */
+.app-seek { display: grid; gap: 2px; }
+.app-wave { display: flex; align-items: center; gap: 2px; block-size: 40px; padding-inline: 2px; }
+.app-wave i { flex: 1; block-size: calc(var(--wave) * 100%); border-radius: 99px; background: var(--vds-color-neutral-a6); transition: background-color var(--vds-transition-fast); }
+.app-wave i[data-on] { background: var(--vds-color-primary-9); }
+.app-deck { display: grid; grid-template-columns: 1fr 1fr; align-items: center; gap: 4px 12px; }
+.app-deck > .app-time:last-child { text-align: end; }
+.app-deck > b.app-time { font-weight: 600; color: var(--vds-color-text); }
+.app-keys { grid-row: 2; grid-column: 1 / -1; display: flex; align-items: center; justify-content: space-between; }
+.app-play.vds-button { --vds-radius-button: 999px; }
+
+/* Up next */
+.app-list { display: grid; align-content: space-between; list-style: none; margin: 0; padding: 0; }
+.app-list li { display: grid; grid-template-columns: auto minmax(0, 1fr) auto auto; align-items: center; gap: 12px; min-block-size: 56px; }
+.app-list li + li { border-block-start: 1px solid var(--vds-color-border-muted); }
+.app-track { display: grid; min-inline-size: 0; }
+.app-track > * { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.app-list li[data-current] .app-track strong { color: var(--vds-color-primary-11); }
+
+/* Sound */
+.landing .app .app-figure { font-family: var(--site-display); font-stretch: 112%; font-size: 28px; font-weight: 620; line-height: 1; letter-spacing: -.02em; color: var(--vds-color-text); font-variant-numeric: tabular-nums; }
+.app-figure small { margin-inline-start: 2px; font-family: var(--vds-font-sans, inherit); font-size: 14px; font-weight: 500; letter-spacing: 0; }
+.app-volume { gap: 8px; }
+.app-volume > .vds-slider { flex: 1; }
+.app-sets { display: grid; align-content: space-around; }
+.app-sets .app-row + .app-row { border-block-start: 1px solid var(--vds-color-border-muted); }
+/* The words are part of the target: a row is as tall as a thumb needs. */
+.app-sets label { flex: 1; display: grid; align-content: center; gap: 1px; min-block-size: 56px; }
+.app-sets label > span { font-size: 15px; font-weight: 520; }
+
+/* Sidebar */
+.app-me { display: flex; align-items: center; gap: 10px; padding-inline: 8px; }
+.app-me div { display: grid; }
+.app-me span { font-size: 13px; line-height: 1.35; color: var(--vds-color-text-muted); }
+.app-lists { display: grid; gap: 8px; padding-inline: 8px; }
+.app-lists ul { display: grid; gap: 4px; list-style: none; margin: 0; padding: 0; }
+.app-lists li { display: flex; align-items: center; gap: 10px; min-block-size: 48px; }
+.app-lists li > span { display: grid; min-inline-size: 0; }
+.app-lists .app-thumb { inline-size: 36px; block-size: 36px; border-radius: 9px; }
+
+/* A phone shows one tab at a time; the others keep their place, so the screen never jumps. */
+@container app (max-width: 599.98px) {
+  .app-panel { grid-area: 1 / 1; transition: opacity var(--vds-transition-base), visibility var(--vds-transition-base); }
+  .app :is(.vds-button, .vds-toggle) { min-block-size: 44px; min-inline-size: 44px; }
+  .app .vds-tabs-trigger { --tabs-trigger-height: 44px; }
+  .app[data-tab="player"] .app-panel:not([data-panel="player"]), .app[data-tab="queue"] .app-panel:not([data-panel="queue"]), .app[data-tab="sound"] .app-panel:not([data-panel="sound"]) { visibility: hidden; opacity: 0; }
+}
+/* The three tabs still fit in one line each on a 320 px phone. */
+@container app (max-width: 279.98px) {
+  .app-main { padding-inline: 12px; }
+  .app .app-tabs .vds-tabs-trigger { --tabs-trigger-padding-inline: 4px; --tabs-trigger-font-size: 13px; }
+}
+@container app (min-width: 600px) {
+  .app-main { grid-template-rows: minmax(0, 1fr); padding: 24px 24px 20px; }
+  .app-tabs { display: none; }
+  .app-panels { grid-template-columns: minmax(0, 1.12fr) minmax(0, 1fr); grid-template-rows: auto minmax(0, 1fr); gap: 16px; }
+  .app-panel[data-panel="player"] { grid-column: 1 / -1; }
+  .app-player .vds-card-content { grid-template-columns: 216px minmax(0, 1fr); align-items: stretch; gap: 28px; }
+  .app-cover { block-size: 216px; }
+  .app-title h3 { font-size: 30px; }
+  .app-wave { block-size: 44px; gap: 3px; }
+  .app-deck { grid-template-columns: 1fr auto 1fr; }
+  .app-keys { grid-row: auto; grid-column: auto; gap: 8px; }
+  .app-list li { min-block-size: 44px; }
+  .app-sets label { min-block-size: 52px; }
+  .app-dock.vds-bottom-nav { justify-self: center; inline-size: min(440px, 100% - 48px); margin-block-end: 20px; }
+}
+@container app (min-width: 840px) {
+  .app { grid-template-columns: 208px minmax(0, 1fr); grid-template-rows: minmax(0, 1fr); }
+  .app-side { display: grid; grid-template-rows: auto auto minmax(0, 1fr); align-content: start; gap: 20px; padding: 24px 12px; background: var(--vds-navigation-bg); border-inline-end: 1px solid var(--vds-navigation-border, var(--vds-color-border-muted)); backdrop-filter: var(--vds-navigation-backdrop); }
+  .app-lists { align-self: end; }
+  .app-main { padding: 20px 24px; }
+  .app-dock.vds-bottom-nav { display: none; }
+}
