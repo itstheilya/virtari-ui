@@ -19,6 +19,32 @@ export interface ShaderParam {
  */
 export type ShaderInputKind = "pointer" | "trail" | "taps" | "scroll";
 
+/**
+ * Matter that the finger moves, worked out on a small grid while it moves. See `sim.ts`.
+ * The source reads it with `vec3 sim(vec2 uv)`, in CSS pixels.
+ */
+export interface ShaderSim {
+  /**
+   * `water`: `sim` is the height, then the slope across and down.
+   * `fluid`: `sim` is how far away what is here came from, across and down, then its speed.
+   */
+  kind: "water" | "fluid";
+  /** Half the width of the finger. */
+  reach: number;
+  /** Water: how deep the finger goes. Fluid: how much a press pours in, per second. */
+  depth: number;
+  /** Water: pixels a long wave travels in a second. Not used by a fluid. */
+  speed: number;
+  /** Water: 0 to 1, how much faster short waves are, which splits a splash into rings. Fluid: how strongly whirls keep turning. */
+  tension: number;
+  /** Seconds until about a third of the movement is left. */
+  fade: number;
+  /** Water only: how quickly short waves are worn away. */
+  thick: number;
+  /** Water: how firmly the surface returns to level. Fluid: how quickly the pattern forgets. Per second. */
+  level: number;
+}
+
 export interface ShaderDefinition<Params extends string = string> {
   name: string;
   /**
@@ -42,6 +68,8 @@ export interface ShaderDefinition<Params extends string = string> {
   grain?: number;
   /** What it reacts to. Only these uniforms exist in the source. */
   input?: readonly ShaderInputKind[];
+  /** Matter the finger moves. Needs an input of the finger. */
+  sim?: ShaderSim;
 }
 
 export interface ShaderPalette {

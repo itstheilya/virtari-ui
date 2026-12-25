@@ -63,12 +63,32 @@ vec3 ramp(float x) {
   return mix(c, u_c4, rampStep(x - 3.0));
 }`;
 
+/** The surface of water under a light wind: ten waves, each as fast as waves of its length are. */
+export const wind = `
+// Slope of the wind waves at a place in pixels, and how the surface curves: (sx, sy), (xx, yy, xy).
+void wind(vec2 q, float t, out vec2 slope, out vec3 curve) {
+  slope = vec2(0.0);
+  curve = vec3(0.0);
+  for (int i = 0; i < 10; i++) {
+    float n = float(i);
+    float turn = 0.7 + 2.39996 * n + u_seed;
+    vec2 dir = vec2(cos(turn), sin(turn));
+    float k = 6.2831853 / (330.0 * pow(0.83, n));
+    // Deep water: long waves run faster than short ones.
+    float at = dot(q, dir) * k - sqrt(110.0 * k) * t + n * 5.1 + u_seed * 3.0;
+    float steep = 0.05 * pow(0.96, n);
+    slope += dir * steep * cos(at);
+    curve -= steep * k * sin(at) * vec3(dir * dir, dir.x * dir.y);
+  }
+}`;
+
 const LIBRARY: Record<string, { code: string; needs?: readonly string[] }> = {
   hash: { code: hash },
   noise: { code: noise, needs: ["hash"] },
   fbm: { code: fbm, needs: ["noise"] },
   rotate: { code: rotate },
   ramp: { code: ramp },
+  wind: { code: wind },
 };
 
 /** The functions named, with what they need, each once and in order. */

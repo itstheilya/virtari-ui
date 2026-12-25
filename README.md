@@ -74,7 +74,7 @@ writes the React Native contract and installs its rule checker, which
 The registry can also be consumed with the official shadcn CLI:
 
 ```bash
-pnpm dlx shadcn@latest add itstheilya/virtari-ui/button#cli-v0.2.0
+pnpm dlx shadcn@latest add itstheilya/virtari-ui/button#cli-v0.1.9
 ```
 
 ## Legacy package installation

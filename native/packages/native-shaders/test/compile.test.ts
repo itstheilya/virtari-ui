@@ -1,17 +1,21 @@
 /** @jest-environment react-native-skia/jestEnv.js */
 import * as pack from "@virtari-packages/native-shaders-core";
-import { SHADER_PALETTES, createInput, createPalette, inputUniforms, moveInput, paramsOf, pressInput, scrollInput, stepInput, toSksl, type ShaderDefinition, type ShaderInputState } from "@virtari-packages/native-shaders-core";
+import { SHADER_PALETTES, createInput, createPalette, createSim, inputUniforms, moveInput, paramsOf, pressInput, readSim, scrollInput, stepInput, stepSim, toSksl, type ShaderDefinition, type ShaderInputState, type Sim } from "@virtari-packages/native-shaders-core";
 
 /* The real Skia compiler, as WebAssembly. A shader added to shaders-core is picked up from its export. */
 interface Kit {
   RuntimeEffect: { Make(source: string, onError?: (message: string) => void): Effect | null };
   MakeSurface(width: number, height: number): { getCanvas(): { drawPaint(paint: unknown): void }; makeImageSnapshot(): { readPixels(x: number, y: number, info: unknown): Uint8Array | null }; flush(): void };
   Paint: new () => { setShader(shader: unknown): void };
-  AlphaType: { Unpremul: unknown };
-  ColorType: { RGBA_8888: unknown };
+  MakeImage(info: unknown, bytes: Uint8Array, bytesPerRow: number): { makeShaderOptions(...how: unknown[]): unknown } | null;
+  TileMode: { Clamp: unknown };
+  FilterMode: { Linear: unknown };
+  MipmapMode: { None: unknown };
+  AlphaType: { Unpremul: unknown; Opaque: unknown };
+  ColorType: { RGBA_8888: unknown; RGBA_F16: unknown };
   ColorSpace: { SRGB: unknown };
 }
-interface Effect { getUniformCount(): number; getUniformName(index: number): string; getUniform(index: number): { columns: number; rows: number }; makeShader(uniforms: number[]): unknown }
+interface Effect { getUniformCount(): number; getUniformName(index: number): string; getUniform(index: number): { columns: number; rows: number }; makeShader(uniforms: number[]): unknown; makeShaderWithChildren(uniforms: number[], children: unknown[]): unknown }
 const kit = (globalThis as unknown as { CanvasKit: Kit }).CanvasKit;
 
 const isShader = (value: unknown): value is ShaderDefinition => !!value && typeof value === "object" && "source" in value && "kind" in value && "params" in value;
@@ -25,15 +29,18 @@ function build(shader: ShaderDefinition): Effect {
 }
 
 /** A finger that pressed, moved and is still down, on a box that scrolls. */
-function touched(): ShaderInputState {
+function touched(sim?: Sim | null, shader?: ShaderDefinition): ShaderInputState {
   const input = createInput();
   pressInput(input, 0.3, 0.4);
-  for (let index = 0; index < 12; index++) { moveInput(input, 0.3 + index * 0.03, 0.4); scrollInput(input, 0.5 + index * 0.01, 12); stepInput(input, 1 / 60); }
+  for (let index = 0; index < 12; index++) { moveInput(input, 0.3 + index * 0.03, 0.4); scrollInput(input, 0.5 + index * 0.01, 12); stepInput(input, 1 / 60); if (sim) stepSim(sim, input, 1 / 60, shader!.sim!); }
   return input;
 }
 
+const SIZE = 48;
+const matterOf = (shader: ShaderDefinition) => (shader.sim ? createSim(shader.sim.kind, SIZE, SIZE, 400) : null);
+
 /** Draws one frame on the processor and returns its pixels. */
-function draw(shader: ShaderDefinition, time: number, dark = false, input = createInput(), size = 24): Uint8Array {
+function draw(shader: ShaderDefinition, time: number, dark = false, input = createInput(), sim: Sim | null = null, size = SIZE): Uint8Array {
   const effect = build(shader);
   const palette = createPalette("brand", { ground: dark ? [0.2, 0, 0] : [0.98, 0, 0], brandHue: 265, accentHue: 130, dark });
   const values: Record<string, number[]> = {
@@ -43,6 +50,7 @@ function draw(shader: ShaderDefinition, time: number, dark = false, input = crea
   };
   // Only what the shader lists in `input` is declared, and Skia needs every declared uniform.
   for (const [name, value] of Object.entries(inputUniforms(input, shader.input))) values[name] = [value].flat();
+  if (shader.sim) values.u_grid = sim ? [sim.columns, sim.rows] : [1, 1];
   const uniforms: number[] = [];
   for (let index = 0; index < effect.getUniformCount(); index++) {
     const name = effect.getUniformName(index), { columns, rows } = effect.getUniform(index), value = values[name];
@@ -50,7 +58,10 @@ function draw(shader: ShaderDefinition, time: number, dark = false, input = crea
     uniforms.push(...value);
   }
   const surface = kit.MakeSurface(size, size), paint = new kit.Paint();
-  paint.setShader(effect.makeShader(uniforms));
+  const cells = sim ? readSim(sim) : new Uint16Array([0, 0, 0, 0x3c00]), [columns, rows] = values.u_grid ?? [1, 1];
+  // As the component does it: half floats, read as numbers.
+  const sheet = shader.sim && kit.MakeImage({ width: columns, height: rows, alphaType: kit.AlphaType.Opaque, colorType: kit.ColorType.RGBA_F16, colorSpace: kit.ColorSpace.SRGB }, new Uint8Array(cells.buffer), columns! * 8)!;
+  paint.setShader(sheet ? effect.makeShaderWithChildren(uniforms, [sheet.makeShaderOptions(kit.TileMode.Clamp, kit.TileMode.Clamp, kit.FilterMode.Linear, kit.MipmapMode.None)]) : effect.makeShader(uniforms));
   surface.getCanvas().drawPaint(paint);
   surface.flush();
   const pixels = surface.makeImageSnapshot().readPixels(0, 0, { width: size, height: size, alphaType: kit.AlphaType.Unpremul, colorType: kit.ColorType.RGBA_8888, colorSpace: kit.ColorSpace.SRGB });
@@ -90,7 +101,7 @@ describe.each(shaders.map((shader) => [shader.name, shader] as const))("%s", (_n
     const effect = build(shader), declared = new Set(Array.from({ length: effect.getUniformCount() }, (_, index) => effect.getUniformName(index)));
     const all = Object.keys(inputUniforms(createInput(), ["pointer", "trail", "taps", "scroll"])), wanted = Object.keys(inputUniforms(createInput(), shader.input));
     expect(all.filter((name) => declared.has(name)).sort()).toEqual(wanted.sort());
-    const rest = draw(shader, shader.still), live = draw(shader, shader.still, false, touched());
+    const rest = draw(shader, shader.still), sim = matterOf(shader), live = draw(shader, shader.still, false, touched(sim, shader), sim);
     const alphas = live.filter((_, index) => index % 4 === 3);
     if (shader.kind === "field") expect(alphas.every((alpha) => alpha === 255)).toBe(true);
     expect(live.some((value, index) => value !== rest[index])).toBe(true);

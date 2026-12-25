@@ -16,6 +16,7 @@ React Native packages ship no stylesheet. Styles are objects built from the them
 - `Lab` (type) from `@virtari-packages/native-shaders-core`; source: `native/packages/native-shaders-core/src/types.ts`.
 - `ShaderParam` (type) from `@virtari-packages/native-shaders-core`; source: `native/packages/native-shaders-core/src/types.ts`.
 - `ShaderInputKind` (type) from `@virtari-packages/native-shaders-core`; source: `native/packages/native-shaders-core/src/types.ts`.
+- `ShaderSim` (type) from `@virtari-packages/native-shaders-core`; source: `native/packages/native-shaders-core/src/types.ts`.
 - `ShaderDefinition` (type) from `@virtari-packages/native-shaders-core`; source: `native/packages/native-shaders-core/src/types.ts`.
 - `ShaderPalette` (type) from `@virtari-packages/native-shaders-core`; source: `native/packages/native-shaders-core/src/types.ts`.
 - `SHADER_STRENGTH` (export) from `@virtari-packages/native-shaders-core`; source: `native/packages/native-shaders-core/src/settings.ts`.
@@ -43,6 +44,11 @@ React Native packages ship no stylesheet. Styles are objects built from the them
 - `scrollInput` (export) from `@virtari-packages/native-shaders-core`; source: `native/packages/native-shaders-core/src/index.ts`.
 - `stepInput` (export) from `@virtari-packages/native-shaders-core`; source: `native/packages/native-shaders-core/src/index.ts`.
 - `ShaderInputState` (type) from `@virtari-packages/native-shaders-core`; source: `native/packages/native-shaders-core/src/index.ts`.
+- `SIM_CELLS` (export) from `@virtari-packages/native-shaders-core`; source: `native/packages/native-shaders-core/src/index.ts`.
+- `createSim` (export) from `@virtari-packages/native-shaders-core`; source: `native/packages/native-shaders-core/src/index.ts`.
+- `readSim` (export) from `@virtari-packages/native-shaders-core`; source: `native/packages/native-shaders-core/src/index.ts`.
+- `stepSim` (export) from `@virtari-packages/native-shaders-core`; source: `native/packages/native-shaders-core/src/index.ts`.
+- `Sim` (type) from `@virtari-packages/native-shaders-core`; source: `native/packages/native-shaders-core/src/index.ts`.
 - `grainTile` (export) from `@virtari-packages/native-shaders-core`; source: `native/packages/native-shaders-core/src/index.ts`.
 - `mesh` (export) from `@virtari-packages/native-shaders-core`; source: `native/packages/native-shaders-core/src/shaders/index.ts`.
 - `liquid` (export) from `@virtari-packages/native-shaders-core`; source: `native/packages/native-shaders-core/src/shaders/index.ts`.
@@ -121,6 +127,8 @@ export interface ShaderInputState {
   aim: Three;
   /** The same, eased. This is `u_pointer`. */
   place: Three;
+  /** Its speed on each axis, in boxes per second. It has weight: it starts, overtakes a little and settles. */
+  drift: [number, number];
   /** Eased speed of the finger in boxes per second, -1 to 1 on each axis. */
   velocity: [number, number];
   /** 0 to 1 while pressed. A spring, so it passes 1 for a moment and swings after release. */
@@ -129,6 +137,8 @@ export interface ShaderInputState {
   pressed: boolean;
   /** Six points on a chain behind the finger, nearest first, each with its strength. */
   trail: Three[];
+  /** The speed of each point. They have weight, so the chain swings out in a turn and overtakes when the finger stops. */
+  swing: [number, number][];
   /** The last four presses: place, then seconds since. A negative age is an empty place. */
   taps: Three[];
   nextTap: number;
@@ -267,6 +277,57 @@ Source: `native/packages/native-shaders-core/src/shaders/surge.ts`
 export function surgeFront(progress: number): { at: number; soft: number; gone: boolean };
 ```
 
+Source: `native/packages/native-shaders-core/src/sim.ts`
+
+```tsx
+export interface Sim {
+  kind: "water" | "fluid";
+  /** Cells on each axis, without the border, and the size of one in pixels. */
+  columns: number;
+  rows: number;
+  cell: number;
+  /** Water: height and its speed. Fluid: speed on each axis. One more cell on each side. */
+  a: Float32Array;
+  b: Float32Array;
+  /** Water: how much of the body stands in each cell. Fluid: the pressure. */
+  c: Float32Array;
+  /** Fluid: how far away what is in a cell came from. */
+  dx: Float32Array;
+  dy: Float32Array;
+  /** Working space. */
+  p: Float32Array;
+  q: Float32Array;
+  r: Float32Array;
+  /** Where the body stood, and whether it is in. */
+  last: [number, number, number];
+  /** What the shader reads: three half floats and 1 for each cell. */
+  texels: Uint16Array;
+  float: Float32Array;
+  bits: Int32Array;
+  /** The highest wave or the fastest stream of the last step. */
+  peak: number;
+  moving: boolean;
+}
+```
+
+Source: `native/packages/native-shaders-core/src/sim.ts`
+
+```tsx
+export function createSim(kind: Sim["kind"], width: number, height: number, cells: number): Sim;
+```
+
+Source: `native/packages/native-shaders-core/src/sim.ts`
+
+```tsx
+export function stepSim(sim: Sim, input: ShaderInputState, seconds: number, matter: ShaderSim): boolean;
+```
+
+Source: `native/packages/native-shaders-core/src/sim.ts`
+
+```tsx
+export function readSim(sim: Sim): Uint16Array;
+```
+
 Source: `native/packages/native-shaders-core/src/types.ts`
 
 ```tsx
@@ -287,6 +348,32 @@ Source: `native/packages/native-shaders-core/src/types.ts`
 
 ```tsx
 export type ShaderInputKind = "pointer" | "trail" | "taps" | "scroll";
+```
+
+Source: `native/packages/native-shaders-core/src/types.ts`
+
+```tsx
+export interface ShaderSim {
+  /**
+   * `water`: `sim` is the height, then the slope across and down.
+   * `fluid`: `sim` is how far away what is here came from, across and down, then its speed.
+   */
+  kind: "water" | "fluid";
+  /** Half the width of the finger. */
+  reach: number;
+  /** Water: how deep the finger goes. Fluid: how much a press pours in, per second. */
+  depth: number;
+  /** Water: pixels a long wave travels in a second. Not used by a fluid. */
+  speed: number;
+  /** Water: 0 to 1, how much faster short waves are, which splits a splash into rings. Fluid: how strongly whirls keep turning. */
+  tension: number;
+  /** Seconds until about a third of the movement is left. */
+  fade: number;
+  /** Water only: how quickly short waves are worn away. */
+  thick: number;
+  /** Water: how firmly the surface returns to level. Fluid: how quickly the pattern forgets. Per second. */
+  level: number;
+}
 ```
 
 Source: `native/packages/native-shaders-core/src/types.ts`
@@ -315,6 +402,8 @@ export interface ShaderDefinition<Params extends string = string> {
   grain?: number;
   /** What it reacts to. Only these uniforms exist in the source. */
   input?: readonly ShaderInputKind[];
+  /** Matter the finger moves. Needs an input of the finger. */
+  sim?: ShaderSim;
 }
 ```
 
@@ -376,5 +465,6 @@ export interface ShaderPalette {
 - `native/packages/native-shaders-core/src/shaders/trail.ts`
 - `native/packages/native-shaders-core/src/shaders/voice.ts`
 - `native/packages/native-shaders-core/src/shaders/wake.ts`
+- `native/packages/native-shaders-core/src/sim.ts`
 - `native/packages/native-shaders-core/src/types.ts`
 - `native/packages/native-shaders-core/package.json`

@@ -1,8 +1,8 @@
 import type { ShaderDefinition } from "../types";
 
 /**
- * A grid of dots that swell and fade in slow liquid waves, and rise under the
- * pointer. Transparent between the dots: a texture for a section, a card or an
+ * A grid of dots that swell and fade in slow liquid waves, and ride on the
+ * waves a finger makes. Transparent between the dots: a texture for a section, a card or an
  * empty state.
  */
 export const dots: ShaderDefinition<"gap" | "size" | "wave"> = {
@@ -16,6 +16,7 @@ export const dots: ShaderDefinition<"gap" | "size" | "wave"> = {
   },
   still: 6,
   input: ["pointer"],
+  sim: { kind: "water", reach: 54, depth: 26, speed: 240, tension: 0.6, fade: 1.2, thick: 300, level: 0.5 },
   source: `
 vec4 shade(vec2 uv, vec2 p, vec2 px, float t) {
   float one = 1.0 / (u_density * u_scale);
@@ -29,9 +30,9 @@ vec4 shade(vec2 uv, vec2 p, vec2 px, float t) {
   h = smoothstep(0.05, 1.0, h);
   float swell = mix(0.5, h, u_param.z);
 
-  vec2 hand = rotate((u_pointer.xy - 0.5) * u_size, -u_angle) / u_scale;
-  float near = u_pointer.z * exp(-dot(mid - hand, mid - hand) / (2.0 * 70.0 * 70.0));
-  swell = swell + (1.0 - swell) * near;
+  // They float: a finger lifts a wave under them that runs on.
+  float lift = sim(rotate(mid * u_scale, u_angle) / u_size + 0.5).x;
+  swell = clamp(swell + 0.09 * lift, 0.0, 1.0);
 
   float r = 0.5 * gap * u_param.y * (0.13 + 0.87 * swell);
   float d = length(px - mid) - r;

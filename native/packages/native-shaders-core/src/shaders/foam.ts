@@ -4,7 +4,7 @@ import type { ShaderDefinition } from "../types";
 /**
  * Soap bubbles packed together: thin lit walls, a soft dome and a small window
  * of light in each, over a deeper blurred layer. They rearrange slowly and
- * swell under the pointer. For an empty state, a playful hero or a large card.
+ * float on water that a finger moves. For an empty state, a playful hero or a large card.
  */
 export const foam: ShaderDefinition<"cells" | "walls" | "shine"> = {
   name: "foam",
@@ -19,6 +19,7 @@ export const foam: ShaderDefinition<"cells" | "walls" | "shine"> = {
   still: 6,
   grain: 0.05,
   input: ["pointer"],
+  sim: { kind: "water", reach: 50, depth: 34, speed: 230, tension: 0.4, fade: 1.2, thick: 500, level: 0.4 },
   source: `
 vec2 foamHash(vec2 cell) {
   vec3 q = fract(vec3(cell.xyx) * vec3(0.1031, 0.1030, 0.0973));
@@ -49,11 +50,9 @@ vec4 foamBubble(vec2 v, float t, float k) {
 vec4 shade(vec2 uv, vec2 p, vec2 px, float t) {
   t *= 0.09;
   float size = 2.4 + 4.6 * u_param.x;
-  // Under the finger the bubbles are pushed apart and look larger.
-  vec2 hand = (u_pointer.xy - 0.5) * u_size / min(u_size.x, u_size.y);
-  vec2 away = p - hand;
-  float near = u_pointer.z * exp(-dot(away, away) / 0.06);
-  vec2 pp = p - away * near * (0.3 + 0.14 * u_hold);
+  // The bubbles float on the water, so its waves carry them to and fro.
+  vec3 wave = sim(uv);
+  vec2 pp = p - 0.16 * wave.yz / (1.0 + 0.8 * length(wave.yz));
   float one = size / (u_density * u_scale * min(u_size.x, u_size.y));
   float way = 2.0 * u_dark - 1.0;
   vec2 lamp = vec2(-0.5, -0.62);

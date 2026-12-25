@@ -1,7 +1,7 @@
 import { controlText, directionProps, useDirection, useEnvironment, useReducedMotion, useTheme } from "../../lib/core";
 import {
-  SHADER_LIMITS, createInput, grainTile, inputUniforms, moveInput, paramsOf, placeInput, pressInput, releaseInput, scrollInput, stepInput, strengthOf,
-  type ShaderDefinition, type ShaderInputKind, type ShaderStrength,
+  SHADER_LIMITS, SIM_CELLS, createInput, createSim, grainTile, inputUniforms, moveInput, paramsOf, placeInput, pressInput, readSim, releaseInput, scrollInput, stepInput, stepSim, strengthOf,
+  type ShaderDefinition, type ShaderInputKind, type ShaderStrength, type Sim,
 } from "../../lib/shaders-core";
 import { withAlpha, type ViewRef } from "../../lib/utils";
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState, type ReactNode, type Ref } from "react";
@@ -12,7 +12,7 @@ import {
   type SkImage,
 } from "react-native-skia";
 import { scheduleOnRN } from "react-native-worklets";
-import { clampParams, compile, phone, specsOf, type Four } from "./compile";
+import { clampParams, compile, phone, sheetOf, specsOf, type Four } from "./compile";
 import { useShaderTouch, type ShaderTouch } from "./touch";
 import { SHADER, canvasPlan, labToColor, readPalette, type ShaderPaletteInput } from "./Shader.tokens";
 
@@ -77,6 +77,8 @@ export interface ShaderProps<P extends string = string> extends Omit<ViewProps, 
 }
 
 /** Milliseconds a frame must be apart from the one before, and while it follows a finger or a scroll. The display's own rhythm decides the rest. */
+/** Milliseconds of a frame that the matter may take. */
+const SIM_BUDGET = 4;
 const FRAME = 1000 / SHADER_LIMITS.fps - 4, LIVE_FRAME = 1000 / SHADER_LIMITS.liveFps - 4;
 const REST: Three = [0.5, 0.5, 0];
 const ZERO: Four = [0, 0, 0, 0];
@@ -175,6 +177,12 @@ export function Shader<P extends string = string>({
   const calm = useMemo(() => Object.assign({ u_pointer: REST as number[] }, inputUniforms(createInput(), kinds)), [kinds]);
   /* The state of `input.ts` and the place of the box live on the UI thread and are changed in place there. Only `feel` is a new value each frame. */
   const input = useSharedValue(createInput()), spot = useSharedValue(createSpot()), feel = useSharedValue(calm);
+  /* The matter of a shader that has some: a grid on the UI thread, and a picture of it for the shader. */
+  const matter = shader.sim ?? null, sim = useSharedValue<(Sim & { box?: number[]; steps?: number; cost?: number }) | null>(null);
+  const flatSheet = useMemo(() => (matter ? sheetOf(1, 1, new Uint16Array([0, 0, 0, 0x3c00])) : null), [matter]);
+  const sheet = useSharedValue<SkImage | null>(flatSheet), spent = useSharedValue<SkImage | null>(null);
+  const cells = useSharedValue(0);
+  const most = matter ? SIM_CELLS[matter.kind][Platform.OS === "web" ? (phone() ? "phone" : "desktop") : "native"] : 0;
   const moving = useSharedValue(false), awake = useSharedValue(false), stamp = useSharedValue(0), taken = useSharedValue(0);
   const own = useShaderTouch(), feed = (touch ?? own).feed;
   const specs = useMemo(() => specsOf(shader), [shader]);
@@ -275,7 +283,27 @@ export function Shader<P extends string = string>({
     }
     if (set.reacts && inside && (moving.value || shifted)) {
       const state = input.value;
-      moving.value = stepInput(state, Math.max(passed, 8) / 1000) || shifted;
+      const seconds = Math.max(passed, 8) / 1000;
+      let still = !stepInput(state, seconds) && !shifted;
+      if (matter && set.steady.u_size[0]! > 0) {
+        const size = set.steady.u_size;
+        let grid = sim.value;
+        if (!grid || grid.box !== size) sim.value = grid = Object.assign(createSim(matter.kind, size[0]!, size[1]!, cells.value || most), { box: size, steps: 0, cost: 0 });
+        const before = performance.now();
+        if (stepSim(grid, state, seconds, matter)) still = false;
+        /* A slow phone shows it in the first steps, when the matter has hardly moved. Then a coarser grid takes over. */
+        grid.steps!++;
+        if (grid.steps! > 2 && grid.steps! < 9) grid.cost! += performance.now() - before;
+        if (grid.steps === 8 && grid.cost! / 6 > SIM_BUDGET && (cells.value || most) > most / 3) {
+          cells.value = (cells.value || most) * 0.55;
+          sim.value = null;
+        }
+        // The canvas may still be drawing the last one, so the one before it goes.
+        spent.value?.dispose();
+        spent.value = sheet.value === flatSheet ? null : sheet.value;
+        sheet.value = sheetOf(grid.columns, grid.rows, readSim(grid));
+      }
+      moving.value = !still;
       feel.value = Object.assign({ u_pointer: state.place }, inputUniforms(state, kinds));
     }
     const busy = inside && (run.value || (set.reacts && moving.value));
@@ -285,7 +313,7 @@ export function Shader<P extends string = string>({
       else scheduleOnRN(sleep, stamp.value);
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps -- shared values never change
-  }, [kinds, scroll, giveWay, wake, sleep]);
+  }, [kinds, scroll, giveWay, wake, sleep, matter, cells, flatSheet]);
   frame.current = useFrameCallback(step, false);
 
   useAnimatedReaction(() => feed.value, (now, old) => {
@@ -325,7 +353,9 @@ export function Shader<P extends string = string>({
     spot.value = createSpot();
     feel.value = calm;
     moving.value = false;
-  }, [reacts, calm, input, spot, feel, moving]);
+    sim.value = null;
+    sheet.value = flatSheet;
+  }, [reacts, calm, input, spot, feel, moving, sim, sheet, flatSheet]);
   useEffect(() => {
     if (!watch) return;
     // A sleeping shader looks where it is a few times a second: it may have come into the window, or the page may scroll.
@@ -342,7 +372,8 @@ export function Shader<P extends string = string>({
 
   const uniforms = useDerivedValue(() => {
     const now = held.value;
-    return Object.assign({}, now.steady, now.reacts ? feel.value : now.calm, { u_time: now.time ?? clock.value, u_param: now.fixed ?? live.value });
+    const all = Object.assign({}, now.steady, now.reacts ? feel.value : now.calm, { u_time: now.time ?? clock.value, u_param: now.fixed ?? live.value });
+    return matter ? Object.assign(all, { u_grid: [sheet.value?.width() ?? 1, sheet.value?.height() ?? 1] }) : all;
   });
 
   /* The shader's own touches, when it wraps content. They are read as they pass; nothing is claimed. */
@@ -379,7 +410,7 @@ export function Shader<P extends string = string>({
                 <Group transform={[{ scale: 1 / pixelRatio }]}>
                   <Fill>
                     {effect
-                      ? <Effect source={effect} uniforms={uniforms} />
+                      ? <Effect source={effect} uniforms={uniforms}>{matter ? <ImageShader image={sheet} tx="clamp" ty="clamp" fit="none" /> : null}</Effect>
                       : <LinearGradient start={vec(0, 0)} end={vec(0, plan.height)} positions={[0, SHADER.gradientStop, 1]} colors={[tint, middle, strong].map((color) => labToColor(color, colors.palette.ground, strengthValue))} />}
                   </Fill>
                   <FadeMask {...mask} width={plan.width} height={plan.height} />

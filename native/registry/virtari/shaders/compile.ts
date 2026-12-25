@@ -1,6 +1,6 @@
 import { toSksl, type ShaderDefinition } from "../../lib/shaders-core";
 import { Platform } from "react-native";
-import { Skia, type SkRuntimeEffect } from "react-native-skia";
+import { AlphaType, ColorType, Skia, type SkImage, type SkRuntimeEffect } from "react-native-skia";
 
 const effects = new WeakMap<ShaderDefinition, SkRuntimeEffect | null>();
 /** Compiled once for each shader. Null when the device rejects the source. */
@@ -30,3 +30,10 @@ export function clampParams(specs: readonly Spec[], values: Partial<Record<strin
 }
 
 export const phone = () => Platform.OS !== "web" || typeof matchMedia !== "function" || matchMedia("(pointer: coarse)").matches;
+
+/** The cells of a simulation as an image of half floats, which a shader reads as numbers. */
+export function sheetOf(columns: number, rows: number, texels: Uint16Array): SkImage | null {
+  "worklet";
+  const bytes = new Uint8Array(texels.buffer, texels.byteOffset, texels.byteLength);
+  return Skia.Image.MakeImage({ width: columns, height: rows, alphaType: AlphaType.Opaque, colorType: ColorType.RGBA_F16 }, Skia.Data.fromBytes(bytes), columns * 8);
+}
