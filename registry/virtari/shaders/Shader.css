@@ -35,9 +35,8 @@
     contain: strict;
   }
 
-  /* Shown until the first frame, without WebGL, and when the shader does not compile. The script sets its colors. */
-  .vds-shader__art::before {
-    content: "";
+  /* Shown until the first frame, without WebGL, and when the shader does not compile. An element, so that glass sees it. */
+  .vds-shader__plain {
     position: absolute;
     inset: 0;
     background: var(--shader-fallback, none);
@@ -45,7 +44,7 @@
     transition: opacity var(--shader-reveal);
   }
 
-  .vds-shader__art[data-ready]::before {
+  .vds-shader__art[data-ready] > .vds-shader__plain {
     opacity: 0;
   }
 

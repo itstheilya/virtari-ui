@@ -1,4 +1,4 @@
-import { useLiquidGlass } from "@virtari-packages/surface-liquid-glass/effect";
+import { useCrystalGlass } from "@virtari-packages/surface-crystal-glass/effect";
 import { Fragment, lazy, Suspense, startTransition, useState, useEffect, useSyncExternalStore, type ComponentType } from "react";
 import { useTranslation } from "react-i18next";
 import { Toaster } from "@virtari-packages/react-toast";
@@ -250,7 +250,8 @@ function readSettings(): Settings {
 /** `start` wins over the saved settings: the look of the page the docs were opened from. */
 export default function App({ start }: { start?: Partial<Settings> } = {}) {
   const { i18n, t } = useTranslation();
-  useLiquidGlass();
+  /* Pure liquid glass, until the page asks for crystal. */
+  useCrystalGlass({ mode: "liquid" });
   const saved = { ...readSettings(), ...start };
   const route = useHashRoute();
   const [hashLocale, headed] = route.split("|") as [Locale, string];

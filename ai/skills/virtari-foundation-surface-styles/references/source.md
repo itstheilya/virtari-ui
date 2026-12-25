@@ -595,7 +595,222 @@
   --vds-glass-cast: 0 16.5px 36px rgb(0 0 0 / 0.08), 0 28px 70px rgb(0 0 0 / 0.16);
 }
 
-/* ── Crystal glass ────────────────────────────────────────────────────────────────────────────
+/* ── Text on glass ────────────────────────────────────────────────────────────────────────────
+   Glass shows what is behind it, toned towards white or black but never flat. Muted text and
+   placeholders are drawn nearer the text color there, so they hold 4.5:1 over a strong color. */
+[data-vds-glass-tone] {
+  --vds-color-text: var(--vds-color-neutral-12);
+  --vds-color-text-muted: color-mix(in oklch, var(--vds-color-neutral-12) 88%, transparent);
+  --vds-color-text-subtle: var(--vds-color-text-muted);
+  --vds-color-text-placeholder: var(--vds-color-text-muted);
+  --vds-color-icon: var(--vds-color-text);
+  --vds-color-icon-muted: var(--vds-color-text-muted);
+  --vds-color-icon-subtle: var(--vds-color-text-muted);
+}
+/* The page behind is the other tone, and the glass has taken it: so does everything written on it. */
+[data-vds-glass-flip][data-vds-glass-tone="dark"] {
+  --vds-color-text: oklch(0.96 0 0);
+  --vds-color-text-muted: oklch(0.96 0 0 / 0.88);
+  --vds-color-text-disabled: oklch(0.96 0 0 / 0.5);
+  color: var(--vds-color-text);
+}
+[data-vds-glass-flip][data-vds-glass-tone="light"] {
+  --vds-color-text: oklch(0.2 0 0);
+  --vds-color-text-muted: oklch(0.2 0 0 / 0.88);
+  --vds-color-text-disabled: oklch(0.2 0 0 / 0.5);
+  color: var(--vds-color-text);
+}
+
+/* An accordion names its colors on the list: an item of glass reads them again for its own tone. */
+.vds-accordion-item[data-vds-glass-tone] {
+  --accordion-text: var(--vds-color-text);
+  --accordion-text-hover: var(--vds-color-text);
+  --accordion-color-text: var(--vds-color-text);
+  --accordion-color-text-hover: var(--vds-color-text);
+  --accordion-color-text-muted: var(--vds-color-text-muted);
+  --accordion-icon-color: var(--vds-color-text-muted);
+}
+
+/* A clear button keeps the hue of its color in its label, at a lightness that reads over whatever
+   is behind the glass: as dark as the text on light glass, as light on dark glass. */
+.vds-button[data-vds-glass-tone="light"]:not([data-variant="solid"]),
+.vds-button-group[data-vds-glass-tone="light"] > .vds-button:not([data-variant="solid"]) {
+  --vds-glass-ink: oklch(from var(--button-color-text) min(l, 0.29) c h);
+}
+.vds-button[data-vds-glass-tone="dark"]:not([data-variant="solid"]),
+.vds-button-group[data-vds-glass-tone="dark"] > .vds-button:not([data-variant="solid"]) {
+  --vds-glass-ink: oklch(from var(--button-color-text) max(l, 0.88) min(c, 0.11) h);
+}
+.vds-button[data-vds-glass-tone]:not([data-variant="solid"]),
+.vds-button-group[data-vds-glass-tone] > .vds-button:not([data-variant="solid"]) {
+  --button-text: var(--vds-glass-ink, var(--vds-color-text));
+  --button-text-hover: var(--button-text);
+  --button-text-active: var(--button-text);
+}
+
+/* ── States ──
+   A border under the glass is not seen, so a state that was a border color is an outline or a
+   color in the glass. */
+:is(.vds-input, .vds-textarea, .vds-select-trigger, .vds-combobox-trigger, .vds-number-input, .vds-tag-input)[data-vds-glass-ready]:is([aria-invalid="true"], [data-invalid]):not(button:focus-visible) {
+  outline: 1.5px solid var(--vds-color-danger-9);
+  outline-offset: -1.5px;
+}
+:is(.vds-input, .vds-textarea, .vds-number-input, .vds-tag-input)[data-vds-glass-ready]:focus-within {
+  outline: 1px solid var(--vds-field-focus-border);
+  outline-offset: -1px;
+}
+:is(.vds-checkbox-card:has([data-state="checked"]), .vds-radio-card:has([data-state="checked"]))[data-vds-glass] {
+  --vds-glass-dye: color-mix(in oklch, var(--vds-color-primary-9) 22%, transparent);
+  outline: 1.5px solid var(--vds-color-primary-9);
+  outline-offset: -1.5px;
+}
+.vds-toggle[data-state="on"][data-vds-glass] {
+  --vds-glass-dye: color-mix(in oklch, var(--vds-color-primary-9) 30%, transparent);
+}
+/* A soft button is dyed lightly in its color: the tint of its glass, pale on a light page and deep
+   on a dark one, so the glass keeps the tone of the page and its label the same ink. */
+.vds-button[data-variant="soft"][data-vds-glass] {
+  --vds-glass-tint: oklch(from var(--button-color-solid) var(--_vds-glass-dye-l, 0.88) min(c, 0.13) h);
+}
+/* A solid button is painted in its own color, a little brighter than the fill: glass lets light in. */
+.vds-button[data-variant="solid"][data-vds-glass]:not([data-vds-glass-ready], [data-color="warning"], [data-color="contrast"], [data-color="accent"]) {
+  background-color: oklch(from var(--button-bg) calc(l + 0.03) calc(c * 1.06) h);
+}
+
+/* An attached group is one piece of glass. Its members lie on it with no fill of their own at
+   rest, and the line between two of them is all that is left of their borders. */
+.vds-button-group[data-vds-glass-ready]::after {
+  box-shadow: none;
+}
+.vds-button-group[data-vds-glass-ready] > .vds-button {
+  border-color: transparent;
+  box-shadow: none;
+}
+.vds-button-group[data-vds-glass-ready] > .vds-button:not(:hover, :active, :focus-visible) {
+  background-color: transparent;
+}
+/* The canvas is the group's last child: the last button is still the last member, and keeps its round end. */
+.vds-button-group[data-vds-glass][data-orientation="horizontal"] > .vds-button:nth-last-child(1 of .vds-button) {
+  border-inline-end-width: var(--button-border-width);
+  border-start-end-radius: var(--button-radius);
+  border-end-end-radius: var(--button-radius);
+}
+.vds-button-group[data-vds-glass][data-orientation="vertical"] > .vds-button:nth-last-child(1 of .vds-button) {
+  border-block-end-width: var(--button-border-width);
+  border-end-start-radius: var(--button-radius);
+  border-end-end-radius: var(--button-radius);
+}
+/* A group of solid buttons is painted in the color its members have, as one solid button is. */
+.vds-button-group[data-vds-glass]:has(> .vds-button[data-variant="solid"]):not([data-vds-glass-ready]) {
+  background-color: var(--vds-glass-group-color, var(--vds-color-primary-solid));
+}
+.vds-button-group[data-vds-glass-ready][data-orientation="horizontal"] > .vds-button:not(:first-child) {
+  border-inline-start-color: color-mix(in oklch, currentColor 18%, transparent);
+}
+.vds-button-group[data-vds-glass-ready][data-orientation="vertical"] > .vds-button:not(:first-child) {
+  border-block-start-color: color-mix(in oklch, currentColor 18%, transparent);
+}
+/* A group of soft buttons is dyed as one soft button is, in the color its members have. */
+.vds-button-group[data-vds-glass]:has(> .vds-button[data-variant="soft"]) {
+  --vds-glass-tint: oklch(from var(--vds-glass-group-color, var(--vds-color-primary-solid)) var(--_vds-glass-dye-l, 0.88) min(c, 0.13) h);
+}
+.vds-button-group[data-vds-glass]:has(> .vds-button[data-color="success"]) { --vds-glass-group-color: var(--vds-color-success-solid); }
+.vds-button-group[data-vds-glass]:has(> .vds-button[data-color="warning"]) { --vds-glass-group-color: var(--vds-color-warning-solid); }
+.vds-button-group[data-vds-glass]:has(> .vds-button[data-color="danger"]) { --vds-glass-group-color: var(--vds-color-danger-solid); }
+.vds-button-group[data-vds-glass]:has(> .vds-button[data-color="info"]) { --vds-glass-group-color: var(--vds-color-info-solid); }
+.vds-button-group[data-vds-glass]:has(> .vds-button[data-color="accent"]) { --vds-glass-group-color: var(--vds-color-accent-solid, var(--vds-color-accent-emphasis)); }
+.vds-button-group[data-vds-glass]:has(> .vds-button[data-color="contrast"]) { --vds-glass-group-color: var(--vds-color-bg-inverse); }
+
+/* ── Structure ────────────────────────────────────────────────────────────────────────────────
+   The canvas is the last child of its host. Rules that ask for the last child mean the last
+   part: said again here for the one before the canvas. */
+.vds-card > :where(.vds-card-header, .vds-card-content, .vds-card-footer):nth-last-child(1 of :not([data-vds-glass-canvas])) {
+  padding-block-end: var(--card-padding-block);
+}
+
+/* ── Travelling parts ─────────────────────────────────────────────────────────────────────────
+   The selection of Tabs, SegmentedControl and BottomNav and the knob of a Switch or Slider, at
+   rest and while a lens is drawn in their place (follow-lens.ts). Keep this section last. */
+
+/* On a track of glass the selection rests as a soft darker pill, and every label has the text color. */
+.vds-tabs-list[data-variant="segmented"][data-vds-glass-ready] {
+  --vds-glass-pill: rgb(0 0 0 / 0.075);
+}
+.vds-tabs-list[data-variant="segmented"][data-vds-glass-ready][data-vds-glass-tone="dark"] {
+  --vds-glass-pill: rgb(0 0 0 / 0.34);
+}
+.vds-tabs-list[data-variant="segmented"][data-vds-glass-ready] .vds-tabs-trigger {
+  --tabs-trigger-color: var(--vds-color-text);
+  --tabs-trigger-color-hover: var(--vds-color-text);
+  --tabs-trigger-bg-active: var(--vds-glass-pill);
+  --tabs-trigger-shadow-active: none;
+}
+.vds-tabs-list[data-variant="segmented"][data-vds-glass-ready][data-animated="true"]::after {
+  background-color: var(--vds-glass-pill);
+  box-shadow: none;
+}
+
+/* The lens has taken the pill's place. Around it the labels read as unselected: the lens paints
+   the selected color itself, cut to its own shape. */
+.vds-tabs-list[data-vds-glass-moving]::after {
+  opacity: 0;
+}
+.vds-tabs-list[data-vds-glass-moving] .vds-tabs-trigger {
+  transition: scale var(--vds-spring-press-duration, 300ms) var(--vds-spring-press, ease-out);
+}
+.vds-tabs-list[data-vds-glass-traveling] .vds-tabs-trigger {
+  color: var(--tabs-trigger-color) !important;
+}
+.vds-tabs-list[data-vds-glass-traveling] .vds-tabs-trigger .vds-control-text {
+  background-image: none;
+  -webkit-text-fill-color: currentColor;
+}
+
+/* A bar of glass: the selection is a pill as wide as its tab, and the component's own is not shown. */
+[data-vds-glass-pill] {
+  background-color: rgb(0 0 0 / 0.075);
+}
+[data-vds-glass-tone="dark"] > [data-vds-glass-pill] {
+  background-color: rgb(0 0 0 / 0.34);
+}
+.vds-bottom-nav[data-vds-glass-lensed] .vds-bottom-nav__sliding-indicator {
+  visibility: hidden;
+}
+.vds-bottom-nav[data-vds-glass-lensed] .vds-bottom-nav__item .vds-bottom-nav__icon::before {
+  display: none;
+}
+/* Sideways drags the selection; the page still scrolls up and down. */
+.vds-bottom-nav[data-vds-glass-lensed] .vds-bottom-nav__item {
+  touch-action: pan-y;
+}
+.vds-bottom-nav[data-vds-glass-moving] .vds-bottom-nav__item {
+  color: var(--item-color) !important;
+  transition-property: background-color, transform;
+}
+
+/* A knob whose lens is drawn. It comes back in one frame: its fill does not fade in. */
+.vds-switch-thumb[data-vds-glass-moving] {
+  opacity: 0;
+}
+[data-surface-style="liquid-glass"] .vds-slider-thumb {
+  transition:
+    box-shadow var(--vds-duration-fast, 100ms) var(--vds-ease-out, ease-out),
+    scale var(--_lift);
+}
+.vds-slider-thumb[data-vds-glass-moving] {
+  background-color: transparent !important;
+  border-color: transparent !important;
+  box-shadow: none !important;
+  outline-color: transparent !important;
+}
+
+```
+
+## packages/surface-crystal-glass/src/index.css
+
+```css
+/* Crystal glass. Load it after the stylesheet of liquid glass, which it builds on.
+
    How a part looks before its glass is drawn, and how a bar or a pane looks for good (still.ts):
    the tint, the rim and the shine of the drawn glass. Only what the page passes under blurs it: a
    blur on a part that scrolls is worked out every frame. The covers are computed: text stays at
@@ -700,213 +915,70 @@
   box-shadow: none;
 }
 
-/* ── Text on glass ────────────────────────────────────────────────────────────────────────────
-   Glass shows what is behind it, toned towards white or black but never flat. Muted text and
-   placeholders are drawn nearer the text color there, so they hold 4.5:1 over a strong color. */
-[data-vds-glass-tone] {
-  --vds-color-text: var(--vds-color-neutral-12);
-  --vds-color-text-muted: color-mix(in oklch, var(--vds-color-neutral-12) 88%, transparent);
-  --vds-color-text-subtle: var(--vds-color-text-muted);
-  --vds-color-text-placeholder: var(--vds-color-text-muted);
-  --vds-color-icon: var(--vds-color-text);
-  --vds-color-icon-muted: var(--vds-color-text-muted);
-  --vds-color-icon-subtle: var(--vds-color-text-muted);
-}
-/* The page behind is the other tone, and the glass has taken it: so does everything written on it. */
-[data-vds-glass-flip][data-vds-glass-tone="dark"] {
-  --vds-color-text: oklch(0.96 0 0);
-  --vds-color-text-muted: oklch(0.96 0 0 / 0.88);
-  --vds-color-text-disabled: oklch(0.96 0 0 / 0.5);
-  color: var(--vds-color-text);
-}
-[data-vds-glass-flip][data-vds-glass-tone="light"] {
-  --vds-color-text: oklch(0.2 0 0);
-  --vds-color-text-muted: oklch(0.2 0 0 / 0.88);
-  --vds-color-text-disabled: oklch(0.2 0 0 / 0.5);
-  color: var(--vds-color-text);
-}
-
-/* An accordion names its colors on the list: an item of glass reads them again for its own tone. */
-.vds-accordion-item[data-vds-glass-tone] {
-  --accordion-text: var(--vds-color-text);
-  --accordion-text-hover: var(--vds-color-text);
-  --accordion-color-text: var(--vds-color-text);
-  --accordion-color-text-hover: var(--vds-color-text);
-  --accordion-color-text-muted: var(--vds-color-text-muted);
-  --accordion-icon-color: var(--vds-color-text-muted);
-}
-
-/* A clear button keeps the hue of its color in its label, at a lightness that reads over whatever
-   is behind the glass: as dark as the text on light glass, as light on dark glass. */
-.vds-button[data-vds-glass-tone="light"]:not([data-variant="solid"]),
-.vds-button-group[data-vds-glass-tone="light"] > .vds-button:not([data-variant="solid"]) {
-  --vds-glass-ink: oklch(from var(--button-color-text) min(l, 0.29) c h);
-}
-.vds-button[data-vds-glass-tone="dark"]:not([data-variant="solid"]),
-.vds-button-group[data-vds-glass-tone="dark"] > .vds-button:not([data-variant="solid"]) {
-  --vds-glass-ink: oklch(from var(--button-color-text) max(l, 0.88) min(c, 0.11) h);
-}
-.vds-button[data-vds-glass-tone]:not([data-variant="solid"]),
-.vds-button-group[data-vds-glass-tone] > .vds-button:not([data-variant="solid"]) {
-  --button-text: var(--vds-glass-ink, var(--vds-color-text));
-  --button-text-hover: var(--button-text);
-  --button-text-active: var(--button-text);
-}
-
-/* ── States ──
-   A border under the glass is not seen, so a state that was a border color is an outline or a
-   color in the glass. */
-:is(.vds-input, .vds-textarea, .vds-select-trigger, .vds-combobox-trigger, .vds-number-input, .vds-tag-input):is([data-vds-glass-ready], [data-vds-glass-still]):is([aria-invalid="true"], [data-invalid]):not(button:focus-visible) {
+/* ── States ───────────────────────────────────────────────────────────────────────────────────
+   What liquid glass says for a part that is drawn, for a part that is not drawn yet. */
+:is(.vds-input, .vds-textarea, .vds-select-trigger, .vds-combobox-trigger, .vds-number-input, .vds-tag-input)[data-vds-glass-still]:is([aria-invalid="true"], [data-invalid]):not(button:focus-visible) {
   outline: 1.5px solid var(--vds-color-danger-9);
   outline-offset: -1.5px;
 }
-:is(.vds-input, .vds-textarea, .vds-number-input, .vds-tag-input):is([data-vds-glass-ready], [data-vds-glass-still]):focus-within {
+:is(.vds-input, .vds-textarea, .vds-number-input, .vds-tag-input)[data-vds-glass-still]:focus-within {
   outline: 1px solid var(--vds-field-focus-border);
   outline-offset: -1px;
 }
-:is(.vds-checkbox-card:has([data-state="checked"]), .vds-radio-card:has([data-state="checked"])):is([data-vds-glass], [data-vds-glass-still]) {
+:is(.vds-checkbox-card:has([data-state="checked"]), .vds-radio-card:has([data-state="checked"]))[data-vds-glass-still] {
   --vds-glass-dye: color-mix(in oklch, var(--vds-color-primary-9) 22%, transparent);
   outline: 1.5px solid var(--vds-color-primary-9);
   outline-offset: -1.5px;
 }
-.vds-toggle[data-state="on"]:is([data-vds-glass], [data-vds-glass-still]) {
+.vds-toggle[data-state="on"][data-vds-glass-still] {
   --vds-glass-dye: color-mix(in oklch, var(--vds-color-primary-9) 30%, transparent);
 }
-/* A soft button is dyed lightly in its color: the tint of its glass, pale on a light page and deep
-   on a dark one, so the glass keeps the tone of the page and its label the same ink. */
-.vds-button[data-variant="soft"]:is([data-vds-glass], [data-vds-glass-still]) {
+.vds-button[data-variant="soft"][data-vds-glass-still] {
   --vds-glass-tint: oklch(from var(--button-color-solid) var(--_vds-glass-dye-l, 0.88) min(c, 0.13) h);
 }
-/* A solid button is painted in its own color, a little brighter than the fill: glass lets light in. */
-.vds-button[data-variant="solid"][data-vds-glass]:not([data-vds-glass-ready], [data-color="warning"], [data-color="contrast"], [data-color="accent"]) {
-  background-color: oklch(from var(--button-bg) calc(l + 0.03) calc(c * 1.06) h);
-}
-
-/* An attached group is one piece of glass. Its members lie on it with no fill of their own at
-   rest, and the line between two of them is all that is left of their borders. */
-.vds-button-group:is([data-vds-glass-ready], [data-vds-glass-still])::after {
+.vds-button-group[data-vds-glass-still]::after {
   box-shadow: none;
 }
-.vds-button-group:is([data-vds-glass-ready], [data-vds-glass-still]) > .vds-button {
+.vds-button-group[data-vds-glass-still] > .vds-button {
   border-color: transparent;
   box-shadow: none;
 }
-.vds-button-group:is([data-vds-glass-ready], [data-vds-glass-still]) > .vds-button:not(:hover, :active, :focus-visible) {
+.vds-button-group[data-vds-glass-still] > .vds-button:not(:hover, :active, :focus-visible) {
   background-color: transparent;
 }
-/* The canvas is the group's last child: the last button is still the last member, and keeps its round end. */
-.vds-button-group[data-vds-glass][data-orientation="horizontal"] > .vds-button:nth-last-child(1 of .vds-button) {
-  border-inline-end-width: var(--button-border-width);
-  border-start-end-radius: var(--button-radius);
-  border-end-end-radius: var(--button-radius);
-}
-.vds-button-group[data-vds-glass][data-orientation="vertical"] > .vds-button:nth-last-child(1 of .vds-button) {
-  border-block-end-width: var(--button-border-width);
-  border-end-start-radius: var(--button-radius);
-  border-end-end-radius: var(--button-radius);
-}
-/* A group of solid buttons is painted in the color its members have, as one solid button is. */
-.vds-button-group:is([data-vds-glass], [data-vds-glass-still]):has(> .vds-button[data-variant="solid"]):not([data-vds-glass-ready]) {
+.vds-button-group[data-vds-glass-still]:has(> .vds-button[data-variant="solid"]):not([data-vds-glass-ready]) {
   background-color: var(--vds-glass-group-color, var(--vds-color-primary-solid));
 }
-.vds-button-group:is([data-vds-glass-ready], [data-vds-glass-still])[data-orientation="horizontal"] > .vds-button:not(:first-child) {
+.vds-button-group[data-vds-glass-still][data-orientation="horizontal"] > .vds-button:not(:first-child) {
   border-inline-start-color: color-mix(in oklch, currentColor 18%, transparent);
 }
-.vds-button-group:is([data-vds-glass-ready], [data-vds-glass-still])[data-orientation="vertical"] > .vds-button:not(:first-child) {
+.vds-button-group[data-vds-glass-still][data-orientation="vertical"] > .vds-button:not(:first-child) {
   border-block-start-color: color-mix(in oklch, currentColor 18%, transparent);
 }
-/* A group of soft buttons is dyed as one soft button is, in the color its members have. */
-.vds-button-group:is([data-vds-glass], [data-vds-glass-still]):has(> .vds-button[data-variant="soft"]) {
+.vds-button-group[data-vds-glass-still]:has(> .vds-button[data-variant="soft"]) {
   --vds-glass-tint: oklch(from var(--vds-glass-group-color, var(--vds-color-primary-solid)) var(--_vds-glass-dye-l, 0.88) min(c, 0.13) h);
 }
-.vds-button-group:is([data-vds-glass], [data-vds-glass-still]):has(> .vds-button[data-color="success"]) { --vds-glass-group-color: var(--vds-color-success-solid); }
-.vds-button-group:is([data-vds-glass], [data-vds-glass-still]):has(> .vds-button[data-color="warning"]) { --vds-glass-group-color: var(--vds-color-warning-solid); }
-.vds-button-group:is([data-vds-glass], [data-vds-glass-still]):has(> .vds-button[data-color="danger"]) { --vds-glass-group-color: var(--vds-color-danger-solid); }
-.vds-button-group:is([data-vds-glass], [data-vds-glass-still]):has(> .vds-button[data-color="info"]) { --vds-glass-group-color: var(--vds-color-info-solid); }
-.vds-button-group:is([data-vds-glass], [data-vds-glass-still]):has(> .vds-button[data-color="accent"]) { --vds-glass-group-color: var(--vds-color-accent-solid, var(--vds-color-accent-emphasis)); }
-.vds-button-group:is([data-vds-glass], [data-vds-glass-still]):has(> .vds-button[data-color="contrast"]) { --vds-glass-group-color: var(--vds-color-bg-inverse); }
-
-/* ── Structure ────────────────────────────────────────────────────────────────────────────────
-   The canvas is the last child of its host. Rules that ask for the last child mean the last
-   part: said again here for the one before the canvas. */
-.vds-card > :where(.vds-card-header, .vds-card-content, .vds-card-footer):nth-last-child(1 of :not([data-vds-glass-canvas])) {
-  padding-block-end: var(--card-padding-block);
-}
-
-/* ── Travelling parts ─────────────────────────────────────────────────────────────────────────
-   The selection of Tabs, SegmentedControl and BottomNav and the knob of a Switch or Slider, at
-   rest and while a lens is drawn in their place (follow-lens.ts). Keep this section last. */
-
-/* On a track of glass the selection rests as a soft darker pill, and every label has the text color. */
-.vds-tabs-list[data-variant="segmented"]:is([data-vds-glass-ready], [data-vds-glass-still]) {
+.vds-button-group[data-vds-glass-still]:has(> .vds-button[data-color="success"]) { --vds-glass-group-color: var(--vds-color-success-solid); }
+.vds-button-group[data-vds-glass-still]:has(> .vds-button[data-color="warning"]) { --vds-glass-group-color: var(--vds-color-warning-solid); }
+.vds-button-group[data-vds-glass-still]:has(> .vds-button[data-color="danger"]) { --vds-glass-group-color: var(--vds-color-danger-solid); }
+.vds-button-group[data-vds-glass-still]:has(> .vds-button[data-color="info"]) { --vds-glass-group-color: var(--vds-color-info-solid); }
+.vds-button-group[data-vds-glass-still]:has(> .vds-button[data-color="accent"]) { --vds-glass-group-color: var(--vds-color-accent-solid, var(--vds-color-accent-emphasis)); }
+.vds-button-group[data-vds-glass-still]:has(> .vds-button[data-color="contrast"]) { --vds-glass-group-color: var(--vds-color-bg-inverse); }
+.vds-tabs-list[data-variant="segmented"][data-vds-glass-still] {
   --vds-glass-pill: rgb(0 0 0 / 0.075);
 }
-.vds-tabs-list[data-variant="segmented"]:is([data-vds-glass-ready], [data-vds-glass-still])[data-vds-glass-tone="dark"] {
+.vds-tabs-list[data-variant="segmented"][data-vds-glass-still][data-vds-glass-tone="dark"] {
   --vds-glass-pill: rgb(0 0 0 / 0.34);
 }
-.vds-tabs-list[data-variant="segmented"]:is([data-vds-glass-ready], [data-vds-glass-still]) .vds-tabs-trigger {
+.vds-tabs-list[data-variant="segmented"][data-vds-glass-still] .vds-tabs-trigger {
   --tabs-trigger-color: var(--vds-color-text);
   --tabs-trigger-color-hover: var(--vds-color-text);
   --tabs-trigger-bg-active: var(--vds-glass-pill);
   --tabs-trigger-shadow-active: none;
 }
-.vds-tabs-list[data-variant="segmented"]:is([data-vds-glass-ready], [data-vds-glass-still])[data-animated="true"]::after {
+.vds-tabs-list[data-variant="segmented"][data-vds-glass-still][data-animated="true"]::after {
   background-color: var(--vds-glass-pill);
   box-shadow: none;
-}
-
-/* The lens has taken the pill's place. Around it the labels read as unselected: the lens paints
-   the selected color itself, cut to its own shape. */
-.vds-tabs-list[data-vds-glass-moving]::after {
-  opacity: 0;
-}
-.vds-tabs-list[data-vds-glass-moving] .vds-tabs-trigger {
-  transition: scale var(--vds-spring-press-duration, 300ms) var(--vds-spring-press, ease-out);
-}
-.vds-tabs-list[data-vds-glass-traveling] .vds-tabs-trigger {
-  color: var(--tabs-trigger-color) !important;
-}
-.vds-tabs-list[data-vds-glass-traveling] .vds-tabs-trigger .vds-control-text {
-  background-image: none;
-  -webkit-text-fill-color: currentColor;
-}
-
-/* A bar of glass: the selection is a pill as wide as its tab, and the component's own is not shown. */
-[data-vds-glass-pill] {
-  background-color: rgb(0 0 0 / 0.075);
-}
-[data-vds-glass-tone="dark"] > [data-vds-glass-pill] {
-  background-color: rgb(0 0 0 / 0.34);
-}
-.vds-bottom-nav[data-vds-glass-lensed] .vds-bottom-nav__sliding-indicator {
-  visibility: hidden;
-}
-.vds-bottom-nav[data-vds-glass-lensed] .vds-bottom-nav__item .vds-bottom-nav__icon::before {
-  display: none;
-}
-/* Sideways drags the selection; the page still scrolls up and down. */
-.vds-bottom-nav[data-vds-glass-lensed] .vds-bottom-nav__item {
-  touch-action: pan-y;
-}
-.vds-bottom-nav[data-vds-glass-moving] .vds-bottom-nav__item {
-  color: var(--item-color) !important;
-  transition-property: background-color, transform;
-}
-
-/* A knob whose lens is drawn. It comes back in one frame: its fill does not fade in. */
-.vds-switch-thumb[data-vds-glass-moving] {
-  opacity: 0;
-}
-[data-surface-style="liquid-glass"] .vds-slider-thumb {
-  transition:
-    box-shadow var(--vds-duration-fast, 100ms) var(--vds-ease-out, ease-out),
-    scale var(--_lift);
-}
-.vds-slider-thumb[data-vds-glass-moving] {
-  background-color: transparent !important;
-  border-color: transparent !important;
-  box-shadow: none !important;
-  outline-color: transparent !important;
 }
 
 ```

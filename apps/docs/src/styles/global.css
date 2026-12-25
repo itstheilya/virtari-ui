@@ -6,6 +6,7 @@
 @import "@virtari-packages/surface-elevated";
 @import "@virtari-packages/surface-glass";
 @import "@virtari-packages/surface-liquid-glass";
+@import "@virtari-packages/surface-crystal-glass";
 
 /* Component styles. The editors, flow, data table and color picker are large, so
    the pages that show them import those stylesheets themselves. */

@@ -10,15 +10,12 @@
 // they keep their translucent CSS, which sits on the glass of the surface they are in.
 
 import type { GlassLayerOptions, GlassOptics } from './layer'
-import type { StillGlass } from './still'
 
 export type GlassPart = {
   /** Matched inside a liquid glass root. */
   selector: string
   /** Read once when the glass is made. Null: this one keeps its CSS look. */
   options: (el: HTMLElement) => GlassLayerOptions | null
-  /** What it is as light glass (still.ts). Default `control`. */
-  still?: (el: HTMLElement) => StillGlass
 }
 
 /** The card's own optics (GlassCard): no light of its own, no shadow from the glass: the CSS casts it. */
@@ -130,23 +127,23 @@ export const GLASS_PARTS: GlassPart[] = [
   { selector: '.vds-input', options: (el) => (el.closest('.vds-input-group, .vds-number-input, .vds-otp-input, .vds-color-picker') ? null : control()) },
   { selector: '.vds-textarea, .vds-select-trigger, .vds-combobox-trigger, .vds-number-input, .vds-tag-input', options: () => control() },
   // Tracks and bars.
-  { selector: '.vds-tabs-list[data-variant="segmented"], .vds-segmented-radio', options: () => control(), still: () => 'bar' },
-  { selector: '.vds-bottom-nav', options: (el) => (el.dataset.variant === 'floating' ? control({ floating: true, flash: 0.25, slack: el.dataset.position === 'static' ? 0 : PINNED }) : null), still: () => 'bar' },
-  { selector: '.vds-header__row', options: bar, still: () => 'bar' },
-  { selector: '.vds-sidebar', options: bar, still: () => 'bar' },
+  { selector: '.vds-tabs-list[data-variant="segmented"], .vds-segmented-radio', options: () => control() },
+  { selector: '.vds-bottom-nav', options: (el) => (el.dataset.variant === 'floating' ? control({ floating: true, flash: 0.25, slack: el.dataset.position === 'static' ? 0 : PINNED }) : null) },
+  { selector: '.vds-header__row', options: bar },
+  { selector: '.vds-sidebar', options: bar },
   // Surfaces on the page.
-  { selector: '.vds-card', options: alone((el) => (el.dataset.variant === 'ghost' ? null : surface({ open: true }))), still: () => 'card' },
-  { selector: '.vds-checkbox-card, .vds-radio-card, .vds-file-upload-dropzone', options: alone(() => surface({ open: true })), still: () => 'card' },
-  { selector: '.vds-color-picker', options: alone((el) => (el.dataset.appearance === 'flat' ? null : surface({ open: true }))), still: () => 'card' },
-  { selector: '.vds-accordion[data-variant="bordered"], .vds-accordion[data-variant="contained"]', options: alone(() => surface()), still: () => 'card' },
+  { selector: '.vds-card', options: alone((el) => (el.dataset.variant === 'ghost' ? null : surface({ open: true }))) },
+  { selector: '.vds-checkbox-card, .vds-radio-card, .vds-file-upload-dropzone', options: alone(() => surface({ open: true })) },
+  { selector: '.vds-color-picker', options: alone((el) => (el.dataset.appearance === 'flat' ? null : surface({ open: true }))) },
+  { selector: '.vds-accordion[data-variant="bordered"], .vds-accordion[data-variant="contained"]', options: alone(() => surface()) },
   // (An item grows as it opens, and pushes the ones under it: room in their pictures.)
-  { selector: '.vds-accordion[data-variant="separated"] > .vds-accordion-item, .vds-accordion[data-variant="filled"] > .vds-accordion-item', options: alone(() => surface({ slack: { x: 0, y: 96, fixedWidth: true } })), still: () => 'card' },
+  { selector: '.vds-accordion[data-variant="separated"] > .vds-accordion-item, .vds-accordion[data-variant="filled"] > .vds-accordion-item', options: alone(() => surface({ slack: { x: 0, y: 96, fixedWidth: true } })) },
   // A panel of the app's own, asked for by name.
-  { selector: '[data-vds-liquid="on"]', options: alone(() => surface({ open: true })), still: () => 'card' },
+  { selector: '[data-vds-liquid="on"]', options: alone(() => surface({ open: true })) },
   // What opens over the page. The dim behind a dialog is left out of its picture, as it fades in after it.
-  { selector: '.vds-dialog-content', options: () => sheet({ open: true, except: '.vds-dialog-overlay' }), still: () => 'pane' },
-  { selector: '.vds-drawer-content', options: drawer, still: () => 'pane' },
-  { selector: '.vds-popover-content, .vds-dropdown-menu-content, .vds-select-content, .vds-combobox-content, .vds-date-picker-content, .vds-date-range-picker-content, .vds-time-field-picker-content, .vds-nav__submenu[data-mode="popover"], .vds-nav__mega', options: alone(() => pane({ open: true })), still: () => 'pane' },
-  { selector: '.vds-command', options: alone(() => pane({ open: true })), still: () => 'pane' },
-  { selector: '.vds-toast', options: () => notice({ slack: { x: 96, y: 240, fixedWidth: true } }), still: () => 'pane' },
+  { selector: '.vds-dialog-content', options: () => sheet({ open: true, except: '.vds-dialog-overlay' }) },
+  { selector: '.vds-drawer-content', options: drawer },
+  { selector: '.vds-popover-content, .vds-dropdown-menu-content, .vds-select-content, .vds-combobox-content, .vds-date-picker-content, .vds-date-range-picker-content, .vds-time-field-picker-content, .vds-nav__submenu[data-mode="popover"], .vds-nav__mega', options: alone(() => pane({ open: true })) },
+  { selector: '.vds-command', options: alone(() => pane({ open: true })) },
+  { selector: '.vds-toast', options: () => notice({ slack: { x: 96, y: 240, fixedWidth: true } }) },
 ]

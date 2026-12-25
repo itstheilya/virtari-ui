@@ -250,6 +250,26 @@ test("init --surface installs the named modes and refuses an unknown one", async
   assert.match(check.stdout + check.stderr, /VDS025[\s\S]*Installed: liquid-glass, tonal/);
 });
 
+test("liquid glass installs without crystal glass, and crystal glass is an install of its own", async (t) => {
+  const cwd = await fixture(t);
+  const surfaces = path.join(cwd, "src/virtari/surfaces");
+  const styles = path.join(cwd, "src/virtari/styles/index.css");
+  run(cwd, ["init", "--registry", registry, "--surface", "liquid-glass", "--no-install", "--no-skills"]);
+  assert.deepEqual(await readdir(surfaces), ["liquid-glass"]);
+  for (const file of await readdir(path.join(surfaces, "liquid-glass"))) {
+    assert.doesNotMatch(await readFile(path.join(surfaces, "liquid-glass", file), "utf8"), /crystal/i, `${file} names crystal glass`);
+  }
+  const add = run(cwd, ["add", "surface-crystal-glass", "--no-install"]);
+  assert.match(add.stdout, /data-surface-style="liquid-glass".*useCrystalGlass\(\) from "src\/virtari\/surfaces\/crystal-glass\/effect"/);
+  assert.deepEqual((await readdir(surfaces)).sort(), ["crystal-glass", "liquid-glass"]);
+  assert.match(await readFile(styles, "utf8"), /surfaces\/liquid-glass\/index\.css";\n@import "\.\.\/surfaces\/crystal-glass\/index\.css";\n$/);
+
+  const fresh = await fixture(t);
+  run(fresh, ["init", "--registry", registry, "--surface", "crystal-glass", "--no-install", "--no-skills"]);
+  assert.match(await readFile(path.join(fresh, "src/virtari/styles/index.css"), "utf8"), /surfaces\/liquid-glass\/index\.css";\n@import "\.\.\/surfaces\/crystal-glass\/index\.css";\n$/);
+  assert.match(await readFile(path.join(fresh, "src/virtari/surfaces/crystal-glass/effect.ts"), "utf8"), /from ["']\.\.\/liquid-glass\/effect["']/);
+});
+
 const skillIndex = JSON.parse(await readFile(path.join(repositoryRoot, "ai/skills/index.json"), "utf8"));
 const installedSkillNames = async (cwd, directory = ".agents/skills") => (await readdir(path.join(cwd, directory))).sort();
 

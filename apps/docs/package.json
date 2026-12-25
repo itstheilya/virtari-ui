@@ -95,6 +95,7 @@
     "@virtari-packages/surface-bordered": "workspace:*",
     "@virtari-packages/surface-elevated": "workspace:*",
     "@virtari-packages/surface-glass": "workspace:*",
+    "@virtari-packages/surface-crystal-glass": "workspace:*",
     "@virtari-packages/surface-liquid-glass": "workspace:*",
     "@virtari-packages/tokens": "workspace:*",
     "@virtari-packages/utilities": "workspace:*",
