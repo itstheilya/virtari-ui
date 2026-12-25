@@ -5,6 +5,9 @@ import { Toaster } from "@virtari-packages/react-toast";
 /* Imported one by one: the index also exports the code viewer, which only docs pages need. */
 import { SiteHeader } from "./components/SiteHeader";
 import { Sidebar, MobileSidebar } from "./components/Sidebar";
+import { GLASS } from "./site/surfaces";
+import { KeepLight } from "./site/KeepLight";
+import { Arrived } from "./components/Arrived";
 import { PageSkeleton } from "./components/PageSkeleton";
 import { isComponentPage } from "./site/catalog";
 import { SiteFooter } from "./site/SiteFooter";
@@ -310,6 +313,7 @@ export default function App({ start }: { start?: Partial<Settings> } = {}) {
   const [microInteractions, setMicroInteractions] = useState(() => saved.microInteractions);
   const [animations, setAnimations] = useState(() => saved.animations);
   const [sidebarOpen, setSidebarOpen] = useState(false);
+  const [arrived, setArrived] = useState<string | null>(null);
 
   const SitePage = SITE_PAGES[activePage];
   const Page = PAGES[activePage] ?? Fragment;
@@ -320,7 +324,9 @@ export default function App({ start }: { start?: Partial<Settings> } = {}) {
     description: t(`pageMeta:${activePage}.description`, { defaultValue: "" }),
   };
 
-  const waiting = <PageSkeleton page={activePage} title={meta.title} description={meta.description} />;
+  /* The skeleton lies over the page until the page says it can be seen. The landing page has its own entrance. */
+  const waiting = arrived !== activePage && <PageSkeleton page={activePage} title={meta.title} description={meta.description} />;
+  const arrival = <Arrived key={activePage} page={activePage} surfaceStyle={activePage === "home" ? "tonal" : surfaceStyle} onArrive={setArrived} />;
 
   useEffect(() => {
     document.title = activePage === "home" ? "Virtari Design System" : `${meta.title} | Virtari Design System`;
@@ -427,16 +433,21 @@ export default function App({ start }: { start?: Partial<Settings> } = {}) {
       <SiteHeader {...settings} activePage={activePage} hrefFor={hrefFor} onNavigate={handleNavigate} onToggleSidebar={() => setSidebarOpen((v) => !v)} />
       <PageErrorBoundary page={activePage}>
         {SitePage ? (
-          <Suspense fallback={waiting}>
-            {built !== activePage ? waiting : <SitePage dark={dark} radius={radius !== "auto" ? radius : undefined} surfaceStyle={material} onSurfaceStyleChange={setSurfaceStyle} />}
-          </Suspense>
+          <div className="page-stack">
+            {waiting}
+            <Suspense fallback={null}>
+              {built === activePage && <><SitePage dark={dark} radius={radius !== "auto" ? radius : undefined} surfaceStyle={material} onSurfaceStyleChange={setSurfaceStyle} />{arrival}</>}
+            </Suspense>
+          </div>
         ) : (
           <div className="docs-workspace">
             <Sidebar activePage={activePage} hrefFor={hrefFor} />
-            <Suspense fallback={waiting}>
-              {built !== activePage ? waiting : (
+            {waiting}
+            <Suspense fallback={null}>
+              {built === activePage && (
                 <Layout {...settings} activePage={activePage} hrefFor={hrefFor} title={meta.title} description={meta.description}>
                   <SiteThemeContext.Provider value={{ dark, setDark }}><Page /></SiteThemeContext.Provider>
+                  {arrival}
                 </Layout>
               )}
             </Suspense>
@@ -444,6 +455,7 @@ export default function App({ start }: { start?: Partial<Settings> } = {}) {
         )}
       </PageErrorBoundary>
       <SiteFooter />
+      <KeepLight glass={GLASS.has(surfaceStyle)} />
       {built !== "toast" && <Toaster />}
     </div>
   );

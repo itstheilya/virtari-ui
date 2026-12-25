@@ -3,6 +3,14 @@
 /* A page on its way: its real title, and one wave of light over the shape of the rest. As high as the window, so the
    footer does not show and then jump. A page that is there at once is never announced by a flash of gray. */
 .page-wait { box-sizing: border-box; min-block-size: 100dvh; }
+/* The page is built under its skeleton, in the same cell, and comes forward when all of it is there. */
+.page-stack { display: grid; grid-template-columns: minmax(0, 1fr); }
+.page-stack > * { grid-area: 1 / 1; box-sizing: border-box; inline-size: 100%; min-inline-size: 0; }
+.page-stack > *, .docs-main, .docs-outline { transition: filter var(--vds-duration-fast) var(--vds-ease-out); }
+.page-wait ~ * { filter: opacity(0); pointer-events: none; }
+.backdrop > .vds-shader { --shader-reveal: 0s; }
+/* In view, because a shader out of view is not drawn. */
+.keep-light { position: fixed; inset-block-end: 0; inset-inline-start: 0; inline-size: 1px; block-size: 1px; overflow: hidden; opacity: 0; pointer-events: none; }
 .wait-part { animation: page-in var(--vds-duration-normal) var(--vds-ease-out) 90ms backwards; }
 .docs-main .wait-part { margin-block-start: var(--site-gap-block); }
 .wait-stage { display: grid; margin-block-start: var(--site-gap-part); min-block-size: 400px; align-content: center; justify-items: center; border-radius: var(--vds-radius-dialog); background: var(--frame-bg); box-shadow: var(--frame-edge); }
@@ -73,7 +81,8 @@
 .docs-app[data-moved] :is(.landing, .gallery:not(.page-wait), .docs-page-actions, .docs-stage, .docs-content) { animation: page-in var(--vds-duration-slow) var(--vds-ease-out); }
 /* A long page is laid out as it is reached, so opening it does not hold up the header on its way. */
 .gallery > section { content-visibility: auto; contain-intrinsic-block-size: auto 1200px; }
-@keyframes page-in { from { opacity: 0; } }
+/* A filter and not `opacity`: liquid glass draws the page behind it with its opacity, so in a fading page it would come out black. */
+@keyframes page-in { from { filter: opacity(0); } }
 .landing { --site-header: 84px; --sec: clamp(72px, 9vw, 144px); overflow-x: clip; }
 .room {
   --room: var(--vds-color-bg);

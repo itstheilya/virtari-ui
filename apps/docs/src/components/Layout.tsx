@@ -11,7 +11,7 @@ import { NAV_ITEMS, DOC_PATHS, getInstallItem } from "./navigation";
 import { isComponentPage } from "../site/catalog";
 import { Backdrop } from "../site/Backdrop";
 import { Specimen } from "../site/Specimen";
-import { SURFACE_CHOICES } from "../site/surfaces";
+import { GLASS, SURFACE_CHOICES } from "../site/surfaces";
 import { useSite } from "../site/useSite";
 import type { SurfaceChoice } from "../App";
 import type { SiteSettings } from "./SiteHeader";
@@ -25,8 +25,6 @@ type LayoutProps = Pick<SiteSettings, "surfaceStyle" | "onSurfaceStyleChange" | 
  *  itself, because glass over a panel has nothing to bend. */
 const FLOATS = new Set(["button", "button-group", "number-input", "otp-input", "select", "segmented-control", "toggle", "language-picker", "tag-input",
   "avatar", "badge", "chip", "card", "kbd", "dialog", "drawer", "alert-dialog", "toast", "command", "header", "bottom-nav", "sidebar", "table", "data-table"]);
-
-const GLASS = new Set<SurfaceChoice>(["glass", "liquid-glass", "crystal"]);
 
 export function Layout(p: LayoutProps) {
   const { t } = useTranslation();

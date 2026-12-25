@@ -46,3 +46,6 @@ export const SURFACE_CHOICES: Choice[] = [
   ...SURFACES,
   { id: "crystal", name: ["Crystal glass", "شیشهٔ کریستال"], cue: ["Calm light", "نور آرام"] },
 ];
+
+/** The styles that need a picture behind them. */
+export const GLASS: ReadonlySet<SurfaceChoice> = new Set<SurfaceChoice>(["glass", "liquid-glass", "crystal"]);
