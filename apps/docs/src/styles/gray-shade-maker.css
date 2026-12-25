@@ -4,7 +4,7 @@
   .gray-maker-intro .docs-prose { max-inline-size: 44rem; margin: 0; }
   .gray-maker-actions { justify-content: flex-end; flex-wrap: wrap; }
 
-  .gray-maker-section { display: grid; gap: var(--vds-space-4); min-inline-size: 0; padding: var(--vds-space-4); background-color: var(--vds-color-surface-container-low, var(--vds-color-bg-subtle)); border: 1px solid var(--vds-color-border-muted); border-radius: var(--vds-radius-card); }
+  .gray-maker-section { display: grid; gap: var(--vds-space-4); min-inline-size: 0; padding: var(--vds-space-4); background-color: var(--vds-surface-bg); border: 1px solid var(--vds-color-border-muted); border-radius: var(--vds-radius-card); }
   .gray-maker-section-head { display: flex; align-items: start; justify-content: space-between; gap: var(--vds-space-4); }
   .gray-maker-section-head h2, .gray-maker-section-head p { margin: 0; }
   .gray-maker-section-head h2 { color: var(--vds-color-text); font-size: var(--vds-text-lg); line-height: var(--vds-leading-tight); }

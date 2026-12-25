@@ -19,7 +19,7 @@
     --vds-color-ring-warning: var(--vds-color-warning-11);
 
     /* ─── Skeleton / loading ─── */
-    --vds-color-skeleton:          var(--vds-color-neutral-3);
+    --vds-color-skeleton:          var(--vds-color-neutral-a4);
     --vds-color-skeleton-shimmer:  var(--vds-color-neutral-7);
 
     /* ─── Adaptive interactive overlays ───

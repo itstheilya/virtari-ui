@@ -2,7 +2,7 @@
   .docs-color-engine { inline-size: 100%; min-inline-size: 0; }
   .docs-color-engine-toolbar { display: block; }
   .docs-color-engine-stepper { flex: 1 1 34rem; max-inline-size: 48rem; }
-  .docs-color-engine-stage { display: grid; gap: var(--vds-space-5); min-inline-size: 0; padding: var(--vds-space-5); background-color: var(--vds-color-surface-container-low, var(--vds-color-bg-subtle)); border: 1px solid var(--vds-color-border-muted); border-radius: var(--vds-radius-card); }
+  .docs-color-engine-stage { display: grid; gap: var(--vds-space-5); min-inline-size: 0; padding: var(--vds-space-5); background-color: var(--vds-surface-bg); border: 1px solid var(--vds-color-border-muted); border-radius: var(--vds-radius-card); }
   .docs-color-engine-stage-head { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: var(--vds-space-3); align-items: start; }
   .docs-color-engine-stage-head > span { display: grid; place-items: center; min-inline-size: 2.75rem; min-block-size: 2rem; color: var(--vds-color-primary-11); background-color: var(--vds-color-primary-3); border-radius: var(--vds-radius-control-action); font-size: var(--vds-text-xs); font-weight: var(--vds-font-weight-semibold); font-variant-numeric: tabular-nums; }
   .docs-color-engine-stage-head h2, .docs-color-engine-stage-head p { margin: 0; }
