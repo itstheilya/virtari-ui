@@ -1,7 +1,7 @@
 @layer tokens {
   /*
-   * Bordered: a surface separates by its line. One fill everywhere, step 6 on
-   * containers (decorative, not a control boundary), neutral-a9 on controls.
+   * Bordered: a surface separates by its line. One fill everywhere, quiet neutral-a4 on
+   * containers and neutral-a6 on controls. Focus and more contrast bring the 3:1 edge.
    */
   :root, [data-theme] {
     --vds-color-mode-overlay-bordered: var(--vds-color-neutral-1);
@@ -21,12 +21,12 @@
     --_vds-bordered-surface-bg: var(--_vds-on-bordered) var(--vds-color-bg);
     --_vds-bordered-navigation-bg: var(--_vds-on-bordered) var(--vds-color-bg);
     --_vds-bordered-overlay-bg: var(--_vds-on-bordered) var(--vds-color-mode-overlay-bordered);
-    --_vds-bordered-surface-border: var(--_vds-on-bordered) var(--vds-color-neutral-6);
-    --_vds-bordered-navigation-border: var(--_vds-on-bordered) var(--vds-color-neutral-6);
-    --_vds-bordered-overlay-border: var(--_vds-on-bordered) var(--vds-color-neutral-6);
+    --_vds-bordered-surface-border: var(--_vds-on-bordered) var(--vds-color-neutral-a4);
+    --_vds-bordered-navigation-border: var(--_vds-on-bordered) var(--vds-color-neutral-a4);
+    --_vds-bordered-overlay-border: var(--_vds-on-bordered) var(--vds-color-neutral-a4);
     --_vds-bordered-field-rest-bg: var(--_vds-on-bordered) var(--vds-color-bg);
-    --_vds-bordered-field-border: var(--_vds-on-bordered) var(--vds-color-neutral-a9);
-    --_vds-bordered-field-border-hover: var(--_vds-on-bordered) var(--vds-color-neutral-a10);
+    --_vds-bordered-field-border: var(--_vds-on-bordered) var(--vds-color-neutral-a6);
+    --_vds-bordered-field-border-hover: var(--_vds-on-bordered) var(--vds-color-neutral-a8);
     --_vds-bordered-field-indicator: var(--_vds-on-bordered) transparent;
     --_vds-bordered-field-indicator-hover: var(--_vds-on-bordered) transparent;
     --_vds-bordered-overlay-shadow: var(--_vds-on-bordered)

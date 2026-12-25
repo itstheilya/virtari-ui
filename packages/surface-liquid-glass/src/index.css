@@ -102,9 +102,9 @@
       --vds-surface-rim: 0 0 0 0 transparent;
     }
     [data-theme], [data-surface-style], [data-field-tone] {
-      --_vds-liquid-surface-border: var(--_vds-on-liquid-solid) var(--vds-color-neutral-6);
-      --_vds-liquid-navigation-border: var(--_vds-on-liquid-solid) var(--vds-color-neutral-6);
-      --_vds-liquid-overlay-border: var(--_vds-on-liquid-solid) var(--vds-color-neutral-6);
+      --_vds-liquid-surface-border: var(--_vds-on-liquid-solid) var(--vds-color-neutral-a5);
+      --_vds-liquid-navigation-border: var(--_vds-on-liquid-solid) var(--vds-color-neutral-a5);
+      --_vds-liquid-overlay-border: var(--_vds-on-liquid-solid) var(--vds-color-neutral-a5);
     }
   }
   @media (prefers-reduced-transparency: reduce), (prefers-contrast: more), (forced-colors: active) {
@@ -123,9 +123,9 @@
       --vds-surface-rim: 0 0 0 0 transparent;
     }
     [data-theme], [data-surface-style], [data-field-tone] {
-      --_vds-liquid-surface-border: var(--_vds-on-liquid-solid) var(--vds-color-neutral-6);
-      --_vds-liquid-navigation-border: var(--_vds-on-liquid-solid) var(--vds-color-neutral-6);
-      --_vds-liquid-overlay-border: var(--_vds-on-liquid-solid) var(--vds-color-neutral-6);
+      --_vds-liquid-surface-border: var(--_vds-on-liquid-solid) var(--vds-color-neutral-a5);
+      --_vds-liquid-navigation-border: var(--_vds-on-liquid-solid) var(--vds-color-neutral-a5);
+      --_vds-liquid-overlay-border: var(--_vds-on-liquid-solid) var(--vds-color-neutral-a5);
     }
   }
 }
