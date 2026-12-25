@@ -1,13 +1,11 @@
 import { existsSync } from "node:fs";
-import { cp, mkdir, mkdtemp, readFile, rm, stat, writeFile } from "node:fs/promises";
-import { createRequire } from "node:module";
+import { mkdtemp, readFile, rm, writeFile } from "node:fs/promises";
 import os from "node:os";
 import path from "node:path";
 import process from "node:process";
-import { fileURLToPath } from "node:url";
 import { gzipSync } from "node:zlib";
+import { installSource, loadEsbuild, loadRegistry, packageDependencies, root } from "./lib/installed-source.mjs";
 
-const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const budgetPath = path.join(root, "scripts", "weight-budget.json");
 const flags = new Set(process.argv.slice(2));
 const asJson = flags.has("--json");
@@ -28,25 +26,8 @@ const sourceHeadroom = 1.03;
 const bundleHeadroom = 1.05;
 const minimumHeadroom = 1024;
 
-const registry = JSON.parse(await readFile(path.join(root, "registry.json"), "utf8"));
-const items = new Map(registry.items.map((item) => [item.name, item]));
-const dependencyItem = (address) => address.split("#")[0].split("/").at(-1);
-
-const ownBytes = new Map();
-for (const item of registry.items) {
-  let total = 0;
-  for (const file of item.files ?? []) total += (await stat(path.join(root, file.path))).size;
-  ownBytes.set(item.name, total);
-}
-
-function closure(name, seen = new Set()) {
-  if (seen.has(name)) return seen;
-  const item = items.get(name);
-  if (!item) throw new Error(`Unknown registry item ${name}`);
-  seen.add(name);
-  for (const address of item.registryDependencies ?? []) closure(dependencyItem(address), seen);
-  return seen;
-}
+const registryData = await loadRegistry();
+const { registry, items, ownBytes, closure } = registryData;
 
 function sourceRow(name) {
   const names = [...closure(name)];
@@ -61,33 +42,9 @@ function sourceRow(name) {
   };
 }
 
-function packageDirectory(name) {
-  if (name.startsWith("primitive-")) return "primitives";
-  if (name.startsWith("surface-")) return name;
-  if (name.startsWith("virtari-")) return name.slice(8);
-  return `react-${name}`;
-}
-
-function loadEsbuild() {
-  const require = createRequire(path.join(root, "package.json"));
-  try {
-    return require("esbuild");
-  } catch {
-    return createRequire(require.resolve("tsup"))("esbuild");
-  }
-}
-
 async function bundle(esbuild, name, workspace) {
   const app = path.join(workspace, name);
-  const owner = new Map();
-  for (const each of closure(name)) {
-    for (const file of items.get(each).files ?? []) {
-      const target = path.join(app, file.target.slice(2));
-      await mkdir(path.dirname(target), { recursive: true });
-      await cp(path.join(root, file.path), target);
-      owner.set(target, each);
-    }
-  }
+  const owner = await installSource(registryData, [name], app);
   const item = items.get(name);
   const lines = ['import "./src/virtari/styles/index.css";'];
   if (item.type === "registry:ui") lines.push(`export * from "./src/virtari/components/${name}";`);
@@ -108,21 +65,7 @@ async function bundle(esbuild, name, workspace) {
     define: { "process.env.NODE_ENV": '"production"' },
     external: ["react", "react-dom", "react/*", "react-dom/*"],
     loader: { ".svg": "dataurl", ".woff2": "empty", ".woff": "empty", ".ttf": "empty" },
-    plugins: [{
-      name: "package-dependencies",
-      setup(build) {
-        build.onResolve({ filter: /^[^./]/ }, async (args) => {
-          if (args.pluginData?.skip || /^(?:react|react-dom)(?:\/|$)/.test(args.path)) return null;
-          const from = owner.get(args.importer);
-          if (!from) return null;
-          return build.resolve(args.path, {
-            kind: args.kind,
-            resolveDir: path.join(root, "packages", packageDirectory(from)),
-            pluginData: { skip: true },
-          });
-        });
-      },
-    }],
+    plugins: [packageDependencies(owner)],
   });
   const outputs = result.metafile.outputs;
   const entryKey = Object.keys(outputs).find((file) => outputs[file].entryPoint && file.endsWith(".js"));

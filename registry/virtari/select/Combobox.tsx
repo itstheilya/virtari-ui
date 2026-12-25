@@ -710,6 +710,19 @@ export interface ComboboxItemProps
   ref?: Ref<HTMLDivElement>;
 }
 
+/* Every item asks where it is in the list. One map for each list keeps a
+   long list from being searched once for each of its items. */
+const positions = new WeakMap<ReadonlyArray<ComboboxItemData>, Map<string, number>>();
+function positionOf(items: ReadonlyArray<ComboboxItemData>, value: string) {
+  let byValue = positions.get(items);
+  if (!byValue) {
+    byValue = new Map();
+    for (let index = items.length - 1; index >= 0; index--) byValue.set(items[index].value, index);
+    positions.set(items, byValue);
+  }
+  return byValue.get(value) ?? -1;
+}
+
 export const ComboboxItem = forwardRef<HTMLDivElement, ComboboxItemProps>(function ComboboxItem({
   value,
   disabled,
@@ -736,7 +749,7 @@ export const ComboboxItem = forwardRef<HTMLDivElement, ComboboxItemProps>(functi
   const mergedRef = useComposedRefs(itemRef, ref);
 
   const index = useMemo(
-    () => filteredItems.findIndex((it) => it.value === value),
+    () => positionOf(filteredItems, value),
     [filteredItems, value],
   );
 
