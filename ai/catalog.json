@@ -14526,7 +14526,7 @@
 {"id":"packages/surface-liquid-glass/src/face.ts","sha256":"9d94878a70ce3df1cdfac379050ab882a05ef794c46c9842a6406aedc67ad01d","bytes":8145,"kind":"ts"},
 {"id":"packages/surface-liquid-glass/src/follow-lens.ts","sha256":"317b2195eac3c15645ed1f8c06df18a276c8df23407838b353fcf4febb735c48","bytes":45265,"kind":"ts"},
 {"id":"packages/surface-liquid-glass/src/index.css","sha256":"b7c312ee4f62d3cdaa4a8541386b65944499d007bbe2cf28249e73e7a5cfa2b4","bytes":26295,"kind":"css"},
-{"id":"packages/surface-liquid-glass/src/layer.ts","sha256":"d39ac4a48f4c9d5daacb8404ce4cc75575a2c0e4cc36d76292608a1ee11c8d45","bytes":75477,"kind":"ts"},
+{"id":"packages/surface-liquid-glass/src/layer.ts","sha256":"98964f47ca59f8953d0693944b3f66709b166373c9fce152dc7c44615dc6ebf5","bytes":75484,"kind":"ts"},
 {"id":"packages/surface-liquid-glass/src/page-picture.ts","sha256":"a3d4fea3c004935fbe8e08a356c9a95ab21573fc38c4d40a75d4df65e1e7d9d1","bytes":52257,"kind":"ts"},
 {"id":"packages/surface-liquid-glass/src/parts.ts","sha256":"0119f4dc22b7df30a68fda90dee290777c26eb6143e270fe212f068e48dafee6","bytes":9083,"kind":"ts"},
 {"id":"packages/surface-liquid-glass/src/react.ts","sha256":"bc29ba5cad56ed7e55fa255bb6a6c5818d87b1f7008332fbea293056ec64d7a1","bytes":280,"kind":"ts"},
