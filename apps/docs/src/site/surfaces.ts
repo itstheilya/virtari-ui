@@ -1,7 +1,7 @@
-import type { SurfaceChoice, SurfaceStyle } from "../App";
+import type { SurfaceChoice } from "../App";
 
 export type SurfaceInfo = {
-  id: SurfaceStyle;
+  id: SurfaceChoice;
   name: [en: string, fa: string];
   by: [en: string, fa: string];
   /** What separates its surfaces, in one word. */
@@ -9,8 +9,6 @@ export type SurfaceInfo = {
   why: [en: string, fa: string];
   use: [en: string, fa: string];
 };
-
-type Choice = Pick<SurfaceInfo, "name" | "cue"> & { id: SurfaceChoice };
 
 /** Names and reasoning follow the Virtari color system decision. */
 export const SURFACES: SurfaceInfo[] = [
@@ -39,13 +37,18 @@ export const SURFACES: SurfaceInfo[] = [
     why: ["Bars, cards and controls are all glass with a lit edge. What is behind them is calmed first, so text stays readable.", "نوارها، کارت‌ها و کنترل‌ها همه شیشه‌اند و لبه‌ای روشن دارند. زمینهٔ پشت آن‌ها اول آرام می‌شود تا متن خوانا بماند."],
     use: ["Touch-first apps with little text", "برنامه‌های لمسی با متن کم"],
   },
+  {
+    id: "crystal", name: ["Crystal glass", "شیشهٔ کریستال"], by: ["Separates by calm light", "جدایی با نور آرام"], cue: ["Calm light", "نور آرام"],
+    why: ["Liquid glass that is drawn once and then holds still. Only what moves under the finger stays live, so a long page scrolls easily.", "شیشهٔ مایعی که یک بار کشیده می‌شود و بعد آرام می‌ماند. فقط چیزی که زیر انگشت حرکت می‌کند زنده است، پس صفحهٔ بلند راحت اسکرول می‌شود."],
+    use: ["Long pages on phones", "صفحه‌های بلند روی گوشی"],
+  },
 ];
 
-/** What a reader can pick for the whole site: the five styles, and liquid glass that holds still. */
-export const SURFACE_CHOICES: Choice[] = [
-  ...SURFACES,
-  { id: "crystal", name: ["Crystal glass", "شیشهٔ کریستال"], cue: ["Calm light", "نور آرام"] },
-];
+/** The attributes that put a mode on an element. Crystal glass is a way to draw liquid glass, so it has the same style and its own mode. */
+export const wear = (id: SurfaceChoice) => ({
+  "data-surface-style": id === "crystal" ? "liquid-glass" : id,
+  "data-vds-liquid-mode": id === "crystal" ? "crystal" : id === "liquid-glass" ? "liquid" : undefined,
+} as const);
 
 /** The styles that need a picture behind them. */
 export const GLASS: ReadonlySet<SurfaceChoice> = new Set<SurfaceChoice>(["glass", "liquid-glass", "crystal"]);

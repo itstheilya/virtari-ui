@@ -1,4 +1,4 @@
-/* Stage: one interface in five surface modes, as a row of panels with liquid seams */
+/* Stage: one interface in six surface modes, as a row of panels with liquid seams */
 .stage { container: stage / inline-size; display: flex; flex-direction: column; gap: 16px; max-inline-size: 1280px; margin-inline: auto; }
 
 /* Phones pick a mode here; from a tablet up the closed columns are the picker. */
@@ -6,13 +6,14 @@
 .stage-modes .vds-tabs-trigger { --tabs-trigger-height: 60px; --tabs-trigger-padding-inline: 2px; --tabs-trigger-font-size: 12px; }
 .stage-modes .vds-tabs-trigger-content { flex-direction: column; gap: 6px; }
 .mode-name { white-space: nowrap; }
-/* One small tile per mode, drawn the way that mode separates a surface: fill, line, shadow, blur, light. */
+/* One small tile per mode, drawn the way that mode separates a surface: fill, line, shadow, blur, light, still light. */
 .mode-swatch { position: relative; inline-size: 26px; block-size: 18px; border-radius: 6px; background: var(--vds-color-neutral-6); }
 .mode-swatch[data-surface-style="bordered"] { background: none; box-shadow: inset 0 0 0 1.5px var(--vds-color-neutral-9); }
 .mode-swatch[data-surface-style="elevated"] { background: var(--vds-color-bg); box-shadow: 0 0 0 .5px var(--vds-color-neutral-7), 0 3px 5px -1px var(--vds-color-neutral-8); }
 .mode-swatch:is([data-surface-style="glass"], [data-surface-style="liquid-glass"]) { background: linear-gradient(135deg, var(--vds-color-primary-6), var(--vds-color-primary-9)); }
 .mode-swatch:is([data-surface-style="glass"], [data-surface-style="liquid-glass"])::after { content: ""; position: absolute; inset: 4px 3px; border-radius: 3px; background: var(--vds-color-white-a9); }
 .mode-swatch[data-surface-style="liquid-glass"]::after { inset: 4px; border-radius: 99px; background: var(--vds-color-white-a5); box-shadow: inset 0 1px 0 var(--vds-color-white), 0 0 0 .5px var(--vds-color-white); }
+.mode-swatch[data-vds-liquid-mode="crystal"]::after { background: none; box-shadow: inset 0 0 0 1.5px var(--vds-color-white); }
 
 
 /* The window: a well of light, and the panels floating in it. */
@@ -55,10 +56,14 @@
 [data-surface-style="bordered"] > .liquid-face .liquid-card { border: 1.5px solid var(--vds-color-neutral-8); }
 [data-surface-style="elevated"] > .liquid-face .liquid-card { box-shadow: 0 0 0 .5px var(--vds-color-neutral-a5), var(--vds-shadow-lg); }
 [data-surface-style="liquid-glass"] > .liquid-face .liquid-card { background: var(--vds-color-white-a3); border-color: var(--vds-color-white-a6); box-shadow: inset 0 1px 0 var(--vds-color-white-a11), inset 0 -1px 0 var(--vds-color-white-a6), inset 0 0 14px var(--vds-color-white-a5); }
+[data-vds-liquid-mode="crystal"] > .liquid-face .liquid-card { background: none; border-color: var(--vds-color-white-a9); box-shadow: inset 0 0 0 1px var(--vds-color-white-a5); }
 .liquid-name { writing-mode: vertical-rl; font-size: 14px; font-weight: 560; line-height: 1; white-space: nowrap; color: var(--vds-color-text-muted); transition: color var(--vds-transition-fast); }
 /* The app's sidebar, folded into the column. */
 .liquid-rail { display: grid; gap: 20px; margin-block-start: auto; color: var(--vds-color-text-muted); transition: color var(--vds-transition-fast); }
+[data-surface-style="liquid-glass"] > .liquid-face :is(.liquid-name, .liquid-rail),
 .liquid-face:hover :is(.liquid-name, .liquid-rail) { color: var(--vds-color-text); }
+/* The first and the last panel are wider than their app on a phone; the dock's ground fills them to the edge. */
+.liquid[data-compact] .app-dock { background: none; backdrop-filter: none; border-image: conic-gradient(var(--vds-navigation-bg) 0 0) fill 0 / 0 / 0 var(--liquid-app-pad); }
 .liquid[data-compact] .liquid-face-in { padding: 0; }
 .liquid[data-compact] .liquid-card { padding: 0; }
 .liquid[data-compact] :is(.liquid-name, .liquid-rail) { display: none; }

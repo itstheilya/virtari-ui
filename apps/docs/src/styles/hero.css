@@ -82,6 +82,8 @@
 .hero-modes { grid-row: 1; }
 .hero-mode-set { display: grid; grid-template-columns: repeat(3, auto); justify-content: space-between; column-gap: var(--vds-space-3); inline-size: 100%; }
 .hero-mode { min-block-size: var(--vds-size-xl); align-items: center; }
+/* The longest names need two columns on the narrowest phones. */
+@media (max-width: 359px) { .hero-mode-set { grid-template-columns: repeat(2, auto); justify-content: start; column-gap: var(--vds-space-8); } }
 
 @media (min-width: 640px) {
   .hero-foot { grid-template-columns: minmax(0, 1fr) auto; align-items: end; gap: var(--vds-space-10); }

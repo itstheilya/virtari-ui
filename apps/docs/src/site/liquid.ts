@@ -1,4 +1,4 @@
-/* The motion of the stage: five panels in a row, one open, and seams between them that bend like liquid.
+/* The motion of the stage: six panels in a row, one open, and seams between them that bend like liquid.
    Everything is written to the DOM through refs; React never renders a frame. Lengths are CSS pixels,
    measured from the inline start, and mirrored only when a path or a transform is written. */
 
@@ -36,7 +36,7 @@ export type LiquidEvents = {
   onRest: () => void;
 };
 
-const COUNT = 5;
+const COUNT = 6;
 const SAMPLES = 20;
 /* The row: stiff enough to arrive in a third of a second, with a trace of overshoot so it lands heavy. */
 const ROW_K = 170, ROW_C = 22;

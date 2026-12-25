@@ -2,13 +2,13 @@ import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { Button } from "@virtari-packages/react-button";
 import { IconArrowsHorizontal } from "@virtari-packages/react-icons";
 import { RadioField, RadioGroup } from "@virtari-packages/react-radio-group";
-import type { SurfaceStyle } from "../App";
+import type { SurfaceChoice } from "../App";
 import { COMPONENT_COUNT } from "./catalog";
 import { Drop } from "./drop";
 import { SURFACES } from "./surfaces";
 import { useSite } from "./useSite";
 
-type HeroProps = { dark: boolean; surfaceStyle: SurfaceStyle; onSurfaceStyleChange: (style: SurfaceStyle) => void };
+type HeroProps = { dark: boolean; surfaceStyle: SurfaceChoice; onSurfaceStyleChange: (style: SurfaceChoice) => void };
 
 /* On a phone the English headline takes three lines, so the longest word still fills the measure. */
 const NARROW = "(max-width: 639.98px)";
@@ -17,7 +17,7 @@ const NARROW = "(max-width: 639.98px)";
 export function Hero({ dark, surfaceStyle, onSurfaceStyleChange }: HeroProps) {
   const { say, pick, href, number, fa } = useSite();
   /* The drop arrives as liquid glass, the material the picture is about; after that it follows the site. */
-  const [mode, setMode] = useState<SurfaceStyle>("liquid-glass");
+  const [mode, setMode] = useState<SurfaceChoice>("liquid-glass");
   const [worn, setWorn] = useState(surfaceStyle);
   if (worn !== surfaceStyle) { setWorn(surfaceStyle); setMode(surfaceStyle); }
   const [narrow, setNarrow] = useState(() => matchMedia(NARROW).matches);
@@ -52,7 +52,7 @@ export function Hero({ dark, surfaceStyle, onSurfaceStyleChange }: HeroProps) {
   useLayoutEffect(() => { drop.current?.setMode(mode); }, [mode]);
 
   const choose = (next: string) => {
-    const style = next as SurfaceStyle;
+    const style = next as SurfaceChoice;
     setMode(style);
     onSurfaceStyleChange(style);
   };

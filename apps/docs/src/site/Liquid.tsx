@@ -1,25 +1,23 @@
 import { useEffect, useId, useLayoutEffect, useRef, useState, type KeyboardEvent, type PointerEvent, type RefObject } from "react";
 import { SegmentedControl, SegmentedControlItem } from "@virtari-packages/react-segmented-control";
-import type { SurfaceStyle } from "../App";
+import type { SurfaceChoice } from "../App";
 import { IconBookmark, IconHome, IconMessageCircle, IconTicket } from "@virtari-packages/react-icons";
 import { Backdrop } from "./Backdrop";
 import { Liquid as Engine, type Wake } from "./liquid";
 import { StageApp, type StageState } from "./StageApp";
-import { SURFACES } from "./surfaces";
+import { GLASS, SURFACES, wear } from "./surfaces";
 import { useSite } from "./useSite";
 
-/* Five tiles share a 288 px row on the smallest phone, so the longest name has a short form there. */
-const SHORT: Partial<Record<SurfaceStyle, [en: string, fa: string]>> = { "liquid-glass": ["Liquid", "مایع"] };
+/* Six tiles share a 288 px row on the smallest phone, so the longest names have a short form there. */
+const SHORT: Partial<Record<SurfaceChoice, [en: string, fa: string]>> = { "liquid-glass": ["Liquid", "مایع"], crystal: ["Crystal", "کریستال"] };
 const NUDGE_WAIT = 2000;
-const order = (mode: SurfaceStyle) => SURFACES.findIndex(surface => surface.id === mode);
+const order = (mode: SurfaceChoice) => SURFACES.findIndex(surface => surface.id === mode);
 
 type Drag = { id: number; side: number; flying: boolean; x: number; last: number; height: number; held: boolean; moved: boolean; trail: [time: number, x: number][] };
 
 type LiquidProps = {
-  mode: SurfaceStyle;
-  /** Liquid glass that holds still. */
-  crystal: boolean;
-  onMode: (mode: SurfaceStyle) => void;
+  mode: SurfaceChoice;
+  onMode: (mode: SurfaceChoice) => void;
   dark: boolean;
   persian: boolean;
   state: StageState;
@@ -27,9 +25,9 @@ type LiquidProps = {
   wake?: RefObject<Wake | null>;
 };
 
-/** The five surface modes as one row: the open one is the app, the others stand closed beside it,
+/** The six surface modes as one row: the open one is the app, the others stand closed beside it,
  *  and the seam between two of them can be pulled like liquid to open the next. */
-export function Liquid({ mode, crystal, onMode, dark, persian, state, wake }: LiquidProps) {
+export function Liquid({ mode, onMode, dark, persian, state, wake }: LiquidProps) {
   const { say, pick } = useSite();
   const theme = dark ? "dark" : "light";
   const id = useId();
@@ -165,9 +163,9 @@ export function Liquid({ mode, crystal, onMode, dark, persian, state, wake }: Li
     <>
       {compact && (
         <div className="stage-bar">
-          <SegmentedControl className="stage-modes" fullWidth value={mode} onValueChange={value => choose(order(value as SurfaceStyle))} aria-label={say("Surface mode of the interface below", "سبک سطح رابط زیر")}>
+          <SegmentedControl className="stage-modes" fullWidth value={mode} onValueChange={value => choose(order(value as SurfaceChoice))} aria-label={say("Surface mode of the interface below", "سبک سطح رابط زیر")}>
             {SURFACES.map(surface => (
-              <SegmentedControlItem key={surface.id} value={surface.id} icon={<i className="mode-swatch" data-surface-style={surface.id} />} aria-label={pick(surface.name)}>
+              <SegmentedControlItem key={surface.id} value={surface.id} icon={<i className="mode-swatch" {...wear(surface.id)} />} aria-label={pick(surface.name)}>
                 <span className="mode-name">{pick(SHORT[surface.id] ?? surface.name)}</span>
               </SegmentedControlItem>
             ))}
@@ -178,11 +176,11 @@ export function Liquid({ mode, crystal, onMode, dark, persian, state, wake }: Li
         <Backdrop name="wake" wake={() => engine.current?.wake ?? {}} moving={extra.length > 0} />
         {!compact && <div role="tablist" aria-label={say("Surface mode of the interface", "سبک سطح رابط")} aria-owns={SURFACES.map((_, i) => `${id}-tab-${i}`).join(" ")} />}
         {SURFACES.map((surface, i) => {
-          const open = i === index, glass = surface.id === "glass" || surface.id === "liquid-glass";
+          const open = i === index, glass = GLASS.has(surface.id);
           const face = <span ref={node => { faces.current[i] = node; }} className="liquid-face-in"><span className="liquid-card"><span className="liquid-name">{pick(surface.name)}</span><span className="liquid-rail"><IconHome size={18} /><IconTicket size={18} /><IconBookmark size={18} /><IconMessageCircle size={18} /></span></span></span>;
           return (
             <div key={surface.id} ref={node => { panels.current[i] = node; }} className="liquid-panel" data-open={open || undefined}
-              data-theme={theme} data-surface-style={surface.id} data-vds-liquid-mode={surface.id === "liquid-glass" ? (crystal ? "crystal" : "liquid") : undefined}>
+              data-theme={theme} {...wear(surface.id)}>
               {compact
                 ? <span className="liquid-face" aria-hidden="true">{face}</span>
                 : <button type="button" className="liquid-face" role="tab" id={`${id}-tab-${i}`} aria-selected={open} aria-controls={open ? `${id}-app` : undefined}

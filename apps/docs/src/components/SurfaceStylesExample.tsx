@@ -5,16 +5,16 @@ import { TextareaField } from "@virtari-packages/react-textarea";
 import { Select, SelectField, SelectTrigger, SelectValue, SelectContent, SelectItem } from "@virtari-packages/react-select";
 import { Grid, Stack } from "@virtari-packages/react-layout";
 import { Backdrop } from "../site/Backdrop";
-import { SURFACE_CHOICES } from "../site/surfaces";
+import { SURFACES, wear } from "../site/surfaces";
 
 /** Same component composition under each surface style; geometry stays shared. */
 export function SurfaceStylesExample() {
   const { i18n } = useTranslation();
   const fa = i18n.language.startsWith("fa");
-  const modes = SURFACE_CHOICES.map(surface => ({
+  const modes = SURFACES.map(surface => ({
     id: surface.id,
     label: surface.name[fa ? 1 : 0],
-    wear: surface.id === "crystal" ? { "data-surface-style": "liquid-glass", "data-vds-liquid-mode": "crystal" } : { "data-surface-style": surface.id, "data-vds-liquid-mode": "liquid" },
+    wear: wear(surface.id),
   }));
 
   return (
