@@ -16,6 +16,7 @@ React Native packages ship no stylesheet. Styles are objects built from the them
 - `useTravel` (export) from `@virtari-packages/native-travel`; source: `native/packages/native-travel/src/index.ts`.
 - `Travel` (type) from `@virtari-packages/native-travel`; source: `native/packages/native-travel/src/index.ts`.
 - `TravelBox` (type) from `@virtari-packages/native-travel`; source: `native/packages/native-travel/src/index.ts`.
+- `TravelGround` (type) from `@virtari-packages/native-travel`; source: `native/packages/native-travel/src/index.ts`.
 - `TravelOptions` (type) from `@virtari-packages/native-travel`; source: `native/packages/native-travel/src/index.ts`.
 - `TravelShape` (type) from `@virtari-packages/native-travel`; source: `native/packages/native-travel/src/index.ts`.
 - `DROP_BAR` (export) from `@virtari-packages/native-travel`; source: `native/packages/native-travel/src/index.ts`.
@@ -114,6 +115,12 @@ export interface TravelBox { x: number; y: number; w: number; h: number }
 Source: `native/packages/native-travel/src/useTravel.ts`
 
 ```tsx
+export type TravelGround = "fill" | "between" | "page";
+```
+
+Source: `native/packages/native-travel/src/useTravel.ts`
+
+```tsx
 export interface TravelOptions {
   /** The selected value, or null when nothing is. */
   value: string | null;
@@ -134,6 +141,8 @@ export interface TravelOptions {
   scrolls?: boolean;
   /** In a mode with a lens the selection becomes it while it is up, and an item held for a moment draws it over. False for a line. Default true. */
   lens?: boolean;
+  /** The resting fill needs a label color of its own, such as white on the primary color. Then ask `ground` for each label. Default false. */
+  solid?: boolean;
   /** Points from its item at which a selection on its way has landed. Default 6 % of the item's length. */
   near?: number;
   /** Milliseconds a selection sent off by a press stays up at the least. Default 0. */
@@ -187,6 +196,11 @@ export interface Travel {
   hot: string | null;
   /** The selection is a lens now: a label under it lies on clear glass. */
   raised: boolean;
+  /**
+   * What an item's label lies on now, with `solid`: the resting `fill`, the bare `page`, or `between` while the fill is partly under it
+   * or fading. Only on `fill` is the color made for the fill readable. Elsewhere use one that reads on the page and on the fill.
+   */
+  ground: (value: string) => TravelGround;
   /** The mode has a lens and this selection takes it. `indicatorStyle` then fades as `lift` rises. */
   lensed: boolean;
   shape: TravelShape;
@@ -196,7 +210,7 @@ export interface Travel {
 Source: `native/packages/native-travel/src/useTravel.ts`
 
 ```tsx
-export function useTravel({ value, onSelect, orientation = "horizontal", draggable = true, boxOf = identity, lift: grow = 4, give = 12, scrolls = false, lens = true, near, hang = 0 }: TravelOptions): Travel;
+export function useTravel({ value, onSelect, orientation = "horizontal", draggable = true, boxOf = identity, lift: grow = 4, give = 12, scrolls = false, lens = true, solid = false, near, hang = 0 }: TravelOptions): Travel;
 ```
 
 ## Source files

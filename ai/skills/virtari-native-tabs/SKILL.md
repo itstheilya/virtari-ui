@@ -28,6 +28,7 @@ React Native package of Virtari Native (snapshot 0.1.0). It mirrors the web pack
 - Name the list with accessibilityLabel. Triggers are announced as tabs with a selected state.
 - With liquidGlass or crystalGlass the segmented track is glass and a capsule, its selection a raised, nearly opaque pill lighter than the track, and the other labels are 88% of the text color. soft and ghost take a stronger fill. In every filled variant the indicator lifts into a drop of clear glass while it is held, dragged or on its way after a press, and the label under it reads as selected. underline, line and boxed keep their own indicator. Other modes and reduced motion are unchanged.
 - With liquidGlass, resting a finger on another tab for a moment draws the lens over to it. In a horizontal list a finger that moves first scrolls the list.
+- In pills, bordered, solid and soft a label takes the color made for the fill only while the fill lies under it. On the way, under the lens and during a swipe on the content it has the text color.
 
 ## Known limits and mistakes to avoid
 

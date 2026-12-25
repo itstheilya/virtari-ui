@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useMemo, useState, type ReactNode, type Ref } from "react";
+import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState, type ReactNode, type Ref } from "react";
 import { Platform, StyleSheet, View, type LayoutChangeEvent, type ViewProps, type ViewStyle } from "react-native";
 import { GestureDetector } from "react-native-gesture-handler";
 import Animated from "react-native-reanimated";
@@ -201,7 +201,7 @@ export function PaginationPages({ siblingCount, draggable = true, style }: Pagin
   const { page, pageCount, siblingCount: rootSiblings, setPage, size } = usePaginationContext();
   const paint = paginationPaint(theme, useGlassMode());
   const items = computePageRange(page, pageCount, siblingCount ?? rootSiblings);
-  const travel = useTravel({ value: String(page), onSelect: (next) => setPage(Number(next)), draggable, boxOf: roundMark });
+  const travel = useTravel({ value: String(page), onSelect: (next) => setPage(Number(next)), draggable, boxOf: roundMark, solid: paint.inkActive !== paint.inkRaised });
   const { hot } = travel;
   const height = theme.size[size];
   return (
@@ -210,8 +210,8 @@ export function PaginationPages({ siblingCount, draggable = true, style }: Pagin
         <View pointerEvents="none" {...directionProps("ltr")} style={[StyleSheet.absoluteFill, PHYSICAL]}>
           <Animated.View style={[{ backgroundColor: paint.activeFill, borderRadius: paint.radius }, travel.indicatorStyle]} />
         </View>
-        {items.map((item) => (typeof item === "number" ? (
-          <PageButton key={item} index={item} lit={hot === null ? item === page : hot === String(item)} travel={travel} />
+        {items.map((item, slot) => (typeof item === "number" ? (
+          <PageButton key={item} index={item} slot={slot} lit={hot === null ? item === page : hot === String(item)} travel={travel} />
         ) : (
           <View key={item} aria-hidden importantForAccessibility="no-hide-descendants" style={[styles.cell, { minHeight: height, width: height * PAGE_CELL.share, minWidth: PAGE_CELL.min }]}>
             <BaseText style={[theme.type(PAGINATION_SIZES[size].text), { color: paint.inkMuted }]}>…</BaseText>
@@ -223,13 +223,24 @@ export function PaginationPages({ siblingCount, draggable = true, style }: Pagin
   );
 }
 
-function PageButton({ index, lit, travel }: { index: number; lit: boolean; travel: Travel }) {
+function PageButton({ index, slot, lit, travel }: { index: number; slot: number; lit: boolean; travel: Travel }) {
   const theme = useTheme();
   const { page, size, labels } = usePaginationContext();
   const paint = paginationPaint(theme, useGlassMode());
   const id = String(index);
   const height = theme.size[size];
-  const { removeItem } = travel;
+  // White is for a number that lies on the fill, not for one the fill is still on its way to.
+  const lies = travel.ground(id);
+  const ink = lies === "fill" ? paint.inkActive : lies === "between" || lit ? paint.inkRaised : paint.ink;
+  const { onItemLayout, removeItem } = travel;
+  const cell = useRef<ViewRef>(null);
+  // A browser reports a new size but not a new place, and a number changes place when the range moves on.
+  useLayoutEffect(() => {
+    const node = cell.current as unknown as HTMLElement | null;
+    if (Platform.OS !== "web" || !node) return;
+    const layout = { x: node.offsetLeft, y: node.offsetTop, width: node.offsetWidth, height: node.offsetHeight };
+    onItemLayout(id)({ nativeEvent: { layout } } as LayoutChangeEvent);
+  }, [slot, id, onItemLayout]);
   useEffect(() => () => removeItem(id), [id, removeItem]);
   return (
     <Pressable
@@ -241,14 +252,15 @@ function PageButton({ index, lit, travel }: { index: number; lit: boolean; trave
       radius={paint.radius}
       ringInset
       onPress={travel.onItemPress(id)}
-      onLayout={travel.onItemLayout(id)}
+      ref={cell}
+      onLayout={onItemLayout(id)}
       style={(state) => [
         styles.cell,
         { minHeight: height, width: height * PAGE_CELL.share, minWidth: PAGE_CELL.min },
         !lit && (state.pressed || state.hovered) ? { backgroundColor: paint.pressedFill } : null,
       ]}
     >
-      <BaseText style={[theme.type(PAGINATION_SIZES[size].text, lit ? "semibold" : "medium"), { color: lit ? (travel.raised ? paint.inkRaised : paint.inkActive) : paint.ink }]}>{index + 1}</BaseText>
+      <BaseText style={[theme.type(PAGINATION_SIZES[size].text, lit ? "semibold" : "medium"), { color: ink }]}>{index + 1}</BaseText>
     </Pressable>
   );
 }

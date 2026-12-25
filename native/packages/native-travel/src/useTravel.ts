@@ -16,6 +16,9 @@ export interface TravelBox { x: number; y: number; w: number; h: number }
 /** `hit` is the whole item, which is what a finger grabs however small the indicator is drawn. */
 type Item = TravelBox & { value: string; disabled: boolean; hit: TravelBox };
 
+/** What a label lies on. */
+export type TravelGround = "fill" | "between" | "page";
+
 export interface TravelOptions {
   /** The selected value, or null when nothing is. */
   value: string | null;
@@ -36,6 +39,8 @@ export interface TravelOptions {
   scrolls?: boolean;
   /** In a mode with a lens the selection becomes it while it is up, and an item held for a moment draws it over. False for a line. Default true. */
   lens?: boolean;
+  /** The resting fill needs a label color of its own, such as white on the primary color. Then ask `ground` for each label. Default false. */
+  solid?: boolean;
   /** Points from its item at which a selection on its way has landed. Default 6 % of the item's length. */
   near?: number;
   /** Milliseconds a selection sent off by a press stays up at the least. Default 0. */
@@ -82,11 +87,19 @@ export interface Travel {
   hot: string | null;
   /** The selection is a lens now: a label under it lies on clear glass. */
   raised: boolean;
+  /**
+   * What an item's label lies on now, with `solid`: the resting `fill`, the bare `page`, or `between` while the fill is partly under it
+   * or fading. Only on `fill` is the color made for the fill readable. Elsewhere use one that reads on the page and on the fill.
+   */
+  ground: (value: string) => TravelGround;
   /** The mode has a lens and this selection takes it. `indicatorStyle` then fades as `lift` rises. */
   lensed: boolean;
   shape: TravelShape;
 }
 
+/** Share of an item the fill must cover, and how opaque it must be, before a label may take the color made for the fill. */
+const COVERED = 0.85;
+const OPAQUE = 0.8;
 const REACH = 0.24;
 const PER_SPEED = 1 / 4200;
 /** Seconds a released indicator coasts, which is what makes a flick count. */
@@ -99,7 +112,7 @@ const HOLD = 100;
 const ARRIVE = 260;
 const identity = (box: TravelBox) => box;
 
-export function useTravel({ value, onSelect, orientation = "horizontal", draggable = true, boxOf = identity, lift: grow = 4, give = 12, scrolls = false, lens = true, near, hang = 0 }: TravelOptions): Travel {
+export function useTravel({ value, onSelect, orientation = "horizontal", draggable = true, boxOf = identity, lift: grow = 4, give = 12, scrolls = false, lens = true, solid = false, near, hang = 0 }: TravelOptions): Travel {
   const reduced = useReducedMotion();
   const lensed = useGlassLens() !== null && lens && !reduced;
   const vertical = orientation === "vertical";
@@ -150,9 +163,34 @@ export function useTravel({ value, onSelect, orientation = "horizontal", draggab
     () => lensed && lift.value > 0.5,
     (now, before) => { if (now !== before && before !== null) scheduleOnRN(setRaised, now); },
   );
+  /** The labels the fill is under: 2 is covered, 1 is partly. Null until the first item is measured. */
+  const [grounds, setGrounds] = useState<Record<string, 1 | 2> | null>(null);
+  useAnimatedReaction(
+    () => {
+      if (!solid || !shown.value) return "";
+      const seen = lensed ? 1 - Math.min(1, Math.max(0, lift.value)) : 1;
+      const at = vertical ? y.value : x.value, half = (vertical ? h.value : w.value) / 2;
+      const found: Record<string, 1 | 2> = {};
+      if (seen > 0.1) {
+        for (const entry of items.value) {
+          const head = vertical ? entry.y : entry.x, length = vertical ? entry.h : entry.w;
+          const share = (Math.min(at + half, head + length) - Math.max(at - half, head)) / length;
+          if (share > 0.05) found[entry.value] = share >= COVERED && seen >= OPAQUE ? 2 : 1;
+        }
+      }
+      return JSON.stringify(found);
+    },
+    (now, before) => { if (now !== before && (now || before)) scheduleOnRN(setGrounds, now ? JSON.parse(now) : null); },
+  );
+  const ground = useCallback((id: string): TravelGround => {
+    const under = grounds ? grounds[id] : id === (hot ?? value) ? 2 : undefined;
+    return under === 2 ? "fill" : under ? "between" : "page";
+  }, [grounds, hot, value]);
   /** A press or a drag chose the value that comes next. One chosen by a key or from outside slides flat. */
   const pointed = useRef(0);
   const last = useRef(value);
+  /** Where along the axis the selection was last placed without moving. Null once it has moved. */
+  const placedAt = useRef<number | null>(null);
   const hotNow = useRef(hot);
   hotNow.current = hot;
 
@@ -162,10 +200,13 @@ export function useTravel({ value, onSelect, orientation = "horizontal", draggab
     // With nothing to land on it is not on its way either, or the lens would stay up.
     if (!item || !(item.w > 0 && item.h > 0)) { shown.value = going.value = false; under.value = null; return; }
     const move = animate && shown.value && !reduced;
-    placed.value = !move;
-    if (!move) flex.value = lean.value = 0;
-    const up = move && Date.now() - pointed.current < 600;
     const centre = vertical ? item.y + item.h / 2 : item.x + item.w / 2;
+    // Put there by a new layout just now, it has no way to go: the jump must not stretch it.
+    const there = !move || placedAt.current === centre;
+    placedAt.current = there ? centre : null;
+    placed.value = there;
+    if (there) flex.value = lean.value = 0;
+    const up = move && Date.now() - pointed.current < 600;
     if (up) {
       upAt.value = performance.now();
       goal.value = { at: centre, near: near ?? (vertical ? item.hit.h : item.hit.w) * LANDED };
@@ -223,7 +264,7 @@ export function useTravel({ value, onSelect, orientation = "horizontal", draggab
   });
 
   const dragged = useRef(false);
-  const onDrag = useCallback(() => { dragged.current = true; }, []);
+  const onDrag = useCallback(() => { dragged.current = true; placedAt.current = null; }, []);
   const select = useEvent(onSelect);
   const onItemPress = useCallback((id: string) => () => {
     if (dragged.current) return;
@@ -247,6 +288,7 @@ export function useTravel({ value, onSelect, orientation = "horizontal", draggab
 
   /** After the press that may follow has chosen, it comes to rest on whatever is selected. */
   const goBack = useEvent(() => {
+    placedAt.current = null;
     pointed.current = Date.now();
     requestAnimationFrame(() => requestAnimationFrame(() => latest.current(true)));
   });
@@ -408,8 +450,8 @@ export function useTravel({ value, onSelect, orientation = "horizontal", draggab
 
   const parts = useMemo<TravelShape>(() => ({ x, y, w, h, flex, lean, shown, vertical }), [x, y, w, h, flex, lean, shown, vertical]);
   return useMemo(
-    () => ({ onItemLayout, onItemPress, removeItem, gesture, indicatorStyle: indicatorStyle as ViewStyle, active, dragging, lift, hot, raised: raised && lensed, lensed, shape: parts }),
-    [onItemLayout, onItemPress, removeItem, gesture, indicatorStyle, active, dragging, lift, hot, raised, lensed, parts],
+    () => ({ onItemLayout, onItemPress, removeItem, gesture, indicatorStyle: indicatorStyle as ViewStyle, active, dragging, lift, hot, raised: raised && lensed, ground, lensed, shape: parts }),
+    [onItemLayout, onItemPress, removeItem, gesture, indicatorStyle, active, dragging, lift, hot, raised, ground, lensed, parts],
   );
 }
 
