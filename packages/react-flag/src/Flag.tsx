@@ -43,6 +43,19 @@ function subscribe(listener: () => void) {
   };
 }
 
+/* A list of countries loads hundreds of flags at once. Drawing after each one
+   would hold the page for seconds, so flags that arrive together show together. */
+const TOGETHER_MS = 32;
+let announcing = false;
+function announce() {
+  if (announcing) return;
+  announcing = true;
+  setTimeout(() => {
+    announcing = false;
+    for (const listener of listeners) listener();
+  }, TOGETHER_MS);
+}
+
 function load(code: CountryCode) {
   if (loaded.has(code) || loading.has(code)) return;
   loading.add(code);
@@ -54,7 +67,7 @@ function load(code: CountryCode) {
     .catch(() => {})
     .finally(() => {
       loading.delete(code);
-      for (const listener of listeners) listener();
+      announce();
     });
 }
 

@@ -57,7 +57,7 @@ Render the screen at 375, 768 and 1280 wide, in light and dark, and with `dir="r
 | Does anything overlap, clip or scroll sideways? | a fixed height on text, a fixed width, or content longer than the design assumed |
 | Is the gap inside each group smaller than the gap between groups? | the wrong `gap` step, or margins added on children |
 | Does every surface separate from what is behind it in the active surface mode? | a hand-made surface, or two nested surfaces on the same role |
-| Does the corner of every nested part follow its container (inner radius = outer radius minus the gap (border plus padding), never below zero)? | the same radius on both levels, or a part squarer than the container it sits in |
+| Does the corner of every nested part follow its container (inner radius = outer radius minus the gap (border plus padding), never below zero)? | the same radius on both levels, a part squarer than the container it sits in, or a card or option drawn as a capsule |
 | Is each color the right role, not just a valid token? | a status color used for decoration, or muted text on a tinted surface |
 | Can every control be reached and operated by keyboard, with a visible focus ring, and does a focused text field show its ink edge without a ring or glow? | a `div` with a click handler, or an outline removed by a parent's `overflow` |
 | Does every control have a visible label or an accessible name? | a placeholder used as a label, or an icon-only button without `aria-label` |

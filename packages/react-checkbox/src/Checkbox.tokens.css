@@ -113,7 +113,7 @@
     --checkbox-card-padding-block: var(--vds-space-3, 0.75rem);
     --checkbox-card-padding-inline: var(--vds-space-3-5, 0.875rem);
     --checkbox-card-gap: var(--vds-space-3, 0.75rem);
-    --checkbox-card-radius: var(--vds-radius-checkbox-card, 0.75rem);
+    --checkbox-card-radius: min(var(--vds-radius-checkbox-card, 0.75rem), var(--vds-radius-fit, 9999px));
     --checkbox-card-border-width: 1.5px;
     --checkbox-card-transition-duration: var(--vds-duration-fast, 120ms);
     --checkbox-card-transition-easing: var(--vds-ease-out, cubic-bezier(0, 0, 0.2, 1));

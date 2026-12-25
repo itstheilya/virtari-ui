@@ -181,6 +181,10 @@
     padding-inline:      var(--accordion-content-padding-inline);
   }
 
+  .vds-accordion:where([data-variant="bordered"], [data-variant="separated"], [data-variant="filled"]) .vds-accordion-content-inner {
+    --vds-radius-fit: max(var(--vds-radius-xs, 0px), var(--accordion-item-radius) - 1px - var(--accordion-content-padding-inline));
+  }
+
   /* Respect reduced motion — skip the expand/collapse animation */
   @media (prefers-reduced-motion: reduce) {
     .vds-accordion-content[data-state="open"],

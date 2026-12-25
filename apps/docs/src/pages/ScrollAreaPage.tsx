@@ -2,9 +2,11 @@ import { CodeBlock as VirtariCodeBlock } from "@virtari-packages/react-code";
 import { useCallback, useState } from "react";
 import { ScrollArea } from "@virtari-packages/react-scroll-area";
 import { Section } from "../components";
+import { cornerInside } from "../components/cornerInside";
 
 const frameStyle: React.CSSProperties = {
   borderRadius: "var(--vds-radius-card)",
+  ...cornerInside("var(--vds-space-4)"),
   border: "1px solid var(--vds-color-border)",
   background: "var(--vds-color-surface)",
 };
@@ -261,7 +263,7 @@ function Tile({ n }: { n: number }) {
       style={{
         width: 120,
         height: 80,
-        borderRadius: "var(--vds-radius-card)",
+        borderRadius: "var(--vds-radius-fit)",
         background: "var(--vds-color-bg-subtle)",
         color: "var(--vds-color-text)",
         display: "flex",
@@ -283,7 +285,7 @@ function TileItem({ n, interactive }: { n: number; interactive: boolean }) {
   const style: React.CSSProperties = {
     width: 120,
     height: 80,
-    borderRadius: "var(--vds-radius-card)",
+    borderRadius: "var(--vds-radius-fit)",
     background: "var(--vds-color-bg-subtle)",
     color: "var(--vds-color-text)",
     display: "flex",

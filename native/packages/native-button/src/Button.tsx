@@ -49,7 +49,8 @@ export function Button({
   const height = theme.size[size];
   // In liquid glass every button but a solid, ghost or link one is clear glass, and all but ghost and link swell.
   const glass = glassy ? buttonGlass(theme, color, variant) : null;
-  const radius = link ? theme.radius.xs : theme.radius.button;
+  // A capsule up to the tallest size. A label that wraps keeps that corner.
+  const radius = link ? theme.radius.xs : Math.min(theme.radius.button, theme.size["3xl"] / 2);
   const paintFor = (active: boolean) => {
     const paint = buttonPaint(theme, color, variant, active);
     // In an attached group the bar is the glass, and a soft button lays its color on it.

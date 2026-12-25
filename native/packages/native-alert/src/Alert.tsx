@@ -5,7 +5,7 @@ import IconCircleCheck from "@tabler/icons-react-native/IconCircleCheck";
 import IconExclamationCircle from "@tabler/icons-react-native/IconExclamationCircle";
 import IconInfoCircle from "@tabler/icons-react-native/IconInfoCircle";
 import IconX from "@tabler/icons-react-native/IconX";
-import { ContentStyleContext, controlText, readableText, useTheme } from "@virtari-packages/native-core";
+import { ContentStyleContext, controlText, readableText, useTheme, useCorner } from "@virtari-packages/native-core";
 import { Icon } from "@virtari-packages/native-icons";
 import { Collapse, Pressable, type PressableProps } from "@virtari-packages/native-primitives";
 import { Text, type TextProps } from "@virtari-packages/native-text";
@@ -67,6 +67,8 @@ function AlertBody({
   const scope = useMemo(() => ({ variant, size, paint, severity, beside, indent }), [variant, size, paint, severity, beside, indent]);
   const content = useMemo(() => ({ color: paint.ink, iconSize: metrics.icon, text: theme.type(metrics.description === "1" ? "xs" : "sm") }), [paint, metrics, theme]);
 
+  const corner = useCorner(theme.radius.alert);
+
   // iOS has no live regions, so the words are sent to VoiceOver.
   const words = readableText(children);
   const announce = useEvent(() => {
@@ -89,7 +91,7 @@ function AlertBody({
           gap: theme.space[metrics.gap],
           paddingHorizontal: theme.space[metrics.inline],
           paddingVertical: theme.space[metrics.block],
-          borderRadius: theme.radius.alert,
+          borderRadius: corner,
           backgroundColor: paint.background,
           borderColor: paint.border,
         },

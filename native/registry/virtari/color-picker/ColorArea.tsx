@@ -4,7 +4,7 @@ import { GestureDetector, useCompetingGestures, usePanGesture, useTapGesture } f
 import Animated, { useAnimatedStyle, useSharedValue, withSpring, type SharedValue } from "react-native-reanimated";
 import { scheduleOnRN } from "react-native-worklets";
 import Svg, { Defs, LinearGradient, Rect, Stop } from "react-native-svg";
-import { useDirection, useReducedMotion, useTheme } from "../../lib/core";
+import { useDirection, useReducedMotion, useTheme, useCorner } from "../../lib/core";
 import { SPRINGS, springTo, useEvent } from "../../lib/utils";
 import { useSvgId } from "./ColorFill";
 import { PICKER, THUMB_LIFT, hsvaCss, thumbFrame } from "./ColorPicker.tokens";
@@ -25,6 +25,7 @@ export interface ColorAreaProps {
 /** Saturation along, brightness up. */
 export function ColorArea({ saturation, brightness, hue, s, v, locked, labels, onChange }: ColorAreaProps) {
   const theme = useTheme();
+  const corner = useCorner(theme.radius.code);
   const reduced = useReducedMotion();
   const rtl = useDirection() === "rtl";
   const id = useSvgId();
@@ -98,7 +99,7 @@ export function ColorArea({ saturation, brightness, hue, s, v, locked, labels, o
         <Animated.View
           style={[
             StyleSheet.absoluteFill,
-            { borderRadius: theme.radius.colorPickerPanel, overflow: "hidden" },
+            { borderRadius: corner, overflow: "hidden" },
             focused ? { outlineStyle: "solid", outlineWidth: theme.focusRing.width, outlineOffset: theme.focusRing.offset, outlineColor: theme.color.ring } : null,
             base,
           ]}

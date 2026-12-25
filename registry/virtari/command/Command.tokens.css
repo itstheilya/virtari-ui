@@ -10,7 +10,7 @@
     --vds-command-bg: var(--vds-overlay-bg, var(--vds-color-surface, #ffffff));
     --vds-command-border: 1px solid
       var(--vds-color-border-default, var(--vds-color-border, #e5e7eb));
-    --vds-command-radius: var(--vds-radius-command, 0.75rem);
+    --vds-command-radius: min(var(--vds-radius-command, 0.75rem), var(--vds-radius-fit, 9999px));
     --vds-command-padding: var(--vds-space-1, 0.25rem);
 
     --vds-command-input-bg: transparent;
@@ -30,12 +30,8 @@
     --vds-command-item-padding-inline: var(--vds-space-3, 0.75rem);
     --vds-command-item-padding-block: var(--vds-space-2, 0.5rem);
     --vds-command-item-gap: var(--vds-space-2, 0.5rem);
-    /* Use the navigation-item radius, capped by the inset palette corner.
-       Grouped and ungrouped items share the same shape in every radius mode. */
-    --vds-command-item-radius: min(
-      var(--vds-radius-nav-item, 0.5rem),
-      max(0px, calc(var(--vds-command-radius) - var(--vds-command-list-padding)))
-    );
+    /* The palette's corner less its list padding, for grouped and ungrouped items. */
+    --vds-command-item-radius: max(0px, var(--vds-command-radius) - var(--vds-command-list-padding));
     --vds-command-item-bg-hover: color-mix(in oklch, var(--vds-color-surface-hover, #f3f4f6) var(--vds-control-fill, 100%), transparent);
     --vds-command-item-bg-selected: color-mix(in oklch, var(--vds-color-primary-bg, #eef2ff) var(--vds-control-fill, 100%), transparent);
     --vds-command-item-fg-selected:

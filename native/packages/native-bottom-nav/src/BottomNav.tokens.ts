@@ -32,10 +32,13 @@ export const LENS = { over: 4, near: 8, hang: 220 };
 /** How the selected item is marked. `none` leaves it to color and weight. */
 export type BottomNavMark = "pill" | "capsule" | "underline" | "none";
 
-/** `glassy`: the mode has a lens, so the pill and the capsule rest as the soft darker pill of a bar of glass. */
-export function bottomNavPaint(theme: Theme, variant: BottomNavVariant, glassy = false) {
+/** A rail holds several rows, so its corner stops here. */
+export const RAIL_RADIUS = 24;
+
+/** `cap`: the roundest the bar may be where it stands. `glassy`: the mode has a lens, so the pill and the capsule rest as the soft darker pill of a bar of glass. */
+export function bottomNavPaint(theme: Theme, variant: BottomNavVariant, glassy = false, cap = Number.POSITIVE_INFINITY) {
   const mark: BottomNavMark = variant === "material" ? "pill" : variant === "floating" ? "capsule" : variant === "underline" ? "underline" : "none";
-  const barRadius = variant === "floating" ? theme.radius.bottomNav : 0;
+  const barRadius = variant === "floating" ? Math.min(theme.radius.bottomNav, cap) : 0;
   const inset = theme.space[2];
   return {
     mark,

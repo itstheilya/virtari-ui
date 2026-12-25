@@ -7,7 +7,7 @@ import IconArrowsLeftRight from "@tabler/icons-react-native/IconArrowsLeftRight"
 import IconPlus from "@tabler/icons-react-native/IconPlus";
 import IconTrash from "@tabler/icons-react-native/IconTrash";
 import { Rect } from "react-native-svg";
-import { BaseText, useDirection, useReducedMotion, useTheme } from "../../lib/core";
+import { BaseText, useDirection, useReducedMotion, useTheme, useCorner } from "../../lib/core";
 import { Button } from "../button";
 import { Icon } from "../icons";
 import { useAxisGate } from "../../lib/travel";
@@ -35,6 +35,7 @@ export interface GradientEditorProps {
 /** The gradient itself, a bar with a grabbable pin for each stop, and the angle. The color editor below it edits the chosen stop. */
 export function GradientEditor({ value, activeId, locked, labels, onSelect, onChange }: GradientEditorProps) {
   const theme = useTheme();
+  const corner = useCorner(theme.radius.code);
   const rtl = useDirection() === "rtl";
   const [width, setWidth] = useState(0);
   const angle = useSharedValue(value.type === "linear" ? value.angle : 0);
@@ -66,7 +67,7 @@ export function GradientEditor({ value, activeId, locked, labels, onSelect, onCh
 
   return (
     <View style={{ gap: theme.space[3] }}>
-      <ColorFill checker value={value} style={{ height: PICKER.preview, borderRadius: theme.radius.colorPickerPanel }} />
+      <ColorFill checker value={value} style={{ height: PICKER.preview, borderRadius: corner }} />
       <GestureDetector gesture={tap} touchAction="pan-y">
         <View
           role="group"
@@ -78,7 +79,7 @@ export function GradientEditor({ value, activeId, locked, labels, onSelect, onCh
           <ColorFill
             checker
             value={{ type: "linear", repeating: false, angle: rtl ? 270 : 90, stops: value.stops }}
-            style={[StyleSheet.absoluteFill, { borderRadius: theme.radius.colorPickerPanel }]}
+            style={[StyleSheet.absoluteFill, { borderRadius: corner }]}
           />
           {span ? value.stops.map((stop, index) => (
             <Pin
