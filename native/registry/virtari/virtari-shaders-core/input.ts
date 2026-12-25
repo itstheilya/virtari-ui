@@ -14,6 +14,8 @@ export interface ShaderInputState {
   aim: Three;
   /** The same, eased. This is `u_pointer`. */
   place: Three;
+  /** Its speed on each axis, in boxes per second. It has weight: it starts, overtakes a little and settles. */
+  drift: [number, number];
   /** Eased speed of the finger in boxes per second, -1 to 1 on each axis. */
   velocity: [number, number];
   /** 0 to 1 while pressed. A spring, so it passes 1 for a moment and swings after release. */
@@ -22,6 +24,8 @@ export interface ShaderInputState {
   pressed: boolean;
   /** Six points on a chain behind the finger, nearest first, each with its strength. */
   trail: Three[];
+  /** The speed of each point. They have weight, so the chain swings out in a turn and overtakes when the finger stops. */
+  swing: [number, number][];
   /** The last four presses: place, then seconds since. A negative age is an empty place. */
   taps: Three[];
   nextTap: number;
@@ -38,8 +42,8 @@ const FAST_SCROLL = 2400;
 export function createInput(): ShaderInputState {
   "worklet";
   return {
-    aim: [0.5, 0.5, 0], place: [0.5, 0.5, 0], velocity: [0, 0], hold: 0, holdSpeed: 0, pressed: false,
-    trail: [0, 1, 2, 3, 4, 5].map(() => [0.5, 0.5, 0] as Three), taps: [0, 1, 2, 3].map(() => [0.5, 0.5, -1] as Three), nextTap: 0,
+    aim: [0.5, 0.5, 0], place: [0.5, 0.5, 0], drift: [0, 0], velocity: [0, 0], hold: 0, holdSpeed: 0, pressed: false,
+    trail: [0, 1, 2, 3, 4, 5].map(() => [0.5, 0.5, 0] as Three), swing: [0, 1, 2, 3, 4, 5].map(() => [0, 0] as [number, number]), taps: [0, 1, 2, 3].map(() => [0.5, 0.5, -1] as Three), nextTap: 0,
     scroll: [0.5, 0], scrollAim: 0.5, scrolled: 0,
   };
 }
@@ -49,7 +53,9 @@ export function moveInput(state: ShaderInputState, x: number, y: number): void {
   "worklet";
   if (state.aim[2] === 0 && state.place[2] < 0.05) {
     state.place = [x, y, state.place[2]];
+    state.drift = [0, 0];
     state.trail = state.trail.map((point) => [x, y, point[2]] as Three);
+    state.swing = state.swing.map(() => [0, 0] as [number, number]);
   }
   state.aim = [x, y, 1];
 }
@@ -92,13 +98,22 @@ export function stepInput(state: ShaderInputState, seconds: number): boolean {
   const dt = Math.min(0.1, Math.max(0.001, seconds));
   const toward = (from: number, to: number, time: number) => from + (to - from) * (1 - Math.exp(-dt / time));
   const before = state.place, aim = state.aim;
-  const place: Three = [toward(before[0], aim[0], 0.07), toward(before[1], aim[1], 0.07), toward(before[2], aim[2], aim[2] ? 0.12 : 0.35)];
+  const place: Three = [before[0], before[1], toward(before[2], aim[2], aim[2] ? 0.09 : 0.3)];
+  const drift: [number, number] = [state.drift[0], state.drift[1]];
+  // Steps short enough for the springs to stay stable when frames come late.
+  for (let left = dt; left > 0; left -= 0.008) {
+    const step = Math.min(left, 0.008);
+    drift[0] += (900 * (aim[0] - place[0]) - 48 * drift[0]) * step;
+    drift[1] += (900 * (aim[1] - place[1]) - 48 * drift[1]) * step;
+    place[0] += drift[0] * step;
+    place[1] += drift[1] * step;
+  }
   state.place = place;
+  state.drift = drift;
 
   const speed = (now: number, then: number) => Math.min(1, Math.max(-1, (now - then) / dt / 3));
   state.velocity = [toward(state.velocity[0], speed(place[0], before[0]), 0.09), toward(state.velocity[1], speed(place[1], before[1]), 0.09)];
 
-  // Steps short enough for the spring to stay stable when frames come late.
   for (let left = dt; left > 0; left -= 0.016) {
     const step = Math.min(left, 0.016);
     state.holdSpeed += (320 * ((state.pressed ? 1 : 0) - state.hold) - 16 * state.holdSpeed) * step;
@@ -107,9 +122,16 @@ export function stepInput(state: ShaderInputState, seconds: number): boolean {
 
   let lead = place;
   let spread = 0;
-  state.trail = state.trail.map((point) => {
-    const next: Three = [toward(point[0], lead[0], 0.06), toward(point[1], lead[1], 0.06), toward(point[2], lead[2], 0.06)];
-    spread = Math.max(spread, Math.abs(next[0] - lead[0]), Math.abs(next[1] - lead[1]), Math.abs(next[2] - lead[2]));
+  state.trail = state.trail.map((point, index) => {
+    const next: Three = [point[0], point[1], toward(point[2], lead[2], 0.06)], swing = state.swing[index]!;
+    for (let left = dt; left > 0; left -= 0.008) {
+      const step = Math.min(left, 0.008);
+      for (const axis of [0, 1] as const) {
+        swing[axis] += (640 * (lead[axis] - next[axis]) - 36 * swing[axis]) * step;
+        next[axis] += swing[axis] * step;
+      }
+    }
+    spread = Math.max(spread, Math.abs(next[0] - lead[0]), Math.abs(next[1] - lead[1]), Math.abs(next[2] - lead[2]), 0.05 * Math.hypot(swing[0], swing[1]));
     lead = next;
     return next;
   });
@@ -126,7 +148,7 @@ export function stepInput(state: ShaderInputState, seconds: number): boolean {
   state.scrolled = 0;
   state.scroll = [toward(state.scroll[0], state.scrollAim, 0.08), toward(state.scroll[1], rush, Math.abs(rush) > Math.abs(state.scroll[1]) ? 0.06 : 0.28)];
 
-  const moving = ringing || spread > 0.002 || Math.abs(place[0] - aim[0]) > 0.001 || Math.abs(place[1] - aim[1]) > 0.001 || Math.abs(place[2] - aim[2]) > 0.004
+  const moving = ringing || spread > 0.002 || Math.abs(place[0] - aim[0]) > 0.001 || Math.abs(place[1] - aim[1]) > 0.001 || Math.abs(place[2] - aim[2]) > 0.004 || Math.abs(drift[0]) > 0.01 || Math.abs(drift[1]) > 0.01
     || Math.abs(state.velocity[0]) > 0.004 || Math.abs(state.velocity[1]) > 0.004 || Math.abs(state.hold - (state.pressed ? 1 : 0)) > 0.003 || Math.abs(state.holdSpeed) > 0.03
     || Math.abs(state.scroll[0] - state.scrollAim) > 0.0005 || Math.abs(state.scroll[1]) > 0.004;
   if (!moving) {
@@ -134,6 +156,8 @@ export function stepInput(state: ShaderInputState, seconds: number): boolean {
     const end: Three = [aim[0], aim[1], aim[2]];
     state.place = end;
     state.trail = state.trail.map(() => end);
+    state.swing = state.swing.map(() => [0, 0] as [number, number]);
+    state.drift = [0, 0];
     state.velocity = [0, 0];
     state.hold = state.pressed ? 1 : 0;
     state.holdSpeed = 0;

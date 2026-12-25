@@ -290,7 +290,7 @@ export function OptionNote({ children, live = false, lead }: { children: ReactNo
 Source: `native/packages/native-select/src/SearchField.tsx`
 
 ```tsx
-export interface SearchFieldProps extends Omit<TextInputProps, "style" | "ref" | "value" | "onChangeText"> {
+export interface SearchFieldProps extends Omit<TextInputProps, "style" | "ref" | "value" | "defaultValue" | "onChangeText"> {
   value: string;
   onValueChange: (value: string) => void;
   clearLabel?: string;
@@ -302,7 +302,7 @@ export interface SearchFieldProps extends Omit<TextInputProps, "style" | "ref" |
 Source: `native/packages/native-select/src/SearchField.tsx`
 
 ```tsx
-export function SearchField({ value, onValueChange, placeholder = "Search…", clearLabel = "Clear search", accessibilityLabel, onFocus, onBlur, style, ref, ...props }: SearchFieldProps);
+export function SearchField({ value, onValueChange, placeholder = "Search…", clearLabel = "Clear search", accessibilityLabel, ref, ...props }: SearchFieldProps);
 ```
 
 Source: `native/packages/native-select/src/Select.tokens.ts`

@@ -59,7 +59,15 @@
       "kind": "type"
     },
     {
+      "name": "ShaderSim",
+      "kind": "type"
+    },
+    {
       "name": "ShaderStrength",
+      "kind": "type"
+    },
+    {
+      "name": "Sim",
       "kind": "type"
     },
     {
@@ -132,6 +140,10 @@
     },
     {
       "name": "film",
+      "kind": "export"
+    },
+    {
+      "name": "fluid",
       "kind": "export"
     },
     {
@@ -292,6 +304,14 @@
     },
     {
       "name": "wake",
+      "kind": "export"
+    },
+    {
+      "name": "water",
+      "kind": "export"
+    },
+    {
+      "name": "wind",
       "kind": "export"
     }
   ]

@@ -27,6 +27,7 @@ import {
   DataTableToolbar,
 } from "./DataTable";
 import { BulkActions } from "./bulk";
+import { DataTableColumnMenu } from "./ColumnMenu";
 import { Cells } from "./cells";
 import { EditableCell } from "./editing";
 import { DataTableFilterDrawer } from "./filter-drawer";
@@ -51,6 +52,7 @@ import {
 import { DataTableFilterBar, DataTableFilterChipItem } from "./filter-bar";
 import {
   DataTableBoard,
+  DataTableCards,
   DataTableListView,
   DataTableViewModeToggle,
   DataTableViews,
@@ -71,6 +73,7 @@ export const DataTable = {
   SortTrigger: DataTableSortTrigger,
   ResizeHandle: DataTableResizeHandle,
   ColumnGuide: DataTableColumnGuide,
+  ColumnMenu: DataTableColumnMenu,
   PinColumnTrigger: DataTablePinColumnTrigger,
   Body: DataTableBody,
   Row: DataTableRow,
@@ -93,6 +96,7 @@ export const DataTable = {
 
   /* Views */
   Views: DataTableViews,
+  Cards: DataTableCards,
   Board: DataTableBoard,
   List: DataTableListView,
   ViewModeToggle: DataTableViewModeToggle,

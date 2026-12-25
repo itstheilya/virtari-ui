@@ -39,12 +39,14 @@
     "registry": "https://npm.pkg.github.com"
   },
   "dependencies": {
+    "@virtari-packages/native-button": "workspace:*",
     "@virtari-packages/native-carousel": "workspace:*",
     "@virtari-packages/native-code": "workspace:*",
     "@virtari-packages/native-core": "workspace:*",
     "@virtari-packages/native-editor-document": "workspace:*",
     "@virtari-packages/native-editor-toolbar": "workspace:*",
     "@virtari-packages/native-icons": "workspace:*",
+    "@virtari-packages/native-input": "workspace:*",
     "@virtari-packages/native-primitives": "workspace:*",
     "@virtari-packages/native-tabs": "workspace:*",
     "@virtari-packages/native-utils": "workspace:*"

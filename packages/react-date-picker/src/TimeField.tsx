@@ -1,5 +1,6 @@
 import { forwardRef } from "react";
 import { cn, useComposedRefs } from "@virtari-packages/utils";
+import { IconClock } from "@virtari-packages/react-icons";
 import {
   useCallback,
   useEffect,
@@ -533,18 +534,7 @@ function TimeColon({ variant = "colon" }: { variant?: "colon" | "dot" }) {
 }
 
 function ClockIcon() {
-  return (
-    <svg viewBox="0 0 16 16" fill="none" aria-hidden="true" focusable="false">
-      <circle cx="8" cy="8" r="5.5" stroke="currentColor" strokeWidth="1.25" />
-      <path
-        d="M8 4.75V8L10.25 9.35"
-        stroke="currentColor"
-        strokeWidth="1.25"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-      />
-    </svg>
-  );
+  return <IconClock stroke={1.75} aria-hidden focusable={false} />;
 }
 
 function range(start: number, end: number): number[] {

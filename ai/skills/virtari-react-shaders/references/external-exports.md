@@ -1,6 +1,6 @@
 ## @virtari-packages/shaders-core 0.0.0
 
-Forwarded by `@virtari-packages/react-shaders`; 73 dependency names. MCP source ID: `ai/dependencies/virtari-packages-shaders-core-exports.json`.
+Forwarded by `@virtari-packages/react-shaders`; 78 dependency names. MCP source ID: `ai/dependencies/virtari-packages-shaders-core-exports.json`.
 
 ```json
 {
@@ -64,7 +64,15 @@ Forwarded by `@virtari-packages/react-shaders`; 73 dependency names. MCP source 
       "kind": "type"
     },
     {
+      "name": "ShaderSim",
+      "kind": "type"
+    },
+    {
       "name": "ShaderStrength",
+      "kind": "type"
+    },
+    {
+      "name": "Sim",
       "kind": "type"
     },
     {
@@ -137,6 +145,10 @@ Forwarded by `@virtari-packages/react-shaders`; 73 dependency names. MCP source 
     },
     {
       "name": "film",
+      "kind": "export"
+    },
+    {
+      "name": "fluid",
       "kind": "export"
     },
     {
@@ -297,6 +309,14 @@ Forwarded by `@virtari-packages/react-shaders`; 73 dependency names. MCP source 
     },
     {
       "name": "wake",
+      "kind": "export"
+    },
+    {
+      "name": "water",
+      "kind": "export"
+    },
+    {
+      "name": "wind",
       "kind": "export"
     }
   ]

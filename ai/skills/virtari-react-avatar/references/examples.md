@@ -24,7 +24,7 @@ All documentation sections importing this package (some demonstrate another pack
 - `chip/13` — Example — Product card meta; source `apps/docs/src/pages/ChipPage.tsx` lines 504–616.
 - `chip/14` — Example — Event metadata; source `apps/docs/src/pages/ChipPage.tsx` lines 619–643.
 - `chip/15` — Usage; source `apps/docs/src/pages/ChipPage.tsx` lines 646–670.
-- `data-table-users/page` — data-table-users page; source `apps/docs/src/pages/DataTableUsersPage.tsx` lines 1–1554.
+- `data-table-users/page` — data-table-users page; source `apps/docs/src/pages/DataTableUsersPage.tsx` lines 1–1211.
 - `drawer/1` — Overview; source `apps/docs/src/pages/DrawerPage.tsx` lines 1297–1307.
 - `drawer/2` — Quick start; source `apps/docs/src/pages/DrawerPage.tsx` lines 1309–1347.
 - `drawer/3` — Anatomy; source `apps/docs/src/pages/DrawerPage.tsx` lines 1349–1379.
@@ -45,17 +45,17 @@ All documentation sections importing this package (some demonstrate another pack
 - `drawer/18` — Playground; source `apps/docs/src/pages/DrawerPage.tsx` lines 1723–1728.
 - `drawer/19` — Installation & imports; source `apps/docs/src/pages/DrawerPage.tsx` lines 1730–1742.
 - `drawer/20` — API reference; source `apps/docs/src/pages/DrawerPage.tsx` lines 1744–1788.
-- `sidebar/1` — Structure; source `apps/docs/src/pages/SidebarPage.tsx` lines 451–491.
-- `sidebar/2` — Basic — collapse + filter search; source `apps/docs/src/pages/SidebarPage.tsx` lines 514–557.
-- `sidebar/3` — Submenu + dropdown behaviour; source `apps/docs/src/pages/SidebarPage.tsx` lines 565–600.
-- `sidebar/4` — Modes — full-height vs below-header; source `apps/docs/src/pages/SidebarPage.tsx` lines 609–693.
-- `sidebar/5` — Sizes; source `apps/docs/src/pages/SidebarPage.tsx` lines 703–737.
-- `sidebar/6` — Side — logical anchoring; source `apps/docs/src/pages/SidebarPage.tsx` lines 766–805.
-- `sidebar/7` — Backgrounds; source `apps/docs/src/pages/SidebarPage.tsx` lines 815–853.
-- `sidebar/8` — External trigger; source `apps/docs/src/pages/SidebarPage.tsx` lines 862–913.
-- `sidebar/9` — App shell — Header + Sidebar + scrollable content; source `apps/docs/src/pages/SidebarPage.tsx` lines 922–1006.
-- `sidebar/10` — API; source `apps/docs/src/pages/SidebarPage.tsx` lines 1014–1055.
-- `sidebar/11` — Accessibility; source `apps/docs/src/pages/SidebarPage.tsx` lines 1061–1102.
+- `sidebar/1` — Structure; source `apps/docs/src/pages/SidebarPage.tsx` lines 437–477.
+- `sidebar/2` — Basic — collapse + filter search; source `apps/docs/src/pages/SidebarPage.tsx` lines 500–543.
+- `sidebar/3` — Submenu + dropdown behaviour; source `apps/docs/src/pages/SidebarPage.tsx` lines 551–586.
+- `sidebar/4` — Modes — full-height vs below-header; source `apps/docs/src/pages/SidebarPage.tsx` lines 595–679.
+- `sidebar/5` — Sizes; source `apps/docs/src/pages/SidebarPage.tsx` lines 689–723.
+- `sidebar/6` — Side — logical anchoring; source `apps/docs/src/pages/SidebarPage.tsx` lines 752–791.
+- `sidebar/7` — Backgrounds; source `apps/docs/src/pages/SidebarPage.tsx` lines 801–839.
+- `sidebar/8` — External trigger; source `apps/docs/src/pages/SidebarPage.tsx` lines 848–899.
+- `sidebar/9` — App shell — Header + Sidebar + scrollable content; source `apps/docs/src/pages/SidebarPage.tsx` lines 908–992.
+- `sidebar/10` — API; source `apps/docs/src/pages/SidebarPage.tsx` lines 1000–1041.
+- `sidebar/11` — Accessibility; source `apps/docs/src/pages/SidebarPage.tsx` lines 1047–1088.
 - `sizing/1` — Size System; source `apps/docs/src/pages/SizingPage.tsx` lines 30–43.
 - `sizing/2` — Height-Ramp Components; source `apps/docs/src/pages/SizingPage.tsx` lines 45–73.
 - `sizing/3` — Proportional Components; source `apps/docs/src/pages/SizingPage.tsx` lines 75–109.

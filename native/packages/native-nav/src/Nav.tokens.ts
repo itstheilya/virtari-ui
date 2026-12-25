@@ -34,9 +34,12 @@ export interface NavPaint {
   shadow?: string;
   radius: number;
   mark: ViewStyle | null;
+  /** The block is the primary color itself, so what lies on it needs another. */
+  solid?: boolean;
 }
 
-export function navPaint(theme: Theme, variant: NavVariant, { current, pressed, disabled }: { current: boolean; pressed: boolean; disabled: boolean }): NavPaint {
+/** `glass`: the mode has glass controls (`useGlassMode()`), so the block of the current page is filled with the primary color. */
+export function navPaint(theme: Theme, variant: NavVariant, { current, pressed, disabled }: { current: boolean; pressed: boolean; disabled: boolean }, glass = false): NavPaint {
   const { color } = theme;
   const line = color.primarySolid;
   const plain: NavPaint = {
@@ -47,7 +50,7 @@ export function navPaint(theme: Theme, variant: NavVariant, { current, pressed, 
     radius: variant === "pill" ? theme.radius.full : theme.radius.navItem,
     mark: null,
   };
-  const block = current && !disabled ? { background: pressed ? color.primaryBgActive : color.primaryContainer, ink: color.onPrimaryContainer, icon: color.onPrimaryContainer } : null;
+  const block = current && !disabled ? glass ? { background: pressed ? color.primarySolidActive : color.primarySolid, ink: color.onPrimary, icon: color.onPrimary, solid: true } : { background: pressed ? color.primaryBgActive : color.primaryContainer, ink: color.onPrimaryContainer, icon: color.onPrimaryContainer } : null;
   switch (variant) {
     case "filled": return { ...plain, background: pressed ? color.active : color.hover, ...block };
     case "outline": return { ...plain, background: current ? color.primaryBg : "transparent", border: current ? line : pressed ? color.borderInteractive : "transparent" };

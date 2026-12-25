@@ -24,7 +24,7 @@ React Native package of Virtari Native (snapshot 0.1.0). It mirrors the web pack
 - Rows per page is a segmented control of pageSizeOptions, because a few sizes are better seen at once on a phone than opened from a menu. Reset page to 0 when the size changes.
 - Pass labels to translate every built-in word: navigation, previous, next, page(number), rowsPerPage and range({ start, end, total }).
 - siblingCount is how many numbers show in the middle window. Left out, it is 3 on a phone and 5 or 7 where the control's own width has room for full-size cells, so it also fits a narrow column on a tablet. The window keeps its size at both ends.
-- With liquidGlass the highlight lifts into a drop of clear glass while held, dragged or on its way, and resting a finger on another number draws it over.
+- With liquidGlass or crystalGlass the current page is filled with the primary color, and the highlight lifts into a drop of clear glass while held, dragged or on its way, and resting a finger on another number draws it over.
 
 ## Known limits and mistakes to avoid
 
@@ -40,6 +40,7 @@ Related package IDs: `native-table`, `native-data-table`, `native-segmented-cont
 
 - Every color, space, size, radius, type size, shadow and spring comes from the theme (`useTheme()`). Never write a literal value.
 - Every pressable is the Virtari `Pressable`, with a role, a name and a state.
+- Never give an icon beside text a `size`: the component that holds the text sets it. Beside a heading or a line of text, use `leftSection` of `Heading` or `Text`.
 - Lay out with `start` and `end`, never `left` and `right`. Nothing may overlap or clip in right-to-left, with large text, or in a glass surface mode.
 - Search the installed source before building: a component that exists is installed with `virtari add <item>`, not rebuilt.
 - Done means typecheck, tests and the native rule check pass. The full rules and conventions are kept once, in the `virtari-react-native` skill, which is installed next to this one; [design contracts](references/design.md) links to them.

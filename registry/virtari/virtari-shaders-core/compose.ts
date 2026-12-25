@@ -67,13 +67,13 @@ vec4 paint(vec2 at) {
   return vec4(labToRgb(mix(u_ground, v.xyz, u_strength)), a);
 }`;
 
-const body = (shader: ShaderDefinition) => `${UNIFORMS}${(shader.input ?? []).map((kind) => INPUTS[kind]).join("")}${collect(shader.uses)}\n${shader.source}\n${COLOR}${DITHER}${PAINT}`;
+const body = (shader: ShaderDefinition, sim = "") => `${UNIFORMS}${sim}${(shader.input ?? []).map((kind) => INPUTS[kind]).join("")}${collect(shader.uses)}\n${shader.source}\n${COLOR}${DITHER}${PAINT}`;
 
 export const VERTEX = "attribute vec2 a_position;\nvoid main() { gl_Position = vec4(a_position, 0.0, 1.0); }";
 
 /** WebGL source. A `field` is drawn small with it, and `ENLARGE` puts it on screen. */
 export function toGlsl(shader: ShaderDefinition): string {
-  return `precision highp float;\nuniform float u_flip;\n${body(shader)}
+  return `precision highp float;\nuniform float u_flip;\n${body(shader, shader.sim?.glsl)}
 void main() {
   vec2 at = vec2(gl_FragCoord.x, u_flip - gl_FragCoord.y) / u_density;
   vec4 v = paint(at);
@@ -98,7 +98,7 @@ void main() {
 
 /** Skia source for React Native. `u_density` is the canvas pixels per point. */
 export function toSksl(shader: ShaderDefinition): string {
-  return `${body(shader)}
+  return `${body(shader, shader.sim?.sksl)}
 half4 main(vec2 at) {
   vec4 v = paint(at / u_density);
   return half4(half3(dither(v.rgb, floor(at)) * v.a), half(v.a));

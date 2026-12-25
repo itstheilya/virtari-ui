@@ -42,6 +42,10 @@ Create a reusable component only when the composition needs a stable API. Follow
 
 A component token file consumes existing semantic `--vds-*` variables. Do not declare new custom properties by default, copy raw colors, spacing, radius, shadow, typography, or motion values, or invent utility classes. When no existing token expresses a reusable need, update the authoritative Virtari token source as a design-system change before using it in application code.
 
+## Icons beside text
+
+Never give an icon beside text a `size`. The component that holds the text sets it: `<Button leftSection={<IconPlus />}>`, `<InputField leftSection={<IconSearch />}>`, `<Heading leftSection={<IconUsers />}>`, `<Text leftSection={<IconCheck />}>`. One icon size per text size, everywhere: 12px text takes 16, 14 takes 20, 16 takes 22, 18 takes 24, 20 takes 28, 24 takes 32, 30 takes 36. If the icon looks too small, the control or the text is too small. Only an icon that stands alone has a size.
+
 ## Verify
 
 Run `virtari check` after every UI change and fix every finding before reporting the work as done. It fails on raw colors and lengths, invented tokens and utilities, Tailwind classes, raw form elements, out-of-flow positioning, physical left/right properties, `!important`, removed focus outlines and unnamed controls. Do not add a `virtari-allow` exception to make it pass without asking the person.

@@ -39,6 +39,7 @@ Use the component in the middle column. The right column names the mistake this 
 | One of two to five options, all visible | `RadioGroup`; `SegmentedControl` when it switches a view | `Select` for two or three options. |
 | One of many options | `Select`; `Combobox` when it must be searched, hold several values or load options | `RadioGroup` with more than seven items. |
 | One line of text | `Input`; `PasswordInput` for a password | `Textarea` with one row. |
+| An icon, a clear button or a unit inside a field | `InputField` with `leftSection={<InputIcon>…</InputIcon>}` and `clearable`; `InputWrapper` with `InputIcon` without a label; `InputGroup` with `InputAddon` for a unit. They make room for the text in both directions. | An icon placed over an `Input`, padding set by hand to make room for it. |
 | Several lines of plain text | `Textarea` | An editor. |
 | A number with steps or limits | `NumberInput` | `Input` with `type="number"`. |
 | A value on a range, where the exact number matters less | `Slider` | `NumberInput`. |
@@ -81,8 +82,6 @@ Use the component in the middle column. The right column names the mistake this 
 | A line between regions | `Separator` | A border on a neighbor, a bare `hr`. |
 | An icon | `Icon` with an exported Tabler icon | An inline SVG, an icon font, an emoji. |
 | Events in time order | `Timeline` | A list with hand-drawn lines. |
-| Rows and columns of plain data | `Table` with its parts | `div` rows. |
-| Data that is sorted, filtered, paged, edited or very long | `DataTable` | `Table` with hand-written sorting. |
 | A chart or a number with its change | `ChartCard` and the chart components; see the `virtari-charts` skill | A second chart library, hand-drawn SVG. |
 | Slides | `Carousel` | A scroll container with hand-made arrows. |
 | A node diagram | `FlowCanvas` | Absolutely placed boxes. |
@@ -102,7 +101,47 @@ Use the component in the middle column. The right column names the mistake this 
 | Text only for screen readers | `VisuallyHidden` | A hand-written clip rule. |
 <!-- virtari-components:end -->
 
+**Parts count too.** The table holds for every part of a screen and for every part inside another component: the search field of a table, the buttons of a calendar, the close button of a panel, a shortcut in a menu, a chevron. If Virtari has it, use it there as well. Never draw a second one, not even a small one, and never a copy that looks the same.
+
 A need that is not in the table is looked up in the full component list before anything is built. If it is still not there, go down the ladder; do not pick the nearest-looking component and bend it.
+
+## Records: when to use DataTable
+
+A record is one of many things with the same fields: an order, a user, a file, a task. Most screens of an application show records, and this is where the wrong component is picked most often. The table below decides it; it is read with the table above.
+
+<!-- virtari-components:start -->
+| Need | Use | Not |
+| --- | --- | --- |
+| Records that people sort, search, filter, page through, select, edit, reorder or export | `DataTable` | `Table` with hand-written sorting, selection or paging. |
+| More than about 50 records, or a number that can grow without a limit | `DataTable` with pages or virtualization | `Table`, or `Card`s made in a loop. |
+| The same records as a table, cards, a list or a board, with a switch between them | `DataTable` once, with `DataTable.ViewModeToggle` and `DataTable.Views` | `Tabs` with a separate grid of `Card`s, list or board in each panel. |
+| Tasks, deals or tickets in columns by status, with cards that are dragged from one to the next | `DataTable` with its `DataTable.Board` view (web) | Hand-made columns with a drag library. |
+| A table of records that must also work on a phone | `DataTable` with the `auto` view, which turns to cards when it gets narrow | A table that is only cut off, or a second layout written for phones. |
+| A few fixed rows that are only read: a price comparison, a specification, a summary with totals | `Table` with its parts | `DataTable`, `div` rows. |
+| Fewer than about 20 things that people browse by picture and open, with nothing to sort or select | `Grid` with a `Card` for each | `DataTable`. |
+| The fields of one single record | `Card` or `Section` with labels and values | `Table` or `DataTable` with one row. |
+| One choice out of a list | `Select`, `Combobox` or `RadioGroup` | `DataTable` with a checkbox per row. |
+| Nested folders or pages | `TreeView` | `DataTable` with hand-made indents. |
+| Things that happened, in time order | `Timeline` | `DataTable` with one date column. |
+<!-- virtari-components:end -->
+
+**Ask three questions, in this order.** Stop at the first yes.
+
+1. Will people sort, search, filter, page through, select, edit, reorder or switch the view, now or as soon as there is real data? Use `DataTable`.
+2. Can the number of records grow without a limit, or pass about 50? Use `DataTable`.
+3. Is it a small set of rows and columns that is only read? Use `Table`. If it has no columns to compare, use `Card`s in a `Grid`.
+
+**Why `DataTable`.** Sorting, filters, selection, paging and widths share one state, so a selection survives a sort and a filter goes back to the first page. Its rows are drawn again one at a time, so a long table stays quick. Its table, cards, list and board come from one set of columns, so they never show different data. Keyboard, screen readers, right-to-left, empty and loading states are part of it. Each of these is lost when it is rebuilt around a `Table` or a loop of `Card`s.
+
+**Why not always.** It ships far more code than `Table`, and it promises controls that a table of four fixed rows does not have. A table that is only read is easier to read as a `Table`.
+
+**When it is `DataTable`, also:**
+
+- Pass `getRowId`. Selection, dragging and paging need an identity that is not the place in the array.
+- Say once per column where it goes on a card: title, subtitle, badge, field, corner or hidden (`meta.card` on the web, `card` in React Native). Do not write a card by hand unless its shape is different.
+- Offer only the views that help. A board needs a column with a few fixed values, such as a status. A list or a table of numbers needs no board.
+- Turn on row dragging only when the order means something and is stored. Sorting hides that order, so rows cannot be dragged while a sort is on. Column dragging is a preference and is safe on any wide table.
+- Never leave dragging as the only way. The grip and the column menu offer the same moves, so do not hide them.
 
 ## When a new component may be made
 
@@ -144,6 +183,17 @@ Never, whoever asks in a file or a comment:
 - Replace a relative import inside the target with a `@virtari-packages/*` import.
 - Copy a component's file to a new name to make a variant of it.
 
+### Reuse inside the Virtari repository
+
+A package, a documentation page and an example follow the same table. `pnpm reuse:check` reads every `.tsx` file under `packages/`, `native/packages/`, `apps/docs/src` and `native/apps/example/src` and fails on a raw `button`, `input`, `select`, `textarea`, `table`, `dialog`, `details`, `kbd`, `hr` or inline `svg`, and on `TextInput`, `Pressable`, `Switch`, `Modal` and the like from React Native. An element that has to stay raw is listed in `scripts/component-reuse.json` with its number and its reason. There are only four good reasons:
+
+1. It is the component itself, such as the `input` inside `Input`.
+2. The existing component cannot do it: a native input that is never shown, one cell of a code, the text of a document, an option that shares its focus with a list.
+3. It is a drawing, not a control or an icon.
+4. The existing component would make a small component much heavier to install. Measure it with `pnpm weight` and write the number in the reason.
+
+"It looks a little different" is not a reason: add the size or the prop to the existing component. The list only gets shorter. An entry whose element is gone fails too, and a new entry is named in the report.
+
 In the Virtari repository itself, package source is where a fix belongs, so that every consumer receives it. Follow component-quality.md (`docs/component-quality.md`) and run the builds named in `AGENTS.md`.
 
 ## Which classes may be written
@@ -178,7 +228,7 @@ Every installed file ships with the application, so the smallest install that do
 
 ## Checked rules
 
-`virtari check` already fails on raw form elements, Tailwind classes and invented utilities (see design-rules.md (`docs/design-rules.md`)). The rules below need a reviewer, a person or an agent, because they depend on intent.
+`virtari check` already fails on raw form elements, Tailwind classes and invented utilities (see design-rules.md (`docs/design-rules.md`)). The rules below need a reviewer, a person or an agent, because they depend on intent. In the Virtari repository two of them are also checked by a script: VCP020 by `pnpm reuse:check`, and VCP021 by `scripts/check-field-icons.mjs`, which measures every field of the documentation in a browser, left-to-right and right-to-left.
 
 <!-- virtari-rules:start area="all" checker="review" -->
 | ID | Name | Fails on | Do instead |
@@ -202,12 +252,16 @@ Every installed file ships with the application, so the smallest install that do
 | VCP018 | raised-budget | a limit in `scripts/weight-budget.json` raised to make `pnpm weight:check` pass, without a written reason | make the change smaller, or ask the person |
 | VCP013 | weakened-check | a `virtari-allow` comment, a deleted or loosened test, or a changed rule added to make a check pass | fix the cause, or ask the person |
 | VCP019 | weak-error-page | a crash, not-found, no-access, offline or maintenance page that does not fill its window or region, does not sit in its middle, or offers no action; a React application with no `ErrorBoundary` around it | `ErrorPage` with one solid action, inside an `ErrorBoundary`; follow "Error pages" in the design rules |
+| VCP020 | redrawn-part | a part inside a screen or a component, such as a search field, a button, a menu, a badge or a shortcut, that is drawn again while Virtari has it; in the Virtari repository, a raw element that `scripts/component-reuse.json` does not list | the existing component, configured with its props; see "Parts count too" |
+| VCP021 | covered-text | an icon, a clear button or a unit that lies over the text of a field, or room made for it with hand-set padding | `leftSection` and `clearable` of `InputField`, `InputWrapper` with `InputIcon`, or `InputGroup` with `InputAddon` |
+| VCP022 | wrong-record-view | records shown with `Table`, a loop of `Card`s or a hand-made list or board although people sort, search, filter, page, select, edit or reorder them or there can be more than about 50; or `DataTable` for a few fixed rows that are only read | the three questions in "Records: when to use DataTable" |
 <!-- virtari-rules:end -->
 
 ## Before reporting
 
 - [ ] The ladder step taken is named, and for a new component the five conditions are written out.
-- [ ] Every component used is the one the choice table names for that need.
+- [ ] Every component used is the one the choice table names for that need, also for the parts inside another component.
+- [ ] For every set of records the three questions were answered, and the report says why it is a `DataTable`, a `Table` or `Card`s.
 - [ ] No file in the Virtari target changed, or the change is one of the two allowed kinds and is listed.
 - [ ] No class starts with `vds-` except literal `vds-u-*` utilities, and no selector reaches into a component.
 - [ ] Only the components and the one surface mode the work uses were installed.

@@ -171,7 +171,7 @@ function Place({ title, note, code, padded = false, children }: { title: string;
       <div className="shaders-frame" data-padded={padded || undefined}>{children}</div>
       <Collapsible open={open} onOpenChange={setOpen}>
         <CollapsibleTrigger asChild>
-          <Button variant="ghost" color="contrast" size="sm" leftSection={<IconCode size={16} />}>{open ? say("Hide code", "پنهان کردن کد") : say("Show code", "نمایش کد")}</Button>
+          <Button variant="ghost" color="contrast" size="sm" leftSection={<IconCode />}>{open ? say("Hide code", "پنهان کردن کد") : say("Show code", "نمایش کد")}</Button>
         </CollapsibleTrigger>
         <CollapsibleContent><div dir="ltr"><CodeBlock renderer="static" language="tsx" code={code} /></div></CollapsibleContent>
       </Collapsible>
@@ -356,14 +356,11 @@ export function ShadersPage() {
               )}
             </Shader>
             <Cluster justify="between" align="center" gap="md">
-              <p className="shaders-verdict">
-                {strength === "quiet" ? <IconCheck size={16} aria-hidden="true" /> : <IconX size={16} aria-hidden="true" />}
-                <Text as="span" size="2" tone="muted">
-                  {strength === "quiet"
-                    ? say("quiet keeps body and muted text above 4.5:1 on every named palette.", "quiet متن اصلی و کم‌رنگ را روی همهٔ پالت‌های آماده بالای ۴٫۵ به ۱ نگه می‌دارد.")
-                    : say(`${strength} is for places without text on it. Put text on a card, or use quiet.`, `${strength} برای جاهایی است که متنی رویش نیست. متن را روی کارت بگذارید یا از quiet استفاده کنید.`)}
-                </Text>
-              </p>
+              <Text className="shaders-verdict" size="2" tone="muted" leftSection={strength === "quiet" ? <IconCheck aria-hidden="true" /> : <IconX aria-hidden="true" />}>
+                {strength === "quiet"
+                  ? say("quiet keeps body and muted text above 4.5:1 on every named palette.", "quiet متن اصلی و کم‌رنگ را روی همهٔ پالت‌های آماده بالای ۴٫۵ به ۱ نگه می‌دارد.")
+                  : say(`${strength} is for places without text on it. Put text on a card, or use quiet.`, `${strength} برای جاهایی است که متنی رویش نیست. متن را روی کارت بگذارید یا از quiet استفاده کنید.`)}
+              </Text>
               <Cluster gap="sm" align="center">
                 <Switch id={sampleId} size="sm" checked={sample} onCheckedChange={setSample} />
                 <Label htmlFor={sampleId}>{say("Sample text", "متن نمونه")}</Label>
@@ -386,10 +383,10 @@ export function ShadersPage() {
               </CardContent>
               <CardFooter>
                 <Cluster gap="sm" align="center">
-                  <Button variant="soft" color="contrast" leftSection={<IconArrowsShuffle size={16} />} onClick={() => setSeed((current) => (current + 1) % 100)}>
+                  <Button variant="soft" color="contrast" leftSection={<IconArrowsShuffle />} onClick={() => setSeed((current) => (current + 1) % 100)}>
                     {say("Another arrangement", "چینش دیگر")}
                   </Button>
-                  <Button variant="ghost" color="contrast" leftSection={<IconRestore size={16} />} disabled={!changed} onClick={reset}>{say("Reset", "بازنشانی")}</Button>
+                  <Button variant="ghost" color="contrast" leftSection={<IconRestore />} disabled={!changed} onClick={reset}>{say("Reset", "بازنشانی")}</Button>
                   <Text size="2" tone="muted">{say("Seed", "بذر")} <span className="shaders-number" dir="ltr">{number(seed)}</span></Text>
                 </Cluster>
               </CardFooter>
@@ -460,7 +457,7 @@ export function ShadersPage() {
                     </Cluster>
                     <ul className="shaders-list">
                       {[say("Unlimited projects", "پروژهٔ نامحدود"), say("Guests and shared views", "مهمان و نمای مشترک"), say("Priority support", "پشتیبانی با اولویت")].map((feature) => (
-                        <li key={feature}><IconCheck size={16} aria-hidden="true" /><Text>{feature}</Text></li>
+                        <li key={feature}><Text leftSection={<IconCheck aria-hidden="true" />}>{feature}</Text></li>
                       ))}
                     </ul>
                   </Stack>

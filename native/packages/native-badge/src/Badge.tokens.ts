@@ -7,10 +7,10 @@ export type BadgeSize = "xs" | "sm" | "md" | "lg";
 export type BadgeShape = "pill" | "square";
 
 export const BADGE_SIZES: Record<BadgeSize, { height: number; padding: keyof Theme["space"]; text: TextSize; gap: keyof Theme["space"]; icon: number; dot: number }> = {
-  xs: { height: 20, padding: 1, text: "xs", gap: 0.5, icon: 10, dot: 5 },
-  sm: { height: 20, padding: 1.5, text: "xs", gap: 1, icon: 12, dot: 6 },
-  md: { height: 24, padding: 2, text: "xs", gap: 1, icon: 12, dot: 6 },
-  lg: { height: 28, padding: 2.5, text: "sm", gap: 2, icon: 14, dot: 8 },
+  xs: { height: 20, padding: 1, text: "xs", gap: 0.5, icon: 12, dot: 5 },
+  sm: { height: 20, padding: 1.5, text: "xs", gap: 1, icon: 14, dot: 6 },
+  md: { height: 24, padding: 2, text: "xs", gap: 1, icon: 14, dot: 6 },
+  lg: { height: 28, padding: 2.5, text: "sm", gap: 2, icon: 16, dot: 8 },
 };
 
 /** Room around the cross for a visible pressed circle. The hit area is larger still. */

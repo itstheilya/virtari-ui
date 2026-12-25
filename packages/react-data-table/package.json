@@ -77,8 +77,10 @@
     "@virtari-packages/react-avatar": "workspace:*",
     "@virtari-packages/react-badge": "workspace:*",
     "@virtari-packages/react-button": "workspace:*",
+    "@virtari-packages/react-card": "workspace:*",
     "@virtari-packages/react-checkbox": "workspace:*",
     "@virtari-packages/react-chip": "workspace:*",
+    "@virtari-packages/react-copy-button": "workspace:*",
     "@virtari-packages/react-drawer": "workspace:*",
     "@virtari-packages/react-dropdown-menu": "workspace:*",
     "@virtari-packages/react-icons": "workspace:*",
@@ -86,6 +88,7 @@
     "@virtari-packages/react-pagination": "workspace:*",
     "@virtari-packages/react-popover": "workspace:*",
     "@virtari-packages/react-select": "workspace:*",
+    "@virtari-packages/react-spinner": "workspace:*",
     "@virtari-packages/react-switch": "workspace:*",
     "@virtari-packages/react-tabs": "workspace:*",
     "@virtari-packages/utils": "workspace:*"
@@ -116,6 +119,8 @@
     "@tabler/icons-react": "^3.0.0",
     "react": "^19.2.5",
     "@types/react": "^19.2.14",
+    "@types/react-dom": "^19.2.3",
+    "react-dom": "^19.2.5",
     "typescript": "^5.5.0",
     "tsup": "^8.0.0"
   }

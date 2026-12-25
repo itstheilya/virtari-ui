@@ -3,6 +3,7 @@ import { Button } from "../../button";
 import { Input } from "../../input";
 import { cn } from "../../../lib/utils/cn";
 
+import { OptionSelect } from "../filters/OptionSelect";
 import type {
   ComparisonOperator,
   FilterCondition,
@@ -99,46 +100,40 @@ export function FilterConfigPanel({
     <div className="vds-data-table-filter-config">
       <div className="vds-data-table-filter-config-row">
         <label htmlFor={`${id}-operator`} className="vds-data-table-filter-config-label">Operator</label>
-        <select
+        <OptionSelect
           id={`${id}-operator`}
+          size="sm"
           value={comparison}
-          onChange={(e) => setComparison(e.target.value as ComparisonOperator)}
-          className="vds-data-table-filter-config-select"
-        >
-          {operators.map((op) => (
-            <option key={op.value} value={op.value}>
-              {op.label}
-            </option>
-          ))}
-        </select>
+          onValueChange={(next) => setComparison(next as ComparisonOperator)}
+          options={operators}
+        />
       </div>
 
       <div className="vds-data-table-filter-config-row">
         <label htmlFor={`${id}-value`} className="vds-data-table-filter-config-label">Value</label>
         {field.type === "select" ? (
-          <select
+          <OptionSelect
             id={`${id}-value`}
-            value={String(value)}
-            onChange={(e) => setValue(e.target.value)}
-            className="vds-data-table-filter-config-select"
-          >
-            <option value="">—</option>
-            {(field.options ?? []).map((opt) => (
-              <option key={String(opt.value)} value={String(opt.value)}>
-                {opt.label}
-              </option>
-            ))}
-          </select>
-        ) : field.type === "boolean" ? (
-          <select
-            id={`${id}-value`}
+            size="sm"
             value={value}
-            onChange={(e) => setValue(e.target.value)}
-            className="vds-data-table-filter-config-select"
-          >
-            <option value="true">True</option>
-            <option value="false">False</option>
-          </select>
+            onValueChange={setValue}
+            options={(field.options ?? []).map((option) => ({
+              value: String(option.value),
+              label: option.label,
+            }))}
+            emptyLabel="—"
+          />
+        ) : field.type === "boolean" ? (
+          <OptionSelect
+            id={`${id}-value`}
+            size="sm"
+            value={value}
+            onValueChange={setValue}
+            options={[
+              { value: "true", label: "True" },
+              { value: "false", label: "False" },
+            ]}
+          />
         ) : (
           <Input
             id={`${id}-value`}

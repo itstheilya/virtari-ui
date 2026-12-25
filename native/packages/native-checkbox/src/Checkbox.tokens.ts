@@ -12,7 +12,7 @@ export const MARK_BORDER = 2;
 export const MARK_PRESS_SCALE = 0.86;
 export const CARD_BORDER = 1.5;
 /** How strongly the color of a chosen card is laid into its glass. */
-export const CARD_DYE = 0.22;
+export const CARD_DYE = 0.16;
 export const CARD_ICON = { tile: 40, glyph: 20 };
 
 /** Small boxes stay square enough not to be read as a radio. */

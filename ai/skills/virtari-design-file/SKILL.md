@@ -47,7 +47,7 @@ List the real names with `variable.list`, `style.list` and `component.list` befo
 
 ## Layout rules that prevent overlap
 
-1. Every frame with more than one child has auto layout. A child is `hug` or `fill`; a fixed size is for icons, avatars and controls whose height is a size variable.
+1. Every frame with more than one child has auto layout. A child is `hug` or `fill`; a fixed size is for icons, avatars and controls whose height is a size variable. An icon beside text follows the text: 16 beside 12, 20 beside 14, 22 beside 16, 24 beside 18, 28 beside 20, 32 beside 24, 36 beside 30.
 2. Space between siblings is the parent's gap, bound to a `space/*` variable chosen by relationship: icon and label 4 or 8, label and helper 6, closely related siblings 12, fields and cards 16, sections and surface edges 24, page regions 32. A gap inside a group is smaller than the gap between groups.
 3. A component set is a grid auto layout: 32 between columns, 24 between rows, 32 padding, small controls centred in their cell, tall variants aligned to the top. When a variant draws outside its bounds (focus ring, slider bubble, shadow), the row gap is larger than what it draws.
 4. A section is a title, the description 44 below it and the set 100 below that. The next title starts 100 after the set. Adding a state makes the set taller, so everything below it must move down; with auto layout on the page frame this happens by itself.

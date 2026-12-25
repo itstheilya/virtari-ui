@@ -3,12 +3,14 @@ import type { ReactNode } from "react";
 import { Tabs, TabsList, TabsTrigger } from "../../tabs";
 import type { TabsProps, TabsSize, TabsVariant } from "../../tabs";
 import {
-  IconLayoutBoard,
+  IconLayoutGrid,
+  IconLayoutKanban,
   IconLayoutList,
   IconTable,
 } from "../../icons";
 import { cn } from "../../../lib/utils/cn";
 
+import { viewLabel } from "../labels";
 import { useDataTableContext } from "../DataTableContext";
 import type { DataTableViewMode } from "../types";
 
@@ -17,7 +19,8 @@ export interface DataTableViewModeToggleProps
     TabsProps,
     "children" | "defaultValue" | "onValueChange" | "value"
   > {
-  /** Which modes to show — defaults to all three. */
+  /** Which modes to show — table, cards and list by default. Add
+   * `board` when the board has a `groupBy` column. */
   modes?: DataTableViewMode[];
   /** Custom labels per mode. */
   labels?: Partial<Record<DataTableViewMode, ReactNode>>;
@@ -29,13 +32,7 @@ export interface DataTableViewModeToggleProps
   size?: TabsSize;
 }
 
-const DEFAULT_MODES: DataTableViewMode[] = ["table", "board", "list"];
-
-const DEFAULT_LABELS: Record<DataTableViewMode, string> = {
-  table: "Table",
-  board: "Board",
-  list: "List",
-};
+const DEFAULT_MODES: DataTableViewMode[] = ["table", "cards", "list"];
 
 const DEFAULT_ICON_PROPS = {
   size: 14,
@@ -46,8 +43,9 @@ const DEFAULT_ICON_PROPS = {
 
 const DEFAULT_ICONS: Record<DataTableViewMode, ReactNode> = {
   table: <IconTable {...DEFAULT_ICON_PROPS} />,
-  board: <IconLayoutBoard {...DEFAULT_ICON_PROPS} />,
+  cards: <IconLayoutGrid {...DEFAULT_ICON_PROPS} />,
   list: <IconLayoutList {...DEFAULT_ICON_PROPS} />,
+  board: <IconLayoutKanban {...DEFAULT_ICON_PROPS} />,
 };
 
 function iconForMode(
@@ -75,7 +73,7 @@ export const DataTableViewModeToggle = forwardRef<
   },
   ref,
 ) {
-  const { viewMode, setViewMode } = useDataTableContext();
+  const { viewMode, setViewMode, labels: words } = useDataTableContext();
   return (
     <Tabs
       ref={ref}
@@ -87,15 +85,16 @@ export const DataTableViewModeToggle = forwardRef<
       <TabsList
         variant={variant}
         size={size}
-        aria-label="View mode"
+        aria-label={words.viewMode}
       >
         {modes.map((m) => {
           const icon = iconForMode(icons, m);
+          const label = labels?.[m] ?? viewLabel(words, m);
           return (
             <TabsTrigger
               key={m}
               value={m}
-              aria-label={`${DEFAULT_LABELS[m]} view`}
+              aria-label={typeof label === "string" ? undefined : viewLabel(words, m)}
             >
               {icon ? (
                 <span className="vds-data-table-view-toggle-icon">
@@ -103,7 +102,7 @@ export const DataTableViewModeToggle = forwardRef<
                 </span>
               ) : null}
               <span className="vds-data-table-view-toggle-label">
-                {labels?.[m] ?? DEFAULT_LABELS[m]}
+                {label}
               </span>
             </TabsTrigger>
           );

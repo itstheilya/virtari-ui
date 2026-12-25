@@ -1,3 +1,5 @@
+import type { ShaderInputState } from "./input";
+
 /** A color as OKLab: lightness 0 to 1, then the two color axes. */
 export type Lab = readonly [l: number, a: number, b: number];
 
@@ -18,6 +20,34 @@ export interface ShaderParam {
  * `scroll`: how far the box has passed through the screen, and the scroll speed.
  */
 export type ShaderInputKind = "pointer" | "trail" | "taps" | "scroll";
+
+/** A grid of matter: its cells on each axis, and three half floats and 1 for each of them. */
+export interface Sim {
+  columns: number;
+  rows: number;
+  texels: Uint16Array;
+}
+
+/**
+ * Matter that the finger moves, worked out on a small grid while it moves. `water` and `fluid`
+ * in `matter/` make one. The source reads it with `vec3 sim(vec2 uv)`, in CSS pixels.
+ */
+export interface ShaderSim<Grid extends Sim = Sim> {
+  kind: "water" | "fluid";
+  /**
+   * Cells of a grid: enough for a ripple a finger wide, and few enough for each frame. `phone` is a
+   * browser on one. `native` is React Native, which does not compile this and takes some thirty times as long for a cell.
+   */
+  cells: { desktop: number; phone: number; native: number };
+  create(width: number, height: number, cells: number): Grid;
+  /** Moves the matter on. Returns true while it still moves. */
+  step(sim: Grid, input: ShaderInputState, seconds: number): boolean;
+  /** Writes `texels` for the shader, and returns them. */
+  read(sim: Grid): Uint16Array;
+  /** What reads the grid in a shader, for WebGL and for Skia. */
+  glsl: string;
+  sksl: string;
+}
 
 export interface ShaderDefinition<Params extends string = string> {
   name: string;
@@ -42,6 +72,8 @@ export interface ShaderDefinition<Params extends string = string> {
   grain?: number;
   /** What it reacts to. Only these uniforms exist in the source. */
   input?: readonly ShaderInputKind[];
+  /** Matter the finger moves. Needs an input of the finger. */
+  sim?: ShaderSim;
 }
 
 export interface ShaderPalette {

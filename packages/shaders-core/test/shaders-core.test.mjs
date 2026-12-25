@@ -1,4 +1,5 @@
 import assert from "node:assert/strict";
+import { readFileSync, readdirSync } from "node:fs";
 import test from "node:test";
 import * as pack from "../dist/index.js";
 
@@ -232,12 +233,14 @@ test("every shader states its kind, still frame and grain within range", () => {
       assert.ok(shader.resolution > 0 && shader.resolution <= 2, `${shader.name}.resolution`);
     }
     const reads = { pointer: /u_pointer|u_velocity|u_hold/, trail: /u_trail\d/, taps: /u_tap\d/, scroll: /u_scroll/ };
-    for (const [kind, pattern] of Object.entries(reads)) assert.equal(pattern.test(shader.source), (shader.input ?? []).includes(kind), `${shader.name} lists ${kind} exactly when it reads it`);
+    for (const [kind, pattern] of Object.entries(reads)) assert.equal(pattern.test(shader.source) || (kind === "pointer" && Boolean(shader.sim)), (shader.input ?? []).includes(kind), `${shader.name} lists ${kind} exactly when it reads it`);
+    // A simulation is moved by the finger, so it needs one.
+    assert.equal(/\bsim\(/.test(shader.source), Boolean(shader.sim), `${shader.name} has matter exactly when it reads it`);
   }
 });
 
 test("every shader source keeps to the part of GLSL that WebGL and Skia share", () => {
-  const builtIn = new Set(["main", "paint", "labToRgb", "dither", "ditherHash", "hash", "noise", "noiseGradient", "fbm", "rotate", "ramp", "rampStep", "mix", "clamp", "smoothstep", "step", "length", "distance", "dot", "cross", "normalize", "fract", "floor", "ceil", "mod", "min", "max", "abs", "sign", "pow", "exp", "log", "sqrt", "sin", "cos", "tan", "atan", "reflect"]);
+  const builtIn = new Set(["main", "paint", "labToRgb", "dither", "ditherHash", "hash", "noise", "noiseGradient", "fbm", "rotate", "ramp", "rampStep", "wind", "sim", "mix", "clamp", "smoothstep", "step", "length", "distance", "dot", "cross", "normalize", "fract", "floor", "ceil", "mod", "min", "max", "abs", "sign", "pow", "exp", "log", "sqrt", "sin", "cos", "tan", "atan", "reflect"]);
   for (const [, shader] of SHADERS) {
     const { source, name } = shader;
     assert.match(source, /vec4\s+shade\s*\(\s*vec2\s+uv\s*,\s*vec2\s+p\s*,\s*vec2\s+px\s*,\s*float\s+t\s*\)/, `${name} defines shade(uv, p, px, t)`);
@@ -245,7 +248,7 @@ test("every shader source keeps to the part of GLSL that WebGL and Skia share", 
     assert.doesNotMatch(source, /\b(dFdx|dFdy|fwidth|texture2D|texture|sampler2D|gl_FragCoord|gl_FragColor)\b/, `${name}: no derivatives, textures or WebGL names`);
     assert.doesNotMatch(source, /\bwhile\b/, `${name}: loops have constant bounds`);
     for (const [, helper] of source.matchAll(/^\s*(?:float|vec[234]|mat[234]|void|int|bool)\s+(\w+)\s*\(/gm)) {
-      if (helper === "shade") continue;
+      if (helper === "shade" || (helper === "wind" && source.includes(pack.wind))) continue;
       assert.ok(helper.startsWith(name), `${name}: helper ${helper} must start with the name of the shader`);
       assert.ok(!builtIn.has(helper), `${name}: helper ${helper} is named like a shared function`);
     }
@@ -293,4 +296,64 @@ test("scrolling gives a place and a speed that dies down, and late frames stay s
   pressInput(input, 0.5, 0.5);
   for (let index = 0; index < 60; index++) { stepInput(input, 0.5); assert.ok(Math.abs(input.hold) < 2); }
   assert.ok(Math.abs(input.scroll[1]) < 0.01);
+});
+
+/** A finger that presses at `x`, `y`, moves by `dx` in a second, and lifts after `down` seconds. */
+function play(shader, seconds, { x = 0.5, y = 0.5, dx = 0, down = 0.2, width = 400, height = 300, cells = 4800, each = () => {} } = {}) {
+  const input = createInput(), sim = shader.sim.create(width, height, cells);
+  pressInput(input, x, y);
+  let moving = true, now = 0;
+  for (; now < seconds && moving; now += 1 / 60) {
+    if (now < down) moveInput(input, x + dx * now, y); else releaseInput(input, true);
+    const springs = stepInput(input, 1 / 60);
+    moving = shader.sim.step(sim, input, 1 / 60) || springs;
+    each(sim, now);
+  }
+  return { sim, now, moving };
+}
+const at = (sim, field, x, y) => field[(Math.round(y * (sim.rows - 1)) + 1) * (sim.columns + 2) + Math.round(x * (sim.columns - 1)) + 1];
+const MATTER = SHADERS.map(([, shader]) => shader).filter((shader) => shader.sim);
+
+test("a shader brings only the matter it uses, and the shared files know none", () => {
+  const read = (file) => readFileSync(new URL(`../src/${file}`, import.meta.url), "utf8");
+  for (const file of readdirSync(new URL("../src", import.meta.url)).filter((name) => name.endsWith(".ts"))) assert.doesNotMatch(read(file), /from "\.\/matter/, file);
+  for (const [name, shader] of SHADERS) assert.deepEqual([...read(`shaders/${name}.ts`).matchAll(/from "\.\.\/matter\/(\w+)"/g)].map(([, kind]) => kind), shader.sim ? [shader.sim.kind] : [], name);
+});
+
+test("no matter blows up, on a phone, on a desktop or with late frames, and all of it comes to rest", () => {
+  assert.ok(MATTER.length >= 6);
+  for (const shader of MATTER) {
+    for (const cells of Object.values(shader.sim.cells)) {
+      let most = 0;
+      const { sim, moving } = play(shader, 60, { x: 0.2, dx: 1.5, down: 0.4, cells, each: ({ a }) => { for (const value of a) most = Math.max(most, Math.abs(value)); } });
+      assert.ok(Number.isFinite(most) && most > 0, `${shader.name} moves`);
+      assert.ok(most < (shader.sim.kind === "water" ? 140 : 3000), `${shader.name} stays in bounds, not ${most}`);
+      assert.equal(moving, false, `${shader.name} rests after a minute`);
+      assert.ok(shader.sim.read(sim).every((value, index) => value === (index % 4 === 3 ? 0x3c00 : 0)), `${shader.name} is flat again`);
+    }
+  }
+});
+
+test("a press on water runs outwards the same way in every direction and comes back from the edge", () => {
+  const shader = MATTER.find(({ name }) => name === "ripple"), seen = [];
+  play(shader, 3, { down: 0.1, each: (sim, now) => { seen.push([now, at(sim, sim.a, 0.5, 0.5), at(sim, sim.a, 0.75, 0.5), at(sim, sim.a, 0.25, 0.5)]); } });
+  const first = seen.find(([, , right]) => Math.abs(right) > 0.2)[0], center = seen.find(([, middle]) => Math.abs(middle) > 0.2)[0];
+  assert.ok(center < first, "the middle moves first");
+  assert.ok(first > 0.1 && first < 0.6, `it arrives after ${first} seconds`);
+  for (const [, , right, left] of seen) assert.ok(Math.abs(right - left) < 1.5, "both sides alike");
+});
+
+test("a stirred liquid stays as large as it is: what flows into a place flows out", () => {
+  const shader = MATTER.find(({ name }) => name === "stir");
+  const { sim } = play(shader, 0.5, { x: 0.3, dx: 0.8, down: 1 }), wide = sim.columns + 2;
+  let flow = 0, gap = 0;
+  for (let j = 2; j < sim.rows; j++) for (let i = 2; i < sim.columns; i++) {
+    const cell = j * wide + i;
+    flow += Math.abs(sim.a[cell]) + Math.abs(sim.b[cell]);
+    // Away from the finger, which pours a little in.
+    if (i < sim.columns * 0.2) gap = Math.max(gap, Math.abs(sim.a[cell + 1] - sim.a[cell - 1] + sim.b[cell + wide] - sim.b[cell - wide]));
+  }
+  const mean = flow / (sim.columns * sim.rows);
+  assert.ok(mean > 1, "it flows");
+  assert.ok(gap < 3 * mean, `${gap} against ${mean}`);
 });

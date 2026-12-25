@@ -4,21 +4,21 @@
 
 All documentation sections importing this package (some demonstrate another package):
 
-- `badge/1` — Live playground; source `apps/docs/src/pages/BadgePage.tsx` lines 232–324.
-- `badge/2` — Variants; source `apps/docs/src/pages/BadgePage.tsx` lines 330–350.
-- `badge/3` — Colors; source `apps/docs/src/pages/BadgePage.tsx` lines 356–378.
-- `badge/4` — Color × Variant matrix; source `apps/docs/src/pages/BadgePage.tsx` lines 384–422.
-- `badge/5` — Sizes; source `apps/docs/src/pages/BadgePage.tsx` lines 428–485.
-- `badge/6` — Shape; source `apps/docs/src/pages/BadgePage.tsx` lines 491–505.
-- `badge/7` — Status dot; source `apps/docs/src/pages/BadgePage.tsx` lines 511–537.
-- `badge/8` — Icons — leading and trailing; source `apps/docs/src/pages/BadgePage.tsx` lines 543–563.
-- `badge/9` — Removable chips; source `apps/docs/src/pages/BadgePage.tsx` lines 573–601.
-- `badge/10` — Interactive; source `apps/docs/src/pages/BadgePage.tsx` lines 607–622.
-- `badge/11` — Polymorphic via asChild; source `apps/docs/src/pages/BadgePage.tsx` lines 628–652.
-- `badge/12` — Long labels and RTL; source `apps/docs/src/pages/BadgePage.tsx` lines 657–662.
-- `badge/13` — Composition patterns; source `apps/docs/src/pages/BadgePage.tsx` lines 667–700.
-- `badge/14` — API reference; source `apps/docs/src/pages/BadgePage.tsx` lines 706–726.
-- `badge/15` — Accessibility; source `apps/docs/src/pages/BadgePage.tsx` lines 732–761.
+- `badge/1` — Live playground; source `apps/docs/src/pages/BadgePage.tsx` lines 217–309.
+- `badge/2` — Variants; source `apps/docs/src/pages/BadgePage.tsx` lines 315–335.
+- `badge/3` — Colors; source `apps/docs/src/pages/BadgePage.tsx` lines 341–363.
+- `badge/4` — Color × Variant matrix; source `apps/docs/src/pages/BadgePage.tsx` lines 369–393.
+- `badge/5` — Sizes; source `apps/docs/src/pages/BadgePage.tsx` lines 399–442.
+- `badge/6` — Shape; source `apps/docs/src/pages/BadgePage.tsx` lines 448–462.
+- `badge/7` — Status dot; source `apps/docs/src/pages/BadgePage.tsx` lines 468–494.
+- `badge/8` — Icons — leading and trailing; source `apps/docs/src/pages/BadgePage.tsx` lines 500–520.
+- `badge/9` — Removable chips; source `apps/docs/src/pages/BadgePage.tsx` lines 530–558.
+- `badge/10` — Interactive; source `apps/docs/src/pages/BadgePage.tsx` lines 564–579.
+- `badge/11` — Polymorphic via asChild; source `apps/docs/src/pages/BadgePage.tsx` lines 585–609.
+- `badge/12` — Long labels and RTL; source `apps/docs/src/pages/BadgePage.tsx` lines 614–619.
+- `badge/13` — Composition patterns; source `apps/docs/src/pages/BadgePage.tsx` lines 624–657.
+- `badge/14` — API reference; source `apps/docs/src/pages/BadgePage.tsx` lines 663–683.
+- `badge/15` — Accessibility; source `apps/docs/src/pages/BadgePage.tsx` lines 689–718.
 - `button-group/1` — Size alignment with Button, Input, Tabs; source `apps/docs/src/pages/ButtonGroupPage.tsx` lines 64–98.
 - `button-group/2` — Sizes — full ramp; source `apps/docs/src/pages/ButtonGroupPage.tsx` lines 100–122.
 - `button-group/3` — Variants — attached; source `apps/docs/src/pages/ButtonGroupPage.tsx` lines 124–146.
@@ -67,7 +67,7 @@ All documentation sections importing this package (some demonstrate another pack
 - `chip/15` — Usage; source `apps/docs/src/pages/ChipPage.tsx` lines 646–670.
 - `color-generator/1` — Build your color system; source `apps/docs/src/pages/ColorGeneratorPage.tsx` lines 152–156.
 - `colors/1` — {copy("Color catalog", "فهرست رنگ‌ها")}; source `apps/docs/src/pages/ColorsPage.tsx` lines 43–62.
-- `data-table-users/page` — data-table-users page; source `apps/docs/src/pages/DataTableUsersPage.tsx` lines 1–1554.
+- `data-table-users/page` — data-table-users page; source `apps/docs/src/pages/DataTableUsersPage.tsx` lines 1–1211.
 - `design-guidelines/1` — {copy("Make every field understandable", "هر فیلد را قابل‌فهم کنید")}; source `apps/docs/src/pages/DesignGuidelinesPage.tsx` lines 61–69.
 - `design-guidelines/2` — {copy("Give actions a clear hierarchy", "به اقدام‌ها سلسله‌مراتب بدهید")}; source `apps/docs/src/pages/DesignGuidelinesPage.tsx` lines 70–77.
 - `design-guidelines/3` — {copy("Make keyboard use predictable", "کار با کیبورد را پیش‌بینی‌پذیر کنید")}; source `apps/docs/src/pages/DesignGuidelinesPage.tsx` lines 78–88.
@@ -134,9 +134,9 @@ All documentation sections importing this package (some demonstrate another pack
 - `form/3` — Mixed controls; source `apps/docs/src/pages/FormPage.tsx` lines 244–249.
 - `form/4` — Usage; source `apps/docs/src/pages/FormPage.tsx` lines 251–294.
 - `gray-shade-maker/page` — gray-shade-maker page; source `apps/docs/src/pages/GrayShadeMakerPage.tsx` lines 1–155.
-- `icons/1` — Browse; source `apps/docs/src/pages/IconsPage.tsx` lines 120–204.
-- `icons/2` — Grid; source `apps/docs/src/pages/IconsPage.tsx` lines 206–215.
-- `icons/3` — Usage; source `apps/docs/src/pages/IconsPage.tsx` lines 217–232.
+- `icons/1` — Browse; source `apps/docs/src/pages/IconsPage.tsx` lines 121–193.
+- `icons/2` — Grid; source `apps/docs/src/pages/IconsPage.tsx` lines 195–204.
+- `icons/3` — Usage; source `apps/docs/src/pages/IconsPage.tsx` lines 206–221.
 - `input/1` — Field composition; source `apps/docs/src/pages/InputPage.tsx` lines 23–28.
 - `input/2` — Sizes; source `apps/docs/src/pages/InputPage.tsx` lines 29–31.
 - `input/3` — Icons and affixes; source `apps/docs/src/pages/InputPage.tsx` lines 32–39.
@@ -148,23 +148,26 @@ All documentation sections importing this package (some demonstrate another pack
 - `label/2` — With Checkbox; source `apps/docs/src/pages/LabelPage.tsx` lines 17–24.
 - `label/3` — Disabled; source `apps/docs/src/pages/LabelPage.tsx` lines 26–31.
 - `label/4` — Usage; source `apps/docs/src/pages/LabelPage.tsx` lines 33–39.
+- `popover/1` — Basic; source `apps/docs/src/pages/PopoverPage.tsx` lines 10–28.
+- `popover/2` — Placements; source `apps/docs/src/pages/PopoverPage.tsx` lines 30–51.
+- `popover/3` — Usage; source `apps/docs/src/pages/PopoverPage.tsx` lines 53–64.
 - `rtl/1` — Overview; source `apps/docs/src/pages/RTLPage.tsx` lines 75–87.
 - `rtl/2` — Font — Vazirmatn weights; source `apps/docs/src/pages/RTLPage.tsx` lines 89–129.
 - `rtl/3` — Button + Input — side by side; source `apps/docs/src/pages/RTLPage.tsx` lines 131–153.
 - `rtl/4` — Spinner; source `apps/docs/src/pages/RTLPage.tsx` lines 155–175.
 - `rtl/5` — Tabs; source `apps/docs/src/pages/RTLPage.tsx` lines 177–207.
 - `rtl/6` — Audited components; source `apps/docs/src/pages/RTLPage.tsx` lines 209–238.
-- `sidebar/1` — Structure; source `apps/docs/src/pages/SidebarPage.tsx` lines 451–491.
-- `sidebar/2` — Basic — collapse + filter search; source `apps/docs/src/pages/SidebarPage.tsx` lines 514–557.
-- `sidebar/3` — Submenu + dropdown behaviour; source `apps/docs/src/pages/SidebarPage.tsx` lines 565–600.
-- `sidebar/4` — Modes — full-height vs below-header; source `apps/docs/src/pages/SidebarPage.tsx` lines 609–693.
-- `sidebar/5` — Sizes; source `apps/docs/src/pages/SidebarPage.tsx` lines 703–737.
-- `sidebar/6` — Side — logical anchoring; source `apps/docs/src/pages/SidebarPage.tsx` lines 766–805.
-- `sidebar/7` — Backgrounds; source `apps/docs/src/pages/SidebarPage.tsx` lines 815–853.
-- `sidebar/8` — External trigger; source `apps/docs/src/pages/SidebarPage.tsx` lines 862–913.
-- `sidebar/9` — App shell — Header + Sidebar + scrollable content; source `apps/docs/src/pages/SidebarPage.tsx` lines 922–1006.
-- `sidebar/10` — API; source `apps/docs/src/pages/SidebarPage.tsx` lines 1014–1055.
-- `sidebar/11` — Accessibility; source `apps/docs/src/pages/SidebarPage.tsx` lines 1061–1102.
+- `sidebar/1` — Structure; source `apps/docs/src/pages/SidebarPage.tsx` lines 437–477.
+- `sidebar/2` — Basic — collapse + filter search; source `apps/docs/src/pages/SidebarPage.tsx` lines 500–543.
+- `sidebar/3` — Submenu + dropdown behaviour; source `apps/docs/src/pages/SidebarPage.tsx` lines 551–586.
+- `sidebar/4` — Modes — full-height vs below-header; source `apps/docs/src/pages/SidebarPage.tsx` lines 595–679.
+- `sidebar/5` — Sizes; source `apps/docs/src/pages/SidebarPage.tsx` lines 689–723.
+- `sidebar/6` — Side — logical anchoring; source `apps/docs/src/pages/SidebarPage.tsx` lines 752–791.
+- `sidebar/7` — Backgrounds; source `apps/docs/src/pages/SidebarPage.tsx` lines 801–839.
+- `sidebar/8` — External trigger; source `apps/docs/src/pages/SidebarPage.tsx` lines 848–899.
+- `sidebar/9` — App shell — Header + Sidebar + scrollable content; source `apps/docs/src/pages/SidebarPage.tsx` lines 908–992.
+- `sidebar/10` — API; source `apps/docs/src/pages/SidebarPage.tsx` lines 1000–1041.
+- `sidebar/11` — Accessibility; source `apps/docs/src/pages/SidebarPage.tsx` lines 1047–1088.
 - `sizing/1` — Size System; source `apps/docs/src/pages/SizingPage.tsx` lines 30–43.
 - `sizing/2` — Height-Ramp Components; source `apps/docs/src/pages/SizingPage.tsx` lines 45–73.
 - `sizing/3` — Proportional Components; source `apps/docs/src/pages/SizingPage.tsx` lines 75–109.

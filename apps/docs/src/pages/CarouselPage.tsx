@@ -10,6 +10,9 @@ import {
   type CarouselRef,
   type CarouselInstance,
 } from "@virtari-packages/react-carousel";
+import { Button } from "@virtari-packages/react-button";
+import { SegmentedControl, SegmentedControlItem } from "@virtari-packages/react-segmented-control";
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@virtari-packages/react-select";
 import { Section, Row } from "../components";
 
 /* ----------------------------------------------------------------------- */
@@ -173,45 +176,22 @@ export function CarouselPage() {
         <div style={{ display: "flex", flexDirection: "column", gap: "var(--vds-space-3)" }}>
           <Row>
             <strong style={{ fontSize: "var(--vds-text-sm)" }}>Color:</strong>
-            {COLORS.map((c) => (
-              <button
-                key={c}
-                type="button"
-                onClick={() => setColor(c)}
-                aria-pressed={color === c}
-                style={chipStyle(color === c)}
-              >
-                {c}
-              </button>
-            ))}
+            <Select value={color} onValueChange={(value) => setColor(value as CarouselColor)}>
+              <SelectTrigger size="sm" aria-label="Color" style={{ inlineSize: "auto" }}><SelectValue /></SelectTrigger>
+              <SelectContent>{COLORS.map((value) => <SelectItem key={value} value={value}>{value}</SelectItem>)}</SelectContent>
+            </Select>
           </Row>
           <Row>
             <strong style={{ fontSize: "var(--vds-text-sm)" }}>Variant:</strong>
-            {VARIANTS.map((v) => (
-              <button
-                key={v}
-                type="button"
-                onClick={() => setVariant(v)}
-                aria-pressed={variant === v}
-                style={chipStyle(variant === v)}
-              >
-                {v}
-              </button>
-            ))}
+            <SegmentedControl size="sm" aria-label="Variant" value={variant} onValueChange={(value) => setVariant(value as CarouselVariant)}>
+              {VARIANTS.map((value) => <SegmentedControlItem key={value} value={value}>{value}</SegmentedControlItem>)}
+            </SegmentedControl>
           </Row>
           <Row>
             <strong style={{ fontSize: "var(--vds-text-sm)" }}>Size:</strong>
-            {SIZES.map((s) => (
-              <button
-                key={s}
-                type="button"
-                onClick={() => setSize(s)}
-                aria-pressed={size === s}
-                style={chipStyle(size === s)}
-              >
-                {s}
-              </button>
-            ))}
+            <SegmentedControl size="sm" aria-label="Size" value={size} onValueChange={(value) => setSize(value as CarouselSize)}>
+              {SIZES.map((value) => <SegmentedControlItem key={value} value={value}>{value}</SegmentedControlItem>)}
+            </SegmentedControl>
           </Row>
         </div>
 
@@ -281,20 +261,22 @@ export function CarouselPage() {
           ))}
         </Carousel>
         <Row>
-          <button
-            type="button"
-            style={chipStyle(false)}
+          <Button
+            variant="outline"
+            color="contrast"
+            size="sm"
             onClick={() => autoplayRef.current?.swiper.autoplay.stop()}
           >
             Pause autoplay
-          </button>
-          <button
-            type="button"
-            style={chipStyle(false)}
+          </Button>
+          <Button
+            variant="outline"
+            color="contrast"
+            size="sm"
             onClick={() => autoplayRef.current?.swiper.autoplay.start()}
           >
             Resume autoplay
-          </button>
+          </Button>
         </Row>
       </Section>
 
@@ -640,17 +622,3 @@ import "@virtari-packages/react-carousel/styles";
 }
 
 /* ----------------------------------------------------------------------- */
-
-function chipStyle(active: boolean): CSSProperties {
-  return {
-    paddingInline: "var(--vds-space-3)",
-    paddingBlock: "var(--vds-space-1-5)",
-    fontSize: "var(--vds-text-sm)",
-    borderRadius: "var(--vds-radius-full)",
-    border: "1px solid var(--vds-color-border)",
-    background: active ? "var(--vds-color-primary-solid)" : "var(--vds-color-surface)",
-    color: active ? "var(--vds-color-on-primary)" : "var(--vds-color-text)",
-    cursor: "pointer",
-    textTransform: "capitalize",
-  };
-}

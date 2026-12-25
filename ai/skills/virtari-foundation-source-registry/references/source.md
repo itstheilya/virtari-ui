@@ -2840,8 +2840,10 @@ Read [source-registry.md](../../virtari-design-system/references/source-registry
         "itstheilya/virtari-ui/avatar#cli-v0.2.0",
         "itstheilya/virtari-ui/badge#cli-v0.2.0",
         "itstheilya/virtari-ui/button#cli-v0.2.0",
+        "itstheilya/virtari-ui/card#cli-v0.2.0",
         "itstheilya/virtari-ui/checkbox#cli-v0.2.0",
         "itstheilya/virtari-ui/chip#cli-v0.2.0",
+        "itstheilya/virtari-ui/copy-button#cli-v0.2.0",
         "itstheilya/virtari-ui/drawer#cli-v0.2.0",
         "itstheilya/virtari-ui/dropdown-menu#cli-v0.2.0",
         "itstheilya/virtari-ui/icons#cli-v0.2.0",
@@ -2849,9 +2851,11 @@ Read [source-registry.md](../../virtari-design-system/references/source-registry
         "itstheilya/virtari-ui/pagination#cli-v0.2.0",
         "itstheilya/virtari-ui/popover#cli-v0.2.0",
         "itstheilya/virtari-ui/select#cli-v0.2.0",
+        "itstheilya/virtari-ui/spinner#cli-v0.2.0",
         "itstheilya/virtari-ui/switch#cli-v0.2.0",
         "itstheilya/virtari-ui/tabs#cli-v0.2.0",
         "itstheilya/virtari-ui/util-cn#cli-v0.2.0",
+        "itstheilya/virtari-ui/util-spring#cli-v0.2.0",
         "itstheilya/virtari-ui/util-use-composed-refs#cli-v0.2.0",
         "itstheilya/virtari-ui/virtari-base#cli-v0.2.0",
         "itstheilya/virtari-ui/virtari-license#cli-v0.2.0",
@@ -2922,6 +2926,11 @@ Read [source-registry.md](../../virtari-design-system/references/source-registry
           "target": "~/src/virtari/components/data-table/cells/TextCell.tsx"
         },
         {
+          "path": "registry/virtari/data-table/ColumnMenu.tsx",
+          "type": "registry:file",
+          "target": "~/src/virtari/components/data-table/ColumnMenu.tsx"
+        },
+        {
           "path": "registry/virtari/data-table/customize/CustomizeDrawer.tsx",
           "type": "registry:file",
           "target": "~/src/virtari/components/data-table/customize/CustomizeDrawer.tsx"
@@ -2962,14 +2971,39 @@ Read [source-registry.md](../../virtari-design-system/references/source-registry
           "target": "~/src/virtari/components/data-table/dnd/DndProvider.tsx"
         },
         {
+          "path": "registry/virtari/data-table/dnd/drag-dom.ts",
+          "type": "registry:file",
+          "target": "~/src/virtari/components/data-table/dnd/drag-dom.ts"
+        },
+        {
           "path": "registry/virtari/data-table/dnd/DraggableHeaderCell.tsx",
           "type": "registry:file",
           "target": "~/src/virtari/components/data-table/dnd/DraggableHeaderCell.tsx"
         },
         {
+          "path": "registry/virtari/data-table/dnd/move-context.ts",
+          "type": "registry:file",
+          "target": "~/src/virtari/components/data-table/dnd/move-context.ts"
+        },
+        {
+          "path": "registry/virtari/data-table/dnd/RowDrag.tsx",
+          "type": "registry:file",
+          "target": "~/src/virtari/components/data-table/dnd/RowDrag.tsx"
+        },
+        {
+          "path": "registry/virtari/data-table/dnd/sensors.ts",
+          "type": "registry:file",
+          "target": "~/src/virtari/components/data-table/dnd/sensors.ts"
+        },
+        {
           "path": "registry/virtari/data-table/dnd/use-column-dnd.ts",
           "type": "registry:file",
           "target": "~/src/virtari/components/data-table/dnd/use-column-dnd.ts"
+        },
+        {
+          "path": "registry/virtari/data-table/drag-context.ts",
+          "type": "registry:file",
+          "target": "~/src/virtari/components/data-table/drag-context.ts"
         },
         {
           "path": "registry/virtari/data-table/editing/CellEditor.tsx",
@@ -3042,6 +3076,11 @@ Read [source-registry.md](../../virtari-design-system/references/source-registry
           "target": "~/src/virtari/components/data-table/filters/NumberFilter.tsx"
         },
         {
+          "path": "registry/virtari/data-table/filters/OptionSelect.tsx",
+          "type": "registry:file",
+          "target": "~/src/virtari/components/data-table/filters/OptionSelect.tsx"
+        },
+        {
           "path": "registry/virtari/data-table/filters/SelectFilter.tsx",
           "type": "registry:file",
           "target": "~/src/virtari/components/data-table/filters/SelectFilter.tsx"
@@ -3060,6 +3099,11 @@ Read [source-registry.md](../../virtari-design-system/references/source-registry
           "path": "registry/virtari/data-table/index.ts",
           "type": "registry:file",
           "target": "~/src/virtari/components/data-table/index.ts"
+        },
+        {
+          "path": "registry/virtari/data-table/labels.ts",
+          "type": "registry:file",
+          "target": "~/src/virtari/components/data-table/labels.ts"
         },
         {
           "path": "registry/virtari/data-table/pagination/adapter.tsx",
@@ -3132,6 +3176,11 @@ Read [source-registry.md](../../virtari-design-system/references/source-registry
           "target": "~/src/virtari/components/data-table/utils/announce.tsx"
         },
         {
+          "path": "registry/virtari/data-table/utils/card-layout.ts",
+          "type": "registry:file",
+          "target": "~/src/virtari/components/data-table/utils/card-layout.ts"
+        },
+        {
           "path": "registry/virtari/data-table/utils/column-label.ts",
           "type": "registry:file",
           "target": "~/src/virtari/components/data-table/utils/column-label.ts"
@@ -3140,11 +3189,6 @@ Read [source-registry.md](../../virtari-design-system/references/source-registry
           "path": "registry/virtari/data-table/utils/columns.ts",
           "type": "registry:file",
           "target": "~/src/virtari/components/data-table/utils/columns.ts"
-        },
-        {
-          "path": "registry/virtari/data-table/utils/compose-refs.ts",
-          "type": "registry:file",
-          "target": "~/src/virtari/components/data-table/utils/compose-refs.ts"
         },
         {
           "path": "registry/virtari/data-table/utils/css-vars.ts",
@@ -3160,6 +3204,11 @@ Read [source-registry.md](../../virtari-design-system/references/source-registry
           "path": "registry/virtari/data-table/utils/measure-cell.ts",
           "type": "registry:file",
           "target": "~/src/virtari/components/data-table/utils/measure-cell.ts"
+        },
+        {
+          "path": "registry/virtari/data-table/utils/reorder.ts",
+          "type": "registry:file",
+          "target": "~/src/virtari/components/data-table/utils/reorder.ts"
         },
         {
           "path": "registry/virtari/data-table/utils/row-position.ts",
@@ -3192,6 +3241,11 @@ Read [source-registry.md](../../virtari-design-system/references/source-registry
           "target": "~/src/virtari/components/data-table/views/Board.tsx"
         },
         {
+          "path": "registry/virtari/data-table/views/Cards.tsx",
+          "type": "registry:file",
+          "target": "~/src/virtari/components/data-table/views/Cards.tsx"
+        },
+        {
           "path": "registry/virtari/data-table/views/index.ts",
           "type": "registry:file",
           "target": "~/src/virtari/components/data-table/views/index.ts"
@@ -3200,6 +3254,26 @@ Read [source-registry.md](../../virtari-design-system/references/source-registry
           "path": "registry/virtari/data-table/views/List.tsx",
           "type": "registry:file",
           "target": "~/src/virtari/components/data-table/views/List.tsx"
+        },
+        {
+          "path": "registry/virtari/data-table/views/RowBatch.tsx",
+          "type": "registry:file",
+          "target": "~/src/virtari/components/data-table/views/RowBatch.tsx"
+        },
+        {
+          "path": "registry/virtari/data-table/views/RowCard.tsx",
+          "type": "registry:file",
+          "target": "~/src/virtari/components/data-table/views/RowCard.tsx"
+        },
+        {
+          "path": "registry/virtari/data-table/views/RowParts.tsx",
+          "type": "registry:file",
+          "target": "~/src/virtari/components/data-table/views/RowParts.tsx"
+        },
+        {
+          "path": "registry/virtari/data-table/views/use-view-rows.ts",
+          "type": "registry:file",
+          "target": "~/src/virtari/components/data-table/views/use-view-rows.ts"
         },
         {
           "path": "registry/virtari/data-table/views/ViewModeToggle.tsx",
@@ -5759,10 +5833,16 @@ Read [source-registry.md](../../virtari-design-system/references/source-registry
         "itstheilya/virtari-ui/button#cli-v0.2.0",
         "itstheilya/virtari-ui/drawer#cli-v0.2.0",
         "itstheilya/virtari-ui/flag#cli-v0.2.0",
+        "itstheilya/virtari-ui/icons#cli-v0.2.0",
+        "itstheilya/virtari-ui/input#cli-v0.2.0",
         "itstheilya/virtari-ui/select#cli-v0.2.0",
         "itstheilya/virtari-ui/util-cn#cli-v0.2.0",
         "itstheilya/virtari-ui/virtari-base#cli-v0.2.0",
-        "itstheilya/virtari-ui/virtari-license#cli-v0.2.0"
+        "itstheilya/virtari-ui/virtari-license#cli-v0.2.0",
+        "itstheilya/virtari-ui/virtari-notices#cli-v0.2.0"
+      ],
+      "dependencies": [
+        "@tabler/icons-react@^3.0.0"
       ],
       "files": [
         {
@@ -6205,6 +6285,7 @@ Read [source-registry.md](../../virtari-design-system/references/source-registry
       "author": "Virtari",
       "registryDependencies": [
         "itstheilya/virtari-ui/flag#cli-v0.2.0",
+        "itstheilya/virtari-ui/icons#cli-v0.2.0",
         "itstheilya/virtari-ui/input#cli-v0.2.0",
         "itstheilya/virtari-ui/primitive-popover#cli-v0.2.0",
         "itstheilya/virtari-ui/select#cli-v0.2.0",
@@ -6216,6 +6297,7 @@ Read [source-registry.md](../../virtari-design-system/references/source-registry
         "itstheilya/virtari-ui/virtari-notices#cli-v0.2.0"
       ],
       "dependencies": [
+        "@tabler/icons-react@^3.0.0",
         "libphonenumber-js@^1.11.0"
       ],
       "files": [
@@ -6573,6 +6655,7 @@ Read [source-registry.md](../../virtari-design-system/references/source-registry
         "itstheilya/virtari-ui/primitive-direction#cli-v0.2.0",
         "itstheilya/virtari-ui/primitive-popover#cli-v0.2.0",
         "itstheilya/virtari-ui/primitive-select#cli-v0.2.0",
+        "itstheilya/virtari-ui/spinner#cli-v0.2.0",
         "itstheilya/virtari-ui/util-cn#cli-v0.2.0",
         "itstheilya/virtari-ui/util-use-composed-refs#cli-v0.2.0",
         "itstheilya/virtari-ui/util-use-direction#cli-v0.2.0",
@@ -7166,6 +7249,11 @@ Read [source-registry.md](../../virtari-design-system/references/source-registry
           "target": "~/src/virtari/components/text/index.ts"
         },
         {
+          "path": "registry/virtari/text/sections.tsx",
+          "type": "registry:file",
+          "target": "~/src/virtari/components/text/sections.tsx"
+        },
+        {
           "path": "registry/virtari/text/Text.css",
           "type": "registry:file",
           "target": "~/src/virtari/components/text/Text.css"
@@ -7575,6 +7663,62 @@ Read [source-registry.md](../../virtari-design-system/references/source-registry
       "docs": "Import from \"./src/virtari/components/wave\". Source and styles are installed into your project and can be edited."
     },
     {
+      "name": "shader-fluid",
+      "type": "registry:lib",
+      "title": "Shader Fluid",
+      "description": "Simulated matter that a shader moves. It comes with the shaders that use it.",
+      "author": "Virtari",
+      "registryDependencies": [
+        "itstheilya/virtari-ui/shader-grid#cli-v0.2.0",
+        "itstheilya/virtari-ui/virtari-license#cli-v0.2.0",
+        "itstheilya/virtari-ui/virtari-shaders-core#cli-v0.2.0"
+      ],
+      "files": [
+        {
+          "path": "registry/virtari/shader-fluid/fluid.ts",
+          "type": "registry:file",
+          "target": "~/src/virtari/lib/shaders-core/matter/fluid.ts"
+        }
+      ]
+    },
+    {
+      "name": "shader-grid",
+      "type": "registry:lib",
+      "title": "Shader Grid",
+      "description": "Simulated matter that a shader moves. It comes with the shaders that use it.",
+      "author": "Virtari",
+      "registryDependencies": [
+        "itstheilya/virtari-ui/virtari-license#cli-v0.2.0",
+        "itstheilya/virtari-ui/virtari-shaders-core#cli-v0.2.0"
+      ],
+      "files": [
+        {
+          "path": "registry/virtari/shader-grid/grid.ts",
+          "type": "registry:file",
+          "target": "~/src/virtari/lib/shaders-core/matter/grid.ts"
+        }
+      ]
+    },
+    {
+      "name": "shader-water",
+      "type": "registry:lib",
+      "title": "Shader Water",
+      "description": "Simulated matter that a shader moves. It comes with the shaders that use it.",
+      "author": "Virtari",
+      "registryDependencies": [
+        "itstheilya/virtari-ui/shader-grid#cli-v0.2.0",
+        "itstheilya/virtari-ui/virtari-license#cli-v0.2.0",
+        "itstheilya/virtari-ui/virtari-shaders-core#cli-v0.2.0"
+      ],
+      "files": [
+        {
+          "path": "registry/virtari/shader-water/water.ts",
+          "type": "registry:file",
+          "target": "~/src/virtari/lib/shaders-core/matter/water.ts"
+        }
+      ]
+    },
+    {
       "name": "shader-aurora",
       "type": "registry:lib",
       "title": "Aurora Shader",
@@ -7621,6 +7765,7 @@ Read [source-registry.md](../../virtari-design-system/references/source-registry
       "docs": "Import { caustics } from \"./src/virtari/lib/shaders-core/shaders/caustics\" and pass it to Shader from \"./src/virtari/components/shaders\".",
       "author": "Virtari",
       "registryDependencies": [
+        "itstheilya/virtari-ui/shader-water#cli-v0.2.0",
         "itstheilya/virtari-ui/shaders#cli-v0.2.0",
         "itstheilya/virtari-ui/virtari-license#cli-v0.2.0"
       ],
@@ -7640,6 +7785,7 @@ Read [source-registry.md](../../virtari-design-system/references/source-registry
       "docs": "Import { chrome } from \"./src/virtari/lib/shaders-core/shaders/chrome\" and pass it to Shader from \"./src/virtari/components/shaders\".",
       "author": "Virtari",
       "registryDependencies": [
+        "itstheilya/virtari-ui/shader-water#cli-v0.2.0",
         "itstheilya/virtari-ui/shaders#cli-v0.2.0",
         "itstheilya/virtari-ui/virtari-license#cli-v0.2.0"
       ],
@@ -7716,6 +7862,7 @@ Read [source-registry.md](../../virtari-design-system/references/source-registry
       "docs": "Import { dots } from \"./src/virtari/lib/shaders-core/shaders/dots\" and pass it to Shader from \"./src/virtari/components/shaders\".",
       "author": "Virtari",
       "registryDependencies": [
+        "itstheilya/virtari-ui/shader-water#cli-v0.2.0",
         "itstheilya/virtari-ui/shaders#cli-v0.2.0",
         "itstheilya/virtari-ui/virtari-license#cli-v0.2.0"
       ],
@@ -7849,6 +7996,7 @@ Read [source-registry.md](../../virtari-design-system/references/source-registry
       "docs": "Import { foam } from \"./src/virtari/lib/shaders-core/shaders/foam\" and pass it to Shader from \"./src/virtari/components/shaders\".",
       "author": "Virtari",
       "registryDependencies": [
+        "itstheilya/virtari-ui/shader-water#cli-v0.2.0",
         "itstheilya/virtari-ui/shaders#cli-v0.2.0",
         "itstheilya/virtari-ui/virtari-license#cli-v0.2.0"
       ],
@@ -8001,6 +8149,7 @@ Read [source-registry.md](../../virtari-design-system/references/source-registry
       "docs": "Import { pins } from \"./src/virtari/lib/shaders-core/shaders/pins\" and pass it to Shader from \"./src/virtari/components/shaders\".",
       "author": "Virtari",
       "registryDependencies": [
+        "itstheilya/virtari-ui/shader-water#cli-v0.2.0",
         "itstheilya/virtari-ui/shaders#cli-v0.2.0",
         "itstheilya/virtari-ui/virtari-license#cli-v0.2.0"
       ],
@@ -8096,6 +8245,7 @@ Read [source-registry.md](../../virtari-design-system/references/source-registry
       "docs": "Import { ripple } from \"./src/virtari/lib/shaders-core/shaders/ripple\" and pass it to Shader from \"./src/virtari/components/shaders\".",
       "author": "Virtari",
       "registryDependencies": [
+        "itstheilya/virtari-ui/shader-water#cli-v0.2.0",
         "itstheilya/virtari-ui/shaders#cli-v0.2.0",
         "itstheilya/virtari-ui/virtari-license#cli-v0.2.0"
       ],
@@ -8153,6 +8303,7 @@ Read [source-registry.md](../../virtari-design-system/references/source-registry
       "docs": "Import { stir } from \"./src/virtari/lib/shaders-core/shaders/stir\" and pass it to Shader from \"./src/virtari/components/shaders\".",
       "author": "Virtari",
       "registryDependencies": [
+        "itstheilya/virtari-ui/shader-fluid#cli-v0.2.0",
         "itstheilya/virtari-ui/shaders#cli-v0.2.0",
         "itstheilya/virtari-ui/virtari-license#cli-v0.2.0"
       ],
@@ -9733,6 +9884,7 @@ Hard rules. Each is enforced by \`npx virtari check\`:
 - Never guess a name. A \`--vds-*\` token or \`vds-u-*\` class must exist in the installed source. There are no Tailwind classes, arbitrary values or \`hover:\` variants.
 - Never use numbered color steps such as \`--vds-color-primary-9\` or \`--vds-color-primary-500\`; use semantic roles, and pair a solid fill only with its \`--vds-color-on-*\` ink.
 - Never write a raw \`<button>\`, \`<input>\`, \`<select>\`, \`<textarea>\`, \`<dialog>\`, \`<table>\` or \`<hr>\`, or a click handler on a \`<div>\`. Use the Virtari component.
+- Never give an icon beside text a \`size\`: the component that holds the text sets it. Beside a heading or a line of text, use \`leftSection\` of \`Heading\` or \`Text\`.
 - Never position application content with \`absolute\` or \`fixed\` (the \`vds-u-absolute\` and \`vds-u-fixed\` utilities included), a negative margin or a \`translate\` nudge, and never give a text container a fixed height. Lay siblings out with Stack, Cluster, Row or Grid and a gap. This is what prevents overlapping components.
 - Never use \`left\`/\`right\` properties, \`!important\` or \`outline: none\`. Every control has an accessible name.
 - Never add a \`virtari-allow\` exception to make the check pass. Ask the person first.

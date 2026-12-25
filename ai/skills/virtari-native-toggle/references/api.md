@@ -41,7 +41,7 @@ export function togglePaint({ color }: Theme, variant: ToggleVariant, on: boolea
 Source: `native/packages/native-toggle/src/Toggle.tokens.ts`
 
 ```tsx
-export function toggleGlass({ color }: Theme);
+export function toggleGlass({ color }: Theme, on: boolean, pressed: boolean);
 ```
 
 Source: `native/packages/native-toggle/src/Toggle.tsx`

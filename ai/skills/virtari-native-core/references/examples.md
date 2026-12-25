@@ -76,12 +76,12 @@ All documentation sections importing this package (some demonstrate another pack
 - `native-copy-button/1` — On a value; source `native/apps/example/src/pages/CopyButtonPage.tsx` lines 12–17.
 - `native-copy-button/2` — Variants; source `native/apps/example/src/pages/CopyButtonPage.tsx` lines 18–20.
 - `native-copy-button/3` — Sizes; source `native/apps/example/src/pages/CopyButtonPage.tsx` lines 21–24.
-- `native-data-table/1` — Orders; source `native/apps/example/src/pages/DataTablePage.tsx` lines 58–78.
-- `native-data-table/2` — Swipe actions; source `native/apps/example/src/pages/DataTablePage.tsx` lines 87–99.
-- `native-data-table/3` — Endless rows; source `native/apps/example/src/pages/DataTablePage.tsx` lines 107–116.
-- `native-data-table/4` — Editing; source `native/apps/example/src/pages/DataTablePage.tsx` lines 128–139.
-- `native-data-table/5` — Totals and cards; source `native/apps/example/src/pages/DataTablePage.tsx` lines 150–153.
-- `native-data-table/6` — Loading and empty; source `native/apps/example/src/pages/DataTablePage.tsx` lines 160–166.
+- `native-data-table/1` — Orders; source `native/apps/example/src/pages/DataTablePage.tsx` lines 59–80.
+- `native-data-table/2` — Swipe actions; source `native/apps/example/src/pages/DataTablePage.tsx` lines 89–101.
+- `native-data-table/3` — Endless rows; source `native/apps/example/src/pages/DataTablePage.tsx` lines 109–118.
+- `native-data-table/4` — Editing; source `native/apps/example/src/pages/DataTablePage.tsx` lines 130–141.
+- `native-data-table/5` — Totals and cards; source `native/apps/example/src/pages/DataTablePage.tsx` lines 152–155.
+- `native-data-table/6` — Loading and empty; source `native/apps/example/src/pages/DataTablePage.tsx` lines 162–168.
 - `native-date-picker/1` — Date picker; source `native/apps/example/src/pages/DatePickerPage.tsx` lines 29–49.
 - `native-date-picker/2` — Date range picker; source `native/apps/example/src/pages/DatePickerPage.tsx` lines 51–77.
 - `native-date-picker/3` — Calendar; source `native/apps/example/src/pages/DatePickerPage.tsx` lines 79–81.

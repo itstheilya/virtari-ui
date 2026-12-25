@@ -106,7 +106,7 @@ export function CopyButton({
 
 function Content({ color, size, children }: { color: string; size: CopyButtonSize; children: ReactNode }) {
   const theme = useTheme();
-  const value = useMemo(() => ({ color, iconSize: COPY_SIZES[size].icon, text: theme.type(COPY_SIZES[size].text, "medium") }), [color, size, theme]);
+  const value = useMemo(() => ({ color, iconSize: COPY_SIZES[size].icon, ownsIcons: true, text: theme.type(COPY_SIZES[size].text, "medium") }), [color, size, theme]);
   return <ContentStyleContext.Provider value={value}>{children}</ContentStyleContext.Provider>;
 }
 

@@ -90,9 +90,8 @@ export function PricingPage() {
                   </Cluster>
                   <Stack as="ul" gap="sm" aria-label={`${plan.name} features`}>
                     {plan.features.map((feature) => (
-                      <li key={feature} className="pricing-feature">
-                        <Icon icon={IconCheck} size="sm" color="success" />
-                        <Text as="span">{feature}</Text>
+                      <li key={feature}>
+                        <Text leftSection={<Icon icon={IconCheck} color="success" />}>{feature}</Text>
                       </li>
                     ))}
                   </Stack>

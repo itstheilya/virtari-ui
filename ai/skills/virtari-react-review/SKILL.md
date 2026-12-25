@@ -46,6 +46,7 @@ Then run it again without `--no-allow` and read the `allowed` list. Each `virtar
 | VDS030 | raw `<button>`, `<input>`, `<select>`, `<textarea>`, `<dialog>`, `<table>`, `<hr>`, also through `createElement`, `as=` or `motion.*`; `role="button"` and similar on a plain element; click handlers on non-interactive elements | the Virtari component | virtari check |
 | VDS031 | importing `@virtari-packages/*` in a project that has `virtari.json` | import from the local target | virtari check |
 | VDS032 | a form control with no `id`, wrapping label or field, `aria-label` or `aria-labelledby`; an icon-only or empty button with no `aria-label` | a bound `Label`, or `aria-label`; for `Select`, name the `SelectTrigger` | virtari check |
+| VDS033 | `size`, `width`, `height` or a size style on an icon inside a component that has text: `Button`, `Toggle`, `TabsTrigger`, `SegmentedControlItem`, `Chip`, `Badge`, `NavItem`, `InputField`, `InputIcon`, menu, command and select items, `Heading`, `Text`, `Label`, a card, dialog or drawer title, `AlertIcon` and the like; or a sized icon beside a `Heading` or `Text` in a `Cluster` | leave the size out; the component sets it. Beside a heading or a text, use its `leftSection`. See "Icons beside text" | virtari check |
 | VDS090 | a `virtari-allow` comment with no rule ID, more than one rule ID, a reason shorter than three words, or no matching finding | write the reason, or delete the comment | virtari check |
 
 ## 2. Look at what the check cannot see
@@ -60,6 +61,7 @@ Render the screen at 375, 768 and 1280 wide, in light and dark, and with `dir="r
 | Does the corner of every nested part follow its container (inner radius = outer radius minus the gap (border plus padding), never below zero)? | the same radius on both levels, a part squarer than the container it sits in, or a card or option drawn as a capsule |
 | Is each color the right role, not just a valid token? | a status color used for decoration, or muted text on a tinted surface |
 | Can every control be reached and operated by keyboard, with a visible focus ring, and does a focused text field show its ink edge without a ring or glow? | a `div` with a click handler, or an outline removed by a parent's `overflow` |
+| Is every icon as large as its text asks for (16 beside 12px text, 20 beside 14, 22 beside 16, 24 beside 18, 28 beside 20, 32 beside 24)? | a `size` on the icon, or an icon placed next to a `Heading` or `Text` instead of in its `leftSection` |
 | Does every control have a visible label or an accessible name? | a placeholder used as a label, or an icon-only button without `aria-label` |
 | Do empty, loading, error and disabled states exist? | only the full state was built |
 | Throw inside a page and open an unknown address. Is the error page as tall as its window or region, in its exact middle, with a way on? | no `ErrorBoundary`, or an `EmptyState` or `Alert` in place of `ErrorPage` |

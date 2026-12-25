@@ -54,6 +54,7 @@ import { LiquidMaterial } from "@virtari-packages/native-surface-liquid-glass";
 - Performance: rows of a list, chips, badges, table cells and tooltips are not glass. Put the list on one glass surface, or leave the rows plain over the canvas. Never render a Surface or a glass control per row of a FlatList.
 - Performance: do not animate the size of glass every frame. Move it with a transform. Do not put an opacity below 1 on glass or on a parent of it for longer than a fade.
 - Install expo-glass-effect 58.0.5 or later, expo-blur and react-native-reanimated with npx expo install. The package depends on native-surface-glass for the opaque Android tint and the color helpers.
+- What is selected is never one faint sign. On a track or a bar of glass it is a raised, nearly opaque fill lighter than the track, with a small shadow, never a second glass (glassSelection in native-core: white at 94% on a track greyed by 45% in light, rgb(112 111 122) at 88% in dark). A part that stands alone (Toggle, PillRadio, PillCheckbox, the current page of Nav and Pagination) is filled with the primary color, a card has an outline, a 16% wash and its mark, and a menu row a check and a primary label. In dark the fill is over 3:1 against the track on the page of the theme. In light it is 1.4:1, so the shadow and the stronger label mark it too. The contrast tests hold every label to 4.5:1.
 
 ## Limits and mistakes to avoid
 

@@ -139,6 +139,7 @@ export function useDataTable<TData>(options: DataTableOptions<TData>): DataTable
         return { start: edge === "start" ? [...without(now.start), id] : without(now.start), end: edge === "end" ? [id, ...without(now.end)] : without(now.end) };
       }),
       getCanResize: () => def.enableResizing !== false,
+      getCanReorder: () => def.enableReordering ?? hasValue,
       resetSize: () => live.current.setColumnSizing(({ [id]: _, ...rest }) => rest),
     };
   }), [columns]);

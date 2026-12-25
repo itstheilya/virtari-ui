@@ -119,10 +119,10 @@ export const StageApp = memo(function StageApp({ persian, state }: { persian: bo
         <div className="app-me"><Avatar size="sm" fallback="SA" colorKey="sa" /><div><strong>{t("Sara Amini", "سارا امینی")}</strong><span>{t("Family plan", "طرح خانواده")}</span></div></div>
         <Nav aria-label={t("Sections", "بخش‌ها")} orientation="vertical" variant="filled" currentPath={place}>
           <NavList>
-            <NavItem href="#listen" icon={<IconHome size={18} />} label={t("Listen now", "همین حالا")} onClick={go("#listen")} />
-            <NavItem href="#search" icon={<IconSearch size={18} />} label={t("Search", "جست‌وجو")} onClick={go("#search")} />
-            <NavItem href="#library" icon={<IconPlaylist size={18} />} label={t("Library", "کتابخانه")} onClick={go("#library")} />
-            <NavItem href="#radio" icon={<IconRadio size={18} />} label={t("Radio", "رادیو")} onClick={go("#radio")} />
+            <NavItem href="#listen" icon={<IconHome />} label={t("Listen now", "همین حالا")} onClick={go("#listen")} />
+            <NavItem href="#search" icon={<IconSearch />} label={t("Search", "جست‌وجو")} onClick={go("#search")} />
+            <NavItem href="#library" icon={<IconPlaylist />} label={t("Library", "کتابخانه")} onClick={go("#library")} />
+            <NavItem href="#radio" icon={<IconRadio />} label={t("Radio", "رادیو")} onClick={go("#radio")} />
           </NavList>
         </Nav>
         <div className="app-lists">
@@ -145,7 +145,7 @@ export const StageApp = memo(function StageApp({ persian, state }: { persian: bo
                   </div>
                   <div className="app-row">
                     <div className="app-title"><h3>{t(...now.title)}</h3><p>{t(...now.artist)}</p></div>
-                    <Toggle pressed={liked} onPressedChange={setLiked} aria-label={t("Favourite", "علاقه‌مندی")}>{liked ? <IconHeartFilled size={20} /> : <IconHeart size={20} />}</Toggle>
+                    <Toggle pressed={liked} onPressedChange={setLiked} aria-label={t("Favourite", "علاقه‌مندی")}>{liked ? <IconHeartFilled /> : <IconHeart />}</Toggle>
                   </div>
                   {/* Transport runs left to right in every language, as on any player. */}
                   <div className="app-seek" dir="ltr">
@@ -155,11 +155,11 @@ export const StageApp = memo(function StageApp({ persian, state }: { persian: bo
                   <div className="app-deck" dir="ltr">
                     <b className="app-time">{clock(at)}</b>
                     <div className="app-keys">
-                      <Toggle pressed={shuffle} onPressedChange={setShuffle} aria-label={t("Shuffle", "پخش درهم")}><IconArrowsShuffle size={20} /></Toggle>
-                      <Button iconOnly variant="ghost" color="contrast" size="lg" aria-label={t("Previous track", "قطعهٔ قبلی")} onClick={() => jump(-1)}><IconPlayerSkipBackFilled size={22} /></Button>
-                      <Button className="app-play" iconOnly size="xl" aria-label={playing ? t("Pause", "مکث") : t("Play", "پخش")} onClick={() => setPlaying(on => !on)}>{playing ? <IconPlayerPauseFilled size={26} /> : <IconPlayerPlayFilled size={26} />}</Button>
-                      <Button iconOnly variant="ghost" color="contrast" size="lg" aria-label={t("Next track", "قطعهٔ بعدی")} onClick={() => jump(1)}><IconPlayerSkipForwardFilled size={22} /></Button>
-                      <Toggle pressed={repeat} onPressedChange={setRepeat} aria-label={t("Repeat this track", "تکرار این قطعه")}><IconRepeat size={20} /></Toggle>
+                      <Toggle pressed={shuffle} onPressedChange={setShuffle} aria-label={t("Shuffle", "پخش درهم")}><IconArrowsShuffle /></Toggle>
+                      <Button iconOnly variant="ghost" color="contrast" size="lg" aria-label={t("Previous track", "قطعهٔ قبلی")} onClick={() => jump(-1)}><IconPlayerSkipBackFilled /></Button>
+                      <Button className="app-play" iconOnly size="xl" aria-label={playing ? t("Pause", "مکث") : t("Play", "پخش")} onClick={() => setPlaying(on => !on)}>{playing ? <IconPlayerPauseFilled /> : <IconPlayerPlayFilled />}</Button>
+                      <Button iconOnly variant="ghost" color="contrast" size="lg" aria-label={t("Next track", "قطعهٔ بعدی")} onClick={() => jump(1)}><IconPlayerSkipForwardFilled /></Button>
+                      <Toggle pressed={repeat} onPressedChange={setRepeat} aria-label={t("Repeat this track", "تکرار این قطعه")}><IconRepeat /></Toggle>
                     </div>
                     <span className="app-time">{clock(now.seconds)}</span>
                   </div>
@@ -177,7 +177,7 @@ export const StageApp = memo(function StageApp({ persian, state }: { persian: bo
                     <span className="app-track"><strong>{t(...item.title)}</strong><small>{t(...item.artist)}</small></span>
                     <span className="app-time">{clock(item.seconds)}</span>
                     <Button iconOnly size="sm" variant={index === track ? "soft" : "ghost"} color={index === track ? "primary" : "contrast"} aria-label={index === track && playing ? t(`Pause ${item.title[0]}`, `مکث ${item.title[1]}`) : t(`Play ${item.title[0]}`, `پخش ${item.title[1]}`)} onClick={() => pick(index)}>
-                      {index === track && playing ? <IconPlayerPauseFilled size={16} /> : <IconPlayerPlayFilled size={16} />}
+                      {index === track && playing ? <IconPlayerPauseFilled /> : <IconPlayerPlayFilled />}
                     </Button>
                   </li>
                 ))}</ul>
@@ -189,7 +189,7 @@ export const StageApp = memo(function StageApp({ persian, state }: { persian: bo
               <CardHeader><div className="app-row"><CardTitle>{t("Sound", "صدا")}</CardTitle><p className="app-figure">{number(loud)}<small>{t("%", "٪")}</small></p></div></CardHeader>
               <CardContent>
                 <div className="app-row app-volume">
-                  <Toggle pressed={muted} onPressedChange={setMuted} aria-label={t("Mute", "بی‌صدا")}>{muted ? <IconVolumeOff size={20} /> : <IconVolume size={20} />}</Toggle>
+                  <Toggle pressed={muted} onPressedChange={setMuted} aria-label={t("Mute", "بی‌صدا")}>{muted ? <IconVolumeOff /> : <IconVolume />}</Toggle>
                   <Slider aria-label={t("Volume", "بلندی صدا")} min={0} max={100} step={1} value={[loud]} onValueChange={([value]) => { setVolume(value); setMuted(false); }} />
                 </div>
                 <SegmentedControl fullWidth size="sm" value={output} onValueChange={setOutput} aria-label={t("Play on", "پخش روی")}>
@@ -207,9 +207,9 @@ export const StageApp = memo(function StageApp({ persian, state }: { persian: bo
       </div>
       {/* On a phone one part shows at a time. The dock is the only thing that chooses it: no second row of tabs above. */}
       <BottomNav className="app-dock" position="static" safeArea={false} currentPath={`#${tab}`} aria-label={t("View", "نما")}>
-        <BottomNavItem href="#player" icon={<IconPlayerPlayFilled size={22} />} label={t("Player", "پخش")} onClick={show("player")} />
-        <BottomNavItem href="#queue" icon={<IconPlaylist size={22} />} label={t("Up next", "بعدی‌ها")} onClick={show("queue")} />
-        <BottomNavItem href="#sound" icon={<IconVolume size={22} />} label={t("Sound", "صدا")} onClick={show("sound")} />
+        <BottomNavItem href="#player" icon={<IconPlayerPlayFilled />} label={t("Player", "پخش")} onClick={show("player")} />
+        <BottomNavItem href="#queue" icon={<IconPlaylist />} label={t("Up next", "بعدی‌ها")} onClick={show("queue")} />
+        <BottomNavItem href="#sound" icon={<IconVolume />} label={t("Sound", "صدا")} onClick={show("sound")} />
       </BottomNav>
     </div>
   );

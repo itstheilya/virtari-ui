@@ -1,5 +1,7 @@
 export { DataTableBoard } from "./Board";
-export type { DataTableBoardProps } from "./Board";
+export type { DataTableBoardLane, DataTableBoardProps } from "./Board";
+export { DataTableCards } from "./Cards";
+export type { DataTableCardsProps } from "./Cards";
 export { DataTableListView } from "./List";
 export type { DataTableListProps } from "./List";
 export { DataTableViewModeToggle } from "./ViewModeToggle";

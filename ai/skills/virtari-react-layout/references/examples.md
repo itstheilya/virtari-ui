@@ -10,21 +10,21 @@ All documentation sections importing this package (some demonstrate another pack
 - `ai-integration/4` — {text("Connect a local MCP server", "اتصال سرور محلی MCP")}; source `apps/docs/src/pages/AiIntegrationPage.tsx` lines 38–44.
 - `ai-integration/5` — {text("Agent reading workflow", "روش مطالعه برای ایجنت")}; source `apps/docs/src/pages/AiIntegrationPage.tsx` lines 45–53.
 - `ai-integration/6` — {text("Keep knowledge current", "به‌روز نگه‌داشتن دانش")}; source `apps/docs/src/pages/AiIntegrationPage.tsx` lines 54–57.
-- `badge/1` — Live playground; source `apps/docs/src/pages/BadgePage.tsx` lines 232–324.
-- `badge/2` — Variants; source `apps/docs/src/pages/BadgePage.tsx` lines 330–350.
-- `badge/3` — Colors; source `apps/docs/src/pages/BadgePage.tsx` lines 356–378.
-- `badge/4` — Color × Variant matrix; source `apps/docs/src/pages/BadgePage.tsx` lines 384–422.
-- `badge/5` — Sizes; source `apps/docs/src/pages/BadgePage.tsx` lines 428–485.
-- `badge/6` — Shape; source `apps/docs/src/pages/BadgePage.tsx` lines 491–505.
-- `badge/7` — Status dot; source `apps/docs/src/pages/BadgePage.tsx` lines 511–537.
-- `badge/8` — Icons — leading and trailing; source `apps/docs/src/pages/BadgePage.tsx` lines 543–563.
-- `badge/9` — Removable chips; source `apps/docs/src/pages/BadgePage.tsx` lines 573–601.
-- `badge/10` — Interactive; source `apps/docs/src/pages/BadgePage.tsx` lines 607–622.
-- `badge/11` — Polymorphic via asChild; source `apps/docs/src/pages/BadgePage.tsx` lines 628–652.
-- `badge/12` — Long labels and RTL; source `apps/docs/src/pages/BadgePage.tsx` lines 657–662.
-- `badge/13` — Composition patterns; source `apps/docs/src/pages/BadgePage.tsx` lines 667–700.
-- `badge/14` — API reference; source `apps/docs/src/pages/BadgePage.tsx` lines 706–726.
-- `badge/15` — Accessibility; source `apps/docs/src/pages/BadgePage.tsx` lines 732–761.
+- `badge/1` — Live playground; source `apps/docs/src/pages/BadgePage.tsx` lines 217–309.
+- `badge/2` — Variants; source `apps/docs/src/pages/BadgePage.tsx` lines 315–335.
+- `badge/3` — Colors; source `apps/docs/src/pages/BadgePage.tsx` lines 341–363.
+- `badge/4` — Color × Variant matrix; source `apps/docs/src/pages/BadgePage.tsx` lines 369–393.
+- `badge/5` — Sizes; source `apps/docs/src/pages/BadgePage.tsx` lines 399–442.
+- `badge/6` — Shape; source `apps/docs/src/pages/BadgePage.tsx` lines 448–462.
+- `badge/7` — Status dot; source `apps/docs/src/pages/BadgePage.tsx` lines 468–494.
+- `badge/8` — Icons — leading and trailing; source `apps/docs/src/pages/BadgePage.tsx` lines 500–520.
+- `badge/9` — Removable chips; source `apps/docs/src/pages/BadgePage.tsx` lines 530–558.
+- `badge/10` — Interactive; source `apps/docs/src/pages/BadgePage.tsx` lines 564–579.
+- `badge/11` — Polymorphic via asChild; source `apps/docs/src/pages/BadgePage.tsx` lines 585–609.
+- `badge/12` — Long labels and RTL; source `apps/docs/src/pages/BadgePage.tsx` lines 614–619.
+- `badge/13` — Composition patterns; source `apps/docs/src/pages/BadgePage.tsx` lines 624–657.
+- `badge/14` — API reference; source `apps/docs/src/pages/BadgePage.tsx` lines 663–683.
+- `badge/15` — Accessibility; source `apps/docs/src/pages/BadgePage.tsx` lines 689–718.
 - `branding/1` — Virtari Design System; source `apps/docs/src/pages/BrandingPage.tsx` lines 23–37.
 - `branding/2` — {label("One identity, every surface", "یک هویت روی همهٔ سطوح")}; source `apps/docs/src/pages/BrandingPage.tsx` lines 38–52.
 - `branding/3` — {label("Loading with continuity", "لودینگ با هویت مشترک")}; source `apps/docs/src/pages/BrandingPage.tsx` lines 53–60.
@@ -110,16 +110,16 @@ All documentation sections importing this package (some demonstrate another pack
 - `shader-input-demos/2` — {say("Scroll", "اسکرول")}; source `apps/docs/src/pages/ShaderInputDemos.tsx` lines 251–273.
 - `shader-input-demos/3` — {say("Driven by a control", "در دست یک کنترل")}; source `apps/docs/src/pages/ShaderInputDemos.tsx` lines 275–286.
 - `shaders/1` — {say("All shaders", "همهٔ شیدرها")}; source `apps/docs/src/pages/ShadersPage.tsx` lines 303–334.
-- `shaders/2` — {say("Playground", "زمین بازی")}; source `apps/docs/src/pages/ShadersPage.tsx` lines 337–400.
-- `shaders/3` — {say("In real places", "در جاهای واقعی")}; source `apps/docs/src/pages/ShadersPage.tsx` lines 405–528.
-- `shaders/4` — {say("Rules of use", "قاعده‌های استفاده")}; source `apps/docs/src/pages/ShadersPage.tsx` lines 530–579.
-- `shaders/5` — {say("Usage", "استفاده")}; source `apps/docs/src/pages/ShadersPage.tsx` lines 581–614.
-- `source-installation/1` — {text("Install editable source", "نصب سورس قابل‌ویرایش")}; source `apps/docs/src/pages/SourceInstallationPage.tsx` lines 31–39.
-- `source-installation/2` — {text("Choose any scope", "انتخاب هر محدوده")}; source `apps/docs/src/pages/SourceInstallationPage.tsx` lines 41–50.
-- `source-installation/3` — {text("Next.js App Router", "Next.js App Router")}; source `apps/docs/src/pages/SourceInstallationPage.tsx` lines 52–62.
-- `source-installation/4` — {text("What is copied", "چه چیزهایی کپی می‌شوند")}; source `apps/docs/src/pages/SourceInstallationPage.tsx` lines 64–70.
-- `source-installation/5` — {text("Customize and update safely", "شخصی‌سازی و به‌روزرسانی امن")}; source `apps/docs/src/pages/SourceInstallationPage.tsx` lines 72–75.
-- `source-installation/6` — {text("Use the shadcn CLI", "استفاده با CLI خود shadcn")}; source `apps/docs/src/pages/SourceInstallationPage.tsx` lines 77–81.
+- `shaders/2` — {say("Playground", "زمین بازی")}; source `apps/docs/src/pages/ShadersPage.tsx` lines 337–397.
+- `shaders/3` — {say("In real places", "در جاهای واقعی")}; source `apps/docs/src/pages/ShadersPage.tsx` lines 402–525.
+- `shaders/4` — {say("Rules of use", "قاعده‌های استفاده")}; source `apps/docs/src/pages/ShadersPage.tsx` lines 527–576.
+- `shaders/5` — {say("Usage", "استفاده")}; source `apps/docs/src/pages/ShadersPage.tsx` lines 578–611.
+- `source-installation/1` — {text("Install editable source", "نصب سورس قابل‌ویرایش")}; source `apps/docs/src/pages/SourceInstallationPage.tsx` lines 32–40.
+- `source-installation/2` — {text("Choose any scope", "انتخاب هر محدوده")}; source `apps/docs/src/pages/SourceInstallationPage.tsx` lines 42–51.
+- `source-installation/3` — {text("Next.js App Router", "Next.js App Router")}; source `apps/docs/src/pages/SourceInstallationPage.tsx` lines 53–63.
+- `source-installation/4` — {text("What is copied", "چه چیزهایی کپی می‌شوند")}; source `apps/docs/src/pages/SourceInstallationPage.tsx` lines 65–71.
+- `source-installation/5` — {text("Customize and update safely", "شخصی‌سازی و به‌روزرسانی امن")}; source `apps/docs/src/pages/SourceInstallationPage.tsx` lines 73–76.
+- `source-installation/6` — {text("Use the shadcn CLI", "استفاده با CLI خود shadcn")}; source `apps/docs/src/pages/SourceInstallationPage.tsx` lines 78–82.
 - `table/1` — Live playground; source `apps/docs/src/pages/TablePage.tsx` lines 168–246.
 - `table/2` — Variants; source `apps/docs/src/pages/TablePage.tsx` lines 303–317.
 - `table/3` — Row styles; source `apps/docs/src/pages/TablePage.tsx` lines 325–339.

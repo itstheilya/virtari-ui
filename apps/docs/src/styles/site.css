@@ -203,6 +203,7 @@
 .sp-swatches i[data-on] { box-shadow: inset 0 0 0 3px var(--vds-color-white); }
 .sp-drop { display: grid; justify-items: center; gap: 8px; padding: 22px 24px; border: 1.5px dashed var(--vds-color-border-interactive); border-radius: var(--vds-radius-card); color: var(--vds-color-text-muted); }
 .sp-file { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: 12px; padding: 12px 14px; border-radius: var(--vds-radius-card); background: var(--vds-surface-bg); border: 1px solid var(--vds-surface-border, transparent); box-shadow: var(--vds-surface-shadow); color: var(--vds-color-text-muted); }
+.sp-file > svg { inline-size: var(--vds-icon-beside-sm); block-size: var(--vds-icon-beside-sm); }
 .sp-file .sp-stack { gap: 8px; }
 .sp-command { inline-size: 300px; max-inline-size: 100%; }
 .sp-command.vds-card { padding: 0; --card-padding-inline: 0px; }
@@ -239,8 +240,10 @@
 .sp-handle { justify-self: center; inline-size: 40px; block-size: 4px; border-radius: 4px; background: var(--vds-color-border-strong); }
 .sp-menu { gap: 2px; padding: 6px; inline-size: 216px; border-radius: var(--vds-radius-surface); }
 .sp-item { display: flex; align-items: center; gap: 10px; padding: 9px 12px; border-radius: max(var(--vds-radius-xs), calc(var(--vds-radius-surface) - 7px)); }
+.sp-item svg { inline-size: var(--vds-icon-beside-sm); block-size: var(--vds-icon-beside-sm); }
 .sp-item[data-active] { background: var(--vds-color-surface-hover); }
 .sp-toast { grid-template-columns: auto 1fr auto; align-items: center; padding: 10px 10px 10px 16px; }
+.sp-toast svg { inline-size: var(--vds-icon-beside-sm); block-size: var(--vds-icon-beside-sm); }
 .sp-toast strong { font-size: 14px; }
 .sp-open.sp-tip { inline-size: auto; padding: 7px 12px; border-radius: var(--vds-radius-md); border-color: transparent; background: var(--vds-color-bg-inverse); box-shadow: none; backdrop-filter: none; font-size: 13px; }
 .sp-open.sp-tip > span { color: var(--vds-color-text-inverse); }

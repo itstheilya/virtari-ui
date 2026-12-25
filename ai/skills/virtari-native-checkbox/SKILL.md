@@ -24,7 +24,7 @@ React Native package of Virtari Native (snapshot 0.1.0). It mirrors the web pack
 - PillCheckbox holds PillCheckboxItem children for filters. The check slides in without changing the pill's width, so neighbors do not move. Name the group with accessibilityLabel.
 - Name and hint come from the words in label, description, trailing and badge. Set accessibilityLabel or accessibilityHint when those are custom components whose text cannot be read, and translate requiredLabel, which is spoken in place of the asterisk.
 - A group's error is a polite live region that is there before the words arrive, for Android and the web, and a new error is announced on iOS.
-- In liquid glass a card is a sheet of glass. A chosen card lays the primary color in at 22% with its outline, and its description and badge take the text color.
+- In liquid glass a card is a sheet of glass. A chosen card lays the primary color in at 16% with its outline and its check, and its description and badge take the text color. A chosen PillCheckbox is filled with the primary color.
 
 ## Known limits and mistakes to avoid
 
@@ -39,6 +39,7 @@ Related package IDs: `native-radio-group`, `native-switch`, `native-toggle`, `na
 
 - Every color, space, size, radius, type size, shadow and spring comes from the theme (`useTheme()`). Never write a literal value.
 - Every pressable is the Virtari `Pressable`, with a role, a name and a state.
+- Never give an icon beside text a `size`: the component that holds the text sets it. Beside a heading or a line of text, use `leftSection` of `Heading` or `Text`.
 - Lay out with `start` and `end`, never `left` and `right`. Nothing may overlap or clip in right-to-left, with large text, or in a glass surface mode.
 - Search the installed source before building: a component that exists is installed with `virtari add <item>`, not rebuilt.
 - Done means typecheck, tests and the native rule check pass. The full rules and conventions are kept once, in the `virtari-react-native` skill, which is installed next to this one; [design contracts](references/design.md) links to them.

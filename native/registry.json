@@ -1194,10 +1194,11 @@
       "name": "data-table",
       "type": "registry:ui",
       "title": "Data Table",
-      "description": "Data table with sorting, search, filters, selection, paging, endless loading, resizing, cell editing, swipe actions and a card view.",
+      "description": "Data table with sorting, search, filters, selection, paging, endless loading, resizing, cell editing, swipe actions, cards, a compact list, and rows and columns that can be dragged.",
       "registryDependencies": [
         "@virtari-native/button",
         "@virtari-native/icons",
+        "@virtari-native/segmented-control",
         "@virtari-native/table",
         "@virtari-native/text",
         "@virtari-native/virtari-core",
@@ -1228,6 +1229,11 @@
           "path": "registry/virtari/data-table/DataTable.tokens.ts",
           "type": "registry:file",
           "target": "~/src/virtari/components/data-table/DataTable.tokens.ts"
+        },
+        {
+          "path": "registry/virtari/data-table/Drag.tsx",
+          "type": "registry:file",
+          "target": "~/src/virtari/components/data-table/Drag.tsx"
         },
         {
           "path": "registry/virtari/data-table/Editing.tsx",
@@ -1305,6 +1311,11 @@
           "target": "~/src/virtari/components/data-table/context.ts"
         },
         {
+          "path": "registry/virtari/data-table/drag-store.ts",
+          "type": "registry:file",
+          "target": "~/src/virtari/components/data-table/drag-store.ts"
+        },
+        {
           "path": "registry/virtari/data-table/index.ts",
           "type": "registry:file",
           "target": "~/src/virtari/components/data-table/index.ts"
@@ -1313,6 +1324,11 @@
           "path": "registry/virtari/data-table/labels.ts",
           "type": "registry:file",
           "target": "~/src/virtari/components/data-table/labels.ts"
+        },
+        {
+          "path": "registry/virtari/data-table/reorder.ts",
+          "type": "registry:file",
+          "target": "~/src/virtari/components/data-table/reorder.ts"
         },
         {
           "path": "registry/virtari/data-table/types.ts",
@@ -1588,10 +1604,12 @@
       "title": "Editor",
       "description": "A block editor made of native text inputs, with no outside dependency, that runs in Expo Go: headings, nested lists, to-dos, quotes, callouts, toggles, tables, code, images, your own blocks, marks with colors, mentions, comments, find and replace, block selection, and Markdown and HTML in and out.",
       "registryDependencies": [
+        "@virtari-native/button",
         "@virtari-native/carousel",
         "@virtari-native/code",
         "@virtari-native/editor-toolbar",
         "@virtari-native/icons",
+        "@virtari-native/input",
         "@virtari-native/tabs",
         "@virtari-native/virtari-core",
         "@virtari-native/virtari-editor-document",
@@ -1888,7 +1906,9 @@
       "title": "Editor Toolbar",
       "description": "The formatting bar that editors share: groups of tools above the keyboard or above the document, panels for blocks, colors and choices, a list of suggestions, and a link row.",
       "registryDependencies": [
+        "@virtari-native/button",
         "@virtari-native/icons",
+        "@virtari-native/input",
         "@virtari-native/tooltip",
         "@virtari-native/virtari-core",
         "@virtari-native/virtari-license",
@@ -2930,6 +2950,7 @@
         "@virtari-native/fieldset",
         "@virtari-native/flag",
         "@virtari-native/icons",
+        "@virtari-native/input",
         "@virtari-native/sheet",
         "@virtari-native/virtari-core",
         "@virtari-native/virtari-license",
@@ -3309,6 +3330,7 @@
       "registryDependencies": [
         "@virtari-native/dropdown-menu",
         "@virtari-native/icons",
+        "@virtari-native/input",
         "@virtari-native/sheet",
         "@virtari-native/virtari-core",
         "@virtari-native/virtari-license",
@@ -3516,6 +3538,62 @@
       ]
     },
     {
+      "name": "shader-fluid",
+      "type": "registry:lib",
+      "title": "Shader Fluid",
+      "description": "Simulated matter that a shader moves. It comes with the shaders that use it.",
+      "registryDependencies": [
+        "@virtari-native/shader-grid",
+        "@virtari-native/virtari-license",
+        "@virtari-native/virtari-shaders-core"
+      ],
+      "author": "Virtari",
+      "files": [
+        {
+          "path": "registry/virtari/shader-fluid/fluid.ts",
+          "type": "registry:file",
+          "target": "~/src/virtari/lib/shaders-core/matter/fluid.ts"
+        }
+      ]
+    },
+    {
+      "name": "shader-grid",
+      "type": "registry:lib",
+      "title": "Shader Grid",
+      "description": "Simulated matter that a shader moves. It comes with the shaders that use it.",
+      "registryDependencies": [
+        "@virtari-native/virtari-license",
+        "@virtari-native/virtari-shaders-core"
+      ],
+      "author": "Virtari",
+      "files": [
+        {
+          "path": "registry/virtari/shader-grid/grid.ts",
+          "type": "registry:file",
+          "target": "~/src/virtari/lib/shaders-core/matter/grid.ts"
+        }
+      ]
+    },
+    {
+      "name": "shader-water",
+      "type": "registry:lib",
+      "title": "Shader Water",
+      "description": "Simulated matter that a shader moves. It comes with the shaders that use it.",
+      "registryDependencies": [
+        "@virtari-native/shader-grid",
+        "@virtari-native/virtari-license",
+        "@virtari-native/virtari-shaders-core"
+      ],
+      "author": "Virtari",
+      "files": [
+        {
+          "path": "registry/virtari/shader-water/water.ts",
+          "type": "registry:file",
+          "target": "~/src/virtari/lib/shaders-core/matter/water.ts"
+        }
+      ]
+    },
+    {
       "name": "shader-aurora",
       "type": "registry:lib",
       "title": "Aurora Shader",
@@ -3560,6 +3638,7 @@
       "description": "The caustics shader, with the Shader component that draws it.",
       "docs": "Import { caustics } from \"./src/virtari/lib/shaders-core/shaders/caustics\" and pass it to Shader from \"./src/virtari/components/shaders\".",
       "registryDependencies": [
+        "@virtari-native/shader-water",
         "@virtari-native/shaders",
         "@virtari-native/virtari-license"
       ],
@@ -3579,6 +3658,7 @@
       "description": "The chrome shader, with the Shader component that draws it.",
       "docs": "Import { chrome } from \"./src/virtari/lib/shaders-core/shaders/chrome\" and pass it to Shader from \"./src/virtari/components/shaders\".",
       "registryDependencies": [
+        "@virtari-native/shader-water",
         "@virtari-native/shaders",
         "@virtari-native/virtari-license"
       ],
@@ -3655,6 +3735,7 @@
       "description": "The dots shader, with the Shader component that draws it.",
       "docs": "Import { dots } from \"./src/virtari/lib/shaders-core/shaders/dots\" and pass it to Shader from \"./src/virtari/components/shaders\".",
       "registryDependencies": [
+        "@virtari-native/shader-water",
         "@virtari-native/shaders",
         "@virtari-native/virtari-license"
       ],
@@ -3788,6 +3869,7 @@
       "description": "The foam shader, with the Shader component that draws it.",
       "docs": "Import { foam } from \"./src/virtari/lib/shaders-core/shaders/foam\" and pass it to Shader from \"./src/virtari/components/shaders\".",
       "registryDependencies": [
+        "@virtari-native/shader-water",
         "@virtari-native/shaders",
         "@virtari-native/virtari-license"
       ],
@@ -3940,6 +4022,7 @@
       "description": "The pins shader, with the Shader component that draws it.",
       "docs": "Import { pins } from \"./src/virtari/lib/shaders-core/shaders/pins\" and pass it to Shader from \"./src/virtari/components/shaders\".",
       "registryDependencies": [
+        "@virtari-native/shader-water",
         "@virtari-native/shaders",
         "@virtari-native/virtari-license"
       ],
@@ -4035,6 +4118,7 @@
       "description": "The ripple shader, with the Shader component that draws it.",
       "docs": "Import { ripple } from \"./src/virtari/lib/shaders-core/shaders/ripple\" and pass it to Shader from \"./src/virtari/components/shaders\".",
       "registryDependencies": [
+        "@virtari-native/shader-water",
         "@virtari-native/shaders",
         "@virtari-native/virtari-license"
       ],
@@ -4092,6 +4176,7 @@
       "description": "The stir shader, with the Shader component that draws it.",
       "docs": "Import { stir } from \"./src/virtari/lib/shaders-core/shaders/stir\" and pass it to Shader from \"./src/virtari/components/shaders\".",
       "registryDependencies": [
+        "@virtari-native/shader-fluid",
         "@virtari-native/shaders",
         "@virtari-native/virtari-license"
       ],
@@ -4992,6 +5077,11 @@
           "path": "registry/virtari/text/index.ts",
           "type": "registry:file",
           "target": "~/src/virtari/components/text/index.ts"
+        },
+        {
+          "path": "registry/virtari/text/sections.tsx",
+          "type": "registry:file",
+          "target": "~/src/virtari/components/text/sections.tsx"
         }
       ]
     },

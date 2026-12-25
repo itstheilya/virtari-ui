@@ -4,7 +4,7 @@
     --tree-item-height:    2.25rem;
     --tree-indent-size:    1.25rem;
     --tree-toggle-size:    1rem;
-    --tree-icon-size:      1.125rem;
+    --tree-icon-size:      var(--vds-icon-beside-sm, 1.25rem);
     --tree-gap:            0px;
 
     /* ─── Surface ─── */

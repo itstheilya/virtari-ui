@@ -7,7 +7,7 @@ export type ChipAppearance = "soft" | "solid" | "outline";
 /* Smaller than the buttons of the same name: a chip sits inside fields and rows, and its hit area reaches 44 by itself. */
 export const CHIP_SIZES: Record<ChipSize, { height: ControlSize; padding: keyof Theme["space"]; gap: keyof Theme["space"]; text: TextSize; icon: number; remove: number; cross: number }> = {
   sm: { height: "2xs", padding: 2.5, gap: 1, text: "xs", icon: 16, remove: 18, cross: 12 },
-  md: { height: "xs", padding: 3, gap: 1.5, text: "sm", icon: 18, remove: 20, cross: 14 },
+  md: { height: "xs", padding: 3, gap: 1.5, text: "sm", icon: 20, remove: 20, cross: 14 },
   lg: { height: "md", padding: 4, gap: 2, text: "base", icon: 22, remove: 24, cross: 16 },
 };
 

@@ -393,8 +393,8 @@ function ToolbarDropdown({
           aria-controls={controlsId}
           aria-expanded={open}
           disabled={disabled}
-          leftSection={icon ? <Icon icon={icon} size="sm" /> : undefined}
-          rightSection={<Icon icon={IconChevronDown} size="xs" />}
+          leftSection={icon ? <Icon icon={icon} /> : undefined}
+          rightSection={<Icon icon={IconChevronDown} />}
           onMouseDown={(event) => event.preventDefault()}
           onClick={(event) => {
             event.preventDefault();
@@ -504,8 +504,8 @@ function ToolbarColorMenu({
           aria-controls={controlsId}
           aria-expanded={open}
           disabled={disabled}
-          leftSection={<Icon icon={icon} size="sm" />}
-          rightSection={<Icon icon={IconChevronDown} size="xs" />}
+          leftSection={<Icon icon={icon} />}
+          rightSection={<Icon icon={IconChevronDown} />}
           onMouseDown={(event) => event.preventDefault()}
           onClick={(event) => {
             event.preventDefault();
@@ -1011,7 +1011,7 @@ export function EditorToolbar({
                   );
                 }}
               >
-                <Icon icon={IconMinus} size="md" stroke={2} />
+                <Icon icon={IconMinus} stroke={2} />
               </Button>
 
               <ToolbarSelect
@@ -1063,7 +1063,7 @@ export function EditorToolbar({
                   );
                 }}
               >
-                <Icon icon={IconPlus} size="md" stroke={2} />
+                <Icon icon={IconPlus} stroke={2} />
               </Button>
             </div>
           ) : null}
@@ -1402,7 +1402,7 @@ export function EditorToolbar({
               color="danger"
               size="sm"
               disabled={richControlsDisabled}
-              leftSection={<Icon icon={IconLinkOff} size="sm" />}
+              leftSection={<Icon icon={IconLinkOff} />}
               onMouseDown={(event) => event.preventDefault()}
               onClick={() => {
                 clearLink(editor, selectionRef.current);

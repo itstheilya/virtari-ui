@@ -25,7 +25,7 @@ export function ComponentsPage() {
           <p className="docs-lead">{say("Every one opens with a live preview, its options and its source.", "هر کدام با پیش‌نمایش زنده، گزینه‌ها و کدش باز می‌شود.")}</p>
         </div>
         <InputWrapper className="gallery-search">
-          <InputIcon><IconSearch size={18} /></InputIcon>
+          <InputIcon><IconSearch /></InputIcon>
           <Input type="search" size="lg" value={query} onChange={event => setQuery(event.target.value)} aria-label={say("Filter components", "فیلتر کامپوننت‌ها")} placeholder={say("Filter components", "فیلتر کامپوننت‌ها")} />
         </InputWrapper>
       </header>

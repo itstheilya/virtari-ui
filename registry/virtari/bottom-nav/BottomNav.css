@@ -207,7 +207,7 @@
     display: contents;
   }
 
-  .vds-bottom-nav__glyph > svg,
+  .vds-bottom-nav__glyph.vds-bottom-nav__glyph > svg,
   .vds-bottom-nav__glyph > img {
     inline-size: 100%;
     block-size: 100%;
@@ -354,7 +354,7 @@
     outline-offset: var(--fab-ring-offset);
   }
 
-  .vds-bottom-nav__fab > svg {
+  .vds-bottom-nav__fab.vds-bottom-nav__fab > svg {
     inline-size: var(--fab-icon-size);
     block-size: var(--fab-icon-size);
   }

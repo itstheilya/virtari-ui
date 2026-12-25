@@ -16,20 +16,20 @@ export function IntroductionPage() {
   const label = (en: string, persian: string) => fa ? persian : en;
   const href = (page: string) => fa ? `#/fa/${page}` : `#/${page}`;
   const principles = [
-    { icon: <IconPalette size={24}/>, title: label("Color with purpose", "رنگ هدفمند"), body: label("Gray steps create hierarchy. Primary color marks the action and the current destination.", "پله‌های خاکستری سلسله‌مراتب می‌سازند؛ رنگ اصلی، اقدام و مقصد فعال را مشخص می‌کند."), path: "colors" },
-    { icon: <IconLayout size={24}/>, title: label("A shared rhythm", "ریتم مشترک"), body: label("Space follows relationships: tight within a control, generous between groups. Components do the work.", "فاصله از رابطه می‌آید: کم درون کنترل، بیشتر میان گروه‌ها. این قواعد در کامپوننت‌ها مشترک‌اند."), path: "composition" },
-    { icon: <IconTypography size={24}/>, title: label("Every script belongs", "جا برای هر زبان"), body: label("Centered line boxes, logical spacing, and flexible controls give every script room to breathe.", "خطوط متن وسط‌چین، فاصله‌گذاری منطقی و کنترل‌های منعطف، به هر خط و زبان فضای کافی می‌دهند."), path: "typography" },
+    { icon: <IconPalette/>, title: label("Color with purpose", "رنگ هدفمند"), body: label("Gray steps create hierarchy. Primary color marks the action and the current destination.", "پله‌های خاکستری سلسله‌مراتب می‌سازند؛ رنگ اصلی، اقدام و مقصد فعال را مشخص می‌کند."), path: "colors" },
+    { icon: <IconLayout/>, title: label("A shared rhythm", "ریتم مشترک"), body: label("Space follows relationships: tight within a control, generous between groups. Components do the work.", "فاصله از رابطه می‌آید: کم درون کنترل، بیشتر میان گروه‌ها. این قواعد در کامپوننت‌ها مشترک‌اند."), path: "composition" },
+    { icon: <IconTypography/>, title: label("Every script belongs", "جا برای هر زبان"), body: label("Centered line boxes, logical spacing, and flexible controls give every script room to breathe.", "خطوط متن وسط‌چین، فاصله‌گذاری منطقی و کنترل‌های منعطف، به هر خط و زبان فضای کافی می‌دهند."), path: "typography" },
   ];
 
   return (
     <>
       <p className="docs-statement">{label("Virtari is one set of components that changes material without changing behavior. Pick a surface style, set your brand color, and every control, card and menu follows.", "ویرتاری یک مجموعه کامپوننت است که جنس سطح آن عوض می‌شود، اما رفتارش نه. سبک سطح و رنگ برند را انتخاب کنید تا همهٔ کنترل‌ها، کارت‌ها و منوها با آن هماهنگ شوند.")}</p>
-      <Cluster><Button asChild rightSection={<IconArrowRight className="docs-directional-icon" size={18}/>}><a href={href("components")}>{label("Browse components", "مرور کامپوننت‌ها")}</a></Button><Button asChild color="contrast" variant="ghost"><a href={href("colors")}>{label("Read about color", "دربارهٔ رنگ")}</a></Button></Cluster>
+      <Cluster><Button asChild rightSection={<IconArrowRight className="docs-directional-icon"/>}><a href={href("components")}>{label("Browse components", "مرور کامپوننت‌ها")}</a></Button><Button asChild color="contrast" variant="ghost"><a href={href("colors")}>{label("Read about color", "دربارهٔ رنگ")}</a></Button></Cluster>
       <Section title={label("Principles in practice", "اصول در عمل")}>
         <Grid className="docs-principles-grid" gap="md" minItemWidth="13rem">
           {principles.map(principle => <Card key={principle.path} variant="soft" className="docs-principle-card">
             <CardHeader><span className="docs-principle-icon" aria-hidden="true">{principle.icon}</span><CardTitle>{principle.title}</CardTitle><CardDescription>{principle.body}</CardDescription></CardHeader>
-            <CardContent><Button asChild size="sm" variant="ghost" rightSection={<IconArrowRight className="docs-directional-icon" size={16}/>}><a href={href(principle.path)}>{label("Explore", "مشاهده")}</a></Button></CardContent>
+            <CardContent><Button asChild size="sm" variant="ghost" rightSection={<IconArrowRight className="docs-directional-icon"/>}><a href={href(principle.path)}>{label("Explore", "مشاهده")}</a></Button></CardContent>
           </Card>)}
         </Grid>
       </Section>
@@ -79,7 +79,7 @@ export function IntroductionPage() {
       <Section title={t("quickStart.title")} description={t("quickStart.description")}>
         <VirtariCodeBlock renderer="static" language="shell" filename={label("Add editable source", "افزودن سورس قابل‌ویرایش")} code={"pnpm dlx virtari@latest init\npnpm dlx virtari@latest add button"} />
         <VirtariCodeBlock renderer="static" language="tsx" filename="App.tsx" code={'import "./virtari/styles/index.css";\nimport { Button } from "./virtari/components/button";\n\nexport function App() {\n  return <Button variant="outline">Continue</Button>;\n}'} />
-        <Button asChild variant="soft" rightSection={<IconArrowRight className="docs-directional-icon" size={16}/>}><a href={href("installation")}>{label("Read the installation guide", "مشاهدهٔ راهنمای نصب")}</a></Button>
+        <Button asChild variant="soft" rightSection={<IconArrowRight className="docs-directional-icon"/>}><a href={href("installation")}>{label("Read the installation guide", "مشاهدهٔ راهنمای نصب")}</a></Button>
       </Section>
 
       <Section title={t("architecture.title")}>
@@ -87,7 +87,7 @@ export function IntroductionPage() {
       </Section>
       <Section title={label("Who made it", "سازنده")}>
         <p className="docs-prose">{label("Ilya designed and built the whole of Virtari Design System: the components for React and React Native, the surface styles, the color system, the design file and the AI skills.", "ایلیا کل Virtari Design System را طراحی کرده و ساخته است: کامپوننت‌های ری‌اکت و ری‌اکت نیتیو، سبک‌های سطح، سیستم رنگ، فایل طراحی و اسکیل‌های هوش مصنوعی.")}</p>
-        <Cluster><Button asChild color="contrast" variant="soft" rightSection={<IconArrowRight className="docs-directional-icon" size={18}/>}><a href={MAKER_URL} rel="author">{label("Visit Ilya's site", "سایت ایلیا")}</a></Button></Cluster>
+        <Cluster><Button asChild color="contrast" variant="soft" rightSection={<IconArrowRight className="docs-directional-icon"/>}><a href={MAKER_URL} rel="author">{label("Visit Ilya's site", "سایت ایلیا")}</a></Button></Cluster>
       </Section>
     </>
   );

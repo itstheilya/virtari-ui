@@ -13,6 +13,41 @@
     text-align: var(--text-align);
   }
 
+  /* The icon takes its size from the text. */
+  .vds-text[data-size] > svg,
+  .vds-text-section.vds-text-section > svg {
+    --vds-icon-stroke: var(--vds-icon-beside-stroke, 1.75);
+    inline-size: var(--text-icon-size);
+    block-size: var(--text-icon-size);
+  }
+
+  /* Written into the text itself, it stands on the middle of the capitals and
+     leaves the line its height. */
+  .vds-text > svg {
+    display: inline-block;
+    margin-block: min(0px, calc((1lh - var(--text-icon-size)) / 2));
+    vertical-align: calc(0.36em - var(--text-icon-size) / 2);
+  }
+
+  /* With a section, the text keeps its own column and the icon stays on the
+     first line. */
+  .vds-text[data-sections] {
+    display: flex;
+    align-items: flex-start;
+    gap: var(--vds-gap-icon, var(--vds-space-2, 0.5rem));
+  }
+  span.vds-text[data-sections] { display: inline-flex; }
+  .vds-text[data-sections][data-align="center"] { justify-content: center; }
+  .vds-text[data-sections][data-align="end"] { justify-content: flex-end; }
+  .vds-text-label { min-inline-size: 0; }
+  .vds-text[data-truncate="true"] > .vds-text-label { overflow: hidden; text-overflow: ellipsis; }
+  .vds-text-section {
+    display: inline-flex;
+    flex: none;
+    align-items: center;
+    block-size: 1lh;
+  }
+
   /* Truncate — single line with ellipsis */
   .vds-text[data-truncate="true"] {
     overflow: hidden;

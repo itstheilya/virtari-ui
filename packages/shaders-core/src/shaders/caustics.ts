@@ -1,85 +1,70 @@
+import { water, wind } from "../matter/water";
 import type { ShaderDefinition } from "../types";
 
 /**
- * The net of light on the floor of clear shallow water: fine bright lines that
- * gather, split and slide. A tap sends a ring through it and the pointer bends
- * it like a lens. For a hero, a calm section band or an empty state.
+ * The net of light on the floor of clear shallow water. The surface above is
+ * worked out wave by wave and bends the light, so the lines gather, split and
+ * slide as in a pool. A finger moves the water, and its rings run through the
+ * net. For a hero, a calm section band or an empty state.
  */
 export const caustics: ShaderDefinition<"scale" | "focus" | "depth"> = {
   name: "caustics",
   kind: "field",
   resolution: 1.5,
-  uses: ["noise", "ramp"],
+  uses: ["noise", "rotate", "ramp"],
   params: {
-    scale: { default: 0.5, min: 0, max: 1 },
-    focus: { default: 0.6, min: 0, max: 1 },
+    scale: { default: 0.55, min: 0, max: 1 },
+    focus: { default: 0.55, min: 0, max: 1 },
     depth: { default: 0.5, min: 0, max: 1 },
   },
   still: 8,
   grain: 0.05,
-  input: ["pointer", "taps"],
-  source: `
-vec3 causticsRing(vec3 curve, vec2 p, vec3 tap) {
-  vec2 d = p - (tap.xy - 0.5) * u_size / min(u_size.x, u_size.y);
-  float len = max(length(d), 0.001);
-  float age = max(tap.z, 0.0);
-  float off = len - 0.42 * age - 0.03;
-  float live = step(0.0, tap.z) * smoothstep(0.0, 0.12, age) * smoothstep(2.7, 0.7, age);
-  float c = 0.8 * live * sin(off * 20.0) * exp(-off * off / 0.02) / (1.0 + 2.0 * len);
-  vec2 dir = d / len;
-  return curve + c * vec3(dir.x * dir.x, dir.x * dir.y, dir.y * dir.y);
-}
+  input: ["pointer"],
+  sim: water({ reach: 34, depth: 26, speed: 300, tension: 0.8, fade: 1.6, thick: 160, level: 0.25 }),
+  source: `${wind}
 vec4 shade(vec2 uv, vec2 p, vec2 px, float t) {
-  t *= 0.12;
-  vec2 v = p * (2.6 + 4.4 * u_param.x) + vec2(u_seed * 5.3, u_seed * 2.9);
-  vec2 q = v + 0.45 * vec2(noise(v * 0.45 + vec2(0.0, 0.2 * t)), noise(v * 0.45 + vec2(6.1, 2.3 - 0.2 * t)));
-  // The water surface as a sum of waves. Its curvature is known exactly, so the
-  // light it gathers on the floor needs no neighbors: one over the area it is squeezed into.
-  float f = 0.7 + 1.0 * u_param.y;
-  // First the place on the surface whose light lands here, in three damped steps.
-  vec2 at = q;
-  for (int j = 0; j < 3; j++) {
-    vec2 slope = vec2(0.0);
-    for (int i = 0; i < 7; i++) {
-      float n = float(i);
-      float a = n * 2.39996 + u_seed * 4.0;
-      vec2 dir = vec2(cos(a), sin(a));
-      float k = 1.7 + 0.95 * n;
-      slope += dir * (0.42 / k) * cos(dot(dir, at) * k + t * (0.8 + 0.45 * sqrt(k)) + n * 1.7);
-    }
-    at = mix(at, q - f * slope, 0.7);
-  }
-  vec3 curve = vec3(0.0);
-  float slow = 0.0;
-  for (int i = 0; i < 7; i++) {
-    float n = float(i);
-    float a = n * 2.39996 + u_seed * 4.0;
-    vec2 dir = vec2(cos(a), sin(a));
-    float k = 1.7 + 0.95 * n;
-    float s = sin(dot(dir, at) * k + t * (0.8 + 0.45 * sqrt(k)) + n * 1.7);
-    curve += 0.42 * s * vec3(dir.x * dir.x, dir.x * dir.y, dir.y * dir.y);
-    slow += s * step(n, 2.5);
-  }
-  vec2 hand = (u_pointer.xy - 0.5) * u_size / min(u_size.x, u_size.y);
-  vec2 d = (p - hand) / 0.3;
-  float lens = u_pointer.z * (0.22 + 0.2 * u_hold) * exp(-dot(d, d)) * (1.0 - 1.2 * dot(d, d));
-  curve.xz += lens;
-  curve = causticsRing(curve, p, u_tap1);
-  curve = causticsRing(curve, p, u_tap2);
-  curve = causticsRing(curve, p, u_tap3);
-  curve = causticsRing(curve, p, u_tap4);
+  float swell = 1.0;
+  float deep = 90.0 + 160.0 * u_param.y;
+  // A slow drift under the waves keeps their pattern from repeating.
+  float wide = 1.8 - 1.4 * u_param.x;
+  vec2 q = px / wide + 30.0 * vec2(noise(px / 300.0 + vec2(0.03 * t, u_seed)), noise(px / 300.0 + vec2(4.7, 0.03 * t)));
+  vec2 slope;
+  vec3 curve;
+  wind(q, t, slope, curve);
+  // The light that lands here came through the surface a little to the side.
+  wind(q - 0.6 * swell * deep * slope, t, slope, curve);
+  vec2 one = 5.0 / u_size;
+  vec3 left = sim(uv - vec2(one.x, 0.0));
+  vec3 right = sim(uv + vec2(one.x, 0.0));
+  vec3 up = sim(uv - vec2(0.0, one.y));
+  vec3 down = sim(uv + vec2(0.0, one.y));
+  vec2 g = swell * slope + rotate(0.25 * (left.yz + right.yz + up.yz + down.yz), -u_angle);
 
-  float det = (1.0 - f * curve.x) * (1.0 - f * curve.z) - f * f * curve.y * curve.y;
-  float light = 1.0 / (abs(det) + 0.13);
-  float line = 1.0 - exp(-0.2 * light);
-  float glow = 1.0 - exp(-0.05 * light);
-  // Deeper water is a little darker and stronger in color; light pools drift over it.
-  float pool = 0.5 + 0.16 * slow;
-  float base = mix(0.34, 0.7, u_param.z) + 0.16 * (pool - 0.5) + 0.1 * (uv.y - 0.5);
-  float x = mix(base - 0.5 * line * base - 0.12 * glow, base * 0.72 + 0.55 * line + 0.2 * glow, u_dark);
-  vec3 c = ramp(x);
-  c.x += mix(0.07, 0.1, u_dark) * line * line + 0.03 * glow;
-  c.yz *= 1.0 - 0.35 * line * line;
+  vec3 n = normalize(vec3(-g, 1.0));
+  // The surface is a lens for the light that reaches the floor: bright where it draws the rays together.
+  // Where the finger bends it hardest the rays would cross many times in one pixel, so there the lens gets weaker.
+  vec3 ring = 0.2 * deep * vec3(right.y - left.y, down.z - up.z, 0.5 * (right.z - left.z + down.y - up.y));
+  vec3 lens = 1.5 * swell * deep * curve + ring / (1.0 + 0.7 * length(ring));
+  float area = (1.0 + lens.x) * (1.0 + lens.y) - lens.z * lens.z;
+  float gather = clamp(1.15 / (0.35 + abs(area)) - 0.85, -0.45, 1.7);
+  vec2 seen = px + 0.12 * deep * n.xy / n.z;
+  float short1 = min(u_size.x, u_size.y);
+  float tone = mix(0.3 + 0.32 * u_param.z, 0.25 + 0.3 * u_param.z, u_dark) + 0.12 * (uv.y - 0.5) + 0.2 * noise(seen / short1 * 0.9 + vec2(u_seed * 2.1 + 3.0, 0.02 * t));
+  float way = 2.0 * u_dark - 1.0;
+  vec3 c = ramp(tone + way * 0.17 * gather);
+  c.x += 0.06 * max(gather, 0.0);
+
+  // What the surface mirrors: a soft sky, brighter ahead, more of it the flatter the look.
+  vec3 back = vec3(-2.0 * n.x * n.z, -2.0 * n.y * n.z, 2.0 * n.z * n.z - 1.0);
+  float fresnel = 0.02 + 0.98 * pow(1.0 - n.z, 1.4);
+  float sky = smoothstep(-0.7, 0.9, dot(back.xy, vec2(-0.35, -0.94)) * 1.6);
+  c.x += (mix(0.10, 0.2, u_dark) * (sky - 0.36)) * (0.35 + 2.5 * fresnel);
+  vec3 sun = normalize(vec3(-0.36, -0.52, 0.78));
+  float facing = max(dot(back, sun), 0.0);
+  float glint = 0.5 * (0.22 * pow(facing, 14.0) + 0.95 * pow(facing, 160.0));
+  glint = clamp(glint, 0.0, 1.0);
+  c.x = mix(c.x, max(c.x, 0.985), glint);
+  c.yz *= 1.0 - 0.7 * glint;
   return vec4(c, 1.0);
 }`,
 };

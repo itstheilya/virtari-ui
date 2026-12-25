@@ -51,7 +51,7 @@ export type HeadingTracking = keyof Theme["tracking"];
 Source: `native/packages/native-text/src/Heading.tsx`
 
 ```tsx
-export interface HeadingProps extends Omit<RNTextProps, "ref"> {
+export interface HeadingProps extends Omit<RNTextProps, "ref">, SectionProps {
   /** Announced heading level. Do not skip levels on a screen. */
   level?: HeadingLevel;
   /** Visual size. Follows `level` unless set. */
@@ -70,7 +70,30 @@ export interface HeadingProps extends Omit<RNTextProps, "ref"> {
 Source: `native/packages/native-text/src/Heading.tsx`
 
 ```tsx
-export function Heading({ level = 2, size, weight = "semibold", tone = "default", align, leading, tracking, truncate = false, asChild = false, style, ref, ...props }: HeadingProps);
+export function Heading({ level = 2, size, weight = "semibold", tone = "default", align, leading, tracking, truncate = false, asChild = false, leftSection, rightSection, style, ref, ...props }: HeadingProps);
+```
+
+Source: `native/packages/native-text/src/sections.tsx`
+
+```tsx
+export interface SectionProps {
+  /** An icon before the text. It takes its size from the text, so give it none. */
+  leftSection?: ReactNode;
+  /** An icon after the text. */
+  rightSection?: ReactNode;
+}
+```
+
+Source: `native/packages/native-text/src/sections.tsx`
+
+```tsx
+export function Sections({ size, lineHeight, color, align = "start", leftSection, rightSection, children }: SectionProps & {
+  size: TextSize;
+  lineHeight: number;
+  color: string;
+  align?: TextAlign;
+  children: ReactElement<{ style?: unknown }>;
+});
 ```
 
 Source: `native/packages/native-text/src/Text.tokens.ts`
@@ -130,7 +153,7 @@ export type TextTone = Tone;
 Source: `native/packages/native-text/src/Text.tsx`
 
 ```tsx
-export interface TextProps extends Omit<RNTextProps, "ref"> {
+export interface TextProps extends Omit<RNTextProps, "ref">, SectionProps {
   size?: TextSize;
   weight?: TextWeight;
   /** `inherit` takes the color of the control it sits in. */
@@ -147,13 +170,14 @@ export interface TextProps extends Omit<RNTextProps, "ref"> {
 Source: `native/packages/native-text/src/Text.tsx`
 
 ```tsx
-export function Text({ size = "3", weight, tone = "default", align, leading, truncate = false, asChild = false, style, ref, ...props }: TextProps);
+export function Text({ size = "3", weight, tone = "default", align, leading, truncate = false, asChild = false, leftSection, rightSection, style, ref, ...props }: TextProps);
 ```
 
 ## Source files
 
 - `native/packages/native-text/src/Heading.tsx`
 - `native/packages/native-text/src/index.ts`
+- `native/packages/native-text/src/sections.tsx`
 - `native/packages/native-text/src/Text.tokens.ts`
 - `native/packages/native-text/src/Text.tsx`
 - `native/packages/native-text/package.json`

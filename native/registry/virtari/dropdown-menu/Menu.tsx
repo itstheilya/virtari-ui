@@ -4,10 +4,10 @@ import IconCheck from "@tabler/icons-react-native/IconCheck";
 import { Platform, ScrollView, StyleSheet, View, type Role, type StyleProp, type ViewProps, type ViewStyle } from "react-native";
 import { GestureDetector } from "react-native-gesture-handler";
 import Animated, { useAnimatedReaction, useAnimatedStyle, useDerivedValue, useSharedValue, withTiming, type SharedValue } from "react-native-reanimated";
-import { ContentStyleContext, Surface, controlText, useDirection, usePortalOrigin, useReducedMotion, useTheme } from "../../lib/core";
+import { ContentStyleContext, Surface, controlText, useDirection, useGlassMode, usePortalOrigin, useReducedMotion, useTheme } from "../../lib/core";
 import { Overlay, Pressable, useAnchor, usePresence, type AnchorOptions, type PressableProps } from "../../lib/primitives";
 import { Icon, type IconComponent } from "../icons";
-import { composeHandlers, fadeTo, mergeRefs, springTo, useEvent, type ViewRef } from "../../lib/utils";
+import { composeHandlers, fadeTo, glassInk, mergeRefs, springTo, useEvent, type ViewRef } from "../../lib/utils";
 import { MENU_ENTER, MENU_EXIT, MENU_LEAVE, menuMetrics } from "./DropdownMenu.tokens";
 import { MenuTrackContext, useMenuSlide, useMenuTrackContext, type MenuTrack } from "./track";
 
@@ -123,6 +123,8 @@ export interface MenuRowProps extends Omit<PressableProps, "children" | "style" 
   onDwell?: () => void;
   disabled?: boolean;
   danger?: boolean;
+  /** The row is the choice that was made. A glass mode gives its words the primary color, next to the check. */
+  chosen?: boolean;
   /** At the end: a check, a chevron or a hint. */
   end?: ReactNode;
   style?: StyleProp<ViewStyle>;
@@ -130,7 +132,7 @@ export interface MenuRowProps extends Omit<PressableProps, "children" | "style" 
 }
 
 /** One pressable row. Its background is the panel's highlight, so it never paints its own. */
-export function MenuRow({ onChoose, onDwell, disabled = false, danger = false, end, style, children, onPressIn, onPressOut, onHoverIn, onHoverOut, ref, ...props }: MenuRowProps) {
+export function MenuRow({ onChoose, onDwell, disabled = false, danger = false, chosen = false, end, style, children, onPressIn, onPressOut, onHoverIn, onHoverOut, ref, ...props }: MenuRowProps) {
   const theme = useTheme();
   const metrics = menuMetrics(theme);
   const track = useMenuTrackContext();
@@ -156,8 +158,10 @@ export function MenuRow({ onChoose, onDwell, disabled = false, danger = false, e
     const place = Math.min(0.6, (at.value / Math.max(1, shared.height.value)) * 0.6);
     return { opacity: Math.min(1, Math.max(0, (shared.reveal.value - place) / 0.4)) };
   });
-  const ink = danger ? theme.color.dangerText : theme.color.text;
+  const glass = useGlassMode();
+  const ink = danger ? theme.color.dangerText : chosen && glass ? glassInk(theme.color.primaryText, theme.isDark) : theme.color.text;
   const content = useMemo(() => ({ color: ink, iconSize: metrics.icon, text: theme.type("base", "normal", "snug") }), [ink, theme, metrics.icon]);
+  const label = useMemo(() => ({ ...content, ownsIcons: true }), [content]);
 
   return (
     <Animated.View style={enter}>
@@ -181,7 +185,7 @@ export function MenuRow({ onChoose, onDwell, disabled = false, danger = false, e
         ]}
       >
         <ContentStyleContext.Provider value={content}>
-          <View style={[styles.label, { gap: metrics.gap }]}>{controlText(children, { style: styles.text })}</View>
+          <ContentStyleContext.Provider value={label}><View style={[styles.label, { gap: metrics.gap }]}>{controlText(children, { style: styles.text })}</View></ContentStyleContext.Provider>
           {end}
         </ContentStyleContext.Provider>
       </Pressable>

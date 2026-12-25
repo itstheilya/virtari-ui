@@ -1,4 +1,5 @@
 import { cn } from "@virtari-packages/utils";
+import { IconChevronDown } from "@virtari-packages/react-icons";
 import { Flag, type CountryCode } from "@virtari-packages/react-flag/dynamic";
 import {
   Combobox,
@@ -295,21 +296,7 @@ function CountryTrigger({
               <span key={`dial-${country}`} className="vds-phone-input-dial" data-landing={shown.landing || undefined}>
                 <bdi dir="ltr">{entry?.dialCode}</bdi>
               </span>
-              <svg
-                className="vds-phone-input-caret"
-                viewBox="0 0 12 12"
-                aria-hidden="true"
-                focusable="false"
-              >
-                <path
-                  d="M3 4.5 6 7.5 9 4.5"
-                  fill="none"
-                  stroke="currentColor"
-                  strokeWidth="1.5"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                />
-              </svg>
+              <IconChevronDown className="vds-phone-input-caret" stroke={2.5} aria-hidden focusable={false} />
             </>
           )}
       </button>

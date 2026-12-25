@@ -163,6 +163,17 @@
     color: inherit;
   }
 
+  /* An icon in the title takes its size from the title. */
+  .vds-card-title.vds-card-title > svg {
+    --vds-icon-stroke: var(--vds-icon-beside-stroke, 1.75);
+    display: inline-block;
+    inline-size: var(--card-title-icon-size);
+    block-size: var(--card-title-icon-size);
+    margin-block: min(0px, calc((1lh - var(--card-title-icon-size)) / 2));
+    margin-inline-end: 0.25em;
+    vertical-align: calc(0.36em - var(--card-title-icon-size) / 2);
+  }
+
   .vds-card-description {
     margin: 0;
     font-size: var(--card-description-font-size);

@@ -1,0 +1,267 @@
+{
+  "apps/docs/src/components/Layout.tsx": {
+    "button": [1, "An entry of the page contents, which hangs on one line and looks like the links beside it."]
+  },
+  "apps/docs/src/components/SettingsButton.tsx": {
+    "svg": [1, "Its path is animated, which an icon from the set can not do."]
+  },
+  "apps/docs/src/components/SettingsDrawer.tsx": {
+    "svg": [2, "A drawing, not an icon."]
+  },
+  "apps/docs/src/components/branding/Logo.tsx": {
+    "svg": [1, "A drawing, not an icon."]
+  },
+  "apps/docs/src/components/branding/SiteLogo.tsx": {
+    "svg": [1, "A drawing, not an icon."]
+  },
+  "apps/docs/src/components/branding/VirtariLogoLoader.tsx": {
+    "svg": [1, "A drawing, not an icon."]
+  },
+  "apps/docs/src/pages/DataTableUsersPage.tsx": {
+    "button": [1, "The whole name of a person, with the picture and the address, which opens the quick edit."]
+  },
+  "apps/docs/src/pages/IconsPage.tsx": {
+    "button": [1, "A tile of the icon gallery. Thousands are drawn in a virtual grid."]
+  },
+  "apps/docs/src/pages/ScrollAreaPage.tsx": {
+    "button": [1, "A sample tile that shows that a press still works while the area is dragged."]
+  },
+  "apps/docs/src/site/Liquid.tsx": {
+    "button": [1, "The moving glass panels of the home page, drawn by their own engine."],
+    "svg": [1, "A drawing, not an icon."]
+  },
+  "apps/docs/src/site/StageApp.tsx": {
+    "svg": [1, "A drawing, not an icon."]
+  },
+  "native/packages/native-code/src/CodeEditor.tsx": {
+    "TextInput": [1, "Lies exactly over the colored code, letter on letter, without a frame."]
+  },
+  "native/packages/native-color-picker/src/ColorFields.tsx": {
+    "TextInput": [1, "Several narrow values that share one frame, centered, with their own parsing."]
+  },
+  "native/packages/native-data-table/src/Field.tsx": {
+    "TextInput": [1, "The field of a cell or a filter, inside the shared field frame."]
+  },
+  "native/packages/native-date-picker/src/Segments.tsx": {
+    "TextInput": [1, "One segment of a date, two digits wide, inside the frame of the field."]
+  },
+  "native/packages/native-editor/src/BlockInput.tsx": {
+    "TextInput": [2, "The text of the document itself, without a frame."]
+  },
+  "native/packages/native-editor/src/ExtraBlock.tsx": {
+    "TextInput": [1, "The text of the document itself, without a frame."]
+  },
+  "native/packages/native-editor/src/ImageBlock.tsx": {
+    "TextInput": [1, "The caption in the document itself, without a frame."]
+  },
+  "native/packages/native-input/src/Input.tsx": {
+    "TextInput": [1, "The component itself: this is the one place that renders the element."]
+  },
+  "native/packages/native-number-input/src/NumberInput.tsx": {
+    "TextInput": [1, "The component itself: this is the one place that renders the element."],
+    "Pressable": [1, "Gives focus to the input from anywhere on its frame. It has no look."]
+  },
+  "native/packages/native-otp-input/src/OtpInput.tsx": {
+    "TextInput": [1, "One hidden input behind all cells, so that codes from messages can be filled in."]
+  },
+  "native/packages/native-phone-input/src/PhoneInput.tsx": {
+    "TextInput": [1, "The number beside the country button, inside the frame they share."]
+  },
+  "native/packages/native-primitives/src/Overlay.tsx": {
+    "Pressable": [1, "The backdrop that closes an overlay. It has no look."]
+  },
+  "native/packages/native-tag-input/src/TagInput.tsx": {
+    "Pressable": [1, "Gives focus to the input from anywhere on its frame. It has no look."],
+    "TextInput": [1, "The text at the end of the tags. The frame of the field is around all of them."]
+  },
+  "packages/primitives/src/switch/switch.tsx": {
+    "input": [1, "Carries the value to a form and is never shown."]
+  },
+  "packages/react-alert/src/Alert.tsx": {
+    "svg": [1, "A single glyph drawn in place, so that this small component does not install the icon package."]
+  },
+  "packages/react-badge/src/Badge.tsx": {
+    "button": [1, "Button would add 65 KB of source to an install of this small component, so it keeps its own button."],
+    "svg": [1, "A single glyph drawn in place, so that this small component does not install the icon package."]
+  },
+  "packages/react-bottom-nav/src/BottomNavItem.tsx": {
+    "button": [1, "The navigation item itself, a link or a button with an icon over its label."]
+  },
+  "packages/react-breadcrumb/src/Breadcrumb.tsx": {
+    "button": [1, "Button would add 65 KB of source to an install of this small component, so it keeps its own button."]
+  },
+  "packages/react-button/src/Button.tsx": {
+    "svg": [1, "Its path is animated, which an icon from the set can not do."],
+    "button": [1, "The component itself: this is the one place that renders the element."]
+  },
+  "packages/react-charts/src/ChartFrame.tsx": {
+    "button": [1, "A legend entry that shows or hides its series, laid out as text of the legend."],
+    "table": [1, "The numbers of the chart as plain text. It has no sizes, sorting or selection, which is all that Table adds."]
+  },
+  "packages/react-charts/src/FunnelChart.tsx": {
+    "svg": [1, "A drawing, not an icon."],
+    "button": [1, "A part of the drawing that can be pressed, laid out by the chart."]
+  },
+  "packages/react-charts/src/GaugeChart.tsx": {
+    "svg": [1, "A drawing, not an icon."]
+  },
+  "packages/react-charts/src/RankChart.tsx": {
+    "button": [1, "A part of the drawing that can be pressed, laid out by the chart."]
+  },
+  "packages/react-chip/src/Chip.tsx": {
+    "svg": [1, "A single glyph drawn in place, so that this small component does not install the icon package."]
+  },
+  "packages/react-color-picker/src/ColorPicker.tsx": {
+    "button": [4, "Picks a color by position or swatch: the button is the color itself."]
+  },
+  "packages/react-color-ring/src/ColorRing.tsx": {
+    "svg": [1, "A drawing, not an icon."],
+    "input": [1, "The native range that gives the ring its keyboard and screen reader behavior."]
+  },
+  "packages/react-copy-button/src/CopyButton.tsx": {
+    "button": [1, "Button would add 65 KB of source to an install of this small component, so it keeps its own button."]
+  },
+  "packages/react-data-table/src/DataTable.tsx": {
+    "table": [1, "The table itself: its columns are pinned, resized and drawn a window at a time."],
+    "button": [1, "The name of a column, which sorts it and takes the type of the header."]
+  },
+  "packages/react-date-picker/src/Calendar.tsx": {
+    "table": [1, "The grid of days, with the roles and keys of a calendar and not of a data table."]
+  },
+  "packages/react-date-picker/src/DateField.tsx": {
+    "input": [1, "Carries the value to a form and is never shown."]
+  },
+  "packages/react-date-picker/src/DatePicker.tsx": {
+    "button": [1, "The whole field is the button, and it wears the frame of a field."],
+    "input": [1, "Carries the value to a form and is never shown."]
+  },
+  "packages/react-date-picker/src/DateRangePicker.tsx": {
+    "button": [1, "The whole field is the button, and it wears the frame of a field."],
+    "input": [2, "Carries the value to a form and is never shown."]
+  },
+  "packages/react-date-picker/src/TimeField.tsx": {
+    "button": [1, "An action inside the frame of the field, which has to fit its height and corner. Button has no size for it."],
+    "input": [1, "Carries the value to a form and is never shown."]
+  },
+  "packages/react-date-picker/src/Wheel.tsx": {
+    "button": [1, "An option in a list that moves focus by itself, not a button of its own."]
+  },
+  "packages/react-dialog/src/Dialog.tsx": {
+    "button": [1, "Button would add 65 KB of source to an install of this small component, so it keeps its own button."]
+  },
+  "packages/react-dropdown-menu/src/DropdownMenu.tsx": {
+    "svg": [1, "The arrow of a submenu, drawn in place. The icon package would add 5 KB of source for one glyph."]
+  },
+  "packages/react-editor/src/EditorDropdown.tsx": {
+    "button": [1, "A row of the toolbar menu, which must not take the selection away from the document."]
+  },
+  "packages/react-editor/src/EditorSlashMenu.tsx": {
+    "button": [1, "An option in a list that moves focus by itself, not a button of its own."]
+  },
+  "packages/react-editor/src/EditorSolidColorPicker.tsx": {
+    "button": [1, "Picks a color by position or swatch: the button is the color itself."]
+  },
+  "packages/react-editor/src/nodes/EditorBlockView.tsx": {
+    "button": [3, "Part of the document that is being written: a contents row, a slide dot, a text that opens its form."]
+  },
+  "packages/react-error-page/src/ErrorPage.tsx": {
+    "details": [1, "Has to open on a page where scripts have crashed, which only the native element does."],
+    "svg": [1, "A single glyph drawn in place, so that this small component does not install the icon package."]
+  },
+  "packages/react-error-page/src/ErrorPageArt.tsx": {
+    "svg": [1, "A drawing, not an icon."]
+  },
+  "packages/react-file-upload/src/FileUpload.tsx": {
+    "input": [2, "The native file input behind the drop area, never shown itself."],
+    "button": [1, "Button would add 65 KB of source to an install of this small component, so it keeps its own button."]
+  },
+  "packages/react-flag/src/defineFlag.tsx": {
+    "svg": [1, "A drawing, not an icon."]
+  },
+  "packages/react-input/src/Input.tsx": {
+    "input": [1, "The component itself: this is the one place that renders the element."]
+  },
+  "packages/react-input/src/InputField.tsx": {
+    "button": [2, "An action inside the frame of the field, which has to fit its height and corner. Button has no size for it."]
+  },
+  "packages/react-input/src/PasswordInput.tsx": {
+    "button": [1, "An action inside the frame of the field, which has to fit its height and corner. Button has no size for it."]
+  },
+  "packages/react-kbd/src/Kbd.tsx": {
+    "kbd": [1, "The component itself: this is the one place that renders the element."]
+  },
+  "packages/react-language-picker/src/LanguageMark.tsx": {
+    "svg": [1, "A drawing, not an icon."]
+  },
+  "packages/react-language-picker/src/LanguagePicker.tsx": {
+    "button": [2, "The trigger that wears the frame of a field, and an option in the list of languages."]
+  },
+  "packages/react-nav/src/NavItem.tsx": {
+    "kbd": [1, "Quiet text without a key box. Kbd would add 13 KB of source (the hotkey helpers) to the install of Nav."],
+    "svg": [1, "A single glyph drawn in place, so that this small component does not install the icon package."]
+  },
+  "packages/react-nav/src/NavList.tsx": {
+    "hr": [1, "One line of one pixel whose public ref is an hr element."]
+  },
+  "packages/react-number-input/src/NumberInput.tsx": {
+    "input": [1, "The component itself: this is the one place that renders the element."],
+    "button": [1, "An action inside the frame of the field, which has to fit its height and corner. Button has no size for it."]
+  },
+  "packages/react-otp-input/src/OtpInput.tsx": {
+    "input": [1, "One cell for one character, with paste and focus shared by all cells."]
+  },
+  "packages/react-pagination/src/Pagination.tsx": {
+    "button": [3, "Button would add 65 KB of source to an install of this small component, so it keeps its own button."]
+  },
+  "packages/react-phone-input/src/PhoneInputCountrySelect.tsx": {
+    "button": [1, "An action inside the frame of the field, which has to fit its height and corner. Button has no size for it."]
+  },
+  "packages/react-scroll-area/src/ScrollArea.tsx": {
+    "button": [1, "Button would add 65 KB of source to an install of this small component, so it keeps its own button."],
+    "svg": [1, "A single glyph drawn in place, so that this small component does not install the icon package."]
+  },
+  "packages/react-scroll-area/src/ScrollAreaArrow.tsx": {
+    "button": [1, "Button would add 65 KB of source to an install of this small component, so it keeps its own button."],
+    "svg": [1, "A single glyph drawn in place, so that this small component does not install the icon package."]
+  },
+  "packages/react-select/src/Combobox.tsx": {
+    "button": [1, "An action inside the frame of the field, which has to fit its height and corner. Button has no size for it."],
+    "input": [1, "The search row of the open list. It has no frame, because the list around it is the frame."]
+  },
+  "packages/react-select/src/Select.tsx": {
+    "button": [1, "An action inside the frame of the field, which has to fit its height and corner. Button has no size for it."]
+  },
+  "packages/react-sidebar/src/SidebarTrigger.tsx": {
+    "svg": [1, "A single glyph drawn in place, so that this small component does not install the icon package."],
+    "button": [1, "Button would add 65 KB of source to an install of this small component, so it keeps its own button."]
+  },
+  "packages/react-stepper/src/Stepper.tsx": {
+    "svg": [2, "A single glyph drawn in place, so that this small component does not install the icon package."]
+  },
+  "packages/react-table/src/Table.tsx": {
+    "table": [1, "The component itself: this is the one place that renders the element."],
+    "svg": [1, "A single glyph drawn in place, so that this small component does not install the icon package."]
+  },
+  "packages/react-tag-input/src/TagInput.tsx": {
+    "input": [1, "The text at the end of the tags. The frame of the field is around all of them."]
+  },
+  "packages/react-textarea/src/Textarea.tsx": {
+    "textarea": [1, "The component itself: this is the one place that renders the element."]
+  },
+  "packages/react-theme-switch/src/ThemeSwitch.tsx": {
+    "button": [1, "The component itself: this is the one place that renders the element."]
+  },
+  "packages/react-theme-switch/src/liquid.tsx": {
+    "svg": [1, "A drawing, not an icon."]
+  },
+  "packages/react-theme-switch/src/looks.tsx": {
+    "svg": [3, "Its path is animated, which an icon from the set can not do."]
+  },
+  "packages/react-toast/src/ToastItem.tsx": {
+    "button": [1, "Button would add 65 KB of source to an install of this small component, so it keeps its own button."],
+    "svg": [1, "The ring that empties while the toast waits. A drawing, not an icon."]
+  },
+  "packages/react-tree-view/src/TreeView.tsx": {
+    "svg": [1, "A single glyph drawn in place, so that this small component does not install the icon package."]
+  }
+}

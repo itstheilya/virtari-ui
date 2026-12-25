@@ -580,6 +580,17 @@
     color: var(--drawer-title-color);
   }
 
+  /* An icon in the title takes its size from the title. */
+  .vds-drawer-title.vds-drawer-title > svg {
+    --vds-icon-stroke: var(--vds-icon-beside-stroke, 1.75);
+    display: inline-block;
+    inline-size: var(--drawer-title-icon-size);
+    block-size: var(--drawer-title-icon-size);
+    margin-block: min(0px, calc((1lh - var(--drawer-title-icon-size)) / 2));
+    margin-inline-end: 0.25em;
+    vertical-align: calc(0.36em - var(--drawer-title-icon-size) / 2);
+  }
+
   .vds-drawer-description {
     margin-block-start: var(--drawer-label-gap);
     padding-inline: var(--drawer-padding-inline);

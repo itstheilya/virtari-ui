@@ -34,7 +34,7 @@ import {
 } from "@virtari-packages/react-header";
 import { Avatar } from "@virtari-packages/react-avatar";
 import { Button } from "@virtari-packages/react-button";
-import { Input } from "@virtari-packages/react-input";
+import { InputField } from "@virtari-packages/react-input";
 import {
   IconLayoutDashboard,
   IconFolder,
@@ -310,30 +310,16 @@ function NavSearch({
   const { collapsed = false } = useSidebarOptional() ?? {};
   if (collapsed) return null;
   return (
-    <div style={{ position: "relative", marginBlockEnd: "var(--vds-space-2)" }}>
-      <IconSearch
-        size={14}
-        stroke={1.75}
-        aria-hidden="true"
-        style={{
-          position: "absolute",
-          insetInlineStart: "var(--vds-space-2-5)",
-          insetBlockStart: "50%",
-          transform: "translateY(-50%)",
-          color: "var(--vds-color-text-muted)",
-          pointerEvents: "none",
-        }}
-      />
-      <Input
-        inputSize="sm"
-        type="search"
-        placeholder="Search…"
-        value={value}
-        onChange={(e) => onChange(e.target.value)}
-        aria-label="Filter navigation"
-        style={{ paddingInlineStart: "var(--vds-space-7, 1.75rem)" }}
-      />
-    </div>
+    <InputField
+      size="sm"
+      type="search"
+      placeholder="Search…"
+      value={value}
+      onChange={(e) => onChange(e.target.value)}
+      aria-label="Filter navigation"
+      leftSection={<IconSearch aria-hidden="true" />}
+      style={{ marginBlockEnd: "var(--vds-space-2)" }}
+    />
   );
 }
 
@@ -467,7 +453,7 @@ function NavTree() {
     <Nav collapsed={collapsed} currentPath={path} aria-label="Primary">
       <NavList>
         <NavItem href="/dashboard"
-          icon={<IconLayoutDashboard size={18} />}
+          icon={<IconLayoutDashboard />}
           label="Dashboard" />
       </NavList>
     </Nav>
@@ -887,7 +873,7 @@ function ExternalTriggerDemo() {
                   variant="ghost"
                   onClick={() => setCollapsed((c) => !c)}
                   aria-label={collapsed ? "Expand sidebar" : "Collapse sidebar"}
-                  leftSection={<IconMenu2 size={16} stroke={1.75} />}
+                  leftSection={<IconMenu2 stroke={1.75} />}
                 >
                   Toggle
                 </Button>

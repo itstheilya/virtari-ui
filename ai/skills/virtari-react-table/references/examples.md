@@ -4,6 +4,30 @@
 
 All documentation sections importing this package (some demonstrate another package):
 
+- `alert-dialog/1` — Overview; source `apps/docs/src/pages/AlertDialogPage.tsx` lines 69–90.
+- `alert-dialog/2` — Basic; source `apps/docs/src/pages/AlertDialogPage.tsx` lines 98–126.
+- `alert-dialog/3` — Sizes; source `apps/docs/src/pages/AlertDialogPage.tsx` lines 134–160.
+- `alert-dialog/4` — Animations; source `apps/docs/src/pages/AlertDialogPage.tsx` lines 169–209.
+- `alert-dialog/5` — Backdrops; source `apps/docs/src/pages/AlertDialogPage.tsx` lines 217–244.
+- `alert-dialog/6` — Intents; source `apps/docs/src/pages/AlertDialogPage.tsx` lines 252–295.
+- `alert-dialog/7` — Long content; source `apps/docs/src/pages/AlertDialogPage.tsx` lines 303–339.
+- `alert-dialog/8` — Dialog vs AlertDialog; source `apps/docs/src/pages/AlertDialogPage.tsx` lines 347–391.
+- `alert-dialog/9` — Usage; source `apps/docs/src/pages/AlertDialogPage.tsx` lines 399–428.
+- `badge/1` — Live playground; source `apps/docs/src/pages/BadgePage.tsx` lines 217–309.
+- `badge/2` — Variants; source `apps/docs/src/pages/BadgePage.tsx` lines 315–335.
+- `badge/3` — Colors; source `apps/docs/src/pages/BadgePage.tsx` lines 341–363.
+- `badge/4` — Color × Variant matrix; source `apps/docs/src/pages/BadgePage.tsx` lines 369–393.
+- `badge/5` — Sizes; source `apps/docs/src/pages/BadgePage.tsx` lines 399–442.
+- `badge/6` — Shape; source `apps/docs/src/pages/BadgePage.tsx` lines 448–462.
+- `badge/7` — Status dot; source `apps/docs/src/pages/BadgePage.tsx` lines 468–494.
+- `badge/8` — Icons — leading and trailing; source `apps/docs/src/pages/BadgePage.tsx` lines 500–520.
+- `badge/9` — Removable chips; source `apps/docs/src/pages/BadgePage.tsx` lines 530–558.
+- `badge/10` — Interactive; source `apps/docs/src/pages/BadgePage.tsx` lines 564–579.
+- `badge/11` — Polymorphic via asChild; source `apps/docs/src/pages/BadgePage.tsx` lines 585–609.
+- `badge/12` — Long labels and RTL; source `apps/docs/src/pages/BadgePage.tsx` lines 614–619.
+- `badge/13` — Composition patterns; source `apps/docs/src/pages/BadgePage.tsx` lines 624–657.
+- `badge/14` — API reference; source `apps/docs/src/pages/BadgePage.tsx` lines 663–683.
+- `badge/15` — Accessibility; source `apps/docs/src/pages/BadgePage.tsx` lines 689–718.
 - `button/1` — Live playground; source `apps/docs/src/pages/ButtonPage.tsx` lines 214–316.
 - `button/2` — Variants; source `apps/docs/src/pages/ButtonPage.tsx` lines 322–354.
 - `button/3` — Colors; source `apps/docs/src/pages/ButtonPage.tsx` lines 360–380.
@@ -19,11 +43,25 @@ All documentation sections importing this package (some demonstrate another pack
 - `button/13` — Polymorphic via asChild; source `apps/docs/src/pages/ButtonPage.tsx` lines 760–790.
 - `button/14` — API reference; source `apps/docs/src/pages/ButtonPage.tsx` lines 796–821.
 - `button/15` — Accessibility; source `apps/docs/src/pages/ButtonPage.tsx` lines 827–856.
+- `empty-state/1` — Default; source `apps/docs/src/pages/EmptyStatePage.tsx` lines 22–36.
+- `empty-state/2` — Sizes; source `apps/docs/src/pages/EmptyStatePage.tsx` lines 38–48.
+- `empty-state/3` — Horizontal; source `apps/docs/src/pages/EmptyStatePage.tsx` lines 50–58.
+- `empty-state/4` — Without icon; source `apps/docs/src/pages/EmptyStatePage.tsx` lines 60–70.
+- `empty-state/5` — Usage; source `apps/docs/src/pages/EmptyStatePage.tsx` lines 72–93.
+- `empty-state/6` — Props; source `apps/docs/src/pages/EmptyStatePage.tsx` lines 95–117.
 - `shaders/1` — {say("All shaders", "همهٔ شیدرها")}; source `apps/docs/src/pages/ShadersPage.tsx` lines 303–334.
-- `shaders/2` — {say("Playground", "زمین بازی")}; source `apps/docs/src/pages/ShadersPage.tsx` lines 337–400.
-- `shaders/3` — {say("In real places", "در جاهای واقعی")}; source `apps/docs/src/pages/ShadersPage.tsx` lines 405–528.
-- `shaders/4` — {say("Rules of use", "قاعده‌های استفاده")}; source `apps/docs/src/pages/ShadersPage.tsx` lines 530–579.
-- `shaders/5` — {say("Usage", "استفاده")}; source `apps/docs/src/pages/ShadersPage.tsx` lines 581–614.
+- `shaders/2` — {say("Playground", "زمین بازی")}; source `apps/docs/src/pages/ShadersPage.tsx` lines 337–397.
+- `shaders/3` — {say("In real places", "در جاهای واقعی")}; source `apps/docs/src/pages/ShadersPage.tsx` lines 402–525.
+- `shaders/4` — {say("Rules of use", "قاعده‌های استفاده")}; source `apps/docs/src/pages/ShadersPage.tsx` lines 527–576.
+- `shaders/5` — {say("Usage", "استفاده")}; source `apps/docs/src/pages/ShadersPage.tsx` lines 578–611.
+- `spinner/1` — Variants; source `apps/docs/src/pages/SpinnerPage.tsx` lines 32–69.
+- `spinner/2` — Sizes; source `apps/docs/src/pages/SpinnerPage.tsx` lines 72–91.
+- `spinner/3` — Colors; source `apps/docs/src/pages/SpinnerPage.tsx` lines 94–144.
+- `spinner/4` — Speed; source `apps/docs/src/pages/SpinnerPage.tsx` lines 147–173.
+- `spinner/5` — Inline; source `apps/docs/src/pages/SpinnerPage.tsx` lines 176–191.
+- `spinner/6` — Variant × Size matrix; source `apps/docs/src/pages/SpinnerPage.tsx` lines 194–226.
+- `spinner/7` — Usage; source `apps/docs/src/pages/SpinnerPage.tsx` lines 229–257.
+- `spinner/8` — Token overrides; source `apps/docs/src/pages/SpinnerPage.tsx` lines 260–269.
 - `table/1` — Live playground; source `apps/docs/src/pages/TablePage.tsx` lines 168–246.
 - `table/2` — Variants; source `apps/docs/src/pages/TablePage.tsx` lines 303–317.
 - `table/3` — Row styles; source `apps/docs/src/pages/TablePage.tsx` lines 325–339.

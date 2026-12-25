@@ -25,6 +25,7 @@ React Native package of Virtari Native (snapshot 0.1.0). It mirrors the web pack
 - In a rail the label and badge are still read out, a badge shows as a dot, and submenus open beside the icon with the label as heading.
 - NavMega shows as many of its columns as fit, usually two on a phone.
 - The underline, reveal, dot and tab variants mark the current item with a line or dot and are made for horizontal navigation.
+- With liquidGlass or crystalGlass the current page is filled with the primary color in the ghost, filled and pill variants, because a tint is too faint beside glass.
 
 ## Known limits and mistakes to avoid
 
@@ -42,6 +43,7 @@ Related package IDs: `native-sidebar`, `native-header`, `native-tabs`, `native-b
 
 - Every color, space, size, radius, type size, shadow and spring comes from the theme (`useTheme()`). Never write a literal value.
 - Every pressable is the Virtari `Pressable`, with a role, a name and a state.
+- Never give an icon beside text a `size`: the component that holds the text sets it. Beside a heading or a line of text, use `leftSection` of `Heading` or `Text`.
 - Lay out with `start` and `end`, never `left` and `right`. Nothing may overlap or clip in right-to-left, with large text, or in a glass surface mode.
 - Search the installed source before building: a component that exists is installed with `virtari add <item>`, not rebuilt.
 - Done means typecheck, tests and the native rule check pass. The full rules and conventions are kept once, in the `virtari-react-native` skill, which is installed next to this one; [design contracts](references/design.md) links to them.

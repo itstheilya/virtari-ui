@@ -4,21 +4,22 @@
 
 All documentation sections importing this package (some demonstrate another package):
 
-- `badge/1` — Live playground; source `apps/docs/src/pages/BadgePage.tsx` lines 232–324.
-- `badge/2` — Variants; source `apps/docs/src/pages/BadgePage.tsx` lines 330–350.
-- `badge/3` — Colors; source `apps/docs/src/pages/BadgePage.tsx` lines 356–378.
-- `badge/4` — Color × Variant matrix; source `apps/docs/src/pages/BadgePage.tsx` lines 384–422.
-- `badge/5` — Sizes; source `apps/docs/src/pages/BadgePage.tsx` lines 428–485.
-- `badge/6` — Shape; source `apps/docs/src/pages/BadgePage.tsx` lines 491–505.
-- `badge/7` — Status dot; source `apps/docs/src/pages/BadgePage.tsx` lines 511–537.
-- `badge/8` — Icons — leading and trailing; source `apps/docs/src/pages/BadgePage.tsx` lines 543–563.
-- `badge/9` — Removable chips; source `apps/docs/src/pages/BadgePage.tsx` lines 573–601.
-- `badge/10` — Interactive; source `apps/docs/src/pages/BadgePage.tsx` lines 607–622.
-- `badge/11` — Polymorphic via asChild; source `apps/docs/src/pages/BadgePage.tsx` lines 628–652.
-- `badge/12` — Long labels and RTL; source `apps/docs/src/pages/BadgePage.tsx` lines 657–662.
-- `badge/13` — Composition patterns; source `apps/docs/src/pages/BadgePage.tsx` lines 667–700.
-- `badge/14` — API reference; source `apps/docs/src/pages/BadgePage.tsx` lines 706–726.
-- `badge/15` — Accessibility; source `apps/docs/src/pages/BadgePage.tsx` lines 732–761.
+- `_data-table-tasks/page` — _data-table-tasks page; source `apps/docs/src/pages/_data-table-tasks.tsx` lines 1–256.
+- `badge/1` — Live playground; source `apps/docs/src/pages/BadgePage.tsx` lines 217–309.
+- `badge/2` — Variants; source `apps/docs/src/pages/BadgePage.tsx` lines 315–335.
+- `badge/3` — Colors; source `apps/docs/src/pages/BadgePage.tsx` lines 341–363.
+- `badge/4` — Color × Variant matrix; source `apps/docs/src/pages/BadgePage.tsx` lines 369–393.
+- `badge/5` — Sizes; source `apps/docs/src/pages/BadgePage.tsx` lines 399–442.
+- `badge/6` — Shape; source `apps/docs/src/pages/BadgePage.tsx` lines 448–462.
+- `badge/7` — Status dot; source `apps/docs/src/pages/BadgePage.tsx` lines 468–494.
+- `badge/8` — Icons — leading and trailing; source `apps/docs/src/pages/BadgePage.tsx` lines 500–520.
+- `badge/9` — Removable chips; source `apps/docs/src/pages/BadgePage.tsx` lines 530–558.
+- `badge/10` — Interactive; source `apps/docs/src/pages/BadgePage.tsx` lines 564–579.
+- `badge/11` — Polymorphic via asChild; source `apps/docs/src/pages/BadgePage.tsx` lines 585–609.
+- `badge/12` — Long labels and RTL; source `apps/docs/src/pages/BadgePage.tsx` lines 614–619.
+- `badge/13` — Composition patterns; source `apps/docs/src/pages/BadgePage.tsx` lines 624–657.
+- `badge/14` — API reference; source `apps/docs/src/pages/BadgePage.tsx` lines 663–683.
+- `badge/15` — Accessibility; source `apps/docs/src/pages/BadgePage.tsx` lines 689–718.
 - `card/1` — Structured Form; source `apps/docs/src/pages/CardPage.tsx` lines 49–75.
 - `card/2` — Variants; source `apps/docs/src/pages/CardPage.tsx` lines 77–142.
 - `card/3` — Adaptive Sizes; source `apps/docs/src/pages/CardPage.tsx` lines 144–185.
@@ -32,7 +33,7 @@ All documentation sections importing this package (some demonstrate another pack
 - `color-ring/5` — Your own middle; source `apps/docs/src/pages/ColorRingPage.tsx` lines 55–61.
 - `color-ring/6` — Disabled; source `apps/docs/src/pages/ColorRingPage.tsx` lines 63–67.
 - `color-ring/7` — Usage; source `apps/docs/src/pages/ColorRingPage.tsx` lines 69–89.
-- `data-table-users/page` — data-table-users page; source `apps/docs/src/pages/DataTableUsersPage.tsx` lines 1–1554.
+- `data-table-users/page` — data-table-users page; source `apps/docs/src/pages/DataTableUsersPage.tsx` lines 1–1211.
 - `design-guidelines/1` — {copy("Make every field understandable", "هر فیلد را قابل‌فهم کنید")}; source `apps/docs/src/pages/DesignGuidelinesPage.tsx` lines 61–69.
 - `design-guidelines/2` — {copy("Give actions a clear hierarchy", "به اقدام‌ها سلسله‌مراتب بدهید")}; source `apps/docs/src/pages/DesignGuidelinesPage.tsx` lines 70–77.
 - `design-guidelines/3` — {copy("Make keyboard use predictable", "کار با کیبورد را پیش‌بینی‌پذیر کنید")}; source `apps/docs/src/pages/DesignGuidelinesPage.tsx` lines 78–88.
@@ -94,16 +95,16 @@ All documentation sections importing this package (some demonstrate another pack
 - `rtl/5` — Tabs; source `apps/docs/src/pages/RTLPage.tsx` lines 177–207.
 - `rtl/6` — Audited components; source `apps/docs/src/pages/RTLPage.tsx` lines 209–238.
 - `shaders/1` — {say("All shaders", "همهٔ شیدرها")}; source `apps/docs/src/pages/ShadersPage.tsx` lines 303–334.
-- `shaders/2` — {say("Playground", "زمین بازی")}; source `apps/docs/src/pages/ShadersPage.tsx` lines 337–400.
-- `shaders/3` — {say("In real places", "در جاهای واقعی")}; source `apps/docs/src/pages/ShadersPage.tsx` lines 405–528.
-- `shaders/4` — {say("Rules of use", "قاعده‌های استفاده")}; source `apps/docs/src/pages/ShadersPage.tsx` lines 530–579.
-- `shaders/5` — {say("Usage", "استفاده")}; source `apps/docs/src/pages/ShadersPage.tsx` lines 581–614.
-- `source-installation/1` — {text("Install editable source", "نصب سورس قابل‌ویرایش")}; source `apps/docs/src/pages/SourceInstallationPage.tsx` lines 31–39.
-- `source-installation/2` — {text("Choose any scope", "انتخاب هر محدوده")}; source `apps/docs/src/pages/SourceInstallationPage.tsx` lines 41–50.
-- `source-installation/3` — {text("Next.js App Router", "Next.js App Router")}; source `apps/docs/src/pages/SourceInstallationPage.tsx` lines 52–62.
-- `source-installation/4` — {text("What is copied", "چه چیزهایی کپی می‌شوند")}; source `apps/docs/src/pages/SourceInstallationPage.tsx` lines 64–70.
-- `source-installation/5` — {text("Customize and update safely", "شخصی‌سازی و به‌روزرسانی امن")}; source `apps/docs/src/pages/SourceInstallationPage.tsx` lines 72–75.
-- `source-installation/6` — {text("Use the shadcn CLI", "استفاده با CLI خود shadcn")}; source `apps/docs/src/pages/SourceInstallationPage.tsx` lines 77–81.
+- `shaders/2` — {say("Playground", "زمین بازی")}; source `apps/docs/src/pages/ShadersPage.tsx` lines 337–397.
+- `shaders/3` — {say("In real places", "در جاهای واقعی")}; source `apps/docs/src/pages/ShadersPage.tsx` lines 402–525.
+- `shaders/4` — {say("Rules of use", "قاعده‌های استفاده")}; source `apps/docs/src/pages/ShadersPage.tsx` lines 527–576.
+- `shaders/5` — {say("Usage", "استفاده")}; source `apps/docs/src/pages/ShadersPage.tsx` lines 578–611.
+- `source-installation/1` — {text("Install editable source", "نصب سورس قابل‌ویرایش")}; source `apps/docs/src/pages/SourceInstallationPage.tsx` lines 32–40.
+- `source-installation/2` — {text("Choose any scope", "انتخاب هر محدوده")}; source `apps/docs/src/pages/SourceInstallationPage.tsx` lines 42–51.
+- `source-installation/3` — {text("Next.js App Router", "Next.js App Router")}; source `apps/docs/src/pages/SourceInstallationPage.tsx` lines 53–63.
+- `source-installation/4` — {text("What is copied", "چه چیزهایی کپی می‌شوند")}; source `apps/docs/src/pages/SourceInstallationPage.tsx` lines 65–71.
+- `source-installation/5` — {text("Customize and update safely", "شخصی‌سازی و به‌روزرسانی امن")}; source `apps/docs/src/pages/SourceInstallationPage.tsx` lines 73–76.
+- `source-installation/6` — {text("Use the shadcn CLI", "استفاده با CLI خود shadcn")}; source `apps/docs/src/pages/SourceInstallationPage.tsx` lines 78–82.
 - `table/1` — Live playground; source `apps/docs/src/pages/TablePage.tsx` lines 168–246.
 - `table/2` — Variants; source `apps/docs/src/pages/TablePage.tsx` lines 303–317.
 - `table/3` — Row styles; source `apps/docs/src/pages/TablePage.tsx` lines 325–339.
@@ -119,20 +120,20 @@ All documentation sections importing this package (some demonstrate another pack
 - `table/13` — RTL-safe by default; source `apps/docs/src/pages/TablePage.tsx` lines 714–750.
 - `table/14` — API; source `apps/docs/src/pages/TablePage.tsx` lines 785–855.
 - `table/15` — Usage; source `apps/docs/src/pages/TablePage.tsx` lines 863–892.
-- `toast/1` — Live Toaster controls; source `apps/docs/src/pages/ToastPage.tsx` lines 261–382.
-- `toast/2` — Variants; source `apps/docs/src/pages/ToastPage.tsx` lines 388–451.
-- `toast/3` — Positions; source `apps/docs/src/pages/ToastPage.tsx` lines 461–489.
-- `toast/4` — Title & description combinations; source `apps/docs/src/pages/ToastPage.tsx` lines 495–553.
-- `toast/5` — Action buttons; source `apps/docs/src/pages/ToastPage.tsx` lines 559–655.
-- `toast/6` — toast.promise(); source `apps/docs/src/pages/ToastPage.tsx` lines 670–689.
-- `toast/7` — toast.undo() & toast.confirm(); source `apps/docs/src/pages/ToastPage.tsx` lines 695–749.
-- `toast/8` — Custom content; source `apps/docs/src/pages/ToastPage.tsx` lines 755–833.
-- `toast/9` — Stacking & expand; source `apps/docs/src/pages/ToastPage.tsx` lines 855–868.
-- `toast/10` — Timer mode — sequential queue; source `apps/docs/src/pages/ToastPage.tsx` lines 893–931.
-- `toast/11` — useToast() hook; source `apps/docs/src/pages/ToastPage.tsx` lines 944–979.
-- `toast/12` — Imperative API — full reference; source `apps/docs/src/pages/ToastPage.tsx` lines 985–1024.
-- `toast/13` — Low-level primitives (power users); source `apps/docs/src/pages/ToastPage.tsx` lines 1031–1090.
-- `toast/14` — Accessibility; source `apps/docs/src/pages/ToastPage.tsx` lines 1096–1142.
+- `toast/1` — Live Toaster controls; source `apps/docs/src/pages/ToastPage.tsx` lines 262–383.
+- `toast/2` — Variants; source `apps/docs/src/pages/ToastPage.tsx` lines 389–452.
+- `toast/3` — Positions; source `apps/docs/src/pages/ToastPage.tsx` lines 462–490.
+- `toast/4` — Title & description combinations; source `apps/docs/src/pages/ToastPage.tsx` lines 496–554.
+- `toast/5` — Action buttons; source `apps/docs/src/pages/ToastPage.tsx` lines 560–656.
+- `toast/6` — toast.promise(); source `apps/docs/src/pages/ToastPage.tsx` lines 671–690.
+- `toast/7` — toast.undo() & toast.confirm(); source `apps/docs/src/pages/ToastPage.tsx` lines 696–750.
+- `toast/8` — Custom content; source `apps/docs/src/pages/ToastPage.tsx` lines 756–834.
+- `toast/9` — Stacking & expand; source `apps/docs/src/pages/ToastPage.tsx` lines 856–869.
+- `toast/10` — Timer mode — sequential queue; source `apps/docs/src/pages/ToastPage.tsx` lines 894–932.
+- `toast/11` — useToast() hook; source `apps/docs/src/pages/ToastPage.tsx` lines 945–980.
+- `toast/12` — Imperative API — full reference; source `apps/docs/src/pages/ToastPage.tsx` lines 986–1025.
+- `toast/13` — Low-level primitives (power users); source `apps/docs/src/pages/ToastPage.tsx` lines 1032–1091.
+- `toast/14` — Accessibility; source `apps/docs/src/pages/ToastPage.tsx` lines 1097–1143.
 - `wave/1` — Theme; source `apps/docs/src/pages/WavePage.tsx` lines 40–45.
 - `wave/2` — A box that changes; source `apps/docs/src/pages/WavePage.tsx` lines 47–49.
 - `wave/3` — Confirmation; source `apps/docs/src/pages/WavePage.tsx` lines 51–55.

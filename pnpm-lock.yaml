@@ -1115,12 +1115,18 @@ importers:
       '@virtari-packages/react-button':
         specifier: workspace:*
         version: link:../react-button
+      '@virtari-packages/react-card':
+        specifier: workspace:*
+        version: link:../react-card
       '@virtari-packages/react-checkbox':
         specifier: workspace:*
         version: link:../react-checkbox
       '@virtari-packages/react-chip':
         specifier: workspace:*
         version: link:../react-chip
+      '@virtari-packages/react-copy-button':
+        specifier: workspace:*
+        version: link:../react-copy-button
       '@virtari-packages/react-drawer':
         specifier: workspace:*
         version: link:../react-drawer
@@ -1142,6 +1148,9 @@ importers:
       '@virtari-packages/react-select':
         specifier: workspace:*
         version: link:../react-select
+      '@virtari-packages/react-spinner':
+        specifier: workspace:*
+        version: link:../react-spinner
       '@virtari-packages/react-switch':
         specifier: workspace:*
         version: link:../react-switch
@@ -1151,9 +1160,6 @@ importers:
       '@virtari-packages/utils':
         specifier: workspace:*
         version: link:../utils
-      react-dom:
-        specifier: ^18.0.0 || ^19.0.0
-        version: 19.2.5(react@19.2.5)
     devDependencies:
       '@dnd-kit/core':
         specifier: ^6.1.0
@@ -1170,9 +1176,15 @@ importers:
       '@types/react':
         specifier: ^19.2.14
         version: 19.2.14
+      '@types/react-dom':
+        specifier: ^19.2.3
+        version: 19.2.5(@types/react@19.2.14)
       react:
         specifier: ^19.2.5
         version: 19.2.5
+      react-dom:
+        specifier: ^19.2.5
+        version: 19.2.5(react@19.2.5)
       tsup:
         specifier: ^8.0.0
         version: 8.5.1(postcss@8.5.28)(typescript@5.9.3)(yaml@2.8.3)
@@ -1745,6 +1757,9 @@ importers:
 
   packages/react-language-picker:
     dependencies:
+      '@tabler/icons-react':
+        specifier: ^3.0.0
+        version: 3.41.1(react@19.2.5)
       '@virtari-packages/react-button':
         specifier: workspace:*
         version: link:../react-button
@@ -1754,6 +1769,12 @@ importers:
       '@virtari-packages/react-flag':
         specifier: workspace:*
         version: link:../react-flag
+      '@virtari-packages/react-icons':
+        specifier: workspace:*
+        version: link:../react-icons
+      '@virtari-packages/react-input':
+        specifier: workspace:*
+        version: link:../react-input
       '@virtari-packages/react-select':
         specifier: workspace:*
         version: link:../react-select
@@ -1913,12 +1934,18 @@ importers:
 
   packages/react-phone-input:
     dependencies:
+      '@tabler/icons-react':
+        specifier: ^3.0.0
+        version: 3.41.1(react@19.2.5)
       '@virtari-packages/primitives':
         specifier: workspace:*
         version: link:../primitives
       '@virtari-packages/react-flag':
         specifier: workspace:*
         version: link:../react-flag
+      '@virtari-packages/react-icons':
+        specifier: workspace:*
+        version: link:../react-icons
       '@virtari-packages/react-input':
         specifier: workspace:*
         version: link:../react-input
@@ -2105,6 +2132,9 @@ importers:
       '@virtari-packages/react-icons':
         specifier: workspace:*
         version: link:../react-icons
+      '@virtari-packages/react-spinner':
+        specifier: workspace:*
+        version: link:../react-spinner
       '@virtari-packages/utils':
         specifier: workspace:*
         version: link:../utils

@@ -212,7 +212,7 @@ export interface InputFieldProps extends FieldPart, Omit<InputProps, "style" | "
   clearable?: boolean;
   /** Name of the clear button, in the app's language. */
   clearLabel?: string;
-  /** Inside the frame before the text: an `InputIcon` or an `InputAddon`. */
+  /** Inside the frame before the text: an `Icon` without a size, or an `InputAddon`. */
   leftSection?: ReactNode;
   /** Inside the frame after the text. */
   rightSection?: ReactNode;

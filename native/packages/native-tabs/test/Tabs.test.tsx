@@ -147,12 +147,12 @@ function scroller() {
   return { outer: flat(host.props.style), inner: flat(host.props.contentContainerStyle) };
 }
 
-test("in a mode with glass controls the segmented track is glass, its labels are primary ink, and the selection has a lens", async () => {
+test("in a mode with glass controls the segmented track is glass, the other labels are quieter, and the selection has a lens", async () => {
   await render(row("segmented"), liquid);
   expect(count("glass")).toBe(1);
   expect(count("lens")).toBe(1);
   const ink = (name: string) => StyleSheet.flatten(screen.getByText(name).props.style).color;
-  expect(ink("Beta")).toBe(ink("Alpha"));
+  expect(ink("Beta")).not.toBe(ink("Alpha"));
   await fireEvent.press(screen.getByRole("tab", { name: "Beta" }));
   expect(screen.getByRole("tab", { name: "Beta", selected: true })).toBeTruthy();
 });

@@ -4,21 +4,21 @@
 
 All documentation sections importing this package (some demonstrate another package):
 
-- `badge/1` — Live playground; source `apps/docs/src/pages/BadgePage.tsx` lines 232–324.
-- `badge/2` — Variants; source `apps/docs/src/pages/BadgePage.tsx` lines 330–350.
-- `badge/3` — Colors; source `apps/docs/src/pages/BadgePage.tsx` lines 356–378.
-- `badge/4` — Color × Variant matrix; source `apps/docs/src/pages/BadgePage.tsx` lines 384–422.
-- `badge/5` — Sizes; source `apps/docs/src/pages/BadgePage.tsx` lines 428–485.
-- `badge/6` — Shape; source `apps/docs/src/pages/BadgePage.tsx` lines 491–505.
-- `badge/7` — Status dot; source `apps/docs/src/pages/BadgePage.tsx` lines 511–537.
-- `badge/8` — Icons — leading and trailing; source `apps/docs/src/pages/BadgePage.tsx` lines 543–563.
-- `badge/9` — Removable chips; source `apps/docs/src/pages/BadgePage.tsx` lines 573–601.
-- `badge/10` — Interactive; source `apps/docs/src/pages/BadgePage.tsx` lines 607–622.
-- `badge/11` — Polymorphic via asChild; source `apps/docs/src/pages/BadgePage.tsx` lines 628–652.
-- `badge/12` — Long labels and RTL; source `apps/docs/src/pages/BadgePage.tsx` lines 657–662.
-- `badge/13` — Composition patterns; source `apps/docs/src/pages/BadgePage.tsx` lines 667–700.
-- `badge/14` — API reference; source `apps/docs/src/pages/BadgePage.tsx` lines 706–726.
-- `badge/15` — Accessibility; source `apps/docs/src/pages/BadgePage.tsx` lines 732–761.
+- `badge/1` — Live playground; source `apps/docs/src/pages/BadgePage.tsx` lines 217–309.
+- `badge/2` — Variants; source `apps/docs/src/pages/BadgePage.tsx` lines 315–335.
+- `badge/3` — Colors; source `apps/docs/src/pages/BadgePage.tsx` lines 341–363.
+- `badge/4` — Color × Variant matrix; source `apps/docs/src/pages/BadgePage.tsx` lines 369–393.
+- `badge/5` — Sizes; source `apps/docs/src/pages/BadgePage.tsx` lines 399–442.
+- `badge/6` — Shape; source `apps/docs/src/pages/BadgePage.tsx` lines 448–462.
+- `badge/7` — Status dot; source `apps/docs/src/pages/BadgePage.tsx` lines 468–494.
+- `badge/8` — Icons — leading and trailing; source `apps/docs/src/pages/BadgePage.tsx` lines 500–520.
+- `badge/9` — Removable chips; source `apps/docs/src/pages/BadgePage.tsx` lines 530–558.
+- `badge/10` — Interactive; source `apps/docs/src/pages/BadgePage.tsx` lines 564–579.
+- `badge/11` — Polymorphic via asChild; source `apps/docs/src/pages/BadgePage.tsx` lines 585–609.
+- `badge/12` — Long labels and RTL; source `apps/docs/src/pages/BadgePage.tsx` lines 614–619.
+- `badge/13` — Composition patterns; source `apps/docs/src/pages/BadgePage.tsx` lines 624–657.
+- `badge/14` — API reference; source `apps/docs/src/pages/BadgePage.tsx` lines 663–683.
+- `badge/15` — Accessibility; source `apps/docs/src/pages/BadgePage.tsx` lines 689–718.
 - `bottom-nav/1` — Overview; source `apps/docs/src/pages/BottomNavPage.tsx` lines 161–168.
 - `bottom-nav/2` — Variants; source `apps/docs/src/pages/BottomNavPage.tsx` lines 170–189.
 - `bottom-nav/3` — Sizes; source `apps/docs/src/pages/BottomNavPage.tsx` lines 191–205.
@@ -55,25 +55,24 @@ All documentation sections importing this package (some demonstrate another pack
 - `code/10` — Live editor; source `apps/docs/src/pages/CodePage.tsx` lines 406–450.
 - `code/11` — Inline code; source `apps/docs/src/pages/CodePage.tsx` lines 453–463.
 - `code/12` — In context — embedded inside a Card; source `apps/docs/src/pages/CodePage.tsx` lines 466–483.
-- `data-table/1` — Basic; source `apps/docs/src/pages/DataTablePage.tsx` lines 1087–1092.
-- `data-table/2` — Excel-like resize; source `apps/docs/src/pages/DataTablePage.tsx` lines 1093–1098.
-- `data-table/3` — Virtualized 10,000 rows; source `apps/docs/src/pages/DataTablePage.tsx` lines 1099–1104.
-- `data-table/4` — Row selection + pagination; source `apps/docs/src/pages/DataTablePage.tsx` lines 1105–1110.
-- `data-table/5` — Pinned columns; source `apps/docs/src/pages/DataTablePage.tsx` lines 1111–1116.
-- `data-table/6` — Column reorder (drag-and-drop); source `apps/docs/src/pages/DataTablePage.tsx` lines 1117–1122.
-- `data-table/7` — Server-side; source `apps/docs/src/pages/DataTablePage.tsx` lines 1123–1128.
-- `data-table/8` — Grouping + aggregation; source `apps/docs/src/pages/DataTablePage.tsx` lines 1129–1134.
-- `data-table/9` — Inline cell editing; source `apps/docs/src/pages/DataTablePage.tsx` lines 1135–1140.
-- `data-table/10` — Per-column filters; source `apps/docs/src/pages/DataTablePage.tsx` lines 1141–1146.
-- `data-table/11` — Density, bordered, striped; source `apps/docs/src/pages/DataTablePage.tsx` lines 1147–1152.
-- `data-table/12` — Grid interaction mode (beta); source `apps/docs/src/pages/DataTablePage.tsx` lines 1153–1158.
-- `data-table/13` — View modes — Table / Board / List; source `apps/docs/src/pages/DataTablePage.tsx` lines 1159–1164.
-- `data-table/14` — Bulk actions bar; source `apps/docs/src/pages/DataTablePage.tsx` lines 1165–1170.
-- `data-table/15` — Toolbar action buttons; source `apps/docs/src/pages/DataTablePage.tsx` lines 1171–1176.
-- `data-table/16` — Cell primitives library; source `apps/docs/src/pages/DataTablePage.tsx` lines 1177–1182.
-- `data-table/17` — Filter drawer (advanced); source `apps/docs/src/pages/DataTablePage.tsx` lines 1183–1188.
-- `data-table/18` — Customize view drawer; source `apps/docs/src/pages/DataTablePage.tsx` lines 1189–1194.
-- `data-table-users/page` — data-table-users page; source `apps/docs/src/pages/DataTableUsersPage.tsx` lines 1–1554.
+- `data-table/1` — Table, cards, list and board; source `apps/docs/src/pages/DataTablePage.tsx` lines 1010–1015.
+- `data-table/2` — Basic; source `apps/docs/src/pages/DataTablePage.tsx` lines 1016–1021.
+- `data-table/3` — Excel-like resize; source `apps/docs/src/pages/DataTablePage.tsx` lines 1022–1027.
+- `data-table/4` — Virtualized 10,000 rows; source `apps/docs/src/pages/DataTablePage.tsx` lines 1028–1033.
+- `data-table/5` — Row selection + pagination; source `apps/docs/src/pages/DataTablePage.tsx` lines 1034–1039.
+- `data-table/6` — Pinned columns; source `apps/docs/src/pages/DataTablePage.tsx` lines 1040–1045.
+- `data-table/7` — Server-side; source `apps/docs/src/pages/DataTablePage.tsx` lines 1046–1051.
+- `data-table/8` — Grouping + aggregation; source `apps/docs/src/pages/DataTablePage.tsx` lines 1052–1057.
+- `data-table/9` — Inline cell editing; source `apps/docs/src/pages/DataTablePage.tsx` lines 1058–1063.
+- `data-table/10` — Per-column filters; source `apps/docs/src/pages/DataTablePage.tsx` lines 1064–1069.
+- `data-table/11` — Density, bordered, striped; source `apps/docs/src/pages/DataTablePage.tsx` lines 1070–1075.
+- `data-table/12` — Grid interaction mode (beta); source `apps/docs/src/pages/DataTablePage.tsx` lines 1076–1081.
+- `data-table/13` — Bulk actions bar; source `apps/docs/src/pages/DataTablePage.tsx` lines 1082–1087.
+- `data-table/14` — Toolbar action buttons; source `apps/docs/src/pages/DataTablePage.tsx` lines 1088–1093.
+- `data-table/15` — Cell primitives library; source `apps/docs/src/pages/DataTablePage.tsx` lines 1094–1099.
+- `data-table/16` — Filter drawer (advanced); source `apps/docs/src/pages/DataTablePage.tsx` lines 1100–1105.
+- `data-table/17` — Customize view drawer; source `apps/docs/src/pages/DataTablePage.tsx` lines 1106–1111.
+- `data-table-users/page` — data-table-users page; source `apps/docs/src/pages/DataTableUsersPage.tsx` lines 1–1211.
 - `drawer/1` — Overview; source `apps/docs/src/pages/DrawerPage.tsx` lines 1297–1307.
 - `drawer/2` — Quick start; source `apps/docs/src/pages/DrawerPage.tsx` lines 1309–1347.
 - `drawer/3` — Anatomy; source `apps/docs/src/pages/DrawerPage.tsx` lines 1349–1379.
@@ -111,10 +110,10 @@ All documentation sections importing this package (some demonstrate another pack
 - `number-input/7` — States; source `apps/docs/src/pages/NumberInputPage.tsx` lines 227–234.
 - `number-input/8` — Usage; source `apps/docs/src/pages/NumberInputPage.tsx` lines 236–263.
 - `shaders/1` — {say("All shaders", "همهٔ شیدرها")}; source `apps/docs/src/pages/ShadersPage.tsx` lines 303–334.
-- `shaders/2` — {say("Playground", "زمین بازی")}; source `apps/docs/src/pages/ShadersPage.tsx` lines 337–400.
-- `shaders/3` — {say("In real places", "در جاهای واقعی")}; source `apps/docs/src/pages/ShadersPage.tsx` lines 405–528.
-- `shaders/4` — {say("Rules of use", "قاعده‌های استفاده")}; source `apps/docs/src/pages/ShadersPage.tsx` lines 530–579.
-- `shaders/5` — {say("Usage", "استفاده")}; source `apps/docs/src/pages/ShadersPage.tsx` lines 581–614.
+- `shaders/2` — {say("Playground", "زمین بازی")}; source `apps/docs/src/pages/ShadersPage.tsx` lines 337–397.
+- `shaders/3` — {say("In real places", "در جاهای واقعی")}; source `apps/docs/src/pages/ShadersPage.tsx` lines 402–525.
+- `shaders/4` — {say("Rules of use", "قاعده‌های استفاده")}; source `apps/docs/src/pages/ShadersPage.tsx` lines 527–576.
+- `shaders/5` — {say("Usage", "استفاده")}; source `apps/docs/src/pages/ShadersPage.tsx` lines 578–611.
 - `sizing/1` — Size System; source `apps/docs/src/pages/SizingPage.tsx` lines 30–43.
 - `sizing/2` — Height-Ramp Components; source `apps/docs/src/pages/SizingPage.tsx` lines 45–73.
 - `sizing/3` — Proportional Components; source `apps/docs/src/pages/SizingPage.tsx` lines 75–109.
@@ -154,19 +153,19 @@ All documentation sections importing this package (some demonstrate another pack
 - `textarea/4` — Typing Pulse; source `apps/docs/src/pages/TextareaPage.tsx` lines 79–84.
 - `textarea/5` — Disabled; source `apps/docs/src/pages/TextareaPage.tsx` lines 86–90.
 - `textarea/6` — Usage; source `apps/docs/src/pages/TextareaPage.tsx` lines 92–108.
-- `toast/1` — Live Toaster controls; source `apps/docs/src/pages/ToastPage.tsx` lines 261–382.
-- `toast/2` — Variants; source `apps/docs/src/pages/ToastPage.tsx` lines 388–451.
-- `toast/3` — Positions; source `apps/docs/src/pages/ToastPage.tsx` lines 461–489.
-- `toast/4` — Title & description combinations; source `apps/docs/src/pages/ToastPage.tsx` lines 495–553.
-- `toast/5` — Action buttons; source `apps/docs/src/pages/ToastPage.tsx` lines 559–655.
-- `toast/6` — toast.promise(); source `apps/docs/src/pages/ToastPage.tsx` lines 670–689.
-- `toast/7` — toast.undo() & toast.confirm(); source `apps/docs/src/pages/ToastPage.tsx` lines 695–749.
-- `toast/8` — Custom content; source `apps/docs/src/pages/ToastPage.tsx` lines 755–833.
-- `toast/9` — Stacking & expand; source `apps/docs/src/pages/ToastPage.tsx` lines 855–868.
-- `toast/10` — Timer mode — sequential queue; source `apps/docs/src/pages/ToastPage.tsx` lines 893–931.
-- `toast/11` — useToast() hook; source `apps/docs/src/pages/ToastPage.tsx` lines 944–979.
-- `toast/12` — Imperative API — full reference; source `apps/docs/src/pages/ToastPage.tsx` lines 985–1024.
-- `toast/13` — Low-level primitives (power users); source `apps/docs/src/pages/ToastPage.tsx` lines 1031–1090.
-- `toast/14` — Accessibility; source `apps/docs/src/pages/ToastPage.tsx` lines 1096–1142.
+- `toast/1` — Live Toaster controls; source `apps/docs/src/pages/ToastPage.tsx` lines 262–383.
+- `toast/2` — Variants; source `apps/docs/src/pages/ToastPage.tsx` lines 389–452.
+- `toast/3` — Positions; source `apps/docs/src/pages/ToastPage.tsx` lines 462–490.
+- `toast/4` — Title & description combinations; source `apps/docs/src/pages/ToastPage.tsx` lines 496–554.
+- `toast/5` — Action buttons; source `apps/docs/src/pages/ToastPage.tsx` lines 560–656.
+- `toast/6` — toast.promise(); source `apps/docs/src/pages/ToastPage.tsx` lines 671–690.
+- `toast/7` — toast.undo() & toast.confirm(); source `apps/docs/src/pages/ToastPage.tsx` lines 696–750.
+- `toast/8` — Custom content; source `apps/docs/src/pages/ToastPage.tsx` lines 756–834.
+- `toast/9` — Stacking & expand; source `apps/docs/src/pages/ToastPage.tsx` lines 856–869.
+- `toast/10` — Timer mode — sequential queue; source `apps/docs/src/pages/ToastPage.tsx` lines 894–932.
+- `toast/11` — useToast() hook; source `apps/docs/src/pages/ToastPage.tsx` lines 945–980.
+- `toast/12` — Imperative API — full reference; source `apps/docs/src/pages/ToastPage.tsx` lines 986–1025.
+- `toast/13` — Low-level primitives (power users); source `apps/docs/src/pages/ToastPage.tsx` lines 1032–1091.
+- `toast/14` — Accessibility; source `apps/docs/src/pages/ToastPage.tsx` lines 1097–1143.
 
 MCP: `get_record({collection:"examples",id:"<example ID>"})`; then `read_source` for full page context. A section fragment may reference imports, state, helper components, assets, docs CSS or shared page scaffolding.

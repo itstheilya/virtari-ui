@@ -17,9 +17,3 @@
 .pricing-card__action {
   inline-size: 100%;
 }
-
-.pricing-feature {
-  display: flex;
-  align-items: flex-start;
-  gap: var(--vds-gap-icon);
-}

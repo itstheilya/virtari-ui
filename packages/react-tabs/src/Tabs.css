@@ -199,12 +199,15 @@
     transform: translateY(calc(var(--tabs-trigger-optical-offset) * -1));
   }
 
-  .vds-tabs-trigger-content > svg,
-  .vds-tabs-trigger-content > :has(> svg:only-child) > svg {
+  /* The control sizes its icons, also an `Icon` with a size of its own, so an
+     icon always fits the text beside it. */
+  .vds-tabs-trigger-content { --vds-icon-stroke: var(--vds-icon-beside-stroke, 1.75); }
+  .vds-tabs-trigger > .vds-tabs-trigger-content > svg,
+  .vds-tabs-trigger > .vds-tabs-trigger-content > :has(> svg:only-child) > svg {
     display: block;
     flex-shrink: 0;
-    inline-size: var(--tabs-trigger-icon-size, 1.125rem);
-    block-size: var(--tabs-trigger-icon-size, 1.125rem);
+    inline-size: var(--tabs-trigger-icon-size);
+    block-size: var(--tabs-trigger-icon-size);
   }
 
   .vds-tabs-trigger:hover:not(:disabled):not([data-disabled]):not(

@@ -5,6 +5,7 @@ import { Pressable } from "@virtari-packages/native-primitives";
 import { PinnedCell, SELECTED_STRIPE, tableAccent, tableColors } from "@virtari-packages/native-table";
 import { Text } from "@virtari-packages/native-text";
 import { flexRender } from "./columns";
+import { RowPlace } from "./Drag";
 import { useRowSettings, type RowActions } from "./context";
 import { SwipeRow, justSwiped } from "./SwipeRow";
 import type { Cell, Column, Row } from "./types";
@@ -25,11 +26,11 @@ export const alignOf = <TData,>({ columnDef }: Column<TData>) => columnDef.align
 export const flexAlign = { start: "flex-start", center: "center", end: "flex-end" } as const;
 
 /** What a column draws for a row: its own renderer, or the value as text. */
-export function CellContent<TData>({ row, column, spoken, strong = false }: { row: Row<TData>; column: Column<TData>; spoken?: string; strong?: boolean }) {
+export function CellContent<TData>({ row, column, spoken, strong = false, small = false }: { row: Row<TData>; column: Column<TData>; spoken?: string; strong?: boolean; small?: boolean }) {
   const theme = useTheme();
   const { getTable, metrics, labels } = useRowSettings<TData>();
   const { columnDef } = column;
-  const text: TextStyle = { ...theme.type(metrics.text, strong ? "medium" : "normal"), color: theme.color.text, fontVariant: columnDef.numeric ? ["tabular-nums"] : undefined };
+  const text: TextStyle = { ...theme.type(small ? "xs" : metrics.text, strong ? "medium" : "normal"), color: theme.color.text, fontVariant: columnDef.numeric ? ["tabular-nums"] : undefined };
   const getValue = () => row.getValue(column.id);
   const cell: Cell<TData> = { id: `${row.id}_${column.id}`, row, column, getValue };
   const own = columnDef.cell === undefined ? getValue() : flexRender(columnDef.cell, { table: getTable(), row, column, cell, getValue });
@@ -136,7 +137,7 @@ function DataTableRowInner<TData>({ row, position, last, layout, selected, swipe
       {({ pressed, hovered }) => cells(pressed || (hovered && !!onRowPress))}
     </Pressable>
   ) : <View role="row" {...aria} style={look}>{cells(false)}</View>;
-  return hasActions && swipe ? <SwipeRow actions={actions!}>{body}</SwipeRow> : body;
+  return <RowPlace id={row.id}>{hasActions && swipe ? <SwipeRow actions={actions!}>{body}</SwipeRow> : body}</RowPlace>;
 }
 
 /** A row draws again only when its data, selection, columns or settings change. */

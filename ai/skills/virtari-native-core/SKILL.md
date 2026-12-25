@@ -23,6 +23,7 @@ React Native package of Virtari Native (snapshot 0.1.0). It has no web twin; the
 - useReducedMotion() and useDirection() give the resolved settings. Pass the first to springTo and use the second for transforms and gestures.
 - To build a control, pass children through controlText(), publish ink and sizes with ContentStyleContext, and read the surrounding field with useFieldControl().
 - Portal draws above the page and keeps theme and direction. Overlay from native-primitives is usually what you want.
+- glassSelection(theme) holds the look of a selection on a track or a bar of glass, and useGlassMode() says whether the mode draws controls as glass, so a selection that stands alone is filled with the primary color.
 
 ## Known limits and mistakes to avoid
 
@@ -37,6 +38,7 @@ Related package IDs: `native-tokens`, `native-surface-glass`, `native-surface-li
 
 - Every color, space, size, radius, type size, shadow and spring comes from the theme (`useTheme()`). Never write a literal value.
 - Every pressable is the Virtari `Pressable`, with a role, a name and a state.
+- Never give an icon beside text a `size`: the component that holds the text sets it. Beside a heading or a line of text, use `leftSection` of `Heading` or `Text`.
 - Lay out with `start` and `end`, never `left` and `right`. Nothing may overlap or clip in right-to-left, with large text, or in a glass surface mode.
 - Search the installed source before building: a component that exists is installed with `virtari add <item>`, not rebuilt.
 - Done means typecheck, tests and the native rule check pass. The full rules and conventions are kept once, in the `virtari-react-native` skill, which is installed next to this one; [design contracts](references/design.md) links to them.

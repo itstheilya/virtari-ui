@@ -26,7 +26,7 @@ React Native package of Virtari Native (snapshot 0.1.0). It mirrors the web pack
 - orientation="vertical" puts the list beside the panels. collapseAt turns it back to horizontal when Tabs is narrower than that many points.
 - Put icons in the trigger's children, before or after the words. They take the label's color and the size of the list.
 - Name the list with accessibilityLabel. Triggers are announced as tabs with a selected state.
-- With liquidGlass the segmented track is glass and a capsule, its selection a soft darker pill, and every label primary ink. In every filled variant the indicator lifts into a drop of clear glass while it is held, dragged or on its way after a press, and the label under it reads as selected. underline, line and boxed keep their own indicator. Other modes and reduced motion are unchanged.
+- With liquidGlass or crystalGlass the segmented track is glass and a capsule, its selection a raised, nearly opaque pill lighter than the track, and the other labels are 88% of the text color. soft and ghost take a stronger fill. In every filled variant the indicator lifts into a drop of clear glass while it is held, dragged or on its way after a press, and the label under it reads as selected. underline, line and boxed keep their own indicator. Other modes and reduced motion are unchanged.
 - With liquidGlass, resting a finger on another tab for a moment draws the lens over to it. In a horizontal list a finger that moves first scrolls the list.
 
 ## Known limits and mistakes to avoid
@@ -46,6 +46,7 @@ Related package IDs: `native-segmented-control`, `native-bottom-nav`, `native-ca
 
 - Every color, space, size, radius, type size, shadow and spring comes from the theme (`useTheme()`). Never write a literal value.
 - Every pressable is the Virtari `Pressable`, with a role, a name and a state.
+- Never give an icon beside text a `size`: the component that holds the text sets it. Beside a heading or a line of text, use `leftSection` of `Heading` or `Text`.
 - Lay out with `start` and `end`, never `left` and `right`. Nothing may overlap or clip in right-to-left, with large text, or in a glass surface mode.
 - Search the installed source before building: a component that exists is installed with `virtari add <item>`, not rebuilt.
 - Done means typecheck, tests and the native rule check pass. The full rules and conventions are kept once, in the `virtari-react-native` skill, which is installed next to this one; [design contracts](references/design.md) links to them.

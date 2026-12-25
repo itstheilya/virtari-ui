@@ -53,7 +53,7 @@ export function SettingsPage() {
             </Heading>
             <Text tone="muted">Manage your profile and preferences.</Text>
           </Stack>
-          <Button rightSection={<Icon icon={IconExternalLink} size="sm" />}>
+          <Button rightSection={<Icon icon={IconExternalLink} />}>
             View public profile
           </Button>
         </Cluster>
@@ -151,7 +151,7 @@ export function SettingsPage() {
                     <Button
                       type="button"
                       color="danger"
-                      leftSection={<Icon icon={IconTrash} size="sm" />}
+                      leftSection={<Icon icon={IconTrash} />}
                     >
                       Delete account
                     </Button>

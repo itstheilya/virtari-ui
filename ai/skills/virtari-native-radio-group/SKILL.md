@@ -24,7 +24,7 @@ React Native package of Virtari Native (snapshot 0.1.0). It mirrors the web pack
 - SegmentedRadio and PillRadio have no label of their own. Name them with accessibilityLabel, or put them in a Field.
 - RadioCard has the same content props as CheckboxCard. Its children replace the built-in text; give accessibilityLabel then.
 - A group's error is a polite live region that is there before the words arrive, for Android and the web, and a new error is announced on iOS.
-- With liquidGlass the SegmentedRadio track is glass and a capsule when horizontal, every label is primary ink, and the tile lifts into a drop of clear glass while held, dragged or on its way.
+- With liquidGlass the SegmentedRadio track is glass and a capsule when horizontal, the tile rests as a raised, nearly opaque pill lighter than the track, the other labels are 88% of the text color, and the tile lifts into a drop of clear glass while held, dragged or on its way.
 
 ## Known limits and mistakes to avoid
 
@@ -39,6 +39,7 @@ Related package IDs: `native-checkbox`, `native-switch`, `native-toggle`. Discov
 
 - Every color, space, size, radius, type size, shadow and spring comes from the theme (`useTheme()`). Never write a literal value.
 - Every pressable is the Virtari `Pressable`, with a role, a name and a state.
+- Never give an icon beside text a `size`: the component that holds the text sets it. Beside a heading or a line of text, use `leftSection` of `Heading` or `Text`.
 - Lay out with `start` and `end`, never `left` and `right`. Nothing may overlap or clip in right-to-left, with large text, or in a glass surface mode.
 - Search the installed source before building: a component that exists is installed with `virtari add <item>`, not rebuilt.
 - Done means typecheck, tests and the native rule check pass. The full rules and conventions are kept once, in the `virtari-react-native` skill, which is installed next to this one; [design contracts](references/design.md) links to them.

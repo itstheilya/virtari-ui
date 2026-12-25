@@ -1,9 +1,10 @@
 /* Generated from packages/shaders-core/src. Do not edit. */
+import { water } from "../matter/water";
 import type { ShaderDefinition } from "../types";
 
 /**
  * A field of rounded pillars seen a little from above. They rise and sink in a
- * slow wave, lift under the pointer and dip where it presses, each with soft
+ * slow wave, dip where a finger presses and pass the push on, each with soft
  * shading and a shadow: a tactile surface. For a hero, a feature card or an
  * empty state. Not behind text.
  */
@@ -21,6 +22,7 @@ export const pins: ShaderDefinition<"gap" | "size" | "rise" | "wave"> = {
   still: 6,
   grain: 0.05,
   input: ["pointer"],
+  sim: water({ reach: 62, depth: 34, speed: 260, tension: 0.5, fade: 1.1, thick: 500, level: 0.5 }),
   source: `
 // How far out the pillar of this cell stands, 0 to 1.
 float pinsHeight(vec2 cell, float t, vec2 hand) {
@@ -30,7 +32,8 @@ float pinsHeight(vec2 cell, float t, vec2 hand) {
   h = mix(0.45, smoothstep(0.0, 1.0, h), u_param.w);
   vec2 d = mid - hand;
   float far = dot(d, d);
-  h += u_pointer.z * ((1.0 - h) * 0.9 * exp(-far / 16000.0) - 0.75 * u_hold * exp(-far / 3200.0));
+  // The pillars stand on a sheet that carries a push onwards, and those under a finger go down with it.
+  h += 0.075 * sim(rotate(mid * u_scale, u_angle) / u_size + 0.5).x - 0.6 * u_pointer.z * clamp(u_hold, 0.0, 1.3) * exp(-far / 3600.0);
   return clamp(h, 0.0, 1.0);
 }
 float pinsCapsule(vec2 q, vec2 a, vec2 b, float r) {

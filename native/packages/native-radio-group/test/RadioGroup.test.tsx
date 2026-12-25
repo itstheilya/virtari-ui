@@ -57,12 +57,12 @@ const segments = (orientation: "horizontal" | "vertical" = "horizontal") => (
   </SegmentedRadio>
 );
 
-test.each(["horizontal", "vertical"] as const)("in a mode with glass controls a %s segmented track is glass with a lens, and every label is primary ink", async (orientation) => {
+test.each(["horizontal", "vertical"] as const)("in a mode with glass controls a %s segmented track is glass with a lens, and the other labels are quieter", async (orientation) => {
   await render(segments(orientation), liquid);
   expect(count("glass")).toBe(1);
   expect(count("lens")).toBe(1);
   const ink = (name: string) => StyleSheet.flatten(screen.getByText(name).props.style).color;
-  expect(ink("Week")).toBe(ink("Day"));
+  expect(ink("Week")).not.toBe(ink("Day"));
   await fireEvent.press(screen.getByRole("radio", { name: "Week" }));
   expect(screen.getByRole("radio", { name: "Week", checked: true })).toBeTruthy();
 });

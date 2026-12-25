@@ -20,6 +20,7 @@
     "mcp:build": "pnpm --filter @virtari-packages/mcp run build",
     "mcp:start": "pnpm --filter @virtari-packages/mcp run start",
     "mcp:test": "pnpm --filter @virtari-packages/mcp run test",
+    "reuse:check": "node scripts/check-component-reuse.mjs && node --test scripts/tests/component-reuse.test.mjs",
     "registry:build": "node scripts/build-source-registry.mjs",
     "registry:check": "node scripts/build-source-registry.mjs --check",
     "registry:test": "node scripts/verify-source-registry.mjs && node scripts/typecheck-source-registry.mjs && pnpm --filter virtari test",

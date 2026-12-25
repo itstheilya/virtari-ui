@@ -1,7 +1,7 @@
 {
   "name": "@virtari-packages/native-data-table",
   "version": "0.1.0",
-  "description": "Data table with sorting, search, filters, selection, paging, endless loading, resizing, cell editing, swipe actions and a card view.",
+  "description": "Data table with sorting, search, filters, selection, paging, endless loading, resizing, cell editing, swipe actions, cards, a compact list, and rows and columns that can be dragged.",
   "license": "MIT",
   "author": "Virtari",
   "homepage": "https://github.com/itstheilya/virtari-ui/tree/main/native/packages/native-data-table#readme",
@@ -43,6 +43,7 @@
     "@virtari-packages/native-core": "workspace:*",
     "@virtari-packages/native-icons": "workspace:*",
     "@virtari-packages/native-primitives": "workspace:*",
+    "@virtari-packages/native-segmented-control": "workspace:*",
     "@virtari-packages/native-table": "workspace:*",
     "@virtari-packages/native-text": "workspace:*",
     "@virtari-packages/native-utils": "workspace:*"

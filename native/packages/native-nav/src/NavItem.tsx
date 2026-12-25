@@ -2,7 +2,7 @@ import { createContext, useContext, useMemo, useRef, useState, type ReactNode, t
 import { Platform, StyleSheet, View, type GestureResponderEvent, type TextProps, type ViewProps } from "react-native";
 import Animated, { useAnimatedStyle, useDerivedValue } from "react-native-reanimated";
 import IconChevronDown from "@tabler/icons-react-native/IconChevronDown";
-import { ContentStyleContext, controlText, readableText, useContentStyle, useReducedMotion, useRowCorner, useTheme } from "@virtari-packages/native-core";
+import { ContentStyleContext, controlText, readableText, useContentStyle, useGlassMode, useReducedMotion, useRowCorner, useTheme } from "@virtari-packages/native-core";
 import { Icon } from "@virtari-packages/native-icons";
 import { Pressable, type PressableProps } from "@virtari-packages/native-primitives";
 import { fadeTo, mergeRefs, springTo, useControllableState, type ViewRef } from "@virtari-packages/native-utils";
@@ -45,6 +45,7 @@ export interface NavBadgeProps extends Omit<ViewProps, "ref"> { ref?: Ref<ViewRe
 export function NavBadge({ style, children, ref, ...props }: NavBadgeProps) {
   const theme = useTheme();
   const { collapsed, size } = useNavContext();
+  const solid = useContext(PaintContext)?.solid;
   const value = useMemo(() => ({ color: theme.color.primaryText, iconSize: 14, text: theme.type("xs", "medium") }), [theme]);
   if (collapsed) {
     return (
@@ -55,7 +56,7 @@ export function NavBadge({ style, children, ref, ...props }: NavBadgeProps) {
           position: "absolute",
           start: NAV_PADDING + NAV_SIZES[size].icon - NAV_DOT / 2,
           top: (theme.size[NAV_SIZES[size].height] - NAV_SIZES[size].icon - NAV_DOT) / 2,
-          width: NAV_DOT, height: NAV_DOT, borderRadius: NAV_DOT / 2, backgroundColor: theme.color.primarySolid,
+          width: NAV_DOT, height: NAV_DOT, borderRadius: NAV_DOT / 2, backgroundColor: solid ? theme.color.onPrimary : theme.color.primarySolid,
         }}
       />
     );
@@ -97,14 +98,15 @@ function Row({ active, disabled, asChild, children, style, accessibilityState, a
   const theme = useTheme();
   const { variant, size, orientation, collapsed, tree, itemRadius } = useNavContext();
   const level = useContext(NavLevelContext);
+  const glass = useGlassMode();
   const vertical = orientation === "vertical";
   const metrics = NAV_SIZES[size];
   const indent = collapsed ? 0 : level * NAV_INDENT + (tree && level ? 6 : 0);
-  const own = navPaint(theme, variant, { current: active, pressed: false, disabled: !!disabled }).radius;
+  const own = navPaint(theme, variant, { current: active, pressed: false, disabled: !!disabled }, glass).radius;
   const row = useRowCorner(own);
   // An underlined item has no corner of its own.
   const radius = own ? itemRadius ?? row : 0;
-  const paintOf = (pressed: boolean) => ({ ...navPaint(theme, variant, { current: active, pressed, disabled: !!disabled }), radius });
+  const paintOf = (pressed: boolean) => ({ ...navPaint(theme, variant, { current: active, pressed, disabled: !!disabled }, glass), radius });
   return (
     <Pressable
       {...props}
@@ -142,7 +144,7 @@ function Body({ paint, current, children }: { paint: NavPaint; current: boolean;
   const { size, variant } = useNavContext();
   const metrics = NAV_SIZES[size];
   const value = useMemo(() => ({
-    color: paint.ink, iconSize: metrics.icon, text: theme.type(metrics.text, variant === "none" && current ? "bold" : "medium"),
+    color: paint.ink, iconSize: metrics.icon, ownsIcons: true, text: theme.type(metrics.text, variant === "none" && current ? "bold" : "medium"),
   }), [paint.ink, metrics, theme, variant, current]);
   return (
     <PaintContext.Provider value={paint}>

@@ -3,7 +3,7 @@ import { useComposedRefs } from "../../lib/utils/useComposedRefs";
 import { useDirection } from "../../lib/utils/useDirection";
 import {
   SHADER_LIMITS, createInput, densityFor, grainTile, inputUniforms, moveInput, paramsOf, placeInput, pressInput, releaseInput, scrollInput, stepInput, strengthOf,
-  type ShaderDefinition, type ShaderPalette, type ShaderStrength,
+  type ShaderDefinition, type ShaderPalette, type ShaderStrength, type Sim,
 } from "../../lib/shaders-core";
 import { useEffect, useRef, type CSSProperties, type HTMLAttributes, type Ref } from "react";
 import { readPalette, toCss, type ShaderPaletteInput } from "./color";
@@ -103,7 +103,7 @@ export function Shader<P extends string = string>({
     let painter: Painter | null = null;
     const kinds = shader.input ?? [], hand = kinds.some((kind) => kind !== "scroll"), scrolls = kinds.includes("scroll");
     const input = createInput(), rest = createInput();
-    let moving = false, offset: number | null = null;
+    let sim: Sim | null = null, moving = false, offset: number | null = null;
     let numbers: ReturnType<typeof paramsOf> | null = null;
     const reacts = () => kinds.length > 0 && props.current.interactive && !calm.matches && painter!.fast;
 
@@ -142,7 +142,15 @@ export function Shader<P extends string = string>({
       }
       before = drawn = now;
       if (playing) clock += (Math.min(passed, 100) / 1000) * speed;
-      if (reacting) moving = stepInput(input, Math.max(passed, 8) / 1000);
+      if (reacting) {
+        const seconds = Math.max(passed, 8) / 1000;
+        moving = stepInput(input, seconds);
+        if (shader.sim && painter!.matter && width && height) {
+          sim ??= shader.sim.create(width, height, shader.sim.cells[touch.matches ? "phone" : "desktop"]);
+          if (shader.sim.step(sim, input, seconds)) moving = true;
+          shader.sim.read(sim);
+        }
+      } else sim = null;
       if (!colors || !width || !height) return;
 
       const wanted = shader.kind === "field" ? Math.max(1, shader.resolution ?? 1) : Math.min(devicePixelRatio || 1, SHADER_LIMITS.density);
@@ -151,7 +159,7 @@ export function Shader<P extends string = string>({
       if (target!.width !== w || target!.height !== h) { target!.width = w; target!.height = h; }
       const result = painter!.paint({
         shader, palette: colors.palette, dark: colors.dark, width, height, density, time: time ?? clock, scale, angle: (angle * Math.PI) / 180, seed, mirror: rtl,
-        strength: strengthOf(strength, colors.palette), pointer: reacting ? input.place : rest.place, inputs: inputUniforms(reacting ? input : rest, kinds), params: next,
+        strength: strengthOf(strength, colors.palette), pointer: reacting ? input.place : rest.place, inputs: inputUniforms(reacting ? input : rest, kinds), sim, params: next,
       }, context!);
       if (result === "wait") return;
       stale = false;
@@ -168,6 +176,7 @@ export function Shader<P extends string = string>({
     const sizes = new ResizeObserver(([entry]) => {
       width = entry!.contentRect.width;
       height = entry!.contentRect.height;
+      sim = null;
       wake();
     });
     const sight = new IntersectionObserver(([entry]) => {

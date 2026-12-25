@@ -15,7 +15,7 @@ One row per package. Read the package skill for exact exports and props.
 | Skill | Main exports | Use for |
 | --- | --- | --- |
 | `virtari-react-carousel` | `Carousel`, `CarouselSlide`, `CarouselPaginationLook` | Swiper-backed carousel with Virtari navigation, pagination, effects and horizontal or vertical tracks. |
-| `virtari-react-data-table` | `DataTable`, `DataTableBody`, `DataTableCell`, `DataTableColumnGuide`, `DataTableColumnVisibility`, `DataTableEmpty`, `DataTableFooter`, `DataTableFooterCell` | Composable TanStack table with controlled state, server requests, virtualization, editing, filters, alternate views and optional drag-and-drop. |
+| `virtari-react-data-table` | `DataTable`, `DataTableBody`, `DataTableCell`, `DataTableColumnGuide`, `DataTableColumnVisibility`, `DataTableEmpty`, `DataTableFooter`, `DataTableFooterCell` | Data table with sorting, filters, selection, paging, server requests, virtualization and editing, drawn as a table, cards, a list or a board, with optional row, card and column dragging. |
 | `virtari-react-flow` | `FlowCanvas`, `FlowNodeActions`, `FlowNodeBody`, `FlowNodeDescription`, `FlowNodeEyebrow`, `FlowNodeFooter`, `FlowNodeHeader`, `FlowNodeMeta` | React Flow canvas wrapper, node shells, badge edges, simple layered layout and browser persistence helpers. |
 | `virtari-react-table` | `Table`, `TableHeader`, `TableBody`, `TableFooter`, `TableRow`, `TableHead`, `TableCell`, `TableCaption` | Native semantic table primitives with independent frame, row treatment, density, sorting indicators and sticky columns. |
 
@@ -144,7 +144,7 @@ One row per package. Read the package skill for exact exports and props.
 | --- | --- | --- |
 | `virtari-charts-core` | `ChartRow`, `SankeyNodeInput`, `SankeyLinkInput`, `Corners`, `WaterfallStep`, `HeatCell`, `CalendarDay` | Chart types, number formats, springs, mark sizes and path geometry shared by the web and React Native charts, without DOM or React. |
 | `virtari-cli` | no component | Source-first CLI that installs editable Virtari source for React and React Native with transitive dependencies, protection of edited files, line diffs, the design-rule check and health checks. |
-| `virtari-shaders-core` | `Lab`, `ShaderParam`, `ShaderDefinition`, `ShaderPalette`, `ShaderStrength`, `ShaderPaletteName`, `ShaderInputState`, `BurstFront` | Shader sources, palettes, strengths and cost limits shared by the web and React Native shader packs, without DOM or React. |
+| `virtari-shaders-core` | `Lab`, `ShaderParam`, `Sim`, `ShaderSim`, `ShaderDefinition`, `ShaderPalette`, `ShaderStrength`, `ShaderPaletteName` | Shader sources, palettes, strengths and cost limits shared by the web and React Native shader packs, without DOM or React. |
 
 ## utilities
 

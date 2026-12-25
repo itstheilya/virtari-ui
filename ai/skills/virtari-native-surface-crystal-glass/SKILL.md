@@ -24,6 +24,7 @@ React Native package of Virtari Native (snapshot 0.1.0). It has no web twin; the
 - On iOS, Android 12 and older, and the web nothing can hold a picture, so what scrolls is the tint at the contrast floor with a shine from the top and a lit rim (crystalRim). test/contrast.test.ts holds muted text on it to 4.5:1 with the shine counted.
 - Android records only the live pieces while a page scrolls: one, the bar, in a list of cards with a button in each. Held glass is live while it comes into view, recorded again when things rest (or about once a second while something never rests), and only moved in between. Light glass is drawn once.
 - A card casts its own low shadow on every system, because the system's glass does not draw it.
+- What is selected looks as it does in liquid glass: a raised, nearly opaque fill on a track, the primary color on a part that stands alone.
 
 ## Known limits and mistakes to avoid
 
@@ -37,6 +38,7 @@ Related package IDs: `native-core`, `native-surface-liquid-glass`, `native-surfa
 
 - Every color, space, size, radius, type size, shadow and spring comes from the theme (`useTheme()`). Never write a literal value.
 - Every pressable is the Virtari `Pressable`, with a role, a name and a state.
+- Never give an icon beside text a `size`: the component that holds the text sets it. Beside a heading or a line of text, use `leftSection` of `Heading` or `Text`.
 - Lay out with `start` and `end`, never `left` and `right`. Nothing may overlap or clip in right-to-left, with large text, or in a glass surface mode.
 - Search the installed source before building: a component that exists is installed with `virtari add <item>`, not rebuilt.
 - Done means typecheck, tests and the native rule check pass. The full rules and conventions are kept once, in the `virtari-react-native` skill, which is installed next to this one; [design contracts](references/design.md) links to them.

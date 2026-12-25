@@ -161,6 +161,7 @@ export function BottomNav({
             : { paddingBottom: safeArea && !floating ? insets.bottom : 0, paddingHorizontal: floating || !safeArea ? 0 : Math.max(insets.left, insets.right) },
         ]}
       >
+        {paint.wash ? <View pointerEvents="none" style={[StyleSheet.absoluteFill, { borderRadius: paint.barRadius, backgroundColor: paint.wash }]} /> : null}
         <GestureDetector gesture={travel.gesture} touchAction={rail ? "pan-x" : "pan-y"}>
           <View
             key={`${variant}-${size}-${layout}`}
@@ -170,7 +171,7 @@ export function BottomNav({
           >
             {marked ? (
               <View pointerEvents="none" {...directionProps("ltr")} style={[StyleSheet.absoluteFill, PHYSICAL]}>
-                <Animated.View style={[{ backgroundColor: paint.markFill, borderRadius: paint.markRadius }, travel.indicatorStyle]} />
+                <Animated.View style={[{ backgroundColor: paint.markFill, borderRadius: paint.markRadius, boxShadow: paint.markShadow }, travel.indicatorStyle]} />
               </View>
             ) : null}
             <BottomNavContext.Provider value={context}>{children}</BottomNavContext.Provider>
@@ -233,7 +234,7 @@ export function BottomNavItem({
 
   const count = typeof badge === "number" ? badge : null;
   const words = [accessibilityLabel ?? label, count === null ? null : badgeLabel ?? `${count} unread`].filter(Boolean).join(", ");
-  const content = useMemo(() => ({ color: ink, iconSize: metrics.icon }), [ink, metrics.icon]);
+  const content = useMemo(() => ({ color: ink, ownsIcons: true, iconSize: metrics.icon }), [ink, metrics.icon]);
   const web = Platform.OS === "web";
   // Through the mark, which drops the press a browser reports when a drag ends.
   const guarded = travel?.onItemPress(id);
@@ -328,7 +329,7 @@ export function BottomNavFab({ icon, label, color = "primary", style, ...props }
   const theme = useTheme();
   const { layout } = useBottomNav();
   const ink = fabPaint(theme, color, false).ink;
-  const content = useMemo(() => ({ color: ink, iconSize: FAB.icon }), [ink]);
+  const content = useMemo(() => ({ color: ink, ownsIcons: true, iconSize: FAB.icon }), [ink]);
   return (
     // The lift is on the slot: the button's own press spring would replace a transform given to it.
     <View style={layout === "rail" ? styles.fabRail : [styles.fabSlot, layout === "bar" ? styles.lifted : null]}>

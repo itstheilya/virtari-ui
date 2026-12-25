@@ -97,20 +97,20 @@ function DemoNav({
   const [active, setActive] = useState(initialKey);
 
   const items = [
-    { key: "home", icon: <IconHome size={22} />, label: "Home" },
-    { key: "search", icon: <IconSearch size={22} />, label: "Search" },
+    { key: "home", icon: <IconHome />, label: "Home" },
+    { key: "search", icon: <IconSearch />, label: "Search" },
     ...(withFab
       ? ([] as const)
-      : ([{ key: "likes", icon: <IconHeart size={22} />, label: "Likes" }] as const)),
+      : ([{ key: "likes", icon: <IconHeart />, label: "Likes" }] as const)),
     {
       key: "alerts",
-      icon: <IconBell size={22} />,
+      icon: <IconBell />,
       label: "Alerts",
       badge: withBadges ? 3 : undefined,
     },
     {
       key: "me",
-      icon: <IconUser size={22} />,
+      icon: <IconUser />,
       label: "Profile",
       badge: withBadges ? true : undefined,
     },
@@ -139,7 +139,7 @@ function DemoNav({
           badge={"badge" in item ? item.badge : undefined}
         />
       ))}
-      {withFab && <BottomNavFab icon={<IconPlus size={26} />} label="Compose" />}
+      {withFab && <BottomNavFab icon={<IconPlus />} label="Compose" />}
       {after.map((item) => (
         <BottomNavItem
           key={item.key}
@@ -387,27 +387,27 @@ function BadgesDemo() {
   return (
     <BottomNav position="static" variant="ios">
       <BottomNavItem
-        icon={<IconHome size={22} />}
+        icon={<IconHome />}
         label="Home"
         active={active === "home"}
         onClick={() => setActive("home")}
       />
       <BottomNavItem
-        icon={<IconMessage2 size={22} />}
+        icon={<IconMessage2 />}
         label="Messages"
         active={active === "messages"}
         onClick={() => setActive("messages")}
         badge={12}
       />
       <BottomNavItem
-        icon={<IconBell size={22} />}
+        icon={<IconBell />}
         label="Alerts"
         active={active === "alerts"}
         onClick={() => setActive("alerts")}
         badge={128}
       />
       <BottomNavItem
-        icon={<IconUser size={22} />}
+        icon={<IconUser />}
         label="Profile"
         active={active === "me"}
         onClick={() => setActive("me")}
@@ -422,26 +422,26 @@ function FlatFabDemo() {
   return (
     <BottomNav position="static" variant="material">
       <BottomNavItem
-        icon={<IconHome size={22} />}
+        icon={<IconHome />}
         label="Home"
         active={active === "home"}
         onClick={() => setActive("home")}
       />
       <BottomNavItem
-        icon={<IconSearch size={22} />}
+        icon={<IconSearch />}
         label="Search"
         active={active === "search"}
         onClick={() => setActive("search")}
       />
-      <BottomNavFab icon={<IconPlus size={26} />} color="accent" label="Add" />
+      <BottomNavFab icon={<IconPlus />} color="accent" label="Add" />
       <BottomNavItem
-        icon={<IconBell size={22} />}
+        icon={<IconBell />}
         label="Alerts"
         active={active === "alerts"}
         onClick={() => setActive("alerts")}
       />
       <BottomNavItem
-        icon={<IconUser size={22} />}
+        icon={<IconUser />}
         label="Profile"
         active={active === "me"}
         onClick={() => setActive("me")}
@@ -461,19 +461,19 @@ function MinimalNav({
   return (
     <BottomNav position="static" variant={variant} elevated={elevated}>
       <BottomNavItem
-        icon={<IconHome size={22} />}
+        icon={<IconHome />}
         label="Home"
         active={active === "home"}
         onClick={() => setActive("home")}
       />
       <BottomNavItem
-        icon={<IconCompass size={22} />}
+        icon={<IconCompass />}
         label="Explore"
         active={active === "explore"}
         onClick={() => setActive("explore")}
       />
       <BottomNavItem
-        icon={<IconSettings size={22} />}
+        icon={<IconSettings />}
         label="Settings"
         active={active === "settings"}
         onClick={() => setActive("settings")}
@@ -487,26 +487,26 @@ function RtlDemo() {
   return (
     <BottomNav position="static" variant="material">
       <BottomNavItem
-        icon={<IconHome size={22} />}
+        icon={<IconHome />}
         label="خانه"
         active={active === "home"}
         onClick={() => setActive("home")}
       />
       <BottomNavItem
-        icon={<IconSearch size={22} />}
+        icon={<IconSearch />}
         label="جستجو"
         active={active === "search"}
         onClick={() => setActive("search")}
       />
       <BottomNavItem
-        icon={<IconBell size={22} />}
+        icon={<IconBell />}
         label="اعلان‌ها"
         active={active === "alerts"}
         onClick={() => setActive("alerts")}
         badge={5}
       />
       <BottomNavItem
-        icon={<IconUser size={22} />}
+        icon={<IconUser />}
         label="پروفایل"
         active={active === "me"}
         onClick={() => setActive("me")}

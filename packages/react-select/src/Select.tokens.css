@@ -1,129 +1,125 @@
 @layer design-system.components {
-  /* ─────────────────────────────────────────────
-   * 1. Base tokens
-   *    Semantic → component mapping with fallbacks
-   *    so the package works standalone if dropped
-   *    into a project without @virtari-packages/tokens.
-   * ───────────────────────────────────────────── */
+  /* Base tokens */
 
-  /* ── Trigger ── */
+  /* Trigger */
   :is(.vds-select-trigger, .vds-select-control) {
     /* Layout (md defaults — shared ramp with Button, Input, Toggle) */
-    --select-trigger-height: var(--vds-size-md, 2.25rem);
-    --select-trigger-gap: var(--vds-space-2, 0.5rem);
-    --select-trigger-padding-inline: var(--vds-space-3, 0.75rem);
+    --select-trigger-height: var(--vds-size-md);
+    --select-trigger-gap: var(--vds-space-2);
+    --select-trigger-padding-inline: var(--vds-space-3);
     --select-trigger-padding-block: 0;
     --select-trigger-optical-offset: var(--vds-control-optical-offset, 0px);
     --select-trigger-radius: var(--vds-radius-input, var(--vds-radius-element, 0.5rem));
     --select-trigger-border-width: 1px;
 
     /* Typography */
-    --select-trigger-font-family: var(--vds-font-sans, ui-sans-serif, system-ui, sans-serif);
-    --select-trigger-font-size: var(--vds-text-sm, 0.875rem);
-    --select-trigger-font-weight: var(--vds-font-weight-normal, 400);
+    --select-trigger-font-family: var(--vds-font-sans);
+    --select-trigger-font-size: var(--vds-text-sm);
+    --select-trigger-icon-size: 1rem;
+    --select-value-icon-size: var(--vds-icon-beside-sm);
+    --select-trigger-font-weight: var(--vds-font-weight-normal);
     --select-trigger-line-height: var(--vds-control-line-height, 1.5);
 
     /* Colors — soft appearance (default) */
-    --select-trigger-bg: var(--vds-field-bg, var(--vds-color-surface-field, var(--vds-color-surface, #ffffff)));
+    --select-trigger-bg: var(--vds-field-bg, var(--vds-color-surface-field, var(--vds-color-surface)));
     --select-trigger-shadow: inset 0 -1px 0 var(--_field-line, var(--vds-field-indicator, transparent)), var(--vds-field-shadow, 0 0 transparent);
     --select-trigger-backdrop: var(--vds-control-backdrop, none);
-    --select-trigger-bg-hover: var(--vds-field-bg, var(--vds-color-surface-hover, #f9fafb));
-    --select-trigger-border-color: var(--vds-field-border, var(--vds-color-border-interactive, #6b7280));
-    --select-trigger-border-color-hover: var(--vds-field-border-hover, var(--vds-color-neutral-10, #4b5563));
-    --select-trigger-text-color: var(--vds-color-text, #111827);
-    --select-trigger-placeholder-color: var(--vds-color-text-placeholder, #4b5563);
-    --select-trigger-icon-color: var(--vds-color-text-muted, #6b7280);
+    --select-trigger-bg-hover: var(--vds-field-bg, var(--vds-color-surface-hover));
+    --select-trigger-border-color: var(--vds-field-border, var(--vds-color-border-interactive));
+    --select-trigger-border-color-hover: var(--vds-field-border-hover, var(--vds-color-neutral-10));
+    --select-trigger-text-color: var(--vds-color-text);
+    --select-trigger-placeholder-color: var(--vds-color-text-placeholder);
+    --select-trigger-icon-color: var(--vds-color-text-muted);
     --select-trigger-icon-opacity: 1;
 
     /* Focus ring */
-    --select-trigger-focus-ring-color: var(--vds-color-ring, #6366f1);
-    --select-trigger-focus-ring-width: var(--vds-focus-ring-width, 2px);
-    --select-trigger-focus-ring-offset: var(--vds-focus-ring-offset, 2px);
-    --select-trigger-focus-border-color: var(--vds-field-focus-border, var(--vds-color-text-muted, #6366f1));
+    --select-trigger-focus-ring-color: var(--vds-color-ring);
+    --select-trigger-focus-ring-width: var(--vds-focus-ring-width);
+    --select-trigger-focus-ring-offset: var(--vds-focus-ring-offset);
+    --select-trigger-focus-border-color: var(--vds-field-focus-border, var(--vds-color-text-muted));
 
     /* Motion */
-    --select-trigger-transition-duration: var(--vds-duration-fast, 100ms);
+    --select-trigger-transition-duration: var(--vds-duration-fast);
     --select-trigger-transition-easing: var(--vds-ease-out, cubic-bezier(0, 0, 0.2, 1));
   }
 
-  /* ── Content (popover panel) ── */
+  /* Content (popover panel) */
   .vds-select-content {
-    --select-content-bg: var(--vds-overlay-bg, var(--vds-color-surface, #ffffff));
-    --select-content-border-color: var(--vds-overlay-border, var(--vds-color-border-muted, #e5e7eb));
+    --select-content-bg: var(--vds-overlay-bg, var(--vds-color-surface));
+    --select-content-border-color: var(--vds-overlay-border, var(--vds-color-border-muted));
     --select-content-border-width: 1px;
     --select-content-radius: var(--vds-radius-select-content, var(--vds-radius-element, 0.5rem));
     --select-content-shadow: var(--vds-overlay-shadow, var(--vds-shadow-lg));
     /* Rows lie inside the panel, so their corners can follow it. */
-    --select-content-padding: var(--vds-space-1, 0.25rem);
-    --select-content-z-index: var(--vds-z-dropdown, 1500);
+    --select-content-padding: var(--vds-space-1);
+    --select-content-z-index: var(--vds-z-dropdown);
 
-    --select-content-transition-duration: var(--vds-spring-slide-duration, 330ms);
-    --select-content-transition-duration-out: calc(var(--vds-duration-fast, 100ms) * 1.2);
+    --select-content-transition-duration: var(--vds-spring-slide-duration);
+    --select-content-transition-duration-out: calc(var(--vds-duration-fast) * 1.2);
     --select-content-transition-easing: var(--vds-spring-slide, cubic-bezier(0.32, 0.72, 0, 1));
     --select-content-transition-easing-out: var(--vds-ease-swift, cubic-bezier(0.23, 1, 0.32, 1));
-    --select-content-fade-duration: calc(var(--vds-duration-fast, 100ms) * 1.2);
+    --select-content-fade-duration: calc(var(--vds-duration-fast) * 1.2);
     --select-content-enter-scale: 0.94 0.6;
     --select-content-exit-scale: 0.97 0.92;
   }
 
-  /* ── Item ── */
+  /* Item */
   .vds-select-item {
-    --select-item-gap: var(--vds-space-2, 0.5rem);
-    --select-item-padding-inline: var(--vds-space-2, 0.5rem);
-    --select-item-padding-block: var(--vds-space-2, 0.5rem);
+    --select-item-gap: var(--vds-space-2);
+    --select-item-padding-inline: var(--vds-space-2);
+    --select-item-padding-block: var(--vds-space-2);
     /* The panel's corner less its border and padding. */
     --select-item-radius: max(
       0px,
-      var(--select-content-radius, var(--vds-radius-select-content, 1.25rem)) - var(--select-content-border-width, 1px) - var(--select-content-padding, var(--vds-space-1, 0.25rem))
+      var(--select-content-radius, var(--vds-radius-select-content, 1.25rem)) - var(--select-content-border-width, 1px) - var(--select-content-padding, var(--vds-space-1))
     );
-    --select-item-font-size: var(--vds-text-sm, 0.875rem);
+    --select-item-font-size: var(--vds-text-sm);
+    --select-value-icon-size: var(--vds-icon-beside-sm);
 
     --select-item-bg: transparent;
-    --select-item-bg-highlighted: var(--vds-color-neutral-a4, var(--vds-color-bg-muted, #f3f4f6));
-    --select-item-text-color: var(--vds-color-text, #111827);
+    --select-item-bg-highlighted: var(--vds-color-neutral-a4, var(--vds-color-bg-muted));
+    --select-item-text-color: var(--vds-color-text);
     /* Moves towards the text shade as the panel turns to glass. */
-    --select-item-indicator-color: color-mix(in oklch, var(--vds-color-primary-9, #6366f1) calc(2 * var(--vds-control-fill, 100%) - 100%), var(--vds-color-primary-text, #4338ca));
+    --select-item-indicator-color: color-mix(in oklch, var(--vds-color-primary-9) calc(2 * var(--vds-control-fill, 100%) - 100%), var(--vds-color-primary-text));
 
-    --select-item-transition-duration: var(--vds-duration-fastest, 50ms);
+    --select-item-transition-duration: var(--vds-duration-fastest);
     --select-item-transition-easing: var(--vds-ease-out, cubic-bezier(0, 0, 0.2, 1));
   }
 
-  /* ── Label (group heading) ── */
+  /* Label (group heading) */
   .vds-select-label {
-    --select-label-padding-inline: var(--vds-space-2, 0.5rem);
-    --select-label-padding-block: var(--vds-space-1-5, 0.375rem);
-    --select-label-font-size: var(--vds-text-xs, 0.75rem);
-    --select-label-font-weight: var(--vds-font-weight-semibold, 600);
-    --select-label-text-color: var(--vds-color-text-muted, #6b7280);
-    --select-label-letter-spacing: var(--vds-tracking-wider, 0.05em);
+    --select-label-padding-inline: var(--vds-space-2);
+    --select-label-padding-block: var(--vds-space-1-5);
+    --select-label-font-size: var(--vds-text-xs);
+    --select-label-font-weight: var(--vds-font-weight-semibold);
+    --select-label-text-color: var(--vds-color-text-muted);
+    --select-label-letter-spacing: var(--vds-tracking-wider);
   }
 
-  /* ── Separator ── */
+  /* Separator */
   .vds-select-separator {
-    --select-separator-color: var(--vds-color-border-muted, #e5e7eb);
-    --select-separator-margin-block: var(--vds-space-1, 0.25rem);
+    --select-separator-color: var(--vds-color-border-muted);
+    --select-separator-margin-block: var(--vds-space-1);
   }
 
-  /* ── Empty state row ── */
+  /* Empty state row */
   .vds-select-empty {
-    --select-empty-padding-inline: var(--vds-space-2, 0.5rem);
-    --select-empty-padding-block: var(--vds-space-3, 0.75rem);
-    --select-empty-font-size: var(--vds-text-sm, 0.875rem);
-    --select-empty-text-color: var(--vds-color-text-muted, #6b7280);
+    --select-empty-padding-inline: var(--vds-space-2);
+    --select-empty-padding-block: var(--vds-space-3);
+    --select-empty-font-size: var(--vds-text-sm);
+    --select-empty-text-color: var(--vds-color-text-muted);
   }
 
-  /* ─────────────────────────────────────────────
-   * 2. Appearance variants (trigger only)
-   * ───────────────────────────────────────────── */
+  /* Appearance variants (trigger only) */
 
   /* outline — same as soft default but flat surface */
   :is(.vds-select-trigger, .vds-select-control)[data-appearance="outline"] {
     --select-trigger-border-color: var(--vds-outline-field-border, var(--vds-color-neutral-a6));
     --select-trigger-border-color-hover: var(--vds-outline-field-border-hover, var(--vds-color-neutral-a8));
     /* Unfilled, except in the liquid style, where text needs some glass behind it. */
-    --select-trigger-bg: color-mix(in oklch, transparent var(--vds-control-fill, 100%), var(--vds-color-surface-field, #ffffff));
+    --select-trigger-bg: color-mix(in oklch, transparent var(--vds-control-fill, 100%), var(--vds-color-surface-field));
     --select-trigger-shadow: var(--vds-control-rim, 0 0 0 0 transparent);
-    --select-trigger-bg-hover: color-mix(in oklch, var(--vds-color-surface-hover, #f9fafb) var(--vds-control-fill, 100%), transparent);
+    --select-trigger-bg-hover: color-mix(in oklch, var(--vds-color-surface-hover) var(--vds-control-fill, 100%), transparent);
   }
 
   /* ghost — borderless until hover */
@@ -131,81 +127,90 @@
     --select-trigger-bg: transparent;
     --select-trigger-shadow: none;
     --select-trigger-backdrop: none;
-    --select-trigger-bg-hover: color-mix(in oklch, var(--vds-color-bg-muted, #f3f4f6) var(--vds-control-solid-fill, 100%), transparent);
+    --select-trigger-bg-hover: color-mix(in oklch, var(--vds-color-bg-muted) var(--vds-control-solid-fill, 100%), transparent);
     --select-trigger-border-color: transparent;
     --select-trigger-border-color-hover: transparent;
   }
 
   /* filled — muted filled surface */
   :is(.vds-select-trigger, .vds-select-control)[data-appearance="filled"] {
-    --select-trigger-bg: color-mix(in oklch, var(--vds-color-bg-muted, #f3f4f6) var(--vds-control-fill, 100%), transparent);
+    --select-trigger-bg: color-mix(in oklch, var(--vds-color-bg-muted) var(--vds-control-fill, 100%), transparent);
     --select-trigger-shadow: var(--vds-control-rim, 0 0 0 0 transparent);
-    --select-trigger-bg-hover: color-mix(in oklch, var(--vds-color-bg-subtle, #e5e7eb) var(--vds-control-fill, 100%), transparent);
+    --select-trigger-bg-hover: color-mix(in oklch, var(--vds-color-bg-subtle) var(--vds-control-fill, 100%), transparent);
     --select-trigger-border-color: transparent;
     --select-trigger-border-color-hover: transparent;
   }
 
-  /* ─────────────────────────────────────────────
-   * 3. Sizes (trigger — layout tokens only)
-   *    Shared ramp with Button / Input / Toggle
-   * ───────────────────────────────────────────── */
+  /* Sizes (trigger — layout tokens only) */
 
   :is(.vds-select-trigger, .vds-select-control)[data-size="2xs"] {
-    --select-trigger-height: var(--vds-size-2xs, 1.5rem);
-    --select-trigger-padding-inline: var(--vds-space-1-5, 0.375rem);
-    --select-trigger-font-size: var(--vds-text-xs, 0.75rem);
+    --select-trigger-height: var(--vds-size-2xs);
+    --select-trigger-padding-inline: var(--vds-space-1-5);
+    --select-trigger-font-size: var(--vds-text-xs);
+    --select-trigger-icon-size: 0.875rem;
+    --select-value-icon-size: var(--vds-icon-beside-xs);
   }
   :is(.vds-select-trigger, .vds-select-control)[data-size="xs"] {
-    --select-trigger-height: var(--vds-size-xs, 1.75rem);
-    --select-trigger-padding-inline: var(--vds-space-2, 0.5rem);
-    --select-trigger-font-size: var(--vds-text-xs, 0.75rem);
+    --select-trigger-height: var(--vds-size-xs);
+    --select-trigger-padding-inline: var(--vds-space-2);
+    --select-trigger-font-size: var(--vds-text-xs);
+    --select-trigger-icon-size: 0.875rem;
+    --select-value-icon-size: var(--vds-icon-beside-xs);
   }
   :is(.vds-select-trigger, .vds-select-control)[data-size="sm"] {
-    --select-trigger-height: var(--vds-size-sm, 2rem);
-    --select-trigger-padding-inline: var(--vds-space-2-5, 0.625rem);
-    --select-trigger-font-size: var(--vds-text-sm, 0.875rem);
+    --select-trigger-height: var(--vds-size-sm);
+    --select-trigger-padding-inline: var(--vds-space-2-5);
+    --select-trigger-font-size: var(--vds-text-sm);
+    --select-trigger-icon-size: 1rem;
+    --select-value-icon-size: var(--vds-icon-beside-sm);
   }
   /* md uses defaults */
   :is(.vds-select-trigger, .vds-select-control)[data-size="lg"] {
-    --select-trigger-height: var(--vds-size-lg, 2.5rem);
-    --select-trigger-padding-inline: var(--vds-space-4, 1rem);
-    --select-trigger-font-size: var(--vds-text-base, 1rem);
+    --select-trigger-height: var(--vds-size-lg);
+    --select-trigger-padding-inline: var(--vds-space-4);
+    --select-trigger-font-size: var(--vds-text-base);
+    --select-trigger-icon-size: 1.125rem;
+    --select-value-icon-size: var(--vds-icon-beside-base);
   }
   :is(.vds-select-trigger, .vds-select-control)[data-size="xl"] {
-    --select-trigger-height: var(--vds-size-xl, 2.75rem);
-    --select-trigger-padding-inline: var(--vds-space-5, 1.25rem);
-    --select-trigger-font-size: var(--vds-text-lg, 1.125rem);
+    --select-trigger-height: var(--vds-size-xl);
+    --select-trigger-padding-inline: var(--vds-space-5);
+    --select-trigger-font-size: var(--vds-text-lg);
+    --select-trigger-icon-size: 1.25rem;
+    --select-value-icon-size: var(--vds-icon-beside-lg);
   }
   :is(.vds-select-trigger, .vds-select-control)[data-size="2xl"] {
-    --select-trigger-height: var(--vds-size-2xl, 3.25rem);
-    --select-trigger-padding-inline: var(--vds-space-6, 1.5rem);
-    --select-trigger-font-size: var(--vds-text-xl, 1.25rem);
+    --select-trigger-height: var(--vds-size-2xl);
+    --select-trigger-padding-inline: var(--vds-space-6);
+    --select-trigger-font-size: var(--vds-text-xl);
+    --select-trigger-icon-size: 1.375rem;
+    --select-value-icon-size: var(--vds-icon-beside-xl);
   }
 
   /* Size ramp also affects item padding/text for readability parity */
   .vds-select-content[data-size="2xs"] .vds-select-item,
   .vds-select-content[data-size="xs"] .vds-select-item {
-    --select-item-padding-block: var(--vds-space-1-5, 0.375rem);
-    --select-item-font-size: var(--vds-text-xs, 0.75rem);
+    --select-item-padding-block: var(--vds-space-1-5);
+    --select-item-font-size: var(--vds-text-xs);
+    --select-value-icon-size: var(--vds-icon-beside-xs);
   }
   .vds-select-content[data-size="lg"] .vds-select-item,
   .vds-select-content[data-size="xl"] .vds-select-item,
   .vds-select-content[data-size="2xl"] .vds-select-item {
-    --select-item-padding-block: var(--vds-space-2-5, 0.625rem);
-    --select-item-font-size: var(--vds-text-base, 1rem);
+    --select-item-padding-block: var(--vds-space-2-5);
+    --select-item-font-size: var(--vds-text-base);
+    --select-value-icon-size: var(--vds-icon-beside-base);
   }
 
-  /* ─────────────────────────────────────────────
-   * 4. States
-   * ───────────────────────────────────────────── */
+  /* States */
 
   /* Invalid (form error) */
   :is(.vds-select-trigger, .vds-select-control)[aria-invalid="true"] {
-    --select-trigger-border-color: var(--vds-color-danger-solid, #ef4444);
+    --select-trigger-border-color: var(--vds-color-danger-solid);
     --_field-line: transparent;
-    --select-trigger-border-color-hover: var(--vds-color-danger-solid-hover, #dc2626);
-    --select-trigger-focus-ring-color: var(--vds-color-danger-solid, #ef4444);
-    --select-trigger-focus-border-color: var(--vds-field-focus-border-error, var(--vds-color-danger-text, #ef4444));
+    --select-trigger-border-color-hover: var(--vds-color-danger-solid-hover);
+    --select-trigger-focus-ring-color: var(--vds-color-danger-solid);
+    --select-trigger-focus-border-color: var(--vds-field-focus-border-error, var(--vds-color-danger-text));
   }
 
   /* Loading — slightly dim chevron, trigger stays interactive enough to close */
@@ -222,6 +227,6 @@
 
   /* Item — disabled + selected */
   .vds-select-item[data-disabled] {
-    --select-item-text-color: var(--vds-color-text-disabled, #9ca3af);
+    --select-item-text-color: var(--vds-color-text-disabled);
   }
 }

@@ -4,7 +4,7 @@ import Animated, { useAnimatedStyle, useSharedValue } from "react-native-reanima
 import IconAlertCircle from "@tabler/icons-react-native/IconAlertCircle";
 import IconCheck from "@tabler/icons-react-native/IconCheck";
 import IconMinus from "@tabler/icons-react-native/IconMinus";
-import { BaseText, ContentStyleContext, Surface, controlText, readableText, useControlGlass, useDirection, useReducedMotion, useTheme, useCorner, type FontWeight, type TextSize } from "../../lib/core";
+import { BaseText, ContentStyleContext, Surface, controlText, readableText, useControlGlass, useDirection, useGlassMode, useReducedMotion, useTheme, useCorner, type FontWeight, type TextSize } from "../../lib/core";
 import { Icon } from "../icons";
 import { Collapse, Pressable, type PressableProps } from "../../lib/primitives";
 import { fadeTo, springTo, withAlpha, type ViewRef } from "../../lib/utils";
@@ -162,6 +162,9 @@ export function ChoiceChip({ state, size, error, disabled, style, children, ...p
   const theme = useTheme();
   const reduced = useReducedMotion();
   const paint = choicePaint(theme, error);
+  // In a glass mode a chosen pill is filled, because a faint wash would not tell it from its neighbours.
+  const filled = useGlassMode();
+  const chosenInk = filled ? paint.ink : paint.text;
   const metrics = CHIP_SIZES[size];
   const gap = theme.space[1.5];
   const on = state !== false;
@@ -197,10 +200,10 @@ export function ChoiceChip({ state, size, error, disabled, style, children, ...p
         style,
       ]}
     >
-      <Animated.View pointerEvents="none" style={[styles.over, { borderRadius: radius, borderWidth: CARD_BORDER, borderColor: paint.solid, backgroundColor: paint.wash }, chosen]} />
-      <Animated.View style={marking}><Glyph mixed={state === "indeterminate"} size={metrics.icon} color={paint.text} /></Animated.View>
+      <Animated.View pointerEvents="none" style={[styles.over, { borderRadius: radius, borderWidth: CARD_BORDER, borderColor: paint.solid, backgroundColor: filled ? paint.solid : paint.wash }, chosen]} />
+      <Animated.View style={marking}><Glyph mixed={state === "indeterminate"} size={metrics.icon} color={chosenInk} /></Animated.View>
       <Animated.View style={[styles.chipLabel, moving]}>
-        <Tinted color={on ? paint.text : theme.color.text} size={metrics.text} weight="medium" icon={metrics.icon + 2}>{children}</Tinted>
+        <Tinted color={on ? chosenInk : theme.color.text} size={metrics.text} weight="medium" icon={metrics.icon + 2}>{children}</Tinted>
       </Animated.View>
     </Pressable>
   );
@@ -260,7 +263,7 @@ export function ChoiceGroupFrame({ label, description, error, required = false, 
       <View accessibilityLiveRegion="polite" aria-live="polite">
         <Collapse open={Boolean(error)}>
           <View style={[styles.error, { gap: theme.space[1] }]}>
-            <Tinted color={theme.color.dangerText} size="xs" icon={14}>
+            <Tinted color={theme.color.dangerText} size="xs" icon={16}>
               <Icon icon={IconAlertCircle} />
               {error}
             </Tinted>

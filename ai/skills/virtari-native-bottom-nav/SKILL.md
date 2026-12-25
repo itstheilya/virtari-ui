@@ -27,7 +27,7 @@ React Native package of Virtari Native (snapshot 0.1.0). It mirrors the web pack
 - useAutoHide() returns hidden and onScroll. Give onScroll to the screen's scroll view with scrollEventThrottle={16} and hidden to BottomNav: the bar slides away going down and returns going up. With reduced motion it stays.
 - badge is true for a dot, a number for a count (99+ above 99) or your own node. A count is added to the item's spoken name as "3 unread"; replace the words with badgeLabel.
 - BottomNavFab is the one main action, raised out of the bar. Put it between the items and give it a label. In a rail and in a low bar it sits in line.
-- With liquidGlass the material and floating marks rest as a soft darker pill as wide as their item, and lift into a drop of clear glass, 16 points larger, while held, dragged or on their way after a press. Resting a finger on another item draws it over. underline keeps its line and ios has no mark.
+- With liquidGlass or crystalGlass the material and floating marks rest as a raised, nearly opaque pill as wide as their item, lighter than the bar and with a small shadow, and the current item takes the primary text color (nearly white in dark). They lift into a drop of clear glass, 16 points larger, while held, dragged or on their way after a press. Resting a finger on another item draws it over. underline keeps its line and ios has no mark.
 
 ## Known limits and mistakes to avoid
 
@@ -45,6 +45,7 @@ Related package IDs: `native-tabs`, `native-header`, `native-nav`. Discover thei
 
 - Every color, space, size, radius, type size, shadow and spring comes from the theme (`useTheme()`). Never write a literal value.
 - Every pressable is the Virtari `Pressable`, with a role, a name and a state.
+- Never give an icon beside text a `size`: the component that holds the text sets it. Beside a heading or a line of text, use `leftSection` of `Heading` or `Text`.
 - Lay out with `start` and `end`, never `left` and `right`. Nothing may overlap or clip in right-to-left, with large text, or in a glass surface mode.
 - Search the installed source before building: a component that exists is installed with `virtari add <item>`, not rebuilt.
 - Done means typecheck, tests and the native rule check pass. The full rules and conventions are kept once, in the `virtari-react-native` skill, which is installed next to this one; [design contracts](references/design.md) links to them.

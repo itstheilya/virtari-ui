@@ -25,6 +25,7 @@ React Native package of Virtari Native (snapshot 0.1.0). It mirrors the web pack
 - DropdownMenuSub unfolds inside the menu, because a phone has no room beside it. A held finger that rests on the row opens it. Use one level at most.
 - Put icons in leftSection and short hints in rightSection. They take the row's color and size.
 - The menu flips to the side with more room, stays inside the safe area and above a docked keyboard, and scrolls when it is taller than the room. It is placed again when the device turns while it is open. Android back and Escape close it, and focus returns to the trigger. align="end" suits a trigger at the end of a row.
+- A chosen radio or checkbox row has a check. With liquidGlass or crystalGlass its words take the primary hue too.
 
 ## Known limits and mistakes to avoid
 
@@ -39,6 +40,7 @@ Related package IDs: `native-button`, `native-select`, `native-popover`, `native
 
 - Every color, space, size, radius, type size, shadow and spring comes from the theme (`useTheme()`). Never write a literal value.
 - Every pressable is the Virtari `Pressable`, with a role, a name and a state.
+- Never give an icon beside text a `size`: the component that holds the text sets it. Beside a heading or a line of text, use `leftSection` of `Heading` or `Text`.
 - Lay out with `start` and `end`, never `left` and `right`. Nothing may overlap or clip in right-to-left, with large text, or in a glass surface mode.
 - Search the installed source before building: a component that exists is installed with `virtari add <item>`, not rebuilt.
 - Done means typecheck, tests and the native rule check pass. The full rules and conventions are kept once, in the `virtari-react-native` skill, which is installed next to this one; [design contracts](references/design.md) links to them.

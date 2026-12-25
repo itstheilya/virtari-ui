@@ -35,6 +35,7 @@ Never: change a component's look by editing it, reach into its classes or DOM fr
 | One of two to five options, all visible | `RadioGroup`; `SegmentedControl` when it switches a view | `Select` for two or three options. |
 | One of many options | `Select`; `Combobox` when it must be searched, hold several values or load options | `RadioGroup` with more than seven items. |
 | One line of text | `Input`; `PasswordInput` for a password | `Textarea` with one row. |
+| An icon, a clear button or a unit inside a field | `InputField` with `leftSection={<InputIcon>…</InputIcon>}` and `clearable`; `InputWrapper` with `InputIcon` without a label; `InputGroup` with `InputAddon` for a unit. They make room for the text in both directions. | An icon placed over an `Input`, padding set by hand to make room for it. |
 | Several lines of plain text | `Textarea` | An editor. |
 | A number with steps or limits | `NumberInput` | `Input` with `type="number"`. |
 | A value on a range, where the exact number matters less | `Slider` | `NumberInput`. |
@@ -77,8 +78,6 @@ Never: change a component's look by editing it, reach into its classes or DOM fr
 | A line between regions | `Separator` | A border on a neighbor, a bare `hr`. |
 | An icon | `Icon` with an exported Tabler icon | An inline SVG, an icon font, an emoji. |
 | Events in time order | `Timeline` | A list with hand-drawn lines. |
-| Rows and columns of plain data | `Table` with its parts | `div` rows. |
-| Data that is sorted, filtered, paged, edited or very long | `DataTable` | `Table` with hand-written sorting. |
 | A chart or a number with its change | `ChartCard` and the chart components; see the `virtari-charts` skill | A second chart library, hand-drawn SVG. |
 | Slides | `Carousel` | A scroll container with hand-made arrows. |
 | A node diagram | `FlowCanvas` | Absolutely placed boxes. |
@@ -96,6 +95,32 @@ Never: change a component's look by editing it, reach into its classes or DOM fr
 | Columns with spans that change by breakpoint | `Row` | A hand-written media query. |
 | A region that scrolls inside the page | `ScrollArea` | `overflow: auto` on a fixed-height `div`. |
 | Text only for screen readers | `VisuallyHidden` | A hand-written clip rule. |
+
+| Need | Use | Not |
+| --- | --- | --- |
+| Records that people sort, search, filter, page through, select, edit, reorder or export | `DataTable` | `Table` with hand-written sorting, selection or paging. |
+| More than about 50 records, or a number that can grow without a limit | `DataTable` with pages or virtualization | `Table`, or `Card`s made in a loop. |
+| The same records as a table, cards, a list or a board, with a switch between them | `DataTable` once, with `DataTable.ViewModeToggle` and `DataTable.Views` | `Tabs` with a separate grid of `Card`s, list or board in each panel. |
+| Tasks, deals or tickets in columns by status, with cards that are dragged from one to the next | `DataTable` with its `DataTable.Board` view (web) | Hand-made columns with a drag library. |
+| A table of records that must also work on a phone | `DataTable` with the `auto` view, which turns to cards when it gets narrow | A table that is only cut off, or a second layout written for phones. |
+| A few fixed rows that are only read: a price comparison, a specification, a summary with totals | `Table` with its parts | `DataTable`, `div` rows. |
+| Fewer than about 20 things that people browse by picture and open, with nothing to sort or select | `Grid` with a `Card` for each | `DataTable`. |
+| The fields of one single record | `Card` or `Section` with labels and values | `Table` or `DataTable` with one row. |
+| One choice out of a list | `Select`, `Combobox` or `RadioGroup` | `DataTable` with a checkbox per row. |
+| Nested folders or pages | `TreeView` | `DataTable` with hand-made indents. |
+| Things that happened, in time order | `Timeline` | `DataTable` with one date column. |
+
+**Parts count too.** The table also holds for a part inside another component: the search field of a table, the buttons of a calendar, a shortcut in a menu, a chevron. If Virtari has it, use it there as well. Never draw a second one, not even a small one that looks the same. An icon inside a field goes into `leftSection` of `InputField` or into `InputWrapper` with `InputIcon`, which make room for the text; never lay it over an `Input`.
+
+### Records: DataTable, Table or cards
+
+Stop at the first yes, and say in the report which one it was.
+
+1. Will people sort, search, filter, page through, select, edit, reorder or switch the view of these records, now or with real data? `DataTable`.
+2. Can there be more than about 50, or a number that grows without a limit? `DataTable`.
+3. Is it a small set of rows and columns that is only read? `Table`. Without columns to compare: `Card`s in a `Grid`.
+
+Never build sorting, selection, paging, a card view, a board or row dragging around `Table` or a loop of `Card`s: `DataTable` has them, from one set of columns. Never use `DataTable` for a few fixed rows. The reasons and the settings to choose are under "Records: when to use DataTable" in [component-rules.md](references/component-rules.md).
 
 A need that is not in the table is looked up in the full component list before anything is built.
 
@@ -136,11 +161,16 @@ A need that is not in the table is looked up in the full component list before a
 | VCP018 | a limit in `scripts/weight-budget.json` raised to make `pnpm weight:check` pass, without a written reason | make the change smaller, or ask the person | review |
 | VCP013 | a `virtari-allow` comment, a deleted or loosened test, or a changed rule added to make a check pass | fix the cause, or ask the person | review |
 | VCP019 | a crash, not-found, no-access, offline or maintenance page that does not fill its window or region, does not sit in its middle, or offers no action; a React application with no `ErrorBoundary` around it | `ErrorPage` with one solid action, inside an `ErrorBoundary`; follow "Error pages" in the design rules | review |
+| VCP020 | a part inside a screen or a component, such as a search field, a button, a menu, a badge or a shortcut, that is drawn again while Virtari has it; in the Virtari repository, a raw element that `scripts/component-reuse.json` does not list | the existing component, configured with its props; see "Parts count too" | review |
+| VCP021 | an icon, a clear button or a unit that lies over the text of a field, or room made for it with hand-set padding | `leftSection` and `clearable` of `InputField`, `InputWrapper` with `InputIcon`, or `InputGroup` with `InputAddon` | review |
+| VCP022 | records shown with `Table`, a loop of `Card`s or a hand-made list or board although people sort, search, filter, page, select, edit or reorder them or there can be more than about 50; or `DataTable` for a few fixed rows that are only read | the three questions in "Records: when to use DataTable" | review |
 
 ## Before reporting
 
 - [ ] The ladder step is named; for a new component the five conditions are written out.
-- [ ] Every component is the one the table names for that need.
+- [ ] Every component is the one the table names for that need, also for the parts inside another component.
+- [ ] Every set of records is a `DataTable`, a `Table` or `Card`s for the reason the three questions give.
+- [ ] In the Virtari repository, `pnpm reuse:check` passes, and every new entry in `scripts/component-reuse.json` is named with its reason.
 - [ ] No file in the Virtari target changed, or the change is allowed and listed.
 - [ ] No selector reaches into a component and no own name starts with `vds-`.
 - [ ] Only the components and the one surface mode the work uses were installed.

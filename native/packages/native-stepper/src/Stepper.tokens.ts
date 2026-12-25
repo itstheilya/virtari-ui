@@ -10,9 +10,9 @@ export type StepperAnimation = "none" | "fade" | "slide" | "scale";
 export type StepperLine = "solid" | "dashed";
 
 export const STEPPER_SIZES: Record<StepperSize, { indicator: number; icon: number; number: TextSize; label: TextSize; description: TextSize; connector: number }> = {
-  sm: { indicator: 26, icon: 13, number: "xs", label: "xs", description: "xs", connector: 2 },
-  md: { indicator: 32, icon: 16, number: "sm", label: "sm", description: "xs", connector: 3 },
-  lg: { indicator: 40, icon: 20, number: "base", label: "base", description: "sm", connector: 3 },
+  sm: { indicator: 26, icon: 16, number: "xs", label: "xs", description: "xs", connector: 2 },
+  md: { indicator: 32, icon: 20, number: "sm", label: "sm", description: "xs", connector: 3 },
+  lg: { indicator: 40, icon: 22, number: "base", label: "base", description: "sm", connector: 3 },
 };
 
 /** Width of the halo around the current step. */

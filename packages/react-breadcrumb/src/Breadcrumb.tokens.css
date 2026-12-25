@@ -18,6 +18,7 @@
     /* Typography */
     --breadcrumb-font-family: var(--vds-font-sans, ui-sans-serif, system-ui, sans-serif);
     --breadcrumb-font-size: var(--vds-text-sm, 0.875rem);
+    --breadcrumb-leading-icon-size: var(--vds-icon-beside-sm, 1.25rem);
     --breadcrumb-font-weight: var(--vds-font-weight-normal, 400);
     --breadcrumb-page-weight: var(--vds-font-weight-medium, 500);
     --breadcrumb-line-height: var(--vds-control-line-height, 1.5);
@@ -30,7 +31,6 @@
 
     /* Icon slots */
     --breadcrumb-icon-size: 1em;
-    --breadcrumb-leading-icon-size: 1em;
 
     /* Colors */
     --breadcrumb-link-color: var(--vds-color-text-muted, #6b7280);
@@ -55,6 +55,7 @@
     --breadcrumb-pill-padding-inline: var(--vds-space-1, 0.25rem);
     --breadcrumb-pill-padding-block: var(--vds-space-0-5, 0.125rem);
     --breadcrumb-font-size: 0.6875rem;
+    --breadcrumb-leading-icon-size: var(--vds-icon-beside-xs, 1rem);
   }
 
   .vds-breadcrumb[data-size="xs"] {
@@ -62,6 +63,7 @@
     --breadcrumb-pill-padding-inline: var(--vds-space-1, 0.25rem);
     --breadcrumb-pill-padding-block: var(--vds-space-0-5, 0.125rem);
     --breadcrumb-font-size: var(--vds-text-xs, 0.75rem);
+    --breadcrumb-leading-icon-size: var(--vds-icon-beside-xs, 1rem);
   }
 
   .vds-breadcrumb[data-size="sm"] {
@@ -69,6 +71,7 @@
     --breadcrumb-pill-padding-inline: var(--vds-space-1-5, 0.375rem);
     --breadcrumb-pill-padding-block: 0.1875rem;
     --breadcrumb-font-size: var(--vds-text-xs, 0.75rem);
+    --breadcrumb-leading-icon-size: var(--vds-icon-beside-xs, 1rem);
   }
 
   .vds-breadcrumb[data-size="lg"] {
@@ -76,6 +79,7 @@
     --breadcrumb-pill-padding-inline: var(--vds-space-2, 0.5rem);
     --breadcrumb-pill-padding-block: var(--vds-space-1, 0.25rem);
     --breadcrumb-font-size: var(--vds-text-base, 1rem);
+    --breadcrumb-leading-icon-size: var(--vds-icon-beside-base, 1.375rem);
   }
 
   .vds-breadcrumb[data-size="xl"] {
@@ -83,6 +87,7 @@
     --breadcrumb-pill-padding-inline: var(--vds-space-2-5, 0.625rem);
     --breadcrumb-pill-padding-block: var(--vds-space-1-5, 0.375rem);
     --breadcrumb-font-size: var(--vds-text-lg, 1.125rem);
+    --breadcrumb-leading-icon-size: var(--vds-icon-beside-lg, 1.5rem);
   }
 
   .vds-breadcrumb[data-variant="underline"] {

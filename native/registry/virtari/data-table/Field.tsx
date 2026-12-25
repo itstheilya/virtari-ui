@@ -30,7 +30,7 @@ export function Field({ size = "sm", status, before, after, style, inputStyle, o
         onBlur={(event) => { setFocused(false); onBlur?.(event); }}
         placeholderTextColor={theme.color.textPlaceholder}
         selectionColor={theme.color.primarySolid}
-        style={[styles.input, { ...theme.type("sm"), lineHeight: undefined, color: theme.color.text, textAlign: right ? "right" : "left" }, Platform.OS === "web" ? { outlineWidth: 0 } : null, inputStyle]}
+        style={[styles.input, { ...theme.type("sm"), lineHeight: undefined, color: theme.color.text, textAlign: right ? "right" : "left" }, Platform.OS === "web" ? { outlineWidth: 0, position: "relative" } : null, inputStyle]}
       />
       {after}
     </FieldFrame>

@@ -67,7 +67,7 @@ export function EditorCommentsPanel({
               aria-label="Close comment composer"
               onClick={onCancel}
             >
-              <Icon icon={IconX} size="sm" />
+              <Icon icon={IconX} />
             </Button>
           </div>
 
@@ -149,7 +149,7 @@ export function EditorCommentsPanel({
                     size="xs"
                     onClick={() => onResolve(thread.id)}
                   >
-                    <Icon icon={IconCheck} size="sm" />
+                    <Icon icon={IconCheck} />
                     Resolve
                   </Button>
                 ) : null}
@@ -160,7 +160,7 @@ export function EditorCommentsPanel({
                   size="xs"
                   onClick={() => onRemove(thread.id)}
                 >
-                  <Icon icon={IconTrash} size="sm" />
+                  <Icon icon={IconTrash} />
                   Remove
                 </Button>
               </div>

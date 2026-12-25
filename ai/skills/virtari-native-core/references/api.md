@@ -25,6 +25,7 @@ React Native packages ship no stylesheet. Styles are objects built from the them
 - `ThemeScopeProps` (type) from `@virtari-packages/native-core`; source: `native/packages/native-core/src/theme.tsx`.
 - `ThemeScope` (export) from `@virtari-packages/native-core`; source: `native/packages/native-core/src/theme.tsx`.
 - `ContentStyle` (type) from `@virtari-packages/native-core`; source: `native/packages/native-core/src/text.tsx`.
+- `ICON_BESIDE` (export) from `@virtari-packages/native-core`; source: `native/packages/native-core/src/text.tsx`.
 - `ContentStyleContext` (export) from `@virtari-packages/native-core`; source: `native/packages/native-core/src/text.tsx`.
 - `useContentStyle` (export) from `@virtari-packages/native-core`; source: `native/packages/native-core/src/text.tsx`.
 - `BaseTextProps` (type) from `@virtari-packages/native-core`; source: `native/packages/native-core/src/text.tsx`.
@@ -41,6 +42,9 @@ React Native packages ship no stylesheet. Styles are objects built from the them
 - `GLASS_MUTED_INK` (export) from `@virtari-packages/native-core`; source: `native/packages/native-core/src/surface.tsx`.
 - `Surface` (export) from `@virtari-packages/native-core`; source: `native/packages/native-core/src/surface.tsx`.
 - `useControlGlass` (export) from `@virtari-packages/native-core`; source: `native/packages/native-core/src/surface.tsx`.
+- `useGlassMode` (export) from `@virtari-packages/native-core`; source: `native/packages/native-core/src/surface.tsx`.
+- `GLASS_TRACK_DYE` (export) from `@virtari-packages/native-core`; source: `native/packages/native-core/src/surface.tsx`.
+- `glassSelection` (export) from `@virtari-packages/native-core`; source: `native/packages/native-core/src/surface.tsx`.
 - `ControlGlassProps` (type) from `@virtari-packages/native-core`; source: `native/packages/native-core/src/surface.tsx`.
 - `ControlGlass` (export) from `@virtari-packages/native-core`; source: `native/packages/native-core/src/surface.tsx`.
 - `useGlassLens` (export) from `@virtari-packages/native-core`; source: `native/packages/native-core/src/surface.tsx`.
@@ -199,6 +203,18 @@ export function useControlGlass();
 Source: `native/packages/native-core/src/surface.tsx`
 
 ```tsx
+export function useGlassMode();
+```
+
+Source: `native/packages/native-core/src/surface.tsx`
+
+```tsx
+export function glassSelection({ color, isDark, palette }: Theme);
+```
+
+Source: `native/packages/native-core/src/surface.tsx`
+
+```tsx
 export interface ControlGlassProps {
   radius: number;
   /** Translucent color of a state, laid into the glass. */
@@ -232,6 +248,8 @@ export interface ContentStyle {
   color?: string;
   text?: StyleProp<TextStyle>;
   iconSize?: number;
+  /** The component sizes its icons to fit its text: `iconSize` wins over an `Icon`'s own size. */
+  ownsIcons?: boolean;
 }
 ```
 

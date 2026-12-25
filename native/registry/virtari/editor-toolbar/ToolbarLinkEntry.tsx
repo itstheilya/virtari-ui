@@ -1,11 +1,12 @@
 import { useRef, useState } from "react";
-import { AccessibilityInfo, Platform, TextInput, View, type TextInputProps } from "react-native";
+import { AccessibilityInfo, Platform, View } from "react-native";
 import IconCheck from "@tabler/icons-react-native/IconCheck";
 import IconUnlink from "@tabler/icons-react-native/IconUnlink";
 import IconX from "@tabler/icons-react-native/IconX";
-import { BaseText, ContentStyleContext, useTheme } from "../../lib/core";
+import { Button } from "../button";
+import { BaseText, useTheme } from "../../lib/core";
 import { Icon, type IconComponent } from "../icons";
-import { fieldFrameStyle, Pressable } from "../../lib/primitives";
+import { Input } from "../input";
 import type { TextInputRef } from "../../lib/utils";
 import { TOOLBAR } from "./EditorToolbar.tokens";
 import { TOOLBAR_LINK_LABELS, type ToolbarLinkLabels } from "./labels";
@@ -45,26 +46,11 @@ export function normalizeHref(value: string): string | null {
   return /^(localhost|[^\s/?#]+\.[^\s/?#.]+)([:/?#]|$)/i.test(href) ? `https://${href}` : null;
 }
 
-function RowButton({ icon, label, onPress, disabled, tone }: { icon: IconComponent; label: string; onPress: () => void; disabled?: boolean; tone?: string }) {
-  const theme = useTheme();
-  const ink = tone ?? theme.color.text;
+function RowButton({ icon, label, onPress, disabled, primary }: { icon: IconComponent; label: string; onPress: () => void; disabled?: boolean; primary?: boolean }) {
   return (
-    <Pressable
-      accessibilityRole="button"
-      accessibilityLabel={label}
-      disabled={disabled}
-      onPress={onPress}
-      scale="icon"
-      light={ink}
-      radius={theme.radius.action}
-      ringInset
-      style={({ pressed, hovered }) => ({
-        width: theme.size.sm, height: theme.size.sm, alignItems: "center", justifyContent: "center",
-        backgroundColor: pressed || hovered ? theme.color.surfaceHover : "transparent", opacity: disabled ? theme.opacity.disabled : 1,
-      })}
-    >
-      <ContentStyleContext.Provider value={{ color: ink, iconSize: TOOLBAR.icon }}><Icon icon={icon} /></ContentStyleContext.Provider>
-    </Pressable>
+    <Button variant="ghost" color={primary ? "primary" : "contrast"} size="sm" iconOnly accessibilityLabel={label} disabled={disabled} onPress={onPress}>
+      <Icon icon={icon} />
+    </Button>
   );
 }
 
@@ -75,7 +61,6 @@ export function ToolbarLinkEntry({ href: initialHref, text: initialText, existin
   const [href, setHref] = useState(initialHref);
   const [text, setText] = useState(initialText ?? "");
   const [invalid, setInvalid] = useState(false);
-  const [focused, setFocused] = useState<"href" | "text" | null>(null);
   const [width, setWidth] = useState(0);
   const words = useRef<TextInputRef>(null);
   const withText = initialText !== undefined;
@@ -89,63 +74,56 @@ export function ToolbarLinkEntry({ href: initialHref, text: initialText, existin
     }
     onApply(address, withText ? text : undefined);
   };
-  const field = (name: "href" | "text", status?: "error"): TextInputProps["style"] => [
-    theme.type("base"),
-    // `minWidth: 0` lets a field shrink below its placeholder on web.
-    { flexGrow: 1, flexShrink: 1, flexBasis: 0, minWidth: 0, minHeight: theme.size.sm, paddingVertical: theme.space[1.5], paddingHorizontal: theme.space[3], color: theme.color.text },
-    fieldFrameStyle(theme, { focused: focused === name, status }),
-    Platform.OS === "android" ? { includeFontPadding: false, textAlignVertical: "center" } : null,
-  ];
   const side = withText && width >= TOOLBAR.linkWide;
+  // `minWidth: 0` lets a field shrink below its placeholder on web.
+  const cell = side ? { flex: 1, minWidth: 0 } : null;
 
   return (
     <View onLayout={(event) => setWidth(event.nativeEvent.layout.width)} style={{ flex: 1, gap: theme.space[1] }}>
       <View style={{ flexDirection: "row", alignItems: "center", gap: theme.space[1] }}>
         <View style={{ flex: 1, flexDirection: side ? "row" : "column", gap: theme.space[1.5] }}>
-          <TextInput
-            autoFocus
-            value={href}
-            onChangeText={(next) => { setHref(next); setInvalid(false); }}
-            onSubmitEditing={() => { if (withText && !text) words.current?.focus(); else apply(); }}
-            onFocus={() => setFocused("href")}
-            onBlur={() => setFocused(null)}
-            placeholder="https://"
-            placeholderTextColor={theme.color.textPlaceholder}
-            accessibilityLabel={labels.address}
-            aria-invalid={invalid || undefined}
-            autoCapitalize="none"
-            autoCorrect={false}
-            spellCheck={false}
-            autoComplete="url"
-            textContentType="URL"
-            keyboardType="url"
-            inputMode="url"
-            returnKeyType={withText && !text ? "next" : "done"}
-            submitBehavior="submit"
-            selectTextOnFocus={existing}
-            style={field("href", invalid ? "error" : undefined)}
-          />
-          {withText ? (
-            <TextInput
-              ref={words}
-              value={text}
-              onChangeText={setText}
-              onSubmitEditing={apply}
-              onFocus={() => setFocused("text")}
-              onBlur={() => setFocused(null)}
-              placeholder={labels.text}
-              placeholderTextColor={theme.color.textPlaceholder}
-              accessibilityLabel={labels.text}
-              autoCapitalize="sentences"
-              autoComplete="off"
-              textContentType="none"
-              returnKeyType="done"
+          <View style={cell}>
+            <Input
+              size="sm"
+              autoFocus
+              value={href}
+              onChangeText={(next) => { setHref(next); setInvalid(false); }}
+              onSubmitEditing={() => { if (withText && !text) words.current?.focus(); else apply(); }}
+              placeholder="https://"
+              accessibilityLabel={labels.address}
+              invalid={invalid}
+              autoCapitalize="none"
+              autoCorrect={false}
+              spellCheck={false}
+              autoComplete="url"
+              textContentType="URL"
+              keyboardType="url"
+              inputMode="url"
+              returnKeyType={withText && !text ? "next" : "done"}
               submitBehavior="submit"
-              style={field("text")}
+              selectTextOnFocus={existing}
             />
+          </View>
+          {withText ? (
+            <View style={cell}>
+              <Input
+                size="sm"
+                ref={words}
+                value={text}
+                onChangeText={setText}
+                onSubmitEditing={apply}
+                placeholder={labels.text}
+                accessibilityLabel={labels.text}
+                autoCapitalize="sentences"
+                autoComplete="off"
+                textContentType="none"
+                returnKeyType="done"
+                submitBehavior="submit"
+              />
+            </View>
           ) : null}
         </View>
-        <RowButton icon={IconCheck} label={labels.apply} onPress={apply} disabled={!href.trim()} tone={theme.color.primaryText} />
+        <RowButton icon={IconCheck} label={labels.apply} onPress={apply} disabled={!href.trim()} primary />
         {existing ? <RowButton icon={IconUnlink} label={labels.remove} onPress={onRemove} /> : null}
         <RowButton icon={IconX} label={labels.cancel} onPress={onCancel} />
       </View>

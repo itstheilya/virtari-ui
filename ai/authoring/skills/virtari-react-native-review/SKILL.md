@@ -25,6 +25,7 @@ Run `node src/virtari/ai/virtari-native-check.mjs --no-allow` in the project fir
 | `withTiming(` or `withSpring(` with literal numbers, `duration:` followed by a number | raw motion | `springTo`, `fadeTo` and the theme's durations |
 | `BlurView`, `expo-blur` | hand-made glass | `Surface`, with `glass` set on the provider |
 | `<Text` imported from `react-native` | text without the theme's type and color | `Text` or `Heading` from `@virtari-packages/native-text` |
+| `size=` on an `Icon` in a button, a field, a `Heading` or another component with text, or an `Icon` in a row with a `Text` | an icon that does not fit its text | no `size`; beside a text, its `leftSection` |
 | a `Pressable` or icon button without `accessibilityLabel` and without visible text | unnamed control | add the label through a prop |
 
 {{rules:react-native}}

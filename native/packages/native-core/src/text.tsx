@@ -1,6 +1,7 @@
 import { Children, Fragment, createContext, isValidElement, useContext, type ReactNode, type Ref } from "react";
 import { I18nManager, Platform, Text as RNText, type StyleProp, type TextProps, type TextStyle } from "react-native";
 import type { TextRef } from "@virtari-packages/native-utils";
+import type { TextSize } from "@virtari-packages/native-tokens";
 import { useDirection, useTheme } from "./theme";
 
 /**
@@ -11,7 +12,11 @@ export interface ContentStyle {
   color?: string;
   text?: StyleProp<TextStyle>;
   iconSize?: number;
+  /** The component sizes its icons to fit its text: `iconSize` wins over an `Icon`'s own size. */
+  ownsIcons?: boolean;
 }
+/** The size of an icon beside text, by the size of that text. The same steps as `--vds-icon-beside-*` on the web. */
+export const ICON_BESIDE: Record<TextSize, number> = { xs: 16, sm: 20, base: 22, lg: 24, xl: 28, "2xl": 32, "3xl": 36, "4xl": 44, "5xl": 56, "6xl": 68 };
 export const ContentStyleContext = createContext<ContentStyle>({});
 export const useContentStyle = () => useContext(ContentStyleContext);
 

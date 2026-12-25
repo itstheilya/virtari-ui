@@ -268,6 +268,7 @@ export function DataTableProductsPage() {
         filterFn: "equalsString",
         cell: () => null,
         size: 0,
+        meta: { card: "hidden" },
       }),
       ch.accessor("updatedAt", {
         id: "updatedAt",
@@ -350,7 +351,7 @@ export function DataTableProductsPage() {
         defaultPagination={{ pageIndex: 0, pageSize: 15 }}
       >
         <DataTable.Toolbar sticky>
-          <DataTable.ViewModeToggle modes={["table", "board"]} />
+          <DataTable.ViewModeToggle />
           <div style={{ flex: 1 }} />
           <DataTable.SearchField
             value={globalFilter}
@@ -378,7 +379,6 @@ export function DataTableProductsPage() {
 
         <DataTableDndProvider>
           <DataTable.Views
-            skipColumns={["__select", "__actions", "stockStatus"]}
             emptyMessage="No products match your filters."
             table={
               <>
@@ -391,7 +391,6 @@ export function DataTableProductsPage() {
                 <DataTable.ColumnGuide />
               </>
             }
-            board={<DataTable.Board />}
           />
         </DataTableDndProvider>
 

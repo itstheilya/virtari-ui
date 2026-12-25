@@ -35,11 +35,11 @@ export function Player() {
           <div className="lab-player__times"><span>{clock(at)}</span><span>{clock(LENGTH)}</span></div>
           <div className="lab-player__keys">
             <Toggle size="lg" aria-label="Shuffle"><IconArrowsShuffle aria-hidden /></Toggle>
-            <Button size="xl" variant="ghost" color="contrast" iconOnly aria-label="Previous" onClick={() => setAt(0)}><IconPlayerSkipBackFilled size={22} aria-hidden /></Button>
+            <Button size="xl" variant="ghost" color="contrast" iconOnly aria-label="Previous" onClick={() => setAt(0)}><IconPlayerSkipBackFilled aria-hidden /></Button>
             <Button size="2xl" iconOnly aria-label={playing ? "Pause" : "Play"} onClick={() => setPlaying(!playing)}>
-              {playing ? <IconPlayerPauseFilled size={26} aria-hidden /> : <IconPlayerPlayFilled size={26} aria-hidden />}
+              {playing ? <IconPlayerPauseFilled aria-hidden /> : <IconPlayerPlayFilled aria-hidden />}
             </Button>
-            <Button size="xl" variant="ghost" color="contrast" iconOnly aria-label="Next" onClick={() => setAt(0)}><IconPlayerSkipForwardFilled size={22} aria-hidden /></Button>
+            <Button size="xl" variant="ghost" color="contrast" iconOnly aria-label="Next" onClick={() => setAt(0)}><IconPlayerSkipForwardFilled aria-hidden /></Button>
             <span className="lab-player__spacer" aria-hidden="true" />
           </div>
         </Card>

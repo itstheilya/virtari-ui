@@ -1,11 +1,12 @@
 import { forwardRef } from "react";
 import type {
-  ButtonHTMLAttributes,
   CSSProperties,
   HTMLAttributes,
   ReactNode,
 } from "react";
 import type { Row } from "@tanstack/react-table";
+import { Button } from "@virtari-packages/react-button";
+import type { ButtonProps } from "@virtari-packages/react-button";
 import { cn } from "@virtari-packages/utils";
 
 import { useDataTableContext } from "../DataTableContext";
@@ -51,7 +52,7 @@ export const DataTableBulkActions = forwardRef<
   },
   ref,
 ) {
-  const { table } = useDataTableContext();
+  const { table, labels } = useDataTableContext();
   /* flatRows also holds selected child rows whose parent is not selected. */
   const selectedRows = table.getSelectedRowModel().flatRows as Row<unknown>[];
   const selectedCount = selectedRows.length;
@@ -75,7 +76,7 @@ export const DataTableBulkActions = forwardRef<
     <div
       ref={ref}
       role="region"
-      aria-label={`Bulk actions, ${selectedCount} selected`}
+      aria-label={labels.bulkActions(selectedCount)}
       data-sticky={stickyAttr(sticky)}
       data-sticky-axis="bottom"
       className={cn("vds-data-table-bulk-actions", className)}
@@ -85,11 +86,11 @@ export const DataTableBulkActions = forwardRef<
       {typeof children === "function"
         ? children({ selectedRows, selectedCount, clearSelection })
         : (children ?? (
-            <DataTableBulkActionsDefault
-              selectedRows={selectedRows}
-              selectedCount={selectedCount}
-              clearSelection={clearSelection}
-            />
+            /* Count and clear. Consumers supply their own actions. */
+            <>
+              <DataTableBulkCount count={selectedCount} />
+              <DataTableBulkClear />
+            </>
           ))}
     </div>
   );
@@ -110,7 +111,7 @@ export const DataTableBulkCount = forwardRef<
   HTMLSpanElement,
   DataTableBulkCountProps
 >(function DataTableBulkCount({ count, label, className, ...props }, ref) {
-  const { table } = useDataTableContext();
+  const { table, labels } = useDataTableContext();
   const n = count ?? table.getSelectedRowModel().flatRows.length;
   return (
     <span
@@ -118,28 +119,28 @@ export const DataTableBulkCount = forwardRef<
       className={cn("vds-data-table-bulk-count", className)}
       {...props}
     >
-      {label
-        ? label(n)
-        : `${n} selected`}
+      {(label ?? labels.selected)(n)}
     </span>
   );
 });
 
-export interface DataTableBulkClearProps
-  extends ButtonHTMLAttributes<HTMLButtonElement> {}
+export interface DataTableBulkClearProps extends ButtonProps {}
 
 export const DataTableBulkClear = forwardRef<
   HTMLButtonElement,
   DataTableBulkClearProps
 >(function DataTableBulkClear(
-  { children = "Clear", onClick, className, ...props },
+  { children, onClick, className, ...props },
   ref,
 ) {
-  const { table } = useDataTableContext();
+  const { table, labels } = useDataTableContext();
   return (
-    <button
+    <Button
       ref={ref}
       type="button"
+      size="sm"
+      variant="ghost"
+      color="contrast"
       onClick={(e) => {
         onClick?.(e);
         if (!e.defaultPrevented) table.resetRowSelection(true);
@@ -147,33 +148,11 @@ export const DataTableBulkClear = forwardRef<
       className={cn("vds-data-table-bulk-clear", className)}
       {...props}
     >
-      {children}
-    </button>
+      {children ?? labels.clearSelection}
+    </Button>
   );
 });
 
-/** Default bar layout — count + clear. Consumers supply their own actions. */
-function DataTableBulkActionsDefault({
-  selectedCount,
-  clearSelection,
-}: {
-  selectedRows: Row<unknown>[];
-  selectedCount: number;
-  clearSelection: () => void;
-}) {
-  return (
-    <>
-      <DataTableBulkCount count={selectedCount} />
-      <button
-        type="button"
-        onClick={clearSelection}
-        className="vds-data-table-bulk-clear"
-      >
-        Clear
-      </button>
-    </>
-  );
-}
 
 /* ────────────────────────────────────────────────────────────
  * SelectAllAcrossPages — banner offering to select all rows
@@ -197,7 +176,7 @@ export function DataTableSelectAllAcrossPages({
   onClear,
   className,
 }: DataTableSelectAllAcrossPagesProps) {
-  const { table } = useDataTableContext();
+  const { table, labels } = useDataTableContext();
   const pageRowCount = table.getRowModel().rows.length;
   const allOnPageSelected =
     pageRowCount > 0 && table.getIsAllPageRowsSelected();
@@ -213,27 +192,17 @@ export function DataTableSelectAllAcrossPages({
     >
       {isAllAcrossPagesSelected ? (
         <>
-          <span>All {totalCount.toLocaleString()} entries are selected.</span>
-          <button
-            type="button"
-            onClick={onClear}
-            className="vds-data-table-select-all-link"
-          >
-            Clear selection
-          </button>
+          <span>{labels.allSelected(totalCount)}</span>
+          <Button type="button" size="xs" variant="link" onClick={onClear}>
+            {labels.clearSelection}
+          </Button>
         </>
       ) : (
         <>
-          <span>
-            All {pageRowCount} items on this page are selected.
-          </span>
-          <button
-            type="button"
-            onClick={onSelectAll}
-            className="vds-data-table-select-all-link"
-          >
-            Select all {totalCount.toLocaleString()} entries
-          </button>
+          <span>{labels.allOnPageSelected(pageRowCount)}</span>
+          <Button type="button" size="xs" variant="link" onClick={onSelectAll}>
+            {labels.selectEntries(totalCount)}
+          </Button>
         </>
       )}
     </div>

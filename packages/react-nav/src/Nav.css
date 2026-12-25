@@ -426,8 +426,10 @@
     block-size: var(--item-icon-size);
     color: var(--item-icon-color);
   }
-  .vds-nav__icon > svg,
-  .vds-nav__icon > img {
+  /* The control sizes its icons, also an `Icon` with a size of its own, so an
+     icon always fits the text beside it. */
+  .vds-nav__icon { --vds-icon-stroke: var(--vds-icon-beside-stroke, 1.75); }
+  .vds-nav__item .vds-nav__icon > :is(svg, img) {
     inline-size: 100%;
     block-size: 100%;
   }
@@ -865,7 +867,7 @@
     position: absolute;
     inset-block: var(--vds-space-1, 0.25rem) 0;
     inset-inline-start: calc(
-      var(--item-padding-inline) + var(--item-indent) + 0.5rem
+      var(--item-padding-inline) + var(--item-indent) + var(--item-icon-size) / 2
     );
     inline-size: 1px;
     background-color: var(--vds-color-border-muted, #e5e7eb);
@@ -876,7 +878,7 @@
   .vds-nav[data-tree="true"] .vds-nav__submenu[data-mode="inline"] .vds-nav__link,
   .vds-nav[data-tree="true"] .vds-nav__submenu[data-mode="inline"] .vds-nav__trigger {
     padding-inline-start: calc(
-      var(--item-padding-inline) + var(--item-indent) + 0.25rem
+      var(--item-padding-inline) + var(--item-indent) + var(--item-icon-size) / 4
     );
   }
 

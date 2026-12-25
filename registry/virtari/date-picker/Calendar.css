@@ -47,26 +47,6 @@
     text-transform: capitalize;
   }
 
-  .vds-calendar-heading-button {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    max-inline-size: 100%;
-    padding: var(--vds-space-1, 0.25rem) var(--vds-space-2, 0.5rem);
-    border: 0;
-    border-radius: var(--calendar-nav-button-radius);
-    background: transparent;
-    color: inherit;
-    font: inherit;
-    text-transform: inherit;
-    cursor: pointer;
-    overflow: hidden;
-    transition: box-shadow var(--vds-duration-fast, 100ms) var(--vds-ease-out, ease-out);
-    @media (prefers-reduced-motion: reduce) {
-      transition-duration: 0s;
-    }
-  }
-
   .vds-slot-counter {
     position: relative;
     display: inline-flex;
@@ -124,70 +104,6 @@
     .vds-slot-counter-prev {
       animation: none !important;
     }
-  }
-
-  .vds-calendar-heading-button:hover {
-    background: color-mix(in oklab, currentColor 8%, transparent);
-  }
-
-  .vds-calendar-heading-button:focus-visible {
-    outline: var(--vds-focus-ring-width) solid var(--vds-color-ring);
-    outline-offset: -2px;
-
-    @media (forced-colors: active) {
-      outline: 2px solid Highlight;
-      outline-offset: 2px;
-      box-shadow: none;
-    }
-  }
-
-  .vds-calendar-nav {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    inline-size: var(--calendar-nav-button-size);
-    block-size: var(--calendar-nav-button-size);
-    padding: 0;
-    background: var(--calendar-nav-bg);
-    border: 0;
-    border-radius: var(--calendar-nav-button-radius);
-    color: var(--calendar-nav-color);
-    cursor: pointer;
-    appearance: none;
-    transition:
-      background-color var(--calendar-transition-duration) var(--calendar-transition-easing),
-      color var(--calendar-transition-duration) var(--calendar-transition-easing),
-      scale var(--_give, var(--vds-spring-press-duration, 300ms) var(--vds-spring-press, ease-out)),
-      box-shadow var(--vds-duration-fast, 100ms) var(--vds-ease-out, ease-out);
-    @media (prefers-reduced-motion: reduce) {
-      transition-duration: 0s;
-    }
-  }
-
-  .vds-calendar-nav:hover:not(:disabled) {
-    background: color-mix(in oklch, var(--calendar-nav-bg-hover) var(--vds-control-fill, 100%), transparent);
-    color: var(--calendar-nav-color-hover);
-  }
-
-  .vds-calendar-nav:focus-visible {
-    outline: var(--vds-focus-ring-width) solid var(--vds-color-ring);
-    outline-offset: var(--vds-focus-ring-offset);
-
-    @media (forced-colors: active) {
-      outline: 2px solid Highlight;
-      outline-offset: 2px;
-      box-shadow: none;
-    }
-  }
-
-  .vds-calendar-nav:disabled {
-    opacity: var(--vds-opacity-disabled, 0.5);
-    cursor: not-allowed;
-  }
-
-  .vds-calendar-nav svg {
-    inline-size: 0.875rem;
-    block-size: 0.875rem;
   }
 
   .vds-calendar-grid {
@@ -380,59 +296,6 @@
     gap: var(--vds-space-2, 0.5rem);
   }
 
-  .vds-calendar-year-action {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    block-size: var(--vds-size-md, 2.25rem);
-    padding-inline: var(--vds-space-3, 0.75rem);
-    border: 1px solid transparent;
-    border-radius: var(--vds-radius-action, var(--vds-radius-element, 0.5rem));
-    font: inherit;
-    font-size: var(--vds-text-sm, 0.875rem);
-    font-weight: var(--vds-font-weight-medium, 500);
-    cursor: pointer;
-    transition:
-      background-color var(--date-field-transition-duration, 100ms) var(--date-field-transition-easing, ease-out),
-      color var(--date-field-transition-duration, 100ms) var(--date-field-transition-easing, ease-out),
-      border-color var(--date-field-transition-duration, 100ms) var(--date-field-transition-easing, ease-out),
-      box-shadow var(--vds-duration-fast, 100ms) var(--vds-ease-out, ease-out);
-    @media (prefers-reduced-motion: reduce) {
-      transition-duration: 0s;
-    }
-  }
-
-  .vds-calendar-year-action--secondary {
-    background: color-mix(in oklch, var(--vds-color-bg-subtle, #f3f4f6) var(--vds-control-fill, 100%), transparent);
-    box-shadow: var(--vds-control-rim, 0 0 0 0 transparent);
-    color: var(--vds-color-text, #111827);
-  }
-
-  .vds-calendar-year-action--secondary:hover {
-    background: color-mix(in oklch, var(--vds-color-bg-muted, #e5e7eb) var(--vds-control-fill, 100%), transparent);
-  }
-
-  .vds-calendar-year-action--primary {
-    background: var(--vds-color-primary-10, #4f46e5);
-    box-shadow: var(--vds-control-rim, 0 0 0 0 transparent);
-    color: var(--vds-color-primary-contrast, #ffffff);
-  }
-
-  .vds-calendar-year-action--primary:hover {
-    background: var(--vds-color-primary-11, #4338ca);
-  }
-
-  .vds-calendar-year-action:focus-visible {
-    outline: var(--vds-focus-ring-width) solid var(--vds-color-ring);
-    outline-offset: var(--vds-focus-ring-offset);
-
-    @media (forced-colors: active) {
-      outline: 2px solid Highlight;
-      outline-offset: 2px;
-      box-shadow: none;
-    }
-  }
-
   .vds-calendar-weekday {
     padding-block-end: var(--calendar-cell-gap);
     inline-size: var(--calendar-cell-size);
@@ -474,7 +337,6 @@
     }
   }
 
-  .vds-calendar-nav:active:not(:disabled),
   .vds-calendar-cell:active:not([data-disabled]):not([data-unavailable]) {
     scale: 0.88;
     --_give: var(--vds-spring-quick-duration, 190ms) var(--vds-spring-quick, ease-out);

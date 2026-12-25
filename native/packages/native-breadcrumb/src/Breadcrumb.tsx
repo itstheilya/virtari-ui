@@ -5,7 +5,7 @@ import IconArrowRight from "@tabler/icons-react-native/IconArrowRight";
 import IconChevronRight from "@tabler/icons-react-native/IconChevronRight";
 import IconDots from "@tabler/icons-react-native/IconDots";
 import IconHome from "@tabler/icons-react-native/IconHome";
-import { BaseText, ContentStyleContext, Surface, controlText, innerRadius, readableText, useDirection, useReducedMotion, useTheme, type Theme } from "@virtari-packages/native-core";
+import { BaseText, ContentStyleContext, ICON_BESIDE, Surface, controlText, innerRadius, readableText, useDirection, useReducedMotion, useTheme, type Theme } from "@virtari-packages/native-core";
 import { Icon, type IconComponent } from "@virtari-packages/native-icons";
 import { Overlay, Pressable, useAnchor, usePresence, type PressableProps } from "@virtari-packages/native-primitives";
 import { composeHandlers, fadeTo, type ViewRef } from "@virtari-packages/native-utils";
@@ -34,6 +34,7 @@ const BreadcrumbContext = createContext<BreadcrumbContextValue>({ size: "md", va
 const ArrivalContext = createContext<{ current: boolean }>({ current: false });
 
 const fontSize = (theme: Theme, size: BreadcrumbSize) => theme.type(BREADCRUMB_SIZES[size].text).fontSize;
+const iconBeside = (text: (typeof BREADCRUMB_SIZES)[BreadcrumbSize]["text"]) => typeof text === "number" ? ICON_BESIDE.xs : ICON_BESIDE[text];
 
 /* ── Root ── */
 
@@ -144,7 +145,7 @@ function useCrumb(kind: "link" | "page" | "text", pressed = false) {
       paint.framed ? { paddingHorizontal: theme.space[metrics.inline], paddingVertical: metrics.block } : null,
     ],
     // Hover does not exist on touch, so an underline that marks links is always there.
-    content: { color: paint.ink, iconSize: Math.round(text.fontSize * 1.15), text: [text, { maxWidth: text.fontSize * LABEL_EMS }, variant === "underline" && kind === "link" ? styles.underline : null] },
+    content: { color: paint.ink, ownsIcons: true, iconSize: iconBeside(metrics.text), text: [text, { maxWidth: text.fontSize * LABEL_EMS }, variant === "underline" && kind === "link" ? styles.underline : null] },
   };
 }
 
@@ -248,7 +249,7 @@ export function BreadcrumbEllipsis({ items, label = "Show hidden navigation" }: 
   const anchor = useAnchor({ open, matchWidth: false });
   const { mounted, progress, opacity } = usePresence(open, { spring: "slide", exit: 120, ready: anchor.ready });
   const motion = useAnimatedStyle(() => ({ opacity: opacity.value, transform: [{ scale: 0.92 + 0.08 * progress.value }] }));
-  const dots = <Icon icon={IconDots} size={Math.round(px * 1.15)} color="muted" stroke={1.75} />;
+  const dots = <Icon icon={IconDots} size={iconBeside(BREADCRUMB_SIZES[crumbs.size].text)} color="muted" stroke={1.75} />;
   if (!items?.length) return dots;
   const go = (item: BreadcrumbItemData) => (_: GestureResponderEvent) => {
     setOpen(false);
@@ -288,7 +289,7 @@ export function BreadcrumbEllipsis({ items, label = "Show hidden navigation" }: 
                       backgroundColor: state.pressed || state.hovered ? theme.color.active : "transparent",
                     })}
                   >
-                    <ContentStyleContext.Provider value={{ color: item.href || item.onPress ? theme.color.text : theme.color.textDisabled, iconSize: 18, text: theme.type("sm") }}>
+                    <ContentStyleContext.Provider value={{ color: item.href || item.onPress ? theme.color.text : theme.color.textDisabled, ownsIcons: true, iconSize: ICON_BESIDE.sm, text: theme.type("sm") }}>
                       {item.icon ? <Icon icon={item.icon} /> : null}
                       {controlText(item.label, { style: styles.shrink })}
                     </ContentStyleContext.Provider>

@@ -255,7 +255,7 @@ function Mark({ color, children }: { color: string; children: ReactNode }) {
   const grow = useSharedValue(reduced ? 1 : 0.4);
   useEffect(() => { grow.value = springTo(1, "press", reduced); }, [grow, reduced]);
   const style = useAnimatedStyle(() => ({ transform: [{ scale: grow.value }] }));
-  return <Animated.View style={[styles.mark, style]}><ContentStyleContext.Provider value={{ color, iconSize: ICON }}>{children}</ContentStyleContext.Provider></Animated.View>;
+  return <Animated.View style={[styles.mark, style]}><ContentStyleContext.Provider value={{ color, ownsIcons: true, iconSize: ICON }}>{children}</ContentStyleContext.Provider></Animated.View>;
 }
 
 const RADIUS = CLOSE / 2 - 1;

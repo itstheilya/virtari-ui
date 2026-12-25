@@ -193,7 +193,7 @@ export function EditorTableHoverActions({
         onMouseDown={(event) => event.preventDefault()}
         onClick={() => insertTableColumn(editor, true, null, hoveredCell.key)}
       >
-        <Icon icon={IconPlus} size="sm" />
+        <Icon icon={IconPlus} />
       </Button>
 
       <Button
@@ -208,7 +208,7 @@ export function EditorTableHoverActions({
         onMouseDown={(event) => event.preventDefault()}
         onClick={() => insertTableRow(editor, true, null, hoveredCell.key)}
       >
-        <Icon icon={IconPlus} size="sm" />
+        <Icon icon={IconPlus} />
       </Button>
     </div>,
     hoveredCell.element,

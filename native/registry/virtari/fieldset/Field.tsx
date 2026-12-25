@@ -24,7 +24,7 @@ function MetaText({ kind, end = false, children }: { kind: MetaKind; end?: boole
   const start = useTextStart();
   const value = useMemo(() => ({
     color: tokens[kind],
-    iconSize: tokens.errorIcon,
+    ownsIcons: true, iconSize: tokens.errorIcon,
     text: [tokens.meta, kind === "counter" ? { fontVariant: ["tabular-nums" as const] } : null],
   }), [tokens, kind]);
   return <ContentStyleContext.Provider value={value}>{controlText(children, { style: { flexShrink: 1, textAlign: end ? (start === "left" ? "right" : "left") : start } })}</ContentStyleContext.Provider>;

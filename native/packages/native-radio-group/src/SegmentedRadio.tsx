@@ -47,9 +47,9 @@ export function SegmentedRadio({ value, defaultValue, onValueChange, disabled, r
               style,
             ]}
           >
-            {glass ? <ControlGlass radius={radius} /> : null}
+            {glass ? <ControlGlass radius={radius} dye={paint.dye} /> : null}
             <View pointerEvents="none" style={[StyleSheet.absoluteFill, { direction: "ltr" }]}>
-              <Animated.View style={[{ borderRadius: tile, backgroundColor: paint.tile }, paint.shadow ? { boxShadow: paint.shadow } : null, travel.indicatorStyle]} />
+              <Animated.View style={[{ borderRadius: tile, backgroundColor: paint.tile, boxShadow: paint.shadow }, travel.indicatorStyle]} />
             </View>
             {children}
             {/* Over the track, so the edge does not shift what is measured inside it. Glass has a rim of its own. */}
@@ -79,9 +79,9 @@ export function SegmentedRadioItem({ children, onLayout, ...props }: SegmentedRa
   const metrics = SEGMENTED_SIZES[size];
   const { removeItem } = travel;
   useEffect(() => () => removeItem(value), [removeItem, value]);
-  // Only primary ink reads on glass.
-  const ink = over === value || glass ? theme.color.text : theme.color.textMuted;
-  const content = useMemo(() => ({ color: ink, iconSize: metrics.icon, text: theme.type(metrics.text, "medium") }), [ink, metrics, theme]);
+  const paint = segmentedPaint(theme, glass);
+  const ink = over === value ? paint.inkActive : paint.ink;
+  const content = useMemo(() => ({ color: ink, ownsIcons: true, iconSize: metrics.icon, text: theme.type(metrics.text, "medium") }), [ink, metrics, theme]);
   const guarded = travel.onItemPress(value);
   return (
     <Pressable

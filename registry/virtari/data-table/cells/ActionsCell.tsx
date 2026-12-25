@@ -1,4 +1,5 @@
 import type { ReactNode } from "react";
+import { Button } from "../../button";
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -8,6 +9,8 @@ import {
 } from "../../dropdown-menu";
 import { cn } from "../../../lib/utils/cn";
 import { IconDots } from "../../icons";
+
+import { useDataTableStatic } from "../DataTableContext";
 
 export interface ActionItem {
   id: string;
@@ -29,18 +32,23 @@ export interface ActionsCellProps {
 
 /** Three-dot menu with row actions — wraps @virtari-packages/react-dropdown-menu. */
 export function ActionsCell({ items, trigger, className }: ActionsCellProps) {
+  const { labels } = useDataTableStatic();
   return (
     <DropdownMenu>
       <DropdownMenuTrigger asChild>
-        <button
+        <Button
           type="button"
-          aria-label="Row actions"
+          size="xs"
+          variant="ghost"
+          color="contrast"
+          iconOnly={trigger === undefined}
+          aria-label={labels.rowActions}
           className={cn("vds-data-table-actions-cell-trigger", className)}
         >
           {trigger ?? (
-            <IconDots size={14} stroke={1.75} aria-hidden focusable={false} />
+            <IconDots size={16} stroke={1.75} aria-hidden focusable={false} />
           )}
-        </button>
+        </Button>
       </DropdownMenuTrigger>
       <DropdownMenuContent align="end">
         {items.map((item, i) => (

@@ -100,7 +100,7 @@ for (const entry of packages) {
       ? `${entry.nativeFiles.length ? `It has Android code. Add "expo": { "autolinking": { "nativeModulesDir": "./${MODULES}" } } to package.json (or move ${MODULES}/virtari-${entry.short} into the app's own modules folder) and rebuild the app. Until then Android draws a plain tint. ` : ""}Import its mode from "./${targetOf(entry)}" and pass it to the provider: <VirtariProvider surfaceStyle={…}>. Install only the modes the app uses.`
       : `Import from "./${targetOf(entry)}". The source is yours to edit.`,
   });
-  if (isShaderCore) for (const { needs, file, ...item } of shaderItems(entry.files, targetOf(entry))) {
+  if (isShaderCore) for (const { needs, file, ...item } of shaderItems(entry.files, targetOf(entry), (name) => read(path.join(entry.directory, "src", name)))) {
     add({ ...item, registryDependencies: needs.map(address), files: file ? [[path.posix.basename(file), rewrite(entry, file), `${targetOf(entry)}/${file}`]] : [] });
   }
 }

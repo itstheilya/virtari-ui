@@ -113,7 +113,8 @@ Rules that follow from the tables:
 | Control height, comfortable | `--vds-size-lg` (40px) |
 | Control height, touch | `--vds-size-xl` (44px) or larger |
 | Full control ramp | `--vds-size-2xs` 24, `-xs` 28, `-sm` 32, `-md` 36, `-lg` 40, `-xl` 44, `-2xl` 52, `-3xl` 64. Not every component supports every size. |
-| Icon | `Icon size`: xs 12, sm 16, md 20 (default), lg 24, xl 32 |
+| Icon that stands alone, outside a control | `Icon size`: xs 12, sm 16, md 20 (default), lg 24, xl 32 |
+| Icon beside text, in a control, a field, a heading or a label | nothing. The component sets it; see "Icons beside text" |
 | Avatar | `Avatar size`: xs 24, sm 32, md 36 (default), lg 44, xl 52 |
 | Popover, menu, dialog width; a fixed-width control such as a search field | `--vds-surface-width-xs` (320) to `--vds-surface-width-2xl` (1280) |
 | Page content width | `Container width`, or `--vds-container-width-*` |
@@ -121,6 +122,32 @@ Rules that follow from the tables:
 | Sidebar | `--vds-sidebar-width-*`, `--vds-sidebar-rail-width` |
 
 An interactive target is never smaller than 24px, and never smaller than 44px on a touch screen. Text is never smaller than `--vds-text-xs` (12px). On touch screens use `size="lg"` or larger for text inputs so their text is 16px and the browser does not zoom.
+
+### Icons beside text
+
+**Never give an icon beside text a size.** The text decides it, and the component that holds the text sets it. Write `<Button leftSection={<IconPlus />}>Create</Button>`, `<InputField leftSection={<IconSearch />} />` or `<Heading leftSection={<IconUsers />}>Team</Heading>`, with no `size`, `width`, `height`, class or style on the icon. A fixed `size={16}` stays 16px everywhere, looks lost beside 16px text, and is the most common reason a button, a field or a title looks wrong.
+
+There is one icon size for each text size, whatever the component:
+
+| Text | Icon | Token | `Button`, `Tabs`, `SegmentedControl` | `Heading` | `Text` |
+| --- | --- | --- | --- | --- | --- |
+| 12px | 16px | `--vds-icon-beside-xs` | `2xs`, `xs` |  | `1` |
+| 14px | 20px | `--vds-icon-beside-sm` | `sm`, `md` | `1` | `2` |
+| 16px | 22px | `--vds-icon-beside-base` | `lg`, `xl` | `2` | `3` |
+| 18px | 24px | `--vds-icon-beside-lg` | `2xl` | `3` | `4` |
+| 20px | 28px | `--vds-icon-beside-xl` | `3xl` | `4` | `5` |
+| 24px | 32px | `--vds-icon-beside-2xl` |  | `5` | `6` |
+| 30px | 36px | `--vds-icon-beside-3xl` |  | `6` | `7` |
+| 36px | 44px | `--vds-icon-beside-4xl` |  | `7` | `8` |
+| 48px | 56px | `--vds-icon-beside-5xl` |  | `8` | `9` |
+| 60px | 68px | `--vds-icon-beside-6xl` |  | `9` |  |
+
+- The table holds in every component that has an icon and a text: button, toggle, chip, navigation, input, date field, menu, command and select items, alert, toast, breadcrumb, tree, step, label and the title of a card, dialog or drawer. Find the row by the text size. An icon-only button has the icon of a button of the same size with text, so the two match side by side.
+- An icon and a heading or a line of text are one component: `leftSection` or `rightSection` of `Heading` and `Text`. Do not put them side by side in a `Cluster`. The icon stays on the first line when the text wraps. In a `Label`, `CardTitle`, `DialogTitle`, `DrawerTitle`, `FieldsetLegend` or `AccordionTrigger`, write the icon before the words.
+- A `Badge` and a `Kbd` are quieter: 12, 14, 14 and 16px for a badge in `xs`, `sm`, `md` and `lg`, and 14px in a key. Marks that belong to a component, such as a chevron, a separator, a check or a remove cross, are smaller too, and the component draws them.
+- If an icon looks too small, the text or the control is too small: choose a larger `size` there, not on the icon.
+- Only an icon that stands alone has a size: above the title of an empty state, in a feature tile, in a picture.
+- For a component of your own, use the token of the row that has its text size, `--vds-gap-icon` between the two (`--vds-gap-icon-compact` at 12px), and `--vds-icon-beside-stroke` as the stroke width.
 
 ### Shape
 
@@ -214,7 +241,7 @@ A surface mode answers one question: how does a surface separate from what is be
 | `bordered` | line | Canvas and every surface share one fill. Container borders are quiet; control borders are strong (3:1). Never the same weight for both, no resting shadows, and never a border directly inside a bordered parent. | Lines give the sharpest structure for data-heavy screens, and the two weights tell people what is a container and what can be typed in or pressed. |
 | `elevated` | shadow | Three levels only: resting, raised or hover, overlay. In dark, height is shown by a lighter surface, because a shadow on black carries no information. | Shadow reads as physical height, which suits card-based and marketing layouts. |
 | `glass`, where installed | blur over the app's own backdrop | Primary text on any glass; secondary text only on thick glass (overlays). Solid fills stay opaque. At most two glass layers. No glass field inside a glass card. | Text sits over colors you do not control, so opacity has a calculated floor and is never chosen by eye. |
-| `liquid-glass` | everything is glass | Surfaces, controls, bars and overlays bring their own translucent fill, tone filter and rim. Do not add `backdrop-filter`, lower a fill's opacity or put a blurred surface inside another. One tinted element per view. Prefer `tonal` or `glass` for reading-heavy pages. | Every translucent control competes with the content beneath it; the built-in fills keep text contrast, custom ones do not. |
+| `liquid-glass` | everything is glass | Surfaces, controls, bars and overlays bring their own translucent fill, tone filter and rim. Do not add `backdrop-filter`, lower a fill's opacity or put a blurred surface inside another. One tinted element per view, besides what is selected. A selected part is a nearly opaque fill lighter than its track, or the accent, never a faint shade and never a second glass. Prefer `tonal` or `glass` for reading-heavy pages. | Every translucent control competes with the content beneath it; the built-in fills keep text contrast, custom ones do not. |
 
 In every mode:
 
@@ -382,6 +409,7 @@ An error page is a full-height section of its own with the message in the exact 
 | VDS030 | raw-element | raw `<button>`, `<input>`, `<select>`, `<textarea>`, `<dialog>`, `<table>`, `<hr>`, also through `createElement`, `as=` or `motion.*`; `role="button"` and similar on a plain element; click handlers on non-interactive elements | the Virtari component |
 | VDS031 | package-import | importing `@virtari-packages/*` in a project that has `virtari.json` | import from the local target |
 | VDS032 | unnamed-control | a form control with no `id`, wrapping label or field, `aria-label` or `aria-labelledby`; an icon-only or empty button with no `aria-label` | a bound `Label`, or `aria-label`; for `Select`, name the `SelectTrigger` |
+| VDS033 | hand-sized-icon | `size`, `width`, `height` or a size style on an icon inside a component that has text: `Button`, `Toggle`, `TabsTrigger`, `SegmentedControlItem`, `Chip`, `Badge`, `NavItem`, `InputField`, `InputIcon`, menu, command and select items, `Heading`, `Text`, `Label`, a card, dialog or drawer title, `AlertIcon` and the like; or a sized icon beside a `Heading` or `Text` in a `Cluster` | leave the size out; the component sets it. Beside a heading or a text, use its `leftSection`. See "Icons beside text" |
 | VDS090 | allow-without-reason | a `virtari-allow` comment with no rule ID, more than one rule ID, a reason shorter than three words, or no matching finding | write the reason, or delete the comment |
 <!-- virtari-rules:end -->
 
@@ -418,7 +446,7 @@ These still need eyes, and step 4 of the loop exists for them:
 
 ## Component rules
 
-Which component to use for a need, when a new component may be made, when an installed one may be edited and which classes may be written are in [component-rules.md](./component-rules.md), with rules `VCP001` to `VCP019`.
+Which component to use for a need, when a new component may be made, when an installed one may be edited and which classes may be written are in [component-rules.md](./component-rules.md), with rules `VCP001` to `VCP022`.
 
 ## Rules for the design file
 

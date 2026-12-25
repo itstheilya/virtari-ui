@@ -1,19 +1,23 @@
 {
   "id": "native-data-table",
   "category": "data",
-  "description": "Data table with sorting, search, filters, selection, paging, endless loading, resizing, cell editing, swipe actions and a card view.",
+  "description": "Data table with sorting, search, filters, selection, paging, endless loading, resizing, cell editing, swipe actions, cards, a compact list, and rows and columns that can be dragged.",
   "guidance": [
+    "Use it when people sort, search, filter, page, select, edit, reorder or switch the view of records, or when there can be more than about 50. Use native-table for a few fixed rows that are only read.",
     "Give DataTable.Root columns, data and getRowId, or a table from useDataTable. Without children it draws the view for viewMode. Add DataTable.Toolbar, SearchField, Filters.Select, ColumnVisibility, SortMenu, Views, Pagination and BulkActions as you need them.",
     "The state engine is part of the package and follows the TanStack names used on the web: columns with accessorKey, accessorFn, header, cell and footer, and controlled, default and on…Change props for each state. Keep columns and data references stable.",
     "Always pass getRowId when rows can be sorted, paged, deleted or reloaded. Selection is stored by that id.",
     "Pagination shows ten rows by default. With virtualization all rows are listed, unless pagination or defaultPagination is given. A virtualized view is 480 points high unless style gives it a height or flex: 1.",
     "For endless data set hasMore, loadingMore and onEndReached, with virtualization. onEndReached runs once for each new last row, a rejected promise allows another try, and a Load more button is always there too.",
-    "Prefer viewMode=\"auto\", which draws a card per row while the table's own width is under 480 points (narrowWidth on DataTable.Views), so it also turns to cards in a narrow column or split view on a tablet and back to a table after a rotation. Sorting, filters, selection and the page are kept. The first data column is the title. Set card on a column to title, field, corner or hidden. Cards have no headings, so add DataTable.SortMenu.",
+    "Prefer viewMode=\"auto\", which draws a card per row while the table's own width is under 480 points (narrowWidth on DataTable.Views), so it also turns to cards in a narrow column or split view on a tablet and back to a table after a rotation. \"cards\" always draws cards, side by side where there is room. \"list\" draws compact items on one surface, for long lists on a phone. DataTable.ViewModeToggle switches between them. Sorting, filters, selection and the page are kept. Cards and lists have no headings, so add DataTable.SortMenu.",
+    "The first data column is the title of a card or item. Set card on a column to title, subtitle, badge, field, corner or hidden to say where it goes.",
+    "For rows that can be dragged give onRowReorder and store move.data, and put rowDragColumn() first in columns. Dragging starts from the grip only, so scrolling stays free. Pressing the grip opens the same moves as a menu, and screen readers offer them as actions. A selected row takes the selection with it.",
+    "columnReorder lets a heading be held and dragged to move its column; the order is kept in columnOrder. Held without moving it opens a menu with the moves and with sorting by a second column. Set enableReordering: false on a column that must stay.",
     "When the table is wider than its columns the spare room is shared among data columns without a set width. When it is narrower it scrolls sideways; pin the naming column with columnPinning={{ start: [id] }} so rows stay readable.",
     "swipeActions returns start and end actions for a row. Pulling only uncovers them. Holding the row opens the same actions as a menu, and screen readers offer them on the cell that names the row.",
     "For editing, use EditableCell as the column's cell, set interactive: true and save in onCellEdit. Reject the promise to keep the editor open with an error.",
     "Use selectColumn() for checkboxes. getRowLabel names a row for screen readers.",
-    "Tap a heading to sort, hold it to sort by a second column. Drag its edge to resize. With many columns use columnResizeMode=\"onEnd\".",
+    "Tap a heading to sort, hold it to sort by a second column (with columnReorder, from the menu that holding opens). Drag its edge to resize. With many columns use columnResizeMode=\"onEnd\".",
     "With mode=\"server\" pass the current page and rowCount and fetch in onDataRequest, which runs once at the start and 150 ms after a change. Drop stale answers yourself.",
     "Pass labels to translate every built-in word."
   ],
@@ -24,7 +28,10 @@
     "A cell with its own controls needs interactive: true, or it may be read as the plain name of its row.",
     "A row is drawn again only when its data, selection or columns change. A cell renderer that reads other state must get it through columns or context.",
     "DataTable.Table draws its own header and rows. There are no Header, Body, Row or Cell parts to compose: use column definitions.",
-    "There is no grouping, row expanding, row pinning, column reordering by drag, board view, filter drawer or stored preferences."
+    "There is no board view, grouping, row expanding, row pinning, filter drawer or stored preferences.",
+    "A dragged row lands among the rows on the screen; the list does not scroll by itself while a finger holds a row. For a far place use Move to top or Move to bottom in the grip's menu.",
+    "Rows cannot be dragged while the table is sorted. The grip is switched off then.",
+    "viewMode=\"list\" used to draw cards. That view is now called cards."
   ],
   "related": [
     "native-table",

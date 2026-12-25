@@ -239,7 +239,7 @@ export function ComboboxItem({ value, disabled, onSelect, accessibilityLabel, ch
   const choose = () => { toggleValue(value); onSelect?.(value); };
   if (presentation === "menu") {
     return (
-      <MenuRow role="option" accessibilityRole={undefined} accessibilityLabel={accessibilityLabel} accessibilityState={{ selected }} disabled={off} onChoose={choose} end={<MenuCheck checked={selected} />}>{children}</MenuRow>
+      <MenuRow role="option" accessibilityRole={undefined} accessibilityLabel={accessibilityLabel} accessibilityState={{ selected }} chosen={selected} disabled={off} onChoose={choose} end={<MenuCheck checked={selected} />}>{children}</MenuRow>
     );
   }
   return <OptionRow accessibilityLabel={accessibilityLabel} role={multiple ? "checkbox" : "option"} selected={selected} disabled={off} onPress={choose}>{children}</OptionRow>;

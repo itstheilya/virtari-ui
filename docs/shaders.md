@@ -98,12 +98,12 @@ The shader blends towards `--shader-ground`. That is the page canvas, or the sur
 
 #### Touch and drag
 
-These answer by themselves. `chrome`, `caustics`, `foam`, `pins` and `dots` also move under the pointer.
+These answer by themselves. `chrome`, `caustics`, `foam`, `pins` and `dots` also move under the pointer, on the same water as `ripple`: thicker for metal, lighter for the pool.
 
 | Shader | Kind | What a finger does | Made for |
 | --- | --- | --- | --- |
-| `ripple` | field | A press sends out rings, a drag leaves a bow wave | A hero, a card or a stage that is touched |
-| `stir` | field | A drag swirls marbled ink, which settles again | A hero, a cover, a playful empty state |
+| `ripple` | field | It is water: a press sends out rings, a drag pushes a bow wave, waves cross each other and come back from the edge | A hero, a card or a stage that is touched |
+| `stir` | field | It is ink on water: a drag takes it along and leaves whirls behind, which die down before the pattern finds its way back | A hero, a cover, a playful empty state |
 | `relief` | field | The finger is the lamp over an embossed surface | A hero, a feature card, a cover |
 | `cloth` | field | Satin dents, and is pulled along | A large card, a sheet or a drawer that is pulled |
 | `trail` | detail | Glossy liquid follows the finger. Empty at rest | A layer over a card, a canvas or a media area |
@@ -160,7 +160,7 @@ A `field` fills its box and is drawn small, then enlarged, so its cost does not 
 Strength is how far the picture moves from the ground: 0 is the plain surface, 1 the full palette.
 
 - `vivid` and `soft` are for places with no text on them. Put text there on a card of its own.
-- `quiet` is for text. It is at most 0.28, and less for a palette that reaches far from the ground, so that `--vds-color-text` and `--vds-color-text-muted` both stay above 4.5:1 in every shader and named palette, on the page and on a card, in light and dark. The lowest measured are 7.8:1 and 4.6:1.
+- `quiet` is for text. It is at most 0.28, and less for a palette that reaches far from the ground, so that `--vds-color-text` and `--vds-color-text-muted` both stay above 4.5:1 in every shader and named palette, on the page and on a card, in light and dark. The lowest measured are 7.8:1 and 4.5:1.
 - Large headings need 3:1 and pass on `quiet` everywhere.
 
 The numbers are the worst pixel on screen, grain included, over three moments of a 640 by 300 box. They change when a shader or palette changes, so measure again: `node packages/react-shaders/scripts/check.mjs --only=contrast` prints the table and, for every failing pair, the strength that passes. Your own `palette` colors and your own `--shader-ground` are not covered; check them the same way or by eye.
@@ -220,7 +220,24 @@ A shader that reacts lists what it needs in `input`. Only then do these uniforms
 | `taps` | `vec3 u_tap1` to `u_tap4`: the last presses, `uv` and seconds since. The age is negative when there is none, and a tap ends after 3 seconds, so fade it out before that |
 | `scroll` | `vec2 u_scroll`: how far the box has passed through the screen, 0 to 1 (0.5 in the middle), and the scroll speed, -1 to 1 |
 
+The place and the presence are springs with weight, so a picture lags a little behind a fast finger and swings when it stops.
+
 At rest all of them are calm: presence, speed, hold and scroll speed are 0. The image must look finished then, because that is also what reduced motion, a still and a server without a finger show. Turn a place in `uv` into `p` with `(place - 0.5) * u_size / min(u_size.x, u_size.y)`, which ignores `u_angle` and `u_scale`.
+
+### Matter
+
+A spring can follow a finger. It can not carry a wave onwards after the finger has gone. For that a shader sets `sim` to `water({ … })` from `matter/water.ts` or `fluid({ … })` from `matter/fluid.ts`, which moves a small grid by the laws of the matter while something moves:
+
+| Matter | What it is | `vec3 sim(vec2 uv)`, in CSS pixels |
+| --- | --- | --- |
+| `water` | A surface under gravity and surface tension. The finger is a body that takes up room in it, and waves come back from the edge | The height, then the slope across and down |
+| `fluid` | A liquid that can not be compressed. The finger takes it along and whirls keep turning | How far away what is here came from, across and down, then the speed |
+
+An app that installs a shader without matter gets none of this code. The numbers (`reach`, `depth`, `speed`, `tension`, `fade`, `thick`, `level`) are described in `matter/grid.ts`. `wind`, also from `matter/water.ts`, is shader source for waves under a light wind: put it before `shade`. Water takes its light from the slope: a surface that is lit, bent and focused by the same slope looks like one thing. A fluid shader draws its own pattern at `uv - sim(uv).xy / u_size`, so nothing is blurred.
+
+- The grid runs on the processor and is read as a texture of half floats. A browser that can not read one shows the same picture without the matter, moved by the springs.
+- A step takes about 0.4 ms in a desktop browser. React Native does not compile this code, so it has a grid of its own (`cells.native`), and makes it coarser by itself when the first steps take more than 4 ms.
+- It stops with the picture. Waves too low to be seen are damped faster, so water rests three to six seconds after the finger has gone and ink about fifteen.
 
 A shader for a control, such as a slider or a swiped row, takes the state of that control through `params`, driven by a function, because only the application knows it.
 

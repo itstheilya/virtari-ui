@@ -22,8 +22,13 @@ const GROUPS = {
 /** The shader a source file of shaders-core holds, or null for a shared file. */
 export const shaderOf = (file) => file.match(/^shaders\/(\w+)\.ts$/)?.[1].replace(/^index$/, "") || null;
 
+/** What a file of `matter/` holds, such as water, or null. Only the shaders that import it bring it along. */
+const matterOf = (file) => file.match(/^matter\/(\w+)\.ts$/)?.[1] ?? null;
+/** The items of the matter that a file imports. */
+const matterNeeds = (text) => [...text.matchAll(/^import (?!type).* from "\.{1,2}\/(?:matter\/)?(water|fluid|grid)";$/gm)].map(([, name]) => `shader-${name}`);
+
 /** Whether an installed core has this file. The list of all shaders comes only with the item that installs them all. */
-export const isSharedFile = (file) => !file.startsWith("shaders/");
+export const isSharedFile = (file) => !file.startsWith("shaders/") && !matterOf(file);
 
 /** The core's entry point without the list of all shaders. */
 export function installedCoreIndex(text) {
@@ -70,17 +75,21 @@ export function namedShaders(text, { from, component, core, exported }) {
 
 /**
  * One item for each shader, one for each group and one for all.
- * `needs` are item names. `path` is where the shader is imported from in the app.
+ * `needs` are item names. `path` is where the shader is imported from in the app. `read` returns the text of a core file.
  */
-export function shaderItems(files, targetDirectory) {
+export function shaderItems(files, targetDirectory, read) {
   const found = files.map(shaderOf).filter(Boolean).sort(), grouped = Object.values(GROUPS).flatMap(([, , names]) => names);
   const wrong = [...found.filter((name) => grouped.filter((each) => each === name).length !== 1), ...grouped.filter((name) => !found.includes(name))];
   if (wrong.length) throw new Error(`Every shader belongs to exactly one group in scripts/lib/shader-items.mjs. Check: ${[...new Set(wrong)].join(", ")}`);
   const title = (name) => name[0].toUpperCase() + name.slice(1);
   return [
+    ...files.filter(matterOf).sort().map((file) => ({
+      name: `shader-${matterOf(file)}`, type: "registry:lib", title: `Shader ${title(matterOf(file))}`, description: "Simulated matter that a shader moves. It comes with the shaders that use it.",
+      needs: [`virtari-${SHADER_CORE}`, ...matterNeeds(read(file))], file,
+    })),
     ...found.map((name) => ({
       name: `shader-${name}`, type: "registry:lib", title: `${title(name)} Shader`, description: `The ${name} shader, with the Shader component that draws it.`,
-      needs: [name === INCLUDED ? `virtari-${SHADER_CORE}` : "shaders"], file: `shaders/${name}.ts`,
+      needs: [name === INCLUDED ? `virtari-${SHADER_CORE}` : "shaders", ...matterNeeds(read(`shaders/${name}.ts`))], file: `shaders/${name}.ts`,
       docs: `Import { ${name} } from "./${targetDirectory}/shaders/${name}" and pass it to Shader from "./src/virtari/components/shaders".`,
     })),
     ...Object.entries(GROUPS).map(([group, [label, use, names]]) => ({

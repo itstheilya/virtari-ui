@@ -20,7 +20,29 @@ export type DataTableSize = "sm" | "md" | "lg";
 export type DataTableInteractionMode = "table" | "grid";
 export type DataTableBorderMode = "none" | "rows" | "grid";
 export type DataTableMode = "client" | "server";
-export type DataTableViewMode = "table" | "board" | "list";
+export type DataTableViewMode = "table" | "cards" | "list" | "board";
+/** `auto` shows the table while there is room for it and the list when there is not. */
+export type DataTableViewModeSetting = DataTableViewMode | "auto";
+
+/** Where a column goes when a row is shown as a card or a list item. */
+export type DataTableCardPlacement =
+  | "title"
+  | "subtitle"
+  | "badge"
+  | "field"
+  | "corner"
+  | "hidden";
+
+/** What the table reads from `columnDef.meta`. */
+export interface DataTableColumnMeta {
+  /** Name of the column in menus, cards and announcements. Needed when `header` is not text. */
+  label?: string;
+  /** Place in cards, list items and board cards. By default the first data
+   * column is the title, columns without data go to the corner and the rest are fields. */
+  card?: DataTableCardPlacement;
+  /** `false` keeps the column where it is. */
+  reorderable?: boolean;
+}
 
 export interface DataTableVirtualizationOptions {
   estimateRowSize?: number;

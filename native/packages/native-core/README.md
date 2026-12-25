@@ -31,6 +31,7 @@ import { EnvironmentContext } from "@virtari-packages/native-core";
 - useReducedMotion() and useDirection() give the resolved settings. Pass the first to springTo and use the second for transforms and gestures.
 - To build a control, pass children through controlText(), publish ink and sizes with ContentStyleContext, and read the surrounding field with useFieldControl().
 - Portal draws above the page and keeps theme and direction. Overlay from native-primitives is usually what you want.
+- glassSelection(theme) holds the look of a selection on a track or a bar of glass, and useGlassMode() says whether the mode draws controls as glass, so a selection that stands alone is filled with the primary color.
 
 ## Limits and mistakes to avoid
 
@@ -41,6 +42,6 @@ import { EnvironmentContext } from "@virtari-packages/native-core";
 
 ## Exports
 
-`Direction` (type), `Environment` (type), `EnvironmentContext`, `useEnvironment`, `useTheme`, `useReducedMotion`, `useDirection`, `directionProps`, `createStyles`, `ThemeScopeProps` (type), `ThemeScope`, `ContentStyle` (type), `ContentStyleContext`, `useContentStyle`, `BaseTextProps` (type), `BaseText`, `controlText`, `readableText`, `FieldState` (type), `FieldContext`, `useField`, `FieldControlProps` (type), `useFieldControl`, `SurfaceProps` (type), `cornerStyle`, `GLASS_MUTED_INK`, `Surface`, `useControlGlass`, `ControlGlassProps` (type), `ControlGlass`, `useGlassLens`, `useGlassTheme`, `GlassInk`, `CornerInsideProps` (type), `CornerInside`, `useCorner`, `useItemCorner`, `useRowCorner`, `Portal`, `PortalHost`, `usePortalOrigin`, `PortalProps` (type), `VirtariProvider`, `VirtariProviderProps` (type), and everything from `@virtari-packages/native-tokens`.
+`Direction` (type), `Environment` (type), `EnvironmentContext`, `useEnvironment`, `useTheme`, `useReducedMotion`, `useDirection`, `directionProps`, `createStyles`, `ThemeScopeProps` (type), `ThemeScope`, `ContentStyle` (type), `ICON_BESIDE`, `ContentStyleContext`, `useContentStyle`, `BaseTextProps` (type), `BaseText`, `controlText`, `readableText`, `FieldState` (type), `FieldContext`, `useField`, `FieldControlProps` (type), `useFieldControl`, `SurfaceProps` (type), `cornerStyle`, `GLASS_MUTED_INK`, `Surface`, `useControlGlass`, `useGlassMode`, `GLASS_TRACK_DYE`, `glassSelection`, `ControlGlassProps` (type), `ControlGlass`, `useGlassLens`, `useGlassTheme`, `GlassInk`, `CornerInsideProps` (type), `CornerInside`, `useCorner`, `useItemCorner`, `useRowCorner`, `Portal`, `PortalHost`, `usePortalOrigin`, `PortalProps` (type), `VirtariProvider`, `VirtariProviderProps` (type), and everything from `@virtari-packages/native-tokens`.
 
 MIT licensed.

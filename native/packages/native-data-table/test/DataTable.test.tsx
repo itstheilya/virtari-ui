@@ -1,5 +1,6 @@
 import { act, fireEvent, render, screen, waitFor } from "@virtari-packages/native-test";
-import { DataTable, EditableCell, selectColumn, type ColumnDef, type DataTableRootProps } from "../src";
+import { DataTable, EditableCell, rowDragColumn, selectColumn, type ColumnDef, type DataTableRootProps } from "../src";
+import { createDragStore, locate } from "../src/drag-store";
 
 interface Person { id: string; name: string; age: number | null; role: string }
 const people: Person[] = [
@@ -109,10 +110,68 @@ test("the resize handle works as an adjustable control and respects the smallest
   expect(onColumnSizingChange).toHaveBeenLastCalledWith({ name: 90 });
 });
 
-test("a narrow screen gets cards with labelled values, and hidden columns stay out", async () => {
-  await render(<Test viewMode="list" columnVisibility={{ age: false }} />);
+test.each(["cards", "list"] as const)("%s draw labelled values, and hidden columns stay out", async (viewMode) => {
+  await render(<Test viewMode={viewMode} columnVisibility={{ age: false }} />);
   expect(screen.getAllByLabelText(/^Role, /)).toHaveLength(3);
   expect(screen.queryByLabelText(/^Age, /)).toBeNull();
+});
+
+test("the view switch offers table, cards and list", async () => {
+  await render(<Test><DataTable.ViewModeToggle /><DataTable.Views /></Test>);
+  expect(screen.getByLabelText("Width of Name")).toBeTruthy();
+  await fireEvent.press(screen.getByRole("radio", { name: "List" }));
+  expect(screen.queryByLabelText("Width of Name")).toBeNull();
+  expect(screen.getByRole("radio", { name: "List", checked: true })).toBeTruthy();
+});
+
+test("a row moves without a gesture and hands over the data in its new order", async () => {
+  const onRowReorder = jest.fn();
+  await render(<Test columns={[rowDragColumn<Person>(), ...columns]} onRowReorder={onRowReorder} />);
+  await fireEvent(screen.getByRole("button", { name: "Move Grace" }), "accessibilityAction", { nativeEvent: { actionName: "down" } });
+  expect(onRowReorder.mock.calls[0][0]).toMatchObject({ rowIds: ["a"], fromIndex: 0, toIndex: 1 });
+  expect(onRowReorder.mock.calls[0][0].data.map((person: Person) => person.id)).toEqual(["b", "a", "c"]);
+  await fireEvent.press(screen.getByRole("button", { name: "Move Ada" }));
+  await fireEvent.press(await screen.findByRole("menuitem", { name: "Move to bottom" }));
+  expect(onRowReorder.mock.calls[1][0].data.map((person: Person) => person.id)).toEqual(["a", "c", "b"]);
+});
+
+test("a selected row takes the selection along, and sorting holds rows in place", async () => {
+  const onRowReorder = jest.fn();
+  await render(<Test columns={[rowDragColumn<Person>(), ...columns]} onRowReorder={onRowReorder} defaultRowSelection={{ a: true, b: true }} />);
+  await fireEvent(screen.getByRole("button", { name: "Move Ada" }), "accessibilityAction", { nativeEvent: { actionName: "down" } });
+  expect(onRowReorder.mock.calls[0][0].data.map((person: Person) => person.id)).toEqual(["c", "a", "b"]);
+  await fireEvent.press(screen.getByRole("button", { name: "Age" }));
+  expect(screen.getByRole("button", { name: "Move Ada", disabled: true })).toBeTruthy();
+});
+
+test("a heading moves its column, and stays with its own pinned side", async () => {
+  const onColumnOrderChange = jest.fn();
+  await render(<Test columnReorder onColumnOrderChange={onColumnOrderChange} />);
+  const heading = screen.getByRole("button", { name: "Age" });
+  expect(heading.props.accessibilityActions.map(({ name }: { name: string }) => name)).toEqual(["activate", "earlier", "later", "sort"]);
+  await fireEvent(heading, "accessibilityAction", { nativeEvent: { actionName: "earlier" } });
+  expect(onColumnOrderChange).toHaveBeenLastCalledWith(["age", "name", "role"]);
+});
+
+test("the place to land follows rows, cards side by side and right to left", () => {
+  const box = (id: string, x: number, y: number) => ({ id, x, y, width: 100, height: 40 });
+  const rows = [box("a", 0, 0), box("b", 0, 40)], cards = [box("a", 0, 0), box("b", 110, 0), box("c", 0, 50)];
+  expect(locate(rows, 300, 45, "row", false)).toEqual({ id: "b", edge: "before", beside: false });
+  expect(locate(rows, 5, 500, "row", false)).toEqual({ id: "b", edge: "after", beside: false });
+  expect(locate(cards, 190, 20, "row", false)).toEqual({ id: "b", edge: "after", beside: true });
+  expect(locate(cards, 190, 20, "row", true)).toEqual({ id: "b", edge: "before", beside: true });
+  expect(locate(rows, 20, 900, "column", false)).toMatchObject({ edge: "before", beside: true });
+});
+
+test("only the parts a drag concerns are marked", () => {
+  const store = createDragStore();
+  const at = (y: number) => ({ measureInWindow: (done: (x: number, y: number, width: number, height: number) => void) => done(0, y, 100, 40) }) as never;
+  store.attach("row", "a", at(0)); store.attach("row", "b", at(40)); store.attach("row", "c", at(80));
+  store.begin("row", "a", ["a", "b", "c"]);
+  store.follow(10, 75, false);
+  expect(["a", "b", "c"].map((id) => store.mark("row", id))).toEqual(["lifted", "after", ""]);
+  expect(store.end()).toMatchObject({ id: "b", edge: "after" });
+  expect(store.mark("row", "a")).toBe("");
 });
 
 test("server mode leaves the rows alone and reports what to fetch", async () => {

@@ -41,7 +41,7 @@ From the example page (`Over content`):
 - useAutoHide() returns hidden and onScroll. Give onScroll to the screen's scroll view with scrollEventThrottle={16} and hidden to BottomNav: the bar slides away going down and returns going up. With reduced motion it stays.
 - badge is true for a dot, a number for a count (99+ above 99) or your own node. A count is added to the item's spoken name as "3 unread"; replace the words with badgeLabel.
 - BottomNavFab is the one main action, raised out of the bar. Put it between the items and give it a label. In a rail and in a low bar it sits in line.
-- With liquidGlass the material and floating marks rest as a soft darker pill as wide as their item, and lift into a drop of clear glass, 16 points larger, while held, dragged or on their way after a press. Resting a finger on another item draws it over. underline keeps its line and ios has no mark.
+- With liquidGlass or crystalGlass the material and floating marks rest as a raised, nearly opaque pill as wide as their item, lighter than the bar and with a small shadow, and the current item takes the primary text color (nearly white in dark). They lift into a drop of clear glass, 16 points larger, while held, dragged or on their way after a press. Resting a finger on another item draws it over. underline keeps its line and ios has no mark.
 
 ## Limits and mistakes to avoid
 

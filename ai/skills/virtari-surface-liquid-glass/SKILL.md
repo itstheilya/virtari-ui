@@ -21,6 +21,7 @@ Use the existing package and its composition API. Verify the installed version a
 
 - Install it with `virtari init --surface liquid-glass` or `virtari add surface-liquid-glass`; the CLI adds the stylesheet after the tokens. As a package, import `@virtari-packages/surface-liquid-glass` after `@virtari-packages/tokens`.
 - Set data-surface-style="liquid-glass" once, on the document root. Components need no change, because they read the same surface, overlay, navigation and field roles in every mode.
+- A selection on glass is a nearly opaque fill lighter than its track, or the accent fill, with a label that differs from the others. It is never a faint shade and never a second glass. Components do this; a selection of your own uses --vds-glass-selected and --vds-glass-selected-shadow.
 - Reduced transparency, increased contrast, forced colors and a missing backdrop blur all resolve to solid tonal values with a container border.
 - The stylesheet works alone. The edge effect is an optional script in the same package; load it from the application, not from a component.
 
@@ -36,6 +37,7 @@ Related package IDs: `tokens`, `core`, `surface-crystal-glass`. Discover their f
 - Never write a raw value: no hex, rgb or named color, and no px, rem or em for spacing, size, radius, shadow, type, z-index or motion (1px and 2px borders excepted). Use `var(--vds-*)` semantic roles, never numbered color steps.
 - Never guess a name. A `--vds-*` token or `vds-u-*` class must exist in the installed source. There are no Tailwind classes, arbitrary values or `hover:` variants.
 - Never write a raw `<button>`, `<input>`, `<select>`, `<textarea>`, `<dialog>`, `<table>` or `<hr>` when the Virtari component exists. Search the target, then `virtari list`, before creating one.
+- Never give an icon beside text a `size`: the component that holds the text sets it. Beside a heading or a line of text, use `leftSection` of `Heading` or `Text`.
 - Never position application content with `absolute` or `fixed`, a negative margin or a `translate` nudge. Lay siblings out with Stack, Cluster, Row or Grid and a gap.
 - Never use `left`/`right` properties, `!important` or `outline: none`. Every control has an accessible name.
 - Done means `virtari check` reports no finding. The lookup tables and every rule are in `virtari-foundation-design-rules`; the shared design contracts are kept once, in the `virtari-design-system` skill, which is installed next to this one; [design contracts](references/design.md) links to them.

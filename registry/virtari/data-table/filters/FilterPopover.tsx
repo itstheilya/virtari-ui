@@ -1,5 +1,6 @@
 import type { ReactNode } from "react";
 import type { Column } from "@tanstack/react-table";
+import { Button } from "../../button";
 import {
   Popover,
   PopoverContent,
@@ -8,6 +9,8 @@ import {
 import { cn } from "../../../lib/utils/cn";
 import { IconFilter, IconFilterFilled } from "../../icons";
 
+import { useDataTableStatic } from "../DataTableContext";
+import { columnLabel } from "../utils/column-label";
 import { useColumnFilter } from "../use-column-filter";
 
 export interface FilterPopoverProps<TData = unknown, TValue = unknown> {
@@ -28,36 +31,37 @@ export function FilterPopover<TData, TValue>({
   className,
   side = "bottom",
 }: FilterPopoverProps<TData, TValue>) {
+  const { labels } = useDataTableStatic();
   const { isActive, clear } = useColumnFilter(column);
   return (
     <Popover>
       <PopoverTrigger asChild>
-        <button
+        <Button
           type="button"
-          aria-label={`Filter ${column.id}`}
+          size="2xs"
+          variant={isActive ? "soft" : "ghost"}
+          color={isActive ? "primary" : "contrast"}
+          iconOnly={trigger === undefined}
+          aria-label={labels.filterColumn(columnLabel(column as Column<unknown, unknown>))}
           data-active={isActive ? "" : undefined}
           className={cn("vds-data-table-filter-trigger", className)}
         >
           {trigger ?? (
             isActive ? (
-              <IconFilterFilled size={12} stroke={1.5} aria-hidden focusable={false} />
+              <IconFilterFilled size={14} stroke={1.75} aria-hidden focusable={false} />
             ) : (
-              <IconFilter size={12} stroke={1.5} aria-hidden focusable={false} />
+              <IconFilter size={14} stroke={1.75} aria-hidden focusable={false} />
             )
           )}
-        </button>
+        </Button>
       </PopoverTrigger>
       <PopoverContent side={side} align="start" sideOffset={4}>
         <div className="vds-data-table-filter-popover">
           {children}
           {isActive && (
-            <button
-              type="button"
-              onClick={clear}
-              className="vds-data-table-filter-clear"
-            >
-              Clear filter
-            </button>
+            <Button type="button" size="xs" variant="ghost" color="contrast" onClick={clear}>
+              {labels.clearFilter}
+            </Button>
           )}
         </div>
       </PopoverContent>

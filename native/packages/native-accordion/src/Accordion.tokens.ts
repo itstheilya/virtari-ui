@@ -7,7 +7,7 @@ export type AccordionColor = "neutral" | Exclude<Intent, "info">;
 
 type Step = keyof Theme["space"];
 export const ACCORDION_SIZES: Record<AccordionSize, { block: Step | null; title: TextStep; body: TextStep; icon: number }> = {
-  sm: { block: 2.5, title: "2", body: "1", icon: 14 },
+  sm: { block: 2.5, title: "2", body: "1", icon: 16 },
   md: { block: null, title: "2", body: "2", icon: 16 },
   lg: { block: 5, title: "3", body: "3", icon: 20 },
 };

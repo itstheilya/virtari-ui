@@ -1,13 +1,15 @@
 import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode, type Ref } from "react";
-import { View, useWindowDimensions, type StyleProp, type ViewStyle } from "react-native";
+import { AccessibilityInfo, View, useWindowDimensions, type StyleProp, type ViewStyle } from "react-native";
 import { useTheme } from "../../lib/core";
 import { tableMetrics } from "../table";
 import { useControllableState, useEvent, type ViewRef } from "../../lib/utils";
 import { DataTableContext, RowSettingsContext, useDataTableContext, type DataTableContextValue, type RowActions, type RowSettings } from "./context";
+import { DragLayer } from "./Drag";
 import { NARROW } from "./DataTable.tokens";
 import { DEFAULT_LABELS, type DataTableLabels } from "./labels";
-import { DataTableListView } from "./ListView";
+import { DataTableCards, DataTableListView } from "./ListView";
 import { Popup } from "./Popup";
+import { canReorderRows, planRowMove, type DataTableRowMove, type DropEdge } from "./reorder";
 import { DataTableTable } from "./TableView";
 import type {
   DataTableBorderMode, DataTableInstance, DataTableMode, DataTableOptions, DataTableServerRequestState, DataTableSize, DataTableViewMode,
@@ -39,6 +41,10 @@ interface RootOwnProps<TData> {
   onDataRequest?: (state: DataTableServerRequestState) => void;
   /** Saves a cell. Update your data in it. Return a promise to show progress, and reject to keep the editor open. */
   onCellEdit?: (row: Row<TData>, columnId: string, nextValue: string | number) => void | Promise<void>;
+  /** Rows can be moved, by the grip of `rowDragColumn()`. Store `move.data` to finish the move. Sorting has to be cleared first. */
+  onRowReorder?: (move: DataTableRowMove<TData>) => void;
+  /** Hold a heading and drag it to move its column. Holding without moving opens the same moves as a menu. */
+  columnReorder?: boolean;
   onRowPress?: (row: Row<TData>) => void;
   /** Actions uncovered by pulling a row aside, also reached by holding the row and by screen readers. */
   swipeActions?: (row: Row<TData>) => RowActions;
@@ -47,7 +53,7 @@ interface RootOwnProps<TData> {
   /** Built-in words, in the app's language. */
   labels?: Partial<DataTableLabels>;
   style?: StyleProp<ViewStyle>;
-  /** Default is the table or the cards alone. */
+  /** Default is the view that `viewMode` asks for, alone. */
   children?: ReactNode;
   ref?: Ref<ViewRef>;
 }
@@ -68,7 +74,7 @@ function RootWithData<TData>(props: WithData<TData>) {
 function RootView<TData>({
   table, size = "md", bordered = "rows", striped = false, mode = "client", virtualization = false, columnResizeMode = "onChange",
   viewMode: givenMode, defaultViewMode = "table", onViewModeChange, loading = false, hasMore = false, loadingMore = false, onEndReached,
-  onDataRequest, onCellEdit, onRowPress, swipeActions, getRowLabel, labels: words, style, children, ref,
+  onDataRequest, onCellEdit, onRowReorder, columnReorder = false, onRowPress, swipeActions, getRowLabel, labels: words, style, children, ref,
 }: RootOwnProps<TData> & { table: DataTableInstance<TData> }) {
   const theme = useTheme();
   const metrics = useMemo(() => tableMetrics(theme, size, "normal"), [theme, size]);
@@ -117,19 +123,28 @@ function RootView<TData>({
 
   const press = useEvent(onRowPress), edit = useEvent(onCellEdit);
   const pressable = !!onRowPress, editable = !!onCellEdit;
+  const move = useEvent((row: Row<TData>, target: string, edge: DropEdge) => {
+    const plan = planRowMove(table, row.id, target, edge);
+    if (!plan) return;
+    onRowReorder?.(plan);
+    AccessibilityInfo.announceForAccessibility(labels.moved(rowLabel(row), plan.toIndex + 1, plan.data.length));
+  });
+  const movable = !!onRowReorder, rowsStay = !canReorderRows(table);
   const settings = useMemo<RowSettings<TData>>(() => ({
     getTable, metrics, labels, bordered, striped, rowLabel, openActions, swipeActions,
     onRowPress: pressable ? press : undefined,
     onCellEdit: editable ? edit : undefined,
-  }), [getTable, metrics, labels, bordered, striped, rowLabel, openActions, swipeActions, pressable, press, editable, edit]);
+    onRowMove: movable ? move : undefined,
+    rowsStay,
+  }), [movable, move, rowsStay, getTable, metrics, labels, bordered, striped, rowLabel, openActions, swipeActions, pressable, press, editable, edit]);
   const value = useMemo<DataTableContextValue<TData>>(() => ({
-    table, size, metrics, bordered, striped, mode, virtualization, columnResizeMode, labels, viewMode, setViewMode, loading, loadingMore, hasMore, loadMore, rowLabel,
-  }), [table, size, metrics, bordered, striped, mode, virtualization, columnResizeMode, labels, viewMode, setViewMode, loading, loadingMore, hasMore, loadMore, rowLabel]);
+    table, size, metrics, bordered, striped, mode, virtualization, columnResizeMode, columnReorder, labels, viewMode, setViewMode, loading, loadingMore, hasMore, loadMore, rowLabel,
+  }), [table, size, metrics, bordered, striped, mode, virtualization, columnResizeMode, columnReorder, labels, viewMode, setViewMode, loading, loadingMore, hasMore, loadMore, rowLabel]);
 
   return (
     <DataTableContext.Provider value={value}>
       <RowSettingsContext.Provider value={settings}>
-        <View ref={ref} style={[{ gap: theme.spacing.stackGap }, style]}>
+        <DragLayer ref={ref} style={[{ gap: theme.spacing.stackGap }, style]}>
           {children ?? <DataTableViews />}
           <Popup
             label={labels.rowActions}
@@ -138,7 +153,7 @@ function RootView<TData>({
             point={menu?.point}
             items={[...(menuActions?.start ?? []), ...(menuActions?.end ?? [])].map(({ id, label, icon, color, onPress }) => ({ id, label, icon, danger: color === "danger", onPress }))}
           />
-        </View>
+        </DragLayer>
       </RowSettingsContext.Provider>
     </DataTableContext.Provider>
   );
@@ -155,6 +170,8 @@ function same(a?: object, b?: object) {
 export interface DataTableViewsProps {
   /** Default `<DataTable.Table />`. */
   table?: ReactNode;
+  /** Default `<DataTable.Cards />`. */
+  cards?: ReactNode;
   /** Default `<DataTable.List />`. */
   list?: ReactNode;
   /** `viewMode="auto"` draws cards while there is less room than this. Default 480. */
@@ -163,14 +180,14 @@ export interface DataTableViewsProps {
 }
 
 /** Draws the view that `viewMode` asks for. */
-export function DataTableViews({ table, list, narrowWidth = NARROW, style }: DataTableViewsProps) {
+export function DataTableViews({ table, cards, list, narrowWidth = NARROW, style }: DataTableViewsProps) {
   const { viewMode } = useDataTableContext();
   const screen = useWindowDimensions().width;
   const [own, setWidth] = useState<number | null>(null);
-  const cards = viewMode === "list" || (viewMode === "auto" && (own ?? screen) < narrowWidth);
+  const view = viewMode === "auto" ? ((own ?? screen) < narrowWidth ? "cards" : "table") : viewMode;
   return (
     <View style={style} onLayout={(event) => setWidth(event.nativeEvent.layout.width)}>
-      {cards ? list ?? <DataTableListView /> : table ?? <DataTableTable />}
+      {view === "cards" ? cards ?? <DataTableCards /> : view === "list" ? list ?? <DataTableListView /> : table ?? <DataTableTable />}
     </View>
   );
 }

@@ -64,7 +64,7 @@ export function LiveChart({
           setFrozen(paused ? null : live);
         }}
       >
-        {paused ? <IconPlayerPlay size={16} aria-hidden="true" /> : <IconPlayerPause size={16} aria-hidden="true" />}
+        {paused ? <IconPlayerPlay aria-hidden="true" /> : <IconPlayerPause aria-hidden="true" />}
       </Button>
       <ChartFrame
         {...frame}

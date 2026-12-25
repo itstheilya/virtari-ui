@@ -139,7 +139,7 @@ function PickFile({
           type="button"
           variant="soft"
           size="sm"
-          leftSection={<Icon icon={IconUpload} size="sm" />}
+          leftSection={<Icon icon={IconUpload} />}
         >
           {label}
         </Button>
@@ -320,7 +320,7 @@ export default function EditorBlockForm({
                         disabled={index === 0}
                         onClick={() => move(index, -1)}
                       >
-                        <Icon icon={IconArrowUp} size="sm" />
+                        <Icon icon={IconArrowUp} />
                       </Button>
                       <Button
                         type="button"
@@ -331,7 +331,7 @@ export default function EditorBlockForm({
                         disabled={index === parts.length - 1}
                         onClick={() => move(index, 1)}
                       >
-                        <Icon icon={IconArrowDown} size="sm" />
+                        <Icon icon={IconArrowDown} />
                       </Button>
                       <Button
                         type="button"
@@ -344,7 +344,7 @@ export default function EditorBlockForm({
                           setParts((now) => now.filter(({ key }) => key !== part.key))
                         }
                       >
-                        <Icon icon={IconTrash} size="sm" />
+                        <Icon icon={IconTrash} />
                       </Button>
                     </div>
                     <Input
@@ -408,7 +408,7 @@ export default function EditorBlockForm({
                 type="button"
                 variant="soft"
                 size="sm"
-                leftSection={<Icon icon={IconPlus} size="sm" />}
+                leftSection={<Icon icon={IconPlus} />}
                 onClick={() => setParts((now) => [...now, partOf()])}
               >
                 {`Add ${copy.part.toLowerCase()}`}

@@ -6,11 +6,11 @@ export type CopyStatus = "idle" | "copied" | "error";
 
 /* Smaller than other controls, because it rides on a code block or a table cell. The hit area is still finger sized. */
 export const COPY_SIZES: Record<CopyButtonSize, { padding: keyof Theme["space"]; icon: number; text: TextSize }> = {
-  "2xs": { padding: 1, icon: 14, text: "xs" },
+  "2xs": { padding: 1, icon: 16, text: "xs" },
   xs: { padding: 1.5, icon: 16, text: "xs" },
-  sm: { padding: 2, icon: 18, text: "sm" },
-  md: { padding: 2.5, icon: 20, text: "base" },
-  lg: { padding: 3, icon: 22, text: "lg" },
+  sm: { padding: 2, icon: 20, text: "sm" },
+  md: { padding: 2.5, icon: 22, text: "base" },
+  lg: { padding: 3, icon: 24, text: "lg" },
 };
 
 export function copyPaint({ color }: Theme, variant: CopyButtonVariant, status: CopyStatus, pressed: boolean) {

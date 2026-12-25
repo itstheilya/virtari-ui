@@ -16,6 +16,7 @@ import {
   verticalListSortingStrategy,
 } from "@dnd-kit/sortable";
 import { CSS } from "@dnd-kit/utilities";
+import { Button } from "../../button";
 import {
   Drawer,
   DrawerBody,
@@ -155,13 +156,16 @@ export function DataTableCustomizeDrawer({
             </DndContext>
 
             {defaultColumns && (
-              <button
+              <Button
                 type="button"
+                size="xs"
+                variant="ghost"
+                color="contrast"
                 onClick={handleReset}
                 className="vds-data-table-customize-drawer-reset"
               >
                 Reset to default
-              </button>
+              </Button>
             )}
           </div>
         </DrawerBody>
@@ -192,15 +196,19 @@ function SortableColumnItem({ column, onToggle }: SortableColumnItemProps) {
       data-dragging={isDragging ? "" : undefined}
       className={cn("vds-data-table-customize-item")}
     >
-      <button
+      <Button
         type="button"
+        size="2xs"
+        variant="ghost"
+        color="contrast"
+        iconOnly
         {...attributes}
         {...listeners}
         aria-label={`Reorder ${column.label}`}
         className="vds-data-table-customize-item-drag"
       >
         <IconGripVertical size={14} stroke={1.75} aria-hidden focusable={false} />
-      </button>
+      </Button>
       {column.icon && (
         <span className="vds-data-table-customize-item-icon">{column.icon}</span>
       )}

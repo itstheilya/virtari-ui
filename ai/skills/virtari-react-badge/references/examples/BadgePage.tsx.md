@@ -26,6 +26,7 @@ import {
   Row as LayoutRow,
   Stack as LayoutStack,
 } from "@virtari-packages/react-layout";
+import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@virtari-packages/react-table";
 import { Section, Row } from "../components";
 import {
   IconCheck,
@@ -127,22 +128,6 @@ function Caption({ children }: { children: React.ReactNode }) {
     <span style={{ fontSize: "var(--vds-text-xs)", color: "var(--vds-color-text-muted)" }}>
       {children}
     </span>
-  );
-}
-
-function Th({ children }: { children: React.ReactNode }) {
-  return (
-    <th scope="col" style={{ padding: "var(--vds-space-2) var(--vds-space-3)", fontWeight: "var(--vds-font-weight-medium)" }}>
-      {children}
-    </th>
-  );
-}
-
-function Td({ children, style }: { children: React.ReactNode; style?: React.CSSProperties }) {
-  return (
-    <td style={{ padding: "var(--vds-space-2) var(--vds-space-3)", ...style }}>
-      {children}
-    </td>
   );
 }
 
@@ -390,40 +375,26 @@ function ColorMatrixSection() {
       title="Color × Variant matrix"
       description="Every color supports every variant. Compare light, dark and OLED themes on your chosen surface."
     >
-      <div
-        style={{
-          overflowX: "auto",
-          border: "1px solid var(--vds-color-border-muted)",
-          borderRadius: "var(--vds-radius-surface)",
-        }}
-      >
-        <table
-          style={{
-            width: "100%",
-            borderCollapse: "collapse",
-            fontSize: "var(--vds-text-sm)",
-          }}
-        >
-          <thead>
-            <tr style={{ background: "var(--vds-color-bg-subtle)", textAlign: "start" }}>
-              <Th>Color</Th>
-              {VARIANTS.map((v) => <Th key={v}>{v}</Th>)}
-            </tr>
-          </thead>
-          <tbody>
+      <Table size="sm" headerCase="sentence">
+          <TableHeader>
+            <TableRow>
+              <TableHead>Color</TableHead>
+              {VARIANTS.map((v) => <TableHead key={v}>{v}</TableHead>)}
+            </TableRow>
+          </TableHeader>
+          <TableBody>
             {COLORS.map((c) => (
-              <tr key={c} style={{ borderTop: "1px solid var(--vds-color-border-muted)" }}>
-                <Td><VirtariInlineCode>{c}</VirtariInlineCode></Td>
+              <TableRow key={c}>
+                <TableCell><VirtariInlineCode>{c}</VirtariInlineCode></TableCell>
                 {VARIANTS.map((v) => (
-                  <Td key={v}>
+                  <TableCell key={v}>
                     <Badge color={c} variant={v}>Label</Badge>
-                  </Td>
+                  </TableCell>
                 ))}
-              </tr>
+              </TableRow>
             ))}
-          </tbody>
-        </table>
-      </div>
+          </TableBody>
+      </Table>
     </Section>
   );
 }
@@ -450,43 +421,29 @@ function SizesSection() {
         ))}
       </Row>
 
-      <div
-        style={{
-          overflowX: "auto",
-          border: "1px solid var(--vds-color-border-muted)",
-          borderRadius: "var(--vds-radius-surface)",
-        }}
-      >
-        <table
-          style={{
-            width: "100%",
-            borderCollapse: "collapse",
-            fontSize: "var(--vds-text-sm)",
-          }}
-        >
-          <thead>
-            <tr style={{ background: "var(--vds-color-bg-subtle)", textAlign: "start" }}>
-              <Th>Size</Th>
-              <Th>Minimum height</Th>
-              <Th>Font size</Th>
-              <Th>When to use</Th>
-            </tr>
-          </thead>
-          <tbody>
+      <Table size="sm" headerCase="sentence">
+          <TableHeader>
+            <TableRow>
+              <TableHead>Size</TableHead>
+              <TableHead>Minimum height</TableHead>
+              <TableHead>Font size</TableHead>
+              <TableHead>When to use</TableHead>
+            </TableRow>
+          </TableHeader>
+          <TableBody>
             {SIZES.map((s) => {
               const spec = SIZE_SPEC[s];
               return (
-                <tr key={s} style={{ borderTop: "1px solid var(--vds-color-border-muted)" }}>
-                  <Td><VirtariInlineCode>{s}</VirtariInlineCode></Td>
-                  <Td>{spec.height}</Td>
-                  <Td>{spec.font}</Td>
-                  <Td style={{ color: "var(--vds-color-text-muted)" }}>{spec.hint}</Td>
-                </tr>
+                <TableRow key={s}>
+                  <TableCell><VirtariInlineCode>{s}</VirtariInlineCode></TableCell>
+                  <TableCell>{spec.height}</TableCell>
+                  <TableCell>{spec.font}</TableCell>
+                  <TableCell style={{ color: "var(--vds-color-text-muted)" }}>{spec.hint}</TableCell>
+                </TableRow>
               );
             })}
-          </tbody>
-        </table>
-      </div>
+          </TableBody>
+      </Table>
     </Section>
   );
 }

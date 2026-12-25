@@ -4,6 +4,18 @@
 
 All documentation sections importing this package (some demonstrate another package):
 
+- `carousel/1` — Playground; source `apps/docs/src/pages/CarouselPage.tsx` lines 172–215.
+- `carousel/2` — Multiple slides per view; source `apps/docs/src/pages/CarouselPage.tsx` lines 218–239.
+- `carousel/3` — Autoplay with progress bar; source `apps/docs/src/pages/CarouselPage.tsx` lines 242–281.
+- `carousel/4` — Pagination styles; source `apps/docs/src/pages/CarouselPage.tsx` lines 284–340.
+- `carousel/5` — Effects; source `apps/docs/src/pages/CarouselPage.tsx` lines 343–398.
+- `carousel/6` — Fade effect; source `apps/docs/src/pages/CarouselPage.tsx` lines 401–420.
+- `carousel/7` — Vertical orientation; source `apps/docs/src/pages/CarouselPage.tsx` lines 423–461.
+- `carousel/8` — Outside nav variant; source `apps/docs/src/pages/CarouselPage.tsx` lines 464–486.
+- `carousel/9` — Free mode (no snap); source `apps/docs/src/pages/CarouselPage.tsx` lines 489–507.
+- `carousel/10` — Thumbs gallery; source `apps/docs/src/pages/CarouselPage.tsx` lines 510–560.
+- `carousel/11` — All nav variants; source `apps/docs/src/pages/CarouselPage.tsx` lines 563–599.
+- `carousel/12` — Usage; source `apps/docs/src/pages/CarouselPage.tsx` lines 602–619.
 - `colors/1` — {copy("Color catalog", "فهرست رنگ‌ها")}; source `apps/docs/src/pages/ColorsPage.tsx` lines 43–62.
 - `design-guidelines/1` — {copy("Make every field understandable", "هر فیلد را قابل‌فهم کنید")}; source `apps/docs/src/pages/DesignGuidelinesPage.tsx` lines 61–69.
 - `design-guidelines/2` — {copy("Give actions a clear hierarchy", "به اقدام‌ها سلسله‌مراتب بدهید")}; source `apps/docs/src/pages/DesignGuidelinesPage.tsx` lines 70–77.
@@ -14,6 +26,9 @@ All documentation sections importing this package (some demonstrate another pack
 - `error-page/2` — Crash with an error boundary; source `apps/docs/src/pages/ErrorPagePage.tsx` lines 91–116.
 - `error-page/3` — Usage; source `apps/docs/src/pages/ErrorPagePage.tsx` lines 118–143.
 - `error-page/4` — Below a header; source `apps/docs/src/pages/ErrorPagePage.tsx` lines 145–149.
+- `icons/1` — Browse; source `apps/docs/src/pages/IconsPage.tsx` lines 121–193.
+- `icons/2` — Grid; source `apps/docs/src/pages/IconsPage.tsx` lines 195–204.
+- `icons/3` — Usage; source `apps/docs/src/pages/IconsPage.tsx` lines 206–221.
 - `radio-group/1` — States; source `apps/docs/src/pages/RadioGroupPage.tsx` lines 307–321.
 - `radio-group/2` — Radio Group — Vertical; source `apps/docs/src/pages/RadioGroupPage.tsx` lines 323–373.
 - `radio-group/3` — Radio Group — Horizontal; source `apps/docs/src/pages/RadioGroupPage.tsx` lines 375–438.
@@ -24,21 +39,21 @@ All documentation sections importing this package (some demonstrate another pack
 - `radio-group/8` — Rich Content Cards; source `apps/docs/src/pages/RadioGroupPage.tsx` lines 633–739.
 - `radio-group/9` — Segmented Control; source `apps/docs/src/pages/RadioGroupPage.tsx` lines 741–791.
 - `radio-group/10` — Usage; source `apps/docs/src/pages/RadioGroupPage.tsx` lines 793–836.
-- `segmented-control/1` — Default; source `apps/docs/src/pages/SegmentedControlPage.tsx` lines 15–26.
-- `segmented-control/2` — Sizes; source `apps/docs/src/pages/SegmentedControlPage.tsx` lines 28–40.
-- `segmented-control/3` — Full width; source `apps/docs/src/pages/SegmentedControlPage.tsx` lines 42–48.
-- `segmented-control/4` — With icons; source `apps/docs/src/pages/SegmentedControlPage.tsx` lines 50–64.
-- `segmented-control/5` — Long labels; source `apps/docs/src/pages/SegmentedControlPage.tsx` lines 66–73.
-- `segmented-control/6` — Disabled; source `apps/docs/src/pages/SegmentedControlPage.tsx` lines 75–88.
-- `segmented-control/7` — Usage; source `apps/docs/src/pages/SegmentedControlPage.tsx` lines 90–101.
+- `segmented-control/1` — Default; source `apps/docs/src/pages/SegmentedControlPage.tsx` lines 16–27.
+- `segmented-control/2` — Sizes; source `apps/docs/src/pages/SegmentedControlPage.tsx` lines 29–41.
+- `segmented-control/3` — Full width; source `apps/docs/src/pages/SegmentedControlPage.tsx` lines 43–49.
+- `segmented-control/4` — With icons; source `apps/docs/src/pages/SegmentedControlPage.tsx` lines 51–59.
+- `segmented-control/5` — Long labels; source `apps/docs/src/pages/SegmentedControlPage.tsx` lines 61–68.
+- `segmented-control/6` — Disabled; source `apps/docs/src/pages/SegmentedControlPage.tsx` lines 70–83.
+- `segmented-control/7` — Usage; source `apps/docs/src/pages/SegmentedControlPage.tsx` lines 85–96.
 - `shader-input-demos/1` — {say("Touch and drag", "لمس و کشیدن")}; source `apps/docs/src/pages/ShaderInputDemos.tsx` lines 236–249.
 - `shader-input-demos/2` — {say("Scroll", "اسکرول")}; source `apps/docs/src/pages/ShaderInputDemos.tsx` lines 251–273.
 - `shader-input-demos/3` — {say("Driven by a control", "در دست یک کنترل")}; source `apps/docs/src/pages/ShaderInputDemos.tsx` lines 275–286.
 - `shaders/1` — {say("All shaders", "همهٔ شیدرها")}; source `apps/docs/src/pages/ShadersPage.tsx` lines 303–334.
-- `shaders/2` — {say("Playground", "زمین بازی")}; source `apps/docs/src/pages/ShadersPage.tsx` lines 337–400.
-- `shaders/3` — {say("In real places", "در جاهای واقعی")}; source `apps/docs/src/pages/ShadersPage.tsx` lines 405–528.
-- `shaders/4` — {say("Rules of use", "قاعده‌های استفاده")}; source `apps/docs/src/pages/ShadersPage.tsx` lines 530–579.
-- `shaders/5` — {say("Usage", "استفاده")}; source `apps/docs/src/pages/ShadersPage.tsx` lines 581–614.
+- `shaders/2` — {say("Playground", "زمین بازی")}; source `apps/docs/src/pages/ShadersPage.tsx` lines 337–397.
+- `shaders/3` — {say("In real places", "در جاهای واقعی")}; source `apps/docs/src/pages/ShadersPage.tsx` lines 402–525.
+- `shaders/4` — {say("Rules of use", "قاعده‌های استفاده")}; source `apps/docs/src/pages/ShadersPage.tsx` lines 527–576.
+- `shaders/5` — {say("Usage", "استفاده")}; source `apps/docs/src/pages/ShadersPage.tsx` lines 578–611.
 - `theme-switch/1` — Looks; source `apps/docs/src/pages/ThemeSwitchPage.tsx` lines 48–59.
 - `theme-switch/2` — Page transitions; source `apps/docs/src/pages/ThemeSwitchPage.tsx` lines 61–72.
 - `theme-switch/3` — Sizes; source `apps/docs/src/pages/ThemeSwitchPage.tsx` lines 74–80.

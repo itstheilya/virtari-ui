@@ -7,12 +7,11 @@ import {
   DrawerHeader,
   DrawerTitle,
 } from "../../drawer";
+import { Badge } from "../../badge";
 import { Button } from "../../button";
 import { Chip, ChipLabel, ChipRemove } from "../../chip";
 import { Input } from "../../input";
-import { Switch } from "../../switch";
-import { cn } from "../../../lib/utils/cn";
-import { IconChevronLeft } from "../../icons";
+import { IconChevronLeft, IconChevronRight } from "../../icons";
 
 import { FilterConfigPanel } from "./FilterConfigPanel";
 import type {
@@ -151,20 +150,23 @@ export function DataTableFilterDrawer({
         <DrawerHeader>
           <div className="vds-data-table-filter-drawer-header">
             {configField && (
-              <button
+              <Button
                 type="button"
+                size="xs"
+                variant="ghost"
+                color="contrast"
+                iconOnly
                 onClick={() => setConfigField(null)}
                 aria-label="Back"
-                className="vds-data-table-filter-drawer-back"
               >
-                <IconChevronLeft size={14} stroke={1.75} aria-hidden focusable={false} />
-              </button>
+                <IconChevronLeft className="vds-data-table-mirror" size={16} stroke={1.75} aria-hidden focusable={false} />
+              </Button>
             )}
             <DrawerTitle>{configField ? configField.label : title}</DrawerTitle>
             {!configField && activeCount > 0 && (
-              <span className="vds-data-table-filter-drawer-count">
+              <Badge color="primary" variant="solid" size="sm">
                 {activeCount}
-              </span>
+              </Badge>
             )}
           </div>
         </DrawerHeader>
@@ -185,24 +187,22 @@ export function DataTableFilterDrawer({
                 <div className="vds-data-table-filter-drawer-active">
                   <div className="vds-data-table-filter-drawer-active-header">
                     <span>Active ({activeCount})</span>
-                    <button
-                      type="button"
-                      onClick={handleClear}
-                      className="vds-data-table-filter-drawer-clear"
-                    >
+                    <Button type="button" size="xs" variant="ghost" color="danger" onClick={handleClear}>
                       Clear all
-                    </button>
+                    </Button>
                   </div>
                   {groups.map((group, gi) => (
                     <div key={group.id} className="vds-data-table-filter-drawer-group">
                       {gi > 0 && (
-                        <button
+                        <Button
                           type="button"
+                          size="2xs"
+                          variant="outline"
+                          color="contrast"
                           onClick={() => toggleOperator(group.id)}
-                          className="vds-data-table-filter-drawer-operator"
                         >
                           {group.operator}
-                        </button>
+                        </Button>
                       )}
                       {group.conditions.map((c) => (
                         <Chip
@@ -299,30 +299,23 @@ function FilterSection({
       <div className="vds-data-table-filter-drawer-section-title">{title}</div>
       <div className="vds-data-table-filter-drawer-fields">
         {fields.map((field) => (
-          <div
+          <Button
             key={field.id}
-            role="button"
-            tabIndex={0}
-            onClick={() => onPick(field)}
-            onKeyDown={(e) => {
-              if (e.key === "Enter" || e.key === " ") {
-                e.preventDefault();
-                onPick(field);
-              }
-            }}
-            className={cn("vds-data-table-filter-drawer-field")}
+            type="button"
+            size="md"
+            fullWidth
+            variant={hasActive(field.id) ? "soft" : "outline"}
+            color={hasActive(field.id) ? "primary" : "contrast"}
             data-active={hasActive(field.id) ? "" : undefined}
+            className="vds-data-table-filter-drawer-field"
+            leftSection={field.icon}
+            rightSection={
+              <IconChevronRight className="vds-data-table-mirror" size={16} stroke={1.75} aria-hidden focusable={false} />
+            }
+            onClick={() => onPick(field)}
           >
-            <span className="vds-data-table-filter-drawer-field-left">
-              {field.icon && <span>{field.icon}</span>}
-              <span>{field.label}</span>
-            </span>
-            <Switch
-              checked={hasActive(field.id)}
-              onCheckedChange={() => onPick(field)}
-              aria-label={`Toggle ${field.label}`}
-            />
-          </div>
+            {field.label}
+          </Button>
         ))}
       </div>
     </div>

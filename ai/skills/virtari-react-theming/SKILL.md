@@ -37,6 +37,8 @@ Crystal glass is the one mode without a `data-surface-style` value of its own: i
 | `liquid-glass` | translucent glass on every surface, control, bar and overlay, each with its own fill, tone filter and rim | applications that want the whole interface in glass over a colorful or moving backdrop; prefer tonal or glass for reading-heavy pages | your own backdrop-filter; a fill with lowered opacity; a blurred surface inside another; more than one tinted element per view |
 | `crystal-glass` | the glass of liquid glass, live where the finger is and drawn once everywhere else | long pages on phones, and older or weaker devices, in an application that wants the look of liquid glass | as a silent replacement for liquid glass; together with useLiquidGlass(); your own backdrop-filter; a fill with lowered opacity |
 
+On glass a selected part shows it by more than a faint shade: a nearly opaque fill lighter than its track with a small shadow, or the accent fill, and a label that differs from the others. The components do this. A selection you build yourself uses `--vds-glass-selected` with `--vds-glass-selected-shadow` on a track, or `--vds-color-primary-solid` with `--vds-color-on-primary` when it stands alone, and never a second glass.
+
 In every mode: an overlay always carries a shadow; a field always has a 3:1 cue that the field component draws; application code never writes `backdrop-filter`, a mode's fills, borders or shadows, or `color-mix()` for a surface. The glass modes fall back to solid tonal values under reduced transparency, increased contrast and forced colors, so the design must work without blur. With the MCP server, `get_record` on the `modes` collection returns the full rules for one mode.
 
 ## Brand color

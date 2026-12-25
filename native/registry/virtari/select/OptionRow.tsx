@@ -1,9 +1,9 @@
 import { useMemo, type ReactNode, type Ref } from "react";
 import { Platform, View, type LayoutChangeEvent, type Role } from "react-native";
-import { ContentStyleContext, controlText, useItemCorner, useTheme } from "../../lib/core";
+import { ContentStyleContext, controlText, useGlassMode, useItemCorner, useTheme, ICON_BESIDE } from "../../lib/core";
 import { MenuCheck } from "../dropdown-menu";
 import { Pressable } from "../../lib/primitives";
-import type { ViewRef } from "../../lib/utils";
+import { glassInk, type ViewRef } from "../../lib/utils";
 import { sheetMetrics } from "./Select.tokens";
 
 export interface OptionRowProps {
@@ -26,7 +26,10 @@ export function OptionRow({ selected, active = false, disabled = false, role = "
   const theme = useTheme();
   const metrics = sheetMetrics(theme);
   const radius = useItemCorner(metrics.rowInset, theme.radius.navItem);
-  const content = useMemo(() => ({ color: theme.color.text, iconSize: 20, text: theme.type("base", "normal", "snug") }), [theme]);
+  // On glass the check alone is a small sign, so the words take the primary color too.
+  const tinted = useGlassMode() && selected;
+  const content = useMemo(() => ({ color: tinted ? glassInk(theme.color.primaryText, theme.isDark) : theme.color.text, iconSize: ICON_BESIDE.base, text: theme.type("base", "normal", "snug") }), [theme, tinted]);
+  const label = useMemo(() => ({ ...content, ownsIcons: true }), [content]);
   return (
     <Pressable
       {...props}
@@ -45,7 +48,7 @@ export function OptionRow({ selected, active = false, disabled = false, role = "
       ]}
     >
       <ContentStyleContext.Provider value={content}>
-        <View style={{ flex: 1, flexDirection: "row", alignItems: "center", gap: theme.space[3] }}>{controlText(children, { style: { flexShrink: 1 } })}</View>
+        <ContentStyleContext.Provider value={label}><View style={{ flex: 1, flexDirection: "row", alignItems: "center", gap: theme.space[3] }}>{controlText(children, { style: { flexShrink: 1 } })}</View></ContentStyleContext.Provider>
         {end === undefined ? <MenuCheck checked={selected} /> : end}
       </ContentStyleContext.Provider>
     </Pressable>

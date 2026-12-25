@@ -97,6 +97,7 @@
       "guidance": [
         "Install it with `virtari init --surface liquid-glass` or `virtari add surface-liquid-glass`; the CLI adds the stylesheet after the tokens. As a package, import `@virtari-packages/surface-liquid-glass` after `@virtari-packages/tokens`.",
         "Set data-surface-style=\"liquid-glass\" once, on the document root. Components need no change, because they read the same surface, overlay, navigation and field roles in every mode.",
+        "A selection on glass is a nearly opaque fill lighter than its track, or the accent fill, with a label that differs from the others. It is never a faint shade and never a second glass. Components do this; a selection of your own uses --vds-glass-selected and --vds-glass-selected-shadow.",
         "Reduced transparency, increased contrast, forced colors and a missing backdrop blur all resolve to solid tonal values with a container border.",
         "The stylesheet works alone. The edge effect is an optional script in the same package; load it from the application, not from a component."
       ],
@@ -117,6 +118,7 @@
       "guidance": [
         "Install it with `virtari init --surface crystal-glass` or `virtari add surface-crystal-glass`; the CLI brings liquid glass with it and adds both stylesheets after the tokens. As a package, import `@virtari-packages/surface-liquid-glass` and then `@virtari-packages/surface-crystal-glass`.",
         "Set data-surface-style=\"liquid-glass\" on the document root and call useCrystalGlass() once, near the root of the app, in place of useLiquidGlass().",
+        "Selected parts look the same as in liquid glass, also before their glass is drawn.",
         "When people can choose between the two, call useCrystalGlass({ mode: \"liquid\" }) and set data-vds-liquid-mode=\"crystal\" when they pick Crystal glass."
       ],
       "pitfalls": [

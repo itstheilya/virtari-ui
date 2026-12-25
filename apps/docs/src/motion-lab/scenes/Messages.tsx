@@ -40,13 +40,13 @@ export function Messages() {
               <div className="lab-inbox__text"><strong>{name}</strong><span>{last}</span></div>
               <div className="lab-inbox__meta"><span>{time}</span>{unread > 0 && <Badge variant="solid">{unread}</Badge>}</div>
               <DropdownMenu>
-                <DropdownMenuTrigger asChild><Button size="lg" variant="ghost" color="contrast" iconOnly aria-label={`More for ${name}`}><IconDots size={20} aria-hidden /></Button></DropdownMenuTrigger>
+                <DropdownMenuTrigger asChild><Button size="lg" variant="ghost" color="contrast" iconOnly aria-label={`More for ${name}`}><IconDots aria-hidden /></Button></DropdownMenuTrigger>
                 <DropdownMenuContent align="end">
-                  <DropdownMenuItem><IconPin size={18} />Pin to top</DropdownMenuItem>
-                  <DropdownMenuItem><IconBellOff size={18} />Mute</DropdownMenuItem>
-                  <DropdownMenuItem onSelect={() => archive(name)}><IconArchive size={18} />Archive</DropdownMenuItem>
+                  <DropdownMenuItem><IconPin />Pin to top</DropdownMenuItem>
+                  <DropdownMenuItem><IconBellOff />Mute</DropdownMenuItem>
+                  <DropdownMenuItem onSelect={() => archive(name)}><IconArchive />Archive</DropdownMenuItem>
                   <DropdownMenuSeparator />
-                  <DropdownMenuItem><IconTrash size={18} />Delete chat</DropdownMenuItem>
+                  <DropdownMenuItem><IconTrash />Delete chat</DropdownMenuItem>
                 </DropdownMenuContent>
               </DropdownMenu>
             </li>
@@ -54,7 +54,7 @@ export function Messages() {
         </ul>
         <BottomNav className="lab-inbox__nav" position="static" variant="floating" aria-label="Messages">
           {PLACES.map(([name, Icon]) => (
-            <BottomNavItem key={name} href={`#${name}`} icon={<Icon size={22} />} label={name} active={place === name} onClick={(event) => { event.preventDefault(); setPlace(name); }} />
+            <BottomNavItem key={name} href={`#${name}`} icon={<Icon />} label={name} active={place === name} onClick={(event) => { event.preventDefault(); setPlace(name); }} />
           ))}
         </BottomNav>
       </div>

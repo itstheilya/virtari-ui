@@ -85,7 +85,7 @@ export type PaginationSize = "sm" | "md" | "lg";
 Source: `native/packages/native-pagination/src/Pagination.tokens.ts`
 
 ```tsx
-export function paginationPaint(theme: Theme);
+export function paginationPaint(theme: Theme, glass = false);
 ```
 
 Source: `native/packages/native-pagination/src/Pagination.tsx`

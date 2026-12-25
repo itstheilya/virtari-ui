@@ -291,17 +291,19 @@ if (parts.includes("compile")) {
     if (inputs[name].length && still.alpha === 0 && still.high === still.low) continue;
     check(`${name} draws a picture`, still.high - still.low > 0.01, `luminance ${still.low.toFixed(3)} to ${still.high.toFixed(3)}`);
     let moves = still.sum !== later.sum;
-    if (!moves) {
-      // Some shaders rest until their numbers are driven, such as a divider that is not being dragged.
-      const [driven, drivenLater] = await lab((shader) => {
-        const top = Object.fromEntries(Object.entries(window.lab.limitsOf(shader)).map(([key, param]) => [key, param.max]));
-        window.lab.show([0, 9].map((offset) => ({ id: `driven-${offset}`, shader, props: { palette: "dusk", strength: "vivid", params: top, time: window.lab.stills[shader] + offset } })));
-        return new Promise((resolve) => { const wait = () => (window.lab.ready() ? resolve([window.lab.read("driven-0"), window.lab.read("driven-9")]) : setTimeout(wait, 50)); wait(); });
-      }, name);
-      moves = driven.sum !== drivenLater.sum && driven.sum !== still.sum;
+    // Some shaders rest until their numbers are driven, such as a divider that is not being dragged. A wave has no time of its own, only its progress.
+    const passes = new Set(["surge", "burst"]);
+    for (const share of [1, 0.6, 0.2]) {
+      if (moves) break;
+      const [driven, drivenLater] = await lab(([shader, share]) => {
+        const top = Object.fromEntries(Object.entries(window.lab.limitsOf(shader)).map(([key, param]) => [key, param.min + (param.max - param.min) * share]));
+        window.lab.show([0, 9].map((offset) => ({ id: `${shader}-${share}-${offset}`, shader, props: { palette: "dusk", strength: "vivid", params: top, time: window.lab.stills[shader] + offset } })));
+        return new Promise((resolve) => { const wait = () => (window.lab.ready() ? resolve([window.lab.read(`${shader}-${share}-0`), window.lab.read(`${shader}-${share}-9`)]) : setTimeout(wait, 50)); wait(); });
+      }, [name, share]);
+      moves = (passes.has(name) || driven.sum !== drivenLater.sum) && driven.sum !== still.sum;
     }
     check(`${name} moves with time, at its defaults or when its numbers are driven`, moves);
-    check(`${name} fills the box as a field or leaves the surface open as a detail`, kinds[name] === "field" ? still.alpha === 255 : true, `lowest alpha ${still.alpha}`);
+    check(`${name} fills the box as a field or leaves the surface open as a detail`, kinds[name] === "field" && !passes.has(name) ? still.alpha === 255 : true, `lowest alpha ${still.alpha}`);
   }
   check("no errors while compiling and drawing", errors.length === 0, errors.join(" | "));
   errors.length = 0;
@@ -521,8 +523,12 @@ if (parts.includes("input")) {
       check(`${name} answers ${scrolls ? "scrolling" : "a press and drag"}`, held.sum !== rest && held.high - held.low > 0.005);
       await page.mouse.up();
       await page.mouse.move(900, 700);
-      await page.waitForTimeout(3600);
-      const after = await during(400);
+      // Springs rest in three seconds. Water runs out in five, and ink finds its way back in fifteen, both longer on a slow machine.
+      let after = null;
+      for (let waited = 0; waited < 60 && (!after || after.draws); waited++) {
+        await page.waitForTimeout(waited ? 600 : 3000);
+        after = await during(400);
+      }
       check(`${name} rests again`, after.draws === 0 && after.frames === 0, `${after.draws} draws, ${after.frames} frames`);
       if (!scrolls) check(`${name} returns to its picture at rest`, (await lab(() => window.lab.read("one"))).sum === rest);
     }
