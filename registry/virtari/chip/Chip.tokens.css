@@ -58,7 +58,7 @@
     --chip-sink: 0.8;
     --chip-backdrop: none;
     --chip-rim: var(--vds-control-rim, 0 0 0 0 transparent);
-    --chip-light: color-mix(in oklch, oklch(from currentColor 1 0 0 / clamp(0.08, (0.62 - l) * 4, 0.7)) min(100%, var(--chip-lit) * 10), var(--vds-press-light, color-mix(in oklch, currentColor 16%, transparent)));
+    --chip-light: color-mix(in oklch, oklch(from currentColor 1 0 0 / clamp(0.08, (0.62 - l) * 4, 0.7)) min(100%, var(--chip-lit) * 10), color-mix(in oklch, currentColor 9%, transparent));
 
     /* Focus */
     --chip-focus-ring-color: var(--vds-color-ring, #6366f1);

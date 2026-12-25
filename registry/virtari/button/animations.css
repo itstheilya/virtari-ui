@@ -1,68 +1,82 @@
 @layer design-system.components {
 
+  /* The two that repeat stop by themselves after about five seconds: nothing
+     on a page should keep moving without a way to pause it (WCAG 2.2.2).
+     Change the `animation` prop, or remount with a new `key`, to play again. */
+
   /* ━━━ Animation: Pulse ━━━
-   * Gentle breathing glow to draw attention. Hue tracks --button-color-solid.
+   * A ring in the button's hue leaves it and fades, then a rest: a heartbeat,
+   * not a blink. The button itself does not move.
    * Usage: <Button animation="pulse">
    */
   .vds-button[data-animation="pulse"] {
-    animation: vds-button-pulse 2s var(--vds-ease-in-out, cubic-bezier(0.4, 0, 0.2, 1)) infinite;
+    animation: vds-button-pulse 1.8s var(--vds-ease-out, cubic-bezier(0, 0, 0.2, 1)) 3;
   }
 
   @keyframes vds-button-pulse {
-    0%, 100% {
-      box-shadow: 0 0 0 0 color-mix(in oklch, var(--button-color-solid), transparent 30%);
-    }
-    50% {
-      box-shadow: 0 0 0 8px color-mix(in oklch, var(--button-color-solid), transparent 100%);
-    }
+    0% { box-shadow: 0 0 0 0 color-mix(in oklch, var(--button-color-solid), transparent 45%); }
+    60%, 100% { box-shadow: 0 0 0 10px color-mix(in oklch, var(--button-color-solid), transparent 100%); }
   }
 
   /* ━━━ Animation: Bounce ━━━
-   * Subtle vertical bounce to draw attention.
+   * A soft hop: it stretches as it leaves, flattens as it lands, and settles.
    * Usage: <Button animation="bounce">
    */
   .vds-button[data-animation="bounce"] {
-    animation: vds-button-bounce 1s var(--vds-ease-bounce, cubic-bezier(0.175, 0.885, 0.32, 1.275)) infinite;
+    animation: vds-button-bounce 1.6s linear 3;
   }
 
   @keyframes vds-button-bounce {
-    0%, 100% { translate: 0 0; }
-    30% { translate: 0 -6px; }
-    50% { translate: 0 -2px; }
+    0%, 62%, 100% { translate: 0 0; scale: 1; animation-timing-function: cubic-bezier(0.3, 0, 0.2, 1); }
+    8% { translate: 0 1px; scale: 1.03 0.94; animation-timing-function: cubic-bezier(0.2, 0.7, 0.3, 1); }
+    26% { translate: 0 -7px; scale: 0.98 1.04; animation-timing-function: cubic-bezier(0.6, 0, 0.9, 0.5); }
+    40% { translate: 0 0.5px; scale: 1.035 0.95; animation-timing-function: cubic-bezier(0.2, 0.7, 0.3, 1); }
+    50% { translate: 0 -1.5px; scale: 0.995 1.01; animation-timing-function: cubic-bezier(0.4, 0, 0.6, 1); }
   }
 
   /* ━━━ Animation: Shake ━━━
-   * Horizontal shake for error/attention. One-shot; re-key to replay.
+   * A refusal: side to side, each swing smaller than the last. One-shot;
+   * re-key to replay.
    * Usage: <Button animation="shake">
    */
   .vds-button[data-animation="shake"] {
-    animation: vds-button-shake 0.5s var(--vds-ease-out, cubic-bezier(0, 0, 0.2, 1));
+    animation: vds-button-shake 0.5s cubic-bezier(0.36, 0.07, 0.19, 0.97);
   }
 
   @keyframes vds-button-shake {
     0%, 100% { translate: 0 0; }
-    10%, 50%, 90% { translate: -3px 0; }
-    30%, 70% { translate: 3px 0; }
+    12% { translate: -5px 0; }
+    30% { translate: 4px 0; }
+    48% { translate: -3px 0; }
+    66% { translate: 2px 0; }
+    84% { translate: -1px 0; }
   }
 
   /* ━━━ Animation: Jiggle ━━━
-   * Playful wiggle rotation. One-shot; re-key to replay.
+   * A playful wiggle that dies out like a tapped jelly. One-shot; re-key to
+   * replay.
    * Usage: <Button animation="jiggle">
    */
   .vds-button[data-animation="jiggle"] {
-    animation: vds-button-jiggle 0.4s var(--vds-ease-out, cubic-bezier(0, 0, 0.2, 1));
+    animation: vds-button-jiggle 0.6s cubic-bezier(0.36, 0.07, 0.19, 0.97);
   }
 
   @keyframes vds-button-jiggle {
-    0%, 100% { rotate: 0deg; }
-    25% { rotate: -2deg; }
-    75% { rotate: 2deg; }
+    0%, 100% { rotate: 0deg; scale: 1; }
+    15% { rotate: -3deg; scale: 1.03; }
+    35% { rotate: 2.4deg; scale: 1.02; }
+    55% { rotate: -1.5deg; scale: 1.01; }
+    75% { rotate: 0.8deg; }
+    90% { rotate: -0.3deg; }
   }
 
-  /* ━━━ Reduced motion ━━━ */
+  /* ━━━ No motion ━━━ */
   @media (prefers-reduced-motion: reduce) {
     .vds-button[data-animation] {
       animation: none;
     }
+  }
+  [data-motion="none"] .vds-button[data-animation] {
+    animation: none;
   }
 }

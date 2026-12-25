@@ -54,7 +54,7 @@ export function Chip({
   const pressable = interactive || (asChild && isValidElement(children) && children.type !== "span" && children.type !== "div");
   const localRef = useRef<HTMLSpanElement>(null);
   const composedRef = useComposedRefs(ref, localRef);
-  useLiquidPress(localRef, { disabled: disabled || !pressable });
+  useLiquidPress(localRef, { disabled: disabled || !pressable, body: true, ignore: ".vds-chip-remove" });
 
   return (
     <ChipDisabledContext.Provider value={disabled}>

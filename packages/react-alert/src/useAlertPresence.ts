@@ -32,7 +32,7 @@ export function useAlertPresence<T extends HTMLElement>(open: boolean) {
       changed.current = true;
       return;
     }
-    if (!node || typeof node.animate !== "function" || prefersReducedMotion()) {
+    if (!node || typeof node.animate !== "function" || prefersReducedMotion(node)) {
       setMounted(open);
       return;
     }

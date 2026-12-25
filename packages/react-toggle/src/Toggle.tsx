@@ -1,5 +1,5 @@
 import { cn, controlText, useComposedRefs, useLiquidPress } from "@virtari-packages/utils";
-import { useRef, type ComponentRef, type Ref } from "react";
+import { useRef, useState, type ComponentRef, type Ref } from "react";
 import * as TogglePrimitive from "@virtari-packages/primitives/toggle";
 
 export type ToggleVariant = "default" | "outline";
@@ -20,11 +20,14 @@ export function Toggle({
   asChild,
   children,
   ref,
+  onPressedChange,
   ...props
 }: ToggleProps) {
   const localRef = useRef<ComponentRef<typeof TogglePrimitive.Root>>(null);
   const composedRef = useComposedRefs(ref, localRef);
-  useLiquidPress(localRef);
+  // Turned on, it swells once and settles.
+  const [turnedOn, setTurnedOn] = useState(0);
+  useLiquidPress(localRef, { body: true, pulse: turnedOn });
   return (
     <TogglePrimitive.Root
       ref={composedRef}
@@ -32,6 +35,10 @@ export function Toggle({
       data-variant={variant}
       data-size={size}
       asChild={asChild}
+      onPressedChange={(pressed) => {
+        if (pressed) setTurnedOn((n) => n + 1);
+        onPressedChange?.(pressed);
+      }}
       {...props}
     >
       {asChild ? children : controlText(children)}

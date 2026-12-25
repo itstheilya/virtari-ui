@@ -18,7 +18,7 @@ export function ChartValue({ value, format, locale, className, ...props }: Chart
   useEffect(() => {
     const node = text.current;
     if (!node) return;
-    if (prefersReducedMotion() || !Number.isFinite(value) || !Number.isFinite(spring.current.x)) {
+    if (prefersReducedMotion(node) || !Number.isFinite(value) || !Number.isFinite(spring.current.x)) {
       spring.current = { x: value, v: 0 };
       node.textContent = formatter(value);
       return;

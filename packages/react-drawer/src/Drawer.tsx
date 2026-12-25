@@ -11,7 +11,7 @@ import {
   useState,
 } from "react";
 import * as DialogPrimitive from "@virtari-packages/primitives/dialog";
-import { cn, useComposedRefs } from "@virtari-packages/utils";
+import { cn, prefersReducedMotion, useComposedRefs } from "@virtari-packages/utils";
 import { DrawerProvider, useDrawerContext } from "./DrawerContext";
 import { useDrawerDrag } from "./useDrawerDrag";
 import {
@@ -614,7 +614,7 @@ export const DrawerContent = forwardRef<
     const tension = 1 - Math.exp(-overdrag / Math.max(20, layout.totalSize * 0.05));
     contentEl.style.setProperty("--vds-drawer-overdrag-progress", tension.toFixed(3));
     const extension = stretch && !options?.disableStretch && !keyboardOpenRef.current &&
-      !window.matchMedia("(prefers-reduced-motion: reduce)").matches
+      !prefersReducedMotion(contentEl)
       ? Math.min(14, layout.totalSize * 0.04) * tension : 0;
     if (extension > 0) {
       window.clearTimeout(elasticCleanupRef.current);
@@ -1316,6 +1316,7 @@ export const DrawerContent = forwardRef<
       releaseTimingRef.current = getReleaseTiming(currentSizeRef.current, targetSize, velocity, {
         closing,
         fullSize: layout.totalSize,
+        within: contentRef.current,
       });
 
       debugDrawer("drag:apply-target", {
