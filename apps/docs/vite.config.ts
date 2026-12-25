@@ -196,6 +196,8 @@ export default defineConfig({
       { find: "@virtari-packages/react-color-picker/styles", replacement: fileURLToPath(new URL("../../packages/react-color-picker/src/ColorPicker.css", import.meta.url)) },
       { find: "@virtari-packages/react-color-picker/tokens", replacement: fileURLToPath(new URL("../../packages/react-color-picker/src/ColorPicker.tokens.css", import.meta.url)) },
       { find: "@virtari-packages/react-color-picker", replacement: fileURLToPath(new URL("../../packages/react-color-picker/src/index.ts", import.meta.url)) },
+      { find: "@virtari-packages/react-color-ring/styles", replacement: fileURLToPath(new URL("../../packages/react-color-ring/src/ColorRing.css", import.meta.url)) },
+      { find: "@virtari-packages/react-color-ring", replacement: fileURLToPath(new URL("../../packages/react-color-ring/src/index.ts", import.meta.url)) },
       { find: "@virtari-packages/react-code/styles", replacement: fileURLToPath(new URL("../../packages/react-code/src/Code.css", import.meta.url)) },
       { find: "@virtari-packages/react-code/tokens", replacement: fileURLToPath(new URL("../../packages/react-code/src/Code.tokens.css", import.meta.url)) },
       { find: "@virtari-packages/react-code", replacement: fileURLToPath(new URL("../../packages/react-code/src/index.ts", import.meta.url)) },

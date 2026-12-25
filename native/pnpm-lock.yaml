@@ -429,6 +429,15 @@ importers:
         specifier: workspace:*
         version: link:../native-utils
 
+  packages/native-color-ring:
+    dependencies:
+      '@virtari-packages/native-core':
+        specifier: workspace:*
+        version: link:../native-core
+      '@virtari-packages/native-utils':
+        specifier: workspace:*
+        version: link:../native-utils
+
   packages/native-command:
     dependencies:
       '@virtari-packages/native-button':

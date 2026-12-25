@@ -1,0 +1,70 @@
+{
+  "name": "@virtari-packages/react-color-ring",
+  "version": "0.1.0",
+  "description": "Virtari color ring - pick a hue by turning a liquid bead around a ring, by touch, mouse or keyboard.",
+  "license": "MIT",
+  "author": "Virtari",
+  "homepage": "https://github.com/itstheilya/virtari-ui/tree/main/packages/react-color-ring#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/itstheilya/virtari-ui.git",
+    "directory": "packages/react-color-ring"
+  },
+  "bugs": {
+    "url": "https://github.com/itstheilya/virtari-ui/issues"
+  },
+  "keywords": [
+    "virtari",
+    "design-system",
+    "react",
+    "ui",
+    "components",
+    "color-ring",
+    "color-picker"
+  ],
+  "type": "module",
+  "sideEffects": [
+    "*.css"
+  ],
+  "exports": {
+    ".": {
+      "import": {
+        "types": "./dist/index.d.ts",
+        "default": "./dist/index.js"
+      },
+      "require": {
+        "types": "./dist/index.d.cts",
+        "default": "./dist/index.cjs"
+      }
+    },
+    "./styles": "./dist/ColorRing.css"
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "publishConfig": {
+    "access": "restricted",
+    "registry": "https://npm.pkg.github.com"
+  },
+  "scripts": {
+    "build": "tsup && postcss src/ColorRing.css -o dist/ColorRing.css",
+    "clean": "rm -rf dist",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@virtari-packages/utils": "workspace:*"
+  },
+  "peerDependencies": {
+    "react": "^18.0.0 || ^19.0.0",
+    "react-dom": "^18.0.0 || ^19.0.0"
+  },
+  "devDependencies": {
+    "@types/react": "^19.2.14",
+    "@types/react-dom": "^19.2.3",
+    "react": "^19.2.5",
+    "tsup": "^8.0.0",
+    "typescript": "^5.5.0"
+  }
+}

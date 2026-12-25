@@ -62,6 +62,7 @@ const PAGES: Record<string, ComponentType> = {
   chip: lazy(() => import("./pages/ChipPage").then((m) => ({ default: m.ChipPage }))),
   code: lazy(() => import("./pages/CodePage").then((m) => ({ default: m.CodePage }))),
   "color-picker": lazy(() => import("./pages/ColorPickerPage").then((m) => ({ default: m.ColorPickerPage }))),
+  "color-ring": lazy(() => import("./pages/ColorRingPage").then((m) => ({ default: m.ColorRingPage }))),
   composition: lazy(() => import("./pages/CompositionPage").then((m) => ({ default: m.CompositionPage }))),
   layout: lazy(() => import("./pages/LayoutPage").then((m) => ({ default: m.LayoutPage }))),
   header: lazy(() => import("./pages/HeaderPage").then((m) => ({ default: m.HeaderPage }))),
@@ -187,7 +188,7 @@ export type Settings = {
 };
 
 const DEFAULT_SETTINGS: Settings = {
-  dark: false,
+  dark: true,
   radius: "auto",
   direction: "ltr",
   locale: DEFAULT_LOCALE,
@@ -200,9 +201,10 @@ function readSettings(): Settings {
   try {
     const raw = window.localStorage.getItem(SETTINGS_KEY);
     if (!raw) return DEFAULT_SETTINGS;
-    const parsed = JSON.parse(raw) as Partial<Settings>;
+    const parsed = JSON.parse(raw) as Partial<Settings> & { theme?: string };
     return {
-      dark: typeof parsed.dark === "boolean" ? parsed.dark : DEFAULT_SETTINGS.dark,
+      /* The older `dark: false` was saved for everyone who never chose a theme, so only `theme` counts. */
+      dark: parsed.theme === "light" ? false : DEFAULT_SETTINGS.dark,
       surfaceStyle: ["bordered", "tonal", "elevated", "glass", "liquid-glass"].includes(parsed.surfaceStyle ?? "") ? parsed.surfaceStyle! : DEFAULT_SETTINGS.surfaceStyle,
       /* Settings saved before `animations` existed held "soft" for everyone who never chose a radius. */
       radius: RADIUS_MODES.includes(parsed.radius as RadiusMode) && !(parsed.radius === "soft" && parsed.animations === undefined)
@@ -304,6 +306,7 @@ export default function App({ start }: { start?: Partial<Settings> } = {}) {
   useEffect(() => {
     const root = document.documentElement;
     root.setAttribute("data-theme", dark ? "dark" : "light");
+    document.querySelector('meta[name="theme-color"]')?.setAttribute("content", dark ? "#0a0a0a" : "#ffffff");
     root.setAttribute("data-surface-style", surfaceStyle);
     if (radius !== "auto") root.setAttribute("data-radius", radius);
     else root.removeAttribute("data-radius");
@@ -316,7 +319,7 @@ export default function App({ start }: { start?: Partial<Settings> } = {}) {
     try {
       window.localStorage.setItem(
         SETTINGS_KEY,
-        JSON.stringify({ dark, radius, direction, locale, microInteractions, animations, surfaceStyle }),
+        JSON.stringify({ theme: dark ? "dark" : "light", radius, direction, locale, microInteractions, animations, surfaceStyle }),
       );
     } catch {
       /* storage disabled — ignore */

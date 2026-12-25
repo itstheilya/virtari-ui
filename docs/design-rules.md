@@ -47,8 +47,35 @@ Work is done only when step 3 exits 0 and step 4 has been carried out or reporte
 | Icon and its label, a row of chips, a button pair | 8px | `--vds-cluster-gap`, `--vds-gap-icon` |
 | Closely related siblings: list rows, a tight group | 12px | `--vds-stack-gap`, `--vds-gap-related` |
 | Form fields, cards in a grid, header and body and footer of one surface, separate groups | 16px | `--vds-slot-gap`, `--vds-gap-group` |
-| Your own surface's edge to its content; sections inside a page; large cards in a grid | 24px | `--vds-surface-padding-inline`, `--vds-surface-padding-block`, `--vds-gap-section` |
+| Your own surface's edge to its content; sections inside a panel; large cards in a grid | 24px | `--vds-surface-padding-inline`, `--vds-surface-padding-block`, `--vds-gap-section` |
 | Page bands | 32px and up | `--vds-section-gap`, `--vds-section-padding-block` |
+
+### Page spacing: columns, sections and blocks
+
+A page has four distances and no others. The two widest follow the window by themselves, so they need no media query.
+
+| Between | Distance | Token |
+| --- | --- | --- |
+| A heading and the sentence under it | 8px | `--vds-page-gap-heading` |
+| The blocks of one section: the heading group, an example, a table, a paragraph | 24px | `--vds-page-gap-block` |
+| Two sections of a page, and the last section and what ends the page | 64 to 80px | `--vds-page-gap-section` |
+| The columns of a page: navigation, content, page contents | 24 to 64px | `--vds-page-gap-column` |
+
+Three more belong to the page as a whole: `--vds-page-gap-part` (40px) from the page title to the first thing under it, `--vds-page-padding-start` (32 to 56px) above the title, and `--vds-page-padding-end` (96px) after the last part.
+
+```css
+.page { display: grid; grid-template-columns: var(--vds-sidebar-width-md) minmax(0, 1fr); gap: var(--vds-page-gap-column); }
+.page__content { display: grid; gap: var(--vds-page-gap-section); }
+.page__section { display: grid; gap: var(--vds-page-gap-block); }
+.page__heading { display: grid; gap: var(--vds-page-gap-heading); }
+```
+
+- The order never turns around: heading, then block, then part, then section. A section that sits closer to its neighbor than its own blocks do is wrong.
+- Each distance is the `gap` of the parent. A heading, an example or a section never carries a margin of its own.
+- A column that has no room goes away or moves into a `Drawer`; the gap is not squeezed to keep it.
+- Inside a card, a dialog or a form these tokens are not used. The table above covers those.
+
+### The gap prop
 
 The `gap` prop means a different distance on each primitive. Use this table, not intuition:
 

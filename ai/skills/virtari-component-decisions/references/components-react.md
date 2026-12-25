@@ -63,6 +63,7 @@ One row per package. Read the package skill for exact exports and props.
 | --- | --- | --- |
 | `virtari-react-checkbox` | `Checkbox`, `CheckboxField`, `CheckboxGroup`, `CheckboxCard`, `PillCheckbox`, `PillCheckboxItem` | Independent selection controls, labeled fields, cards, groups and pill choices. |
 | `virtari-react-color-picker` | `ColorPicker`, `ColorPickerView`, `ColorStop` | Solid/gradient color editing with serialization utilities and configurable picker chrome. |
+| `virtari-react-color-ring` | `ColorRing` | Picks a hue by turning a liquid bead around a ring, by touch, mouse or keyboard. |
 | `virtari-react-date-picker` | `Calendar`, `RangeCalendar`, `DateField`, `FieldSegment`, `TimeField`, `DatePicker`, `DateRangePicker`, `DatePickerPresets` | Internationalized date/time fields, calendars and adaptive single/range picker overlays. |
 | `virtari-react-fieldset` | `Fieldset`, `FieldsetLegend`, `FieldsetDescription`, `Field` | Native field grouping and reusable label/control/help/error/counter layout. |
 | `virtari-react-file-upload` | `FileUploadRoot`, `FileUploadDropzone`, `FileUploadTrigger`, `FileUploadList`, `FileUploadItem`, `FileUploadPreview`, `FileUploadInput`, `DropzoneRenderState` | File selection/dropzone composition, previews and application-driven upload progress. |

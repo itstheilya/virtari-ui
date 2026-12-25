@@ -47,6 +47,7 @@ Use the component in the middle column. The right column names the mistake this 
 | A date, a time or a date range | `DatePicker`, `DateRangePicker`, `DateField`, `TimeField` | `Input` with a typed date. |
 | A list of free tags | `TagInput` | `Input` plus hand-placed chips. |
 | A color | `ColorPicker` | A native color input. |
+| Only a hue, such as a brand or tag color | `ColorRing` | `ColorPicker` with most of it turned off, `Slider` with a rainbow track. |
 | Files | `FileUploadRoot` with its parts | A raw file input. |
 | A language | `LanguagePicker` | `Select` with a hand-made list. |
 | Label, help text, error and counter around a control | `Field` inside `Fieldset`; `FormField` inside `Form` when the project uses React Hook Form | A `Label` and loose text placed by hand. |

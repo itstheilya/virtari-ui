@@ -20,6 +20,7 @@ export const pages: Record<string, ComponentType | undefined> = {
   Code: lazy(() => import("./CodePage").then((page) => ({ default: page.CodePage }))),
   Collapsible: lazy(() => import("./CollapsiblePage").then((page) => ({ default: page.CollapsiblePage }))),
   ColorPicker: lazy(() => import("./ColorPickerPage").then((page) => ({ default: page.ColorPickerPage }))),
+  ColorRing: lazy(() => import("./ColorRingPage").then((page) => ({ default: page.ColorRingPage }))),
   Command: lazy(() => import("./CommandPage").then((page) => ({ default: page.CommandPage }))),
   CopyButton: lazy(() => import("./CopyButtonPage").then((page) => ({ default: page.CopyButtonPage }))),
   DataTable: lazy(() => import("./DataTablePage").then((page) => ({ default: page.DataTablePage }))),
