@@ -1,5 +1,5 @@
 import { cn } from "../../lib/utils/cn";
-import { Flag, type CountryCode } from "../flag";
+import { Flag, type CountryCode } from "../flag/dynamic";
 import {
   Combobox,
   ComboboxContent,

@@ -1,7 +1,7 @@
 // AUTO-GENERATED. DO NOT EDIT. Source: flag-icons/flags/4x3/cn.svg
 import { defineScopedFlag } from "../../defineFlag";
 
-const FlagCn = defineScopedFlag("cn", "0 0 640 480", (uid) => <>
+const FlagCn = /* @__PURE__ */ defineScopedFlag("cn", "0 0 640 480", (uid) => <>
     <defs>
     <path id={`${uid}cn-a`} fill="#ff0" d="M-.6.8 0-1 .6.8-1-.3h2z"/>
   </defs>

@@ -1,7 +1,7 @@
 // AUTO-GENERATED. DO NOT EDIT. Source: flag-icons/flags/4x3/ni.svg
 import { defineScopedFlag } from "../../defineFlag";
 
-const FlagNi = defineScopedFlag("ni", "0 0 640 480", (uid) => <>
+const FlagNi = /* @__PURE__ */ defineScopedFlag("ni", "0 0 640 480", (uid) => <>
     <defs>
     <linearGradient id={`${uid}ni-f`} x1="498.7" x2="500.6" y1="289.1" y2="283.4" gradientUnits="userSpaceOnUse">
       <stop offset="0" stopColor="#510000"/>

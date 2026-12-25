@@ -1,7 +1,7 @@
 // AUTO-GENERATED. DO NOT EDIT. Source: flag-icons/flags/4x3/cc.svg
 import { defineScopedFlag } from "../../defineFlag";
 
-const FlagCc = defineScopedFlag("cc", "0 0 640 480", (uid) => <>
+const FlagCc = /* @__PURE__ */ defineScopedFlag("cc", "0 0 640 480", (uid) => <>
     <defs>
     <path id={`${uid}cc-a`} d="m0-360 69.4 215.8 212-80.3L156-35.6 351 80.1 125 99.8l31.1 224.6L0 160l-156.2 164.3 31.1-224.5L-351 80l195-115.7-125.5-188.9 212 80.3z"/>
     <path id={`${uid}cc-b`} d="M0-210 54.9-75.5l144.8 10.6-111 93.8 34.7 141L0 93.3-123.4 170l34.6-141-111-93.8 145-10.6z"/>

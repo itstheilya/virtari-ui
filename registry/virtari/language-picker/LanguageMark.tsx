@@ -1,4 +1,4 @@
-import { Flag, type CountryCode } from "../flag";
+import { Flag, type CountryCode } from "../flag/dynamic";
 import { cn } from "../../lib/utils/cn";
 import type { CSSProperties, HTMLAttributes } from "react";
 

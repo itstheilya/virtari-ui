@@ -1,7 +1,7 @@
 // AUTO-GENERATED. DO NOT EDIT. Source: flag-icons/flags/4x3/jp.svg
 import { defineScopedFlag } from "../../defineFlag";
 
-const FlagJp = defineScopedFlag("jp", "0 0 640 480", (uid) => <>
+const FlagJp = /* @__PURE__ */ defineScopedFlag("jp", "0 0 640 480", (uid) => <>
     <defs>
     <clipPath id={`${uid}jp-a`}>
       <path fillOpacity=".7" d="M-88 32h640v480H-88z"/>

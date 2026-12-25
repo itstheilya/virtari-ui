@@ -1,7 +1,7 @@
 // AUTO-GENERATED. DO NOT EDIT. Source: flag-icons/flags/4x3/sh-hl.svg
 import { defineFlag } from "../../defineFlag";
 
-const FlagShHl = defineFlag("sh-hl", "0 0 640 480", <>
+const FlagShHl = /* @__PURE__ */ defineFlag("sh-hl", "0 0 640 480", <>
     <path fill="#006" d="M640 480V0H0v480z"/>
   <path fill="#012169" d="M0 0h320v240H0Z"/>
   <path fill="#fff" d="m37.5 0 122 90.5L281 0h39v31l-120 89.5 120 89V240h-40l-120-89.5L40.5 240H0v-30l119.5-89L0 32V0Z"/>

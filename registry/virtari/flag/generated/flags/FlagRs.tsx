@@ -1,7 +1,7 @@
 // AUTO-GENERATED. DO NOT EDIT. Source: flag-icons/flags/4x3/rs.svg
 import { defineScopedFlag } from "../../defineFlag";
 
-const FlagRs = defineScopedFlag("rs", "0 0 640 480", (uid) => <>
+const FlagRs = /* @__PURE__ */ defineScopedFlag("rs", "0 0 640 480", (uid) => <>
     <defs>
     <clipPath id={`${uid}rs-a`}>
       <path fillRule="evenodd" d="M60 0h1200v900H60z"/>

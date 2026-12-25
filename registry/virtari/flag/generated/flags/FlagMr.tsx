@@ -1,7 +1,7 @@
 // AUTO-GENERATED. DO NOT EDIT. Source: flag-icons/flags/4x3/mr.svg
 import { defineFlag } from "../../defineFlag";
 
-const FlagMr = defineFlag("mr", "0 0 640 480", <>
+const FlagMr = /* @__PURE__ */ defineFlag("mr", "0 0 640 480", <>
     <path fill="#cd2a3e" d="M0 0h640v480H0z"/>
   <path fill="#006233" d="M0 72h640v336H0z"/>
   <path fill="#ffc400" d="M470 154.6a150 150 0 0 1-300 0 155 155 0 0 0-5 39.2 155 155 0 1 0 310 0 154 154 0 0 0-5-39.2" className="mr-st1"/>

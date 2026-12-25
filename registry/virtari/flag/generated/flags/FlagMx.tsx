@@ -1,7 +1,7 @@
 // AUTO-GENERATED. DO NOT EDIT. Source: flag-icons/flags/4x3/mx.svg
 import { defineScopedFlag } from "../../defineFlag";
 
-const FlagMx = defineScopedFlag("mx", "0 0 640 480", (uid) => <>
+const FlagMx = /* @__PURE__ */ defineScopedFlag("mx", "0 0 640 480", (uid) => <>
     <defs>
     <radialGradient xlinkHref={`#${uid}mx-a`} id={`${uid}mx-b`} cx="842.3" cy="103.7" r="25.9" gradientTransform="matrix(.14152 .03595 -.03453 .14198 213.1 162.4)" gradientUnits="userSpaceOnUse"/>
     <radialGradient xlinkHref={`#${uid}mx-a`} id={`${uid}mx-c`} cx="651.5" cy="550.5" r="25.9" gradientTransform="matrix(-.13441 -.05384 .04964 -.12489 397.9 -24.3)" gradientUnits="userSpaceOnUse"/>

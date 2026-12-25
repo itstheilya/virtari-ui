@@ -1,7 +1,7 @@
 // AUTO-GENERATED. DO NOT EDIT. Source: flag-icons/flags/4x3/gs.svg
 import { defineScopedFlag } from "../../defineFlag";
 
-const FlagGs = defineScopedFlag("gs", "0 0 640 480", (uid) => <>
+const FlagGs = /* @__PURE__ */ defineScopedFlag("gs", "0 0 640 480", (uid) => <>
     <defs>
     <linearGradient id={`${uid}gs-b`}>
       <stop offset="0" stopColor="#d5dfff"/>

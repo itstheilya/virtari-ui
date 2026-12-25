@@ -1,7 +1,7 @@
 // AUTO-GENERATED. DO NOT EDIT. Source: flag-icons/flags/4x3/gd.svg
 import { defineScopedFlag } from "../../defineFlag";
 
-const FlagGd = defineScopedFlag("gd", "0 0 640 480", (uid) => <>
+const FlagGd = /* @__PURE__ */ defineScopedFlag("gd", "0 0 640 480", (uid) => <>
     <defs>
     <g id={`${uid}gd-c`}>
       <g id={`${uid}gd-b`}>

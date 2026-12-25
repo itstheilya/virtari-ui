@@ -1,7 +1,7 @@
 // AUTO-GENERATED. DO NOT EDIT. Source: flag-icons/flags/4x3/arab.svg
 import { defineFlag } from "../../defineFlag";
 
-const FlagArab = defineFlag("arab", "0 0 640 480", <>
+const FlagArab = /* @__PURE__ */ defineFlag("arab", "0 0 640 480", <>
     <path fill="#006233" d="M0 0v480h640V0Z" className="arab-fil0 arab-str0"/>
   <g fill="#fff" fillRule="evenodd" stroke="#fff">
     <path strokeWidth=".4" d="M1071.9 2779.7c-25.9 38.9-7.2 64.2 19.5 66 17.6 1.3 54.2-24.9 54.1-55.7l-10-5.6c5.6 15.8-.2 20.8-12.1 31.6-23.5 21.3-71.5 22.8-51.5-36.3z" transform="matrix(.36355 0 0 .3308 -130 -670.9)"/>

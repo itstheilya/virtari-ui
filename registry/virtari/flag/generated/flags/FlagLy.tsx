@@ -1,7 +1,7 @@
 // AUTO-GENERATED. DO NOT EDIT. Source: flag-icons/flags/4x3/ly.svg
 import { defineScopedFlag } from "../../defineFlag";
 
-const FlagLy = defineScopedFlag("ly", "0 0 640 480", (uid) => <>
+const FlagLy = /* @__PURE__ */ defineScopedFlag("ly", "0 0 640 480", (uid) => <>
     <defs>
     <clipPath id={`${uid}ly-a`}>
       <path d="M166.7-20h666.6v500H166.7z"/>

@@ -1,7 +1,7 @@
 // AUTO-GENERATED. DO NOT EDIT. Source: flag-icons/flags/4x3/ar.svg
 import { defineScopedFlag } from "../../defineFlag";
 
-const FlagAr = defineScopedFlag("ar", "0 0 640 480", (uid) => <>
+const FlagAr = /* @__PURE__ */ defineScopedFlag("ar", "0 0 640 480", (uid) => <>
     <path fill="#74acdf" d="M0 0h640v480H0z"/>
   <path fill="#fff" d="M0 160h640v160H0z"/>
   <g id={`${uid}ar-c`} transform="translate(-64)scale(.96)">

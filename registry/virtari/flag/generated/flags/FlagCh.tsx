@@ -1,7 +1,7 @@
 // AUTO-GENERATED. DO NOT EDIT. Source: flag-icons/flags/4x3/ch.svg
 import { defineFlag } from "../../defineFlag";
 
-const FlagCh = defineFlag("ch", "0 0 640 480", <>
+const FlagCh = /* @__PURE__ */ defineFlag("ch", "0 0 640 480", <>
     <g fillRule="evenodd" strokeWidth="1pt">
     <path fill="red" d="M0 0h640v480H0z"/>
     <g fill="#fff">

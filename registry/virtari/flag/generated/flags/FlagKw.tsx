@@ -1,7 +1,7 @@
 // AUTO-GENERATED. DO NOT EDIT. Source: flag-icons/flags/4x3/kw.svg
 import { defineScopedFlag } from "../../defineFlag";
 
-const FlagKw = defineScopedFlag("kw", "0 0 640 480", (uid) => <>
+const FlagKw = /* @__PURE__ */ defineScopedFlag("kw", "0 0 640 480", (uid) => <>
     <defs>
     <clipPath id={`${uid}kw-a`}>
       <path fillOpacity=".7" d="M0 0h682.7v512H0z"/>

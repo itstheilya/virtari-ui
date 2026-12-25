@@ -1,7 +1,7 @@
 // AUTO-GENERATED. DO NOT EDIT. Source: flag-icons/flags/4x3/sm.svg
 import { defineFlag } from "../../defineFlag";
 
-const FlagSm = defineFlag("sm", "0 0 640 480", <>
+const FlagSm = /* @__PURE__ */ defineFlag("sm", "0 0 640 480", <>
     <g fillRule="evenodd" strokeWidth="1pt">
     <path fill="#19b6ef" d="M0 240h640v240H0z"/>
     <path fill="#fff" d="M0 0h640v240H0z"/>

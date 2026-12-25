@@ -1,7 +1,7 @@
 // AUTO-GENERATED. DO NOT EDIT. Source: flag-icons/flags/4x3/vg.svg
 import { defineScopedFlag } from "../../defineFlag";
 
-const FlagVg = defineScopedFlag("vg", "0 0 640 480", (uid) => <>
+const FlagVg = /* @__PURE__ */ defineScopedFlag("vg", "0 0 640 480", (uid) => <>
     <defs>
     <linearGradient id={`${uid}vg-a`} x1="103.1" x2="92.6" y1="111.3" y2="107.8" gradientTransform="matrix(.99614 0 0 2.25255 703.8 -75)" gradientUnits="userSpaceOnUse">
       <stop offset="0" stopColor="red"/>

@@ -1,7 +1,7 @@
 // AUTO-GENERATED. DO NOT EDIT. Source: flag-icons/flags/4x3/pc.svg
 import { defineScopedFlag } from "../../defineFlag";
 
-const FlagPc = defineScopedFlag("pc", "0 0 640 480", (uid) => <>
+const FlagPc = /* @__PURE__ */ defineScopedFlag("pc", "0 0 640 480", (uid) => <>
     <path fill="#003da5" d="M0 0h640v480H0z"/>
   <use xlinkHref={`#${uid}pc-a`} width="1000" height="700" transform="rotate(164.3 311.5 242.2)"/>
   <path id={`${uid}pc-a`} fill="#fff" fillOpacity="1" fillRule="nonzero" stroke="none" strokeWidth=".7" d="m472.9 262.8-8.4 1.5-1.1 8.5-4.1-7.5-8.4 1.6 5.8-6.2-4-7.5 7.7 3.6 5.8-6.2-1 8.5z"/>

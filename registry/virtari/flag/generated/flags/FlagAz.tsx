@@ -1,7 +1,7 @@
 // AUTO-GENERATED. DO NOT EDIT. Source: flag-icons/flags/4x3/az.svg
 import { defineFlag } from "../../defineFlag";
 
-const FlagAz = defineFlag("az", "0 0 640 480", <>
+const FlagAz = /* @__PURE__ */ defineFlag("az", "0 0 640 480", <>
     <path fill="#3f9c35" d="M.1 0h640v480H.1z"/>
   <path fill="#ed2939" d="M.1 0h640v320H.1z"/>
   <path fill="#00b9e4" d="M.1 0h640v160H.1z"/>

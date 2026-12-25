@@ -1,7 +1,7 @@
 // AUTO-GENERATED. DO NOT EDIT. Source: flag-icons/flags/4x3/eac.svg
 import { defineScopedFlag } from "../../defineFlag";
 
-const FlagEac = defineScopedFlag("eac", "0 0 640 480", (uid) => <>
+const FlagEac = /* @__PURE__ */ defineScopedFlag("eac", "0 0 640 480", (uid) => <>
     <path id={`${uid}eac-a`} fill="#fff" fillOpacity="1" fillRule="nonzero" stroke="none" strokeDasharray="none" strokeMiterlimit="4" strokeOpacity="1" strokeWidth="3.1" d="M0 326.4h640V348H0z"/>
   <use xlinkHref={`#${uid}eac-a`} width="600" height="330" transform="translate(0 -194.4)"/>
   <path id={`${uid}eac-b`} fill="#0087ff" fillOpacity="1" fillRule="nonzero" stroke="none" strokeDasharray="none" strokeMiterlimit="4" strokeOpacity="1" strokeWidth="3.1" d="M0 348h640v132H0z"/>

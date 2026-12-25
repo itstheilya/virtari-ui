@@ -1,7 +1,7 @@
 // AUTO-GENERATED. DO NOT EDIT. Source: assets/overrides/ir.svg
 import { defineScopedFlag } from "../../defineFlag";
 
-const FlagIr = defineScopedFlag("ir", "0 0 1050 600", (uid) => <>
+const FlagIr = /* @__PURE__ */ defineScopedFlag("ir", "0 0 1050 600", (uid) => <>
     <path id={`${uid}green_band`} d="M0 0h1050v600H0z" style={{ fill: "#319b42", fillOpacity: "1", strokeWidth: "1" }}/>
   <path id={`${uid}white_band`} d="M0 200h1050v400H0z" style={{ fill: "#fff", strokeWidth: "1" }}/>
   <path id={`${uid}red_band`} d="M0 400h1050v200H0z" style={{ fill: "#da291c", fillOpacity: "1", strokeWidth: "1" }}/>

@@ -1,7 +1,7 @@
 // AUTO-GENERATED. DO NOT EDIT. Source: flag-icons/flags/4x3/iq.svg
 import { defineFlag } from "../../defineFlag";
 
-const FlagIq = defineFlag("iq", "0 0 640 480", <>
+const FlagIq = /* @__PURE__ */ defineFlag("iq", "0 0 640 480", <>
     <path fill="#fff" d="M0 160h640v160H0z"/>
   <path fill="#ce1126" d="M0 0h640v160H0z"/>
   <path fill="#000001" d="M0 320h640v160H0z"/>

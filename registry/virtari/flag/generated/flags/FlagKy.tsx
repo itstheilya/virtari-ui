@@ -1,7 +1,7 @@
 // AUTO-GENERATED. DO NOT EDIT. Source: flag-icons/flags/4x3/ky.svg
 import { defineScopedFlag } from "../../defineFlag";
 
-const FlagKy = defineScopedFlag("ky", "0 0 640 480", (uid) => <>
+const FlagKy = /* @__PURE__ */ defineScopedFlag("ky", "0 0 640 480", (uid) => <>
     <path fill="#006" d="M0 0h640v480H0z"/>
   <path fill="#012169" d="M0 0h320v240H0z"/>
   <path fill="#fff" d="m37.5 0 122 90.5L281 0h39v31l-120 89.5 120 89V240h-40l-120-89.5L40.5 240H0v-30l119.5-89L0 32V0z"/>

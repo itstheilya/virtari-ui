@@ -1,7 +1,7 @@
 // AUTO-GENERATED. DO NOT EDIT. Source: flag-icons/flags/4x3/eu.svg
 import { defineScopedFlag } from "../../defineFlag";
 
-const FlagEu = defineScopedFlag("eu", "0 0 640 480", (uid) => <>
+const FlagEu = /* @__PURE__ */ defineScopedFlag("eu", "0 0 640 480", (uid) => <>
     <defs>
     <g id={`${uid}eu-d`}>
       <g id={`${uid}eu-b`}>

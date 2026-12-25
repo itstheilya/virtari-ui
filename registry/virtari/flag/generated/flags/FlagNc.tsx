@@ -1,7 +1,7 @@
 // AUTO-GENERATED. DO NOT EDIT. Source: flag-icons/flags/4x3/nc.svg
 import { defineFlag } from "../../defineFlag";
 
-const FlagNc = defineFlag("nc", "0 0 640 480", <>
+const FlagNc = /* @__PURE__ */ defineFlag("nc", "0 0 640 480", <>
     <path fill="#009543" d="M0 0h640v480H0z"/>
   <path fill="#ed4135" d="M0 0h640v320H0z"/>
   <path fill="#0035ad" d="M0 0h640v160H0z"/>

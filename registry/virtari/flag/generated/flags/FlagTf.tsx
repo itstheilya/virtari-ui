@@ -1,7 +1,7 @@
 // AUTO-GENERATED. DO NOT EDIT. Source: flag-icons/flags/4x3/tf.svg
 import { defineScopedFlag } from "../../defineFlag";
 
-const FlagTf = defineScopedFlag("tf", "0 0 640 480", (uid) => <>
+const FlagTf = /* @__PURE__ */ defineScopedFlag("tf", "0 0 640 480", (uid) => <>
     <defs>
     <path id={`${uid}tf-a`} fill="#fff" d="m0-21 12.3 38L-20-6.5h40L-12.3 17z"/>
   </defs>

@@ -1,7 +1,7 @@
 // AUTO-GENERATED. DO NOT EDIT. Source: flag-icons/flags/4x3/tr.svg
 import { defineFlag } from "../../defineFlag";
 
-const FlagTr = defineFlag("tr", "0 0 640 480", <>
+const FlagTr = /* @__PURE__ */ defineFlag("tr", "0 0 640 480", <>
     <g fillRule="evenodd">
     <path fill="#e30a17" d="M0 0h640v480H0z"/>
     <path fill="#fff" d="M407 247.5c0 66.2-54.6 119.9-122 119.9s-122-53.7-122-120 54.6-119.8 122-119.8 122 53.7 122 119.9"/>

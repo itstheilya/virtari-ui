@@ -437,13 +437,23 @@ async function createOutput() {
     const styleEntry = info.directory.startsWith("react-") && info.manifest.exports?.["./styles"]
       ? sourceCandidate(info, "styles")
       : null;
+    // Every script entry of the package loads the styles, so a component
+    // imported through a subpath is styled as well.
+    const scriptEntries = new Set(["index.ts"]);
+    if (styleEntry) {
+      for (const key of Object.keys(info.manifest.exports ?? {})) {
+        if (key === "." || key.includes("*")) continue;
+        const entry = sourceCandidate(info, key.slice(2));
+        if (/^[^/]+\.tsx?$/.test(entry)) scriptEntries.add(entry);
+      }
+    }
     for (const relative of info.files) {
       const sourcePath = path.join(info.absolute, "src", relative);
       const registryRelative = posix(path.join("registry", "virtari", info.item, relative));
       const target = posix(path.join(info.targetDirectory, relative));
       let content = await readFile(sourcePath, "utf8");
       content = rewriteImports(content, { ...info, relative, target, sourceAbsolute: sourcePath }, packageByName, utilExports);
-      if (relative === "index.ts" && styleEntry && !content.includes(`./${styleEntry}`)) {
+      if (scriptEntries.has(relative) && styleEntry && !content.includes(`./${styleEntry}`)) {
         content = `import "./${styleEntry}";\n${content}`;
       }
       content = normalizeSource(content);

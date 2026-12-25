@@ -1,7 +1,7 @@
 // AUTO-GENERATED. DO NOT EDIT. Source: flag-icons/flags/4x3/nu.svg
 import { defineFlag } from "../../defineFlag";
 
-const FlagNu = defineFlag("nu", "0 0 640 480", <>
+const FlagNu = /* @__PURE__ */ defineFlag("nu", "0 0 640 480", <>
     <path fill="#fedd00" d="M0 0h640v480H0z"/>
   <path fill="#012169" d="M0 0h320v240H0z"/>
   <path fill="#fff" d="m37.5 0 122 90.5L281 0h39v31l-120 89.5 120 89V240h-40l-120-89.5L40.5 240H0v-30l119.5-89L0 32V0z"/>

@@ -1,7 +1,7 @@
 // AUTO-GENERATED. DO NOT EDIT. Source: flag-icons/flags/4x3/ao.svg
 import { defineFlag } from "../../defineFlag";
 
-const FlagAo = defineFlag("ao", "0 0 640 480", <>
+const FlagAo = /* @__PURE__ */ defineFlag("ao", "0 0 640 480", <>
     <g fillRule="evenodd" strokeWidth="1pt">
     <path fill="red" d="M0 0h640v243.6H0z"/>
     <path fill="#000001" d="M0 236.4h640V480H0z"/>

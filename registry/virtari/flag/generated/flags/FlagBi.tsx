@@ -1,7 +1,7 @@
 // AUTO-GENERATED. DO NOT EDIT. Source: flag-icons/flags/4x3/bi.svg
 import { defineScopedFlag } from "../../defineFlag";
 
-const FlagBi = defineScopedFlag("bi", "0 0 640 480", (uid) => <>
+const FlagBi = /* @__PURE__ */ defineScopedFlag("bi", "0 0 640 480", (uid) => <>
     <defs>
     <clipPath id={`${uid}bi-a`}>
       <path fillOpacity=".7" d="M-90.5 0H592v512H-90.5z"/>

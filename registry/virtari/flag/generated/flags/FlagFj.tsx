@@ -1,7 +1,7 @@
 // AUTO-GENERATED. DO NOT EDIT. Source: flag-icons/flags/4x3/fj.svg
 import { defineFlag } from "../../defineFlag";
 
-const FlagFj = defineFlag("fj", "0 0 640 480", <>
+const FlagFj = /* @__PURE__ */ defineFlag("fj", "0 0 640 480", <>
     <path fill="#68bfe5" d="M0 0v480h640V0z"/>
   <g strokeMiterlimit="4.8">
     <path fill="#fff" d="M420.9 193.2v136.4c0 44.6 80.6 71 80.6 71s80.5-26.4 80.5-71V193.2z"/>

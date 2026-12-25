@@ -1,7 +1,7 @@
 // AUTO-GENERATED. DO NOT EDIT. Source: flag-icons/flags/4x3/gq.svg
 import { defineFlag } from "../../defineFlag";
 
-const FlagGq = defineFlag("gq", "0 0 640 480", <>
+const FlagGq = /* @__PURE__ */ defineFlag("gq", "0 0 640 480", <>
     <path fill="#e32118" d="M0 0h640v480H0z"/>
   <path fill="#fff" d="M0 0h640v320H0z"/>
   <path fill="#3e9a00" d="M0 0h640v160H0z"/>

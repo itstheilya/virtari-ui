@@ -1,7 +1,7 @@
 // AUTO-GENERATED. DO NOT EDIT. Source: flag-icons/flags/4x3/gt.svg
 import { defineScopedFlag } from "../../defineFlag";
 
-const FlagGt = defineScopedFlag("gt", "0 0 640 480", (uid) => <>
+const FlagGt = /* @__PURE__ */ defineScopedFlag("gt", "0 0 640 480", (uid) => <>
     <defs>
     <radialGradient xlinkHref={`#${uid}gt-a`} id={`${uid}gt-d`} cx="447.4" cy="308.3" r="16.5" gradientUnits="userSpaceOnUse"/>
     <radialGradient id={`${uid}gt-a`}>

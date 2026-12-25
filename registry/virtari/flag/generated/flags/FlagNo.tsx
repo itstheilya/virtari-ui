@@ -1,7 +1,7 @@
 // AUTO-GENERATED. DO NOT EDIT. Source: flag-icons/flags/4x3/no.svg
 import { defineFlag } from "../../defineFlag";
 
-const FlagNo = defineFlag("no", "0 0 640 480", <>
+const FlagNo = /* @__PURE__ */ defineFlag("no", "0 0 640 480", <>
     <path fill="#ed2939" d="M0 0h640v480H0z"/>
   <path fill="#fff" d="M180 0h120v480H180z"/>
   <path fill="#fff" d="M0 180h640v120H0z"/>

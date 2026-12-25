@@ -1,7 +1,7 @@
 // AUTO-GENERATED. DO NOT EDIT. Source: flag-icons/flags/4x3/fk.svg
 import { defineScopedFlag } from "../../defineFlag";
 
-const FlagFk = defineScopedFlag("fk", "0 0 640 480", (uid) => <>
+const FlagFk = /* @__PURE__ */ defineScopedFlag("fk", "0 0 640 480", (uid) => <>
     <defs>
     <linearGradient xlinkHref={`#${uid}fk-a`} id={`${uid}fk-c`} x1="444.4" x2="470.9" y1="592.2" y2="577.1" gradientTransform="matrix(-1.08448 0 0 1.26674 909.5 -414.7)" gradientUnits="userSpaceOnUse"/>
     <linearGradient xlinkHref={`#${uid}fk-a`} id={`${uid}fk-g`} x1="851.8" x2="646.2" y1="369.9" y2="369.9" gradientTransform="matrix(.85733 0 0 .9624 -161.5 .3)" gradientUnits="userSpaceOnUse"/>

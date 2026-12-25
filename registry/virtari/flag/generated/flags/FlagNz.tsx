@@ -1,7 +1,7 @@
 // AUTO-GENERATED. DO NOT EDIT. Source: flag-icons/flags/4x3/nz.svg
 import { defineScopedFlag } from "../../defineFlag";
 
-const FlagNz = defineScopedFlag("nz", "0 0 640 480", (uid) => <>
+const FlagNz = /* @__PURE__ */ defineScopedFlag("nz", "0 0 640 480", (uid) => <>
     <defs>
     <g id={`${uid}nz-b`}>
       <g id={`${uid}nz-a`}>

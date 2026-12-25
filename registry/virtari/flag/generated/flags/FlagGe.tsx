@@ -1,7 +1,7 @@
 // AUTO-GENERATED. DO NOT EDIT. Source: flag-icons/flags/4x3/ge.svg
 import { defineFlag } from "../../defineFlag";
 
-const FlagGe = defineFlag("ge", "0 0 640 480", <>
+const FlagGe = /* @__PURE__ */ defineFlag("ge", "0 0 640 480", <>
     <path fill="#fff" d="M0 0h640v480H0z"/>
   <path fill="red" d="M272 0h96v480h-96z"/>
   <path fill="red" d="M0 192h640v96H0z"/>

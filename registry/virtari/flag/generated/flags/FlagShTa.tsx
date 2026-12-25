@@ -1,7 +1,7 @@
 // AUTO-GENERATED. DO NOT EDIT. Source: flag-icons/flags/4x3/sh-ta.svg
 import { defineFlag } from "../../defineFlag";
 
-const FlagShTa = defineFlag("sh-ta", "0 0 640 480", <>
+const FlagShTa = /* @__PURE__ */ defineFlag("sh-ta", "0 0 640 480", <>
     <path fill="#006" d="M640 480V0H0v480z"/>
   <path fill="#8fc5ff" stroke="#fff" strokeWidth="4.3" d="M574.5 199.7c0 63.7-10.2 132.5-93 165.3-82.6-32.8-92.7-101.6-93.1-165.3z"/>
   <path fill="#366cc9" stroke="#000" strokeWidth="4.3" d="M481.4 364.7A134 134 0 0 0 555 302h-7.8c-2.3-.4-79.4-7.8-88.7-11.7-7.9-2.8-38.4 2.7-52.4 7.8a133 133 0 0 0 75.4 66.5z"/>

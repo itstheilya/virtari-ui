@@ -1,7 +1,7 @@
 // AUTO-GENERATED. DO NOT EDIT. Source: flag-icons/flags/4x3/gy.svg
 import { defineFlag } from "../../defineFlag";
 
-const FlagGy = defineFlag("gy", "0 0 640 480", <>
+const FlagGy = /* @__PURE__ */ defineFlag("gy", "0 0 640 480", <>
     <g fillRule="evenodd">
     <path fill="#399408" d="M2.4 0H640v480H2.4z"/>
     <path fill="#fff" d="M.2 0c-.9 0 619.6 241.5 619.6 241.5L0 479.8z"/>

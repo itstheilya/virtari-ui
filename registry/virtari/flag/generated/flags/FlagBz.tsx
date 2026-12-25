@@ -1,7 +1,7 @@
 // AUTO-GENERATED. DO NOT EDIT. Source: flag-icons/flags/4x3/bz.svg
 import { defineScopedFlag } from "../../defineFlag";
 
-const FlagBz = defineScopedFlag("bz", "0 0 640 480", (uid) => <>
+const FlagBz = /* @__PURE__ */ defineScopedFlag("bz", "0 0 640 480", (uid) => <>
     <defs>
     <radialGradient id={`${uid}bz-a`}>
       <stop offset="0" stopColor="#ffef5d"/>

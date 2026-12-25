@@ -68,7 +68,7 @@ async function bundle(esbuild, name, workspace) {
     plugins: [packageDependencies(owner)],
   });
   const outputs = result.metafile.outputs;
-  const entryKey = Object.keys(outputs).find((file) => outputs[file].entryPoint && file.endsWith(".js"));
+  const entryKey = Object.keys(outputs).find((file) => outputs[file].entryPoint?.endsWith("entry.ts") && file.endsWith(".js"));
   const initial = new Set();
   const visit = (file) => {
     if (initial.has(file)) return;

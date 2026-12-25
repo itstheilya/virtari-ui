@@ -1,7 +1,7 @@
 // AUTO-GENERATED. DO NOT EDIT. Source: flag-icons/flags/4x3/gb-nir.svg
 import { defineScopedFlag } from "../../defineFlag";
 
-const FlagGbNir = defineScopedFlag("gb-nir", "0 0 640 480", (uid) => <>
+const FlagGbNir = /* @__PURE__ */ defineScopedFlag("gb-nir", "0 0 640 480", (uid) => <>
     <path fill="#fff" d="M0 0h640v480H0z"/>
   <rect fill="#fff" fillRule="evenodd" rx="0" ry="0"/>
   <rect id={`${uid}gb-nir-a`} width="640" height="96" y="192" fill="#c00" fillRule="evenodd" rx="0" ry="0"/>

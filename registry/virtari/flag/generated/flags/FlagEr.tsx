@@ -1,7 +1,7 @@
 // AUTO-GENERATED. DO NOT EDIT. Source: flag-icons/flags/4x3/er.svg
 import { defineFlag } from "../../defineFlag";
 
-const FlagEr = defineFlag("er", "0 0 640 480", <>
+const FlagEr = /* @__PURE__ */ defineFlag("er", "0 0 640 480", <>
     <g fillRule="evenodd">
     <path fill="#be0027" d="M0 0h640v480H0z"/>
     <path fill="#b4d7f4" d="m0 480 640-.3V240z"/>

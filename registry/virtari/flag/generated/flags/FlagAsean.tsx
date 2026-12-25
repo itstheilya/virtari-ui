@@ -1,7 +1,7 @@
 // AUTO-GENERATED. DO NOT EDIT. Source: flag-icons/flags/4x3/asean.svg
 import { defineScopedFlag } from "../../defineFlag";
 
-const FlagAsean = defineScopedFlag("asean", "0 0 640 480", (uid) => <>
+const FlagAsean = /* @__PURE__ */ defineScopedFlag("asean", "0 0 640 480", (uid) => <>
     <path fill="#0039a6" d="M0 0h640v480H0z"/>
   <circle cx="320" cy="240" r="144" fill="#fff"/>
   <circle cx="320" cy="240" r="137.3" fill="#ed2939"/>

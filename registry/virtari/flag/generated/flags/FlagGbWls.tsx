@@ -1,7 +1,7 @@
 // AUTO-GENERATED. DO NOT EDIT. Source: flag-icons/flags/4x3/gb-wls.svg
 import { defineFlag } from "../../defineFlag";
 
-const FlagGbWls = defineFlag("gb-wls", "0 0 640 480", <>
+const FlagGbWls = /* @__PURE__ */ defineFlag("gb-wls", "0 0 640 480", <>
     <path fill="#00ab39" d="M0 240h640v240H0z"/>
   <path fill="#fff" d="M0 0h640v240H0z"/>
   <g stroke="#000" strokeWidth="1.4">

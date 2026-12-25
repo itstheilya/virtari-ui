@@ -1,7 +1,7 @@
 // AUTO-GENERATED. DO NOT EDIT. Source: flag-icons/flags/4x3/cefta.svg
 import { defineFlag } from "../../defineFlag";
 
-const FlagCefta = defineFlag("cefta", "0 0 640 480", <>
+const FlagCefta = /* @__PURE__ */ defineFlag("cefta", "0 0 640 480", <>
     <path fill="#039" d="M0 0h640v480H0z"/>
   <circle cx="320" cy="249.8" r="30.4" fill="none" stroke="#fc0" strokeWidth="27.5"/>
   <circle cx="320" cy="249.8" r="88.3" fill="none" stroke="#fc0" strokeWidth="27.5"/>

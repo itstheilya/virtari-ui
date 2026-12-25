@@ -1,7 +1,7 @@
 // AUTO-GENERATED. DO NOT EDIT. Source: flag-icons/flags/4x3/bn.svg
 import { defineScopedFlag } from "../../defineFlag";
 
-const FlagBn = defineScopedFlag("bn", "0 0 640 480", (uid) => <>
+const FlagBn = /* @__PURE__ */ defineScopedFlag("bn", "0 0 640 480", (uid) => <>
     <path fill="#f7e017" d="M0 0h640v480H0z"/>
   <path fill="#fff" d="M0 33.3v213.4l640 100V233.3z"/>
   <path fill="#000001" d="M0 146.7v100l640 200v-100z"/>

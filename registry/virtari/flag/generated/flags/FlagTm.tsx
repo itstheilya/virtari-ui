@@ -1,7 +1,7 @@
 // AUTO-GENERATED. DO NOT EDIT. Source: flag-icons/flags/4x3/tm.svg
 import { defineFlag } from "../../defineFlag";
 
-const FlagTm = defineFlag("tm", "0 0 640 480", <>
+const FlagTm = /* @__PURE__ */ defineFlag("tm", "0 0 640 480", <>
     <path fill="#00843d" d="M0 0h640v480H0Z"/>
   <path fill="#fff" d="M357.6 53A59.7 59.7 0 1 1 295 153.7a59.7 59.7 0 0 0 62.3-100.1ZM301 97l6.4-20.8-17.7 12.9h21.9l-17.8-12.9Zm0-30.6 6.4-20.8-17.7 12.9h21.9l-17.8-13.2ZM331.2 82l6.4-20.8-17.8 12.9h22L324 61.2Zm-61 30.3 6.9-20.8-17.8 12.8h22l-17.8-12.8Zm30.3 15.4 6.8-20.7-17.7 12.8h21.9L293.7 107z"/>
   <path fill="#d22630" d="M86.6 0h129.6v480H86.6Z"/>

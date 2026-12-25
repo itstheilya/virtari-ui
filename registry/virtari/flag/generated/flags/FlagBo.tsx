@@ -1,7 +1,7 @@
 // AUTO-GENERATED. DO NOT EDIT. Source: flag-icons/flags/4x3/bo.svg
 import { defineFlag } from "../../defineFlag";
 
-const FlagBo = defineFlag("bo", "0 0 640 480", <>
+const FlagBo = /* @__PURE__ */ defineFlag("bo", "0 0 640 480", <>
     <path fill="#007934" d="M0 0h640v480H0z"/>
   <path fill="#ffe000" d="M0 0h640v320H0z"/>
   <path fill="#d52b1e" d="M0 0h640v160H0z"/>

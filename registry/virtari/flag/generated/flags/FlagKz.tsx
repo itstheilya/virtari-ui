@@ -1,7 +1,7 @@
 // AUTO-GENERATED. DO NOT EDIT. Source: flag-icons/flags/4x3/kz.svg
 import { defineScopedFlag } from "../../defineFlag";
 
-const FlagKz = defineScopedFlag("kz", "0 0 640 480", (uid) => <>
+const FlagKz = /* @__PURE__ */ defineScopedFlag("kz", "0 0 640 480", (uid) => <>
     <path fill="#00abc2" d="M0 0h640v480H0z"/>
   <g fill="#ffec2d">
     <g transform="matrix(.48 0 0 .48 345.8 201.6)">

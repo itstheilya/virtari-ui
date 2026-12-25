@@ -1,7 +1,7 @@
 // AUTO-GENERATED. DO NOT EDIT. Source: flag-icons/flags/4x3/tz.svg
 import { defineScopedFlag } from "../../defineFlag";
 
-const FlagTz = defineScopedFlag("tz", "0 0 640 480", (uid) => <>
+const FlagTz = /* @__PURE__ */ defineScopedFlag("tz", "0 0 640 480", (uid) => <>
     <defs>
     <clipPath id={`${uid}tz-a`}>
       <path fillOpacity=".7" d="M10 0h160v120H10z"/>

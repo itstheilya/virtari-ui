@@ -150,7 +150,7 @@ async function main() {
     const out = `// AUTO-GENERATED. DO NOT EDIT. Source: ${sourceLabel}
 import { ${scoped ? "defineScopedFlag" : "defineFlag"} } from "../../defineFlag";
 
-const ${componentName} = ${scoped ? "defineScopedFlag" : "defineFlag"}("${code}", "${viewBox}", ${scoped ? "(uid) => " : ""}<>
+const ${componentName} = /* @__PURE__ */ ${scoped ? "defineScopedFlag" : "defineFlag"}("${code}", "${viewBox}", ${scoped ? "(uid) => " : ""}<>
     ${body}
 </>);
 

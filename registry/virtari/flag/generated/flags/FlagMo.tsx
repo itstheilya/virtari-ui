@@ -1,7 +1,7 @@
 // AUTO-GENERATED. DO NOT EDIT. Source: flag-icons/flags/4x3/mo.svg
 import { defineScopedFlag } from "../../defineFlag";
 
-const FlagMo = defineScopedFlag("mo", "0 0 640 480", (uid) => <>
+const FlagMo = /* @__PURE__ */ defineScopedFlag("mo", "0 0 640 480", (uid) => <>
     <path fill="#00785e" d="M0 0h640v480H0z"/>
   <path fill="#fbd116" d="m295 108.7 40.5 29.5L320 90.5l-15.5 47.7 40.6-29.5z"/>
   <g id={`${uid}mo-a`}>

@@ -1,7 +1,7 @@
 // AUTO-GENERATED. DO NOT EDIT. Source: flag-icons/flags/4x3/ga.svg
 import { defineFlag } from "../../defineFlag";
 
-const FlagGa = defineFlag("ga", "0 0 640 480", <>
+const FlagGa = /* @__PURE__ */ defineFlag("ga", "0 0 640 480", <>
     <g fillRule="evenodd">
     <path fill="#ffe700" d="M640 480H0V0h640z"/>
     <path fill="#36a100" d="M640 160H0V0h640z"/>
