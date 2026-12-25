@@ -242,7 +242,7 @@
     --data-table-pagination-button-color:
       var(--vds-color-text, #111827);
     --data-table-pagination-button-color-active:
-      var(--vds-color-primary-solid, #6366f1);
+      var(--vds-color-primary-text, #3730a3);
     --data-table-pagination-button-radius:
       var(--vds-radius-pagination-button, var(--vds-radius-element, 0.375rem));
   }
