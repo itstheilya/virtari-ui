@@ -18,8 +18,8 @@ React Native package of Virtari Native (snapshot 0.1.0). It mirrors the web pack
 ## Integration rules
 
 - Compose Select > SelectTrigger > SelectValue, and SelectContent with SelectItem. value, defaultValue and onValueChange belong on Select. size, appearance, loading, clearable and invalid belong on SelectTrigger. An empty string is no selection.
-- SelectContent chooses its form from the number of items: up to eight open as a menu under the field, more open as a bottom sheet with search. Force it with presentation="menu" or "sheet", and turn search on or off with searchable.
-- In a menu, hold the field, slide to an item and let go. A sheet closes when it is pulled down by its top, or by the list once that is at its start.
+- SelectContent chooses its form from the number of items: up to eight open as a menu under the field, more open as a sheet with search. Force it with presentation="menu" or "sheet", and turn search on or off with searchable.
+- In a menu, hold the field, slide to an item and let go. In a compact window the sheet is a bottom sheet that closes when it is pulled down by its top, or by the list once that is at its start. In a medium or expanded window it opens as a popover at the field, and in a short one, such as a phone on its side, as a centred panel that uses the height there is. The title and the close or Done button stay in reach while the list scrolls. Search text, scroll and selection survive a turn of the device.
 - Wrap the control in SelectField, or any field that provides FieldContext. The trigger takes its name, hint, error, required, disabled and read-only state from there, and the sheet takes its title. Without a field, pass accessibilityLabel.
 - Give SelectItem a textValue when its children are more than text. Search and screen readers use it.
 - clearable shows a button while something is selected. It empties the value itself, then calls onClear. The web only calls onClear.
@@ -28,6 +28,7 @@ React Native package of Virtari Native (snapshot 0.1.0). It mirrors the web pack
 - ComboboxOptions draws only the rows near the screen, so thousands of items are fine. There is no virtualized prop.
 - Translate the built-in words: searchPlaceholder, emptyMessage, closeLabel, doneLabel, clearLabel and removeLabel.
 - The search field waits for a tap, so the keyboard does not cover the list at once. Set autoFocus on ComboboxInput when typing is the only sensible start.
+- Sheet, useSheetScroll and useSheetMode come from native-primitives and are exported here too. Use them for a picker of your own.
 
 ## Known limits and mistakes to avoid
 
@@ -38,3 +39,11 @@ React Native package of Virtari Native (snapshot 0.1.0). It mirrors the web pack
 - There is no name or form prop. React Native has no form submission.
 
 Related package IDs: `native-dropdown-menu`, `native-fieldset`, `native-input`, `native-language-picker`, `native-command`. Discover their focused skills from the catalog; do not load all packages at once.
+
+## Always
+
+- Every color, space, size, radius, type size, shadow and spring comes from the theme (`useTheme()`). Never write a literal value.
+- Every pressable is the Virtari `Pressable`, with a role, a name and a state.
+- Lay out with `start` and `end`, never `left` and `right`. Nothing may overlap or clip in right-to-left, with large text, or in a glass surface mode.
+- Search the installed source before building: a component that exists is installed with `virtari add <item>`, not rebuilt.
+- Done means typecheck, tests and the native rule check pass. The full rules and conventions are kept once, in the `virtari-react-native` skill, which is installed next to this one; [design contracts](references/design.md) links to them.

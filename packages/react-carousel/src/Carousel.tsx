@@ -1,5 +1,5 @@
-import { cn, prefersReducedMotion, useDirection } from "@virtari-packages/utils";
-import { useEffect, useRef, useState, type FocusEvent, type Ref, type ReactNode, type ComponentPropsWithoutRef } from "react";
+import { cn, useReducedMotion, useDirection } from "@virtari-packages/utils";
+import { useEffect, useRef, useState, type Ref, type ReactNode, type ComponentPropsWithoutRef } from "react";
 import {
   Button,
   type ButtonColor,
@@ -339,16 +339,29 @@ export function Carousel({
   const direction = useDirection(rootRef);
 
   /* A slide change is a jump under reduced motion. Read after mount: the server cannot know. */
-  const [speed, setSpeed] = useState(SLIDE_MS);
-  useEffect(() => {
-    const query = window.matchMedia?.("(prefers-reduced-motion: reduce)");
-    const update = () => setSpeed(prefersReducedMotion() ? 0 : SLIDE_MS);
-    update();
-    query?.addEventListener("change", update);
-    return () => query?.removeEventListener("change", update);
-  }, []);
+  const speed = useReducedMotion(rootRef) ? 0 : SLIDE_MS;
 
   const autoplays = Boolean(autoplay) && speed !== 0;
+  /* Swiper keeps a running autoplay when the option goes away, and does not start one that comes back. */
+  const autoplayed = useRef(autoplays);
+  useEffect(() => {
+    if (autoplayed.current === autoplays || !swiper || swiper.destroyed) return;
+    autoplayed.current = autoplays;
+    if (autoplays) swiper.autoplay?.start();
+    else swiper.autoplay?.stop();
+  }, [swiper, autoplays]);
+
+  /* A direction change rebuilds this Swiper and the paired thumbs carousel in
+     one commit. The thumbs instance it was given is destroyed by then, and
+     Swiper throws on it, so it is held back until the new one arrives. */
+  const [settledDirection, setSettledDirection] = useState(direction);
+  useEffect(() => setSettledDirection(direction), [direction]);
+  const thumbsSwiper = thumbs?.swiper;
+  /* A destroyed instance keeps nothing but its `destroyed` flag. */
+  const staleThumbs =
+    typeof thumbsSwiper === "object" && thumbsSwiper !== null &&
+    ("destroyed" in thumbsSwiper ? Boolean(thumbsSwiper.destroyed) : "slideTo" in thumbsSwiper && settledDirection !== direction);
+  const liveThumbs = staleThumbs ? { ...thumbs, swiper: null } : thumbs;
 
   const modules = resolveModules({
     navigation,
@@ -434,7 +447,7 @@ export function Carousel({
           freeMode={freeMode as SwiperProps["freeMode"]}
           zoom={zoom as SwiperProps["zoom"]}
           parallax={parallax}
-          thumbs={thumbs}
+          thumbs={liveThumbs}
           grid={grid}
           virtual={virtual as SwiperProps["virtual"]}
           effect={effect === "slide" ? undefined : effect}

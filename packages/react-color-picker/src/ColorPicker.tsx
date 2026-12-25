@@ -26,7 +26,7 @@ import {
   IconPlus,
   IconRepeat,
 } from "@virtari-packages/react-icons";
-import { cn } from "@virtari-packages/utils";
+import { cn, useComposedRefs } from "@virtari-packages/utils";
 import {
   forwardRef,
   useEffect,
@@ -75,6 +75,7 @@ import {
   updateStopPosition,
 } from "./color-utils";
 import { useControllableState } from "./useControllableState";
+import { useFieldsetDisabled } from "./useFieldsetDisabled";
 
 declare global {
   interface EyeDropper {
@@ -810,11 +811,14 @@ export const ColorPicker = forwardRef<HTMLDivElement, ColorPickerProps>(function
     swatches = DEFAULT_SWATCHES,
     appearance = "card",
     className,
-    disabled,
+    disabled: disabledProp,
     ...props
   },
   forwardedRef,
 ) {
+  const [root, setRoot] = useState<HTMLDivElement | null>(null);
+  const rootRef = useComposedRefs(forwardedRef, setRoot);
+  const disabled = useFieldsetDisabled(root) || disabledProp;
   /**
    * When the parent echoes our own emit back to us as a controlled `value`
    * string, re-parsing it through `normalizeColorPickerValue` would generate
@@ -1156,7 +1160,7 @@ export const ColorPicker = forwardRef<HTMLDivElement, ColorPickerProps>(function
 
   return (
     <div
-      ref={forwardedRef}
+      ref={rootRef}
       className={cn("vds-color-picker", className)}
       data-mode={isGradient ? "gradient" : "solid"}
       data-appearance={appearance}
@@ -1625,6 +1629,8 @@ export const ColorPicker = forwardRef<HTMLDivElement, ColorPickerProps>(function
           <PickerTextarea
             className="vds-color-picker-code-input"
             aria-label="CSS color value"
+            // CSS reads left to right in every language.
+            dir="ltr"
             aria-invalid={codeError ? true : undefined}
             value={codeDraft}
             onChange={(event) => {

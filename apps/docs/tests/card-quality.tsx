@@ -3,6 +3,7 @@ import { createRoot } from 'react-dom/client';
 import { Card, CardHeader, CardTitle, CardDescription, CardContent, CardFooter } from '@virtari-packages/react-card';
 import '@virtari-packages/core';
 import '@virtari-packages/tokens';
+import './surfaces.css';
 import '@virtari-packages/react-card/styles';
 
 function App() {

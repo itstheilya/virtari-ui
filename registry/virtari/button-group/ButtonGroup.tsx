@@ -1,4 +1,6 @@
-import { cn, useComposedRefs, useLiquidPress } from "../../lib/utils";
+import { cn } from "../../lib/utils/cn";
+import { useComposedRefs } from "../../lib/utils/useComposedRefs";
+import { useLiquidPress } from "../../lib/utils/useLiquidPress";
 import {
   forwardRef,
   useMemo,
@@ -55,7 +57,7 @@ export const ButtonGroup = forwardRef<HTMLDivElement, ButtonGroupProps>(
     // Attached buttons are one body: the group follows the pointer, not one member.
     const localRef = useRef<HTMLDivElement>(null);
     const composedRef = useComposedRefs(ref, localRef);
-    useLiquidPress(localRef, { disabled: !attached || disabled });
+    useLiquidPress(localRef, { disabled: !attached || disabled, body: true, content: ":scope > .vds-button > .vds-button-content" });
 
     return (
       <ButtonGroupContext.Provider value={ctx}>

@@ -3,6 +3,7 @@ import { View, type DimensionValue, type StyleProp, type ViewProps, type ViewSty
 import { useTheme } from "../../lib/core";
 import type { ViewRef } from "../../lib/utils";
 import { GUTTER, contentWidth, type LayoutWidth } from "./Layout.tokens";
+import { WidthGuess } from "./Tracks";
 import { withText } from "./children";
 
 export type ContainerWidth = LayoutWidth;
@@ -22,20 +23,22 @@ export interface ContainerProps extends Omit<ViewProps, "ref"> {
 
 export function Container({ width = "xl", maxInlineSize, gutter = "md", center = true, style, children, ...props }: ContainerProps) {
   const theme = useTheme();
+  const widest = maxInlineSize ?? contentWidth(theme, width);
+  const side = theme.layout[GUTTER[gutter]];
   return (
     <View
       {...props}
       style={[
         {
           width: "100%",
-          maxWidth: maxInlineSize ?? contentWidth(theme, width),
-          paddingHorizontal: theme.layout[GUTTER[gutter]],
+          maxWidth: widest,
+          paddingHorizontal: side,
           marginHorizontal: center ? "auto" : 0,
         },
         style,
       ]}
     >
-      {withText(children)}
+      <WidthGuess max={widest} inset={side}>{withText(children)}</WidthGuess>
     </View>
   );
 }

@@ -1,4 +1,4 @@
-import { cn } from "../../lib/utils";
+import { cn } from "../../lib/utils/cn";
 import type { CSSProperties, ComponentRef, Ref } from "react";
 import * as ProgressPrimitive from "../../lib/primitives/progress";
 

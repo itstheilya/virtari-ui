@@ -1,5 +1,5 @@
 import { useEffect, type RefObject } from "react";
-import { prefersReducedMotion } from "../../lib/utils";
+import { prefersReducedMotion } from "../../lib/utils/spring";
 
 /** Tells a newly checked segment where the last one was, so its tile can slide from there. */
 export function useTileTravel(rootRef: RefObject<HTMLElement | null>) {
@@ -14,7 +14,7 @@ export function useTileTravel(rootRef: RefObject<HTMLElement | null>) {
       if (next === last) return;
       current = next;
       last?.removeAttribute("data-arriving");
-      if (!next || !last?.isConnected || prefersReducedMotion()) return;
+      if (!next || !last?.isConnected || prefersReducedMotion(next)) return;
       next.style.setProperty("--_from-x", `${last.offsetLeft - next.offsetLeft}px`);
       next.style.setProperty("--_from-y", `${last.offsetTop - next.offsetTop}px`);
       next.style.setProperty("--_from-w", String(last.offsetWidth / (next.offsetWidth || 1)));

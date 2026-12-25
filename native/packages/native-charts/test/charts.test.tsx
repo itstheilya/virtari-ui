@@ -113,3 +113,35 @@ test.each(Object.entries(charts))("%s draws in both directions, and with no data
   await layout();
   expect(screen.getByText("ready")).toBeTruthy();
 });
+
+test("a chart grows with its own width, and a height that is set stays", async () => {
+  const { StyleSheet } = jest.requireActual<typeof import("react-native")>("react-native");
+  type Node = { props: Record<string, unknown>; children: unknown[] };
+  const heights = () => {
+    const found: number[] = [];
+    const visit = (node: unknown) => {
+      if (!node || typeof node === "string") return;
+      const host = node as Node;
+      const height = (StyleSheet.flatten(host.props?.style as never) as { height?: number } | undefined)?.height;
+      if (host.props?.onLayout && typeof height === "number") found.push(height);
+      for (const child of host.children ?? []) visit(child);
+    };
+    visit(screen.root);
+    return found;
+  };
+  await render(<><LineChart label="Auto" data={rows} x="m" series={series} /><LineChart label="Set" data={rows} x="m" series={series} height={180} /></>);
+  await layout(340);
+  expect(heights()).toEqual([260, 180]);
+  await layout(1200);
+  expect(heights()).toEqual([400, 180]);
+});
+
+test("a missing value leaves no mark that cannot be drawn or read", async () => {
+  const view = await render(<RankChart data={[{ key: "a", label: "Known", value: 4 }, { key: "b", label: "Unknown", value: NaN }]} />);
+  expect(JSON.stringify(view.toJSON())).not.toContain("NaN%");
+  await view.unmount();
+  await render(<HeatmapChart rows={["Mon"]} columns={[]} cells={[]} />);
+  await layout();
+  await adjust("increment");
+  expect(screen.getByRole("adjustable").props.accessibilityValue).toEqual({ text: undefined });
+});

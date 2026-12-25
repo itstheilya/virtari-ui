@@ -92,6 +92,7 @@ export function SettingsDrawer({
   onLocaleChange,
   microInteractions,
   onMicroInteractionsChange,
+  onCloseAutoFocus,
 }: {
   open: boolean;
   onOpenChange: (open: boolean) => void;
@@ -107,6 +108,7 @@ export function SettingsDrawer({
   onLocaleChange: (locale: Locale) => void;
   microInteractions: boolean;
   onMicroInteractionsChange: (v: boolean) => void;
+  onCloseAutoFocus?: (event: Event) => void;
 }) {
   const { t } = useTranslation();
 
@@ -119,11 +121,11 @@ export function SettingsDrawer({
       size="min(22rem, 90vw)"
       indicator="hidden"
       headerVariant="bordered"
-      scaleBackground
     >
       <DrawerContent
         className="docs-settings-drawer"
         aria-label={t("settings.title")}
+        onCloseAutoFocus={onCloseAutoFocus}
       >
         <DrawerHeader>
           <DrawerTitle className="docs-settings-title">

@@ -28,7 +28,7 @@ export function useFailedCheckShake(ref: RefObject<HTMLElement | null>, host?: s
     const play = () => {
       const target = (host && el.closest<HTMLElement>(host)) || el;
       const now = performance.now();
-      if (now - playedAt < SHAKE_MS || prefersReducedMotion() || target.closest("[data-vds-no-micro]")) return;
+      if (now - playedAt < SHAKE_MS || prefersReducedMotion(target) || target.closest("[data-vds-no-micro]")) return;
       playedAt = now;
       target.animate(
         SHAKE.map((x) => ({ translate: x, easing: "cubic-bezier(0.42, 0, 1, 1)" })),

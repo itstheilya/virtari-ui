@@ -93,6 +93,11 @@ All documentation sections importing this package (some demonstrate another pack
 - `layout/8` — Container — standalone max-width; source `apps/docs/src/pages/LayoutPage.tsx` lines 224–235.
 - `layout/9` — Token architecture; source `apps/docs/src/pages/LayoutPage.tsx` lines 237–260.
 - `layout/10` — API; source `apps/docs/src/pages/LayoutPage.tsx` lines 262–317.
+- `shaders/1` — {say("All shaders", "همهٔ شیدرها")}; source `apps/docs/src/pages/ShadersPage.tsx` lines 275–306.
+- `shaders/2` — {say("Playground", "زمین بازی")}; source `apps/docs/src/pages/ShadersPage.tsx` lines 309–372.
+- `shaders/3` — {say("In real places", "در جاهای واقعی")}; source `apps/docs/src/pages/ShadersPage.tsx` lines 375–498.
+- `shaders/4` — {say("Rules of use", "قاعده‌های استفاده")}; source `apps/docs/src/pages/ShadersPage.tsx` lines 500–549.
+- `shaders/5` — {say("Usage", "استفاده")}; source `apps/docs/src/pages/ShadersPage.tsx` lines 551–578.
 - `source-installation/1` — {text("Install editable source", "نصب سورس قابل‌ویرایش")}; source `apps/docs/src/pages/SourceInstallationPage.tsx` lines 31–39.
 - `source-installation/2` — {text("Choose any scope", "انتخاب هر محدوده")}; source `apps/docs/src/pages/SourceInstallationPage.tsx` lines 41–50.
 - `source-installation/3` — {text("Next.js App Router", "Next.js App Router")}; source `apps/docs/src/pages/SourceInstallationPage.tsx` lines 52–62.
@@ -114,6 +119,13 @@ All documentation sections importing this package (some demonstrate another pack
 - `table/13` — RTL-safe by default; source `apps/docs/src/pages/TablePage.tsx` lines 714–750.
 - `table/14` — API; source `apps/docs/src/pages/TablePage.tsx` lines 785–855.
 - `table/15` — Usage; source `apps/docs/src/pages/TablePage.tsx` lines 863–892.
+- `theme-switch/1` — Looks; source `apps/docs/src/pages/ThemeSwitchPage.tsx` lines 47–58.
+- `theme-switch/2` — Page transitions; source `apps/docs/src/pages/ThemeSwitchPage.tsx` lines 60–71.
+- `theme-switch/3` — Sizes; source `apps/docs/src/pages/ThemeSwitchPage.tsx` lines 73–79.
+- `theme-switch/4` — Disabled; source `apps/docs/src/pages/ThemeSwitchPage.tsx` lines 81–86.
+- `theme-switch/5` — Usage; source `apps/docs/src/pages/ThemeSwitchPage.tsx` lines 88–100.
+- `theme-switch/6` — Light, dark or system; source `apps/docs/src/pages/ThemeSwitchPage.tsx` lines 102–116.
+- `theme-switch/7` — No flash on load; source `apps/docs/src/pages/ThemeSwitchPage.tsx` lines 118–122.
 - `tokens-reference/1` — {text("Every definition, with its scope", "هر تعریف، همراه با محدودهٔ اثر")}; source `apps/docs/src/pages/TokensReferencePage.tsx` lines 25–29.
 - `tokens-reference/2` — {text("Token reference", "مرجع توکن‌ها")}; source `apps/docs/src/pages/TokensReferencePage.tsx` lines 30–54.
 - `utilities/1` — {text("Use the actual class, with its exact value", "نام واقعی کلاس و مقدار دقیق آن")}; source `apps/docs/src/pages/UtilitiesPage.tsx` lines 33–37.

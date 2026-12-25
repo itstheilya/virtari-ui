@@ -115,6 +115,8 @@ export interface CarouselProps extends Omit<ViewProps, "ref"> {
   orientation?: "horizontal" | "vertical";
   /** Slides visible at once. `1.2` lets the next one peek in. */
   slidesPerView?: number;
+  /** Narrowest a slide may get, in points. A wide carousel then shows as many more as fit, on top of `slidesPerView`. */
+  minSlideWidth?: number;
   /** Points between slides. */
   spaceBetween?: number;
   centeredSlides?: boolean;
@@ -138,7 +140,7 @@ Source: `native/packages/native-carousel/src/Carousel.tsx`
 export function Carousel({
   color = "primary", variant = "default", size = "md", shape = "pill", navigation = false, prevIcon, nextIcon, prevLabel = "Previous slide", nextLabel = "Next slide",
   pagination = true, paginationLook = "bullets", paginationPosition = "bottom", autoplay = false, pauseLabel = "Pause", playLabel = "Play",
-  slideLabel = (slide, count) => `Slide ${slide} of ${count}`, effect = "slide", orientation = "horizontal", slidesPerView = 1, spaceBetween = 0, centeredSlides = false,
+  slideLabel = (slide, count) => `Slide ${slide} of ${count}`, effect = "slide", orientation = "horizontal", slidesPerView = 1, minSlideWidth, spaceBetween = 0, centeredSlides = false,
   loop = false, initialSlide = 0, onSlideChange, allowTouchMove = true, topSlot, bottomSlot, children, style, ref, accessibilityLabel = "Carousel", ...props
 }: CarouselProps);
 ```

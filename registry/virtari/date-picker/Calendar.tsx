@@ -1,4 +1,6 @@
-import { cn, prefersReducedMotion, useComposedRefs } from "../../lib/utils";
+import { cn } from "../../lib/utils/cn";
+import { prefersReducedMotion } from "../../lib/utils/spring";
+import { useComposedRefs } from "../../lib/utils/useComposedRefs";
 import {
   useCallback,
   useEffect,
@@ -571,7 +573,7 @@ function useLeavingMonth(hostRef: RefObject<HTMLDivElement | null>, pageKey: str
     const host = hostRef.current;
     const leaving = lastMonth.current;
     lastMonth.current = enabled ? host?.querySelector<HTMLElement>(":scope > .vds-calendar-month") ?? null : null;
-    if (!enabled || !host || !leaving || leaving.isConnected || prefersReducedMotion()) return;
+    if (!enabled || !host || !leaving || leaving.isConnected || prefersReducedMotion(host)) return;
     const ghost = leaving.cloneNode(true) as HTMLElement;
     ghost.querySelectorAll("[id]").forEach((el) => el.removeAttribute("id"));
     ghost.setAttribute("aria-hidden", "true");

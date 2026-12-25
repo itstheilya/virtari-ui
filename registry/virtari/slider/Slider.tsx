@@ -1,4 +1,6 @@
-import { cn, useComposedRefs, useDirection } from "../../lib/utils";
+import { cn } from "../../lib/utils/cn";
+import { useComposedRefs } from "../../lib/utils/useComposedRefs";
+import { useDirection } from "../../lib/utils/useDirection";
 import { useRef, useState, type ComponentRef, type ReactNode, type Ref } from "react";
 import * as SliderPrimitive from "../../lib/primitives/slider";
 import { DirectionProvider } from "../../lib/primitives/direction";

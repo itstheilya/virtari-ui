@@ -1,4 +1,4 @@
-import { cn } from "../../lib/utils";
+import { cn } from "../../lib/utils/cn";
 import type { ButtonHTMLAttributes, ReactNode, Ref } from "react";
 import { useSidebarOptional } from "./Sidebar";
 

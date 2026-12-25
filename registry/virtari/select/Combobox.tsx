@@ -1,4 +1,7 @@
-import { cn, useComposedRefs, useFormReset, useTravelingHighlight } from "../../lib/utils";
+import { cn } from "../../lib/utils/cn";
+import { useComposedRefs } from "../../lib/utils/useComposedRefs";
+import { useFormReset } from "../../lib/utils/useFormReset";
+import { useTravelingHighlight } from "../../lib/utils/useTravelingHighlight";
 import * as PopoverPrimitive from "../../lib/primitives/popover";
 import {
   Chip,
@@ -9,7 +12,6 @@ import {
 import {
   forwardRef,
   createContext,
-  useCallback,
   useContext,
   useEffect,
   useLayoutEffect,
@@ -31,6 +33,7 @@ import {
   type UseComboboxProps,
 } from "./use-combobox";
 import { useComboboxVirtualizer } from "./virtualizer";
+import { controlName } from "../../lib/primitives/control-name";
 import type { SelectSize, SelectAppearance } from "./Select";
 
 export type ComboboxSize = SelectSize;
@@ -420,6 +423,7 @@ export const ComboboxContent = forwardRef<HTMLDivElement, ComboboxContentProps>(
         align={align}
         className={cn("vds-combobox-content", className)}
         data-size={size}
+        {...controlName(triggerRef.current)}
         onOpenAutoFocus={(e) => {
           leaveFocus.current = false;
           onOpenAutoFocus?.(e);
@@ -559,13 +563,14 @@ export interface ComboboxListProps extends React.HTMLAttributes<HTMLDivElement> 
 }
 
 export const ComboboxList = forwardRef<HTMLDivElement, ComboboxListProps>(function ComboboxList({ className, children, ...props }, ref) {
-  const { listId, multiple } = useComboboxContext();
+  const { listId, multiple, triggerRef } = useComboboxContext();
   return (
     <div
       ref={ref}
       id={listId}
       role="listbox"
       aria-multiselectable={multiple || undefined}
+      {...controlName(triggerRef.current)}
       className={cn("vds-combobox-list", className)}
       {...props}
     >
@@ -707,6 +712,19 @@ export interface ComboboxItemProps
   ref?: Ref<HTMLDivElement>;
 }
 
+/* Every item asks where it is in the list. One map for each list keeps a
+   long list from being searched once for each of its items. */
+const positions = new WeakMap<ReadonlyArray<ComboboxItemData>, Map<string, number>>();
+function positionOf(items: ReadonlyArray<ComboboxItemData>, value: string) {
+  let byValue = positions.get(items);
+  if (!byValue) {
+    byValue = new Map();
+    for (let index = items.length - 1; index >= 0; index--) byValue.set(items[index].value, index);
+    positions.set(items, byValue);
+  }
+  return byValue.get(value) ?? -1;
+}
+
 export const ComboboxItem = forwardRef<HTMLDivElement, ComboboxItemProps>(function ComboboxItem({
   value,
   disabled,
@@ -733,7 +751,7 @@ export const ComboboxItem = forwardRef<HTMLDivElement, ComboboxItemProps>(functi
   const mergedRef = useComposedRefs(itemRef, ref);
 
   const index = useMemo(
-    () => filteredItems.findIndex((it) => it.value === value),
+    () => positionOf(filteredItems, value),
     [filteredItems, value],
   );
 

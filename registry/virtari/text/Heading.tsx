@@ -1,4 +1,4 @@
-import { cn } from "../../lib/utils";
+import { cn } from "../../lib/utils/cn";
 import type { ElementType, Ref } from "react";
 import { Slot } from "../../lib/primitives/slot";
 

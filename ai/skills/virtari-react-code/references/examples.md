@@ -419,6 +419,11 @@ All documentation sections importing this package (some demonstrate another pack
 - `separator/2` — Vertical; source `apps/docs/src/pages/SeparatorPage.tsx` lines 16–24.
 - `separator/3` — Decorative; source `apps/docs/src/pages/SeparatorPage.tsx` lines 26–34.
 - `separator/4` — Usage; source `apps/docs/src/pages/SeparatorPage.tsx` lines 36–50.
+- `shaders/1` — {say("All shaders", "همهٔ شیدرها")}; source `apps/docs/src/pages/ShadersPage.tsx` lines 275–306.
+- `shaders/2` — {say("Playground", "زمین بازی")}; source `apps/docs/src/pages/ShadersPage.tsx` lines 309–372.
+- `shaders/3` — {say("In real places", "در جاهای واقعی")}; source `apps/docs/src/pages/ShadersPage.tsx` lines 375–498.
+- `shaders/4` — {say("Rules of use", "قاعده‌های استفاده")}; source `apps/docs/src/pages/ShadersPage.tsx` lines 500–549.
+- `shaders/5` — {say("Usage", "استفاده")}; source `apps/docs/src/pages/ShadersPage.tsx` lines 551–578.
 - `sidebar/1` — Structure; source `apps/docs/src/pages/SidebarPage.tsx` lines 451–491.
 - `sidebar/2` — Basic — collapse + filter search; source `apps/docs/src/pages/SidebarPage.tsx` lines 514–557.
 - `sidebar/3` — Submenu + dropdown behaviour; source `apps/docs/src/pages/SidebarPage.tsx` lines 565–600.
@@ -511,6 +516,13 @@ All documentation sections importing this package (some demonstrate another pack
 - `text/5` — Truncate & wrap; source `apps/docs/src/pages/TextPage.tsx` lines 58–70.
 - `text/6` — As another element; source `apps/docs/src/pages/TextPage.tsx` lines 72–78.
 - `text/7` — Usage; source `apps/docs/src/pages/TextPage.tsx` lines 80–88.
+- `theme-switch/1` — Looks; source `apps/docs/src/pages/ThemeSwitchPage.tsx` lines 47–58.
+- `theme-switch/2` — Page transitions; source `apps/docs/src/pages/ThemeSwitchPage.tsx` lines 60–71.
+- `theme-switch/3` — Sizes; source `apps/docs/src/pages/ThemeSwitchPage.tsx` lines 73–79.
+- `theme-switch/4` — Disabled; source `apps/docs/src/pages/ThemeSwitchPage.tsx` lines 81–86.
+- `theme-switch/5` — Usage; source `apps/docs/src/pages/ThemeSwitchPage.tsx` lines 88–100.
+- `theme-switch/6` — Light, dark or system; source `apps/docs/src/pages/ThemeSwitchPage.tsx` lines 102–116.
+- `theme-switch/7` — No flash on load; source `apps/docs/src/pages/ThemeSwitchPage.tsx` lines 118–122.
 - `timeline/1` — Timeline Patterns; source `apps/docs/src/pages/TimelinePage.tsx` lines 543–551.
 - `timeline/2` — Company Timeline; source `apps/docs/src/pages/TimelinePage.tsx` lines 553–558.
 - `timeline/3` — Dates Into Projection; source `apps/docs/src/pages/TimelinePage.tsx` lines 560–565.
@@ -552,8 +564,8 @@ All documentation sections importing this package (some demonstrate another pack
 - `utilities/4` — {text("Flex, gap and padding", "فلکس، فاصله و پدینگ")}; source `apps/docs/src/pages/UtilitiesPage.tsx` lines 69–75.
 - `utilities/5` — {text("Logical spacing and direction", "فاصله‌گذاری منطقی و جهت متن")}; source `apps/docs/src/pages/UtilitiesPage.tsx` lines 76–87.
 - `utilities/6` — {text("Utility layer overrides", "اولویت لایهٔ یوتیلیتی")}; source `apps/docs/src/pages/UtilitiesPage.tsx` lines 88–94.
-- `yoopta-editor/1` — Overview; source `apps/docs/src/pages/YooptaEditorPage.tsx` lines 15–27.
-- `yoopta-editor/2` — Live playground; source `apps/docs/src/pages/YooptaEditorPage.tsx` lines 29–45.
-- `yoopta-editor/3` — Output (JSON); source `apps/docs/src/pages/YooptaEditorPage.tsx` lines 47–52.
+- `yoopta-editor/1` — Overview; source `apps/docs/src/pages/YooptaEditorPage.tsx` lines 17–29.
+- `yoopta-editor/2` — Live playground; source `apps/docs/src/pages/YooptaEditorPage.tsx` lines 31–47.
+- `yoopta-editor/3` — Output (JSON); source `apps/docs/src/pages/YooptaEditorPage.tsx` lines 49–54.
 
 MCP: `get_record({collection:"examples",id:"<example ID>"})`; then `read_source` for full page context. A section fragment may reference imports, state, helper components, assets, docs CSS or shared page scaffolding.

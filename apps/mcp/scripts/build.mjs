@@ -1,13 +1,18 @@
 import fs from 'node:fs';
+import { fileURLToPath } from 'node:url';
 import { loadKnowledge } from '../src/knowledge.mjs';
+import { readSources } from '../../../scripts/ai-sources.mjs';
 
 const root = new URL('../../../', import.meta.url);
 const data = new URL('ai/', root);
-loadKnowledge(data);
 const output = new URL('../dist/', import.meta.url);
 fs.mkdirSync(new URL('data/', output), { recursive: true });
-for (const file of ['server.mjs', 'knowledge.mjs', 'native.mjs']) fs.copyFileSync(new URL(`../src/${file}`, import.meta.url), new URL(file, output));
-for (const file of ['catalog.json', 'sources.json']) fs.copyFileSync(new URL(file, data), new URL(`data/${file}`, output));
+for (const file of ['server.mjs', 'knowledge.mjs', 'native.mjs', 'syntax.mjs']) fs.copyFileSync(new URL(`../src/${file}`, import.meta.url), new URL(file, output));
+fs.copyFileSync(new URL('catalog.json', data), new URL('data/catalog.json', output));
+// The source text is not committed twice: it is read from the repository files the catalog names.
+const catalog = JSON.parse(fs.readFileSync(new URL('catalog.json', data), 'utf8'));
+fs.writeFileSync(new URL('data/sources.json', output), JSON.stringify(readSources(fileURLToPath(root), catalog)));
+loadKnowledge(new URL('data/', output));
 // One checker for the CLI and the server: the CLI's file has no dependencies, so it is copied as is.
 fs.copyFileSync(new URL('packages/cli/bin/check.mjs', root), new URL('check.mjs', output));
 // The React Native checker joins the snapshot once the native workspace is in the repository.

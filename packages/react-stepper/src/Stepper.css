@@ -296,6 +296,17 @@
     transition: color var(--stepper-transition);
   }
 
+  /* Read, not seen: the state that the indicator only draws. */
+  .vds-stepper-sr {
+    position: absolute;
+    inline-size: 1px;
+    block-size: 1px;
+    margin: 0;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
   .vds-stepper-step[data-status="pending"] .vds-stepper-label {
     color: var(--stepper-desc-color);
   }

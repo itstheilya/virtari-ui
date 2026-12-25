@@ -1,10 +1,11 @@
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { Button } from "@virtari-packages/react-button";
 import { KbdShortcut } from "@virtari-packages/react-kbd";
 import { ariaKeyShortcuts, useKeyboardPlatform } from "@virtari-packages/utils";
 import { CommandDialog, CommandInput, CommandList, CommandGroup, CommandItem, CommandEmpty } from "@virtari-packages/react-command";
-import { IconMenu2, IconAdjustmentsHorizontal, IconSearch, IconSun, IconMoon } from "@virtari-packages/react-icons";
+import { IconMenu2, IconAdjustmentsHorizontal, IconSearch } from "@virtari-packages/react-icons";
+import { ThemeSwitch } from "@virtari-packages/react-theme-switch";
 import { SettingsDrawer } from "./SettingsDrawer";
 import { Logo } from "./branding/Logo";
 import { NAV_ITEMS, getPageIcon } from "./navigation";
@@ -33,6 +34,7 @@ export function SiteHeader(p: HeaderProps) {
   const { say } = useSite();
   const [settingsOpen, setSettingsOpen] = useState(false);
   const [searchOpen, setSearchOpen] = useState(false);
+  const settingsButton = useRef<HTMLButtonElement>(null);
   const pageLabel = (path: string) => t(`nav:${path}`, { defaultValue: path });
   const foundation = NAV_ITEMS.find(group => group.groupKey === "groups.foundations")?.items.includes(p.activePage);
   const component = p.activePage === "components" || isComponentPage(p.activePage);
@@ -50,14 +52,16 @@ export function SiteHeader(p: HeaderProps) {
       <nav aria-label={say("Site", "سایت")}>{links.map(([page, name, current]) => <a key={page} href={p.hrefFor(page)} data-current={current || undefined}>{name}</a>)}</nav>
       <div className="site-tools">
         <Button variant="ghost" color="contrast" className="site-search" onClick={() => setSearchOpen(true)} aria-label={say("Search", "جست‌وجو")} aria-keyshortcuts={ariaKeyShortcuts("mod+k", keyboardPlatform)}><IconSearch size={18}/><KbdShortcut combo="mod+k" /></Button>
-        <Button variant="ghost" color="contrast" aria-label={p.dark ? say("Switch to light theme", "حالت روشن") : say("Switch to dark theme", "حالت تیره")} onClick={() => p.onToggleDark(!p.dark)}>{p.dark ? <IconSun size={18}/> : <IconMoon size={18}/>}</Button>
-        <Button variant="ghost" color="contrast" onClick={() => setSettingsOpen(true)} aria-label={t("settings.open")} aria-expanded={settingsOpen}><IconAdjustmentsHorizontal size={18}/></Button>
+        <ThemeSwitch className="site-theme" look="sky" effect="wave" size="sm" checked={p.dark} onCheckedChange={p.onToggleDark} aria-label={say("Dark theme", "حالت تیره")} />
+        <Button ref={settingsButton} variant="ghost" color="contrast" onClick={() => setSettingsOpen(true)} aria-label={t("settings.open")} aria-expanded={settingsOpen}><IconAdjustmentsHorizontal size={18}/></Button>
       </div>
     </header>
     <CommandDialog open={searchOpen} onOpenChange={setSearchOpen} hotkey="mod+k" title={say("Search", "جست‌وجو")} description={say("Find a component or guide.", "یک کامپوننت یا راهنما پیدا کنید.")}>
       <CommandInput placeholder={say("Search components and guides", "جست‌وجوی کامپوننت‌ها و راهنماها")} />
       <CommandList><CommandEmpty>{say("No pages found.", "صفحه‌ای پیدا نشد.")}</CommandEmpty>{NAV_ITEMS.map(group => <CommandGroup key={group.groupKey} heading={t(group.groupKey)}>{group.items.map(path => <CommandItem key={path} leftSection={getPageIcon(path)} value={`${pageLabel(path)} ${path}`} onSelect={() => { p.onNavigate(path); setSearchOpen(false); }}>{pageLabel(path)}</CommandItem>)}</CommandGroup>)}</CommandList>
     </CommandDialog>
-    <SettingsDrawer surfaceStyle={p.surfaceStyle} onSurfaceStyleChange={p.onSurfaceStyleChange} open={settingsOpen} onOpenChange={setSettingsOpen} dark={p.dark} onDarkChange={p.onToggleDark} radius={p.radius} onRadiusChange={p.onRadiusChange} direction={p.direction} onDirectionChange={p.onDirectionChange} locale={p.locale} onLocaleChange={p.onLocaleChange} microInteractions={p.microInteractions} onMicroInteractionsChange={p.onMicroInteractionsChange}/>
+    <SettingsDrawer surfaceStyle={p.surfaceStyle} onSurfaceStyleChange={p.onSurfaceStyleChange} open={settingsOpen} onOpenChange={setSettingsOpen} dark={p.dark} onDarkChange={p.onToggleDark} radius={p.radius} onRadiusChange={p.onRadiusChange} direction={p.direction} onDirectionChange={p.onDirectionChange} locale={p.locale} onLocaleChange={p.onLocaleChange} microInteractions={p.microInteractions} onMicroInteractionsChange={p.onMicroInteractionsChange}
+      /* The drawer has no trigger of its own, so closing it would leave focus on the page body. */
+      onCloseAutoFocus={event => { event.preventDefault(); settingsButton.current?.focus({ preventScroll: true }); }}/>
   </>;
 }

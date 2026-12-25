@@ -4,7 +4,7 @@ import type {
   HTMLAttributes,
   ReactNode,
 } from "react";
-import { cn } from "../../lib/utils";
+import { cn } from "../../lib/utils/cn";
 import {
   Select,
   SelectContent,
@@ -302,11 +302,16 @@ export function PaginationPageSize({
 export interface PaginationPagesProps {
   className?: string;
   siblingCount?: number;
+  /** Name of a page button, from its 1-based number. Default `"Page 3"`. */
+  pageLabel?: (page: number) => string;
 }
+
+const defaultPageLabel = (page: number) => `Page ${page}`;
 
 export function PaginationPages({
   className,
   siblingCount,
+  pageLabel = defaultPageLabel,
 }: PaginationPagesProps) {
   const {
     page,
@@ -328,7 +333,7 @@ export function PaginationPages({
           <li key={`p-${it}`}>
             <button
               type="button"
-              aria-label={`Page ${it + 1}`}
+              aria-label={pageLabel(it + 1)}
               aria-current={it === page ? "page" : undefined}
               data-active={it === page ? "" : undefined}
               className="vds-pagination-page-button"

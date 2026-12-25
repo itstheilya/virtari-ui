@@ -1,0 +1,45 @@
+import type { ShaderDefinition } from "../types";
+
+/**
+ * A grid of dots that swell and fade in slow liquid waves, and rise under the
+ * pointer. Transparent between the dots: a texture for a section, a card or an
+ * empty state.
+ */
+export const dots: ShaderDefinition<"gap" | "size" | "wave"> = {
+  name: "dots",
+  kind: "detail",
+  uses: ["noise", "rotate", "ramp"],
+  params: {
+    gap: { default: 16, min: 8, max: 48 },
+    size: { default: 0.55, min: 0.1, max: 1 },
+    wave: { default: 0.7, min: 0, max: 1 },
+  },
+  still: 6,
+  pointer: true,
+  source: `
+vec4 shade(vec2 uv, vec2 p, vec2 px, float t) {
+  float one = 1.0 / (u_density * u_scale);
+  float gap = u_param.x;
+  vec2 cell = floor(px / gap) + 0.5;
+  vec2 mid = cell * gap;
+  vec2 v = mid / min(u_size.x, u_size.y) * 0.85 + vec2(u_seed * 3.7, u_seed * 9.1);
+  t *= 0.03;
+  vec2 w = vec2(noise(v * 0.8 + vec2(0.0, t)), noise(v * 0.8 + vec2(4.1, -t)));
+  float h = 0.5 + 0.6 * noise(v + 1.1 * w + vec2(t, 0.0)) + 0.14 * noise(v * 2.3 - w + vec2(3.0, t));
+  h = smoothstep(0.05, 1.0, h);
+  float swell = mix(0.5, h, u_param.z);
+
+  vec2 hand = rotate((u_pointer.xy - 0.5) * u_size, -u_angle) / u_scale;
+  float near = u_pointer.z * exp(-dot(mid - hand, mid - hand) / (2.0 * 70.0 * 70.0));
+  swell = swell + (1.0 - swell) * near;
+
+  float r = 0.5 * gap * u_param.y * (0.13 + 0.87 * swell);
+  float d = length(px - mid) - r;
+  // A dot that the edge of the box would cut is left out.
+  vec2 room = 0.5 * u_size - abs(rotate(mid, u_angle) * u_scale);
+  float whole = smoothstep(0.2 * gap, 0.5 * gap, min(room.x, room.y));
+  float cover = smoothstep(one, -one, d) * min(1.0, r / (0.75 * one)) * whole;
+  vec3 c = ramp(0.3 + 0.7 * swell);
+  return vec4(c, cover * (0.25 + 0.75 * swell));
+}`,
+};

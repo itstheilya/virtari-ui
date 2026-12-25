@@ -23,6 +23,7 @@ React Native package of Virtari Native (snapshot 0.1.0). It mirrors the web pack
 - PillRadio is for a wrapping row of choices. The selected pill has a check mark as well as its color.
 - SegmentedRadio and PillRadio have no label of their own. Name them with accessibilityLabel, or put them in a Field.
 - RadioCard has the same content props as CheckboxCard. Its children replace the built-in text; give accessibilityLabel then.
+- A group's error is a polite live region that is there before the words arrive, for Android and the web, and a new error is announced on iOS.
 
 ## Known limits and mistakes to avoid
 
@@ -32,3 +33,11 @@ React Native package of Virtari Native (snapshot 0.1.0). It mirrors the web pack
 - In a browser every radio is its own Tab stop and Space selects it. There is no arrow-key movement inside a group as on the web package.
 
 Related package IDs: `native-checkbox`, `native-switch`, `native-toggle`. Discover their focused skills from the catalog; do not load all packages at once.
+
+## Always
+
+- Every color, space, size, radius, type size, shadow and spring comes from the theme (`useTheme()`). Never write a literal value.
+- Every pressable is the Virtari `Pressable`, with a role, a name and a state.
+- Lay out with `start` and `end`, never `left` and `right`. Nothing may overlap or clip in right-to-left, with large text, or in a glass surface mode.
+- Search the installed source before building: a component that exists is installed with `virtari add <item>`, not rebuilt.
+- Done means typecheck, tests and the native rule check pass. The full rules and conventions are kept once, in the `virtari-react-native` skill, which is installed next to this one; [design contracts](references/design.md) links to them.

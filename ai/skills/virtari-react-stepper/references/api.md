@@ -49,6 +49,9 @@ export interface StepperContextValue {
   totalSteps: number;
   /** The step that was active before this one; the same one until it changes. */
   fromStep: number;
+  /** Spoken after the label of a complete and of a failed step. */
+  completeLabel: string;
+  errorLabel: string;
 }
 ```
 
@@ -112,6 +115,10 @@ export interface StepperProps extends Omit<HTMLAttributes<HTMLOListElement>, "ch
   tone?: StepperTone;
   animation?: StepperAnimation;
   line?: StepperLine;
+  /** What a screen reader hears after the label of a complete step. Default `"Completed"`. */
+  completeLabel?: string;
+  /** What a screen reader hears after the label of a step with `status="error"`. Default `"Error"`. */
+  errorLabel?: string;
   children: ReactNode;
   ref?: Ref<HTMLOListElement>;
 }
@@ -177,6 +184,8 @@ export function Stepper({
   tone = "primary",
   animation = "slide",
   line = "solid",
+  completeLabel = "Completed",
+  errorLabel = "Error",
   className,
   children,
   ref,

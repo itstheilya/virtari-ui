@@ -36,11 +36,11 @@ import { EnvironmentContext } from "@virtari-packages/native-core";
 
 - A Portal keeps no context except theme, direction and host. A component must provide its own context again inside.
 - A native modal route is another window. Put a PortalHost inside it.
-- Without glass on the provider, glass and liquid-glass surfaces are drawn solid.
+- surfaceStyle takes a mode object. Tonal is built in; bordered, elevated, glass and liquidGlass each come from their native-surface package. Left out, the app is tonal.
 - Hooks outside a provider return the default light theme instead of failing. Overlays do fail, with a message.
 
 ## Exports
 
-`Direction` (type), `Environment` (type), `EnvironmentContext`, `useEnvironment`, `useTheme`, `useReducedMotion`, `useDirection`, `directionProps`, `createStyles`, `ThemeScopeProps` (type), `ThemeScope`, `ContentStyle` (type), `ContentStyleContext`, `useContentStyle`, `BaseTextProps` (type), `BaseText`, `controlText`, `readableText`, `FieldState` (type), `FieldContext`, `useField`, `FieldControlProps` (type), `useFieldControl`, `GlassLayerProps` (type), `GlassLayer` (type), `GlassLayerContext`, `SurfaceProps` (type), `cornerStyle`, `Surface`, `Portal`, `PortalHost`, `usePortalOrigin`, `PortalProps` (type), `VirtariProvider`, `VirtariProviderProps` (type), and everything from `@virtari-packages/native-tokens`.
+`Direction` (type), `Environment` (type), `EnvironmentContext`, `useEnvironment`, `useTheme`, `useReducedMotion`, `useDirection`, `directionProps`, `createStyles`, `ThemeScopeProps` (type), `ThemeScope`, `ContentStyle` (type), `ContentStyleContext`, `useContentStyle`, `BaseTextProps` (type), `BaseText`, `controlText`, `readableText`, `FieldState` (type), `FieldContext`, `useField`, `FieldControlProps` (type), `useFieldControl`, `SurfaceProps` (type), `cornerStyle`, `Surface`, `Portal`, `PortalHost`, `usePortalOrigin`, `PortalProps` (type), `VirtariProvider`, `VirtariProviderProps` (type), and everything from `@virtari-packages/native-tokens`.
 
 MIT licensed.

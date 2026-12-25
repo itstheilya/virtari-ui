@@ -1,6 +1,6 @@
 # Virtari color system: one gray, five surface modes
 
-Contrast numbers are WCAG 2.x ratios computed from the token values and confirmed by resolving every role in Chromium for each theme and mode. The tokens live in `packages/tokens/src/colors/primitives/neutral.css`, `colors/semantic/background.css`, `surface-styles.css` and `shadows.css`.
+Contrast numbers are WCAG 2.x ratios computed from the token values and confirmed by resolving every role in Chromium for each theme and mode. The tokens live in `packages/tokens/src/colors/primitives/neutral.css`, `colors/semantic/background.css`, `surface-styles.css` and `shadows.css`, and in one `packages/surface-*` package per mode other than tonal.
 
 ## 1. Verdict on the current logic
 
@@ -18,16 +18,28 @@ Three things change:
 
 1. **One gray.** Today there are three gray families on screen: the neutral scale (hue 270), surfaces that are each mixed with a different amount of primary (4 to 18%), and Tailwind-gray hex fallbacks in components. They become one scale with one hue.
 2. **Modes own their colors.** Today a surface mode only switches a border or a shadow on; all modes share the same fills. That is why bordered fields are faint and elevated looks weak in dark. Each mode now has its own role table (section 3).
-3. **Every mode has a 3:1 cue for controls and a rule for text.** (WCAG 1.4.11, 1.4.3.)
+3. **Every mode has a rule for text, and a 3:1 cue for a control once it is focused, invalid or shown with increased contrast.** (WCAG 1.4.3, 1.4.11; see "Borders are quiet on purpose".)
+
+## 1a. The brand colors: Ultraviolet and lime
+
+| Role | Light step 9 | Dark step 9 | Ink on the solid |
+| --- | --- | --- | --- |
+| Primary, hue 292 | `oklch(0.520 0.270 292)` #7722F2 | `oklch(0.580 0.250 292)` #8548FE | white, 6.4:1 light and 4.8:1 dark |
+| Accent, hue 130 | `oklch(0.860 0.210 130)` #A2EB3C | the same | dark `oklch(0.16 0.03 130)`, about 14:1 |
+
+The accent solid is a bright lime, so it takes dark ink in every theme, and accent icons, accent text and strong accent borders use step 11 (olive in light, lime in dark) instead of step 9, which is too light to see on a light canvas. Warning, danger, success, info and the chart palette are unchanged.
 
 ## 2. The gray: "Virtari Slate"
 
-One hue, 265, the same hue as primary, so grays and brand color sit in one family. Chroma is low at the ends and peaks in the middle steps, so backgrounds look clean and borders and secondary text carry a little of the brand. The hue is a variable, so a brand can move every gray at once.
+The hex values listed in this section were measured at hue 265 and chroma 1. Lightness is unchanged at hue 292, so every contrast figure holds to within a few hundredths; the hex values themselves now carry a slight violet tint.
+
+
+One hue, 292, the same hue as the Ultraviolet primary, so grays and brand color sit in one family. Chroma is low at the ends and peaks in the middle steps, so backgrounds look clean and borders and secondary text carry a little of the brand. The hue is a variable, so a brand can move every gray at once.
 
 ```css
 :root {
-  --vds-neutral-hue: 265;     /* brands set this to their primary hue */
-  --vds-neutral-chroma: 1;    /* 0 = pure gray, 1 = default, max 1.5 */
+  --vds-neutral-hue: 292;     /* brands set this to their primary hue */
+  --vds-neutral-chroma: 1.2;  /* 0 = pure gray, 1 = base curve, 1.2 = default, max 1.5 */
 }
 /* each step: oklch(L calc(C * var(--vds-neutral-chroma)) var(--vds-neutral-hue)) */
 ```
@@ -52,7 +64,7 @@ Measured (light / dark / OLED):
 - Text 12 on steps 1 to 5: 13.2 to 17.6 / 11.2 to 15.8 / 12.4 to 18.2.
 - Text 11 on steps 1 to 5: 5.68 to 7.55 / 6.69 to 9.43 / 7.17 to 10.49.
 - Step 10 as a non-text mark on steps 1 to 4: 4.23 to 5.13 / 3.53 to 4.50 / 3.87 to 5.00.
-- Field indicator `neutral-a9` (44.7% black in light, 44.7% white in dark) on steps 1 to 4: 3.20 to 3.30 / 4.18 to 4.48 / 4.33 to 4.47.
+- `neutral-a9` on steps 1 to 4 measures 3.20 to 3.30 / 4.18 to 4.48 / 4.33 to 4.47. It is the value for a mark that must reach 3:1; resting field edges no longer use it.
 - White on step 10: 5.28 / 4.20 / 4.20. Neutral solid in light is step 10, not 9 (4.29).
 
 Rules for gray:
@@ -75,14 +87,14 @@ Each mode answers one question differently: how does a surface separate from wha
 | --- | --- | --- | --- | --- | --- |
 | Canvas | 1 / 1 | 1 / 1 | 2 / 1 | 2 / 1, may carry ambient color | same as glass |
 | Surface (card, panel) | 2 / 2 | 1 / 1 | 1 / 3 | 1 at 72% / 2 at 72%, blurred | 1 at 72% / 2 at 72%, blurred |
-| Navigation (sidebar, header) | 3 / 2 | 1 / 1 | 1 / 3 | 1 at 72% / 2 at 72% | liquid: 1 at 66% / 2 at 66% |
+| Navigation (sidebar, header) | 2 / 2 | 1 / 1 | 1 / 3 | 1 at 72% / 2 at 72% | liquid: 1 at 66% / 2 at 66% |
 | Overlay (menu, popover, dialog) | 1 / 4 | 1 / 2 | 1 / 4 | thick: 1 at 82% / 2 at 82% | liquid: 1 at 66% / 2 at 66% |
 | Field fill | neutral-a3 | 1 / 1 | 1 / 2 | neutral-a3 | 1 at 72% / 2 at 72%, not blurred |
-| Surface border | none | step 6 | none (dark: white-a2 top highlight) | rim: white-a8 / white-a2 inner top edge, neutral-a3 outline | specular rim: white-a9 to white-a2 gradient / white-a4 to white-a1 |
+| Surface border | none | neutral-a4 | none (dark: white-a2 top highlight) | rim: white-a8 / white-a2 inner top edge, neutral-a3 outline | specular rim: white-a9 to white-a2 gradient / white-a4 to white-a1 |
 | Surface shadow | none | none | shadow-sm (dark: 3x alpha) | soft shadow-md | soft shadow-lg |
 | Overlay shadow | shadow-lg | shadow-md + step 6 border | shadow-lg | shadow-lg | shadow-xl |
-| Field 3:1 cue | bottom line neutral-a9 | full border neutral-a9 | bottom line neutral-a9 + shadow-xs | bottom line neutral-a9 | full border, text-muted mixed with border-interactive |
-| Field hover | line neutral-a10 | border neutral-a10 | line neutral-a10 | line neutral-a10 | border text-muted |
+| Field edge at rest | none (fill only) | full border neutral-a6 | none + shadow-xs | none | per the liquid row above |
+| Field hover | fill | border neutral-a8 | fill | fill | as above |
 
 Overlays carry a shadow in every solid mode. A transient layer floats over unknown content, and the shadow is what says so; that is about stacking, not style.
 
@@ -90,14 +102,14 @@ Overlays carry a shadow in every solid mode. A transient layer floats over unkno
 
 **tonal** — separation by lightness.
 - Adjacent levels differ by exactly one neutral step. Never skip, never reuse the parent's step.
-- No borders and no shadows on resting surfaces. A divider inside a surface is step 6.
+- No borders and no shadows on resting surfaces. A divider inside a surface is `neutral-a4`. The header and sidebar sit on step 2, one quiet step from the canvas, not a gray slab.
 - Dark: higher is lighter (1, 2, 3, 4). OLED: canvas pure black, same ladder.
-- Fields are filled (`neutral-a3`, which lands on step 3 over the canvas) with a 1px bottom line at 3:1.
+- Fields are filled (`neutral-a3`, which lands on step 3 over the canvas) and carry no line at rest. Focus draws the ring.
 - Reasoning: tone alone is calm and dense, and it works the same in light and dark because it never depends on a shadow being visible.
 
 **bordered** — separation by line.
 - Canvas and every surface share one fill (step 1). Lines do all the work.
-- Decorative container borders are step 6 (about 1.5:1; they are not controls). Control borders are neutral-a9 (3.2:1 or better). Never use the same weight for both.
+- Container borders are `neutral-a4` hairlines (about 1.2:1). Field borders are `neutral-a6` (about 1.4:1) and `neutral-a8` on hover, so a control still reads one weight above a card.
 - No resting shadows. Overlays keep a border plus shadow-md.
 - Never border a bordered parent's only child (no double lines); use padding or a divider.
 - Reasoning: lines give the sharpest structure for data-heavy screens, and the two border weights tell people what is a container and what can be typed in or pressed.
@@ -132,9 +144,13 @@ Overlays carry a shadow in every solid mode. A transient layer floats over unkno
 - Same fallbacks as glass; the fallback is the tonal navigation and overlay values with a step 6 border.
 - Reasoning: a complete material that a product can choose as its look. Every translucent control competes with the content under it, so the fills have a floor and the tone filter calms what is behind.
 
+### Borders are quiet on purpose
+
+Lines are hairlines, not outlines: `neutral-a4` on containers (about 1.2:1) and `neutral-a6` on fields (about 1.4:1), the same range Radix, shadcn/ui, Linear and Vercel Geist use. A resting field edge is therefore below 3:1. The 3:1 cue comes from focus (2px ring), from the invalid state, and from `prefers-contrast: more`, which switches every border to the secondary text color. This is a deliberate trade of strict WCAG 1.4.11 at rest for a softer look; teams that need the strict reading set `prefers-contrast` styles as the default.
+
 ## 4. Rules that hold in every mode
 
-- Text contrast 4.5:1, non-text 3:1 (field cue, focus ring, icons, selected indicators).
+- Text contrast 4.5:1, non-text 3:1 (focus ring, icons, selected indicators, invalid field edge).
 - Focus: 2px outline in `--vds-color-ring`. On glass and liquid glass add a 2px inner offset in the surface color so the ring separates from the backdrop.
 - Step 9 of an intent is never text or icon ink; use step 11. In light, warning ink is warning-11.
 - Solid fills use `on-{intent}` at full opacity.
@@ -152,7 +168,7 @@ Overlays carry a shadow in every solid mode. A transient layer floats over unkno
 | `--vds-navigation-bg`, `--vds-navigation-border`, `--vds-navigation-shadow`, `--vds-navigation-backdrop` | Headers, sidebars, bottom navigation, toolbars. |
 | `--vds-overlay-bg`, `--vds-overlay-border`, `--vds-overlay-shadow`, `--vds-overlay-backdrop` | Menus, popovers, dialogs, sheets, toasts. |
 | `--vds-field-bg`, `--vds-field-border`, `--vds-field-border-hover`, `--vds-field-shadow` | Editable shells. |
-| `--vds-field-indicator`, `--vds-field-indicator-hover` | The 3:1 bottom line: `box-shadow: inset 0 -1px 0 var(--vds-field-indicator)`. Transparent in bordered, where the border carries the cue. |
+| `--vds-field-indicator`, `--vds-field-indicator-hover` | Optional bottom line: `box-shadow: inset 0 -1px 0 var(--vds-field-indicator)`. Transparent by default in every mode; set it to `neutral-a9` for a 3:1 line. |
 | `--vds-color-glass`, `-glass-thick`, `-glass-liquid`, `-glass-clear`, `-glass-rim`, `-glass-dim` | Glass fills at the computed floors. No lower opacity is exposed. |
 | `--vds-shadow-ink`, `--vds-shadow-strength` | Shadow color channels and the per-theme multiplier (1 in light, 3 in dark). |
 

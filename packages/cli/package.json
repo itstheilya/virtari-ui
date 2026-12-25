@@ -31,7 +31,9 @@
   "scripts": {
     "build": "node --check bin/virtari.mjs",
     "typecheck": "node --check bin/virtari.mjs",
-    "test": "node --test tests/*.test.mjs"
+    "test": "node --test tests/*.test.mjs",
+    "prepack": "node scripts/bundle-skills.mjs",
+    "postpack": "node scripts/bundle-skills.mjs --clean"
   },
   "keywords": [
     "virtari",

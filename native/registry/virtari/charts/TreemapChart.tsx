@@ -27,7 +27,7 @@ interface Tile { x: number; y: number; width: number; height: number }
 
 export function tilesOf(data: readonly ChartSlice[], width: number, height: number, rtl: boolean): Tile[] {
   type Item = { index: number; value: number; children?: Item[] };
-  const items: Item[] = data.map((item, index) => ({ index, value: Math.max(0, item.value) }));
+  const items: Item[] = data.map((item, index) => ({ index, value: Math.max(0, item.value) || 0 }));
   const root = hierarchy<Item>({ index: -1, value: 0, children: items }).sum((item) => (item.index < 0 ? 0 : item.value)).sort((a, b) => (b.value ?? 0) - (a.value ?? 0));
   const tiles: Tile[] = data.map(() => ({ x: 0, y: 0, width: 0, height: 0 }));
   for (const leaf of treemap<Item>().tile(treemapSquarify.ratio(1.5)).size([width + GAP, height + GAP])(root).leaves()) {
@@ -55,7 +55,7 @@ function TreemapPlot({ data, coloring, percent, state, onSelect }: {
   data: readonly ChartSlice[]; coloring: "scale" | "categorical"; percent: (value: number) => string; state: FrameState; onSelect?: TreemapChartProps["onSelect"];
 }) {
   const { theme, height, rtl } = state;
-  const max = Math.max(...data.map((item) => item.value), 1);
+  const max = Math.max(...data.map((item) => item.value || 0), 1);
   const base = chartColor(theme, 1);
   const surface = chartSurface(theme);
   const { active, onActive } = useMark(state, (i) => {
@@ -63,7 +63,7 @@ function TreemapPlot({ data, coloring, percent, state, onSelect }: {
     return item ? { label: seriesLabel(item), value: item.value, row: { ...item } } : null;
   });
   const fills = useMemo(
-    () => data.map((item, i) => (coloring === "categorical" ? chartColor(theme, item.color, i) : mixColors(base, surface, Math.round(22 + 78 * Math.sqrt(Math.max(0, item.value) / max)) / 100))),
+    () => data.map((item, i) => (coloring === "categorical" ? chartColor(theme, item.color, i) : mixColors(base, surface, Math.round(22 + 78 * Math.sqrt(Math.max(0, item.value || 0) / max)) / 100))),
     [data, coloring, theme, base, surface, max],
   );
   const item = active === null ? undefined : data[active];

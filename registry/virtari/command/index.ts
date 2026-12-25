@@ -39,8 +39,8 @@ export { formatCombo, parseCombo } from "./shortcut";
 export type { ParsedCombo } from "./shortcut";
 
 /* Re-export useHotkey so consumers can bind shortcuts without a second import. */
-export { useHotkey } from "../../lib/utils";
-export type { UseHotkeyOptions } from "../../lib/utils";
+export { useHotkey } from "../../lib/utils/useHotkey";
+export type { UseHotkeyOptions } from "../../lib/utils/useHotkey";
 
 export const Command = {
   Root: CommandRoot,

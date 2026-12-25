@@ -26,6 +26,7 @@ Use CSS entry points only if they appear in this map. Foundation CSS packages ex
 - `TagInput` (export) from `@virtari-packages/react-tag-input`; source: `packages/react-tag-input/src/index.ts`.
 - `TagInputProps` (type) from `@virtari-packages/react-tag-input`; source: `packages/react-tag-input/src/index.ts`.
 - `TagInputSize` (type) from `@virtari-packages/react-tag-input`; source: `packages/react-tag-input/src/index.ts`.
+- `TagRejection` (type) from `@virtari-packages/react-tag-input`; source: `packages/react-tag-input/src/index.ts`.
 
 ## Source type declarations
 
@@ -33,6 +34,12 @@ Source: `packages/react-tag-input/src/TagInput.tsx`
 
 ```tsx
 export type TagInputSize = "sm" | "md" | "lg";
+```
+
+Source: `packages/react-tag-input/src/TagInput.tsx`
+
+```tsx
+export type TagRejection = "duplicate" | "limit" | "invalid";
 ```
 
 Source: `packages/react-tag-input/src/TagInput.tsx`
@@ -50,6 +57,8 @@ export interface TagInputProps
   allowDuplicates?: boolean;
   /** Custom validation — return true to allow, string for an error message. */
   validate?: (tag: string) => boolean | string;
+  /** Runs when a tag is refused. Show `message`, the string `validate` returned, as the field's error. */
+  onInvalidTag?: (tag: string, reason: TagRejection, message?: string) => void;
   /** Characters that trigger tag creation (in addition to Enter). Default: [","]. */
   delimiters?: string[];
   size?: TagInputSize;

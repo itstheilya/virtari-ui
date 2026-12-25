@@ -1,4 +1,4 @@
-import { cn } from "../../lib/utils";
+import { cn } from "../../lib/utils/cn";
 import {
   Children,
   cloneElement,
@@ -30,6 +30,10 @@ export interface StepperProps extends Omit<HTMLAttributes<HTMLOListElement>, "ch
   tone?: StepperTone;
   animation?: StepperAnimation;
   line?: StepperLine;
+  /** What a screen reader hears after the label of a complete step. Default `"Completed"`. */
+  completeLabel?: string;
+  /** What a screen reader hears after the label of a step with `status="error"`. Default `"Error"`. */
+  errorLabel?: string;
   children: ReactNode;
   ref?: Ref<HTMLOListElement>;
 }
@@ -139,7 +143,7 @@ export function StepperStep({
   ref,
   ...props
 }: StepperStepProps) {
-  const { activeStep, totalSteps, fromStep } = useContext(StepperContext);
+  const { activeStep, totalSteps, fromStep, completeLabel, errorLabel } = useContext(StepperContext);
   const resolvedStatus = status ?? deriveStatus(index, activeStep);
   const isLast = index === totalSteps - 1;
   const travel = travelDelays(index, fromStep, activeStep);
@@ -170,7 +174,13 @@ export function StepperStep({
         {!isLast && <div className="vds-stepper-connector" aria-hidden="true" />}
       </div>
       <div className="vds-stepper-content">
-        <span className="vds-stepper-label">{label}</span>
+        <span className="vds-stepper-label">
+          {label}
+          {/* The check and the cross are drawings; this is their text. */}
+          {(resolvedStatus === "complete" || resolvedStatus === "error") && (
+            <span className="vds-stepper-sr">, {resolvedStatus === "complete" ? completeLabel : errorLabel}</span>
+          )}
+        </span>
         {description && <span className="vds-stepper-description">{description}</span>}
         {children}
       </div>
@@ -186,6 +196,8 @@ export function Stepper({
   tone = "primary",
   animation = "slide",
   line = "solid",
+  completeLabel = "Completed",
+  errorLabel = "Error",
   className,
   children,
   ref,
@@ -197,7 +209,7 @@ export function Stepper({
   if (moved.to !== activeStep) setMoved({ from: moved.to, to: activeStep });
 
   return (
-    <StepperContext.Provider value={{ activeStep, orientation, size, totalSteps, fromStep: moved.from }}>
+    <StepperContext.Provider value={{ activeStep, orientation, size, totalSteps, fromStep: moved.from, completeLabel, errorLabel }}>
       <ol
         ref={ref}
         className={cn("vds-stepper", className)}

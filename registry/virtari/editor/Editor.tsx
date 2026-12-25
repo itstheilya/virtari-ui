@@ -6,7 +6,7 @@ import {
   type LexicalEditor,
   type RangeSelection,
 } from "lexical";
-import { cn } from "../../lib/utils";
+import { cn } from "../../lib/utils/cn";
 import {
   DEFAULT_MARKDOWN_TRANSFORMERS,
   resolveEditorFeatures,

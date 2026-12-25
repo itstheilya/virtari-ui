@@ -1,10 +1,16 @@
 import { createRef, type Ref } from "react";
-import type { TextInputRef } from "@virtari-packages/native-utils";
+import { AccessibilityInfo, View } from "react-native";
+import { Button } from "@virtari-packages/native-button";
+import { Field } from "@virtari-packages/native-fieldset";
+import type { TextInputRef, ViewRef } from "@virtari-packages/native-utils";
 import { mergeRefs } from "@virtari-packages/native-utils";
 import { Input } from "@virtari-packages/native-input";
 import { Textarea } from "@virtari-packages/native-textarea";
 import { act, fireEvent, render, screen } from "@virtari-packages/native-test";
-import { Form, FormControl, FormDescription, FormField, FormItem, FormLabel, FormMessage, useLocalForm, type FormMethods } from "../src";
+import {
+  Form, FormControl, FormDescription, FormField, FormItem, FormLabel, FormMessage, FormScrollContext, FormScrollView, offsetToReveal, useFormSubmit, useLocalForm,
+  type FormMethods,
+} from "../src";
 
 function Signup({ onSave, refs }: { onSave: (values: { email: string; name: string }) => void; refs?: Record<string, Ref<TextInputRef>> }) {
   const form = useLocalForm({
@@ -124,4 +130,84 @@ test("takes a form library's methods by shape", async () => {
   const focus = jest.spyOn(cityRef.current!, "focus").mockClear();
   element!.focus();
   expect(focus.mock.contexts).toEqual([cityRef.current]);
+});
+
+test("a failed submit brings the first invalid field into view, text field or not, and says a repeated error again", async () => {
+  const reveal = jest.fn();
+  const announce = jest.spyOn(AccessibilityInfo, "announceForAccessibility").mockImplementation(() => undefined);
+  announce.mockClear();
+  const emailRef = createRef<TextInputRef>();
+  function Screen() {
+    const submit = useFormSubmit();
+    return (
+      <>
+        <Field testID="terms" label="Terms" error="Accept the terms."><View testID="box" /></Field>
+        <Field testID="mail" label="Email" error="Enter a valid email."><Input testID="email" ref={emailRef} /></Field>
+        <Button onPress={submit}>Send</Button>
+      </>
+    );
+  }
+  await render(<FormScrollContext.Provider value={{ reveal }}><Form onSubmit={() => undefined}><Screen /></Form></FormScrollContext.Provider>);
+  const focus = jest.spyOn(emailRef.current!, "focus").mockClear();
+  await fireEvent.press(screen.getByRole("button", { name: "Send" }));
+  await settle();
+  // The checkbox-like field comes first, so it is shown and the later text field is left alone.
+  expect(reveal).toHaveBeenCalledTimes(1);
+  expect(focus.mock.contexts).toEqual([]);
+  expect(announce).not.toHaveBeenCalled();
+  await act(async () => { await new Promise((resolve) => setTimeout(resolve, 450)); });
+  await fireEvent.press(screen.getByRole("button", { name: "Send" }));
+  await settle();
+  expect(announce).toHaveBeenCalledWith("Terms. Accept the terms.");
+});
+
+test("an invalid text field is focused and shown together with its field", async () => {
+  const reveal = jest.fn();
+  const ref = createRef<TextInputRef>();
+  const root = createRef<ViewRef>();
+  await render(
+    <FormScrollContext.Provider value={{ reveal }}>
+      <Form onSubmit={() => undefined}>
+        <Field ref={root} label="Email" error="Enter a valid email."><Input testID="email" ref={ref} /></Field>
+      </Form>
+    </FormScrollContext.Provider>,
+  );
+  const focus = jest.spyOn(ref.current!, "focus").mockClear();
+  await fireEvent(screen.getByTestId("email"), "submitEditing");
+  await settle();
+  expect(focus.mock.contexts).toEqual([ref.current]);
+  expect(reveal).toHaveBeenLastCalledWith(root.current);
+});
+
+test("where to scroll for a field", () => {
+  // Above the window, below it, inside it, and taller than it.
+  expect(offsetToReveal(40, 120, 200, 400)).toBe(40);
+  expect(offsetToReveal(700, 780, 200, 400)).toBe(380);
+  expect(offsetToReveal(300, 380, 200, 400)).toBeNull();
+  expect(offsetToReveal(300, 900, 200, 400)).toBe(300);
+});
+
+test("the form scroller lets presses land with the keyboard up and offers itself to the form", async () => {
+  await render(<Form><FormScrollView testID="scroll"><Input testID="one" /></FormScrollView></Form>);
+  expect(screen.getByTestId("scroll").props).toMatchObject({ keyboardShouldPersistTaps: "handled", automaticallyAdjustKeyboardInsets: true });
+});
+
+test("a form item puts its label beside the control when asked, by its own width", async () => {
+  const form = { getFieldState: () => ({ invalid: false, isDirty: false, isTouched: false }), formState: {} };
+  await render(
+    <Form {...form}>
+      <FormField name="city" render={() => (
+        <FormItem testID="item" labelPlacement="auto">
+          <FormLabel>City</FormLabel>
+          <FormControl><Input testID="city" /></FormControl>
+          <FormMessage />
+        </FormItem>
+      )} />
+    </Form>,
+  );
+  const input = screen.getByTestId("city");
+  expect(screen.getByTestId("item")).not.toHaveStyle({ flexDirection: "row" });
+  await fireEvent(screen.getByTestId("item"), "layout", { nativeEvent: { layout: { x: 0, y: 0, width: 700, height: 80 } } });
+  expect(screen.getByTestId("item")).toHaveStyle({ flexDirection: "row" });
+  expect(screen.getByTestId("city")).toBe(input);
 });

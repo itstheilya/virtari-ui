@@ -2,10 +2,9 @@ import { forwardRef } from "react";
 import type { HTMLAttributes, ReactNode } from "react";
 import type { Row } from "@tanstack/react-table";
 import { flexRender } from "@tanstack/react-table";
-import { cn } from "../../../lib/utils";
+import { cn } from "../../../lib/utils/cn";
 
 import { useDataTableContext } from "../DataTableContext";
-import { boolAttr } from "../utils/data-attrs";
 
 /** Compact vertical-list view — first column is the primary line, the rest
  * are secondary inline fields. Good for mobile or narrow layouts. */

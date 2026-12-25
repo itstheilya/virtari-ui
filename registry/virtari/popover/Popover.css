@@ -12,7 +12,9 @@
     box-shadow: var(--popover-shadow);
     padding-inline: var(--popover-padding-inline);
     padding-block: var(--popover-padding-block);
-    min-inline-size: var(--popover-min-width);
+    /* Never wider than the room beside the trigger, or a side placement
+       that fits on neither side runs off the screen. */
+    min-inline-size: min(var(--popover-min-width), var(--vds-popover-content-available-width, 100vw));
     max-inline-size: min(var(--popover-max-width), var(--vds-popover-content-available-width, 100vw));
     max-block-size: var(--vds-popover-content-available-height, none);
     overflow-y: auto;

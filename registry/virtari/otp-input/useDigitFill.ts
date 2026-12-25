@@ -1,5 +1,5 @@
 import { useLayoutEffect, useRef, type RefObject } from "react";
-import { prefersReducedMotion } from "../../lib/utils";
+import { prefersReducedMotion } from "../../lib/utils/spring";
 
 /**
  * Plays each new character into its cell. The character that moves is a copy
@@ -13,7 +13,7 @@ export function useDigitFill(rootRef: RefObject<HTMLElement | null>, value: stri
     shown.current = value;
     const root = rootRef.current;
     if (!root || before === value) return;
-    const still = prefersReducedMotion() || root.closest("[data-vds-no-micro]") !== null;
+    const still = prefersReducedMotion(root) || root.closest("[data-vds-no-micro]") !== null;
     let turn = 0;
     root.querySelectorAll<HTMLElement>(".vds-otp-input__cell").forEach((cell, index) => {
       const char = value[index] ?? "";

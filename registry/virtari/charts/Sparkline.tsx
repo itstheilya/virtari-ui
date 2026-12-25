@@ -1,5 +1,5 @@
 import { CHART_MARKS, createFormatter, describeSeries, type ChartColor } from "../../lib/charts-core";
-import { cn } from "../../lib/utils";
+import { cn } from "../../lib/utils/cn";
 import { useId, useMemo, type CSSProperties } from "react";
 import { Area, Bar, ComposedChart, YAxis, type BarShapeProps } from "recharts";
 import { chartColor } from "./color";

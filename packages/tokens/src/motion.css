@@ -1,13 +1,28 @@
 @layer tokens {
-  :root {
-    /* ─── Durations ─── */
+  /* ─── Durations ───
+     Every time that motion takes. `data-motion="full"` states them again, so
+     it turns motion back on inside a `data-motion="none"`. */
+  :root,
+  [data-motion="full"] {
     --vds-duration-fastest: 50ms;
     --vds-duration-fast: 100ms;
     --vds-duration-normal: 200ms;
     --vds-duration-slow: 300ms;
     --vds-duration-slower: 400ms;
     --vds-duration-slowest: 500ms;
+    --vds-spring-press-duration: 340ms;
+    --vds-spring-swell-duration: 470ms;
+    --vds-spring-slide-duration: 330ms;
+    --vds-spring-settle-duration: 350ms;
+    --vds-spring-glide-duration: 430ms;
+    --vds-spring-bud-duration: 400ms;
+    --vds-spring-gel-duration: 600ms;
+    --vds-spring-quick-duration: 190ms;
+    --vds-press-light-in: 120ms;
+    --vds-press-light-out: 320ms;
+  }
 
+  :root {
     /* ─── Easing ─── */
     --vds-ease-in: cubic-bezier(0.4, 0, 1, 1);
     --vds-ease-out: cubic-bezier(0, 0, 0.2, 1);
@@ -19,7 +34,8 @@
     --vds-ease-fluid: cubic-bezier(0.22, 1, 0.36, 1);
 
     /* ─── Liquid springs ───
-     * Damped springs sampled as linear(), always paired with their own duration:
+     * Damped springs sampled as linear(), always paired with their own duration
+     * (the durations are with the others, above):
      *   transition: scale var(--vds-spring-press-duration) var(--vds-spring-press);
      * Tuned to how speed is perceived. A control answers a finger within 100 ms
      * (press, quick). Things opened many times a day are 90% there within 150 ms
@@ -30,26 +46,16 @@
      * Never use them for opacity or color.
      */
     --vds-spring-press: linear(0, 0.053, 0.181, 0.342, 0.508, 0.661, 0.79, 0.892, 0.967, 1.017, 1.046, 1.06, 1.063, 1.059, 1.05, 1.04, 1.029, 1.02, 1.012, 1.006, 1.001, 0.998, 0.997, 0.996, 1);
-    --vds-spring-press-duration: 340ms;
     --vds-spring-swell: linear(0, 0.066, 0.224, 0.422, 0.622, 0.798, 0.938, 1.036, 1.096, 1.122, 1.125, 1.111, 1.088, 1.063, 1.038, 1.018, 1.002, 0.992, 0.986, 0.984, 0.985, 0.987, 0.99, 0.993, 1);
-    --vds-spring-swell-duration: 470ms;
     --vds-spring-slide: linear(0, 0.042, 0.141, 0.267, 0.398, 0.523, 0.634, 0.729, 0.806, 0.867, 0.914, 0.948, 0.973, 0.989, 1, 1.006, 1.01, 1.011, 1.011, 1.01, 1.009, 1.007, 1.006, 1.004, 1);
-    --vds-spring-slide-duration: 330ms;
     --vds-spring-settle: linear(0, 0.039, 0.133, 0.252, 0.377, 0.498, 0.606, 0.7, 0.777, 0.84, 0.889, 0.927, 0.954, 0.974, 0.988, 0.997, 1.003, 1.006, 1.007, 1.008, 1.007, 1.007, 1.006, 1.005, 1);
-    --vds-spring-settle-duration: 350ms;
     --vds-spring-glide: linear(0, 0.034, 0.115, 0.217, 0.325, 0.429, 0.525, 0.611, 0.684, 0.747, 0.798, 0.841, 0.875, 0.903, 0.925, 0.943, 0.956, 0.967, 0.975, 0.981, 0.986, 0.99, 0.993, 0.995, 1);
-    --vds-spring-glide-duration: 430ms;
     --vds-spring-bud: linear(0, 0.039, 0.135, 0.261, 0.397, 0.531, 0.653, 0.759, 0.846, 0.914, 0.965, 1.001, 1.025, 1.039, 1.045, 1.046, 1.043, 1.038, 1.032, 1.026, 1.02, 1.014, 1.01, 1.006, 1);
-    --vds-spring-bud-duration: 400ms;
     --vds-spring-gel: linear(0, 0.066, 0.222, 0.416, 0.61, 0.781, 0.916, 1.012, 1.072, 1.101, 1.107, 1.097, 1.08, 1.059, 1.038, 1.02, 1.007, 0.997, 0.992, 0.989, 0.989, 0.99, 0.992, 0.994, 1);
-    --vds-spring-gel-duration: 600ms;
     --vds-spring-quick: linear(0, 0.044, 0.144, 0.263, 0.384, 0.495, 0.593, 0.675, 0.744, 0.8, 0.844, 0.88, 0.908, 0.929, 0.946, 0.959, 0.969, 0.977, 0.982, 0.987, 0.99, 0.993, 0.994, 0.996, 1);
-    --vds-spring-quick-duration: 190ms;
 
     /* Press light: a soft highlight that starts where the pointer landed. */
     --vds-press-light: color-mix(in oklch, currentColor 16%, transparent);
-    --vds-press-light-in: 120ms;
-    --vds-press-light-out: 320ms;
   }
 
   /* Browsers without linear() keep the timing and lose only the overshoot shape. */
@@ -145,9 +151,35 @@
     to { translate: calc(-1 * var(--vds-slide-x-inline)) 0; opacity: 0; }
   }
 
-  /* ─── Respect reduced motion ─── */
+  /* ─── No motion ───
+     `data-motion="none"` on <html>, or on any element for what is inside it,
+     and the system setting. The system setting always wins: "full" cannot
+     turn motion on against it.
+     The zeros start at the children: a component token that :root derives
+     from these keeps its time there, so it is right again inside a "full".
+     The element itself is stilled by the rule further down. */
+  [data-motion="none"] > :not([data-motion="full"]) {
+    --vds-duration-fastest: 0ms;
+    --vds-duration-fast: 0ms;
+    --vds-duration-normal: 0ms;
+    --vds-duration-slow: 0ms;
+    --vds-duration-slower: 0ms;
+    --vds-duration-slowest: 0ms;
+    --vds-spring-press-duration: 0ms;
+    --vds-spring-swell-duration: 0ms;
+    --vds-spring-slide-duration: 0ms;
+    --vds-spring-settle-duration: 0ms;
+    --vds-spring-glide-duration: 0ms;
+    --vds-spring-bud-duration: 0ms;
+    --vds-spring-gel-duration: 0ms;
+    --vds-spring-quick-duration: 0ms;
+    --vds-press-light-in: 0ms;
+    --vds-press-light-out: 0ms;
+  }
+
   @media (prefers-reduced-motion: reduce) {
-    :root {
+    :root,
+    [data-motion="full"] {
       --vds-duration-fastest: 0ms;
       --vds-duration-fast: 0ms;
       --vds-duration-normal: 0ms;
@@ -164,6 +196,75 @@
       --vds-spring-quick-duration: 0ms;
       --vds-press-light-in: 0ms;
       --vds-press-light-out: 0ms;
+    }
+  }
+
+  /* A slow change of opacity for what must show that work goes on. */
+  @keyframes vds-motion-breathe {
+    50% { opacity: 0.45; }
+  }
+
+  /* ─── data-motion="none": what the tokens do not reach ───
+     Times written as numbers, delays and endless animations. Everything ends
+     at once and still fires its end event, so a closing part unmounts.
+     Important and in this early layer, so it wins over every component and
+     over inline styles. It matches what is inside a "none" with no "full"
+     between. A "none" inside a "full" inside a "none" is not reached by this
+     rule, only by the tokens above. */
+  :is([data-motion="none"], [data-motion="none"] *):not([data-motion="none"] [data-motion="full"], [data-motion="none"] [data-motion="full"] *) {
+    &,
+    &::before,
+    &::after,
+    &::backdrop {
+      animation-duration: 0s !important;
+      animation-delay: 0s !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0s !important;
+      transition-delay: 0s !important;
+      scroll-behavior: auto !important;
+    }
+
+    /* Work in progress keeps a sign of life: the shape stands and breathes. */
+    &:is(
+      .vds-spinner[data-variant],
+      .vds-button-spinner,
+      .vds-progress[data-state="indeterminate"] .vds-progress-indicator,
+      .vds-toast[data-type="loading"] .vds-toast__icon > svg,
+      .vds-select-spinner > svg,
+      .vds-combobox-spinner > svg,
+      .vds-combobox-loading-spinner > svg,
+      .vds-carousel .swiper-lazy-preloader,
+      .vds-yoopta-editor__upload-spinner
+    ) {
+      animation: vds-motion-breathe 2.4s ease-in-out infinite !important;
+    }
+    /* Unknown progress is a full bar, not a value of 40%. */
+    &:is(.vds-progress[data-state="indeterminate"] .vds-progress-indicator) {
+      inline-size: 100% !important;
+      translate: none !important;
+    }
+    &.vds-spinner[data-variant="ripple"]::after {
+      transform: scale(0.5);
+    }
+    &:is(.vds-spinner[data-variant="bars"] .vds-spinner__bar:nth-child(odd)) {
+      transform: scaleY(0.6);
+    }
+    /* A skeleton is only opacity: slower and shallower it stays calm. */
+    &.vds-skeleton {
+      --_skeleton-low: 0.65;
+      animation-duration: 3s !important;
+      animation-iteration-count: infinite !important;
+    }
+    /* A still ring keeps the live step apart from the others. */
+    &:is(.vds-timeline-item:is([data-effect="pulse"], [data-effect="ping"]) .vds-timeline-indicator)::before {
+      opacity: 0.55;
+    }
+    /* A marquee stands still, so what is past its edge must be reachable. */
+    &:is(.vds-scroll-area-root[data-marquee="true"] .vds-scroll-area-viewport) {
+      overflow: auto !important;
+    }
+    &:is(.vds-scroll-area-marquee-item[aria-hidden="true"], .vds-scroll-area-marquee-toggle) {
+      display: none !important;
     }
   }
 }

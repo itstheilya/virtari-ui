@@ -1,34 +1,7 @@
 // AUTO-GENERATED. DO NOT EDIT. Source: flag-icons/flags/4x3/uy.svg
-import { useId, type FC } from "react";
-import { cn } from "../../../../lib/utils";
-import type { FlagCoreProps } from "../../Flag";
+import { defineScopedFlag } from "../../defineFlag";
 
-const FlagUy: FC<FlagCoreProps> = ({
-  size,
-  rounded = true,
-  title,
-  className,
-  style,
-  ...rest
-}) => {
-  const uid = `${useId().replace(/[^\w-]/g, "")}-`;
-
-  return (
-  <svg
-    xmlns="http://www.w3.org/2000/svg"
-    viewBox="0 0 640 480"
-    className={cn("vds-flag", className)}
-    data-size={typeof size === "string" ? size : undefined}
-    data-rounded={rounded === false ? undefined : rounded === "full" ? "full" : ""}
-    data-code="uy"
-    role={title ? "img" : undefined}
-    aria-hidden={title ? undefined : true}
-    aria-label={title}
-    focusable="false"
-    style={typeof size === "number" ? { inlineSize: size, ...style } : style}
-    {...rest}
-  >
-    {title ? <title>{title}</title> : null}
+const FlagUy = /* @__PURE__ */ defineScopedFlag("uy", "0 0 640 480", (uid) => <>
     <path fill="#fff" d="M0 0h640v480H0z"/>
   <path fill="#0038a8" d="M266 53.3h374v53.4H266zm0 106.7h374v53.3H266zM0 266.7h640V320H0zm0 106.6h640v53.4H0z"/>
   <g fill="#fcd116" stroke="#000" strokeMiterlimit="20" strokeWidth=".6" transform="translate(133.3 133.3)scale(2.93333)">
@@ -55,8 +28,6 @@ const FlagUy: FC<FlagCoreProps> = ({
     <use xlinkHref={`#${uid}uy-d`} width="100%" height="100%" transform="scale(-1 1)"/>
     <path d="M0 76c-5 0-18 3 0 3s5-3 0-3"/>
   </g>
-  </svg>
-  );
-};
+</>);
 
 export default FlagUy;

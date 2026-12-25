@@ -574,14 +574,14 @@ export function getReleaseTiming(
   from: number,
   to: number,
   velocity: number,
-  { closing, fullSize }: { closing: boolean; fullSize: number },
+  { closing, fullSize, within }: { closing: boolean; fullSize: number; within?: Element | null },
 ): { ms: number; ease: string } | null;
 ```
 
 Source: `packages/react-drawer/src/utils.ts`
 
 ```tsx
-export function getBackgroundTransformOrigin(direction: Direction, rtl = false): string;
+export function getBackgroundTransformOrigin(direction: Direction, rtl = false, wrapper?: DOMRect): string;
 ```
 
 Source: `packages/react-drawer/src/utils.ts`

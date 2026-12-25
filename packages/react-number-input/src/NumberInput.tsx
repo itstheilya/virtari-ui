@@ -60,8 +60,17 @@ export interface NumberInputProps
    * Intensity scales with typing speed. Default: false.
    */
   typingPulse?: boolean;
+  /** Name of the step-up button. Default `"Increase value"`. */
+  incrementLabel?: string;
+  /** Name of the step-down button. Default `"Decrease value"`. */
+  decrementLabel?: string;
 }
 
+
+/** Persian and Arabic-Indic digits and the Arabic decimal separator, as those keyboards type them. */
+function toAsciiNumber(text: string): string {
+  return text.replace(/[\u06F0-\u06F9\u0660-\u0669]/g, (digit) => String(digit.charCodeAt(0) & 0xf)).replace(/\u066B/g, ".");
+}
 
 function parseNumber(text: string): number | undefined {
   if (!text.trim()) return undefined;
@@ -75,6 +84,7 @@ export const NumberInput = forwardRef<HTMLInputElement, NumberInputProps>(functi
     precision, clampOnBlur = true, size, inputSize, stepper = "stacked",
     disabled = false, readOnly = false, invalid, className,
     wheelEnabled = false, wheelSnap = false, typingPulse = false,
+    incrementLabel = "Increase value", decrementLabel = "Decrease value",
     inputMode = "decimal", ...props
   } = allProps;
   const controlled = Object.prototype.hasOwnProperty.call(allProps, "value");
@@ -163,8 +173,16 @@ export const NumberInput = forwardRef<HTMLInputElement, NumberInputProps>(functi
     disabled={disabled} readOnly={readOnly} value={text}
     onChange={(event) => {
       if (disabled || readOnly) return;
-      const raw = event.target.value;
-      if (/^[+-]?(?:\d*\.?\d*)(?:[eE][+-]?\d*)?$/.test(raw)) { roll(0); commit(raw); }
+      const typed = event.target.value;
+      const raw = toAsciiNumber(typed);
+      if (!/^[+-]?(?:\d*\.?\d*)(?:[eE][+-]?\d*)?$/.test(raw)) return;
+      if (raw !== typed) {
+        // Swap the digits in place so the caret stays where the person is typing.
+        const caret = event.target.selectionStart;
+        event.target.value = raw;
+        event.target.setSelectionRange(caret, caret);
+      }
+      roll(0); commit(raw);
     }}
     onBlur={(event) => {
       if (!disabled && !readOnly) {
@@ -177,7 +195,7 @@ export const NumberInput = forwardRef<HTMLInputElement, NumberInputProps>(functi
   />;
   const button = (direction: number, modifier: string, icon: React.ReactNode) => <button
     key={direction} type="button" tabIndex={-1}
-    aria-label={direction > 0 ? "Increase value" : "Decrease value"}
+    aria-label={direction > 0 ? incrementLabel : decrementLabel}
     className={"vds-number-input__step vds-number-input__step--" + modifier}
     disabled={disabled || readOnly || (direction > 0 ? atMax : atMin)}
     onMouseDown={(event) => event.preventDefault()}

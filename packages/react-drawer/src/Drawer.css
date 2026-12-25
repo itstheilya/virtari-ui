@@ -644,7 +644,10 @@
       transform var(--vds-drawer-duration) var(--vds-drawer-ease),
       border-radius var(--vds-drawer-duration) var(--vds-drawer-ease);
     transform-origin: center top;
-    will-change: transform, border-radius;
-    overflow: hidden;
+    /* No will-change here: on an idle wrapper it would anchor every fixed
+       descendant (toasts, sticky bars) to the wrapper instead of the viewport.
+       `clip`, not `hidden`: a scroll container would stop sticky descendants
+       from sticking to the page. */
+    overflow: clip;
   }
 }

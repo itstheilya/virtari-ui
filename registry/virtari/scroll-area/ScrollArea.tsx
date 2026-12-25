@@ -12,12 +12,11 @@ import {
   type Ref,
 } from "react";
 import * as ScrollAreaPrimitive from "../../lib/primitives/scroll-area";
-import {
-  cn,
-  prefersReducedMotion,
-  useComposedRefs,
-  useDirection,
-} from "../../lib/utils";
+import { cn } from "../../lib/utils/cn";
+import { prefersReducedMotion } from "../../lib/utils/spring";
+import { useReducedMotion } from "../../lib/utils/motion";
+import { useComposedRefs } from "../../lib/utils/useComposedRefs";
+import { useDirection } from "../../lib/utils/useDirection";
 import { ScrollAreaArrow } from "./ScrollAreaArrow";
 import { useDragScroll } from "./hooks/use-drag-scroll";
 import { useEdgeState, type EdgeState } from "./hooks/use-edge-state";
@@ -173,8 +172,7 @@ export function ScrollArea({
 
   const [marqueePaused, setMarqueePaused] = useState(false);
   // Under reduced motion the marquee is a plain scroller, which the keyboard must reach.
-  const [still, setStill] = useState(false);
-  useEffect(() => setStill(prefersReducedMotion()), []);
+  const still = useReducedMotion(rootRef);
 
   // Arrows only apply to single-axis orientations — showing arrows with
   // two-axis scrolling is ambiguous. Marquee also overrides arrows.
@@ -230,7 +228,7 @@ export function ScrollArea({
         arrowStep === "page"
           ? Math.max(pageSize * 0.85, 32)
           : Math.max(arrowStep, 0);
-      const behavior = prefersReducedMotion() ? "auto" : "smooth";
+      const behavior = prefersReducedMotion(viewport) ? "auto" : "smooth";
       if (isVertical) {
         viewport.scrollBy({
           top: side === "end" ? step : -step,

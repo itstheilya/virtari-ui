@@ -413,7 +413,9 @@ export function FlowCanvas({
     order.value = list.map((item) => item.id);
   }, [nodes, rest, sideOf, nodesDraggable, connectable, resync, boxes, order, active]);
 
-  const report = useEvent(() => onViewportChange?.({ x: tx.value, y: ty.value, zoom: scale.value }));
+  /** The view is still the one a fit left. After a change of size it is fitted again; a view someone moved keeps its centre. */
+  const pristine = useRef(false);
+  const report = useEvent(() => { pristine.current = false; onViewportChange?.({ x: tx.value, y: ty.value, zoom: scale.value }); });
   const moveTo = useCallback((next: FlowViewport, animate: boolean) => {
     const zoom = clamp(next.zoom, minZoom, maxZoom);
     const still = !animate || reduced;
@@ -431,10 +433,12 @@ export function FlowCanvas({
     const wide = Math.max(...shown.map((box) => box.x + box.w)) - left, tall = Math.max(...shown.map((box) => box.y + box.h)) - top;
     const zoom = clamp(Math.min((view.width * (1 - 2 * padding)) / wide, (view.height * (1 - 2 * padding)) / tall), minZoom, maxZoom);
     moveTo({ x: (view.width - wide * zoom) / 2 - left * zoom, y: (view.height - tall * zoom) / 2 - top * zoom, zoom }, options?.animate ?? true);
+    pristine.current = true;
   });
   const zoomBy = useEvent((factor: number) => {
     const from = scale.value, zoom = clamp(from * factor, minZoom, maxZoom), cx = view.width / 2, cy = view.height / 2;
     moveTo({ x: cx - ((cx - tx.value) * zoom) / from, y: cy - ((cy - ty.value) * zoom) / from, zoom }, true);
+    pristine.current = false;
   });
 
   const fitted = useRef(false);
@@ -443,6 +447,16 @@ export function FlowCanvas({
     fitted.current = true;
     fit({ animate: false });
   }, [fitView, measured, view.width, fit]);
+
+  /* Rotation, split view, a keyboard: the canvas has a new size. */
+  const sized = useRef(view);
+  useEffect(() => {
+    const before = sized.current;
+    sized.current = view;
+    if (!fitted.current || !before.width || !view.width || (before.width === view.width && before.height === view.height)) return;
+    if (pristine.current) fit({ animate: false });
+    else moveTo({ x: tx.value + (view.width - before.width) / 2, y: ty.value + (view.height - before.height) / 2, zoom: scale.value }, false);
+  }, [view, fit, moveTo, tx, ty, scale]);
 
   const moving = edges.some((edge) => edge.animated ?? defaultEdgeOptions?.animated);
   useEffect(() => {
@@ -455,7 +469,7 @@ export function FlowCanvas({
     fitView: (options) => fit(options),
     zoomIn: () => zoomBy(FLOW.zoomStep),
     zoomOut: () => zoomBy(1 / FLOW.zoomStep),
-    setViewport: (next, options) => moveTo(next, options?.animate ?? false),
+    setViewport: (next, options) => { moveTo(next, options?.animate ?? false); pristine.current = false; },
     getViewport: () => ({ x: tx.value, y: ty.value, zoom: scale.value }),
     toObject: () => ({ nodes: allNodes, edges, viewport: { x: tx.value, y: ty.value, zoom: scale.value } }),
   }), [fit, zoomBy, moveTo, tx, ty, scale, allNodes, edges]);
@@ -552,6 +566,8 @@ export function FlowCanvas({
   const [gridX, gridY] = snapGrid;
   const pan = usePanGesture({
     maxPointers: 2,
+    // Under Android's touch slop of 8, so inside a scrolling page the canvas takes the drag before the page starts to move.
+    minDistance: 6,
     onBegin: (event) => {
       "worklet";
       cancelAnimation(tx);

@@ -11,7 +11,7 @@ import BaseYooptaEditor, {
 } from "@yoopta/editor";
 import { withMentions } from "@yoopta/mention";
 import { withEmoji } from "@yoopta/emoji";
-import { cn } from "../../lib/utils";
+import { cn } from "../../lib/utils/cn";
 
 import { YOOPTA_PLUGINS } from "./plugins";
 import { YOOPTA_MARKS } from "./marks";

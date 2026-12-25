@@ -1,5 +1,5 @@
 import { useEffect, type ReactNode, type Ref } from "react";
-import { StyleSheet, View, type StyleProp, type ViewProps, type ViewStyle } from "react-native";
+import { AccessibilityInfo, Platform, StyleSheet, View, type StyleProp, type ViewProps, type ViewStyle } from "react-native";
 import Animated, { Easing, ReduceMotion, cancelAnimation, useAnimatedStyle, useSharedValue, withRepeat, withTiming, type SharedValue } from "react-native-reanimated";
 import Svg, { Circle, Path } from "react-native-svg";
 import { useContentStyle, useReducedMotion, useTheme } from "@virtari-packages/native-core";
@@ -36,6 +36,10 @@ export function Spinner({ variant = "ring", size = "md", color = "primary", spee
   const breathe = useAnimatedStyle(() => ({ opacity: still ? 1 - (1 - BREATH.low) * clock.value : 1 }));
   const Shape = SHAPES[variant];
   const named = label !== "";
+  // Android and the web speak the live region. iOS has none, so it is told that work began.
+  useEffect(() => {
+    if (label && Platform.OS === "ios") AccessibilityInfo.announceForAccessibilityWithOptions(label, { queue: true });
+  }, [label]);
   return (
     <View
       accessible={named}

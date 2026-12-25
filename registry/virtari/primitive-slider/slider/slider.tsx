@@ -8,6 +8,7 @@ import { useDirection } from '../direction';
 import { usePrevious } from '../use-previous';
 import { useSize } from '../use-size';
 import { Primitive } from '../primitive';
+import { useFieldsetDisabled } from '../use-fieldset-disabled';
 import { createCollection } from '../collection';
 
 import type { Scope } from '../context';
@@ -83,7 +84,7 @@ const Slider = React.forwardRef<SliderElement, SliderProps>(
       max = 100,
       step = 1,
       orientation = 'horizontal',
-      disabled = false,
+      disabled: disabledProp = false,
       minStepsBetweenThumbs = 0,
       defaultValue = [min],
       value,
@@ -97,7 +98,9 @@ const Slider = React.forwardRef<SliderElement, SliderProps>(
     const valueIndexToChangeRef = React.useRef<number>(0);
     const isResettingRef = React.useRef(false);
     const rootRef = React.useRef<HTMLSpanElement>(null);
-    const composedRefs = useComposedRefs(forwardedRef, rootRef);
+    const [root, setRoot] = React.useState<HTMLSpanElement | null>(null);
+    const composedRefs = useComposedRefs(forwardedRef, rootRef, setRoot);
+    const disabled = useFieldsetDisabled(root) || disabledProp;
     const initialValuesRef = React.useRef(defaultValue);
     const isHorizontal = orientation === 'horizontal';
     const SliderOrientation = isHorizontal ? SliderHorizontal : SliderVertical;

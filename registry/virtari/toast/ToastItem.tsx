@@ -11,14 +11,8 @@ import {
   type PointerEvent as ReactPointerEvent,
 } from "react";
 import * as ToastPrimitive from "../../lib/primitives/toast";
-import {
-  animateFrames,
-  cn,
-  prefersReducedMotion,
-  rubberBand,
-  SPRINGS,
-  stepSpring,
-} from "../../lib/utils";
+import { animateFrames, prefersReducedMotion, rubberBand, SPRINGS, stepSpring } from "../../lib/utils/spring";
+import { cn } from "../../lib/utils/cn";
 import { CloseIcon, TOAST_ICON_MAP } from "./icons";
 import { toastStore } from "./store";
 import type {
@@ -179,7 +173,7 @@ export const ToastItem = memo(function ToastItem({
   const springBack = useCallback(
     (velocity: number) => {
       stopSpringRef.current();
-      if (prefersReducedMotion()) return moveTo(0);
+      if (prefersReducedMotion(rootRef.current)) return moveTo(0);
       dragX.current.v = velocity * 1000;
       stopSpringRef.current = animateFrames((dt) => {
         const moving = stepSpring(dragX.current, 0, SPRINGS.press, dt);

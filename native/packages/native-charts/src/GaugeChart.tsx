@@ -47,7 +47,7 @@ export function GaugeChart({ value, min = 0, max = 100, variant = "arc", color =
       {(state) => (
         <View accessible accessibilityRole="progressbar" accessibilityLabel={state.description} accessibilityValue={{ min, max, now: value, text: write(value) }} style={{ height }}>
           <GaugeDial
-            state={state} share={Math.min(1, Math.max(0, (value - min) / span))} variant={variant} color={chartColor(state.theme, zone?.color ?? color)}
+            state={state} share={Math.min(1, Math.max(0, (value - min) / span)) || 0} variant={variant} color={chartColor(state.theme, zone?.color ?? color)}
             marks={zones?.slice(0, -1).map((z) => (z.to - min) / span) ?? []}
           />
           <CenterValue value={value} caption={text} format={frame.format} locale={frame.locale} top={height * 0.14} large />

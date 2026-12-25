@@ -1,6 +1,7 @@
 import { useLayoutEffect, type RefObject } from "react";
 import type { BottomNavVariant } from "./context";
-import { dragSelection, createTravel, type TravelBox } from "../../lib/utils";
+import { dragSelection } from "../../lib/utils/dragSelection";
+import { createTravel, type TravelBox } from "../../lib/utils/travel";
 
 /** Where `el` sits in `host`, untouched by presses and other transforms. */
 function offsetIn(host: HTMLElement, el: HTMLElement) {
@@ -37,7 +38,7 @@ export function useTravelIndicator(
       style.scale = line ? `${sx.toFixed(4)} 1` : `${sx.toFixed(4)} ${sy.toFixed(4)}`;
       style.setProperty("--bottom-nav-indicator-sx", sx.toFixed(4));
       style.setProperty("--bottom-nav-indicator-sy", line ? "1" : sy.toFixed(4));
-    }, line ? 0 : 6);
+    }, line ? 0 : 6, host);
 
     const boxOf = (item: HTMLElement): TravelBox => {
       const at = offsetIn(host, item);

@@ -22,7 +22,8 @@ React Native package of Virtari Native (snapshot 0.1.0). It mirrors the web pack
 - Always pass getRowId when rows can be sorted, paged, deleted or reloaded. Selection is stored by that id.
 - Pagination shows ten rows by default. With virtualization all rows are listed, unless pagination or defaultPagination is given. A virtualized view is 480 points high unless style gives it a height or flex: 1.
 - For endless data set hasMore, loadingMore and onEndReached, with virtualization. onEndReached runs once for each new last row, a rejected promise allows another try, and a Load more button is always there too.
-- On phones prefer viewMode="auto", which draws a card per row under 480 points. The first data column is the title. Set card on a column to title, field, corner or hidden. Cards have no headings, so add DataTable.SortMenu.
+- Prefer viewMode="auto", which draws a card per row while the table's own width is under 480 points (narrowWidth on DataTable.Views), so it also turns to cards in a narrow column or split view on a tablet and back to a table after a rotation. Sorting, filters, selection and the page are kept. The first data column is the title. Set card on a column to title, field, corner or hidden. Cards have no headings, so add DataTable.SortMenu.
+- When the table is wider than its columns the spare room is shared among data columns without a set width. When it is narrower it scrolls sideways; pin the naming column with columnPinning={{ start: [id] }} so rows stay readable.
 - swipeActions returns start and end actions for a row. Pulling only uncovers them. Holding the row opens the same actions as a menu, and screen readers offer them on the cell that names the row.
 - For editing, use EditableCell as the column's cell, set interactive: true and save in onCellEdit. Reject the promise to keep the editor open with an error.
 - Use selectColumn() for checkboxes. getRowLabel names a row for screen readers.
@@ -41,3 +42,11 @@ React Native package of Virtari Native (snapshot 0.1.0). It mirrors the web pack
 - There is no grouping, row expanding, row pinning, column reordering by drag, board view, filter drawer or stored preferences.
 
 Related package IDs: `native-table`, `native-button`, `native-text`. Discover their focused skills from the catalog; do not load all packages at once.
+
+## Always
+
+- Every color, space, size, radius, type size, shadow and spring comes from the theme (`useTheme()`). Never write a literal value.
+- Every pressable is the Virtari `Pressable`, with a role, a name and a state.
+- Lay out with `start` and `end`, never `left` and `right`. Nothing may overlap or clip in right-to-left, with large text, or in a glass surface mode.
+- Search the installed source before building: a component that exists is installed with `virtari add <item>`, not rebuilt.
+- Done means typecheck, tests and the native rule check pass. The full rules and conventions are kept once, in the `virtari-react-native` skill, which is installed next to this one; [design contracts](references/design.md) links to them.

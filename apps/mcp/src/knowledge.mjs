@@ -59,8 +59,29 @@ function summarize(collection, record) {
   return { ...Object.fromEntries(keys.filter(key => Object.hasOwn(record, key) && record[key] != null).map(key => [key, record[key]])), uri: uri(collection, record.id) };
 }
 
-// A record belongs to a platform through `platform` (packages, chart components) or `area` (rules, skills).
-const onPlatform = (record, platform) => record.platform === platform || record.area === platform || record.area === 'all';
+// Shared CSS and helpers under packages/ are what the React packages are built on, so they count for both.
+const pathPlatforms = id => id.startsWith('native/') ? ['react-native'] : /^(packages\/react-|apps\/docs\/)/u.test(id) ? ['react'] : id.startsWith('packages/') ? ['web', 'react'] : [];
+
+/**
+ * The platforms a record belongs to: its own `platform` (packages, chart components) or `area`
+ * (rules, skills), otherwise where its source lives, the packages it shows and the platforms it
+ * describes. null when nothing in the record says.
+ */
+export function recordPlatforms(knowledge, collection, record) {
+  if (record.platform) return [record.platform];
+  if (record.area) return record.area === 'all' ? PLATFORMS : [record.area];
+  const found = new Set();
+  const paths = [record.sourceId, ...(record.sourceIds ?? []), ...(record.sourcePaths ?? []), ...(collection === 'sources' ? [record.id] : [])];
+  for (const id of paths) if (typeof id === 'string') for (const platform of pathPlatforms(id)) found.add(platform);
+  for (const id of record.packageIds ?? []) {
+    const platform = knowledge.indexes.get('packages').get(id)?.platform;
+    if (platform) found.add(platform);
+  }
+  // Surface modes and motion roles say how they are written on each platform.
+  if (typeof record.react === 'string') found.add('react').add('web');
+  if (typeof record.reactNative === 'string') found.add('react-native');
+  return found.size ? [...found] : null;
+}
 
 export function listRecords(knowledge, { collection, query, category, packageId, platform, offset = 0, limit = 20 }) {
   let records = [...knowledge.indexes.get(collection)?.values() ?? []];
@@ -75,7 +96,20 @@ export function listRecords(knowledge, { collection, query, category, packageId,
             : collection === 'skills' || collection === 'charts' ? record.packageId === packageId
               : packageSources.has(record.sourceId));
   }
-  if (platform) records = records.filter(record => onPlatform(record, platform));
+  let note;
+  if (platform) {
+    const all = records.length;
+    let unknown = 0;
+    records = records.filter(record => {
+      const platforms = recordPlatforms(knowledge, collection, record);
+      if (!platforms) unknown += 1;
+      return !platforms || platforms.includes(platform);
+    });
+    // A filter that cannot judge a record keeps it and says so, instead of answering with nothing.
+    if (all && unknown === all) note = `No ${collection} record names a platform, so the platform filter was not applied and all ${all} are listed.`;
+    else if (unknown) note = `${unknown} of these ${collection} records name no platform and are listed for every platform.`;
+    else if (all && !records.length) note = `No ${collection} record belongs to ${platform}. They belong to: ${[...new Set([...knowledge.indexes.get(collection).values()].flatMap(record => recordPlatforms(knowledge, collection, record) ?? []))].sort().join(', ')}.`;
+  }
   if (category) records = records.filter(record => record.category === category);
   if (query?.trim()) {
     const terms = query.toLowerCase().trim().split(/\s+/u);
@@ -97,7 +131,7 @@ export function listRecords(knowledge, { collection, query, category, packageId,
   }
   const items = records.slice(offset, offset + limit).map(record => summarize(collection, record));
   const nextOffset = offset + items.length < records.length ? offset + items.length : null;
-  return { collection, total: records.length, offset, limit, nextOffset, items };
+  return { collection, total: records.length, offset, limit, nextOffset, items, ...(note ? { note } : {}) };
 }
 
 export function readSource(knowledge, { id, offset = 0, length = 12000 }) {
@@ -118,7 +152,7 @@ export function getStarted(knowledge, area, { nativeCheck = true } = {}) {
   if (!Object.hasOwn(START, area)) throw new LookupError(`Unknown area: ${area}. Use one of ${AREAS.join(', ')}.`);
   const { catalog, indexes } = knowledge;
   const skill = indexes.get('skills').get(START[area].skill) ?? null;
-  const rules = catalog.rules.filter(rule => rule.area === area).map(rule => summarize('rules', rule));
+  const rules = catalog.rules.filter(rule => rule.area === area || rule.area === 'all').map(rule => summarize('rules', rule));
   const skills = catalog.skills.filter(record => (record.area === area || record.area === 'all') && record.kind !== 'package' && record.id !== skill?.id && record.id !== START.react.skill).map(record => summarize('skills', record));
   const packagePlatform = area === 'design-file' ? null : area;
   return {
@@ -131,6 +165,7 @@ export function getStarted(knowledge, area, { nativeCheck = true } = {}) {
     skills,
     packages: packagePlatform ? catalog.packages.filter(pkg => pkg.platform === packagePlatform).map(pkg => ({ id: pkg.id, description: pkg.description })) : [],
     surfaceModes: catalog.modes.map(mode => ({ id: mode.id, separatesBy: mode.separatesBy, useFor: mode.useFor })),
+    componentDecisions: indexes.get('skills').has('virtari-component-decisions') ? 'Before choosing, creating, wrapping or editing a component, read get_record(collection "skills", id "virtari-component-decisions"): the choice table, the ladder from use to create, the edit rules and the class rules.' : null,
     next: 'Read one focused skill with get_record(collection "skills"), a component with get_record(collection "packages"), and exact names with list_records on tokens, utilities, icons, motion, modes and charts.',
   };
 }

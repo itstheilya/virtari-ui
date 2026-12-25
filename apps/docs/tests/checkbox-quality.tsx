@@ -2,6 +2,7 @@ import React, { useEffect, useState } from 'react';
 import { createRoot } from 'react-dom/client';
 import '@virtari-packages/core';
 import '@virtari-packages/tokens';
+import './surfaces.css';
 import { Checkbox, CheckboxField, CheckboxGroup, CheckboxCard, PillCheckbox, PillCheckboxItem } from '@virtari-packages/react-checkbox';
 import '@virtari-packages/react-checkbox/styles';
 
@@ -33,6 +34,10 @@ function App() {
     check('custom accessible name survives', document.getElementById('custom')!.getAttribute('aria-label') === 'Custom name' && !document.getElementById('custom')!.hasAttribute('aria-labelledby'));
     const required = document.getElementById('required-form') as HTMLFormElement;
     check('item required preserves native validation', !required.checkValidity());
+    required.reportValidity(); await pause();
+    check('failed native validation focuses the visible checkbox', document.activeElement === document.getElementById('required-control'));
+    required.querySelector<HTMLInputElement>('input')!.click(); await pause();
+    check('hidden input never changes on its own', document.getElementById('required-control')!.getAttribute('aria-checked') === 'false' && !new FormData(required).has('consent'));
     (document.getElementById('required-control') as HTMLButtonElement).click(); await pause();
     check('checking required item satisfies native validation', required.checkValidity());
     const canceledResetForm = document.getElementById('canceled-reset-form') as HTMLFormElement;

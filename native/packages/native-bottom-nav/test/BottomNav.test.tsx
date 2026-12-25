@@ -1,5 +1,5 @@
-import { Text } from "react-native";
-import { fireEvent, render, screen } from "@virtari-packages/native-test";
+import { Dimensions, StyleSheet, Text } from "react-native";
+import { act, fireEvent, render, screen } from "@virtari-packages/native-test";
 import { BottomNav, BottomNavFab, BottomNavItem, type BottomNavProps } from "../src";
 
 const glyph = <Text>*</Text>;
@@ -64,4 +64,23 @@ test("a disabled item does nothing, the action button presses, and a hidden bar 
   expect(onGo).toHaveBeenCalledWith("new");
   await view.rerender(<Example onGo={onGo} hidden />);
   expect(screen.queryByRole("tab", { name: "Home" })).toBeNull();
+});
+
+test("it is a bar on a phone, a rail from 600 points wide and a low bar in a low window, unless told otherwise", async () => {
+  const before = Dimensions.get("window");
+  const resize = (width: number, height: number) => act(async () => Dimensions.set({ window: { ...before, width, height } }));
+  const shape = (id: string) => StyleSheet.flatten(screen.getByTestId(id).parent!.props.style);
+  const direction = () => StyleSheet.flatten(screen.getAllByRole("tab", { name: "Home" })[0]!.props.style).flexDirection;
+  await resize(390, 844);
+  await render(<><Example testID="auto" /><Example testID="kept" layout="bar" accessibilityLabel="Kept" /></>);
+  expect(shape("auto")).toMatchObject({ bottom: 0, start: 0, end: 0 });
+  await resize(820, 1180);
+  expect(shape("auto")).toMatchObject({ top: 0, bottom: 0, start: 0, width: 80 });
+  expect(shape("auto").end).toBeUndefined();
+  expect(shape("kept")).toMatchObject({ bottom: 0, start: 0, end: 0 });
+  expect(screen.getAllByRole("tab", { name: "Home", selected: true })).toHaveLength(2);
+  await resize(844, 390);
+  expect(shape("auto")).toMatchObject({ bottom: 0, end: 0 });
+  expect(direction()).toBe("row");
+  await resize(before.width, before.height);
 });

@@ -1,0 +1,414 @@
+/* Two parts below go into Virtari's `tokens` layer. Its place among the layers is said here too,
+   in case this sheet is read before the tokens. */
+@layer reset, tokens, base, components, design-system, utilities;
+
+/* ── The mode ── */
+@layer tokens {
+  /*
+   * Liquid glass: everything is glass. Navigation and overlays hold 66% of their
+   * fill, surfaces 72%, and controls let the backdrop through as well.
+   */
+  /* Opacity floors are computed, not chosen by eye (docs/color-system.md): 72%
+     keeps primary text at 4.5:1 over any backdrop, 82% keeps secondary text there
+     too, 66% is the lowest fill that still holds primary text. */
+  :root, [data-theme] {
+    --vds-color-mode-canvas-glass: var(--vds-color-neutral-2);
+    --vds-color-glass: color-mix(in oklch, var(--vds-color-neutral-1) 72%, transparent);
+    --vds-color-glass-liquid: color-mix(in oklch, var(--vds-color-neutral-1) 66%, transparent);
+    --vds-color-glass-clear: color-mix(in oklch, var(--vds-color-neutral-1) 25%, transparent);
+    --vds-color-glass-rim: var(--vds-color-white-a10);
+    --vds-color-glass-dim: oklch(0 0 0 / 0.45);
+  }
+  [data-theme="dark"], [data-theme="dark-oled"] {
+    --vds-color-mode-canvas-glass: var(--vds-color-neutral-1);
+    --vds-color-glass: color-mix(in oklch, var(--vds-color-neutral-2) 72%, transparent);
+    --vds-color-glass-liquid: color-mix(in oklch, var(--vds-color-neutral-2) 66%, transparent);
+    --vds-color-glass-clear: color-mix(in oklch, var(--vds-color-neutral-2) 25%, transparent);
+    --vds-color-glass-rim: var(--vds-color-white-a2);
+  }
+  /* Compresses whatever is behind glass towards the theme's own lightness, so
+     text on it keeps its contrast over any content. */
+  :root, [data-theme] { --_vds-liquid-tone: contrast(0.22) brightness(1.7); --_vds-rim-light: 0.9; }
+  [data-theme="dark"], [data-theme="dark-oled"] { --_vds-liquid-tone: contrast(0.35) brightness(0.3); --_vds-rim-light: 0.38; }
+
+  /* Empty is on, initial is off: an invalid variable takes the fallback. */
+  [data-surface-style] { --_vds-on-liquid: initial; }
+  [data-surface-style="liquid-glass"] {
+    --_vds-on-liquid: ;
+    --_vds-surface-liquid: 1;
+    /* Controls are glass too. A surface that is blurred itself sets
+       --vds-control-backdrop: none for its content, because blur inside blur
+       costs a lot and shows nothing. */
+    --vds-control-fill: 55%;
+    --vds-control-solid-fill: 86%;
+    --vds-control-backdrop: blur(6px) saturate(2) var(--_vds-liquid-tone);
+    --vds-control-rim:
+      inset 1px 1px 0.5px -0.5px rgb(255 255 255 / var(--_vds-rim-light)),
+      inset -1px -1px 0.5px -0.5px rgb(255 255 255 / calc(var(--_vds-rim-light) * 0.6)),
+      inset 0 0 8px 0 rgb(255 255 255 / calc(var(--_vds-rim-light) * 0.2)),
+      0 1px 3px 0 rgb(0 0 0 / 0.1);
+    --vds-surface-backdrop: blur(16px) saturate(1.8) var(--_vds-liquid-tone);
+    --vds-navigation-backdrop: blur(20px) saturate(1.8) var(--_vds-liquid-tone);
+    --vds-overlay-backdrop: blur(20px) saturate(1.8) var(--_vds-liquid-tone);
+    --vds-surface-rim:
+      inset 0 1px 0 0 var(--vds-color-glass-rim),
+      inset 0 0 0 1px var(--vds-color-white-a2);
+  }
+
+  /* Declared again at every boundary, see tokens/src/surface-styles.css. */
+  [data-theme], [data-surface-style], [data-field-tone] {
+    --_vds-liquid-canvas-bg: var(--_vds-on-liquid) var(--vds-color-mode-canvas-glass);
+    --_vds-liquid-surface-bg: var(--_vds-on-liquid) var(--vds-color-glass);
+    --_vds-liquid-navigation-bg: var(--_vds-on-liquid) var(--vds-color-glass-liquid);
+    --_vds-liquid-overlay-bg: var(--_vds-on-liquid) var(--vds-color-glass-liquid);
+    --_vds-liquid-surface-border: var(--_vds-on-liquid) var(--vds-color-neutral-a3);
+    --_vds-liquid-navigation-border: var(--_vds-on-liquid) var(--vds-color-neutral-a3);
+    --_vds-liquid-field-rest-bg: var(--_vds-on-liquid) var(--vds-color-glass);
+    --_vds-liquid-field-border: var(--_vds-on-liquid) color-mix(in oklch, var(--vds-color-text-muted) 55%, var(--vds-color-border-interactive));
+    --_vds-liquid-field-border-hover: var(--_vds-on-liquid) var(--vds-color-text-muted);
+    --_vds-liquid-field-indicator: var(--_vds-on-liquid) transparent;
+    --_vds-liquid-field-indicator-hover: var(--_vds-on-liquid) transparent;
+    --_vds-liquid-surface-shadow: var(--_vds-on-liquid)
+      0 6px 16px -4px oklch(var(--vds-shadow-ink) / calc(0.08 * var(--vds-shadow-strength))),
+      inset 1px 1px 0.5px -0.5px rgb(255 255 255 / var(--_vds-rim-light)),
+      inset -1px -1px 0.5px -0.5px rgb(255 255 255 / calc(var(--_vds-rim-light) * 0.6)),
+      inset 0 0 8px 0 rgb(255 255 255 / calc(var(--_vds-rim-light) * 0.2));
+    --_vds-liquid-navigation-shadow: var(--_vds-on-liquid)
+      0 12px 32px -8px oklch(var(--vds-shadow-ink) / calc(0.14 * var(--vds-shadow-strength))),
+      inset 1px 1px 0.5px -0.5px rgb(255 255 255 / var(--_vds-rim-light)),
+      inset -1px -1px 0.5px -0.5px rgb(255 255 255 / calc(var(--_vds-rim-light) * 0.6)),
+      inset 0 0 8px 0 rgb(255 255 255 / calc(var(--_vds-rim-light) * 0.2)),
+      inset 0 1px 0 0 var(--vds-color-glass-rim);
+    --_vds-liquid-overlay-shadow: var(--_vds-on-liquid)
+      0 20px 25px -5px oklch(var(--vds-shadow-ink) / calc(0.1 * var(--vds-shadow-strength))),
+      0 8px 10px -6px oklch(var(--vds-shadow-ink) / calc(0.1 * var(--vds-shadow-strength))),
+      inset 1px 1px 0.5px -0.5px rgb(255 255 255 / var(--_vds-rim-light)),
+      inset -1px -1px 0.5px -0.5px rgb(255 255 255 / calc(var(--_vds-rim-light) * 0.6)),
+      inset 0 0 8px 0 rgb(255 255 255 / calc(var(--_vds-rim-light) * 0.2)),
+      inset 0 1px 0 0 var(--vds-color-glass-rim);
+  }
+
+  /* Glass needs a real backdrop blur and a user who wants transparency. Without
+     either, this mode takes the tonal values with a container border, which keeps
+     every contrast guarantee. */
+  @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+    [data-surface-style] { --_vds-on-liquid-solid: initial; }
+    [data-surface-style="liquid-glass"] {
+      --_vds-on-liquid: initial;
+      --_vds-on-liquid-solid: ;
+      --_vds-surface-liquid: 0;
+      --vds-control-fill: 100%;
+      --vds-control-solid-fill: 100%;
+      --vds-control-backdrop: none;
+      --vds-control-rim: 0 0 0 0 transparent;
+      --vds-surface-backdrop: none;
+      --vds-navigation-backdrop: none;
+      --vds-overlay-backdrop: none;
+      --vds-surface-rim: 0 0 0 0 transparent;
+    }
+    [data-theme], [data-surface-style], [data-field-tone] {
+      --_vds-liquid-surface-border: var(--_vds-on-liquid-solid) var(--vds-color-neutral-a5);
+      --_vds-liquid-navigation-border: var(--_vds-on-liquid-solid) var(--vds-color-neutral-a5);
+      --_vds-liquid-overlay-border: var(--_vds-on-liquid-solid) var(--vds-color-neutral-a5);
+    }
+  }
+  @media (prefers-reduced-transparency: reduce), (prefers-contrast: more), (forced-colors: active) {
+    [data-surface-style] { --_vds-on-liquid-solid: initial; }
+    [data-surface-style="liquid-glass"] {
+      --_vds-on-liquid: initial;
+      --_vds-on-liquid-solid: ;
+      --_vds-surface-liquid: 0;
+      --vds-control-fill: 100%;
+      --vds-control-solid-fill: 100%;
+      --vds-control-backdrop: none;
+      --vds-control-rim: 0 0 0 0 transparent;
+      --vds-surface-backdrop: none;
+      --vds-navigation-backdrop: none;
+      --vds-overlay-backdrop: none;
+      --vds-surface-rim: 0 0 0 0 transparent;
+    }
+    [data-theme], [data-surface-style], [data-field-tone] {
+      --_vds-liquid-surface-border: var(--_vds-on-liquid-solid) var(--vds-color-neutral-a5);
+      --_vds-liquid-navigation-border: var(--_vds-on-liquid-solid) var(--vds-color-neutral-a5);
+      --_vds-liquid-overlay-border: var(--_vds-on-liquid-solid) var(--vds-color-neutral-a5);
+    }
+  }
+}
+
+/* ── What the glass renderer needs from the page ──────────────────────────────────────────────
+   Unlayered on purpose: once a part's glass has been drawn, it must win over the part's own
+   fill, border color, shadow and blur. */
+
+/* A state may color the glass of the part it is on, and of that part only. */
+@property --vds-glass-dye {
+  syntax: "*";
+  inherits: false;
+}
+
+/* ── Shape ────────────────────────────────────────────────────────────────────────────────────
+   Liquid glass is round: capsule controls and tracks, 28px cards and dialogs, 24px menus. A
+   `data-radius` on the root or anywhere above keeps what it says. */
+[data-surface-style="liquid-glass"]:not([data-radius], [data-radius] *) {
+  --vds-radius-button: var(--vds-radius-full);
+  --vds-radius-button-group: var(--vds-radius-full);
+  --vds-radius-action: var(--vds-radius-full);
+  --vds-radius-control-action: var(--vds-radius-full);
+  --vds-radius-copy-button: var(--vds-radius-full);
+  --vds-radius-toggle: var(--vds-radius-full);
+  --vds-radius-pagination-button: var(--vds-radius-full);
+  --vds-radius-toast-action: var(--vds-radius-full);
+  --vds-radius-tabs-trigger: var(--vds-radius-full);
+  --vds-radius-segmented: var(--vds-radius-full);
+  --vds-radius-input: var(--vds-radius-full);
+  --vds-radius-date-field: var(--vds-radius-full);
+  --vds-radius-control: var(--vds-radius-7);
+  --vds-radius-textarea: var(--vds-radius-7);
+  --vds-radius-surface: var(--vds-radius-7);
+  --vds-radius-select-content: var(--vds-radius-7);
+  --vds-radius-date-content: var(--vds-radius-7);
+  --vds-radius-command: var(--vds-radius-7);
+  --vds-radius-card: 1.75rem;
+  --vds-radius-checkbox-card: 1.75rem;
+  --vds-radius-radio-card: 1.75rem;
+  --vds-radius-color-picker: 1.75rem;
+  --vds-radius-file-upload-dropzone: 1.75rem;
+  --vds-radius-toast: 1.75rem;
+  --vds-radius-bottom-nav: var(--vds-radius-full);
+  --vds-radius-dialog: 1.75rem;
+  --vds-radius-alert-dialog: 1.75rem;
+  --vds-radius-drawer: 1.75rem;
+  --vds-radius-alert: var(--vds-radius-7);
+  --vds-radius-nav-item: var(--vds-radius-full);
+}
+
+/* ── Before the glass ─────────────────────────────────────────────────────────────────────────
+   The CSS look, shown until the first frame and where the glass cannot be drawn. A field has a
+   translucent fill there and no blur of its own, so a strong color behind it came through as it
+   was. It takes the controls' blur (none in every other mode). */
+:is(.vds-input:not(:is(.vds-input-group, .vds-number-input, .vds-otp-input, .vds-color-picker) *), .vds-textarea, .vds-number-input, .vds-tag-input):not([data-vds-glass-ready]) {
+  -webkit-backdrop-filter: var(--vds-control-backdrop, none);
+  backdrop-filter: var(--vds-control-backdrop, none);
+}
+
+/* With reduced transparency or more contrast this mode takes the tonal look. That
+   look is made for a plain page: its fields and clear buttons are see-through. A page made for
+   glass has color behind them, so here they are filled. */
+@media (prefers-reduced-transparency: reduce), (prefers-contrast: more) {
+  [data-surface-style="liquid-glass"],
+  [data-surface-style="liquid-glass"] [data-theme] {
+    --vds-field-bg: var(--vds-color-neutral-3);
+  }
+  [data-surface-style="liquid-glass"] .vds-button[data-variant="outline"]:not(:hover, :active) {
+    --button-bg: var(--vds-color-surface);
+  }
+}
+/* Forced colors take every fill: a bar or a track that was only a fill keeps a line. */
+@media (forced-colors: active) {
+  [data-surface-style="liquid-glass"] :is(.vds-bottom-nav, .vds-tabs-list[data-variant="segmented"], .vds-segmented-radio) {
+    outline: 1px solid CanvasText;
+    outline-offset: -1px;
+  }
+}
+
+/* ── Hosts ────────────────────────────────────────────────────────────────────────────────────
+   The canvas lies in its host, under the content. `static`, `open` and `beside` are written by
+   layer.ts when the glass is made, before its first frame. */
+[data-vds-glass]:not([data-vds-glass~="beside"]),
+[data-vds-glass-mount] {
+  isolation: isolate;
+}
+[data-vds-glass~="static"] {
+  position: relative;
+}
+/* While a box that scrolls is asked how far its own content reaches. */
+[data-vds-glass-measure] canvas[data-vds-glass-canvas] {
+  display: none !important;
+}
+/* A clip that only rounded the corners would cut the rim and the shadow of the glass. The part
+   keeps the least size the clip gave it. */
+[data-vds-glass~="open"] {
+  overflow: visible !important;
+}
+@layer tokens {
+  [data-vds-glass~="open"] {
+    min-inline-size: 0;
+    min-block-size: 0;
+  }
+}
+/* A solid button is painted in its own color: all of it, not the share the CSS look lets through. */
+.vds-button[data-vds-glass] {
+  --vds-control-solid-fill: 100%;
+}
+
+[data-vds-glass-ready] {
+  background-color: transparent !important;
+  border-color: transparent !important;
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
+}
+/* The shadow of glass is the renderer's, or `--vds-glass-cast` where the part casts it in CSS.
+   A focus ring drawn as a shadow stays. */
+[data-vds-glass-ready]:not(:focus-visible) {
+  box-shadow: var(--vds-glass-cast, 0 0 0 0 transparent) !important;
+}
+[data-vds-glass-ready] > .vds-button-light { display: none; }
+/* Glass that lies inside its host's border (the host scrolls or clips): the border is the line round it. */
+[data-vds-glass-ready][data-vds-glass~="inside"] {
+  border-color: rgb(0 0 0 / 0.1) !important;
+}
+[data-vds-glass-ready][data-vds-glass~="inside"][data-vds-glass-tone="dark"] {
+  border-color: rgb(255 255 255 / 0.14) !important;
+}
+
+/* What opens over the page casts its shadow in CSS, under the glass (the pane's own). A card's is drawn with its glass. */
+:is(.vds-popover-content, .vds-dropdown-menu-content, .vds-select-content, .vds-combobox-content, .vds-command, .vds-date-picker-content, .vds-date-range-picker-content, .vds-time-field-picker-content, .vds-nav__submenu, .vds-nav__mega, .vds-toast)[data-vds-glass] {
+  --vds-glass-cast: 0 16.5px 36px rgb(0 0 0 / 0.08), 0 26.4px 55.9px rgb(0 0 0 / 0.08);
+}
+:is(.vds-dialog-content, .vds-drawer-content)[data-vds-glass] {
+  --vds-glass-cast: 0 16.5px 36px rgb(0 0 0 / 0.08), 0 28px 70px rgb(0 0 0 / 0.16);
+}
+
+/* ── Text on glass ────────────────────────────────────────────────────────────────────────────
+   Glass shows what is behind it, toned towards white or black but never flat. Muted text and
+   placeholders are drawn nearer the text color there, so they hold 4.5:1 over a strong color. */
+[data-vds-glass-tone] {
+  --vds-color-text: var(--vds-color-neutral-12);
+  --vds-color-text-muted: color-mix(in oklch, var(--vds-color-neutral-12) 88%, transparent);
+  --vds-color-text-subtle: var(--vds-color-text-muted);
+  --vds-color-text-placeholder: var(--vds-color-text-muted);
+  --vds-color-icon: var(--vds-color-text);
+  --vds-color-icon-muted: var(--vds-color-text-muted);
+  --vds-color-icon-subtle: var(--vds-color-text-muted);
+}
+/* The page behind is the other tone, and the glass has taken it: so does everything written on it. */
+[data-vds-glass-flip][data-vds-glass-tone="dark"] {
+  --vds-color-text: oklch(0.96 0 0);
+  --vds-color-text-muted: oklch(0.96 0 0 / 0.88);
+  --vds-color-text-disabled: oklch(0.96 0 0 / 0.5);
+  color: var(--vds-color-text);
+}
+[data-vds-glass-flip][data-vds-glass-tone="light"] {
+  --vds-color-text: oklch(0.2 0 0);
+  --vds-color-text-muted: oklch(0.2 0 0 / 0.88);
+  --vds-color-text-disabled: oklch(0.2 0 0 / 0.5);
+  color: var(--vds-color-text);
+}
+
+/* An accordion names its colors on the list: an item of glass reads them again for its own tone. */
+.vds-accordion-item[data-vds-glass-tone] {
+  --accordion-text: var(--vds-color-text);
+  --accordion-text-hover: var(--vds-color-text);
+  --accordion-color-text: var(--vds-color-text);
+  --accordion-color-text-hover: var(--vds-color-text);
+  --accordion-color-text-muted: var(--vds-color-text-muted);
+  --accordion-icon-color: var(--vds-color-text-muted);
+}
+
+/* A clear button says what it does in the text color: a colored label is not safe over a color behind the glass. */
+.vds-button[data-vds-glass-tone]:not([data-variant="solid"]) {
+  --button-text: var(--vds-color-text);
+  --button-text-hover: var(--vds-color-text);
+  --button-text-active: var(--vds-color-text);
+}
+
+/* ── States ───────────────────────────────────────────────────────────────────────────────────
+   A border under the glass is not seen, so a state that was a border color is an outline or a
+   color in the glass. */
+:is(.vds-input, .vds-textarea, .vds-select-trigger, .vds-combobox-trigger, .vds-number-input, .vds-tag-input)[data-vds-glass-ready]:is([aria-invalid="true"], [data-invalid]):not(:focus-visible, :focus-within) {
+  outline: 1.5px solid var(--vds-color-danger-9);
+  outline-offset: -1.5px;
+}
+:is(.vds-checkbox-card:has([data-state="checked"]), .vds-radio-card:has([data-state="checked"]))[data-vds-glass] {
+  --vds-glass-dye: color-mix(in oklch, var(--vds-color-primary-9) 22%, transparent);
+  outline: 1.5px solid var(--vds-color-primary-9);
+  outline-offset: -1.5px;
+}
+.vds-toggle[data-state="on"][data-vds-glass] {
+  --vds-glass-dye: color-mix(in oklch, var(--vds-color-primary-9) 30%, transparent);
+}
+.vds-button[data-variant="soft"][data-vds-glass] {
+  --vds-glass-dye: color-mix(in oklch, var(--button-bg) 35%, transparent);
+}
+
+/* ── Structure ────────────────────────────────────────────────────────────────────────────────
+   The canvas is the last child of its host. Rules that ask for the last child mean the last
+   part: said again here for the one before the canvas. */
+.vds-card > :where(.vds-card-header, .vds-card-content, .vds-card-footer):nth-last-child(1 of :not([data-vds-glass-canvas])) {
+  padding-block-end: var(--card-padding-block);
+}
+
+/* ── Travelling parts ─────────────────────────────────────────────────────────────────────────
+   The selection of Tabs, SegmentedControl and BottomNav and the knob of a Switch or Slider, at
+   rest and while a lens is drawn in their place (follow-lens.ts). Keep this section last. */
+
+/* On a track of glass the selection rests as a soft darker pill, and every label has the text color. */
+.vds-tabs-list[data-variant="segmented"][data-vds-glass-ready] {
+  --vds-glass-pill: rgb(0 0 0 / 0.075);
+}
+.vds-tabs-list[data-variant="segmented"][data-vds-glass-ready][data-vds-glass-tone="dark"] {
+  --vds-glass-pill: rgb(0 0 0 / 0.34);
+}
+.vds-tabs-list[data-variant="segmented"][data-vds-glass-ready] .vds-tabs-trigger {
+  --tabs-trigger-color: var(--vds-color-text);
+  --tabs-trigger-color-hover: var(--vds-color-text);
+  --tabs-trigger-bg-active: var(--vds-glass-pill);
+  --tabs-trigger-shadow-active: none;
+}
+.vds-tabs-list[data-variant="segmented"][data-vds-glass-ready][data-animated="true"]::after {
+  background-color: var(--vds-glass-pill);
+  box-shadow: none;
+}
+
+/* The lens has taken the pill's place. Around it the labels read as unselected: the lens paints
+   the selected color itself, cut to its own shape. */
+.vds-tabs-list[data-vds-glass-moving]::after {
+  opacity: 0;
+}
+.vds-tabs-list[data-vds-glass-moving] .vds-tabs-trigger {
+  transition: scale var(--vds-spring-press-duration, 300ms) var(--vds-spring-press, ease-out);
+}
+.vds-tabs-list[data-vds-glass-traveling] .vds-tabs-trigger {
+  color: var(--tabs-trigger-color) !important;
+}
+.vds-tabs-list[data-vds-glass-traveling] .vds-tabs-trigger .vds-control-text {
+  background-image: none;
+  -webkit-text-fill-color: currentColor;
+}
+
+/* A bar of glass: the selection is a pill as wide as its tab, and the component's own is not shown. */
+[data-vds-glass-pill] {
+  background-color: rgb(0 0 0 / 0.075);
+}
+[data-vds-glass-tone="dark"] > [data-vds-glass-pill] {
+  background-color: rgb(0 0 0 / 0.34);
+}
+.vds-bottom-nav[data-vds-glass-lensed] .vds-bottom-nav__sliding-indicator {
+  visibility: hidden;
+}
+.vds-bottom-nav[data-vds-glass-lensed] .vds-bottom-nav__item .vds-bottom-nav__icon::before {
+  display: none;
+}
+/* Sideways drags the selection; the page still scrolls up and down. */
+.vds-bottom-nav[data-vds-glass-lensed] .vds-bottom-nav__item {
+  touch-action: pan-y;
+}
+.vds-bottom-nav[data-vds-glass-moving] .vds-bottom-nav__item {
+  color: var(--item-color) !important;
+  transition-property: background-color, transform;
+}
+
+/* A knob whose lens is drawn. It comes back in one frame: its fill does not fade in. */
+.vds-switch-thumb[data-vds-glass-moving] {
+  opacity: 0;
+}
+[data-surface-style="liquid-glass"] .vds-slider-thumb {
+  transition:
+    box-shadow var(--vds-duration-fast, 100ms) var(--vds-ease-out, ease-out),
+    scale var(--_lift);
+}
+.vds-slider-thumb[data-vds-glass-moving] {
+  background-color: transparent !important;
+  border-color: transparent !important;
+  box-shadow: none !important;
+  outline-color: transparent !important;
+}

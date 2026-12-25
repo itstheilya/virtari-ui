@@ -1,4 +1,4 @@
-import { SPRINGS, stepSpring } from "../../lib/utils";
+import { SPRINGS, stepSpring } from "../../lib/utils/spring";
 import type { Swiper as SwiperInstance, SwiperModule } from "swiper/types";
 
 /** How long a slide takes to come to rest. Matches `--vds-spring-glide-duration`. */

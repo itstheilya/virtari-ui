@@ -1,5 +1,6 @@
 import { useLayoutEffect, type RefObject } from "react";
-import { dragSelection, createTravel, type TravelBox } from "../../lib/utils";
+import { dragSelection } from "../../lib/utils/dragSelection";
+import { createTravel, type TravelBox } from "../../lib/utils/travel";
 
 export function useSegmentedIndicator(
   listRef: RefObject<HTMLDivElement | null>,
@@ -24,6 +25,7 @@ export function useSegmentedIndicator(
       },
       // Clear glass is a lens: it rises further under the press.
       () => (getComputedStyle(list).getPropertyValue("--vds-control-fill").trim().startsWith("100") ? 4 : 10),
+      list,
     );
     const boxOf = (item: HTMLElement): TravelBox => ({
       x: item.offsetLeft,

@@ -23,6 +23,8 @@ React Native package of Virtari Native (snapshot 0.1.0). It mirrors the web pack
 - A card inside a card takes the outer radius less the padding between them, never under the theme's xs radius, and steps one tone away. It does not blur again on glass.
 - Children between sections, such as a picture, run edge to edge and are clipped to the corners.
 - CardTitle is a level 3 heading. Set level to fit the screen. Its size follows the card.
+- CardTitle and CardDescription stop at about 70 characters (630 points), so a card across a tablet keeps readable lines. Centred or end-aligned text keeps the full width, and maxWidth in style changes the limit. Your own Text in a card is not limited: put long prose in a Center or give it a maxWidth.
+- The card takes the width of its parent. For cards side by side on a tablet use Grid minItemWidth or Row with Col spans; do not give cards a fixed width.
 
 ## Known limits and mistakes to avoid
 
@@ -31,3 +33,11 @@ React Native package of Virtari Native (snapshot 0.1.0). It mirrors the web pack
 - The nested radius counts the card's own padding. If you add more padding around an inner card, pass style={{ borderRadius }} yourself.
 
 Related package IDs: `native-text`, `native-button`, `native-separator`. Discover their focused skills from the catalog; do not load all packages at once.
+
+## Always
+
+- Every color, space, size, radius, type size, shadow and spring comes from the theme (`useTheme()`). Never write a literal value.
+- Every pressable is the Virtari `Pressable`, with a role, a name and a state.
+- Lay out with `start` and `end`, never `left` and `right`. Nothing may overlap or clip in right-to-left, with large text, or in a glass surface mode.
+- Search the installed source before building: a component that exists is installed with `virtari add <item>`, not rebuilt.
+- Done means typecheck, tests and the native rule check pass. The full rules and conventions are kept once, in the `virtari-react-native` skill, which is installed next to this one; [design contracts](references/design.md) links to them.

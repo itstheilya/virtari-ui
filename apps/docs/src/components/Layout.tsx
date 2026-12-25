@@ -9,7 +9,7 @@ import { toast } from "@virtari-packages/react-toast";
 import { PreviewPage } from "./Section";
 import { NAV_ITEMS, DOC_PATHS, getInstallItem } from "./navigation";
 import { isComponentPage } from "../site/catalog";
-import { Mesh } from "../site/Mesh";
+import { Backdrop } from "../site/Backdrop";
 import { Specimen } from "../site/Specimen";
 import { SURFACES } from "../site/surfaces";
 import { useSite } from "../site/useSite";
@@ -20,6 +20,11 @@ type LayoutProps = Pick<SiteSettings, "surfaceStyle" | "onSurfaceStyleChange" | 
   contentReady: boolean; title: string; description: string; children: ReactNode; sidebar: ReactNode;
   activePage: string; hrefFor: (page: string) => string;
 };
+
+/** Specimens whose every part brings its own surface. In liquid glass they stand on the picture
+ *  itself, because glass over a panel has nothing to bend. */
+const FLOATS = new Set(["button", "button-group", "number-input", "otp-input", "select", "segmented-control", "toggle", "language-picker", "tag-input",
+  "avatar", "badge", "chip", "card", "kbd", "dialog", "drawer", "alert-dialog", "toast", "command", "header", "bottom-nav", "sidebar", "table", "data-table"]);
 
 export function Layout(p: LayoutProps) {
   const { t } = useTranslation();
@@ -88,8 +93,10 @@ export function Layout(p: LayoutProps) {
             <Button variant="ghost" color="contrast" leftSection={<IconCopy size={16}/>} onClick={copyPage}>{say("Copy page", "کپی صفحه")}</Button>
           </div>
         </div>
-        {component && <div className="docs-stage">
-          <Mesh small />
+        {component && <div className="docs-stage" data-floats={FLOATS.has(p.activePage) || undefined}>
+          {/* Names the sample for heading navigation: its own titles are h3, and would follow the h1 directly. */}
+          <h2 className="site-hidden-heading">{say("Live preview", "پیش‌نمایش زنده")}</h2>
+          <Backdrop name="glass" />
           <div className="docs-stage-body"><Specimen id={p.activePage} /></div>
           <div className="docs-stage-bar">
             <SegmentedControl size="sm" value={p.surfaceStyle} onValueChange={value => p.onSurfaceStyleChange(value as SurfaceStyle)} aria-label={say("Surface style for every preview", "سبک سطح همهٔ نمونه‌ها")}>
@@ -99,7 +106,7 @@ export function Layout(p: LayoutProps) {
         </div>}
         {sections.length > 1 && <Collapsible className="docs-mobile-toc"><CollapsibleTrigger asChild><Button color="contrast" variant="soft" size="lg" fullWidth>{say("On this page", "در این صفحه")}</Button></CollapsibleTrigger><CollapsibleContent>{sectionLinks}</CollapsibleContent></Collapsible>}
         <PreviewPage value={component ? p.activePage : null}>
-          <div className="docs-content" ref={contentRef} key={p.activePage}>{p.children}</div>
+          <div className="docs-content" data-loading={p.contentReady ? undefined : ""} ref={contentRef} key={p.activePage}>{p.children}</div>
         </PreviewPage>
         <nav className="docs-pager" aria-label={say("More pages", "صفحه‌های دیگر")}>
           {previous && <a href={p.hrefFor(previous)}><IconArrowLeft className="docs-directional-icon" size={20}/><span><small>{say("Previous", "قبلی")}</small>{pageLabel(previous)}</span></a>}

@@ -1,6 +1,6 @@
 import type { ComponentPropsWithoutRef, ComponentRef, Ref } from "react";
 import * as ToastPrimitive from "../../lib/primitives/toast";
-import { cn } from "../../lib/utils";
+import { cn } from "../../lib/utils/cn";
 
 export const ToastProvider = ToastPrimitive.Provider;
 

@@ -18,7 +18,7 @@
       /* Top edge highlight — like ceiling light catching it */
       inset 0 1px 0 0 color-mix(in oklch, var(--vds-color-white, #fff), transparent 55%),
       /* Soft inner glow decaying from top — creates the "lit" feel */
-      inset 0 8px 14px -8px color-mix(in oklch, var(--vds-color-white, #fff), transparent 55%),
+      inset 0 5px 8px -6px color-mix(in oklch, var(--vds-color-white, #fff), transparent 55%),
       /* Subtle bottom shade for depth */
       inset 0 -1px 0 0 color-mix(in oklch, var(--vds-color-black, #000), transparent 75%),
       /* Tinted outer halo in the button's hue */
@@ -35,11 +35,11 @@
     background: linear-gradient(
       110deg,
       transparent 15%,
-      color-mix(in oklch, var(--vds-color-white, #fff), transparent 82%) 35%,
-      color-mix(in oklch, var(--vds-color-white, #fff), transparent 55%) 45%,
-      color-mix(in oklch, var(--vds-color-white, #fff), transparent 25%) 50%,
-      color-mix(in oklch, var(--vds-color-white, #fff), transparent 55%) 55%,
-      color-mix(in oklch, var(--vds-color-white, #fff), transparent 82%) 65%,
+      color-mix(in oklch, var(--vds-color-white, #fff), transparent 90%) 35%,
+      color-mix(in oklch, var(--vds-color-white, #fff), transparent 72%) 45%,
+      color-mix(in oklch, var(--vds-color-white, #fff), transparent 55%) 50%,
+      color-mix(in oklch, var(--vds-color-white, #fff), transparent 72%) 55%,
+      color-mix(in oklch, var(--vds-color-white, #fff), transparent 90%) 65%,
       transparent 85%
     );
     translate: -180% 0;
@@ -47,19 +47,31 @@
     filter: blur(1px);
     mix-blend-mode: screen;
   }
+  .vds-button[data-variant="solid"][data-effect="shine"]:dir(rtl)::before { translate: 180% 0; }
 
   /* Hover — boost the inner glow AND fire the sweep */
   .vds-button[data-variant="solid"][data-effect="shine"]:hover:not(:disabled):not([aria-disabled="true"]) {
     box-shadow:
       inset 0 1px 0 0 color-mix(in oklch, var(--vds-color-white, #fff), transparent 40%),
-      inset 0 10px 16px -8px color-mix(in oklch, var(--vds-color-white, #fff), transparent 40%),
+      inset 0 6px 9px -6px color-mix(in oklch, var(--vds-color-white, #fff), transparent 40%),
       inset 0 -1px 0 0 color-mix(in oklch, var(--vds-color-black, #000), transparent 75%),
       0 4px 14px -2px color-mix(in oklch, var(--button-color-solid), transparent 55%);
   }
 
+  /* The sheen crosses once, the way the text runs, starting slowly and ending slowly. */
   .vds-button[data-variant="solid"][data-effect="shine"]:hover::before {
     translate: 220% 0;
-    transition: translate var(--vds-duration-slowest, 500ms) var(--vds-ease-out, ease-out);
+    transition: translate 720ms cubic-bezier(0.45, 0, 0.2, 1) 40ms;
+  }
+  .vds-button[data-variant="solid"][data-effect="shine"]:dir(rtl):hover::before { translate: -220% 0; }
+
+  /* Pressed, the lit top dims: the surface has gone down. */
+  .vds-button[data-variant="solid"][data-effect="shine"]:is(:active, [data-pressed]):not(:disabled):not([aria-disabled="true"]) {
+    box-shadow:
+      inset 0 1px 0 0 color-mix(in oklch, var(--vds-color-white, #fff), transparent 78%),
+      inset 0 4px 8px -6px color-mix(in oklch, var(--vds-color-white, #fff), transparent 78%),
+      inset 0 -1px 0 0 color-mix(in oklch, var(--vds-color-black, #000), transparent 75%),
+      0 1px 4px -2px color-mix(in oklch, var(--button-color-solid), transparent 70%);
   }
 
   /* ━━━ Effect: Raised 3D ━━━
@@ -77,13 +89,13 @@
       0 4px 0 0 var(--button-shadow-depth),
       0 6px 12px -2px var(--button-shadow-ambient);
     translate: 0 -2px;
+    /* It comes back up on the release spring, and its shadow keeps the same time. */
     transition:
       background-color var(--button-transition-duration) var(--button-transition-easing),
       border-color     var(--button-transition-duration) var(--button-transition-easing),
       color            var(--button-transition-duration) var(--button-transition-easing),
-      box-shadow       var(--button-transition-duration) var(--button-transition-easing),
-      translate        var(--button-transition-duration) var(--button-transition-easing),
-      var(--button-press-transition);
+      box-shadow       var(--vds-duration-normal, 200ms) var(--vds-ease-out, ease-out),
+      translate        var(--vds-spring-press-duration, 340ms) var(--vds-spring-press, ease-out);
   }
 
   .vds-button[data-variant="solid"][data-effect="raised"]:hover:not(:disabled):not([aria-disabled="true"]) {
@@ -95,8 +107,10 @@
 
   /* Press: drop to flush, squish slightly (base --button-press-scale) applies,
    * tiny diffuse halo gives the "thump" feel. */
-  .vds-button[data-variant="solid"][data-effect="raised"]:active:not(:disabled):not([aria-disabled="true"]) {
+  .vds-button[data-variant="solid"][data-effect="raised"]:is(:active, [data-pressed]):not(:disabled):not([aria-disabled="true"]) {
     translate: 0 2px;
+    transition-duration: var(--button-transition-duration), var(--button-transition-duration), var(--button-transition-duration), var(--vds-duration-fast, 100ms), var(--vds-spring-quick-duration, 190ms);
+    transition-timing-function: var(--button-transition-easing), var(--button-transition-easing), var(--button-transition-easing), var(--vds-ease-out, ease-out), var(--vds-spring-quick, ease-out);
     box-shadow:
       0 0 0 0 transparent,
       0 1px 4px 0 var(--button-shadow-ambient);
@@ -107,17 +121,24 @@
    * it tracks [data-color] automatically.
    * Usage: <Button effect="glow">
    */
-    .vds-button[data-effect="glow"]:hover:not(:disabled):not([aria-disabled="true"]) {
+  /* The glow eases in slower than a colour changes, and is tight: a rim of
+     the hue, then a soft pool under the button. */
+  .vds-button[data-effect="glow"] {
+    --button-shadow-duration: var(--vds-duration-slow, 300ms);
+  }
+  .vds-button[data-effect="glow"]:hover:not(:disabled):not([aria-disabled="true"]) {
     box-shadow:
-      0 0 10px 2px color-mix(in oklch, var(--button-color-solid), transparent 40%),
-      0 0 30px 6px color-mix(in oklch, var(--button-color-solid), transparent 70%),
-      0 0 60px 12px color-mix(in oklch, var(--button-color-solid), transparent 85%);
+      0 0 0 1px color-mix(in oklch, var(--button-color-solid), transparent 55%),
+      0 0 12px 0 color-mix(in oklch, var(--button-color-solid), transparent 50%),
+      0 8px 28px -6px color-mix(in oklch, var(--button-color-solid), transparent 45%);
   }
 
-  .vds-button[data-effect="glow"]:active:not(:disabled):not([aria-disabled="true"]) {
+  .vds-button[data-effect="glow"]:is(:active, [data-pressed]):not(:disabled):not([aria-disabled="true"]) {
+    --button-shadow-duration: var(--vds-duration-fast, 100ms);
     box-shadow:
-      0 0 6px 1px color-mix(in oklch, var(--button-color-solid), transparent 50%),
-      0 0 16px 3px color-mix(in oklch, var(--button-color-solid), transparent 75%);
+      0 0 0 1px color-mix(in oklch, var(--button-color-solid), transparent 45%),
+      0 0 6px 0 color-mix(in oklch, var(--button-color-solid), transparent 55%),
+      0 2px 10px -4px color-mix(in oklch, var(--button-color-solid), transparent 55%);
   }
 
   /* ━━━ Effect: Glass ━━━
@@ -131,6 +152,7 @@
    * Usage: <Button variant="solid" effect="glass">
    */
   .vds-button[data-variant="solid"][data-effect="glass"] {
+    --button-shadow-duration: var(--vds-duration-normal, 200ms);
     /* In the liquid style it gets denser and takes the paired ink, so the label
        reads over any background. */
     --button-fill:         100%;
@@ -143,6 +165,7 @@
     --button-text-active:  var(--button-text);
     --button-border:       color-mix(in oklch, var(--button-color-solid), transparent 60%);
     --button-border-hover: color-mix(in oklch, var(--button-color-solid), transparent 45%);
+    --button-press-light: color-mix(in oklch, currentColor 7%, transparent);
     -webkit-backdrop-filter: blur(16px) saturate(1.8) brightness(calc(100% - var(--button-lit) * 5 * var(--button-sink)));
             backdrop-filter: blur(16px) saturate(1.8) brightness(calc(100% - var(--button-lit) * 5 * var(--button-sink)));
     /* Symmetric 1px bevels (same opacity on both rims) so text stays
@@ -160,11 +183,10 @@
       0 4px 16px 0 color-mix(in oklch, var(--button-color-solid), transparent 65%);
   }
 
-  .vds-button[data-variant="solid"][data-effect="glass"]:active:not(:disabled):not([aria-disabled="true"]) {
+  .vds-button[data-variant="solid"][data-effect="glass"]:is(:active, [data-pressed]):not(:disabled):not([aria-disabled="true"]) {
     box-shadow:
       inset 0 1px 3px 0 color-mix(in oklch, var(--vds-color-black, #000), transparent 80%),
       inset 0 -1px 0 0 color-mix(in oklch, var(--vds-color-black, #000), transparent 70%);
-    scale: 1;
   }
 
   /* ━━━ Effect: Candy ━━━
@@ -180,48 +202,47 @@
   .vds-button[data-variant="solid"][data-effect="candy"] {
     background: linear-gradient(
       180deg,
-      oklch(from var(--button-color-solid) calc(l + 0.14) c h) 0%,
-      var(--button-color-solid) 50%,
+      oklch(from var(--button-color-solid) calc(l + 0.12) c h) 0%,
+      var(--button-color-solid) 24%,
+      var(--button-color-solid) 55%,
       oklch(from var(--button-color-solid) calc(l * 0.82) c h) 100%
     );
     color: var(--button-color-on-solid);
     border-color: oklch(from var(--button-color-solid) calc(l * 0.65) c h);
+    /* The jelly's own gloss is its light: no sheen under the pointer, and a faint press light. */
+    --button-sheen: 0%;
+    --button-light-peak: calc(100% - var(--button-lit) * 6.2);
+    --button-press-light: color-mix(in oklch, currentColor 7%, transparent);
     /* Large diffuse drop shadow that fades into nothing — never concentrates
      * into a visible line below the button, even on bright colors. */
     box-shadow:
       inset 0 1px 0 0 color-mix(in oklch, var(--vds-color-white, #fff), transparent 45%),
       inset 0 -1px 0 0 color-mix(in oklch, var(--vds-color-black, #000), transparent 65%),
       0 4px 12px -3px color-mix(in oklch, var(--button-color-solid), transparent 78%);
+    /* A gradient cannot fade into another, so the jelly keeps one gradient and
+       is lit or dimmed as a whole. It rides on the same springs as a press. */
     transition:
-      background        var(--button-transition-duration) var(--button-transition-easing),
       border-color      var(--button-transition-duration) var(--button-transition-easing),
-      color             var(--button-transition-duration) var(--button-transition-easing),
-      box-shadow        var(--button-transition-duration) var(--button-transition-easing),
-      translate         var(--button-transition-duration) var(--button-transition-easing),
-      var(--button-press-transition);
+      filter            var(--vds-duration-normal, 200ms) var(--vds-ease-out, ease-out),
+      box-shadow        var(--vds-duration-normal, 200ms) var(--vds-ease-out, ease-out),
+      translate         var(--vds-spring-press-duration, 340ms) var(--vds-spring-press, ease-out);
   }
 
   .vds-button[data-variant="solid"][data-effect="candy"]:hover:not(:disabled):not([aria-disabled="true"]) {
-    background: linear-gradient(
-      180deg,
-      oklch(from var(--button-color-solid) calc(l + 0.18) c h) 0%,
-      oklch(from var(--button-color-solid) calc(l + 0.03) c h) 50%,
-      oklch(from var(--button-color-solid) calc(l * 0.85) c h) 100%
-    );
+    /* It lifts and its gloss sharpens; the body is not lightened, so the label keeps its contrast. */
     translate: 0 -1px;
     box-shadow:
-      inset 0 1px 0 0 color-mix(in oklch, var(--vds-color-white, #fff), transparent 35%),
+      inset 0 1px 0 0 color-mix(in oklch, var(--vds-color-white, #fff), transparent 20%),
+      inset 0 5px 6px -5px color-mix(in oklch, var(--vds-color-white, #fff), transparent 50%),
       inset 0 -1px 0 0 color-mix(in oklch, var(--vds-color-black, #000), transparent 65%),
       0 8px 20px -4px color-mix(in oklch, var(--button-color-solid), transparent 72%);
   }
 
-  .vds-button[data-variant="solid"][data-effect="candy"]:active:not(:disabled):not([aria-disabled="true"]) {
-    background: linear-gradient(
-      180deg,
-      oklch(from var(--button-color-solid) calc(l * 0.88) c h) 0%,
-      oklch(from var(--button-color-solid) calc(l * 0.82) c h) 100%
-    );
+  .vds-button[data-variant="solid"][data-effect="candy"]:is(:active, [data-pressed]):not(:disabled):not([aria-disabled="true"]) {
+    filter: brightness(0.9);
     translate: 0 1px;
+    transition-duration: var(--button-transition-duration), var(--vds-duration-fast, 100ms), var(--vds-duration-fast, 100ms), var(--vds-spring-quick-duration, 190ms);
+    transition-timing-function: var(--button-transition-easing), var(--vds-ease-out, ease-out), var(--vds-ease-out, ease-out), var(--vds-spring-quick, ease-out);
     /* Pressed-in: darker inner top + tiny diffuse halo (no concentrated line). */
     box-shadow:
       inset 0 2px 3px 0 color-mix(in oklch, var(--vds-color-black, #000), transparent 72%),
@@ -237,17 +258,33 @@
    * by the filled bg.
    * Usage: <Button variant="outline" effect="outline-glow">
    */
-    .vds-button[data-variant="outline"][data-effect="outline-glow"]:hover:not(:disabled):not([aria-disabled="true"]) {
+  .vds-button[data-variant="outline"][data-effect="outline-glow"] {
+    --button-shadow-duration: var(--vds-duration-slow, 300ms);
+  }
+  .vds-button[data-variant="outline"][data-effect="outline-glow"]:hover:not(:disabled):not([aria-disabled="true"]) {
     --button-border-hover: var(--button-color-solid-hover);
     box-shadow:
-      0 0 8px 0 color-mix(in oklch, var(--button-color-solid), transparent 50%),
-      0 0 20px 0 color-mix(in oklch, var(--button-color-solid), transparent 75%),
-      inset 0 0 8px 0 color-mix(in oklch, var(--button-color-solid), transparent 85%);
+      0 0 0 3px color-mix(in oklch, var(--button-color-solid), transparent 82%),
+      0 0 16px 0 color-mix(in oklch, var(--button-color-solid), transparent 62%),
+      inset 0 0 10px 0 color-mix(in oklch, var(--button-color-solid), transparent 86%);
+  }
+  .vds-button[data-variant="outline"][data-effect="outline-glow"]:is(:active, [data-pressed]):not(:disabled):not([aria-disabled="true"]) {
+    --button-shadow-duration: var(--vds-duration-fast, 100ms);
+    box-shadow:
+      0 0 0 2px color-mix(in oklch, var(--button-color-solid), transparent 70%),
+      0 0 8px 0 color-mix(in oklch, var(--button-color-solid), transparent 70%),
+      inset 0 0 12px 0 color-mix(in oklch, var(--button-color-solid), transparent 78%);
   }
 
+  /* Without motion nothing travels: the sheen stays away, raised and candy keep their place. */
   @media (prefers-reduced-motion: reduce) {
-    .vds-button[data-variant="solid"][data-effect="shine"]:hover::before {
-      transition: none;
-    }
+    .vds-button[data-variant="solid"][data-effect="shine"]::before { display: none; }
+    .vds-button[data-variant="solid"]:is([data-effect="raised"], [data-effect="candy"]) { transition-duration: 0s; }
+    .vds-button[data-variant="solid"][data-effect="candy"]:is(:hover, :active, [data-pressed]) { translate: none; }
+    .vds-button[data-variant="solid"][data-effect="raised"]:is(:hover, :active, [data-pressed]) { translate: 0 -2px; }
   }
+  [data-motion="none"] .vds-button[data-variant="solid"][data-effect="shine"]::before { display: none; }
+  [data-motion="none"] .vds-button[data-variant="solid"]:is([data-effect="raised"], [data-effect="candy"]) { transition-duration: 0s; }
+  [data-motion="none"] .vds-button[data-variant="solid"][data-effect="candy"]:is(:hover, :active, [data-pressed]) { translate: none; }
+  [data-motion="none"] .vds-button[data-variant="solid"][data-effect="raised"]:is(:hover, :active, [data-pressed]) { translate: 0 -2px; }
 }

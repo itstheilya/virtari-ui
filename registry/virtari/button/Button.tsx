@@ -1,10 +1,16 @@
-import { cn, controlText, useComposedRefs, useLiquidPress } from "../../lib/utils";
+import { LiquidSwap, useLiquidEnter } from "../../lib/utils/liquidSwap";
+import { cn } from "../../lib/utils/cn";
+import { controlText } from "../../lib/utils/controlText";
+import { liquidSettle } from "../../lib/utils/liquidMotion";
+import { useComposedRefs } from "../../lib/utils/useComposedRefs";
+import { useLiquidPress } from "../../lib/utils/useLiquidPress";
 import {
   Children,
   cloneElement,
   forwardRef,
   isValidElement,
   useContext,
+  useEffect,
   useRef,
   type ReactNode,
 } from "react";
@@ -73,6 +79,25 @@ export interface ButtonProps
   effect?: ButtonEffect;
   /** Attention animation (requires animations CSS import) */
   animation?: ButtonAnimation;
+  /**
+   * `"success"` swells the button once and draws a check in its leading icon
+   * slot (in place of the icon of an icon-only button). The check is
+   * decoration: say what succeeded in the label or `aria-label`. Clear it
+   * yourself when the moment has passed.
+   */
+  status?: "success";
+}
+
+const check = (
+  <svg key="vds-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" focusable="false">
+    <path className="vds-button-check" pathLength={1} d="M4.5 12.75l6 6 9-13.5" />
+  </svg>
+);
+
+/** The label as one string when it is nothing but text, so a change can be spelled out. */
+function plainText(node: ReactNode): string | null {
+  const parts = Children.toArray(node);
+  return parts.length > 0 && parts.every((part) => typeof part === "string" || typeof part === "number") ? parts.join("") : null;
 }
 
 function hasReadableText(node: ReactNode, namedOpaqueIcon = false): boolean {
@@ -103,6 +128,7 @@ export const Button = forwardRef<HTMLButtonElement, ButtonProps>(function Button
   iconOnly: iconOnlyProp,
   effect,
   animation,
+  status,
   disabled: disabledProp,
   className,
   children,
@@ -118,11 +144,14 @@ export const Button = forwardRef<HTMLButtonElement, ButtonProps>(function Button
   const isDisabled = disabled || loading;
 
   // Raised, candy and the attention animations already use `translate`; an
-  // attached group is pulled as one body by ButtonGroup.
+  // attached group moves as one body, driven by ButtonGroup.
   const localRef = useRef<HTMLButtonElement>(null);
   const composedRef = useComposedRefs(forwardedRef, localRef);
   const pull = variant !== "link" && effect !== "raised" && effect !== "candy" && !animation && !group?.attached;
-  useLiquidPress(localRef, { pull });
+  const success = status === "success";
+  const wins = useRef({ count: 0, was: success });
+  if (wins.current.was !== success) wins.current = { count: wins.current.count + Number(success), was: success };
+  useLiquidPress(localRef, { pull, body: !group?.attached, content: ":scope > .vds-button-content", fit: true, pulse: wins.current.count });
 
   // Backward compat: variant="destructive" -> color="danger" + variant="solid".
   const resolvedColor = variant === "destructive" ? "danger" : color;
@@ -138,22 +167,45 @@ export const Button = forwardRef<HTMLButtonElement, ButtonProps>(function Button
     Number(hasBareVisualChild);
   const iconOnly = iconOnlyProp ?? (visualSlotCount === 1 && !hasTextContent);
 
+  // The check takes the leading icon's place; alone in an icon-only button it takes the icon's.
+  const checkAsLabel = success && iconOnly && hasBareVisualChild;
+  const start = success && !checkAsLabel ? check : leftSection;
+  const label = checkAsLabel ? check : contentChildren;
+  const text = plainText(label);
+  const startRef = useRef<HTMLSpanElement>(null);
+  const labelRef = useRef<HTMLSpanElement>(null);
+  const endRef = useRef<HTMLSpanElement>(null);
+  // An icon that becomes another comes in out of a soft blur; text is spelled out by LiquidSwap.
+  useLiquidEnter(startRef, start);
+  useLiquidEnter(labelRef, text === null && Children.count(label) === 1 ? label : null);
+  useLiquidEnter(endRef, rightSection);
+
+  // A toggle that has just been chosen settles into place.
+  const chosen = props["aria-pressed"] === true || props["aria-pressed"] === "true";
+  const wasChosen = useRef(chosen);
+  useEffect(() => {
+    if (chosen && !wasChosen.current) liquidSettle(localRef.current?.querySelector<HTMLElement>(":scope > .vds-button-content") ?? null);
+    wasChosen.current = chosen;
+  }, [chosen]);
+
   const buttonContent = (
     <>
-      <span className="vds-button-light" aria-hidden="true" />
+      <span className="vds-button-light" aria-hidden="true"><span className="vds-button-sheen" /></span>
       <span className="vds-button-content">
-        {leftSection && (
-          <span className="vds-button-section" data-position="start">
-            {leftSection}
+        {start && (
+          <span ref={startRef} className="vds-button-section" data-position="start">
+            {start}
           </span>
         )}
-        {contentChildren != null ? (
-          <span className="vds-button-label">
-            {controlText(contentChildren)}
+        {label != null ? (
+          <span ref={labelRef} className="vds-button-label">
+            {text !== null
+              ? text.trim() && <span className="vds-control-text"><LiquidSwap>{text}</LiquidSwap></span>
+              : controlText(label)}
           </span>
         ) : null}
         {rightSection && (
-          <span className="vds-button-section" data-position="end">
+          <span ref={endRef} className="vds-button-section" data-position="end">
             {rightSection}
           </span>
         )}
@@ -175,6 +227,7 @@ export const Button = forwardRef<HTMLButtonElement, ButtonProps>(function Button
           data-effect={effect || undefined}
           data-animation={animation || undefined}
           data-icon-only={iconOnly || undefined}
+          data-status={status}
           aria-busy={loading || undefined}
           aria-disabled={isDisabled || undefined}
           aria-label={loading && !hasTextContent ? loadingText : undefined}
@@ -202,6 +255,7 @@ export const Button = forwardRef<HTMLButtonElement, ButtonProps>(function Button
           data-effect={effect || undefined}
           data-animation={animation || undefined}
           data-icon-only={iconOnly || undefined}
+          data-status={status}
           disabled={isDisabled}
           aria-busy={loading || undefined}
           aria-disabled={isDisabled || undefined}

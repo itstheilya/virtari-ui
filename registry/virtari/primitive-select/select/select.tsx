@@ -14,6 +14,7 @@ import * as PopperPrimitive from '../popper';
 import { createPopperScope } from '../popper';
 import { Portal as PortalPrimitive } from '../portal';
 import { Primitive } from '../primitive';
+import { controlName } from '../control-name';
 import { createSlot } from '../slot';
 import { useCallbackRef } from '../use-callback-ref';
 import { useControllableState } from '../use-controllable-state';
@@ -78,32 +79,6 @@ type SelectNativeOptionsContextValue = {
 const [SelectNativeOptionsProvider, useSelectNativeOptionsContext] =
   createSelectContext<SelectNativeOptionsContextValue>(SELECT_NAME);
 
-interface ControlledClearableSelectProps {
-  value: string | undefined;
-  defaultValue?: never;
-  onValueChange: (value: string | undefined) => void;
-}
-
-interface ControlledUnclearableSelectProps {
-  value: string;
-  defaultValue?: never;
-  onValueChange: (value: string) => void;
-}
-
-interface UncontrolledSelectProps {
-  value?: never;
-  defaultValue?: string;
-  onValueChange?: {
-    (value: string): void;
-    (value: string | undefined): void;
-  };
-}
-
-type SelectControlProps =
-  | ControlledClearableSelectProps
-  | ControlledUnclearableSelectProps
-  | UncontrolledSelectProps;
-
 interface SelectSharedProps {
   children?: React.ReactNode;
   open?: boolean;
@@ -116,11 +91,6 @@ interface SelectSharedProps {
   required?: boolean;
   form?: string;
 }
-
-// The loose type is retained for compatibility with existing consumers.
-// Consider using in the next major version (along with some testing to be sure
-// it works as expected and doesn't cause problems)
-type _FutureSelectProps = SelectSharedProps & SelectControlProps;
 
 type SelectProps = SelectSharedProps & {
   value?: string;
@@ -863,6 +833,7 @@ const SelectContentImpl = React.forwardRef<
               <SelectPosition
                 role="listbox"
                 id={context.contentId}
+                {...controlName(context.trigger)}
                 data-state={context.open ? 'open' : 'closed'}
                 dir={context.dir}
                 onContextMenu={(event) => event.preventDefault()}

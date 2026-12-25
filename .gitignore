@@ -42,3 +42,11 @@ service-account*.json
 packages/*/dist
 apps/mcp/dist
 apps/docs/dist-lab
+
+# Copies of ai/skills that packing and older builds make. ai/skills is the
+# one copy in git; the CLI package and the documentation build read it.
+packages/cli/skills
+apps/docs/public/ai/skills
+apps/docs/public/ai/catalog.json
+apps/docs/public/ai/sources.json
+ai/sources.json

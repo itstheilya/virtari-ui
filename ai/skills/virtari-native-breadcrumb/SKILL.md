@@ -18,7 +18,7 @@ React Native package of Virtari Native (snapshot 0.1.0). It mirrors the web pack
 ## Integration rules
 
 - Give items with label and href, and onNavigate={router.push}. An item can have its own onPress instead. The last item is the current page.
-- Set maxItems on phones. 3 keeps the first step, a menu and the current page. itemsBeforeCollapse and itemsAfterCollapse choose what stays.
+- Set maxItems. 3 keeps the first step, a menu and the current page, which fits a phone. maxItems="auto" decides from the trail's own width: 3 under 480 points, 5 under 840, everything above, so the same screen works on a phone, in a split view and on a tablet. itemsBeforeCollapse and itemsAfterCollapse choose what stays.
 - Compose BreadcrumbList, BreadcrumbItem, BreadcrumbLink, BreadcrumbSeparator and BreadcrumbPage when items are not enough.
 - Translate currentLabel, ellipsisLabel and accessibilityLabel.
 
@@ -31,3 +31,11 @@ React Native package of Virtari Native (snapshot 0.1.0). It mirrors the web pack
 - An item without href and onPress is plain text, and disabled in the menu.
 
 Related package IDs: `native-header`, `native-nav`, `native-tree-view`, `native-dropdown-menu`. Discover their focused skills from the catalog; do not load all packages at once.
+
+## Always
+
+- Every color, space, size, radius, type size, shadow and spring comes from the theme (`useTheme()`). Never write a literal value.
+- Every pressable is the Virtari `Pressable`, with a role, a name and a state.
+- Lay out with `start` and `end`, never `left` and `right`. Nothing may overlap or clip in right-to-left, with large text, or in a glass surface mode.
+- Search the installed source before building: a component that exists is installed with `virtari add <item>`, not rebuilt.
+- Done means typecheck, tests and the native rule check pass. The full rules and conventions are kept once, in the `virtari-react-native` skill, which is installed next to this one; [design contracts](references/design.md) links to them.

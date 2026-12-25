@@ -1,5 +1,5 @@
 import { act, fireEvent, render, screen } from "@virtari-packages/native-test";
-import { Pressable, StyleSheet, Text } from "react-native";
+import { Dimensions, Pressable, StyleSheet, Text } from "react-native";
 import Animated from "react-native-reanimated";
 import { Header, HeaderBottom, HeaderCenter, HeaderEnd, HeaderLargeTitle, HeaderMain, HeaderStart, HeaderTitle, useHeaderScroll } from "../src";
 
@@ -39,4 +39,22 @@ test("the page is padded by the height of all rows", async () => {
   await fireEvent(screen.getByTestId("main"), "layout", size(56));
   await fireEvent(screen.getByTestId("bottom"), "layout", size(48));
   expect(StyleSheet.flatten(screen.getByTestId("page").props.contentContainerStyle)).toMatchObject({ paddingTop: 114 });
+});
+
+test("in a low window the bar is lower, and it keeps clear of a notch at the side", async () => {
+  const insets = jest.spyOn(jest.requireMock<typeof import("react-native-safe-area-context")>("react-native-safe-area-context"), "useSafeAreaInsets");
+  const height = (id: string) => StyleSheet.flatten(screen.getByTestId(id).props.style).minHeight;
+  const bars = () => <Header><HeaderMain testID="main"><Text>Back</Text></HeaderMain><HeaderBottom testID="set" height="lg"><Text>Filters</Text></HeaderBottom></Header>;
+  insets.mockReturnValue({ top: 0, bottom: 0, left: 0, right: 0 });
+  const view = await render(bars());
+  expect(height("main")).toBe(56);
+  const before = Dimensions.get("window");
+  insets.mockReturnValue({ top: 0, bottom: 21, left: 47, right: 47 });
+  await act(async () => Dimensions.set({ window: { ...before, width: 844, height: 390 } }));
+  await view.rerender(bars());
+  expect(height("main")).toBe(48);
+  expect(height("set")).toBe(64);
+  expect(StyleSheet.flatten(screen.getByTestId("main").parent!.parent!.parent!.props.style)).toMatchObject({ paddingLeft: 47, paddingRight: 47 });
+  await act(async () => Dimensions.set({ window: before }));
+  insets.mockRestore();
 });

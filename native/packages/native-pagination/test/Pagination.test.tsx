@@ -54,3 +54,16 @@ test("the page window keeps its size and marks what it leaves out", () => {
   expect(computePageRange(19, 20, 3)).toEqual([0, "ellipsis-l", 16, 17, 18, 19]);
   expect(computePageRange(0, 0, 3)).toEqual([]);
 });
+
+test("it shows more page numbers when its own width has room, and a set count is kept", async () => {
+  const names = () => screen.getAllByRole("button", { name: /^Page / }).map((node) => node.props.accessibilityLabel);
+  const widen = (width: number) => fireEvent(screen.getByLabelText("Pagination"), "layout", { nativeEvent: { layout: { x: 0, y: 0, width, height: 90 } } });
+  const view = await render(<Example page={10} total={400} />);
+  expect(names()).toEqual(["Page 1", "Page 10", "Page 11", "Page 12", "Page 40"]);
+  await widen(320);
+  expect(names()).toHaveLength(5);
+  await widen(700);
+  expect(names()).toEqual(["Page 1", "Page 8", "Page 9", "Page 10", "Page 11", "Page 12", "Page 13", "Page 14", "Page 40"]);
+  await view.rerender(<Example page={10} total={400} siblingCount={3} />);
+  expect(names()).toHaveLength(5);
+});

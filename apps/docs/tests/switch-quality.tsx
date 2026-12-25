@@ -3,6 +3,7 @@ import { createRoot } from 'react-dom/client';
 import { flushSync } from 'react-dom';
 import '@virtari-packages/core';
 import '@virtari-packages/tokens';
+import './surfaces.css';
 import { Switch } from '@virtari-packages/react-switch';
 import '@virtari-packages/react-switch/styles';
 import { Label } from '@virtari-packages/react-label';
@@ -58,6 +59,10 @@ function App() {
     button('disabled').click(); await pause(); check('disabled switch stays unchanged', !checked('disabled'));
     const required = document.getElementById('required-form') as HTMLFormElement;
     check('required switch participates in validation', !required.checkValidity());
+    required.reportValidity(); await pause();
+    check('failed native validation focuses the visible switch', document.activeElement === button('required'));
+    required.querySelector<HTMLInputElement>('input')!.click(); await pause();
+    check('hidden input never changes on its own', !checked('required') && !new FormData(required).has('required-setting'));
     button('required').click(); await pause(); check('checked required switch is valid', required.checkValidity());
     const canvas = document.createElement('canvas'); canvas.width = canvas.height = 1;
     const ctx = canvas.getContext('2d', { willReadFrequently: true })!;

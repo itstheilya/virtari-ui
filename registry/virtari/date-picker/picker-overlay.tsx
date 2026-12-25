@@ -1,4 +1,4 @@
-import { cn } from "../../lib/utils";
+import { cn } from "../../lib/utils/cn";
 import { useCallback, useRef, useSyncExternalStore, type ReactNode } from "react";
 import { Button, type ButtonSize } from "../button";
 import {
@@ -100,6 +100,31 @@ export function useFocusReturn(getTarget: () => HTMLElement | null | undefined) 
   };
 }
 
+/**
+ * Moves focus into an opened picker popover: the calendar's day, or the
+ * selected value of the first time wheel. The calendar also focuses its day
+ * while it mounts, but that is before the popover owns focus, so a dialog
+ * around the picker pulls focus back to the field.
+ */
+export function focusPickerOnOpen(event: Event) {
+  event.preventDefault();
+  const content = event.currentTarget as HTMLElement | null;
+  (
+    content?.querySelector<HTMLElement>('.vds-calendar-months [tabindex="0"]') ??
+    content?.querySelector<HTMLElement>('[role="option"][tabindex="0"]')
+  )?.focus({ preventScroll: true });
+}
+
+/**
+ * Focuses the sheet itself instead of its first field, which would raise the
+ * phone keyboard. Focus still has to enter the modal sheet, or Tab and screen
+ * readers stay on the page behind it.
+ */
+function focusSurfaceOnOpen(event: Event) {
+  event.preventDefault();
+  (event.currentTarget as HTMLElement | null)?.focus({ preventScroll: true });
+}
+
 interface PickerActionBarProps {
   onApply: () => void;
   onCancel: () => void;
@@ -189,7 +214,7 @@ export function MobilePickerSurface({
           responsive
           backdrop="blur"
           className={cn("vds-picker-mobile-surface", "vds-picker-mobile-dialog", className)}
-          onOpenAutoFocus={(event: Event) => event.preventDefault()}
+          onOpenAutoFocus={focusSurfaceOnOpen}
         dir={dir}
         onCloseAutoFocus={onCloseAutoFocus}
         >
@@ -241,7 +266,7 @@ export function MobilePickerSurface({
     >
       <DrawerContent
         className={cn("vds-picker-mobile-surface", "vds-picker-mobile-drawer", className)}
-        onOpenAutoFocus={(event: Event) => event.preventDefault()}
+        onOpenAutoFocus={focusSurfaceOnOpen}
         dir={dir}
         onCloseAutoFocus={onCloseAutoFocus}
       >

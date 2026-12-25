@@ -1,4 +1,4 @@
-import { cn } from "../../lib/utils";
+import { cn } from "../../lib/utils/cn";
 import type { Ref } from "react";
 
 export type SpinnerVariant = "ring" | "segments" | "dots" | "bars" | "ripple" | "orbit";

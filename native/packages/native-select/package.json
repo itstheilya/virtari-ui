@@ -39,11 +39,11 @@
     "registry": "https://npm.pkg.github.com"
   },
   "dependencies": {
-    "@virtari-packages/native-button": "workspace:*",
     "@virtari-packages/native-core": "workspace:*",
     "@virtari-packages/native-dropdown-menu": "workspace:*",
     "@virtari-packages/native-icons": "workspace:*",
     "@virtari-packages/native-primitives": "workspace:*",
+    "@virtari-packages/native-sheet": "workspace:*",
     "@virtari-packages/native-utils": "workspace:*"
   },
   "peerDependencies": {
@@ -51,8 +51,6 @@
     "react": ">=19.0.0",
     "react-native": ">=0.88.0",
     "react-native-gesture-handler": "^3.3.0",
-    "react-native-reanimated": "^4.7.0",
-    "react-native-safe-area-context": "^5.11.0",
-    "react-native-worklets": ">=0.13.0"
+    "react-native-reanimated": "^4.7.0"
   }
 }

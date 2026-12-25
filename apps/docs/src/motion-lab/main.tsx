@@ -1,9 +1,10 @@
 import { Suspense, lazy, useEffect, useState } from "react";
 import { createRoot } from "react-dom/client";
 import "../styles/global.css";
+import "@virtari-packages/react-shaders/styles";
 import "./lab.css";
 import { SegmentedControl, SegmentedControlItem } from "@virtari-packages/react-segmented-control";
-import { enableLiquidGlass } from "@virtari-packages/utils";
+import { enableLiquidGlass } from "@virtari-packages/surface-liquid-glass/effect";
 import { MotionLab } from "./MotionLab";
 
 /* The docs carry every icon and editor, so they load only when opened. */

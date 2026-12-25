@@ -1,13 +1,14 @@
-import { useEffect, useId, useMemo, useRef, type ReactNode, type Ref } from "react";
-import { AccessibilityInfo, Platform, View, type StyleProp, type ViewProps, type ViewStyle } from "react-native";
+import { useEffect, useId, useMemo, useRef, useState, type ReactNode, type Ref } from "react";
+import { AccessibilityInfo, Platform, View, type LayoutChangeEvent, type StyleProp, type ViewProps, type ViewStyle } from "react-native";
 import IconAlertCircle from "@tabler/icons-react-native/IconAlertCircle";
 import { ContentStyleContext, FieldContext, controlText, readableText, useField, useTheme, type FieldState } from "../../lib/core";
 import { Icon } from "../icons";
 import { Label, LabelScope, type LabelProps } from "../label";
 import { Collapse } from "../../lib/primitives";
-import type { ViewRef } from "../../lib/utils";
+import { composeHandlers, mergeRefs, type ViewRef } from "../../lib/utils";
+import { FormScopePlaceProvider, useFormScopePlace } from "./formScope";
 import { useTextStart } from "./textStart";
-import { fieldTokens, type FieldMetaAlign, type FieldMetaLayout } from "./Fieldset.tokens";
+import { FIELD_LAYOUT, fieldTokens, type FieldLabelPlacement, type FieldMetaAlign, type FieldMetaLayout } from "./Fieldset.tokens";
 
 export function hasFieldContent(value: ReactNode | undefined): boolean {
   if (Array.isArray(value)) return value.some(hasFieldContent);
@@ -113,6 +114,8 @@ export interface FieldProps extends Omit<ViewProps, "children" | "ref"> {
   errorAlign?: FieldMetaAlign;
   counterAlign?: FieldMetaAlign;
   labelProps?: Omit<LabelProps, "children">;
+  /** `side` puts the label beside the control; `auto` does so only while the field itself is wide enough. Default `top`. */
+  labelPlacement?: FieldLabelPlacement;
   controlStyle?: StyleProp<ViewStyle>;
   ref?: Ref<ViewRef>;
 }
@@ -123,7 +126,7 @@ export interface FieldProps extends Omit<ViewProps, "children" | "ref"> {
  */
 export function Field({
   children, label, description, error, counter, afterControl, invalid, required = false, disabled, readOnly, requiredLabel = "required",
-  metaLayout = "stacked", descriptionAlign = "start", errorAlign = "start", counterAlign = "end", labelProps, controlStyle, style, ref, ...props
+  metaLayout = "stacked", descriptionAlign = "start", errorAlign = "start", counterAlign = "end", labelProps, labelPlacement = "top", controlStyle, style, onLayout, ref, ...props
 }: FieldProps) {
   const theme = useTheme();
   const tokens = fieldTokens(theme);
@@ -147,6 +150,13 @@ export function Field({
     readOnly: isReadOnly,
   }), [labelId, labelWords, hint, isInvalid, required, isDisabled, isReadOnly]);
 
+  const root = useRef<ViewRef>(null);
+  const place = useFormScopePlace(() => root.current, isInvalid, [labelWords, failed ? readableText(error) : ""].filter(Boolean).join(". "));
+  // Measured only when asked, and never by the window: a field may sit in a narrow column of a wide screen.
+  const [wide, setWide] = useState(false);
+  const beside = hasFieldContent(label) && (labelPlacement === "side" || (labelPlacement === "auto" && wide));
+  const measure = labelPlacement === "auto" ? (event: LayoutChangeEvent) => setWide(event.nativeEvent.layout.width >= FIELD_LAYOUT.side) : undefined;
+
   const items = {
     description: hasFieldContent(description) ? { kind: "description" as const, align: descriptionAlign, content: description } : null,
     counter: hasFieldContent(counter) ? { kind: "counter" as const, align: counterAlign, content: counter } : null,
@@ -158,18 +168,25 @@ export function Field({
     ? [present([items.description, items.error, items.counter])]
     : [present([items.description, items.counter]), [items.error]].filter((row) => row.length);
 
+  // One tree for both shapes, so what was typed survives a rotation that moves the label.
   return (
     <LabelScope>
-      <View {...props} ref={ref} style={style}>
+      <View {...props} ref={mergeRefs(root, ref)} onLayout={composeHandlers(onLayout, measure)} style={[beside ? { flexDirection: "row", alignItems: "flex-start", gap: tokens.sideGap } : null, style]}>
         {hasFieldContent(label) ? (
-          <Label nativeID={labelId} required={required} disabled={isDisabled} invalid={isInvalid} {...labelProps} style={[{ marginBottom: tokens.labelGap }, labelProps?.style]}>{label}</Label>
+          <View style={beside ? { width: FIELD_LAYOUT.label, maxWidth: FIELD_LAYOUT.labelMax, minHeight: tokens.sideLabelHeight, justifyContent: "center" } : { marginBottom: tokens.labelGap }}>
+            <Label nativeID={labelId} required={required} disabled={isDisabled} invalid={isInvalid} {...labelProps}>{label}</Label>
+          </View>
         ) : null}
-        <FieldContext.Provider value={field}>
-          <View style={controlStyle}>{children}</View>
-        </FieldContext.Provider>
-        {hasFieldContent(afterControl) ? <View style={{ marginTop: tokens.metaGap }}>{afterControl}</View> : null}
-        <View style={isDisabled ? { opacity: theme.opacity.disabled } : null}>
-          {rows.map((row, index) => <MetaRow key={index} items={row} first={index === 0} />)}
+        <View style={beside ? { flex: 1, minWidth: 0 } : null}>
+          <FormScopePlaceProvider value={place}>
+            <FieldContext.Provider value={field}>
+              <View style={controlStyle}>{children}</View>
+            </FieldContext.Provider>
+          </FormScopePlaceProvider>
+          {hasFieldContent(afterControl) ? <View style={{ marginTop: tokens.metaGap }}>{afterControl}</View> : null}
+          <View style={isDisabled ? { opacity: theme.opacity.disabled } : null}>
+            {rows.map((row, index) => <MetaRow key={index} items={row} first={index === 0} />)}
+          </View>
         </View>
       </View>
     </LabelScope>

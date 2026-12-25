@@ -29,9 +29,11 @@ import {
   useEffect,
   useId,
   useMemo,
+  useRef,
   useState,
   useSyncExternalStore,
   type CSSProperties,
+  type KeyboardEvent,
   type Ref,
 } from "react";
 import { languages as allLanguages, type LanguageEntry } from "./generated/languages";
@@ -351,6 +353,31 @@ export function LanguagePicker({
     setDrawerOpen(false);
   }, [commitValue, drawerDraftValue]);
 
+  const drawerTriggerRef = useRef<HTMLButtonElement>(null);
+  const drawerListRef = useRef<HTMLDivElement>(null);
+  // One option is in the tab order; arrow keys reach the others.
+  const drawerTabStop = filteredDrawerItems.some((item) => item.value === drawerDraftValue)
+    ? drawerDraftValue
+    : filteredDrawerItems[0]?.value;
+
+  const handleDrawerListKeyDown = useCallback((event: KeyboardEvent<HTMLElement>) => {
+    const options = Array.from(
+      drawerListRef.current?.querySelectorAll<HTMLElement>('[role="option"]') ?? [],
+    );
+    if (options.length === 0) return;
+    const current = options.indexOf(document.activeElement as HTMLElement);
+    const fromSearch = current === -1;
+    let next: number;
+    if (event.key === "ArrowDown") next = fromSearch ? options.findIndex((o) => o.tabIndex === 0) : current + 1;
+    else if (fromSearch) return;
+    else if (event.key === "ArrowUp") next = current - 1;
+    else if (event.key === "Home") next = 0;
+    else if (event.key === "End") next = options.length - 1;
+    else return;
+    event.preventDefault();
+    options[Math.min(Math.max(next, 0), options.length - 1)]?.focus();
+  }, []);
+
   const drawerDirectionIsVertical =
     drawerDirection === "bottom" || drawerDirection === "top";
 
@@ -390,6 +417,7 @@ export function LanguagePicker({
           aria-controls={drawerOpen ? drawerListId : undefined}
           aria-invalid={invalid || undefined}
           disabled={disabled}
+          ref={drawerTriggerRef}
           onClick={() => handleDrawerOpenChange(true)}
         >
           <span className="vds-combobox-trigger-value">
@@ -423,9 +451,14 @@ export function LanguagePicker({
           <DrawerContent
             className="vds-language-picker-drawer-content"
             style={pickerCssVars}
+            // The trigger is not a DrawerTrigger, so the drawer cannot return focus itself.
+            onCloseAutoFocus={(event) => {
+              event.preventDefault();
+              drawerTriggerRef.current?.focus();
+            }}
           >
             <DrawerHeader variant="bordered" className="vds-language-picker-drawer-header">
-              <DrawerTitle>{drawerTitle ?? "Select language"}</DrawerTitle>
+              <DrawerTitle>{drawerTitle ?? drawerTitleFor(ui)}</DrawerTitle>
               {drawerDescription ? (
                 <DrawerDescription>{drawerDescription}</DrawerDescription>
               ) : null}
@@ -451,13 +484,16 @@ export function LanguagePicker({
                   placeholder={searchPlaceholderFor(ui)}
                   value={drawerQuery}
                   onChange={(event) => setDrawerQuery(event.target.value)}
+                  onKeyDown={handleDrawerListKeyDown}
                 />
               </div>
             </DrawerHeader>
             <DrawerBody className="vds-language-picker-drawer-body">
               <div
                 id={drawerListId}
+                ref={drawerListRef}
                 role="listbox"
+                onKeyDown={handleDrawerListKeyDown}
                 aria-label={languageLabelFor(ui)}
                 className="vds-language-picker-drawer-options"
               >
@@ -473,6 +509,7 @@ export function LanguagePicker({
                         type="button"
                         role="option"
                         aria-selected={selected}
+                        tabIndex={item.value === drawerTabStop ? 0 : -1}
                         className="vds-language-picker-drawer-option"
                         onClick={() => setDrawerDraftValue(item.value)}
                       >
@@ -498,7 +535,7 @@ export function LanguagePicker({
                 color="contrast"
                 onClick={handleDrawerCancel}
               >
-                {cancelLabel ?? "Cancel"}
+                {cancelLabel ?? cancelLabelFor(ui)}
               </Button>
               <Button
                 type="button"
@@ -506,7 +543,7 @@ export function LanguagePicker({
                 onClick={handleDrawerApply}
                 disabled={!drawerDraftValue}
               >
-                {applyLabel ?? "Apply"}
+                {applyLabel ?? applyLabelFor(ui)}
               </Button>
             </DrawerFooter>
           </DrawerContent>
@@ -606,6 +643,21 @@ function languageLabelFor(ui: UiLocale): string {
   if (ui === "fa") return "زبان";
   if (ui === "ar") return "اللغة";
   return "Language";
+}
+function drawerTitleFor(ui: UiLocale): string {
+  if (ui === "fa") return "انتخاب زبان";
+  if (ui === "ar") return "اختر اللغة";
+  return "Select language";
+}
+function cancelLabelFor(ui: UiLocale): string {
+  if (ui === "fa") return "انصراف";
+  if (ui === "ar") return "إلغاء";
+  return "Cancel";
+}
+function applyLabelFor(ui: UiLocale): string {
+  if (ui === "fa") return "اعمال";
+  if (ui === "ar") return "تطبيق";
+  return "Apply";
 }
 function placeholderFor(ui: "en" | "fa" | "ar"): string {
   if (ui === "fa") return "انتخاب زبان…";

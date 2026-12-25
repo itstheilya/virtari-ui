@@ -1,0 +1,18 @@
+{
+  "id": "native-surface-bordered",
+  "category": "foundation",
+  "description": "The bordered surface mode for Virtari Native: surfaces separate by a line.",
+  "guidance": [
+    "Pass the mode to the provider: <VirtariProvider surfaceStyle={bordered}>. ThemeScope takes it too, for one large region.",
+    "Canvas and every surface share one fill. Container borders are quiet, and a field carries a 3:1 border.",
+    "An app installs only the modes it uses. Tonal is part of native-tokens and needs no package."
+  ],
+  "pitfalls": [
+    "surfaceStyle takes the object, not the name. createTheme throws on a string.",
+    "A quiet container border is decorative, not a 3:1 boundary. Do not rely on it to mark an interactive area."
+  ],
+  "related": [
+    "native-core",
+    "native-tokens"
+  ]
+}

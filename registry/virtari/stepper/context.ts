@@ -7,6 +7,9 @@ export interface StepperContextValue {
   totalSteps: number;
   /** The step that was active before this one; the same one until it changes. */
   fromStep: number;
+  /** Spoken after the label of a complete and of a failed step. */
+  completeLabel: string;
+  errorLabel: string;
 }
 
 export const StepperContext = createContext<StepperContextValue>({
@@ -15,6 +18,8 @@ export const StepperContext = createContext<StepperContextValue>({
   size: "md",
   totalSteps: 0,
   fromStep: 0,
+  completeLabel: "Completed",
+  errorLabel: "Error",
 });
 
 export function useStepperContext() {

@@ -1,10 +1,11 @@
-import { cn } from "../../lib/utils";
+import { cn } from "../../lib/utils/cn";
 import {
   createContext,
   useCallback,
   useContext,
   useEffect,
   useMemo,
+  useRef,
   useState,
   type CSSProperties,
   type ElementType,
@@ -207,6 +208,12 @@ export function Sidebar({
    * Suppressed while focus is on an editable element — wire
    * `onShortcutBlocked` to show a toast explaining the suppression.
    */
+  /* Read through a ref so the listener is added once. Adding it again after
+     each toggle would move it behind the other sidebars on the page, and the
+     shortcut would then toggle a different sidebar each time. */
+  const shortcutHandlers = useRef({ toggle, onShortcut, onShortcutBlocked });
+  shortcutHandlers.current = { toggle, onShortcut, onShortcutBlocked };
+
   useEffect(() => {
     if (!shortcut || !collapsible) return;
     if (typeof document === "undefined") return;
@@ -219,19 +226,20 @@ export function Sidebar({
       if (e.altKey || e.shiftKey || e.repeat || e.defaultPrevented) return;
       if (e.code !== expected) return;
 
+      const handlers = shortcutHandlers.current;
       if (isEditableTarget(e.target)) {
-        onShortcutBlocked?.(e);
+        handlers.onShortcutBlocked?.(e);
         return;
       }
 
       e.preventDefault();
-      toggle();
-      onShortcut?.(e);
+      handlers.toggle();
+      handlers.onShortcut?.(e);
     };
 
     document.addEventListener("keydown", handleKeydown);
     return () => document.removeEventListener("keydown", handleKeydown);
-  }, [shortcut, shortcutKey, collapsible, toggle, onShortcut, onShortcutBlocked]);
+  }, [shortcut, shortcutKey, collapsible]);
 
   const ctxValue = useMemo<SidebarContextValue>(
     () => ({ collapsed, toggle, setCollapsed, collapsible, side }),

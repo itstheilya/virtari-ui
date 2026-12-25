@@ -49,13 +49,13 @@ From the example page (`Checkout`):
 ## Good to know
 
 - Compose Drawer, DrawerTrigger asChild and DrawerContent with DrawerHeader, DrawerTitle, DrawerDescription, DrawerBody and DrawerFooter. Bottom is the default. left and right swap sides in right-to-left.
-- A bottom or top drawer hugs its content. sizeMode full takes all the room and size sets a length, as points or as a share of the room up to 1. A bottom drawer is at most 640 wide and centered on tablets.
+- A bottom or top drawer hugs its content. sizeMode full takes all the room and size sets a length, as points or as a share of the room up to 1. A bottom or top drawer is at most 640 wide and centered in a wider window. A left or right drawer that names no size is a third of the window, between 288 and 448 points, and keeps its content clear of a notch on its side.
 - snapPoints lists the heights it can rest at, such as [0.5, 1] or [96, 1]. Values up to 1 are shares of the room on screen, larger ones are points. It opens at the last one unless defaultSnapPoint says otherwise. The footer stays in view at every height.
 - Dragging works anywhere on the drawer. In DrawerBody a pull first raises the drawer to its full height, then scrolls, and at the top of the content it lowers the drawer again.
 - The handle is drawn for you on top and bottom drawers. With several snap points it is a button that moves between them, for people who cannot drag. Translate handleLabel and closeLabel on DrawerContent.
 - offset floats the drawer away from the edges with all corners round.
 - dismissible false stops dragging, tapping outside and back from closing it. DrawerClose still works, so include one. modal false leaves the page behind usable, for a player or a map sheet.
-- When the keyboard opens the drawer moves above it and goes to its largest snap point.
+- When a docked keyboard opens the drawer moves above it and goes to its largest snap point. A floating keyboard on an iPad moves nothing.
 
 ## Limits and mistakes to avoid
 

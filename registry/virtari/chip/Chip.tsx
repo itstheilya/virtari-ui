@@ -1,4 +1,7 @@
-import { cn, controlText, useComposedRefs, useLiquidPress } from "../../lib/utils";
+import { cn } from "../../lib/utils/cn";
+import { controlText } from "../../lib/utils/controlText";
+import { useComposedRefs } from "../../lib/utils/useComposedRefs";
+import { useLiquidPress } from "../../lib/utils/useLiquidPress";
 import { cloneElement, createContext, isValidElement, useContext, useRef, type ReactNode, type Ref } from "react";
 import { Slot } from "../../lib/primitives/slot";
 
@@ -51,7 +54,7 @@ export function Chip({
   const pressable = interactive || (asChild && isValidElement(children) && children.type !== "span" && children.type !== "div");
   const localRef = useRef<HTMLSpanElement>(null);
   const composedRef = useComposedRefs(ref, localRef);
-  useLiquidPress(localRef, { disabled: disabled || !pressable });
+  useLiquidPress(localRef, { disabled: disabled || !pressable, body: true, ignore: ".vds-chip-remove" });
 
   return (
     <ChipDisabledContext.Provider value={disabled}>

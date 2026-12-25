@@ -7,6 +7,10 @@
   background: var(--vds-canvas-bg, var(--vds-color-bg));
   color: var(--vds-color-text);
 }
+/* Glass needs something behind it, so in liquid glass a quiet backdrop stays put while the page scrolls over it.
+   Its picture is set under "Backdrop" in site.css. */
+.docs-app[data-surface-style="liquid-glass"] { isolation: isolate; background: none; }
+.docs-app[data-surface-style="liquid-glass"]::before { content: ""; position: fixed; inset: 0; z-index: -1; }
 /* Inter for Latin; Vazirmatn picks up Persian and Arabic, which Inter does not cover. */
 :root { --vds-font-sans: "Inter", "Vazirmatn", ui-sans-serif, system-ui, sans-serif; }
 html { scroll-padding-block-start: 88px; }
@@ -54,17 +58,17 @@ html, body { margin: 0; background: var(--vds-canvas-bg, var(--vds-color-bg)); }
   transition: color var(--vds-transition-fast), padding var(--vds-transition-base);
 }
 .docs-tree a:hover, .docs-toc button:hover { color: var(--vds-color-text); }
-/* The current page is marked with a blade cut at the angle of the logo. */
-.docs-tree a[aria-current], .docs-toc button[aria-current] { color: var(--vds-color-text); font-weight: 600; padding-inline-start: 20px; }
+/* The current page is marked with a small upright pill. */
+.docs-tree a[aria-current], .docs-toc button[aria-current] { color: var(--vds-color-text); font-weight: 600; padding-inline-start: 16px; }
 .docs-tree a[aria-current]::before, .docs-toc button[aria-current]::before {
   content: "";
   position: absolute;
   inset-inline-start: 0;
-  inset-block-start: 9px;
-  inline-size: 12px;
-  block-size: 14px;
+  inset-block-start: 8px;
+  inline-size: 6px;
+  block-size: 16px;
+  border-radius: 3px;
   background: var(--vds-color-primary-solid);
-  clip-path: polygon(50% 0, 100% 0, 50% 100%, 0 100%);
 }
 
 .docs-main { min-inline-size: 0; padding-block: 40px 96px; max-inline-size: 880px; inline-size: 100%; justify-self: center; }
@@ -87,11 +91,16 @@ html, body { margin: 0; background: var(--vds-canvas-bg, var(--vds-color-bg)); }
 .docs-stage-body > :only-child { max-inline-size: 100%; }
 /* A component without a surface of its own stands on a card, so its text always has a ground. */
 .docs-stage-body { margin: 40px auto 0; inline-size: min(100% - 48px, 34rem); padding: 40px 24px; border-radius: var(--vds-radius-card); background: var(--vds-surface-bg); border: 1px solid var(--vds-surface-border); box-shadow: var(--vds-surface-shadow); backdrop-filter: var(--vds-surface-backdrop); }
+[data-surface-style="liquid-glass"] .docs-stage[data-floats] .docs-stage-body { background: none; border-color: transparent; box-shadow: none; backdrop-filter: none; }
 [data-surface-style="glass"] .docs-stage-body .vds-card { backdrop-filter: none; }
 .docs-stage-bar { display: flex; justify-content: center; padding: 24px; min-inline-size: 0; }
 
 .docs-content { display: flex; flex-direction: column; gap: 64px; margin-block-start: 64px; min-inline-size: 0; }
+/* A heading for assistive technology only, where the visible design has none. */
+.site-hidden-heading { position: absolute; inline-size: 1px; block-size: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 .docs-content > * { min-inline-size: 0; }
+/* While the page's chunk loads, keeps the pager and footer below the fold instead of showing them and then pushing them down. */
+.docs-content[data-loading] { min-block-size: 100dvh; }
 .docs-section-title { font-family: var(--site-display); font-stretch: 108%; font-weight: 620; font-size: 24px; line-height: 1.25; letter-spacing: -.012em; scroll-margin-block-start: 88px; }
 .docs-section-title:focus { outline: none; }
 .docs-section-description { max-inline-size: 68ch; }
@@ -103,9 +112,7 @@ html, body { margin: 0; background: var(--vds-canvas-bg, var(--vds-color-bg)); }
 .preview-code { border-block-start: 1px solid var(--vds-color-border-muted); }
 .preview-code .vds-code-block { border-radius: 0; border: 0; }
 .preview-code pre { max-block-size: 420px; overflow: auto; }
-:is([data-surface-style="glass"], [data-surface-style="liquid-glass"]) .preview-body {
-  --veil: color-mix(in oklch, var(--vds-canvas-bg) 76%, transparent); background: linear-gradient(var(--veil), var(--veil)), url("../assets/mesh/molten-sm.avif") center / cover;
-}
+/* Under the glass styles the preview body carries a backdrop: see "Backdrop" in site.css. */
 
 .docs-pager { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-block-start: 96px; padding-block-start: 32px; border-block-start: 1px solid var(--vds-color-border-muted); }
 .docs-pager a { display: flex; align-items: center; gap: 12px; color: var(--vds-color-text); font-family: var(--site-display); font-size: 20px; font-weight: 600; text-decoration: none; }
@@ -114,11 +121,14 @@ html, body { margin: 0; background: var(--vds-canvas-bg, var(--vds-color-bg)); }
 .docs-pager svg { flex: none; transition: translate var(--vds-transition-base); }
 .docs-pager a:hover svg { translate: -4px; }
 .docs-pager a[data-next]:hover svg { translate: 4px; }
+/* The arrows are mirrored in right-to-left, so they lean the other way too. */
+:dir(rtl) .docs-pager a:hover svg { translate: 4px; }
+:dir(rtl) .docs-pager a[data-next]:hover svg { translate: -4px; }
 :dir(rtl) .docs-directional-icon { transform: scaleX(-1); }
 
 .docs-mobile-toc { display: none; margin-block-start: 32px; }
 .docs-sidebar-drawer .docs-tree a { padding-block: 12px; font-size: 16px; }
-.docs-sidebar-drawer .docs-tree a[aria-current]::before { inset-block-start: 15px; }
+.docs-sidebar-drawer .docs-tree a[aria-current]::before { inset-block-start: 14px; }
 .docs-sidebar-drawer .vds-drawer-body { overflow-y: auto; }
 .docs-sidebar-drawer .vds-drawer-header { padding-inline-end: 64px; }
 .docs-mobile-close { position: absolute; inset-inline-end: 12px; inset-block-start: 12px; }

@@ -1,5 +1,6 @@
 import { forwardRef } from "react";
-import { cn, useComposedRefs } from "../../lib/utils";
+import { cn } from "../../lib/utils/cn";
+import { useComposedRefs } from "../../lib/utils/useComposedRefs";
 import { useRef, type ReactNode, type Ref } from "react";
 import { useDateField, useDateSegment } from "@react-aria/datepicker";
 import {
@@ -180,6 +181,10 @@ export function StaticFieldSegments({ segments, className }: StaticFieldSegments
  *  always reads "07/03/2026" rather than "7/3/2026". Placeholder segments
  *  (the "dd" / "mm" / "hh" hints) are left untouched. */
 function padSegmentText(segment: DateSegment): string {
+  // Node and browsers format the gap before AM/PM as U+0020 or as U+202F, which
+  // breaks hydration. One narrow no-break space is rendered everywhere; unlike a
+  // lone plain space it also keeps its width.
+  if (segment.type === "literal") return /^[ \u202f]$/.test(segment.text) ? "\u202f" : segment.text;
   if (segment.isPlaceholder) return segment.text;
   if (!PADDABLE_SEGMENT_TYPES.has(segment.type)) return segment.text;
   if (segment.text.length === 1 && /^\d$/.test(segment.text)) {

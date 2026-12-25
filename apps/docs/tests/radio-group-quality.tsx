@@ -3,6 +3,7 @@ import { createRoot } from 'react-dom/client';
 import { RadioGroup, RadioField, RadioCard, SegmentedRadio, SegmentedRadioItem, PillRadio, PillRadioItem } from '@virtari-packages/react-radio-group';
 import '@virtari-packages/core';
 import '@virtari-packages/tokens';
+import './surfaces.css';
 import '@virtari-packages/react-radio-group/styles';
 
 const wait = () => new Promise(resolve => setTimeout(resolve, 80));
@@ -52,6 +53,11 @@ async function run() {
   check(getComputedStyle(query('#vertical')).gridAutoFlow === 'row', 'Vertical segmented orientation styles apply');
   check(getComputedStyle(query('#horizontal > .vds-radio-group-items')).flexDirection === 'row', 'Horizontal fields orientation styles apply');
   check(query('#disabled').matches(':disabled'), 'Disabled item stays unavailable');
+  const required = query<HTMLFormElement>('#required-form');
+  required.reportValidity(); await wait();
+  check(document.activeElement === query('#required-a'), 'Failed native validation focuses the visible radio');
+  required.querySelector<HTMLInputElement>('input')!.click(); await wait();
+  check(!checked('required-a') && !new FormData(required).has('plan'), 'Hidden input never changes on its own');
   query('#report').textContent = `${lines.filter(line => line.startsWith('PASS')).length}/${lines.length} passed\n${lines.join('\n')}`;
 }
 function FormChoices({ id, empty = false, controlled = false, external = false }: { id: string; empty?: boolean; controlled?: boolean; external?: boolean }) {
@@ -66,6 +72,7 @@ function FormChoices({ id, empty = false, controlled = false, external = false }
 createRoot(query('#root')).render(<main style={{ padding: 24, maxWidth: 1100, margin: 'auto' }}>
   <h1>Radio group package quality</h1><button onClick={run}>Run checks</button><pre id="report" style={{ whiteSpace: 'pre-wrap' }}>Ready</pre>
   <div style={{ display: 'flex', flexWrap: 'wrap', gap: 24 }}>{['native', 'empty', 'controlled', 'external'].map(id => <FormChoices key={id} id={id} empty={id === 'empty'} controlled={id === 'controlled'} external={id === 'external'} />)}</div>
+  <form id="required-form"><RadioGroup name="plan" required aria-label="Required plan"><RadioField id="required-a" value="a" label="Alpha" /><RadioField id="required-b" value="b" label="Beta" /></RadioGroup></form>
   <p id="external-help">Additional help</p>
   <RadioGroup id="named" label="Visible title" aria-label="Explicit group name" description="Group helper" error="Choose a workspace" aria-describedby="external-help">
     <RadioField id="field" value="field" label="Field title" description="Field helper" aria-describedby="external-help" />

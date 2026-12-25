@@ -110,6 +110,13 @@ export interface ButtonProps
   effect?: ButtonEffect;
   /** Attention animation (requires animations CSS import) */
   animation?: ButtonAnimation;
+  /**
+   * `"success"` swells the button once and draws a check in its leading icon
+   * slot (in place of the icon of an icon-only button). The check is
+   * decoration: say what succeeded in the label or `aria-label`. Clear it
+   * yourself when the moment has passed.
+   */
+  status?: "success";
 }
 ```
 

@@ -184,6 +184,13 @@ const RadioBubbleInput = React.forwardRef<HTMLInputElement, RadioBubbleInputProp
         defaultChecked={checked}
         {...props}
         tabIndex={-1}
+        // Failed native validation focuses this input. Hand focus to the
+        // visible control, and cancel a real activation so the submitted
+        // state never differs from the one shown.
+        onFocus={() => control?.focus()}
+        onClick={(event) => {
+          if (event.nativeEvent instanceof MouseEvent) event.preventDefault();
+        }}
         ref={composedRefs}
         style={{
           ...props.style,

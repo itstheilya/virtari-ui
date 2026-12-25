@@ -1,17 +1,18 @@
 import { useCallback, useContext, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
-import { Platform, StyleSheet, View, useWindowDimensions, type StyleProp, type ViewStyle } from "react-native";
+import { Platform, StyleSheet, View, type StyleProp, type ViewStyle } from "react-native";
 import { GestureDetector } from "react-native-gesture-handler";
 import { useSharedValue } from "react-native-reanimated";
 import { scheduleOnRN } from "react-native-worklets";
-import { useDirection, useReducedMotion, useTheme } from "@virtari-packages/native-core";
+import { useDirection, useReducedMotion } from "@virtari-packages/native-core";
+import { useWindowClass } from "@virtari-packages/native-primitives";
 import { fadeTo, springTo, useControllableState, useEvent, type ViewRef } from "@virtari-packages/native-utils";
 import { DrawerContext, SidebarContext, type DrawerMotion, type SidebarContextValue, type SidebarPresentation, type SidebarSide } from "./context";
 import { usePull } from "./usePull";
 
 export interface SidebarStateProps {
-  /** `auto` docks from `theme.breakpoint.md` up and is a drawer below it. */
+  /** `auto` follows the window: a drawer under 600 points wide, a rail from there, the full column from 840. */
   presentation?: "auto" | SidebarPresentation;
-  /** Rail or full column, when docked. */
+  /** Rail or full column, when docked. Uncontrolled, a medium window starts as a rail and a wide one as `defaultCollapsed`. */
   collapsed?: boolean;
   defaultCollapsed?: boolean;
   onCollapsedChange?: (collapsed: boolean) => void;
@@ -24,12 +25,21 @@ export interface SidebarStateProps {
 }
 
 export function useSidebarState({ presentation: wanted = "auto", collapsed, defaultCollapsed = false, onCollapsedChange, collapsible = true, open, defaultOpen = false, onOpenChange }: SidebarStateProps) {
-  const theme = useTheme();
-  const wide = useWindowDimensions().width >= theme.breakpoint.md;
-  const presentation: SidebarPresentation = wanted === "auto" ? (wide ? "docked" : "drawer") : wanted;
+  const { size } = useWindowClass();
+  const presentation: SidebarPresentation = wanted === "auto" ? (size === "compact" ? "drawer" : "docked") : wanted;
   const docked = presentation === "docked";
   const [side, setSide] = useState<SidebarSide>("start");
-  const [rail, setRail] = useControllableState({ value: collapsed, defaultValue: defaultCollapsed, onChange: onCollapsedChange });
+  const [chosen, setChosen] = useControllableState({ value: collapsed, defaultValue: defaultCollapsed, onChange: onCollapsedChange });
+  /* A medium window has no room for the column, so it is a rail there until someone opens it.
+     That choice is kept apart, so the wide window gets its own state back after a rotation. */
+  const medium = wanted === "auto" && size === "medium" && collapsed === undefined;
+  const [narrow, setNarrow] = useState(true);
+  const rail = medium ? narrow : chosen;
+  const setRail = useEvent((next: boolean) => {
+    if (!medium) { setChosen(next); return; }
+    setNarrow(next);
+    onCollapsedChange?.(next);
+  });
   const [out, setOut] = useControllableState({ value: open, defaultValue: defaultOpen, onChange: onOpenChange });
   const drawer = useDrawer({ open: out && !docked, setOpen: setOut, side, setSide });
 

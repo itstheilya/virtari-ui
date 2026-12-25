@@ -1,8 +1,7 @@
-import { cn } from "../../lib/utils";
+import { cn } from "../../lib/utils/cn";
 import {
-  Suspense,
-  lazy,
-  useMemo,
+  useEffect,
+  useSyncExternalStore,
   type CSSProperties,
   type ComponentType,
   type SVGProps,
@@ -33,22 +32,33 @@ export interface FlagProps extends FlagCoreProps {
   fallback?: React.ReactNode;
 }
 
-const cache = new Map<CountryCode, ComponentType<FlagCoreProps>>();
+const loaded = new Map<CountryCode, ComponentType<FlagCoreProps>>();
+const loading = new Set<CountryCode>();
+const listeners = new Set<() => void>();
 
-function getComponent(code: CountryCode): ComponentType<FlagCoreProps> {
-  const hit = cache.get(code);
-  if (hit) return hit;
-  const loader = flagManifest[code];
-  const Lazy = lazy(() =>
-    loader().catch((error: unknown) => {
-      // Let a later mount retry after a failed chunk request.
-      cache.delete(code);
-      throw error;
-    }),
-  );
-  cache.set(code, Lazy);
-  return Lazy;
+function subscribe(listener: () => void) {
+  listeners.add(listener);
+  return () => {
+    listeners.delete(listener);
+  };
 }
+
+function load(code: CountryCode) {
+  if (loaded.has(code) || loading.has(code)) return;
+  loading.add(code);
+  flagManifest[code]()
+    .then((module) => {
+      loaded.set(code, module.default);
+    })
+    // A failed chunk request keeps the placeholder. A later mount retries.
+    .catch(() => {})
+    .finally(() => {
+      loading.delete(code);
+      for (const listener of listeners) listener();
+    });
+}
+
+const noFlagOnServer = () => null;
 
 /**
  * Dynamic flag component. Lazy-loads the per-country SVG chunk via the generated
@@ -58,23 +68,27 @@ function getComponent(code: CountryCode): ComponentType<FlagCoreProps> {
  * prefer the named import (e.g. `import { FlagIr } from "."`).
  */
 export function Flag({ code, fallback, style, ...rest }: FlagProps) {
-  const Component = useMemo(
-    () => (hasFlag(code) ? getComponent(code) : null),
-    [code],
+  // Runtime data can carry a code the collection does not include.
+  const known = hasFlag(code);
+  // The server and the hydration pass always render the placeholder, so the
+  // markup is the same with renderToString and with streaming. React.lazy would
+  // suspend, which renderToString cannot render.
+  const Component = useSyncExternalStore(
+    subscribe,
+    () => (known ? loaded.get(code) ?? null : null),
+    noFlagOnServer,
   );
+
+  useEffect(() => {
+    if (known) load(code);
+  }, [code, known]);
+
+  if (Component) return <Component style={style} {...rest} />;
+
   const placeholderStyle: CSSProperties = {
     display: "inline-block",
     aspectRatio: "4 / 3",
     ...style,
   };
-  const placeholder = fallback ?? <span aria-hidden className={cn("vds-flag-placeholder")} style={placeholderStyle} />;
-
-  // Runtime data can carry a code the collection does not include.
-  if (!Component) return placeholder;
-
-  return (
-    <Suspense fallback={placeholder}>
-      <Component style={style} {...rest} />
-    </Suspense>
-  );
+  return fallback ?? <span aria-hidden className={cn("vds-flag-placeholder")} style={placeholderStyle} />;
 }

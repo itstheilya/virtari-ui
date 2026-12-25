@@ -62,29 +62,13 @@
     --vds-color-surface-selected: var(--vds-color-primary-3);
     --vds-color-surface-inverse:  var(--vds-color-neutral-12);
 
-    /* ─── Surface-mode inputs ───
-       Theme-dependent picks that ../../surface-styles.css combines per
-       data-surface-style. Light values here, dark values below. */
+    /* ─── Tonal surface inputs ───
+       Read by ../../surface-styles.css. Every other mode brings its own
+       inputs in its surface-* package. Light values here, dark values below. */
     /* The selected segment of a tab strip: always lighter than its track. */
     --vds-color-segment-selected:       var(--vds-color-neutral-1);
-    --vds-color-mode-nav-tonal:         var(--vds-color-neutral-3);
+    --vds-color-mode-nav-tonal:         var(--vds-color-neutral-2);
     --vds-color-mode-overlay-solid:     var(--vds-color-neutral-1);
-    --vds-color-mode-overlay-bordered:  var(--vds-color-neutral-1);
-    --vds-color-mode-canvas-elevated:   var(--vds-color-neutral-2);
-    --vds-color-mode-surface-elevated:  var(--vds-color-neutral-1);
-    --vds-color-mode-field-elevated:    var(--vds-color-neutral-1);
-    --vds-color-mode-elevated-highlight: transparent;
-    --vds-color-mode-elevated-outline:  transparent;
-    --vds-color-mode-canvas-glass:      var(--vds-color-neutral-2);
-    /* Glass opacity floors are computed, not chosen by eye (docs/color-system.md):
-       72% keeps primary text at 4.5:1 over any backdrop, 82% keeps secondary
-       text there too, 66% is the lowest fill that still holds primary text. */
-    --vds-color-glass:        color-mix(in oklch, var(--vds-color-neutral-1) 72%, transparent);
-    --vds-color-glass-thick:  color-mix(in oklch, var(--vds-color-neutral-1) 82%, transparent);
-    --vds-color-glass-liquid: color-mix(in oklch, var(--vds-color-neutral-1) 66%, transparent);
-    --vds-color-glass-clear:  color-mix(in oklch, var(--vds-color-neutral-1) 25%, transparent);
-    --vds-color-glass-rim:    var(--vds-color-white-a10);
-    --vds-color-glass-dim:    oklch(0 0 0 / 0.45);
     --vds-shadow-ink: 0.2 0.03 var(--vds-neutral-hue);
     --vds-shadow-strength: 1;
 
@@ -113,24 +97,11 @@
     --vds-color-segment-selected:       var(--vds-color-neutral-5);
     --vds-color-mode-nav-tonal:         var(--vds-color-neutral-2);
     --vds-color-mode-overlay-solid:     var(--vds-color-neutral-4);
-    --vds-color-mode-overlay-bordered:  var(--vds-color-neutral-2);
-    --vds-color-mode-canvas-elevated:   var(--vds-color-neutral-1);
-    --vds-color-mode-surface-elevated:  var(--vds-color-neutral-3);
-    --vds-color-mode-field-elevated:    var(--vds-color-neutral-2);
-    --vds-color-mode-elevated-highlight: oklch(1 0 0 / 0.06);
-    --vds-color-mode-canvas-glass:      var(--vds-color-neutral-1);
-    --vds-color-glass:        color-mix(in oklch, var(--vds-color-neutral-2) 72%, transparent);
-    --vds-color-glass-thick:  color-mix(in oklch, var(--vds-color-neutral-2) 82%, transparent);
-    --vds-color-glass-liquid: color-mix(in oklch, var(--vds-color-neutral-2) 66%, transparent);
-    --vds-color-glass-clear:  color-mix(in oklch, var(--vds-color-neutral-2) 25%, transparent);
-    --vds-color-glass-rim:    var(--vds-color-white-a2);
     /* Shadows barely read on dark: pure black ink at three times the alpha. */
     --vds-shadow-ink: 0 0 0;
     --vds-shadow-strength: 3;
   }
   [data-theme="dark-oled"] {
     --vds-color-surface-sunken: var(--vds-color-bg);
-    /* Shadows vanish on pure black, so elevated surfaces get a hairline. */
-    --vds-color-mode-elevated-outline: var(--vds-color-white-a2);
   }
 }

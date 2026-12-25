@@ -36,9 +36,6 @@ React Native packages ship no stylesheet. Styles are objects built from the them
 - `useField` (export) from `@virtari-packages/native-core`; source: `native/packages/native-core/src/field.ts`.
 - `FieldControlProps` (type) from `@virtari-packages/native-core`; source: `native/packages/native-core/src/field.ts`.
 - `useFieldControl` (export) from `@virtari-packages/native-core`; source: `native/packages/native-core/src/field.ts`.
-- `GlassLayerProps` (type) from `@virtari-packages/native-core`; source: `native/packages/native-core/src/surface.tsx`.
-- `GlassLayer` (type) from `@virtari-packages/native-core`; source: `native/packages/native-core/src/surface.tsx`.
-- `GlassLayerContext` (export) from `@virtari-packages/native-core`; source: `native/packages/native-core/src/surface.tsx`.
 - `SurfaceProps` (type) from `@virtari-packages/native-core`; source: `native/packages/native-core/src/surface.tsx`.
 - `cornerStyle` (export) from `@virtari-packages/native-core`; source: `native/packages/native-core/src/surface.tsx`.
 - `Surface` (export) from `@virtari-packages/native-core`; source: `native/packages/native-core/src/surface.tsx`.
@@ -118,24 +115,10 @@ Source: `native/packages/native-core/src/portal.tsx`
 export function usePortalOrigin();
 ```
 
-Source: `native/packages/native-core/src/surface.tsx`
+Source: `native/packages/native-core/src/settled.ts`
 
 ```tsx
-export interface GlassLayerProps {
-  kind: Exclude<MaterialKind, "solid">;
-  dark: boolean;
-  radius: number;
-  /** Translucent fill that keeps text readable over any content. The layer must draw it. */
-  tint: string;
-  interactive?: boolean;
-  style: StyleProp<ViewStyle>;
-}
-```
-
-Source: `native/packages/native-core/src/surface.tsx`
-
-```tsx
-export type GlassLayer = ComponentType<GlassLayerProps>;
+export function useSettled(made: Environment): Environment;
 ```
 
 Source: `native/packages/native-core/src/surface.tsx`
@@ -246,8 +229,6 @@ export interface VirtariProviderProps extends Omit<ThemeOptions, "scheme" | "hig
   dir?: Direction;
   /** `system` follows the device's Reduce Motion setting. */
   motion?: "system" | "full" | "reduced";
-  /** What draws glass, from `@virtari-packages/native-glass`. Without it glass surfaces are solid. */
-  glass?: GlassLayer;
   children?: ReactNode;
 }
 ```
@@ -255,7 +236,7 @@ export interface VirtariProviderProps extends Omit<ThemeOptions, "scheme" | "hig
 Source: `native/packages/native-core/src/VirtariProvider.tsx`
 
 ```tsx
-export function VirtariProvider({ theme: wanted = "system", dir, motion = "system", glass, radius, surfaceStyle, density, colors, fonts, children }: VirtariProviderProps);
+export function VirtariProvider({ theme: wanted = "system", dir, motion = "system", radius, surfaceStyle, density, colors, fonts, children }: VirtariProviderProps);
 ```
 
 ## Source files
@@ -263,6 +244,7 @@ export function VirtariProvider({ theme: wanted = "system", dir, motion = "syste
 - `native/packages/native-core/src/field.ts`
 - `native/packages/native-core/src/index.ts`
 - `native/packages/native-core/src/portal.tsx`
+- `native/packages/native-core/src/settled.ts`
 - `native/packages/native-core/src/surface.tsx`
 - `native/packages/native-core/src/text.tsx`
 - `native/packages/native-core/src/theme.tsx`

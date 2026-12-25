@@ -1,4 +1,5 @@
-import { render, screen } from "@virtari-packages/native-test";
+import { StyleSheet } from "react-native";
+import { fireEvent, render, screen } from "@virtari-packages/native-test";
 import { Stepper, StepperStep, travelDelays, type StepperProps } from "../src";
 
 function Example(props: Partial<StepperProps>) {
@@ -56,4 +57,16 @@ test("progress crosses the steps in order and never takes longer than 360 ms", (
   expect(travelDelays(3, 0, 2)).toBeNull();
   expect(travelDelays(9, 0, 9)!.step).toBeCloseTo(360);
   expect(travelDelays(1, 2, 0)).toEqual({ line: 0, step: 70 });
+});
+
+test("a horizontal stepper narrower than collapseAt runs down the screen", async () => {
+  await render(<Example collapseAt={480} />);
+  const list = () => screen.getByLabelText("Progress steps");
+  const direction = () => StyleSheet.flatten(list().props.style).flexDirection;
+  // The test window is 750 points wide, so it starts across.
+  expect(direction()).toBe("row");
+  await fireEvent(list(), "layout", { nativeEvent: { layout: { x: 0, y: 0, width: 320, height: 80 } } });
+  expect(direction()).toBeUndefined();
+  await fireEvent(list(), "layout", { nativeEvent: { layout: { x: 0, y: 0, width: 900, height: 80 } } });
+  expect(direction()).toBe("row");
 });

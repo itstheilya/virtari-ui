@@ -14,13 +14,13 @@ Open `ai/skills/virtari-design-system/SKILL.md` first. It sends you to the skill
 | React Native | `virtari-react-native` | `virtari-react-native-screens`, `virtari-react-native-review` | `node src/virtari/ai/virtari-native-check.mjs`, rules `VDN` |
 | Design file | `virtari-design-file` | `virtari-design-file-components` | `design.audit` and the overlap audit, rules `VDF` |
 
-`virtari-design-to-code` and `virtari-charts` serve every area. The React Native skills are generated once the `native/` workspace is in the repository. `ai/skills/index.json` lists every skill with its area and kind.
+`virtari-component-decisions`, `virtari-design-to-code` and `virtari-charts` serve every area. `virtari-component-decisions` is read before any component is chosen, created or edited: it carries the choice table and rules `VCP` from `docs/component-rules.md`, and a generated list of every package per platform. The React Native skills are generated once the `native/` workspace is in the repository. `ai/skills/index.json` lists every skill with its area and kind.
 
 Each package has `ai/skills/virtari-<package-folder>/SKILL.md`; foundation skills cover colors, shape, spacing, sizing, typography, motion, surfaces, imports, CSS utilities, layout, scrolling/focus and JavaScript utilities.
 
-For consumer projects, the public CLI carries the same generated bundle. `virtari init` installs all skills under `.agents/skills` and adds a managed `AGENTS.md` block by default. `virtari skills list`, `virtari skills add`, and `virtari skills sync` provide explicit discovery, focused installation, and refresh workflows. `--area react|react-native|design-file|all` chooses the set; without it a project receives the React and design file skills, and the React Native skills too when its `package.json` depends on `react-native` or `expo`. The managed contract requires component discovery before implementation and prohibits application-local token or utility invention.
+For consumer projects, the public CLI carries the same generated bundle. `virtari init` installs the skills a project needs under `.agents/skills` and adds a managed `AGENTS.md` block by default: the router, task and foundation skills of the project's areas (React and the design file, and React Native when its `package.json` depends on `react-native` or `expo`) and the package skill of each installed item. `virtari add <item>` brings the skills of the items it installs. `virtari skills list`, `virtari skills add`, and `virtari skills sync` provide explicit discovery, focused installation, and refresh workflows. `--area react|react-native|design-file|all` installs every skill of that area. The managed contract requires component discovery before implementation and prohibits application-local token or utility invention.
 
-Copy the **entire selected skill directory**, including `references`, to the skill location supported by your AI host when the host does not read project-local skills. A repository copy is also directly readable by coding agents. The router's index names other skills; install the selected ones alongside it as needed. References include export maps, source type declarations, package rules, known limitations and dedicated documentation examples.
+Copy the **entire selected skill directory**, including `references`, to the skill location supported by your AI host when the host does not read project-local skills, and keep skills as sibling folders. A shared document is kept once, in the skill that owns it (`virtari-design-system` for React, `virtari-react-native` for React Native); a skill that links it lists the owner under `requires` in `ai/skills/index.json`, so copy that skill too. A repository copy is also directly readable by coding agents. The router's index names other skills; install the selected ones alongside it as needed. References include export maps, source type declarations, package rules, known limitations and dedicated documentation examples.
 
 ## Connect MCP locally
 
@@ -28,6 +28,7 @@ Requirements: Node.js 20+ and pnpm. From the repository root:
 
 ```sh
 pnpm install --frozen-lockfile
+pnpm build        # generated sources, such as the flags, are part of the catalog
 pnpm ai:build
 pnpm mcp:build
 pnpm mcp:test
@@ -63,9 +64,10 @@ The server is read-only. It does not read or write projects, run package scripts
 ## Plain files and documentation
 
 - `ai/catalog.json`: versioned records with source IDs and provenance.
-- `ai/sources.json`: source text keyed by the catalog allowlist; no machine-specific paths.
+- Source text keyed by the catalog allowlist is not committed a second time: every source ID in the catalog is a file of this repository. The documentation site serves it as `/ai/sources.json` and the MCP build writes it to `apps/mcp/dist/data/sources.json`, both through `scripts/ai-sources.mjs`, which fails when a file no longer matches its catalog digest.
 - `ai/authoring/*.json`: reviewed, domain-specific guidance and current limitations. `modes.json` describes the five surface modes, `motion.json` says what each motion role is for, and `skills.json` with `skills/<id>/` holds the task skills.
-- `ai/skills/index.json`: every skill with its area (`react`, `react-native`, `design-file` or `all`) and kind.
+- `ai/skills/index.json`: every skill with its area (`react`, `react-native`, `design-file` or `all`), kind, `packageId` for a package skill and the skills it `requires`.
+- `ai/skills` is the only committed copy of the skills. The CLI package copies it into `packages/cli/skills` when it is packed, and the documentation build serves it under `/ai/skills`.
 - `ai/contract.md`: schema and ownership conventions.
 - Documentation serves `/llms.txt`, `/ai/index.md`, `/ai/catalog.json`, `/ai/sources.json` and `/ai/skills/...` from the same generated snapshot.
 - The Utilities category exposes exact classes and token definitions for people browsing the documentation.

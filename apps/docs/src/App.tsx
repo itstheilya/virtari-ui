@@ -8,6 +8,7 @@ import { Sidebar, MobileSidebar } from "./components/Sidebar";
 import { SiteFooter } from "./site/SiteFooter";
 import { NotFound, PageErrorBoundary, PageReady } from "./components/PageState";
 import { SUPPORTED_LOCALES, isLocale, DEFAULT_LOCALE, type Locale } from "./i18n";
+import { SiteThemeContext } from "./siteTheme";
 
 /* Each page is its own chunk: the icon manifest, editors and token catalog
    are only downloaded by the pages that show them. */
@@ -34,6 +35,7 @@ const PAGES: Record<string, ComponentType> = {
   checkbox: lazy(() => import("./pages/CheckboxPage").then((m) => ({ default: m.CheckboxPage }))),
   "radio-group": lazy(() => import("./pages/RadioGroupPage").then((m) => ({ default: m.RadioGroupPage }))),
   "segmented-control": lazy(() => import("./pages/SegmentedControlPage").then((m) => ({ default: m.SegmentedControlPage }))),
+  "theme-switch": lazy(() => import("./pages/ThemeSwitchPage").then((m) => ({ default: m.ThemeSwitchPage }))),
   switch: lazy(() => import("./pages/SwitchPage").then((m) => ({ default: m.SwitchPage }))),
   toggle: lazy(() => import("./pages/TogglePage").then((m) => ({ default: m.TogglePage }))),
   slider: lazy(() => import("./pages/SliderPage").then((m) => ({ default: m.SliderPage }))),
@@ -90,6 +92,7 @@ const PAGES: Record<string, ComponentType> = {
   fieldset: lazy(() => import("./pages/FieldsetPage").then((m) => ({ default: m.FieldsetPage }))),
   stepper: lazy(() => import("./pages/StepperPage").then((m) => ({ default: m.StepperPage }))),
   charts: lazy(() => import("./pages/ChartsPage").then((m) => ({ default: m.ChartsPage }))),
+  shaders: lazy(() => import("./pages/ShadersPage").then((m) => ({ default: m.ShadersPage }))),
   timeline: lazy(() => import("./pages/TimelinePage").then((m) => ({ default: m.TimelinePage }))),
   "tag-input": lazy(() => import("./pages/TagInputPage").then((m) => ({ default: m.TagInputPage }))),
   carousel: lazy(() => import("./pages/CarouselPage").then((m) => ({ default: m.CarouselPage }))),
@@ -331,6 +334,7 @@ export default function App() {
       data-surface-style={surfaceStyle}
       data-radius={radius !== "soft" ? radius : undefined}
       data-vds-drawer-wrapper
+      data-page={activePage}
       className="docs-app"
     >
       <MobileSidebar open={sidebarOpen} onOpenChange={setSidebarOpen} activePage={activePage} hrefFor={hrefFor} />
@@ -352,7 +356,7 @@ export default function App() {
             description={meta.description}
           >
             <Suspense fallback={<Spinner label={t("page.loading")} />}>
-              <Page />
+              <SiteThemeContext.Provider value={{ dark, setDark }}><Page /></SiteThemeContext.Provider>
               <PageReady page={activePage} onReady={setReadyPage} />
             </Suspense>
           </Layout>
@@ -360,7 +364,7 @@ export default function App() {
         )}
       </PageErrorBoundary>
       <SiteFooter />
-      <Toaster />
+      {activePage !== "toast" && <Toaster />}
     </div>
   );
 }

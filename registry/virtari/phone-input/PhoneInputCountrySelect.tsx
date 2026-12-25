@@ -1,5 +1,5 @@
-import { cn } from "../../lib/utils";
-import { Flag, type CountryCode } from "../flag";
+import { cn } from "../../lib/utils/cn";
+import { Flag, type CountryCode } from "../flag/dynamic";
 import {
   Combobox,
   ComboboxContent,
@@ -51,7 +51,7 @@ export interface PhoneInputCountrySelectProps {
   className?: string;
 }
 
-function resolveLocale(preferred?: "en" | "fa" | "ar"): "en" | "fa" | "ar" {
+export function resolveLocale(preferred?: "en" | "fa" | "ar"): "en" | "fa" | "ar" {
   if (preferred) return preferred;
   if (typeof document !== "undefined") {
     const lang = (document.documentElement.getAttribute("lang") || "en").toLowerCase();

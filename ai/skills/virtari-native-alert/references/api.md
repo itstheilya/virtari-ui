@@ -14,11 +14,13 @@ React Native packages ship no stylesheet. Styles are objects built from the them
 ## Public symbols
 
 - `Alert` (export) from `@virtari-packages/native-alert`; source: `native/packages/native-alert/src/index.ts`.
+- `AlertActions` (export) from `@virtari-packages/native-alert`; source: `native/packages/native-alert/src/index.ts`.
 - `AlertClose` (export) from `@virtari-packages/native-alert`; source: `native/packages/native-alert/src/index.ts`.
 - `AlertContent` (export) from `@virtari-packages/native-alert`; source: `native/packages/native-alert/src/index.ts`.
 - `AlertDescription` (export) from `@virtari-packages/native-alert`; source: `native/packages/native-alert/src/index.ts`.
 - `AlertIcon` (export) from `@virtari-packages/native-alert`; source: `native/packages/native-alert/src/index.ts`.
 - `AlertTitle` (export) from `@virtari-packages/native-alert`; source: `native/packages/native-alert/src/index.ts`.
+- `AlertActionsProps` (type) from `@virtari-packages/native-alert`; source: `native/packages/native-alert/src/index.ts`.
 - `AlertCloseProps` (type) from `@virtari-packages/native-alert`; source: `native/packages/native-alert/src/index.ts`.
 - `AlertContentProps` (type) from `@virtari-packages/native-alert`; source: `native/packages/native-alert/src/index.ts`.
 - `AlertDescriptionProps` (type) from `@virtari-packages/native-alert`; source: `native/packages/native-alert/src/index.ts`.
@@ -142,6 +144,20 @@ Source: `native/packages/native-alert/src/Alert.tsx`
 
 ```tsx
 export function AlertDescription(props: AlertDescriptionProps);
+```
+
+Source: `native/packages/native-alert/src/Alert.tsx`
+
+```tsx
+export interface AlertActionsProps extends Omit<ViewProps, "ref"> {
+  ref?: Ref<ViewRef>;
+}
+```
+
+Source: `native/packages/native-alert/src/Alert.tsx`
+
+```tsx
+export function AlertActions({ style, children, ref, ...props }: AlertActionsProps);
 ```
 
 Source: `native/packages/native-alert/src/Alert.tsx`

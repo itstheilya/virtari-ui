@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useMemo, useRef } from "react";
 import { flushSync } from "react-dom";
-import { prefersReducedMotion, rubberBand } from "../../lib/utils";
+import { prefersReducedMotion, rubberBand } from "../../lib/utils/spring";
 
 const DRAG_THRESHOLD_PX = 6;
 const VELOCITY_WINDOW_MS = 80;
@@ -250,7 +250,7 @@ export function useSwitchDrag(config: SwitchDragConfig): SwitchDragBinding {
         Math.max(session.startTranslate + deltaX, session.minTranslate),
         session.maxTranslate,
       );
-      const over = prefersReducedMotion() ? 0 : rubberBand(session.startTranslate + deltaX - next, OVERPULL_PX);
+      const over = prefersReducedMotion(rootElRef.current) ? 0 : rubberBand(session.startTranslate + deltaX - next, OVERPULL_PX);
       const thumb = thumbElRef.current;
       if (thumb) thumb.style.translate = `${(next + over).toFixed(2)}px -50%`;
     };

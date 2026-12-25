@@ -22,6 +22,7 @@ import {
   type MobilePickerSizeMode,
   type PickerOverlayMode,
   PickerActionBar,
+  focusPickerOnOpen,
   useFocusReturn,
   useIsMobileViewport,
 } from "./picker-overlay";
@@ -155,6 +156,7 @@ const DatePickerContent = forwardRef<HTMLDivElement, DatePickerProps>(function D
     groupProps,
     fieldProps,
     buttonProps,
+    dialogProps,
     descriptionProps,
     errorMessageProps,
   } = useDatePicker(
@@ -394,6 +396,7 @@ const DatePickerContent = forwardRef<HTMLDivElement, DatePickerProps>(function D
           <PopoverPrimitive.Anchor asChild>{pickerGroup}</PopoverPrimitive.Anchor>
           <PopoverPrimitive.Portal>
             <PopoverPrimitive.Content
+              {...dialogProps}
               sideOffset={6}
               align="start"
               collisionPadding={8}
@@ -401,7 +404,7 @@ const DatePickerContent = forwardRef<HTMLDivElement, DatePickerProps>(function D
               className="vds-date-picker-content"
               data-size={size}
               dir={direction}
-              onOpenAutoFocus={(event) => event.preventDefault()}
+              onOpenAutoFocus={focusPickerOnOpen}
               {...focusReturn}
             >
               {overlayBody}

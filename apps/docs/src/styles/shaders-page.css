@@ -1,0 +1,129 @@
+/* Shaders page. Loaded with the page, so that no other page carries it. */
+
+.shaders-gallery {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, var(--vds-sidebar-width-md)), 1fr));
+  gap: var(--vds-gap-group);
+}
+
+.shaders-tile { min-inline-size: 0; }
+.shaders-tile-art { aspect-ratio: 16 / 10; border-radius: var(--vds-radius-control); }
+.shaders-tile .vds-card-footer { margin-block-start: auto; }
+
+.shaders-anchor { scroll-margin-block-start: var(--vds-space-20); }
+
+/* The stage is as tall as a hero, and the sample text sits at its foot. */
+.shaders-stage {
+  display: grid;
+  align-content: end;
+  min-block-size: var(--vds-surface-width-xs);
+  padding: var(--vds-surface-padding-block) var(--vds-surface-padding-inline);
+  border-radius: var(--vds-radius-card);
+}
+
+.shaders-stage-text,
+.shaders-hero-text { max-inline-size: var(--vds-surface-width-md); }
+
+.shaders-verdict {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+  gap: var(--vds-gap-icon);
+  flex: 1 1 var(--vds-sidebar-width-md);
+  margin: 0;
+  min-inline-size: 0;
+  color: var(--vds-color-text-muted);
+}
+
+.shaders-controls {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, var(--vds-sidebar-width-md)), 1fr));
+  gap: var(--vds-gap-group) var(--vds-gap-section);
+}
+
+.shaders-field { min-inline-size: 0; }
+
+.shaders-number {
+  font-family: var(--vds-font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+.shaders-place { min-inline-size: 0; }
+
+.shaders-frame {
+  display: grid;
+  min-inline-size: 0;
+  overflow: clip;
+  border: 1px solid var(--vds-color-border);
+  border-radius: var(--vds-radius-card);
+  background: var(--vds-color-bg);
+}
+
+.shaders-frame[data-padded] {
+  align-content: center;
+  padding: var(--vds-surface-padding-block) var(--vds-surface-padding-inline);
+}
+
+.shaders-pair {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, var(--vds-sidebar-width-md)), 1fr));
+  gap: var(--vds-gap-section);
+  align-items: start;
+}
+
+.shaders-hero {
+  padding: var(--vds-section-padding-block) var(--vds-surface-padding-inline);
+}
+
+.shaders-band { aspect-ratio: 5 / 2; border-radius: var(--vds-radius-control); }
+
+/* The marked card: the border says it, the shader only adds warmth. */
+.shaders-plan { border-color: var(--vds-color-border-primary-strong); }
+
+.shaders-list {
+  display: grid;
+  gap: var(--vds-stack-gap);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.shaders-list > li {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+  gap: var(--vds-gap-icon);
+}
+
+.shaders-empty {
+  display: grid;
+  place-items: center;
+  padding: var(--vds-section-padding-block) var(--vds-surface-padding-inline);
+}
+
+.shaders-shell {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  min-block-size: var(--vds-surface-width-sm);
+}
+
+.shaders-shell-main {
+  padding: var(--vds-surface-padding-block) var(--vds-surface-padding-inline);
+  min-inline-size: 0;
+}
+
+.shaders-rules {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, var(--vds-sidebar-width-md)), 1fr));
+  gap: var(--vds-gap-group);
+}
+
+/* The sample at the top of the page and in the component gallery. */
+.shaders-specimen {
+  padding: var(--vds-surface-padding-block) var(--vds-surface-padding-inline);
+  border-radius: var(--vds-radius-card);
+  text-align: start;
+}
+
+/* The last column holds a sentence, so it wraps instead of widening the table. */
+.shaders-wrap { white-space: normal; }

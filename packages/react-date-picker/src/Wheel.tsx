@@ -6,6 +6,7 @@ import {
   useState,
   type PointerEvent as ReactPointerEvent,
 } from "react";
+import { prefersReducedMotion } from "@virtari-packages/utils";
 
 export interface ScrollWheelProps {
   label: string;
@@ -58,7 +59,7 @@ export function ScrollWheel({
       const item = itemRefs.current.get(nextValue);
       if (!wheel || !item) return;
       const targetTop = item.offsetTop - (wheel.clientHeight - item.offsetHeight) / 2;
-      wheel.scrollTo({ top: targetTop, behavior });
+      wheel.scrollTo({ top: targetTop, behavior: prefersReducedMotion(wheel) ? "auto" : behavior });
     },
     [],
   );
@@ -140,6 +141,13 @@ export function ScrollWheel({
       centerValue(value, "auto");
     }
   }, [centerValue, dragging, value]);
+
+  // Only the selected value is in the tab order, so focus follows it.
+  useEffect(() => {
+    if (wheelRef.current?.contains(document.activeElement)) {
+      itemRefs.current.get(activeValue)?.focus({ preventScroll: true });
+    }
+  }, [activeValue]);
 
   useEffect(() => {
     return () => {

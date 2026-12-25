@@ -5,7 +5,7 @@ import { Surface, controlText, useReducedMotion, useTheme } from "@virtari-packa
 import { PRESS_SCALE, Pressable, type PressableProps } from "@virtari-packages/native-primitives";
 import { Heading, Text, type HeadingProps, type TextProps } from "@virtari-packages/native-text";
 import { composeHandlers, springTo, withAlpha, type ViewRef } from "@virtari-packages/native-utils";
-import { CARD_SIZES, cardPaint, nestedRadius, type CardSize, type CardVariant } from "./Card.tokens";
+import { CARD_SIZES, cardPaint, nestedRadius, readingWidth, type CardSize, type CardVariant } from "./Card.tokens";
 
 const AnimatedSurface = Animated.createAnimatedComponent(Surface);
 
@@ -131,15 +131,21 @@ export function CardHeader({ style, ...props }: CardHeaderProps) {
   return <Section {...props} style={[{ gap: theme.space[CARD_SIZES[useCard()].header] }, style]} />;
 }
 
+/** In a card as wide as a tablet, lines of words stop at a reading width. Centred or end-aligned text keeps the full width, and `style` wins. */
+function useMeasure(align: TextProps["align"]) {
+  const theme = useTheme();
+  return align === undefined || align === "start" ? { maxWidth: readingWidth(theme) } : null;
+}
+
 export type CardTitleProps = HeadingProps;
 /** A heading. Set `level` to fit the screen's outline; the size follows the card. */
-export function CardTitle({ level = 3, ...props }: CardTitleProps) {
-  return <Heading level={level} size={CARD_SIZES[useCard()].title} leading="tight" {...props} />;
+export function CardTitle({ level = 3, style, ...props }: CardTitleProps) {
+  return <Heading level={level} size={CARD_SIZES[useCard()].title} leading="tight" {...props} style={[useMeasure(props.align), style]} />;
 }
 
 export type CardDescriptionProps = TextProps;
-export function CardDescription(props: CardDescriptionProps) {
-  return <Text size={CARD_SIZES[useCard()].description} tone="muted" {...props} />;
+export function CardDescription({ style, ...props }: CardDescriptionProps) {
+  return <Text size={CARD_SIZES[useCard()].description} tone="muted" {...props} style={[useMeasure(props.align), style]} />;
 }
 
 export type CardContentProps = CardSectionProps;

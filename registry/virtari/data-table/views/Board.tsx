@@ -2,10 +2,9 @@ import { forwardRef } from "react";
 import type { HTMLAttributes, ReactNode } from "react";
 import type { Row } from "@tanstack/react-table";
 import { flexRender } from "@tanstack/react-table";
-import { cn } from "../../../lib/utils";
+import { cn } from "../../../lib/utils/cn";
 
 import { useDataTableContext } from "../DataTableContext";
-import { boolAttr } from "../utils/data-attrs";
 
 /** Card-grid view — each row renders as a card with label:value pairs. */
 export interface DataTableBoardProps
@@ -24,9 +23,6 @@ export const DataTableBoard = forwardRef<HTMLDivElement, DataTableBoardProps>(
   ) {
     const { table } = useDataTableContext();
     const rows = table.getRowModel().rows as Row<unknown>[];
-    const visibleColumns = table
-      .getVisibleLeafColumns()
-      .filter((c) => !skipColumns.includes(c.id));
 
     if (rows.length === 0 && emptyMessage) {
       return (

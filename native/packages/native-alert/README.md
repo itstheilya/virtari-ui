@@ -44,6 +44,7 @@ From the example page (`Dismiss`):
 - severityLabel is the word read with the icon. Pass it in the app's language, and accessibilityLabel on AlertClose too.
 - Drive it with open to let it fold in and out while the content below follows. Without open it is simply there.
 - AlertTitle is plain strong text. Give it a level only when the alert belongs in the screen's outline.
+- AlertActions holds the buttons that answer the alert. They sit on a row of their own under the words while the alert is narrower than 480 points and beside the words once it is wider, by the alert's own width. Write it after AlertContent; AlertClose stays in the first row's corner either way.
 
 ## Limits and mistakes to avoid
 
@@ -51,9 +52,11 @@ From the example page (`Dismiss`):
 - AlertClose is only a button. Set open to false in its onPress.
 - The gap of a parent stays until the alert has closed. For a seamless close, use a margin on what follows instead.
 - On iOS the announcement is made from the words in the children of Alert. Words inside your own components are not included.
+- AlertActions must be a direct child of Alert. Buttons inside it keep their state when it moves.
+- Android and the web announce through the live region of the alert (accessibilityLiveRegion, role alert or status), iOS through an announcement. Both are set, so nothing more is needed.
 
 ## Exports
 
-`Alert`, `AlertClose`, `AlertContent`, `AlertDescription`, `AlertIcon`, `AlertTitle`, `AlertCloseProps` (type), `AlertContentProps` (type), `AlertDescriptionProps` (type), `AlertIconProps` (type), `AlertProps` (type), `AlertTitleProps` (type), `AlertAppearance` (type), `AlertSize` (type), `AlertVariant` (type).
+`Alert`, `AlertActions`, `AlertClose`, `AlertContent`, `AlertDescription`, `AlertIcon`, `AlertTitle`, `AlertActionsProps` (type), `AlertCloseProps` (type), `AlertContentProps` (type), `AlertDescriptionProps` (type), `AlertIconProps` (type), `AlertProps` (type), `AlertTitleProps` (type), `AlertAppearance` (type), `AlertSize` (type), `AlertVariant` (type).
 
 MIT licensed.

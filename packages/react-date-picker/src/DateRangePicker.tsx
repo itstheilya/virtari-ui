@@ -23,6 +23,7 @@ import {
   type MobilePickerSizeMode,
   type PickerOverlayMode,
   PickerActionBar,
+  focusPickerOnOpen,
   useFocusReturn,
   useIsMobileViewport,
   useResponsiveCalendarMonthCount,
@@ -165,6 +166,7 @@ const DateRangePickerContent = forwardRef<HTMLDivElement, DateRangePickerProps>(
     startFieldProps,
     endFieldProps,
     buttonProps,
+    dialogProps,
     descriptionProps,
     errorMessageProps,
   } = useDateRangePicker(
@@ -473,6 +475,7 @@ const DateRangePickerContent = forwardRef<HTMLDivElement, DateRangePickerProps>(
           <PopoverPrimitive.Anchor asChild>{pickerGroup}</PopoverPrimitive.Anchor>
           <PopoverPrimitive.Portal>
             <PopoverPrimitive.Content
+              {...dialogProps}
               sideOffset={6}
               align="start"
               collisionPadding={8}
@@ -480,7 +483,7 @@ const DateRangePickerContent = forwardRef<HTMLDivElement, DateRangePickerProps>(
               className="vds-date-range-picker-content"
               data-size={size}
               dir={direction}
-              onOpenAutoFocus={(event) => event.preventDefault()}
+              onOpenAutoFocus={focusPickerOnOpen}
               {...focusReturn}
             >
               {overlayBody}

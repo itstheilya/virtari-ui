@@ -48,9 +48,14 @@
     --button-light: color-mix(
       in oklch,
       oklch(from var(--button-color-solid) 0.97 calc(c * 0.45) h / 0.6) min(100%, var(--button-lit) * 10),
-      var(--vds-press-light, color-mix(in oklch, currentColor 16%, transparent))
+      var(--button-press-light, var(--vds-press-light, color-mix(in oklch, currentColor 16%, transparent)))
     );
-    --button-light-hold: calc(100% - var(--button-lit) * 6);
+    /* The flash itself stops where the label still reads at 4.5:1, then settles lower. */
+    --button-light-peak: calc(100% - var(--button-lit) * 5.2);
+    --button-light-hold: calc(100% - var(--button-lit) * 2.9);
+    /* How much of the press light a fine pointer brings just by pointing. The
+     * liquid press light is a bright flash, so there it is a small share. */
+    --button-sheen: calc(55% - var(--button-lit) * 3.4);
 
     /* ── Focus ── */
     --button-focus-ring-color: var(--vds-color-ring, var(--button-color-solid));
@@ -290,6 +295,13 @@
     --button-border:        transparent;
     --button-border-hover:  transparent;
     --button-border-active: transparent;
+  }
+
+  /* A tinted button is lit in its own ink, which darkens the tint under the
+   * label: less light keeps the label at 4.5:1 while it is pressed. */
+  .vds-button:is([data-variant="outline"], [data-variant="ghost"], [data-variant="soft"]) {
+    --button-press-light: color-mix(in oklch, currentColor 7%, transparent);
+    --button-sheen: calc(70% - var(--button-lit) * 4.6);
   }
 
   /* Pressed glass is denser: its label keeps its contrast under the press light. */

@@ -1,4 +1,4 @@
-import { cn } from "../../lib/utils";
+import { cn } from "../../lib/utils/cn";
 import type { ComponentRef, Ref } from "react";
 import * as AlertDialogPrimitive from "../../lib/primitives/alert-dialog";
 
@@ -9,7 +9,7 @@ import * as AlertDialogPrimitive from "../../lib/primitives/alert-dialog";
  * differences are semantic:
  *
  *   • role="alertdialog" via the underlying primitive
- *   • Escape and outside-click do NOT dismiss by default
+ *   • Outside-click does NOT dismiss; Escape closes it like Cancel
  *   • Resolution is via <AlertDialogAction> or <AlertDialogCancel>
  *   • No `showCloseButton` / `preventCloseOn*` props — by design
  *

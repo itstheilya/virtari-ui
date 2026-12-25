@@ -1,4 +1,4 @@
-import { cn } from "../../lib/utils";
+import { cn } from "../../lib/utils/cn";
 import {
   Background,
   BackgroundVariant,
@@ -19,7 +19,6 @@ import {
   useMemo,
   useState,
   type HTMLAttributes,
-  type ReactNode,
 } from "react";
 
 export type FlowTone =

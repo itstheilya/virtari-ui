@@ -20,6 +20,7 @@ React Native package of Virtari Native (snapshot 0.1.0). It mirrors the web pack
 - Compose TableCaption, TableHeader, TableBody, TableFooter, TableRow, TableHead and TableCell inside Table. variant, rows, size and density are independent, with the web's names and defaults.
 - Columns line up by measuring the widest cell. Set width on a TableHead for an exact column, or layout="fixed" for equal shares. A wide table scrolls sideways by itself.
 - Put sticky="start" or "end" on the TableHead only. Body cells of that column follow, and several pinned columns on one edge stack.
+- On a tablet with a pointer, rows with onPress and sortable heads show a hover tint. density="comfortable" gives rows 56 points and wider padding there; do not use compact for touch.
 - For a header that stays while the body scrolls, set stickyHeader and give the table a height or maxHeight in style.
 - sortable on a TableHead makes its label a button. Sort the rows yourself in onSort and pass sortDirection.
 - onPress on a TableRow makes the row one button for touch and for screen readers. A plain text cell is otherwise read together with its column name.
@@ -29,8 +30,16 @@ React Native package of Virtari Native (snapshot 0.1.0). It mirrors the web pack
 
 - Do not give a row onPress when its cells hold buttons or checkboxes: on a phone the row becomes a single element and hides them from screen readers. Use DataTable for that.
 - Every row is drawn. For more than about 50 rows use native-data-table with virtualization.
-- Measured columns grow with their content and shrink only when size, density or the system text size changes.
+- Measured columns grow with their content. Columns that were stretched to fill the table are measured afresh when it gets narrower, as after a rotation or a split, and all of them when size, density or the system text size changes.
 - plain and ghost tables with a pinned column paint it in the canvas color. On another background, set backgroundColor in the table's style.
 - sticky, colSpan and column places are read from the children of a row, so a custom cell that spans columns must take a colSpan prop itself.
 
 Related package IDs: `native-data-table`, `native-text`. Discover their focused skills from the catalog; do not load all packages at once.
+
+## Always
+
+- Every color, space, size, radius, type size, shadow and spring comes from the theme (`useTheme()`). Never write a literal value.
+- Every pressable is the Virtari `Pressable`, with a role, a name and a state.
+- Lay out with `start` and `end`, never `left` and `right`. Nothing may overlap or clip in right-to-left, with large text, or in a glass surface mode.
+- Search the installed source before building: a component that exists is installed with `virtari add <item>`, not rebuilt.
+- Done means typecheck, tests and the native rule check pass. The full rules and conventions are kept once, in the `virtari-react-native` skill, which is installed next to this one; [design contracts](references/design.md) links to them.

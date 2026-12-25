@@ -110,10 +110,11 @@ for (const era of ['legacy', 'modern']) test(`Official client STDIO: ${era}, out
 
   await t.test('rules, surface modes, motion, icons and skills answer by exact name', async () => {
     const rules = payload(await client.callTool({ name: 'list_records', arguments: { collection: 'rules', platform: 'react', limit: 50 } }));
-    assert.equal(rules.total, snapshot.rules.filter(rule => rule.area === 'react').length);
-    assert.ok(rules.items.every(rule => rule.area === 'react' && rule.failsOn && rule.doInstead));
+    assert.equal(rules.total, snapshot.rules.filter(rule => ['react', 'all'].includes(rule.area)).length);
+    assert.ok(rules.items.every(rule => ['react', 'all'].includes(rule.area) && rule.failsOn && rule.doInstead));
+    assert.ok(rules.items.some(rule => rule.id === 'VCP001'));
     const design = payload(await client.callTool({ name: 'list_records', arguments: { collection: 'rules', platform: 'design-file', limit: 50 } }));
-    assert.ok(design.total > 0 && design.items.every(rule => rule.id.startsWith('VDF')));
+    assert.ok(design.total > 0 && design.items.every(rule => /^(VDF|VCP)\d{3}$/.test(rule.id)) && design.items.some(rule => rule.id.startsWith('VDF')));
     const modes = payload(await client.callTool({ name: 'list_records', arguments: { collection: 'modes' } }));
     assert.deepEqual(modes.items.map(mode => mode.id).sort(), ['bordered', 'elevated', 'glass', 'liquid-glass', 'tonal']);
     assert.ok(modes.items.every(mode => mode.react.includes(`data-surface-style="${mode.id}"`) && mode.useFor && mode.never));
@@ -134,7 +135,8 @@ for (const era of ['legacy', 'modern']) test(`Official client STDIO: ${era}, out
       const start = payload(await client.callTool({ name: 'get_started', arguments: { area } }));
       assert.equal(start.available, true);
       assert.ok(start.instructions.length > 500);
-      assert.deepEqual(start.rules.map(rule => rule.id), snapshot.rules.filter(rule => rule.area === area).map(rule => rule.id));
+      assert.deepEqual(start.rules.map(rule => rule.id), snapshot.rules.filter(rule => rule.area === area || rule.area === 'all').map(rule => rule.id));
+      assert.match(start.componentDecisions, /virtari-component-decisions/);
       assert.equal(start.surfaceModes.length, 5);
       assert.ok(start.skills.length > 0 && start.skills.every(record => record.id !== start.skillId));
     }
@@ -176,6 +178,85 @@ for (const era of ['legacy', 'modern']) test(`Official client STDIO: ${era}, out
     const good = payload(await client.callTool({ name: 'check_code', arguments: { platform: 'react-native', files: [{ path: 'Screen.tsx', content: 'import { View } from "react-native";\nimport { useTheme } from "@virtari-packages/native-core";\nexport function Screen() {\n  const theme = useTheme();\n  return <View style={{ backgroundColor: theme.color.bg, padding: theme.spacing.insetSurface }} />;\n}\n' }] } }));
     assert.deepEqual([good.ok, good.findings], [true, []]);
     assert.ok(good.inventory.tokens > 100);
+  });
+
+  await t.test('platform filters every collection, or says why it cannot', async () => {
+    const list = async (collection, platform) => payload(await client.callTool({ name: 'list_records', arguments: { collection, platform, limit: 50 } }));
+    const full = async (collection, id) => payload(await client.callTool({ name: 'get_record', arguments: { collection, id } })).record;
+    const reactPackages = new Set(snapshot.packages.filter(pkg => pkg.platform !== 'react-native').map(pkg => pkg.id));
+    const examples = await list('examples', 'react');
+    assert.ok(examples.total > 0 && examples.total < snapshot.examples.length);
+    assert.ok(examples.items.every(item => item.sourceId.startsWith('apps/docs/') || item.packageIds.some(id => reactPackages.has(id))));
+    assert.equal(examples.note, undefined);
+    if (hasNative) {
+      const native = await list('examples', 'react-native');
+      assert.ok(native.total > 0 && native.items.every(item => item.sourceId.startsWith('native/')));
+      assert.equal(examples.total + native.total, snapshot.examples.length);
+      const sources = await list('sources', 'react-native');
+      assert.ok(sources.items.every(item => !item.id.startsWith('packages/') && !item.id.startsWith('apps/')));
+      assert.ok(sources.total < snapshot.sources.length);
+    }
+    for (const collection of ['tokens', 'utilities']) {
+      const web = await list(collection, 'web');
+      assert.ok(web.total > 0 && web.items.every(item => /^packages\/(?!react-)/.test(item.sourceId)), collection);
+      assert.equal((await list(collection, 'react')).total, snapshot[collection].length);
+      // The names exist only as CSS, and the answer says so instead of looking like an empty catalog.
+      const none = await list(collection, 'react-native');
+      assert.equal(none.total, 0);
+      assert.match(none.note, new RegExp(`No ${collection} record belongs to react-native\\. They belong to: react, web\\.`));
+    }
+    const modes = await list('modes', 'react-native');
+    assert.equal(modes.total, 5);
+    assert.ok(modes.items.every(mode => mode.reactNative));
+    const motion = await list('motion', 'react-native');
+    assert.equal(motion.total, snapshot.motion.filter(role => role.reactNative).length);
+    assert.equal((await list('motion', 'web')).total, snapshot.motion.length);
+    const sections = await list('sections', 'web');
+    assert.ok(sections.total > 0);
+    for (const item of sections.items) assert.ok((await full('sections', item.id)).sourcePaths.every(source => !source.startsWith('native/')), item.id);
+    const icons = await list('icons', 'react');
+    assert.equal(icons.total, snapshot.icons.length);
+    assert.match(icons.note, /No icons record names a platform, so the platform filter was not applied/);
+    // Collections that carried the field before answer as before.
+    assert.equal((await list('charts', 'react-native')).total, snapshot.charts.filter(chart => chart.platform === 'react-native').length);
+    assert.equal((await list('skills', 'design-file')).note, undefined);
+    assert.equal(payload(await client.callTool({ name: 'list_records', arguments: { collection: 'examples' } })).note, undefined);
+  });
+
+  await t.test('check_code never passes a file that does not parse', async () => {
+    const check = async (platform, path, content) => (await client.callTool({ name: 'check_code', arguments: { platform, files: [{ path, content }] } }));
+    const broken = 'export const A = () => <div><span></div>;\nconst = ;\n';
+    for (const platform of hasNative ? ['react', 'react-native'] : ['react']) {
+      const outcome = payload(await check(platform, 'src/Broken.tsx', broken));
+      assert.equal(outcome.ok, false, platform);
+      assert.deepEqual(outcome.findings, []);
+      assert.ok(outcome.syntaxErrors.length >= 2 && outcome.syntaxErrors.every(error => error.file === 'src/Broken.tsx' && error.line >= 1 && error.column >= 1 && error.message));
+      assert.deepEqual(outcome.syntaxErrors.map(error => error.line), [...outcome.syntaxErrors.map(error => error.line)].sort((a, b) => a - b));
+      assert.match(outcome.notices.join(' '), /src\/Broken\.tsx does not parse/);
+    }
+    for (const [path, content, message] of [
+      ['a.css', '.a { color: var(--vds-color-text);\n', /\{ is never closed/],
+      ['b.css', '.b { color: var(--vds-color-text); } }\n', /\} closes no block/],
+      ['c.css', '/* open\n.c { color: var(--vds-color-text); }\n', /comment is never closed/],
+      ['d.scss', '.d { content: "open; }\n', /string is never closed/],
+      ['e.ts', 'export const value: = 1;\n', /./],
+    ]) {
+      const outcome = payload(await check('react', path, content));
+      assert.equal(outcome.ok, false, path);
+      assert.match(outcome.syntaxErrors.map(error => error.message).join(' '), message, path);
+    }
+    // Code that parses is judged by the rules alone, in every file type the check reads.
+    for (const [path, content] of [
+      ['ok.tsx', 'import type { ReactNode } from "react";\nexport function Box<T extends ReactNode>({ children }: { children: T }) {\n  return <section aria-label="Box">{children}</section>;\n}\n'],
+      ['ok.jsx', 'export const Box = ({ children }) => <section aria-label="Box">{children}</section>;\n'],
+      ['ok.ts', 'export enum Side { Start, End }\nexport const side = <T,>(value: T) => value satisfies T;\n'],
+      ['ok.css', '/* it\'s fine */\n@layer app { .a { content: "{"; &:hover { color: var(--vds-color-text); } } }\n'],
+      ['ok.scss', '// it\'s { fine\n.a { .b { color: var(--vds-color-text); } }\n'],
+      ['ok.html', '<main><p>Unclosed markup is not judged</main>\n'],
+    ]) {
+      const outcome = payload(await check('react', path, content));
+      assert.deepEqual([outcome.ok, outcome.syntaxErrors, outcome.findings], [true, [], []], path);
+    }
   });
 
   await t.test('resource discovery, encoded IDs, source chunks and prompt validation', async () => {

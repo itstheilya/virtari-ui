@@ -1,10 +1,10 @@
-import { Children, Fragment, cloneElement, isValidElement, useMemo, type ReactElement, type ReactNode, type Ref } from "react";
-import type { StyleProp, ViewProps, ViewStyle } from "react-native";
+import { Children, Fragment, cloneElement, isValidElement, useMemo, useRef, useState, type ReactElement, type ReactNode, type Ref } from "react";
+import { useWindowDimensions, type LayoutChangeEvent, type StyleProp, type ViewProps, type ViewStyle } from "react-native";
 import Animated, { useAnimatedStyle, useSharedValue } from "react-native-reanimated";
-import { ButtonGroupContext, type ButtonColor, type ButtonProps, type ButtonSize, type ButtonVariant } from "../button";
-import { useReducedMotion, useTheme } from "../../lib/core";
+import { BUTTON_SIZES, ButtonGroupContext, type ButtonColor, type ButtonProps, type ButtonSize, type ButtonVariant } from "../button";
+import { readableText, useReducedMotion, useTheme, type Theme } from "../../lib/core";
 import { composeHandlers, springTo, type ViewRef } from "../../lib/utils";
-import { GROUP_GAPS, GROUP_PRESS_SCALE, SEAM } from "./ButtonGroup.tokens";
+import { GROUP_GAPS, GROUP_PRESS_SCALE, LETTER, SEAM, WIDE_SCRIPT_FROM } from "./ButtonGroup.tokens";
 
 export interface ButtonGroupProps extends Omit<ViewProps, "role" | "ref" | "style"> {
   /** These four are defaults for the buttons inside. A button's own props win. */
@@ -13,9 +13,9 @@ export interface ButtonGroupProps extends Omit<ViewProps, "role" | "ref" | "styl
   size?: ButtonSize;
   disabled?: boolean;
   orientation?: "horizontal" | "vertical";
-  /** Joins the buttons into one bar that presses as one body. The buttons must be its direct children. */
+  /** Joins the buttons into one bar that presses as one body. The buttons must be its direct children. A row that does not fit becomes a column. */
   attached?: boolean;
-  /** Buttons share the full width equally. */
+  /** Buttons share the full width equally, and stack when their labels would not fit side by side. */
   fullWidth?: boolean;
   style?: StyleProp<ViewStyle>;
   children?: ReactNode;
@@ -23,15 +23,32 @@ export interface ButtonGroupProps extends Omit<ViewProps, "role" | "ref" | "styl
 }
 
 /** Actions that belong together. Name it with `accessibilityLabel` when the buttons alone do not say what for. */
-export function ButtonGroup({ color, variant, size, disabled, orientation = "horizontal", attached = false, fullWidth = false, style, children, ref, ...props }: ButtonGroupProps) {
+export function ButtonGroup({ color, variant, size, disabled, orientation = "horizontal", attached = false, fullWidth = false, style, children, onLayout, ref, ...props }: ButtonGroupProps) {
   const theme = useTheme();
   const reduced = useReducedMotion();
   const context = useMemo(() => ({ color, variant, size, disabled, attached }), [color, variant, size, disabled, attached]);
-  const vertical = orientation === "vertical";
   const give = useSharedValue(1);
   const pressing = useAnimatedStyle(() => ({ transform: [{ scale: give.value }] }));
+  const screen = useWindowDimensions();
 
   const items = flatten(children);
+  const gap = attached ? 0 : theme.space[GROUP_GAPS[size ?? "md"]];
+  const [room, setRoom] = useState(0);
+  // Equal shares cannot be measured before they are given, so the labels are judged by their length.
+  const cramped = fullWidth && room > 0
+    && Math.max(...items.map((child) => labelWidth(theme, child, size, screen.fontScale)), 0) * items.length + gap * (items.length - 1) > room;
+  // A bar that hugs its buttons shows only the room it was given, so it is judged by what was drawn, and tried again when the window changes.
+  const widths = useRef<number[]>([]);
+  const [spilledAt, setSpilledAt] = useState<string | null>(null);
+  const windowKey = `${screen.width}|${screen.fontScale}|${items.length}`;
+  const hugging = attached && !fullWidth && orientation === "horizontal";
+  const judge = (width: number) => {
+    const drawn = Array.from({ length: items.length }, (_, index) => widths.current[index]);
+    if (!hugging || spilledAt === windowKey || !width || drawn.some((w) => w === undefined)) return;
+    if (drawn.reduce<number>((sum, w) => sum + (w ?? 0), 0) > width + items.length) setSpilledAt(windowKey);
+  };
+  const vertical = orientation === "vertical" || cramped || (hugging && spilledAt === windowKey);
+
   const buttons = !attached && !fullWidth ? children : items.map((child, index) => {
     const first = index === 0, last = index === items.length - 1;
     const bordered = (child.props.variant ?? variant) === "outline";
@@ -45,8 +62,15 @@ export function ButtonGroup({ color, variant, size, disabled, orientation = "hor
       overflow: "hidden",
     };
     const own = child.props.style;
-    const placed: StyleProp<ViewStyle> = [corners, { flexShrink: 1 }, fullWidth && !vertical ? { flexGrow: 1, flexBasis: 0 } : null];
+    const placed: StyleProp<ViewStyle> = [corners, { flexShrink: hugging && !vertical ? 0 : 1 }, fullWidth && !vertical ? { flexGrow: 1, flexBasis: 0 } : null];
     return cloneElement(child, {
+      ...(hugging ? {
+        onLayout: composeHandlers(child.props.onLayout, (event: LayoutChangeEvent) => {
+          if (vertical) return;
+          widths.current[index] = event.nativeEvent.layout.width;
+          judge(room);
+        }),
+      } : null),
       // A focused button rises above its neighbour, so its ring is whole.
       style: (state) => [placed, state.focusVisible ? { zIndex: 1 } : null, typeof own === "function" ? own(state) : own],
       ...(attached ? {
@@ -62,9 +86,13 @@ export function ButtonGroup({ color, variant, size, disabled, orientation = "hor
         {...props}
         ref={ref}
         role="group"
+        onLayout={composeHandlers(onLayout, (event: LayoutChangeEvent) => {
+          setRoom(event.nativeEvent.layout.width);
+          judge(event.nativeEvent.layout.width);
+        })}
         style={[
           { flexDirection: vertical ? "column" : "row", alignSelf: fullWidth ? "stretch" : "flex-start", alignItems: "stretch", maxWidth: "100%" },
-          attached ? null : { gap: theme.space[GROUP_GAPS[size ?? "md"]], flexWrap: vertical || fullWidth ? "nowrap" : "wrap" },
+          attached ? null : { gap, flexWrap: vertical || fullWidth ? "nowrap" : "wrap" },
           style,
           attached ? pressing : null,
         ]}
@@ -73,6 +101,17 @@ export function ButtonGroup({ color, variant, size, disabled, orientation = "hor
       </Animated.View>
     </ButtonGroupContext.Provider>
   );
+}
+
+/** About how wide a button must be to show its label on one line. */
+function labelWidth(theme: Theme, child: ReactElement<ButtonProps>, size: ButtonSize | undefined, fontScale: number): number {
+  const own = child.props.size ?? size ?? "md";
+  const metrics = BUTTON_SIZES[own];
+  const words = readableText(child.props.children);
+  if (!words) return theme.size[own];
+  const letters = Array.from(words).reduce((sum, char) => sum + (char.codePointAt(0)! >= WIDE_SCRIPT_FROM ? 1 : LETTER), 0);
+  const sections = [child.props.leftSection, child.props.rightSection].filter(Boolean).length * (metrics.icon + metrics.gap);
+  return letters * theme.fontSize[metrics.text] * Math.max(1, fontScale) + sections + theme.space[metrics.padding] * 2 + 2;
 }
 
 function flatten(children: ReactNode): Array<ReactElement<ButtonProps>> {

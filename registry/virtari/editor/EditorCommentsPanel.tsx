@@ -7,7 +7,7 @@ import {
   IconTrash,
   IconX,
 } from "../icons";
-import { cn } from "../../lib/utils";
+import { cn } from "../../lib/utils/cn";
 import type { EditorCommentThread } from "./types";
 
 interface EditorCommentsPanelProps {

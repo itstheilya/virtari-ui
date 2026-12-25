@@ -1,0 +1,12 @@
+@layer design-system.components {
+  .vds-shader {
+    /* The surface the shader melts into. Set it when the parent is not the page. */
+    --shader-ground: var(--vds-canvas-bg, var(--vds-color-bg));
+    --shader-fade-size: 45%;
+    --shader-reveal: var(--vds-transition-slow, 400ms ease-out);
+  }
+
+  .vds-shader[data-fill] {
+    --shader-ground: var(--vds-surface-bg, var(--vds-canvas-bg));
+  }
+}

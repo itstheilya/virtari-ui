@@ -1,4 +1,4 @@
-import { useEffect, useState, type ReactNode, type Ref } from "react";
+import { useContext, useEffect, useState, type ReactNode, type Ref } from "react";
 import { Image, View, type ImageStyle, type LayoutChangeEvent, type StyleProp, type TextProps, type TextStyle, type ViewProps, type ViewStyle } from "react-native";
 import Animated, { useAnimatedStyle, useSharedValue } from "react-native-reanimated";
 import { scheduleOnRN } from "react-native-worklets";
@@ -14,7 +14,7 @@ import { BaseText, ContentStyleContext, Surface, controlText, useReducedMotion, 
 import { Icon } from "../icons";
 import { Pressable, type PressableProps } from "../../lib/primitives";
 import { composeHandlers, fadeTo, springTo, useEvent, type ViewRef } from "../../lib/utils";
-import { FileUploadItemContext, useFileUploadContext, useFileUploadItemContext } from "./context";
+import { FileUploadColumnsContext, FileUploadItemContext, useFileUploadContext, useFileUploadItemContext } from "./context";
 import { FILE, LEAVE } from "./FileUpload.tokens";
 import { formatBytes } from "./format";
 import type { FileStatus, UploadFile } from "./types";
@@ -46,6 +46,7 @@ export function FileUploadItemRoot({ file, progress, status: ownStatus, error, o
   const open = useSharedValue(1);
   const shown = useSharedValue(0);
   const gap = theme.space[2];
+  const columns = useContext(FileUploadColumnsContext);
 
   useEffect(() => { shown.value = fadeTo(1, "normal", "swift", reduced); }, [shown, reduced]);
   const gone = useEvent(() => {
@@ -69,7 +70,7 @@ export function FileUploadItemRoot({ file, progress, status: ownStatus, error, o
 
   return (
     <FileUploadItemContext.Provider value={{ file, progress, status, error, onRetry, remove }}>
-      <Animated.View role="listitem" pointerEvents={leaving ? "none" : "auto"} style={[leaving ? { overflow: "hidden" } : null, closing]}>
+      <Animated.View role="listitem" pointerEvents={leaving ? "none" : "auto"} style={[leaving ? { overflow: "hidden" } : null, columns > 1 ? { width: `${100 / columns}%`, paddingEnd: gap } : null, closing]}>
         <Surface
           {...props}
           ref={ref}

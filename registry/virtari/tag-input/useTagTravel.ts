@@ -1,5 +1,5 @@
 import { useCallback, useLayoutEffect, useRef, type RefObject } from "react";
-import { prefersReducedMotion } from "../../lib/utils";
+import { prefersReducedMotion } from "../../lib/utils/spring";
 
 const TAG = ":scope > [data-tag]:not([data-motion='exit'])";
 
@@ -54,7 +54,7 @@ export function useTagTravel(rootRef: RefObject<HTMLElement | null>, value: stri
 
   return useCallback(() => {
     const root = rootRef.current;
-    if (!root || prefersReducedMotion() || root.closest("[data-vds-no-micro]")) return;
+    if (!root || prefersReducedMotion(root) || root.closest("[data-vds-no-micro]")) return;
     before.current = new Map(
       Array.from(root.querySelectorAll<HTMLElement>(TAG), (tag) => [tag, tag.getBoundingClientRect()]),
     );
