@@ -43409,6 +43409,54 @@
       "line": 224
     },
     {
+      "id": "packages/react-shaders/src/Shader.tokens.css:4:5",
+      "name": "--shader-ground",
+      "value": "var(--vds-canvas-bg, var(--vds-color-bg))",
+      "selector": ".vds-shader",
+      "conditions": [
+        "@layer design-system.components"
+      ],
+      "category": "component",
+      "sourceId": "packages/react-shaders/src/Shader.tokens.css",
+      "line": 4
+    },
+    {
+      "id": "packages/react-shaders/src/Shader.tokens.css:5:5",
+      "name": "--shader-fade-size",
+      "value": "45%",
+      "selector": ".vds-shader",
+      "conditions": [
+        "@layer design-system.components"
+      ],
+      "category": "component",
+      "sourceId": "packages/react-shaders/src/Shader.tokens.css",
+      "line": 5
+    },
+    {
+      "id": "packages/react-shaders/src/Shader.tokens.css:6:5",
+      "name": "--shader-reveal",
+      "value": "var(--vds-transition-slow, 400ms ease-out)",
+      "selector": ".vds-shader",
+      "conditions": [
+        "@layer design-system.components"
+      ],
+      "category": "component",
+      "sourceId": "packages/react-shaders/src/Shader.tokens.css",
+      "line": 6
+    },
+    {
+      "id": "packages/react-shaders/src/Shader.tokens.css:10:5",
+      "name": "--shader-ground",
+      "value": "var(--vds-surface-bg, var(--vds-canvas-bg))",
+      "selector": ".vds-shader[data-fill]",
+      "conditions": [
+        "@layer design-system.components"
+      ],
+      "category": "component",
+      "sourceId": "packages/react-shaders/src/Shader.tokens.css",
+      "line": 10
+    },
+    {
       "id": "packages/react-sidebar/src/Sidebar.css:35:5",
       "name": "--vds-control-backdrop",
       "value": "none",

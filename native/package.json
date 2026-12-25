@@ -8,6 +8,7 @@
   "scripts": {
     "tokens:build": "node scripts/build-tokens.mjs",
     "charts:build": "node scripts/build-charts-core.mjs",
+    "shaders:build": "node scripts/build-shaders-core.mjs",
     "typecheck": "tsc -p .",
     "test": "jest",
     "example": "pnpm --filter @virtari-packages/native-example start",

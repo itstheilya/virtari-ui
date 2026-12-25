@@ -187,6 +187,8 @@ Set `surfaceStyle` once on the provider. Components and `Surface` draw the mode;
 - `virtari-native-segmented-control`: One choice out of two to five, all visible, on a track whose tile can be dragged.
 - `virtari-native-select`: Select for one value, Combobox for search and several values, and SelectField for a label, help and error. Short lists open as a menu, long ones as a sheet with search.
 - `virtari-native-separator`: Thin line between regions, horizontal or vertical, with optional words in the middle.
+- `virtari-native-shaders`: Themed backgrounds and textures drawn on the graphics chip with Skia, with the same shaders, palettes and props as the web pack.
+- `virtari-native-shaders-core`: Shader sources, palettes, grain and cost limits, the same as on the web.
 - `virtari-native-sidebar`: Side navigation that is a drawer following the finger on phones and a column that folds into an icon rail on tablets.
 - `virtari-native-skeleton`: Placeholder shapes while content loads, and a crossfade to the real content.
 - `virtari-native-slider`: Picks a number or a range by dragging, with marks, a value bubble and a vertical layout.

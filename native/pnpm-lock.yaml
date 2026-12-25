@@ -923,6 +923,20 @@ importers:
         specifier: workspace:*
         version: link:../native-utils
 
+  packages/native-shaders:
+    dependencies:
+      '@virtari-packages/native-core':
+        specifier: workspace:*
+        version: link:../native-core
+      '@virtari-packages/native-shaders-core':
+        specifier: workspace:*
+        version: link:../native-shaders-core
+      '@virtari-packages/native-utils':
+        specifier: workspace:*
+        version: link:../native-utils
+
+  packages/native-shaders-core: {}
+
   packages/native-sidebar:
     dependencies:
       '@virtari-packages/native-core':
