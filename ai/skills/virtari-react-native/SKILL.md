@@ -82,6 +82,7 @@ The foundation packages: `native-core` (provider, `useTheme`, `createStyles`, `S
 | VDN022 | negative margins, negative insets, a fixed `translateX` or `translateY` | change the parent's gap or padding role | node src/virtari/ai/virtari-native-check.mjs |
 | VDN025 | `surfaceStyle` on a `ThemeScope` around a single card, field or control | set the mode once, on the app or a large region | node src/virtari/ai/virtari-native-check.mjs |
 | VDN026 | importing `expo-blur`, `expo-glass-effect` or another blur package; `backdropFilter` | `Surface`, and a glass mode on the provider: `surfaceStyle={glass}` | node src/virtari/ai/virtari-native-check.mjs |
+| VDN027 | a horizontal `TabsList` or `SegmentedControl` directly under another one, or first in the panel of horizontal tabs | one selector, and the second level as in "One level of selection" | node src/virtari/ai/virtari-native-check.mjs |
 | VDN030 | `Text`, `TextInput`, `Pressable`, `Touchable*`, `Switch`, `Modal`, `Button`, `Alert`, `ActivityIndicator` or `SafeAreaView` from react-native; control roles and press handlers on a `View` or a `Text` | the Virtari component | node src/virtari/ai/virtari-native-check.mjs |
 | VDN031 | importing `@virtari-packages/*` in a project that has `virtari.json` | import from the local target | node src/virtari/ai/virtari-native-check.mjs |
 | VDN032 | a field with no `Field` around it and no `accessibilityLabel`; an icon-only or empty button with no `accessibilityLabel` | a `Field` with a label, or `accessibilityLabel` | node src/virtari/ai/virtari-native-check.mjs |
@@ -98,21 +99,24 @@ Until every rule above has an automatic check, these hold without exception:
 3. **Never a bare string in a `View`.** Text goes in `Text` or `Heading` from `native-text`.
 4. **Everything has a role, a name and a state**: `accessibilityRole`, `accessibilityLabel` for anything without visible text, `accessibilityState`. Words come from props, so they can be translated.
 5. **Start and end, never left and right**: `marginStart`, `paddingEnd`, `start`, `end`. Layout mirrors by itself; transforms, gestures and measured positions do not, so multiply those by `useDirection() === "rtl" ? -1 : 1`.
-6. **Text grows.** Never a fixed `height` on a box that holds text; use `minHeight`. Never turn off font scaling.
-7. **Springs move things, fades fade them.** Exits are shorter than entrances and never bounce. Pass `useReducedMotion()` to every `springTo`. Never animate a text color with a spring.
-8. **Glass comes from `Surface`.** Never draw your own blur, never lower a fill's opacity, never glass inside glass. Which parts are glass in each surface style is decided by the theme, not by the screen.
-9. **Status is never color alone.** Add an icon, text or shape. A solid fill takes only its own `on…` ink.
-10. **Overlays** use `usePresence`, `Overlay` and `Surface role="overlay"`, with `useAnchor` when they belong to a trigger, and render only while `presence.mounted`.
+6. **Nested corners follow the container.** Inner radius = outer radius minus the gap (border plus padding), never below zero: `innerRadius(outer, gap, own)` from `native-core`. `own` is the role the part keeps when the gap is larger than the corner. With several levels, one level at a time. Components do this themselves.
+7. **Text grows.** Never a fixed `height` on a box that holds text; use `minHeight`. Never turn off font scaling.
+8. **Springs move things, fades fade them.** Exits are shorter than entrances and never bounce. Pass `useReducedMotion()` to every `springTo`. Never animate a text color with a spring.
+9. **Glass comes from `Surface`.** Never draw your own blur, never lower a fill's opacity, never glass inside glass. Which parts are glass in each surface style is decided by the theme, not by the screen.
+10. **Status is never color alone.** Add an icon, text or shape. A solid fill takes only its own `on…` ink.
+11. **Overlays** use `usePresence`, `Overlay` and `Surface role="overlay"`, with `useAnchor` when they belong to a trigger, and render only while `presence.mounted`.
 
 ## The five surface modes
 
 Tonal is built in. Every other mode is installed on its own, with `npx virtari add surface-<mode>` (or `npx virtari init --surface <mode>`), and exports one object: `bordered`, `elevated`, `glass` or `liquidGlass`. Install only the mode the app ships.
 
 ```tsx
-import { liquidGlass } from "./virtari/surfaces/liquid-glass"; // or @virtari-packages/native-surface-liquid-glass
+import { crystalGlass } from "./virtari/surfaces/liquid-glass"; // or @virtari-packages/native-surface-liquid-glass
 
-<VirtariProvider surfaceStyle={liquidGlass}>
+<VirtariProvider surfaceStyle={crystalGlass}>
 ```
+
+`crystalGlass` is light enough to scroll on a phone: moving selections, bars and overlays are live, and the rest holds still while things move. `liquidGlass`, from the same package, makes every piece live. Choose it only when the person asks for that.
 
 Set `surfaceStyle` once on the provider, never as a string. A glass mode brings its own material. Components and `Surface` draw the mode; application code uses the same roles in every mode and never imports a mode inside a component.
 
@@ -216,7 +220,7 @@ Set `surfaceStyle` once on the provider, never as a string. A glass mode brings 
 - `virtari-native-tag-input`: Text field that turns words into removable tags, with paste, validation and spoken feedback.
 - `virtari-native-text`: Text and Heading with the Virtari type scale, tones and direction-aware alignment.
 - `virtari-native-textarea`: Multi-line text field that grows with its text between minRows and maxRows.
-- `virtari-native-theme-switch`: Eight animated switches between the light and the dark theme, with the same drawings as on the web.
+- `virtari-native-theme-switch`: Nine animated switches between the light and the dark theme, with the same drawings as on the web.
 - `virtari-native-theme-transition`: Changes the theme of the whole app behind a wave, dripping paint, a ripple, a circle or blinds, or through water that bends the screen, drawn with Skia.
 - `virtari-native-timeline`: Events in order along a line, vertical or horizontal, with status marks, cards, badges and times.
 - `virtari-native-toast`: Short messages above the app that can be swiped away, stacked, updated by a promise and answered with an action.
@@ -227,5 +231,6 @@ Set `surfaceStyle` once on the provider, never as a string. A glass mode brings 
 - `virtari-native-tree-view`: Nested rows that unfold in place, with optional single or multiple selection.
 - `virtari-native-utils`: Springs, fades and the small hooks every Virtari Native component is built with.
 - `virtari-native-visually-hidden`: Text that a screen reader speaks and nobody sees.
+- `virtari-native-wave`: Sends one wave of color across the app or a box, for a change of theme, a box whose content changes or a confirmation, drawn with Skia. The new content comes in behind the wave, and the wave bends what it passes.
 
 Icons: import each icon by itself, `import IconCheck from "@tabler/icons-react-native/IconCheck"`, because the package index loads thousands. The names are the same as on the web; with the MCP server search the `icons` collection.

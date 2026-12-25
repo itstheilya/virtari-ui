@@ -120,7 +120,7 @@ export function EditableCell<TData>({ cell, mode = "text", getValue, format = St
       accessibilityLabel={`${name}, ${initial == null || initial === "" ? labels.noValue : format(initial)}`}
       accessibilityHint={labels.edit}
       onPress={edit.start}
-      radius={theme.radius.sm}
+      radius={theme.radius.action}
       style={({ pressed, hovered }) => [
         styles.value,
         { gap: theme.space[1.5], minHeight: theme.size["2xs"], justifyContent: flexAlign[align], marginHorizontal: -theme.space[2], paddingHorizontal: theme.space[2] },

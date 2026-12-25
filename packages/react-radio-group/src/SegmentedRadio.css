@@ -35,6 +35,8 @@
   }
 
   .vds-segmented-radio[data-orientation="vertical"] {
+    /* A tall capsule would curve under the first and last label. */
+    --segmented-radius: min(var(--vds-radius-segmented, 0.5rem), var(--vds-radius-7, 1.5rem));
     grid-auto-flow: row;
     flex-direction: column;
     align-items: stretch;
@@ -110,7 +112,6 @@
     z-index: 1;
     outline: var(--segmented-focus-ring-width) solid var(--segmented-focus-ring-color);
     outline-offset: var(--segmented-focus-ring-offset);
-    box-shadow: 0 0 0 4px var(--vds-color-primary-a4), 0 0 12px 2px var(--vds-color-primary-a2);
     @media (forced-colors: active) {
       outline: 2px solid Highlight;
       outline-offset: 2px;
@@ -140,7 +141,6 @@
   .vds-segmented-radio[data-error] .vds-segmented-radio-item:focus-visible {
     outline: var(--segmented-focus-ring-width) solid var(--segmented-focus-ring-color);
     outline-offset: var(--segmented-focus-ring-offset);
-    box-shadow: 0 0 0 4px var(--vds-color-danger-a4), 0 0 12px 2px var(--vds-color-danger-a2);
     @media (forced-colors: active) {
       outline: 2px solid Highlight;
       outline-offset: 2px;

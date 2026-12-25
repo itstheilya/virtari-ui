@@ -73,7 +73,7 @@ These paths are relative to the installed skill bundle root. Load the focused sk
 - `virtari-react-segmented-control/SKILL.md` — Single-value segmented radio control sharing the Tabs segmented track and nested-radius styling.
 - `virtari-react-select/SKILL.md` — Single-choice Select and searchable, multiple, asynchronous or virtualized Combobox compositions.
 - `virtari-react-separator/SKILL.md` — Separate adjacent regions with decorative or semantic horizontal and vertical rules and optional horizontal labels.
-- `virtari-react-shaders/SKILL.md` — Draw themed backgrounds and textures on the graphics chip for chosen places: a hero, a card header, an empty state, one marked card, and shaders that answer touch, drag, scroll or a control. One Shader component, 35 shaders, nine palettes, one shared WebGL context.
+- `virtari-react-shaders/SKILL.md` — Draw themed backgrounds and textures on the graphics chip for chosen places: a hero, a card header, an empty state, one marked card, and shaders that answer touch, drag, scroll or a control. One Shader component, 37 shaders, nine palettes, one shared WebGL context.
 - `virtari-react-sidebar/SKILL.md` — Application sidebar shell with independent header/body/footer regions, logical placement and controlled or internal collapse state.
 - `virtari-react-skeleton/SKILL.md` — Reserve loading geometry using rectangular or circular placeholders sized to the forthcoming content.
 - `virtari-react-slider/SKILL.md` — Primitive-backed numeric slider with automatic thumb rendering and direction support.
@@ -92,6 +92,7 @@ These paths are relative to the installed skill bundle root. Load the focused sk
 - `virtari-react-tooltip/SKILL.md` — Provider-scoped supplemental labels with portaled placement, color variants and an optional arrow.
 - `virtari-react-tree-view/SKILL.md` — Hierarchical item display with controlled expansion and optional single/multiple selection; current keyboard behavior is limited.
 - `virtari-react-visually-hidden/SKILL.md` — Keep short accessible text in the accessibility tree while visually hiding it with the shared core utility.
+- `virtari-react-wave/SKILL.md` — Send one wave of color across the page or a box, for a change of theme, a box whose content changes, or a confirmation. The new content comes in behind the wave, and the wave bends what it passes.
 - `virtari-react-yoopta-editor/SKILL.md` — Yoopta block editor with Virtari chrome and plugins, distinct document state and extension exports.
 
 ## Web foundation packages
@@ -188,7 +189,7 @@ These paths are relative to the installed skill bundle root. Load the focused sk
 - `virtari-native-tag-input/SKILL.md` — Text field that turns words into removable tags, with paste, validation and spoken feedback.
 - `virtari-native-text/SKILL.md` — Text and Heading with the Virtari type scale, tones and direction-aware alignment.
 - `virtari-native-textarea/SKILL.md` — Multi-line text field that grows with its text between minRows and maxRows.
-- `virtari-native-theme-switch/SKILL.md` — Eight animated switches between the light and the dark theme, with the same drawings as on the web.
+- `virtari-native-theme-switch/SKILL.md` — Nine animated switches between the light and the dark theme, with the same drawings as on the web.
 - `virtari-native-theme-transition/SKILL.md` — Changes the theme of the whole app behind a wave, dripping paint, a ripple, a circle or blinds, or through water that bends the screen, drawn with Skia.
 - `virtari-native-timeline/SKILL.md` — Events in order along a line, vertical or horizontal, with status marks, cards, badges and times.
 - `virtari-native-toast/SKILL.md` — Short messages above the app that can be swiped away, stacked, updated by a promise and answered with an action.
@@ -199,6 +200,7 @@ These paths are relative to the installed skill bundle root. Load the focused sk
 - `virtari-native-tree-view/SKILL.md` — Nested rows that unfold in place, with optional single or multiple selection.
 - `virtari-native-utils/SKILL.md` — Springs, fades and the small hooks every Virtari Native component is built with.
 - `virtari-native-visually-hidden/SKILL.md` — Text that a screen reader speaks and nobody sees.
+- `virtari-native-wave/SKILL.md` — Sends one wave of color across the app or a box, for a change of theme, a box whose content changes or a confirmation, drawn with Skia. The new content comes in behind the wave, and the wave bends what it passes.
 
 ## Foundations
 

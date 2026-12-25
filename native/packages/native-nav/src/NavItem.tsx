@@ -117,6 +117,8 @@ function Row({ active, disabled, asChild, children, style, accessibilityState, a
         return [
           {
             flexDirection: "row", alignItems: "center", gap: metrics.gap,
+            // Along a bar the item is as high as the bar, so its mark reaches the bar's own line.
+            flexGrow: vertical ? undefined : 1,
             minHeight: theme.size[metrics.height], paddingVertical: theme.space[1], paddingEnd: NAV_PADDING, paddingStart: NAV_PADDING + indent,
             borderRadius: paint.radius, backgroundColor: paint.background, boxShadow: paint.shadow,
           },

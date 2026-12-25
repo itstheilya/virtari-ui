@@ -55,7 +55,7 @@ render(<Textarea aria-label="Pulse" typingPulse={false} />); await wait();
 check(!textarea().classList.contains("vds-textarea--pulse"), "disabling typing pulse clears transient class");
 render(<Textarea aria-label="Invalid pulse" aria-invalid="grammar" typingPulse />);
 textarea().focus(); textarea().dispatchEvent(new KeyboardEvent("keydown", { key: "c", bubbles: true }));
-check(getComputedStyle(textarea()).getPropertyValue("--_textarea-ring").trim() === getComputedStyle(textarea()).getPropertyValue("--vds-color-danger-a4").trim(), "invalid pulse uses the danger ring role");
+check(getComputedStyle(textarea()).getPropertyValue("--_textarea-pulse").trim() === getComputedStyle(textarea()).getPropertyValue("--vds-color-danger-a4").trim(), "invalid pulse uses the danger role");
 render(<TextareaField label="Controlled" value="Hello" readOnly showCounter />);
 check(document.querySelector(".vds-field-meta-item--counter")?.textContent === "5", "controlled counter follows supplied value");
 const sizes = ["2xs", "xs", "sm", "md", "lg", "xl", "2xl"] as const;

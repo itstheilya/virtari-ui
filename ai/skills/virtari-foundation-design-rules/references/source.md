@@ -129,14 +129,42 @@ An interactive target is never smaller than 24px, and never smaller than 44px on
 
 | Thing | Token | Default mode |
 | --- | --- | --- |
-| Text field, select, textarea | `--vds-radius-control` | 12px |
+| Text field, select | `--vds-radius-input` | 12px |
+| Text area, vertical group of fields | `--vds-radius-control` | 12px |
 | Button, toggle, tab | `--vds-radius-button` | 20px |
 | Card, panel, content group | `--vds-radius-card` | 20px |
 | Dialog, drawer, sheet | `--vds-radius-dialog` | 28px |
 | Badge, chip, avatar | `--vds-radius-badge`, `--vds-radius-full` | full |
 | Checkbox, kbd, tooltip | `--vds-radius-checkbox`, `--vds-radius-kbd`, `--vds-radius-tooltip` | at most 8px |
 
-The pixel values change with `data-radius` (`sharp`, `soft`, `round`, `pill`), which is why the token is used and never the number. A surface nested inside another surface has a smaller radius than its parent. `Card` inside `Card` computes this itself; do not set the inner radius by hand.
+The pixel values change with `data-radius` (`sharp`, `soft`, `round`, `pill`), which is why the token is used and never the number. In `round` and `pill` every one-line control is a full capsule: button, field, tab, segmented control, toggle, menu row, page number, calendar day. Text areas, cards, dialogs and other surfaces keep a finite corner (16 to 32px), and a checkbox stays a rounded square so that it is not taken for a radio.
+
+### Radius hierarchy
+
+A part inside a rounded container follows the container's curve. There is one formula:
+
+`inner radius = outer radius - gap`, where the gap is the container's border plus its padding, and the result is never below zero.
+
+| Case | Inner radius |
+| --- | --- |
+| The gap is smaller than the outer radius | outer radius minus the gap. A 24px panel with a 1px border and 4px of padding holds 19px rows. |
+| The gap is as large as the outer radius, or larger | The curves are too far apart to be seen as one. The part keeps its own role from the table above, no rounder than the container. It does not become square. |
+| The container is a capsule | The part inside is a capsule too: `--vds-radius-full` minus any gap is still full. |
+| A one-line part in a large surface | Its own role. A capsule button in a card is right; the formula sets the least a corner needs, not the most. |
+| The part can hold several lines or rows | A capsule only while it is one line high: `min(var(--vds-radius-input), var(--vds-radius-7))` stops at 24px. |
+| Several levels | One level at a time, each from the result of the level around it: 28px, 12px gap, 16px, 8px gap, 8px. Never from the outermost corner. |
+| The part touches the edge (gap 0) | The container clips it with `overflow: hidden`, or it takes the outer radius minus the border. |
+| Unequal padding | The larger gap of the two sides that meet in that corner. |
+
+Virtari components work this out themselves: segmented controls, tabs, menus, select and command lists, field actions, bottom navigation and `Card` in `Card`. Do not set their inner corners. For an element of your own, subtract with tokens, and keep the result of each level in an `--app-*` property for the next:
+
+```css
+.panel { border-radius: var(--vds-radius-card); padding: var(--vds-space-2); }
+.panel__tile {
+  --app-tile-radius: max(var(--vds-radius-xs), calc(var(--vds-radius-card) - var(--vds-space-2)));
+  border-radius: var(--app-tile-radius);
+}
+```
 
 ### Color: pick by role
 
@@ -164,11 +192,13 @@ The pixel values change with `data-radius` (`sharp`, `soft`, `round`, `pill`), w
 | Hover, pressed, selected row | `--vds-color-surface-hover`, `--vds-color-surface-active`, `--vds-color-surface-selected` |
 | Hover and pressed on a solid | `--vds-color-{intent}-solid-hover`, `--vds-color-{intent}-solid-active` |
 | Link | `--vds-color-text-link`, `--vds-color-text-link-hover`, underlined |
-| Focus ring | `--vds-color-ring`, `--vds-focus-ring-width`, `--vds-focus-ring-offset` |
+| Keyboard focus on anything that is pressed (button, link, tab, card, checkbox) | the ring: `--vds-color-ring`, `--vds-focus-ring-width`, `--vds-focus-ring-offset` |
+| A field while someone types in it | its own 1px edge in `--vds-field-focus-border`, with `--vds-field-focus-shadow`; no ring and no glow. Invalid: `--vds-field-focus-border-error` |
 | Validation ring | `--vds-color-ring-error`, `--vds-color-ring-success`, `--vds-color-ring-warning` |
 
 `{intent}` is `primary`, `success`, `warning`, `danger`, `info` or `accent`.
 
+- Focus has three looks and no others. Something that is pressed gets the ring, under `:focus-visible` only, so a mouse never shows it. A text field turns its own edge to ink. A page of text (`Editor`, `YooptaEditor`, `CodeEditor`) gets no frame, because the caret already marks the place. Never add a glow, a halo or a second line to any of them.
 - Use the pairs in the table. Any other pairing has not been checked for contrast. Body text needs 4.5:1; control boundaries, icons, focus rings and selected indicators need 3:1.
 - A solid fill takes only its own `--vds-color-on-{intent}` ink. `--vds-color-on-warning` is dark and the others are light, so never hard-code white.
 - Never use a numbered step in application code (`--vds-color-primary-9`, `--vds-color-neutral-a4`, or the legacy `--vds-color-primary-500`). Steps exist to be themed.
@@ -226,6 +256,21 @@ Use `Text` and `Heading`. In CSS use `--vds-text-xs` to `--vds-text-6xl`, `--vds
 
 Always name the animated properties: a transition with no property animates everything. Entering surfaces ease out; dismissal is direct. Springs (`--vds-spring-press`, `-quick`, `-slide`, `-settle`, `-glide`, `-bud`, `-gel`, `-swell`) are used with their own `-duration` token and only on `translate`, `scale` or `rotate`; [motion](./motion.md) says which one and why. The duration tokens become 0ms under `prefers-reduced-motion`, so motion built from them is already safe; motion built from raw values is not.
 
+A control that changes the theme shows its new state first. The page follows `THEME_LEAD` (240 ms) later, with every effect. `ThemeSwitch` does this by itself; another control sets its own state and then calls `startThemeTransition(update, { effect, lead: THEME_LEAD })`.
+
+### A wave
+
+`react-wave` sends one wave of color across the page or a box, and the new content comes in behind it. It is the largest movement Virtari has, so it needs a reason.
+
+| Moment | Use |
+| --- | --- |
+| The theme changes | `<ThemeSwitch effect={themeWave()} />` |
+| A box becomes something else because of an action: a payment that went through, a plan that was upgraded | `playWave({ target, origin, update })` |
+| An important action succeeded and nothing on the page changes | `playWave({ origin })` |
+| Navigation, tabs, menus, hover, typing, automatic saving, a list that refreshes, an error, a destructive action | No wave |
+
+One wave at a time, always as the answer to an action, and the result is also written in words.
+
 ### Breakpoints
 
 `640`, `768`, `1024`, `1280`, `1536`px, or the `sm:` `md:` `lg:` `xl:` `2xl:` utility prefixes. No other widths.
@@ -242,6 +287,50 @@ Overlapping components always come from taking a box out of the layout or from s
 6. A row that can run out of room must wrap (`Cluster` wraps by default) or its text must truncate; it must never push a sibling under another.
 7. Text is never positioned over an image or another surface without a scrim.
 8. Every screen is checked at 375px. Nothing scrolls sideways except a table inside `ScrollArea`.
+
+## One level of selection
+
+A row of tabs, segments or pills says: choose one, and what is below changes. Two such rows on top of each other ask the reader to work out which row rules which, and the second row looks like the answer to the first. **Never stack two tab-like selectors**: not `Tabs` on `Tabs`, not a `SegmentedControl` under `TabsList`, not a row of pill buttons or chips under either, and not a bar of tabs on a phone screen that already has a mode switch above it.
+
+When the content really has two levels, keep one selector and show the other level in one of these ways:
+
+| The second level | Show it as |
+| --- | --- |
+| Two to six small things | all of them together, in a `Grid`. Nothing to choose, nothing hidden. |
+| Parts of one topic that are read one after another | headings on one page, with a list of contents beside it |
+| Five or more destinations | a vertical list beside the panel: `Nav`, or `Tabs orientation="vertical"` |
+| A setting of the panel, such as a period or a view | a `Select` or `DropdownMenu` at the end of the panel's header |
+| Steps in an order | a `Stepper` |
+| The main parts of an app on a phone | `BottomNav` at the bottom, and no tab row for the same choice at the top |
+
+```tsx
+// Wrong: the second row changes with the first, and four of five components are hidden
+<Stack>
+  <SegmentedControl aria-label="Gesture">…</SegmentedControl>
+  <SegmentedControl aria-label="Component">…</SegmentedControl>
+  <Preview id={component} />
+</Stack>
+
+// Right: one choice, and everything it leads to is in view
+<Stack>
+  <SegmentedControl aria-label="Gesture">…</SegmentedControl>
+  <Grid minItemWidth="var(--vds-surface-width-xs)">
+    {components.map((id) => <Preview key={id} id={id} />)}
+  </Grid>
+</Stack>
+```
+
+Two independent settings side by side in one `Cluster`, such as a period and a chart type, are not stacked. If they wrap under each other on a phone, one of them becomes a `Select`.
+
+## The marker of the current item
+
+A bar with a line along its bottom edge has one line, not two. When the current item is marked with a line, that marker **lies on the bar's bottom line and is one with it**: same edge, no gap, and the bar's line does not show through under it. A line that floats in the middle of the bar, under the text, is wrong.
+
+1. The item is as high as the bar. Then its bottom edge is the bar's bottom edge, and the marker needs no measured offset.
+2. `Header` with `Nav variant="underline"`, `"reveal"` or `"tab"` in a section, and `TabsList variant="underline"`, do this by themselves. Do not add padding, a margin or a fixed height around them.
+3. A bar without a bottom line, such as a floating capsule, marks with a fill (`variant="pill"`) or with the text color, never with a line that has nothing to lie on.
+4. The marker is 2px, in `--vds-color-primary-solid`. Selection is also carried by the text color and by `aria-current` or `aria-selected`.
+5. In a column the same holds for the line at the side: the marker lies on the divider between the list and the panel.
 
 ## Error pages
 
@@ -290,6 +379,8 @@ An error page is a full-height section of its own with the message in the exact 
 | VDS023 | important | `!important` | plain selectors; Virtari styles are layered and lose to them |
 | VDS024 | focus-removed | `outline: none`, `0`, `transparent` or `hidden`, except under `:focus:not(:focus-visible)` | keep the shared focus ring |
 | VDS025 | surface-mode | `data-surface-style` with a value the installed tokens do not define, or set on a single card, field or control | set the mode once, on the root or a large region |
+| VDS026 | stacked-selectors | a horizontal `TabsList` or `SegmentedControl` directly under another one, or first in the panel of horizontal tabs | one selector, and the second level as in "One level of selection" |
+| VDS027 | floating-marker | `text-decoration: underline` or `text-underline-offset` on a selector for the current item (`[aria-current]`, `[data-current]`, `[data-active]`, `[aria-selected]`) | `Nav variant="underline"` inside `Header`, or `Tabs`, which put the marker on the bar's line |
 | VDS030 | raw-element | raw `<button>`, `<input>`, `<select>`, `<textarea>`, `<dialog>`, `<table>`, `<hr>`, also through `createElement`, `as=` or `motion.*`; `role="button"` and similar on a plain element; click handlers on non-interactive elements | the Virtari component |
 | VDS031 | package-import | importing `@virtari-packages/*` in a project that has `virtari.json` | import from the local target |
 | VDS032 | unnamed-control | a form control with no `id`, wrapping label or field, `aria-label` or `aria-labelledby`; an icon-only or empty button with no `aria-label` | a bound `Label`, or `aria-label`; for `Select`, name the `SelectTrigger` |
@@ -318,6 +409,7 @@ When a design genuinely needs a value that no token expresses, the fix is to add
 These still need eyes, and step 4 of the loop exists for them:
 
 - whether the right role was chosen (a `danger` fill on a decorative badge passes the checker)
+- whether nested corners follow the radius hierarchy
 - whether a surface mode's rules hold: one step between nested levels, no double borders, at most two glass layers
 - contrast of a pairing that is not in the color table
 - overlap caused by content, such as a long translated label in a narrow column, or by stacking items in one grid cell
@@ -332,7 +424,7 @@ Which component to use for a need, when a new component may be made, when an ins
 
 ## Rules for the design file
 
-The same rules apply on the canvas, where the checker cannot run. They have their own IDs, `VDF001` to `VDF018`, in [design-file-rules.md](./design-file-rules.md): what fails, what to do instead, and whether the design tool's audit, the overlap audit or a review finds it. The `virtari-design-file` skill is the working method, and its `references/overlap-audit.mjs` checks overlap, spacing between variants and spill on a page read from the design tool.
+The same rules apply on the canvas, where the checker cannot run. They have their own IDs, `VDF001` to `VDF020`, in [design-file-rules.md](./design-file-rules.md): what fails, what to do instead, and whether the design tool's audit, the overlap audit or a review finds it. The `virtari-design-file` skill is the working method, and its `references/overlap-audit.mjs` checks overlap, spacing between variants and spill on a page read from the design tool.
 
 React Native has the same rules with `VDN` numbers in `native/docs/design-rules.md`, checked by `native/scripts/virtari-native-check.mjs`.
 

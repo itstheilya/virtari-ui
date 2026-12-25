@@ -6,6 +6,19 @@ import { LENS, addLens, canRefract, droplet, water } from "./refraction";
 export type ThemeTransitionEffect = "wave" | "drip" | "ripple" | "circle" | "blinds" | "water" | "droplet" | "fade" | "none";
 export type ThemeTransitionSide = "top" | "bottom" | "start" | "end";
 
+/** An effect from outside this package, such as `themeWave()` of `react-wave`. It runs `update` once and resolves when done. */
+export interface ThemeTransitionPlayer {
+  (update: () => void, options: Pick<ThemeTransitionOptions, "from" | "origin">): Promise<void>;
+  /** Called when the switch is hovered, focused or touched, to load what the effect needs. */
+  prepare?: () => void;
+}
+
+/**
+ * Milliseconds between the press and the effect. The control shows its new state
+ * at once, and the page follows when that has been seen.
+ */
+export const THEME_LEAD = 240;
+
 export interface ThemeTransitionOptions {
   /**
    * `wave` and `drip` cross the page from one side, `blinds` opens slats from one
@@ -13,7 +26,7 @@ export interface ThemeTransitionOptions {
    * two with the page bent by the edge, as through water: they need Chromium, and
    * are `wave` and `ripple` elsewhere. Default `wave`.
    */
-  effect?: ThemeTransitionEffect;
+  effect?: ThemeTransitionEffect | ThemeTransitionPlayer;
   /** Where `wave`, `drip` and `blinds` begin. Default `top`. */
   from?: ThemeTransitionSide;
   /** Where `ripple` and `circle` begin. Default the middle of the page. */
@@ -22,6 +35,11 @@ export interface ThemeTransitionOptions {
   duration?: number;
   /** Color of the ribbon ahead of `wave`, `drip` and `ripple`. Default the primary color. `false` leaves it out. */
   crest?: string | false;
+  /**
+   * Wait this long, in milliseconds, before the effect starts. For a control that
+   * shows its new state first: set that state, then call with `THEME_LEAD`. `ThemeSwitch` does this by itself.
+   */
+  lead?: number;
 }
 
 const DURATION = { wave: 950, drip: 1000, ripple: 850, circle: 550, blinds: 700, water: 1200, droplet: 1100, fade: 250 };
@@ -53,7 +71,7 @@ function adopt() {
   return { sheet, drop: () => { document.adoptedStyleSheets = document.adoptedStyleSheets.filter((each) => each !== sheet); } };
 }
 
-const motionIsOff = () => prefersReducedMotion() || document.documentElement.hasAttribute("data-vds-no-micro");
+export const motionIsOff = () => prefersReducedMotion() || document.documentElement.hasAttribute("data-vds-no-micro");
 
 function centerOf(origin: ThemeTransitionOptions["origin"], width: number, height: number) {
   if (!origin) return { x: width / 2, y: height / 2 };
@@ -74,16 +92,23 @@ function sideOf(from: ThemeTransitionSide): Side {
  * or with reduced motion, the theme changes in one step. Resolves when done.
  */
 export async function startThemeTransition(update: () => void, options: ThemeTransitionOptions = {}): Promise<void> {
-  const { from = "top", origin, crest = "var(--vds-color-primary-solid)" } = options;
+  const { from = "top", origin, lead = 0, crest = "var(--vds-color-primary-solid)" } = options;
   let { effect = "wave" } = options;
   if ((effect === "water" || effect === "droplet") && !canRefract()) effect = effect === "water" ? "wave" : "ripple";
   const apply = () => flushSync(update);
   if (typeof document === "undefined") return update();
 
+  if (lead > 0 && effect !== "none" && !motionIsOff() && !document.hidden) await new Promise((resolve) => { setTimeout(resolve, lead); });
+
   const { sheet, drop } = adopt();
-  if (effect === "none" || motionIsOff() || document.hidden || !document.startViewTransition) {
+  const settle = () => requestAnimationFrame(() => requestAnimationFrame(drop));
+  if (typeof effect === "function" && !motionIsOff()) {
+    try { await effect(() => { sheet.replaceSync(STILL); try { update(); } finally { settle(); } }, { from, origin }); } catch (error) { drop(); throw error; }
+    return;
+  }
+  if (typeof effect === "function" || effect === "none" || motionIsOff() || document.hidden || !document.startViewTransition) {
     sheet.replaceSync(STILL);
-    try { apply(); } finally { requestAnimationFrame(() => requestAnimationFrame(drop)); }
+    try { apply(); } finally { settle(); }
     return;
   }
 

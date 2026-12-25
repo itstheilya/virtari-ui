@@ -120,7 +120,7 @@ function CountryRow({ entry, name, selected, divided, onSelect }: { entry: Count
         accessibilityLabel={`${name}, ${entry.dialCode}`}
         accessibilityState={{ checked: selected }}
         onPress={() => onSelect(entry.code)}
-        radius={theme.radius.element}
+        radius={theme.radius.navItem}
         ringInset
         style={({ pressed, hovered }) => [
           styles.row,

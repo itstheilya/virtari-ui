@@ -10,7 +10,7 @@ import { SegmentedControl, SegmentedControlItem } from "@virtari-packages/react-
 import { Slider } from "@virtari-packages/react-slider";
 import { Switch } from "@virtari-packages/react-switch";
 import { Toggle } from "@virtari-packages/react-toggle";
-import { IconArrowsShuffle, IconHeart, IconHeartFilled, IconHome, IconPlayerPauseFilled, IconPlayerPlayFilled, IconPlayerSkipBackFilled, IconPlayerSkipForwardFilled, IconPlaylist, IconRadio, IconRepeat, IconSearch, IconUser, IconVolume, IconVolumeOff } from "@virtari-packages/react-icons";
+import { IconArrowsShuffle, IconHeart, IconHeartFilled, IconHome, IconPlayerPauseFilled, IconPlayerPlayFilled, IconPlayerSkipBackFilled, IconPlayerSkipForwardFilled, IconPlaylist, IconRadio, IconRepeat, IconSearch, IconVolume, IconVolumeOff } from "@virtari-packages/react-icons";
 
 type Track = { id: string; title: [en: string, fa: string]; artist: [en: string, fa: string]; seconds: number; art: number };
 const TRACKS: Track[] = [
@@ -108,6 +108,7 @@ export const StageApp = memo(function StageApp({ persian, state }: { persian: bo
   const clock = (seconds: number) => `${number(Math.floor(seconds / 60))}:${(seconds % 60).toLocaleString(locale, { minimumIntegerDigits: 2 })}`;
   const { tab, setTab, place, setPlace, track, setTrack, at, setAt, playing, setPlaying, liked, setLiked, shuffle, setShuffle, repeat, setRepeat, volume, setVolume, muted, setMuted, output, setOutput, lossless, setLossless, even, setEven } = state;
   const go = (href: string) => (event: { preventDefault: () => void }) => { event.preventDefault(); setPlace(href); };
+  const show = (part: string) => (event: { preventDefault: () => void }) => { event.preventDefault(); setTab(part); };
   const now = TRACKS[track];
   const jump = (step: number) => { setTrack((track + step + TRACKS.length) % TRACKS.length); setAt(0); };
   const pick = (index: number) => { if (index === track) setPlaying(on => !on); else { setTrack(index); setAt(0); setPlaying(true); } };
@@ -132,11 +133,6 @@ export const StageApp = memo(function StageApp({ persian, state }: { persian: bo
         </div>
       </aside>
       <div className="app-main">
-        <SegmentedControl className="app-tabs" fullWidth value={tab} onValueChange={setTab} aria-label={t("View", "نما")}>
-          <SegmentedControlItem value="player">{t("Player", "پخش")}</SegmentedControlItem>
-          <SegmentedControlItem value="queue">{t("Up next", "بعدی‌ها")}</SegmentedControlItem>
-          <SegmentedControlItem value="sound">{t("Sound", "صدا")}</SegmentedControlItem>
-        </SegmentedControl>
         <div className="app-panels">
           <div className="app-panel" data-panel="player">
             <Card className="app-player">
@@ -209,11 +205,11 @@ export const StageApp = memo(function StageApp({ persian, state }: { persian: bo
           </div>
         </div>
       </div>
-      <BottomNav className="app-dock" position="static" safeArea={false} currentPath={place} aria-label={t("Sections", "بخش‌ها")}>
-        <BottomNavItem href="#listen" icon={<IconHome size={22} />} label={t("Listen", "شنیدن")} onClick={go("#listen")} />
-        <BottomNavItem href="#search" icon={<IconSearch size={22} />} label={t("Search", "جست‌وجو")} onClick={go("#search")} />
-        <BottomNavItem href="#library" icon={<IconPlaylist size={22} />} label={t("Library", "کتابخانه")} onClick={go("#library")} />
-        <BottomNavItem href="#you" icon={<IconUser size={22} />} label={t("You", "شما")} onClick={go("#you")} />
+      {/* On a phone one part shows at a time. The dock is the only thing that chooses it: no second row of tabs above. */}
+      <BottomNav className="app-dock" position="static" safeArea={false} currentPath={`#${tab}`} aria-label={t("View", "نما")}>
+        <BottomNavItem href="#player" icon={<IconPlayerPlayFilled size={22} />} label={t("Player", "پخش")} onClick={show("player")} />
+        <BottomNavItem href="#queue" icon={<IconPlaylist size={22} />} label={t("Up next", "بعدی‌ها")} onClick={show("queue")} />
+        <BottomNavItem href="#sound" icon={<IconVolume size={22} />} label={t("Sound", "صدا")} onClick={show("sound")} />
       </BottomNav>
     </div>
   );

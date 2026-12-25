@@ -52,7 +52,13 @@ jobs:
         run: pnpm registry:check && pnpm registry:test
 
       - name: Verify install weight budget
-        run: pnpm weight:check && node --test scripts/tests/utilities-purge.test.mjs
+        run: pnpm weight:check && node --test scripts/tests/utilities-purge.test.mjs scripts/tests/round-radius.test.mjs
 
       - name: Verify documentation
         run: pnpm --filter @virtari-packages/docs exec tsc --noEmit && pnpm --filter @virtari-packages/docs exec vite build
+
+      - name: Measure corners in round and pill mode
+        run: |
+          mkdir -p "$RUNNER_TEMP/browser" && cd "$RUNNER_TEMP/browser"
+          npm init -y > /dev/null && npm install playwright@1.61.1 && npx playwright install --with-deps chromium
+          node "$GITHUB_WORKSPACE/scripts/check-round-corners.mjs" "$GITHUB_WORKSPACE/apps/docs/dist"

@@ -52,11 +52,14 @@
     --_field-line: var(--vds-field-indicator-hover, transparent);
   }
 
-  .vds-select-trigger:focus-visible {
+  /* Open, it is the field in use, and says so the way a text field does. */
+  .vds-select-trigger[data-state="open"] {
     border-color: var(--select-trigger-focus-border-color);
-    outline: var(--vds-focus-ring-width) solid var(--vds-color-ring);
-    outline-offset: -1px;
-    box-shadow: 0 0 0 4px var(--select-trigger-focus-alpha), 0 0 12px 2px var(--select-trigger-focus-soft-alpha);
+  }
+
+  .vds-select-trigger:focus-visible {
+    outline: var(--select-trigger-focus-ring-width) solid var(--select-trigger-focus-ring-color);
+    outline-offset: var(--select-trigger-focus-ring-offset);
     @media (forced-colors: active) {
       outline: 2px solid Highlight;
       outline-offset: 2px;
@@ -158,7 +161,6 @@
   .vds-select-clear:focus-visible {
     outline: var(--vds-focus-ring-width) solid var(--vds-color-ring);
     outline-offset: -2px;
-    box-shadow: 0 0 0 4px var(--vds-color-primary-a4), 0 0 12px 2px var(--vds-color-primary-a2);
 
     @media (forced-colors: active) {
       outline: 2px solid Highlight;
@@ -288,7 +290,7 @@
   }
 
   .vds-select-viewport {
-    padding-block: var(--select-content-padding-block);
+    padding: var(--select-content-padding);
   }
 
   /* When position="popper", match trigger width */

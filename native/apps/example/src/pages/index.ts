@@ -74,4 +74,5 @@ export const pages: Record<string, ComponentType | undefined> = {
   Tooltip: lazy(() => import("./TooltipPage").then((page) => ({ default: page.TooltipPage }))),
   TreeView: lazy(() => import("./TreeViewPage").then((page) => ({ default: page.TreeViewPage }))),
   VisuallyHidden: lazy(() => import("./VisuallyHiddenPage").then((page) => ({ default: page.VisuallyHiddenPage }))),
+  Wave: lazy(() => import("./WavePage").then((page) => ({ default: page.WavePage }))),
 };

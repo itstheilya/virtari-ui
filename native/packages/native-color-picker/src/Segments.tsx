@@ -1,7 +1,7 @@
 import { StyleSheet, View } from "react-native";
 import { GestureDetector } from "react-native-gesture-handler";
 import Animated from "react-native-reanimated";
-import { BaseText, ControlGlass, useControlGlass, useTheme } from "@virtari-packages/native-core";
+import { BaseText, ControlGlass, innerRadius, useControlGlass, useTheme } from "@virtari-packages/native-core";
 import { Pressable } from "@virtari-packages/native-primitives";
 import { TravelDrop, glassPill, useTravel } from "@virtari-packages/native-travel";
 
@@ -20,7 +20,7 @@ export function Segments<T extends string>({ label, value, options, disabled = f
   const glass = useControlGlass();
   const inset = theme.space[1];
   const track = Math.min(glass ? theme.radius.full : theme.radius.segmented, theme.size.xs / 2);
-  const radius = Math.max(0, track - inset);
+  const radius = innerRadius(track, inset);
   const over = travel.hot ?? value;
   return (
     <View role="radiogroup" aria-label={label} style={{ backgroundColor: glass ? "transparent" : theme.color.bgMuted, borderRadius: track, padding: inset }}>

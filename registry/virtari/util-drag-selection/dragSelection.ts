@@ -6,6 +6,11 @@
  *
  * While it lasts the host carries `data-held` (the selection is pressed) and
  * `data-dragging` (it moves), and the item under it `data-drag-over`.
+ *
+ * A finger drags where the host says so with `data-touch-drag`: from the
+ * selected item only, or, with the value `all`, from anywhere on a row that
+ * does not scroll itself. The stylesheet gives the same parts their
+ * `touch-action`, or the browser takes the touch away for a scroll.
  */
 import { animateFrames, rubberBand } from "./spring";
 import type { Travel, TravelBox } from "./travel";
@@ -25,8 +30,13 @@ export interface DragSelectionOptions {
   give: number;
 }
 
-/** The pointer moves this far before a press becomes a drag. */
+/** The pointer moves this far before a press becomes a drag. A finger wavers more than a mouse. */
 const SLOP = 4;
+const TOUCH_SLOP = 8;
+/** A touch that has moved less than this (px) has no speed worth coasting on: it was all but a tap. */
+const TOUCH_COAST_FROM = 20;
+/** A finger resting on another item this long (ms) calls the selection over, as a drag would. */
+const TOUCH_REST = 140;
 /** Let go this far off the row, the drag is called off. */
 const ESCAPE = 64;
 /** A flick coasts on for this long (s), one item at most. */
@@ -45,7 +55,7 @@ const click = (item: HTMLElement) => {
 };
 
 export function dragSelection(host: HTMLElement, travel: Travel, options: DragSelectionOptions): () => void {
-  let press: { id: number; item: HTMLElement; start: number; from: number; dragged: boolean } | null = null;
+  let press: { id: number; item: HTMLElement; start: number; from: number; touch: boolean; dragged: boolean } | null = null;
   /** Where the pointer is along the row, and where the selection is taken. */
   let pointer = 0;
   let at = 0;
@@ -53,6 +63,7 @@ export function dragSelection(host: HTMLElement, travel: Travel, options: DragSe
   let over: HTMLElement | null = null;
   let swallow = false;
   let halt: (() => void) | null = null;
+  let resting = 0;
 
   const along = (e: PointerEvent) => (options.vertical() ? e.clientY : e.clientX);
   const scrolled = () => (options.vertical() ? host.scrollTop : host.scrollLeft);
@@ -76,6 +87,7 @@ export function dragSelection(host: HTMLElement, travel: Travel, options: DragSe
 
   const end = () => {
     press = null;
+    clearTimeout(resting);
     trail = [];
     mark(null);
     halt?.();
@@ -103,20 +115,36 @@ export function dragSelection(host: HTMLElement, travel: Travel, options: DragSe
     cancel();
   };
 
+  /** The enabled item nearest to a pointer that is on none. */
+  const beside = (e: PointerEvent) => {
+    const r = host.getBoundingClientRect();
+    const point = options.vertical() ? e.clientY - r.top - host.clientTop : e.clientX - r.left - host.clientLeft;
+    const spans = places();
+    return spans.length ? nearest(spans, point + scrolled()).item : undefined;
+  };
   const down = (e: PointerEvent) => {
     swallow = false;
     if (press || e.button !== 0 || !(e.target instanceof Element)) return;
-    const item = options.items().find((el) => el.contains(e.target as Element));
+    const touch = e.pointerType === "touch";
+    const anywhere = host.getAttribute("data-touch-drag") === "all";
+    pointer = along(e);
+    let item = options.items().find((el) => el.contains(e.target as Element));
+    // A fingertip is wider than the gap between two items.
+    if (!item && touch && anywhere) item = beside(e);
     const selected = options.selected();
     if (!item || !selected || isOff(item)) return;
-    // A finger drags only what it lands on: elsewhere the touch may be a scroll.
-    if (e.pointerType === "touch" && (item !== selected || !host.hasAttribute("data-touch-drag"))) return;
-    pointer = along(e);
+    // On a row that scrolls, a finger off the selection may be scrolling it.
+    if (touch && !anywhere && (item !== selected || !host.hasAttribute("data-touch-drag"))) return;
     // Measured in the row, so it holds while the row scrolls.
-    press = { id: e.pointerId, item, start: pointer + scrolled(), from: span(item).centre, dragged: false };
+    press = { id: e.pointerId, item, start: pointer + scrolled(), from: span(item).centre, touch, dragged: false };
     if (item === selected) {
       host.setAttribute("data-held", "");
       travel.lift(true);
+    } else if (touch) {
+      resting = window.setTimeout(() => {
+        begin();
+        follow();
+      }, TOUCH_REST);
     }
     window.addEventListener("pointermove", move);
     window.addEventListener("pointerup", up);
@@ -154,16 +182,21 @@ export function dragSelection(host: HTMLElement, travel: Travel, options: DragSe
       return true;
     });
   };
+  const begin = () => {
+    if (!press || press.dragged) return;
+    clearTimeout(resting);
+    press.dragged = true;
+    host.setAttribute("data-held", "");
+    host.setAttribute("data-dragging", "");
+    host.addEventListener("scroll", follow);
+    travel.lift(true);
+  };
   const move = (e: PointerEvent) => {
     if (!press || e.pointerId !== press.id) return;
     pointer = along(e);
     if (!press.dragged) {
-      if (Math.abs(pointer + scrolled() - press.start) < SLOP) return;
-      press.dragged = true;
-      host.setAttribute("data-held", "");
-      host.setAttribute("data-dragging", "");
-      host.addEventListener("scroll", follow);
-      travel.lift(true);
+      if (Math.abs(pointer + scrolled() - press.start) < (press.touch ? TOUCH_SLOP : SLOP)) return;
+      begin();
     }
     trail.push({ t: e.timeStamp, p: pointer });
     while (trail.length > 2 && e.timeStamp - trail[0]!.t > RECENT) trail.shift();
@@ -179,7 +212,7 @@ export function dragSelection(host: HTMLElement, travel: Travel, options: DragSe
   };
   const up = (e: PointerEvent) => {
     if (!press || e.pointerId !== press.id) return;
-    const { item, dragged } = press;
+    const { item, dragged, touch, start } = press;
     if (!dragged) return end();
     const r = host.getBoundingClientRect();
     const off = options.vertical()
@@ -188,13 +221,15 @@ export function dragSelection(host: HTMLElement, travel: Travel, options: DragSe
     let target: HTMLElement | null = null;
     if (off <= ESCAPE) {
       const spans = places();
+      const coast = touch && Math.abs(pointer + scrolled() - start) < TOUCH_COAST_FROM ? 0 : speed(e.timeStamp) * COAST;
       const here = spans.findIndex((s) => s.item === over);
-      const there = spans.indexOf(nearest(spans, at + speed(e.timeStamp) * COAST));
+      const there = spans.indexOf(nearest(spans, at + coast));
       target = spans[here + Math.sign(there - here)]?.item ?? null;
     }
     end();
-    // Let go inside the item it began on, the browser clicks it by itself.
-    const native = target === item && item.contains(document.elementFromPoint(e.clientX, e.clientY));
+    // Let go inside the item it began on, the browser clicks it by itself. Not
+    // after a finger has moved: there it is chosen here, and a late click dropped.
+    const native = !touch && target === item && item.contains(document.elementFromPoint(e.clientX, e.clientY));
     if (!native) {
       swallow = true;
       if (target && target !== options.selected()) (options.choose ?? click)(target);

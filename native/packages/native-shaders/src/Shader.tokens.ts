@@ -41,11 +41,14 @@ function toLab(color: string, under?: string): Lab {
   return rgbToLab(r * a + ur * (1 - a), g * a + ug * (1 - a), b * a + ub * (1 - a));
 }
 
+/** Colors that `readPalette` has read from a theme. */
+export interface ShaderColors { palette: ShaderPalette; dark: boolean }
+
 /**
  * The colors a shader draws with, from the theme: the ground is the canvas, or the panel
  * for a shader that fills one, and named palettes turn to the hues of the primary and accent colors.
  */
-export function readPalette(theme: Theme, palette: ShaderPaletteInput, fill: boolean, ground?: string): { palette: ShaderPalette; dark: boolean } {
+export function readPalette(theme: Theme, palette: ShaderPaletteInput, fill: boolean, ground?: string): ShaderColors {
   const base = toLab(ground ?? (fill ? theme.surface.surface.fill : theme.surface.canvas), theme.surface.canvas);
   const dark = base[0] < SHADER.darkBelow;
   if (typeof palette !== "string") return { palette: paletteFrom(palette.map((color) => toLab(color)), base), dark };

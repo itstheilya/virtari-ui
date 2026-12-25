@@ -30,7 +30,7 @@ export function SwipeRow({ actions: { start = [], end = [] }, style, children }:
   const reduced = useReducedMotion();
   const sign = useDirection() === "rtl" ? -1 : 1;
   // Positive uncovers the actions at the start, in either direction.
-  const x = useSharedValue(0), from = useSharedValue(0);
+  const x = useSharedValue(0), from = useSharedValue(0), rested = useSharedValue(0);
   const [side, setSide] = useState<"start" | "end" | null>(null);
   const [touched, setTouched] = useState(false);
   const high = start.length * SWIPE_ACTION, low = -end.length * SWIPE_ACTION;
@@ -48,7 +48,8 @@ export function SwipeRow({ actions: { start = [], end = [] }, style, children }:
     enabled: high > 0 || low < 0,
     activeOffsetX: [-12, 12],
     failOffsetY: [-10, 10],
-    onActivate: () => { "worklet"; from.value = x.value; scheduleOnRN(grab); },
+    // Whether a translation counts the way to activation differs by platform.
+    onActivate: (event) => { "worklet"; rested.value = x.value; from.value = x.value - event.translationX * sign; scheduleOnRN(grab); },
     onUpdate: (event) => {
       "worklet";
       const want = from.value + event.translationX * sign;
@@ -59,7 +60,7 @@ export function SwipeRow({ actions: { start = [], end = [] }, style, children }:
       "worklet";
       const speed = event.velocityX * sign;
       const aim = x.value + speed * 0.12;
-      const target = event.canceled ? from.value : aim > high / 2 && high > 0 ? high : aim < low / 2 && low < 0 ? low : 0;
+      const target = event.canceled ? rested.value : aim > high / 2 && high > 0 ? high : aim < low / 2 && low < 0 ? low : 0;
       x.value = springTo(target, "settle", reduced, speed);
       scheduleOnRN(rest, target);
     },

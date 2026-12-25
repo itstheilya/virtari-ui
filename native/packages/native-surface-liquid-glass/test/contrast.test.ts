@@ -36,15 +36,18 @@ describe.each(["light", "dark", "dark-oled"] as const)("muted ink, the weakest t
   // The glow inside the rim is strongest at the edge, where it has half its color. No text is nearer than that,
   // and most of it has no glow under it at all.
   const glow = [255, 255, 255, LIQUID_OPTICS.rim[dark ? "dark" : "light"] * 0.2 * 0.5];
+  // The shine of still glass has fallen to half where the first line of a card or a button begins.
+  const shine = [255, 255, 255, LIQUID_OPTICS.shine[dark ? "dark" : "light"] * 0.5];
   // The dye of a toggle that is on: 30% of the primary.
   const dye = `rgba(${parse(theme.color.primarySolid).slice(0, 3).join(", ")}, 0.3)`;
   const read = (ground: Rgb) => contrast(over([...ink, GLASS_MUTED_INK], ground), ground);
   const worst = (ground: (backdrop: Rgb) => Rgb) => Math.min(...backdrops.flatMap((backdrop) => [read(ground(backdrop)), read(over(glow, ground(backdrop)))]));
 
-  test.each(Object.keys(PIECES) as SurfaceRole[])("%s holds 4.5:1 under the tint alone, as iOS before 26 blends it", (role) => {
+  test.each(Object.keys(PIECES) as SurfaceRole[])("%s holds 4.5:1 under the tint alone, as iOS before 26 blends it, and with the shine of still glass", (role) => {
     const fill = parse(theme.surface[role].fill);
     expect(fill[3]).toBe(LIQUID_FLOOR[dark ? "dark" : "light"]);
     expect(worst((backdrop) => over(fill, backdrop))).toBeGreaterThanOrEqual(4.5);
+    expect(Math.min(...backdrops.map((backdrop) => read(over(shine, over(fill, backdrop)))))).toBeGreaterThanOrEqual(4.5);
   });
 
   test.each(Object.entries(PIECES))("%s holds 4.5:1 on the web's toned backdrop, with and without a dye", (role, piece) => {

@@ -79,6 +79,13 @@ React Native packages ship no stylesheet. Styles are objects built from the them
 - `edge` (export) from `@virtari-packages/native-shaders-core`; source: `native/packages/native-shaders-core/src/shaders/index.ts`.
 - `reveal` (export) from `@virtari-packages/native-shaders-core`; source: `native/packages/native-shaders-core/src/shaders/index.ts`.
 - `voice` (export) from `@virtari-packages/native-shaders-core`; source: `native/packages/native-shaders-core/src/shaders/index.ts`.
+- `SURGE_TIME` (export) from `@virtari-packages/native-shaders-core`; source: `native/packages/native-shaders-core/src/shaders/index.ts`.
+- `surge` (export) from `@virtari-packages/native-shaders-core`; source: `native/packages/native-shaders-core/src/shaders/index.ts`.
+- `surgeFront` (export) from `@virtari-packages/native-shaders-core`; source: `native/packages/native-shaders-core/src/shaders/index.ts`.
+- `BURST_TIME` (export) from `@virtari-packages/native-shaders-core`; source: `native/packages/native-shaders-core/src/shaders/index.ts`.
+- `burst` (export) from `@virtari-packages/native-shaders-core`; source: `native/packages/native-shaders-core/src/shaders/index.ts`.
+- `burstFront` (export) from `@virtari-packages/native-shaders-core`; source: `native/packages/native-shaders-core/src/shaders/index.ts`.
+- `BurstFront` (type) from `@virtari-packages/native-shaders-core`; source: `native/packages/native-shaders-core/src/shaders/index.ts`.
 
 ## Source type declarations
 
@@ -228,6 +235,38 @@ Source: `native/packages/native-shaders-core/src/settings.ts`
 export function densityFor(width: number, height: number, wanted: number, budget: number): number;
 ```
 
+Source: `native/packages/native-shaders-core/src/shaders/burst.ts`
+
+```tsx
+export interface BurstFront {
+  left: number;
+  top: number;
+  right: number;
+  bottom: number;
+  round: number;
+  /** How far the change from old to new reaches on either side of the outline. */
+  soft: number;
+  /** How hard the front bends what it passes, 0 to 1. */
+  force: number;
+  /** Lengths are multiples of this: 1 on a box the size of a phone. */
+  unit: number;
+  /** The front has left the box, so nothing of the old content is left. */
+  gone: boolean;
+}
+```
+
+Source: `native/packages/native-shaders-core/src/shaders/burst.ts`
+
+```tsx
+export function burstFront(progress: number, width: number, height: number, x: number, y: number, corner = 0): BurstFront;
+```
+
+Source: `native/packages/native-shaders-core/src/shaders/surge.ts`
+
+```tsx
+export function surgeFront(progress: number): { at: number; soft: number; gone: boolean };
+```
+
 Source: `native/packages/native-shaders-core/src/types.ts`
 
 ```tsx
@@ -300,6 +339,7 @@ export interface ShaderPalette {
 - `native/packages/native-shaders-core/src/palettes.ts`
 - `native/packages/native-shaders-core/src/settings.ts`
 - `native/packages/native-shaders-core/src/shaders/aurora.ts`
+- `native/packages/native-shaders-core/src/shaders/burst.ts`
 - `native/packages/native-shaders-core/src/shaders/caustics.ts`
 - `native/packages/native-shaders-core/src/shaders/chrome.ts`
 - `native/packages/native-shaders-core/src/shaders/cloth.ts`
@@ -331,6 +371,7 @@ export interface ShaderPalette {
 - `native/packages/native-shaders-core/src/shaders/smoke.ts`
 - `native/packages/native-shaders-core/src/shaders/stir.ts`
 - `native/packages/native-shaders-core/src/shaders/strata.ts`
+- `native/packages/native-shaders-core/src/shaders/surge.ts`
 - `native/packages/native-shaders-core/src/shaders/swipe.ts`
 - `native/packages/native-shaders-core/src/shaders/trail.ts`
 - `native/packages/native-shaders-core/src/shaders/voice.ts`

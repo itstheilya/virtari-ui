@@ -286,7 +286,7 @@ function Controls({ floating, vertical, children }: { floating: boolean; vertica
   const layout: ViewStyle = { flexDirection: vertical ? "column" : "row", alignItems: "center", justifyContent: "center", gap: theme.space[1.5] };
   if (!floating) return <View style={[layout, { minHeight: 24 }]}>{children}</View>;
   // Slides can be any picture, so the dots bring their own ground.
-  return <Surface role="navigation" radius={14} flat style={[layout, vertical ? { minWidth: 28, paddingVertical: theme.space[2] } : { minHeight: 28, paddingHorizontal: theme.space[2] }]}>{children}</Surface>;
+  return <Surface role="navigation" piece="control" radius={14} flat style={[layout, vertical ? { minWidth: 28, paddingVertical: theme.space[2] } : { minHeight: 28, paddingHorizontal: theme.space[2] }]}>{children}</Surface>;
 }
 
 interface SlideProps {

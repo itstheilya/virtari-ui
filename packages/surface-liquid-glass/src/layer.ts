@@ -5,8 +5,7 @@
 // `data-vds-glass-ready` and its own fill, border and shadow step aside. Without WebGL2 nothing
 // changes. Clear glass also sets `data-vds-glass-tone` ("light" or "dark") for the text on it.
 //
-// The behaviour and its numbers are adapted from Liquid Glass UI (MIT, Copyright (c) 2026 Bilal
-// Abdullah Gürşen, https://github.com/bilalgursen/liquid-glass), see THIRD_PARTY_NOTICES.md.
+// Notices: THIRD_PARTY_NOTICES.md.
 
 import { drawAround, drawDom } from './page-picture'
 import {
@@ -64,8 +63,8 @@ export type GlassOptics = {
   /**
    * How the rim bends. `edge` (default): along the rim, as deep as the bevel. `radial`: towards
    * the centre, by 6.5% of the viewport × `refraction`, over half the glass (`bendCurve`: how
-   * fast, `bendDepth`: how far). `bezel`: straight in from the rim (Glisse's glass,
-   * github.com/0kzh/glisse, MIT). `bendDepth` is then the bevel's width as a share of half the
+   * fast, `bendDepth`: how far). `bezel`: straight in from the rim.
+   * `bendDepth` is then the bevel's width as a share of half the
    * shorter side (1 is a dome; default 0.3 of the shorter side, 36px at most), `refraction` the
    * bend as a share of that width (default 2; below 0 it bends the other way), `dispersion` the
    * split of the colours (default 0.6) and `zoom` how much the middle magnifies; `bendCurve` and
@@ -146,6 +145,8 @@ export type GlassLayerOptions = GlassLayerTuning & {
    * stop, so the glass keeps its rim and its shadow. A host that scrolls its own content is never opened.
    */
   open?: boolean
+  /** Drawn this far before it comes into view (an IntersectionObserver margin), so that a scroll meets it ready. */
+  ahead?: string
 }
 export type GlassLayer = {
   host: HTMLElement
@@ -351,7 +352,7 @@ export function createGlassLayer(host: HTMLElement, options: GlassLayerOptions =
   const mount = alongside ? host.parentElement : host
   if (!mount) return null
   // Under everything the host draws itself at z-index -1 (a selection indicator).
-  canvas.style.cssText = 'position:absolute;z-index:-2;max-width:none;pointer-events:none;width:0;height:0'
+  canvas.style.cssText = 'position:absolute;z-index:-2;max-width:none;zoom:1;pointer-events:none;width:0;height:0'
   if (alongside) {
     mount.insertBefore(canvas, host)
     mounts.set(mount, (mounts.get(mount) ?? 0) + 1)
@@ -621,6 +622,7 @@ export function createGlassLayer(host: HTMLElement, options: GlassLayerOptions =
     ctx,
     dirty: true,
     visible: false,
+    rest: !!options.ahead,
     // What this glass is, for the light of a press (see GLOW in engine.ts): one that swells is a
     // button and takes the flash of a press; one that holds still (a card) is a surface.
     button: swell,
@@ -1339,10 +1341,14 @@ export function createGlassLayer(host: HTMLElement, options: GlassLayerOptions =
   target.addEventListener('pointercancel', onUp)
   target.addEventListener('pointerenter', onEnter)
   target.addEventListener('pointerleave', onLeave)
+  let seenOnce = false
   const io = new IntersectionObserver(([entry]) => {
+    const first = !view.visible && !seenOnce
     view.visible = entry.isIntersecting
-    dirty()
-  })
+    if (view.visible) seenOnce = true
+    // Drawn ahead of the screen, it is as it was when it comes back.
+    if (first || !options.ahead) dirty()
+  }, { rootMargin: options.ahead ?? '0px' })
   io.observe(host)
   const ro = new ResizeObserver(dirty)
   ro.observe(host)
@@ -1365,6 +1371,8 @@ export function createGlassLayer(host: HTMLElement, options: GlassLayerOptions =
     // The host scrolls its own content: the glass stays, and only its canvas is put back (unless the browser holds it).
     if (box === host) return pinned ? undefined : dirty()
     if (!clear) return
+    // Glass that goes by with the page has the same page behind it.
+    if (options.ahead && (!box || box.contains(host))) return
     if (!box) page.scrolled = true
     else if (box.contains(host)) page.stale = true
     else {

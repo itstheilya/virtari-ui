@@ -41,6 +41,8 @@ Then run it again without `--no-allow` and read the `allowed` list. Each `virtar
 | VDS023 | `!important` | plain selectors; Virtari styles are layered and lose to them | virtari check |
 | VDS024 | `outline: none`, `0`, `transparent` or `hidden`, except under `:focus:not(:focus-visible)` | keep the shared focus ring | virtari check |
 | VDS025 | `data-surface-style` with a value the installed tokens do not define, or set on a single card, field or control | set the mode once, on the root or a large region | virtari check |
+| VDS026 | a horizontal `TabsList` or `SegmentedControl` directly under another one, or first in the panel of horizontal tabs | one selector, and the second level as in "One level of selection" | virtari check |
+| VDS027 | `text-decoration: underline` or `text-underline-offset` on a selector for the current item (`[aria-current]`, `[data-current]`, `[data-active]`, `[aria-selected]`) | `Nav variant="underline"` inside `Header`, or `Tabs`, which put the marker on the bar's line | virtari check |
 | VDS030 | raw `<button>`, `<input>`, `<select>`, `<textarea>`, `<dialog>`, `<table>`, `<hr>`, also through `createElement`, `as=` or `motion.*`; `role="button"` and similar on a plain element; click handlers on non-interactive elements | the Virtari component | virtari check |
 | VDS031 | importing `@virtari-packages/*` in a project that has `virtari.json` | import from the local target | virtari check |
 | VDS032 | a form control with no `id`, wrapping label or field, `aria-label` or `aria-labelledby`; an icon-only or empty button with no `aria-label` | a bound `Label`, or `aria-label`; for `Select`, name the `SelectTrigger` | virtari check |
@@ -55,8 +57,9 @@ Render the screen at 375, 768 and 1280 wide, in light and dark, and with `dir="r
 | Does anything overlap, clip or scroll sideways? | a fixed height on text, a fixed width, or content longer than the design assumed |
 | Is the gap inside each group smaller than the gap between groups? | the wrong `gap` step, or margins added on children |
 | Does every surface separate from what is behind it in the active surface mode? | a hand-made surface, or two nested surfaces on the same role |
+| Does the corner of every nested part follow its container (inner radius = outer radius minus the gap (border plus padding), never below zero)? | the same radius on both levels, or a part squarer than the container it sits in |
 | Is each color the right role, not just a valid token? | a status color used for decoration, or muted text on a tinted surface |
-| Can every control be reached and operated by keyboard, with a visible focus ring? | a `div` with a click handler, or an outline removed by a parent's `overflow` |
+| Can every control be reached and operated by keyboard, with a visible focus ring, and does a focused text field show its ink edge without a ring or glow? | a `div` with a click handler, or an outline removed by a parent's `overflow` |
 | Does every control have a visible label or an accessible name? | a placeholder used as a label, or an icon-only button without `aria-label` |
 | Do empty, loading, error and disabled states exist? | only the full state was built |
 | Throw inside a page and open an unknown address. Is the error page as tall as its window or region, in its exact middle, with a way on? | no `ErrorBoundary`, or an `EmptyState` or `Alert` in place of `ErrorPage` |

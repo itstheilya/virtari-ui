@@ -60,7 +60,7 @@
   /* One body is one piece of glass: the group carries the blur and the rim. */
   .vds-button-group[data-attached]:not([data-variant="ghost"], [data-variant="link"]) {
     position: relative;
-    border-radius: var(--vds-radius-button, var(--vds-radius-element, 0.375rem));
+    border-radius: var(--button-group-radius);
     -webkit-backdrop-filter: var(--vds-control-backdrop, none);
     backdrop-filter: var(--vds-control-backdrop, none);
   }
@@ -98,6 +98,13 @@
   }
 
   /* ── Vertical attached — block axis ── */
+  /* A tall capsule would curve under the first and last label. */
+  .vds-button-group[data-attached][data-orientation="vertical"] {
+    --button-group-radius: min(var(--vds-radius-button-group, var(--vds-radius-element, 0.375rem)), var(--vds-radius-7, 1.5rem));
+  }
+  .vds-button-group[data-attached][data-orientation="vertical"] > .vds-button {
+    --button-radius: var(--button-group-radius);
+  }
   .vds-button-group[data-attached][data-orientation="vertical"]
     > .vds-button:not(:last-child, :has(+ .vds-sr-only:last-child)) {
     border-block-end-width: 0;

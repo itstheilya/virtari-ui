@@ -203,8 +203,10 @@ All documentation sections importing this package (some demonstrate another pack
 - `native-segmented-control/1` — View switch; source `native/apps/example/src/pages/SegmentedControlPage.tsx` lines 20–27.
 - `native-segmented-control/2` — Full width; source `native/apps/example/src/pages/SegmentedControlPage.tsx` lines 28–35.
 - `native-segmented-control/3` — Sizes; source `native/apps/example/src/pages/SegmentedControlPage.tsx` lines 36–46.
-- `native-segmented-control/4` — States; source `native/apps/example/src/pages/SegmentedControlPage.tsx` lines 47–61.
-- `native-segmented-control/5` — Vertical; source `native/apps/example/src/pages/SegmentedControlPage.tsx` lines 62–68.
+- `native-segmented-control/4` — One item disabled; source `native/apps/example/src/pages/SegmentedControlPage.tsx` lines 47–53.
+- `native-segmented-control/5` — Disabled; source `native/apps/example/src/pages/SegmentedControlPage.tsx` lines 54–59.
+- `native-segmented-control/6` — Read only; source `native/apps/example/src/pages/SegmentedControlPage.tsx` lines 60–65.
+- `native-segmented-control/7` — Vertical; source `native/apps/example/src/pages/SegmentedControlPage.tsx` lines 66–72.
 - `native-select/1` — In a form; source `native/apps/example/src/pages/SelectPage.tsx` lines 62–85.
 - `native-select/2` — Combobox; source `native/apps/example/src/pages/SelectPage.tsx` lines 86–102.
 - `native-select/3` — Appearances; source `native/apps/example/src/pages/SelectPage.tsx` lines 103–103.
@@ -257,9 +259,9 @@ All documentation sections importing this package (some demonstrate another pack
 - `native-textarea/3` — Sizes; source `native/apps/example/src/pages/TextareaPage.tsx` lines 22–28.
 - `native-textarea/4` — States; source `native/apps/example/src/pages/TextareaPage.tsx` lines 29–35.
 - `native-textarea/5` — TextareaField; source `native/apps/example/src/pages/TextareaPage.tsx` lines 36–47.
-- `native-theme-switch/1` — Looks; source `native/apps/example/src/pages/ThemeSwitchPage.tsx` lines 27–36.
-- `native-theme-switch/2` — Sizes; source `native/apps/example/src/pages/ThemeSwitchPage.tsx` lines 37–41.
-- `native-theme-switch/3` — Disabled; source `native/apps/example/src/pages/ThemeSwitchPage.tsx` lines 42–44.
+- `native-theme-switch/1` — Looks; source `native/apps/example/src/pages/ThemeSwitchPage.tsx` lines 28–37.
+- `native-theme-switch/2` — Sizes; source `native/apps/example/src/pages/ThemeSwitchPage.tsx` lines 38–42.
+- `native-theme-switch/3` — Disabled; source `native/apps/example/src/pages/ThemeSwitchPage.tsx` lines 43–45.
 - `native-tooltip/1` — Toolbar; source `native/apps/example/src/pages/TooltipPage.tsx` lines 33–42.
 - `native-tooltip/2` — Sides; source `native/apps/example/src/pages/TooltipPage.tsx` lines 43–45.
 - `native-tooltip/3` — Sizes; source `native/apps/example/src/pages/TooltipPage.tsx` lines 46–48.
@@ -268,5 +270,8 @@ All documentation sections importing this package (some demonstrate another pack
 - `native-tree-view/2` — Pick several; source `native/apps/example/src/pages/TreeViewPage.tsx` lines 41–46.
 - `native-tree-view/3` — Only to look around; source `native/apps/example/src/pages/TreeViewPage.tsx` lines 47–52.
 - `native-visually-hidden/1` — Words behind a drawing; source `native/apps/example/src/pages/VisuallyHiddenPage.tsx` lines 12–24.
+- `native-wave/1` — Theme; source `native/apps/example/src/pages/WavePage.tsx` lines 20–22.
+- `native-wave/2` — A box that changes; source `native/apps/example/src/pages/WavePage.tsx` lines 23–35.
+- `native-wave/3` — Confirmation; source `native/apps/example/src/pages/WavePage.tsx` lines 36–38.
 
 MCP: `get_record({collection:"examples",id:"<example ID>"})`; then `read_source` for full page context. A section fragment may reference imports, state, helper components, assets, docs CSS or shared page scaffolding.

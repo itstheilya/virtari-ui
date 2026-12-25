@@ -58,6 +58,11 @@
        for anyone who asks for more contrast (the prefers-contrast block below). */
     --vds-field-border: var(--_vds-bordered-field-border, var(--_vds-liquid-field-border, transparent));
     --vds-field-border-hover: var(--_vds-bordered-field-border-hover, var(--_vds-liquid-field-border-hover, transparent));
+    /* The field someone types in: its 1px edge turns to ink, in the gray of the
+       page. No ring and no glow, because the caret already marks the place. */
+    --vds-field-focus-border: var(--_vds-liquid-field-focus-border, var(--vds-color-border-input-focus));
+    --vds-field-focus-border-error: var(--vds-color-danger-text);
+    --vds-field-focus-shadow: var(--_vds-elevated-field-focus-shadow, 0 0 0 0 transparent);
     --vds-field-indicator: var(--_vds-bordered-field-indicator, var(--_vds-liquid-field-indicator, transparent));
     --vds-field-indicator-hover: var(--_vds-bordered-field-indicator-hover, var(--_vds-liquid-field-indicator-hover, transparent));
     /* Overlays float over unknown content, so they keep a shadow in every mode. */
@@ -77,6 +82,8 @@
       --vds-overlay-border: var(--vds-color-text-muted);
       --vds-field-border: var(--vds-color-text-muted);
       --vds-field-border-hover: var(--vds-color-text);
+      --vds-field-focus-border: var(--vds-color-text);
+      --vds-field-focus-shadow: inset 0 0 0 1px var(--vds-color-text);
       --vds-field-indicator: transparent;
       --vds-field-indicator-hover: transparent;
       --vds-outline-field-border: var(--vds-color-text-muted);
@@ -195,6 +202,7 @@
       0 4px 6px -4px oklch(var(--vds-shadow-ink) / calc(0.1 * var(--vds-shadow-strength))),
       inset 0 1px 0 0 var(--vds-color-mode-elevated-highlight);
     --_vds-elevated-field-shadow: var(--_vds-on-elevated) 0 1px 2px 0 oklch(var(--vds-shadow-ink) / calc(0.05 * var(--vds-shadow-strength)));
+    --_vds-elevated-field-focus-shadow: var(--_vds-on-elevated) 0 2px 6px -1px oklch(var(--vds-shadow-ink) / calc(0.12 * var(--vds-shadow-strength)));
   }
 }
 
@@ -255,8 +263,7 @@
       0 6px 16px -4px oklch(var(--vds-shadow-ink) / calc(0.08 * var(--vds-shadow-strength))),
       inset 0 1px 0 0 var(--vds-color-glass-rim);
     --_vds-glass-navigation-shadow: var(--_vds-on-glass)
-      0 6px 16px -4px oklch(var(--vds-shadow-ink) / calc(0.08 * var(--vds-shadow-strength))),
-      inset 0 1px 0 0 var(--vds-color-glass-rim);
+      0 6px 16px -4px oklch(var(--vds-shadow-ink) / calc(0.08 * var(--vds-shadow-strength)));
     --_vds-glass-overlay-shadow: var(--_vds-on-glass)
       0 10px 15px -3px oklch(var(--vds-shadow-ink) / calc(0.1 * var(--vds-shadow-strength))),
       0 4px 6px -4px oklch(var(--vds-shadow-ink) / calc(0.1 * var(--vds-shadow-strength))),
@@ -375,6 +382,7 @@
     --_vds-liquid-field-rest-bg: var(--_vds-on-liquid) var(--vds-color-glass);
     --_vds-liquid-field-border: var(--_vds-on-liquid) color-mix(in oklch, var(--vds-color-text-muted) 55%, var(--vds-color-border-interactive));
     --_vds-liquid-field-border-hover: var(--_vds-on-liquid) var(--vds-color-text-muted);
+    --_vds-liquid-field-focus-border: var(--_vds-on-liquid) var(--vds-color-text);
     --_vds-liquid-field-indicator: var(--_vds-on-liquid) transparent;
     --_vds-liquid-field-indicator-hover: var(--_vds-on-liquid) transparent;
     --_vds-liquid-surface-shadow: var(--_vds-on-liquid)
@@ -382,12 +390,9 @@
       inset 1px 1px 0.5px -0.5px rgb(255 255 255 / var(--_vds-rim-light)),
       inset -1px -1px 0.5px -0.5px rgb(255 255 255 / calc(var(--_vds-rim-light) * 0.6)),
       inset 0 0 8px 0 rgb(255 255 255 / calc(var(--_vds-rim-light) * 0.2));
+    /* A bar runs from edge to edge of the screen: light on its rim would be an outline round the page. */
     --_vds-liquid-navigation-shadow: var(--_vds-on-liquid)
-      0 12px 32px -8px oklch(var(--vds-shadow-ink) / calc(0.14 * var(--vds-shadow-strength))),
-      inset 1px 1px 0.5px -0.5px rgb(255 255 255 / var(--_vds-rim-light)),
-      inset -1px -1px 0.5px -0.5px rgb(255 255 255 / calc(var(--_vds-rim-light) * 0.6)),
-      inset 0 0 8px 0 rgb(255 255 255 / calc(var(--_vds-rim-light) * 0.2)),
-      inset 0 1px 0 0 var(--vds-color-glass-rim);
+      0 12px 32px -8px oklch(var(--vds-shadow-ink) / calc(0.14 * var(--vds-shadow-strength)));
     --_vds-liquid-overlay-shadow: var(--_vds-on-liquid)
       0 20px 25px -5px oklch(var(--vds-shadow-ink) / calc(0.1 * var(--vds-shadow-strength))),
       0 8px 10px -6px oklch(var(--vds-shadow-ink) / calc(0.1 * var(--vds-shadow-strength))),
@@ -590,6 +595,111 @@
   --vds-glass-cast: 0 16.5px 36px rgb(0 0 0 / 0.08), 0 28px 70px rgb(0 0 0 / 0.16);
 }
 
+/* ── Crystal glass ────────────────────────────────────────────────────────────────────────────
+   How a part looks before its glass is drawn, and how a bar or a pane looks for good (still.ts):
+   the tint, the rim and the shine of the drawn glass. Only what the page passes under blurs it: a
+   blur on a part that scrolls is worked out every frame. The covers are computed: text stays at
+   4.5:1 over any color behind it, without a filter that would make the glass dull. */
+[data-vds-glass-crystal] {
+  --vds-control-backdrop: none;
+  --vds-surface-backdrop: none;
+  --vds-navigation-backdrop: blur(14px) saturate(1.7) var(--_vds-liquid-tone);
+  --vds-overlay-backdrop: blur(14px) saturate(1.7);
+}
+[data-vds-glass-still] {
+  --_vds-still-cover: rgb(250 249 253 / 0.57);
+  --_vds-still-line: rgb(255 255 255 / 1);
+  --_vds-still-line-far: rgb(255 255 255 / 0.9);
+  --_vds-still-band: rgb(255 255 255 / 0.5);
+  /* The thickness of the glass: it is darker just inside the light on its rim. */
+  --_vds-still-depth: rgb(38 28 84 / 0.13);
+  --_vds-still-edge: rgb(30 20 70 / 0.13);
+  --_vds-still-cast: 0 1px 2px rgb(0 0 0 / 0.05), 0 6px 14px -6px rgb(0 0 0 / 0.14);
+  --_vds-still-shine: linear-gradient(150deg, rgb(255 255 255 / 0.38), rgb(255 255 255 / 0.04) 40%, rgb(38 28 84 / 0.035) 66%, rgb(255 255 255 / 0.24));
+}
+[data-vds-glass-still][data-vds-glass-tone="dark"] {
+  --_vds-still-cover: rgb(20 19 24 / 0.72);
+  --_vds-still-line: rgb(255 255 255 / 0.42);
+  --_vds-still-line-far: rgb(255 255 255 / 0.24);
+  --_vds-still-band: rgb(255 255 255 / 0.07);
+  --_vds-still-depth: rgb(0 0 0 / 0.3);
+  --_vds-still-edge: rgb(255 255 255 / 0.08);
+  --_vds-still-cast: 0 1px 2px rgb(0 0 0 / 0.2), 0 6px 14px -6px rgb(0 0 0 / 0.4);
+  --_vds-still-shine: linear-gradient(150deg, rgb(255 255 255 / 0.09), rgb(255 255 255 / 0.01) 38%, transparent 62%, rgb(255 255 255 / 0.04));
+}
+[data-vds-glass-still]:not([data-vds-glass-still="tinted"]) {
+  background-color: var(--_vds-still-cover);
+  background-image: linear-gradient(var(--vds-glass-dye, transparent), var(--vds-glass-dye, transparent)), var(--_vds-still-shine);
+  background-origin: border-box;
+  border-color: transparent;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+[data-vds-glass-still]:not(:focus-visible) {
+  box-shadow:
+    inset 1px 1px 0.5px -0.5px var(--_vds-still-line),
+    inset -1px -1px 0.5px -0.5px var(--_vds-still-line-far),
+    inset 0 0 2px 1px var(--_vds-still-band),
+    inset 0 2px 6px 0 var(--_vds-still-depth),
+    inset 0 -2px 6px 0 color-mix(in srgb, var(--_vds-still-depth) 55%, transparent),
+    0 0 0 0.5px var(--_vds-still-edge),
+    var(--_vds-still-cast);
+}
+/* Painted in its own color, with the light of the rim on it. */
+[data-vds-glass-still="tinted"] {
+  --vds-control-solid-fill: 100%;
+  --_vds-still-line: rgb(255 255 255 / 0.6);
+  --_vds-still-line-far: rgb(255 255 255 / 0.32);
+  --_vds-still-band: rgb(255 255 255 / 0.16);
+  --_vds-still-depth: rgb(0 0 0 / 0.14);
+  --_vds-still-edge: transparent;
+}
+:is(.vds-button, .vds-button-group)[data-vds-glass-still]:is([data-variant="soft"], :has(> .vds-button[data-variant="soft"])) {
+  --_vds-still-cover: color-mix(in srgb, var(--vds-glass-tint) 72%, transparent);
+}
+/* Drawn as real glass: the picture has the tint, the rim and the shine. */
+[data-vds-glass-still][data-vds-glass-ready]:not([data-vds-glass-still="tinted"], .vds-button) {
+  background-image: linear-gradient(var(--vds-glass-dye, transparent), var(--vds-glass-dye, transparent));
+}
+.vds-button[data-vds-glass-still][data-vds-glass-ready]:not([data-vds-glass-still="tinted"]) {
+  --_vds-still-shine: none;
+}
+/* The state of a button is a wash over its glass. */
+.vds-button[data-vds-glass-still]:not([data-vds-glass-still="tinted"]) {
+  background-image: linear-gradient(var(--button-overlay, transparent), var(--button-overlay, transparent)), var(--_vds-still-shine);
+}
+[data-vds-glass-still="card"] {
+  --_vds-still-cast: 0 1px 2px rgb(0 0 0 / 0.04), 0 16px 32px -12px rgb(0 0 0 / 0.16);
+}
+[data-vds-glass-still]:is([data-vds-glass-still="bar"], [data-vds-glass-still="pane"]) {
+  -webkit-backdrop-filter: blur(14px) saturate(1.7);
+  backdrop-filter: blur(14px) saturate(1.7);
+}
+/* A bar has no picture of its own, so its rim is as deep as the drawn glass next to it. */
+[data-vds-glass-still="bar"]:not(:focus-visible) {
+  box-shadow:
+    inset 1px 1px 0.5px -0.5px var(--_vds-still-line),
+    inset -1px -1px 0.5px -0.5px var(--_vds-still-line-far),
+    inset 0 0 1.5px 1px var(--_vds-still-band),
+    inset 0 5px 9px -2px var(--_vds-still-depth),
+    inset 0 0 8px 0 var(--_vds-still-depth),
+    0 0 0 0.5px var(--_vds-still-edge),
+    var(--_vds-still-cast);
+}
+[data-vds-glass-still="pane"] {
+  --_vds-still-cover: rgb(255 255 255 / 0.68);
+  --_vds-still-cast: 0 16px 36px rgb(0 0 0 / 0.1), 0 28px 60px -8px rgb(0 0 0 / 0.14);
+}
+[data-vds-glass-still="pane"][data-vds-glass-tone="dark"] {
+  --_vds-still-cover: rgb(14 13 18 / 0.76);
+}
+/* A list that fills the glass it lies in has no surface of its own there. */
+[data-vds-glass-still] .vds-command:not([data-vds-glass-still]) {
+  border-color: transparent;
+  background: transparent;
+  box-shadow: none;
+}
+
 /* ── Text on glass ────────────────────────────────────────────────────────────────────────────
    Glass shows what is behind it, toned towards white or black but never flat. Muted text and
    placeholders are drawn nearer the text color there, so they hold 4.5:1 over a strong color. */
@@ -643,24 +753,28 @@
   --button-text-active: var(--button-text);
 }
 
-/* ── States ───────────────────────────────────────────────────────────────────────────────────
+/* ── States ──
    A border under the glass is not seen, so a state that was a border color is an outline or a
    color in the glass. */
-:is(.vds-input, .vds-textarea, .vds-select-trigger, .vds-combobox-trigger, .vds-number-input, .vds-tag-input)[data-vds-glass-ready]:is([aria-invalid="true"], [data-invalid]):not(:focus-visible, :focus-within) {
+:is(.vds-input, .vds-textarea, .vds-select-trigger, .vds-combobox-trigger, .vds-number-input, .vds-tag-input):is([data-vds-glass-ready], [data-vds-glass-still]):is([aria-invalid="true"], [data-invalid]):not(button:focus-visible) {
   outline: 1.5px solid var(--vds-color-danger-9);
   outline-offset: -1.5px;
 }
-:is(.vds-checkbox-card:has([data-state="checked"]), .vds-radio-card:has([data-state="checked"]))[data-vds-glass] {
+:is(.vds-input, .vds-textarea, .vds-number-input, .vds-tag-input):is([data-vds-glass-ready], [data-vds-glass-still]):focus-within {
+  outline: 1px solid var(--vds-field-focus-border);
+  outline-offset: -1px;
+}
+:is(.vds-checkbox-card:has([data-state="checked"]), .vds-radio-card:has([data-state="checked"])):is([data-vds-glass], [data-vds-glass-still]) {
   --vds-glass-dye: color-mix(in oklch, var(--vds-color-primary-9) 22%, transparent);
   outline: 1.5px solid var(--vds-color-primary-9);
   outline-offset: -1.5px;
 }
-.vds-toggle[data-state="on"][data-vds-glass] {
+.vds-toggle[data-state="on"]:is([data-vds-glass], [data-vds-glass-still]) {
   --vds-glass-dye: color-mix(in oklch, var(--vds-color-primary-9) 30%, transparent);
 }
 /* A soft button is dyed lightly in its color: the tint of its glass, pale on a light page and deep
    on a dark one, so the glass keeps the tone of the page and its label the same ink. */
-.vds-button[data-variant="soft"][data-vds-glass] {
+.vds-button[data-variant="soft"]:is([data-vds-glass], [data-vds-glass-still]) {
   --vds-glass-tint: oklch(from var(--button-color-solid) var(--_vds-glass-dye-l, 0.88) min(c, 0.13) h);
 }
 /* A solid button is painted in its own color, a little brighter than the fill: glass lets light in. */
@@ -670,14 +784,14 @@
 
 /* An attached group is one piece of glass. Its members lie on it with no fill of their own at
    rest, and the line between two of them is all that is left of their borders. */
-.vds-button-group[data-vds-glass-ready]::after {
+.vds-button-group:is([data-vds-glass-ready], [data-vds-glass-still])::after {
   box-shadow: none;
 }
-.vds-button-group[data-vds-glass-ready] > .vds-button {
+.vds-button-group:is([data-vds-glass-ready], [data-vds-glass-still]) > .vds-button {
   border-color: transparent;
   box-shadow: none;
 }
-.vds-button-group[data-vds-glass-ready] > .vds-button:not(:hover, :active, :focus-visible) {
+.vds-button-group:is([data-vds-glass-ready], [data-vds-glass-still]) > .vds-button:not(:hover, :active, :focus-visible) {
   background-color: transparent;
 }
 /* The canvas is the group's last child: the last button is still the last member, and keeps its round end. */
@@ -692,25 +806,25 @@
   border-end-end-radius: var(--button-radius);
 }
 /* A group of solid buttons is painted in the color its members have, as one solid button is. */
-.vds-button-group[data-vds-glass]:has(> .vds-button[data-variant="solid"]):not([data-vds-glass-ready]) {
+.vds-button-group:is([data-vds-glass], [data-vds-glass-still]):has(> .vds-button[data-variant="solid"]):not([data-vds-glass-ready]) {
   background-color: var(--vds-glass-group-color, var(--vds-color-primary-solid));
 }
-.vds-button-group[data-vds-glass-ready][data-orientation="horizontal"] > .vds-button:not(:first-child) {
+.vds-button-group:is([data-vds-glass-ready], [data-vds-glass-still])[data-orientation="horizontal"] > .vds-button:not(:first-child) {
   border-inline-start-color: color-mix(in oklch, currentColor 18%, transparent);
 }
-.vds-button-group[data-vds-glass-ready][data-orientation="vertical"] > .vds-button:not(:first-child) {
+.vds-button-group:is([data-vds-glass-ready], [data-vds-glass-still])[data-orientation="vertical"] > .vds-button:not(:first-child) {
   border-block-start-color: color-mix(in oklch, currentColor 18%, transparent);
 }
 /* A group of soft buttons is dyed as one soft button is, in the color its members have. */
-.vds-button-group[data-vds-glass]:has(> .vds-button[data-variant="soft"]) {
+.vds-button-group:is([data-vds-glass], [data-vds-glass-still]):has(> .vds-button[data-variant="soft"]) {
   --vds-glass-tint: oklch(from var(--vds-glass-group-color, var(--vds-color-primary-solid)) var(--_vds-glass-dye-l, 0.88) min(c, 0.13) h);
 }
-.vds-button-group[data-vds-glass]:has(> .vds-button[data-color="success"]) { --vds-glass-group-color: var(--vds-color-success-solid); }
-.vds-button-group[data-vds-glass]:has(> .vds-button[data-color="warning"]) { --vds-glass-group-color: var(--vds-color-warning-solid); }
-.vds-button-group[data-vds-glass]:has(> .vds-button[data-color="danger"]) { --vds-glass-group-color: var(--vds-color-danger-solid); }
-.vds-button-group[data-vds-glass]:has(> .vds-button[data-color="info"]) { --vds-glass-group-color: var(--vds-color-info-solid); }
-.vds-button-group[data-vds-glass]:has(> .vds-button[data-color="accent"]) { --vds-glass-group-color: var(--vds-color-accent-solid, var(--vds-color-accent-emphasis)); }
-.vds-button-group[data-vds-glass]:has(> .vds-button[data-color="contrast"]) { --vds-glass-group-color: var(--vds-color-bg-inverse); }
+.vds-button-group:is([data-vds-glass], [data-vds-glass-still]):has(> .vds-button[data-color="success"]) { --vds-glass-group-color: var(--vds-color-success-solid); }
+.vds-button-group:is([data-vds-glass], [data-vds-glass-still]):has(> .vds-button[data-color="warning"]) { --vds-glass-group-color: var(--vds-color-warning-solid); }
+.vds-button-group:is([data-vds-glass], [data-vds-glass-still]):has(> .vds-button[data-color="danger"]) { --vds-glass-group-color: var(--vds-color-danger-solid); }
+.vds-button-group:is([data-vds-glass], [data-vds-glass-still]):has(> .vds-button[data-color="info"]) { --vds-glass-group-color: var(--vds-color-info-solid); }
+.vds-button-group:is([data-vds-glass], [data-vds-glass-still]):has(> .vds-button[data-color="accent"]) { --vds-glass-group-color: var(--vds-color-accent-solid, var(--vds-color-accent-emphasis)); }
+.vds-button-group:is([data-vds-glass], [data-vds-glass-still]):has(> .vds-button[data-color="contrast"]) { --vds-glass-group-color: var(--vds-color-bg-inverse); }
 
 /* ── Structure ────────────────────────────────────────────────────────────────────────────────
    The canvas is the last child of its host. Rules that ask for the last child mean the last
@@ -724,19 +838,19 @@
    rest and while a lens is drawn in their place (follow-lens.ts). Keep this section last. */
 
 /* On a track of glass the selection rests as a soft darker pill, and every label has the text color. */
-.vds-tabs-list[data-variant="segmented"][data-vds-glass-ready] {
+.vds-tabs-list[data-variant="segmented"]:is([data-vds-glass-ready], [data-vds-glass-still]) {
   --vds-glass-pill: rgb(0 0 0 / 0.075);
 }
-.vds-tabs-list[data-variant="segmented"][data-vds-glass-ready][data-vds-glass-tone="dark"] {
+.vds-tabs-list[data-variant="segmented"]:is([data-vds-glass-ready], [data-vds-glass-still])[data-vds-glass-tone="dark"] {
   --vds-glass-pill: rgb(0 0 0 / 0.34);
 }
-.vds-tabs-list[data-variant="segmented"][data-vds-glass-ready] .vds-tabs-trigger {
+.vds-tabs-list[data-variant="segmented"]:is([data-vds-glass-ready], [data-vds-glass-still]) .vds-tabs-trigger {
   --tabs-trigger-color: var(--vds-color-text);
   --tabs-trigger-color-hover: var(--vds-color-text);
   --tabs-trigger-bg-active: var(--vds-glass-pill);
   --tabs-trigger-shadow-active: none;
 }
-.vds-tabs-list[data-variant="segmented"][data-vds-glass-ready][data-animated="true"]::after {
+.vds-tabs-list[data-variant="segmented"]:is([data-vds-glass-ready], [data-vds-glass-still])[data-animated="true"]::after {
   background-color: var(--vds-glass-pill);
   box-shadow: none;
 }
@@ -927,7 +1041,7 @@
    *   border-disabled    = disabled element       (neutral-5)
    *   border-input       = form input border      (neutral-7)
    *   border-input-hover = form input on hover    (neutral-8)
-   *   border-input-focus = form input on focus    (primary-9)
+   *   border-input-focus = form input on focus    (neutral-11)
    *   border-focus       = generic focus border   (primary-9)
    *   divider            = horiz/vert separator   (neutral-a6)
    *   border-{intent}         = per-intent border (intent-7)
@@ -959,7 +1073,7 @@
     /* ─── Form input borders ─── */
     --vds-color-border-input:       var(--vds-color-neutral-7);
     --vds-color-border-input-hover: var(--vds-color-neutral-8);
-    --vds-color-border-input-focus: var(--vds-color-primary-9);
+    --vds-color-border-input-focus: var(--vds-color-neutral-11);
 
     /* ─── Focus border ─── */
     --vds-color-border-focus: var(--vds-color-primary-9);

@@ -13,8 +13,8 @@
 // `prefers-reduced-motion` freezes every spring at its target.
 // If WebGL2 is missing or the context is lost, every surface falls back to plain CSS.
 //
-// COPY THIS FILE VERBATIM. Do not rewrite or "simplify" the shader: the look comes
-// from the exact constants below. MIT — https://github.com/bilalgursen/liquid-glass
+// Do not "simplify" the shader: the look comes from the exact constants below.
+// Notices: THIRD_PARTY_NOTICES.md.
 
 export type Rgb = [number, number, number]
 export type Rgba = [number, number, number, number]
@@ -189,7 +189,7 @@ export type GlassLens = {
      */
     radial?: number
     /**
-     * Bezel bend, as Glisse's glass bends a picture (github.com/0kzh/glisse, MIT): a point a
+     * Bezel bend: a point a
      * share x of the bevel in from the edge shows what lies `bend × (1 − √((2 − x) x))` further
      * in. `depth`: the bevel's width, `bend`: the pull at the very edge (CSS px; negative pulls
      * outwards), `zoom` magnifies about the centre, `split`: how far the colours part, as a share
@@ -287,6 +287,11 @@ export type GlassView = {
    */
   around?: 'moving' | 'changed'
   visible: boolean
+  /**
+   * Glass that is drawn once and then left: it answers a press and its own changes, but not the
+   * light of a pointer elsewhere, and while the page is hushed (see `hush`) it is not drawn at all.
+   */
+  rest?: boolean
   /** Advance springs; return true while anything still moves. */
   step: (dt: number, reducedMotion: boolean) => boolean
   /** The shape to draw, or null to clear. `refresh`: re-read sizes and colours. */
@@ -343,6 +348,13 @@ export type GlassEngine = {
   remove: (view: GlassView) => void
   /** A lens with a `face` or `refraction.tab` is coming: gets its program ready ahead of the first frame that needs it. */
   prepare: () => void
+  /**
+   * Draws one pixel with every program that is in use, so that a driver that finishes a program at
+   * its first draw does it now and not under the first touch. False while they still link: ask again.
+   */
+  rehearse: () => boolean
+  /** The page scrolls, or a finger is on it: glass at `rest` that is not itself pressed waits until this is false again. */
+  hush: (on: boolean) => void
   /** Schedule a frame (call after changing state the springs read). */
   wake: () => void
   /**
@@ -532,8 +544,8 @@ export const MORPH_GLOW_SMALL: typeof GLOW = { ...GLOW_SMALL, stack: MORPH_GLOW.
  * Enter on the focused control, brings it up; it stays where the press landed while it is held,
  * then sinks back. It is white over the glass, strongest at that point, nothing at its radius, and
  * never leaves the glass. A lens with `pointerLight: false` does not take it, and `on: false`
- * turns it off everywhere. The light and its numbers are those of Glass HQ's liquid-glass 0.0.2
- * (MIT, https://github.com/Glass-HQ/liquid-glass). Read on every frame: do not tune them casually.
+ * turns it off everywhere. Read on every
+ * frame: do not tune them casually.
  */
 export const LIGHT = {
   on: true,
@@ -577,9 +589,7 @@ export const SPRINGS = {
  * (`pull: true`, which GlassLayer sets; `pull={false}` there keeps one still): the engine moves and
  * stretches the host of the innermost one under the press (CSS `translate` and `scale`). The
  * control of a GlassPopup is pulled while it is shut, and opens when the press is let go on it.
- * `on: false` turns it off everywhere. The motion and its numbers are those of Glass HQ's
- * liquid-glass 0.0.2 (MIT, https://github.com/Glass-HQ/liquid-glass). Read on every frame: do not
- * tune them casually.
+ * `on: false` turns it off everywhere. Read on every frame: do not tune them casually.
  */
 export const PULL = {
   on: true,
@@ -625,8 +635,7 @@ export const PULL = {
  * Each canvas draws its own side of the bridge, and across it the two share their looks (bevel,
  * bend, tint, shadow), so the line does not show; one over the other, each casts its own shadow
  * whole. The light of a press runs on into the other (`light`), as far as GLOW and LIGHT reach.
- * The shape is a smooth union of the distance fields, from Liquid Glass Studio (MIT,
- * https://github.com/iyinchao/liquid-glass-studio). `on: false` turns it off everywhere. Read on
+ * The shape is a smooth union of the distance fields. `on: false` turns it off everywhere. Read on
  * every frame: do not tune them casually.
  */
 export const COHESION = {
@@ -692,7 +701,7 @@ export const HANDED_ON = new WeakSet<Event>()
 
 /**
  * The kit's two tempos. `default`: every motion at the time it was made with. `quick`: the same
- * motions in less time, after Emil Kowalski's rules for interface motion: a menu is in place by
+ * motions in less time: a menu is in place by
  * 250 ms and gone by 200, a disclosure by 300, a label by 250. The page's tempo is
  * `setGlassTempo`'s (it marks <html data-vds-glass-tempo>); a component's `tempo` prop overrides
  * it.
@@ -874,8 +883,7 @@ export const MORPH = {
  * so the glass lands past the menu and settles. It is a pill on the way and takes the menu's
  * corners at the end; the content comes into focus under it. Closing runs every spring back as
  * one, and an interrupted close carries on from where it is at the speed it has. The springs are
- * fits to a native context menu, measured on a screen recording. The growing shape and its
- * content came with Glass HQ's liquid-glass 0.0.2 (MIT, https://github.com/Glass-HQ/liquid-glass).
+ * fits to a native context menu, measured on a screen recording.
  * These values are the look: do not tune them casually.
  */
 export const MENU = {
@@ -1080,8 +1088,7 @@ vec3 around(vec2 d, float spread) {
   return c.rgb + (1.0 - c.a) * uSurface;
 }
 #ifdef FACE
-// The lifted lens of a tab bar (GlassTabBar): the optics of github.com/unzoid/liquid-glass (MIT,
-// notice in glass-tab-bar-motion.ts), its numbers as they stand, in CSS px. Two rays per point:
+// The lifted lens of a tab bar (GlassTabBar): numbers in CSS px. Two rays per point:
 // the bar and the page behind it pass round the lens, not magnified, pushed out past the rim
 // they were near (so the bar's own edge bends in towards the middle), while the labels on the
 // front layer are magnified and curl in at the rim.
@@ -1235,9 +1242,7 @@ float roundRect(vec2 p, vec2 b, float r) {
   return length(max(q, 0.0)) + min(max(q.x, q.y), 0.0) - r;
 }
 #ifdef FACE
-// Corners that ease into the edges: a squircle at smoothing 0.8125, that of
-// github.com/unzoid/liquid-glass (corners.glsl, MIT, notice in glass-surface.tsx), its fit as it
-// stands. A corner of radius r keeps a circular arc in its middle and leaves it over a stretch that
+// Corners that ease into the edges: a squircle at smoothing 0.8125. A corner of radius r keeps a circular arc in its middle and leaves it over a stretch that
 // reaches (1 + s) r along each edge; a side too short for that eases in less (s). psi: the angle
 // round the arc's centre from the edge's own axis. Returns rho / r and its slope.
 vec2 squircleTurn(float s, float psi) {
@@ -1804,7 +1809,7 @@ void main() {
   } else
 #endif
   if (uTextured > 0.5 && uBezel.x > 0.0) {
-    // Bezel bend (Glisse's optics, MIT). uBezel: the bevel's width, the pull at the very edge
+    // Bezel bend. uBezel: the bevel's width, the pull at the very edge
     // (design units), the zoom, and how far apart the colours are read along the pull.
     // The way in from the rim turns smoothly round each corner: that of a shape whose corners
     // are at least as round as the bevel is wide (the field; see uFieldRadius).
@@ -2064,7 +2069,7 @@ void main() {
   glass = mix(glass, lineColor, smoothstep(-lineWidth - aa, -lineWidth + aa, dist) * lineAlpha);
   // An outline on the very edge, over that line: what is left of the line shows just inside it.
   if (uOutlineWidth > 0.0) glass = mix(glass, uOutline.rgb, smoothstep(-uOutlineWidth - aa, -uOutlineWidth + aa, dist) * uOutline.a);
-  // The light on a bezel's rim (Glisse's, as iOS draws it): a line brightest at the very edge
+  // The light on a bezel's rim: a line brightest at the very edge
   // and gone 1.22px in, slightly bowed. A light from the upper left lights the left side and the
   // top, its echo the right side and the bottom; it fades out over the corners between and is a
   // little wider on the two it faces.
@@ -2537,6 +2542,21 @@ function createEngine(): GlassEngine | null {
     console.warn('[virtari] the frosted surface failed to compile', gl.getAttachedShaders(faced.started)?.map((s) => gl.getShaderInfoLog(s)).join(' '))
     faced = null
     return plain
+  }
+  let hushed = false
+  const rehearse = () => {
+    if (dead) return true
+    if (!compiled()) return false
+    const was = drawing
+    for (const of of faced ? [plain, facedOf()] : [plain]) {
+      gl.useProgram(of.program)
+      gl.viewport(0, 0, 1, 1)
+      gl.drawArrays(gl.TRIANGLES, 0, 3)
+    }
+    drawing = was
+    gl.useProgram(was.program)
+    gl.flush()
+    return true
   }
   const u = (name: string) => {
     const { at } = drawing
@@ -3386,7 +3406,7 @@ function createEngine(): GlassEngine | null {
         if (a.since && now - a.since >= a.over) settle(a)
         // (On a phone a large glass takes it at once: a fade is a whole card drawn five times over
         // for a change of colour on its rim.)
-        const over = coarse.matches && devW * devH >= FROST_PASS.area ? 0 : Math.max(0, f.live ? Math.min(MIRROR.fade, AROUND_EVERY) : MIRROR.fade)
+        const over = v.rest || (coarse.matches && devW * devH >= FROST_PASS.area) ? 0 : Math.max(0, f.live ? Math.min(MIRROR.fade, AROUND_EVERY) : MIRROR.fade)
         const same = a.pic.tex !== null && a.w === aw && a.h === ah && a.reach === reach
         const glanced = over > 0 ? glanceOf(around.canvas) : null
         if (same && glanced && a.glance && unlike(glanced, a.glance) && mixerOf()) {
@@ -3777,6 +3797,7 @@ function createEngine(): GlassEngine | null {
       // not drawn: its fade is over by the time it is seen again.)
       let fading = turning.delete(v)
       if (!v.visible) continue
+      if (v.rest && hushed && !moving && !glowing) continue
       const again = v.repaint === true
       // What surrounds it has changed (`around`): its picture of that is due. One such picture a
       // frame, as each is a walk of the page: glasses told on one frame take theirs a frame apart.
@@ -3788,7 +3809,7 @@ function createEngine(): GlassEngine | null {
           if (a) walked = fading = a.due = true
         }
       }
-      if (moving || glowing || v.dirty || again || relight || fading) {
+      if (moving || glowing || v.dirty || again || (relight && !v.rest) || fading) {
         // Nothing but that fade: the page's picture is not read again for it.
         const kept = !(moving || glowing || v.dirty || again || relight)
         const refresh = v.dirty
@@ -3841,6 +3862,11 @@ function createEngine(): GlassEngine | null {
   }
   const wake = () => {
     if (!raf && !dead) raf = requestAnimationFrame(frame)
+  }
+  const hush = (on: boolean) => {
+    if (hushed === on) return
+    hushed = on
+    if (!on) wake()
   }
   const invalidateAll = () => {
     for (const v of views) v.dirty = true
@@ -4161,6 +4187,8 @@ function createEngine(): GlassEngine | null {
 
   return {
     prepare,
+    rehearse,
+    hush,
     add: (v) => {
       views.add(v)
       meltsChanged = true

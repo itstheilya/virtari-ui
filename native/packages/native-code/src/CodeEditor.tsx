@@ -160,7 +160,7 @@ export function CodeEditor({
 
   const keys = accessoryKeys && focused && !locked ? accessoryKeys : null;
   return (
-    <CodeFrame {...frame} source={value} language={language} filename={filename} variant={variant} size={size} focused={focused}>
+    <CodeFrame {...frame} source={value} language={language} filename={filename} variant={variant} size={size}>
       {maxLines ? (
         <ScrollView style={{ maxHeight: height(maxLines) }} nestedScrollEnabled keyboardShouldPersistTaps="always">{body}</ScrollView>
       ) : body}

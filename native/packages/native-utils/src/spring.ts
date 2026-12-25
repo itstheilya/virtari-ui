@@ -1,7 +1,6 @@
 /*
- * Spring laws come from the web tokens, so both platforms move alike. They follow
- * Liquid Glass UI (MIT, Copyright (c) 2026 Bilal Abdullah Gürşen) and Glass HQ's
- * liquid-glass (MIT). See THIRD_PARTY_NOTICES.md.
+ * Spring laws come from the web tokens, so both platforms move alike.
+ * Notices: THIRD_PARTY_NOTICES.md.
  */
 import { Easing, ReduceMotion, withSpring, withTiming, type WithSpringConfig } from "react-native-reanimated";
 import { durations, easings, springLaws, type SpringName } from "@virtari-packages/native-tokens";

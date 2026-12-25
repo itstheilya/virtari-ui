@@ -66,7 +66,8 @@ export function ScrollWheel({ label, values, value, formatValue, onChange, varia
     activeOffsetY: [-6, 6],
     failOffsetX: [-24, 24],
     onBegin: () => { "worklet"; cancelAnimation(offset); },
-    onActivate: () => { "worklet"; dragging.value = true; from.value = offset.value; },
+    // Whether a translation counts the way to activation differs by platform.
+    onActivate: (event) => { "worklet"; dragging.value = true; from.value = offset.value + event.translationY; },
     onUpdate: (event) => {
       "worklet";
       const wanted = from.value - event.translationY, last = (count - 1) * item;

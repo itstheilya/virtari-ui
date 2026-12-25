@@ -1,4 +1,4 @@
-import type { Theme } from "@virtari-packages/native-core";
+import { innerRadius, type Theme } from "@virtari-packages/native-core";
 
 /** Hold the trigger this long, in milliseconds, and the menu opens under the finger. */
 export const HOLD = 180;
@@ -15,7 +15,7 @@ export const menuMetrics = (theme: Theme) => {
   return {
     inset,
     radius: theme.radius.surface,
-    rowRadius: Math.max(0, theme.radius.surface - inset),
+    rowRadius: innerRadius(theme.radius.surface, inset),
     minWidth: theme.space[52],
     maxWidth: theme.layout.surfaceWidthXs,
     rowHeight: theme.size.md,

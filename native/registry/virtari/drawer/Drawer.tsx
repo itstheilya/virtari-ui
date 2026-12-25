@@ -265,7 +265,7 @@ function Panel({ onGone, handleLabel = "Resize", closeLabel = "Close", style, ch
       const dx = Math.abs(touch.absoluteX - from.value.x), dy = Math.abs(touch.absoluteY - from.value.y);
       const main = vertical ? dy : dx, other = vertical ? dx : dy;
       if (other > 8 && other > main) GestureStateManager.fail(event.handlerTag);
-      else if (main > 6) GestureStateManager.activate(event.handlerTag);
+      else if (main > 6 && main >= other) GestureStateManager.activate(event.handlerTag);
     },
     onActivate: (event) => {
       "worklet";

@@ -1,7 +1,7 @@
 import { pickFor, tonalSurfaces, type ColorScheme, type Material, type SurfaceMode } from "../../lib/tokens";
 import { alpha, seeThrough } from "../glass";
 import { LiquidLens } from "./LiquidLens";
-import { LiquidMaterial, hasSystemGlass } from "./LiquidMaterial";
+import { CrystalMaterial, LiquidMaterial, hasSystemGlass } from "./LiquidMaterial";
 
 /*
  * The share of the surface color that keeps text, and the 88% ink muted text takes, at 4.5:1 over black, white and any strong color
@@ -22,10 +22,9 @@ function liquidShadows(scheme: ColorScheme) {
   };
 }
 
-/** Everything is clear glass with a lit rim: cards, bars, overlays, and the controls and fields on the page. */
-export const liquidGlass: SurfaceMode = {
+const liquidMode = (crystal: boolean): SurfaceMode => ({
   name: "liquid-glass",
-  material: LiquidMaterial,
+  material: crystal ? CrystalMaterial : LiquidMaterial,
   glassControls: true,
   lens: LiquidLens,
   // Liquid glass is round, as on the web: capsule controls, 24 point boxes of text, 28 point cards.
@@ -42,18 +41,29 @@ export const liquidGlass: SurfaceMode = {
       const made = seeThrough(scheme, n, plain, "liquid", floor, base, shadow ?? "");
       return plain ? made : { ...made, border: null, rim: null, shadow };
     };
-    // The system's glass casts the short shadow of a card or a bar itself. The wide one of an overlay is ours everywhere.
+    // The system's glass casts the short shadow of a card or a bar itself, and a card of crystal glass is not made of it.
+    // The wide one of an overlay is ours everywhere.
     const low = (shadow: string) => (hasSystemGlass ? null : shadow);
     return {
       canvas: pick(n[2], n[1]),
-      surface: sheet(tonal.surface, low(cast.surface)),
+      surface: sheet(tonal.surface, crystal ? cast.surface : low(cast.surface)),
       navigation: sheet(tonal.navigation, low(cast.navigation)),
       overlay: sheet(tonal.overlay, cast.overlay),
       field: plain ? tonal.field : { fill: alpha(pick(n[1], n[2]), 0.82), cue: "border", line: n.a9, lineHover: n.a10, shadow: null },
     };
   },
-};
+});
 
-export { LIQUID_OPTICS, LiquidMaterial, hasSystemGlass, liquidRim } from "./LiquidMaterial";
+/** Everything is live glass with a lit rim: cards, bars, overlays, and the controls and fields on the page. Every glass in view is drawn again while the page scrolls. */
+export const liquidGlass: SurfaceMode = liquidMode(false);
+
+/**
+ * Liquid glass a phone can scroll, and the one to choose for an app. Moving selections, bars and overlays are live glass.
+ * Controls, fields, tracks and cards hold still: they keep the page they last bent until it rests again (Android 13 and
+ * later), or are a tint with a shine and a lit rim.
+ */
+export const crystalGlass: SurfaceMode = liquidMode(true);
+
+export { CrystalMaterial, LIQUID_OPTICS, LiquidMaterial, crystalRim, hasSystemGlass, liquidRim } from "./LiquidMaterial";
 export { LiquidLens } from "./LiquidLens";
 export { ANDROID_GLASS_FROST, ANDROID_GLASS_OVER_TEXT, androidGlass, type AndroidGlassKind } from "./AndroidGlass";

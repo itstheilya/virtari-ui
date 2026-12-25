@@ -42,11 +42,11 @@ From the example page (`Settings`):
 ## Good to know
 
 - Use checked and onCheckedChange, or defaultChecked. The callback receives a boolean.
-- The knob follows the finger, widens while held and gives a little past the end. On release it goes where its position and speed carry it. Taps always work; dragEnabled={false} turns only dragging off.
+- The knob follows the finger, grows while held and gives a little past the end. On release it goes where its position and speed carry it. Taps always work; dragEnabled={false} turns only dragging off.
 - A controlled switch may refuse a change: keep checked as it was and the knob glides back.
 - Give it accessibilityLabel, or put it in a Field, which also supplies the hint, disabled, readOnly and invalid. Keep the label the same in both states.
-- Sizes are sm, md and lg. On touch density they are 40x24, 48x28 and 56x32 points, a little larger than on the web, with a finger-sized hit area.
-- With liquidGlass the held knob becomes a drop of clear glass, 1.55 times as tall and wider, that shows the track through it, and settles back into the white knob when let go. A knob crossing by itself is one too. Reduced motion keeps the plain knob.
+- Sizes are sm, md and lg. On touch density they are 50x24, 58x28 and 66x32 points, a little larger than on the web, with a finger-sized hit area.
+- The track is a plain color in every surface mode, and the knob a white pill 1.4 times as wide as it is tall. With liquidGlass and crystalGlass the held knob becomes a drop of clear glass, 1.6 times as large, that shows the whole track in it with the page around, and settles back into the white knob when let go. A knob crossing by itself is one too. Reduced motion keeps the plain knob.
 
 ## Limits and mistakes to avoid
 

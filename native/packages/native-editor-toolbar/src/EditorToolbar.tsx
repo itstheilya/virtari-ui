@@ -102,7 +102,7 @@ function Tool({ id, icon, label, size, selected, expanded, swatch, disabled, tab
           onBlur={() => { pointing.current = false; }}
           scale="icon"
           light={ink}
-          radius={theme.radius.control}
+          radius={theme.radius.action}
           ringInset
           style={({ pressed, hovered }) => ({
             width: size, height: size, alignItems: "center", justifyContent: "center",
@@ -199,7 +199,7 @@ function Suggestions({ items, label, empty, chips, onPick }: SuggestionsProps) {
       onPress={() => onPick(item.key)}
       scale={chips ? "control" : "wide"}
       light={theme.color.text}
-      radius={theme.radius.control}
+      radius={theme.radius.navItem}
       ringInset
       style={({ pressed, hovered }) => ({
         flexDirection: "row", alignItems: "center", gap: chips ? theme.space[2] : theme.space[3], minHeight: theme.targetMin,
@@ -446,7 +446,7 @@ export function EditorToolbar({
             <Surface role="navigation" radius={theme.radius.card} testID={testID} style={{ width: "100%", maxWidth: theme.layout.containerWidthMd }}>{body}</Surface>
           </View>
         ) : (
-          <Surface role="navigation" flat testID={testID} style={[sides, { paddingBottom: bottomSafe, borderWidth: 0, borderTopWidth: 1, borderTopColor: theme.color.borderSubtle }]}>{body}</Surface>
+          <Surface role="navigation" flat flush testID={testID} style={[sides, { paddingBottom: bottomSafe, borderTopWidth: 1, borderTopColor: theme.color.borderSubtle }]}>{body}</Surface>
         )}
       </Animated.View>
     </Portal>

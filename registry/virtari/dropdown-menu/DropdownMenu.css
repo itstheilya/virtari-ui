@@ -15,18 +15,20 @@
     -webkit-backdrop-filter: var(--vds-overlay-backdrop, none);
     backdrop-filter: var(--vds-overlay-backdrop, none);
     border: 1px solid var(--vds-overlay-border, var(--vds-color-border-muted));
-    border-radius: var(--vds-radius-surface);
+    --dropdown-menu-radius: var(--vds-radius-surface);
+    border-radius: var(--dropdown-menu-radius);
     box-shadow: var(--vds-overlay-shadow, var(--vds-shadow-lg));
     overflow: hidden auto;
     overscroll-behavior: contain;
     max-block-size: var(--vds-dropdown-menu-content-available-height, none);
-    padding-block: var(--vds-space-1);
+    --dropdown-menu-padding: var(--vds-space-1);
+    padding: var(--dropdown-menu-padding);
     min-inline-size: var(--dropdown-menu-min-inline-size);
 
     /* The menu grows out of its trigger, then its items come into focus one
        after another. Transitions, not keyframes, so an interrupted open or
        close carries on from where it is.
-       Adapted from Liquid Glass UI (MIT), see THIRD_PARTY_NOTICES.md. */
+       Notices: THIRD_PARTY_NOTICES.md. */
     transform-origin: var(--vds-dropdown-menu-content-transform-origin, center);
     transition:
       opacity calc(var(--vds-duration-fast) * 1.2) var(--vds-ease-swift),
@@ -115,10 +117,15 @@
 
   .vds-dropdown-menu-item {
     --dropdown-menu-item-bg-highlighted: var(--vds-color-neutral-a4, var(--vds-color-bg-muted));
+    /* The panel's corner less its border and padding, at most the item role. */
+    border-radius: min(
+      var(--vds-radius-nav-item),
+      max(0px, calc(var(--dropdown-menu-radius) - 1px - var(--dropdown-menu-padding)))
+    );
     display: flex;
     align-items: center;
     gap: var(--vds-space-2);
-    padding-inline: var(--vds-space-3);
+    padding-inline: var(--vds-space-2);
     padding-block: var(--vds-space-2);
     font-size: var(--vds-text-sm);
     cursor: pointer;
@@ -151,7 +158,7 @@
   }
 
   .vds-dropdown-menu-label {
-    padding-inline: var(--vds-space-3);
+    padding-inline: var(--vds-space-2);
     padding-block: var(--vds-space-1-5);
     font-size: var(--vds-text-xs);
     font-weight: var(--vds-font-weight-semibold);

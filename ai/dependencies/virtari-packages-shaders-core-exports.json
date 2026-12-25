@@ -3,6 +3,14 @@
   "version": "0.0.0",
   "symbols": [
     {
+      "name": "BURST_TIME",
+      "kind": "export"
+    },
+    {
+      "name": "BurstFront",
+      "kind": "type"
+    },
+    {
       "name": "ENLARGE",
       "kind": "export"
     },
@@ -20,6 +28,10 @@
     },
     {
       "name": "SHADER_STRENGTH",
+      "kind": "export"
+    },
+    {
+      "name": "SURGE_TIME",
       "kind": "export"
     },
     {
@@ -56,6 +68,14 @@
     },
     {
       "name": "aurora",
+      "kind": "export"
+    },
+    {
+      "name": "burst",
+      "kind": "export"
+    },
+    {
+      "name": "burstFront",
       "kind": "export"
     },
     {
@@ -240,6 +260,14 @@
     },
     {
       "name": "strengthOf",
+      "kind": "export"
+    },
+    {
+      "name": "surge",
+      "kind": "export"
+    },
+    {
+      "name": "surgeFront",
       "kind": "export"
     },
     {

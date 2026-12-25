@@ -15,7 +15,7 @@ Read `virtari-design-file` first for the session, the commands and the audits. T
 
 ## Build one variant, then multiply
 
-1. Build the default variant as a frame with auto layout. Height bound to the size variable, horizontal padding and gap bound to `space/*` variables, radius bound to the Radius variable for its role, fill and text bound to Theme variables, text with a text style.
+1. Build the default variant as a frame with auto layout. Height bound to the size variable, horizontal padding and gap bound to `space/*` variables, radius bound to the Radius variable for its role (for a layer nested in a rounded one: inner radius = outer radius minus the gap (border plus padding), never below zero), fill and text bound to Theme variables, text with a text style.
 2. Name its layers after their parts: `Label`, `Icon`, `Track`, `Thumb`, `Indicator`. The same part has the same name in every variant, so edits can be applied to all variants at once (`component.multiEditVariants`).
 3. Make it a component, then add variants with `component.addVariant {id, property, value}`. Property names are the prop names with a capital; values are the code's values. Read an existing set with `component.properties` and copy its spelling exactly.
 
@@ -40,7 +40,8 @@ Read `virtari-design-file` first for the session, the commands and the audits. T
 
 ## States must look like the code
 
-- Focus: the focus ring is drawn outside the control with the focus ring variable. It is never an inner border and never removed.
+- Focus on something that is pressed: the focus ring is drawn outside the control with the focus ring variable. It is never an inner border and never removed.
+- Focus on a text field: its own 1px edge turns to the focused field border color. No ring and no glow. An editor has no frame at all, only the caret.
 - Disabled: the disabled color roles, not lowered layer opacity on a colored control.
 - Invalid: the danger border role plus the message text. Color is never the only cue.
 - Loading: the label keeps its width; the spinner replaces the icon or sits over the label.

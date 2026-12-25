@@ -336,7 +336,7 @@
     inline-size: var(--color-picker-stop-size);
     block-size: var(--color-picker-stop-size);
     /* Chip family — see .vds-color-picker-swatch. */
-    border-radius: var(--vds-radius-xs, 0.25rem);
+    border-radius: var(--vds-radius-color-picker-swatch, var(--vds-radius-xs, 0.25rem));
     border: 2px solid #fff;
     background: var(--color-picker-stop-color);
     transition: scale var(--_give, var(--vds-spring-press-duration, 300ms) var(--vds-spring-press, ease-out));
@@ -363,9 +363,7 @@
 
   .vds-color-picker-stop[data-active="true"] .vds-color-picker-stop-swatch {
     border-color: var(--color-picker-accent);
-    box-shadow:
-      0 0 0 1px var(--color-picker-accent),
-      0 0 0 3px color-mix(in oklch, var(--color-picker-accent) 30%, transparent);
+    box-shadow: 0 0 0 1px var(--color-picker-accent);
   }
 
   /* ── Stops list ───────────────────────────────────────── */
@@ -497,7 +495,7 @@
     inline-size: 1rem;
     block-size: 1rem;
     padding: 0;
-    border-radius: var(--vds-radius-xs, 0.25rem);
+    border-radius: var(--vds-radius-color-picker-swatch, var(--vds-radius-xs, 0.25rem));
     border: 1px solid rgba(255, 255, 255, 0.15);
     cursor: pointer;
     transition:
@@ -517,7 +515,6 @@
   .vds-color-picker-stop-color-chip:focus-visible {
     outline: var(--vds-focus-ring-width) solid var(--vds-color-ring);
     outline-offset: var(--vds-focus-ring-offset);
-    box-shadow: 0 0 0 4px var(--vds-color-primary-a4), 0 0 12px 2px var(--vds-color-primary-a2);
 
     @media (forced-colors: active) {
       outline: 2px solid Highlight;
@@ -565,10 +562,9 @@
   }
 
   .vds-color-picker .vds-input:focus-visible {
-    border-color: var(--color-picker-focus);
-    outline: var(--vds-focus-ring-width) solid var(--vds-color-ring);
-    outline-offset: -1px;
-    box-shadow: 0 0 0 4px var(--vds-color-primary-a4), 0 0 12px 2px var(--vds-color-primary-a2);
+    border-color: var(--vds-field-focus-border, var(--vds-color-text-muted));
+    outline: none;
+    box-shadow: var(--vds-field-focus-shadow, 0 0 transparent);
     @media (forced-colors: active) {
       outline: 2px solid Highlight;
       outline-offset: 2px;
@@ -722,7 +718,7 @@
        reads this token. The literal 0.25rem here was mode-invariant, so the
        swatch grid stayed at 4px while every other corner in the picker moved
        with `data-radius`. */
-    border-radius: var(--vds-radius-xs, 0.25rem);
+    border-radius: var(--vds-radius-color-picker-swatch, var(--vds-radius-xs, 0.25rem));
     background-color: transparent;
     cursor: pointer;
     transition:
@@ -823,7 +819,6 @@
   .vds-color-picker-swatch:focus-visible {
     outline: var(--vds-focus-ring-width) solid var(--vds-color-ring);
     outline-offset: -2px;
-    box-shadow: 0 0 0 4px var(--vds-color-primary-a4), 0 0 12px 2px var(--vds-color-primary-a2);
 
     @media (forced-colors: active) {
       outline: 2px solid Highlight;
@@ -957,8 +952,9 @@
 
 @layer design-system.components {
   .vds-color-picker-inline-chip { transition: box-shadow var(--vds-duration-fast, 100ms) var(--vds-ease-out, ease-out); }
-  .vds-color-picker-inline-chip:focus-within { outline: var(--vds-focus-ring-width) solid var(--vds-color-ring);
-  outline-offset: -1px; box-shadow: 0 0 0 4px var(--vds-color-primary-a4), 0 0 12px 2px var(--vds-color-primary-a2); }
+  .vds-color-picker-inline-chip:focus-within {
+    box-shadow: inset 0 0 0 1px var(--vds-field-focus-border, var(--vds-color-text-muted));
+  }
   @media (prefers-reduced-motion: reduce) { .vds-color-picker-inline-chip { transition-duration: 0s; } }
   @media (forced-colors: active) { .vds-color-picker-inline-chip:focus-within { outline: 2px solid Highlight; outline-offset: 2px; box-shadow: none; } }
 }

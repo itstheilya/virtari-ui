@@ -39,7 +39,7 @@ function App() {
     });
     document.querySelectorAll<HTMLElement>('[data-size-case]').forEach(badge=>check(`${badge.dataset.sizeCase} minimum height`,badge.getBoundingClientRect().height===({xs:20,sm:20,md:24,lg:28}[badge.dataset.sizeCase as BadgeSize])));
     document.querySelectorAll<HTMLElement>('[data-shape-case]').forEach(badge=>{
-      const probe=document.createElement('span');probe.style.borderRadius=getComputedStyle(badge).getPropertyValue('--vds-radius-nav-item');badge.append(probe);
+      const probe=document.createElement('span');probe.style.borderRadius='min(var(--vds-radius-nav-item), var(--vds-radius-4))';badge.append(probe);
       check(`${badge.dataset.shapeCase} scoped square radius`,getComputedStyle(probe).borderTopLeftRadius===getComputedStyle(badge).borderTopLeftRadius);probe.remove();
     });
     const dot=document.getElementById('dot-link');

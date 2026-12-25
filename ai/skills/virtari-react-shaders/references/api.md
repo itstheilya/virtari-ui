@@ -25,6 +25,8 @@ Use CSS entry points only if they appear in this map. Foundation CSS packages ex
 
 - `Shader` (export) from `@virtari-packages/react-shaders`; source: `packages/react-shaders/src/index.ts`.
 - `ShaderProps` (type) from `@virtari-packages/react-shaders`; source: `packages/react-shaders/src/index.ts`.
+- `createShaderLayer` (export) from `@virtari-packages/react-shaders`; source: `packages/react-shaders/src/index.ts`.
+- `ShaderLayer` (type) from `@virtari-packages/react-shaders`; source: `packages/react-shaders/src/index.ts`.
 - `ShaderPaletteInput` (type) from `@virtari-packages/react-shaders`; source: `packages/react-shaders/src/index.ts`.
 
 ## Source type declarations
@@ -82,6 +84,28 @@ Source: `packages/react-shaders/src/gl.ts`
 
 ```tsx
 export function borrowPainter(redraw: () => void): { painter: Painter; giveBack: () => void } | null;
+```
+
+Source: `packages/react-shaders/src/layer.ts`
+
+```tsx
+export interface ShaderLayer<P extends string> {
+  /** Yours to place. It is sized by `resize`. */
+  canvas: HTMLCanvasElement;
+  /** Whether it can be drawn, known once the shader has compiled. */
+  ready: Promise<boolean>;
+  resize(width: number, height: number): void;
+  /** Reads the colors in the theme of `host`. Returns whether that theme is dark. */
+  color(host: HTMLElement, palette: ShaderPaletteInput): boolean;
+  paint(params: Partial<Record<P, number>>, options?: { mirror?: boolean; time?: number }): void;
+  dispose(): void;
+}
+```
+
+Source: `packages/react-shaders/src/layer.ts`
+
+```tsx
+export function createShaderLayer<P extends string>(shader: ShaderDefinition<P>): ShaderLayer<P> | null;
 ```
 
 Source: `packages/react-shaders/src/Shader.tsx`
@@ -149,6 +173,7 @@ export function addTask(task: Task): () => void;
 - `packages/react-shaders/src/color.ts`
 - `packages/react-shaders/src/gl.ts`
 - `packages/react-shaders/src/index.ts`
+- `packages/react-shaders/src/layer.ts`
 - `packages/react-shaders/src/Shader.css`
 - `packages/react-shaders/src/Shader.tokens.css`
 - `packages/react-shaders/src/Shader.tsx`

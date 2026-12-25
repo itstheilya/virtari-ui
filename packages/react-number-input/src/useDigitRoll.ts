@@ -8,7 +8,7 @@ const SCRUB_MS = 150;
  * Rolls the digits that changed after a step. The layer is a picture over the
  * input, whose own text is hidden meanwhile; the input stays the one value that
  * is read out, edited and submitted.
- * Adapted from Liquid Glass UI (MIT), see THIRD_PARTY_NOTICES.md.
+ * Notices: THIRD_PARTY_NOTICES.md.
  */
 export function useDigitRoll(
   inputRef: RefObject<HTMLInputElement | null>,

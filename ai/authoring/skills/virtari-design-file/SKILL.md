@@ -11,7 +11,7 @@ The design file holds the same system as the code: the same components, variant 
 
 1. **Open.** `design_list` gives the file and its `workspaceId`; `design_open` returns a `sessionId` and the page outline. A session is live: people who have the file open see each edit, and the file is saved for everyone about every 15 seconds while it changes. There is no private draft, so never experiment on a real page. Close with `design_close` when finished.
 2. **Read before editing.** Find what exists with `node.find` (by `name`, `type` or `component`), `component.list` and `component.properties`. Read one layer with `node.get` and the `fields` you need. Look with `design_preview`.
-3. **Edit with instances, auto layout and variables.** Never draw a component from shapes, never place by coordinates inside a frame, never type a color, radius or gap. The tables below give the exact commands.
+3. **Edit with instances, auto layout and variables.** Never draw a component from shapes, never place by coordinates inside a frame, never type a color, radius or gap. A nested layer follows its container: inner radius = outer radius minus the gap (border plus padding), never below zero; bind it to the Radius variable nearest to that result. The tables below give the exact commands.
 4. **Audit.** Run `design.audit` with `scope: "page"` on every page you touched, then the overlap audit. Fix every high finding and every overlap.
 5. **Look.** `design_preview` the edited frames. Switch the Theme mode to Dark and the Surface style mode to another mode on a copy or on the frame and look again.
 6. **Save and report.** `design_save` with a title that says what changed. Report what the audits returned, including anything left unfixed.
@@ -53,6 +53,8 @@ List the real names with `variable.list`, `style.list` and `component.list` befo
 4. A section is a title, the description 44 below it and the set 100 below that. The next title starts 100 after the set. Adding a state makes the set taller, so everything below it must move down; with auto layout on the page frame this happens by itself.
 5. Nothing is absolutely positioned except an overlay preview, which sits in its own frame sized to contain the trigger and the open overlay.
 6. No layer extends outside its parent, and no two siblings overlap or sit closer than 12.
+7. A screen has one row of tabs or segments. A second level is the items together, headings, a Select in the panel header or a list beside the panel, never a second row under the first (`VDF019`).
+8. A line marker lies on the bottom stroke of its header and becomes one line with it. The item fills the height of the bar. A bar with no stroke uses a filled marker (`VDF020`).
 
 ## Audits
 

@@ -117,7 +117,10 @@ export function useTabsIndicator(
         [Infinity, 0],
       );
       // Nothing to scroll: the lens may rise past the edge of the track.
-      list.toggleAttribute("data-fits", start >= 0 && end <= list.clientWidth + 1 && list.scrollHeight <= list.clientHeight + 12);
+      const fits = start >= 0 && end <= list.clientWidth + 1 && list.scrollHeight <= list.clientHeight + 12;
+      list.toggleAttribute("data-fits", fits);
+      // A finger drags from any tab, except where that would keep the row or the page from scrolling.
+      if (draggable) list.setAttribute("data-touch-drag", fits && !vertical() ? "all" : "");
       const active = activeTab();
       if (!active) {
         list.style.setProperty("--tabs-indicator-ready", "0");
@@ -167,7 +170,7 @@ export function useTabsIndicator(
     measure();
     update();
 
-    list.toggleAttribute("data-touch-drag", draggable);
+    if (!draggable) list.removeAttribute("data-touch-drag");
     const undrag = draggable
       ? dragSelection(list, travel, {
           items: tabs,
