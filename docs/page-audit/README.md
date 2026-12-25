@@ -1,6 +1,6 @@
 # Page quality review progress
 
-17 of 78 registered pages have individual review records. A record states its own checks and limitations; it is not a universal accessibility certification. Shared mechanical changes do not count as individual review completion.
+17 of 77 registered pages have individual review records. A record states its own checks and limitations; it is not a universal accessibility certification. Shared mechanical changes do not count as individual review completion.
 
 Read [the quality contract](../component-quality.md) and [shared corrections](shared.md). Root runs final integration builds and regenerates AI knowledge after package edits settle.
 
@@ -21,7 +21,6 @@ Read [the quality contract](../component-quality.md) and [shared corrections](sh
 | otp-input | [Reviewed](otp-input.md) |
 | textarea | [Reviewed](textarea.md) |
 | editor | Pending |
-| yoopta-editor | Pending |
 | select | [Reviewed](select.md) |
 | checkbox | [Reviewed](checkbox.md) |
 | radio-group | [Reviewed](radio-group.md) |

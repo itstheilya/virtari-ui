@@ -26,7 +26,7 @@
     "dialog": 278016,
     "drawer": 371968,
     "dropdown-menu": 381440,
-    "editor": 1685504,
+    "editor": 1830912,
     "empty-state": 146432,
     "error-page": 168448,
     "fieldset": 162560,
@@ -188,7 +188,7 @@
     "util-use-hotkey": 8704,
     "util-use-liquid-press": 28416,
     "util-use-traveling-highlight": 4864,
-    "virtari-all": 7016704,
+    "virtari-all": 7110656,
     "virtari-base": 139008,
     "virtari-charts-core": 13568,
     "virtari-color-engine": 25600,
@@ -201,8 +201,7 @@
     "virtari-utilities": 419584,
     "virtari-utils": 75776,
     "visually-hidden": 150016,
-    "wave": 248576,
-    "yoopta-editor": 1150208
+    "wave": 248576
   },
   "bundles": {
     "virtari-base": {
@@ -238,8 +237,8 @@
       "cssGzip": 22272
     },
     "editor": {
-      "jsGzip": 278272,
-      "cssGzip": 57344
+      "jsGzip": 296704,
+      "cssGzip": 77824
     },
     "charts": {
       "jsGzip": 210176,

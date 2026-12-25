@@ -62,7 +62,6 @@
 "@virtari-packages/react-toggle": patch
 "@virtari-packages/react-tooltip": patch
 "@virtari-packages/react-tree-view": patch
-"@virtari-packages/react-yoopta-editor": patch
 "@virtari-packages/tokens": minor
 "@virtari-packages/utils": minor
 "@virtari-packages/core": patch

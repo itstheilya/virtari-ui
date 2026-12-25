@@ -1,8 +1,8 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { useControllableState, useEvent, type TextInputRef } from "@virtari-packages/native-utils";
 import { createHistory, recordHistory, travelHistory } from "./history";
-import { createEditorValue, getUnit, isTextBlock, replaceBlock, withUnitText, type EditorUnit } from "./model";
-import type { EditorBlock, EditorSelection, EditorText, EditorTyping, EditorValue } from "./types";
+import { createEditorValue, getUnit, isTextBlock, replaceBlock, withUnitText, type EditorUnit } from "@virtari-packages/native-editor-document";
+import type { EditorBlock, EditorSelection, EditorText, EditorTyping, EditorValue } from "@virtari-packages/native-editor-document";
 
 export interface Caret extends EditorSelection { key: string | null }
 interface Snapshot { value: EditorValue; caret: Caret }

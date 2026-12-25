@@ -75,11 +75,6 @@
     "report": "docs/page-audit/editor.md"
   },
   {
-    "id": "yoopta-editor",
-    "page": "apps/docs/src/pages/YooptaEditorPage.tsx",
-    "report": "docs/page-audit/yoopta-editor.md"
-  },
-  {
     "id": "select",
     "page": "apps/docs/src/pages/SelectPage.tsx",
     "report": "docs/page-audit/select.md"

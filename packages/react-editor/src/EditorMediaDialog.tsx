@@ -33,6 +33,7 @@ import {
 import type { LexicalEditor } from "lexical";
 import { insertMediaBlock } from "./editor-utils";
 import type { EditorMediaKind } from "./EditorMediaNode";
+import { readFileAsDataUrl } from "./read-file";
 import { sanitizeMediaSource } from "./safe-url";
 
 type MediaDialogMode = "code" | "embed" | "upload" | "url";
@@ -91,19 +92,6 @@ function getDialogCopy(kind: EditorMediaKind | null) {
     description: "Upload an image or paste a direct image URL.",
     title: "Insert image",
   };
-}
-
-function readFileAsDataUrl(file: File) {
-  return new Promise<string>((resolve, reject) => {
-    const reader = new FileReader();
-
-    reader.addEventListener("load", () => {
-      if (typeof reader.result === "string") resolve(reader.result);
-      else reject(new Error("File could not be read."));
-    });
-    reader.addEventListener("error", () => reject(reader.error));
-    reader.readAsDataURL(file);
-  });
 }
 
 function getYouTubeId(url: URL) {

@@ -236,8 +236,7 @@
       .vds-select-spinner > svg,
       .vds-combobox-spinner > svg,
       .vds-combobox-loading-spinner > svg,
-      .vds-carousel .swiper-lazy-preloader,
-      .vds-yoopta-editor__upload-spinner
+      .vds-carousel .swiper-lazy-preloader
     ) {
       animation: vds-motion-breathe 2.4s ease-in-out infinite !important;
     }

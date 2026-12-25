@@ -4,10 +4,10 @@ import IconAdjustmentsHorizontal from "@tabler/icons-react-native/IconAdjustment
 import { BaseText, useTheme } from "@virtari-packages/native-core";
 import { Icon } from "@virtari-packages/native-icons";
 import { Pressable, fieldFrameStyle } from "@virtari-packages/native-primitives";
-import { EDITOR } from "./Editor.tokens";
+import { EDITOR, smallText } from "./Editor.tokens";
 import type { RowShared } from "./row-types";
-import { safeImageSource } from "./safe-url";
-import type { EditorBlock, EditorImageWidth } from "./types";
+import { safeImageSource } from "@virtari-packages/native-editor-document";
+import type { EditorBlock, EditorImageWidth } from "@virtari-packages/native-editor-document";
 
 const WIDTHS: EditorImageWidth[] = ["small", "wide", "full"];
 
@@ -18,7 +18,7 @@ export function ImageBlock({ block, shared }: { block: EditorBlock; shared: RowS
   const [ratio, setRatio] = useState(block.aspectRatio);
   const [options, setOptions] = useState(false);
   const width = block.width ?? "full";
-  const caption = theme.type("sm", "normal", "normal");
+  const caption = smallText(theme);
   const src = safeImageSource(block.src);
   return (
     <View style={{ flex: 1, gap: theme.space[1.5] }}>
@@ -33,7 +33,7 @@ export function ImageBlock({ block, shared }: { block: EditorBlock; shared: RowS
             const source = (event.nativeEvent as { source?: { width?: number; height?: number } }).source;
             if (!block.aspectRatio && source?.width && source.height) setRatio(source.width / source.height);
           }}
-          style={{ width: "100%", aspectRatio: ratio ?? EDITOR.imageRatio, borderRadius: theme.radius.md, backgroundColor: theme.color.bgMuted }}
+          style={{ width: "100%", aspectRatio: ratio ?? EDITOR.imageRatio, borderRadius: theme.radius.editorBlock, backgroundColor: theme.color.bgMuted }}
         />
         {editable ? (
           <Pressable

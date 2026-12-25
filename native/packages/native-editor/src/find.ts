@@ -1,16 +1,15 @@
-/* Find and replace over every text of a document, table cells included. */
-import { changeText } from "./marks";
-import { cellKey, isTextBlock } from "./model";
-import type { EditorBlock, EditorSelection, EditorText, EditorValue } from "./types";
+/* Find and replace over every text of a document: blocks, table cells, and the titles and texts of tabs, steps and slides. */
+import { cellKey, changeText, isTextBlock, itemKey, type EditorBlock, type EditorItem, type EditorSelection, type EditorText, type EditorValue } from "@virtari-packages/native-editor-document";
 
 export interface EditorMatch extends EditorSelection {
-  /** The block, or `block/cell` for a table cell. */
+  /** The block, `block/cell` for a table cell, or `block/item:title` and `block/item:body` for an item. */
   key: string;
   block: string;
 }
 
 export interface EditorFindOptions { caseSensitive?: boolean; wholeWord?: boolean }
 
+const PARTS = ["title", "body"] as const;
 const WORD = /[\p{L}\p{N}_]/u;
 
 function matchesIn(text: string, query: string, { caseSensitive, wholeWord }: EditorFindOptions): EditorSelection[] {
@@ -33,6 +32,8 @@ export function findMatches(value: EditorValue, query: string, options: EditorFi
   for (const block of value.blocks) {
     if (block.type === "table") {
       for (const row of block.table?.rows ?? []) for (const cell of row) for (const range of matchesIn(cell.text, query, options)) out.push({ key: cellKey(block.id, cell.id), block: block.id, ...range });
+    } else if (block.items) {
+      for (const item of block.items) for (const part of PARTS) for (const range of matchesIn(item[part]?.text ?? "", query, options)) out.push({ key: itemKey(block.id, item.id, part), block: block.id, ...range });
     } else if (isTextBlock(block)) for (const range of matchesIn(block.text, query, options)) out.push({ key: block.id, block: block.id, ...range });
   }
   return out;
@@ -51,6 +52,13 @@ export function replaceMatches(value: EditorValue, matches: EditorMatch[], repla
     ...value,
     blocks: value.blocks.map((block): EditorBlock => {
       if (!touched.has(block.id)) return block;
+      if (block.items) {
+        return { ...block, items: block.items.map((item): EditorItem => {
+          const title = byKey.get(itemKey(block.id, item.id, "title")), body = byKey.get(itemKey(block.id, item.id, "body"));
+          if (!title && !body) return item;
+          return { ...item, ...(title && item.title ? { title: swap(item.title, title, replacement) } : null), ...(body && item.body ? { body: swap(item.body, body, replacement) } : null) };
+        }) };
+      }
       if (block.type !== "table" || !block.table) return swap(block, byKey.get(block.id) ?? [], replacement);
       return { ...block, table: { ...block.table, rows: block.table.rows.map((row) => row.map((cell) => { const own = byKey.get(cellKey(block.id, cell.id)); return own ? swap(cell, own, replacement) : cell; })) } };
     }),

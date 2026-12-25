@@ -43,7 +43,6 @@ const ICONS: Record<string, ReactNode> = {
   slider: <IconAdjustmentsHorizontal {...navIconProps} />,
   "date-picker": <IconCalendar {...navIconProps} />,
   editor: <IconCursorText {...navIconProps} />,
-  "yoopta-editor": <IconLayoutList {...navIconProps} />,
   code: <IconCode {...navIconProps} />,
   label: <IconTag {...navIconProps} />,
 
@@ -136,7 +135,6 @@ export const NAV_ITEMS: NavGroupData[] = [
       "otp-input",
       "textarea",
       "editor",
-      "yoopta-editor",
       "code",
       "select",
       "checkbox",

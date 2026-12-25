@@ -4,10 +4,11 @@ No dedicated page matches this package. Use the catalog-linked examples below an
 
 All documentation sections importing this package (some demonstrate another package):
 
-- `native-editor/1` — Comment box; source `native/apps/example/src/pages/EditorPage.tsx` lines 126–139.
-- `native-editor/2` — Document; source `native/apps/example/src/pages/EditorPage.tsx` lines 141–163.
-- `native-editor/3` — Markdown and HTML; source `native/apps/example/src/pages/EditorPage.tsx` lines 165–171.
-- `native-editor/4` — Read only; source `native/apps/example/src/pages/EditorPage.tsx` lines 173–175.
-- `native-editor/5` — States; source `native/apps/example/src/pages/EditorPage.tsx` lines 177–180.
+- `native-editor/1` — Comment box; source `native/apps/example/src/pages/EditorPage.tsx` lines 181–194.
+- `native-editor/2` — Document; source `native/apps/example/src/pages/EditorPage.tsx` lines 196–218.
+- `native-editor/3` — Everything from the web; source `native/apps/example/src/pages/EditorPage.tsx` lines 220–233.
+- `native-editor/4` — Markdown and HTML; source `native/apps/example/src/pages/EditorPage.tsx` lines 235–241.
+- `native-editor/5` — Read only; source `native/apps/example/src/pages/EditorPage.tsx` lines 243–245.
+- `native-editor/6` — States; source `native/apps/example/src/pages/EditorPage.tsx` lines 247–250.
 
 MCP: `get_record({collection:"examples",id:"<example ID>"})`; then `read_source` for full page context. A section fragment may reference imports, state, helper components, assets, docs CSS or shared page scaffolding.

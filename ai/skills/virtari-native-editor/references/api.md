@@ -75,6 +75,14 @@ React Native packages ship no stylesheet. Styles are objects built from the them
 - `toPlainText` (export) from `@virtari-packages/native-editor`; source: `native/packages/native-editor/src/index.ts`.
 - `toggleMark` (export) from `@virtari-packages/native-editor`; source: `native/packages/native-editor/src/index.ts`.
 - `MAX_INDENT` (export) from `@virtari-packages/native-editor`; source: `native/packages/native-editor/src/index.ts`.
+- `createItem` (export) from `@virtari-packages/native-editor`; source: `native/packages/native-editor/src/index.ts`.
+- `isItemBlock` (export) from `@virtari-packages/native-editor`; source: `native/packages/native-editor/src/index.ts`.
+- `itemKey` (export) from `@virtari-packages/native-editor`; source: `native/packages/native-editor/src/index.ts`.
+- `tableActionBlocked` (export) from `@virtari-packages/native-editor`; source: `native/packages/native-editor/src/index.ts`.
+- `tableLayout` (export) from `@virtari-packages/native-editor`; source: `native/packages/native-editor/src/index.ts`.
+- `EditorCellPlace` (type) from `@virtari-packages/native-editor`; source: `native/packages/native-editor/src/index.ts`.
+- `EditorItem` (type) from `@virtari-packages/native-editor`; source: `native/packages/native-editor/src/index.ts`.
+- `EditorSource` (type) from `@virtari-packages/native-editor`; source: `native/packages/native-editor/src/index.ts`.
 - `EditorAlignment` (type) from `@virtari-packages/native-editor`; source: `native/packages/native-editor/src/index.ts`.
 - `EditorBlock` (type) from `@virtari-packages/native-editor`; source: `native/packages/native-editor/src/index.ts`.
 - `EditorBlockType` (type) from `@virtari-packages/native-editor`; source: `native/packages/native-editor/src/index.ts`.
@@ -107,9 +115,12 @@ React Native packages ship no stylesheet. Styles are objects built from the them
 - `insertMention` (export) from `@virtari-packages/native-editor`; source: `native/packages/native-editor/src/index.ts`.
 - `mentionQuery` (export) from `@virtari-packages/native-editor`; source: `native/packages/native-editor/src/index.ts`.
 - `MentionQuery` (type) from `@virtari-packages/native-editor`; source: `native/packages/native-editor/src/index.ts`.
+- `scriptForm` (export) from `@virtari-packages/native-editor`; source: `native/packages/native-editor/src/index.ts`.
 - `Editor` (export) from `@virtari-packages/native-editor`; source: `native/packages/native-editor/src/index.ts`.
 - `EditorHandle` (type) from `@virtari-packages/native-editor`; source: `native/packages/native-editor/src/index.ts`.
 - `EditorProps` (type) from `@virtari-packages/native-editor`; source: `native/packages/native-editor/src/index.ts`.
+- `fileSize` (export) from `@virtari-packages/native-editor`; source: `native/packages/native-editor/src/index.ts`.
+- `EditorHeading` (type) from `@virtari-packages/native-editor`; source: `native/packages/native-editor/src/index.ts`.
 - `EDITOR_LABELS` (export) from `@virtari-packages/native-editor`; source: `native/packages/native-editor/src/index.ts`.
 - `EditorLabels` (type) from `@virtari-packages/native-editor`; source: `native/packages/native-editor/src/index.ts`.
 - `EditorBlockRenderProps` (type) from `@virtari-packages/native-editor`; source: `native/packages/native-editor/src/index.ts`.
@@ -183,25 +194,29 @@ export interface MarkedTextOptions {
   /** Ids of the comment threads to paint. Undefined paints none. */
   comments?: ReadonlySet<string>;
   decorations?: EditorDecoration[];
+  /** The text is the content of a native input, where every character drawn becomes the text of the document, so none may be replaced. */
+  input?: boolean;
+  /** Font size of the block, which raised and lowered text is drawn smaller than. */
+  size?: number;
 }
 ```
 
 Source: `native/packages/native-editor/src/BlockText.tsx`
 
 ```tsx
-export function markedText(unit: EditorText, theme: Theme, { neutral = false, onLinkPress, onCommentPress, comments, decorations }: MarkedTextOptions = {}): ReactNode;
+export function scriptForm(text: string, kind: "sub" | "sup"): string | null;
+```
+
+Source: `native/packages/native-editor/src/BlockText.tsx`
+
+```tsx
+export function markedText(unit: EditorText, theme: Theme, { neutral = false, onLinkPress, onCommentPress, comments, decorations, input = false, size = theme.type("base").fontSize ?? 16 }: MarkedTextOptions = {}): ReactNode;
 ```
 
 Source: `native/packages/native-editor/src/CodeBody.tsx`
 
 ```tsx
 export default function CodeBody({ block, shared }: { block: EditorBlock; shared: RowShared });
-```
-
-Source: `native/packages/native-editor/src/colors.ts`
-
-```tsx
-export function readColor(value: string | undefined | null): string | undefined;
 ```
 
 Source: `native/packages/native-editor/src/colors.ts`
@@ -248,6 +263,18 @@ Source: `native/packages/native-editor/src/core.ts`
 
 ```tsx
 export type EditorCore = ReturnType<typeof useEditorCore>;
+```
+
+Source: `native/packages/native-editor/src/Editor.tokens.ts`
+
+```tsx
+export interface EditorHeading { id: string; text: string; level: number }
+```
+
+Source: `native/packages/native-editor/src/Editor.tokens.ts`
+
+```tsx
+export function fileSize(bytes: number | undefined): string;
 ```
 
 Source: `native/packages/native-editor/src/Editor.tokens.ts`
@@ -387,11 +414,17 @@ export function Editor({
 }: EditorProps);
 ```
 
+Source: `native/packages/native-editor/src/ExtraBlock.tsx`
+
+```tsx
+export default function ExtraBlock(props: Props);
+```
+
 Source: `native/packages/native-editor/src/find.ts`
 
 ```tsx
 export interface EditorMatch extends EditorSelection {
-  /** The block, or `block/cell` for a table cell. */
+  /** The block, `block/cell` for a table cell, or `block/item:title` and `block/item:body` for an item. */
   key: string;
   block: string;
 }
@@ -457,63 +490,6 @@ Source: `native/packages/native-editor/src/history.ts`
 export function travelHistory<T>(history: EditorHistory<T>, current: T, direction: "undo" | "redo"): T | undefined;
 ```
 
-Source: `native/packages/native-editor/src/html-tokens.ts`
-
-```tsx
-export type HtmlToken =
-  | { type: "open"; tag: string; attrs: Record<string, string>; selfClosing: boolean }
-  | { type: "close"; tag: string }
-  | { type: "text"; text: string };
-```
-
-Source: `native/packages/native-editor/src/html-tokens.ts`
-
-```tsx
-export function decodeEntities(text: string): string;
-```
-
-Source: `native/packages/native-editor/src/html-tokens.ts`
-
-```tsx
-export function tokenizeHtml(html: string): HtmlToken[];
-```
-
-Source: `native/packages/native-editor/src/html-tokens.ts`
-
-```tsx
-export function readStyle(style: string | undefined): Record<string, string>;
-```
-
-Source: `native/packages/native-editor/src/html-write.ts`
-
-```tsx
-export function inlineHtml(unit: EditorText): string;
-```
-
-Source: `native/packages/native-editor/src/html-write.ts`
-
-```tsx
-export function toHTML(value: EditorValue): string;
-```
-
-Source: `native/packages/native-editor/src/html.ts`
-
-```tsx
-export function tagMarks(tag: string, attrs: Record<string, string>): Style[];
-```
-
-Source: `native/packages/native-editor/src/html.ts`
-
-```tsx
-export function readUnknownBlock(json: string): EditorBlock | null;
-```
-
-Source: `native/packages/native-editor/src/html.ts`
-
-```tsx
-export function fromHTML(html: string): EditorValue;
-```
-
 Source: `native/packages/native-editor/src/ImageBlock.tsx`
 
 ```tsx
@@ -570,6 +546,16 @@ export interface EditorLabels {
   noResults: string;
   /** A block whose renderer is missing. */
   unknownBlock: string;
+  /** Subscript and superscript share one button. */
+  script: string;
+  video: { play: string; address: string };
+  file: { open: string };
+  /** Shown in a table of contents of a document without headings. */
+  tocEmpty: string;
+  /** `{index}` and `{count}` are replaced. */
+  items: { title: string; body: string; add: string; remove: string; slide: string };
+  /** A web page shown as a card. */
+  page: { open: string };
 }
 ```
 
@@ -579,302 +565,10 @@ Source: `native/packages/native-editor/src/labels.ts`
 export function mergeLabels(own: Partial<EditorLabels> | undefined): EditorLabels;
 ```
 
-Source: `native/packages/native-editor/src/markdown-read.ts`
-
-```tsx
-export function parseInline(source: string): EditorText;
-```
-
-Source: `native/packages/native-editor/src/markdown-read.ts`
-
-```tsx
-export interface MarkdownOptions {
-  /** Every line is its own paragraph, as in pasted plain text. Default false: lines of a paragraph are joined. */
-  breaks?: boolean;
-}
-```
-
-Source: `native/packages/native-editor/src/markdown-read.ts`
-
-```tsx
-export function fromMarkdown(markdown: string, { breaks = false }: MarkdownOptions = {}): EditorValue;
-```
-
-Source: `native/packages/native-editor/src/markdown.ts`
-
-```tsx
-export function inlineMarkdown(unit: EditorText): string;
-```
-
-Source: `native/packages/native-editor/src/markdown.ts`
-
-```tsx
-export function toMarkdown(value: EditorValue): string;
-```
-
 Source: `native/packages/native-editor/src/Marker.tsx`
 
 ```tsx
 export function Marker({ block, ordinal, lineHeight, shared }: { block: EditorBlock; ordinal: number; lineHeight: number; shared: RowShared });
-```
-
-Source: `native/packages/native-editor/src/marks.ts`
-
-```tsx
-export function normalizeMarks(marks: EditorMark[], length = Infinity): EditorMark[];
-```
-
-Source: `native/packages/native-editor/src/marks.ts`
-
-```tsx
-export function withMarks<T extends EditorText>(unit: T, marks: EditorMark[]): T;
-```
-
-Source: `native/packages/native-editor/src/marks.ts`
-
-```tsx
-export function hasMark(unit: EditorText, type: EditorMarkType, { start, end }: EditorSelection): boolean;
-```
-
-Source: `native/packages/native-editor/src/marks.ts`
-
-```tsx
-export function removeMark<T extends EditorText>(unit: T, type: EditorMarkType, { start, end }: EditorSelection, id?: string): T;
-```
-
-Source: `native/packages/native-editor/src/marks.ts`
-
-```tsx
-export function addMark<T extends EditorText>(unit: T, mark: EditorMark): T;
-```
-
-Source: `native/packages/native-editor/src/marks.ts`
-
-```tsx
-export function toggleMark<T extends EditorText>(unit: T, type: EditorToggleMark, range: EditorSelection): T;
-```
-
-Source: `native/packages/native-editor/src/marks.ts`
-
-```tsx
-export function markAt(unit: EditorText, type: EditorMarkType, { start, end }: EditorSelection): EditorMark | undefined;
-```
-
-Source: `native/packages/native-editor/src/marks.ts`
-
-```tsx
-export function clearMarks<T extends EditorText>(unit: T, range: EditorSelection = { start: 0, end: unit.text.length }): T;
-```
-
-Source: `native/packages/native-editor/src/marks.ts`
-
-```tsx
-export interface TextChange { at: number; removed: number; inserted: string }
-```
-
-Source: `native/packages/native-editor/src/marks.ts`
-
-```tsx
-export function diffText(before: string, after: string, caret?: number): TextChange;
-```
-
-Source: `native/packages/native-editor/src/marks.ts`
-
-```tsx
-export function changeText<T extends EditorText>(unit: T, text: string, typing?: EditorTyping, caret?: number): T;
-```
-
-Source: `native/packages/native-editor/src/marks.ts`
-
-```tsx
-export function deleteWholeMentions(unit: EditorText, text: string, caret?: number): { text: string; caret: number } | null;
-```
-
-Source: `native/packages/native-editor/src/marks.ts`
-
-```tsx
-export function sliceText(unit: EditorText, from: number, to: number): EditorText;
-```
-
-Source: `native/packages/native-editor/src/marks.ts`
-
-```tsx
-export function joinText(a: EditorText, b: EditorText): EditorText;
-```
-
-Source: `native/packages/native-editor/src/marks.ts`
-
-```tsx
-export function segmentsOf(unit: EditorText, decorations?: EditorDecoration[]): EditorSegment[];
-```
-
-Source: `native/packages/native-editor/src/model.ts`
-
-```tsx
-export function createBlockId(): string;
-```
-
-Source: `native/packages/native-editor/src/model.ts`
-
-```tsx
-export function createBlock(type: EditorBlockType = "paragraph", fields: Partial<Omit<EditorBlock, "type">> = {}): EditorBlock;
-```
-
-Source: `native/packages/native-editor/src/model.ts`
-
-```tsx
-export function createEditorValue(blocks?: Array<Partial<EditorBlock> & { type?: EditorBlockType }>): EditorValue;
-```
-
-Source: `native/packages/native-editor/src/model.ts`
-
-```tsx
-export function splitBlock(block: EditorBlock, at: number): { blocks: EditorBlock[]; focus: string };
-```
-
-Source: `native/packages/native-editor/src/model.ts`
-
-```tsx
-export function mergeBlocks(previous: EditorBlock, block: EditorBlock): EditorBlock;
-```
-
-Source: `native/packages/native-editor/src/model.ts`
-
-```tsx
-export function setBlockType(block: EditorBlock, type: EditorBlockType): EditorBlock;
-```
-
-Source: `native/packages/native-editor/src/model.ts`
-
-```tsx
-export function shortcutFor(text: string): EditorBlockType | null;
-```
-
-Source: `native/packages/native-editor/src/model.ts`
-
-```tsx
-export function childrenEnd(blocks: EditorBlock[], index: number): number;
-```
-
-Source: `native/packages/native-editor/src/model.ts`
-
-```tsx
-export function hiddenBlocks(blocks: EditorBlock[]): Set<string>;
-```
-
-Source: `native/packages/native-editor/src/model.ts`
-
-```tsx
-export function indentBlock(value: EditorValue, id: string, by: 1 | -1): EditorValue;
-```
-
-Source: `native/packages/native-editor/src/model.ts`
-
-```tsx
-export function ordinalsOf(blocks: EditorBlock[]): number[];
-```
-
-Source: `native/packages/native-editor/src/model.ts`
-
-```tsx
-export function ordinalLabel(ordinal: number, indent = 0): string;
-```
-
-Source: `native/packages/native-editor/src/model.ts`
-
-```tsx
-export function moveBlock(value: EditorValue, from: number, to: number): EditorValue;
-```
-
-Source: `native/packages/native-editor/src/model.ts`
-
-```tsx
-export function moveBlockNear(value: EditorValue, id: string, target: string, place: "before" | "after"): EditorValue;
-```
-
-Source: `native/packages/native-editor/src/model.ts`
-
-```tsx
-export function moveBlocks(value: EditorValue, ids: Iterable<string>, by: 1 | -1): EditorValue;
-```
-
-Source: `native/packages/native-editor/src/model.ts`
-
-```tsx
-export function duplicateBlocks(value: EditorValue, ids: Iterable<string>): EditorValue;
-```
-
-Source: `native/packages/native-editor/src/model.ts`
-
-```tsx
-export function removeBlocks(value: EditorValue, ids: Iterable<string>): EditorValue;
-```
-
-Source: `native/packages/native-editor/src/model.ts`
-
-```tsx
-export interface EditorUnit {
-  key: string;
-  block: EditorBlock;
-  index: number;
-  /** Set when the unit is a table cell. */
-  cell?: { row: number; column: number };
-  text: EditorText;
-}
-```
-
-Source: `native/packages/native-editor/src/model.ts`
-
-```tsx
-export function getUnit(value: EditorValue, key: string | null | undefined): EditorUnit | null;
-```
-
-Source: `native/packages/native-editor/src/model.ts`
-
-```tsx
-export function withUnitText(unit: EditorUnit, next: EditorText): EditorBlock;
-```
-
-Source: `native/packages/native-editor/src/model.ts`
-
-```tsx
-export function replaceBlock(value: EditorValue, id: string, blocks: EditorBlock[]): EditorValue;
-```
-
-Source: `native/packages/native-editor/src/model.ts`
-
-```tsx
-export function createTable(rows = 3, columns = 3, header = true): EditorTable;
-```
-
-Source: `native/packages/native-editor/src/model.ts`
-
-```tsx
-export function editTable(table: EditorTable, action: EditorTableAction, row: number, column: number): EditorTable;
-```
-
-Source: `native/packages/native-editor/src/model.ts`
-
-```tsx
-export function nextCell(table: EditorTable, row: number, column: number, by: 1 | -1 = 1): EditorTableCell | null;
-```
-
-Source: `native/packages/native-editor/src/model.ts`
-
-```tsx
-export function toPlainText(value: EditorValue): string;
-```
-
-Source: `native/packages/native-editor/src/model.ts`
-
-```tsx
-export interface EditorMetrics { text: string; characterCount: number; wordCount: number; isEmpty: boolean }
-```
-
-Source: `native/packages/native-editor/src/model.ts`
-
-```tsx
-export function editorMetrics(value: EditorValue): EditorMetrics;
 ```
 
 Source: `native/packages/native-editor/src/paste.ts`
@@ -939,6 +633,8 @@ export interface BlockHandlers extends InputHandlers {
   pick: (id: string) => void;
   link: (href: string) => void;
   comment: (id: string) => void;
+  /** Scrolls to a block, for a table of contents. */
+  jump: (id: string) => void;
 }
 ```
 
@@ -992,23 +688,13 @@ export interface EditorBlockRowProps {
   resync?: { key: string; n: number };
   /** Search matches in this block, by unit key. */
   found?: ReadonlyMap<string, EditorDecoration[]>;
+  /** Set for a row of an accordion: `FRAME` flags, plus the indent the accordion stands at. */
+  frame?: number;
   /** Block selection is on. */
   selecting: boolean;
   selected: boolean;
   shared: RowShared;
 }
-```
-
-Source: `native/packages/native-editor/src/safe-url.ts`
-
-```tsx
-export function isSafeLinkUrl(value: string): boolean;
-```
-
-Source: `native/packages/native-editor/src/safe-url.ts`
-
-```tsx
-export function safeImageSource(value: string | null | undefined): string;
 ```
 
 Source: `native/packages/native-editor/src/shortcuts.ts`
@@ -1054,7 +740,7 @@ Source: `native/packages/native-editor/src/tools.tsx`
 
 ```tsx
 export type EditorTool =
-  | "blocks" | "bold" | "italic" | "underline" | "strike" | "code" | "link" | "color" | "highlight" | "align" | "indent" | "comment" | "history" | "find" | "select";
+  | "blocks" | "bold" | "italic" | "underline" | "strike" | "code" | "sub" | "sup" | "link" | "color" | "highlight" | "align" | "indent" | "comment" | "history" | "find" | "select";
 ```
 
 Source: `native/packages/native-editor/src/tools.tsx`
@@ -1097,201 +783,6 @@ Source: `native/packages/native-editor/src/tools.tsx`
 
 ```tsx
 export function editorTools(state: ToolsState): ToolbarGroup[];
-```
-
-Source: `native/packages/native-editor/src/types.ts`
-
-```tsx
-export type EditorToggleMark = "bold" | "italic" | "underline" | "strike" | "code";
-```
-
-Source: `native/packages/native-editor/src/types.ts`
-
-```tsx
-export type EditorMarkType = EditorToggleMark | "link" | "color" | "highlight" | "mention" | "comment";
-```
-
-Source: `native/packages/native-editor/src/types.ts`
-
-```tsx
-export type EditorColorKey = "gray" | "red" | "yellow" | "green" | "blue" | "accent" | "primary";
-```
-
-Source: `native/packages/native-editor/src/types.ts`
-
-```tsx
-export interface EditorMark {
-  type: EditorMarkType;
-  /** Offsets into the text. `end` is exclusive. */
-  start: number;
-  end: number;
-  /** Only on a link. */
-  href?: string;
-  /** `color` and `highlight`: an `EditorColorKey`, or a hex value such as `#3366ff`. */
-  color?: string;
-  /** `mention`: the id of the person or tag. `comment`: the id of the thread. */
-  id?: string;
-  /** `mention` only: the character that opened it, `@` or `#`. */
-  trigger?: string;
-}
-```
-
-Source: `native/packages/native-editor/src/types.ts`
-
-```tsx
-export type EditorBlockType =
-  | "paragraph" | "h1" | "h2" | "h3" | "h4" | "h5" | "h6" | "bullet" | "number" | "check" | "quote" | "callout" | "toggle"
-  | "code" | "divider" | "image" | "table" | "embed";
-```
-
-Source: `native/packages/native-editor/src/types.ts`
-
-```tsx
-export type EditorAlignment = "start" | "center" | "end" | "justify" | "left" | "right";
-```
-
-Source: `native/packages/native-editor/src/types.ts`
-
-```tsx
-export type EditorImageWidth = "small" | "wide" | "full";
-```
-
-Source: `native/packages/native-editor/src/types.ts`
-
-```tsx
-export type EditorCalloutTone = "neutral" | "info" | "success" | "warning" | "danger";
-```
-
-Source: `native/packages/native-editor/src/types.ts`
-
-```tsx
-export interface EditorText {
-  text: string;
-  marks?: EditorMark[];
-}
-```
-
-Source: `native/packages/native-editor/src/types.ts`
-
-```tsx
-export interface EditorTableCell extends EditorText { id: string }
-```
-
-Source: `native/packages/native-editor/src/types.ts`
-
-```tsx
-export interface EditorTable {
-  /** Every row has the same number of cells. */
-  rows: EditorTableCell[][];
-  /** The first row holds column titles. */
-  header?: boolean;
-}
-```
-
-Source: `native/packages/native-editor/src/types.ts`
-
-```tsx
-export type EditorTableAction =
-  | "rowAbove" | "rowBelow" | "columnBefore" | "columnAfter" | "removeRow" | "removeColumn" | "rowUp" | "rowDown" | "columnBack" | "columnForward" | "header";
-```
-
-Source: `native/packages/native-editor/src/types.ts`
-
-```tsx
-export interface EditorBlock extends EditorText {
-  id: string;
-  type: EditorBlockType;
-  /** Plain text. On an image it is the description read by screen readers; on a toggle, its title. */
-  text: string;
-  /** `check` only. */
-  checked?: boolean;
-  /** `code` only. */
-  language?: string;
-  /** `image` only. */
-  src?: string;
-  /** `image` only: width divided by height, so the page does not jump when it loads. */
-  aspectRatio?: number;
-  /** `image` only: a line shown under it. */
-  caption?: string;
-  /** `image` only. Default `full`. */
-  width?: EditorImageWidth;
-  /** Nesting, 0 to 5. List items nest; any block under a toggle belongs to it while it is indented further. */
-  indent?: number;
-  align?: EditorAlignment;
-  /** `callout` only. Default `info`. */
-  tone?: EditorCalloutTone;
-  /** `toggle` only: its children are hidden. */
-  collapsed?: boolean;
-  /** `table` only. */
-  table?: EditorTable;
-  /** `embed` only: which entry of `renderBlock` draws it. */
-  kind?: string;
-  /** `embed` only: whatever the renderer needs. Must be JSON. */
-  data?: Record<string, unknown>;
-}
-```
-
-Source: `native/packages/native-editor/src/types.ts`
-
-```tsx
-export interface EditorValue {
-  version: 1;
-  blocks: EditorBlock[];
-}
-```
-
-Source: `native/packages/native-editor/src/types.ts`
-
-```tsx
-export interface EditorSelection { start: number; end: number }
-```
-
-Source: `native/packages/native-editor/src/types.ts`
-
-```tsx
-export interface EditorCommentThread {
-  id: string;
-  /** The words the note is about. */
-  quote: string;
-  body: string;
-  /** ISO 8601. */
-  createdAt: string;
-  status: "open" | "resolved";
-}
-```
-
-Source: `native/packages/native-editor/src/types.ts`
-
-```tsx
-export type EditorTyping = Partial<Record<EditorToggleMark, boolean>> & { color?: string | null; highlight?: string | null };
-```
-
-Source: `native/packages/native-editor/src/types.ts`
-
-```tsx
-export interface EditorSegment {
-  text: string;
-  bold?: boolean;
-  italic?: boolean;
-  underline?: boolean;
-  strike?: boolean;
-  code?: boolean;
-  href?: string;
-  color?: string;
-  highlight?: string;
-  /** Id of the mention this piece belongs to. */
-  mention?: string;
-  /** Id of the comment thread on this piece. */
-  comment?: string;
-  /** Set by a search: `active` is the match the search is on. */
-  found?: "match" | "active";
-}
-```
-
-Source: `native/packages/native-editor/src/types.ts`
-
-```tsx
-export interface EditorDecoration extends EditorSelection { found: "match" | "active" }
 ```
 
 Source: `native/packages/native-editor/src/typing.ts`
@@ -1354,7 +845,8 @@ Source: `native/packages/native-editor/src/useActions.ts`
 ```tsx
 export type EditorEntry =
   | { kind: "link"; key: string; href: string; range: EditorSelection; existing: boolean }
-  | { kind: "comment"; key: string; range: EditorSelection; quote: string };
+  | { kind: "comment"; key: string; range: EditorSelection; quote: string }
+  | { kind: "video"; key: string; empty: boolean; slashed: boolean };
 ```
 
 Source: `native/packages/native-editor/src/useActions.ts`
@@ -1483,30 +975,22 @@ export function useScrolling(scrollRef: RefObject<ScrollViewRef | null> | undefi
 - `native/packages/native-editor/src/Editor.tokens.ts`
 - `native/packages/native-editor/src/Editor.tsx`
 - `native/packages/native-editor/src/EditorBlock.tsx`
+- `native/packages/native-editor/src/ExtraBlock.tsx`
 - `native/packages/native-editor/src/find.ts`
 - `native/packages/native-editor/src/FindBar.tsx`
 - `native/packages/native-editor/src/Grip.tsx`
 - `native/packages/native-editor/src/history.ts`
-- `native/packages/native-editor/src/html-tokens.ts`
-- `native/packages/native-editor/src/html-write.ts`
-- `native/packages/native-editor/src/html.ts`
 - `native/packages/native-editor/src/icons.ts`
 - `native/packages/native-editor/src/ImageBlock.tsx`
 - `native/packages/native-editor/src/index.ts`
 - `native/packages/native-editor/src/labels.ts`
-- `native/packages/native-editor/src/markdown-read.ts`
-- `native/packages/native-editor/src/markdown.ts`
 - `native/packages/native-editor/src/Marker.tsx`
-- `native/packages/native-editor/src/marks.ts`
-- `native/packages/native-editor/src/model.ts`
 - `native/packages/native-editor/src/paste.ts`
 - `native/packages/native-editor/src/row-types.ts`
-- `native/packages/native-editor/src/safe-url.ts`
 - `native/packages/native-editor/src/shortcuts.ts`
 - `native/packages/native-editor/src/StatusBar.tsx`
 - `native/packages/native-editor/src/TableBlock.tsx`
 - `native/packages/native-editor/src/tools.tsx`
-- `native/packages/native-editor/src/types.ts`
 - `native/packages/native-editor/src/typing.ts`
 - `native/packages/native-editor/src/useActions.ts`
 - `native/packages/native-editor/src/useEditing.ts`

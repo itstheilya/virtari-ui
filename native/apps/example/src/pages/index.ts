@@ -29,7 +29,6 @@ export const pages: Record<string, ComponentType | undefined> = {
   Drawer: lazy(() => import("./DrawerPage").then((page) => ({ default: page.DrawerPage }))),
   DropdownMenu: lazy(() => import("./DropdownMenuPage").then((page) => ({ default: page.DropdownMenuPage }))),
   Editor: lazy(() => import("./EditorPage").then((page) => ({ default: page.EditorPage }))),
-  EditorRich: lazy(() => import("./EditorRichPage").then((page) => ({ default: page.EditorRichPage }))),
   EditorToolbar: lazy(() => import("./EditorToolbarPage").then((page) => ({ default: page.EditorToolbarPage }))),
   EmptyState: lazy(() => import("./EmptyStatePage").then((page) => ({ default: page.EmptyStatePage }))),
   ErrorPage: lazy(() => import("./ErrorPagePage").then((page) => ({ default: page.ErrorPagePage }))),

@@ -28,10 +28,10 @@ React Native package of Virtari Native (snapshot 0.1.0). It has no web twin; the
 
 - A Portal keeps no context except theme, direction and host. A component must provide its own context again inside.
 - A native modal route is another window. Put a PortalHost inside it.
-- surfaceStyle takes a mode object. Tonal is built in; bordered, elevated, glass and liquidGlass each come from their native-surface package. Left out, the app is tonal.
+- surfaceStyle takes a mode object. Tonal is built in; bordered, elevated, glass, liquidGlass and crystalGlass each come from their native-surface package. Left out, the app is tonal.
 - Hooks outside a provider return the default light theme instead of failing. Overlays do fail, with a message.
 
-Related package IDs: `native-tokens`, `native-surface-glass`, `native-surface-liquid-glass`, `native-primitives`, `native-text`, `native-color-engine`. Discover their focused skills from the catalog; do not load all packages at once.
+Related package IDs: `native-tokens`, `native-surface-glass`, `native-surface-liquid-glass`, `native-surface-crystal-glass`, `native-primitives`, `native-text`, `native-color-engine`. Discover their focused skills from the catalog; do not load all packages at once.
 
 ## Always
 

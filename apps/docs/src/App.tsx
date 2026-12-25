@@ -38,7 +38,6 @@ const PAGES: Record<string, ComponentType & Loaded> = {
   "otp-input": page(() => import("./pages/OtpInputPage").then((m) => ({ default: m.OtpInputPage }))),
   textarea: page(() => import("./pages/TextareaPage").then((m) => ({ default: m.TextareaPage }))),
   editor: page(() => import("./pages/EditorPage").then((m) => ({ default: m.EditorPage }))),
-  "yoopta-editor": page(() => import("./pages/YooptaEditorPage").then((m) => ({ default: m.YooptaEditorPage }))),
   select: page(() => import("./pages/SelectPage").then((m) => ({ default: m.SelectPage }))),
   checkbox: page(() => import("./pages/CheckboxPage").then((m) => ({ default: m.CheckboxPage }))),
   "radio-group": page(() => import("./pages/RadioGroupPage").then((m) => ({ default: m.RadioGroupPage }))),

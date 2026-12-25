@@ -44,7 +44,7 @@ React Native package of Virtari Native (snapshot 0.1.0). It has no web twin; the
 - ToolbarColorPanel checks contrast for hex and rgb() values. Any other color format gets a white check on a dark disc.
 - The bar has no picker for images, files or dates. A menu's panel is any node, but it stays inside the bar: for something larger open a Drawer or Dialog from an action.
 
-Related package IDs: `native-editor`, `native-editor-rich`, `native-tooltip`, `native-primitives`, `native-color-picker`. Discover their focused skills from the catalog; do not load all packages at once.
+Related package IDs: `native-editor`, `native-tooltip`, `native-primitives`, `native-color-picker`. Discover their focused skills from the catalog; do not load all packages at once.
 
 ## Always
 

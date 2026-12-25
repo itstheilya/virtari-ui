@@ -59,10 +59,6 @@
     "title": "ویرایشگر متن",
     "description": "ویرایشگر مبتنی بر Lexical با preset های core/pro، لایه‌های اختیاری، slash command، جدول، خروجی markdown/html و استایل کاملاً token-driven."
   },
-  "yoopta-editor": {
-    "title": "ویرایشگر بلوکی (Yoopta)",
-    "description": "ویرایشگر بلوکی سبک Notion توکن‌محور با منوی Slash، تولبار شناور، درگ بلوک‌ها و ۲۰ پلاگین."
-  },
   "code": {
     "title": "کد",
     "description": "نمایش کد، ویرایشگر زنده و قطعه‌کد درون متن با رنگ‌های مشترک، تأکید خط، نمایش تغییرات و بازخورد کپی."

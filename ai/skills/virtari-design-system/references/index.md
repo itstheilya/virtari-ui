@@ -93,7 +93,6 @@ These paths are relative to the installed skill bundle root. Load the focused sk
 - `virtari-react-tree-view/SKILL.md` — Hierarchical item display with controlled expansion and optional single/multiple selection; current keyboard behavior is limited.
 - `virtari-react-visually-hidden/SKILL.md` — Keep short accessible text in the accessibility tree while visually hiding it with the shared core utility.
 - `virtari-react-wave/SKILL.md` — Send one wave of color across the page or a box, for a change of theme, a box whose content changes, or a confirmation. The new content comes in behind the wave, and the wave bends what it passes.
-- `virtari-react-yoopta-editor/SKILL.md` — Yoopta block editor with Virtari chrome and plugins, distinct document state and extension exports.
 
 ## Web foundation packages
 
@@ -141,7 +140,8 @@ These paths are relative to the installed skill bundle root. Load the focused sk
 - `virtari-native-drawer/SKILL.md` — Panel from any edge that follows the finger, with snap points, a scrolling body that hands over to the drag, and keyboard avoidance.
 - `virtari-native-dropdown-menu/SKILL.md` — Menu of actions that grows out of its trigger, with submenus, checkbox and radio items, and slide-to-choose.
 - `virtari-native-editor/SKILL.md` — A block editor made of native text inputs, with no outside dependency, that runs in Expo Go: headings, nested lists, to-dos, quotes, callouts, toggles, tables, code, images, your own blocks, marks with colors, mentions, comments, find and replace, block selection, and Markdown and HTML in and out.
-- `virtari-native-editor-rich/SKILL.md` — RichEditor and RichText: a rich text editor that is one native text input, built on react-native-enriched-html, with HTML in and out, a themed document, mentions, images, links, colors and a formatting bar. An optional package that needs a development build.
+- `virtari-native-editor-document/SKILL.md` — The document every Virtari editor can open, as plain TypeScript with no React and no react-native: its types, the functions that change it, and HTML and Markdown in and out. For a converter, a server or a reader that must not load the editor.
+- `virtari-native-editor-formats/SKILL.md` — Opens and saves documents that were not made on a phone: Lexical JSON of the web editor (react-editor) and Yoopta JSON of the block editor Virtari had on the web before to the native editor's document and back with nothing lost, plus one door that tells which format a stored document is in. Plain TypeScript that stands on native-editor-document alone: no React, no react-native and none of the editor's components come with it, so a server can run it.
 - `virtari-native-editor-toolbar/SKILL.md` — The formatting bar that editors share: groups of tools above the keyboard or above the document, panels for blocks, colors and choices, a list of suggestions, and a link row.
 - `virtari-native-empty-state/SKILL.md` — What to show when there is nothing: a picture, a reason and a next step.
 - `virtari-native-error-page/SKILL.md` — A full-height, centered screen for a crash, a missing page, no access, no connection or maintenance, and the error boundary that shows it.
@@ -180,6 +180,7 @@ These paths are relative to the installed skill bundle root. Load the focused sk
 - `virtari-native-spinner/SKILL.md` — Activity of unknown length in six shapes, five sizes and three speeds.
 - `virtari-native-stepper/SKILL.md` — Progress through a few numbered steps, across or down, with a status every step says aloud.
 - `virtari-native-surface-bordered/SKILL.md` — The bordered surface mode for Virtari Native: surfaces separate by a line.
+- `virtari-native-surface-crystal-glass/SKILL.md` — The crystal glass surface mode for Virtari Native: liquid glass that is light enough to scroll. Moving selections, bars and overlays are live glass, and controls, fields and cards hold still while the page moves.
 - `virtari-native-surface-elevated/SKILL.md` — The elevated surface mode for Virtari Native: surfaces separate by a shadow.
 - `virtari-native-surface-glass/SKILL.md` — The glass surface mode for Virtari Native: surfaces separate by a blurred backdrop, drawn with expo-blur.
 - `virtari-native-surface-liquid-glass/SKILL.md` — The liquid glass surface mode for Virtari Native: clear glass with a lit rim on cards, bars, overlays and controls. The system's Liquid Glass on iOS 26, a thin blur before it, a lens on Android and a toned backdrop on the web.
@@ -220,7 +221,7 @@ These paths are relative to the installed skill bundle root. Load the focused sk
 - `virtari-foundation-source-registry/SKILL.md` — Use Virtari as editable project source through its CLI or the shadcn-compatible GitHub registry.
 - `virtari-foundation-native-design-rules/SKILL.md` — The loop, the recipes, every lookup table and the rules the checker enforces.
 - `virtari-foundation-native-theme-colors/SKILL.md` — The provider, the semantic color roles in three schemes, and how to rebrand.
-- `virtari-foundation-native-surfaces-glass/SKILL.md` — The five surface modes, the Surface component, glass on each platform, shadows and layers.
+- `virtari-foundation-native-surfaces-glass/SKILL.md` — The surface modes, the Surface component, glass on each platform, shadows and layers.
 - `virtari-foundation-native-spacing-size/SKILL.md` — Relationship spacing, the space scale, the touch control ramp, radius roles and width roles.
 - `virtari-foundation-native-type/SKILL.md` — Text and Heading steps, theme.type(), the Virtari typefaces, custom fonts and joined scripts.
 - `virtari-foundation-native-motion/SKILL.md` — The named springs, fades, reduced motion and gestures.

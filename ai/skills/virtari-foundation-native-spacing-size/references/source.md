@@ -14,7 +14,7 @@ const SYSTEM_MONO = Platform.OS === "ios" ? "ui-monospace" : "monospace";
 export type ColorScheme = "light" | "dark" | "dark-oled";
 export type RadiusMode = "sharp" | "soft" | "round" | "pill";
 /** The name of a surface mode, as `theme.surfaceStyle` reports it. Every mode but `tonal` is a `native-surface-<mode>` package. */
-export type SurfaceStyle = "tonal" | "bordered" | "elevated" | "glass" | "liquid-glass";
+export type SurfaceStyle = "tonal" | "bordered" | "elevated" | "glass" | "liquid-glass" | "crystal-glass";
 /** `touch` lifts the control ramp to finger size. `compact` is the web pointer ramp, for tablets with a trackpad. */
 export type Density = "touch" | "compact";
 
@@ -1322,11 +1322,6 @@ export const radii = {
     "editorPopover": 4,
     "editorControl": 4,
     "editorControlSm": 2,
-    "yooptaBlock": 2,
-    "yooptaSurface": 4,
-    "yooptaPopover": 4,
-    "yooptaInline": 2,
-    "yooptaControl": 2,
     "fileUploadDropzone": 4,
     "fileUploadPreview": 2,
     "fileUploadRemove": 2,
@@ -1405,11 +1400,6 @@ export const radii = {
     "editorPopover": 20,
     "editorControl": 20,
     "editorControlSm": 8,
-    "yooptaBlock": 12,
-    "yooptaSurface": 20,
-    "yooptaPopover": 20,
-    "yooptaInline": 8,
-    "yooptaControl": 8,
     "fileUploadDropzone": 20,
     "fileUploadPreview": 8,
     "fileUploadRemove": 8,
@@ -1488,11 +1478,6 @@ export const radii = {
     "editorPopover": 24,
     "editorControl": 9999,
     "editorControlSm": 9999,
-    "yooptaBlock": 16,
-    "yooptaSurface": 24,
-    "yooptaPopover": 24,
-    "yooptaInline": 8,
-    "yooptaControl": 9999,
     "fileUploadDropzone": 24,
     "fileUploadPreview": 8,
     "fileUploadRemove": 9999,
@@ -1571,11 +1556,6 @@ export const radii = {
     "editorPopover": 24,
     "editorControl": 9999,
     "editorControlSm": 9999,
-    "yooptaBlock": 16,
-    "yooptaSurface": 24,
-    "yooptaPopover": 24,
-    "yooptaInline": 8,
-    "yooptaControl": 9999,
     "fileUploadDropzone": 24,
     "fileUploadPreview": 8,
     "fileUploadRemove": 9999,

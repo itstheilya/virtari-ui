@@ -24,6 +24,19 @@ import {
   HorizontalRuleNode,
 } from "@lexical/react/LexicalHorizontalRuleNode";
 import { EditorMediaNode } from "./EditorMediaNode";
+import { EditorBlockNode } from "./nodes/EditorBlockNode";
+import { EditorCalloutNode } from "./nodes/EditorCalloutNode";
+import { EditorMentionNode } from "./nodes/EditorMentionNode";
+import {
+  EditorToggleContentNode,
+  EditorToggleNode,
+  EditorToggleTitleNode,
+} from "./nodes/EditorToggleNodes";
+import {
+  EDITOR_BLOCK_MARKDOWN_TRANSFORMERS,
+  setDefaultEditorMarkdownScope,
+} from "./nodes/markdown";
+import { keepUnknownEditorNodes } from "./nodes/preserve";
 import type {
   EditorUpdateOptions,
   InitialEditorStateType,
@@ -78,11 +91,31 @@ const HORIZONTAL_RULE: ElementTransformer = {
   type: "element",
 };
 
-// CHECK_LIST must precede the bullet transformer, which also matches "- [ ]".
+// CHECK_LIST must precede the bullet transformer, which also matches "- [ ]",
+// and the callout transformers must precede the quote, which also matches "> ".
 export const DEFAULT_MARKDOWN_TRANSFORMERS: Transformer[] = [
   CHECK_LIST,
   HORIZONTAL_RULE,
+  ...EDITOR_BLOCK_MARKDOWN_TRANSFORMERS,
   ...TRANSFORMERS,
+];
+
+setDefaultEditorMarkdownScope(DEFAULT_MARKDOWN_TRANSFORMERS);
+
+/**
+ * Nodes a stored document may hold whatever tools are on. They are always
+ * registered, so a document opens the same in every editor; the tools that
+ * make them are what a feature turns on.
+ */
+export const EDITOR_DOCUMENT_NODES: Array<Klass<LexicalNode>> = [
+  EditorCalloutNode,
+  EditorToggleNode,
+  EditorToggleTitleNode,
+  EditorToggleContentNode,
+  EditorMentionNode,
+  EditorBlockNode,
+  // Comment marks carry no behavior of their own: the comments feature adds that.
+  MarkNode,
 ];
 
 /** Drop transformers whose nodes are not registered for the enabled features. */
@@ -186,7 +219,11 @@ export function resolveEditorFeatures(
 export function buildEditorNodes(
   features: ResolvedEditorFeatureOptions,
 ): Array<Klass<LexicalNode>> {
-  const nodes: Array<Klass<LexicalNode>> = [HeadingNode, QuoteNode];
+  const nodes: Array<Klass<LexicalNode>> = [
+    HeadingNode,
+    QuoteNode,
+    ...EDITOR_DOCUMENT_NODES,
+  ];
 
   if (features.links) {
     nodes.push(LinkNode);
@@ -212,10 +249,6 @@ export function buildEditorNodes(
     nodes.push(HorizontalRuleNode);
   }
 
-  if (features.comments) {
-    nodes.push(MarkNode);
-  }
-
   if (features.tables) {
     nodes.push(TableNode, TableCellNode, TableRowNode);
   }
@@ -237,9 +270,14 @@ export function applySerializedEditorValue(
   if (value == null) return;
 
   if (format === "json") {
-    const serializedEditorState =
-      typeof value === "string" ? value : JSON.stringify(value);
-    const editorState = editor.parseEditorState(serializedEditorState);
+    const stored: unknown =
+      typeof value === "string" ? JSON.parse(value) : value;
+    // A node this editor has no class for is kept in a card, not refused.
+    const editorState = editor.parseEditorState(
+      keepUnknownEditorNodes(stored as SerializedEditorState, (type) =>
+        editor._nodes.has(type),
+      ),
+    );
     editor.setEditorState(editorState);
     return;
   }
