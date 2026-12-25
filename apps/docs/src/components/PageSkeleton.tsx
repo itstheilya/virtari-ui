@@ -20,7 +20,7 @@ export function SampleShape() {
 /** The page that was asked for, at the moment it was asked for: its title is real, the rest is the shape of what comes. */
 export function PageSkeleton({ page, title, description }: PageSkeletonProps) {
   const { t } = useTranslation();
-  const busy = { id: "main", tabIndex: -1, "aria-busy": true } as const;
+  const busy = { "aria-busy": true } as const;
   const loading = <p role="status" className="site-hidden-heading">{t("page.loading")}</p>;
 
   if (page === "home") return (
