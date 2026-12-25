@@ -23,6 +23,7 @@ export interface ThemeSwitchProps extends Omit<PressableProps, "children" | "sca
   look?: ThemeSwitchLook;
   /** The words on the track of the `liquid` look. Default `Light` and `Dark`. */
   words?: Partial<ThemeSwitchWords>;
+  /** The heights of buttons and fields. Default `md`. */
   size?: ThemeSwitchSize;
   /**
    * What `useThemeTransition` of `native-theme-transition` or `useThemeWave` of `native-wave` returns. The switch

@@ -87,11 +87,10 @@ export function Header({ scroll, safeArea = true, topOffset = 0, transparent = f
       {sides ? <View style={sides}>{children}</View> : children}
     </HeaderContext.Provider>
   );
-  // The surface touches three edges of the screen, so it has no outline there.
-  if (!transparent) return <Surface {...props} ref={ref} role="navigation" style={[styles.edge, { zIndex: theme.layer.sticky }, place, style]}>{inside}</Surface>;
+  if (!transparent) return <Surface {...props} ref={ref} role="navigation" flush style={[{ zIndex: theme.layer.sticky }, place, style]}>{inside}</Surface>;
   return (
     <View {...props} ref={ref} style={[{ zIndex: theme.layer.sticky }, place, style]}>
-      {transparent === "at-top" ? <Animated.View pointerEvents="none" style={[StyleSheet.absoluteFill, under]}><Surface role="navigation" style={[styles.edge, styles.fill]} /></Animated.View> : null}
+      {transparent === "at-top" ? <Animated.View pointerEvents="none" style={[StyleSheet.absoluteFill, under]}><Surface role="navigation" flush style={styles.fill} /></Animated.View> : null}
       {inside}
     </View>
   );
@@ -113,7 +112,6 @@ export function useRowHeight(slot: HeaderSlot, scrolls: boolean, part: string) {
 
 const styles = StyleSheet.create({
   floating: { position: "absolute", top: 0, start: 0, end: 0 },
-  edge: { borderWidth: 0 },
   fill: { flex: 1 },
   line: { position: "absolute", bottom: 0, start: 0, end: 0, height: 1 },
 });

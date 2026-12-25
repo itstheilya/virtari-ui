@@ -13,20 +13,19 @@ import { LIQUID, type ThemeSwitchWords } from "./ThemeSwitch.tokens";
 /*
  * A plain track that says which theme is on, with a plain thumb that holds the sun or the moon. Touched or dragged, the
  * thumb opens into clear glass, taller than the track, stretches on its way across and closes again. A dragged thumb takes
- * the track, the icon and the words with it, and turns the switch as it crosses the middle.
+ * the track, the icon and the words with it. The switch itself turns when the thumb is let go, to the side it is nearer to.
  *
  * The glass is a drawing, so it looks the same on every system: the track is cut out under the thumb and drawn again
- * inside it, a little smaller about the thumb's middle, which is what a lens shows. Lengths are on an 82 by 46 grid.
+ * inside it, a little smaller about the thumb's middle, which is what a lens shows. Lengths are on a grid of
+ * 64 by 25, the track. The open glass reaches out of it.
  */
-const WIDTH = 82, HEIGHT = 46, MIDDLE = 23;
-const TRACK = { x: 6.5, y: 10.5, width: 69, height: 25, rx: 12.5 };
+const WIDTH = 64, HEIGHT = 25, MIDDLE = HEIGHT / 2;
+const TRACK = { x: 0, y: 0, width: WIDTH, height: HEIGHT, rx: MIDDLE };
 /** Where the middle of the thumb rests in light, and how far it travels. */
-const FROM = 22, TRAVEL = 38;
-const THUMB = { width: 27, height: 21 }, GLASS = { width: 41, height: 38 };
+const FROM = 15.5, TRAVEL = 33;
+const THUMB = { width: 27, height: 21 }, GLASS = { width: 38, height: 33 };
 /** What is seen through open glass is this much smaller. */
 const SHRINK = 0.16;
-/** How far past the middle a dragged thumb turns the switch, so that it does not flutter there. */
-const PAST = 0.05;
 /** Seconds a flick carries on for. */
 const GLIDE = 0.06;
 
@@ -60,8 +59,6 @@ export function LiquidHold({ dark, height, reduced, rtl, enabled, dragged, onTur
   const at = useSharedValue(dark ? 1 : 0), goal = useSharedValue(dark ? 1 : 0), open = useSharedValue(0), stretch = useSharedValue(0);
   const held = useSharedValue(false), dragging = useSharedValue(false);
   const start = useSharedValue(0), from = useSharedValue(0);
-  /** The side the switch was last turned to: the state follows a moment later. */
-  const side = useSharedValue(dark ? 1 : 0);
   const sign = rtl ? -1 : 1, travel = (TRAVEL * height) / HEIGHT;
 
   const latest = useRef(dark);
@@ -69,7 +66,6 @@ export function LiquidHold({ dark, height, reduced, rtl, enabled, dragged, onTur
   const settle = useEvent(() => {
     const to = latest.current ? 1 : 0;
     goal.value = to;
-    side.value = to;
     if (!dragging.value) at.value = reduced ? withTiming(to, { duration: 0, ...still }) : withSpring(to, MOVE);
   });
   const mounted = useRef(false);
@@ -108,24 +104,18 @@ export function LiquidHold({ dark, height, reduced, rtl, enabled, dragged, onTur
     onTouchesMove: gate.onTouchesMove,
     onTouchesUp: () => { "worklet"; held.value = false; },
     onTouchesCancel: () => { "worklet"; held.value = false; },
-    onBegin: (event) => { "worklet"; start.value = event.x; },
-    onActivate: () => { "worklet"; dragging.value = true; from.value = at.value; at.value = from.value; scheduleOnRN(drag); },
+    // Counted from where the drag starts, so the thumb does not jump.
+    onActivate: (event) => { "worklet"; dragging.value = true; start.value = event.x; from.value = at.value; at.value = from.value; scheduleOnRN(drag); },
     onUpdate: (event) => {
       "worklet";
       const to = from.value + ((event.x - start.value) * sign) / travel, inside = Math.max(0, Math.min(1, to));
-      const next = inside + Math.max(-0.08, Math.min(0.08, (to - inside) * 0.2));
-      at.value = next;
-      const turned = next > 0.5 + PAST ? 1 : next < 0.5 - PAST ? 0 : side.value;
-      if (turned === side.value) return;
-      side.value = turned;
-      scheduleOnRN(turn, turned);
+      at.value = inside + Math.max(-0.08, Math.min(0.08, (to - inside) * 0.2));
     },
     onDeactivate: (event) => {
       "worklet";
-      const speed = (event.velocityX * sign) / travel, lands = at.value + (event.canceled ? 0 : speed * GLIDE);
-      const to = Math.abs(lands - 0.5) > PAST ? (lands > 0.5 ? 1 : 0) : side.value;
+      const speed = (event.velocityX * sign) / travel, lands = at.value + speed * GLIDE;
+      const to = event.canceled ? goal.value : lands > 0.5 ? 1 : 0;
       dragging.value = false;
-      side.value = to;
       goal.value = to;
       at.value = reduced ? withTiming(to, { duration: 0, ...still }) : withSpring(to, { ...MOVE, velocity: Math.max(-12, Math.min(12, speed)) });
       scheduleOnRN(land, to);
@@ -213,9 +203,9 @@ function Drawn({ hold, words, children }: { hold: Hold; words: ThemeSwitchWords;
     <>
       <Animated.View style={[styles.corner, glass]}>
         <Animated.View style={middle}>
-          <Svg width={54 * unit} height={22 * unit} viewBox="0 0 54 22" style={{ marginLeft: -27 * unit, marginTop: 29 * unit }}>
+          <Svg width={50 * unit} height={20 * unit} viewBox="0 0 50 20" style={{ marginLeft: -25 * unit, marginTop: 17.5 * unit }}>
             <Defs><RadialGradient id="vds-ts-cast"><Stop offset="0" stopColor="#000" stopOpacity={0.24} /><Stop offset="1" stopColor="#000" stopOpacity={0} /></RadialGradient></Defs>
-            <Ellipse cx={27} cy={11} rx={27} ry={11} fill="url(#vds-ts-cast)" />
+            <Ellipse cx={25} cy={10} rx={25} ry={10} fill="url(#vds-ts-cast)" />
           </Svg>
         </Animated.View>
       </Animated.View>
@@ -236,7 +226,7 @@ function Drawn({ hold, words, children }: { hold: Hold; words: ThemeSwitchWords;
         <Animated.View style={[StyleSheet.absoluteFill, { backgroundColor: LIQUID.thumb }, thumb]} />
       </Animated.View>
       <Animated.View style={[styles.corner, middle]}>
-        <View style={{ width: icon, height: icon, marginLeft: -icon / 2, marginTop: 15 * unit }}>
+        <View style={{ width: icon, height: icon, marginLeft: -icon / 2, marginTop: 4.5 * unit }}>
           <Animated.View style={[StyleSheet.absoluteFill, thumb]}><SceneContext.Provider value={plain}>{children}</SceneContext.Provider></Animated.View>
           <Animated.View style={[StyleSheet.absoluteFill, glass]}><SceneContext.Provider value={lit}>{children}</SceneContext.Provider></Animated.View>
         </View>
@@ -248,14 +238,14 @@ function Drawn({ hold, words, children }: { hold: Hold; words: ThemeSwitchWords;
 /** One word is gone before the other comes, so they are never read through each other. */
 function Words({ hold: { at, open }, words, unit }: { hold: Hold; words: ThemeSwitchWords; unit: number }) {
   const theme = useTheme(), flip = useDirection() === "rtl" ? -1 : 1;
-  const day = useAnimatedStyle(() => ({ opacity: Math.max(0, Math.min(1, 1 - at.value * 2.4)), transform: [{ translateX: 3.5 * open.value * unit }, { scaleX: flip }] }));
-  const night = useAnimatedStyle(() => ({ opacity: Math.max(0, Math.min(1, at.value * 2.4 - 1.4)), transform: [{ translateX: -3.5 * open.value * unit }, { scaleX: flip }] }));
-  const text = [theme.type(11.5 * unit, "medium"), styles.word, { color: LIQUID.word, lineHeight: TRACK.height * unit }];
-  const place = (middle: number) => [styles.corner, { left: (middle - 24) * unit, top: TRACK.y * unit, width: 48 * unit }];
+  const day = useAnimatedStyle(() => ({ opacity: Math.max(0, Math.min(1, 1 - at.value * 2.4)), transform: [{ translateX: 2.5 * open.value * unit }, { scaleX: flip }] }));
+  const night = useAnimatedStyle(() => ({ opacity: Math.max(0, Math.min(1, at.value * 2.4 - 1.4)), transform: [{ translateX: -2.5 * open.value * unit }, { scaleX: flip }] }));
+  const text = [theme.type(10 * unit, "medium"), styles.word, { color: LIQUID.word, lineHeight: TRACK.height * unit }];
+  const place = (middle: number) => [styles.corner, { left: (middle - 18) * unit, top: 0, width: 36 * unit }];
   return (
     <>
-      <Animated.View style={[place(54.5), day]}><Text allowFontScaling={false} numberOfLines={1} style={text}>{words.light}</Text></Animated.View>
-      <Animated.View style={[place(27.5), night]}><Text allowFontScaling={false} numberOfLines={1} style={text}>{words.dark}</Text></Animated.View>
+      <Animated.View style={[place(45.5), day]}><Text allowFontScaling={false} numberOfLines={1} style={text}>{words.light}</Text></Animated.View>
+      <Animated.View style={[place(18.5), night]}><Text allowFontScaling={false} numberOfLines={1} style={text}>{words.dark}</Text></Animated.View>
     </>
   );
 }
