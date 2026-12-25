@@ -2,7 +2,8 @@ import { StyleSheet, View } from "react-native";
 import { GestureDetector } from "react-native-gesture-handler";
 import Animated from "react-native-reanimated";
 import { BaseText, ControlGlass, useControlGlass, useTheme } from "../../lib/core";
-import { Pressable, TravelDrop, glassPill, useTravel } from "../../lib/primitives";
+import { Pressable } from "../../lib/primitives";
+import { TravelDrop, glassPill, useTravel } from "../../lib/travel";
 
 export interface SegmentsProps<T extends string> {
   label: string;

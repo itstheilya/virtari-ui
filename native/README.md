@@ -193,8 +193,8 @@ Metro ships every module that an import reaches, used or not, so what an app imp
 | App | Bundle | Of which Virtari |
 | --- | --- | --- |
 | Expo alone | 931 kB | |
-| `VirtariProvider` and a `Button` | 2,103 kB | 83 kB |
-| 18 common components: forms, tabs, a sheet, menus, toasts | 2,362 kB | 334 kB |
+| `VirtariProvider` and a `Button` | 2,107 kB | 87 kB |
+| 18 common components: forms, tabs, a sheet, menus, toasts | 2,405 kB | 377 kB |
 
 The step from Expo alone to the first component is the libraries every component stands on: Reanimated (639 kB), Gesture Handler (191 kB), `react-native-svg` (122 kB) and Worklets (109 kB). After that a component costs what its own source costs. Four packages bring a library with them, so add them only where they are used:
 

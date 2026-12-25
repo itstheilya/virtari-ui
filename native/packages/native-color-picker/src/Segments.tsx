@@ -2,7 +2,8 @@ import { StyleSheet, View } from "react-native";
 import { GestureDetector } from "react-native-gesture-handler";
 import Animated from "react-native-reanimated";
 import { BaseText, ControlGlass, useControlGlass, useTheme } from "@virtari-packages/native-core";
-import { Pressable, TravelDrop, glassPill, useTravel } from "@virtari-packages/native-primitives";
+import { Pressable } from "@virtari-packages/native-primitives";
+import { TravelDrop, glassPill, useTravel } from "@virtari-packages/native-travel";
 
 export interface SegmentsProps<T extends string> {
   label: string;

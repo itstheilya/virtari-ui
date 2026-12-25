@@ -1,5 +1,5 @@
 import type { ControlSize, TextSize, Theme } from "@virtari-packages/native-core";
-import { glassPill, type TravelBox } from "@virtari-packages/native-primitives";
+import { glassPill, type TravelBox } from "@virtari-packages/native-travel";
 
 export type TabsVariant = "underline" | "line" | "pills" | "segmented" | "boxed" | "bordered" | "solid" | "soft" | "ghost";
 export type TabsSize = ControlSize;

@@ -1,7 +1,8 @@
 import { Text, View, type ViewProps } from "react-native";
 import { act, render, screen } from "@virtari-packages/native-test";
 import { tonal, tonalSurfaces, type GlassLensProps, type SurfaceMode } from "@virtari-packages/native-core";
-import { Pressable, TravelDrop, useTravel, type Travel, type TravelOptions } from "../src";
+import { Pressable } from "@virtari-packages/native-primitives";
+import { TravelDrop, useTravel, type Travel, type TravelOptions } from "../src";
 
 /* The pan gesture is driven by hand: its callbacks are the hook's whole behaviour. */
 type Callbacks = Record<string, (event: Record<string, unknown>) => void>;

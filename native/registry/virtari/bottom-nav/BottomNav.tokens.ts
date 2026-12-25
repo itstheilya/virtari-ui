@@ -1,5 +1,5 @@
 import type { Intent, TextSize, Theme } from "../../lib/core";
-import { glassPill } from "../../lib/primitives";
+import { glassPill } from "../../lib/travel";
 import { withAlpha } from "../../lib/utils";
 
 export type BottomNavVariant = "material" | "ios" | "floating" | "underline";

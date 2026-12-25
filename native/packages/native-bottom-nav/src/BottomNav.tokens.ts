@@ -1,5 +1,5 @@
 import type { Intent, TextSize, Theme } from "@virtari-packages/native-core";
-import { glassPill } from "@virtari-packages/native-primitives";
+import { glassPill } from "@virtari-packages/native-travel";
 import { withAlpha } from "@virtari-packages/native-utils";
 
 export type BottomNavVariant = "material" | "ios" | "floating" | "underline";

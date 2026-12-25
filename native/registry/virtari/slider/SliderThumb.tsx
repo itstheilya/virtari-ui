@@ -2,7 +2,7 @@ import { useMemo, useState, type ReactNode } from "react";
 import { Platform, StyleSheet, View, type FocusEvent, type ViewStyle } from "react-native";
 import Animated, { useAnimatedReaction, useAnimatedStyle, useDerivedValue, useSharedValue, withSpring, type SharedValue } from "react-native-reanimated";
 import { ContentStyleContext, controlText, useGlassLens, useReducedMotion, useTheme } from "../../lib/core";
-import { GlassDrop } from "../../lib/primitives";
+import { GlassDrop } from "../../lib/travel";
 import { SPRINGS, fadeTo, springTo } from "../../lib/utils";
 import { LENS, STRETCH, STRETCH_PER_SPEED, SWELL, sliderPaint } from "./Slider.tokens";
 

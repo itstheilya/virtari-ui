@@ -222,6 +222,7 @@
         "@virtari-native/virtari-core",
         "@virtari-native/virtari-license",
         "@virtari-native/virtari-primitives",
+        "@virtari-native/virtari-travel",
         "@virtari-native/virtari-utils"
       ],
       "dependencies": [
@@ -909,6 +910,7 @@
         "@virtari-native/virtari-core",
         "@virtari-native/virtari-license",
         "@virtari-native/virtari-primitives",
+        "@virtari-native/virtari-travel",
         "@virtari-native/virtari-utils"
       ],
       "dependencies": [
@@ -2762,6 +2764,7 @@
         "@virtari-native/virtari-core",
         "@virtari-native/virtari-license",
         "@virtari-native/virtari-primitives",
+        "@virtari-native/virtari-travel",
         "@virtari-native/virtari-utils"
       ],
       "dependencies": [
@@ -2912,14 +2915,13 @@
       "name": "virtari-primitives",
       "type": "registry:lib",
       "title": "Primitives",
-      "description": "Behaviour without a look of its own: Pressable, Overlay, presence, anchoring, Collapse, FieldFrame and the draggable selection.",
+      "description": "Behaviour without a look of its own: Pressable, Overlay, presence, anchoring, Collapse and FieldFrame.",
       "registryDependencies": [
         "@virtari-native/virtari-core",
         "@virtari-native/virtari-license",
         "@virtari-native/virtari-utils"
       ],
       "dependencies": [
-        "react-native-gesture-handler@~3.3.0",
         "react-native-reanimated@4.7.1",
         "react-native-safe-area-context@~5.11.1",
         "react-native-svg@15.16.0",
@@ -2964,11 +2966,6 @@
           "target": "~/src/virtari/lib/primitives/SpinnerRing.tsx"
         },
         {
-          "path": "registry/virtari/virtari-primitives/TravelDrop.tsx",
-          "type": "registry:file",
-          "target": "~/src/virtari/lib/primitives/TravelDrop.tsx"
-        },
-        {
           "path": "registry/virtari/virtari-primitives/index.ts",
           "type": "registry:file",
           "target": "~/src/virtari/lib/primitives/index.ts"
@@ -2992,11 +2989,6 @@
           "path": "registry/virtari/virtari-primitives/usePressMotion.ts",
           "type": "registry:file",
           "target": "~/src/virtari/lib/primitives/usePressMotion.ts"
-        },
-        {
-          "path": "registry/virtari/virtari-primitives/useTravel.ts",
-          "type": "registry:file",
-          "target": "~/src/virtari/lib/primitives/useTravel.ts"
         },
         {
           "path": "registry/virtari/virtari-primitives/useWindowClass.ts",
@@ -3064,6 +3056,7 @@
         "@virtari-native/virtari-core",
         "@virtari-native/virtari-license",
         "@virtari-native/virtari-primitives",
+        "@virtari-native/virtari-travel",
         "@virtari-native/virtari-utils"
       ],
       "dependencies": [
@@ -3597,7 +3590,7 @@
       "registryDependencies": [
         "@virtari-native/virtari-core",
         "@virtari-native/virtari-license",
-        "@virtari-native/virtari-primitives",
+        "@virtari-native/virtari-travel",
         "@virtari-native/virtari-utils"
       ],
       "dependencies": [
@@ -3880,6 +3873,7 @@
         "@virtari-native/virtari-core",
         "@virtari-native/virtari-license",
         "@virtari-native/virtari-primitives",
+        "@virtari-native/virtari-travel",
         "@virtari-native/virtari-utils"
       ],
       "dependencies": [
@@ -3962,6 +3956,7 @@
         "@virtari-native/virtari-core",
         "@virtari-native/virtari-license",
         "@virtari-native/virtari-primitives",
+        "@virtari-native/virtari-travel",
         "@virtari-native/virtari-utils"
       ],
       "dependencies": [
@@ -4424,6 +4419,41 @@
       ]
     },
     {
+      "name": "virtari-travel",
+      "type": "registry:lib",
+      "title": "Travel",
+      "description": "The selection that travels: a spring-driven indicator a finger can drag between items, and the drop of clear glass it becomes.",
+      "registryDependencies": [
+        "@virtari-native/virtari-core",
+        "@virtari-native/virtari-license",
+        "@virtari-native/virtari-utils"
+      ],
+      "dependencies": [
+        "react-native-gesture-handler@~3.3.0",
+        "react-native-reanimated@4.7.1",
+        "react-native-worklets@0.13.3"
+      ],
+      "docs": "Import from \"./src/virtari/lib/travel\". The source is yours to edit.",
+      "author": "Virtari",
+      "files": [
+        {
+          "path": "registry/virtari/virtari-travel/TravelDrop.tsx",
+          "type": "registry:file",
+          "target": "~/src/virtari/lib/travel/TravelDrop.tsx"
+        },
+        {
+          "path": "registry/virtari/virtari-travel/index.ts",
+          "type": "registry:file",
+          "target": "~/src/virtari/lib/travel/index.ts"
+        },
+        {
+          "path": "registry/virtari/virtari-travel/useTravel.ts",
+          "type": "registry:file",
+          "target": "~/src/virtari/lib/travel/useTravel.ts"
+        }
+      ]
+    },
+    {
       "name": "tree-view",
       "type": "registry:ui",
       "title": "Tree View",
@@ -4617,6 +4647,7 @@
         "@virtari-native/virtari-primitives",
         "@virtari-native/virtari-shaders-core",
         "@virtari-native/virtari-tokens",
+        "@virtari-native/virtari-travel",
         "@virtari-native/virtari-utils",
         "@virtari-native/visually-hidden"
       ],

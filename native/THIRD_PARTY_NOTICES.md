@@ -130,7 +130,7 @@ https://github.com/0kzh/glisse
 
 The Android renderer in `native-surface-liquid-glass` (its shape, light and bend) is adapted from
 liquid-glass-native, a port of Liquid Glass UI, and its card bend from Glisse. The sizes of the
-travelling drop in `native-primitives` follow Liquid Glass UI. All are under the MIT License above:
+travelling drop in `native-travel` follow Liquid Glass UI. All are under the MIT License above:
 
 Copyright (c) 2026 the liquid-glass-native contributors
 Copyright (c) 2026 Bilal Abdullah Gürşen

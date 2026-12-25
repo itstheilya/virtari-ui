@@ -142,7 +142,7 @@ Repository-generated reference for the current Virtari packages. Read individual
 - [@virtari-packages/native-pagination](/ai/skills/virtari-native-pagination/SKILL.md): Page controls for a list or table: previous and next, page numbers with a highlight that can be dragged, a range, and rows per page.
 - [@virtari-packages/native-phone-input](/ai/skills/virtari-native-phone-input/SKILL.md): Phone number field with a searchable country sheet, formatting while typing and an E.164 result.
 - [@virtari-packages/native-popover](/ai/skills/virtari-native-popover/SKILL.md): Small interactive panel that grows out of its trigger and stays on screen.
-- [@virtari-packages/native-primitives](/ai/skills/virtari-native-primitives/SKILL.md): Behaviour without a look of its own: Pressable, Overlay, presence, anchoring, Collapse, FieldFrame and the draggable selection.
+- [@virtari-packages/native-primitives](/ai/skills/virtari-native-primitives/SKILL.md): Behaviour without a look of its own: Pressable, Overlay, presence, anchoring, Collapse and FieldFrame.
 - [@virtari-packages/native-progress](/ai/skills/virtari-native-progress/SKILL.md): How much is done, as a bar or a ring, or that work goes on when the amount is unknown.
 - [@virtari-packages/native-radio-group](/ai/skills/virtari-native-radio-group/SKILL.md): One choice out of a few, as radios, cards, pills or a segmented bar with a draggable tile.
 - [@virtari-packages/native-scroll-area](/ai/skills/virtari-native-scroll-area/SKILL.md): A scrolling region with edge fades, arrow buttons, an end-reached callback, or a marquee that can be dragged and paused.
@@ -174,6 +174,7 @@ Repository-generated reference for the current Virtari packages. Read individual
 - [@virtari-packages/native-toggle](/ai/skills/virtari-native-toggle/SKILL.md): A button that stays pressed, such as Bold or Favorite.
 - [@virtari-packages/native-tokens](/ai/skills/virtari-native-tokens/SKILL.md): The Virtari theme for React Native: color roles, spacing, sizes, radii, type, shadows, layers and spring laws, resolved from the web tokens.
 - [@virtari-packages/native-tooltip](/ai/skills/virtari-native-tooltip/SKILL.md): Short extra words about a control: hold it, hover it or focus it.
+- [@virtari-packages/native-travel](/ai/skills/virtari-native-travel/SKILL.md): The selection that travels: a spring-driven indicator a finger can drag between items, and the drop of clear glass it becomes.
 - [@virtari-packages/native-tree-view](/ai/skills/virtari-native-tree-view/SKILL.md): Nested rows that unfold in place, with optional single or multiple selection.
 - [@virtari-packages/native-utils](/ai/skills/virtari-native-utils/SKILL.md): Springs, fades and the small hooks every Virtari Native component is built with.
 - [@virtari-packages/native-visually-hidden](/ai/skills/virtari-native-visually-hidden/SKILL.md): Text that a screen reader speaks and nobody sees.

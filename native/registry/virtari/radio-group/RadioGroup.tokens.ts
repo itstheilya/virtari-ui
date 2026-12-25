@@ -1,6 +1,6 @@
 import type { ControlSize, TextSize, Theme } from "../../lib/core";
 import type { ChoiceSize } from "../checkbox";
-import { glassPill } from "../../lib/primitives";
+import { glassPill } from "../../lib/travel";
 
 export const DOT_SIZES: Record<ChoiceSize, number> = { sm: 6, md: 8, lg: 10 };
 

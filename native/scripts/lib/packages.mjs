@@ -9,7 +9,7 @@ export const repository = path.resolve(native, "..");
 export const ts = loadTypeScript(native);
 export const SCOPE = "@virtari-packages/";
 /** Packages without a component of their own. */
-export const FOUNDATION = new Set(["native-core", "native-tokens", "native-utils", "native-primitives", "native-color-engine", "native-charts-core", "native-shaders-core"]);
+export const FOUNDATION = new Set(["native-core", "native-tokens", "native-utils", "native-primitives", "native-travel", "native-color-engine", "native-charts-core", "native-shaders-core"]);
 
 /** Installed only when asked for by name: `virtari-all` leaves them out. */
 export const isOptional = (id) => isSurface(id) || id === "native-fonts";

@@ -127,7 +127,7 @@ export function usePresence(open: boolean, { spring = "slide", exit = 150, ready
 
 ```
 
-## native/packages/native-primitives/src/useTravel.ts
+## native/packages/native-travel/src/useTravel.ts
 
 ```tsx
 /*

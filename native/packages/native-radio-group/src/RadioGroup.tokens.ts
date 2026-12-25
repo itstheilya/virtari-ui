@@ -1,6 +1,6 @@
 import type { ControlSize, TextSize, Theme } from "@virtari-packages/native-core";
 import type { ChoiceSize } from "@virtari-packages/native-checkbox";
-import { glassPill } from "@virtari-packages/native-primitives";
+import { glassPill } from "@virtari-packages/native-travel";
 
 export const DOT_SIZES: Record<ChoiceSize, number> = { sm: 6, md: 8, lg: 10 };
 

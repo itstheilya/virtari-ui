@@ -4,7 +4,8 @@ import { GestureDetector } from "react-native-gesture-handler";
 import Animated, { useAnimatedStyle, useSharedValue } from "react-native-reanimated";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { BaseText, ContentStyleContext, Surface, directionProps, useDirection, useGlassLens, useReducedMotion, useTheme } from "@virtari-packages/native-core";
-import { DROP_BAR, Pressable, TravelDrop, useTravel, useWindowClass, type PressableProps, type TravelBox } from "@virtari-packages/native-primitives";
+import { Pressable, useWindowClass, type PressableProps } from "@virtari-packages/native-primitives";
+import { DROP_BAR, TravelDrop, useTravel, type TravelBox } from "@virtari-packages/native-travel";
 import { composeHandlers, springTo, type ViewRef } from "@virtari-packages/native-utils";
 import {
   BADGE, BOTTOM_NAV_SIZES, FAB, FLOAT_MARGIN, LENS, PILL_REACH, RAIL_WIDTH, UNDERLINE, bottomNavPaint, fabPaint,

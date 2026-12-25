@@ -4,7 +4,8 @@ import { GestureDetector, usePanGesture } from "react-native-gesture-handler";
 import Animated, { interpolateColor, useAnimatedStyle, useDerivedValue, useSharedValue } from "react-native-reanimated";
 import { scheduleOnRN } from "react-native-worklets";
 import { useDirection, useFieldControl, useGlassLens, useReducedMotion, useTheme } from "../../lib/core";
-import { GlassDrop, Pressable, type PressableProps } from "../../lib/primitives";
+import { Pressable, type PressableProps } from "../../lib/primitives";
+import { GlassDrop } from "../../lib/travel";
 import { composeHandlers, fadeTo, rubberBand, springTo, useControllableState, useEvent } from "../../lib/utils";
 import { GLIDE, HELD, LENS, OVERPULL, SWITCH_GAP, switchGeometry, switchLens, switchPaint, type SwitchSize } from "./Switch.tokens";
 

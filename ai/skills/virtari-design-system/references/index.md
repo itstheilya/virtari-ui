@@ -159,7 +159,7 @@ These paths are relative to the installed skill bundle root. Load the focused sk
 - `virtari-native-pagination/SKILL.md` — Page controls for a list or table: previous and next, page numbers with a highlight that can be dragged, a range, and rows per page.
 - `virtari-native-phone-input/SKILL.md` — Phone number field with a searchable country sheet, formatting while typing and an E.164 result.
 - `virtari-native-popover/SKILL.md` — Small interactive panel that grows out of its trigger and stays on screen.
-- `virtari-native-primitives/SKILL.md` — Behaviour without a look of its own: Pressable, Overlay, presence, anchoring, Collapse, FieldFrame and the draggable selection.
+- `virtari-native-primitives/SKILL.md` — Behaviour without a look of its own: Pressable, Overlay, presence, anchoring, Collapse and FieldFrame.
 - `virtari-native-progress/SKILL.md` — How much is done, as a bar or a ring, or that work goes on when the amount is unknown.
 - `virtari-native-radio-group/SKILL.md` — One choice out of a few, as radios, cards, pills or a segmented bar with a draggable tile.
 - `virtari-native-scroll-area/SKILL.md` — A scrolling region with edge fades, arrow buttons, an end-reached callback, or a marquee that can be dragged and paused.
@@ -191,6 +191,7 @@ These paths are relative to the installed skill bundle root. Load the focused sk
 - `virtari-native-toggle/SKILL.md` — A button that stays pressed, such as Bold or Favorite.
 - `virtari-native-tokens/SKILL.md` — The Virtari theme for React Native: color roles, spacing, sizes, radii, type, shadows, layers and spring laws, resolved from the web tokens.
 - `virtari-native-tooltip/SKILL.md` — Short extra words about a control: hold it, hover it or focus it.
+- `virtari-native-travel/SKILL.md` — The selection that travels: a spring-driven indicator a finger can drag between items, and the drop of clear glass it becomes.
 - `virtari-native-tree-view/SKILL.md` — Nested rows that unfold in place, with optional single or multiple selection.
 - `virtari-native-utils/SKILL.md` — Springs, fades and the small hooks every Virtari Native component is built with.
 - `virtari-native-visually-hidden/SKILL.md` — Text that a screen reader speaks and nobody sees.

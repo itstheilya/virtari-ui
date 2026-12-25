@@ -1,5 +1,5 @@
 import type { ControlSize, TextSize, Theme } from "../../lib/core";
-import { glassPill, type TravelBox } from "../../lib/primitives";
+import { glassPill, type TravelBox } from "../../lib/travel";
 
 export type TabsVariant = "underline" | "line" | "pills" | "segmented" | "boxed" | "bordered" | "solid" | "soft" | "ghost";
 export type TabsSize = ControlSize;

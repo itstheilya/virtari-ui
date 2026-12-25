@@ -5,7 +5,8 @@ import Animated, { useAnimatedStyle, useSharedValue, type SharedValue } from "re
 import {
   ContentStyleContext, ControlGlass, controlText, directionProps, useControlGlass, useDirection, useReducedMotion, useTheme, type Direction,
 } from "../../lib/core";
-import { Pressable, TravelDrop, dropRoom, useTravel, type PressableProps, type Travel } from "../../lib/primitives";
+import { Pressable, type PressableProps } from "../../lib/primitives";
+import { TravelDrop, dropRoom, useTravel, type Travel } from "../../lib/travel";
 import { composeHandlers, fadeTo, springTo, useControllableState, useEvent, type ScrollViewRef, type ViewRef } from "../../lib/utils";
 import { TabsContext, useTabs, type TabBox, type TabsContextValue } from "./context";
 import {

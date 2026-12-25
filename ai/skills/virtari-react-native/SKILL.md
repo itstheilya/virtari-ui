@@ -60,7 +60,7 @@ const useStyles = createStyles((t) => ({
 | hover | the pressed state; `onHoverIn` exists only with a pointer |
 | `asChild` | `asChild`, through `Slot` or `Pressable` |
 
-The foundation packages: `native-core` (provider, `useTheme`, `createStyles`, `Surface`, `useDirection`, `useReducedMotion`, `Portal`, field context), `native-tokens` (the theme), `native-utils` (`springTo`, `fadeTo`, `useControllableState`, ref types), `native-primitives` (`Pressable`, `Slot`, `Overlay`, `usePresence`, `useAnchor`, `Collapse`, `FieldFrame`), `native-icons` (`<Icon icon={IconCheck} />`), `native-text` (`Text`, `Heading`), and one package per surface mode other than tonal: `native-surface-bordered`, `native-surface-elevated`, `native-surface-glass`, `native-surface-liquid-glass`.
+The foundation packages: `native-core` (provider, `useTheme`, `createStyles`, `Surface`, `useDirection`, `useReducedMotion`, `Portal`, field context), `native-tokens` (the theme), `native-utils` (`springTo`, `fadeTo`, `useControllableState`, ref types), `native-primitives` (`Pressable`, `Slot`, `Overlay`, `usePresence`, `useAnchor`, `Collapse`, `FieldFrame`), `native-travel` (`useTravel`, the selection that slides and can be dragged), `native-icons` (`<Icon icon={IconCheck} />`), `native-text` (`Text`, `Heading`), and one package per surface mode other than tonal: `native-surface-bordered`, `native-surface-elevated`, `native-surface-glass`, `native-surface-liquid-glass`.
 
 ## Rules
 
@@ -189,7 +189,7 @@ Set `surfaceStyle` once on the provider, never as a string. A glass mode brings 
 - `virtari-native-pagination`: Page controls for a list or table: previous and next, page numbers with a highlight that can be dragged, a range, and rows per page.
 - `virtari-native-phone-input`: Phone number field with a searchable country sheet, formatting while typing and an E.164 result.
 - `virtari-native-popover`: Small interactive panel that grows out of its trigger and stays on screen.
-- `virtari-native-primitives`: Behaviour without a look of its own: Pressable, Overlay, presence, anchoring, Collapse, FieldFrame and the draggable selection.
+- `virtari-native-primitives`: Behaviour without a look of its own: Pressable, Overlay, presence, anchoring, Collapse and FieldFrame.
 - `virtari-native-progress`: How much is done, as a bar or a ring, or that work goes on when the amount is unknown.
 - `virtari-native-radio-group`: One choice out of a few, as radios, cards, pills or a segmented bar with a draggable tile.
 - `virtari-native-scroll-area`: A scrolling region with edge fades, arrow buttons, an end-reached callback, or a marquee that can be dragged and paused.
@@ -221,6 +221,7 @@ Set `surfaceStyle` once on the provider, never as a string. A glass mode brings 
 - `virtari-native-toggle`: A button that stays pressed, such as Bold or Favorite.
 - `virtari-native-tokens`: The Virtari theme for React Native: color roles, spacing, sizes, radii, type, shadows, layers and spring laws, resolved from the web tokens.
 - `virtari-native-tooltip`: Short extra words about a control: hold it, hover it or focus it.
+- `virtari-native-travel`: The selection that travels: a spring-driven indicator a finger can drag between items, and the drop of clear glass it becomes.
 - `virtari-native-tree-view`: Nested rows that unfold in place, with optional single or multiple selection.
 - `virtari-native-utils`: Springs, fades and the small hooks every Virtari Native component is built with.
 - `virtari-native-visually-hidden`: Text that a screen reader speaks and nobody sees.

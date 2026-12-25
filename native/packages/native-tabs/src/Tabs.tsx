@@ -5,7 +5,8 @@ import Animated, { useAnimatedStyle, useSharedValue, type SharedValue } from "re
 import {
   ContentStyleContext, ControlGlass, controlText, directionProps, useControlGlass, useDirection, useReducedMotion, useTheme, type Direction,
 } from "@virtari-packages/native-core";
-import { Pressable, TravelDrop, dropRoom, useTravel, type PressableProps, type Travel } from "@virtari-packages/native-primitives";
+import { Pressable, type PressableProps } from "@virtari-packages/native-primitives";
+import { TravelDrop, dropRoom, useTravel, type Travel } from "@virtari-packages/native-travel";
 import { composeHandlers, fadeTo, springTo, useControllableState, useEvent, type ScrollViewRef, type ViewRef } from "@virtari-packages/native-utils";
 import { TabsContext, useTabs, type TabBox, type TabsContextValue } from "./context";
 import {

@@ -1,6 +1,6 @@
 import { createContext, useContext } from "react";
 import type { ChoiceSize } from "../checkbox";
-import type { Travel } from "../../lib/primitives";
+import type { Travel } from "../../lib/travel";
 
 export type RadioSize = ChoiceSize;
 

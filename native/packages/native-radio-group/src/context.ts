@@ -1,6 +1,6 @@
 import { createContext, useContext } from "react";
 import type { ChoiceSize } from "@virtari-packages/native-checkbox";
-import type { Travel } from "@virtari-packages/native-primitives";
+import type { Travel } from "@virtari-packages/native-travel";
 
 export type RadioSize = ChoiceSize;
 
