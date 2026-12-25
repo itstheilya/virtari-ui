@@ -22,10 +22,21 @@ import { Button } from '@virtari-packages/react-button';
 import { ButtonGroup } from '@virtari-packages/react-button-group';
 import { CheckboxGroup, CheckboxField } from '@virtari-packages/react-checkbox';
 import { RadioGroup, RadioCard } from '@virtari-packages/react-radio-group';
-import { Text } from '@virtari-packages/react-text';
+import { Alert, AlertContent, AlertTitle } from '../../../packages/react-alert/src/index';
+import '../../../packages/react-alert/src/Alert.css';
+import { Text, Heading } from '@virtari-packages/react-text';
+import '@virtari-packages/react-text/styles';
+import '@virtari-packages/react-text/heading/styles';
+import { BottomNav, BottomNavItem } from '@virtari-packages/react-bottom-nav';
+import '@virtari-packages/react-bottom-nav/styles';
+import { SegmentedControl, SegmentedControlItem } from '@virtari-packages/react-segmented-control';
+import '@virtari-packages/react-segmented-control/styles';
+import { ColorPicker } from '@virtari-packages/react-color-picker';
+import '@virtari-packages/react-color-picker/styles';
 
 const pixel='data:image/svg+xml,%3Csvg xmlns="http://www.w3.org/2000/svg" width="1" height="1"/%3E';
 const Icon=()=> <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16" stroke="currentColor"/></svg>;
+const tones=['primary','success','warning','danger','info'] as const;
 const wait=()=>new Promise(resolve=>setTimeout(resolve,300));
 const near=(a:number,b:number)=>Math.abs(a-b)<1;
 let removed=0, chipClicks=0;
@@ -71,8 +82,36 @@ async function run() {
  const radio=$('#plan-pro');
  check(radio.getAttribute('aria-describedby')!.split(' ').map(id=>document.getElementById(id)?.textContent).join('|')==='For teams|Popular|$19','RadioCard describes badge and trailing content');
  $('#text-label').click(); check(document.activeElement?.id==='text-input','Text label targets its control');
+ const locked=$('#locked'),lockedThumb=$('#locked-slider [role="slider"]');
+ const stops=[...locked.querySelectorAll<HTMLElement>('*')].filter(el=>el.tabIndex>=0&&!el.matches(':disabled')&&!el.closest('legend'));
+ check(stops.length===0,`Disabled fieldset leaves no tab stop (${stops.map(el=>el.className||el.getAttribute('role')).join(', ')})`);
+ lockedThumb.dispatchEvent(new KeyboardEvent('keydown',{key:'ArrowRight',bubbles:true,cancelable:true})); await wait();
+ check(lockedThumb.getAttribute('aria-valuenow')==='50','Slider in a disabled fieldset ignores the keyboard');
+ check(!$('#legend-slider [role="slider"]').hasAttribute('data-disabled'),'Slider in the legend of a disabled fieldset stays enabled');
+ const dismiss=$('#dismiss'); dismiss.focus(); const keyboard=dismiss.matches(':focus-visible'); dismiss.click(); await wait(); await wait();
+ check(!document.getElementById('notice')&&(keyboard?document.activeElement?.id==='after-notice':true),`Alert closed from the keyboard hands focus to the next control (${document.activeElement?.id||document.activeElement?.tagName})`);
+ const focusChip=$('#focus-chip'); focusChip.focus();
+ check(!focusChip.matches(':focus-visible')||getComputedStyle(focusChip).outlineStyle==='solid',`A chip that takes keyboard focus shows a ring (${getComputedStyle(focusChip).outlineStyle})`);
+ focusChip.blur();
+ const canvas=document.createElement('canvas'); canvas.width=canvas.height=1;
+ const ctx=canvas.getContext('2d',{willReadFrequently:true})!;
+ const lum=(...layers:string[])=>{ctx.clearRect(0,0,1,1);for(const color of layers){ctx.fillStyle=color;ctx.fillRect(0,0,1,1);}return [...ctx.getImageData(0,0,1,1).data].slice(0,3).map(v=>v/255).map(v=>v<=.04045?v/12.92:((v+.055)/1.055)**2.4).reduce((sum,v,i)=>sum+v*[.2126,.7152,.0722][i],0);};
+ document.querySelectorAll<HTMLElement>('[data-contrast]').forEach(host=>{
+  const under=getComputedStyle(host).backgroundColor;
+  host.querySelectorAll<HTMLElement>('.vds-text,.vds-heading,.vds-chip,[aria-current] .vds-bottom-nav__label').forEach(el=>{
+   const bar=el.closest<HTMLElement>('.vds-bottom-nav');
+   const back=lum(under,...(bar?[getComputedStyle(bar).backgroundColor]:[])),front=lum(under,...(bar?[getComputedStyle(bar).backgroundColor]:[]),getComputedStyle(el).color);
+   const ratio=(Math.max(back,front)+.05)/(Math.min(back,front)+.05);
+   check(ratio>=4.5,`${host.dataset.contrast} ${el.dataset.tone??el.dataset.variant??'active tab'} ${el.className.split(' ')[0]} text contrast ${ratio.toFixed(2)}:1`);
+  });
+ });
  const failed=checks.filter(line=>line.startsWith('FAIL')).length;
  return checks.join('\n')+`\n${checks.length-failed} passed; ${failed} failed`;
+}
+
+function Notice(){
+ const [open,setOpen]=useState(true);
+ return <Alert id="notice" open={open}><AlertContent><AlertTitle>Saved</AlertTitle></AlertContent><button id="dismiss" onClick={()=>setOpen(false)}>Dismiss</button></Alert>;
 }
 
 function App(){
@@ -84,11 +123,19 @@ function App(){
  <Slider id="range" aria-label="Price" defaultValue={[20,80]}/><Slider id="custom" thumbLabels={['From','To']} defaultValue={[20,80]}/><Slider id="plain" name="plain" aria-label="Plain"/>
  <div style={{blockSize:160}}><Slider id="vertical" orientation="vertical" aria-label="Level" defaultValue={[50]}/></div>
  </form>
+ <fieldset id="locked" disabled><legend><Slider id="legend-slider" aria-label="Legend" defaultValue={[50]}/></legend><Slider id="locked-slider" aria-label="Locked" defaultValue={[50]}/><RadioGroup aria-label="Locked plan" defaultValue="a"><RadioCard value="a" label="A"/><RadioCard value="b" label="B"/></RadioGroup>
+ <SegmentedControl aria-label="Locked view" defaultValue="a"><SegmentedControlItem value="a">A</SegmentedControlItem><SegmentedControlItem value="b">B</SegmentedControlItem></SegmentedControl><ColorPicker aria-label="Locked color" defaultValue="#7c3aed"/></fieldset>
+ {(['light','dark','dark-oled'] as const).map(theme=><section key={theme} data-theme={theme} data-contrast={theme} style={{padding:12,background:'var(--vds-color-bg)'}}>
+  {tones.map(tone=><Text key={tone} tone={tone}>{tone}</Text>)}{tones.map(tone=><Heading key={tone} level={4} tone={tone}>{tone}</Heading>)}
+  {tones.map(tone=><Chip key={tone} appearance="outline" variant={tone}><ChipLabel>{tone}</ChipLabel></Chip>)}
+  <BottomNav position="static" currentPath="/"><BottomNavItem href="/" icon={<Icon/>} label="Home"/><BottomNavItem href="/more" icon={<Icon/>} label="More"/></BottomNav>
+ </section>)}
+ <Notice/><button id="after-notice">After the notice</button>
  <Progress id="max" aria-label="Storage" value={25} max={50} size="xl" showLabel/><Progress id="over" aria-label="Over" value={120} size="xl" showLabel/>
  <div dir="rtl"><Progress id="rtl-progress" aria-label="RTL" value={50} size="xl" showLabel/></div>
  <Separator id="separator" data-kind="or" label="Or" decorative={false}/>
  <Avatar id="avatar" src={pixel} fallback="AB"/>
- <div><Chip disabled><ChipLabel>Locked</ChipLabel><ChipRemove id="disabled-remove" onClick={()=>removed++}/></Chip><Chip><ChipLabel>Open</ChipLabel><ChipRemove id="enabled-remove" onClick={()=>removed++}/></Chip><Chip asChild disabled><button id="disabled-chip" type="button" onClick={()=>chipClicks++}>Action</button></Chip></div>
+ <div><Chip disabled><ChipLabel>Locked</ChipLabel><ChipRemove id="disabled-remove" onClick={()=>removed++}/></Chip><Chip id="focus-chip" tabIndex={0}><ChipLabel>Focusable</ChipLabel></Chip><Chip><ChipLabel>Open</ChipLabel><ChipRemove id="enabled-remove" onClick={()=>removed++}/></Chip><Chip asChild disabled><button id="disabled-chip" type="button" onClick={()=>chipClicks++}>Action</button></Chip></div>
  <div><Toggle id="text-toggle"><Icon/>Notifications</Toggle><Toggle id="icon-toggle" aria-label="Bold"><Icon/></Toggle></div>
  <ButtonGroup attached variant="outline"><Button id="first">One</Button><Button id="loading-last" loading>Two</Button></ButtonGroup>
  <Button id="conditional" aria-label="Add" leftSection={false}><Icon/></Button>

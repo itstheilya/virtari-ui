@@ -18,7 +18,9 @@ npx virtari add button card layout input
 npx expo install --fix
 ```
 
-`init` saves the registry address in `virtari.json`, so `add`, `list` and `diff` use it from then on. It also adds the [AI skills](#ai-tools) for React Native when the project depends on `react-native` or `expo`. `virtari-all` installs every component. `npx virtari list` shows the names.
+`init` saves the registry address in `virtari.json`, so `add`, `list` and `diff` use it from then on. Without `--registry`, in a project that depends on `react-native` or `expo`, it looks for the native registry of its own release. It also adds the [AI skills](#ai-tools) for React Native, the React Native contract in `AGENTS.md` and the rule checker. `npx virtari list` shows the names.
+
+`virtari-all` installs every component and foundation item, including the ones that bring a large library (charts, the phone input, the date picker). It does not install a surface mode other than tonal, which you add with `surface-<mode>`, and it does not install `virtari-ai`.
 
 Import from the copied source:
 
@@ -129,21 +131,24 @@ The provider follows the device, or takes `dir="rtl"`. Layout mirrors by itself 
 
 ## AI tools
 
+`npx virtari init` does all of it: the skills, the `virtari-ai` item, a managed Virtari Native block in `AGENTS.md` and a `CLAUDE.md` that points to it. In a project that was set up with `--no-skills`, or before the CLI did this:
+
 ```sh
 npx virtari skills add
 npx virtari add virtari-ai
-cat src/virtari/ai/AGENTS.md >> AGENTS.md
 ```
 
-The skills come with the CLI and land in `.agents/skills`: the area and foundation skills, and the skill of each component as it is installed. `npx virtari skills add --area react-native` installs every native skill at once. Start with `virtari-react-native`; there is one per component as `virtari-native-<name>`, one per foundation as `virtari-foundation-native-<name>`. The `virtari-ai` item adds the design-rule checker, `src/virtari/ai/virtari-native-check.mjs`, and the project contract for React Native. Claude Code reads `CLAUDE.md`: copy `src/virtari/ai/CLAUDE.md` to the root, or add `@AGENTS.md` to the one you have. Optional: merge `src/virtari/ai/claude-settings.json` into `.claude/settings.json`, and the check runs after every edit.
+`add virtari-ai` writes the full contract into the managed block that `skills add` made, so nothing is pasted by hand. A block pasted from `src/virtari/ai/AGENTS.md` earlier is replaced by the managed one.
+
+The skills come with the CLI and land in `.agents/skills`: the area and foundation skills, and the skill of each component as it is installed. `npx virtari skills add --area react-native` installs every native skill at once. Start with `virtari-react-native`; there is one per component as `virtari-native-<name>`, one per foundation as `virtari-foundation-native-<name>`. The `virtari-ai` item adds the design-rule checker, `src/virtari/ai/virtari-native-check.mjs`, and the project contract for React Native. Optional: merge `src/virtari/ai/claude-settings.json` into `.claude/settings.json`, and the check runs after every edit.
 
 Run the check yourself and in CI:
 
 ```sh
-node src/virtari/ai/virtari-native-check.mjs
+npx virtari check
 ```
 
-It exits 1 on any finding. It needs the project's `typescript`, which Expo's TypeScript template has. `--rules` lists the rules, `--json` prints data, `--no-allow` ignores exceptions.
+In a React Native project that command runs `src/virtari/ai/virtari-native-check.mjs` with the same options, so `node src/virtari/ai/virtari-native-check.mjs` is the same check without the CLI. The web rules (`VDS`) are never run on native code; without the checker installed the command says so and fails. It exits 1 on any finding. It needs the project's `typescript`, which Expo's TypeScript template has. `--rules` lists the rules, `--json` prints data, `--no-allow` ignores exceptions.
 
 ## Size
 

@@ -107,13 +107,12 @@ export function Toolbar() {
   };
 
   const visible = rect !== null || actionMenuOpen || highlightOpen;
-  const anchorRect = rect ?? new DOMRect(0, 0, 0, 0);
-
+  // The empty rect is made on demand: DOMRect does not exist on the server.
   const virtualRef = useMemo(
     () => ({
-      current: { getBoundingClientRect: () => anchorRect },
+      current: { getBoundingClientRect: () => rect ?? new DOMRect(0, 0, 0, 0) },
     }),
-    [anchorRect],
+    [rect],
   );
 
   if (typeof document === "undefined") return null;

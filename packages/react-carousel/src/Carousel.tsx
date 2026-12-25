@@ -1,5 +1,5 @@
 import { cn, prefersReducedMotion, useDirection } from "@virtari-packages/utils";
-import { useEffect, useRef, useState, type FocusEvent, type Ref, type ReactNode, type ComponentPropsWithoutRef } from "react";
+import { useEffect, useRef, useState, type Ref, type ReactNode, type ComponentPropsWithoutRef } from "react";
 import {
   Button,
   type ButtonColor,

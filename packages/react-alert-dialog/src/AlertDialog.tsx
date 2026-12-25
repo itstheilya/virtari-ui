@@ -9,7 +9,7 @@ import * as AlertDialogPrimitive from "@virtari-packages/primitives/alert-dialog
  * differences are semantic:
  *
  *   • role="alertdialog" via the underlying primitive
- *   • Escape and outside-click do NOT dismiss by default
+ *   • Outside-click does NOT dismiss; Escape closes it like Cancel
  *   • Resolution is via <AlertDialogAction> or <AlertDialogCancel>
  *   • No `showCloseButton` / `preventCloseOn*` props — by design
  *

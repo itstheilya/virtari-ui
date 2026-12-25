@@ -25,16 +25,17 @@ Token-driven, accessibility-first, RTL-safe, and available as editable project s
 
 ## Package map
 
-| Scope | Count | Purpose |
-|---|---|---|
-| `@virtari-packages/tokens` | 1 | Source-of-truth CSS custom properties. |
-| `@virtari-packages/core` | 1 | Reset + global primitives. |
-| `@virtari-packages/utilities` | 1 | Utility classes (spacing, sizing, z-index) built from tokens. |
-| `@virtari-packages/utils` | 1 | Shared internal helpers for component packages. |
-| `@virtari-packages/react-*` | 67 | Individual React components (button, select, data-table, date-picker, …). |
-| `virtari` | 1 | Source installer, updater, diff and project health CLI. |
+| Scope | Purpose |
+|---|---|
+| `@virtari-packages/tokens` | Source-of-truth CSS custom properties. |
+| `@virtari-packages/core` | Reset + global primitives. |
+| `@virtari-packages/utilities` | Utility classes (spacing, sizing, z-index) built from tokens. |
+| `@virtari-packages/utils` | Shared internal helpers for component packages. |
+| `@virtari-packages/surface-*` | One package per surface mode other than tonal: bordered, elevated, glass, liquid-glass. |
+| `@virtari-packages/react-*` | One package per React component (button, select, data-table, date-picker, …). |
+| `virtari` | Source installer, updater, diff, design-rule check and project health CLI. |
 
-Full list: [`packages/`](./packages). Each package has its own README with install and usage.
+Full list: [`packages/`](./packages), or `virtari list` for the installable items. Each package has its own README with install and usage. The React Native packages are a separate workspace: see [`native/`](./native/README.md).
 
 ---
 
@@ -48,8 +49,10 @@ pnpm dlx virtari@latest add virtari-all
 ```
 
 Use `add` for any single registry item, pass several names in one command, or
-install `virtari-all` for the complete component collection. `virtari list`
-prints every available component, primitive, foundation, and utility item.
+install `virtari-all` for every component and the utility stylesheet. It brings
+no surface mode other than tonal; add those one by one with `surface-<mode>`.
+`virtari list` prints every available component, primitive, foundation, and
+utility item.
 
 Import the installed foundation once, then import local components:
 
@@ -58,9 +61,15 @@ import "./virtari/styles/index.css";
 import { Button } from "./virtari/components/button";
 ```
 
-The installed tree contains no `@virtari-packages/*` runtime imports. Existing
-consumer edits are protected; use `virtari diff button` and `--dry-run` before
-an explicit `--overwrite` update. See the [source registry contract](./docs/source-registry.md).
+The installed tree contains no `@virtari-packages/*` runtime imports. The CLI
+records what it wrote, so a later `add` updates files you have not touched and
+stops, naming them, at files you edited. `virtari diff button` prints the lines
+that differ, and `--dry-run` previews an update before an explicit
+`--overwrite`. See the [source registry contract](./docs/source-registry.md).
+
+In an Expo or React Native project `init` uses the Virtari Native registry,
+writes the React Native contract and installs its rule checker, which
+`virtari check` then runs. See [`native/README.md`](./native/README.md).
 
 The registry can also be consumed with the official shadcn CLI:
 
@@ -175,7 +184,7 @@ pnpm run typecheck     # strict type check across the workspace
 ```
 
 - Node 22+, pnpm 10+.
-- The docs app imports packages through their published `exports`, so an edit to a package source requires a rebuild of that package (`pnpm --filter @virtari-packages/react-<name> build`) to reflect in the browser. HMR works on the docs source itself.
+- The docs app reads component packages from their `src` through the aliases in `apps/docs/vite.config.ts`, so an edit to a component shows in the browser without a build. A package that has no alias there resolves through its `exports` to `dist`, and needs `pnpm --filter <package> build` first.
 
 ## Releasing
 

@@ -17,6 +17,10 @@ import { createSlot } from '../slot';
 
 import type { Scope } from '../context';
 
+// Bundlers replace `process.env.NODE_ENV` with a string. This local type keeps
+// the source compiling in applications that do not load Node types.
+declare const process: { env: { NODE_ENV?: string } };
+
 /* -------------------------------------------------------------------------------------------------
  * Dialog
  * -----------------------------------------------------------------------------------------------*/
@@ -308,9 +312,13 @@ const DialogContentRoot = React.forwardRef<DialogContentTypeElement, DialogConte
           props.onCloseAutoFocus?.(event);
 
           if (!event.defaultPrevented) {
-            if (modal || !hasInteractedOutsideRef.current) context.triggerRef.current?.focus();
-            // Always prevent auto focus because we either focus manually or want user agent focus
-            event.preventDefault();
+            const trigger = context.triggerRef.current;
+            const returnsFocus = modal || !hasInteractedOutsideRef.current;
+            if (returnsFocus) trigger?.focus();
+            // Prevent auto focus when we focused the trigger or want user agent focus.
+            // A dialog opened by state has no trigger: leave the event alone so that
+            // `FocusScope` returns focus to the element that had it on open.
+            if (trigger || !returnsFocus) event.preventDefault();
           }
 
           hasInteractedOutsideRef.current = false;

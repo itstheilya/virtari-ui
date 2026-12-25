@@ -82,8 +82,9 @@
     --item-label-display: inline-block;
 
     --item-color: color-mix(in oklch, var(--vds-color-text-muted, #6b7280) var(--vds-control-fill, 100%), var(--vds-color-text, #111827));
-    /* On see-through glass the accent leans to its text role, which reads there. */
-    --item-color-active: color-mix(in oklch, var(--vds-color-primary-solid, #6366f1) calc(var(--vds-control-fill, 100%) * 2 - 100%), color-mix(in oklch, var(--vds-color-primary-text, #3730a3) 70%, var(--vds-color-text, #111827)));
+    /* The accent's text role, not its fill: the fill is 3.7:1 on a dark bar.
+       On see-through glass it leans further toward plain text, which reads there. */
+    --item-color-active: color-mix(in oklch, var(--vds-color-primary-text, #3730a3) calc(var(--vds-control-fill, 100%) * 2 - 100%), color-mix(in oklch, var(--vds-color-primary-text, #3730a3) 70%, var(--vds-color-text, #111827)));
     --item-color-disabled: var(--vds-color-text-disabled, #9ca3af);
 
     --item-background: transparent;
