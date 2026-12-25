@@ -207,7 +207,7 @@ for (const era of ['legacy', 'modern']) test(`Official client STDIO: ${era}, out
       assert.match(none.note, new RegExp(`No ${collection} record belongs to react-native\\. They belong to: react, web\\.`));
     }
     const modes = await list('modes', 'react-native');
-    assert.equal(modes.total, 5);
+    assert.equal(modes.total, 6);
     assert.ok(modes.items.every(mode => mode.reactNative));
     const motion = await list('motion', 'react-native');
     assert.equal(motion.total, snapshot.motion.filter(role => role.reactNative).length);
