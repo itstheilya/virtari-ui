@@ -2133,6 +2133,34 @@ importers:
         specifier: ^5.5.0
         version: 5.9.3
 
+  packages/react-shaders:
+    dependencies:
+      '@virtari-packages/shaders-core':
+        specifier: workspace:*
+        version: link:../shaders-core
+      '@virtari-packages/utils':
+        specifier: workspace:*
+        version: link:../utils
+    devDependencies:
+      '@types/react':
+        specifier: ^19.2.14
+        version: 19.2.14
+      '@types/react-dom':
+        specifier: ^19.2.3
+        version: 19.2.5(@types/react@19.2.14)
+      react:
+        specifier: ^19.2.5
+        version: 19.2.5
+      react-dom:
+        specifier: ^19.2.5
+        version: 19.2.5(react@19.2.5)
+      tsup:
+        specifier: ^8.0.0
+        version: 8.5.1(postcss@8.5.28)(typescript@5.9.3)(yaml@2.8.3)
+      typescript:
+        specifier: ^5.5.0
+        version: 5.9.3
+
   packages/react-sidebar:
     dependencies:
       '@virtari-packages/utils':
@@ -2678,6 +2706,15 @@ importers:
       react:
         specifier: ^19.2.5
         version: 19.2.5
+      tsup:
+        specifier: ^8.0.0
+        version: 8.5.1(postcss@8.5.28)(typescript@5.9.3)(yaml@2.8.3)
+      typescript:
+        specifier: ^5.5.0
+        version: 5.9.3
+
+  packages/shaders-core:
+    devDependencies:
       tsup:
         specifier: ^8.0.0
         version: 8.5.1(postcss@8.5.28)(typescript@5.9.3)(yaml@2.8.3)
