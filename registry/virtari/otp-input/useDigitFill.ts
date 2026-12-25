@@ -1,5 +1,5 @@
 import { useLayoutEffect, useRef, type RefObject } from "react";
-import { prefersReducedMotion } from "../../lib/utils";
+import { prefersReducedMotion } from "../../lib/utils/spring";
 
 /**
  * Plays each new character into its cell. The character that moves is a copy

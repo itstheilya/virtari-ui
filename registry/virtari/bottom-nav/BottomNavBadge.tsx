@@ -1,4 +1,4 @@
-import { cn } from "../../lib/utils";
+import { cn } from "../../lib/utils/cn";
 import { forwardRef, type HTMLAttributes, type ReactNode } from "react";
 
 export interface BottomNavBadgeProps extends HTMLAttributes<HTMLSpanElement> {

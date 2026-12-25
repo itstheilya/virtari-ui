@@ -4,7 +4,8 @@ Version: 5.0.0. Export entry points (exact package.json map):
 
 ```json
 {
-  ".": "./dist/utilities.css"
+  ".": "./dist/utilities.css",
+  "./purge": "./purge.mjs"
 }
 ```
 

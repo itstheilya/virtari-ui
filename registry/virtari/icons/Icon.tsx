@@ -5,7 +5,7 @@ import {
   type RefAttributes,
 } from "react";
 import type { IconProps as TablerIconProps } from "@tabler/icons-react";
-import { cn } from "../../lib/utils";
+import { cn } from "../../lib/utils/cn";
 import { IconContext } from "./IconProvider";
 
 export type IconSize = "xs" | "sm" | "md" | "lg" | "xl" | number;

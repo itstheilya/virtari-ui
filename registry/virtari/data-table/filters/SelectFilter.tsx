@@ -1,6 +1,6 @@
 import { forwardRef, useMemo } from "react";
 import type { Column } from "@tanstack/react-table";
-import { cn } from "../../../lib/utils";
+import { cn } from "../../../lib/utils/cn";
 
 import { useColumnFilter } from "../use-column-filter";
 

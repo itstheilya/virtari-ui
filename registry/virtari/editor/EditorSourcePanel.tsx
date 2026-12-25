@@ -1,5 +1,5 @@
 import { useLexicalComposerContext } from "@lexical/react/LexicalComposerContext";
-import { CodeEditor } from "../code";
+import { LazyCodeEditor as CodeEditor } from "./LazyCodeEditor";
 import { useEffect, useRef, useState, type CSSProperties } from "react";
 import { useEditorConfig } from "./context";
 import type { EditorMode } from "./types";

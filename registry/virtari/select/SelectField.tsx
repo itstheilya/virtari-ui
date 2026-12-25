@@ -4,7 +4,7 @@ import {
   hasFieldContent,
   type FieldProps,
 } from "../fieldset";
-import { cn } from "../../lib/utils";
+import { cn } from "../../lib/utils/cn";
 import { useId } from "react";
 import type { ReactNode, Ref } from "react";
 

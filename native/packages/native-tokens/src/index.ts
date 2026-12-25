@@ -1,3 +1,4 @@
 export * from "./createTheme";
-export type { FieldMaterial, Material, MaterialKind, SurfaceRole, SurfaceTable } from "./surfaces";
+export { pickFor, solidMaterial, surfaceShadows, tonal, tonalSurfaces } from "./surfaces";
+export type { FieldMaterial, GlassLayer, GlassLayerProps, Material, MaterialKind, Neutral, SurfaceMode, SurfaceRole, SurfaceTable } from "./surfaces";
 export { breakpoints, durations, easings, springLaws } from "./generated";

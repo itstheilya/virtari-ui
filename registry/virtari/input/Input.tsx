@@ -1,6 +1,7 @@
 import { forwardRef } from "react";
 import { useFailedCheckShake } from "../fieldset";
-import { cn, useComposedRefs } from "../../lib/utils";
+import { cn } from "../../lib/utils/cn";
+import { useComposedRefs } from "../../lib/utils/useComposedRefs";
 import { useEffect, useRef } from "react";
 import type { Ref } from "react";
 

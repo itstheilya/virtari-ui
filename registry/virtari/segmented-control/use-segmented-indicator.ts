@@ -1,5 +1,6 @@
 import { useLayoutEffect, type RefObject } from "react";
-import { dragSelection, createTravel, type TravelBox } from "../../lib/utils";
+import { dragSelection } from "../../lib/utils/dragSelection";
+import { createTravel, type TravelBox } from "../../lib/utils/travel";
 
 export function useSegmentedIndicator(
   listRef: RefObject<HTMLDivElement | null>,

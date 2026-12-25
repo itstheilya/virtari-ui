@@ -15,7 +15,7 @@ import {
   Icon,
   IconPlus,
 } from "../icons";
-import { cn } from "../../lib/utils";
+import { cn } from "../../lib/utils/cn";
 import { useEditorConfig } from "./context";
 import {
   insertTableColumn,

@@ -1,4 +1,4 @@
-import { Flag, type CountryCode } from "@virtari-packages/react-flag";
+import { Flag, type CountryCode } from "@virtari-packages/react-flag/dynamic";
 import { cn } from "@virtari-packages/utils";
 import type { CSSProperties, HTMLAttributes } from "react";
 

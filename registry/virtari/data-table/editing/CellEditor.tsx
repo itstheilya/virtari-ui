@@ -1,7 +1,8 @@
 import { forwardRef, useEffect, useRef } from "react";
 import type { ChangeEvent, KeyboardEvent } from "react";
 import { Input } from "../../input";
-import { cn, useComposedRefs } from "../../../lib/utils";
+import { cn } from "../../../lib/utils/cn";
+import { useComposedRefs } from "../../../lib/utils/useComposedRefs";
 
 export type CellEditorMode = "text" | "number" | "date";
 

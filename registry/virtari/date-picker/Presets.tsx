@@ -1,4 +1,4 @@
-import { cn } from "../../lib/utils";
+import { cn } from "../../lib/utils/cn";
 import type { ReactNode, Ref } from "react";
 import { isSameDay } from "@internationalized/date";
 import type { DateRange } from "@react-stately/datepicker";

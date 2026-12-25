@@ -8,5 +8,5 @@
     "types": ["jest", "node"],
     "paths": { "@virtari-packages/native-test": ["./test/index.tsx"], "@virtari-packages/native-*": ["./packages/native-*/src/index.ts"] }
   },
-  "include": ["packages/*/src", "packages/*/test", "apps/example/index.ts", "apps/example/src", "test"]
+  "include": ["packages/*/src", "packages/*/test", "apps/example/index.ts", "apps/example/src", "apps/example/measure", "test"]
 }

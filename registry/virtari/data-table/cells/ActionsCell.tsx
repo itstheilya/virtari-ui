@@ -6,7 +6,7 @@ import {
   DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from "../../dropdown-menu";
-import { cn } from "../../../lib/utils";
+import { cn } from "../../../lib/utils/cn";
 import { IconDots } from "../../icons";
 
 export interface ActionItem {

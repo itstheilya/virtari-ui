@@ -999,6 +999,12 @@ Source: `packages/react-editor/src/EditorTrailingParagraphPlugin.tsx`
 export function EditorTrailingParagraphPlugin();
 ```
 
+Source: `packages/react-editor/src/LazyCodeEditor.tsx`
+
+```tsx
+export function LazyCodeEditor(props: CodeEditorProps);
+```
+
 Source: `packages/react-editor/src/safe-url.ts`
 
 ```tsx
@@ -1429,6 +1435,7 @@ export interface EditorProps
 - `packages/react-editor/src/EditorTrailingParagraphPlugin.tsx`
 - `packages/react-editor/src/index.core.ts`
 - `packages/react-editor/src/index.ts`
+- `packages/react-editor/src/LazyCodeEditor.tsx`
 - `packages/react-editor/src/safe-url.ts`
 - `packages/react-editor/src/theme.ts`
 - `packages/react-editor/src/types.ts`

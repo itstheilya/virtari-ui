@@ -1,4 +1,4 @@
-import { cn } from "../../lib/utils";
+import { cn } from "../../lib/utils/cn";
 import { useId, type ComponentPropsWithoutRef, type ReactNode, type Ref } from "react";
 import { Checkbox, type CheckboxProps } from "./Checkbox";
 import { useCheckboxGroupContext } from "./context";

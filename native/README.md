@@ -50,12 +50,12 @@ export default function App() {
 | Prop | Values | Default |
 | --- | --- | --- |
 | `theme` | `system`, `light`, `dark`, `dark-oled` | `system` |
-| `surfaceStyle` | `tonal`, `bordered`, `elevated`, `glass`, `liquid-glass` | `tonal` |
+| `surfaceStyle` | a mode object: `bordered`, `elevated`, `glass` or `liquidGlass`, each from its own package (see below) | tonal |
 | `radius` | `sharp`, `soft`, `round`, `pill` | `soft` |
 | `density` | `touch`, `compact` (the web's pointer sizes, for tablets with a trackpad) | `touch` |
 | `dir` | `ltr`, `rtl` | the device's direction |
 | `motion` | `system`, `full`, `reduced` | `system` |
-| `colors`, `fonts`, `glass` | see below | |
+| `colors`, `fonts` | see below | |
 
 A screen that the system presents in its own window, such as a native modal route, needs a `<PortalHost>` around its content. Otherwise overlays opened there appear behind it.
 
@@ -82,22 +82,36 @@ const brand = createBrand({ primary: "#7c3aed" });
 
 `createBrand` works out every role that follows the primary color, for light, dark and OLED, and keeps text and solids readable. Create it outside a component or in `useMemo`. For single changes pass role names: `colors={{ primarySolid: "#7c3aed", onPrimary: "#ffffff" }}`, or one map per scheme.
 
-## Glass
+## Surface modes
+
+Tonal is the default and part of the tokens. Every other mode is a package and a registry item of its own, so an app ships only the mode it uses:
+
+| Mode | Source install | Package | Export |
+| --- | --- | --- | --- |
+| tonal | part of `virtari-base` | `@virtari-packages/native-tokens` | `tonal` |
+| bordered | `npx virtari add surface-bordered` | `@virtari-packages/native-surface-bordered` | `bordered` |
+| elevated | `npx virtari add surface-elevated` | `@virtari-packages/native-surface-elevated` | `elevated` |
+| glass | `npx virtari add surface-glass` | `@virtari-packages/native-surface-glass` | `glass` |
+| liquid-glass | `npx virtari add surface-liquid-glass` | `@virtari-packages/native-surface-liquid-glass` | `liquidGlass` |
+
+`npx virtari init --surface <mode>` does it in one step. The source lands in `src/virtari/surfaces/<mode>`. Pass the mode to the provider:
 
 ```tsx
-import { expoGlass } from "@virtari-packages/native-glass";
+import { liquidGlass } from "@virtari-packages/native-surface-liquid-glass";
 
-<VirtariProvider surfaceStyle="liquid-glass" glass={expoGlass}>
+<VirtariProvider surfaceStyle={liquidGlass}>
 ```
 
-It needs `expo-blur` and `expo-glass-effect` (`npx expo install expo-blur expo-glass-effect`). `glass` blurs panels, bars and overlays. `liquid-glass` makes everything glass: bars, menus and sheets take the system's Liquid Glass, cards a thicker blur with the same bright edge, and fields a translucent fill. A blur costs the most in long lists, so measure those on your slowest device.
+`ThemeScope` takes the same prop for one large region. `theme.surfaceStyle` reports the mode's name. An app whose people can switch modes installs each one it offers.
 
-| Device | What is drawn |
-| --- | --- |
-| iOS 26 and later | the system's Liquid Glass on bars and overlays, a blur on cards, tinted so text stays readable |
-| Earlier iOS, web | a blur under the same tint |
-| Android | a nearly opaque tint, no blur |
-| Reduce Transparency or higher contrast on, or no `glass` prop | solid surfaces |
+`glass` needs `expo-blur`; `liquidGlass` needs `expo-glass-effect` and `expo-blur` (`npx expo install expo-blur expo-glass-effect`). `glass` blurs panels, bars and overlays. `liquidGlass` makes everything glass: bars, menus and sheets are the thin layer, cards are thicker with the same bright edge, and fields take a translucent fill. A blur costs the most in long lists, so measure those on your slowest device.
+
+| Device | `glass` | `liquidGlass` |
+| --- | --- | --- |
+| iOS 26 and later | a blur under a tint that keeps text readable | the system's Liquid Glass under the same tint |
+| Earlier iOS, web | a blur under the tint | a stronger blur under the tint |
+| Android | a nearly opaque tint, no blur | a nearly opaque tint, no blur |
+| Reduce Transparency or higher contrast on | solid surfaces | solid surfaces |
 
 ## Fonts
 
@@ -116,12 +130,12 @@ The provider follows the device, or takes `dir="rtl"`. Layout mirrors by itself 
 ## AI tools
 
 ```sh
-npx virtari skills add --area react-native
+npx virtari skills add
 npx virtari add virtari-ai
 cat src/virtari/ai/AGENTS.md >> AGENTS.md
 ```
 
-The skills come with the CLI and land in `.agents/skills`. Start with `virtari-react-native`; there is one per component as `virtari-native-<name>`, one per foundation as `virtari-foundation-native-<name>`. The `virtari-ai` item adds the design-rule checker, `src/virtari/ai/virtari-native-check.mjs`, and the project contract for React Native. Claude Code reads `CLAUDE.md`: copy `src/virtari/ai/CLAUDE.md` to the root, or add `@AGENTS.md` to the one you have. Optional: merge `src/virtari/ai/claude-settings.json` into `.claude/settings.json`, and the check runs after every edit.
+The skills come with the CLI and land in `.agents/skills`: the area and foundation skills, and the skill of each component as it is installed. `npx virtari skills add --area react-native` installs every native skill at once. Start with `virtari-react-native`; there is one per component as `virtari-native-<name>`, one per foundation as `virtari-foundation-native-<name>`. The `virtari-ai` item adds the design-rule checker, `src/virtari/ai/virtari-native-check.mjs`, and the project contract for React Native. Claude Code reads `CLAUDE.md`: copy `src/virtari/ai/CLAUDE.md` to the root, or add `@AGENTS.md` to the one you have. Optional: merge `src/virtari/ai/claude-settings.json` into `.claude/settings.json`, and the check runs after every edit.
 
 Run the check yourself and in CI:
 
@@ -130,6 +144,32 @@ node src/virtari/ai/virtari-native-check.mjs
 ```
 
 It exits 1 on any finding. It needs the project's `typescript`, which Expo's TypeScript template has. `--rules` lists the rules, `--json` prints data, `--no-allow` ignores exceptions.
+
+## Size
+
+Metro ships every module that an import reaches, used or not, so what an app imports is what it weighs. Measured with `node scripts/measure-bundle.mjs`: a production bundle for iOS, minified, before Hermes compiles it. Android is within 1%.
+
+| App | Bundle | Of which Virtari |
+| --- | --- | --- |
+| Expo alone | 931 kB | |
+| `VirtariProvider` and a `Button` | 2,103 kB | 83 kB |
+| 18 common components: forms, tabs, a sheet, menus, toasts | 2,362 kB | 334 kB |
+
+The step from Expo alone to the first component is the libraries every component stands on: Reanimated (639 kB), Gesture Handler (191 kB), `react-native-svg` (122 kB) and Worklets (109 kB). After that a component costs what its own source costs. Four packages bring a library with them, so add them only where they are used:
+
+| Package | Adds | Mostly |
+| --- | --- | --- |
+| `native-charts` | 1,190 kB | `victory-native`, Skia |
+| `native-phone-input` | 311 kB | `libphonenumber-js` |
+| `native-date-picker` | 138 kB | `@internationalized/date` |
+| `native-language-picker` | 129 kB | the select, the menu and the flags |
+
+`node scripts/measure-bundle.mjs --each` prints every package.
+
+- Add single items (`npx virtari add button`), not `virtari-all`, and only the surface mode the app ships.
+- Import each icon by itself. The index of `@tabler/icons-react-native` loads thousands.
+- Every package declares `sideEffects: false`. Expo's tree shaking (`EXPO_UNSTABLE_TREE_SHAKING=1` with `EXPO_UNSTABLE_METRO_OPTIMIZE_GRAPH=1`, still experimental in SDK 58) took the provider-and-button bundle from 2,103 kB to 1,878 kB here. That bundle was not run on a device.
+- Write `colors` and `fonts` however is convenient: the provider keeps the same theme for the same values, so a new object with the same content does not render the app again.
 
 ## Limits
 

@@ -4,7 +4,7 @@ import { GestureHandlerRootView } from "react-native-gesture-handler";
 import { SafeAreaProvider, initialWindowMetrics } from "react-native-safe-area-context";
 import { createTheme, type ThemeOptions } from "../tokens";
 import { PortalHost } from "./portal";
-import { GlassLayerContext, type GlassLayer } from "./surface";
+import { useSettled } from "./settled";
 import { EnvironmentContext, directionProps, type Direction, type Environment } from "./theme";
 
 export interface VirtariProviderProps extends Omit<ThemeOptions, "scheme" | "highContrast" | "reduceTransparency"> {
@@ -14,8 +14,6 @@ export interface VirtariProviderProps extends Omit<ThemeOptions, "scheme" | "hig
   dir?: Direction;
   /** `system` follows the device's Reduce Motion setting. */
   motion?: "system" | "full" | "reduced";
-  /** What draws glass, from `@virtari-packages/native-glass`. Without it glass surfaces are solid. */
-  glass?: GlassLayer;
   children?: ReactNode;
 }
 
@@ -36,7 +34,7 @@ function useSetting(read: (() => Promise<boolean>) | undefined, event: Setting, 
 }
 
 /** Theme, gestures, safe areas and the place overlays are drawn. Put one at the root of the app. */
-export function VirtariProvider({ theme: wanted = "system", dir, motion = "system", glass, radius, surfaceStyle, density, colors, fonts, children }: VirtariProviderProps) {
+export function VirtariProvider({ theme: wanted = "system", dir, motion = "system", radius, surfaceStyle, density, colors, fonts, children }: VirtariProviderProps) {
   const device = useColorScheme();
   const ios = Platform.OS === "ios", android = Platform.OS === "android";
   const systemReduced = useSetting(AccessibilityInfo.isReduceMotionEnabled, "reduceMotionChanged", motion === "system");
@@ -48,23 +46,22 @@ export function VirtariProvider({ theme: wanted = "system", dir, motion = "syste
   const direction: Direction = dir ?? (I18nManager.isRTL ? "rtl" : "ltr");
   const reducedMotion = motion === "reduced" || (motion === "system" && systemReduced);
 
-  const environment = useMemo<Environment>(() => {
+  const made = useMemo<Environment>(() => {
     const options: ThemeOptions = { scheme, radius, surfaceStyle, density, colors, fonts, highContrast, reduceTransparency };
     return { options, theme: createTheme(options), direction, reducedMotion };
   }, [scheme, radius, surfaceStyle, density, colors, fonts, highContrast, reduceTransparency, direction, reducedMotion]);
+  const environment = useSettled(made);
 
   return (
     <GestureHandlerRootView style={styles.fill}>
       <SafeAreaProvider initialMetrics={initialWindowMetrics}>
         <EnvironmentContext.Provider value={environment}>
-          <GlassLayerContext.Provider value={glass ?? null}>
-            <View
-              style={[styles.fill, { direction, backgroundColor: environment.theme.surface.canvas }]}
-              {...directionProps(direction)}
-            >
-              <PortalHost>{children}</PortalHost>
-            </View>
-          </GlassLayerContext.Provider>
+          <View
+            style={[styles.fill, { direction, backgroundColor: environment.theme.surface.canvas }]}
+            {...directionProps(direction)}
+          >
+            <PortalHost>{children}</PortalHost>
+          </View>
         </EnvironmentContext.Provider>
       </SafeAreaProvider>
     </GestureHandlerRootView>

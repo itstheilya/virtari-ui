@@ -1,4 +1,4 @@
-import { animateFrames } from "../../lib/utils";
+import { animateFrames } from "../../lib/utils/spring";
 import { useCallback, useRef } from "react";
 
 /**

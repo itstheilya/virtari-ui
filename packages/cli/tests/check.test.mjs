@@ -10,7 +10,7 @@ import { RULES, readInventory, runCheck } from "../bin/check.mjs";
 const packageRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const repositoryRoot = path.resolve(packageRoot, "../..");
 const cli = path.join(packageRoot, "bin", "virtari.mjs");
-const inventory = [path.join(repositoryRoot, "packages/tokens/src"), path.join(repositoryRoot, "packages/utilities/src"), path.join(repositoryRoot, "packages/core/src")];
+const inventory = [path.join(repositoryRoot, "packages/tokens/src"), path.join(repositoryRoot, "packages/surface-bordered/src"), path.join(repositoryRoot, "packages/utilities/src"), path.join(repositoryRoot, "packages/core/src")];
 
 async function project(t, files) {
   const cwd = await mkdtemp(path.join(repositoryRoot, ".tmp-virtari-check-"));

@@ -289,6 +289,18 @@ importers:
       '@virtari-packages/react-yoopta-editor':
         specifier: workspace:*
         version: link:../../packages/react-yoopta-editor
+      '@virtari-packages/surface-bordered':
+        specifier: workspace:*
+        version: link:../../packages/surface-bordered
+      '@virtari-packages/surface-elevated':
+        specifier: workspace:*
+        version: link:../../packages/surface-elevated
+      '@virtari-packages/surface-glass':
+        specifier: workspace:*
+        version: link:../../packages/surface-glass
+      '@virtari-packages/surface-liquid-glass':
+        specifier: workspace:*
+        version: link:../../packages/surface-liquid-glass
       '@virtari-packages/tokens':
         specifier: workspace:*
         version: link:../../packages/tokens
@@ -2677,6 +2689,43 @@ importers:
         version: 19.2.3(@types/react@19.2.14)
       react:
         specifier: ^19.2.5
+        version: 19.2.5
+      tsup:
+        specifier: ^8.0.0
+        version: 8.5.1(postcss@8.5.28)(typescript@5.9.3)(yaml@2.8.3)
+      typescript:
+        specifier: ^5.5.0
+        version: 5.9.3
+
+  packages/surface-bordered:
+    dependencies:
+      '@virtari-packages/tokens':
+        specifier: workspace:*
+        version: link:../tokens
+
+  packages/surface-elevated:
+    dependencies:
+      '@virtari-packages/tokens':
+        specifier: workspace:*
+        version: link:../tokens
+
+  packages/surface-glass:
+    dependencies:
+      '@virtari-packages/tokens':
+        specifier: workspace:*
+        version: link:../tokens
+
+  packages/surface-liquid-glass:
+    dependencies:
+      '@virtari-packages/tokens':
+        specifier: workspace:*
+        version: link:../tokens
+    devDependencies:
+      '@types/react':
+        specifier: ^19.0.0
+        version: 19.2.14
+      react:
+        specifier: ^19.0.0
         version: 19.2.5
       tsup:
         specifier: ^8.0.0

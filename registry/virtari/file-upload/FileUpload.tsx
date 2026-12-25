@@ -23,7 +23,10 @@ import {
   type DropzoneRootProps,
   type FileRejection as DzFileRejection,
 } from "react-dropzone";
-import { bindListMotion, cn, useComposedRefs, useFormReset } from "../../lib/utils";
+import { bindListMotion } from "../../lib/utils/listMotion";
+import { cn } from "../../lib/utils/cn";
+import { useComposedRefs } from "../../lib/utils/useComposedRefs";
+import { useFormReset } from "../../lib/utils/useFormReset";
 import { IconCheck, IconX } from "../icons";
 import { Progress } from "../progress";
 

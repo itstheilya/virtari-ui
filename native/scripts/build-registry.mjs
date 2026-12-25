@@ -10,7 +10,7 @@
 import { existsSync, mkdirSync, rmSync, writeFileSync } from "node:fs";
 import path from "node:path";
 import process from "node:process";
-import { FOUNDATION, SCOPE, byName, compare, discoverPackages, moduleNodes, native, packageOf, read, readJson, repository } from "./lib/packages.mjs";
+import { FOUNDATION, SCOPE, byName, compare, isSurface, discoverPackages, moduleNodes, native, packageOf, read, readJson, repository } from "./lib/packages.mjs";
 
 const checkOnly = process.argv.includes("--check");
 const FOLDER = "registry/virtari";
@@ -27,7 +27,8 @@ const versions = readJson(path.join(native, "apps/example/package.json")).depend
 const known = new Map(packages.map((entry) => [entry.id, entry]));
 const output = new Map(), items = [];
 const itemName = ({ id, short }) => (FOUNDATION.has(id) ? `virtari-${short}` : short);
-const targetOf = ({ id, short }) => (FOUNDATION.has(id) ? `src/virtari/lib/${short}` : `src/virtari/components/${short}`);
+const modeOf = ({ short }) => short.slice("surface-".length);
+const targetOf = (entry) => (isSurface(entry.id) ? `src/virtari/surfaces/${modeOf(entry)}` : FOUNDATION.has(entry.id) ? `src/virtari/lib/${entry.short}` : `src/virtari/components/${entry.short}`);
 const title = (entry) => entry.short.split("-").map((part) => part[0].toUpperCase() + part.slice(1)).join(" ");
 const tidy = (text) => text.replace(/\n*$/, "\n");
 
@@ -71,18 +72,20 @@ for (const entry of packages) {
   const dependencies = entry.external.filter((name) => !APP_PROVIDES.has(name)).map((name) => `${name}@${versions[name] ?? "latest"}`);
   const own = entry.internal.filter((id) => known.has(id)).map((id) => address(itemName(known.get(id))));
   add({
-    name: itemName(entry), type: FOUNDATION.has(entry.id) ? "registry:lib" : "registry:ui", title: title(entry),
+    name: itemName(entry), type: FOUNDATION.has(entry.id) || isSurface(entry.id) ? "registry:lib" : "registry:ui", title: title(entry),
     description: existsSync(guide) ? readJson(guide).description : `${title(entry)} for React Native, as editable source.`,
     ...(own.length ? { registryDependencies: own } : {}),
     ...(dependencies.length ? { dependencies } : {}),
     files: entry.files.map((file) => [file, file.endsWith(".json") ? read(path.join(entry.directory, "src", file)) : rewrite(entry, file), `${targetOf(entry)}/${file}`]),
-    docs: `Import from "./${targetOf(entry)}". The source is yours to edit.`,
+    docs: isSurface(entry.id)
+      ? `Import its mode from "./${targetOf(entry)}" and pass it to the provider: <VirtariProvider surfaceStyle={…}>. Install only the modes the app uses.`
+      : `Import from "./${targetOf(entry)}". The source is yours to edit.`,
   });
 }
 add({
   name: "virtari-all", type: "registry:block", title: "Virtari Native complete",
-  description: "Every Virtari Native component. Prefer single items for a smaller app.",
-  registryDependencies: ["virtari-base", ...packages.filter((entry) => entry.id !== "native-glass").map(itemName)].map(address),
+  description: "Every Virtari Native component. Prefer single items for a smaller app. Surface modes other than tonal are added one by one, with surface-<mode>.",
+  registryDependencies: ["virtari-base", ...packages.filter((entry) => !isSurface(entry.id)).map(itemName)].map(address),
 });
 const consumer = path.join(native, "ai/consumer");
 add({

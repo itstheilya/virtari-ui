@@ -1,4 +1,4 @@
-import { cn } from "../../lib/utils";
+import { cn } from "../../lib/utils/cn";
 import { Slot } from "../../lib/primitives/slot";
 import {
   forwardRef,

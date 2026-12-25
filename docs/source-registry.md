@@ -19,7 +19,7 @@ pnpm dlx virtari@latest add virtari-all
 resolves only the requested components and their transitive source dependencies.
 It also adds required third-party packages to `package.json`.
 
-By default, `init` also copies the generated Virtari skill bundle into
+By default, `init` also copies the Virtari skills the project needs into
 `.agents/skills` and writes a managed instruction block to `AGENTS.md`. This
 gives coding agents a discovery-first contract: inspect `virtari.json`, the
 local target, and the registry before building UI; install an existing item;
@@ -32,9 +32,17 @@ pnpm dlx virtari@latest skills add
 pnpm dlx virtari@latest skills sync
 ```
 
-`skills add` installs every skill when no names are supplied and accepts one or
-more focused skill names otherwise. `skills sync` refreshes generated skill
-files from the current CLI release. Use `init --no-skills` to opt out or
+A project receives the start, task and foundation skills of its areas and one
+package skill for each installed item, so a project with one button does not
+carry the skills of every component. `add` installs the skills of the items it
+installs when `skills.install` is `true` in `virtari.json`; it leaves an edited
+skill file alone and never fails because of one. `skills add` covers the same
+set when no names are supplied, and installs exactly the named skills or the
+named `--area` otherwise (`--area all` is every skill). Shared documents are
+kept once, in the skill that owns them, and a skill that links them brings that
+skill along. `skills sync` refreshes the installed skill files from the current
+CLI release and removes the per-skill copies of shared documents that earlier
+releases made. Use `init --no-skills` to opt out or
 `--skills-dir <project-relative-path>` to choose the destination.
 
 `virtari-utilities` installs the generated token-backed utility stylesheet.

@@ -1,4 +1,6 @@
-import { cn, useComposedRefs, bindListMotion } from "../../lib/utils";
+import { cn } from "../../lib/utils/cn";
+import { useComposedRefs } from "../../lib/utils/useComposedRefs";
+import { bindListMotion } from "../../lib/utils/listMotion";
 import {
   createContext,
   useContext,

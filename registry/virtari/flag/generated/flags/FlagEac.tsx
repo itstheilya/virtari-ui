@@ -1,34 +1,7 @@
 // AUTO-GENERATED. DO NOT EDIT. Source: flag-icons/flags/4x3/eac.svg
-import { useId, type FC } from "react";
-import { cn } from "../../../../lib/utils";
-import type { FlagCoreProps } from "../../Flag";
+import { defineScopedFlag } from "../../defineFlag";
 
-const FlagEac: FC<FlagCoreProps> = ({
-  size,
-  rounded = true,
-  title,
-  className,
-  style,
-  ...rest
-}) => {
-  const uid = `${useId().replace(/[^\w-]/g, "")}-`;
-
-  return (
-  <svg
-    xmlns="http://www.w3.org/2000/svg"
-    viewBox="0 0 640 480"
-    className={cn("vds-flag", className)}
-    data-size={typeof size === "string" ? size : undefined}
-    data-rounded={rounded === false ? undefined : rounded === "full" ? "full" : ""}
-    data-code="eac"
-    role={title ? "img" : undefined}
-    aria-hidden={title ? undefined : true}
-    aria-label={title}
-    focusable="false"
-    style={typeof size === "number" ? { inlineSize: size, ...style } : style}
-    {...rest}
-  >
-    {title ? <title>{title}</title> : null}
+const FlagEac = /* @__PURE__ */ defineScopedFlag("eac", "0 0 640 480", (uid) => <>
     <path id={`${uid}eac-a`} fill="#fff" fillOpacity="1" fillRule="nonzero" stroke="none" strokeDasharray="none" strokeMiterlimit="4" strokeOpacity="1" strokeWidth="3.1" d="M0 326.4h640V348H0z"/>
   <use xlinkHref={`#${uid}eac-a`} width="600" height="330" transform="translate(0 -194.4)"/>
   <path id={`${uid}eac-b`} fill="#0087ff" fillOpacity="1" fillRule="nonzero" stroke="none" strokeDasharray="none" strokeMiterlimit="4" strokeOpacity="1" strokeWidth="3.1" d="M0 348h640v132H0z"/>
@@ -75,8 +48,6 @@ const FlagEac: FC<FlagCoreProps> = ({
     <path fill="#fff" fillRule="evenodd" stroke="#000" strokeWidth=".5" d="M298.1-512.9c-.3-.3 1-1 .8-1.5q0-1.3 1.6-1.7l.6-.4c.3.2.3.7.6.4s1-1.3 1.5-1.1c-.3.4.3 1.2.7 1.5l.6 1.9q-.2.9-1.4.6c-.8-.3-1 .3-1.6-.2-.1.7 0 1.3-.9 1.6q-.9 0-1-.3-.7-.8-1.2 0-.2-.2-.3-.8" className="eac-landxx eac-rw"/>
     <path fill="#fff" fillRule="evenodd" stroke="#000" strokeWidth=".5" d="M298.4-512.1c.5-1.1 1.1.1 1.3.1 1.5.2 1.5-.1 1.8-1.5.8.6.5 0 2.2.4-.3 0-1 .8-.5.8-.4 1.1.5 1.1 1.1 1-.3.4.5.6-.3 1-.5.3-.5 0-.5.7l-.6.1c-.1.2.3.6.2.6q0 .2-.6.8t-1.3 1l-.7.2-1-1.8q0-.8-.3-1.6v-.9q-.5-.4-.8-1" className="eac-landxx eac-bi"/>
   </g>
-  </svg>
-  );
-};
+</>);
 
 export default FlagEac;

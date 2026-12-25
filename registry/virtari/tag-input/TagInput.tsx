@@ -1,4 +1,7 @@
-import { cn, useComposedRefs, useFormReset, useFailedCheckShake } from "../../lib/utils";
+import { cn } from "../../lib/utils/cn";
+import { useComposedRefs } from "../../lib/utils/useComposedRefs";
+import { useFormReset } from "../../lib/utils/useFormReset";
+import { useFailedCheckShake } from "../../lib/utils/useFailedCheckShake";
 import { useTagTravel } from "./useTagTravel";
 import { Chip, ChipLabel, ChipRemove } from "../chip";
 import {

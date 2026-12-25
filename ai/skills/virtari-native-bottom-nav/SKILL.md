@@ -19,7 +19,7 @@ React Native package of Virtari Native (snapshot 0.1.0). It mirrors the web pack
 
 - Give BottomNav the current route as currentPath and each BottomNavItem its href. The matching item is the active one; matchStrategy="startsWith" also matches nested routes, and active on an item wins. href is only compared, so navigate in onPress.
 - variant is material (a pill behind the icon), underline (a line along the top edge), floating (a rounded bar with a capsule behind the item) or ios (color and weight only). The first three have a mark that springs between items and can be picked up and dropped on another item, which calls that item's onPress.
-- The bar is a Surface with role navigation, so it follows surfaceStyle. With liquid-glass or glass and a glass layer on the provider it blurs the content behind it; floating over scrolling content is the showcase.
+- The bar is a Surface with role navigation, so it follows surfaceStyle. With the glass or liquidGlass mode on the provider it blurs the content behind it; floating over scrolling content is the showcase.
 - position="fixed" pins it to the bottom of its parent, so the parent should be the screen. Add bottom padding to the scrolling content so the last rows can clear the bar. position="static" leaves it in the layout.
 - safeArea (default true) pads the bar above the home indicator, and lifts a floating bar clear of it.
 - useAutoHide() returns hidden and onScroll. Give onScroll to the screen's scroll view with scrollEventThrottle={16} and hidden to BottomNav: the bar slides away going down and returns going up. With reduced motion it stays.
@@ -36,3 +36,11 @@ React Native package of Virtari Native (snapshot 0.1.0). It mirrors the web pack
 - On native the bar is announced as a tab list of tabs. In a browser it is a navigation landmark of links with aria-current.
 
 Related package IDs: `native-tabs`, `native-header`, `native-nav`. Discover their focused skills from the catalog; do not load all packages at once.
+
+## Always
+
+- Every color, space, size, radius, type size, shadow and spring comes from the theme (`useTheme()`). Never write a literal value.
+- Every pressable is the Virtari `Pressable`, with a role, a name and a state.
+- Lay out with `start` and `end`, never `left` and `right`. Nothing may overlap or clip in right-to-left, with large text, or in a glass surface mode.
+- Search the installed source before building: a component that exists is installed with `virtari add <item>`, not rebuilt.
+- Done means typecheck, tests and the native rule check pass. The full rules and conventions are kept once, in the `virtari-react-native` skill, which is installed next to this one; [design contracts](references/design.md) links to them.

@@ -1,4 +1,5 @@
-import { cn, useDirection } from "../../lib/utils";
+import { cn } from "../../lib/utils/cn";
+import { useDirection } from "../../lib/utils/useDirection";
 import type { ComponentRef, Ref } from "react";
 import * as PopoverPrimitive from "../../lib/primitives/popover";
 import { DirectionProvider } from "../../lib/primitives/direction";

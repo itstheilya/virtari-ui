@@ -1,4 +1,6 @@
-import { cn, useComposedRefs, useLiquidPress } from "../../lib/utils";
+import { cn } from "../../lib/utils/cn";
+import { useComposedRefs } from "../../lib/utils/useComposedRefs";
+import { useLiquidPress } from "../../lib/utils/useLiquidPress";
 import { forwardRef, useEffect, useRef, useState } from "react";
 import type { Ref } from "react";
 import { IconCheck, IconCopy } from "../icons";

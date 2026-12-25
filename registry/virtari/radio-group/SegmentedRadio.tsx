@@ -1,4 +1,5 @@
-import { cn, useComposedRefs } from "../../lib/utils";
+import { cn } from "../../lib/utils/cn";
+import { useComposedRefs } from "../../lib/utils/useComposedRefs";
 import { useRef, type ComponentRef, type Ref } from "react";
 import * as RadioGroupPrimitive from "../../lib/primitives/radio-group";
 import { useRadioDirection } from "./useRadioDirection";
