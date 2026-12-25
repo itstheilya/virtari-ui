@@ -17,27 +17,26 @@
 .site-menu.vds-button { display: none; }
 
 /* Landing: one room. A single layer of light lies behind header, page and footer; nothing has a band of its own.
-   It is as long as the page, so the light changes as you go down: a horizon behind the product window, the body
-   of the world under it, two quiet lights further down and one rising at the end.
-   It is drawn from the tokens of `.landing`, so the brand dial retints the air. It is laid along the page, not pinned. */
+   It is as long as the page, so the light changes as you go down: plain behind the hero, then quiet lights at the
+   sides and one rising at the end. It is a part like the sections: each reads its own palette, so the brand dial retints the air. It is laid along the page, not pinned. */
 /* Padding, not a margin on the header: a margin would collapse through and push the whole page, room included, down. */
 .docs-app[data-page="home"] { position: relative; isolation: isolate; background: none; padding-block-start: 12px; }
-.landing {
-  --site-header: 84px; --sec: clamp(72px, 9vw, 144px);
+.landing { --site-header: 84px; --sec: clamp(72px, 9vw, 144px); overflow-x: clip; }
+.room {
   --room: var(--vds-color-bg);
   --room-far: color-mix(in oklch, var(--vds-color-primary-7) 80%, transparent);
   --room-accent: color-mix(in oklch, var(--vds-color-accent-6) 55%, transparent);
   --room-grain: .45;
-  overflow-x: clip;
 }
-.landing[data-theme="dark"] {
+.room[data-theme="dark"] {
   --room: var(--vds-color-bg);
   --room-far: color-mix(in oklch, var(--vds-color-primary-9) 30%, transparent);
   --room-accent: color-mix(in oklch, var(--vds-color-accent-9) 13%, transparent);
   --room-grain: .7;
 }
-.landing::before, .landing::after { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none; }
-.landing::before {
+.room, .room::after { position: absolute; inset: 0; pointer-events: none; }
+.room {
+  z-index: -1; isolation: isolate;
   background:
     radial-gradient(ellipse 70vw 62lvh at 100% 37%, var(--room-far), transparent 72%),
     radial-gradient(ellipse 60vw 46lvh at 0% 55%, var(--room-accent), transparent 72%),
@@ -46,17 +45,17 @@
     var(--room);
 }
 /* Fine grain over the light: without it eight-bit gradients this wide show steps. */
-.landing::after { background: url("../assets/mesh/grain.png") 0 0 / var(--bd-grain-size); opacity: var(--room-grain); mix-blend-mode: soft-light; }
+.room::after { content: ""; background: url("../assets/mesh/grain.png") 0 0 / var(--bd-grain-size); opacity: var(--room-grain); mix-blend-mode: soft-light; }
 
 /* Panels: the few large things that hang in the room. The surface mode still decides line and shadow. */
-.landing, .docs-app[data-page="home"] {
+.landing, .part, .docs-app[data-page="home"] {
   --panel-r: calc(clamp(28px, 3.4vw, 48px) * var(--site-r));
   --panel-bg: color-mix(in srgb, var(--vds-color-bg) 74%, transparent);
   --panel-edge: var(--vds-color-white);
   --panel-lift: 0 56px 96px -48px color-mix(in oklch, var(--vds-color-primary-11) 42%, transparent), 0 2px 6px -2px var(--vds-color-neutral-a4);
   --well-bg: color-mix(in oklch, var(--vds-color-primary-9) 7%, transparent);
 }
-.landing[data-theme="dark"], .docs-app[data-page="home"][data-theme="dark"] {
+.landing[data-theme="dark"], .part[data-theme="dark"], .docs-app[data-page="home"][data-theme="dark"] {
   --panel-bg: color-mix(in srgb, var(--vds-color-neutral-3) 62%, transparent);
   --panel-edge: var(--vds-color-white-a3);
   --panel-lift: 0 48px 110px -48px var(--vds-color-black);
@@ -212,6 +211,9 @@
 /* Brand hue */
 .hue-panel { display: grid; grid-template-columns: minmax(0, 1fr); gap: 28px; padding: 28px 20px 20px; }
 .hue-copy { display: grid; gap: 14px; }
+/* While the ring turns every color changes on every frame. A color transition would start again each time, on every
+   part of the page, and trail behind; the turn itself is the transition. */
+.landing [data-live] * { transition-property: none; }
 .dial { position: relative; justify-self: center; inline-size: min(100%, 340px); aspect-ratio: 1; }
 .dial-ring.vds-slider { position: absolute; inset: 0; inline-size: auto; block-size: auto; border-radius: 50%; touch-action: none; cursor: grab; }
 .dial-ring.vds-slider > * { opacity: 0; pointer-events: none; }
@@ -219,9 +221,7 @@
 .dial-goo { position: absolute; inset: 0; filter: url("#site-goo"); }
 /* A color wheel shows every hue by definition; lightness and chroma are those the brand seed uses. */
 .dial-band { position: absolute; inset: 6%; border-radius: 50%; background: conic-gradient(in oklch longer hue, oklch(.68 .17 0), oklch(.68 .17 360)); mask: radial-gradient(closest-side, transparent 81%, #000 82%); }
-.dial-bead, .dial-dot { position: absolute; inset: 0; pointer-events: none; rotate: calc(var(--dial-turn) * 1deg); transition: rotate 180ms var(--vds-ease-out); }
-.dial[data-held] :is(.dial-bead, .dial-dot) { transition-duration: 60ms; }
-.dial .dial-bead[data-late] { transition: rotate 760ms cubic-bezier(.34, 1.5, .64, 1); }
+.dial-bead, .dial-dot { position: absolute; inset: 0; pointer-events: none; }
 .dial-bead::before, .dial-dot::before { content: ""; position: absolute; inset-block-start: 2.2%; left: 50%; inline-size: 16%; aspect-ratio: 1; translate: -50%; border-radius: 50%; }
 .dial-bead::before { background: oklch(.68 .17 calc(var(--dial-hue) * 1deg)); transition: scale 240ms var(--vds-ease-out); }
 .dial-bead[data-late]::before { scale: .72; }
@@ -342,7 +342,7 @@
 }
 @media (prefers-reduced-motion: reduce) {
   .well { animation: none; } .app-panel { transition: none; }
-  .goo-pick[data-placed] .goo-under i, .dial :is(.dial-bead, .dial-dot) { transition: none; }
+  .goo-pick[data-placed] .goo-under i { transition: none; }
 }
 /* All five styles fit one row on a phone, so none is hidden behind a scroll. */
 @media (max-width: 560px) {

@@ -3,7 +3,6 @@ import { SegmentedControl, SegmentedControlItem } from "@virtari-packages/react-
 import type { SurfaceStyle } from "../App";
 import { IconBookmark, IconHome, IconMessageCircle, IconTicket } from "@virtari-packages/react-icons";
 import { Backdrop } from "./Backdrop";
-import { useBrand } from "./brand";
 import { Liquid as Engine, type Wake } from "./liquid";
 import { StageApp, type StageState } from "./StageApp";
 import { SURFACES } from "./surfaces";
@@ -30,7 +29,6 @@ type LiquidProps = {
  *  and the seam between two of them can be pulled like liquid to open the next. */
 export function Liquid({ mode, onMode, dark, persian, state, wake }: LiquidProps) {
   const { say, pick } = useSite();
-  const brand = useBrand();
   const theme = dark ? "dark" : "light";
   const id = useId();
   const index = order(mode);
@@ -174,7 +172,7 @@ export function Liquid({ mode, onMode, dark, persian, state, wake }: LiquidProps
           </SegmentedControl>
         </div>
       )}
-      <div ref={root} className="liquid" data-theme={theme} data-surface-style="glass" data-compact={compact || undefined} style={brand[theme]}>
+      <div ref={root} className="liquid" data-theme={theme} data-surface-style="glass" data-compact={compact || undefined}>
         <Backdrop name="wake" wake={() => engine.current?.wake ?? {}} moving={extra.length > 0} />
         {!compact && <div role="tablist" aria-label={say("Surface mode of the interface", "سبک سطح رابط")} aria-owns={SURFACES.map((_, i) => `${id}-tab-${i}`).join(" ")} />}
         {SURFACES.map((surface, i) => {
@@ -182,7 +180,7 @@ export function Liquid({ mode, onMode, dark, persian, state, wake }: LiquidProps
           const face = <span ref={node => { faces.current[i] = node; }} className="liquid-face-in"><span className="liquid-card"><span className="liquid-name">{pick(surface.name)}</span><span className="liquid-rail"><IconHome size={18} /><IconTicket size={18} /><IconBookmark size={18} /><IconMessageCircle size={18} /></span></span></span>;
           return (
             <div key={surface.id} ref={node => { panels.current[i] = node; }} className="liquid-panel" data-open={open || undefined}
-              data-theme={theme} data-surface-style={surface.id} style={brand[theme]}>
+              data-theme={theme} data-surface-style={surface.id}>
               {compact
                 ? <span className="liquid-face" aria-hidden="true">{face}</span>
                 : <button type="button" className="liquid-face" role="tab" id={`${id}-tab-${i}`} aria-selected={open} aria-controls={open ? `${id}-app` : undefined}
