@@ -25,6 +25,7 @@
   "radio-group": "Radio Group",
   "segmented-control": "Segmented Control",
   "switch": "Switch",
+  "theme-switch": "Theme Switch",
   "toggle": "Toggle",
   "slider": "Slider",
   "color-picker": "Color Picker",
