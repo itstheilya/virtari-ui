@@ -291,7 +291,7 @@ All documentation sections importing this package (some demonstrate another pack
 - `input/6` — Optional typing feedback; source `apps/docs/src/pages/InputPage.tsx` lines 54–54.
 - `input/7` — Usage; source `apps/docs/src/pages/InputPage.tsx` lines 55–83.
 - `introduction/1` — {label("Principles in practice", "اصول در عمل")}; source `apps/docs/src/pages/IntroductionPage.tsx` lines 28–35.
-- `introduction/2` — {label("Five surface styles, one system", "پنج سبک سطح، یک سیستم")}; source `apps/docs/src/pages/IntroductionPage.tsx` lines 36–39.
+- `introduction/2` — {label("Six surface styles, one system", "شش سبک سطح، یک سیستم")}; source `apps/docs/src/pages/IntroductionPage.tsx` lines 36–39.
 - `introduction/3` — {label("Fields on colored surfaces", "ورودی‌ها روی سطوح رنگی")}; source `apps/docs/src/pages/IntroductionPage.tsx` lines 40–49.
 - `introduction/4` — {t("whatIs.title")}; source `apps/docs/src/pages/IntroductionPage.tsx` lines 50–63.
 - `introduction/5` — {t("cssFeatures.title")}; source `apps/docs/src/pages/IntroductionPage.tsx` lines 65–77.

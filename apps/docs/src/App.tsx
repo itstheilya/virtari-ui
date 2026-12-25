@@ -121,7 +121,7 @@ const Layout = page(() => import("./components/Layout").then((m) => ({ default: 
 const NOT_FOUND = "not-found";
 
 /* Full-width pages that draw their own <main>, without the docs rail. */
-const SITE_PAGES: Record<string, ComponentType<{ dark: boolean; radius?: string; surfaceStyle: SurfaceStyle; onSurfaceStyleChange: (style: SurfaceStyle) => void }> & Loaded> = {
+const SITE_PAGES: Record<string, ComponentType<{ dark: boolean; radius?: string; surfaceStyle: SurfaceStyle; choice: SurfaceChoice; onSurfaceStyleChange: (style: SurfaceChoice) => void }> & Loaded> = {
   home: page(() => import("./site/Landing").then((m) => ({ default: m.Landing }))),
   components: page(() => import("./site/ComponentsPage").then((m) => ({ default: m.ComponentsPage }))),
   [NOT_FOUND]: NotFound,
@@ -447,7 +447,7 @@ export default function App({ start }: { start?: Partial<Settings> } = {}) {
           <div className="page-stack">
             {waiting}
             <Suspense fallback={null}>
-              {built === activePage && <><SitePage dark={dark} radius={radius !== "auto" ? radius : undefined} surfaceStyle={material} onSurfaceStyleChange={setSurfaceStyle} />{arrival}</>}
+              {built === activePage && <><SitePage dark={dark} radius={radius !== "auto" ? radius : undefined} surfaceStyle={material} choice={surfaceStyle} onSurfaceStyleChange={setSurfaceStyle} />{arrival}</>}
             </Suspense>
           </div>
         ) : (

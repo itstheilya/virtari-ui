@@ -88,7 +88,7 @@
     background:
       linear-gradient(
         180deg,
-        color-mix(in oklch, var(--vds-editor-toolbar-bg) 94%, transparent),
+        color-mix(in oklab, var(--vds-editor-toolbar-bg) 94%, transparent),
         var(--vds-editor-toolbar-bg)
       );
   }
@@ -112,7 +112,7 @@
     background:
       linear-gradient(
         180deg,
-        color-mix(in oklch, var(--vds-editor-toolbar-bg) 92%, transparent),
+        color-mix(in oklab, var(--vds-editor-toolbar-bg) 92%, transparent),
         var(--vds-editor-toolbar-bg)
       );
     backdrop-filter: blur(8px);
@@ -141,17 +141,31 @@
     border-block-end: 1px solid var(--vds-editor-border);
   }
 
+  /* Undo and redo stay in place, and the rest of the row scrolls beside them. They do not lie over the row,
+     because in most surface styles the toolbar is translucent and what scrolls under it would show. */
+  .vds-editor-toolbar-bar {
+    display: flex;
+    align-items: center;
+    min-inline-size: 0;
+  }
+
+  .vds-editor-toolbar-history {
+    flex: none;
+    block-size: 2.5rem;
+  }
+
   .vds-editor-toolbar-scroll {
-    inline-size: 100%;
+    flex: 1 1 0;
+    min-inline-size: 0;
     --scroll-area-arrow-gap: 0;
     --scroll-area-track-bg: transparent;
     --scroll-area-track-bg-hover: transparent;
-    --scroll-area-arrow-bg: color-mix(in oklch, var(--vds-editor-bg) 92%, transparent);
+    --scroll-area-arrow-bg: color-mix(in oklab, var(--vds-editor-bg) 92%, transparent);
     --scroll-area-arrow-bg-hover: var(--vds-editor-toolbar-button-bg-hover);
     --scroll-area-arrow-bg-active: var(--vds-editor-toolbar-button-bg-active);
     --scroll-area-arrow-border-color: var(--vds-editor-toolbar-button-border);
     --scroll-area-arrow-color: var(--vds-editor-text-muted);
-    --scroll-area-arrow-shadow: 0 10px 24px -20px color-mix(in oklch, black 35%, transparent);
+    --scroll-area-arrow-shadow: 0 10px 24px -20px color-mix(in oklab, black 35%, transparent);
   }
 
   /* Sits flush inside the toolbar, so it shares the toolbar's inner radius —
@@ -200,13 +214,6 @@
     padding-inline-end: 0;
   }
 
-  .vds-editor-toolbar-group-sticky {
-    position: sticky;
-    inset-inline-start: 0;
-    z-index: 3;
-    border-inline-end: 0;
-    background: var(--vds-editor-toolbar-bg);
-  }
 
   .vds-editor-toolbar[data-source-mode] .vds-editor-toolbar-rich-group {
     max-inline-size: 0;
@@ -314,7 +321,7 @@
     .vds-editor-toolbar-select[data-state="open"] {
       --select-trigger-bg: var(--vds-editor-toolbar-button-bg-hover);
       --select-trigger-border-color: color-mix(
-        in oklch,
+        in oklab,
         var(--vds-color-primary-solid, #2563eb) 34%,
         var(--vds-editor-toolbar-button-border)
       );
@@ -438,11 +445,7 @@
     --button-radius: var(--vds-editor-radius-control, var(--vds-editor-toolbar-radius));
     --button-bg: var(--vds-editor-insert-accent-bg);
     --button-bg-hover: var(--vds-editor-insert-accent-bg-hover);
-    --button-bg-active: color-mix(
-      in oklch,
-      var(--vds-color-primary-solid, #2563eb) 48%,
-      var(--vds-editor-bg)
-    );
+    --button-bg-active: var(--vds-editor-insert-accent-bg-active);
     --button-text: var(--vds-editor-insert-accent-fg);
     --button-text-hover: var(--vds-editor-insert-accent-fg);
     --button-text-active: var(--vds-editor-insert-accent-fg);
@@ -451,11 +454,7 @@
     --button-border-active: var(--vds-editor-insert-accent-border);
     --button-color-bg: var(--vds-editor-insert-accent-bg);
     --button-color-bg-hover: var(--vds-editor-insert-accent-bg-hover);
-    --button-color-bg-active: color-mix(
-      in oklch,
-      var(--vds-color-primary-solid, #2563eb) 48%,
-      var(--vds-editor-bg)
-    );
+    --button-color-bg-active: var(--vds-editor-insert-accent-bg-active);
     --button-color-text: var(--vds-editor-insert-accent-fg);
     --button-color-text-hover: var(--vds-editor-insert-accent-fg);
     --button-color-border: var(--vds-editor-insert-accent-border);
@@ -491,7 +490,7 @@
     /* One padding token drives both the track inset and the concentric radius
        of the trigger/indicator inside it. */
     --vds-editor-mode-list-padding: var(--vds-space-1, 0.25rem);
-    --tabs-list-bg: color-mix(in oklch, var(--vds-editor-bg) 92%, transparent);
+    --tabs-list-bg: color-mix(in oklab, var(--vds-editor-bg) 92%, transparent);
     --tabs-list-radius: var(--vds-editor-toolbar-radius);
     --tabs-list-padding-inline: var(--vds-editor-mode-list-padding);
     --tabs-list-padding-block: var(--vds-editor-mode-list-padding);
@@ -510,7 +509,7 @@
     --tabs-trigger-color: var(--vds-editor-text-muted);
     --tabs-trigger-color-hover: var(--vds-editor-text);
     --tabs-trigger-shadow-active: 0 8px 20px -18px color-mix(
-      in oklch,
+      in oklab,
       black 28%,
       transparent
     );
@@ -533,7 +532,7 @@
     --vds-editor-text-subtle: var(--vds-color-text-subtle, #64748b);
     --vds-editor-toolbar-button-fg-active: var(--vds-color-primary-text, #1d4ed8);
     --vds-editor-panel-bg: color-mix(
-      in oklch,
+      in oklab,
       var(--vds-editor-bg) 96%,
       var(--vds-editor-bg-muted)
     );
@@ -545,7 +544,7 @@
     z-index: var(--vds-editor-popover-z-index, 90);
     inline-size: min(13.5rem, calc(100vw - 1rem));
     padding: var(--vds-space-1, 0.25rem);
-    border: 1px solid color-mix(in oklch, var(--vds-editor-border-strong) 72%, transparent);
+    border: 1px solid color-mix(in oklab, var(--vds-editor-border-strong) 72%, transparent);
     border-radius: var(
       --vds-radius-select-content,
       var(--vds-radius-element, 0.5rem)
@@ -554,8 +553,8 @@
     background-color: var(--vds-overlay-bg, var(--vds-color-surface, #ffffff));
     box-shadow:
       var(--vds-control-rim, 0 0 0 0 transparent),
-      0 18px 36px -28px color-mix(in oklch, black 42%, transparent),
-      0 7px 14px -13px color-mix(in oklch, black 28%, transparent);
+      0 18px 36px -28px color-mix(in oklab, black 42%, transparent),
+      0 7px 14px -13px color-mix(in oklab, black 28%, transparent);
     -webkit-backdrop-filter: var(--vds-overlay-backdrop, none);
     backdrop-filter: var(--vds-overlay-backdrop, none);
     font-size: var(--vds-text-xs, 0.75rem);
@@ -663,7 +662,7 @@
     gap: var(--vds-space-1, 0.25rem);
     padding-block-start: var(--vds-space-2, 0.5rem);
     border-block-start: 1px solid color-mix(
-      in oklch,
+      in oklab,
       var(--vds-editor-border) 72%,
       transparent
     );
@@ -713,7 +712,7 @@
     border: 2px solid transparent;
     border-radius: var(--vds-radius-full, 9999px);
     background-color: color-mix(
-      in oklch,
+      in oklab,
       var(--vds-editor-text-muted) 38%,
       transparent
     );
@@ -750,7 +749,7 @@
 
   .vds-editor-menu-item.is-active {
     background: color-mix(
-      in oklch,
+      in oklab,
       var(--vds-color-primary-solid, #2563eb) 20%,
       transparent
     );
@@ -759,7 +758,7 @@
 
   .vds-editor-menu-item:hover {
     background: color-mix(
-      in oklch,
+      in oklab,
       var(--vds-color-primary-solid, #2563eb) 12%,
       var(--vds-editor-bg)
     );
@@ -790,7 +789,7 @@
     inline-size: 1.25rem;
     block-size: 1.25rem;
     border-radius: var(--vds-editor-radius-control-sm, 0.375rem);
-    background: color-mix(in oklch, var(--vds-color-primary-solid, #2563eb) 8%, transparent);
+    background: color-mix(in oklab, var(--vds-color-primary-solid, #2563eb) 8%, transparent);
     color: var(--vds-editor-text);
   }
 
@@ -802,7 +801,7 @@
   .vds-editor-menu-item:hover .vds-editor-menu-item-icon,
   .vds-editor-menu-item.is-active .vds-editor-menu-item-icon {
     background: color-mix(
-      in oklch,
+      in oklab,
       var(--vds-color-primary-solid, #2563eb) 28%,
       transparent
     );
@@ -846,7 +845,7 @@
   .vds-editor-menu-separator {
     block-size: 1px;
     margin: var(--vds-space-1, 0.25rem) var(--vds-space-1-5, 0.375rem);
-    background: color-mix(in oklch, var(--vds-editor-border-strong) 62%, transparent);
+    background: color-mix(in oklab, var(--vds-editor-border-strong) 62%, transparent);
   }
 
   .vds-editor-insert-option {
@@ -882,7 +881,7 @@
     inline-size: 1.5rem;
     block-size: 1.5rem;
     border-radius: var(--vds-editor-radius-control-sm, 0.5rem);
-    background: color-mix(in oklch, var(--vds-editor-bg-muted) 80%, transparent);
+    background: color-mix(in oklab, var(--vds-editor-bg-muted) 80%, transparent);
     color: var(--vds-editor-text-muted);
   }
 
@@ -938,9 +937,9 @@
   .vds-editor-color-swatch {
     inline-size: 1.125rem;
     block-size: 1.125rem;
-    border: 1px solid color-mix(in oklch, var(--vds-editor-border) 88%, transparent);
+    border: 1px solid color-mix(in oklab, var(--vds-editor-border) 88%, transparent);
     border-radius: var(--vds-editor-radius-control-sm, 0.375rem);
-    box-shadow: inset 0 0 0 1px color-mix(in oklch, white 30%, transparent);
+    box-shadow: inset 0 0 0 1px color-mix(in oklab, white 30%, transparent);
     cursor: pointer;
   }
 
@@ -968,7 +967,7 @@
     block-size: 1rem;
     border: 2px solid white;
     border-radius: var(--vds-radius-full, 9999px);
-    box-shadow: 0 0 0 1px color-mix(in oklch, black 22%, transparent);
+    box-shadow: 0 0 0 1px color-mix(in oklab, black 22%, transparent);
     transform: translate(-50%, -50%);
     pointer-events: none;
   }
@@ -997,7 +996,7 @@
   .vds-editor-color-preview {
     block-size: 1.75rem;
     border-radius: var(--vds-editor-radius-control-sm, 0.375rem);
-    border: 1px solid color-mix(in oklch, var(--vds-editor-border) 88%, transparent);
+    border: 1px solid color-mix(in oklab, var(--vds-editor-border) 88%, transparent);
   }
 
   .vds-editor-color-panel-actions {
@@ -1007,7 +1006,7 @@
     gap: var(--vds-space-1, 0.25rem);
     padding: var(--vds-space-1, 0.25rem) var(--vds-space-1, 0.25rem) 0;
     border-block-start: 1px solid color-mix(
-      in oklch,
+      in oklab,
       var(--vds-editor-border) 72%,
       transparent
     );
@@ -1352,10 +1351,10 @@
     background:
       linear-gradient(
         135deg,
-        color-mix(in oklch, var(--vds-color-primary-solid, #2563eb) 10%, transparent),
+        color-mix(in oklab, var(--vds-color-primary-solid, #2563eb) 10%, transparent),
         transparent 62%
       ),
-      color-mix(in oklch, var(--vds-editor-bg-muted) 84%, var(--vds-editor-bg));
+      color-mix(in oklab, var(--vds-editor-bg-muted) 84%, var(--vds-editor-bg));
     color: var(--vds-editor-text);
   }
 
@@ -1463,7 +1462,7 @@
     flex: 0 0 auto;
     border-radius: var(--vds-editor-radius-block, 0.5rem);
     background: color-mix(
-      in oklch,
+      in oklab,
       var(--vds-color-primary-solid, #2563eb) 12%,
       transparent
     );
@@ -1497,7 +1496,7 @@
 
   .vds-editor-media-source-hint {
     background: color-mix(
-      in oklch,
+      in oklab,
       var(--vds-color-primary-solid, #2563eb) 8%,
       transparent
     );
@@ -1818,12 +1817,12 @@
   .vds-editor-table-cell[data-vds-table-hovered="true"] {
     position: relative;
     box-shadow: inset 0 0 0 1px color-mix(
-      in oklch,
+      in oklab,
       var(--vds-color-primary-solid, #2563eb) 58%,
       transparent
     );
     background: color-mix(
-      in oklch,
+      in oklab,
       var(--vds-color-primary-bg-hover, #dbeafe) 34%,
       var(--vds-editor-bg)
     );
@@ -1846,9 +1845,9 @@
     min-inline-size: 1.75rem;
     pointer-events: auto;
     box-shadow:
-      0 10px 24px -18px color-mix(in oklch, black 38%, transparent),
+      0 10px 24px -18px color-mix(in oklab, black 38%, transparent),
       0 0 0 1px color-mix(
-        in oklch,
+        in oklab,
         var(--vds-color-primary-8, #60a5fa) 36%,
         transparent
       );
@@ -1890,7 +1889,7 @@
     gap: var(--vds-space-3, 0.75rem);
     padding: var(--vds-space-3, 0.75rem) var(--vds-editor-content-padding);
     border-block-start: 1px solid var(--vds-editor-border);
-    background: color-mix(in oklch, var(--vds-editor-bg-muted) 42%, transparent);
+    background: color-mix(in oklab, var(--vds-editor-bg-muted) 42%, transparent);
   }
 
   .vds-editor-comments-composer,
@@ -1900,7 +1899,7 @@
     padding: var(--vds-space-3, 0.75rem);
     border: 1px solid var(--vds-editor-border);
     border-radius: var(--vds-editor-radius-popover, 1rem);
-    background: color-mix(in oklch, var(--vds-editor-bg) 92%, transparent);
+    background: color-mix(in oklab, var(--vds-editor-bg) 92%, transparent);
   }
 
   .vds-editor-comments-header,
@@ -2008,7 +2007,7 @@
     padding-inline: var(--vds-space-2, 0.5rem);
     block-size: 1.85rem;
     border-radius: var(--vds-radius-full, 9999px);
-    background: color-mix(in oklch, var(--vds-editor-bg) 86%, transparent);
+    background: color-mix(in oklab, var(--vds-editor-bg) 86%, transparent);
     box-shadow: var(--vds-control-rim, 0 0 0 0 transparent);
     color: var(--vds-editor-text-muted);
     font-size: var(--vds-text-xs, 0.75rem);
@@ -2017,7 +2016,7 @@
 
   .vds-editor-status-pill[data-state="near"] {
     background: color-mix(
-      in oklch,
+      in oklab,
       var(--vds-color-warning-solid, #d97706) 12%,
       transparent
     );
@@ -2052,8 +2051,8 @@
     background: var(--vds-overlay-bg, var(--vds-color-surface, #ffffff));
     box-shadow:
       var(--vds-control-rim, 0 0 0 0 transparent),
-      0 16px 42px -24px color-mix(in oklch, black 30%, transparent),
-      0 8px 20px -16px color-mix(in oklch, black 18%, transparent);
+      0 16px 42px -24px color-mix(in oklab, black 30%, transparent),
+      0 8px 20px -16px color-mix(in oklab, black 18%, transparent);
     -webkit-backdrop-filter: var(--vds-overlay-backdrop, none);
     backdrop-filter: var(--vds-overlay-backdrop, none);
 
@@ -2096,7 +2095,7 @@
     inline-size: 2rem;
     block-size: 2rem;
     border-radius: var(--vds-editor-radius-surface, 0.75rem);
-    background: color-mix(in oklch, var(--vds-editor-bg-muted) 78%, transparent);
+    background: color-mix(in oklab, var(--vds-editor-bg-muted) 78%, transparent);
     color: var(--vds-editor-text-muted);
   }
 
@@ -2130,11 +2129,11 @@
        on glass it takes a nearly solid base (nothing in the other styles). */
     background:
       linear-gradient(var(--vds-editor-panel-bg), var(--vds-editor-panel-bg)),
-      color-mix(in oklch, var(--vds-color-surface) calc((100% - var(--vds-control-fill, 100%)) * 2), transparent);
+      color-mix(in oklab, var(--vds-color-surface) calc((100% - var(--vds-control-fill, 100%)) * 2), transparent);
     box-shadow:
       var(--vds-control-rim, 0 0 0 0 transparent),
-      0 18px 40px -24px color-mix(in oklch, black 30%, transparent),
-      0 8px 18px -18px color-mix(in oklch, black 18%, transparent);
+      0 18px 40px -24px color-mix(in oklab, black 30%, transparent),
+      0 8px 18px -18px color-mix(in oklab, black 18%, transparent);
     -webkit-backdrop-filter: var(--vds-overlay-backdrop, none);
     backdrop-filter: var(--vds-overlay-backdrop, none);
     transform-origin: center bottom;
@@ -2285,11 +2284,7 @@
     --button-radius: var(--vds-editor-radius-control-sm, 0.375rem);
     --button-bg: var(--vds-editor-insert-accent-bg);
     --button-bg-hover: var(--vds-editor-insert-accent-bg-hover);
-    --button-bg-active: color-mix(
-      in oklch,
-      var(--vds-color-primary-solid, #2563eb) 48%,
-      var(--vds-editor-bg)
-    );
+    --button-bg-active: var(--vds-editor-insert-accent-bg-active);
     --button-text: var(--vds-editor-insert-accent-fg);
     --button-text-hover: var(--vds-editor-insert-accent-fg);
     --button-text-active: var(--vds-editor-insert-accent-fg);
@@ -2341,7 +2336,7 @@
   .vds-editor-block-tools:hover .vds-editor-drag-handle,
   .vds-editor-drag-handle:hover {
     background: color-mix(
-      in oklch,
+      in oklab,
       var(--vds-color-primary-bg-active, #bfdbfe) 44%,
       transparent
     );
@@ -2501,8 +2496,8 @@
     background: var(--vds-editor-panel-bg, #ffffff);
     color: var(--vds-editor-text, #111827);
     box-shadow:
-      0 18px 36px -24px color-mix(in oklch, black 42%, transparent),
-      0 6px 14px -10px color-mix(in oklch, black 28%, transparent);
+      0 18px 36px -24px color-mix(in oklab, black 42%, transparent),
+      0 6px 14px -10px color-mix(in oklab, black 28%, transparent);
     opacity: 0.96;
     pointer-events: none;
     transform: scale(0.98);

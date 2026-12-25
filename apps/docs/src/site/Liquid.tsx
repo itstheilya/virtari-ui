@@ -17,6 +17,8 @@ type Drag = { id: number; side: number; flying: boolean; x: number; last: number
 
 type LiquidProps = {
   mode: SurfaceStyle;
+  /** Liquid glass that holds still. */
+  crystal: boolean;
   onMode: (mode: SurfaceStyle) => void;
   dark: boolean;
   persian: boolean;
@@ -27,7 +29,7 @@ type LiquidProps = {
 
 /** The five surface modes as one row: the open one is the app, the others stand closed beside it,
  *  and the seam between two of them can be pulled like liquid to open the next. */
-export function Liquid({ mode, onMode, dark, persian, state, wake }: LiquidProps) {
+export function Liquid({ mode, crystal, onMode, dark, persian, state, wake }: LiquidProps) {
   const { say, pick } = useSite();
   const theme = dark ? "dark" : "light";
   const id = useId();
@@ -180,7 +182,7 @@ export function Liquid({ mode, onMode, dark, persian, state, wake }: LiquidProps
           const face = <span ref={node => { faces.current[i] = node; }} className="liquid-face-in"><span className="liquid-card"><span className="liquid-name">{pick(surface.name)}</span><span className="liquid-rail"><IconHome size={18} /><IconTicket size={18} /><IconBookmark size={18} /><IconMessageCircle size={18} /></span></span></span>;
           return (
             <div key={surface.id} ref={node => { panels.current[i] = node; }} className="liquid-panel" data-open={open || undefined}
-              data-theme={theme} data-surface-style={surface.id}>
+              data-theme={theme} data-surface-style={surface.id} data-vds-liquid-mode={surface.id === "liquid-glass" ? (crystal ? "crystal" : "liquid") : undefined}>
               {compact
                 ? <span className="liquid-face" aria-hidden="true">{face}</span>
                 : <button type="button" className="liquid-face" role="tab" id={`${id}-tab-${i}`} aria-selected={open} aria-controls={open ? `${id}-app` : undefined}
