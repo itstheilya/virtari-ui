@@ -63,7 +63,7 @@ export type BottomNavMark = "pill" | "capsule" | "underline" | "none";
 Source: `native/packages/native-bottom-nav/src/BottomNav.tokens.ts`
 
 ```tsx
-export function bottomNavPaint(theme: Theme, variant: BottomNavVariant);
+export function bottomNavPaint(theme: Theme, variant: BottomNavVariant, glassy = false);
 ```
 
 Source: `native/packages/native-bottom-nav/src/BottomNav.tokens.ts`

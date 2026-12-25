@@ -45,6 +45,7 @@ Without React, call `enableLiquidGlass()`. It returns a function that turns the 
 - The renderer uses WebGL2, so it works in current Chrome, Safari and Firefox, on phones too. It is about 60 kB compressed and is downloaded the first time the mode is on.
 - Where WebGL2 is missing, and where the user asks for less transparency or more contrast, the stylesheet's look stays.
 - `data-vds-liquid="off"` on an element keeps everything inside it on the stylesheet's look.
+- `data-vds-liquid="on"` makes a panel of your own the same glass as a card. Give it its corner with `border-radius`.
 - `data-motion="none"` keeps the glass and stops its movement.
 - The glass bends a picture the script paints of the page. It knows colors, gradients, images, text and icons. It leaves out images from other sites that do not allow it (CORS), rotated content and CSS filters.
 

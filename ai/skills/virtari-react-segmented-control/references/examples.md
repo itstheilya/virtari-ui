@@ -10,6 +10,10 @@ All documentation sections importing this package (some demonstrate another pack
 - `design-guidelines/3` — {copy("Make keyboard use predictable", "کار با کیبورد را پیش‌بینی‌پذیر کنید")}; source `apps/docs/src/pages/DesignGuidelinesPage.tsx` lines 78–88.
 - `design-guidelines/4` — {copy("Compose patterns, not copies", "الگوها را ترکیب کنید، کپی نسازید")}; source `apps/docs/src/pages/DesignGuidelinesPage.tsx` lines 89–91.
 - `design-guidelines/5` — {copy("Design the complete state", "حالت کامل را طراحی کنید")}; source `apps/docs/src/pages/DesignGuidelinesPage.tsx` lines 92–101.
+- `error-page/1` — Kinds; source `apps/docs/src/pages/ErrorPagePage.tsx` lines 71–89.
+- `error-page/2` — Crash with an error boundary; source `apps/docs/src/pages/ErrorPagePage.tsx` lines 91–116.
+- `error-page/3` — Usage; source `apps/docs/src/pages/ErrorPagePage.tsx` lines 118–143.
+- `error-page/4` — Below a header; source `apps/docs/src/pages/ErrorPagePage.tsx` lines 145–149.
 - `radio-group/1` — States; source `apps/docs/src/pages/RadioGroupPage.tsx` lines 305–319.
 - `radio-group/2` — Radio Group — Vertical; source `apps/docs/src/pages/RadioGroupPage.tsx` lines 321–371.
 - `radio-group/3` — Radio Group — Horizontal; source `apps/docs/src/pages/RadioGroupPage.tsx` lines 373–436.
@@ -27,11 +31,14 @@ All documentation sections importing this package (some demonstrate another pack
 - `segmented-control/5` — Long labels; source `apps/docs/src/pages/SegmentedControlPage.tsx` lines 66–73.
 - `segmented-control/6` — Disabled; source `apps/docs/src/pages/SegmentedControlPage.tsx` lines 75–88.
 - `segmented-control/7` — Usage; source `apps/docs/src/pages/SegmentedControlPage.tsx` lines 90–101.
-- `shaders/1` — {say("All shaders", "همهٔ شیدرها")}; source `apps/docs/src/pages/ShadersPage.tsx` lines 275–306.
-- `shaders/2` — {say("Playground", "زمین بازی")}; source `apps/docs/src/pages/ShadersPage.tsx` lines 309–372.
-- `shaders/3` — {say("In real places", "در جاهای واقعی")}; source `apps/docs/src/pages/ShadersPage.tsx` lines 375–498.
-- `shaders/4` — {say("Rules of use", "قاعده‌های استفاده")}; source `apps/docs/src/pages/ShadersPage.tsx` lines 500–549.
-- `shaders/5` — {say("Usage", "استفاده")}; source `apps/docs/src/pages/ShadersPage.tsx` lines 551–578.
+- `shader-input-demos/1` — {say("Touch and drag", "لمس و کشیدن")}; source `apps/docs/src/pages/ShaderInputDemos.tsx` lines 236–249.
+- `shader-input-demos/2` — {say("Scroll", "اسکرول")}; source `apps/docs/src/pages/ShaderInputDemos.tsx` lines 251–273.
+- `shader-input-demos/3` — {say("Driven by a control", "در دست یک کنترل")}; source `apps/docs/src/pages/ShaderInputDemos.tsx` lines 275–286.
+- `shaders/1` — {say("All shaders", "همهٔ شیدرها")}; source `apps/docs/src/pages/ShadersPage.tsx` lines 301–332.
+- `shaders/2` — {say("Playground", "زمین بازی")}; source `apps/docs/src/pages/ShadersPage.tsx` lines 335–398.
+- `shaders/3` — {say("In real places", "در جاهای واقعی")}; source `apps/docs/src/pages/ShadersPage.tsx` lines 403–526.
+- `shaders/4` — {say("Rules of use", "قاعده‌های استفاده")}; source `apps/docs/src/pages/ShadersPage.tsx` lines 528–577.
+- `shaders/5` — {say("Usage", "استفاده")}; source `apps/docs/src/pages/ShadersPage.tsx` lines 579–612.
 - `theme-switch/1` — Looks; source `apps/docs/src/pages/ThemeSwitchPage.tsx` lines 47–58.
 - `theme-switch/2` — Page transitions; source `apps/docs/src/pages/ThemeSwitchPage.tsx` lines 60–71.
 - `theme-switch/3` — Sizes; source `apps/docs/src/pages/ThemeSwitchPage.tsx` lines 73–79.

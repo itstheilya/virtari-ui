@@ -69,6 +69,14 @@
     direction: rtl;
   }
 
+  /* The page still scrolls across the track; along it, the finger moves slides. */
+  .vds-carousel :where(.swiper-horizontal) {
+    touch-action: pan-y;
+  }
+  .vds-carousel :where(.swiper-vertical) {
+    touch-action: pan-x;
+  }
+
   .vds-carousel :where(.swiper-wrapper) {
     position: relative;
     z-index: 1;
@@ -78,7 +86,8 @@
     block-size: 100%;
     box-sizing: content-box;
     transition-property: transform;
-    transition-timing-function: var(--vds-spring-glide, cubic-bezier(0.22, 1, 0.36, 1));
+    /* --_ease is the same spring starting at the speed of the finger; momentum.ts sets it. */
+    transition-timing-function: var(--_ease, var(--vds-spring-glide, cubic-bezier(0.22, 1, 0.36, 1)));
     will-change: transform;
   }
 
@@ -255,6 +264,13 @@
   }
   .vds-carousel :where(.swiper-pagination-bullet[style*="--_dot"]) {
     transition: none;
+  }
+  /* A dot gives under the finger, like the buttons do. */
+  .vds-carousel :where(.swiper-pagination-bullet) {
+    transition-property: background-color, inline-size, block-size, scale;
+  }
+  .vds-carousel :where(.swiper-pagination-bullet):active {
+    scale: 0.8;
   }
   .vds-carousel :where(.swiper-pagination-bullet):hover {
     background-color: var(--carousel-bullet-bg-hover);
@@ -457,7 +473,113 @@
   }
 
   /* =========================================================================
-   * 7. Reduced motion
+   * 7. Effects that follow the finger: depth, reveal, stack, focus
+   *    effects.ts gives each slide --_p, its distance from the resting place
+   *    in slides: above 0 it has left toward the start, below 0 it is still
+   *    to come. --_step is the width of one move, --_dir is -1 in RTL.
+   *    The track still moves as a row; these rules move slides on top of it,
+   *    with transform, opacity and clip-path only.
+   * ========================================================================= */
+  .vds-carousel {
+    --_x: 1;
+    --_y: 0;
+  }
+  .vds-carousel[data-orientation="vertical"] {
+    --_x: 0;
+    --_y: 1;
+  }
+
+  .vds-carousel[data-effect] > .vds-carousel-track > .swiper > .swiper-wrapper > :where(.swiper-slide) {
+    --_in: clamp(0, var(--_p, 0), 1);
+    --_out: clamp(0, -1 * var(--_p, 0), 1);
+    --_shift: 0px;
+    --_drop: 0px;
+    --_scale: 1;
+    transform:
+      translate3d(
+        calc(var(--_shift) * var(--_x) * var(--_dir, 1)),
+        calc(var(--_shift) * var(--_y) + var(--_drop)),
+        0
+      )
+      scale(var(--_scale));
+    transition-property: transform, opacity, clip-path;
+    transition-duration: var(--_dur, 0ms);
+    transition-timing-function: var(--_ease, var(--vds-spring-glide, cubic-bezier(0.22, 1, 0.36, 1)));
+  }
+
+  /* depth: the slide that leaves stays where it is, steps back and dims, and is
+   * gone by the time the next one covers it. */
+  .vds-carousel[data-effect="depth"] > .vds-carousel-track > .swiper > .swiper-wrapper > :where(.swiper-slide) {
+    --_shift: calc(var(--_in) * var(--_step, 0px));
+    --_scale: calc(1 - (1 - var(--carousel-depth-scale)) * var(--_in));
+    opacity: calc((1 - (1 - var(--carousel-depth-opacity)) * var(--_in)) * clamp(0, (1 - var(--_in)) * 6, 1));
+  }
+
+  /* reveal: every slide moves at a part of the finger's speed, and the edge
+   * between two slides cuts both, so the next picture is uncovered like a
+   * view through a window. */
+  .vds-carousel[data-effect="reveal"] > .vds-carousel-track > .swiper > .swiper-wrapper > :where(.swiper-slide) {
+    --_keep: calc(1 - var(--carousel-reveal-shift));
+    --_shift: calc(var(--_p, 0) * var(--_step, 0px) * var(--_keep));
+    /* Cut at the far side for a slide that leaves, at the near side for one that comes. */
+    --_cut-in: calc(var(--_in) * var(--_step, 0px) * var(--_keep));
+    /* Less the space between slides, so the two meet in one edge. Below 0 it cuts nothing. */
+    --_cut-out: calc(var(--_out) * var(--_step, 0px) * var(--_keep) - var(--_gap, 0px));
+    --_ltr: calc((1 + var(--_dir, 1)) / 2);
+    --_rtl: calc((1 - var(--_dir, 1)) / 2);
+    clip-path: inset(
+      0
+      calc(var(--_cut-in) * var(--_ltr) + var(--_cut-out) * var(--_rtl))
+      0
+      calc(var(--_cut-out) * var(--_ltr) + var(--_cut-in) * var(--_rtl))
+    );
+  }
+  .vds-carousel[data-effect="reveal"][data-orientation="vertical"] > .vds-carousel-track > .swiper > .swiper-wrapper > :where(.swiper-slide) {
+    clip-path: inset(var(--_cut-out) 0 var(--_cut-in) 0);
+  }
+
+  /* stack: slides to come wait in a pile under the current one and peek out
+   * below it. The current one leaves with the finger and the pile steps up. */
+  .vds-carousel[data-effect="stack"] > .vds-carousel-track > :where(.swiper) {
+    padding-block-end: calc(var(--carousel-stack-peek) * 2);
+  }
+  .vds-carousel[data-effect="stack"] > .vds-carousel-track > .swiper > .swiper-wrapper > :where(.swiper-slide) {
+    --_deep: clamp(0, -1 * var(--_p, 0), 3);
+    --_shift: calc(min(var(--_p, 0), 0) * var(--_step, 0px));
+    --_drop: calc(var(--_deep) * var(--carousel-stack-peek));
+    --_scale: calc(1 - var(--_deep) * (1 - var(--carousel-stack-scale)));
+    transform-origin: 50% 100%;
+    z-index: var(--_z, auto);
+    opacity: calc((1 - var(--_in)) * clamp(0, 3 - var(--_deep), 1));
+  }
+
+  /* focus: the middle slide at full size, its neighbours smaller, softer and
+   * drawn in by the room the scale leaves. */
+  .vds-carousel[data-effect="focus"] > .vds-carousel-track > .swiper > .swiper-wrapper > :where(.swiper-slide) {
+    --_away: max(var(--_in), var(--_out));
+    --_shift: calc(clamp(-1, var(--_p, 0), 1) * var(--_step, 0px) * (1 - var(--carousel-focus-scale)) / 2);
+    --_scale: calc(1 - var(--_away) * (1 - var(--carousel-focus-scale)));
+    opacity: calc(1 - var(--_away) * (1 - var(--carousel-focus-opacity)));
+  }
+
+  /* Parts of a slide marked data-carousel-enter="1" to "3" trail the slide, the
+   * higher numbers further, and arrive one after the other. Works in every
+   * effect that moves a row. */
+  .vds-carousel :where(.swiper-slide) :where([data-carousel-enter]) {
+    --_n: 1;
+    --_lag: calc(var(--_p, 0) * -1 * var(--_n) * var(--carousel-enter-shift));
+    transform: translate3d(calc(var(--_lag) * var(--_x) * var(--_dir, 1)), calc(var(--_lag) * var(--_y)), 0);
+    opacity: calc(1 - min(1, max(var(--_p, 0), -1 * var(--_p, 0)) * (1 + var(--_n) / 2)));
+    transition-property: transform, opacity;
+    transition-duration: var(--_dur, 0ms);
+    transition-delay: calc(var(--_dur, 0ms) * 0.08 * var(--_n));
+    transition-timing-function: var(--_ease, var(--vds-spring-glide, cubic-bezier(0.22, 1, 0.36, 1)));
+  }
+  .vds-carousel :where(.swiper-slide) :where([data-carousel-enter="2"]) { --_n: 2; }
+  .vds-carousel :where(.swiper-slide) :where([data-carousel-enter="3"]) { --_n: 3; }
+
+  /* =========================================================================
+   * 8. Reduced motion
    * ========================================================================= */
   @media (prefers-reduced-motion: reduce) {
     .vds-carousel :where(.swiper-wrapper),

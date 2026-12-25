@@ -23,6 +23,8 @@ export interface Frame {
   strength: number;
   /** Place from 0 to 1, then how strong it is. */
   pointer: readonly [number, number, number];
+  /** The uniforms of the shader's inputs, from `inputUniforms`. */
+  inputs?: Record<string, number | number[]>;
   params: readonly [number, number, number, number];
 }
 
@@ -150,6 +152,7 @@ function create(): { painter: Painter; release: () => void } | null {
     set(main, "u_strength", frame.strength);
     set(main, "u_pointer", ...frame.pointer);
     set(main, "u_param", ...frame.params);
+    for (const [name, value] of Object.entries(frame.inputs ?? {})) set(main, name, ...(typeof value === "number" ? [value] : value));
     set(main, "u_ground", ...palette.ground);
     palette.colors.forEach((color, index) => set(main, `u_c${index + 1}`, ...color));
     context.drawArrays(context.TRIANGLES, 0, 3);

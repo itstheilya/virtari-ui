@@ -1,3 +1,5 @@
+import { View } from "react-native";
+import { tonalSurfaces, type GlassLayerProps, type GlassLensProps, type SurfaceMode } from "@virtari-packages/native-core";
 import { Dimensions, StyleSheet, Text } from "react-native";
 import { act, fireEvent, render, screen } from "@virtari-packages/native-test";
 import { BottomNav, BottomNavFab, BottomNavItem, type BottomNavProps } from "../src";
@@ -83,4 +85,35 @@ test("it is a bar on a phone, a rail from 600 points wide and a low bar in a low
   expect(shape("auto")).toMatchObject({ bottom: 0, end: 0 });
   expect(direction()).toBe("row");
   await resize(before.width, before.height);
+});
+
+/* A stand-in for the liquid glass mode: glass controls, a lens, and a navigation material that is not solid. */
+const lensMode: SurfaceMode = {
+  name: "liquid-glass",
+  glassControls: true,
+  material: ({ style }: GlassLayerProps) => <View testID="glass" style={style} />,
+  lens: ({ style }: GlassLensProps) => <View testID="lens" style={style} />,
+  table: (scheme, neutral) => { const table = tonalSurfaces(scheme, neutral); return { ...table, navigation: { ...table.navigation, kind: "liquid" } }; },
+};
+const liquid = { motion: "full", surfaceStyle: lensMode } as const;
+const count = (id: string) => screen.queryAllByTestId(id, { includeHiddenElements: true }).length;
+
+test.each(["material", "floating"] as const)("in a mode with a lens the %s mark is a pill as wide as its item, with a lens above the items", async (variant) => {
+  await render(<Example variant={variant} />, liquid);
+  expect(count("lens")).toBe(1);
+});
+
+test.each(["underline", "ios"] as const)("%s has no lens in that mode", async (variant) => {
+  await render(<Example variant={variant} />, liquid);
+  expect(count("lens")).toBe(0);
+});
+
+test("other modes, reduced motion and a rail in right-to-left: no lens without the mode or with motion off, one in the rail", async () => {
+  for (const provider of [undefined, { motion: "full" } as const, { motion: "reduced", surfaceStyle: lensMode } as const]) {
+    const view = await render(<Example />, provider);
+    expect(count("lens")).toBe(0);
+    await view.unmount();
+  }
+  await render(<Example layout="rail" />, { ...liquid, dir: "rtl" });
+  expect(count("lens")).toBe(1);
 });

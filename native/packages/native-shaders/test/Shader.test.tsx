@@ -1,14 +1,17 @@
 /** @jest-environment react-native-skia/jestEnv.js */
 import { act, fireEvent, render, screen } from "@virtari-packages/native-test";
 import { ThemeScope } from "@virtari-packages/native-core";
-import { AppState, PixelRatio, Text } from "react-native";
+import { AppState, PixelRatio, Text, View } from "react-native";
 import { makeMutable } from "react-native-reanimated";
-import { SHADER_LIMITS, Shader, canvasPlan, mesh, type ShaderDefinition, type ShaderProps } from "../src";
+import { SHADER_LIMITS, Shader, canvasPlan, mesh, useShaderTouch, type ShaderDefinition, type ShaderProps, type ShaderTouch } from "../src";
 
 /* The frame loop of Reanimated, held so a test can see whether it runs and send it frames. */
 const mockFrame = { isActive: false, callbackId: 1, step: (_info: { timestamp: number }) => {}, setActive: (active: boolean) => { mockFrame.isActive = active; } };
+/* Where the box is in the window. Reanimated cannot measure under Jest. The window is 750 by 1334 points. */
+const mockBox: { at: { pageX: number; pageY: number; width: number; height: number } | null } = { at: null };
 jest.mock("react-native-reanimated", () => ({
   ...jest.requireActual("react-native-reanimated"),
+  measure: () => mockBox.at && { ...mockBox.at, x: 0, y: 0 },
   useFrameCallback: (step: (info: { timestamp: number }) => void) => { mockFrame.step = step; return mockFrame; },
 }));
 jest.mock("react-native-worklets", () => ({
@@ -37,10 +40,13 @@ async function show(props: Partial<ShaderProps> = {}, provider?: Parameters<type
 }
 
 const dots: ShaderDefinition = { ...mesh, name: "dots", kind: "detail", resolution: undefined };
-const follower: ShaderDefinition = { ...mesh, name: "follower", pointer: true };
+const follower: ShaderDefinition = { ...mesh, name: "follower", input: ["pointer", "trail", "taps"] };
+const scroller: ShaderDefinition = { ...mesh, name: "scroller", input: ["scroll"] };
+const WINDOW = 1334;
 
 beforeEach(() => {
   mockFrame.isActive = false;
+  mockBox.at = { pageX: 0, pageY: 0, width: 300, height: 200 };
   jest.spyOn(PixelRatio, "get").mockReturnValue(3);
 });
 afterEach(() => jest.restoreAllMocks());
@@ -207,7 +213,7 @@ test("gives way when frames keep coming late: smaller first, then still", async 
   expect(mockFrame.isActive).toBe(false);
 });
 
-test("a function for params is called on each frame, on the UI thread", async () => {
+test("a function for params is called again on each frame while the image moves, on the UI thread", async () => {
   const warp = makeMutable(0.2);
   await show({ params: () => { "worklet"; return { warp: warp.value }; } });
   expect(uniforms().u_param[0]).toBeCloseTo(0.2);
@@ -217,27 +223,208 @@ test("a function for params is called on each frame, on the UI thread", async ()
 });
 
 test("follows the finger in a shader that reads the pointer, mirrored in right-to-left, and comes to rest", async () => {
-  await show({ shader: follower, interactive: true, motion: "still", testID: "box" }, { dir: "rtl" });
+  await show({ shader: follower, motion: "still", testID: "box" }, { dir: "rtl" });
   const box = screen.getByTestId("box");
   expect(mockFrame.isActive).toBe(false);
-  await fireEvent(box, "touchMove", { nativeEvent: { pageX: 75, pageY: 150 } });
+  expect(uniforms()).toMatchObject({ u_pointer: [0.5, 0.5, 0], u_velocity: [0, 0], u_hold: 0, u_tap1: [0.5, 0.5, -1], u_trail6: [0.5, 0.5, 0] });
+  await fireEvent(box, "touchStart", { nativeEvent: { pageX: 75, pageY: 150 } });
   expect(mockFrame.isActive).toBe(true);
-  await frames(1000, 240);
-  const [x, y, strength] = uniforms().u_pointer;
-  expect(x).toBeCloseTo(0.75, 1);
-  expect(y).toBeCloseTo(0.75, 1);
-  expect(strength).toBeCloseTo(1, 1);
-  // Arrived, and nothing else moves: the frames stop.
+  await frames(1000, 6);
+  // The press is a tap at that place, and the hold spring is on its way.
+  expect(uniforms().u_tap1.slice(0, 2)).toEqual([0.75, 0.75]);
+  expect(uniforms().u_tap1[2]).toBeGreaterThan(0);
+  expect(uniforms().u_hold).toBeGreaterThan(0.1);
+  await fireEvent(box, "touchMove", { nativeEvent: { pageX: 150, pageY: 100 } });
+  await frames(2000, 4);
+  // Towards the reading side, which is the other way on the screen.
+  expect(uniforms().u_velocity[0]).toBeLessThan(-0.05);
+  await frames(2100, 300);
+  const [x, y, there] = uniforms().u_pointer;
+  expect(x).toBeCloseTo(0.5, 2);
+  expect(y).toBeCloseTo(0.5, 2);
+  expect(there).toBeCloseTo(1, 2);
+  expect(uniforms().u_hold).toBeCloseTo(1, 2);
+  expect(uniforms().u_trail6[0]).toBeCloseTo(0.5, 1);
+  // Arrived, the tap has ended, and nothing else moves: the frames stop.
+  expect(uniforms().u_tap1[2]).toBe(-1);
   expect(mockFrame.isActive).toBe(false);
   await fireEvent(box, "touchEnd", { nativeEvent: {} });
-  await frames(9000, 240);
+  expect(mockFrame.isActive).toBe(true);
+  await frames(9000, 300);
+  expect(uniforms().u_pointer[2]).toBeCloseTo(0, 1);
+  expect(uniforms().u_hold).toBeCloseTo(0, 2);
+  expect(mockFrame.isActive).toBe(false);
+});
+
+test("follows at sixty frames a second while it reacts, and a touch the scroll view takes over ends like a lifted finger", async () => {
+  await show({ shader: follower, motion: "still", testID: "box" });
+  const box = screen.getByTestId("box");
+  await fireEvent(box, "touchStart", { nativeEvent: { pageX: 30, pageY: 20 } });
+  await frames(1000, 2);
+  const first = uniforms().u_tap1[2];
+  await frames(1000 + 2000 / 60, 1);
+  // Every display frame is used, not every second one.
+  expect(uniforms().u_tap1[2] - first).toBeCloseTo(1 / 60, 3);
+  await fireEvent(box, "touchCancel", { nativeEvent: {} });
+  await frames(3000, 300);
   expect(uniforms().u_pointer[2]).toBeCloseTo(0, 1);
   expect(mockFrame.isActive).toBe(false);
 });
 
-test("interactive does nothing in a shader without a pointer", async () => {
-  await show({ interactive: true, testID: "box" });
-  expect(screen.getByTestId("box").props.onTouchMove).toBeUndefined();
+test("never claims a touch, and keeps the handlers the application passed", async () => {
+  const seen = jest.fn();
+  await show({ shader: follower, motion: "still", testID: "box", onTouchStart: seen });
+  const box = screen.getByTestId("box");
+  for (const name of ["onStartShouldSetResponder", "onMoveShouldSetResponder", "onStartShouldSetResponderCapture", "onMoveShouldSetResponderCapture", "onResponderGrant"]) expect(box.props[name]).toBeUndefined();
+  await fireEvent(box, "touchStart", { nativeEvent: { pageX: 30, pageY: 20 } });
+  expect(seen).toHaveBeenCalledTimes(1);
+  expect(mockFrame.isActive).toBe(true);
+});
+
+test("a mouse moves the pointer without a press, and stays after the button is lifted", async () => {
+  await show({ shader: follower, motion: "still", testID: "box" });
+  const box = screen.getByTestId("box");
+  await fireEvent(box, "pointerMove", { nativeEvent: { pointerType: "mouse", pageX: 150, pageY: 100 } });
+  await fireEvent(box, "pointerDown", { nativeEvent: { pointerType: "mouse", pageX: 150, pageY: 100 } });
+  await fireEvent(box, "pointerUp", { nativeEvent: { pointerType: "mouse" } });
+  await frames(1000, 120);
+  expect(uniforms().u_pointer[2]).toBeCloseTo(1, 1);
+  expect(uniforms().u_tap1.slice(0, 2)).toEqual([0.5, 0.5]);
+  // A finger is reported as a touch, so its pointer events are left out.
+  await fireEvent(box, "pointerLeave", { nativeEvent: { pointerType: "touch" } });
+  await frames(4000, 60);
+  expect(uniforms().u_pointer[2]).toBeCloseTo(1, 1);
+  await fireEvent(box, "pointerLeave", { nativeEvent: { pointerType: "mouse" } });
+  await frames(6000, 240);
+  expect(uniforms().u_pointer[2]).toBeCloseTo(0, 1);
+});
+
+test.each<[string, Partial<ShaderProps>, Parameters<typeof render>[1]]>([
+  ["a shader without input", { shader: mesh }, {}],
+  ["interactive off", { interactive: false }, {}],
+  ["reduced motion", {}, { motion: "reduced" }],
+  ["paused", { paused: true }, {}],
+])("takes no touches with %s, and shows the image at rest", async (_name, props, provider) => {
+  await show({ shader: follower, motion: "still", testID: "box", ...props }, provider);
+  expect(screen.getByTestId("box", { includeHiddenElements: true }).props.onTouchStart).toBeUndefined();
+  expect(uniforms().u_pointer).toEqual([0.5, 0.5, 0]);
+  expect(mockFrame.isActive).toBe(false);
+});
+
+test("a filled shader follows the touches of its parent through useShaderTouch, and a gesture can feed the same source", async () => {
+  let source!: ShaderTouch;
+  function Panel() {
+    source = useShaderTouch();
+    return <View testID="panel" {...source.handlers}><Shader shader={follower} fill touch={source} motion="still" /></View>;
+  }
+  await render(<Panel />, { motion: "full" });
+  await act(async () => art().props.onLayout({ nativeEvent: { layout: { x: 0, y: 0, width: 300, height: 200 } } }));
+  mockBox.at = { pageX: 20, pageY: 40, width: 300, height: 200 };
+  await fireEvent(screen.getByTestId("panel"), "touchStart", { nativeEvent: { pageX: 20 + 60, pageY: 40 + 50 } });
+  await frames(1000, 200);
+  expect(uniforms().u_pointer[0]).toBeCloseTo(0.2, 2);
+  expect(uniforms().u_pointer[1]).toBeCloseTo(0.25, 2);
+  await fireEvent(screen.getByTestId("panel"), "touchEnd", { nativeEvent: {} });
+  await frames(5000, 300);
+  expect(mockFrame.isActive).toBe(false);
+  // What a pan gesture of the application calls from its worklets, with places in the window.
+  await act(async () => { source.press(320, 240); source.move(170, 140); });
+  await frames(9000, 200);
+  expect(uniforms().u_pointer[0]).toBeCloseTo(0.5, 2);
+  expect(uniforms().u_tap2.slice(0, 2)).toEqual([1, 1]);
+  await act(async () => source.release());
+  await frames(14000, 300);
+  expect(uniforms().u_pointer[2]).toBeCloseTo(0, 1);
+  expect(mockFrame.isActive).toBe(false);
+});
+
+test("reads the scroll from its own place in the window: how far through, and how fast", async () => {
+  mockBox.at = { pageX: 0, pageY: WINDOW, width: 300, height: 200 };
+  await show({ shader: scroller, motion: "still" });
+  // It looks at once, and then a few times a second.
+  expect(mockFrame.isActive).toBe(true);
+  await frames(1000, 2);
+  // Just below the window: nothing of it has passed.
+  expect(uniforms().u_scroll).toEqual([0, 0]);
+  expect(mockFrame.isActive).toBe(false);
+  // Twenty points on each frame, which is 1200 a second: half of full speed.
+  let top = WINDOW;
+  await act(async () => {
+    mockFrame.setActive(true);
+    for (let index = 0; index < 30; index++) { top -= 20; mockBox.at = { pageX: 0, pageY: top, width: 300, height: 200 }; mockFrame.step({ timestamp: 2000 + index * (1000 / 60) }); }
+  });
+  expect(uniforms().u_scroll[0]).toBeGreaterThan(0.3);
+  expect(uniforms().u_scroll[0]).toBeLessThan(600 / (WINDOW + 200));
+  expect(uniforms().u_scroll[1]).toBeCloseTo(0.5, 1);
+  // The scroll stops: the place arrives, the speed falls back to rest and the frames end.
+  await frames(2500, 300);
+  expect(uniforms().u_scroll[0]).toBeCloseTo(600 / (WINDOW + 200), 2);
+  expect(uniforms().u_scroll[1]).toBeCloseTo(0, 2);
+  expect(mockFrame.isActive).toBe(false);
+});
+
+test("with a scroll offset it follows that on the UI thread and measures only at rest", async () => {
+  const offset = makeMutable(0);
+  mockBox.at = { pageX: 0, pageY: 800, width: 300, height: 200 };
+  await show({ shader: scroller, motion: "still", scroll: offset });
+  await frames(1000, 2);
+  expect(uniforms().u_scroll[0]).toBeCloseTo((WINDOW - 800) / (WINDOW + 200), 3);
+  expect(mockFrame.isActive).toBe(false);
+  // The measured place is old while the list is dragged. The offset alone moves the image.
+  await act(async () => { offset.value = 300; });
+  expect(mockFrame.isActive).toBe(true);
+  await frames(2000, 12);
+  expect(uniforms().u_scroll[0]).toBeGreaterThan(0.45);
+  expect(uniforms().u_scroll[1]).toBeGreaterThan(0.02);
+  mockBox.at = { pageX: 0, pageY: 500, width: 300, height: 200 };
+  await frames(2200, 300);
+  expect(uniforms().u_scroll[0]).toBeCloseTo((WINDOW - 500) / (WINDOW + 200), 2);
+  expect(mockFrame.isActive).toBe(false);
+});
+
+test("stops drawing outside the window and goes on when it comes back", async () => {
+  jest.useFakeTimers();
+  try {
+    mockBox.at = { pageX: 0, pageY: WINDOW + 400, width: 300, height: 200 };
+    await show();
+    await frames(1000, 31);
+    expect(uniforms().u_time).toBe(mesh.still);
+    expect(mockFrame.isActive).toBe(false);
+    // Asleep, it looks again a few times a second.
+    await act(async () => { jest.advanceTimersByTime(260); });
+    expect(mockFrame.isActive).toBe(true);
+    await frames(2000, 2);
+    expect(mockFrame.isActive).toBe(false);
+    mockBox.at = { pageX: 0, pageY: 300, width: 300, height: 200 };
+    await act(async () => { jest.advanceTimersByTime(260); });
+    await frames(3000, 61);
+    expect(uniforms().u_time).toBeCloseTo(mesh.still + 1, 1);
+    expect(mockFrame.isActive).toBe(true);
+    // Beside the window counts too, as a page of a pager.
+    mockBox.at = { pageX: 900, pageY: 300, width: 300, height: 200 };
+    await frames(5000, 31);
+    expect(mockFrame.isActive).toBe(false);
+  } finally { jest.useRealTimers(); }
+});
+
+test("a still shader never looks where it is", async () => {
+  jest.useFakeTimers();
+  try {
+    await show({ motion: "still" });
+    await act(async () => { jest.advanceTimersByTime(2000); });
+    expect(mockFrame.isActive).toBe(false);
+  } finally { jest.useRealTimers(); }
+});
+
+test("a control drives the numbers through a worklet while the image is still and no frame runs", async () => {
+  const x = makeMutable(0.2);
+  await show({ motion: "still", params: () => { "worklet"; return { warp: x.value }; } });
+  expect(mockFrame.isActive).toBe(false);
+  await act(async () => { x.value = 0.7; });
+  expect(uniforms().u_param[0]).toBeCloseTo(0.7);
+  await act(async () => { x.value = 4; });
+  expect(uniforms().u_param[0]).toBe(1);
+  expect(mockFrame.isActive).toBe(false);
 });
 
 test("grain is one separate layer at the density of the screen, and can be turned off", async () => {

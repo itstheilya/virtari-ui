@@ -1,0 +1,238 @@
+@import "./ErrorPage.tokens.css";
+
+@layer design-system.components {
+  /* The page is a column of three: free space, the message, the footer. The free
+     space and the footer share what is left equally, so the message is in the
+     exact middle and stays there while the footer opens, until there is no room. */
+  .vds-error-page {
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    inline-size: 100%;
+    min-inline-size: 0;
+    padding-block: var(--error-page-padding-block);
+    padding-inline: var(--error-page-padding-inline);
+    text-align: center;
+    container: vds-error-page / inline-size;
+  }
+
+  .vds-error-page::before {
+    content: "";
+    flex: 1 0 0;
+  }
+
+  /* --error-page-offset is what stands above or below the page, such as a sticky
+     header. The application sets it on a parent; it is 0 when nobody does. */
+  .vds-error-page[data-fill="screen"] {
+    min-block-size: calc(100vh - var(--error-page-offset, 0px));
+    min-block-size: calc(100svh - var(--error-page-offset, 0px));
+    padding-block:
+      max(var(--error-page-padding-block), env(safe-area-inset-top, 0px))
+      max(var(--error-page-padding-block), env(safe-area-inset-bottom, 0px));
+    padding-inline: max(var(--error-page-padding-inline), env(safe-area-inset-left, 0px), env(safe-area-inset-right, 0px));
+  }
+
+  /* Fills a parent with a height, grows in a flex column, and is never a thin strip. */
+  .vds-error-page[data-fill="region"] {
+    flex: 1 0 auto;
+    align-self: stretch;
+    block-size: 100%;
+    min-block-size: var(--error-page-region-height);
+  }
+
+  .vds-error-page-body {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    flex: none;
+    gap: var(--error-page-text-gap);
+    inline-size: 100%;
+  }
+
+  .vds-error-page-footer {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-end;
+    flex: 1 0 0;
+    inline-size: 100%;
+  }
+  /* A box, not padding: padding would count as size of its own and push the message up. */
+  .vds-error-page-footer:not(:empty)::before {
+    content: "";
+    flex: none;
+    block-size: var(--error-page-footer-gap);
+  }
+
+  /* ── Picture ── */
+  .vds-error-page-media {
+    display: flex;
+    justify-content: center;
+    max-inline-size: 100%;
+    margin-block-end: calc(var(--error-page-media-gap) - var(--error-page-text-gap));
+    color: var(--error-page-icon-color);
+  }
+  .vds-error-page-media > :where(svg, img) {
+    inline-size: var(--error-page-icon-size);
+    block-size: auto;
+    max-inline-size: 100%;
+  }
+  .vds-error-page-media > .vds-error-page-art { inline-size: var(--error-page-art-width); }
+
+  /* ── Words ── */
+  .vds-error-page-code,
+  .vds-error-page-title,
+  .vds-error-page-description {
+    margin: 0;
+    max-inline-size: min(var(--error-page-text-width), 100%);
+    overflow-wrap: break-word;
+  }
+  .vds-error-page-code {
+    font-size: var(--error-page-code-size);
+    font-weight: var(--vds-font-weight-medium, 500);
+    font-variant-numeric: tabular-nums;
+    line-height: var(--vds-leading-normal, 1.5);
+    color: var(--error-page-text-color);
+  }
+  .vds-error-page-title {
+    max-inline-size: min(var(--error-page-details-width), 100%);
+    font-size: var(--error-page-title-size);
+    font-weight: var(--vds-font-weight-semibold, 600);
+    line-height: var(--vds-leading-tight, 1.25);
+    color: var(--error-page-title-color);
+    text-wrap: balance;
+  }
+  /* Focus lands here from a script, so that the page is read out. It is not a control, and a ring would say it is one. */
+  .vds-error-page-title:focus { outline: none; }
+  .vds-error-page-description {
+    font-size: var(--error-page-text-size);
+    line-height: var(--vds-leading-relaxed, 1.625);
+    color: var(--error-page-text-color);
+    text-wrap: pretty;
+  }
+
+  /* ── Actions ── */
+  .vds-error-page-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: var(--error-page-button-gap);
+    max-inline-size: 100%;
+    margin-block-start: calc(var(--error-page-actions-gap) - var(--error-page-text-gap));
+  }
+
+  /* On a phone the buttons are as wide as the words, one above the other. */
+  @container vds-error-page (max-width: 30rem) {
+    .vds-error-page-title { font-size: var(--vds-text-2xl, 1.5rem); }
+    .vds-error-page-media > .vds-error-page-art { inline-size: min(var(--error-page-art-width), 15rem); }
+    .vds-error-page-actions {
+      flex-direction: column;
+      align-items: stretch;
+      inline-size: min(20rem, 100%);
+    }
+  }
+
+  /* ── Details ── */
+  .vds-error-page-details {
+    inline-size: min(var(--error-page-details-width), 100%);
+    font-size: var(--error-page-code-size);
+    color: var(--error-page-text-color);
+  }
+  .vds-error-page-summary {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--vds-gap-icon-compact, 0.25rem);
+    inline-size: fit-content;
+    min-block-size: var(--vds-size-xl, 2.75rem);
+    margin-inline: auto;
+    padding-inline: var(--vds-space-3, 0.75rem);
+    border-radius: var(--vds-radius-button, 0.5rem);
+    list-style: none;
+    cursor: pointer;
+    transition: color var(--vds-duration-fast, 150ms) var(--vds-ease-out, ease-out);
+  }
+  .vds-error-page-summary::-webkit-details-marker { display: none; }
+  .vds-error-page-summary:hover { color: var(--error-page-title-color); }
+  .vds-error-page-chevron {
+    flex: none;
+    inline-size: 1rem;
+    block-size: 1rem;
+    transition: rotate var(--vds-spring-quick-duration, 190ms) var(--vds-spring-quick, ease-out);
+  }
+  .vds-error-page-summary:dir(rtl) .vds-error-page-chevron { rotate: 180deg; }
+  .vds-error-page-details[open] > .vds-error-page-summary .vds-error-page-chevron { rotate: 90deg; }
+  .vds-error-page-details-content {
+    min-inline-size: 0;
+    padding-block-start: var(--vds-space-2, 0.5rem);
+    text-align: start;
+  }
+
+  /* ── The window ── */
+  .vds-error-page-art { display: block; overflow: visible; }
+  .vds-error-page-art:dir(rtl) { scale: -1 1; }
+  .vds-error-page-art-window {
+    rx: var(--error-page-art-radius);
+    fill: var(--error-page-art-window);
+    stroke: var(--error-page-art-outline);
+    stroke-width: 1.5;
+  }
+  .vds-error-page-art-edge { fill: none; stroke: var(--error-page-art-outline); stroke-width: 1.5; stroke-linejoin: round; stroke-linecap: round; }
+  .vds-error-page-art-line { fill: var(--error-page-art-line); }
+  .vds-error-page-art-primary { fill: var(--error-page-art-primary); }
+  .vds-error-page-art-danger { fill: var(--error-page-art-danger); }
+  .vds-error-page-art-gap { fill: none; stroke: var(--error-page-art-outline); stroke-width: 1.5; stroke-dasharray: 4 4; }
+  .vds-error-page-art-cable { fill: none; stroke: var(--error-page-art-outline); stroke-width: 3; }
+  .vds-error-page-art-pin { fill: none; stroke: var(--error-page-art-primary); stroke-width: 3; stroke-linecap: round; }
+  .vds-error-page-art-shackle { fill: none; stroke: var(--error-page-art-primary); stroke-width: 6; }
+  .vds-error-page-art-keyhole { stroke: var(--error-page-art-ink); stroke-width: 5; stroke-linecap: round; }
+  .vds-error-page-art-tape { fill: var(--error-page-art-tape); }
+  .vds-error-page-art-stripe { fill: var(--error-page-art-stripe); }
+
+  /* ── Entrance ── once: the window is whole, then what went wrong happens. */
+  .vds-error-page-media { animation: vds-error-page-fade var(--vds-duration-normal, 200ms) var(--vds-ease-out, ease-out) backwards; }
+  .vds-error-page-art-piece {
+    animation: vds-error-page-piece var(--vds-spring-gel-duration, 600ms) var(--vds-spring-gel, ease-out) 150ms backwards;
+  }
+  .vds-error-page-art-piece[data-piece="start"] { --_error-page-from: 8px 0; }
+  .vds-error-page-art-piece[data-piece="end"] { --_error-page-from: -8px -4px; }
+  .vds-error-page-art[data-kind="crash"] .vds-error-page-art-piece[data-piece="start"] { --_error-page-turn: 5deg; }
+  .vds-error-page-art[data-kind="crash"] .vds-error-page-art-piece[data-piece="end"] { --_error-page-turn: -7deg; }
+  .vds-error-page-art[data-kind="offline"] .vds-error-page-art-piece[data-piece="end"] { --_error-page-from: -14px 0; }
+  .vds-error-page-art-piece[data-piece="shard"] { --_error-page-from: 0 14px; }
+  .vds-error-page-art-piece[data-piece="tile"] { --_error-page-from: -86px -30px; --_error-page-turn: -16deg; }
+  .vds-error-page-art-piece[data-piece="shackle"] { --_error-page-from: 0 -10px; }
+  .vds-error-page-art-piece[data-piece="tape"] { --_error-page-from: 0 -12px; --_error-page-turn: 8deg; }
+  .vds-error-page-art-piece { transform-box: fill-box; transform-origin: center; }
+
+  @keyframes vds-error-page-piece {
+    from { translate: var(--_error-page-from, 0 0); rotate: var(--_error-page-turn, 0deg); }
+  }
+  @keyframes vds-error-page-fade {
+    from { opacity: 0; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .vds-error-page .vds-error-page-media,
+    .vds-error-page-art .vds-error-page-art-piece {
+      animation: none;
+    }
+    .vds-error-page-chevron { transition: none; }
+  }
+
+  @media (forced-colors: active) {
+    .vds-error-page-art {
+      --error-page-art-window: Canvas;
+      --error-page-art-outline: CanvasText;
+      --error-page-art-line: GrayText;
+      --error-page-art-primary: CanvasText;
+      --error-page-art-danger: CanvasText;
+      --error-page-art-ink: Canvas;
+      --error-page-art-tape: Canvas;
+      --error-page-art-stripe: CanvasText;
+    }
+    .vds-error-page-art { forced-color-adjust: none; }
+  }
+}

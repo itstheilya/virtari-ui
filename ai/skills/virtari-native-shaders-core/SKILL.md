@@ -19,8 +19,9 @@ React Native package of Virtari Native (snapshot 0.1.0). It has no web twin; the
 
 - Apps rarely import this package. native-shaders re-exports everything in it, the shaders included.
 - A shader is one ShaderDefinition: its source, its kind (field or detail), its numbers and its best still frame. toSksl turns it into the source Skia compiles.
+- A shader lists what it reacts to in input: pointer, trail, taps or scroll. toSksl declares only those uniforms, and Skia needs a value for each one it declares. input.ts holds the state and its springs as worklets: createInput, pressInput, moveInput, releaseInput, scrollInput and placeInput feed it, stepInput moves it on by one frame and says whether anything still moves, and inputUniforms returns the uniforms for a list of inputs. native-shaders runs them on the UI thread.
 - createPalette makes a named palette on a ground color in OKLab, and paletteFrom spreads one to four colors of your own. SHADER_PALETTES lists the names.
-- SHADER_LIMITS holds the frame rate, the density of detail shaders and the pixel budget. densityFor lowers the density of a box that is larger than the budget.
+- SHADER_LIMITS holds the frame rate, the faster one while a shader follows a finger or a scroll, the density of detail shaders and the pixel budget. densityFor lowers the density of a box that is larger than the budget.
 
 ## Known limits and mistakes to avoid
 

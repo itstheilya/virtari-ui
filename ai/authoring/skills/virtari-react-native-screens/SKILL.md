@@ -74,7 +74,7 @@ The gap inside a group is always smaller than the gap between groups. Use `gap` 
 
 ## States every screen needs
 
-Loading (a spinner or skeleton in place of content, the button's `loading` for a submit), empty (a short explanation and one action), error (text plus an icon, announced to assistive technology), and offline or retry where data is fetched. Build them before calling the screen done.
+Loading (a spinner or skeleton in place of content, the button's `loading` for a submit), empty (a short explanation and one action), error (text plus an icon, announced to assistive technology), and offline or retry where data is fetched. When the error takes the place of the whole screen (a crash, not found, no access, offline), render `ErrorPage` instead of the skeleton above: it fills the window, centers the message, scrolls and adds the safe area itself. Wrap the app in one `ErrorBoundary` inside `VirtariProvider`, and each navigator screen in one with `<ErrorPage fill="region">`. Build them before calling the screen done.
 
 ## Before reporting
 

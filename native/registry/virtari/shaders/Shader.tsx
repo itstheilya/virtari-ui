@@ -1,17 +1,18 @@
 import { controlText, directionProps, useDirection, useEnvironment, useReducedMotion, useTheme } from "../../lib/core";
 import {
-  SHADER_LIMITS, grainTile, paramsOf, strengthOf, toSksl,
-  type ShaderDefinition, type ShaderStrength,
+  SHADER_LIMITS, createInput, grainTile, inputUniforms, moveInput, paramsOf, placeInput, pressInput, releaseInput, scrollInput, stepInput, strengthOf, toSksl,
+  type ShaderDefinition, type ShaderInputKind, type ShaderStrength,
 } from "../../lib/shaders-core";
-import { mergeRefs, withAlpha, type ViewRef } from "../../lib/utils";
+import { withAlpha, type ViewRef } from "../../lib/utils";
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState, type ReactNode, type Ref } from "react";
-import { AppState, PixelRatio, Platform, StyleSheet, View, type GestureResponderEvent, type PointerEvent, type ViewProps, type ViewStyle } from "react-native";
-import { useDerivedValue, useFrameCallback, useSharedValue, type FrameInfo } from "react-native-reanimated";
+import { AppState, PixelRatio, Platform, StyleSheet, View, useWindowDimensions, type PointerEvent, type ViewProps, type ViewStyle } from "react-native";
+import { measure, useAnimatedReaction, useAnimatedRef, useDerivedValue, useFrameCallback, useSharedValue, type FrameInfo, type SharedValue } from "react-native-reanimated";
 import {
   AlphaType, Canvas, ColorType, Fill, FilterMode, Group, ImageShader, LinearGradient, MipmapMode, Shader as Effect, Skia, vec,
   type SkImage, type SkRuntimeEffect,
 } from "react-native-skia";
 import { scheduleOnRN } from "react-native-worklets";
+import { useShaderTouch, type ShaderTouch } from "./touch";
 import { SHADER, canvasPlan, labToColor, readPalette, type ShaderPaletteInput } from "./Shader.tokens";
 
 type ShaderParams<P extends string> = Partial<Record<P, number>>;
@@ -41,17 +42,33 @@ export interface ShaderProps<P extends string = string> extends Omit<ViewProps, 
   seed?: number;
   /** Fine film grain, 0 to 1. Each shader has its own default. */
   grain?: number;
-  /** The numbers of this shader. Pass a worklet to change them on every frame without a render. */
+  /**
+   * The numbers of this shader. Pass a worklet to drive them from shared values without a render:
+   * it runs again whenever one of them changes, also in a still image.
+   */
   params?: ShaderParams<P> | (() => ShaderParams<P>);
   /** Melts an edge into the surface behind. */
   fade?: Fade;
-  /** Follow the finger or pointer, in shaders that support it. Needs content inside: a `fill` shader takes no touches. */
+  /**
+   * React to the finger, the pointer and scrolling, in shaders that list them in `input`.
+   * On by default for those. Reduced motion turns it off.
+   */
   interactive?: boolean;
+  /**
+   * Where the touches come from, made with `useShaderTouch`. Needed with `fill`, which takes no touches itself:
+   * put `touch.handlers` on the parent, or feed it from a gesture. Without it a wrapping shader reads its own touches.
+   */
+  touch?: ShaderTouch;
+  /**
+   * The vertical offset of the scroll view around it, for shaders that read the scroll.
+   * Without it the shader measures its own place, which can lag while a list is dragged.
+   */
+  scroll?: SharedValue<number>;
   /** Lie behind the other children of a parent, such as a Card, instead of wrapping content. Put it first. */
   fill?: boolean;
   /** Holds the animation at this second. For pictures and tests. */
   time?: number;
-  /** Stops the movement. Set it while the shader is scrolled out of view or covered, which it cannot find out itself. */
+  /** Stops it. It stops by itself outside the window; set this while it is covered, such as on a screen under another one. */
   paused?: boolean;
   /** The theme color of the surface behind, when that is neither the canvas nor, with `fill`, a panel. */
   ground?: string;
@@ -59,10 +76,28 @@ export interface ShaderProps<P extends string = string> extends Omit<ViewProps, 
   ref?: Ref<ViewRef>;
 }
 
-/** Milliseconds a frame must be apart from the one before. The display's own rhythm decides the rest. */
-const FRAME = 1000 / SHADER_LIMITS.fps - 4;
+/** Milliseconds a frame must be apart from the one before, and while it follows a finger or a scroll. The display's own rhythm decides the rest. */
+const FRAME = 1000 / SHADER_LIMITS.fps - 4, LIVE_FRAME = 1000 / SHADER_LIMITS.liveFps - 4;
 const REST: Three = [0.5, 0.5, 0];
-const SETTLED = 0.002;
+const ZERO: Four = [0, 0, 0, 0];
+const NONE: readonly ShaderInputKind[] = [];
+
+/** Where the box is in the window, as far as the UI thread knows. */
+interface Spot {
+  /** Inside the window, or near enough. True until it is known. */
+  seen: boolean;
+  /** When it was last measured, and whether it had moved since the frame before. */
+  checked: number;
+  shifted: boolean;
+  height: number;
+  /** The top edge when it was measured, and the scroll offset at that moment. */
+  anchor: number | null;
+  from: number;
+  /** The scroll offset at the last look, and the top edge on the last frame. */
+  polled: number;
+  top: number | null;
+}
+const createSpot = (): Spot => ({ seen: true, checked: -1000, shifted: false, height: 0, anchor: null, from: 0, polled: 0, top: null });
 
 const effects = new WeakMap<ShaderDefinition, SkRuntimeEffect | null>();
 /** Compiled once for each shader. Null when the device rejects the source. */
@@ -100,11 +135,6 @@ function clampParams(specs: readonly Spec[], values: Partial<Record<string, numb
   return out;
 }
 
-const settled = (place: readonly number[], aim: readonly number[]) => {
-  "worklet";
-  return Math.abs(place[0]! - aim[0]!) < SETTLED && Math.abs(place[1]! - aim[1]!) < SETTLED && Math.abs(place[2]! - aim[2]!) < SETTLED;
-};
-
 const phone = () => Platform.OS !== "web" || typeof matchMedia !== "function" || matchMedia("(pointer: coarse)").matches;
 
 /** Alpha masks over a finished layer, in canvas pixels. Only their alpha is used. */
@@ -133,16 +163,17 @@ const GROW = { flex: 1 } as const;
 const PHYSICAL = { direction: "ltr" } as const;
 const RADII = ["borderRadius", "borderTopStartRadius", "borderTopEndRadius", "borderBottomStartRadius", "borderBottomEndRadius", "borderTopLeftRadius", "borderTopRightRadius", "borderBottomLeftRadius", "borderBottomRightRadius", "borderCurve"] as const;
 
-/** A themed background or texture, drawn on the graphics chip with Skia. Decorative: it has no meaning to announce and takes no touches. */
+/** A themed background or texture, drawn on the graphics chip with Skia. Decorative: it has no meaning to announce, and it never claims a touch. */
 export function Shader<P extends string = string>({
   shader, palette = "brand", strength = "soft", motion = "auto", speed = 1, scale = 1, angle = 0, seed = 0, grain, params, fade = "none",
-  interactive = false, fill = false, time, paused = false, ground, style, children, ref, ...rest
+  interactive = true, touch, scroll, fill = false, time, paused = false, ground, style, children, ref, ...rest
 }: ShaderProps<P>) {
   const theme = useTheme();
   const { options } = useEnvironment();
   const reduced = useReducedMotion();
   const rtl = useDirection() === "rtl";
-  const host = useRef<ViewRef>(null);
+  const screen = useWindowDimensions();
+  const art = useAnimatedRef<View>();
   const [box, setBox] = useState({ width: 0, height: 0 });
   const [quality, setQuality] = useState(1);
   const [front, setFront] = useState(AppState.currentState !== "background");
@@ -156,75 +187,35 @@ export function Shader<P extends string = string>({
   const pixelRatio = PixelRatio.get();
   const plan = box.width > 0 && box.height > 0 ? canvasPlan(box.width, box.height, shader, { pixelRatio, phone: phone(), quality: quality || SHADER.reducedQuality }) : null;
 
-  const follows = interactive && !fill && !!shader.pointer;
-  const playing = !!effect && !!plan && time === undefined && speed !== 0 && !reduced && !paused && front && quality > 0 && (motion === "auto" || (motion === "hover" && hovered));
+  const kinds = shader.input ?? NONE;
+  const hand = kinds.some((kind) => kind !== "scroll"), scrolls = kinds.includes("scroll");
+  const shown = !!effect && !!plan && !options.highContrast && !paused && front;
+  /** It answers the finger, the pointer or the scroll. Reduced motion shows the image at rest. */
+  const reacts = shown && interactive && kinds.length > 0 && !reduced;
+  const playing = shown && time === undefined && speed !== 0 && !reduced && quality > 0 && (motion === "auto" || (motion === "hover" && hovered));
+  /** It has to know where it is in the window: to stop outside of it, and to read the scroll. */
+  const watch = playing || (reacts && scrolls);
 
   const clock = useSharedValue(shader.still), before = useSharedValue(0), late = useSharedValue(0);
   const run = useSharedValue(false), pace = useSharedValue(speed);
-  const pointer = useSharedValue<Three>(REST), aim = useSharedValue<Three>(REST);
+  const calm = useMemo(() => Object.assign({ u_pointer: REST as number[] }, inputUniforms(createInput(), kinds)), [kinds]);
+  /* The state of `input.ts` and the place of the box live on the UI thread and are changed in place there. Only `feel` is a new value each frame. */
+  const input = useSharedValue(createInput()), spot = useSharedValue(createSpot()), feel = useSharedValue(calm);
+  const moving = useSharedValue(false), awake = useSharedValue(false), stamp = useSharedValue(0), taken = useSharedValue(0);
+  const own = useShaderTouch(), feed = (touch ?? own).feed;
   const specs = useMemo<Spec[]>(() => Object.entries<{ default: number; min: number; max: number }>(shader.params).map(([key, value]) => ({ key, default: value.default, min: value.min, max: value.max })), [shader]);
   const call = typeof params === "function" ? params : null;
   const fixed = typeof params === "function" ? null : paramsOf(shader, params);
   const fixedKey = fixed?.join(",");
-  const live = useSharedValue<Four>(paramsOf(shader));
+  /*
+   * The function runs again when a shared value it holds changes, also in a still image, so a control can drive it
+   * with nothing else moving. Reanimated finds those values in what a worklet holds, not in a function it calls,
+   * so they are named here. While the image moves, `tick` runs it on every frame as well.
+   */
+  const reads = (call as { __closure?: Record<string, unknown> } | null)?.__closure ?? null, tick = useSharedValue(0);
+  const live = useDerivedValue<Four>(() => (call && (tick.value >= 0 || reads) ? clampParams(specs, call()) : ZERO));
 
-  const state = useRef<{ playing: boolean; frame: { setActive(active: boolean): void; isActive: boolean } | null }>({ playing, frame: null });
-  state.current.playing = playing;
-  /** Stops the frames, unless the image moves or the pointer place is still on its way. */
-  const sleep = useCallback(() => {
-    if (!state.current.playing && settled(pointer.value, aim.value)) state.current.frame?.setActive(false);
-  }, [pointer, aim]);
-  const giveWay = useCallback(() => setQuality((now) => (now === 1 ? SHADER.reducedQuality : 0)), []);
-
-  const step = useCallback((info: FrameInfo) => {
-    "worklet";
-    const now = info.timestamp, passed = before.value ? now - before.value : 0;
-    if (before.value && passed < FRAME) return;
-    before.value = now;
-    if (run.value) {
-      // Late frames mean that the device has other work. Give way: smaller first, then still.
-      if (passed) {
-        late.value = passed > SHADER.lateFrame ? late.value + 1 : Math.max(0, late.value - 1);
-        if (late.value > SHADER.patience) { late.value = 0; scheduleOnRN(giveWay); }
-      }
-      clock.value += (Math.min(passed, 100) / 1000) * pace.value;
-      if (call) live.value = clampParams(specs, call());
-    }
-    const place = pointer.value, target = aim.value;
-    if (!settled(place, target)) {
-      const ease = 1 - Math.exp(-Math.max(passed, 16) / SHADER.pointerEase);
-      pointer.value = [place[0] + (target[0] - place[0]) * ease, place[1] + (target[1] - place[1]) * ease, place[2] + (target[2] - place[2]) * ease];
-    } else if (!run.value) scheduleOnRN(sleep);
-    // eslint-disable-next-line react-hooks/exhaustive-deps -- shared values never change
-  }, [call, specs, giveWay, sleep]);
-  const frame = useFrameCallback(step, false);
-  state.current.frame = frame;
-
-  const wake = useCallback(() => {
-    if (frame.isActive) return;
-    before.value = 0;
-    frame.setActive(true);
-  }, [frame, before]);
-
-  useEffect(() => {
-    run.value = playing;
-    pace.value = speed;
-    late.value = 0;
-    if (playing) wake();
-    else sleep();
-  }, [playing, speed, run, pace, late, wake, sleep]);
-  useEffect(() => () => frame.setActive(false), [frame]);
-  // A still image shows what the function returns now.
-  useEffect(() => { if (call) live.value = clampParams(specs, call()); }, [call, specs, live]);
-  useEffect(() => {
-    const listener = AppState.addEventListener("change", (next) => setFront(next === "active"));
-    return () => listener.remove();
-  }, []);
-  useEffect(() => {
-    if (!follows) { aim.value = REST; pointer.value = REST; }
-  }, [follows, aim, pointer]);
-
-  /* What a frame does not change. It reaches the UI thread as one value, so the worklets below never have to be made again. */
+  /* What a frame does not change. It reaches the UI thread as one value, so the worklets never have to be made again. */
   const steady = useMemo(() => ({
     u_size: [box.width, box.height],
     u_scale: scale,
@@ -240,41 +231,158 @@ export function Shader<P extends string = string>({
     u_c3: [...colors.palette.colors[2]],
     u_c4: [...colors.palette.colors[3]],
   }), [box.width, box.height, scale, angle, seed, rtl, colors, strengthValue, plan?.density]);
-  const held = useSharedValue({ steady, time: time ?? null, follows, fixed });
+  const settings = { steady, calm, time: time ?? null, fixed, calls: !!call, reacts, hand, scrolls, watch, rtl, screen: [screen.width, screen.height] as [number, number] };
+  const held = useSharedValue(settings);
   useLayoutEffect(() => {
-    held.value = { steady, time: time ?? null, follows, fixed };
+    held.value = settings;
     // eslint-disable-next-line react-hooks/exhaustive-deps -- the key stands for the numbers
-  }, [steady, time, follows, fixedKey, held]);
-  const uniforms = useDerivedValue(() => {
-    const now = held.value;
-    return Object.assign({}, now.steady, {
-      u_time: now.time ?? clock.value,
-      u_pointer: now.follows ? pointer.value : REST,
-      u_param: now.fixed ?? live.value,
-    });
+  }, [steady, calm, time, fixedKey, !!call, reacts, hand, scrolls, watch, rtl, screen.width, screen.height, held]);
+
+  const frame = useRef<{ setActive(active: boolean): void; isActive: boolean } | null>(null);
+  const wakes = useRef(0);
+  const wake = useCallback(() => {
+    stamp.value = ++wakes.current;
+    awake.value = true;
+    if (frame.current?.isActive) return;
+    before.value = 0;
+    frame.current?.setActive(true);
+  }, [stamp, awake, before]);
+  /** Asked for by the UI thread when nothing moves. Ignored when something woke the frames after it asked. */
+  const sleep = useCallback((asked: number) => {
+    if (asked !== wakes.current) return;
+    frame.current?.setActive(false);
+    awake.value = false;
+  }, [awake]);
+  const giveWay = useCallback(() => setQuality((now) => (now === 1 ? SHADER.reducedQuality : 0)), []);
+
+  const step = useCallback((info: FrameInfo) => {
+    "worklet";
+    const now = info.timestamp, passed = before.value ? now - before.value : 0, set = held.value;
+    if (before.value && passed < (set.reacts && moving.value ? LIVE_FRAME : FRAME)) return;
+    before.value = now;
+
+    // Where the box is in the window: a few times a second, and on each frame while it scrolls.
+    const place = spot.value, [wide, tall] = set.screen;
+    const reads = set.reacts && set.scrolls;
+    if (set.watch && (now - place.checked >= SHADER.poll * 0.8 || (reads && !scroll && (place.shifted || moving.value)))) {
+      const found = measure(art);
+      place.checked = now;
+      if (found) {
+        place.seen = found.pageY + found.height > -SHADER.margin && found.pageY < tall + SHADER.margin && found.pageX + found.width > -SHADER.margin && found.pageX < wide + SHADER.margin;
+        place.height = found.height;
+        const at = scroll ? scroll.value : 0;
+        // With a scroll offset, the place is trusted only while the offset rests.
+        if (!scroll || place.anchor === null || at === place.polled) { place.anchor = found.pageY; place.from = at; }
+        place.polled = at;
+      }
+    }
+    const inside = place.seen;
+    let shifted = false;
+    if (reads && inside && place.anchor !== null) {
+      const top = scroll ? place.anchor - (scroll.value - place.from) : place.anchor, state = input.value;
+      const along = (tall - top) / (tall + place.height);
+      if (place.top === null) { placeInput(state, along); feel.value = Object.assign({ u_pointer: state.place }, inputUniforms(state, kinds)); }
+      else {
+        shifted = Math.abs(place.top - top) > 0.25;
+        scrollInput(state, along, place.top - top);
+      }
+      place.top = top;
+    } else if (!inside) place.top = null;
+    place.shifted = shifted;
+
+    if (run.value && inside) {
+      // Late frames mean that the device has other work. Give way: smaller first, then still.
+      if (passed) {
+        late.value = passed > SHADER.lateFrame ? late.value + 1 : Math.max(0, late.value - 1);
+        if (late.value > SHADER.patience) { late.value = 0; scheduleOnRN(giveWay); }
+      }
+      clock.value += (Math.min(passed, 100) / 1000) * pace.value;
+      if (set.calls) tick.value += 1;
+    }
+    if (set.reacts && inside && (moving.value || shifted)) {
+      const state = input.value;
+      moving.value = stepInput(state, Math.max(passed, 8) / 1000) || shifted;
+      feel.value = Object.assign({ u_pointer: state.place }, inputUniforms(state, kinds));
+    }
+    const busy = inside && (run.value || (set.reacts && moving.value));
+    if (busy !== awake.value) {
+      awake.value = busy;
+      if (busy) scheduleOnRN(wake);
+      else scheduleOnRN(sleep, stamp.value);
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- shared values never change
+  }, [kinds, scroll, giveWay, wake, sleep]);
+  frame.current = useFrameCallback(step, false);
+
+  useAnimatedReaction(() => feed.value, (now, old) => {
+    const fresh = Math.min(now.count - taken.value, now.list.length), set = held.value;
+    taken.value = now.count;
+    if (old === null || fresh <= 0 || !set.reacts || !set.hand) return;
+    const state = input.value;
+    for (let index = now.list.length - fresh; index < now.list.length; index++) {
+      const [kind, x, y] = now.list[index]!;
+      if (kind > 1) { releaseInput(state, kind === 3); continue; }
+      const found = measure(art);
+      if (!found || !found.width || !found.height) continue;
+      const across = (x - found.pageX) / found.width, down = (y - found.pageY) / found.height;
+      if (kind === 1) pressInput(state, set.rtl ? 1 - across : across, down);
+      else moveInput(state, set.rtl ? 1 - across : across, down);
+    }
+    moving.value = true;
+    if (!awake.value) { awake.value = true; scheduleOnRN(wake); }
+  });
+  useAnimatedReaction(() => (scroll ? scroll.value : 0), (now, old) => {
+    if (old === null || now === old || !held.value.reacts || !held.value.scrolls) return;
+    moving.value = true;
+    if (!awake.value) { awake.value = true; scheduleOnRN(wake); }
   });
 
-  /* The finger or pointer, as a place in the box. Touches are read as they pass; nothing is claimed. */
-  const origin = useRef({ x: 0, y: 0 });
-  const aimAt = (x: number, y: number) => {
-    if (!box.width || !box.height) return;
-    const across = (x - origin.current.x) / box.width;
-    aim.value = [rtl ? 1 - across : across, (y - origin.current.y) / box.height, 1];
-    wake();
-  };
-  const locate = (then?: () => void) => host.current?.measureInWindow((x, y) => { origin.current = { x, y }; then?.(); });
-  const release = () => { aim.value = [aim.value[0], aim.value[1], 0]; wake(); };
-  const touch = follows ? {
-    onTouchStart: (event: GestureResponderEvent) => { const { pageX, pageY } = event.nativeEvent; locate(() => aimAt(pageX, pageY)); rest.onTouchStart?.(event); },
-    onTouchMove: (event: GestureResponderEvent) => { aimAt(event.nativeEvent.pageX, event.nativeEvent.pageY); rest.onTouchMove?.(event); },
-    onTouchEnd: (event: GestureResponderEvent) => { release(); rest.onTouchEnd?.(event); },
-    onTouchCancel: (event: GestureResponderEvent) => { release(); rest.onTouchCancel?.(event); },
-  } : null;
-  const mouse = !fill && (follows || motion === "hover") ? {
-    onPointerEnter: (event: PointerEvent) => { if (event.nativeEvent.pointerType !== "touch") { setHovered(true); locate(); } rest.onPointerEnter?.(event); },
-    onPointerMove: (event: PointerEvent) => { if (follows && event.nativeEvent.pointerType !== "touch") aimAt(event.nativeEvent.pageX, event.nativeEvent.pageY); rest.onPointerMove?.(event); },
-    onPointerLeave: (event: PointerEvent) => { setHovered(false); if (follows) release(); rest.onPointerLeave?.(event); },
-  } : null;
+  useEffect(() => {
+    run.value = playing;
+    pace.value = speed;
+    late.value = 0;
+    if (playing) wake();
+    // Nothing can move. With input the UI thread decides, because a spring may still be on its way.
+    else if (!reacts) sleep(wakes.current);
+  }, [playing, speed, reacts, run, pace, late, wake, sleep]);
+  useEffect(() => {
+    if (reacts) return;
+    input.value = createInput();
+    spot.value = createSpot();
+    feel.value = calm;
+    moving.value = false;
+  }, [reacts, calm, input, spot, feel, moving]);
+  useEffect(() => {
+    if (!watch) return;
+    // A sleeping shader looks where it is a few times a second: it may have come into the window, or the page may scroll.
+    const look = () => { if (!frame.current?.isActive) wake(); };
+    const timer = setInterval(look, SHADER.poll);
+    look();
+    return () => clearInterval(timer);
+  }, [watch, wake]);
+  useEffect(() => () => frame.current?.setActive(false), []);
+  useEffect(() => {
+    const listener = AppState.addEventListener("change", (next) => setFront(next === "active"));
+    return () => listener.remove();
+  }, []);
+
+  const uniforms = useDerivedValue(() => {
+    const now = held.value;
+    return Object.assign({}, now.steady, now.reacts ? feel.value : now.calm, { u_time: now.time ?? clock.value, u_param: now.fixed ?? live.value });
+  });
+
+  /* The shader's own touches, when it wraps content. They are read as they pass; nothing is claimed. */
+  const listens = reacts && hand && !touch && !fill;
+  const hovers = !fill && motion === "hover";
+  const handlers = (listens ? own.handlers : {}) as Record<string, ((event: never) => void) | undefined>;
+  const given = rest as Record<string, ((event: never) => void) | undefined>;
+  const both = (name: string, more?: (event: never) => void) => (handlers[name] || given[name] || more ? (event: never) => { handlers[name]?.(event); more?.(event); given[name]?.(event); } : undefined);
+  const listeners = listens || hovers ? {
+    onTouchStart: both("onTouchStart"), onTouchMove: both("onTouchMove"), onTouchEnd: both("onTouchEnd"), onTouchCancel: both("onTouchCancel"),
+    onPointerDown: both("onPointerDown"), onPointerMove: both("onPointerMove"), onPointerUp: both("onPointerUp"), onPointerCancel: both("onPointerCancel"),
+    onPointerEnter: both("onPointerEnter", hovers ? (event: PointerEvent) => { if (event.nativeEvent.pointerType !== "touch") setHovered(true); } : undefined),
+    onPointerLeave: both("onPointerLeave", hovers ? () => setHovered(false) : undefined),
+  } as unknown as ViewProps : null;
 
   const flat = StyleSheet.flatten(style) as Record<string, unknown> | undefined;
   const corners = flat ? Object.fromEntries(RADII.filter((key) => flat[key] !== undefined).map((key) => [key, flat[key]])) as ViewStyle : null;
@@ -283,11 +391,11 @@ export function Shader<P extends string = string>({
   const [tint, middle, strong] = colors.palette.colors;
 
   return (
-    <View {...rest} {...touch} {...mouse} ref={mergeRefs(host, ref)} style={[fill ? styles.fill : styles.wrap, style]}>
+    <View {...rest} {...listeners} ref={ref} style={[fill ? styles.fill : styles.wrap, style]}>
       {/* High contrast asks for plain surfaces, so nothing is drawn. */}
       {!options.highContrast && (
         <View
-          aria-hidden accessibilityElementsHidden importantForAccessibility="no-hide-descendants" testID="shader-art"
+          ref={art} collapsable={false} aria-hidden accessibilityElementsHidden importantForAccessibility="no-hide-descendants" testID="shader-art"
           {...directionProps("ltr")} style={[styles.art, PHYSICAL, corners]} onLayout={(event) => { const { width, height } = event.nativeEvent.layout; if (width !== box.width || height !== box.height) setBox({ width, height }); }}
         >
           {plan && (

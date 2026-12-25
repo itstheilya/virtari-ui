@@ -87,6 +87,10 @@ Source: `packages/react-carousel/src/Carousel.tsx`
 ```tsx
 export type CarouselEffect =
   | "slide"
+  | "depth"
+  | "reveal"
+  | "stack"
+  | "focus"
   | "fade"
   | "cube"
   | "coverflow"
@@ -173,7 +177,15 @@ export interface CarouselProps
   /** Virtual slides (large datasets). */
   virtual?: boolean | SwiperProps["virtual"];
 
-  /** Transition effect (slide, fade, cube, …). */
+  /**
+   * How slides change. `slide` moves a row. `depth`: the slide that leaves steps
+   * back and dims while the next comes over it. `reveal`: the next slide is
+   * uncovered behind a moving edge. `stack`: a pile of cards, the next ones peek
+   * out below. `focus`: the middle slide at full size between smaller, softer
+   * neighbours (defaults to `centeredSlides` and `slidesPerView={1.4}`). All four
+   * follow the finger. `fade`, `cube`, `coverflow`, `flip`, `creative` and `cards`
+   * are Swiper's.
+   */
   effect?: CarouselEffect;
 
   /** Orientation — `horizontal` (default) or `vertical`. */
@@ -241,11 +253,18 @@ Source: `packages/react-carousel/src/Carousel.tsx`
 export type CarouselSlideProps = ComponentPropsWithoutRef<typeof SwiperSlide>;
 ```
 
+Source: `packages/react-carousel/src/effects.ts`
+
+```tsx
+export type OwnEffect = (typeof OWN_EFFECTS)[number];
+```
+
 ## Source files
 
 - `packages/react-carousel/src/Carousel.css`
 - `packages/react-carousel/src/Carousel.tokens.css`
 - `packages/react-carousel/src/Carousel.tsx`
+- `packages/react-carousel/src/effects.ts`
 - `packages/react-carousel/src/index.ts`
 - `packages/react-carousel/src/momentum.ts`
 - `packages/react-carousel/package.json`

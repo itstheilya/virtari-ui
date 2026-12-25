@@ -16,7 +16,8 @@
     "presets takes DatePickerPresets or DateRangePickerPresets, or a function that receives the sheet's value and setValue. They are a radio group, and choosing one moves the calendar to that month.",
     "Inside a Field the controls read label, hint, invalid, required, disabled and read-only through useFieldControl. Their own label, description and errorMessage props work without one.",
     "ScrollWheel is exported for other pickers: values, value, formatValue, onChange. It reports the value it is heading for when the finger lifts, and is one adjustable element with increment and decrement actions.",
-    "Calendar with apiRef, onViewChange and hideInternalActions lets a parent draw its own confirm bar for the month and year wheels, as the pickers do."
+    "Calendar with apiRef, onViewChange and hideInternalActions lets a parent draw its own confirm bar for the month and year wheels, as the pickers do.",
+    "In liquid glass DateField, TimeField and the picker's field are clear glass, except with appearance ghost."
   ],
   "pitfalls": [
     "Not on native: overlayMode, mobilePresentation and mobileSizeMode (the picker chooses between a bottom sheet, a popover and a panel by the window), visibleDuration and pageBehavior (one month at a time), appearance on Calendar, showTimePicker, hideTimeZone, autoFocus, name, form, validationBehavior, FieldSegment. onTriggerClick is onTriggerPress.",

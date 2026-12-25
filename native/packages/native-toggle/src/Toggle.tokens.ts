@@ -1,4 +1,5 @@
 import type { ControlSize, TextSize, Theme } from "@virtari-packages/native-core";
+import { withAlpha } from "@virtari-packages/native-utils";
 
 export type ToggleVariant = "default" | "outline";
 export type ToggleSize = Exclude<ControlSize, "3xl">;
@@ -17,4 +18,12 @@ export const TOGGLE_SIZES: Record<ToggleSize, { padding: keyof Theme["space"]; t
 export function togglePaint({ color }: Theme, variant: ToggleVariant, on: boolean, pressed: boolean) {
   if (on) return { background: pressed ? color.primaryBgActive : color.primaryBg, border: color.borderPrimaryStrong, ink: color.primaryText };
   return { background: pressed ? color.bgMuted : "transparent", border: variant === "outline" ? color.borderInteractive : "transparent", ink: pressed ? color.text : color.textMuted };
+}
+
+/** How strongly the color of a pressed toggle is laid into its glass. */
+export const TOGGLE_DYE = 0.3;
+
+/** A toggle in liquid glass: no fill or edge of its own, the text color for a label, and a dye that says it is on. */
+export function toggleGlass({ color }: Theme) {
+  return { background: "transparent", border: "transparent", ink: color.text, dye: withAlpha(color.primarySolid, TOGGLE_DYE) };
 }

@@ -1,0 +1,47 @@
+@layer design-system.components {
+  .vds-error-page {
+    /* ─── Layout ─── */
+    --error-page-padding-inline: var(--vds-space-6, 1.5rem);
+    --error-page-padding-block:  var(--vds-space-8, 2rem);
+    --error-page-region-height:  24rem;
+    --error-page-text-width:     28rem;
+    --error-page-details-width:  40rem;
+
+    /* ─── Rhythm: words, then picture and actions, then the footer ─── */
+    --error-page-text-gap:    var(--vds-space-2, 0.5rem);
+    --error-page-media-gap:   var(--vds-space-8, 2rem);
+    --error-page-actions-gap: var(--vds-space-8, 2rem);
+    --error-page-button-gap:  var(--vds-space-3, 0.75rem);
+    --error-page-footer-gap:  var(--vds-space-8, 2rem);
+
+    /* ─── Typography ─── */
+    --error-page-title-size:  var(--vds-text-4xl, 2.25rem);
+    --error-page-title-color: var(--vds-color-text, currentColor);
+    --error-page-text-size:   var(--vds-text-base, 1rem);
+    --error-page-text-color:  var(--vds-color-text-muted, currentColor);
+    --error-page-code-size:   var(--vds-text-sm, 0.875rem);
+
+    /* ─── Media ─── */
+    --error-page-art-width:  17.5rem;
+    --error-page-icon-size:  4rem;
+    --error-page-icon-color: var(--vds-color-text-subtle, currentColor);
+  }
+
+  .vds-error-page[data-fill="region"] {
+    --error-page-title-size: var(--vds-text-2xl, 1.5rem);
+    --error-page-art-width:  12rem;
+  }
+
+  .vds-error-page-art {
+    /* The window is drawn at 240 units, so its corner follows the card role up to a quarter of its height. */
+    --error-page-art-radius:  min(var(--vds-radius-card, 1.25rem), 1.25rem);
+    --error-page-art-window:  var(--vds-color-surface-container-low, Canvas);
+    --error-page-art-outline: var(--vds-color-border-strong, currentColor);
+    --error-page-art-line:    var(--vds-color-border-muted, currentColor);
+    --error-page-art-primary: var(--vds-color-primary-solid, currentColor);
+    --error-page-art-ink:     var(--vds-color-on-primary, Canvas);
+    --error-page-art-danger:  var(--vds-color-danger-solid, currentColor);
+    --error-page-art-tape:    var(--vds-color-warning-solid, currentColor);
+    --error-page-art-stripe:  var(--vds-color-on-warning, Canvas);
+  }
+}

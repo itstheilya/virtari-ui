@@ -1,0 +1,95 @@
+/* The landing hero: a headline that fills the measure, with one drop of glass lying on it.
+   The drop is drawn by site/drop.ts, which reads every color below through the tokens. */
+.hero {
+  --hero-ground: var(--vds-color-bg);
+  --hero-tint: var(--vds-color-primary-solid);
+  --hero-spark: var(--vds-color-accent-solid);
+  --hero-tonal: var(--vds-color-primary-container);
+  --hero-tonal-ink: var(--vds-color-on-primary-container);
+  --hero-raised: var(--vds-overlay-bg);
+  --hero-line: var(--vds-color-text);
+  /* One lamp, low behind the last word. The drop is told the same two strengths, so the ground it bends matches. */
+  --hero-lamp: color-mix(in srgb, var(--vds-color-primary-solid) 12%, transparent);
+  --hero-lamp-mid: color-mix(in srgb, var(--vds-color-primary-solid) 5%, transparent);
+  padding-block: var(--vds-space-6) var(--vds-space-16);
+  position: relative;
+  overflow-x: clip;
+}
+[data-theme="dark"] .hero, .hero[data-theme="dark"] {
+  --hero-lamp: color-mix(in srgb, var(--vds-color-primary-solid) 30%, transparent);
+  --hero-lamp-mid: color-mix(in srgb, var(--vds-color-primary-solid) 13%, transparent);
+}
+/* The lamp reaches past the hero, above and below, so its light ends by itself and not at an edge. */
+.hero::before {
+  content: ""; position: absolute; z-index: -1; inset: calc(-1 * var(--vds-space-24)) 0 -50vh; pointer-events: none;
+  background: radial-gradient(circle var(--hero-lamp-r, 60vmin) at var(--hero-lamp-x, 70%) calc(var(--hero-lamp-y, 60%) + var(--vds-space-24)), var(--hero-lamp), var(--hero-lamp-mid) 45%, transparent);
+}
+.hero-wrap { display: grid; gap: var(--vds-space-8); }
+
+/* Headline, room for the drop and hint share one grid; the drop's layer lies over all three. */
+.hero-stage { display: grid; grid-template-columns: minmax(0, 1fr); }
+.hero .hero-title {
+  margin: 0;
+  font-family: var(--site-display);
+  font-size: var(--vds-text-6xl);
+  font-weight: var(--vds-font-weight-bold);
+  line-height: var(--vds-leading-none);
+  letter-spacing: var(--vds-tracking-tighter);
+  text-wrap: nowrap;
+  color: var(--vds-color-text);
+  max-inline-size: none;
+}
+.hero .hero-title:lang(fa) { line-height: var(--vds-leading-tight); letter-spacing: var(--vds-tracking-normal); }
+.hero-line { display: block; inline-size: fit-content; }
+.hero-base { display: inline-block; inline-size: 0; block-size: 0; }
+.hero-hint {
+  display: flex; align-items: center; gap: var(--vds-gap-icon);
+  justify-self: end; margin: 0;
+  min-block-size: var(--vds-size-md);
+  font-size: var(--vds-text-sm); font-weight: var(--vds-font-weight-medium); color: var(--vds-color-text);
+  z-index: 1;
+  transition: opacity var(--vds-transition-slow);
+}
+.hero-hint[data-used] { opacity: 0; }
+
+.hero-drop {
+  grid-area: 1 / 1 / -1 / -1;
+  contain: size;
+  display: grid; justify-items: start; align-items: start;
+  pointer-events: none;
+}
+.hero-glass, .hero-grip, .hero-probe { grid-area: 1 / 1; }
+.hero-glass { display: block; max-inline-size: none; }
+.hero .hero-grip {
+  min-block-size: 0; min-inline-size: 0; padding: 0;
+  background: transparent; border-color: transparent; box-shadow: none;
+  pointer-events: auto; touch-action: pan-y; cursor: grab;
+}
+.hero[data-held] .hero .hero-grip { cursor: grabbing; }
+/* Carries the corner radius and the height it is measured against. Never seen. */
+.hero-probe { visibility: hidden; border-radius: var(--vds-radius-card); min-block-size: var(--vds-size-2xs); }
+
+/* Without WebGL the control itself is the drop: a clear capsule with one line, which still drags and throws. */
+.hero[data-drop="css"] .hero-glass { display: none; }
+.hero[data-drop="css"] .hero-grip { border: 2px solid var(--vds-color-border-primary-strong); box-shadow: var(--vds-elevation-floating); }
+
+.hero-foot { display: grid; gap: var(--vds-space-6); }
+.hero-lead { display: grid; gap: var(--vds-space-6); max-inline-size: var(--vds-surface-width-md); }
+.hero .hero-sub { margin: 0; font-size: var(--vds-text-lg); line-height: var(--vds-leading-normal); color: var(--vds-color-text-muted); text-wrap: pretty; }
+.hero-actions { display: flex; flex-wrap: wrap; gap: var(--vds-cluster-gap) var(--vds-stack-gap); }
+.hero-actions > * { flex: 1 1 auto; }
+.hero-modes { grid-row: 1; }
+.hero-mode-set { display: grid; grid-template-columns: repeat(3, auto); justify-content: space-between; column-gap: var(--vds-space-3); inline-size: 100%; }
+.hero-mode { min-block-size: var(--vds-size-xl); align-items: center; }
+
+@media (min-width: 640px) {
+  .hero-foot { grid-template-columns: minmax(0, 1fr) auto; align-items: end; gap: var(--vds-space-10); }
+  .hero-actions > * { flex: 0 0 auto; }
+  .hero .hero-sub { font-size: var(--vds-text-xl); }
+  .hero-modes { grid-row: auto; }
+  .hero-mode-set { grid-template-columns: auto; justify-items: end; }
+  .hero-mode { min-block-size: var(--vds-size-xs); flex-direction: row-reverse; }
+}
+@media (min-width: 640px) and (pointer: coarse) {
+  .hero-mode { min-block-size: var(--vds-size-xl); }
+}

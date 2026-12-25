@@ -12,7 +12,7 @@ import { EDITOR, blockSpace, blockText, calloutColors, textAlignOf } from "./Edi
 import { Grip, PickMark } from "./Grip";
 import { ImageBlock } from "./ImageBlock";
 import { Marker } from "./Marker";
-import { headingLevel } from "./model";
+import { headingLevel, isTextBlock, isUnknownBlock } from "./model";
 import type { EditorBlockRowProps } from "./row-types";
 
 /*
@@ -33,7 +33,7 @@ export const EditorBlockRow = memo(function EditorBlockRow(props: EditorBlockRow
   const style: TextStyle = { ...blockText(theme, block.type, block.checked), textAlign: textAlignOf(block.align, shared.rtl) };
   const lineHeight = style.lineHeight ?? 24;
   const heading = headingLevel(block.type);
-  const boxed = block.type === "image" || block.type === "code" || block.type === "table" || block.type === "embed";
+  const boxed = block.type === "code" || (block.type !== "divider" && !isTextBlock(block));
 
   const lifted = useDerivedValue(() => springTo(drag.from.value === index ? 1 : 0, "press", reduced));
   const shift = useDerivedValue(() => {
@@ -69,13 +69,13 @@ export const EditorBlockRow = memo(function EditorBlockRow(props: EditorBlockRow
         <TableBlock block={block} shared={shared} forced={forced} resync={resync} found={found} />
       </Suspense>
     );
-  } else if (block.type === "embed") {
-    const renderer = shared.renderBlock?.[block.kind ?? ""];
+  } else if (block.type === "embed" || isUnknownBlock(block)) {
+    const renderer = block.type === "embed" ? shared.renderBlock?.[block.kind ?? ""] : undefined;
     body = (
       <View style={{ flex: 1 }}>
         {renderer
           ? renderer.render({ block, editable, update: (fields) => on.patch(block.id, fields), remove: () => on.remove(block.id) })
-          : <View style={{ padding: theme.space[3], borderRadius: theme.radius.md, backgroundColor: theme.color.bgSubtle }}><BaseText style={[theme.type("sm"), { color: theme.color.textMuted }]}>{`${labels.unknownBlock}${block.kind ? ` (${block.kind})` : ""}`}</BaseText></View>}
+          : <View style={{ padding: theme.space[3], borderRadius: theme.radius.md, backgroundColor: theme.color.bgSubtle }}><BaseText style={[theme.type("sm"), { color: theme.color.textMuted }]}>{`${labels.unknownBlock}${block.kind || isUnknownBlock(block) ? ` (${block.kind || block.type})` : ""}`}</BaseText></View>}
       </View>
     );
   } else {
@@ -94,7 +94,7 @@ export const EditorBlockRow = memo(function EditorBlockRow(props: EditorBlockRow
     } else body = text;
   }
 
-  const name = labels.blocks[block.type];
+  const name = labels.blocks[block.type] ?? labels.blocks.embed;
   const side = boxed ? theme.size["2xs"] : lineHeight;
   return (
     <Animated.View

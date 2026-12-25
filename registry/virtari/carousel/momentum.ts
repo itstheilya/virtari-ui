@@ -95,14 +95,15 @@ export const Momentum: SwiperModule = ({ swiper, on }) => {
     const distance = swiper.translate - (samples[samples.length - 1]?.x ?? swiper.translate);
     samples = [];
     if (!speed || !distance || !slides(swiper) || !isLinearSupported()) return;
-    swiper.wrapperEl.style.transitionTimingFunction = releaseEasing((speed * 1000) / distance);
+    // On the root, so slides that an effect moves settle on the same curve as the track.
+    swiper.el.style.setProperty("--_ease", releaseEasing((speed * 1000) / distance));
   });
 
   const reset = () => {
     samples = [];
     restoreRatio();
     clearDots(swiper);
-    swiper.wrapperEl?.style.removeProperty("transition-timing-function");
+    swiper.el?.style.removeProperty("--_ease");
   };
   // A loop moves the track by whole rounds, which is not speed.
   on("loopFix", () => {

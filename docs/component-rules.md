@@ -87,7 +87,9 @@ Use the component in the middle column. The right column names the mistake this 
 | Waiting for content whose shape is known | `Skeleton` | `Spinner` in the middle of the page. |
 | A short wait of unknown length inside a control or a small region | `Spinner`, or the `loading` prop of `Button` | `Skeleton`. |
 | Progress that can be measured | `Progress` | `Spinner`. |
-| Nothing to show yet, or no results | `EmptyState` | Centered grey text. |
+| Nothing to show yet, or no results | `EmptyState` | Centered grey text, `ErrorPage`. |
+| A crash, a missing page, no access, no connection or maintenance that takes the place of a whole page or region | `ErrorPage` with its parts, `fill="screen"` or `fill="region"` | `EmptyState` or `Alert` at the top of an empty page. |
+| Catch an error thrown while rendering | `ErrorBoundary` with an `ErrorPage` as `fallback` | A hand-written boundary, a blank page. |
 | Rich text | `EditorComposer` | `Textarea` with formatting buttons. |
 | A page region with width and padding | `Section` | A `div` with a fixed maximum width. |
 | Children in a column | `Stack` | Margins between children. |
@@ -197,6 +199,7 @@ Every installed file ships with the application, so the smallest install that do
 | VCP017 | heavy-base | a heavy dependency or mode-only code added to `tokens`, `core`, `utils` or `primitives`, or a heavy part imported at the top of a common component | the mode's own package, or load it on demand |
 | VCP018 | raised-budget | a limit in `scripts/weight-budget.json` raised to make `pnpm weight:check` pass, without a written reason | make the change smaller, or ask the person |
 | VCP013 | weakened-check | a `virtari-allow` comment, a deleted or loosened test, or a changed rule added to make a check pass | fix the cause, or ask the person |
+| VCP019 | weak-error-page | a crash, not-found, no-access, offline or maintenance page that does not fill its window or region, does not sit in its middle, or offers no action; a React application with no `ErrorBoundary` around it | `ErrorPage` with one solid action, inside an `ErrorBoundary`; follow "Error pages" in the design rules |
 <!-- virtari-rules:end -->
 
 ## Before reporting

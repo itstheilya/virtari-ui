@@ -29,7 +29,7 @@ Use the existing package and its composition API. Verify the installed version a
 - EmptyState does not fetch data, detect emptiness, expose a built-in status role or wire recovery actions.
 - Avoid placing essential labels or interactive controls inside the aria-hidden icon slot.
 
-Related package IDs: `react-button`, `react-icons`, `react-text`. Discover their focused skills from the catalog; do not load all packages at once.
+Related package IDs: `react-button`, `react-icons`, `react-text`, `react-error-page`. Discover their focused skills from the catalog; do not load all packages at once.
 
 ## Always
 

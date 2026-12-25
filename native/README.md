@@ -117,13 +117,49 @@ import { liquidGlass } from "@virtari-packages/native-surface-liquid-glass";
 
 ## Fonts
 
-Load the files with `expo-font`, then name them:
+Without `fonts`, text uses the system font. The Virtari typefaces are an optional package, `native-fonts` (`npx virtari add fonts`): Geist for Latin, Geist Mono for code, Vazirmatn for Persian and Readex Pro for Arabic, all under the SIL Open Font License 1.1. It holds names and a loader. The files come from `@expo-google-fonts/*`, one import per weight, so an app ships only what it imports:
 
 ```tsx
-<VirtariProvider fonts={{ sans: { normal: "Inter-Regular", medium: "Inter-Medium", semibold: "Inter-SemiBold", bold: "Inter-Bold" } }}>
+import { Geist_400Regular } from "@expo-google-fonts/geist/400Regular";
+import { Geist_500Medium } from "@expo-google-fonts/geist/500Medium";
+import { Geist_600SemiBold } from "@expo-google-fonts/geist/600SemiBold";
+import { Geist_700Bold } from "@expo-google-fonts/geist/700Bold";
+import { GeistMono_400Regular } from "@expo-google-fonts/geist-mono/400Regular";
+import { useVirtariFonts } from "@virtari-packages/native-fonts";
+
+const fonts = useVirtariFonts({ Geist_400Regular, Geist_500Medium, Geist_600SemiBold, Geist_700Bold, GeistMono_400Regular }, language);
+return <VirtariProvider fonts={fonts}>…</VirtariProvider>;
 ```
 
-Give one file per weight. Android does not make bold out of a regular file. Persian and Arabic need a font that has those letters.
+Text is drawn in the system font until the files are ready, never hidden. `fontsFor(language)` picks by language, not direction: Readex Pro for `ar`, Vazirmatn for `fa`, Geist for the rest. Pass the Vazirmatn or Readex Pro files only in an app that has that language; the hook loads a family only while its language is active.
+
+| Four weights | Geist | Geist Mono | Vazirmatn | Readex Pro |
+| --- | --- | --- | --- | --- |
+| Size in the app | 363 kB | 406 kB (101 kB for 400 alone) | 508 kB | 401 kB |
+
+For no change of face at start, embed the same files with the `expo-font` config plugin in a development or store build. iOS takes the family from the file; Android needs it declared:
+
+```json
+["expo-font", {
+  "ios": { "fonts": ["node_modules/@expo-google-fonts/geist/400Regular/Geist_400Regular.ttf", "node_modules/@expo-google-fonts/geist/600SemiBold/Geist_600SemiBold.ttf"] },
+  "android": { "fonts": [{ "fontFamily": "Geist", "fontDefinitions": [
+    { "path": "node_modules/@expo-google-fonts/geist/400Regular/Geist_400Regular.ttf", "weight": 400 },
+    { "path": "node_modules/@expo-google-fonts/geist/600SemiBold/Geist_600SemiBold.ttf", "weight": 600 }
+  ] }] }
+}]
+```
+
+Then `fonts={fontsFor(language)}` is enough. The family names are `Geist`, `Geist Mono`, `Vazirmatn` and `Readex Pro`.
+
+React Native draws a `Text` in one family and has no per-script fallback list. Geist has no Arabic-script letters, so Persian or Arabic inside a Latin-language app comes from the system font. In a Persian or Arabic app, Latin letters and digits come from Vazirmatn or Readex Pro, not from Geist as on the web. Readex Pro has no Persian letters. For an Arabic passage in another language, wrap it in `<ThemeScope fonts={{ sans: readexPro }}>`.
+
+Your own typeface: load it with `expo-font` and name it, as one family with a face per weight, or as one name per weight:
+
+```tsx
+<VirtariProvider fonts={{ sans: { normal: "Brand-Regular", medium: "Brand-Medium", semibold: "Brand-SemiBold", bold: "Brand-Bold" } }}>
+```
+
+Android does not make bold out of a regular file. Persian and Arabic need a font that has those letters.
 
 ## Right-to-left
 
@@ -157,8 +193,8 @@ Metro ships every module that an import reaches, used or not, so what an app imp
 | App | Bundle | Of which Virtari |
 | --- | --- | --- |
 | Expo alone | 931 kB | |
-| `VirtariProvider` and a `Button` | 2,103 kB | 83 kB |
-| 18 common components: forms, tabs, a sheet, menus, toasts | 2,362 kB | 334 kB |
+| `VirtariProvider` and a `Button` | 2,107 kB | 87 kB |
+| 18 common components: forms, tabs, a sheet, menus, toasts | 2,405 kB | 377 kB |
 
 The step from Expo alone to the first component is the libraries every component stands on: Reanimated (639 kB), Gesture Handler (191 kB), `react-native-svg` (122 kB) and Worklets (109 kB). After that a component costs what its own source costs. Four packages bring a library with them, so add them only where they are used:
 

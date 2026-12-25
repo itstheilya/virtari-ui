@@ -9,7 +9,8 @@
     "Name the group with accessibilityLabel when the buttons alone do not say what they act on.",
     "fullWidth stacks the buttons in a column when their labels would not fit side by side in equal shares, and goes back to a row when they do. The fit is judged from the length of the labels, their size and the reader's text size, by the group's own width.",
     "An attached row that hugs its buttons becomes a joined column when the buttons drawn are wider than the room it was given. It is tried as a row again when the window changes size or the text size changes.",
-    "On a tablet a fullWidth group fills its container like every other control. Put the screen's content in a Container or a column of limited width instead of capping the group."
+    "On a tablet a fullWidth group fills its container like every other control. Put the screen's content in a Container or a column of limited width instead of capping the group.",
+    "An attached group is one body: it gives or, in liquid glass, swells under a press on any button, follows a held finger a little way and swings back. The buttons still light where they were touched."
   ],
   "pitfalls": [
     "With attached or fullWidth the group passes style and press handlers to its direct children, so they must be Button or accept the same props. Fragments are fine.",

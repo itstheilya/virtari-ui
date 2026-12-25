@@ -2,7 +2,7 @@
 import { COLOR_KEYS, EXPORT_COLORS, EXPORT_HIGHLIGHTS, readColor } from "./colors";
 import { escapeHtml } from "./html-tokens";
 import { segmentsOf } from "./marks";
-import { childrenEnd, headingLevel, isListBlock } from "./model";
+import { childrenEnd, headingLevel, isListBlock, isUnknownBlock } from "./model";
 import { isSafeLinkUrl, safeImageSource } from "./safe-url";
 import type { EditorBlock, EditorColorKey, EditorText, EditorValue } from "./types";
 
@@ -32,6 +32,8 @@ export function inlineHtml(unit: EditorText): string {
 
 function blockHtml(block: EditorBlock, indent: number): string {
   const place = `${attr("data-indent", indent > 0 && indent)}${attr("style", block.align && `text-align:${block.align}`)}`;
+  // A block of a later release goes out whole, so that release can read it back.
+  if (isUnknownBlock(block)) return `<div${attr("data-indent", indent > 0 && indent)}${attr("data-block", JSON.stringify(block))}></div>`;
   const level = headingLevel(block.type);
   if (level) return `<h${level}${place}>${inlineHtml(block)}</h${level}>`;
   switch (block.type) {

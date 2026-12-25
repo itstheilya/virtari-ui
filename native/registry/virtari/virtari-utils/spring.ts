@@ -37,6 +37,13 @@ export function springTo(value: number, name: SpringName = "settle", reduced = f
   return withSpring(value, { ...SPRINGS[name], velocity }, done);
 }
 
+/** Spring by a law that is not a token: `omega` is how fast, `zeta` how damped. Runs on either thread. */
+export function springBy(value: number, omega: number, zeta: number, reduced = false) {
+  "worklet";
+  if (reduced) return withTiming(value, { duration: 0, reduceMotion: ReduceMotion.Never });
+  return withSpring(value, { mass: 1, stiffness: omega * omega, damping: 2 * zeta * omega, reduceMotion: ReduceMotion.Never });
+}
+
 /** Timed change for opacity and color. Reduced motion keeps a short fade, because a fade is not movement. */
 export function fadeTo(
   value: number,

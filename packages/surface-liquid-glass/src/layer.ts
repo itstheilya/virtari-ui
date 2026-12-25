@@ -427,6 +427,8 @@ export function createGlassLayer(host: HTMLElement, options: GlassLayerOptions =
   let outline: { color: Rgb; alpha: number } | null = null
   /** Clear glass: the tint ended up dark (optics.dark applies). */
   let darkGlass = false
+  /** The colour the host's CSS dyes clear glass in (`--vds-glass-tint`), when it does. */
+  let tinted: Rgb | undefined
   /** Coloured glass (GlassLook.color), as the engine takes it. */
   let dyed: { color: Rgb; alpha: number } | undefined
   let colorT = 1
@@ -577,7 +579,8 @@ export function createGlassLayer(host: HTMLElement, options: GlassLayerOptions =
     if (!levels) return
     // (Glass that has turned goes back to the theme's own tone sooner than it left it.)
     const back = darkGlass !== darkTheme
-    const turn = darkGlass ? (levels.luma > (back ? FLIP.back : FLIP.light) ? 'light' : null) : levels.luma < (back ? FLIP.back : FLIP.dark) ? 'dark' : null
+    // (Glass the CSS dyes keeps the tone of its dye, and covers more of a page of the other tone.)
+    const turn = tinted ? null : darkGlass ? (levels.luma > (back ? FLIP.back : FLIP.light) ? 'light' : null) : levels.luma < (back ? FLIP.back : FLIP.dark) ? 'dark' : null
     if (turn) {
       // (Read again as the other glass: its colours, its face and its labels.)
       flipped = turn
@@ -779,7 +782,8 @@ export function createGlassLayer(host: HTMLElement, options: GlassLayerOptions =
           const o = state.optics
           const luminance = flipped ? (flipped === 'light' ? 1 : 0) : 0.2126 * surface[0] + 0.7152 * surface[1] + 0.0722 * surface[2]
           // Yours first; on a dark page, the dark glass's own colour before plain black.
-          const custom = o?.tintColor || getComputedStyle(host).getPropertyValue('--vds-glass-tint').trim() || (luminance > 0.5 ? '' : (o?.dark?.tintColor ?? ''))
+          const own = style.getPropertyValue('--vds-glass-tint').trim()
+          const custom = o?.tintColor || own || (luminance > 0.5 ? '' : (o?.dark?.tintColor ?? ''))
           const t = custom ? engine.resolveColor(custom) : null
           const tc: Rgb = t ? [t[0], t[1], t[2]] : luminance > 0.5 ? [1, 1, 1] : [0, 0, 0]
           // Light or dark glass: lets the host pick a readable text colour (data-[glass-tone=…]:).
@@ -800,6 +804,7 @@ export function createGlassLayer(host: HTMLElement, options: GlassLayerOptions =
           }
           setTone()
           color = [tc, tc]
+          tinted = own && t ? tc : undefined
           // An optional line just inside the rim.
           const line = darkGlass ? { ...o, ...o?.dark } : o
           const bc = line?.borderColor && (line.borderAlpha ?? 0) > 0 ? engine.resolveColor(line.borderColor) : null
@@ -982,7 +987,7 @@ export function createGlassLayer(host: HTMLElement, options: GlassLayerOptions =
       // How much its own colour covers it. (A face has none; under the kit's light its rim mirrors as much as glass so covered would.)
       // (Clear glass has no face: its own colour covers as much as its text needs.)
       const covered = clamp(darkGlass ? Math.max(o?.dark?.tint ?? tint, over ? tint : 0) : tint)
-      const own = !face && seen ? Math.max(covered, legibleCover(seen, darkGlass)) : covered
+      const own = !face && seen ? Math.max(covered, legibleCover(seen, darkGlass, tinted)) : covered
       if (face?.kitLight !== undefined) face.kitLight = own
       // The engine scales the shadow with the light too; divide it back out, so they tune apart.
       const strength = Math.max(clamp(o?.light ?? 1, 0, 3), 1e-4)

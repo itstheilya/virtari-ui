@@ -11,6 +11,14 @@ export interface ShaderParam {
   max: number;
 }
 
+/**
+ * What a shader reacts to.
+ * `pointer`: the finger or mouse, its speed, and the spring of a press.
+ * `trail`: six points on a chain behind it. `taps`: the last four presses and their age.
+ * `scroll`: how far the box has passed through the screen, and the scroll speed.
+ */
+export type ShaderInputKind = "pointer" | "trail" | "taps" | "scroll";
+
 export interface ShaderDefinition<Params extends string = string> {
   name: string;
   /**
@@ -32,8 +40,8 @@ export interface ShaderDefinition<Params extends string = string> {
   still: number;
   /** Default film grain, 0 to 1. */
   grain?: number;
-  /** True when the source reads `u_pointer`. */
-  pointer?: boolean;
+  /** What it reacts to. Only these uniforms exist in the source. */
+  input?: readonly ShaderInputKind[];
 }
 
 export interface ShaderPalette {

@@ -67,6 +67,7 @@
 @import "@virtari-packages/react-carousel/styles";
 @import "@virtari-packages/react-command/styles";
 @import "@virtari-packages/react-empty-state/styles";
+@import "@virtari-packages/react-error-page/styles";
 @import "@virtari-packages/react-fieldset/styles";
 @import "@virtari-packages/react-file-upload/styles";
 @import "@virtari-packages/react-form/styles";
@@ -79,7 +80,9 @@
 @import "./docs.css";
 @import "./gray-shade-maker.css";
 @import "./color-generator.css";
-@import "@fontsource-variable/mona-sans/wdth.css";
+@import "./fonts.css";
 @import "./shell.css";
 @import "./site.css";
 @import "./stage.css";
+@import "./app.css";
+@import "./hero.css";

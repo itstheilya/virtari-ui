@@ -13,7 +13,7 @@ Copy the source into an app that is [set up for Virtari Native](https://github.c
 npx virtari add bottom-nav
 ```
 
-It uses `react-native-gesture-handler`, `react-native-reanimated`, `react-native-safe-area-context`, `react-native-worklets`. The package itself is not on a registry yet.
+It uses `react-native-gesture-handler`, `react-native-reanimated`, `react-native-safe-area-context`. The package itself is not on a registry yet.
 
 The app needs one `VirtariProvider` at its root. See the [Virtari Native README](https://github.com/itstheilya/virtari-ui/tree/main/native#readme).
 
@@ -41,6 +41,7 @@ From the example page (`Over content`):
 - useAutoHide() returns hidden and onScroll. Give onScroll to the screen's scroll view with scrollEventThrottle={16} and hidden to BottomNav: the bar slides away going down and returns going up. With reduced motion it stays.
 - badge is true for a dot, a number for a count (99+ above 99) or your own node. A count is added to the item's spoken name as "3 unread"; replace the words with badgeLabel.
 - BottomNavFab is the one main action, raised out of the bar. Put it between the items and give it a label. In a rail and in a low bar it sits in line.
+- With liquidGlass the material and floating marks rest as a soft darker pill as wide as their item, and lift into a drop of clear glass, 16 points larger, while held, dragged or on their way after a press. Resting a finger on another item draws it over. underline keeps its line and ios has no mark.
 
 ## Limits and mistakes to avoid
 

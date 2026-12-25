@@ -59,6 +59,7 @@ Render the screen at 375, 768 and 1280 wide, in light and dark, and with `dir="r
 | Can every control be reached and operated by keyboard, with a visible focus ring? | a `div` with a click handler, or an outline removed by a parent's `overflow` |
 | Does every control have a visible label or an accessible name? | a placeholder used as a label, or an icon-only button without `aria-label` |
 | Do empty, loading, error and disabled states exist? | only the full state was built |
+| Throw inside a page and open an unknown address. Is the error page as tall as its window or region, in its exact middle, with a way on? | no `ErrorBoundary`, or an `EmptyState` or `Alert` in place of `ErrorPage` |
 | Does long text (a 40-character name, a translated label) still fit? | truncation without a way to read the rest |
 | With reduced motion on, does anything still move? | motion written with raw durations |
 

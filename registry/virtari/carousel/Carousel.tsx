@@ -46,6 +46,7 @@ import {
   Zoom,
 } from "swiper/modules";
 import { Momentum, SLIDE_MS } from "./momentum";
+import { Effects, isOwnEffect } from "./effects";
 
 /** Intent palette — drives nav/pagination chrome only. */
 export type CarouselColor =
@@ -72,9 +73,17 @@ export type CarouselPaginationLook = "bullets" | "bars";
 /** Where the pagination sits relative to the track. */
 export type CarouselPaginationPosition = "bottom" | "top" | "outside";
 
-/** Built-in transition effects (3D effects also require their CSS). */
+/**
+ * How one slide gives way to the next. `depth`, `reveal`, `stack` and `focus`
+ * follow the finger and need no extra CSS. The others are Swiper's own; its 3D
+ * effects also need their CSS.
+ */
 export type CarouselEffect =
   | "slide"
+  | "depth"
+  | "reveal"
+  | "stack"
+  | "focus"
   | "fade"
   | "cube"
   | "coverflow"
@@ -84,6 +93,10 @@ export type CarouselEffect =
 
 const EFFECT_MODULES: Record<CarouselEffect, unknown> = {
   slide: null,
+  depth: null,
+  reveal: null,
+  stack: null,
+  focus: null,
   fade: EffectFade,
   cube: EffectCube,
   coverflow: EffectCoverflow,
@@ -201,7 +214,15 @@ export interface CarouselProps
   /** Virtual slides (large datasets). */
   virtual?: boolean | SwiperProps["virtual"];
 
-  /** Transition effect (slide, fade, cube, …). */
+  /**
+   * How slides change. `slide` moves a row. `depth`: the slide that leaves steps
+   * back and dims while the next comes over it. `reveal`: the next slide is
+   * uncovered behind a moving edge. `stack`: a pile of cards, the next ones peek
+   * out below. `focus`: the middle slide at full size between smaller, softer
+   * neighbours (defaults to `centeredSlides` and `slidesPerView={1.4}`). All four
+   * follow the finger. `fade`, `cube`, `coverflow`, `flip`, `creative` and `cards`
+   * are Swiper's.
+   */
   effect?: CarouselEffect;
 
   /** Orientation — `horizontal` (default) or `vertical`. */
@@ -240,7 +261,7 @@ function resolveModules(
     | "effect"
   >,
 ): SwiperOptions["modules"] {
-  const list: unknown[] = [A11y, Momentum];
+  const list: unknown[] = [A11y, Momentum, Effects];
   if (props.navigation) list.push(Navigation);
   if (props.pagination) list.push(Pagination);
   if (props.autoplay) list.push(Autoplay);
@@ -385,6 +406,12 @@ export function Carousel({
   const buttonVariant = VARIANT_TO_BUTTON[variant];
   const buttonSize = SIZE_TO_BUTTON[size];
 
+  const ownEffect = isOwnEffect(effect);
+  /* The stylesheet draws these effects from the attribute; the module has to look again. */
+  useEffect(() => {
+    if (swiper && !swiper.destroyed) swiper.update();
+  }, [swiper, effect]);
+
   const isVertical = orientation === "vertical";
   const PrevIcon = isVertical ? IconChevronUp : IconChevronLeft;
   const NextIcon = isVertical ? IconChevronDown : IconChevronRight;
@@ -401,6 +428,7 @@ export function Carousel({
       data-pagination={paginationLook !== "bullets" ? paginationLook : undefined}
       data-pagination-position={paginationPosition !== "bottom" ? paginationPosition : undefined}
       data-orientation={isVertical ? "vertical" : undefined}
+      data-effect={ownEffect ? effect : undefined}
       dir={rtl ? "rtl" : undefined}
     >
       {topSlot}
@@ -413,6 +441,8 @@ export function Carousel({
           speed={speed}
           resistanceRatio={0.7}
           longSwipesRatio={0.35}
+          watchSlidesProgress
+          {...(effect === "focus" ? { centeredSlides: true, slidesPerView: 1.4 } : undefined)}
           direction={isVertical ? "vertical" : "horizontal"}
           dir={direction}
           navigation={
@@ -452,7 +482,7 @@ export function Carousel({
           thumbs={liveThumbs}
           grid={grid}
           virtual={virtual as SwiperProps["virtual"]}
-          effect={effect === "slide" ? undefined : effect}
+          effect={effect === "slide" || ownEffect ? undefined : effect}
           {...swiperProps}
         >
           {children}
@@ -470,7 +500,7 @@ export function Carousel({
               className="vds-carousel-nav vds-carousel-nav--prev"
               data-position="prev"
             >
-              {prevIcon ?? <PrevIcon size={iconSizeFor(size)} {...iconStrokeProps} />}
+              {prevIcon ?? <PrevIcon size={iconSizeFor(size)} data-lean={isVertical ? "up" : "start"} {...iconStrokeProps} />}
             </Button>
             <Button
               ref={setNextEl}
@@ -482,7 +512,7 @@ export function Carousel({
               className="vds-carousel-nav vds-carousel-nav--next"
               data-position="next"
             >
-              {nextIcon ?? <NextIcon size={iconSizeFor(size)} {...iconStrokeProps} />}
+              {nextIcon ?? <NextIcon size={iconSizeFor(size)} data-lean={isVertical ? "down" : "end"} {...iconStrokeProps} />}
             </Button>
           </>
         )}

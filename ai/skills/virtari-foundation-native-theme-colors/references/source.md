@@ -187,7 +187,7 @@ export function createTheme(options: ThemeOptions = {}): Theme {
     spacing,
     size: density === "touch" ? touchSizes : pointerSizes,
     targetMin: density === "touch" ? 44 : 24,
-    radius: radii[radius],
+    radius: mode.radius && options.radius === undefined ? { ...radii[radius], ...mode.radius } : radii[radius],
     shadow: shadows,
     elevation,
     layer: layers,

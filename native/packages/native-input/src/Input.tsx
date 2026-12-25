@@ -7,7 +7,8 @@ import { ADDON_WASH, INPUT_SIZES, INPUT_TYPES, inputFontSize, textStart, type In
 import { InputShell, ShellSlot, iconSlot, useShell, type InputShellProps } from "./InputShell";
 
 /* Chromium draws an `auto` outline whatever its width, so the style goes too. The frame carries the focus ring. */
-const WEB_NO_OUTLINE = { outlineStyle: "none", outlineWidth: 0 } as unknown as TextStyle;
+// Positioned, because a browser paints an input that is not under the glass of its field.
+const WEB_NO_OUTLINE = { outlineStyle: "none", outlineWidth: 0, position: "relative" } as unknown as TextStyle;
 
 export interface InputProps extends Omit<TextInputProps, "style" | "ref" | "editable" | "multiline" | "readOnly">, Pick<FieldControlProps, "invalid" | "required" | "disabled" | "readOnly"> {
   /** `md` is 44 points on touch. */

@@ -43,6 +43,7 @@ From the example page (`Single`):
 - marks is true for a dot on every step, or a list of values and { value, label }. End labels stay inside the slider.
 - orientation="vertical" is 200 points long unless style gives a height, and grows upward. inverted swaps the ends of either orientation. Right-to-left is mirrored by itself.
 - Swipe up and down with VoiceOver or TalkBack moves it by accessibilityStep, which defaults to step. Raise it for long ranges.
+- With liquidGlass the held thumb becomes a drop of clear glass, long along the track, that shows the track through it and stretches with its speed. A thumb moved by key is not one.
 
 ## Limits and mistakes to avoid
 
@@ -51,6 +52,7 @@ From the example page (`Single`):
 - marks={true} draws nothing above 50 steps. Pass the values worth marking.
 - The bubble needs about 40 points of room above the slider and covers what is there. A vertical slider's bubble is at most 76 points wide.
 - A vertical slider in a vertically scrolling page takes the drags that begin on it.
+- The lens comes from native-primitives, which the slider now depends on.
 
 ## Exports
 

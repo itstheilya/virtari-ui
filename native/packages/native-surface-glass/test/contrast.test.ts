@@ -25,13 +25,13 @@ describe.each(["light", "dark", "dark-oled"] as const)("glass in %s", (scheme) =
       contrast(parse(theme.color[ink]), over(parse(theme.surface[role].fill), parse(backdrop)))));
   };
 
-  test("muted text is readable over any backdrop on glass, and on liquid cards and fields", () => {
+  test("muted text is readable over any backdrop on glass, and a placeholder in a liquid field", () => {
     for (const role of ["surface", "navigation", "overlay"] as const) expect(worst(glass, role, "textMuted")).toBeGreaterThanOrEqual(4.5);
-    expect(worst(liquidGlass, "surface", "textMuted")).toBeGreaterThanOrEqual(4.5);
     expect(worst(liquidGlass, "field", "textPlaceholder")).toBeGreaterThanOrEqual(4.5);
   });
 
-  test("primary text is readable on what floats in liquid glass", () => {
-    for (const role of ["navigation", "overlay"] as const) expect(worst(liquidGlass, role, "text")).toBeGreaterThanOrEqual(4.5);
+  // Liquid glass is clear all over: only primary ink is held on it. Its own package tests every system.
+  test("primary text is readable on liquid glass", () => {
+    for (const role of ["surface", "navigation", "overlay"] as const) expect(worst(liquidGlass, role, "text")).toBeGreaterThanOrEqual(4.5);
   });
 });

@@ -81,7 +81,7 @@ export function PasswordStrengthMeter({
       ref={ref}
       style={[
         { gap: theme.space[3] },
-        showRequirements ? { padding: theme.space[3], borderRadius: theme.radius.input, backgroundColor: theme.color.surfaceRaised } : null,
+        showRequirements ? { padding: theme.space[3], borderRadius: theme.radius.control, backgroundColor: theme.color.surfaceRaised } : null,
         style,
       ]}
     >

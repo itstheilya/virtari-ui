@@ -60,7 +60,8 @@ Gestures use the hooks of Gesture Handler 3 (`usePanGesture({ onActivate, onUpda
 
 - `native-core`: `VirtariProvider`, `ThemeScope`, `useTheme`, `createStyles`, `useDirection`, `useReducedMotion`, `Surface`, `BaseText`, `controlText`, `readableText`, `ContentStyleContext`, `useContentStyle`, `FieldContext`, `useFieldControl`, `Portal`, `PortalHost`, and everything from `native-tokens`
 - `native-utils`: `SPRINGS`, `springTo`, `fadeTo`, `rubberBand`, `withAlpha`, `useControllableState`, `useEvent`, `mergeRefs`, `composeHandlers`, ref types
-- `native-primitives`: `Pressable`, `Slot`, `Overlay`, `usePresence`, `useAnchor`, `useDismissKey`, `Collapse`, `FieldFrame`, `fieldFrameStyle`, `useTravel` (a selection indicator that springs between items and can be dragged), `SpinnerRing`
+- `native-primitives`: `Pressable`, `Slot`, `Overlay`, `usePresence`, `useAnchor`, `useDismissKey`, `Collapse`, `FieldFrame`, `fieldFrameStyle`, `SpinnerRing`
+- `native-travel`: `useTravel` (a selection indicator that springs between items and can be dragged), `TravelDrop` and `GlassDrop` (the clear drop it becomes in liquid glass)
 - `native-icons`: `<Icon icon={IconCheck} />`; import each icon by itself, `import IconCheck from "@tabler/icons-react-native/IconCheck"`, because the package index loads thousands
 - `native-text`: `Text`, `Heading`
 - `native-surface-bordered`, `-elevated`, `-glass`, `-liquid-glass`: one mode object each, for `surfaceStyle`. Only an app imports them

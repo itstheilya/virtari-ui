@@ -15,6 +15,7 @@ React Native packages ship no stylesheet. Styles are objects built from the them
 
 - `Lab` (type) from `@virtari-packages/native-shaders-core`; source: `native/packages/native-shaders-core/src/types.ts`.
 - `ShaderParam` (type) from `@virtari-packages/native-shaders-core`; source: `native/packages/native-shaders-core/src/types.ts`.
+- `ShaderInputKind` (type) from `@virtari-packages/native-shaders-core`; source: `native/packages/native-shaders-core/src/types.ts`.
 - `ShaderDefinition` (type) from `@virtari-packages/native-shaders-core`; source: `native/packages/native-shaders-core/src/types.ts`.
 - `ShaderPalette` (type) from `@virtari-packages/native-shaders-core`; source: `native/packages/native-shaders-core/src/types.ts`.
 - `SHADER_STRENGTH` (export) from `@virtari-packages/native-shaders-core`; source: `native/packages/native-shaders-core/src/settings.ts`.
@@ -33,6 +34,15 @@ React Native packages ship no stylesheet. Styles are objects built from the them
 - `VERTEX` (export) from `@virtari-packages/native-shaders-core`; source: `native/packages/native-shaders-core/src/index.ts`.
 - `toGlsl` (export) from `@virtari-packages/native-shaders-core`; source: `native/packages/native-shaders-core/src/index.ts`.
 - `toSksl` (export) from `@virtari-packages/native-shaders-core`; source: `native/packages/native-shaders-core/src/index.ts`.
+- `createInput` (export) from `@virtari-packages/native-shaders-core`; source: `native/packages/native-shaders-core/src/index.ts`.
+- `inputUniforms` (export) from `@virtari-packages/native-shaders-core`; source: `native/packages/native-shaders-core/src/index.ts`.
+- `moveInput` (export) from `@virtari-packages/native-shaders-core`; source: `native/packages/native-shaders-core/src/index.ts`.
+- `placeInput` (export) from `@virtari-packages/native-shaders-core`; source: `native/packages/native-shaders-core/src/index.ts`.
+- `pressInput` (export) from `@virtari-packages/native-shaders-core`; source: `native/packages/native-shaders-core/src/index.ts`.
+- `releaseInput` (export) from `@virtari-packages/native-shaders-core`; source: `native/packages/native-shaders-core/src/index.ts`.
+- `scrollInput` (export) from `@virtari-packages/native-shaders-core`; source: `native/packages/native-shaders-core/src/index.ts`.
+- `stepInput` (export) from `@virtari-packages/native-shaders-core`; source: `native/packages/native-shaders-core/src/index.ts`.
+- `ShaderInputState` (type) from `@virtari-packages/native-shaders-core`; source: `native/packages/native-shaders-core/src/index.ts`.
 - `grainTile` (export) from `@virtari-packages/native-shaders-core`; source: `native/packages/native-shaders-core/src/index.ts`.
 - `mesh` (export) from `@virtari-packages/native-shaders-core`; source: `native/packages/native-shaders-core/src/shaders/index.ts`.
 - `liquid` (export) from `@virtari-packages/native-shaders-core`; source: `native/packages/native-shaders-core/src/shaders/index.ts`.
@@ -46,6 +56,29 @@ React Native packages ship no stylesheet. Styles are objects built from the them
 - `contour` (export) from `@virtari-packages/native-shaders-core`; source: `native/packages/native-shaders-core/src/shaders/index.ts`.
 - `wake` (export) from `@virtari-packages/native-shaders-core`; source: `native/packages/native-shaders-core/src/shaders/index.ts`.
 - `halo` (export) from `@virtari-packages/native-shaders-core`; source: `native/packages/native-shaders-core/src/shaders/index.ts`.
+- `chrome` (export) from `@virtari-packages/native-shaders-core`; source: `native/packages/native-shaders-core/src/shaders/index.ts`.
+- `caustics` (export) from `@virtari-packages/native-shaders-core`; source: `native/packages/native-shaders-core/src/shaders/index.ts`.
+- `foam` (export) from `@virtari-packages/native-shaders-core`; source: `native/packages/native-shaders-core/src/shaders/index.ts`.
+- `pins` (export) from `@virtari-packages/native-shaders-core`; source: `native/packages/native-shaders-core/src/shaders/index.ts`.
+- `filaments` (export) from `@virtari-packages/native-shaders-core`; source: `native/packages/native-shaders-core/src/shaders/index.ts`.
+- `nebula` (export) from `@virtari-packages/native-shaders-core`; source: `native/packages/native-shaders-core/src/shaders/index.ts`.
+- `dust` (export) from `@virtari-packages/native-shaders-core`; source: `native/packages/native-shaders-core/src/shaders/index.ts`.
+- `ripple` (export) from `@virtari-packages/native-shaders-core`; source: `native/packages/native-shaders-core/src/shaders/index.ts`.
+- `trail` (export) from `@virtari-packages/native-shaders-core`; source: `native/packages/native-shaders-core/src/shaders/index.ts`.
+- `cloth` (export) from `@virtari-packages/native-shaders-core`; source: `native/packages/native-shaders-core/src/shaders/index.ts`.
+- `stir` (export) from `@virtari-packages/native-shaders-core`; source: `native/packages/native-shaders-core/src/shaders/index.ts`.
+- `filings` (export) from `@virtari-packages/native-shaders-core`; source: `native/packages/native-shaders-core/src/shaders/index.ts`.
+- `relief` (export) from `@virtari-packages/native-shaders-core`; source: `native/packages/native-shaders-core/src/shaders/index.ts`.
+- `portal` (export) from `@virtari-packages/native-shaders-core`; source: `native/packages/native-shaders-core/src/shaders/index.ts`.
+- `strata` (export) from `@virtari-packages/native-shaders-core`; source: `native/packages/native-shaders-core/src/shaders/index.ts`.
+- `current` (export) from `@virtari-packages/native-shaders-core`; source: `native/packages/native-shaders-core/src/shaders/index.ts`.
+- `melt` (export) from `@virtari-packages/native-shaders-core`; source: `native/packages/native-shaders-core/src/shaders/index.ts`.
+- `pull` (export) from `@virtari-packages/native-shaders-core`; source: `native/packages/native-shaders-core/src/shaders/index.ts`.
+- `swipe` (export) from `@virtari-packages/native-shaders-core`; source: `native/packages/native-shaders-core/src/shaders/index.ts`.
+- `level` (export) from `@virtari-packages/native-shaders-core`; source: `native/packages/native-shaders-core/src/shaders/index.ts`.
+- `edge` (export) from `@virtari-packages/native-shaders-core`; source: `native/packages/native-shaders-core/src/shaders/index.ts`.
+- `reveal` (export) from `@virtari-packages/native-shaders-core`; source: `native/packages/native-shaders-core/src/shaders/index.ts`.
+- `voice` (export) from `@virtari-packages/native-shaders-core`; source: `native/packages/native-shaders-core/src/shaders/index.ts`.
 
 ## Source type declarations
 
@@ -71,6 +104,80 @@ Source: `native/packages/native-shaders-core/src/grain.ts`
 
 ```tsx
 export function grainTile(size = 128): Uint8ClampedArray;
+```
+
+Source: `native/packages/native-shaders-core/src/input.ts`
+
+```tsx
+export interface ShaderInputState {
+  /** Where the finger is, 0 to 1 in the box, and whether it is there. */
+  aim: Three;
+  /** The same, eased. This is `u_pointer`. */
+  place: Three;
+  /** Eased speed of the finger in boxes per second, -1 to 1 on each axis. */
+  velocity: [number, number];
+  /** 0 to 1 while pressed. A spring, so it passes 1 for a moment and swings after release. */
+  hold: number;
+  holdSpeed: number;
+  pressed: boolean;
+  /** Six points on a chain behind the finger, nearest first, each with its strength. */
+  trail: Three[];
+  /** The last four presses: place, then seconds since. A negative age is an empty place. */
+  taps: Three[];
+  nextTap: number;
+  /** How far the box has passed through the screen, 0 to 1, and the eased scroll speed, -1 to 1. */
+  scroll: [number, number];
+  scrollAim: number;
+  scrolled: number;
+}
+```
+
+Source: `native/packages/native-shaders-core/src/input.ts`
+
+```tsx
+export function createInput(): ShaderInputState;
+```
+
+Source: `native/packages/native-shaders-core/src/input.ts`
+
+```tsx
+export function moveInput(state: ShaderInputState, x: number, y: number): void;
+```
+
+Source: `native/packages/native-shaders-core/src/input.ts`
+
+```tsx
+export function pressInput(state: ShaderInputState, x: number, y: number): void;
+```
+
+Source: `native/packages/native-shaders-core/src/input.ts`
+
+```tsx
+export function releaseInput(state: ShaderInputState, gone: boolean): void;
+```
+
+Source: `native/packages/native-shaders-core/src/input.ts`
+
+```tsx
+export function scrollInput(state: ShaderInputState, place: number, moved: number): void;
+```
+
+Source: `native/packages/native-shaders-core/src/input.ts`
+
+```tsx
+export function placeInput(state: ShaderInputState, place: number): void;
+```
+
+Source: `native/packages/native-shaders-core/src/input.ts`
+
+```tsx
+export function stepInput(state: ShaderInputState, seconds: number): boolean;
+```
+
+Source: `native/packages/native-shaders-core/src/input.ts`
+
+```tsx
+export function inputUniforms(state: ShaderInputState, kinds: readonly ShaderInputKind[] = []): Record<string, number | number[]>;
 ```
 
 Source: `native/packages/native-shaders-core/src/palettes.ts`
@@ -140,6 +247,12 @@ export interface ShaderParam {
 Source: `native/packages/native-shaders-core/src/types.ts`
 
 ```tsx
+export type ShaderInputKind = "pointer" | "trail" | "taps" | "scroll";
+```
+
+Source: `native/packages/native-shaders-core/src/types.ts`
+
+```tsx
 export interface ShaderDefinition<Params extends string = string> {
   name: string;
   /**
@@ -161,8 +274,8 @@ export interface ShaderDefinition<Params extends string = string> {
   still: number;
   /** Default film grain, 0 to 1. */
   grain?: number;
-  /** True when the source reads `u_pointer`. */
-  pointer?: boolean;
+  /** What it reacts to. Only these uniforms exist in the source. */
+  input?: readonly ShaderInputKind[];
 }
 ```
 
@@ -183,20 +296,44 @@ export interface ShaderPalette {
 - `native/packages/native-shaders-core/src/glsl.ts`
 - `native/packages/native-shaders-core/src/grain.ts`
 - `native/packages/native-shaders-core/src/index.ts`
+- `native/packages/native-shaders-core/src/input.ts`
 - `native/packages/native-shaders-core/src/palettes.ts`
 - `native/packages/native-shaders-core/src/settings.ts`
 - `native/packages/native-shaders-core/src/shaders/aurora.ts`
+- `native/packages/native-shaders-core/src/shaders/caustics.ts`
+- `native/packages/native-shaders-core/src/shaders/chrome.ts`
+- `native/packages/native-shaders-core/src/shaders/cloth.ts`
 - `native/packages/native-shaders-core/src/shaders/contour.ts`
+- `native/packages/native-shaders-core/src/shaders/current.ts`
 - `native/packages/native-shaders-core/src/shaders/dots.ts`
+- `native/packages/native-shaders-core/src/shaders/dust.ts`
+- `native/packages/native-shaders-core/src/shaders/edge.ts`
+- `native/packages/native-shaders-core/src/shaders/filaments.ts`
+- `native/packages/native-shaders-core/src/shaders/filings.ts`
 - `native/packages/native-shaders-core/src/shaders/film.ts`
 - `native/packages/native-shaders-core/src/shaders/fluted.ts`
+- `native/packages/native-shaders-core/src/shaders/foam.ts`
 - `native/packages/native-shaders-core/src/shaders/gel.ts`
 - `native/packages/native-shaders-core/src/shaders/halo.ts`
 - `native/packages/native-shaders-core/src/shaders/index.ts`
+- `native/packages/native-shaders-core/src/shaders/level.ts`
 - `native/packages/native-shaders-core/src/shaders/liquid.ts`
+- `native/packages/native-shaders-core/src/shaders/melt.ts`
 - `native/packages/native-shaders-core/src/shaders/mesh.ts`
+- `native/packages/native-shaders-core/src/shaders/nebula.ts`
+- `native/packages/native-shaders-core/src/shaders/pins.ts`
+- `native/packages/native-shaders-core/src/shaders/portal.ts`
+- `native/packages/native-shaders-core/src/shaders/pull.ts`
+- `native/packages/native-shaders-core/src/shaders/relief.ts`
+- `native/packages/native-shaders-core/src/shaders/reveal.ts`
+- `native/packages/native-shaders-core/src/shaders/ripple.ts`
 - `native/packages/native-shaders-core/src/shaders/silk.ts`
 - `native/packages/native-shaders-core/src/shaders/smoke.ts`
+- `native/packages/native-shaders-core/src/shaders/stir.ts`
+- `native/packages/native-shaders-core/src/shaders/strata.ts`
+- `native/packages/native-shaders-core/src/shaders/swipe.ts`
+- `native/packages/native-shaders-core/src/shaders/trail.ts`
+- `native/packages/native-shaders-core/src/shaders/voice.ts`
 - `native/packages/native-shaders-core/src/shaders/wake.ts`
 - `native/packages/native-shaders-core/src/types.ts`
 - `native/packages/native-shaders-core/package.json`

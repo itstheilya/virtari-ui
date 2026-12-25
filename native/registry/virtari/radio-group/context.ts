@@ -1,6 +1,6 @@
 import { createContext, useContext } from "react";
 import type { ChoiceSize } from "../checkbox";
-import type { Travel } from "../../lib/primitives";
+import type { Travel } from "../../lib/travel";
 
 export type RadioSize = ChoiceSize;
 
@@ -25,5 +25,7 @@ export interface SegmentedContextValue {
   /** The segment under the finger while dragging, otherwise the selected one. */
   over: string | null;
   vertical: boolean;
+  /** The track is drawn as glass. */
+  glass: boolean;
 }
 export const SegmentedContext = createContext<SegmentedContextValue | null>(null);

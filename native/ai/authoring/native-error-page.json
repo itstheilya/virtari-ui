@@ -1,0 +1,24 @@
+{
+  "id": "native-error-page",
+  "category": "feedback",
+  "description": "A full-height, centered screen for a crash, a missing page, no access, no connection or maintenance, and the error boundary that shows it.",
+  "guidance": [
+    "Use ErrorPage when an error or a missing thing takes the place of a whole screen or a whole region. A failed part of a screen that still works is an Alert, and a list with nothing in it is an EmptyState.",
+    "fill=\"screen\" (the default) takes the whole window: it scrolls when the text is large, and it adds the safe area itself. Render it in place of the screen, not inside a ScrollView or a SafeAreaView.",
+    "fill=\"region\" fills what its parent has left, at least 384 points, and leaves headers and tabs in place. Its parent needs flex: 1, or a ScrollView with flexGrow: 1 on contentContainerStyle.",
+    "The order is ErrorPageMedia, ErrorPageCode, ErrorPageTitle, ErrorPageDescription, ErrorPageActions. The message is in the exact middle. Do not add padding, margins or a Center around it.",
+    "ErrorPageArt draws the kinds crash, not-found, forbidden, offline and maintenance in the theme's colors, and mirrors in right-to-left. Its parts move into place once, and stand still with reduced motion.",
+    "Say what happened, whether anything was lost, and what to do. Give one solid Button size=\"lg\" and at most one ghost one. On a phone they stand one above the other.",
+    "Put ErrorPageDetails with a CodeBlock in footer. It stays closed at the bottom and does not move the message while there is room.",
+    "Wrap the app in one ErrorBoundary with a screen, and each navigator screen in one with a region. fallback gets { error, reset }, onError is the place to report, and resetKeys={[route]} clears the error when the person moves on.",
+    "Set focusOnMount when the page replaces something a person was using. The screen reader then moves to the title."
+  ],
+  "pitfalls": [
+    "ErrorBoundary catches errors thrown while rendering. Errors in handlers, timers and promises do not reach it: catch them and set state.",
+    "The outermost ErrorBoundary must be inside VirtariProvider, because ErrorPage reads the theme and the safe area. An error in the provider itself is not covered.",
+    "ErrorPageTitle is a level 1 heading. Set level={2} in a region under a screen title.",
+    "The picture is hidden from screen readers, so the title has to say what happened.",
+    "Never show a stack trace, an address or a token of the person in the visible message. In production leave technical details out, or show only a reference number."
+  ],
+  "related": ["native-button", "native-empty-state", "native-alert", "native-code"]
+}
