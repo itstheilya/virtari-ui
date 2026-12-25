@@ -219,15 +219,17 @@ export function legible(face: Pick<GlassFace, 'dark' | 'lift' | 'gain' | 'curve'
   for (let i = 0; i < 8 && through(face, levels.lowR, levels.lowG, levels.lowB, face.lift + lift) < LEGIBLE.light; i++) lift += 0.04
   return { dim: 0, lift }
 }
-/** The same for glass with no face, only a cover of its own colour (black or white): how much of it the brightest, or the darkest, part behind it needs. */
-export function legibleCover(levels: GlassLevels, dark: boolean) {
+/** The same for glass with no face, only a cover of its own colour (`tint`: black or white, or a dye): how much of it the brightest, or the darkest, part behind it needs. */
+export function legibleCover(levels: GlassLevels, dark: boolean, tint?: readonly [number, number, number]) {
   const [r, g, b] = dark ? [levels.highR, levels.highG, levels.highB] : [levels.lowR, levels.lowG, levels.lowB]
-  const to = dark ? 0 : 1
+  const to = tint ?? (dark ? [0, 0, 0] : [1, 1, 1])
+  // Text on dyed glass has the dye's own hue, so it is less far from it than black or white is.
+  const need = tint ? { dark: LEGIBLE.dark * 0.8, light: LEGIBLE.light * 1.35 } : LEGIBLE
   const at = (cover: number) => {
-    const mixed = (c: number) => linear(c + (to - c) * cover)
-    return 0.2126 * mixed(r) + 0.7152 * mixed(g) + 0.0722 * mixed(b)
+    const mixed = (c: number, i: 0 | 1 | 2) => linear(c + (to[i] - c) * cover)
+    return 0.2126 * mixed(r, 0) + 0.7152 * mixed(g, 1) + 0.0722 * mixed(b, 2)
   }
-  const reads = (cover: number) => (dark ? at(cover) <= LEGIBLE.dark : at(cover) >= LEGIBLE.light)
+  const reads = (cover: number) => (dark ? at(cover) <= need.dark : at(cover) >= need.light)
   if (reads(0)) return 0
   let none = 0
   let all = 1

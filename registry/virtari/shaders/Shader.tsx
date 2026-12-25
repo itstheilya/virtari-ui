@@ -142,7 +142,11 @@ export function Shader<P extends string = string>({
       }, context!);
       if (result === "wait") return;
       stale = false;
-      if (result === "done") area.dataset.ready = "";
+      if (result === "done") {
+        area.dataset.ready = "";
+        // Glass in front of it keeps a picture of the page, which is out of date now.
+        target!.dispatchEvent(new Event("vds-picture", { bubbles: true }));
+      }
       // It did not compile. The plain gradient stays, and the loop ends with the next frame.
       else broken = true;
     }
@@ -182,6 +186,8 @@ export function Shader<P extends string = string>({
       calm.addEventListener("change", wake);
     }
     scheme.addEventListener("change", recolor);
+    // Styles that arrive after the script bring the real colors with them.
+    if (document.readyState !== "complete") window.addEventListener("load", recolor, { once: true });
     redraw.current = (fresh) => (fresh ? recolor() : wake());
     return () => {
       redraw.current = () => {};
@@ -189,6 +195,7 @@ export function Shader<P extends string = string>({
       sizes.disconnect();
       sight.disconnect();
       themes.disconnect();
+      window.removeEventListener("load", recolor);
       active.removeEventListener("pointermove", move);
       active.removeEventListener("pointerenter", enter);
       active.removeEventListener("pointerleave", leave);

@@ -171,7 +171,7 @@ export type SurfaceStyle = "bordered" | "tonal" | "elevated" | "glass" | "liquid
 const SETTINGS_KEY = "virtari.docs.settings";
 const RADIUS_MODES: RadiusMode[] = ["sharp", "soft", "round", "pill"];
 
-type Settings = {
+export type Settings = {
   dark: boolean;
   radius: RadiusMode;
   direction: Direction;
@@ -218,9 +218,10 @@ function readSettings(): Settings {
   }
 }
 
-export default function App() {
+/** `start` wins over the saved settings: the look of the page the docs were opened from. */
+export default function App({ start }: { start?: Partial<Settings> } = {}) {
   const { i18n, t } = useTranslation();
-  const saved = readSettings();
+  const saved = { ...readSettings(), ...start };
   const route = useHashRoute();
   const [hashLocale, activePage] = route.split("|") as [Locale, string];
   const [dark, setDark] = useState(() => saved.dark);
