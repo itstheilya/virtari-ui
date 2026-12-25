@@ -135,3 +135,13 @@ test("a chart grows with its own width, and a height that is set stays", async (
   await layout(1200);
   expect(heights()).toEqual([400, 180]);
 });
+
+test("a missing value leaves no mark that cannot be drawn or read", async () => {
+  const view = await render(<RankChart data={[{ key: "a", label: "Known", value: 4 }, { key: "b", label: "Unknown", value: NaN }]} />);
+  expect(JSON.stringify(view.toJSON())).not.toContain("NaN%");
+  await view.unmount();
+  await render(<HeatmapChart rows={["Mon"]} columns={[]} cells={[]} />);
+  await layout();
+  await adjust("increment");
+  expect(screen.getByRole("adjustable").props.accessibilityValue).toEqual({ text: undefined });
+});

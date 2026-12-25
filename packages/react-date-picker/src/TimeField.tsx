@@ -34,6 +34,7 @@ import {
   type MobilePickerSizeMode,
   type PickerOverlayMode,
   PickerActionBar,
+  focusPickerOnOpen,
   useFocusReturn,
   useIsMobileViewport,
 } from "./picker-overlay";
@@ -238,6 +239,11 @@ const TimeFieldContent = forwardRef<HTMLDivElement, TimeFieldProps>(function Tim
             event.stopPropagation();
             openOrDelegate();
           }}
+          onKeyDown={(event) => {
+            // The field group's press handler cancels Enter and Space on a
+            // button inside it, which would stop the browser from clicking it.
+            if (event.key === "Enter" || event.key === " ") event.stopPropagation();
+          }}
         >
           <ClockIcon />
         </button>
@@ -273,7 +279,7 @@ const TimeFieldContent = forwardRef<HTMLDivElement, TimeFieldProps>(function Tim
               collisionPadding={8}
               className="vds-time-field-picker-content"
               dir={direction}
-              onOpenAutoFocus={(event) => event.preventDefault()}
+              onOpenAutoFocus={focusPickerOnOpen}
               {...focusReturn}
             >
               <TimePickerPanel

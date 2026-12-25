@@ -173,6 +173,8 @@ export function Carousel({
   const reach = Math.max(1, Math.floor(perView));
   const slack: [number, number] = [-8, 8], stray: [number, number] = [-12, 12];
   const pan = usePanGesture({
+    // @ts-expect-error Not in the types. Without it, browsers block scrolling again after every render.
+    touchAction: vertical ? "pan-x" : "pan-y",
     enabled: allowTouchMove && track.maxIndex > 0,
     activeOffsetX: vertical ? undefined : slack,
     activeOffsetY: vertical ? slack : undefined,

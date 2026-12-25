@@ -53,7 +53,11 @@ test("backspace gets past the marks that formatting adds", () => {
 test("the sheet searches by name, code and script, and picks", async () => {
   await render(<PhoneInput label="Mobile" />);
   await fireEvent.press(screen.getByRole("button", { name: /Country: United States/ }));
+  // A screen reader hears a named dialog and can close it with its escape gesture.
   const search = screen.getByLabelText("Search by country or code");
+  let sheet = search.parent;
+  while (sheet && sheet.props.role !== "dialog") sheet = sheet.parent;
+  expect(sheet?.props).toMatchObject({ accessibilityLabel: "Country", onAccessibilityEscape: expect.any(Function) });
   await fireEvent.changeText(search, "zzz");
   expect(screen.getByText("No matching country")).toBeTruthy();
   await fireEvent.changeText(search, "german");

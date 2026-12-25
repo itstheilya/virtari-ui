@@ -50,7 +50,7 @@ export function RankChart({ data, limit = 8, color = 1, onSelect, ...frame }: Ra
           >
             {ranked.map((item, rank) => (
               <RankRow
-                key={item.key} item={item} rank={rank} share={Math.max(0, item.value / max)} color={chartColor(state.theme, item.color ?? color)} state={state}
+                key={item.key} item={item} rank={rank} share={Math.max(0, item.value / max) || 0} color={chartColor(state.theme, item.color ?? color)} state={state}
                 on={active === item.key} dim={active !== null && active !== item.key} words={`${rank + 1}. ${seriesLabel(item)}, ${write(item.value)}`}
                 format={frame.format} locale={frame.locale} onPoint={(on) => point(on ? item : null, rank)} onSelect={onSelect && (() => onSelect(item))}
               />
