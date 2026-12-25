@@ -1,3 +1,4 @@
+import { water } from "../matter/water";
 import type { ShaderDefinition } from "../types";
 
 /**
@@ -16,7 +17,7 @@ export const dots: ShaderDefinition<"gap" | "size" | "wave"> = {
   },
   still: 6,
   input: ["pointer"],
-  sim: { kind: "water", reach: 54, depth: 26, speed: 240, tension: 0.6, fade: 1.2, thick: 300, level: 0.5 },
+  sim: water({ reach: 54, depth: 26, speed: 240, tension: 0.6, fade: 1.2, thick: 300, level: 0.5 }),
   source: `
 vec4 shade(vec2 uv, vec2 p, vec2 px, float t) {
   float one = 1.0 / (u_density * u_scale);

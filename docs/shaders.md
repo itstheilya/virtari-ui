@@ -226,17 +226,17 @@ At rest all of them are calm: presence, speed, hold and scroll speed are 0. The 
 
 ### Matter
 
-A spring can follow a finger. It can not carry a wave onwards after the finger has gone. For that a shader sets `sim`, and `sim.ts` moves a small grid by the laws of the matter while something moves:
+A spring can follow a finger. It can not carry a wave onwards after the finger has gone. For that a shader sets `sim` to `water({ … })` from `matter/water.ts` or `fluid({ … })` from `matter/fluid.ts`, which moves a small grid by the laws of the matter while something moves:
 
-| `sim.kind` | What it is | `vec3 sim(vec2 uv)`, in CSS pixels |
+| Matter | What it is | `vec3 sim(vec2 uv)`, in CSS pixels |
 | --- | --- | --- |
 | `water` | A surface under gravity and surface tension. The finger is a body that takes up room in it, and waves come back from the edge | The height, then the slope across and down |
 | `fluid` | A liquid that can not be compressed. The finger takes it along and whirls keep turning | How far away what is here came from, across and down, then the speed |
 
-The other numbers of `sim` (`reach`, `depth`, `speed`, `tension`, `fade`, `thick`, `level`) are described in `types.ts`. Water takes its light from the slope: a surface that is lit, bent and focused by the same slope looks like one thing. A fluid shader draws its own pattern at `uv - sim(uv).xy / u_size`, so nothing is blurred.
+An app that installs a shader without matter gets none of this code. The numbers (`reach`, `depth`, `speed`, `tension`, `fade`, `thick`, `level`) are described in `matter/grid.ts`. `wind`, also from `matter/water.ts`, is shader source for waves under a light wind: put it before `shade`. Water takes its light from the slope: a surface that is lit, bent and focused by the same slope looks like one thing. A fluid shader draws its own pattern at `uv - sim(uv).xy / u_size`, so nothing is blurred.
 
 - The grid runs on the processor and is read as a texture of half floats. A browser that can not read one shows the same picture without the matter, moved by the springs.
-- A step takes about 0.4 ms in a desktop browser. React Native does not compile this code, so it has a grid of its own (`SIM_CELLS.native`), and makes it coarser by itself when the first steps take more than 4 ms.
+- A step takes about 0.4 ms in a desktop browser. React Native does not compile this code, so it has a grid of its own (`cells.native`), and makes it coarser by itself when the first steps take more than 4 ms.
 - It stops with the picture. Waves too low to be seen are damped faster, so water rests three to six seconds after the finger has gone and ink about fifteen.
 
 A shader for a control, such as a slider or a swiped row, takes the state of that control through `params`, driven by a function, because only the application knows it.

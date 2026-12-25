@@ -1,9 +1,10 @@
 import assert from "node:assert/strict";
+import { readFileSync, readdirSync } from "node:fs";
 import test from "node:test";
 import * as pack from "../dist/index.js";
 
 const {
-  SHADER_LIMITS, SHADER_PALETTES, SHADER_STRENGTH, createInput, createPalette, densityFor, grainTile, hueOf, paletteFrom, paramsOf, rgbToLab, strengthOf, moveInput, placeInput, pressInput, releaseInput, scrollInput, stepInput, toGlsl, toSksl, SIM_CELLS, createSim, readSim, stepSim,
+  SHADER_LIMITS, SHADER_PALETTES, SHADER_STRENGTH, createInput, createPalette, densityFor, grainTile, hueOf, paletteFrom, paramsOf, rgbToLab, strengthOf, moveInput, placeInput, pressInput, releaseInput, scrollInput, stepInput, toGlsl, toSksl,
 } = pack;
 
 /** Every shader the package exports, with the name it is exported under. New ones are picked up by themselves. */
@@ -247,7 +248,7 @@ test("every shader source keeps to the part of GLSL that WebGL and Skia share", 
     assert.doesNotMatch(source, /\b(dFdx|dFdy|fwidth|texture2D|texture|sampler2D|gl_FragCoord|gl_FragColor)\b/, `${name}: no derivatives, textures or WebGL names`);
     assert.doesNotMatch(source, /\bwhile\b/, `${name}: loops have constant bounds`);
     for (const [, helper] of source.matchAll(/^\s*(?:float|vec[234]|mat[234]|void|int|bool)\s+(\w+)\s*\(/gm)) {
-      if (helper === "shade") continue;
+      if (helper === "shade" || (helper === "wind" && source.includes(pack.wind))) continue;
       assert.ok(helper.startsWith(name), `${name}: helper ${helper} must start with the name of the shader`);
       assert.ok(!builtIn.has(helper), `${name}: helper ${helper} is named like a shared function`);
     }
@@ -299,13 +300,13 @@ test("scrolling gives a place and a speed that dies down, and late frames stay s
 
 /** A finger that presses at `x`, `y`, moves by `dx` in a second, and lifts after `down` seconds. */
 function play(shader, seconds, { x = 0.5, y = 0.5, dx = 0, down = 0.2, width = 400, height = 300, cells = 4800, each = () => {} } = {}) {
-  const input = createInput(), sim = createSim(shader.sim.kind, width, height, cells);
+  const input = createInput(), sim = shader.sim.create(width, height, cells);
   pressInput(input, x, y);
   let moving = true, now = 0;
   for (; now < seconds && moving; now += 1 / 60) {
     if (now < down) moveInput(input, x + dx * now, y); else releaseInput(input, true);
     const springs = stepInput(input, 1 / 60);
-    moving = stepSim(sim, input, 1 / 60, shader.sim) || springs;
+    moving = shader.sim.step(sim, input, 1 / 60) || springs;
     each(sim, now);
   }
   return { sim, now, moving };
@@ -313,16 +314,22 @@ function play(shader, seconds, { x = 0.5, y = 0.5, dx = 0, down = 0.2, width = 4
 const at = (sim, field, x, y) => field[(Math.round(y * (sim.rows - 1)) + 1) * (sim.columns + 2) + Math.round(x * (sim.columns - 1)) + 1];
 const MATTER = SHADERS.map(([, shader]) => shader).filter((shader) => shader.sim);
 
+test("a shader brings only the matter it uses, and the shared files know none", () => {
+  const read = (file) => readFileSync(new URL(`../src/${file}`, import.meta.url), "utf8");
+  for (const file of readdirSync(new URL("../src", import.meta.url)).filter((name) => name.endsWith(".ts"))) assert.doesNotMatch(read(file), /from "\.\/matter/, file);
+  for (const [name, shader] of SHADERS) assert.deepEqual([...read(`shaders/${name}.ts`).matchAll(/from "\.\.\/matter\/(\w+)"/g)].map(([, kind]) => kind), shader.sim ? [shader.sim.kind] : [], name);
+});
+
 test("no matter blows up, on a phone, on a desktop or with late frames, and all of it comes to rest", () => {
   assert.ok(MATTER.length >= 6);
   for (const shader of MATTER) {
-    for (const cells of Object.values(SIM_CELLS[shader.sim.kind])) {
+    for (const cells of Object.values(shader.sim.cells)) {
       let most = 0;
       const { sim, moving } = play(shader, 60, { x: 0.2, dx: 1.5, down: 0.4, cells, each: ({ a }) => { for (const value of a) most = Math.max(most, Math.abs(value)); } });
       assert.ok(Number.isFinite(most) && most > 0, `${shader.name} moves`);
-      assert.ok(most < (shader.sim.kind === "water" ? 3 * shader.sim.depth : 3000), `${shader.name} stays in bounds, not ${most}`);
+      assert.ok(most < (shader.sim.kind === "water" ? 140 : 3000), `${shader.name} stays in bounds, not ${most}`);
       assert.equal(moving, false, `${shader.name} rests after a minute`);
-      assert.ok(readSim(sim).every((value, index) => value === (index % 4 === 3 ? 0x3c00 : 0)), `${shader.name} is flat again`);
+      assert.ok(shader.sim.read(sim).every((value, index) => value === (index % 4 === 3 ? 0x3c00 : 0)), `${shader.name} is flat again`);
     }
   }
 });

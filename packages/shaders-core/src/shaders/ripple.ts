@@ -1,3 +1,4 @@
+import { water, wind } from "../matter/water";
 import type { ShaderDefinition } from "../types";
 
 /**
@@ -11,7 +12,7 @@ export const ripple: ShaderDefinition<"swell" | "depth" | "gloss"> = {
   name: "ripple",
   kind: "field",
   resolution: 1,
-  uses: ["noise", "rotate", "ramp", "wind"],
+  uses: ["noise", "rotate", "ramp"],
   params: {
     swell: { default: 0.5, min: 0, max: 1 },
     depth: { default: 0.6, min: 0, max: 1 },
@@ -20,8 +21,8 @@ export const ripple: ShaderDefinition<"swell" | "depth" | "gloss"> = {
   still: 9,
   grain: 0.05,
   input: ["pointer"],
-  sim: { kind: "water", reach: 30, depth: 30, speed: 300, tension: 1, fade: 1.6, thick: 90, level: 0.25 },
-  source: `
+  sim: water({ reach: 30, depth: 30, speed: 300, tension: 1, fade: 1.6, thick: 90, level: 0.25 }),
+  source: `${wind}
 vec4 shade(vec2 uv, vec2 p, vec2 px, float t) {
   float swell = 0.3 + 1.4 * u_param.x;
   float deep = 60.0 + 200.0 * u_param.y;
