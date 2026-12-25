@@ -35,6 +35,8 @@ const SIDES = ["top", "bottom", "start", "end"] as const;
 const ease = (x: number) => { const t = Math.min(1, Math.max(0, x)); return t * t * (3 - 2 * t); };
 
 const motionIsOff = () => prefersReducedMotion() || document.documentElement.hasAttribute("data-vds-no-micro");
+/** Whoever asks for more contrast gets plain surfaces, as with every shader. */
+const plain = () => motionIsOff() || matchMedia("(prefers-contrast: more), (forced-colors: active)").matches;
 let count = 0;
 /** The wave that crosses each target now. A newer one ends the wait of an older one. */
 const turns = new WeakMap<Element, number>();
@@ -60,7 +62,7 @@ function openStage() {
 
 /** Compiles the shaders ahead, so that the first wave starts at once. Call it when a control that starts one is hovered or focused. */
 export function prepareWave(from: WaveFrom = "origin"): void {
-  if (typeof document === "undefined" || motionIsOff()) return;
+  if (typeof document === "undefined" || plain()) return;
   const layer = from === "origin" ? createShaderLayer(burst) : createShaderLayer(surge);
   if (!layer) return;
   layer.color(document.body, "dusk");
@@ -70,15 +72,15 @@ export function prepareWave(from: WaveFrom = "origin"): void {
 /**
  * Sends a wave of color across the page or one box, and shows the change behind
  * it. Resolves when the new content is fully there; the last light fades after
- * that. With reduced motion, with animations turned off and without WebGL the
- * change happens in one step.
+ * that. With reduced motion, more contrast, animations turned off or no WebGL
+ * the change happens in one step.
  */
 export async function playWave(options: WaveOptions = {}): Promise<void> {
   const { target = null, update, from = "origin", origin, palette = "dusk", lean = !target } = options;
   if (typeof document === "undefined") return update?.();
   const change = () => { if (update) flushSync(update); };
   const root = document.documentElement, host = (target ?? document.body) as HTMLElement;
-  const ring = from === "origin", layer = motionIsOff() || document.hidden ? null : ring ? createShaderLayer(burst) : createShaderLayer(surge);
+  const ring = from === "origin", layer = plain() || document.hidden ? null : ring ? createShaderLayer(burst) : createShaderLayer(surge);
   if (!layer) return change();
 
   const turn = ++count, id = `vds-wave-${turn}`, stage = openStage();

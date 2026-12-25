@@ -1,5 +1,5 @@
-import { fireEvent, render, screen } from "@virtari-packages/native-test";
-import { ThemeSwitch, type ThemeSwitchLook } from "../src";
+import { act, fireEvent, render, screen } from "@virtari-packages/native-test";
+import { THEME_LEAD, ThemeSwitch, type ThemeSwitchLook } from "../src";
 import { bitten } from "../src/looks";
 
 const LOOKS: ThemeSwitchLook[] = ["sky", "pill", "dial", "morph", "eclipse", "horizon", "bulb", "coin"];
@@ -12,14 +12,49 @@ test.each(LOOKS)("%s is a named switch that toggles", async (look) => {
   expect(screen.getByRole("switch", { checked: true })).toBeTruthy();
 });
 
-test("the change waits for the transition, and a second press on the way turns it back", async () => {
-  const updates: (() => void)[] = [], onCheckedChange = jest.fn();
-  await render(<ThemeSwitch checked={false} onCheckedChange={onCheckedChange} transition={(update, { origin }) => { expect(origin.current).toBeTruthy(); updates.push(update); }} />);
-  await fireEvent.press(screen.getByRole("switch"));
-  await fireEvent.press(screen.getByRole("switch"));
-  expect(onCheckedChange).not.toHaveBeenCalled();
-  updates.forEach((update) => update());
-  expect(onCheckedChange.mock.calls).toEqual([[true]]);
+describe("with a transition", () => {
+  const press = () => fireEvent.press(screen.getByRole("switch"));
+  const wait = (time: number) => act(async () => { jest.advanceTimersByTime(time); });
+  beforeEach(() => { jest.useFakeTimers(); });
+  afterEach(() => { jest.useRealTimers(); });
+
+  test("the switch turns at once, and the app follows when that has been seen", async () => {
+    const updates: (() => void)[] = [], onCheckedChange = jest.fn();
+    await render(<ThemeSwitch checked={false} onCheckedChange={onCheckedChange} transition={(update, { origin }) => { expect(origin.current).toBeTruthy(); updates.push(update); }} />, { motion: "full" });
+    await press();
+    expect(screen.getByRole("switch", { checked: true })).toBeTruthy();
+    await wait(THEME_LEAD - 1);
+    expect(updates).toHaveLength(0);
+    await wait(1);
+    expect(updates).toHaveLength(1);
+    expect(onCheckedChange).not.toHaveBeenCalled();
+    await act(async () => updates[0]!());
+    expect(onCheckedChange.mock.calls).toEqual([[true]]);
+  });
+
+  test("a second press before that turns it back and nothing changes", async () => {
+    const transition = jest.fn(), onCheckedChange = jest.fn();
+    await render(<ThemeSwitch onCheckedChange={onCheckedChange} transition={transition} />, { motion: "full" });
+    await press();
+    await press();
+    expect(screen.getByRole("switch", { checked: false })).toBeTruthy();
+    await wait(THEME_LEAD * 2);
+    expect(transition).not.toHaveBeenCalled();
+    expect(onCheckedChange).not.toHaveBeenCalled();
+  });
+
+  test("with reduced motion the app does not wait, and a switch that goes away still counts", async () => {
+    const onCheckedChange = jest.fn(), transition = jest.fn();
+    const still = await render(<ThemeSwitch onCheckedChange={onCheckedChange} transition={transition} />, { motion: "reduced" });
+    await press();
+    expect(onCheckedChange).toHaveBeenCalledTimes(1);
+    await still.unmount();
+    const gone = await render(<ThemeSwitch onCheckedChange={onCheckedChange} transition={transition} />, { motion: "full" });
+    await press();
+    await gone.unmount();
+    expect(onCheckedChange).toHaveBeenCalledTimes(2);
+    expect(transition).not.toHaveBeenCalled();
+  });
 });
 
 test("disabled blocks it", async () => {

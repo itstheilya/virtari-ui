@@ -72,12 +72,6 @@ vec4 shade(vec2 uv, vec2 p, vec2 px, float t) {
  */
 export function surgeFront(progress: number): { at: number; soft: number; gone: boolean } {
   "worklet";
-  const at = 1.62 * (1 - Math.pow(Math.max(0, 1 - progress), 2.4)), soft = 0.17;
+  const at = 1.62 * (1 - Math.pow(Math.max(0, 1 - progress), 2.4)), soft = Math.min(0.17, at + 0.001);
   return { at, soft, gone: at > 1 + 2 * 0.16 * 0.75 + soft };
-}
-
-/** How far the front is behind its middle, `over` away from it along the side. */
-export function surgeBow(over: number): number {
-  "worklet";
-  return 2 * 0.16 * (Math.sqrt(0.09 + over * over) - 0.3);
 }
