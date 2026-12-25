@@ -145,6 +145,32 @@ node src/virtari/ai/virtari-native-check.mjs
 
 It exits 1 on any finding. It needs the project's `typescript`, which Expo's TypeScript template has. `--rules` lists the rules, `--json` prints data, `--no-allow` ignores exceptions.
 
+## Size
+
+Metro ships every module that an import reaches, used or not, so what an app imports is what it weighs. Measured with `node scripts/measure-bundle.mjs`: a production bundle for iOS, minified, before Hermes compiles it. Android is within 1%.
+
+| App | Bundle | Of which Virtari |
+| --- | --- | --- |
+| Expo alone | 931 kB | |
+| `VirtariProvider` and a `Button` | 2,103 kB | 83 kB |
+| 18 common components: forms, tabs, a sheet, menus, toasts | 2,362 kB | 334 kB |
+
+The step from Expo alone to the first component is the libraries every component stands on: Reanimated (639 kB), Gesture Handler (191 kB), `react-native-svg` (122 kB) and Worklets (109 kB). After that a component costs what its own source costs. Four packages bring a library with them, so add them only where they are used:
+
+| Package | Adds | Mostly |
+| --- | --- | --- |
+| `native-charts` | 1,190 kB | `victory-native`, Skia |
+| `native-phone-input` | 311 kB | `libphonenumber-js` |
+| `native-date-picker` | 138 kB | `@internationalized/date` |
+| `native-language-picker` | 129 kB | the select, the menu and the flags |
+
+`node scripts/measure-bundle.mjs --each` prints every package.
+
+- Add single items (`npx virtari add button`), not `virtari-all`, and only the surface mode the app ships.
+- Import each icon by itself. The index of `@tabler/icons-react-native` loads thousands.
+- Every package declares `sideEffects: false`. Expo's tree shaking (`EXPO_UNSTABLE_TREE_SHAKING=1` with `EXPO_UNSTABLE_METRO_OPTIMIZE_GRAPH=1`, still experimental in SDK 58) took the provider-and-button bundle from 2,103 kB to 1,878 kB here. That bundle was not run on a device.
+- Write `colors` and `fonts` however is convenient: the provider keeps the same theme for the same values, so a new object with the same content does not render the app again.
+
 ## Limits
 
 - The components are checked in Chromium through React Native Web and with Jest. Try blur, shadows, haptics, screen readers and the feel of gestures on real devices before a release.

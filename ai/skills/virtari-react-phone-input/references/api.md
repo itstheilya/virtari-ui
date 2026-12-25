@@ -47,6 +47,19 @@ Source: `packages/react-phone-input/src/digits.ts`
 export function normalizeDigits(input: string): string;
 ```
 
+Source: `packages/react-phone-input/src/generated/countries.ts`
+
+```tsx
+export interface CountryEntry {
+  code: CountryCode;
+  alpha3: string;
+  dialCode: string;
+  names: { en: string; fa: string; ar: string; native: string };
+  priority: number;
+  region: string;
+}
+```
+
 Source: `packages/react-phone-input/src/lazy-libphonenumber.ts`
 
 ```tsx
@@ -223,6 +236,7 @@ export async function isValidPhone(
 ## Source files
 
 - `packages/react-phone-input/src/digits.ts`
+- `packages/react-phone-input/src/generated/countries.ts`
 - `packages/react-phone-input/src/index.ts`
 - `packages/react-phone-input/src/lazy-libphonenumber.ts`
 - `packages/react-phone-input/src/PhoneInput.css`

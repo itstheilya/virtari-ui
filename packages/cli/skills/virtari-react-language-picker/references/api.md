@@ -44,6 +44,18 @@ Source: `packages/react-language-picker/src/data/localeToFlag.ts`
 export type SupportedLocale = keyof typeof LOCALE_TO_FLAG;
 ```
 
+Source: `packages/react-language-picker/src/generated/languages.ts`
+
+```tsx
+export interface LanguageEntry {
+  locale: string;
+  native: string;
+  english: string;
+  flag: CountryCode | null;
+  names: { en: string; fa: string; ar: string };
+}
+```
+
 Source: `packages/react-language-picker/src/internals.ts`
 
 ```tsx
@@ -224,6 +236,7 @@ export function localeToFlag(locale: string): CountryCode | null;
 ## Source files
 
 - `packages/react-language-picker/src/data/localeToFlag.ts`
+- `packages/react-language-picker/src/generated/languages.ts`
 - `packages/react-language-picker/src/index.ts`
 - `packages/react-language-picker/src/internals.ts`
 - `packages/react-language-picker/src/LanguageLabel.tsx`

@@ -115,6 +115,12 @@ Source: `native/packages/native-core/src/portal.tsx`
 export function usePortalOrigin();
 ```
 
+Source: `native/packages/native-core/src/settled.ts`
+
+```tsx
+export function useSettled(made: Environment): Environment;
+```
+
 Source: `native/packages/native-core/src/surface.tsx`
 
 ```tsx
@@ -238,6 +244,7 @@ export function VirtariProvider({ theme: wanted = "system", dir, motion = "syste
 - `native/packages/native-core/src/field.ts`
 - `native/packages/native-core/src/index.ts`
 - `native/packages/native-core/src/portal.tsx`
+- `native/packages/native-core/src/settled.ts`
 - `native/packages/native-core/src/surface.tsx`
 - `native/packages/native-core/src/text.tsx`
 - `native/packages/native-core/src/theme.tsx`
