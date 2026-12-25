@@ -3355,14 +3355,54 @@
           "target": "~/src/virtari/lib/shaders-core/shaders/aurora.ts"
         },
         {
+          "path": "registry/virtari/virtari-shaders-core/shaders/caustics.ts",
+          "type": "registry:file",
+          "target": "~/src/virtari/lib/shaders-core/shaders/caustics.ts"
+        },
+        {
+          "path": "registry/virtari/virtari-shaders-core/shaders/chrome.ts",
+          "type": "registry:file",
+          "target": "~/src/virtari/lib/shaders-core/shaders/chrome.ts"
+        },
+        {
+          "path": "registry/virtari/virtari-shaders-core/shaders/cloth.ts",
+          "type": "registry:file",
+          "target": "~/src/virtari/lib/shaders-core/shaders/cloth.ts"
+        },
+        {
           "path": "registry/virtari/virtari-shaders-core/shaders/contour.ts",
           "type": "registry:file",
           "target": "~/src/virtari/lib/shaders-core/shaders/contour.ts"
         },
         {
+          "path": "registry/virtari/virtari-shaders-core/shaders/current.ts",
+          "type": "registry:file",
+          "target": "~/src/virtari/lib/shaders-core/shaders/current.ts"
+        },
+        {
           "path": "registry/virtari/virtari-shaders-core/shaders/dots.ts",
           "type": "registry:file",
           "target": "~/src/virtari/lib/shaders-core/shaders/dots.ts"
+        },
+        {
+          "path": "registry/virtari/virtari-shaders-core/shaders/dust.ts",
+          "type": "registry:file",
+          "target": "~/src/virtari/lib/shaders-core/shaders/dust.ts"
+        },
+        {
+          "path": "registry/virtari/virtari-shaders-core/shaders/edge.ts",
+          "type": "registry:file",
+          "target": "~/src/virtari/lib/shaders-core/shaders/edge.ts"
+        },
+        {
+          "path": "registry/virtari/virtari-shaders-core/shaders/filaments.ts",
+          "type": "registry:file",
+          "target": "~/src/virtari/lib/shaders-core/shaders/filaments.ts"
+        },
+        {
+          "path": "registry/virtari/virtari-shaders-core/shaders/filings.ts",
+          "type": "registry:file",
+          "target": "~/src/virtari/lib/shaders-core/shaders/filings.ts"
         },
         {
           "path": "registry/virtari/virtari-shaders-core/shaders/film.ts",
@@ -3373,6 +3413,11 @@
           "path": "registry/virtari/virtari-shaders-core/shaders/fluted.ts",
           "type": "registry:file",
           "target": "~/src/virtari/lib/shaders-core/shaders/fluted.ts"
+        },
+        {
+          "path": "registry/virtari/virtari-shaders-core/shaders/foam.ts",
+          "type": "registry:file",
+          "target": "~/src/virtari/lib/shaders-core/shaders/foam.ts"
         },
         {
           "path": "registry/virtari/virtari-shaders-core/shaders/gel.ts",
@@ -3390,14 +3435,59 @@
           "target": "~/src/virtari/lib/shaders-core/shaders/index.ts"
         },
         {
+          "path": "registry/virtari/virtari-shaders-core/shaders/level.ts",
+          "type": "registry:file",
+          "target": "~/src/virtari/lib/shaders-core/shaders/level.ts"
+        },
+        {
           "path": "registry/virtari/virtari-shaders-core/shaders/liquid.ts",
           "type": "registry:file",
           "target": "~/src/virtari/lib/shaders-core/shaders/liquid.ts"
         },
         {
+          "path": "registry/virtari/virtari-shaders-core/shaders/melt.ts",
+          "type": "registry:file",
+          "target": "~/src/virtari/lib/shaders-core/shaders/melt.ts"
+        },
+        {
           "path": "registry/virtari/virtari-shaders-core/shaders/mesh.ts",
           "type": "registry:file",
           "target": "~/src/virtari/lib/shaders-core/shaders/mesh.ts"
+        },
+        {
+          "path": "registry/virtari/virtari-shaders-core/shaders/nebula.ts",
+          "type": "registry:file",
+          "target": "~/src/virtari/lib/shaders-core/shaders/nebula.ts"
+        },
+        {
+          "path": "registry/virtari/virtari-shaders-core/shaders/pins.ts",
+          "type": "registry:file",
+          "target": "~/src/virtari/lib/shaders-core/shaders/pins.ts"
+        },
+        {
+          "path": "registry/virtari/virtari-shaders-core/shaders/portal.ts",
+          "type": "registry:file",
+          "target": "~/src/virtari/lib/shaders-core/shaders/portal.ts"
+        },
+        {
+          "path": "registry/virtari/virtari-shaders-core/shaders/pull.ts",
+          "type": "registry:file",
+          "target": "~/src/virtari/lib/shaders-core/shaders/pull.ts"
+        },
+        {
+          "path": "registry/virtari/virtari-shaders-core/shaders/relief.ts",
+          "type": "registry:file",
+          "target": "~/src/virtari/lib/shaders-core/shaders/relief.ts"
+        },
+        {
+          "path": "registry/virtari/virtari-shaders-core/shaders/reveal.ts",
+          "type": "registry:file",
+          "target": "~/src/virtari/lib/shaders-core/shaders/reveal.ts"
+        },
+        {
+          "path": "registry/virtari/virtari-shaders-core/shaders/ripple.ts",
+          "type": "registry:file",
+          "target": "~/src/virtari/lib/shaders-core/shaders/ripple.ts"
         },
         {
           "path": "registry/virtari/virtari-shaders-core/shaders/silk.ts",
@@ -3408,6 +3498,31 @@
           "path": "registry/virtari/virtari-shaders-core/shaders/smoke.ts",
           "type": "registry:file",
           "target": "~/src/virtari/lib/shaders-core/shaders/smoke.ts"
+        },
+        {
+          "path": "registry/virtari/virtari-shaders-core/shaders/stir.ts",
+          "type": "registry:file",
+          "target": "~/src/virtari/lib/shaders-core/shaders/stir.ts"
+        },
+        {
+          "path": "registry/virtari/virtari-shaders-core/shaders/strata.ts",
+          "type": "registry:file",
+          "target": "~/src/virtari/lib/shaders-core/shaders/strata.ts"
+        },
+        {
+          "path": "registry/virtari/virtari-shaders-core/shaders/swipe.ts",
+          "type": "registry:file",
+          "target": "~/src/virtari/lib/shaders-core/shaders/swipe.ts"
+        },
+        {
+          "path": "registry/virtari/virtari-shaders-core/shaders/trail.ts",
+          "type": "registry:file",
+          "target": "~/src/virtari/lib/shaders-core/shaders/trail.ts"
+        },
+        {
+          "path": "registry/virtari/virtari-shaders-core/shaders/voice.ts",
+          "type": "registry:file",
+          "target": "~/src/virtari/lib/shaders-core/shaders/voice.ts"
         },
         {
           "path": "registry/virtari/virtari-shaders-core/shaders/wake.ts",

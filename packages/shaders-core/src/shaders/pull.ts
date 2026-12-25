@@ -60,16 +60,18 @@ vec4 shade(vec2 uv, vec2 p, vec2 px, float t) {
   vec2 q = vec2((uv.x - 0.5) * u_size.x, uv.y * u_size.y);
   float R = max(0.11 * min(u_size.x, u_size.y), 5.0);
   float d = pullField(q, t, 0.0);
-  vec2 g = vec2(pullField(q + vec2(1.0, 0.0), t, 0.0) - pullField(q - vec2(1.0, 0.0), t, 0.0), pullField(q + vec2(0.0, 1.0), t, 0.0) - pullField(q - vec2(0.0, 1.0), t, 0.0)) * 0.5;
-  float len = max(length(g), 0.001);
-  vec2 dir = g / len;
-  float sd = d / max(len, 0.4);
+  // The slope over a third of the drop, not over a pixel: the neck is thin, and its two sides would meet in a crease.
+  float w = 0.34 * R;
+  vec2 g = vec2(pullField(q + vec2(w, 0.0), t, 0.0) - pullField(q - vec2(w, 0.0), t, 0.0), pullField(q + vec2(0.0, w), t, 0.0) - pullField(q - vec2(0.0, w), t, 0.0)) * 0.5 / w;
+  float len = length(g);
+  vec2 dir = g / sqrt(len * len + 0.12);
+  float sd = d / clamp(len, 0.4, 1.0);
   float cover = smoothstep(one, -one, sd);
 
   // A rounded body: steep at the rim, flat in the middle.
-  float e = clamp(-sd / (0.9 * R), 0.0, 1.0);
+  float e = clamp(-d / (1.05 * R), 0.0, 1.0);
   float z = sqrt(max(1.0 - (1.0 - e) * (1.0 - e), 0.0));
-  vec3 n = vec3(dir * (1.0 - e), z);
+  vec3 n = normalize(vec3(dir * (1.0 - e), z + 0.02));
   vec3 lamp = vec3(-0.42, -0.62, 0.66);
   float lit = dot(n, lamp) - lamp.z;
   float way = 2.0 * u_dark - 1.0;

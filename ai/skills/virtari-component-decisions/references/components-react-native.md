@@ -86,7 +86,7 @@ One row per package. Read the package skill for exact exports and props.
 | `virtari-native-charts-core` | `ChartRow`, `SankeyNodeInput`, `SankeyLinkInput`, `Corners`, `WaterfallStep`, `HeatCell`, `CalendarDay` | Chart types, number formats, springs, mark sizes and path geometry, the same as on the web. |
 | `virtari-native-core` | `Direction`, `Environment`, `ThemeScope`, `ContentStyle`, `BaseText`, `FieldState`, `Surface`, `Portal` | Provider, theme hooks, Surface, text plumbing, field context and the portal every overlay uses. |
 | `virtari-native-primitives` | `Slot`, `Pressable`, `PressScale`, `PressState`, `Presence`, `Overlay`, `Anchor`, `AnchorBox` | Behaviour without a look of its own: Pressable, Overlay, presence, anchoring, Collapse, FieldFrame and the draggable selection. |
-| `virtari-native-shaders-core` | `Lab`, `ShaderParam`, `ShaderDefinition`, `ShaderPalette`, `ShaderStrength`, `ShaderPaletteName` | Shader sources, palettes, grain and cost limits, the same as on the web. |
+| `virtari-native-shaders-core` | `Lab`, `ShaderParam`, `ShaderDefinition`, `ShaderPalette`, `ShaderStrength`, `ShaderPaletteName`, `ShaderInputState` | Shader sources, palettes, grain and cost limits, the same as on the web. |
 | `virtari-native-sheet` | `Sheet`, `SheetScroll`, `SheetPresentation` | The panel for a choice: a bottom sheet on a phone, a popover at its trigger on a tablet and a centred panel in a low window. |
 | `virtari-native-surface-bordered` | no component | The bordered surface mode for Virtari Native: surfaces separate by a line. |
 | `virtari-native-surface-elevated` | no component | The elevated surface mode for Virtari Native: surfaces separate by a shadow. |
@@ -116,7 +116,7 @@ One row per package. Read the package skill for exact exports and props.
 | Skill | Main exports | Use for |
 | --- | --- | --- |
 | `virtari-native-icons` | `Icon`, `IconProvider`, `IconComponent`, `IconDefaults` | Icon wrapper that takes any Tabler icon and follows the control it sits in. |
-| `virtari-native-shaders` | `Shader`, `CanvasPlan`, `ShaderPaletteInput` | Themed backgrounds and textures drawn on the graphics chip with Skia, with the same shaders, palettes and props as the web pack. |
+| `virtari-native-shaders` | `Shader`, `ShaderTouch`, `ShaderTouchEvent`, `ShaderTouchFeed`, `ShaderTouchHandlers`, `CanvasPlan`, `ShaderPaletteInput` | Themed backgrounds and textures drawn on the graphics chip with Skia, with the same shaders, palettes and props as the web pack. |
 
 ## navigation
 

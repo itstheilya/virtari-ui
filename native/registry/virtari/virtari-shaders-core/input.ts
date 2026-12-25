@@ -126,9 +126,20 @@ export function stepInput(state: ShaderInputState, seconds: number): boolean {
   state.scrolled = 0;
   state.scroll = [toward(state.scroll[0], state.scrollAim, 0.08), toward(state.scroll[1], rush, Math.abs(rush) > Math.abs(state.scroll[1]) ? 0.06 : 0.28)];
 
-  return ringing || spread > 0.002 || Math.abs(place[0] - aim[0]) > 0.001 || Math.abs(place[1] - aim[1]) > 0.001 || Math.abs(place[2] - aim[2]) > 0.004
+  const moving = ringing || spread > 0.002 || Math.abs(place[0] - aim[0]) > 0.001 || Math.abs(place[1] - aim[1]) > 0.001 || Math.abs(place[2] - aim[2]) > 0.004
     || Math.abs(state.velocity[0]) > 0.004 || Math.abs(state.velocity[1]) > 0.004 || Math.abs(state.hold - (state.pressed ? 1 : 0)) > 0.003 || Math.abs(state.holdSpeed) > 0.03
     || Math.abs(state.scroll[0] - state.scrollAim) > 0.0005 || Math.abs(state.scroll[1]) > 0.004;
+  if (!moving) {
+    // The last frame is exactly the picture at rest, without a remainder of the springs.
+    const end: Three = [aim[0], aim[1], aim[2]];
+    state.place = end;
+    state.trail = state.trail.map(() => end);
+    state.velocity = [0, 0];
+    state.hold = state.pressed ? 1 : 0;
+    state.holdSpeed = 0;
+    state.scroll = [state.scrollAim, 0];
+  }
+  return moving;
 }
 
 /** The uniforms a shader with these inputs reads, by name. */
