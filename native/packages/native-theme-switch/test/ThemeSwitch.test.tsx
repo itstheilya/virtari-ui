@@ -1,3 +1,5 @@
+import { StyleSheet } from "react-native";
+import { Button } from "@virtari-packages/native-button";
 import { act, fireEvent, render, screen } from "@virtari-packages/native-test";
 import { THEME_LEAD, ThemeSwitch, type ThemeSwitchLook } from "../src";
 import { around } from "../src/Liquid";
@@ -66,6 +68,13 @@ test("the liquid look says which theme is on, in the words it is given", async (
   expect(screen.getByRole("switch", { name: "Dark mode" })).toBeTruthy();
 });
 
+test.each(["xs", "sm", "md", "lg", "xl"] as const)("at size %s it is as high as a button", async (size) => {
+  await render(<><Button size={size}>Save</Button><ThemeSwitch look="liquid" size={size} /></>);
+  const height = (role: "button" | "switch") => StyleSheet.flatten(screen.getByRole(role).props.style).height ?? StyleSheet.flatten(screen.getByRole(role).props.style).minHeight;
+  expect(height("switch")).toBeGreaterThan(0);
+  expect(height("switch")).toBe(height("button"));
+});
+
 test("disabled blocks it", async () => {
   const onCheckedChange = jest.fn();
   await render(<ThemeSwitch disabled onCheckedChange={onCheckedChange} />);
@@ -80,12 +89,12 @@ test("a bite leaves a disc, a crescent or a ring", () => {
 });
 
 test("the track of the liquid look is whole beside a small thumb, and cut round open glass", () => {
-  expect(around(22, 27, 21).match(/M/g)).toHaveLength(1);
+  expect(around(15.5, 27, 21).match(/M/g)).toHaveLength(1);
   // In the middle a piece is left on both sides, and at either end only on one.
-  expect(around(41, 41, 38).match(/M/g)).toHaveLength(2);
-  expect(around(22, 41, 38).match(/M/g)).toHaveLength(1);
-  expect(around(60, 41, 38).match(/M/g)).toHaveLength(1);
+  expect(around(32, 38, 33).match(/M/g)).toHaveLength(2);
+  expect(around(15.5, 38, 33).match(/M/g)).toHaveLength(1);
+  expect(around(48.5, 38, 33).match(/M/g)).toHaveLength(1);
   // On the way the glass may cut the round end of the track itself.
-  for (let x = 20; x <= 62; x += 0.25) for (const height of [26, 30, 38]) expect(around(x, 41, height)).not.toMatch(/NaN|Infinity/);
-  expect(around(41, 100, 38)).toBe("M0 0");
+  for (let x = 12; x <= 52; x += 0.25) for (const height of [26, 30, 33]) expect(around(x, 38, height)).not.toMatch(/NaN|Infinity/);
+  expect(around(32, 100, 33)).toBe("M0 0");
 });

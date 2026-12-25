@@ -39,7 +39,7 @@ From the example page (`Looks`):
 ## Good to know
 
 - Control it with checked and onCheckedChange, and pass the result to the theme prop of VirtariProvider. checked means dark.
-- Pick a look. sky, pill, dial and liquid are tracks. liquid is a plain track with the word Light or Dark; its thumb opens into glass while it is touched, can be dragged, and turns the switch as it crosses the middle. Translate the words with words={{ light, dark }}. morph, eclipse, horizon, bulb and coin are square icon buttons for a header.
+- Pick a look. sky, pill, dial and liquid are tracks. liquid is a plain track with the word Light or Dark; its thumb opens into glass while it is touched, can be dragged, and turns the switch when it is let go past the middle. Translate the words with words={{ light, dark }}. morph, eclipse, horizon, bulb and coin are square icon buttons for a header.
 - For a wave or another screen transition, install native-theme-transition and pass its function: const transition = useThemeTransition({ effect: "wave" }); <ThemeSwitch transition={transition} checked={dark} onCheckedChange={setDark} />. Without it the theme changes in one step, and Skia is not needed.
 - accessibilityLabel defaults to "Dark mode". Translate it, and keep it the same in both states.
 - Save the choice yourself, for example with AsyncStorage, and offer the system setting next to it with a SegmentedControl.

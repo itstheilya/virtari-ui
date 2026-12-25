@@ -168,7 +168,7 @@ function Docked({ side, full, context, accessibilityLabel = "Sidebar", mode = "f
   const line = bordered ? { [side === "start" ? "borderEndWidth" : "borderStartWidth"]: 1 } : null;
   const box = [
     styles.fill,
-    { borderWidth: 0, borderColor: theme.color.borderMuted, ...line },
+    { borderColor: theme.color.borderMuted, ...line },
     { gap: theme.spacing.slotGap, paddingBottom: theme.space[2] + insets.bottom, paddingTop: theme.space[2] + (mode === "below-header" ? 0 : insets.top) },
     side === "start" ? { paddingStart: near } : { paddingEnd: near },
     style,
@@ -191,7 +191,7 @@ function Docked({ side, full, context, accessibilityLabel = "Sidebar", mode = "f
       <InsetContext.Provider value={inset}>
         <Animated.View style={[styles.column, size]}>
           {background === "surface"
-            ? <Surface {...landmark} role="surface" flat style={box}>{inside}</Surface>
+            ? <Surface {...landmark} role="surface" flat flush style={box}>{inside}</Surface>
             : <View {...landmark} style={[{ backgroundColor: sidebarFill(theme, background) }, box]}>{inside}</View>}
         </Animated.View>
       </InsetContext.Provider>

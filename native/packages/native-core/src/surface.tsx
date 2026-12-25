@@ -14,6 +14,8 @@ export interface SurfaceProps extends Omit<ViewProps, "role" | "ref"> {
   radius?: number | readonly [number, number, number, number];
   /** Drops the shadow, for a surface that touches the screen edge. */
   flat?: boolean;
+  /** For a square bar that runs into the edges of the screen: no outline and no lit rim. Draw a line on the side of the page yourself. */
+  flush?: boolean;
   /** Lets the system glass react to touch, where it can. */
   interactive?: boolean;
   /** Which piece of glass it is, in a mode that tells them apart. Default: from `role`, where navigation is a `bar` and an overlay a `pane`. */
@@ -29,6 +31,13 @@ export const cornerStyle = (radius: NonNullable<SurfaceProps["radius"]>): ViewSt
 /** Muted ink on liquid glass: near enough to the text color to keep 4.5:1 over any backdrop. The glass modes' contrast tests hold it. */
 export const GLASS_MUTED_INK = 0.88;
 const HEX = /^#[\da-f]{6}$/i;
+
+/** The glass of a flush surface is this much larger on each side, so its lit rim and its bend fall outside the clip. */
+const BLEED = 20;
+const styles = StyleSheet.create({
+  clip: { ...StyleSheet.absoluteFill, overflow: "hidden" },
+  bleed: { position: "absolute", top: -BLEED, bottom: -BLEED, left: -BLEED, right: -BLEED, overflow: "hidden" },
+});
 
 /** One inked theme per environment, however many controls and surfaces ask for it. */
 const inked = new WeakMap<Environment, Environment>();
@@ -48,7 +57,7 @@ function useInk(environment: Environment, on: boolean): Environment {
 }
 
 /** A panel, bar or overlay that follows the theme's surface style. */
-export function Surface({ role = "surface", radius = 0, flat = false, interactive, piece = role === "surface" ? "card" : role === "navigation" ? "bar" : "pane", style, children, ref, ...props }: SurfaceProps) {
+export function Surface({ role = "surface", radius = 0, flat = false, flush = false, interactive, piece = role === "surface" ? "card" : role === "navigation" ? "bar" : "pane", style, children, ref, ...props }: SurfaceProps) {
   const environment = useEnvironment();
   const { theme } = environment;
   // The mode brings what draws its blur. A mode without one, and tonal, are painted solid.
@@ -56,11 +65,22 @@ export function Surface({ role = "surface", radius = 0, flat = false, interactiv
   const nested = useContext(InsideGlassContext);
   const material = theme.surface[role];
   const glass = material.kind !== "solid" && Glass !== null && !nested;
-  const border = glass || material.kind === "solid" ? material.border : material.solidBorder;
-  const shadow = [glass || material.kind === "solid" ? material.rim : null, flat ? null : material.shadow].filter(Boolean).join(", ");
+  const border = flush ? null : glass || material.kind === "solid" ? material.border : material.solidBorder;
+  const shadow = [!flush && (glass || material.kind === "solid") ? material.rim : null, flat ? null : material.shadow].filter(Boolean).join(", ");
   const corners = cornerStyle(radius);
 
   const inked = useInk(environment, glass && material.kind === "liquid");
+  const layer = glass && material.kind !== "solid" ? (
+    <Glass
+      kind={material.kind}
+      piece={piece}
+      dark={theme.isDark}
+      radius={typeof radius === "number" ? radius : Math.max(...radius)}
+      tint={material.fill}
+      interactive={interactive}
+      style={flush ? styles.bleed : [StyleSheet.absoluteFill, corners, { overflow: "hidden" }]}
+    />
+  ) : null;
 
   return (
     <View
@@ -74,17 +94,7 @@ export function Surface({ role = "surface", radius = 0, flat = false, interactiv
         style,
       ]}
     >
-      {glass && material.kind !== "solid" ? (
-        <Glass
-          kind={material.kind}
-          piece={piece}
-          dark={theme.isDark}
-          radius={typeof radius === "number" ? radius : Math.max(...radius)}
-          tint={material.fill}
-          interactive={interactive}
-          style={[StyleSheet.absoluteFill, corners, { overflow: "hidden" }]}
-        />
-      ) : null}
+      {flush && layer ? <View pointerEvents="none" style={styles.clip}>{layer}</View> : layer}
       <EnvironmentContext.Provider value={inked}>
         <InsideGlassContext.Provider value={nested || glass}>{children}</InsideGlassContext.Provider>
       </EnvironmentContext.Provider>
