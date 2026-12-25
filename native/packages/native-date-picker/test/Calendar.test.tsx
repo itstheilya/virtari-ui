@@ -5,6 +5,15 @@ import { PersianCalendar } from "@internationalized/date";
 
 const day = (text: string) => screen.getByRole("button", { name: new RegExp(text) });
 
+// The current day has an extra word in its label, so only the date is fixed here and timers stay real.
+beforeEach(() => {
+  jest.useFakeTimers({
+    now: new Date(2026, 11, 2, 12),
+    doNotFake: ["hrtime", "nextTick", "performance", "queueMicrotask", "requestAnimationFrame", "cancelAnimationFrame", "requestIdleCallback", "cancelIdleCallback", "setImmediate", "clearImmediate", "setInterval", "clearInterval", "setTimeout", "clearTimeout"],
+  });
+});
+afterEach(() => { jest.useRealTimers(); });
+
 test("every day says its full date and whether it is selected or unavailable", async () => {
   const onChange = jest.fn();
   await render(<Calendar locale="en-US" value={new CalendarDate(2026, 12, 24)} onChange={onChange} isDateUnavailable={(date) => date.day === 25} />);

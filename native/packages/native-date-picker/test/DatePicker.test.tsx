@@ -70,3 +70,9 @@ test("a range picker needs both ends before Apply works", async () => {
   expect(onChange.mock.calls[0][0].end.toString()).toBe("2026-12-11");
   expect(screen.getByRole("button", { name: "Stay" }).props.accessibilityValue).toEqual({ text: "Tuesday, December 8, 2026 to Friday, December 11, 2026" });
 });
+
+test("without a value the sheet opens on the month of the placeholder", async () => {
+  await render(<DatePicker label="Party" locale="en-US" placeholderValue={new CalendarDate(2031, 5, 1)} />);
+  await fireEvent.press(screen.getByRole("button", { name: "Party" }));
+  expect(day("May 8, 2031")).toBeTruthy();
+});

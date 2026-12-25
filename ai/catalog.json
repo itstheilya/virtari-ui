@@ -201674,14 +201674,14 @@
     },
     {
       "id": "native/packages/native-date-picker/src/DatePicker.tsx",
-      "sha256": "0177c4ffd688b612a1fadda0c8a8eac69c07877e93db532a5fadf6994ca6595c",
-      "bytes": 9341,
+      "sha256": "3ac90febf10fc894b08b8c5eda8675e628f78b34eb4891938e3d91d95a86fda5",
+      "bytes": 9394,
       "kind": "tsx"
     },
     {
       "id": "native/packages/native-date-picker/src/DateRangePicker.tsx",
-      "sha256": "b4792f26957a4ffbb0fc485a2d79ecfaa77841b4a977789133c723c4762d9bd3",
-      "bytes": 10695,
+      "sha256": "82e9cdad60403dbe6dff26df816d11b145dc9ad741426f41ce9c434f81fb84ab",
+      "bytes": 10748,
       "kind": "tsx"
     },
     {
