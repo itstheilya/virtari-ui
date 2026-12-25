@@ -612,6 +612,27 @@ importers:
         specifier: workspace:*
         version: link:../native-utils
 
+  packages/native-error-page:
+    dependencies:
+      '@virtari-packages/native-collapsible':
+        specifier: workspace:*
+        version: link:../native-collapsible
+      '@virtari-packages/native-core':
+        specifier: workspace:*
+        version: link:../native-core
+      '@virtari-packages/native-icons':
+        specifier: workspace:*
+        version: link:../native-icons
+      '@virtari-packages/native-primitives':
+        specifier: workspace:*
+        version: link:../native-primitives
+      '@virtari-packages/native-text':
+        specifier: workspace:*
+        version: link:../native-text
+      '@virtari-packages/native-utils':
+        specifier: workspace:*
+        version: link:../native-utils
+
   packages/native-fieldset:
     dependencies:
       '@virtari-packages/native-core':

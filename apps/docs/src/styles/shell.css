@@ -1,6 +1,7 @@
 /* The documentation shell. The document itself scrolls; the rail and outline stick. */
 .docs-app {
   --site-header: 64px;
+  --error-page-offset: var(--site-header);
   --site-gutter: clamp(16px, 4vw, 48px);
   --site-display: "Mona Sans Variable", "Vazirmatn", var(--vds-font-sans);
   min-block-size: 100dvh;

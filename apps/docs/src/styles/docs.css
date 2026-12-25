@@ -488,3 +488,11 @@
   gap: var(--vds-gap-group);
 }
 .docs-chart-pair > * { flex: 1 1 14rem; }
+
+/* A small window for the error page samples: a region with a height of its own. */
+.docs-error-page-window {
+  display: grid;
+  place-items: center;
+  min-block-size: 36rem;
+  min-inline-size: 0;
+}

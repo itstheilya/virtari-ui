@@ -104,6 +104,11 @@ All documentation sections importing this package (some demonstrate another pack
 - `native-empty-state/2` — Small, in a card; source `native/apps/example/src/pages/EmptyStatePage.tsx` lines 26–34.
 - `native-empty-state/3` — Large; source `native/apps/example/src/pages/EmptyStatePage.tsx` lines 35–41.
 - `native-empty-state/4` — Horizontal; source `native/apps/example/src/pages/EmptyStatePage.tsx` lines 42–51.
+- `native-error-page/1` — Crash, caught by an error boundary; source `native/apps/example/src/pages/ErrorPagePage.tsx` lines 18–37.
+- `native-error-page/2` — Not found; source `native/apps/example/src/pages/ErrorPagePage.tsx` lines 38–49.
+- `native-error-page/3` — Offline; source `native/apps/example/src/pages/ErrorPagePage.tsx` lines 50–57.
+- `native-error-page/4` — No access; source `native/apps/example/src/pages/ErrorPagePage.tsx` lines 58–65.
+- `native-error-page/5` — Maintenance; source `native/apps/example/src/pages/ErrorPagePage.tsx` lines 66–73.
 - `native-fieldset/1` — Field; source `native/apps/example/src/pages/FieldsetPage.tsx` lines 19–32.
 - `native-fieldset/2` — Counter and layout; source `native/apps/example/src/pages/FieldsetPage.tsx` lines 33–42.
 - `native-fieldset/3` — Label beside the field; source `native/apps/example/src/pages/FieldsetPage.tsx` lines 43–48.

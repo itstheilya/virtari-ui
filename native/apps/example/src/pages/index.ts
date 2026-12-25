@@ -31,6 +31,7 @@ export const pages: Record<string, ComponentType | undefined> = {
   EditorRich: lazy(() => import("./EditorRichPage").then((page) => ({ default: page.EditorRichPage }))),
   EditorToolbar: lazy(() => import("./EditorToolbarPage").then((page) => ({ default: page.EditorToolbarPage }))),
   EmptyState: lazy(() => import("./EmptyStatePage").then((page) => ({ default: page.EmptyStatePage }))),
+  ErrorPage: lazy(() => import("./ErrorPagePage").then((page) => ({ default: page.ErrorPagePage }))),
   Fieldset: lazy(() => import("./FieldsetPage").then((page) => ({ default: page.FieldsetPage }))),
   FileUpload: lazy(() => import("./FileUploadPage").then((page) => ({ default: page.FileUploadPage }))),
   Flag: lazy(() => import("./FlagPage").then((page) => ({ default: page.FlagPage }))),

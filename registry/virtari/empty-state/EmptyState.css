@@ -9,6 +9,8 @@
     gap: var(--empty-state-gap);
     padding: var(--empty-state-padding);
     max-inline-size: var(--empty-state-max-width);
+    /* It is narrower than its parent, so in a plain block it would sit at the start edge. */
+    margin-inline: auto;
     text-align: center;
   }
 
@@ -16,6 +18,7 @@
     flex-direction: row;
     text-align: start;
     align-items: flex-start;
+    margin-inline: 0;
   }
 
   .vds-empty-state[data-orientation="horizontal"] .vds-empty-state-icon {

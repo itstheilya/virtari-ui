@@ -295,6 +295,10 @@
     "title": "حالت خالی",
     "description": "پاترن نمایش دیدگاه بدون داده — slot‌های آیکون، عنوان، توضیح و اکشن. دو orientation و سه اندازه."
   },
+  "error-page": {
+    "title": "صفحهٔ خطا",
+    "description": "صفحه‌ای تمام‌قد برای کرش، صفحهٔ گم‌شده، نبود دسترسی، قطعی اینترنت و تعمیرات، همراه با Error Boundary که آن را نشان می‌دهد."
+  },
   "fieldset": {
     "title": "گروه فیلد",
     "description": "گروه‌بندی سمانتیک بخش‌های فرم — fieldset بومی با legend، حالت invalid و disabled از طریق cascade."

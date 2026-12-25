@@ -43,6 +43,7 @@
     "@virtari-packages/react-dropdown-menu": "workspace:*",
     "@virtari-packages/react-editor": "workspace:*",
     "@virtari-packages/react-empty-state": "workspace:*",
+    "@virtari-packages/react-error-page": "workspace:*",
     "@virtari-packages/react-fieldset": "workspace:*",
     "@virtari-packages/react-file-upload": "workspace:*",
     "@virtari-packages/react-flag": "workspace:*",

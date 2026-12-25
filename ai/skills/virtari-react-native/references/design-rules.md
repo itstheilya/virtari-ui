@@ -39,6 +39,7 @@ Work is done only when step 3 exits 0 and step 4 has been carried out or reporte
 | Extra options, long choices | `Drawer` (bottom sheet) or `Select`. Not a native `Modal`. |
 | Stat with trend | `Text tone="success"` or `tone="danger"` plus an icon. Color follows good or bad, not up or down, and the icon or sign carries the meaning without color. |
 | List with no rows | `EmptyState`. |
+| Crash, not found, no access, offline, maintenance | `ErrorPage`, by "Error pages" below. Not an `EmptyState` at the top of an empty screen. |
 | Own panel | `<Surface role="surface" radius={theme.radius.card}>` with `theme.spacing.surfacePaddingInline`. Not a `View` with a color. |
 
 ## Lookup tables
@@ -287,6 +288,17 @@ Overlapping components always come from taking a box out of the layout or from s
 - Errors are text next to the field, through `Field`, not only a red line.
 - After every change of screen or overlay, focus lands somewhere sensible. Virtari overlays return it to their trigger.
 - Reading order follows the order of the code. Do not reverse rows to change the look.
+
+## Error pages
+
+An error page is a full-height screen of its own with the message in the exact middle. `ErrorPage` does both.
+
+1. A failed screen is `ErrorPage` (`fill="screen"`, the default), rendered in place of the screen. It scrolls and adds the safe area itself, so it never goes inside a `SafeAreaView` or a `ScrollView`.
+2. When the header and the tab bar still work, use `fill="region"` in place of the content. Its parent has `flex: 1`, or is a `ScrollView` with `flexGrow: 1` in `contentContainerStyle`.
+3. The order is picture, code, title, description, actions. No margins, padding or `Center` around the parts.
+4. The title says what happened, the description says whether anything was lost and what to do. One solid `Button size="lg"` and at most one ghost button.
+5. Technical details go in `footer` with `ErrorPageDetails`, closed. In production show a reference number, never a stack trace or a token.
+6. One `ErrorBoundary` directly inside `VirtariProvider` with a screen, and one around each navigator screen with a region and `resetKeys={[route]}`. Set `focusOnMount` on both.
 
 ## Checked rules
 

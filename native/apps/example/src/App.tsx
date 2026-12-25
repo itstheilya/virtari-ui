@@ -8,6 +8,7 @@ import { bordered } from "@virtari-packages/native-surface-bordered";
 import { elevated } from "@virtari-packages/native-surface-elevated";
 import { glass } from "@virtari-packages/native-surface-glass";
 import { liquidGlass } from "@virtari-packages/native-surface-liquid-glass";
+import { ErrorBoundary, ErrorPage, ErrorPageActions, ErrorPageArt, ErrorPageCode, ErrorPageDescription, ErrorPageMedia, ErrorPageTitle } from "@virtari-packages/native-error-page";
 import { Heading, Text } from "@virtari-packages/native-text";
 import { ThemeTransition } from "@virtari-packages/native-theme-transition";
 import { AppThemeContext } from "./appTheme";
@@ -47,7 +48,29 @@ export function App() {
     <ThemeTransition>
     <AppThemeContext.Provider value={appTheme}>
     <VirtariProvider theme={settings.theme} surfaceStyle={MODES[settings.style]} radius={settings.radius} dir={settings.dir} motion={settings.motion}>
-      <Shell page={page} setPage={setPage} settings={settings} change={(patch) => setSettings((now) => ({ ...now, ...patch }))} />
+      <ErrorBoundary
+        resetKeys={[page]}
+        fallback={
+          <ErrorPage focusOnMount>
+            <ErrorPageMedia><ErrorPageArt kind="crash" /></ErrorPageMedia>
+            <ErrorPageTitle>This page stopped working</ErrorPageTitle>
+            <ErrorPageDescription>The other pages still work.</ErrorPageDescription>
+            <ErrorPageActions><Button size="lg" onPress={() => setPage(null)}>All components</Button></ErrorPageActions>
+          </ErrorPage>
+        }
+      >
+        {page && !pages[page] ? (
+          <ErrorPage>
+            <ErrorPageMedia><ErrorPageArt kind="not-found" /></ErrorPageMedia>
+            <ErrorPageCode>Error 404</ErrorPageCode>
+            <ErrorPageTitle>There is no such page</ErrorPageTitle>
+            <ErrorPageDescription>{`No component is called ${page}.`}</ErrorPageDescription>
+            <ErrorPageActions><Button size="lg" onPress={() => setPage(null)}>All components</Button></ErrorPageActions>
+          </ErrorPage>
+        ) : (
+          <Shell page={page} setPage={setPage} settings={settings} change={(patch) => setSettings((now) => ({ ...now, ...patch }))} />
+        )}
+      </ErrorBoundary>
     </VirtariProvider>
     </AppThemeContext.Provider>
     </ThemeTransition>

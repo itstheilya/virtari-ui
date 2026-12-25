@@ -3612,6 +3612,52 @@
       "docs": "Import from \"./src/virtari/components/empty-state\". Source and styles are installed into your project and can be edited."
     },
     {
+      "name": "error-page",
+      "type": "registry:ui",
+      "title": "Error Page",
+      "description": "Error Page source component with Virtari tokens, behavior, and editable styles.",
+      "author": "Virtari",
+      "registryDependencies": [
+        "itstheilya/virtari-ui/util-cn#cli-v0.1.9",
+        "itstheilya/virtari-ui/util-use-composed-refs#cli-v0.1.9",
+        "itstheilya/virtari-ui/virtari-base#cli-v0.1.9",
+        "itstheilya/virtari-ui/virtari-license#cli-v0.1.9"
+      ],
+      "files": [
+        {
+          "path": "registry/virtari/error-page/ErrorBoundary.tsx",
+          "type": "registry:file",
+          "target": "~/src/virtari/components/error-page/ErrorBoundary.tsx"
+        },
+        {
+          "path": "registry/virtari/error-page/ErrorPage.css",
+          "type": "registry:file",
+          "target": "~/src/virtari/components/error-page/ErrorPage.css"
+        },
+        {
+          "path": "registry/virtari/error-page/ErrorPage.tokens.css",
+          "type": "registry:file",
+          "target": "~/src/virtari/components/error-page/ErrorPage.tokens.css"
+        },
+        {
+          "path": "registry/virtari/error-page/ErrorPage.tsx",
+          "type": "registry:file",
+          "target": "~/src/virtari/components/error-page/ErrorPage.tsx"
+        },
+        {
+          "path": "registry/virtari/error-page/ErrorPageArt.tsx",
+          "type": "registry:file",
+          "target": "~/src/virtari/components/error-page/ErrorPageArt.tsx"
+        },
+        {
+          "path": "registry/virtari/error-page/index.ts",
+          "type": "registry:file",
+          "target": "~/src/virtari/components/error-page/index.ts"
+        }
+      ],
+      "docs": "Import from \"./src/virtari/components/error-page\". Source and styles are installed into your project and can be edited."
+    },
+    {
       "name": "fieldset",
       "type": "registry:ui",
       "title": "Fieldset",
@@ -8318,6 +8364,7 @@
         "itstheilya/virtari-ui/dropdown-menu#cli-v0.1.9",
         "itstheilya/virtari-ui/editor#cli-v0.1.9",
         "itstheilya/virtari-ui/empty-state#cli-v0.1.9",
+        "itstheilya/virtari-ui/error-page#cli-v0.1.9",
         "itstheilya/virtari-ui/fieldset#cli-v0.1.9",
         "itstheilya/virtari-ui/file-upload#cli-v0.1.9",
         "itstheilya/virtari-ui/flag#cli-v0.1.9",

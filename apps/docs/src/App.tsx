@@ -1,4 +1,4 @@
-import { lazy, Suspense, useState, useEffect, useSyncExternalStore, type ComponentType } from "react";
+import { Fragment, lazy, Suspense, useState, useEffect, useSyncExternalStore, type ComponentType } from "react";
 import { useTranslation } from "react-i18next";
 import { Toaster } from "@virtari-packages/react-toast";
 import { Spinner } from "@virtari-packages/react-spinner";
@@ -89,6 +89,7 @@ const PAGES: Record<string, ComponentType> = {
   "file-upload": lazy(() => import("./pages/FileUploadPage").then((m) => ({ default: m.FileUploadPage }))),
   command: lazy(() => import("./pages/CommandPage").then((m) => ({ default: m.CommandPage }))),
   "empty-state": lazy(() => import("./pages/EmptyStatePage").then((m) => ({ default: m.EmptyStatePage }))),
+  "error-page": lazy(() => import("./pages/ErrorPagePage").then((m) => ({ default: m.ErrorPagePage }))),
   fieldset: lazy(() => import("./pages/FieldsetPage").then((m) => ({ default: m.FieldsetPage }))),
   stepper: lazy(() => import("./pages/StepperPage").then((m) => ({ default: m.StepperPage }))),
   charts: lazy(() => import("./pages/ChartsPage").then((m) => ({ default: m.ChartsPage }))),
@@ -106,6 +107,7 @@ const NOT_FOUND = "not-found";
 const SITE_PAGES: Record<string, ComponentType<{ dark: boolean; radius?: string; surfaceStyle: SurfaceStyle; onSurfaceStyleChange: (style: SurfaceStyle) => void }>> = {
   home: lazy(() => import("./site/Landing").then((m) => ({ default: m.Landing }))),
   components: lazy(() => import("./site/ComponentsPage").then((m) => ({ default: m.ComponentsPage }))),
+  [NOT_FOUND]: NotFound,
 };
 
 function resolvePage(id: string) {
@@ -235,7 +237,7 @@ export default function App() {
   const [readyPage, setReadyPage] = useState<string | null>(null);
 
   const SitePage = SITE_PAGES[activePage];
-  const Page = PAGES[activePage] ?? NotFound;
+  const Page = PAGES[activePage] ?? Fragment;
 
   /* Localized meta — falls back to the id if a translation is missing. */
   const meta = {
@@ -339,7 +341,7 @@ export default function App() {
     >
       <MobileSidebar open={sidebarOpen} onOpenChange={setSidebarOpen} activePage={activePage} hrefFor={hrefFor} />
       <SiteHeader {...settings} activePage={activePage} hrefFor={hrefFor} onNavigate={handleNavigate} onToggleSidebar={() => setSidebarOpen((v) => !v)} />
-      <PageErrorBoundary key={activePage}>
+      <PageErrorBoundary page={activePage}>
         {SitePage ? (
           <Suspense fallback={<main id="main" className="site-loading"><Spinner label={t("page.loading")} /></main>}>
             <SitePage dark={dark} radius={radius !== "soft" ? radius : undefined} surfaceStyle={surfaceStyle} onSurfaceStyleChange={setSurfaceStyle} />
