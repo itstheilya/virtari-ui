@@ -105,6 +105,8 @@ await Promise.all(Array.from({ length: 4 }, async () => {
     const { id, mode } = job;
     const started = Date.now();
     const note = async () => {
+      // A part under the pointer can grow. Sizes are read at rest, wherever the last click was.
+      await page.mouse.move(0, 0);
       for (const item of await page.evaluate(measure, { finite: FINITE, mode })) {
         const key = `${item.rule} ${item.name} ${item.variant}`;
         if (!findings.has(key)) findings.set(key, { ...item, id, mode });
