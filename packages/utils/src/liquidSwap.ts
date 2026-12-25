@@ -3,7 +3,7 @@
  * GlassSwap of Liquid Glass UI (MIT, Copyright (c) 2026 Bilal Abdullah Gürşen,
  * https://github.com/bilalgursen/liquid-glass). See THIRD_PARTY_NOTICES.md.
  */
-import { Fragment, createElement, isValidElement, useLayoutEffect, useRef, useState, type CSSProperties, type ReactNode, type RefObject } from "react";
+import { createElement, isValidElement, useLayoutEffect, useRef, useState, type ReactNode, type RefObject } from "react";
 import { prefersReducedMotion } from "./spring";
 
 /** Times in milliseconds. A long label still finishes within `letters + spread`. */
@@ -20,7 +20,6 @@ export const LIQUID_SWAP = {
 // Scripts whose letters join or stack (Arabic, Persian, Hebrew points, Indic, Thai and others)
 // must be shaped as whole words: cut into letters they fall apart.
 const JOINED = /[\u0300-\u036f\u0590-\u08ff\u0900-\u0fff\u1000-\u109f\u1780-\u18af\u200c\u200d\ufb1d-\ufdff\ufe70-\ufeff]/;
-const HIDDEN: CSSProperties = { position: "absolute", inlineSize: 1, blockSize: 1, overflow: "hidden", clipPath: "inset(50%)", whiteSpace: "nowrap" };
 
 const still = prefersReducedMotion;
 
@@ -40,8 +39,7 @@ export interface LiquidSwapProps {
 /**
  * Text that changes as a liquid label does: the new text comes in out of a
  * blur, one letter after the other, or one word after the other in scripts
- * whose letters join. Nothing plays for the first text. Screen readers get the
- * text as one piece. Without motion the text is simply replaced.
+ * whose letters join. Nothing plays for the first text. Without motion the text is simply replaced.
  */
 export function LiquidSwap({ children: text }: LiquidSwapProps): ReactNode {
   const [shown, setShown] = useState({ text, turn: 0, playing: false });
@@ -70,19 +68,15 @@ export function LiquidSwap({ children: text }: LiquidSwapProps): ReactNode {
 
   if (!shown.playing) return text;
   let n = 0;
+  // Inline pieces add up to the same name and the same textContent as the plain text.
   return createElement(
-    Fragment,
-    null,
-    createElement(
-      "span",
-      { key: shown.turn, ref: box, "aria-hidden": true, "data-liquid-swap": "" },
-      pieces(text).map((word, i) =>
-        /^\s+$/.test(word[0]!)
-          ? word[0]
-          : createElement("span", { key: i, style: { whiteSpace: "nowrap" } }, word.map((piece) => createElement("span", { key: n, "data-liquid-piece": n++ }, piece))),
-      ),
+    "span",
+    { key: shown.turn, ref: box, "data-liquid-swap": "" },
+    pieces(text).map((word, i) =>
+      /^\s+$/.test(word[0]!)
+        ? word[0]
+        : createElement("span", { key: i, style: { whiteSpace: "nowrap" } }, word.map((piece) => createElement("span", { key: n, "data-liquid-piece": n++ }, piece))),
     ),
-    createElement("span", { style: HIDDEN }, text),
   );
 }
 

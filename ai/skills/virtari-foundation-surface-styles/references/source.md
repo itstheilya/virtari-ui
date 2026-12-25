@@ -497,7 +497,7 @@
   backdrop-filter: var(--vds-control-backdrop, none);
 }
 
-/* Where the user asked for no transparency or for more contrast the mode is the tonal look. That
+/* With reduced transparency or more contrast this mode takes the tonal look. That
    look is made for a plain page: its fields and clear buttons are see-through. A page made for
    glass has color behind them, so here they are filled. */
 @media (prefers-reduced-transparency: reduce), (prefers-contrast: more) {
