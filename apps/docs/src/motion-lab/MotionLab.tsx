@@ -1,70 +1,64 @@
 import { useEffect, useState } from "react";
-import { SegmentedControl, SegmentedControlItem } from "@virtari-packages/react-segmented-control";
-import PressSection from "./sections/PressSection";
-import TravelSection from "./sections/TravelSection";
-import SurfacesSection from "./sections/SurfacesSection";
-import ControlsSection from "./sections/ControlsSection";
-import FeedbackSection from "./sections/FeedbackSection";
+import { createPortal } from "react-dom";
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@virtari-packages/react-select";
+import { ThemeSwitch } from "@virtari-packages/react-theme-switch";
+import { Toaster } from "@virtari-packages/react-toast";
+import { Toggle } from "@virtari-packages/react-toggle";
 import { Hero } from "./Hero";
+import { Booking } from "./scenes/Booking";
+import { Dashboard } from "./scenes/Dashboard";
+import { Gallery } from "./scenes/Gallery";
+import { Messages } from "./scenes/Messages";
+import { Pay } from "./scenes/Pay";
+import { Player } from "./scenes/Player";
+import { Settings } from "./scenes/Settings";
 
-const SECTIONS = [
-  { id: "press", title: "Press", note: "Buttons, chips, cards and anything a finger lands on.", body: PressSection },
-  { id: "travel", title: "Travel", note: "A selection that moves from one place to the next.", body: TravelSection },
-  { id: "surfaces", title: "Surfaces", note: "Panels that open out of the control that called them.", body: SurfacesSection },
-  { id: "controls", title: "Controls", note: "Form fields and switches, including their errors.", body: ControlsSection },
-  { id: "feedback", title: "Feedback", note: "Content that opens, arrives, loads or leaves.", body: FeedbackSection },
-];
-
-const only = new URLSearchParams(location.search).get("section");
+const SURFACES = [["liquid-glass", "Liquid glass"], ["glass", "Glass"], ["tonal", "Tonal"], ["bordered", "Bordered"]] as const;
 
 export function MotionLab() {
-  const [theme, setTheme] = useState("light");
+  const [dark, setDark] = useState(false);
   const [surface, setSurface] = useState("liquid-glass");
-  const [dir, setDir] = useState("ltr");
-  const [motion, setMotion] = useState("full");
+  const [rtl, setRtl] = useState(false);
+  const [moving, setMoving] = useState(true);
   useEffect(() => {
     const root = document.documentElement;
-    root.dataset.theme = theme;
     root.dataset.surfaceStyle = surface;
-    root.dir = dir;
-    root.dataset.motion = motion;
-  }, [theme, surface, dir, motion]);
+    root.dir = rtl ? "rtl" : "ltr";
+    root.dataset.motion = moving ? "full" : "none";
+  }, [surface, rtl, moving]);
+  /* Set at once, not in an effect: the theme switch pictures the page right after this call. */
+  const turn = (next: boolean) => {
+    document.documentElement.dataset.theme = next ? "dark" : "light";
+    setDark(next);
+  };
 
   return (
     <div className="lab">
-      <header className="lab-header">
-        <h1>Virtari UI</h1>
-        <div className="lab-controls">
-          <SegmentedControl size="sm" value={theme} onValueChange={setTheme} aria-label="Theme">
-            <SegmentedControlItem value="light">Light</SegmentedControlItem>
-            <SegmentedControlItem value="dark">Dark</SegmentedControlItem>
-          </SegmentedControl>
-          <SegmentedControl size="sm" value={surface} onValueChange={setSurface} aria-label="Surface style">
-            <SegmentedControlItem value="liquid-glass">Liquid</SegmentedControlItem>
-            <SegmentedControlItem value="glass">Glass</SegmentedControlItem>
-            <SegmentedControlItem value="tonal">Tonal</SegmentedControlItem>
-            <SegmentedControlItem value="bordered">Bordered</SegmentedControlItem>
-          </SegmentedControl>
-          <SegmentedControl size="sm" value={motion} onValueChange={setMotion} aria-label="Animation">
-            <SegmentedControlItem value="full">Animated</SegmentedControlItem>
-            <SegmentedControlItem value="none">No animation</SegmentedControlItem>
-          </SegmentedControl>
-          <SegmentedControl size="sm" value={dir} onValueChange={setDir} aria-label="Direction">
-            <SegmentedControlItem value="ltr">LTR</SegmentedControlItem>
-            <SegmentedControlItem value="rtl">RTL</SegmentedControlItem>
-          </SegmentedControl>
+      <header className="lab-bar">
+        <strong className="lab-bar__name">Virtari UI</strong>
+        <ThemeSwitch className="lab-bar__theme" checked={dark} onCheckedChange={turn} />
+        <div className="lab-bar__set">
+          <Select value={surface} onValueChange={setSurface}>
+            <SelectTrigger className="lab-bar__surface" aria-label="Surface style"><SelectValue /></SelectTrigger>
+            <SelectContent>
+              {SURFACES.map(([value, name]) => <SelectItem key={value} value={value}>{name}</SelectItem>)}
+            </SelectContent>
+          </Select>
+          <Toggle variant="outline" pressed={moving} onPressedChange={setMoving}><span className="vds-control-text">Motion</span></Toggle>
+          <Toggle variant="outline" pressed={rtl} onPressedChange={setRtl}><span className="vds-control-text">RTL</span></Toggle>
         </div>
       </header>
       <main>
-        {!only && <Hero />}
-        {SECTIONS.filter((s) => !only || s.id === only).map(({ id, title, note, body: Body }) => (
-          <section key={id} id={id} className="lab-section">
-            <h2>{title}</h2>
-            <p>{note}</p>
-            <div className="lab-grid"><Body /></div>
-          </section>
-        ))}
+        <Hero />
+        <Pay />
+        <Player />
+        <Booking />
+        <Messages />
+        <Dashboard />
+        <Settings />
+        <Gallery />
       </main>
+      {createPortal(<Toaster position="top-center" />, document.body)}
     </div>
   );
 }

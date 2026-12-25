@@ -109,13 +109,16 @@ export function enableLiquidGlass(root?: Document | HTMLElement | null): () => v
       return soon()
     }
   })
-  const themes = new MutationObserver(() => {
+  const again = () => {
     for (const { layer } of layers.values()) layer.refresh()
     for (const lens of lenses.values()) lens.refresh()
-  })
+  }
+  const themes = new MutationObserver(again)
   watcher.observe(scope, { childList: true, subtree: true, attributes: true, attributeFilter: ['data-surface-style', 'data-animated', ...LOOK] })
   themes.observe(document.documentElement, { attributes: true, subtree: true, attributeFilter: ['data-theme', 'dir'] })
   plain.addEventListener('change', soon)
+  // Styles that arrive after the script bring the real colours with them.
+  if (document.readyState !== 'complete') window.addEventListener('load', again, { once: true })
   sync()
 
   return () => {
@@ -124,6 +127,7 @@ export function enableLiquidGlass(root?: Document | HTMLElement | null): () => v
     watcher.disconnect()
     themes.disconnect()
     plain.removeEventListener('change', soon)
+    window.removeEventListener('load', again)
     for (const { layer } of layers.values()) layer.destroy()
     layers.clear()
     for (const lens of lenses.values()) lens.destroy()

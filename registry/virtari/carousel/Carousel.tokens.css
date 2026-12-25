@@ -55,6 +55,21 @@
     --carousel-bullet-duration: var(--vds-spring-slide-duration, 330ms);
     --carousel-bullet-easing: var(--vds-spring-slide, cubic-bezier(0.22, 1, 0.36, 1));
 
+    /* ── Effects ──
+     * depth: size and opacity the leaving slide steps back to.
+     * reveal: the part of the finger's travel the pictures move by.
+     * stack: how far each waiting card peeks out, and its size next to the one above.
+     * focus: size and opacity of the neighbours.
+     * enter: how far a part marked data-carousel-enter trails its slide. */
+    --carousel-depth-scale: 0.9;
+    --carousel-depth-opacity: 0.5;
+    --carousel-reveal-shift: 0.25;
+    --carousel-stack-peek: var(--vds-space-3, 0.75rem);
+    --carousel-stack-scale: 0.94;
+    --carousel-focus-scale: 0.86;
+    --carousel-focus-opacity: 0.55;
+    --carousel-enter-shift: var(--vds-space-8, 2rem);
+
     /* ── Focus ── */
     --carousel-focus-ring-color: var(--vds-color-ring, var(--carousel-color-solid));
     --carousel-focus-ring-width: 2px;
