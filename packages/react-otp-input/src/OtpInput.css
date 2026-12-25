@@ -131,12 +131,12 @@
     }
 
     &:focus-visible {
-      /* Box-shadow ring is deliberate here: adjacent slots sit --_otp-gap
-         apart and an outline would collide between them. */
-      border-color: var(--vds-color-primary-9);
-      outline: var(--vds-focus-ring-width) solid var(--vds-color-ring);
-      outline-offset: -1px;
-      box-shadow: 0 0 0 4px var(--vds-color-primary-a4), 0 0 12px 2px var(--vds-color-primary-a2);
+      border-color: var(--vds-field-focus-border, var(--vds-color-text-muted));
+      outline: none;
+      /* On glass every slot has an edge already, so the active one gets a second line of it. */
+      box-shadow:
+        inset 0 0 0 1px color-mix(in oklch, var(--vds-field-focus-border, var(--vds-color-text)) var(--_glass-edge), transparent),
+        var(--vds-field-focus-shadow, 0 0 transparent);
       @media (forced-colors: active) {
         outline: 2px solid Highlight;
         outline-offset: 2px;
@@ -148,9 +148,9 @@
       border-color: var(--vds-color-danger-9);
       --_field-line: transparent;
       &:focus-visible {
-        outline: var(--vds-focus-ring-width) solid var(--vds-color-ring-error);
-        outline-offset: -1px;
-        box-shadow: 0 0 0 4px var(--vds-color-danger-a4), 0 0 12px 2px var(--vds-color-danger-a2);
+        border-color: var(--vds-field-focus-border-error, var(--vds-color-danger-text));
+        outline: none;
+        box-shadow: inset 0 0 0 1px var(--vds-field-focus-border-error, var(--vds-color-danger-text));
 
         @media (forced-colors: active) {
           outline: 2px solid Highlight;

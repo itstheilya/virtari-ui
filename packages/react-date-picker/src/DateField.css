@@ -77,9 +77,7 @@
   .vds-date-picker-group:focus-within,
   .vds-date-range-picker-group:focus-within {
     border-color: var(--date-field-focus-border-color);
-    outline: var(--vds-focus-ring-width) solid var(--vds-color-ring);
-    outline-offset: -1px;
-    box-shadow: 0 0 0 4px var(--date-field-focus-alpha), 0 0 12px 2px var(--date-field-focus-soft-alpha);
+    box-shadow: var(--date-field-focus-shadow);
     @media (forced-colors: active) {
       outline: 2px solid Highlight;
       outline-offset: 2px;
@@ -185,7 +183,6 @@
   .vds-time-field-picker-trigger:focus-visible {
     outline: var(--vds-focus-ring-width) solid var(--vds-color-ring);
     outline-offset: -2px;
-    box-shadow: 0 0 0 4px var(--vds-color-primary-a4), 0 0 12px 2px var(--vds-color-primary-a2);
 
     @media (forced-colors: active) {
       outline: 2px solid Highlight;

@@ -104,7 +104,7 @@ Overlays carry a shadow in every solid mode. A transient layer floats over unkno
 - Adjacent levels differ by exactly one neutral step. Never skip, never reuse the parent's step.
 - No borders and no shadows on resting surfaces. A divider inside a surface is `neutral-a4`. The header and sidebar sit on step 2, one quiet step from the canvas, not a gray slab.
 - Dark: higher is lighter (1, 2, 3, 4). OLED: canvas pure black, same ladder.
-- Fields are filled (`neutral-a3`, which lands on step 3 over the canvas) and carry no line at rest. Focus draws the ring.
+- Fields are filled (`neutral-a3`, which lands on step 3 over the canvas) and carry no line at rest. Focus draws the edge.
 - Reasoning: tone alone is calm and dense, and it works the same in light and dark because it never depends on a shadow being visible.
 
 **bordered** — separation by line.
@@ -147,12 +147,14 @@ Overlays carry a shadow in every solid mode. A transient layer floats over unkno
 
 ### Borders are quiet on purpose
 
-Lines are hairlines, not outlines: `neutral-a4` on containers (about 1.2:1) and `neutral-a6` on fields (about 1.4:1), the same range Radix, shadcn/ui, Linear and Vercel Geist use. A resting field edge is therefore below 3:1. The 3:1 cue comes from focus (2px ring), from the invalid state, and from `prefers-contrast: more`, which switches every border to the secondary text color. This is a deliberate trade of strict WCAG 1.4.11 at rest for a softer look; teams that need the strict reading set `prefers-contrast` styles as the default.
+Lines are hairlines, not outlines: `neutral-a4` on containers (about 1.2:1) and `neutral-a6` on fields (about 1.4:1), the same range Radix, shadcn/ui, Linear and Vercel Geist use. A resting field edge is therefore below 3:1. The 3:1 cue comes from focus (the edge turns to `neutral-11`), from the invalid state, and from `prefers-contrast: more`, which switches every border to the secondary text color. This is a deliberate trade of strict WCAG 1.4.11 at rest for a softer look; teams that need the strict reading set `prefers-contrast` styles as the default.
 
 ## 4. Rules that hold in every mode
 
 - Text contrast 4.5:1, non-text 3:1 (focus ring, icons, selected indicators, invalid field edge).
-- Focus: 2px outline in `--vds-color-ring`. On glass and liquid glass add a 2px inner offset in the surface color so the ring separates from the backdrop.
+- Focus on something that is pressed: 2px outline in `--vds-color-ring`, 2px away from the control, for the keyboard only.
+- Focus on a field: its 1px edge turns to ink, in the gray of the page and not in the brand color. The brand color stays in the caret. There is no ring and no glow. Per mode: tonal and glass draw the edge that was not there at rest, bordered darkens the one it has, elevated also lifts the field a little (`--vds-field-focus-shadow`), and liquid glass uses the primary text color, because its resting edge is already at 3:1. With `prefers-contrast: more` the edge is 2px.
+- Focus in a page of text (editors): no frame. The caret is the cue. Forced colors still outline it.
 - Step 9 of an intent is never text or icon ink; use step 11. In light, warning ink is warning-11.
 - Solid fills use `on-{intent}` at full opacity.
 - Status and selection never by color alone.
@@ -169,6 +171,7 @@ Lines are hairlines, not outlines: `neutral-a4` on containers (about 1.2:1) and 
 | `--vds-navigation-bg`, `--vds-navigation-border`, `--vds-navigation-shadow`, `--vds-navigation-backdrop` | Headers, sidebars, bottom navigation, toolbars. |
 | `--vds-overlay-bg`, `--vds-overlay-border`, `--vds-overlay-shadow`, `--vds-overlay-backdrop` | Menus, popovers, dialogs, sheets, toasts. |
 | `--vds-field-bg`, `--vds-field-border`, `--vds-field-border-hover`, `--vds-field-shadow` | Editable shells. |
+| `--vds-field-focus-border`, `--vds-field-focus-border-error`, `--vds-field-focus-shadow` | The same shell while someone types in it. |
 | `--vds-field-indicator`, `--vds-field-indicator-hover` | Optional bottom line: `box-shadow: inset 0 -1px 0 var(--vds-field-indicator)`. Transparent by default in every mode; set it to `neutral-a9` for a 3:1 line. |
 | `--vds-color-glass`, `-glass-thick`, `-glass-liquid`, `-glass-clear`, `-glass-rim`, `-glass-dim` | Glass fills at the computed floors. No lower opacity is exposed. |
 | `--vds-shadow-ink`, `--vds-shadow-strength` | Shadow color channels and the per-theme multiplier (1 in light, 3 in dark). |

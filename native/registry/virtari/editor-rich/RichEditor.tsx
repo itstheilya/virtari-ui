@@ -468,7 +468,7 @@ export function RichEditor({
       {...(WEB ? { role: "group" as const, "aria-label": name, "aria-description": field.accessibilityProps.accessibilityHint, "aria-invalid": field.invalid || over || undefined, "aria-required": field.required || undefined, "aria-disabled": field.disabled || undefined } : null)}
       style={[
         framed ? [
-          fieldFrameStyle(theme, { focused, disabled: field.disabled, readOnly: field.readOnly, status: field.invalid || over ? "error" : undefined, radius: theme.radius.textarea }),
+          fieldFrameStyle(theme, { disabled: field.disabled, readOnly: field.readOnly, status: field.invalid || over ? "error" : undefined, radius: theme.radius.textarea }),
           { paddingHorizontal: theme.spacing.controlPaddingInline, paddingVertical: theme.space[2.5] },
         ] : null,
         { gap: theme.space[2] },

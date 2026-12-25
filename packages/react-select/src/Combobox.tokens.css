@@ -39,9 +39,7 @@
     --combobox-trigger-focus-ring-color: var(--vds-color-ring, #6366f1);
     --combobox-trigger-focus-ring-width: var(--vds-focus-ring-width, 2px);
     --combobox-trigger-focus-ring-offset: var(--vds-focus-ring-offset, 2px);
-    --combobox-trigger-focus-border-color: var(--vds-color-primary-9, #6366f1);
-    --combobox-trigger-focus-alpha: var(--vds-color-primary-a4);
-    --combobox-trigger-focus-soft-alpha: var(--vds-color-primary-a2);
+    --combobox-trigger-focus-border-color: var(--vds-field-focus-border, var(--vds-color-text-muted, #6366f1));
 
     /* Motion */
     --combobox-trigger-transition-duration: var(--vds-duration-fast, 100ms);
@@ -210,9 +208,7 @@
     --_field-line: transparent;
     --combobox-trigger-border-color-hover: var(--vds-color-danger-solid-hover, #dc2626);
     --combobox-trigger-focus-ring-color: var(--vds-color-danger-solid, #ef4444);
-    --combobox-trigger-focus-border-color: var(--vds-color-danger-solid, #ef4444);
-    --combobox-trigger-focus-alpha: var(--vds-color-danger-a4);
-    --combobox-trigger-focus-soft-alpha: var(--vds-color-danger-a2);
+    --combobox-trigger-focus-border-color: var(--vds-field-focus-border-error, var(--vds-color-danger-text, #ef4444));
   }
   .vds-combobox-trigger[aria-busy="true"] {
     --combobox-trigger-icon-opacity: 0.6;

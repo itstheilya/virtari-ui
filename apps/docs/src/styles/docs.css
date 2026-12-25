@@ -74,8 +74,8 @@
   min-inline-size: 0;
 
   &:focus-visible {
-    outline: 2px solid var(--vds-color-border-focus);
-    outline-offset: 2px;
+    outline: var(--vds-focus-ring-width) solid var(--vds-color-ring);
+    outline-offset: var(--vds-focus-ring-offset);
     border-radius: var(--vds-radius-control-action);
   }
 }
@@ -343,8 +343,8 @@
 }
 
 .docs-icons-tile:focus-visible {
-  outline: 2px solid var(--vds-color-primary, currentColor);
-  outline-offset: 2px;
+  outline: var(--vds-focus-ring-width) solid var(--vds-color-ring);
+  outline-offset: var(--vds-focus-ring-offset);
 }
 
 .docs-icons-tile-glyph {
