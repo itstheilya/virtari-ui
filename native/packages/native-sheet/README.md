@@ -23,6 +23,15 @@ The app needs one `VirtariProvider` at its root. See the [Virtari Native README]
 import { Sheet } from "@virtari-packages/native-sheet";
 ```
 
+From the example page (`A choice from a list`):
+
+```tsx
+<Button ref={chooser} variant="outline" onPress={() => setChoosing(true)}>{`Space: ${space}`}</Button>
+<Sheet open={choosing} onDismiss={() => setChoosing(false)} title="Move to a space" tall triggerRef={chooser}>
+  <SpaceList onPick={(next) => { setSpace(next); setChoosing(false); }} />
+</Sheet>
+```
+
 ## Good to know
 
 - Use Select, Combobox, DatePicker or LanguagePicker where one fits. Use Sheet to build a picker that Virtari does not have. For free content that rises from an edge use Drawer.
