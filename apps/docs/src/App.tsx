@@ -186,7 +186,7 @@ export type Settings = {
 };
 
 const DEFAULT_SETTINGS: Settings = {
-  dark: false,
+  dark: true,
   radius: "auto",
   direction: "ltr",
   locale: DEFAULT_LOCALE,
@@ -199,9 +199,10 @@ function readSettings(): Settings {
   try {
     const raw = window.localStorage.getItem(SETTINGS_KEY);
     if (!raw) return DEFAULT_SETTINGS;
-    const parsed = JSON.parse(raw) as Partial<Settings>;
+    const parsed = JSON.parse(raw) as Partial<Settings> & { theme?: string };
     return {
-      dark: typeof parsed.dark === "boolean" ? parsed.dark : DEFAULT_SETTINGS.dark,
+      /* The older `dark: false` was saved for everyone who never chose a theme, so only `theme` counts. */
+      dark: parsed.theme === "light" ? false : DEFAULT_SETTINGS.dark,
       surfaceStyle: ["bordered", "tonal", "elevated", "glass", "liquid-glass"].includes(parsed.surfaceStyle ?? "") ? parsed.surfaceStyle! : DEFAULT_SETTINGS.surfaceStyle,
       /* Settings saved before `animations` existed held "soft" for everyone who never chose a radius. */
       radius: RADIUS_MODES.includes(parsed.radius as RadiusMode) && !(parsed.radius === "soft" && parsed.animations === undefined)
@@ -303,6 +304,7 @@ export default function App({ start }: { start?: Partial<Settings> } = {}) {
   useEffect(() => {
     const root = document.documentElement;
     root.setAttribute("data-theme", dark ? "dark" : "light");
+    document.querySelector('meta[name="theme-color"]')?.setAttribute("content", dark ? "#0a0a0a" : "#ffffff");
     root.setAttribute("data-surface-style", surfaceStyle);
     if (radius !== "auto") root.setAttribute("data-radius", radius);
     else root.removeAttribute("data-radius");
@@ -315,7 +317,7 @@ export default function App({ start }: { start?: Partial<Settings> } = {}) {
     try {
       window.localStorage.setItem(
         SETTINGS_KEY,
-        JSON.stringify({ dark, radius, direction, locale, microInteractions, animations, surfaceStyle }),
+        JSON.stringify({ theme: dark ? "dark" : "light", radius, direction, locale, microInteractions, animations, surfaceStyle }),
       );
     } catch {
       /* storage disabled — ignore */
