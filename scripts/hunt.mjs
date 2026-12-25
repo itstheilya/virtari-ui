@@ -15,17 +15,22 @@ const one = async (route, look, path = "motion-lab.html", launch = {}) => {
   sh("pkill -9 -f WPEWebProcess; pkill -9 -f MiniBrowser"); await Promise.race([browser.close().catch(() => {}), new Promise((d) => setTimeout(d, 1500))]);
   return `${r}${crash} answered until ${last} fonts ${fonts.length} ${[...new Set(fonts)].join(",")}${threads}`;
 };
-const bare = (q) => { const n = +(q.get("n") ?? 1), f = q.get("f") ?? "blur(10px)"; return `<!doctype html><body style="margin:0;height:3000px;background:linear-gradient(red,blue)"><h1>Text behind</h1>` + Array.from({ length: n }, (_, i) => `<div style="position:absolute;left:${20 + (i % 5) * 150}px;top:${20 + Math.floor(i / 5) * 90}px;width:130px;height:70px;border-radius:20px;backdrop-filter:${f}">x</div>`).join(""); };
-const values = (fn) => (t) => t.replace(/(backdrop(?:-filter)?\s*:)([^;}]*)/g, (_, a, v) => a + fn(v)).replace(/(--_vds-liquid-tone\s*:)([^;}]*)/g, (_, a, v) => a + fn(v));
-const color = /(saturate|contrast|brightness)\([^()]*(\([^()]*(\([^()]*\)[^()]*)*\)[^()]*)*\)/g;
-const cases = {
-  "as it is": [(t) => t], "bare, one blur": [null, "bare?n=1"], "bare, 20 blurs": [null, "bare?n=20"], "bare, 60 blurs": [null, "bare?n=60"],
-  "bare, 20 with colour": [null, "bare?n=20&f=" + encodeURIComponent("blur(6px) saturate(2) contrast(.22) brightness(1.7)")],
-  "bare, 20 colour only": [null, "bare?n=20&f=" + encodeURIComponent("saturate(2) contrast(.22) brightness(1.7)")],
-  "blur without colour": [values((v) => v.replace(color, ""))], "colour without blur": [values((v) => v.replace(/blur\([^()]*(\([^()]*\)[^()]*)*\)/g, ""))],
-  "no backdrop-filter": [(t) => t.replace(/(-webkit-)?backdrop-filter:[^;}]*/g, "")],
-  "drawn by the processor": [(t) => t, "motion-lab.html", { env: { ...process.env, WEBKIT_SKIA_ENABLE_CPU_RENDERING: "1" } }],
-  "landing as it is": [(t) => t, "docs.html"],
-};
-for (const round of [1, 2]) for (const [name, [e, path, launch]] of Object.entries(cases)) { edit = e ?? ((t) => t); if (name.startsWith("landing")) continue; console.log(`R${round} ${name}: ${await one(null, round === 1 && /^(as it is|bare, 20 blurs)$/.test(name), path, launch)}`); }
+const bare = () => "";
+const { default: postcss } = await import("postcss");
+const file = readdirSync(join(site, "assets")).find((f) => /^style.*css$/.test(f)); const sheet = (() => { const r = postcss.parse(readFileSync(join(site, "assets", file), "utf8")); r.walkComments((c) => { c.remove(); }); r.walkAtRules("import", (c) => { c.remove(); }); return r.toString(); })();
+let browser = await webkit.launch(); let n = 0; const T0 = Date.now(); const left = () => 1100 - (Date.now() - T0) / 1000;
+const crashes = async (text) => { n++; edit = () => text; const page = await browser.newPage(); let crash = false; page.on("crash", () => { crash = true; }); let answered = false;
+  const run = (async () => { await page.goto(`${home}/motion-lab.html`, { timeout: 9000 }); for (let i = 0; i < 6; i++) { await page.evaluate(() => new Promise((d) => requestAnimationFrame(() => setTimeout(d, 30)))); await page.waitForTimeout(250); } answered = true; })().catch(() => {});
+  await Promise.race([run, new Promise((d) => setTimeout(d, 9500))]);
+  if (answered && !crash) { await page.close(); return false; }
+  sh("pkill -9 -f WPEWebProcess; pkill -9 -f MiniBrowser"); await Promise.race([browser.close().catch(() => {}), new Promise((d) => setTimeout(d, 1000))]); browser = await webkit.launch(); return true; };
+const ddmin = async (cur, test, label, until) => { let g = 2; while (cur.length > 1 && left() > until) { const size = Math.ceil(cur.length / g); let hit = false; for (let i = 0; i < cur.length && left() > until; i += size) { if (await test(cur.slice(i, i + size))) { cur = cur.slice(i, i + size); g = 2; hit = true; break; } const rest = [...cur.slice(0, i), ...cur.slice(i + size)]; if (g > 2 && (await test(rest))) { cur = rest; g = Math.max(g - 1, 2); hit = true; break; } } if (!hit) { if (g >= cur.length) break; g = Math.min(cur.length, g * 2); } } console.log(label, "trials", n, "left", cur.length, "seconds", Math.round(left())); return cur; };
+const pick = (text, units, keep) => { const r = postcss.parse(text); const s = new Set(keep); units(r).forEach((x, i) => { if (!s.has(i)) x.remove(); }); let again = true; while (again) { again = false; r.walk((x) => { if (x.type !== "decl" && x.nodes && !x.nodes.length) { x.remove(); again = true; } }); } return r.toString(); };
+const all = (r) => { const o = []; r.walkDecls((d) => o.push(d)); return o; };
+const blurs = (r) => all(r).filter((d) => /backdrop-filter$/.test(d.prop));
+const rules = (r) => { const o = []; r.walk((x) => { if ((x.type === "rule" && !x.nodes.some((c) => c.nodes)) || (x.type === "atrule" && (!x.nodes || /font-face|keyframes|property/.test(x.name)))) if (!/keyframes/.test(x.parent?.name ?? "")) o.push(x); }); return o; };
+let c = sheet; console.log("whole", await crashes(c), "without blurs", await crashes(pick(c, blurs, [])));
+const some = async (units, label, until) => { const total = units(postcss.parse(c)).length; const k = await ddmin([...Array(total).keys()], (l) => crashes(pick(c, units, l)), label, until); c = pick(c, units, k); console.log(label, "CSS", c.length, (await crashes(c)) ? "CRASHES" : "ok"); };
+await some(blurs, "blurs", 800); for (const d of blurs(postcss.parse(c))) console.log("KEPT", d.parent.selector, "{", d.toString(), "}");
+await some(rules, "rules", 250); await some(all, "decls", 0); console.log("CSS", c.slice(0, 6000));
 process.exit(0);
