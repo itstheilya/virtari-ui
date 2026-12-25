@@ -46,7 +46,7 @@ export function MotionLab() {
     <div className="lab">
       <header className="lab-bar">
         <strong className="lab-bar__name">Virtari UI</strong>
-        <ThemeSwitch className="lab-bar__theme" look={surface.startsWith("liquid") ? "liquid" : "morph"} size="sm" checked={dark} onCheckedChange={turn} />
+        <ThemeSwitch className="lab-bar__theme" look={surface.startsWith("liquid") ? "liquid" : "morph"} checked={dark} onCheckedChange={turn} />
         <div className="lab-bar__set">
           <Select value={surface} onValueChange={setSurface}>
             <SelectTrigger className="lab-bar__surface" aria-label="Surface style"><SelectValue /></SelectTrigger>

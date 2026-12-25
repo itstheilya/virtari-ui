@@ -4,7 +4,7 @@ import { LOOKS, type ThemeSwitchLook, type ThemeSwitchWords } from "./looks";
 import { THEME_LEAD, motionIsOff, startThemeTransition, type ThemeTransitionEffect, type ThemeTransitionOptions, type ThemeTransitionPlayer } from "./themeTransition";
 
 export type { ThemeSwitchLook, ThemeSwitchWords };
-export type ThemeSwitchSize = "sm" | "md" | "lg";
+export type ThemeSwitchSize = "xs" | "sm" | "md" | "lg" | "xl";
 
 export interface ThemeSwitchProps extends Omit<ComponentPropsWithoutRef<"button">, "children" | "role" | "type"> {
   /** Dark is on. */

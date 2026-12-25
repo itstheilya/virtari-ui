@@ -50,8 +50,7 @@
       0 6px 16px -4px oklch(var(--vds-shadow-ink) / calc(0.08 * var(--vds-shadow-strength))),
       inset 0 1px 0 0 var(--vds-color-glass-rim);
     --_vds-glass-navigation-shadow: var(--_vds-on-glass)
-      0 6px 16px -4px oklch(var(--vds-shadow-ink) / calc(0.08 * var(--vds-shadow-strength))),
-      inset 0 1px 0 0 var(--vds-color-glass-rim);
+      0 6px 16px -4px oklch(var(--vds-shadow-ink) / calc(0.08 * var(--vds-shadow-strength)));
     --_vds-glass-overlay-shadow: var(--_vds-on-glass)
       0 10px 15px -3px oklch(var(--vds-shadow-ink) / calc(0.1 * var(--vds-shadow-strength))),
       0 4px 6px -4px oklch(var(--vds-shadow-ink) / calc(0.1 * var(--vds-shadow-strength))),

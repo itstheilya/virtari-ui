@@ -12,7 +12,8 @@ const { dark, setPreference } = useTheme();
 ```
 
 - **Looks:** `sky`, `pill`, `dial`, `liquid` (tracks), `morph` (default), `eclipse`, `horizon`, `bulb`, `coin` (icon buttons).
-- **Words:** the `liquid` look says which theme is on, and its thumb turns to glass while it is touched, clicked or dragged. Translate it with `words={{ light: "روشن", dark: "تاریک" }}`.
+- **Words:** the `liquid` look says which theme is on, and its thumb turns to glass while it is touched, clicked or dragged. A drag turns the switch when it is let go. Translate it with `words={{ light: "روشن", dark: "تاریک" }}`.
+- **Sizes:** `xs`, `sm`, `md` (default), `lg` and `xl` are 28, 32, 36, 40 and 44 px high, the same heights as a Button of that size.
 - **Effects:** `ripple` (default) and `circle` grow from the switch. `wave`, `drip` and `blinds` start at one side, set with `transition={{ from: "top" }}`. `water` (from one side) and `droplet` (from the switch) bend the page along the edge like light through water; they need a Chromium browser and are `wave` and `ripple` elsewhere. `fade` blends and `none` changes in one step.
 - **Any control:** `startThemeTransition(update, options)` runs an effect without the switch.
 - **No flash on load:** put `themeScript()` inline in the document's head.

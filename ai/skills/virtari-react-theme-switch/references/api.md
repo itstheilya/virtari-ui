@@ -143,7 +143,7 @@ export function droplet(x: number, y: number, width: number, height: number): Re
 Source: `packages/react-theme-switch/src/ThemeSwitch.tsx`
 
 ```tsx
-export type ThemeSwitchSize = "sm" | "md" | "lg";
+export type ThemeSwitchSize = "xs" | "sm" | "md" | "lg" | "xl";
 ```
 
 Source: `packages/react-theme-switch/src/ThemeSwitch.tsx`
