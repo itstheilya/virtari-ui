@@ -116,8 +116,9 @@ for (const era of ['legacy', 'modern']) test(`Official client STDIO: ${era}, out
     const design = payload(await client.callTool({ name: 'list_records', arguments: { collection: 'rules', platform: 'design-file', limit: 50 } }));
     assert.ok(design.total > 0 && design.items.every(rule => /^(VDF|VCP)\d{3}$/.test(rule.id)) && design.items.some(rule => rule.id.startsWith('VDF')));
     const modes = payload(await client.callTool({ name: 'list_records', arguments: { collection: 'modes' } }));
-    assert.deepEqual(modes.items.map(mode => mode.id).sort(), ['bordered', 'elevated', 'glass', 'liquid-glass', 'tonal']);
-    assert.ok(modes.items.every(mode => mode.react.includes(`data-surface-style="${mode.id}"`) && mode.useFor && mode.never));
+    assert.deepEqual(modes.items.map(mode => mode.id).sort(), ['bordered', 'crystal-glass', 'elevated', 'glass', 'liquid-glass', 'tonal']);
+    // Crystal glass is liquid glass drawn by a hook of its own, so it has no attribute value.
+    assert.ok(modes.items.every(mode => mode.react.includes(mode.id === 'crystal-glass' ? 'useCrystalGlass()' : `data-surface-style="${mode.id}"`) && mode.useFor && mode.never));
     const icons = payload(await client.callTool({ name: 'list_records', arguments: { collection: 'icons', query: 'arrow left', limit: 5 } }));
     assert.equal(icons.items[0].id, 'IconArrowLeft');
     const spring = payload(await client.callTool({ name: 'list_records', arguments: { collection: 'motion', query: 'spring' } }));
@@ -137,7 +138,7 @@ for (const era of ['legacy', 'modern']) test(`Official client STDIO: ${era}, out
       assert.ok(start.instructions.length > 500);
       assert.deepEqual(start.rules.map(rule => rule.id), snapshot.rules.filter(rule => rule.area === area || rule.area === 'all').map(rule => rule.id));
       assert.match(start.componentDecisions, /virtari-component-decisions/);
-      assert.equal(start.surfaceModes.length, 5);
+      assert.equal(start.surfaceModes.length, snapshot.modes.length);
       assert.ok(start.skills.length > 0 && start.skills.every(record => record.id !== start.skillId));
     }
     const native = payload(await client.callTool({ name: 'get_started', arguments: { area: 'react-native' } }));

@@ -61,7 +61,7 @@ What each new collection answers:
 | Collection | Holds | Example |
 | --- | --- | --- |
 | `rules` | every checked rule: what fails, the fix, and what checks it | `{"collection":"rules","platform":"design-file"}` |
-| `modes` | the five surface modes: what separates surfaces, when to use each, how to switch it in React and React Native | `{"collection":"modes"}` |
+| `modes` | the surface modes: what separates surfaces, when to use each, how to switch it in React and React Native | `{"collection":"modes"}` |
 | `motion` | durations, easings, springs, transitions and press feedback, with what each is for and its reduced-motion value | `{"collection":"motion","query":"spring"}` |
 | `icons` | every exported icon by component name, style and keywords | `{"collection":"icons","query":"arrow left"}` |
 | `charts` | chart color roles and, once a chart package exists, its components | `{"collection":"charts"}` |
