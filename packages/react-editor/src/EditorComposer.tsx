@@ -44,7 +44,6 @@ import {
 } from "@lexical/react/LexicalTabIndentationPlugin";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { LinkNode } from "@lexical/link";
-import type { Transformer } from "@lexical/markdown";
 import { EDITOR_THEME } from "./theme";
 import {
   EditorConfigContext,

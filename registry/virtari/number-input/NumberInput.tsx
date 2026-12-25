@@ -62,6 +62,10 @@ export interface NumberInputProps
    * Intensity scales with typing speed. Default: false.
    */
   typingPulse?: boolean;
+  /** Name of the step-up button. Default `"Increase value"`. */
+  incrementLabel?: string;
+  /** Name of the step-down button. Default `"Decrease value"`. */
+  decrementLabel?: string;
 }
 
 
@@ -82,6 +86,7 @@ export const NumberInput = forwardRef<HTMLInputElement, NumberInputProps>(functi
     precision, clampOnBlur = true, size, inputSize, stepper = "stacked",
     disabled = false, readOnly = false, invalid, className,
     wheelEnabled = false, wheelSnap = false, typingPulse = false,
+    incrementLabel = "Increase value", decrementLabel = "Decrease value",
     inputMode = "decimal", ...props
   } = allProps;
   const controlled = Object.prototype.hasOwnProperty.call(allProps, "value");
@@ -192,7 +197,7 @@ export const NumberInput = forwardRef<HTMLInputElement, NumberInputProps>(functi
   />;
   const button = (direction: number, modifier: string, icon: React.ReactNode) => <button
     key={direction} type="button" tabIndex={-1}
-    aria-label={direction > 0 ? "Increase value" : "Decrease value"}
+    aria-label={direction > 0 ? incrementLabel : decrementLabel}
     className={"vds-number-input__step vds-number-input__step--" + modifier}
     disabled={disabled || readOnly || (direction > 0 ? atMax : atMin)}
     onMouseDown={(event) => event.preventDefault()}

@@ -15,7 +15,6 @@ import type {
   Updater,
   VisibilityState,
 } from "@tanstack/react-table";
-import type { CSSProperties, ReactNode } from "react";
 
 export type DataTableSize = "sm" | "md" | "lg";
 export type DataTableInteractionMode = "table" | "grid";

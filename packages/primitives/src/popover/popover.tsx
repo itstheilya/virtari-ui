@@ -11,6 +11,7 @@ import { createPopperScope } from '../popper';
 import { Portal as PortalPrimitive } from '../portal';
 import { Presence } from '../presence';
 import { Primitive } from '../primitive';
+import { controlName } from '../control-name';
 import { createSlot } from '../slot';
 import { useControllableState } from '../use-controllable-state';
 import { hideOthers } from 'aria-hidden';
@@ -423,6 +424,7 @@ const PopoverContentImpl = React.forwardRef<PopoverContentImplElement, PopoverCo
             data-state={getState(context.open)}
             role="dialog"
             id={context.contentId}
+            {...controlName(context.triggerRef.current, true)}
             {...popperScope}
             {...contentProps}
             ref={forwardedRef}

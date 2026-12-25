@@ -388,7 +388,19 @@ export function getReleaseTiming(
   };
 }
 
-export function getBackgroundTransformOrigin(direction: Direction, rtl = false): string {
+/**
+ * With `wrapper` (its untransformed rect), the origin is the same edge of the
+ * viewport instead of the wrapper's own box: a long page that is scrolled must
+ * shrink around what is on screen, not around its top far above.
+ */
+export function getBackgroundTransformOrigin(direction: Direction, rtl = false, wrapper?: DOMRect): string {
+  if (wrapper) {
+    const { clientWidth, clientHeight } = document.documentElement;
+    const atInlineEnd = (direction === "left") !== rtl;
+    const x = direction === "left" || direction === "right" ? (atInlineEnd ? clientWidth : 0) : clientWidth / 2;
+    const y = direction === "bottom" ? 0 : direction === "top" ? clientHeight : clientHeight / 2;
+    return `${x - wrapper.left}px ${y - wrapper.top}px`;
+  }
   switch (direction) {
     case "bottom":
       return "center top";

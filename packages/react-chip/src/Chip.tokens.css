@@ -181,7 +181,9 @@
   }
 
   /* ─────────────────────────────────────────────
-   * 4. Outline appearance — transparent bg + intent border/text
+   * 4. Outline appearance — transparent bg + intent border/text.
+   *    The label takes the `-text` role: the `-solid` fill is too
+   *    close to the page for text (2.6:1 for warning in light).
    * ───────────────────────────────────────────── */
   .vds-chip[data-appearance="outline"] {
     --chip-background: var(--chip-clear);
@@ -191,27 +193,27 @@
   }
   .vds-chip[data-appearance="outline"][data-variant="primary"] {
     --chip-border-color: var(--vds-color-primary-solid, #6366f1);
-    --chip-text-color: color-mix(in oklch, var(--vds-color-primary-text) min(100%, var(--chip-lit) * 10), var(--vds-color-primary-solid, #6366f1));
+    --chip-text-color: var(--vds-color-primary-text, #6366f1);
     --chip-icon-color: var(--vds-color-primary-solid, #6366f1);
   }
   .vds-chip[data-appearance="outline"][data-variant="success"] {
     --chip-border-color: var(--vds-color-success-solid, #22c55e);
-    --chip-text-color: color-mix(in oklch, var(--vds-color-success-text) min(100%, var(--chip-lit) * 10), var(--vds-color-success-solid, #22c55e));
+    --chip-text-color: var(--vds-color-success-text, #22c55e);
     --chip-icon-color: var(--vds-color-success-solid, #22c55e);
   }
   .vds-chip[data-appearance="outline"][data-variant="warning"] {
     --chip-border-color: var(--vds-color-warning-solid, #f59e0b);
-    --chip-text-color: color-mix(in oklch, var(--vds-color-warning-text) min(100%, var(--chip-lit) * 10), var(--vds-color-warning-solid, #f59e0b));
+    --chip-text-color: var(--vds-color-warning-text, #f59e0b);
     --chip-icon-color: var(--vds-color-warning-solid, #f59e0b);
   }
   .vds-chip[data-appearance="outline"][data-variant="danger"] {
     --chip-border-color: var(--vds-color-danger-solid, #ef4444);
-    --chip-text-color: color-mix(in oklch, var(--vds-color-danger-text) min(100%, var(--chip-lit) * 10), var(--vds-color-danger-solid, #ef4444));
+    --chip-text-color: var(--vds-color-danger-text, #ef4444);
     --chip-icon-color: var(--vds-color-danger-solid, #ef4444);
   }
   .vds-chip[data-appearance="outline"][data-variant="info"] {
     --chip-border-color: var(--vds-color-info-solid, #06b6d4);
-    --chip-text-color: color-mix(in oklch, var(--vds-color-info-text) min(100%, var(--chip-lit) * 10), var(--vds-color-info-solid, #06b6d4));
+    --chip-text-color: var(--vds-color-info-text, #06b6d4);
     --chip-icon-color: var(--vds-color-info-solid, #06b6d4);
   }
 

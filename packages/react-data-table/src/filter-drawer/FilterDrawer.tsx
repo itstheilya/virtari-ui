@@ -12,7 +12,6 @@ import { Chip, ChipLabel, ChipRemove } from "@virtari-packages/react-chip";
 import { Input } from "@virtari-packages/react-input";
 import { Switch } from "@virtari-packages/react-switch";
 import { cn } from "@virtari-packages/utils";
-import { useOpenerFocus } from "../utils/use-opener-focus";
 import { IconChevronLeft } from "@virtari-packages/react-icons";
 
 import { FilterConfigPanel } from "./FilterConfigPanel";
@@ -136,7 +135,6 @@ export function DataTableFilterDrawer({
     onOpenChange(false);
   };
 
-  const openerFocus = useOpenerFocus();
 
   return (
     <Drawer
@@ -149,7 +147,6 @@ export function DataTableFilterDrawer({
       <DrawerContent
         className="vds-data-table-filter-drawer"
         aria-label={title}
-        {...openerFocus}
       >
         <DrawerHeader>
           <div className="vds-data-table-filter-drawer-header">

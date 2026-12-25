@@ -203,6 +203,12 @@ export interface FileUploadInputProps
   extends Omit<InputHTMLAttributes<HTMLInputElement>, "type"> {
   /** Forwarded to the hidden <input>. Use native MIME/extension string: "image/*, .pdf" */
   accept?: string;
+  /** Text of the button. Default `"Browse"`. */
+  browseLabel?: string;
+  /** Text shown while no file is chosen. Default `"No file chosen"`. */
+  emptyLabel?: string;
+  /** Text shown for several files. Default `"3 files selected"`. */
+  filesLabel?: (count: number) => string;
 }
 ```
 

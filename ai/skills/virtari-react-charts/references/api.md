@@ -245,6 +245,8 @@ export interface FrameState {
   setFocus: (key: string | null) => void;
   dim: (key: string) => boolean;
   setActive: (point: ActivePoint | null) => void;
+  /** The chart's name, for a plot that takes focus itself. */
+  name: { "aria-label"?: string; "aria-labelledby"?: string };
 }
 ```
 
@@ -296,17 +298,25 @@ export function FloatingTip({ tip }: { tip: TipState | null });
 Source: `packages/react-charts/src/ChartValue.tsx`
 
 ```tsx
+export function createTightFormatter(format?: ChartFormat, locale?: string): (value: number) => string;
+```
+
+Source: `packages/react-charts/src/ChartValue.tsx`
+
+```tsx
 export interface ChartValueProps extends Omit<ComponentPropsWithoutRef<"span">, "children"> {
   value: number;
   format?: ChartFormat;
   locale?: string;
+  /** For a spot with little room: writes a long number in the default format compact. Screen readers still get the full one. */
+  tight?: boolean;
 }
 ```
 
 Source: `packages/react-charts/src/ChartValue.tsx`
 
 ```tsx
-export function ChartValue({ value, format, locale, className, ...props }: ChartValueProps);
+export function ChartValue({ value, format, locale, tight, className, style, ...props }: ChartValueProps);
 ```
 
 Source: `packages/react-charts/src/ChartValue.tsx`

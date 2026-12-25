@@ -3,6 +3,7 @@ import { composeEventHandlers } from '../event-handlers';
 import { useComposedRefs } from '../compose-refs';
 import { createContextScope } from '../context';
 import { Primitive } from '../primitive';
+import { useFieldsetDisabled } from '../use-fieldset-disabled';
 import * as RovingFocusGroup from '../roving-focus';
 import { createRovingFocusGroupScope } from '../roving-focus';
 import { useControllableState } from '../use-controllable-state';
@@ -60,7 +61,7 @@ const RadioGroup = React.forwardRef<RadioGroupElement, RadioGroupProps>(
       defaultValue,
       value: valueProp,
       required = false,
-      disabled = false,
+      disabled: disabledProp = false,
       orientation,
       dir,
       loop = true,
@@ -70,7 +71,10 @@ const RadioGroup = React.forwardRef<RadioGroupElement, RadioGroupProps>(
     const rovingFocusGroupScope = useRovingFocusGroupScope(__scopeRadioGroup);
     const direction = useDirection(dir);
     const rootRef = React.useRef<RadioGroupElement>(null);
-    const composedRefs = useComposedRefs(forwardedRef, rootRef);
+    const [root, setRoot] = React.useState<RadioGroupElement | null>(null);
+    const composedRefs = useComposedRefs(forwardedRef, rootRef, setRoot);
+    // Without this the roving-focus root keeps a tab stop with nothing to focus.
+    const disabled = useFieldsetDisabled(root) || disabledProp;
     const [value, setValue] = useControllableState({
       prop: valueProp,
       defaultProp: defaultValue ?? null,

@@ -19,6 +19,7 @@ import {
   debugDrawer,
   findSnapIndexByValue,
   getBackgroundStyles,
+  getBackgroundTransformOrigin,
   getDefaultAdaptiveSize,
   getElementSize,
   getOverlayProgress,
@@ -659,14 +660,18 @@ export const DrawerContent = forwardRef<
 
     if (scaleBackground && wrapperEl) {
       if (overlayProgress <= 0.001) {
+        // The origin stays until the drawer has closed: the wrapper is still
+        // easing back, and a new origin would make it jump.
         wrapperEl.style.transform = "";
         wrapperEl.style.borderRadius = "";
-        wrapperEl.style.transformOrigin = "";
       } else {
         const backgroundStyles = getBackgroundStyles(overlayProgress, direction, rtl);
+        // Measured once, before the first scale; later rects are the scaled ones.
+        if (!wrapperEl.style.transformOrigin) {
+          wrapperEl.style.transformOrigin = getBackgroundTransformOrigin(direction, rtl, wrapperEl.getBoundingClientRect());
+        }
         wrapperEl.style.transform = backgroundStyles.transform;
         wrapperEl.style.borderRadius = backgroundStyles.borderRadius;
-        wrapperEl.style.transformOrigin = backgroundStyles.transformOrigin;
       }
     }
   }, [

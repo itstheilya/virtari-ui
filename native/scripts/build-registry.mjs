@@ -24,6 +24,9 @@ const APP_PROVIDES = new Set(["react", "react-native", "react-dom"]);
 
 const packages = discoverPackages();
 const versions = readJson(path.join(native, "apps/example/package.json")).dependencies;
+/* A module without its own types gets its @types package too, or strict TypeScript fails in the app. */
+const typeVersions = readJson(path.join(native, "package.json")).devDependencies;
+const withTypes = (name) => { const types = `@types/${name.replace(/^@/, "").replace("/", "__")}`; return [`${name}@${versions[name] ?? "latest"}`, ...(typeVersions[types] ? [`${types}@${typeVersions[types]}`] : [])]; };
 const known = new Map(packages.map((entry) => [entry.id, entry]));
 const output = new Map(), items = [];
 const itemName = ({ id, short }) => (FOUNDATION.has(id) ? `virtari-${short}` : short);
@@ -69,7 +72,7 @@ add({
 });
 for (const entry of packages) {
   const guide = path.join(native, "ai/authoring", `${entry.id}.json`);
-  const dependencies = entry.external.filter((name) => !APP_PROVIDES.has(name)).map((name) => `${name}@${versions[name] ?? "latest"}`);
+  const dependencies = entry.external.filter((name) => !APP_PROVIDES.has(name)).flatMap(withTypes).sort(byName);
   const own = entry.internal.filter((id) => known.has(id)).map((id) => address(itemName(known.get(id))));
   add({
     name: itemName(entry), type: FOUNDATION.has(entry.id) || isSurface(entry.id) ? "registry:lib" : "registry:ui", title: title(entry),

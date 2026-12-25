@@ -1,6 +1,6 @@
-import { forwardRef, useEffect, useState } from "react";
+import { forwardRef, useEffect, useLayoutEffect, useRef, useState } from "react";
 import type { ComponentPropsWithoutRef, ReactNode } from "react";
-import { Command as CommandPrimitive } from "cmdk";
+import { Command as CommandPrimitive, defaultFilter, useCommandState } from "cmdk";
 import { cn } from "../../lib/utils/cn";
 import { controlText } from "../../lib/utils/controlText";
 import { useComposedRefs } from "../../lib/utils/useComposedRefs";
@@ -14,12 +14,40 @@ import { KbdShortcut } from "../kbd";
 export interface CommandRootProps
   extends ComponentPropsWithoutRef<typeof CommandPrimitive> {}
 
+const startsWord = (text: string, query: string) => {
+  for (let at = text.indexOf(query); at >= 0; at = text.indexOf(query, at + 1)) {
+    if (at === 0 || !/[\p{L}\p{N}]/u.test(text[at - 1])) return true;
+  }
+  return false;
+};
+
+/**
+ * cmdk's fuzzy score alone lets letters scattered over a long label, or a
+ * keyword, beat the item whose name starts with the query. Rank in tiers:
+ * a word of the label starts with the query, then the query appears whole
+ * in the label or starts a keyword, then any fuzzy match.
+ */
+function rankedFilter(value: string, search: string, keywords?: string[]): number {
+  const fuzzy = defaultFilter(value, search, keywords);
+  if (fuzzy <= 0) return 0;
+  const label = value.toLowerCase();
+  const query = search.trim().toLowerCase();
+  if (!query) return fuzzy;
+  const tier = startsWord(label, query)
+    ? 2
+    : label.includes(query) || keywords?.some((keyword) => startsWord(keyword.toLowerCase(), query))
+      ? 1
+      : 0;
+  return tier * 2 + fuzzy;
+}
+
 export const CommandRoot = forwardRef<HTMLDivElement, CommandRootProps>(
-  function CommandRoot({ className, ...props }, ref) {
+  function CommandRoot({ className, filter = rankedFilter, ...props }, ref) {
     return (
       <CommandPrimitive
         ref={ref}
         className={cn("vds-command", className)}
+        filter={filter}
         {...props}
       />
     );
@@ -51,13 +79,46 @@ export const CommandInput = forwardRef<HTMLInputElement, CommandInputProps>(
  * List, Group, Item, Empty, Loading, Separator
  * ──────────────────────────────────────────────────────────── */
 
+/**
+ * cmdk sorts the items inside a group but leaves the groups where they are
+ * (it looks a group up by id in an attribute that holds its heading), so the
+ * best match could sit below a weak one from an earlier group. Order the
+ * groups by their best item, and put them back when the search is cleared.
+ */
+function useGroupOrder(listRef: React.RefObject<HTMLDivElement | null>) {
+  const search = useCommandState((state) => state.search);
+  const scores = useCommandState((state) => state.filtered.items);
+  const authored = useRef<Element[] | null>(null);
+  useLayoutEffect(() => {
+    const list = listRef.current;
+    if (!list) return;
+    const groups = Array.from(list.querySelectorAll('[cmdk-group=""]'));
+    const place = (ordered: Element[]) => ordered.forEach((group) => group.parentElement?.appendChild(group));
+    if (!search) {
+      if (authored.current) place(authored.current.filter((group) => group.isConnected));
+      authored.current = null;
+      return;
+    }
+    const order = (authored.current ??= groups);
+    const best = (group: Element) =>
+      Math.max(0, ...Array.from(group.querySelectorAll('[cmdk-item=""]'), (item) => scores.get(item.id) ?? 0));
+    // Equal scores keep the authored order, whatever was typed before.
+    const ranked = groups
+      .map((group) => [group, best(group)] as const)
+      .sort((a, b) => b[1] - a[1] || order.indexOf(a[0]) - order.indexOf(b[0]));
+    if (ranked.some(([group], index) => group !== groups[index])) place(ranked.map(([group]) => group));
+  }, [listRef, scores, search]);
+}
+
 export interface CommandListProps
   extends ComponentPropsWithoutRef<typeof CommandPrimitive.List> {}
 
 export const CommandList = forwardRef<HTMLDivElement, CommandListProps>(
   function CommandList({ className, ...props }, ref) {
     const highlightRef = useTravelingHighlight('[cmdk-item][data-selected="true"]', "--vds-command-item-bg-selected");
-    const listRef = useComposedRefs<HTMLDivElement>(highlightRef, ref);
+    const groupsRef = useRef<HTMLDivElement>(null);
+    const listRef = useComposedRefs<HTMLDivElement>(highlightRef, groupsRef, ref);
+    useGroupOrder(groupsRef);
     // Results that mount later, while typing, must appear at once.
     const [entering, setEntering] = useState(true);
     useEffect(() => {

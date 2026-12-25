@@ -139,6 +139,8 @@ Source: `packages/react-pagination/src/Pagination.tsx`
 export interface PaginationPagesProps {
   className?: string;
   siblingCount?: number;
+  /** Name of a page button, from its 1-based number. Default `"Page 3"`. */
+  pageLabel?: (page: number) => string;
 }
 ```
 
@@ -148,6 +150,7 @@ Source: `packages/react-pagination/src/Pagination.tsx`
 export function PaginationPages({
   className,
   siblingCount,
+  pageLabel = defaultPageLabel,
 }: PaginationPagesProps);
 ```
 

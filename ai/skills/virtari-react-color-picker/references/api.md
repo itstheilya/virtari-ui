@@ -463,6 +463,12 @@ export function useControllableState<T>({
 }: UseControllableStateOptions<T>): [T, Dispatch<SetStateAction<T>>];
 ```
 
+Source: `packages/react-color-picker/src/useFieldsetDisabled.ts`
+
+```tsx
+export function useFieldsetDisabled(node: Element | null): boolean;
+```
+
 ## Source files
 
 - `packages/react-color-picker/src/color-utils.ts`
@@ -472,4 +478,5 @@ export function useControllableState<T>({
 - `packages/react-color-picker/src/index.ts`
 - `packages/react-color-picker/src/types.ts`
 - `packages/react-color-picker/src/useControllableState.ts`
+- `packages/react-color-picker/src/useFieldsetDisabled.ts`
 - `packages/react-color-picker/package.json`

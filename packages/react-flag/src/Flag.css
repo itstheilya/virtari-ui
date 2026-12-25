@@ -34,7 +34,7 @@
     box-shadow: 0 0 0 var(--flag-outline-width) var(--flag-outline-color) inset;
   }
 
-  /* The Suspense fallback is a bare <span>, so it reads the same token block
+  /* The loading placeholder is a bare <span>, so it reads the same token block
    * as the flag itself (see Flag.tokens.css) rather than repeating literals
    * that would drift from it. */
   .vds-flag-placeholder {

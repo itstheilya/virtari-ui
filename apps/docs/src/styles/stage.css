@@ -1,0 +1,151 @@
+/* Stage: one interface in five surface modes, as a row of panels with liquid seams */
+.stage { container: stage / inline-size; display: flex; flex-direction: column; gap: 16px; max-inline-size: 1280px; margin-inline: auto; }
+
+/* Phones pick a mode here; from a tablet up the closed columns are the picker. */
+.stage-bar { position: relative; z-index: 4; border-radius: var(--vds-radius-card); background: var(--vds-color-bg); box-shadow: var(--vds-shadow-md); }
+.stage-modes .vds-tabs-trigger { --tabs-trigger-height: 60px; --tabs-trigger-padding-inline: 2px; --tabs-trigger-font-size: 12px; }
+.stage-modes .vds-tabs-trigger-content { flex-direction: column; gap: 6px; }
+.mode-name { white-space: nowrap; }
+/* One small tile per mode, drawn the way that mode separates a surface: fill, line, shadow, blur, light. */
+.mode-swatch { position: relative; inline-size: 26px; block-size: 18px; border-radius: 6px; background: var(--vds-color-neutral-6); }
+.mode-swatch[data-surface-style="bordered"] { background: none; box-shadow: inset 0 0 0 1.5px var(--vds-color-neutral-9); }
+.mode-swatch[data-surface-style="elevated"] { background: var(--vds-color-bg); box-shadow: 0 0 0 .5px var(--vds-color-neutral-7), 0 3px 5px -1px var(--vds-color-neutral-8); }
+.mode-swatch:is([data-surface-style="glass"], [data-surface-style="liquid-glass"]) { background: linear-gradient(135deg, var(--vds-color-primary-6), var(--vds-color-primary-9)); }
+.mode-swatch:is([data-surface-style="glass"], [data-surface-style="liquid-glass"])::after { content: ""; position: absolute; inset: 4px 3px; border-radius: 3px; background: var(--vds-color-white-a9); }
+.mode-swatch[data-surface-style="liquid-glass"]::after { inset: 4px; border-radius: 99px; background: var(--vds-color-white-a5); box-shadow: inset 0 1px 0 var(--vds-color-white), 0 0 0 .5px var(--vds-color-white); }
+
+
+/* The window: a well of light, and the panels floating in it. */
+.liquid {
+  --liquid-pad: 8px; --liquid-r: 32px; --liquid-col: 60px;
+  position: relative; display: grid; grid-template-columns: minmax(0, 1fr); padding: var(--liquid-pad);
+  border-radius: calc(var(--liquid-r) + var(--liquid-pad)); overflow: clip; color: var(--vds-color-text); background: var(--vds-color-primary-8);
+  box-shadow:
+    0 0 0 1px var(--vds-color-neutral-a4),
+    0 2px 4px -1px oklch(var(--vds-shadow-ink) / .1),
+    0 24px 48px -16px color-mix(in oklch, var(--vds-color-primary-9) 30%, transparent),
+    0 56px 112px -40px oklch(var(--vds-shadow-ink) / .34);
+}
+.liquid[data-compact] { --liquid-pad: 6px; --liquid-r: 26px; }
+/* The light stands on deep brand color, so no black shows where the light ends. */
+.liquid > .backdrop > .vds-shader { --shader-ground: color-mix(in oklch, var(--vds-color-primary-9) 45%, var(--vds-color-black)); }
+/* At rest the seams are plain channels of brand color. Pulling one open lets the wake light through. */
+/* Only around the seam: the rest of the frame keeps its color. */
+.liquid > .backdrop { background: none; opacity: var(--liquid-open, 0); mask-image: linear-gradient(90deg, transparent calc(var(--liquid-seam, 0px) - 150px), #000 calc(var(--liquid-seam, 0px) - 60px), #000 calc(var(--liquid-seam, 0px) + 60px), transparent calc(var(--liquid-seam, 0px) + 150px)); }
+.liquid[data-theme="dark"] { background: var(--vds-color-primary-9); }
+/* The rim of the well catches light from above. */
+.liquid::after { content: ""; position: absolute; inset: 0; z-index: 3; border-radius: inherit; pointer-events: none; box-shadow: inset 0 1px 0 var(--vds-color-white-a9), inset 0 0 0 1px var(--vds-color-white-a4), inset 0 -10px 24px -12px oklch(var(--vds-shadow-ink) / .3); }
+
+/* Every panel fills the window and is cut to its own shape by liquid.ts, so nothing is laid out while it moves. */
+.liquid-panel { grid-area: 1 / 1; display: grid; grid-template-columns: minmax(0, 1fr); min-inline-size: 0; color: var(--vds-color-text); }
+.liquid-app { grid-area: 1 / 1; justify-self: start; position: relative; isolation: isolate; inline-size: var(--liquid-app-size); transform: translateX(calc(var(--liquid-app-at) * var(--liquid-turn, 1))); container: app / inline-size; background: var(--vds-canvas-bg); }
+/* Only the open app gives the window its height. */
+.liquid-panel:not([data-open]) > .liquid-app { block-size: 0; min-block-size: 100%; overflow: clip; }
+
+/* A closed column is a strip of its own mode: its canvas, and one surface standing on it. */
+.liquid-face { grid-area: 1 / 1; z-index: 1; display: grid; grid-template-columns: minmax(0, 1fr); padding: 0; border: 0; background: none; font: inherit; color: inherit; text-align: start; cursor: pointer; outline: none; -webkit-tap-highlight-color: transparent; }
+.liquid-panel[data-open] > .liquid-face { pointer-events: none; }
+.liquid-face-in { justify-self: start; display: grid; inline-size: var(--liquid-col); padding: 5px; background: var(--vds-canvas-bg); }
+.liquid-panel:is([data-surface-style="glass"], [data-surface-style="liquid-glass"]) .liquid-face-in { background: none; }
+.liquid-card { display: flex; flex-direction: column; align-items: center; padding-block: 24px; border-radius: calc(var(--liquid-col) / 2); background: var(--vds-surface-bg); border: 1px solid var(--vds-surface-border, transparent); box-shadow: var(--vds-surface-shadow); }
+/* Each column states its own way of separating a little louder than a card would: it is only 60 px wide. */
+[data-surface-style="tonal"] > .liquid-face .liquid-card { background: var(--vds-color-surface-container-high); }
+[data-surface-style="bordered"] > .liquid-face .liquid-card { border: 1.5px solid var(--vds-color-neutral-8); }
+[data-surface-style="elevated"] > .liquid-face .liquid-card { box-shadow: 0 0 0 .5px var(--vds-color-neutral-a5), var(--vds-shadow-lg); }
+[data-surface-style="liquid-glass"] > .liquid-face .liquid-card { background: var(--vds-color-white-a3); border-color: var(--vds-color-white-a6); box-shadow: inset 0 1px 0 var(--vds-color-white-a11), inset 0 -1px 0 var(--vds-color-white-a6), inset 0 0 14px var(--vds-color-white-a5); }
+.liquid-name { writing-mode: vertical-rl; font-size: 14px; font-weight: 560; line-height: 1; white-space: nowrap; color: var(--vds-color-text-muted); transition: color var(--vds-transition-fast); }
+/* The app's sidebar, folded into the column. */
+.liquid-rail { display: grid; gap: 20px; margin-block-start: auto; color: var(--vds-color-text-muted); transition: color var(--vds-transition-fast); }
+.liquid-face:hover :is(.liquid-name, .liquid-rail) { color: var(--vds-color-text); }
+.liquid[data-compact] .liquid-face-in { padding: 0; }
+.liquid[data-compact] .liquid-card { padding: 0; }
+.liquid[data-compact] :is(.liquid-name, .liquid-rail) { display: none; }
+
+/* Drawn over the panels: the handles on the two seams of the open panel, and the focus ring in the open panel's shape. */
+.liquid-ink { grid-area: 1 / 1; z-index: 2; inline-size: 100%; block-size: 100%; overflow: visible; pointer-events: none; fill: none; }
+.liquid-pill { stroke: var(--vds-color-accent-9); stroke-width: 4px; stroke-linecap: round; filter: drop-shadow(0 0 1px oklch(var(--vds-shadow-ink) / .5)); }
+.liquid-ring { stroke: var(--vds-color-ring); stroke-width: 3px; opacity: 0; }
+.liquid:has(.liquid-face:focus-visible) .liquid-ring { opacity: 1; }
+
+/* The pull strips. The page keeps vertical scrolling; only a sideways move belongs to the seam. */
+.liquid-grip { grid-area: 1 / 1; z-index: 4; justify-self: start; touch-action: pan-y; cursor: ew-resize; user-select: none; -webkit-user-select: none; -webkit-tap-highlight-color: transparent; }
+.liquid-grip[hidden] { display: none; }
+
+.stage-foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 24px; padding-inline: 8px; }
+.landing .stage-foot p { flex: 1 1 300px; font-size: 15px; }
+.stage-foot strong { color: var(--vds-color-text); font-weight: 600; }
+.stage-install { --vds-radius-button: 999px; min-block-size: 44px; }
+.stage-options { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 20px; }
+.stage-switch { display: inline-flex; align-items: center; gap: 10px; min-block-size: 44px; }
+@container stage (max-width: 599.98px) {
+  .stage-foot { padding-inline: 4px; }
+  .landing .stage-foot p { min-block-size: 2lh; }
+}
+
+/* The travel app inside the window */
+.app { display: grid; grid-template-columns: minmax(0, 1fr); }
+.app-side { display: none; }
+.app-main { display: grid; grid-template-columns: minmax(0, 1fr); align-content: start; gap: 14px; padding: 16px 16px 30px; }
+.app-top { display: flex; align-items: center; gap: 8px; }
+.app-top > div { flex: 1; min-inline-size: 0; }
+.app-top h3 { margin: 0; font-family: var(--site-display); font-stretch: 110%; font-size: 22px; font-weight: 640; line-height: 1.25; letter-spacing: -.01em; }
+.landing .app p { font-size: 14px; line-height: 1.45; }
+.app-panels { display: grid; grid-template-columns: minmax(0, 1fr); }
+.app-panel { display: grid; grid-template-columns: minmax(0, 1fr); align-content: start; gap: 12px; }
+.app .vds-card-content { display: grid; gap: 14px; }
+.app-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+/* The words are part of the target: a row is as tall as a thumb needs. */
+.app-row > label { flex: 1; display: flex; align-items: center; min-block-size: 44px; }
+.app-list .vds-checkbox-field { flex: 1; min-block-size: 44px; }
+.app-route { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 14px; font-size: 13px; color: var(--vds-color-text-muted); }
+.app-route span { display: grid; gap: 2px; }
+.app-route span:last-child { text-align: end; }
+.app-route b { font-family: var(--site-display); font-stretch: 110%; font-size: 20px; font-weight: 640; line-height: 1.2; color: var(--vds-color-text); font-variant-numeric: tabular-nums; }
+.app-list { list-style: none; margin: 0; padding: 0; }
+.app-list li { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-block-size: 44px; }
+.app-list li + li { border-block-start: 1px solid var(--vds-color-border-muted); }
+.app-person { display: inline-flex; align-items: center; gap: 10px; font-size: 15px; }
+.landing .app .app-figure { font-family: var(--site-display); font-stretch: 112%; font-size: 40px; font-weight: 640; line-height: 1.1; letter-spacing: -.02em; color: var(--vds-color-text); font-variant-numeric: tabular-nums; }
+.app-invite { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 8px; }
+.app-me { display: flex; align-items: center; gap: 10px; padding-inline: 8px; }
+.app-me div { display: grid; font-size: 13px; line-height: 1.35; color: var(--vds-color-text-muted); }
+.app-me strong { font-size: 14px; font-weight: 600; color: var(--vds-color-text); }
+
+
+/* A phone shows one tab at a time; the others keep their place, so the screen never jumps. */
+@container app (max-width: 599.98px) {
+  .app-panel { grid-area: 1 / 1; transition: opacity var(--vds-transition-base), visibility var(--vds-transition-base); }
+  .app :is(.vds-button, .vds-input) { min-block-size: 44px; }
+  .app .vds-tabs-trigger { --tabs-trigger-height: 44px; }
+  .app[data-tab="plan"] .app-panel:not([data-panel="plan"]), .app[data-tab="budget"] .app-panel:not([data-panel="budget"]), .app[data-tab="people"] .app-panel:not([data-panel="people"]) { visibility: hidden; opacity: 0; }
+}
+/* The three tabs still fit in one line each on a 320 px phone. */
+@container app (max-width: 279.98px) {
+  .app-main { padding-inline: 12px; }
+  .app .app-tabs .vds-tabs-trigger { --tabs-trigger-padding-inline: 4px; --tabs-trigger-font-size: 13px; }
+}
+@container app (min-width: 600px) {
+  .app-main { gap: 20px; padding: 24px 24px 20px; }
+  .app-tabs, .app-face { display: none; }
+  .app-panels { grid-template-columns: minmax(0, 1.08fr) minmax(0, 1fr); gap: 16px; }
+  .app-panel { gap: 16px; }
+  /* Both columns end on one line: the last card in the shorter one takes the slack. */
+  .app-panel[data-panel="plan"] { grid-row: span 2; grid-template-rows: auto 1fr; }
+  .app-panel[data-panel="people"] > .vds-card { block-size: 100%; }
+  .app-dock.vds-bottom-nav { justify-self: center; inline-size: min(440px, 100% - 48px); margin-block-end: 20px; }
+}
+@container app (min-width: 840px) {
+  .app { grid-template-columns: 208px minmax(0, 1fr); }
+  .app-side { display: grid; align-content: start; gap: 20px; padding: 24px 12px; background: var(--vds-navigation-bg); border-inline-end: 1px solid var(--vds-navigation-border, var(--vds-color-border-muted)); backdrop-filter: var(--vds-navigation-backdrop); }
+  .app-main { padding: 28px 32px 32px; }
+  .app-top h3 { font-size: 26px; }
+  .app-dock.vds-bottom-nav { display: none; }
+}
+
+/* While the row moves, glass keeps its tone and drops its blur: over the soft picture the two look alike,
+   and the blur is the costly part of every frame. */
+.liquid[data-busy] .liquid-panel[data-surface-style="glass"] { --vds-surface-backdrop: saturate(1.6) var(--vds-glass-tone); --vds-navigation-backdrop: saturate(1.6) var(--vds-glass-tone); }
+.liquid[data-busy] .liquid-panel[data-surface-style="liquid-glass"] { --vds-control-backdrop: saturate(2) var(--_vds-liquid-tone); --vds-surface-backdrop: saturate(1.8) var(--_vds-liquid-tone); --vds-navigation-backdrop: saturate(1.8) var(--_vds-liquid-tone); }
+
+/* A state is one word group; it never breaks over two lines. */
+.app .vds-badge { flex: none; white-space: nowrap; }
