@@ -287,7 +287,7 @@ import { useContentStyle, useDirection, useTheme, type Intent, type Theme } from
 
 export type IconSize = "xs" | "sm" | "md" | "lg" | "xl" | number;
 export type IconColor = "current" | "default" | "muted" | "subtle" | "disabled" | Intent;
-/** Any icon from `@tabler/icons-react-native`, or your own SVG with the same props. */
+/** Any icon from `@tabler/icons-react-native` (MIT, see THIRD_PARTY_NOTICES.md), or your own SVG with the same props. */
 export type IconComponent = ComponentType<{ size?: number | string; color?: string; stroke?: number | string; strokeWidth?: number | string }>;
 
 const SIZES: Record<Exclude<IconSize, number>, number> = { xs: 12, sm: 16, md: 20, lg: 24, xl: 32 };

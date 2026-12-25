@@ -71,4 +71,4 @@ All components use logical CSS properties (`margin-inline`, `padding-block`, …
 
 ## License
 
-[MIT](./LICENSE) © 2026 Virtari.
+[MIT](./LICENSE) © 2026 Virtari. The icons are [Tabler Icons](https://tabler.io/icons) by Paweł Kuna, also MIT; see [third-party notices](./THIRD_PARTY_NOTICES.md).

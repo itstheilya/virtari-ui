@@ -37,6 +37,7 @@ test("init and add install type-safe editable source without internal package im
   const manifest = JSON.parse(await readFile(path.join(cwd, "package.json"), "utf8"));
   assert.equal(config.target, "src/virtari");
   assert.match(installedLicense, /^MIT License/);
+  assert.match(await readFile(path.join(cwd, "src/virtari/THIRD_PARTY_NOTICES.md"), "utf8"), /Tabler Icons[\s\S]+Copyright \(c\) 2020-2026 Paweł Kuna/);
   assert.match(button, /\.\.\/\.\.\/lib\/utils/);
   assert.doesNotMatch(button, /(?:from\s*|import\s*)["']@virtari-packages\//);
   assert.match(buttonIndex, /import "\.\/Button\.css"/);
@@ -627,4 +628,29 @@ test("init without --registry in a React Native project asks for the native regi
   assert.match(result.stderr, /url:https:\/\/raw\.githubusercontent\.com\/itstheilya\/virtari-ui\/cli-v[\d.]+\/native\/registry\.json/);
   assert.match(result.stderr, /depends on react-native or expo[\s\S]*--registry/);
   assert.deepEqual((await readdir(cwd)).sort(), ["fetch.mjs", "package.json"]);
+});
+
+test("a project pinned to an older release is told so by add, diff and doctor", async (t) => {
+  const cwd = await fixture(t);
+  run(cwd, ["init", "--registry", registry, "--no-install", "--no-skills"]);
+  run(cwd, ["add", "label", "--no-install"]);
+  const configFile = path.join(cwd, "virtari.json");
+  const config = JSON.parse(await readFile(configFile, "utf8"));
+  assert.doesNotMatch(run(cwd, ["doctor"]).stderr, /follows Virtari/);
+
+  // The old address answers with this repository's registry.
+  const stub = path.join(cwd, "fetch.mjs");
+  await writeFile(stub, `import { readFile } from "node:fs/promises";
+globalThis.fetch = async (url) => new Response(await readFile(${JSON.stringify(`${repositoryRoot}/`)} + String(url).split("/cli-v0.1.0/")[1]));`);
+  await writeFile(configFile, JSON.stringify({ ...config, registry: "https://raw.githubusercontent.com/itstheilya/virtari-ui/cli-v0.1.0/registry.json" }));
+  const old = (...args) => spawnSync(process.execPath, ["--import", pathToFileURL(stub).href, cli, ...args, "--cwd", cwd], { encoding: "utf8" });
+
+  const diff = old("diff", "label");
+  assert.match(diff.stdout, /matches Virtari 0\.1\.0, not the current release/);
+  assert.match(diff.stderr, /virtari init --registry \S+\/cli-v[\d.]+\/registry\.json/);
+  assert.deepEqual(JSON.parse(old("diff", "label", "--json").stdout), []);
+  assert.match(old("add", "label", "--no-install").stderr, /follows Virtari 0\.1\.0/);
+  const doctor = old("doctor");
+  assert.equal(doctor.status, 0);
+  assert.match(doctor.stderr, /follows Virtari 0\.1\.0/);
 });

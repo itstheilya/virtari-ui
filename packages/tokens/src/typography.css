@@ -53,16 +53,12 @@
   }
 
   /* Arabic follows the language, not the direction: Persian is also
-     right-to-left and stays on Vazirmatn. Mark the page or an element with
-     lang="ar" (regional tags such as ar-EG match too). */
-  :where(:lang(ar)) {
-    --vds-font-sans: "Geist", "Readex Pro", "Vazirmatn", ui-sans-serif, system-ui, -apple-system, sans-serif;
-  }
-
-  /* An Arabic passage inside a page in another language: the element that
-     carries the lang attribute takes the Arabic stack itself, because the
-     font-family it inherits was already resolved by its parent. */
-  :where([lang="ar"], [lang|="ar"]) {
+     right-to-left and stays on Vazirmatn. Only the element that carries the
+     lang attribute (regional tags such as ar-EG match too) declares the stack,
+     so a font set on :root by an app still reaches an Arabic page. It takes
+     the font-family too, because the one it inherits is already resolved. */
+  [lang|="ar"] {
+    --vds-font-sans: "Geist", var(--vds-font-arabic);
     font-family: var(--vds-font-sans);
   }
 }
