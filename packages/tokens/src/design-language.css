@@ -7,6 +7,17 @@
     --vds-gap-related: var(--vds-space-3);
     --vds-gap-group: var(--vds-space-4);
     --vds-gap-section: var(--vds-space-6);
+
+    /* Page spacing: the distances between the large parts of a page. Each step
+       is clearly larger than the one before it. The two widest follow the
+       window, so a page needs no breakpoint for them. */
+    --vds-page-gap-heading: var(--vds-space-2);
+    --vds-page-gap-block: var(--vds-space-6);
+    --vds-page-gap-part: var(--vds-space-10);
+    --vds-page-gap-section: clamp(var(--vds-space-16), 5vw, var(--vds-space-20));
+    --vds-page-gap-column: clamp(var(--vds-space-6), 4vw, var(--vds-space-16));
+    --vds-page-padding-start: clamp(var(--vds-space-8), 4vw, var(--vds-space-14));
+    --vds-page-padding-end: var(--vds-space-24);
     --vds-inset-control: var(--vds-space-3);
     --vds-inset-surface: var(--vds-space-6);
     --vds-state-hover-opacity: 0.08;
