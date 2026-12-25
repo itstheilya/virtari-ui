@@ -1,6 +1,6 @@
 import type { ComponentType } from "react";
 import type { StyleProp, ViewStyle } from "react-native";
-import type { ColorScheme, SurfaceStyle } from "./createTheme";
+import type { ColorScheme, RadiusName, SurfaceStyle } from "./createTheme";
 import type { palettes } from "./generated";
 
 /*
@@ -44,17 +44,41 @@ export interface SurfaceTable {
   field: FieldMaterial;
 }
 
+/**
+ * Which piece of glass is drawn. A `control` (button, field, track, bar) stays clear and bends what is behind it
+ * at the rim. A `card` lies on the page and bends deeper. A `pane` opens over the page and is frosted.
+ */
+export type GlassPiece = "control" | "card" | "pane";
+
 export interface GlassLayerProps {
   kind: Exclude<MaterialKind, "solid">;
+  /** Default `card`. A mode with one look for all of them ignores it. */
+  piece?: GlassPiece;
   dark: boolean;
   radius: number;
   /** Translucent fill that keeps text readable over any content. The layer must draw it. */
   tint: string;
+  /** Translucent color of a state (selected, soft) laid into the glass. */
+  dye?: string;
   interactive?: boolean;
   style: StyleProp<ViewStyle>;
 }
 /** Draws the blurred material behind a glass surface. A glass mode brings its own. */
 export type GlassLayer = ComponentType<GlassLayerProps>;
+
+export interface GlassLensProps {
+  /** 0 is at rest, 1 is lifted. A Reanimated shared value; it may overshoot a little either way. */
+  lift: { value: number };
+  dark: boolean;
+  radius: number;
+  /** Fills the shape it is given, which moves and stretches. */
+  style: StyleProp<ViewStyle>;
+}
+/**
+ * The drop of clear glass a selection becomes while it is held or travels. It is drawn above the labels
+ * and bends them, takes no touches, and shows nothing at rest.
+ */
+export type GlassLens = ComponentType<GlassLensProps>;
 
 /** One surface mode: what `surfaceStyle` takes. Tonal is `tonal`; the others come from `native-surface-<mode>`. */
 export interface SurfaceMode {
@@ -64,6 +88,12 @@ export interface SurfaceMode {
   table(scheme: ColorScheme, neutral: Neutral, plain: boolean): SurfaceTable;
   /** What draws the blur of a glass mode. `Surface` paints the opaque stand-in where there is none. */
   readonly material?: GlassLayer;
+  /** Controls, fields and tracks are drawn with `material` too, not only surfaces. */
+  readonly glassControls?: boolean;
+  /** What a travelling selection or a held knob turns into. */
+  readonly lens?: GlassLens;
+  /** Corners the mode asks for, by role. A `radius` given to the provider wins over all of them. */
+  readonly radius?: Partial<Readonly<Record<RadiusName, number>>>;
 }
 
 /** Light or dark value for a scheme. */

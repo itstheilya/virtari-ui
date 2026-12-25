@@ -1,7 +1,7 @@
 import type { ReactNode, Ref } from "react";
 import { StyleSheet, View, type StyleProp, type ViewStyle } from "react-native";
 import IconCalendar from "@tabler/icons-react-native/IconCalendar";
-import { BaseText, ControlGlass, useTheme } from "@virtari-packages/native-core";
+import { BaseText, ControlGlass, GlassInk, useTheme } from "@virtari-packages/native-core";
 import { Button } from "@virtari-packages/native-button";
 import { Icon } from "@virtari-packages/native-icons";
 import { Pressable, useFieldGlass } from "@virtari-packages/native-primitives";
@@ -50,8 +50,10 @@ export function PickerTrigger({ name, hint, spoken, open, disabled, readOnly, in
         style,
       ]}
     >
-      <View style={styles.value}>{children}</View>
-      <Icon icon={IconCalendar} size={FIELD_SIZES[size].icon} color={disabled ? "disabled" : "muted"} />
+      <GlassInk on={glass}>
+        <View style={styles.value}>{children}</View>
+        <Icon icon={IconCalendar} size={FIELD_SIZES[size].icon} color={disabled ? "disabled" : "muted"} />
+      </GlassInk>
     </Pressable>
   );
 }

@@ -30,6 +30,7 @@ import { withAlpha } from "@virtari-packages/native-utils";
 - useControllableState handles value, defaultValue and onChange. onChange runs only when the value differs.
 - useEvent gives a callback a stable identity. mergeRefs and composeHandlers join yours with a component's.
 - Type refs with ViewRef, TextRef, TextInputRef and ScrollViewRef.
+- springBy(value, omega, zeta) springs by a law that is not a token, such as following a finger with a weight that depends on size.
 
 ## Limits and mistakes to avoid
 
@@ -39,6 +40,6 @@ import { withAlpha } from "@virtari-packages/native-utils";
 
 ## Exports
 
-`withAlpha`, `useEvent`, `ControllableStateOptions` (type), `useControllableState`, `mergeRefs`, `composeHandlers`, `SPRINGS`, `springTo`, `fadeTo`, `rubberBand`, `ViewRef` (type), `TextRef` (type), `TextInputRef` (type), `ScrollViewRef` (type).
+`withAlpha`, `useEvent`, `ControllableStateOptions` (type), `useControllableState`, `mergeRefs`, `composeHandlers`, `SPRINGS`, `springTo`, `springBy`, `fadeTo`, `rubberBand`, `ViewRef` (type), `TextRef` (type), `TextInputRef` (type), `ScrollViewRef` (type).
 
 MIT licensed.

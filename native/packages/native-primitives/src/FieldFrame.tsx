@@ -1,6 +1,6 @@
 import type { ReactNode, Ref } from "react";
 import { Platform, View, type StyleProp, type ViewProps, type ViewStyle } from "react-native";
-import { ControlGlass, useControlGlass, useTheme, type ControlSize, type Theme } from "@virtari-packages/native-core";
+import { ControlGlass, GlassInk, useControlGlass, useTheme, type ControlSize, type Theme } from "@virtari-packages/native-core";
 import type { ViewRef } from "@virtari-packages/native-utils";
 
 export type FieldStatus = "success" | "warning" | "error";
@@ -54,18 +54,20 @@ export interface FieldFrameProps extends Omit<ViewProps, "ref">, FieldFrameState
 export function FieldFrame({ size = "md", focused, hovered, disabled, readOnly, status, radius, style, children, ref, ...props }: FieldFrameProps) {
   const theme = useTheme();
   const glass = useFieldGlass(disabled);
+  // A capsule keeps the corner of its one-line height when the field grows.
+  const corner = Math.min(radius ?? theme.radius.input, theme.size[size] / 2);
   return (
     <View
       {...props}
       ref={ref}
       style={[
         { minHeight: theme.size[size], flexDirection: "row", alignItems: "center", paddingHorizontal: theme.spacing.controlPaddingInline, gap: theme.spacing.gapIcon },
-        fieldFrameStyle(theme, { focused, hovered, disabled, readOnly, status, radius, glass }),
+        fieldFrameStyle(theme, { focused, hovered, disabled, readOnly, status, radius: corner, glass }),
         style,
       ]}
     >
-      {glass ? <ControlGlass radius={Math.min(radius ?? theme.radius.input, theme.size[size] / 2)} /> : null}
-      {children}
+      {glass ? <ControlGlass radius={corner} /> : null}
+      <GlassInk on={glass}>{children}</GlassInk>
     </View>
   );
 }

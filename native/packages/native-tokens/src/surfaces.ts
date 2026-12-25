@@ -1,6 +1,6 @@
 import type { ComponentType } from "react";
 import type { StyleProp, ViewStyle } from "react-native";
-import type { ColorScheme, SurfaceStyle } from "./createTheme";
+import type { ColorScheme, RadiusName, SurfaceStyle } from "./createTheme";
 import type { palettes } from "./generated";
 
 /*
@@ -92,6 +92,8 @@ export interface SurfaceMode {
   readonly glassControls?: boolean;
   /** What a travelling selection or a held knob turns into. */
   readonly lens?: GlassLens;
+  /** Corners the mode asks for, by role. A `radius` given to the provider wins over all of them. */
+  readonly radius?: Partial<Readonly<Record<RadiusName, number>>>;
 }
 
 /** Light or dark value for a scheme. */

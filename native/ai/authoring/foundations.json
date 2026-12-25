@@ -86,20 +86,22 @@
       "id": "type",
       "name": "Typography",
       "when": "text, headings, fonts, weights or line height",
-      "description": "Text and Heading steps, theme.type(), custom fonts and joined scripts.",
+      "description": "Text and Heading steps, theme.type(), the Virtari typefaces, custom fonts and joined scripts.",
       "tokens": ["fontSize", "fontWeight", "leading", "tracking"],
       "sourcePaths": ["packages/native-text/src/Text.tsx", "packages/native-text/src/Heading.tsx", "packages/native-text/src/Text.tokens.ts", "packages/native-core/src/text.tsx"],
       "guidance": [
         "Use Text and Heading. size is a string step from \"1\" (12) to \"9\"; Text defaults to \"3\" (16).",
         "Heading level sets the announced level and the size. Set size to change only the look.",
         "In a style, theme.type(\"sm\", \"medium\") returns family, size, weight and line height together.",
-        "Load fonts with expo-font and pass them in fonts on the provider. Give one file per weight: { sans: { normal, medium, semibold, bold } }.",
+        "Without fonts on the provider, text uses the system font. For the Virtari typefaces add native-fonts: fonts={useVirtariFonts(files, language)} loads Geist, Geist Mono, Vazirmatn for fa or Readex Pro for ar, and fontsFor(language) names them when the expo-font config plugin embedded the files.",
+        "For another typeface, load it with expo-font and pass it in fonts: one family name whose faces carry the weights, or one name per weight, { sans: { normal, medium, semibold, bold } }.",
         "Text does not inherit from a View in React Native. Virtari controls publish their ink and size, and strings, Text tone=\"inherit\" and Icon inside them pick it up."
       ],
       "pitfalls": [
         "Never turn off font scaling, and never give a box with text a fixed height.",
         "Letter spacing breaks joined scripts. Heading drops it in right-to-left; do the same in your own styles.",
-        "A single family name has no bold on Android unless the font file has it."
+        "A family name that holds one regular file has no real bold on Android. Load a face per weight under that name, or give one name per weight.",
+        "A Text has one family and no per-script fallback list. Letters the family lacks, such as Persian in Geist, come from the system font. Choose the family by the app language, not by direction."
       ]
     },
     {

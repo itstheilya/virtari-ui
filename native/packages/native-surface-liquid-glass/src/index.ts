@@ -4,12 +4,12 @@ import { LiquidLens } from "./LiquidLens";
 import { LiquidMaterial, hasSystemGlass } from "./LiquidMaterial";
 
 /*
- * The share of the surface color that keeps primary ink at 4.5:1 over black, white and any strong color
- * when nothing but this tint stands between the text and the backdrop: 0.51 in light, 0.65 in dark
- * and a little more there for the glow of the rim. The material cuts it down where the system or a filter
+ * The share of the surface color that keeps text, and the 88% ink muted text takes, at 4.5:1 over black, white and any strong color
+ * when nothing but this tint stands between the text and the backdrop, with the
+ * glow of the rim counted. The material cuts it down where the system or a filter
  * holds the tone. test/contrast.test.ts holds the numbers.
  */
-export const LIQUID_FLOOR = { light: 0.52, dark: 0.68 } as const;
+export const LIQUID_FLOOR = { light: 0.56, dark: 0.72 } as const;
 
 /** A soft low shadow under a card, a longer one under a bar, a wide one under what opens over the page. */
 function liquidShadows(scheme: ColorScheme) {
@@ -28,6 +28,11 @@ export const liquidGlass: SurfaceMode = {
   material: LiquidMaterial,
   glassControls: true,
   lens: LiquidLens,
+  // Liquid glass is round, as on the web: capsule controls, 24 point boxes of text, 28 point cards.
+  radius: {
+    button: 9999, buttonGroup: 9999, toggle: 9999, copyButton: 9999, input: 9999, dateField: 9999, segmented: 9999, tabsTrigger: 9999, bottomNav: 9999, navItem: 9999, action: 9999, controlAction: 9999, paginationButton: 9999, toastAction: 9999,
+    control: 24, textarea: 24, surface: 24, alert: 24, command: 24, selectContent: 24, dateContent: 24, card: 28, checkboxCard: 28, radioCard: 28, dialog: 28, alertDialog: 28, colorPicker: 28, drawer: 28, toast: 28,
+  },
   table(scheme, n, plain) {
     const pick = pickFor(scheme), tonal = tonalSurfaces(scheme, n), cast = liquidShadows(scheme);
     const floor = LIQUID_FLOOR[scheme === "light" ? "light" : "dark"];
@@ -51,4 +56,4 @@ export const liquidGlass: SurfaceMode = {
 
 export { LIQUID_OPTICS, LiquidMaterial, hasSystemGlass, liquidRim } from "./LiquidMaterial";
 export { LiquidLens } from "./LiquidLens";
-export { androidGlass, type AndroidGlassKind } from "./AndroidGlass";
+export { ANDROID_GLASS_OVER_TEXT, androidGlass, type AndroidGlassKind } from "./AndroidGlass";

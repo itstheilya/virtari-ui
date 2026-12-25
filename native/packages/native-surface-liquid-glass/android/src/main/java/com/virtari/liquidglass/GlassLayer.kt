@@ -18,6 +18,7 @@ import android.os.Build
 import android.view.Choreographer
 import android.view.MotionEvent
 import android.view.View
+import kotlin.math.abs
 import kotlin.math.exp
 import kotlin.math.max
 import kotlin.math.min
@@ -81,6 +82,14 @@ class GlassLayer(private val host: View) {
   private var hold = 0f
   private var lastFrame = 0L
   private var running = false
+
+  // Clear glass over text: how far it has taken the cover and the blur that keep its own label readable (0 to 1),
+  // and where that is going. It comes at once, and leaves only after text has been gone for a while.
+  private var over = 0f
+  private var overTo = 0f
+  private var settled = false
+  private var leaving = false
+  private val leave = Runnable { leaving = false; aim(0f, false) }
   private val tick = Choreographer.FrameCallback { now -> step(now) }
 
   fun setPiece(value: String?) = set { piece = when (value) { "control" -> CONTROL; "pane" -> PANE; "lens" -> LENS; else -> CARD } }
@@ -91,8 +100,8 @@ class GlassLayer(private val host: View) {
   fun setTint(value: Int) = set { tint = value }
   fun setDye(value: Int) = set { dye = value }
   fun setInteractive(value: Boolean) = set { interactive = value }
-  fun setStill(value: Boolean) = set { still = value; if (value) { glow = 0f; white = 0f; hold = 0f } }
-  /** The blur of what lies behind, a gaussian deviation in dp. Negative: the piece's own (a pane is frosted, the others are clear). */
+  fun setStill(value: Boolean) = set { still = value; if (value) { glow = 0f; white = 0f; hold = 0f; over = overTo } }
+  /** The blur of what lies behind, a gaussian deviation in dp. Negative: the piece's own (a pane is frosted, the others are clear and frost themselves over text). */
   fun setFrost(value: Float) = set { frost = value }
   /** A lens only: 0 draws nothing, 1 is the whole drop. Applied at once, for it is animated. */
   fun setLift(value: Float) {
@@ -110,7 +119,7 @@ class GlassLayer(private val host: View) {
     if (value == held) return
     held = value
     if (value && hold <= 0f && glow < 0.01f) press(host.width / 2f, host.height / 2f)
-    else wake()
+    else if (interactive && !still) wake()
   }
 
   private inline fun set(change: () -> Unit) {
@@ -129,6 +138,7 @@ class GlassLayer(private val host: View) {
   fun onAttached() {
     if (node == null || coordinator != null) return
     GlassBackdrop.slack = 32f * density
+    GlassBackdrop.textOverlap = 4f * density
     coordinator = GlassCoordinator.attach(this, host)
     recorded = false
   }
@@ -141,6 +151,11 @@ class GlassLayer(private val host: View) {
     glow = 0f
     white = 0f
     hold = 0f
+    host.removeCallbacks(leave)
+    leaving = false
+    settled = false
+    over = 0f
+    overTo = 0f
     recorded = false
     key = 0L
     node?.discardDisplayList()
@@ -192,12 +207,43 @@ class GlassLayer(private val host: View) {
     val canvas = node.beginRecording()
     try {
       canvas.translate(-region.left, -region.top)
-      GlassBackdrop.visit(host, region, canvas, seen)
+      GlassBackdrop.visit(host, region, canvas, seen, clears())
     } finally {
       node.endRecording()
     }
     key = seen.key
     recorded = true
+    if (seen.sure) found(seen.text)
+    settled = true
+  }
+
+  /** Clear glass that looks after its own label: a control or a card drawn by the lens, with no frost of its owner's. */
+  private fun clears(): Boolean = kind == GlassSupport.LENS && frost < 0f && (piece == CONTROL || piece == CARD)
+
+  /** How far the glass is frosted for the text behind it, 0 to 1. */
+  internal val frosted: Float get() = if (clears()) over else 0f
+
+  private fun found(text: Boolean) {
+    if (text) {
+      if (leaving) host.removeCallbacks(leave)
+      leaving = false
+      aim(1f, true)
+    } else if (overTo > 0f && !leaving) {
+      // A gap between two lines scrolling by is not the end of the text.
+      leaving = true
+      host.postDelayed(leave, OVER_LEAVE_MS)
+    }
+  }
+
+  /** `drawing`: a frame is being prepared, so the new look is in it without asking for another. */
+  private fun aim(to: Float, drawing: Boolean) {
+    if (overTo == to) return
+    overTo = to
+    if (still || !settled) {
+      over = to
+      apply()
+      if (!drawing) host.invalidate()
+    } else wake()
   }
 
   /** Software drawing (a screenshot into a bitmap) and devices without the lens: the surface colour. */
@@ -222,7 +268,12 @@ class GlassLayer(private val host: View) {
     // (A node with another place needs its picture taken again.)
     if (node.setPosition((-padX).toInt(), (-padTop).toInt(), (w + padX).toInt(), (h + padBottom).toInt())) recorded = false
     region.set(node.left.toFloat(), node.top.toFloat(), node.right.toFloat(), node.bottom.toFloat())
-    val blur = (if (frost >= 0f) frost else if (piece == PANE) PANE_FROST else 0f) * density
+    val blur = (if (frost >= 0f) frost else when (piece) {
+      PANE -> PANE_FROST
+      CONTROL -> GlassCover.CONTROL_TEXT_BLUR * frosted
+      CARD -> GlassCover.CARD_TEXT_BLUR * frosted
+      else -> 0f
+    }) * density
     val lensEffect = if (Build.VERSION.SDK_INT >= 33 && kind == GlassSupport.LENS) GlassLens.effect(this, w, h, blur) else null
     if (lensEffect != null) {
       node.setRenderEffect(lensEffect)
@@ -246,7 +297,7 @@ class GlassLayer(private val host: View) {
   }
 
   private fun wake() {
-    if (running || still || !interactive || !host.isAttachedToWindow) return
+    if (running || still || !host.isAttachedToWindow) return
     running = true
     lastFrame = 0L
     Choreographer.getInstance().postFrameCallback(tick)
@@ -264,11 +315,16 @@ class GlassLayer(private val host: View) {
     glow += ((if (flash) 1f else 0f) - glow) * (1f - exp(-(if (flash) rise else GLOW_FADE) * dt))
     white += ((if (on) 1f else 0f) - white) * (1f - exp(-(if (on) LIGHT_RISE else GLOW_FADE) * dt))
     if (!flash) spread += (1f - spread) * (1f - exp(-GLOW_SPREAD_SPEED * dt))
-    running = flash || glow > 0.004f || (if (on) white < 0.996f else white > 0.004f)
-    if (!running) {
+    val lit = flash || glow > 0.004f || (if (on) white < 0.996f else white > 0.004f)
+    if (!lit) {
       glow = 0f
       white = if (on) 1f else 0f
     }
+    if (over != overTo) {
+      over += (overTo - over) * (1f - exp(-(if (overTo > over) OVER_IN else OVER_OUT) * dt))
+      if (abs(overTo - over) < 0.01f) over = overTo
+    }
+    running = lit || over != overTo
     apply()
     host.invalidate()
     if (running) Choreographer.getInstance().postFrameCallback(tick)
@@ -300,7 +356,13 @@ class GlassLayer(private val host: View) {
     shader.setFloatUniform("uCenter", hx - region.left, hy - region.top)
     shader.setFloatUniform("uHalf", hx, hy)
     shader.setFloatUniform("uCorners", tl, tr, br, bl)
-    val cover = when (piece) { CONTROL -> GlassCover.CONTROL; PANE -> GlassCover.PANE; LENS -> 0f; else -> GlassCover.CARD }
+    val o = frosted
+    val cover = when (piece) {
+      CONTROL -> GlassCover.CONTROL + (GlassCover.CONTROL_TEXT - GlassCover.CONTROL) * o
+      PANE -> GlassCover.PANE
+      LENS -> 0f
+      else -> GlassCover.CARD + (GlassCover.CARD_TEXT - GlassCover.CARD) * o
+    }
     shader.setFloatUniform("uTint", Color.red(tint) / 255f, Color.green(tint) / 255f, Color.blue(tint) / 255f, cover)
     shader.setFloatUniform("uDye", Color.red(dye) / 255f, Color.green(dye) / 255f, Color.blue(dye) / 255f, if (piece == LENS) 0f else Color.alpha(dye) / 255f)
     // A lens reads the labels as part of its picture: their ink is left as it is.
@@ -364,6 +426,10 @@ class GlassLayer(private val host: View) {
     const val GLOW_SPREAD_SPEED = 5f
     /** The white under a press comes up in about a quarter of a second. */
     const val LIGHT_RISE = 12f
+    // OVER_TEXT in the kit's layer: how fast the cover comes and goes (per second), and how long text has to be gone.
+    const val OVER_IN = 14f
+    const val OVER_OUT = 7f
+    const val OVER_LEAVE_MS = 500L
   }
 }
 

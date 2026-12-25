@@ -4,7 +4,7 @@ import { GestureDetector } from "react-native-gesture-handler";
 import Animated, { useAnimatedStyle, useDerivedValue } from "react-native-reanimated";
 import IconChevronDown from "@tabler/icons-react-native/IconChevronDown";
 import IconX from "@tabler/icons-react-native/IconX";
-import { ContentStyleContext, ControlGlass, useFieldControl, useReducedMotion, useTheme, type FieldControlProps } from "@virtari-packages/native-core";
+import { ContentStyleContext, ControlGlass, GlassInk, useFieldControl, useGlassTheme, useReducedMotion, type FieldControlProps } from "@virtari-packages/native-core";
 import type { MenuTrack } from "@virtari-packages/native-dropdown-menu";
 import { Icon } from "@virtari-packages/native-icons";
 import { Pressable, SpinnerRing, useFieldGlass, type PressableProps } from "@virtari-packages/native-primitives";
@@ -45,9 +45,10 @@ export function TriggerFrame({
   size = "md", appearance = "soft", loading = false, clearable = false, clearLabel = "Clear selection", invalid, required, disabled, readOnly,
   accessibilityLabel, accessibilityLabelledBy, accessibilityHint, open, valueText, filled, onOpen, onClear, track, triggerRef, style, children, ref, onPress, ...props
 }: TriggerFrameProps) {
-  const theme = useTheme();
   const reduced = useReducedMotion();
   const control = useFieldControl({ invalid, required, disabled, readOnly, accessibilityLabel, accessibilityLabelledBy, accessibilityHint });
+  const glass = useFieldGlass(control.disabled) && appearance !== "ghost";
+  const theme = useGlassTheme(glass);
   const metrics = SELECT_SIZES[size];
   const padding = theme.space[metrics.padding];
   const clears = clearable && filled && !control.disabled && !control.readOnly;
@@ -55,7 +56,6 @@ export function TriggerFrame({
   const turn = useDerivedValue(() => springTo(open ? 180 : 0, "slide", reduced));
   const chevron = useAnimatedStyle(() => ({ transform: [{ rotate: `${turn.value}deg` }] }));
   const ink = control.disabled ? theme.color.textDisabled : filled ? theme.color.text : theme.color.textPlaceholder;
-  const glass = useFieldGlass(control.disabled) && appearance !== "ghost";
   const content = useMemo(() => ({ color: ink, iconSize: metrics.icon, text: theme.type(metrics.text, "normal", "snug") }), [ink, metrics, theme]);
 
   const field = (
@@ -96,6 +96,7 @@ export function TriggerFrame({
     </Pressable>
   );
   return (
+    <GlassInk on={glass}>
     <View style={style}>
       {track && !control.disabled && !control.readOnly ? <GestureDetector gesture={track.hold} touchAction="manipulation">{field}</GestureDetector> : field}
       {clears ? (
@@ -115,5 +116,6 @@ export function TriggerFrame({
         </Pressable>
       ) : null}
     </View>
+    </GlassInk>
   );
 }

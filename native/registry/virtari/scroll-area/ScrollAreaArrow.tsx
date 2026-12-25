@@ -26,7 +26,7 @@ export function ScrollAreaArrow({ side, orientation, label, disabled = false, on
   const start = side === "start";
   const size = theme.size.sm;
   return (
-    <Surface role="navigation" radius={size / 2} flat style={[{ width: size, height: size, borderWidth: 1, borderColor: theme.surface.navigation.border ?? theme.color.borderMuted }, style]}>
+    <Surface role="navigation" radius={size / 2} flat style={[{ width: size, height: size, borderWidth: 1, borderColor: theme.surface.navigation.border ?? (theme.surface.navigation.kind === "liquid" ? "transparent" : theme.color.borderMuted) }, style]}>
       <Pressable
         accessibilityRole="button"
         accessibilityLabel={label ?? (vertical ? (start ? "Scroll up" : "Scroll down") : start ? "Scroll to start" : "Scroll to end")}

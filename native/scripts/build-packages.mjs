@@ -112,13 +112,13 @@ function manifest({ entry, guide }) {
     main: "./src/index.ts",
     types: "./src/index.ts",
     exports: { ".": "./src/index.ts", "./package.json": "./package.json" },
-    files: ["src", "README.md", "LICENSE", ...(notices ? ["THIRD_PARTY_NOTICES.md"] : [])],
+    files: ["src", ...(entry.nativeFiles.length ? ["android", "expo-module.config.json"] : []), "README.md", "LICENSE", ...(notices ? ["THIRD_PARTY_NOTICES.md"] : [])],
     publishConfig: { access: "restricted", registry: "https://npm.pkg.github.com" },
     ...(entry.internal.length ? { dependencies: Object.fromEntries(entry.internal.map((id) => [SCOPE + id, "workspace:*"])) } : {}),
     peerDependencies: Object.fromEntries(entry.external.map((name) => [name, peerRange(name, entry.id)])),
   };
 }
-const noticesFor = (entry) => entry.files.some((file) => read(path.join(entry.directory, "src", file)).includes("THIRD_PARTY_NOTICES.md"));
+const noticesFor = (entry) => [...entry.files.map((file) => `src/${file}`), ...entry.nativeFiles].some((file) => read(path.join(entry.directory, file)).includes("THIRD_PARTY_NOTICES.md"));
 
 const components = ({ symbols }) => symbols.filter((symbol) => symbol.kind === "value" && /^[A-Z][a-z]/.test(symbol.name)).map((symbol) => symbol.name);
 const leading = (info) => { const own = components(info), main = pascal(info.entry.short); return own.includes(main) ? main : own[0] ?? info.symbols.find((symbol) => symbol.kind !== "type")?.name; };

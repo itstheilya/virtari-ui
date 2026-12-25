@@ -1,5 +1,6 @@
 import type { ControlSize, TextSize, Theme } from "../../lib/core";
 import type { ChoiceSize } from "../checkbox";
+import { glassPill } from "../../lib/primitives";
 
 export const DOT_SIZES: Record<ChoiceSize, number> = { sm: 6, md: 8, lg: 10 };
 
@@ -11,12 +12,13 @@ export const SEGMENTED_SIZES: Record<ChoiceSize, { height: ControlSize; padding:
   lg: { height: "lg", padding: 4, text: "sm", icon: 20 },
 };
 
-export const segmentedPaint = (theme: Theme) => ({
-  track: theme.color.bgMuted,
+/** `glass`: the track is drawn as glass, and the tile rests on it as a soft darker pill without a shadow. */
+export const segmentedPaint = (theme: Theme, glass = false) => ({
+  track: glass ? "transparent" : theme.color.bgMuted,
   // The tile must be the lighter of the two in both schemes.
-  tile: theme.isDark ? theme.palette.neutral[6] : theme.color.surface,
-  shadow: theme.shadow.sm,
+  tile: glass ? glassPill(theme) : theme.isDark ? theme.palette.neutral[6] : theme.color.surface,
+  shadow: glass ? null : theme.shadow.sm,
 });
 
 /** Half a row at most, so the pill mode does not bend a vertical track around its labels. */
-export const segmentedRadius = (theme: Theme, size: ChoiceSize) => Math.min(theme.radius.segmented, theme.size[SEGMENTED_SIZES[size].height] / 2);
+export const segmentedRadius = (theme: Theme, size: ChoiceSize, capsule = false) => Math.min(capsule ? theme.radius.full : theme.radius.segmented, theme.size[SEGMENTED_SIZES[size].height] / 2);

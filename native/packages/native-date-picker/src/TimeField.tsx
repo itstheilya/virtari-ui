@@ -2,7 +2,7 @@ import { useCallback, useMemo, useRef, useState, type ReactNode, type Ref } from
 import { StyleSheet, View, type StyleProp, type ViewStyle } from "react-native";
 import IconClock from "@tabler/icons-react-native/IconClock";
 import { Time } from "@internationalized/date";
-import { BaseText, ControlGlass, directionProps, readableText, useFieldControl, useTheme } from "@virtari-packages/native-core";
+import { BaseText, ControlGlass, GlassInk, directionProps, readableText, useFieldControl, useTheme } from "@virtari-packages/native-core";
 import { Icon } from "@virtari-packages/native-icons";
 import { Pressable, useFieldGlass } from "@virtari-packages/native-primitives";
 import { useControllableState, type ViewRef } from "@virtari-packages/native-utils";
@@ -101,23 +101,25 @@ export function TimeField({
           ]}
         >
           {glass ? <ControlGlass radius={Math.min(theme.radius.dateField, theme.size[size] / 2)} /> : null}
-          <SegmentedInput
-            segments={segments}
-            labels={segmentLabels}
-            name={name}
-            hint={field.accessibilityProps.accessibilityHint}
-            text={text}
-            disabled={field.disabled}
-            readOnly={field.readOnly}
-            onFocusChange={setFocused}
-            onSet={(type, entered) => {
-              const next = editParts(parts, type, entered, cycle);
-              const built = timeFromParts(next, granularity, template);
-              setDraft(built ? {} : next);
-              if (built) setCurrent(built);
-              else if (current) setCurrent(null);
-            }}
-          />
+          <GlassInk on={glass}>
+            <SegmentedInput
+              segments={segments}
+              labels={segmentLabels}
+              name={name}
+              hint={field.accessibilityProps.accessibilityHint}
+              text={text}
+              disabled={field.disabled}
+              readOnly={field.readOnly}
+              onFocusChange={setFocused}
+              onSet={(type, entered) => {
+                const next = editParts(parts, type, entered, cycle);
+                const built = timeFromParts(next, granularity, template);
+                setDraft(built ? {} : next);
+                if (built) setCurrent(built);
+                else if (current) setCurrent(null);
+              }}
+            />
+          </GlassInk>
           <View style={styles.spring} />
           {showPicker ? (
             <Pressable

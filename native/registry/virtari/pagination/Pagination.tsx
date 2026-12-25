@@ -1,13 +1,12 @@
 import { useCallback, useEffect, useMemo, useState, type ReactNode, type Ref } from "react";
 import { Platform, StyleSheet, View, type LayoutChangeEvent, type ViewProps, type ViewStyle } from "react-native";
 import { GestureDetector } from "react-native-gesture-handler";
-import Animated, { useAnimatedReaction } from "react-native-reanimated";
-import { scheduleOnRN } from "react-native-worklets";
+import Animated from "react-native-reanimated";
 import IconChevronLeft from "@tabler/icons-react-native/IconChevronLeft";
 import IconChevronRight from "@tabler/icons-react-native/IconChevronRight";
 import { BaseText, ContentStyleContext, controlText, directionProps, useTheme } from "../../lib/core";
 import { Icon } from "../icons";
-import { Pressable, useTravel, type PressableProps, type Travel, type TravelBox } from "../../lib/primitives";
+import { Pressable, TravelDrop, useTravel, type PressableProps, type Travel, type TravelBox } from "../../lib/primitives";
 import { SegmentedControl, SegmentedControlItem, type SegmentedControlSize } from "../segmented-control";
 import { composeHandlers, type ViewRef } from "../../lib/utils";
 import { PAGE_CELL, PAGINATION_SIZES, paginationPaint, type PaginationSize } from "./Pagination.tokens";
@@ -202,11 +201,7 @@ export function PaginationPages({ siblingCount, draggable = true, style }: Pagin
   const paint = paginationPaint(theme);
   const items = computePageRange(page, pageCount, siblingCount ?? rootSiblings);
   const travel = useTravel({ value: String(page), onSelect: (next) => setPage(Number(next)), draggable, boxOf: roundMark });
-  const [hot, setHot] = useState<string | null>(null);
-  useAnimatedReaction(
-    () => (travel.dragging.value ? travel.active.value : null),
-    (now, before) => { if (now !== before) scheduleOnRN(setHot, now); },
-  );
+  const { hot } = travel;
   const height = theme.size[size];
   return (
     <GestureDetector gesture={travel.gesture} touchAction="pan-y">
@@ -221,6 +216,7 @@ export function PaginationPages({ siblingCount, draggable = true, style }: Pagin
             <BaseText style={[theme.type(PAGINATION_SIZES[size].text), { color: paint.inkMuted }]}>…</BaseText>
           </View>
         )))}
+        <TravelDrop travel={travel} radius={Math.min(paint.radius, height / 2)} />
       </View>
     </GestureDetector>
   );

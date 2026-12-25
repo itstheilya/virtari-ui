@@ -1,7 +1,7 @@
 import { useMemo, useRef, useState, type ReactNode, type Ref } from "react";
 import { StyleSheet, View, type StyleProp, type ViewStyle } from "react-native";
 import { GregorianCalendar } from "@internationalized/date";
-import { ControlGlass, readableText, useFieldControl, useTheme } from "@virtari-packages/native-core";
+import { ControlGlass, GlassInk, readableText, useFieldControl, useTheme } from "@virtari-packages/native-core";
 import { useFieldGlass } from "@virtari-packages/native-primitives";
 import { useControllableState, type ViewRef } from "@virtari-packages/native-utils";
 import { FIELD_SIZES, dateFieldFrame, dateFieldGlass, type DatePickerAppearance, type DatePickerSize } from "./DatePicker.tokens";
@@ -80,25 +80,27 @@ export function DateField({
           ]}
         >
           {glass ? <ControlGlass radius={Math.min(theme.radius.dateField, theme.size[size] / 2)} /> : null}
-          <SegmentedInput
-            segments={segments}
-            labels={labels}
-            name={field.accessibilityProps.accessibilityLabel ?? (readableText(label) || undefined)}
-            hint={field.accessibilityProps.accessibilityHint}
-            text={[theme.type(FIELD_SIZES[size].text), { color: theme.color.text }]}
-            disabled={field.disabled}
-            readOnly={field.readOnly}
-            onFocusChange={(now) => { setFocused(now); if (!now) wantedDay.current = null; }}
-            onSet={(type, entered) => {
-              const next = editParts(parts, type, entered, cycle);
-              if (type === "day") wantedDay.current = entered;
-              else if ((type === "month" || type === "year") && wantedDay.current !== null && next.day !== undefined) next.day = wantedDay.current;
-              const built = dateFromParts(next, at.calendar, granularity, template, template?.calendar ?? GREGORIAN);
-              setDraft(built ? {} : next);
-              if (built) setCurrent(built);
-              else if (current) setCurrent(null);
-            }}
-          />
+          <GlassInk on={glass}>
+            <SegmentedInput
+              segments={segments}
+              labels={labels}
+              name={field.accessibilityProps.accessibilityLabel ?? (readableText(label) || undefined)}
+              hint={field.accessibilityProps.accessibilityHint}
+              text={[theme.type(FIELD_SIZES[size].text), { color: theme.color.text }]}
+              disabled={field.disabled}
+              readOnly={field.readOnly}
+              onFocusChange={(now) => { setFocused(now); if (!now) wantedDay.current = null; }}
+              onSet={(type, entered) => {
+                const next = editParts(parts, type, entered, cycle);
+                if (type === "day") wantedDay.current = entered;
+                else if ((type === "month" || type === "year") && wantedDay.current !== null && next.day !== undefined) next.day = wantedDay.current;
+                const built = dateFromParts(next, at.calendar, granularity, template, template?.calendar ?? GREGORIAN);
+                setDraft(built ? {} : next);
+                if (built) setCurrent(built);
+                else if (current) setCurrent(null);
+              }}
+            />
+          </GlassInk>
         </View>
       </FieldShell>
     </LocaleView>

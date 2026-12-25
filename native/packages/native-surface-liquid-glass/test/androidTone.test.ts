@@ -1,8 +1,9 @@
+import { GLASS_MUTED_INK } from "@virtari-packages/native-core";
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { createTheme } from "@virtari-packages/native-core";
 import { liquidGlass } from "../src";
-import { ANDROID_GLASS_COVER, GLASS_TONE, glassOver, glassTone, glassUnderBlur } from "../src/AndroidGlass";
+import { ANDROID_GLASS_COVER, ANDROID_GLASS_OVER_TEXT, GLASS_TONE, glassOver, glassTone, glassUnderBlur } from "../src/AndroidGlass";
 
 type Rgb = [number, number, number];
 const rgb = (color: string): Rgb => {
@@ -35,17 +36,24 @@ describe.each(schemes)("%s glass", (scheme) => {
   const theme = createTheme({ scheme, surfaceStyle: liquidGlass });
   const dark = scheme === "dark";
   const ink = rgb(theme.color.text);
+  const read = (ground: readonly number[]) => contrast(ink.map((c, i) => ground[i]! + (c - ground[i]!) * GLASS_MUTED_INK) as [number, number, number], ground as [number, number, number]);
   const surfaces = [theme.surface.surface.solid, theme.surface.navigation.solid, theme.surface.overlay.solid].map(rgb);
 
-  test.each(pieces)("primary ink keeps 4.5:1 on a %s over any backdrop, with or without a dye", (piece) => {
+  test.each(pieces)("muted ink, the weakest text, keeps 4.5:1 on a %s over any backdrop, with or without a dye", (piece) => {
     let worst = Infinity;
-    for (const surface of surfaces) for (const dye of dyes) for (const back of backdrops) worst = Math.min(worst, contrast(ink, glassOver(back, surface, dark, piece, dye)));
+    for (const surface of surfaces) for (const dye of dyes) for (const back of backdrops) worst = Math.min(worst, read(glassOver(back, surface, dark, piece, dye)));
+    expect(worst).toBeGreaterThanOrEqual(4.5);
+  });
+
+  test.each(["control", "card"] as const)("and on a %s frosted over text", (piece) => {
+    let worst = Infinity;
+    for (const surface of surfaces) for (const dye of dyes) for (const back of backdrops) worst = Math.min(worst, read(glassOver(back, surface, dark, piece, dye, true)));
     expect(worst).toBeGreaterThanOrEqual(4.5);
   });
 
   test("Android 12, without the curve, holds it with the share of the surface color over the blur", () => {
     let worst = Infinity;
-    for (const surface of surfaces) for (const back of backdrops) worst = Math.min(worst, contrast(ink, glassUnderBlur(back, surface, dark)));
+    for (const surface of surfaces) for (const back of backdrops) worst = Math.min(worst, read(glassUnderBlur(back, surface, dark)));
     expect(worst).toBeGreaterThanOrEqual(4.5);
   });
 
@@ -75,6 +83,13 @@ test("the lens is given the same numbers", () => {
     blurLight: constant("COVER_LIGHT"), blurDark: constant("COVER_DARK"),
   }).toEqual(GLASS_TONE);
   expect({ control: constant("CONTROL"), card: constant("CARD"), pane: constant("PANE") }).toEqual(ANDROID_GLASS_COVER);
+  expect({
+    control: { cover: constant("CONTROL_TEXT"), blur: constant("CONTROL_TEXT_BLUR") },
+    card: { cover: constant("CARD_TEXT"), blur: constant("CARD_TEXT_BLUR") },
+  }).toEqual(ANDROID_GLASS_OVER_TEXT);
+  // Over text the cover moves between the two, and the travelling lens carries none.
+  expect(kotlin).toContain("GlassCover.CONTROL + (GlassCover.CONTROL_TEXT - GlassCover.CONTROL) * o");
+  expect(kotlin).toContain("GlassCover.CARD + (GlassCover.CARD_TEXT - GlassCover.CARD) * o");
   // The curve in the shader is written from those constants, in the order `glassTone` applies them.
   expect(kotlin).toContain("float3(${GlassTone.GAMMA})");
   expect(kotlin).toContain("float s = d >= w ? d : (d <= -w ? 0.0 : (d + w) * (d + w) / (4.0 * w));");

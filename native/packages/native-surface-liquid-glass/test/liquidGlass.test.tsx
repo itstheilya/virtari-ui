@@ -53,11 +53,11 @@ test("a dye goes into the tint of the system's glass, not over it", async () => 
   expect(tree).not.toContain("rgba(119, 34, 242, 0.3)");
 });
 
-test("only primary ink is written on it, and a surface on glass is not glass again", async () => {
+test("muted ink on it is 88% of the text color, and a surface on glass is not glass again", async () => {
   let muted = "";
   const Probe = () => { muted = useTheme().color.textMuted; return null; };
   await render(<Surface><Probe /><Surface testID="inner" /></Surface>, { surfaceStyle: liquidGlass });
-  expect(muted).toBe(theme.color.text);
+  expect(muted).toBe(`${theme.color.text}e0`);
   expect(hosts("ExpoGlassEffect")).toBe(1);
   expect(screen.getByTestId("inner")).toHaveStyle({ backgroundColor: theme.surface.surface.solid });
 });

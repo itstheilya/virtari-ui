@@ -1,4 +1,5 @@
 import { createTheme, type SurfaceRole } from "@virtari-packages/native-tokens";
+import { GLASS_MUTED_INK } from "@virtari-packages/native-core";
 import { LIQUID_FLOOR, LIQUID_OPTICS, liquidGlass } from "../src";
 import { glassTint, parseColor } from "../src/color";
 
@@ -28,7 +29,7 @@ function toned([r, g, b]: Rgb, dark: boolean, s: number): Rgb {
 const STRONG = ["#000000", "#ffffff", "#808080", "#ff0000", "#00ff00", "#0000ff", "#ffff00", "#ff00ff", "#00ffff"];
 const PIECES = { surface: "card", navigation: "control", overlay: "pane" } as const satisfies Record<SurfaceRole, string>;
 
-describe.each(["light", "dark", "dark-oled"] as const)("primary ink on liquid glass in %s", (scheme) => {
+describe.each(["light", "dark", "dark-oled"] as const)("muted ink, the weakest text, on liquid glass in %s", (scheme) => {
   const theme = createTheme({ scheme, surfaceStyle: liquidGlass }), dark = scheme !== "light";
   const ink = parse(theme.color.text).slice(0, 3) as Rgb;
   const backdrops = [...STRONG, theme.color.primarySolid, theme.color.dangerSolid, theme.surface.canvas].map((color) => parse(color).slice(0, 3) as Rgb);
@@ -37,7 +38,8 @@ describe.each(["light", "dark", "dark-oled"] as const)("primary ink on liquid gl
   const glow = [255, 255, 255, LIQUID_OPTICS.rim[dark ? "dark" : "light"] * 0.2 * 0.5];
   // The dye of a toggle that is on: 30% of the primary.
   const dye = `rgba(${parse(theme.color.primarySolid).slice(0, 3).join(", ")}, 0.3)`;
-  const worst = (ground: (backdrop: Rgb) => Rgb) => Math.min(...backdrops.flatMap((backdrop) => [contrast(ink, ground(backdrop)), contrast(ink, over(glow, ground(backdrop)))]));
+  const read = (ground: Rgb) => contrast(over([...ink, GLASS_MUTED_INK], ground), ground);
+  const worst = (ground: (backdrop: Rgb) => Rgb) => Math.min(...backdrops.flatMap((backdrop) => [read(ground(backdrop)), read(over(glow, ground(backdrop)))]));
 
   test.each(Object.keys(PIECES) as SurfaceRole[])("%s holds 4.5:1 under the tint alone, as iOS before 26 blends it", (role) => {
     const fill = parse(theme.surface[role].fill);

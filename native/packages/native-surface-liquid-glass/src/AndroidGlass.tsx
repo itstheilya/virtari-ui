@@ -25,7 +25,10 @@ export interface AndroidGlassProps {
   lift?: { value: number };
   /** Reduced motion: no light under a press. */
   still?: boolean;
-  /** Blur of what lies behind, a gaussian deviation in points. Default: 10.25 for a pane, none for the others. */
+  /**
+   * Blur of what lies behind, a gaussian deviation in points. Default: 10.25 for a pane. A control and a card
+   * are clear, and frost themselves while text lies behind them (`ANDROID_GLASS_OVER_TEXT`); a value here turns that off.
+   */
   frost?: number;
   style?: StyleProp<ViewStyle>;
 }
@@ -40,9 +43,9 @@ export interface AndroidGlassProps {
 export const GLASS_TONE = {
   gamma: 2.2,
   /** Light glass: no point of the picture stays darker than this luminance. */
-  lightFloor: 0.3,
+  lightFloor: 0.33,
   /** Dark glass: no point stays brighter than this. */
-  darkCeiling: 0.12,
+  darkCeiling: 0.105,
   /** The curve leaves the picture alone this far from the floor or ceiling, and is smooth between. */
   lightKnee: 0.12,
   darkKnee: 0.05,
@@ -53,6 +56,12 @@ export const GLASS_TONE = {
 
 /** The share of its own color each piece carries, as on the web. */
 export const ANDROID_GLASS_COVER = { control: 0.14, card: 0.2, pane: 0.6 } as const;
+
+/**
+ * Clear glass over text takes more of its own color and blurs what lies behind, so two texts are never read at
+ * once. The lens finds the text in the view tree; text the glass itself carries does not count, and a lens never frosts.
+ */
+export const ANDROID_GLASS_OVER_TEXT = { control: { cover: 0.55, blur: 5 }, card: { cover: 0.7, blur: 7 } } as const;
 
 type Rgb = readonly [number, number, number];
 
@@ -71,8 +80,8 @@ export function glassTone(color: Rgb, dark: boolean): [number, number, number] {
 }
 
 /** What a piece shows of one color behind it: the tone over its own share of the surface color and a dye. */
-export function glassOver(color: Rgb, surface: Rgb, dark: boolean, piece: keyof typeof ANDROID_GLASS_COVER, dye?: readonly [number, number, number, number]): [number, number, number] {
-  const cover = ANDROID_GLASS_COVER[piece];
+export function glassOver(color: Rgb, surface: Rgb, dark: boolean, piece: keyof typeof ANDROID_GLASS_COVER, dye?: readonly [number, number, number, number], overText = false): [number, number, number] {
+  const cover = overText && piece !== "pane" ? ANDROID_GLASS_OVER_TEXT[piece].cover : ANDROID_GLASS_COVER[piece];
   const mixed = color.map((c, i) => {
     const tinted = c + (surface[i]! - c) * cover;
     return dye ? tinted + (dye[i]! - tinted) * dye[3] : tinted;

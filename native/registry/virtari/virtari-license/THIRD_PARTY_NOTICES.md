@@ -123,3 +123,15 @@ AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
 LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
+
+## Liquid glass on Android
+https://github.com/mahiatlinux/liquid-glass-native
+https://github.com/0kzh/glisse
+
+The Android renderer in `native-surface-liquid-glass` (its shape, light and bend) is adapted from
+liquid-glass-native, a port of Liquid Glass UI, and its card bend from Glisse. The sizes of the
+travelling drop in `native-primitives` follow Liquid Glass UI. All are under the MIT License above:
+
+Copyright (c) 2026 the liquid-glass-native contributors
+Copyright (c) 2026 Bilal Abdullah Gürşen
+Copyright (c) 2026 Kelvin Zhang

@@ -40,11 +40,13 @@ From the example page (`Text style`):
 - A lone icon makes it square and needs accessibilityLabel. Icons take the control's size and color.
 - While on it has a tint and a solid edge in both variants, so the state does not rest on the tint alone.
 - It is announced as a toggle button with a checked state on phones, and as a button with aria-pressed in a browser.
+- In liquid glass a toggle is clear glass that swells under a press. On is a 30% primary color laid into the glass, and the label keeps the text color in both states.
 
 ## Limits and mistakes to avoid
 
 - For a setting use native-switch. For one choice of several use SegmentedRadio.
 - Do not change the label or swap words between states: the pressed state is already spoken.
+- In liquid glass on and off differ only by the color in the glass. Keep an icon or label that reads without the color.
 
 ## Exports
 

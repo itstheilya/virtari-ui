@@ -9,6 +9,7 @@ import android.graphics.RectF
 import android.graphics.drawable.ColorDrawable
 import android.view.View
 import android.view.ViewGroup
+import android.widget.TextView
 
 /**
  * What lies behind a view, worked out from the view tree in painter's order: from the root down to the
@@ -21,14 +22,19 @@ import android.view.ViewGroup
  * without recording it again.
  *
  * Not part of the picture: what an ancestor itself draws other than its background, the shadow of an
- * `elevation`, an ancestor's opacity, and a sibling that draws more than SLACK past its own box.
+ * `elevation`, a sibling's own layer effect (a `filter`), what a SurfaceView shows (its place is left
+ * empty), another window, and a sibling that draws more than SLACK past its own box. An ancestor's
+ * opacity needs no part in it: the glass is faded with its ancestor, over the page as it is.
  */
 internal object GlassBackdrop {
   /** What `visit` learned about the picture, to tell whether it has to be taken again. */
   class Seen {
     var key = 0L
     var dirty = false
-    fun reset() { key = 1469598103934665603L; dirty = false }
+    /** Asked for with `look`: a visible text view lies under the region. Not `sure`: the search gave up, nothing was learned. */
+    var text = false
+    var sure = false
+    fun reset() { key = 1469598103934665603L; dirty = false; text = false; sure = false }
     fun add(v: Int) { key = (key xor v.toLong()) * 1099511628211L }
     fun add(v: Float) = add(v.toRawBits())
   }
@@ -38,6 +44,16 @@ internal object GlassBackdrop {
 
   /** A colour a framework paints as a view's background without a drawable the platform can read (React Native's). */
   var backgroundKey: ((View) -> Int)? = null
+
+  /** Text has to lie this far under the glass in both directions to count. In px: 4 dp. */
+  var textOverlap = 12f
+
+  // React Native's text views: ReactTextView is a TextView; the new one is a view group of its own.
+  private val textClasses = HashMap<Class<*>, Boolean>()
+  private const val TEXT_CLASS = "PreparedLayoutTextView"
+  /** What one search for text may cost: 1 a view looked at, 8 a view entered. */
+  private const val TEXT_BUDGET = 3000
+  private const val TEXT_DEPTH = 24
 
   private class Scratch {
     val chain = ArrayList<View>()
@@ -50,6 +66,7 @@ internal object GlassBackdrop {
     val outline = Outline()
     val rect = Rect()
     val path = Path()
+    var budget = 0
   }
   private val scratch = ArrayList<Scratch>()
   private var depth = 0
@@ -59,11 +76,14 @@ internal object GlassBackdrop {
    * `region`; without one it only reads. Either way `seen` gets the same key for the same picture.
    * False: the view is not in a tree.
    */
-  fun visit(target: View, region: RectF, canvas: Canvas?, seen: Seen): Boolean {
+  fun visit(target: View, region: RectF, canvas: Canvas?, seen: Seen, look: Boolean = false): Boolean {
     if (depth == scratch.size) scratch.add(Scratch())
     val s = scratch[depth++]
     try {
-      return visit(target, region, canvas, seen, s)
+      s.budget = if (look) TEXT_BUDGET else 0
+      val found = visit(target, region, canvas, seen, look, s)
+      seen.sure = look && found && s.budget >= 0
+      return found
     } finally {
       s.chain.clear()
       s.order.clear()
@@ -71,7 +91,7 @@ internal object GlassBackdrop {
     }
   }
 
-  private fun visit(target: View, region: RectF, canvas: Canvas?, seen: Seen, s: Scratch): Boolean {
+  private fun visit(target: View, region: RectF, canvas: Canvas?, seen: Seen, look: Boolean, s: Scratch): Boolean {
     seen.reset()
     val chain = s.chain
     var view: View = target
@@ -109,7 +129,8 @@ internal object GlassBackdrop {
         background(parent, canvas, seen)
         val order = ordered(parent, s.order)
         val clip = parent.clipChildren
-        for (child in order) {
+        for (n in 0 until order.size) {
+          val child = order[n]
           if (child === branch) break
           if (child.visibility != View.VISIBLE || child.alpha <= 0f || child.width <= 0 || child.height <= 0) continue
           val dx = (child.left - parent.scrollX).toFloat()
@@ -119,6 +140,12 @@ internal object GlassBackdrop {
           val turned = !child.matrix.isIdentity
           if (turned) child.matrix.mapRect(box)
           box.offset(dx, dy)
+          // Text behind the glass: what the glass carries is painted after it and never reached here.
+          if (look && !seen.text && s.budget >= 0 && RectF.intersects(box, need)) {
+            val x = dx + child.translationX
+            val y = dy + child.translationY
+            seen.text = text(child, need.left - x, need.top - y, need.right - x, need.bottom - y, 0, s)
+          }
           if (!clip) box.inset(-slack, -slack)
           if (!RectF.intersects(box, need)) continue
           seen.add(System.identityHashCode(child))
@@ -140,6 +167,41 @@ internal object GlassBackdrop {
       canvas?.restoreToCount(saved)
     }
     return true
+  }
+
+  /**
+   * Whether a text view that shows lies under the rectangle, given in `view`'s own coordinates. Every view
+   * is taken to clip what it holds, so text scrolled out of a list is not found under a bar beside the list.
+   * A view that is scaled or turned is searched as if it were only moved.
+   */
+  private fun text(view: View, left: Float, top: Float, right: Float, bottom: Float, level: Int, s: Scratch): Boolean {
+    val l = if (left > 0f) left else 0f
+    val t = if (top > 0f) top else 0f
+    val r = if (right < view.width) right else view.width.toFloat()
+    val b = if (bottom < view.height) bottom else view.height.toFloat()
+    if (r - l < textOverlap || b - t < textOverlap) return false
+    if (view is TextView) return view.length() > 0
+    val group = view as? ViewGroup ?: return false
+    if (isText(view.javaClass)) return true
+    s.budget -= 8
+    if (level >= TEXT_DEPTH) s.budget = -1
+    val sx = view.scrollX
+    val sy = view.scrollY
+    for (i in 0 until group.childCount) {
+      if (--s.budget < 0) return false
+      val child = group.getChildAt(i) ?: continue
+      if (child.visibility != View.VISIBLE || child.alpha <= 0f) continue
+      val x = child.left - sx + child.translationX
+      val y = child.top - sy + child.translationY
+      if (text(child, l - x, t - y, r - x, b - y, level + 1, s)) return true
+    }
+    return false
+  }
+
+  private fun isText(type: Class<*>): Boolean = textClasses[type] ?: run {
+    var c: Class<*>? = type
+    while (c != null && c.simpleName != TEXT_CLASS) c = c.superclass
+    (c != null).also { textClasses[type] = it }
   }
 
   private fun add(matrix: Matrix, seen: Seen, s: Scratch) {

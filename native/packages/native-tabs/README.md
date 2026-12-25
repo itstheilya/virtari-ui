@@ -51,6 +51,8 @@ From the example page (`Settings`):
 - orientation="vertical" puts the list beside the panels. collapseAt turns it back to horizontal when Tabs is narrower than that many points.
 - Put icons in the trigger's children, before or after the words. They take the label's color and the size of the list.
 - Name the list with accessibilityLabel. Triggers are announced as tabs with a selected state.
+- With liquidGlass the segmented track is glass and a capsule, its selection a soft darker pill, and every label primary ink. In every filled variant the indicator lifts into a drop of clear glass while it is held, dragged or on its way after a press, and the label under it reads as selected. underline, line and boxed keep their own indicator. Other modes and reduced motion are unchanged.
+- With liquidGlass, resting a finger on another tab for a moment draws the lens over to it. In a horizontal list a finger that moves first scrolls the list.
 
 ## Limits and mistakes to avoid
 
@@ -61,6 +63,7 @@ From the example page (`Settings`):
 - boxed has no inverted corner curves as on the web. The selected tab is a box that opens toward the panel.
 - There is no arrow-key movement between tabs. With a keyboard every tab is its own stop and Enter or Space selects it.
 - Do not use Tabs to pick a value in a form. Use native-segmented-control, which is a radio group.
+- With liquidGlass the horizontal list's scroll view is 8 points wider at each side and up to about 30 points taller than the row, with matching negative margins, so the lifted lens is not cut. It takes no more room in the layout, but on Android a touch in that band above the row goes to the scroll view.
 
 ## Exports
 

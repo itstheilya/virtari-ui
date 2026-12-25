@@ -17,9 +17,9 @@ internal object GlassTone {
   // Mirrored in src/AndroidGlass.tsx (GLASS_TONE); test/androidTone.test.ts fails when the two differ.
   const val GAMMA = 2.2f
   /** Light glass: no point of the picture stays darker than this luminance. */
-  const val LIGHT_FLOOR = 0.3f
+  const val LIGHT_FLOOR = 0.33f
   /** Dark glass: no point stays brighter than this. */
-  const val DARK_CEILING = 0.12f
+  const val DARK_CEILING = 0.105f
   /** The curve leaves the picture alone this far from the floor or ceiling, and is smooth between. */
   const val LIGHT_KNEE = 0.12f
   const val DARK_KNEE = 0.05f
@@ -30,6 +30,11 @@ internal object GlassCover {
   const val CONTROL = 0.14f
   const val CARD = 0.2f
   const val PANE = 0.6f
+  // Clear glass over text: the share it takes, and the blur of what lies behind (a gaussian deviation in dp).
+  const val CONTROL_TEXT = 0.55f
+  const val CONTROL_TEXT_BLUR = 5f
+  const val CARD_TEXT = 0.7f
+  const val CARD_TEXT_BLUR = 7f
 }
 
 internal object GlassShaders {

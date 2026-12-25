@@ -4,7 +4,7 @@ import { getDocumentAsync } from "expo-document-picker";
 import IconAlertCircle from "@tabler/icons-react-native/IconAlertCircle";
 import IconUpload from "@tabler/icons-react-native/IconUpload";
 import IconX from "@tabler/icons-react-native/IconX";
-import { BaseText, ControlGlass, useFieldControl, useTheme, type FieldControlProps } from "@virtari-packages/native-core";
+import { BaseText, ControlGlass, useFieldControl, useGlassTheme, useTheme, type FieldControlProps } from "@virtari-packages/native-core";
 import { Button, type ButtonProps } from "@virtari-packages/native-button";
 import { Icon } from "@virtari-packages/native-icons";
 import { Pressable, Slot, fieldFrameStyle, useFieldGlass } from "@virtari-packages/native-primitives";
@@ -201,13 +201,13 @@ export interface FileUploadInputProps extends Omit<FileUploadRootProps, "childre
 
 /** One form row, like a file input: a Browse button and what was chosen. Stands alone, without a root. */
 export function FileUploadInput(props: FileUploadInputProps) {
-  const theme = useTheme();
   const upload = useFileUpload(props);
   const { disabled, invalid, accessibilityProps } = useFieldControl(props);
+  const glass = useFieldGlass(disabled);
+  const theme = useGlassTheme(glass);
   const { files, labels, open } = upload;
   const status = files.length === 0 ? labels.empty : files.length === 1 ? files[0]!.name : labels.selected(files.length);
   const radius = theme.radius.input;
-  const glass = useFieldGlass(disabled);
   return (
     <FileUploadContext.Provider value={upload}>
       <View ref={props.ref} style={[{ gap: theme.space[2] }, props.style]}>

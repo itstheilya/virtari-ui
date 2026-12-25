@@ -45,6 +45,7 @@ From the example page (`Input`):
 - Per type, on both platforms: name (words, name autofill), username, email (email keyboard, no capitals or correction), password and new-password (secure, current-password or new-password autofill, which is what lets iOS and Android offer a saved or a strong password), tel (phone pad), url, number (number pad), decimal (pad with a decimal mark), search (search return key), one-time-code (number pad, code from the text message). textContentType is for iOS and autoComplete for both; both are set.
 - The eye of PasswordInput keeps the caret and the selection where they were when the field is focused, and while the password is shown Android gets the visible-password keyboard so the keyboard does not learn or suggest it.
 - The keyboard follows the theme (keyboardAppearance) on iOS. InputField, PasswordInputField and TextareaField take labelPlacement from Field.
+- In liquid glass the frame is clear glass with a full edge, and an invalid field takes an outline as well. A disabled field keeps its opaque fill. A field inside InputGroup, NumberInput or a glass surface is not glass by itself.
 
 ## Limits and mistakes to avoid
 

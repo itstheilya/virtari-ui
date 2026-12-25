@@ -1,8 +1,8 @@
 import { StyleSheet, View } from "react-native";
 import { GestureDetector } from "react-native-gesture-handler";
 import Animated from "react-native-reanimated";
-import { BaseText, useTheme } from "../../lib/core";
-import { Pressable, useTravel } from "../../lib/primitives";
+import { BaseText, ControlGlass, useControlGlass, useTheme } from "../../lib/core";
+import { Pressable, TravelDrop, glassPill, useTravel } from "../../lib/primitives";
 
 export interface SegmentsProps<T extends string> {
   label: string;
@@ -16,14 +16,18 @@ export interface SegmentsProps<T extends string> {
 export function Segments<T extends string>({ label, value, options, disabled = false, onChange }: SegmentsProps<T>) {
   const theme = useTheme();
   const travel = useTravel({ value, onSelect: (next) => onChange(next as T), draggable: !disabled });
+  const glass = useControlGlass();
   const inset = theme.space[1];
-  const radius = Math.max(0, theme.radius.segmented - inset);
+  const track = Math.min(glass ? theme.radius.full : theme.radius.segmented, theme.size.xs / 2);
+  const radius = Math.max(0, track - inset);
+  const over = travel.hot ?? value;
   return (
-    <View role="radiogroup" aria-label={label} style={{ backgroundColor: theme.color.bgMuted, borderRadius: theme.radius.segmented, padding: inset }}>
+    <View role="radiogroup" aria-label={label} style={{ backgroundColor: glass ? "transparent" : theme.color.bgMuted, borderRadius: track, padding: inset }}>
+      {glass ? <ControlGlass radius={track} /> : null}
       <GestureDetector gesture={travel.gesture} touchAction="pan-y">
         <View style={styles.row}>
           <View pointerEvents="none" style={[StyleSheet.absoluteFill, { direction: "ltr" }]}>
-            <Animated.View style={[{ borderRadius: radius, backgroundColor: theme.isDark ? theme.palette.neutral[6] : theme.color.surface, boxShadow: theme.shadow.xs }, travel.indicatorStyle]} />
+            <Animated.View style={[{ borderRadius: radius }, glass ? { backgroundColor: glassPill(theme) } : { backgroundColor: theme.isDark ? theme.palette.neutral[6] : theme.color.surface, boxShadow: theme.shadow.xs }, travel.indicatorStyle]} />
           </View>
           {options.map((option) => {
             const selected = option.value === value;
@@ -40,10 +44,11 @@ export function Segments<T extends string>({ label, value, options, disabled = f
                 onPress={travel.onItemPress(option.value)}
                 style={[styles.item, { minHeight: theme.size.xs - inset, paddingHorizontal: theme.space[1] }]}
               >
-                <BaseText numberOfLines={1} style={[theme.type("xs", "medium"), { color: selected ? theme.color.text : theme.color.textMuted }]}>{option.label}</BaseText>
+                <BaseText numberOfLines={1} style={[theme.type("xs", "medium"), { color: over === option.value || glass ? theme.color.text : theme.color.textMuted }]}>{option.label}</BaseText>
               </Pressable>
             );
           })}
+          <TravelDrop travel={travel} radius={radius} />
         </View>
       </GestureDetector>
     </View>

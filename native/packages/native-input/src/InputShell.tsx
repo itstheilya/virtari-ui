@@ -1,7 +1,7 @@
 import { Children, cloneElement, createContext, isValidElement, useCallback, useContext, useMemo, useRef, useState, type ReactElement, type ReactNode, type Ref } from "react";
 import { View, type StyleProp, type ViewProps, type ViewStyle } from "react-native";
 import Animated from "react-native-reanimated";
-import { ContentStyleContext, ControlGlass, useFieldControl, useTheme } from "@virtari-packages/native-core";
+import { ContentStyleContext, ControlGlass, GlassInk, useFieldControl, useGlassTheme } from "@virtari-packages/native-core";
 import { useFailedCheckShake } from "@virtari-packages/native-fieldset";
 import { Pressable, fieldFrameStyle, useFieldGlass } from "@virtari-packages/native-primitives";
 import type { ViewRef } from "@virtari-packages/native-utils";
@@ -34,7 +34,6 @@ export interface InputShellProps extends Omit<ViewProps, "ref"> {
 
 /** The frame of a text field. It holds one input and whatever sits beside it, and a press anywhere on it focuses the input. */
 export function InputShell({ size, multiline = false, style, frameStyle, children, ref, ...props }: InputShellProps) {
-  const theme = useTheme();
   const field = useFieldControl({});
   // Null until the input inside has reported, so a field that mounts invalid is not taken for one that just failed.
   const [synced, setSynced] = useState<ShellState | null>(null);
@@ -49,6 +48,8 @@ export function InputShell({ size, multiline = false, style, frameStyle, childre
     state: shown, sync, setFocused, setFocus: (next) => { focus.current = next; },
   // eslint-disable-next-line react-hooks/exhaustive-deps
   }), [shown.size, shown.invalid, shown.disabled, shown.readOnly, sync]);
+  const glass = useFieldGlass(shown.disabled);
+  const theme = useGlassTheme(glass);
   const metrics = INPUT_SIZES[shown.size];
   const content = useMemo(() => ({
     color: shown.disabled ? theme.color.textDisabled : theme.color.textMuted,
@@ -56,7 +57,6 @@ export function InputShell({ size, multiline = false, style, frameStyle, childre
     text: { ...theme.type(inputFontSize(theme, shown.size)) },
   }), [theme, shown.disabled, shown.size, metrics]);
   const shake = useFailedCheckShake(shown.invalid, synced !== null);
-  const glass = useFieldGlass(shown.disabled);
   // A field of several lines has its own corner, so a mode with capsule fields keeps it a box.
   const radius = multiline ? theme.radius.textarea : theme.radius.input;
 
@@ -88,7 +88,7 @@ export function InputShell({ size, multiline = false, style, frameStyle, childre
         >
           {glass ? <ControlGlass radius={multiline ? radius : Math.min(radius, theme.size[shown.size] / 2)} /> : null}
           <ShellContext.Provider value={shell}>
-            <ContentStyleContext.Provider value={content}>{placed}</ContentStyleContext.Provider>
+            <GlassInk on={glass}><ContentStyleContext.Provider value={content}>{placed}</ContentStyleContext.Provider></GlassInk>
           </ShellContext.Provider>
         </View>
       </Pressable>

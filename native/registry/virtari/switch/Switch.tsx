@@ -3,10 +3,10 @@ import { Platform, StyleSheet, type GestureResponderEvent, type StyleProp, type 
 import { GestureDetector, usePanGesture } from "react-native-gesture-handler";
 import Animated, { interpolateColor, useAnimatedStyle, useDerivedValue, useSharedValue } from "react-native-reanimated";
 import { scheduleOnRN } from "react-native-worklets";
-import { useDirection, useFieldControl, useReducedMotion, useTheme } from "../../lib/core";
-import { Pressable, type PressableProps } from "../../lib/primitives";
+import { useDirection, useFieldControl, useGlassLens, useReducedMotion, useTheme } from "../../lib/core";
+import { GlassDrop, Pressable, type PressableProps } from "../../lib/primitives";
 import { composeHandlers, fadeTo, rubberBand, springTo, useControllableState, useEvent } from "../../lib/utils";
-import { GLIDE, HELD, OVERPULL, SWITCH_GAP, switchGeometry, switchPaint, type SwitchSize } from "./Switch.tokens";
+import { GLIDE, HELD, LENS, OVERPULL, SWITCH_GAP, switchGeometry, switchLens, switchPaint, type SwitchSize } from "./Switch.tokens";
 
 export interface SwitchProps extends Omit<PressableProps, "children" | "scale" | "light" | "radius" | "ring" | "asChild" | "style"> {
   checked?: boolean;
@@ -31,7 +31,10 @@ export function Switch({
   const sign = useDirection() === "rtl" ? -1 : 1;
   const field = useFieldControl({ accessibilityLabel, accessibilityLabelledBy, accessibilityHint, invalid, readOnly, required, disabled });
   const [checked, setChecked] = useControllableState({ value: given, defaultValue: defaultChecked, onChange: onCheckedChange });
-  const { width, height, knob } = switchGeometry(theme, size);
+  const geometry = switchGeometry(theme, size);
+  const { width, height, knob } = geometry;
+  // In a mode with a lens the held knob is a drop of clear glass, and so is one on its way across.
+  const lensed = useGlassLens() !== null && !reduced;
   const travel = width - knob - SWITCH_GAP * 2;
   const paint = switchPaint(theme);
 
@@ -46,12 +49,20 @@ export function Switch({
   const dragging = useSharedValue(false);
   const pressed = useSharedValue(false);
   const place = useDerivedValue(() => (dragging.value ? finger.value + lag.value : at.value));
-  const held = useDerivedValue(() => springTo(dragging.value || pressed.value ? 1 : 0, "press", reduced));
+  /** Where it is going, for a knob that crosses by itself. */
+  const goal = useSharedValue(checked ? 1 : 0);
+  const held = useDerivedValue(() => {
+    const crossing = lensed && !dragging.value && Math.abs(at.value - goal.value) > LENS.landed;
+    return springTo(dragging.value || pressed.value || crossing ? 1 : 0, "press", reduced);
+  });
   const lit = useDerivedValue(() => fadeTo(place.value >= 0.5 ? 1 : 0, "normal", "out", reduced));
 
   const latest = useRef(checked);
   latest.current = checked;
-  const settle = useCallback(() => { at.value = springTo(latest.current ? 1 : 0, "slide", reduced); }, [at, reduced]);
+  const settle = useCallback(() => {
+    goal.value = latest.current ? 1 : 0;
+    at.value = springTo(latest.current ? 1 : 0, "slide", reduced);
+  }, [at, goal, reduced]);
   const mounted = useRef(false);
   useEffect(() => {
     if (mounted.current) settle();
@@ -102,6 +113,7 @@ export function Switch({
       const next = (event.canceled ? from.value : finger.value + (speed * GLIDE) / travel) >= 0.5;
       at.value = finger.value + lag.value;
       dragging.value = false;
+      goal.value = next ? 1 : 0;
       at.value = springTo(next ? 1 : 0, "slide", reduced, Math.max(-8, Math.min(8, speed / travel)));
       scheduleOnRN(commit, next);
     },
@@ -111,15 +123,13 @@ export function Switch({
   const track = useAnimatedStyle(() => ({ backgroundColor: interpolateColor(lit.value, [0, 1], [paint.off, paint.on]) }));
   const moving = useAnimatedStyle(() => {
     const shown = Math.max(-limit, Math.min(1 + limit, place.value));
-    return {
-      transform: [
-        { translateX: SWITCH_GAP + (sign === 1 ? shown : 1 - shown) * travel },
-        { scaleX: 1 + held.value * HELD.x },
-        { scaleY: 1 + held.value * HELD.y },
-      ],
-    };
+    const at = { translateX: SWITCH_GAP + (sign === 1 ? shown : 1 - shown) * travel };
+    // The lens grows by its own amounts, so the box that carries it only moves.
+    return { transform: lensed ? [at] : [at, { scaleX: 1 + held.value * HELD.x }, { scaleY: 1 + held.value * HELD.y }] };
   });
   const lifted = useAnimatedStyle(() => ({ opacity: Math.min(1, Math.max(0, held.value)) }));
+  /** The white knob gives way to the lens, and comes back as it is let go. */
+  const flat = useAnimatedStyle(() => ({ opacity: lensed ? 1 - Math.min(1, Math.max(0, held.value)) : 1 }));
   const round: ViewStyle = { width: knob, height: knob, borderRadius: knob / 2 };
 
   return (
@@ -150,9 +160,16 @@ export function Switch({
             track,
           ]}
         >
-          <Animated.View style={[styles.knob, round, { top: SWITCH_GAP, backgroundColor: paint.knob, boxShadow: paint.rest }, moving]}>
-            <Animated.View style={[StyleSheet.absoluteFill, round, { boxShadow: paint.lifted }, lifted]} />
-          </Animated.View>
+          {lensed ? (
+            <Animated.View style={[styles.knob, round, { top: SWITCH_GAP }, moving]}>
+              <Animated.View style={[StyleSheet.absoluteFill, round, { backgroundColor: paint.knob, boxShadow: paint.rest }, flat]} />
+              <GlassDrop lift={held} radius={knob / 2} width={knob} height={knob} growth={switchLens(geometry)} />
+            </Animated.View>
+          ) : (
+            <Animated.View style={[styles.knob, round, { top: SWITCH_GAP, backgroundColor: paint.knob, boxShadow: paint.rest }, moving]}>
+              <Animated.View style={[StyleSheet.absoluteFill, round, { boxShadow: paint.lifted }, lifted]} />
+            </Animated.View>
+          )}
         </Animated.View>
       </Pressable>
     </GestureDetector>

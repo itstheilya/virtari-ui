@@ -1,8 +1,8 @@
 import { createContext, useContext, useMemo, type ReactNode, type Ref } from "react";
 import { StyleSheet, View, type ViewProps, type ViewStyle } from "react-native";
-import { createTheme, mergeColors, type SurfaceRole } from "../tokens";
+import { createTheme, mergeColors, type SurfaceRole, type Theme } from "../tokens";
 import type { ViewRef } from "../utils";
-import { EnvironmentContext, useEnvironment } from "./theme";
+import { EnvironmentContext, useEnvironment, type Environment } from "./theme";
 
 /** Glass is never blurred inside glass. */
 const InsideGlassContext = createContext(false);
@@ -24,6 +24,21 @@ export const cornerStyle = (radius: NonNullable<SurfaceProps["radius"]>): ViewSt
   ? { borderRadius: radius }
   : { borderTopStartRadius: radius[0], borderTopEndRadius: radius[1], borderBottomEndRadius: radius[2], borderBottomStartRadius: radius[3] };
 
+/** Muted ink on liquid glass: near enough to the text color to keep 4.5:1 over any backdrop. The glass modes' contrast tests hold it. */
+export const GLASS_MUTED_INK = 0.88;
+const HEX = /^#[\da-f]{6}$/i;
+
+/** On liquid glass every muted role moves close to the text color. Hierarchy there comes from size and weight. */
+function useInk(environment: Environment, on: boolean): Environment {
+  return useMemo(() => {
+    if (!on) return environment;
+    const { text } = environment.theme.color;
+    const muted = HEX.test(text) ? `${text}${Math.round(GLASS_MUTED_INK * 255).toString(16)}` : text;
+    const options = { ...environment.options, colors: mergeColors(environment.options.colors, { textMuted: muted, textSubtle: muted, textPlaceholder: muted, iconMuted: muted, iconSubtle: muted }) };
+    return { ...environment, options, theme: createTheme(options) };
+  }, [environment, on]);
+}
+
 /** A panel, bar or overlay that follows the theme's surface style. */
 export function Surface({ role = "surface", radius = 0, flat = false, interactive, style, children, ref, ...props }: SurfaceProps) {
   const environment = useEnvironment();
@@ -37,13 +52,7 @@ export function Surface({ role = "surface", radius = 0, flat = false, interactiv
   const shadow = [glass || material.kind === "solid" ? material.rim : null, flat ? null : material.shadow].filter(Boolean).join(", ");
   const corners = cornerStyle(radius);
 
-  // Only primary ink keeps 4.5:1 on liquid glass. Hierarchy there comes from size and weight.
-  const inked = useMemo(() => {
-    if (!glass || material.kind !== "liquid") return environment;
-    const { text } = theme.color;
-    const options = { ...environment.options, colors: mergeColors(environment.options.colors, { textMuted: text, textSubtle: text, textPlaceholder: text, iconMuted: text, iconSubtle: text }) };
-    return { ...environment, options, theme: createTheme(options) };
-  }, [environment, glass, material.kind, theme.color]);
+  const inked = useInk(environment, glass && material.kind === "liquid");
 
   return (
     <View
@@ -60,6 +69,7 @@ export function Surface({ role = "surface", radius = 0, flat = false, interactiv
       {glass && material.kind !== "solid" ? (
         <Glass
           kind={material.kind}
+          piece={role === "surface" ? "card" : role === "navigation" ? "control" : "pane"}
           dark={theme.isDark}
           radius={typeof radius === "number" ? radius : Math.max(...radius)}
           tint={material.fill}
@@ -72,4 +82,47 @@ export function Surface({ role = "surface", radius = 0, flat = false, interactiv
       </EnvironmentContext.Provider>
     </View>
   );
+}
+
+/** Whether this control is drawn as glass: the mode has glass controls, and it does not already lie on glass. */
+export function useControlGlass() {
+  const { options, theme } = useEnvironment();
+  const nested = useContext(InsideGlassContext);
+  const mode = options.surfaceStyle;
+  return !nested && Boolean(mode?.glassControls && mode.material) && theme.surface.navigation.kind !== "solid";
+}
+
+export interface ControlGlassProps {
+  radius: number;
+  /** Translucent color of a state, laid into the glass. */
+  dye?: string;
+  interactive?: boolean;
+}
+
+/**
+ * The glass under a control. Make it the first child, and leave the control's own background transparent
+ * while `useControlGlass()` is true. Draws nothing otherwise. What is written on it takes its colors from `useGlassTheme`
+ * or lies inside `GlassInk`.
+ */
+export function ControlGlass({ radius, dye, interactive = false }: ControlGlassProps) {
+  const { options, theme } = useEnvironment();
+  const glass = useControlGlass();
+  const Glass = options.surfaceStyle?.material;
+  const { kind, fill } = theme.surface.navigation;
+  if (!glass || !Glass || kind === "solid") return null;
+  return <Glass kind={kind} piece="control" dark={theme.isDark} radius={radius} tint={fill} dye={dye} interactive={interactive} style={[StyleSheet.absoluteFill, { borderRadius: radius, overflow: "hidden" }]} />;
+}
+
+/** The mode's lens for a travelling selection, or null. Works on glass too: a lens lies above its track. */
+export function useGlassLens() {
+  const { options, theme } = useEnvironment();
+  return theme.surface.navigation.kind === "solid" ? null : options.surfaceStyle?.lens ?? null;
+}
+
+/** The theme for what is written on a control: with `on`, muted inks and icons are readable on glass. */
+export const useGlassTheme = (on: boolean): Theme => useInk(useEnvironment(), on).theme;
+
+/** The same for children that read the theme themselves. */
+export function GlassInk({ on, children }: { on: boolean; children?: ReactNode }) {
+  return <EnvironmentContext.Provider value={useInk(useEnvironment(), on)}>{children}</EnvironmentContext.Provider>;
 }
