@@ -39,11 +39,6 @@ const SymbolPaths = () => (
   </>
 );
 
-/** The symbol in two parts, for places that move them apart. Always decorative: the name stands beside it. */
-export function LogoMark({ className }: { className?: string }) {
-  return <svg className={className} viewBox={MARK_VIEWBOX} fill="none" aria-hidden="true" focusable="false"><SymbolPaths /></svg>;
-}
-
 // Wordmark paths — `Virtari` letterforms, positioned to the right of the symbol.
 const WordmarkPaths = () => (
   <>

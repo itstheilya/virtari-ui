@@ -5,5 +5,6 @@
     <radialGradient id="c" cx=".95" cy="1.05" r=".7"><stop stop-color="#2b0573"/><stop offset="1" stop-color="#2b0573" stop-opacity="0"/></radialGradient>
   </defs>
   <g><rect width="64" height="64" rx="15" fill="url(#a)"/><rect width="64" height="64" rx="15" fill="url(#c)"/><rect width="64" height="64" rx="15" fill="url(#b)"/></g>
-  <g transform="translate(11.60 14.35) scale(0.3471)"><path fill="#fff" d="M120.141 0H82.4184L37.0549 103.759H61.3065C69.5187 103.759 76.9803 98.7214 80.4169 90.8613L120.141 0Z"/><path fill="#b6f24e" d="M0 17.3174L36.288 17.3898L48.6791 44.854C50.5816 49.3029 50.4964 54.4126 48.4481 58.7861L32.9888 92.1627L0 17.3174Z"/></g>
+  <g transform="translate(7.11 6.96) scale(0.7778)"><path fill="none" d="M13.5 14.5C16.5 34 22.5 51 32 51C39.5 51 44 43.5 47 34.5" stroke="#fff" stroke-width="16.5" stroke-linecap="round"/>
+  <circle cx="50.5" cy="13.5" r="8.2" fill="#b6f24e"/></g>
 </svg>

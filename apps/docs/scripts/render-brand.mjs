@@ -1,16 +1,17 @@
-/* Draws every icon file and the share picture from the one Virtari mark, so they cannot drift apart.
+/* Draws every icon file and the share picture from the one mark of this site, so they cannot drift apart.
    Run from the repository root with Playwright available: node apps/docs/scripts/render-brand.mjs */
 import { readFile, writeFile } from "node:fs/promises";
 import { createRequire } from "node:module";
 
 const { chromium } = createRequire(import.meta.url)("playwright");
 const out = new URL("../public/", import.meta.url);
-const [stem, leaf] = [...(await readFile(new URL("brand/virtari-mark.svg", out), "utf8")).matchAll(/ d="([^"]+)"/g)].map(match => match[1]);
+const drawing = await readFile(new URL("brand/design-system-mark.svg", out), "utf8");
+/* On the violet tile the V is white; the drop keeps its color. */
+const shapes = drawing.replace(/<\/?svg[^>]*>/g, "").replace("#8b5cff", "#fff").trim();
 
-/* A tile of the brand violet with light from the upper left. The lime leaf sets the design system apart from the
-   Virtari app, which wears the plain mark. `corner` 0 is for systems that cut the shape themselves. */
+/* A tile of the brand violet with light from the upper left. `corner` 0 is for systems that cut the shape themselves. */
 function icon({ corner = 15, mark = 38 } = {}) {
-  const scale = mark / 121, x = (64 - mark) / 2 + .6, y = (64 - 104 * scale) / 2 + .4;
+  const scale = mark / 54, x = 32 - 32 * scale, y = 32 - 32.2 * scale;
   return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
   <defs>
     <linearGradient id="a" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#8b47ff"/><stop offset="1" stop-color="#5a12cf"/></linearGradient>
@@ -18,7 +19,7 @@ function icon({ corner = 15, mark = 38 } = {}) {
     <radialGradient id="c" cx=".95" cy="1.05" r=".7"><stop stop-color="#2b0573"/><stop offset="1" stop-color="#2b0573" stop-opacity="0"/></radialGradient>
   </defs>
   <g><rect width="64" height="64" rx="${corner}" fill="url(#a)"/><rect width="64" height="64" rx="${corner}" fill="url(#c)"/><rect width="64" height="64" rx="${corner}" fill="url(#b)"/></g>
-  <g transform="translate(${x.toFixed(2)} ${y.toFixed(2)}) scale(${scale.toFixed(4)})"><path fill="#fff" d="${stem}"/><path fill="#b6f24e" d="${leaf}"/></g>
+  <g transform="translate(${x.toFixed(2)} ${y.toFixed(2)}) scale(${scale.toFixed(4)})">${shapes}</g>
 </svg>
 `;
 }

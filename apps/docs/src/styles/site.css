@@ -24,22 +24,25 @@
 .brand-mark { block-size: 24px; inline-size: auto; overflow: visible; }
 .brand-name b { font-weight: 650; }
 .brand-name span { color: var(--vds-color-text-muted); font-weight: 500; }
-.brand[data-size="lg"] { gap: 14px; font-size: 22px; }
+.brand[data-size="lg"] { gap: 12px; font-size: clamp(17px, 5.4vw, 22px); }
 .brand[data-size="lg"] .brand-mark { block-size: 34px; }
-.brand-mark path { transform-box: view-box; transform-origin: 40% 100%; }
-/* The small leaf carries the brand color: that is what tells the design system from the app. */
-.brand-mark path + path { fill: var(--vds-color-primary-solid); }
-[data-theme="dark"] .brand-mark path + path { fill: var(--vds-color-accent-9); }
-/* The two leaves fall into place once, and part and spring together again when the name is pointed at. */
+.brand-stem { stroke: var(--vds-color-primary-solid); stroke-width: 16.5; stroke-linecap: round; }
+.brand-drop { fill: var(--vds-color-accent-9); }
+/* The V is poured once, and the drop leaps off its end. Pointed at, the drop dips back in and leaps again. The goo
+   that joins the two is on only while they move. */
 @media (prefers-reduced-motion: no-preference) {
-  .site-logo .brand-mark path { animation: leaf-in var(--vds-spring-settle-duration) var(--vds-spring-settle) both; --leaf: 18% -70%; --lean: 14deg; }
-  .site-logo .brand-mark path + path { --leaf: -26% -50%; --lean: -26deg; animation-delay: 90ms; }
-  .site-logo:is(:hover, :focus-visible) .brand-mark path { animation: leaf-part var(--vds-spring-gel-duration) var(--vds-spring-gel) both; --leaf: 5% -3%; --lean: 5deg; }
-  .site-logo:is(:hover, :focus-visible) .brand-mark path + path { --leaf: -10% -7%; --lean: -14deg; animation-delay: 0ms; }
+  .site-logo .brand-stem { stroke-dasharray: 1 2; animation: stem-pour .55s var(--vds-ease-out) both; }
+  .site-logo .brand-drop { animation: drop-leap var(--vds-spring-gel-duration) var(--vds-spring-gel) .42s both; }
+  .site-logo .brand-mark g { animation: drop-goo 1.3s both; }
+  .site-logo:is(:hover, :focus-visible) .brand-drop { animation: drop-dip var(--vds-spring-gel-duration) var(--vds-spring-gel) both; }
+  .site-logo:is(:hover, :focus-visible) .brand-mark g { animation-name: drop-goo-again; }
 }
-[data-motion="none"] .site-logo .brand-mark path { animation: none; }
-@keyframes leaf-in { from { translate: var(--leaf); rotate: var(--lean); opacity: 0; } }
-@keyframes leaf-part { from { translate: var(--leaf); rotate: var(--lean); } }
+[data-motion="none"] .site-logo .brand-mark :is(g, path, circle) { animation: none; }
+@keyframes stem-pour { from { stroke-dashoffset: .999; } to { stroke-dashoffset: 0; } }
+@keyframes drop-leap { 0% { translate: -3.5px 21px; opacity: 0; } 1% { opacity: 1; } }
+@keyframes drop-dip { from { translate: -2px 14px; } }
+@keyframes drop-goo { from, 99% { filter: var(--goo); } to { filter: none; } }
+@keyframes drop-goo-again { from, 99% { filter: var(--goo); } to { filter: none; } }
 .site-header nav { display: flex; gap: 28px; }
 /* A link is as high as the bar, so the line of the current one lies on the bar's own line and is one with it. */
 .site-header nav a { position: relative; display: inline-flex; align-items: center; color: var(--vds-color-text-muted); font-size: var(--site-label); font-weight: 500; text-decoration: none; border-radius: 4px; transition: color var(--vds-transition-fast); }
@@ -281,6 +284,7 @@
 .site-footer ul { list-style: none; margin: 0; padding: 0; }
 .site-footer nav a { display: inline-block; padding-block: 6px; color: var(--vds-color-text-muted); font-size: 15px; text-decoration: none; }
 .site-footer p a { color: var(--vds-color-text); }
+.site-footer .footer-maker { grid-column: 1 / -1; margin: 0; padding-block-start: 24px; border-block-start: 1px solid var(--vds-color-border-muted); font-size: var(--site-lead); text-align: center; }
 .site-footer nav a:hover { color: var(--vds-color-text); text-decoration: underline; }
 /* On the landing the footer is the last panel in the room. */
 .docs-app[data-page="home"] .site-footer { border: 0; padding: 0 var(--site-gutter) clamp(16px, 3vw, 40px); }

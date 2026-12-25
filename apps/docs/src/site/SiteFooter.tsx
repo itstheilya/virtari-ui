@@ -1,4 +1,5 @@
 import { SiteLogo } from "../components/branding/SiteLogo";
+import { MAKER_URL } from "./maker";
 import { useSite } from "./useSite";
 import licenseUrl from "../../../../LICENSE?url";
 import noticesUrl from "../../../../THIRD_PARTY_NOTICES.md?url";
@@ -15,6 +16,7 @@ export function SiteFooter() {
       <div className="site-wrap">
         <div className="footer-brand"><SiteLogo size="lg" /><p><a href={licenseUrl}>{say("Open source under the MIT license", "متن‌باز با مجوز MIT")}</a>. <a href="https://github.com/itstheilya/virtari-ui">GitHub</a></p><p>{say("Icons: Tabler Icons (MIT).", "آیکون‌ها: Tabler Icons با مجوز MIT.")} <a href={noticesUrl}>{say("Third-party licenses", "مجوزهای دیگران")}</a></p></div>
         {columns.map(([title, links]) => <nav key={title} aria-label={title}><h2>{title}</h2><ul>{links.map(([page, name]) => <li key={page}><a href={href(page)}>{name}</a></li>)}</ul></nav>)}
+        <p className="footer-maker">{say("Designed and built by", "طراحی و ساخت از")} <a href={MAKER_URL} rel="author">{say("Ilya", "ایلیا")}</a></p>
       </div>
     </footer>
   );
