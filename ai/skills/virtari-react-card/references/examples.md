@@ -4,9 +4,10 @@
 
 All documentation sections importing this package (some demonstrate another package):
 
-- `branding/1` — {label("One identity, every surface", "یک هویت روی همهٔ سطوح")}; source `apps/docs/src/pages/BrandingPage.tsx` lines 21–35.
-- `branding/2` — {label("Loading with continuity", "لودینگ با هویت مشترک")}; source `apps/docs/src/pages/BrandingPage.tsx` lines 36–43.
-- `branding/3` — {label("App icons", "آیکون‌های برنامه")}; source `apps/docs/src/pages/BrandingPage.tsx` lines 44–52.
+- `branding/1` — Virtari Design System; source `apps/docs/src/pages/BrandingPage.tsx` lines 23–37.
+- `branding/2` — {label("One identity, every surface", "یک هویت روی همهٔ سطوح")}; source `apps/docs/src/pages/BrandingPage.tsx` lines 38–52.
+- `branding/3` — {label("Loading with continuity", "لودینگ با هویت مشترک")}; source `apps/docs/src/pages/BrandingPage.tsx` lines 53–60.
+- `branding/4` — {label("App icons", "آیکون‌های برنامه")}; source `apps/docs/src/pages/BrandingPage.tsx` lines 61–69.
 - `card/1` — Structured Form; source `apps/docs/src/pages/CardPage.tsx` lines 48–74.
 - `card/2` — Variants; source `apps/docs/src/pages/CardPage.tsx` lines 76–140.
 - `card/3` — Adaptive Sizes; source `apps/docs/src/pages/CardPage.tsx` lines 142–183.

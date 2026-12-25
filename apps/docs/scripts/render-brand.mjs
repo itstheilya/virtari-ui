@@ -1,17 +1,15 @@
-/* Draws every icon file and the share picture from the one mark of this site, so they cannot drift apart.
+/* Draws every icon file and the share picture from the one Virtari mark, so they cannot drift apart.
    Run from the repository root with Playwright available: node apps/docs/scripts/render-brand.mjs */
 import { readFile, writeFile } from "node:fs/promises";
 import { createRequire } from "node:module";
 
 const { chromium } = createRequire(import.meta.url)("playwright");
 const out = new URL("../public/", import.meta.url);
-const drawing = await readFile(new URL("brand/design-system-mark.svg", out), "utf8");
-/* On the violet tile the V is white; the drop keeps its color. */
-const shapes = drawing.replace(/<\/?svg[^>]*>/g, "").replace("#8b5cff", "#fff").trim();
+const [stem, leaf] = [...(await readFile(new URL("brand/virtari-mark.svg", out), "utf8")).matchAll(/ d="([^"]+)"/g)].map(match => match[1]);
 
 /* A tile of the brand violet with light from the upper left. `corner` 0 is for systems that cut the shape themselves. */
 function icon({ corner = 15, mark = 38 } = {}) {
-  const scale = mark / 54, x = 32 - 32 * scale, y = 32 - 32.2 * scale;
+  const scale = mark / 121, x = (64 - mark) / 2 + .6, y = (64 - 104 * scale) / 2 + .4;
   return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
   <defs>
     <linearGradient id="a" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#8b47ff"/><stop offset="1" stop-color="#5a12cf"/></linearGradient>
@@ -19,7 +17,7 @@ function icon({ corner = 15, mark = 38 } = {}) {
     <radialGradient id="c" cx=".95" cy="1.05" r=".7"><stop stop-color="#2b0573"/><stop offset="1" stop-color="#2b0573" stop-opacity="0"/></radialGradient>
   </defs>
   <g><rect width="64" height="64" rx="${corner}" fill="url(#a)"/><rect width="64" height="64" rx="${corner}" fill="url(#c)"/><rect width="64" height="64" rx="${corner}" fill="url(#b)"/></g>
-  <g transform="translate(${x.toFixed(2)} ${y.toFixed(2)}) scale(${scale.toFixed(4)})">${shapes}</g>
+  <g transform="translate(${x.toFixed(2)} ${y.toFixed(2)}) scale(${scale.toFixed(4)})"><path fill="#fff" d="${stem}"/><path fill="#fff" d="${leaf}"/></g>
 </svg>
 `;
 }
@@ -66,12 +64,13 @@ await writeFile(new URL("favicon.ico", out), Buffer.concat([head, ...pictures.ma
 
 const font = createRequire(new URL("../package.json", import.meta.url)).resolve("@fontsource-variable/geist/files/geist-latin-wght-normal.woff2");
 const geist = (await readFile(font)).toString("base64");
+const name = await readFile(new URL("brand/design-system-en-light.svg", out), "utf8");
 const grain = (await readFile(new URL("../src/assets/mesh/grain.png", import.meta.url))).toString("base64");
 await draw("share.jpg", `<style>
   @font-face { font-family: Geist; font-weight: 100 900; src: url(data:font/woff2;base64,${geist}); }
   body { position: relative; display: grid; align-content: space-between; box-sizing: border-box; height: 630px; padding: 72px 80px; font-family: Geist; color: #f3f0fa; background:
     radial-gradient(ellipse 720px 520px at 88% 104%, #7722f2, transparent 72%), radial-gradient(ellipse 520px 360px at 104% 20%, #3c0f8a, transparent 72%), radial-gradient(ellipse 420px 300px at 48% 112%, #a2eb3c55, transparent 72%), #0e0d13; }
   body::after { content: ""; position: absolute; inset: 0; background: url(data:image/png;base64,${grain}) 0 0 / 192px; opacity: .6; mix-blend-mode: soft-light; }
-  svg { width: 120px; height: 120px; } h1 { margin: 0; font-size: 116px; font-weight: 600; line-height: 1; letter-spacing: -.045em; } p { margin: 28px 0 0; font-size: 34px; color: #c3bdd2; letter-spacing: -.01em; }
-</style>${icon()}<div><h1>Virtari<br>Design System</h1><p>React and React Native, in five surface modes.</p></div>`, 1200, 630, false);
+  svg { width: auto; height: 250px; margin-top: 70px; overflow: visible; } p { margin: 28px 0 0; font-size: 36px; color: #c3bdd2; letter-spacing: -.01em; }
+</style>${name}<div><p>React and React Native, in five surface modes.</p></div>`, 1200, 630, false);
 await browser.close();
