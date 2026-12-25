@@ -1,6 +1,6 @@
 import { Platform, View } from "react-native";
 import IconCheck from "@tabler/icons-react-native/IconCheck";
-import { BaseText, ContentStyleContext, useTheme } from "@virtari-packages/native-core";
+import { BaseText, ContentStyleContext, useItemCorner, useTheme } from "@virtari-packages/native-core";
 import { Icon, type IconComponent } from "@virtari-packages/native-icons";
 import { Pressable } from "@virtari-packages/native-primitives";
 import { TOOLBAR } from "./EditorToolbar.tokens";
@@ -21,6 +21,9 @@ export function ToolbarChoicePanel({ label, options, onSelect, layout = "grid" }
   const theme = useTheme();
   const list = layout === "list";
   const grid = layout === "grid";
+  const row = useItemCorner(theme.space[2], theme.radius.navItem);
+  // Tiles have a margin under them, so the corner of the bar is this far from them.
+  const tile = Math.min(theme.radius.navItem, useItemCorner(theme.space[3], theme.radius.navItem));
   return (
     <View role="group" aria-label={label} accessibilityLabel={label} style={list ? { gap: theme.space[0.5] } : { flexDirection: "row", flexWrap: "wrap", columnGap: theme.space[1], rowGap: grid ? 0 : theme.space[1] }}>
       {options.map(({ key, label: name, description, icon, selected, disabled }) => {
@@ -39,7 +42,7 @@ export function ToolbarChoicePanel({ label, options, onSelect, layout = "grid" }
             onPress={() => onSelect(key)}
             scale={list ? "wide" : "control"}
             light={ink}
-            radius={theme.radius.navItem}
+            radius={list ? row : grid ? tile : theme.radius.navItem}
             ringInset
             style={({ pressed, hovered }) => [
               {

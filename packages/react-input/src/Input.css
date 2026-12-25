@@ -592,7 +592,7 @@
 
   .vds-password-strength[data-has-requirements] {
     padding: var(--vds-space-3);
-    border-radius: var(--vds-radius-card, var(--vds-radius-element));
+    border-radius: min(var(--vds-radius-card, var(--vds-radius-element)), var(--vds-radius-fit, 9999px));
     background: color-mix(in oklch, var(--vds-color-surface-raised) var(--vds-control-fill, 100%), transparent);
     box-shadow: var(--vds-control-rim, 0 0 0 0 transparent);
   }

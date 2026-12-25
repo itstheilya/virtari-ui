@@ -2,7 +2,7 @@ import { useState, type ReactNode } from "react";
 import { ScrollView, StyleSheet, View } from "react-native";
 import Animated, { useAnimatedStyle } from "react-native-reanimated";
 import IconCheck from "@tabler/icons-react-native/IconCheck";
-import { Surface, useTheme } from "@virtari-packages/native-core";
+import { Surface, innerRadius, useTheme } from "@virtari-packages/native-core";
 import { Icon, type IconComponent } from "@virtari-packages/native-icons";
 import { Overlay, Pressable, useAnchor, usePresence, type AnchorAlign, type AnchorBox } from "@virtari-packages/native-primitives";
 import { Text } from "@virtari-packages/native-text";
@@ -64,7 +64,7 @@ export function Popup({ label, items, align = "start", point, open: given, onOpe
                     accessibilityLabel={item.state ? `${item.label}, ${item.state}` : item.label}
                     disabled={item.disabled}
                     onPress={() => { if (!item.stay) setOpen(false); item.onPress(); }}
-                    radius={theme.radius.navItem}
+                    radius={innerRadius(theme.radius.selectContent, theme.space[1])}
                     ringInset
                     style={({ pressed, hovered }) => [
                       styles.item,

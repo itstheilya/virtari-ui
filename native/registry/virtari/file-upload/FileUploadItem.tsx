@@ -10,7 +10,7 @@ import IconPhoto from "@tabler/icons-react-native/IconPhoto";
 import IconRefresh from "@tabler/icons-react-native/IconRefresh";
 import IconVideo from "@tabler/icons-react-native/IconVideo";
 import IconX from "@tabler/icons-react-native/IconX";
-import { BaseText, ContentStyleContext, Surface, controlText, useReducedMotion, useTheme } from "../../lib/core";
+import { BaseText, ContentStyleContext, Surface, controlText, useReducedMotion, useTheme, useCorner } from "../../lib/core";
 import { Icon } from "../icons";
 import { Pressable, type PressableProps } from "../../lib/primitives";
 import { composeHandlers, fadeTo, springTo, useEvent, type ViewRef } from "../../lib/utils";
@@ -63,6 +63,7 @@ export function FileUploadItemRoot({ file, progress, status: ownStatus, error, o
     shown.value = fadeTo(0, LEAVE / 2);
     open.value = fadeTo(0, LEAVE, "fluid", false, () => { "worklet"; scheduleOnRN(gone); });
   };
+  const radius = useCorner(theme.radius.card);
   const closing = useAnimatedStyle(() => ({
     opacity: shown.value,
     ...(open.value < 1 ? { height: (height.value + gap) * open.value } : null),
@@ -74,7 +75,7 @@ export function FileUploadItemRoot({ file, progress, status: ownStatus, error, o
         <Surface
           {...props}
           ref={ref}
-          radius={theme.radius.card}
+          radius={radius}
           onLayout={composeHandlers(onLayout, (event: LayoutChangeEvent) => { if (!leaving) height.value = event.nativeEvent.layout.height; })}
           style={[{ marginBottom: gap, padding: theme.space[2], gap: theme.space[2] }, style]}
         >

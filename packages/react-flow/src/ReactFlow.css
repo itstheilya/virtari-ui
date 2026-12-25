@@ -62,7 +62,7 @@
   .vds-flow .react-flow__controls {
     overflow: hidden;
     border: 1px solid var(--flow-border);
-    border-radius: var(--flow-controls-radius);
+    border-radius: min(var(--flow-controls-radius), var(--vds-radius-fit));
     background: color-mix(in oklab, color-mix(in oklab, var(--vds-color-surface) 90%, transparent) var(--vds-control-fill, 100%), transparent);
     box-shadow: var(--vds-control-rim, 0 0 0 0 transparent), var(--flow-shadow);
     backdrop-filter: blur(18px);
@@ -87,7 +87,7 @@
 
   .vds-flow .react-flow__minimap {
     border: 1px solid var(--flow-border);
-    border-radius: var(--flow-panel-radius);
+    border-radius: min(var(--flow-panel-radius), var(--vds-radius-fit));
     background: color-mix(in oklab, color-mix(in oklab, var(--vds-color-surface) 90%, transparent) var(--vds-control-fill, 100%), transparent);
     box-shadow: var(--vds-control-rim, 0 0 0 0 transparent), var(--flow-shadow);
     overflow: hidden;
@@ -96,6 +96,7 @@
 
   .vds-flow .react-flow__panel {
     margin: var(--vds-space-4);
+    --vds-radius-fit: max(var(--vds-radius-xs, 0px), var(--flow-radius) - var(--vds-space-4));
   }
 
   /* xyflow bakes its own 15px margin into the centring transform
@@ -146,6 +147,10 @@
       border-color var(--vds-duration-fast, 100ms) var(--vds-ease-out, ease-out),
       box-shadow var(--vds-duration-fast, 100ms) var(--vds-ease-out, ease-out),
       transform var(--vds-spring-quick-duration, 190ms) var(--vds-spring-quick, ease-out);
+  }
+
+  :where(.vds-flow-node) > * {
+    --vds-radius-fit: max(var(--vds-radius-xs, 0px), var(--flow-radius) - var(--_flow-node-border-width) - var(--vds-space-4));
   }
 
   .vds-flow-node[data-tone="primary"] {
@@ -262,7 +267,7 @@
     min-inline-size: 0;
     padding: var(--vds-space-2-5);
     border: 1px solid color-mix(in oklab, var(--flow-border) 86%, transparent);
-    border-radius: var(--vds-radius-card, var(--vds-radius-element));
+    border-radius: min(var(--vds-radius-card, var(--vds-radius-element)), var(--vds-radius-fit, 9999px));
     background: color-mix(in oklab, var(--_flow-tone-bg, var(--vds-color-bg-subtle)) 42%, transparent);
   }
 

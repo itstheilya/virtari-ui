@@ -65,7 +65,7 @@
     --stepper-card-bg: var(--vds-surface-bg, var(--vds-color-surface, #fff));
     --stepper-card-bg-hover: color-mix(in oklch, var(--vds-color-surface-hover, #f3f4f6) var(--vds-control-fill, 100%), transparent);
     --stepper-card-border: var(--vds-color-border-muted, #e5e7eb);
-    --stepper-card-radius: var(--vds-radius-card, 0.75rem);
+    --stepper-card-radius: min(var(--vds-radius-card, 0.75rem), var(--vds-radius-fit, 9999px));
     --stepper-card-shadow: var(--vds-surface-shadow, var(--vds-shadow-xs, 0 1px 2px rgb(0 0 0 / 0.05)));
 
     /* Text */

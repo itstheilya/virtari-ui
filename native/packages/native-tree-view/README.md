@@ -27,7 +27,9 @@ From the example page (`Pick one`):
 
 ```tsx
 <Surface radius={theme.radius.card} style={panel}>
-  <TreeView accessibilityLabel="Files" selectionMode="single" defaultExpandedIds={["src", "components"]} selectedIds={picked} onSelectionChange={setPicked}><Files /></TreeView>
+  <CornerInside outer={theme.radius.card} gap={theme.space[2]}>
+    <TreeView accessibilityLabel="Files" selectionMode="single" defaultExpandedIds={["src", "components"]} selectedIds={picked} onSelectionChange={setPicked}><Files /></TreeView>
+  </CornerInside>
 </Surface>
 <Text size="2" tone="muted">{`Selected: ${picked[0] ?? "nothing"}`}</Text>
 ```

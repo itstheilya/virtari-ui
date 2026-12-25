@@ -157,14 +157,6 @@
   /* ─────────────────────────────────────────────
    * 6. Submenu tokens
    * ───────────────────────────────────────────── */
-  /* Radius nesting, for the record: the popover panel is 12px-round with a
-   * 1px border and 8px of padding, so the concentric target for an item is
-   * 12 − 1 − 8 = 3px against the 6px an item actually draws. Deliberately not
-   * reconciled. Nav's padded-panel style floats items *inside* the frame,
-   * and only the first and last item are corner-adjacent at all; flattening
-   * every item to 3px to serve those two would be a redesign, and reaching
-   * the element that draws the corner (panel > ul > li > link) would take
-   * three chained `data-radius-host`s. */
   .vds-nav__submenu {
     --submenu-background: var(--vds-overlay-bg, var(--vds-color-surface, #ffffff));
     --submenu-border-color: var(--vds-overlay-border, var(--vds-color-border-muted, #e5e7eb));

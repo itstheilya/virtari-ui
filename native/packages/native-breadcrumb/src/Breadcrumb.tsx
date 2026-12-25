@@ -5,7 +5,7 @@ import IconArrowRight from "@tabler/icons-react-native/IconArrowRight";
 import IconChevronRight from "@tabler/icons-react-native/IconChevronRight";
 import IconDots from "@tabler/icons-react-native/IconDots";
 import IconHome from "@tabler/icons-react-native/IconHome";
-import { BaseText, ContentStyleContext, Surface, controlText, readableText, useDirection, useReducedMotion, useTheme, type Theme } from "@virtari-packages/native-core";
+import { BaseText, ContentStyleContext, Surface, controlText, innerRadius, readableText, useDirection, useReducedMotion, useTheme, type Theme } from "@virtari-packages/native-core";
 import { Icon, type IconComponent } from "@virtari-packages/native-icons";
 import { Overlay, Pressable, useAnchor, usePresence, type PressableProps } from "@virtari-packages/native-primitives";
 import { composeHandlers, fadeTo, type ViewRef } from "@virtari-packages/native-utils";
@@ -280,7 +280,7 @@ export function BreadcrumbEllipsis({ items, label = "Show hidden navigation" }: 
                     key={index}
                     accessibilityRole="menuitem"
                     disabled={!item.href && !item.onPress}
-                    radius={theme.radius.navItem}
+                    radius={innerRadius(theme.radius.surface, theme.space[1.5])}
                     ringInset
                     onPress={go(item)}
                     style={(state) => ({

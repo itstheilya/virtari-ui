@@ -1,6 +1,6 @@
 import { useCallback, useMemo, useState, type ReactNode, type Ref } from "react";
 import { FlatList, StyleSheet, View, type ListRenderItemInfo, type StyleProp, type ViewStyle } from "react-native";
-import { Surface, useTheme } from "@virtari-packages/native-core";
+import { Surface, useTheme, useCorner } from "@virtari-packages/native-core";
 import { Sideways } from "@virtari-packages/native-table";
 import type { ViewRef } from "@virtari-packages/native-utils";
 import { useDataTableContext } from "./context";
@@ -78,7 +78,7 @@ export function DataTableTable<TData>({ accessibilityLabel, emptyMessage, testID
   const flat = StyleSheet.flatten(style) as ViewStyle | undefined;
   const sized = flat && (flat.height !== undefined || flat.flex !== undefined || flat.flexGrow !== undefined || flat.maxHeight !== undefined);
   const bounded = virtual || !!sized;
-  const radius = theme.radius.dataTable;
+  const radius = useCorner(theme.radius.dataTable);
   return (
     <Surface ref={ref} testID={testID} radius={radius} style={[virtual && !sized ? { height: VIRTUAL_HEIGHT } : null, style]}>
       <View style={[styles.clip, { borderRadius: radius }, bounded ? styles.fill : null]} onLayout={(event) => setHeight(event.nativeEvent.layout.height)}>

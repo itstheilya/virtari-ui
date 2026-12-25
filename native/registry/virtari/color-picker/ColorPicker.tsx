@@ -1,6 +1,6 @@
 import { useMemo, useRef, useState, type Ref } from "react";
 import { View, type StyleProp, type ViewProps, type ViewStyle } from "react-native";
-import { Surface, useFieldControl, useTheme, type FieldControlProps } from "../../lib/core";
+import { Surface, useFieldControl, useTheme, useCorner, CornerInside, type FieldControlProps } from "../../lib/core";
 import { useControllableState, type ViewRef } from "../../lib/utils";
 import { GradientEditor } from "./GradientEditor";
 import { Segments } from "./Segments";
@@ -128,6 +128,7 @@ export function ColorPicker({
       ) : null}
     </>
   );
+  const radius = useCorner(theme.radius.colorPicker);
   const shared = {
     ...props,
     ref,
@@ -142,5 +143,5 @@ export function ColorPicker({
   };
   return appearance === "flat"
     ? <View role="group" {...shared}>{body}</View>
-    : <Surface role={appearance === "floating" ? "overlay" : "surface"} radius={theme.radius.colorPicker} {...shared}>{body}</Surface>;
+    : <Surface role={appearance === "floating" ? "overlay" : "surface"} radius={radius} {...shared}><CornerInside outer={radius} gap={theme.space[4]}>{body}</CornerInside></Surface>;
 }

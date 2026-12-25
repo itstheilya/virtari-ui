@@ -4,7 +4,7 @@ import { GestureDetector, GestureStateManager, useNativeGesture, usePanGesture, 
 import Animated, { cancelAnimation, measure, useAnimatedStyle, useDerivedValue, useSharedValue, withSpring, type SharedValue } from "react-native-reanimated";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { scheduleOnRN } from "react-native-worklets";
-import { ContentStyleContext, Surface, controlText, useDirection, useReducedMotion, useTheme, type SurfaceProps } from "../../lib/core";
+import { ContentStyleContext, Surface, controlText, useDirection, useReducedMotion, useTheme, CornerInside, type SurfaceProps } from "../../lib/core";
 import {
   ModalClose, ModalContext, ModalScroll, ModalTrigger, SectionContext, useModalArea, useModalContext, useModalRoot, useScrollState, useSection, useSections,
   type ModalRootOptions, type ModalTriggerProps, type ScrollState,
@@ -419,7 +419,7 @@ function Panel({ onGone, handleLabel = "Resize", closeLabel = "Close", style, ch
           <ModalContext.Provider value={context}>
             <DrawerContext.Provider value={drawer}>
               <SectionContext.Provider value={sections}>
-                <PanelContext.Provider value={panel}>{controlText(children)}</PanelContext.Provider>
+                <PanelContext.Provider value={panel}><CornerInside outer={radius} gap={drawerMetrics(theme).inline}>{controlText(children)}</CornerInside></PanelContext.Provider>
               </SectionContext.Provider>
             </DrawerContext.Provider>
           </ModalContext.Provider>

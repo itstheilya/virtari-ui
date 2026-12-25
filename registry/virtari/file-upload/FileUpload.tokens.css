@@ -17,7 +17,7 @@
     --vds-file-upload-dropzone-bg-reject:
       var(--vds-color-danger-bg, #fef2f2);
     --vds-file-upload-dropzone-radius:
-      var(--vds-radius-file-upload-dropzone, 0.75rem);
+      min(var(--vds-radius-file-upload-dropzone, 0.75rem), var(--vds-radius-fit, 9999px));
     --vds-file-upload-dropzone-padding: var(--vds-space-6, 1.5rem);
     --vds-file-upload-dropzone-color-muted:
       var(--vds-color-text-muted, #6b7280);
@@ -28,7 +28,7 @@
     /* Fallback matches --vds-radius-card's own resting value (0.75rem). It read
        0.5rem, so a standalone drop-in without @virtari-packages/tokens drew a
        4px-tighter row than the tokenized build. */
-    --vds-file-upload-item-radius: var(--vds-radius-card, 0.75rem);
+    --vds-file-upload-item-radius: min(var(--vds-radius-card, 0.75rem), var(--vds-radius-fit, 9999px));
     --vds-file-upload-item-bg: var(--vds-surface-bg, var(--vds-color-surface, #ffffff));
     --vds-file-upload-item-border: 1px solid
       var(--vds-color-border, #e5e7eb);

@@ -102,7 +102,7 @@ const data = await page.evaluate(({ names }) => {
   }
   for (const r of radii) {
     scope({ "data-radius": r, "data-theme": "light" });
-    result.radii[r] = Object.fromEntries(names.filter((n) => /^--vds-radius-/.test(n) && !/-host-|-inset$|-flush$/.test(n)).map((n) => [n, px(n)]));
+    result.radii[r] = Object.fromEntries(names.filter((n) => /^--vds-radius-/.test(n) && !/-host-|-inset$|-flush$|-fit$/.test(n)).map((n) => [n, px(n)]));
   }
   scope({ "data-theme": "light", "data-radius": "soft", "data-surface-style": "tonal" });
   for (const n of names) {

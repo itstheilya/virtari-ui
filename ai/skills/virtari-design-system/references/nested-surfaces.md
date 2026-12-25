@@ -8,8 +8,10 @@ A Card inside another Card automatically receives a radius budget from its neare
 
 Nested Cards use shared resize and filtered ancestor-attribute observers. Root Cards create no subscriptions. The observer uses layout offsets rather than transformed screen rectangles, so a hover scale or translation cannot distort the radius. It writes only when the value changes and does not run on scroll or pointer movement. Direct borderRadius styles remain an explicit escape hatch; the --card-radius token sets a cap within automatic nesting.
 
+Other parts with several lines (option cards, accordions, alerts, code blocks, tables, timeline and stepper cards, drop zones, the color picker) read `--vds-radius-fit`, an inherited length. Every surface sets it for its content: its own corner less its border and padding, and never less than `--vds-radius-xs`. A component takes the smaller of its own role and this value, so it needs no observer. Fields and one-line controls do not read it. A surface of your own sets it on its children.
+
 The generic radius-host channels are deliberately not made recursively self-referential. An inner host declaring its own host-r cannot simultaneously use an inset expression calculated from that same property without creating a cycle.
 
-Menu, select and command rows take the panel corner less its border and padding, at most the navigation-item role. `node scripts/check-round-corners.mjs <built docs>` opens every page in round and pill mode, with its menus, and reports a one-line control that is not a capsule and a nested part that is squarer than its container allows.
+Menu, select and command rows take the panel corner less its border and padding, whether they are hovered, active or selected. `node scripts/check-round-corners.mjs <built docs>` opens every page in every radius mode, with its menus and one item highlighted, and reports a one-line control that is not a capsule in round and pill, an item that does not fit the corner of its list, and a nested part that is squarer or rounder than its container allows.
 
 Open /tests/card-radius.html in the docs development server for 36 regression checks: all four modes, recursion, slots, layout wrappers, explicit overrides, live mode/padding changes, transform stability, and no radius override on root Cards.

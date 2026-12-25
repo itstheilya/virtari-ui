@@ -146,7 +146,7 @@
     --radio-card-padding-block: var(--vds-space-3, 0.75rem);
     --radio-card-padding-inline: var(--vds-space-3-5, 0.875rem);
     --radio-card-gap: var(--vds-space-3, 0.75rem);
-    --radio-card-radius: var(--vds-radius-radio-card, 0.75rem);
+    --radio-card-radius: min(var(--vds-radius-radio-card, 0.75rem), var(--vds-radius-fit, 9999px));
     --radio-card-border-width: 1.5px;
     --radio-card-transition-duration: var(--vds-duration-fast, 120ms);
     --radio-card-transition-easing: var(
