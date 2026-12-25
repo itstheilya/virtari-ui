@@ -1,32 +1,47 @@
 import { useLexicalComposerContext } from "@lexical/react/LexicalComposerContext";
+import { useLexicalEditable } from "@lexical/react/useLexicalEditable";
 import { $isHeadingNode } from "@lexical/rich-text";
 import {
   IconDownload,
   IconFile,
+  IconPencil,
 } from "@virtari-packages/react-icons";
+import { Button } from "@virtari-packages/react-button";
 import {
   Tabs,
   TabsContent,
   TabsList,
   TabsTrigger,
 } from "@virtari-packages/react-tabs";
-import { $getRoot, $isElementNode, type LexicalNode } from "lexical";
+import { $getRoot, $isElementNode, type LexicalNode, type NodeKey } from "lexical";
 import {
   Fragment,
+  Suspense,
+  lazy,
   useEffect,
   useRef,
   useState,
   type CSSProperties,
   type ReactNode,
 } from "react";
-import { isSafeLinkUrl, sanitizeMediaSource } from "../safe-url";
+import { isSafeLinkUrl, sanitizeFileSource, sanitizeMediaSource } from "../safe-url";
 import { EDITOR_THEME } from "../theme";
+import {
+  hasBlockForm,
+  isBlockFresh,
+  leaveBlock,
+  saveBlock,
+  type EditorFormBlockType,
+} from "./block-edit";
 import { highlightColorValue, textColorValue } from "./colors";
+import { Formula } from "./Formula";
 import type { EditorNativeBlock } from "./serialized";
 
+const EditorBlockForm = lazy(() => import("./EditorBlockForm"));
+
 /*
- * How the blocks this editor keeps but does not edit look: the same measures
- * as in the other editors (docs/editor-content.md). Loaded only when a
+ * How a file, a formula, a table of contents, tabs, steps and slides look: the
+ * same measures as in the native editor (docs/editor-content.md). Loaded only when a
  * document holds one. Everything in a block is data from a document, so a
  * field is used only when it has the type it should have.
  */
@@ -192,8 +207,8 @@ function fileSize(bytes: unknown) {
 }
 
 function FileBlock({ block }: { block: EditorNativeBlock }) {
-  const source = string(block.src).trim();
-  const href = source && isSafeLinkUrl(source) ? source : undefined;
+  const href = sanitizeFileSource(string(block.src)) || undefined;
+  const held = /^(blob|data):/i.test(href ?? "");
   const size = fileSize(block.bytes);
   const inside = (
     <>
@@ -214,8 +229,10 @@ function FileBlock({ block }: { block: EditorNativeBlock }) {
     <a
       className="vds-editor-block-file"
       href={href}
-      target="_blank"
-      rel="noopener noreferrer"
+      // A file kept in the document is saved, never opened as a page.
+      {...(held
+        ? { download: string(block.text) || "File" }
+        : { target: "_blank", rel: "noopener noreferrer" })}
     >
       {inside}
     </a>
@@ -391,24 +408,20 @@ function CarouselBlock({ items }: { items: Item[] }) {
   );
 }
 
-export interface EditorBlockViewProps {
+interface DrawnProps {
   block: EditorNativeBlock;
   inline: boolean;
   /** Drawn for a block with nothing in it to draw. */
   fallback: ReactNode;
 }
 
-export default function EditorBlockView({
-  block,
-  inline,
-  fallback,
-}: EditorBlockViewProps) {
+function Drawn({ block, inline, fallback }: DrawnProps) {
   if (block.type === "math" && string(block.text)) {
     const Tag = inline ? "span" : "div";
 
     return (
-      <Tag className="vds-editor-block-math" dir="ltr">
-        {string(block.label) || string(block.text)}
+      <Tag className="vds-editor-block-math">
+        <Formula source={string(block.text)} block={!inline} />
       </Tag>
     );
   }
@@ -423,4 +436,70 @@ export default function EditorBlockView({
   if (block.type === "steps") return <StepsBlock items={items} />;
   if (block.type === "carousel") return <CarouselBlock items={items} />;
   return fallback;
+}
+
+export interface EditorBlockViewProps extends DrawnProps {
+  nodeKey: NodeKey;
+}
+
+export default function EditorBlockView({
+  nodeKey,
+  ...props
+}: EditorBlockViewProps) {
+  const [editor] = useLexicalComposerContext();
+  const editable = useLexicalEditable();
+  const { block, inline } = props;
+  const editButton = useRef<HTMLButtonElement>(null);
+  const [fresh] = useState(() => isBlockFresh(editor, nodeKey));
+  const [open, setOpen] = useState(fresh);
+  const drawn = <Drawn {...props} />;
+
+  if (!editable || !hasBlockForm(block.type)) return drawn;
+
+  const name = { carousel: "slides", file: "file", math: "formula", steps: "steps", tabs: "tabs" }[block.type];
+  const edit = {
+    ref: editButton,
+    type: "button" as const,
+    "aria-label": `Edit ${name}`,
+    onClick: () => setOpen(true),
+  };
+
+  return (
+    <>
+      {inline ? (
+        <button {...edit} className="vds-editor-block-inline-edit">
+          {drawn}
+        </button>
+      ) : (
+        <>
+          {drawn}
+          <Button
+            {...edit}
+            className="vds-editor-block-edit"
+            variant="soft"
+            color="contrast"
+            size="xs"
+          >
+            <IconPencil size={16} aria-hidden="true" />
+          </Button>
+        </>
+      )}
+      {open ? (
+        <Suspense fallback={null}>
+          <EditorBlockForm
+            block={block as EditorNativeBlock & { type: EditorFormBlockType }}
+            fresh={isBlockFresh(editor, nodeKey)}
+            onClose={() => {
+              setOpen(false);
+              leaveBlock(editor, nodeKey);
+            }}
+            onSave={(next) => {
+              setOpen(false);
+              saveBlock(editor, nodeKey, next);
+            }}
+          />
+        </Suspense>
+      ) : null}
+    </>
+  );
 }

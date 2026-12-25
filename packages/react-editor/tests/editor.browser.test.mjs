@@ -204,14 +204,17 @@ describe("react-editor in Chromium", { skip: chromium ? false : "Playwright is n
       );
     });
 
-    test("a block this editor cannot edit is a named card and keeps its data", async () => {
+    test("a block that is one piece is drawn, and one this editor cannot edit is a named card; both keep their data", async () => {
       await mount({ initialValue: JSON.parse(read("lexical/web-blocks.json")) });
       await page.locator(".vds-editor-block-steps").waitFor();
-      const names = await page.locator(".vds-editor-content [role=group][aria-label*='cannot be edited here']").evaluateAll((nodes) => nodes.map((node) => node.getAttribute("aria-label").split(".")[0]));
+      const labels = (selector) => page.locator(`.vds-editor-content ${selector}`).evaluateAll((nodes) => nodes.map((node) => node.getAttribute("aria-label")));
 
-      assert.deepEqual(names, ["File", "Formula", "Table of contents", "Tabs", "Steps", "Carousel", "Embed: poll"]);
+      assert.deepEqual(await labels(".vds-editor-block-view"), ["File", "Formula", "Table of contents", "Tabs", "Steps", "Carousel"]);
+      assert.deepEqual(await labels(".vds-editor-block-card[role=group]"), ["Embed: poll. Shown as it was saved; it cannot be edited here."]);
+      // The contents fill themselves; the others have a form.
+      assert.deepEqual(await labels(".vds-editor-block-edit"), ["Edit file", "Edit formula", "Edit tabs", "Edit steps", "Edit slides"]);
       assert.match(await page.locator(".vds-editor-block-file").textContent(), /report\.pdf/);
-      assert.equal(await page.locator(".vds-editor-block-math").textContent(), "e = mc^2");
+      assert.equal(await page.locator(".vds-editor-block-math math mi").first().textContent(), "e");
       assert.equal(await page.locator(".vds-editor-block-step").count(), 1);
       await page.locator(".vds-editor-block-tabs [role=tab]").nth(1).click();
       assert.equal(await page.locator(".vds-editor-block-tabs [role=tabpanel]:visible").innerText(), "Second panel");
@@ -667,6 +670,126 @@ describe("react-editor in Chromium", { skip: chromium ? false : "Playwright is n
     });
   });
 
+  describe("blocks with a form", () => {
+    const dialog = () => page.getByRole("dialog");
+    const slash = async (query) => {
+      await caret(".vds-editor-paragraph");
+      await type(`/${query}`);
+      await press("Enter");
+    };
+    const blocks = async () => (await children()).filter((node) => node.type === "vds-block").map((node) => node.block);
+
+    test("a formula is written in LaTeX, set as mathematics, and can be changed", async () => {
+      await mount({ initialValue: state(paragraph("")) });
+      await slash("formula");
+      await dialog().getByRole("button", { name: "Insert" }).click();
+      assert.match(await dialog().getByRole("alert").textContent(), /formula first/);
+      await dialog().getByRole("textbox").fill("\\frac{a}{b}");
+      assert.equal(await dialog().locator("mfrac").count(), 1);
+      await dialog().getByRole("button", { name: "Insert" }).click();
+      await dialog().waitFor({ state: "detached" });
+      assert.deepEqual(await blocks(), [{ type: "math", text: "\\frac{a}{b}" }]);
+
+      await page.locator(".vds-editor-block-view").hover();
+      await page.getByRole("button", { name: "Edit formula" }).click();
+      await dialog().getByRole("textbox").fill("x^2");
+      await dialog().getByRole("button", { name: "Save" }).click();
+      await dialog().waitFor({ state: "detached" });
+      assert.deepEqual(await blocks(), [{ type: "math", text: "x^2" }]);
+      // An unfinished formula shows its source and breaks nothing.
+      await mount({ initialValue: state({ type: "vds-block", version: 1, block: { type: "math", text: "\\frac{a" } }, paragraph("")) });
+      await page.waitForTimeout(100);
+      assert.equal(await page.locator(".vds-editor-block-math-source").textContent(), "\\frac{a");
+    });
+
+    test("a formula between words stays in the line", async () => {
+      await mount({ initialValue: state(paragraph("so ")) });
+      await slash("inline");
+      await dialog().getByRole("textbox").fill("y");
+      await dialog().getByRole("button", { name: "Insert" }).click();
+      await dialog().waitFor({ state: "detached" });
+      const [line] = await children();
+
+      assert.equal(line.children[0].text, "so ");
+      assert.deepEqual(line.children[1], { type: "vds-block", version: 1, inline: true, block: { type: "math", text: "y" } });
+      await page.getByRole("button", { name: "Edit formula" }).click();
+      assert.equal(await dialog().getByRole("textbox").inputValue(), "y");
+      await press("Escape");
+      await dialog().waitFor({ state: "detached" });
+    });
+
+    test("cancelling a new block takes it out again", async () => {
+      await mount({ initialValue: state(paragraph("")) });
+      for (const query of ["tabs", "file"]) {
+        await slash(query);
+        assert.equal((await blocks()).length, 1);
+        await dialog().getByRole("button", { name: "Cancel" }).click();
+        await dialog().waitFor({ state: "detached" });
+        assert.deepEqual(await blocks(), []);
+      }
+    });
+
+    test("steps are added, moved and removed, and words that stay keep their marks", async () => {
+      const bold = { type: "bold", start: 0, end: 4 };
+      const kept = { id: "a", title: { text: "Open the app", marks: [bold] }, body: { text: "One" }, later: 1 };
+
+      await mount({ initialValue: state({ type: "vds-block", version: 1, block: { type: "steps", items: [kept, { id: "b", title: { text: "Two" }, body: { text: "" } }] } }, paragraph("")) });
+      await page.locator(".vds-editor-block-steps").hover();
+      await page.getByRole("button", { name: "Edit steps" }).click();
+      await dialog().getByRole("textbox", { name: "Title of Step 1" }).fill("Open the new app");
+      await dialog().getByRole("button", { name: "Add step" }).click();
+      await dialog().getByRole("textbox", { name: "Title of Step 3" }).fill("Three");
+      await dialog().getByRole("button", { name: "Move Step 3 up" }).click();
+      await dialog().getByRole("button", { name: "Remove Step 3" }).click();
+      await dialog().getByRole("button", { name: "Save" }).click();
+      await dialog().waitFor({ state: "detached" });
+      const [{ items }] = await blocks();
+
+      assert.deepEqual(items[0], { ...kept, title: { text: "Open the new app", marks: [bold] } });
+      assert.deepEqual([items.length, items[1].title, items[1].body], [2, { text: "Three" }, { text: "" }]);
+      assert.equal(await page.locator(".vds-editor-block-step").count(), 2);
+      await press(`${mod}+z`);
+    });
+
+    test("a file is chosen from the device or by address, and never runs", async () => {
+      await mount({ initialValue: state(paragraph("")) });
+      await slash("attachment");
+      await dialog().getByRole("textbox", { name: "Address" }).fill("javascript:alert(1)");
+      await dialog().getByRole("button", { name: "Insert" }).click();
+      assert.match(await dialog().getByRole("alert").textContent(), /web address/);
+      await dialog().locator("input[type=file]").setInputFiles({ name: "notes.txt", mimeType: "text/plain", buffer: Buffer.from("hello") });
+      await page.waitForFunction(() => document.querySelector("[role=dialog] input[placeholder='The chosen file']"));
+      await dialog().getByRole("button", { name: "Insert" }).click();
+      await dialog().waitFor({ state: "detached" });
+      assert.deepEqual(await blocks(), [{ type: "file", text: "notes.txt", src: "data:text/plain;base64,aGVsbG8=", bytes: 5 }]);
+      const link = page.locator("a.vds-editor-block-file");
+
+      assert.equal(await link.getAttribute("download"), "notes.txt");
+      assert.equal(await link.getAttribute("target"), null);
+    });
+
+    test("slides hold a picture, and the contents follow the headings", async () => {
+      const picture = "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9awAAAABJRU5ErkJggg==";
+
+      await mount({ initialValue: state(paragraph("")) });
+      await slash("carousel");
+      await dialog().getByRole("textbox", { name: "Title of Slide 1" }).fill("First");
+      await dialog().getByRole("textbox", { name: "Picture address of Slide 1" }).fill(picture);
+      await dialog().getByRole("textbox", { name: "Picture description of Slide 1" }).fill("A dot");
+      await dialog().getByRole("button", { name: "Insert" }).click();
+      await dialog().waitFor({ state: "detached" });
+      const [{ items }] = await blocks();
+
+      assert.deepEqual([items.length, items[0].image, items[1].image], [2, { src: picture, alt: "A dot" }, undefined]);
+      assert.equal(await page.locator(".vds-editor-block-slide img").getAttribute("alt"), "A dot");
+
+      await mount({ initialValue: state(paragraph("")) });
+      await slash("contents");
+      assert.equal(await dialog().count(), 0);
+      assert.deepEqual(await blocks(), [{ type: "toc" }]);
+    });
+  });
+
   describe("editing", () => {
     test("undo and redo restore a callout and a toggle", async () => {
       const stored = state(callout("note", "success"), toggle("Title", [paragraph("in")]), paragraph("end"));
@@ -711,7 +834,8 @@ describe("react-editor in Chromium", { skip: chromium ? false : "Playwright is n
       await mount({ initialValue: stored, readOnly: true });
       assert.equal(await surface().getAttribute("contenteditable"), "false");
       assert.equal(await page.locator(".vds-editor-callout").count(), 2);
-      assert.equal(await page.locator("[role=group][aria-label*='cannot be edited here']").count(), 7);
+      assert.equal(await page.locator(".vds-editor-block-view").count(), 6);
+      assert.equal(await page.locator(":is(.vds-editor-block-edit, .vds-editor-block-inline-edit)").count(), 0);
       await page.locator(".vds-editor-callout").first().click();
       await type("x");
       await page.locator(".vds-editor-toggle-control").first().click();
