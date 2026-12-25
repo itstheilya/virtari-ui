@@ -12370,7 +12370,7 @@
 {"id":"ai/skills/virtari-react-screens/references/SettingsPage.css","sha256":"af51896539b7f1bdaa4982d81239c54a6318e11ef08e4fcff681c56f24c15f34","bytes":69,"kind":"css"},
 {"id":"ai/skills/virtari-react-screens/references/SettingsPage.tsx","sha256":"d6463a27eb11d4839528a603f7c27e09d7ae4ea55488f6c83b64d3464a247fb1","bytes":6995,"kind":"tsx"},
 {"id":"ai/skills/virtari-react-screens/references/SignInPage.tsx","sha256":"281403239e7ee27650003d30d62a02b6adea51f904c84dc0fcd8c2718032efcc","bytes":2865,"kind":"tsx"},
-{"id":"apps/docs/src/App.tsx","sha256":"08f72f7482317c0a3679baae27897d3be1a0d9839b1fe2ea4e217fb3cd8ab990","bytes":21142,"kind":"tsx"},
+{"id":"apps/docs/src/App.tsx","sha256":"bdc1929673126d99fa9eb0650b77eb3fb37b110dce1792cd5efedeeb861bdb6e","bytes":21393,"kind":"tsx"},
 {"id":"apps/docs/src/components/ChartGallery.tsx","sha256":"385ef67d5b90c7f09e0472b6a084c9e8fbbe6d19fa11f1eacceb5b3e29c9e38e","bytes":12702,"kind":"tsx"},
 {"id":"apps/docs/src/components/FieldToneExample.tsx","sha256":"0542d03e56309c6fc423a2f2c2854a65ce88225d851c61af2518e829fe200a01","bytes":1694,"kind":"tsx"},
 {"id":"apps/docs/src/components/KnowledgeReference.tsx","sha256":"6545d058cc37e392c469051dbcf00ed4317bc796d2f7bcb1bb437a6ab51b66f6","bytes":2758,"kind":"tsx"},
