@@ -58,17 +58,17 @@ html, body { margin: 0; background: var(--vds-canvas-bg, var(--vds-color-bg)); }
   transition: color var(--vds-transition-fast), padding var(--vds-transition-base);
 }
 .docs-tree a:hover, .docs-toc button:hover { color: var(--vds-color-text); }
-/* The current page is marked with a blade cut at the angle of the logo. */
-.docs-tree a[aria-current], .docs-toc button[aria-current] { color: var(--vds-color-text); font-weight: 600; padding-inline-start: 20px; }
+/* The current page is marked with a small upright pill. */
+.docs-tree a[aria-current], .docs-toc button[aria-current] { color: var(--vds-color-text); font-weight: 600; padding-inline-start: 16px; }
 .docs-tree a[aria-current]::before, .docs-toc button[aria-current]::before {
   content: "";
   position: absolute;
   inset-inline-start: 0;
-  inset-block-start: 9px;
-  inline-size: 12px;
-  block-size: 14px;
+  inset-block-start: 8px;
+  inline-size: 6px;
+  block-size: 16px;
+  border-radius: 3px;
   background: var(--vds-color-primary-solid);
-  clip-path: polygon(50% 0, 100% 0, 50% 100%, 0 100%);
 }
 
 .docs-main { min-inline-size: 0; padding-block: 40px 96px; max-inline-size: 880px; inline-size: 100%; justify-self: center; }
@@ -121,7 +121,7 @@ html, body { margin: 0; background: var(--vds-canvas-bg, var(--vds-color-bg)); }
 
 .docs-mobile-toc { display: none; margin-block-start: 32px; }
 .docs-sidebar-drawer .docs-tree a { padding-block: 12px; font-size: 16px; }
-.docs-sidebar-drawer .docs-tree a[aria-current]::before { inset-block-start: 15px; }
+.docs-sidebar-drawer .docs-tree a[aria-current]::before { inset-block-start: 14px; }
 .docs-sidebar-drawer .vds-drawer-body { overflow-y: auto; }
 .docs-sidebar-drawer .vds-drawer-header { padding-inline-end: 64px; }
 .docs-mobile-close { position: absolute; inset-inline-end: 12px; inset-block-start: 12px; }

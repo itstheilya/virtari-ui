@@ -42,11 +42,6 @@ export function Own() {
       <div className="own-copy">
         <h2 id="own-title">{say("Installed as source. Yours to edit.", "به‌صورت سورس نصب می‌شود. ویرایشش با شما.")}</h2>
         <p>{say("One command copies a component, its styles and only the parts it needs into your project. React Native has the same components with the same names and props, rebuilt for touch.", "یک فرمان، کامپوننت و استایل‌ها و فقط بخش‌های لازم را در پروژهٔ شما کپی می‌کند. ری‌اکت نیتیو همین کامپوننت‌ها را با همین نام‌ها و پراپ‌ها دارد که برای لمس از نو ساخته شده‌اند.")}</p>
-        <dl className="own-facts">{facts.map(([count, label]) => <div key={label}><dt>{count}</dt><dd>{label}</dd></div>)}</dl>
-        <div className="site-actions">
-          <Button asChild><a href={href("installation")}>{say("Read the install guide", "راهنمای نصب")}</a></Button>
-          <Button asChild variant="ghost" color="contrast"><a href={href("ai-integration")}>{say("Set up AI tools", "راه‌اندازی ابزار هوش مصنوعی")}</a></Button>
-        </div>
       </div>
       <div className="own-desk" data-theme="dark" data-surface-style="tonal" style={brand.dark}>
         <div className="own-bar">
@@ -57,9 +52,14 @@ export function Own() {
         </div>
         <div className="own-command" dir="ltr"><code tabIndex={0} role="group" aria-label={say("Install command", "فرمان نصب")}>{command}</code>
           <CopyButton text={command} copyLabel={native ? say("Copy React Native install command", "کپی فرمان نصب ری‌اکت نیتیو") : say("Copy React install command", "کپی فرمان نصب ری‌اکت")} /></div>
-        <p className="own-hint">{say("Then press an underlined value:", "سپس یک مقدار زیرخط‌دار را فشار دهید:")}</p>
-        <pre dir="ltr"><code>{`import { Button } from "${native ? "./src/virtari" : "./virtari"}/components/button";\n\nexport ${native ? "default " : ""}function App() {\n  return (\n    <Button\n`}{token("variant")}{token("color")}{token("size")}{"    >\n      "}{say("Book a table", "رزرو میز")}{"\n    </Button>\n  );\n}"}</code></pre>
-        <div className="own-result" aria-live="polite"><Button variant={value("variant")} color={value("color")} size={value("size")}>{say("Book a table", "رزرو میز")}</Button></div>
+        <div className="own-edit"><div><p className="own-hint">{say("Then press an underlined value:", "سپس یک مقدار زیرخط‌دار را فشار دهید:")}</p>
+        <pre dir="ltr"><code>{`import { Button } from "${native ? "./src/virtari" : "./virtari"}/components/button";\n\nexport ${native ? "default " : ""}function App() {\n  return (\n    <Button\n`}{token("variant")}{token("color")}{token("size")}{"    >\n      "}{say("Book a table", "رزرو میز")}{"\n    </Button>\n  );\n}"}</code></pre></div>
+        <div className="own-result" aria-live="polite"><Button variant={value("variant")} color={value("color")} size={value("size")}>{say("Book a table", "رزرو میز")}</Button></div></div>
+      </div>
+      <dl className="own-facts">{facts.map(([count, label]) => <div key={label}><dt>{count}</dt><dd>{label}</dd></div>)}</dl>
+      <div className="site-actions">
+        <Button asChild size="lg"><a href={href("installation")}>{say("Read the install guide", "راهنمای نصب")}</a></Button>
+        <Button asChild size="lg" variant="ghost" color="contrast"><a href={href("ai-integration")}>{say("Set up AI tools", "راه‌اندازی ابزار هوش مصنوعی")}</a></Button>
       </div>
     </section>
   );

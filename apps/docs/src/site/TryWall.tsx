@@ -4,6 +4,7 @@ import { SegmentedControl, SegmentedControlItem } from "@virtari-packages/react-
 import { IconChevronRight } from "@virtari-packages/react-icons";
 import { useTranslation } from "react-i18next";
 import { CATALOG, COMPONENT_COUNT } from "./catalog";
+import { GooPick } from "./Goo";
 import { SPECIMENS } from "./specimens";
 import { useSite } from "./useSite";
 
@@ -36,38 +37,32 @@ const VERBS: { id: string; name: [string, string]; items: Hint[] }[] = [
     ["accordion", "Height animates to the real content.", "ارتفاع تا اندازهٔ واقعی محتوا حرکت می‌کند."]] },
 ];
 
-/** Working components, sorted by what your hand does, then the way to all of them. */
+/** One working component at a time, chosen by what your hand does, then the way to all of them. */
 export function TryWall() {
   const { say, pick, href, number } = useSite();
   const { t } = useTranslation();
   const [verb, setVerb] = useState("press");
+  const [chosen, setChosen] = useState<Record<string, string>>({});
   const { items } = VERBS.find(entry => entry.id === verb)!;
+  const [id, en, fa] = items.find(item => item[0] === chosen[verb]) ?? items[0];
   return (
     <section className="site-wrap sec wall" aria-labelledby="wall-title">
-      <div className="sec-head">
-        <div><h2 id="wall-title">{say("These are live. Use them.", "این‌ها زنده‌اند. امتحانشان کنید.")}</h2>
-          <p>{say("Pick what your hand wants to do.", "انتخاب کنید دستتان چه کاری بکند.")}</p></div>
-        <SegmentedControl className="wall-verbs" fullWidth value={verb} onValueChange={setVerb} aria-label={say("Interaction", "نوع تعامل")}>
-          {VERBS.map(entry => <SegmentedControlItem key={entry.id} value={entry.id}>{pick(entry.name)}</SegmentedControlItem>)}
-        </SegmentedControl>
-      </div>
-      <div className="try-grid" key={verb}>
-        {items.slice(0, 3).map(([id, en, fa]) => (
-          <article key={id} className="try">
-            <div className="tile-shot" data-try={id}>{SPECIMENS[id].render()}</div>
-            <h3><a href={href(id)}>{t(`nav:${id}`)}</a></h3>
-            <p>{say(en, fa)}</p>
-          </article>
-        ))}
+      <div className="panel wall-panel">
+        <div className="wall-copy">
+          <h2 id="wall-title">{say("Every one of them is live.", "همه‌شان زنده‌اند.")}</h2>
+          <p>{say("Pick what your hand wants to do, then do it.", "انتخاب کنید دستتان چه کاری بکند، بعد انجامش دهید.")}</p>
+          <SegmentedControl className="wall-verbs" fullWidth value={verb} onValueChange={setVerb} aria-label={say("Interaction", "نوع تعامل")}>
+            {VERBS.map(entry => <SegmentedControlItem key={entry.id} value={entry.id}>{pick(entry.name)}</SegmentedControlItem>)}
+          </SegmentedControl>
+          <GooPick label={say("Component", "کامپوننت")} value={id} onChange={next => setChosen(now => ({ ...now, [verb]: next }))}
+            options={items.map(([item]) => ({ id: item, label: t(`nav:${item}`) }))} />
+          <p className="wall-hint" aria-live="polite">{say(en, fa)} <a href={href(id)}>{say("Read the docs", "مستندات")}</a></p>
+        </div>
+        <div className="well" data-try={id} key={id}>{SPECIMENS[id].render()}</div>
       </div>
       <nav className="index" aria-label={say("All components by group", "همهٔ کامپوننت‌ها به تفکیک گروه")}>
         <ul>{CATALOG.map(group => (
-          <li key={group.groupKey}><a href={href("components")}>
-            <strong>{t(group.groupKey)}</strong>
-            <span>{group.items.slice(0, 4).map(id => t(`nav:${id}`, { defaultValue: id })).join(say(", ", "، "))}</span>
-            <em>{number(group.items.length)}</em>
-            <IconChevronRight className="docs-directional-icon" size={18} aria-hidden="true" />
-          </a></li>
+          <li key={group.groupKey}><a href={href("components")}><span>{t(group.groupKey)}</span><em>{number(group.items.length)}</em></a></li>
         ))}</ul>
         <Button asChild variant="soft" rightSection={<IconChevronRight className="docs-directional-icon" size={16} />}><a href={href("components")}>{say(`All ${COMPONENT_COUNT} components`, `هر ${number(COMPONENT_COUNT)} کامپوننت`)}</a></Button>
       </nav>

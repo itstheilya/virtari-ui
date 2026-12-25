@@ -1,4 +1,4 @@
-import { memo, useId, useState } from "react";
+import { memo, useId, useMemo, useState } from "react";
 import { Avatar } from "@virtari-packages/react-avatar";
 import { Badge } from "@virtari-packages/react-badge";
 import { BottomNav, BottomNavFab, BottomNavItem } from "@virtari-packages/react-bottom-nav";
@@ -27,12 +27,7 @@ const PEOPLE: [initials: string, en: string, fa: string, going: boolean][] = [
 const NIGHTS = 3;
 const stop = (event: { preventDefault: () => void }) => event.preventDefault();
 
-/** One small travel app. A phone screen when its frame is narrow, a sidebar app when it is wide.
- *  It knows nothing about surface modes: the frame around it sets them. */
-export const StageApp = memo(function StageApp({ persian }: { persian: boolean }) {
-  const id = useId();
-  const t = (en: string, fa: string) => (persian ? fa : en);
-  const number = (value: number) => value.toLocaleString(persian ? "fa-IR" : "en-US");
+export function useStageState() {
   const [tab, setTab] = useState("plan");
   const [place, setPlace] = useState("#trips");
   const [packed, setPacked] = useState(["passport"]);
@@ -41,6 +36,20 @@ export const StageApp = memo(function StageApp({ persian }: { persian: boolean }
   const [unit, setUnit] = useState("trip");
   const [split, setSplit] = useState(true);
   const [live, setLive] = useState(false);
+  const [email, setEmail] = useState("");
+  return useMemo(() => ({ tab, setTab, place, setPlace, packed, setPacked, boarded, setBoarded, budget, setBudget, unit, setUnit, split, setSplit, live, setLive, email, setEmail }),
+    [tab, place, packed, boarded, budget, unit, split, live, email]);
+}
+export type StageState = ReturnType<typeof useStageState>;
+
+/** One small travel app. A phone screen when its frame is narrow, a sidebar app when it is wide.
+ *  It knows nothing about surface modes: the frame around it sets them. What was typed or checked lives
+ *  outside it, so the same app can stand in two modes at once while one is pulled over the other. */
+export const StageApp = memo(function StageApp({ persian, state }: { persian: boolean; state: StageState }) {
+  const id = useId();
+  const t = (en: string, fa: string) => (persian ? fa : en);
+  const number = (value: number) => value.toLocaleString(persian ? "fa-IR" : "en-US");
+  const { tab, setTab, place, setPlace, packed, setPacked, boarded, setBoarded, budget, setBudget, unit, setUnit, split, setSplit, live, setLive, email, setEmail } = state;
   const go = (href: string) => (event: { preventDefault: () => void }) => { event.preventDefault(); setPlace(href); };
   const shown = unit === "trip" ? budget : Math.round(budget / NIGHTS);
   return (
@@ -112,7 +121,7 @@ export const StageApp = memo(function StageApp({ persian }: { persian: boolean }
                   <li key={initials}><span className="app-person"><Avatar size="sm" fallback={initials} colorKey={initials.toLowerCase()} />{t(en, fa)}</span><Badge variant="soft" color={going ? "success" : "neutral"}>{going ? t("Going", "می‌آید") : t("Invited", "دعوت شد")}</Badge></li>
                 ))}</ul>
                 <form className="app-invite" onSubmit={stop}>
-                  <Input type="email" aria-label={t("Invite by email", "دعوت با ایمیل")} placeholder="sara@example.com" />
+                  <Input type="email" aria-label={t("Invite by email", "دعوت با ایمیل")} placeholder="sara@example.com" value={email} onChange={event => setEmail(event.target.value)} />
                   <Button type="submit" variant="soft">{t("Invite", "دعوت")}</Button>
                 </form>
                 <div className="app-row"><Label htmlFor={`${id}-live`}>{t("Share live location", "اشتراک موقعیت زنده")}</Label><Switch id={`${id}-live`} checked={live} onCheckedChange={setLive} /></div>

@@ -331,6 +331,7 @@ export default function App() {
       data-surface-style={surfaceStyle}
       data-radius={radius !== "soft" ? radius : undefined}
       data-vds-drawer-wrapper
+      data-page={activePage}
       className="docs-app"
     >
       <MobileSidebar open={sidebarOpen} onOpenChange={setSidebarOpen} activePage={activePage} hrefFor={hrefFor} />
