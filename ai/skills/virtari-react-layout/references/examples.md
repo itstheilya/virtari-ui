@@ -100,11 +100,11 @@ All documentation sections importing this package (some demonstrate another pack
 - `shader-input-demos/1` — {say("Touch and drag", "لمس و کشیدن")}; source `apps/docs/src/pages/ShaderInputDemos.tsx` lines 236–249.
 - `shader-input-demos/2` — {say("Scroll", "اسکرول")}; source `apps/docs/src/pages/ShaderInputDemos.tsx` lines 251–273.
 - `shader-input-demos/3` — {say("Driven by a control", "در دست یک کنترل")}; source `apps/docs/src/pages/ShaderInputDemos.tsx` lines 275–286.
-- `shaders/1` — {say("All shaders", "همهٔ شیدرها")}; source `apps/docs/src/pages/ShadersPage.tsx` lines 301–332.
-- `shaders/2` — {say("Playground", "زمین بازی")}; source `apps/docs/src/pages/ShadersPage.tsx` lines 335–398.
-- `shaders/3` — {say("In real places", "در جاهای واقعی")}; source `apps/docs/src/pages/ShadersPage.tsx` lines 403–526.
-- `shaders/4` — {say("Rules of use", "قاعده‌های استفاده")}; source `apps/docs/src/pages/ShadersPage.tsx` lines 528–577.
-- `shaders/5` — {say("Usage", "استفاده")}; source `apps/docs/src/pages/ShadersPage.tsx` lines 579–612.
+- `shaders/1` — {say("All shaders", "همهٔ شیدرها")}; source `apps/docs/src/pages/ShadersPage.tsx` lines 303–334.
+- `shaders/2` — {say("Playground", "زمین بازی")}; source `apps/docs/src/pages/ShadersPage.tsx` lines 337–400.
+- `shaders/3` — {say("In real places", "در جاهای واقعی")}; source `apps/docs/src/pages/ShadersPage.tsx` lines 405–528.
+- `shaders/4` — {say("Rules of use", "قاعده‌های استفاده")}; source `apps/docs/src/pages/ShadersPage.tsx` lines 530–579.
+- `shaders/5` — {say("Usage", "استفاده")}; source `apps/docs/src/pages/ShadersPage.tsx` lines 581–614.
 - `source-installation/1` — {text("Install editable source", "نصب سورس قابل‌ویرایش")}; source `apps/docs/src/pages/SourceInstallationPage.tsx` lines 31–39.
 - `source-installation/2` — {text("Choose any scope", "انتخاب هر محدوده")}; source `apps/docs/src/pages/SourceInstallationPage.tsx` lines 41–50.
 - `source-installation/3` — {text("Next.js App Router", "Next.js App Router")}; source `apps/docs/src/pages/SourceInstallationPage.tsx` lines 52–62.
@@ -131,8 +131,8 @@ All documentation sections importing this package (some demonstrate another pack
 - `theme-switch/3` — Sizes; source `apps/docs/src/pages/ThemeSwitchPage.tsx` lines 73–79.
 - `theme-switch/4` — Disabled; source `apps/docs/src/pages/ThemeSwitchPage.tsx` lines 81–86.
 - `theme-switch/5` — Usage; source `apps/docs/src/pages/ThemeSwitchPage.tsx` lines 88–100.
-- `theme-switch/6` — Light, dark or system; source `apps/docs/src/pages/ThemeSwitchPage.tsx` lines 102–116.
-- `theme-switch/7` — No flash on load; source `apps/docs/src/pages/ThemeSwitchPage.tsx` lines 118–122.
+- `theme-switch/6` — Light, dark or system; source `apps/docs/src/pages/ThemeSwitchPage.tsx` lines 102–120.
+- `theme-switch/7` — No flash on load; source `apps/docs/src/pages/ThemeSwitchPage.tsx` lines 122–126.
 - `tokens-reference/1` — {text("Every definition, with its scope", "هر تعریف، همراه با محدودهٔ اثر")}; source `apps/docs/src/pages/TokensReferencePage.tsx` lines 25–29.
 - `tokens-reference/2` — {text("Token reference", "مرجع توکن‌ها")}; source `apps/docs/src/pages/TokensReferencePage.tsx` lines 30–54.
 - `utilities/1` — {text("Use the actual class, with its exact value", "نام واقعی کلاس و مقدار دقیق آن")}; source `apps/docs/src/pages/UtilitiesPage.tsx` lines 33–37.

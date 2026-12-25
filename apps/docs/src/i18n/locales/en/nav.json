@@ -77,6 +77,7 @@
   "stepper": "Stepper",
   "charts": "Charts",
   "shaders": "Shaders",
+  "wave": "Wave",
   "timeline": "Timeline",
   "tag-input": "Tag Input",
   "flow": "React Flow",

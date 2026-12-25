@@ -19,7 +19,8 @@ React Native package of Virtari Native (snapshot 0.1.0). It mirrors the web pack
 
 - Control it with checked and onCheckedChange, and pass the result to the theme prop of VirtariProvider. checked means dark.
 - Pick a look. sky, pill and dial are tracks. morph, eclipse, horizon, bulb and coin are square icon buttons for a header.
-- For a wave or another screen transition, install native-theme-transition and pass its function: const transition = useThemeTransition({ effect: "wave" }); <ThemeSwitch transition={transition} checked={dark} onCheckedChange={setDark} />. Without it the theme changes in one step, and Skia is not needed.
+- For a wave or another screen transition, install native-theme-transition and pass its function: const transition = useThemeTransition({ effect: "wave" }); <ThemeSwitch transition={transition} checked={dark} onCheckedChange={setDark} />. Without it the theme changes in one step, and Skia is not needed. native-wave has the wave of color as one too: const wave = useThemeWave(); <ThemeSwitch transition={wave} … />.
+- The switch turns first and the transition starts THEME_LEAD (240 ms) later, so the person sees that the press was taken. It does this by itself with every transition. For another control, set its own state first and start the transition after THEME_LEAD.
 - accessibilityLabel defaults to "Dark mode". Translate it, and keep it the same in both states.
 - Save the choice yourself, for example with AsyncStorage, and offer the system setting next to it with a SegmentedControl.
 
@@ -28,7 +29,7 @@ React Native package of Virtari Native (snapshot 0.1.0). It mirrors the web pack
 - It does not change the theme by itself. onCheckedChange has to.
 - It cannot be dragged. Use Switch for a setting that should follow the finger.
 
-Related package IDs: `native-theme-transition`, `native-switch`, `native-core`, `native-segmented-control`. Discover their focused skills from the catalog; do not load all packages at once.
+Related package IDs: `native-theme-transition`, `native-wave`, `native-switch`, `native-core`, `native-segmented-control`. Discover their focused skills from the catalog; do not load all packages at once.
 
 ## Always
 

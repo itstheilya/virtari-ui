@@ -1,7 +1,7 @@
 import { flushSync } from "react-dom";
-import { BURST_TIME, SURGE_TIME, burst, burstFront, createShaderLayer, surge, surgeFront, type ShaderPaletteInput } from "@virtari-packages/react-shaders";
+import { BURST_TIME, SURGE_TIME, burst, burstFront, createShaderLayer, surge, surgeFront, type BurstFront, type ShaderPaletteInput } from "@virtari-packages/react-shaders";
 import { prefersReducedMotion } from "@virtari-packages/utils";
-import { canBend, leanLens, lensHost, ringLens } from "./lens";
+import { canBend, leanLens, lensHost, frontLens } from "./lens";
 
 export type WaveFrom = "origin" | "top" | "bottom" | "start" | "end";
 type Point = { x: number; y: number };
@@ -19,7 +19,8 @@ export interface WaveOptions {
   /** What was pressed, or a point in the viewport. The ring leaves from it, and a band is centered on it. Default the middle. */
   origin?: Element | Point | null;
   /**
-   * A palette of the shaders, or one to four CSS colors. Default `dusk`. When the
+   * A palette of the shaders, or one to four CSS colors. Default `brand`, the
+   * colors of the box around it. When the
    * update changes the theme, give one for each theme that it can turn to.
    */
   palette?: ShaderPaletteInput | { dark: ShaderPaletteInput; light: ShaderPaletteInput };
@@ -33,6 +34,32 @@ const LEAN = 340;
 const PATIENCE = 700;
 const SIDES = ["top", "bottom", "start", "end"] as const;
 const ease = (x: number) => { const t = Math.min(1, Math.max(0, x)); return t * t * (3 - 2 * t); };
+
+/** Everything outside a soft outline with round corners: four corners and the four strips between them. */
+function cutOut({ left, top, right, bottom, round, soft }: BurstFront, width: number, height: number): string {
+  if (!soft) return "";
+  const r = Math.max(round, soft), snap = (value: number) => Math.round(value * devicePixelRatio) / devicePixelRatio, size = (value: number) => Math.max(0, value);
+  // Whole pixels of the screen, so that no line shows where two parts meet.
+  const x1 = snap(left + r), x2 = Math.max(x1, snap(right - r)), y1 = snap(top + r), y2 = Math.max(y1, snap(bottom - r));
+  const from = (r - soft).toFixed(1), to = (r + soft).toFixed(1), parts: [image: string, x: number, y: number, wide: number, high: number][] = [];
+  const add = (x: number, y: number, x3: number, y3: number, image: (cx: number, cy: number) => string) => {
+    const [a, b, c, d] = [size(x), size(y), Math.min(width, x3), Math.min(height, y3)];
+    if (c > a && d > b) parts.push([image(a, b), a, b, c - a, d - b]);
+  };
+  const corner = (cx: number, cy: number) => (a: number, b: number) => `radial-gradient(circle at ${cx - a}px ${cy - b}px, transparent ${from}px, #000 ${to}px)`;
+  const strip = (way: string, length: number) => () => `linear-gradient(to ${way}, transparent ${(length + +from).toFixed(1)}px, #000 ${(length + +to).toFixed(1)}px)`;
+  add(0, 0, x1, y1, corner(x1, y1));
+  add(x2, 0, width, y1, corner(x2, y1));
+  add(0, y2, x1, height, corner(x1, y2));
+  add(x2, y2, width, height, corner(x2, y2));
+  add(x1, 0, x2, y1, strip("top", Math.min(0, height - y1)));
+  add(x1, y2, x2, height, strip("bottom", Math.min(0, y2)));
+  add(0, y1, x1, y2, strip("left", Math.min(0, width - x1)));
+  add(x2, y1, width, y2, strip("right", Math.min(0, x2)));
+  if (!parts.length) return "mask-image: linear-gradient(transparent, transparent);";
+  const list = (each: (part: (typeof parts)[number]) => string) => parts.map(each).join(", ");
+  return `mask-image: ${list(([image]) => image)}; mask-position: ${list(([, x, y]) => `${x}px ${y}px`)}; mask-size: ${list(([, , , wide, high]) => `${wide}px ${high}px`)}; mask-repeat: no-repeat;`;
+}
 
 const motionIsOff = () => prefersReducedMotion() || document.documentElement.hasAttribute("data-vds-no-micro");
 /** Whoever asks for more contrast gets plain surfaces, as with every shader. */
@@ -73,10 +100,10 @@ export function prepareWave(from: WaveFrom = "origin"): void {
  * Sends a wave of color across the page or one box, and shows the change behind
  * it. Resolves when the new content is fully there; the last light fades after
  * that. With reduced motion, more contrast, animations turned off or no WebGL
- * the change happens in one step.
+ * the change happens in one step. See THIRD_PARTY_NOTICES.md.
  */
 export async function playWave(options: WaveOptions = {}): Promise<void> {
-  const { target = null, update, from = "origin", origin, palette = "dusk", lean = !target } = options;
+  const { target = null, update, from = "origin", origin, palette = "brand", lean = !target } = options;
   if (typeof document === "undefined") return update?.();
   const change = () => { if (update) flushSync(update); };
   const root = document.documentElement, host = (target ?? document.body) as HTMLElement;
@@ -130,7 +157,7 @@ export async function playWave(options: WaveOptions = {}): Promise<void> {
   const middle = across ? at.y / height : at.x / width;
 
   const leaning = !ring && lean && svg ? leanLens(svg, width, height, at.x, at.y) : null;
-  const ringing = ring && svg ? ringLens(svg, width, height, at.x, at.y, target ? 3 : 0) : null;
+  const ringing = ring && svg ? frontLens(svg, width, height, (progress) => burstFront(progress, width, height, at.x, at.y, corner), target ? 3 : 0, corner) : null;
   let transition: ViewTransition | null = null, holding = false, filter = "";
   /** While the browser holds the old content, only the group of the layer can bend what is behind it. */
   const bend = (next: string) => {
@@ -141,9 +168,9 @@ export async function playWave(options: WaveOptions = {}): Promise<void> {
 
   const paint = (progress: number, light: number, pull: number) => {
     if (ring) {
-      const front = burstFront(progress, width, height, at.x, at.y);
+      const front = burstFront(progress, width, height, at.x, at.y, corner);
       layer.paint({ progress, x: mirror ? 1 - at.x / width : at.x / width, y: at.y / height, corner }, { mirror });
-      if (ringing) bend(front.force > 0.01 ? ringing.set(front.radius, 90 * front.unit, 20 * front.unit * front.force, 9 * front.unit * front.force) : "");
+      if (ringing) bend(front.force > 0.01 ? ringing.set(front, 20 * front.unit * front.force, 9 * front.unit * front.force) : "");
       return front.gone;
     }
     layer.paint({ progress, side, at: !across && mirror ? 1 - middle : middle, light }, { mirror });
@@ -155,16 +182,15 @@ export async function playWave(options: WaveOptions = {}): Promise<void> {
   };
 
   /** What is left of the old content: a soft edge where the front is. */
-  const mask = (progress: number) => {
+  const mask = (progress: number): string => {
     if (ring) {
-      const { radius, soft } = burstFront(progress, width, height, at.x, at.y);
-      return `radial-gradient(circle at ${at.x.toFixed(1)}px ${at.y.toFixed(1)}px, transparent ${Math.max(0, radius - soft).toFixed(1)}px, #000 ${(radius + soft).toFixed(1)}px)`;
+      return cutOut(burstFront(progress, width, height, at.x, at.y, corner), width, height);
     }
     // A wide ellipse, whose tip has the same bow as the band.
     const { at: front, soft } = surgeFront(progress), tall = 1.94, long = across ? height : width, deep = across ? width : height;
     const center = (backwards ? 1 - (front - tall) : front - tall) * deep, size = [2 * long, tall * deep], spot = [middle * long, center];
     if (across) { size.reverse(); spot.reverse(); }
-    return `radial-gradient(${size.map((each) => `${each.toFixed(0)}px`).join(" ")} at ${spot.map((each) => `${each.toFixed(1)}px`).join(" ")}, transparent ${(100 * (1 - soft / tall)).toFixed(2)}%, #000 ${(100 * (1 + soft / tall)).toFixed(2)}%)`;
+    return `mask-image: radial-gradient(${size.map((each) => `${each.toFixed(0)}px`).join(" ")} at ${spot.map((each) => `${each.toFixed(1)}px`).join(" ")}, transparent ${(100 * (1 - soft / tall)).toFixed(2)}%, #000 ${(100 * (1 + soft / tall)).toFixed(2)}%);`;
   };
 
   /* The old and the new content carry different names, so each gets a box of its
@@ -186,7 +212,7 @@ ${target ? `:root ${subject}${subject} { view-transition-name: ${id}-${which} !i
 ::view-transition-group(${id}-old) { z-index: 2; }
 ::view-transition-group(${id}) { z-index: 3; }`;
   const cut = (progress: number) => sheet.replaceSync(`${names("new")}
-::view-transition-image-pair(${id}-old) { mask-image: ${mask(progress)}; }
+::view-transition-image-pair(${id}-old) { ${mask(progress)} }
 ::view-transition-group(${id}) { backdrop-filter: ${filter || "none"}; }`);
 
   const frames = (each: (passed: number) => boolean) => new Promise<void>((resolve) => {

@@ -9,15 +9,19 @@ const SOURCE = `
 uniform shader image;
 uniform float2 size;
 uniform float2 origin;
-// 0 top, 1 bottom, 2 left, 3 right, 4 a ring.
+// 0 top, 1 bottom, 2 left, 3 right, 4 a front that leaves one place.
 uniform float side;
 uniform float middle;
 uniform float front;
 uniform float soft;
-// Of the ring: its width, how far it pushes and how much it blurs.
-uniform float3 ring;
+// The outline of that front: left, top, right, bottom, and its round corners.
+uniform float4 outline;
+uniform float round1;
+// Its width, how far it pushes and how much it blurs.
+uniform float3 band;
 uniform float lean;
 uniform float rim;
+uniform float corner;
 
 float bell(float x) { return exp(-x * x); }
 
@@ -29,10 +33,16 @@ half4 main(float2 p) {
   float blur = 0.0;
   float kept;
   if (side > 3.5) {
-    kept = (far - front) / max(soft, 0.001);
-    float off = (far - front) / ring.x;
-    move = -away * ring.y * bell(off / (off > 0.0 ? 0.85 : 1.5)) * min(1.0, 3.0 * far / max(front, 1.0));
-    blur = ring.z * bell(off / (off > 0.0 ? 0.6 : 1.6));
+    float2 there = p - 0.5 * (outline.xy + outline.zw);
+    float2 q = abs(there) - 0.5 * (outline.zw - outline.xy) + round1;
+    float bow = length(max(q, float2(0.0)));
+    float off = bow + min(max(q.x, q.y), 0.0) - round1;
+    kept = off / max(soft, 0.001);
+    off /= band.x;
+    // Straight away from the outline: along the round corner, or along the nearer side.
+    float2 out1 = bow > 0.0 ? max(q, float2(0.0)) / bow : (q.x > q.y ? float2(1.0, 0.0) : float2(0.0, 1.0));
+    move = -sign(there) * out1 * band.y * (off > 0.0 ? bell(off / 0.85) : bell(off / 0.8) * min(1.0, bow / (0.3 * round1 + 1.0)));
+    blur = band.z * bell(off / (off > 0.0 ? 0.6 : 0.7));
   } else {
     bool across = side > 1.5;
     float along = across ? p.x / size.x : p.y / size.y;
@@ -47,9 +57,10 @@ half4 main(float2 p) {
   }
   kept = clamp(0.5 + 0.5 * kept, 0.0, 1.0);
   if (kept <= 0.0) return half4(0.0);
-  // The border of a box keeps its place.
-  float2 edge = min(p, size - p);
-  float inner = step(rim, min(edge.x, edge.y));
+  // The border of a box keeps its place, round corners included.
+  float2 edge = abs(p - 0.5 * size) - 0.5 * size + corner;
+  float inside = corner - length(max(edge, float2(0.0))) - min(max(edge.x, edge.y), 0.0);
+  float inner = rim > 0.0 ? clamp((inside - rim) / 12.0, 0.0, 1.0) : 1.0;
   move *= inner;
   blur *= inner;
   half4 color = image.eval(p + move);

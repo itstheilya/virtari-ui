@@ -29,6 +29,9 @@ export interface ThemeSwitchProps extends Omit<PressableProps, "children" | "sca
   style?: StyleProp<ViewStyle>;
 }
 
+/** A change the switch already shows and the app does not yet. */
+interface Turn { timer: ReturnType<typeof setTimeout>; change: () => void }
+
 /** Turns the dark theme on and off, with the same eight drawings as on the web. */
 export function ThemeSwitch({
   checked: given, defaultChecked = false, onCheckedChange, look = "morph", size = "md", transition, disabled,
@@ -43,7 +46,9 @@ export function ThemeSwitch({
   /** What the switch shows while the app has not followed yet. A quick second press turns it back. */
   const [ahead, setAhead] = useState<boolean | null>(null);
   const heading = useRef<boolean | null>(null);
-  const waiting = useRef<{ timer: ReturnType<typeof setTimeout>; change: () => void } | null>(null);
+  const waiting = useRef<Turn | null>(null);
+  /** The transition that is on now. A change made meanwhile waits for its end, so two never run at once. */
+  const running = useRef<Promise<unknown> | null>(null);
   const shown = ahead ?? checked;
   const { width, height, radius } = switchBox(theme, look, size);
   const track = look in TRACKS;
@@ -69,8 +74,15 @@ export function ThemeSwitch({
       if (heading.current === next) { heading.current = null; setAhead(null); }
       setChecked(next);
     };
-    if (!transition || reduced) change();
-    else waiting.current = { change, timer: setTimeout(() => { waiting.current = null; transition(change, { origin: root }); }, THEME_LEAD) };
+    if (!transition || reduced) return change();
+    const start = () => {
+      if (waiting.current !== turn) return;
+      waiting.current = null;
+      const run: Promise<unknown> = Promise.resolve(transition(change, { origin: root })).catch(() => {}).finally(() => { if (running.current === run) running.current = null; });
+      running.current = run;
+    };
+    const turn: Turn = { change, timer: setTimeout(() => { if (running.current) void running.current.then(start); else start(); }, THEME_LEAD) };
+    waiting.current = turn;
   };
   // Removed while the app was about to follow: the choice still counts.
   useEffect(() => () => {

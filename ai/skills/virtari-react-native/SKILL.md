@@ -226,5 +226,6 @@ Set `surfaceStyle` once on the provider, never as a string. A glass mode brings 
 - `virtari-native-tree-view`: Nested rows that unfold in place, with optional single or multiple selection.
 - `virtari-native-utils`: Springs, fades and the small hooks every Virtari Native component is built with.
 - `virtari-native-visually-hidden`: Text that a screen reader speaks and nobody sees.
+- `virtari-native-wave`: Sends one wave of color across the app or a box, for a change of theme, a box whose content changes or a confirmation, drawn with Skia. The new content comes in behind the wave, and the wave bends what it passes.
 
 Icons: import each icon by itself, `import IconCheck from "@tabler/icons-react-native/IconCheck"`, because the package index loads thousands. The names are the same as on the web; with the MCP server search the `icons` collection.

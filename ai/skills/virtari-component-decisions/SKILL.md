@@ -28,6 +28,7 @@ Never: change a component's look by editing it, reach into its classes or DOM fr
 | Go to another page | A link, or `Button` with `asChild` around the link. | `Button` with a click handler that changes the address. |
 | Several actions that belong together | `ButtonGroup` | Buttons with hand-set margins. |
 | An action that stays on, such as bold or mute | `Toggle` | `Button` with its own pressed color. |
+| Choose the light or the dark theme | `ThemeSwitch` | `Switch` or a `Button` with a sun icon that changes the page at once. |
 | Copy a value | `CopyButton` | `Button` with a copy icon and its own state. |
 | A setting that applies at once | `Switch` | `Checkbox`. |
 | A yes or no that is sent with a form | `Checkbox` | `Switch`. |

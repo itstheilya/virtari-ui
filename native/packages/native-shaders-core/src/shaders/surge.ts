@@ -11,7 +11,8 @@ const CURVE = 0.16, TIGHT = 19;
  * behind its middle: the next page or theme is shown behind it. Drawn in two
  * steps. While `progress` is 0 it waits at the side, as bright as `light`; then
  * `progress` runs from 0 to 1 in equal steps over `SURGE_TIME`. `surgeFront`
- * says where the front is, to cut the old page along it.
+ * says where the front is, to cut the old page along it. See
+ * THIRD_PARTY_NOTICES.md.
  */
 export const surge: ShaderDefinition<"progress" | "side" | "at" | "light"> = {
   name: "surge",

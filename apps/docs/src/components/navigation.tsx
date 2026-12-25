@@ -1,5 +1,5 @@
 import type { ReactNode } from "react";
-import { IconBook2, IconRuler, IconPalette, IconTypography, IconIcons, IconLayoutBoard, IconLayout, IconLayoutNavbar, IconCompass, IconLayoutBottombar, IconLayoutSidebar, IconTool, IconLanguage, IconClick, IconCursorText, IconNumbers, IconForms, IconSelector, IconSquareCheck, IconCircleDot, IconSunMoon, IconToggleLeft, IconToggleRight, IconAdjustmentsHorizontal, IconCalendar, IconLayoutList, IconCode, IconTag, IconUserCircle, IconCards, IconHeading, IconLetterT, IconSeparatorHorizontal, IconKeyboard, IconProgress, IconSquareRounded, IconLoader2, IconMessage2, IconAlertCircle, IconAlertTriangle, IconMenu, IconBell, IconChevronRight, IconLayoutGrid, IconChevronDown, IconArrowsVertical, IconTable, IconPackage, IconBuildingStore, IconTableRow, IconUpload, IconTerminal2, IconGitBranch, IconCircle, IconChartHistogram, IconSparkles } from "@virtari-packages/react-icons";
+import { IconBook2, IconRuler, IconPalette, IconTypography, IconIcons, IconLayoutBoard, IconLayout, IconLayoutNavbar, IconCompass, IconLayoutBottombar, IconLayoutSidebar, IconTool, IconLanguage, IconClick, IconCursorText, IconNumbers, IconForms, IconSelector, IconSquareCheck, IconCircleDot, IconSunMoon, IconToggleLeft, IconToggleRight, IconAdjustmentsHorizontal, IconCalendar, IconLayoutList, IconCode, IconTag, IconUserCircle, IconCards, IconHeading, IconLetterT, IconSeparatorHorizontal, IconKeyboard, IconProgress, IconSquareRounded, IconLoader2, IconMessage2, IconAlertCircle, IconAlertTriangle, IconMenu, IconBell, IconChevronRight, IconLayoutGrid, IconChevronDown, IconArrowsVertical, IconTable, IconPackage, IconBuildingStore, IconTableRow, IconUpload, IconTerminal2, IconGitBranch, IconCircle, IconChartHistogram, IconSparkles, IconRipple } from "@virtari-packages/react-icons";
 
 const navIconProps = { size: 16, stroke: 1.75 } as const;
 
@@ -36,6 +36,7 @@ const ICONS: Record<string, ReactNode> = {
   checkbox: <IconSquareCheck {...navIconProps} />,
   "radio-group": <IconCircleDot {...navIconProps} />,
   "segmented-control": <IconLayoutGrid {...navIconProps} />,
+  wave: <IconRipple {...navIconProps} />,
   "theme-switch": <IconSunMoon {...navIconProps} />,
   switch: <IconToggleLeft {...navIconProps} />,
   toggle: <IconToggleRight {...navIconProps} />,
@@ -169,6 +170,7 @@ export const NAV_ITEMS: NavGroupData[] = [
       "empty-state",
       "error-page",
       "shaders",
+      "wave",
     ],
   },
   {

@@ -19,6 +19,7 @@ React Native package of Virtari Native (snapshot 0.1.0). It has no web twin; the
 
 - Put ThemeTransition around the whole app, outside VirtariProvider, so its picture also holds dialogs and the background.
 - Call useThemeTransition inside VirtariProvider. It returns a function that takes the update: start(() => setTheme("dark"), { effect: "wave" }). Options given to the hook are the defaults.
+- Let the control show its new state first and start THEME_LEAD (240 ms, from native-theme-switch) later. ThemeSwitch does this by itself.
 - wave, drip and blinds start at one side, set with from: top, bottom, start or end. ripple and circle grow from origin, a ref to a view or a point in the window. ThemeSwitch passes itself as the origin.
 - water and droplet are a shader. The old theme is seen through a swell of water from one side, or a ring from origin, that bends it and splits its colors. The new theme behind the water is the live app and is not bent.
 - crest is the ribbon of color ahead of wave, drip and ripple. It defaults to the primary color. Pass false to leave it out.
@@ -31,7 +32,7 @@ React Native package of Virtari Native (snapshot 0.1.0). It has no web twin; the
 - Content the system draws in a window of its own, such as a native modal, is not in the picture.
 - In a browser the theme changes in one step. There, use react-theme-switch.
 
-Related package IDs: `native-theme-switch`, `native-core`. Discover their focused skills from the catalog; do not load all packages at once.
+Related package IDs: `native-theme-switch`, `native-core`, `native-wave`. Discover their focused skills from the catalog; do not load all packages at once.
 
 ## Always
 

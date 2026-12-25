@@ -18,7 +18,8 @@ export interface WaveOptions {
   /** What was pressed: a ref to a view, or a point in the window. The ring leaves from it, and a band is centered on it. Default the middle. */
   origin?: Origin | null;
   /**
-   * A palette of the shaders, or one to four theme colors. Default `dusk`. When the
+   * A palette of the shaders, or one to four theme colors. Default `brand`, the
+   * colors of the theme. When the
    * update changes the theme, give one for each theme that it can turn to.
    */
   palette?: ShaderPaletteInput | { dark: ShaderPaletteInput; light: ShaderPaletteInput };
@@ -33,7 +34,7 @@ function usePlay(pick: (context: { near: Stage; app: Stage } | null) => Stage | 
   const reduced = useReducedMotion(), mirror = useDirection() === "rtl";
   const themeNow = useEvent(() => theme);
   const play = useEvent((given: WaveOptions): Promise<void> => {
-    const { update, from = "origin", origin, palette = "dusk", lean } = given, stage = pick(context);
+    const { update, from = "origin", origin, palette = "brand", lean } = given, stage = pick(context);
     // More contrast asks for plain surfaces, as with every shader.
     if (!stage || reduced || options.highContrast) {
       update?.();

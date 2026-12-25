@@ -7,7 +7,7 @@ const RIM = 3;
 
 /** What one wave needs, in points of the box it crosses. */
 export interface Course {
-  /** 0 top, 1 bottom, 2 left, 3 right, 4 a ring. */
+  /** 0 top, 1 bottom, 2 left, 3 right, 4 a front that leaves one place. */
   side: number;
   x: number;
   y: number;
@@ -34,10 +34,10 @@ const progressOf = (course: Course, passed: number) => {
 };
 
 /** Whether nothing is left of the old content after `passed` milliseconds. */
-export function isOver(course: Course, passed: number, width: number, height: number): boolean {
+export function isOver(course: Course, passed: number, width: number, height: number, corner: number): boolean {
   "worklet";
   const progress = progressOf(course, passed);
-  return course.side === 4 ? burstFront(progress, width, height, course.x, course.y).gone : surgeFront(progress).gone;
+  return course.side === 4 ? burstFront(progress, width, height, course.x, course.y, corner).gone : surgeFront(progress).gone;
 }
 
 /** The numbers of `burst`. The shader is turned over in a right-to-left page, so `x` is as well. */
@@ -64,14 +64,14 @@ export function bandParams(course: Course, passed: number, width: number, height
 }
 
 /** The uniforms of `bend`. */
-export function bendUniforms(course: Course, passed: number, width: number, height: number) {
+export function bendUniforms(course: Course, passed: number, width: number, height: number, corner: number) {
   "worklet";
   const { side, x, y } = course, wait = waitOf(course), progress = progressOf(course, passed);
-  const common = { size: [width, height], origin: [x, y], side, middle: middleOf(course, width, height), rim: course.box ? RIM : 0 };
+  const common = { size: [width, height], origin: [x, y], side, middle: middleOf(course, width, height), rim: course.box ? RIM : 0, corner: Math.min(corner, width / 2, height / 2) };
   if (side === 4) {
-    const { radius, soft, force, unit } = burstFront(progress, width, height, x, y);
-    return { ...common, front: radius, soft, ring: [90 * unit, 20 * unit * force, 9 * unit * force], lean: 0 };
+    const { left, top, right, bottom, round, soft, force, unit } = burstFront(progress, width, height, x, y, corner);
+    return { ...common, front: 0, outline: [left, top, right, bottom], round1: round, soft, band: [90 * unit, 20 * unit * force, 9 * unit * force], lean: 0 };
   }
   const { at, soft } = surgeFront(progress), back = Math.max(0, 1 - Math.max(0, passed - wait) / 260);
-  return { ...common, front: at, soft, ring: [1, 0, 0], lean: course.lean ? ease(passed / wait) * back * back : 0 };
+  return { ...common, front: at, soft, outline: [0, 0, 0, 0], round1: 0, band: [1, 0, 0], lean: course.lean ? ease(passed / wait) * back * back : 0 };
 }

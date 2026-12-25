@@ -238,6 +238,8 @@ The components already move. Do not add press, hover, enter or exit motion on to
 - Exits are shorter than entrances and never bounce.
 - Animate `transform` and `opacity`. Not width, height, margins or offsets.
 - Nothing moves by itself for over five seconds without a pause control, except a busy indicator.
+- A control that changes the theme shows its new state first. The app follows `THEME_LEAD` (240 ms) later, with every effect. `ThemeSwitch` does this by itself; another control sets its own state and then calls the transition after `THEME_LEAD`.
+- A wave (`native-wave`) is for a rare moment that means something: the theme, a box that becomes something else because of an action, an important success. Never for navigation, tabs, menus, a list that refreshes, an error or a destructive action. The result is also written in words.
 - A gesture is never the only way. Add buttons or `accessibilityActions` that do the same.
 
 ### Breakpoints

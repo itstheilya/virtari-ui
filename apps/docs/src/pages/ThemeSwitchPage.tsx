@@ -44,7 +44,7 @@ export function ThemeSwitchPage() {
 
   return (
     <>
-      <Section title="Looks" description="Eight drawings of the same switch. Each one here also shows a page transition.">
+      <Section title="Looks" description="Eight drawings of the same switch. The switch turns first and the page follows. Each one here also shows a page transition.">
         <Grid gap="md">
           {LOOKS.map(({ look, name, effect }) => (
             <Card key={look}>
@@ -99,15 +99,19 @@ const { dark, setPreference } = useTheme();
 />`} />
       </Section>
 
-      <Section title="Light, dark or system" description="Any control can run a transition. This one offers all three choices.">
-        <VirtariCodeBlock renderer="static" language="tsx" code={`import { startThemeTransition, useTheme, type ThemePreference } from "@virtari-packages/react-theme-switch";
+      <Section title="Light, dark or system" description="Any control can run a transition. It shows the new choice first, then starts the transition with THEME_LEAD, so the choice is seen before the page changes.">
+        <VirtariCodeBlock renderer="static" language="tsx" code={`import { THEME_LEAD, startThemeTransition, useTheme, type ThemePreference } from "@virtari-packages/react-theme-switch";
 
 const { preference, setPreference } = useTheme();
+const [chosen, setChosen] = useState(preference);
 
 <SegmentedControl
   aria-label="Theme"
-  value={preference}
-  onValueChange={(next) => startThemeTransition(() => setPreference(next as ThemePreference), { effect: "wave" })}
+  value={chosen}
+  onValueChange={(next) => {
+    setChosen(next as ThemePreference);
+    void startThemeTransition(() => setPreference(next as ThemePreference), { effect: "wave", lead: THEME_LEAD });
+  }}
 >
   <SegmentedControlItem value="light">Light</SegmentedControlItem>
   <SegmentedControlItem value="system">System</SegmentedControlItem>

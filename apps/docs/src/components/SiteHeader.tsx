@@ -6,6 +6,7 @@ import { ariaKeyShortcuts, useKeyboardPlatform } from "@virtari-packages/utils";
 import { CommandDialog, CommandInput, CommandList, CommandGroup, CommandItem, CommandEmpty } from "@virtari-packages/react-command";
 import { IconMenu2, IconAdjustmentsHorizontal, IconSearch } from "@virtari-packages/react-icons";
 import { ThemeSwitch } from "@virtari-packages/react-theme-switch";
+import { themeWave } from "@virtari-packages/react-wave";
 import { SettingsDrawer } from "./SettingsDrawer";
 import { Logo } from "./branding/Logo";
 import { NAV_ITEMS, getPageIcon } from "./navigation";
@@ -13,6 +14,8 @@ import { isComponentPage } from "../site/catalog";
 import { useSite } from "../site/useSite";
 import type { RadiusMode, Direction, SurfaceStyle } from "../App";
 import type { Locale } from "../i18n";
+
+const THEME_WAVE = themeWave();
 
 export type SiteSettings = {
   dark: boolean; onToggleDark: (v: boolean) => void;
@@ -53,7 +56,7 @@ export function SiteHeader(p: HeaderProps) {
       <nav aria-label={say("Site", "سایت")}>{links.map(([page, name, current]) => <a key={page} href={p.hrefFor(page)} data-current={current || undefined}>{name}</a>)}</nav>
       <div className="site-tools">
         <Button variant="ghost" color="contrast" className="site-search" onClick={() => setSearchOpen(true)} aria-label={say("Search", "جست‌وجو")} aria-keyshortcuts={ariaKeyShortcuts("mod+k", keyboardPlatform)}><IconSearch size={18}/><KbdShortcut combo="mod+k" /></Button>
-        <ThemeSwitch className="site-theme" look="sky" effect="wave" size="sm" checked={p.dark} onCheckedChange={p.onToggleDark} aria-label={say("Dark theme", "حالت تیره")} />
+        <ThemeSwitch className="site-theme" look="sky" effect={THEME_WAVE} size="sm" checked={p.dark} onCheckedChange={p.onToggleDark} aria-label={say("Dark theme", "حالت تیره")} />
         <Button ref={settingsButton} variant="ghost" color="contrast" onClick={() => setSettingsOpen(true)} aria-label={t("settings.open")} aria-expanded={settingsOpen}><IconAdjustmentsHorizontal size={18}/></Button>
       </div>
     </header>

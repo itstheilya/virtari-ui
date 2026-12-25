@@ -15,16 +15,67 @@ React Native packages ship no stylesheet. Styles are objects built from the them
 
 - `Shader` (export) from `@virtari-packages/native-shaders`; source: `native/packages/native-shaders/src/index.ts`.
 - `ShaderProps` (type) from `@virtari-packages/native-shaders`; source: `native/packages/native-shaders/src/index.ts`.
+- `ShaderLayer` (export) from `@virtari-packages/native-shaders`; source: `native/packages/native-shaders/src/index.ts`.
+- `ShaderLayerProps` (type) from `@virtari-packages/native-shaders`; source: `native/packages/native-shaders/src/index.ts`.
 - `useShaderTouch` (export) from `@virtari-packages/native-shaders`; source: `native/packages/native-shaders/src/index.ts`.
 - `ShaderTouch` (type) from `@virtari-packages/native-shaders`; source: `native/packages/native-shaders/src/index.ts`.
 - `ShaderTouchEvent` (type) from `@virtari-packages/native-shaders`; source: `native/packages/native-shaders/src/index.ts`.
 - `ShaderTouchFeed` (type) from `@virtari-packages/native-shaders`; source: `native/packages/native-shaders/src/index.ts`.
 - `ShaderTouchHandlers` (type) from `@virtari-packages/native-shaders`; source: `native/packages/native-shaders/src/index.ts`.
 - `canvasPlan` (export) from `@virtari-packages/native-shaders`; source: `native/packages/native-shaders/src/index.ts`.
+- `readPalette` (export) from `@virtari-packages/native-shaders`; source: `native/packages/native-shaders/src/index.ts`.
 - `CanvasPlan` (type) from `@virtari-packages/native-shaders`; source: `native/packages/native-shaders/src/index.ts`.
+- `ShaderColors` (type) from `@virtari-packages/native-shaders`; source: `native/packages/native-shaders/src/index.ts`.
 - `ShaderPaletteInput` (type) from `@virtari-packages/native-shaders`; source: `native/packages/native-shaders/src/index.ts`.
 
 ## Source type declarations
+
+Source: `native/packages/native-shaders/src/compile.ts`
+
+```tsx
+export function compile(shader: ShaderDefinition): SkRuntimeEffect | null;
+```
+
+Source: `native/packages/native-shaders/src/compile.ts`
+
+```tsx
+export type Four = [number, number, number, number];
+```
+
+Source: `native/packages/native-shaders/src/compile.ts`
+
+```tsx
+export interface Spec { key: string; default: number; min: number; max: number }
+```
+
+Source: `native/packages/native-shaders/src/compile.ts`
+
+```tsx
+export function clampParams(specs: readonly Spec[], values: Partial<Record<string, number>>): Four;
+```
+
+Source: `native/packages/native-shaders/src/Layer.tsx`
+
+```tsx
+export interface ShaderLayerProps<P extends string = string> {
+  shader: ShaderDefinition<P>;
+  /** From `readPalette`. */
+  colors: ShaderColors;
+  /** Of the box it lies over, in points. */
+  width: number;
+  height: number;
+  /** A worklet that returns the numbers of the shader from shared values. */
+  params: () => Partial<Record<P, number>>;
+  /** Turned over, as in a right-to-left page. */
+  mirror?: boolean;
+}
+```
+
+Source: `native/packages/native-shaders/src/Layer.tsx`
+
+```tsx
+export function ShaderLayer<P extends string = string>({ shader, colors, width, height, params, mirror = false }: ShaderLayerProps<P>);
+```
 
 Source: `native/packages/native-shaders/src/Shader.tokens.ts`
 
@@ -35,7 +86,13 @@ export type ShaderPaletteInput = ShaderPaletteName | readonly string[];
 Source: `native/packages/native-shaders/src/Shader.tokens.ts`
 
 ```tsx
-export function readPalette(theme: Theme, palette: ShaderPaletteInput, fill: boolean, ground?: string): { palette: ShaderPalette; dark: boolean };
+export interface ShaderColors { palette: ShaderPalette; dark: boolean }
+```
+
+Source: `native/packages/native-shaders/src/Shader.tokens.ts`
+
+```tsx
+export function readPalette(theme: Theme, palette: ShaderPaletteInput, fill: boolean, ground?: string): ShaderColors;
 ```
 
 Source: `native/packages/native-shaders/src/Shader.tokens.ts`
@@ -187,7 +244,9 @@ export function useShaderTouch(): ShaderTouch;
 
 ## Source files
 
+- `native/packages/native-shaders/src/compile.ts`
 - `native/packages/native-shaders/src/index.ts`
+- `native/packages/native-shaders/src/Layer.tsx`
 - `native/packages/native-shaders/src/Shader.tokens.ts`
 - `native/packages/native-shaders/src/Shader.tsx`
 - `native/packages/native-shaders/src/touch.ts`

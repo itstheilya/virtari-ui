@@ -79,7 +79,8 @@ describe.each(shaders.map((shader) => [shader.name, shader] as const))("%s", (_n
     const pixels = draw(shader, shader.still, dark);
     expect(pixels.some((value) => Number.isNaN(value))).toBe(false);
     const alphas = pixels.filter((_, index) => index % 4 === 3);
-    if (shader.kind === "field") expect(alphas.every((alpha) => alpha === 255)).toBe(true);
+    // Only the band of surge is drawn, over the page it crosses.
+    if (shader.kind === "field" && shader.name !== "surge") expect(alphas.every((alpha) => alpha === 255)).toBe(true);
     // A layer that only shows a touch is empty at rest. The next test draws it under a finger.
     else if (shader.input?.includes("trail")) expect(alphas.every((alpha) => alpha === 0)).toBe(true);
     else expect(alphas.some((alpha) => alpha > 0)).toBe(true);

@@ -49,7 +49,7 @@ export function Wave({ children, radius = 0, style, ref }: WaveProps) {
   const turn = useRef(0);
   const passed = useSharedValue(0);
   /** The course of this wave, for the moment at which the old content has gone. */
-  const watched = useSharedValue<{ turn: number; course: Course; width: number; height: number } | null>(null);
+  const watched = useSharedValue<{ turn: number; course: Course; width: number; height: number; corner: number } | null>(null);
 
   const hold = useCallback((next: Picture | null) => {
     const last = held.current;
@@ -77,7 +77,7 @@ export function Wave({ children, radius = 0, style, ref }: WaveProps) {
     held.current = null;
   }, [passed]);
   useAnimatedReaction(
-    () => { const now = watched.value; return now && isOver(now.course, passed.value, now.width, now.height) ? now.turn : 0; },
+    () => { const now = watched.value; return now && isOver(now.course, passed.value, now.width, now.height, now.corner) ? now.turn : 0; },
     (now, before) => { if (now && now !== before) scheduleOnRN(arrive, now); },
   );
 
@@ -119,11 +119,11 @@ export function Wave({ children, radius = 0, style, ref }: WaveProps) {
     const { width, height } = live.current.width ? live.current : at;
     const now = theme(), colors = readPalette(now, dark, false);
     setShow({ course, colors: colors.dark ? colors : readPalette(now, light, false), mirror });
-    watched.value = { turn: mine, course, width, height };
+    watched.value = { turn: mine, course, width, height, corner: radius };
     const time = timeOf(course);
     passed.value = withTiming(time, { duration: time, easing: Easing.linear, reduceMotion: ReduceMotion.Never }, (whole) => { "worklet"; if (whole) scheduleOnRN(end, mine); });
     await arrived;
-  }, [box, passed, watched, hold, end]);
+  }, [box, radius, passed, watched, hold, end]);
 
   useImperativeHandle(ref, () => ({ play }), [play]);
   const context = useMemo(() => ({ near: play, app: around?.app ?? play }), [play, around]);
@@ -143,7 +143,7 @@ export function Wave({ children, radius = 0, style, ref }: WaveProps) {
         >
           {/* Always mounted: a canvas that starts with the picture shows it some frames late, and the new content would flash. */}
           <Canvas style={StyleSheet.absoluteFill}>
-            {picture ? <Old picture={picture} course={show?.course ?? null} passed={passed} /> : null}
+            {picture ? <Old picture={picture} course={show?.course ?? null} radius={radius} passed={passed} /> : null}
           </Canvas>
           {show && size.width > 0 && size.height > 0 ? <Color {...show} {...size} radius={radius} passed={passed} /> : null}
         </View>
@@ -154,8 +154,8 @@ export function Wave({ children, radius = 0, style, ref }: WaveProps) {
 
 const RESTING: Course = { side: 0, x: 0, y: 0, lean: false, box: false };
 
-function Old({ picture: { image, width, height }, course, passed }: { picture: Picture; course: Course | null; passed: SharedValue<number> }) {
-  const uniforms = useDerivedValue(() => ({ ...bendUniforms(course ?? RESTING, passed.value, width, height), ...(course ? null : { front: -9 }) }));
+function Old({ picture: { image, width, height }, course, radius, passed }: { picture: Picture; course: Course | null; radius: number; passed: SharedValue<number> }) {
+  const uniforms = useDerivedValue(() => ({ ...bendUniforms(course ?? RESTING, passed.value, width, height, radius), ...(course ? null : { front: -9 }) }));
   return (
     <Fill>
       <Shader source={bend() as SkRuntimeEffect} uniforms={uniforms}>

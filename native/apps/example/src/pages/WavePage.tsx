@@ -20,7 +20,7 @@ export function WavePage() {
       <Demo title="Theme" description="The switch turns first. Then the wave brings the new theme.">
         <DemoRow><ThemeSwitch look="sky" size="lg" checked={dark} onCheckedChange={setDark} transition={themeWave} /></DemoRow>
       </Demo>
-      <Demo title="A box that changes" description="The ring leaves the button and the new content is behind it.">
+      <Demo title="A box that changes" description="The wave leaves the button, takes the shape of the box and the new content is behind it.">
         <Wave ref={box} radius={theme.radius.card}>
           <Card>
             <CardHeader>
@@ -28,13 +28,13 @@ export function WavePage() {
               <CardDescription>{paid ? "The receipt is in your inbox." : "$24 each month for five people."}</CardDescription>
             </CardHeader>
             <CardFooter>
-              <Button ref={pay} onPress={() => void across({ origin: pay, palette: paid ? "dusk" : "moss", update: () => setPaid(!paid) })}>{paid ? "Start again" : "Pay now"}</Button>
+              <Button ref={pay} onPress={() => void across({ origin: pay, update: () => setPaid(!paid) })}>{paid ? "Start again" : "Pay now"}</Button>
             </CardFooter>
           </Card>
         </Wave>
       </Demo>
       <Demo title="Confirmation" description="Nothing changes. The wave says that it worked.">
-        <DemoRow><Button ref={save} variant="soft" onPress={() => void wave({ origin: save, palette: "moss" })}>Save changes</Button></DemoRow>
+        <DemoRow><Button ref={save} variant="soft" onPress={() => void wave({ origin: save })}>Save changes</Button></DemoRow>
       </Demo>
     </>
   );

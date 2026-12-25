@@ -8,6 +8,10 @@ Virtari includes or adapts the work below.
   Copyright (c) 2013 Panayiotis Lipiridis
 - Liquid Glass UI, https://github.com/bilalgursen/liquid-glass (motion and glass)
   Copyright (c) 2026 Bilal Abdullah Gürşen
+- Distortion Waves, https://github.com/Jakubantalik/Libraries.dev (ring wave)
+  Copyright (c) 2026 Jakub Antalik
+- glimm, https://glimm.dev (theme wave and lean)
+  Copyright (c) 2026 Noman Ijaz - iamnoman.com
 - https://github.com/unzoid/liquid-glass (tab bar), https://github.com/Glass-HQ/liquid-glass (pull)
   Copyright (c) 2026 Glass HQ
   Copyright (c) 2026 unzoid

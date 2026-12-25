@@ -339,9 +339,9 @@
     {
       "id": "react-shaders",
       "category": "display",
-      "description": "Draw themed backgrounds and textures on the graphics chip for chosen places: a hero, a card header, an empty state, one marked card, and shaders that answer touch, drag, scroll or a control. One Shader component, 35 shaders, nine palettes, one shared WebGL context.",
+      "description": "Draw themed backgrounds and textures on the graphics chip for chosen places: a hero, a card header, an empty state, one marked card, and shaders that answer touch, drag, scroll or a control. One Shader component, 37 shaders, nine palettes, one shared WebGL context.",
       "guidance": [
-        "Import Shader and each shader by name (such as mesh, ripple or swipe) and import @virtari-packages/react-shaders/styles once. In a source-owned project, virtari add shaders installs the component with mesh only. Add each other shader you draw with virtari add shader-<name>, or a group with shaders-touch, shaders-scroll, shaders-controls or shaders-backgrounds, and import it from <target>/lib/shaders-core/shaders/<name>.",
+        "Import Shader and each shader by name (such as mesh, ripple or swipe) and import @virtari-packages/react-shaders/styles once. In a source-owned project, virtari add shaders installs the component with mesh only. Add each other shader you draw with virtari add shader-<name>, or a group with shaders-touch, shaders-scroll, shaders-controls, shaders-waves or shaders-backgrounds, and import it from <target>/lib/shaders-core/shaders/<name>.",
         "Wrap content with <Shader shader={mesh}> to give it a background, or put <Shader fill … /> as the first child of a positioned parent such as Card to lie behind its content.",
         "Pick by place: mesh is the default background, smoke the quietest one behind text, silk and aurora for heroes and bands, liquid, gel and film for a hero or one feature card, fluted, dots and contour as texture, halo around one highlighted card or prompt field, chrome, caustics, foam, pins and nebula for one special hero or card, filaments and dust as light texture. docs/shaders.md has the full tables.",
         "Use strength=\"quiet\" under text: --vds-color-text and --vds-color-text-muted stay above 4.5:1 in every shader and named palette. soft and vivid are for places with no text on them.",
@@ -354,6 +354,7 @@
       ],
       "pitfalls": [
         "Never put a shader behind a table, a form, a chart or long text, or in every card of a grid. Each instance has its own canvas. On a control use only the shaders made to show its state, and keep the label, the keyboard and a button that does the same as the gesture.",
+        "surge and burst are one passing wave, not backgrounds. Use playWave or themeWave of react-wave, which also bends the content and changes it behind the wave. createShaderLayer, which it uses, draws one shader frame by frame outside React.",
         "The picture is decorative: it is hidden from assistive technology and removed under prefers-contrast: more and forced colors. Nothing may depend on it, including the highlight of a card; mark that with border-color: var(--vds-color-border-primary-strong).",
         "Colors are read on mount, when palette changes and when data-theme, data-brand or data-surface-style changes on an ancestor. After a class-based theme switch or a later change of --shader-ground, give the shader a new key.",
         "Without WebGL, before the first frame and when a shader does not compile, a plain gradient in the palette's colors is shown. It is set by script, so server-rendered markup shows the plain surface until hydration.",
@@ -366,7 +367,36 @@
         "react-card",
         "react-empty-state",
         "react-layout",
-        "tokens"
+        "tokens",
+        "react-wave"
+      ]
+    },
+    {
+      "id": "react-wave",
+      "category": "display",
+      "description": "Send one wave of color across the page or a box, for a change of theme, a box whose content changes, or a confirmation. The new content comes in behind the wave, and the wave bends what it passes.",
+      "guidance": [
+        "Theme: const effect = themeWave(), once, outside the component, then <ThemeSwitch effect={effect} />. The switch turns first, the wave follows. themeWave({ from: \"origin\" }) sends the front from the switch instead of a band from the top. dark and light take the palettes, dusk and tide by default.",
+        "A box that changes: playWave({ target: card.current, origin: event.currentTarget, update: () => setPaid(true) }). The front leaves the pressed control, takes the shape and corners of the box, and the new content is behind it. State set in update is rendered at once.",
+        "A confirmation: playWave({ origin: event.currentTarget }) without update. Only the light passes.",
+        "from is origin, a front that leaves one place (default), or top, bottom, start or end, a broad band that crosses from that side. start and end follow the reading direction.",
+        "Use it for a rare moment that means something: the theme, a payment, a plan that was upgraded, an order that was sent, a step that is finished. One wave at a time, and only as the answer to an action.",
+        "Say the result in words as well, in the content that changes, in a toast or in a live region. The wave is decorative and hidden from assistive technology.",
+        "The color is brand by default, so it belongs to the box and its button. Other palettes of the shaders work: dusk and tide for the theme. A list of one to four theme tokens works too.",
+        "In a source-owned project, virtari add wave installs it with its two shaders."
+      ],
+      "pitfalls": [
+        "Not for navigation between pages, tabs, menus, hover, typing, saving on every change, lists that refresh or anything that happens often. Use the springs in docs/motion.md there.",
+        "Not for an error or a destructive action. A wave reads as success.",
+        "update must change the content synchronously. Load the data first, then play the wave.",
+        "The content bends only in Chromium with a mouse. On touch devices, in Safari and in Firefox the color and the change of content are the same, without the bend. Without view transitions the content changes as the wave sets out.",
+        "With reduced motion, data-vds-no-micro on the root element, more contrast, forced colors or no WebGL, update runs in one step and no wave is drawn.",
+        "While it changes content, the page is a held picture: a video stands still until the wave has passed. Elements with their own view-transition-name lose it for that time."
+      ],
+      "related": [
+        "react-theme-switch",
+        "react-shaders",
+        "react-toast"
       ]
     }
   ]

@@ -4,12 +4,13 @@ import type { ShaderDefinition } from "../types";
 export const BURST_TIME = 4000;
 
 /**
- * A ring of color that leaves one place and crosses the box: for a box whose
- * content changes, or an action that has succeeded. The ring lights the edge of
- * the box where it arrives, the light runs along the edge and dries up, and
- * specks drift after it. Everything else stays clear. Drive `progress` from 0
- * to 1 in equal steps over `BURST_TIME`. `burstFront` says where the ring is, to
- * cut the old content along it. Give `corner` the radius of the box.
+ * Light that leaves one place and crosses the box: for a box whose content
+ * changes, or an action that has succeeded. The front starts round and takes the
+ * shape of the box on its way, so it reaches every side as one outline and lands
+ * on the edge. There the light runs along the edge and dries up, and specks drift
+ * after it. Everything else stays clear. Drive `progress` from 0 to 1 in equal
+ * steps over `BURST_TIME`. `burstFront` says where the front is, to cut the old
+ * content along it. Give `corner` the radius of the box. See THIRD_PARTY_NOTICES.md.
  */
 export const burst: ShaderDefinition<"progress" | "x" | "y" | "corner"> = {
   name: "burst",
@@ -41,28 +42,37 @@ vec4 shade(vec2 uv, vec2 p, vec2 px, float t) {
   float x = clamp(since / 3.4, 0.0, 1.0);
   float moved = 1.0 - pow(1.0 - x, 4.9);
   vec2 from = u_param.yz * u_size;
+  vec2 half1 = 0.5 * u_size;
+  float corner = min(u_param.w, min(half1.x, half1.y));
   float far = length(max(from, u_size - from));
-  float radius = 20.0 * k + (far + 153.0 * k) * moved;
 
-  vec2 v = uv * u_size - from;
+  // The outline of the front, between the source and just outside the box.
+  float over = 120.0 * k * moved;
+  vec2 low = from * (1.0 - moved) - over;
+  vec2 high = mix(from, u_size, moved) + over;
+  vec2 wide = 0.5 * (high - low);
+  float round1 = mix(min(wide.x, wide.y), min(corner + over, min(wide.x, wide.y)), smoothstep(0.3, 0.95, moved));
+
+  vec2 at = uv * u_size;
+  vec2 v = at - from;
   float dist = length(v);
   float turn = atan(v.y, v.x + step(dist, 0.0));
   float bend = 0.62 * sin(2.0 * turn + time * 1.1) + 0.38 * sin(3.0 * turn - time * 1.5 + 1.7);
-  float d = dist - radius + 13.0 * k * smoothstep(0.0, 0.3, moved) * bend;
+  vec2 g = abs(at - 0.5 * (low + high)) - wide + round1;
+  // It sways on the way and is calm when it arrives.
+  float d = length(max(g, 0.0)) + min(max(g.x, g.y), 0.0) - round1 + 9.0 * k * smoothstep(0.0, 0.3, moved) * (1.0 - smoothstep(0.5, 0.95, moved)) * bend;
 
-  // The ring: a round light ahead, a long tail behind, and it settles while it still travels.
+  // The front: a round light ahead, a tail behind, and it settles where it arrives.
   float settle = 1.0 - smoothstep(0.2, 0.55, x);
   float glow = smoothstep(0.0, 0.07, x) * settle;
-  float tail = 180.0 * k * mix(0.7, 1.3, 0.5 + 0.5 * sin(2.0 * turn + time * 1.4) * cos(turn - time * 0.7 + 1.2));
+  float tail = 130.0 * k * mix(0.7, 1.3, 0.5 + 0.5 * sin(2.0 * turn + time * 1.4) * cos(turn - time * 0.7 + 1.2));
   float ahead = clamp(1.0 - d / (78.0 * k), 0.0, 1.0);
   float ring = d > 0.0 ? ahead * ahead * ahead * (ahead * (ahead * 6.0 - 15.0) + 10.0) : pow(clamp(1.0 + d / tail, 0.0, 1.0), 2.3);
   // Clear around the source, so what was pressed stays readable.
   ring *= glow * mix(0.5, 0.72, u_dark) * smoothstep(12.0 * k, 40.0 * k, dist);
 
   // The edge of the box, lit where the ring has been. It dries up from the source outwards.
-  vec2 half1 = 0.5 * u_size;
-  float corner = min(u_param.w, min(half1.x, half1.y));
-  vec2 q = abs(uv * u_size - half1) - half1 + corner;
+  vec2 q = abs(at - half1) - half1 + corner;
   float inside = max(corner - length(max(q, 0.0)) - min(max(q.x, q.y), 0.0), 0.0);
   float near = inside / k;
   float rim = 0.0;
@@ -100,7 +110,7 @@ vec4 shade(vec2 uv, vec2 p, vec2 px, float t) {
     float a = hash(vec2(slice, 3.0 + layer + u_seed));
     float b = hash(vec2(slice, 11.0 + layer + u_seed));
     float e = hash(vec2(slice, 23.0 + layer + u_seed));
-    float out1 = 20.0 * k + ((radius - 20.0 * k) * (0.35 + 0.72 * sqrt(a)) + (15.0 + 50.0 * b) * k * max(since, 0.0)) * 0.64;
+    float out1 = 20.0 * k + (max(dist - d - 20.0 * k, 0.0) * (0.35 + 0.72 * sqrt(a)) + (15.0 + 50.0 * b) * k * max(since, 0.0)) * 0.64;
     float aside = (fract(place) - 0.3 - 0.4 * e) * 6.2831853 / slices * dist + 5.0 * k * sin((2.5 + 3.5 * b) * since + 6.0 * e);
     float size = (0.5 + 0.45 * a * a) * sqrt(k);
     float life = 3.6 * (0.4 + 0.6 * e);
@@ -114,26 +124,42 @@ vec4 shade(vec2 uv, vec2 p, vec2 px, float t) {
 }`,
 };
 
+/** The outline of the front, in pixels of the box: a rectangle with round corners. */
 export interface BurstFront {
-  /** Of the ring, in pixels. */
-  radius: number;
-  /** How far the change from old to new reaches on either side of the ring, in pixels. */
+  left: number;
+  top: number;
+  right: number;
+  bottom: number;
+  round: number;
+  /** How far the change from old to new reaches on either side of the outline. */
   soft: number;
-  /** How hard the ring bends what it passes, 0 to 1. */
+  /** How hard the front bends what it passes, 0 to 1. */
   force: number;
   /** Lengths are multiples of this: 1 on a box the size of a phone. */
   unit: number;
-  /** The ring has left the box, so nothing of the old content is left. */
+  /** The front has left the box, so nothing of the old content is left. */
   gone: boolean;
 }
 
-/** Where the ring is, for a box of this size and a source at `x` and `y` in pixels. */
-export function burstFront(progress: number, width: number, height: number, x: number, y: number): BurstFront {
+/** Where the front is, for a box of this size and corner and a source at `x` and `y` in pixels. */
+export function burstFront(progress: number, width: number, height: number, x: number, y: number, corner = 0): BurstFront {
   "worklet";
   const unit = Math.min(2.2, Math.max(0.6, Math.sqrt(width * height) / 579));
   const since = progress * 4 - 0.2, run = Math.min(1, Math.max(0, since / 3.4)), moved = 1 - Math.pow(1 - run, 4.9);
-  const far = Math.hypot(Math.max(x, width - x), Math.max(y, height - y));
-  const rise = Math.min(1, run / 0.05), fall = Math.min(1, Math.max(0, (run - 0.2) / 0.35));
-  const radius = 20 * unit + (far + 153 * unit) * moved, soft = Math.min(48 * unit, radius * 0.8) * (since > 0 ? 1 : 0);
-  return { radius: since > 0 ? radius : 0, soft, force: rise * rise * (3 - 2 * rise) * (1 - fall * fall * (3 - 2 * fall)), unit, gone: radius > far + soft + 14 * unit };
+  const over = 120 * unit * moved;
+  const left = x * (1 - moved) - over, top = y * (1 - moved) - over;
+  const right = x + (width - x) * moved + over, bottom = y + (height - y) * moved + over;
+  const most = Math.min(right - left, bottom - top) / 2, k = Math.min(1, Math.max(0, (moved - 0.3) / 0.65)), shaped = k * k * (3 - 2 * k);
+  const own = Math.min(corner, width / 2, height / 2);
+  const round = most + (Math.min(own + over, most) - most) * shaped;
+  const rise = Math.min(1, run / 0.05), fall = Math.min(1, Math.max(0, (run - 0.1) / 0.3));
+  const soft = since > 0 ? Math.min(40 * unit, most * 0.8) : 0;
+  // The corners are the last to be reached.
+  const inset = own * (1 - Math.SQRT1_2);
+  const reached = (px: number, py: number) => {
+    const qx = Math.abs(px - (left + right) / 2) - (right - left) / 2 + round, qy = Math.abs(py - (top + bottom) / 2) - (bottom - top) / 2 + round;
+    return Math.hypot(Math.max(qx, 0), Math.max(qy, 0)) + Math.min(Math.max(qx, qy), 0) - round < -soft - 6 * unit;
+  };
+  const gone = since > 0 && reached(inset, inset) && reached(width - inset, inset) && reached(inset, height - inset) && reached(width - inset, height - inset);
+  return { left, top, right, bottom, round, soft, force: rise * rise * (3 - 2 * rise) * (1 - fall * fall * (3 - 2 * fall)), unit, gone };
 }

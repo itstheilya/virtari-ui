@@ -21,13 +21,13 @@ beforeEach(() => { methods.measureInWindow.mockImplementation((done: (...box: nu
 const course = (side: number, more: Partial<Course> = {}): Course => ({ side, x: 240, y: 40, lean: side !== 4, box: false, ...more });
 
 /** The alpha that is left of a white picture, at the corners and in the middle. */
-function left(of: Course, passed: number) {
+function left(of: Course, passed: number, corner = 0) {
   const paper = Skia.Surface.Make(width, height)!;
   paper.getCanvas().drawColor(Skia.Color("white"));
   const picture = paper.makeImageSnapshot().makeShaderOptions(TileMode.Clamp, TileMode.Clamp, FilterMode.Linear, MipmapMode.None);
-  const { size, origin, side, middle, front, soft, ring, lean, rim } = bendUniforms(of, passed, width, height);
+  const { size, origin, side, middle, front, soft, outline, round1, band, lean, rim, corner: own } = bendUniforms(of, passed, width, height, corner);
   const surface = Skia.Surface.Make(width, height)!, paint = Skia.Paint();
-  paint.setShader(bend()!.makeShaderWithChildren([...size, ...origin, side, middle, front, soft, ...ring, lean, rim], [picture]));
+  paint.setShader(bend()!.makeShaderWithChildren([...size, ...origin, side, middle, front, soft, ...outline, round1, ...band, lean, rim, own], [picture]));
   surface.getCanvas().drawPaint(paint);
   const pixels = surface.makeImageSnapshot().readPixels()!;
   return [[2, 2], [width - 3, 2], [width / 2, height / 2], [2, height - 3], [width - 3, height - 3]].map(([x, y]) => pixels[(y! * width + x!) * 4 + 3]!);
@@ -37,9 +37,18 @@ test.each([0, 1, 2, 3, 4])("from side %i all of the old content is there at firs
   const each = course(side), time = timeOf(each);
   expect(left(each, 0)).toEqual([255, 255, 255, 255, 255]);
   let over = 0;
-  while (over < time && !isOver(each, over, width, height)) over += 10;
+  while (over < time && !isOver(each, over, width, height, 0)) over += 10;
   expect(over).toBeLessThan(time * 0.75);
   expect(left(each, over)).toEqual([0, 0, 0, 0, 0]);
+});
+
+test("across a box the front takes the shape of the box, so it reaches both far corners together", () => {
+  const each = course(4, { x: width / 2, y: height / 2, box: true });
+  let over = 0;
+  while (!isOver(each, over, width, height, 40)) over += 10;
+  const corners = left(each, over - 200, 40);
+  expect(corners[2]).toBe(0);
+  expect(Math.max(corners[0]!, corners[1]!, corners[3]!, corners[4]!) - Math.min(corners[0]!, corners[1]!, corners[3]!, corners[4]!)).toBeLessThan(3);
 });
 
 test("the front comes from its side", () => {

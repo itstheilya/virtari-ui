@@ -1,7 +1,7 @@
 {
   "name": "@virtari-packages/native-wave",
   "version": "0.1.0",
-  "description": "Sends a wave of color across the app or one box, for a change of theme, new content in a box or a confirmation, drawn with Skia.",
+  "description": "Sends one wave of color across the app or a box, for a change of theme, a box whose content changes or a confirmation, drawn with Skia. The new content comes in behind the wave, and the wave bends what it passes.",
   "license": "MIT",
   "author": "Virtari",
   "homepage": "https://github.com/itstheilya/virtari-ui/tree/main/native/packages/native-wave#readme",

@@ -26,9 +26,11 @@ Use CSS entry points only if they appear in this map. Foundation CSS packages ex
 - `ThemeSwitchLook` (type) from `@virtari-packages/react-theme-switch`; source: `packages/react-theme-switch/src/index.ts`.
 - `ThemeSwitchProps` (type) from `@virtari-packages/react-theme-switch`; source: `packages/react-theme-switch/src/index.ts`.
 - `ThemeSwitchSize` (type) from `@virtari-packages/react-theme-switch`; source: `packages/react-theme-switch/src/index.ts`.
+- `THEME_LEAD` (export) from `@virtari-packages/react-theme-switch`; source: `packages/react-theme-switch/src/index.ts`.
 - `startThemeTransition` (export) from `@virtari-packages/react-theme-switch`; source: `packages/react-theme-switch/src/index.ts`.
 - `ThemeTransitionEffect` (type) from `@virtari-packages/react-theme-switch`; source: `packages/react-theme-switch/src/index.ts`.
 - `ThemeTransitionOptions` (type) from `@virtari-packages/react-theme-switch`; source: `packages/react-theme-switch/src/index.ts`.
+- `ThemeTransitionPlayer` (type) from `@virtari-packages/react-theme-switch`; source: `packages/react-theme-switch/src/index.ts`.
 - `ThemeTransitionSide` (type) from `@virtari-packages/react-theme-switch`; source: `packages/react-theme-switch/src/index.ts`.
 - `themeScript` (export) from `@virtari-packages/react-theme-switch`; source: `packages/react-theme-switch/src/index.ts`.
 - `useTheme` (export) from `@virtari-packages/react-theme-switch`; source: `packages/react-theme-switch/src/index.ts`.
@@ -138,15 +140,15 @@ export interface ThemeSwitchProps extends Omit<ComponentPropsWithoutRef<"button"
   /** Dark is on. */
   checked?: boolean;
   defaultChecked?: boolean;
-  /** Set the theme here. It runs inside the page transition. */
+  /** Set the theme here. It runs inside the page transition, a moment after the switch has turned. */
   onCheckedChange?: (dark: boolean) => void;
   /** `sky`, `pill` and `dial` are tracks. The others are icon buttons. Default `morph`. */
   look?: ThemeSwitchLook;
   size?: ThemeSwitchSize;
-  /** How the page changes. Default `ripple`, from the switch. */
-  effect?: ThemeTransitionEffect;
+  /** How the page changes, once the switch itself has turned. Default `ripple`, from the switch. `themeWave()` of `react-wave` fits here too. */
+  effect?: ThemeTransitionEffect | ThemeTransitionPlayer;
   /** The other settings of the page transition. */
-  transition?: Omit<ThemeTransitionOptions, "effect">;
+  transition?: Omit<ThemeTransitionOptions, "effect" | "lead">;
   ref?: Ref<HTMLButtonElement>;
 }
 ```
@@ -156,7 +158,7 @@ Source: `packages/react-theme-switch/src/ThemeSwitch.tsx`
 ```tsx
 export function ThemeSwitch({
   checked: given, defaultChecked = false, onCheckedChange, look = "morph", size = "md", effect = "ripple", transition,
-  className, onClick, ref, "aria-label": label, "aria-labelledby": labelledBy, ...props
+  className, onClick, onPointerEnter, onPointerDown, onFocus, ref, "aria-label": label, "aria-labelledby": labelledBy, ...props
 }: ThemeSwitchProps);
 ```
 
@@ -175,6 +177,16 @@ export type ThemeTransitionSide = "top" | "bottom" | "start" | "end";
 Source: `packages/react-theme-switch/src/themeTransition.ts`
 
 ```tsx
+export interface ThemeTransitionPlayer {
+  (update: () => void, options: Pick<ThemeTransitionOptions, "from" | "origin">): Promise<void>;
+  /** Called when the switch is hovered, focused or touched, to load what the effect needs. */
+  prepare?: () => void;
+}
+```
+
+Source: `packages/react-theme-switch/src/themeTransition.ts`
+
+```tsx
 export interface ThemeTransitionOptions {
   /**
    * `wave` and `drip` cross the page from one side, `blinds` opens slats from one
@@ -182,7 +194,7 @@ export interface ThemeTransitionOptions {
    * two with the page bent by the edge, as through water: they need Chromium, and
    * are `wave` and `ripple` elsewhere. Default `wave`.
    */
-  effect?: ThemeTransitionEffect;
+  effect?: ThemeTransitionEffect | ThemeTransitionPlayer;
   /** Where `wave`, `drip` and `blinds` begin. Default `top`. */
   from?: ThemeTransitionSide;
   /** Where `ripple` and `circle` begin. Default the middle of the page. */
@@ -191,6 +203,11 @@ export interface ThemeTransitionOptions {
   duration?: number;
   /** Color of the ribbon ahead of `wave`, `drip` and `ripple`. Default the primary color. `false` leaves it out. */
   crest?: string | false;
+  /**
+   * Wait this long, in milliseconds, before the effect starts. For a control that
+   * shows its new state first: set that state, then call with `THEME_LEAD`. `ThemeSwitch` does this by itself.
+   */
+  lead?: number;
 }
 ```
 

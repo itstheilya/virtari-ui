@@ -121,7 +121,11 @@ How it works, for your own CSS: under `"none"` the duration tokens (`--vds-durat
 
 ## Changing the theme
 
-`react-theme-switch` brings a new theme in behind a moving edge. It is the one movement that covers the whole page, so it takes longer than the springs above: 550 ms for a circle, 700 to 1000 ms for the others. The page takes no part in it and stays usable: clicks pass through, and a second press turns the change around. `wave` and `drip` move a fixed outline with `translate` and move the page inside back by as much, so they run without the main thread. `water` and `droplet` bend the page along the edge with a displacement filter behind a layer that travels with it. Only Chromium can do that, so other browsers show `wave` and `ripple`. React Native has the same effects in `native-theme-transition`.
+`react-theme-switch` brings a new theme in behind a moving edge. The switch turns first and the page follows 240 ms later (`THEME_LEAD`), so the person sees that the press was taken. It is the one movement that covers the whole page, so it takes longer than the springs above: 550 ms for a circle, 700 to 1000 ms for the others. The page takes no part in it and stays usable: clicks pass through, and a second press turns the change around. `wave` and `drip` move a fixed outline with `translate` and move the page inside back by as much, so they run without the main thread. `water` and `droplet` bend the page along the edge with a displacement filter behind a layer that travels with it. Only Chromium can do that, so other browsers show `wave` and `ripple`. React Native has the same effects in `native-theme-transition`.
+
+## A wave
+
+`react-wave` and `native-wave` send one wave of color across the page or a box. A band takes 2.7 s and a front from one place up to 4 s, but the content has changed long before: the front is fast at first and only the glow is slow to leave. The page takes presses all the time. The old content is held and cut along the front, with a soft edge, and the shaders `surge` and `burst` draw the color on it. The front of `burst` starts round at the press, takes the shape and corners of the box on its way and lands on its outline. In Chromium with a mouse a displacement filter also bends the content under the front, and the page leans towards the switch for a moment before a band leaves. React Native bends its picture of the old content on the graphics chip. [Design rules](./design-rules.md#a-wave) says where a wave belongs.
 
 ## Liquid glass
 

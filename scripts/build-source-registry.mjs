@@ -1,11 +1,11 @@
-import { existsSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
 import { execFile } from "node:child_process";
 import { mkdir, readFile, readdir, rm, stat, writeFile } from "node:fs/promises";
 import path from "node:path";
 import process from "node:process";
 import { promisify } from "node:util";
 import { fileURLToPath } from "node:url";
-import { COMPONENT_NEEDS, EVERY_SHADER, SHADER_CORE, installedCoreIndex, isSharedFile, shaderItems } from "./lib/shader-items.mjs";
+import { COMPONENT_NEEDS, EVERY_SHADER, SHADER_CORE, installedCoreIndex, isSharedFile, namedShaders, shaderExports, shaderItems } from "./lib/shader-items.mjs";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const packagesRoot = path.join(root, "packages");
@@ -461,6 +461,8 @@ async function createOutput() {
     docs: 'Import "./src/virtari/styles/index.css" once from the application entry point.',
   });
 
+  const shaderComponent = infos.find(({ directory }) => directory === "react-shaders"), shaderCore = infos.find(({ directory }) => directory === SHADER_CORE);
+  const shaderNames = shaderExports(shaderCore.files, (file) => readFileSync(path.join(shaderCore.absolute, "src", file), "utf8"));
   for (const info of infos) {
     if (info.directory === "primitives") {
       items.push(...await createPrimitiveItems(info, packageByName, output));
@@ -476,7 +478,7 @@ async function createOutput() {
       : null;
     // Every script entry of the package loads the styles, so a component
     // imported through a subpath is styled as well.
-    const scriptEntries = new Set(["index.ts"]);
+    const scriptEntries = new Set(["index.ts"]), shaderNeeds = new Set();
     if (styleEntry) {
       for (const key of Object.keys(info.manifest.exports ?? {})) {
         if (key === "." || key.includes("*")) continue;
@@ -490,6 +492,11 @@ async function createOutput() {
       const target = posix(path.join(info.targetDirectory, relative));
       let content = await readFile(sourcePath, "utf8");
       content = rewriteImports(content, { ...info, relative, target, sourceAbsolute: sourcePath }, packageByName, utilExports);
+      if (/\.tsx?$/.test(relative) && info.manifest.dependencies?.[shaderComponent.manifest.name]) {
+        const named = namedShaders(content, { from: path.posix.dirname(target), component: shaderComponent.targetDirectory, core: shaderCore.targetDirectory, exported: shaderNames });
+        content = named.text;
+        named.needs.forEach((need) => shaderNeeds.add(need));
+      }
       if (scriptEntries.has(relative) && styleEntry && !content.includes(`./${styleEntry}`)) {
         content = `import "./${styleEntry}";\n${content}`;
       }
@@ -503,6 +510,7 @@ async function createOutput() {
     }
     if (info.directory === SHADER_CORE) items.push(...await createShaderItems(info, output));
     const dependency = await dependencyData(info, packageByName, utilExports);
+    if (shaderNeeds.size) dependency.registryDependencies = [...dependency.registryDependencies, ...[...shaderNeeds].map(registryAddress)].sort();
     if (info.directory === "react-shaders") dependency.registryDependencies = [...dependency.registryDependencies, ...COMPONENT_NEEDS.map(registryAddress)].sort();
     items.push({
       name: info.item,

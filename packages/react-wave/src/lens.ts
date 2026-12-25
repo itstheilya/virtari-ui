@@ -1,6 +1,8 @@
+import type { BurstFront } from "@virtari-packages/react-shaders";
+
 const SVG = "http://www.w3.org/2000/svg";
 /** Pixels of a map. It holds only smooth pushes, so a small one is enough. */
-const GRID = 128;
+const GRID = 64;
 let made = 0;
 
 /**
@@ -92,28 +94,41 @@ export function leanLens(svg: SVGSVGElement, width: number, height: number, x: n
   return { url: it.url, set: (amount: number) => it.set(0, 0, width, height, (most / Math.E) * amount, 5 * amount) };
 }
 
-/** Widths of the ring as a share of its radius, for which a map is made. The nearest one is used. */
-const WIDTHS = [2.4, 1.5, 1, 0.68, 0.46, 0.32, 0.22, 0.15];
+/** The moments, as shares of the time, for which a map of the front is made. Between them the nearest one is stretched. */
+const MOMENTS = [0.07, 0.085, 0.11, 0.15, 0.2, 0.28, 0.4];
 
-/** The page is pushed outwards along a ring, and blurred there. */
-export function ringLens(svg: SVGSVGElement, width: number, height: number, x: number, y: number, rim: number) {
-  const all = WIDTHS.map((wide) => {
-    const reach = 1 + 2.2 * wide;
-    return { wide, reach, it: lens(svg, width, height, (u, v) => {
-      const dx = (u * 2 - 1) * reach, dy = (v * 2 - 1) * reach, far = Math.hypot(dx, dy) || 1, off = (far - 1) / wide;
-      const push = off > 0 ? bell(off / 0.85) : bell(off / 1.5), end = Math.min(1, Math.max(0, (reach - far) / (0.4 * wide)));
-      return [(-dx / far) * push * end * Math.min(1, far * 3), (-dy / far) * push * end * Math.min(1, far * 3), (off > 0 ? bell(off / 0.6) : bell(off / 1.6)) * end];
-    }, rim) };
+/** The page is pushed outwards along the front, and blurred there. */
+export function frontLens(svg: SVGSVGElement, width: number, height: number, frontAt: (progress: number) => BurstFront, rim: number, edge: number) {
+  const box = Math.min(edge, width / 2, height / 2);
+  /** The border of a box keeps its place, round corners included. */
+  const held = (x: number, y: number) => {
+    if (!rim) return 1;
+    const qx = Math.abs(x - width / 2) - width / 2 + box, qy = Math.abs(y - height / 2) - height / 2 + box;
+    const inside = box - Math.hypot(Math.max(qx, 0), Math.max(qy, 0)) - Math.min(Math.max(qx, qy), 0);
+    return Math.min(1, Math.max(0, (inside - rim - 8) / 12));
+  };
+  const all = MOMENTS.map((moment) => {
+    const front = frontAt(moment), { left, top, right, bottom, round } = front, band = 90 * front.unit, margin = 2.2 * band;
+    const x0 = left - margin, y0 = top - margin, wide = right - left + 2 * margin, high = bottom - top + 2 * margin;
+    const it = lens(svg, width, height, (u, v) => {
+      const px = x0 + u * wide, py = y0 + v * high, dx = px - (left + right) / 2, dy = py - (top + bottom) / 2;
+      const qx = Math.abs(dx) - (right - left) / 2 + round, qy = Math.abs(dy) - (bottom - top) / 2 + round;
+      const corner = Math.hypot(Math.max(qx, 0), Math.max(qy, 0)), off = (corner + Math.min(Math.max(qx, qy), 0) - round) / band;
+      // Straight away from the outline: along the round corner, or along the nearer side.
+      const ax = corner ? Math.max(qx, 0) / corner : qx > qy ? 1 : 0, ay = corner ? Math.max(qy, 0) / corner : qx > qy ? 0 : 1;
+      const push = off > 0 ? bell(off / 0.85) : bell(off / 0.8) * Math.min(1, corner / (0.3 * round + 1)), end = Math.min(1, Math.max(0, (2.2 - off) / 0.4)) * held(px, py);
+      return [-Math.sign(dx) * ax * push * end, -Math.sign(dy) * ay * push * end, (off > 0 ? bell(off / 0.6) : bell(off / 0.7)) * end];
+    }, rim);
+    return { it, left, top, right, bottom, margin };
   });
   return {
     /** Returns the filter to use now. */
-    set(radius: number, band: number, push: number, blur: number): string {
-      const share = band / Math.max(radius, 1);
-      const { it, reach, wide } = all.reduce((best, each) => (Math.abs(Math.log(each.wide / share)) < Math.abs(Math.log(best.wide / share)) ? each : best));
-      // The ring keeps its place; its width is the one of the map.
-      const size = Math.max(radius, band / wide) * reach;
-      it.set(x - size, y - size, size * 2, size * 2, push, blur);
-      return it.url;
+    set({ left, top, right, bottom }: BurstFront, push: number, blur: number): string {
+      const wide = right - left;
+      const near = all.reduce((best, each) => (Math.abs(each.right - each.left - wide) < Math.abs(best.right - best.left - wide) ? each : best));
+      const sx = wide / (near.right - near.left), sy = (bottom - top) / (near.bottom - near.top);
+      near.it.set(left - near.margin * sx, top - near.margin * sy, wide + 2 * near.margin * sx, bottom - top + 2 * near.margin * sy, push, blur);
+      return near.it.url;
     },
   };
 }
