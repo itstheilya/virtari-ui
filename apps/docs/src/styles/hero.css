@@ -21,8 +21,8 @@
 }
 /* The lamp reaches past the hero, above and below, so its light ends by itself and not at an edge. */
 .hero::before {
-  content: ""; position: absolute; z-index: -1; inset: -96px 0 -50vh; pointer-events: none;
-  background: radial-gradient(circle var(--hero-lamp-r, 60vmin) at var(--hero-lamp-x, 70%) calc(var(--hero-lamp-y, 60%) + 96px), var(--hero-lamp), var(--hero-lamp-mid) 45%, transparent);
+  content: ""; position: absolute; z-index: -1; inset: calc(-1 * var(--vds-space-24)) 0 -50vh; pointer-events: none;
+  background: radial-gradient(circle var(--hero-lamp-r, 60vmin) at var(--hero-lamp-x, 70%) calc(var(--hero-lamp-y, 60%) + var(--vds-space-24)), var(--hero-lamp), var(--hero-lamp-mid) 45%, transparent);
 }
 .hero-wrap { display: grid; gap: var(--vds-space-8); }
 

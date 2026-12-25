@@ -12461,7 +12461,7 @@
 {"id":"apps/docs/src/styles/fonts.css","sha256":"646a92034fa3644aa331abbb5fd6501f924972c5d52d226d00c3ae9c312264cb","bytes":2343,"kind":"css"},
 {"id":"apps/docs/src/styles/global.css","sha256":"dc6fed5a016e721fa315a24742887e68e4da3f779dc7ed8bc60b90a597827b80","bytes":4124,"kind":"css"},
 {"id":"apps/docs/src/styles/gray-shade-maker.css","sha256":"26cfed1c8b74ea290c68ae893b917b5bd86e63c5751a0f02cdfd40b6066cc646","bytes":6191,"kind":"css"},
-{"id":"apps/docs/src/styles/hero.css","sha256":"26b4e3cfb698f6b19cc446291790eb843e4aaf88940fdc06945472c63c12c3b2","bytes":4917,"kind":"css"},
+{"id":"apps/docs/src/styles/hero.css","sha256":"5052998924e7af2bf3557190b5bef246f7f5ed5f5200a9f3a64cbc9de4cfa5f1","bytes":4957,"kind":"css"},
 {"id":"apps/docs/src/styles/knowledge-reference.css","sha256":"e0dac2430f48b75064f7d7abf8a277824e9549647cc6c8391fb0cab350372b21","bytes":1372,"kind":"css"},
 {"id":"apps/docs/src/styles/shaders-page.css","sha256":"84d638f160349d89c724f7247ddf7d3330acd7c013bec1fb46f0061368efe007","bytes":3513,"kind":"css"},
 {"id":"apps/docs/src/styles/shell.css","sha256":"e99b1c4cce1fce8cba7a86ee09a5296c88c133a2fefbce17d854bff027b0105c","bytes":9262,"kind":"css"},
