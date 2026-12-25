@@ -1,11 +1,7 @@
 @layer design-system.components {
-  /* ─────────────────────────────────────────────
-   * 1. Base tokens
-   *    Mirrors Select trigger ramp so the two components
-   *    read the same visual ramp when placed side-by-side.
-   * ───────────────────────────────────────────── */
+  /* Base tokens */
 
-  /* ── Trigger (div with role=combobox) ── */
+  /* Trigger (div with role=combobox) */
   .vds-combobox-trigger {
     /* Layout (md defaults) */
     --combobox-trigger-min-block-size: var(--vds-size-md);
@@ -20,7 +16,7 @@
     --combobox-trigger-chip-gap: var(--vds-space-1);
 
     /* Typography */
-    --combobox-trigger-font-family: var(--vds-font-sans, ui-sans-serif, system-ui, sans-serif);
+    --combobox-trigger-font-family: var(--vds-font-sans);
     --combobox-trigger-font-size: var(--vds-text-sm);
     --combobox-trigger-font-weight: var(--vds-font-weight-normal);
     --combobox-trigger-line-height: var(--vds-control-line-height, 1.5);
@@ -39,8 +35,8 @@
 
     /* Focus ring */
     --combobox-trigger-focus-ring-color: var(--vds-color-ring);
-    --combobox-trigger-focus-ring-width: var(--vds-focus-ring-width, 2px);
-    --combobox-trigger-focus-ring-offset: var(--vds-focus-ring-offset, 2px);
+    --combobox-trigger-focus-ring-width: var(--vds-focus-ring-width);
+    --combobox-trigger-focus-ring-offset: var(--vds-focus-ring-offset);
     --combobox-trigger-focus-border-color: var(--vds-field-focus-border, var(--vds-color-text-muted));
 
     /* Motion */
@@ -48,7 +44,7 @@
     --combobox-trigger-transition-easing: var(--vds-ease-out, cubic-bezier(0, 0, 0.2, 1));
   }
 
-  /* ── Content (popover panel) ── */
+  /* Content (popover panel) */
   .vds-combobox-content {
     --combobox-content-bg: var(--vds-overlay-bg, var(--vds-color-surface));
     --combobox-content-border-color: var(--vds-overlay-border, var(--vds-color-border-muted));
@@ -56,10 +52,10 @@
     --combobox-content-radius: var(--vds-radius-select-content, var(--vds-radius-element, 0.5rem));
     --combobox-content-shadow: var(--vds-overlay-shadow, var(--vds-shadow-lg));
     --combobox-content-padding: var(--vds-space-1);
-    --combobox-content-z-index: var(--vds-z-dropdown, 1500);
+    --combobox-content-z-index: var(--vds-z-dropdown);
     --combobox-content-min-inline-size: 14rem;
 
-    --combobox-content-transition-duration: var(--vds-spring-slide-duration, 330ms);
+    --combobox-content-transition-duration: var(--vds-spring-slide-duration);
     --combobox-content-transition-duration-out: calc(var(--vds-duration-fast) * 1.2);
     --combobox-content-transition-easing: var(--vds-spring-slide, cubic-bezier(0.32, 0.72, 0, 1));
     --combobox-content-transition-easing-out: var(--vds-ease-swift, cubic-bezier(0.23, 1, 0.32, 1));
@@ -68,7 +64,7 @@
     --combobox-content-exit-scale: 0.97 0.92;
   }
 
-  /* ── Search input row ── */
+  /* Search input row */
   .vds-combobox-input-wrap {
     --combobox-input-gap: var(--vds-space-2);
     --combobox-input-padding-inline: var(--vds-space-2-5);
@@ -81,7 +77,7 @@
     --combobox-input-font-size: var(--vds-text-sm);
   }
 
-  /* ── Item ── */
+  /* Item */
   .vds-combobox-item {
     --combobox-item-gap: var(--vds-space-2);
     --combobox-item-padding-inline: var(--vds-space-2-5);
@@ -104,17 +100,17 @@
     --combobox-item-transition-easing: var(--vds-ease-out, cubic-bezier(0, 0, 0.2, 1));
   }
 
-  /* ── Group ── */
+  /* Group */
   .vds-combobox-group-heading {
     --combobox-group-padding-inline: var(--vds-space-3);
     --combobox-group-padding-block: var(--vds-space-1-5);
     --combobox-group-font-size: var(--vds-text-xs);
     --combobox-group-font-weight: var(--vds-font-weight-semibold);
     --combobox-group-text-color: var(--vds-color-text-muted);
-    --combobox-group-letter-spacing: var(--vds-tracking-wider, 0.05em);
+    --combobox-group-letter-spacing: var(--vds-tracking-wider);
   }
 
-  /* ── Empty / Loading / Separator ── */
+  /* Empty / Loading / Separator */
   .vds-combobox-empty {
     --combobox-empty-padding: var(--vds-space-4);
     --combobox-empty-text-color: var(--vds-color-text-muted);
@@ -131,9 +127,7 @@
     --combobox-separator-margin-block: var(--vds-space-1);
   }
 
-  /* ─────────────────────────────────────────────
-   * 2. Appearance variants (trigger)
-   * ───────────────────────────────────────────── */
+  /* Appearance variants (trigger) */
   .vds-combobox-trigger[data-appearance="outline"] {
     --combobox-trigger-border-color: var(--vds-outline-field-border, var(--vds-color-neutral-a6));
     --combobox-trigger-border-color-hover: var(--vds-outline-field-border-hover, var(--vds-color-neutral-a8));
@@ -158,9 +152,7 @@
     --combobox-trigger-border-color-hover: transparent;
   }
 
-  /* ─────────────────────────────────────────────
-   * 3. Sizes
-   * ───────────────────────────────────────────── */
+  /* Sizes */
   .vds-combobox-trigger[data-size="2xs"] {
     --combobox-trigger-min-block-size: var(--vds-size-2xs);
     --combobox-trigger-padding-inline: var(--vds-space-1-5);
@@ -206,9 +198,7 @@
     --combobox-item-font-size: var(--vds-text-base);
   }
 
-  /* ─────────────────────────────────────────────
-   * 4. States
-   * ───────────────────────────────────────────── */
+  /* States */
   .vds-combobox-trigger[aria-invalid="true"] {
     --combobox-trigger-border-color: var(--vds-color-danger-solid);
     --_field-line: transparent;

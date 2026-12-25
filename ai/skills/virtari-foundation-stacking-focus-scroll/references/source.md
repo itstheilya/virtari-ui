@@ -36,22 +36,8 @@
 ```css
 @layer tokens {
   :root {
-    /*
-     * ── Component Size Scale ──
-     * Shared height ramp for interactive components (buttons, inputs, selects, etc.)
-     * Change these to resize all components globally.
-     *
-     * Size  Height  Pixels  WCAG AA (24px)  WCAG AAA (44px)  Apple HIG  Google MD
-     * ───── ─────── ─────── ─────────────── ──────────────── ────────── ─────────
-     * 2xs   1.5rem  24px    ⚠ minimum        ✗                ✗          ✗
-     * xs    1.75rem 28px    ✓                ✗                ✗          ✗
-     * sm    2rem    32px    ✓                ✗                ✗          ✗
-     * md    2.25rem 36px    ✓                ✗                ✗          ✗
-     * lg    2.5rem  40px    ✓                ✗                ✗          ✗
-     * xl    2.75rem 44px    ✓                ✓                ✓ (44pt)   ✗
-     * 2xl   3.25rem 52px    ✓                ✓                ✓          ✓ (48dp)
-     * 3xl   4rem    64px    ✓                ✓                ✓          ✓
-     */
+    /* Heights of buttons, fields and other controls: change these to resize them
+       all. WCAG AA asks for 24px (2xs), and AAA and Apple for 44px (xl). */
     --vds-size-2xs: 1.5rem;
     --vds-size-xs: 1.75rem;
     --vds-size-sm: 2rem;

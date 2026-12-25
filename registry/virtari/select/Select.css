@@ -2,7 +2,7 @@
 @import "../fieldset/Fieldset.css";
 
 @layer design-system.components {
-  /* ── Trigger ── */
+  /* Trigger */
   .vds-select-trigger {
     box-shadow: var(--select-trigger-shadow);
     box-sizing: border-box;
@@ -37,7 +37,7 @@
       border-color var(--select-trigger-transition-duration) var(--select-trigger-transition-easing),
       box-shadow calc(var(--vds-duration-fast) * 1.2) ease-out,
       color var(--select-trigger-transition-duration) var(--select-trigger-transition-easing),
-      scale var(--vds-spring-press-duration, 340ms) var(--vds-spring-press, ease-out);
+      scale var(--vds-spring-press-duration) var(--vds-spring-press);
     @media (prefers-reduced-motion: reduce) {
       transition-duration: 0s;
     }
@@ -79,7 +79,7 @@
 
   .vds-select-trigger:disabled,
   .vds-select-trigger[data-disabled] {
-    opacity: var(--vds-opacity-disabled, 0.5);
+    opacity: var(--vds-opacity-disabled);
     cursor: not-allowed;
   }
 
@@ -87,7 +87,7 @@
     cursor: progress;
   }
 
-  /* ── Trigger value area (flexible middle) ── */
+  /* Trigger value area (flexible middle) */
   .vds-select-trigger-value {
     display: inline-flex;
     align-items: center;
@@ -99,7 +99,7 @@
     white-space: nowrap;
   }
 
-  /* ── Trailing cluster (clear + chevron / spinner) ── */
+  /* Trailing cluster (clear + chevron / spinner) */
   .vds-select-trigger-actions {
     display: inline-flex;
     align-items: center;
@@ -114,7 +114,7 @@
     white-space: nowrap;
   }
 
-  /* ── Chevron icon ── */
+  /* Chevron icon */
   .vds-select-icon {
     display: inline-flex;
     align-items: center;
@@ -124,7 +124,7 @@
     inline-size: var(--select-trigger-icon-size);
     justify-content: center;
     transition:
-      transform var(--vds-spring-slide-duration, 330ms) var(--vds-spring-slide, ease-out),
+      transform var(--vds-spring-slide-duration) var(--vds-spring-slide),
       opacity var(--select-trigger-transition-duration) var(--select-trigger-transition-easing);
   }
 
@@ -136,7 +136,7 @@
   /* The control sizes its icons, also an `Icon` with a size of its own, so an
      icon always fits the text beside it. */
   .vds-select-item > span:not(.vds-select-item-indicator),
-  .vds-select-trigger-value { --vds-icon-stroke: var(--vds-icon-beside-stroke, 1.75); }
+  .vds-select-trigger-value { --vds-icon-stroke: var(--vds-icon-beside-stroke); }
   .vds-select-item > span:not(.vds-select-item-indicator) > svg,
   .vds-select-trigger .vds-select-trigger-value :is(svg, span > svg) {
     inline-size: var(--select-value-icon-size);
@@ -147,7 +147,7 @@
     transform: rotate(180deg);
   }
 
-  /* ── Clear button ── */
+  /* Clear button */
   .vds-select-clear {
     display: inline-flex;
     align-items: center;
@@ -189,7 +189,7 @@
     block-size: var(--select-trigger-icon-size);
   }
 
-  /* ── Spinner (loading) ── */
+  /* Spinner (loading) */
   .vds-select-spinner {
     display: inline-flex;
     align-items: center;
@@ -211,7 +211,7 @@
     to { transform: rotate(360deg); }
   }
 
-  /* ── Content (popover panel) ── */
+  /* Content (popover panel) */
   .vds-select-content {
     box-sizing: border-box;
     max-inline-size: min(var(--vds-select-content-available-width, 100vw), calc(100vw - 1rem));
@@ -270,7 +270,7 @@
     &[role="group"] { --_select-group-order: var(--_select-order); }
 
     &:not([role="group"]) {
-      animation: vds-select-item-in calc(var(--vds-duration-fast) * 1.2) var(--vds-ease-swift, ease-out) backwards;
+      animation: vds-select-item-in calc(var(--vds-duration-fast) * 1.2) var(--vds-ease-swift) backwards;
       animation-delay: calc(
         var(--vds-duration-fast) *
         (0.12 * min(var(--_select-group-order, 0) + var(--_select-order), 6))
@@ -303,7 +303,7 @@
   .vds-select-viewport[data-highlight="travel"]::before {
     transition:
       opacity var(--vds-duration-fast) ease-out,
-      translate var(--vds-spring-quick-duration, 190ms) var(--vds-spring-quick, ease-out);
+      translate var(--vds-spring-quick-duration) var(--vds-spring-quick);
   }
 
   .vds-select-viewport {
@@ -334,7 +334,7 @@
     overflow-wrap: break-word;
   }
 
-  /* ── Item ── */
+  /* Item */
   .vds-select-item {
     display: flex;
     align-items: center;
@@ -364,7 +364,7 @@
   }
 
   .vds-select-item[data-disabled] {
-    opacity: var(--vds-opacity-disabled, 0.5);
+    opacity: var(--vds-opacity-disabled);
     pointer-events: none;
   }
 
@@ -375,7 +375,7 @@
     flex: none;
   }
 
-  /* ── Label (group heading) ── */
+  /* Label (group heading) */
   .vds-select-label {
     padding-inline: var(--select-label-padding-inline);
     padding-block: var(--select-label-padding-block);
@@ -386,14 +386,14 @@
     letter-spacing: var(--select-label-letter-spacing);
   }
 
-  /* ── Separator ── */
+  /* Separator */
   .vds-select-separator {
     block-size: 1px;
     margin-block: var(--select-separator-margin-block);
     background-color: var(--select-separator-color);
   }
 
-  /* ── Empty state ── */
+  /* Empty state */
   .vds-select-empty {
     padding-inline: var(--select-empty-padding-inline);
     padding-block: var(--select-empty-padding-block);
@@ -408,7 +408,7 @@
   .vds-select-control { position: relative; display: inline-flex; inline-size: 100%; min-inline-size: 0; }
   .vds-select-control > .vds-select-clear { position: absolute; inset-inline-end: calc(var(--select-trigger-padding-inline) + 0.875rem + var(--select-trigger-gap)); inset-block-start: 50%; transform: translateY(-50%); }
   .vds-select-clear-space { inline-size: min(1.5rem, calc(var(--select-trigger-height) - 4px)); }
-  .vds-select-clear:disabled { cursor: not-allowed; opacity: var(--vds-opacity-disabled, 0.5); }
+  .vds-select-clear:disabled { cursor: not-allowed; opacity: var(--vds-opacity-disabled); }
 }
 
 @media (prefers-reduced-motion: reduce) {

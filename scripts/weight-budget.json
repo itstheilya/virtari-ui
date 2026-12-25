@@ -219,7 +219,7 @@
     },
     "select": {
       "jsGzip": 47104,
-      "cssGzip": 18688
+      "cssGzip": 19200
     },
     "dialog": {
       "jsGzip": 13568,
@@ -235,7 +235,7 @@
     },
     "phone-input": {
       "jsGzip": 72704,
-      "cssGzip": 22272
+      "cssGzip": 22784
     },
     "editor": {
       "jsGzip": 296704,

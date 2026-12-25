@@ -18,7 +18,7 @@
     "svg": [1, "A drawing, not an icon."]
   },
   "apps/docs/src/pages/DataTableUsersPage.tsx": {
-    "button": [1, "Being replaced in the Data Table work. Take the entry out with the element."]
+    "button": [1, "The whole name of a person, with the picture and the address, which opens the quick edit."]
   },
   "apps/docs/src/pages/IconsPage.tsx": {
     "button": [1, "A tile of the icon gallery. Thousands are drawn in a virtual grid."]
@@ -40,7 +40,7 @@
     "TextInput": [1, "Several narrow values that share one frame, centered, with their own parsing."]
   },
   "native/packages/native-data-table/src/Field.tsx": {
-    "TextInput": [1, "Being replaced in the Data Table work. Take the entry out with the element."]
+    "TextInput": [1, "The field of a cell or a filter, inside the shared field frame."]
   },
   "native/packages/native-date-picker/src/Segments.tsx": {
     "TextInput": [1, "One segment of a date, two digits wide, inside the frame of the field."]
@@ -122,33 +122,8 @@
     "button": [1, "Button would add 65 KB of source to an install of this small component, so it keeps its own button."]
   },
   "packages/react-data-table/src/DataTable.tsx": {
-    "table": [1, "Being replaced in the Data Table work. Take the entry out with the element."],
-    "button": [4, "Being replaced in the Data Table work. Take the entry out with the element."],
-    "input": [2, "Being replaced in the Data Table work. Take the entry out with the element."]
-  },
-  "packages/react-data-table/src/bulk/BulkActions.tsx": {
-    "button": [4, "Being replaced in the Data Table work. Take the entry out with the element."]
-  },
-  "packages/react-data-table/src/cells/ActionsCell.tsx": {
-    "button": [1, "Being replaced in the Data Table work. Take the entry out with the element."]
-  },
-  "packages/react-data-table/src/cells/CopyableCell.tsx": {
-    "button": [1, "Being replaced in the Data Table work. Take the entry out with the element."]
-  },
-  "packages/react-data-table/src/customize/CustomizeDrawer.tsx": {
-    "button": [2, "Being replaced in the Data Table work. Take the entry out with the element."]
-  },
-  "packages/react-data-table/src/filter-drawer/FilterConfigPanel.tsx": {
-    "select": [3, "Being replaced in the Data Table work. Take the entry out with the element."]
-  },
-  "packages/react-data-table/src/filter-drawer/FilterDrawer.tsx": {
-    "button": [3, "Being replaced in the Data Table work. Take the entry out with the element."]
-  },
-  "packages/react-data-table/src/filters/FilterPopover.tsx": {
-    "button": [2, "Being replaced in the Data Table work. Take the entry out with the element."]
-  },
-  "packages/react-data-table/src/filters/SelectFilter.tsx": {
-    "select": [1, "Being replaced in the Data Table work. Take the entry out with the element."]
+    "table": [1, "The table itself: its columns are pinned, resized and drawn a window at a time."],
+    "button": [1, "The name of a column, which sorts it and takes the type of the header."]
   },
   "packages/react-date-picker/src/Calendar.tsx": {
     "table": [1, "The grid of days, with the roles and keys of a calendar and not of a data table."]
