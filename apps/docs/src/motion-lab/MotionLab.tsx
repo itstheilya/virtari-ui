@@ -16,9 +16,9 @@ import { Settings } from "./scenes/Settings";
 const SURFACES = [["liquid-glass", "Liquid glass"], ["glass", "Glass"], ["tonal", "Tonal"], ["bordered", "Bordered"]] as const;
 
 export function MotionLab() {
-  const [dark, setDark] = useState(false);
-  const [surface, setSurface] = useState("liquid-glass");
-  const [rtl, setRtl] = useState(false);
+  const [dark, setDark] = useState(() => document.documentElement.dataset.theme === "dark");
+  const [surface, setSurface] = useState(() => document.documentElement.dataset.surfaceStyle ?? "liquid-glass");
+  const [rtl, setRtl] = useState(() => document.documentElement.dir === "rtl");
   const [moving, setMoving] = useState(true);
   useEffect(() => {
     const root = document.documentElement;
