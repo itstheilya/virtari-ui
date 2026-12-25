@@ -1,5 +1,5 @@
 import { buttonGlass } from "@virtari-packages/native-button";
-import { GLASS_MUTED_INK } from "@virtari-packages/native-core";
+import { GLASS_MUTED_INK, glassSelection } from "@virtari-packages/native-core";
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { createTheme } from "@virtari-packages/native-core";
@@ -60,6 +60,21 @@ describe.each(schemes)("%s glass", (scheme) => {
       for (const surface of surfaces) for (const back of backdrops) for (const laid of [undefined, dye]) for (const overText of [false, true]) worst = Math.min(worst, contrast(label, glassOver(back, surface, dark, "control", laid, overText)));
     }
     expect(worst).toBeGreaterThanOrEqual(4.5);
+  });
+
+  test("a selection on a track and the labels beside it hold it, and the selection is the lighter", () => {
+    const { fill, ink: label, accentInk, track } = glassSelection(theme), part = fill.match(/[\d.]+/g)!.map(Number);
+    const dye = track?.match(/[\d.]+/g)!.map((v, i) => (i < 3 ? Number(v) / 255 : Number(v))) as unknown as readonly [number, number, number, number] | undefined;
+    let quiet = Infinity, chosen = Infinity, lighter = Infinity;
+    for (const surface of surfaces) for (const back of backdrops) for (const overText of [false, true]) {
+      const ground = glassOver(back, surface, dark, "control", dye, overText) as Rgb;
+      const raised = ground.map((c, i) => c + (part[i]! / 255 - c) * part[3]!) as Rgb;
+      quiet = Math.min(quiet, read(ground));
+      chosen = Math.min(chosen, contrast(rgb(label), raised), contrast(rgb(accentInk), raised));
+      lighter = Math.min(lighter, luminance(raised) - luminance(ground));
+    }
+    expect(Math.min(quiet, chosen)).toBeGreaterThanOrEqual(4.5);
+    expect(lighter).toBeGreaterThan(0);
   });
 
   test("Android 12, without the curve, holds it with the share of the surface color over the blur", () => {

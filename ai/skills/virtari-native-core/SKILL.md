@@ -23,6 +23,7 @@ React Native package of Virtari Native (snapshot 0.1.0). It has no web twin; the
 - useReducedMotion() and useDirection() give the resolved settings. Pass the first to springTo and use the second for transforms and gestures.
 - To build a control, pass children through controlText(), publish ink and sizes with ContentStyleContext, and read the surrounding field with useFieldControl().
 - Portal draws above the page and keeps theme and direction. Overlay from native-primitives is usually what you want.
+- glassSelection(theme) holds the look of a selection on a track or a bar of glass, and useGlassMode() says whether the mode draws controls as glass, so a selection that stands alone is filled with the primary color.
 
 ## Known limits and mistakes to avoid
 

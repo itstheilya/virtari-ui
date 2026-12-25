@@ -100,7 +100,7 @@ export function DropdownMenuContent({ sideOffset = 4, children, ...props }: Drop
 Source: `native/packages/native-dropdown-menu/src/DropdownMenu.tsx`
 
 ```tsx
-export interface DropdownMenuItemProps extends Omit<MenuRowProps, "onChoose" | "onDwell" | "danger" | "end"> {
+export interface DropdownMenuItemProps extends Omit<MenuRowProps, "onChoose" | "onDwell" | "danger" | "chosen" | "end"> {
   onSelect?: () => void;
   /** `danger` for deleting and other actions that are hard to undo. Say so in the words too. */
   color?: "default" | "danger";
@@ -170,7 +170,7 @@ export function DropdownMenuSub({ open: given, defaultOpen = false, onOpenChange
 Source: `native/packages/native-dropdown-menu/src/DropdownMenu.tsx`
 
 ```tsx
-export interface DropdownMenuSubTriggerProps extends Omit<MenuRowProps, "onChoose" | "onDwell" | "danger" | "end"> {
+export interface DropdownMenuSubTriggerProps extends Omit<MenuRowProps, "onChoose" | "onDwell" | "danger" | "chosen" | "end"> {
   leftSection?: ReactNode;
 }
 ```
@@ -249,6 +249,8 @@ export interface MenuRowProps extends Omit<PressableProps, "children" | "style" 
   onDwell?: () => void;
   disabled?: boolean;
   danger?: boolean;
+  /** The row is the choice that was made. A glass mode gives its words the primary color, next to the check. */
+  chosen?: boolean;
   /** At the end: a check, a chevron or a hint. */
   end?: ReactNode;
   style?: StyleProp<ViewStyle>;
@@ -259,7 +261,7 @@ export interface MenuRowProps extends Omit<PressableProps, "children" | "style" 
 Source: `native/packages/native-dropdown-menu/src/Menu.tsx`
 
 ```tsx
-export function MenuRow({ onChoose, onDwell, disabled = false, danger = false, end, style, children, onPressIn, onPressOut, onHoverIn, onHoverOut, ref, ...props }: MenuRowProps);
+export function MenuRow({ onChoose, onDwell, disabled = false, danger = false, chosen = false, end, style, children, onPressIn, onPressOut, onHoverIn, onHoverOut, ref, ...props }: MenuRowProps);
 ```
 
 Source: `native/packages/native-dropdown-menu/src/Menu.tsx`

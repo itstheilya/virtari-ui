@@ -2,7 +2,7 @@ import { createContext, useContext, useMemo, useRef, useState, type ReactNode, t
 import { Platform, StyleSheet, View, type GestureResponderEvent, type TextProps, type ViewProps } from "react-native";
 import Animated, { useAnimatedStyle, useDerivedValue } from "react-native-reanimated";
 import IconChevronDown from "@tabler/icons-react-native/IconChevronDown";
-import { ContentStyleContext, controlText, readableText, useContentStyle, useReducedMotion, useTheme } from "../../lib/core";
+import { ContentStyleContext, controlText, readableText, useContentStyle, useGlassMode, useReducedMotion, useTheme } from "../../lib/core";
 import { Icon } from "../icons";
 import { Pressable, type PressableProps } from "../../lib/primitives";
 import { fadeTo, mergeRefs, springTo, useControllableState, type ViewRef } from "../../lib/utils";
@@ -45,6 +45,7 @@ export interface NavBadgeProps extends Omit<ViewProps, "ref"> { ref?: Ref<ViewRe
 export function NavBadge({ style, children, ref, ...props }: NavBadgeProps) {
   const theme = useTheme();
   const { collapsed, size } = useNavContext();
+  const solid = useContext(PaintContext)?.solid;
   const value = useMemo(() => ({ color: theme.color.primaryText, iconSize: 14, text: theme.type("xs", "medium") }), [theme]);
   if (collapsed) {
     return (
@@ -55,7 +56,7 @@ export function NavBadge({ style, children, ref, ...props }: NavBadgeProps) {
           position: "absolute",
           start: NAV_PADDING + NAV_SIZES[size].icon - NAV_DOT / 2,
           top: (theme.size[NAV_SIZES[size].height] - NAV_SIZES[size].icon - NAV_DOT) / 2,
-          width: NAV_DOT, height: NAV_DOT, borderRadius: NAV_DOT / 2, backgroundColor: theme.color.primarySolid,
+          width: NAV_DOT, height: NAV_DOT, borderRadius: NAV_DOT / 2, backgroundColor: solid ? theme.color.onPrimary : theme.color.primarySolid,
         }}
       />
     );
@@ -97,10 +98,11 @@ function Row({ active, disabled, asChild, children, style, accessibilityState, a
   const theme = useTheme();
   const { variant, size, orientation, collapsed, tree } = useNavContext();
   const level = useContext(NavLevelContext);
+  const glass = useGlassMode();
   const vertical = orientation === "vertical";
   const metrics = NAV_SIZES[size];
   const indent = collapsed ? 0 : level * NAV_INDENT + (tree && level ? 6 : 0);
-  const paintOf = (pressed: boolean) => navPaint(theme, variant, { current: active, pressed, disabled: !!disabled });
+  const paintOf = (pressed: boolean) => navPaint(theme, variant, { current: active, pressed, disabled: !!disabled }, glass);
   return (
     <Pressable
       {...props}

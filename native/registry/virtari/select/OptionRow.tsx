@@ -1,9 +1,9 @@
 import { useMemo, type ReactNode, type Ref } from "react";
 import { Platform, View, type LayoutChangeEvent, type Role } from "react-native";
-import { ContentStyleContext, controlText, useTheme } from "../../lib/core";
+import { ContentStyleContext, controlText, useGlassMode, useTheme } from "../../lib/core";
 import { MenuCheck } from "../dropdown-menu";
 import { Pressable } from "../../lib/primitives";
-import type { ViewRef } from "../../lib/utils";
+import { glassInk, type ViewRef } from "../../lib/utils";
 import { sheetMetrics } from "./Select.tokens";
 
 export interface OptionRowProps {
@@ -25,7 +25,9 @@ export interface OptionRowProps {
 export function OptionRow({ selected, active = false, disabled = false, role = "option", end, children, ...props }: OptionRowProps) {
   const theme = useTheme();
   const metrics = sheetMetrics(theme);
-  const content = useMemo(() => ({ color: theme.color.text, iconSize: 20, text: theme.type("base", "normal", "snug") }), [theme]);
+  // On glass the check alone is a small sign, so the words take the primary color too.
+  const tinted = useGlassMode() && selected;
+  const content = useMemo(() => ({ color: tinted ? glassInk(theme.color.primaryText, theme.isDark) : theme.color.text, iconSize: 20, text: theme.type("base", "normal", "snug") }), [theme, tinted]);
   return (
     <Pressable
       {...props}

@@ -4,7 +4,7 @@ import { GestureDetector } from "react-native-gesture-handler";
 import Animated from "react-native-reanimated";
 import IconChevronLeft from "@tabler/icons-react-native/IconChevronLeft";
 import IconChevronRight from "@tabler/icons-react-native/IconChevronRight";
-import { BaseText, ContentStyleContext, controlText, directionProps, useTheme } from "../../lib/core";
+import { BaseText, ContentStyleContext, controlText, directionProps, useGlassMode, useTheme } from "../../lib/core";
 import { Icon } from "../icons";
 import { Pressable, type PressableProps } from "../../lib/primitives";
 import { TravelDrop, useTravel, type Travel, type TravelBox } from "../../lib/travel";
@@ -199,7 +199,7 @@ const roundMark = ({ x, y, w, h }: TravelBox): TravelBox => ({ x, w, y: y + Math
 export function PaginationPages({ siblingCount, draggable = true, style }: PaginationPagesProps) {
   const theme = useTheme();
   const { page, pageCount, siblingCount: rootSiblings, setPage, size } = usePaginationContext();
-  const paint = paginationPaint(theme);
+  const paint = paginationPaint(theme, useGlassMode());
   const items = computePageRange(page, pageCount, siblingCount ?? rootSiblings);
   const travel = useTravel({ value: String(page), onSelect: (next) => setPage(Number(next)), draggable, boxOf: roundMark });
   const { hot } = travel;
@@ -226,7 +226,7 @@ export function PaginationPages({ siblingCount, draggable = true, style }: Pagin
 function PageButton({ index, lit, travel }: { index: number; lit: boolean; travel: Travel }) {
   const theme = useTheme();
   const { page, size, labels } = usePaginationContext();
-  const paint = paginationPaint(theme);
+  const paint = paginationPaint(theme, useGlassMode());
   const id = String(index);
   const height = theme.size[size];
   const { removeItem } = travel;
@@ -248,7 +248,7 @@ function PageButton({ index, lit, travel }: { index: number; lit: boolean; trave
         !lit && (state.pressed || state.hovered) ? { backgroundColor: paint.pressedFill } : null,
       ]}
     >
-      <BaseText style={[theme.type(PAGINATION_SIZES[size].text, lit ? "semibold" : "medium"), { color: lit ? paint.inkActive : paint.ink }]}>{index + 1}</BaseText>
+      <BaseText style={[theme.type(PAGINATION_SIZES[size].text, lit ? "semibold" : "medium"), { color: lit ? (travel.raised ? paint.inkRaised : paint.inkActive) : paint.ink }]}>{index + 1}</BaseText>
     </Pressable>
   );
 }

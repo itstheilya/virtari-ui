@@ -65,6 +65,7 @@ From the example page (`In a form`):
 - The search field waits for a tap, so the keyboard does not cover the list at once. Set autoFocus on ComboboxInput when typing is the only sensible start.
 - Sheet, useSheetScroll and useSheetMode come from native-primitives and are exported here too. Use them for a picker of your own.
 - In liquid glass the trigger is clear glass in every appearance but ghost. A disabled trigger keeps its fill.
+- With liquidGlass or crystalGlass the words of the chosen option take the primary hue, next to the check.
 
 ## Limits and mistakes to avoid
 

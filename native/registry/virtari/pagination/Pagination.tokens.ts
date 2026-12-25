@@ -11,12 +11,15 @@ export const PAGINATION_SIZES: Record<PaginationSize, { text: TextSize; icon: nu
 /** A page number is as wide as the control is high, and may narrow to `min` so seven fit on a phone. */
 export const PAGE_CELL = { share: 1, min: 28 };
 
-export function paginationPaint(theme: Theme) {
+/** `glass`: the mode has glass controls (`useGlassMode()`), so the current page is filled with the primary color. */
+export function paginationPaint(theme: Theme, glass = false) {
   return {
     ink: theme.color.text,
-    inkActive: theme.color.primaryText,
+    inkActive: glass ? theme.color.onPrimary : theme.color.primaryText,
+    /** The current page while its fill is a clear lens. */
+    inkRaised: theme.color.primaryText,
     inkMuted: theme.color.textMuted,
-    activeFill: theme.color.primaryBg,
+    activeFill: glass ? theme.color.primarySolid : theme.color.primaryBg,
     pressedFill: theme.color.surfaceHover,
     radius: theme.radius.paginationButton,
     gap: theme.space[2],

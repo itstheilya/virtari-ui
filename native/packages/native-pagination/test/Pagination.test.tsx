@@ -1,4 +1,7 @@
 import { fireEvent, render, screen } from "@virtari-packages/native-test";
+import { StyleSheet } from "react-native";
+import { createTheme } from "@virtari-packages/native-core";
+import { glass } from "../../native-primitives/test/glassMode";
 import { Pagination, computePageRange, type PaginationDefaultProps } from "../src";
 
 function Example(props: Partial<PaginationDefaultProps>) {
@@ -66,4 +69,12 @@ test("it shows more page numbers when its own width has room, and a set count is
   expect(names()).toEqual(["Page 1", "Page 8", "Page 9", "Page 10", "Page 11", "Page 12", "Page 13", "Page 14", "Page 40"]);
   await view.rerender(<Example page={10} total={400} siblingCount={3} />);
   expect(names()).toHaveLength(5);
+});
+
+test("in a glass mode the current page is written on the primary color", async () => {
+  const { color } = createTheme();
+  await render(<Example page={2} />, glass);
+  const ink = (page: string) => StyleSheet.flatten(screen.getByText(page).props.style).color;
+  expect(ink("3")).toBe(color.onPrimary);
+  expect(ink("2")).toBe(color.text);
 });

@@ -1,6 +1,6 @@
 import { Children, useMemo, type ReactNode } from "react";
 import { Platform, StyleSheet, type GestureResponderEvent } from "react-native";
-import { ContentStyleContext, ControlGlass, controlText, readableText, useControlGlass, useTheme } from "../../lib/core";
+import { ContentStyleContext, ControlGlass, controlText, readableText, useControlGlass, useGlassMode, useTheme } from "../../lib/core";
 import { Pressable, type PressableProps } from "../../lib/primitives";
 import { useControllableState } from "../../lib/utils";
 import { TOGGLE_SIZES, toggleGlass, togglePaint, type ToggleSize, type ToggleVariant } from "./Toggle.tokens";
@@ -19,9 +19,10 @@ export interface ToggleProps extends Omit<PressableProps, "children" | "scale" |
 /** A button that stays down, such as Bold. Keep its label the same in both states. */
 export function Toggle({ pressed, defaultPressed = false, onPressedChange, variant = "default", size = "md", onPress, disabled, style, children, ...props }: ToggleProps) {
   const theme = useTheme();
-  // In liquid glass a toggle is clear glass that swells under a press, and being on is a color in the glass.
-  const glass = useControlGlass();
+  // In a glass mode a toggle is clear glass that swells under a press, and is filled with the primary color while it is on.
+  const glass = useControlGlass(), mode = useGlassMode();
   const [on, setOn] = useControllableState({ value: pressed, defaultValue: defaultPressed, onChange: onPressedChange });
+  const paintOf = (down: boolean) => (glass || (mode && on) ? toggleGlass(theme, on, down) : togglePaint(theme, variant, on, down));
   const metrics = TOGGLE_SIZES[size];
   const height = theme.size[size];
   const icon = !readableText(children) && Children.count(children) === 1;
@@ -38,16 +39,16 @@ export function Toggle({ pressed, defaultPressed = false, onPressedChange, varia
       {...props}
       disabled={disabled}
       scale={icon ? "icon" : "chip"}
-      light={glass ? theme.color.text : togglePaint(theme, variant, true, false).ink}
+      light={mode && on ? theme.color.onPrimary : glass ? theme.color.text : togglePaint(theme, variant, true, false).ink}
       swell={glass}
-      under={glass ? <ControlGlass radius={Math.min(theme.radius.toggle, height / 2)} dye={on ? toggleGlass(theme).dye : undefined} /> : null}
+      under={glass && !on ? <ControlGlass radius={Math.min(theme.radius.toggle, height / 2)} /> : null}
       radius={theme.radius.toggle}
       onPress={(event: GestureResponderEvent) => {
         onPress?.(event);
         if (!event?.defaultPrevented) setOn((now) => !now);
       }}
       style={(state) => {
-        const paint = glass ? toggleGlass(theme) : togglePaint(theme, variant, on, state.pressed || state.hovered);
+        const paint = paintOf(state.pressed || state.hovered);
         return [
           styles.root,
           {
@@ -64,7 +65,7 @@ export function Toggle({ pressed, defaultPressed = false, onPressedChange, varia
         ];
       }}
     >
-      {(state) => <Content color={glass ? toggleGlass(theme).ink : togglePaint(theme, variant, on, state.pressed || state.hovered).ink} size={size}>{children}</Content>}
+      {(state) => <Content color={paintOf(state.pressed || state.hovered).ink} size={size}>{children}</Content>}
     </Pressable>
   );
 }

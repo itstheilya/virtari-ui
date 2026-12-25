@@ -1,5 +1,4 @@
-import { innerRadius, type Intent, type TextSize, type Theme } from "@virtari-packages/native-core";
-import { glassPill } from "@virtari-packages/native-travel";
+import { glassSelection, innerRadius, type Intent, type TextSize, type Theme } from "@virtari-packages/native-core";
 import { withAlpha } from "@virtari-packages/native-utils";
 
 export type BottomNavVariant = "material" | "ios" | "floating" | "underline";
@@ -32,23 +31,28 @@ export const LENS = { over: 4, near: 8, hang: 220 };
 /** How the selected item is marked. `none` leaves it to color and weight. */
 export type BottomNavMark = "pill" | "capsule" | "underline" | "none";
 
-/** `glassy`: the mode has a lens, so the pill and the capsule rest as the soft darker pill of a bar of glass. */
+/** `glassy`: the mode has a lens, so the pill and the capsule rest as a raised, nearly opaque pill, lighter than the bar. */
 export function bottomNavPaint(theme: Theme, variant: BottomNavVariant, glassy = false) {
   const mark: BottomNavMark = variant === "material" ? "pill" : variant === "floating" ? "capsule" : variant === "underline" ? "underline" : "none";
   const barRadius = variant === "floating" ? theme.radius.bottomNav : 0;
   const inset = theme.space[2];
+  const selection = glassy ? glassSelection(theme) : null;
+  const raised = mark === "underline" || mark === "none" ? null : selection;
   return {
     mark,
     /** The mark takes its whole item. */
-    wide: glassy && mark !== "underline" && mark !== "none",
+    wide: raised !== null,
+    /** Laid over the bar of glass, so the mark stands out from it. */
+    wash: raised?.track,
+    markShadow: raised?.shadow,
     barRadius,
     inset,
     itemRadius: variant === "floating" ? innerRadius(barRadius, theme.space[1]) : theme.radius.navItem,
-    ink: theme.color.textMuted,
-    inkActive: theme.color.primaryText,
+    ink: selection?.quietInk ?? theme.color.textMuted,
+    inkActive: selection?.accentInk ?? theme.color.primaryText,
     // Translucent, so the same mark sits on a solid bar and on glass.
     markFill: mark === "underline" ? theme.color.primarySolid
-      : glassy && mark !== "none" ? glassPill(theme)
+      : raised ? raised.fill
       : mark === "capsule" ? withAlpha(theme.color.text, theme.stateOpacity.hover)
       : withAlpha(theme.color.primarySolid, theme.stateOpacity.pressed),
     markRadius: glassy && mark === "pill" ? theme.radius.full : mark === "capsule" ? innerRadius(barRadius, theme.space[1]) : theme.radius.full,

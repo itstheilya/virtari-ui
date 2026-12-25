@@ -69,7 +69,7 @@ export function DropdownMenuContent({ sideOffset = 4, children, ...props }: Drop
   );
 }
 
-export interface DropdownMenuItemProps extends Omit<MenuRowProps, "onChoose" | "onDwell" | "danger" | "end"> {
+export interface DropdownMenuItemProps extends Omit<MenuRowProps, "onChoose" | "onDwell" | "danger" | "chosen" | "end"> {
   onSelect?: () => void;
   /** `danger` for deleting and other actions that are hard to undo. Say so in the words too. */
   color?: "default" | "danger";
@@ -100,7 +100,7 @@ export interface DropdownMenuCheckboxItemProps extends Omit<DropdownMenuItemProp
 export function DropdownMenuCheckboxItem({ checked = false, onCheckedChange, onSelect, color = "default", closeOnSelect = true, leftSection, children, ...props }: DropdownMenuCheckboxItemProps) {
   const choose = useSelect(closeOnSelect, () => { onCheckedChange?.(!checked); onSelect?.(); });
   return (
-    <MenuRow accessibilityRole="checkbox" {...props} accessibilityState={{ checked }} danger={color === "danger"} onChoose={choose} end={<MenuCheck checked={checked} />}>
+    <MenuRow accessibilityRole="checkbox" {...props} accessibilityState={{ checked }} chosen={checked} danger={color === "danger"} onChoose={choose} end={<MenuCheck checked={checked} />}>
       {leftSection}{children}
     </MenuRow>
   );
@@ -126,7 +126,7 @@ export function DropdownMenuRadioItem({ value, onSelect, color = "default", clos
   const checked = group.value === value;
   const choose = useSelect(closeOnSelect, () => { if (!checked) group.onValueChange?.(value); onSelect?.(); });
   return (
-    <MenuRow accessibilityRole="radio" {...props} accessibilityState={{ checked }} danger={color === "danger"} onChoose={choose} end={<MenuCheck checked={checked} />}>
+    <MenuRow accessibilityRole="radio" {...props} accessibilityState={{ checked }} chosen={checked} danger={color === "danger"} onChoose={choose} end={<MenuCheck checked={checked} />}>
       {leftSection}{children}
     </MenuRow>
   );
@@ -147,7 +147,7 @@ export function DropdownMenuSub({ open: given, defaultOpen = false, onOpenChange
   return <SubContext.Provider value={value}>{children}</SubContext.Provider>;
 }
 
-export interface DropdownMenuSubTriggerProps extends Omit<MenuRowProps, "onChoose" | "onDwell" | "danger" | "end"> {
+export interface DropdownMenuSubTriggerProps extends Omit<MenuRowProps, "onChoose" | "onDwell" | "danger" | "chosen" | "end"> {
   leftSection?: ReactNode;
 }
 
