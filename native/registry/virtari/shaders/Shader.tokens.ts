@@ -23,8 +23,10 @@ export const SHADER = {
   gradientStop: 0.55,
   /** Below this lightness the ground is dark. */
   darkBelow: 0.55,
-  /** How fast the pointer place follows the finger, in milliseconds. */
-  pointerEase: 140,
+  /** Milliseconds between two looks at where the box is in the window, while nothing moves. */
+  poll: 250,
+  /** How far outside the window the box still counts as inside, in points. */
+  margin: 64,
 } as const;
 
 /** A named palette, which follows the theme, or one to four theme colors from faint to strong. */

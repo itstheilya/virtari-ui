@@ -16,7 +16,7 @@ export const dots: ShaderDefinition<"gap" | "size" | "wave"> = {
     wave: { default: 0.7, min: 0, max: 1 },
   },
   still: 6,
-  pointer: true,
+  input: ["pointer"],
   source: `
 vec4 shade(vec2 uv, vec2 p, vec2 px, float t) {
   float one = 1.0 / (u_density * u_scale);

@@ -32,7 +32,10 @@ export interface ShaderProps<P extends string = string> extends HTMLAttributes<H
   seed?: number;
   /** Fine film grain, 0 to 1. Each shader has its own default. */
   grain?: number;
-  /** The numbers of this shader. Pass a function to change them on every frame without a render. */
+  /**
+   * The numbers of this shader. Pass a function to drive them without a render, as from the spring of a control.
+   * It is called on every frame while on screen, and the image follows it also under reduced motion.
+   */
   params?: ShaderParams<P> | (() => ShaderParams<P>);
   /** Melts an edge into the surface behind. */
   fade?: "none" | "top" | "bottom" | "start" | "end" | "edges";
@@ -99,6 +102,7 @@ export function Shader<P extends string = string>({
     const kinds = shader.input ?? [], hand = kinds.some((kind) => kind !== "scroll"), scrolls = kinds.includes("scroll");
     const input = createInput(), rest = createInput();
     let moving = false, offset: number | null = null;
+    let numbers: ReturnType<typeof paramsOf> | null = null;
     const reacts = () => kinds.length > 0 && props.current.interactive && !calm.matches && painter!.fast;
 
     const wake = () => { stale = true; broken = false; if (painter && visible && !stopTask) { before = 0; stopTask = addTask(tick); } };
@@ -121,9 +125,14 @@ export function Shader<P extends string = string>({
       const { speed, strength, scale, angle, seed, params, time, rtl } = props.current;
       const passed = before ? now - before : 0;
       const playing = moves();
-      const reacting = reacts();
-      if (!playing && !stale && !(reacting && moving)) { stopTask?.(); stopTask = null; return; }
-      if (!stale && now - drawn < 1000 / (reacting && moving ? SHADER_LIMITS.liveFps : SHADER_LIMITS.fps) - 4) return;
+      const reacting = reacts(), driven = typeof params === "function";
+      const next = paramsOf(shader, driven ? params() : params);
+      // A control moved its numbers since the last drawn frame.
+      const led = driven && next.some((value, index) => value !== numbers?.[index]);
+      if (!playing && !stale && !driven && !(reacting && moving)) { stopTask?.(); stopTask = null; return; }
+      if (!stale && !playing && !led && !(reacting && moving)) return;
+      const live = (reacting && moving) || (led && painter!.fast);
+      if (!stale && now - drawn < 1000 / (live ? SHADER_LIMITS.liveFps : SHADER_LIMITS.fps) - 4) return;
       // Late frames mean that the device has other work. Give way: smaller first, then still.
       if (playing && passed) {
         late = passed > 58 ? late + 1 : Math.max(0, late - 1);
@@ -138,13 +147,13 @@ export function Shader<P extends string = string>({
       const density = densityFor(width, height, wanted, touch.matches ? SHADER_LIMITS.pixels.phone : SHADER_LIMITS.pixels.desktop) * (quality || 0.6);
       const w = Math.max(1, Math.round(width * density)), h = Math.max(1, Math.round(height * density));
       if (target!.width !== w || target!.height !== h) { target!.width = w; target!.height = h; }
-      const values = typeof params === "function" ? params() : params;
       const result = painter!.paint({
         shader, palette: colors.palette, dark: colors.dark, width, height, density, time: time ?? clock, scale, angle: (angle * Math.PI) / 180, seed, mirror: rtl,
-        strength: strengthOf(strength, colors.palette), pointer: reacting ? input.place : rest.place, inputs: inputUniforms(reacting ? input : rest, kinds), params: paramsOf(shader, values),
+        strength: strengthOf(strength, colors.palette), pointer: reacting ? input.place : rest.place, inputs: inputUniforms(reacting ? input : rest, kinds), params: next,
       }, context!);
       if (result === "wait") return;
       stale = false;
+      numbers = next;
       if (result === "done") area.dataset.ready = "";
       // It did not compile. The plain gradient stays, and the loop ends with the next frame.
       else broken = true;

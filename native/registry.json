@@ -3298,6 +3298,11 @@
           "path": "registry/virtari/shaders/index.ts",
           "type": "registry:file",
           "target": "~/src/virtari/components/shaders/index.ts"
+        },
+        {
+          "path": "registry/virtari/shaders/touch.ts",
+          "type": "registry:file",
+          "target": "~/src/virtari/components/shaders/touch.ts"
         }
       ]
     },
@@ -3328,6 +3333,11 @@
           "path": "registry/virtari/virtari-shaders-core/index.ts",
           "type": "registry:file",
           "target": "~/src/virtari/lib/shaders-core/index.ts"
+        },
+        {
+          "path": "registry/virtari/virtari-shaders-core/input.ts",
+          "type": "registry:file",
+          "target": "~/src/virtari/lib/shaders-core/input.ts"
         },
         {
           "path": "registry/virtari/virtari-shaders-core/palettes.ts",

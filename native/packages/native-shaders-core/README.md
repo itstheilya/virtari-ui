@@ -27,8 +27,9 @@ import { SHADER_STRENGTH } from "@virtari-packages/native-shaders-core";
 
 - Apps rarely import this package. native-shaders re-exports everything in it, the shaders included.
 - A shader is one ShaderDefinition: its source, its kind (field or detail), its numbers and its best still frame. toSksl turns it into the source Skia compiles.
+- A shader lists what it reacts to in input: pointer, trail, taps or scroll. toSksl declares only those uniforms, and Skia needs a value for each one it declares. input.ts holds the state and its springs as worklets: createInput, pressInput, moveInput, releaseInput, scrollInput and placeInput feed it, stepInput moves it on by one frame and says whether anything still moves, and inputUniforms returns the uniforms for a list of inputs. native-shaders runs them on the UI thread.
 - createPalette makes a named palette on a ground color in OKLab, and paletteFrom spreads one to four colors of your own. SHADER_PALETTES lists the names.
-- SHADER_LIMITS holds the frame rate, the density of detail shaders and the pixel budget. densityFor lowers the density of a box that is larger than the budget.
+- SHADER_LIMITS holds the frame rate, the faster one while a shader follows a finger or a scroll, the density of detail shaders and the pixel budget. densityFor lowers the density of a box that is larger than the budget.
 
 ## Limits and mistakes to avoid
 
@@ -37,6 +38,6 @@ import { SHADER_STRENGTH } from "@virtari-packages/native-shaders-core";
 
 ## Exports
 
-`Lab` (type), `ShaderParam` (type), `ShaderDefinition` (type), `ShaderPalette` (type), `SHADER_STRENGTH`, `ShaderStrength` (type), `SHADER_LIMITS`, `strengthOf`, `paramsOf`, `densityFor`, `createPalette`, `hueOf`, `paletteFrom`, `rgbToLab`, `SHADER_PALETTES`, `ShaderPaletteName` (type), `ENLARGE`, `VERTEX`, `toGlsl`, `toSksl`, `grainTile`, `mesh`, `liquid`, `silk`, `aurora`, `film`, `smoke`, `gel`, `fluted`, `dots`, `contour`, `wake`, `halo`.
+`Lab` (type), `ShaderParam` (type), `ShaderInputKind` (type), `ShaderDefinition` (type), `ShaderPalette` (type), `SHADER_STRENGTH`, `ShaderStrength` (type), `SHADER_LIMITS`, `strengthOf`, `paramsOf`, `densityFor`, `createPalette`, `hueOf`, `paletteFrom`, `rgbToLab`, `SHADER_PALETTES`, `ShaderPaletteName` (type), `ENLARGE`, `VERTEX`, `toGlsl`, `toSksl`, `createInput`, `inputUniforms`, `moveInput`, `placeInput`, `pressInput`, `releaseInput`, `scrollInput`, `stepInput`, `ShaderInputState` (type), `grainTile`, `mesh`, `liquid`, `silk`, `aurora`, `film`, `smoke`, `gel`, `fluted`, `dots`, `contour`, `wake`, `halo`.
 
 MIT licensed.
