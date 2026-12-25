@@ -791,7 +791,7 @@
     background-color: var(--data-table-pagination-button-bg-hover);
   }
   .vds-data-table-filter-trigger[data-active] {
-    color: var(--vds-color-primary-solid, #6366f1);
+    color: var(--vds-color-primary-text, #4f46e5);
   }
   .vds-data-table-filter-trigger:focus-visible {
     outline: var(--vds-focus-ring-width) solid var(--vds-color-ring);
@@ -869,7 +869,7 @@
     background-color: var(--data-table-pagination-button-bg-hover);
   }
   .vds-data-table-pin-trigger[data-pinned] {
-    color: var(--vds-color-primary-solid, #6366f1);
+    color: var(--vds-color-primary-text, #4f46e5);
   }
   .vds-data-table-pin-trigger:focus-visible {
     outline: var(--vds-focus-ring-width) solid var(--vds-color-ring);
@@ -1092,7 +1092,7 @@
     background-color: var(--data-table-pagination-button-bg-hover);
   }
   .vds-data-table-row-pin-trigger[data-pinned] {
-    color: var(--vds-color-primary-solid, #6366f1);
+    color: var(--vds-color-primary-text, #4f46e5);
   }
 
   /* ───── SR-only utility ────────────────────────────────────── */
@@ -1296,7 +1296,7 @@
   }
   .vds-data-table-select-all-link {
     all: unset;
-    color: var(--vds-color-primary-solid, #6366f1);
+    color: var(--vds-color-primary-text, #4f46e5);
     cursor: pointer;
     font-weight: var(--vds-font-weight-medium, 500);
   }
@@ -1436,7 +1436,7 @@
   }
 
   .vds-data-table-link-cell {
-    color: var(--vds-color-primary-solid, #6366f1);
+    color: var(--vds-color-primary-text, #4f46e5);
     text-decoration: none;
     overflow: hidden;
     text-overflow: ellipsis;
