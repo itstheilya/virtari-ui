@@ -9,6 +9,7 @@ on:
       - "apps/docs/src/motion-lab/**"
       - "scripts/check-glass-engines.mjs"
       - "scripts/check-glass-selected.mjs"
+      - "scripts/check-glass-labels.mjs"
       - "apps/docs/glass-selected.html"
       - "apps/docs/vite.selected.config.ts"
       - ".github/workflows/glass.yml"
@@ -24,7 +25,7 @@ jobs:
       matrix:
         engine: [webkit, firefox, chromium]
     runs-on: ubuntu-latest
-    timeout-minutes: 25
+    timeout-minutes: 35
     steps:
       - name: Checkout
         uses: actions/checkout@v6
@@ -65,6 +66,12 @@ jobs:
           pnpm --filter @virtari-packages/docs exec vite build -c vite.selected.config.ts
           cd "$RUNNER_TEMP/browser"
           xvfb-run -a node "$GITHUB_WORKSPACE/scripts/check-glass-selected.mjs" "$GITHUB_WORKSPACE/apps/docs/dist-selected" pictures
+
+      - name: Labels stay readable under a moving lens
+        if: matrix.engine == 'chromium'
+        run: |
+          cd "$RUNNER_TEMP/browser"
+          xvfb-run -a node "$GITHUB_WORKSPACE/scripts/check-glass-labels.mjs" "$GITHUB_WORKSPACE/apps/docs/dist-selected" pictures/labels --all
 
       - name: Keep the pictures
         if: always()

@@ -19,12 +19,13 @@ Liquid glass and Crystal glass are two modes. Liquid glass is live on every devi
 
 ### Selected on glass
 
-Glass shows the page behind it, so a selection that is only a shade darker disappears. Both glass modes follow four rules, and components bring them:
+Glass shows the page behind it, so a selection that is only a shade darker disappears. Both glass modes follow five rules, and components bring them:
 
 1. **On a track of glass** (SegmentedControl, segmented Tabs, SegmentedRadio, BottomNav) the selection is a raised, nearly opaque part that is lighter than the track: white in light, gray in dark. It is a fill with a small shadow and never a second glass. The other labels are quieter (78% ink).
 2. **A part that stands alone** (Toggle, PillRadio, PillCheckbox, the current Nav link and page) is filled with the accent and has the accent's own text color.
 3. **A large part** (CheckboxCard, RadioCard) has an accent edge, an accent wash and its check or dot. **A row in a menu** has the check and an accent label.
 4. **Never one faint sign.** Either the fill differs from its neighbor by 3:1, or at least two signs differ: fill, label color, line, mark.
+5. **A label is readable in every frame.** While the lens moves, a label has the ink that reads best on what is under it at that moment: the page's ink on clear glass, the accent's own text color only once the fill is back. It follows a change of theme at once, and the light a lens lands with is weak enough to read through. `scripts/check-glass-labels.mjs` measures press, drag, release and tap.
 
 The fill reaches 3.2:1 in dark. In light a white pill on a track that is still glass reaches about 1.25:1, so the shadow and the label carry the rest. `scripts/check-glass-selected.mjs` measures all of this in a browser, in both modes and themes and over a plain and a colorful page. Values to override: `--vds-glass-selected`, `--vds-glass-selected-shadow` and `--vds-glass-selected-ink`.
 

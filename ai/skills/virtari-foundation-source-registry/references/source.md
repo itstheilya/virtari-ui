@@ -1761,6 +1761,7 @@ Read [source-registry.md](../../virtari-design-system/references/source-registry
       "registryDependencies": [
         "itstheilya/virtari-ui/primitive-slot#cli-v0.2.0",
         "itstheilya/virtari-ui/util-cn#cli-v0.2.0",
+        "itstheilya/virtari-ui/util-motion#cli-v0.2.0",
         "itstheilya/virtari-ui/util-spring#cli-v0.2.0",
         "itstheilya/virtari-ui/util-use-composed-refs#cli-v0.2.0",
         "itstheilya/virtari-ui/virtari-base#cli-v0.2.0",
@@ -6239,6 +6240,7 @@ Read [source-registry.md](../../virtari-design-system/references/source-registry
         "itstheilya/virtari-ui/icons#cli-v0.2.0",
         "itstheilya/virtari-ui/select#cli-v0.2.0",
         "itstheilya/virtari-ui/util-cn#cli-v0.2.0",
+        "itstheilya/virtari-ui/util-motion#cli-v0.2.0",
         "itstheilya/virtari-ui/util-spring#cli-v0.2.0",
         "itstheilya/virtari-ui/virtari-base#cli-v0.2.0",
         "itstheilya/virtari-ui/virtari-license#cli-v0.2.0"
@@ -7184,6 +7186,7 @@ Read [source-registry.md](../../virtari-design-system/references/source-registry
       "registryDependencies": [
         "itstheilya/virtari-ui/chip#cli-v0.2.0",
         "itstheilya/virtari-ui/util-cn#cli-v0.2.0",
+        "itstheilya/virtari-ui/util-motion#cli-v0.2.0",
         "itstheilya/virtari-ui/util-spring#cli-v0.2.0",
         "itstheilya/virtari-ui/util-use-composed-refs#cli-v0.2.0",
         "itstheilya/virtari-ui/util-use-failed-check-shake#cli-v0.2.0",

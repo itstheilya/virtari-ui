@@ -373,9 +373,10 @@ export type GlassEngine = {
    * Lights a glass at its centre with no press behind it (see the rule above GLOW): a button with
    * the light of a press, a surface with that of a choice. `on`: the element the light is
    * measured on when it is not the canvas's parent; `press: true` gives a surface the button's
-   * light, spilling past its edge; `brief: true` times it by GLOW_BRIEF.
+   * light, spilling past its edge; `brief: true` times it by GLOW_BRIEF; `much`: how much of a
+   * press it is (GLOW.select when left out).
    */
-  light: (view: GlassView, how?: { on?: HTMLElement; press?: boolean; brief?: boolean }) => void
+  light: (view: GlassView, how?: { on?: HTMLElement; press?: boolean; brief?: boolean; much?: number }) => void
   /**
    * Whether a light is still on this glass (a press's, or one `light` gave it). Glass that is only
    * drawn while it moves (a lens that has landed) stays until this is false: taken away sooner,
@@ -2735,7 +2736,7 @@ function createEngine(): GlassEngine | null {
    * Light on this glass at this point (viewport px), or at its centre. Presses that land before
    * the last has faded add up. `choice`: the element chosen inside a surface, whose light it is.
    */
-  const flash = (v: GlassView, x?: number, y?: number, choice?: HTMLElement, on?: HTMLElement, halo = false, brief = false) => {
+  const flash = (v: GlassView, x?: number, y?: number, choice?: HTMLElement, on?: HTMLElement, halo = false, brief = false, much?: number) => {
     const host = hostOf(v)
     if (!host) return null
     let f = flashes.get(v)
@@ -2754,7 +2755,7 @@ function createEngine(): GlassEngine | null {
     f.small = choice ? 0 : 1 - smooth(2, 2.4, (on ?? host).offsetWidth / Math.max(f.height, 1))
     const tune = flashTune(f.small, f.brief)
     const share = v.button === true ? 1 : (v.flash ?? 1)
-    f.level = Math.min(Math.max(f.glow.x, 0) + (choice ? tune.select : share), tune.stack * share)
+    f.level = Math.min(Math.max(f.glow.x, 0) + (choice ? (much ?? tune.select) : share), tune.stack * share)
     f.hold = tune.hold
     wake()
     return f
@@ -4239,7 +4240,7 @@ function createEngine(): GlassEngine | null {
     light: (v, how) => {
       // (Not asked whether it takes presses: a button that has just finished its action takes none, and is the one this is for.)
       if (v.button === true || how?.press) flash(v, undefined, undefined, undefined, how?.on, how?.press === true && v.button !== true, how?.brief)
-      else flash(v, undefined, undefined, how?.on ?? hostOf(v) ?? undefined, undefined, false, how?.brief)
+      else flash(v, undefined, undefined, how?.on ?? hostOf(v) ?? undefined, undefined, false, how?.brief, how?.much)
     },
     lit: (v) => (flashes.get(v)?.glow.x ?? 0) > 0.004 || (lights.get(v)?.glow.x ?? 0) > 0.004,
     drive: (step) => {
