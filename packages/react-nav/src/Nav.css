@@ -1,4 +1,3 @@
-@import "../../react-kbd/src/Kbd.css";
 @import "./Nav.tokens.css";
 
 @layer design-system.components {
@@ -459,6 +458,8 @@
   .vds-nav__kbd {
     flex: none;
     margin-inline-start: auto;
+    font-size: 0.75em;
+    color: var(--vds-color-text-muted, #6b7280);
   }
 
   /* ── Chevron ── */

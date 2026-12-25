@@ -1299,15 +1299,9 @@ importers:
 
   packages/react-dropdown-menu:
     dependencies:
-      '@tabler/icons-react':
-        specifier: ^3.0.0
-        version: 3.41.1(react@19.2.5)
       '@virtari-packages/primitives':
         specifier: workspace:*
         version: link:../primitives
-      '@virtari-packages/react-icons':
-        specifier: workspace:*
-        version: link:../react-icons
       '@virtari-packages/utils':
         specifier: workspace:*
         version: link:../utils
@@ -1828,9 +1822,6 @@ importers:
       '@virtari-packages/primitives':
         specifier: workspace:*
         version: link:../primitives
-      '@virtari-packages/react-kbd':
-        specifier: workspace:*
-        version: link:../react-kbd
       '@virtari-packages/utils':
         specifier: workspace:*
         version: link:../utils

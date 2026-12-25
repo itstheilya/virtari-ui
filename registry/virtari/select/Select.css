@@ -35,7 +35,7 @@
     transition:
       background-color var(--select-trigger-transition-duration) var(--select-trigger-transition-easing),
       border-color var(--select-trigger-transition-duration) var(--select-trigger-transition-easing),
-      box-shadow calc(var(--vds-duration-fast, 100ms) * 1.2) ease-out,
+      box-shadow calc(var(--vds-duration-fast) * 1.2) ease-out,
       color var(--select-trigger-transition-duration) var(--select-trigger-transition-easing),
       scale var(--vds-spring-press-duration, 340ms) var(--vds-spring-press, ease-out);
     @media (prefers-reduced-motion: reduce) {
@@ -69,7 +69,7 @@
 
   .vds-select-trigger:active:not(:disabled):not([data-disabled]) {
     scale: 0.992;
-    transition: scale var(--vds-duration-fastest, 50ms) var(--select-trigger-transition-easing);
+    transition: scale var(--vds-duration-fastest) var(--select-trigger-transition-easing);
   }
 }
 
@@ -148,7 +148,7 @@
     cursor: pointer;
     appearance: none;
     transition: background-color var(--select-trigger-transition-duration) var(--select-trigger-transition-easing),
-      box-shadow calc(var(--vds-duration-fast, 100ms) * 1.2) ease-out;
+      box-shadow calc(var(--vds-duration-fast) * 1.2) ease-out;
     @media (prefers-reduced-motion: reduce) {
       transition-duration: 0s;
     }
@@ -255,9 +255,9 @@
     &[role="group"] { --_select-group-order: var(--_select-order); }
 
     &:not([role="group"]) {
-      animation: vds-select-item-in calc(var(--vds-duration-fast, 100ms) * 1.2) var(--vds-ease-swift, ease-out) backwards;
+      animation: vds-select-item-in calc(var(--vds-duration-fast) * 1.2) var(--vds-ease-swift, ease-out) backwards;
       animation-delay: calc(
-        var(--vds-duration-fast, 100ms) *
+        var(--vds-duration-fast) *
         (0.12 * min(var(--_select-group-order, 0) + var(--_select-order), 6))
       );
     }
@@ -279,13 +279,13 @@
     background-color: var(--_highlight-bg, transparent);
     opacity: 0;
     pointer-events: none;
-    transition: opacity var(--vds-duration-fast, 100ms) ease-out;
+    transition: opacity var(--vds-duration-fast) ease-out;
   }
 
   .vds-select-viewport[data-highlight]::before { opacity: 1; }
   .vds-select-viewport[data-highlight="travel"]::before {
     transition:
-      opacity var(--vds-duration-fast, 100ms) ease-out,
+      opacity var(--vds-duration-fast) ease-out,
       translate var(--vds-spring-quick-duration, 190ms) var(--vds-spring-quick, ease-out);
   }
 

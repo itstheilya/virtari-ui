@@ -3468,7 +3468,6 @@ Read [source-registry.md](../../virtari-design-system/references/source-registry
       "description": "Dropdown Menu source component with Virtari tokens, behavior, and editable styles.",
       "author": "Virtari",
       "registryDependencies": [
-        "itstheilya/virtari-ui/icons#cli-v0.2.0",
         "itstheilya/virtari-ui/primitive-direction#cli-v0.2.0",
         "itstheilya/virtari-ui/primitive-dropdown-menu#cli-v0.2.0",
         "itstheilya/virtari-ui/util-cn#cli-v0.2.0",
@@ -3478,9 +3477,6 @@ Read [source-registry.md](../../virtari-design-system/references/source-registry
         "itstheilya/virtari-ui/virtari-base#cli-v0.2.0",
         "itstheilya/virtari-ui/virtari-license#cli-v0.2.0",
         "itstheilya/virtari-ui/virtari-notices#cli-v0.2.0"
-      ],
-      "dependencies": [
-        "@tabler/icons-react@^3.0.0"
       ],
       "files": [
         {
@@ -5995,7 +5991,6 @@ Read [source-registry.md](../../virtari-design-system/references/source-registry
       "description": "Nav source component with Virtari tokens, behavior, and editable styles.",
       "author": "Virtari",
       "registryDependencies": [
-        "itstheilya/virtari-ui/kbd#cli-v0.2.0",
         "itstheilya/virtari-ui/primitive-slot#cli-v0.2.0",
         "itstheilya/virtari-ui/util-cn#cli-v0.2.0",
         "itstheilya/virtari-ui/util-use-composed-refs#cli-v0.2.0",

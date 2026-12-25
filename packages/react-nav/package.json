@@ -56,7 +56,6 @@
   "dependencies": {
     "@floating-ui/react": "^0.27.0",
     "@virtari-packages/primitives": "workspace:*",
-    "@virtari-packages/react-kbd": "workspace:*",
     "@virtari-packages/utils": "workspace:*"
   },
   "peerDependencies": {

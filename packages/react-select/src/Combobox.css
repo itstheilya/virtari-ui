@@ -35,7 +35,7 @@
     transition:
       background-color var(--combobox-trigger-transition-duration) var(--combobox-trigger-transition-easing),
       border-color var(--combobox-trigger-transition-duration) var(--combobox-trigger-transition-easing),
-      box-shadow calc(var(--vds-duration-fast, 100ms) * 1.2) ease-out,
+      box-shadow calc(var(--vds-duration-fast) * 1.2) ease-out,
       color var(--combobox-trigger-transition-duration) var(--combobox-trigger-transition-easing),
       scale var(--vds-spring-press-duration, 340ms) var(--vds-spring-press, ease-out);
     @media (prefers-reduced-motion: reduce) {
@@ -69,7 +69,7 @@
 
   .vds-combobox-trigger:active:not(:disabled):not([aria-disabled="true"]) {
     scale: 0.992;
-    transition: scale var(--vds-duration-fastest, 50ms) var(--combobox-trigger-transition-easing);
+    transition: scale var(--vds-duration-fastest) var(--combobox-trigger-transition-easing);
   }
 
   .vds-combobox-trigger:disabled,
@@ -169,7 +169,7 @@
     cursor: pointer;
     appearance: none;
     transition: background-color var(--combobox-trigger-transition-duration) var(--combobox-trigger-transition-easing),
-      box-shadow calc(var(--vds-duration-fast, 100ms) * 1.2) ease-out;
+      box-shadow calc(var(--vds-duration-fast) * 1.2) ease-out;
     @media (prefers-reduced-motion: reduce) {
       transition-duration: 0s;
     }
@@ -247,8 +247,8 @@
   /* Rows come into focus one after another as the panel opens, never while
      filtering. The delay stops growing at the seventh row. */
   .vds-combobox-options[data-entering] :is(.vds-combobox-item, .vds-combobox-group-heading) {
-    animation: vds-combobox-item-in calc(var(--vds-duration-fast, 100ms) * 1.2) var(--vds-ease-swift, ease-out) backwards;
-    animation-delay: calc(var(--vds-duration-fast, 100ms) * (0.12 * var(--_combobox-order, 6)));
+    animation: vds-combobox-item-in calc(var(--vds-duration-fast) * 1.2) var(--vds-ease-swift, ease-out) backwards;
+    animation-delay: calc(var(--vds-duration-fast) * (0.12 * var(--_combobox-order, 6)));
   }
 
   .vds-combobox-options[data-entering] :is(.vds-combobox-item, [data-virtual-row]) {
@@ -334,13 +334,13 @@
     background-color: var(--_highlight-bg, transparent);
     opacity: 0;
     pointer-events: none;
-    transition: opacity var(--vds-duration-fast, 100ms) ease-out;
+    transition: opacity var(--vds-duration-fast) ease-out;
   }
 
   .vds-combobox-options[data-highlight]::before { opacity: 1; }
   .vds-combobox-options[data-highlight="travel"]::before {
     transition:
-      opacity var(--vds-duration-fast, 100ms) ease-out,
+      opacity var(--vds-duration-fast) ease-out,
       translate var(--vds-spring-quick-duration, 190ms) var(--vds-spring-quick, ease-out);
   }
 
@@ -394,7 +394,7 @@
     color: var(--combobox-item-indicator-color);
     flex: none;
     transition:
-      opacity var(--vds-duration-fast, 100ms) ease-out,
+      opacity var(--vds-duration-fast) ease-out,
       scale var(--vds-spring-press-duration, 340ms) var(--vds-spring-press, ease-out);
 
     @starting-style {
@@ -406,7 +406,7 @@
 
   /* ── Group ── */
   .vds-combobox-group + .vds-combobox-group {
-    margin-block-start: var(--vds-space-1, 0.25rem);
+    margin-block-start: var(--vds-space-1);
   }
 
   .vds-combobox-group-heading {

@@ -1,5 +1,4 @@
 import { Slot } from "../../lib/primitives/slot";
-import { Kbd } from "../kbd";
 import { cn } from "../../lib/utils/cn";
 import {
   useCallback,
@@ -75,7 +74,7 @@ export interface NavKbdProps extends HTMLAttributes<HTMLElement> {
 
 export function NavKbd({ className, ref, ...rest }: NavKbdProps) {
   return (
-    <Kbd ref={ref} dir="ltr" className={cn("vds-nav__kbd", className)} {...rest} />
+    <kbd ref={ref} dir="ltr" className={cn("vds-nav__kbd", className)} {...rest} />
   );
 }
 
