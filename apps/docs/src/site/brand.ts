@@ -1,4 +1,3 @@
-import { createContext, useContext, type CSSProperties } from "react";
 import { gamutMap, generateColorScale, oklchToRgb, rgbToHex, rgbToOklch, type ColorStep } from "virtari-color-engine";
 
 /** The hue of the installed brand color, read from the token, so a new brand color needs no edit here. */
@@ -16,25 +15,36 @@ export function tokenHue() {
 }
 export const STEPS = 12;
 
-/* The gray scale reads its hue from one token, so only that and the brand scale are set here. */
 /** The brand color a hue stands for, as the color engine seeds it. */
 export const seedFor = (hue: number) => rgbToHex(oklchToRgb(gamutMap({ l: .55, c: .2, h: hue })));
 
-function themeVariables(hue: number, theme: "light" | "dark") {
-  const seed = seedFor(hue);
-  const primary = generateColorScale(seed, theme);
-  const style: Record<string, string> = { "--vds-neutral-hue": String(hue) };
-  for (let step = 1; step <= STEPS; step++) style[`--vds-color-primary-${step}`] = primary[`${step}` as ColorStep];
-  return style as CSSProperties;
+/* The gray scale reads its hue from one token, so only that and the brand scale are set here. */
+function scaleRule(hue: number, theme: "light" | "dark") {
+  const scale = generateColorScale(seedFor(hue), theme);
+  let body = `--vds-neutral-hue:${hue.toFixed(1)};`;
+  for (let step = 1; step <= STEPS; step++) body += `--vds-color-primary-${step}:${scale[`${step}` as ColorStep]};`;
+  return body;
 }
 
-export type Brand = { light?: CSSProperties; dark?: CSSProperties };
+/* Every nested `data-theme` starts its palette again, so each one takes the chosen brand. */
+const sheet = (scope: string) => {
+  let style: HTMLStyleElement | null = null;
+  return {
+    paint(hue: number) {
+      style ??= document.head.appendChild(document.createElement("style"));
+      style.textContent = (["light", "dark"] as const).map(theme => `${scope}[data-theme="${theme}"], ${scope} [data-theme="${theme}"] {${scaleRule(hue, theme)}}`).join("");
+    },
+    clear() { style?.remove(); style = null; },
+  };
+};
 
-/** Palettes for a chosen hue. Nothing chosen needs none: the tokens already hold the brand. */
-export function brandFor(hue: number | null): Brand {
-  return hue === null ? {} : { light: themeVariables(hue, "light"), dark: themeVariables(hue, "dark") };
-}
+/* Two stylesheets, written without a render. While the dial turns, only the parts in view follow it: restyling the
+   whole landing would take most of a frame. The rest is painted once, when the turn has settled. */
+const settled = sheet(".landing"), live = sheet(".landing [data-live]");
 
-/** Every nested `data-theme` starts its palette again, so each one takes the chosen brand from here. */
-export const BrandContext = createContext<Brand>({});
-export const useBrand = () => useContext(BrandContext);
+/** Colors the parts marked `data-live` in a hue. Cheap enough for every frame. */
+export const paintLive = (hue: number) => live.paint(hue);
+/** Colors the whole landing in a hue. */
+export function paintBrand(hue: number) { settled.paint(hue); live.clear(); }
+/** Gives the landing the installed brand back: the tokens already hold it. */
+export function clearBrand() { settled.clear(); live.clear(); }

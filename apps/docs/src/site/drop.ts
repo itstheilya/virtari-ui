@@ -129,6 +129,8 @@ void main(){
   o=vec4(col*aa,al*aa);
 }`;
 
+/* In radii of the satellite: the distance over which the two shapes flow together. */
+const REST_JOIN = .9, FULL_JOIN = 3.3;
 const UNIFORMS = ["T", "R", "O", "C", "B", "SC", "SD", "TR", "LAMP", "LAMPA", "BG", "INK", "TINT", "ACC", "TONAL", "TONALINK", "RAISED", "LINE", "DPR", "RAD", "SR", "SQ", "K", "BEV", "DEPTH", "DARK", "STR", "TS", "M"] as const;
 type Uniforms = Record<(typeof UNIFORMS)[number], WebGLUniformLocation | null>;
 
@@ -169,7 +171,11 @@ export class Drop {
   private lines: Line[] = [];
   private sheetBox = { x: 0, y: 0, w: 1, h: 1, scale: 1 };
   private lens = { w: 0, h: 0 };
-  private satellite = { dx: 0, dy: 0, r: 0 };
+  private satellite = { r: 0 };
+  /* The furthest the satellite may sit from the middle of the lens, and the side it is on: 1, or -1 in Persian. */
+  private widest = 0; private side = 1;
+  /* How willing the two are to join: little at rest, so they stand apart, and more the faster they move. */
+  private join = REST_JOIN;
   private home = { x: 0, y: 0 };
   private margin = 0;
   private min = { x: 0, y: 0 };
@@ -332,6 +338,17 @@ export class Drop {
     void root;
   }
 
+  /** Where the satellite rests: off the upper corner on the side the line ends, clear of the lens whatever its corners are.
+   *  Never on the lens's own axis, where the two together would read as some object. */
+  private perch(round: number) {
+    const { w, h } = this.lens, { r } = this.satellite;
+    const corner = Math.max(.02, round) * h / 2, away = corner + r * 2.1;
+    const cx = w / 2 - corner, cy = h / 2 - corner;
+    const dx = Math.min(cx + away * .7, this.widest);
+    const dy = dx > cx ? -(cy + Math.sqrt(Math.max(0, away * away - (dx - cx) ** 2))) : -(cy + away);
+    return { dx: dx * this.side, dy };
+  }
+
   private layout(first: boolean) {
     const { layer, title, canvas, grip, root } = this.parts;
     const spans = Array.from(title.querySelectorAll<HTMLElement>("[data-line]"));
@@ -372,17 +389,20 @@ export class Drop {
     const h = narrow ? w * .53 : size * 1.12;
     const r = narrow ? w * .09 : size * .17;
     this.lens = { w, h };
-    this.satellite = narrow ? { dx: w * .26, dy: h * .79, r } : { dx: w * .6, dy: h * .2, r };
+    this.satellite = { r };
+    this.side = rtl ? -1 : 1;
     const reach = this.width + Math.min(gutter, size * .2) * (narrow ? 0 : .6);
     /* It lies on the end of the last word, and never further out than the gutter allows. */
-    const homeX = narrow ? reach - w / 2 : Math.min(wordStart + wordWidth * .66 + w / 2, reach - r - this.satellite.dx);
+    const homeX = narrow ? reach - w / 2 : Math.min(wordStart + wordWidth * .66 + w / 2, reach - w / 2 - r * .6);
     this.home = { x: rtl ? this.width - homeX : homeX, y: lastLine.y - size * .3 };
-    if (rtl) this.satellite.dx *= -1;
+    this.widest = w / 2 + (narrow ? Math.max(0, this.width - homeX - w / 2) + gutter * .8 : r * .6) - r;
+    this.readStyle();
+    const perch = this.perch(this.roundGoal);
     /* Room around the lens for the satellite, and for the shadow and light that fall under both. */
-    this.margin = Math.ceil(Math.max(Math.abs(this.satellite.dx) - w / 2, this.satellite.dy - h / 2, 0) + r + h * .45);
+    this.margin = Math.ceil(Math.max(r * 3.1, h * .16) + r + h * .45);
     this.min = { x: w * .5 - gutter * .5, y: h * .5 - size * .1 };
     const shade = h * .16;
-    const foot = this.home.y + (narrow ? this.satellite.dy + r : h / 2) + shade;
+    const foot = this.home.y + h / 2 + shade;
     const titleBox = title.getBoundingClientRect();
     this.parts.room.style.blockSize = `${Math.max(0, Math.ceil(foot - (titleBox.bottom - box.top)))}px`;
     const hint = this.parts.hint;
@@ -396,10 +416,10 @@ export class Drop {
 
     if (moved) {
       this.x = this.home.x; this.y = this.home.y; this.vx = this.vy = 0; this.goal = null; this.drag = null;
-      this.sx = this.x + this.satellite.dx; this.sy = this.y + this.satellite.dy; this.svx = this.svy = 0;
+      this.sx = this.x + perch.dx; this.sy = this.y + perch.dy; this.svx = this.svy = 0;
       this.stretch = 1; this.stretchV = 0;
       /* Once, on arrival: the satellite buds out of the lens and settles. */
-      if (first && !this.calm) { this.sx = this.x + this.satellite.dx * .72; this.sy = this.y + this.satellite.dy * .72; }
+      if (first && !this.calm) { this.sx = this.x + perch.dx * .72; this.sy = this.y + perch.dy * .72; this.join = FULL_JOIN; }
     }
     const cw = Math.ceil(w + this.margin * 2), ch = Math.ceil(h + this.margin * 2);
     canvas.style.inlineSize = `${cw}px`;
@@ -408,7 +428,6 @@ export class Drop {
     if (canvas.width !== pw || canvas.height !== ph) { canvas.width = pw; canvas.height = ph; }
     grip.style.inlineSize = `${w}px`;
     grip.style.blockSize = `${h}px`;
-    this.readStyle();
     this.paper();
     this.wake();
     this.draw();
@@ -586,8 +605,9 @@ export class Drop {
       if (still) this.vx = this.vy = 0; else busy = true;
     }
 
-    const ax = this.x + satellite.dx, ay = this.y + satellite.dy;
-    if (calm) { this.sx = ax; this.sy = ay; this.svx = this.svy = 0; this.stretch = 1; this.stretchV = 0; }
+    const perch = this.perch(this.round);
+    const ax = this.x + perch.dx, ay = this.y + perch.dy;
+    if (calm) { this.sx = ax; this.sy = ay; this.svx = this.svy = 0; this.stretch = 1; this.stretchV = 0; this.join = REST_JOIN; }
     else {
       [this.sx, this.svx] = spring(this.sx, this.svx, ax, 120, .42, dt);
       [this.sy, this.svy] = spring(this.sy, this.svy, ay, 120, .42, dt);
@@ -597,6 +617,9 @@ export class Drop {
       this.sx = clamp(this.sx, this.x - lens.w / 2 - spare, this.x + lens.w / 2 + spare);
       this.sy = clamp(this.sy, this.y - lens.h / 2 - spare, this.y + lens.h / 2 + spare);
       const speed = Math.hypot(this.vx, this.vy);
+      const lively = Math.min(1, (speed + Math.hypot(this.svx, this.svy)) / 260);
+      this.join += (REST_JOIN + (FULL_JOIN - REST_JOIN) * lively - this.join) * (1 - Math.exp(-dt * (lively > .5 ? 12 : 5)));
+      if (Math.abs(this.join - REST_JOIN) < .01) this.join = REST_JOIN; else busy = true;
       if (speed > 30) {
         const turn = 1 - Math.exp(-dt * 14);
         this.dirX += (this.vx / speed - this.dirX) * turn; this.dirY += (this.vy / speed - this.dirY) * turn;
@@ -648,7 +671,7 @@ export class Drop {
     gl.uniform1f(u.SR, this.satellite.r);
     /* The satellite stays a bead until the corners are nearly square. */
     gl.uniform1f(u.SQ, this.satellite.r * Math.min(1, Math.max(.14, (this.round - .1) * 2.4)));
-    gl.uniform1f(u.K, this.satellite.r * 3.3);
+    gl.uniform1f(u.K, this.satellite.r * this.join);
     gl.uniform2f(u.SD, this.dirX, this.dirY);
     gl.uniform1f(u.STR, this.stretch);
     gl.uniform1f(u.BEV, lens.h * .24);
