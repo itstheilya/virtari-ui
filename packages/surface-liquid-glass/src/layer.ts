@@ -27,7 +27,7 @@ import {
   type Rgb,
   type Spring,
 } from './engine'
-import { createAdapting, legible, legibleCover, readLevels, type GlassLevels } from './adapt'
+import { createAdapting, legible, legibleCover, printOf, readLevels, type GlassLevels } from './adapt'
 import { FROSTED, faceOf, frameOf, labelsOn, type GlassLook, type GlassSurface } from './face'
 
 /** `clear` bends the page behind it. `tinted` is painted in the host's own CSS background colour. */
@@ -184,6 +184,8 @@ const stretchOf = new WeakMap<Element, (sx: number, sy: number, most: number) =>
  */
 export const stretchGlass = (host: Element, sx: number, sy: number, most: number) => stretchOf.get(host)?.(sx, sy, most)
 
+/** From this many device px on, a glass is large: a new picture of the page is compared with the last one before it is drawn. */
+const LARGE = 100_000
 /**
  * Text behind clear glass gets in the way of the glass's own label: there it takes GlassCard's
  * cover and frost, and `in` / `out` are how fast it does and lets go (per second). It lets go
@@ -445,6 +447,8 @@ export function createGlassLayer(host: HTMLElement, options: GlassLayerOptions =
     stale: true,
     /** The surface colour the picture was last filled with. */
     fill: '',
+    /** What the picture of a large glass shows, as one number (printOf). */
+    print: null as number | null,
     // Where the glass and the page were when the picture was taken, and what the walk found:
     // elements pinned to the viewport, and whether everything else scrolls as one piece.
     size: '',
@@ -550,6 +554,10 @@ export function createGlassLayer(host: HTMLElement, options: GlassLayerOptions =
     } else if (covering && !letGo) {
       letGo = window.setTimeout(() => {
         letGo = 0
+        // (What is past the edge of the screen is not pictured: glass on its way out has lost sight
+        // of the text, not left it, and would thin out over ten frames as it goes.)
+        const at = host.getBoundingClientRect()
+        if (!view.visible || at.top < 0 || at.bottom > innerHeight || at.left < 0 || at.right > innerWidth) return
         covering = 0
         engine.wake()
       }, OVER_TEXT.after)
@@ -1156,6 +1164,7 @@ export function createGlassLayer(host: HTMLElement, options: GlassLayerOptions =
                 const again = !!page.ctx && (page.stale || (holds ? recoloured : (moved && !rides) || (aged && !carried)))
                 clearTimeout(page.timer)
                 page.timer = 0
+                let same = false
                 if (page.ctx && again) {
                   page.stale = false
                   page.key = key
@@ -1191,6 +1200,7 @@ export function createGlassLayer(host: HTMLElement, options: GlassLayerOptions =
                     region: reach,
                     // (What is pinned to the viewport is pictured where the glass itself is, not in the room around it.)
                     pinnedIn: region,
+                    behind: host,
                     skip: (el) => el === host || el === canvas || el.hasAttribute('data-vds-glass-skip') || !!view.near?.includes(el) || (!!except && el.matches(except)),
                     onStale: () => {
                       page.stale = true
@@ -1211,6 +1221,10 @@ export function createGlassLayer(host: HTMLElement, options: GlassLayerOptions =
                     page.painted.push(el)
                     page.pins.push({ left: b.left - lx, top: b.top - ly, right: b.right - lx, bottom: b.bottom - ly })
                   }
+                  // A large glass whose new picture shows what the last one did is not drawn for it.
+                  const print = target.width * target.height >= LARGE ? printOf(page.canvas) : null
+                  same = print !== null && print === page.print
+                  page.print = print
                 }
                 back.save()
                 back.setTransform(1, 0, 0, 1, 0, 0)
@@ -1240,7 +1254,7 @@ export function createGlassLayer(host: HTMLElement, options: GlassLayerOptions =
                 const shifted = read !== page.read
                 page.read = read
                 if (kept && shifted) movedAt = now
-                return again || recoloured || shifted
+                return (again && !same) || recoloured || shifted
               },
               refract: lerp(44, 37, pc) * Math.max(0, o?.refraction ?? 1),
               magnify: Math.max(0, o?.magnify ?? 0),

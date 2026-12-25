@@ -1053,7 +1053,7 @@ uniform vec4 uBlob;
 uniform vec2 uBlobShape, uBlobNeck, uBlobFade;
 uniform float uRim, uCaustic, uInner, uTopRefl, uTopBase, uRimWidth, uFresnel;
 uniform float uShadow, uShadowSoft, uShadowOffset, uShadowFlush;
-uniform float uLightMix, uEdgeClear;
+uniform float uLightMix, uEdgeClear, uDeep;
 uniform vec3 uSurface, uColor, uBorder;
 uniform float uBorderWidth, uBorderAlpha;
 // An outline (GlassLens.outline): its colour and opacity, and its width.
@@ -1549,6 +1549,27 @@ void main() {
     return;
   }
 #endif
+
+  // Deep in a glass there is no bevel, no rim, no shadow and nothing it mirrors: only the page, its
+  // frost, the tint and the light from above. On a card that is nearly all of it, so it is worked
+  // out here and the rest of the shader is left alone. (The same values as below come to there.)
+  if (uDeep > 0.0 && dist < -uDeep) {
+    bool bezel = uBezel.x > 0.0;
+    vec2 body = vec2(uBodyX, 0.0);
+    vec2 at = uCenter + (bezel ? body + (local - body) / uBezel.z : local / (uMag + 1.0));
+    float lod = bezel ? 0.0 : max(uBlurCenter + uBlurShift, 0.0);
+    vec3 glass = uFrostPass.x > 1.5 ? frostPicture() : uFrostBlur > 0.0 ? frosted(at, uFrostBlur) : backdrop(toUv(at), lod);
+    if (pre) {
+      outColor = vec4(glass, 1.0);
+      return;
+    }
+    if (uSaturation != 1.0) glass = max(mix(vec3(dot(glass, vec3(0.2126, 0.7152, 0.0722))), glass, uSaturation), 0.0);
+    float top = (1.0 - smoothstep(-0.05, 0.75, local.y / uHalf.y)) * (1.0 - (local.x - uBodyX) / uHalf.x * 0.12) * uTopRefl * 0.6 + uTopBase;
+    glass = mix(glass * dim(1.0 - vec3(1.0, 1.0, 0.72) * top), uColor, uFrost);
+    vec4 fg = texture(uFront, gl_FragCoord.xy / uSize) * uFrost;
+    outColor = fg + vec4(clamp(glass, 0.0, 1.0), 1.0) * (1.0 - fg.a);
+    return;
+  }
 
   // Melted into other glass (COHESION), both canvases draw one body: each its own side of the line
   // where the two glasses are as near (side: how much nearer the nearest neighbour is here). What
@@ -2624,9 +2645,12 @@ function createEngine(): GlassEngine | null {
   }
   /** What a view's canvas shows now: its uniforms (empty = nothing usable) and its CSS box. */
   const shown = new WeakMap<GlassView, { sent: number[]; box: string }>()
+  /** The views whose first frame has been put off once (see `draw`). */
+  const met = new WeakSet<GlassView>()
 
   const views = new Set<GlassView>()
   const reduced = window.matchMedia('(prefers-reduced-motion: reduce)')
+  const coarse = window.matchMedia('(pointer: coarse)')
   // Animation turned off on the page: the nearest `data-motion` around a canvas is "none"
   // ("full" inside it turns it on again). Kept per view until an attribute changes or the
   // view is read again.
@@ -3207,6 +3231,27 @@ function createEngine(): GlassEngine | null {
     return (x1 - x0) * (y1 - y0) < SHOWN.most * devW * devH ? { x: x0, y: y0, w: x1 - x0, h: y1 - y0 } : null
   }
 
+  /**
+   * How deep in the glass (design units) nothing of its rim is left, so that the shader takes its
+   * short way (uDeep in FRAGMENT): past the bevel and everything measured by it, the bend, the
+   * band it mirrors in, its lines, and the band of the frost worked out in full (frostDeep).
+   * 0: never, for glass that is more than frost and a tint, or too small to have such a middle.
+   */
+  const deepOf = (m: GlassLens, dpr: number, melted: number, glows: boolean, lit: boolean) => {
+    const r = m.refraction
+    if (!r || melted || glows || lit || m.face || m.frame || r.tab || (r.radial ?? 0) > 0 || clamp(r.blurMix ?? 1) < 1) return 0
+    if (m.blob || (m.droplet && m.droplet.r > 0) || m.droplets?.length) return 0
+    const half = Math.min(m.hx, m.hy) / m.unit
+    const k = m.tune ?? {}
+    const bevel = Math.max(m.bevel, 2)
+    const px = 1 / (m.unit * dpr)
+    const reached = m.reflection ? clamp(m.reflection.height * MIRROR.reach, MIRROR.reachMin, Math.max(MIRROR.reachMin, MIRROR.reachMax)) : 0
+    const mirrors = (Math.max(0.01, MIRROR.depth) * Math.max(1, Math.min(m.hx, m.hy, reached || Infinity))) / m.unit
+    const lines = 7 * Math.max(1.1 * px, 1) * Math.max(0.05, k.rimWidth ?? 1) + ((m.borderWidth ?? 0) + 3) / m.unit
+    const deep = Math.max(1.2 * bevel + 3, bevel * 0.35 * Math.max(0.05, k.bendDepth ?? 1), m.band ?? 0, (r.bezel?.depth ?? 0) / m.unit, mirrors, lines, 4 * FROST_PASS.most * px) + 1
+    return deep < 0.8 * half ? deep : 0
+  }
+
   /** What a cursor's light changes on a frame, and nothing else. */
   const TURNS = new Set(['uLightDir', 'uLightMix'])
   /**
@@ -3322,6 +3367,14 @@ function createEngine(): GlassEngine | null {
           p.at = now
         }
       }
+      // The first picture of the page has told the glass more than it knew (there is text behind
+      // it): it comes in on the next frame as it should be, instead of being drawn twice.
+      if (layers && v.dirty && !on.sent.length && !met.has(v)) {
+        met.add(v)
+        p.w = 0
+        wake()
+        return
+      }
     }
     sent.length = names.length = sizes.length = 0
     // The surroundings, for the reflection. The picture is taken when it is first needed, and
@@ -3422,7 +3475,9 @@ function createEngine(): GlassEngine | null {
         // goes on from what it shows on this frame. `live` glass takes one picture after another,
         // and goes from each to the next at an even pace, in the time between two.
         if (a.since && now - a.since >= a.over) settle(a)
-        const over = Math.max(0, f.live ? Math.min(MIRROR.fade, AROUND_EVERY) : MIRROR.fade)
+        // (On a phone a large glass takes it at once: a fade is a whole card drawn five times over
+        // for a change of colour on its rim.)
+        const over = coarse.matches && devW * devH >= FROST_PASS.area ? 0 : Math.max(0, f.live ? Math.min(MIRROR.fade, AROUND_EVERY) : MIRROR.fade)
         const same = a.pic.tex !== null && a.w === aw && a.h === ah && a.reach === reach
         const glanced = over > 0 ? glanceOf(around.canvas) : null
         if (same && glanced && a.glance && unlike(glanced, a.glance) && mixerOf()) {
@@ -3621,6 +3676,7 @@ function createEngine(): GlassEngine | null {
       }
       set(NEAR_PAIR[i], near![i * NEAR_VALUES + NEAR_VALUES - 2], near![i * NEAR_VALUES + NEAR_VALUES - 1])
     }
+    set('uDeep', deepOf(m, dpr, count, !!glow, !!light))
     // The same layers and the same uniforms as the frame on the canvas: nothing to draw.
     if (fresh && on.sent.length === sent.length && sent.every((value, i) => value === on.sent[i])) return
     const turned = fresh && on.sent.length === sent.length && sent.every((value, i) => value === on.sent[i] || TURNS.has(names[i >> 2]))
