@@ -38,8 +38,12 @@
        neutral scale already carries the brand hue. */
     --vds-color-bg:          var(--vds-color-neutral-1);
     --vds-color-bg-subtle:   var(--vds-color-neutral-2);
-    --vds-color-bg-muted:    var(--vds-color-neutral-3);
-    --vds-color-bg-disabled: var(--vds-color-neutral-3);
+    /* Step 4, not 3: step 3 is the light tonal canvas and the dark tonal
+       surface, so a step 3 tint, track or skeleton vanishes on them. Opaque on
+       purpose; sticky bars and step markers use these and must hide what
+       passes behind them. */
+    --vds-color-bg-muted:    var(--vds-color-neutral-4);
+    --vds-color-bg-disabled: var(--vds-color-neutral-4);
     --vds-color-bg-inverse:  var(--vds-color-neutral-12);
 
     /* ─── Surfaces / elevation ─── */
@@ -101,7 +105,8 @@
   [data-theme="dark-oled"] {
     /* Higher is lighter in dark. Sunken sits below the canvas. */
     --vds-color-surface-sunken: color-mix(in oklch, var(--vds-color-neutral-1), black 25%);
-    --vds-color-segment-selected:       var(--vds-color-neutral-5);
+    /* Two steps above its step 4 track. */
+    --vds-color-segment-selected:       var(--vds-color-neutral-6);
     /* Dark keeps the lighter-is-higher ladder, two steps apart for the same
        reason: canvas 1, surfaces and navigation 3 (1.15:1; step 2 is 1.06:1). */
     --vds-color-mode-canvas-tonal:      var(--vds-color-neutral-1);

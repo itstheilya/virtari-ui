@@ -38,6 +38,7 @@ const sources = [
   "packages/tokens/src/colors/primitives/intents.css",
   "packages/tokens/src/colors/semantic/background.css",
   "packages/tokens/src/colors/semantic/text.css",
+  "packages/tokens/src/colors/semantic/interactive.css",
   "packages/tokens/src/colors/aliases.css",
   "packages/surface-elevated/src/index.css",
 ].map(declarations);
@@ -107,6 +108,18 @@ test("tonal: a field, a hover and a neutral tint show on a surface and on the ba
     for (const parent of ["--vds-color-mode-surface-tonal", "--vds-color-mode-canvas-tonal"]) {
       const under = paint(theme, parent);
       for (const fill of ["--vds-color-surface-field", "--vds-color-surface-hover", "--vds-color-neutral-bg"]) {
+        const measured = ratio(under, paint(theme, fill, under));
+        assert.ok(measured >= FILL, `${theme}: ${fill} is ${shown(measured)}:1 from ${parent}, below ${FILL}`);
+      }
+    }
+  }
+});
+
+test("muted fills and skeletons show on every tonal and elevated layer", () => {
+  for (const theme of THEMES) {
+    for (const parent of ["--vds-color-mode-surface-tonal", "--vds-color-mode-canvas-tonal", "--vds-color-mode-surface-elevated", "--vds-color-mode-canvas-elevated"]) {
+      const under = paint(theme, parent);
+      for (const fill of ["--vds-color-bg-muted", "--vds-color-bg-disabled", "--vds-color-skeleton"]) {
         const measured = ratio(under, paint(theme, fill, under));
         assert.ok(measured >= FILL, `${theme}: ${fill} is ${shown(measured)}:1 from ${parent}, below ${FILL}`);
       }

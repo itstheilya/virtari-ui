@@ -19,8 +19,8 @@
     --vds-color-ring-warning: var(--vds-color-warning-11);
 
     /* ─── Skeleton / loading ─── */
-    --vds-color-skeleton:          var(--vds-color-neutral-3);
-    --vds-color-skeleton-shimmer:  var(--vds-color-neutral-4);
+    --vds-color-skeleton:          var(--vds-color-neutral-4);
+    --vds-color-skeleton-shimmer:  var(--vds-color-neutral-5);
 
     /* ─── Adaptive interactive overlays ───
        Use these when you don't know what color the parent surface is. */
