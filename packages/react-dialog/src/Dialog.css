@@ -183,6 +183,7 @@
     > :where(.vds-dialog-header, .vds-dialog-body, .vds-dialog-footer) {
     padding-inline: var(--dialog-padding-inline);
     padding-block: 0;
+    --vds-radius-fit: max(var(--vds-radius-xs, 0px), var(--dialog-radius) - var(--dialog-border-width) - var(--dialog-padding-inline));
   }
 
   .vds-dialog-content

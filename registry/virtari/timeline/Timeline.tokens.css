@@ -32,7 +32,7 @@
     --timeline-card-border: var(--vds-color-border-muted, #e5e7eb);
     --timeline-card-shadow: var(--vds-surface-shadow, var(--vds-shadow-xs, 0 1px 2px rgb(0 0 0 / 0.05)));
     --timeline-card-shadow-hover: var(--vds-shadow-sm, 0 1px 3px rgb(0 0 0 / 0.1));
-    --timeline-card-radius: var(--vds-radius-card, 0.75rem);
+    --timeline-card-radius: min(var(--vds-radius-card, 0.75rem), var(--vds-radius-fit, 9999px));
 
     /* Text */
     --timeline-title-size: var(--vds-text-sm, 0.875rem);

@@ -8,12 +8,12 @@ All documentation sections importing this package (some demonstrate another pack
 - `branding/2` — {label("One identity, every surface", "یک هویت روی همهٔ سطوح")}; source `apps/docs/src/pages/BrandingPage.tsx` lines 38–52.
 - `branding/3` — {label("Loading with continuity", "لودینگ با هویت مشترک")}; source `apps/docs/src/pages/BrandingPage.tsx` lines 53–60.
 - `branding/4` — {label("App icons", "آیکون‌های برنامه")}; source `apps/docs/src/pages/BrandingPage.tsx` lines 61–69.
-- `card/1` — Structured Form; source `apps/docs/src/pages/CardPage.tsx` lines 48–74.
-- `card/2` — Variants; source `apps/docs/src/pages/CardPage.tsx` lines 76–140.
-- `card/3` — Adaptive Sizes; source `apps/docs/src/pages/CardPage.tsx` lines 142–183.
-- `card/4` — Pricing Layout; source `apps/docs/src/pages/CardPage.tsx` lines 185–264.
-- `card/5` — Nested surfaces; source `apps/docs/src/pages/CardPage.tsx` lines 266–282.
-- `card/6` — Usage; source `apps/docs/src/pages/CardPage.tsx` lines 284–315.
+- `card/1` — Structured Form; source `apps/docs/src/pages/CardPage.tsx` lines 49–75.
+- `card/2` — Variants; source `apps/docs/src/pages/CardPage.tsx` lines 77–142.
+- `card/3` — Adaptive Sizes; source `apps/docs/src/pages/CardPage.tsx` lines 144–185.
+- `card/4` — Pricing Layout; source `apps/docs/src/pages/CardPage.tsx` lines 187–266.
+- `card/5` — Nested surfaces; source `apps/docs/src/pages/CardPage.tsx` lines 268–284.
+- `card/6` — Usage; source `apps/docs/src/pages/CardPage.tsx` lines 286–317.
 - `checkbox/1` — States; source `apps/docs/src/pages/CheckboxPage.tsx` lines 298–313.
 - `checkbox/2` — Sizes; source `apps/docs/src/pages/CheckboxPage.tsx` lines 315–348.
 - `checkbox/3` — Nested Checkbox (Parent-Child); source `apps/docs/src/pages/CheckboxPage.tsx` lines 350–358.

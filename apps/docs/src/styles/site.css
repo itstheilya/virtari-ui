@@ -188,6 +188,7 @@
 .sp-num { font-variant-numeric: tabular-nums; }
 /* A plain surface for a specimen that has none of its own. */
 .sp-card { inline-size: 280px; max-inline-size: 100%; padding: 16px; border-radius: var(--vds-radius-card); background: var(--vds-surface-bg); border: 1px solid var(--vds-surface-border, transparent); box-shadow: var(--vds-surface-shadow); backdrop-filter: var(--vds-surface-backdrop); text-align: start; }
+.sp-card > * { --vds-radius-fit: max(var(--vds-radius-xs), var(--vds-radius-card) - 1px - 16px); }
 .sp-set { display: grid; padding-block: 4px; }
 .sp-set > * { min-block-size: 48px; }
 .sp-set > * + * { border-block-start: 1px solid var(--vds-color-border-muted); }
@@ -197,7 +198,7 @@
 .sp-price { display: flex; align-items: baseline; gap: 8px; margin: 0; font-family: var(--site-display); font-size: 36px; font-weight: 620; line-height: 1.1; letter-spacing: -.02em; color: var(--vds-color-text); font-variant-numeric: tabular-nums; }
 .sp-price small { font-family: var(--vds-font-sans, inherit); font-size: 14px; font-weight: 400; letter-spacing: 0; color: var(--vds-color-text-muted); }
 .sp-swatches, .sp-slides, .sp-dots { display: flex; align-items: center; }
-.sp-swatches { border-radius: var(--vds-radius-md); overflow: hidden; }
+.sp-swatches { border-radius: min(var(--vds-radius-md), var(--vds-radius-fit)); overflow: hidden; }
 .sp-swatches i { inline-size: 30px; block-size: 104px; }
 .sp-swatches i[data-on] { box-shadow: inset 0 0 0 3px var(--vds-color-white); }
 .sp-drop { display: grid; justify-items: center; gap: 8px; padding: 22px 24px; border: 1.5px dashed var(--vds-color-border-interactive); border-radius: var(--vds-radius-card); color: var(--vds-color-text-muted); }
@@ -205,7 +206,8 @@
 .sp-file > svg { inline-size: var(--vds-icon-beside-sm); block-size: var(--vds-icon-beside-sm); }
 .sp-file .sp-stack { gap: 8px; }
 .sp-command { inline-size: 300px; max-inline-size: 100%; }
-.sp-command.vds-card { padding: 0; }
+.sp-command.vds-card { padding: 0; --card-padding-inline: 0px; }
+.sp-command > .vds-command { --vds-command-radius: var(--vds-radius-flush); }
 .sp-bar { display: flex; align-items: center; gap: 4px; inline-size: 100%; max-inline-size: 520px; padding: 10px 12px 10px 20px; border-radius: var(--vds-radius-button); background: var(--vds-navigation-bg); border: 1px solid var(--vds-navigation-border, transparent); box-shadow: var(--vds-navigation-shadow, none); backdrop-filter: var(--vds-navigation-backdrop); }
 .sp-bar strong { margin-inline-end: 12px; }
 /* Three short steps fit a phone without the room a step usually keeps for its text. */
@@ -213,6 +215,8 @@
 .sp-phone { inline-size: 380px; max-inline-size: 100%; }
 .sp-side { display: grid; gap: 10px; inline-size: 220px; padding: 14px 8px 8px; border-radius: var(--vds-radius-card); background: var(--vds-navigation-bg); border: 1px solid var(--vds-navigation-border, transparent); box-shadow: var(--vds-navigation-shadow, none); backdrop-filter: var(--vds-navigation-backdrop); text-align: start; }
 .sp-side > :first-child { padding-inline: 12px; }
+/* The card's corner less its border and padding, or the rounder shape items have of their own. */
+.sp-side .vds-nav__item { --item-radius: max(var(--vds-radius-nav-item), var(--vds-radius-card) - 9px); }
 .sp-scroll { block-size: 148px; }
 .sp-well { inline-size: 220px; padding-inline-end: 8px; }
 .sp-flow { flex-wrap: nowrap; gap: 0; }
@@ -235,7 +239,7 @@
 .tile-shot > .sp-sheet { align-self: end; }
 .sp-handle { justify-self: center; inline-size: 40px; block-size: 4px; border-radius: 4px; background: var(--vds-color-border-strong); }
 .sp-menu { gap: 2px; padding: 6px; inline-size: 216px; border-radius: var(--vds-radius-surface); }
-.sp-item { display: flex; align-items: center; gap: 10px; padding: 9px 12px; border-radius: var(--vds-radius-md); }
+.sp-item { display: flex; align-items: center; gap: 10px; padding: 9px 12px; border-radius: max(var(--vds-radius-xs), calc(var(--vds-radius-surface) - 7px)); }
 .sp-item svg { inline-size: var(--vds-icon-beside-sm); block-size: var(--vds-icon-beside-sm); }
 .sp-item[data-active] { background: var(--vds-color-surface-hover); }
 .sp-toast { grid-template-columns: auto 1fr auto; align-items: center; padding: 10px 10px 10px 16px; }
@@ -247,7 +251,7 @@
 
 /* Try it: one row of choices, four live components that answer it */
 .try-space { min-block-size: 1600px; }
-.wall-panel { display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; padding: 16px; }
+.wall-panel { display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; padding: var(--wall-pad); --wall-pad: 16px; }
 .wall-verbs .vds-tabs-trigger { --tabs-trigger-padding-inline: 2px; font-size: var(--site-label); white-space: nowrap; }
 .wall-cells { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: minmax(0, 1fr); gap: 24px 16px; }
 .wall-cells li { display: grid; gap: 12px; min-inline-size: 0; animation: try-in 420ms var(--vds-ease-fluid) both; }
@@ -255,7 +259,7 @@
 .landing .wall-cells p { margin-inline: 8px; font-size: var(--site-label); line-height: var(--site-leading-tight); }
 .wall-cells p a { margin-inline-end: 4px; color: var(--vds-color-text); font-weight: 600; text-decoration: none; }
 .wall-cells p a:hover { text-decoration: underline; text-underline-offset: 4px; }
-.well { display: grid; grid-template-columns: minmax(0, 1fr); place-items: center; block-size: 256px; padding: 20px; overflow: hidden; border-radius: max(calc(var(--panel-r) - 12px), var(--vds-radius-sm)); background: var(--well-bg); box-shadow: var(--frame-edge); }
+.well { display: grid; grid-template-columns: minmax(0, 1fr); place-items: center; block-size: 256px; padding: 20px; overflow: hidden; border-radius: max(calc(var(--panel-r) - 1px - var(--wall-pad, 20px)), var(--vds-radius-xs)); background: var(--well-bg); box-shadow: var(--frame-edge); }
 .well > * { max-inline-size: calc(100% / var(--fit, 1)); zoom: var(--fit, 1); }
 /* An overlay is shown with the button that opens it, and both have to fit. */
 .well > .sp-shown { --fit: .8; }
@@ -278,7 +282,7 @@
 .hue-brands i { inline-size: 12px; block-size: 12px; border-radius: 50%; }
 .hue-brands [aria-pressed="false"] { border-color: var(--vds-color-border-muted); }
 .hue-themes { display: grid; grid-template-columns: minmax(0, 1fr); gap: 10px; }
-.hue-theme { display: grid; gap: 8px; padding: 16px; border-radius: max(calc(var(--panel-r) - 10px), var(--vds-radius-sm)); background: var(--vds-color-bg); color: var(--vds-color-text); box-shadow: inset 0 0 0 1px var(--vds-color-border-muted); }
+.hue-theme { display: grid; gap: 8px; padding: 16px; border-radius: max(calc(var(--panel-r) - 21px), var(--vds-radius-xs)); background: var(--vds-color-bg); color: var(--vds-color-text); box-shadow: inset 0 0 0 1px var(--vds-color-border-muted); }
 .hue-ramp { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); block-size: 22px; overflow: hidden; border-radius: var(--site-cap); box-shadow: 0 0 0 1px var(--vds-color-border-muted); }
 .hue-sample { display: flex; align-items: center; gap: 12px; margin-block-start: 6px; }
 .hue-sample > * { flex: none; white-space: nowrap; }
@@ -330,7 +334,7 @@
 @media (min-width: 640px) {
   .try-space { min-block-size: 1062px; }
   .landing :is(.sec-head, .own-copy, .hue-copy) p { font-size: var(--site-lead); }
-  .wall-panel { gap: 20px; padding: 20px; }
+  .wall-panel { gap: 20px; --wall-pad: 20px; }
   .wall-cells { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px 20px; padding-block-end: 8px; }
   .well { block-size: 288px; }
   .hue-panel { padding: 40px; }
@@ -383,7 +387,7 @@
   .wall-cells li { animation: none; } .app-panel { transition: none; }
 }
 .surface-example { position: relative; isolation: isolate; overflow: hidden; padding: 20px; border-radius: var(--vds-radius-card); background: var(--vds-canvas-bg); box-shadow: inset 0 0 0 1px var(--vds-color-border-muted); }
-.surface-example > .vds-card { position: relative; }
+.surface-example > .vds-card { position: relative; --vds-radius-fit: max(var(--vds-radius-xs), var(--vds-radius-card) - 20px); }
 
 /* Backdrop */
 /* One picture, three layers: screen(X, folds * Y). X and Y are a radial gradient each, `folds` is a grey light map

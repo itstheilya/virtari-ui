@@ -1,6 +1,6 @@
 import { createContext, useContext, useEffect, useMemo, useState, type ReactNode, type Ref } from "react";
 import { Text, View, type TextProps, type ViewProps } from "react-native";
-import { FieldContext, readableText, useField, useTheme, type FieldState } from "@virtari-packages/native-core";
+import { FieldContext, readableText, useField, useTheme, useCorner, CornerInside, type FieldState } from "@virtari-packages/native-core";
 import type { TextRef, ViewRef } from "@virtari-packages/native-utils";
 import { fieldsetTokens } from "./Fieldset.tokens";
 import { useTextStart } from "./textStart";
@@ -29,6 +29,7 @@ export function Fieldset({ invalid, disabled, style, children, ref, ...props }: 
   const [description, setDescription] = useState("");
   const state = { invalid: invalid ?? parent?.invalid ?? false, disabled: disabled ?? parent?.disabled ?? false };
   const tokens = fieldsetTokens(theme, state);
+  const radius = useCorner(tokens.radius);
   const parts = useMemo<FieldsetParts>(
     () => ({ invalid: state.invalid, disabled: state.disabled, name: setLegend, describe: setDescription }),
     [state.invalid, state.disabled],
@@ -42,10 +43,10 @@ export function Fieldset({ invalid, disabled, style, children, ref, ...props }: 
       aria-disabled={state.disabled || undefined}
       {...props}
       ref={ref}
-      style={[{ padding: tokens.padding, gap: tokens.gap, borderWidth: 1, borderColor: tokens.border, borderRadius: tokens.radius }, style]}
+      style={[{ padding: tokens.padding, gap: tokens.gap, borderWidth: 1, borderColor: tokens.border, borderRadius: radius }, style]}
     >
       <FieldsetContext.Provider value={parts}>
-        <FieldContext.Provider value={field}>{children}</FieldContext.Provider>
+        <FieldContext.Provider value={field}><CornerInside outer={radius} gap={tokens.padding + 1}>{children}</CornerInside></FieldContext.Provider>
       </FieldsetContext.Provider>
     </View>
   );

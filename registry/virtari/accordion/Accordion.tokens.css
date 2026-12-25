@@ -151,7 +151,7 @@
     --accordion-gap: 0;
     /* Clipped frame → inset ring. See --accordion-focus-ring-offset above. */
     --accordion-focus-ring-offset: calc(-1 * var(--accordion-focus-ring-width));
-    --accordion-item-radius:     var(--vds-radius-card, 0.75rem);
+    --accordion-item-radius:     min(var(--vds-radius-card, 0.75rem), var(--vds-radius-fit, 9999px));
     --accordion-trigger-padding-block:  var(--vds-space-3, 0.75rem);
     --accordion-trigger-padding-inline: var(--vds-space-4, 1rem);
     --accordion-content-padding-block-end: var(--vds-space-3, 0.75rem);
@@ -178,7 +178,7 @@
     /* Clipped card → inset ring. A closed item is exactly as tall as its
      * trigger, so an outward ring would have nowhere at all to draw. */
     --accordion-focus-ring-offset: calc(-1 * var(--accordion-focus-ring-width));
-    --accordion-item-radius:  var(--vds-radius-card, 0.75rem);
+    --accordion-item-radius:  min(var(--vds-radius-card, 0.75rem), var(--vds-radius-fit, 9999px));
     --accordion-trigger-padding-block:  var(--vds-space-3, 0.75rem);
     --accordion-trigger-padding-inline: var(--vds-space-4, 1rem);
     --accordion-content-padding-block-end: var(--vds-space-3, 0.75rem);
@@ -204,7 +204,7 @@
     --accordion-gap: var(--vds-space-2, 0.5rem);
     /* Clipped card → inset ring. See "separated" above. */
     --accordion-focus-ring-offset: calc(-1 * var(--accordion-focus-ring-width));
-    --accordion-item-radius:  var(--vds-radius-card, 0.75rem);
+    --accordion-item-radius:  min(var(--vds-radius-card, 0.75rem), var(--vds-radius-fit, 9999px));
     --accordion-trigger-padding-block:  var(--vds-space-3, 0.75rem);
     --accordion-trigger-padding-inline: var(--vds-space-4, 1rem);
     --accordion-content-padding-block-end: var(--vds-space-3, 0.75rem);
@@ -241,7 +241,7 @@
     --accordion-gap: 0;
     /* Clipped frame → inset ring. See --accordion-focus-ring-offset above. */
     --accordion-focus-ring-offset: calc(-1 * var(--accordion-focus-ring-width));
-    --accordion-item-radius:  var(--vds-radius-card, 0.75rem);
+    --accordion-item-radius:  min(var(--vds-radius-card, 0.75rem), var(--vds-radius-fit, 9999px));
     --accordion-trigger-padding-inline: var(--vds-space-5, 1.25rem);
     --accordion-content-padding-inline: var(--vds-space-5, 1.25rem);
     border: 1px solid var(--accordion-color-border);

@@ -1,7 +1,7 @@
 import { createContext, useContext, useId, useLayoutEffect, useMemo, useState, useSyncExternalStore, type ReactNode } from "react";
 import { ScrollView, View, type StyleProp, type ViewStyle } from "react-native";
 import { Button } from "@virtari-packages/native-button";
-import { Surface, controlText, readableText, useTheme } from "@virtari-packages/native-core";
+import { CornerInside, Surface, controlText, readableText, useTheme } from "@virtari-packages/native-core";
 import { SpinnerRing } from "@virtari-packages/native-primitives";
 import { OptionLabel, OptionNote, OptionRow, OptionSeparator, SearchField, useSheetScroll, type SearchFieldProps } from "@virtari-packages/native-select";
 import { useControllableState } from "@virtari-packages/native-utils";
@@ -99,7 +99,7 @@ export function CommandRoot({ label, style, children, ...props }: CommandRootPro
   const theme = useTheme();
   return (
     <Surface role="overlay" radius={theme.radius.command} accessibilityLabel={label} style={[{ maxHeight: 400, paddingTop: theme.space[3] }, style]}>
-      <View style={{ flexShrink: 1, overflow: "hidden", borderRadius: theme.radius.command }}><CommandProvider {...props}>{children}</CommandProvider></View>
+      <View style={{ flexShrink: 1, overflow: "hidden", borderRadius: theme.radius.command }}><CornerInside outer={theme.radius.command} gap={0}><CommandProvider {...props}>{children}</CommandProvider></CornerInside></View>
     </Surface>
   );
 }

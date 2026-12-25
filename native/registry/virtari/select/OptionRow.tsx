@@ -1,6 +1,6 @@
 import { useMemo, type ReactNode, type Ref } from "react";
 import { Platform, View, type LayoutChangeEvent, type Role } from "react-native";
-import { ICON_BESIDE, ContentStyleContext, controlText, useTheme } from "../../lib/core";
+import { ContentStyleContext, ICON_BESIDE, controlText, useItemCorner, useTheme } from "../../lib/core";
 import { MenuCheck } from "../dropdown-menu";
 import { Pressable } from "../../lib/primitives";
 import type { ViewRef } from "../../lib/utils";
@@ -21,10 +21,11 @@ export interface OptionRowProps {
   ref?: Ref<ViewRef>;
 }
 
-/** A row in a sheet. */
+/** A row in a sheet or a palette. */
 export function OptionRow({ selected, active = false, disabled = false, role = "option", end, children, ...props }: OptionRowProps) {
   const theme = useTheme();
   const metrics = sheetMetrics(theme);
+  const radius = useItemCorner(metrics.rowInset, theme.radius.navItem);
   const content = useMemo(() => ({ color: theme.color.text, iconSize: ICON_BESIDE.base, text: theme.type("base", "normal", "snug") }), [theme]);
   const label = useMemo(() => ({ ...content, ownsIcons: true }), [content]);
   return (
@@ -34,7 +35,7 @@ export function OptionRow({ selected, active = false, disabled = false, role = "
       accessibilityState={{ selected }}
       disabled={disabled}
       ringInset
-      radius={theme.radius.navItem}
+      radius={radius}
       style={(state) => [
         {
           flexDirection: "row", alignItems: "center", gap: theme.space[3], minHeight: metrics.rowHeight, marginHorizontal: metrics.rowInset,

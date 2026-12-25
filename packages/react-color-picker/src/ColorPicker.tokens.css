@@ -12,8 +12,8 @@
      * Light-mode-friendly defaults. The semantic tokens (--vds-color-surface,
      * --vds-color-bg-subtle, etc.) flip automatically in dark mode via the
      * global [data-theme="dark"] selector, so we don't duplicate values here. */
-    --color-picker-radius: var(--vds-radius-color-picker, 0.75rem);
-    --color-picker-panel-radius: var(--vds-radius-color-picker-panel, 0.5rem);
+    --color-picker-radius: min(var(--vds-radius-color-picker, 0.75rem), var(--vds-radius-fit, 9999px));
+    --color-picker-panel-radius: var(--vds-radius-color-picker-panel, max(var(--vds-radius-xs, 0px), var(--color-picker-radius) - 1px - var(--color-picker-padding)));
     --color-picker-field-radius: var(--vds-radius-color-picker-field, 0.375rem);
     --color-picker-border: var(--vds-surface-border, var(--vds-color-border-subtle, var(--vds-color-border, #e5e7eb)));
     --color-picker-border-strong: var(--vds-color-border, #d1d5db);
@@ -82,5 +82,7 @@
   .vds-color-picker[data-appearance="flat"] {
     --color-picker-bg: transparent;
     --color-picker-border: transparent;
+    /* No frame of its own: its panels stand directly in the surface around it. */
+    --color-picker-panel-radius: var(--vds-radius-color-picker-panel, min(var(--vds-radius-code, 0.5rem), var(--vds-radius-fit, 9999px)));
   }
 }

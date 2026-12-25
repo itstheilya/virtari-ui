@@ -41,7 +41,7 @@ export function Toggle({ pressed, defaultPressed = false, onPressedChange, varia
       light={glass ? theme.color.text : togglePaint(theme, variant, true, false).ink}
       swell={glass}
       under={glass ? <ControlGlass radius={Math.min(theme.radius.toggle, height / 2)} dye={on ? toggleGlass(theme).dye : undefined} /> : null}
-      radius={theme.radius.toggle}
+      radius={Math.min(theme.radius.toggle, theme.size["3xl"] / 2)}
       onPress={(event: GestureResponderEvent) => {
         onPress?.(event);
         if (!event?.defaultPrevented) setOn((now) => !now);

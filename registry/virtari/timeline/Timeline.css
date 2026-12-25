@@ -415,6 +415,10 @@
       transform var(--vds-spring-slide-duration, 330ms) var(--vds-spring-slide, ease-out);
   }
 
+  :where(.vds-timeline[data-variant="card"] .vds-timeline-content, .vds-timeline-card) > * {
+    --vds-radius-fit: max(var(--vds-radius-xs, 0px), var(--timeline-card-radius) - 1px - var(--timeline-card-padding));
+  }
+
   .vds-timeline-card > *,
   .vds-timeline[data-variant="card"] .vds-timeline-content > * {
     --vds-control-backdrop: none;

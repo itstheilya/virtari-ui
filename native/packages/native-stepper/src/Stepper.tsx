@@ -3,7 +3,7 @@ import { StyleSheet, View, useWindowDimensions, type LayoutChangeEvent, type Vie
 import Animated, { useAnimatedStyle, useSharedValue, withDelay } from "react-native-reanimated";
 import IconCheck from "@tabler/icons-react-native/IconCheck";
 import IconX from "@tabler/icons-react-native/IconX";
-import { BaseText, ContentStyleContext, useDirection, useReducedMotion, useTheme } from "@virtari-packages/native-core";
+import { BaseText, ContentStyleContext, useDirection, useReducedMotion, useTheme, useCorner, CornerInside } from "@virtari-packages/native-core";
 import { Icon } from "@virtari-packages/native-icons";
 import { composeHandlers, fadeTo, springTo, type ViewRef } from "@virtari-packages/native-utils";
 import {
@@ -114,6 +114,7 @@ export function StepperStep({ index = 0, label, description, indicator, status: 
   // Only when it first appears.
   // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
+  const corner = useCorner(paint.card?.radius ?? 0);
   const entering = useAnimatedStyle(() => {
     const left = 1 - arrive.value;
     return {
@@ -166,7 +167,7 @@ export function StepperStep({ index = 0, label, description, indicator, status: 
           { gap: theme.space[1] },
           vertical && !last ? { paddingBottom: paint.gap } : null,
           paint.card ? {
-            padding: paint.card.padding, borderRadius: paint.card.radius, borderWidth: 1,
+            padding: paint.card.padding, borderRadius: corner, borderWidth: 1,
             borderColor: current ? paint.card.borderCurrent : paint.card.border,
             backgroundColor: current ? paint.card.fillCurrent : paint.card.fill,
             marginEnd: vertical || last ? 0 : theme.space[2], marginBottom: vertical && !last ? paint.gap : 0, paddingBottom: paint.card.padding,
@@ -175,7 +176,7 @@ export function StepperStep({ index = 0, label, description, indicator, status: 
       >
         <BaseText style={[theme.type(metrics.label, "semibold", "tight"), { color: paint.label }]}>{label}</BaseText>
         {description ? <BaseText style={[theme.type(metrics.description, "normal"), { color: paint.description }]}>{description}</BaseText> : null}
-        {children}
+        {paint.card ? <CornerInside outer={corner} gap={paint.card.padding + 1}>{children}</CornerInside> : children}
       </View>
     </Animated.View>
   );

@@ -15,6 +15,10 @@
     transition: border-color var(--vds-transition-base, 200ms ease-out);
   }
 
+  :where(.vds-fieldset) > * {
+    --vds-radius-fit: max(var(--vds-radius-xs, 0px), var(--fieldset-border-radius) - var(--fieldset-border-width) - var(--fieldset-padding));
+  }
+
   /* ── Legend ── */
   .vds-fieldset-legend {
     display: flex;

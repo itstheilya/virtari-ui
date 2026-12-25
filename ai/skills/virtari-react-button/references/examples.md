@@ -57,12 +57,12 @@ All documentation sections importing this package (some demonstrate another pack
 - `button/13` — Polymorphic via asChild; source `apps/docs/src/pages/ButtonPage.tsx` lines 760–790.
 - `button/14` — API reference; source `apps/docs/src/pages/ButtonPage.tsx` lines 796–821.
 - `button/15` — Accessibility; source `apps/docs/src/pages/ButtonPage.tsx` lines 827–856.
-- `card/1` — Structured Form; source `apps/docs/src/pages/CardPage.tsx` lines 48–74.
-- `card/2` — Variants; source `apps/docs/src/pages/CardPage.tsx` lines 76–140.
-- `card/3` — Adaptive Sizes; source `apps/docs/src/pages/CardPage.tsx` lines 142–183.
-- `card/4` — Pricing Layout; source `apps/docs/src/pages/CardPage.tsx` lines 185–264.
-- `card/5` — Nested surfaces; source `apps/docs/src/pages/CardPage.tsx` lines 266–282.
-- `card/6` — Usage; source `apps/docs/src/pages/CardPage.tsx` lines 284–315.
+- `card/1` — Structured Form; source `apps/docs/src/pages/CardPage.tsx` lines 49–75.
+- `card/2` — Variants; source `apps/docs/src/pages/CardPage.tsx` lines 77–142.
+- `card/3` — Adaptive Sizes; source `apps/docs/src/pages/CardPage.tsx` lines 144–185.
+- `card/4` — Pricing Layout; source `apps/docs/src/pages/CardPage.tsx` lines 187–266.
+- `card/5` — Nested surfaces; source `apps/docs/src/pages/CardPage.tsx` lines 268–284.
+- `card/6` — Usage; source `apps/docs/src/pages/CardPage.tsx` lines 286–317.
 - `collapsible/1` — Basic; source `apps/docs/src/pages/CollapsiblePage.tsx` lines 16–42.
 - `collapsible/2` — Default Open; source `apps/docs/src/pages/CollapsiblePage.tsx` lines 44–57.
 - `collapsible/3` — Usage; source `apps/docs/src/pages/CollapsiblePage.tsx` lines 59–70.
@@ -75,11 +75,11 @@ All documentation sections importing this package (some demonstrate another pack
 - `color-ring/6` — Disabled; source `apps/docs/src/pages/ColorRingPage.tsx` lines 63–67.
 - `color-ring/7` — Usage; source `apps/docs/src/pages/ColorRingPage.tsx` lines 69–89.
 - `colors/1` — {copy("Color catalog", "فهرست رنگ‌ها")}; source `apps/docs/src/pages/ColorsPage.tsx` lines 43–62.
-- `command/1` — Overview; source `apps/docs/src/pages/CommandPage.tsx` lines 273–280.
-- `command/2` — Inline palette; source `apps/docs/src/pages/CommandPage.tsx` lines 282–287.
-- `command/3` — CommandDialog with a keyboard shortcut; source `apps/docs/src/pages/CommandPage.tsx` lines 289–294.
-- `command/4` — Async search; source `apps/docs/src/pages/CommandPage.tsx` lines 296–301.
-- `command/5` — Usage; source `apps/docs/src/pages/CommandPage.tsx` lines 303–328.
+- `command/1` — Overview; source `apps/docs/src/pages/CommandPage.tsx` lines 276–283.
+- `command/2` — Inline palette; source `apps/docs/src/pages/CommandPage.tsx` lines 285–290.
+- `command/3` — CommandDialog with a keyboard shortcut; source `apps/docs/src/pages/CommandPage.tsx` lines 292–297.
+- `command/4` — Async search; source `apps/docs/src/pages/CommandPage.tsx` lines 299–304.
+- `command/5` — Usage; source `apps/docs/src/pages/CommandPage.tsx` lines 306–331.
 - `data-table-users/page` — data-table-users page; source `apps/docs/src/pages/DataTableUsersPage.tsx` lines 1–1554.
 - `design-guidelines/1` — {copy("Make every field understandable", "هر فیلد را قابل‌فهم کنید")}; source `apps/docs/src/pages/DesignGuidelinesPage.tsx` lines 61–69.
 - `design-guidelines/2` — {copy("Give actions a clear hierarchy", "به اقدام‌ها سلسله‌مراتب بدهید")}; source `apps/docs/src/pages/DesignGuidelinesPage.tsx` lines 70–77.
@@ -173,22 +173,22 @@ All documentation sections importing this package (some demonstrate another pack
 - `introduction/6` — {t("quickStart.title")}; source `apps/docs/src/pages/IntroductionPage.tsx` lines 79–83.
 - `introduction/7` — {t("architecture.title")}; source `apps/docs/src/pages/IntroductionPage.tsx` lines 85–87.
 - `introduction/8` — {label("Who made it", "سازنده")}; source `apps/docs/src/pages/IntroductionPage.tsx` lines 88–91.
-- `nav/1` — One nav, many shapes; source `apps/docs/src/pages/NavPage.tsx` lines 168–196.
-- `nav/2` — Icons — icon, label, badge, kbd; source `apps/docs/src/pages/NavPage.tsx` lines 206–256.
-- `nav/3` — Sidebar — declarative API; source `apps/docs/src/pages/NavPage.tsx` lines 266–324.
-- `nav/4` — Sidebar — compound API; source `apps/docs/src/pages/NavPage.tsx` lines 334–396.
-- `nav/5` — Groups & separators; source `apps/docs/src/pages/NavPage.tsx` lines 406–440.
-- `nav/6` — Collapsed rail — minimize the sidebar; source `apps/docs/src/pages/NavPage.tsx` lines 452–537.
-- `nav/7` — Nested — arbitrary depth; source `apps/docs/src/pages/NavPage.tsx` lines 547–598.
-- `nav/8` — Menubar — horizontal with popover submenus; source `apps/docs/src/pages/NavPage.tsx` lines 641–678.
-- `nav/9` — Mega menu — multi-column dropdown; source `apps/docs/src/pages/NavPage.tsx` lines 688–772.
-- `nav/10` — Variants — ten hover decorations; source `apps/docs/src/pages/NavPage.tsx` lines 809–897.
-- `nav/11` — Tree lines — file-tree style nesting; source `apps/docs/src/pages/NavPage.tsx` lines 907–975.
-- `nav/12` — Sizes — sm, md, lg; source `apps/docs/src/pages/NavPage.tsx` lines 987–1020.
-- `nav/13` — States — active, disabled; source `apps/docs/src/pages/NavPage.tsx` lines 1030–1070.
-- `nav/14` — currentPath — auto aria-current; source `apps/docs/src/pages/NavPage.tsx` lines 1083–1123.
-- `nav/15` — API; source `apps/docs/src/pages/NavPage.tsx` lines 1133–1189.
-- `nav/16` — Accessibility; source `apps/docs/src/pages/NavPage.tsx` lines 1199–1233.
+- `nav/1` — One nav, many shapes; source `apps/docs/src/pages/NavPage.tsx` lines 170–198.
+- `nav/2` — Icons — icon, label, badge, kbd; source `apps/docs/src/pages/NavPage.tsx` lines 208–258.
+- `nav/3` — Sidebar — declarative API; source `apps/docs/src/pages/NavPage.tsx` lines 268–326.
+- `nav/4` — Sidebar — compound API; source `apps/docs/src/pages/NavPage.tsx` lines 336–398.
+- `nav/5` — Groups & separators; source `apps/docs/src/pages/NavPage.tsx` lines 408–442.
+- `nav/6` — Collapsed rail — minimize the sidebar; source `apps/docs/src/pages/NavPage.tsx` lines 454–539.
+- `nav/7` — Nested — arbitrary depth; source `apps/docs/src/pages/NavPage.tsx` lines 549–600.
+- `nav/8` — Menubar — horizontal with popover submenus; source `apps/docs/src/pages/NavPage.tsx` lines 643–680.
+- `nav/9` — Mega menu — multi-column dropdown; source `apps/docs/src/pages/NavPage.tsx` lines 690–774.
+- `nav/10` — Variants — ten hover decorations; source `apps/docs/src/pages/NavPage.tsx` lines 811–899.
+- `nav/11` — Tree lines — file-tree style nesting; source `apps/docs/src/pages/NavPage.tsx` lines 909–977.
+- `nav/12` — Sizes — sm, md, lg; source `apps/docs/src/pages/NavPage.tsx` lines 989–1022.
+- `nav/13` — States — active, disabled; source `apps/docs/src/pages/NavPage.tsx` lines 1032–1072.
+- `nav/14` — currentPath — auto aria-current; source `apps/docs/src/pages/NavPage.tsx` lines 1085–1125.
+- `nav/15` — API; source `apps/docs/src/pages/NavPage.tsx` lines 1135–1191.
+- `nav/16` — Accessibility; source `apps/docs/src/pages/NavPage.tsx` lines 1201–1235.
 - `otp-input/1` — Best-practice OTP; source `apps/docs/src/pages/OtpInputPage.tsx` lines 64–69.
 - `otp-input/2` — Sizes; source `apps/docs/src/pages/OtpInputPage.tsx` lines 71–80.
 - `otp-input/3` — Variants; source `apps/docs/src/pages/OtpInputPage.tsx` lines 82–112.
@@ -232,13 +232,13 @@ All documentation sections importing this package (some demonstrate another pack
 - `source-installation/4` — {text("What is copied", "چه چیزهایی کپی می‌شوند")}; source `apps/docs/src/pages/SourceInstallationPage.tsx` lines 65–71.
 - `source-installation/5` — {text("Customize and update safely", "شخصی‌سازی و به‌روزرسانی امن")}; source `apps/docs/src/pages/SourceInstallationPage.tsx` lines 73–76.
 - `source-installation/6` — {text("Use the shadcn CLI", "استفاده با CLI خود shadcn")}; source `apps/docs/src/pages/SourceInstallationPage.tsx` lines 78–82.
-- `stepper/1` — Interactive Card Stepper; source `apps/docs/src/pages/StepperPage.tsx` lines 58–99.
-- `stepper/2` — Soft Fulfillment; source `apps/docs/src/pages/StepperPage.tsx` lines 101–117.
-- `stepper/3` — Variants; source `apps/docs/src/pages/StepperPage.tsx` lines 119–146.
-- `stepper/4` — Animation Presets; source `apps/docs/src/pages/StepperPage.tsx` lines 148–171.
-- `stepper/5` — Vertical; source `apps/docs/src/pages/StepperPage.tsx` lines 173–193.
-- `stepper/6` — Usage; source `apps/docs/src/pages/StepperPage.tsx` lines 195–212.
-- `stepper/7` — Props; source `apps/docs/src/pages/StepperPage.tsx` lines 214–231.
+- `stepper/1` — Interactive Card Stepper; source `apps/docs/src/pages/StepperPage.tsx` lines 59–100.
+- `stepper/2` — Soft Fulfillment; source `apps/docs/src/pages/StepperPage.tsx` lines 102–118.
+- `stepper/3` — Variants; source `apps/docs/src/pages/StepperPage.tsx` lines 120–147.
+- `stepper/4` — Animation Presets; source `apps/docs/src/pages/StepperPage.tsx` lines 149–172.
+- `stepper/5` — Vertical; source `apps/docs/src/pages/StepperPage.tsx` lines 174–194.
+- `stepper/6` — Usage; source `apps/docs/src/pages/StepperPage.tsx` lines 196–213.
+- `stepper/7` — Props; source `apps/docs/src/pages/StepperPage.tsx` lines 215–232.
 - `switch/1` — Sizes; source `apps/docs/src/pages/SwitchPage.tsx` lines 10–17.
 - `switch/2` — States; source `apps/docs/src/pages/SwitchPage.tsx` lines 19–26.
 - `switch/3` — Labels and form reset; source `apps/docs/src/pages/SwitchPage.tsx` lines 28–37.

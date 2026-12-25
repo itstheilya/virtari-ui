@@ -13,7 +13,7 @@
     --card-effective-radius: min(
       var(--card-radius),
       var(--card-parent-radius, var(--card-radius)),
-      max(var(--card-nested-radius, var(--card-radius)), var(--vds-radius-xs, 0px))
+      max(var(--card-nested-radius, var(--vds-radius-fit, var(--card-radius))), var(--vds-radius-xs, 0px))
     );
     border-radius: var(--card-effective-radius);
     box-shadow: var(--card-shadow);
@@ -124,7 +124,9 @@
 
     /* Slots do not publish a second host channel. Nested Cards measure
        their actual inset through these slots; leaf geometry can still
-       consume the outer card's explicit flush/inset outputs. */
+       consume the outer card's explicit flush/inset outputs. The padding is
+       here, so the corner left for what is inside is worked out here. */
+    --vds-radius-fit: max(var(--vds-radius-xs, 0px), var(--card-effective-radius) - var(--card-border-width) - var(--card-padding-inline));
   }
 
   .vds-card

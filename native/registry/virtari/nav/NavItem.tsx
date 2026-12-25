@@ -2,7 +2,7 @@ import { createContext, useContext, useMemo, useRef, useState, type ReactNode, t
 import { Platform, StyleSheet, View, type GestureResponderEvent, type TextProps, type ViewProps } from "react-native";
 import Animated, { useAnimatedStyle, useDerivedValue } from "react-native-reanimated";
 import IconChevronDown from "@tabler/icons-react-native/IconChevronDown";
-import { ContentStyleContext, controlText, readableText, useContentStyle, useReducedMotion, useTheme } from "../../lib/core";
+import { ContentStyleContext, controlText, readableText, useContentStyle, useReducedMotion, useRowCorner, useTheme } from "../../lib/core";
 import { Icon } from "../icons";
 import { Pressable, type PressableProps } from "../../lib/primitives";
 import { fadeTo, mergeRefs, springTo, useControllableState, type ViewRef } from "../../lib/utils";
@@ -95,12 +95,16 @@ interface RowProps extends Omit<PressableProps, "children" | "style"> {
 
 function Row({ active, disabled, asChild, children, style, accessibilityState, accessibilityLabel, ...props }: RowProps) {
   const theme = useTheme();
-  const { variant, size, orientation, collapsed, tree } = useNavContext();
+  const { variant, size, orientation, collapsed, tree, itemRadius } = useNavContext();
   const level = useContext(NavLevelContext);
   const vertical = orientation === "vertical";
   const metrics = NAV_SIZES[size];
   const indent = collapsed ? 0 : level * NAV_INDENT + (tree && level ? 6 : 0);
-  const paintOf = (pressed: boolean) => navPaint(theme, variant, { current: active, pressed, disabled: !!disabled });
+  const own = navPaint(theme, variant, { current: active, pressed: false, disabled: !!disabled }).radius;
+  const row = useRowCorner(own);
+  // An underlined item has no corner of its own.
+  const radius = own ? itemRadius ?? row : 0;
+  const paintOf = (pressed: boolean) => ({ ...navPaint(theme, variant, { current: active, pressed, disabled: !!disabled }), radius });
   return (
     <Pressable
       {...props}
@@ -108,7 +112,7 @@ function Row({ active, disabled, asChild, children, style, accessibilityState, a
       disabled={disabled}
       scale={vertical ? "wide" : "control"}
       ringInset={vertical}
-      radius={paintOf(false).radius}
+      radius={radius}
       // Without its label the row needs the words said for it.
       accessibilityLabel={accessibilityLabel ?? (collapsed ? readableText(children) || undefined : undefined)}
       accessibilityState={{ ...accessibilityState, selected: active || undefined }}

@@ -4,7 +4,7 @@ import Animated, { useAnimatedStyle, useSharedValue } from "react-native-reanima
 import IconAlertCircle from "@tabler/icons-react-native/IconAlertCircle";
 import IconCheck from "@tabler/icons-react-native/IconCheck";
 import IconMinus from "@tabler/icons-react-native/IconMinus";
-import { BaseText, ContentStyleContext, Surface, controlText, readableText, useControlGlass, useDirection, useReducedMotion, useTheme, type FontWeight, type TextSize } from "@virtari-packages/native-core";
+import { BaseText, ContentStyleContext, Surface, controlText, readableText, useControlGlass, useDirection, useReducedMotion, useTheme, useCorner, type FontWeight, type TextSize } from "@virtari-packages/native-core";
 import { Icon } from "@virtari-packages/native-icons";
 import { Collapse, Pressable, type PressableProps } from "@virtari-packages/native-primitives";
 import { fadeTo, springTo, withAlpha, type ViewRef } from "@virtari-packages/native-utils";
@@ -83,7 +83,7 @@ export interface ChoiceCardProps extends ChoicePressableProps, ChoiceCardContent
 export function ChoiceCard({ label, description, trailing, badge, icon, layout, selected, error, size, mark, children, disabled, style, ...props }: ChoiceCardProps) {
   const theme = useTheme();
   const paint = choicePaint(theme, error);
-  const radius = theme.radius.checkboxCard;
+  const radius = useCorner(theme.radius.checkboxCard);
   // On glass a wash would hide what the card bends, so being chosen is a color laid into it.
   const glass = useControlGlass();
   const wash = glass ? withAlpha(paint.solid, CARD_DYE) : paint.wash;

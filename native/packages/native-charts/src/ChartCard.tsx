@@ -1,5 +1,5 @@
 import type { ChartFormat } from "@virtari-packages/native-charts-core";
-import { Surface, readableText, useTheme, type SurfaceProps } from "@virtari-packages/native-core";
+import { Surface, readableText, useTheme, useCorner, type SurfaceProps } from "@virtari-packages/native-core";
 import { Button } from "@virtari-packages/native-button";
 import { Icon } from "@virtari-packages/native-icons";
 import IconChartHistogram from "@tabler/icons-react-native/IconChartHistogram";
@@ -39,6 +39,7 @@ export function ChartCard({
   tableToggle = TABLE_TOGGLE, style, children, ...props
 }: ChartCardProps) {
   const theme = useTheme();
+  const radius = useCorner(theme.radius.card);
   const styles = useChartStyles();
   const [view, setView] = useState<"chart" | "table">("chart");
   const [active, setActive] = useState<ActivePoint | null>(null);
@@ -48,7 +49,7 @@ export function ChartCard({
 
   return (
     <ChartCardContext.Provider value={context}>
-      <Surface {...props} role="surface" radius={theme.radius.card} style={[styles.card, style]}>
+      <Surface {...props} role="surface" radius={radius} style={[styles.card, style]}>
         <View style={styles.cardHeader}>
           <View style={styles.cardHeading}>
             <Heading level={3} size="3">{title}</Heading>

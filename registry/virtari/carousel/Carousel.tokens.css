@@ -12,7 +12,7 @@
     /* Gap between topSlot / track / bottomSlot. The container owns it, so a
      * slot never has to zero or add its own leading edge. */
     --carousel-slot-gap: var(--vds-space-3, 0.75rem);
-    --carousel-radius: var(--vds-radius-card, 0.75rem);
+    --carousel-radius: min(var(--vds-radius-card, 0.75rem), var(--vds-radius-fit, 9999px));
     --carousel-track-radius: var(--carousel-radius);
 
     /* ── Navigation buttons ──

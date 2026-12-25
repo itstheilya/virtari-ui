@@ -323,12 +323,13 @@
     flex: 1 1 auto;
     min-block-size: 0;
     padding: var(--combobox-content-padding);
-    overflow: auto;
+    overflow: hidden auto;
     overscroll-behavior: contain;
   }
 
   .vds-combobox-options {
     /* scroll surface set via inline style (maxHeight) from the component */
+    overflow-x: hidden;
     position: relative;
     isolation: isolate;
     overscroll-behavior: contain;
@@ -342,6 +343,8 @@
     top: 0;
     left: 0;
     inline-size: var(--_highlight-w, 0);
+    /* A width measured before the scrollbar came must not scroll the list sideways. */
+    max-inline-size: calc(100% - var(--_highlight-x, 0px));
     block-size: var(--_highlight-h, 0);
     translate: var(--_highlight-x, 0) var(--_highlight-y, 0);
     border-radius: var(--_highlight-radius, 0);

@@ -3,7 +3,7 @@ import { Platform, StyleSheet, View, type AccessibilityActionEvent, type ViewPro
 import Animated, { useAnimatedStyle, useDerivedValue } from "react-native-reanimated";
 import IconCheck from "@tabler/icons-react-native/IconCheck";
 import IconChevronRight from "@tabler/icons-react-native/IconChevronRight";
-import { ContentStyleContext, controlText, useDirection, useReducedMotion, useTheme } from "../../lib/core";
+import { ContentStyleContext, controlText, useDirection, useReducedMotion, useRowCorner, useTheme } from "../../lib/core";
 import { Icon } from "../icons";
 import { Collapse, Pressable } from "../../lib/primitives";
 import { mergeRefs, springTo, useControllableState, type ViewRef } from "../../lib/utils";
@@ -93,6 +93,7 @@ export function TreeViewItem({ id, label, icon, disabled = false, children, acce
   const tree = useContext(TreeViewContext);
   if (!tree) throw new Error("<TreeViewItem> must be inside <TreeView>.");
   const level = useContext(LevelContext);
+  const radius = useRowCorner(theme.radius.treeItem);
   const { selectionMode, labels } = tree;
   const branch = Children.toArray(children).length > 0;
   const open = branch && tree.expanded.has(id);
@@ -119,7 +120,7 @@ export function TreeViewItem({ id, label, icon, disabled = false, children, acce
             else unfold();
           }}
           disabled={disabled}
-          radius={theme.radius.treeItem}
+          radius={radius}
           ringInset
           onPress={() => (selectable ? tree.toggleSelect(id) : branch ? unfold() : undefined)}
           style={(state) => ({

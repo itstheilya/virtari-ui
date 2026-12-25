@@ -37,9 +37,12 @@ import { Section, Row, Stack } from "../components";
 function PhoneFrame({
   children,
   tall = false,
+  inset = false,
 }: {
   children: React.ReactNode;
   tall?: boolean;
+  /** Room around a floating bar, which the app gives it in real use. */
+  inset?: boolean;
 }) {
   return (
     <div
@@ -54,6 +57,7 @@ function PhoneFrame({
         display: "flex",
         flexDirection: "column",
         justifyContent: "flex-end",
+        padding: inset ? "var(--vds-space-2)" : 0,
         isolation: "isolate",
       }}
     >
@@ -176,7 +180,7 @@ export function BottomNavPage() {
               >
                 {v}
               </span>
-              <PhoneFrame>
+              <PhoneFrame inset={v === "floating"}>
                 <DemoNav variant={v} initialKey="search" />
               </PhoneFrame>
             </Row>
@@ -248,7 +252,7 @@ export function BottomNavPage() {
             <span className="docs-size-label" style={{ minInlineSize: "5.5rem" }}>
               Floating
             </span>
-            <PhoneFrame>
+            <PhoneFrame inset>
               <MinimalNav variant="floating" />
             </PhoneFrame>
           </Row>

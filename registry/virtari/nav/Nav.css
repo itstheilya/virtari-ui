@@ -696,6 +696,8 @@
   /* Items inside popover submenus reset their indent */
   .vds-nav__submenu[data-mode="popover"] .vds-nav__item {
     --item-indent: 0px;
+    /* The panel's corner less its border and padding. */
+    --item-radius: max(0px, var(--submenu-radius) - 1px - var(--submenu-padding));
   }
 
   .vds-nav__submenu[data-mode="popover"][data-collapsed-root="true"] {

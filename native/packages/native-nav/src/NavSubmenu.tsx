@@ -1,7 +1,7 @@
 import { createContext, useContext, useLayoutEffect, useMemo, type ReactNode, type Ref } from "react";
 import { ScrollView, View, useWindowDimensions, type ViewProps } from "react-native";
 import Animated, { useAnimatedStyle } from "react-native-reanimated";
-import { BaseText, Surface, readableText, useTheme } from "@virtari-packages/native-core";
+import { BaseText, Surface, innerRadius, readableText, useTheme } from "@virtari-packages/native-core";
 import { Collapse, Overlay, useAnchor, usePresence, type AnchorAlign, type AnchorSide } from "@virtari-packages/native-primitives";
 import type { ViewRef } from "@virtari-packages/native-utils";
 import { NAV_INDENT, NAV_MEGA_COLUMN, NAV_PADDING, NAV_PANEL_WIDTH, NAV_SIZES } from "./Nav.tokens";
@@ -32,8 +32,8 @@ function Panel({ children, width, minWidth, padding, align }: { children: ReactN
   const motion = useAnimatedStyle(() => ({ opacity: opacity.value, transform: [{ scale: 0.92 + 0.08 * progress.value }] }));
   // A panel hosts a plain list whatever the bar outside looks like, and lists in it unfold in place.
   const inside = useMemo<NavContextValue>(
-    () => ({ ...nav, orientation: "vertical", submenuMode: "inline", collapsed: false, variant: "ghost" }),
-    [nav],
+    () => ({ ...nav, orientation: "vertical", submenuMode: "inline", collapsed: false, variant: "ghost", itemRadius: innerRadius(theme.radius.surface, padding) }),
+    [nav, theme, padding],
   );
   if (!mounted) return null;
   return (

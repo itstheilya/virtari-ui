@@ -73,10 +73,10 @@
     --select-item-gap: var(--vds-space-2, 0.5rem);
     --select-item-padding-inline: var(--vds-space-2, 0.5rem);
     --select-item-padding-block: var(--vds-space-2, 0.5rem);
-    /* The panel's corner less its border and padding, at most the item role. */
-    --select-item-radius: min(
-      var(--vds-radius-nav-item, 0.5rem),
-      max(0px, calc(var(--select-content-radius, var(--vds-radius-select-content, 1.25rem)) - var(--select-content-border-width, 1px) - var(--select-content-padding, var(--vds-space-1, 0.25rem))))
+    /* The panel's corner less its border and padding. */
+    --select-item-radius: max(
+      0px,
+      var(--select-content-radius, var(--vds-radius-select-content, 1.25rem)) - var(--select-content-border-width, 1px) - var(--select-content-padding, var(--vds-space-1, 0.25rem))
     );
     --select-item-font-size: var(--vds-text-sm, 0.875rem);
     --select-value-icon-size: var(--vds-icon-beside-sm, 1.25rem);

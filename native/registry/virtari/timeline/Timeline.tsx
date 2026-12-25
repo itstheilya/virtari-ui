@@ -5,7 +5,7 @@ import Svg, { Line } from "react-native-svg";
 import IconAlertTriangle from "@tabler/icons-react-native/IconAlertTriangle";
 import IconCheck from "@tabler/icons-react-native/IconCheck";
 import IconX from "@tabler/icons-react-native/IconX";
-import { ContentStyleContext, ICON_BESIDE, Surface, controlText, readableText, useReducedMotion, useTheme } from "../../lib/core";
+import { ContentStyleContext, ICON_BESIDE, Surface, controlText, readableText, useReducedMotion, useTheme, useCorner, CornerInside } from "../../lib/core";
 import { Icon } from "../icons";
 import { Pressable } from "../../lib/primitives";
 import { Heading, Text, type HeadingProps, type TextProps } from "../text";
@@ -300,11 +300,12 @@ function useBody() {
 export function TimelineContent({ style, children, ...props }: PartProps) {
   const { theme, metrics, text, across } = useBody();
   const { variant } = useRoot();
+  const radius = useCorner(theme.radius.card);
   const layout: StyleProp<ViewStyle> = [{ gap: metrics.inner }, across ? styles.centered : null];
   const inside = <ContentStyleContext.Provider value={text}>{controlText(children)}</ContentStyleContext.Provider>;
   if (variant !== "card") return <View {...props} style={[layout, style]}>{inside}</View>;
   const { role: _, ...rest } = props;
-  return <Surface {...rest} radius={theme.radius.card} style={[layout, { padding: metrics.card, borderWidth: 1, borderColor: theme.color.borderMuted }, style]}>{inside}</Surface>;
+  return <Surface {...rest} radius={radius} style={[layout, { padding: metrics.card, borderWidth: 1, borderColor: theme.color.borderMuted }, style]}><CornerInside outer={radius} gap={metrics.card + 1}>{inside}</CornerInside></Surface>;
 }
 
 /** Beside the line in a wide `center` or `alternate` timeline, above the content otherwise. */
@@ -320,9 +321,12 @@ export function TimelineOppositeContent({ style, children, ...props }: PartProps
 
 export function TimelineCard({ role: _, style, children, ...props }: PartProps) {
   const { theme, metrics, text } = useBody();
+  const radius = useCorner(theme.radius.card);
   return (
-    <Surface {...props} radius={theme.radius.card} style={[{ width: "100%", gap: theme.space[2], padding: metrics.card, borderWidth: 1, borderColor: theme.color.borderMuted }, style]}>
-      <ContentStyleContext.Provider value={text}>{controlText(children)}</ContentStyleContext.Provider>
+    <Surface {...props} radius={radius} style={[{ width: "100%", gap: theme.space[2], padding: metrics.card, borderWidth: 1, borderColor: theme.color.borderMuted }, style]}>
+      <CornerInside outer={radius} gap={metrics.card + 1}>
+        <ContentStyleContext.Provider value={text}>{controlText(children)}</ContentStyleContext.Provider>
+      </CornerInside>
     </Surface>
   );
 }

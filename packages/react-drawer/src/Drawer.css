@@ -336,6 +336,7 @@
     -webkit-user-select: auto;
     padding-inline: var(--drawer-padding-inline);
     padding-block: var(--drawer-padding-block);
+    --vds-radius-fit: max(var(--vds-radius-xs, 0px), var(--vds-drawer-radius) - var(--drawer-padding-inline));
     touch-action: auto;
   }
 

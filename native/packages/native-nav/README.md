@@ -27,8 +27,8 @@ From the example page (`In a panel`):
 
 ```tsx
 <View style={{ flexDirection: "row", gap: theme.spacing.stackGap, alignItems: "flex-start" }}>
-  <Surface radius={theme.radius.surface} style={{ flex: 1, padding: theme.space[2] }}><Workspace path={path} go={setPath} tree /></Surface>
-  <Surface radius={theme.radius.surface} style={{ padding: theme.space[1.5] }}><Workspace path={path} go={setPath} collapsed /></Surface>
+  <Surface radius={theme.radius.surface} style={{ flex: 1, padding: theme.space[2] }}><CornerInside outer={theme.radius.surface} gap={theme.space[2]}><Workspace path={path} go={setPath} tree /></CornerInside></Surface>
+  <Surface radius={theme.radius.surface} style={{ padding: theme.space[1.5] }}><CornerInside outer={theme.radius.surface} gap={theme.space[1.5]}><Workspace path={path} go={setPath} collapsed /></CornerInside></Surface>
 </View>
 ```
 

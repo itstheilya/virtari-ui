@@ -152,7 +152,6 @@
     /* Color picker. The shell behaves like a small surface, nested panels like
      * code blocks, and compact fields like controls. */
     --vds-radius-color-picker: var(--vds-radius-card);
-    --vds-radius-color-picker-panel: var(--vds-radius-code);
     --vds-radius-color-picker-field: var(--vds-radius-control);
     --vds-radius-color-picker-swatch: var(--vds-radius-xs);
 
@@ -293,6 +292,15 @@
   initial-value: 0px;
 }
 
+/* The roundest corner a part with several lines may have inside the nearest
+ * surface: a card, an option, a code block. It passes through wrappers without
+ * a corner. Fields and one-line controls keep their own role. */
+@property --vds-radius-fit {
+  syntax: "<length>";
+  inherits: true;
+  initial-value: 9999px;
+}
+
 @layer tokens {
   /*
    * `max(0px, …)` clamps the subtraction. A host rounder than it is deep
@@ -309,6 +317,11 @@
     );
     --vds-radius-inset: max(
       0px,
+      var(--vds-radius-host-r) - var(--vds-radius-host-b) -
+        var(--vds-radius-host-p)
+    );
+    --vds-radius-fit: max(
+      var(--vds-radius-xs),
       var(--vds-radius-host-r) - var(--vds-radius-host-b) -
         var(--vds-radius-host-p)
     );
@@ -498,22 +511,23 @@ A part inside a rounded container follows the container's curve. There is one fo
 | Case | Inner radius |
 | --- | --- |
 | The gap is smaller than the outer radius | outer radius minus the gap. A 24px panel with a 1px border and 4px of padding holds 19px rows. |
-| The gap is as large as the outer radius, or larger | The curves are too far apart to be seen as one. The part keeps its own role from the table above, no rounder than the container. It does not become square. |
+| The gap is as large as the outer radius, or larger | A part with several lines takes the smallest corner, `--vds-radius-xs`. It does not become square. |
+| A card, an option card, a code block, a table or any other part with several lines | The formula sets the most as well as the least, in every radius mode. `round` does not make it a capsule. |
+| A button that is used as a card, with a name and a description | It is a card: set `--button-radius: var(--vds-radius-fit)`. The button role is for one line. |
+| An item in a menu, a select, a command list or a submenu | The formula alone, in every radius mode. Hovered, active and selected share one corner. A 20px menu with a 1px border and 4px of padding holds 15px items. |
 | The container is a capsule | The part inside is a capsule too: `--vds-radius-full` minus any gap is still full. |
-| A one-line part in a large surface | Its own role. A capsule button in a card is right; the formula sets the least a corner needs, not the most. |
-| The part can hold several lines or rows | A capsule only while it is one line high: `min(var(--vds-radius-input), var(--vds-radius-7))` stops at 24px. |
+| A field or a one-line control in a large surface | Its own role, no rounder than a capsule. A capsule button in a card is right, and a text area has the corner of the fields beside it. |
+| A field can hold several lines or rows | A capsule only while it is one line high: `min(var(--vds-radius-input), var(--vds-radius-7))` stops at 24px. |
 | Several levels | One level at a time, each from the result of the level around it: 28px, 12px gap, 16px, 8px gap, 8px. Never from the outermost corner. |
 | The part touches the edge (gap 0) | The container clips it with `overflow: hidden`, or it takes the outer radius minus the border. |
 | Unequal padding | The larger gap of the two sides that meet in that corner. |
 
-Virtari components work this out themselves: segmented controls, tabs, menus, select and command lists, field actions, bottom navigation and `Card` in `Card`. Do not set their inner corners. For an element of your own, subtract with tokens, and keep the result of each level in an `--app-*` property for the next:
+Virtari components work this out themselves: segmented controls, tabs, menus, select and command lists, field actions and bottom navigation, and every card, option card, accordion, alert, code block, table, timeline, stepper, drop zone and color picker inside a `Card`, `Dialog`, `Drawer`, `Popover`, `Fieldset` or another surface. Do not set their inner corners. The surface publishes the corner it leaves as `--vds-radius-fit`, so an element of your own in it reads that. A surface of your own subtracts with tokens and publishes the result for what is inside it:
 
 ```css
 .panel { border-radius: var(--vds-radius-card); padding: var(--vds-space-2); }
-.panel__tile {
-  --app-tile-radius: max(var(--vds-radius-xs), calc(var(--vds-radius-card) - var(--vds-space-2)));
-  border-radius: var(--app-tile-radius);
-}
+.panel > * { --vds-radius-fit: max(var(--vds-radius-xs), var(--vds-radius-card) - var(--vds-space-2)); }
+.panel__tile { border-radius: var(--vds-radius-fit); }
 ```
 
 ### Color: pick by role
