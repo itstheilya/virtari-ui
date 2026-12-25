@@ -62,6 +62,7 @@ const PAGES: Record<string, ComponentType> = {
   chip: lazy(() => import("./pages/ChipPage").then((m) => ({ default: m.ChipPage }))),
   code: lazy(() => import("./pages/CodePage").then((m) => ({ default: m.CodePage }))),
   "color-picker": lazy(() => import("./pages/ColorPickerPage").then((m) => ({ default: m.ColorPickerPage }))),
+  "color-ring": lazy(() => import("./pages/ColorRingPage").then((m) => ({ default: m.ColorRingPage }))),
   composition: lazy(() => import("./pages/CompositionPage").then((m) => ({ default: m.CompositionPage }))),
   layout: lazy(() => import("./pages/LayoutPage").then((m) => ({ default: m.LayoutPage }))),
   header: lazy(() => import("./pages/HeaderPage").then((m) => ({ default: m.HeaderPage }))),

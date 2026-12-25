@@ -107,6 +107,10 @@
     "title": "Color Picker",
     "description": "Professional solid and gradient picker with CSS code mode, stop editing, alpha, and HEX/RGB/HSL/HSB conversion."
   },
+  "color-ring": {
+    "title": "Color Ring",
+    "description": "Pick a hue by turning a liquid bead around a ring, by touch, mouse or keyboard."
+  },
   "label": {
     "title": "Label",
     "description": "Accessible form label."

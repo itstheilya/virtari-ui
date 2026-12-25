@@ -19,6 +19,7 @@
 @import "@virtari-packages/react-otp-input/styles";
 @import "@virtari-packages/react-switch/styles";
 @import "@virtari-packages/react-theme-switch/styles";
+@import "@virtari-packages/react-color-ring/styles";
 @import "@virtari-packages/react-checkbox/styles";
 @import "@virtari-packages/react-toggle/styles";
 @import "@virtari-packages/react-avatar/styles";
