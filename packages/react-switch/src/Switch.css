@@ -3,18 +3,20 @@
     /*
      * ── Config (Proportional) ──
      * Switch has its own proportional scale — NOT on the height ramp.
-     * Track width is ~1.8x height. Thumb is height minus border offset.
+     * The track is a little over twice its height. The thumb is a pill 1.4
+     * times as wide as it is high, and its height is the track's minus the inset.
      */
-    --_switch-width: var(--vds-space-11);
+    --_switch-width: 3.125rem; /* intentional: 2.08 to 1, between two space tokens */
     --_switch-height: var(--vds-space-6);
     --_switch-thumb-size: var(--vds-space-5);
+    --_switch-thumb-width: calc(var(--_switch-thumb-size) * 1.4);
     /*
      * The track's transparent border IS the thumb's inset. At every size the
      * thumb exactly fills the padding box in the block axis, so the gap above
      * and below is --_switch-border-width and nothing else. The thumb is
      * anchored to the padding box (`left: 0`) too, which means the inline gap
      * is already that same border — any extra offset here makes the inline gap
-     * larger than the block gap and the round thumb stops being concentric
+     * larger than the block gap and the thumb stops being concentric
      * with the round track (track r − border = thumb r only when the gap is
      * uniform). It was 1px; concentric requires 0.
      */
@@ -22,11 +24,10 @@
     --_switch-thumb-offset: 0px;
     --_switch-thumb-translate: var(--_switch-thumb-offset);
     --_switch-thumb-checked-translate: calc(
-      var(--_switch-width) - var(--_switch-thumb-size) -
+      var(--_switch-width) - var(--_switch-thumb-width) -
         var(--_switch-thumb-offset) - 2 * var(--_switch-border-width)
     );
 
-    --_track-line: color-mix(in oklch, var(--vds-color-text-muted) 55%, var(--vds-color-border-interactive));
     box-sizing: border-box;
     padding: 0;
     display: inline-flex;
@@ -49,32 +50,16 @@
     /* WCAG 1.4.11: the track IS the switch's boundary. neutral-6 sat at
        ~1.4:1 on a light surface, which also hid the white thumb.
        --vds-color-border-interactive is the first step that clears 3:1. */
-    background-color: color-mix(in oklch, var(--vds-color-border-interactive, var(--vds-color-neutral-9)) var(--vds-control-solid-fill, 100%), transparent);
-    -webkit-backdrop-filter: var(--vds-control-backdrop, none);
-    backdrop-filter: var(--vds-control-backdrop, none);
+    /* A plain color in every surface style, liquid glass too: only the thumb is ever glass. */
+    background-color: var(--vds-color-border-interactive, var(--vds-color-neutral-9));
 
     &[data-state="checked"] {
-      --_track-line: var(--vds-color-primary-9);
-      background-color: color-mix(in oklch, var(--vds-color-primary-9) var(--vds-control-solid-fill, 100%), transparent);
-    }
-
-    /* The rim belongs on the track's outer edge, outside the transparent border. */
-    &::before {
-      content: "";
-      position: absolute;
-      inset: calc(-1 * var(--_switch-border-width));
-      border-radius: inherit;
-      /* A hairline of the solid color keeps the track's boundary over any backdrop. */
-      box-shadow:
-        inset 0 0 0 1px color-mix(in oklch, var(--_track-line) min(100%, (100% - var(--vds-control-fill, 100%)) * 9), transparent),
-        var(--vds-control-rim, 0 0 0 0 transparent);
-      pointer-events: none;
-      @media (forced-colors: active) { display: none; }
+      background-color: var(--vds-color-primary-9);
     }
 
     &:dir(rtl) {
       --_switch-thumb-translate: calc(
-        var(--_switch-width) - var(--_switch-thumb-size) -
+        var(--_switch-width) - var(--_switch-thumb-width) -
           var(--_switch-thumb-offset) - 2 * var(--_switch-border-width)
       );
       --_switch-thumb-checked-translate: var(--_switch-thumb-offset);
@@ -107,7 +92,7 @@
     /* ── Sizes ── */
 
     &[data-size="sm"] {
-      --_switch-width: var(--vds-space-8);
+      --_switch-width: 2.375rem;
       --_switch-height: 1.125rem; /* intentional: no matching space token */
       --_switch-thumb-size: var(--vds-space-3-5);
     }
@@ -115,7 +100,7 @@
     /* md uses defaults */
 
     &[data-size="lg"] {
-      --_switch-width: var(--vds-space-14);
+      --_switch-width: 4.125rem;
       --_switch-height: var(--vds-space-8);
       --_switch-thumb-size: var(--vds-space-7);
     }
@@ -148,9 +133,9 @@
     inset-block-start: 50%;
     left: 0;
     border-radius: var(--vds-radius-full);
-    background-color: color-mix(in oklch, var(--vds-color-on-solid) var(--vds-control-solid-fill, 100%), transparent);
-    box-shadow: var(--vds-control-rim, 0 0 0 0 transparent), var(--vds-shadow-sm);
-    inline-size: var(--_switch-thumb-size);
+    background-color: var(--vds-color-on-solid);
+    box-shadow: var(--vds-shadow-sm);
+    inline-size: var(--_switch-thumb-width);
     block-size: var(--_switch-thumb-size);
     transition:
       translate var(--vds-spring-slide-duration, 300ms) var(--vds-spring-slide, ease-out),
@@ -187,8 +172,9 @@
        into a clear lens larger than the track, with the track's color inside it. */
     .vds-switch:is(:active, [data-dragging]):not(:disabled) > & {
       --_lift: var(--vds-spring-quick-duration, 190ms) var(--vds-spring-quick, ease-out);
-      scale: calc(126% + var(--_clear) * 0.6) calc(112% + var(--_clear) * 0.6);
+      scale: calc(112% + var(--_clear) * 0.6) calc(112% + var(--_clear) * 0.6);
       background-color: color-mix(in oklch, var(--vds-color-on-solid) max(0%, 100% - var(--_clear) * 2), transparent);
+      box-shadow: var(--vds-control-rim, 0 0 0 0 transparent), var(--vds-shadow-sm);
       @media (prefers-reduced-motion: reduce) { scale: 1; }
 
       &::after { opacity: 1; }
