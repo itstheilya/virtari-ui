@@ -44,8 +44,8 @@
   :root, [data-theme], [data-surface-style], [data-field-tone] {
     /* Page background. App shells use this, not --vds-color-bg: elevated and
        glass need a canvas one step away from their surfaces. */
-    --vds-canvas-bg: var(--_vds-elevated-canvas-bg, var(--_vds-glass-canvas-bg, var(--_vds-liquid-canvas-bg, var(--vds-color-bg))));
-    --vds-surface-bg: var(--_vds-bordered-surface-bg, var(--_vds-elevated-surface-bg, var(--_vds-glass-surface-bg, var(--_vds-liquid-surface-bg, var(--vds-color-surface-container-low)))));
+    --vds-canvas-bg: var(--_vds-bordered-canvas-bg, var(--_vds-elevated-canvas-bg, var(--_vds-glass-canvas-bg, var(--_vds-liquid-canvas-bg, var(--vds-color-mode-canvas-tonal)))));
+    --vds-surface-bg: var(--_vds-bordered-surface-bg, var(--_vds-elevated-surface-bg, var(--_vds-glass-surface-bg, var(--_vds-liquid-surface-bg, var(--vds-color-mode-surface-tonal)))));
     --vds-navigation-bg: var(--_vds-bordered-navigation-bg, var(--_vds-elevated-navigation-bg, var(--_vds-glass-navigation-bg, var(--_vds-liquid-navigation-bg, var(--vds-color-mode-nav-tonal)))));
     --vds-overlay-bg: var(--_vds-bordered-overlay-bg, var(--_vds-glass-overlay-bg, var(--_vds-liquid-overlay-bg, var(--vds-color-mode-overlay-solid))));
     --vds-surface-border: var(--_vds-bordered-surface-border, var(--_vds-elevated-surface-border, var(--_vds-glass-surface-border, var(--_vds-liquid-surface-border, transparent))));
@@ -130,6 +130,7 @@
 
   /* Declared again at every boundary, see tokens/src/surface-styles.css. */
   [data-theme], [data-surface-style], [data-field-tone] {
+    --_vds-bordered-canvas-bg: var(--_vds-on-bordered) var(--vds-color-bg);
     --_vds-bordered-surface-bg: var(--_vds-on-bordered) var(--vds-color-bg);
     --_vds-bordered-navigation-bg: var(--_vds-on-bordered) var(--vds-color-bg);
     --_vds-bordered-overlay-bg: var(--_vds-on-bordered) var(--vds-color-mode-overlay-bordered);
@@ -983,7 +984,14 @@
        inputs in its surface-* package. Light values here, dark values below. */
     /* The selected segment of a tab strip: always lighter than its track. */
     --vds-color-segment-selected:       var(--vds-color-neutral-1);
-    --vds-color-mode-nav-tonal:         var(--vds-color-neutral-2);
+    /* Tone is the only separator in this mode, so the layers sit a full
+       four points of lightness apart: a tinted canvas (step 3), near-white
+       surfaces and navigation on it (step 1), and translucent fills inside
+       those. Adjacent steps (1 against 2) differ by 1.5 points and read as
+       one flat sheet. */
+    --vds-color-mode-canvas-tonal:      var(--vds-color-neutral-3);
+    --vds-color-mode-surface-tonal:     var(--vds-color-neutral-1);
+    --vds-color-mode-nav-tonal:         var(--vds-color-neutral-1);
     --vds-color-mode-overlay-solid:     var(--vds-color-neutral-1);
     --vds-shadow-ink: 0.2 0.03 var(--vds-neutral-hue);
     --vds-shadow-strength: 1;
@@ -1011,6 +1019,9 @@
     /* Higher is lighter in dark. Sunken sits below the canvas. */
     --vds-color-surface-sunken: color-mix(in oklch, var(--vds-color-neutral-1), black 25%);
     --vds-color-segment-selected:       var(--vds-color-neutral-5);
+    /* Dark keeps the lighter-is-higher ladder: canvas 1, surfaces 2. */
+    --vds-color-mode-canvas-tonal:      var(--vds-color-neutral-1);
+    --vds-color-mode-surface-tonal:     var(--vds-color-neutral-2);
     --vds-color-mode-nav-tonal:         var(--vds-color-neutral-2);
     --vds-color-mode-overlay-solid:     var(--vds-color-neutral-4);
     /* Shadows barely read on dark: pure black ink at three times the alpha. */
