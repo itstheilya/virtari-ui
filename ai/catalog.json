@@ -14458,7 +14458,7 @@
 {"id":"packages/react-wave/src/index.ts","sha256":"b538d204c71e2632cc3a8984370dc457f001d2cc4836dd076a7992615d65bb3f","bytes":141,"kind":"ts"},
 {"id":"packages/react-wave/src/lens.ts","sha256":"6d69c667dd0eb4153aaa3aa61088c142f83ae0434f36e45bc1981eed37580454","bytes":8031,"kind":"ts"},
 {"id":"packages/react-wave/src/theme.ts","sha256":"5a5ff2a9dd549ad3da09f16a2719d0348662c091beb9f28d8462569c12fe474e","bytes":1253,"kind":"ts"},
-{"id":"packages/react-wave/src/wave.ts","sha256":"fd002fdda766055da3b7d0d1b0a1c14cf847c7058481bbfb8287fd690d0c3286","bytes":14871,"kind":"ts"},
+{"id":"packages/react-wave/src/wave.ts","sha256":"22c11f46ebd98af06d9166c31e7aca931cf668227563888820d4edae3bd15f58","bytes":15268,"kind":"ts"},
 {"id":"packages/react-yoopta-editor/package.json","sha256":"f91547e04b3efc12cd22e115599d36fab7b0aa30874d01f140e5067614980528","bytes":3372,"kind":"json"},
 {"id":"packages/react-yoopta-editor/src/YooptaEditor.css","sha256":"339121c62bd773f76f28d7e1f934c462f045068a62c388fee74f2f096b2ca604","bytes":34599,"kind":"css"},
 {"id":"packages/react-yoopta-editor/src/YooptaEditor.tokens.css","sha256":"2f2c8e81da1b2f3687a8aa61cac4f52ee603cf72f8f888ecc78bb1a79356a001","bytes":3140,"kind":"css"},

@@ -124,9 +124,11 @@ export async function playWave(options: WaveOptions = {}): Promise<void> {
   };
 
   // Where it is. A box is followed, since the page may scroll under it.
+  // A right-to-left page in a frame has its scrollbar on the left, and a fixed layer starts after it.
+  const edge = stage.getBoundingClientRect().left;
   let left = 0, top = 0, width = 1, height = 1, corner = 0;
   const place = () => {
-    const box = target ? target.getBoundingClientRect() : { left: 0, top: 0, width: root.clientWidth, height: innerHeight };
+    const box = target ? target.getBoundingClientRect() : { left: edge, top: 0, width: root.clientWidth, height: innerHeight };
     ({ left, top } = box);
     if (box.width !== width || box.height !== height) {
       ({ width, height } = box);
@@ -136,7 +138,7 @@ export async function playWave(options: WaveOptions = {}): Promise<void> {
       stage.style.borderRadius = `${corner}px`;
       layer.resize(width, height);
     }
-    stage.style.translate = `${left}px ${top}px`;
+    stage.style.translate = `${left - edge}px ${top}px`;
   };
   place();
   stage.append(layer.canvas);
@@ -183,13 +185,17 @@ export async function playWave(options: WaveOptions = {}): Promise<void> {
 
   /** What is left of the old content: a soft edge where the front is. */
   const mask = (progress: number): string => {
+    // What the browser holds of the whole page begins under that scrollbar.
+    const shift = target ? 0 : edge;
     if (ring) {
-      return cutOut(burstFront(progress, width, height, at.x, at.y, corner), width, height);
+      const front = burstFront(progress, width, height, at.x, at.y, corner);
+      return cutOut({ ...front, left: front.left + shift, right: front.right + shift }, width + shift, height);
     }
     // A wide ellipse, whose tip has the same bow as the band.
     const { at: front, soft } = surgeFront(progress), tall = 1.94, long = across ? height : width, deep = across ? width : height;
     const center = (backwards ? 1 - (front - tall) : front - tall) * deep, size = [2 * long, tall * deep], spot = [middle * long, center];
     if (across) { size.reverse(); spot.reverse(); }
+    spot[0]! += shift;
     return `mask-image: radial-gradient(${size.map((each) => `${each.toFixed(0)}px`).join(" ")} at ${spot.map((each) => `${each.toFixed(1)}px`).join(" ")}, transparent ${(100 * (1 - soft / tall)).toFixed(2)}%, #000 ${(100 * (1 + soft / tall)).toFixed(2)}%);`;
   };
 
