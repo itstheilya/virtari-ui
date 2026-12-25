@@ -60,6 +60,7 @@ export function Surface({ role = "surface", radius = 0, flat = false, interactiv
       {glass && material.kind !== "solid" ? (
         <Glass
           kind={material.kind}
+          piece={role === "surface" ? "card" : role === "navigation" ? "control" : "pane"}
           dark={theme.isDark}
           radius={typeof radius === "number" ? radius : Math.max(...radius)}
           tint={material.fill}
@@ -72,4 +73,38 @@ export function Surface({ role = "surface", radius = 0, flat = false, interactiv
       </EnvironmentContext.Provider>
     </View>
   );
+}
+
+/** Whether this control is drawn as glass: the mode has glass controls, and it does not already lie on glass. */
+export function useControlGlass() {
+  const { options, theme } = useEnvironment();
+  const nested = useContext(InsideGlassContext);
+  const mode = options.surfaceStyle;
+  return !nested && Boolean(mode?.glassControls && mode.material) && theme.surface.navigation.kind !== "solid";
+}
+
+export interface ControlGlassProps {
+  radius: number;
+  /** Translucent color of a state, laid into the glass. */
+  dye?: string;
+  interactive?: boolean;
+}
+
+/**
+ * The glass under a control. Make it the first child, and leave the control's own background transparent
+ * while `useControlGlass()` is true. Draws nothing otherwise. Only primary ink is readable on it.
+ */
+export function ControlGlass({ radius, dye, interactive = false }: ControlGlassProps) {
+  const { options, theme } = useEnvironment();
+  const glass = useControlGlass();
+  const Glass = options.surfaceStyle?.material;
+  const { kind, fill } = theme.surface.navigation;
+  if (!glass || !Glass || kind === "solid") return null;
+  return <Glass kind={kind} piece="control" dark={theme.isDark} radius={radius} tint={fill} dye={dye} interactive={interactive} style={[StyleSheet.absoluteFill, { borderRadius: radius, overflow: "hidden" }]} />;
+}
+
+/** The mode's lens for a travelling selection, or null. Works on glass too: a lens lies above its track. */
+export function useGlassLens() {
+  const { options, theme } = useEnvironment();
+  return theme.surface.navigation.kind === "solid" ? null : options.surfaceStyle?.lens ?? null;
 }

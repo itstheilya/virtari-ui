@@ -1,21 +1,73 @@
-import { Surface, createTheme } from "@virtari-packages/native-core";
-import { render, screen } from "@virtari-packages/native-test";
-import { LiquidMaterial, liquidGlass } from "../src";
+import { AccessibilityInfo, StyleSheet } from "react-native";
+import { ControlGlass, Surface, createTheme, useGlassLens, useTheme } from "@virtari-packages/native-core";
+import { render, screen, waitFor } from "@virtari-packages/native-test";
+import { LIQUID_OPTICS, LiquidLens, LiquidMaterial, hasSystemGlass, liquidGlass } from "../src";
+import { glassTint } from "../src/color";
 
 const hosts = (name: string) => JSON.stringify(screen.toJSON()).match(new RegExp(`"type":"[^"]*${name}[^"]*"`, "g"))?.length ?? 0;
+type Node = { type: string; props: Record<string, unknown>; children: Node[] | null };
+const find = (node: Node | null, testID: string): Node | null => {
+  if (!node || typeof node !== "object") return null;
+  if (node.props?.testID === testID) return node;
+  for (const child of node.children ?? []) { const hit = find(child, testID); if (hit) return hit; }
+  return null;
+};
+/** The glass layer of a surface: its first child, as plain data. */
+const glassOf = (testID: string) => find(screen.toJSON() as unknown as Node, testID)!.children![0]!;
+const theme = createTheme({ scheme: "light", surfaceStyle: liquidGlass });
 
-test("the mode names itself and brings its material", () => {
-  expect(liquidGlass.name).toBe("liquid-glass");
-  expect(liquidGlass.material).toBe(LiquidMaterial);
-  const { surface } = createTheme({ surfaceStyle: liquidGlass });
-  expect([surface.surface.kind, surface.navigation.kind, surface.overlay.kind]).toEqual(["glass", "liquid", "liquid"]);
+test("the mode names itself and brings its material, its lens and glass controls", () => {
+  expect(liquidGlass).toMatchObject({ name: "liquid-glass", material: LiquidMaterial, lens: LiquidLens, glassControls: true });
+  const { surface } = theme;
+  expect([surface.surface.kind, surface.navigation.kind, surface.overlay.kind]).toEqual(["liquid", "liquid", "liquid"]);
   expect(surface.field.cue).toBe("border");
 });
 
-test("where the system has Liquid Glass, a bar is drawn in it with the tint of the contrast floor", async () => {
-  await render(<Surface role="navigation" testID="bar" />, { surfaceStyle: liquidGlass });
+test("clear glass has no drawn border and no rim of the table's: the material lights its own", () => {
+  for (const role of ["surface", "navigation", "overlay"] as const) expect(theme.surface[role]).toMatchObject({ border: null, rim: null });
+});
+
+test("the system's glass casts the low shadow itself, and an overlay keeps its wide one", () => {
+  expect(hasSystemGlass).toBe(true);
+  expect([theme.surface.surface.shadow, theme.surface.navigation.shadow]).toEqual([null, null]);
+  expect(theme.surface.overlay.shadow).toMatch(/^0px 16px 36px 0px .+, 0px 26px 56px 0px /);
+});
+
+test.each([["surface", "card"], ["navigation", "control"], ["overlay", "pane"]] as const)("a %s is the system's regular glass with the tint of a %s, and is not clipped", async (role, piece) => {
+  await render(<Surface role={role} radius={[20, 20, 0, 0]} testID="glass" />, { surfaceStyle: liquidGlass });
   expect(hosts("ExpoGlassEffect")).toBe(1);
   expect(hosts("ExpoBlur")).toBe(0);
-  expect(JSON.stringify(screen.toJSON())).toContain(createTheme({ scheme: "light", surfaceStyle: liquidGlass }).surface.navigation.fill);
-  expect(screen.getByTestId("bar")).toHaveStyle({ backgroundColor: "transparent" });
+  const { props } = glassOf("glass");
+  expect(props).toMatchObject({ glassEffectStyle: "regular", colorScheme: "light", pointerEvents: "none", tintColor: glassTint(theme.surface[role].fill, LIQUID_OPTICS.system[piece]) });
+  expect(StyleSheet.flatten(props.style as never)).toMatchObject({ overflow: "visible", borderTopStartRadius: 20, borderBottomEndRadius: 0 });
+  expect(screen.getByTestId("glass")).toHaveStyle({ backgroundColor: "transparent" });
+  expect(StyleSheet.flatten(screen.getByTestId("glass").props.style).borderWidth).toBeUndefined();
+});
+
+test("a dye goes into the tint of the system's glass, not over it", async () => {
+  await render(<ControlGlass radius={12} dye="rgba(119, 34, 242, 0.3)" interactive />, { surfaceStyle: liquidGlass });
+  expect(hosts("ExpoGlassEffect")).toBe(1);
+  const tree = JSON.stringify(screen.toJSON());
+  expect(tree).toContain(glassTint(theme.surface.navigation.fill, LIQUID_OPTICS.system.control, "rgba(119, 34, 242, 0.3)"));
+  expect(tree).toContain('"isInteractive":true');
+  expect(tree).not.toContain("rgba(119, 34, 242, 0.3)");
+});
+
+test("only primary ink is written on it, and a surface on glass is not glass again", async () => {
+  let muted = "";
+  const Probe = () => { muted = useTheme().color.textMuted; return null; };
+  await render(<Surface><Probe /><Surface testID="inner" /></Surface>, { surfaceStyle: liquidGlass });
+  expect(muted).toBe(theme.color.text);
+  expect(hosts("ExpoGlassEffect")).toBe(1);
+  expect(screen.getByTestId("inner")).toHaveStyle({ backgroundColor: theme.surface.surface.solid });
+});
+
+test("the lens is offered to a travelling selection, and not under reduced transparency", async () => {
+  let lens: unknown;
+  const Probe = () => { lens = useGlassLens(); return null; };
+  await render(<Probe />, { surfaceStyle: liquidGlass });
+  expect(lens).toBe(LiquidLens);
+  jest.spyOn(AccessibilityInfo, "isReduceTransparencyEnabled").mockResolvedValue(true);
+  await render(<Probe />, { surfaceStyle: liquidGlass });
+  await waitFor(() => expect(lens).toBeNull());
 });

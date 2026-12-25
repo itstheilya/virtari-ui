@@ -4,10 +4,10 @@ import { GestureDetector } from "react-native-gesture-handler";
 import Animated, { useAnimatedStyle, useDerivedValue } from "react-native-reanimated";
 import IconChevronDown from "@tabler/icons-react-native/IconChevronDown";
 import IconX from "@tabler/icons-react-native/IconX";
-import { ContentStyleContext, useFieldControl, useReducedMotion, useTheme, type FieldControlProps } from "@virtari-packages/native-core";
+import { ContentStyleContext, ControlGlass, useFieldControl, useReducedMotion, useTheme, type FieldControlProps } from "@virtari-packages/native-core";
 import type { MenuTrack } from "@virtari-packages/native-dropdown-menu";
 import { Icon } from "@virtari-packages/native-icons";
-import { Pressable, SpinnerRing, type PressableProps } from "@virtari-packages/native-primitives";
+import { Pressable, SpinnerRing, useFieldGlass, type PressableProps } from "@virtari-packages/native-primitives";
 import { mergeRefs, springTo, type ViewRef } from "@virtari-packages/native-utils";
 import { SELECT_SIZES, selectFrame, type SelectAppearance, type SelectSize } from "./Select.tokens";
 
@@ -55,6 +55,7 @@ export function TriggerFrame({
   const turn = useDerivedValue(() => springTo(open ? 180 : 0, "slide", reduced));
   const chevron = useAnimatedStyle(() => ({ transform: [{ rotate: `${turn.value}deg` }] }));
   const ink = control.disabled ? theme.color.textDisabled : filled ? theme.color.text : theme.color.textPlaceholder;
+  const glass = useFieldGlass(control.disabled) && appearance !== "ghost";
   const content = useMemo(() => ({ color: ink, iconSize: metrics.icon, text: theme.type(metrics.text, "normal", "snug") }), [ink, metrics, theme]);
 
   const field = (
@@ -71,6 +72,7 @@ export function TriggerFrame({
       scale="wide"
       ring={false}
       radius={theme.radius.input}
+      under={glass ? <ControlGlass radius={Math.min(theme.radius.input, theme.size[size] / 2)} /> : null}
       onPress={(event) => {
         onPress?.(event);
         if (!control.readOnly && !track?.sliding.current) onOpen();
@@ -81,7 +83,7 @@ export function TriggerFrame({
           paddingStart: padding, paddingEnd: padding, paddingVertical: theme.space[0.5],
         },
         selectFrame(theme, appearance, {
-          focused: state.focusVisible || open, pressed: state.pressed, hovered: state.hovered, disabled: control.disabled, readOnly: control.readOnly, status: control.invalid ? "error" : undefined,
+          focused: state.focusVisible || open, pressed: state.pressed, hovered: state.hovered, disabled: control.disabled, readOnly: control.readOnly, status: control.invalid ? "error" : undefined, glass,
         }),
       ]}
     >

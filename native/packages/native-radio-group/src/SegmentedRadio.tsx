@@ -1,11 +1,10 @@
-import { useContext, useEffect, useMemo, useState, type ReactNode, type Ref } from "react";
+import { useContext, useEffect, useMemo, type ReactNode, type Ref } from "react";
 import { StyleSheet, View, type ViewProps } from "react-native";
 import { GestureDetector } from "react-native-gesture-handler";
-import Animated, { useAnimatedReaction } from "react-native-reanimated";
-import { scheduleOnRN } from "react-native-worklets";
-import { ContentStyleContext, controlText, useTheme } from "@virtari-packages/native-core";
+import Animated from "react-native-reanimated";
+import { ContentStyleContext, ControlGlass, controlText, useControlGlass, useTheme } from "@virtari-packages/native-core";
 import { choiceWords } from "@virtari-packages/native-checkbox";
-import { Pressable, useTravel } from "@virtari-packages/native-primitives";
+import { Pressable, TravelDrop, useTravel } from "@virtari-packages/native-primitives";
 import { composeHandlers, type ViewRef } from "@virtari-packages/native-utils";
 import { useGroupName, useRadio, useRadioValue, type RadioGroupItemProps, type RadioValueProps } from "./RadioGroup";
 import { SEGMENTED_SIZES, SEGMENT_INSET, segmentedPaint, segmentedRadius } from "./RadioGroup.tokens";
@@ -27,12 +26,12 @@ export function SegmentedRadio({ value, defaultValue, onValueChange, disabled, r
   const context = useRadioValue({ value, defaultValue, onValueChange, disabled, readOnly, error, size });
   const vertical = orientation === "vertical";
   const travel = useTravel({ value: context.value, onSelect: context.select, orientation, draggable: draggable && !context.disabled && !context.readOnly });
-  const [under, setUnder] = useState<string | null>(null);
-  useAnimatedReaction(() => (travel.dragging.value ? travel.active.value : null), (now, before) => { if (now !== before) scheduleOnRN(setUnder, now); });
-  const over = under ?? context.value;
-  const segments = useMemo(() => ({ travel, over, vertical }), [travel, over, vertical]);
-  const paint = segmentedPaint(theme);
-  const radius = segmentedRadius(theme, size);
+  const over = travel.hot ?? context.value;
+  const glass = useControlGlass();
+  const segments = useMemo(() => ({ travel, over, vertical, glass }), [travel, over, vertical, glass]);
+  const paint = segmentedPaint(theme, glass);
+  const radius = segmentedRadius(theme, size, glass && !vertical);
+  const tile = Math.max(0, radius - SEGMENT_INSET);
   return (
     <RadioGroupContext.Provider value={context}>
       <SegmentedContext.Provider value={segments}>
@@ -47,12 +46,16 @@ export function SegmentedRadio({ value, defaultValue, onValueChange, disabled, r
               style,
             ]}
           >
+            {glass ? <ControlGlass radius={radius} /> : null}
             <View pointerEvents="none" style={[StyleSheet.absoluteFill, { direction: "ltr" }]}>
-              <Animated.View style={[{ borderRadius: Math.max(0, radius - SEGMENT_INSET), backgroundColor: paint.tile, boxShadow: paint.shadow }, travel.indicatorStyle]} />
+              <Animated.View style={[{ borderRadius: tile, backgroundColor: paint.tile }, paint.shadow ? { boxShadow: paint.shadow } : null, travel.indicatorStyle]} />
             </View>
             {children}
-            {/* Over the track, so the edge does not shift what is measured inside it. */}
-            <View pointerEvents="none" style={[StyleSheet.absoluteFill, { borderRadius: radius, borderWidth: 1, borderColor: context.error ? theme.color.dangerSolid : theme.color.border }]} />
+            {/* Over the track, so the edge does not shift what is measured inside it. Glass has a rim of its own. */}
+            {glass && !context.error ? null : (
+              <View pointerEvents="none" style={[StyleSheet.absoluteFill, { borderRadius: radius, borderWidth: 1, borderColor: context.error ? theme.color.dangerSolid : theme.color.border }]} />
+            )}
+            <TravelDrop travel={travel} radius={tile} />
           </View>
         </GestureDetector>
       </SegmentedContext.Provider>
@@ -69,13 +72,14 @@ export function SegmentedRadioItem({ children, onLayout, ...props }: SegmentedRa
   const theme = useTheme();
   const segments = useContext(SegmentedContext);
   if (!segments) throw new Error("Virtari SegmentedRadioItem must be inside SegmentedRadio.");
-  const { travel, over, vertical } = segments;
+  const { travel, over, vertical, glass } = segments;
   const { value } = props;
   const { size, pressable } = useRadio("SegmentedRadioItem", props, choiceWords({ label: children }));
   const metrics = SEGMENTED_SIZES[size];
   const { removeItem } = travel;
   useEffect(() => () => removeItem(value), [removeItem, value]);
-  const ink = over === value ? theme.color.text : theme.color.textMuted;
+  // Only primary ink reads on glass.
+  const ink = over === value || glass ? theme.color.text : theme.color.textMuted;
   const content = useMemo(() => ({ color: ink, iconSize: metrics.icon, text: theme.type(metrics.text, "medium") }), [ink, metrics, theme]);
   const guarded = travel.onItemPress(value);
   return (
@@ -83,7 +87,7 @@ export function SegmentedRadioItem({ children, onLayout, ...props }: SegmentedRa
       {...pressable}
       onPress={(event) => { props.onPress?.(event); if (!event?.defaultPrevented) guarded(); }}
       onLayout={composeHandlers(onLayout, travel.onItemLayout(value, Boolean(pressable.disabled)))}
-      radius={Math.max(0, segmentedRadius(theme, size) - SEGMENT_INSET)}
+      radius={Math.max(0, segmentedRadius(theme, size, glass && !vertical) - SEGMENT_INSET)}
       ringInset
       style={[
         styles.item,

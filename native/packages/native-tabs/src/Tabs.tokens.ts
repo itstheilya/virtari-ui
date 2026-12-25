@@ -1,5 +1,5 @@
 import type { ControlSize, TextSize, Theme } from "@virtari-packages/native-core";
-import type { TravelBox } from "@virtari-packages/native-primitives";
+import { glassPill, type TravelBox } from "@virtari-packages/native-primitives";
 
 export type TabsVariant = "underline" | "line" | "pills" | "segmented" | "boxed" | "bordered" | "solid" | "soft" | "ghost";
 export type TabsSize = ControlSize;
@@ -40,6 +40,8 @@ export interface TabsPaint {
   triggerBorder: string | null;
   ink: string;
   inkActive: string;
+  /** The selected label while its indicator is a clear lens: what was ink on a solid fill would be lost on glass. */
+  inkRaised: string;
   shape: IndicatorShape;
   /** Which side an `edge` or the open side of a `box` is on. */
   side: "after" | "before";
@@ -50,11 +52,12 @@ export interface TabsPaint {
   ruleColor: string;
 }
 
-export function tabsPaint(theme: Theme, variant: TabsVariant, vertical: boolean): TabsPaint {
+/** `glass`: the track is drawn as glass (`useControlGlass()`). Only the segmented track is filled, so only it changes. */
+export function tabsPaint(theme: Theme, variant: TabsVariant, vertical: boolean, glass = false): TabsPaint {
   const { color, radius, space } = theme;
   const base: TabsPaint = {
     gap: space[1], inset: 0, trackFill: "transparent", trackRadius: 0, rule: null,
-    triggerRadius: radius.tabsTrigger, triggerBorder: null, ink: color.textMuted, inkActive: color.text,
+    triggerRadius: radius.tabsTrigger, triggerBorder: null, ink: color.textMuted, inkActive: color.text, inkRaised: color.text,
     shape: "fill", side: "after", indicatorFill: color.primarySolid, indicatorBorder: null,
     indicatorRadius: radius.tabsTrigger, indicatorShadow: null, ruleColor: color.borderMuted,
   };
@@ -67,8 +70,15 @@ export function tabsPaint(theme: Theme, variant: TabsVariant, vertical: boolean)
       return { ...base, triggerRadius: radius.badge, indicatorRadius: radius.badge, inkActive: color.onPrimary };
     case "segmented": {
       // A column of short rows would curve under its first and last label as a capsule.
-      const track = vertical ? radius.control : radius.segmented;
+      // A track of glass is a capsule, and its selection a soft darker pill. Only primary ink reads on it.
+      const track = vertical ? radius.control : glass ? radius.full : radius.segmented;
       const tile = Math.max(0, track - space[1]);
+      if (glass) {
+        return {
+          ...base, gap: 0, inset: space[1], trackRadius: track, triggerRadius: tile, ink: color.text,
+          indicatorFill: glassPill(theme), indicatorRadius: tile,
+        };
+      }
       return {
         ...base, gap: 0, inset: space[1], trackFill: color.bgMuted, trackRadius: track, triggerRadius: tile,
         // On a dark track the tile is the lighter of the two, as a raised thing is.
@@ -87,7 +97,7 @@ export function tabsPaint(theme: Theme, variant: TabsVariant, vertical: boolean)
     case "solid":
       return { ...base, inkActive: color.onPrimary };
     case "soft":
-      return { ...base, indicatorFill: color.primaryBg, inkActive: color.primaryText };
+      return { ...base, indicatorFill: color.primaryBg, inkActive: color.primaryText, inkRaised: color.primaryText };
     case "ghost":
       return { ...base, indicatorFill: color.bgMuted };
   }

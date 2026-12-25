@@ -1,9 +1,9 @@
 import { Children, cloneElement, createContext, isValidElement, useCallback, useContext, useMemo, useRef, useState, type ReactElement, type ReactNode, type Ref } from "react";
 import { View, type StyleProp, type ViewProps, type ViewStyle } from "react-native";
 import Animated from "react-native-reanimated";
-import { ContentStyleContext, useFieldControl, useTheme } from "@virtari-packages/native-core";
+import { ContentStyleContext, ControlGlass, useFieldControl, useTheme } from "@virtari-packages/native-core";
 import { useFailedCheckShake } from "@virtari-packages/native-fieldset";
-import { Pressable, fieldFrameStyle } from "@virtari-packages/native-primitives";
+import { Pressable, fieldFrameStyle, useFieldGlass } from "@virtari-packages/native-primitives";
 import type { ViewRef } from "@virtari-packages/native-utils";
 import { INPUT_SIZES, inputFontSize, type InputSize } from "./Input.tokens";
 
@@ -56,6 +56,9 @@ export function InputShell({ size, multiline = false, style, frameStyle, childre
     text: { ...theme.type(inputFontSize(theme, shown.size)) },
   }), [theme, shown.disabled, shown.size, metrics]);
   const shake = useFailedCheckShake(shown.invalid, synced !== null);
+  const glass = useFieldGlass(shown.disabled);
+  // A field of several lines has its own corner, so a mode with capsule fields keeps it a box.
+  const radius = multiline ? theme.radius.textarea : theme.radius.input;
 
   // An icon with no side takes the edge it was written on.
   const parts = Children.toArray(children);
@@ -79,10 +82,11 @@ export function InputShell({ size, multiline = false, style, frameStyle, childre
         <View
           style={[
             { minHeight: theme.size[shown.size], flexDirection: "row", alignItems: multiline ? "flex-start" : "stretch", overflow: "hidden" },
-            fieldFrameStyle(theme, { focused, disabled: shown.disabled, readOnly: shown.readOnly, status: shown.invalid ? "error" : undefined }),
+            fieldFrameStyle(theme, { focused, disabled: shown.disabled, readOnly: shown.readOnly, status: shown.invalid ? "error" : undefined, radius, glass }),
             frameStyle,
           ]}
         >
+          {glass ? <ControlGlass radius={multiline ? radius : Math.min(radius, theme.size[shown.size] / 2)} /> : null}
           <ShellContext.Provider value={shell}>
             <ContentStyleContext.Provider value={content}>{placed}</ContentStyleContext.Provider>
           </ShellContext.Provider>

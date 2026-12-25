@@ -46,3 +46,15 @@ export function buttonPaint(theme: Theme, name: ButtonColor, variant: ButtonVari
     case "link": return { background: "transparent", border: "transparent", ink: pressed ? withAlpha(p.text, 0.7) : p.text };
   }
 }
+
+/** How strongly a soft button's color is laid into its glass. */
+export const SOFT_DYE = 0.35;
+
+/**
+ * What a button is in liquid glass. Outline and soft are clear glass with the text color for a label,
+ * and soft lays its color in. Null for solid, which keeps its color whole, and for ghost and link, which have no body.
+ */
+export function buttonGlass(theme: Theme, name: ButtonColor, variant: ButtonVariant): { ink: string; dye?: string } | null {
+  if (variant !== "outline" && variant !== "soft") return null;
+  return { ink: theme.color.text, dye: variant === "soft" ? withAlpha(palette(theme, name).solid, SOFT_DYE) : undefined };
+}

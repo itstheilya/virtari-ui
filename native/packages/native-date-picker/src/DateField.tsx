@@ -1,9 +1,10 @@
 import { useMemo, useRef, useState, type ReactNode, type Ref } from "react";
 import { StyleSheet, View, type StyleProp, type ViewStyle } from "react-native";
 import { GregorianCalendar } from "@internationalized/date";
-import { readableText, useFieldControl, useTheme } from "@virtari-packages/native-core";
+import { ControlGlass, readableText, useFieldControl, useTheme } from "@virtari-packages/native-core";
+import { useFieldGlass } from "@virtari-packages/native-primitives";
 import { useControllableState, type ViewRef } from "@virtari-packages/native-utils";
-import { FIELD_SIZES, dateFieldFrame, type DatePickerAppearance, type DatePickerSize } from "./DatePicker.tokens";
+import { FIELD_SIZES, dateFieldFrame, dateFieldGlass, type DatePickerAppearance, type DatePickerSize } from "./DatePicker.tokens";
 import { FieldShell, SegmentedInput } from "./Segments";
 import { dayOf, hasTime, type CalendarSystem, type DateValue, type Granularity } from "./date-utils";
 import { LocaleView, hourCycleOf, useDateLocale } from "./i18n";
@@ -61,6 +62,7 @@ export function DateField({
   const cycle = hourCycle ?? hourCycleOf(at.locale);
   const outOfRange = !!current && ((!!minValue && dayOf(current, GREGORIAN).compare(dayOf(minValue, GREGORIAN)) < 0) || (!!maxValue && dayOf(current, GREGORIAN).compare(dayOf(maxValue, GREGORIAN)) > 0));
   const field = useFieldControl({ accessibilityLabel, invalid: invalid ?? isInvalid ?? (outOfRange || undefined), required: isRequired, disabled: isDisabled, readOnly: isReadOnly });
+  const glass = dateFieldGlass(useFieldGlass(field.disabled), appearance);
 
   const parts = current ? partsOfDate(current, at.calendar) : draft;
   const tokens = useMemo(() => fieldTokens(at.locale, at.calendar, granularity, cycle), [at, granularity, cycle]);
@@ -74,9 +76,10 @@ export function DateField({
           style={[
             styles.frame,
             { minHeight: theme.size[size], paddingHorizontal: theme.spacing.controlPaddingInline },
-            dateFieldFrame(theme, appearance, { focused, disabled: field.disabled, readOnly: field.readOnly, status: field.invalid ? "error" : undefined, radius: theme.radius.dateField }),
+            dateFieldFrame(theme, appearance, { focused, disabled: field.disabled, readOnly: field.readOnly, status: field.invalid ? "error" : undefined, radius: theme.radius.dateField, glass }),
           ]}
         >
+          {glass ? <ControlGlass radius={Math.min(theme.radius.dateField, theme.size[size] / 2)} /> : null}
           <SegmentedInput
             segments={segments}
             labels={labels}

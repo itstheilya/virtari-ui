@@ -1,12 +1,12 @@
 import type { ReactNode, Ref } from "react";
 import { StyleSheet, View, type StyleProp, type ViewStyle } from "react-native";
 import IconCalendar from "@tabler/icons-react-native/IconCalendar";
-import { BaseText, useTheme } from "@virtari-packages/native-core";
+import { BaseText, ControlGlass, useTheme } from "@virtari-packages/native-core";
 import { Button } from "@virtari-packages/native-button";
 import { Icon } from "@virtari-packages/native-icons";
-import { Pressable } from "@virtari-packages/native-primitives";
+import { Pressable, useFieldGlass } from "@virtari-packages/native-primitives";
 import type { ViewRef } from "@virtari-packages/native-utils";
-import { FIELD_SIZES, dateFieldFrame, type DatePickerAppearance, type DatePickerSize } from "./DatePicker.tokens";
+import { FIELD_SIZES, dateFieldFrame, dateFieldGlass, type DatePickerAppearance, type DatePickerSize } from "./DatePicker.tokens";
 
 export interface PickerTriggerProps {
   name?: string;
@@ -28,6 +28,7 @@ export interface PickerTriggerProps {
 /** The field a picker shows on the page. It is one button: the date is chosen in the sheet, not typed here. */
 export function PickerTrigger({ name, hint, spoken, open, disabled, readOnly, invalid, size, appearance, onPress, style, children, ref }: PickerTriggerProps) {
   const theme = useTheme();
+  const glass = dateFieldGlass(useFieldGlass(disabled), appearance);
   return (
     <Pressable
       ref={ref}
@@ -39,12 +40,13 @@ export function PickerTrigger({ name, hint, spoken, open, disabled, readOnly, in
       disabled={disabled || readOnly}
       scale="wide"
       radius={theme.radius.dateField}
+      under={glass ? <ControlGlass radius={Math.min(theme.radius.dateField, theme.size[size] / 2)} /> : null}
       ring={invalid ? theme.color.ringError : undefined}
       onPress={onPress}
       style={(state) => [
         styles.trigger,
         { minHeight: theme.size[size], paddingHorizontal: theme.spacing.controlPaddingInline, paddingVertical: theme.space[1], gap: theme.spacing.gapIcon },
-        dateFieldFrame(theme, appearance, { focused: open, hovered: state.hovered || state.pressed, disabled, readOnly, status: invalid ? "error" : undefined, radius: theme.radius.dateField }),
+        dateFieldFrame(theme, appearance, { focused: open, hovered: state.hovered || state.pressed, disabled, readOnly, status: invalid ? "error" : undefined, radius: theme.radius.dateField, glass }),
         style,
       ]}
     >

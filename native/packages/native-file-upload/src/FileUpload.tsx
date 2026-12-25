@@ -4,10 +4,10 @@ import { getDocumentAsync } from "expo-document-picker";
 import IconAlertCircle from "@tabler/icons-react-native/IconAlertCircle";
 import IconUpload from "@tabler/icons-react-native/IconUpload";
 import IconX from "@tabler/icons-react-native/IconX";
-import { BaseText, useFieldControl, useTheme, type FieldControlProps } from "@virtari-packages/native-core";
+import { BaseText, ControlGlass, useFieldControl, useTheme, type FieldControlProps } from "@virtari-packages/native-core";
 import { Button, type ButtonProps } from "@virtari-packages/native-button";
 import { Icon } from "@virtari-packages/native-icons";
-import { Pressable, Slot, fieldFrameStyle } from "@virtari-packages/native-primitives";
+import { Pressable, Slot, fieldFrameStyle, useFieldGlass } from "@virtari-packages/native-primitives";
 import { composeHandlers, useControllableState, useEvent, type ViewRef } from "@virtari-packages/native-utils";
 import { FileUploadColumnsContext, FileUploadContext, useFileUploadContext } from "./context";
 import { FileUploadItem } from "./FileUploadItem";
@@ -207,6 +207,7 @@ export function FileUploadInput(props: FileUploadInputProps) {
   const { files, labels, open } = upload;
   const status = files.length === 0 ? labels.empty : files.length === 1 ? files[0]!.name : labels.selected(files.length);
   const radius = theme.radius.input;
+  const glass = useFieldGlass(disabled);
   return (
     <FileUploadContext.Provider value={upload}>
       <View ref={props.ref} style={[{ gap: theme.space[2] }, props.style]}>
@@ -220,14 +221,15 @@ export function FileUploadInput(props: FileUploadInputProps) {
           onPress={open}
           scale="wide"
           radius={radius}
+          under={glass ? <ControlGlass radius={Math.min(radius, theme.size.md / 2)} /> : null}
           style={({ pressed, hovered }) => [
             { minHeight: theme.size.md, flexDirection: "row", alignItems: "stretch", overflow: "hidden" },
-            fieldFrameStyle(theme, { disabled, hovered: pressed || hovered, status: invalid || upload.rejections.length ? "error" : undefined, radius }),
+            fieldFrameStyle(theme, { disabled, hovered: pressed || hovered, status: invalid || upload.rejections.length ? "error" : undefined, radius, glass }),
           ]}
         >
           {({ pressed, hovered }) => (
             <>
-              <View style={{ justifyContent: "center", paddingHorizontal: theme.space[3], backgroundColor: pressed || hovered ? theme.palette.neutral[5] : theme.palette.neutral[4] }}>
+              <View style={{ justifyContent: "center", paddingHorizontal: theme.space[3], backgroundColor: glass ? (pressed || hovered ? theme.palette.neutral.a5 : theme.palette.neutral.a4) : pressed || hovered ? theme.palette.neutral[5] : theme.palette.neutral[4] }}>
                 <BaseText style={[theme.type("sm", "medium"), { color: disabled ? theme.color.textDisabled : theme.color.text }]}>{labels.browse}</BaseText>
               </View>
               <View style={{ flex: 1, justifyContent: "center", paddingHorizontal: theme.space[3], paddingVertical: theme.space[1] }}>

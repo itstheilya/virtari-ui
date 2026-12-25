@@ -104,7 +104,7 @@ export function PhoneInput({
 }
 
 /* A phone number reads left to right in every language. It still starts next to the country. */
-const platformInput = (Platform.OS === "web" ? { outlineStyle: "none" } : { direction: "ltr" }) as unknown as TextStyle;
+const platformInput = (Platform.OS === "web" ? { outlineStyle: "none", position: "relative" } : { direction: "ltr" }) as unknown as TextStyle;
 const styles = StyleSheet.create({
   frame: { paddingHorizontal: 0, gap: 0, alignItems: "stretch" },
   input: { flex: 1, minWidth: 0, paddingVertical: 0, writingDirection: "ltr", fontVariant: ["tabular-nums"] },
