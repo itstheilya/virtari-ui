@@ -690,6 +690,9 @@
   background-color: var(--vds-color-primary-solid);
   color: var(--vds-color-on-primary);
 }
+[data-surface-style="liquid-glass"] .vds-nav:not([data-variant="underline"]) .vds-nav__link[aria-current="page"] :is(.vds-nav__kbd, .vds-kbd, .vds-badge, .vds-badge-label) {
+  color: inherit;
+}
 [data-surface-style="liquid-glass"] .vds-pagination {
   --vds-pagination-button-bg-active: var(--vds-color-primary-solid);
   --vds-pagination-button-color-active: var(--vds-color-on-primary);

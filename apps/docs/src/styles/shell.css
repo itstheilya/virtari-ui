@@ -133,6 +133,7 @@ html, body { margin: 0; background: var(--vds-canvas-bg, var(--vds-color-bg)); }
 .docs-section-title.vds-heading, .docs-section-title { margin: 0; font-family: var(--site-display); font-weight: var(--vds-font-weight-semibold); font-size: var(--site-heading); line-height: var(--site-heading-leading); letter-spacing: var(--site-tracking-heading); scroll-margin-block-start: 88px; }
 .docs-section-title:focus { outline: none; }
 .docs-section-description { margin: 0; max-inline-size: var(--site-measure); line-height: var(--site-leading); }
+.docs-section-description + .vds-data-table { margin-block-start: var(--vds-space-4); }
 
 .preview { min-inline-size: 0; border: 1px solid var(--vds-color-border-muted); border-radius: var(--vds-radius-card); overflow: clip; background: var(--vds-canvas-bg); }
 .preview-body { display: grid; gap: var(--site-gap-block); padding: clamp(var(--vds-space-5), 4vw, var(--vds-space-10)); min-inline-size: 0; overflow-x: auto; }
