@@ -75,6 +75,7 @@ Repository-generated reference for the current Virtari packages. Read individual
 - [@virtari-packages/react-tag-input](/ai/skills/virtari-react-tag-input/SKILL.md): Controlled tag-list entry with chips, delimiters and repeated form values.
 - [@virtari-packages/react-text](/ai/skills/virtari-react-text/SKILL.md): Apply shared typography while keeping text element semantics and heading levels separate from visual size.
 - [@virtari-packages/react-textarea](/ai/skills/virtari-react-textarea/SKILL.md): Native multiline text input and a labeled field wrapper with linked metadata.
+- [@virtari-packages/react-theme-switch](/ai/skills/virtari-react-theme-switch/SKILL.md): Eight animated light and dark switches, and page transitions that bring the new theme in behind a wave.
 - [@virtari-packages/react-timeline](/ai/skills/virtari-react-timeline/SKILL.md): Compose ordered event histories with indicators, connectors, status tones, timestamps and optional content cards.
 - [@virtari-packages/react-toast](/ai/skills/virtari-react-toast/SKILL.md): Shared-store notifications with one Toaster renderer, action helpers, promise states and low-level toast primitives.
 - [@virtari-packages/react-toggle](/ai/skills/virtari-react-toggle/SKILL.md): A persistent pressed-state action button.
@@ -151,6 +152,8 @@ Repository-generated reference for the current Virtari packages. Read individual
 - [@virtari-packages/native-tag-input](/ai/skills/virtari-native-tag-input/SKILL.md): Text field that turns words into removable tags, with paste, validation and spoken feedback.
 - [@virtari-packages/native-text](/ai/skills/virtari-native-text/SKILL.md): Text and Heading with the Virtari type scale, tones and direction-aware alignment.
 - [@virtari-packages/native-textarea](/ai/skills/virtari-native-textarea/SKILL.md): Multi-line text field that grows with its text between minRows and maxRows.
+- [@virtari-packages/native-theme-switch](/ai/skills/virtari-native-theme-switch/SKILL.md): Eight animated switches between the light and the dark theme, with the same drawings as on the web.
+- [@virtari-packages/native-theme-transition](/ai/skills/virtari-native-theme-transition/SKILL.md): Changes the theme of the whole app behind a wave, dripping paint, a ripple, a circle or blinds, or through water that bends the screen, drawn with Skia.
 - [@virtari-packages/native-timeline](/ai/skills/virtari-native-timeline/SKILL.md): Events in order along a line, vertical or horizontal, with status marks, cards, badges and times.
 - [@virtari-packages/native-toast](/ai/skills/virtari-native-toast/SKILL.md): Short messages above the app that can be swiped away, stacked, updated by a promise and answered with an action.
 - [@virtari-packages/native-toggle](/ai/skills/virtari-native-toggle/SKILL.md): A button that stays pressed, such as Bold or Favorite.

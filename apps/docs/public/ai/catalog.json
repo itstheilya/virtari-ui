@@ -5615,6 +5615,13 @@
         "switch/2",
         "switch/3",
         "switch/4",
+        "theme-switch/1",
+        "theme-switch/2",
+        "theme-switch/3",
+        "theme-switch/4",
+        "theme-switch/5",
+        "theme-switch/6",
+        "theme-switch/7",
         "toast/1",
         "toast/2",
         "toast/3",
@@ -5896,6 +5903,13 @@
         "introduction/5",
         "introduction/6",
         "introduction/7",
+        "theme-switch/1",
+        "theme-switch/2",
+        "theme-switch/3",
+        "theme-switch/4",
+        "theme-switch/5",
+        "theme-switch/6",
+        "theme-switch/7",
         "tokens-reference/1",
         "tokens-reference/2",
         "utilities/1",
@@ -7555,6 +7569,13 @@
         "text/5",
         "text/6",
         "text/7",
+        "theme-switch/1",
+        "theme-switch/2",
+        "theme-switch/3",
+        "theme-switch/4",
+        "theme-switch/5",
+        "theme-switch/6",
+        "theme-switch/7",
         "timeline/1",
         "timeline/2",
         "timeline/3",
@@ -16195,6 +16216,13 @@
         "table/13",
         "table/14",
         "table/15",
+        "theme-switch/1",
+        "theme-switch/2",
+        "theme-switch/3",
+        "theme-switch/4",
+        "theme-switch/5",
+        "theme-switch/6",
+        "theme-switch/7",
         "tokens-reference/1",
         "tokens-reference/2",
         "utilities/1",
@@ -17671,7 +17699,14 @@
         "segmented-control/4",
         "segmented-control/5",
         "segmented-control/6",
-        "segmented-control/7"
+        "segmented-control/7",
+        "theme-switch/1",
+        "theme-switch/2",
+        "theme-switch/3",
+        "theme-switch/4",
+        "theme-switch/5",
+        "theme-switch/6",
+        "theme-switch/7"
       ],
       "guidance": [
         "Use SegmentedControl with SegmentedControlItem value children for a single mutually exclusive setting or filter. It is a radiogroup, not a tablist, and does not manage tabpanels.",
@@ -19852,7 +19887,14 @@
         "text/4",
         "text/5",
         "text/6",
-        "text/7"
+        "text/7",
+        "theme-switch/1",
+        "theme-switch/2",
+        "theme-switch/3",
+        "theme-switch/4",
+        "theme-switch/5",
+        "theme-switch/6",
+        "theme-switch/7"
       ],
       "guidance": [
         "Text defaults to a p at size 3 and supports as=p/span/div/label/strong/em or asChild. Heading defaults to h2; set level for semantic hierarchy and size independently for visual hierarchy.",
@@ -20002,6 +20044,149 @@
         "tokens"
       ],
       "skill": "ai/skills/virtari-react-textarea/SKILL.md"
+    },
+    {
+      "id": "react-theme-switch",
+      "name": "@virtari-packages/react-theme-switch",
+      "version": "0.1.0",
+      "platform": "react",
+      "category": "forms",
+      "description": "Eight animated light and dark switches, and page transitions that bring the new theme in behind a wave.",
+      "exports": {
+        ".": {
+          "import": {
+            "types": "./dist/index.d.ts",
+            "default": "./dist/index.js"
+          },
+          "require": {
+            "types": "./dist/index.d.cts",
+            "default": "./dist/index.cjs"
+          }
+        },
+        "./styles": "./dist/ThemeSwitch.css"
+      },
+      "publicSymbols": [
+        {
+          "name": "ThemeSwitch",
+          "kind": "export",
+          "entrypoint": "@virtari-packages/react-theme-switch",
+          "sourceId": "packages/react-theme-switch/src/index.ts"
+        },
+        {
+          "name": "ThemeSwitchLook",
+          "kind": "type",
+          "entrypoint": "@virtari-packages/react-theme-switch",
+          "sourceId": "packages/react-theme-switch/src/index.ts"
+        },
+        {
+          "name": "ThemeSwitchProps",
+          "kind": "type",
+          "entrypoint": "@virtari-packages/react-theme-switch",
+          "sourceId": "packages/react-theme-switch/src/index.ts"
+        },
+        {
+          "name": "ThemeSwitchSize",
+          "kind": "type",
+          "entrypoint": "@virtari-packages/react-theme-switch",
+          "sourceId": "packages/react-theme-switch/src/index.ts"
+        },
+        {
+          "name": "startThemeTransition",
+          "kind": "export",
+          "entrypoint": "@virtari-packages/react-theme-switch",
+          "sourceId": "packages/react-theme-switch/src/index.ts"
+        },
+        {
+          "name": "ThemeTransitionEffect",
+          "kind": "type",
+          "entrypoint": "@virtari-packages/react-theme-switch",
+          "sourceId": "packages/react-theme-switch/src/index.ts"
+        },
+        {
+          "name": "ThemeTransitionOptions",
+          "kind": "type",
+          "entrypoint": "@virtari-packages/react-theme-switch",
+          "sourceId": "packages/react-theme-switch/src/index.ts"
+        },
+        {
+          "name": "ThemeTransitionSide",
+          "kind": "type",
+          "entrypoint": "@virtari-packages/react-theme-switch",
+          "sourceId": "packages/react-theme-switch/src/index.ts"
+        },
+        {
+          "name": "themeScript",
+          "kind": "export",
+          "entrypoint": "@virtari-packages/react-theme-switch",
+          "sourceId": "packages/react-theme-switch/src/index.ts"
+        },
+        {
+          "name": "useTheme",
+          "kind": "export",
+          "entrypoint": "@virtari-packages/react-theme-switch",
+          "sourceId": "packages/react-theme-switch/src/index.ts"
+        },
+        {
+          "name": "ThemeOptions",
+          "kind": "type",
+          "entrypoint": "@virtari-packages/react-theme-switch",
+          "sourceId": "packages/react-theme-switch/src/index.ts"
+        },
+        {
+          "name": "ThemePreference",
+          "kind": "type",
+          "entrypoint": "@virtari-packages/react-theme-switch",
+          "sourceId": "packages/react-theme-switch/src/index.ts"
+        },
+        {
+          "name": "VirtariTheme",
+          "kind": "type",
+          "entrypoint": "@virtari-packages/react-theme-switch",
+          "sourceId": "packages/react-theme-switch/src/index.ts"
+        }
+      ],
+      "externalReexports": [],
+      "sourceIds": [
+        "packages/react-theme-switch/src/geometry.ts",
+        "packages/react-theme-switch/src/index.ts",
+        "packages/react-theme-switch/src/looks.tsx",
+        "packages/react-theme-switch/src/refraction.ts",
+        "packages/react-theme-switch/src/ThemeSwitch.css",
+        "packages/react-theme-switch/src/ThemeSwitch.tsx",
+        "packages/react-theme-switch/src/themeTransition.ts",
+        "packages/react-theme-switch/src/useTheme.ts",
+        "packages/react-theme-switch/package.json"
+      ],
+      "exampleIds": [
+        "theme-switch/1",
+        "theme-switch/2",
+        "theme-switch/3",
+        "theme-switch/4",
+        "theme-switch/5",
+        "theme-switch/6",
+        "theme-switch/7"
+      ],
+      "guidance": [
+        "Control ThemeSwitch with checked and onCheckedChange. checked means dark. useTheme supplies both: const { dark, setPreference } = useTheme(); <ThemeSwitch checked={dark} onCheckedChange={(next) => setPreference(next ? \"dark\" : \"light\")} />.",
+        "Pick a look: sky, pill and dial are tracks; morph, eclipse, horizon, bulb and coin are icon buttons for a header. Sizes are sm, md and lg.",
+        "effect sets how the page changes. wave and drip cross it from one side, blinds opens slats, ripple and circle grow from the switch, fade blends, none changes in one step. water and droplet bend the page along the edge like light through water, with colored fringes: water crosses from one side and droplet spreads from the switch. transition takes from, origin, duration and crest, the ribbon of color ahead of wave, drip and ripple.",
+        "startThemeTransition(update, options) runs the same transition from any control, such as a SegmentedControl with light, system and dark.",
+        "useTheme saves the choice in localStorage, follows the system until there is one, keeps other tabs in step and sets data-theme on the root element. Put themeScript() inline in the document head so the saved theme is there before the first paint.",
+        "wave and drip only move layers, so they stay smooth while the main thread is busy. Prefer them on heavy pages."
+      ],
+      "pitfalls": [
+        "Set the theme inside onCheckedChange or the update callback, synchronously. A theme set later, for example after a request, is not part of the transition.",
+        "Do not add a color transition to the whole page. The package turns component color transitions off for the moment of the change.",
+        "aria-label defaults to \"Dark mode\". Translate it, and keep it the same in both states.",
+        "water and droplet bend the page only in Chromium browsers. Elsewhere water is wave and droplet is ripple. droplet is placed by script on every frame and filters the whole viewport, so prefer water on heavy pages and on phones.",
+        "Without view transitions, with reduced motion or with data-vds-no-micro on the root element, the theme changes in one step. Elements with their own view-transition-name lose it while a theme transition runs."
+      ],
+      "related": [
+        "react-switch",
+        "react-segmented-control",
+        "tokens"
+      ],
+      "skill": "ai/skills/virtari-react-theme-switch/SKILL.md"
     },
     {
       "id": "react-timeline",
@@ -25779,6 +25964,9 @@
         "native-textarea/3",
         "native-textarea/4",
         "native-textarea/5",
+        "native-theme-switch/1",
+        "native-theme-switch/2",
+        "native-theme-switch/3",
         "native-tooltip/1",
         "native-tooltip/2",
         "native-tooltip/3",
@@ -34362,6 +34550,9 @@
         "native-tabs/6",
         "native-tabs/7",
         "native-tabs/8",
+        "native-theme-switch/1",
+        "native-theme-switch/2",
+        "native-theme-switch/3",
         "native-toast/1",
         "native-toast/2",
         "native-toast/3",
@@ -34471,6 +34662,166 @@
         "native-form"
       ],
       "skill": "ai/skills/virtari-native-textarea/SKILL.md"
+    },
+    {
+      "id": "native-theme-switch",
+      "name": "@virtari-packages/native-theme-switch",
+      "version": "0.1.0",
+      "platform": "react-native",
+      "category": "forms",
+      "description": "Eight animated switches between the light and the dark theme, with the same drawings as on the web.",
+      "exports": {
+        ".": "./src/index.ts",
+        "./package.json": "./package.json"
+      },
+      "publicSymbols": [
+        {
+          "name": "ThemeSwitch",
+          "kind": "export",
+          "entrypoint": "@virtari-packages/native-theme-switch",
+          "sourceId": "native/packages/native-theme-switch/src/index.ts"
+        },
+        {
+          "name": "ThemeSwitchProps",
+          "kind": "type",
+          "entrypoint": "@virtari-packages/native-theme-switch",
+          "sourceId": "native/packages/native-theme-switch/src/index.ts"
+        },
+        {
+          "name": "ThemeSwitchLook",
+          "kind": "type",
+          "entrypoint": "@virtari-packages/native-theme-switch",
+          "sourceId": "native/packages/native-theme-switch/src/index.ts"
+        },
+        {
+          "name": "ThemeSwitchSize",
+          "kind": "type",
+          "entrypoint": "@virtari-packages/native-theme-switch",
+          "sourceId": "native/packages/native-theme-switch/src/index.ts"
+        }
+      ],
+      "externalReexports": [],
+      "sourceIds": [
+        "native/packages/native-theme-switch/src/index.ts",
+        "native/packages/native-theme-switch/src/looks.tsx",
+        "native/packages/native-theme-switch/src/ThemeSwitch.tokens.ts",
+        "native/packages/native-theme-switch/src/ThemeSwitch.tsx",
+        "native/packages/native-theme-switch/package.json"
+      ],
+      "exampleIds": [
+        "native-theme-switch/1",
+        "native-theme-switch/2",
+        "native-theme-switch/3"
+      ],
+      "guidance": [
+        "Control it with checked and onCheckedChange, and pass the result to the theme prop of VirtariProvider. checked means dark.",
+        "Pick a look. sky, pill and dial are tracks. morph, eclipse, horizon, bulb and coin are square icon buttons for a header.",
+        "For a wave or another screen transition, install native-theme-transition and pass its function: const transition = useThemeTransition({ effect: \"wave\" }); <ThemeSwitch transition={transition} checked={dark} onCheckedChange={setDark} />. Without it the theme changes in one step, and Skia is not needed.",
+        "accessibilityLabel defaults to \"Dark mode\". Translate it, and keep it the same in both states.",
+        "Save the choice yourself, for example with AsyncStorage, and offer the system setting next to it with a SegmentedControl."
+      ],
+      "pitfalls": [
+        "It does not change the theme by itself. onCheckedChange has to.",
+        "It cannot be dragged. Use Switch for a setting that should follow the finger."
+      ],
+      "related": [
+        "native-theme-transition",
+        "native-switch",
+        "native-core",
+        "native-segmented-control"
+      ],
+      "skill": "ai/skills/virtari-native-theme-switch/SKILL.md"
+    },
+    {
+      "id": "native-theme-transition",
+      "name": "@virtari-packages/native-theme-transition",
+      "version": "0.1.0",
+      "platform": "react-native",
+      "category": "foundations",
+      "description": "Changes the theme of the whole app behind a wave, dripping paint, a ripple, a circle or blinds, or through water that bends the screen, drawn with Skia.",
+      "exports": {
+        ".": "./src/index.ts",
+        "./package.json": "./package.json"
+      },
+      "publicSymbols": [
+        {
+          "name": "ThemeTransition",
+          "kind": "export",
+          "entrypoint": "@virtari-packages/native-theme-transition",
+          "sourceId": "native/packages/native-theme-transition/src/index.ts"
+        },
+        {
+          "name": "useThemeTransition",
+          "kind": "export",
+          "entrypoint": "@virtari-packages/native-theme-transition",
+          "sourceId": "native/packages/native-theme-transition/src/index.ts"
+        },
+        {
+          "name": "StartThemeTransition",
+          "kind": "type",
+          "entrypoint": "@virtari-packages/native-theme-transition",
+          "sourceId": "native/packages/native-theme-transition/src/index.ts"
+        },
+        {
+          "name": "ThemeTransitionEffect",
+          "kind": "type",
+          "entrypoint": "@virtari-packages/native-theme-transition",
+          "sourceId": "native/packages/native-theme-transition/src/index.ts"
+        },
+        {
+          "name": "ThemeTransitionOptions",
+          "kind": "type",
+          "entrypoint": "@virtari-packages/native-theme-transition",
+          "sourceId": "native/packages/native-theme-transition/src/index.ts"
+        },
+        {
+          "name": "ThemeTransitionProps",
+          "kind": "type",
+          "entrypoint": "@virtari-packages/native-theme-transition",
+          "sourceId": "native/packages/native-theme-transition/src/index.ts"
+        },
+        {
+          "name": "ThemeTransitionSide",
+          "kind": "type",
+          "entrypoint": "@virtari-packages/native-theme-transition",
+          "sourceId": "native/packages/native-theme-transition/src/index.ts"
+        }
+      ],
+      "externalReexports": [],
+      "sourceIds": [
+        "native/packages/native-theme-transition/src/context.ts",
+        "native/packages/native-theme-transition/src/geometry.ts",
+        "native/packages/native-theme-transition/src/index.ts",
+        "native/packages/native-theme-transition/src/refraction.ts",
+        "native/packages/native-theme-transition/src/ThemeTransition.tsx",
+        "native/packages/native-theme-transition/src/ThemeTransition.web.tsx",
+        "native/packages/native-theme-transition/src/types.ts",
+        "native/packages/native-theme-transition/package.json"
+      ],
+      "exampleIds": [
+        "native-theme-switch/1",
+        "native-theme-switch/2",
+        "native-theme-switch/3"
+      ],
+      "guidance": [
+        "Put ThemeTransition around the whole app, outside VirtariProvider, so its picture also holds dialogs and the background.",
+        "Call useThemeTransition inside VirtariProvider. It returns a function that takes the update: start(() => setTheme(\"dark\"), { effect: \"wave\" }). Options given to the hook are the defaults.",
+        "wave, drip and blinds start at one side, set with from: top, bottom, start or end. ripple and circle grow from origin, a ref to a view or a point in the window. ThemeSwitch passes itself as the origin.",
+        "water and droplet are a shader. The old theme is seen through a swell of water from one side, or a ring from origin, that bends it and splits its colors. The new theme behind the water is the live app and is not bent.",
+        "crest is the ribbon of color ahead of wave, drip and ripple. It defaults to the primary color. Pass false to leave it out.",
+        "Reduced motion, from the device or from motion=\"reduced\" on the provider, changes the theme in one step. So does effect=\"none\".",
+        "It needs react-native-skia, react-native-reanimated and react-native-worklets. An app without Skia can use ThemeSwitch alone."
+      ],
+      "pitfalls": [
+        "The app is a still picture for a moment, so a video or a running animation holds until the edge has passed it.",
+        "Content the system draws in a window of its own, such as a native modal, is not in the picture.",
+        "In a browser the theme changes in one step. There, use react-theme-switch."
+      ],
+      "related": [
+        "native-theme-switch",
+        "native-core"
+      ],
+      "skill": "ai/skills/virtari-native-theme-transition/SKILL.md"
     },
     {
       "id": "native-timeline",
@@ -88773,6 +89124,174 @@
       "category": "component",
       "sourceId": "packages/react-textarea/src/Textarea.css",
       "line": 177
+    },
+    {
+      "id": "packages/react-theme-switch/src/ThemeSwitch.css:4:5",
+      "name": "--_day",
+      "value": "var(--vds-theme-switch-day, oklch(0.72 0.12 238))",
+      "selector": ".vds-theme-switch",
+      "conditions": [
+        "@layer design-system.components"
+      ],
+      "category": "component",
+      "sourceId": "packages/react-theme-switch/src/ThemeSwitch.css",
+      "line": 4
+    },
+    {
+      "id": "packages/react-theme-switch/src/ThemeSwitch.css:5:5",
+      "name": "--_night",
+      "value": "var(--vds-theme-switch-night, oklch(0.27 0.055 274))",
+      "selector": ".vds-theme-switch",
+      "conditions": [
+        "@layer design-system.components"
+      ],
+      "category": "component",
+      "sourceId": "packages/react-theme-switch/src/ThemeSwitch.css",
+      "line": 5
+    },
+    {
+      "id": "packages/react-theme-switch/src/ThemeSwitch.css:6:5",
+      "name": "--_sun",
+      "value": "var(--vds-theme-switch-sun, oklch(0.84 0.16 84))",
+      "selector": ".vds-theme-switch",
+      "conditions": [
+        "@layer design-system.components"
+      ],
+      "category": "component",
+      "sourceId": "packages/react-theme-switch/src/ThemeSwitch.css",
+      "line": 6
+    },
+    {
+      "id": "packages/react-theme-switch/src/ThemeSwitch.css:7:5",
+      "name": "--_moon",
+      "value": "var(--vds-theme-switch-moon, oklch(0.89 0.012 262))",
+      "selector": ".vds-theme-switch",
+      "conditions": [
+        "@layer design-system.components"
+      ],
+      "category": "component",
+      "sourceId": "packages/react-theme-switch/src/ThemeSwitch.css",
+      "line": 7
+    },
+    {
+      "id": "packages/react-theme-switch/src/ThemeSwitch.css:8:5",
+      "name": "--_crater",
+      "value": "oklch(from var(--_moon) calc(l - 0.12) c h)",
+      "selector": ".vds-theme-switch",
+      "conditions": [
+        "@layer design-system.components"
+      ],
+      "category": "component",
+      "sourceId": "packages/react-theme-switch/src/ThemeSwitch.css",
+      "line": 8
+    },
+    {
+      "id": "packages/react-theme-switch/src/ThemeSwitch.css:9:5",
+      "name": "--_cloud",
+      "value": "oklch(0.985 0.005 238)",
+      "selector": ".vds-theme-switch",
+      "conditions": [
+        "@layer design-system.components"
+      ],
+      "category": "component",
+      "sourceId": "packages/react-theme-switch/src/ThemeSwitch.css",
+      "line": 9
+    },
+    {
+      "id": "packages/react-theme-switch/src/ThemeSwitch.css:10:5",
+      "name": "--_star",
+      "value": "oklch(0.97 0.02 90)",
+      "selector": ".vds-theme-switch",
+      "conditions": [
+        "@layer design-system.components"
+      ],
+      "category": "component",
+      "sourceId": "packages/react-theme-switch/src/ThemeSwitch.css",
+      "line": 10
+    },
+    {
+      "id": "packages/react-theme-switch/src/ThemeSwitch.css:11:5",
+      "name": "--_glow",
+      "value": "oklch(1 0 0)",
+      "selector": ".vds-theme-switch",
+      "conditions": [
+        "@layer design-system.components"
+      ],
+      "category": "component",
+      "sourceId": "packages/react-theme-switch/src/ThemeSwitch.css",
+      "line": 11
+    },
+    {
+      "id": "packages/react-theme-switch/src/ThemeSwitch.css:13:5",
+      "name": "--_size",
+      "value": "var(--vds-size-md)",
+      "selector": ".vds-theme-switch",
+      "conditions": [
+        "@layer design-system.components"
+      ],
+      "category": "component",
+      "sourceId": "packages/react-theme-switch/src/ThemeSwitch.css",
+      "line": 13
+    },
+    {
+      "id": "packages/react-theme-switch/src/ThemeSwitch.css:15:5",
+      "name": "--_move",
+      "value": "var(--vds-spring-glide-duration) var(--vds-spring-glide)",
+      "selector": ".vds-theme-switch",
+      "conditions": [
+        "@layer design-system.components"
+      ],
+      "category": "component",
+      "sourceId": "packages/react-theme-switch/src/ThemeSwitch.css",
+      "line": 15
+    },
+    {
+      "id": "packages/react-theme-switch/src/ThemeSwitch.css:16:5",
+      "name": "--_pop",
+      "value": "var(--vds-spring-gel-duration) var(--vds-spring-gel)",
+      "selector": ".vds-theme-switch",
+      "conditions": [
+        "@layer design-system.components"
+      ],
+      "category": "component",
+      "sourceId": "packages/react-theme-switch/src/ThemeSwitch.css",
+      "line": 16
+    },
+    {
+      "id": "packages/react-theme-switch/src/ThemeSwitch.css:17:5",
+      "name": "--_fade",
+      "value": "var(--vds-duration-slow) var(--vds-ease-out)",
+      "selector": ".vds-theme-switch",
+      "conditions": [
+        "@layer design-system.components"
+      ],
+      "category": "component",
+      "sourceId": "packages/react-theme-switch/src/ThemeSwitch.css",
+      "line": 17
+    },
+    {
+      "id": "packages/react-theme-switch/src/ThemeSwitch.css:36:25",
+      "name": "--_size",
+      "value": "var(--vds-size-sm)",
+      "selector": ".vds-theme-switch &[data-size=\"sm\"]",
+      "conditions": [
+        "@layer design-system.components"
+      ],
+      "category": "component",
+      "sourceId": "packages/react-theme-switch/src/ThemeSwitch.css",
+      "line": 36
+    },
+    {
+      "id": "packages/react-theme-switch/src/ThemeSwitch.css:37:25",
+      "name": "--_size",
+      "value": "var(--vds-size-lg)",
+      "selector": ".vds-theme-switch &[data-size=\"lg\"]",
+      "conditions": [
+        "@layer design-system.components"
+      ],
+      "category": "component",
+      "sourceId": "packages/react-theme-switch/src/ThemeSwitch.css",
+      "line": 37
     },
     {
       "id": "packages/react-timeline/src/Timeline.css:19:5",
@@ -190423,6 +190942,230 @@
       ]
     },
     {
+      "id": "theme-switch/1",
+      "title": "Looks",
+      "page": "theme-switch",
+      "packageIds": [
+        "react-button",
+        "react-card",
+        "react-code",
+        "react-layout",
+        "react-segmented-control",
+        "react-text",
+        "react-theme-switch"
+      ],
+      "sourceId": "apps/docs/src/pages/ThemeSwitchPage.tsx",
+      "startLine": 47,
+      "endLine": 58,
+      "code": "<Section title=\"Looks\" description=\"Eight drawings of the same switch. Each one here also shows a page transition.\">\n        <Grid gap=\"md\">\n          {LOOKS.map(({ look, name, effect }) => (\n            <Card key={look}>\n              <Center intrinsic style={{ gap: \"var(--vds-cluster-gap)\" }}>\n                <ThemeSwitch look={look} effect={effect} size=\"lg\" checked={dark} onCheckedChange={setDark} aria-label={`Dark mode, ${name}`} />\n                <Text size=\"2\" tone=\"muted\">{name}</Text>\n              </Center>\n            </Card>\n          ))}\n        </Grid>\n      </Section>",
+      "imports": [
+        "import { useContext, useState } from \"react\";",
+        "import { Button } from \"@virtari-packages/react-button\";",
+        "import { CodeBlock as VirtariCodeBlock } from \"@virtari-packages/react-code\";",
+        "import {\n  ThemeSwitch, startThemeTransition,\n  type ThemeSwitchLook, type ThemeTransitionEffect, type ThemeTransitionSide,\n} from \"@virtari-packages/react-theme-switch\";",
+        "import \"@virtari-packages/react-theme-switch/styles\";",
+        "import { SegmentedControl, SegmentedControlItem } from \"@virtari-packages/react-segmented-control\";",
+        "import \"@virtari-packages/react-segmented-control/styles\";",
+        "import { Center, Grid } from \"@virtari-packages/react-layout\";",
+        "import { Card } from \"@virtari-packages/react-card\";",
+        "import { Text } from \"@virtari-packages/react-text\";",
+        "import { Section, Row } from \"../components\";",
+        "import { SiteThemeContext } from \"../siteTheme\";"
+      ]
+    },
+    {
+      "id": "theme-switch/2",
+      "title": "Page transitions",
+      "page": "theme-switch",
+      "packageIds": [
+        "react-button",
+        "react-card",
+        "react-code",
+        "react-layout",
+        "react-segmented-control",
+        "react-text",
+        "react-theme-switch"
+      ],
+      "sourceId": "apps/docs/src/pages/ThemeSwitchPage.tsx",
+      "startLine": 60,
+      "endLine": 71,
+      "code": "<Section title=\"Page transitions\" description=\"The new theme comes in behind a moving edge. Wave, Drip and Blinds start at one side. Ripple and Circle grow from the control. Water and Droplet bend the page like light through water, in Chromium browsers.\">\n        <Row>\n          <SegmentedControl aria-label=\"Side\" value={from} onValueChange={(value) => setFrom(value as ThemeTransitionSide)}>\n            {SIDES.map((side) => <SegmentedControlItem key={side} value={side}>{side[0].toUpperCase() + side.slice(1)}</SegmentedControlItem>)}\n          </SegmentedControl>\n        </Row>\n        <Row>\n          {EFFECTS.map(({ effect, name }) => (\n            <Button key={effect} variant=\"outline\" onClick={(event) => void startThemeTransition(() => setDark(!dark), { effect, from, origin: event.currentTarget })}>{name}</Button>\n          ))}\n        </Row>\n      </Section>",
+      "imports": [
+        "import { useContext, useState } from \"react\";",
+        "import { Button } from \"@virtari-packages/react-button\";",
+        "import { CodeBlock as VirtariCodeBlock } from \"@virtari-packages/react-code\";",
+        "import {\n  ThemeSwitch, startThemeTransition,\n  type ThemeSwitchLook, type ThemeTransitionEffect, type ThemeTransitionSide,\n} from \"@virtari-packages/react-theme-switch\";",
+        "import \"@virtari-packages/react-theme-switch/styles\";",
+        "import { SegmentedControl, SegmentedControlItem } from \"@virtari-packages/react-segmented-control\";",
+        "import \"@virtari-packages/react-segmented-control/styles\";",
+        "import { Center, Grid } from \"@virtari-packages/react-layout\";",
+        "import { Card } from \"@virtari-packages/react-card\";",
+        "import { Text } from \"@virtari-packages/react-text\";",
+        "import { Section, Row } from \"../components\";",
+        "import { SiteThemeContext } from \"../siteTheme\";"
+      ]
+    },
+    {
+      "id": "theme-switch/3",
+      "title": "Sizes",
+      "page": "theme-switch",
+      "packageIds": [
+        "react-button",
+        "react-card",
+        "react-code",
+        "react-layout",
+        "react-segmented-control",
+        "react-text",
+        "react-theme-switch"
+      ],
+      "sourceId": "apps/docs/src/pages/ThemeSwitchPage.tsx",
+      "startLine": 73,
+      "endLine": 79,
+      "code": "<Section title=\"Sizes\" description=\"sm, md (default), lg.\">\n        {([\"sm\", \"md\", \"lg\"] as const).map((size) => (\n          <Row key={size} style={{ alignItems: \"center\" }}>\n            {LOOKS.map(({ look, name }) => <ThemeSwitch key={look} look={look} size={size} checked={dark} onCheckedChange={setDark} aria-label={`Dark mode, ${name} ${size}`} />)}\n          </Row>\n        ))}\n      </Section>",
+      "imports": [
+        "import { useContext, useState } from \"react\";",
+        "import { Button } from \"@virtari-packages/react-button\";",
+        "import { CodeBlock as VirtariCodeBlock } from \"@virtari-packages/react-code\";",
+        "import {\n  ThemeSwitch, startThemeTransition,\n  type ThemeSwitchLook, type ThemeTransitionEffect, type ThemeTransitionSide,\n} from \"@virtari-packages/react-theme-switch\";",
+        "import \"@virtari-packages/react-theme-switch/styles\";",
+        "import { SegmentedControl, SegmentedControlItem } from \"@virtari-packages/react-segmented-control\";",
+        "import \"@virtari-packages/react-segmented-control/styles\";",
+        "import { Center, Grid } from \"@virtari-packages/react-layout\";",
+        "import { Card } from \"@virtari-packages/react-card\";",
+        "import { Text } from \"@virtari-packages/react-text\";",
+        "import { Section, Row } from \"../components\";",
+        "import { SiteThemeContext } from \"../siteTheme\";"
+      ]
+    },
+    {
+      "id": "theme-switch/4",
+      "title": "Disabled",
+      "page": "theme-switch",
+      "packageIds": [
+        "react-button",
+        "react-card",
+        "react-code",
+        "react-layout",
+        "react-segmented-control",
+        "react-text",
+        "react-theme-switch"
+      ],
+      "sourceId": "apps/docs/src/pages/ThemeSwitchPage.tsx",
+      "startLine": 81,
+      "endLine": 86,
+      "code": "<Section title=\"Disabled\">\n        <Row>\n          <ThemeSwitch look=\"sky\" disabled aria-label=\"Dark mode, disabled\" />\n          <ThemeSwitch look=\"morph\" disabled defaultChecked aria-label=\"Dark mode, disabled and on\" />\n        </Row>\n      </Section>",
+      "imports": [
+        "import { useContext, useState } from \"react\";",
+        "import { Button } from \"@virtari-packages/react-button\";",
+        "import { CodeBlock as VirtariCodeBlock } from \"@virtari-packages/react-code\";",
+        "import {\n  ThemeSwitch, startThemeTransition,\n  type ThemeSwitchLook, type ThemeTransitionEffect, type ThemeTransitionSide,\n} from \"@virtari-packages/react-theme-switch\";",
+        "import \"@virtari-packages/react-theme-switch/styles\";",
+        "import { SegmentedControl, SegmentedControlItem } from \"@virtari-packages/react-segmented-control\";",
+        "import \"@virtari-packages/react-segmented-control/styles\";",
+        "import { Center, Grid } from \"@virtari-packages/react-layout\";",
+        "import { Card } from \"@virtari-packages/react-card\";",
+        "import { Text } from \"@virtari-packages/react-text\";",
+        "import { Section, Row } from \"../components\";",
+        "import { SiteThemeContext } from \"../siteTheme\";"
+      ]
+    },
+    {
+      "id": "theme-switch/5",
+      "title": "Usage",
+      "page": "theme-switch",
+      "packageIds": [
+        "react-button",
+        "react-card",
+        "react-code",
+        "react-layout",
+        "react-segmented-control",
+        "react-text",
+        "react-theme-switch"
+      ],
+      "sourceId": "apps/docs/src/pages/ThemeSwitchPage.tsx",
+      "startLine": 88,
+      "endLine": 100,
+      "code": "<Section title=\"Usage\" description=\"useTheme saves the choice, follows the system until there is one and sets data-theme on the root element.\">\n        <VirtariCodeBlock renderer=\"static\" language=\"tsx\" code={`import { ThemeSwitch, useTheme } from \"@virtari-packages/react-theme-switch\";\nimport \"@virtari-packages/react-theme-switch/styles\";\n\nconst { dark, setPreference } = useTheme();\n\n<ThemeSwitch\n  look=\"sky\"\n  effect=\"wave\"\n  checked={dark}\n  onCheckedChange={(dark) => setPreference(dark ? \"dark\" : \"light\")}\n/>`} />\n      </Section>",
+      "imports": [
+        "import { useContext, useState } from \"react\";",
+        "import { Button } from \"@virtari-packages/react-button\";",
+        "import { CodeBlock as VirtariCodeBlock } from \"@virtari-packages/react-code\";",
+        "import {\n  ThemeSwitch, startThemeTransition,\n  type ThemeSwitchLook, type ThemeTransitionEffect, type ThemeTransitionSide,\n} from \"@virtari-packages/react-theme-switch\";",
+        "import \"@virtari-packages/react-theme-switch/styles\";",
+        "import { SegmentedControl, SegmentedControlItem } from \"@virtari-packages/react-segmented-control\";",
+        "import \"@virtari-packages/react-segmented-control/styles\";",
+        "import { Center, Grid } from \"@virtari-packages/react-layout\";",
+        "import { Card } from \"@virtari-packages/react-card\";",
+        "import { Text } from \"@virtari-packages/react-text\";",
+        "import { Section, Row } from \"../components\";",
+        "import { SiteThemeContext } from \"../siteTheme\";"
+      ]
+    },
+    {
+      "id": "theme-switch/6",
+      "title": "Light, dark or system",
+      "page": "theme-switch",
+      "packageIds": [
+        "react-button",
+        "react-card",
+        "react-code",
+        "react-layout",
+        "react-segmented-control",
+        "react-text",
+        "react-theme-switch"
+      ],
+      "sourceId": "apps/docs/src/pages/ThemeSwitchPage.tsx",
+      "startLine": 102,
+      "endLine": 116,
+      "code": "<Section title=\"Light, dark or system\" description=\"Any control can run a transition. This one offers all three choices.\">\n        <VirtariCodeBlock renderer=\"static\" language=\"tsx\" code={`import { startThemeTransition, useTheme, type ThemePreference } from \"@virtari-packages/react-theme-switch\";\n\nconst { preference, setPreference } = useTheme();\n\n<SegmentedControl\n  aria-label=\"Theme\"\n  value={preference}\n  onValueChange={(next) => startThemeTransition(() => setPreference(next as ThemePreference), { effect: \"wave\" })}\n>\n  <SegmentedControlItem value=\"light\">Light</SegmentedControlItem>\n  <SegmentedControlItem value=\"system\">System</SegmentedControlItem>\n  <SegmentedControlItem value=\"dark\">Dark</SegmentedControlItem>\n</SegmentedControl>`} />\n      </Section>",
+      "imports": [
+        "import { useContext, useState } from \"react\";",
+        "import { Button } from \"@virtari-packages/react-button\";",
+        "import { CodeBlock as VirtariCodeBlock } from \"@virtari-packages/react-code\";",
+        "import {\n  ThemeSwitch, startThemeTransition,\n  type ThemeSwitchLook, type ThemeTransitionEffect, type ThemeTransitionSide,\n} from \"@virtari-packages/react-theme-switch\";",
+        "import \"@virtari-packages/react-theme-switch/styles\";",
+        "import { SegmentedControl, SegmentedControlItem } from \"@virtari-packages/react-segmented-control\";",
+        "import \"@virtari-packages/react-segmented-control/styles\";",
+        "import { Center, Grid } from \"@virtari-packages/react-layout\";",
+        "import { Card } from \"@virtari-packages/react-card\";",
+        "import { Text } from \"@virtari-packages/react-text\";",
+        "import { Section, Row } from \"../components\";",
+        "import { SiteThemeContext } from \"../siteTheme\";"
+      ]
+    },
+    {
+      "id": "theme-switch/7",
+      "title": "No flash on load",
+      "page": "theme-switch",
+      "packageIds": [
+        "react-button",
+        "react-card",
+        "react-code",
+        "react-layout",
+        "react-segmented-control",
+        "react-text",
+        "react-theme-switch"
+      ],
+      "sourceId": "apps/docs/src/pages/ThemeSwitchPage.tsx",
+      "startLine": 118,
+      "endLine": 122,
+      "code": "<Section title=\"No flash on load\" description=\"Put the script in the document's head, before any stylesheet. It sets the saved theme before the first paint.\">\n        <VirtariCodeBlock renderer=\"static\" language=\"tsx\" code={`import { themeScript } from \"@virtari-packages/react-theme-switch\";\n\n<script dangerouslySetInnerHTML={{ __html: themeScript() }} />`} />\n      </Section>",
+      "imports": [
+        "import { useContext, useState } from \"react\";",
+        "import { Button } from \"@virtari-packages/react-button\";",
+        "import { CodeBlock as VirtariCodeBlock } from \"@virtari-packages/react-code\";",
+        "import {\n  ThemeSwitch, startThemeTransition,\n  type ThemeSwitchLook, type ThemeTransitionEffect, type ThemeTransitionSide,\n} from \"@virtari-packages/react-theme-switch\";",
+        "import \"@virtari-packages/react-theme-switch/styles\";",
+        "import { SegmentedControl, SegmentedControlItem } from \"@virtari-packages/react-segmented-control\";",
+        "import \"@virtari-packages/react-segmented-control/styles\";",
+        "import { Center, Grid } from \"@virtari-packages/react-layout\";",
+        "import { Card } from \"@virtari-packages/react-card\";",
+        "import { Text } from \"@virtari-packages/react-text\";",
+        "import { Section, Row } from \"../components\";",
+        "import { SiteThemeContext } from \"../siteTheme\";"
+      ]
+    },
+    {
       "id": "timeline/1",
       "title": "Timeline Patterns",
       "page": "timeline",
@@ -198385,6 +199128,81 @@
       ]
     },
     {
+      "id": "native-theme-switch/1",
+      "title": "Looks",
+      "page": "native-theme-switch",
+      "packageIds": [
+        "native-core",
+        "native-text",
+        "native-theme-switch",
+        "native-theme-transition"
+      ],
+      "sourceId": "native/apps/example/src/pages/ThemeSwitchPage.tsx",
+      "startLine": 27,
+      "endLine": 36,
+      "code": "<Demo title=\"Looks\" description=\"Each one also shows a screen transition on a phone.\">\n        <View style={{ flexDirection: \"row\", flexWrap: \"wrap\", gap: theme.spacing.stackGap }}>\n          {LOOKS.map(({ look, name, effect }) => (\n            <Surface key={look} radius={theme.radius.card} style={{ flexGrow: 1, flexBasis: \"40%\", alignItems: \"center\", gap: theme.spacing.clusterGap, padding: theme.space[4] }}>\n              <ThemeSwitch look={look} checked={dark} onCheckedChange={setDark} transition={(update, options) => start(update, { ...options, effect })} accessibilityLabel={`Dark mode, ${name}`} />\n              <Text size=\"2\" tone=\"muted\">{name}</Text>\n            </Surface>\n          ))}\n        </View>\n      </Demo>",
+      "imports": [
+        "import { useContext } from \"react\";",
+        "import { View } from \"react-native\";",
+        "import { Surface, useTheme } from \"@virtari-packages/native-core\";",
+        "import { Text } from \"@virtari-packages/native-text\";",
+        "import { ThemeSwitch, type ThemeSwitchLook } from \"@virtari-packages/native-theme-switch\";",
+        "import { useThemeTransition, type ThemeTransitionEffect } from \"@virtari-packages/native-theme-transition\";",
+        "import { AppThemeContext } from \"../appTheme\";",
+        "import { Demo, DemoRow } from \"../Demo\";"
+      ]
+    },
+    {
+      "id": "native-theme-switch/2",
+      "title": "Sizes",
+      "page": "native-theme-switch",
+      "packageIds": [
+        "native-core",
+        "native-text",
+        "native-theme-switch",
+        "native-theme-transition"
+      ],
+      "sourceId": "native/apps/example/src/pages/ThemeSwitchPage.tsx",
+      "startLine": 37,
+      "endLine": 41,
+      "code": "<Demo title=\"Sizes\">\n        {([\"sm\", \"md\", \"lg\"] as const).map((size) => (\n          <DemoRow key={size}>{([\"sky\", \"pill\", \"morph\", \"coin\"] as const).map((look) => <ThemeSwitch key={look} look={look} size={size} checked={dark} onCheckedChange={setDark} accessibilityLabel={`Dark mode, ${look} ${size}`} />)}</DemoRow>\n        ))}\n      </Demo>",
+      "imports": [
+        "import { useContext } from \"react\";",
+        "import { View } from \"react-native\";",
+        "import { Surface, useTheme } from \"@virtari-packages/native-core\";",
+        "import { Text } from \"@virtari-packages/native-text\";",
+        "import { ThemeSwitch, type ThemeSwitchLook } from \"@virtari-packages/native-theme-switch\";",
+        "import { useThemeTransition, type ThemeTransitionEffect } from \"@virtari-packages/native-theme-transition\";",
+        "import { AppThemeContext } from \"../appTheme\";",
+        "import { Demo, DemoRow } from \"../Demo\";"
+      ]
+    },
+    {
+      "id": "native-theme-switch/3",
+      "title": "Disabled",
+      "page": "native-theme-switch",
+      "packageIds": [
+        "native-core",
+        "native-text",
+        "native-theme-switch",
+        "native-theme-transition"
+      ],
+      "sourceId": "native/apps/example/src/pages/ThemeSwitchPage.tsx",
+      "startLine": 42,
+      "endLine": 44,
+      "code": "<Demo title=\"Disabled\">\n        <DemoRow><ThemeSwitch look=\"sky\" disabled accessibilityLabel=\"Dark mode, disabled\" /><ThemeSwitch disabled defaultChecked accessibilityLabel=\"Dark mode, disabled and on\" /></DemoRow>\n      </Demo>",
+      "imports": [
+        "import { useContext } from \"react\";",
+        "import { View } from \"react-native\";",
+        "import { Surface, useTheme } from \"@virtari-packages/native-core\";",
+        "import { Text } from \"@virtari-packages/native-text\";",
+        "import { ThemeSwitch, type ThemeSwitchLook } from \"@virtari-packages/native-theme-switch\";",
+        "import { useThemeTransition, type ThemeTransitionEffect } from \"@virtari-packages/native-theme-transition\";",
+        "import { AppThemeContext } from \"../appTheme\";",
+        "import { Demo, DemoRow } from \"../Demo\";"
+      ]
+    },
+    {
       "id": "native-timeline/1",
       "title": "Order",
       "page": "native-timeline",
@@ -198986,8 +199804,8 @@
     },
     {
       "id": "apps/docs/src/App.tsx",
-      "sha256": "bf97e251f36986e42f0d271ce315e5b5dfb828a25098c274fd096a0e706dba01",
-      "bytes": 19676,
+      "sha256": "dba6826115e0adbb5a49933b8397720660dd1f23b456583995a7793f737fd794",
+      "bytes": 19916,
       "kind": "tsx"
     },
     {
@@ -199076,8 +199894,8 @@
     },
     {
       "id": "apps/docs/src/components/navigation.tsx",
-      "sha256": "9ebceb61adcc8072f87c0e184e84558746bc99b6a7a6b53f45f74c8873b41a90",
-      "bytes": 8255,
+      "sha256": "01062953b9fdbc079be78a47a9c4bc2ebfc14a272af52a5a1daefa57495803a9",
+      "bytes": 8343,
       "kind": "tsx"
     },
     {
@@ -199112,14 +199930,14 @@
     },
     {
       "id": "apps/docs/src/i18n/locales/en/nav.json",
-      "sha256": "6db8c2af1e8c8d4164bfa55f31749c8567214c30425dea98213c63c79adeeb38",
-      "bytes": 2267,
+      "sha256": "a9ae2869a982207bd886a25556d68727b00b545d86fbc8908c649747dd5bdf39",
+      "bytes": 2301,
       "kind": "json"
     },
     {
       "id": "apps/docs/src/i18n/locales/en/pageMeta.json",
-      "sha256": "70e0d5bfcd300d50414befdc4f5e6a0228dcad94086e2ed9eb50d5c54981b0b5",
-      "bytes": 13751,
+      "sha256": "ed9b7d1bb629d31f29c8bdde5d6136dc5833ef28e199800673657eb17e80b9a8",
+      "bytes": 13930,
       "kind": "json"
     },
     {
@@ -199136,14 +199954,14 @@
     },
     {
       "id": "apps/docs/src/i18n/locales/fa/nav.json",
-      "sha256": "76d63728284a8c9204d1ae1fc2dc7db8bfe90d9c804e8421ce792855024751a4",
-      "bytes": 5228,
+      "sha256": "793bf02af80a4845a13cb4c6bfcde72bbcb4c2facb19c9d368369b39c5db8956",
+      "bytes": 5263,
       "kind": "json"
     },
     {
       "id": "apps/docs/src/i18n/locales/fa/pageMeta.json",
-      "sha256": "5adad5153d02102479c9c51f0f36a2d19a3fdeef0eea72f90ac2a92cdfe1f6d6",
-      "bytes": 18197,
+      "sha256": "1466bfa91b4e0aba295eb0f8eae2b6eac6c91420b7b29ee816050b6dfc6b2259",
+      "bytes": 18438,
       "kind": "json"
     },
     {
@@ -199711,6 +200529,12 @@
       "kind": "tsx"
     },
     {
+      "id": "apps/docs/src/pages/ThemeSwitchPage.tsx",
+      "sha256": "30ef12d3ef5d1691d50cc5890a18b05e75ae96e4e19645dbf18b4e772f98a1a9",
+      "bytes": 5852,
+      "kind": "tsx"
+    },
+    {
       "id": "apps/docs/src/pages/TimelinePage.tsx",
       "sha256": "a0a0664f291b24db6ae04052627e619df7f1f02423ec1199924c0032b2d81069",
       "bytes": 26660,
@@ -199915,6 +200739,12 @@
       "kind": "ts"
     },
     {
+      "id": "apps/docs/src/siteTheme.ts",
+      "sha256": "4d71441dea16253f58df9b0c82de35789de82c27a9e18ddda5da7670bfa7621b",
+      "bytes": 247,
+      "kind": "ts"
+    },
+    {
       "id": "apps/docs/src/styles/color-generator.css",
       "sha256": "63ab88b02c151832cf2bf65bab8621744f73b554d8dd4165d0c7fa9e03167607",
       "bytes": 9537,
@@ -199928,8 +200758,8 @@
     },
     {
       "id": "apps/docs/src/styles/global.css",
-      "sha256": "f66c61095086fbfa37c8c8090e2e4127432e35be51e36b8b4cf5cb93c2098228",
-      "bytes": 3763,
+      "sha256": "0fbfca0582f7b2f9af3479e033891dd297623b30e38284da2caf1586ac9d63b5",
+      "bytes": 3818,
       "kind": "css"
     },
     {
@@ -200030,8 +200860,8 @@
     },
     {
       "id": "docs/motion.md",
-      "sha256": "f544de88dda318beb102d8319472a4a9a58925940efe5ca813feb98e7ad8db07",
-      "bytes": 4917,
+      "sha256": "5e76f0be3ef34eace905ae402406d56f24ac859bf67a89ce7a9e977f6a0772d4",
+      "bytes": 5649,
       "kind": "md"
     },
     {
@@ -200548,6 +201378,12 @@
       "id": "native/apps/example/src/pages/TextareaPage.tsx",
       "sha256": "2714f79b95848c552fd62d2902ae86d9fbfb07bdfce4b64f0f6b3e9f824869b2",
       "bytes": 2299,
+      "kind": "tsx"
+    },
+    {
+      "id": "native/apps/example/src/pages/ThemeSwitchPage.tsx",
+      "sha256": "ae08bb182e8117a728fd2014c37d13b237cc6410911eca21fa9eac092025bccc",
+      "bytes": 2517,
       "kind": "tsx"
     },
     {
@@ -203482,6 +204318,84 @@
       "id": "native/packages/native-textarea/src/index.ts",
       "sha256": "f04e88ae996b62fd551c72782c8ab305aa995543e045cfc59f9d1d273c4b4cf9",
       "bytes": 188,
+      "kind": "ts"
+    },
+    {
+      "id": "native/packages/native-theme-switch/package.json",
+      "sha256": "f37f52312a3a5afed6e3881ae28c206a342e4c963f9fd644256b7b41cc643e23",
+      "bytes": 1401,
+      "kind": "json"
+    },
+    {
+      "id": "native/packages/native-theme-switch/src/ThemeSwitch.tokens.ts",
+      "sha256": "7e6ec2ebf353fa6d68ddf23ca5d208092fec78ce94054d2814eda58458edd690",
+      "bytes": 1314,
+      "kind": "ts"
+    },
+    {
+      "id": "native/packages/native-theme-switch/src/ThemeSwitch.tsx",
+      "sha256": "0c1f9138061151fc46cf1a602229a6901835b8b64ad97ef24a5521cdce8d32ee",
+      "bytes": 3998,
+      "kind": "tsx"
+    },
+    {
+      "id": "native/packages/native-theme-switch/src/index.ts",
+      "sha256": "d175ce8d94ae3fe1ee8ab4ad7c6c4500027ac9e04351c5c5c5178eec284f1cd3",
+      "bytes": 146,
+      "kind": "ts"
+    },
+    {
+      "id": "native/packages/native-theme-switch/src/looks.tsx",
+      "sha256": "0e1c26b52116d1f55f32c109f81063e80ff7cc2140d13083f2e9cec224d03742",
+      "bytes": 12055,
+      "kind": "tsx"
+    },
+    {
+      "id": "native/packages/native-theme-transition/package.json",
+      "sha256": "ccbc0603f888eb9e71aed0302e120d19da3639308dc7f3d5d0ced073a5863837",
+      "bytes": 1453,
+      "kind": "json"
+    },
+    {
+      "id": "native/packages/native-theme-transition/src/ThemeTransition.tsx",
+      "sha256": "fafb5c327d1867a44cac2ac79dc16b463446698ba3e6cca2cc659ee042c08202",
+      "bytes": 7475,
+      "kind": "tsx"
+    },
+    {
+      "id": "native/packages/native-theme-transition/src/ThemeTransition.web.tsx",
+      "sha256": "f0d24e65d4a6578e6ab5f8e7e489970e4c3693190a834849f755ab98ae616c6b",
+      "bytes": 258,
+      "kind": "tsx"
+    },
+    {
+      "id": "native/packages/native-theme-transition/src/context.ts",
+      "sha256": "4b2db525d5230e1814c99ebd1641223f9526fa2c6a8fbd03fab0943dda120fd6",
+      "bytes": 1724,
+      "kind": "ts"
+    },
+    {
+      "id": "native/packages/native-theme-transition/src/geometry.ts",
+      "sha256": "216b049db155133af8848d0682a974946ad1abc556130b125becb9c3ccd482d8",
+      "bytes": 5232,
+      "kind": "ts"
+    },
+    {
+      "id": "native/packages/native-theme-transition/src/index.ts",
+      "sha256": "73317263210204650ec96cd601fbbff2362ee9903c65583e66c70d8c75d654e5",
+      "bytes": 244,
+      "kind": "ts"
+    },
+    {
+      "id": "native/packages/native-theme-transition/src/refraction.ts",
+      "sha256": "fa44214d88cd234f83525f3b2876fd9d99a9f5fa1c06c5f58a7dc559369a3f94",
+      "bytes": 3228,
+      "kind": "ts"
+    },
+    {
+      "id": "native/packages/native-theme-transition/src/types.ts",
+      "sha256": "e6ef559285db3ad17a0895824a2270e8318e8f564dd5f7679ecb915e038870b9",
+      "bytes": 1542,
       "kind": "ts"
     },
     {
@@ -209635,6 +210549,60 @@
       "kind": "ts"
     },
     {
+      "id": "packages/react-theme-switch/package.json",
+      "sha256": "ebcd67df114bf1b468e78eb1ed5a49e5077dd0cd5f2288839c91ec3e5357ab60",
+      "bytes": 1728,
+      "kind": "json"
+    },
+    {
+      "id": "packages/react-theme-switch/src/ThemeSwitch.css",
+      "sha256": "787d0df8bb4c5cee7909ee8d6d84859db959362f9c13f271fc13773295e621ff",
+      "bytes": 7475,
+      "kind": "css"
+    },
+    {
+      "id": "packages/react-theme-switch/src/ThemeSwitch.tsx",
+      "sha256": "33729af8280ad653220935d1707e4495d7372461670f7648d25468c80ec4fcf7",
+      "bytes": 2754,
+      "kind": "tsx"
+    },
+    {
+      "id": "packages/react-theme-switch/src/geometry.ts",
+      "sha256": "e612ea27e80a741f85e17e662c4d75ae4e3edcd8399c4704a8515db255b6559c",
+      "bytes": 5772,
+      "kind": "ts"
+    },
+    {
+      "id": "packages/react-theme-switch/src/index.ts",
+      "sha256": "01a3fef1938ddd90c20187501029bfd9ba55e1e4152fe90df502cf01a57a15c6",
+      "bytes": 432,
+      "kind": "ts"
+    },
+    {
+      "id": "packages/react-theme-switch/src/looks.tsx",
+      "sha256": "87293b88a8b2117b6255511f5603deda1db1a8799c65d148e817b7ccc70fec14",
+      "bytes": 6357,
+      "kind": "tsx"
+    },
+    {
+      "id": "packages/react-theme-switch/src/refraction.ts",
+      "sha256": "0aea220e82a79bbd2bf3adec2f694980353e0ca87a7d729e01b1deb601b7be49",
+      "bytes": 12117,
+      "kind": "ts"
+    },
+    {
+      "id": "packages/react-theme-switch/src/themeTransition.ts",
+      "sha256": "943fe64b5aa91a3faff44f46b1a2d64a1b254107ab35b7d08dbcdd4a62cd801b",
+      "bytes": 8153,
+      "kind": "ts"
+    },
+    {
+      "id": "packages/react-theme-switch/src/useTheme.ts",
+      "sha256": "0e130ddcac251a53836e0a7ac54486d768bf8c1493473e8528b5cc4234839ae0",
+      "bytes": 3360,
+      "kind": "ts"
+    },
+    {
       "id": "packages/react-timeline/package.json",
       "sha256": "79f425241d9f8e9d5f6f7d6ca84c6c10821b9e40655b993eac3b7b041a1c2484",
       "bytes": 1760,
@@ -210416,8 +211384,8 @@
     },
     {
       "id": "registry.json",
-      "sha256": "93dd859db8eaa4bcd987a9ca495094c9a5b85d24c3c4844323ba2afc4b5f284c",
-      "bytes": 299481,
+      "sha256": "79a99034ab5159612344a5166d5b153e10639ff29a3164e9bf209db9db487e4a",
+      "bytes": 301706,
       "kind": "json"
     },
     {
@@ -270316,6 +271284,26 @@
       "body": "# @virtari-packages/native-textarea\n\nReact Native package of Virtari Native (snapshot 0.1.0). It mirrors the web package `@virtari-packages/react-textarea`: the same exports, part names, prop names, values and defaults wherever they make sense on a phone. Where the two differ, this skill and the native source win. Do not invent exports, props or theme keys.\n\n## Workflow\n\n1. Read [API and entry points](references/api.md) for the exact exported names and prop types. Import from `@virtari-packages/native-textarea`.\n2. Apply the package guidance below. [Examples](references/examples.md) are pages of the Virtari Native example app, so they need `VirtariProvider` above them.\n3. Read [the native conventions](references/design.md) before writing styles, motion, gestures or an overlay. Every color, space, size, radius, type size, shadow and spring comes from the theme (`useTheme()`), never from a literal.\n4. With MCP, call `get_record` with collection `packages`, id `native-textarea`, then `read_source` for the returned source IDs. `list_records` with `platform: \"react-native\"` lists every native package.\n5. Check the result in light and dark, right-to-left, with large text, with reduced motion, and in the glass surface modes. Give every pressable a role, a name and a state.\n\n## Integration rules\n\n- It grows from minRows (3) to maxRows (8) and then scrolls inside. maxRows={Infinity} never scrolls, autoGrow={false} keeps it at minRows.\n- One row is as tall as an Input of the same size, so minRows={1} lines up with inputs in a row.\n- TextareaField adds label, description, error and a counter (showCounter with maxLength). Its ref is the TextInput.\n- Sizes, the 16 point text floor on touch, field wiring and the failed-check shake are the same as Input's.\n- Inside a Form a textarea is a stop on the way: the field before it moves to it, and return adds a line instead of moving on or submitting.\n\n## Known limits and mistakes to avoid\n\n- There is no resize handle and no rows prop. Use minRows and maxRows.\n- style lays out the frame. A fixed height on inputStyle turns growing off; change minRows instead.\n- In a browser the height is measured after each change; on iOS and Android the platform grows the input itself.\n\nRelated package IDs: `native-input`, `native-fieldset`, `native-form`. Discover their focused skills from the catalog; do not load all packages at once."
     },
     {
+      "id": "virtari-native-theme-switch",
+      "name": "virtari-native-theme-switch",
+      "description": "Use when building, reviewing, or troubleshooting @virtari-packages/native-theme-switch in a React Native or Expo app. Eight animated switches between the light and the dark theme, with the same drawings as on the web.",
+      "area": "react-native",
+      "kind": "package",
+      "packageId": "native-theme-switch",
+      "path": "ai/skills/virtari-native-theme-switch/SKILL.md",
+      "body": "# @virtari-packages/native-theme-switch\n\nReact Native package of Virtari Native (snapshot 0.1.0). It mirrors the web package `@virtari-packages/react-theme-switch`: the same exports, part names, prop names, values and defaults wherever they make sense on a phone. Where the two differ, this skill and the native source win. Do not invent exports, props or theme keys.\n\n## Workflow\n\n1. Read [API and entry points](references/api.md) for the exact exported names and prop types. Import from `@virtari-packages/native-theme-switch`.\n2. Apply the package guidance below. [Examples](references/examples.md) are pages of the Virtari Native example app, so they need `VirtariProvider` above them.\n3. Read [the native conventions](references/design.md) before writing styles, motion, gestures or an overlay. Every color, space, size, radius, type size, shadow and spring comes from the theme (`useTheme()`), never from a literal.\n4. With MCP, call `get_record` with collection `packages`, id `native-theme-switch`, then `read_source` for the returned source IDs. `list_records` with `platform: \"react-native\"` lists every native package.\n5. Check the result in light and dark, right-to-left, with large text, with reduced motion, and in the glass surface modes. Give every pressable a role, a name and a state.\n\n## Integration rules\n\n- Control it with checked and onCheckedChange, and pass the result to the theme prop of VirtariProvider. checked means dark.\n- Pick a look. sky, pill and dial are tracks. morph, eclipse, horizon, bulb and coin are square icon buttons for a header.\n- For a wave or another screen transition, install native-theme-transition and pass its function: const transition = useThemeTransition({ effect: \"wave\" }); <ThemeSwitch transition={transition} checked={dark} onCheckedChange={setDark} />. Without it the theme changes in one step, and Skia is not needed.\n- accessibilityLabel defaults to \"Dark mode\". Translate it, and keep it the same in both states.\n- Save the choice yourself, for example with AsyncStorage, and offer the system setting next to it with a SegmentedControl.\n\n## Known limits and mistakes to avoid\n\n- It does not change the theme by itself. onCheckedChange has to.\n- It cannot be dragged. Use Switch for a setting that should follow the finger.\n\nRelated package IDs: `native-theme-transition`, `native-switch`, `native-core`, `native-segmented-control`. Discover their focused skills from the catalog; do not load all packages at once."
+    },
+    {
+      "id": "virtari-native-theme-transition",
+      "name": "virtari-native-theme-transition",
+      "description": "Use when building, reviewing, or troubleshooting @virtari-packages/native-theme-transition in a React Native or Expo app. Changes the theme of the whole app behind a wave, dripping paint, a ripple, a circle or blinds, or through water that bends the screen, drawn with Skia.",
+      "area": "react-native",
+      "kind": "package",
+      "packageId": "native-theme-transition",
+      "path": "ai/skills/virtari-native-theme-transition/SKILL.md",
+      "body": "# @virtari-packages/native-theme-transition\n\nReact Native package of Virtari Native (snapshot 0.1.0). It has no web twin; the native source is the only contract. Do not invent exports, props or theme keys.\n\n## Workflow\n\n1. Read [API and entry points](references/api.md) for the exact exported names and prop types. Import from `@virtari-packages/native-theme-transition`.\n2. Apply the package guidance below. [Examples](references/examples.md) are pages of the Virtari Native example app, so they need `VirtariProvider` above them.\n3. Read [the native conventions](references/design.md) before writing styles, motion, gestures or an overlay. Every color, space, size, radius, type size, shadow and spring comes from the theme (`useTheme()`), never from a literal.\n4. With MCP, call `get_record` with collection `packages`, id `native-theme-transition`, then `read_source` for the returned source IDs. `list_records` with `platform: \"react-native\"` lists every native package.\n5. Check the result in light and dark, right-to-left, with large text, with reduced motion, and in the glass surface modes. Give every pressable a role, a name and a state.\n\n## Integration rules\n\n- Put ThemeTransition around the whole app, outside VirtariProvider, so its picture also holds dialogs and the background.\n- Call useThemeTransition inside VirtariProvider. It returns a function that takes the update: start(() => setTheme(\"dark\"), { effect: \"wave\" }). Options given to the hook are the defaults.\n- wave, drip and blinds start at one side, set with from: top, bottom, start or end. ripple and circle grow from origin, a ref to a view or a point in the window. ThemeSwitch passes itself as the origin.\n- water and droplet are a shader. The old theme is seen through a swell of water from one side, or a ring from origin, that bends it and splits its colors. The new theme behind the water is the live app and is not bent.\n- crest is the ribbon of color ahead of wave, drip and ripple. It defaults to the primary color. Pass false to leave it out.\n- Reduced motion, from the device or from motion=\"reduced\" on the provider, changes the theme in one step. So does effect=\"none\".\n- It needs react-native-skia, react-native-reanimated and react-native-worklets. An app without Skia can use ThemeSwitch alone.\n\n## Known limits and mistakes to avoid\n\n- The app is a still picture for a moment, so a video or a running animation holds until the edge has passed it.\n- Content the system draws in a window of its own, such as a native modal, is not in the picture.\n- In a browser the theme changes in one step. There, use react-theme-switch.\n\nRelated package IDs: `native-theme-switch`, `native-core`. Discover their focused skills from the catalog; do not load all packages at once."
+    },
+    {
       "id": "virtari-native-timeline",
       "name": "virtari-native-timeline",
       "description": "Use when building, reviewing, or troubleshooting @virtari-packages/native-timeline in a React Native or Expo app. Events in order along a line, vertical or horizontal, with status marks, cards, badges and times.",
@@ -270793,7 +271781,7 @@
       "kind": "workflow",
       "referenceIds": [],
       "path": "ai/skills/virtari-react-native/SKILL.md",
-      "body": "# Work with Virtari Native\n\nVirtari Native is the same design system as the web packages, built for React Native. `@virtari-packages/react-tabs` is `@virtari-packages/native-tabs`, with the same exports, part names, prop names, values and defaults wherever they make sense on a phone. There is no CSS: every value is read from a theme object, so the one way to do wrong is to write a literal.\n\n## The loop\n\n1. **Discover.** Find the native package in the list below, or with the MCP server call `list_records` with collection `packages` and `platform: \"react-native\"`. Read its skill (`virtari-native-<name>`) for the exact exports and props. If a web component has no native package yet, compose it from the foundation below; do not port web source by hand.\n2. **Compose.** Build screens from Virtari components, `View` rows and columns with gaps from the theme, and `Surface` for anything with a background. See `virtari-react-native-screens`.\n3. **Check.** Run `node src/virtari/ai/virtari-native-check.mjs` in the project (the checker is installed there by `npx virtari add virtari-ai`; in the Virtari repository it is `native/scripts/virtari-native-check.mjs`), or with the MCP server pass the files to `check_code` with `platform: \"react-native\"`. Fix every finding, then run the project's typecheck and tests. Do not report the work as done while the check fails, and do not add a `virtari-allow` comment without asking the person.\n4. **Look.** Light and dark, right-to-left, the largest system text size, reduced motion, and the surface style the app ships with. On a small phone and a tablet. If you cannot run the app, say so in the report.\n\n## Set up once\n\n```tsx\nimport { VirtariProvider } from \"@virtari-packages/native-core\";\nimport { expoGlass } from \"@virtari-packages/native-glass\";\n\nexport function App() {\n  return (\n    <VirtariProvider theme=\"system\" surfaceStyle=\"tonal\" radius=\"soft\" glass={expoGlass}>\n      <Screens />\n    </VirtariProvider>\n  );\n}\n```\n\n`VirtariProvider` supplies the theme, gestures, safe areas and the place overlays are drawn, and follows the device's dark mode, direction, reduced motion, reduced transparency and contrast settings. Put exactly one at the root. Its props: `theme` (`system`, `light`, `dark`, `dark-oled`), `surfaceStyle` (the five modes), `radius` (`soft`, `sharp`, `round`, `pill`), `density` (`touch`, `compact`), `dir`, `motion`, `colors` (brand overrides by role name), `fonts`, and `glass`. Without `glass`, the glass modes draw solid surfaces. `ThemeScope` re-themes one region.\n\n## Every value comes from the theme\n\n```tsx\nimport { View } from \"react-native\";\nimport { createStyles, useTheme } from \"@virtari-packages/native-core\";\n\nconst useStyles = createStyles((t) => ({\n  row: { flexDirection: \"row\", alignItems: \"center\", gap: t.spacing.clusterGap },\n  title: { ...t.type(\"lg\", \"semibold\"), color: t.color.text },\n}));\n```\n\n| Web | Native |\n| --- | --- |\n| `var(--vds-color-text-muted)` | `theme.color.textMuted` |\n| `var(--vds-space-4)` | `theme.space[4]` |\n| a spacing role such as `var(--vds-stack-gap)` | `theme.spacing.stackGap` (also `labelGap` 6, `clusterGap` 8, `gapRelated` 12, `slotGap` 16, `gapSection` 24, `insetSurface` 24) |\n| `var(--vds-size-md)` | `theme.size.md`, which is 44 at touch density |\n| `var(--vds-radius-card)` | `theme.radius.card` |\n| `font-size` and `line-height` | `theme.type(\"sm\", \"medium\")`, a complete text style |\n| a surface, overlay or navigation background with its border and shadow | `<Surface role=\"surface\" \\| \"overlay\" \\| \"navigation\" radius={…}>` |\n| a transition on a spring token | `springTo(value, \"settle\", reduced)` from `native-utils` |\n| an opacity or color transition | `fadeTo(value, \"fast\")` |\n| `onClick` | `onPress` |\n| `className` and `style` | `style` |\n| `margin-inline-start`, `inset-inline-end` | `marginStart`, `end` |\n| `data-state` selectors | plain props and state |\n| hover | the pressed state; `onHoverIn` exists only with a pointer |\n| `asChild` | `asChild`, through `Slot` or `Pressable` |\n\nThe foundation packages: `native-core` (provider, `useTheme`, `createStyles`, `Surface`, `useDirection`, `useReducedMotion`, `Portal`, field context), `native-tokens` (the theme), `native-utils` (`springTo`, `fadeTo`, `useControllableState`, ref types), `native-primitives` (`Pressable`, `Slot`, `Overlay`, `usePresence`, `useAnchor`, `Collapse`, `FieldFrame`), `native-icons` (`<Icon icon={IconCheck} />`), `native-text` (`Text`, `Heading`), `native-glass` (what draws glass).\n\n## Rules\n\n| ID | Fails on | Do instead | Checked by |\n| --- | --- | --- | --- |\n| VDN001 | hex, `rgb()`, `hsl()`, a gradient string or a named color in styles, color props or anywhere in code; `PlatformColor` and `DynamicColorIOS` | a color role from the tables above | node src/virtari/ai/virtari-native-check.mjs |\n| VDN002 | literal numbers in margin, padding, gap or insets, also added to an inset or a token; strokes other than 1 and 2; a token scaled by an arbitrary factor; a raw `gap` or `padding` prop | a spacing role or `theme.space` | node src/virtari/ai/virtari-native-check.mjs |\n| VDN003 | literal numbers in width, height, their minimum and maximum, and `flexBasis`; a numeric `size` prop on a Virtari component | `theme.size`, `theme.layout`, a size prop, `%` or `flex` | node src/virtari/ai/virtari-native-check.mjs |\n| VDN004 | any literal radius, in a style or a `radius` prop | a `theme.radius` role | node src/virtari/ai/virtari-native-check.mjs |\n| VDN005 | a hand-written `boxShadow` or `filter`, and the `shadow*` and `elevation` styles with literal values | `Surface` or `theme.elevation` | node src/virtari/ai/virtari-native-check.mjs |\n| VDN006 | literal font size, line height, weight, family or letter spacing; numbers given to `theme.type()` | `Text`, `Heading`, `theme.type()` | node src/virtari/ai/virtari-native-check.mjs |\n| VDN007 | any layer number other than `0`, `1`, `-1` | a `theme.layer` role | node src/virtari/ai/virtari-native-check.mjs |\n| VDN008 | `withTiming` or `withSpring` with literal numbers, an easing or no config; literal delays and durations; endless `withRepeat`; `Animated` and `LayoutAnimation` from react-native | `springTo`, `fadeTo` | node src/virtari/ai/virtari-native-check.mjs |\n| VDN010 | a theme name that is not installed, such as `theme.color.foo`, an unknown spring or an unknown role in `colors` | a real name; the checker suggests the closest | node src/virtari/ai/virtari-native-check.mjs |\n| VDN014 | comparing the window width with a number | `theme.breakpoint` | node src/virtari/ai/virtari-native-check.mjs |\n| VDN015 | `theme.palette` and numbered color steps | a semantic color role | node src/virtari/ai/virtari-native-check.mjs |\n| VDN020 | `marginLeft`, `paddingRight`, `left`, `right`, `borderTopLeftRadius`, `textAlign: \"left\"` | start and end | node src/virtari/ai/virtari-native-check.mjs |\n| VDN021 | `position: \"absolute\"`, `StyleSheet.absoluteFill` | layout primitives and overlay components | node src/virtari/ai/virtari-native-check.mjs |\n| VDN022 | negative margins, negative insets, a fixed `translateX` or `translateY` | change the parent's gap or padding role | node src/virtari/ai/virtari-native-check.mjs |\n| VDN025 | `surfaceStyle` on a `ThemeScope` around a single card, field or control | set the mode once, on the app or a large region | node src/virtari/ai/virtari-native-check.mjs |\n| VDN026 | importing `expo-blur`, `expo-glass-effect` or another blur package; `backdropFilter` | `Surface` and `glass={expoGlass}` | node src/virtari/ai/virtari-native-check.mjs |\n| VDN030 | `Text`, `TextInput`, `Pressable`, `Touchable*`, `Switch`, `Modal`, `Button`, `Alert`, `ActivityIndicator` or `SafeAreaView` from react-native; control roles and press handlers on a `View` or a `Text` | the Virtari component | node src/virtari/ai/virtari-native-check.mjs |\n| VDN031 | importing `@virtari-packages/*` in a project that has `virtari.json` | import from the local target | node src/virtari/ai/virtari-native-check.mjs |\n| VDN032 | a field with no `Field` around it and no `accessibilityLabel`; an icon-only or empty button with no `accessibilityLabel` | a `Field` with a label, or `accessibilityLabel` | node src/virtari/ai/virtari-native-check.mjs |\n| VDN033 | `allowFontScaling={false}`, `maxFontSizeMultiplier` below 2 | let the box grow | node src/virtari/ai/virtari-native-check.mjs |\n| VDN034 | a fixed `height` on a box that holds text, except scrollers | `minHeight` with a size role | node src/virtari/ai/virtari-native-check.mjs |\n| VDN035 | importing from `@tabler/icons-react-native` itself | import each icon by its own path | node src/virtari/ai/virtari-native-check.mjs |\n| VDN036 | words directly inside a `View`, `ScrollView` or `Surface`, which crash the app | `Text` or `Heading` | node src/virtari/ai/virtari-native-check.mjs |\n| VDN090 | a `virtari-allow` comment with no rule ID, more than one rule ID, a reason shorter than three words, or no matching finding | write the reason, or delete the comment | node src/virtari/ai/virtari-native-check.mjs |\n\nUntil every rule above has an automatic check, these hold without exception:\n\n1. **No raw values.** No hex color, no number for spacing, size, radius, font size or duration in application styles. Geometry that only a drawing needs lives in a component's `.tokens.ts` file.\n2. **Every pressable is the Virtari `Pressable`** (or a Virtari component built on it). It brings the spring, the press light, the focus ring, the disabled state and a 44 point touch target. Never `TouchableOpacity`, never your own opacity or scale on press.\n3. **Never a bare string in a `View`.** Text goes in `Text` or `Heading` from `native-text`.\n4. **Everything has a role, a name and a state**: `accessibilityRole`, `accessibilityLabel` for anything without visible text, `accessibilityState`. Words come from props, so they can be translated.\n5. **Start and end, never left and right**: `marginStart`, `paddingEnd`, `start`, `end`. Layout mirrors by itself; transforms, gestures and measured positions do not, so multiply those by `useDirection() === \"rtl\" ? -1 : 1`.\n6. **Text grows.** Never a fixed `height` on a box that holds text; use `minHeight`. Never turn off font scaling.\n7. **Springs move things, fades fade them.** Exits are shorter than entrances and never bounce. Pass `useReducedMotion()` to every `springTo`. Never animate a text color with a spring.\n8. **Glass comes from `Surface`.** Never draw your own blur, never lower a fill's opacity, never glass inside glass. Which parts are glass in each surface style is decided by the theme, not by the screen.\n9. **Status is never color alone.** Add an icon, text or shape. A solid fill takes only its own `on…` ink.\n10. **Overlays** use `usePresence`, `Overlay` and `Surface role=\"overlay\"`, with `useAnchor` when they belong to a trigger, and render only while `presence.mounted`.\n\n## The five surface modes\n\nSet `surfaceStyle` once on the provider. Components and `Surface` draw the mode; application code uses the same roles in every mode.\n\n| Mode | Separates by | Use for | Never |\n| --- | --- | --- | --- |\n| `tonal` | lightness | the default: dense product screens that must read the same in light and dark | a border or a shadow on a resting surface |\n| `bordered` | line | data-heavy screens: tables, settings, admin tools | the same border weight on a container and a control, a resting shadow, or a border directly inside a bordered parent |\n| `elevated` | shadow | card-based and marketing layouts | more than three heights (resting, raised or hover, overlay), or a shadow as the only cue in dark |\n| `glass` | blur over the application's own backdrop | media-rich or branded screens where surfaces sit over imagery or color | more than two glass layers, a glass field inside a glass card, or secondary text on thin glass |\n| `liquid-glass` | translucent glass on every surface, control, bar and overlay, each with its own fill, tone filter and rim | applications that want the whole interface in glass over a colorful or moving backdrop; prefer tonal or glass for reading-heavy pages | your own backdrop-filter; a fill with lowered opacity; a blurred surface inside another; more than one tinted element per view |\n\n## Motion\n\n| Spring | Use for | Web | React Native |\n| --- | --- | --- | --- |\n| bud | A small part arriving from its body: chip, tag, clear button. | `--vds-spring-bud` with `--vds-spring-bud-duration` | `springTo(value, \"bud\", reduced)` |\n| gel | A pulled control swinging back to rest. | `--vds-spring-gel` with `--vds-spring-gel-duration` | `springTo(value, \"gel\", reduced)` |\n| glide | A large surface travelling: dialog, drawer, sidebar, carousel, progress. | `--vds-spring-glide` with `--vds-spring-glide-duration` | `springTo(value, \"glide\", reduced)` |\n| press | A control under a finger, a dialog arriving, a checkmark landing. | `--vds-spring-press` with `--vds-spring-press-duration` | `springTo(value, \"press\", reduced)` |\n| quick | Leaving: closing height, a highlight moving between rows. No bounce. | `--vds-spring-quick` with `--vds-spring-quick-duration` | `springTo(value, \"quick\", reduced)` |\n| settle | A selection landing: tab indicator, sidebar, disclosure, list rows. | `--vds-spring-settle` with `--vds-spring-settle-duration` | `springTo(value, \"settle\", reduced)` |\n| slide | A menu or popover opening, a switch knob, an accordion: a selection travelling. | `--vds-spring-slide` with `--vds-spring-slide-duration` | `springTo(value, \"slide\", reduced)` |\n| swell | Hover growth. It wobbles, so keep the scale change small. | `--vds-spring-swell` with `--vds-spring-swell-duration` | `springTo(value, \"swell\", reduced)` |\n\n## Native packages in this snapshot\n\n- `virtari-native-accordion`: A group of rows that open in place, one at a time or several, and FAQAccordion for a list of questions.\n- `virtari-native-alert`: Message in the page about something that happened, in four severities.\n- `virtari-native-alert-dialog`: Confirmation that has to be answered, with action and cancel buttons in the right colors.\n- `virtari-native-avatar`: Round picture of a person with initials as a fallback and stable identity colors.\n- `virtari-native-badge`: Short status, count, dot or removable tag with separate intent and appearance.\n- `virtari-native-bottom-nav`: The bar of three to five destinations at the bottom of a phone screen, with a mark that slides and can be dragged, badges, an action button and glass.\n- `virtari-native-breadcrumb`: Trail of links to the levels above the current screen, with a menu for the folded middle.\n- `virtari-native-button`: Press action with intent colors, five variants, icon slots and a loading state.\n- `virtari-native-button-group`: Related buttons in a row or column, separate or joined into one bar.\n- `virtari-native-card`: Surface for one group of content, with header, content and footer sections and concentric nested corners.\n- `virtari-native-carousel`: Slides that follow the finger and land on a spring, with dots, buttons, looping and autoplay that can be paused.\n- `virtari-native-charts`: Nineteen charts drawn with Skia: lines, bars, shares, flows, grids and live data, with the same props and look as the web pack.\n- `virtari-native-charts-core`: Chart types, number formats, springs, mark sizes and path geometry, the same as on the web.\n- `virtari-native-checkbox`: Independent choices as bare boxes, labeled rows, cards and pills.\n- `virtari-native-chip`: Compact label for a person, filter or selection, with icon, label and remove parts.\n- `virtari-native-code`: Inline code, read-only code blocks and a code editor built on a text input, highlighted by a small built-in tokenizer.\n- `virtari-native-collapsible`: One region that opens and closes in place, with a trigger that announces its state.\n- `virtari-native-color-engine`: OKLCH color scales, contrast checks and accent suggestions in plain JavaScript, and createBrand, which turns a brand color into theme overrides.\n- `virtari-native-color-picker`: Color and gradient editor with a draggable area, sliders, value fields and swatches.\n- `virtari-native-command`: Command palette with fuzzy search, groups and keywords, in a bottom sheet or on the page.\n- `virtari-native-copy-button`: Copies text to the clipboard and shows the result in place.\n- `virtari-native-core`: Provider, theme hooks, Surface, text plumbing, field context and the portal every overlay uses.\n- `virtari-native-data-table`: Data table with sorting, search, filters, selection, paging, endless loading, resizing, cell editing, swipe actions and a card view.\n- `virtari-native-date-picker`: Calendar, range calendar, typed date and time fields, and date pickers that open in a bottom sheet, in any calendar system of @internationalized/date.\n- `virtari-native-dialog`: Modal dialog that stays above the keyboard, with fixed header and footer, a scrolling body and a built-in close button.\n- `virtari-native-drawer`: Panel from any edge that follows the finger, with snap points, a scrolling body that hands over to the drag, and keyboard avoidance.\n- `virtari-native-dropdown-menu`: Menu of actions that grows out of its trigger, with submenus, checkbox and radio items, and slide-to-choose.\n- `virtari-native-editor`: A block editor made of native text inputs: paragraphs, headings, lists, to-dos, quotes, code, dividers and images, inline marks stored as ranges, a formatting bar above the keyboard, and Markdown in and out.\n- `virtari-native-empty-state`: What to show when there is nothing: a picture, a reason and a next step.\n- `virtari-native-fieldset`: Field wires a label, helper text, error and counter to the control inside it; Fieldset groups fields under a legend.\n- `virtari-native-file-upload`: File picking with limits, validation messages and a list with thumbnails, progress, retry and remove.\n- `virtari-native-flag`: Country and region flags at one size and shape. They use the device's own flag emoji, so more than 250 flags add almost nothing to the app.\n- `virtari-native-flow`: A node canvas that pans and pinches, with nodes a finger can drag, SVG edges, handles, controls, a mini map, a layered layout helper and persistence.\n- `virtari-native-form`: Form scope with next-field and submit behaviour, plus FormField, FormItem, FormLabel, FormControl, FormDescription and FormMessage.\n- `virtari-native-glass`: The glass material for VirtariProvider, drawn by the system on iOS 26 and by a blur elsewhere.\n- `virtari-native-header`: App bar with rows for actions, titles and filters, a large title that collapses on scroll, and rows that hide or stay.\n- `virtari-native-icons`: Icon wrapper that takes any Tabler icon and follows the control it sits in.\n- `virtari-native-input`: Single-line text field with icons, addons, a clear button, password reveal and a password strength meter.\n- `virtari-native-kbd`: Keycaps and shortcuts, for tablets and phones with a keyboard attached.\n- `virtari-native-label`: Text that names a control, with a required marker and press-to-focus.\n- `virtari-native-language-picker`: Language choice in a sheet with search, from a catalog of about 240 languages and regional variants, with names in English, Persian, Arabic and the language itself.\n- `virtari-native-layout`: Page and flow primitives: Section, Main, Row, Col, Container, Stack, Cluster, Grid, Sidebar and Center.\n- `virtari-native-nav`: Navigation landmark with links, groups, badges and submenus that unfold in place, open as a popover, or shrink to an icon rail.\n- `virtari-native-number-input`: Number field with plus and minus buttons that repeat while held, optional sideways drag, limits and local digits.\n- `virtari-native-otp-input`: One-time code entry: one real text field under a row of cells, with SMS autofill, paste, and refused and accepted states.\n- `virtari-native-pagination`: Page controls for a list or table: previous and next, page numbers with a highlight that can be dragged, a range, and rows per page.\n- `virtari-native-phone-input`: Phone number field with a searchable country sheet, formatting while typing and an E.164 result.\n- `virtari-native-popover`: Small interactive panel that grows out of its trigger and stays on screen.\n- `virtari-native-primitives`: Behaviour without a look of its own: Pressable, Overlay, presence, anchoring, Collapse, FieldFrame and the draggable selection.\n- `virtari-native-progress`: How much is done, as a bar or a ring, or that work goes on when the amount is unknown.\n- `virtari-native-radio-group`: One choice out of a few, as radios, cards, pills or a segmented bar with a draggable tile.\n- `virtari-native-scroll-area`: A scrolling region with edge fades, arrow buttons, an end-reached callback, or a marquee that can be dragged and paused.\n- `virtari-native-segmented-control`: One choice out of two to five, all visible, on a track whose tile can be dragged.\n- `virtari-native-select`: Select for one value, Combobox for search and several values, and SelectField for a label, help and error. Short lists open as a menu, long ones as a sheet with search.\n- `virtari-native-separator`: Thin line between regions, horizontal or vertical, with optional words in the middle.\n- `virtari-native-sidebar`: Side navigation that is a drawer following the finger on phones and a column that folds into an icon rail on tablets.\n- `virtari-native-skeleton`: Placeholder shapes while content loads, and a crossfade to the real content.\n- `virtari-native-slider`: Picks a number or a range by dragging, with marks, a value bubble and a vertical layout.\n- `virtari-native-spinner`: Activity of unknown length in six shapes, five sizes and three speeds.\n- `virtari-native-stepper`: Progress through a few numbered steps, across or down, with a status every step says aloud.\n- `virtari-native-switch`: An on or off setting that takes effect at once, tapped or dragged.\n- `virtari-native-table`: Table parts for small, hand-written tables, with measured columns, sideways scrolling, pinned columns, density, striping and selected rows.\n- `virtari-native-tabs`: Tabs with nine looks, an indicator that travels on a spring and can be dragged, a list that scrolls, and panels that swipe.\n- `virtari-native-tag-input`: Text field that turns words into removable tags, with paste, validation and spoken feedback.\n- `virtari-native-text`: Text and Heading with the Virtari type scale, tones and direction-aware alignment.\n- `virtari-native-textarea`: Multi-line text field that grows with its text between minRows and maxRows.\n- `virtari-native-timeline`: Events in order along a line, vertical or horizontal, with status marks, cards, badges and times.\n- `virtari-native-toast`: Short messages above the app that can be swiped away, stacked, updated by a promise and answered with an action.\n- `virtari-native-toggle`: A button that stays pressed, such as Bold or Favorite.\n- `virtari-native-tokens`: The Virtari theme for React Native: color roles, spacing, sizes, radii, type, shadows, layers and spring laws, resolved from the web tokens.\n- `virtari-native-tooltip`: Short extra words about a control: hold it, hover it or focus it.\n- `virtari-native-tree-view`: Nested rows that unfold in place, with optional single or multiple selection.\n- `virtari-native-utils`: Springs, fades and the small hooks every Virtari Native component is built with.\n- `virtari-native-visually-hidden`: Text that a screen reader speaks and nobody sees.\n\nIcons: import each icon by itself, `import IconCheck from \"@tabler/icons-react-native/IconCheck\"`, because the package index loads thousands. The names are the same as on the web; with the MCP server search the `icons` collection."
+      "body": "# Work with Virtari Native\n\nVirtari Native is the same design system as the web packages, built for React Native. `@virtari-packages/react-tabs` is `@virtari-packages/native-tabs`, with the same exports, part names, prop names, values and defaults wherever they make sense on a phone. There is no CSS: every value is read from a theme object, so the one way to do wrong is to write a literal.\n\n## The loop\n\n1. **Discover.** Find the native package in the list below, or with the MCP server call `list_records` with collection `packages` and `platform: \"react-native\"`. Read its skill (`virtari-native-<name>`) for the exact exports and props. If a web component has no native package yet, compose it from the foundation below; do not port web source by hand.\n2. **Compose.** Build screens from Virtari components, `View` rows and columns with gaps from the theme, and `Surface` for anything with a background. See `virtari-react-native-screens`.\n3. **Check.** Run `node src/virtari/ai/virtari-native-check.mjs` in the project (the checker is installed there by `npx virtari add virtari-ai`; in the Virtari repository it is `native/scripts/virtari-native-check.mjs`), or with the MCP server pass the files to `check_code` with `platform: \"react-native\"`. Fix every finding, then run the project's typecheck and tests. Do not report the work as done while the check fails, and do not add a `virtari-allow` comment without asking the person.\n4. **Look.** Light and dark, right-to-left, the largest system text size, reduced motion, and the surface style the app ships with. On a small phone and a tablet. If you cannot run the app, say so in the report.\n\n## Set up once\n\n```tsx\nimport { VirtariProvider } from \"@virtari-packages/native-core\";\nimport { expoGlass } from \"@virtari-packages/native-glass\";\n\nexport function App() {\n  return (\n    <VirtariProvider theme=\"system\" surfaceStyle=\"tonal\" radius=\"soft\" glass={expoGlass}>\n      <Screens />\n    </VirtariProvider>\n  );\n}\n```\n\n`VirtariProvider` supplies the theme, gestures, safe areas and the place overlays are drawn, and follows the device's dark mode, direction, reduced motion, reduced transparency and contrast settings. Put exactly one at the root. Its props: `theme` (`system`, `light`, `dark`, `dark-oled`), `surfaceStyle` (the five modes), `radius` (`soft`, `sharp`, `round`, `pill`), `density` (`touch`, `compact`), `dir`, `motion`, `colors` (brand overrides by role name), `fonts`, and `glass`. Without `glass`, the glass modes draw solid surfaces. `ThemeScope` re-themes one region.\n\n## Every value comes from the theme\n\n```tsx\nimport { View } from \"react-native\";\nimport { createStyles, useTheme } from \"@virtari-packages/native-core\";\n\nconst useStyles = createStyles((t) => ({\n  row: { flexDirection: \"row\", alignItems: \"center\", gap: t.spacing.clusterGap },\n  title: { ...t.type(\"lg\", \"semibold\"), color: t.color.text },\n}));\n```\n\n| Web | Native |\n| --- | --- |\n| `var(--vds-color-text-muted)` | `theme.color.textMuted` |\n| `var(--vds-space-4)` | `theme.space[4]` |\n| a spacing role such as `var(--vds-stack-gap)` | `theme.spacing.stackGap` (also `labelGap` 6, `clusterGap` 8, `gapRelated` 12, `slotGap` 16, `gapSection` 24, `insetSurface` 24) |\n| `var(--vds-size-md)` | `theme.size.md`, which is 44 at touch density |\n| `var(--vds-radius-card)` | `theme.radius.card` |\n| `font-size` and `line-height` | `theme.type(\"sm\", \"medium\")`, a complete text style |\n| a surface, overlay or navigation background with its border and shadow | `<Surface role=\"surface\" \\| \"overlay\" \\| \"navigation\" radius={…}>` |\n| a transition on a spring token | `springTo(value, \"settle\", reduced)` from `native-utils` |\n| an opacity or color transition | `fadeTo(value, \"fast\")` |\n| `onClick` | `onPress` |\n| `className` and `style` | `style` |\n| `margin-inline-start`, `inset-inline-end` | `marginStart`, `end` |\n| `data-state` selectors | plain props and state |\n| hover | the pressed state; `onHoverIn` exists only with a pointer |\n| `asChild` | `asChild`, through `Slot` or `Pressable` |\n\nThe foundation packages: `native-core` (provider, `useTheme`, `createStyles`, `Surface`, `useDirection`, `useReducedMotion`, `Portal`, field context), `native-tokens` (the theme), `native-utils` (`springTo`, `fadeTo`, `useControllableState`, ref types), `native-primitives` (`Pressable`, `Slot`, `Overlay`, `usePresence`, `useAnchor`, `Collapse`, `FieldFrame`), `native-icons` (`<Icon icon={IconCheck} />`), `native-text` (`Text`, `Heading`), `native-glass` (what draws glass).\n\n## Rules\n\n| ID | Fails on | Do instead | Checked by |\n| --- | --- | --- | --- |\n| VDN001 | hex, `rgb()`, `hsl()`, a gradient string or a named color in styles, color props or anywhere in code; `PlatformColor` and `DynamicColorIOS` | a color role from the tables above | node src/virtari/ai/virtari-native-check.mjs |\n| VDN002 | literal numbers in margin, padding, gap or insets, also added to an inset or a token; strokes other than 1 and 2; a token scaled by an arbitrary factor; a raw `gap` or `padding` prop | a spacing role or `theme.space` | node src/virtari/ai/virtari-native-check.mjs |\n| VDN003 | literal numbers in width, height, their minimum and maximum, and `flexBasis`; a numeric `size` prop on a Virtari component | `theme.size`, `theme.layout`, a size prop, `%` or `flex` | node src/virtari/ai/virtari-native-check.mjs |\n| VDN004 | any literal radius, in a style or a `radius` prop | a `theme.radius` role | node src/virtari/ai/virtari-native-check.mjs |\n| VDN005 | a hand-written `boxShadow` or `filter`, and the `shadow*` and `elevation` styles with literal values | `Surface` or `theme.elevation` | node src/virtari/ai/virtari-native-check.mjs |\n| VDN006 | literal font size, line height, weight, family or letter spacing; numbers given to `theme.type()` | `Text`, `Heading`, `theme.type()` | node src/virtari/ai/virtari-native-check.mjs |\n| VDN007 | any layer number other than `0`, `1`, `-1` | a `theme.layer` role | node src/virtari/ai/virtari-native-check.mjs |\n| VDN008 | `withTiming` or `withSpring` with literal numbers, an easing or no config; literal delays and durations; endless `withRepeat`; `Animated` and `LayoutAnimation` from react-native | `springTo`, `fadeTo` | node src/virtari/ai/virtari-native-check.mjs |\n| VDN010 | a theme name that is not installed, such as `theme.color.foo`, an unknown spring or an unknown role in `colors` | a real name; the checker suggests the closest | node src/virtari/ai/virtari-native-check.mjs |\n| VDN014 | comparing the window width with a number | `theme.breakpoint` | node src/virtari/ai/virtari-native-check.mjs |\n| VDN015 | `theme.palette` and numbered color steps | a semantic color role | node src/virtari/ai/virtari-native-check.mjs |\n| VDN020 | `marginLeft`, `paddingRight`, `left`, `right`, `borderTopLeftRadius`, `textAlign: \"left\"` | start and end | node src/virtari/ai/virtari-native-check.mjs |\n| VDN021 | `position: \"absolute\"`, `StyleSheet.absoluteFill` | layout primitives and overlay components | node src/virtari/ai/virtari-native-check.mjs |\n| VDN022 | negative margins, negative insets, a fixed `translateX` or `translateY` | change the parent's gap or padding role | node src/virtari/ai/virtari-native-check.mjs |\n| VDN025 | `surfaceStyle` on a `ThemeScope` around a single card, field or control | set the mode once, on the app or a large region | node src/virtari/ai/virtari-native-check.mjs |\n| VDN026 | importing `expo-blur`, `expo-glass-effect` or another blur package; `backdropFilter` | `Surface` and `glass={expoGlass}` | node src/virtari/ai/virtari-native-check.mjs |\n| VDN030 | `Text`, `TextInput`, `Pressable`, `Touchable*`, `Switch`, `Modal`, `Button`, `Alert`, `ActivityIndicator` or `SafeAreaView` from react-native; control roles and press handlers on a `View` or a `Text` | the Virtari component | node src/virtari/ai/virtari-native-check.mjs |\n| VDN031 | importing `@virtari-packages/*` in a project that has `virtari.json` | import from the local target | node src/virtari/ai/virtari-native-check.mjs |\n| VDN032 | a field with no `Field` around it and no `accessibilityLabel`; an icon-only or empty button with no `accessibilityLabel` | a `Field` with a label, or `accessibilityLabel` | node src/virtari/ai/virtari-native-check.mjs |\n| VDN033 | `allowFontScaling={false}`, `maxFontSizeMultiplier` below 2 | let the box grow | node src/virtari/ai/virtari-native-check.mjs |\n| VDN034 | a fixed `height` on a box that holds text, except scrollers | `minHeight` with a size role | node src/virtari/ai/virtari-native-check.mjs |\n| VDN035 | importing from `@tabler/icons-react-native` itself | import each icon by its own path | node src/virtari/ai/virtari-native-check.mjs |\n| VDN036 | words directly inside a `View`, `ScrollView` or `Surface`, which crash the app | `Text` or `Heading` | node src/virtari/ai/virtari-native-check.mjs |\n| VDN090 | a `virtari-allow` comment with no rule ID, more than one rule ID, a reason shorter than three words, or no matching finding | write the reason, or delete the comment | node src/virtari/ai/virtari-native-check.mjs |\n\nUntil every rule above has an automatic check, these hold without exception:\n\n1. **No raw values.** No hex color, no number for spacing, size, radius, font size or duration in application styles. Geometry that only a drawing needs lives in a component's `.tokens.ts` file.\n2. **Every pressable is the Virtari `Pressable`** (or a Virtari component built on it). It brings the spring, the press light, the focus ring, the disabled state and a 44 point touch target. Never `TouchableOpacity`, never your own opacity or scale on press.\n3. **Never a bare string in a `View`.** Text goes in `Text` or `Heading` from `native-text`.\n4. **Everything has a role, a name and a state**: `accessibilityRole`, `accessibilityLabel` for anything without visible text, `accessibilityState`. Words come from props, so they can be translated.\n5. **Start and end, never left and right**: `marginStart`, `paddingEnd`, `start`, `end`. Layout mirrors by itself; transforms, gestures and measured positions do not, so multiply those by `useDirection() === \"rtl\" ? -1 : 1`.\n6. **Text grows.** Never a fixed `height` on a box that holds text; use `minHeight`. Never turn off font scaling.\n7. **Springs move things, fades fade them.** Exits are shorter than entrances and never bounce. Pass `useReducedMotion()` to every `springTo`. Never animate a text color with a spring.\n8. **Glass comes from `Surface`.** Never draw your own blur, never lower a fill's opacity, never glass inside glass. Which parts are glass in each surface style is decided by the theme, not by the screen.\n9. **Status is never color alone.** Add an icon, text or shape. A solid fill takes only its own `on…` ink.\n10. **Overlays** use `usePresence`, `Overlay` and `Surface role=\"overlay\"`, with `useAnchor` when they belong to a trigger, and render only while `presence.mounted`.\n\n## The five surface modes\n\nSet `surfaceStyle` once on the provider. Components and `Surface` draw the mode; application code uses the same roles in every mode.\n\n| Mode | Separates by | Use for | Never |\n| --- | --- | --- | --- |\n| `tonal` | lightness | the default: dense product screens that must read the same in light and dark | a border or a shadow on a resting surface |\n| `bordered` | line | data-heavy screens: tables, settings, admin tools | the same border weight on a container and a control, a resting shadow, or a border directly inside a bordered parent |\n| `elevated` | shadow | card-based and marketing layouts | more than three heights (resting, raised or hover, overlay), or a shadow as the only cue in dark |\n| `glass` | blur over the application's own backdrop | media-rich or branded screens where surfaces sit over imagery or color | more than two glass layers, a glass field inside a glass card, or secondary text on thin glass |\n| `liquid-glass` | translucent glass on every surface, control, bar and overlay, each with its own fill, tone filter and rim | applications that want the whole interface in glass over a colorful or moving backdrop; prefer tonal or glass for reading-heavy pages | your own backdrop-filter; a fill with lowered opacity; a blurred surface inside another; more than one tinted element per view |\n\n## Motion\n\n| Spring | Use for | Web | React Native |\n| --- | --- | --- | --- |\n| bud | A small part arriving from its body: chip, tag, clear button. | `--vds-spring-bud` with `--vds-spring-bud-duration` | `springTo(value, \"bud\", reduced)` |\n| gel | A pulled control swinging back to rest. | `--vds-spring-gel` with `--vds-spring-gel-duration` | `springTo(value, \"gel\", reduced)` |\n| glide | A large surface travelling: dialog, drawer, sidebar, carousel, progress. | `--vds-spring-glide` with `--vds-spring-glide-duration` | `springTo(value, \"glide\", reduced)` |\n| press | A control under a finger, a dialog arriving, a checkmark landing. | `--vds-spring-press` with `--vds-spring-press-duration` | `springTo(value, \"press\", reduced)` |\n| quick | Leaving: closing height, a highlight moving between rows. No bounce. | `--vds-spring-quick` with `--vds-spring-quick-duration` | `springTo(value, \"quick\", reduced)` |\n| settle | A selection landing: tab indicator, sidebar, disclosure, list rows. | `--vds-spring-settle` with `--vds-spring-settle-duration` | `springTo(value, \"settle\", reduced)` |\n| slide | A menu or popover opening, a switch knob, an accordion: a selection travelling. | `--vds-spring-slide` with `--vds-spring-slide-duration` | `springTo(value, \"slide\", reduced)` |\n| swell | Hover growth. It wobbles, so keep the scale change small. | `--vds-spring-swell` with `--vds-spring-swell-duration` | `springTo(value, \"swell\", reduced)` |\n\n## Native packages in this snapshot\n\n- `virtari-native-accordion`: A group of rows that open in place, one at a time or several, and FAQAccordion for a list of questions.\n- `virtari-native-alert`: Message in the page about something that happened, in four severities.\n- `virtari-native-alert-dialog`: Confirmation that has to be answered, with action and cancel buttons in the right colors.\n- `virtari-native-avatar`: Round picture of a person with initials as a fallback and stable identity colors.\n- `virtari-native-badge`: Short status, count, dot or removable tag with separate intent and appearance.\n- `virtari-native-bottom-nav`: The bar of three to five destinations at the bottom of a phone screen, with a mark that slides and can be dragged, badges, an action button and glass.\n- `virtari-native-breadcrumb`: Trail of links to the levels above the current screen, with a menu for the folded middle.\n- `virtari-native-button`: Press action with intent colors, five variants, icon slots and a loading state.\n- `virtari-native-button-group`: Related buttons in a row or column, separate or joined into one bar.\n- `virtari-native-card`: Surface for one group of content, with header, content and footer sections and concentric nested corners.\n- `virtari-native-carousel`: Slides that follow the finger and land on a spring, with dots, buttons, looping and autoplay that can be paused.\n- `virtari-native-charts`: Nineteen charts drawn with Skia: lines, bars, shares, flows, grids and live data, with the same props and look as the web pack.\n- `virtari-native-charts-core`: Chart types, number formats, springs, mark sizes and path geometry, the same as on the web.\n- `virtari-native-checkbox`: Independent choices as bare boxes, labeled rows, cards and pills.\n- `virtari-native-chip`: Compact label for a person, filter or selection, with icon, label and remove parts.\n- `virtari-native-code`: Inline code, read-only code blocks and a code editor built on a text input, highlighted by a small built-in tokenizer.\n- `virtari-native-collapsible`: One region that opens and closes in place, with a trigger that announces its state.\n- `virtari-native-color-engine`: OKLCH color scales, contrast checks and accent suggestions in plain JavaScript, and createBrand, which turns a brand color into theme overrides.\n- `virtari-native-color-picker`: Color and gradient editor with a draggable area, sliders, value fields and swatches.\n- `virtari-native-command`: Command palette with fuzzy search, groups and keywords, in a bottom sheet or on the page.\n- `virtari-native-copy-button`: Copies text to the clipboard and shows the result in place.\n- `virtari-native-core`: Provider, theme hooks, Surface, text plumbing, field context and the portal every overlay uses.\n- `virtari-native-data-table`: Data table with sorting, search, filters, selection, paging, endless loading, resizing, cell editing, swipe actions and a card view.\n- `virtari-native-date-picker`: Calendar, range calendar, typed date and time fields, and date pickers that open in a bottom sheet, in any calendar system of @internationalized/date.\n- `virtari-native-dialog`: Modal dialog that stays above the keyboard, with fixed header and footer, a scrolling body and a built-in close button.\n- `virtari-native-drawer`: Panel from any edge that follows the finger, with snap points, a scrolling body that hands over to the drag, and keyboard avoidance.\n- `virtari-native-dropdown-menu`: Menu of actions that grows out of its trigger, with submenus, checkbox and radio items, and slide-to-choose.\n- `virtari-native-editor`: A block editor made of native text inputs: paragraphs, headings, lists, to-dos, quotes, code, dividers and images, inline marks stored as ranges, a formatting bar above the keyboard, and Markdown in and out.\n- `virtari-native-empty-state`: What to show when there is nothing: a picture, a reason and a next step.\n- `virtari-native-fieldset`: Field wires a label, helper text, error and counter to the control inside it; Fieldset groups fields under a legend.\n- `virtari-native-file-upload`: File picking with limits, validation messages and a list with thumbnails, progress, retry and remove.\n- `virtari-native-flag`: Country and region flags at one size and shape. They use the device's own flag emoji, so more than 250 flags add almost nothing to the app.\n- `virtari-native-flow`: A node canvas that pans and pinches, with nodes a finger can drag, SVG edges, handles, controls, a mini map, a layered layout helper and persistence.\n- `virtari-native-form`: Form scope with next-field and submit behaviour, plus FormField, FormItem, FormLabel, FormControl, FormDescription and FormMessage.\n- `virtari-native-glass`: The glass material for VirtariProvider, drawn by the system on iOS 26 and by a blur elsewhere.\n- `virtari-native-header`: App bar with rows for actions, titles and filters, a large title that collapses on scroll, and rows that hide or stay.\n- `virtari-native-icons`: Icon wrapper that takes any Tabler icon and follows the control it sits in.\n- `virtari-native-input`: Single-line text field with icons, addons, a clear button, password reveal and a password strength meter.\n- `virtari-native-kbd`: Keycaps and shortcuts, for tablets and phones with a keyboard attached.\n- `virtari-native-label`: Text that names a control, with a required marker and press-to-focus.\n- `virtari-native-language-picker`: Language choice in a sheet with search, from a catalog of about 240 languages and regional variants, with names in English, Persian, Arabic and the language itself.\n- `virtari-native-layout`: Page and flow primitives: Section, Main, Row, Col, Container, Stack, Cluster, Grid, Sidebar and Center.\n- `virtari-native-nav`: Navigation landmark with links, groups, badges and submenus that unfold in place, open as a popover, or shrink to an icon rail.\n- `virtari-native-number-input`: Number field with plus and minus buttons that repeat while held, optional sideways drag, limits and local digits.\n- `virtari-native-otp-input`: One-time code entry: one real text field under a row of cells, with SMS autofill, paste, and refused and accepted states.\n- `virtari-native-pagination`: Page controls for a list or table: previous and next, page numbers with a highlight that can be dragged, a range, and rows per page.\n- `virtari-native-phone-input`: Phone number field with a searchable country sheet, formatting while typing and an E.164 result.\n- `virtari-native-popover`: Small interactive panel that grows out of its trigger and stays on screen.\n- `virtari-native-primitives`: Behaviour without a look of its own: Pressable, Overlay, presence, anchoring, Collapse, FieldFrame and the draggable selection.\n- `virtari-native-progress`: How much is done, as a bar or a ring, or that work goes on when the amount is unknown.\n- `virtari-native-radio-group`: One choice out of a few, as radios, cards, pills or a segmented bar with a draggable tile.\n- `virtari-native-scroll-area`: A scrolling region with edge fades, arrow buttons, an end-reached callback, or a marquee that can be dragged and paused.\n- `virtari-native-segmented-control`: One choice out of two to five, all visible, on a track whose tile can be dragged.\n- `virtari-native-select`: Select for one value, Combobox for search and several values, and SelectField for a label, help and error. Short lists open as a menu, long ones as a sheet with search.\n- `virtari-native-separator`: Thin line between regions, horizontal or vertical, with optional words in the middle.\n- `virtari-native-sidebar`: Side navigation that is a drawer following the finger on phones and a column that folds into an icon rail on tablets.\n- `virtari-native-skeleton`: Placeholder shapes while content loads, and a crossfade to the real content.\n- `virtari-native-slider`: Picks a number or a range by dragging, with marks, a value bubble and a vertical layout.\n- `virtari-native-spinner`: Activity of unknown length in six shapes, five sizes and three speeds.\n- `virtari-native-stepper`: Progress through a few numbered steps, across or down, with a status every step says aloud.\n- `virtari-native-switch`: An on or off setting that takes effect at once, tapped or dragged.\n- `virtari-native-table`: Table parts for small, hand-written tables, with measured columns, sideways scrolling, pinned columns, density, striping and selected rows.\n- `virtari-native-tabs`: Tabs with nine looks, an indicator that travels on a spring and can be dragged, a list that scrolls, and panels that swipe.\n- `virtari-native-tag-input`: Text field that turns words into removable tags, with paste, validation and spoken feedback.\n- `virtari-native-text`: Text and Heading with the Virtari type scale, tones and direction-aware alignment.\n- `virtari-native-textarea`: Multi-line text field that grows with its text between minRows and maxRows.\n- `virtari-native-theme-switch`: Eight animated switches between the light and the dark theme, with the same drawings as on the web.\n- `virtari-native-theme-transition`: Changes the theme of the whole app behind a wave, dripping paint, a ripple, a circle or blinds, or through water that bends the screen, drawn with Skia.\n- `virtari-native-timeline`: Events in order along a line, vertical or horizontal, with status marks, cards, badges and times.\n- `virtari-native-toast`: Short messages above the app that can be swiped away, stacked, updated by a promise and answered with an action.\n- `virtari-native-toggle`: A button that stays pressed, such as Bold or Favorite.\n- `virtari-native-tokens`: The Virtari theme for React Native: color roles, spacing, sizes, radii, type, shadows, layers and spring laws, resolved from the web tokens.\n- `virtari-native-tooltip`: Short extra words about a control: hold it, hover it or focus it.\n- `virtari-native-tree-view`: Nested rows that unfold in place, with optional single or multiple selection.\n- `virtari-native-utils`: Springs, fades and the small hooks every Virtari Native component is built with.\n- `virtari-native-visually-hidden`: Text that a screen reader speaks and nobody sees.\n\nIcons: import each icon by itself, `import IconCheck from \"@tabler/icons-react-native/IconCheck\"`, because the package index loads thousands. The names are the same as on the web; with the MCP server search the `icons` collection."
     },
     {
       "id": "virtari-react-native-review",
@@ -271082,6 +272070,16 @@
       "packageId": "react-textarea",
       "path": "ai/skills/virtari-react-textarea/SKILL.md",
       "body": "# @virtari-packages/react-textarea\n\nUse the existing package and its composition API. Verify the installed version against this snapshot (0.4.0); do not invent exports, class names, CSS variables, or Tailwind utilities.\n\n**In a project that has `virtari.json`, import this from the local target, for example `<target>/components/<item>`.** Every `@virtari-packages/*` import path below applies only to package-consumer mode, and `virtari check` rejects it in a source-owned project. For props, the component's `.tsx` file in the target is short and authoritative.\n\n## Workflow\n\n1. Read [API and entry points](references/api.md) for exact public names, CSS imports and source types. Before recreating this behavior, inspect `virtari.json` and the configured local target. If `virtari list` shows a matching registry item but it is absent locally, install that exact item with `virtari add <item>` and import the installed source.\n2. Apply the package guidance below; use [examples](references/examples.md) for existing compositions. Examples may require their page helpers and docs scaffolding.\n3. Read [design rules](references/design.md) before changing shape, spacing, surfaces, or interaction. Consume existing `--vds-*` semantic variables and exact `vds-u-*` utilities.\n4. For complete repository context, use MCP `get_record` with collection `packages`, id `react-textarea`, then `read_source` for the returned source IDs. Without MCP, use the source paths in the checked-out repository.\n5. Check keyboard, focus, accessible naming, disabled/error states, RTL and theme behavior applicable to the change. Preserve native form behavior and consumer event handlers.\n\n## Integration rules\n\n- Textarea forwards native textarea attributes, onChange events and an HTMLTextAreaElement ref. Use value/onChange or defaultValue and retain native rows, maxLength, name, form, required and readOnly behavior.\n- Use TextareaField for label, description, error, showCounter and counterFormatter. className/style target the wrapper; textareaClassName/textareaStyle target the native control.\n- Use the shared seven-step size ramp from 2xs to 2xl (md default); inputSize is deprecated. Size controls field geometry, while rows controls initial multiline capacity.\n- Inherit data-surface-style and data-field-tone for surface separation. Leave typingPulse false unless explicitly desired; it is suppressed for readOnly and reduced motion.\n- TextareaField gives explicit invalid priority, then preserves native aria-invalid values, otherwise infers invalid from rendered error content. Zero is valid metadata; empty metadata and null counter formatters do not create dangling IDs; maxLength=0 remains visible.\n\n## Known limits and mistakes to avoid\n\n- There is no autosize, variant or appearance prop in TextareaProps; implement additional behavior explicitly rather than borrowing another library's API.\n- Do not intercept Enter as a submit action by default in a multiline editor, or replace visible help/error text with color alone.\n\nRelated package IDs: `react-input`, `react-fieldset`, `react-form`, `tokens`. Discover their focused skills from the catalog; do not load all packages at once."
+    },
+    {
+      "id": "virtari-react-theme-switch",
+      "name": "virtari-react-theme-switch",
+      "description": "Use when building, reviewing, or troubleshooting @virtari-packages/react-theme-switch. Eight animated light and dark switches, and page transitions that bring the new theme in behind a wave.",
+      "area": "react",
+      "kind": "package",
+      "packageId": "react-theme-switch",
+      "path": "ai/skills/virtari-react-theme-switch/SKILL.md",
+      "body": "# @virtari-packages/react-theme-switch\n\nUse the existing package and its composition API. Verify the installed version against this snapshot (0.1.0); do not invent exports, class names, CSS variables, or Tailwind utilities.\n\n**In a project that has `virtari.json`, import this from the local target, for example `<target>/components/<item>`.** Every `@virtari-packages/*` import path below applies only to package-consumer mode, and `virtari check` rejects it in a source-owned project. For props, the component's `.tsx` file in the target is short and authoritative.\n\n## Workflow\n\n1. Read [API and entry points](references/api.md) for exact public names, CSS imports and source types. Before recreating this behavior, inspect `virtari.json` and the configured local target. If `virtari list` shows a matching registry item but it is absent locally, install that exact item with `virtari add <item>` and import the installed source.\n2. Apply the package guidance below; use [examples](references/examples.md) for existing compositions. Examples may require their page helpers and docs scaffolding.\n3. Read [design rules](references/design.md) before changing shape, spacing, surfaces, or interaction. Consume existing `--vds-*` semantic variables and exact `vds-u-*` utilities.\n4. For complete repository context, use MCP `get_record` with collection `packages`, id `react-theme-switch`, then `read_source` for the returned source IDs. Without MCP, use the source paths in the checked-out repository.\n5. Check keyboard, focus, accessible naming, disabled/error states, RTL and theme behavior applicable to the change. Preserve native form behavior and consumer event handlers.\n\n## Integration rules\n\n- Control ThemeSwitch with checked and onCheckedChange. checked means dark. useTheme supplies both: const { dark, setPreference } = useTheme(); <ThemeSwitch checked={dark} onCheckedChange={(next) => setPreference(next ? \"dark\" : \"light\")} />.\n- Pick a look: sky, pill and dial are tracks; morph, eclipse, horizon, bulb and coin are icon buttons for a header. Sizes are sm, md and lg.\n- effect sets how the page changes. wave and drip cross it from one side, blinds opens slats, ripple and circle grow from the switch, fade blends, none changes in one step. water and droplet bend the page along the edge like light through water, with colored fringes: water crosses from one side and droplet spreads from the switch. transition takes from, origin, duration and crest, the ribbon of color ahead of wave, drip and ripple.\n- startThemeTransition(update, options) runs the same transition from any control, such as a SegmentedControl with light, system and dark.\n- useTheme saves the choice in localStorage, follows the system until there is one, keeps other tabs in step and sets data-theme on the root element. Put themeScript() inline in the document head so the saved theme is there before the first paint.\n- wave and drip only move layers, so they stay smooth while the main thread is busy. Prefer them on heavy pages.\n\n## Known limits and mistakes to avoid\n\n- Set the theme inside onCheckedChange or the update callback, synchronously. A theme set later, for example after a request, is not part of the transition.\n- Do not add a color transition to the whole page. The package turns component color transitions off for the moment of the change.\n- aria-label defaults to \"Dark mode\". Translate it, and keep it the same in both states.\n- water and droplet bend the page only in Chromium browsers. Elsewhere water is wave and droplet is ripple. droplet is placed by script on every frame and filters the whole viewport, so prefer water on heavy pages and on phones.\n- Without view transitions, with reduced motion or with data-vds-no-micro on the root element, the theme changes in one step. Elements with their own view-transition-name lose it while a theme transition runs.\n\nRelated package IDs: `react-switch`, `react-segmented-control`, `tokens`. Discover their focused skills from the catalog; do not load all packages at once."
     },
     {
       "id": "virtari-react-theming",
