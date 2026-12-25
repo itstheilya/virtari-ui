@@ -88,6 +88,7 @@ function HeatGrid({ rows, columns, values, max, columnLabels, variant, labels, d
         tabIndex={0}
         role="group"
         aria-roledescription="chart"
+        {...state.name}
         onKeyDown={onKeyDown}
         onBlur={leave}
         onPointerLeave={leave}

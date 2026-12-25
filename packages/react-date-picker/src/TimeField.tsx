@@ -633,7 +633,3 @@ function nearestValue(values: number[], value: number): number {
     Math.abs(item - value) < Math.abs(nearest - value) ? item : nearest,
   );
 }
-
-function clamp(value: number, min: number, max: number): number {
-  return Math.min(max, Math.max(min, value));
-}

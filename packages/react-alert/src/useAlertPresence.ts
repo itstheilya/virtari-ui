@@ -10,6 +10,24 @@ function gapBelow(node: HTMLElement): number {
   return /flex|grid/.test(style.display) ? parseFloat(style.rowGap) || 0 : 0;
 }
 
+const TABBABLE =
+  'a[href], button:not(:disabled), input:not(:disabled):not([type="hidden"]), select:not(:disabled), textarea:not(:disabled), [tabindex]:not([tabindex^="-"])';
+
+/**
+ * A closing alert takes its Dismiss button away. When the keyboard is on it,
+ * focus would fall to the page start; hand it to the control after the alert,
+ * or before it when the alert was last. A pointer press needs no new focus.
+ */
+function moveFocusOut(node: HTMLElement) {
+  const active = node.ownerDocument.activeElement;
+  if (!active || !node.contains(active) || !active.matches(":focus-visible")) return;
+  const others = Array.from(node.ownerDocument.querySelectorAll<HTMLElement>(TABBABLE)).filter(
+    (element) => !node.contains(element) && element.getClientRects().length > 0,
+  );
+  const after = others.find((element) => node.compareDocumentPosition(element) & Node.DOCUMENT_POSITION_FOLLOWING);
+  (after ?? others[others.length - 1])?.focus({ preventScroll: true });
+}
+
 /**
  * Keeps an alert mounted while it closes, and moves its height so that what is
  * below follows. An alert that is open from the start is simply there.
@@ -32,6 +50,7 @@ export function useAlertPresence<T extends HTMLElement>(open: boolean) {
       changed.current = true;
       return;
     }
+    if (node && !open) moveFocusOut(node);
     if (!node || typeof node.animate !== "function" || prefersReducedMotion()) {
       setMounted(open);
       return;

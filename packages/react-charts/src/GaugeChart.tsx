@@ -47,7 +47,7 @@ export function GaugeChart({ value, min = 0, max = 100, variant = "arc", color =
         <>
           <GaugeDial share={share} variant={variant} color={chartColor(zone?.color ?? color)} height={height} rtl={rtl} marks={zones?.slice(0, -1).map((z) => (z.to - min) / (max - min || 1)) ?? []} />
           <div className="vds-chart-center" data-gauge dir={rtl ? "rtl" : "ltr"}>
-            <ChartValue value={value} format={frame.format} locale={frame.locale} />
+            <ChartValue tight value={value} format={frame.format} locale={frame.locale} />
             {text !== undefined && <span className="vds-chart-caption">{text}</span>}
           </div>
         </>

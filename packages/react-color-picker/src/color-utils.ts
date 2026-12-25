@@ -10,7 +10,6 @@ import type {
   LinearGradientValue,
   RadialGradientValue,
   RgbaColor,
-  SolidColorValue,
 } from "./types";
 
 let stopIdSequence = 0;

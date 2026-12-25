@@ -105,6 +105,8 @@ function App() {
     // Overlay
     const trigger = one('#day .vds-date-picker-trigger'); trigger.focus(); press(trigger); await wait(400);
     const content = one('.vds-date-picker-content');
+    const dialogName = (content.getAttribute('aria-labelledby') ?? '').split(' ').map(id => document.getElementById(id)?.textContent || document.getElementById(id)?.getAttribute('aria-label') || '').join(' ').trim();
+    check('date picker popup is named by its field', content.getAttribute('role') === 'dialog' && dialogName.includes('Day'), dialogName);
     check('calendar opens in the picker direction', Boolean(content) && getComputedStyle(content).direction === 'rtl', content && getComputedStyle(content).direction);
     all('.vds-date-picker-content .vds-calendar-heading-button')[0].click(); await settle();
     button('.vds-date-picker-content', 'Cancel').click(); await settle();

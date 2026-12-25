@@ -26,7 +26,6 @@ import {
 import { Input } from "@virtari-packages/react-input";
 import { Switch } from "@virtari-packages/react-switch";
 import { cn } from "@virtari-packages/utils";
-import { useOpenerFocus } from "../utils/use-opener-focus";
 import { IconGripVertical } from "@virtari-packages/react-icons";
 
 export interface ColumnConfig {
@@ -101,7 +100,6 @@ export function DataTableCustomizeDrawer({
   };
 
   const visibleCount = columns.filter((c) => c.visible).length;
-  const openerFocus = useOpenerFocus();
 
   return (
     <Drawer
@@ -114,7 +112,6 @@ export function DataTableCustomizeDrawer({
       <DrawerContent
         className="vds-data-table-customize-drawer"
         aria-label={title}
-        {...openerFocus}
       >
         <DrawerHeader>
           <div className="vds-data-table-customize-drawer-header">

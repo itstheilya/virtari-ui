@@ -1,3 +1,5 @@
+import "@virtari-packages/react-yoopta-editor/tokens";
+import "@virtari-packages/react-yoopta-editor/styles";
 import { CodeBlock as VirtariCodeBlock } from "@virtari-packages/react-code";
 import { useState } from "react";
 import {

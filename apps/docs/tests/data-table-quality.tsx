@@ -251,12 +251,14 @@ function App() {
     const notCancelled = key(remove, 'Enter'); await settle();
     check('Enter on a chip remove button does not open the filter', notCancelled && chipOpened === 0);
     remove.click(); check('chip remove still works', chipRemoved === 1 && chipOpened === 0);
+    const drawerOpener = one('#filters button'); drawerOpener.focus();
     (setters.drawer as unknown as (open: boolean) => void)(true); await wait(500);
     one('.vds-data-table-filter-drawer-field').click(); await settle();
     check('filter fields are labelled', all('.vds-data-table-filter-config select').every(node => (node as HTMLSelectElement).labels!.length === 1));
     button('.vds-data-table-filter-config', 'Add filter').click(); await settle();
     check('drawer edits do not change the caller state', externalGroups[0].conditions.length === 1, externalGroups[0].conditions.length);
     button('.vds-data-table-filter-drawer-footer', 'Apply').click(); await wait(500);
+    await wait(500); check('filter drawer opened by state returns focus on close', document.activeElement === drawerOpener, document.activeElement?.outerHTML.slice(0, 80));
     check('one condition is added with the value shown', applied[0]?.conditions.length === 2 && applied[0].conditions[1].value === true, JSON.stringify(applied[0]?.conditions));
 
     // Preferences

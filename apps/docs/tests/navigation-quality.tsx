@@ -12,6 +12,10 @@ import { Header, HeaderMain } from "@virtari-packages/react-header";
 import "@virtari-packages/react-header/styles";
 import { isActivePath, Nav, NavGroup, NavItem, NavLabel, NavLink, NavList, NavSubmenu, NavTrigger } from "@virtari-packages/react-nav";
 import "@virtari-packages/react-nav/styles";
+import { PaginationPages, PaginationRoot } from "@virtari-packages/react-pagination";
+import "@virtari-packages/react-pagination/styles";
+import { Stepper, StepperStep } from "@virtari-packages/react-stepper";
+import "@virtari-packages/react-stepper/styles";
 import { ScrollArea } from "@virtari-packages/react-scroll-area";
 import "@virtari-packages/react-scroll-area/styles";
 import { Sidebar, SidebarTrigger } from "@virtari-packages/react-sidebar";
@@ -151,6 +155,16 @@ function App() {
     row.querySelector<HTMLElement>("input")!.focus({ preventScroll: true }); await wait(500);
     check("header: keyboard focus reveals a hidden row", row.getBoundingClientRect().top >= scroller.getBoundingClientRect().top - 1);
 
+    // Translatable names
+    const pageNames = (id: string) => [...document.querySelectorAll(`#${id} .vds-pagination-page-button`)].map(node => node.getAttribute("aria-label")).join("|");
+    check("pagination: page buttons keep their default names", pageNames("pages") === "Page 1|Page 2|Page 3");
+    check("pagination: page buttons take translated names", pageNames("pages-fa") === "صفحه 1|صفحه 2|صفحه 3");
+    const stepText = (id: string) => [...document.querySelectorAll(`#${id} .vds-stepper-label`)].map(node => node.textContent).join("|");
+    check(`stepper: complete and error states are in the text (${stepText("steps")})`, stepText("steps") === "Account, Completed|Payment, Error|Review");
+    check(`stepper: state text can be translated (${stepText("steps-fa")})`, stepText("steps-fa") === "حساب, انجام شد|پرداخت, خطا|بازبینی");
+    const hidden = $("#steps .vds-stepper-sr").getBoundingClientRect();
+    check("stepper: state text takes no room", hidden.width <= 1 && hidden.height <= 1);
+
     setReport(`${lines.filter(line => line.startsWith("PASS")).length}/${lines.length} passed\n${lines.join("\n")}`);
   })().catch(error => setReport(`FAIL ${String(error)}`)); }, []);
 
@@ -172,6 +186,10 @@ function App() {
       <Case title="Marquee"><div id="ticker"><ScrollArea orientation="horizontal" marquee><a href="#one">Sponsor</a></ScrollArea></div></Case>
       <Case title="FAQ"><div id="faq"><FAQAccordion items={[{ id: "x", question: hostile, answer: "a", answerText: "a" }]} /></div></Case>
       <Case title="Group"><Nav><NavGroup id="nav-group" label={`Group ${tick}`}><NavList /></NavGroup></Nav></Case>
+      <Case title="Pagination"><PaginationRoot id="pages" page={0} pageSize={10} total={30} onPageChange={() => {}}><PaginationPages /></PaginationRoot>
+        <PaginationRoot id="pages-fa" page={0} pageSize={10} total={30} onPageChange={() => {}}><PaginationPages pageLabel={page => `صفحه ${page}`} /></PaginationRoot></Case>
+      <Case title="Stepper"><Stepper id="steps" activeStep={2}><StepperStep label="Account" /><StepperStep label="Payment" status="error" /><StepperStep label="Review" /></Stepper>
+        <Stepper id="steps-fa" activeStep={2} completeLabel="انجام شد" errorLabel="خطا"><StepperStep label="حساب" /><StepperStep label="پرداخت" status="error" /><StepperStep label="بازبینی" /></Stepper></Case>
       <Case title="Bottom nav"><BottomNav position="static" currentPath="/foobar" matchStrategy="startsWith">
         <BottomNavItem id="bn-home" href="/" icon={<Glyph />} label="Home" /><BottomNavItem id="bn-foo" href="/foo" icon={<Glyph />} label="Foo" /><BottomNavItem id="bn-foobar" href="/foobar" icon={<Glyph />} label="Foobar" badge={5} />
       </BottomNav></Case>
