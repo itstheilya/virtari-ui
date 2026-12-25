@@ -56,7 +56,7 @@ function RowButton({ icon, label, onPress, disabled, tone }: { icon: IconCompone
       onPress={onPress}
       scale="icon"
       light={ink}
-      radius={theme.radius.control}
+      radius={theme.radius.action}
       ringInset
       style={({ pressed, hovered }) => ({
         width: theme.size.sm, height: theme.size.sm, alignItems: "center", justifyContent: "center",

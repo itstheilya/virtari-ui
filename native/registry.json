@@ -5183,6 +5183,11 @@
           "target": "~/src/virtari/lib/tokens/index.ts"
         },
         {
+          "path": "registry/virtari/virtari-tokens/innerRadius.ts",
+          "type": "registry:file",
+          "target": "~/src/virtari/lib/tokens/innerRadius.ts"
+        },
+        {
           "path": "registry/virtari/virtari-tokens/surfaces.ts",
           "type": "registry:file",
           "target": "~/src/virtari/lib/tokens/surfaces.ts"

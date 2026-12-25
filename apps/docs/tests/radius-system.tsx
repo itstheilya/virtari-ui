@@ -20,7 +20,7 @@ import '@virtari-packages/react-checkbox/styles';
 import '@virtari-packages/react-kbd/styles';
 import '@virtari-packages/react-card/styles';
 const modes=['sharp','soft','round','pill'] as const;
-const roles={sharp:{field:2,action:4,key:0,card:4},soft:{field:12,action:20,key:4,card:20},round:{field:16,action:24,key:6,card:24},pill:{field:16,action:9999,key:6,card:24}};
+const roles={sharp:{field:2,area:2,action:4,key:0,card:4},soft:{field:12,area:12,action:20,key:4,card:20},round:{field:9999,area:16,action:9999,key:6,card:24},pill:{field:9999,area:16,action:9999,key:6,card:24}};
 const frame=()=>new Promise(requestAnimationFrame);
 function Specimen({mode,size,dir}:{mode:typeof modes[number];size:'sm'|'md'|'lg';dir:'ltr'|'rtl'}) {return <section data-sample data-radius={mode} data-size={size} dir={dir} style={{padding:16,border:'1px solid var(--vds-color-border-muted)',borderRadius:12}}>
 <h2>{mode} / {size} / {dir}</h2><div style={{display:'flex',flexWrap:'wrap',gap:12,alignItems:'center'}}>
@@ -31,7 +31,7 @@ function Specimen({mode,size,dir}:{mode:typeof modes[number];size:'sm'|'md'|'lg'
 function App(){const[report,setReport]=useState('Waiting');useEffect(()=>{let alive=true;(async()=>{await document.fonts.ready;await frame();await frame();const out:string[]=[];const check=(name:string,pass:boolean,detail='')=>out.push(`${pass?'PASS':'FAIL'} ${name} ${detail}`);const radius=(el:Element)=>parseFloat(getComputedStyle(el).borderTopLeftRadius);
 const all=Array.from(document.querySelectorAll<HTMLElement>('[data-sample]'));
 for(const sample of all){const mode=sample.dataset.radius as keyof typeof roles;const role=roles[mode];const id=mode+' '+sample.dataset.size+' '+sample.dir;
-for(const selector of ['.vds-input','.vds-textarea','.vds-select-trigger']){const el=sample.querySelector(selector)!;check(id+' '+selector+' field role',radius(el)===role.field,String(radius(el)));}
+for(const selector of ['.vds-input','.vds-textarea','.vds-select-trigger']){const el=sample.querySelector(selector)!;check(id+' '+selector+' field role',radius(el)===(selector==='.vds-textarea'?role.area:role.field),String(radius(el)));}
 for(const selector of ['.vds-button','.vds-toggle'])check(id+' '+selector+' action role',radius(sample.querySelector(selector)!)===role.action);
 check(id+' compact keycap',radius(sample.querySelector('.vds-kbd')!)===role.key);
 check(id+' surface hierarchy',radius(sample.querySelector('[data-test-card]')!)===role.card);

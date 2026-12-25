@@ -15,6 +15,7 @@ Run `node src/virtari/ai/virtari-native-check.mjs --no-allow` in the project fir
 | `padding`, `margin`, `gap`, `top`, `bottom` followed by a number | raw spacing | `theme.space[n]` or a `theme.spacing` role |
 | `fontSize:` or `lineHeight:` followed by a number | raw type | `theme.type(size, weight)` or the `Text` props |
 | `borderRadius:` followed by a number | raw radius | `theme.radius.<role>` |
+| the same `theme.radius` role on a container and on the part lying in its corner | corners that do not follow each other | `innerRadius(outer, gap, own)` |
 | `shadowColor`, `elevation:` followed by a number | hand-made shadow | `Surface`, or `theme.elevation` |
 | `TouchableOpacity`, `TouchableHighlight`, `Pressable` imported from `react-native` | pressable without Virtari feedback | `Pressable` from `@virtari-packages/native-primitives`, or a Virtari component |
 | `marginLeft`, `marginRight`, `paddingLeft`, `paddingRight`, `left:`, `right:`, `textAlign: "left"` | breaks right-to-left | `marginStart`, `paddingEnd`, `start`, `end`, and no fixed text alignment |

@@ -33,7 +33,7 @@ export function OptionRow({ selected, active = false, disabled = false, role = "
       accessibilityState={{ selected }}
       disabled={disabled}
       ringInset
-      radius={theme.radius.md}
+      radius={theme.radius.navItem}
       style={(state) => [
         {
           flexDirection: "row", alignItems: "center", gap: theme.space[3], minHeight: metrics.rowHeight, marginHorizontal: metrics.rowInset,

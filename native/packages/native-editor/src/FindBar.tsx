@@ -23,7 +23,7 @@ function IconButton({ icon, label, onPress, selected, disabled }: { icon: IconCo
       disabled={disabled}
       onPress={onPress}
       scale="icon"
-      radius={theme.radius.control}
+      radius={theme.radius.action}
       style={({ pressed, hovered }) => ({ width: theme.size.sm, height: theme.size.sm, alignItems: "center", justifyContent: "center", backgroundColor: selected ? theme.color.primaryBg : pressed || hovered ? theme.color.surfaceHover : "transparent", opacity: disabled ? theme.opacity.disabled : 1 })}
     >
       <ContentStyleContext.Provider value={{ color: ink, iconSize: 20 }}><Icon icon={icon} /></ContentStyleContext.Provider>
@@ -56,7 +56,7 @@ function Field({ ref, ...props }: TextInputProps & { ref?: React.Ref<TextInputRe
       autoCorrect={false}
       placeholderTextColor={theme.color.textPlaceholder}
       {...props}
-      style={[fieldFrameStyle(theme, { radius: theme.radius.control }), theme.type("sm"), { flexGrow: 1, flexShrink: 1, flexBasis: 140, minHeight: theme.size.sm, color: theme.color.text, paddingHorizontal: theme.space[3], paddingVertical: theme.space[2], includeFontPadding: false }]}
+      style={[fieldFrameStyle(theme, { radius: theme.radius.input }), theme.type("sm"), { flexGrow: 1, flexShrink: 1, flexBasis: 140, minHeight: theme.size.sm, color: theme.color.text, paddingHorizontal: theme.space[3], paddingVertical: theme.space[2], includeFontPadding: false }]}
     />
   );
 }

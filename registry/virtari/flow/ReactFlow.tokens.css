@@ -37,6 +37,7 @@
     --flow-focus-ring-width: 2px;
     --flow-focus-ring-offset: 2px;
     --flow-radius: var(--vds-radius-card, var(--vds-radius-surface, 0.75rem));
+    --flow-controls-radius: var(--vds-radius-segmented, var(--vds-radius-md, 0.5rem));
     --flow-panel-radius: var(--vds-radius-control, var(--vds-radius-md, 0.5rem));
   }
 

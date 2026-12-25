@@ -56,6 +56,7 @@ React Native packages ship no stylesheet. Styles are objects built from the them
 - `durations` (export) from `@virtari-packages/native-tokens`; source: `native/packages/native-tokens/src/index.ts`.
 - `easings` (export) from `@virtari-packages/native-tokens`; source: `native/packages/native-tokens/src/index.ts`.
 - `springLaws` (export) from `@virtari-packages/native-tokens`; source: `native/packages/native-tokens/src/index.ts`.
+- `innerRadius` (export) from `@virtari-packages/native-tokens`; source: `native/packages/native-tokens/src/innerRadius.ts`.
 
 ## Source type declarations
 
@@ -394,5 +395,6 @@ export function tonalSurfaces(scheme: ColorScheme, n: Neutral): SurfaceTable;
 - `native/packages/native-tokens/src/createTheme.ts`
 - `native/packages/native-tokens/src/generated.ts`
 - `native/packages/native-tokens/src/index.ts`
+- `native/packages/native-tokens/src/innerRadius.ts`
 - `native/packages/native-tokens/src/surfaces.ts`
 - `native/packages/native-tokens/package.json`

@@ -102,14 +102,38 @@ Rules that follow from the tables:
 
 | Thing | Name | Default mode |
 | --- | --- | --- |
-| Text field, select, textarea | `theme.radius.control` | 12 |
+| Text field, select | `theme.radius.input` | 12 |
+| Text area, vertical group of fields | `theme.radius.control` | 12 |
 | Button, toggle, tab | `theme.radius.button` | 20 |
 | Card, panel, content group | `theme.radius.card` | 20 |
 | Dialog, drawer, sheet | `theme.radius.dialog` | 28 |
 | Badge, chip, avatar | `theme.radius.badge`, `theme.radius.full` | full |
 | Checkbox, tooltip | `theme.radius.checkbox`, `theme.radius.tooltip` | 8 |
 
-The numbers change with `radius` on the provider (`sharp`, `soft`, `round`, `pill`), which is why the name is used and never the number. A surface nested inside another surface has a smaller radius than its parent. `Card` inside `Card` computes this itself.
+The numbers change with `radius` on the provider (`sharp`, `soft`, `round`, `pill`), which is why the name is used and never the number. In `round` and `pill` every one-line control is a full capsule: button, field, tab, segmented control, toggle, menu row, calendar day. Text areas, cards, dialogs and other surfaces keep a finite corner (16 to 32), and a checkbox stays a rounded square.
+
+### Radius hierarchy
+
+A part inside a rounded container follows the container's curve. There is one formula:
+
+`inner radius = outer radius - gap`, where the gap is the container's border plus its padding, and the result is never below zero.
+
+| Case | Inner radius |
+| --- | --- |
+| The gap is smaller than the outer radius | outer radius minus the gap. A 24 point panel with 4 points of padding holds 20 point rows. |
+| The gap is as large as the outer radius, or larger | The curves are too far apart to be seen as one. The part keeps its own role from the table above, no rounder than the container. It does not become square. |
+| The container is a capsule | The part inside is a capsule too: `theme.radius.full` minus any gap is still full. |
+| A one-line part in a large surface | Its own role. A capsule button in a card is right; the formula sets the least a corner needs, not the most. |
+| The part can hold several lines or rows | A capsule only while it is one line high: `Math.min(theme.radius.input, theme.radius[7])` stops at 24. |
+| Several levels | One level at a time, each from the result of the level around it: 28, a gap of 12, 16, a gap of 8, 8. Never from the outermost corner. |
+| The part touches the edge (gap 0) | The container clips it with `overflow: "hidden"`, or it takes the outer radius minus the border. |
+| Unequal padding | The larger gap of the two sides that meet in that corner. |
+
+Virtari components work this out themselves: segmented controls, tabs, menus, field actions, bottom navigation and `Card` in `Card`. Do not set their inner corners. For a view of your own use `innerRadius(outer, gap, own)` from `@virtari-packages/native-core`; `own` is the role it keeps when the gap is larger than the corner:
+
+```tsx
+const tile = innerRadius(theme.radius.card, theme.space[2], theme.radius.xs);
+```
 
 ### Color: pick by role
 

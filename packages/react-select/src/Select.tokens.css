@@ -53,7 +53,8 @@
     --select-content-border-width: 1px;
     --select-content-radius: var(--vds-radius-select-content, var(--vds-radius-element, 0.5rem));
     --select-content-shadow: var(--vds-overlay-shadow, var(--vds-shadow-lg));
-    --select-content-padding-block: 0;
+    /* Rows lie inside the panel, so their corners can follow it. */
+    --select-content-padding: var(--vds-space-1, 0.25rem);
     --select-content-z-index: var(--vds-z-dropdown, 1500);
 
     --select-content-transition-duration: var(--vds-spring-slide-duration, 330ms);
@@ -68,9 +69,13 @@
   /* ── Item ── */
   .vds-select-item {
     --select-item-gap: var(--vds-space-2, 0.5rem);
-    --select-item-padding-inline: var(--vds-space-3, 0.75rem);
+    --select-item-padding-inline: var(--vds-space-2, 0.5rem);
     --select-item-padding-block: var(--vds-space-2, 0.5rem);
-    --select-item-radius: 0;
+    /* The panel's corner less its border and padding, at most the item role. */
+    --select-item-radius: min(
+      var(--vds-radius-nav-item, 0.5rem),
+      max(0px, calc(var(--select-content-radius, var(--vds-radius-select-content, 1.25rem)) - var(--select-content-border-width, 1px) - var(--select-content-padding, var(--vds-space-1, 0.25rem))))
+    );
     --select-item-font-size: var(--vds-text-sm, 0.875rem);
 
     --select-item-bg: transparent;
@@ -85,7 +90,7 @@
 
   /* ── Label (group heading) ── */
   .vds-select-label {
-    --select-label-padding-inline: var(--vds-space-3, 0.75rem);
+    --select-label-padding-inline: var(--vds-space-2, 0.5rem);
     --select-label-padding-block: var(--vds-space-1-5, 0.375rem);
     --select-label-font-size: var(--vds-text-xs, 0.75rem);
     --select-label-font-weight: var(--vds-font-weight-semibold, 600);
@@ -101,7 +106,7 @@
 
   /* ── Empty state row ── */
   .vds-select-empty {
-    --select-empty-padding-inline: var(--vds-space-3, 0.75rem);
+    --select-empty-padding-inline: var(--vds-space-2, 0.5rem);
     --select-empty-padding-block: var(--vds-space-3, 0.75rem);
     --select-empty-font-size: var(--vds-text-sm, 0.875rem);
     --select-empty-text-color: var(--vds-color-text-muted, #6b7280);

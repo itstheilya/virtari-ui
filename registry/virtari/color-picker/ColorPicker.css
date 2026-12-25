@@ -336,7 +336,7 @@
     inline-size: var(--color-picker-stop-size);
     block-size: var(--color-picker-stop-size);
     /* Chip family — see .vds-color-picker-swatch. */
-    border-radius: var(--vds-radius-xs, 0.25rem);
+    border-radius: var(--vds-radius-color-picker-swatch, var(--vds-radius-xs, 0.25rem));
     border: 2px solid #fff;
     background: var(--color-picker-stop-color);
     transition: scale var(--_give, var(--vds-spring-press-duration, 300ms) var(--vds-spring-press, ease-out));
@@ -495,7 +495,7 @@
     inline-size: 1rem;
     block-size: 1rem;
     padding: 0;
-    border-radius: var(--vds-radius-xs, 0.25rem);
+    border-radius: var(--vds-radius-color-picker-swatch, var(--vds-radius-xs, 0.25rem));
     border: 1px solid rgba(255, 255, 255, 0.15);
     cursor: pointer;
     transition:
@@ -718,7 +718,7 @@
        reads this token. The literal 0.25rem here was mode-invariant, so the
        swatch grid stayed at 4px while every other corner in the picker moved
        with `data-radius`. */
-    border-radius: var(--vds-radius-xs, 0.25rem);
+    border-radius: var(--vds-radius-color-picker-swatch, var(--vds-radius-xs, 0.25rem));
     background-color: transparent;
     cursor: pointer;
     transition:

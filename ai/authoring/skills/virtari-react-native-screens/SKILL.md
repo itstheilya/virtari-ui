@@ -70,7 +70,7 @@ The gap inside a group is always smaller than the gap between groups. Use `gap` 
 5. Touch targets are at least 44 points. Virtari pressables guarantee it; a custom small icon button uses the Virtari `Pressable` with `scale="icon"`.
 6. A long list is a `FlatList` or `SectionList`, never a `ScrollView` with hundreds of children, and never a list nested inside a `ScrollView` in the same direction.
 7. A screen with fields scrolls, sets `keyboardShouldPersistTaps="handled"`, and keeps the primary action reachable when the keyboard is open (inside the scroll content, or in a bar that moves with the keyboard).
-8. Surfaces: a card, panel or sheet is a `Surface` with the radius role for its kind (`theme.radius.card`). Its padding is `theme.spacing.insetSurface`. Do not put a `Surface` directly inside a `Surface` of the same role.
+8. Surfaces: a card, panel or sheet is a `Surface` with the radius role for its kind (`theme.radius.card`). Its padding is `theme.spacing.insetSurface`. A tile inside it takes `innerRadius(theme.radius.card, gap, theme.radius.xs)`, where the gap is the padding between the two. Do not put a `Surface` directly inside a `Surface` of the same role.
 
 ## States every screen needs
 

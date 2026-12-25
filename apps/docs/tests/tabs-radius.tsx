@@ -91,7 +91,7 @@ function App() {
         const content=trigger.querySelector<HTMLElement>('.vds-tabs-trigger-content');
         assert(!!content&&getComputedStyle(content).display==='flex',`${label}: shared icon/text layout`);
       } else if(list.dataset.variant==='boxed') {
-        assert(close(parseFloat(tile.borderTopLeftRadius),mode==='sharp'?2:8),`${label}: boxed curve follows compact mode role`);
+        assert(close(parseFloat(tile.borderTopLeftRadius),{sharp:2,soft:8,round:12,pill:12}[mode]!),`${label}: boxed curve follows compact mode role`);
         assert(close(parseFloat(tile.borderBottomLeftRadius),0),`${label}: boxed attachment stays square`);
       } else if(['underline','line'].includes(list.dataset.variant!)) {
         assert(parseFloat(tile.borderTopLeftRadius)===0,`${label}: line tabs keep a square edge`);

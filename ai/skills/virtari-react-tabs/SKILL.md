@@ -34,7 +34,7 @@ Use the existing package and its composition API. Verify the installed version a
 - Avoid simultaneously enabling root swipeable and TabsPanels swipe handling without interaction testing; they are independent gesture implementations.
 - TabsPanels relies on direct child panels and DOM relationships; arbitrary wrappers or mismatched trigger/panel order can break carousel activation.
 - forceMount retains panel content beyond its active lifetime; verify focusability and screen-reader exposure in any custom offscreen animation instead of assuming mount preservation implies invisibility.
-- The pill shape preset intentionally keeps many container radii finite. Uniform design language means shared semantic radius roles, not one numerical radius for every variant.
+- The round and pill presets make one-line controls capsules and keep container radii finite. Uniform design language means shared semantic radius roles, not one numerical radius for every variant.
 
 Related package IDs: `react-segmented-control`, `react-nav`, `react-scroll-area`, `primitives`, `utils`. Discover their focused skills from the catalog; do not load all packages at once.
 

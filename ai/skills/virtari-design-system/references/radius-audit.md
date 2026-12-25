@@ -8,10 +8,13 @@ These values are Virtari brand decisions, not universal accessibility requiremen
 
 | Role | Sharp | Soft | Round | Pill |
 | --- | ---: | ---: | ---: | ---: |
-| Input, Select, Textarea | 2px | 12px | 16px | 16px |
-| Horizontal segmented track | 2px | 12px | 16px | Capsule |
-| Vertical segmented track | 2px | 12px | 16px | 16px |
-| Button / Toggle | 4px | 20px | 24px | Capsule |
+| Input, Select, date and number fields | 2px | 12px | Capsule | Capsule |
+| Textarea | 2px | 12px | 16px | 16px |
+| Horizontal segmented track | 2px | 12px | Capsule | Capsule |
+| Vertical segmented track | 2px | 12px | 24px | 24px |
+| Button / Toggle | 4px | 20px | Capsule | Capsule |
+| Menu, select and navigation row | 2px | 8px | 24px, less the panel inset | 24px, less the panel inset |
+| Calendar day | 2px | 8px | Circle | Circle |
 | Kbd keycap | 0px | 4px | 6px | 6px |
 | Card / small surface | 4px | 20px | 24px | 24px |
 | Dialog / Drawer | 4px | 28px | 32px | 32px |
@@ -24,7 +27,7 @@ A shared language does not mean identical radii everywhere. Controls, actions, c
 
 - Segmented tracks previously used an 8px cap unrelated to the 12px field role. They now share the control role; indicators and triggers agree on the inner corner. Vertical pill tracks remain finite to avoid tall capsules around short options.
 - Boxed tabs had a fixed 0.5rem corner, bypassing Sharp mode. They now use a mode-aware capped role.
-- Round fields were identical to Soft fields. Round now uses the next finite control step, 16px.
+- Round fields were identical to Soft fields. Round used the next finite control step, 16px, until 2026-12-25; one-line fields are now capsules in Round and Pill.
 - Keycaps used the larger compact-action role. They now keep a smaller 4px Soft / 6px Round cap.
 - Small checkboxes could become visually circular. Their radius now accounts for actual checkbox size.
 - ReactFlow root-only aliases failed to follow a nested radius mode. Aliases now resolve at each mode boundary.
