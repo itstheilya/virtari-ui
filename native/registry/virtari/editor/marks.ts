@@ -1,7 +1,15 @@
 /* Marks: ranges over a text, and how typing moves them. */
 import type { EditorDecoration, EditorMark, EditorMarkType, EditorSegment, EditorSelection, EditorText, EditorToggleMark, EditorTyping } from "./types";
 
-const same = (a: EditorMark, b: EditorMark) => a.type === b.type && a.href === b.href && a.color === b.color && a.id === b.id && a.trigger === b.trigger;
+/** Equal in all but their range, whatever fields a later release adds. */
+function same(a: EditorMark, b: EditorMark): boolean {
+  const one = a as unknown as Record<string, unknown>, two = b as unknown as Record<string, unknown>;
+  for (const key of new Set([...Object.keys(one), ...Object.keys(two)])) {
+    if (key === "start" || key === "end" || one[key] === two[key]) continue;
+    if (typeof one[key] !== "object" || JSON.stringify(one[key]) !== JSON.stringify(two[key])) return false;
+  }
+  return true;
+}
 /** A range holds one of these at most, so a new one replaces what it covers. */
 const SINGLE: readonly EditorMarkType[] = ["link", "color", "highlight", "mention"];
 /** Typing at the end of these does not extend them. */
@@ -22,10 +30,11 @@ export function normalizeMarks(marks: EditorMark[], length = Infinity): EditorMa
   return merged.sort((a, b) => a.start - b.start || a.end - b.end || a.type.localeCompare(b.type));
 }
 
-/** Blocks that hold no marks say so with their type. A cell has no type and always takes them. */
+const MARKED: readonly string[] = ["paragraph", "h1", "h2", "h3", "h4", "h5", "h6", "bullet", "number", "check", "quote", "callout", "toggle"];
+/** Whether a block's type holds marks. A cell has no type and always takes them. */
 const takesMarks = (unit: EditorText) => {
   const type = (unit as { type?: string }).type;
-  return type !== "code" && type !== "divider" && type !== "image" && type !== "table" && type !== "embed";
+  return type === undefined || MARKED.includes(type);
 };
 
 export function withMarks<T extends EditorText>(unit: T, marks: EditorMark[]): T {

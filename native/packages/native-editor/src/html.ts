@@ -2,7 +2,7 @@
 import { readColor } from "./colors";
 import { readStyle, tokenizeHtml } from "./html-tokens";
 import { normalizeMarks } from "./marks";
-import { createBlock, createBlockId } from "./model";
+import { createBlock, createBlockId, isUnknownBlock } from "./model";
 import { isSafeLinkUrl, safeImageSource } from "./safe-url";
 import { MAX_INDENT, type EditorAlignment, type EditorBlock, type EditorBlockType, type EditorCalloutTone, type EditorImageWidth, type EditorMark, type EditorTableCell, type EditorText, type EditorValue } from "./types";
 
@@ -33,6 +33,15 @@ export function tagMarks(tag: string, attrs: Record<string, string>): Style[] {
 
 const HEADING = /^h[1-6]$/;
 const BLOCK_TAGS = new Set(["p", "div", "section", "article", "header", "footer", "main", "nav", "address", "dd", "dt", "dl", "center", "form", "fieldset", "body", "html", "tbody", "tfoot", "caption", "colgroup"]);
+
+/** A block of a later release, as `toHTML` and `toMarkdown` write it. Null for a type this release knows, which has its own tags. */
+export function readUnknownBlock(json: string): EditorBlock | null {
+  try {
+    const parsed = JSON.parse(json) as Partial<EditorBlock> | null;
+    if (!parsed || typeof parsed.type !== "string" || !isUnknownBlock({ type: parsed.type })) return null;
+    return { ...parsed, type: parsed.type, id: createBlockId(), text: typeof parsed.text === "string" ? parsed.text : "" };
+  } catch { return null; }
+}
 
 interface Frame { tag: string; apply?: () => void }
 
@@ -137,6 +146,7 @@ export function fromHTML(html: string): EditorValue {
       if (tag === "thead") { if (table) table.header = true; continue; }
       if (tag === "tr") { if (table) { table.row = []; text = ""; marks = []; } continue; }
       if (tag === "td" || tag === "th") { if (table?.row) { if (tag === "th" && !table.rows.length) table.header = true; text = ""; marks = []; } continue; }
+      if (attrs["data-block"]) { const block = readUnknownBlock(attrs["data-block"]); if (block) push(block); continue; }
       if (attrs["data-embed"]) {
         let data: Record<string, unknown> | undefined;
         try { const parsed: unknown = JSON.parse(attrs["data-data"] ?? "null"); if (parsed && typeof parsed === "object" && !Array.isArray(parsed)) data = parsed as Record<string, unknown>; } catch { /* Not JSON: an embed without data. */ }
