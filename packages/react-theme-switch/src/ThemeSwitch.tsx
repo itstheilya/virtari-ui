@@ -24,6 +24,9 @@ export interface ThemeSwitchProps extends Omit<ComponentPropsWithoutRef<"button"
   ref?: Ref<HTMLButtonElement>;
 }
 
+/** A change the switch already shows and the page does not yet. */
+interface Turn { timer: ReturnType<typeof setTimeout>; change: () => void }
+
 /** Turns the dark theme on and off, and carries the new theme across the page. */
 export function ThemeSwitch({
   checked: given, defaultChecked = false, onCheckedChange, look = "morph", words, size = "md", effect = "ripple", transition,
@@ -36,7 +39,9 @@ export function ThemeSwitch({
   /** What the switch shows while the page has not followed yet. A quick second press turns it back. */
   const [ahead, setAhead] = useState<boolean | null>(null);
   const heading = useRef<boolean | null>(null);
-  const waiting = useRef<{ timer: ReturnType<typeof setTimeout>; change: () => void } | null>(null);
+  const waiting = useRef<Turn | null>(null);
+  /** The page effect that is on now. A change made meanwhile waits for its end, so two never run at once. */
+  const running = useRef<Promise<void> | null>(null);
   const shown = ahead ?? checked;
   const { track, Art } = LOOKS[look];
 
@@ -61,10 +66,21 @@ export function ThemeSwitch({
     };
     const start = () => {
       waiting.current = null;
-      void startThemeTransition(change, { origin: root.current, ...transition, effect });
+      const run: Promise<void> = startThemeTransition(change, { origin: root.current, ...transition, effect }).finally(() => {
+        if (running.current === run) running.current = null;
+      });
+      running.current = run;
     };
-    if (effect === "none" || motionIsOff()) start();
-    else waiting.current = { timer: setTimeout(start, THEME_LEAD), change };
+    if (effect === "none" || motionIsOff()) return start();
+    const turn: Turn = {
+      change,
+      timer: setTimeout(() => {
+        const after = () => { if (waiting.current === turn) start(); };
+        if (running.current) void running.current.then(after, after);
+        else after();
+      }, THEME_LEAD),
+    };
+    waiting.current = turn;
   };
   // Removed while the page was about to follow: the choice still counts.
   useEffect(() => () => {
