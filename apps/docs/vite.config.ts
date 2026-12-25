@@ -72,6 +72,8 @@ export default defineConfig({
     // fails on workspace packages when new consumer files add imports. Order
     // matters: more specific subpaths must appear BEFORE the bare package name.
     alias: [
+      { find: /^@virtari-packages\/surface-liquid-glass\/styles$/, replacement: fileURLToPath(new URL("../../packages/surface-liquid-glass/src/index.css", import.meta.url)) },
+      { find: /^@virtari-packages\/surface-liquid-glass$/, replacement: fileURLToPath(new URL("../../packages/surface-liquid-glass/src/index.ts", import.meta.url)) },
       { find: /^@virtari-packages\/primitives\/switch$/, replacement: fileURLToPath(new URL("../../packages/primitives/src/switch/index.ts", import.meta.url)) },
       { find: /^@virtari-packages\/primitives\/checkbox$/, replacement: fileURLToPath(new URL("../../packages/primitives/src/checkbox/index.ts", import.meta.url)) },
       { find: /^@virtari-packages\/primitives\/radio-group$/, replacement: fileURLToPath(new URL("../../packages/primitives/src/radio-group/index.ts", import.meta.url)) },

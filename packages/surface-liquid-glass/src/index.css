@@ -1,0 +1,10 @@
+/* What the glass renderer needs from the page. Unlayered on purpose: once a part's glass has been
+   drawn, it must win over the part's own fill, border color, shadow and blur. */
+[data-vds-glass-ready] {
+  background: transparent !important;
+  border-color: transparent !important;
+  box-shadow: none !important;
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
+}
+[data-vds-glass-ready] > .vds-button-light { display: none; }
