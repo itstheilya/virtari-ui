@@ -142,7 +142,11 @@ export function Shader<P extends string = string>({
       }, context!);
       if (result === "wait") return;
       stale = false;
-      if (result === "done") area.dataset.ready = "";
+      if (result === "done") {
+        area.dataset.ready = "";
+        // Glass in front of it keeps a picture of the page, which is out of date now.
+        target!.dispatchEvent(new Event("vds-picture", { bubbles: true }));
+      }
       // It did not compile. The plain gradient stays, and the loop ends with the next frame.
       else broken = true;
     }
