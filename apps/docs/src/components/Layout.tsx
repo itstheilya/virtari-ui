@@ -3,8 +3,8 @@ import { useTranslation } from "react-i18next";
 import { Button } from "@virtari-packages/react-button";
 import { Collapsible, CollapsibleTrigger, CollapsibleContent } from "@virtari-packages/react-collapsible";
 import { CopyButton } from "@virtari-packages/react-copy-button";
-import { SegmentedControl, SegmentedControlItem } from "@virtari-packages/react-segmented-control";
-import { IconArrowLeft, IconArrowRight, IconCopy } from "@virtari-packages/react-icons";
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@virtari-packages/react-select";
+import { IconArrowLeft, IconArrowRight, IconChevronDown, IconCopy } from "@virtari-packages/react-icons";
 import { toast } from "@virtari-packages/react-toast";
 import { PreviewPage } from "./Section";
 import { NAV_ITEMS, DOC_PATHS, getInstallItem } from "./navigation";
@@ -25,6 +25,8 @@ type LayoutProps = Pick<SiteSettings, "surfaceStyle" | "onSurfaceStyleChange" | 
  *  itself, because glass over a panel has nothing to bend. */
 const FLOATS = new Set(["button", "button-group", "number-input", "otp-input", "select", "segmented-control", "toggle", "language-picker", "tag-input",
   "avatar", "badge", "chip", "card", "kbd", "dialog", "drawer", "alert-dialog", "toast", "command", "header", "bottom-nav", "sidebar", "table", "data-table"]);
+
+const GLASS = new Set<SurfaceStyle>(["glass", "liquid-glass"]);
 
 export function Layout(p: LayoutProps) {
   const { t } = useTranslation();
@@ -84,27 +86,31 @@ export function Layout(p: LayoutProps) {
     <div className="docs-workspace">
       {p.sidebar}
       <main id="main" tabIndex={-1} className="docs-main">
-        <div className="docs-page-intro">
-          {groupKey && <p className="docs-eyebrow">{t(groupKey)}</p>}
-          <h1>{p.title}</h1>
-          <p className="docs-lead">{p.description}</p>
+        <header className="docs-page-intro">
+          <div className="docs-page-title">
+            {groupKey && <p className="docs-eyebrow">{t(groupKey)}</p>}
+            <h1>{p.title}</h1>
+            <p className="docs-lead">{p.description}</p>
+          </div>
           <div className="docs-page-actions">
             {installItem && <span className="site-command" dir="ltr"><code>{install}</code><CopyButton text={install} copyLabel={say("Copy install command", "کپی فرمان نصب")} /></span>}
             <Button variant="ghost" color="contrast" leftSection={<IconCopy size={16}/>} onClick={copyPage}>{say("Copy page", "کپی صفحه")}</Button>
           </div>
-        </div>
-        {component && <div className="docs-stage" data-floats={FLOATS.has(p.activePage) || undefined}>
-          {/* Names the sample for heading navigation: its own titles are h3, and would follow the h1 directly. */}
-          <h2 className="site-hidden-heading">{say("Live preview", "پیش‌نمایش زنده")}</h2>
-          <Backdrop name="glass" />
-          <div className="docs-stage-body" data-vds-liquid={FLOATS.has(p.activePage) ? undefined : "on"}><Specimen id={p.activePage} /></div>
+        </header>
+        {component && <section className="docs-stage" data-floats={FLOATS.has(p.activePage) || undefined}>
+          {/* Only glass needs a picture behind it. In the other styles the sample stands on a quiet ground. */}
+          {GLASS.has(p.surfaceStyle) && <Backdrop name="glass" />}
           <div className="docs-stage-bar">
-            <SegmentedControl size="sm" value={p.surfaceStyle} onValueChange={value => p.onSurfaceStyleChange(value as SurfaceStyle)} aria-label={say("Surface style for every preview", "سبک سطح همهٔ نمونه‌ها")}>
-              {SURFACES.map(surface => <SegmentedControlItem key={surface.id} value={surface.id}>{pick(surface.name)}</SegmentedControlItem>)}
-            </SegmentedControl>
+            <h2>{say("Live preview", "پیش‌نمایش زنده")}</h2>
+            {/* A menu, not a row of tabs: many samples have a row of tabs of their own. */}
+            <Select value={p.surfaceStyle} onValueChange={value => p.onSurfaceStyleChange(value as SurfaceStyle)}>
+              <SelectTrigger className="docs-stage-style" size="sm" aria-label={say("Surface style for every preview", "سبک سطح همهٔ نمونه‌ها")}><SelectValue /></SelectTrigger>
+              <SelectContent>{SURFACES.map(surface => <SelectItem key={surface.id} value={surface.id}>{pick(surface.name)}</SelectItem>)}</SelectContent>
+            </Select>
           </div>
-        </div>}
-        {sections.length > 1 && <Collapsible className="docs-mobile-toc"><CollapsibleTrigger asChild><Button color="contrast" variant="soft" size="lg" fullWidth>{say("On this page", "در این صفحه")}</Button></CollapsibleTrigger><CollapsibleContent>{sectionLinks}</CollapsibleContent></Collapsible>}
+          <div className="docs-stage-body" data-vds-liquid={FLOATS.has(p.activePage) ? undefined : "on"}><Specimen id={p.activePage} /></div>
+        </section>}
+        {sections.length > 1 && <Collapsible className="docs-mobile-toc"><CollapsibleTrigger asChild><Button color="contrast" variant="soft" size="xl" fullWidth rightSection={<IconChevronDown size={18}/>}>{say("On this page", "در این صفحه")}</Button></CollapsibleTrigger><CollapsibleContent>{sectionLinks}</CollapsibleContent></Collapsible>}
         <PreviewPage value={component ? p.activePage : null}>
           <div className="docs-content" data-loading={p.contentReady ? undefined : ""} ref={contentRef} key={p.activePage}>{p.children}</div>
         </PreviewPage>

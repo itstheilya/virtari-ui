@@ -19,12 +19,13 @@ Use the existing package and its composition API. Verify the installed version a
 
 ## Integration rules
 
-- Compose CommandRoot with CommandInput and CommandList; put CommandGroup, CommandItem, CommandEmpty and optional Loading/Separator inside. Equivalent namespaced exports are Command.Root/Input/List/Group/Item/Empty/Loading/Separator.
+- Compose CommandRoot with CommandInput and CommandList; put CommandGroup, CommandItem, CommandEmpty and optional Loading/Separator inside. CommandFooter goes after CommandList. Equivalent namespaced exports are Command.Root/Input/List/Group/Item/Empty/Loading/Separator/Footer.
+- CommandInput takes leftSection (a search icon, hidden from screen readers) and rightSection (a close button or key hint). Give touch users a visible close button there, because they have no Escape key. Hide a CommandFooter of key hints on touch screens.
 - CommandDialog is controlled: provide open and onOpenChange. It adds CommandRoot internally, so put Input/List children directly inside the dialog rather than nesting another Root.
 - No global hotkey is bound by default. Opt in with hotkey='mod+k' (or a string array); this toggle is allowed while an input is focused. Match any displayed key hint with the actual binding.
 - CommandItem shortcut is display-only, rendered by KbdShortcut for the current platform. Bind the real action with the exported useHotkey if a global keyboard action is intended; use item onSelect for palette activation.
 - Use item leftSection/rightSection for aligned supporting content. leftSection is aria-hidden, so put the action's accessible text in children. Native cmdk value/filter/shouldFilter and input value/onValueChange behavior are inherited rather than replaced.
-- CommandDialog supplies a hidden accessible title by default and restores focus to the actual opener on close. Consumer autofocus handlers can prevent its restoration. Its default md width is the command-specific 40rem ceiling; other sizes use the Dialog ramp.
+- CommandDialog supplies a hidden accessible title by default and restores focus to the actual opener on close. Consumer autofocus handlers can prevent its restoration. Its default md width is the command-specific 40rem ceiling; other sizes use the Dialog ramp. It is held by its top edge, set with --command-dialog-top, so the field stays still while results change.
 - Import react-command/styles plus react-dialog/styles for CommandDialog and react-kbd/styles for shortcut badges; component CSS is not auto-imported by JavaScript.
 
 ## Known limits and mistakes to avoid

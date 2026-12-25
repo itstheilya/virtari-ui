@@ -78,6 +78,7 @@
 @import "@virtari-packages/react-timeline/styles";
 
 /* Docs app styles */
+@import "./scale.css";
 @import "./docs.css";
 @import "./gray-shade-maker.css";
 @import "./color-generator.css";

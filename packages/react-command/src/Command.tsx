@@ -56,24 +56,37 @@ export const CommandRoot = forwardRef<HTMLDivElement, CommandRootProps>(
  * ──────────────────────────────────────────────────────────── */
 
 export interface CommandInputProps
-  extends ComponentPropsWithoutRef<typeof CommandPrimitive.Input> {}
+  extends ComponentPropsWithoutRef<typeof CommandPrimitive.Input> {
+  /** Before the text, such as a search icon. Decorative: hidden from screen readers. */
+  leftSection?: ReactNode;
+  /** After the text, such as a key hint or a close button. */
+  rightSection?: ReactNode;
+}
 
 export const CommandInput = forwardRef<HTMLInputElement, CommandInputProps>(
-  function CommandInput({ className, ...props }, ref) {
+  function CommandInput({ className, leftSection, rightSection, ...props }, ref) {
     return (
       <div className="vds-command-input-wrapper">
+        {leftSection ? (
+          <span className="vds-command-input-left" aria-hidden="true">
+            {leftSection}
+          </span>
+        ) : null}
         <CommandPrimitive.Input
           ref={ref}
           className={cn("vds-command-input", className)}
           {...props}
         />
+        {rightSection ? (
+          <span className="vds-command-input-right">{rightSection}</span>
+        ) : null}
       </div>
     );
   },
 );
 
 /* ────────────────────────────────────────────────────────────
- * List, Group, Item, Empty, Loading, Separator
+ * List, Group, Item, Empty, Loading, Separator, Footer
  * ──────────────────────────────────────────────────────────── */
 
 /**
@@ -119,8 +132,23 @@ export const CommandList = forwardRef<HTMLDivElement, CommandListProps>(
     // Results that mount later, while typing, must appear at once.
     const [entering, setEntering] = useState(true);
     useEffect(() => {
-      const timer = window.setTimeout(() => setEntering(false), 250);
-      return () => window.clearTimeout(timer);
+      const list = groupsRef.current;
+      // cmdk scrolls the first item into view while the list is still opening,
+      // which would leave the heading above it cut off.
+      const holdTop = () => {
+        const selected = list?.querySelector('[cmdk-item][data-selected="true"]');
+        if (list && selected === list.querySelector("[cmdk-item]")) list.scrollTop = 0;
+      };
+      const observer = typeof ResizeObserver === "undefined" ? null : new ResizeObserver(holdTop);
+      if (list) observer?.observe(list);
+      const timer = window.setTimeout(() => {
+        observer?.disconnect();
+        setEntering(false);
+      }, 250);
+      return () => {
+        observer?.disconnect();
+        window.clearTimeout(timer);
+      };
     }, []);
     return (
       <CommandPrimitive.List
@@ -242,3 +270,12 @@ export const CommandSeparator = forwardRef<
     />
   );
 });
+
+export interface CommandFooterProps extends ComponentPropsWithoutRef<"div"> {}
+
+/** A quiet row under the results, for key hints or a link to more. It stays in place while the results scroll. */
+export const CommandFooter = forwardRef<HTMLDivElement, CommandFooterProps>(
+  function CommandFooter({ className, ...props }, ref) {
+    return <div ref={ref} className={cn("vds-command-footer", className)} {...props} />;
+  },
+);

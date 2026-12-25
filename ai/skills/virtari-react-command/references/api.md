@@ -31,6 +31,7 @@ Use CSS entry points only if they appear in this map. Foundation CSS packages ex
 - `CommandEmpty` (export) from `@virtari-packages/react-command`; source: `packages/react-command/src/index.ts`.
 - `CommandLoading` (export) from `@virtari-packages/react-command`; source: `packages/react-command/src/index.ts`.
 - `CommandSeparator` (export) from `@virtari-packages/react-command`; source: `packages/react-command/src/index.ts`.
+- `CommandFooter` (export) from `@virtari-packages/react-command`; source: `packages/react-command/src/index.ts`.
 - `CommandDialog` (export) from `@virtari-packages/react-command`; source: `packages/react-command/src/index.ts`.
 - `CommandRootProps` (type) from `@virtari-packages/react-command`; source: `packages/react-command/src/index.ts`.
 - `CommandInputProps` (type) from `@virtari-packages/react-command`; source: `packages/react-command/src/index.ts`.
@@ -40,6 +41,7 @@ Use CSS entry points only if they appear in this map. Foundation CSS packages ex
 - `CommandEmptyProps` (type) from `@virtari-packages/react-command`; source: `packages/react-command/src/index.ts`.
 - `CommandLoadingProps` (type) from `@virtari-packages/react-command`; source: `packages/react-command/src/index.ts`.
 - `CommandSeparatorProps` (type) from `@virtari-packages/react-command`; source: `packages/react-command/src/index.ts`.
+- `CommandFooterProps` (type) from `@virtari-packages/react-command`; source: `packages/react-command/src/index.ts`.
 - `CommandDialogProps` (type) from `@virtari-packages/react-command`; source: `packages/react-command/src/index.ts`.
 - `formatCombo` (export) from `@virtari-packages/react-command`; source: `packages/react-command/src/index.ts`.
 - `parseCombo` (export) from `@virtari-packages/react-command`; source: `packages/react-command/src/index.ts`.
@@ -61,7 +63,12 @@ Source: `packages/react-command/src/Command.tsx`
 
 ```tsx
 export interface CommandInputProps
-  extends ComponentPropsWithoutRef<typeof CommandPrimitive.Input> {}
+  extends ComponentPropsWithoutRef<typeof CommandPrimitive.Input> {
+  /** Before the text, such as a search icon. Decorative: hidden from screen readers. */
+  leftSection?: ReactNode;
+  /** After the text, such as a key hint or a close button. */
+  rightSection?: ReactNode;
+}
 ```
 
 Source: `packages/react-command/src/Command.tsx`
@@ -113,6 +120,12 @@ Source: `packages/react-command/src/Command.tsx`
 ```tsx
 export interface CommandSeparatorProps
   extends ComponentPropsWithoutRef<typeof CommandPrimitive.Separator> {}
+```
+
+Source: `packages/react-command/src/Command.tsx`
+
+```tsx
+export interface CommandFooterProps extends ComponentPropsWithoutRef<"div"> {}
 ```
 
 Source: `packages/react-command/src/CommandDialog.tsx`
