@@ -82,6 +82,10 @@ Repository-generated reference for the current Virtari packages. Read individual
 - [@virtari-packages/react-tree-view](/ai/skills/virtari-react-tree-view/SKILL.md): Hierarchical item display with controlled expansion and optional single/multiple selection; current keyboard behavior is limited.
 - [@virtari-packages/react-visually-hidden](/ai/skills/virtari-react-visually-hidden/SKILL.md): Keep short accessible text in the accessibility tree while visually hiding it with the shared core utility.
 - [@virtari-packages/react-yoopta-editor](/ai/skills/virtari-react-yoopta-editor/SKILL.md): Yoopta block editor with Virtari chrome and plugins, distinct document state and extension exports.
+- [@virtari-packages/surface-bordered](/ai/skills/virtari-surface-bordered/SKILL.md): The bordered surface mode as its own install, for data-heavy screens such as tables, settings and admin tools. Surfaces separate by a line.
+- [@virtari-packages/surface-elevated](/ai/skills/virtari-surface-elevated/SKILL.md): The elevated surface mode as its own install, for card-based and marketing layouts. Surfaces separate by a shadow.
+- [@virtari-packages/surface-glass](/ai/skills/virtari-surface-glass/SKILL.md): The glass surface mode as its own install, for interfaces over media or a colorful backdrop. Surfaces separate by a blurred backdrop.
+- [@virtari-packages/surface-liquid-glass](/ai/skills/virtari-surface-liquid-glass/SKILL.md): The liquid glass surface mode as its own install, for interfaces that should look like one lit sheet of glass. Surfaces separate by liquid glass, on surfaces and controls.
 - [@virtari-packages/tokens](/ai/skills/virtari-tokens/SKILL.md): CSS design tokens with theme, surface, radius, spacing, layout, typography and motion roles.
 - [@virtari-packages/utilities](/ai/skills/virtari-utilities/SKILL.md): Finite generated vds-u-* CSS classes for layout, spacing, sizing, positioning, overflow and z-index.
 - [@virtari-packages/utils](/ai/skills/virtari-utils/SKILL.md): JavaScript and React helpers for class joining, refs, native reset, direction and platform-aware shortcuts.

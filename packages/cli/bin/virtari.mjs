@@ -37,11 +37,12 @@ function parseArguments(argv) {
     skills: true,
     skillsDir: undefined,
     area: undefined,
+    surface: undefined,
     json: false,
   };
   for (let index = 0; index < argv.length; index += 1) {
     const argument = argv[index];
-    if (argument === "--cwd" || argument === "--registry" || argument === "--target" || argument === "--skills-dir" || argument === "--area") {
+    if (argument === "--cwd" || argument === "--registry" || argument === "--target" || argument === "--skills-dir" || argument === "--area" || argument === "--surface") {
       const value = argv[index + 1];
       if (!value || value.startsWith("--")) fail(`${argument} requires a value.`);
       options[argument === "--skills-dir" ? "skillsDir" : argument.slice(2)] = value;
@@ -64,7 +65,7 @@ function printHelp() {
   console.log(`Virtari source CLI
 
 Usage:
-  virtari init [--target src/virtari] [--registry <url-or-path>] [--skills-dir .agents/skills] [--no-skills] [--no-install]
+  virtari init [--surface <mode,...>] [--target src/virtari] [--registry <url-or-path>] [--skills-dir .agents/skills] [--no-skills] [--no-install]
   virtari add <item...> [--overwrite] [--dry-run] [--no-install]
   virtari list [--json]
   virtari diff <item...> [--json]
@@ -73,6 +74,10 @@ Usage:
   virtari skills list [--area <area>] [--json]
   virtari skills add [skill...] [--area <area>] [--skills-dir .agents/skills] [--overwrite] [--dry-run]
   virtari skills sync [skill...] [--area <area>] [--skills-dir .agents/skills] [--dry-run]
+
+Surface modes are tonal (the default, always installed), bordered, elevated,
+glass and liquid-glass. Each is installed on its own: name one with --surface,
+or add it later with virtari add surface-<mode>.
 
 Skill areas are react, react-native, design-file and all. Without a skill
 name or --area, the React and design file skills are installed, and the
@@ -414,6 +419,31 @@ async function mergeDependencies(cwd, dependencies, dryRun) {
   return added;
 }
 
+const SURFACE_MODES = ["tonal", "bordered", "elevated", "glass", "liquid-glass"];
+
+function surfaceItems(value) {
+  const modes = (value ?? "tonal").split(",").map((mode) => mode.trim()).filter(Boolean);
+  const unknown = modes.filter((mode) => !SURFACE_MODES.includes(mode));
+  if (unknown.length) fail(`Unknown surface mode: ${unknown.join(", ")}. Use ${SURFACE_MODES.join(", ")}.`);
+  return modes.filter((mode) => mode !== "tonal").map((mode) => `surface-${mode}`);
+}
+
+const SURFACE_IMPORT = /^@import "\.\.\/surfaces\/([a-z-]+)\/index\.css";\r?\n?/gm;
+
+// styles/index.css imports the modes a project has installed, which the registry
+// cannot know. The imports already there stay, new modes go after them, and the
+// rest of the file follows the usual rule for edited files.
+async function withSurfaceImports(destination, content, items) {
+  const current = existsSync(destination) ? await readFile(destination, "utf8") : "";
+  const installed = [...current.matchAll(SURFACE_IMPORT)].map((match) => match[1]);
+  const added = items.filter((item) => item.name.startsWith("surface-")).map((item) => item.name.slice(8));
+  const modes = [...new Set([...installed, ...added])];
+  return {
+    content: `${content}${modes.map((mode) => `@import "../surfaces/${mode}/index.css";\n`).join("")}`,
+    managed: current.replace(SURFACE_IMPORT, "") === content,
+  };
+}
+
 async function createPlan({ cwd, registryData, config, itemNames }) {
   const items = resolveItems(registryData.value, itemNames);
   const files = new Map();
@@ -432,7 +462,8 @@ async function createPlan({ cwd, registryData, config, itemNames }) {
       const content = contents[index];
       const previous = files.get(destination);
       if (previous && previous.content !== content) fail(`Two registry files target ${path.relative(cwd, destination)}.`);
-      files.set(destination, { content, item: item.name, source: file.path });
+      const entry = item.name === "virtari-base" && file.target.endsWith("/styles/index.css") ? await withSurfaceImports(destination, content, items) : { content };
+      files.set(destination, { ...entry, item: item.name, source: file.path });
   }
   return { items, files, dependencies: [...dependencies].sort() };
 }
@@ -454,7 +485,7 @@ async function installPlan({ cwd, registryData, config, plan, overwrite, dryRun,
     }
     const current = await readFile(destination, "utf8");
     if (current === file.content) unchanged.push(destination);
-    else if (overwrite) changed.push([destination, file]);
+    else if (overwrite || file.managed) changed.push([destination, file]);
     else conflicts.push(path.relative(cwd, destination));
   }
   if (conflicts.length) fail(`Edited files would be overwritten:\n${conflicts.map((file) => `  ${file}`).join("\n")}\nRun \"virtari diff\" first, then pass --overwrite only if intended.`);
@@ -486,7 +517,15 @@ async function installPlan({ cwd, registryData, config, plan, overwrite, dryRun,
   return { items: plan.items.map((item) => item.name), written: changed.length, unchanged: unchanged.length, dependencies: addedDependencies };
 }
 
+function printSurfaceHelp(items) {
+  for (const item of items) {
+    const name = typeof item === "string" ? item : item.name;
+    if (name.startsWith("surface-")) console.log(`Turn on ${name.slice(8)} with data-surface-style="${name.slice(8)}" on the <html> element.`);
+  }
+}
+
 async function commandInit(options) {
+  const surfaces = surfaceItems(options.surface);
   if (!existsSync(path.join(options.cwd, "package.json"))) fail(`No package.json found in ${options.cwd}.`);
   const configPath = path.join(options.cwd, CONFIG_NAME);
   let config = await readConfig(options.cwd, false);
@@ -518,13 +557,14 @@ async function commandInit(options) {
   }
   const registryData = await readJson(options.registry ?? config.registry ?? DEFAULT_REGISTRY, options.cwd);
   validateRegistry(registryData.value);
-  const plan = await createPlan({ cwd: options.cwd, registryData, config, itemNames: ["virtari-base"] });
+  const plan = await createPlan({ cwd: options.cwd, registryData, config, itemNames: ["virtari-base", ...surfaces] });
   const result = await installPlan({ cwd: options.cwd, registryData, config, plan, overwrite: options.overwrite, dryRun: options.dryRun, install: options.install && config.install !== false });
   const skillsEnabled = options.skills && config.skills?.install !== false;
   const skillResult = skillsEnabled
     ? await installSkills({ cwd: options.cwd, config, names: [], area: options.area, skillsDirectory: options.skillsDir, overwrite: options.overwrite, dryRun: options.dryRun })
     : null;
   console.log(`Initialized Virtari in ${path.relative(process.cwd(), options.cwd) || "."} (${result.written} files).`);
+  if (!options.dryRun) printSurfaceHelp(surfaces);
   if (skillResult) console.log(`${options.dryRun ? "Would install" : "Installed"} ${skillResult.skills.length} AI skills in ${skillResult.directory} (${skillResult.written} files, ${skillResult.unchanged} unchanged).`);
 }
 
@@ -542,6 +582,7 @@ async function commandAdd(names, options) {
   const result = await installPlan({ cwd: options.cwd, registryData, config, plan, overwrite: options.overwrite, dryRun: options.dryRun, install: options.install && config.install !== false });
   const verb = options.dryRun ? "Would install" : "Installed";
   console.log(`${verb} ${result.items.join(", ")} (${result.written} files, ${result.unchanged} unchanged).`);
+  if (!options.dryRun) printSurfaceHelp(result.items);
   if (result.dependencies.length) console.log(`${options.dryRun ? "Would add" : "Added"} dependencies: ${result.dependencies.join(", ")}`);
 }
 

@@ -39,16 +39,19 @@ export function readRuleTables(documents, checkerRules) {
 
 /** One record per data-surface-style value, with the tokens its selector sets. */
 export function buildModes(authoredModes, tokens, nativeSurfaceSource) {
+  // Tonal is the default, so it is written on the bare selectors of the tokens. Every other mode is a surface-* package.
+  const isTonal = token => token.sourceId === 'packages/tokens/src/surface-styles.css' && /^(:root|\[data-surface-style\])/.test(token.selector);
   const selectorOf = id => new RegExp(`\\[data-surface-style=["']?${id}["']?\\]`);
-  const inSource = new Set(tokens.flatMap(token => Array.from(token.selector.matchAll(/\[data-surface-style=["']?([a-z-]+)["']?\]/g), match => match[1])));
+  const inSource = new Set(['tonal', ...tokens.flatMap(token => Array.from(token.selector.matchAll(/\[data-surface-style=["']?([a-z-]+)["']?\]/g), match => match[1]))]);
   for (const mode of authoredModes) if (!inSource.has(mode.id)) throw new Error(`Authored surface mode ${mode.id} is not defined by any [data-surface-style] selector`);
   for (const id of inSource) if (!authoredModes.some(mode => mode.id === id)) throw new Error(`Surface mode ${id} has no authored guidance in ai/authoring`);
   return authoredModes.map(mode => {
-    const own = tokens.filter(token => selectorOf(mode.id).test(token.selector));
+    const own = tokens.filter(token => mode.id === 'tonal' ? isTonal(token) : selectorOf(mode.id).test(token.selector));
     const names = [...new Set(own.map(token => token.name))].sort();
     return {
       ...mode,
       attribute: 'data-surface-style',
+      install: mode.id === 'tonal' ? null : `virtari add surface-${mode.id}`,
       react: `<html data-surface-style="${mode.id}">, or the same attribute on one large region`,
       reactNative: new RegExp(`SurfaceStyle\\s*=[^;]*["']${mode.id}["']`).test(nativeSurfaceSource ?? '') ? `<VirtariProvider surfaceStyle="${mode.id}">` : null,
       tokenNames: names,

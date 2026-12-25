@@ -35,11 +35,15 @@ function normalizeSource(content) {
   return content.replace(/\r\n/g, "\n").replace(/\n*$/, "\n");
 }
 
+const isSurface = (directory) => directory.startsWith("surface-");
+
 function itemName(directory) {
+  if (isSurface(directory)) return directory;
   return directory.startsWith("react-") ? directory.slice(6) : `virtari-${directory}`;
 }
 
 function targetDirectory(directory) {
+  if (isSurface(directory)) return `src/virtari/surfaces/${directory.slice(8)}`;
   if (directory.startsWith("react-")) return `src/virtari/components/${directory.slice(6)}`;
   if (["core", "tokens", "utilities"].includes(directory)) return `src/virtari/styles/${directory}`;
   return `src/virtari/lib/${directory}`;
@@ -47,7 +51,7 @@ function targetDirectory(directory) {
 
 function registryType(directory) {
   if (directory.startsWith("react-")) return "registry:ui";
-  if (["core", "tokens", "utilities"].includes(directory)) return "registry:style";
+  if (["core", "tokens", "utilities"].includes(directory) || isSurface(directory)) return "registry:style";
   return "registry:lib";
 }
 
@@ -104,7 +108,7 @@ function sourceCandidate(info, subpath) {
   } else {
     candidates.push("src/index.ts", "src/index.tsx", "src/index.css");
   }
-  if (!subpath && ["core", "tokens", "utilities"].includes(info.directory)) {
+  if (!subpath && (["core", "tokens", "utilities"].includes(info.directory) || isSurface(info.directory))) {
     candidates.unshift("src/index.css");
   }
   for (const candidate of candidates) {
@@ -209,7 +213,7 @@ async function dependencyData(info, packageByName) {
     const dependency = externalDependency(name, range);
     if (dependency) dependencies.add(dependency);
   }
-  if (info.directory.startsWith("react-")) registryDependencies.add(registryAddress("virtari-base"));
+  if (info.directory.startsWith("react-") || isSurface(info.directory)) registryDependencies.add(registryAddress("virtari-base"));
   return {
     registryDependencies: [...registryDependencies].sort(),
     dependencies: [...dependencies].sort(),
@@ -361,7 +365,9 @@ async function createOutput() {
       files,
       docs: info.directory.startsWith("react-")
         ? `Import from "./src/virtari/components/${info.item}". Source and styles are installed into your project and can be edited.`
-        : undefined,
+        : isSurface(info.directory)
+          ? `The Virtari CLI adds "../surfaces/${info.directory.slice(8)}/index.css" to src/virtari/styles/index.css. With another CLI, add that import after the tokens. Then set data-surface-style="${info.directory.slice(8)}" on the document root.`
+          : undefined,
     });
   }
 

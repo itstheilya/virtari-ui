@@ -57353,6 +57353,1954 @@
       "line": 66
     },
     {
+      "id": "packages/surface-bordered/src/index.css:7:5",
+      "name": "--vds-color-mode-overlay-bordered",
+      "value": "var(--vds-color-neutral-1)",
+      "selector": ":root, [data-theme]",
+      "conditions": [
+        "@layer tokens"
+      ],
+      "category": "component",
+      "sourceId": "packages/surface-bordered/src/index.css",
+      "line": 7
+    },
+    {
+      "id": "packages/surface-bordered/src/index.css:10:5",
+      "name": "--vds-color-mode-overlay-bordered",
+      "value": "var(--vds-color-neutral-2)",
+      "selector": "[data-theme=\"dark\"], [data-theme=\"dark-oled\"]",
+      "conditions": [
+        "@layer tokens"
+      ],
+      "category": "component",
+      "sourceId": "packages/surface-bordered/src/index.css",
+      "line": 10
+    },
+    {
+      "id": "packages/surface-bordered/src/index.css:14:26",
+      "name": "--_vds-on-bordered",
+      "value": "initial",
+      "selector": "[data-surface-style]",
+      "conditions": [
+        "@layer tokens"
+      ],
+      "category": "component",
+      "sourceId": "packages/surface-bordered/src/index.css",
+      "line": 14
+    },
+    {
+      "id": "packages/surface-bordered/src/index.css:16:5",
+      "name": "--_vds-on-bordered",
+      "value": " ",
+      "selector": "[data-surface-style=\"bordered\"]",
+      "conditions": [
+        "@layer tokens"
+      ],
+      "category": "component",
+      "sourceId": "packages/surface-bordered/src/index.css",
+      "line": 16
+    },
+    {
+      "id": "packages/surface-bordered/src/index.css:21:5",
+      "name": "--_vds-bordered-surface-bg",
+      "value": "var(--_vds-on-bordered) var(--vds-color-bg)",
+      "selector": "[data-theme], [data-surface-style], [data-field-tone]",
+      "conditions": [
+        "@layer tokens"
+      ],
+      "category": "component",
+      "sourceId": "packages/surface-bordered/src/index.css",
+      "line": 21
+    },
+    {
+      "id": "packages/surface-bordered/src/index.css:22:5",
+      "name": "--_vds-bordered-navigation-bg",
+      "value": "var(--_vds-on-bordered) var(--vds-color-bg)",
+      "selector": "[data-theme], [data-surface-style], [data-field-tone]",
+      "conditions": [
+        "@layer tokens"
+      ],
+      "category": "component",
+      "sourceId": "packages/surface-bordered/src/index.css",
+      "line": 22
+    },
+    {
+      "id": "packages/surface-bordered/src/index.css:23:5",
+      "name": "--_vds-bordered-overlay-bg",
+      "value": "var(--_vds-on-bordered) var(--vds-color-mode-overlay-bordered)",
+      "selector": "[data-theme], [data-surface-style], [data-field-tone]",
+      "conditions": [
+        "@layer tokens"
+      ],
+      "category": "component",
+      "sourceId": "packages/surface-bordered/src/index.css",
+      "line": 23
+    },
+    {
+      "id": "packages/surface-bordered/src/index.css:24:5",
+      "name": "--_vds-bordered-surface-border",
+      "value": "var(--_vds-on-bordered) var(--vds-color-neutral-6)",
+      "selector": "[data-theme], [data-surface-style], [data-field-tone]",
+      "conditions": [
+        "@layer tokens"
+      ],
+      "category": "component",
+      "sourceId": "packages/surface-bordered/src/index.css",
+      "line": 24
+    },
+    {
+      "id": "packages/surface-bordered/src/index.css:25:5",
+      "name": "--_vds-bordered-navigation-border",
+      "value": "var(--_vds-on-bordered) var(--vds-color-neutral-6)",
+      "selector": "[data-theme], [data-surface-style], [data-field-tone]",
+      "conditions": [
+        "@layer tokens"
+      ],
+      "category": "component",
+      "sourceId": "packages/surface-bordered/src/index.css",
+      "line": 25
+    },
+    {
+      "id": "packages/surface-bordered/src/index.css:26:5",
+      "name": "--_vds-bordered-overlay-border",
+      "value": "var(--_vds-on-bordered) var(--vds-color-neutral-6)",
+      "selector": "[data-theme], [data-surface-style], [data-field-tone]",
+      "conditions": [
+        "@layer tokens"
+      ],
+      "category": "component",
+      "sourceId": "packages/surface-bordered/src/index.css",
+      "line": 26
+    },
+    {
+      "id": "packages/surface-bordered/src/index.css:27:5",
+      "name": "--_vds-bordered-field-rest-bg",
+      "value": "var(--_vds-on-bordered) var(--vds-color-bg)",
+      "selector": "[data-theme], [data-surface-style], [data-field-tone]",
+      "conditions": [
+        "@layer tokens"
+      ],
+      "category": "component",
+      "sourceId": "packages/surface-bordered/src/index.css",
+      "line": 27
+    },
+    {
+      "id": "packages/surface-bordered/src/index.css:28:5",
+      "name": "--_vds-bordered-field-border",
+      "value": "var(--_vds-on-bordered) var(--vds-color-neutral-a9)",
+      "selector": "[data-theme], [data-surface-style], [data-field-tone]",
+      "conditions": [
+        "@layer tokens"
+      ],
+      "category": "component",
+      "sourceId": "packages/surface-bordered/src/index.css",
+      "line": 28
+    },
+    {
+      "id": "packages/surface-bordered/src/index.css:29:5",
+      "name": "--_vds-bordered-field-border-hover",
+      "value": "var(--_vds-on-bordered) var(--vds-color-neutral-a10)",
+      "selector": "[data-theme], [data-surface-style], [data-field-tone]",
+      "conditions": [
+        "@layer tokens"
+      ],
+      "category": "component",
+      "sourceId": "packages/surface-bordered/src/index.css",
+      "line": 29
+    },
+    {
+      "id": "packages/surface-bordered/src/index.css:30:5",
+      "name": "--_vds-bordered-field-indicator",
+      "value": "var(--_vds-on-bordered) transparent",
+      "selector": "[data-theme], [data-surface-style], [data-field-tone]",
+      "conditions": [
+        "@layer tokens"
+      ],
+      "category": "component",
+      "sourceId": "packages/surface-bordered/src/index.css",
+      "line": 30
+    },
+    {
+      "id": "packages/surface-bordered/src/index.css:31:5",
+      "name": "--_vds-bordered-field-indicator-hover",
+      "value": "var(--_vds-on-bordered) transparent",
+      "selector": "[data-theme], [data-surface-style], [data-field-tone]",
+      "conditions": [
+        "@layer tokens"
+      ],
+      "category": "component",
+      "sourceId": "packages/surface-bordered/src/index.css",
+      "line": 31
+    },
+    {
+      "id": "packages/surface-bordered/src/index.css:32:5",
+      "name": "--_vds-bordered-overlay-shadow",
+      "value": "var(--_vds-on-bordered)\n      0 4px 6px -1px oklch(var(--vds-shadow-ink) / calc(0.1 * var(--vds-shadow-strength))),\n      0 2px 4px -2px oklch(var(--vds-shadow-ink) / calc(0.1 * var(--vds-shadow-strength)))",
+      "selector": "[data-theme], [data-surface-style], [data-field-tone]",
+      "conditions": [
+        "@layer tokens"
+      ],
+      "category": "component",
+      "sourceId": "packages/surface-bordered/src/index.css",
+      "line": 32
+    },
+    {
+      "id": "packages/surface-elevated/src/index.css:7:5",
+      "name": "--vds-color-mode-canvas-elevated",
+      "value": "var(--vds-color-neutral-2)",
+      "selector": ":root, [data-theme]",
+      "conditions": [
+        "@layer tokens"
+      ],
+      "category": "component",
+      "sourceId": "packages/surface-elevated/src/index.css",
+      "line": 7
+    },
+    {
+      "id": "packages/surface-elevated/src/index.css:8:5",
+      "name": "--vds-color-mode-surface-elevated",
+      "value": "var(--vds-color-neutral-1)",
+      "selector": ":root, [data-theme]",
+      "conditions": [
+        "@layer tokens"
+      ],
+      "category": "component",
+      "sourceId": "packages/surface-elevated/src/index.css",
+      "line": 8
+    },
+    {
+      "id": "packages/surface-elevated/src/index.css:9:5",
+      "name": "--vds-color-mode-field-elevated",
+      "value": "var(--vds-color-neutral-1)",
+      "selector": ":root, [data-theme]",
+      "conditions": [
+        "@layer tokens"
+      ],
+      "category": "component",
+      "sourceId": "packages/surface-elevated/src/index.css",
+      "line": 9
+    },
+    {
+      "id": "packages/surface-elevated/src/index.css:10:5",
+      "name": "--vds-color-mode-elevated-highlight",
+      "value": "transparent",
+      "selector": ":root, [data-theme]",
+      "conditions": [
+        "@layer tokens"
+      ],
+      "category": "component",
+      "sourceId": "packages/surface-elevated/src/index.css",
+      "line": 10
+    },
+    {
+      "id": "packages/surface-elevated/src/index.css:11:5",
+      "name": "--vds-color-mode-elevated-outline",
+      "value": "transparent",
+      "selector": ":root, [data-theme]",
+      "conditions": [
+        "@layer tokens"
+      ],
+      "category": "component",
+      "sourceId": "packages/surface-elevated/src/index.css",
+      "line": 11
+    },
+    {
+      "id": "packages/surface-elevated/src/index.css:14:5",
+      "name": "--vds-color-mode-canvas-elevated",
+      "value": "var(--vds-color-neutral-1)",
+      "selector": "[data-theme=\"dark\"], [data-theme=\"dark-oled\"]",
+      "conditions": [
+        "@layer tokens"
+      ],
+      "category": "component",
+      "sourceId": "packages/surface-elevated/src/index.css",
+      "line": 14
+    },
+    {
+      "id": "packages/surface-elevated/src/index.css:15:5",
+      "name": "--vds-color-mode-surface-elevated",
+      "value": "var(--vds-color-neutral-3)",
+      "selector": "[data-theme=\"dark\"], [data-theme=\"dark-oled\"]",
+      "conditions": [
+        "@layer tokens"
+      ],
+      "category": "component",
+      "sourceId": "packages/surface-elevated/src/index.css",
+      "line": 15
+    },
+    {
+      "id": "packages/surface-elevated/src/index.css:16:5",
+      "name": "--vds-color-mode-field-elevated",
+      "value": "var(--vds-color-neutral-2)",
+      "selector": "[data-theme=\"dark\"], [data-theme=\"dark-oled\"]",
+      "conditions": [
+        "@layer tokens"
+      ],
+      "category": "component",
+      "sourceId": "packages/surface-elevated/src/index.css",
+      "line": 16
+    },
+    {
+      "id": "packages/surface-elevated/src/index.css:17:5",
+      "name": "--vds-color-mode-elevated-highlight",
+      "value": "oklch(1 0 0 / 0.06)",
+      "selector": "[data-theme=\"dark\"], [data-theme=\"dark-oled\"]",
+      "conditions": [
+        "@layer tokens"
+      ],
+      "category": "component",
+      "sourceId": "packages/surface-elevated/src/index.css",
+      "line": 17
+    },
+    {
+      "id": "packages/surface-elevated/src/index.css:20:30",
+      "name": "--vds-color-mode-elevated-outline",
+      "value": "var(--vds-color-white-a2)",
+      "selector": "[data-theme=\"dark-oled\"]",
+      "conditions": [
+        "@layer tokens"
+      ],
+      "category": "component",
+      "sourceId": "packages/surface-elevated/src/index.css",
+      "line": 20
+    },
+    {
+      "id": "packages/surface-elevated/src/index.css:23:26",
+      "name": "--_vds-on-elevated",
+      "value": "initial",
+      "selector": "[data-surface-style]",
+      "conditions": [
+        "@layer tokens"
+      ],
+      "category": "component",
+      "sourceId": "packages/surface-elevated/src/index.css",
+      "line": 23
+    },
+    {
+      "id": "packages/surface-elevated/src/index.css:25:5",
+      "name": "--_vds-on-elevated",
+      "value": " ",
+      "selector": "[data-surface-style=\"elevated\"]",
+      "conditions": [
+        "@layer tokens"
+      ],
+      "category": "component",
+      "sourceId": "packages/surface-elevated/src/index.css",
+      "line": 25
+    },
+    {
+      "id": "packages/surface-elevated/src/index.css:26:5",
+      "name": "--_vds-surface-elevated",
+      "value": "1",
+      "selector": "[data-surface-style=\"elevated\"]",
+      "conditions": [
+        "@layer tokens"
+      ],
+      "category": "component",
+      "sourceId": "packages/surface-elevated/src/index.css",
+      "line": 26
+    },
+    {
+      "id": "packages/surface-elevated/src/index.css:31:5",
+      "name": "--_vds-elevated-canvas-bg",
+      "value": "var(--_vds-on-elevated) var(--vds-color-mode-canvas-elevated)",
+      "selector": "[data-theme], [data-surface-style], [data-field-tone]",
+      "conditions": [
+        "@layer tokens"
+      ],
+      "category": "component",
+      "sourceId": "packages/surface-elevated/src/index.css",
+      "line": 31
+    },
+    {
+      "id": "packages/surface-elevated/src/index.css:32:5",
+      "name": "--_vds-elevated-surface-bg",
+      "value": "var(--_vds-on-elevated) var(--vds-color-mode-surface-elevated)",
+      "selector": "[data-theme], [data-surface-style], [data-field-tone]",
+      "conditions": [
+        "@layer tokens"
+      ],
+      "category": "component",
+      "sourceId": "packages/surface-elevated/src/index.css",
+      "line": 32
+    },
+    {
+      "id": "packages/surface-elevated/src/index.css:33:5",
+      "name": "--_vds-elevated-navigation-bg",
+      "value": "var(--_vds-on-elevated) var(--vds-color-mode-surface-elevated)",
+      "selector": "[data-theme], [data-surface-style], [data-field-tone]",
+      "conditions": [
+        "@layer tokens"
+      ],
+      "category": "component",
+      "sourceId": "packages/surface-elevated/src/index.css",
+      "line": 33
+    },
+    {
+      "id": "packages/surface-elevated/src/index.css:34:5",
+      "name": "--_vds-elevated-surface-border",
+      "value": "var(--_vds-on-elevated) var(--vds-color-mode-elevated-outline)",
+      "selector": "[data-theme], [data-surface-style], [data-field-tone]",
+      "conditions": [
+        "@layer tokens"
+      ],
+      "category": "component",
+      "sourceId": "packages/surface-elevated/src/index.css",
+      "line": 34
+    },
+    {
+      "id": "packages/surface-elevated/src/index.css:35:5",
+      "name": "--_vds-elevated-navigation-border",
+      "value": "var(--_vds-on-elevated) var(--vds-color-mode-elevated-outline)",
+      "selector": "[data-theme], [data-surface-style], [data-field-tone]",
+      "conditions": [
+        "@layer tokens"
+      ],
+      "category": "component",
+      "sourceId": "packages/surface-elevated/src/index.css",
+      "line": 35
+    },
+    {
+      "id": "packages/surface-elevated/src/index.css:36:5",
+      "name": "--_vds-elevated-field-rest-bg",
+      "value": "var(--_vds-on-elevated) var(--vds-color-mode-field-elevated)",
+      "selector": "[data-theme], [data-surface-style], [data-field-tone]",
+      "conditions": [
+        "@layer tokens"
+      ],
+      "category": "component",
+      "sourceId": "packages/surface-elevated/src/index.css",
+      "line": 36
+    },
+    {
+      "id": "packages/surface-elevated/src/index.css:37:5",
+      "name": "--_vds-elevated-surface-shadow",
+      "value": "var(--_vds-on-elevated)\n      0 1px 3px 0 oklch(var(--vds-shadow-ink) / calc(0.1 * var(--vds-shadow-strength))),\n      0 1px 2px -1px oklch(var(--vds-shadow-ink) / calc(0.1 * var(--vds-shadow-strength))),\n      inset 0 1px 0 0 var(--vds-color-mode-elevated-highlight)",
+      "selector": "[data-theme], [data-surface-style], [data-field-tone]",
+      "conditions": [
+        "@layer tokens"
+      ],
+      "category": "component",
+      "sourceId": "packages/surface-elevated/src/index.css",
+      "line": 37
+    },
+    {
+      "id": "packages/surface-elevated/src/index.css:41:5",
+      "name": "--_vds-elevated-navigation-shadow",
+      "value": "var(--_vds-on-elevated)\n      0 1px 2px 0 oklch(var(--vds-shadow-ink) / calc(0.05 * var(--vds-shadow-strength))),\n      inset 0 1px 0 0 var(--vds-color-mode-elevated-highlight)",
+      "selector": "[data-theme], [data-surface-style], [data-field-tone]",
+      "conditions": [
+        "@layer tokens"
+      ],
+      "category": "component",
+      "sourceId": "packages/surface-elevated/src/index.css",
+      "line": 41
+    },
+    {
+      "id": "packages/surface-elevated/src/index.css:44:5",
+      "name": "--_vds-elevated-overlay-shadow",
+      "value": "var(--_vds-on-elevated)\n      0 10px 15px -3px oklch(var(--vds-shadow-ink) / calc(0.1 * var(--vds-shadow-strength))),\n      0 4px 6px -4px oklch(var(--vds-shadow-ink) / calc(0.1 * var(--vds-shadow-strength))),\n      inset 0 1px 0 0 var(--vds-color-mode-elevated-highlight)",
+      "selector": "[data-theme], [data-surface-style], [data-field-tone]",
+      "conditions": [
+        "@layer tokens"
+      ],
+      "category": "component",
+      "sourceId": "packages/surface-elevated/src/index.css",
+      "line": 44
+    },
+    {
+      "id": "packages/surface-elevated/src/index.css:48:5",
+      "name": "--_vds-elevated-field-shadow",
+      "value": "var(--_vds-on-elevated) 0 1px 2px 0 oklch(var(--vds-shadow-ink) / calc(0.05 * var(--vds-shadow-strength)))",
+      "selector": "[data-theme], [data-surface-style], [data-field-tone]",
+      "conditions": [
+        "@layer tokens"
+      ],
+      "category": "component",
+      "sourceId": "packages/surface-elevated/src/index.css",
+      "line": 48
+    },
+    {
+      "id": "packages/surface-glass/src/index.css:10:5",
+      "name": "--vds-color-mode-canvas-glass",
+      "value": "var(--vds-color-neutral-2)",
+      "selector": ":root, [data-theme]",
+      "conditions": [
+        "@layer tokens"
+      ],
+      "category": "component",
+      "sourceId": "packages/surface-glass/src/index.css",
+      "line": 10
+    },
+    {
+      "id": "packages/surface-glass/src/index.css:11:5",
+      "name": "--vds-color-glass",
+      "value": "color-mix(in oklch, var(--vds-color-neutral-1) 72%, transparent)",
+      "selector": ":root, [data-theme]",
+      "conditions": [
+        "@layer tokens"
+      ],
+      "category": "component",
+      "sourceId": "packages/surface-glass/src/index.css",
+      "line": 11
+    },
+    {
+      "id": "packages/surface-glass/src/index.css:12:5",
+      "name": "--vds-color-glass-thick",
+      "value": "color-mix(in oklch, var(--vds-color-neutral-1) 82%, transparent)",
+      "selector": ":root, [data-theme]",
+      "conditions": [
+        "@layer tokens"
+      ],
+      "category": "component",
+      "sourceId": "packages/surface-glass/src/index.css",
+      "line": 12
+    },
+    {
+      "id": "packages/surface-glass/src/index.css:13:5",
+      "name": "--vds-color-glass-rim",
+      "value": "var(--vds-color-white-a10)",
+      "selector": ":root, [data-theme]",
+      "conditions": [
+        "@layer tokens"
+      ],
+      "category": "component",
+      "sourceId": "packages/surface-glass/src/index.css",
+      "line": 13
+    },
+    {
+      "id": "packages/surface-glass/src/index.css:16:5",
+      "name": "--vds-color-mode-canvas-glass",
+      "value": "var(--vds-color-neutral-1)",
+      "selector": "[data-theme=\"dark\"], [data-theme=\"dark-oled\"]",
+      "conditions": [
+        "@layer tokens"
+      ],
+      "category": "component",
+      "sourceId": "packages/surface-glass/src/index.css",
+      "line": 16
+    },
+    {
+      "id": "packages/surface-glass/src/index.css:17:5",
+      "name": "--vds-color-glass",
+      "value": "color-mix(in oklch, var(--vds-color-neutral-2) 72%, transparent)",
+      "selector": "[data-theme=\"dark\"], [data-theme=\"dark-oled\"]",
+      "conditions": [
+        "@layer tokens"
+      ],
+      "category": "component",
+      "sourceId": "packages/surface-glass/src/index.css",
+      "line": 17
+    },
+    {
+      "id": "packages/surface-glass/src/index.css:18:5",
+      "name": "--vds-color-glass-thick",
+      "value": "color-mix(in oklch, var(--vds-color-neutral-2) 82%, transparent)",
+      "selector": "[data-theme=\"dark\"], [data-theme=\"dark-oled\"]",
+      "conditions": [
+        "@layer tokens"
+      ],
+      "category": "component",
+      "sourceId": "packages/surface-glass/src/index.css",
+      "line": 18
+    },
+    {
+      "id": "packages/surface-glass/src/index.css:19:5",
+      "name": "--vds-color-glass-rim",
+      "value": "var(--vds-color-white-a2)",
+      "selector": "[data-theme=\"dark\"], [data-theme=\"dark-oled\"]",
+      "conditions": [
+        "@layer tokens"
+      ],
+      "category": "component",
+      "sourceId": "packages/surface-glass/src/index.css",
+      "line": 19
+    },
+    {
+      "id": "packages/surface-glass/src/index.css:23:25",
+      "name": "--vds-glass-tone",
+      "value": "contrast(0.35) brightness(1.4)",
+      "selector": ":root, [data-theme]",
+      "conditions": [
+        "@layer tokens"
+      ],
+      "category": "component",
+      "sourceId": "packages/surface-glass/src/index.css",
+      "line": 23
+    },
+    {
+      "id": "packages/surface-glass/src/index.css:24:51",
+      "name": "--vds-glass-tone",
+      "value": "contrast(0.35) brightness(0.3)",
+      "selector": "[data-theme=\"dark\"], [data-theme=\"dark-oled\"]",
+      "conditions": [
+        "@layer tokens"
+      ],
+      "category": "component",
+      "sourceId": "packages/surface-glass/src/index.css",
+      "line": 24
+    },
+    {
+      "id": "packages/surface-glass/src/index.css:27:26",
+      "name": "--_vds-on-glass",
+      "value": "initial",
+      "selector": "[data-surface-style]",
+      "conditions": [
+        "@layer tokens"
+      ],
+      "category": "component",
+      "sourceId": "packages/surface-glass/src/index.css",
+      "line": 27
+    },
+    {
+      "id": "packages/surface-glass/src/index.css:29:5",
+      "name": "--_vds-on-glass",
+      "value": " ",
+      "selector": "[data-surface-style=\"glass\"]",
+      "conditions": [
+        "@layer tokens"
+      ],
+      "category": "component",
+      "sourceId": "packages/surface-glass/src/index.css",
+      "line": 29
+    },
+    {
+      "id": "packages/surface-glass/src/index.css:30:5",
+      "name": "--_vds-surface-glass",
+      "value": "1",
+      "selector": "[data-surface-style=\"glass\"]",
+      "conditions": [
+        "@layer tokens"
+      ],
+      "category": "component",
+      "sourceId": "packages/surface-glass/src/index.css",
+      "line": 30
+    },
+    {
+      "id": "packages/surface-glass/src/index.css:32:5",
+      "name": "--vds-surface-backdrop",
+      "value": "blur(20px) saturate(1.6) var(--vds-glass-tone)",
+      "selector": "[data-surface-style=\"glass\"]",
+      "conditions": [
+        "@layer tokens"
+      ],
+      "category": "component",
+      "sourceId": "packages/surface-glass/src/index.css",
+      "line": 32
+    },
+    {
+      "id": "packages/surface-glass/src/index.css:33:5",
+      "name": "--vds-navigation-backdrop",
+      "value": "blur(20px) saturate(1.6) var(--vds-glass-tone)",
+      "selector": "[data-surface-style=\"glass\"]",
+      "conditions": [
+        "@layer tokens"
+      ],
+      "category": "component",
+      "sourceId": "packages/surface-glass/src/index.css",
+      "line": 33
+    },
+    {
+      "id": "packages/surface-glass/src/index.css:34:5",
+      "name": "--vds-overlay-backdrop",
+      "value": "blur(24px) saturate(1.6) var(--vds-glass-tone)",
+      "selector": "[data-surface-style=\"glass\"]",
+      "conditions": [
+        "@layer tokens"
+      ],
+      "category": "component",
+      "sourceId": "packages/surface-glass/src/index.css",
+      "line": 34
+    },
+    {
+      "id": "packages/surface-glass/src/index.css:35:5",
+      "name": "--vds-surface-rim",
+      "value": "inset 0 1px 0 0 var(--vds-color-glass-rim),\n      inset 0 0 0 1px var(--vds-color-white-a2)",
+      "selector": "[data-surface-style=\"glass\"]",
+      "conditions": [
+        "@layer tokens"
+      ],
+      "category": "component",
+      "sourceId": "packages/surface-glass/src/index.css",
+      "line": 35
+    },
+    {
+      "id": "packages/surface-glass/src/index.css:42:5",
+      "name": "--_vds-glass-canvas-bg",
+      "value": "var(--_vds-on-glass) var(--vds-color-mode-canvas-glass)",
+      "selector": "[data-theme], [data-surface-style], [data-field-tone]",
+      "conditions": [
+        "@layer tokens"
+      ],
+      "category": "component",
+      "sourceId": "packages/surface-glass/src/index.css",
+      "line": 42
+    },
+    {
+      "id": "packages/surface-glass/src/index.css:43:5",
+      "name": "--_vds-glass-surface-bg",
+      "value": "var(--_vds-on-glass) var(--vds-color-glass)",
+      "selector": "[data-theme], [data-surface-style], [data-field-tone]",
+      "conditions": [
+        "@layer tokens"
+      ],
+      "category": "component",
+      "sourceId": "packages/surface-glass/src/index.css",
+      "line": 43
+    },
+    {
+      "id": "packages/surface-glass/src/index.css:44:5",
+      "name": "--_vds-glass-navigation-bg",
+      "value": "var(--_vds-on-glass) var(--vds-color-glass)",
+      "selector": "[data-theme], [data-surface-style], [data-field-tone]",
+      "conditions": [
+        "@layer tokens"
+      ],
+      "category": "component",
+      "sourceId": "packages/surface-glass/src/index.css",
+      "line": 44
+    },
+    {
+      "id": "packages/surface-glass/src/index.css:45:5",
+      "name": "--_vds-glass-overlay-bg",
+      "value": "var(--_vds-on-glass) var(--vds-color-glass-thick)",
+      "selector": "[data-theme], [data-surface-style], [data-field-tone]",
+      "conditions": [
+        "@layer tokens"
+      ],
+      "category": "component",
+      "sourceId": "packages/surface-glass/src/index.css",
+      "line": 45
+    },
+    {
+      "id": "packages/surface-glass/src/index.css:46:5",
+      "name": "--_vds-glass-surface-border",
+      "value": "var(--_vds-on-glass) var(--vds-color-neutral-a3)",
+      "selector": "[data-theme], [data-surface-style], [data-field-tone]",
+      "conditions": [
+        "@layer tokens"
+      ],
+      "category": "component",
+      "sourceId": "packages/surface-glass/src/index.css",
+      "line": 46
+    },
+    {
+      "id": "packages/surface-glass/src/index.css:47:5",
+      "name": "--_vds-glass-navigation-border",
+      "value": "var(--_vds-on-glass) var(--vds-color-neutral-a3)",
+      "selector": "[data-theme], [data-surface-style], [data-field-tone]",
+      "conditions": [
+        "@layer tokens"
+      ],
+      "category": "component",
+      "sourceId": "packages/surface-glass/src/index.css",
+      "line": 47
+    },
+    {
+      "id": "packages/surface-glass/src/index.css:48:5",
+      "name": "--_vds-glass-field-rest-bg",
+      "value": "var(--_vds-on-glass) var(--vds-color-neutral-a3)",
+      "selector": "[data-theme], [data-surface-style], [data-field-tone]",
+      "conditions": [
+        "@layer tokens"
+      ],
+      "category": "component",
+      "sourceId": "packages/surface-glass/src/index.css",
+      "line": 48
+    },
+    {
+      "id": "packages/surface-glass/src/index.css:49:5",
+      "name": "--_vds-glass-surface-shadow",
+      "value": "var(--_vds-on-glass)\n      0 6px 16px -4px oklch(var(--vds-shadow-ink) / calc(0.08 * var(--vds-shadow-strength))),\n      inset 0 1px 0 0 var(--vds-color-glass-rim)",
+      "selector": "[data-theme], [data-surface-style], [data-field-tone]",
+      "conditions": [
+        "@layer tokens"
+      ],
+      "category": "component",
+      "sourceId": "packages/surface-glass/src/index.css",
+      "line": 49
+    },
+    {
+      "id": "packages/surface-glass/src/index.css:52:5",
+      "name": "--_vds-glass-navigation-shadow",
+      "value": "var(--_vds-on-glass)\n      0 6px 16px -4px oklch(var(--vds-shadow-ink) / calc(0.08 * var(--vds-shadow-strength))),\n      inset 0 1px 0 0 var(--vds-color-glass-rim)",
+      "selector": "[data-theme], [data-surface-style], [data-field-tone]",
+      "conditions": [
+        "@layer tokens"
+      ],
+      "category": "component",
+      "sourceId": "packages/surface-glass/src/index.css",
+      "line": 52
+    },
+    {
+      "id": "packages/surface-glass/src/index.css:55:5",
+      "name": "--_vds-glass-overlay-shadow",
+      "value": "var(--_vds-on-glass)\n      0 10px 15px -3px oklch(var(--vds-shadow-ink) / calc(0.1 * var(--vds-shadow-strength))),\n      0 4px 6px -4px oklch(var(--vds-shadow-ink) / calc(0.1 * var(--vds-shadow-strength))),\n      inset 0 1px 0 0 var(--vds-color-glass-rim)",
+      "selector": "[data-theme], [data-surface-style], [data-field-tone]",
+      "conditions": [
+        "@layer tokens"
+      ],
+      "category": "component",
+      "sourceId": "packages/surface-glass/src/index.css",
+      "line": 55
+    },
+    {
+      "id": "packages/surface-glass/src/index.css:65:28",
+      "name": "--_vds-on-glass-solid",
+      "value": "initial",
+      "selector": "[data-surface-style]",
+      "conditions": [
+        "@layer tokens",
+        "@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px)))"
+      ],
+      "category": "component",
+      "sourceId": "packages/surface-glass/src/index.css",
+      "line": 65
+    },
+    {
+      "id": "packages/surface-glass/src/index.css:67:7",
+      "name": "--_vds-on-glass",
+      "value": "initial",
+      "selector": "[data-surface-style=\"glass\"]",
+      "conditions": [
+        "@layer tokens",
+        "@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px)))"
+      ],
+      "category": "component",
+      "sourceId": "packages/surface-glass/src/index.css",
+      "line": 67
+    },
+    {
+      "id": "packages/surface-glass/src/index.css:68:7",
+      "name": "--_vds-on-glass-solid",
+      "value": " ",
+      "selector": "[data-surface-style=\"glass\"]",
+      "conditions": [
+        "@layer tokens",
+        "@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px)))"
+      ],
+      "category": "component",
+      "sourceId": "packages/surface-glass/src/index.css",
+      "line": 68
+    },
+    {
+      "id": "packages/surface-glass/src/index.css:69:7",
+      "name": "--_vds-surface-glass",
+      "value": "0",
+      "selector": "[data-surface-style=\"glass\"]",
+      "conditions": [
+        "@layer tokens",
+        "@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px)))"
+      ],
+      "category": "component",
+      "sourceId": "packages/surface-glass/src/index.css",
+      "line": 69
+    },
+    {
+      "id": "packages/surface-glass/src/index.css:70:7",
+      "name": "--vds-surface-backdrop",
+      "value": "none",
+      "selector": "[data-surface-style=\"glass\"]",
+      "conditions": [
+        "@layer tokens",
+        "@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px)))"
+      ],
+      "category": "component",
+      "sourceId": "packages/surface-glass/src/index.css",
+      "line": 70
+    },
+    {
+      "id": "packages/surface-glass/src/index.css:71:7",
+      "name": "--vds-navigation-backdrop",
+      "value": "none",
+      "selector": "[data-surface-style=\"glass\"]",
+      "conditions": [
+        "@layer tokens",
+        "@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px)))"
+      ],
+      "category": "component",
+      "sourceId": "packages/surface-glass/src/index.css",
+      "line": 71
+    },
+    {
+      "id": "packages/surface-glass/src/index.css:72:7",
+      "name": "--vds-overlay-backdrop",
+      "value": "none",
+      "selector": "[data-surface-style=\"glass\"]",
+      "conditions": [
+        "@layer tokens",
+        "@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px)))"
+      ],
+      "category": "component",
+      "sourceId": "packages/surface-glass/src/index.css",
+      "line": 72
+    },
+    {
+      "id": "packages/surface-glass/src/index.css:73:7",
+      "name": "--vds-surface-rim",
+      "value": "0 0 0 0 transparent",
+      "selector": "[data-surface-style=\"glass\"]",
+      "conditions": [
+        "@layer tokens",
+        "@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px)))"
+      ],
+      "category": "component",
+      "sourceId": "packages/surface-glass/src/index.css",
+      "line": 73
+    },
+    {
+      "id": "packages/surface-glass/src/index.css:76:7",
+      "name": "--_vds-glass-surface-border",
+      "value": "var(--_vds-on-glass-solid) var(--vds-color-neutral-6)",
+      "selector": "[data-theme], [data-surface-style], [data-field-tone]",
+      "conditions": [
+        "@layer tokens",
+        "@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px)))"
+      ],
+      "category": "component",
+      "sourceId": "packages/surface-glass/src/index.css",
+      "line": 76
+    },
+    {
+      "id": "packages/surface-glass/src/index.css:77:7",
+      "name": "--_vds-glass-navigation-border",
+      "value": "var(--_vds-on-glass-solid) var(--vds-color-neutral-6)",
+      "selector": "[data-theme], [data-surface-style], [data-field-tone]",
+      "conditions": [
+        "@layer tokens",
+        "@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px)))"
+      ],
+      "category": "component",
+      "sourceId": "packages/surface-glass/src/index.css",
+      "line": 77
+    },
+    {
+      "id": "packages/surface-glass/src/index.css:78:7",
+      "name": "--_vds-glass-overlay-border",
+      "value": "var(--_vds-on-glass-solid) var(--vds-color-neutral-6)",
+      "selector": "[data-theme], [data-surface-style], [data-field-tone]",
+      "conditions": [
+        "@layer tokens",
+        "@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px)))"
+      ],
+      "category": "component",
+      "sourceId": "packages/surface-glass/src/index.css",
+      "line": 78
+    },
+    {
+      "id": "packages/surface-glass/src/index.css:82:28",
+      "name": "--_vds-on-glass-solid",
+      "value": "initial",
+      "selector": "[data-surface-style]",
+      "conditions": [
+        "@layer tokens",
+        "@media (prefers-reduced-transparency: reduce), (prefers-contrast: more), (forced-colors: active)"
+      ],
+      "category": "component",
+      "sourceId": "packages/surface-glass/src/index.css",
+      "line": 82
+    },
+    {
+      "id": "packages/surface-glass/src/index.css:84:7",
+      "name": "--_vds-on-glass",
+      "value": "initial",
+      "selector": "[data-surface-style=\"glass\"]",
+      "conditions": [
+        "@layer tokens",
+        "@media (prefers-reduced-transparency: reduce), (prefers-contrast: more), (forced-colors: active)"
+      ],
+      "category": "component",
+      "sourceId": "packages/surface-glass/src/index.css",
+      "line": 84
+    },
+    {
+      "id": "packages/surface-glass/src/index.css:85:7",
+      "name": "--_vds-on-glass-solid",
+      "value": " ",
+      "selector": "[data-surface-style=\"glass\"]",
+      "conditions": [
+        "@layer tokens",
+        "@media (prefers-reduced-transparency: reduce), (prefers-contrast: more), (forced-colors: active)"
+      ],
+      "category": "component",
+      "sourceId": "packages/surface-glass/src/index.css",
+      "line": 85
+    },
+    {
+      "id": "packages/surface-glass/src/index.css:86:7",
+      "name": "--_vds-surface-glass",
+      "value": "0",
+      "selector": "[data-surface-style=\"glass\"]",
+      "conditions": [
+        "@layer tokens",
+        "@media (prefers-reduced-transparency: reduce), (prefers-contrast: more), (forced-colors: active)"
+      ],
+      "category": "component",
+      "sourceId": "packages/surface-glass/src/index.css",
+      "line": 86
+    },
+    {
+      "id": "packages/surface-glass/src/index.css:87:7",
+      "name": "--vds-surface-backdrop",
+      "value": "none",
+      "selector": "[data-surface-style=\"glass\"]",
+      "conditions": [
+        "@layer tokens",
+        "@media (prefers-reduced-transparency: reduce), (prefers-contrast: more), (forced-colors: active)"
+      ],
+      "category": "component",
+      "sourceId": "packages/surface-glass/src/index.css",
+      "line": 87
+    },
+    {
+      "id": "packages/surface-glass/src/index.css:88:7",
+      "name": "--vds-navigation-backdrop",
+      "value": "none",
+      "selector": "[data-surface-style=\"glass\"]",
+      "conditions": [
+        "@layer tokens",
+        "@media (prefers-reduced-transparency: reduce), (prefers-contrast: more), (forced-colors: active)"
+      ],
+      "category": "component",
+      "sourceId": "packages/surface-glass/src/index.css",
+      "line": 88
+    },
+    {
+      "id": "packages/surface-glass/src/index.css:89:7",
+      "name": "--vds-overlay-backdrop",
+      "value": "none",
+      "selector": "[data-surface-style=\"glass\"]",
+      "conditions": [
+        "@layer tokens",
+        "@media (prefers-reduced-transparency: reduce), (prefers-contrast: more), (forced-colors: active)"
+      ],
+      "category": "component",
+      "sourceId": "packages/surface-glass/src/index.css",
+      "line": 89
+    },
+    {
+      "id": "packages/surface-glass/src/index.css:90:7",
+      "name": "--vds-surface-rim",
+      "value": "0 0 0 0 transparent",
+      "selector": "[data-surface-style=\"glass\"]",
+      "conditions": [
+        "@layer tokens",
+        "@media (prefers-reduced-transparency: reduce), (prefers-contrast: more), (forced-colors: active)"
+      ],
+      "category": "component",
+      "sourceId": "packages/surface-glass/src/index.css",
+      "line": 90
+    },
+    {
+      "id": "packages/surface-glass/src/index.css:93:7",
+      "name": "--_vds-glass-surface-border",
+      "value": "var(--_vds-on-glass-solid) var(--vds-color-neutral-6)",
+      "selector": "[data-theme], [data-surface-style], [data-field-tone]",
+      "conditions": [
+        "@layer tokens",
+        "@media (prefers-reduced-transparency: reduce), (prefers-contrast: more), (forced-colors: active)"
+      ],
+      "category": "component",
+      "sourceId": "packages/surface-glass/src/index.css",
+      "line": 93
+    },
+    {
+      "id": "packages/surface-glass/src/index.css:94:7",
+      "name": "--_vds-glass-navigation-border",
+      "value": "var(--_vds-on-glass-solid) var(--vds-color-neutral-6)",
+      "selector": "[data-theme], [data-surface-style], [data-field-tone]",
+      "conditions": [
+        "@layer tokens",
+        "@media (prefers-reduced-transparency: reduce), (prefers-contrast: more), (forced-colors: active)"
+      ],
+      "category": "component",
+      "sourceId": "packages/surface-glass/src/index.css",
+      "line": 94
+    },
+    {
+      "id": "packages/surface-glass/src/index.css:95:7",
+      "name": "--_vds-glass-overlay-border",
+      "value": "var(--_vds-on-glass-solid) var(--vds-color-neutral-6)",
+      "selector": "[data-theme], [data-surface-style], [data-field-tone]",
+      "conditions": [
+        "@layer tokens",
+        "@media (prefers-reduced-transparency: reduce), (prefers-contrast: more), (forced-colors: active)"
+      ],
+      "category": "component",
+      "sourceId": "packages/surface-glass/src/index.css",
+      "line": 95
+    },
+    {
+      "id": "packages/surface-liquid-glass/src/index.css:10:5",
+      "name": "--vds-color-mode-canvas-glass",
+      "value": "var(--vds-color-neutral-2)",
+      "selector": ":root, [data-theme]",
+      "conditions": [
+        "@layer tokens"
+      ],
+      "category": "component",
+      "sourceId": "packages/surface-liquid-glass/src/index.css",
+      "line": 10
+    },
+    {
+      "id": "packages/surface-liquid-glass/src/index.css:11:5",
+      "name": "--vds-color-glass",
+      "value": "color-mix(in oklch, var(--vds-color-neutral-1) 72%, transparent)",
+      "selector": ":root, [data-theme]",
+      "conditions": [
+        "@layer tokens"
+      ],
+      "category": "component",
+      "sourceId": "packages/surface-liquid-glass/src/index.css",
+      "line": 11
+    },
+    {
+      "id": "packages/surface-liquid-glass/src/index.css:12:5",
+      "name": "--vds-color-glass-liquid",
+      "value": "color-mix(in oklch, var(--vds-color-neutral-1) 66%, transparent)",
+      "selector": ":root, [data-theme]",
+      "conditions": [
+        "@layer tokens"
+      ],
+      "category": "component",
+      "sourceId": "packages/surface-liquid-glass/src/index.css",
+      "line": 12
+    },
+    {
+      "id": "packages/surface-liquid-glass/src/index.css:13:5",
+      "name": "--vds-color-glass-clear",
+      "value": "color-mix(in oklch, var(--vds-color-neutral-1) 25%, transparent)",
+      "selector": ":root, [data-theme]",
+      "conditions": [
+        "@layer tokens"
+      ],
+      "category": "component",
+      "sourceId": "packages/surface-liquid-glass/src/index.css",
+      "line": 13
+    },
+    {
+      "id": "packages/surface-liquid-glass/src/index.css:14:5",
+      "name": "--vds-color-glass-rim",
+      "value": "var(--vds-color-white-a10)",
+      "selector": ":root, [data-theme]",
+      "conditions": [
+        "@layer tokens"
+      ],
+      "category": "component",
+      "sourceId": "packages/surface-liquid-glass/src/index.css",
+      "line": 14
+    },
+    {
+      "id": "packages/surface-liquid-glass/src/index.css:15:5",
+      "name": "--vds-color-glass-dim",
+      "value": "oklch(0 0 0 / 0.45)",
+      "selector": ":root, [data-theme]",
+      "conditions": [
+        "@layer tokens"
+      ],
+      "category": "component",
+      "sourceId": "packages/surface-liquid-glass/src/index.css",
+      "line": 15
+    },
+    {
+      "id": "packages/surface-liquid-glass/src/index.css:18:5",
+      "name": "--vds-color-mode-canvas-glass",
+      "value": "var(--vds-color-neutral-1)",
+      "selector": "[data-theme=\"dark\"], [data-theme=\"dark-oled\"]",
+      "conditions": [
+        "@layer tokens"
+      ],
+      "category": "component",
+      "sourceId": "packages/surface-liquid-glass/src/index.css",
+      "line": 18
+    },
+    {
+      "id": "packages/surface-liquid-glass/src/index.css:19:5",
+      "name": "--vds-color-glass",
+      "value": "color-mix(in oklch, var(--vds-color-neutral-2) 72%, transparent)",
+      "selector": "[data-theme=\"dark\"], [data-theme=\"dark-oled\"]",
+      "conditions": [
+        "@layer tokens"
+      ],
+      "category": "component",
+      "sourceId": "packages/surface-liquid-glass/src/index.css",
+      "line": 19
+    },
+    {
+      "id": "packages/surface-liquid-glass/src/index.css:20:5",
+      "name": "--vds-color-glass-liquid",
+      "value": "color-mix(in oklch, var(--vds-color-neutral-2) 66%, transparent)",
+      "selector": "[data-theme=\"dark\"], [data-theme=\"dark-oled\"]",
+      "conditions": [
+        "@layer tokens"
+      ],
+      "category": "component",
+      "sourceId": "packages/surface-liquid-glass/src/index.css",
+      "line": 20
+    },
+    {
+      "id": "packages/surface-liquid-glass/src/index.css:21:5",
+      "name": "--vds-color-glass-clear",
+      "value": "color-mix(in oklch, var(--vds-color-neutral-2) 25%, transparent)",
+      "selector": "[data-theme=\"dark\"], [data-theme=\"dark-oled\"]",
+      "conditions": [
+        "@layer tokens"
+      ],
+      "category": "component",
+      "sourceId": "packages/surface-liquid-glass/src/index.css",
+      "line": 21
+    },
+    {
+      "id": "packages/surface-liquid-glass/src/index.css:22:5",
+      "name": "--vds-color-glass-rim",
+      "value": "var(--vds-color-white-a2)",
+      "selector": "[data-theme=\"dark\"], [data-theme=\"dark-oled\"]",
+      "conditions": [
+        "@layer tokens"
+      ],
+      "category": "component",
+      "sourceId": "packages/surface-liquid-glass/src/index.css",
+      "line": 22
+    },
+    {
+      "id": "packages/surface-liquid-glass/src/index.css:26:25",
+      "name": "--_vds-liquid-tone",
+      "value": "contrast(0.22) brightness(1.7)",
+      "selector": ":root, [data-theme]",
+      "conditions": [
+        "@layer tokens"
+      ],
+      "category": "component",
+      "sourceId": "packages/surface-liquid-glass/src/index.css",
+      "line": 26
+    },
+    {
+      "id": "packages/surface-liquid-glass/src/index.css:26:77",
+      "name": "--_vds-rim-light",
+      "value": "0.9",
+      "selector": ":root, [data-theme]",
+      "conditions": [
+        "@layer tokens"
+      ],
+      "category": "component",
+      "sourceId": "packages/surface-liquid-glass/src/index.css",
+      "line": 26
+    },
+    {
+      "id": "packages/surface-liquid-glass/src/index.css:27:51",
+      "name": "--_vds-liquid-tone",
+      "value": "contrast(0.35) brightness(0.3)",
+      "selector": "[data-theme=\"dark\"], [data-theme=\"dark-oled\"]",
+      "conditions": [
+        "@layer tokens"
+      ],
+      "category": "component",
+      "sourceId": "packages/surface-liquid-glass/src/index.css",
+      "line": 27
+    },
+    {
+      "id": "packages/surface-liquid-glass/src/index.css:27:103",
+      "name": "--_vds-rim-light",
+      "value": "0.38",
+      "selector": "[data-theme=\"dark\"], [data-theme=\"dark-oled\"]",
+      "conditions": [
+        "@layer tokens"
+      ],
+      "category": "component",
+      "sourceId": "packages/surface-liquid-glass/src/index.css",
+      "line": 27
+    },
+    {
+      "id": "packages/surface-liquid-glass/src/index.css:30:26",
+      "name": "--_vds-on-liquid",
+      "value": "initial",
+      "selector": "[data-surface-style]",
+      "conditions": [
+        "@layer tokens"
+      ],
+      "category": "component",
+      "sourceId": "packages/surface-liquid-glass/src/index.css",
+      "line": 30
+    },
+    {
+      "id": "packages/surface-liquid-glass/src/index.css:32:5",
+      "name": "--_vds-on-liquid",
+      "value": " ",
+      "selector": "[data-surface-style=\"liquid-glass\"]",
+      "conditions": [
+        "@layer tokens"
+      ],
+      "category": "component",
+      "sourceId": "packages/surface-liquid-glass/src/index.css",
+      "line": 32
+    },
+    {
+      "id": "packages/surface-liquid-glass/src/index.css:33:5",
+      "name": "--_vds-surface-liquid",
+      "value": "1",
+      "selector": "[data-surface-style=\"liquid-glass\"]",
+      "conditions": [
+        "@layer tokens"
+      ],
+      "category": "component",
+      "sourceId": "packages/surface-liquid-glass/src/index.css",
+      "line": 33
+    },
+    {
+      "id": "packages/surface-liquid-glass/src/index.css:37:5",
+      "name": "--vds-control-fill",
+      "value": "55%",
+      "selector": "[data-surface-style=\"liquid-glass\"]",
+      "conditions": [
+        "@layer tokens"
+      ],
+      "category": "component",
+      "sourceId": "packages/surface-liquid-glass/src/index.css",
+      "line": 37
+    },
+    {
+      "id": "packages/surface-liquid-glass/src/index.css:38:5",
+      "name": "--vds-control-solid-fill",
+      "value": "86%",
+      "selector": "[data-surface-style=\"liquid-glass\"]",
+      "conditions": [
+        "@layer tokens"
+      ],
+      "category": "component",
+      "sourceId": "packages/surface-liquid-glass/src/index.css",
+      "line": 38
+    },
+    {
+      "id": "packages/surface-liquid-glass/src/index.css:39:5",
+      "name": "--vds-control-backdrop",
+      "value": "blur(6px) saturate(2) var(--_vds-liquid-tone)",
+      "selector": "[data-surface-style=\"liquid-glass\"]",
+      "conditions": [
+        "@layer tokens"
+      ],
+      "category": "component",
+      "sourceId": "packages/surface-liquid-glass/src/index.css",
+      "line": 39
+    },
+    {
+      "id": "packages/surface-liquid-glass/src/index.css:40:5",
+      "name": "--vds-control-rim",
+      "value": "inset 1px 1px 0.5px -0.5px rgb(255 255 255 / var(--_vds-rim-light)),\n      inset -1px -1px 0.5px -0.5px rgb(255 255 255 / calc(var(--_vds-rim-light) * 0.6)),\n      inset 0 0 8px 0 rgb(255 255 255 / calc(var(--_vds-rim-light) * 0.2)),\n      0 1px 3px 0 rgb(0 0 0 / 0.1)",
+      "selector": "[data-surface-style=\"liquid-glass\"]",
+      "conditions": [
+        "@layer tokens"
+      ],
+      "category": "component",
+      "sourceId": "packages/surface-liquid-glass/src/index.css",
+      "line": 40
+    },
+    {
+      "id": "packages/surface-liquid-glass/src/index.css:45:5",
+      "name": "--vds-surface-backdrop",
+      "value": "blur(16px) saturate(1.8) var(--_vds-liquid-tone)",
+      "selector": "[data-surface-style=\"liquid-glass\"]",
+      "conditions": [
+        "@layer tokens"
+      ],
+      "category": "component",
+      "sourceId": "packages/surface-liquid-glass/src/index.css",
+      "line": 45
+    },
+    {
+      "id": "packages/surface-liquid-glass/src/index.css:46:5",
+      "name": "--vds-navigation-backdrop",
+      "value": "blur(20px) saturate(1.8) var(--_vds-liquid-tone)",
+      "selector": "[data-surface-style=\"liquid-glass\"]",
+      "conditions": [
+        "@layer tokens"
+      ],
+      "category": "component",
+      "sourceId": "packages/surface-liquid-glass/src/index.css",
+      "line": 46
+    },
+    {
+      "id": "packages/surface-liquid-glass/src/index.css:47:5",
+      "name": "--vds-overlay-backdrop",
+      "value": "blur(20px) saturate(1.8) var(--_vds-liquid-tone)",
+      "selector": "[data-surface-style=\"liquid-glass\"]",
+      "conditions": [
+        "@layer tokens"
+      ],
+      "category": "component",
+      "sourceId": "packages/surface-liquid-glass/src/index.css",
+      "line": 47
+    },
+    {
+      "id": "packages/surface-liquid-glass/src/index.css:48:5",
+      "name": "--vds-surface-rim",
+      "value": "inset 0 1px 0 0 var(--vds-color-glass-rim),\n      inset 0 0 0 1px var(--vds-color-white-a2)",
+      "selector": "[data-surface-style=\"liquid-glass\"]",
+      "conditions": [
+        "@layer tokens"
+      ],
+      "category": "component",
+      "sourceId": "packages/surface-liquid-glass/src/index.css",
+      "line": 48
+    },
+    {
+      "id": "packages/surface-liquid-glass/src/index.css:55:5",
+      "name": "--_vds-liquid-canvas-bg",
+      "value": "var(--_vds-on-liquid) var(--vds-color-mode-canvas-glass)",
+      "selector": "[data-theme], [data-surface-style], [data-field-tone]",
+      "conditions": [
+        "@layer tokens"
+      ],
+      "category": "component",
+      "sourceId": "packages/surface-liquid-glass/src/index.css",
+      "line": 55
+    },
+    {
+      "id": "packages/surface-liquid-glass/src/index.css:56:5",
+      "name": "--_vds-liquid-surface-bg",
+      "value": "var(--_vds-on-liquid) var(--vds-color-glass)",
+      "selector": "[data-theme], [data-surface-style], [data-field-tone]",
+      "conditions": [
+        "@layer tokens"
+      ],
+      "category": "component",
+      "sourceId": "packages/surface-liquid-glass/src/index.css",
+      "line": 56
+    },
+    {
+      "id": "packages/surface-liquid-glass/src/index.css:57:5",
+      "name": "--_vds-liquid-navigation-bg",
+      "value": "var(--_vds-on-liquid) var(--vds-color-glass-liquid)",
+      "selector": "[data-theme], [data-surface-style], [data-field-tone]",
+      "conditions": [
+        "@layer tokens"
+      ],
+      "category": "component",
+      "sourceId": "packages/surface-liquid-glass/src/index.css",
+      "line": 57
+    },
+    {
+      "id": "packages/surface-liquid-glass/src/index.css:58:5",
+      "name": "--_vds-liquid-overlay-bg",
+      "value": "var(--_vds-on-liquid) var(--vds-color-glass-liquid)",
+      "selector": "[data-theme], [data-surface-style], [data-field-tone]",
+      "conditions": [
+        "@layer tokens"
+      ],
+      "category": "component",
+      "sourceId": "packages/surface-liquid-glass/src/index.css",
+      "line": 58
+    },
+    {
+      "id": "packages/surface-liquid-glass/src/index.css:59:5",
+      "name": "--_vds-liquid-surface-border",
+      "value": "var(--_vds-on-liquid) var(--vds-color-neutral-a3)",
+      "selector": "[data-theme], [data-surface-style], [data-field-tone]",
+      "conditions": [
+        "@layer tokens"
+      ],
+      "category": "component",
+      "sourceId": "packages/surface-liquid-glass/src/index.css",
+      "line": 59
+    },
+    {
+      "id": "packages/surface-liquid-glass/src/index.css:60:5",
+      "name": "--_vds-liquid-navigation-border",
+      "value": "var(--_vds-on-liquid) var(--vds-color-neutral-a3)",
+      "selector": "[data-theme], [data-surface-style], [data-field-tone]",
+      "conditions": [
+        "@layer tokens"
+      ],
+      "category": "component",
+      "sourceId": "packages/surface-liquid-glass/src/index.css",
+      "line": 60
+    },
+    {
+      "id": "packages/surface-liquid-glass/src/index.css:61:5",
+      "name": "--_vds-liquid-field-rest-bg",
+      "value": "var(--_vds-on-liquid) var(--vds-color-glass)",
+      "selector": "[data-theme], [data-surface-style], [data-field-tone]",
+      "conditions": [
+        "@layer tokens"
+      ],
+      "category": "component",
+      "sourceId": "packages/surface-liquid-glass/src/index.css",
+      "line": 61
+    },
+    {
+      "id": "packages/surface-liquid-glass/src/index.css:62:5",
+      "name": "--_vds-liquid-field-border",
+      "value": "var(--_vds-on-liquid) color-mix(in oklch, var(--vds-color-text-muted) 55%, var(--vds-color-border-interactive))",
+      "selector": "[data-theme], [data-surface-style], [data-field-tone]",
+      "conditions": [
+        "@layer tokens"
+      ],
+      "category": "component",
+      "sourceId": "packages/surface-liquid-glass/src/index.css",
+      "line": 62
+    },
+    {
+      "id": "packages/surface-liquid-glass/src/index.css:63:5",
+      "name": "--_vds-liquid-field-border-hover",
+      "value": "var(--_vds-on-liquid) var(--vds-color-text-muted)",
+      "selector": "[data-theme], [data-surface-style], [data-field-tone]",
+      "conditions": [
+        "@layer tokens"
+      ],
+      "category": "component",
+      "sourceId": "packages/surface-liquid-glass/src/index.css",
+      "line": 63
+    },
+    {
+      "id": "packages/surface-liquid-glass/src/index.css:64:5",
+      "name": "--_vds-liquid-field-indicator",
+      "value": "var(--_vds-on-liquid) transparent",
+      "selector": "[data-theme], [data-surface-style], [data-field-tone]",
+      "conditions": [
+        "@layer tokens"
+      ],
+      "category": "component",
+      "sourceId": "packages/surface-liquid-glass/src/index.css",
+      "line": 64
+    },
+    {
+      "id": "packages/surface-liquid-glass/src/index.css:65:5",
+      "name": "--_vds-liquid-field-indicator-hover",
+      "value": "var(--_vds-on-liquid) transparent",
+      "selector": "[data-theme], [data-surface-style], [data-field-tone]",
+      "conditions": [
+        "@layer tokens"
+      ],
+      "category": "component",
+      "sourceId": "packages/surface-liquid-glass/src/index.css",
+      "line": 65
+    },
+    {
+      "id": "packages/surface-liquid-glass/src/index.css:66:5",
+      "name": "--_vds-liquid-surface-shadow",
+      "value": "var(--_vds-on-liquid)\n      0 6px 16px -4px oklch(var(--vds-shadow-ink) / calc(0.08 * var(--vds-shadow-strength))),\n      inset 1px 1px 0.5px -0.5px rgb(255 255 255 / var(--_vds-rim-light)),\n      inset -1px -1px 0.5px -0.5px rgb(255 255 255 / calc(var(--_vds-rim-light) * 0.6)),\n      inset 0 0 8px 0 rgb(255 255 255 / calc(var(--_vds-rim-light) * 0.2))",
+      "selector": "[data-theme], [data-surface-style], [data-field-tone]",
+      "conditions": [
+        "@layer tokens"
+      ],
+      "category": "component",
+      "sourceId": "packages/surface-liquid-glass/src/index.css",
+      "line": 66
+    },
+    {
+      "id": "packages/surface-liquid-glass/src/index.css:71:5",
+      "name": "--_vds-liquid-navigation-shadow",
+      "value": "var(--_vds-on-liquid)\n      0 12px 32px -8px oklch(var(--vds-shadow-ink) / calc(0.14 * var(--vds-shadow-strength))),\n      inset 1px 1px 0.5px -0.5px rgb(255 255 255 / var(--_vds-rim-light)),\n      inset -1px -1px 0.5px -0.5px rgb(255 255 255 / calc(var(--_vds-rim-light) * 0.6)),\n      inset 0 0 8px 0 rgb(255 255 255 / calc(var(--_vds-rim-light) * 0.2)),\n      inset 0 1px 0 0 var(--vds-color-glass-rim)",
+      "selector": "[data-theme], [data-surface-style], [data-field-tone]",
+      "conditions": [
+        "@layer tokens"
+      ],
+      "category": "component",
+      "sourceId": "packages/surface-liquid-glass/src/index.css",
+      "line": 71
+    },
+    {
+      "id": "packages/surface-liquid-glass/src/index.css:77:5",
+      "name": "--_vds-liquid-overlay-shadow",
+      "value": "var(--_vds-on-liquid)\n      0 20px 25px -5px oklch(var(--vds-shadow-ink) / calc(0.1 * var(--vds-shadow-strength))),\n      0 8px 10px -6px oklch(var(--vds-shadow-ink) / calc(0.1 * var(--vds-shadow-strength))),\n      inset 1px 1px 0.5px -0.5px rgb(255 255 255 / var(--_vds-rim-light)),\n      inset -1px -1px 0.5px -0.5px rgb(255 255 255 / calc(var(--_vds-rim-light) * 0.6)),\n      inset 0 0 8px 0 rgb(255 255 255 / calc(var(--_vds-rim-light) * 0.2)),\n      inset 0 1px 0 0 var(--vds-color-glass-rim)",
+      "selector": "[data-theme], [data-surface-style], [data-field-tone]",
+      "conditions": [
+        "@layer tokens"
+      ],
+      "category": "component",
+      "sourceId": "packages/surface-liquid-glass/src/index.css",
+      "line": 77
+    },
+    {
+      "id": "packages/surface-liquid-glass/src/index.css:90:28",
+      "name": "--_vds-on-liquid-solid",
+      "value": "initial",
+      "selector": "[data-surface-style]",
+      "conditions": [
+        "@layer tokens",
+        "@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px)))"
+      ],
+      "category": "component",
+      "sourceId": "packages/surface-liquid-glass/src/index.css",
+      "line": 90
+    },
+    {
+      "id": "packages/surface-liquid-glass/src/index.css:92:7",
+      "name": "--_vds-on-liquid",
+      "value": "initial",
+      "selector": "[data-surface-style=\"liquid-glass\"]",
+      "conditions": [
+        "@layer tokens",
+        "@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px)))"
+      ],
+      "category": "component",
+      "sourceId": "packages/surface-liquid-glass/src/index.css",
+      "line": 92
+    },
+    {
+      "id": "packages/surface-liquid-glass/src/index.css:93:7",
+      "name": "--_vds-on-liquid-solid",
+      "value": " ",
+      "selector": "[data-surface-style=\"liquid-glass\"]",
+      "conditions": [
+        "@layer tokens",
+        "@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px)))"
+      ],
+      "category": "component",
+      "sourceId": "packages/surface-liquid-glass/src/index.css",
+      "line": 93
+    },
+    {
+      "id": "packages/surface-liquid-glass/src/index.css:94:7",
+      "name": "--_vds-surface-liquid",
+      "value": "0",
+      "selector": "[data-surface-style=\"liquid-glass\"]",
+      "conditions": [
+        "@layer tokens",
+        "@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px)))"
+      ],
+      "category": "component",
+      "sourceId": "packages/surface-liquid-glass/src/index.css",
+      "line": 94
+    },
+    {
+      "id": "packages/surface-liquid-glass/src/index.css:95:7",
+      "name": "--vds-control-fill",
+      "value": "100%",
+      "selector": "[data-surface-style=\"liquid-glass\"]",
+      "conditions": [
+        "@layer tokens",
+        "@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px)))"
+      ],
+      "category": "component",
+      "sourceId": "packages/surface-liquid-glass/src/index.css",
+      "line": 95
+    },
+    {
+      "id": "packages/surface-liquid-glass/src/index.css:96:7",
+      "name": "--vds-control-solid-fill",
+      "value": "100%",
+      "selector": "[data-surface-style=\"liquid-glass\"]",
+      "conditions": [
+        "@layer tokens",
+        "@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px)))"
+      ],
+      "category": "component",
+      "sourceId": "packages/surface-liquid-glass/src/index.css",
+      "line": 96
+    },
+    {
+      "id": "packages/surface-liquid-glass/src/index.css:97:7",
+      "name": "--vds-control-backdrop",
+      "value": "none",
+      "selector": "[data-surface-style=\"liquid-glass\"]",
+      "conditions": [
+        "@layer tokens",
+        "@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px)))"
+      ],
+      "category": "component",
+      "sourceId": "packages/surface-liquid-glass/src/index.css",
+      "line": 97
+    },
+    {
+      "id": "packages/surface-liquid-glass/src/index.css:98:7",
+      "name": "--vds-control-rim",
+      "value": "0 0 0 0 transparent",
+      "selector": "[data-surface-style=\"liquid-glass\"]",
+      "conditions": [
+        "@layer tokens",
+        "@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px)))"
+      ],
+      "category": "component",
+      "sourceId": "packages/surface-liquid-glass/src/index.css",
+      "line": 98
+    },
+    {
+      "id": "packages/surface-liquid-glass/src/index.css:99:7",
+      "name": "--vds-surface-backdrop",
+      "value": "none",
+      "selector": "[data-surface-style=\"liquid-glass\"]",
+      "conditions": [
+        "@layer tokens",
+        "@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px)))"
+      ],
+      "category": "component",
+      "sourceId": "packages/surface-liquid-glass/src/index.css",
+      "line": 99
+    },
+    {
+      "id": "packages/surface-liquid-glass/src/index.css:100:7",
+      "name": "--vds-navigation-backdrop",
+      "value": "none",
+      "selector": "[data-surface-style=\"liquid-glass\"]",
+      "conditions": [
+        "@layer tokens",
+        "@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px)))"
+      ],
+      "category": "component",
+      "sourceId": "packages/surface-liquid-glass/src/index.css",
+      "line": 100
+    },
+    {
+      "id": "packages/surface-liquid-glass/src/index.css:101:7",
+      "name": "--vds-overlay-backdrop",
+      "value": "none",
+      "selector": "[data-surface-style=\"liquid-glass\"]",
+      "conditions": [
+        "@layer tokens",
+        "@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px)))"
+      ],
+      "category": "component",
+      "sourceId": "packages/surface-liquid-glass/src/index.css",
+      "line": 101
+    },
+    {
+      "id": "packages/surface-liquid-glass/src/index.css:102:7",
+      "name": "--vds-surface-rim",
+      "value": "0 0 0 0 transparent",
+      "selector": "[data-surface-style=\"liquid-glass\"]",
+      "conditions": [
+        "@layer tokens",
+        "@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px)))"
+      ],
+      "category": "component",
+      "sourceId": "packages/surface-liquid-glass/src/index.css",
+      "line": 102
+    },
+    {
+      "id": "packages/surface-liquid-glass/src/index.css:105:7",
+      "name": "--_vds-liquid-surface-border",
+      "value": "var(--_vds-on-liquid-solid) var(--vds-color-neutral-6)",
+      "selector": "[data-theme], [data-surface-style], [data-field-tone]",
+      "conditions": [
+        "@layer tokens",
+        "@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px)))"
+      ],
+      "category": "component",
+      "sourceId": "packages/surface-liquid-glass/src/index.css",
+      "line": 105
+    },
+    {
+      "id": "packages/surface-liquid-glass/src/index.css:106:7",
+      "name": "--_vds-liquid-navigation-border",
+      "value": "var(--_vds-on-liquid-solid) var(--vds-color-neutral-6)",
+      "selector": "[data-theme], [data-surface-style], [data-field-tone]",
+      "conditions": [
+        "@layer tokens",
+        "@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px)))"
+      ],
+      "category": "component",
+      "sourceId": "packages/surface-liquid-glass/src/index.css",
+      "line": 106
+    },
+    {
+      "id": "packages/surface-liquid-glass/src/index.css:107:7",
+      "name": "--_vds-liquid-overlay-border",
+      "value": "var(--_vds-on-liquid-solid) var(--vds-color-neutral-6)",
+      "selector": "[data-theme], [data-surface-style], [data-field-tone]",
+      "conditions": [
+        "@layer tokens",
+        "@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px)))"
+      ],
+      "category": "component",
+      "sourceId": "packages/surface-liquid-glass/src/index.css",
+      "line": 107
+    },
+    {
+      "id": "packages/surface-liquid-glass/src/index.css:111:28",
+      "name": "--_vds-on-liquid-solid",
+      "value": "initial",
+      "selector": "[data-surface-style]",
+      "conditions": [
+        "@layer tokens",
+        "@media (prefers-reduced-transparency: reduce), (prefers-contrast: more), (forced-colors: active)"
+      ],
+      "category": "component",
+      "sourceId": "packages/surface-liquid-glass/src/index.css",
+      "line": 111
+    },
+    {
+      "id": "packages/surface-liquid-glass/src/index.css:113:7",
+      "name": "--_vds-on-liquid",
+      "value": "initial",
+      "selector": "[data-surface-style=\"liquid-glass\"]",
+      "conditions": [
+        "@layer tokens",
+        "@media (prefers-reduced-transparency: reduce), (prefers-contrast: more), (forced-colors: active)"
+      ],
+      "category": "component",
+      "sourceId": "packages/surface-liquid-glass/src/index.css",
+      "line": 113
+    },
+    {
+      "id": "packages/surface-liquid-glass/src/index.css:114:7",
+      "name": "--_vds-on-liquid-solid",
+      "value": " ",
+      "selector": "[data-surface-style=\"liquid-glass\"]",
+      "conditions": [
+        "@layer tokens",
+        "@media (prefers-reduced-transparency: reduce), (prefers-contrast: more), (forced-colors: active)"
+      ],
+      "category": "component",
+      "sourceId": "packages/surface-liquid-glass/src/index.css",
+      "line": 114
+    },
+    {
+      "id": "packages/surface-liquid-glass/src/index.css:115:7",
+      "name": "--_vds-surface-liquid",
+      "value": "0",
+      "selector": "[data-surface-style=\"liquid-glass\"]",
+      "conditions": [
+        "@layer tokens",
+        "@media (prefers-reduced-transparency: reduce), (prefers-contrast: more), (forced-colors: active)"
+      ],
+      "category": "component",
+      "sourceId": "packages/surface-liquid-glass/src/index.css",
+      "line": 115
+    },
+    {
+      "id": "packages/surface-liquid-glass/src/index.css:116:7",
+      "name": "--vds-control-fill",
+      "value": "100%",
+      "selector": "[data-surface-style=\"liquid-glass\"]",
+      "conditions": [
+        "@layer tokens",
+        "@media (prefers-reduced-transparency: reduce), (prefers-contrast: more), (forced-colors: active)"
+      ],
+      "category": "component",
+      "sourceId": "packages/surface-liquid-glass/src/index.css",
+      "line": 116
+    },
+    {
+      "id": "packages/surface-liquid-glass/src/index.css:117:7",
+      "name": "--vds-control-solid-fill",
+      "value": "100%",
+      "selector": "[data-surface-style=\"liquid-glass\"]",
+      "conditions": [
+        "@layer tokens",
+        "@media (prefers-reduced-transparency: reduce), (prefers-contrast: more), (forced-colors: active)"
+      ],
+      "category": "component",
+      "sourceId": "packages/surface-liquid-glass/src/index.css",
+      "line": 117
+    },
+    {
+      "id": "packages/surface-liquid-glass/src/index.css:118:7",
+      "name": "--vds-control-backdrop",
+      "value": "none",
+      "selector": "[data-surface-style=\"liquid-glass\"]",
+      "conditions": [
+        "@layer tokens",
+        "@media (prefers-reduced-transparency: reduce), (prefers-contrast: more), (forced-colors: active)"
+      ],
+      "category": "component",
+      "sourceId": "packages/surface-liquid-glass/src/index.css",
+      "line": 118
+    },
+    {
+      "id": "packages/surface-liquid-glass/src/index.css:119:7",
+      "name": "--vds-control-rim",
+      "value": "0 0 0 0 transparent",
+      "selector": "[data-surface-style=\"liquid-glass\"]",
+      "conditions": [
+        "@layer tokens",
+        "@media (prefers-reduced-transparency: reduce), (prefers-contrast: more), (forced-colors: active)"
+      ],
+      "category": "component",
+      "sourceId": "packages/surface-liquid-glass/src/index.css",
+      "line": 119
+    },
+    {
+      "id": "packages/surface-liquid-glass/src/index.css:120:7",
+      "name": "--vds-surface-backdrop",
+      "value": "none",
+      "selector": "[data-surface-style=\"liquid-glass\"]",
+      "conditions": [
+        "@layer tokens",
+        "@media (prefers-reduced-transparency: reduce), (prefers-contrast: more), (forced-colors: active)"
+      ],
+      "category": "component",
+      "sourceId": "packages/surface-liquid-glass/src/index.css",
+      "line": 120
+    },
+    {
+      "id": "packages/surface-liquid-glass/src/index.css:121:7",
+      "name": "--vds-navigation-backdrop",
+      "value": "none",
+      "selector": "[data-surface-style=\"liquid-glass\"]",
+      "conditions": [
+        "@layer tokens",
+        "@media (prefers-reduced-transparency: reduce), (prefers-contrast: more), (forced-colors: active)"
+      ],
+      "category": "component",
+      "sourceId": "packages/surface-liquid-glass/src/index.css",
+      "line": 121
+    },
+    {
+      "id": "packages/surface-liquid-glass/src/index.css:122:7",
+      "name": "--vds-overlay-backdrop",
+      "value": "none",
+      "selector": "[data-surface-style=\"liquid-glass\"]",
+      "conditions": [
+        "@layer tokens",
+        "@media (prefers-reduced-transparency: reduce), (prefers-contrast: more), (forced-colors: active)"
+      ],
+      "category": "component",
+      "sourceId": "packages/surface-liquid-glass/src/index.css",
+      "line": 122
+    },
+    {
+      "id": "packages/surface-liquid-glass/src/index.css:123:7",
+      "name": "--vds-surface-rim",
+      "value": "0 0 0 0 transparent",
+      "selector": "[data-surface-style=\"liquid-glass\"]",
+      "conditions": [
+        "@layer tokens",
+        "@media (prefers-reduced-transparency: reduce), (prefers-contrast: more), (forced-colors: active)"
+      ],
+      "category": "component",
+      "sourceId": "packages/surface-liquid-glass/src/index.css",
+      "line": 123
+    },
+    {
+      "id": "packages/surface-liquid-glass/src/index.css:126:7",
+      "name": "--_vds-liquid-surface-border",
+      "value": "var(--_vds-on-liquid-solid) var(--vds-color-neutral-6)",
+      "selector": "[data-theme], [data-surface-style], [data-field-tone]",
+      "conditions": [
+        "@layer tokens",
+        "@media (prefers-reduced-transparency: reduce), (prefers-contrast: more), (forced-colors: active)"
+      ],
+      "category": "component",
+      "sourceId": "packages/surface-liquid-glass/src/index.css",
+      "line": 126
+    },
+    {
+      "id": "packages/surface-liquid-glass/src/index.css:127:7",
+      "name": "--_vds-liquid-navigation-border",
+      "value": "var(--_vds-on-liquid-solid) var(--vds-color-neutral-6)",
+      "selector": "[data-theme], [data-surface-style], [data-field-tone]",
+      "conditions": [
+        "@layer tokens",
+        "@media (prefers-reduced-transparency: reduce), (prefers-contrast: more), (forced-colors: active)"
+      ],
+      "category": "component",
+      "sourceId": "packages/surface-liquid-glass/src/index.css",
+      "line": 127
+    },
+    {
+      "id": "packages/surface-liquid-glass/src/index.css:128:7",
+      "name": "--_vds-liquid-overlay-border",
+      "value": "var(--_vds-on-liquid-solid) var(--vds-color-neutral-6)",
+      "selector": "[data-theme], [data-surface-style], [data-field-tone]",
+      "conditions": [
+        "@layer tokens",
+        "@media (prefers-reduced-transparency: reduce), (prefers-contrast: more), (forced-colors: active)"
+      ],
+      "category": "component",
+      "sourceId": "packages/surface-liquid-glass/src/index.css",
+      "line": 128
+    },
+    {
       "id": "packages/tokens/src/breakpoints.css:4:5",
       "name": "--vds-breakpoint-sm",
       "value": "640px",
@@ -63006,8 +64954,8 @@
     },
     {
       "id": "packages/tokens/src/colors/semantic/background.css:72:5",
-      "name": "--vds-color-mode-overlay-bordered",
-      "value": "var(--vds-color-neutral-1)",
+      "name": "--vds-shadow-ink",
+      "value": "0.2 0.03 var(--vds-neutral-hue)",
       "selector": ":root,\n  [data-theme]",
       "conditions": [
         "@layer tokens"
@@ -63018,8 +64966,8 @@
     },
     {
       "id": "packages/tokens/src/colors/semantic/background.css:73:5",
-      "name": "--vds-color-mode-canvas-elevated",
-      "value": "var(--vds-color-neutral-2)",
+      "name": "--vds-shadow-strength",
+      "value": "1",
       "selector": ":root,\n  [data-theme]",
       "conditions": [
         "@layer tokens"
@@ -63029,57 +64977,9 @@
       "line": 73
     },
     {
-      "id": "packages/tokens/src/colors/semantic/background.css:74:5",
-      "name": "--vds-color-mode-surface-elevated",
-      "value": "var(--vds-color-neutral-1)",
-      "selector": ":root,\n  [data-theme]",
-      "conditions": [
-        "@layer tokens"
-      ],
-      "category": "colors",
-      "sourceId": "packages/tokens/src/colors/semantic/background.css",
-      "line": 74
-    },
-    {
-      "id": "packages/tokens/src/colors/semantic/background.css:75:5",
-      "name": "--vds-color-mode-field-elevated",
-      "value": "var(--vds-color-neutral-1)",
-      "selector": ":root,\n  [data-theme]",
-      "conditions": [
-        "@layer tokens"
-      ],
-      "category": "colors",
-      "sourceId": "packages/tokens/src/colors/semantic/background.css",
-      "line": 75
-    },
-    {
-      "id": "packages/tokens/src/colors/semantic/background.css:76:5",
-      "name": "--vds-color-mode-elevated-highlight",
-      "value": "transparent",
-      "selector": ":root,\n  [data-theme]",
-      "conditions": [
-        "@layer tokens"
-      ],
-      "category": "colors",
-      "sourceId": "packages/tokens/src/colors/semantic/background.css",
-      "line": 76
-    },
-    {
-      "id": "packages/tokens/src/colors/semantic/background.css:77:5",
-      "name": "--vds-color-mode-elevated-outline",
-      "value": "transparent",
-      "selector": ":root,\n  [data-theme]",
-      "conditions": [
-        "@layer tokens"
-      ],
-      "category": "colors",
-      "sourceId": "packages/tokens/src/colors/semantic/background.css",
-      "line": 77
-    },
-    {
       "id": "packages/tokens/src/colors/semantic/background.css:78:5",
-      "name": "--vds-color-mode-canvas-glass",
-      "value": "var(--vds-color-neutral-2)",
+      "name": "--vds-color-scrim",
+      "value": "var(--vds-color-black-a7)",
       "selector": ":root,\n  [data-theme]",
       "conditions": [
         "@layer tokens"
@@ -63089,45 +64989,33 @@
       "line": 78
     },
     {
-      "id": "packages/tokens/src/colors/semantic/background.css:82:5",
-      "name": "--vds-color-glass",
-      "value": "color-mix(in oklch, var(--vds-color-neutral-1) 72%, transparent)",
+      "id": "packages/tokens/src/colors/semantic/background.css:79:5",
+      "name": "--vds-color-scrim-light",
+      "value": "var(--vds-color-black-a4)",
       "selector": ":root,\n  [data-theme]",
       "conditions": [
         "@layer tokens"
       ],
       "category": "colors",
       "sourceId": "packages/tokens/src/colors/semantic/background.css",
-      "line": 82
+      "line": 79
     },
     {
-      "id": "packages/tokens/src/colors/semantic/background.css:83:5",
-      "name": "--vds-color-glass-thick",
-      "value": "color-mix(in oklch, var(--vds-color-neutral-1) 82%, transparent)",
+      "id": "packages/tokens/src/colors/semantic/background.css:80:5",
+      "name": "--vds-color-scrim-strong",
+      "value": "var(--vds-color-black-a9)",
       "selector": ":root,\n  [data-theme]",
       "conditions": [
         "@layer tokens"
       ],
       "category": "colors",
       "sourceId": "packages/tokens/src/colors/semantic/background.css",
-      "line": 83
-    },
-    {
-      "id": "packages/tokens/src/colors/semantic/background.css:84:5",
-      "name": "--vds-color-glass-liquid",
-      "value": "color-mix(in oklch, var(--vds-color-neutral-1) 66%, transparent)",
-      "selector": ":root,\n  [data-theme]",
-      "conditions": [
-        "@layer tokens"
-      ],
-      "category": "colors",
-      "sourceId": "packages/tokens/src/colors/semantic/background.css",
-      "line": 84
+      "line": 80
     },
     {
       "id": "packages/tokens/src/colors/semantic/background.css:85:5",
-      "name": "--vds-color-glass-clear",
-      "value": "color-mix(in oklch, var(--vds-color-neutral-1) 25%, transparent)",
+      "name": "--vds-color-shadow-tint-low",
+      "value": "var(--vds-color-black-a3)",
       "selector": ":root,\n  [data-theme]",
       "conditions": [
         "@layer tokens"
@@ -63138,8 +65026,8 @@
     },
     {
       "id": "packages/tokens/src/colors/semantic/background.css:86:5",
-      "name": "--vds-color-glass-rim",
-      "value": "var(--vds-color-white-a10)",
+      "name": "--vds-color-shadow-tint",
+      "value": "var(--vds-color-black-a5)",
       "selector": ":root,\n  [data-theme]",
       "conditions": [
         "@layer tokens"
@@ -63150,8 +65038,8 @@
     },
     {
       "id": "packages/tokens/src/colors/semantic/background.css:87:5",
-      "name": "--vds-color-glass-dim",
-      "value": "oklch(0 0 0 / 0.45)",
+      "name": "--vds-color-shadow-tint-strong",
+      "value": "var(--vds-color-black-a7)",
       "selector": ":root,\n  [data-theme]",
       "conditions": [
         "@layer tokens"
@@ -63161,58 +65049,34 @@
       "line": 87
     },
     {
-      "id": "packages/tokens/src/colors/semantic/background.css:88:5",
-      "name": "--vds-shadow-ink",
-      "value": "0.2 0.03 var(--vds-neutral-hue)",
+      "id": "packages/tokens/src/colors/semantic/background.css:90:5",
+      "name": "--vds-color-highlight-tint",
+      "value": "var(--vds-color-white-a3)",
       "selector": ":root,\n  [data-theme]",
       "conditions": [
         "@layer tokens"
       ],
       "category": "colors",
       "sourceId": "packages/tokens/src/colors/semantic/background.css",
-      "line": 88
+      "line": 90
     },
     {
-      "id": "packages/tokens/src/colors/semantic/background.css:89:5",
-      "name": "--vds-shadow-strength",
-      "value": "1",
+      "id": "packages/tokens/src/colors/semantic/background.css:91:5",
+      "name": "--vds-color-highlight-tint-strong",
+      "value": "var(--vds-color-white-a7)",
       "selector": ":root,\n  [data-theme]",
       "conditions": [
         "@layer tokens"
       ],
       "category": "colors",
       "sourceId": "packages/tokens/src/colors/semantic/background.css",
-      "line": 89
-    },
-    {
-      "id": "packages/tokens/src/colors/semantic/background.css:94:5",
-      "name": "--vds-color-scrim",
-      "value": "var(--vds-color-black-a7)",
-      "selector": ":root,\n  [data-theme]",
-      "conditions": [
-        "@layer tokens"
-      ],
-      "category": "colors",
-      "sourceId": "packages/tokens/src/colors/semantic/background.css",
-      "line": 94
-    },
-    {
-      "id": "packages/tokens/src/colors/semantic/background.css:95:5",
-      "name": "--vds-color-scrim-light",
-      "value": "var(--vds-color-black-a4)",
-      "selector": ":root,\n  [data-theme]",
-      "conditions": [
-        "@layer tokens"
-      ],
-      "category": "colors",
-      "sourceId": "packages/tokens/src/colors/semantic/background.css",
-      "line": 95
+      "line": 91
     },
     {
       "id": "packages/tokens/src/colors/semantic/background.css:96:5",
-      "name": "--vds-color-scrim-strong",
-      "value": "var(--vds-color-black-a9)",
-      "selector": ":root,\n  [data-theme]",
+      "name": "--vds-color-surface-sunken",
+      "value": "color-mix(in oklch, var(--vds-color-neutral-1), black 25%)",
+      "selector": "[data-theme=\"dark\"],\n  [data-theme=\"dark-oled\"]",
       "conditions": [
         "@layer tokens"
       ],
@@ -63221,10 +65085,46 @@
       "line": 96
     },
     {
+      "id": "packages/tokens/src/colors/semantic/background.css:97:5",
+      "name": "--vds-color-segment-selected",
+      "value": "var(--vds-color-neutral-5)",
+      "selector": "[data-theme=\"dark\"],\n  [data-theme=\"dark-oled\"]",
+      "conditions": [
+        "@layer tokens"
+      ],
+      "category": "colors",
+      "sourceId": "packages/tokens/src/colors/semantic/background.css",
+      "line": 97
+    },
+    {
+      "id": "packages/tokens/src/colors/semantic/background.css:98:5",
+      "name": "--vds-color-mode-nav-tonal",
+      "value": "var(--vds-color-neutral-2)",
+      "selector": "[data-theme=\"dark\"],\n  [data-theme=\"dark-oled\"]",
+      "conditions": [
+        "@layer tokens"
+      ],
+      "category": "colors",
+      "sourceId": "packages/tokens/src/colors/semantic/background.css",
+      "line": 98
+    },
+    {
+      "id": "packages/tokens/src/colors/semantic/background.css:99:5",
+      "name": "--vds-color-mode-overlay-solid",
+      "value": "var(--vds-color-neutral-4)",
+      "selector": "[data-theme=\"dark\"],\n  [data-theme=\"dark-oled\"]",
+      "conditions": [
+        "@layer tokens"
+      ],
+      "category": "colors",
+      "sourceId": "packages/tokens/src/colors/semantic/background.css",
+      "line": 99
+    },
+    {
       "id": "packages/tokens/src/colors/semantic/background.css:101:5",
-      "name": "--vds-color-shadow-tint-low",
-      "value": "var(--vds-color-black-a3)",
-      "selector": ":root,\n  [data-theme]",
+      "name": "--vds-shadow-ink",
+      "value": "0 0 0",
+      "selector": "[data-theme=\"dark\"],\n  [data-theme=\"dark-oled\"]",
       "conditions": [
         "@layer tokens"
       ],
@@ -63234,246 +65134,6 @@
     },
     {
       "id": "packages/tokens/src/colors/semantic/background.css:102:5",
-      "name": "--vds-color-shadow-tint",
-      "value": "var(--vds-color-black-a5)",
-      "selector": ":root,\n  [data-theme]",
-      "conditions": [
-        "@layer tokens"
-      ],
-      "category": "colors",
-      "sourceId": "packages/tokens/src/colors/semantic/background.css",
-      "line": 102
-    },
-    {
-      "id": "packages/tokens/src/colors/semantic/background.css:103:5",
-      "name": "--vds-color-shadow-tint-strong",
-      "value": "var(--vds-color-black-a7)",
-      "selector": ":root,\n  [data-theme]",
-      "conditions": [
-        "@layer tokens"
-      ],
-      "category": "colors",
-      "sourceId": "packages/tokens/src/colors/semantic/background.css",
-      "line": 103
-    },
-    {
-      "id": "packages/tokens/src/colors/semantic/background.css:106:5",
-      "name": "--vds-color-highlight-tint",
-      "value": "var(--vds-color-white-a3)",
-      "selector": ":root,\n  [data-theme]",
-      "conditions": [
-        "@layer tokens"
-      ],
-      "category": "colors",
-      "sourceId": "packages/tokens/src/colors/semantic/background.css",
-      "line": 106
-    },
-    {
-      "id": "packages/tokens/src/colors/semantic/background.css:107:5",
-      "name": "--vds-color-highlight-tint-strong",
-      "value": "var(--vds-color-white-a7)",
-      "selector": ":root,\n  [data-theme]",
-      "conditions": [
-        "@layer tokens"
-      ],
-      "category": "colors",
-      "sourceId": "packages/tokens/src/colors/semantic/background.css",
-      "line": 107
-    },
-    {
-      "id": "packages/tokens/src/colors/semantic/background.css:112:5",
-      "name": "--vds-color-surface-sunken",
-      "value": "color-mix(in oklch, var(--vds-color-neutral-1), black 25%)",
-      "selector": "[data-theme=\"dark\"],\n  [data-theme=\"dark-oled\"]",
-      "conditions": [
-        "@layer tokens"
-      ],
-      "category": "colors",
-      "sourceId": "packages/tokens/src/colors/semantic/background.css",
-      "line": 112
-    },
-    {
-      "id": "packages/tokens/src/colors/semantic/background.css:113:5",
-      "name": "--vds-color-segment-selected",
-      "value": "var(--vds-color-neutral-5)",
-      "selector": "[data-theme=\"dark\"],\n  [data-theme=\"dark-oled\"]",
-      "conditions": [
-        "@layer tokens"
-      ],
-      "category": "colors",
-      "sourceId": "packages/tokens/src/colors/semantic/background.css",
-      "line": 113
-    },
-    {
-      "id": "packages/tokens/src/colors/semantic/background.css:114:5",
-      "name": "--vds-color-mode-nav-tonal",
-      "value": "var(--vds-color-neutral-2)",
-      "selector": "[data-theme=\"dark\"],\n  [data-theme=\"dark-oled\"]",
-      "conditions": [
-        "@layer tokens"
-      ],
-      "category": "colors",
-      "sourceId": "packages/tokens/src/colors/semantic/background.css",
-      "line": 114
-    },
-    {
-      "id": "packages/tokens/src/colors/semantic/background.css:115:5",
-      "name": "--vds-color-mode-overlay-solid",
-      "value": "var(--vds-color-neutral-4)",
-      "selector": "[data-theme=\"dark\"],\n  [data-theme=\"dark-oled\"]",
-      "conditions": [
-        "@layer tokens"
-      ],
-      "category": "colors",
-      "sourceId": "packages/tokens/src/colors/semantic/background.css",
-      "line": 115
-    },
-    {
-      "id": "packages/tokens/src/colors/semantic/background.css:116:5",
-      "name": "--vds-color-mode-overlay-bordered",
-      "value": "var(--vds-color-neutral-2)",
-      "selector": "[data-theme=\"dark\"],\n  [data-theme=\"dark-oled\"]",
-      "conditions": [
-        "@layer tokens"
-      ],
-      "category": "colors",
-      "sourceId": "packages/tokens/src/colors/semantic/background.css",
-      "line": 116
-    },
-    {
-      "id": "packages/tokens/src/colors/semantic/background.css:117:5",
-      "name": "--vds-color-mode-canvas-elevated",
-      "value": "var(--vds-color-neutral-1)",
-      "selector": "[data-theme=\"dark\"],\n  [data-theme=\"dark-oled\"]",
-      "conditions": [
-        "@layer tokens"
-      ],
-      "category": "colors",
-      "sourceId": "packages/tokens/src/colors/semantic/background.css",
-      "line": 117
-    },
-    {
-      "id": "packages/tokens/src/colors/semantic/background.css:118:5",
-      "name": "--vds-color-mode-surface-elevated",
-      "value": "var(--vds-color-neutral-3)",
-      "selector": "[data-theme=\"dark\"],\n  [data-theme=\"dark-oled\"]",
-      "conditions": [
-        "@layer tokens"
-      ],
-      "category": "colors",
-      "sourceId": "packages/tokens/src/colors/semantic/background.css",
-      "line": 118
-    },
-    {
-      "id": "packages/tokens/src/colors/semantic/background.css:119:5",
-      "name": "--vds-color-mode-field-elevated",
-      "value": "var(--vds-color-neutral-2)",
-      "selector": "[data-theme=\"dark\"],\n  [data-theme=\"dark-oled\"]",
-      "conditions": [
-        "@layer tokens"
-      ],
-      "category": "colors",
-      "sourceId": "packages/tokens/src/colors/semantic/background.css",
-      "line": 119
-    },
-    {
-      "id": "packages/tokens/src/colors/semantic/background.css:120:5",
-      "name": "--vds-color-mode-elevated-highlight",
-      "value": "oklch(1 0 0 / 0.06)",
-      "selector": "[data-theme=\"dark\"],\n  [data-theme=\"dark-oled\"]",
-      "conditions": [
-        "@layer tokens"
-      ],
-      "category": "colors",
-      "sourceId": "packages/tokens/src/colors/semantic/background.css",
-      "line": 120
-    },
-    {
-      "id": "packages/tokens/src/colors/semantic/background.css:121:5",
-      "name": "--vds-color-mode-canvas-glass",
-      "value": "var(--vds-color-neutral-1)",
-      "selector": "[data-theme=\"dark\"],\n  [data-theme=\"dark-oled\"]",
-      "conditions": [
-        "@layer tokens"
-      ],
-      "category": "colors",
-      "sourceId": "packages/tokens/src/colors/semantic/background.css",
-      "line": 121
-    },
-    {
-      "id": "packages/tokens/src/colors/semantic/background.css:122:5",
-      "name": "--vds-color-glass",
-      "value": "color-mix(in oklch, var(--vds-color-neutral-2) 72%, transparent)",
-      "selector": "[data-theme=\"dark\"],\n  [data-theme=\"dark-oled\"]",
-      "conditions": [
-        "@layer tokens"
-      ],
-      "category": "colors",
-      "sourceId": "packages/tokens/src/colors/semantic/background.css",
-      "line": 122
-    },
-    {
-      "id": "packages/tokens/src/colors/semantic/background.css:123:5",
-      "name": "--vds-color-glass-thick",
-      "value": "color-mix(in oklch, var(--vds-color-neutral-2) 82%, transparent)",
-      "selector": "[data-theme=\"dark\"],\n  [data-theme=\"dark-oled\"]",
-      "conditions": [
-        "@layer tokens"
-      ],
-      "category": "colors",
-      "sourceId": "packages/tokens/src/colors/semantic/background.css",
-      "line": 123
-    },
-    {
-      "id": "packages/tokens/src/colors/semantic/background.css:124:5",
-      "name": "--vds-color-glass-liquid",
-      "value": "color-mix(in oklch, var(--vds-color-neutral-2) 66%, transparent)",
-      "selector": "[data-theme=\"dark\"],\n  [data-theme=\"dark-oled\"]",
-      "conditions": [
-        "@layer tokens"
-      ],
-      "category": "colors",
-      "sourceId": "packages/tokens/src/colors/semantic/background.css",
-      "line": 124
-    },
-    {
-      "id": "packages/tokens/src/colors/semantic/background.css:125:5",
-      "name": "--vds-color-glass-clear",
-      "value": "color-mix(in oklch, var(--vds-color-neutral-2) 25%, transparent)",
-      "selector": "[data-theme=\"dark\"],\n  [data-theme=\"dark-oled\"]",
-      "conditions": [
-        "@layer tokens"
-      ],
-      "category": "colors",
-      "sourceId": "packages/tokens/src/colors/semantic/background.css",
-      "line": 125
-    },
-    {
-      "id": "packages/tokens/src/colors/semantic/background.css:126:5",
-      "name": "--vds-color-glass-rim",
-      "value": "var(--vds-color-white-a2)",
-      "selector": "[data-theme=\"dark\"],\n  [data-theme=\"dark-oled\"]",
-      "conditions": [
-        "@layer tokens"
-      ],
-      "category": "colors",
-      "sourceId": "packages/tokens/src/colors/semantic/background.css",
-      "line": 126
-    },
-    {
-      "id": "packages/tokens/src/colors/semantic/background.css:128:5",
-      "name": "--vds-shadow-ink",
-      "value": "0 0 0",
-      "selector": "[data-theme=\"dark\"],\n  [data-theme=\"dark-oled\"]",
-      "conditions": [
-        "@layer tokens"
-      ],
-      "category": "colors",
-      "sourceId": "packages/tokens/src/colors/semantic/background.css",
-      "line": 128
-    },
-    {
-      "id": "packages/tokens/src/colors/semantic/background.css:129:5",
       "name": "--vds-shadow-strength",
       "value": "3",
       "selector": "[data-theme=\"dark\"],\n  [data-theme=\"dark-oled\"]",
@@ -63482,10 +65142,10 @@
       ],
       "category": "colors",
       "sourceId": "packages/tokens/src/colors/semantic/background.css",
-      "line": 129
+      "line": 102
     },
     {
-      "id": "packages/tokens/src/colors/semantic/background.css:132:5",
+      "id": "packages/tokens/src/colors/semantic/background.css:105:5",
       "name": "--vds-color-surface-sunken",
       "value": "var(--vds-color-bg)",
       "selector": "[data-theme=\"dark-oled\"]",
@@ -63494,19 +65154,7 @@
       ],
       "category": "colors",
       "sourceId": "packages/tokens/src/colors/semantic/background.css",
-      "line": 132
-    },
-    {
-      "id": "packages/tokens/src/colors/semantic/background.css:134:5",
-      "name": "--vds-color-mode-elevated-outline",
-      "value": "var(--vds-color-white-a2)",
-      "selector": "[data-theme=\"dark-oled\"]",
-      "conditions": [
-        "@layer tokens"
-      ],
-      "category": "colors",
-      "sourceId": "packages/tokens/src/colors/semantic/background.css",
-      "line": 134
+      "line": 105
     },
     {
       "id": "packages/tokens/src/colors/semantic/border.css:25:5",
@@ -70513,34 +72161,22 @@
       "line": 52
     },
     {
-      "id": "packages/tokens/src/surface-styles.css:21:5",
-      "name": "--_vds-surface-bordered",
+      "id": "packages/tokens/src/surface-styles.css:18:5",
+      "name": "--_vds-field-strong",
       "value": "0",
-      "selector": ":root,\n  [data-surface-style=\"tonal\"]",
+      "selector": ":root",
       "conditions": [
         "@layer tokens"
       ],
       "category": "surface-styles",
       "sourceId": "packages/tokens/src/surface-styles.css",
-      "line": 21
-    },
-    {
-      "id": "packages/tokens/src/surface-styles.css:22:5",
-      "name": "--_vds-surface-elevated",
-      "value": "0",
-      "selector": ":root,\n  [data-surface-style=\"tonal\"]",
-      "conditions": [
-        "@layer tokens"
-      ],
-      "category": "surface-styles",
-      "sourceId": "packages/tokens/src/surface-styles.css",
-      "line": 22
+      "line": 18
     },
     {
       "id": "packages/tokens/src/surface-styles.css:23:5",
-      "name": "--_vds-surface-glass",
+      "name": "--_vds-surface-elevated",
       "value": "0",
-      "selector": ":root,\n  [data-surface-style=\"tonal\"]",
+      "selector": ":root,\n  [data-surface-style]",
       "conditions": [
         "@layer tokens"
       ],
@@ -70550,9 +72186,9 @@
     },
     {
       "id": "packages/tokens/src/surface-styles.css:24:5",
-      "name": "--_vds-surface-liquid",
+      "name": "--_vds-surface-glass",
       "value": "0",
-      "selector": ":root,\n  [data-surface-style=\"tonal\"]",
+      "selector": ":root,\n  [data-surface-style]",
       "conditions": [
         "@layer tokens"
       ],
@@ -70562,9 +72198,9 @@
     },
     {
       "id": "packages/tokens/src/surface-styles.css:25:5",
-      "name": "--_vds-surface-glass-fallback",
+      "name": "--_vds-surface-liquid",
       "value": "0",
-      "selector": ":root,\n  [data-surface-style=\"tonal\"]",
+      "selector": ":root,\n  [data-surface-style]",
       "conditions": [
         "@layer tokens"
       ],
@@ -70576,7 +72212,7 @@
       "id": "packages/tokens/src/surface-styles.css:26:5",
       "name": "--vds-surface-backdrop",
       "value": "none",
-      "selector": ":root,\n  [data-surface-style=\"tonal\"]",
+      "selector": ":root,\n  [data-surface-style]",
       "conditions": [
         "@layer tokens"
       ],
@@ -70588,7 +72224,7 @@
       "id": "packages/tokens/src/surface-styles.css:27:5",
       "name": "--vds-navigation-backdrop",
       "value": "none",
-      "selector": ":root,\n  [data-surface-style=\"tonal\"]",
+      "selector": ":root,\n  [data-surface-style]",
       "conditions": [
         "@layer tokens"
       ],
@@ -70600,7 +72236,7 @@
       "id": "packages/tokens/src/surface-styles.css:28:5",
       "name": "--vds-overlay-backdrop",
       "value": "none",
-      "selector": ":root,\n  [data-surface-style=\"tonal\"]",
+      "selector": ":root,\n  [data-surface-style]",
       "conditions": [
         "@layer tokens"
       ],
@@ -70612,7 +72248,7 @@
       "id": "packages/tokens/src/surface-styles.css:29:5",
       "name": "--vds-surface-rim",
       "value": "0 0 0 0 transparent",
-      "selector": ":root,\n  [data-surface-style=\"tonal\"]",
+      "selector": ":root,\n  [data-surface-style]",
       "conditions": [
         "@layer tokens"
       ],
@@ -70621,22 +72257,10 @@
       "line": 29
     },
     {
-      "id": "packages/tokens/src/surface-styles.css:32:5",
-      "name": "--_vds-field-strong",
-      "value": "0",
-      "selector": ":root",
-      "conditions": [
-        "@layer tokens"
-      ],
-      "category": "surface-styles",
-      "sourceId": "packages/tokens/src/surface-styles.css",
-      "line": 32
-    },
-    {
       "id": "packages/tokens/src/surface-styles.css:33:5",
-      "name": "--_vds-rim-light",
-      "value": "0.9",
-      "selector": ":root",
+      "name": "--vds-control-fill",
+      "value": "100%",
+      "selector": ":root,\n  [data-surface-style]",
       "conditions": [
         "@layer tokens"
       ],
@@ -70646,9 +72270,9 @@
     },
     {
       "id": "packages/tokens/src/surface-styles.css:34:5",
-      "name": "--_vds-liquid-tone",
-      "value": "contrast(0.22) brightness(1.7)",
-      "selector": ":root",
+      "name": "--vds-control-solid-fill",
+      "value": "100%",
+      "selector": ":root,\n  [data-surface-style]",
       "conditions": [
         "@layer tokens"
       ],
@@ -70657,118 +72281,58 @@
       "line": 34
     },
     {
-      "id": "packages/tokens/src/surface-styles.css:37:5",
-      "name": "--vds-glass-tone",
-      "value": "contrast(0.35) brightness(1.4)",
-      "selector": ":root",
+      "id": "packages/tokens/src/surface-styles.css:35:5",
+      "name": "--vds-control-backdrop",
+      "value": "none",
+      "selector": ":root,\n  [data-surface-style]",
       "conditions": [
         "@layer tokens"
       ],
       "category": "surface-styles",
       "sourceId": "packages/tokens/src/surface-styles.css",
-      "line": 37
+      "line": 35
     },
     {
-      "id": "packages/tokens/src/surface-styles.css:39:26",
-      "name": "--vds-glass-tone",
-      "value": "contrast(0.35) brightness(1.4)",
-      "selector": "[data-theme=\"light\"]",
+      "id": "packages/tokens/src/surface-styles.css:36:5",
+      "name": "--vds-control-rim",
+      "value": "0 0 0 0 transparent",
+      "selector": ":root,\n  [data-surface-style]",
       "conditions": [
         "@layer tokens"
       ],
       "category": "surface-styles",
       "sourceId": "packages/tokens/src/surface-styles.css",
-      "line": 39
+      "line": 36
     },
     {
-      "id": "packages/tokens/src/surface-styles.css:39:76",
-      "name": "--_vds-liquid-tone",
-      "value": "contrast(0.22) brightness(1.7)",
-      "selector": "[data-theme=\"light\"]",
-      "conditions": [
-        "@layer tokens"
-      ],
-      "category": "surface-styles",
-      "sourceId": "packages/tokens/src/surface-styles.css",
-      "line": 39
-    },
-    {
-      "id": "packages/tokens/src/surface-styles.css:39:128",
-      "name": "--_vds-rim-light",
-      "value": "0.9",
-      "selector": "[data-theme=\"light\"]",
-      "conditions": [
-        "@layer tokens"
-      ],
-      "category": "surface-styles",
-      "sourceId": "packages/tokens/src/surface-styles.css",
-      "line": 39
-    },
-    {
-      "id": "packages/tokens/src/surface-styles.css:40:51",
-      "name": "--vds-glass-tone",
-      "value": "contrast(0.35) brightness(0.3)",
-      "selector": "[data-theme=\"dark\"], [data-theme=\"dark-oled\"]",
-      "conditions": [
-        "@layer tokens"
-      ],
-      "category": "surface-styles",
-      "sourceId": "packages/tokens/src/surface-styles.css",
-      "line": 40
-    },
-    {
-      "id": "packages/tokens/src/surface-styles.css:40:101",
-      "name": "--_vds-liquid-tone",
-      "value": "contrast(0.35) brightness(0.3)",
-      "selector": "[data-theme=\"dark\"], [data-theme=\"dark-oled\"]",
-      "conditions": [
-        "@layer tokens"
-      ],
-      "category": "surface-styles",
-      "sourceId": "packages/tokens/src/surface-styles.css",
-      "line": 40
-    },
-    {
-      "id": "packages/tokens/src/surface-styles.css:40:153",
-      "name": "--_vds-rim-light",
-      "value": "0.38",
-      "selector": "[data-theme=\"dark\"], [data-theme=\"dark-oled\"]",
-      "conditions": [
-        "@layer tokens"
-      ],
-      "category": "surface-styles",
-      "sourceId": "packages/tokens/src/surface-styles.css",
-      "line": 40
-    },
-    {
-      "id": "packages/tokens/src/surface-styles.css:42:5",
-      "name": "--_vds-surface-bordered",
+      "id": "packages/tokens/src/surface-styles.css:38:32",
+      "name": "--_vds-field-strong",
       "value": "1",
-      "selector": "[data-surface-style=\"bordered\"]",
+      "selector": "[data-field-tone=\"strong\"]",
       "conditions": [
         "@layer tokens"
       ],
       "category": "surface-styles",
       "sourceId": "packages/tokens/src/surface-styles.css",
-      "line": 42
+      "line": 38
     },
     {
-      "id": "packages/tokens/src/surface-styles.css:43:5",
-      "name": "--_vds-surface-elevated",
+      "id": "packages/tokens/src/surface-styles.css:39:33",
+      "name": "--_vds-field-strong",
       "value": "0",
-      "selector": "[data-surface-style=\"bordered\"]",
+      "selector": "[data-field-tone=\"default\"]",
       "conditions": [
         "@layer tokens"
       ],
       "category": "surface-styles",
       "sourceId": "packages/tokens/src/surface-styles.css",
-      "line": 43
+      "line": 39
     },
     {
       "id": "packages/tokens/src/surface-styles.css:44:5",
-      "name": "--_vds-surface-glass",
-      "value": "0",
-      "selector": "[data-surface-style=\"bordered\"]",
+      "name": "--vds-canvas-bg",
+      "value": "var(--_vds-elevated-canvas-bg, var(--_vds-glass-canvas-bg, var(--_vds-liquid-canvas-bg, var(--vds-color-bg))))",
+      "selector": ":root, [data-theme], [data-surface-style], [data-field-tone]",
       "conditions": [
         "@layer tokens"
       ],
@@ -70778,9 +72342,9 @@
     },
     {
       "id": "packages/tokens/src/surface-styles.css:45:5",
-      "name": "--_vds-surface-liquid",
-      "value": "0",
-      "selector": "[data-surface-style=\"bordered\"]",
+      "name": "--vds-surface-bg",
+      "value": "var(--_vds-bordered-surface-bg, var(--_vds-elevated-surface-bg, var(--_vds-glass-surface-bg, var(--_vds-liquid-surface-bg, var(--vds-color-surface-container-low)))))",
+      "selector": ":root, [data-theme], [data-surface-style], [data-field-tone]",
       "conditions": [
         "@layer tokens"
       ],
@@ -70790,9 +72354,9 @@
     },
     {
       "id": "packages/tokens/src/surface-styles.css:46:5",
-      "name": "--_vds-surface-glass-fallback",
-      "value": "0",
-      "selector": "[data-surface-style=\"bordered\"]",
+      "name": "--vds-navigation-bg",
+      "value": "var(--_vds-bordered-navigation-bg, var(--_vds-elevated-navigation-bg, var(--_vds-glass-navigation-bg, var(--_vds-liquid-navigation-bg, var(--vds-color-mode-nav-tonal)))))",
+      "selector": ":root, [data-theme], [data-surface-style], [data-field-tone]",
       "conditions": [
         "@layer tokens"
       ],
@@ -70802,9 +72366,9 @@
     },
     {
       "id": "packages/tokens/src/surface-styles.css:47:5",
-      "name": "--vds-surface-backdrop",
-      "value": "none",
-      "selector": "[data-surface-style=\"bordered\"]",
+      "name": "--vds-overlay-bg",
+      "value": "var(--_vds-bordered-overlay-bg, var(--_vds-glass-overlay-bg, var(--_vds-liquid-overlay-bg, var(--vds-color-mode-overlay-solid))))",
+      "selector": ":root, [data-theme], [data-surface-style], [data-field-tone]",
       "conditions": [
         "@layer tokens"
       ],
@@ -70814,9 +72378,9 @@
     },
     {
       "id": "packages/tokens/src/surface-styles.css:48:5",
-      "name": "--vds-navigation-backdrop",
-      "value": "none",
-      "selector": "[data-surface-style=\"bordered\"]",
+      "name": "--vds-surface-border",
+      "value": "var(--_vds-bordered-surface-border, var(--_vds-elevated-surface-border, var(--_vds-glass-surface-border, var(--_vds-liquid-surface-border, transparent))))",
+      "selector": ":root, [data-theme], [data-surface-style], [data-field-tone]",
       "conditions": [
         "@layer tokens"
       ],
@@ -70826,9 +72390,9 @@
     },
     {
       "id": "packages/tokens/src/surface-styles.css:49:5",
-      "name": "--vds-overlay-backdrop",
-      "value": "none",
-      "selector": "[data-surface-style=\"bordered\"]",
+      "name": "--vds-navigation-border",
+      "value": "var(--_vds-bordered-navigation-border, var(--_vds-elevated-navigation-border, var(--_vds-glass-navigation-border, var(--_vds-liquid-navigation-border, transparent))))",
+      "selector": ":root, [data-theme], [data-surface-style], [data-field-tone]",
       "conditions": [
         "@layer tokens"
       ],
@@ -70838,9 +72402,9 @@
     },
     {
       "id": "packages/tokens/src/surface-styles.css:50:5",
-      "name": "--vds-surface-rim",
-      "value": "0 0 0 0 transparent",
-      "selector": "[data-surface-style=\"bordered\"]",
+      "name": "--vds-overlay-border",
+      "value": "var(--_vds-bordered-overlay-border, var(--_vds-glass-overlay-border, var(--_vds-liquid-overlay-border, var(--vds-color-neutral-a3))))",
+      "selector": ":root, [data-theme], [data-surface-style], [data-field-tone]",
       "conditions": [
         "@layer tokens"
       ],
@@ -70849,46 +72413,34 @@
       "line": 50
     },
     {
-      "id": "packages/tokens/src/surface-styles.css:53:5",
-      "name": "--_vds-surface-bordered",
-      "value": "0",
-      "selector": "[data-surface-style=\"elevated\"]",
+      "id": "packages/tokens/src/surface-styles.css:51:5",
+      "name": "--vds-field-rest-bg",
+      "value": "var(--_vds-bordered-field-rest-bg, var(--_vds-elevated-field-rest-bg, var(--_vds-glass-field-rest-bg, var(--_vds-liquid-field-rest-bg, var(--vds-color-surface-field)))))",
+      "selector": ":root, [data-theme], [data-surface-style], [data-field-tone]",
       "conditions": [
         "@layer tokens"
       ],
       "category": "surface-styles",
       "sourceId": "packages/tokens/src/surface-styles.css",
-      "line": 53
+      "line": 51
     },
     {
-      "id": "packages/tokens/src/surface-styles.css:54:5",
-      "name": "--_vds-surface-elevated",
-      "value": "1",
-      "selector": "[data-surface-style=\"elevated\"]",
+      "id": "packages/tokens/src/surface-styles.css:52:5",
+      "name": "--vds-field-bg",
+      "value": "color-mix(in oklch, var(--vds-color-neutral-a4) calc(var(--_vds-field-strong) * 100%), var(--vds-field-rest-bg))",
+      "selector": ":root, [data-theme], [data-surface-style], [data-field-tone]",
       "conditions": [
         "@layer tokens"
       ],
       "category": "surface-styles",
       "sourceId": "packages/tokens/src/surface-styles.css",
-      "line": 54
-    },
-    {
-      "id": "packages/tokens/src/surface-styles.css:55:5",
-      "name": "--_vds-surface-glass",
-      "value": "0",
-      "selector": "[data-surface-style=\"elevated\"]",
-      "conditions": [
-        "@layer tokens"
-      ],
-      "category": "surface-styles",
-      "sourceId": "packages/tokens/src/surface-styles.css",
-      "line": 55
+      "line": 52
     },
     {
       "id": "packages/tokens/src/surface-styles.css:56:5",
-      "name": "--_vds-surface-liquid",
-      "value": "0",
-      "selector": "[data-surface-style=\"elevated\"]",
+      "name": "--vds-field-border",
+      "value": "var(--_vds-bordered-field-border, var(--_vds-liquid-field-border, transparent))",
+      "selector": ":root, [data-theme], [data-surface-style], [data-field-tone]",
       "conditions": [
         "@layer tokens"
       ],
@@ -70898,9 +72450,9 @@
     },
     {
       "id": "packages/tokens/src/surface-styles.css:57:5",
-      "name": "--_vds-surface-glass-fallback",
-      "value": "0",
-      "selector": "[data-surface-style=\"elevated\"]",
+      "name": "--vds-field-border-hover",
+      "value": "var(--_vds-bordered-field-border-hover, var(--_vds-liquid-field-border-hover, transparent))",
+      "selector": ":root, [data-theme], [data-surface-style], [data-field-tone]",
       "conditions": [
         "@layer tokens"
       ],
@@ -70910,9 +72462,9 @@
     },
     {
       "id": "packages/tokens/src/surface-styles.css:58:5",
-      "name": "--vds-surface-backdrop",
-      "value": "none",
-      "selector": "[data-surface-style=\"elevated\"]",
+      "name": "--vds-field-indicator",
+      "value": "var(--_vds-bordered-field-indicator, var(--_vds-liquid-field-indicator, var(--vds-color-neutral-a9)))",
+      "selector": ":root, [data-theme], [data-surface-style], [data-field-tone]",
       "conditions": [
         "@layer tokens"
       ],
@@ -70922,9 +72474,9 @@
     },
     {
       "id": "packages/tokens/src/surface-styles.css:59:5",
-      "name": "--vds-navigation-backdrop",
-      "value": "none",
-      "selector": "[data-surface-style=\"elevated\"]",
+      "name": "--vds-field-indicator-hover",
+      "value": "var(--_vds-bordered-field-indicator-hover, var(--_vds-liquid-field-indicator-hover, var(--vds-color-neutral-a10)))",
+      "selector": ":root, [data-theme], [data-surface-style], [data-field-tone]",
       "conditions": [
         "@layer tokens"
       ],
@@ -70933,22 +72485,10 @@
       "line": 59
     },
     {
-      "id": "packages/tokens/src/surface-styles.css:60:5",
-      "name": "--vds-overlay-backdrop",
-      "value": "none",
-      "selector": "[data-surface-style=\"elevated\"]",
-      "conditions": [
-        "@layer tokens"
-      ],
-      "category": "surface-styles",
-      "sourceId": "packages/tokens/src/surface-styles.css",
-      "line": 60
-    },
-    {
       "id": "packages/tokens/src/surface-styles.css:61:5",
-      "name": "--vds-surface-rim",
-      "value": "0 0 0 0 transparent",
-      "selector": "[data-surface-style=\"elevated\"]",
+      "name": "--vds-surface-shadow",
+      "value": "var(--_vds-elevated-surface-shadow, var(--_vds-glass-surface-shadow, var(--_vds-liquid-surface-shadow, 0 0 0 0 transparent)))",
+      "selector": ":root, [data-theme], [data-surface-style], [data-field-tone]",
       "conditions": [
         "@layer tokens"
       ],
@@ -70957,34 +72497,34 @@
       "line": 61
     },
     {
-      "id": "packages/tokens/src/surface-styles.css:64:5",
-      "name": "--_vds-surface-bordered",
-      "value": "0",
-      "selector": "[data-surface-style=\"glass\"]",
+      "id": "packages/tokens/src/surface-styles.css:62:5",
+      "name": "--vds-navigation-shadow",
+      "value": "var(--_vds-elevated-navigation-shadow, var(--_vds-glass-navigation-shadow, var(--_vds-liquid-navigation-shadow, 0 0 0 0 transparent)))",
+      "selector": ":root, [data-theme], [data-surface-style], [data-field-tone]",
       "conditions": [
         "@layer tokens"
       ],
       "category": "surface-styles",
       "sourceId": "packages/tokens/src/surface-styles.css",
-      "line": 64
+      "line": 62
     },
     {
-      "id": "packages/tokens/src/surface-styles.css:65:5",
-      "name": "--_vds-surface-elevated",
-      "value": "0",
-      "selector": "[data-surface-style=\"glass\"]",
+      "id": "packages/tokens/src/surface-styles.css:63:5",
+      "name": "--vds-overlay-shadow",
+      "value": "var(--_vds-bordered-overlay-shadow, var(--_vds-elevated-overlay-shadow, var(--_vds-glass-overlay-shadow, var(--_vds-liquid-overlay-shadow,\n      0 10px 15px -3px oklch(var(--vds-shadow-ink) / calc(0.1 * var(--vds-shadow-strength))),\n      0 4px 6px -4px oklch(var(--vds-shadow-ink) / calc(0.1 * var(--vds-shadow-strength)))))))",
+      "selector": ":root, [data-theme], [data-surface-style], [data-field-tone]",
       "conditions": [
         "@layer tokens"
       ],
       "category": "surface-styles",
       "sourceId": "packages/tokens/src/surface-styles.css",
-      "line": 65
+      "line": 63
     },
     {
       "id": "packages/tokens/src/surface-styles.css:66:5",
-      "name": "--_vds-surface-glass",
-      "value": "1",
-      "selector": "[data-surface-style=\"glass\"]",
+      "name": "--vds-field-shadow",
+      "value": "var(--_vds-elevated-field-shadow, 0 0 0 0 transparent)",
+      "selector": ":root, [data-theme], [data-surface-style], [data-field-tone]",
       "conditions": [
         "@layer tokens"
       ],
@@ -70993,1005 +72533,215 @@
       "line": 66
     },
     {
-      "id": "packages/tokens/src/surface-styles.css:67:5",
-      "name": "--_vds-surface-liquid",
-      "value": "0",
-      "selector": "[data-surface-style=\"glass\"]",
+      "id": "packages/tokens/src/surface-styles.css:72:7",
+      "name": "--vds-surface-border",
+      "value": "var(--vds-color-text-muted)",
+      "selector": ":root, [data-theme], [data-surface-style], [data-field-tone]",
       "conditions": [
-        "@layer tokens"
-      ],
-      "category": "surface-styles",
-      "sourceId": "packages/tokens/src/surface-styles.css",
-      "line": 67
-    },
-    {
-      "id": "packages/tokens/src/surface-styles.css:68:5",
-      "name": "--_vds-surface-glass-fallback",
-      "value": "0",
-      "selector": "[data-surface-style=\"glass\"]",
-      "conditions": [
-        "@layer tokens"
-      ],
-      "category": "surface-styles",
-      "sourceId": "packages/tokens/src/surface-styles.css",
-      "line": 68
-    },
-    {
-      "id": "packages/tokens/src/surface-styles.css:70:5",
-      "name": "--vds-surface-backdrop",
-      "value": "blur(20px) saturate(1.6) var(--vds-glass-tone)",
-      "selector": "[data-surface-style=\"glass\"]",
-      "conditions": [
-        "@layer tokens"
-      ],
-      "category": "surface-styles",
-      "sourceId": "packages/tokens/src/surface-styles.css",
-      "line": 70
-    },
-    {
-      "id": "packages/tokens/src/surface-styles.css:71:5",
-      "name": "--vds-navigation-backdrop",
-      "value": "blur(20px) saturate(1.6) var(--vds-glass-tone)",
-      "selector": "[data-surface-style=\"glass\"]",
-      "conditions": [
-        "@layer tokens"
-      ],
-      "category": "surface-styles",
-      "sourceId": "packages/tokens/src/surface-styles.css",
-      "line": 71
-    },
-    {
-      "id": "packages/tokens/src/surface-styles.css:72:5",
-      "name": "--vds-overlay-backdrop",
-      "value": "blur(24px) saturate(1.6) var(--vds-glass-tone)",
-      "selector": "[data-surface-style=\"glass\"]",
-      "conditions": [
-        "@layer tokens"
+        "@layer tokens",
+        "@media (prefers-contrast: more)"
       ],
       "category": "surface-styles",
       "sourceId": "packages/tokens/src/surface-styles.css",
       "line": 72
     },
     {
-      "id": "packages/tokens/src/surface-styles.css:73:5",
-      "name": "--vds-surface-rim",
-      "value": "inset 0 1px 0 0 var(--vds-color-glass-rim),\n      inset 0 0 0 1px var(--vds-color-white-a2)",
-      "selector": "[data-surface-style=\"glass\"]",
+      "id": "packages/tokens/src/surface-styles.css:73:7",
+      "name": "--vds-navigation-border",
+      "value": "var(--vds-color-text-muted)",
+      "selector": ":root, [data-theme], [data-surface-style], [data-field-tone]",
       "conditions": [
-        "@layer tokens"
+        "@layer tokens",
+        "@media (prefers-contrast: more)"
       ],
       "category": "surface-styles",
       "sourceId": "packages/tokens/src/surface-styles.css",
       "line": 73
     },
     {
-      "id": "packages/tokens/src/surface-styles.css:78:5",
-      "name": "--_vds-surface-bordered",
-      "value": "0",
-      "selector": "[data-surface-style=\"liquid-glass\"]",
+      "id": "packages/tokens/src/surface-styles.css:74:7",
+      "name": "--vds-overlay-border",
+      "value": "var(--vds-color-text-muted)",
+      "selector": ":root, [data-theme], [data-surface-style], [data-field-tone]",
       "conditions": [
-        "@layer tokens"
+        "@layer tokens",
+        "@media (prefers-contrast: more)"
+      ],
+      "category": "surface-styles",
+      "sourceId": "packages/tokens/src/surface-styles.css",
+      "line": 74
+    },
+    {
+      "id": "packages/tokens/src/surface-styles.css:75:7",
+      "name": "--vds-field-border",
+      "value": "var(--vds-color-text-muted)",
+      "selector": ":root, [data-theme], [data-surface-style], [data-field-tone]",
+      "conditions": [
+        "@layer tokens",
+        "@media (prefers-contrast: more)"
+      ],
+      "category": "surface-styles",
+      "sourceId": "packages/tokens/src/surface-styles.css",
+      "line": 75
+    },
+    {
+      "id": "packages/tokens/src/surface-styles.css:76:7",
+      "name": "--vds-field-border-hover",
+      "value": "var(--vds-color-text)",
+      "selector": ":root, [data-theme], [data-surface-style], [data-field-tone]",
+      "conditions": [
+        "@layer tokens",
+        "@media (prefers-contrast: more)"
+      ],
+      "category": "surface-styles",
+      "sourceId": "packages/tokens/src/surface-styles.css",
+      "line": 76
+    },
+    {
+      "id": "packages/tokens/src/surface-styles.css:77:7",
+      "name": "--vds-field-indicator",
+      "value": "transparent",
+      "selector": ":root, [data-theme], [data-surface-style], [data-field-tone]",
+      "conditions": [
+        "@layer tokens",
+        "@media (prefers-contrast: more)"
+      ],
+      "category": "surface-styles",
+      "sourceId": "packages/tokens/src/surface-styles.css",
+      "line": 77
+    },
+    {
+      "id": "packages/tokens/src/surface-styles.css:78:7",
+      "name": "--vds-field-indicator-hover",
+      "value": "transparent",
+      "selector": ":root, [data-theme], [data-surface-style], [data-field-tone]",
+      "conditions": [
+        "@layer tokens",
+        "@media (prefers-contrast: more)"
       ],
       "category": "surface-styles",
       "sourceId": "packages/tokens/src/surface-styles.css",
       "line": 78
     },
     {
-      "id": "packages/tokens/src/surface-styles.css:79:5",
-      "name": "--_vds-surface-elevated",
-      "value": "0",
-      "selector": "[data-surface-style=\"liquid-glass\"]",
+      "id": "packages/tokens/src/surface-styles.css:79:7",
+      "name": "--vds-outline-field-border",
+      "value": "var(--vds-color-text-muted)",
+      "selector": ":root, [data-theme], [data-surface-style], [data-field-tone]",
       "conditions": [
-        "@layer tokens"
+        "@layer tokens",
+        "@media (prefers-contrast: more)"
       ],
       "category": "surface-styles",
       "sourceId": "packages/tokens/src/surface-styles.css",
       "line": 79
     },
     {
-      "id": "packages/tokens/src/surface-styles.css:80:5",
-      "name": "--_vds-surface-glass",
-      "value": "0",
-      "selector": "[data-surface-style=\"liquid-glass\"]",
+      "id": "packages/tokens/src/surface-styles.css:80:7",
+      "name": "--vds-outline-field-border-hover",
+      "value": "var(--vds-color-text)",
+      "selector": ":root, [data-theme], [data-surface-style], [data-field-tone]",
       "conditions": [
-        "@layer tokens"
+        "@layer tokens",
+        "@media (prefers-contrast: more)"
       ],
       "category": "surface-styles",
       "sourceId": "packages/tokens/src/surface-styles.css",
       "line": 80
     },
     {
-      "id": "packages/tokens/src/surface-styles.css:81:5",
-      "name": "--_vds-surface-liquid",
-      "value": "1",
-      "selector": "[data-surface-style=\"liquid-glass\"]",
+      "id": "packages/tokens/src/surface-styles.css:85:7",
+      "name": "--vds-outline-field-border",
+      "value": "ButtonText",
+      "selector": ":root, [data-theme], [data-surface-style], [data-field-tone]",
       "conditions": [
-        "@layer tokens"
+        "@layer tokens",
+        "@media (forced-colors: active)"
       ],
       "category": "surface-styles",
       "sourceId": "packages/tokens/src/surface-styles.css",
-      "line": 81
+      "line": 85
     },
     {
-      "id": "packages/tokens/src/surface-styles.css:82:5",
-      "name": "--_vds-surface-glass-fallback",
-      "value": "0",
-      "selector": "[data-surface-style=\"liquid-glass\"]",
+      "id": "packages/tokens/src/surface-styles.css:86:7",
+      "name": "--vds-outline-field-border-hover",
+      "value": "Highlight",
+      "selector": ":root, [data-theme], [data-surface-style], [data-field-tone]",
       "conditions": [
-        "@layer tokens"
+        "@layer tokens",
+        "@media (forced-colors: active)"
       ],
       "category": "surface-styles",
       "sourceId": "packages/tokens/src/surface-styles.css",
-      "line": 82
+      "line": 86
     },
     {
-      "id": "packages/tokens/src/surface-styles.css:88:5",
-      "name": "--vds-control-fill",
-      "value": "55%",
-      "selector": "[data-surface-style=\"liquid-glass\"]",
+      "id": "packages/tokens/src/surface-styles.css:87:7",
+      "name": "--vds-surface-border",
+      "value": "CanvasText",
+      "selector": ":root, [data-theme], [data-surface-style], [data-field-tone]",
       "conditions": [
-        "@layer tokens"
+        "@layer tokens",
+        "@media (forced-colors: active)"
+      ],
+      "category": "surface-styles",
+      "sourceId": "packages/tokens/src/surface-styles.css",
+      "line": 87
+    },
+    {
+      "id": "packages/tokens/src/surface-styles.css:88:7",
+      "name": "--vds-navigation-border",
+      "value": "CanvasText",
+      "selector": ":root, [data-theme], [data-surface-style], [data-field-tone]",
+      "conditions": [
+        "@layer tokens",
+        "@media (forced-colors: active)"
       ],
       "category": "surface-styles",
       "sourceId": "packages/tokens/src/surface-styles.css",
       "line": 88
     },
     {
-      "id": "packages/tokens/src/surface-styles.css:89:5",
-      "name": "--vds-control-solid-fill",
-      "value": "86%",
-      "selector": "[data-surface-style=\"liquid-glass\"]",
+      "id": "packages/tokens/src/surface-styles.css:89:7",
+      "name": "--vds-overlay-border",
+      "value": "CanvasText",
+      "selector": ":root, [data-theme], [data-surface-style], [data-field-tone]",
       "conditions": [
-        "@layer tokens"
+        "@layer tokens",
+        "@media (forced-colors: active)"
       ],
       "category": "surface-styles",
       "sourceId": "packages/tokens/src/surface-styles.css",
       "line": 89
     },
     {
-      "id": "packages/tokens/src/surface-styles.css:90:5",
-      "name": "--vds-control-backdrop",
-      "value": "blur(6px) saturate(2) var(--_vds-liquid-tone)",
-      "selector": "[data-surface-style=\"liquid-glass\"]",
+      "id": "packages/tokens/src/surface-styles.css:90:7",
+      "name": "--vds-field-border",
+      "value": "ButtonText",
+      "selector": ":root, [data-theme], [data-surface-style], [data-field-tone]",
       "conditions": [
-        "@layer tokens"
+        "@layer tokens",
+        "@media (forced-colors: active)"
       ],
       "category": "surface-styles",
       "sourceId": "packages/tokens/src/surface-styles.css",
       "line": 90
     },
     {
-      "id": "packages/tokens/src/surface-styles.css:91:5",
-      "name": "--vds-control-rim",
-      "value": "inset 1px 1px 0.5px -0.5px rgb(255 255 255 / var(--_vds-rim-light)),\n      inset -1px -1px 0.5px -0.5px rgb(255 255 255 / calc(var(--_vds-rim-light) * 0.6)),\n      inset 0 0 8px 0 rgb(255 255 255 / calc(var(--_vds-rim-light) * 0.2)),\n      0 1px 3px 0 rgb(0 0 0 / 0.1)",
-      "selector": "[data-surface-style=\"liquid-glass\"]",
+      "id": "packages/tokens/src/surface-styles.css:91:7",
+      "name": "--vds-field-border-hover",
+      "value": "Highlight",
+      "selector": ":root, [data-theme], [data-surface-style], [data-field-tone]",
       "conditions": [
-        "@layer tokens"
+        "@layer tokens",
+        "@media (forced-colors: active)"
       ],
       "category": "surface-styles",
       "sourceId": "packages/tokens/src/surface-styles.css",
       "line": 91
     },
     {
-      "id": "packages/tokens/src/surface-styles.css:96:5",
-      "name": "--vds-surface-backdrop",
-      "value": "blur(16px) saturate(1.8) var(--_vds-liquid-tone)",
-      "selector": "[data-surface-style=\"liquid-glass\"]",
-      "conditions": [
-        "@layer tokens"
-      ],
-      "category": "surface-styles",
-      "sourceId": "packages/tokens/src/surface-styles.css",
-      "line": 96
-    },
-    {
-      "id": "packages/tokens/src/surface-styles.css:97:5",
-      "name": "--vds-navigation-backdrop",
-      "value": "blur(20px) saturate(1.8) var(--_vds-liquid-tone)",
-      "selector": "[data-surface-style=\"liquid-glass\"]",
-      "conditions": [
-        "@layer tokens"
-      ],
-      "category": "surface-styles",
-      "sourceId": "packages/tokens/src/surface-styles.css",
-      "line": 97
-    },
-    {
-      "id": "packages/tokens/src/surface-styles.css:98:5",
-      "name": "--vds-overlay-backdrop",
-      "value": "blur(20px) saturate(1.8) var(--_vds-liquid-tone)",
-      "selector": "[data-surface-style=\"liquid-glass\"]",
-      "conditions": [
-        "@layer tokens"
-      ],
-      "category": "surface-styles",
-      "sourceId": "packages/tokens/src/surface-styles.css",
-      "line": 98
-    },
-    {
-      "id": "packages/tokens/src/surface-styles.css:99:5",
-      "name": "--vds-surface-rim",
-      "value": "inset 0 1px 0 0 var(--vds-color-glass-rim),\n      inset 0 0 0 1px var(--vds-color-white-a2)",
-      "selector": "[data-surface-style=\"liquid-glass\"]",
-      "conditions": [
-        "@layer tokens"
-      ],
-      "category": "surface-styles",
-      "sourceId": "packages/tokens/src/surface-styles.css",
-      "line": 99
-    },
-    {
-      "id": "packages/tokens/src/surface-styles.css:104:5",
-      "name": "--vds-control-fill",
-      "value": "100%",
-      "selector": ":root, [data-surface-style]:not([data-surface-style=\"liquid-glass\"])",
-      "conditions": [
-        "@layer tokens"
-      ],
-      "category": "surface-styles",
-      "sourceId": "packages/tokens/src/surface-styles.css",
-      "line": 104
-    },
-    {
-      "id": "packages/tokens/src/surface-styles.css:105:5",
-      "name": "--vds-control-solid-fill",
-      "value": "100%",
-      "selector": ":root, [data-surface-style]:not([data-surface-style=\"liquid-glass\"])",
-      "conditions": [
-        "@layer tokens"
-      ],
-      "category": "surface-styles",
-      "sourceId": "packages/tokens/src/surface-styles.css",
-      "line": 105
-    },
-    {
-      "id": "packages/tokens/src/surface-styles.css:106:5",
-      "name": "--vds-control-backdrop",
-      "value": "none",
-      "selector": ":root, [data-surface-style]:not([data-surface-style=\"liquid-glass\"])",
-      "conditions": [
-        "@layer tokens"
-      ],
-      "category": "surface-styles",
-      "sourceId": "packages/tokens/src/surface-styles.css",
-      "line": 106
-    },
-    {
-      "id": "packages/tokens/src/surface-styles.css:107:5",
-      "name": "--vds-control-rim",
-      "value": "0 0 0 0 transparent",
-      "selector": ":root, [data-surface-style]:not([data-surface-style=\"liquid-glass\"])",
-      "conditions": [
-        "@layer tokens"
-      ],
-      "category": "surface-styles",
-      "sourceId": "packages/tokens/src/surface-styles.css",
-      "line": 107
-    },
-    {
-      "id": "packages/tokens/src/surface-styles.css:109:32",
-      "name": "--_vds-field-strong",
-      "value": "1",
-      "selector": "[data-field-tone=\"strong\"]",
-      "conditions": [
-        "@layer tokens"
-      ],
-      "category": "surface-styles",
-      "sourceId": "packages/tokens/src/surface-styles.css",
-      "line": 109
-    },
-    {
-      "id": "packages/tokens/src/surface-styles.css:110:33",
-      "name": "--_vds-field-strong",
-      "value": "0",
-      "selector": "[data-field-tone=\"default\"]",
-      "conditions": [
-        "@layer tokens"
-      ],
-      "category": "surface-styles",
-      "sourceId": "packages/tokens/src/surface-styles.css",
-      "line": 110
-    },
-    {
-      "id": "packages/tokens/src/surface-styles.css:118:7",
-      "name": "--_vds-surface-glass",
-      "value": "0",
-      "selector": "[data-surface-style=\"glass\"],\n    [data-surface-style=\"liquid-glass\"]",
-      "conditions": [
-        "@layer tokens",
-        "@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px)))"
-      ],
-      "category": "surface-styles",
-      "sourceId": "packages/tokens/src/surface-styles.css",
-      "line": 118
-    },
-    {
-      "id": "packages/tokens/src/surface-styles.css:119:7",
-      "name": "--_vds-surface-liquid",
-      "value": "0",
-      "selector": "[data-surface-style=\"glass\"],\n    [data-surface-style=\"liquid-glass\"]",
-      "conditions": [
-        "@layer tokens",
-        "@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px)))"
-      ],
-      "category": "surface-styles",
-      "sourceId": "packages/tokens/src/surface-styles.css",
-      "line": 119
-    },
-    {
-      "id": "packages/tokens/src/surface-styles.css:120:7",
-      "name": "--_vds-surface-glass-fallback",
-      "value": "1",
-      "selector": "[data-surface-style=\"glass\"],\n    [data-surface-style=\"liquid-glass\"]",
-      "conditions": [
-        "@layer tokens",
-        "@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px)))"
-      ],
-      "category": "surface-styles",
-      "sourceId": "packages/tokens/src/surface-styles.css",
-      "line": 120
-    },
-    {
-      "id": "packages/tokens/src/surface-styles.css:121:7",
-      "name": "--vds-control-fill",
-      "value": "100%",
-      "selector": "[data-surface-style=\"glass\"],\n    [data-surface-style=\"liquid-glass\"]",
-      "conditions": [
-        "@layer tokens",
-        "@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px)))"
-      ],
-      "category": "surface-styles",
-      "sourceId": "packages/tokens/src/surface-styles.css",
-      "line": 121
-    },
-    {
-      "id": "packages/tokens/src/surface-styles.css:122:7",
-      "name": "--vds-control-solid-fill",
-      "value": "100%",
-      "selector": "[data-surface-style=\"glass\"],\n    [data-surface-style=\"liquid-glass\"]",
-      "conditions": [
-        "@layer tokens",
-        "@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px)))"
-      ],
-      "category": "surface-styles",
-      "sourceId": "packages/tokens/src/surface-styles.css",
-      "line": 122
-    },
-    {
-      "id": "packages/tokens/src/surface-styles.css:123:7",
-      "name": "--vds-control-backdrop",
-      "value": "none",
-      "selector": "[data-surface-style=\"glass\"],\n    [data-surface-style=\"liquid-glass\"]",
-      "conditions": [
-        "@layer tokens",
-        "@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px)))"
-      ],
-      "category": "surface-styles",
-      "sourceId": "packages/tokens/src/surface-styles.css",
-      "line": 123
-    },
-    {
-      "id": "packages/tokens/src/surface-styles.css:124:7",
-      "name": "--vds-control-rim",
-      "value": "0 0 0 0 transparent",
-      "selector": "[data-surface-style=\"glass\"],\n    [data-surface-style=\"liquid-glass\"]",
-      "conditions": [
-        "@layer tokens",
-        "@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px)))"
-      ],
-      "category": "surface-styles",
-      "sourceId": "packages/tokens/src/surface-styles.css",
-      "line": 124
-    },
-    {
-      "id": "packages/tokens/src/surface-styles.css:125:7",
-      "name": "--vds-surface-backdrop",
-      "value": "none",
-      "selector": "[data-surface-style=\"glass\"],\n    [data-surface-style=\"liquid-glass\"]",
-      "conditions": [
-        "@layer tokens",
-        "@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px)))"
-      ],
-      "category": "surface-styles",
-      "sourceId": "packages/tokens/src/surface-styles.css",
-      "line": 125
-    },
-    {
-      "id": "packages/tokens/src/surface-styles.css:126:7",
-      "name": "--vds-navigation-backdrop",
-      "value": "none",
-      "selector": "[data-surface-style=\"glass\"],\n    [data-surface-style=\"liquid-glass\"]",
-      "conditions": [
-        "@layer tokens",
-        "@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px)))"
-      ],
-      "category": "surface-styles",
-      "sourceId": "packages/tokens/src/surface-styles.css",
-      "line": 126
-    },
-    {
-      "id": "packages/tokens/src/surface-styles.css:127:7",
-      "name": "--vds-overlay-backdrop",
-      "value": "none",
-      "selector": "[data-surface-style=\"glass\"],\n    [data-surface-style=\"liquid-glass\"]",
-      "conditions": [
-        "@layer tokens",
-        "@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px)))"
-      ],
-      "category": "surface-styles",
-      "sourceId": "packages/tokens/src/surface-styles.css",
-      "line": 127
-    },
-    {
-      "id": "packages/tokens/src/surface-styles.css:128:7",
-      "name": "--vds-surface-rim",
-      "value": "0 0 0 0 transparent",
-      "selector": "[data-surface-style=\"glass\"],\n    [data-surface-style=\"liquid-glass\"]",
-      "conditions": [
-        "@layer tokens",
-        "@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px)))"
-      ],
-      "category": "surface-styles",
-      "sourceId": "packages/tokens/src/surface-styles.css",
-      "line": 128
-    },
-    {
-      "id": "packages/tokens/src/surface-styles.css:134:7",
-      "name": "--_vds-surface-glass",
-      "value": "0",
-      "selector": "[data-surface-style=\"glass\"],\n    [data-surface-style=\"liquid-glass\"]",
-      "conditions": [
-        "@layer tokens",
-        "@media (prefers-reduced-transparency: reduce), (prefers-contrast: more), (forced-colors: active)"
-      ],
-      "category": "surface-styles",
-      "sourceId": "packages/tokens/src/surface-styles.css",
-      "line": 134
-    },
-    {
-      "id": "packages/tokens/src/surface-styles.css:135:7",
-      "name": "--_vds-surface-liquid",
-      "value": "0",
-      "selector": "[data-surface-style=\"glass\"],\n    [data-surface-style=\"liquid-glass\"]",
-      "conditions": [
-        "@layer tokens",
-        "@media (prefers-reduced-transparency: reduce), (prefers-contrast: more), (forced-colors: active)"
-      ],
-      "category": "surface-styles",
-      "sourceId": "packages/tokens/src/surface-styles.css",
-      "line": 135
-    },
-    {
-      "id": "packages/tokens/src/surface-styles.css:136:7",
-      "name": "--_vds-surface-glass-fallback",
-      "value": "1",
-      "selector": "[data-surface-style=\"glass\"],\n    [data-surface-style=\"liquid-glass\"]",
-      "conditions": [
-        "@layer tokens",
-        "@media (prefers-reduced-transparency: reduce), (prefers-contrast: more), (forced-colors: active)"
-      ],
-      "category": "surface-styles",
-      "sourceId": "packages/tokens/src/surface-styles.css",
-      "line": 136
-    },
-    {
-      "id": "packages/tokens/src/surface-styles.css:137:7",
-      "name": "--vds-control-fill",
-      "value": "100%",
-      "selector": "[data-surface-style=\"glass\"],\n    [data-surface-style=\"liquid-glass\"]",
-      "conditions": [
-        "@layer tokens",
-        "@media (prefers-reduced-transparency: reduce), (prefers-contrast: more), (forced-colors: active)"
-      ],
-      "category": "surface-styles",
-      "sourceId": "packages/tokens/src/surface-styles.css",
-      "line": 137
-    },
-    {
-      "id": "packages/tokens/src/surface-styles.css:138:7",
-      "name": "--vds-control-solid-fill",
-      "value": "100%",
-      "selector": "[data-surface-style=\"glass\"],\n    [data-surface-style=\"liquid-glass\"]",
-      "conditions": [
-        "@layer tokens",
-        "@media (prefers-reduced-transparency: reduce), (prefers-contrast: more), (forced-colors: active)"
-      ],
-      "category": "surface-styles",
-      "sourceId": "packages/tokens/src/surface-styles.css",
-      "line": 138
-    },
-    {
-      "id": "packages/tokens/src/surface-styles.css:139:7",
-      "name": "--vds-control-backdrop",
-      "value": "none",
-      "selector": "[data-surface-style=\"glass\"],\n    [data-surface-style=\"liquid-glass\"]",
-      "conditions": [
-        "@layer tokens",
-        "@media (prefers-reduced-transparency: reduce), (prefers-contrast: more), (forced-colors: active)"
-      ],
-      "category": "surface-styles",
-      "sourceId": "packages/tokens/src/surface-styles.css",
-      "line": 139
-    },
-    {
-      "id": "packages/tokens/src/surface-styles.css:140:7",
-      "name": "--vds-control-rim",
-      "value": "0 0 0 0 transparent",
-      "selector": "[data-surface-style=\"glass\"],\n    [data-surface-style=\"liquid-glass\"]",
-      "conditions": [
-        "@layer tokens",
-        "@media (prefers-reduced-transparency: reduce), (prefers-contrast: more), (forced-colors: active)"
-      ],
-      "category": "surface-styles",
-      "sourceId": "packages/tokens/src/surface-styles.css",
-      "line": 140
-    },
-    {
-      "id": "packages/tokens/src/surface-styles.css:141:7",
-      "name": "--vds-surface-backdrop",
-      "value": "none",
-      "selector": "[data-surface-style=\"glass\"],\n    [data-surface-style=\"liquid-glass\"]",
-      "conditions": [
-        "@layer tokens",
-        "@media (prefers-reduced-transparency: reduce), (prefers-contrast: more), (forced-colors: active)"
-      ],
-      "category": "surface-styles",
-      "sourceId": "packages/tokens/src/surface-styles.css",
-      "line": 141
-    },
-    {
-      "id": "packages/tokens/src/surface-styles.css:142:7",
-      "name": "--vds-navigation-backdrop",
-      "value": "none",
-      "selector": "[data-surface-style=\"glass\"],\n    [data-surface-style=\"liquid-glass\"]",
-      "conditions": [
-        "@layer tokens",
-        "@media (prefers-reduced-transparency: reduce), (prefers-contrast: more), (forced-colors: active)"
-      ],
-      "category": "surface-styles",
-      "sourceId": "packages/tokens/src/surface-styles.css",
-      "line": 142
-    },
-    {
-      "id": "packages/tokens/src/surface-styles.css:143:7",
-      "name": "--vds-overlay-backdrop",
-      "value": "none",
-      "selector": "[data-surface-style=\"glass\"],\n    [data-surface-style=\"liquid-glass\"]",
-      "conditions": [
-        "@layer tokens",
-        "@media (prefers-reduced-transparency: reduce), (prefers-contrast: more), (forced-colors: active)"
-      ],
-      "category": "surface-styles",
-      "sourceId": "packages/tokens/src/surface-styles.css",
-      "line": 143
-    },
-    {
-      "id": "packages/tokens/src/surface-styles.css:144:7",
-      "name": "--vds-surface-rim",
-      "value": "0 0 0 0 transparent",
-      "selector": "[data-surface-style=\"glass\"],\n    [data-surface-style=\"liquid-glass\"]",
-      "conditions": [
-        "@layer tokens",
-        "@media (prefers-reduced-transparency: reduce), (prefers-contrast: more), (forced-colors: active)"
-      ],
-      "category": "surface-styles",
-      "sourceId": "packages/tokens/src/surface-styles.css",
-      "line": 144
-    },
-    {
-      "id": "packages/tokens/src/surface-styles.css:151:5",
-      "name": "--vds-canvas-bg",
-      "value": "color-mix(in oklch, var(--vds-color-mode-canvas-elevated) calc(var(--_vds-surface-elevated) * 100%), color-mix(in oklch, var(--vds-color-mode-canvas-glass) calc((var(--_vds-surface-glass) + var(--_vds-surface-liquid)) * 100%), var(--vds-color-bg)))",
-      "selector": ":root, [data-theme], [data-surface-style], [data-field-tone]",
-      "conditions": [
-        "@layer tokens"
-      ],
-      "category": "surface-styles",
-      "sourceId": "packages/tokens/src/surface-styles.css",
-      "line": 151
-    },
-    {
-      "id": "packages/tokens/src/surface-styles.css:152:5",
-      "name": "--vds-surface-bg",
-      "value": "color-mix(in oklch, var(--vds-color-bg) calc(var(--_vds-surface-bordered) * 100%), color-mix(in oklch, var(--vds-color-mode-surface-elevated) calc(var(--_vds-surface-elevated) * 100%), color-mix(in oklch, var(--vds-color-glass) calc((var(--_vds-surface-glass) + var(--_vds-surface-liquid)) * 100%), var(--vds-color-surface-container-low))))",
-      "selector": ":root, [data-theme], [data-surface-style], [data-field-tone]",
-      "conditions": [
-        "@layer tokens"
-      ],
-      "category": "surface-styles",
-      "sourceId": "packages/tokens/src/surface-styles.css",
-      "line": 152
-    },
-    {
-      "id": "packages/tokens/src/surface-styles.css:153:5",
-      "name": "--vds-navigation-bg",
-      "value": "color-mix(in oklch, var(--vds-color-bg) calc(var(--_vds-surface-bordered) * 100%), color-mix(in oklch, var(--vds-color-mode-surface-elevated) calc(var(--_vds-surface-elevated) * 100%), color-mix(in oklch, var(--vds-color-glass) calc(var(--_vds-surface-glass) * 100%), color-mix(in oklch, var(--vds-color-glass-liquid) calc(var(--_vds-surface-liquid) * 100%), var(--vds-color-mode-nav-tonal)))))",
-      "selector": ":root, [data-theme], [data-surface-style], [data-field-tone]",
-      "conditions": [
-        "@layer tokens"
-      ],
-      "category": "surface-styles",
-      "sourceId": "packages/tokens/src/surface-styles.css",
-      "line": 153
-    },
-    {
-      "id": "packages/tokens/src/surface-styles.css:154:5",
-      "name": "--vds-overlay-bg",
-      "value": "color-mix(in oklch, var(--vds-color-mode-overlay-bordered) calc(var(--_vds-surface-bordered) * 100%), color-mix(in oklch, var(--vds-color-glass-thick) calc(var(--_vds-surface-glass) * 100%), color-mix(in oklch, var(--vds-color-glass-liquid) calc(var(--_vds-surface-liquid) * 100%), var(--vds-color-mode-overlay-solid))))",
-      "selector": ":root, [data-theme], [data-surface-style], [data-field-tone]",
-      "conditions": [
-        "@layer tokens"
-      ],
-      "category": "surface-styles",
-      "sourceId": "packages/tokens/src/surface-styles.css",
-      "line": 154
-    },
-    {
-      "id": "packages/tokens/src/surface-styles.css:157:5",
-      "name": "--vds-surface-border",
-      "value": "color-mix(in oklch, var(--vds-color-neutral-6) calc(var(--_vds-surface-bordered) * 100%), color-mix(in oklch, var(--vds-color-neutral-a3) calc((var(--_vds-surface-glass) + var(--_vds-surface-liquid)) * 100%), color-mix(in oklch, var(--vds-color-mode-elevated-outline) calc(var(--_vds-surface-elevated) * 100%), color-mix(in oklch, var(--vds-color-neutral-6) calc(var(--_vds-surface-glass-fallback) * 100%), transparent))))",
-      "selector": ":root, [data-theme], [data-surface-style], [data-field-tone]",
-      "conditions": [
-        "@layer tokens"
-      ],
-      "category": "surface-styles",
-      "sourceId": "packages/tokens/src/surface-styles.css",
-      "line": 157
-    },
-    {
-      "id": "packages/tokens/src/surface-styles.css:158:5",
-      "name": "--vds-navigation-border",
-      "value": "color-mix(in oklch, var(--vds-color-neutral-6) calc(var(--_vds-surface-bordered) * 100%), color-mix(in oklch, var(--vds-color-neutral-a3) calc(var(--_vds-surface-glass) * 100%), color-mix(in oklch, var(--vds-color-neutral-a3) calc(var(--_vds-surface-liquid) * 100%), color-mix(in oklch, var(--vds-color-mode-elevated-outline) calc(var(--_vds-surface-elevated) * 100%), color-mix(in oklch, var(--vds-color-neutral-6) calc(var(--_vds-surface-glass-fallback) * 100%), transparent)))))",
-      "selector": ":root, [data-theme], [data-surface-style], [data-field-tone]",
-      "conditions": [
-        "@layer tokens"
-      ],
-      "category": "surface-styles",
-      "sourceId": "packages/tokens/src/surface-styles.css",
-      "line": 158
-    },
-    {
-      "id": "packages/tokens/src/surface-styles.css:159:5",
-      "name": "--vds-overlay-border",
-      "value": "color-mix(in oklch, var(--vds-color-neutral-6) calc(var(--_vds-surface-bordered) * 100%), color-mix(in oklch, var(--vds-color-neutral-a3) calc(var(--_vds-surface-glass) * 100%), color-mix(in oklch, var(--vds-color-neutral-a3) calc(var(--_vds-surface-liquid) * 100%), color-mix(in oklch, var(--vds-color-neutral-6) calc(var(--_vds-surface-glass-fallback) * 100%), var(--vds-color-neutral-a3)))))",
-      "selector": ":root, [data-theme], [data-surface-style], [data-field-tone]",
-      "conditions": [
-        "@layer tokens"
-      ],
-      "category": "surface-styles",
-      "sourceId": "packages/tokens/src/surface-styles.css",
-      "line": 159
-    },
-    {
-      "id": "packages/tokens/src/surface-styles.css:161:5",
-      "name": "--vds-field-rest-bg",
-      "value": "color-mix(in oklch, var(--vds-color-bg) calc(var(--_vds-surface-bordered) * 100%), color-mix(in oklch, var(--vds-color-mode-field-elevated) calc(var(--_vds-surface-elevated) * 100%), color-mix(in oklch, var(--vds-color-neutral-a3) calc(var(--_vds-surface-glass) * 100%), color-mix(in oklch, var(--vds-color-glass) calc(var(--_vds-surface-liquid) * 100%), var(--vds-color-surface-field)))))",
-      "selector": ":root, [data-theme], [data-surface-style], [data-field-tone]",
-      "conditions": [
-        "@layer tokens"
-      ],
-      "category": "surface-styles",
-      "sourceId": "packages/tokens/src/surface-styles.css",
-      "line": 161
-    },
-    {
-      "id": "packages/tokens/src/surface-styles.css:162:5",
-      "name": "--vds-field-bg",
-      "value": "color-mix(in oklch, var(--vds-color-neutral-a4) calc(var(--_vds-field-strong) * 100%), var(--vds-field-rest-bg))",
-      "selector": ":root, [data-theme], [data-surface-style], [data-field-tone]",
-      "conditions": [
-        "@layer tokens"
-      ],
-      "category": "surface-styles",
-      "sourceId": "packages/tokens/src/surface-styles.css",
-      "line": 162
-    },
-    {
-      "id": "packages/tokens/src/surface-styles.css:166:5",
-      "name": "--vds-field-border",
-      "value": "color-mix(in oklch, var(--vds-color-neutral-a9) calc(var(--_vds-surface-bordered) * 100%), color-mix(in oklch, color-mix(in oklch, var(--vds-color-text-muted) 55%, var(--vds-color-border-interactive)) calc(var(--_vds-surface-liquid) * 100%), transparent))",
-      "selector": ":root, [data-theme], [data-surface-style], [data-field-tone]",
-      "conditions": [
-        "@layer tokens"
-      ],
-      "category": "surface-styles",
-      "sourceId": "packages/tokens/src/surface-styles.css",
-      "line": 166
-    },
-    {
-      "id": "packages/tokens/src/surface-styles.css:167:5",
-      "name": "--vds-field-border-hover",
-      "value": "color-mix(in oklch, var(--vds-color-neutral-a10) calc(var(--_vds-surface-bordered) * 100%), color-mix(in oklch, var(--vds-color-text-muted) calc(var(--_vds-surface-liquid) * 100%), transparent))",
-      "selector": ":root, [data-theme], [data-surface-style], [data-field-tone]",
-      "conditions": [
-        "@layer tokens"
-      ],
-      "category": "surface-styles",
-      "sourceId": "packages/tokens/src/surface-styles.css",
-      "line": 167
-    },
-    {
-      "id": "packages/tokens/src/surface-styles.css:168:5",
-      "name": "--vds-field-indicator",
-      "value": "color-mix(in oklch, transparent calc((var(--_vds-surface-bordered) + var(--_vds-surface-liquid)) * 100%), var(--vds-color-neutral-a9))",
-      "selector": ":root, [data-theme], [data-surface-style], [data-field-tone]",
-      "conditions": [
-        "@layer tokens"
-      ],
-      "category": "surface-styles",
-      "sourceId": "packages/tokens/src/surface-styles.css",
-      "line": 168
-    },
-    {
-      "id": "packages/tokens/src/surface-styles.css:169:5",
-      "name": "--vds-field-indicator-hover",
-      "value": "color-mix(in oklch, transparent calc((var(--_vds-surface-bordered) + var(--_vds-surface-liquid)) * 100%), var(--vds-color-neutral-a10))",
-      "selector": ":root, [data-theme], [data-surface-style], [data-field-tone]",
-      "conditions": [
-        "@layer tokens"
-      ],
-      "category": "surface-styles",
-      "sourceId": "packages/tokens/src/surface-styles.css",
-      "line": 169
-    },
-    {
-      "id": "packages/tokens/src/surface-styles.css:174:5",
-      "name": "--vds-surface-shadow",
-      "value": "0 1px 3px 0 oklch(var(--vds-shadow-ink) / calc(0.1 * var(--vds-shadow-strength) * var(--_vds-surface-elevated))),\n      0 1px 2px -1px oklch(var(--vds-shadow-ink) / calc(0.1 * var(--vds-shadow-strength) * var(--_vds-surface-elevated))),\n      0 6px 16px -4px oklch(var(--vds-shadow-ink) / calc(0.08 * var(--vds-shadow-strength) * (var(--_vds-surface-glass) + var(--_vds-surface-liquid)))),\n      inset 1px 1px 0.5px -0.5px rgb(255 255 255 / calc(var(--_vds-rim-light) * var(--_vds-surface-liquid))),\n      inset -1px -1px 0.5px -0.5px rgb(255 255 255 / calc(var(--_vds-rim-light) * 0.6 * var(--_vds-surface-liquid))),\n      inset 0 0 8px 0 rgb(255 255 255 / calc(var(--_vds-rim-light) * 0.2 * var(--_vds-surface-liquid))),\n      inset 0 1px 0 0 color-mix(in oklch, var(--vds-color-mode-elevated-highlight) calc(var(--_vds-surface-elevated) * 100%), color-mix(in oklch, var(--vds-color-glass-rim) calc(var(--_vds-surface-glass) * 100%), transparent))",
-      "selector": ":root, [data-theme], [data-surface-style], [data-field-tone]",
-      "conditions": [
-        "@layer tokens"
-      ],
-      "category": "surface-styles",
-      "sourceId": "packages/tokens/src/surface-styles.css",
-      "line": 174
-    },
-    {
-      "id": "packages/tokens/src/surface-styles.css:182:5",
-      "name": "--vds-navigation-shadow",
-      "value": "0 1px 2px 0 oklch(var(--vds-shadow-ink) / calc(0.05 * var(--vds-shadow-strength) * var(--_vds-surface-elevated))),\n      0 6px 16px -4px oklch(var(--vds-shadow-ink) / calc(0.08 * var(--vds-shadow-strength) * var(--_vds-surface-glass))),\n      0 12px 32px -8px oklch(var(--vds-shadow-ink) / calc(0.14 * var(--vds-shadow-strength) * var(--_vds-surface-liquid))),\n      inset 1px 1px 0.5px -0.5px rgb(255 255 255 / calc(var(--_vds-rim-light) * var(--_vds-surface-liquid))),\n      inset -1px -1px 0.5px -0.5px rgb(255 255 255 / calc(var(--_vds-rim-light) * 0.6 * var(--_vds-surface-liquid))),\n      inset 0 0 8px 0 rgb(255 255 255 / calc(var(--_vds-rim-light) * 0.2 * var(--_vds-surface-liquid))),\n      inset 0 1px 0 0 color-mix(in oklch, var(--vds-color-mode-elevated-highlight) calc(var(--_vds-surface-elevated) * 100%), color-mix(in oklch, var(--vds-color-glass-rim) calc(var(--_vds-surface-glass) * 100%), color-mix(in oklch, var(--vds-color-glass-rim) calc(var(--_vds-surface-liquid) * 100%), transparent)))",
-      "selector": ":root, [data-theme], [data-surface-style], [data-field-tone]",
-      "conditions": [
-        "@layer tokens"
-      ],
-      "category": "surface-styles",
-      "sourceId": "packages/tokens/src/surface-styles.css",
-      "line": 182
-    },
-    {
-      "id": "packages/tokens/src/surface-styles.css:192:5",
-      "name": "--vds-overlay-shadow",
-      "value": "0 10px 15px -3px oklch(var(--vds-shadow-ink) / calc(0.1 * var(--vds-shadow-strength) * (1 - var(--_vds-surface-bordered) - var(--_vds-surface-liquid)))),\n      0 4px 6px -4px oklch(var(--vds-shadow-ink) / calc(0.1 * var(--vds-shadow-strength) * (1 - var(--_vds-surface-bordered) - var(--_vds-surface-liquid)))),\n      0 4px 6px -1px oklch(var(--vds-shadow-ink) / calc(0.1 * var(--vds-shadow-strength) * var(--_vds-surface-bordered))),\n      0 2px 4px -2px oklch(var(--vds-shadow-ink) / calc(0.1 * var(--vds-shadow-strength) * var(--_vds-surface-bordered))),\n      0 20px 25px -5px oklch(var(--vds-shadow-ink) / calc(0.1 * var(--vds-shadow-strength) * var(--_vds-surface-liquid))),\n      0 8px 10px -6px oklch(var(--vds-shadow-ink) / calc(0.1 * var(--vds-shadow-strength) * var(--_vds-surface-liquid))),\n      inset 1px 1px 0.5px -0.5px rgb(255 255 255 / calc(var(--_vds-rim-light) * var(--_vds-surface-liquid))),\n      inset -1px -1px 0.5px -0.5px rgb(255 255 255 / calc(var(--_vds-rim-light) * 0.6 * var(--_vds-surface-liquid))),\n      inset 0 0 8px 0 rgb(255 255 255 / calc(var(--_vds-rim-light) * 0.2 * var(--_vds-surface-liquid))),\n      inset 0 1px 0 0 color-mix(in oklch, var(--vds-color-mode-elevated-highlight) calc(var(--_vds-surface-elevated) * 100%), color-mix(in oklch, var(--vds-color-glass-rim) calc(var(--_vds-surface-glass) * 100%), color-mix(in oklch, var(--vds-color-glass-rim) calc(var(--_vds-surface-liquid) * 100%), transparent)))",
-      "selector": ":root, [data-theme], [data-surface-style], [data-field-tone]",
-      "conditions": [
-        "@layer tokens"
-      ],
-      "category": "surface-styles",
-      "sourceId": "packages/tokens/src/surface-styles.css",
-      "line": 192
-    },
-    {
-      "id": "packages/tokens/src/surface-styles.css:203:5",
-      "name": "--vds-field-shadow",
-      "value": "0 1px 2px 0 oklch(var(--vds-shadow-ink) / calc(0.05 * var(--vds-shadow-strength) * var(--_vds-surface-elevated)))",
-      "selector": ":root, [data-theme], [data-surface-style], [data-field-tone]",
-      "conditions": [
-        "@layer tokens"
-      ],
-      "category": "surface-styles",
-      "sourceId": "packages/tokens/src/surface-styles.css",
-      "line": 203
-    },
-    {
-      "id": "packages/tokens/src/surface-styles.css:209:7",
-      "name": "--vds-surface-border",
-      "value": "var(--vds-color-text-muted)",
-      "selector": ":root, [data-theme], [data-surface-style], [data-field-tone]",
-      "conditions": [
-        "@layer tokens",
-        "@media (prefers-contrast: more)"
-      ],
-      "category": "surface-styles",
-      "sourceId": "packages/tokens/src/surface-styles.css",
-      "line": 209
-    },
-    {
-      "id": "packages/tokens/src/surface-styles.css:210:7",
-      "name": "--vds-navigation-border",
-      "value": "var(--vds-color-text-muted)",
-      "selector": ":root, [data-theme], [data-surface-style], [data-field-tone]",
-      "conditions": [
-        "@layer tokens",
-        "@media (prefers-contrast: more)"
-      ],
-      "category": "surface-styles",
-      "sourceId": "packages/tokens/src/surface-styles.css",
-      "line": 210
-    },
-    {
-      "id": "packages/tokens/src/surface-styles.css:211:7",
-      "name": "--vds-overlay-border",
-      "value": "var(--vds-color-text-muted)",
-      "selector": ":root, [data-theme], [data-surface-style], [data-field-tone]",
-      "conditions": [
-        "@layer tokens",
-        "@media (prefers-contrast: more)"
-      ],
-      "category": "surface-styles",
-      "sourceId": "packages/tokens/src/surface-styles.css",
-      "line": 211
-    },
-    {
-      "id": "packages/tokens/src/surface-styles.css:212:7",
-      "name": "--vds-field-border",
-      "value": "var(--vds-color-text-muted)",
-      "selector": ":root, [data-theme], [data-surface-style], [data-field-tone]",
-      "conditions": [
-        "@layer tokens",
-        "@media (prefers-contrast: more)"
-      ],
-      "category": "surface-styles",
-      "sourceId": "packages/tokens/src/surface-styles.css",
-      "line": 212
-    },
-    {
-      "id": "packages/tokens/src/surface-styles.css:213:7",
-      "name": "--vds-field-border-hover",
-      "value": "var(--vds-color-text)",
-      "selector": ":root, [data-theme], [data-surface-style], [data-field-tone]",
-      "conditions": [
-        "@layer tokens",
-        "@media (prefers-contrast: more)"
-      ],
-      "category": "surface-styles",
-      "sourceId": "packages/tokens/src/surface-styles.css",
-      "line": 213
-    },
-    {
-      "id": "packages/tokens/src/surface-styles.css:214:7",
-      "name": "--vds-field-indicator",
-      "value": "transparent",
-      "selector": ":root, [data-theme], [data-surface-style], [data-field-tone]",
-      "conditions": [
-        "@layer tokens",
-        "@media (prefers-contrast: more)"
-      ],
-      "category": "surface-styles",
-      "sourceId": "packages/tokens/src/surface-styles.css",
-      "line": 214
-    },
-    {
-      "id": "packages/tokens/src/surface-styles.css:215:7",
-      "name": "--vds-field-indicator-hover",
-      "value": "transparent",
-      "selector": ":root, [data-theme], [data-surface-style], [data-field-tone]",
-      "conditions": [
-        "@layer tokens",
-        "@media (prefers-contrast: more)"
-      ],
-      "category": "surface-styles",
-      "sourceId": "packages/tokens/src/surface-styles.css",
-      "line": 215
-    },
-    {
-      "id": "packages/tokens/src/surface-styles.css:216:7",
-      "name": "--vds-outline-field-border",
-      "value": "var(--vds-color-text-muted)",
-      "selector": ":root, [data-theme], [data-surface-style], [data-field-tone]",
-      "conditions": [
-        "@layer tokens",
-        "@media (prefers-contrast: more)"
-      ],
-      "category": "surface-styles",
-      "sourceId": "packages/tokens/src/surface-styles.css",
-      "line": 216
-    },
-    {
-      "id": "packages/tokens/src/surface-styles.css:217:7",
-      "name": "--vds-outline-field-border-hover",
-      "value": "var(--vds-color-text)",
-      "selector": ":root, [data-theme], [data-surface-style], [data-field-tone]",
-      "conditions": [
-        "@layer tokens",
-        "@media (prefers-contrast: more)"
-      ],
-      "category": "surface-styles",
-      "sourceId": "packages/tokens/src/surface-styles.css",
-      "line": 217
-    },
-    {
-      "id": "packages/tokens/src/surface-styles.css:222:7",
-      "name": "--vds-outline-field-border",
-      "value": "ButtonText",
-      "selector": ":root, [data-theme], [data-surface-style], [data-field-tone]",
-      "conditions": [
-        "@layer tokens",
-        "@media (forced-colors: active)"
-      ],
-      "category": "surface-styles",
-      "sourceId": "packages/tokens/src/surface-styles.css",
-      "line": 222
-    },
-    {
-      "id": "packages/tokens/src/surface-styles.css:223:7",
-      "name": "--vds-outline-field-border-hover",
-      "value": "Highlight",
-      "selector": ":root, [data-theme], [data-surface-style], [data-field-tone]",
-      "conditions": [
-        "@layer tokens",
-        "@media (forced-colors: active)"
-      ],
-      "category": "surface-styles",
-      "sourceId": "packages/tokens/src/surface-styles.css",
-      "line": 223
-    },
-    {
-      "id": "packages/tokens/src/surface-styles.css:224:7",
-      "name": "--vds-surface-border",
-      "value": "CanvasText",
-      "selector": ":root, [data-theme], [data-surface-style], [data-field-tone]",
-      "conditions": [
-        "@layer tokens",
-        "@media (forced-colors: active)"
-      ],
-      "category": "surface-styles",
-      "sourceId": "packages/tokens/src/surface-styles.css",
-      "line": 224
-    },
-    {
-      "id": "packages/tokens/src/surface-styles.css:225:7",
-      "name": "--vds-navigation-border",
-      "value": "CanvasText",
-      "selector": ":root, [data-theme], [data-surface-style], [data-field-tone]",
-      "conditions": [
-        "@layer tokens",
-        "@media (forced-colors: active)"
-      ],
-      "category": "surface-styles",
-      "sourceId": "packages/tokens/src/surface-styles.css",
-      "line": 225
-    },
-    {
-      "id": "packages/tokens/src/surface-styles.css:226:7",
-      "name": "--vds-overlay-border",
-      "value": "CanvasText",
-      "selector": ":root, [data-theme], [data-surface-style], [data-field-tone]",
-      "conditions": [
-        "@layer tokens",
-        "@media (forced-colors: active)"
-      ],
-      "category": "surface-styles",
-      "sourceId": "packages/tokens/src/surface-styles.css",
-      "line": 226
-    },
-    {
-      "id": "packages/tokens/src/surface-styles.css:227:7",
-      "name": "--vds-field-border",
-      "value": "ButtonText",
-      "selector": ":root, [data-theme], [data-surface-style], [data-field-tone]",
-      "conditions": [
-        "@layer tokens",
-        "@media (forced-colors: active)"
-      ],
-      "category": "surface-styles",
-      "sourceId": "packages/tokens/src/surface-styles.css",
-      "line": 227
-    },
-    {
-      "id": "packages/tokens/src/surface-styles.css:228:7",
-      "name": "--vds-field-border-hover",
-      "value": "Highlight",
-      "selector": ":root, [data-theme], [data-surface-style], [data-field-tone]",
-      "conditions": [
-        "@layer tokens",
-        "@media (forced-colors: active)"
-      ],
-      "category": "surface-styles",
-      "sourceId": "packages/tokens/src/surface-styles.css",
-      "line": 228
-    },
-    {
-      "id": "packages/tokens/src/surface-styles.css:229:7",
+      "id": "packages/tokens/src/surface-styles.css:92:7",
       "name": "--vds-field-indicator",
       "value": "transparent",
       "selector": ":root, [data-theme], [data-surface-style], [data-field-tone]",
@@ -72001,10 +72751,10 @@
       ],
       "category": "surface-styles",
       "sourceId": "packages/tokens/src/surface-styles.css",
-      "line": 229
+      "line": 92
     },
     {
-      "id": "packages/tokens/src/surface-styles.css:230:7",
+      "id": "packages/tokens/src/surface-styles.css:93:7",
       "name": "--vds-field-indicator-hover",
       "value": "transparent",
       "selector": ":root, [data-theme], [data-surface-style], [data-field-tone]",
@@ -72014,7 +72764,7 @@
       ],
       "category": "surface-styles",
       "sourceId": "packages/tokens/src/surface-styles.css",
-      "line": 230
+      "line": 93
     },
     {
       "id": "packages/tokens/src/transition.css:11:5",

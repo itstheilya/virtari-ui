@@ -1,1 +1,1 @@
-export { enableLiquidGlass } from "@virtari-packages/utils";
+export { enableLiquidGlass } from "@virtari-packages/surface-liquid-glass/effect";

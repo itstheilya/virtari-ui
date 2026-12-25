@@ -1086,6 +1086,30 @@
     "description": "Use when building, reviewing, or troubleshooting @virtari-packages/react-yoopta-editor. Yoopta block editor with Virtari chrome and plugins, distinct document state and extension exports."
   },
   {
+    "name": "virtari-surface-bordered",
+    "area": "react",
+    "kind": "package",
+    "description": "Use when building, reviewing, or troubleshooting @virtari-packages/surface-bordered. The bordered surface mode as its own install, for data-heavy screens such as tables, settings and admin tools. Surfaces separate by a line."
+  },
+  {
+    "name": "virtari-surface-elevated",
+    "area": "react",
+    "kind": "package",
+    "description": "Use when building, reviewing, or troubleshooting @virtari-packages/surface-elevated. The elevated surface mode as its own install, for card-based and marketing layouts. Surfaces separate by a shadow."
+  },
+  {
+    "name": "virtari-surface-glass",
+    "area": "react",
+    "kind": "package",
+    "description": "Use when building, reviewing, or troubleshooting @virtari-packages/surface-glass. The glass surface mode as its own install, for interfaces over media or a colorful backdrop. Surfaces separate by a blurred backdrop."
+  },
+  {
+    "name": "virtari-surface-liquid-glass",
+    "area": "react",
+    "kind": "package",
+    "description": "Use when building, reviewing, or troubleshooting @virtari-packages/surface-liquid-glass. The liquid glass surface mode as its own install, for interfaces that should look like one lit sheet of glass. Surfaces separate by liquid glass, on surfaces and controls."
+  },
+  {
     "name": "virtari-tokens",
     "area": "react",
     "kind": "package",

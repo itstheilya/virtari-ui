@@ -94,6 +94,10 @@ These paths are relative to the installed skill bundle root. Load the focused sk
 - `virtari-cli/SKILL.md` — Source-first CLI that installs editable Virtari React and CSS files with transitive dependencies, conflict protection, diffing, and health checks.
 - `virtari-color-engine/SKILL.md` — Framework-agnostic OKLCH scale generation, brand-aware neutral recommendations, accent harmony suggestions, WCAG contrast selection and portable Virtari theme export.
 - `virtari-core/SKILL.md` — Global CSS reset, cascade ordering, base typography, focus, native scrolling and visually hidden helpers.
+- `virtari-surface-bordered/SKILL.md` — The bordered surface mode as its own install, for data-heavy screens such as tables, settings and admin tools. Surfaces separate by a line.
+- `virtari-surface-elevated/SKILL.md` — The elevated surface mode as its own install, for card-based and marketing layouts. Surfaces separate by a shadow.
+- `virtari-surface-glass/SKILL.md` — The glass surface mode as its own install, for interfaces over media or a colorful backdrop. Surfaces separate by a blurred backdrop.
+- `virtari-surface-liquid-glass/SKILL.md` — The liquid glass surface mode as its own install, for interfaces that should look like one lit sheet of glass. Surfaces separate by liquid glass, on surfaces and controls.
 - `virtari-tokens/SKILL.md` — CSS design tokens with theme, surface, radius, spacing, layout, typography and motion roles.
 - `virtari-utilities/SKILL.md` — Finite generated vds-u-* CSS classes for layout, spacing, sizing, positioning, overflow and z-index.
 - `virtari-utils/SKILL.md` — JavaScript and React helpers for class joining, refs, native reset, direction and platform-aware shortcuts.

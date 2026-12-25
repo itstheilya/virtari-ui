@@ -1,5 +1,6 @@
 import assert from "node:assert/strict";
 import { spawnSync } from "node:child_process";
+import { existsSync } from "node:fs";
 import { mkdtemp, readFile, readdir, rm, writeFile } from "node:fs/promises";
 import path from "node:path";
 import test from "node:test";
@@ -175,4 +176,36 @@ test("skills --area installs the skills of one area", async (t) => {
   assert.ok(count(["--area", "design-file"]) < count([]));
   assert.ok(count([]) <= count(["--area", "all"]));
   assert.match(run(cwd, ["skills", "add", "--area", "vue"], 1).stderr, /area/i);
+});
+
+test("a surface mode is installed only when it is asked for", async (t) => {
+  const cwd = await fixture(t);
+  const styles = path.join(cwd, "src/virtari/styles/index.css");
+  run(cwd, ["init", "--registry", registry, "--no-install", "--no-skills"]);
+  assert.doesNotMatch(await readFile(styles, "utf8"), /surfaces/);
+  assert.equal(existsSync(path.join(cwd, "src/virtari/surfaces")), false);
+
+  run(cwd, ["add", "surface-bordered", "--no-install"]);
+  assert.match(await readFile(styles, "utf8"), /tokens\/index\.css";\n@import "\.\.\/surfaces\/bordered\/index\.css";\n$/);
+  assert.deepEqual(await readdir(path.join(cwd, "src/virtari/surfaces")), ["bordered"]);
+
+  // Later installs keep the import, and it does not count as an edit.
+  run(cwd, ["add", "button", "--no-install"]);
+  run(cwd, ["init", "--no-install", "--no-skills"]);
+  assert.match(await readFile(styles, "utf8"), /surfaces\/bordered/);
+  assert.doesNotMatch(run(cwd, ["diff", "button", "--json"]).stdout, /"modified"/);
+
+  await writeFile(styles, `${await readFile(styles, "utf8")}/* mine */\n`);
+  assert.match(run(cwd, ["add", "surface-glass", "--no-install"], 1).stderr, /Edited files would be overwritten/);
+});
+
+test("init --surface installs the named modes and refuses an unknown one", async (t) => {
+  const cwd = await fixture(t);
+  assert.match(run(cwd, ["init", "--registry", registry, "--surface", "frosted", "--no-install", "--no-skills"], 1).stderr, /Unknown surface mode: frosted/);
+  assert.equal(existsSync(path.join(cwd, "virtari.json")), false);
+  run(cwd, ["init", "--registry", registry, "--surface", "tonal,liquid-glass", "--no-install", "--no-skills"]);
+  assert.deepEqual(await readdir(path.join(cwd, "src/virtari/surfaces")), ["liquid-glass"]);
+  await writeFile(path.join(cwd, "src/page.html"), '<html data-surface-style="glass"></html>\n');
+  const check = spawnSync(process.execPath, [cli, "check", "src/page.html"], { cwd, encoding: "utf8" });
+  assert.match(check.stdout + check.stderr, /VDS025[\s\S]*Installed: liquid-glass, tonal/);
 });

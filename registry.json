@@ -7123,6 +7123,91 @@
       "docs": "Import from \"./src/virtari/components/yoopta-editor\". Source and styles are installed into your project and can be edited."
     },
     {
+      "name": "surface-bordered",
+      "type": "registry:style",
+      "title": "Surface Bordered",
+      "description": "The bordered surface mode for Virtari: separate surfaces by a line. Install only the modes an application uses.",
+      "author": "Virtari",
+      "registryDependencies": [
+        "itstheilya/virtari-ui/virtari-base#cli-v0.1.9",
+        "itstheilya/virtari-ui/virtari-license#cli-v0.1.9",
+        "itstheilya/virtari-ui/virtari-tokens#cli-v0.1.9"
+      ],
+      "files": [
+        {
+          "path": "registry/virtari/surface-bordered/index.css",
+          "type": "registry:file",
+          "target": "~/src/virtari/surfaces/bordered/index.css"
+        }
+      ],
+      "docs": "The Virtari CLI adds \"../surfaces/bordered/index.css\" to src/virtari/styles/index.css. With another CLI, add that import after the tokens. Then set data-surface-style=\"bordered\" on the document root."
+    },
+    {
+      "name": "surface-elevated",
+      "type": "registry:style",
+      "title": "Surface Elevated",
+      "description": "The elevated surface mode for Virtari: separate surfaces by a shadow. Install only the modes an application uses.",
+      "author": "Virtari",
+      "registryDependencies": [
+        "itstheilya/virtari-ui/virtari-base#cli-v0.1.9",
+        "itstheilya/virtari-ui/virtari-license#cli-v0.1.9",
+        "itstheilya/virtari-ui/virtari-tokens#cli-v0.1.9"
+      ],
+      "files": [
+        {
+          "path": "registry/virtari/surface-elevated/index.css",
+          "type": "registry:file",
+          "target": "~/src/virtari/surfaces/elevated/index.css"
+        }
+      ],
+      "docs": "The Virtari CLI adds \"../surfaces/elevated/index.css\" to src/virtari/styles/index.css. With another CLI, add that import after the tokens. Then set data-surface-style=\"elevated\" on the document root."
+    },
+    {
+      "name": "surface-glass",
+      "type": "registry:style",
+      "title": "Surface Glass",
+      "description": "The glass surface mode for Virtari: separate surfaces by a blurred backdrop. Install only the modes an application uses.",
+      "author": "Virtari",
+      "registryDependencies": [
+        "itstheilya/virtari-ui/virtari-base#cli-v0.1.9",
+        "itstheilya/virtari-ui/virtari-license#cli-v0.1.9",
+        "itstheilya/virtari-ui/virtari-tokens#cli-v0.1.9"
+      ],
+      "files": [
+        {
+          "path": "registry/virtari/surface-glass/index.css",
+          "type": "registry:file",
+          "target": "~/src/virtari/surfaces/glass/index.css"
+        }
+      ],
+      "docs": "The Virtari CLI adds \"../surfaces/glass/index.css\" to src/virtari/styles/index.css. With another CLI, add that import after the tokens. Then set data-surface-style=\"glass\" on the document root."
+    },
+    {
+      "name": "surface-liquid-glass",
+      "type": "registry:style",
+      "title": "Surface Liquid Glass",
+      "description": "The liquid-glass surface mode for Virtari: draw surfaces and controls as liquid glass. Install only the modes an application uses.",
+      "author": "Virtari",
+      "registryDependencies": [
+        "itstheilya/virtari-ui/virtari-base#cli-v0.1.9",
+        "itstheilya/virtari-ui/virtari-license#cli-v0.1.9",
+        "itstheilya/virtari-ui/virtari-tokens#cli-v0.1.9"
+      ],
+      "files": [
+        {
+          "path": "registry/virtari/surface-liquid-glass/effect.ts",
+          "type": "registry:file",
+          "target": "~/src/virtari/surfaces/liquid-glass/effect.ts"
+        },
+        {
+          "path": "registry/virtari/surface-liquid-glass/index.css",
+          "type": "registry:file",
+          "target": "~/src/virtari/surfaces/liquid-glass/index.css"
+        }
+      ],
+      "docs": "The Virtari CLI adds \"../surfaces/liquid-glass/index.css\" to src/virtari/styles/index.css. With another CLI, add that import after the tokens. Then set data-surface-style=\"liquid-glass\" on the document root."
+    },
+    {
       "name": "virtari-tokens",
       "type": "registry:style",
       "title": "Tokens",
@@ -7408,11 +7493,6 @@
           "path": "registry/virtari/virtari-utils/keyboardPlatform.ts",
           "type": "registry:file",
           "target": "~/src/virtari/lib/utils/keyboardPlatform.ts"
-        },
-        {
-          "path": "registry/virtari/virtari-utils/liquidGlass.ts",
-          "type": "registry:file",
-          "target": "~/src/virtari/lib/utils/liquidGlass.ts"
         },
         {
           "path": "registry/virtari/virtari-utils/listMotion.ts",

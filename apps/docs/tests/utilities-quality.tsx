@@ -4,6 +4,7 @@ import { Card } from '@virtari-packages/react-card';
 import { Button } from '@virtari-packages/react-button';
 import '@virtari-packages/core';
 import '@virtari-packages/tokens';
+import './surfaces.css';
 import '@virtari-packages/react-card/styles';
 import '@virtari-packages/react-button/styles';
 import '@virtari-packages/utilities';

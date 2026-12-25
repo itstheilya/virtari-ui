@@ -3,6 +3,7 @@ import { createRoot } from 'react-dom/client';
 import { OtpInput } from '@virtari-packages/react-otp-input';
 import '@virtari-packages/core';
 import '@virtari-packages/tokens';
+import './surfaces.css';
 import '@virtari-packages/react-otp-input/styles';
 
 const frames = async () => { for (let i = 0; i < 3; i++) await new Promise(requestAnimationFrame); };

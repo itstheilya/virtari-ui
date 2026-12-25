@@ -57,10 +57,6 @@ Use CSS entry points only if they appear in this map. Foundation CSS packages ex
 - `ListMotionOptions` (type) from `@virtari-packages/utils`; source: `packages/utils/src/index.ts`.
 - `useFailedCheckShake` (export) from `@virtari-packages/utils`; source: `packages/utils/src/index.ts`.
 - `useTravelingHighlight` (export) from `@virtari-packages/utils`; source: `packages/utils/src/index.ts`.
-- `enableLiquidGlass` (export) from `@virtari-packages/utils`; source: `packages/utils/src/index.ts`.
-- `useLiquidGlass` (export) from `@virtari-packages/utils`; source: `packages/utils/src/index.ts`.
-- `LIQUID_GLASS_SELECTOR` (export) from `@virtari-packages/utils`; source: `packages/utils/src/index.ts`.
-- `LiquidGlassOptions` (type) from `@virtari-packages/utils`; source: `packages/utils/src/index.ts`.
 
 ## Source type declarations
 
@@ -135,37 +131,6 @@ Source: `packages/utils/src/keyboardPlatform.ts`
 
 ```tsx
 export function useKeyboardPlatform(): KeyboardPlatform;
-```
-
-Source: `packages/utils/src/liquidGlass.ts`
-
-```tsx
-export interface LiquidGlassOptions {
-  /** Which elements may become a lens, besides those marked `data-vds-liquid`. */
-  selector?: string;
-  /** Width of the curved band in px. Default: grows with the element, 5 to 18. */
-  depth?: number;
-  /** How far the very edge looks inwards, in px. Default: 1.25 times the depth. */
-  bend?: number;
-  /** How far red and blue part along the bend, 0 to 0.3. Costs two more passes. Default 0. */
-  split?: number;
-  /** Most lenses at once; those in view win, then the largest. Default 24. */
-  maxLenses?: number;
-  /** Also run on touch devices, where it costs more battery. Default false. */
-  allowCoarsePointer?: boolean;
-}
-```
-
-Source: `packages/utils/src/liquidGlass.ts`
-
-```tsx
-export function enableLiquidGlass(root?: Document | HTMLElement, options: LiquidGlassOptions = {}): () => void;
-```
-
-Source: `packages/utils/src/liquidGlass.ts`
-
-```tsx
-export function useLiquidGlass({ selector, depth, bend, split, maxLenses, allowCoarsePointer }: LiquidGlassOptions = {});
 ```
 
 Source: `packages/utils/src/listMotion.ts`
@@ -381,7 +346,6 @@ export function useTravelingHighlight(selector: string, colorProperty: string);
 - `packages/utils/src/index.ts`
 - `packages/utils/src/keyboard.ts`
 - `packages/utils/src/keyboardPlatform.ts`
-- `packages/utils/src/liquidGlass.ts`
 - `packages/utils/src/listMotion.ts`
 - `packages/utils/src/spring.ts`
 - `packages/utils/src/travel.ts`

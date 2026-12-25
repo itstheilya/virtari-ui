@@ -1,6 +1,6 @@
 # Virtari color system: one gray, five surface modes
 
-Contrast numbers are WCAG 2.x ratios computed from the token values and confirmed by resolving every role in Chromium for each theme and mode. The tokens live in `packages/tokens/src/colors/primitives/neutral.css`, `colors/semantic/background.css`, `surface-styles.css` and `shadows.css`.
+Contrast numbers are WCAG 2.x ratios computed from the token values and confirmed by resolving every role in Chromium for each theme and mode. The tokens live in `packages/tokens/src/colors/primitives/neutral.css`, `colors/semantic/background.css`, `surface-styles.css` and `shadows.css`, and in one `packages/surface-*` package per mode other than tonal.
 
 ## 1. Verdict on the current logic
 

@@ -9,6 +9,7 @@ import {TagInput} from '@virtari-packages/react-tag-input';
 import {DateField} from '@virtari-packages/react-date-picker';
 import {Select, SelectTrigger, SelectValue, Combobox, ComboboxTrigger} from '@virtari-packages/react-select';
 import '@virtari-packages/tokens';
+import './surfaces.css';
 import '@virtari-packages/core';
 import '@virtari-packages/react-input/styles';
 import '@virtari-packages/react-textarea/styles';
@@ -43,6 +44,8 @@ function Fields(){return <>
   <TagInput value={[]} onChange={()=>{}} placeholder="Tags" aria-label="Tags"/>
   <OtpInput length={4} label="Code"/>
 </>}
+/* Transparent reads the same whichever color space it was mixed in. */
+const shown=(value:string)=>/^(rgba\(0, 0, 0, 0\)|\w+\([^()]* \/ 0\))$/.test(value)?'transparent':value;
 function Audit(){
   const[result,setResult]=useState('Waiting for fonts');
   useEffect(()=>{document.fonts.ready.then(()=>requestAnimationFrame(()=>{
@@ -55,7 +58,7 @@ function Audit(){
       const container=rgba(getComputedStyle(section).backgroundColor);
       controls.forEach(control=>{
         const style=getComputedStyle(control),name=section.dataset.surfaceCase+'/'+control.className;
-        for(const key of ['backgroundColor','borderTopColor','borderTopWidth','boxShadow'] as const)check(style[key]===reference[key],name+': '+key);
+        for(const key of ['backgroundColor','borderTopColor','borderTopWidth','boxShadow'] as const)check(shown(style[key])===shown(reference[key]),name+': '+key);
         check(style.boxSizing==='border-box',name+': border-box');
         const fill=over(rgba(style.backgroundColor),container);
         const foreground=over(rgba(style.color),fill);

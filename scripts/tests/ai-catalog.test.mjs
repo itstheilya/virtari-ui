@@ -138,8 +138,8 @@ test('every checked rule, surface mode and motion role is a catalog record tied 
   const design=catalog.rules.filter(r=>r.area==='design-file');
   assert.ok(design.length>=10);
   assert.ok(design.some(r=>r.checkedBy.startsWith('design.audit'))&&design.some(r=>!r.automatic));
-  const styles=new Set(Array.from(read('packages/tokens/src/surface-styles.css').matchAll(/\[data-surface-style="([a-z-]+)"\]/g),m=>m[1]));
-  assert.deepEqual(catalog.modes.map(m=>m.id).sort(),[...styles].sort());
+  const styles=fs.readdirSync(new URL('../../packages/',import.meta.url)).filter(d=>d.startsWith('surface-')).map(d=>d.slice(8));
+  assert.deepEqual(catalog.modes.map(m=>m.id).sort(),['tonal',...styles].sort());
   assert.equal(catalog.modes.length,5);
   for(const m of catalog.modes) {assert.ok(m.separatesBy&&m.useFor&&m.never&&m.guidance.length&&m.pitfalls.length,m.id);assert.ok(m.tokenNames.length,m.id);}
   const tokenNames=new Set(catalog.tokens.map(t=>t.name));
