@@ -101,6 +101,31 @@ export function useFocusReturn(getTarget: () => HTMLElement | null | undefined) 
 }
 
 /**
+ * Lets the part that opens a picker close it again. Pressing that part is a
+ * press outside the popover, which closes it before the click arrives, so the
+ * click goes by whether the popover was open when the press began.
+ */
+export function useOpenToggle(open: boolean, setOpen: (open: boolean) => void) {
+  const openAtPress = useRef<boolean | null>(null);
+  const forget = () => {
+    openAtPress.current = null;
+  };
+  return {
+    pressProps: {
+      onPointerDownCapture: () => {
+        openAtPress.current = open;
+      },
+      onPointerCancelCapture: forget,
+      onKeyDownCapture: forget,
+    },
+    toggle: () => {
+      setOpen(!(openAtPress.current ?? open));
+      forget();
+    },
+  };
+}
+
+/**
  * Moves focus into an opened picker popover: the calendar's day, or the
  * selected value of the first time wheel. The calendar also focuses its day
  * while it mounts, but that is before the popover owns focus, so a dialog
