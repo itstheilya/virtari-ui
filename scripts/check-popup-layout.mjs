@@ -1,4 +1,6 @@
 // Opens menus, lists and dialogs in the built docs and fails when the page moves, or when the parts of a row overlap.
+// Then presses each opener again, by mouse, touch and keyboard: the popup must close and stay closed, and no list may
+// scroll sideways.
 // The page is shown inside a frame, as in a preview: there a right-to-left page has its scrollbar on the left.
 // node scripts/check-popup-layout.mjs <folder of the built docs>
 import { createServer } from "node:http";
@@ -30,6 +32,8 @@ const CASES = [
   ["editor", "main [role='combobox'][aria-label='Block type']"],
 ];
 
+const settings = (prefix, direction) => JSON.stringify({ theme: "light", surfaceStyle: "tonal", locale: prefix ? "fa" : "en", direction, animations: false, microInteractions: false });
+
 /** Rows whose label meets its shortcut or its check, or whose label takes a second line for want of room. */
 const crowded = () => {
   const found = [];
@@ -43,13 +47,46 @@ const crowded = () => {
   return found;
 };
 
+/** Openers that must close what they opened. */
+const OPENERS = [
+  ["phone-input", ".vds-phone-input-country"],
+  ["language-picker", ".vds-combobox-trigger"],
+  ["select", ".vds-combobox-trigger"],
+  ["select", ".vds-select-trigger"],
+  ["dropdown-menu", "[aria-haspopup='menu']"],
+  ["popover", "[aria-haspopup='dialog']"],
+  ["date-picker", ".vds-date-picker-trigger"],
+  ["date-picker", ".vds-date-range-picker-trigger"],
+  ["date-picker", ".vds-time-field-picker-trigger"],
+  ["editor", "[role='combobox'][aria-label='Block type']"],
+];
+const POPUP = "body > * [role='listbox'], body > * [role='menu'], body > * [role='dialog']";
+
+/** How many popups are open: one that is on its way out has data-state="closed". */
+const openPopups = (selector) => [...document.querySelectorAll(selector)].filter((popup) => !popup.closest("main, [data-state='closed']") && popup.getClientRects().length).length;
+
+/** Lists that scroll sideways, also when the highlight still has the width it had before the scrollbar came. */
+const sideways = (selector) => {
+  const found = [];
+  for (const popup of document.querySelectorAll(selector)) {
+    if (popup.closest("main") || popup.matches("[role='dialog']:not(:has([role='listbox']))")) continue;
+    for (const list of [popup, ...popup.querySelectorAll("*")]) {
+      if (!/auto|scroll/.test(getComputedStyle(list).overflowX)) continue;
+      for (const row of list.querySelectorAll("[data-highlighted]")) row.removeAttribute("data-highlighted");
+      list.style.setProperty("--_highlight-w", `${list.offsetWidth + 20}px`);
+      if (list.scrollWidth > list.clientWidth) found.push(list.className);
+    }
+  }
+  return found;
+};
+
 const browser = await chromium.launch({ ignoreDefaultArgs: ["--hide-scrollbars"] });
 const failures = [];
-for (const [direction, prefix] of [["ltr", ""], ["rtl", "fa/"]]) {
+await Promise.all([["ltr", ""], ["rtl", "fa/"]].map(async ([direction, prefix]) => {
   const context = await browser.newContext({ viewport: { width: 1280, height: 800 }, reducedMotion: "reduce" });
   await context.addInitScript((value) => {
     try { localStorage.setItem("virtari.docs.settings", value); } catch { /* the outer page */ }
-  }, JSON.stringify({ theme: "light", surfaceStyle: "tonal", locale: prefix ? "fa" : "en", direction, animations: false, microInteractions: false }));
+  }, settings(prefix, direction));
   for (const [name, selector] of CASES) {
     const page = await context.newPage();
     await page.goto(`${home}#/${prefix}${name}`);
@@ -77,11 +114,65 @@ for (const [direction, prefix] of [["ltr", ""], ["rtl", "fa/"]]) {
     await page.close();
   }
   await context.close();
-}
+
+  await Promise.all(["mouse", "touch", "keyboard"].map(async (input) => {
+    const pressing = await browser.newContext({ viewport: { width: 1280, height: 800 }, reducedMotion: "reduce", hasTouch: input === "touch" });
+    await pressing.addInitScript((value) => localStorage.setItem("virtari.docs.settings", value), settings(prefix, direction));
+    const page = await pressing.newPage();
+    // The first page also loads the docs themselves, and is drawn again when they arrive.
+    await page.goto(`${home.replace("/frame", "/")}#/${prefix}button`);
+    await page.locator("main .vds-button").first().waitFor({ timeout: 30_000 });
+    await page.waitForTimeout(1800);
+    for (const [name, selector] of OPENERS) {
+      const at = `${name} ${selector} ${direction} ${input}`;
+      await page.goto(`${home.replace("/frame", "/")}#/${prefix}${name}`);
+      const opener = page.locator(`main ${selector}:not(:disabled)`).first();
+      await opener.waitFor({ timeout: 30_000 });
+      await page.evaluate(() => document.fonts.ready);
+      await page.waitForTimeout(500);
+      // The docs return to the top once a page has settled, so scroll until the opener stays in view.
+      let box;
+      for (let tries = 0, still = 0; tries < 60 && still < 3; tries += 1) {
+        await opener.evaluate((element) => window.scrollBy({ top: element.getBoundingClientRect().top - 150, behavior: "instant" }));
+        await page.waitForTimeout(150);
+        box = await opener.boundingBox();
+        still = box && box.y > 0 && box.y < 400 ? still + 1 : 0;
+      }
+      const [x, y] = [box.x + box.width / 2, box.y + box.height / 2];
+      // By place, because a modal list puts the page behind out of reach.
+      const press = async () => {
+        if (input === "mouse") await page.mouse.click(x, y);
+        else if (input === "touch") await page.touchscreen.tap(x, y);
+        else await opener.press("Enter");
+      };
+      const opens = () => page.waitForFunction(`(${openPopups})(${JSON.stringify(POPUP)}) > 0`, null, { timeout: 5000 }).then(() => true, () => false);
+      // Closed, and still closed once a late click would have opened it again.
+      const closes = async () => {
+        await page.waitForTimeout(400);
+        return (await page.evaluate(openPopups, POPUP)) === 0;
+      };
+      await press();
+      if (!(await opens())) failures.push(`${at}: nothing opened (opener at ${Math.round(box?.y)})`);
+      await page.waitForTimeout(200);
+      // A modal popup keeps focus, so by keyboard only Escape reaches it.
+      if (input === "keyboard") await page.keyboard.press("Escape");
+      else await press();
+      if (!(await closes())) failures.push(`${at}: still open after the second press`);
+      else {
+        await press();
+        if (!(await opens())) failures.push(`${at}: did not open again`);
+      }
+      for (const list of await page.evaluate(sideways, POPUP)) failures.push(`${at}: "${list}" scrolls sideways`);
+      await page.keyboard.press("Escape");
+      await page.waitForTimeout(200);
+    }
+    await pressing.close();
+  }));
+}));
 await browser.close();
 server.close();
 if (failures.length) {
   console.error(failures.join("\n"));
   process.exit(1);
 }
-console.log(`Nothing moves or overlaps in ${CASES.length * 2} popups.`);
+console.log(`Nothing moves or overlaps in ${CASES.length * 2} popups, and ${OPENERS.length} openers close what they opened.`);

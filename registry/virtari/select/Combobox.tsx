@@ -273,6 +273,10 @@ export const ComboboxTrigger = forwardRef<HTMLDivElement, ComboboxTriggerProps>(
       e.key === "ArrowUp"
     ) {
       e.preventDefault();
+      if (open && (e.key === "Enter" || e.key === " ")) {
+        setOpen(false);
+        return;
+      }
       setOpen(true);
       requestAnimationFrame(() => inputRef.current?.focus());
     }
@@ -440,8 +444,12 @@ export const ComboboxContent = forwardRef<HTMLDivElement, ComboboxContentProps>(
           onInteractOutside?.(e);
           if (e.defaultPrevented) return;
           // The trigger toggles itself; dismissing here would reopen on click.
+          // A button inside it (clear, remove a chip) has work of its own, but the
+          // trigger may itself be a button.
           const target = e.target as HTMLElement;
-          if (triggerRef.current?.contains(target) && !target.closest("button")) {
+          const trigger = triggerRef.current;
+          const button = target.closest("button");
+          if (trigger?.contains(target) && (!button || button.contains(trigger))) {
             e.preventDefault();
             return;
           }
