@@ -8329,12 +8329,13 @@ function isNativeRegistry(registry) {
 // A registry item is the source of one package, and each package has one skill.
 // The names differ only by a prefix: button is react-button on the web and
 // native-button in React Native, virtari-tokens is tokens, and every primitive
-// submodule belongs to primitives. virtari-base stands for the CLI itself.
+// submodule belongs to primitives and every util-* helper to utils. virtari-base stands for the CLI itself.
 function itemPackageIds(name, native) {
   const bare = name.replace(/^virtari-/, "");
   if (native) return [`native-${bare}`];
   if (name === "virtari-base") return ["cli"];
   if (name.startsWith("primitive-")) return ["primitives"];
+  if (name.startsWith("util-")) return ["utils"];
   return [`react-${name}`, bare];
 }
 

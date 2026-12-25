@@ -12859,7 +12859,7 @@
 {"id":"packages/charts-core/src/index.ts","sha256":"f87e548ab25f554b2287802ff52f21298c01cefcd39f4386d4ba5fd6aff46604","bytes":133,"kind":"ts"},
 {"id":"packages/charts-core/src/motion.ts","sha256":"2422c0435d3e01730b2b8e48c277f23be885e3da2ef564a91cc33d780d2c4aaf","bytes":1576,"kind":"ts"},
 {"id":"packages/charts-core/src/types.ts","sha256":"5e8f6be6844f1fe1534d43285f57a5fbe1ee8ebd572c9ff17a2cc8fbd56c865d","bytes":1083,"kind":"ts"},
-{"id":"packages/cli/bin/virtari.mjs","sha256":"bb4f7d5e1e524e788266a06fa686b41f807df4f0105d3949b0904181d062ccfb","bytes":44000,"kind":"mjs"},
+{"id":"packages/cli/bin/virtari.mjs","sha256":"d6498b983e5dccd1887d26ae3a6a2b6cfa9a026ec3a55e1158b1c25fbd9e5e81","bytes":44083,"kind":"mjs"},
 {"id":"packages/cli/package.json","sha256":"b6e28c336333a8b9134340ec5eaf0e45535348a5208d4ea909c6487fbc058d23","bytes":1080,"kind":"json"},
 {"id":"packages/color-engine/package.json","sha256":"f8518f6c1957715c3def749f1b23b0d4eb94a9cd879bbdfd357b525769dfa954","bytes":1295,"kind":"json"},
 {"id":"packages/color-engine/src/index.ts","sha256":"ebcc8e31d62ffa78feaa4ec7fff4a0bf0960be85e7731bbef1ce356234f6c71a","bytes":23499,"kind":"ts"},
