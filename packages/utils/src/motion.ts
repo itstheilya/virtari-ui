@@ -64,3 +64,11 @@ export function useReducedMotion(target?: { readonly current: Element | null } |
   );
   return useSyncExternalStore(watchMotion, read, onServer);
 }
+
+/** A duration token in milliseconds. A minified stylesheet writes `350ms` as `.35s`, so the unit counts. */
+export function readDuration(style: CSSStyleDeclaration, name: string, fallback: number): number {
+  const value = style.getPropertyValue(name).trim();
+  const amount = parseFloat(value);
+  if (Number.isNaN(amount)) return fallback;
+  return /[\d.]s$/.test(value) ? amount * 1000 : amount;
+}

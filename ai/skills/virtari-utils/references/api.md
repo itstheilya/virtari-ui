@@ -45,6 +45,7 @@ Use CSS entry points only if they appear in this map. Foundation CSS packages ex
 - `prefersReducedMotion` (export) from `@virtari-packages/utils`; source: `packages/utils/src/index.ts`.
 - `Spring` (type) from `@virtari-packages/utils`; source: `packages/utils/src/index.ts`.
 - `SpringConfig` (type) from `@virtari-packages/utils`; source: `packages/utils/src/index.ts`.
+- `readDuration` (export) from `@virtari-packages/utils`; source: `packages/utils/src/index.ts`.
 - `setMotion` (export) from `@virtari-packages/utils`; source: `packages/utils/src/index.ts`.
 - `watchMotion` (export) from `@virtari-packages/utils`; source: `packages/utils/src/index.ts`.
 - `useReducedMotion` (export) from `@virtari-packages/utils`; source: `packages/utils/src/index.ts`.
@@ -255,6 +256,12 @@ Source: `packages/utils/src/motion.ts`
 
 ```tsx
 export function useReducedMotion(target?: { readonly current: Element | null } | Element | null): boolean;
+```
+
+Source: `packages/utils/src/motion.ts`
+
+```tsx
+export function readDuration(style: CSSStyleDeclaration, name: string, fallback: number): number;
 ```
 
 Source: `packages/utils/src/spring.ts`
