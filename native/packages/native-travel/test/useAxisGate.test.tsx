@@ -17,12 +17,12 @@ async function finger(options: AxisGateOptions, ...points: [number, number][]) {
 }
 
 test("a finger that wanders less than the slop decides nothing: it may still be a press", async () => {
-  expect(await finger({}, [3, 2], [-4, 4])).toEqual([0, 0]);
+  expect(await finger({}, [3, 2], [-6, 5])).toEqual([0, 0]);
 });
 
 test("a slanted scroll is given to the page, though it passes the slop sideways too", async () => {
-  expect(await finger({}, [5, 9])).toEqual([0, 1]);
-  expect(await finger({ vertical: true }, [9, 5])).toEqual([0, 1]);
+  expect(await finger({}, [9, 14])).toEqual([0, 1]);
+  expect(await finger({ vertical: true }, [14, 9])).toEqual([0, 1]);
 });
 
 test("a fast slanted drag along the axis is taken at once", async () => {
@@ -31,7 +31,7 @@ test("a fast slanted drag along the axis is taken at once", async () => {
 });
 
 test("it is asked once: what was given up is not taken later, and another finger does not start it over", async () => {
-  expect(await finger({}, [2, 9], [60, 9])).toEqual([0, 1]);
+  expect(await finger({}, [2, 12], [60, 12])).toEqual([0, 1]);
   await act(async () => { gate.onTouchesDown(at(0, 0, 2, 2)); gate.onTouchesMove(at(80, 0, 2, 2)); });
   expect(GestureStateManager.activate).not.toHaveBeenCalled();
 });

@@ -6,7 +6,7 @@ interface Touches { handlerTag: number; numberOfTouches: number; changedTouches:
 export interface AxisGateOptions {
   /** Drags up and down. Default false: sideways. */
   vertical?: boolean;
-  /** Points a finger may wander before it is asked which way it went. Default 4. */
+  /** Points a finger may wander before it is asked which way it went. Default 8: a tap often wavers 4 to 6. */
   slop?: number;
 }
 
@@ -15,7 +15,7 @@ export interface AxisGateOptions {
  * axis than across it, and is given up otherwise. Two fixed offsets cannot tell: a slanted scroll passes the short one first.
  * Give its two handlers to `usePanGesture` with `manualActivation: true`, by name (a spread is not made a worklet), and measure the drag from where the finger landed.
  */
-export function useAxisGate({ vertical = false, slop = 4 }: AxisGateOptions = {}) {
+export function useAxisGate({ vertical = false, slop = 8 }: AxisGateOptions = {}) {
   const start = useSharedValue({ x: 0, y: 0, id: 0 });
   /** On web a gesture that was given up still reports moves. */
   const asking = useSharedValue(false);
