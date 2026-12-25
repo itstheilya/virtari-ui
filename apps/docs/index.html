@@ -10,7 +10,8 @@
       :where(html) { color-scheme: dark; background: #0a0a0a; }
       :where(html[data-theme="light"]) { color-scheme: light; background: #ffffff; }
     </style>
-    <link rel="icon" href="/favicon.ico" sizes="any" />
+    <link rel="icon" href="/favicon.ico" sizes="32x32" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
     <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png" />
     <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
@@ -27,6 +28,16 @@
     </script>
     <!-- Fixes the cascade order before any lazily loaded page stylesheet can. -->
     <style>@layer reset, tokens, base, components, design-system, utilities;</style>
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Virtari Design System" />
+    <meta property="og:title" content="Virtari Design System" />
+    <meta property="og:description" content="Components for React and React Native in five surface modes, installed as source you own." />
+    <meta property="og:url" content="https://design.virtari.com/" />
+    <meta property="og:image" content="https://design.virtari.com/share.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Virtari Design System" />
+    <meta name="twitter:card" content="summary_large_image" />
     <title>Virtari Design System</title>
   </head>
   <body>

@@ -32,6 +32,7 @@ Use the existing package and its composition API. Verify the installed version a
 
 - Tabs visually styled as pills still represent tabpanel switching, not route navigation or a form radiogroup.
 - Avoid simultaneously enabling root swipeable and TabsPanels swipe handling without interaction testing; they are independent gesture implementations.
+- Never place a SegmentedControl or a second TabsList under a row of tabs, or first in its panel. Show the second level as the items together, headings, a Select in the panel header or a vertical list (VDS026).
 - TabsPanels relies on direct child panels and DOM relationships; arbitrary wrappers or mismatched trigger/panel order can break carousel activation.
 - forceMount retains panel content beyond its active lifetime; verify focusability and screen-reader exposure in any custom offscreen animation instead of assuming mount preservation implies invisibility.
 - The pill shape preset intentionally keeps many container radii finite. Uniform design language means shared semantic radius roles, not one numerical radius for every variant.

@@ -32,6 +32,8 @@ export const RULES = {
   VDS023: { name: "important", fix: "Remove !important. Virtari styles live in cascade layers, so unlayered application CSS already wins over every normal Virtari declaration." },
   VDS024: { name: "focus-removed", fix: "Never remove the focus outline. Keep the shared :focus-visible ring (2px, var(--vds-color-ring)); if a component needs another shape, draw an equally visible replacement with var(--vds-focus-ring-width) and var(--vds-color-ring)." },
   VDS025: { name: "surface-mode", fix: "Set data-surface-style once, on the document root or a large region, to a mode the installed tokens define. Never set it on a single card, field or control, and never mix modes between sibling surfaces." },
+  VDS026: { name: "stacked-selectors", fix: "Keep one tab-like selector and show the second level another way: the items together in a Grid, headings on one page, a Select in the panel's header, or a vertical list beside the panel." },
+  VDS027: { name: "floating-marker", fix: "Do not underline the current item's text to mark it. In a bar with a bottom line the marker lies on that line: use Nav variant=\"underline\" inside Header, or Tabs, which draw it there." },
   VDS030: { name: "raw-element", fix: "Use the Virtari component instead of the raw element, a role attribute or a click handler on a non-interactive element (`virtari add <item>` if it is not installed yet)." },
   VDS031: { name: "package-import", fix: "This project owns its Virtari source. Import from the local target named in virtari.json, not from the published @virtari-packages scope." },
   VDS032: { name: "unnamed-control", fix: "Give the control an accessible name: a visible Label bound by id/htmlFor, a wrapping label or Field, or a non-empty aria-label / aria-labelledby. For Select, name the SelectTrigger. Icon-only buttons always need aria-label." },
@@ -284,6 +286,8 @@ export function checkDeclaration(property, rawValue, context, scope = {}) {
   }
   if (/^outline(-style|-width|-color)?$/.test(lower) && !scope.focusNotVisible && /(^|\s)(none|hidden|transparent|0|0px)(\s|$)/i.test(value)) add("VDS024", `${prop}: ${value} removes the focus indicator.`);
 
+  if (scope.current && (lower === "text-underline-offset" || (/^text-decoration(-line)?$/.test(lower) && /\bunderline\b/i.test(value)))) add("VDS027", `${prop}: ${value} draws the current item's marker under its text, not on the bar's own line.`);
+
   if (lower.startsWith("--") || /^[$@][\w-]+$/.test(prop)) {
     if (/^--vds-/.test(lower)) {
       if (context.inventory.tokens.size && !context.inventory.tokens.has(prop)) add("VDS011", `${prop} is declared here but is not a Virtari token.`);
@@ -431,6 +435,7 @@ function scopeOf(stack) {
     print: /@media[^{]*\bprint\b|@page\b/i.test(joined),
     fontFace: /@font-face\b/i.test(joined),
     reducedMotion: /prefers-reduced-motion/i.test(joined),
+    current: /\[(?:data-current|aria-current|data-active|aria-selected|data-state\s*=\s*["']?active)/i.test(stack[stack.length - 1] ?? ""),
     focusNotVisible: /:not\(\s*:focus-visible\s*\)/i.test(stack[stack.length - 1] ?? ""),
   };
 }
@@ -737,7 +742,78 @@ function isLabelled(text, offset) {
   return !before.slice(last.index).includes(`</${last[1]}>`);
 }
 
+/* A wrapper that says nothing itself, so what stands first in it stands where it stands. */
+const PLAIN_WRAPPER = /^(Tabs|TabsPanels|Stack|Col|Card|CardContent|Container|Section|div|section)$/;
+
+/** The offset of the first element at or after `from`, looking through wrappers; -1 when words or a closing tag come first. */
+function firstElement(text, from) {
+  let at = from;
+  for (;;) {
+    at += /^(?:\s|\{\s*(?:\/\*[\s\S]*?\*\/\s*)?\}|<!--[\s\S]*?-->)*/.exec(text.slice(at, at + 4000))[0].length;
+    const name = /^<([A-Za-z][\w.]*)/.exec(text.slice(at, at + 60))?.[1];
+    if (!name) return -1;
+    if (!PLAIN_WRAPPER.test(name)) return at;
+    const end = tagEnd(text, at);
+    if (end === -1 || text[end - 1] === "/") return -1;
+    at = end + 1;
+  }
+}
+
+/** The end of the element that opens at `start`. */
+function elementEnd(text, start, name) {
+  const end = tagEnd(text, start);
+  if (end === -1 || text[end - 1] === "/") return end + 1;
+  let depth = 1;
+  for (const match of text.slice(end + 1).matchAll(new RegExp(`<(/?)${name}(?=[\\s/>])[^>]*>`, "g"))) {
+    depth += match[1] ? -1 : 1;
+    if (depth === 0) return end + 1 + match.index + match[0].length;
+  }
+  return -1;
+}
+
+/** The element whose children include the one at `offset`. */
+function parentName(text, offset) {
+  const open = [];
+  for (const match of text.slice(0, offset).matchAll(/<(\/?)([A-Za-z][\w.]*)(?=[\s/>])/g)) {
+    if (match[1]) { const at = open.lastIndexOf(match[2]); if (at !== -1) open.length = at; continue; }
+    const end = tagEnd(text, match.index);
+    if (end !== -1 && end < offset && text[end - 1] !== "/") open.push(match[2]);
+  }
+  return open.pop();
+}
+
+/* A row of tabs directly above another: either next to each other in a column, or the second one first in a tab's panel. */
+function scanStackedSelectors(text, emit) {
+  const selector = /^<(SegmentedControl|TabsList)(?=[\s/>])/;
+  const upright = (at) => /\borientation\s*=\s*\{?\s*["']vertical/.test(text.slice(at, tagEnd(text, at) + 1));
+  const found = new Set();
+  for (const match of text.matchAll(/<(SegmentedControl|TabsList|TabsContent)(?=[\s/>])/g)) {
+    const panel = match[1] === "TabsContent";
+    const root = enclosingTabs(text, match.index);
+    if (upright(match.index) || (match[1] !== "SegmentedControl" && root !== -1 && upright(root))) continue;
+    const from = panel ? tagEnd(text, match.index) + 1 : elementEnd(text, match.index, match[1]);
+    if (from <= 0) continue;
+    const next = firstElement(text, from);
+    if (next === -1 || found.has(next) || !selector.test(text.slice(next, next + 40)) || upright(next)) continue;
+    if (!panel && /^(Cluster|Row|Toolbar)$/.test(parentName(text, match.index) ?? "")) continue;
+    found.add(next);
+    emit("VDS026", `<${selector.exec(text.slice(next, next + 40))[1]}> stands directly under ${panel ? "the tabs of its panel" : `another <${match[1]}>`}.`, next);
+  }
+}
+
+function enclosingTabs(text, offset) {
+  const opens = [...text.slice(0, offset).matchAll(/<(\/?)Tabs(?=[\s>])/g)];
+  let depth = 0;
+  for (const match of opens.reverse()) {
+    if (match[1]) depth += 1;
+    else if (depth === 0) return match.index;
+    else depth -= 1;
+  }
+  return -1;
+}
+
 function scanMarkup(file, text, context, emit, withBlocks) {
+  scanStackedSelectors(text, emit);
   const html = file.extension === ".html" || file.extension === ".htm";
   for (const match of text.matchAll(new RegExp("(?<![\"'`\\w])<(button|input|select|textarea|dialog|table|hr)(?=[\\s/>])", html ? "gi" : "g"))) {
     const end = tagEnd(text, match.index);

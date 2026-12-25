@@ -22,8 +22,8 @@ All documentation sections importing this package (some demonstrate another pack
 - `radio-group/6` — Segmented Radio (Button Group); source `apps/docs/src/pages/RadioGroupPage.tsx` lines 546–593.
 - `radio-group/7` — Pill Radio; source `apps/docs/src/pages/RadioGroupPage.tsx` lines 595–629.
 - `radio-group/8` — Rich Content Cards; source `apps/docs/src/pages/RadioGroupPage.tsx` lines 631–737.
-- `radio-group/9` — Segmented Control; source `apps/docs/src/pages/RadioGroupPage.tsx` lines 739–787.
-- `radio-group/10` — Usage; source `apps/docs/src/pages/RadioGroupPage.tsx` lines 789–832.
+- `radio-group/9` — Segmented Control; source `apps/docs/src/pages/RadioGroupPage.tsx` lines 739–789.
+- `radio-group/10` — Usage; source `apps/docs/src/pages/RadioGroupPage.tsx` lines 791–834.
 - `segmented-control/1` — Default; source `apps/docs/src/pages/SegmentedControlPage.tsx` lines 15–26.
 - `segmented-control/2` — Sizes; source `apps/docs/src/pages/SegmentedControlPage.tsx` lines 28–40.
 - `segmented-control/3` — Full width; source `apps/docs/src/pages/SegmentedControlPage.tsx` lines 42–48.

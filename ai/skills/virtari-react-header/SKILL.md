@@ -24,6 +24,7 @@ Use the existing package and its composition API. Verify the installed version a
 - Choose sticky=none, always, smart or collapse per row. Header measures sticky row heights and exposes stack offsets; use Header stickyOffset only for content outside that stack.
 - Set center on the row for a genuinely centered middle section with equal outer tracks. Use width, gutter, gap and height presets before arbitrary blockSize; contained=false enables edge-to-edge content.
 - Smart and collapse modes observe the nearest vertically scrolling ancestor. An explicit collapseAt is a position in that container's scroll space.
+- Put a Nav variant=underline or a TabsList variant=underline directly in a header section. The row gives it its full height, so the marker lies on the bottom line of the header; a wrapper with padding lifts it off (VDS027).
 - Use row as=nav with an accessible label only when that row itself is navigation; otherwise compose the Nav component inside header sections.
 
 ## Known limits and mistakes to avoid

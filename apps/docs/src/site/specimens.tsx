@@ -88,10 +88,6 @@ function View() {
   const { say } = useSite();
   return (
     <div className="sp-rows">
-      <SegmentedControl defaultValue="grid" aria-label={say("View", "نما")}>
-        <SegmentedControlItem value="list" icon={<IconList size={16} />}>{say("List", "فهرست")}</SegmentedControlItem>
-        <SegmentedControlItem value="grid" icon={<IconLayoutGrid size={16} />}>{say("Grid", "شبکه")}</SegmentedControlItem>
-      </SegmentedControl>
       <SegmentedControl defaultValue="week" size="sm" aria-label={say("Period", "بازه")}>
         <SegmentedControlItem value="day">{say("Day", "روز")}</SegmentedControlItem>
         <SegmentedControlItem value="week">{say("Week", "هفته")}</SegmentedControlItem>

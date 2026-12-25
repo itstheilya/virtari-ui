@@ -1,5 +1,5 @@
 import { useLiquidGlass } from "@virtari-packages/surface-liquid-glass/effect";
-import { Fragment, lazy, Suspense, useState, useEffect, useSyncExternalStore, type ComponentType } from "react";
+import { Fragment, lazy, Suspense, startTransition, useState, useEffect, useSyncExternalStore, type ComponentType } from "react";
 import { useTranslation } from "react-i18next";
 import { Toaster } from "@virtari-packages/react-toast";
 import { Spinner } from "@virtari-packages/react-spinner";
@@ -151,6 +151,24 @@ function useHashRoute() {
   );
 }
 
+/** How long the header has to itself when it changes shape. Building a page holds up everything that moves. */
+const HEADER_LEAD = 280;
+
+/** The header answers at once and the page follows: until the next page has loaded, the old one stays in place
+    under a header that is already on its way to its new shape. `moved` is true after the first change of page. */
+function useFollowingPage(next: string): [page: string, moved: boolean] {
+  const [page, setPage] = useState(next);
+  const [moved, setMoved] = useState(false);
+  useEffect(() => {
+    if (next === page) return;
+    const reshapes = (next === "home") !== (page === "home");
+    const still = document.documentElement.dataset.motion === "none" || window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const timer = window.setTimeout(() => startTransition(() => { setPage(next); setMoved(true); }), reshapes && !still ? HEADER_LEAD : 0);
+    return () => window.clearTimeout(timer);
+  }, [next, page]);
+  return [page, moved];
+}
+
 /* fa defaults to rtl, en to ltr — users can still override direction. */
 function defaultDirection(locale: Locale): Direction {
   return locale === "fa" ? "rtl" : "ltr";
@@ -233,7 +251,8 @@ export default function App({ start }: { start?: Partial<Settings> } = {}) {
   useLiquidGlass();
   const saved = { ...readSettings(), ...start };
   const route = useHashRoute();
-  const [hashLocale, activePage] = route.split("|") as [Locale, string];
+  const [hashLocale, headed] = route.split("|") as [Locale, string];
+  const [activePage, moved] = useFollowingPage(headed);
   const [dark, setDark] = useState(() => saved.dark);
   const [radius, setRadius] = useState<RadiusMode>(() => saved.radius);
   const [surfaceStyle, setSurfaceStyle] = useState<SurfaceStyle>(() => saved.surfaceStyle);
@@ -256,7 +275,7 @@ export default function App({ start }: { start?: Partial<Settings> } = {}) {
   };
 
   useEffect(() => {
-    document.title = activePage === "home" ? "Virtari" : `${meta.title} | Virtari`;
+    document.title = activePage === "home" ? "Virtari Design System" : `${meta.title} | Virtari Design System`;
   }, [activePage, meta.title]);
 
   /* A page opens at its top. Examples that select their first item on mount (the
@@ -332,7 +351,7 @@ export default function App({ start }: { start?: Partial<Settings> } = {}) {
   function handleLocaleChange(next: Locale) {
     setLocaleState(next);
     setDirection(defaultDirection(next));
-    writeHash(next, activePage);
+    writeHash(next, headed);
   }
 
   const hrefFor = (page: string) => hashFor(locale, page);
@@ -351,10 +370,11 @@ export default function App({ start }: { start?: Partial<Settings> } = {}) {
       data-radius={radius !== "auto" ? radius : undefined}
       data-vds-drawer-wrapper
       data-page={activePage}
+      data-moved={moved || undefined}
       className="docs-app"
     >
-      <MobileSidebar open={sidebarOpen} onOpenChange={setSidebarOpen} activePage={activePage} hrefFor={hrefFor} />
-      <SiteHeader {...settings} activePage={activePage} hrefFor={hrefFor} onNavigate={handleNavigate} onToggleSidebar={() => setSidebarOpen((v) => !v)} />
+      <MobileSidebar open={sidebarOpen} onOpenChange={setSidebarOpen} activePage={headed} hrefFor={hrefFor} />
+      <SiteHeader {...settings} activePage={headed} hrefFor={hrefFor} onNavigate={handleNavigate} onToggleSidebar={() => setSidebarOpen((v) => !v)} />
       <PageErrorBoundary page={activePage}>
         {SitePage ? (
           <Suspense fallback={<main id="main" className="site-loading"><Spinner label={t("page.loading")} /></main>}>

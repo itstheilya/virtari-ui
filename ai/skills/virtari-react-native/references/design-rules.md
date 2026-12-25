@@ -291,6 +291,44 @@ Overlapping components always come from taking a box out of the layout or from s
 - After every change of screen or overlay, focus lands somewhere sensible. Virtari overlays return it to their trigger.
 - Reading order follows the order of the code. Do not reverse rows to change the look.
 
+## One level of selection
+
+Two rows of tabs or segments, one under the other, look the same and mean different things. Nobody can tell which one leads. A screen has one tab-like selector.
+
+| The second level is | Show it as |
+| --- | --- |
+| a handful of items | the items themselves, together on the screen |
+| parts of one topic | headings on one scrolling screen |
+| a filter or a period for what is shown | a `Select` in the header of that panel |
+| pages with a life of their own | a list, and a screen for each |
+
+```tsx
+// Wrong: which row leads?
+<Tabs defaultValue="sound">
+  <TabsList><TabsTrigger value="sound">Sound</TabsTrigger></TabsList>
+  <TabsContent value="sound">
+    <SegmentedControl accessibilityLabel="Output">{outputs}</SegmentedControl>
+  </TabsContent>
+</Tabs>
+
+// Right: one row, and a field for the choice inside it.
+<Tabs defaultValue="sound">
+  <TabsList><TabsTrigger value="sound">Sound</TabsTrigger></TabsList>
+  <TabsContent value="sound">
+    <SelectField label="Output"><Select>{outputs}</Select></SelectField>
+  </TabsContent>
+</Tabs>
+```
+
+`BottomNav` is the application's navigation and is not counted, as long as it stands at the bottom and the tabs at the top. The checker reports the clear cases as `VDN027`.
+
+## The marker of the current item
+
+When the marker is a line, it lies on the line of the bar that holds it and the two are one line. It never floats in the middle of the bar, and never sits a few points above the border.
+
+1. `TabsList variant="underline"` and `Nav variant="underline"` inside a `Header` do this by themselves: they take the full height of the row. Do not wrap them in a view with padding or a height.
+2. A bar with no line under it uses a filled marker (`TabsList variant="pills"`, `Nav variant="pill"`), never a loose line.
+
 ## Error pages
 
 An error page is a full-height screen of its own with the message in the exact middle. `ErrorPage` does both.
@@ -323,6 +361,7 @@ An error page is a full-height screen of its own with the message in the exact m
 | VDN022 | displaced-box | negative margins, negative insets, a fixed `translateX` or `translateY` | change the parent's gap or padding role |
 | VDN025 | surface-mode | `surfaceStyle` on a `ThemeScope` around a single card, field or control | set the mode once, on the app or a large region |
 | VDN026 | own-glass | importing `expo-blur`, `expo-glass-effect` or another blur package; `backdropFilter` | `Surface`, and a glass mode on the provider: `surfaceStyle={glass}` |
+| VDN027 | stacked-selectors | a horizontal `TabsList` or `SegmentedControl` directly under another one, or first in the panel of horizontal tabs | one selector, and the second level as in "One level of selection" |
 | VDN030 | raw-element | `Text`, `TextInput`, `Pressable`, `Touchable*`, `Switch`, `Modal`, `Button`, `Alert`, `ActivityIndicator` or `SafeAreaView` from react-native; control roles and press handlers on a `View` or a `Text` | the Virtari component |
 | VDN031 | package-import | importing `@virtari-packages/*` in a project that has `virtari.json` | import from the local target |
 | VDN032 | unnamed-control | a field with no `Field` around it and no `accessibilityLabel`; an icon-only or empty button with no `accessibilityLabel` | a `Field` with a label, or `accessibilityLabel` |

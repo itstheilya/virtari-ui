@@ -53,6 +53,8 @@ List the real names with `variable.list`, `style.list` and `component.list` befo
 4. A section is a title, the description 44 below it and the set 100 below that. The next title starts 100 after the set. Adding a state makes the set taller, so everything below it must move down; with auto layout on the page frame this happens by itself.
 5. Nothing is absolutely positioned except an overlay preview, which sits in its own frame sized to contain the trigger and the open overlay.
 6. No layer extends outside its parent, and no two siblings overlap or sit closer than 12.
+7. A screen has one row of tabs or segments. A second level is the items together, headings, a Select in the panel header or a list beside the panel, never a second row under the first (`VDF019`).
+8. A line marker lies on the bottom stroke of its header and becomes one line with it. The item fills the height of the bar. A bar with no stroke uses a filled marker (`VDF020`).
 
 ## Audits
 

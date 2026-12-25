@@ -204,6 +204,8 @@
   }
 
   .vds-code-static-number {
+    /* The digits get the whole column and the padding comes on top, so line 10 starts where line 9 does. */
+    box-sizing: content-box;
     flex: 0 0 calc(var(--vds-code-line-digits) * 1ch);
     padding-inline-end: var(--vds-code-gutter-padding-inline);
     color: var(--vds-code-gutter-text);

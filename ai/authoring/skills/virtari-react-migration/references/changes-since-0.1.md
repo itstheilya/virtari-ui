@@ -29,6 +29,7 @@ Compared with release 0.1.9. The source of 0.1.0 to 0.1.8 is close enough to 0.1
 
 - **Toast.** A toast with an action stays at least 10 seconds and an error at least 8, unless its `duration` is set. Tests that wait 4 seconds for them fail.
 - **Tabs.** The indicator can be dragged. `draggableIndicator={false}` turns that off where a drag already means something else.
+- **Lines in a header.** The line of underlined tabs and of `Nav variant="underline"` lies on the bottom line of a `Header`, and both take the full height of its row. Remove padding, negative margins or offsets that put the line there by hand.
 - **Carousel and marquee.** Autoplay shows a pause button. Translate it with `pauseLabel` and `playLabel` on the carousel, and `marqueePauseLabel` and `marqueePlayLabel` on `ScrollArea`.
 - **Command.** Results are ranked by where they match, so their order differs. A `filter` prop still replaces the ranking.
 - **Dialog and drawer.** Without a trigger, closing returns focus to the element that had it before. Remove a hand-written focus return if it now fights with this.
