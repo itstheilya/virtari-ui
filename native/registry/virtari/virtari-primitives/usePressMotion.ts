@@ -1,8 +1,8 @@
 /*
  * How a pressed control moves: it gives or swells under the finger, follows a held finger a little
  * way through a rubber band, stretches along the pull and swings back like gel. The laws and the
- * numbers are the web's (`liquidMotion.ts`), adapted from Liquid Glass UI (MIT, Copyright (c) 2026
- * Bilal Abdullah Gürşen) and Glass HQ's liquid-glass (MIT). See THIRD_PARTY_NOTICES.md.
+ * numbers are the web's (`liquidMotion.ts`).
+ * Notices: THIRD_PARTY_NOTICES.md.
  */
 import { useEffect, useMemo, useRef, type RefObject } from "react";
 import { Platform, type GestureResponderEvent, type StyleProp, type ViewStyle } from "react-native";

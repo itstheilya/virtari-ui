@@ -129,4 +129,4 @@ How it works, for your own CSS: under `"none"` the duration tokens (`--vds-durat
 
 On drawn glass the renderer moves the button itself, so the button's own swell, press and pull step aside. Do not animate `scale` or `translate` on a part that carries `data-vds-glass-ready`.
 
-The press, travel and lens motion is adapted from Liquid Glass UI (MIT); see `THIRD_PARTY_NOTICES.md`.
+Third-party notices for the motion and the glass are in `THIRD_PARTY_NOTICES.md`.

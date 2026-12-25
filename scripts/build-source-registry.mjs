@@ -169,7 +169,7 @@ const utilItemName = (file) => `util-${file.replace(/\.tsx?$/, "").replace(/([a-
 function creditsOthers(item, output) {
   return ["flag", "phone-input"].includes(item.name)
     || (item.dependencies ?? []).some((dependency) => dependency.startsWith("@tabler/"))
-    || (item.files ?? []).some((file) => /THIRD_PARTY_NOTICES|liquid[- ]glass (?:ui )?\(MIT|unzoid\/liquid-glass/i.test(String(output.get(file.path) ?? "")));
+    || (item.files ?? []).some((file) => /THIRD_PARTY_NOTICES/.test(String(output.get(file.path) ?? "")));
 }
 
 async function readUtilExports(info) {

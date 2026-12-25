@@ -70,7 +70,7 @@ const noticePackages = new Set(["react-icons", "react-flag", "react-phone-input"
 const creditsOthers = (dir) => noticePackages.has(path.basename(dir)) || fs
   .readdirSync(path.join(dir, "src"), { recursive: true })
   .filter((file) => /\.(?:tsx?|css)$/.test(file))
-  .some((file) => /THIRD_PARTY_NOTICES|liquid[- ]glass (?:ui )?\(MIT|unzoid\/liquid-glass/i.test(fs.readFileSync(path.join(dir, "src", file), "utf8")));
+  .some((file) => /THIRD_PARTY_NOTICES/.test(fs.readFileSync(path.join(dir, "src", file), "utf8")));
 
 for (const dir of packageDirs.filter((entry) => fs.existsSync(path.join(entry, "src")) && creditsOthers(entry))) {
   const noticesPath = path.join(dir, "THIRD_PARTY_NOTICES.md");

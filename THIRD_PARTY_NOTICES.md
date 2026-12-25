@@ -8,12 +8,17 @@ Virtari includes or adapts the work below.
   Copyright (c) 2013 Panayiotis Lipiridis
 - Liquid Glass UI, https://github.com/bilalgursen/liquid-glass (motion and glass)
   Copyright (c) 2026 Bilal Abdullah Gürşen
-- https://github.com/unzoid/liquid-glass (tab bar), https://github.com/Glass-HQ/liquid-glass (pull)
+- https://github.com/unzoid/liquid-glass (tab bar, frosted glass),
+  https://github.com/Glass-HQ/liquid-glass (pull, press light, growing menu)
   Copyright (c) 2026 Glass HQ
   Copyright (c) 2026 unzoid
   Copyright (c) 2026 ktiays (UiUi)
   Copyright (c) 2025-2026 ktiays (IPR)
   Copyright (c) 2024-Present ktiays (Respring)
+- Glisse, https://github.com/0kzh/glisse (bezel bend)
+  Copyright (c) 2026 Kelvin Zhang
+- Liquid Glass Studio, https://github.com/iyinchao/liquid-glass-studio (melting glass)
+  Copyright (c) 2024 Charles Yin
 
 Each is under the MIT License. Its text is in the `LICENSE` file next to this one.
 

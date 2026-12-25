@@ -1,7 +1,7 @@
 /*
  * The drop of clear glass a selection or a knob becomes while it is up. It is drawn above the labels by the
- * mode's lens, grows by the kit's amounts as it lifts, and is gone at rest. The sizes follow
- * Liquid Glass UI (MIT, Copyright (c) 2026 Bilal Abdullah Gürşen). See THIRD_PARTY_NOTICES.md.
+ * mode's lens, grows by the kit's amounts as it lifts, and is gone at rest.
+ * Notices: THIRD_PARTY_NOTICES.md.
  */
 import { Platform, StyleSheet, View, type ViewStyle } from "react-native";
 import Animated, { useAnimatedStyle, type SharedValue } from "react-native-reanimated";

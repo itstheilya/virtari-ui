@@ -12,7 +12,7 @@
 // can never become a WebGL texture. Used by `material="clear"` glass, by GlassBadge and,
 // through `drawAround`, for what every rim mirrors of the page around it.
 //
-// COPY THIS FILE VERBATIM. MIT — https://github.com/bilalgursen/liquid-glass
+// Notices: THIRD_PARTY_NOTICES.md.
 
 type Box = { x: number; y: number; w: number; h: number }
 type Drawable = HTMLImageElement | HTMLCanvasElement | HTMLVideoElement

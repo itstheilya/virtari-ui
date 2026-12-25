@@ -5,8 +5,7 @@
 // `data-vds-glass-ready` and its own fill, border and shadow step aside. Without WebGL2 nothing
 // changes. Clear glass also sets `data-vds-glass-tone` ("light" or "dark") for the text on it.
 //
-// The behaviour and its numbers are adapted from Liquid Glass UI (MIT, Copyright (c) 2026 Bilal
-// Abdullah Gürşen, https://github.com/bilalgursen/liquid-glass), see THIRD_PARTY_NOTICES.md.
+// Notices: THIRD_PARTY_NOTICES.md.
 
 import { drawAround, drawDom } from './page-picture'
 import {
@@ -64,8 +63,8 @@ export type GlassOptics = {
   /**
    * How the rim bends. `edge` (default): along the rim, as deep as the bevel. `radial`: towards
    * the centre, by 6.5% of the viewport × `refraction`, over half the glass (`bendCurve`: how
-   * fast, `bendDepth`: how far). `bezel`: straight in from the rim (Glisse's glass,
-   * github.com/0kzh/glisse, MIT). `bendDepth` is then the bevel's width as a share of half the
+   * fast, `bendDepth`: how far). `bezel`: straight in from the rim.
+   * `bendDepth` is then the bevel's width as a share of half the
    * shorter side (1 is a dome; default 0.3 of the shorter side, 36px at most), `refraction` the
    * bend as a share of that width (default 2; below 0 it bends the other way), `dispersion` the
    * split of the colours (default 0.6) and `zoom` how much the middle magnifies; `bendCurve` and

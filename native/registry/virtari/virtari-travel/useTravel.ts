@@ -1,8 +1,8 @@
 /*
  * A selection that travels: it slides on a spring, lengthens with its own speed
  * and thins across it, then gathers as it lands. A finger can pick it up and
- * drag it between items. Port of packages/utils/src/{travel,dragSelection}.ts,
- * adapted from Liquid Glass UI (MIT). See THIRD_PARTY_NOTICES.md.
+ * drag it between items. Port of packages/utils/src/{travel,dragSelection}.ts.
+ * Notices: THIRD_PARTY_NOTICES.md.
  */
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import type { LayoutChangeEvent, ViewStyle } from "react-native";

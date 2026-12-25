@@ -259,7 +259,7 @@ export type GlassLens = {
      */
     radial?: number
     /**
-     * Bezel bend, as Glisse's glass bends a picture (github.com/0kzh/glisse, MIT): a point a
+     * Bezel bend: a point a
      * share x of the bevel in from the edge shows what lies `bend × (1 − √((2 − x) x))` further
      * in. `depth`: the bevel's width, `bend`: the pull at the very edge (CSS px; negative pulls
      * outwards), `zoom` magnifies about the centre, `split`: how far the colours part, as a share
@@ -616,8 +616,8 @@ export type GlassOptics = {
   /**
    * How the rim bends. `edge` (default): along the rim, as deep as the bevel. `radial`: towards
    * the centre, by 6.5% of the viewport × `refraction`, over half the glass (`bendCurve`: how
-   * fast, `bendDepth`: how far). `bezel`: straight in from the rim (Glisse's glass,
-   * github.com/0kzh/glisse, MIT). `bendDepth` is then the bevel's width as a share of half the
+   * fast, `bendDepth`: how far). `bezel`: straight in from the rim.
+   * `bendDepth` is then the bevel's width as a share of half the
    * shorter side (1 is a dome; default 0.3 of the shorter side, 36px at most), `refraction` the
    * bend as a share of that width (default 2; below 0 it bends the other way), `dispersion` the
    * split of the colours (default 0.6) and `zoom` how much the middle magnifies; `bendCurve` and

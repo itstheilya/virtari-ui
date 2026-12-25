@@ -1,10 +1,7 @@
 /*
  * The lens of Virtari's liquid glass, in AGSL.
  *
- * Adapted from liquid-glass-native (MIT, Copyright (c) 2026 the liquid-glass-native contributors), a port of
- * Liquid Glass UI (MIT, Copyright (c) 2026 Bilal Abdullah Gürşen, https://github.com/bilalgursen/liquid-glass).
- * The bezel bend is from Glisse (MIT, Copyright (c) 2026 Kelvin Zhang, https://github.com/0kzh/glisse).
- * See native/THIRD_PARTY_NOTICES.md.
+ * Notices: THIRD_PARTY_NOTICES.md.
  *
  * Kept from the kit: the shape, the bevel, the three bends (edge, bezel, radial), the inner shading, the rim
  * light, the fresnel, the light of a press, the rim's colour pick and the lens's shadow, with the kit's values.

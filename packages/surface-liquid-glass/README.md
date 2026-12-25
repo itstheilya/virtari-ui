@@ -49,7 +49,7 @@ Without React, call `enableLiquidGlass()`. It returns a function that turns the 
 - `data-motion="none"` keeps the glass and stops its movement.
 - The glass bends a picture the script paints of the page. It knows colors, gradients, images, text and icons. It leaves out images from other sites that do not allow it (CORS), rotated content and CSS filters.
 
-The renderer is adapted from [Liquid Glass UI](https://github.com/bilalgursen/liquid-glass) (MIT). See `THIRD_PARTY_NOTICES.md` in the repository.
+Third-party notices are in `THIRD_PARTY_NOTICES.md`.
 
 ## License
 

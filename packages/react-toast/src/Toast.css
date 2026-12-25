@@ -106,9 +106,9 @@
   }
 
   /* ------------------------------------------------------------------ */
-  /*  Arrival and exit. Adapted from Liquid Glass UI (MIT), see           */
-  /*  THIRD_PARTY_NOTICES.md: grows from 0.8 on the press spring, leaves   */
-  /*  where it stands in 130ms while its words blur away.                  */
+  /*  Arrival and exit: grows from 0.8 on the press spring, leaves where  */
+  /*  it stands in 130ms while its words blur away.                       */
+  /*  Notices: THIRD_PARTY_NOTICES.md.                                    */
   /* ------------------------------------------------------------------ */
 
   .vds-toast[data-state="open"]:not([data-arrived]) {

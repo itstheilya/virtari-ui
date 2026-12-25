@@ -28,7 +28,7 @@
     /* The menu grows out of its trigger, then its items come into focus one
        after another. Transitions, not keyframes, so an interrupted open or
        close carries on from where it is.
-       Adapted from Liquid Glass UI (MIT), see THIRD_PARTY_NOTICES.md. */
+       Notices: THIRD_PARTY_NOTICES.md. */
     transform-origin: var(--vds-dropdown-menu-content-transform-origin, center);
     transition:
       opacity calc(var(--vds-duration-fast) * 1.2) var(--vds-ease-swift),

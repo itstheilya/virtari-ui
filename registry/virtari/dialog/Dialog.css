@@ -81,7 +81,7 @@
 
     /* The pane glides up to its size and sinks back faster, never past its place. Transitions, not keyframes, so an interrupted open or
        close carries on from where it is; the preset tokens say where from.
-       Adapted from Liquid Glass UI (MIT), see THIRD_PARTY_NOTICES.md. */
+       Notices: THIRD_PARTY_NOTICES.md. */
     transition:
       opacity var(--dialog-fade-duration) var(--dialog-fade-ease),
       filter var(--dialog-fade-duration) var(--dialog-fade-ease),

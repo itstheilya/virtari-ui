@@ -10,9 +10,7 @@
 // While a lens is drawn, the host (for a knob: the knob) carries `data-vds-glass-moving`, and a
 // track whose labels read as unselected around the lens `data-vds-glass-traveling`.
 //
-// The optics and the handover are adapted from Liquid Glass UI (MIT, Copyright (c) 2026 Bilal
-// Abdullah Gürşen): glass-lens.tsx, glass-tab-bar.tsx and its controls. The bar's lift is that of
-// unzoid/liquid-glass (MIT). See THIRD_PARTY_NOTICES.md.
+// Notices: THIRD_PARTY_NOTICES.md.
 
 import { drawAround, drawDom } from './page-picture'
 import { SPRINGS, clamp, getGlassEngine, lerp, stepSpring, surfaceColorOf, type GlassEngine, type GlassLens, type GlassView, type Rgb, type Spring } from './engine'

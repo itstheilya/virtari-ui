@@ -1,7 +1,7 @@
 import { useEffect, type RefObject } from "react";
 import { prefersReducedMotion } from "./spring";
 
-/* Adapted from Liquid Glass UI (MIT), see THIRD_PARTY_NOTICES.md. */
+/* Notices: THIRD_PARTY_NOTICES.md. */
 const SHAKE = ["0px", "-2px", "2px", "-2px", "2px", "0px"];
 const SHAKE_MS = 200;
 /** Long enough for a controlled form to clear errors that no longer apply. */

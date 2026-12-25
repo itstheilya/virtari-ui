@@ -1,6 +1,7 @@
 // Which Virtari parts are made of glass, and which glass each one is.
 //
-// Three kinds, after Liquid Glass UI (MIT, see THIRD_PARTY_NOTICES.md):
+// Notices: THIRD_PARTY_NOTICES.md.
+// Three kinds:
 //   a control (button, field, track, bar) is clear: it bends the page at a bright rim;
 //   a surface on the page (card, panel) is clear too, with a deeper rim that splits the colours;
 //   what opens over the page (menu, dialog, toast) is the pane: frosted and covered enough to be
