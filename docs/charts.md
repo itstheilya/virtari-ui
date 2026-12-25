@@ -53,13 +53,13 @@ One number needs no chart: use `ChartCard` with `value` and `change`, or `ChartV
 
 | Token | Light | Dark and OLED |
 | --- | --- | --- |
-| `--vds-color-chart-1` | `primary-9` (#3665e4) | `primary-10` (#5e8dfe) |
+| `--vds-color-chart-1` | `primary-9` (#7722f2) | `primary-10` (#9e6bff) |
 | `--vds-color-chart-2` teal | #089a89 | #15b993 |
 | `--vds-color-chart-3` orange | #d15402 | #ee7a06 |
 | `--vds-color-chart-4` magenta | #ad057e | #ce2b84 |
 | `--vds-color-chart-5` sky | #0c8fcb | #12aedb |
 | `--vds-color-chart-6` amber | #bc850a | #a57809 |
-| `--vds-color-chart-7` violet | #9d6efe | #9d52e0 |
+| `--vds-color-chart-7` deep teal, ice in dark | #003b3e | #85e3e8 |
 | `--vds-color-chart-8` green | #1d8601 | #47ad06 |
 
 Measured for red and green color blindness, neighbors differ by at least 13 (OKLab x100, 8 is the usual target), and every color has 3:1 contrast on the surface. Changing one value means measuring all eight again. `--vds-color-chart-scale-0` to `-5` is the one-hue scale of heatmaps.
