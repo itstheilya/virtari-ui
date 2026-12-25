@@ -24,6 +24,7 @@ import {
   SelectContent,
   SelectItem,
 } from "@virtari-packages/react-select";
+import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@virtari-packages/react-table";
 import { Section, Row } from "../components";
 
 const SIZES: AlertDialogSize[] = ["sm", "md", "lg", "xl", "full"];
@@ -347,69 +348,49 @@ function DifferencesSection() {
       title="Dialog vs AlertDialog"
       description="They share visuals but differ in semantics and available props. Pick based on the interaction model you need."
     >
-      <div className="docs-prose">
-        <table
-          style={{
-            inlineSize: "100%",
-            borderCollapse: "collapse",
-            fontSize: "var(--vds-text-sm)",
-          }}
-        >
-          <thead>
-            <tr style={{ textAlign: "start" }}>
-              <th style={th}>Concern</th>
-              <th style={th}>Dialog</th>
-              <th style={th}>AlertDialog</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr>
-              <td style={td}>Role</td>
-              <td style={td}><VirtariInlineCode>dialog</VirtariInlineCode></td>
-              <td style={td}><VirtariInlineCode>alertdialog</VirtariInlineCode></td>
-            </tr>
-            <tr>
-              <td style={td}>Escape closes</td>
-              <td style={td}>Yes (opt-out)</td>
-              <td style={td}>No</td>
-            </tr>
-            <tr>
-              <td style={td}>Outside click closes</td>
-              <td style={td}>Yes (opt-out)</td>
-              <td style={td}>No</td>
-            </tr>
-            <tr>
-              <td style={td}>Built-in X button</td>
-              <td style={td}><VirtariInlineCode>showCloseButton</VirtariInlineCode></td>
-              <td style={td}>— (resolve via Action/Cancel)</td>
-            </tr>
-            <tr>
-              <td style={td}>Default intent</td>
-              <td style={td}><VirtariInlineCode>&ldquo;default&rdquo;</VirtariInlineCode></td>
-              <td style={td}><VirtariInlineCode>&ldquo;destructive&rdquo;</VirtariInlineCode></td>
-            </tr>
-            <tr>
-              <td style={td}>Size / animation / backdrop / responsive</td>
-              <td style={td} colSpan={2}>Shared — identical API</td>
-            </tr>
-          </tbody>
-        </table>
-      </div>
+      <Table size="sm" headerCase="sentence">
+          <TableHeader>
+            <TableRow>
+              <TableHead>Concern</TableHead>
+              <TableHead>Dialog</TableHead>
+              <TableHead>AlertDialog</TableHead>
+            </TableRow>
+          </TableHeader>
+          <TableBody>
+            <TableRow>
+              <TableCell>Role</TableCell>
+              <TableCell><VirtariInlineCode>dialog</VirtariInlineCode></TableCell>
+              <TableCell><VirtariInlineCode>alertdialog</VirtariInlineCode></TableCell>
+            </TableRow>
+            <TableRow>
+              <TableCell>Escape closes</TableCell>
+              <TableCell>Yes (opt-out)</TableCell>
+              <TableCell>No</TableCell>
+            </TableRow>
+            <TableRow>
+              <TableCell>Outside click closes</TableCell>
+              <TableCell>Yes (opt-out)</TableCell>
+              <TableCell>No</TableCell>
+            </TableRow>
+            <TableRow>
+              <TableCell>Built-in X button</TableCell>
+              <TableCell><VirtariInlineCode>showCloseButton</VirtariInlineCode></TableCell>
+              <TableCell>— (resolve via Action/Cancel)</TableCell>
+            </TableRow>
+            <TableRow>
+              <TableCell>Default intent</TableCell>
+              <TableCell><VirtariInlineCode>&ldquo;default&rdquo;</VirtariInlineCode></TableCell>
+              <TableCell><VirtariInlineCode>&ldquo;destructive&rdquo;</VirtariInlineCode></TableCell>
+            </TableRow>
+            <TableRow>
+              <TableCell>Size / animation / backdrop / responsive</TableCell>
+              <TableCell colSpan={2}>Shared — identical API</TableCell>
+            </TableRow>
+          </TableBody>
+      </Table>
     </Section>
   );
 }
-
-const th: React.CSSProperties = {
-  padding: "var(--vds-space-2) var(--vds-space-3)",
-  borderBlockEnd: "1px solid var(--vds-color-border)",
-  fontWeight: "var(--vds-font-weight-semibold)",
-};
-
-const td: React.CSSProperties = {
-  padding: "var(--vds-space-2) var(--vds-space-3)",
-  borderBlockEnd: "1px solid var(--vds-color-border-muted)",
-  verticalAlign: "top",
-};
 
 /* ──────────────────────────── Usage ──────────────────────────── */
 

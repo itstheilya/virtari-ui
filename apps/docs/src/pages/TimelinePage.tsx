@@ -43,6 +43,7 @@ import {
 } from "@virtari-packages/react-timeline";
 import "@virtari-packages/react-timeline/styles";
 import "@virtari-packages/react-timeline/tokens";
+import { Button } from "@virtari-packages/react-button";
 import { Section } from "../components";
 
 type IconComponent = ComponentType<{
@@ -79,9 +80,9 @@ function Panel({
 
 function IconButton({ label, icon: Icon }: { label: string; icon: IconComponent }) {
   return (
-    <button type="button" aria-label={label} title={label} style={iconButtonStyle}>
+    <Button variant="outline" color="contrast" iconOnly aria-label={label} title={label}>
       <Icon size={16} stroke={2} aria-hidden />
-    </button>
+    </Button>
   );
 }
 
@@ -403,7 +404,7 @@ function AssetActivityTimeline() {
     <div style={activityShellStyle}>
       <div style={activityHeaderStyle}>
         <h3 style={activityTitleStyle}>Activity Timeline</h3>
-        <button type="button" style={plainButtonStyle}>Show all</button>
+        <Button variant="ghost" color="contrast" size="sm">Show all</Button>
       </div>
 
       <p style={groupLabelStyle}>THIS WEEK</p>
@@ -680,19 +681,6 @@ const panelBodyStyle: CSSProperties = {
   padding: "var(--vds-space-4) var(--vds-space-5)",
 };
 
-const iconButtonStyle: CSSProperties = {
-  display: "inline-flex",
-  alignItems: "center",
-  justifyContent: "center",
-  inlineSize: "2.25rem",
-  blockSize: "2.25rem",
-  border: "1px solid var(--vds-color-border-muted)",
-  borderRadius: "var(--vds-radius-element)",
-  background: "var(--vds-color-surface)",
-  color: "var(--vds-color-text-muted)",
-  cursor: "pointer",
-};
-
 const selectedVersionStyle: CSSProperties = {
   background: "var(--vds-color-primary-bg-subtle)",
   borderColor: "var(--vds-color-border-primary)",
@@ -764,15 +752,6 @@ const activityTitleStyle: CSSProperties = {
   margin: 0,
   fontSize: "var(--vds-text-lg)",
   fontWeight: "var(--vds-font-weight-semibold)",
-};
-
-const plainButtonStyle: CSSProperties = {
-  border: 0,
-  background: "transparent",
-  color: "var(--vds-color-text-muted)",
-  cursor: "pointer",
-  font: "inherit",
-  fontSize: "var(--vds-text-sm)",
 };
 
 const groupLabelStyle: CSSProperties = {

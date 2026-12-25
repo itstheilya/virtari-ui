@@ -2,6 +2,8 @@ import { cn } from "../../lib/utils/cn";
 import { useComposedRefs } from "../../lib/utils/useComposedRefs";
 import { useFormReset } from "../../lib/utils/useFormReset";
 import { useTravelingHighlight } from "../../lib/utils/useTravelingHighlight";
+import { IconCheck, IconChevronDown, IconSearch, IconX } from "../icons";
+import { Spinner } from "../spinner";
 import * as PopoverPrimitive from "../../lib/primitives/popover";
 import {
   Chip,
@@ -338,49 +340,14 @@ export const ComboboxTrigger = forwardRef<HTMLDivElement, ComboboxTriggerProps>(
                 triggerRef.current?.focus();
               }}
             >
-              <svg viewBox="0 0 12 12" fill="none" aria-hidden="true">
-                <path
-                  d="M9 3L3 9M3 3L9 9"
-                  stroke="currentColor"
-                  strokeWidth="1.5"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                />
-              </svg>
+              <IconX stroke={2.5} aria-hidden focusable={false} />
             </button>
           ) : null}
           {loading ? (
-            <span className="vds-combobox-spinner" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none">
-                <circle
-                  cx="12"
-                  cy="12"
-                  r="9"
-                  stroke="currentColor"
-                  strokeWidth="2.5"
-                  strokeLinecap="round"
-                  strokeDasharray="40 60"
-                  opacity="0.9"
-                />
-              </svg>
-            </span>
+            <Spinner className="vds-combobox-spinner" size="xs" color="current" aria-hidden />
           ) : (
             <span className="vds-combobox-icon" aria-hidden="true">
-              <svg
-                width="12"
-                height="12"
-                viewBox="0 0 12 12"
-                fill="none"
-                xmlns="http://www.w3.org/2000/svg"
-              >
-                <path
-                  d="M3 4.5L6 7.5L9 4.5"
-                  stroke="currentColor"
-                  strokeWidth="1.5"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                />
-              </svg>
+              <IconChevronDown size={14} stroke={2} focusable={false} />
             </span>
           )}
         </div>
@@ -516,15 +483,7 @@ export const ComboboxInput = forwardRef<HTMLInputElement, ComboboxInputProps>(fu
   return (
     <div className="vds-combobox-input-wrap">
       <span className="vds-combobox-input-icon" aria-hidden="true">
-        <svg viewBox="0 0 16 16" fill="none">
-          <circle cx="7" cy="7" r="5" stroke="currentColor" strokeWidth="1.5" />
-          <path
-            d="M14 14L11 11"
-            stroke="currentColor"
-            strokeWidth="1.5"
-            strokeLinecap="round"
-          />
-        </svg>
+        <IconSearch stroke={2} focusable={false} />
       </span>
       <input
         ref={setRef}
@@ -807,21 +766,7 @@ export const ComboboxItem = forwardRef<HTMLDivElement, ComboboxItemProps>(functi
       <span className="vds-combobox-item-label">{children}</span>
       {selected ? (
         <span className="vds-combobox-item-indicator" aria-hidden="true">
-          <svg
-            width="12"
-            height="12"
-            viewBox="0 0 12 12"
-            fill="none"
-            xmlns="http://www.w3.org/2000/svg"
-          >
-            <path
-              d="M10 3L4.5 8.5L2 6"
-              stroke="currentColor"
-              strokeWidth="1.5"
-              strokeLinecap="round"
-              strokeLinejoin="round"
-            />
-          </svg>
+          <IconCheck size={14} stroke={2} focusable={false} />
         </span>
       ) : null}
     </div>
@@ -908,20 +853,7 @@ export const ComboboxLoading = forwardRef<HTMLDivElement, ComboboxLoadingProps>(
       className={cn("vds-combobox-loading", className)}
       {...props}
     >
-      <span className="vds-combobox-loading-spinner" aria-hidden="true">
-        <svg viewBox="0 0 24 24" fill="none">
-          <circle
-            cx="12"
-            cy="12"
-            r="9"
-            stroke="currentColor"
-            strokeWidth="2.5"
-            strokeLinecap="round"
-            strokeDasharray="40 60"
-            opacity="0.9"
-          />
-        </svg>
-      </span>
+      <Spinner className="vds-combobox-loading-spinner" size="xs" color="current" aria-hidden />
       <span>{children ?? "Loading…"}</span>
     </div>
   );

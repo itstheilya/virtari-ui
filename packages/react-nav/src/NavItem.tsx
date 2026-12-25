@@ -1,4 +1,5 @@
 import { Slot } from "@virtari-packages/primitives/slot";
+import { Kbd } from "@virtari-packages/react-kbd";
 import { cn } from "@virtari-packages/utils";
 import {
   useCallback,
@@ -74,7 +75,7 @@ export interface NavKbdProps extends HTMLAttributes<HTMLElement> {
 
 export function NavKbd({ className, ref, ...rest }: NavKbdProps) {
   return (
-    <kbd ref={ref} dir="ltr" className={cn("vds-nav__kbd", className)} {...rest} />
+    <Kbd ref={ref} dir="ltr" className={cn("vds-nav__kbd", className)} {...rest} />
   );
 }
 

@@ -10,21 +10,21 @@ All documentation sections importing this package (some demonstrate another pack
 - `ai-integration/4` — {text("Connect a local MCP server", "اتصال سرور محلی MCP")}; source `apps/docs/src/pages/AiIntegrationPage.tsx` lines 38–44.
 - `ai-integration/5` — {text("Agent reading workflow", "روش مطالعه برای ایجنت")}; source `apps/docs/src/pages/AiIntegrationPage.tsx` lines 45–53.
 - `ai-integration/6` — {text("Keep knowledge current", "به‌روز نگه‌داشتن دانش")}; source `apps/docs/src/pages/AiIntegrationPage.tsx` lines 54–57.
-- `badge/1` — Live playground; source `apps/docs/src/pages/BadgePage.tsx` lines 232–324.
-- `badge/2` — Variants; source `apps/docs/src/pages/BadgePage.tsx` lines 330–350.
-- `badge/3` — Colors; source `apps/docs/src/pages/BadgePage.tsx` lines 356–378.
-- `badge/4` — Color × Variant matrix; source `apps/docs/src/pages/BadgePage.tsx` lines 384–422.
-- `badge/5` — Sizes; source `apps/docs/src/pages/BadgePage.tsx` lines 428–485.
-- `badge/6` — Shape; source `apps/docs/src/pages/BadgePage.tsx` lines 491–505.
-- `badge/7` — Status dot; source `apps/docs/src/pages/BadgePage.tsx` lines 511–537.
-- `badge/8` — Icons — leading and trailing; source `apps/docs/src/pages/BadgePage.tsx` lines 543–563.
-- `badge/9` — Removable chips; source `apps/docs/src/pages/BadgePage.tsx` lines 573–601.
-- `badge/10` — Interactive; source `apps/docs/src/pages/BadgePage.tsx` lines 607–622.
-- `badge/11` — Polymorphic via asChild; source `apps/docs/src/pages/BadgePage.tsx` lines 628–652.
-- `badge/12` — Long labels and RTL; source `apps/docs/src/pages/BadgePage.tsx` lines 657–662.
-- `badge/13` — Composition patterns; source `apps/docs/src/pages/BadgePage.tsx` lines 667–700.
-- `badge/14` — API reference; source `apps/docs/src/pages/BadgePage.tsx` lines 706–726.
-- `badge/15` — Accessibility; source `apps/docs/src/pages/BadgePage.tsx` lines 732–761.
+- `badge/1` — Live playground; source `apps/docs/src/pages/BadgePage.tsx` lines 217–309.
+- `badge/2` — Variants; source `apps/docs/src/pages/BadgePage.tsx` lines 315–335.
+- `badge/3` — Colors; source `apps/docs/src/pages/BadgePage.tsx` lines 341–363.
+- `badge/4` — Color × Variant matrix; source `apps/docs/src/pages/BadgePage.tsx` lines 369–393.
+- `badge/5` — Sizes; source `apps/docs/src/pages/BadgePage.tsx` lines 399–442.
+- `badge/6` — Shape; source `apps/docs/src/pages/BadgePage.tsx` lines 448–462.
+- `badge/7` — Status dot; source `apps/docs/src/pages/BadgePage.tsx` lines 468–494.
+- `badge/8` — Icons — leading and trailing; source `apps/docs/src/pages/BadgePage.tsx` lines 500–520.
+- `badge/9` — Removable chips; source `apps/docs/src/pages/BadgePage.tsx` lines 530–558.
+- `badge/10` — Interactive; source `apps/docs/src/pages/BadgePage.tsx` lines 564–579.
+- `badge/11` — Polymorphic via asChild; source `apps/docs/src/pages/BadgePage.tsx` lines 585–609.
+- `badge/12` — Long labels and RTL; source `apps/docs/src/pages/BadgePage.tsx` lines 614–619.
+- `badge/13` — Composition patterns; source `apps/docs/src/pages/BadgePage.tsx` lines 624–657.
+- `badge/14` — API reference; source `apps/docs/src/pages/BadgePage.tsx` lines 663–683.
+- `badge/15` — Accessibility; source `apps/docs/src/pages/BadgePage.tsx` lines 689–718.
 - `branding/1` — Virtari Design System; source `apps/docs/src/pages/BrandingPage.tsx` lines 23–37.
 - `branding/2` — {label("One identity, every surface", "یک هویت روی همهٔ سطوح")}; source `apps/docs/src/pages/BrandingPage.tsx` lines 38–52.
 - `branding/3` — {label("Loading with continuity", "لودینگ با هویت مشترک")}; source `apps/docs/src/pages/BrandingPage.tsx` lines 53–60.

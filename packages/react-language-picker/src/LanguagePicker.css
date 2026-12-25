@@ -1,3 +1,4 @@
+@import "../../react-input/src/Input.css";
 @import "./LanguagePicker.tokens.css";
 
 @layer design-system.components {
@@ -248,27 +249,8 @@
     gap: var(--vds-space-2, 0.5rem);
   }
 
-  .vds-language-picker-drawer-search {
+  .vds-language-picker-drawer-search.vds-input-field {
     margin-block-start: var(--vds-space-2, 0.5rem);
-    border: 1px solid var(--vds-color-border-muted, #e5e7eb);
-    border-radius: var(--vds-radius-input, var(--vds-radius-element, 0.5rem));
-    background-color: color-mix(in oklch, var(--vds-color-surface, #fff) var(--vds-control-fill, 100%), transparent);
-    padding-inline: var(--vds-space-3, 0.75rem);
-    padding-block: var(--vds-space-2, 0.5rem);
-    transition: box-shadow calc(var(--vds-duration-fast, 100ms) * 1.2) ease-out;
-    @media (prefers-reduced-motion: reduce) {
-      transition-duration: 0s;
-    }
-  }
-  .vds-language-picker-drawer-search:focus-within {
-    border-color: var(--vds-field-focus-border, var(--vds-color-text-muted));
-    outline: none;
-    box-shadow: var(--vds-field-focus-shadow, 0 0 transparent);
-    @media (forced-colors: active) {
-      outline: 2px solid Highlight;
-      outline-offset: 2px;
-      box-shadow: none;
-    }
   }
 
   /* Body is just a container — list is a flex column that grows into it. */

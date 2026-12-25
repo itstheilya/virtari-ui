@@ -2,6 +2,7 @@ import { cn } from "../../lib/utils/cn";
 import { useComposedRefs } from "../../lib/utils/useComposedRefs";
 import { useDirection } from "../../lib/utils/useDirection";
 import { useTravelingHighlight } from "../../lib/utils/useTravelingHighlight";
+import { IconChevronRight } from "../icons";
 import { useLayoutEffect, useState, type ComponentRef, type Ref } from "react";
 import * as DropdownMenuPrimitive from "../../lib/primitives/dropdown-menu";
 import { DirectionProvider } from "../../lib/primitives/direction";
@@ -97,22 +98,7 @@ export function DropdownMenuSubTrigger({
       {...props}
     >
       {children}
-      <svg
-        className="vds-dropdown-menu-sub-chevron"
-        width="12"
-        height="12"
-        viewBox="0 0 12 12"
-        fill="none"
-        aria-hidden="true"
-      >
-        <path
-          d="M4.5 3L7.5 6L4.5 9"
-          stroke="currentColor"
-          strokeWidth="1.5"
-          strokeLinecap="round"
-          strokeLinejoin="round"
-        />
-      </svg>
+      <IconChevronRight className="vds-dropdown-menu-sub-chevron" size={14} stroke={2} aria-hidden focusable={false} />
     </DropdownMenuPrimitive.SubTrigger>
   );
 }

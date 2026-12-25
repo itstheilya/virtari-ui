@@ -3,7 +3,8 @@ import { Image, TextInput, View } from "react-native";
 import IconAdjustmentsHorizontal from "@tabler/icons-react-native/IconAdjustmentsHorizontal";
 import { BaseText, useTheme } from "../../lib/core";
 import { Icon } from "../icons";
-import { Pressable, fieldFrameStyle } from "../../lib/primitives";
+import { Input } from "../input";
+import { Pressable } from "../../lib/primitives";
 import { EDITOR, smallText } from "./Editor.tokens";
 import type { RowShared } from "./row-types";
 import { safeImageSource } from "../../lib/editor-document";
@@ -82,13 +83,12 @@ export function ImageBlock({ block, shared }: { block: EditorBlock; shared: RowS
               );
             })}
           </View>
-          <TextInput
+          <Input
+            size="sm"
             value={block.text}
             onChangeText={(text) => on.patch(block.id, { text })}
             placeholder={labels.image.alt}
-            placeholderTextColor={theme.color.textPlaceholder}
             accessibilityLabel={labels.image.alt}
-            style={[fieldFrameStyle(theme, { radius: theme.radius.input }), theme.type("sm"), { color: theme.color.text, minHeight: theme.size.sm, paddingHorizontal: theme.space[3], paddingVertical: theme.space[2], includeFontPadding: false }]}
           />
         </View>
       ) : null}

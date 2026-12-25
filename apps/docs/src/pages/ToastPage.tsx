@@ -1,3 +1,4 @@
+import { Kbd } from "@virtari-packages/react-kbd";
 import { CodeBlock as VirtariCodeBlock, InlineCode as VirtariInlineCode } from "@virtari-packages/react-code";
 import { useMemo, useState } from "react";
 import {
@@ -1104,9 +1105,9 @@ function AccessibilitySection() {
           the <VirtariInlineCode>type</VirtariInlineCode> prop). The announcer dedupes rapid-fire updates.
         </li>
         <li>
-          <strong>Keyboard</strong> — press <kbd>F8</kbd> to move focus into the
-          viewport, then <kbd>Tab</kbd> through close buttons and actions.
-          <kbd>Esc</kbd> dismisses the newest toast.
+          <strong>Keyboard</strong> — press <Kbd>F8</Kbd> to move focus into the
+          viewport, then <Kbd>Tab</Kbd> through close buttons and actions.
+          <Kbd>Esc</Kbd> dismisses the newest toast.
         </li>
         <li>
           <strong>Pause on hover & focus</strong> — timers pause while the

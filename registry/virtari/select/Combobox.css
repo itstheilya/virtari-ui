@@ -1,3 +1,4 @@
+@import "../spinner/Spinner.css";
 @import "./Combobox.tokens.css";
 
 @layer design-system.components {
@@ -192,22 +193,8 @@
   }
 
   .vds-combobox-spinner {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    inline-size: 0.875rem;
-    block-size: 0.875rem;
     color: var(--combobox-trigger-icon-color);
     opacity: var(--combobox-trigger-icon-opacity);
-    flex: none;
-  }
-  .vds-combobox-spinner > svg {
-    inline-size: 100%;
-    block-size: 100%;
-    animation: vds-combobox-spin 0.7s linear infinite;
-  }
-  @keyframes vds-combobox-spin {
-    to { transform: rotate(360deg); }
   }
 
   /* ── Content (popover) ── */
@@ -453,21 +440,6 @@
     user-select: none;
   }
 
-  .vds-combobox-loading-spinner {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    inline-size: 0.875rem;
-    block-size: 0.875rem;
-    color: currentColor;
-    flex: none;
-  }
-  .vds-combobox-loading-spinner > svg {
-    inline-size: 100%;
-    block-size: 100%;
-    animation: vds-combobox-spin 0.7s linear infinite;
-  }
-
   /* ── Separator ── */
   .vds-combobox-separator {
     block-size: 1px;
@@ -477,7 +449,6 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .vds-combobox-spinner > svg, .vds-combobox-loading-spinner > svg { animation: none !important; }
   .vds-combobox-trigger:active { scale: 1 !important; }
   .vds-combobox-content { scale: 1 !important; }
 }

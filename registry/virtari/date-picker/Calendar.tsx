@@ -36,6 +36,7 @@ import {
 } from "@internationalized/date";
 import { createCalendar, resolveLocale, type CalendarSystem, type DateValue } from "./date-utils";
 import type { DatePickerAppearance, DatePickerSize } from "./context";
+import { Button } from "../button";
 import { IconChevronLeft, IconChevronRight } from "../icons";
 import { toButtonProps } from "./aria-button";
 import { LocaleScope } from "./locale-scope";
@@ -424,40 +425,52 @@ function CalendarFrame({
       data-view={view}
     >
       <div className="vds-calendar-header">
-        <button
+        <Button
           {...previousButtonProps}
           type="button"
-          className="vds-calendar-nav"
+          variant="ghost"
+          color="contrast"
+          size="xs"
+          iconOnly
           aria-label={view === "days" ? previousButtonProps["aria-label"] ?? "Previous month" : "Previous"}
           onClick={handlePrevious}
         >
           {direction === "rtl" ? <ChevronRight /> : <ChevronLeft />}
-        </button>
+        </Button>
         <div className="vds-calendar-heading" aria-live="polite">
-          <button
+          <Button
             type="button"
+            variant="ghost"
+            color="contrast"
+            size="sm"
             className="vds-calendar-heading-button"
             onClick={() => setView((current) => current === "months" ? "days" : "months")}
           >
             <SlotCounter value={monthLabel} backward={paging.turn === "previous"} />
-          </button>
-          <button
+          </Button>
+          <Button
             type="button"
+            variant="ghost"
+            color="contrast"
+            size="sm"
             className="vds-calendar-heading-button"
             onClick={() => setView((current) => current === "years" ? "days" : "years")}
           >
             <SlotCounter value={yearFormatter.format(focusedDate.year)} order={focusedDate.year} />
-          </button>
+          </Button>
         </div>
-        <button
+        <Button
           {...followingButtonProps}
           type="button"
-          className="vds-calendar-nav"
+          variant="ghost"
+          color="contrast"
+          size="xs"
+          iconOnly
           aria-label={view === "days" ? followingButtonProps["aria-label"] ?? "Next month" : "Next"}
           onClick={handleNext}
         >
           {direction === "rtl" ? <ChevronLeft /> : <ChevronRight />}
-        </button>
+        </Button>
       </div>
 
       {view === "days" ? (
@@ -508,20 +521,20 @@ function CalendarFrame({
           </div>
           {hideInternalActions ? null : (
             <div className="vds-calendar-year-actions">
-              <button
+              <Button
                 type="button"
-                className="vds-calendar-year-action vds-calendar-year-action--secondary"
+                variant="soft"
+                color="contrast"
                 onClick={cancelDraft}
               >
                 Cancel
-              </button>
-              <button
+              </Button>
+              <Button
                 type="button"
-                className="vds-calendar-year-action vds-calendar-year-action--primary"
                 onClick={applyMonthDraft}
               >
                 Change Month
-              </button>
+              </Button>
             </div>
           )}
         </div>
@@ -542,20 +555,20 @@ function CalendarFrame({
           </div>
           {hideInternalActions ? null : (
             <div className="vds-calendar-year-actions">
-              <button
+              <Button
                 type="button"
-                className="vds-calendar-year-action vds-calendar-year-action--secondary"
+                variant="soft"
+                color="contrast"
                 onClick={cancelDraft}
               >
                 Cancel
-              </button>
-              <button
+              </Button>
+              <Button
                 type="button"
-                className="vds-calendar-year-action vds-calendar-year-action--primary"
                 onClick={applyYearDraft}
               >
                 Change Year
-              </button>
+              </Button>
             </div>
           )}
         </div>

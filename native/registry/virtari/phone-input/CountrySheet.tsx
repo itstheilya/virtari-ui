@@ -1,12 +1,12 @@
 import { useCallback, useMemo, useState } from "react";
-import { FlatList, Keyboard, Platform, StyleSheet, TextInput, View, type TextStyle } from "react-native";
+import { FlatList, Keyboard, StyleSheet, View } from "react-native";
 import IconCheck from "@tabler/icons-react-native/IconCheck";
 import IconSearch from "@tabler/icons-react-native/IconSearch";
-import IconX from "@tabler/icons-react-native/IconX";
-import { BaseText, useDirection, useTheme } from "../../lib/core";
+import { BaseText, useTheme } from "../../lib/core";
 import { Flag } from "../flag";
 import { Icon } from "../icons";
-import { FieldFrame, Pressable } from "../../lib/primitives";
+import { InputField, InputIcon } from "../input";
+import { Pressable } from "../../lib/primitives";
 import { Sheet, useSheetScroll } from "../sheet";
 import { useEvent, type ViewRef } from "../../lib/utils";
 import { searchCountries, type CountryCode, type CountryEntry, type PhoneLocale } from "./countries";
@@ -47,10 +47,8 @@ export function CountrySheet({ open, onClose, country, onSelect, items, pinned, 
 /* Its own component, so a search starts empty each time the sheet opens and is kept while the window turns. */
 function CountryList({ country, onSelect, items, pinned, locale, labels }: Pick<CountrySheetProps, "country" | "onSelect" | "items" | "pinned" | "locale" | "labels">) {
   const theme = useTheme();
-  const rtl = useDirection() === "rtl";
   const scroll = useSheetScroll();
   const [query, setQuery] = useState("");
-  const [searching, setSearching] = useState(false);
   const found = useMemo(() => searchCountries(items, normalizeDigits(query)), [items, query]);
   const divider = query ? 0 : pinned;
   const choose = useEvent(onSelect);
@@ -58,41 +56,30 @@ function CountryList({ country, onSelect, items, pinned, locale, labels }: Pick<
   const renderItem = useCallback(({ item, index }: { item: CountryEntry; index: number }) => (
     <CountryRow entry={item} name={item.names[locale]} selected={item.code === country} divided={divider > 0 && index === divider} onSelect={choose} />
   ), [locale, country, divider, choose]);
-  const { lineHeight: _, ...font } = theme.type("base");
   const edge = theme.space[4];
 
   return (
     <>
       <View style={{ paddingHorizontal: edge, paddingBottom: theme.space[3] }}>
-        <FieldFrame focused={searching}>
-          <Icon icon={IconSearch} size="sm" color="muted" />
-          <TextInput
-            accessibilityLabel={labels.search}
-            role="searchbox"
-            placeholder={labels.search}
-            placeholderTextColor={theme.color.textPlaceholder}
-            selectionColor={theme.color.ring}
-            keyboardAppearance={theme.isDark ? "dark" : "light"}
-            autoCorrect={false}
-            autoComplete="off"
-            autoCapitalize="none"
-            returnKeyType="search"
-            enterKeyHint="search"
-            inputMode="search"
-            clearButtonMode="never"
-            value={query}
-            onChangeText={setQuery}
-            onSubmitEditing={() => { if (query && found[0]) choose(found[0].code); }}
-            onFocus={() => setSearching(true)}
-            onBlur={() => setSearching(false)}
-            style={[font, styles.input, webInput, { color: theme.color.text, textAlign: rtl ? "right" : "left" }]}
-          />
-          {query ? (
-            <Pressable accessibilityRole="button" accessibilityLabel={labels.clearSearch} onPress={() => setQuery("")} scale="icon" radius={theme.radius.full}>
-              <Icon icon={IconX} size="sm" color="muted" />
-            </Pressable>
-          ) : null}
-        </FieldFrame>
+        <InputField
+          accessibilityLabel={labels.search}
+          role="searchbox"
+          placeholder={labels.search}
+          keyboardAppearance={theme.isDark ? "dark" : "light"}
+          autoCorrect={false}
+          autoComplete="off"
+          autoCapitalize="none"
+          returnKeyType="search"
+          enterKeyHint="search"
+          inputMode="search"
+          clearButtonMode="never"
+          value={query}
+          onChangeText={setQuery}
+          onSubmitEditing={() => { if (query && found[0]) choose(found[0].code); }}
+          leftSection={<InputIcon><Icon icon={IconSearch} /></InputIcon>}
+          clearable
+          clearLabel={labels.clearSearch}
+        />
       </View>
       <FlatList
         {...scroll}
@@ -136,10 +123,8 @@ function CountryRow({ entry, name, selected, divided, onSelect }: { entry: Count
   );
 }
 
-const webInput = (Platform.OS === "web" ? { outlineStyle: "none" } : null) as unknown as TextStyle | null;
 const styles = StyleSheet.create({
   fill: { flex: 1 },
-  input: { flex: 1, minWidth: 0, alignSelf: "stretch", paddingVertical: 0 },
   row: { flexDirection: "row", alignItems: "center" },
   check: { width: 18 },
   empty: { textAlign: "center" },

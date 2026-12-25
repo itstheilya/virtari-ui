@@ -1,32 +1,33 @@
 import { useState } from "react";
-import { TextInput, View } from "react-native";
+import { View } from "react-native";
 import IconCheck from "@tabler/icons-react-native/IconCheck";
 import IconX from "@tabler/icons-react-native/IconX";
+import { Button } from "@virtari-packages/native-button";
 import { useTheme } from "@virtari-packages/native-core";
 import { Icon } from "@virtari-packages/native-icons";
-import { Pressable, fieldFrameStyle } from "@virtari-packages/native-primitives";
+import { Input } from "@virtari-packages/native-input";
 import type { EditorLabels } from "./labels";
 
 /** The row that replaces the tools while a note on the selection is written. */
 export function CommentEntry({ labels, onDone }: { labels: EditorLabels["comment"]; onDone: (body: string | null) => void }) {
   const theme = useTheme();
   const [body, setBody] = useState("");
-  const button = { width: theme.size.sm, height: theme.size.sm, alignItems: "center", justifyContent: "center" } as const;
   return (
     <View style={{ flex: 1, flexDirection: "row", alignItems: "center", gap: theme.space[1] }}>
-      <TextInput
-        autoFocus
-        value={body}
-        onChangeText={setBody}
-        placeholder={labels.body}
-        placeholderTextColor={theme.color.textPlaceholder}
-        accessibilityLabel={labels.body}
-        returnKeyType="done"
-        onSubmitEditing={() => onDone(body)}
-        style={[fieldFrameStyle(theme, { radius: theme.radius.input }), theme.type("sm"), { flex: 1, minHeight: theme.size.sm, color: theme.color.text, paddingHorizontal: theme.space[3], paddingVertical: theme.space[2], includeFontPadding: false }]}
-      />
-      <Pressable accessibilityRole="button" accessibilityLabel={labels.save} disabled={!body.trim()} onPress={() => onDone(body)} scale="icon" radius={theme.radius.action} style={[button, { opacity: body.trim() ? 1 : theme.opacity.disabled }]}><Icon icon={IconCheck} /></Pressable>
-      <Pressable accessibilityRole="button" accessibilityLabel={labels.cancel} onPress={() => onDone(null)} scale="icon" radius={theme.radius.action} style={button}><Icon icon={IconX} /></Pressable>
+      <View style={{ flex: 1 }}>
+        <Input
+          size="sm"
+          autoFocus
+          value={body}
+          onChangeText={setBody}
+          placeholder={labels.body}
+          accessibilityLabel={labels.body}
+          returnKeyType="done"
+          onSubmitEditing={() => onDone(body)}
+        />
+      </View>
+      <Button variant="ghost" color="contrast" size="sm" iconOnly accessibilityLabel={labels.save} disabled={!body.trim()} onPress={() => onDone(body)}><Icon icon={IconCheck} /></Button>
+      <Button variant="ghost" color="contrast" size="sm" iconOnly accessibilityLabel={labels.cancel} onPress={() => onDone(null)}><Icon icon={IconX} /></Button>
     </View>
   );
 }

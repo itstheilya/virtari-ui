@@ -35,6 +35,7 @@ Never: change a component's look by editing it, reach into its classes or DOM fr
 | One of two to five options, all visible | `RadioGroup`; `SegmentedControl` when it switches a view | `Select` for two or three options. |
 | One of many options | `Select`; `Combobox` when it must be searched, hold several values or load options | `RadioGroup` with more than seven items. |
 | One line of text | `Input`; `PasswordInput` for a password | `Textarea` with one row. |
+| An icon, a clear button or a unit inside a field | `InputField` with `leftSection={<InputIcon>…</InputIcon>}` and `clearable`; `InputWrapper` with `InputIcon` without a label; `InputGroup` with `InputAddon` for a unit. They make room for the text in both directions. | An icon placed over an `Input`, padding set by hand to make room for it. |
 | Several lines of plain text | `Textarea` | An editor. |
 | A number with steps or limits | `NumberInput` | `Input` with `type="number"`. |
 | A value on a range, where the exact number matters less | `Slider` | `NumberInput`. |
@@ -97,6 +98,8 @@ Never: change a component's look by editing it, reach into its classes or DOM fr
 | A region that scrolls inside the page | `ScrollArea` | `overflow: auto` on a fixed-height `div`. |
 | Text only for screen readers | `VisuallyHidden` | A hand-written clip rule. |
 
+**Parts count too.** The table also holds for a part inside another component: the search field of a table, the buttons of a calendar, a shortcut in a menu, a chevron. If Virtari has it, use it there as well. Never draw a second one, not even a small one that looks the same. An icon inside a field goes into `leftSection` of `InputField` or into `InputWrapper` with `InputIcon`, which make room for the text; never lay it over an `Input`.
+
 A need that is not in the table is looked up in the full component list before anything is built.
 
 ## Install only what is used
@@ -136,11 +139,14 @@ A need that is not in the table is looked up in the full component list before a
 | VCP018 | a limit in `scripts/weight-budget.json` raised to make `pnpm weight:check` pass, without a written reason | make the change smaller, or ask the person | review |
 | VCP013 | a `virtari-allow` comment, a deleted or loosened test, or a changed rule added to make a check pass | fix the cause, or ask the person | review |
 | VCP019 | a crash, not-found, no-access, offline or maintenance page that does not fill its window or region, does not sit in its middle, or offers no action; a React application with no `ErrorBoundary` around it | `ErrorPage` with one solid action, inside an `ErrorBoundary`; follow "Error pages" in the design rules | review |
+| VCP020 | a part inside a screen or a component, such as a search field, a button, a menu, a badge or a shortcut, that is drawn again while Virtari has it; in the Virtari repository, a raw element that `scripts/component-reuse.json` does not list | the existing component, configured with its props; see "Parts count too" | review |
+| VCP021 | an icon, a clear button or a unit that lies over the text of a field, or room made for it with hand-set padding | `leftSection` and `clearable` of `InputField`, `InputWrapper` with `InputIcon`, or `InputGroup` with `InputAddon` | review |
 
 ## Before reporting
 
 - [ ] The ladder step is named; for a new component the five conditions are written out.
-- [ ] Every component is the one the table names for that need.
+- [ ] Every component is the one the table names for that need, also for the parts inside another component.
+- [ ] In the Virtari repository, `pnpm reuse:check` passes, and every new entry in `scripts/component-reuse.json` is named with its reason.
 - [ ] No file in the Virtari target changed, or the change is allowed and listed.
 - [ ] No selector reaches into a component and no own name starts with `vds-`.
 - [ ] Only the components and the one surface mode the work uses were installed.

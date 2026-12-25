@@ -22,6 +22,7 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@virtari-packages/react-select";
+import { SegmentedControl, SegmentedControlItem } from "@virtari-packages/react-segmented-control";
 import { Section, Row } from "../components";
 
 /* ────────────────────────── Tabler metadata ────────────────────────── */
@@ -149,22 +150,10 @@ export function IconsPage() {
             </Select>
           </ToolbarField>
           <ToolbarField label="Style">
-            <div className="docs-icons-toggle">
-              <button
-                type="button"
-                data-active={style === "outline" || undefined}
-                onClick={() => setStyle("outline")}
-              >
-                Outline
-              </button>
-              <button
-                type="button"
-                data-active={style === "filled" || undefined}
-                onClick={() => setStyle("filled")}
-              >
-                Filled
-              </button>
-            </div>
+            <SegmentedControl size="sm" aria-label="Style" value={style} onValueChange={(value) => setStyle(value as IconStyle)}>
+              <SegmentedControlItem value="outline">Outline</SegmentedControlItem>
+              <SegmentedControlItem value="filled">Filled</SegmentedControlItem>
+            </SegmentedControl>
           </ToolbarField>
           <ToolbarField label="Size">
             <Select value={String(size)} onValueChange={(v) => setSize(Number(v))}>

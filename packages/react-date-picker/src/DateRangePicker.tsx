@@ -1,5 +1,6 @@
 import { forwardRef } from "react";
 import { cn } from "@virtari-packages/utils";
+import { IconCalendar } from "@virtari-packages/react-icons";
 import { useEffect, useRef, useState, type ReactNode, type Ref } from "react";
 import { useDateRangePicker, useDateField } from "@react-aria/datepicker";
 import {
@@ -634,13 +635,7 @@ const DateRangePickerContent = forwardRef<HTMLDivElement, DateRangePickerProps>(
 });
 
 function CalendarIcon() {
-  return (
-    <svg viewBox="0 0 16 16" fill="none" aria-hidden="true" focusable="false">
-      <rect x="2.5" y="3.5" width="11" height="10" rx="1.5" stroke="currentColor" strokeWidth="1.25" />
-      <path d="M2.5 6.5H13.5" stroke="currentColor" strokeWidth="1.25" strokeLinecap="round" />
-      <path d="M5.5 2V5M10.5 2V5" stroke="currentColor" strokeWidth="1.25" strokeLinecap="round" />
-    </svg>
-  );
+  return <IconCalendar stroke={1.75} aria-hidden focusable={false} />;
 }
 
 function toCompleteRange(

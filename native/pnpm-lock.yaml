@@ -577,6 +577,9 @@ importers:
 
   packages/native-editor:
     dependencies:
+      '@virtari-packages/native-button':
+        specifier: workspace:*
+        version: link:../native-button
       '@virtari-packages/native-carousel':
         specifier: workspace:*
         version: link:../native-carousel
@@ -595,6 +598,9 @@ importers:
       '@virtari-packages/native-icons':
         specifier: workspace:*
         version: link:../native-icons
+      '@virtari-packages/native-input':
+        specifier: workspace:*
+        version: link:../native-input
       '@virtari-packages/native-primitives':
         specifier: workspace:*
         version: link:../native-primitives
@@ -615,12 +621,18 @@ importers:
 
   packages/native-editor-toolbar:
     dependencies:
+      '@virtari-packages/native-button':
+        specifier: workspace:*
+        version: link:../native-button
       '@virtari-packages/native-core':
         specifier: workspace:*
         version: link:../native-core
       '@virtari-packages/native-icons':
         specifier: workspace:*
         version: link:../native-icons
+      '@virtari-packages/native-input':
+        specifier: workspace:*
+        version: link:../native-input
       '@virtari-packages/native-primitives':
         specifier: workspace:*
         version: link:../native-primitives
@@ -914,6 +926,9 @@ importers:
       '@virtari-packages/native-icons':
         specifier: workspace:*
         version: link:../native-icons
+      '@virtari-packages/native-input':
+        specifier: workspace:*
+        version: link:../native-input
       '@virtari-packages/native-primitives':
         specifier: workspace:*
         version: link:../native-primitives
@@ -1010,6 +1025,9 @@ importers:
       '@virtari-packages/native-icons':
         specifier: workspace:*
         version: link:../native-icons
+      '@virtari-packages/native-input':
+        specifier: workspace:*
+        version: link:../native-input
       '@virtari-packages/native-primitives':
         specifier: workspace:*
         version: link:../native-primitives

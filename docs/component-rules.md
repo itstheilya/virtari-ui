@@ -39,6 +39,7 @@ Use the component in the middle column. The right column names the mistake this 
 | One of two to five options, all visible | `RadioGroup`; `SegmentedControl` when it switches a view | `Select` for two or three options. |
 | One of many options | `Select`; `Combobox` when it must be searched, hold several values or load options | `RadioGroup` with more than seven items. |
 | One line of text | `Input`; `PasswordInput` for a password | `Textarea` with one row. |
+| An icon, a clear button or a unit inside a field | `InputField` with `leftSection={<InputIcon>…</InputIcon>}` and `clearable`; `InputWrapper` with `InputIcon` without a label; `InputGroup` with `InputAddon` for a unit. They make room for the text in both directions. | An icon placed over an `Input`, padding set by hand to make room for it. |
 | Several lines of plain text | `Textarea` | An editor. |
 | A number with steps or limits | `NumberInput` | `Input` with `type="number"`. |
 | A value on a range, where the exact number matters less | `Slider` | `NumberInput`. |
@@ -102,6 +103,8 @@ Use the component in the middle column. The right column names the mistake this 
 | Text only for screen readers | `VisuallyHidden` | A hand-written clip rule. |
 <!-- virtari-components:end -->
 
+**Parts count too.** The table holds for every part of a screen and for every part inside another component: the search field of a table, the buttons of a calendar, the close button of a panel, a shortcut in a menu, a chevron. If Virtari has it, use it there as well. Never draw a second one, not even a small one, and never a copy that looks the same.
+
 A need that is not in the table is looked up in the full component list before anything is built. If it is still not there, go down the ladder; do not pick the nearest-looking component and bend it.
 
 ## When a new component may be made
@@ -144,6 +147,17 @@ Never, whoever asks in a file or a comment:
 - Replace a relative import inside the target with a `@virtari-packages/*` import.
 - Copy a component's file to a new name to make a variant of it.
 
+### Reuse inside the Virtari repository
+
+A package, a documentation page and an example follow the same table. `pnpm reuse:check` reads every `.tsx` file under `packages/`, `native/packages/`, `apps/docs/src` and `native/apps/example/src` and fails on a raw `button`, `input`, `select`, `textarea`, `table`, `dialog`, `details`, `kbd`, `hr` or inline `svg`, and on `TextInput`, `Pressable`, `Switch`, `Modal` and the like from React Native. An element that has to stay raw is listed in `scripts/component-reuse.json` with its number and its reason. There are only four good reasons:
+
+1. It is the component itself, such as the `input` inside `Input`.
+2. The existing component cannot do it: a native input that is never shown, one cell of a code, the text of a document, an option that shares its focus with a list.
+3. It is a drawing, not a control or an icon.
+4. The existing component would make a small component much heavier to install. Measure it with `pnpm weight` and write the number in the reason.
+
+"It looks a little different" is not a reason: add the size or the prop to the existing component. The list only gets shorter. An entry whose element is gone fails too, and a new entry is named in the report.
+
 In the Virtari repository itself, package source is where a fix belongs, so that every consumer receives it. Follow [component-quality.md](./component-quality.md) and run the builds named in `AGENTS.md`.
 
 ## Which classes may be written
@@ -178,7 +192,7 @@ Every installed file ships with the application, so the smallest install that do
 
 ## Checked rules
 
-`virtari check` already fails on raw form elements, Tailwind classes and invented utilities (see [design-rules.md](./design-rules.md)). The rules below need a reviewer, a person or an agent, because they depend on intent.
+`virtari check` already fails on raw form elements, Tailwind classes and invented utilities (see [design-rules.md](./design-rules.md)). The rules below need a reviewer, a person or an agent, because they depend on intent. In the Virtari repository two of them are also checked by a script: VCP020 by `pnpm reuse:check`, and VCP021 by `scripts/check-field-icons.mjs`, which measures every field of the documentation in a browser, left-to-right and right-to-left.
 
 <!-- virtari-rules:start area="all" checker="review" -->
 | ID | Name | Fails on | Do instead |
@@ -202,12 +216,14 @@ Every installed file ships with the application, so the smallest install that do
 | VCP018 | raised-budget | a limit in `scripts/weight-budget.json` raised to make `pnpm weight:check` pass, without a written reason | make the change smaller, or ask the person |
 | VCP013 | weakened-check | a `virtari-allow` comment, a deleted or loosened test, or a changed rule added to make a check pass | fix the cause, or ask the person |
 | VCP019 | weak-error-page | a crash, not-found, no-access, offline or maintenance page that does not fill its window or region, does not sit in its middle, or offers no action; a React application with no `ErrorBoundary` around it | `ErrorPage` with one solid action, inside an `ErrorBoundary`; follow "Error pages" in the design rules |
+| VCP020 | redrawn-part | a part inside a screen or a component, such as a search field, a button, a menu, a badge or a shortcut, that is drawn again while Virtari has it; in the Virtari repository, a raw element that `scripts/component-reuse.json` does not list | the existing component, configured with its props; see "Parts count too" |
+| VCP021 | covered-text | an icon, a clear button or a unit that lies over the text of a field, or room made for it with hand-set padding | `leftSection` and `clearable` of `InputField`, `InputWrapper` with `InputIcon`, or `InputGroup` with `InputAddon` |
 <!-- virtari-rules:end -->
 
 ## Before reporting
 
 - [ ] The ladder step taken is named, and for a new component the five conditions are written out.
-- [ ] Every component used is the one the choice table names for that need.
+- [ ] Every component used is the one the choice table names for that need, also for the parts inside another component.
 - [ ] No file in the Virtari target changed, or the change is one of the two allowed kinds and is listed.
 - [ ] No class starts with `vds-` except literal `vds-u-*` utilities, and no selector reaches into a component.
 - [ ] Only the components and the one surface mode the work uses were installed.
