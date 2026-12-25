@@ -171,7 +171,7 @@ Repository-generated reference for the current Virtari packages. Read individual
 - [@virtari-packages/native-tag-input](/ai/skills/virtari-native-tag-input/SKILL.md): Text field that turns words into removable tags, with paste, validation and spoken feedback.
 - [@virtari-packages/native-text](/ai/skills/virtari-native-text/SKILL.md): Text and Heading with the Virtari type scale, tones and direction-aware alignment.
 - [@virtari-packages/native-textarea](/ai/skills/virtari-native-textarea/SKILL.md): Multi-line text field that grows with its text between minRows and maxRows.
-- [@virtari-packages/native-theme-switch](/ai/skills/virtari-native-theme-switch/SKILL.md): Eight animated switches between the light and the dark theme, with the same drawings as on the web.
+- [@virtari-packages/native-theme-switch](/ai/skills/virtari-native-theme-switch/SKILL.md): Nine animated switches between the light and the dark theme, with the same drawings as on the web.
 - [@virtari-packages/native-theme-transition](/ai/skills/virtari-native-theme-transition/SKILL.md): Changes the theme of the whole app behind a wave, dripping paint, a ripple, a circle or blinds, or through water that bends the screen, drawn with Skia.
 - [@virtari-packages/native-timeline](/ai/skills/virtari-native-timeline/SKILL.md): Events in order along a line, vertical or horizontal, with status marks, cards, badges and times.
 - [@virtari-packages/native-toast](/ai/skills/virtari-native-toast/SKILL.md): Short messages above the app that can be swiped away, stacked, updated by a promise and answered with an action.

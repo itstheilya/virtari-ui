@@ -45,8 +45,8 @@ test("in a mode with a lens the knob carries one, in both directions, and still 
     const view = await render(<Switch accessibilityLabel="Sounds" />, { ...liquid, dir });
     expect(count("lens")).toBe(1);
     const lens = screen.getByTestId("lens", { includeHiddenElements: true });
-    // Laid out at its lifted size: 1.55 knobs tall, and no wider than 125/137 of the track.
-    expect(StyleSheet.flatten(lens.parent!.props.style)).toMatchObject({ height: 24 * 1.55, width: 48 * (125 / 137) });
+    // Laid out at its lifted size: 1.6 knobs, and no wider than 0.91 of the track.
+    expect(StyleSheet.flatten(lens.parent!.props.style)).toMatchObject({ height: expect.closeTo(24 * 1.6), width: expect.closeTo(58 * 0.91) });
     await fireEvent.press(screen.getByRole("switch"));
     expect(screen.getByRole("switch", { checked: true })).toBeTruthy();
     await view.unmount();

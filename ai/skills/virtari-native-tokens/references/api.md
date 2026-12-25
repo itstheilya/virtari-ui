@@ -313,7 +313,7 @@ export interface SurfaceTable {
 Source: `native/packages/native-tokens/src/surfaces.ts`
 
 ```tsx
-export type GlassPiece = "control" | "card" | "pane" | "notice" | "sheet";
+export type GlassPiece = "control" | "bar" | "card" | "pane" | "notice" | "sheet";
 ```
 
 Source: `native/packages/native-tokens/src/surfaces.ts`
@@ -348,6 +348,8 @@ export interface GlassLensProps {
   lift: { value: number };
   dark: boolean;
   radius: number;
+  /** How large it shows what lies under it, where the lens is ours to draw. Default 1.12. Below 1 it draws it in. */
+  zoom?: number;
   /** Fills the shape it is given, which moves and stretches. */
   style: StyleProp<ViewStyle>;
 }

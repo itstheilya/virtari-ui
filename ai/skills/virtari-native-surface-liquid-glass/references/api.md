@@ -15,8 +15,11 @@ React Native packages ship no stylesheet. Styles are objects built from the them
 
 - `LIQUID_FLOOR` (export) from `@virtari-packages/native-surface-liquid-glass`; source: `native/packages/native-surface-liquid-glass/src/index.ts`.
 - `liquidGlass` (export) from `@virtari-packages/native-surface-liquid-glass`; source: `native/packages/native-surface-liquid-glass/src/index.ts`.
+- `crystalGlass` (export) from `@virtari-packages/native-surface-liquid-glass`; source: `native/packages/native-surface-liquid-glass/src/index.ts`.
+- `CrystalMaterial` (export) from `@virtari-packages/native-surface-liquid-glass`; source: `native/packages/native-surface-liquid-glass/src/index.ts`.
 - `LIQUID_OPTICS` (export) from `@virtari-packages/native-surface-liquid-glass`; source: `native/packages/native-surface-liquid-glass/src/index.ts`.
 - `LiquidMaterial` (export) from `@virtari-packages/native-surface-liquid-glass`; source: `native/packages/native-surface-liquid-glass/src/index.ts`.
+- `crystalRim` (export) from `@virtari-packages/native-surface-liquid-glass`; source: `native/packages/native-surface-liquid-glass/src/index.ts`.
 - `hasSystemGlass` (export) from `@virtari-packages/native-surface-liquid-glass`; source: `native/packages/native-surface-liquid-glass/src/index.ts`.
 - `liquidRim` (export) from `@virtari-packages/native-surface-liquid-glass`; source: `native/packages/native-surface-liquid-glass/src/index.ts`.
 - `LiquidLens` (export) from `@virtari-packages/native-surface-liquid-glass`; source: `native/packages/native-surface-liquid-glass/src/index.ts`.
@@ -39,11 +42,17 @@ Source: `native/packages/native-surface-liquid-glass/src/AndroidGlass.tsx`
 export interface AndroidGlassProps {
   piece: GlassPiece | "lens";
   dark: boolean;
+  /**
+   * What it may cost. Default: live, drawn again whenever what lies behind it changes. `held` is the same glass, which keeps
+   * its picture while things move and takes a new one once they rest. `light` is the tint at its own opacity with a shine
+   * and a lit rim, and never looks at what lies behind it.
+   */
+  finish?: "held" | "light";
   /** Corner radius in points. */
   radius: number;
   /** Physical corners in points: top left, top right, bottom right, bottom left. Wins over `radius`. */
   corners?: readonly [number, number, number, number];
-  /** The surface color. Only its hue is used: each piece carries its own share of it (`ANDROID_GLASS_COVER`). */
+  /** The surface color. Only its hue is used: each piece carries its own share of it (`ANDROID_GLASS_COVER`). `light` uses its opacity too. */
   tint: string;
   /** Translucent color of a state, laid into the glass at its own opacity. */
   dye?: string;
@@ -53,6 +62,8 @@ export interface AndroidGlassProps {
   pressed?: boolean;
   /** Lens only: 0 draws nothing, 1 is the full drop. A Reanimated shared value. */
   lift?: { value: number };
+  /** Lens only: how large it shows what lies under it. Default 1.12. Below 1 it draws it in, with the page around it. */
+  zoom?: number;
   /** Reduced motion: no light under a press. */
   still?: boolean;
   /**
@@ -104,6 +115,12 @@ Source: `native/packages/native-surface-liquid-glass/src/LiquidMaterial.tsx`
 
 ```tsx
 export function liquidRim(dark: boolean);
+```
+
+Source: `native/packages/native-surface-liquid-glass/src/LiquidMaterial.tsx`
+
+```tsx
+export function crystalRim(dark: boolean);
 ```
 
 ## Source files

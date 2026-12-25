@@ -18,11 +18,13 @@ internal class GlassCoordinator private constructor() : ViewTreeObserver.OnPreDr
   var recorded = 0
     private set
 
+  internal fun took() { recorded++ }
+
   override fun onPreDraw(): Boolean {
     for (i in layers.indices) if (layers[i].probe()) due.add(layers[i])
     for (i in due.indices) {
       due[i].record()
-      recorded++
+      took()
     }
     due.clear()
     return true

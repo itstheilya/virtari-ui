@@ -140,7 +140,7 @@ export interface SurfaceProps extends Omit<ViewProps, "role" | "ref"> {
   flat?: boolean;
   /** Lets the system glass react to touch, where it can. */
   interactive?: boolean;
-  /** Which piece of glass it is, in a mode that tells them apart. Default: from `role`, where an overlay is a `pane`. */
+  /** Which piece of glass it is, in a mode that tells them apart. Default: from `role`, where navigation is a `bar` and an overlay a `pane`. */
   piece?: GlassPiece;
   children?: ReactNode;
   ref?: Ref<ViewRef>;
@@ -150,7 +150,7 @@ export interface SurfaceProps extends Omit<ViewProps, "role" | "ref"> {
 Source: `native/packages/native-core/src/surface.tsx`
 
 ```tsx
-export function Surface({ role = "surface", radius = 0, flat = false, interactive, piece = role === "surface" ? "card" : role === "navigation" ? "control" : "pane", style, children, ref, ...props }: SurfaceProps);
+export function Surface({ role = "surface", radius = 0, flat = false, interactive, piece = role === "surface" ? "card" : role === "navigation" ? "bar" : "pane", style, children, ref, ...props }: SurfaceProps);
 ```
 
 Source: `native/packages/native-core/src/surface.tsx`

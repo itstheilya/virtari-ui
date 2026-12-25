@@ -111,10 +111,12 @@ Until every rule above has an automatic check, these hold without exception:
 Tonal is built in. Every other mode is installed on its own, with `npx virtari add surface-<mode>` (or `npx virtari init --surface <mode>`), and exports one object: `bordered`, `elevated`, `glass` or `liquidGlass`. Install only the mode the app ships.
 
 ```tsx
-import { liquidGlass } from "./virtari/surfaces/liquid-glass"; // or @virtari-packages/native-surface-liquid-glass
+import { crystalGlass } from "./virtari/surfaces/liquid-glass"; // or @virtari-packages/native-surface-liquid-glass
 
-<VirtariProvider surfaceStyle={liquidGlass}>
+<VirtariProvider surfaceStyle={crystalGlass}>
 ```
+
+`crystalGlass` is light enough to scroll on a phone: moving selections, bars and overlays are live, and the rest holds still while things move. `liquidGlass`, from the same package, makes every piece live. Choose it only when the person asks for that.
 
 Set `surfaceStyle` once on the provider, never as a string. A glass mode brings its own material. Components and `Surface` draw the mode; application code uses the same roles in every mode and never imports a mode inside a component.
 
@@ -218,7 +220,7 @@ Set `surfaceStyle` once on the provider, never as a string. A glass mode brings 
 - `virtari-native-tag-input`: Text field that turns words into removable tags, with paste, validation and spoken feedback.
 - `virtari-native-text`: Text and Heading with the Virtari type scale, tones and direction-aware alignment.
 - `virtari-native-textarea`: Multi-line text field that grows with its text between minRows and maxRows.
-- `virtari-native-theme-switch`: Eight animated switches between the light and the dark theme, with the same drawings as on the web.
+- `virtari-native-theme-switch`: Nine animated switches between the light and the dark theme, with the same drawings as on the web.
 - `virtari-native-theme-transition`: Changes the theme of the whole app behind a wave, dripping paint, a ripple, a circle or blinds, or through water that bends the screen, drawn with Skia.
 - `virtari-native-timeline`: Events in order along a line, vertical or horizontal, with status marks, cards, badges and times.
 - `virtari-native-toast`: Short messages above the app that can be swiped away, stacked, updated by a promise and answered with an action.

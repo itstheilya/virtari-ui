@@ -29,7 +29,7 @@ export function usePull({ position, width, from, grab, release }: DrawerMotion, 
       if (!touch || !armed.value || dragging.value) return;
       const along = Math.abs(touch.x - start.value.x), across = Math.abs(touch.y - start.value.y);
       if (across > 10 && across > along) GestureStateManager.fail(event.handlerTag);
-      else if (along > 8) GestureStateManager.activate(event.handlerTag);
+      else if (along > 8 && along >= across) GestureStateManager.activate(event.handlerTag);
     },
     onActivate: (event) => {
       "worklet";

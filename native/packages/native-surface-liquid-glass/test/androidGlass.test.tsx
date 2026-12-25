@@ -6,6 +6,8 @@ import { render, screen } from "@virtari-packages/native-test";
 Platform.OS = "android";
 jest.mock("expo", () => ({ ...jest.requireActual("expo"), requireOptionalNativeModule: () => ({ kind: "lens" }), requireNativeView: () => jest.requireActual("react-native").View }));
 // eslint-disable-next-line @typescript-eslint/no-require-imports
+const { CrystalMaterial, LiquidMaterial } = require("../src/LiquidMaterial") as typeof import("../src/LiquidMaterial");
+// eslint-disable-next-line @typescript-eslint/no-require-imports
 const { AndroidGlassView, androidGlass } = require("../src/AndroidGlass") as typeof import("../src/AndroidGlass");
 
 type Node = { type: string; props: Record<string, unknown>; children: Node[] | null };
@@ -32,4 +34,18 @@ test("a lens takes its lift from the shared value as an animated prop: no render
   lift.value = 1;
   await new Promise((done) => setTimeout(done, 50));
   expect(renders).toBe(1);
+});
+
+const layer = { kind: "liquid", dark: false, radius: 20, tint: "rgba(255, 255, 255, 0.56)", style: { position: "absolute", inset: 0 } } as const;
+test.each(["control", "card"] as const)("in crystal glass a %s is the lens over a picture it holds, with its dye and its light", async (piece) => {
+  await render(<CrystalMaterial {...layer} piece={piece} dye="rgba(0, 0, 0, 0.5)" interactive />);
+  expect(host().props).toMatchObject({ finish: "held", piece, interactive: true, tint: processColor(layer.tint), dye: processColor("rgba(0, 0, 0, 0.5)") });
+});
+
+test.each(["bar", "pane", "notice", "sheet"] as const)("a %s is live in both", async (piece) => {
+  for (const Material of [CrystalMaterial, LiquidMaterial]) {
+    await render(<Material {...layer} piece={piece} />);
+    expect(host().props).toMatchObject({ piece: piece === "bar" ? "control" : piece });
+    expect(host().props.finish).toBeUndefined();
+  }
 });

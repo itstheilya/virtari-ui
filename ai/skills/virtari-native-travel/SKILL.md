@@ -23,6 +23,8 @@ React Native package of Virtari Native (snapshot 0.1.0). It has no web twin; the
 - With a lens, a finger that rests 100 ms on another item draws the selection over to it, and can drag on from there. In a row that scrolls (scrolls: true) a finger that moves first is left to the scroll view.
 - GlassDrop is the same drop for a knob of fixed size, driven by the control's own 0 to 1 value. Ask useGlassLens() first, and fade the knob out as the value rises.
 - On a track drawn with ControlGlass, glassPill(theme) is the resting selection: 7.5 % black on light, 34 % on dark, no shadow.
+- A drag is measured from where the finger landed, so a part taken by its edge stays under the finger there, and the item under the middle of the selection counts, not the one under the finger.
+- useAxisGate({ vertical, slop }) decides whether a finger drags a part or scrolls the page, by the direction it went first. Give its onTouchesDown and onTouchesMove to usePanGesture by name, with manualActivation: true. Slider, Switch, the color sliders and the swipe between tabs use it. Do not use activeOffset with a longer failOffset for a control inside a scrolling page: a slanted scroll then drags the control.
 
 ## Known limits and mistakes to avoid
 

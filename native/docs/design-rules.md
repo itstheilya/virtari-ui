@@ -192,14 +192,16 @@ A glass mode brings its own material, so nothing else is passed to the provider.
 
 | Device | `glass` | `liquidGlass` |
 | --- | --- | --- |
-| iOS 26 and later | a blur under a tint at the contrast floor | the system's Liquid Glass under the same tint |
-| Earlier iOS, web | a blur under the tint | a stronger blur under the tint |
-| Android | a nearly opaque tint without blur | a nearly opaque tint without blur |
+| iOS 26 and later | a blur under a tint at the contrast floor | the system's Liquid Glass for bars, overlays and the drop, light glass for the rest |
+| Earlier iOS, web | a blur under the tint | a blur for bars and overlays, light glass for the rest |
+| Android 12 and later | a nearly opaque tint without blur | the same as earlier iOS, with a bending lens for the drop from Android 13 |
+| Earlier Android | a nearly opaque tint without blur | light glass, and a nearly opaque tint without blur for bars and overlays |
 | Reduce Transparency or higher contrast on | solid surfaces with a border | solid surfaces with a border |
 
 - An overlay always carries a shadow. It floats over unknown content, and that is about stacking, not style.
 - A field always has a 3:1 cue: a full border in `bordered` and `liquid-glass`, a bottom line in the other modes. The field component draws it; never remove it and never add a second one.
 - `Surface` never blurs inside another glass surface, and it turns secondary text primary on floating liquid glass. Do not work around either.
+- Liquid glass comes in two weights. `crystalGlass` is the one for an app: moving selections, held knobs, bars and overlays are live glass, and buttons, fields, tracks and cards hold still while the page scrolls. `liquidGlass` makes every piece live. Never pass `liquidGlass` to a page that scrolls a list of cards.
 - For glass bars, content must scroll behind the bar, or there is nothing to blur.
 
 ### Elevation and layers

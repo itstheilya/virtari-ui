@@ -1,7 +1,7 @@
 {
   "name": "@virtari-packages/native-theme-switch",
   "version": "0.1.0",
-  "description": "Eight animated switches between the light and the dark theme, with the same drawings as on the web.",
+  "description": "Nine animated switches between the light and the dark theme, with the same drawings as on the web.",
   "license": "MIT",
   "author": "Virtari",
   "homepage": "https://github.com/itstheilya/virtari-ui/tree/main/native/packages/native-theme-switch#readme",

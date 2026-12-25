@@ -7,7 +7,7 @@
  *   node scripts/shoot.mjs Tabs --style=glass --radius=pill --dir=rtl --theme=dark
  *   node scripts/shoot.mjs Dialog --press="Open dialog"     press a control by its name first
  *
- * Options: --theme --style --radius --dir --motion --width --height --press (repeatable) --out --port --full
+ * Options: --theme --style --glass --radius --dir --motion --width --height --press (repeatable) --out --port --full
  * Prints console errors, and anything wider than the screen. Exits 1 when it finds either.
  */
 import fs from "node:fs";
@@ -34,7 +34,7 @@ await Promise.all(jobs.map(async ([name, theme]) => {
   page.on("console", (m) => { if (["error", "warning"].includes(m.type()) && !/DevTools|useNativeDriver|pointerEvents is deprecated/.test(m.text())) problems.push(m.text().slice(0, 400)); });
   page.on("pageerror", (e) => problems.push(`pageerror ${e.message.slice(0, 600)}`));
   const query = new URLSearchParams({ page: name, theme });
-  for (const key of ["style", "radius", "dir", "motion"]) if (options[key]) query.set(key, options[key]);
+  for (const key of ["style", "glass", "radius", "dir", "motion"]) if (options[key]) query.set(key, options[key]);
   await page.goto(`http://localhost:${options.port ?? 8090}/?${query}`, { waitUntil: "networkidle", timeout: 60000 }).catch((e) => problems.push(e.message.slice(0, 200)));
   await page.getByRole("heading", { level: 1 }).waitFor({ timeout: 30000 }).catch(() => problems.push("page did not render"));
   // The page itself arrives after its title, as its own bundle.
@@ -58,7 +58,7 @@ await Promise.all(jobs.map(async ([name, theme]) => {
     return true;
   }).slice(0, 5).map((e) => `outside the screen: ${(e.textContent || e.tagName).slice(0, 60)}`));
   problems.push(...wide);
-  const suffix = [theme, options.style, options.radius, options.dir, ...options.press].filter(Boolean).join("-").replace(/[^\w-]+/g, "_");
+  const suffix = [theme, options.style, options.glass, options.radius, options.dir, ...options.press].filter(Boolean).join("-").replace(/[^\w-]+/g, "_");
   // Headless Chromium keeps the last animated frame of a blurred layer until something repaints it.
   const size = page.viewportSize();
   await page.setViewportSize({ width: size.width, height: size.height + 1 });
