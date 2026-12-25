@@ -12,7 +12,7 @@ import { EDITOR, FRAME, blockSpace, blockText, calloutColors, textAlignOf } from
 import { Grip, PickMark } from "./Grip";
 import { ImageBlock } from "./ImageBlock";
 import { Marker } from "./Marker";
-import { headingLevel, isTextBlock, isUnknownBlock } from "./model";
+import { headingLevel, isTextBlock, isUnknownBlock } from "@virtari-packages/native-editor-document";
 import type { EditorBlockRowProps } from "./row-types";
 
 /*
@@ -62,15 +62,15 @@ export const EditorBlockRow = memo(function EditorBlockRow(props: EditorBlockRow
   } else if (block.type === "image") {
     body = <ImageBlock block={block} shared={shared} />;
   } else if (block.type === "code") {
-    const mono = theme.type("sm", "normal", "relaxed", "mono");
+    const mono = theme.type("sm", "normal", 1.6, "mono");
     body = (
-      <Suspense fallback={<View style={{ flex: 1, padding: theme.space[3], borderRadius: theme.radius.md, backgroundColor: theme.color.bgMuted }}><RNText style={[mono, { color: theme.color.text }]}>{block.text}</RNText></View>}>
+      <Suspense fallback={<View style={{ flex: 1, paddingVertical: theme.space[3], paddingHorizontal: theme.space[4], borderRadius: theme.radius.editorBlock, backgroundColor: theme.color.surfaceContainer }}><RNText style={[mono, { color: theme.color.text }]}>{block.text}</RNText></View>}>
         <CodeBody block={block} shared={shared} />
       </Suspense>
     );
   } else if (block.type === "table") {
     body = (
-      <Suspense fallback={<View style={{ flex: 1, minHeight: theme.size.sm * (block.table?.rows.length ?? 1), borderRadius: theme.radius.md, backgroundColor: theme.color.bgSubtle }} />}>
+      <Suspense fallback={<View style={{ flex: 1, minHeight: theme.size.sm * (block.table?.rows.length ?? 1), borderRadius: theme.radius.editorBlock, backgroundColor: theme.color.bgSubtle }} />}>
         <TableBlock block={block} shared={shared} forced={forced} resync={resync} found={found} />
       </Suspense>
     );
@@ -79,14 +79,14 @@ export const EditorBlockRow = memo(function EditorBlockRow(props: EditorBlockRow
     // What the editor draws itself: the new blocks, and a web page that came as an embed with an address and no renderer.
     const own = !renderer && (EXTRA.includes(block.type) || (block.type === "embed" && Boolean(block.src)));
     body = own ? (
-      <Suspense fallback={<View style={{ flex: 1, minHeight: theme.size.md, borderRadius: theme.radius.md, backgroundColor: theme.color.bgSubtle }} />}>
+      <Suspense fallback={<View style={{ flex: 1, minHeight: theme.size.md, borderRadius: theme.radius.editorBlock, backgroundColor: theme.color.bgSubtle }} />}>
         <ExtraBlock block={block} shared={shared} forced={forced} resync={resync} found={found} />
       </Suspense>
     ) : (
       <View style={{ flex: 1 }}>
         {renderer
           ? renderer.render({ block, editable, update: (fields) => on.patch(block.id, fields), remove: () => on.remove(block.id) })
-          : <View style={{ padding: theme.space[3], borderRadius: theme.radius.md, backgroundColor: theme.color.bgSubtle }}><BaseText style={[theme.type("sm"), { color: theme.color.textMuted }]}>{`${labels.unknownBlock}${block.kind || isUnknownBlock(block) ? ` (${block.kind || block.type})` : ""}`}</BaseText></View>}
+          : <View style={{ padding: theme.space[3], borderRadius: theme.radius.editorBlock, backgroundColor: theme.color.bgSubtle }}><BaseText style={[theme.type("sm"), { color: theme.color.textMuted }]}>{`${labels.unknownBlock}${block.kind || isUnknownBlock(block) ? ` (${block.kind || block.type})` : ""}`}</BaseText></View>}
       </View>
     );
   } else {
@@ -99,9 +99,12 @@ export const EditorBlockRow = memo(function EditorBlockRow(props: EditorBlockRow
           : <RNText selectable accessibilityRole={heading ? "header" : undefined} aria-level={heading ? Math.min(6, shared.headingLevel + heading - 1) : undefined} style={[style, FILL]}>{markedText(block, theme, options)}</RNText>}
       </>
     );
-    if (block.type === "callout") {
+    if (block.type === "quote") {
+      // The bar is the start edge of the quote itself, as it is on the web.
+      body = <View style={{ flex: 1, flexDirection: "row", alignItems: "flex-start", paddingStart: theme.space[3], borderStartWidth: EDITOR.quoteBar, borderStartColor: theme.color.borderStrong }}>{text}</View>;
+    } else if (block.type === "callout") {
       const tone = calloutColors(theme, block.tone);
-      body = <View style={{ flex: 1, flexDirection: "row", alignItems: "flex-start", padding: theme.space[3], borderRadius: theme.radius.md, borderWidth: 1, borderColor: tone.edge, backgroundColor: tone.fill }}>{text}</View>;
+      body = <View style={{ flex: 1, flexDirection: "row", alignItems: "flex-start", padding: theme.space[3], borderRadius: theme.radius.editorBlock, borderWidth: 1, borderColor: tone.edge, backgroundColor: tone.fill }}>{text}</View>;
     } else body = text;
   }
 
@@ -110,7 +113,7 @@ export const EditorBlockRow = memo(function EditorBlockRow(props: EditorBlockRow
   const base = framed ? Math.floor(frame / FRAME.base) : 0;
   if (framed) {
     const head = Boolean(frame & FRAME.head), first = Boolean(frame & FRAME.first), end = Boolean(frame & FRAME.last);
-    const edge = theme.color.border, corner = theme.radius.md;
+    const edge = theme.color.border, corner = theme.radius.editorBlock;
     body = (
       <View
         style={{
@@ -131,8 +134,8 @@ export const EditorBlockRow = memo(function EditorBlockRow(props: EditorBlockRow
       onLayout={(event) => on.layout(block.id, event.nativeEvent.layout.y, event.nativeEvent.layout.height)}
       style={[{ flexDirection: "row", alignItems: "flex-start", marginTop: framed && !(frame & FRAME.first) ? 0 : blockSpace(theme, block, previous), paddingStart: (framed ? base : block.indent ?? 0) * EDITOR.indent }, placed]}
     >
-      <Animated.View pointerEvents="none" style={[COVER(theme.space[1]), { borderRadius: theme.radius.md, backgroundColor: theme.color.surfaceRaised, boxShadow: theme.shadow.lg, borderWidth: 1, borderColor: withAlpha(theme.color.text, 0.08) }, backdrop]} />
-      {selected ? <View pointerEvents="none" style={[COVER(theme.space[1]), { borderRadius: theme.radius.md, backgroundColor: theme.color.primaryBg }]} /> : null}
+      <Animated.View pointerEvents="none" style={[COVER(theme.space[1]), { borderRadius: theme.radius.editorBlock, backgroundColor: theme.color.surfaceRaised, boxShadow: theme.shadow.lg, borderWidth: 1, borderColor: withAlpha(theme.color.text, 0.08) }, backdrop]} />
+      {selected ? <View pointerEvents="none" style={[COVER(theme.space[1]), { borderRadius: theme.radius.editorBlock, backgroundColor: theme.color.primaryBg }]} /> : null}
       {selecting ? <PickMark selected={selected} height={side} /> : draggable ? <Grip id={block.id} index={index} last={last} height={side} shared={shared} /> : null}
       {body}
       {editable && !selecting && (boxed || block.type === "divider") && block.type !== "code" ? (

@@ -1,5 +1,8 @@
 import {
   $applyNodeReplacement,
+  $getState,
+  $setState,
+  createState,
   DecoratorNode,
   type DOMConversionMap,
   type DOMConversionOutput,
@@ -35,6 +38,64 @@ export interface SerializedEditorMediaNode
   src: string;
   type: "vds-editor-media";
   version: 1;
+}
+
+/** What the native editor's document says about a media block that this node has no field for. */
+export interface EditorMediaExtras {
+  /** How deep it sits, 1 to 7. */
+  indent?: number;
+  align?: string;
+  /** `video` only: the picture shown before it plays. */
+  poster?: string;
+  [field: string]: unknown;
+}
+
+/*
+ * Kept in the node's state, where a document opened on a phone and saved as
+ * Lexical puts it (`$.vds`), so it is stored and written back as it came.
+ */
+const mediaExtrasState = createState("vds", {
+  parse: (value): EditorMediaExtras | null =>
+    value && typeof value === "object" && !Array.isArray(value)
+      ? (value as EditorMediaExtras)
+      : null,
+});
+
+const MAX_INDENT = 7;
+
+function readIndent(value: unknown) {
+  const indent = Math.floor(Number(value));
+
+  return indent > 0 ? Math.min(MAX_INDENT, indent) : 0;
+}
+
+const SIDES = ["start", "center", "end", "justify", "left", "right"];
+
+function readAlign(figure: Element | null | undefined) {
+  const side = figure instanceof HTMLElement ? figure.style.textAlign : "";
+
+  return SIDES.includes(side) ? side : "";
+}
+
+/** The indent, the side and the poster an element states, when it states any. */
+function readExtras(
+  figure: Element | null,
+  media: Element | null,
+): EditorMediaExtras | null {
+  const indent = readIndent(figure?.getAttribute("data-indent"));
+  const poster =
+    media instanceof HTMLVideoElement
+      ? sanitizeMediaSource("image", media.getAttribute("poster"))
+      : "";
+
+  const align = readAlign(figure);
+
+  if (!indent && !poster && !align) return null;
+  return {
+    ...(indent ? { indent } : null),
+    ...(poster ? { poster } : null),
+    ...(align ? { align } : null),
+  };
 }
 
 const DEFAULT_LABELS: Record<EditorMediaKind, string> = {
@@ -128,7 +189,7 @@ function convertVideoElement(element: HTMLElement): DOMConversionOutput {
       "video",
       video.getAttribute("src") ?? "",
       getElementLabel(video),
-    ),
+    ).setExtras(readExtras(null, video)),
   };
 }
 
@@ -165,6 +226,9 @@ function convertFigureElement(
         ? element.querySelector("video, iframe")
         : element.querySelector("iframe");
   const caption = getFigureCaption(element);
+  // A figure this editor wrote for media without a description says so: the kind it shows in its place is not one.
+  const label = (media: HTMLElement) =>
+    element.hasAttribute("data-unnamed") ? "" : getElementLabel(media, caption);
 
   if (!explicitKind && !mediaElement) {
     return null;
@@ -175,14 +239,14 @@ function convertFigureElement(
       node: $createEditorMediaNode(
         "image",
         mediaElement.getAttribute("src") ?? "",
-        getElementLabel(mediaElement, caption),
+        label(mediaElement),
         readFigureOptions(
           element,
           mediaElement,
           "image",
-          getElementLabel(mediaElement, caption),
+          label(mediaElement),
         ),
-      ),
+      ).setExtras(readExtras(element, mediaElement)),
     };
   }
 
@@ -191,14 +255,14 @@ function convertFigureElement(
       node: $createEditorMediaNode(
         "video",
         mediaElement.getAttribute("src") ?? "",
-        getElementLabel(mediaElement, caption),
+        label(mediaElement),
         readFigureOptions(
           element,
           mediaElement,
           "video",
-          getElementLabel(mediaElement, caption),
+          label(mediaElement),
         ),
-      ),
+      ).setExtras(readExtras(element, mediaElement)),
     };
   }
 
@@ -207,14 +271,14 @@ function convertFigureElement(
       node: $createEditorMediaNode(
         mediaKind,
         mediaElement.getAttribute("src") ?? "",
-        getElementLabel(mediaElement, caption),
+        label(mediaElement),
         readFigureOptions(
           element,
           mediaElement,
           mediaKind,
-          getElementLabel(mediaElement, caption),
+          label(mediaElement),
         ),
-      ),
+      ).setExtras(readExtras(element, mediaElement)),
     };
   }
 
@@ -299,7 +363,13 @@ export class EditorMediaNode extends DecoratorNode<ReactNode> {
   static importJSON(serializedNode: SerializedLexicalNode): EditorMediaNode {
     const media = serializedNode as SerializedEditorMediaNode;
 
-    return $createEditorMediaNode(media.kind, media.src, media.alt, media);
+    // The base class reads the node's state (`$`), which holds what the native editor's document adds.
+    return $createEditorMediaNode(
+      media.kind,
+      media.src,
+      media.alt,
+      media,
+    ).updateFromJSON(serializedNode);
   }
 
   constructor(
@@ -339,8 +409,20 @@ export class EditorMediaNode extends DecoratorNode<ReactNode> {
 
     const { aspectRatio, caption: ownCaption, width } = this.__options;
 
+    const extras = this.getExtras();
+    const indent = readIndent(extras?.indent);
+    const poster = sanitizeMediaSource(
+      "image",
+      typeof extras?.poster === "string" ? extras.poster : "",
+    );
+
     figure.dataset.vdsEditorMedia = this.__kind;
     if (width) figure.dataset.width = width;
+    if (indent) figure.dataset.indent = String(indent);
+    if (!this.__alt) figure.dataset.unnamed = "";
+    if (typeof extras?.align === "string" && SIDES.includes(extras.align)) {
+      figure.style.textAlign = extras.align;
+    }
 
     if (this.__kind === "image") {
       const image = document.createElement("img");
@@ -362,6 +444,7 @@ export class EditorMediaNode extends DecoratorNode<ReactNode> {
       if (this.__src) {
         video.src = this.__src;
       }
+      if (poster) video.poster = poster;
       if (this.__alt) {
         video.setAttribute("aria-label", this.__alt);
       }
@@ -422,6 +505,16 @@ export class EditorMediaNode extends DecoratorNode<ReactNode> {
     return writable;
   }
 
+  /** What the native editor's document adds: indent, alignment, a video's poster. Null when there is none. */
+  getExtras(): EditorMediaExtras | null {
+    return $getState(this, mediaExtrasState);
+  }
+
+  /** Null leaves the node as it is. */
+  setExtras(extras: EditorMediaExtras | null): this {
+    return extras ? $setState(this, mediaExtrasState, extras) : this;
+  }
+
   getTextContent() {
     if (this.__alt) return this.__alt;
     if (this.__kind === "video") return "Video";
@@ -451,6 +544,11 @@ export class EditorMediaNode extends DecoratorNode<ReactNode> {
     const detail = this.__alt || getSourceLabel(this.__src);
     const { aspectRatio, width } = this.__options;
     const shownCaption = this.__options.caption ?? this.__alt;
+    const extras = this.getExtras();
+    const poster = sanitizeMediaSource(
+      "image",
+      typeof extras?.poster === "string" ? extras.poster : "",
+    );
 
     if (this.__kind === "image" && this.__src) {
       return (
@@ -484,6 +582,7 @@ export class EditorMediaNode extends DecoratorNode<ReactNode> {
           <video
             className="vds-editor-media-preview"
             src={this.__src}
+            poster={poster || undefined}
             aria-label={this.__alt || undefined}
             controls
           />

@@ -6,7 +6,7 @@
  * shape the editor would not write) is kept in `source` and written back as it
  * is while its block still says what the node says.
  */
-import type { EditorAlignment, EditorBlock, EditorBlockType, EditorMark, EditorTableCell, EditorText, EditorValue } from "@virtari-packages/native-editor";
+import type { EditorAlignment, EditorBlock, EditorBlockType, EditorMark, EditorTableCell, EditorText, EditorValue } from "@virtari-packages/native-editor-document";
 import { fillCss, fillKey, inkCss, inkKey } from "./colors";
 import { isSafeLinkUrl, MAX_INDENT, normalizeMarks, safeImageSource } from "./native";
 import {

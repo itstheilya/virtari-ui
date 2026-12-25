@@ -3,7 +3,7 @@ import type { SharedValue } from "react-native-reanimated";
 import type { IconComponent } from "@virtari-packages/native-icons";
 import type { InputHandlers } from "./BlockInput";
 import type { EditorLabels } from "./labels";
-import type { EditorBlock, EditorDecoration, EditorSelection, EditorTableAction } from "./types";
+import type { EditorBlock, EditorDecoration, EditorSelection, EditorTableAction } from "@virtari-packages/native-editor-document";
 
 export interface EditorBlockRenderProps {
   block: EditorBlock;

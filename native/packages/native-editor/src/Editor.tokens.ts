@@ -1,14 +1,23 @@
 import { createContext } from "react";
 import { I18nManager, Platform, type TextStyle } from "react-native";
 import type { Theme } from "@virtari-packages/native-core";
-import { headingLevel, isListBlock } from "./model";
-import type { EditorAlignment, EditorBlock, EditorBlockType, EditorCalloutTone, EditorImageWidth } from "./types";
+import { headingLevel, isListBlock, isUnknownBlock } from "@virtari-packages/native-editor-document";
+import type { EditorAlignment, EditorBlock, EditorBlockType, EditorCalloutTone, EditorImageWidth } from "@virtari-packages/native-editor-document";
 
+/*
+ * The look of a document is docs/editor-content.md: one table for every editor of Virtari, on the web and here. A number in this
+ * file that draws content is a row of that table, so change the two together. scripts/editor-look.mjs measures that they agree.
+ */
 export const EDITOR = {
   grip: 28,
   gripIcon: 16,
-  marker: 26,
-  checkbox: 20,
+  /** The column a bullet, a number, a checkbox, an arrow or a sign stands in. The text of every kind of list starts after it. */
+  marker: 24,
+  /** The size of an icon in that column. */
+  sign: 18,
+  checkbox: 16,
+  /** The round mark that chooses a block. */
+  pick: 20,
   bullet: 6,
   quoteBar: 3,
   lift: 1.02,
@@ -47,20 +56,32 @@ export function fileSize(bytes: number | undefined): string {
 /** Where a row stands in an accordion, a run of toggles of one group, packed into a number so a row that did not move is not drawn again. */
 export const FRAME = { head: 1, first: 2, last: 4, base: 8 };
 
+/** Size, weight and line height as the table gives them. The line height is not rounded: a browser does not round it either, and the two must agree. */
+function face(theme: Theme, size: "sm" | "base" | "lg" | "xl" | "2xl" | "3xl", weight: "normal" | "medium" | "semibold" | "bold", leading: "tight" | "snug" | "normal" | "relaxed"): TextStyle {
+  return { ...theme.type(size, weight, leading), lineHeight: theme.fontSize[size] * theme.leading[leading] };
+}
+
+/** Body text of a document. */
+export const bodyText = (theme: Theme): TextStyle => face(theme, "base", "normal", "relaxed");
+/** Text of a table cell, a caption, a file name: one size down, with the ordinary line height. */
+export const smallText = (theme: Theme, weight: "normal" | "medium" | "semibold" = "normal"): TextStyle => face(theme, "sm", weight, "normal");
+/** One line of body text, which a marker is centered in. */
+export const bodyLine = (theme: Theme): number => theme.fontSize.base * theme.leading.relaxed;
+
 /** Text style of a block. Headings are whole-block weights, so the web's mirrored text keeps the input's metrics. */
 export function blockText(theme: Theme, type: EditorBlockType, done = false): TextStyle {
   const { color } = theme;
   switch (type) {
-    case "h1": return { ...theme.type("2xl", "bold", "tight"), color: color.text };
-    case "h2": return { ...theme.type("xl", "semibold", "tight"), color: color.text };
-    case "h3": return { ...theme.type("lg", "semibold", "snug"), color: color.text };
-    case "h4": return { ...theme.type("base", "semibold", "snug"), color: color.text };
-    case "h5": return { ...theme.type("sm", "semibold", "snug"), color: color.text };
-    case "h6": return { ...theme.type("sm", "semibold", "snug"), color: color.textMuted };
-    case "toggle": return { ...theme.type("base", "medium", "relaxed"), color: color.text };
-    case "quote": return { ...theme.type("base", "normal", "relaxed"), color: color.textMuted };
-    case "check": return { ...theme.type("base", "normal", "relaxed"), color: done ? color.textMuted : color.text, textDecorationLine: done ? "line-through" : "none" };
-    default: return { ...theme.type("base", "normal", "relaxed"), color: color.text };
+    case "h1": return { ...face(theme, "3xl", "bold", "tight"), color: color.text };
+    case "h2": return { ...face(theme, "2xl", "bold", "tight"), color: color.text };
+    case "h3": return { ...face(theme, "xl", "bold", "tight"), color: color.text };
+    case "h4": return { ...face(theme, "lg", "bold", "snug"), color: color.text };
+    case "h5": return { ...face(theme, "base", "bold", "snug"), color: color.text };
+    case "h6": return { ...face(theme, "sm", "bold", "snug"), color: color.textMuted };
+    case "toggle": return { ...face(theme, "base", "medium", "relaxed"), color: color.text };
+    case "quote": return { ...bodyText(theme), color: color.textMuted };
+    case "check": return { ...bodyText(theme), color: done ? color.textMuted : color.text, textDecorationLine: done ? "line-through" : "none" };
+    default: return { ...bodyText(theme), color: color.text };
   }
 }
 
@@ -72,14 +93,19 @@ export function textAlignOf(align: EditorAlignment | undefined, rtl: boolean): T
   return (align === "end") !== flipped ? "right" : "left";
 }
 
-/** Space above a block, so headings open a section and list items sit close. */
+/** Blocks drawn as a box of their own, which stand a little further from their neighbours than text does. */
+const BOXED: readonly EditorBlockType[] = ["callout", "code", "table", "image", "video", "embed", "file", "math", "toc", "tabs", "steps", "carousel"];
+
+/** Space above a block: the first rule of the table that fits. */
 export function blockSpace(theme: Theme, block: Pick<EditorBlock, "type">, previous: EditorBlockType | undefined): number {
   if (!previous) return 0;
   if (isListBlock(block) && isListBlock({ type: previous })) return theme.space[1];
-  // A step and a tab hold their own numbers and titles, so they stand a little apart, as a table does.
-  if (block.type === "tabs" || block.type === "steps" || block.type === "carousel" || block.type === "video") return theme.space[4];
+  // What follows a heading belongs to it.
+  if (headingLevel(previous)) return theme.space[2];
   const level = headingLevel(block.type);
-  if (level) return level <= 3 ? theme.space[5] : theme.space[4];
+  if (level) return level <= 2 ? theme.space[6] : level === 3 ? theme.space[5] : theme.space[4];
+  const boxed = (type: EditorBlockType) => BOXED.includes(type) || isUnknownBlock({ type });
+  if (boxed(block.type) || boxed(previous)) return theme.space[4];
   return theme.space[3];
 }
 

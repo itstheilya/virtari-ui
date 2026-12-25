@@ -105,8 +105,23 @@ function convertBlockElement(element: HTMLElement): DOMConversionOutput | null {
 
   const block = parseJson(element.getAttribute("data-block"));
 
-  if (!block || typeof block !== "object") return null;
-  return { after: () => [], node: $createEditorBlockNode(block) };
+  if (!block || typeof block !== "object" || Array.isArray(block)) return null;
+  // A `span` sits in a line of text: a formula between words stays between them.
+  if (element.nodeName !== "SPAN") {
+    return { after: () => [], node: $createEditorBlockNode(block) };
+  }
+
+  const inner = block as Record<string, unknown>;
+  const shown = element.textContent ?? "";
+  const label =
+    shown && shown !== inner.text && inner.label === undefined
+      ? { label: shown }
+      : null;
+
+  return {
+    after: () => [],
+    node: $createEditorBlockNode({ ...inner, ...label }, true),
+  };
 }
 
 /**
@@ -169,6 +184,12 @@ export class EditorBlockNode extends DecoratorNode<ReactNode> {
       if (block.data !== undefined) {
         element.setAttribute("data-data", JSON.stringify(block.data));
       }
+    } else if (this.__inline) {
+      // The words that stand for it in a reader that does not know the block; `label` is only that.
+      const { label, ...rest } = block;
+
+      element.setAttribute("data-block", JSON.stringify(rest));
+      element.textContent = asText(label) || asText(block.text);
     } else {
       element.setAttribute("data-block", JSON.stringify(block));
     }

@@ -569,12 +569,18 @@ importers:
 
   packages/native-editor:
     dependencies:
+      '@virtari-packages/native-carousel':
+        specifier: workspace:*
+        version: link:../native-carousel
       '@virtari-packages/native-code':
         specifier: workspace:*
         version: link:../native-code
       '@virtari-packages/native-core':
         specifier: workspace:*
         version: link:../native-core
+      '@virtari-packages/native-editor-document':
+        specifier: workspace:*
+        version: link:../native-editor-document
       '@virtari-packages/native-editor-toolbar':
         specifier: workspace:*
         version: link:../native-editor-toolbar
@@ -584,9 +590,20 @@ importers:
       '@virtari-packages/native-primitives':
         specifier: workspace:*
         version: link:../native-primitives
+      '@virtari-packages/native-tabs':
+        specifier: workspace:*
+        version: link:../native-tabs
       '@virtari-packages/native-utils':
         specifier: workspace:*
         version: link:../native-utils
+
+  packages/native-editor-document: {}
+
+  packages/native-editor-formats:
+    dependencies:
+      '@virtari-packages/native-editor-document':
+        specifier: workspace:*
+        version: link:../native-editor-document
 
   packages/native-editor-rich:
     dependencies:

@@ -7,12 +7,12 @@
  * What Yoopta has no element for rides in `props.vds` of the block's element,
  * or as a plain prop of a text leaf, which Yoopta keeps and ignores.
  */
-import type { EditorAlignment, EditorBlock, EditorBlockType, EditorItem, EditorMark, EditorTableCell, EditorText, EditorValue } from "@virtari-packages/native-editor";
+import type { EditorAlignment, EditorBlock, EditorBlockType, EditorItem, EditorMark, EditorTableCell, EditorText, EditorValue } from "@virtari-packages/native-editor-document";
 import { fillCss, fillKey, inkCss, inkKey } from "./colors";
 import { isSafeLinkUrl, MAX_INDENT, normalizeMarks, safeImageSource } from "./native";
 import {
   asArray, asCount, asString, carried, carryWhole, deepEqual, emptyValue, flatten, idMaker, isRecord, layout, piecesOf, readStored, sameBlock, scrub, sumOf, wholeAt, withSource,
-  MAX_DEPTH, OBJECT, SOURCE_MARK, otherMarks, restoreMarks, tidyBlock, type Json,
+  MAX_DEPTH, OBJECT, SOURCE_MARK, otherMarks, restoreMarks, tidyBlock, tidyText, type Json,
 } from "./shared";
 
 const FORMAT = "yoopta" as const;
@@ -199,6 +199,9 @@ const ratioOf = (sizes: unknown): number | undefined => {
 };
 const spanOf = (cell: Json) => ({ cols: asCount(propsOf(cell).colSpan, 1, 1, 200), rows: asCount(propsOf(cell).rowSpan, 1, 1, 1000) });
 
+/** A cell Yoopta made has no side at all, so every side a cell names is one that was chosen. */
+const CELL_ALIGN = ["left", "start", "center", "right", "end", "justify"];
+
 function cellOf(node: Json, row: number, titled: boolean): EditorTableCell {
   const props = propsOf(node), id = asString(node.id);
   const cell: EditorTableCell = { id, ...inlineOf(node.children, id) };
@@ -207,7 +210,7 @@ function cellOf(node: Json, row: number, titled: boolean): EditorTableCell {
   if (rows > 1) cell.rowSpan = rows;
   const fill = typeof props.backgroundColor === "string" ? fillKey(props.backgroundColor) : undefined;
   if (fill) cell.background = fill;
-  if (typeof props.align === "string" && props.align !== "left" && [...ALIGN, "justify"].includes(props.align)) cell.align = props.align as EditorAlignment;
+  if (typeof props.align === "string" && CELL_ALIGN.includes(props.align)) cell.align = props.align as EditorAlignment;
   if (props.asHeader === true && !(row === 0 && titled)) cell.header = true;
   return cell;
 }
@@ -243,12 +246,16 @@ function itemOf(pair: Pair): EditorItem {
   const picture = pair.item?.type === "carousel-list-item" ? kidsOf(pair.body).find((child) => child.type === "image") : undefined;
   if (picture) {
     const props = propsOf(picture), src = safeImageSource(asString(props.src)), ratio = ratioOf(props.sizes);
-    if (src) item.image = { src, ...(typeof props.alt === "string" && props.alt ? { alt: props.alt } : null), ...(ratio ? { aspectRatio: ratio } : null) };
+    const extras = isRecord(propsOf(pair.item).vds) ? (propsOf(pair.item).vds as Json) : {};
+    if (src) item.image = { src, ...(typeof props.alt === "string" && props.alt ? { alt: props.alt } : null), ...(ratio && extras.sized !== false ? { aspectRatio: ratio } : null) };
+    // A slide in Yoopta is a picture or words. The words of a slide that has both ride beside the picture.
+    if (isRecord(extras.title)) item.title = tidyText(extras.title) as unknown as EditorText;
+    if (isRecord(extras.body)) item.body = tidyText(extras.body) as unknown as EditorText;
   } else if (pair.body) item.body = inlineOf(pair.body.children, asString(pair.body.id));
   return item;
 }
 
-const EXTRA_KEYS = ["align", "caption", "width", "startAt"] as const;
+const EXTRA_KEYS = ["align", "caption", "width", "startAt", "text"] as const;
 
 /** The native block a Yoopta block is. Null for an accordion, which is several, and for a type with no plugin here. */
 function ownBlock(node: Json): EditorBlock | null {
@@ -371,7 +378,7 @@ function tableEl(block: EditorBlock, old?: Json): Json {
       const fill = fillCss(cell.background);
       cells.push(el(id, "table-data-cell", writeInline(cell, id), {
         ...(was ? propsOf(was.cell) : null), asHeader: (r === 0 && titled) || cell.header === true,
-        colSpan: cols > 1 ? cols : undefined, rowSpan: tall > 1 ? tall : undefined, backgroundColor: fill, align: cell.align && cell.align !== "left" && cell.align !== "start" ? cell.align : undefined,
+        colSpan: cols > 1 ? cols : undefined, rowSpan: tall > 1 ? tall : undefined, backgroundColor: fill, align: cell.align && CELL_ALIGN.includes(cell.align) ? cell.align : undefined,
       }));
     });
     return { ...el(`${block.id}-r${r}`, "table-row", cells), ...(oldRows[r] ? shellOf(oldRows[r]) : null) };
@@ -381,6 +388,22 @@ function tableEl(block: EditorBlock, old?: Json): Json {
   return { ...el(asString(old?.id) || `${block.id}-0`, "table", children), props: { ...propsOf(old), headerRow: titled, headerColumn: propsOf(old).headerColumn === true, columnWidths: widths.length === count ? widths : Array.from({ length: count }, () => 200) } };
 }
 
+/** What a slide with a picture says that Yoopta's slide has no place for: its words, and that the picture states no shape. */
+function slideExtras(item: EditorItem): Json | null {
+  if (!safeImageSource(item.image?.src)) return null;
+  const sized = typeof item.image?.aspectRatio === "number" && item.image.aspectRatio > 0;
+  const vds: Json = { ...(item.title ? { title: item.title } : null), ...(item.body ? { body: item.body } : null), ...(sized ? null : { sized: false }) };
+  // Set also when empty, so words that were taken off a slide do not come back from the element it was read from.
+  return { vds: Object.keys(vds).length ? vds : undefined };
+}
+
+/** A new element in the place of an old one: its id, its props and whatever else the old one said that the new one does not are kept. */
+function renew(old: Json | undefined, fresh: Json): Json {
+  if (!old) return fresh;
+  const props = { ...propsOf(old), ...propsOf(fresh) };
+  return { ...shellOf(old), ...fresh, id: asString(old.id) || fresh.id, ...(Object.keys(props).length ? { props } : null) };
+}
+
 function itemsEl(block: EditorBlock, old?: Json): Json {
   const items = asArray(block.items).filter(isRecord) as unknown as EditorItem[];
   const before = new Map<string, Pair>();
@@ -388,27 +411,32 @@ function itemsEl(block: EditorBlock, old?: Json): Json {
   const strip = ({ id: _id, source: _source, ...item }: EditorItem) => item;
   const same = (item: EditorItem) => { const was = before.get(item.id); return was && deepEqual(strip(itemOf(was)), strip(item)) ? was : undefined; };
   const id = asString(old?.id) || `${block.id}-0`, props: Json = { ...propsOf(old), nodeType: "block" };
-  const picture = (item: EditorItem): Json[] => {
+  const part = (was: Json | undefined, type: string) => kidsOf(was).find((child) => child.type === type);
+  const picture = (item: EditorItem, was: Json | undefined): Json[] => {
     const src = safeImageSource(item.image?.src);
-    return src ? [el(`${item.id}-p`, "image", [leaf()], { id: null, src, alt: item.image?.alt ?? null, srcSet: null, bgColor: null, fit: "cover", sizes: sizesOf(item.image?.aspectRatio), nodeType: "void" })] : writeInline(item.body ?? { text: "" }, item.id);
+    return src ? [renew(part(was, "image"), el(`${item.id}-p`, "image", [leaf()], { id: null, src, alt: item.image?.alt ?? null, srcSet: null, bgColor: null, fit: "cover", sizes: sizesOf(item.image?.aspectRatio), nodeType: "void" }))] : writeInline(item.body ?? { text: "" }, item.id);
   };
+  // An item that was edited is written new over the element it came from, so what Yoopta or a plugin put on it stays.
   if (block.type === "carousel") {
-    return el(id, "carousel-container", items.map((item, order) => same(item)?.item ?? el(item.id, "carousel-list-item", picture(item), { nodeType: "block", order })), props);
+    return renew(old, el(id, "carousel-container", items.map((item, order) => same(item)?.item ?? renew(before.get(item.id)?.item, el(item.id, "carousel-list-item", picture(item, before.get(item.id)?.item), { nodeType: "block", order, ...slideExtras(item) }))), props));
   }
   if (block.type === "steps") {
     const list = kidsOf(old).find((child) => child.type === "step-list");
-    const steps = items.map((item, order) => same(item)?.item ?? el(item.id, "step-list-item", [
-      el(`${item.id}-h`, "step-list-item-heading", writeInline(item.title ?? { text: "" }, `${item.id}-h`), { nodeType: "block" }),
-      el(`${item.id}-c`, "step-list-item-content", writeInline(item.body ?? { text: "" }, `${item.id}-c`), { nodeType: "block" }),
-    ], { nodeType: "block", order }));
-    return el(id, "step-container", [{ ...el(`${block.id}-l`, "step-list", steps, { nodeType: "block" }), ...(list ? shellOf(list) : null) }], props);
+    const steps = items.map((item, order) => {
+      const was = before.get(item.id);
+      return same(item)?.item ?? renew(was?.item, el(item.id, "step-list-item", [
+        renew(was?.title, el(`${item.id}-h`, "step-list-item-heading", writeInline(item.title ?? { text: "" }, `${item.id}-h`), { nodeType: "block" })),
+        renew(was?.body, el(`${item.id}-c`, "step-list-item-content", writeInline(item.body ?? { text: "" }, `${item.id}-c`), { nodeType: "block" })),
+      ], { nodeType: "block", order }));
+    });
+    return renew(old, el(id, "step-container", [{ ...el(`${block.id}-l`, "step-list", steps, { nodeType: "block" }), ...(list ? shellOf(list) : null) }], props));
   }
   const code = old?.type === "code-group-container", prefix = code ? "code-group" : "tabs";
   const list = kidsOf(old).find((child) => child.type === `${prefix}-list`);
-  const titles = items.map((item) => same(item)?.title ?? el(item.id, `${prefix}-item-heading`, writeInline(item.title ?? { text: "" }, item.id), code ? { nodeType: "block" } : undefined));
-  const bodies = items.map((item) => same(item)?.body ?? el(`${item.id}-c`, code ? "code-group-content" : "tabs-item-content", code ? [leaf(asString(item.body?.text))] : writeInline(item.body ?? { text: "" }, `${item.id}-c`), { ...propsOf(before.get(item.id)?.body), referenceId: item.id, ...(code ? { nodeType: "block" } : null) }));
+  const titles = items.map((item) => same(item)?.title ?? renew(before.get(item.id)?.title, el(item.id, `${prefix}-item-heading`, writeInline(item.title ?? { text: "" }, item.id), code ? { nodeType: "block" } : undefined)));
+  const bodies = items.map((item) => same(item)?.body ?? renew(before.get(item.id)?.body, el(`${item.id}-c`, code ? "code-group-content" : "tabs-item-content", code ? [leaf(asString(item.body?.text))] : writeInline(item.body ?? { text: "" }, `${item.id}-c`), { referenceId: item.id, ...(code ? { nodeType: "block" } : null) })));
   const active = items.some((item) => item.id === props.activeTabId) ? props.activeTabId : items[0]?.id ?? null;
-  return el(id, `${prefix}-container`, [{ ...el(`${block.id}-l`, `${prefix}-list`, titles), ...(list ? shellOf(list) : null) }, ...bodies], { ...props, activeTabId: active });
+  return renew(old, el(id, `${prefix}-container`, [{ ...el(`${block.id}-l`, `${prefix}-list`, titles), ...(list ? shellOf(list) : null) }, ...bodies], { ...props, activeTabId: active }));
 }
 
 /** What the block says that its Yoopta element has no prop for. */
@@ -417,7 +445,10 @@ function extrasOf(block: EditorBlock): Json {
   for (const key of EXTRA_KEYS) {
     const value = block[key as keyof EditorBlock];
     if (value === undefined) continue;
-    if (key === "align" && (value === "center" || value === "right" || value === "left")) continue;
+    // Yoopta's own field says center and right. Left is what it says for a block that was never aligned, so a chosen left rides here.
+    if (key === "align" && (value === "center" || value === "right")) continue;
+    // Only a video and a page have a description Yoopta has no prop for.
+    if (key === "text" && !((block.type === "video" || block.type === "embed") && value)) continue;
     out[key] = value;
   }
   if (block.source && block.source.format !== FORMAT) out.source = block.source;

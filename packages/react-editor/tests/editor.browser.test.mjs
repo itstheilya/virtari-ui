@@ -71,13 +71,35 @@ describe("react-editor in Chromium", { skip: chromium ? false : "Playwright is n
     assert.deepEqual([...errors, ...pageErrors], [], "the editor opened without an error");
   };
   /**
-   * What a document holds. Two things the editor adds to every document are
-   * left out: the empty line it keeps at the end to type on, and the style of
-   * the next character, which Lexical caches on each element.
+   * What a document holds. Four things the editor adds to every document are
+   * left out: the empty line it keeps at the end to type on, the style of
+   * the next character, which Lexical caches on each element, the pieces
+   * it cuts a code block into to color it, a moment after the block opens,
+   * and the link it makes of an address written out in the text.
    */
   const content = (value) => {
     const strip = (node) => {
       const { textFormat: _format, textStyle: _style, ...rest } = node;
+
+      // An address written out in the text becomes a link when the editor opens the document. The words are the same.
+      if (Array.isArray(rest.children) && rest.children.some((child) => child.type === "autolink")) {
+        const flat = rest.children.flatMap((child) => (child.type === "autolink" ? child.children : [child]));
+        const joined = [];
+
+        for (const child of flat) {
+          const last = joined.at(-1);
+          const alike = last?.type === "text" && child.type === "text" && JSON.stringify({ ...last, text: "" }) === JSON.stringify({ ...child, text: "" });
+
+          if (alike) joined[joined.length - 1] = { ...last, text: last.text + child.text };
+          else joined.push(child);
+        }
+        return { ...rest, children: joined.map(strip) };
+      }
+      if (rest.type === "code" && Array.isArray(rest.children)) {
+        const text = rest.children.map((child) => (child.type === "linebreak" ? "\n" : child.type === "tab" ? "\t" : child.text ?? "")).join("");
+
+        return { ...rest, children: [text] };
+      }
 
       return Array.isArray(rest.children) ? { ...rest, children: rest.children.map(strip) } : rest;
     };
@@ -292,6 +314,72 @@ describe("react-editor in Chromium", { skip: chromium ? false : "Playwright is n
       has("background-color: rgb(238, 238, 238)");
     });
 
+    test("what was lost between editors is read from HTML and written again", async () => {
+      await mount({ initialValue: read("html/native-losses.html"), initialValueFormat: "html" });
+      const facts = async () => {
+        const found = await children();
+        const line = found[1].children;
+
+        return {
+          // A mention keeps its formats and its color, wherever the tag that says them sits.
+          mentions: line.filter((node) => node.type === "vds-mention").map((node) => [node.text, node.id, node.format, node.style]),
+          // A formula between words stays between them.
+          math: line.find((node) => node.type === "vds-block"),
+          line: [found[1].type, line.at(-1).type, line.at(-1).ids],
+          // Toggles of one accordion say so.
+          toggles: found.filter((node) => node.type === "vds-toggle").map((node) => [node.group, node.open]),
+          // Depth, side, poster and description of media.
+          media: found.filter((node) => node.type === "vds-editor-media").map((node) => [node.alt, node.$]),
+          poster: await page.locator(".vds-editor-content video").getAttribute("poster"),
+        };
+      };
+      const expected = {
+        mentions: [["@bo", "7", 1, ""], ["#tag", "t1", 2, "color: var(--vds-color-danger-text);"]],
+        math: { type: "vds-block", version: 1, block: { type: "math", text: "x^2" }, inline: true },
+        line: ["paragraph", "mark", ["c1"]],
+        toggles: [["faq", false], ["faq", true]],
+        media: [
+          ["A clip", { vds: { indent: 2, poster: "https://example.org/p.jpg", align: "center" } }],
+          ["A picture", { vds: { indent: 1, align: "end" } }],
+          ["A page", { vds: { indent: 1 } }],
+        ],
+        poster: "https://example.org/p.jpg",
+      };
+
+      assert.deepEqual(await facts(), expected);
+      const written = await html();
+
+      assert.equal(written, read("html/react-editor-losses.html").trimEnd());
+      // What the editor wrote says the same when it is read again.
+      await mount({ initialValue: written, initialValueFormat: "html" });
+      assert.deepEqual(await facts(), expected);
+    });
+
+    test("media without a description does not get one from its own HTML", async () => {
+      await mount({ initialValue: state({ type: "vds-editor-media", version: 1, kind: "video", src: "https://virtari.example/v.mp4", alt: "" }, { type: "vds-editor-media", version: 1, kind: "embed", src: "https://virtari.example/e", alt: "" }) });
+      const written = await html();
+
+      // The kind is still shown where a caption goes, as before.
+      assert.match(written, /<figcaption>Video<\/figcaption>/);
+      await mount({ initialValue: written, initialValueFormat: "html" });
+      assert.deepEqual((await children()).filter((node) => node.type === "vds-editor-media").map((node) => node.alt), ["", ""]);
+    });
+
+    test("an unsafe poster is not kept, shown or written", async () => {
+      await mount({
+        initialValue: '<figure data-vds-editor-media="video" data-indent="99"><video src="https://virtari.example/v.mp4" poster="javascript:alert(1)"></video></figure>',
+        initialValueFormat: "html",
+      });
+      const [video] = await children();
+
+      assert.deepEqual(video.$, { vds: { indent: 7 } });
+      await mount({ initialValue: state({ type: "vds-editor-media", version: 1, kind: "video", src: "https://virtari.example/v.mp4", alt: "", $: { vds: { poster: "javascript:alert(1)", later: [1] }, other: 2 } }) });
+      assert.equal(await page.locator(".vds-editor-content video").getAttribute("poster"), null);
+      assert.doesNotMatch(await html(), /javascript/);
+      // What it does not know is stored as it came.
+      assert.deepEqual((await children())[0].$, { vds: { poster: "javascript:alert(1)", later: [1] }, other: 2 });
+    });
+
     test("only the listed inline styles are read, and nothing that loads or runs", async () => {
       await mount({
         initialValue:
@@ -315,6 +403,48 @@ describe("react-editor in Chromium", { skip: chromium ? false : "Playwright is n
 
       // Lexical reads the state but needs its own marker for the type; without it this was a bullet list before, too.
       assert.deepEqual(found.children.map((item) => item.checked), [true, false]);
+    });
+  });
+
+  describe("comments", () => {
+    const marked = (nodes) =>
+      nodes.flatMap((node) => (node.type === "mark" ? [[node.ids, node.children.map((child) => child.text).join("")]] : marked(node.children ?? [])));
+
+    test("a comment stays on its text through copy and paste, and through cut and paste", async () => {
+      const stored = JSON.parse(read("lexical/native-losses.json"));
+
+      await mount({ initialValue: stored });
+      const before = marked(await children());
+
+      assert.deepEqual(before, [[["c1"], "now"]]);
+      // Copy the whole document, and paste it over itself.
+      await caret(".vds-editor-content > :first-child", "start");
+      await press(`${mod}+a`, `${mod}+c`, `${mod}+a`, `${mod}+v`);
+      await page.waitForTimeout(80);
+      assert.deepEqual(marked(await children()), before);
+
+      // Cut the paragraph that holds it and paste it at the end.
+      await mount({ initialValue: state(paragraph("first"), stored.root.children[1], paragraph("last")) });
+      await caret(".vds-editor-content > p:nth-of-type(2)", "start");
+      await press("Shift+End", `${mod}+x`);
+      await page.waitForTimeout(60);
+      assert.deepEqual(marked(await children()), []);
+      await caret(".vds-editor-content > p:last-of-type");
+      await press(`${mod}+v`);
+      await page.waitForTimeout(80);
+      const after = await children();
+
+      assert.deepEqual(marked(after), before);
+      assert.ok(after.at(-1).children.some((node) => node.type === "vds-mention" && node.id === "7"), "the rest of the line came along");
+    });
+
+    test("a copy without a comment is Lexical's own", async () => {
+      await mount({ initialValue: state(paragraph("plain words")) });
+      await caret(".vds-editor-paragraph");
+      await press(`${mod}+a`, `${mod}+c`, "ArrowRight", `${mod}+v`);
+      await page.waitForTimeout(60);
+      assert.equal(JSON.stringify(await children()).match(/plain words/g)?.length, 2);
+      assert.deepEqual(marked(await children()), []);
     });
   });
 

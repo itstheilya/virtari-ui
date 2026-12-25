@@ -114,7 +114,8 @@ function blockMarkdown(block: EditorBlock, ordinal: number, indent = 0): string 
     }
     case "divider": return "---";
     case "image": {
-      if ((block.width && block.width !== "full") || block.aspectRatio) return `<figure${block.width && block.width !== "full" ? ` data-width="${block.width}"` : ""}><img src="${escapeHtml(block.src ?? "")}" alt="${escapeHtml(block.text)}"${block.aspectRatio ? ` data-aspect-ratio="${block.aspectRatio}"` : ""}>${block.caption ? `<figcaption>${escapeHtml(block.caption)}</figcaption>` : ""}</figure>`;
+      // Markdown's own picture has no width, shape, depth or side.
+      if ((block.width && block.width !== "full") || block.aspectRatio || indent > 0 || block.align) return `<figure${block.width && block.width !== "full" ? ` data-width="${block.width}"` : ""}${indent > 0 ? ` data-indent="${indent}"` : ""}${block.align ? ` style="text-align:${block.align}"` : ""}><img src="${escapeHtml(block.src ?? "")}" alt="${escapeHtml(block.text)}"${block.aspectRatio ? ` data-aspect-ratio="${block.aspectRatio}"` : ""}>${block.caption ? `<figcaption>${escapeHtml(block.caption)}</figcaption>` : ""}</figure>`;
       return `![${escapeText(block.text)}](${(block.src ?? "").replace(/[()\s]/g, encodeURIComponent)}${block.caption ? ` "${block.caption.replace(/"/g, "'")}"` : ""})`;
     }
     case "table": return tableMarkdown(block);
@@ -141,7 +142,7 @@ function rangeMarkdown(blocks: EditorBlock[], ordinals: number[], from: number, 
       let above = i - 1;
       while (above >= from && (blocks[above]!.indent ?? 0) >= (block.indent ?? 0)) above--;
       const listed = isListBlock(block) || (above >= from && isListBlock(blocks[above]!));
-      const stated = depth > 0 && !listed && (block.type === "paragraph" || headingLevel(block.type) > 0);
+      const stated = depth > 0 && !listed && (block.type === "paragraph" || block.type === "image" || headingLevel(block.type) > 0);
       out += stated ? blockMarkdown(block, ordinals[i] ?? 1, depth) : blockMarkdown(block, ordinals[i] ?? 1).split("\n").map((line) => pad + line).join("\n");
     }
   }

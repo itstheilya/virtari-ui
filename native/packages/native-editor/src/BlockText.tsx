@@ -2,8 +2,8 @@ import type { ReactNode } from "react";
 import { Platform, Text as RNText, type TextStyle } from "react-native";
 import type { Theme } from "@virtari-packages/native-core";
 import { highlightColor, textColor } from "./colors";
-import { segmentsOf } from "./marks";
-import type { EditorDecoration, EditorText } from "./types";
+import { segmentsOf } from "@virtari-packages/native-editor-document";
+import type { EditorDecoration, EditorText } from "@virtari-packages/native-editor-document";
 
 export interface MarkedTextOptions {
   /** Keeps every glyph as wide as plain text, for the web, where the styled text lies over a plain textarea. */
@@ -77,11 +77,12 @@ export function markedText(unit: EditorText, theme: Theme, { neutral = false, on
     if (!neutral) {
       if (segment.font) style.fontFamily = segment.font.split(",")[0]!.trim().replace(/^["']|["']$/g, "") || undefined;
       const sized = pixels(segment.size);
-      if (sized && !script) Object.assign(style, { fontSize: sized, lineHeight: Math.round(sized * 1.4) });
+      if (sized && !script) Object.assign(style, { fontSize: sized, lineHeight: sized * theme.leading.relaxed });
       if (!input && segment.case && CASES.includes(segment.case)) style.textTransform = segment.case as TextStyle["textTransform"];
     }
     if (segment.math !== undefined) Object.assign(style, { backgroundColor: color.bgMuted }, neutral ? null : { fontFamily: theme.type("base", "normal", "relaxed", "mono").fontFamily });
-    if (segment.code) Object.assign(style, { backgroundColor: color.bgMuted, color: color.accentText }, neutral ? null : { fontFamily: theme.type("base", "normal", "relaxed", "mono").fontFamily });
+    // In a browser another typeface in the line would make the line taller.
+    if (segment.code) Object.assign(style, { backgroundColor: color.bgMuted }, neutral ? null : { fontFamily: theme.type("base", "normal", "relaxed", "mono").fontFamily }, WEB && !neutral ? { lineHeight: size } : null);
     const ink = textColor(theme, segment.color), fill = highlightColor(theme, segment.highlight);
     if (ink) style.color = ink;
     if (fill) style.backgroundColor = fill;

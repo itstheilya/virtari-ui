@@ -26,12 +26,13 @@
   }
 
   /* ————————————————————————————————————————————————
-     Block container
+     Content: one document looks the same in every editor of Virtari.
+     The measures are the table of docs/editor-content.md; change the two
+     together. scripts/editor-look.mjs measures that they agree.
      ———————————————————————————————————————————————— */
   .vds-yoopta-editor .yoopta-block,
   .vds-yoopta-editor [data-yoopta-block] {
     position: relative;
-    padding-block: var(--vds-space-1);
     border-radius: var(--vds-yoopta-radius-block);
     transition: background-color var(--vds-yoopta-duration) var(--vds-yoopta-ease);
   }
@@ -40,13 +41,27 @@
     background: var(--vds-color-surface-selected, var(--vds-color-primary-bg-subtle));
   }
 
-  /* ————————————————————————————————————————————————
-     Typography
-     ———————————————————————————————————————————————— */
+  /* The frame of a block: its nesting, and its distance to the block before,
+     which the frame works out from the kinds of the two. */
+  .vds-yoopta-editor__block {
+    min-inline-size: 0;
+    padding-inline-start: calc(var(--vds-yoopta-depth, 0) * var(--vds-yoopta-indent));
+  }
+
+  .vds-yoopta-editor__block[data-gap="1"] { margin-block-start: var(--vds-space-1); }
+  .vds-yoopta-editor__block[data-gap="2"] { margin-block-start: var(--vds-space-2); }
+  .vds-yoopta-editor__block[data-gap="3"] { margin-block-start: var(--vds-space-3); }
+  .vds-yoopta-editor__block[data-gap="4"] { margin-block-start: var(--vds-space-4); }
+  .vds-yoopta-editor__block[data-gap="5"] { margin-block-start: var(--vds-space-5); }
+  .vds-yoopta-editor__block[data-gap="6"] { margin-block-start: var(--vds-space-6); }
+
+  .vds-yoopta-editor .yoopta-align-center { text-align: center; }
+  .vds-yoopta-editor .yoopta-align-right { text-align: end; }
+
   .vds-yoopta-editor p {
     margin: 0;
-    padding-block: var(--vds-space-1);
   }
+
   .vds-yoopta-editor h1,
   .vds-yoopta-editor h2,
   .vds-yoopta-editor h3,
@@ -54,75 +69,72 @@
   .vds-yoopta-editor h5,
   .vds-yoopta-editor h6 {
     margin: 0;
-    font-weight: var(--vds-font-weight-semibold);
+    font-weight: var(--vds-font-weight-bold);
     line-height: var(--vds-leading-tight);
     color: var(--vds-yoopta-color-text);
-    padding-block: var(--vds-space-3) var(--vds-space-1);
   }
-  .vds-yoopta-editor h1 {
-    font-size: var(--vds-text-4xl);
-    letter-spacing: var(--vds-tracking-tight);
-  }
-  .vds-yoopta-editor h2 {
-    font-size: var(--vds-text-3xl);
-    letter-spacing: var(--vds-tracking-tight);
-  }
-  .vds-yoopta-editor h3 {
-    font-size: var(--vds-text-2xl);
-  }
-  .vds-yoopta-editor h4 {
-    font-size: var(--vds-text-xl);
-  }
-  .vds-yoopta-editor h5 {
-    font-size: var(--vds-text-lg);
-  }
+
+  .vds-yoopta-editor h1 { font-size: var(--vds-text-3xl); }
+  .vds-yoopta-editor h2 { font-size: var(--vds-text-2xl); }
+  .vds-yoopta-editor h3 { font-size: var(--vds-text-xl); }
+
+  .vds-yoopta-editor h4,
+  .vds-yoopta-editor h5,
   .vds-yoopta-editor h6 {
-    font-size: var(--vds-text-base);
+    line-height: var(--vds-leading-snug);
+  }
+
+  .vds-yoopta-editor h4 { font-size: var(--vds-text-lg); }
+  .vds-yoopta-editor h5 { font-size: var(--vds-text-base); }
+
+  .vds-yoopta-editor h6 {
+    font-size: var(--vds-text-sm);
     color: var(--vds-yoopta-color-text-muted);
   }
 
   /* A comment thread on a run of text, from a document another Virtari editor wrote. */
   .vds-yoopta-editor__comment {
-    border-radius: var(--vds-radius-sm);
-    background: var(--vds-color-warning-bg-subtle);
-    box-shadow: inset 0 -1px 0 var(--vds-color-border-warning);
+    background: var(--vds-color-warning-bg);
   }
 
   /* A block this editor has no plugin for: named, quiet, and left as it is. */
   .vds-yoopta-editor .vds-yoopta-editor__kept-block {
     display: grid;
     gap: var(--vds-space-1);
-    margin-block: var(--vds-space-1);
     padding: var(--vds-space-3);
     border: 1px dashed var(--vds-yoopta-color-border-strong);
-    border-radius: var(--vds-radius-md);
+    border-radius: var(--vds-yoopta-radius-block);
     background: var(--vds-yoopta-color-surface-raised);
     color: var(--vds-yoopta-color-text-muted);
     font-size: var(--vds-text-sm);
   }
+
   .vds-yoopta-editor .vds-yoopta-editor__kept-block::before {
     content: attr(data-block-name);
     color: var(--vds-yoopta-color-text-muted);
     font-size: var(--vds-text-xs);
     font-weight: var(--vds-font-weight-semibold);
   }
+
   .vds-yoopta-editor .vds-yoopta-editor__kept-block::first-letter {
     text-transform: uppercase;
   }
 
   .vds-yoopta-editor blockquote {
     margin: 0;
-    border-inline-start: 3px solid var(--vds-yoopta-color-quote-border);
-    padding-inline-start: var(--vds-space-4);
-    padding-block: var(--vds-space-2);
+    padding: 0;
+    padding-inline-start: var(--vds-space-3);
+    border-inline-start: var(--vds-yoopta-quote-bar) solid var(--vds-yoopta-color-quote-border);
     color: var(--vds-yoopta-color-text-muted);
-    font-style: italic;
   }
 
+  /* A line in the middle of one line of text, as tall as the grip beside it
+     in the native editor. */
   .vds-yoopta-editor hr {
+    block-size: 0;
+    margin: calc((var(--vds-yoopta-line) - 1px) / 2) 0;
     border: none;
-    border-block-start: 1px solid var(--vds-yoopta-color-border);
-    margin-block: var(--vds-space-6);
+    border-block-start: 1px solid var(--vds-yoopta-color-divider);
   }
 
   /* ————————————————————————————————————————————————
@@ -132,96 +144,186 @@
   .vds-yoopta-editor a:visited {
     color: var(--vds-color-text-link) !important;
     text-decoration: underline;
-    text-decoration-color: color-mix(in oklch, var(--vds-color-text-link) 50%, transparent);
-    text-underline-offset: 3px;
-    text-decoration-thickness: 1px;
-    transition: color var(--vds-yoopta-duration) var(--vds-yoopta-ease),
-      text-decoration-color var(--vds-yoopta-duration) var(--vds-yoopta-ease);
+    transition: color var(--vds-yoopta-duration) var(--vds-yoopta-ease);
   }
+
   .vds-yoopta-editor a:hover {
     color: var(--vds-color-text-link-hover) !important;
-    text-decoration-color: var(--vds-color-text-link-hover);
   }
 
   /* ————————————————————————————————————————————————
-     Lists
+     Lists. Every item is a block of its own, so the frame gives the level
+     and the number, and the markers are drawn here: a disc, a ring, a
+     square, then again; 1. a. i., then again.
      ———————————————————————————————————————————————— */
   .vds-yoopta-editor ul,
   .vds-yoopta-editor ol {
     margin: 0;
-    padding-inline-start: var(--vds-space-6);
-  }
-  .vds-yoopta-editor ul {
-    list-style: disc;
-  }
-  .vds-yoopta-editor ol {
-    list-style: decimal;
-  }
-  .vds-yoopta-editor li {
-    padding-block: var(--vds-space-0-5);
-  }
-  .vds-yoopta-editor li::marker {
-    color: var(--vds-color-text-muted);
+    padding: 0;
+    padding-inline-start: var(--vds-yoopta-marker-column);
+    list-style: none;
   }
 
-  /* Todo list — Yoopta renders todo as a list with input checkbox */
-  .vds-yoopta-editor [data-element-type="TodoList"] ul,
-  .vds-yoopta-editor [data-element-type="TodoList"] ol {
-    list-style: none;
+  .vds-yoopta-editor li {
+    position: relative;
+  }
+
+  .vds-yoopta-editor__block[data-kind="bullet"] li::before {
+    content: "";
+    position: absolute;
+    inset-inline-start: calc((var(--vds-yoopta-marker-column) + var(--vds-yoopta-bullet-size)) / -2);
+    inset-block-start: calc((var(--vds-yoopta-line) - var(--vds-yoopta-bullet-size)) / 2);
+    inline-size: var(--vds-yoopta-bullet-size);
+    block-size: var(--vds-yoopta-bullet-size);
+    border: 0 solid var(--vds-yoopta-color-text-muted);
+    border-radius: var(--vds-radius-full);
+    background: var(--vds-yoopta-color-text-muted);
+  }
+
+  .vds-yoopta-editor__block[data-kind="bullet"][data-level="1"] li::before {
+    border-width: 1.5px;
+    background: transparent;
+  }
+
+  .vds-yoopta-editor__block[data-kind="bullet"][data-level="2"] li::before {
+    border-radius: 1px;
+  }
+
+  .vds-yoopta-editor__block[data-kind="number"] li::before {
+    content: var(--vds-yoopta-marker, "1.");
+    position: absolute;
+    inset-inline-end: 100%;
+    padding-inline-end: var(--vds-space-1-5);
+    color: var(--vds-yoopta-color-text-muted);
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+  }
+
+  .vds-yoopta-editor .vds-yoopta-editor__todo {
     padding-inline-start: 0;
   }
-  .vds-yoopta-editor [data-element-type="TodoList"] li {
+
+  .vds-yoopta-editor__todo-item {
     display: flex;
     align-items: flex-start;
-    gap: var(--vds-space-2);
   }
-  .vds-yoopta-editor input[type="checkbox"] {
-    inline-size: 1.125rem;
-    block-size: 1.125rem;
-    margin-block-start: var(--vds-space-1);
-    accent-color: var(--vds-color-primary-solid);
-    border-radius: var(--vds-yoopta-radius-control);
+
+  /* The box stands at the start of the marker column; the room around it
+     is part of the button, so it is easy to press. */
+  .vds-yoopta-editor__todo-check {
+    flex: none;
+    display: grid;
+    place-items: center start;
+    inline-size: var(--vds-yoopta-marker-column);
+    block-size: var(--vds-yoopta-line);
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: var(--vds-color-on-solid);
     cursor: pointer;
   }
-  .vds-yoopta-editor [data-checked="true"],
-  .vds-yoopta-editor li[data-checked="true"] > * {
-    color: var(--vds-color-text-muted);
+
+  .vds-yoopta-editor__todo-check::before {
+    content: "";
+    grid-area: 1 / 1;
+    box-sizing: border-box;
+    inline-size: var(--vds-yoopta-checkbox-size);
+    block-size: var(--vds-yoopta-checkbox-size);
+    border: 1px solid var(--vds-color-border-strong);
+    border-radius: var(--vds-radius-xs);
+  }
+
+  .vds-yoopta-editor__todo-check > svg {
+    grid-area: 1 / 1;
+    margin-inline-start: calc((var(--vds-yoopta-checkbox-size) - 0.75rem) / 2);
+  }
+
+  .vds-yoopta-editor__todo[data-checked] .vds-yoopta-editor__todo-check::before {
+    border-color: var(--vds-color-primary-solid);
+    background: var(--vds-color-primary-solid);
+  }
+
+  .vds-yoopta-editor__todo-check:focus-visible {
+    outline: var(--vds-focus-ring-width) solid var(--vds-color-ring);
+    outline-offset: -2px;
+    border-radius: var(--vds-yoopta-radius-control);
+  }
+
+  .vds-yoopta-editor__todo-text {
+    flex: 1;
+    min-inline-size: 0;
+  }
+
+  .vds-yoopta-editor__todo[data-checked] .vds-yoopta-editor__todo-text {
     text-decoration: line-through;
+    color: var(--vds-yoopta-color-text-muted);
   }
 
   /* ————————————————————————————————————————————————
-     Code blocks
+     Code blocks: the measures of the Code component.
      ———————————————————————————————————————————————— */
   .vds-yoopta-editor pre {
+    margin: 0;
+    padding: var(--vds-space-3) var(--vds-space-4);
+    overflow-x: auto;
+    border: 1px solid var(--vds-yoopta-color-code-border);
+    border-radius: var(--vds-yoopta-radius-block);
     background: var(--vds-yoopta-color-code-bg);
     color: var(--vds-yoopta-color-code-text);
     font-family: var(--vds-yoopta-font-mono);
     font-size: var(--vds-text-sm);
-    line-height: var(--vds-leading-relaxed);
-    border: 1px solid var(--vds-yoopta-color-border);
-    border-radius: var(--vds-yoopta-radius-block);
-    padding: var(--vds-space-4);
-    margin: 0;
-    overflow-x: auto;
+    line-height: var(--vds-code-line-height, 1.6);
   }
+
+  /* Code reads left to right in every language; its label stands where the
+     page starts. */
+  .vds-yoopta-editor pre {
+    direction: ltr;
+    text-align: start;
+  }
+
+  .vds-yoopta-editor:dir(rtl) pre[data-language]::before {
+    direction: rtl;
+  }
+
+  /* The language, in a band above the code, as the Code component shows it. */
+  .vds-yoopta-editor pre[data-language]:not([data-language="plain"], [data-language="plaintext"], [data-language="text"])::before {
+    content: attr(data-language);
+    display: flex;
+    align-items: center;
+    box-sizing: border-box;
+    min-block-size: calc(var(--vds-space-8) + var(--vds-space-2));
+    margin: calc(var(--vds-space-3) * -1) calc(var(--vds-space-4) * -1) var(--vds-space-3);
+    padding-inline: var(--vds-space-3);
+    border-block-end: 1px solid var(--vds-yoopta-color-code-border);
+    background: color-mix(in srgb, var(--vds-color-text) 4%, transparent);
+    color: var(--vds-yoopta-color-text-muted);
+    font-size: var(--vds-text-xs);
+    font-weight: var(--vds-font-weight-medium);
+    line-height: var(--vds-leading-normal);
+    user-select: none;
+  }
+
   .vds-yoopta-editor code {
     font-family: var(--vds-yoopta-font-mono);
-    font-size: 0.92em;
   }
+
   .vds-yoopta-editor :not(pre) > code {
-    /* Yoopta's own `.yoopta-mark-code` is unlayered and paints a fixed light
-       gray, which the text color of a dark theme cannot be read on. */
+    /* Yoopta's own `.yoopta-mark-code` is unlayered: it paints a fixed light
+       gray, which the text of a dark theme cannot be read on, and makes the
+       word smaller and wider than the other editors draw it. */
+    padding: 0 !important;
+    border-radius: 0 !important;
     background: var(--vds-yoopta-color-code-inline-bg) !important;
-    color: var(--vds-color-primary-text);
-    padding: 0.125em 0.375em;
-    border-radius: var(--vds-yoopta-radius-control);
-    border: 1px solid var(--vds-yoopta-color-border);
+    font-size: 1em !important;
+    line-height: var(--vds-leading-none);
   }
 
   /* Code block chrome (language selector, copy button) shipped by @yoopta/code */
   .vds-yoopta-editor [data-element-type="Code"] {
     border-radius: var(--vds-yoopta-radius-block);
   }
+
   .vds-yoopta-editor [data-element-type="Code"] select {
     background: var(--vds-yoopta-color-surface-raised);
     color: var(--vds-yoopta-color-text);
@@ -233,41 +335,56 @@
   }
 
   /* ————————————————————————————————————————————————
-     Callout tones (Yoopta sets data-theme on the block)
+     Callouts. The frame says the tone; the sign is the icon the native
+     editor draws, so the tone is not color alone.
      ———————————————————————————————————————————————— */
-  .vds-yoopta-editor [data-element-type="Callout"] > * {
-    display: flex;
-    gap: var(--vds-space-3);
-    align-items: flex-start;
-    padding: var(--vds-space-3) var(--vds-space-4);
+  .vds-yoopta-editor [data-element-type="callout"] {
+    position: relative;
+    padding: var(--vds-space-3);
+    padding-inline-start: calc(var(--vds-space-3) + var(--vds-yoopta-marker-column));
+    border: 1px solid var(--vds-yoopta-callout-border, var(--vds-yoopta-color-callout-info-border));
     border-radius: var(--vds-yoopta-radius-block);
-    border: 1px solid var(--vds-yoopta-color-callout-info-border);
-    background: var(--vds-yoopta-color-callout-info-bg);
-    color: var(--vds-yoopta-color-callout-info-text);
+    background: var(--vds-yoopta-callout-bg, var(--vds-yoopta-color-callout-info-bg));
+    color: var(--vds-yoopta-color-text);
   }
-  .vds-yoopta-editor [data-meta-theme="info"] [data-element-type="Callout"] > *,
-  .vds-yoopta-editor [data-element-type="Callout"][data-theme="info"] > * {
-    border-color: var(--vds-yoopta-color-callout-info-border);
-    background: var(--vds-yoopta-color-callout-info-bg);
-    color: var(--vds-yoopta-color-callout-info-text);
+
+  .vds-yoopta-editor [data-element-type="callout"]::before {
+    content: "" / "";
+    position: absolute;
+    inset-block-start: calc(var(--vds-space-3) + (var(--vds-yoopta-line) - var(--vds-yoopta-sign-size)) / 2);
+    inset-inline-start: var(--vds-space-3);
+    inline-size: var(--vds-yoopta-sign-size);
+    block-size: var(--vds-yoopta-sign-size);
+    background: var(--vds-yoopta-callout-ink, var(--vds-yoopta-color-callout-info-text));
+    mask: var(--vds-yoopta-callout-sign, url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="black" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 18 0a9 9 0 0 0 -18 0"/><path d="M12 9h.01"/><path d="M11 12h1v4h1"/></svg>')) center / contain no-repeat;
   }
-  .vds-yoopta-editor [data-meta-theme="success"] [data-element-type="Callout"] > *,
-  .vds-yoopta-editor [data-element-type="Callout"][data-theme="success"] > * {
-    border-color: var(--vds-yoopta-color-callout-success-border);
-    background: var(--vds-yoopta-color-callout-success-bg);
-    color: var(--vds-yoopta-color-callout-success-text);
+
+  .vds-yoopta-editor__block[data-tone="success"] {
+    --vds-yoopta-callout-bg: var(--vds-yoopta-color-callout-success-bg);
+    --vds-yoopta-callout-border: var(--vds-yoopta-color-callout-success-border);
+    --vds-yoopta-callout-ink: var(--vds-yoopta-color-callout-success-text);
+    --vds-yoopta-callout-sign: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="black" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h1m8 -9v1m8 8h1m-15.4 -6.4l.7 .7m12.1 -.7l-.7 .7"/><path d="M9 16a5 5 0 1 1 6 0a3.5 3.5 0 0 0 -1 3a2 2 0 0 1 -4 0a3.5 3.5 0 0 0 -1 -3"/><path d="M9.7 17l4.6 0"/></svg>');
   }
-  .vds-yoopta-editor [data-meta-theme="warning"] [data-element-type="Callout"] > *,
-  .vds-yoopta-editor [data-element-type="Callout"][data-theme="warning"] > * {
-    border-color: var(--vds-yoopta-color-callout-warning-border);
-    background: var(--vds-yoopta-color-callout-warning-bg);
-    color: var(--vds-yoopta-color-callout-warning-text);
+
+  .vds-yoopta-editor__block[data-tone="warning"] {
+    --vds-yoopta-callout-bg: var(--vds-yoopta-color-callout-warning-bg);
+    --vds-yoopta-callout-border: var(--vds-yoopta-color-callout-warning-border);
+    --vds-yoopta-callout-ink: var(--vds-yoopta-color-callout-warning-text);
+    --vds-yoopta-callout-sign: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="black" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 9v4"/><path d="M10.363 3.591l-8.106 13.534a1.914 1.914 0 0 0 1.636 2.871h16.214a1.914 1.914 0 0 0 1.636 -2.87l-8.106 -13.536a1.914 1.914 0 0 0 -3.274 0"/><path d="M12 16h.01"/></svg>');
   }
-  .vds-yoopta-editor [data-meta-theme="danger"] [data-element-type="Callout"] > *,
-  .vds-yoopta-editor [data-element-type="Callout"][data-theme="danger"] > * {
-    border-color: var(--vds-yoopta-color-callout-danger-border);
-    background: var(--vds-yoopta-color-callout-danger-bg);
-    color: var(--vds-yoopta-color-callout-danger-text);
+
+  .vds-yoopta-editor__block[data-tone="danger"] {
+    --vds-yoopta-callout-bg: var(--vds-yoopta-color-callout-danger-bg);
+    --vds-yoopta-callout-border: var(--vds-yoopta-color-callout-danger-border);
+    --vds-yoopta-callout-ink: var(--vds-yoopta-color-callout-danger-text);
+    --vds-yoopta-callout-sign: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="black" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9.101v5.798c0 .53 .211 1.039 .586 1.415l4.1 4.1c.375 .375 .884 .586 1.415 .586h5.799c.53 0 1.039 -.211 1.414 -.586l4.1 -4.1c.375 -.375 .586 -.884 .586 -1.415v-5.798c0 -.53 -.211 -1.039 -.586 -1.415l-4.1 -4.1c-.375 -.375 -.884 -.586 -1.414 -.586l-5.799 0c-.53 0 -1.039 .211 -1.415 .586l-4.1 4.1c-.375 .375 -.586 .884 -.586 1.415"/><path d="M12 8v4"/><path d="M12 16h.01"/></svg>');
+  }
+
+  .vds-yoopta-editor__block[data-tone="neutral"] {
+    --vds-yoopta-callout-bg: var(--vds-color-bg-subtle);
+    --vds-yoopta-callout-border: var(--vds-color-border);
+    --vds-yoopta-callout-ink: var(--vds-yoopta-color-text-muted);
+    --vds-yoopta-callout-sign: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="black" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 20l7 -7"/><path d="M13 20v-6a1 1 0 0 1 1 -1h6v-7a2 2 0 0 0 -2 -2h-12a2 2 0 0 0 -2 2v12a2 2 0 0 0 2 2h7"/></svg>');
   }
 
   /* ————————————————————————————————————————————————
@@ -278,19 +395,83 @@
   .vds-yoopta-editor iframe {
     max-inline-size: 100%;
     border-radius: var(--vds-yoopta-radius-block);
-    border: 1px solid var(--vds-yoopta-color-border);
+    background: var(--vds-color-bg-muted);
   }
 
   .vds-yoopta-editor__media {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    margin-block: var(--vds-space-2);
+    display: grid;
+    justify-items: center;
+    gap: var(--vds-space-1-5);
+    margin: 0;
   }
+
   .vds-yoopta-editor__media img,
   .vds-yoopta-editor__media video {
-    inline-size: auto;
+    inline-size: 100%;
     max-inline-size: 100%;
+  }
+
+  /* The widths the native editor gives a picture: half, three quarters, all. */
+  .vds-yoopta-editor__media[data-width="small"] > :is(img, video) { inline-size: 50%; }
+  .vds-yoopta-editor__media[data-width="wide"] > :is(img, video) { inline-size: 75%; }
+
+  .vds-yoopta-editor__caption {
+    color: var(--vds-yoopta-color-text-muted);
+    font-size: var(--vds-text-sm);
+    line-height: var(--vds-leading-normal);
+    text-align: center;
+  }
+
+  .vds-yoopta-editor__file-card a {
+    display: flex !important;
+    align-items: center;
+    gap: var(--vds-space-3);
+    padding: var(--vds-space-3);
+    border: 1px solid var(--vds-color-border);
+    border-radius: var(--vds-yoopta-radius-block);
+    background: var(--vds-color-bg-subtle);
+    color: var(--vds-yoopta-color-text) !important;
+    text-decoration: none !important;
+    transition: background-color var(--vds-yoopta-duration) var(--vds-yoopta-ease);
+  }
+
+  .vds-yoopta-editor__file-card a:hover {
+    background: var(--vds-color-surface-hover);
+  }
+
+  /* The sign of a file stands on a small tile, as in the native editor. */
+  .vds-yoopta-editor__file-card-icon {
+    flex: none;
+    display: grid;
+    place-items: center;
+    inline-size: var(--vds-size-sm);
+    block-size: var(--vds-size-sm);
+    border-radius: var(--vds-yoopta-radius-control);
+    background: var(--vds-color-bg-muted);
+    color: var(--vds-yoopta-color-text-muted);
+  }
+
+  .vds-yoopta-editor__file-card-info {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: var(--vds-space-0-5);
+    min-inline-size: 0;
+  }
+
+  .vds-yoopta-editor__file-card-name {
+    font-size: var(--vds-text-sm);
+    font-weight: var(--vds-font-weight-medium);
+    line-height: var(--vds-leading-normal);
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .vds-yoopta-editor__file-card-size {
+    font-size: var(--vds-text-xs);
+    line-height: var(--vds-leading-normal);
+    color: var(--vds-yoopta-color-text-muted);
   }
 
   .vds-yoopta-editor__upload {
@@ -368,42 +549,6 @@
     to { transform: rotate(360deg); }
   }
 
-  .vds-yoopta-editor__file-card {
-    margin-block: var(--vds-space-2);
-  }
-  .vds-yoopta-editor__file-card a {
-    display: flex !important;
-    align-items: center;
-    gap: var(--vds-space-3);
-    padding: var(--vds-space-3) var(--vds-space-4);
-    border: 1px solid var(--vds-yoopta-color-border);
-    border-radius: var(--vds-yoopta-radius-block);
-    background: var(--vds-yoopta-color-surface-raised);
-    color: var(--vds-yoopta-color-text) !important;
-    text-decoration: none !important;
-    transition: background-color var(--vds-yoopta-duration) var(--vds-yoopta-ease);
-  }
-  .vds-yoopta-editor__file-card a:hover {
-    background: var(--vds-color-surface-hover);
-  }
-  .vds-yoopta-editor__file-card-info {
-    flex: 1;
-    display: flex;
-    flex-direction: column;
-    gap: var(--vds-space-0-5);
-    min-inline-size: 0;
-  }
-  .vds-yoopta-editor__file-card-name {
-    font-weight: var(--vds-font-weight-medium);
-    overflow: hidden;
-    text-overflow: ellipsis;
-    white-space: nowrap;
-  }
-  .vds-yoopta-editor__file-card-size {
-    font-size: var(--vds-text-xs);
-    color: var(--vds-yoopta-color-text-muted);
-  }
-
   .vds-yoopta-editor [data-element-type="File"] > * {
     display: flex;
     align-items: center;
@@ -411,104 +556,191 @@
   }
 
   /* ————————————————————————————————————————————————
-     Tables
+     Tables: the frame of the DataTable, a line between cells.
      ———————————————————————————————————————————————— */
   .vds-yoopta-editor table {
     border-collapse: separate;
     border-spacing: 0;
     inline-size: 100%;
-    border: 1px solid var(--vds-yoopta-color-border);
-    border-radius: var(--vds-yoopta-radius-block);
+    margin: 0;
+    /* Every cell draws the line before it and above it, so a merged cell
+       needs no special case; the table closes the far side and the bottom. */
+    border: 0 solid var(--vds-yoopta-color-table-border);
+    border-inline-end-width: 1px;
+    border-block-end-width: 1px;
+    border-radius: var(--vds-radius-data-table, var(--vds-yoopta-radius-block));
     overflow: hidden;
-    margin-block: var(--vds-space-2);
+    font-size: var(--vds-text-sm);
+    line-height: var(--vds-leading-normal);
   }
+
   .vds-yoopta-editor th,
   .vds-yoopta-editor td {
-    border-block-start: 1px solid var(--vds-yoopta-color-border);
-    border-inline-start: 1px solid var(--vds-yoopta-color-border);
-    padding: var(--vds-space-2) var(--vds-space-3);
+    border-block-start: 1px solid var(--vds-yoopta-color-table-border);
+    border-inline-start: 1px solid var(--vds-yoopta-color-table-border);
+    padding: var(--vds-space-2-5) var(--vds-space-3);
     text-align: start;
     vertical-align: top;
   }
-  .vds-yoopta-editor tr:first-child > th,
-  .vds-yoopta-editor tr:first-child > td {
-    border-block-start: none;
+
+  /* A table whose document gives its columns a width is as wide as they are. */
+  .vds-yoopta-editor table[data-sized] {
+    inline-size: auto;
+    table-layout: fixed;
   }
-  .vds-yoopta-editor th:first-child,
-  .vds-yoopta-editor td:first-child {
-    border-inline-start: none;
-  }
-  .vds-yoopta-editor th {
-    background: var(--vds-yoopta-color-surface-raised);
+
+  .vds-yoopta-editor th,
+  .vds-yoopta-editor td[data-header] {
+    background: var(--vds-color-bg-subtle);
     font-weight: var(--vds-font-weight-semibold);
     color: var(--vds-yoopta-color-text);
   }
 
   /* ————————————————————————————————————————————————
-     Accordion — Yoopta blocks rendered via Virtari Accordion compound,
-     so nothing extra needed beyond a small block-level margin.
+     Accordion — Yoopta blocks rendered via the Virtari Accordion compound.
      ———————————————————————————————————————————————— */
-  .vds-yoopta-editor__accordion {
-    margin-block: var(--vds-space-2);
-  }
   .vds-yoopta-editor__accordion-heading {
     flex: 1;
     text-align: start;
   }
 
-  /* ————————————————————————————————————————————————
-     Tabs
-     ———————————————————————————————————————————————— */
-  .vds-yoopta-editor [data-element-type="Tabs"] [role="tablist"] {
-    display: flex;
-    gap: var(--vds-space-1);
-    border-block-end: 1px solid var(--vds-yoopta-color-border);
-    margin-block-end: var(--vds-space-2);
+  /* A group of toggles: one frame, a line between the rows, the sign before
+     the title. The measures are the editor's, not the accordion's own. */
+  .vds-yoopta-editor .vds-yoopta-editor__accordion {
+    --accordion-color-border: var(--vds-color-border);
+    --accordion-item-radius: var(--vds-yoopta-radius-block);
+    --accordion-trigger-gap: 0;
+    --accordion-trigger-padding-block: var(--vds-space-2-5);
+    --accordion-trigger-padding-inline: var(--vds-space-3);
+    --accordion-trigger-font-size: var(--vds-text-base);
+    --accordion-trigger-line-height: var(--vds-leading-relaxed);
+    --accordion-content-font-size: var(--vds-text-base);
+    --accordion-content-line-height: var(--vds-leading-relaxed);
+    --accordion-content-padding-block-start: 0;
+    --accordion-content-padding-block-end: var(--vds-space-2-5);
+    --accordion-content-padding-inline: var(--vds-space-3);
+    --accordion-color-text-muted: var(--vds-yoopta-color-text);
+    --accordion-bg: transparent;
+    --accordion-bg-hover: transparent;
   }
-  .vds-yoopta-editor [data-element-type="Tabs"] [role="tab"] {
-    padding: var(--vds-space-2) var(--vds-space-3);
-    background: transparent;
-    border: none;
-    border-block-end: 2px solid transparent;
-    color: var(--vds-yoopta-color-text-muted);
-    font: inherit;
-    cursor: pointer;
-    transition: color var(--vds-yoopta-duration) var(--vds-yoopta-ease),
-      border-color var(--vds-yoopta-duration) var(--vds-yoopta-ease);
+
+  .vds-yoopta-editor .vds-yoopta-editor__accordion .vds-accordion-trigger {
+    justify-content: flex-start;
   }
-  .vds-yoopta-editor [data-element-type="Tabs"] [role="tab"][aria-selected="true"] {
-    color: var(--vds-yoopta-color-text);
-    border-block-end-color: var(--vds-yoopta-color-accent);
+
+  .vds-yoopta-editor .vds-yoopta-editor__accordion .vds-accordion-icon {
+    display: none;
+  }
+
+  .vds-yoopta-editor .vds-yoopta-editor__accordion .vds-accordion-trigger::before {
+    content: "";
+    flex: none;
+    inline-size: var(--vds-yoopta-sign-size);
+    block-size: var(--vds-yoopta-sign-size);
+    margin-inline-end: calc(var(--vds-yoopta-marker-column) - var(--vds-yoopta-sign-size));
+    background: var(--vds-yoopta-color-text-muted);
+    mask: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="black" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6l-6 6"/></svg>') center / contain no-repeat;
+    transition: rotate var(--vds-duration-fast) var(--vds-ease-out);
+  }
+
+  .vds-yoopta-editor .vds-yoopta-editor__accordion .vds-accordion-trigger:dir(rtl)::before {
+    rotate: 180deg;
+  }
+
+  .vds-yoopta-editor .vds-yoopta-editor__accordion .vds-accordion-trigger[data-state="open"]::before {
+    rotate: 90deg;
+  }
+
+  .vds-yoopta-editor .vds-yoopta-editor__accordion .vds-accordion-content {
+    padding-inline-start: var(--vds-yoopta-marker-column);
+  }
+
+  /* One toggle on its own has no frame. */
+  .vds-yoopta-editor__block[data-single] .vds-yoopta-editor__accordion {
+    --accordion-trigger-padding-block: 0;
+    --accordion-trigger-padding-inline: 0;
+    --accordion-content-padding-block-end: 0;
+    --accordion-content-padding-inline: 0;
+    border: 0;
+    border-radius: 0;
+  }
+
+  /* A toggle with nothing typed under its title: the empty line is a place to
+     write, so it is kept while editing only. */
+  .vds-yoopta-editor[data-readonly] .vds-accordion-content:not(:has([data-slate-string])) {
+    display: none;
+  }
+
+  .vds-yoopta-editor__block[data-align="justify"] {
+    text-align: justify;
   }
 
   /* ————————————————————————————————————————————————
-     Steps
+     Tabs
      ———————————————————————————————————————————————— */
-  .vds-yoopta-editor [data-element-type="Steps"] ol {
-    list-style: none;
-    padding: 0;
+  .vds-yoopta-editor__tabs {
+    display: flex;
+    flex-direction: column;
+    gap: var(--vds-space-3);
   }
-  .vds-yoopta-editor [data-element-type="Steps"] li {
-    position: relative;
-    padding-inline-start: var(--vds-space-8);
-    padding-block: var(--vds-space-3);
-    counter-increment: step;
+
+  /* ————————————————————————————————————————————————
+     Steps: a numbered dot, a line down to the next one, a title and its text.
+     ———————————————————————————————————————————————— */
+  .vds-yoopta-editor [data-element-type="step-list"] {
+    counter-reset: vds-yoopta-step;
   }
-  .vds-yoopta-editor [data-element-type="Steps"] li::before {
-    content: counter(step);
-    position: absolute;
-    inset-inline-start: 0;
-    inset-block-start: var(--vds-space-3);
-    inline-size: 1.5rem;
-    block-size: 1.5rem;
+
+  .vds-yoopta-editor [data-element-type="step-list-item"] {
+    display: grid;
+    grid-template-columns: var(--vds-size-2xs) minmax(0, 1fr);
+    grid-template-rows: auto 1fr;
+    column-gap: var(--vds-space-3);
+    counter-increment: vds-yoopta-step;
+  }
+
+  .vds-yoopta-editor [data-element-type="step-list-item"]::before {
+    content: counter(vds-yoopta-step);
+    grid-area: 1 / 1;
+    display: grid;
+    place-items: center;
+    inline-size: var(--vds-size-2xs);
+    block-size: var(--vds-size-2xs);
     border-radius: var(--vds-radius-full);
-    background: var(--vds-yoopta-color-accent);
-    color: var(--vds-yoopta-color-accent-text);
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    font-size: var(--vds-text-xs);
+    background: var(--vds-color-primary-bg);
+    color: var(--vds-color-primary-text);
+    font-size: var(--vds-text-sm);
     font-weight: var(--vds-font-weight-semibold);
+    font-variant-numeric: tabular-nums;
+    line-height: var(--vds-leading-none);
+  }
+
+  .vds-yoopta-editor [data-element-type="step-list-item"]:not(:last-child)::after {
+    content: "";
+    grid-area: 2 / 1;
+    justify-self: center;
+    inline-size: 1px;
+    margin-block: var(--vds-space-1);
+    background: var(--vds-color-border);
+  }
+
+  .vds-yoopta-editor [data-element-type="step-list-item-heading"] {
+    grid-area: 1 / 2;
+    margin: 0;
+    padding-block: var(--vds-space-0-5) var(--vds-space-1);
+    font-size: var(--vds-text-base);
+    font-weight: var(--vds-font-weight-semibold);
+    line-height: var(--vds-leading-snug);
+    color: var(--vds-yoopta-color-text);
+  }
+
+  .vds-yoopta-editor [data-element-type="step-list-item-content"] {
+    grid-area: 2 / 2;
+    padding-block-end: var(--vds-space-4);
+  }
+
+  .vds-yoopta-editor [data-element-type="step-list-item"]:last-child > [data-element-type="step-list-item-content"] {
+    padding-block-end: 0;
   }
 
   /* ————————————————————————————————————————————————
@@ -516,14 +748,8 @@
      ———————————————————————————————————————————————— */
   .vds-yoopta-editor [data-element-type="mention"],
   .vds-yoopta-editor [data-mention] {
-    display: inline-flex;
-    align-items: center;
-    gap: var(--vds-space-1);
-    padding: 0.125em 0.375em;
-    border-radius: var(--vds-yoopta-radius-control);
-    background: var(--vds-color-primary-bg-subtle);
+    background: var(--vds-color-primary-bg);
     color: var(--vds-color-primary-text);
-    font-weight: var(--vds-font-weight-medium);
   }
 
   /* ————————————————————————————————————————————————
@@ -531,13 +757,19 @@
      ———————————————————————————————————————————————— */
   .vds-yoopta-editor strong { font-weight: var(--vds-font-weight-bold); }
   .vds-yoopta-editor em { font-style: italic; }
-  .vds-yoopta-editor u { text-decoration: underline; text-underline-offset: 2px; }
+  .vds-yoopta-editor u { text-decoration: underline; }
   .vds-yoopta-editor s { text-decoration: line-through; }
+
   .vds-yoopta-editor mark {
-    background: var(--vds-color-warning-bg);
-    color: var(--vds-color-warning-text);
-    padding: 0.05em 0.15em;
-    border-radius: var(--vds-yoopta-radius-control);
+    background: var(--vds-color-warning-bg-hover);
+    color: inherit;
+  }
+
+  /* Three quarters of the size around it, once: the browser's own smaller
+     size for these would make it smaller again. */
+  .vds-yoopta-editor :is(sub, sup) {
+    font-size: 0.75em;
+    line-height: 0;
   }
 
   /* ————————————————————————————————————————————————
@@ -818,64 +1050,22 @@
     content: "" !important;
   }
 
-  /* TodoList — checkbox + line-through when checked */
-  .vds-yoopta-editor__todo {
-    list-style: none;
-    padding: 0;
-    margin: 0;
-  }
-  .vds-yoopta-editor__todo-item {
-    display: flex;
-    align-items: flex-start;
-    gap: var(--vds-space-2);
-    padding-block: 0.125rem;
-  }
-  .vds-yoopta-editor__todo-check {
-    flex-shrink: 0;
-    background: transparent;
-    border: none;
-    padding: 0;
-    margin-block-start: 2px;
-    color: var(--vds-yoopta-color-text-muted);
-    cursor: pointer;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    transition: color var(--vds-yoopta-duration) var(--vds-yoopta-ease);
-  }
-  .vds-yoopta-editor__todo[data-checked] .vds-yoopta-editor__todo-check {
-    color: var(--vds-color-primary-solid);
-  }
-  .vds-yoopta-editor__todo-check:hover {
-    color: var(--vds-yoopta-color-text);
-  }
-  .vds-yoopta-editor__todo-text {
-    flex: 1;
-    min-inline-size: 0;
-  }
-  .vds-yoopta-editor__todo[data-checked] .vds-yoopta-editor__todo-text {
-    text-decoration: line-through;
-    color: var(--vds-yoopta-color-text-muted);
-  }
-
-  /* Carousel — horizontal scroll-snap rail */
+  /* Carousel: one slide at a time, moved by scrolling sideways. */
   .vds-yoopta-editor__carousel {
     display: flex;
-    gap: var(--vds-space-3);
     overflow-x: auto;
     scroll-snap-type: x mandatory;
-    padding-block: var(--vds-space-2);
     scrollbar-width: thin;
   }
+
   .vds-yoopta-editor__carousel-slide {
-    flex: 0 0 auto;
-    inline-size: 18rem;
-    min-block-size: 9rem;
+    flex: 0 0 100%;
+    display: flex;
+    flex-direction: column;
+    gap: var(--vds-space-2);
+    min-inline-size: 0;
+    padding-inline: var(--vds-space-1);
     scroll-snap-align: start;
-    border: 1px solid var(--vds-yoopta-color-border);
-    border-radius: var(--vds-yoopta-radius-popover);
-    padding: var(--vds-space-3);
-    background: var(--vds-yoopta-color-surface-raised);
   }
 
   /* ————————————————————————————————————————————————

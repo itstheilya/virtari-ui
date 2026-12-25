@@ -3,10 +3,17 @@ import type { Theme } from "@virtari-packages/native-core";
 import { withAlpha } from "@virtari-packages/native-utils";
 import type { EnrichedTextHtmlStyle, HtmlStyle } from "./engine";
 
+/*
+ * The look of a document is docs/editor-content.md, one table for every editor of Virtari. The engine draws the text itself and
+ * takes only the values below, so what it cannot be told (the distance between blocks, the line height of a heading, a table) is
+ * listed in that file as a difference. scripts/editor-look.mjs measures the rest.
+ */
 export const RICH = {
   quoteBar: 3,
   bullet: 6,
-  checkbox: 20,
+  checkbox: 16,
+  /** The column a bullet, a number or a checkbox stands in. */
+  marker: 24,
   /** Lines a field shows when empty. */
   minRows: 3,
   /** Widest an inserted image is drawn. */
@@ -52,14 +59,15 @@ export function richHtmlStyle(theme: Theme, indicators: string[] = []): HtmlStyl
     h4: { fontSize: fontSize.lg, bold: true },
     h5: { fontSize: fontSize.base, bold: true },
     h6: { fontSize: fontSize.sm, bold: true },
-    blockquote: { borderColor: color.borderInteractive, borderWidth: RICH.quoteBar, gapWidth: space[3], color: color.textMuted },
-    codeblock: { color: color.text, backgroundColor: color.surfaceContainerHigh, borderRadius: theme.radius.sm },
-    code: { color: color.text, backgroundColor: color.surfaceContainerHigh },
+    blockquote: { borderColor: color.borderStrong, borderWidth: RICH.quoteBar, gapWidth: space[3], color: color.textMuted },
+    codeblock: { color: color.text, backgroundColor: color.surfaceContainer, borderRadius: theme.radius.editorBlock },
+    code: { color: color.text, backgroundColor: color.bgMuted },
     a: { color: color.textLink, textDecorationLine: "underline", pressColor: color.primaryText },
     mention: indicators.length ? Object.fromEntries(indicators.map((indicator) => [indicator, mention])) : mention,
-    ol: { gapWidth: space[2], marginLeft: space[2], markerFontWeight: theme.fontWeight.medium, markerColor: color.textMuted },
-    ul: { bulletColor: color.textMuted, bulletSize: RICH.bullet, marginLeft: space[2], gapWidth: space[2] },
-    ulCheckbox: { boxSize: RICH.checkbox, gapWidth: space[2], marginLeft: space[1], boxColor: color.primarySolid },
+    // Margin, marker and gap add up to the marker column, so the text of a list starts where it does in every editor.
+    ol: { gapWidth: space[1.5], marginLeft: space[1], markerFontWeight: theme.fontWeight.normal, markerColor: color.textMuted },
+    ul: { bulletColor: color.textMuted, bulletSize: RICH.bullet, marginLeft: (RICH.marker - RICH.bullet) / 2, gapWidth: (RICH.marker - RICH.bullet) / 2 },
+    ulCheckbox: { boxSize: RICH.checkbox, gapWidth: RICH.marker - RICH.checkbox, marginLeft: 0, boxColor: color.primarySolid },
   };
 }
 

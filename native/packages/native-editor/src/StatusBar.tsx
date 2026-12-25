@@ -2,8 +2,8 @@ import { useMemo } from "react";
 import { View } from "react-native";
 import { BaseText, useTheme } from "@virtari-packages/native-core";
 import type { EditorLabels } from "./labels";
-import { editorMetrics } from "./model";
-import type { EditorValue } from "./types";
+import { editorMetrics } from "@virtari-packages/native-editor-document";
+import type { EditorValue } from "@virtari-packages/native-editor-document";
 
 /** Words and characters under the document, and how much of `maxLength` is used. */
 export function StatusBar({ value, maxLength, labels }: { value: EditorValue; maxLength?: number; labels: EditorLabels["status"] }) {

@@ -60,7 +60,7 @@ describe("RichEditor", () => {
     resetEngine();
     await mount(<RichEditor />, { theme: "dark" });
     expect(engine.props.htmlStyle.a.color).toBe(dark.color.textLink);
-    expect(engine.props.htmlStyle.codeblock.backgroundColor).toBe(dark.color.surfaceContainerHigh);
+    expect(engine.props.htmlStyle.codeblock.backgroundColor).toBe(dark.color.surfaceContainer);
     expect(engine.props.style.color).toBe(dark.color.text);
   });
 

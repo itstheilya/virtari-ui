@@ -1,4 +1,4 @@
-import type { EditorAlignment, EditorBlockType, EditorCalloutTone, EditorColorKey, EditorImageWidth, EditorMarkType, EditorTableAction } from "./types";
+import type { EditorAlignment, EditorBlockType, EditorCalloutTone, EditorColorKey, EditorImageWidth, EditorMarkType, EditorTableAction } from "@virtari-packages/native-editor-document";
 
 /** Every word the editor says or shows by itself. Pass `labels` to translate them. */
 export interface EditorLabels {

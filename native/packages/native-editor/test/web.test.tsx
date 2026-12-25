@@ -6,7 +6,7 @@ import {
   type EditorBlock, type EditorTable, type EditorTableCell, type EditorValue,
 } from "../src";
 import { fileSize } from "../src/Editor.tokens";
-import { withUnitText } from "../src/model";
+import { withUnitText } from "@virtari-packages/native-editor-document";
 
 const c = (id: string, text = "", more: Partial<EditorTableCell> = {}): EditorTableCell => ({ id, text, ...more });
 /** 3 by 3: `a1` covers two columns, `b1` two rows. */

@@ -103,7 +103,7 @@ export interface EditorBlock extends EditorText {
   caption?: string;
   /** `image` only. Default `full`. */
   width?: EditorImageWidth;
-  /** Nesting, 0 to 5. List items nest; any block under a toggle belongs to it while it is indented further. */
+  /** Nesting, 0 to 7, as in the web editor. List items nest; any block under a toggle belongs to it while it is indented further. */
   indent?: number;
   align?: EditorAlignment;
   /** `callout` only. Default `info`. */

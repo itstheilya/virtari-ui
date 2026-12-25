@@ -2,14 +2,14 @@ import { useState } from "react";
 import { Platform, Share } from "react-native";
 import { useEvent } from "@virtari-packages/native-utils";
 import type { EditorCore } from "./core";
-import { toHTML } from "./html-write";
-import { toMarkdown } from "./markdown";
+import { toHTML } from "@virtari-packages/native-editor-document";
+import { toMarkdown } from "@virtari-packages/native-editor-document";
 import {
   addMark, cellKey, createBlock, createBlockId, createItem, createTable, itemKey, duplicateBlocks, editTable, getUnit, hasMark, indentBlock, isTextBlock, markAt, moveBlocks,
   removeBlocks, removeMark, setBlockType, toPlainText, toggleMark,
-} from "./model";
+} from "@virtari-packages/native-editor-document";
 import type { EditorBlockRenderer } from "./row-types";
-import type { EditorAlignment, EditorBlock, EditorBlockType, EditorCommentThread, EditorSelection, EditorTableAction, EditorToggleMark, EditorValue } from "./types";
+import type { EditorAlignment, EditorBlock, EditorBlockType, EditorCommentThread, EditorSelection, EditorTableAction, EditorToggleMark, EditorValue } from "@virtari-packages/native-editor-document";
 
 export interface EditorImage { src: string; alt?: string; caption?: string; aspectRatio?: number }
 export interface EditorCopy { text: string; markdown: string; html: string; blocks: EditorBlock[] }

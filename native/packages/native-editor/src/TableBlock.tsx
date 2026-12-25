@@ -4,8 +4,8 @@ import { useTheme } from "@virtari-packages/native-core";
 import { BlockInput } from "./BlockInput";
 import { markedText } from "./BlockText";
 import { highlightColor } from "./colors";
-import { EDITOR, textAlignOf } from "./Editor.tokens";
-import { cellKey, tableLayout } from "./model";
+import { EDITOR, smallText, textAlignOf } from "./Editor.tokens";
+import { cellKey, tableLayout } from "@virtari-packages/native-editor-document";
 import type { EditorBlockRowProps } from "./row-types";
 
 /** How wide a column is: the room shared out, but never so narrow that words break or so wide that a small table spans a tablet. */
@@ -26,13 +26,13 @@ export default function TableBlock({ block, shared, forced, resync, found }: Pic
   const even = columnWidth(available - 2, rows[0]?.length ?? 1);
   const widthOf = (column: number) => { const own = table?.widths?.[column]; return typeof own === "number" && own > 0 ? Math.max(EDITOR.columnLeast, Math.round(own)) : even; };
   const span = (column: number, count: number) => { let total = 0; for (let c = column; c < column + count; c++) total += widthOf(c); return total; };
-  const text = theme.type("sm", "normal", "normal");
+  const text = smallText(theme);
   const edge = theme.color.border;
   return (
     // Until the width is known the columns are at their narrowest, so the table is drawn but not shown.
     <View testID={`editor-table-${block.id}`} style={{ flex: 1, opacity: available ? 1 : 0 }} onLayout={(event) => setAvailable(event.nativeEvent.layout.width)}>
-      <ScrollView horizontal nestedScrollEnabled keyboardShouldPersistTaps="handled" showsHorizontalScrollIndicator contentContainerStyle={{ paddingBottom: theme.space[1] }}>
-        <View role="table" style={{ borderWidth: 1, borderColor: edge, borderRadius: theme.radius.md, overflow: "hidden" }}>
+      <ScrollView horizontal nestedScrollEnabled keyboardShouldPersistTaps="handled" showsHorizontalScrollIndicator>
+        <View role="table" style={{ borderWidth: 1, borderColor: edge, borderRadius: theme.radius.dataTable, overflow: "hidden" }}>
           {rows.map((cells, row) => (
             <View key={row} role="row" style={{ flexDirection: "row" }}>
               {cells.map((cell, column) => {

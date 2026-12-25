@@ -22,6 +22,8 @@
     border: var(--_vds-editor-border-width) solid var(--vds-editor-border);
     border-radius: var(--vds-editor-radius);
     background: var(--vds-editor-bg);
+    /* The bars read in the typeface of the document, whatever the page uses. */
+    font-family: var(--vds-font-sans, ui-sans-serif, system-ui, sans-serif);
     -webkit-backdrop-filter: var(--vds-control-backdrop, none);
     backdrop-filter: var(--vds-control-backdrop, none);
     /* Outside the box: the bands inside sit flush and would cover an inset line. */
@@ -1092,6 +1094,8 @@
     outline: none;
     overflow: visible;
     caret-color: var(--vds-editor-border-focus);
+    /* One level of nesting, for the blocks Lexical indents by itself. */
+    --lexical-indent-base-value: var(--vds-editor-indent);
   }
 
   .vds-editor-content > *:first-child {
@@ -1124,54 +1128,60 @@
   }
 
   .vds-editor-paragraph {
-    margin: 0 0 var(--vds-space-3, 0.75rem);
+    margin: var(--vds-space-3, 0.75rem) 0 0;
   }
 
   .vds-editor-heading {
     margin: 0;
+    color: var(--vds-editor-text);
     font-weight: var(--vds-font-weight-bold, 700);
     line-height: var(--vds-leading-tight, 1.25);
-    letter-spacing: var(--vds-tracking-tight, -0.025em);
   }
 
   .vds-editor-heading-h1 {
-    margin-block: var(--vds-space-5, 1.25rem) var(--vds-space-3, 0.75rem);
+    margin-block-start: var(--vds-space-6, 1.5rem);
     font-size: var(--vds-text-3xl, 1.875rem);
   }
 
   .vds-editor-heading-h2 {
-    margin-block: var(--vds-space-4, 1rem) var(--vds-space-3, 0.75rem);
+    margin-block-start: var(--vds-space-6, 1.5rem);
     font-size: var(--vds-text-2xl, 1.5rem);
   }
 
   .vds-editor-heading-h3 {
-    margin-block: var(--vds-space-4, 1rem) var(--vds-space-2, 0.5rem);
+    margin-block-start: var(--vds-space-5, 1.25rem);
     font-size: var(--vds-text-xl, 1.25rem);
   }
 
   .vds-editor-heading-h4,
   .vds-editor-heading-h5,
   .vds-editor-heading-h6 {
-    margin-block: var(--vds-space-3, 0.75rem) var(--vds-space-2, 0.5rem);
+    margin-block-start: var(--vds-space-4, 1rem);
     font-size: var(--vds-text-lg, 1.125rem);
+    line-height: var(--vds-leading-snug, 1.375);
+  }
+
+  .vds-editor-heading-h5 {
+    font-size: var(--vds-text-base, 1rem);
+  }
+
+  .vds-editor-heading-h6 {
+    color: var(--vds-editor-text-muted);
+    font-size: var(--vds-text-sm, 0.875rem);
   }
 
   .vds-editor-quote {
-    margin: var(--vds-space-4, 1rem) 0;
-    padding-inline: var(--vds-space-4, 1rem);
-    padding-block: var(--vds-space-3, 0.75rem);
-    border-inline-start: 3px solid var(--vds-editor-quote-border);
-    border-radius: var(--vds-editor-radius-surface, 0.75rem);
+    margin: var(--vds-space-3, 0.75rem) 0 0;
+    padding: 0;
+    padding-inline-start: var(--vds-space-3, 0.75rem);
+    border-inline-start: var(--vds-editor-quote-bar) solid var(--vds-editor-quote-border);
     background: var(--vds-editor-quote-bg);
     color: var(--vds-editor-text-muted);
-    font-style: italic;
   }
 
   .vds-editor-link {
     color: var(--vds-editor-link);
     text-decoration: underline;
-    text-decoration-thickness: 0.08em;
-    text-underline-offset: 0.18em;
   }
 
   .vds-editor-text-bold {
@@ -1184,30 +1194,27 @@
 
   .vds-editor-text-underline {
     text-decoration: underline;
-    text-underline-offset: 0.18em;
   }
 
   .vds-editor-text-strikethrough {
     text-decoration: line-through;
   }
 
+  /* Lexical wraps the run in a `code` of its own, whose typeface would
+     otherwise set the height of the line. */
+  .vds-editor-content :is(p, li, h1, h2, h3, h4, h5, h6, blockquote, td, th, div) > code:not(.vds-editor-code) {
+    line-height: var(--vds-leading-none, 1);
+  }
+
   .vds-editor-text-code {
-    padding-inline: 0.35em;
-    padding-block: 0.12em;
-    border-radius: var(--vds-editor-radius-control-sm, 0.25rem);
+    /* Another typeface must not make its line taller. */
+    line-height: var(--vds-leading-none, 1);
     background: var(--vds-editor-inline-code-bg);
     font-family: var(--vds-font-mono, ui-monospace, monospace);
-    font-size: 0.92em;
   }
 
   .vds-editor-text-highlight {
-    padding-inline: 0.12em;
-    border-radius: var(--vds-editor-radius-control-sm, 0.25rem);
-    background: color-mix(
-      in oklch,
-      var(--vds-color-warning-bg-active, #fde68a) 74%,
-      transparent
-    );
+    background: var(--vds-color-warning-bg-hover, #fde68a);
   }
 
   .vds-editor-text-lowercase {
@@ -1223,22 +1230,23 @@
   }
 
   .vds-editor-text-subscript {
-    vertical-align: sub;
-    font-size: 0.75em;
     line-height: 0;
   }
 
   .vds-editor-text-superscript {
-    vertical-align: super;
+    line-height: 0;
+  }
+
+  /* Three quarters of the size around it, once: the browser's own smaller
+     size for these would make it smaller again. */
+  .vds-editor-content :is(sub, sup) {
     font-size: 0.75em;
     line-height: 0;
   }
 
   .vds-editor-comment-mark {
-    padding-inline: 0.08em;
-    border-radius: var(--vds-editor-radius-control-sm, 0.25rem);
     background: var(--vds-editor-comment-bg);
-    box-shadow: inset 0 -1px 0 var(--vds-editor-comment-border);
+    color: inherit;
   }
 
   .vds-editor-comment-mark-overlap {
@@ -1249,38 +1257,55 @@
     display: block;
     inline-size: 100%;
     min-inline-size: 0;
-    margin: var(--vds-space-4, 1rem) 0;
-    padding: var(--vds-space-3, 0.75rem) var(--vds-space-3-5, 0.875rem);
+    margin: var(--vds-space-4, 1rem) 0 0;
+    padding: var(--vds-space-3, 0.75rem) var(--vds-space-4, 1rem);
     overflow-x: auto;
     border: 1px solid var(--vds-editor-code-border);
     border-radius: var(--vds-editor-radius-block, 0.5rem);
-    background:
-      linear-gradient(
-        90deg,
-        var(--vds-editor-code-gutter-bg) 0,
-        var(--vds-editor-code-gutter-bg) 0.2rem,
-        transparent 0.2rem
-      ),
-      var(--vds-editor-code-bg);
+    background: var(--vds-editor-code-bg);
     box-shadow: var(--vds-editor-code-shadow);
     color: var(--vds-editor-code-fg);
     font-family: var(--vds-font-mono, ui-monospace, monospace);
     font-size: var(--vds-text-sm, 0.875rem);
-    line-height: var(--vds-leading-relaxed, 1.625);
+    line-height: var(--vds-code-line-height, 1.6);
     tab-size: 2;
     white-space: pre;
+  }
+
+  /* The language, in a band above the code, as the Code component shows it. */
+  /* The label of the code stands where the page starts, while the code
+     itself reads left to right. */
+  .vds-editor:dir(rtl) .vds-editor-code-block::before {
+    direction: rtl;
+  }
+
+  .vds-editor-code-block[data-language]:not([data-language=""], [data-language="plain"], [data-language="plaintext"], [data-language="text"])::before {
+    content: attr(data-language);
+    display: flex;
+    align-items: center;
+    box-sizing: border-box;
+    min-block-size: calc(var(--vds-space-8, 2rem) + var(--vds-space-2, 0.5rem));
+    margin: calc(var(--vds-space-3, 0.75rem) * -1) calc(var(--vds-space-4, 1rem) * -1) var(--vds-space-3, 0.75rem);
+    padding-inline: var(--vds-space-3, 0.75rem);
+    border-block-end: 1px solid var(--vds-editor-code-border);
+    background: color-mix(in srgb, var(--vds-color-text, #111827) 4%, transparent);
+    color: var(--vds-editor-text-muted);
+    font-size: var(--vds-text-xs, 0.75rem);
+    font-weight: var(--vds-font-weight-medium, 500);
+    line-height: var(--vds-leading-normal, 1.5);
+    user-select: none;
   }
 
   .vds-editor-media-block {
     display: block;
     inline-size: 100%;
     min-inline-size: 0;
-    margin: var(--vds-space-4, 1rem) 0;
+    margin: var(--vds-space-4, 1rem) 0 0;
   }
 
   .vds-editor-media-figure {
     display: grid;
-    gap: var(--vds-space-2, 0.5rem);
+    gap: var(--vds-space-1-5, 0.375rem);
     margin: 0;
     min-inline-size: 0;
   }
@@ -1290,13 +1315,12 @@
     display: block;
     inline-size: 100%;
     min-inline-size: 0;
-    border: 1px solid var(--vds-editor-border);
+    border: 0;
     border-radius: var(--vds-editor-radius-block, 0.5rem);
-    background: var(--vds-editor-bg-muted);
+    background: var(--vds-color-bg-muted, #eeeef3);
   }
 
   .vds-editor-media-preview {
-    max-block-size: 26rem;
     object-fit: contain;
   }
 
@@ -1312,9 +1336,10 @@
   }
 
   .vds-editor-media-caption {
-    color: var(--vds-editor-text-subtle);
-    font-size: var(--vds-text-xs, 0.75rem);
-    line-height: var(--vds-leading-snug, 1.375);
+    color: var(--vds-editor-text-muted);
+    font-size: var(--vds-text-sm, 0.875rem);
+    line-height: var(--vds-leading-normal, 1.5);
+    text-align: center;
   }
 
   .vds-editor-media-card {
@@ -1499,6 +1524,11 @@
     white-space: pre-wrap;
   }
 
+  .vds-editor[data-mode="markdown"] .vds-editor-code-block::before,
+  .vds-editor[data-mode="html"] .vds-editor-code-block::before {
+    display: none;
+  }
+
   .vds-editor-code-token-attr {
     color: var(--vds-editor-code-token-attr);
   }
@@ -1545,75 +1575,56 @@
 
   .vds-editor-divider {
     block-size: 0;
-    margin: var(--vds-space-5, 1.25rem) 0;
+    /* A line in the middle of one line of text, as tall as the grip beside it
+       in the native editor. */
+    margin: calc(var(--vds-space-3, 0.75rem) + (var(--vds-editor-line) - 1px) / 2) 0;
     border: 0;
     border-block-start: 1px solid var(--vds-editor-divider-color);
+    font-size: var(--vds-text-base, 1rem);
+  }
+
+  .vds-editor-divider-selected {
+    outline: var(--vds-focus-ring-width, 2px) solid var(--vds-color-ring, var(--vds-editor-border-focus));
+    outline-offset: var(--vds-space-1, 0.25rem);
   }
 
   .vds-editor-list {
-    margin-block: var(--vds-space-3, 0.75rem);
-    padding-inline-start: var(--vds-space-6, 1.5rem);
+    margin: var(--vds-space-3, 0.75rem) 0 0;
+    padding-inline-start: var(--vds-editor-marker-column);
+    list-style: none;
   }
 
-  .vds-editor-list-ul {
-    list-style: disc;
-  }
 
-  .vds-editor-list-ol {
-    list-style: decimal;
-  }
 
-  .vds-editor-list-ul .vds-editor-list-ul {
-    list-style: circle;
-  }
 
-  .vds-editor-list-ul .vds-editor-list-ul .vds-editor-list-ul {
-    list-style: square;
-  }
 
-  .vds-editor-list-ol .vds-editor-list-ol {
-    list-style: lower-alpha;
-  }
 
-  .vds-editor-list-ol .vds-editor-list-ol .vds-editor-list-ol {
-    list-style: lower-roman;
-  }
 
   .vds-editor-list-check {
     padding-inline-start: 0;
-    list-style: none;
   }
 
-  .vds-editor-list-nested {
-    margin-block: var(--vds-space-2, 0.5rem);
+  /* A list inside an item of another list: one step in. */
+  .vds-editor-list-item > .vds-editor-list {
+    margin: 0;
+    padding-inline-start: var(--vds-editor-indent);
   }
 
   .vds-editor-list-item {
-    margin-block: var(--vds-space-1, 0.25rem);
-    padding-inline-start: var(--vds-space-1, 0.25rem);
+    position: relative;
+    margin: var(--vds-space-1, 0.25rem) 0 0;
+    padding: 0;
   }
 
-  .vds-editor-list-item::marker {
-    color: var(--vds-editor-list-marker-color);
-    font-weight: var(--vds-font-weight-semibold, 600);
-  }
 
   .vds-editor-list-item-nested {
-    list-style: none;
-    margin-block: 0;
-    padding-inline-start: 0;
+    margin: 0;
   }
 
   .vds-editor-list-item-checked,
   .vds-editor-list-item-unchecked {
-    /* Indent is derived from the marker box plus one spacing step, so the
-       checkbox and the text stay aligned if either token is retuned. */
-    --vds-editor-task-marker-size: 1rem;
-    position: relative;
-    list-style: none;
-    padding-inline-start: calc(
-      var(--vds-editor-task-marker-size) + var(--vds-space-3, 0.75rem)
-    );
+    /* The box sits inside the item, where a press on it is looked for. */
+    padding-inline-start: var(--vds-editor-marker-column);
   }
 
   .vds-editor-list-item-checked::before,
@@ -1621,33 +1632,148 @@
     content: "";
     position: absolute;
     inset-inline-start: 0;
-    inset-block-start: 0.35em;
-    inline-size: var(--vds-editor-task-marker-size);
-    block-size: var(--vds-editor-task-marker-size);
+    inset-block-start: calc((var(--vds-editor-line) - var(--vds-editor-checkbox-size)) / 2);
+    inline-size: var(--vds-editor-checkbox-size);
+    block-size: var(--vds-editor-checkbox-size);
     border: 1px solid var(--vds-editor-border-strong);
-    border-radius: var(--vds-radius-checkbox, 0.375rem);
-    background: var(--vds-editor-bg);
+    border-radius: var(--vds-radius-xs, 0.25rem);
   }
 
   .vds-editor-list-item-checked::before {
-    border-color: var(--vds-editor-border-focus);
-    background: color-mix(
-      in oklch,
-      var(--vds-editor-border-focus) 14%,
-      transparent
-    );
+    border-color: var(--vds-color-primary-solid, #2563eb);
+    background: var(--vds-color-primary-solid, #2563eb);
   }
 
-  .vds-editor-list-item-checked::after {
+  /* An item that only holds a deeper list has no box of its own. */
+  .vds-editor-list-item-nested {
+    padding-inline-start: 0;
+  }
+
+  .vds-editor-list-item-nested::before,
+  .vds-editor-list-item-nested::after {
+    content: none;
+  }
+
+  .vds-editor-list-item-checked:not(.vds-editor-list-item-nested)::after {
     content: "";
     position: absolute;
-    inset-inline-start: 0.33rem;
-    inset-block-start: 0.53em;
-    inline-size: 0.28rem;
+    inset-inline-start: 0.34rem;
+    inset-block-start: calc((var(--vds-editor-line) - var(--vds-editor-checkbox-size)) / 2 + 0.16rem);
+    inline-size: 0.3rem;
     block-size: 0.55rem;
-    border-inline-end: 2px solid var(--vds-editor-border-focus);
-    border-block-end: 2px solid var(--vds-editor-border-focus);
+    border: solid var(--vds-color-on-solid, #ffffff);
+    border-width: 0 2px 2px 0;
     transform: rotate(45deg);
+  }
+
+  /* A list in a list is one step in, whatever kind either is. */
+  .vds-editor-list + .vds-editor-list {
+    margin-block-start: var(--vds-space-1, 0.25rem);
+  }
+
+  :not(.vds-editor-list-item) > .vds-editor-list > .vds-editor-list-item:first-child {
+    margin-block-start: 0;
+  }
+
+  .vds-editor-list-item-checked {
+    color: var(--vds-editor-text-muted);
+    text-decoration: line-through;
+  }
+
+  /* The editor draws the markers itself, so they are the ones the native
+     editors draw: a disc, a ring, a square, then again; 1. a. i., then again. */
+  .vds-editor-list-ul:not(.vds-editor-list-check) > .vds-editor-list-item:not(.vds-editor-list-item-nested)::before {
+    content: "";
+    position: absolute;
+    inset-inline-start: calc((var(--vds-editor-marker-column) + var(--vds-editor-bullet-size)) / -2);
+    inset-block-start: calc((var(--vds-editor-line) - var(--vds-editor-bullet-size)) / 2);
+    inline-size: var(--vds-editor-bullet-size);
+    block-size: var(--vds-editor-bullet-size);
+    border: 0 solid var(--vds-editor-list-marker-color);
+    border-radius: var(--vds-radius-full, 9999px);
+    background: var(--vds-editor-list-marker-color);
+  }
+
+  .vds-editor-list-ol > .vds-editor-list-item:not(.vds-editor-list-item-nested)::before {
+    content: counter(list-item, decimal) ".";
+    position: absolute;
+    inset-inline-end: 100%;
+    padding-inline-end: var(--vds-space-1-5, 0.375rem);
+    color: var(--vds-editor-list-marker-color);
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+  }
+
+  /* One more list around an item is one level deeper. A deeper rule is longer,
+     so it wins over the one before it. */
+  .vds-editor-list .vds-editor-list-ul:not(.vds-editor-list-check) > .vds-editor-list-item:not(.vds-editor-list-item-nested)::before {
+    border-width: 1.5px;
+    border-radius: var(--vds-radius-full, 9999px);
+    background: transparent;
+  }
+
+  .vds-editor-list .vds-editor-list-ol > .vds-editor-list-item:not(.vds-editor-list-item-nested)::before {
+    content: counter(list-item, lower-alpha) ".";
+  }
+
+  .vds-editor-list .vds-editor-list .vds-editor-list-ul:not(.vds-editor-list-check) > .vds-editor-list-item:not(.vds-editor-list-item-nested)::before {
+    border-width: 0;
+    border-radius: 1px;
+    background: var(--vds-editor-list-marker-color);
+  }
+
+  .vds-editor-list .vds-editor-list .vds-editor-list-ol > .vds-editor-list-item:not(.vds-editor-list-item-nested)::before {
+    content: counter(list-item, lower-roman) ".";
+  }
+
+  .vds-editor-list .vds-editor-list .vds-editor-list .vds-editor-list-ul:not(.vds-editor-list-check) > .vds-editor-list-item:not(.vds-editor-list-item-nested)::before {
+    border-width: 0;
+    border-radius: var(--vds-radius-full, 9999px);
+    background: var(--vds-editor-list-marker-color);
+  }
+
+  .vds-editor-list .vds-editor-list .vds-editor-list .vds-editor-list-ol > .vds-editor-list-item:not(.vds-editor-list-item-nested)::before {
+    content: counter(list-item, decimal) ".";
+  }
+
+  .vds-editor-list .vds-editor-list .vds-editor-list .vds-editor-list .vds-editor-list-ul:not(.vds-editor-list-check) > .vds-editor-list-item:not(.vds-editor-list-item-nested)::before {
+    border-width: 1.5px;
+    border-radius: var(--vds-radius-full, 9999px);
+    background: transparent;
+  }
+
+  .vds-editor-list .vds-editor-list .vds-editor-list .vds-editor-list .vds-editor-list-ol > .vds-editor-list-item:not(.vds-editor-list-item-nested)::before {
+    content: counter(list-item, lower-alpha) ".";
+  }
+
+  .vds-editor-list .vds-editor-list .vds-editor-list .vds-editor-list .vds-editor-list .vds-editor-list-ul:not(.vds-editor-list-check) > .vds-editor-list-item:not(.vds-editor-list-item-nested)::before {
+    border-width: 0;
+    border-radius: 1px;
+    background: var(--vds-editor-list-marker-color);
+  }
+
+  .vds-editor-list .vds-editor-list .vds-editor-list .vds-editor-list .vds-editor-list .vds-editor-list-ol > .vds-editor-list-item:not(.vds-editor-list-item-nested)::before {
+    content: counter(list-item, lower-roman) ".";
+  }
+
+  .vds-editor-list .vds-editor-list .vds-editor-list .vds-editor-list .vds-editor-list .vds-editor-list .vds-editor-list-ul:not(.vds-editor-list-check) > .vds-editor-list-item:not(.vds-editor-list-item-nested)::before {
+    border-width: 0;
+    border-radius: var(--vds-radius-full, 9999px);
+    background: var(--vds-editor-list-marker-color);
+  }
+
+  .vds-editor-list .vds-editor-list .vds-editor-list .vds-editor-list .vds-editor-list .vds-editor-list .vds-editor-list-ol > .vds-editor-list-item:not(.vds-editor-list-item-nested)::before {
+    content: counter(list-item, decimal) ".";
+  }
+
+  .vds-editor-list .vds-editor-list .vds-editor-list .vds-editor-list .vds-editor-list .vds-editor-list .vds-editor-list .vds-editor-list-ul:not(.vds-editor-list-check) > .vds-editor-list-item:not(.vds-editor-list-item-nested)::before {
+    border-width: 1.5px;
+    border-radius: var(--vds-radius-full, 9999px);
+    background: transparent;
+  }
+
+  .vds-editor-list .vds-editor-list .vds-editor-list .vds-editor-list .vds-editor-list .vds-editor-list .vds-editor-list .vds-editor-list-ol > .vds-editor-list-item:not(.vds-editor-list-item-nested)::before {
+    content: counter(list-item, lower-alpha) ".";
   }
 
   /* The shell is the scrollport, so its corners are the only ones that can be
@@ -1657,23 +1783,31 @@
    * here as in DataTable, so the same token rather than the surface radius. */
   .vds-editor-table-scroll {
     overflow: auto;
-    margin-block: var(--vds-space-4, 1rem);
-    border: 1px solid var(--vds-editor-border);
+    margin-block: var(--vds-space-4, 1rem) 0;
+    border: 1px solid var(--vds-editor-table-border);
     border-radius: var(--vds-radius-data-table, var(--vds-editor-radius-block, 0.5rem));
   }
 
   .vds-editor-table {
     inline-size: 100%;
     min-inline-size: 28rem;
+    margin: 0;
     border-collapse: collapse;
-    background: var(--vds-editor-bg);
+    border-style: hidden;
+    font-size: var(--vds-text-sm, 0.875rem);
+    line-height: var(--vds-leading-normal, 1.5);
   }
 
   .vds-editor-table-cell {
-    min-inline-size: 8rem;
-    padding: var(--vds-space-3, 0.75rem);
-    border: 1px solid var(--vds-editor-border);
+    min-inline-size: 7rem;
+    padding: var(--vds-space-2-5, 0.625rem) var(--vds-space-3, 0.75rem);
+    border: 1px solid var(--vds-editor-table-border);
+    text-align: start;
     vertical-align: top;
+  }
+
+  .vds-editor-table-cell > :first-child {
+    margin-block-start: 0;
   }
 
   .vds-editor-table-cell-header {
@@ -2490,23 +2624,20 @@
   }
 }
 
-/* Blocks shared with the native editor. The measures are the native ones:
- * space 3 inside a callout, one indent step (1.5rem) for what a toggle holds. */
+/* Blocks shared with the native editor, by the measures of
+ * docs/editor-content.md. The signs are the icons the native editor draws. */
 @layer design-system.components {
   .vds-editor-callout {
     --vds-editor-callout-bg: var(--vds-color-info-bg-subtle, #eff6ff);
     --vds-editor-callout-border: var(--vds-color-border-info, #93c5fd);
     --vds-editor-callout-ink: var(--vds-color-info-text, #1d4ed8);
-    --vds-editor-callout-sign: "i";
-    --vds-editor-callout-sign-size: 1.25rem;
+    --vds-editor-callout-sign: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="black" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 18 0a9 9 0 0 0 -18 0"/><path d="M12 9h.01"/><path d="M11 12h1v4h1"/></svg>');
+    --vds-editor-callout-sign-size: 1.125rem;
 
     position: relative;
-    margin: var(--vds-space-3, 0.75rem) 0;
+    margin: var(--vds-space-4, 1rem) 0 0;
     padding: var(--vds-space-3, 0.75rem);
-    padding-inline-start: calc(
-      var(--vds-space-3, 0.75rem) + var(--vds-editor-callout-sign-size) +
-        var(--vds-space-2, 0.5rem)
-    );
+    padding-inline-start: calc(var(--vds-space-3, 0.75rem) + var(--vds-editor-marker-column));
     border: 1px solid var(--vds-editor-callout-border);
     border-radius: var(--vds-editor-radius-block, 0.5rem);
     background: var(--vds-editor-callout-bg);
@@ -2518,70 +2649,62 @@
    * The empty alternative text keeps it out of what a screen reader reads:
    * the callout's label already names the tone. */
   .vds-editor-callout::before {
-    content: var(--vds-editor-callout-sign) / "";
+    content: "" / "";
     position: absolute;
     inset-block-start: calc(
       var(--vds-space-3, 0.75rem) +
-        (1em * var(--vds-leading-relaxed, 1.625) - var(--vds-editor-callout-sign-size)) / 2
+        (var(--vds-editor-line) - var(--vds-editor-callout-sign-size)) / 2
     );
     inset-inline-start: var(--vds-space-3, 0.75rem);
-    display: grid;
-    place-items: center;
     inline-size: var(--vds-editor-callout-sign-size);
     block-size: var(--vds-editor-callout-sign-size);
-    border: 1px solid currentColor;
-    border-radius: var(--vds-radius-full, 9999px);
-    color: var(--vds-editor-callout-ink);
-    font-size: var(--vds-text-xs, 0.75rem);
-    font-weight: var(--vds-font-weight-bold, 700);
-    font-style: normal;
-    line-height: 1;
-    user-select: none;
+    background: var(--vds-editor-callout-ink);
+    mask: var(--vds-editor-callout-sign) center / contain no-repeat;
   }
 
   .vds-editor-callout[data-tone="success"] {
     --vds-editor-callout-bg: var(--vds-color-success-bg-subtle, #f0fdf4);
     --vds-editor-callout-border: var(--vds-color-border-success, #86efac);
     --vds-editor-callout-ink: var(--vds-color-success-text, #15803d);
-    --vds-editor-callout-sign: "\2713";
+    --vds-editor-callout-sign: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="black" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h1m8 -9v1m8 8h1m-15.4 -6.4l.7 .7m12.1 -.7l-.7 .7"/><path d="M9 16a5 5 0 1 1 6 0a3.5 3.5 0 0 0 -1 3a2 2 0 0 1 -4 0a3.5 3.5 0 0 0 -1 -3"/><path d="M9.7 17l4.6 0"/></svg>');
   }
 
   .vds-editor-callout[data-tone="warning"] {
     --vds-editor-callout-bg: var(--vds-color-warning-bg-subtle, #fffbeb);
     --vds-editor-callout-border: var(--vds-color-border-warning, #fcd34d);
     --vds-editor-callout-ink: var(--vds-color-warning-text, #b45309);
-    --vds-editor-callout-sign: "!";
+    --vds-editor-callout-sign: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="black" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 9v4"/><path d="M10.363 3.591l-8.106 13.534a1.914 1.914 0 0 0 1.636 2.871h16.214a1.914 1.914 0 0 0 1.636 -2.87l-8.106 -13.536a1.914 1.914 0 0 0 -3.274 0"/><path d="M12 16h.01"/></svg>');
   }
 
   .vds-editor-callout[data-tone="danger"] {
     --vds-editor-callout-bg: var(--vds-color-danger-bg-subtle, #fef2f2);
     --vds-editor-callout-border: var(--vds-color-border-danger, #fca5a5);
     --vds-editor-callout-ink: var(--vds-color-danger-text, #b91c1c);
-    --vds-editor-callout-sign: "\00d7";
+    --vds-editor-callout-sign: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="black" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9.101v5.798c0 .53 .211 1.039 .586 1.415l4.1 4.1c.375 .375 .884 .586 1.415 .586h5.799c.53 0 1.039 -.211 1.414 -.586l4.1 -4.1c.375 -.375 .586 -.884 .586 -1.415v-5.798c0 -.53 -.211 -1.039 -.586 -1.415l-4.1 -4.1c-.375 -.375 -.884 -.586 -1.414 -.586l-5.799 0c-.53 0 -1.039 .211 -1.415 .586l-4.1 4.1c-.375 .375 -.586 .884 -.586 1.415"/><path d="M12 8v4"/><path d="M12 16h.01"/></svg>');
   }
 
   .vds-editor-callout[data-tone="neutral"] {
     --vds-editor-callout-bg: var(--vds-color-bg-subtle, #f8fafc);
-    --vds-editor-callout-border: var(--vds-editor-border);
+    --vds-editor-callout-border: var(--vds-color-border, #d4d4d8);
     --vds-editor-callout-ink: var(--vds-editor-text-muted);
-    --vds-editor-callout-sign: "\2022";
+    --vds-editor-callout-sign: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="black" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 20l7 -7"/><path d="M13 20v-6a1 1 0 0 1 1 -1h6v-7a2 2 0 0 0 -2 -2h-12a2 2 0 0 0 -2 2v12a2 2 0 0 0 2 2h7"/></svg>');
   }
 
   .vds-editor-toggle {
-    --vds-editor-toggle-indent: 1.5rem;
+    --vds-editor-toggle-indent: var(--vds-editor-indent);
 
     display: grid;
     grid-template-columns: var(--vds-editor-toggle-indent) minmax(0, 1fr);
     align-items: start;
-    margin: var(--vds-space-3, 0.75rem) 0;
+    margin: var(--vds-space-3, 0.75rem) 0 0;
   }
 
   .vds-editor-toggle-control {
     display: grid;
-    place-items: center;
+    place-items: center start;
     inline-size: var(--vds-editor-toggle-indent);
     /* One line of the title, so the arrow sits beside its first line. */
-    block-size: calc(1em * var(--vds-leading-relaxed, 1.625));
+    block-size: var(--vds-editor-line);
     padding: 0;
     border: 0;
     border-radius: var(--vds-editor-radius-control-sm, 0.375rem);
@@ -2605,24 +2728,23 @@
    * closed and down when open. */
   .vds-editor-toggle-control::before {
     content: "";
-    inline-size: 0.4375rem;
-    block-size: 0.4375rem;
-    border-block-end: 2px solid currentColor;
-    border-inline-end: 2px solid currentColor;
-    rotate: -45deg;
+    inline-size: 1.125rem;
+    block-size: 1.125rem;
+    background: currentColor;
+    mask: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="black" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6l-6 6"/></svg>') center / contain no-repeat;
     transition: rotate var(--vds-duration-fast, 120ms) var(--vds-ease-out, ease-out);
   }
 
   .vds-editor-toggle-control:dir(rtl)::before {
-    rotate: 45deg;
+    rotate: 180deg;
   }
 
   .vds-editor-toggle[data-open="true"] > .vds-editor-toggle-control::before {
-    rotate: 45deg;
+    rotate: 90deg;
   }
 
   .vds-editor-toggle[data-open="true"] > .vds-editor-toggle-control:dir(rtl)::before {
-    rotate: -45deg;
+    rotate: 90deg;
   }
 
   @media (prefers-reduced-motion: reduce) {
@@ -2645,10 +2767,6 @@
     min-inline-size: 0;
   }
 
-  .vds-editor-toggle-content > :first-child {
-    margin-block-start: var(--vds-space-1, 0.25rem);
-  }
-
   .vds-editor-toggle-content > :last-child {
     margin-block-end: 0;
   }
@@ -2658,16 +2776,13 @@
   }
 
   .vds-editor-mention {
-    padding-inline: 0.2em;
-    border-radius: var(--vds-editor-radius-control-sm, 0.375rem);
-    background: var(--vds-color-primary-bg-subtle, #eff6ff);
+    background: var(--vds-color-primary-bg, #dbeafe);
     color: var(--vds-color-primary-text, #1d4ed8);
-    font-weight: var(--vds-font-weight-medium, 500);
   }
 
   .vds-editor-block-card-host {
     display: block;
-    margin: var(--vds-space-3, 0.75rem) 0;
+    margin: var(--vds-space-4, 1rem) 0 0;
     min-inline-size: 0;
   }
 
@@ -2723,5 +2838,92 @@
   .vds-editor-media-block[data-width="wide"] {
     inline-size: 75%;
     margin-inline: auto;
+  }
+
+  /* The distance between two blocks, by docs/editor-content.md. Each block
+   * keeps its distance above itself; these are the cases where the block
+   * before decides. They stand last, so they win over a block's own margin. */
+  :is(
+    .vds-editor-callout,
+    .vds-editor-code-block,
+    .vds-editor-table-scroll,
+    .vds-editor-table,
+    .vds-editor-media-block,
+    .vds-editor-block-card-host:not([data-inline="true"])
+  ) + * {
+    margin-block-start: var(--vds-space-4, 1rem);
+  }
+
+  .vds-editor-heading-h1,
+  .vds-editor-heading-h2 {
+    margin-block-start: var(--vds-space-6, 1.5rem);
+  }
+
+  .vds-editor-heading-h3 {
+    margin-block-start: var(--vds-space-5, 1.25rem);
+  }
+
+  .vds-editor-heading + * {
+    margin-block-start: var(--vds-space-2, 0.5rem);
+  }
+
+  .vds-editor-divider + * {
+    margin-block-start: 0;
+  }
+
+  /* Lexical measures one level of indent before the block is in the page,
+   * where it cannot see --lexical-indent-base-value, and writes 40px into the
+   * block's own style. Only !important wins over that. */
+  .vds-editor-content [style*="padding-inline-start: calc(40px)"] {
+    padding-inline-start: calc(1 * var(--vds-editor-indent)) !important;
+  }
+
+  .vds-editor-content [style*="padding-inline-start: calc(80px)"] {
+    padding-inline-start: calc(2 * var(--vds-editor-indent)) !important;
+  }
+
+  .vds-editor-content [style*="padding-inline-start: calc(120px)"] {
+    padding-inline-start: calc(3 * var(--vds-editor-indent)) !important;
+  }
+
+  .vds-editor-content [style*="padding-inline-start: calc(160px)"] {
+    padding-inline-start: calc(4 * var(--vds-editor-indent)) !important;
+  }
+
+  .vds-editor-content [style*="padding-inline-start: calc(200px)"] {
+    padding-inline-start: calc(5 * var(--vds-editor-indent)) !important;
+  }
+
+  .vds-editor-content [style*="padding-inline-start: calc(240px)"] {
+    padding-inline-start: calc(6 * var(--vds-editor-indent)) !important;
+  }
+
+  .vds-editor-content [style*="padding-inline-start: calc(280px)"] {
+    padding-inline-start: calc(7 * var(--vds-editor-indent)) !important;
+  }
+
+  .vds-editor-content [style*="padding-inline-start: calc(320px)"] {
+    padding-inline-start: calc(8 * var(--vds-editor-indent)) !important;
+  }
+
+  .vds-editor-content [style*="padding-inline-start: calc(360px)"] {
+    padding-inline-start: calc(9 * var(--vds-editor-indent)) !important;
+  }
+
+  .vds-editor-content [style*="padding-inline-start: calc(400px)"] {
+    padding-inline-start: calc(10 * var(--vds-editor-indent)) !important;
+  }
+
+  .vds-editor-content [style*="padding-inline-start: calc(440px)"] {
+    padding-inline-start: calc(11 * var(--vds-editor-indent)) !important;
+  }
+
+  .vds-editor-content [style*="padding-inline-start: calc(480px)"] {
+    padding-inline-start: calc(12 * var(--vds-editor-indent)) !important;
+  }
+
+  .vds-editor-content > :first-child,
+  .vds-editor-table-cell > :first-child {
+    margin-block-start: 0;
   }
 }

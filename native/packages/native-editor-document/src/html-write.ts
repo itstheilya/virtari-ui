@@ -75,7 +75,8 @@ export function tableHtml(table: EditorTable | undefined, indent = 0): string {
 }
 
 function blockHtml(block: EditorBlock, indent: number): string {
-  const place = `${attr("data-indent", indent > 0 && indent)}${attr("style", block.align && `text-align:${block.align}`)}`;
+  const side = attr("style", block.align && `text-align:${block.align}`);
+  const place = `${attr("data-indent", indent > 0 && indent)}${side}`;
   // A block of a later release goes out whole, so that release can read it back.
   if (isUnknownBlock(block) || WHOLE.includes(block.type) || (block.type === "embed" && block.src && (block.kind || block.data))) return `<div${attr("data-indent", indent > 0 && indent)}${attr("data-block", JSON.stringify(block))}>${wholeText(block)}</div>`;
   const level = headingLevel(block.type);
@@ -91,20 +92,20 @@ function blockHtml(block: EditorBlock, indent: number): string {
       if (!src) return "";
       const ratio = typeof block.aspectRatio === "number" && block.aspectRatio > 0 ? block.aspectRatio : undefined;
       const image = `<img${attr("src", src)}${attr("alt", block.text)}${attr("data-aspect-ratio", ratio)}>`;
-      const wrapped = block.caption || (block.width && block.width !== "full") || indent > 0;
-      return wrapped ? `<figure${attr("data-width", block.width)}${attr("data-indent", indent > 0 && indent)}>${image}${block.caption ? `<figcaption>${escapeHtml(block.caption)}</figcaption>` : ""}</figure>` : image;
+      const wrapped = block.caption || (block.width && block.width !== "full") || indent > 0 || side;
+      return wrapped ? `<figure${attr("data-width", block.width)}${attr("data-indent", indent > 0 && indent)}${side}>${image}${block.caption ? `<figcaption>${escapeHtml(block.caption)}</figcaption>` : ""}</figure>` : image;
     }
     case "video": {
       const src = webSource(block.src, false), poster = safeImageSource(block.poster);
       if (!src) return "";
       const ratio = typeof block.aspectRatio === "number" && block.aspectRatio > 0 ? block.aspectRatio : undefined;
-      return `<figure data-vds-editor-media="video"${attr("data-width", block.width)}${attr("data-aspect-ratio", ratio)}${attr("data-indent", indent > 0 && indent)}><video controls${attr("src", src)}${attr("poster", poster)}${attr("aria-label", block.text)}></video>${block.caption ? `<figcaption>${escapeHtml(block.caption)}</figcaption>` : ""}</figure>`;
+      return `<figure data-vds-editor-media="video"${attr("data-width", block.width)}${attr("data-aspect-ratio", ratio)}${attr("data-indent", indent > 0 && indent)}${side}><video controls${attr("src", src)}${attr("poster", poster)}${attr("aria-label", block.text)}></video>${block.caption ? `<figcaption>${escapeHtml(block.caption)}</figcaption>` : ""}</figure>`;
     }
     case "table": return tableHtml(block.table, indent);
     case "embed": {
       const src = webSource(block.src, true);
       const ratio = typeof block.aspectRatio === "number" && block.aspectRatio > 0 ? block.aspectRatio : undefined;
-      if (src) return `<figure data-vds-editor-media="embed"${attr("data-width", block.width)}${attr("data-aspect-ratio", ratio)}${attr("data-indent", indent > 0 && indent)}><iframe${attr("src", src)}${attr("title", block.text)}></iframe>${block.caption ? `<figcaption>${escapeHtml(block.caption)}</figcaption>` : ""}</figure>`;
+      if (src) return `<figure data-vds-editor-media="embed"${attr("data-width", block.width)}${attr("data-aspect-ratio", ratio)}${attr("data-indent", indent > 0 && indent)}${side}><iframe${attr("src", src)}${attr("title", block.text)}></iframe>${block.caption ? `<figcaption>${escapeHtml(block.caption)}</figcaption>` : ""}</figure>`;
       return `<div${attr("data-embed", block.kind ?? "embed")}${attr("data-data", block.data ? JSON.stringify(block.data) : undefined)}${attr("data-indent", indent > 0 && indent)}></div>`;
     }
     default: return `<p${place}>${inlineHtml(block)}</p>`;

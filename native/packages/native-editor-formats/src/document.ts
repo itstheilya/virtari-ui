@@ -1,5 +1,5 @@
 /* One door for a stored document, whichever editor wrote it. */
-import type { EditorBlock, EditorValue } from "@virtari-packages/native-editor";
+import type { EditorBlock, EditorValue } from "@virtari-packages/native-editor-document";
 import { fromLexical, toLexical, type LexicalOptions } from "./lexical";
 import { createBlockId, fromHTML, fromMarkdown, toHTML, toMarkdown, toPlainText } from "./native";
 import { emptyValue, idMaker, isRecord, parseJson, scrub, tidyBlock, type Json } from "./shared";

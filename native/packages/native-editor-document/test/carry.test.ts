@@ -124,6 +124,93 @@ describe("every field through HTML and Markdown", () => {
   });
 });
 
+describe("what other editors and the release before wrote", () => {
+  const full = JSON.parse(read("native/full.json")) as EditorValue;
+  /** The types release 0.2 did not know and so wrote whole, as JSON. */
+  const WHOLE = ["video", "file", "math", "toc", "tabs", "steps", "carousel"];
+  const whole = (value: EditorValue) => plain(value.blocks.filter((block) => WHOLE.includes(block.type)));
+  test("blocks release 0.2 wrote whole open as the blocks they are, from HTML and from Markdown", () => {
+    expect(whole(full)).toHaveLength(7);
+    expect(read("old/native-0.2.html")).toContain("data-block=\"{&quot;id&quot;:&quot;n30&quot;,&quot;type&quot;:&quot;video&quot;");
+    expect(whole(fromHTML(read("old/native-0.2.html")))).toEqual(whole(full));
+    expect(whole(fromMarkdown(read("old/native-0.2.md")))).toEqual(whole(full));
+  });
+  test("what was lost between editors comes back whole from HTML and Markdown", () => {
+    const losses = JSON.parse(read("native/losses.json")) as EditorValue;
+    expect(plain(fromHTML(toHTML(losses)))).toEqual(plain(losses));
+    expect(plain(fromMarkdown(toMarkdown(losses)))).toEqual(plain(losses));
+    expect(plain(fromHTML(read("html/native-losses.html")))).toEqual(plain(losses));
+    // What the web editor wrote after reading that HTML.
+    const web = fromHTML(read("html/react-editor-losses.html"));
+    expect(find(web, "video")).toMatchObject({ poster: "https://example.org/p.jpg", indent: 2, align: "center", caption: "Watch" });
+    expect(find(web, "image")).toMatchObject({ indent: 1, align: "end", aspectRatio: 2 });
+    expect(web.blocks.filter((block) => block.type === "toggle").map((block) => [block.group, block.collapsed])).toEqual([["faq", true], ["faq", undefined]]);
+    expect(web.blocks[1]!.marks).toEqual(expect.arrayContaining([
+      { type: "mention", id: "7", trigger: "@", start: 4, end: 7 }, { type: "bold", start: 4, end: 7 }, { type: "italic", start: 12, end: 16 },
+      { type: "math", value: "x^2", start: 23, end: 26 }, { type: "comment", id: "c1", start: 27, end: 30 },
+    ]));
+  });
+  test("the rich editor's to-do list and picture", () => {
+    const value = fromHTML(read("html/rich-editor.html"));
+    expect(value.blocks.filter((block) => block.type === "check").map((block) => [block.text, block.checked])).toEqual([["done", true], ["open", false]]);
+    expect(find(value, "image")!.aspectRatio).toBeCloseTo(320 / 180);
+    expect(fromHTML('<ul data-type="checkbox"><li checked="">a</li><li>b</li></ul><ul><li checked>plain</li></ul>').blocks.map((block) => [block.type, block.checked])).toEqual([["check", true], ["check", false], ["bullet", undefined]]);
+  });
+  test("a picture states its shape on the tag itself", () => {
+    const [image] = fromHTML('<img src="https://a.b/c.png" alt="a" data-aspect-ratio="2" width="10" height="10">').blocks;
+    expect(image).toMatchObject({ type: "image", aspectRatio: 2 });
+    expect(fromHTML('<img src="https://a.b/c.png" data-aspect-ratio="-1">').blocks[0]!.aspectRatio).toBeUndefined();
+    expect(plain(fromHTML(toHTML(doc(image!))))).toEqual(plain(doc(image!)));
+  });
+});
+
+describe("a block written whole is checked field by field", () => {
+  const whole = (block: unknown) => `<div data-block="${JSON.stringify(block).replace(/&/g, "&amp;").replace(/"/g, "&quot;")}"></div>`;
+  const comment = (block: unknown) => `<!-- block:${JSON.stringify(block)} -->`;
+  const hostile = [
+    { type: "file", text: 7, src: "javascript:alert(1)", bytes: "many", indent: "3", align: "up", marks: "bold", source: { format: "exe", data: 1 }, data: [1] },
+    { type: "video", src: "data:text/html,<script>1</script>", poster: "javascript:alert(2)", aspectRatio: -3, width: "huge", caption: { a: 1 } },
+    { type: "embed", src: "/local", kind: 5, data: { url: "javascript:alert(3)", ok: 1 } },
+    { type: "embed", src: "mailto:a@b.c" },
+    { type: "math", text: "x", marks: [{ type: "link", start: 0, end: 1, href: "javascript:alert(4)" }, { type: "bold", start: "0", end: 1 }, null, { type: "bold", start: 0, end: 99 }] },
+    { type: "tabs", items: [null, 3, { id: 9, title: "no", body: { text: "b", marks: [{ type: "link", start: 0, end: 1, href: "vbscript:x" }] }, image: { src: "javascript:alert(5)", alt: 4 } }, { id: "ok", title: { text: "T" }, image: { src: "https://a.b/i.png", aspectRatio: "2" } }] },
+    { type: "steps", items: "none" },
+    { type: "carousel", items: [{ id: "k", image: "x" }], table: { rows: "x" } },
+    { type: "toc", indent: 99, checked: "yes", collapsed: 1, group: 2, startAt: "1", language: 3, tone: "loud" },
+  ];
+  test.each([["HTML", (block: unknown) => fromHTML(whole(block))], ["Markdown", (block: unknown) => fromMarkdown(comment(block))]] as const)("%s: a wrong kind of value or an unsafe address is left out", (_name, open) => {
+    const blocks = hostile.map((block) => plain(open(block).blocks[0]!));
+    expect(JSON.stringify(blocks)).not.toMatch(/javascript|vbscript|data:text|mailto/i);
+    expect(blocks).toEqual([
+      { type: "file", text: "" },
+      { type: "video", text: "" },
+      { type: "embed", text: "", data: { ok: 1 } },
+      { type: "embed", text: "" },
+      { type: "math", text: "x", marks: [{ type: "bold", start: 0, end: 1 }] },
+      { type: "tabs", text: "", items: [{ body: { text: "b" } }, { title: { text: "T" }, image: { src: "https://a.b/i.png" } }] },
+      { type: "steps", text: "" },
+      { type: "carousel", text: "", items: [{}] },
+      { type: "toc", text: "", indent: 7 },
+    ]);
+  });
+  test("keys that name a prototype never reach the document", () => {
+    const json = '{"type":"file","text":"f","__proto__":{"polluted":true},"constructor":{"prototype":{"polluted":true}},"data":{"__proto__":{"polluted":true},"a":{"constructor":1,"b":2}},"items":[{"id":"i","__proto__":{"polluted":true}}],"source":{"format":"html","data":{"__proto__":{"polluted":1},"keep":1}}}';
+    for (const value of [fromHTML(`<div data-block="${json.replace(/"/g, "&quot;")}"></div>`), fromMarkdown(`<!-- block:${json} -->`), fromHTML(`<div data-embed="poll" data-data="${json.replace(/"/g, "&quot;")}"></div>`)]) {
+      const [block] = value.blocks;
+      expect(({} as { polluted?: boolean }).polluted).toBeUndefined();
+      expect((block as { polluted?: boolean }).polluted).toBeUndefined();
+      expect(Object.getPrototypeOf(block)).toBe(Object.prototype);
+      expect(JSON.stringify(block)).not.toMatch(/__proto__|constructor|polluted/);
+      if (block!.type === "file") expect(plain(block)).toEqual({ type: "file", text: "f", data: { a: { b: 2 } }, items: [{}], source: { format: "html", data: { keep: 1 } } });
+    }
+    expect(fromHTML('<div data-block="{&quot;type&quot;:&quot;__proto__&quot;}"></div><p>x</p>').blocks.map((block) => block.type)).toEqual(["paragraph"]);
+  });
+  test("a block of a later release still comes whole, without what could run", () => {
+    const later = { type: "hologram", text: "h", width: "huge", depth: { z: 3, href: "javascript:alert(1)" }, src: "javascript:alert(2)", source: { format: "web", data: { loop: true } } };
+    expect(plain(fromHTML(whole(later)).blocks[0])).toEqual({ type: "hologram", text: "h", width: "huge", depth: { z: 3 }, source: { format: "web", data: { loop: true } } });
+  });
+});
+
 describe("addresses in what is read", () => {
   test("a video, a frame or a whole block with an unsafe address does not bring it in", () => {
     const html = '<video src="javascript:alert(1)" poster="javascript:alert(2)"></video><iframe src="javascript:alert(3)"></iframe><iframe src="data:text/html,<script>alert(4)</script>"></iframe>'

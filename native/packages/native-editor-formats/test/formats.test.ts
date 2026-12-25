@@ -1,4 +1,4 @@
-import { isSafeLinkUrl, safeImageSource, toHTML, toMarkdown, type EditorBlock, type EditorValue } from "@virtari-packages/native-editor";
+import { isSafeLinkUrl, safeImageSource, toHTML, toMarkdown, type EditorBlock, type EditorValue } from "@virtari-packages/native-editor-document";
 import { detectFormat, fromLexical, fromYoopta, openDocument, saveDocument, toLexical, toYoopta, LEXICAL_NODES } from "../src";
 import { documents, json, plain, read } from "./documents";
 
@@ -106,6 +106,47 @@ describe("one block edited on the phone", () => {
   });
 });
 
+describe("an item of tabs, steps or slides edited on the phone", () => {
+  const ITEMS = ["tabs", "steps", "carousel"];
+  /** Every item with words gets one more word, as typing or a replace does. */
+  const editItems = (value: EditorValue): EditorValue => ({ ...value, blocks: value.blocks.map((block) => (ITEMS.includes(block.type) && block.items ? {
+    ...block, items: block.items.map((item) => ({ ...item, ...(item.title ? { title: { ...item.title, text: `${item.title.text} edited` } } : null), ...(item.body ? { body: { ...item.body, text: `${item.body.text} edited` } } : null) })),
+  } : block)) });
+  /** Every element under a node, by id. */
+  const elements = (node: unknown, out = new Map<string, Json>()): Map<string, Json> => {
+    if (Array.isArray(node)) node.forEach((item) => elements(item, out));
+    else if (node && typeof node === "object") { const item = node as Json; if (typeof item.id === "string" && typeof item.type === "string") out.set(item.id, item); elements(item.children, out); }
+    return out;
+  };
+  test.each(yoopta)("$name: what a plugin put on an item's elements stays", ({ text }) => {
+    const stored = JSON.parse(text) as Json;
+    const kinds = ["Tabs", "CodeGroup", "Steps", "Carousel"], blocks = Object.values(stored).filter((block): block is Json => kinds.includes((block as Json).type as string));
+    // What a later Yoopta or a plugin of the app may add: a prop and a key on every element.
+    let n = 0;
+    for (const block of blocks) for (const element of elements(block.value).values()) { element.later = { n: ++n }; element.props = { ...(element.props as Json), later: n }; }
+    const saved = toYoopta(editItems(fromYoopta(stored)));
+    for (const block of blocks) {
+      const after = elements((saved[block.id as string] as Json).value);
+      for (const [id, element] of elements(block.value)) expect(after.get(id)).toMatchObject({ later: element.later, props: { later: (element.props as Json).later } });
+      expect(JSON.stringify(saved[block.id as string])).toContain(" edited");
+    }
+    if (/plugins/.test(text) || blocks.length) expect(n).toBeGreaterThan(0);
+  });
+  test("lexical/full.json: a key on an item this editor has no field for stays", () => {
+    const stored = json<Json>("lexical/full.json");
+    const carried = children(stored).filter((node) => node.type === "vds-block" && ITEMS.includes((node.block as Json).type as string));
+    expect(carried.length).toBe(3);
+    for (const node of carried) for (const item of (node.block as Json).items as Json[]) { item.later = { deep: [1] }; if (item.image) (item.image as Json).later = 2; }
+    const saved = toLexical(editItems(fromLexical(stored)));
+    const after = children(saved).filter((node) => node.type === "vds-block" && ITEMS.includes((node.block as Json).type as string));
+    for (const node of after) for (const item of (node.block as Json).items as Json[]) {
+      expect(item.later).toEqual({ deep: [1] });
+      if (item.image) expect((item.image as Json).later).toBe(2);
+      if (item.title) expect((item.title as Json).text).toMatch(/ edited$/);
+    }
+  });
+});
+
 describe("a native document through a web format", () => {
   const native = json<EditorValue>("native/full.json");
   test("Lexical keeps every block and mark", () => {
@@ -123,15 +164,18 @@ describe("a native document through a web format", () => {
   });
   test("what react-editor returned for it reads as the same document", () => {
     // lexical/full.json is what react-editor gave back after opening `toLexical(native/full.json)`.
-    const back = plain(fromLexical(json("lexical/full.json")));
-    // The web media node does not keep node state yet, so the poster of a video is not returned.
-    const expected = plain(native);
-    expected.blocks = expected.blocks.map((block) => { const { poster: _poster, ...rest } = block; return block.type === "video" ? (rest as EditorBlock) : block; });
-    expect(back).toEqual(expected);
+    expect(plain(fromLexical(json("lexical/full.json")))).toEqual(plain(native));
+    // The media node keeps its state, so a video's poster, and the depth and side of media, are returned.
+    expect(plain(fromLexical(json("lexical/native-losses.json")))).toEqual(plain(json<EditorValue>("native/losses.json")));
+    expect(JSON.stringify(json("lexical/native-losses.json"))).toContain('"$":{"vds":{"indent":2,"poster":"https://example.org/p.jpg","align":"center"}}');
   });
   test("what the Yoopta editor returned for it reads as the same document", () => {
     expect(toYoopta(native)).toEqual(json("yoopta/full.json"));
     expect(plain(fromYoopta(json("yoopta/full.json")))).toEqual(plain(native));
+    // A side chosen as left, the words of a slide with a picture, the description of a video and the side of a cell.
+    const losses = json<EditorValue>("native/losses.json");
+    expect(toYoopta(losses)).toEqual(json("yoopta/native-losses.json"));
+    expect(plain(fromYoopta(json("yoopta/native-losses.json")))).toEqual(plain(losses));
   });
   test("only node types react-editor registers are written", () => {
     const seen = new Set<string>();

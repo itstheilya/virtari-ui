@@ -1,5 +1,6 @@
 import {
   $applyNodeReplacement,
+  $isTextNode,
   TextNode,
   type DOMConversionMap,
   type DOMConversionOutput,
@@ -7,20 +8,66 @@ import {
   type LexicalNode,
   type NodeKey,
   type SerializedLexicalNode,
+  type TextFormatType,
 } from "lexical";
+import {
+  mergeStyle,
+  parseStyle,
+  readInlineStyle,
+  readTextTransform,
+} from "./inline-style";
 import type { SerializedEditorMentionNode } from "./serialized";
 
+const TAG_FORMATS: Record<string, TextFormatType> = {
+  B: "bold",
+  STRONG: "bold",
+  I: "italic",
+  EM: "italic",
+  U: "underline",
+  S: "strikethrough",
+  DEL: "strikethrough",
+  CODE: "code",
+  SUB: "subscript",
+  SUP: "superscript",
+};
+/** Lexical writes a formatted mention as the format's own tag, so each of them may be one. */
+const MENTION_TAGS = ["span", ...Object.keys(TAG_FORMATS).map((tag) => tag.toLowerCase())];
+
+/**
+ * A mention with the formats and styles its element says. The element itself
+ * may be the format's tag or carry the style, as Lexical writes it; tags inside
+ * it are read by their own conversions, and the text they yield says the rest.
+ */
 function convertMentionElement(element: HTMLElement): DOMConversionOutput {
   const text = element.textContent ?? "";
+  const node = $createEditorMentionNode(
+    element.getAttribute("data-mention") ?? "",
+    text,
+    element.getAttribute("data-trigger") || text.charAt(0) || "@",
+  );
+  const own = TAG_FORMATS[element.nodeName];
+  const transform = readTextTransform(element);
+  const style = readInlineStyle(element);
 
+  if (own) node.toggleFormat(own);
+  if (transform) node.toggleFormat(transform);
+  if (Object.keys(style).length) node.setStyle(mergeStyle("", style));
   return {
-    // The text is taken here, so the children are not read a second time.
-    after: () => [],
-    node: $createEditorMentionNode(
-      element.getAttribute("data-mention") ?? "",
-      text,
-      element.getAttribute("data-trigger") || text.charAt(0) || "@",
-    ),
+    // The text is taken above. What was read from inside is only asked for its formats.
+    after: (children) => {
+      const inner = children.find($isTextNode);
+
+      if (inner) {
+        const mention = node.getWritable();
+
+        mention.setFormat(mention.getFormat() | inner.getFormat());
+        mention.setStyle(
+          mergeStyle(mention.getStyle(), Object.fromEntries(parseStyle(inner.getStyle()))),
+        );
+      }
+      return [];
+    },
+    node,
   };
 }
 
@@ -43,12 +90,12 @@ export class EditorMentionNode extends TextNode {
   }
 
   static importDOM(): DOMConversionMap | null {
-    return {
-      span: (element: HTMLElement) =>
-        element.hasAttribute("data-mention")
-          ? { conversion: convertMentionElement, priority: 4 }
-          : null,
-    };
+    const mention = (element: HTMLElement) =>
+      element.hasAttribute("data-mention")
+        ? { conversion: convertMentionElement, priority: 4 as const }
+        : null;
+
+    return Object.fromEntries(MENTION_TAGS.map((tag) => [tag, mention]));
   }
 
   static importJSON(serializedNode: SerializedLexicalNode): EditorMentionNode {

@@ -41,7 +41,11 @@ function convertDetailsElement(element: HTMLElement): DOMConversionOutput {
   }
   element.replaceChildren(summary ?? document.createElement("summary"), content);
 
-  const toggle = $createEditorToggleNode(element.hasAttribute("open"));
+  // Toggles that share a group are one accordion in the native editor and in Yoopta.
+  const toggle = $createEditorToggleNode(
+    element.hasAttribute("open"),
+    element.getAttribute("data-group") || undefined,
+  );
   const indent = Number(element.getAttribute("data-indent"));
 
   if (indent > 0) toggle.setIndent(Math.floor(indent));
@@ -131,6 +135,7 @@ export class EditorToggleNode extends ElementNode {
     const indent = this.getIndent();
 
     if (this.__open) element.setAttribute("open", "");
+    if (this.__group) element.setAttribute("data-group", this.__group);
     if (indent > 0) element.setAttribute("data-indent", String(indent));
     return { element };
   }

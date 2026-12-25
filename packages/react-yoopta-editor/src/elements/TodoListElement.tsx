@@ -2,13 +2,13 @@ import { Transforms } from "slate";
 import { ReactEditor } from "slate-react";
 import { Blocks, useYooptaEditor } from "@yoopta/editor";
 import type { PluginElementRenderProps } from "@yoopta/editor";
-import { IconSquare, IconSquareCheckFilled } from "@virtari-packages/react-icons";
+import { IconCheck } from "@virtari-packages/react-icons";
 
 /**
  * Yoopta TodoList renders one `todo-list` element per block, with
  * `props.checked` driving the checkbox state. Default render is a bare
- * <ul><li> with no interactive control. Here we mount a Tabler-icon
- * checkbox in a contentEditable=false slot and toggle the slate prop.
+ * <ul><li> with no interactive control. Here we mount a checkbox in a
+ * contentEditable=false slot and toggle the slate prop.
  */
 export function TodoListElement(renderProps: PluginElementRenderProps) {
   const { attributes, children, element, blockId } = renderProps;
@@ -53,11 +53,8 @@ export function TodoListElement(renderProps: PluginElementRenderProps) {
           aria-label={checked ? "Mark as not done" : "Mark as done"}
           role="checkbox"
         >
-          {checked ? (
-            <IconSquareCheckFilled size={20} />
-          ) : (
-            <IconSquare size={20} />
-          )}
+          {/* The box is drawn by the style sheet, the same box every editor of Virtari draws. */}
+          {checked ? <IconCheck size={12} stroke={3} aria-hidden /> : null}
         </button>
         <span className="vds-yoopta-editor__todo-text">{children}</span>
       </li>

@@ -25,30 +25,43 @@
 
     /* Block tones */
     --vds-yoopta-color-callout-info-bg: var(--vds-color-info-bg-subtle);
-    --vds-yoopta-color-callout-info-border: var(--vds-color-info-bg);
+    --vds-yoopta-color-callout-info-border: var(--vds-color-border-info);
     --vds-yoopta-color-callout-info-text: var(--vds-color-info-text);
     --vds-yoopta-color-callout-success-bg: var(--vds-color-success-bg-subtle);
-    --vds-yoopta-color-callout-success-border: var(--vds-color-success-bg);
+    --vds-yoopta-color-callout-success-border: var(--vds-color-border-success);
     --vds-yoopta-color-callout-success-text: var(--vds-color-success-text);
     --vds-yoopta-color-callout-warning-bg: var(--vds-color-warning-bg-subtle);
-    --vds-yoopta-color-callout-warning-border: var(--vds-color-warning-bg);
+    --vds-yoopta-color-callout-warning-border: var(--vds-color-border-warning);
     --vds-yoopta-color-callout-warning-text: var(--vds-color-warning-text);
     --vds-yoopta-color-callout-danger-bg: var(--vds-color-danger-bg-subtle);
-    --vds-yoopta-color-callout-danger-border: var(--vds-color-danger-bg);
+    --vds-yoopta-color-callout-danger-border: var(--vds-color-border-danger);
     --vds-yoopta-color-callout-danger-text: var(--vds-color-danger-text);
 
     /* Code */
-    --vds-yoopta-color-code-bg: var(--vds-color-bg-subtle);
+    --vds-yoopta-color-code-bg: var(--vds-color-surface-container);
+    --vds-yoopta-color-code-border: var(--vds-color-border-subtle);
     --vds-yoopta-color-code-text: var(--vds-color-text);
     --vds-yoopta-color-code-inline-bg: var(--vds-color-bg-muted);
 
     /* Quote */
-    --vds-yoopta-color-quote-border: var(--vds-color-primary-solid);
+    --vds-yoopta-color-quote-border: var(--vds-color-border-strong);
+    --vds-yoopta-color-divider: var(--vds-color-border);
+    --vds-yoopta-color-table-border: var(--vds-color-border);
 
     /* Spacing */
     --vds-yoopta-gap-block: var(--vds-space-2);
     --vds-yoopta-padding-block: var(--vds-space-2);
     --vds-yoopta-padding-surface: var(--vds-space-4);
+
+    /* Content measures, from docs/editor-content.md. Every editor of Virtari
+       draws a document with these. */
+    --vds-yoopta-indent: var(--vds-space-6);
+    --vds-yoopta-marker-column: var(--vds-space-6);
+    --vds-yoopta-bullet-size: 0.375rem;
+    --vds-yoopta-checkbox-size: var(--vds-space-4);
+    --vds-yoopta-sign-size: 1.125rem;
+    --vds-yoopta-quote-bar: 3px;
+    --vds-yoopta-line: calc(1em * var(--vds-leading-relaxed));
 
     /* Radius */
     --vds-yoopta-radius-block: var(--vds-radius-yoopta-block, 0.5rem);

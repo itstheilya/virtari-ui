@@ -31,7 +31,7 @@ export function TabsContainerElement(renderProps: PluginElementRenderProps) {
 export function TabsListElement(renderProps: PluginElementRenderProps) {
   const { attributes, children } = renderProps;
   return (
-    <TabsList variant="underline" {...attributes}>
+    <TabsList variant="underline" size="sm" {...attributes}>
       {children}
     </TabsList>
   );

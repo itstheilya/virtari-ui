@@ -3,7 +3,7 @@ import { Platform, Text as RNText, TextInput, View, type TextStyle } from "react
 import { useTheme } from "@virtari-packages/native-core";
 import type { TextInputRef } from "@virtari-packages/native-utils";
 import { markedText } from "./BlockText";
-import type { EditorDecoration, EditorSelection, EditorText } from "./types";
+import type { EditorDecoration, EditorSelection, EditorText } from "@virtari-packages/native-editor-document";
 
 const WEB = Platform.OS === "web";
 

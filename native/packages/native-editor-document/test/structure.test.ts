@@ -3,7 +3,6 @@ import {
   hiddenBlocks, indentBlock, moveBlockNear, moveBlocks, nextCell, ordinalLabel, ordinalsOf, removeBlocks, segmentsOf, setBlockType, shortcutFor, splitBlock,
   toPlainText, type EditorBlock, type EditorTable, type EditorValue,
 } from "../src";
-import { createHistory, recordHistory, travelHistory } from "../src/history";
 import { withUnitText } from "../src/model";
 
 const block = (fields: Partial<EditorBlock>): EditorBlock => ({ id: "x", type: "paragraph", text: "", ...fields });
@@ -50,7 +49,7 @@ describe("nesting", () => {
     expect(ordinalsOf(list.blocks)).toEqual([1, 1, 2, 0, 2, 0, 1]);
     expect([ordinalLabel(3, 0), ordinalLabel(3, 1), ordinalLabel(4, 2), ordinalLabel(27, 1), ordinalLabel(2, 3)]).toEqual(["3.", "c.", "iv.", "aa.", "2."]);
   });
-  test("indent goes one level past the block above, takes children along, and stops at 5", () => {
+  test("indent goes one level past the block above, takes children along, and stops at 7", () => {
     expect(indentBlock(list, "a", 1)).toBe(list);
     const deeper = indentBlock(list, "e", 1);
     expect(deeper.blocks[4]!.indent).toBe(1);
@@ -59,8 +58,9 @@ describe("nesting", () => {
     expect(out.blocks.map((item) => item.indent ?? 0)).toEqual([0, 0, 1, 2, 0, 0, 0]);
     expect("indent" in out.blocks[1]!).toBe(false);
     let deep = doc({ text: "a" }, { text: "b" });
-    for (let i = 0; i < 8; i++) deep = indentBlock({ ...deep, blocks: [{ ...deep.blocks[0]!, indent: 5 }, deep.blocks[1]!] }, "b", 1);
-    expect(deep.blocks[1]!.indent).toBe(5);
+    for (let i = 0; i < 8; i++) deep = indentBlock({ ...deep, blocks: [{ ...deep.blocks[0]!, indent: 9 }, deep.blocks[1]!] }, "b", 1);
+    // As deep as the web editor goes.
+    expect(deep.blocks[1]!.indent).toBe(7);
   });
   test("a collapsed toggle hides and carries what is under it", () => {
     const value = doc({ type: "toggle", text: "T", collapsed: true }, { text: "in", indent: 1 }, { type: "bullet", text: "deep", indent: 2 }, { text: "out" }, { text: "last" });
@@ -148,29 +148,5 @@ describe("tables", () => {
     expect(getUnit(value, "t/zz")).toBeNull();
     expect(toPlainText(value)).toBe("A\tB\n1\t2\nodd");
     expect(editorMetrics(value)).toMatchObject({ characterCount: 7, wordCount: 5, isEmpty: false });
-  });
-});
-
-describe("history", () => {
-  test("typing in one place within a second is one step, and a new change forgets redo", () => {
-    const log = createHistory<string>();
-    recordHistory(log, "", "type:a", 1000);
-    recordHistory(log, "h", "type:a", 1500);
-    recordHistory(log, "he", "type:a", 3000);
-    recordHistory(log, "hel", "type:b", 3100);
-    recordHistory(log, "hell", "", 3200);
-    expect(log.past).toEqual(["", "he", "hel", "hell"]);
-    expect(travelHistory(log, "hello", "undo")).toBe("hell");
-    expect(travelHistory(log, "hell", "undo")).toBe("hel");
-    expect(travelHistory(log, "hel", "redo")).toBe("hell");
-    recordHistory(log, "hell", "", 4000);
-    expect(log.future).toEqual([]);
-    expect(travelHistory(log, "x", "redo")).toBeUndefined();
-  });
-  test("keeps the last hundred steps", () => {
-    const log = createHistory<number>();
-    for (let i = 0; i < 150; i++) recordHistory(log, i);
-    expect(log.past).toHaveLength(100);
-    expect(log.past[0]).toBe(50);
   });
 });

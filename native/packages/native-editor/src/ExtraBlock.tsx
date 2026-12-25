@@ -1,4 +1,4 @@
-import { useContext, useState, type ReactNode } from "react";
+import { useContext, useEffect, useState, type ReactNode } from "react";
 import { Image, StyleSheet, Text as RNText, TextInput, View, type TextStyle } from "react-native";
 import IconDownload from "@tabler/icons-react-native/IconDownload";
 import IconExternalLink from "@tabler/icons-react-native/IconExternalLink";
@@ -14,11 +14,11 @@ import { Pressable } from "@virtari-packages/native-primitives";
 import { Tabs, TabsList, TabsTrigger } from "@virtari-packages/native-tabs";
 import { BlockInput } from "./BlockInput";
 import { markedText } from "./BlockText";
-import { EDITOR, HeadingsContext, fileSize, textAlignOf } from "./Editor.tokens";
-import { createItem, itemKey } from "./model";
+import { EDITOR, HeadingsContext, bodyText, fileSize, smallText, textAlignOf } from "./Editor.tokens";
+import { createItem, itemKey } from "@virtari-packages/native-editor-document";
 import type { EditorBlockRowProps, RowShared } from "./row-types";
-import { isSafeLinkUrl, safeImageSource } from "./safe-url";
-import type { EditorBlock, EditorItem, EditorText } from "./types";
+import { isSafeLinkUrl, safeImageSource } from "@virtari-packages/native-editor-document";
+import type { EditorBlock, EditorItem, EditorText } from "@virtari-packages/native-editor-document";
 
 type Props = Pick<EditorBlockRowProps, "block" | "shared" | "forced" | "resync" | "found">;
 
@@ -51,10 +51,10 @@ function VideoBlock({ block, shared }: Props) {
   const { labels, on } = shared;
   const poster = safeImageSource(block.poster);
   const src = openable(block.src);
-  const caption = theme.type("sm", "normal", "normal");
+  const caption = smallText(theme);
   return (
     <View style={{ flex: 1, gap: theme.space[1.5] }}>
-      <View style={{ width: `${EDITOR.imageWidth[block.width ?? "full"] * 100}%`, alignSelf: "center", aspectRatio: block.aspectRatio ?? EDITOR.imageRatio, borderRadius: theme.radius.md, overflow: "hidden", backgroundColor: theme.color.bgMuted, alignItems: "center", justifyContent: "center" }}>
+      <View style={{ width: `${EDITOR.imageWidth[block.width ?? "full"] * 100}%`, alignSelf: "center", aspectRatio: block.aspectRatio ?? EDITOR.imageRatio, borderRadius: theme.radius.editorBlock, overflow: "hidden", backgroundColor: theme.color.bgMuted, alignItems: "center", justifyContent: "center" }}>
         {poster ? <Image source={{ uri: poster }} accessible={false} resizeMode="cover" style={StyleSheet.absoluteFill} /> : null}
         <Pressable
           accessibilityRole="button"
@@ -84,14 +84,14 @@ function LinkCard({ block, shared, icon, action, title, note, label }: { block: 
       disabled={!src}
       onPress={() => shared.on.link(src)}
       scale="none"
-      radius={theme.radius.md}
+      radius={theme.radius.editorBlock}
       style={{ flex: 1, flexDirection: "row", alignItems: "center", gap: theme.space[3], padding: theme.space[3], borderWidth: 1, borderColor: theme.color.border, backgroundColor: theme.color.bgSubtle }}
     >
       <View style={{ width: theme.size.sm, height: theme.size.sm, alignItems: "center", justifyContent: "center", borderRadius: theme.radius.control, backgroundColor: theme.color.bgMuted }}>
         <Icon icon={icon} size={20} color="muted" />
       </View>
       <View style={{ flex: 1, gap: theme.space[0.5] }}>
-        <BaseText numberOfLines={1} ellipsizeMode="middle" style={[theme.type("sm", "medium"), { color: theme.color.text }]}>{title}</BaseText>
+        <BaseText numberOfLines={1} ellipsizeMode="middle" style={[smallText(theme, "medium"), { color: theme.color.text }]}>{title}</BaseText>
         {note ? <BaseText numberOfLines={1} style={[theme.type("xs"), { color: theme.color.textMuted }]}>{note}</BaseText> : null}
       </View>
       {src ? <Icon icon={action} size={18} color="subtle" /> : null}
@@ -109,7 +109,7 @@ function MathBlock({ block, shared }: Props) {
   // A formula reads left to right in every language.
   const mono: TextStyle = { ...theme.type("sm", "normal", "relaxed", "mono"), color: theme.color.text, textAlign: "center", writingDirection: "ltr" };
   return (
-    <View style={{ flex: 1, padding: theme.space[3], borderRadius: theme.radius.md, backgroundColor: theme.color.bgSubtle }}>
+    <View style={{ flex: 1, padding: theme.space[3], borderRadius: theme.radius.editorBlock, backgroundColor: theme.color.bgSubtle }}>
       {editable ? (
         <TextInput
           value={block.text}
@@ -134,7 +134,7 @@ function TocBlock({ shared }: Props) {
   const headings = useContext(HeadingsContext);
   const top = headings.reduce((least, heading) => Math.min(least, heading.level), 6);
   return (
-    <View role="navigation" accessibilityLabel={shared.labels.blocks.toc} style={{ flex: 1, paddingVertical: theme.space[2], paddingHorizontal: theme.space[3], borderRadius: theme.radius.md, backgroundColor: theme.color.bgSubtle }}>
+    <View role="navigation" accessibilityLabel={shared.labels.blocks.toc} style={{ flex: 1, paddingVertical: theme.space[2], paddingHorizontal: theme.space[3], borderRadius: theme.radius.editorBlock, backgroundColor: theme.color.bgSubtle }}>
       {headings.length ? headings.map((heading) => (
         <Pressable
           key={heading.id}
@@ -153,8 +153,9 @@ function TocBlock({ shared }: Props) {
 }
 
 const NO_WORDS: EditorText = { text: "" };
+const PARTS = ["title", "body"] as const;
 const titleStyle = (theme: Theme): TextStyle => ({ ...theme.type("base", "semibold", "snug"), color: theme.color.text });
-const bodyStyle = (theme: Theme): TextStyle => ({ ...theme.type("base", "normal", "relaxed"), color: theme.color.text });
+const bodyStyle = (theme: Theme): TextStyle => ({ ...bodyText(theme), color: theme.color.text });
 
 /** The title or the body of an item: an input of the document while editing, text otherwise. Nothing when it is empty and cannot be written. */
 function ItemText({ block, item, part, shared, forced, resync, found }: Props & { item: EditorItem; part: "title" | "body" }) {
@@ -218,6 +219,9 @@ function TabsBlock(props: Props) {
   const { block, shared } = props;
   const items = block.items ?? [];
   const [chosen, setChosen] = useState<string | undefined>(undefined);
+  // The match a search is on may sit in a panel that is closed: open it.
+  const sought = items.find((item) => PARTS.some((part) => props.found?.get(itemKey(block.id, item.id, part))?.some((mark) => mark.found === "active")))?.id;
+  useEffect(() => { if (sought) setChosen(sought); }, [sought]);
   const open = items.find((item) => item.id === chosen) ?? items[0];
   return (
     <View style={{ flex: 1, gap: theme.space[3] }}>
@@ -290,7 +294,7 @@ function CarouselBlock(props: Props) {
               {picture ? (
                 <Image
                   source={{ uri: picture }} accessible={Boolean(item.image?.alt)} accessibilityRole="image" accessibilityLabel={item.image?.alt || undefined} resizeMode="cover"
-                  style={{ width: "100%", aspectRatio: item.image?.aspectRatio ?? EDITOR.imageRatio, borderRadius: theme.radius.md, backgroundColor: theme.color.bgMuted }}
+                  style={{ width: "100%", aspectRatio: item.image?.aspectRatio ?? EDITOR.imageRatio, borderRadius: theme.radius.editorBlock, backgroundColor: theme.color.bgMuted }}
                 />
               ) : null}
               <TitleRow remove={<RemoveItem block={block} item={item} shared={shared} />}><ItemText {...props} item={item} part="title" /></TitleRow>

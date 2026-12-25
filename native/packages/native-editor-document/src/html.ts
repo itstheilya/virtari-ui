@@ -2,9 +2,9 @@
 import { readColor } from "./colors";
 import { readStyle, tokenizeHtml } from "./html-tokens";
 import { normalizeMarks } from "./marks";
-import { createBlock, createBlockId, ordinalsOf, TEXT_BLOCKS } from "./model";
+import { createBlock, createBlockId, isUnknownBlock, ordinalsOf, TEXT_BLOCKS } from "./model";
 import { isSafeLinkUrl, safeImageSource } from "./safe-url";
-import { MAX_INDENT, type EditorAlignment, type EditorBlock, type EditorBlockType, type EditorCalloutTone, type EditorImageWidth, type EditorMark, type EditorTableCell, type EditorText, type EditorValue } from "./types";
+import { MAX_INDENT, type EditorAlignment, type EditorBlock, type EditorBlockType, type EditorCalloutTone, type EditorImageWidth, type EditorItem, type EditorMark, type EditorSource, type EditorTable, type EditorTableCell, type EditorText, type EditorValue } from "./types";
 
 type Style = Omit<EditorMark, "start" | "end">;
 const ALIGN = ["start", "center", "end", "justify", "left", "right"];
@@ -48,29 +48,20 @@ const BLOCK_TAGS = new Set(["p", "div", "section", "article", "header", "footer"
 /** Types written with tags of their own, never as a whole block. */
 const OWN_TAGS: readonly string[] = [...TEXT_BLOCKS, "divider", "image", "table"];
 const ADDRESSES = new Set(["src", "poster", "href", "url"]);
-/** JSON with every address that could run code left out. */
+/** Keys that would reach the prototype of the object they are set on. */
+const FORBIDDEN = new Set(["__proto__", "constructor", "prototype"]);
+/** JSON with every address that could run code, and every key that names a prototype, left out. */
 function safeJson(value: unknown, depth = 0): unknown {
   if (depth > 40) return null;
   if (Array.isArray(value)) return value.map((item) => safeJson(item, depth + 1));
   if (typeof value !== "object" || value === null) return value;
   const out: Record<string, unknown> = {};
   for (const [key, item] of Object.entries(value)) {
+    if (FORBIDDEN.has(key)) continue;
     if (typeof item === "string" && ADDRESSES.has(key)) { if (key === "href" || key === "url" ? isSafeLinkUrl(item) : safeImageSource(item)) out[key] = item; }
     else out[key] = safeJson(item, depth + 1);
   }
   return out;
-}
-
-/**
- * A block written whole, as `toHTML` and `toMarkdown` write a file, a formula, tabs, steps, a carousel, a table of contents,
- * and any block of a later release. Null for a type that has its own tags.
- */
-export function readUnknownBlock(json: string): EditorBlock | null {
-  try {
-    const parsed = safeJson(JSON.parse(json)) as Partial<EditorBlock> | null;
-    if (!parsed || Array.isArray(parsed) || typeof parsed.type !== "string" || !parsed.type || OWN_TAGS.includes(parsed.type)) return null;
-    return { ...parsed, type: parsed.type, id: createBlockId(), text: typeof parsed.text === "string" ? parsed.text : "" };
-  } catch { return null; }
 }
 
 /** A video or a page to show: web addresses only, since nothing else can be played or framed safely. */
@@ -79,6 +70,100 @@ const mediaSource = (value: string | undefined, framed: boolean): string => {
   if (!source || !isSafeLinkUrl(source) || /^(mailto|tel|sms):/i.test(source)) return framed ? "" : /^blob:/i.test(source) ? source : "";
   return framed && !/^(https?:)?\/\//i.test(source) ? "" : source;
 };
+type Json = Record<string, unknown>;
+const isRecord = (value: unknown): value is Json => typeof value === "object" && value !== null && !Array.isArray(value);
+const word = (value: unknown): string | undefined => (typeof value === "string" ? value : undefined);
+const count = (value: unknown): number | undefined => (typeof value === "number" && Number.isFinite(value) && value > 0 ? value : undefined);
+const flag = (value: unknown): boolean | undefined => (typeof value === "boolean" ? value : undefined);
+const oneOf = <T extends string>(value: unknown, among: readonly string[]): T | undefined => (typeof value === "string" && among.includes(value) ? (value as T) : undefined);
+/** An object with the fields that have a value: an absent field stays absent. */
+const filled = <T extends object>(fields: { [K in keyof T]?: T[K] | undefined }): Partial<T> => Object.fromEntries(Object.entries(fields).filter(([, value]) => value !== undefined)) as Partial<T>;
+const FORMATS = ["lexical", "yoopta", "html"];
+const WIDTHS = ["small", "wide", "full"];
+const MARKS = ["bold", "italic", "underline", "strike", "code", "sub", "sup", "link", "color", "highlight", "mention", "comment", "font", "size", "case", "math"];
+
+/** `later`: on a block of a later release, which may name a format this one has not heard of. */
+function readSource(value: unknown, later = false): EditorSource | undefined {
+  if (!isRecord(value)) return undefined;
+  const format = later ? (word(value.format) as EditorSource["format"] | undefined) : oneOf<EditorSource["format"]>(value.format, FORMATS);
+  return format ? { ...(later ? value : null), format, data: value.data } : undefined;
+}
+/** Text and marks as JSON gives them: a mark that is not one, or that points at an unsafe address, is left out. */
+function readWords(value: unknown): EditorText | undefined {
+  if (!isRecord(value) || typeof value.text !== "string") return undefined;
+  const marks: EditorMark[] = [];
+  for (const item of Array.isArray(value.marks) ? value.marks.slice(0, 5000) : []) {
+    if (!isRecord(item) || typeof item.type !== "string" || typeof item.start !== "number" || typeof item.end !== "number") continue;
+    // A mark of a later release is kept, as a block of a later release is.
+    const known = MARKS.includes(item.type), href = word(item.href);
+    if (item.type === "link" && !(href && isSafeLinkUrl(href))) continue;
+    marks.push({
+      ...(known ? null : (item as Partial<EditorMark>)), type: item.type as EditorMark["type"], start: item.start, end: item.end,
+      ...filled<EditorMark>({ href: href && isSafeLinkUrl(href) ? href : undefined, color: word(item.color), id: word(item.id), trigger: word(item.trigger), value: word(item.value), source: readSource(item.source) }),
+    });
+  }
+  const clean = normalizeMarks(marks, value.text.length);
+  return clean.length ? { text: value.text, marks: clean } : { text: value.text };
+}
+function readItem(value: unknown): EditorItem | undefined {
+  if (!isRecord(value)) return undefined;
+  const picture = isRecord(value.image) ? safeImageSource(word(value.image.src)) : "";
+  return {
+    id: word(value.id) || createBlockId(),
+    ...filled<EditorItem>({
+      title: readWords(value.title), body: readWords(value.body), source: readSource(value.source),
+      image: picture && isRecord(value.image) ? { src: picture, ...filled<NonNullable<EditorItem["image"]>>({ alt: word(value.image.alt), aspectRatio: count(value.image.aspectRatio) }) } : undefined,
+    }),
+  };
+}
+function readTable(value: unknown): EditorTable | undefined {
+  if (!isRecord(value) || !Array.isArray(value.rows)) return undefined;
+  const rows = value.rows.slice(0, 1000).map((row) => (Array.isArray(row) ? row.slice(0, 200) : []).map((cell): EditorTableCell => {
+    const words = readWords(cell) ?? { text: "" }, from: Json = isRecord(cell) ? cell : {};
+    const side = oneOf<EditorAlignment>(from.align, ALIGN);
+    return { id: createBlockId(), ...words, ...filled<EditorTableCell>({ colSpan: count(from.colSpan), rowSpan: count(from.rowSpan), background: readColor(word(from.background)), align: side, header: flag(from.header), source: readSource(from.source) }) };
+  }));
+  const width = Math.max(0, ...rows.map((row) => row.length));
+  if (!width) return undefined;
+  const widths = Array.isArray(value.widths) && value.widths.length === width && value.widths.every((item) => count(item)) ? (value.widths as number[]) : undefined;
+  return { rows: rows.map((row) => [...row, ...Array.from({ length: width - row.length }, () => ({ id: createBlockId(), text: "" }))]), ...filled<EditorTable>({ header: flag(value.header), widths }) };
+}
+/** The fields a block of every type may carry, each checked. */
+const FIELDS = new Set(["id", "type", "text", "marks", "checked", "language", "src", "aspectRatio", "caption", "width", "indent", "align", "tone", "collapsed", "table", "kind", "poster", "bytes", "items", "group", "startAt", "source", "data"]);
+
+/**
+ * A block written whole, as `toHTML` and `toMarkdown` write a file, a formula, tabs, steps, a carousel, a table of contents,
+ * and any block of a later release. Every field is checked: one of the wrong kind, or an address that could run code, is left
+ * out. Null for a type that has its own tags.
+ */
+export function readUnknownBlock(json: string): EditorBlock | null {
+  try {
+    const parsed = safeJson(JSON.parse(json));
+    if (!isRecord(parsed) || typeof parsed.type !== "string" || !parsed.type || FORBIDDEN.has(parsed.type) || OWN_TAGS.includes(parsed.type)) return null;
+    const type = parsed.type as EditorBlockType;
+    const words = readWords({ text: word(parsed.text) ?? "", marks: parsed.marks })!;
+    const given = word(parsed.src)?.trim();
+    // What may be shown is decided by what shows it: a player and a frame take web addresses only.
+    const src = !given ? undefined : type === "video" ? mediaSource(given, false) : type === "embed" ? mediaSource(given, true) : isSafeLinkUrl(given) || safeImageSource(given) ? given : "";
+    const indent = count(parsed.indent);
+    const items = Array.isArray(parsed.items) ? parsed.items.slice(0, 1000).map(readItem).filter((item): item is EditorItem => Boolean(item)) : undefined;
+    // What a later release added to a block this one does not know, kept as it came.
+    const later = isUnknownBlock({ type }) ? Object.fromEntries(Object.entries(parsed).filter(([key]) => !FIELDS.has(key))) : null;
+    // A later release may know more widths, sides and tones than this one: on its own block they stay as written.
+    const choice = <T extends string>(value: unknown, among: readonly string[]) => (later ? (word(value) as T | undefined) : oneOf<T>(value, among));
+    return {
+      ...later, id: createBlockId(), type, ...words,
+      ...filled<EditorBlock>({
+        checked: flag(parsed.checked), language: word(parsed.language), src: src || undefined, aspectRatio: count(parsed.aspectRatio), caption: word(parsed.caption),
+        width: choice<EditorImageWidth>(parsed.width, WIDTHS), indent: indent ? Math.min(MAX_INDENT, Math.floor(indent)) || undefined : undefined, align: choice<EditorAlignment>(parsed.align, ALIGN),
+        tone: choice<EditorCalloutTone>(parsed.tone, TONES), collapsed: flag(parsed.collapsed), table: readTable(parsed.table), kind: word(parsed.kind),
+        poster: safeImageSource(word(parsed.poster)) || undefined, bytes: count(parsed.bytes), items, group: word(parsed.group), startAt: count(parsed.startAt),
+        source: readSource(parsed.source, Boolean(later)), data: isRecord(parsed.data) ? parsed.data : undefined,
+      }),
+    };
+  } catch { return null; }
+}
+
 /** How deep a tag says it sits: `data-indent`, or the padding the web editor writes, 40px a level. */
 const levelOf = (attrs: Record<string, string>): number => {
   const stated = Number(attrs["data-indent"]);
@@ -238,7 +323,7 @@ export function fromHTML(html: string): EditorValue {
       if (tag === "ul" || tag === "ol") {
         flush();
         const start = tag === "ol" && /^\d{1,9}$/.test(attrs.start ?? "") ? Number(attrs.start) : undefined;
-        lists.push({ ordered: tag === "ol", done: true, check: attrs["data-type"] === "checklist" || attrs.__lexicallisttype === "check" || /task|check/.test(attrs.class ?? ""), start });
+        lists.push({ ordered: tag === "ol", done: true, check: attrs["data-type"] === "checklist" || attrs["data-type"] === "checkbox" || attrs.__lexicallisttype === "check" || /task|check/.test(attrs.class ?? ""), start });
         continue;
       }
       if (tag === "li") {
@@ -246,7 +331,8 @@ export function fromHTML(html: string): EditorValue {
         const list = lists[lists.length - 1];
         if (list) list.done = false;
         // The web editor's own to-do item is a checkbox role with its state.
-        const ticked = attrs["data-checked"] ?? (attrs.role === "checkbox" ? attrs["aria-checked"] : undefined);
+        // The rich editor's engine writes a bare `checked` on a done item of `ul[data-type=checkbox]`.
+        const ticked = attrs["data-checked"] ?? (attrs.role === "checkbox" ? attrs["aria-checked"] : list?.check && "checked" in attrs ? "true" : undefined);
         if (list && (ticked !== undefined || /task-list-item/.test(attrs.class ?? ""))) { list.check = true; fields = { checked: ticked === "true" }; }
         else if (list?.check) fields = { checked: false };
         continue;
@@ -278,7 +364,7 @@ export function fromHTML(html: string): EditorValue {
         flush();
         const width = attrs["data-width"], stated = Number(attrs["data-aspect-ratio"]), kind = attrs["data-vds-editor-media"];
         explicit = kind !== undefined;
-        figure = createBlock(kind === "video" ? "video" : kind === "embed" ? "embed" : "image", { ...(width === "small" || width === "wide" ? { width: width as EditorImageWidth } : null), ...(stated > 0 && Number.isFinite(stated) ? { aspectRatio: stated } : null), ...deeper(levelOf(attrs)) });
+        figure = createBlock(kind === "video" ? "video" : kind === "embed" ? "embed" : "image", { ...(width === "small" || width === "wide" ? { width: width as EditorImageWidth } : null), ...(stated > 0 && Number.isFinite(stated) ? { aspectRatio: stated } : null), ...deeper(levelOf(attrs)), ...(readAlign(attrs) ? { align: readAlign(attrs) } : null) });
         continue;
       }
       if (tag === "figcaption") { flush(); caption = true; continue; }

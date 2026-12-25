@@ -6,10 +6,10 @@ import type { EditorCore } from "./core";
 import {
   addMark, changeText, createBlock, deleteWholeMentions, diffText, editTable, editorMetrics, getUnit, hiddenBlocks, indentBlock, isListBlock, isTextBlock,
   mergeBlocks, nextCell, cellKey, setBlockType, shortcutFor, splitBlock, type EditorUnit,
-} from "./model";
+} from "@virtari-packages/native-editor-document";
 import { limitBlocks, pasteBlocks, pasteInto } from "./paste";
 import { autoLink, inlineShortcut, isUrl } from "./typing";
-import type { EditorBlock, EditorBlockType, EditorMarkType, EditorSelection, EditorText } from "./types";
+import type { EditorBlock, EditorBlockType, EditorMarkType, EditorSelection, EditorText } from "@virtari-packages/native-editor-document";
 
 export interface EditingOptions {
   markdownShortcuts: boolean;

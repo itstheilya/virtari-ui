@@ -21,9 +21,9 @@ import { ToolbarChoicePanel, ToolbarColorPanel, type ToolbarChoice, type Toolbar
 import { COLOR_KEYS, highlightColor, textColor } from "./colors";
 import { BLOCK_ICONS, MARK_ICONS, alignIcon } from "./icons";
 import type { EditorLabels } from "./labels";
-import { TOGGLE_MARKS, isTextBlock, tableActionBlocked, type EditorUnit } from "./model";
+import { TOGGLE_MARKS, isTextBlock, tableActionBlocked, type EditorUnit } from "@virtari-packages/native-editor-document";
 import type { EditorBlockRenderer } from "./row-types";
-import type { EditorAlignment, EditorBlockType, EditorSelection, EditorTableAction, EditorToggleMark, EditorTyping } from "./types";
+import type { EditorAlignment, EditorBlockType, EditorSelection, EditorTableAction, EditorToggleMark, EditorTyping } from "@virtari-packages/native-editor-document";
 import type { EditorActions } from "./useActions";
 
 /** A feature of the formatting bar. Leave one out and its button, its shortcut and what it makes when pasted are gone. */

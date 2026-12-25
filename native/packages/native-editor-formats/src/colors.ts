@@ -1,5 +1,5 @@
 /* Color keys in a web document. A key is stored as the token it stands for, so the web page follows its theme; a custom color is a hex value. */
-import type { EditorColorKey } from "@virtari-packages/native-editor";
+import type { EditorColorKey } from "@virtari-packages/native-editor-document";
 import { COLOR_KEYS, readColor, toHTML } from "./native";
 
 /** The same strings as `packages/react-editor/src/nodes/colors.ts`. */

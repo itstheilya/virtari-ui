@@ -35,7 +35,7 @@ import IconTable from "@tabler/icons-react-native/IconTable";
 import IconTabs from "@tabler/icons-react-native/IconTabs";
 import IconUnderline from "@tabler/icons-react-native/IconUnderline";
 import type { IconComponent } from "@virtari-packages/native-icons";
-import type { EditorAlignment, EditorBlockType, EditorToggleMark } from "./types";
+import type { EditorAlignment, EditorBlockType, EditorToggleMark } from "@virtari-packages/native-editor-document";
 
 export const BLOCK_ICONS: Record<EditorBlockType, IconComponent> = {
   paragraph: IconPilcrow, h1: IconH1, h2: IconH2, h3: IconH3, h4: IconH4, h5: IconH5, h6: IconH6, bullet: IconList, number: IconListNumbers, check: IconListCheck,

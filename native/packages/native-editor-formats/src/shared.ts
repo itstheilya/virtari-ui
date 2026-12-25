@@ -1,5 +1,5 @@
 /* What both formats need: JSON helpers, the carrier in `source`, and addresses made safe before anything reads them. */
-import type { EditorBlock, EditorMark, EditorSource, EditorValue } from "@virtari-packages/native-editor";
+import type { EditorBlock, EditorMark, EditorSource, EditorValue } from "@virtari-packages/native-editor-document";
 import { createBlockId, isSafeLinkUrl, MAX_INDENT, normalizeMarks, safeImageSource } from "./native";
 
 export type Json = Record<string, unknown>;
@@ -253,7 +253,7 @@ const NUMBERS = ["aspectRatio", "bytes", "startAt"];
 const FLAGS = ["checked", "collapsed"];
 
 /** A text with marks that fit it. Marks without a range, and links without an address, are left out. */
-function tidyText(unit: Json): Json {
+export function tidyText(unit: Json): Json {
   const words = asString(unit.text);
   const marks = asArray(unit.marks).filter((mark): mark is Json => isRecord(mark) && typeof mark.type === "string" && Number.isFinite(mark.start) && Number.isFinite(mark.end) && (mark.type !== "link" || (typeof mark.href === "string" && mark.href !== "")));
   const fitted = normalizeMarks(marks.map((mark) => ({ ...mark, start: Math.floor(mark.start as number), end: Math.floor(mark.end as number) })) as unknown as EditorMark[], words.length)

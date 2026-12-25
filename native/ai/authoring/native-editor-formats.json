@@ -1,7 +1,7 @@
 {
   "id": "native-editor-formats",
   "category": "editors",
-  "description": "Opens and saves the documents of the web editors on a phone: Lexical (react-editor) and Yoopta (react-yoopta-editor) JSON to the native editor's document and back with nothing lost, plus one door that tells which format a stored document is in. Plain TypeScript with no React; an optional package beside native-editor.",
+  "description": "Opens and saves the documents of the web editors on a phone: Lexical (react-editor) and Yoopta (react-yoopta-editor) JSON to the native editor's document and back with nothing lost, plus one door that tells which format a stored document is in. Plain TypeScript that stands on native-editor-document alone: no React, no react-native and none of the editor's components come with it, so a server can run it.",
   "guidance": [
     "Use it when one server stores documents that both the web editors and the native editor open. openDocument(stored) takes whatever was stored (an object or text) and returns { value, format }; edit value with Editor from native-editor; saveDocument(value, format) gives back the same format: an object for native, lexical and yoopta, text for html, markdown and text. Store the format beside the document, or let detectFormat(stored) tell it again.",
     "fromLexical, toLexical, fromYoopta and toYoopta are the same conversions one format at a time. They take an object or its JSON text. detectFormat tells native JSON, Lexical, Yoopta, HTML, Markdown and plain text from the shape alone.",
@@ -10,17 +10,17 @@
     "A native document saved as Lexical uses only node types react-editor registers: paragraph, heading, quote, list, listitem, code, link, mark, table, horizontalrule, vds-editor-media, vds-callout, vds-toggle, vds-mention and vds-block. For another Lexical editor pass toLexical(value, { nodes: [...] }) or saveDocument(value, \"lexical\", { nodes }): a block with no node among them is written as a paragraph of its text. LEXICAL_NODES lists the default.",
     "Marks in Lexical: formats are the text node's format bits, colors, font, size and case are its style, comments are @lexical/mark MarkNode ids (every id where two overlap), a mention is one vds-mention node. A color key is written as the token react-editor uses (var(--vds-color-danger-text) for red text, the -bg-hover token for a highlight) and read back to the key; the hex values the native exporter writes are read back to keys too.",
     "What a web format has no node for still makes the trip. In Lexical, file, formula, contents, tabs, steps, slides and an embed without an address are vds-block nodes that hold the native block; indent, a video poster and alignment on media ride in the node's state ($.vds). In Yoopta, h4 to h6 are HeadingThree with the real level in props.vds, sub, sup, font, size, case and comment ids are leaf props, and a block with no plugin is a Paragraph of its text with the block in props.vds. Both editors open these without error and hand them back.",
-    "Every address is checked on the way in and on the way out with native-editor's isSafeLinkUrl and safeImageSource, wherever it sits, including inside carried nodes. Malformed, cut off, deeply nested or huge input never throws: what cannot be read opens as an empty document or as the blocks that could be read."
+    "Every address is checked on the way in and on the way out with isSafeLinkUrl and safeImageSource of native-editor-document, wherever it sits, including inside carried nodes. Malformed, cut off, deeply nested or huge input never throws: what cannot be read opens as an empty document or as the blocks that could be read."
   ],
   "pitfalls": [
-    "Importing this package loads native-editor's index, and Metro ships every module an index names, so the editor's components come along. It adds nothing to an app that already shows the editor. Do not import it in a bundle that must stay free of the editor.",
     "Yoopta shows what it has no element for in a plainer form: h4 to h6 as a third-level heading, sub, sup, font, size, case and comments as plain text, a carried block as a paragraph of its text. Nothing is lost, and the native editor shows it in full again.",
-    "When a block is edited, its node is written new: props of that node the block model does not hold are kept on the node itself and on its text, but unknown props inside the items of tabs, steps and slides are not.",
+    "When a block is edited, its node is written new: props of that node the block model does not hold are kept on the node itself, on its text and on the elements of each tab, step and slide.",
     "Lexical counts a numbered list that directly follows another numbered list as one list. To keep two apart the second is written with its own start.",
     "Do not run a value through a function that drops unknown fields between openDocument and saveDocument: without block.source and mark.source the document is still saved, but as a new one, without the web editor's own props.",
     "Checked by tests against documents the real editors wrote (editor-documents/ at the repository root) and by loading the output into react-editor and Yoopta in Chromium. Not run on a device."
   ],
   "related": [
+    "native-editor-document",
     "native-editor",
     "native-editor-toolbar",
     "native-editor-rich"

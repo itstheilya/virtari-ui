@@ -26,7 +26,8 @@ import { VideoElement } from "./elements/VideoElement";
 import { FileElement } from "./elements/FileElement";
 import { EmbedElement } from "./elements/EmbedElement";
 import { LinkElement } from "./elements/LinkElement";
-import { TableElement } from "./elements/TableElement";
+import { TableCellElement, TableElement } from "./elements/TableElement";
+import { CodeElement } from "./elements/CodeElement";
 import {
   AccordionListElement,
   AccordionItemElement,
@@ -64,10 +65,12 @@ export const YOOPTA_PLUGINS: AnyPlugin[] = [
       file: { render: FileElement as never },
     },
   }) as unknown as AnyPlugin,
-  Code.Code as unknown as AnyPlugin,
+  Code.Code.extend({
+    elements: { code: { render: CodeElement as never } },
+  }) as unknown as AnyPlugin,
   Code.CodeGroup as unknown as AnyPlugin,
   Table.extend({
-    elements: { table: { render: TableElement as never } },
+    elements: { table: { render: TableElement as never }, "table-data-cell": { render: TableCellElement as never } },
   }) as unknown as AnyPlugin,
   Accordion.extend({
     elements: {
