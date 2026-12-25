@@ -1019,10 +1019,11 @@
     /* Higher is lighter in dark. Sunken sits below the canvas. */
     --vds-color-surface-sunken: color-mix(in oklch, var(--vds-color-neutral-1), black 25%);
     --vds-color-segment-selected:       var(--vds-color-neutral-5);
-    /* Dark keeps the lighter-is-higher ladder: canvas 1, surfaces 2. */
+    /* Dark keeps the lighter-is-higher ladder, two steps apart for the same
+       reason: canvas 1, surfaces and navigation 3 (1.15:1; step 2 is 1.06:1). */
     --vds-color-mode-canvas-tonal:      var(--vds-color-neutral-1);
-    --vds-color-mode-surface-tonal:     var(--vds-color-neutral-2);
-    --vds-color-mode-nav-tonal:         var(--vds-color-neutral-2);
+    --vds-color-mode-surface-tonal:     var(--vds-color-neutral-3);
+    --vds-color-mode-nav-tonal:         var(--vds-color-neutral-3);
     --vds-color-mode-overlay-solid:     var(--vds-color-neutral-4);
     /* Shadows barely read on dark: pure black ink at three times the alpha. */
     --vds-shadow-ink: 0 0 0;

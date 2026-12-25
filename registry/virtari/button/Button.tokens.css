@@ -217,8 +217,8 @@
     --button-color-solid-active: oklch(from var(--button-color-solid) calc(l * 0.85) c h);
     --button-color-on-solid:     var(--vds-color-text-inverse, #fafafa);
     --button-color-bg:           var(--vds-color-neutral-bg, #e5e5e5);
-    --button-color-bg-hover:     var(--vds-color-neutral-4, #d4d4d4);
-    --button-color-bg-active:    var(--vds-color-neutral-5, #a3a3a3);
+    --button-color-bg-hover:     var(--vds-color-neutral-a5, #d4d4d4);
+    --button-color-bg-active:    var(--vds-color-neutral-a6, #a3a3a3);
     --button-color-text:         var(--vds-color-text, #0a0a0a);
     --button-color-border:       var(--vds-color-bg-inverse, #0a0a0a);
   }

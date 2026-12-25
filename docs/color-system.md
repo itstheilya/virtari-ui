@@ -1,4 +1,4 @@
-# Virtari color system: one gray, five surface modes
+# Virtari color system: one gray, five surface modes and crystal glass
 
 Contrast numbers are WCAG 2.x ratios computed from the token values and confirmed by resolving every role in Chromium for each theme and mode. The tokens live in `packages/tokens/src/colors/primitives/neutral.css`, `colors/semantic/background.css`, `surface-styles.css` and `shadows.css`, and in one `packages/surface-*` package per mode other than tonal.
 
@@ -83,18 +83,18 @@ Each mode answers one question differently: how does a surface separate from wha
 
 ### Role table (neutral step; light / dark)
 
-| Role | tonal | bordered | elevated | glass | liquid-glass |
-| --- | --- | --- | --- | --- | --- |
-| Canvas | 3 / 1 | 1 / 1 | 2 / 1 | 2 / 1, may carry ambient color | same as glass |
-| Surface (card, panel) | 1 / 2 | 1 / 1 | 1 / 3 | 1 at 72% / 2 at 72%, blurred | 1 at 72% / 2 at 72%, blurred |
-| Navigation (sidebar, header) | 1 / 2 | 1 / 1 | 1 / 3 | 1 at 72% / 2 at 72% | liquid: 1 at 66% / 2 at 66% |
-| Overlay (menu, popover, dialog) | 1 / 4 | 1 / 2 | 1 / 4 | thick: 1 at 82% / 2 at 82% | liquid: 1 at 66% / 2 at 66% |
-| Field fill | neutral-a3 | 1 / 1 | neutral-a3 / 2 | neutral-a3 | 1 at 72% / 2 at 72%, not blurred |
-| Surface border | none | neutral-a4 | none (dark: white-a2 top highlight) | rim: white-a8 / white-a2 inner top edge, neutral-a3 outline | specular rim: white-a9 to white-a2 gradient / white-a4 to white-a1 |
-| Surface shadow | none | none | shadow-sm (dark: 3x alpha) | soft shadow-md | soft shadow-lg |
-| Overlay shadow | shadow-lg | shadow-md + step 6 border | shadow-lg | shadow-lg | shadow-xl |
-| Field edge at rest | none (fill only) | full border neutral-a6 | none + shadow-xs | none | per the liquid row above |
-| Field hover | fill | border neutral-a8 | fill | fill | as above |
+| Role | tonal | bordered | elevated | glass | liquid-glass | crystal glass |
+| --- | --- | --- | --- | --- | --- | --- |
+| Canvas | 3 / 1 | 1 / 1 | 2 / 1 | 2 / 1, may carry ambient color | same as glass | same as glass |
+| Surface (card, panel) | 1 / 3 | 1 / 1 | 1 / 3 | 1 at 72% / 2 at 72%, blurred | 1 at 72% / 2 at 72%, blurred | cover: `rgb(250 249 253 / 0.57)` / `rgb(20 19 24 / 0.72)`, drawn once, not blurred |
+| Navigation (sidebar, header) | 1 / 3 | 1 / 1 | 1 / 3 | 1 at 72% / 2 at 72% | liquid: 1 at 66% / 2 at 66% | same cover, blurred 14px |
+| Overlay (menu, popover, dialog) | 1 / 4 | 1 / 2 | 1 / 4 | thick: 1 at 82% / 2 at 82% | liquid: 1 at 66% / 2 at 66% | pane cover: white at 68% / `rgb(14 13 18 / 0.76)`, blurred 14px |
+| Field fill | neutral-a3 | 1 / 1 | neutral-a3 / 2 | neutral-a3 | 1 at 72% / 2 at 72%, not blurred | as liquid-glass |
+| Surface border | none | neutral-a4 | none (dark: white-a2 top highlight) | rim: white-a8 / white-a2 inner top edge, neutral-a3 outline | specular rim: white-a9 to white-a2 gradient / white-a4 to white-a1 | drawn rim: white line, inner depth `rgb(38 28 84 / 0.13)` / black at 30% |
+| Surface shadow | none | none | shadow-sm (dark: 3x alpha) | soft shadow-md | soft shadow-lg | soft two-layer cast |
+| Overlay shadow | shadow-lg | shadow-md + step 6 border | shadow-lg | shadow-lg | shadow-xl | pane cast, as shadow-xl |
+| Field edge at rest | none (fill only) | full border neutral-a6 | none + shadow-xs | none | per the liquid row above | as liquid-glass |
+| Field hover | fill | border neutral-a8 | fill | fill | as above | as liquid-glass |
 
 Overlays carry a shadow in every solid mode. A transient layer floats over unknown content, and the shadow is what says so; that is about stacking, not style.
 
@@ -102,10 +102,10 @@ Overlays carry a shadow in every solid mode. A transient layer floats over unkno
 
 **tonal** — separation by lightness.
 - Adjacent levels differ by exactly one neutral step. Never skip, never reuse the parent's step.
-- No borders and no shadows on resting surfaces, so tone has to do all the separating. Adjacent steps are 1.5 points of lightness apart, which reads as one flat sheet; every boundary in this mode is at least 4 points.
+- No borders and no shadows on resting surfaces, so tone has to do all the separating. See "Layer separation" below for the number every boundary must reach.
 - Light: the canvas is step 3, and surfaces, header and sidebar are step 1 on it (the grouped layout of iOS and most dashboards). Fills inside a surface are translucent (`neutral-a3`, `neutral-a4`), so a field, a track or a hover lands near step 3 on a card and one step deeper on the bare canvas. Do not paint a solid step 3 on the canvas; it disappears.
 - A divider inside a surface is `neutral-a4`.
-- Dark: higher is lighter (1, 2, 3, 4). OLED: canvas pure black, same ladder.
+- Dark: higher is lighter. Canvas is step 1, surfaces and navigation step 3, overlays step 4 with a shadow. OLED: canvas pure black, same ladder.
 - Fields are filled (`neutral-a3`, which lands on step 3 over the canvas) and carry no line at rest. Focus draws the edge.
 - Reasoning: tone alone is calm and dense, and it works the same in light and dark because it never depends on a shadow being visible.
 
@@ -146,6 +146,30 @@ Overlays carry a shadow in every solid mode. A transient layer floats over unkno
 - One tinted liquid element per view.
 - Same fallbacks as glass; the fallback is the tonal navigation and overlay values with a step 6 border.
 - Reasoning: a complete material that a product can choose as its look. Every translucent control competes with the content under it, so the fills have a floor and the tone filter calms what is behind.
+
+**crystal glass** — liquid glass that is drawn once instead of every frame.
+- It is not a sixth `data-surface-style`. The page stays on `liquid-glass` and loads `@virtari-packages/surface-crystal-glass` (`useCrystalGlass()`), or `@virtari-packages/native-surface-crystal-glass` on React Native; an app that offers both adds `data-vds-liquid-mode="crystal"`. Canvas, fields and borders are those of liquid glass.
+- What differs is the fill. A part that scrolls with the page (card, control) gets a fixed cover and a drawn rim, with no backdrop blur, because a blur on a moving part is worked out again on every frame. Only what the page passes under is blurred: navigation bars and overlays, at 14px.
+- Covers: light `rgb(250 249 253 / 0.57)`, dark `rgb(20 19 24 / 0.72)`; panes (menus, dialogs) white at 68% and `rgb(14 13 18 / 0.76)`. A soft button uses the glass tint at 72%. OLED has no values of its own and uses the dark ones. Light or dark follows `data-vds-glass-tone` on the part, not only the theme, so glass over a dark picture can be dark on a light page.
+- Primary text (12) is allowed on every cover: worst case 5.6:1 on the light cover over black and 6.2:1 on the dark cover over white; 8.1:1 and 7.7:1 on panes.
+- Muted text (11) is not safe over unknown content, because these covers have no tone filter: 2.4:1 on the light cover over black, 3.7:1 on the dark cover over white, 3.5:1 and 4.6:1 on panes. Over the app's own canvas it measures 7.3:1 or better. So on crystal glass, use muted text only where the app controls what is behind (its own canvas or ambient wash); over photos, video or user content use primary text.
+- Fallback: under reduced transparency, increased contrast or forced colors the glass is off and the solid fallback of liquid glass applies.
+- Reasoning: the look of liquid glass at a cost a phone can pay. The price is that a cover cannot adapt to what is behind it, which is why its opacity floor is fixed and muted text is restricted.
+
+### Layer separation
+
+Where tone is the only thing between two layers (no border, no visible shadow, no blur), they must differ by a contrast ratio of:
+
+| Pair | Minimum | Why |
+| --- | --- | --- |
+| Canvas and a surface or navigation on it | 1.10:1 | Two gray steps apart. Light: step 3 under step 1 (1.13:1). Dark: step 1 under step 3 (1.16:1). OLED: black under step 3 (1.16:1). |
+| A surface and a fill inside it (field, hover, track) | 1.05:1 | `neutral-a3` measures 1.13:1 on a light surface, 1.23:1 on a dark one and 1.12:1 at its weakest, on the OLED canvas. The floor is lower than for layers because the dark Elevated field is one solid step below its surface (1.09:1). |
+
+One gray step is not enough: steps 1 and 2 measure 1.04:1 in light and 1.06:1 in dark, which is what made Tonal read as one flat sheet. The ratio is used instead of a lightness difference because the same difference in OKLCH lightness is far more visible near black than near white.
+
+The rule applies to Tonal in every theme and to Elevated in dark and OLED, where shadows cannot be seen. Bordered separates by its line, light Elevated by its shadow, and the glass modes by blur and rim, so their fills may sit closer.
+
+`scripts/tests/layer-separation.test.mjs` measures these pairs, and text on every layer, from the token source. `packages/color-engine/test` measures the same distances for every ready-made gray, for grays of any hue and chroma, and for brand scales from any seed color, so the color generator and the gray shade maker cannot produce a palette that breaks them.
 
 ### Borders are quiet on purpose
 

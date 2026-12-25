@@ -128,10 +128,10 @@ export const solidMaterial = (fill: string, border: string | null, cast: string 
 export function tonalSurfaces(scheme: ColorScheme, n: Neutral): SurfaceTable {
   const pick = pickFor(scheme);
   return {
-    // Light: a tinted canvas with near-white surfaces on it, four points of lightness apart.
+    // Canvas and surfaces sit two gray steps apart (1.1:1 or more): light 3 under 1, dark 1 under 3.
     canvas: pick(n[3], n[1]),
-    surface: solidMaterial(pick(n[1], n[2]), null, null),
-    navigation: solidMaterial(pick(n[1], n[2]), null, null),
+    surface: solidMaterial(pick(n[1], n[3]), null, null),
+    navigation: solidMaterial(pick(n[1], n[3]), null, null),
     overlay: solidMaterial(pick(n[1], n[4]), null, surfaceShadows(scheme).lg),
     field: { fill: n.a3, cue: "line", line: n.a9, lineHover: n.a10, shadow: null },
   };
