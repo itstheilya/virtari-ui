@@ -701,6 +701,29 @@ function layerOf(style: CSSStyleDeclaration, inFlexOrGrid: boolean): [layer: num
   return [stacks ? 2 : 1, 0]
 }
 
+/**
+ * Whether `pinned` (fixed or sticky) is painted over `host`: each is as high as the outermost
+ * stacking context it is in below what the two have in common, and of two as high the later one
+ * on the page is on top. One that holds the other is not over it.
+ */
+function liesOver(pinned: Element, host: Element): boolean {
+  if (pinned.contains(host) || host.contains(pinned)) return false
+  const levelIn = (el: Element, other: Element): [layer: number, z: number] => {
+    let level: [number, number] = [1, 0]
+    for (let at: Element | null = el; at && !at.contains(other); at = at.parentElement) {
+      const parent = at.parentElement
+      const next = layerOf(getComputedStyle(at), !!parent && /flex|grid/.test(getComputedStyle(parent).display))
+      if (next[0] !== 1) level = next
+    }
+    return level
+  }
+  const [layer, z] = levelIn(pinned, host)
+  const [hostLayer, hostZ] = levelIn(host, pinned)
+  if (layer !== hostLayer) return layer > hostLayer
+  if (z !== hostZ) return z > hostZ
+  return !!(host.compareDocumentPosition(pinned) & Node.DOCUMENT_POSITION_FOLLOWING)
+}
+
 export type DomSnapshotOptions = {
   /**
    * The viewport point that lands on the context's origin, in CSS px.
@@ -715,6 +738,11 @@ export type DomSnapshotOptions = {
    * is pinned to the viewport is no part of the page around, and would be left behind by a scroll.
    */
   pinnedIn?: { left: number; top: number; right: number; bottom: number }
+  /**
+   * The picture is of what lies behind this element: a fixed or sticky one painted over it (a bar
+   * the page scrolls under) is left out.
+   */
+  behind?: Element
   /** Return true to leave an element and everything inside it out. */
   skip?: (element: Element) => boolean
   /** Called when an image or an SVG that was not ready has loaded: draw again. */
@@ -792,13 +820,13 @@ export function textBehind(host: Element) {
   probe.width = probe.height = 1
   const r = host.getBoundingClientRect()
   const found = { pinned: [] as Element[], touched: false, loose: false, text: false, within: r }
-  drawDom(ctx, document.body, { origin: r, region: r, skip: (el) => el === host || el.hasAttribute('data-vds-glass-skip'), found })
+  drawDom(ctx, document.body, { origin: r, region: r, behind: host, skip: (el) => el === host || el.hasAttribute('data-vds-glass-skip'), found })
   return found.text
 }
 let probe: HTMLCanvasElement | undefined
 
 export function drawDom(ctx: CanvasRenderingContext2D, root: Element, options: DomSnapshotOptions) {
-  const { origin, region, pinnedIn, skip, onStale, cacheKey = document.documentElement.className, found } = options
+  const { origin, region, pinnedIn, behind, skip, onStale, cacheKey = document.documentElement.className, found } = options
   const originX = origin.left
   const originY = origin.top
   const deferred: { element: Element; opacity: number }[] = []
@@ -816,6 +844,7 @@ export function drawDom(ctx: CanvasRenderingContext2D, root: Element, options: D
     if (opacity < 0.01) return
     const position = isDeferred || element === root ? '' : style.position
     if (position === 'fixed' || position === 'sticky') {
+      if (behind && liesOver(element, behind)) return
       deferred.push({ element, opacity: parentOpacity })
       found?.pinned.push(element)
       return

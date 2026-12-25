@@ -332,6 +332,35 @@
       "related": ["react-input", "react-slider", "react-tabs", "react-fieldset", "tokens"]
     },
     {
+      "id": "react-color-ring",
+      "category": "forms",
+      "description": "Picks a hue by turning a liquid bead around a ring, by touch, mouse or keyboard.",
+      "guidance": [
+        "value and defaultValue are one hue in whole degrees, 0 to 359. hueColor(hue) gives the sRGB hex of the color it stands for. Every such color has the same lightness and carries white text at 4.5:1.",
+        "onValueChange runs for every degree while it is turned. onValueCommit runs once, on release or key. Save or fetch there. After a throw both already hold the hue where the bead will rest; onTurnEnd runs when it is there.",
+        "onTurn runs on every frame the bead moves, also when a new value turns it. Write a style or a custom property there, never state, and finish expensive work in onTurnEnd.",
+        "The bead is taken from where it is, also while it glides. A press anywhere else on the ring calls the bead over. A quick drag throws it, at most 150 degrees.",
+        "Only the ring takes a touch. One that begins on the middle scrolls the page.",
+        "marks draws dots on hues worth stopping at. A bead let go within 7 degrees of one rests on it. Keys still reach every degree: arrows move 1, with Shift 10, Page Up and Page Down 30, Home and End go to 0 and 359.",
+        "size is sm (192px), md (256px), lg (340px) or full, and never wider than the parent. Use md or larger where people turn it by thumb.",
+        "label is written under the degree and names the ring. formatValue writes the degree in the page's digits, on screen and for screen readers. children take the place of both, and a function gets the hue as it turns.",
+        "name sends the hue with a form, and a form reset turns it back to defaultValue."
+      ],
+      "pitfalls": [
+        "It picks a hue only. For lightness, saturation, alpha or gradients use ColorPicker.",
+        "Without label pass aria-label or aria-labelledby.",
+        "Hue runs clockwise from the top in right-to-left too, and ArrowRight always adds.",
+        "A new value turns the ring the short way round and does not call onValueChange, but onTurn and onTurnEnd still run.",
+        "With reduced motion the bead is where the pointer is at once and cannot be thrown."
+      ],
+      "related": [
+        "react-color-picker",
+        "react-slider",
+        "color-engine",
+        "tokens"
+      ]
+    },
+    {
       "id": "react-language-picker",
       "category": "forms",
       "description": "Locale selection from the language catalog with popover or confirmable drawer presentation.",

@@ -39,7 +39,6 @@
     "themeLight": "\u0631\u0648\u0634\u0646",
     "radius": "\u06af\u0648\u0634\u0647",
     "radiusAuto": "خودکار",
-    "radiusHint": "در حالت خودکار، هر سبک سطح شکل خودش را دارد",
     "radiusSharp": "\u062a\u06cc\u0632",
     "radiusSoft": "\u0646\u0631\u0645",
     "radiusRound": "\u06af\u0631\u062f",
@@ -51,9 +50,9 @@
     "langEnglish": "English",
     "langPersian": "\u0641\u0627\u0631\u0633\u06cc",
     "animations": "انیمیشن‌ها",
-    "animationsHint": "همهٔ حرکت‌ها و پس‌زمینه‌های متحرک را خاموش می‌کند",
+    "animationsHint": "جابه‌جایی‌ها و نورهای متحرک",
     "microInteractions": "ریزتعاملات",
-    "microInteractionsHint": "پرس فوکوس، پاپ چک‌باکس، اسپرینگ رادیو"
+    "microInteractionsHint": "واکنش‌های ریز به لمس"
   },
   "page": {
     "loading": "در حال بارگذاری صفحه",

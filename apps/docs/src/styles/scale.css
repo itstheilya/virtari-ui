@@ -1,0 +1,36 @@
+/* One scale for the whole site. Every page takes its text and its distances from here, and each value is a Virtari
+   token, so two parts that mean the same thing always look the same. */
+:root {
+  /* Type: size, line height, weight and tracking go together. Large text is set tighter, in every sense. */
+  --site-title: clamp(var(--vds-text-4xl), 1.6rem + 2.4vw, 3.5rem);
+  --site-title-leading: 1.06;
+  --site-heading: clamp(var(--vds-text-2xl), 1.3rem + .5vw, 1.75rem);
+  --site-heading-leading: 1.2;
+  --site-subheading: var(--vds-text-lg);
+  --site-lead: var(--vds-text-lg);
+  --site-body: var(--vds-text-base);
+  --site-label: .9375rem;
+  --site-small: var(--vds-text-sm);
+  --site-leading: 1.65;
+  --site-leading-tight: 1.4;
+  --site-tracking-title: -.032em;
+  --site-tracking-heading: -.018em;
+  --site-weight-title: 600;
+  --site-measure: 65ch;
+
+  /* Distance, by how close two things are. Each step is clearly larger than the one before it. */
+  --site-gap-tight: var(--vds-space-2);
+  --site-gap: var(--vds-space-4);
+  --site-gap-block: var(--vds-space-6);
+  --site-gap-part: var(--vds-space-10);
+  --site-gap-section: clamp(var(--vds-space-16), 5vw, var(--vds-space-20));
+  --site-column-gap: clamp(var(--vds-space-6), 4vw, var(--vds-space-16));
+  --site-page-top: clamp(var(--vds-space-8), 4vw, var(--vds-space-14));
+  --site-page-end: var(--vds-space-24);
+  --site-width: 1440px;
+}
+/* Persian letters join and carry marks above and below, so they get no tracking and more room between lines. */
+:root:lang(fa) {
+  --site-title-leading: 1.35; --site-heading-leading: 1.5; --site-leading: 1.9; --site-leading-tight: 1.65;
+  --site-tracking-title: 0; --site-tracking-heading: 0; --site-weight-title: 700;
+}

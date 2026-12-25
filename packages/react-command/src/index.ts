@@ -7,6 +7,7 @@ import {
   CommandEmpty,
   CommandLoading,
   CommandSeparator,
+  CommandFooter,
 } from "./Command";
 
 export {
@@ -18,6 +19,7 @@ export {
   CommandEmpty,
   CommandLoading,
   CommandSeparator,
+  CommandFooter,
 };
 
 export { CommandDialog } from "./CommandDialog";
@@ -31,6 +33,7 @@ export type {
   CommandEmptyProps,
   CommandLoadingProps,
   CommandSeparatorProps,
+  CommandFooterProps,
 } from "./Command";
 export type { CommandDialogProps } from "./CommandDialog";
 
@@ -50,4 +53,5 @@ export const Command = {
   Empty: CommandEmpty,
   Loading: CommandLoading,
   Separator: CommandSeparator,
+  Footer: CommandFooter,
 } as const;

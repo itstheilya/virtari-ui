@@ -18,7 +18,7 @@
 
 /* Landing: one room. A single layer of light lies behind header, page and footer; nothing has a band of its own.
    It is as long as the page, so the light changes as you go down: plain behind the hero, then quiet lights at the
-   sides and one rising at the end. It is a part like the sections: each reads its own palette, so the brand dial retints the air. It is laid along the page, not pinned. */
+   sides and one rising at the end. It is a part like the sections: each reads its own palette, so the brand ring retints the air. It is laid along the page, not pinned. */
 /* Padding, not a margin on the header: a margin would collapse through and push the whole page, room included, down. */
 .docs-app[data-page="home"] { position: relative; isolation: isolate; background: none; padding-block-start: 12px; }
 .landing { --site-header: 84px; --sec: clamp(72px, 9vw, 144px); overflow-x: clip; }
@@ -71,7 +71,7 @@
 .landing h1, .landing h2 { margin: 0; font-family: var(--site-display); font-weight: 560; letter-spacing: -.035em; text-wrap: balance; color: var(--vds-color-text); }
 .landing h1 { font-size: clamp(40px, 5.4vw + 20px, 116px); line-height: .98; }
 .landing h2 { font-size: clamp(30px, 2.4vw + 22px, 60px); line-height: 1.04; }
-.landing :is(h1, h2):lang(fa), .docs-page-intro h1:lang(fa), .gallery h1:lang(fa) { letter-spacing: 0; line-height: 1.3; font-weight: 700; }
+.landing :is(h1, h2):lang(fa) { letter-spacing: 0; line-height: 1.3; font-weight: 700; }
 .landing p { margin: 0; font-size: 16px; line-height: 1.55; color: var(--vds-color-text-muted); text-wrap: pretty; }
 .site-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; }
 .site-command { display: inline-flex; align-items: center; gap: 8px; max-inline-size: 100%; min-block-size: 40px; padding-inline: 16px 4px; border-radius: var(--site-cap); background: var(--vds-color-surface-container); color: var(--vds-color-text); }
@@ -81,7 +81,7 @@
 .sec-head > div { display: grid; gap: 12px; max-inline-size: 760px; }
 
 /* Tiles */
-.wall-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 280px), 1fr)); gap: 32px 20px; grid-auto-flow: dense; }
+.wall-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 280px), 1fr)); gap: var(--vds-space-8) var(--site-gap-block); grid-auto-flow: dense; }
 /* The name is the link; its hit area covers the whole tile. */
 .tile { position: relative; display: grid; gap: 12px; min-inline-size: 0; }
 /* A tile is a ground, so a surface on it steps back towards the canvas. */
@@ -100,11 +100,11 @@
 .tile:hover .tile-name { text-decoration: underline; text-underline-offset: 4px; }
 @media (min-width: 640px) { .tile[data-wide] { grid-column: span 2; } }
 
-.gallery { padding-block: 56px 128px; }
-.gallery-head { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 24px; }
+.gallery { box-sizing: border-box; display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--site-gap-section); max-inline-size: var(--site-width); padding-block: var(--site-page-top) var(--site-page-end); }
+.gallery-head { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: var(--site-gap-block); }
 .gallery-search { inline-size: min(100%, 320px); }
-.gallery > section { margin-block-start: 64px; }
-.gallery > section > h2 { margin: 0 0 20px; font-family: var(--site-display); font-size: 24px; font-weight: 620; }
+.gallery > section { display: grid; gap: var(--site-gap-block); min-inline-size: 0; }
+.gallery > section > h2 { margin: 0; font-family: var(--site-display); font-size: var(--site-heading); font-weight: var(--vds-font-weight-semibold); line-height: var(--site-heading-leading); letter-spacing: var(--site-tracking-heading); }
 
 /* Specimens */
 .sp-line { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 12px; }
@@ -214,23 +214,7 @@
 /* While the ring turns every color changes on every frame. A color transition would start again each time, on every
    part of the page, and trail behind; the turn itself is the transition. */
 .landing [data-live] * { transition-property: none; }
-.dial { position: relative; justify-self: center; inline-size: min(100%, 340px); aspect-ratio: 1; }
-.dial-ring.vds-slider { position: absolute; inset: 0; inline-size: auto; block-size: auto; border-radius: 50%; touch-action: none; cursor: grab; }
-.dial-ring.vds-slider > * { opacity: 0; pointer-events: none; }
-.dial[data-held] .dial-ring { cursor: grabbing; }
-.dial-goo { position: absolute; inset: 0; filter: url("#site-goo"); }
-/* A color wheel shows every hue by definition; lightness and chroma are those the brand seed uses. */
-.dial-band { position: absolute; inset: 6%; border-radius: 50%; background: conic-gradient(in oklch longer hue, oklch(.68 .17 0), oklch(.68 .17 360)); mask: radial-gradient(closest-side, transparent 81%, #000 82%); }
-.dial-bead, .dial-dot { position: absolute; inset: 0; pointer-events: none; }
-.dial-bead::before, .dial-dot::before { content: ""; position: absolute; inset-block-start: 2.2%; left: 50%; inline-size: 16%; aspect-ratio: 1; translate: -50%; border-radius: 50%; }
-.dial-bead::before { background: oklch(.68 .17 calc(var(--dial-hue) * 1deg)); transition: scale 240ms var(--vds-ease-out); }
-.dial-bead[data-late]::before { scale: .72; }
-.dial[data-held] .dial-bead:not([data-late])::before { scale: 1.18; }
-.dial-dot::before { scale: .36; background: var(--vds-color-white); box-shadow: 0 1px 3px var(--vds-color-black-a6); }
-.dial-core { position: absolute; inset: 25%; display: grid; place-content: center; justify-items: center; gap: 2px; border-radius: 50%; color: var(--vds-color-on-primary); background: linear-gradient(transparent 35%, var(--vds-color-black-a4)), var(--vds-color-primary-solid); box-shadow: inset 0 1px 0 var(--vds-color-white-a6), 0 28px 56px -18px color-mix(in oklch, var(--vds-color-primary-solid) 70%, transparent); }
-.dial-core output { font-family: var(--site-display); font-size: clamp(34px, 9vw, 52px); font-weight: 560; line-height: 1; letter-spacing: -.03em; font-variant-numeric: tabular-nums; }
-.dial-core span { font-size: 13px; font-weight: 500; }
-.dial:has(:focus-visible) .dial-ring { outline: 2px solid var(--vds-color-ring); outline-offset: 2px; }
+.hue-ring { justify-self: center; }
 .hue-side { display: grid; gap: 16px; min-inline-size: 0; }
 .hue-brands { display: flex; flex-wrap: wrap; gap: 8px; }
 .hue-brands i { inline-size: 12px; block-size: 12px; border-radius: 50%; }
@@ -308,9 +292,9 @@
   .landing .wall-hint { order: 0; }
   .well { block-size: 440px; }
   .well > * { zoom: 1.2; }
-  .hue-panel { grid-template-columns: minmax(0, 400px) minmax(0, 1fr); grid-template-areas: "dial copy" "dial side"; align-items: center; gap: 28px clamp(40px, 6vw, 96px); padding: 56px; padding-inline-end: 64px; }
+  .hue-panel { grid-template-columns: minmax(0, 400px) minmax(0, 1fr); grid-template-areas: "ring copy" "ring side"; align-items: center; gap: 28px clamp(40px, 6vw, 96px); padding: 56px; padding-inline-end: 64px; }
   .hue-copy { grid-area: copy; align-self: end; }
-  .dial { grid-area: dial; inline-size: 100%; }
+  .hue-ring { grid-area: ring; }
   .hue-side { grid-area: side; align-self: start; }
   .charts-space { min-block-size: 850px; }
   .charts-grid { grid-template-columns: minmax(0, 2fr) minmax(0, 1fr) minmax(0, 1fr); }
@@ -343,10 +327,6 @@
 @media (prefers-reduced-motion: reduce) {
   .well { animation: none; } .app-panel { transition: none; }
   .goo-pick[data-placed] .goo-under i { transition: none; }
-}
-/* All five styles fit one row on a phone, so none is hidden behind a scroll. */
-@media (max-width: 560px) {
-  .docs-stage-bar .vds-tabs-trigger { padding-inline: 7px; font-size: 12px; }
 }
 .surface-example { position: relative; isolation: isolate; overflow: hidden; padding: 20px; border-radius: var(--vds-radius-card); background: var(--vds-canvas-bg); box-shadow: inset 0 0 0 1px var(--vds-color-border-muted); }
 .surface-example > .vds-card { position: relative; }

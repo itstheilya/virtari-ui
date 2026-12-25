@@ -39,6 +39,7 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@
 import { Separator } from "@virtari-packages/react-separator";
 import { Skeleton } from "@virtari-packages/react-skeleton";
 import { Slider } from "@virtari-packages/react-slider";
+import { ColorRing } from "@virtari-packages/react-color-ring";
 import { Spinner } from "@virtari-packages/react-spinner";
 import { Stepper, StepperStep } from "@virtari-packages/react-stepper";
 import { Switch } from "@virtari-packages/react-switch";
@@ -123,6 +124,11 @@ function Range() {
 }
 
 /** Its own small state: the specimen shows the control, the site keeps its theme. */
+function Ring() {
+  const { say, number } = useSite();
+  return <ColorRing size="sm" label={say("Accent", "رنگ تأکید")} formatValue={hue => `${number(hue)}°`} defaultValue={292} />;
+}
+
 function Theme() {
   const { say } = useSite();
   const [dark, setDark] = useState(false);
@@ -183,6 +189,7 @@ export const SPECIMENS: Record<string, Specimen> = {
   toggle: s(say => line(<><Toggle size="lg" defaultPressed aria-label={say("Bold", "ضخیم")}><IconBold size={20} /></Toggle><Toggle size="lg" aria-label={say("Italic", "مورب")}><IconItalic size={20} /></Toggle><Toggle size="lg" defaultPressed aria-label={say("Underline", "زیرخط")}><IconUnderline size={20} /></Toggle><Toggle size="lg" variant="outline" aria-label={say("List", "فهرست")}><IconList size={20} /></Toggle><Toggle size="lg" variant="outline" defaultPressed aria-label={say("Grid", "شبکه")}><IconLayoutGrid size={20} /></Toggle></>)),
   slider: { render: () => <Range /> },
   "color-picker": s(say => <div className="sp-rows"><div className="sp-swatches" role="img" aria-label={say("Brand color steps", "پله‌های رنگ برند")}>{[3, 4, 5, 6, 7, 8, 9, 10, 11].map(index => <i key={index} data-on={index === 9 || undefined} style={step(index)} />)}</div><Text size="2" tone="muted">{say("Ultraviolet, step 9 of 12", "فرابنفش، پلهٔ ۹ از ۱۲")}</Text></div>),
+  "color-ring": { render: () => <Ring /> },
   "date-picker": s(say => <Calendar aria-label={say("Date", "تاریخ")} defaultValue={parseDate("2027-03-12")} />, false, 0.72),
   "phone-input": s(say => <div className="sp-narrow sp-stack"><Label>{say("Mobile number", "شمارهٔ همراه")}</Label><PhoneInput aria-label={say("Mobile number", "شمارهٔ همراه")} placeholder={say("Phone number", "شمارهٔ تلفن")} /><Text size="2" tone="muted">{say("Only used for delivery updates.", "فقط برای خبر ارسال استفاده می‌شود.")}</Text></div>),
   "language-picker": { render: () => <Language /> },
