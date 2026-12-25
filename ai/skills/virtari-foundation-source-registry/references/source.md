@@ -1,143 +1,6 @@
 ## docs/source-registry.md
 
-````md
-# Virtari source registry
-
-Virtari's primary distribution model installs readable React and CSS source into
-the consumer repository. The existing package builds remain available during
-migration, but a source installation has no runtime dependency on
-`@virtari-packages/*`.
-
-## Consumer workflow
-
-```bash
-pnpm dlx virtari@latest init
-pnpm dlx virtari@latest add button input dialog
-pnpm dlx virtari@latest add virtari-utilities
-pnpm dlx virtari@latest add virtari-all
-```
-
-`init` creates `virtari.json`, installs the shared foundation under
-`src/virtari`, and records provenance in `.virtari/installed.json`. `add`
-resolves only the requested components and their transitive source dependencies.
-It also adds required third-party packages to `package.json`.
-
-By default, `init` also copies the generated Virtari skill bundle into
-`.agents/skills` and writes a managed instruction block to `AGENTS.md`. This
-gives coding agents a discovery-first contract: inspect `virtari.json`, the
-local target, and the registry before building UI; install an existing item;
-otherwise compose with exact Virtari primitives, utilities, and semantic
-variables. Application code must not invent a parallel token vocabulary.
-
-```bash
-pnpm dlx virtari@latest skills list
-pnpm dlx virtari@latest skills add
-pnpm dlx virtari@latest skills sync
-```
-
-`skills add` installs every skill when no names are supplied and accepts one or
-more focused skill names otherwise. `skills sync` refreshes generated skill
-files from the current CLI release. Use `init --no-skills` to opt out or
-`--skills-dir <project-relative-path>` to choose the destination.
-
-`virtari-utilities` installs the generated token-backed utility stylesheet.
-`virtari-all` resolves the shared foundation, utilities, every component, and
-their transitive primitives. Prefer individual items when an application only
-needs part of the system. Use `virtari list` to inspect the complete inventory.
-
-Headless primitives are registry items at submodule granularity. A button pulls
-the slot and ref-composition source it uses; it does not install dialog,
-positioning, scroll-lock, or the rest of the primitive package.
-
-Import the base stylesheet once from the application entry point:
-
-```ts
-import "./virtari/styles/index.css";
-```
-
-Then import the local component source:
-
-```tsx
-import { Button } from "./virtari/components/button";
-```
-
-The default target can be changed before installation:
-
-```json
-{
-  "$schema": "https://raw.githubusercontent.com/itstheilya/virtari-ui/cli-v0.1.8/virtari.schema.json",
-  "target": "src/design-system",
-  "registry": "https://raw.githubusercontent.com/itstheilya/virtari-ui/cli-v0.1.8/registry.json",
-  "install": true
-}
-```
-
-All generated internal imports are relative, so moving the whole target tree does
-not require an alias or a Virtari package at runtime.
-
-## Safe customization and updates
-
-Installed files are application source. Teams may change markup, props, tokens,
-motion, and styles directly. The CLI stores content hashes only to explain update
-drift; it does not control the installed code.
-
-```bash
-pnpm dlx virtari@latest diff button
-pnpm dlx virtari@latest add button --dry-run
-pnpm dlx virtari@latest add button --overwrite
-pnpm dlx virtari@latest doctor
-```
-
-An ordinary `add` never replaces a changed file. `--overwrite` is explicit and
-should follow review of `diff`. File targets are confined to the project, writes
-are atomic, and the registry cannot invoke arbitrary post-install hooks. Package
-manager installation is optional with `--no-install`.
-
-## shadcn compatibility
-
-The root `registry.json` follows the public shadcn source-registry schema. A
-consumer can use the standard shadcn CLI without installing the Virtari CLI:
-
-```bash
-pnpm dlx shadcn@latest add itstheilya/virtari-ui/button#cli-v0.1.8
-```
-
-Registry dependencies use full same-repository GitHub addresses because bare
-names refer to shadcn's built-in registry. Tagged release commands should pin the
-GitHub item address to the release tag for reproducible installs.
-
-## Repository ownership
-
-Package source under `packages/*/src` is authoritative. `pnpm registry:build`
-creates the transformed files under `registry/` and the root manifest.
-Generated registry files are never edited by hand.
-
-```bash
-pnpm registry:build
-pnpm registry:check
-pnpm registry:test
-```
-
-CI checks deterministic generation, every relative import, third-party
-dependency declarations, target confinement, conflict protection, update diffs,
-and removal of internal package imports.
-
-## Scope and limits
-
-Source ownership removes Virtari's component API ceiling: consumers can change
-the actual implementation instead of waiting for a prop. It does not remove the
-contracts of React, browsers, accessibility, or third-party behavior packages.
-The registry therefore keeps dependency declarations explicit and installs only
-what a selected component needs.
-
-The component source, generated registry, and CLI use the MIT License. Consumers may
-copy, modify, merge, publish, and redistribute installed source while retaining
-the license notice. Every registry item installs that notice at
-`src/virtari/LICENSE`. The release workflow verifies that package manifests and
-license files remain consistent before publishing through npm trusted
-publishing with OIDC.
-
-````
+Read [source-registry.md](../../virtari-design-system/references/source-registry.md). It is kept once, in the `virtari-design-system` skill.
 
 ## virtari.schema.json
 
@@ -7837,7 +7700,7 @@ publishing with OIDC.
 
 import { createHash } from "node:crypto";
 import { existsSync } from "node:fs";
-import { mkdir, readFile, readdir, rename, writeFile } from "node:fs/promises";
+import { mkdir, readFile, readdir, rename, rm, writeFile } from "node:fs/promises";
 import path from "node:path";
 import process from "node:process";
 import { spawnSync } from "node:child_process";
@@ -7849,7 +7712,15 @@ const CONFIG_NAME = "virtari.json";
 const TRACKING_PATH = ".virtari/installed.json";
 const SOURCE_PREFIX = "src/virtari";
 const DEFAULT_SKILLS_DIRECTORY = ".agents/skills";
-const SKILLS_ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../skills");
+// The published package carries the skills in skills/. A checkout of the repository
+// keeps them once, in ai/skills, and the package gets its copy when it is packed.
+const SKILLS_ROOT = (() => {
+  const here = path.dirname(fileURLToPath(import.meta.url));
+  const bundled = path.resolve(here, "../skills");
+  const repository = path.resolve(here, "../../..");
+  const checkout = existsSync(path.join(repository, "ai/authoring/skills.json")) && path.resolve(repository, "packages/cli/bin") === here;
+  return !existsSync(bundled) && checkout ? path.join(repository, "ai/skills") : bundled;
+})();
 const AGENT_CONTRACT_PATH = "AGENTS.md";
 const AGENT_CONTRACT_START = "<!-- virtari:ai:start -->";
 const AGENT_CONTRACT_END = "<!-- virtari:ai:end -->";
@@ -7914,9 +7785,12 @@ Surface modes are tonal (the default, always installed), bordered, elevated,
 glass and liquid-glass. Each is installed on its own: name one with --surface,
 or add it later with virtari add surface-<mode>.
 
-Skill areas are react, react-native, design-file and all. Without a skill
-name or --area, the React and design file skills are installed, and the
-React Native skills as well when package.json depends on react-native or expo.
+Skills follow what the project uses. Init and skills add install the start,
+task and foundation skills of the project's areas (React and the design file,
+and React Native when package.json depends on react-native or expo) and one
+skill for each installed item. Add brings the skill of each item it installs.
+Name a skill, or an area with --area (react, react-native, design-file or
+all), to install exactly that. Skills sync refreshes the installed skills.
 
 Init installs portable AI skills and a project contract by default. Every
 installed component remains ordinary source code. Use --dry-run to preview
@@ -8113,15 +7987,90 @@ async function projectUsesReactNative(cwd) {
   }
 }
 
-async function skillsForArea(available, area, cwd) {
+function checkSkillArea(area) {
   if (area && !SKILL_AREAS.includes(area)) fail(`Unknown skill area: ${area}. Use ${SKILL_AREAS.join(", ")}.`);
+}
+
+async function projectAreas(area, cwd) {
+  return area ? [area] : ["react", "design-file", ...(await projectUsesReactNative(cwd) ? ["react-native"] : [])];
+}
+
+// Every skill of the areas. A bundle without an index has one area.
+async function skillsForArea(available, area, cwd, index) {
+  checkSkillArea(area);
   if (area === "all") return available;
-  const index = await readSkillIndex();
-  const areas = area ? [area] : ["react", "design-file", ...(await projectUsesReactNative(cwd) ? ["react-native"] : [])];
+  const areas = await projectAreas(area, cwd);
   return available.filter((name) => {
     const entry = index.get(name);
     return !entry || entry.area === "all" || areas.includes(entry.area);
   });
+}
+
+function isNativeRegistry(registry) {
+  return registry?.name === "virtari-native" || (registry?.items ?? []).some((item) => (item.registryDependencies ?? []).some((dependency) => dependency.startsWith("@virtari-native/")));
+}
+
+// A registry item is the source of one package, and each package has one skill.
+// The names differ only by a prefix: button is react-button on the web and
+// native-button in React Native, virtari-tokens is tokens, and every primitive
+// submodule belongs to primitives. virtari-base stands for the CLI itself.
+function itemPackageIds(name, native) {
+  const bare = name.replace(/^virtari-/, "");
+  if (native) return [`native-${bare}`];
+  if (name === "virtari-base") return ["cli"];
+  if (name.startsWith("primitive-")) return ["primitives"];
+  return [`react-${name}`, bare];
+}
+
+function skillsForItems(itemNames, index, native) {
+  const byPackage = new Map([...index.values()].filter((entry) => entry.packageId).map((entry) => [entry.packageId, entry.name]));
+  const skills = new Set();
+  for (const name of itemNames) {
+    const packageId = itemPackageIds(name, native).find((id) => byPackage.has(id));
+    if (packageId) skills.add(byPackage.get(packageId));
+  }
+  return [...skills].sort();
+}
+
+// A skill links documents that another skill owns, so that skill comes with it.
+function withRequiredSkills(names, index, available) {
+  const result = new Set();
+  const visit = (name) => {
+    if (result.has(name)) return;
+    result.add(name);
+    for (const required of index.get(name)?.requires ?? []) if (available.includes(required)) visit(required);
+  };
+  names.forEach(visit);
+  return [...result].sort();
+}
+
+async function trackedItems(cwd) {
+  try {
+    return Object.keys((await readTracking(cwd)).items ?? {});
+  } catch {
+    return [];
+  }
+}
+
+async function installedSkills(targetRoot, available) {
+  if (!existsSync(targetRoot)) return [];
+  return (await readdir(targetRoot, { withFileTypes: true }))
+    .filter((entry) => entry.isDirectory() && available.includes(entry.name) && existsSync(path.join(targetRoot, entry.name, "SKILL.md")))
+    .map((entry) => entry.name);
+}
+
+// What a project needs: the start, task and foundation skills of its areas, and
+// the package skill of each item whose source is installed.
+async function skillsForProject({ available, index, area, cwd, items, native }) {
+  const areas = await projectAreas(area, cwd);
+  const inAreas = (entry) => entry.area === "all" || areas.includes(entry.area);
+  const base = available.filter((name) => {
+    const entry = index.get(name);
+    return !entry || (entry.kind !== "package" && inAreas(entry));
+  });
+  const useNative = native ?? await projectUsesReactNative(cwd);
+  const forItems = skillsForItems([...new Set([...await trackedItems(cwd), ...items])], index, useNative).filter((name) => inAreas(index.get(name)));
+  return [...new Set([...base, ...forItems])].sort();
 }
 
 async function listFilesRecursive(directory, prefix = "") {
@@ -8192,33 +8141,79 @@ async function writeClaudePointer(cwd, dryRun) {
   return true;
 }
 
-async function installSkills({ cwd, config, names, area, skillsDirectory, overwrite, dryRun }) {
+// conflict says what happens to an installed skill file that differs from this
+// release: "fail" stops before anything is written, "overwrite" replaces it and
+// "keep" leaves it alone.
+async function installSkills({ cwd, config, names, skillsDirectory, conflict = "fail", dryRun, contract = true, prune = false }) {
   const available = await listBundledSkills();
-  const requested = names.length ? names : await skillsForArea(available, area, cwd);
-  const unknown = requested.filter((name) => !available.includes(name));
+  const unknown = names.filter((name) => !available.includes(name));
   if (unknown.length) fail(`Unknown Virtari skill: ${unknown.join(", ")}`);
+  const index = await readSkillIndex();
+  const requested = withRequiredSkills(names, index, available);
   const relativeRoot = skillsDirectory ?? config?.skills?.directory ?? DEFAULT_SKILLS_DIRECTORY;
   const targetRoot = safeProjectDirectory(cwd, relativeRoot, "Skills directory");
   const changed = [];
   const unchanged = [];
   const conflicts = [];
+  const superseded = [];
   for (const name of requested) {
     const sourceRoot = path.join(SKILLS_ROOT, name);
-    for (const relative of await listFilesRecursive(sourceRoot)) {
+    const bundled = await listFilesRecursive(sourceRoot);
+    for (const relative of bundled) {
       const source = path.join(sourceRoot, relative);
       const destination = path.join(targetRoot, name, relative);
       const content = await readFile(source, "utf8");
       if (!existsSync(destination)) changed.push([destination, content]);
       else if (await readFile(destination, "utf8") === content) unchanged.push(destination);
-      else if (overwrite) changed.push([destination, content]);
+      else if (conflict === "overwrite") changed.push([destination, content]);
       else conflicts.push(path.relative(cwd, destination));
     }
+    // Earlier releases copied every shared document into each skill. A copy that
+    // this release keeps in the owning skill instead is removed on a refresh.
+    if (prune) for (const owner of index.get(name)?.requires ?? []) {
+      const ownerReferences = path.join(SKILLS_ROOT, owner, "references");
+      if (!existsSync(ownerReferences)) continue;
+      for (const entry of await readdir(ownerReferences, { withFileTypes: true })) {
+        const relative = path.join("references", entry.name);
+        if (entry.isFile() && !bundled.includes(relative) && existsSync(path.join(targetRoot, name, relative))) superseded.push(path.join(targetRoot, name, relative));
+      }
+    }
   }
-  if (conflicts.length) fail(`Edited skill files would be overwritten:\n${conflicts.map((file) => `  ${file}`).join("\n")}\nPass --overwrite only after reviewing local changes.`);
-  if (!dryRun) for (const [destination, content] of changed) await atomicWrite(destination, content);
-  const contractChanged = await writeAgentContract(cwd, relativeRoot, dryRun, config?.target);
-  await writeClaudePointer(cwd, dryRun);
-  return { skills: requested, written: changed.length, unchanged: unchanged.length, contractChanged, directory: relativeRoot };
+  if (conflicts.length && conflict === "fail") fail(`Edited skill files would be overwritten:\n${conflicts.map((file) => `  ${file}`).join("\n")}\nRun "virtari skills sync" to refresh installed skills, or pass --overwrite after reviewing local changes.`);
+  if (!dryRun) {
+    for (const [destination, content] of changed) await atomicWrite(destination, content);
+    for (const file of superseded) await rm(file, { force: true });
+  }
+  if (contract) {
+    await writeAgentContract(cwd, relativeRoot, dryRun, config?.target);
+    await writeClaudePointer(cwd, dryRun);
+  }
+  return { skills: requested, written: changed.length, unchanged: unchanged.length, kept: conflicts.length, removed: superseded.length, directory: relativeRoot };
+}
+
+function reportSkills(result, dryRun, purpose = "") {
+  console.log(`${dryRun ? "Would install" : "Installed"} ${result.skills.length} AI skills${purpose} in ${result.directory} (${result.written} files, ${result.unchanged} unchanged).`);
+  if (result.kept) console.log(`${result.kept} skill files differ from this release and were left as they are. Run "virtari skills sync" to refresh them.`);
+  if (result.removed) console.log(`${dryRun ? "Would remove" : "Removed"} ${result.removed} copies of shared documents that the owning skill now holds once.`);
+}
+
+// Skills that follow an install of source. An edited skill file stays as it is,
+// and after add a failure is reported without failing the command.
+async function installItemSkills({ cwd, config, registryData, items, base, options }) {
+  try {
+    const available = await listBundledSkills();
+    const index = await readSkillIndex();
+    const native = isNativeRegistry(registryData.value);
+    const names = base
+      ? await skillsForProject({ available, index, area: options.area, cwd, items, native })
+      : skillsForItems(items, index, native);
+    if (!names.length) return;
+    const result = await installSkills({ cwd, config, names, skillsDirectory: options.skillsDir, conflict: options.overwrite ? "overwrite" : "keep", dryRun: options.dryRun, contract: base });
+    if (base || result.written || result.kept) reportSkills(result, options.dryRun, base ? "" : " for these items");
+  } catch (error) {
+    if (base || !error.isUserError) throw error;
+    console.error(`AI skills were not installed: ${error.message}`);
+  }
 }
 
 function parseDependency(specifier) {
@@ -8352,21 +8347,16 @@ async function installPlan({ cwd, registryData, config, plan, overwrite, dryRun,
   return { items: plan.items.map((item) => item.name), written: changed.length, unchanged: unchanged.length, dependencies: addedDependencies };
 }
 
-// A web mode is a stylesheet behind an attribute. A React Native mode is an object the provider takes.
-function printSurfaceHelp(items, registry, config) {
-  const native = registry?.name === "virtari-native";
+function printSurfaceHelp(items) {
   for (const item of items) {
     const name = typeof item === "string" ? item : item.name;
-    if (!name.startsWith("surface-")) continue;
-    const mode = name.slice(8);
-    const exported = mode.replace(/-([a-z])/g, (_, letter) => letter.toUpperCase());
-    if (native) console.log(`Turn on ${mode} with <VirtariProvider surfaceStyle={${exported}}>, after import { ${exported} } from "${(config?.target ?? SOURCE_PREFIX).replace(/\/$/, "")}/surfaces/${mode}".`);
-    else console.log(`Turn on ${mode} with data-surface-style="${mode}" on the <html> element.`);
+    if (name.startsWith("surface-")) console.log(`Turn on ${name.slice(8)} with data-surface-style="${name.slice(8)}" on the <html> element.`);
   }
 }
 
 async function commandInit(options) {
   const surfaces = surfaceItems(options.surface);
+  checkSkillArea(options.area);
   if (!existsSync(path.join(options.cwd, "package.json"))) fail(`No package.json found in ${options.cwd}.`);
   const configPath = path.join(options.cwd, CONFIG_NAME);
   let config = await readConfig(options.cwd, false);
@@ -8400,13 +8390,9 @@ async function commandInit(options) {
   validateRegistry(registryData.value);
   const plan = await createPlan({ cwd: options.cwd, registryData, config, itemNames: ["virtari-base", ...surfaces] });
   const result = await installPlan({ cwd: options.cwd, registryData, config, plan, overwrite: options.overwrite, dryRun: options.dryRun, install: options.install && config.install !== false });
-  const skillsEnabled = options.skills && config.skills?.install !== false;
-  const skillResult = skillsEnabled
-    ? await installSkills({ cwd: options.cwd, config, names: [], area: options.area, skillsDirectory: options.skillsDir, overwrite: options.overwrite, dryRun: options.dryRun })
-    : null;
   console.log(`Initialized Virtari in ${path.relative(process.cwd(), options.cwd) || "."} (${result.written} files).`);
-  if (!options.dryRun) printSurfaceHelp(surfaces, registryData.value, config);
-  if (skillResult) console.log(`${options.dryRun ? "Would install" : "Installed"} ${skillResult.skills.length} AI skills in ${skillResult.directory} (${skillResult.written} files, ${skillResult.unchanged} unchanged).`);
+  if (!options.dryRun) printSurfaceHelp(surfaces);
+  if (options.skills && config.skills?.install !== false) await installItemSkills({ cwd: options.cwd, config, registryData, items: result.items, base: true, options });
 }
 
 async function loadContext(options) {
@@ -8423,8 +8409,9 @@ async function commandAdd(names, options) {
   const result = await installPlan({ cwd: options.cwd, registryData, config, plan, overwrite: options.overwrite, dryRun: options.dryRun, install: options.install && config.install !== false });
   const verb = options.dryRun ? "Would install" : "Installed";
   console.log(`${verb} ${result.items.join(", ")} (${result.written} files, ${result.unchanged} unchanged).`);
-  if (!options.dryRun) printSurfaceHelp(result.items.filter((item) => names.some((name) => registryDependencyName(name) === item)), registryData.value, config);
+  if (!options.dryRun) printSurfaceHelp(result.items);
   if (result.dependencies.length) console.log(`${options.dryRun ? "Would add" : "Added"} dependencies: ${result.dependencies.join(", ")}`);
+  if (config.skills?.install === true) await installItemSkills({ cwd: options.cwd, config, registryData, items: result.items, base: false, options: { ...options, overwrite: false, area: undefined, skillsDir: undefined } });
 }
 
 async function commandList(options) {
@@ -8437,26 +8424,35 @@ async function commandList(options) {
 }
 
 async function commandSkills(action, names, options) {
+  const available = await listBundledSkills();
+  const index = await readSkillIndex();
   if (action === "list") {
-    const rows = options.area ? await skillsForArea(await listBundledSkills(), options.area, options.cwd) : await listBundledSkills();
-    const index = await readSkillIndex();
+    const rows = options.area ? await skillsForArea(available, options.area, options.cwd, index) : available;
     if (options.json) console.log(JSON.stringify(rows, null, 2));
     else for (const name of rows) console.log(index.has(name) ? `${name.padEnd(44)} ${index.get(name).area}` : name);
     return;
   }
   if (action !== "add" && action !== "sync") fail('Skills requires "list", "add", or "sync".');
+  checkSkillArea(options.area);
   const config = await readConfig(options.cwd, false);
+  const targetRoot = safeProjectDirectory(options.cwd, options.skillsDir ?? config?.skills?.directory ?? DEFAULT_SKILLS_DIRECTORY, "Skills directory");
+  const installed = action === "sync" && !names.length && !options.area ? await installedSkills(targetRoot, available) : [];
+  // A named skill or area is installed as named. Otherwise sync refreshes what
+  // is installed, and add covers what the project uses.
+  const selected = names.length ? names
+    : options.area ? await skillsForArea(available, options.area, options.cwd, index)
+    : installed.length ? installed
+    : await skillsForProject({ available, index, cwd: options.cwd, items: [] });
   const result = await installSkills({
     cwd: options.cwd,
     config,
-    names,
-    area: options.area,
+    names: selected,
     skillsDirectory: options.skillsDir,
-    overwrite: action === "sync" ? true : options.overwrite,
+    conflict: action === "sync" || options.overwrite ? "overwrite" : "fail",
     dryRun: options.dryRun,
+    prune: action === "sync",
   });
-  const verb = options.dryRun ? "Would install" : "Installed";
-  console.log(`${verb} ${result.skills.length} AI skills in ${result.directory} (${result.written} files, ${result.unchanged} unchanged).`);
+  reportSkills(result, options.dryRun);
 }
 
 async function commandDiff(names, options) {

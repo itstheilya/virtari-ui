@@ -65,7 +65,7 @@ export function SourceInstallationPage() {
       <Stack gap="sm">
         {guarantees.map(item => <Cluster key={item} align="start"><IconCheck aria-hidden="true" size={18}/><span>{item}</span></Cluster>)}
       </Stack>
-      <CodeBlock renderer="static" language="plaintext" code={"src/virtari/\n├── LICENSE\n├── styles/\n│   ├── index.css\n│   ├── core/\n│   └── tokens/\n├── components/\n│   └── button/\n└── lib/\n\n.agents/skills/\n├── virtari-design-system/\n├── virtari-react-layout/\n└── ...\n\nAGENTS.md"} />
+      <CodeBlock renderer="static" language="plaintext" code={"src/virtari/\n├── LICENSE\n├── styles/\n│   ├── index.css\n│   ├── core/\n│   └── tokens/\n├── components/\n│   └── button/\n└── lib/\n\n.agents/skills/\n├── virtari-design-system/\n├── virtari-react-button/\n└── ...\n\nAGENTS.md"} />
       <CodeBlock renderer="static" language="shell" filename={text("Manage AI skills", "مدیریت اسکیل‌های AI")} code={"pnpm dlx virtari@latest skills list\npnpm dlx virtari@latest skills add\npnpm dlx virtari@latest skills sync"} />
     </Section>
 
