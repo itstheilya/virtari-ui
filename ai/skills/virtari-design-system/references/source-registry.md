@@ -42,7 +42,8 @@ named `--area` otherwise (`--area all` is every skill). Shared documents are
 kept once, in the skill that owns them, and a skill that links them brings that
 skill along. `skills sync` refreshes the installed skill files from the current
 CLI release and removes the per-skill copies of shared documents that earlier
-releases made. Use `init --no-skills` to opt out or
+releases made. It keeps and lists the files you edited; `--overwrite` replaces
+them. Use `init --no-skills` to opt out or
 `--skills-dir <project-relative-path>` to choose the destination.
 
 `virtari-utilities` installs the generated token-backed utility stylesheet.
@@ -70,9 +71,9 @@ The default target can be changed before installation:
 
 ```json
 {
-  "$schema": "https://raw.githubusercontent.com/itstheilya/virtari-ui/cli-v0.1.8/virtari.schema.json",
+  "$schema": "https://raw.githubusercontent.com/itstheilya/virtari-ui/cli-v0.2.0/virtari.schema.json",
   "target": "src/design-system",
-  "registry": "https://raw.githubusercontent.com/itstheilya/virtari-ui/cli-v0.1.8/registry.json",
+  "registry": "https://raw.githubusercontent.com/itstheilya/virtari-ui/cli-v0.2.0/registry.json",
   "install": true
 }
 ```
@@ -93,7 +94,8 @@ pnpm dlx virtari@latest add button --overwrite
 pnpm dlx virtari@latest doctor
 ```
 
-An ordinary `add` never replaces a changed file. `--overwrite` is explicit and
+An ordinary `add` updates the files you never touched and stops at one you
+edited, naming it. `--overwrite` is explicit and
 should follow review of `diff`. File targets are confined to the project, writes
 are atomic, and the registry cannot invoke arbitrary post-install hooks. Package
 manager installation is optional with `--no-install`.
@@ -104,7 +106,7 @@ The root `registry.json` follows the public shadcn source-registry schema. A
 consumer can use the standard shadcn CLI without installing the Virtari CLI:
 
 ```bash
-pnpm dlx shadcn@latest add itstheilya/virtari-ui/button#cli-v0.1.8
+pnpm dlx shadcn@latest add itstheilya/virtari-ui/button#cli-v0.2.0
 ```
 
 Registry dependencies use full same-repository GitHub addresses because bare
