@@ -126,7 +126,7 @@
   .vds-copy-button__label {
     line-height: inherit;
     min-inline-size: 0;
-    overflow-wrap: anywhere;
+    overflow-wrap: break-word;
   }
   .vds-copy-button__status {
     position: absolute;

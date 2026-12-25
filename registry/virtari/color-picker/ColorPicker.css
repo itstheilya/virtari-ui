@@ -787,7 +787,7 @@
   .vds-popover-content.vds-color-picker-popover {
     inline-size: var(--color-picker-max-width, 17.5rem);
     min-inline-size: 0;
-    max-inline-size: 92vw;
+    max-inline-size: min(var(--vds-popover-content-available-width, 100vw), 92vw);
     padding: var(--color-picker-padding);
     background: var(--color-picker-bg);
     border: 1px solid var(--color-picker-border);

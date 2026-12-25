@@ -9,9 +9,9 @@ import { DismissableLayer, ScrollShardsContext } from '../dismissable-layer';
 import { FocusScope } from '../focus-scope';
 import { Portal as PortalPrimitive } from '../portal';
 import { Presence } from '../presence';
+import { ScrollLock } from '../scroll-lock';
 import { Primitive } from '../primitive';
 import { useFocusGuards } from '../focus-guards';
-import { RemoveScroll } from 'react-remove-scroll';
 import { hideOthers } from 'aria-hidden';
 import { createSlot } from '../slot';
 
@@ -219,9 +219,9 @@ const DialogOverlayImpl = React.forwardRef<DialogOverlayImplElement, DialogOverl
     const { __scopeDialog, ...overlayProps } = props;
     const context = useDialogContext(OVERLAY_NAME, __scopeDialog);
     return (
-      // Make sure `Content` is scrollable even when it doesn't live inside `RemoveScroll`
+      // Make sure `Content` is scrollable even when it doesn't live inside `ScrollLock`
       // ie. when `Overlay` and `Content` are siblings
-      <RemoveScroll as={Slot} allowPinchZoom shards={context.scrollShards}>
+      <ScrollLock as={Slot} allowPinchZoom shards={context.scrollShards}>
         <Primitive.div
           data-state={getState(context.open)}
           {...overlayProps}
@@ -229,7 +229,7 @@ const DialogOverlayImpl = React.forwardRef<DialogOverlayImplElement, DialogOverl
           // We re-enable pointer-events prevented by `Dialog.Content` to allow scrolling the overlay.
           style={{ pointerEvents: 'auto', ...overlayProps.style }}
         />
-      </RemoveScroll>
+      </ScrollLock>
     );
   }
 );
@@ -314,7 +314,7 @@ const DialogContentRoot = React.forwardRef<DialogContentTypeElement, DialogConte
           if (!event.defaultPrevented) {
             const trigger = context.triggerRef.current;
             const returnsFocus = modal || !hasInteractedOutsideRef.current;
-            if (returnsFocus) trigger?.focus();
+            if (returnsFocus) trigger?.focus({ preventScroll: true });
             // Prevent auto focus when we focused the trigger or want user agent focus.
             // A dialog opened by state has no trigger: leave the event alone so that
             // `FocusScope` returns focus to the element that had it on open.

@@ -280,10 +280,10 @@
 
   .vds-button[data-variant="link"] {
     --button-height:        auto;
-    --button-padding-inline: 0;
+    --button-padding-inline: 0px;
     --button-padding-block: 0;
     --button-optical-offset: 0;
-    --button-min-width:     0;
+    --button-min-width:     0px;
     --button-bg:            transparent;
     --button-bg-hover:      transparent;
     --button-bg-active:     transparent;
@@ -383,9 +383,9 @@
   /* Link size changes typography, not inline-action padding or height. */
   .vds-button[data-variant="link"][data-size] {
     --button-height: auto;
-    --button-padding-inline: 0;
+    --button-padding-inline: 0px;
     --button-padding-block: 0;
-    --button-min-width: 0;
+    --button-min-width: 0px;
   }
 
   /* =========================================================================

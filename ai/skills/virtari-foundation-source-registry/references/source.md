@@ -495,14 +495,14 @@ Read [source-registry.md](../../virtari-design-system/references/source-registry
         "itstheilya/virtari-ui/primitive-portal#cli-v0.2.0",
         "itstheilya/virtari-ui/primitive-presence#cli-v0.2.0",
         "itstheilya/virtari-ui/primitive-primitive#cli-v0.2.0",
+        "itstheilya/virtari-ui/primitive-scroll-lock#cli-v0.2.0",
         "itstheilya/virtari-ui/primitive-slot#cli-v0.2.0",
         "itstheilya/virtari-ui/primitive-use-controllable-state#cli-v0.2.0",
         "itstheilya/virtari-ui/primitive-use-layout-effect#cli-v0.2.0",
         "itstheilya/virtari-ui/virtari-license#cli-v0.2.0"
       ],
       "dependencies": [
-        "aria-hidden@^1.2.6",
-        "react-remove-scroll@^2.7.2"
+        "aria-hidden@^1.2.6"
       ],
       "files": [
         {
@@ -736,13 +736,13 @@ Read [source-registry.md](../../virtari-design-system/references/source-registry
         "itstheilya/virtari-ui/primitive-presence#cli-v0.2.0",
         "itstheilya/virtari-ui/primitive-primitive#cli-v0.2.0",
         "itstheilya/virtari-ui/primitive-roving-focus#cli-v0.2.0",
+        "itstheilya/virtari-ui/primitive-scroll-lock#cli-v0.2.0",
         "itstheilya/virtari-ui/primitive-slot#cli-v0.2.0",
         "itstheilya/virtari-ui/primitive-use-callback-ref#cli-v0.2.0",
         "itstheilya/virtari-ui/virtari-license#cli-v0.2.0"
       ],
       "dependencies": [
-        "aria-hidden@^1.2.6",
-        "react-remove-scroll@^2.7.2"
+        "aria-hidden@^1.2.6"
       ],
       "files": [
         {
@@ -798,13 +798,13 @@ Read [source-registry.md](../../virtari-design-system/references/source-registry
         "itstheilya/virtari-ui/primitive-portal#cli-v0.2.0",
         "itstheilya/virtari-ui/primitive-presence#cli-v0.2.0",
         "itstheilya/virtari-ui/primitive-primitive#cli-v0.2.0",
+        "itstheilya/virtari-ui/primitive-scroll-lock#cli-v0.2.0",
         "itstheilya/virtari-ui/primitive-slot#cli-v0.2.0",
         "itstheilya/virtari-ui/primitive-use-controllable-state#cli-v0.2.0",
         "itstheilya/virtari-ui/virtari-license#cli-v0.2.0"
       ],
       "dependencies": [
-        "aria-hidden@^1.2.6",
-        "react-remove-scroll@^2.7.2"
+        "aria-hidden@^1.2.6"
       ],
       "files": [
         {
@@ -1081,6 +1081,31 @@ Read [source-registry.md](../../virtari-design-system/references/source-registry
       ]
     },
     {
+      "name": "primitive-scroll-lock",
+      "type": "registry:lib",
+      "title": "Scroll Lock Primitive",
+      "description": "Headless Scroll Lock behavior used by Virtari components.",
+      "author": "Virtari",
+      "dependencies": [
+        "react-remove-scroll@^2.7.2"
+      ],
+      "files": [
+        {
+          "path": "registry/virtari/primitive-scroll-lock/scroll-lock/index.ts",
+          "type": "registry:file",
+          "target": "~/src/virtari/lib/primitives/scroll-lock/index.ts"
+        },
+        {
+          "path": "registry/virtari/primitive-scroll-lock/scroll-lock/scroll-lock.tsx",
+          "type": "registry:file",
+          "target": "~/src/virtari/lib/primitives/scroll-lock/scroll-lock.tsx"
+        }
+      ],
+      "registryDependencies": [
+        "itstheilya/virtari-ui/virtari-license#cli-v0.2.0"
+      ]
+    },
+    {
       "name": "primitive-select",
       "type": "registry:lib",
       "title": "Select Primitive",
@@ -1101,6 +1126,7 @@ Read [source-registry.md](../../virtari-design-system/references/source-registry
         "itstheilya/virtari-ui/primitive-popper#cli-v0.2.0",
         "itstheilya/virtari-ui/primitive-portal#cli-v0.2.0",
         "itstheilya/virtari-ui/primitive-primitive#cli-v0.2.0",
+        "itstheilya/virtari-ui/primitive-scroll-lock#cli-v0.2.0",
         "itstheilya/virtari-ui/primitive-slot#cli-v0.2.0",
         "itstheilya/virtari-ui/primitive-use-callback-ref#cli-v0.2.0",
         "itstheilya/virtari-ui/primitive-use-controllable-state#cli-v0.2.0",
@@ -1110,8 +1136,7 @@ Read [source-registry.md](../../virtari-design-system/references/source-registry
         "itstheilya/virtari-ui/virtari-license#cli-v0.2.0"
       ],
       "dependencies": [
-        "aria-hidden@^1.2.6",
-        "react-remove-scroll@^2.7.2"
+        "aria-hidden@^1.2.6"
       ],
       "files": [
         {
@@ -1650,6 +1675,7 @@ Read [source-registry.md](../../virtari-design-system/references/source-registry
         "itstheilya/virtari-ui/primitive-rect#cli-v0.2.0",
         "itstheilya/virtari-ui/primitive-roving-focus#cli-v0.2.0",
         "itstheilya/virtari-ui/primitive-scroll-area#cli-v0.2.0",
+        "itstheilya/virtari-ui/primitive-scroll-lock#cli-v0.2.0",
         "itstheilya/virtari-ui/primitive-select#cli-v0.2.0",
         "itstheilya/virtari-ui/primitive-separator#cli-v0.2.0",
         "itstheilya/virtari-ui/primitive-slider#cli-v0.2.0",

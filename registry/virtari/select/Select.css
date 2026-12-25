@@ -293,18 +293,28 @@
     padding: var(--select-content-padding);
   }
 
-  /* When position="popper", match trigger width */
   .vds-select-content[data-position="popper"] > .vds-select-viewport {
     inline-size: 100%;
   }
 
+  /* At least as wide as its trigger, and wider when a row needs it, up to the
+     widest a list of options reads well. */
   .vds-select-content[data-position="popper"] {
-    inline-size: var(--vds-select-trigger-width);
+    inline-size: max-content;
+    min-inline-size: min(var(--vds-select-trigger-width), calc(100vw - 1rem));
+    max-inline-size: min(
+      var(--vds-select-content-available-width, 100vw),
+      calc(100vw - 1rem),
+      max(var(--vds-select-trigger-width, 0px), 32rem)
+    );
   }
 
-  .vds-select-item-label {
+  /* The label. The primitive gives its element no class, because it also
+     renders the label inside the trigger. */
+  .vds-select-item > span:not(.vds-select-item-indicator) {
+    flex: 1 1 auto;
     min-inline-size: 0;
-    overflow-wrap: anywhere;
+    overflow-wrap: break-word;
   }
 
   /* ── Item ── */
