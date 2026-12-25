@@ -115,7 +115,6 @@
     "button": [4, "Picks a color by position or swatch: the button is the color itself."]
   },
   "packages/react-color-ring/src/ColorRing.tsx": {
-    "svg": [1, "A drawing, not an icon."],
     "input": [1, "The native range that gives the ring its keyboard and screen reader behavior."]
   },
   "packages/react-copy-button/src/CopyButton.tsx": {
