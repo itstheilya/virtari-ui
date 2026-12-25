@@ -25,6 +25,7 @@ React Native package of Virtari Native (snapshot 0.1.0). It has no web twin; the
 - On a track drawn with ControlGlass the resting selection takes glassSelection(theme) of native-core: fill and shadow for the shape, ink for its label, quietInk for the others, and track as the dye of the ControlGlass.
 - A drag is measured from where the finger landed, so a part taken by its edge stays under the finger there, and the item under the middle of the selection counts, not the one under the finger.
 - useAxisGate({ vertical, slop }) decides whether a finger drags a part or scrolls the page, by the direction it went first. Give its onTouchesDown and onTouchesMove to usePanGesture by name, with manualActivation: true. Slider, Switch, the color sliders and the swipe between tabs use it. Do not use activeOffset with a longer failOffset for a control inside a scrolling page: a slanted scroll then drags the control.
+- When the resting fill needs a label color of its own, such as white on the primary color, pass solid and color each label by travel.ground(value): fill takes that color, between (the fill is partly under it, or fading into the lens) takes the text color, and page the color of the item. Never color a label from the selected value alone: the fill is still on its way, and white would be lost on a light page.
 
 ## Known limits and mistakes to avoid
 

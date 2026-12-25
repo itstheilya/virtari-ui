@@ -1,12 +1,13 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState, type ReactNode, type Ref } from "react";
 import { Platform, StyleSheet, View, type LayoutChangeEvent, type NativeScrollEvent, type NativeSyntheticEvent, type ViewProps, type ViewStyle } from "react-native";
 import { GestureDetector, ScrollView } from "react-native-gesture-handler";
-import Animated, { useAnimatedStyle, useSharedValue, type SharedValue } from "react-native-reanimated";
+import Animated, { useAnimatedReaction, useAnimatedStyle, useSharedValue, type SharedValue } from "react-native-reanimated";
+import { scheduleOnRN } from "react-native-worklets";
 import {
   ContentStyleContext, ControlGlass, controlText, directionProps, useControlGlass, useDirection, useGlassMode, useReducedMotion, useTheme, type Direction,
 } from "@virtari-packages/native-core";
 import { Pressable, type PressableProps } from "@virtari-packages/native-primitives";
-import { TravelDrop, dropRoom, useTravel, type Travel } from "@virtari-packages/native-travel";
+import { TravelDrop, dropRoom, useTravel, type Travel, type TravelGround } from "@virtari-packages/native-travel";
 import { composeHandlers, fadeTo, springTo, useControllableState, useEvent, type ScrollViewRef, type ViewRef } from "@virtari-packages/native-utils";
 import { TabsContext, useTabs, type TabBox, type TabsContextValue } from "./context";
 import {
@@ -128,8 +129,8 @@ interface ListContextValue {
   travel: Travel | null;
   /** The tab under the indicator while it is dragged or, as a lens, on its way. */
   hot: string | null;
-  /** The indicator is a clear lens now. */
-  raised: boolean;
+  /** What a label lies on. Null where every label reads on both the indicator and the page. */
+  ground: ((value: string) => TravelGround) | null;
   place: (value: string, disabled: boolean, event: LayoutChangeEvent) => void;
   forget: (value: string) => void;
 }
@@ -155,6 +156,7 @@ function List({
   const paint = useMemo(() => tabsPaint(theme, variant, vertical, glass, glassMode), [theme, variant, vertical, glass, glassMode]);
   const boxOf = useMemo(() => indicatorBox(paint, vertical, rtl), [paint, vertical, rtl]);
 
+  const solid = paint.shape === "fill" && paint.inkActive !== paint.inkRaised;
   const travel = useTravel({
     value: animatedIndicator ? value : null,
     onSelect: tabs.select,
@@ -165,8 +167,17 @@ function List({
     scrolls: !vertical,
     // A line stays a line, and a box is joined to its panel.
     lens: paint.shape === "fill",
+    solid,
   });
-  const { hot, raised } = travel;
+  const { hot } = travel;
+  /** The two tabs a swipe on the content carries the indicator between, once it has left the first. */
+  const [swiped, setSwiped] = useState<readonly [string | null, string | null] | null>(null);
+  useAnimatedReaction(
+    () => (solid && Math.abs(pull.value) > 0.05 ? JSON.stringify([pullFrom.value, pullTo.value]) : ""),
+    (now, before) => { if (now !== before && (now || before)) scheduleOnRN(setSwiped, now ? JSON.parse(now) : null); },
+  );
+  const { ground: resting } = travel;
+  const ground = useMemo(() => (solid && animatedIndicator ? (id: string) => (swiped?.includes(id) ? "between" as const : resting(id)) : null), [solid, animatedIndicator, swiped, resting]);
   const tile = theme.size[size] - paint.inset * 2;
   // The scroll view clips, so it is made larger than the row by what a lifted lens needs, and takes no more room for it.
   const room = travel.lensed && animatedIndicator && !vertical ? dropRoom(tile) : null;
@@ -214,8 +225,8 @@ function List({
   const forget = useCallback((id: string) => { if (raw.current.delete(id)) publish(); }, [publish]);
 
   const list = useMemo<ListContextValue>(
-    () => ({ paint, size, vertical, fullWidth, travel: animatedIndicator ? travel : null, hot, raised, place, forget }),
-    [paint, size, vertical, fullWidth, animatedIndicator, travel, hot, raised, place, forget],
+    () => ({ paint, size, vertical, fullWidth, travel: animatedIndicator ? travel : null, hot, ground, place, forget }),
+    [paint, size, vertical, fullWidth, animatedIndicator, travel, hot, ground, place, forget],
   );
 
   /* A swipe on the content carries the indicator toward the tab it is heading for. */
@@ -365,7 +376,9 @@ export function TabsTrigger({ value, disabled: ownDisabled, style, children, onP
   // While the indicator is dragged, the tab under it reads as the selected one.
   const lit = list.hot === null ? selected : list.hot === value;
   const metrics = TABS_SIZES[list.size];
-  const ink = lit ? (list.raised ? paint.inkRaised : paint.inkActive) : paint.ink;
+  // The selected color is for a label that lies on the fill. On its way the fill may still be beside the label, or gone clear.
+  const lies = list.ground ? list.ground(value) : lit ? "fill" : "page";
+  const ink = lies === "fill" ? paint.inkActive : lies === "between" || lit ? paint.inkRaised : paint.ink;
   const height = theme.size[list.size] - paint.inset * 2;
   const horizontalList = !list.vertical;
 
