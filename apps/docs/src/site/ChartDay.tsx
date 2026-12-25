@@ -49,9 +49,10 @@ export function ChartDay() {
   const drinks = [say("Coffee", "قهوه"), say("Pastry", "شیرینی"), say("Lunch", "ناهار"), say("Juice", "آبمیوه"), say("Tea", "چای")];
   const places = [say("Eat in", "در کافه"), say("Take away", "بیرون‌بر"), say("Delivery", "ارسال")];
   return (
-    <section className="site-wrap charts" aria-labelledby="charts-title">
-      <div className="wall-head">
-        <h2 id="charts-title">{say("Point at an hour. The other charts follow.", "روی یک ساعت بروید. نمودارهای دیگر دنبالش می‌آیند.")}</h2>
+    <section className="site-wrap sec charts" aria-labelledby="charts-title">
+      <div className="sec-head">
+        <div><h2 id="charts-title">{say("Point at an hour. Three charts answer.", "روی یک ساعت بروید. سه نمودار پاسخ می‌دهند.")}</h2>
+          <p>{say("One day in a café, drawn with Virtari charts.", "یک روز در یک کافه، با نمودارهای ویرتاری.")}</p></div>
         <Button asChild variant="soft" rightSection={<IconChevronRight className="docs-directional-icon" size={16} />}><a href={href("charts")}>{say("All charts", "همهٔ نمودارها")}</a></Button>
       </div>
       <div className="charts-grid">

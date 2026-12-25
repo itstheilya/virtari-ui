@@ -4,7 +4,7 @@ import { InputField } from "@virtari-packages/react-input";
 import { TextareaField } from "@virtari-packages/react-textarea";
 import { Select, SelectField, SelectTrigger, SelectValue, SelectContent, SelectItem } from "@virtari-packages/react-select";
 import { Grid, Stack } from "@virtari-packages/react-layout";
-import { Mesh } from "../site/Mesh";
+import { Backdrop } from "../site/Backdrop";
 import { SURFACES } from "../site/surfaces";
 
 /** Same component composition under each surface style; geometry stays shared. */
@@ -17,7 +17,7 @@ export function SurfaceStylesExample() {
     <Grid minItemWidth="15rem" gap="lg">
       {modes.map((mode) => (
         <div key={mode.id} data-surface-style={mode.id} className="surface-example">
-          {mode.id.includes("glass") && <Mesh small />}
+          {mode.id.includes("glass") && <Backdrop name="glass" />}
           <Card>
             <CardHeader><CardTitle>{mode.label}</CardTitle></CardHeader>
             <CardContent>

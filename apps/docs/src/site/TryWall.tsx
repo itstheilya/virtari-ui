@@ -3,7 +3,7 @@ import { Button } from "@virtari-packages/react-button";
 import { SegmentedControl, SegmentedControlItem } from "@virtari-packages/react-segmented-control";
 import { IconChevronRight } from "@virtari-packages/react-icons";
 import { useTranslation } from "react-i18next";
-import { COMPONENT_COUNT } from "./catalog";
+import { CATALOG, COMPONENT_COUNT } from "./catalog";
 import { SPECIMENS } from "./specimens";
 import { useSite } from "./useSite";
 
@@ -36,20 +36,23 @@ const VERBS: { id: string; name: [string, string]; items: Hint[] }[] = [
     ["accordion", "Height animates to the real content.", "ارتفاع تا اندازهٔ واقعی محتوا حرکت می‌کند."]] },
 ];
 
-/** Working components, sorted by what your hand does. */
+/** Working components, sorted by what your hand does, then the way to all of them. */
 export function TryWall() {
   const { say, pick, href, number } = useSite();
   const { t } = useTranslation();
   const [verb, setVerb] = useState("press");
   const { items } = VERBS.find(entry => entry.id === verb)!;
   return (
-    <section className="site-wrap wall" aria-labelledby="wall-title">
-      <div className="wall-head"><h2 id="wall-title">{say("What do you want to do with your hands?", "دوست دارید با دست چه کار کنید؟")}</h2>
-        <SegmentedControl value={verb} onValueChange={setVerb} aria-label={say("Interaction", "نوع تعامل")}>
+    <section className="site-wrap sec wall" aria-labelledby="wall-title">
+      <div className="sec-head">
+        <div><h2 id="wall-title">{say("These are live. Use them.", "این‌ها زنده‌اند. امتحانشان کنید.")}</h2>
+          <p>{say("Pick what your hand wants to do.", "انتخاب کنید دستتان چه کاری بکند.")}</p></div>
+        <SegmentedControl className="wall-verbs" fullWidth value={verb} onValueChange={setVerb} aria-label={say("Interaction", "نوع تعامل")}>
           {VERBS.map(entry => <SegmentedControlItem key={entry.id} value={entry.id}>{pick(entry.name)}</SegmentedControlItem>)}
-        </SegmentedControl></div>
+        </SegmentedControl>
+      </div>
       <div className="try-grid" key={verb}>
-        {items.map(([id, en, fa]) => (
+        {items.slice(0, 3).map(([id, en, fa]) => (
           <article key={id} className="try">
             <div className="tile-shot" data-try={id}>{SPECIMENS[id].render()}</div>
             <h3><a href={href(id)}>{t(`nav:${id}`)}</a></h3>
@@ -57,7 +60,17 @@ export function TryWall() {
           </article>
         ))}
       </div>
-      <Button asChild variant="soft" rightSection={<IconChevronRight className="docs-directional-icon" size={16} />}><a href={href("components")}>{say(`All ${COMPONENT_COUNT} components`, `هر ${number(COMPONENT_COUNT)} کامپوننت`)}</a></Button>
+      <nav className="index" aria-label={say("All components by group", "همهٔ کامپوننت‌ها به تفکیک گروه")}>
+        <ul>{CATALOG.map(group => (
+          <li key={group.groupKey}><a href={href("components")}>
+            <strong>{t(group.groupKey)}</strong>
+            <span>{group.items.slice(0, 4).map(id => t(`nav:${id}`, { defaultValue: id })).join(say(", ", "، "))}</span>
+            <em>{number(group.items.length)}</em>
+            <IconChevronRight className="docs-directional-icon" size={18} aria-hidden="true" />
+          </a></li>
+        ))}</ul>
+        <Button asChild variant="soft" rightSection={<IconChevronRight className="docs-directional-icon" size={16} />}><a href={href("components")}>{say(`All ${COMPONENT_COUNT} components`, `هر ${number(COMPONENT_COUNT)} کامپوننت`)}</a></Button>
+      </nav>
     </section>
   );
 }
