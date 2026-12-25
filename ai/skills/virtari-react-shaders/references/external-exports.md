@@ -1,6 +1,6 @@
 ## @virtari-packages/shaders-core 0.0.0
 
-Forwarded by `@virtari-packages/react-shaders`; 33 dependency names. MCP source ID: `ai/dependencies/virtari-packages-shaders-core-exports.json`.
+Forwarded by `@virtari-packages/react-shaders`; 66 dependency names. MCP source ID: `ai/dependencies/virtari-packages-shaders-core-exports.json`.
 
 ```json
 {
@@ -32,6 +32,14 @@ Forwarded by `@virtari-packages/react-shaders`; 33 dependency names. MCP source 
       "kind": "type"
     },
     {
+      "name": "ShaderInputKind",
+      "kind": "type"
+    },
+    {
+      "name": "ShaderInputState",
+      "kind": "type"
+    },
+    {
       "name": "ShaderPalette",
       "kind": "type"
     },
@@ -56,11 +64,31 @@ Forwarded by `@virtari-packages/react-shaders`; 33 dependency names. MCP source 
       "kind": "export"
     },
     {
+      "name": "caustics",
+      "kind": "export"
+    },
+    {
+      "name": "chrome",
+      "kind": "export"
+    },
+    {
+      "name": "cloth",
+      "kind": "export"
+    },
+    {
       "name": "contour",
       "kind": "export"
     },
     {
+      "name": "createInput",
+      "kind": "export"
+    },
+    {
       "name": "createPalette",
+      "kind": "export"
+    },
+    {
+      "name": "current",
       "kind": "export"
     },
     {
@@ -72,11 +100,31 @@ Forwarded by `@virtari-packages/react-shaders`; 33 dependency names. MCP source 
       "kind": "export"
     },
     {
+      "name": "dust",
+      "kind": "export"
+    },
+    {
+      "name": "edge",
+      "kind": "export"
+    },
+    {
+      "name": "filaments",
+      "kind": "export"
+    },
+    {
+      "name": "filings",
+      "kind": "export"
+    },
+    {
       "name": "film",
       "kind": "export"
     },
     {
       "name": "fluted",
+      "kind": "export"
+    },
+    {
+      "name": "foam",
       "kind": "export"
     },
     {
@@ -96,11 +144,31 @@ Forwarded by `@virtari-packages/react-shaders`; 33 dependency names. MCP source 
       "kind": "export"
     },
     {
+      "name": "inputUniforms",
+      "kind": "export"
+    },
+    {
+      "name": "level",
+      "kind": "export"
+    },
+    {
       "name": "liquid",
       "kind": "export"
     },
     {
+      "name": "melt",
+      "kind": "export"
+    },
+    {
       "name": "mesh",
+      "kind": "export"
+    },
+    {
+      "name": "moveInput",
+      "kind": "export"
+    },
+    {
+      "name": "nebula",
       "kind": "export"
     },
     {
@@ -112,7 +180,47 @@ Forwarded by `@virtari-packages/react-shaders`; 33 dependency names. MCP source 
       "kind": "export"
     },
     {
+      "name": "pins",
+      "kind": "export"
+    },
+    {
+      "name": "placeInput",
+      "kind": "export"
+    },
+    {
+      "name": "portal",
+      "kind": "export"
+    },
+    {
+      "name": "pressInput",
+      "kind": "export"
+    },
+    {
+      "name": "pull",
+      "kind": "export"
+    },
+    {
+      "name": "releaseInput",
+      "kind": "export"
+    },
+    {
+      "name": "relief",
+      "kind": "export"
+    },
+    {
+      "name": "reveal",
+      "kind": "export"
+    },
+    {
       "name": "rgbToLab",
+      "kind": "export"
+    },
+    {
+      "name": "ripple",
+      "kind": "export"
+    },
+    {
+      "name": "scrollInput",
       "kind": "export"
     },
     {
@@ -124,7 +232,23 @@ Forwarded by `@virtari-packages/react-shaders`; 33 dependency names. MCP source 
       "kind": "export"
     },
     {
+      "name": "stepInput",
+      "kind": "export"
+    },
+    {
+      "name": "stir",
+      "kind": "export"
+    },
+    {
+      "name": "strata",
+      "kind": "export"
+    },
+    {
       "name": "strengthOf",
+      "kind": "export"
+    },
+    {
+      "name": "swipe",
       "kind": "export"
     },
     {
@@ -133,6 +257,14 @@ Forwarded by `@virtari-packages/react-shaders`; 33 dependency names. MCP source 
     },
     {
       "name": "toSksl",
+      "kind": "export"
+    },
+    {
+      "name": "trail",
+      "kind": "export"
+    },
+    {
+      "name": "voice",
       "kind": "export"
     },
     {

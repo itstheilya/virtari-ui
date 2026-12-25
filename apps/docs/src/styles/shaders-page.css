@@ -127,3 +127,45 @@
 
 /* The last column holds a sentence, so it wraps instead of widening the table. */
 .shaders-wrap { white-space: normal; }
+
+/* The demos that are dragged. A finger that moves up or down still scrolls the page, except in the frame that is pulled down. */
+.shaders-touch,
+.shaders-scroll {
+  min-block-size: var(--vds-surface-width-xs);
+  border-radius: var(--vds-radius-card);
+}
+
+.shaders-touch { touch-action: pan-y; cursor: grab; }
+.shaders-touch:active { cursor: grabbing; }
+
+.shaders-swipe,
+.shaders-pull,
+.shaders-level,
+.shaders-voice,
+.shaders-reveal,
+.shaders-edge,
+.shaders-melt {
+  overflow: clip;
+  border-radius: var(--vds-radius-control);
+  border: 1px solid var(--vds-color-border);
+  background: var(--vds-color-bg);
+  --shader-ground: var(--vds-color-bg);
+}
+
+.shaders-swipe { display: grid; grid-template-columns: var(--shaders-reach, 0%) 100%; min-block-size: var(--vds-size-3xl); touch-action: pan-y; cursor: grab; }
+.shaders-edge { touch-action: pan-y; cursor: grab; }
+.shaders-pull { aspect-ratio: 5 / 2; touch-action: none; cursor: grab; }
+.shaders-level,
+.shaders-voice,
+.shaders-edge,
+.shaders-reveal { aspect-ratio: 5 / 2; }
+.shaders-melt { aspect-ratio: 5 / 1; min-block-size: var(--vds-size-3xl); }
+
+.shaders-swipe-row {
+  display: grid;
+  grid-column: 2;
+  align-items: center;
+  padding-inline: var(--vds-surface-padding-inline);
+  background: var(--vds-color-surface-container);
+  user-select: none;
+}

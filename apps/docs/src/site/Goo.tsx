@@ -20,19 +20,22 @@ type GooPickProps = { options: Option[]; value: string; onChange: (id: string) =
 /** A row of pills. The selected one is a drop that flows to the next choice, with a second drop following late. */
 export function GooPick({ options, value, onChange, label }: GooPickProps) {
   const row = useRef<HTMLDivElement>(null);
-  const [box, setBox] = useState<CSSProperties>();
+  const [box, setBox] = useState("");
   useLayoutEffect(() => {
     const place = () => {
       const item = row.current?.querySelector<HTMLElement>("[aria-pressed='true']");
-      if (item) setBox({ "--goo-x": `${item.offsetLeft}px`, "--goo-y": `${item.offsetTop}px`, "--goo-w": `${item.offsetWidth}px`, "--goo-h": `${item.offsetHeight}px` } as CSSProperties);
+      if (!item) return;
+      const next = [item.offsetLeft, item.offsetTop, item.offsetWidth, item.offsetHeight].map(length => `${length}px`).join(" ");
+      setBox(now => (now === next ? now : next));
     };
     place();
     const watch = new ResizeObserver(place);
     watch.observe(row.current!);
     return () => watch.disconnect();
   }, [value, options]);
+  const [x, y, w, h] = box.split(" ");
   return (
-    <div ref={row} className="goo-pick" role="group" aria-label={label} style={box} data-placed={box ? "" : undefined}>
+    <div ref={row} className="goo-pick" role="group" aria-label={label} style={box ? { "--goo-x": x, "--goo-y": y, "--goo-w": w, "--goo-h": h } as CSSProperties : undefined} data-placed={box ? "" : undefined}>
       <span className="goo-under" aria-hidden="true"><i /><i /></span>
       {options.map(option => (
         <Button key={option.id} variant="ghost" color="contrast" aria-pressed={option.id === value} onClick={() => onChange(option.id)}>{option.label}</Button>

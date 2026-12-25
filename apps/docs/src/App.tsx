@@ -1,4 +1,5 @@
-import { lazy, Suspense, useState, useEffect, useSyncExternalStore, type ComponentType } from "react";
+import { useLiquidGlass } from "@virtari-packages/surface-liquid-glass/effect";
+import { Fragment, lazy, Suspense, useState, useEffect, useSyncExternalStore, type ComponentType } from "react";
 import { useTranslation } from "react-i18next";
 import { Toaster } from "@virtari-packages/react-toast";
 import { Spinner } from "@virtari-packages/react-spinner";
@@ -89,6 +90,7 @@ const PAGES: Record<string, ComponentType> = {
   "file-upload": lazy(() => import("./pages/FileUploadPage").then((m) => ({ default: m.FileUploadPage }))),
   command: lazy(() => import("./pages/CommandPage").then((m) => ({ default: m.CommandPage }))),
   "empty-state": lazy(() => import("./pages/EmptyStatePage").then((m) => ({ default: m.EmptyStatePage }))),
+  "error-page": lazy(() => import("./pages/ErrorPagePage").then((m) => ({ default: m.ErrorPagePage }))),
   fieldset: lazy(() => import("./pages/FieldsetPage").then((m) => ({ default: m.FieldsetPage }))),
   stepper: lazy(() => import("./pages/StepperPage").then((m) => ({ default: m.StepperPage }))),
   charts: lazy(() => import("./pages/ChartsPage").then((m) => ({ default: m.ChartsPage }))),
@@ -106,6 +108,7 @@ const NOT_FOUND = "not-found";
 const SITE_PAGES: Record<string, ComponentType<{ dark: boolean; radius?: string; surfaceStyle: SurfaceStyle; onSurfaceStyleChange: (style: SurfaceStyle) => void }>> = {
   home: lazy(() => import("./site/Landing").then((m) => ({ default: m.Landing }))),
   components: lazy(() => import("./site/ComponentsPage").then((m) => ({ default: m.ComponentsPage }))),
+  [NOT_FOUND]: NotFound,
 };
 
 function resolvePage(id: string) {
@@ -164,28 +167,31 @@ function writeHash(locale: Locale, page: string) {
   if (window.location.hash !== next) window.location.hash = next;
 }
 
-export type RadiusMode = "sharp" | "soft" | "round" | "pill";
+/** `auto` leaves the shape to the surface mode: each mode has its own. */
+export type RadiusMode = "auto" | "sharp" | "soft" | "round" | "pill";
 export type Direction = "ltr" | "rtl";
 export type SurfaceStyle = "bordered" | "tonal" | "elevated" | "glass" | "liquid-glass";
 
 const SETTINGS_KEY = "virtari.docs.settings";
-const RADIUS_MODES: RadiusMode[] = ["sharp", "soft", "round", "pill"];
+const RADIUS_MODES: RadiusMode[] = ["auto", "sharp", "soft", "round", "pill"];
 
-type Settings = {
+export type Settings = {
   dark: boolean;
   radius: RadiusMode;
   direction: Direction;
   locale: Locale;
   microInteractions: boolean;
+  animations: boolean;
   surfaceStyle: SurfaceStyle;
 };
 
 const DEFAULT_SETTINGS: Settings = {
   dark: false,
-  radius: "soft",
+  radius: "auto",
   direction: "ltr",
   locale: DEFAULT_LOCALE,
   microInteractions: true,
+  animations: true,
   surfaceStyle: "tonal",
 };
 
@@ -197,7 +203,8 @@ function readSettings(): Settings {
     return {
       dark: typeof parsed.dark === "boolean" ? parsed.dark : DEFAULT_SETTINGS.dark,
       surfaceStyle: ["bordered", "tonal", "elevated", "glass", "liquid-glass"].includes(parsed.surfaceStyle ?? "") ? parsed.surfaceStyle! : DEFAULT_SETTINGS.surfaceStyle,
-      radius: RADIUS_MODES.includes(parsed.radius as RadiusMode)
+      /* Settings saved before `animations` existed held "soft" for everyone who never chose a radius. */
+      radius: RADIUS_MODES.includes(parsed.radius as RadiusMode) && !(parsed.radius === "soft" && parsed.animations === undefined)
         ? (parsed.radius as RadiusMode)
         : DEFAULT_SETTINGS.radius,
       direction:
@@ -208,6 +215,7 @@ function readSettings(): Settings {
         typeof parsed.locale === "string" && isLocale(parsed.locale)
           ? parsed.locale
           : DEFAULT_SETTINGS.locale,
+      animations: typeof parsed.animations === "boolean" ? parsed.animations : DEFAULT_SETTINGS.animations,
       microInteractions:
         typeof parsed.microInteractions === "boolean"
           ? parsed.microInteractions
@@ -218,9 +226,11 @@ function readSettings(): Settings {
   }
 }
 
-export default function App() {
+/** `start` wins over the saved settings: the look of the page the docs were opened from. */
+export default function App({ start }: { start?: Partial<Settings> } = {}) {
   const { i18n, t } = useTranslation();
-  const saved = readSettings();
+  useLiquidGlass();
+  const saved = { ...readSettings(), ...start };
   const route = useHashRoute();
   const [hashLocale, activePage] = route.split("|") as [Locale, string];
   const [dark, setDark] = useState(() => saved.dark);
@@ -231,11 +241,12 @@ export default function App() {
   );
   const [locale, setLocaleState] = useState<Locale>(() => (window.location.hash ? hashLocale : saved.locale));
   const [microInteractions, setMicroInteractions] = useState(() => saved.microInteractions);
+  const [animations, setAnimations] = useState(() => saved.animations);
   const [sidebarOpen, setSidebarOpen] = useState(false);
   const [readyPage, setReadyPage] = useState<string | null>(null);
 
   const SitePage = SITE_PAGES[activePage];
-  const Page = PAGES[activePage] ?? NotFound;
+  const Page = PAGES[activePage] ?? Fragment;
 
   /* Localized meta — falls back to the id if a translation is missing. */
   const meta = {
@@ -293,21 +304,23 @@ export default function App() {
     const root = document.documentElement;
     root.setAttribute("data-theme", dark ? "dark" : "light");
     root.setAttribute("data-surface-style", surfaceStyle);
-    if (radius !== "soft") root.setAttribute("data-radius", radius);
+    if (radius !== "auto") root.setAttribute("data-radius", radius);
     else root.removeAttribute("data-radius");
     root.setAttribute("dir", direction);
     root.setAttribute("lang", locale === "fa" ? "fa" : "en");
     if (microInteractions) root.removeAttribute("data-vds-no-micro");
     else root.setAttribute("data-vds-no-micro", "");
+    if (animations) root.removeAttribute("data-motion");
+    else root.setAttribute("data-motion", "none");
     try {
       window.localStorage.setItem(
         SETTINGS_KEY,
-        JSON.stringify({ dark, radius, direction, locale, microInteractions, surfaceStyle }),
+        JSON.stringify({ dark, radius, direction, locale, microInteractions, animations, surfaceStyle }),
       );
     } catch {
       /* storage disabled — ignore */
     }
-  }, [dark, radius, direction, locale, microInteractions, surfaceStyle]);
+  }, [dark, radius, direction, locale, microInteractions, animations, surfaceStyle]);
 
   function handleNavigate(page: string) {
     writeHash(locale, page);
@@ -326,23 +339,24 @@ export default function App() {
     dark, onToggleDark: setDark, radius, onRadiusChange: setRadius, surfaceStyle, onSurfaceStyleChange: setSurfaceStyle,
     direction, onDirectionChange: setDirection, locale, onLocaleChange: handleLocaleChange,
     microInteractions, onMicroInteractionsChange: setMicroInteractions,
+    animations, onAnimationsChange: setAnimations,
   };
 
   return (
     <div
       data-theme={dark ? "dark" : "light"}
       data-surface-style={surfaceStyle}
-      data-radius={radius !== "soft" ? radius : undefined}
+      data-radius={radius !== "auto" ? radius : undefined}
       data-vds-drawer-wrapper
       data-page={activePage}
       className="docs-app"
     >
       <MobileSidebar open={sidebarOpen} onOpenChange={setSidebarOpen} activePage={activePage} hrefFor={hrefFor} />
       <SiteHeader {...settings} activePage={activePage} hrefFor={hrefFor} onNavigate={handleNavigate} onToggleSidebar={() => setSidebarOpen((v) => !v)} />
-      <PageErrorBoundary key={activePage}>
+      <PageErrorBoundary page={activePage}>
         {SitePage ? (
           <Suspense fallback={<main id="main" className="site-loading"><Spinner label={t("page.loading")} /></main>}>
-            <SitePage dark={dark} radius={radius !== "soft" ? radius : undefined} surfaceStyle={surfaceStyle} onSurfaceStyleChange={setSurfaceStyle} />
+            <SitePage dark={dark} radius={radius !== "auto" ? radius : undefined} surfaceStyle={surfaceStyle} onSurfaceStyleChange={setSurfaceStyle} />
           </Suspense>
         ) : (
           <Suspense fallback={<main id="main" className="site-loading"><Spinner label={t("page.loading")} /></main>}>

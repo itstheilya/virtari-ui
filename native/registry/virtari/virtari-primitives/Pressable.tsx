@@ -1,13 +1,14 @@
-import { useCallback, useId, useRef, useState, type ReactNode, type Ref } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode, type Ref } from "react";
 import {
-  Platform, Pressable as RNPressable, StyleSheet, View,
+  Platform, Pressable as RNPressable,
   type BlurEvent, type FocusEvent, type GestureResponderEvent, type KeyDownEvent, type LayoutChangeEvent, type PressableProps as RNPressableProps, type StyleProp, type ViewStyle,
 } from "react-native";
-import Animated, { useAnimatedStyle, useSharedValue } from "react-native-reanimated";
-import Svg, { Circle, Defs, RadialGradient, Stop } from "react-native-svg";
+import Animated from "react-native-reanimated";
 import { useContentStyle, useReducedMotion, useTheme } from "../core";
-import { composeHandlers, fadeTo, springTo, type ViewRef } from "../utils";
+import { composeHandlers, mergeRefs, type ViewRef } from "../utils";
+import { PressContentProvider, PressLight, usePressLight } from "./PressLight";
 import { Slot } from "./Slot";
+import { LIQUID_PRESS, MOVE_EVENT, boxOf, touchPoint, usePressMotion, type PressMotion } from "./usePressMotion";
 
 const AnimatedPressable = Animated.createAnimatedComponent(RNPressable);
 
@@ -24,8 +25,18 @@ export interface PressState {
 export interface PressableProps extends Omit<RNPressableProps, "style" | "children" | "ref"> {
   /** Spring under the finger. `none` for rows and links. */
   scale?: PressScale;
-  /** A soft light where the finger landed, in this color or the label color. */
+  /** A soft light where the finger landed, in this color or the label color. It spreads as it fades. */
   light?: boolean | string;
+  /** Glass: the control swells under a press instead of giving. */
+  swell?: boolean;
+  /** A held finger pulls the control a few points after it, stretched like gel, and it swings back. */
+  pull?: boolean;
+  /** When this value changes, the control swells once and is lit at its middle: something has succeeded. */
+  pulse?: unknown;
+  /** Another body that moves in place of this control: the bar of an attached group. From `usePressMotion`. */
+  body?: PressMotion;
+  /** Drawn first, beneath the light and the content: the control's glass. */
+  under?: ReactNode;
   /** Corner radius, needed to clip the light and shape the focus ring. */
   radius?: number;
   /** Focus ring color. Pass `false` when the component draws its own. */
@@ -38,42 +49,117 @@ export interface PressableProps extends Omit<RNPressableProps, "style" | "childr
   ref?: Ref<ViewRef>;
 }
 
+/* React Native holds the press back itself: a touch a scroll view takes within the delay never shows, and a shorter tap shows as it ends. A mouse is not held back. */
+const TOUCH_DELAY = Platform.OS === "web" ? undefined : LIQUID_PRESS.touchDelay;
+
+/** What the moving kind adds to the still one. */
+interface Liquid {
+  style: StyleProp<ViewStyle>;
+  light: ReactNode;
+  down(event: GestureResponderEvent): void;
+  up(): void;
+  move?(event: GestureResponderEvent): void;
+  measure(width: number, height: number): void;
+}
+
 /**
  * The base of every control: press spring and light, focus ring, disabled state,
  * and a hit area of at least `theme.targetMin` however small the drawing is.
+ * A control that asks for no motion gets none of its machinery.
  */
-export function Pressable({
-  scale = "none", light = false, radius = 0, ring, ringInset = false, asChild, disabled, hitSlop, style, children,
-  onPressIn, onPressOut, onHoverIn, onHoverOut, onFocus, onBlur, onLayout, onKeyDown, accessibilityState, ref, ...props
-}: PressableProps) {
+export function Pressable(props: PressableProps) {
+  const moves = (props.scale ?? "none") !== "none" || Boolean(props.light || props.swell || props.pull || props.body) || props.pulse !== undefined;
+  // Once it has moved it stays that kind, so a control that turns its motion off is not mounted again.
+  const moved = useRef(moves);
+  if (moves) moved.current = true;
+  return moved.current && !props.asChild ? <LiquidPressable {...props} /> : <StillPressable {...props} />;
+}
+
+function LiquidPressable(props: PressableProps) {
+  const { scale = "none", light = false, swell = false, pull = false, pulse, body: outer, radius = 0, ref } = props;
   const theme = useTheme();
   const reduced = useReducedMotion();
   const content = useContentStyle();
-  const gradient = useId().replace(/[^\w]/g, "");
+  const own = usePressMotion({ to: PRESS_SCALE[scale], swell, pull, reduced });
+  const moving = outer ?? own;
+  const glow = usePressLight(reduced);
+  // The light is mounted by the first press, in the render that press causes anyway.
+  const [lit, setLit] = useState(false);
+  const host = useRef<ViewRef | null>(null);
+  const box = useRef({ width: 0, height: 0 });
+  const downAt = useRef(0);
+  const hostRef = useMemo(() => mergeRefs(ref, host), [ref]);
+
+  const last = useRef(pulse);
+  useEffect(() => {
+    if (Object.is(last.current, pulse)) return;
+    last.current = pulse;
+    moving.pulse();
+    if (!light) return;
+    // A swell nobody pressed is lit as a press at the middle is.
+    glow.show(0, 0);
+    glow.hide(LIQUID_PRESS.pulseHold);
+    setLit(true);
+  }, [pulse, moving, glow, light]);
+
+  const liquid: Liquid = {
+    style: outer ? null : own.body,
+    light: lit && light
+      ? <PressLight light={glow} radius={radius} width={box.current.width} color={typeof light === "string" ? light : content.color ?? theme.color.text} />
+      : null,
+    down(event) {
+      const rect = boxOf(host.current);
+      downAt.current = Date.now();
+      // An attached group measures itself: the press is taken from where the finger is on screen.
+      moving.down(event, outer ? undefined : rect);
+      if (!light) return;
+      const { width, height } = box.current;
+      const point = touchPoint(event);
+      const { locationX, locationY } = event.nativeEvent;
+      // The box is scaled while it moves; the light is placed in the control's own points.
+      const x = rect && point ? ((point.x - rect.left) / rect.width) * width : Number.isFinite(locationX) ? locationX : width / 2;
+      const y = rect && point ? ((point.y - rect.top) / rect.height) * height : Number.isFinite(locationY) ? locationY : height / 2;
+      glow.show(x - width / 2, y - height / 2);
+      if (!lit) setLit(true);
+    },
+    up() {
+      moving.up();
+      if (light) glow.hide(reduced ? 0 : Math.max(0, LIQUID_PRESS.minPress - (Date.now() - downAt.current)));
+    },
+    move: pull || outer ? moving.move : undefined,
+    measure(width, height) {
+      box.current = { width, height };
+      own.measure(width, height);
+    },
+  };
+  return (
+    <PressContentProvider value={moving.shape}>
+      <StillPressable unstable_pressDelay={TOUCH_DELAY} {...props} ref={hostRef} liquid={liquid} />
+    </PressContentProvider>
+  );
+}
+
+function StillPressable({
+  scale: _scale, light: _light, swell: _swell, pull: _pull, pulse: _pulse, body: _body, under, liquid,
+  radius = 0, ring, ringInset = false, asChild, disabled, hitSlop, style, children,
+  onPressIn, onPressOut, onHoverIn, onHoverOut, onFocus, onBlur, onLayout, onKeyDown, accessibilityState, ref, ...props
+}: PressableProps & { liquid?: Liquid }) {
+  const theme = useTheme();
   const [state, setState] = useState<PressState>({ pressed: false, hovered: false, focusVisible: false });
   // The measured box matters to what is drawn only through the slack around a small control. Held in a ref,
   // with the slack as state, a control that is already finger-sized does not render a second time when it is laid out.
   const measured = useRef({ width: 0, height: 0 });
   const [, setSlack] = useState("0,0");
   const box = measured.current;
-  const [spot, setSpot] = useState<{ x: number; y: number } | null>(null);
-  const size = useSharedValue(1);
-  const glow = useSharedValue(0);
   const change = useCallback((next: Partial<PressState>) => setState((now) => ({ ...now, ...next })), []);
 
   const pressIn = (event: GestureResponderEvent) => {
     change({ pressed: true });
-    if (scale !== "none") size.value = reduced ? 1 : springTo(PRESS_SCALE[scale], "quick");
-    if (light) {
-      const { locationX, locationY } = event.nativeEvent;
-      setSpot({ x: Number.isFinite(locationX) ? locationX : measured.current.width / 2, y: Number.isFinite(locationY) ? locationY : measured.current.height / 2 });
-      glow.value = fadeTo(1, 240);
-    }
+    liquid?.down(event);
   };
   const pressOut = () => {
     change({ pressed: false });
-    if (scale !== "none") size.value = springTo(1, "press", reduced);
-    if (light) glow.value = fadeTo(0, 420);
+    liquid?.up();
   };
   const focus = (event: FocusEvent) => {
     // A touch never focuses a native pressable, so focus there means a keyboard or remote.
@@ -91,16 +177,14 @@ export function Pressable({
   const layout = (event: LayoutChangeEvent) => {
     const { width, height } = event.nativeEvent.layout;
     measured.current = { width, height };
+    liquid?.measure(width, height);
     setSlack(width ? `${Math.max(0, theme.targetMin - width)},${Math.max(0, theme.targetMin - height)}` : "0,0");
   };
 
-  const transform = useAnimatedStyle(() => ({ transform: [{ scale: size.value }] }));
-  const glowing = useAnimatedStyle(() => ({ opacity: glow.value }));
   const slack = { x: Math.max(0, (theme.targetMin - box.width) / 2), y: Math.max(0, (theme.targetMin - box.height) / 2) };
   const ringStyle: ViewStyle | null = state.focusVisible && ring !== false
     ? { outlineStyle: "solid", outlineWidth: theme.focusRing.width, outlineOffset: ringInset ? -theme.focusRing.width : theme.focusRing.offset, outlineColor: ring ?? theme.color.ring }
     : Platform.OS === "web" ? { outlineWidth: 0 } : null;
-  const reach = Math.max(box.width, box.height, 48) * 0.9;
 
   const shared = {
     ...props,
@@ -115,26 +199,16 @@ export function Pressable({
     onFocus: composeHandlers(onFocus, focus),
     onBlur: composeHandlers(onBlur, (_: BlurEvent) => change({ focusVisible: false })),
     onLayout: composeHandlers(onLayout, layout),
+    ...(liquid?.move ? { [MOVE_EVENT]: composeHandlers((props as Record<string, ((event: GestureResponderEvent) => void) | undefined>)[MOVE_EVENT], liquid.move) } : null),
   };
   const resolved = typeof style === "function" ? style(state) : style;
   const body = typeof children === "function" ? children(state) : children;
 
   if (asChild) return <Slot {...shared} ref={ref} style={[resolved, ringStyle]}>{body}</Slot>;
   return (
-    <AnimatedPressable {...shared} onKeyDown={Platform.OS === "web" ? composeHandlers(onKeyDown, pressOnSpace) : onKeyDown} ref={ref} style={[{ borderRadius: radius }, resolved, ringStyle, scale === "none" ? null : transform]}>
-      {light && spot ? (
-        <Animated.View pointerEvents="none" style={[StyleSheet.absoluteFill, { borderRadius: radius, overflow: "hidden" }, glowing]}>
-          <Svg width={reach * 2} height={reach * 2} style={{ position: "absolute", left: spot.x - reach, top: spot.y - reach }}>
-            <Defs>
-              <RadialGradient id={gradient}>
-                <Stop offset="0" stopColor={typeof light === "string" ? light : content.color ?? theme.color.text} stopOpacity={0.24} />
-                <Stop offset="1" stopColor={typeof light === "string" ? light : content.color ?? theme.color.text} stopOpacity={0} />
-              </RadialGradient>
-            </Defs>
-            <Circle cx={reach} cy={reach} r={reach} fill={`url(#${gradient})`} />
-          </Svg>
-        </Animated.View>
-      ) : null}
+    <AnimatedPressable {...shared} onKeyDown={Platform.OS === "web" ? composeHandlers(onKeyDown, pressOnSpace) : onKeyDown} ref={ref} style={[{ borderRadius: radius }, resolved, ringStyle, liquid?.style]}>
+      {under}
+      {liquid?.light}
       {body}
     </AnimatedPressable>
   );

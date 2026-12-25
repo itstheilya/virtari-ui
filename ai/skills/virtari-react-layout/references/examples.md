@@ -68,6 +68,10 @@ All documentation sections importing this package (some demonstrate another pack
 - `design-guidelines/3` — {copy("Make keyboard use predictable", "کار با کیبورد را پیش‌بینی‌پذیر کنید")}; source `apps/docs/src/pages/DesignGuidelinesPage.tsx` lines 78–88.
 - `design-guidelines/4` — {copy("Compose patterns, not copies", "الگوها را ترکیب کنید، کپی نسازید")}; source `apps/docs/src/pages/DesignGuidelinesPage.tsx` lines 89–91.
 - `design-guidelines/5` — {copy("Design the complete state", "حالت کامل را طراحی کنید")}; source `apps/docs/src/pages/DesignGuidelinesPage.tsx` lines 92–101.
+- `error-page/1` — Kinds; source `apps/docs/src/pages/ErrorPagePage.tsx` lines 71–89.
+- `error-page/2` — Crash with an error boundary; source `apps/docs/src/pages/ErrorPagePage.tsx` lines 91–116.
+- `error-page/3` — Usage; source `apps/docs/src/pages/ErrorPagePage.tsx` lines 118–143.
+- `error-page/4` — Below a header; source `apps/docs/src/pages/ErrorPagePage.tsx` lines 145–149.
 - `gray-shade-maker/page` — gray-shade-maker page; source `apps/docs/src/pages/GrayShadeMakerPage.tsx` lines 1–155.
 - `input/1` — Field composition; source `apps/docs/src/pages/InputPage.tsx` lines 23–28.
 - `input/2` — Sizes; source `apps/docs/src/pages/InputPage.tsx` lines 29–31.
@@ -93,11 +97,14 @@ All documentation sections importing this package (some demonstrate another pack
 - `layout/8` — Container — standalone max-width; source `apps/docs/src/pages/LayoutPage.tsx` lines 224–235.
 - `layout/9` — Token architecture; source `apps/docs/src/pages/LayoutPage.tsx` lines 237–260.
 - `layout/10` — API; source `apps/docs/src/pages/LayoutPage.tsx` lines 262–317.
-- `shaders/1` — {say("All shaders", "همهٔ شیدرها")}; source `apps/docs/src/pages/ShadersPage.tsx` lines 275–306.
-- `shaders/2` — {say("Playground", "زمین بازی")}; source `apps/docs/src/pages/ShadersPage.tsx` lines 309–372.
-- `shaders/3` — {say("In real places", "در جاهای واقعی")}; source `apps/docs/src/pages/ShadersPage.tsx` lines 375–498.
-- `shaders/4` — {say("Rules of use", "قاعده‌های استفاده")}; source `apps/docs/src/pages/ShadersPage.tsx` lines 500–549.
-- `shaders/5` — {say("Usage", "استفاده")}; source `apps/docs/src/pages/ShadersPage.tsx` lines 551–578.
+- `shader-input-demos/1` — {say("Touch and drag", "لمس و کشیدن")}; source `apps/docs/src/pages/ShaderInputDemos.tsx` lines 236–249.
+- `shader-input-demos/2` — {say("Scroll", "اسکرول")}; source `apps/docs/src/pages/ShaderInputDemos.tsx` lines 251–273.
+- `shader-input-demos/3` — {say("Driven by a control", "در دست یک کنترل")}; source `apps/docs/src/pages/ShaderInputDemos.tsx` lines 275–286.
+- `shaders/1` — {say("All shaders", "همهٔ شیدرها")}; source `apps/docs/src/pages/ShadersPage.tsx` lines 301–332.
+- `shaders/2` — {say("Playground", "زمین بازی")}; source `apps/docs/src/pages/ShadersPage.tsx` lines 335–398.
+- `shaders/3` — {say("In real places", "در جاهای واقعی")}; source `apps/docs/src/pages/ShadersPage.tsx` lines 403–526.
+- `shaders/4` — {say("Rules of use", "قاعده‌های استفاده")}; source `apps/docs/src/pages/ShadersPage.tsx` lines 528–577.
+- `shaders/5` — {say("Usage", "استفاده")}; source `apps/docs/src/pages/ShadersPage.tsx` lines 579–612.
 - `source-installation/1` — {text("Install editable source", "نصب سورس قابل‌ویرایش")}; source `apps/docs/src/pages/SourceInstallationPage.tsx` lines 31–39.
 - `source-installation/2` — {text("Choose any scope", "انتخاب هر محدوده")}; source `apps/docs/src/pages/SourceInstallationPage.tsx` lines 41–50.
 - `source-installation/3` — {text("Next.js App Router", "Next.js App Router")}; source `apps/docs/src/pages/SourceInstallationPage.tsx` lines 52–62.

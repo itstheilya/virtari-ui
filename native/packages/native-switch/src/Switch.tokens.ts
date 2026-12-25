@@ -19,6 +19,16 @@ export const switchGeometry = ({ density }: Theme, size: SwitchSize) => (density
 
 /** How a held knob widens and lifts. */
 export const HELD = { x: 0.26, y: 0.12 };
+/**
+ * The held knob as a lens: 1.55 times as tall as the knob, 125 to 79 wide to tall and no wider than 125/137 of the track.
+ * A knob that crosses by itself is one too until it is within `landed` of the way from its end.
+ */
+export const LENS = { tall: 1.55, wide: 125 / 79, ofTrack: 125 / 137, landed: 0.08 };
+export const switchLens = ({ width, knob }: Geometry) => {
+  const tall = knob * LENS.tall;
+  return { x: Math.min(tall * LENS.wide, width * LENS.ofTrack) / knob - 1, y: LENS.tall - 1 };
+};
+
 /** Points the knob can be pulled past the end of its track. */
 export const OVERPULL = 5;
 /** It lands on the side it would reach after this many seconds at the speed it is let go. */

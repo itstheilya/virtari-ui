@@ -1,7 +1,11 @@
-import { Component, useEffect, type ReactNode } from "react";
+import { useEffect, type ReactNode } from "react";
 import { useTranslation } from "react-i18next";
 import { Button } from "@virtari-packages/react-button";
-import { EmptyState, EmptyStateActions, EmptyStateDescription, EmptyStateTitle } from "@virtari-packages/react-empty-state";
+import { CodeBlock } from "@virtari-packages/react-code";
+import {
+  ErrorBoundary, ErrorPage, ErrorPageActions, ErrorPageArt, ErrorPageCode, ErrorPageDescription, ErrorPageDetails, ErrorPageMedia, ErrorPageTitle,
+  type ErrorBoundaryFallbackProps,
+} from "@virtari-packages/react-error-page";
 
 /** Reports the page once it has committed, i.e. after its chunk has loaded. */
 export function PageReady({ page, onReady }: { page: string; onReady: (page: string) => void }) {
@@ -9,28 +13,46 @@ export function PageReady({ page, onReady }: { page: string; onReady: (page: str
   return null;
 }
 
-export function NotFound() {
-  const { t, i18n } = useTranslation();
-  return <EmptyState>
-    <EmptyStateDescription>{t("page.notFoundHint")}</EmptyStateDescription>
-    <EmptyStateActions>
-      <Button asChild><a href={i18n.language.startsWith("fa") ? "#/fa/introduction" : "#/introduction"}>{t("page.backHome")}</a></Button>
-    </EmptyStateActions>
-  </EmptyState>;
+/** The way home, in the language of the address. */
+function useHome() {
+  const { i18n } = useTranslation();
+  return i18n.language.startsWith("fa") ? "#/fa/introduction" : "#/introduction";
 }
 
-function PageError() {
+export function NotFound() {
   const { t } = useTranslation();
-  return <EmptyState role="alert">
-    <EmptyStateTitle>{t("page.errorTitle")}</EmptyStateTitle>
-    <EmptyStateDescription>{t("page.errorHint")}</EmptyStateDescription>
-    <EmptyStateActions><Button onClick={() => window.location.reload()}>{t("page.reload")}</Button></EmptyStateActions>
-  </EmptyState>;
+  const home = useHome();
+  return <ErrorPage id="main" tabIndex={-1}>
+    <ErrorPageMedia><ErrorPageArt kind="not-found" /></ErrorPageMedia>
+    <ErrorPageCode>{t("page.notFoundCode")}</ErrorPageCode>
+    <ErrorPageTitle>{t("pageMeta:not-found.title")}</ErrorPageTitle>
+    <ErrorPageDescription>{t("page.notFoundHint")}</ErrorPageDescription>
+    <ErrorPageActions>
+      <Button size="lg" asChild><a href={home}>{t("page.backHome")}</a></Button>
+    </ErrorPageActions>
+  </ErrorPage>;
+}
+
+function PageError({ error }: ErrorBoundaryFallbackProps) {
+  const { t } = useTranslation();
+  const home = useHome();
+  return <ErrorPage
+    id="main"
+    tabIndex={-1}
+    focusOnMount
+    footer={<ErrorPageDetails summary={t("page.errorDetails")}><CodeBlock renderer="static" language="text" code={String(error)} /></ErrorPageDetails>}
+  >
+    <ErrorPageMedia><ErrorPageArt kind="crash" /></ErrorPageMedia>
+    <ErrorPageTitle>{t("page.errorTitle")}</ErrorPageTitle>
+    <ErrorPageDescription>{t("page.errorHint")}</ErrorPageDescription>
+    <ErrorPageActions>
+      <Button size="lg" onClick={() => window.location.reload()}>{t("page.reload")}</Button>
+      <Button size="lg" variant="ghost" color="contrast" asChild><a href={home}>{t("page.backHome")}</a></Button>
+    </ErrorPageActions>
+  </ErrorPage>;
 }
 
 /** Keeps navigation usable when a page throws or its chunk is gone after a deploy. */
-export class PageErrorBoundary extends Component<{ children: ReactNode }, { failed: boolean }> {
-  state = { failed: false };
-  static getDerivedStateFromError() { return { failed: true }; }
-  render() { return this.state.failed ? <PageError /> : this.props.children; }
+export function PageErrorBoundary({ page, children }: { page?: string; children: ReactNode }) {
+  return <ErrorBoundary resetKeys={[page]} fallback={(props) => <PageError {...props} />}>{children}</ErrorBoundary>;
 }

@@ -10,7 +10,8 @@
 import { existsSync, mkdirSync, rmSync, writeFileSync } from "node:fs";
 import path from "node:path";
 import process from "node:process";
-import { FOUNDATION, SCOPE, byName, compare, isSurface, discoverPackages, moduleNodes, native, packageOf, read, readJson, repository } from "./lib/packages.mjs";
+import { FOUNDATION, SCOPE, byName, compare, isOptional, isSurface, discoverPackages, moduleNodes, native, packageOf, read, readJson, repository } from "./lib/packages.mjs";
+import { COMPONENT_NEEDS, EVERY_SHADER, SHADER_CORE, installedCoreIndex, isSharedFile, shaderItems } from "../../scripts/lib/shader-items.mjs";
 
 const checkOnly = process.argv.includes("--check");
 const FOLDER = "registry/virtari";
@@ -32,6 +33,8 @@ const output = new Map(), items = [];
 const itemName = ({ id, short }) => (FOUNDATION.has(id) ? `virtari-${short}` : short);
 const modeOf = ({ short }) => short.slice("surface-".length);
 const targetOf = (entry) => (isSurface(entry.id) ? `src/virtari/surfaces/${modeOf(entry)}` : FOUNDATION.has(entry.id) ? `src/virtari/lib/${entry.short}` : `src/virtari/components/${entry.short}`);
+/** Where Expo finds the native code of installed source, once the app names this folder in its autolinking config. */
+const MODULES = "src/virtari/native-modules";
 const title = (entry) => entry.short.split("-").map((part) => part[0].toUpperCase() + part.slice(1)).join(" ");
 const tidy = (text) => text.replace(/\n*$/, "\n");
 
@@ -74,21 +77,29 @@ for (const entry of packages) {
   const guide = path.join(native, "ai/authoring", `${entry.id}.json`);
   const dependencies = entry.external.filter((name) => !APP_PROVIDES.has(name)).flatMap(withTypes).sort(byName);
   const own = entry.internal.filter((id) => known.has(id)).map((id) => address(itemName(known.get(id))));
+  const isShaderCore = entry.short === SHADER_CORE;
+  if (entry.id === "native-shaders") own.push(...COMPONENT_NEEDS.map(address));
   add({
     name: itemName(entry), type: FOUNDATION.has(entry.id) || isSurface(entry.id) ? "registry:lib" : "registry:ui", title: title(entry),
     description: existsSync(guide) ? readJson(guide).description : `${title(entry)} for React Native, as editable source.`,
     ...(own.length ? { registryDependencies: own } : {}),
     ...(dependencies.length ? { dependencies } : {}),
-    files: entry.files.map((file) => [file, file.endsWith(".json") ? read(path.join(entry.directory, "src", file)) : rewrite(entry, file), `${targetOf(entry)}/${file}`]),
+    files: entry.files.filter((file) => !isShaderCore || isSharedFile(file)).map((file) => {
+      const text = file.endsWith(".json") ? read(path.join(entry.directory, "src", file)) : rewrite(entry, file);
+      return [file, isShaderCore && file === "index.ts" ? installedCoreIndex(text) : text, `${targetOf(entry)}/${file}`];
+    }).concat(entry.nativeFiles.map((file) => [`native/${file}`, read(path.join(entry.directory, file)), `${MODULES}/virtari-${entry.short}/${file}`])),
     docs: isSurface(entry.id)
-      ? `Import its mode from "./${targetOf(entry)}" and pass it to the provider: <VirtariProvider surfaceStyle={…}>. Install only the modes the app uses.`
+      ? `${entry.nativeFiles.length ? `It has Android code. Add "expo": { "autolinking": { "nativeModulesDir": "./${MODULES}" } } to package.json (or move ${MODULES}/virtari-${entry.short} into the app's own modules folder) and rebuild the app. Until then Android draws a plain tint. ` : ""}Import its mode from "./${targetOf(entry)}" and pass it to the provider: <VirtariProvider surfaceStyle={…}>. Install only the modes the app uses.`
       : `Import from "./${targetOf(entry)}". The source is yours to edit.`,
   });
+  if (isShaderCore) for (const { needs, file, ...item } of shaderItems(entry.files, targetOf(entry))) {
+    add({ ...item, registryDependencies: needs.map(address), files: file ? [[path.posix.basename(file), rewrite(entry, file), `${targetOf(entry)}/${file}`]] : [] });
+  }
 }
 add({
   name: "virtari-all", type: "registry:block", title: "Virtari Native complete",
   description: "Every Virtari Native component. Prefer single items for a smaller app. Surface modes other than tonal are added one by one, with surface-<mode>.",
-  registryDependencies: ["virtari-base", ...packages.filter((entry) => !isSurface(entry.id)).map(itemName)].map(address),
+  registryDependencies: ["virtari-base", ...packages.filter((entry) => !isOptional(entry.id)).map(itemName), EVERY_SHADER].map(address),
 });
 const consumer = path.join(native, "ai/consumer");
 add({

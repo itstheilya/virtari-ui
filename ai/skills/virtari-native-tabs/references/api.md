@@ -117,6 +117,8 @@ export interface TabsPaint {
   triggerBorder: string | null;
   ink: string;
   inkActive: string;
+  /** The selected label while its indicator is a clear lens: what was ink on a solid fill would be lost on glass. */
+  inkRaised: string;
   shape: IndicatorShape;
   /** Which side an `edge` or the open side of a `box` is on. */
   side: "after" | "before";
@@ -131,7 +133,7 @@ export interface TabsPaint {
 Source: `native/packages/native-tabs/src/Tabs.tokens.ts`
 
 ```tsx
-export function tabsPaint(theme: Theme, variant: TabsVariant, vertical: boolean): TabsPaint;
+export function tabsPaint(theme: Theme, variant: TabsVariant, vertical: boolean, glass = false): TabsPaint;
 ```
 
 Source: `native/packages/native-tabs/src/Tabs.tokens.ts`

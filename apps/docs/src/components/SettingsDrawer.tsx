@@ -20,6 +20,7 @@ import type { RadiusMode, Direction, SurfaceStyle } from "../App";
 import { SUPPORTED_LOCALES, type Locale } from "../i18n";
 
 const RADIUS_MODES: { value: RadiusMode; i18nKey: string }[] = [
+  { value: "auto", i18nKey: "settings.radiusAuto" },
   { value: "sharp", i18nKey: "settings.radiusSharp" },
   { value: "soft", i18nKey: "settings.radiusSoft" },
   { value: "round", i18nKey: "settings.radiusRound" },
@@ -91,7 +92,9 @@ export function SettingsDrawer({
   locale,
   onLocaleChange,
   microInteractions,
+  animations,
   onMicroInteractionsChange,
+  onAnimationsChange,
   onCloseAutoFocus,
 }: {
   open: boolean;
@@ -107,7 +110,9 @@ export function SettingsDrawer({
   locale: Locale;
   onLocaleChange: (locale: Locale) => void;
   microInteractions: boolean;
+  animations: boolean;
   onMicroInteractionsChange: (v: boolean) => void;
+  onAnimationsChange: (v: boolean) => void;
   onCloseAutoFocus?: (event: Event) => void;
 }) {
   const { t } = useTranslation();
@@ -148,8 +153,8 @@ export function SettingsDrawer({
               {DIRECTIONS.map(option => <SegmentedControlItem key={option.value} value={option.value}>{t(option.labelKey)}</SegmentedControlItem>)}
             </SegmentedControl>
           </Section>
-          <Section label={t("settings.radius")}>
-            <SegmentedControl fullWidth value={radius} onValueChange={value => onRadiusChange(value as RadiusMode)} aria-label={t("settings.radius")}>
+          <Section label={t("settings.radius")} hint={t("settings.radiusHint")}>
+            <SegmentedControl fullWidth className="docs-settings-radius" value={radius} onValueChange={value => onRadiusChange(value as RadiusMode)} aria-label={t("settings.radius")}>
               {RADIUS_MODES.map(option => <SegmentedControlItem key={option.value} value={option.value}>{t(option.i18nKey)}</SegmentedControlItem>)}
             </SegmentedControl>
           </Section>
@@ -158,6 +163,22 @@ export function SettingsDrawer({
             <SegmentedControl fullWidth orientation="vertical" value={surfaceStyle} onValueChange={value => onSurfaceStyleChange(value as SurfaceStyle)} aria-label={locale === "fa" ? "سبک سطوح" : "Surface style"}>
               {SURFACES.map(surface => <SegmentedControlItem key={surface.id} value={surface.id}>{surface.name[locale === "fa" ? 1 : 0]}</SegmentedControlItem>)}
             </SegmentedControl>
+          </Section>
+
+          {/* ── Animations ── */}
+          <Section label={t("settings.animations")} hint={t("settings.animationsHint")}>
+            <label className="docs-settings-theme-toggle">
+              <span className="docs-settings-theme-text">
+                <span className="docs-settings-theme-label">
+                  {locale === "fa" ? (animations ? "فعال" : "غیرفعال") : (animations ? "Enabled" : "Disabled")}
+                </span>
+              </span>
+              <Switch
+                checked={animations}
+                onCheckedChange={onAnimationsChange}
+                aria-label={t("settings.animations")}
+              />
+            </label>
           </Section>
 
           {/* ── Micro-interactions ── */}

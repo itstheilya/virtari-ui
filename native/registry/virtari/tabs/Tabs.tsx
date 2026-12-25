@@ -1,12 +1,12 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState, type ReactNode, type Ref } from "react";
 import { Platform, StyleSheet, View, type LayoutChangeEvent, type NativeScrollEvent, type NativeSyntheticEvent, type ViewProps, type ViewStyle } from "react-native";
 import { GestureDetector, ScrollView } from "react-native-gesture-handler";
-import Animated, { useAnimatedReaction, useAnimatedStyle, useSharedValue, type SharedValue } from "react-native-reanimated";
-import { scheduleOnRN } from "react-native-worklets";
+import Animated, { useAnimatedStyle, useSharedValue, type SharedValue } from "react-native-reanimated";
 import {
-  ContentStyleContext, controlText, directionProps, useDirection, useReducedMotion, useTheme, type Direction,
+  ContentStyleContext, ControlGlass, controlText, directionProps, useControlGlass, useDirection, useReducedMotion, useTheme, type Direction,
 } from "../../lib/core";
-import { Pressable, useTravel, type PressableProps, type Travel } from "../../lib/primitives";
+import { Pressable, type PressableProps } from "../../lib/primitives";
+import { TravelDrop, dropRoom, useTravel, type Travel } from "../../lib/travel";
 import { composeHandlers, fadeTo, springTo, useControllableState, useEvent, type ScrollViewRef, type ViewRef } from "../../lib/utils";
 import { TabsContext, useTabs, type TabBox, type TabsContextValue } from "./context";
 import {
@@ -126,8 +126,10 @@ interface ListContextValue {
   fullWidth: boolean;
   /** Null when each tab paints its own indicator. */
   travel: Travel | null;
-  /** The tab under the finger while the indicator is dragged. */
+  /** The tab under the indicator while it is dragged or, as a lens, on its way. */
   hot: string | null;
+  /** The indicator is a clear lens now. */
+  raised: boolean;
   place: (value: string, disabled: boolean, event: LayoutChangeEvent) => void;
   forget: (value: string) => void;
 }
@@ -148,9 +150,9 @@ function List({
   const tabs = useTabs();
   const { value, rtl, boxes, pull, pullFrom, pullTo } = tabs;
   const vertical = tabs.orientation === "vertical";
-  const paint = useMemo(() => tabsPaint(theme, variant, vertical), [theme, variant, vertical]);
+  const glass = useControlGlass() && variant === "segmented";
+  const paint = useMemo(() => tabsPaint(theme, variant, vertical, glass), [theme, variant, vertical, glass]);
   const boxOf = useMemo(() => indicatorBox(paint, vertical, rtl), [paint, vertical, rtl]);
-  const [hot, setHot] = useState<string | null>(null);
 
   const travel = useTravel({
     value: animatedIndicator ? value : null,
@@ -160,11 +162,13 @@ function List({
     boxOf,
     lift: paint.shape === "edge" ? LINE_LIFT : 4,
     scrolls: !vertical,
+    // A line stays a line, and a box is joined to its panel.
+    lens: paint.shape === "fill",
   });
-  useAnimatedReaction(
-    () => (travel.dragging.value ? travel.active.value : null),
-    (now, before) => { if (now !== before) scheduleOnRN(setHot, now); },
-  );
+  const { hot, raised } = travel;
+  const tile = theme.size[size] - paint.inset * 2;
+  // The scroll view clips, so it is made larger than the row by what a lifted lens needs, and takes no more room for it.
+  const room = travel.lensed && animatedIndicator && !vertical ? dropRoom(tile) : null;
 
   /* Scrolling. `at` is the distance scrolled from the physical left end, whatever the platform reports. */
   const scroller = useRef<ScrollViewRef>(null);
@@ -172,8 +176,9 @@ function List({
   const view = useRef({ offset: 0, width: 0, content: 0, placed: false });
   const reveal = useEvent((id: string | null, how: "centre" | "edge", animated: boolean) => {
     const box = id === null ? undefined : raw.current.get(id);
-    const { offset, width, content } = view.current;
-    if (vertical || !box || !width || !content) return false;
+    const { offset } = view.current;
+    const width = view.current.width - (room ? room.x * 2 : 0), content = view.current.content - (room ? room.x * 2 : 0);
+    if (vertical || !box || !(width > 0) || !(content > 0)) return false;
     const max = Math.max(0, content - width);
     const flipped = rtl && Platform.OS === "android", negative = rtl && Platform.OS === "web";
     const at = negative ? offset + max : flipped ? max - offset : offset;
@@ -208,8 +213,8 @@ function List({
   const forget = useCallback((id: string) => { if (raw.current.delete(id)) publish(); }, [publish]);
 
   const list = useMemo<ListContextValue>(
-    () => ({ paint, size, vertical, fullWidth, travel: animatedIndicator ? travel : null, hot, place, forget }),
-    [paint, size, vertical, fullWidth, animatedIndicator, travel, hot, place, forget],
+    () => ({ paint, size, vertical, fullWidth, travel: animatedIndicator ? travel : null, hot, raised, place, forget }),
+    [paint, size, vertical, fullWidth, animatedIndicator, travel, hot, raised, place, forget],
   );
 
   /* A swipe on the content carries the indicator toward the tab it is heading for. */
@@ -239,6 +244,7 @@ function List({
           fullWidth || vertical ? styles.grow : null,
         ]}
       >
+        {glass ? <ControlGlass radius={vertical ? paint.trackRadius : Math.min(paint.trackRadius, theme.size[size] / 2)} /> : null}
         {animatedIndicator ? (
           <View pointerEvents="none" {...directionProps("ltr")} style={[StyleSheet.absoluteFill, PHYSICAL]}>
             <Animated.View style={[StyleSheet.absoluteFill, carried]}>
@@ -251,6 +257,7 @@ function List({
           </View>
         ) : null}
         <ListContext.Provider value={list}>{children}</ListContext.Provider>
+        {animatedIndicator ? <TravelDrop travel={travel} radius={Math.min(paint.indicatorRadius, tile / 2)} /> : null}
       </View>
     </GestureDetector>
   );
@@ -290,8 +297,8 @@ function List({
             if (resized && autoScroll) reveal(value, "centre", false); else settle();
           }}
           onContentSizeChange={(width: number) => { view.current.content = width; settle(); }}
-          style={styles.scroller}
-          contentContainerStyle={fullWidth ? styles.grow : null}
+          style={[styles.scroller, room ? { marginHorizontal: -room.x, marginTop: -room.top, marginBottom: -room.bottom } : null]}
+          contentContainerStyle={[fullWidth ? styles.grow : null, room ? { paddingHorizontal: room.x, paddingTop: room.top, paddingBottom: room.bottom } : null]}
         >
           {track}
         </ScrollView>
@@ -357,7 +364,7 @@ export function TabsTrigger({ value, disabled: ownDisabled, style, children, onP
   // While the indicator is dragged, the tab under it reads as the selected one.
   const lit = list.hot === null ? selected : list.hot === value;
   const metrics = TABS_SIZES[list.size];
-  const ink = lit ? paint.inkActive : paint.ink;
+  const ink = lit ? (list.raised ? paint.inkRaised : paint.inkActive) : paint.ink;
   const height = theme.size[list.size] - paint.inset * 2;
   const horizontalList = !list.vertical;
 

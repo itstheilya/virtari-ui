@@ -35,6 +35,7 @@ Work is done only when step 3 exits 0 and step 4 has been carried out or reporte
 | Stat with trend | `Text tone="success"` or `tone="danger"` plus an icon. Color follows good or bad, not up or down, and the icon or sign carries the meaning without color. |
 | Highlighted card | `border-color: var(--vds-color-border-primary-strong)`. Not a shadow and not a tinted fill. |
 | Application shell | `Sidebar` (from `components/sidebar`), `Header` and `Main`. The sidebar has no breakpoint of its own: below 768px hide it and offer the same navigation in a `Drawer`. |
+| Crash, not found, no access, offline, maintenance | `ErrorPage`, by "Error pages" below. Not an `EmptyState` or an `Alert` at the top of an empty page. |
 | Table with no rows | Replace the table with `EmptyState`; do not render an empty table. |
 | Text over an image | A scrim (`--vds-color-scrim`) with `--vds-color-on-solid` ink. |
 
@@ -215,6 +216,26 @@ Overlapping components always come from taking a box out of the layout or from s
 7. Text is never positioned over an image or another surface without a scrim.
 8. Every screen is checked at 375px. Nothing scrolls sideways except a table inside `ScrollArea`.
 
+## Error pages
+
+An error page is a full-height section of its own with the message in the exact middle. `ErrorPage` does both; the rules below are about using it.
+
+| What failed | Use | Navigation |
+| --- | --- | --- |
+| The whole application, or a page outside the shell (404 before sign-in, maintenance) | `ErrorPage` (`fill="screen"`, the default): at least as tall as the window | none left to show |
+| One page inside the application shell | `ErrorPage fill="region"` in place of the page content | header and sidebar stay |
+| One card, list or widget; the rest works | `Alert` with a retry in that place | stays |
+| Nothing failed, there is just nothing to show | `EmptyState` | stays |
+
+1. The page fills its window or region. Never put `ErrorPage` in a `Card`, a `Section` with padding, a `Center` or a `Container`: each takes away height or width. For a region, every parent up to the shell passes its height on: a flex column in which the content has `flex: 1`, or a grid row of `1fr`.
+2. Below a header that stays, set `--error-page-offset` once on the shell to the header's height token, and the screen takes exactly the rest of the window.
+3. The order is picture, code, title, description, actions. No margins, padding or `Stack` around the parts; the page owns its rhythm.
+4. The title says what happened in the person's words. The description says whether anything was lost and what to do. The code (`Error 404`) is small and above the title, never the title itself.
+5. One solid `Button size="lg"` that gets the person moving, and at most one ghost button. Buttons go one above the other on a phone by themselves.
+6. Technical details go in `footer` with `ErrorPageDetails`, closed. In production show a reference number, never a stack trace, an address or a token.
+7. Two boundaries: one `ErrorBoundary` around the application with a screen, one around the routed content with a region and `resetKeys={[route]}`, so that going to another page clears the error. Set `focusOnMount` on both.
+8. The fallback uses nothing that may be what broke: no data fetching, no store, no router hook outside the router. When a chunk may be gone after a deploy, the action reloads the page.
+
 ## Checked rules
 
 <!-- virtari-rules:start -->
@@ -280,7 +301,7 @@ These still need eyes, and step 4 of the loop exists for them:
 
 ## Component rules
 
-Which component to use for a need, when a new component may be made, when an installed one may be edited and which classes may be written are in [component-rules.md](./component-rules.md), with rules `VCP001` to `VCP018`.
+Which component to use for a need, when a new component may be made, when an installed one may be edited and which classes may be written are in [component-rules.md](./component-rules.md), with rules `VCP001` to `VCP019`.
 
 ## Rules for the design file
 

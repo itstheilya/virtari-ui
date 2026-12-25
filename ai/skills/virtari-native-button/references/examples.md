@@ -34,11 +34,12 @@ All documentation sections importing this package (some demonstrate another pack
 - `native-button-group/4` — When it does not fit; source `native/apps/example/src/pages/ButtonGroupPage.tsx` lines 27–30.
 - `native-button-group/5` — Vertical; source `native/apps/example/src/pages/ButtonGroupPage.tsx` lines 31–33.
 - `native-button-group/6` — Disabled; source `native/apps/example/src/pages/ButtonGroupPage.tsx` lines 34–34.
-- `native-button/1` — Variants; source `native/apps/example/src/pages/ButtonPage.tsx` lines 16–18.
-- `native-button/2` — Colors; source `native/apps/example/src/pages/ButtonPage.tsx` lines 19–22.
-- `native-button/3` — Sizes; source `native/apps/example/src/pages/ButtonPage.tsx` lines 23–25.
-- `native-button/4` — Icons; source `native/apps/example/src/pages/ButtonPage.tsx` lines 26–32.
-- `native-button/5` — States; source `native/apps/example/src/pages/ButtonPage.tsx` lines 33–40.
+- `native-button/1` — Variants; source `native/apps/example/src/pages/ButtonPage.tsx` lines 20–22.
+- `native-button/2` — Colors; source `native/apps/example/src/pages/ButtonPage.tsx` lines 23–26.
+- `native-button/3` — Sizes; source `native/apps/example/src/pages/ButtonPage.tsx` lines 27–29.
+- `native-button/4` — Icons; source `native/apps/example/src/pages/ButtonPage.tsx` lines 30–36.
+- `native-button/5` — Success and motion; source `native/apps/example/src/pages/ButtonPage.tsx` lines 37–43.
+- `native-button/6` — States; source `native/apps/example/src/pages/ButtonPage.tsx` lines 44–51.
 - `native-card/1` — Variants; source `native/apps/example/src/pages/CardPage.tsx` lines 17–26.
 - `native-card/2` — Pressable; source `native/apps/example/src/pages/CardPage.tsx` lines 27–37.
 - `native-card/3` — Sections and media; source `native/apps/example/src/pages/CardPage.tsx` lines 38–52.
@@ -104,6 +105,11 @@ All documentation sections importing this package (some demonstrate another pack
 - `native-empty-state/2` — Small, in a card; source `native/apps/example/src/pages/EmptyStatePage.tsx` lines 26–34.
 - `native-empty-state/3` — Large; source `native/apps/example/src/pages/EmptyStatePage.tsx` lines 35–41.
 - `native-empty-state/4` — Horizontal; source `native/apps/example/src/pages/EmptyStatePage.tsx` lines 42–51.
+- `native-error-page/1` — Crash, caught by an error boundary; source `native/apps/example/src/pages/ErrorPagePage.tsx` lines 18–37.
+- `native-error-page/2` — Not found; source `native/apps/example/src/pages/ErrorPagePage.tsx` lines 38–49.
+- `native-error-page/3` — Offline; source `native/apps/example/src/pages/ErrorPagePage.tsx` lines 50–57.
+- `native-error-page/4` — No access; source `native/apps/example/src/pages/ErrorPagePage.tsx` lines 58–65.
+- `native-error-page/5` — Maintenance; source `native/apps/example/src/pages/ErrorPagePage.tsx` lines 66–73.
 - `native-fieldset/1` — Field; source `native/apps/example/src/pages/FieldsetPage.tsx` lines 19–32.
 - `native-fieldset/2` — Counter and layout; source `native/apps/example/src/pages/FieldsetPage.tsx` lines 33–42.
 - `native-fieldset/3` — Label beside the field; source `native/apps/example/src/pages/FieldsetPage.tsx` lines 43–48.

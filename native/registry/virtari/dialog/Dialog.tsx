@@ -152,7 +152,7 @@ function Panel({
             role={role}
             style={[{ width: full ? "100%" : width }, full ? styles.fill : styles.shrink, pose]}
           >
-            <Surface role="overlay" radius={radius} flat={full} style={[full ? styles.fill : styles.shrink, full ? styles.borderless : null, style]}>
+            <Surface role="overlay" piece="sheet" radius={radius} flat={full} style={[full ? styles.fill : styles.shrink, full ? styles.borderless : null, style]}>
               <View style={[full ? styles.fill : styles.shrink, { borderRadius: Math.max(0, radius - 1), overflow: "hidden", paddingTop: safe.top, paddingBottom: safe.bottom, paddingLeft: safe.left, paddingRight: safe.right }]}>
                 <ModalContext.Provider value={context}>
                   <SectionContext.Provider value={sections}>

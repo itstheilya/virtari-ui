@@ -7,8 +7,10 @@ export * from "./marks";
 
 const NO_TEXT: readonly EditorBlockType[] = ["divider", "image", "table", "embed"];
 export const TEXT_BLOCKS: readonly EditorBlockType[] = ["paragraph", "h1", "h2", "h3", "h4", "h5", "h6", "bullet", "number", "check", "quote", "callout", "toggle", "code"];
-/** True for a block that is one text input. */
-export const isTextBlock = (block: EditorBlock) => !NO_TEXT.includes(block.type);
+/** True for a block that is one text input. A type from a later release is not: its text is not ours to edit. */
+export const isTextBlock = (block: Pick<EditorBlock, "type">) => TEXT_BLOCKS.includes(block.type);
+/** True for a type this release does not know. Such a block is shown as a note, moved and saved whole, and never changed. */
+export const isUnknownBlock = (block: Pick<EditorBlock, "type">) => !isTextBlock(block) && !NO_TEXT.includes(block.type);
 export const isListBlock = (block: Pick<EditorBlock, "type">) => block.type === "bullet" || block.type === "number" || block.type === "check";
 /** 1 to 6 for a heading, otherwise 0. */
 export const headingLevel = (type: EditorBlockType) => (/^h[1-6]$/.test(type) ? Number(type[1]) : 0);

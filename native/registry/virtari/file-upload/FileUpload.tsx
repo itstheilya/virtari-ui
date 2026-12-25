@@ -4,10 +4,10 @@ import { getDocumentAsync } from "expo-document-picker";
 import IconAlertCircle from "@tabler/icons-react-native/IconAlertCircle";
 import IconUpload from "@tabler/icons-react-native/IconUpload";
 import IconX from "@tabler/icons-react-native/IconX";
-import { BaseText, useFieldControl, useTheme, type FieldControlProps } from "../../lib/core";
+import { BaseText, ControlGlass, useFieldControl, useGlassTheme, useTheme, type FieldControlProps } from "../../lib/core";
 import { Button, type ButtonProps } from "../button";
 import { Icon } from "../icons";
-import { Pressable, Slot, fieldFrameStyle } from "../../lib/primitives";
+import { Pressable, Slot, fieldFrameStyle, useFieldGlass } from "../../lib/primitives";
 import { composeHandlers, useControllableState, useEvent, type ViewRef } from "../../lib/utils";
 import { FileUploadColumnsContext, FileUploadContext, useFileUploadContext } from "./context";
 import { FileUploadItem } from "./FileUploadItem";
@@ -201,9 +201,10 @@ export interface FileUploadInputProps extends Omit<FileUploadRootProps, "childre
 
 /** One form row, like a file input: a Browse button and what was chosen. Stands alone, without a root. */
 export function FileUploadInput(props: FileUploadInputProps) {
-  const theme = useTheme();
   const upload = useFileUpload(props);
   const { disabled, invalid, accessibilityProps } = useFieldControl(props);
+  const glass = useFieldGlass(disabled);
+  const theme = useGlassTheme(glass);
   const { files, labels, open } = upload;
   const status = files.length === 0 ? labels.empty : files.length === 1 ? files[0]!.name : labels.selected(files.length);
   const radius = theme.radius.input;
@@ -220,14 +221,15 @@ export function FileUploadInput(props: FileUploadInputProps) {
           onPress={open}
           scale="wide"
           radius={radius}
+          under={glass ? <ControlGlass radius={Math.min(radius, theme.size.md / 2)} /> : null}
           style={({ pressed, hovered }) => [
             { minHeight: theme.size.md, flexDirection: "row", alignItems: "stretch", overflow: "hidden" },
-            fieldFrameStyle(theme, { disabled, hovered: pressed || hovered, status: invalid || upload.rejections.length ? "error" : undefined, radius }),
+            fieldFrameStyle(theme, { disabled, hovered: pressed || hovered, status: invalid || upload.rejections.length ? "error" : undefined, radius, glass }),
           ]}
         >
           {({ pressed, hovered }) => (
             <>
-              <View style={{ justifyContent: "center", paddingHorizontal: theme.space[3], backgroundColor: pressed || hovered ? theme.palette.neutral[5] : theme.palette.neutral[4] }}>
+              <View style={{ justifyContent: "center", paddingHorizontal: theme.space[3], backgroundColor: glass ? (pressed || hovered ? theme.palette.neutral.a5 : theme.palette.neutral.a4) : pressed || hovered ? theme.palette.neutral[5] : theme.palette.neutral[4] }}>
                 <BaseText style={[theme.type("sm", "medium"), { color: disabled ? theme.color.textDisabled : theme.color.text }]}>{labels.browse}</BaseText>
               </View>
               <View style={{ flex: 1, justifyContent: "center", paddingHorizontal: theme.space[3], paddingVertical: theme.space[1] }}>

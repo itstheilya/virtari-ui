@@ -7,7 +7,7 @@ export { fromMarkdown, toMarkdown } from "./markdown";
 export type { MarkdownOptions } from "./markdown-read";
 export {
   addMark, cellKey, changeText, childrenEnd, clearMarks, cloneBlock, createBlock, createBlockId, createEditorValue, createTable, deleteWholeMentions, diffText,
-  duplicateBlocks, editTable, editorMetrics, getUnit, hasMark, headingLevel, hiddenBlocks, indentBlock, isListBlock, isTextBlock, joinText, linkAt, markAt,
+  duplicateBlocks, editTable, editorMetrics, getUnit, hasMark, headingLevel, hiddenBlocks, indentBlock, isListBlock, isTextBlock, isUnknownBlock, joinText, linkAt, markAt,
   mergeBlocks, moveBlock, moveBlockNear, moveBlocks, nextCell, normalizeMarks, ordinalLabel, ordinalOf, ordinalsOf, removeBlocks, removeMark, segmentsOf,
   setBlockType, shortcutFor, sliceText, splitBlock, toPlainText, toggleMark, MAX_INDENT,
   type EditorAlignment, type EditorBlock, type EditorBlockType, type EditorCalloutTone, type EditorColorKey, type EditorCommentThread, type EditorDecoration,

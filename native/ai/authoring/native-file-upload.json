@@ -12,7 +12,8 @@
     "FileUpload.Input is one form row that stands alone and shows its own errors. It takes its name from the surrounding field or accessibilityLabel.",
     "Item exposes Name, Size, Status, Progress, Retry and Remove for a custom row.",
     "FileUpload.List lays the files out in columns once it is wide: as many as fit with at least minColumnWidth (default 320) each, up to columns (default 3). It goes by its own width. columns={1} keeps one column.",
-    "Adding and removing a file, and the end of an upload, are announced on iOS and Android. FileUpload.Errors is a live region that stays mounted."
+    "Adding and removing a file, and the end of an upload, are announced on iOS and Android. FileUpload.Errors is a live region that stays mounted.",
+    "In liquid glass FileUploadInput is clear glass like the other fields."
   ],
   "pitfalls": [
     "There is no Dropzone. Phones have no drag and drop from other apps to rely on, so Trigger is the way in.",

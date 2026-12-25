@@ -1,6 +1,6 @@
 /* Generated from packages/shaders-core/src. Do not edit. */
 import { collect } from "./glsl";
-import type { ShaderDefinition } from "./types";
+import type { ShaderDefinition, ShaderInputKind } from "./types";
 
 const UNIFORMS = `
 uniform vec2 u_size;
@@ -20,6 +20,13 @@ uniform vec3 u_c2;
 uniform vec3 u_c3;
 uniform vec3 u_c4;
 `;
+
+const INPUTS: Record<ShaderInputKind, string> = {
+  pointer: "uniform vec2 u_velocity;\nuniform float u_hold;\n",
+  trail: [1, 2, 3, 4, 5, 6].map((index) => `uniform vec3 u_trail${index};\n`).join(""),
+  taps: [1, 2, 3, 4].map((index) => `uniform vec3 u_tap${index};\n`).join(""),
+  scroll: "uniform vec2 u_scroll;\n",
+};
 
 /** OKLab to sRGB (Björn Ottosson's matrices). */
 const COLOR = `
@@ -61,7 +68,7 @@ vec4 paint(vec2 at) {
   return vec4(labToRgb(mix(u_ground, v.xyz, u_strength)), a);
 }`;
 
-const body = (shader: ShaderDefinition) => `${UNIFORMS}${collect(shader.uses)}\n${shader.source}\n${COLOR}${DITHER}${PAINT}`;
+const body = (shader: ShaderDefinition) => `${UNIFORMS}${(shader.input ?? []).map((kind) => INPUTS[kind]).join("")}${collect(shader.uses)}\n${shader.source}\n${COLOR}${DITHER}${PAINT}`;
 
 export const VERTEX = "attribute vec2 a_position;\nvoid main() { gl_Position = vec4(a_position, 0.0, 1.0); }";
 

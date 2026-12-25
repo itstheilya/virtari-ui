@@ -47,6 +47,7 @@ These paths are relative to the installed skill bundle root. Load the focused sk
 - `virtari-react-dropdown-menu/SKILL.md` — Portaled action menu with primitive keyboard navigation, item selection and direction-aware placement.
 - `virtari-react-editor/SKILL.md` — Lexical rich-text editor with a composable core, optional productivity chrome, source modes and field integration.
 - `virtari-react-empty-state/SKILL.md` — Compose empty or no-results views with a decorative illustration, clear title, description and recovery actions.
+- `virtari-react-error-page/SKILL.md` — Show a full-height, centered page for a crash, a missing page, no access, no connection or maintenance, and catch render errors with the error boundary that shows it.
 - `virtari-react-fieldset/SKILL.md` — Native field grouping and reusable label/control/help/error/counter layout.
 - `virtari-react-file-upload/SKILL.md` — File selection/dropzone composition, previews and application-driven upload progress.
 - `virtari-react-flag/SKILL.md` — Render supported country and region SVG flags through static named imports or lazy code-based selection.
@@ -71,7 +72,7 @@ These paths are relative to the installed skill bundle root. Load the focused sk
 - `virtari-react-segmented-control/SKILL.md` — Single-value segmented radio control sharing the Tabs segmented track and nested-radius styling.
 - `virtari-react-select/SKILL.md` — Single-choice Select and searchable, multiple, asynchronous or virtualized Combobox compositions.
 - `virtari-react-separator/SKILL.md` — Separate adjacent regions with decorative or semantic horizontal and vertical rules and optional horizontal labels.
-- `virtari-react-shaders/SKILL.md` — Draw themed backgrounds and textures on the graphics chip for chosen places: a hero, a card header, an empty state, one marked card. One Shader component, twelve shaders, nine palettes, one shared WebGL context.
+- `virtari-react-shaders/SKILL.md` — Draw themed backgrounds and textures on the graphics chip for chosen places: a hero, a card header, an empty state, one marked card, and shaders that answer touch, drag, scroll or a control. One Shader component, 35 shaders, nine palettes, one shared WebGL context.
 - `virtari-react-sidebar/SKILL.md` — Application sidebar shell with independent header/body/footer regions, logical placement and controlled or internal collapse state.
 - `virtari-react-skeleton/SKILL.md` — Reserve loading geometry using rectangular or circular placeholders sized to the forthcoming content.
 - `virtari-react-slider/SKILL.md` — Primitive-backed numeric slider with automatic thumb rendering and direction support.
@@ -140,10 +141,12 @@ These paths are relative to the installed skill bundle root. Load the focused sk
 - `virtari-native-editor-rich/SKILL.md` — RichEditor and RichText: a rich text editor that is one native text input, built on react-native-enriched-html, with HTML in and out, a themed document, mentions, images, links, colors and a formatting bar. An optional package that needs a development build.
 - `virtari-native-editor-toolbar/SKILL.md` — The formatting bar that editors share: groups of tools above the keyboard or above the document, panels for blocks, colors and choices, a list of suggestions, and a link row.
 - `virtari-native-empty-state/SKILL.md` — What to show when there is nothing: a picture, a reason and a next step.
+- `virtari-native-error-page/SKILL.md` — A full-height, centered screen for a crash, a missing page, no access, no connection or maintenance, and the error boundary that shows it.
 - `virtari-native-fieldset/SKILL.md` — Field wires a label, helper text, error and counter to the control inside it; Fieldset groups fields under a legend.
 - `virtari-native-file-upload/SKILL.md` — File picking with limits, validation messages and a list with thumbnails, progress, retry and remove.
 - `virtari-native-flag/SKILL.md` — Country and region flags at one size and shape. They use the device's own flag emoji, so more than 250 flags add almost nothing to the app.
 - `virtari-native-flow/SKILL.md` — A node canvas that pans and pinches, with nodes a finger can drag, SVG edges, handles, controls, a mini map, a layered layout helper and persistence.
+- `virtari-native-fonts/SKILL.md` — The Virtari typefaces for React Native: Geist, Geist Mono, Vazirmatn for Persian and Readex Pro for Arabic, chosen by language and loaded with expo-font.
 - `virtari-native-form/SKILL.md` — Form scope with next-field and submit behaviour, a keyboard-safe scroller, plus FormField, FormItem, FormLabel, FormControl, FormDescription and FormMessage.
 - `virtari-native-header/SKILL.md` — App bar with rows for actions, titles and filters, a large title that collapses on scroll, and rows that hide or stay.
 - `virtari-native-icons/SKILL.md` — Icon wrapper that takes any Tabler icon and follows the control it sits in.
@@ -158,7 +161,7 @@ These paths are relative to the installed skill bundle root. Load the focused sk
 - `virtari-native-pagination/SKILL.md` — Page controls for a list or table: previous and next, page numbers with a highlight that can be dragged, a range, and rows per page.
 - `virtari-native-phone-input/SKILL.md` — Phone number field with a searchable country sheet, formatting while typing and an E.164 result.
 - `virtari-native-popover/SKILL.md` — Small interactive panel that grows out of its trigger and stays on screen.
-- `virtari-native-primitives/SKILL.md` — Behaviour without a look of its own: Pressable, Overlay, presence, anchoring, Collapse, FieldFrame and the draggable selection.
+- `virtari-native-primitives/SKILL.md` — Behaviour without a look of its own: Pressable, Overlay, presence, anchoring, Collapse and FieldFrame.
 - `virtari-native-progress/SKILL.md` — How much is done, as a bar or a ring, or that work goes on when the amount is unknown.
 - `virtari-native-radio-group/SKILL.md` — One choice out of a few, as radios, cards, pills or a segmented bar with a draggable tile.
 - `virtari-native-scroll-area/SKILL.md` — A scrolling region with edge fades, arrow buttons, an end-reached callback, or a marquee that can be dragged and paused.
@@ -176,7 +179,7 @@ These paths are relative to the installed skill bundle root. Load the focused sk
 - `virtari-native-surface-bordered/SKILL.md` — The bordered surface mode for Virtari Native: surfaces separate by a line.
 - `virtari-native-surface-elevated/SKILL.md` — The elevated surface mode for Virtari Native: surfaces separate by a shadow.
 - `virtari-native-surface-glass/SKILL.md` — The glass surface mode for Virtari Native: surfaces separate by a blurred backdrop, drawn with expo-blur.
-- `virtari-native-surface-liquid-glass/SKILL.md` — The liquid glass surface mode for Virtari Native: the system's Liquid Glass on iOS 26, and the blur of the glass mode elsewhere.
+- `virtari-native-surface-liquid-glass/SKILL.md` — The liquid glass surface mode for Virtari Native: clear glass with a lit rim on cards, bars, overlays and controls. The system's Liquid Glass on iOS 26, a thin blur before it, a lens on Android and a toned backdrop on the web.
 - `virtari-native-switch/SKILL.md` — An on or off setting that takes effect at once, tapped or dragged.
 - `virtari-native-table/SKILL.md` — Table parts for small, hand-written tables, with measured columns, sideways scrolling, pinned columns, density, striping and selected rows.
 - `virtari-native-tabs/SKILL.md` — Tabs with nine looks, an indicator that travels on a spring and can be dragged, a list that scrolls, and panels that swipe.
@@ -190,6 +193,7 @@ These paths are relative to the installed skill bundle root. Load the focused sk
 - `virtari-native-toggle/SKILL.md` — A button that stays pressed, such as Bold or Favorite.
 - `virtari-native-tokens/SKILL.md` — The Virtari theme for React Native: color roles, spacing, sizes, radii, type, shadows, layers and spring laws, resolved from the web tokens.
 - `virtari-native-tooltip/SKILL.md` — Short extra words about a control: hold it, hover it or focus it.
+- `virtari-native-travel/SKILL.md` — The selection that travels: a spring-driven indicator a finger can drag between items, and the drop of clear glass it becomes.
 - `virtari-native-tree-view/SKILL.md` — Nested rows that unfold in place, with optional single or multiple selection.
 - `virtari-native-utils/SKILL.md` — Springs, fades and the small hooks every Virtari Native component is built with.
 - `virtari-native-visually-hidden/SKILL.md` — Text that a screen reader speaks and nobody sees.
@@ -214,7 +218,7 @@ These paths are relative to the installed skill bundle root. Load the focused sk
 - `virtari-foundation-native-theme-colors/SKILL.md` — The provider, the semantic color roles in three schemes, and how to rebrand.
 - `virtari-foundation-native-surfaces-glass/SKILL.md` — The five surface modes, the Surface component, glass on each platform, shadows and layers.
 - `virtari-foundation-native-spacing-size/SKILL.md` — Relationship spacing, the space scale, the touch control ramp, radius roles and width roles.
-- `virtari-foundation-native-type/SKILL.md` — Text and Heading steps, theme.type(), custom fonts and joined scripts.
+- `virtari-foundation-native-type/SKILL.md` — Text and Heading steps, theme.type(), the Virtari typefaces, custom fonts and joined scripts.
 - `virtari-foundation-native-motion/SKILL.md` — The named springs, fades, reduced motion and gestures.
 - `virtari-foundation-native-layout/SKILL.md` — Screens that neither overlap nor clip on any phone, with the keyboard open and text enlarged.
 - `virtari-foundation-native-accessibility/SKILL.md` — Names, roles, states, targets, text scaling and mirrored layout.

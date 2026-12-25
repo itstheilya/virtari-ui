@@ -4,10 +4,10 @@ import { GestureDetector } from "react-native-gesture-handler";
 import Animated, { useAnimatedStyle, useDerivedValue } from "react-native-reanimated";
 import IconChevronDown from "@tabler/icons-react-native/IconChevronDown";
 import IconX from "@tabler/icons-react-native/IconX";
-import { ContentStyleContext, useFieldControl, useReducedMotion, useTheme, type FieldControlProps } from "@virtari-packages/native-core";
+import { ContentStyleContext, ControlGlass, GlassInk, useFieldControl, useGlassTheme, useReducedMotion, type FieldControlProps } from "@virtari-packages/native-core";
 import type { MenuTrack } from "@virtari-packages/native-dropdown-menu";
 import { Icon } from "@virtari-packages/native-icons";
-import { Pressable, SpinnerRing, type PressableProps } from "@virtari-packages/native-primitives";
+import { Pressable, SpinnerRing, useFieldGlass, type PressableProps } from "@virtari-packages/native-primitives";
 import { mergeRefs, springTo, type ViewRef } from "@virtari-packages/native-utils";
 import { SELECT_SIZES, selectFrame, type SelectAppearance, type SelectSize } from "./Select.tokens";
 
@@ -45,9 +45,10 @@ export function TriggerFrame({
   size = "md", appearance = "soft", loading = false, clearable = false, clearLabel = "Clear selection", invalid, required, disabled, readOnly,
   accessibilityLabel, accessibilityLabelledBy, accessibilityHint, open, valueText, filled, onOpen, onClear, track, triggerRef, style, children, ref, onPress, ...props
 }: TriggerFrameProps) {
-  const theme = useTheme();
   const reduced = useReducedMotion();
   const control = useFieldControl({ invalid, required, disabled, readOnly, accessibilityLabel, accessibilityLabelledBy, accessibilityHint });
+  const glass = useFieldGlass(control.disabled) && appearance !== "ghost";
+  const theme = useGlassTheme(glass);
   const metrics = SELECT_SIZES[size];
   const padding = theme.space[metrics.padding];
   const clears = clearable && filled && !control.disabled && !control.readOnly;
@@ -71,6 +72,7 @@ export function TriggerFrame({
       scale="wide"
       ring={false}
       radius={theme.radius.input}
+      under={glass ? <ControlGlass radius={Math.min(theme.radius.input, theme.size[size] / 2)} /> : null}
       onPress={(event) => {
         onPress?.(event);
         if (!control.readOnly && !track?.sliding.current) onOpen();
@@ -81,7 +83,7 @@ export function TriggerFrame({
           paddingStart: padding, paddingEnd: padding, paddingVertical: theme.space[0.5],
         },
         selectFrame(theme, appearance, {
-          focused: state.focusVisible || open, pressed: state.pressed, hovered: state.hovered, disabled: control.disabled, readOnly: control.readOnly, status: control.invalid ? "error" : undefined,
+          focused: state.focusVisible || open, pressed: state.pressed, hovered: state.hovered, disabled: control.disabled, readOnly: control.readOnly, status: control.invalid ? "error" : undefined, glass,
         }),
       ]}
     >
@@ -94,6 +96,7 @@ export function TriggerFrame({
     </Pressable>
   );
   return (
+    <GlassInk on={glass}>
     <View style={style}>
       {track && !control.disabled && !control.readOnly ? <GestureDetector gesture={track.hold} touchAction="manipulation">{field}</GestureDetector> : field}
       {clears ? (
@@ -113,5 +116,6 @@ export function TriggerFrame({
         </Pressable>
       ) : null}
     </View>
+    </GlassInk>
   );
 }

@@ -2,7 +2,7 @@ import { cn } from "../../lib/utils/cn";
 import { useComposedRefs } from "../../lib/utils/useComposedRefs";
 import { useDirection } from "../../lib/utils/useDirection";
 import {
-  SHADER_LIMITS, densityFor, grainTile, paramsOf, strengthOf,
+  SHADER_LIMITS, createInput, densityFor, grainTile, inputUniforms, moveInput, paramsOf, placeInput, pressInput, releaseInput, scrollInput, stepInput, strengthOf,
   type ShaderDefinition, type ShaderPalette, type ShaderStrength,
 } from "../../lib/shaders-core";
 import { useEffect, useRef, type CSSProperties, type HTMLAttributes, type Ref } from "react";
@@ -34,11 +34,17 @@ export interface ShaderProps<P extends string = string> extends HTMLAttributes<H
   seed?: number;
   /** Fine film grain, 0 to 1. Each shader has its own default. */
   grain?: number;
-  /** The numbers of this shader. Pass a function to change them on every frame without a render. */
+  /**
+   * The numbers of this shader. Pass a function to drive them without a render, as from the spring of a control.
+   * It is called on every frame while on screen, and the image follows it also under reduced motion.
+   */
   params?: ShaderParams<P> | (() => ShaderParams<P>);
   /** Melts an edge into the surface behind. */
   fade?: "none" | "top" | "bottom" | "start" | "end" | "edges";
-  /** Follow the pointer, in shaders that support it. */
+  /**
+   * React to the finger, the pointer and scrolling, in shaders that list them in `input`.
+   * On by default for those. Reduced motion turns it off.
+   */
   interactive?: boolean;
   /** Lie behind the other children of a positioned parent, such as a Card, instead of wrapping content. */
   fill?: boolean;
@@ -66,7 +72,7 @@ const PATIENCE = 45;
 /** A themed background or texture, drawn on the graphics chip. Decorative: it has no meaning to announce. */
 export function Shader<P extends string = string>({
   shader, palette = "brand", strength = "soft", motion = "auto", speed = 1, scale = 1, angle = 0, seed = 0, grain, params, fade = "none",
-  interactive = false, fill = false, time, className, children, style, ref, ...rest
+  interactive = true, fill = false, time, className, children, style, ref, ...rest
 }: ShaderProps<P>) {
   const host = useRef<HTMLDivElement>(null), art = useRef<HTMLDivElement>(null), canvas = useRef<HTMLCanvasElement>(null), noise = useRef<HTMLDivElement>(null);
   const composed = useComposedRefs(host, ref);
@@ -95,7 +101,11 @@ export function Shader<P extends string = string>({
     let width = 0, height = 0, visible = false, hovered = false, stale = true, stopTask: (() => void) | null = null;
     let clock = shader.still, before = 0, drawn = 0, late = 0, quality = 1, broken = false;
     let painter: Painter | null = null;
-    const pointer: [number, number, number] = [0.5, 0.5, 0], aim: [number, number, number] = [0.5, 0.5, 0];
+    const kinds = shader.input ?? [], hand = kinds.some((kind) => kind !== "scroll"), scrolls = kinds.includes("scroll");
+    const input = createInput(), rest = createInput();
+    let moving = false, offset: number | null = null;
+    let numbers: ReturnType<typeof paramsOf> | null = null;
+    const reacts = () => kinds.length > 0 && props.current.interactive && !calm.matches && painter!.fast;
 
     const wake = () => { stale = true; broken = false; if (painter && visible && !stopTask) { before = 0; stopTask = addTask(tick); } };
     // Without WebGL there is no painter. The plain gradient stays, and still follows the theme.
@@ -114,12 +124,17 @@ export function Shader<P extends string = string>({
     };
 
     function tick(now: number) {
-      const { speed, strength, scale, angle, seed, params, interactive, time, rtl } = props.current;
+      const { speed, strength, scale, angle, seed, params, time, rtl } = props.current;
       const passed = before ? now - before : 0;
       const playing = moves();
-      const settling = interactive && pointer.some((value, index) => Math.abs(value - aim[index]!) > 0.002);
-      if (!playing && !stale && !settling) { stopTask?.(); stopTask = null; return; }
-      if (!stale && now - drawn < 1000 / SHADER_LIMITS.fps - 4) return;
+      const reacting = reacts(), driven = typeof params === "function";
+      const next = paramsOf(shader, driven ? params() : params);
+      // A control moved its numbers since the last drawn frame.
+      const led = driven && next.some((value, index) => value !== numbers?.[index]);
+      if (!playing && !stale && !driven && !(reacting && moving)) { stopTask?.(); stopTask = null; return; }
+      if (!stale && !playing && !led && !(reacting && moving)) return;
+      const live = (reacting && moving) || (led && painter!.fast);
+      if (!stale && now - drawn < 1000 / (live ? SHADER_LIMITS.liveFps : SHADER_LIMITS.fps) - 4) return;
       // Late frames mean that the device has other work. Give way: smaller first, then still.
       if (playing && passed) {
         late = passed > 58 ? late + 1 : Math.max(0, late - 1);
@@ -127,22 +142,25 @@ export function Shader<P extends string = string>({
       }
       before = drawn = now;
       if (playing) clock += (Math.min(passed, 100) / 1000) * speed;
-      const ease = 1 - Math.exp(-Math.max(passed, 16) / 140);
-      for (const index of [0, 1, 2] as const) pointer[index] += (aim[index] - pointer[index]) * ease;
+      if (reacting) moving = stepInput(input, Math.max(passed, 8) / 1000);
       if (!colors || !width || !height) return;
 
       const wanted = shader.kind === "field" ? Math.max(1, shader.resolution ?? 1) : Math.min(devicePixelRatio || 1, SHADER_LIMITS.density);
       const density = densityFor(width, height, wanted, touch.matches ? SHADER_LIMITS.pixels.phone : SHADER_LIMITS.pixels.desktop) * (quality || 0.6);
       const w = Math.max(1, Math.round(width * density)), h = Math.max(1, Math.round(height * density));
       if (target!.width !== w || target!.height !== h) { target!.width = w; target!.height = h; }
-      const values = typeof params === "function" ? params() : params;
       const result = painter!.paint({
         shader, palette: colors.palette, dark: colors.dark, width, height, density, time: time ?? clock, scale, angle: (angle * Math.PI) / 180, seed, mirror: rtl,
-        strength: strengthOf(strength, colors.palette), pointer: interactive ? pointer : [0.5, 0.5, 0], params: paramsOf(shader, values),
+        strength: strengthOf(strength, colors.palette), pointer: reacting ? input.place : rest.place, inputs: inputUniforms(reacting ? input : rest, kinds), params: next,
       }, context!);
       if (result === "wait") return;
       stale = false;
-      if (result === "done") area.dataset.ready = "";
+      numbers = next;
+      if (result === "done") {
+        area.dataset.ready = "";
+        // Glass in front of it keeps a picture of the page, which is out of date now.
+        target!.dispatchEvent(new Event("vds-picture", { bubbles: true }));
+      }
       // It did not compile. The plain gradient stays, and the loop ends with the next frame.
       else broken = true;
     }
@@ -154,6 +172,7 @@ export function Shader<P extends string = string>({
     });
     const sight = new IntersectionObserver(([entry]) => {
       visible = entry!.isIntersecting;
+      if (scrolls) { offset = null; scroll(); }
       if (visible) wake();
       else { stopTask?.(); stopTask = null; }
     }, { rootMargin: "64px" });
@@ -161,27 +180,45 @@ export function Shader<P extends string = string>({
     const themes = new MutationObserver(recolor);
     for (let element: HTMLElement | null = box; element; element = element.parentElement) themes.observe(element, { attributeFilter: ["data-theme", "data-brand", "data-surface-style"] });
 
-    const move = (event: PointerEvent) => {
-      const rect = area.getBoundingClientRect();
-      const x = (event.clientX - rect.left) / rect.width;
-      aim[0] = props.current.rtl ? 1 - x : x;
-      aim[1] = (event.clientY - rect.top) / rect.height;
-      aim[2] = 1;
-      if (props.current.interactive) wake();
+    const react = () => { if (reacts()) { moving = true; wake(); } };
+    const at = (event: PointerEvent): [number, number] => {
+      const rect = area.getBoundingClientRect(), x = (event.clientX - rect.left) / rect.width;
+      return [props.current.rtl ? 1 - x : x, (event.clientY - rect.top) / rect.height];
+    };
+    const move = (event: PointerEvent) => { moveInput(input, ...at(event)); react(); };
+    const press = (event: PointerEvent) => { pressInput(input, ...at(event)); react(); };
+    // A finger that lifts is gone. A mouse stays over the box. `pointercancel` comes when the browser starts to scroll.
+    const release = (event: PointerEvent) => { releaseInput(input, event.pointerType !== "mouse" || event.type === "pointercancel"); react(); };
+    const scroll = () => {
+      if (!visible) { offset = null; return; }
+      const rect = area.getBoundingClientRect(), place = (innerHeight - rect.top) / (innerHeight + rect.height);
+      if (offset === null) placeInput(input, place);
+      else scrollInput(input, place, offset - rect.top);
+      offset = rect.top;
+      react();
     };
     const enter = (event: PointerEvent) => { if (event.pointerType !== "touch") { hovered = true; wake(); } };
-    const leave = () => { hovered = false; aim[2] = 0; if (props.current.interactive) wake(); };
+    const leave = () => { hovered = false; releaseInput(input, true); react(); };
 
     recolor();
     if (painter) {
       sizes.observe(area);
       sight.observe(area);
-      active.addEventListener("pointermove", move, { passive: true });
+      if (hand) {
+        active.addEventListener("pointermove", move, { passive: true });
+        active.addEventListener("pointerdown", press, { passive: true });
+        active.addEventListener("pointerup", release);
+        active.addEventListener("pointercancel", release);
+      }
+      // Captured, so that the scrolling of any container around the box counts.
+      if (scrolls) document.addEventListener("scroll", scroll, { passive: true, capture: true });
       active.addEventListener("pointerenter", enter);
       active.addEventListener("pointerleave", leave);
       calm.addEventListener("change", wake);
     }
     scheme.addEventListener("change", recolor);
+    // Styles that arrive after the script bring the real colors with them.
+    if (document.readyState !== "complete") window.addEventListener("load", recolor, { once: true });
     redraw.current = (fresh) => (fresh ? recolor() : wake());
     return () => {
       redraw.current = () => {};
@@ -189,7 +226,12 @@ export function Shader<P extends string = string>({
       sizes.disconnect();
       sight.disconnect();
       themes.disconnect();
+      window.removeEventListener("load", recolor);
       active.removeEventListener("pointermove", move);
+      active.removeEventListener("pointerdown", press);
+      active.removeEventListener("pointerup", release);
+      active.removeEventListener("pointercancel", release);
+      document.removeEventListener("scroll", scroll, { capture: true });
       active.removeEventListener("pointerenter", enter);
       active.removeEventListener("pointerleave", leave);
       calm.removeEventListener("change", wake);

@@ -97,7 +97,7 @@ export function Layout(p: LayoutProps) {
           {/* Names the sample for heading navigation: its own titles are h3, and would follow the h1 directly. */}
           <h2 className="site-hidden-heading">{say("Live preview", "پیش‌نمایش زنده")}</h2>
           <Backdrop name="glass" />
-          <div className="docs-stage-body"><Specimen id={p.activePage} /></div>
+          <div className="docs-stage-body" data-vds-liquid={FLOATS.has(p.activePage) ? undefined : "on"}><Specimen id={p.activePage} /></div>
           <div className="docs-stage-bar">
             <SegmentedControl size="sm" value={p.surfaceStyle} onValueChange={value => p.onSurfaceStyleChange(value as SurfaceStyle)} aria-label={say("Surface style for every preview", "سبک سطح همهٔ نمونه‌ها")}>
               {SURFACES.map(surface => <SegmentedControlItem key={surface.id} value={surface.id}>{pick(surface.name)}</SegmentedControlItem>)}

@@ -4,11 +4,11 @@ import Animated, { useAnimatedStyle, useSharedValue } from "react-native-reanima
 import IconAlertCircle from "@tabler/icons-react-native/IconAlertCircle";
 import IconCheck from "@tabler/icons-react-native/IconCheck";
 import IconMinus from "@tabler/icons-react-native/IconMinus";
-import { BaseText, ContentStyleContext, Surface, controlText, readableText, useDirection, useReducedMotion, useTheme, type FontWeight, type TextSize } from "../../lib/core";
+import { BaseText, ContentStyleContext, Surface, controlText, readableText, useControlGlass, useDirection, useReducedMotion, useTheme, type FontWeight, type TextSize } from "../../lib/core";
 import { Icon } from "../icons";
 import { Collapse, Pressable, type PressableProps } from "../../lib/primitives";
-import { fadeTo, springTo, type ViewRef } from "../../lib/utils";
-import { CARD_BORDER, CARD_ICON, CHIP_SIZES, MARK_SIZES, choicePaint, type ChoiceSize } from "./Checkbox.tokens";
+import { fadeTo, springTo, withAlpha, type ViewRef } from "../../lib/utils";
+import { CARD_BORDER, CARD_DYE, CARD_ICON, CHIP_SIZES, MARK_SIZES, choicePaint, type ChoiceSize } from "./Checkbox.tokens";
 
 /*
  * What a checkbox and a radio have in common: the row, the card, the chip and the
@@ -84,6 +84,9 @@ export function ChoiceCard({ label, description, trailing, badge, icon, layout, 
   const theme = useTheme();
   const paint = choicePaint(theme, error);
   const radius = theme.radius.checkboxCard;
+  // On glass a wash would hide what the card bends, so being chosen is a color laid into it.
+  const glass = useControlGlass();
+  const wash = glass ? withAlpha(paint.solid, CARD_DYE) : paint.wash;
   const grid = (layout ?? (icon ? "icon-grid" : "row")) === "icon-grid";
   const chosen = useSelected(selected);
   const line = theme.type("sm").lineHeight;
@@ -96,8 +99,8 @@ export function ChoiceCard({ label, description, trailing, badge, icon, layout, 
         {label ? <View style={styles.shrink}><Tinted color={theme.color.text} size="sm" weight="semibold">{grid ? centered(label) : label}</Tinted></View> : null}
         {trailing && !grid ? <View style={styles.trailing}><Tinted color={theme.color.text} size="sm" weight="semibold">{trailing}</Tinted></View> : null}
       </View>
-      {description ? <Tinted color={theme.color.textMuted} size="xs">{grid ? centered(description) : description}</Tinted> : null}
-      {badge ? <Tinted color={theme.color.primaryText} size="xs" weight="medium">{badge}</Tinted> : null}
+      {description ? <Tinted color={glass ? theme.color.text : theme.color.textMuted} size="xs">{grid ? centered(description) : description}</Tinted> : null}
+      {badge ? <Tinted color={glass ? theme.color.text : theme.color.primaryText} size="xs" weight="medium">{badge}</Tinted> : null}
     </View>
   );
 
@@ -118,7 +121,7 @@ export function ChoiceCard({ label, description, trailing, badge, icon, layout, 
         <>
           <Surface radius={radius} style={StyleSheet.absoluteFill} pointerEvents="none" />
           {error || pressed || hovered ? <View pointerEvents="none" style={[StyleSheet.absoluteFill, { borderRadius: radius, borderWidth: CARD_BORDER, borderColor: error ? paint.solid : theme.color.borderInteractive }]} /> : null}
-          <Animated.View pointerEvents="none" style={[StyleSheet.absoluteFill, { borderRadius: radius, borderWidth: CARD_BORDER, borderColor: paint.solid, backgroundColor: paint.wash }, chosen]} />
+          <Animated.View pointerEvents="none" style={[StyleSheet.absoluteFill, { borderRadius: radius, borderWidth: CARD_BORDER, borderColor: paint.solid, backgroundColor: wash }, chosen]} />
           <View style={grid ? { position: "absolute", top: theme.space[2.5], end: theme.space[2.5] } : { marginTop: Math.max(0, (line - MARK_SIZES[size].box) / 2) }}>{mark(pressed)}</View>
           {children ? <View style={styles.fill}>{children}</View> : (
             <>

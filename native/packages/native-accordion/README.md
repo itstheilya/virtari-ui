@@ -44,6 +44,7 @@ From the example page (`FAQ`):
 - Plain words in a trigger or content are styled for you. Pass elements for anything richer.
 - Closed content is unmounted. Pass forceMount to AccordionContent to keep the state of a form inside.
 - FAQAccordion takes items with id, question and answer. It keeps its own state.
+- In liquid glass bordered and contained are one sheet of glass, and each item of separated and filled is its own. Plain and ghost have none.
 
 ## Limits and mistakes to avoid
 

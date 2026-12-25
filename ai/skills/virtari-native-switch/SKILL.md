@@ -22,6 +22,7 @@ React Native package of Virtari Native (snapshot 0.1.0). It mirrors the web pack
 - A controlled switch may refuse a change: keep checked as it was and the knob glides back.
 - Give it accessibilityLabel, or put it in a Field, which also supplies the hint, disabled, readOnly and invalid. Keep the label the same in both states.
 - Sizes are sm, md and lg. On touch density they are 40x24, 48x28 and 56x32 points, a little larger than on the web, with a finger-sized hit area.
+- With liquidGlass the held knob becomes a drop of clear glass, 1.55 times as tall and wider, that shows the track through it, and settles back into the white knob when let go. A knob crossing by itself is one too. Reduced motion keeps the plain knob.
 
 ## Known limits and mistakes to avoid
 

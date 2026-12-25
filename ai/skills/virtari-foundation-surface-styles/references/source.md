@@ -336,7 +336,7 @@
   /* Compresses whatever is behind glass towards the theme's own lightness, so
      text on it keeps its contrast over any content. */
   :root, [data-theme] { --_vds-liquid-tone: contrast(0.22) brightness(1.7); --_vds-rim-light: 0.9; }
-  [data-theme="dark"], [data-theme="dark-oled"] { --_vds-liquid-tone: contrast(0.35) brightness(0.3); --_vds-rim-light: 0.38; }
+  [data-theme="dark"], [data-theme="dark-oled"] { --_vds-liquid-tone: contrast(0.35) brightness(0.3); --_vds-rim-light: 0.38; --_vds-glass-dye-l: 0.32; }
 
   /* Empty is on, initial is off: an invalid variable takes the fallback. */
   [data-surface-style] { --_vds-on-liquid: initial; }
@@ -451,6 +451,11 @@
   syntax: "*";
   inherits: false;
 }
+/* The same for the tint of clear glass: a color in place of white or black. */
+@property --vds-glass-tint {
+  syntax: "*";
+  inherits: false;
+}
 
 /* ── Shape ────────────────────────────────────────────────────────────────────────────────────
    Liquid glass is round: capsule controls and tracks, 28px cards and dialogs, 24px menus. A
@@ -559,6 +564,14 @@
   box-shadow: var(--vds-glass-cast, 0 0 0 0 transparent) !important;
 }
 [data-vds-glass-ready] > .vds-button-light { display: none; }
+/* A list that fills the glass it lies in has no surface of its own there. */
+[data-vds-glass-ready] .vds-command:not([data-vds-glass-ready]) {
+  border-color: transparent;
+  background: transparent;
+  box-shadow: none;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
 /* Glass that lies inside its host's border (the host scrolls or clips): the border is the line round it. */
 [data-vds-glass-ready][data-vds-glass~="inside"] {
   border-color: rgb(0 0 0 / 0.1) !important;
@@ -611,11 +624,21 @@
   --accordion-icon-color: var(--vds-color-text-muted);
 }
 
-/* A clear button says what it does in the text color: a colored label is not safe over a color behind the glass. */
-.vds-button[data-vds-glass-tone]:not([data-variant="solid"]) {
-  --button-text: var(--vds-color-text);
-  --button-text-hover: var(--vds-color-text);
-  --button-text-active: var(--vds-color-text);
+/* A clear button keeps the hue of its color in its label, at a lightness that reads over whatever
+   is behind the glass: as dark as the text on light glass, as light on dark glass. */
+.vds-button[data-vds-glass-tone="light"]:not([data-variant="solid"]),
+.vds-button-group[data-vds-glass-tone="light"] > .vds-button:not([data-variant="solid"]) {
+  --vds-glass-ink: oklch(from var(--button-color-text) min(l, 0.29) c h);
+}
+.vds-button[data-vds-glass-tone="dark"]:not([data-variant="solid"]),
+.vds-button-group[data-vds-glass-tone="dark"] > .vds-button:not([data-variant="solid"]) {
+  --vds-glass-ink: oklch(from var(--button-color-text) max(l, 0.88) min(c, 0.11) h);
+}
+.vds-button[data-vds-glass-tone]:not([data-variant="solid"]),
+.vds-button-group[data-vds-glass-tone] > .vds-button:not([data-variant="solid"]) {
+  --button-text: var(--vds-glass-ink, var(--vds-color-text));
+  --button-text-hover: var(--button-text);
+  --button-text-active: var(--button-text);
 }
 
 /* ── States ───────────────────────────────────────────────────────────────────────────────────
@@ -633,9 +656,59 @@
 .vds-toggle[data-state="on"][data-vds-glass] {
   --vds-glass-dye: color-mix(in oklch, var(--vds-color-primary-9) 30%, transparent);
 }
+/* A soft button is dyed lightly in its color: the tint of its glass, pale on a light page and deep
+   on a dark one, so the glass keeps the tone of the page and its label the same ink. */
 .vds-button[data-variant="soft"][data-vds-glass] {
-  --vds-glass-dye: color-mix(in oklch, var(--button-bg) 35%, transparent);
+  --vds-glass-tint: oklch(from var(--button-color-solid) var(--_vds-glass-dye-l, 0.88) min(c, 0.13) h);
 }
+/* A solid button is painted in its own color, a little brighter than the fill: glass lets light in. */
+.vds-button[data-variant="solid"][data-vds-glass]:not([data-vds-glass-ready], [data-color="warning"], [data-color="contrast"], [data-color="accent"]) {
+  background-color: oklch(from var(--button-bg) calc(l + 0.03) calc(c * 1.06) h);
+}
+
+/* An attached group is one piece of glass. Its members lie on it with no fill of their own at
+   rest, and the line between two of them is all that is left of their borders. */
+.vds-button-group[data-vds-glass-ready]::after {
+  box-shadow: none;
+}
+.vds-button-group[data-vds-glass-ready] > .vds-button {
+  border-color: transparent;
+  box-shadow: none;
+}
+.vds-button-group[data-vds-glass-ready] > .vds-button:not(:hover, :active, :focus-visible) {
+  background-color: transparent;
+}
+/* The canvas is the group's last child: the last button is still the last member, and keeps its round end. */
+.vds-button-group[data-vds-glass][data-orientation="horizontal"] > .vds-button:nth-last-child(1 of .vds-button) {
+  border-inline-end-width: var(--button-border-width);
+  border-start-end-radius: var(--button-radius);
+  border-end-end-radius: var(--button-radius);
+}
+.vds-button-group[data-vds-glass][data-orientation="vertical"] > .vds-button:nth-last-child(1 of .vds-button) {
+  border-block-end-width: var(--button-border-width);
+  border-end-start-radius: var(--button-radius);
+  border-end-end-radius: var(--button-radius);
+}
+/* A group of solid buttons is painted in the color its members have, as one solid button is. */
+.vds-button-group[data-vds-glass]:has(> .vds-button[data-variant="solid"]):not([data-vds-glass-ready]) {
+  background-color: var(--vds-glass-group-color, var(--vds-color-primary-solid));
+}
+.vds-button-group[data-vds-glass-ready][data-orientation="horizontal"] > .vds-button:not(:first-child) {
+  border-inline-start-color: color-mix(in oklch, currentColor 18%, transparent);
+}
+.vds-button-group[data-vds-glass-ready][data-orientation="vertical"] > .vds-button:not(:first-child) {
+  border-block-start-color: color-mix(in oklch, currentColor 18%, transparent);
+}
+/* A group of soft buttons is dyed as one soft button is, in the color its members have. */
+.vds-button-group[data-vds-glass]:has(> .vds-button[data-variant="soft"]) {
+  --vds-glass-tint: oklch(from var(--vds-glass-group-color, var(--vds-color-primary-solid)) var(--_vds-glass-dye-l, 0.88) min(c, 0.13) h);
+}
+.vds-button-group[data-vds-glass]:has(> .vds-button[data-color="success"]) { --vds-glass-group-color: var(--vds-color-success-solid); }
+.vds-button-group[data-vds-glass]:has(> .vds-button[data-color="warning"]) { --vds-glass-group-color: var(--vds-color-warning-solid); }
+.vds-button-group[data-vds-glass]:has(> .vds-button[data-color="danger"]) { --vds-glass-group-color: var(--vds-color-danger-solid); }
+.vds-button-group[data-vds-glass]:has(> .vds-button[data-color="info"]) { --vds-glass-group-color: var(--vds-color-info-solid); }
+.vds-button-group[data-vds-glass]:has(> .vds-button[data-color="accent"]) { --vds-glass-group-color: var(--vds-color-accent-solid, var(--vds-color-accent-emphasis)); }
+.vds-button-group[data-vds-glass]:has(> .vds-button[data-color="contrast"]) { --vds-glass-group-color: var(--vds-color-bg-inverse); }
 
 /* ── Structure ────────────────────────────────────────────────────────────────────────────────
    The canvas is the last child of its host. Rules that ask for the last child mean the last

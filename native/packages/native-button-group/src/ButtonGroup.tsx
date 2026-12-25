@@ -1,9 +1,9 @@
 import { Children, Fragment, cloneElement, isValidElement, useMemo, useRef, useState, type ReactElement, type ReactNode, type Ref } from "react";
 import { useWindowDimensions, type LayoutChangeEvent, type StyleProp, type ViewProps, type ViewStyle } from "react-native";
-import Animated, { useAnimatedStyle, useSharedValue } from "react-native-reanimated";
-import { BUTTON_SIZES, ButtonGroupContext, type ButtonColor, type ButtonProps, type ButtonSize, type ButtonVariant } from "@virtari-packages/native-button";
-import { readableText, useReducedMotion, useTheme, type Theme } from "@virtari-packages/native-core";
-import { composeHandlers, springTo, type ViewRef } from "@virtari-packages/native-utils";
+import Animated from "react-native-reanimated";
+import { BUTTON_SIZES, ButtonGroupContext, useGroupMotion, type ButtonColor, type ButtonProps, type ButtonSize, type ButtonVariant } from "@virtari-packages/native-button";
+import { ControlGlass, readableText, useControlGlass, useTheme, type Theme } from "@virtari-packages/native-core";
+import { composeHandlers, mergeRefs, type ViewRef } from "@virtari-packages/native-utils";
 import { GROUP_GAPS, GROUP_PRESS_SCALE, LETTER, SEAM, WIDE_SCRIPT_FROM } from "./ButtonGroup.tokens";
 
 export interface ButtonGroupProps extends Omit<ViewProps, "role" | "ref" | "style"> {
@@ -25,13 +25,16 @@ export interface ButtonGroupProps extends Omit<ViewProps, "role" | "ref" | "styl
 /** Actions that belong together. Name it with `accessibilityLabel` when the buttons alone do not say what for. */
 export function ButtonGroup({ color, variant, size, disabled, orientation = "horizontal", attached = false, fullWidth = false, style, children, onLayout, ref, ...props }: ButtonGroupProps) {
   const theme = useTheme();
-  const reduced = useReducedMotion();
-  const context = useMemo(() => ({ color, variant, size, disabled, attached }), [color, variant, size, disabled, attached]);
-  const give = useSharedValue(1);
-  const pressing = useAnimatedStyle(() => ({ transform: [{ scale: give.value }] }));
+  // The bar gives, swells, is pulled and swings back as one body: its buttons hand their presses to it.
+  const host = useRef<ViewRef | null>(null);
+  const hostRef = useMemo(() => mergeRefs(ref, host), [ref]);
+  const motion = useGroupMotion(GROUP_PRESS_SCALE, host);
+  const context = useMemo(() => ({ color, variant, size, disabled, attached, motion }), [color, variant, size, disabled, attached, motion]);
   const screen = useWindowDimensions();
 
   const items = flatten(children);
+  // In liquid glass an attached bar is one piece of glass under its clear buttons, so no corner is rounded at a seam.
+  const glass = useControlGlass() && attached && items.some((child) => ["outline", "soft"].includes(child.props.variant ?? variant ?? "solid"));
   const gap = attached ? 0 : theme.space[GROUP_GAPS[size ?? "md"]];
   const [room, setRoom] = useState(0);
   // Equal shares cannot be measured before they are given, so the labels are judged by their length.
@@ -73,10 +76,6 @@ export function ButtonGroup({ color, variant, size, disabled, orientation = "hor
       } : null),
       // A focused button rises above its neighbour, so its ring is whole.
       style: (state) => [placed, state.focusVisible ? { zIndex: 1 } : null, typeof own === "function" ? own(state) : own],
-      ...(attached ? {
-        onPressIn: composeHandlers(child.props.onPressIn, () => { give.value = springTo(reduced ? 1 : GROUP_PRESS_SCALE, "quick", reduced); }),
-        onPressOut: composeHandlers(child.props.onPressOut, () => { give.value = springTo(1, "press", reduced); }),
-      } : null),
     });
   });
 
@@ -84,9 +83,10 @@ export function ButtonGroup({ color, variant, size, disabled, orientation = "hor
     <ButtonGroupContext.Provider value={context}>
       <Animated.View
         {...props}
-        ref={ref}
+        ref={hostRef}
         role="group"
         onLayout={composeHandlers(onLayout, (event: LayoutChangeEvent) => {
+          motion.measure(event.nativeEvent.layout.width, event.nativeEvent.layout.height);
           setRoom(event.nativeEvent.layout.width);
           judge(event.nativeEvent.layout.width);
         })}
@@ -94,9 +94,10 @@ export function ButtonGroup({ color, variant, size, disabled, orientation = "hor
           { flexDirection: vertical ? "column" : "row", alignSelf: fullWidth ? "stretch" : "flex-start", alignItems: "stretch", maxWidth: "100%" },
           attached ? null : { gap, flexWrap: vertical || fullWidth ? "nowrap" : "wrap" },
           style,
-          attached ? pressing : null,
+          attached ? motion.body : null,
         ]}
       >
+        {glass ? <ControlGlass radius={Math.min(theme.radius.buttonGroup, theme.size[size ?? "md"] / 2)} /> : null}
         {buttons}
       </Animated.View>
     </ButtonGroupContext.Provider>

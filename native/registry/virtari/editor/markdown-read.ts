@@ -1,5 +1,5 @@
 /* Markdown in. */
-import { fromHTML, tagMarks } from "./html";
+import { fromHTML, readUnknownBlock, tagMarks } from "./html";
 import { tokenizeHtml } from "./html-tokens";
 import { normalizeMarks } from "./marks";
 import { createBlock, createBlockId } from "./model";
@@ -118,6 +118,12 @@ export function fromMarkdown(markdown: string, { breaks = false }: MarkdownOptio
       continue;
     }
     if (/^\s*<\/details>\s*$/i.test(line)) { flush(); base = Math.max(0, base - 1); columns = []; continue; }
+    if ((match = /^\s*<!--\s*block:(\{.*\})\s*-->\s*$/.exec(line))) {
+      flush();
+      const block = readUnknownBlock(match[1]!);
+      if (block) blocks.push(block);
+      continue;
+    }
     if ((match = /^\s*<!--\s*embed:([\w-]+)\s+(.*?)\s*-->\s*$/.exec(line))) {
       flush();
       let data: Record<string, unknown> = {};

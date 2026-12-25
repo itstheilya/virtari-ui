@@ -22,6 +22,7 @@ React Native package of Virtari Native (snapshot 0.1.0). It has no web twin; the
 - useControllableState handles value, defaultValue and onChange. onChange runs only when the value differs.
 - useEvent gives a callback a stable identity. mergeRefs and composeHandlers join yours with a component's.
 - Type refs with ViewRef, TextRef, TextInputRef and ScrollViewRef.
+- springBy(value, omega, zeta) springs by a law that is not a token, such as following a finger with a weight that depends on size.
 
 ## Known limits and mistakes to avoid
 

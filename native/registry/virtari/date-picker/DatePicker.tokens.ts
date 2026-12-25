@@ -55,10 +55,13 @@ export function calendarPaint({ color }: Theme, invalid: boolean): CalendarPaint
     : { solid: color.primarySolid, onSolid: color.onPrimary, band: color.primaryBg, today: color.primarySolid, ring: color.ring };
 }
 
+/** A ghost field has no body, so it is not glass either. */
+export const dateFieldGlass = (glass: boolean, appearance: DatePickerAppearance) => glass && appearance !== "ghost";
+
 /** The four field looks of the web, on top of the frame every control shares. */
 export function dateFieldFrame(theme: Theme, appearance: DatePickerAppearance, state: FieldFrameState): ViewStyle {
   const base = fieldFrameStyle(theme, state);
-  if (appearance === "soft") return base;
+  if (appearance === "soft" || (state.glass && !state.disabled)) return base;
   const edge = base.borderBottomColor;
   const marked = state.focused || !!state.status;
   switch (appearance) {

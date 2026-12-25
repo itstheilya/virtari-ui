@@ -50,6 +50,7 @@ One row per package. Read the package skill for exact exports and props.
 | --- | --- | --- |
 | `virtari-native-alert` | `Alert`, `AlertActions`, `AlertClose`, `AlertContent`, `AlertDescription`, `AlertIcon`, `AlertTitle` | Message in the page about something that happened, in four severities. |
 | `virtari-native-empty-state` | `EmptyState`, `EmptyStateActions`, `EmptyStateDescription`, `EmptyStateIcon`, `EmptyStateTitle` | What to show when there is nothing: a picture, a reason and a next step. |
+| `virtari-native-error-page` | `ErrorPage`, `ErrorPageActions`, `ErrorPageDescription`, `ErrorPageDetails`, `ErrorPageMedia`, `ErrorPageTitle`, `ErrorPageFill`, `ErrorPageArt` | A full-height, centered screen for a crash, a missing page, no access, no connection or maintenance, and the error boundary that shows it. |
 | `virtari-native-progress` | `Progress` | How much is done, as a bar or a ring, or that work goes on when the amount is unknown. |
 | `virtari-native-skeleton` | `Skeleton`, `SkeletonSwap` | Placeholder shapes while content loads, and a crossfade to the real content. |
 | `virtari-native-spinner` | `Spinner` | Activity of unknown length in six shapes, five sizes and three speeds. |
@@ -84,15 +85,17 @@ One row per package. Read the package skill for exact exports and props.
 | Skill | Main exports | Use for |
 | --- | --- | --- |
 | `virtari-native-charts-core` | `ChartRow`, `SankeyNodeInput`, `SankeyLinkInput`, `Corners`, `WaterfallStep`, `HeatCell`, `CalendarDay` | Chart types, number formats, springs, mark sizes and path geometry, the same as on the web. |
-| `virtari-native-core` | `Direction`, `Environment`, `ThemeScope`, `ContentStyle`, `BaseText`, `FieldState`, `Surface`, `Portal` | Provider, theme hooks, Surface, text plumbing, field context and the portal every overlay uses. |
-| `virtari-native-primitives` | `Slot`, `Pressable`, `PressScale`, `PressState`, `Presence`, `Overlay`, `Anchor`, `AnchorBox` | Behaviour without a look of its own: Pressable, Overlay, presence, anchoring, Collapse, FieldFrame and the draggable selection. |
-| `virtari-native-shaders-core` | `Lab`, `ShaderParam`, `ShaderDefinition`, `ShaderPalette`, `ShaderStrength`, `ShaderPaletteName` | Shader sources, palettes, grain and cost limits, the same as on the web. |
+| `virtari-native-core` | `Direction`, `Environment`, `ThemeScope`, `ContentStyle`, `BaseText`, `FieldState`, `Surface`, `ControlGlass` | Provider, theme hooks, Surface, text plumbing, field context and the portal every overlay uses. |
+| `virtari-native-fonts` | `VirtariFonts`, `FontFiles` | The Virtari typefaces for React Native: Geist, Geist Mono, Vazirmatn for Persian and Readex Pro for Arabic, chosen by language and loaded with expo-font. |
+| `virtari-native-primitives` | `Slot`, `Pressable`, `PressScale`, `PressState`, `PressMotion`, `PressContent`, `Presence`, `Overlay` | Behaviour without a look of its own: Pressable, Overlay, presence, anchoring, Collapse and FieldFrame. |
+| `virtari-native-shaders-core` | `Lab`, `ShaderParam`, `ShaderDefinition`, `ShaderPalette`, `ShaderStrength`, `ShaderPaletteName`, `ShaderInputState` | Shader sources, palettes, grain and cost limits, the same as on the web. |
 | `virtari-native-sheet` | `Sheet`, `SheetScroll`, `SheetPresentation` | The panel for a choice: a bottom sheet on a phone, a popover at its trigger on a tablet and a centred panel in a low window. |
 | `virtari-native-surface-bordered` | no component | The bordered surface mode for Virtari Native: surfaces separate by a line. |
 | `virtari-native-surface-elevated` | no component | The elevated surface mode for Virtari Native: surfaces separate by a shadow. |
 | `virtari-native-surface-glass` | `BlurMaterial` | The glass surface mode for Virtari Native: surfaces separate by a blurred backdrop, drawn with expo-blur. |
-| `virtari-native-surface-liquid-glass` | `LiquidMaterial` | The liquid glass surface mode for Virtari Native: the system's Liquid Glass on iOS 26, and the blur of the glass mode elsewhere. |
+| `virtari-native-surface-liquid-glass` | `LiquidMaterial`, `LiquidLens` | The liquid glass surface mode for Virtari Native: clear glass with a lit rim on cards, bars, overlays and controls. The system's Liquid Glass on iOS 26, a thin blur before it, a lens on Android and a toned backdrop on the web. |
 | `virtari-native-tokens` | `ColorScheme`, `SurfaceStyle`, `Density`, `Intent`, `ColorName`, `ThemeColors`, `Palettes`, `RadiusName` | The Virtari theme for React Native: color roles, spacing, sizes, radii, type, shadows, layers and spring laws, resolved from the web tokens. |
+| `virtari-native-travel` | `Travel`, `TravelBox`, `GlassDrop`, `TravelDrop`, `DropGrowth` | The selection that travels: a spring-driven indicator a finger can drag between items, and the drop of clear glass it becomes. |
 | `virtari-native-utils` | no component | Springs, fades and the small hooks every Virtari Native component is built with. |
 
 ## foundations
@@ -116,7 +119,7 @@ One row per package. Read the package skill for exact exports and props.
 | Skill | Main exports | Use for |
 | --- | --- | --- |
 | `virtari-native-icons` | `Icon`, `IconProvider`, `IconComponent`, `IconDefaults` | Icon wrapper that takes any Tabler icon and follows the control it sits in. |
-| `virtari-native-shaders` | `Shader`, `CanvasPlan`, `ShaderPaletteInput` | Themed backgrounds and textures drawn on the graphics chip with Skia, with the same shaders, palettes and props as the web pack. |
+| `virtari-native-shaders` | `Shader`, `ShaderTouch`, `ShaderTouchEvent`, `ShaderTouchFeed`, `ShaderTouchHandlers`, `CanvasPlan`, `ShaderPaletteInput` | Themed backgrounds and textures drawn on the graphics chip with Skia, with the same shaders, palettes and props as the web pack. |
 
 ## navigation
 
