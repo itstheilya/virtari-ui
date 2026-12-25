@@ -1,34 +1,7 @@
 // AUTO-GENERATED. DO NOT EDIT. Source: flag-icons/flags/4x3/gd.svg
-import { useId, type FC } from "react";
-import { cn } from "../../../../lib/utils/cn";
-import type { FlagCoreProps } from "../../Flag";
+import { defineScopedFlag } from "../../defineFlag";
 
-const FlagGd: FC<FlagCoreProps> = ({
-  size,
-  rounded = true,
-  title,
-  className,
-  style,
-  ...rest
-}) => {
-  const uid = `${useId().replace(/[^\w-]/g, "")}-`;
-
-  return (
-  <svg
-    xmlns="http://www.w3.org/2000/svg"
-    viewBox="0 0 640 480"
-    className={cn("vds-flag", className)}
-    data-size={typeof size === "string" ? size : undefined}
-    data-rounded={rounded === false ? undefined : rounded === "full" ? "full" : ""}
-    data-code="gd"
-    role={title ? "img" : undefined}
-    aria-hidden={title ? undefined : true}
-    aria-label={title}
-    focusable="false"
-    style={typeof size === "number" ? { inlineSize: size, ...style } : style}
-    {...rest}
-  >
-    {title ? <title>{title}</title> : null}
+const FlagGd = defineScopedFlag("gd", "0 0 640 480", (uid) => <>
     <defs>
     <g id={`${uid}gd-c`}>
       <g id={`${uid}gd-b`}>
@@ -54,8 +27,6 @@ const FlagGd: FC<FlagCoreProps> = ({
   <use xlinkHref={`#${uid}gd-d`} width="100%" height="100%" x="-100" transform="translate(-30.3 414.6)"/>
   <use xlinkHref={`#${uid}gd-c`} width="100%" height="100%" transform="translate(320 448.2)scale(31.2)"/>
   <use xlinkHref={`#${uid}gd-d`} width="100%" height="100%" x="100" transform="translate(30.3 414.6)"/>
-  </svg>
-  );
-};
+</>);
 
 export default FlagGd;

@@ -1,34 +1,7 @@
 // AUTO-GENERATED. DO NOT EDIT. Source: flag-icons/flags/4x3/zw.svg
-import { useId, type FC } from "react";
-import { cn } from "../../../../lib/utils/cn";
-import type { FlagCoreProps } from "../../Flag";
+import { defineScopedFlag } from "../../defineFlag";
 
-const FlagZw: FC<FlagCoreProps> = ({
-  size,
-  rounded = true,
-  title,
-  className,
-  style,
-  ...rest
-}) => {
-  const uid = `${useId().replace(/[^\w-]/g, "")}-`;
-
-  return (
-  <svg
-    xmlns="http://www.w3.org/2000/svg"
-    viewBox="0 0 640 480"
-    className={cn("vds-flag", className)}
-    data-size={typeof size === "string" ? size : undefined}
-    data-rounded={rounded === false ? undefined : rounded === "full" ? "full" : ""}
-    data-code="zw"
-    role={title ? "img" : undefined}
-    aria-hidden={title ? undefined : true}
-    aria-label={title}
-    focusable="false"
-    style={typeof size === "number" ? { inlineSize: size, ...style } : style}
-    {...rest}
-  >
-    {title ? <title>{title}</title> : null}
+const FlagZw = defineScopedFlag("zw", "0 0 640 480", (uid) => <>
     <defs>
     <clipPath id={`${uid}zw-a`}>
       <rect width="546" height="420.1" x="1.9" y=".1" fill="#00f" fillRule="evenodd" ry="0"/>
@@ -48,8 +21,6 @@ const FlagZw: FC<FlagCoreProps> = ({
     <use xlinkHref={`#${uid}zw-b`} width="100%" height="100%" x="-20.1" y="-.6"/>
     <path d="M88 145.3a1.7 1.8 0 0 0-1.6 1.7 1.7 1.8 0 1 0 3.5 0 1.7 1.8 0 0 0-1.9-1.7m.1.6a1.2 1.2 0 0 1 1.2 1.1 1.2 1.1 0 1 1-2.4 0 1.2 1.2 0 0 1 1.2-1.1"/>
   </g>
-  </svg>
-  );
-};
+</>);
 
 export default FlagZw;

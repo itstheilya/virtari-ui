@@ -1,31 +1,7 @@
 // AUTO-GENERATED. DO NOT EDIT. Source: flag-icons/flags/4x3/sh-ac.svg
-import type { FC } from "react";
-import { cn } from "../../../../lib/utils/cn";
-import type { FlagCoreProps } from "../../Flag";
+import { defineFlag } from "../../defineFlag";
 
-const FlagShAc: FC<FlagCoreProps> = ({
-  size,
-  rounded = true,
-  title,
-  className,
-  style,
-  ...rest
-}) => (
-  <svg
-    xmlns="http://www.w3.org/2000/svg"
-    viewBox="0 0 640 480"
-    className={cn("vds-flag", className)}
-    data-size={typeof size === "string" ? size : undefined}
-    data-rounded={rounded === false ? undefined : rounded === "full" ? "full" : ""}
-    data-code="sh-ac"
-    role={title ? "img" : undefined}
-    aria-hidden={title ? undefined : true}
-    aria-label={title}
-    focusable="false"
-    style={typeof size === "number" ? { inlineSize: size, ...style } : style}
-    {...rest}
-  >
-    {title ? <title>{title}</title> : null}
+const FlagShAc = defineFlag("sh-ac", "0 0 640 480", <>
     <path fill="#012169" d="M0 0h640v480H0Z"/>
   <path fill="url(#sh-ac-ac-h)" d="M395.4 250.5s-18.2-20.1-32-22.9c-14-2.7-22.7-.3-26.8 3-4.2 3.5-18 14.4-19.5 22.6l18.1.9s3.8-8 15.8-7.5 13.9 4.8 13.1 5.8c-.7 1-1.1 4.3 3.7 6.6s6.9 7.4 6.9 7.4l8.5-4.4s1.8-2.8 2.6-3.3 3.5-.8 4.2-1.5c.7-.8 3.4-2.6 3.4-2.6z" transform="translate(316.5 145.5)scale(.58162)"/>
   <path fill="#d5ccc0" d="M527.1 277.7s12.3 9.4 13.2 12.7c1 3.3-6.8 8.2-6.8 8.2l.9 1.6 4.2-2c.6 0 1-.8 1.1-1 .1-.3.8-1.1 1.9-1.4s1.2-.2 1.5-.5c.2-.4 1.2-1.3 1.9-1.7q.9-.5.7-.8l1-1.4-.3-.6s-7-8-15.6-12l-3.7-1z"/>
@@ -713,7 +689,6 @@ const FlagShAc: FC<FlagCoreProps> = ({
   <path fill="#c8102e" d="M212 140.5 320 220v20l-135.5-99.5Zm-92 10 3 17.5-96 72H0ZM320 0v1.5l-124.5 94 1-22L295 0ZM0 0l119.5 88h-30L0 21Z"/>
   <path fill="#fff" d="M120.5 0v240h80V0ZM0 80v80h320V80Z"/>
   <path fill="#c8102e" d="M0 96.5v48h320v-48zM136.5 0v240h48V0Z"/>
-  </svg>
-);
+</>);
 
 export default FlagShAc;

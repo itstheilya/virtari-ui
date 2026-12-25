@@ -1,34 +1,7 @@
 // AUTO-GENERATED. DO NOT EDIT. Source: flag-icons/flags/4x3/uz.svg
-import { useId, type FC } from "react";
-import { cn } from "../../../../lib/utils/cn";
-import type { FlagCoreProps } from "../../Flag";
+import { defineScopedFlag } from "../../defineFlag";
 
-const FlagUz: FC<FlagCoreProps> = ({
-  size,
-  rounded = true,
-  title,
-  className,
-  style,
-  ...rest
-}) => {
-  const uid = `${useId().replace(/[^\w-]/g, "")}-`;
-
-  return (
-  <svg
-    xmlns="http://www.w3.org/2000/svg"
-    viewBox="0 0 640 480"
-    className={cn("vds-flag", className)}
-    data-size={typeof size === "string" ? size : undefined}
-    data-rounded={rounded === false ? undefined : rounded === "full" ? "full" : ""}
-    data-code="uz"
-    role={title ? "img" : undefined}
-    aria-hidden={title ? undefined : true}
-    aria-label={title}
-    focusable="false"
-    style={typeof size === "number" ? { inlineSize: size, ...style } : style}
-    {...rest}
-  >
-    {title ? <title>{title}</title> : null}
+const FlagUz = defineScopedFlag("uz", "0 0 640 480", (uid) => <>
     <path fill="#1eb53a" d="M0 320h640v160H0z"/>
   <path fill="#0099b5" d="M0 0h640v160H0z"/>
   <path fill="#ce1126" d="M0 153.6h640v172.8H0z"/>
@@ -57,8 +30,6 @@ const FlagUz: FC<FlagCoreProps> = ({
     <use xlinkHref={`#${uid}uz-d`} width="100%" height="100%" x="-24"/>
     <use xlinkHref={`#${uid}uz-d`} width="100%" height="100%" x="-24" y="-24"/>
   </g>
-  </svg>
-  );
-};
+</>);
 
 export default FlagUz;

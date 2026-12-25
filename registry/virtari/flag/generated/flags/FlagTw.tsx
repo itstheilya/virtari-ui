@@ -1,34 +1,7 @@
 // AUTO-GENERATED. DO NOT EDIT. Source: flag-icons/flags/4x3/tw.svg
-import { useId, type FC } from "react";
-import { cn } from "../../../../lib/utils/cn";
-import type { FlagCoreProps } from "../../Flag";
+import { defineScopedFlag } from "../../defineFlag";
 
-const FlagTw: FC<FlagCoreProps> = ({
-  size,
-  rounded = true,
-  title,
-  className,
-  style,
-  ...rest
-}) => {
-  const uid = `${useId().replace(/[^\w-]/g, "")}-`;
-
-  return (
-  <svg
-    xmlns="http://www.w3.org/2000/svg"
-    viewBox="0 0 640 480"
-    className={cn("vds-flag", className)}
-    data-size={typeof size === "string" ? size : undefined}
-    data-rounded={rounded === false ? undefined : rounded === "full" ? "full" : ""}
-    data-code="tw"
-    role={title ? "img" : undefined}
-    aria-hidden={title ? undefined : true}
-    aria-label={title}
-    focusable="false"
-    style={typeof size === "number" ? { inlineSize: size, ...style } : style}
-    {...rest}
-  >
-    {title ? <title>{title}</title> : null}
+const FlagTw = defineScopedFlag("tw", "0 0 640 480", (uid) => <>
     <clipPath id={`${uid}tw-a`}>
     <path d="M0 0h640v480H0z"/>
   </clipPath>
@@ -61,8 +34,6 @@ const FlagTw: FC<FlagCoreProps> = ({
     <circle cx="180" cy="120" r="51.1" fill="#000095"/>
     <circle cx="180" cy="120" r="45.1" fill="#fff"/>
   </g>
-  </svg>
-  );
-};
+</>);
 
 export default FlagTw;

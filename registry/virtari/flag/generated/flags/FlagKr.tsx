@@ -1,34 +1,7 @@
 // AUTO-GENERATED. DO NOT EDIT. Source: flag-icons/flags/4x3/kr.svg
-import { useId, type FC } from "react";
-import { cn } from "../../../../lib/utils/cn";
-import type { FlagCoreProps } from "../../Flag";
+import { defineScopedFlag } from "../../defineFlag";
 
-const FlagKr: FC<FlagCoreProps> = ({
-  size,
-  rounded = true,
-  title,
-  className,
-  style,
-  ...rest
-}) => {
-  const uid = `${useId().replace(/[^\w-]/g, "")}-`;
-
-  return (
-  <svg
-    xmlns="http://www.w3.org/2000/svg"
-    viewBox="0 0 640 480"
-    className={cn("vds-flag", className)}
-    data-size={typeof size === "string" ? size : undefined}
-    data-rounded={rounded === false ? undefined : rounded === "full" ? "full" : ""}
-    data-code="kr"
-    role={title ? "img" : undefined}
-    aria-hidden={title ? undefined : true}
-    aria-label={title}
-    focusable="false"
-    style={typeof size === "number" ? { inlineSize: size, ...style } : style}
-    {...rest}
-  >
-    {title ? <title>{title}</title> : null}
+const FlagKr = defineScopedFlag("kr", "0 0 640 480", (uid) => <>
     <defs>
     <clipPath id={`${uid}kr-a`}>
       <path fillOpacity=".7" d="M-95.8-.4h682.7v512H-95.8z"/>
@@ -51,8 +24,6 @@ const FlagKr: FC<FlagCoreProps> = ({
       <path stroke="#fff" d="M0-23.5v3M0 17v3.5m0 3v3"/>
     </g>
   </g>
-  </svg>
-  );
-};
+</>);
 
 export default FlagKr;

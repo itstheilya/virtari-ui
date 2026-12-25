@@ -1,31 +1,7 @@
 // AUTO-GENERATED. DO NOT EDIT. Source: flag-icons/flags/4x3/es-ga.svg
-import type { FC } from "react";
-import { cn } from "../../../../lib/utils/cn";
-import type { FlagCoreProps } from "../../Flag";
+import { defineFlag } from "../../defineFlag";
 
-const FlagEsGa: FC<FlagCoreProps> = ({
-  size,
-  rounded = true,
-  title,
-  className,
-  style,
-  ...rest
-}) => (
-  <svg
-    xmlns="http://www.w3.org/2000/svg"
-    viewBox="0 0 640 480"
-    className={cn("vds-flag", className)}
-    data-size={typeof size === "string" ? size : undefined}
-    data-rounded={rounded === false ? undefined : rounded === "full" ? "full" : ""}
-    data-code="es-ga"
-    role={title ? "img" : undefined}
-    aria-hidden={title ? undefined : true}
-    aria-label={title}
-    focusable="false"
-    style={typeof size === "number" ? { inlineSize: size, ...style } : style}
-    {...rest}
-  >
-    {title ? <title>{title}</title> : null}
+const FlagEsGa = defineFlag("es-ga", "0 0 640 480", <>
     <g fontSize="12">
     <path fill="#fff" fillRule="evenodd" d="M0 0h640v480H0z"/>
     <path fill="#09c" d="M640 410.1 91.7-.1H0v68.4L550.4 480H640z"/>
@@ -211,7 +187,6 @@ const FlagEsGa: FC<FlagCoreProps> = ({
     <path fill="red" d="m315.7 177.9-4 2 3.6 2.2 4.3-2z"/>
     <path fill="none" stroke="#000" strokeWidth=".5" d="m296 237.8-3.8 1.9 3.4 2.1 4-2-3.6-2" transform="matrix(1.06667 0 0 1.06758 0 -76)"/>
   </g>
-  </svg>
-);
+</>);
 
 export default FlagEsGa;

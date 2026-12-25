@@ -1,31 +1,7 @@
 // AUTO-GENERATED. DO NOT EDIT. Source: flag-icons/flags/4x3/py.svg
-import type { FC } from "react";
-import { cn } from "../../../../lib/utils/cn";
-import type { FlagCoreProps } from "../../Flag";
+import { defineFlag } from "../../defineFlag";
 
-const FlagPy: FC<FlagCoreProps> = ({
-  size,
-  rounded = true,
-  title,
-  className,
-  style,
-  ...rest
-}) => (
-  <svg
-    xmlns="http://www.w3.org/2000/svg"
-    viewBox="0 0 640 480"
-    className={cn("vds-flag", className)}
-    data-size={typeof size === "string" ? size : undefined}
-    data-rounded={rounded === false ? undefined : rounded === "full" ? "full" : ""}
-    data-code="py"
-    role={title ? "img" : undefined}
-    aria-hidden={title ? undefined : true}
-    aria-label={title}
-    focusable="false"
-    style={typeof size === "number" ? { inlineSize: size, ...style } : style}
-    {...rest}
-  >
-    {title ? <title>{title}</title> : null}
+const FlagPy = defineFlag("py", "0 0 640 480", <>
     <path fill="#0038a8" d="M0 319.7h640V480H0z"/>
   <path fill="#fff" d="M0 160h640v160H0z"/>
   <path fill="#d52b1e" d="M0 0h640v160H0z"/>
@@ -181,7 +157,6 @@ const FlagPy: FC<FlagCoreProps> = ({
     <path d="m314.8 263.4-9.3 2.6h10l1.3-1.5-2-1z"/>
   </g>
   <path fill="#fedf00" stroke="#000" strokeWidth=".4" d="m327.6 249.5-7.6-5.3-7.6 5.3 2.9-8.4-6.7-5.2h8.6l2.8-8.4 2.8 8.4h8.6l-6.7 5.2z"/>
-  </svg>
-);
+</>);
 
 export default FlagPy;

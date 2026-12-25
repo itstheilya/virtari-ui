@@ -1,34 +1,7 @@
 // AUTO-GENERATED. DO NOT EDIT. Source: flag-icons/flags/4x3/cn.svg
-import { useId, type FC } from "react";
-import { cn } from "../../../../lib/utils/cn";
-import type { FlagCoreProps } from "../../Flag";
+import { defineScopedFlag } from "../../defineFlag";
 
-const FlagCn: FC<FlagCoreProps> = ({
-  size,
-  rounded = true,
-  title,
-  className,
-  style,
-  ...rest
-}) => {
-  const uid = `${useId().replace(/[^\w-]/g, "")}-`;
-
-  return (
-  <svg
-    xmlns="http://www.w3.org/2000/svg"
-    viewBox="0 0 640 480"
-    className={cn("vds-flag", className)}
-    data-size={typeof size === "string" ? size : undefined}
-    data-rounded={rounded === false ? undefined : rounded === "full" ? "full" : ""}
-    data-code="cn"
-    role={title ? "img" : undefined}
-    aria-hidden={title ? undefined : true}
-    aria-label={title}
-    focusable="false"
-    style={typeof size === "number" ? { inlineSize: size, ...style } : style}
-    {...rest}
-  >
-    {title ? <title>{title}</title> : null}
+const FlagCn = defineScopedFlag("cn", "0 0 640 480", (uid) => <>
     <defs>
     <path id={`${uid}cn-a`} fill="#ff0" d="M-.6.8 0-1 .6.8-1-.3h2z"/>
   </defs>
@@ -38,8 +11,6 @@ const FlagCn: FC<FlagCoreProps> = ({
   <use xlinkHref={`#${uid}cn-a`} width="30" height="20" transform="matrix(-3.38573 -23.75998 23.75968 -3.38578 288 95.8)"/>
   <use xlinkHref={`#${uid}cn-a`} width="30" height="20" transform="matrix(6.5991 -23.0749 23.0746 6.59919 288 168)"/>
   <use xlinkHref={`#${uid}cn-a`} width="30" height="20" transform="matrix(14.9991 -18.73557 18.73533 14.99929 240 216)"/>
-  </svg>
-  );
-};
+</>);
 
 export default FlagCn;

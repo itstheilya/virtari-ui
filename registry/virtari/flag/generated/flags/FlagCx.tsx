@@ -1,34 +1,7 @@
 // AUTO-GENERATED. DO NOT EDIT. Source: flag-icons/flags/4x3/cx.svg
-import { useId, type FC } from "react";
-import { cn } from "../../../../lib/utils/cn";
-import type { FlagCoreProps } from "../../Flag";
+import { defineScopedFlag } from "../../defineFlag";
 
-const FlagCx: FC<FlagCoreProps> = ({
-  size,
-  rounded = true,
-  title,
-  className,
-  style,
-  ...rest
-}) => {
-  const uid = `${useId().replace(/[^\w-]/g, "")}-`;
-
-  return (
-  <svg
-    xmlns="http://www.w3.org/2000/svg"
-    viewBox="0 0 640 480"
-    className={cn("vds-flag", className)}
-    data-size={typeof size === "string" ? size : undefined}
-    data-rounded={rounded === false ? undefined : rounded === "full" ? "full" : ""}
-    data-code="cx"
-    role={title ? "img" : undefined}
-    aria-hidden={title ? undefined : true}
-    aria-label={title}
-    focusable="false"
-    style={typeof size === "number" ? { inlineSize: size, ...style } : style}
-    {...rest}
-  >
-    {title ? <title>{title}</title> : null}
+const FlagCx = defineScopedFlag("cx", "0 0 640 480", (uid) => <>
     <path fill="#0021ad" d="M0 0h640v480H0z"/>
   <path fill="#1c8a42" d="M0 0h640v480z"/>
   <circle cx="320" cy="240" r="57.8" fill="#ffc639"/>
@@ -42,8 +15,6 @@ const FlagCx: FC<FlagCoreProps> = ({
     <use xlinkHref={`#${uid}cx-a`} width="100%" height="100%" x="-112.1" y="123.2"/>
     <use xlinkHref={`#${uid}cx-a`} width="100%" height="100%" x="108.4" y="85"/>
   </g>
-  </svg>
-  );
-};
+</>);
 
 export default FlagCx;

@@ -148,39 +148,11 @@ async function main() {
     const viewBox = viewBoxMatch ? viewBoxMatch[1] : "0 0 640 480";
 
     const out = `// AUTO-GENERATED. DO NOT EDIT. Source: ${sourceLabel}
-import ${scoped ? "{ useId, type FC }" : "type { FC }"} from "react";
-import { cn } from "@virtari-packages/utils";
-import type { FlagCoreProps } from "../../Flag";
+import { ${scoped ? "defineScopedFlag" : "defineFlag"} } from "../../defineFlag";
 
-const ${componentName}: FC<FlagCoreProps> = ({
-  size,
-  rounded = true,
-  title,
-  className,
-  style,
-  ...rest
-}) => ${scoped ? `{
-  const uid = \`\${useId().replace(/[^\\w-]/g, "")}-\`;
-
-  return (` : "("}
-  <svg
-    xmlns="http://www.w3.org/2000/svg"
-    viewBox="${viewBox}"
-    className={cn("vds-flag", className)}
-    data-size={typeof size === "string" ? size : undefined}
-    data-rounded={rounded === false ? undefined : rounded === "full" ? "full" : ""}
-    data-code="${code}"
-    role={title ? "img" : undefined}
-    aria-hidden={title ? undefined : true}
-    aria-label={title}
-    focusable="false"
-    style={typeof size === "number" ? { inlineSize: size, ...style } : style}
-    {...rest}
-  >
-    {title ? <title>{title}</title> : null}
+const ${componentName} = ${scoped ? "defineScopedFlag" : "defineFlag"}("${code}", "${viewBox}", ${scoped ? "(uid) => " : ""}<>
     ${body}
-  </svg>
-${scoped ? "  );\n};" : ");"}
+</>);
 
 export default ${componentName};
 `;
