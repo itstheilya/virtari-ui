@@ -230,7 +230,7 @@
     {
       "id": "cli",
       "name": "virtari",
-      "version": "0.1.9",
+      "version": "0.2.0",
       "platform": "web",
       "category": "tooling",
       "description": "Source-first CLI that installs editable Virtari React and CSS files with transitive dependencies, conflict protection, diffing, and health checks.",
@@ -188975,7 +188975,7 @@
       "sourceId": "apps/docs/src/pages/SourceInstallationPage.tsx",
       "startLine": 77,
       "endLine": 81,
-      "code": "<Section title={text(\"Use the shadcn CLI\", \"استفاده با CLI خود shadcn\")}>\n      <p className=\"docs-prose\">{text(\"The public registry also follows shadcn's GitHub registry protocol. Pinning the release tag keeps installation reproducible.\", \"رجیستری عمومی با پروتکل GitHub رجیستری shadcn هم سازگار است. پین‌کردن تگ انتشار، نصب را قابل‌بازتولید نگه می‌دارد.\")}</p>\n      <CodeBlock renderer=\"static\" language=\"shell\" code=\"pnpm dlx shadcn@latest add itstheilya/virtari-ui/button#cli-v0.1.9\" />\n      <Button asChild variant=\"soft\" rightSection={<IconArrowRight className=\"docs-directional-icon\" size={16}/>}><a href={href(\"button\")}>{text(\"Open component documentation\", \"مشاهدهٔ مستندات کامپوننت‌ها\")}</a></Button>\n    </Section>",
+      "code": "<Section title={text(\"Use the shadcn CLI\", \"استفاده با CLI خود shadcn\")}>\n      <p className=\"docs-prose\">{text(\"The public registry also follows shadcn's GitHub registry protocol. Pinning the release tag keeps installation reproducible.\", \"رجیستری عمومی با پروتکل GitHub رجیستری shadcn هم سازگار است. پین‌کردن تگ انتشار، نصب را قابل‌بازتولید نگه می‌دارد.\")}</p>\n      <CodeBlock renderer=\"static\" language=\"shell\" code=\"pnpm dlx shadcn@latest add itstheilya/virtari-ui/button#cli-v0.2.0\" />\n      <Button asChild variant=\"soft\" rightSection={<IconArrowRight className=\"docs-directional-icon\" size={16}/>}><a href={href(\"button\")}>{text(\"Open component documentation\", \"مشاهدهٔ مستندات کامپوننت‌ها\")}</a></Button>\n    </Section>",
       "imports": [
         "import { Badge } from \"@virtari-packages/react-badge\";",
         "import { Button } from \"@virtari-packages/react-button\";",
@@ -199658,7 +199658,7 @@
     },
     {
       "id": "apps/docs/src/pages/SourceInstallationPage.tsx",
-      "sha256": "34fabb072411ae123df415ce12044fde9a57a20665b0b7fa7b602906dcb8fe44",
+      "sha256": "f3c3ad5ea86417c7f2503c296f075cfd0999ee0ccd401d365236cd8cc39dcd92",
       "bytes": 10190,
       "kind": "tsx"
     },
@@ -203774,7 +203774,7 @@
     },
     {
       "id": "packages/cli/package.json",
-      "sha256": "de6df579cb11c431b5956f1e7ab4f7c79a014e83ce65dd736737f13396e6c6d5",
+      "sha256": "4d3d4656a99eccaf827687ce6076573bfa107c5da0bf4715dcbc7e50ea5430ce",
       "bytes": 973,
       "kind": "json"
     },
@@ -210416,7 +210416,7 @@
     },
     {
       "id": "registry.json",
-      "sha256": "93dd859db8eaa4bcd987a9ca495094c9a5b85d24c3c4844323ba2afc4b5f284c",
+      "sha256": "89ed01c0110c5534bea7f39ab29a334c96e8024d3ec039456662b3988e8acc15",
       "bytes": 299481,
       "kind": "json"
     },
@@ -269371,7 +269371,7 @@
       "kind": "package",
       "packageId": "cli",
       "path": "ai/skills/virtari-cli/SKILL.md",
-      "body": "# virtari\n\nUse the existing package and its composition API. Verify the installed version against this snapshot (0.1.9); do not invent exports, class names, CSS variables, or Tailwind utilities.\n\n**In a project that has `virtari.json`, import this from the local target, for example `<target>/components/<item>`.** Every `@virtari-packages/*` import path below applies only to package-consumer mode, and `virtari check` rejects it in a source-owned project. For props, the component's `.tsx` file in the target is short and authoritative.\n\n## Workflow\n\n1. Read [API and entry points](references/api.md) for exact public names, CSS imports and source types. Before recreating this behavior, inspect `virtari.json` and the configured local target. If `virtari list` shows a matching registry item but it is absent locally, install that exact item with `virtari add <item>` and import the installed source.\n2. Apply the package guidance below; use [examples](references/examples.md) for existing compositions. Examples may require their page helpers and docs scaffolding.\n3. Read [design rules](references/design.md) before changing shape, spacing, surfaces, or interaction. Consume existing `--vds-*` semantic variables and exact `vds-u-*` utilities.\n4. For complete repository context, use MCP `get_record` with collection `packages`, id `cli`, then `read_source` for the returned source IDs. Without MCP, use the source paths in the checked-out repository.\n5. Check keyboard, focus, accessible naming, disabled/error states, RTL and theme behavior applicable to the change. Preserve native form behavior and consumer event handlers.\n\n## Integration rules\n\n- Run virtari init once, import the installed styles/index.css at the application root, then add only the component items the application needs.\n- Import installed components from the local target in virtari.json. Source-owned projects must not add @virtari-packages/* runtime imports.\n- Use virtari diff and --dry-run before updating customized files. Pass --overwrite only after reviewing local changes.\n- The root registry.json is compatible with shadcn GitHub registries; package source remains authoritative and pnpm registry:build regenerates transformed files.\n\n## Known limits and mistakes to avoid\n\n- Third-party React and behavior dependencies remain normal package dependencies; source ownership removes the Virtari black box, not the React runtime.\n- Do not edit generated registry files. Change packages/*/src, rebuild the registry, and commit both source and generated output.\n- Preserve the MIT notice when distributing substantial portions of Virtari source.\n\nRelated package IDs: `core`, `tokens`, `utils`, `primitives`. Discover their focused skills from the catalog; do not load all packages at once."
+      "body": "# virtari\n\nUse the existing package and its composition API. Verify the installed version against this snapshot (0.2.0); do not invent exports, class names, CSS variables, or Tailwind utilities.\n\n**In a project that has `virtari.json`, import this from the local target, for example `<target>/components/<item>`.** Every `@virtari-packages/*` import path below applies only to package-consumer mode, and `virtari check` rejects it in a source-owned project. For props, the component's `.tsx` file in the target is short and authoritative.\n\n## Workflow\n\n1. Read [API and entry points](references/api.md) for exact public names, CSS imports and source types. Before recreating this behavior, inspect `virtari.json` and the configured local target. If `virtari list` shows a matching registry item but it is absent locally, install that exact item with `virtari add <item>` and import the installed source.\n2. Apply the package guidance below; use [examples](references/examples.md) for existing compositions. Examples may require their page helpers and docs scaffolding.\n3. Read [design rules](references/design.md) before changing shape, spacing, surfaces, or interaction. Consume existing `--vds-*` semantic variables and exact `vds-u-*` utilities.\n4. For complete repository context, use MCP `get_record` with collection `packages`, id `cli`, then `read_source` for the returned source IDs. Without MCP, use the source paths in the checked-out repository.\n5. Check keyboard, focus, accessible naming, disabled/error states, RTL and theme behavior applicable to the change. Preserve native form behavior and consumer event handlers.\n\n## Integration rules\n\n- Run virtari init once, import the installed styles/index.css at the application root, then add only the component items the application needs.\n- Import installed components from the local target in virtari.json. Source-owned projects must not add @virtari-packages/* runtime imports.\n- Use virtari diff and --dry-run before updating customized files. Pass --overwrite only after reviewing local changes.\n- The root registry.json is compatible with shadcn GitHub registries; package source remains authoritative and pnpm registry:build regenerates transformed files.\n\n## Known limits and mistakes to avoid\n\n- Third-party React and behavior dependencies remain normal package dependencies; source ownership removes the Virtari black box, not the React runtime.\n- Do not edit generated registry files. Change packages/*/src, rebuild the registry, and commit both source and generated output.\n- Preserve the MIT notice when distributing substantial portions of Virtari source.\n\nRelated package IDs: `core`, `tokens`, `utils`, `primitives`. Discover their focused skills from the catalog; do not load all packages at once."
     },
     {
       "id": "virtari-color-engine",

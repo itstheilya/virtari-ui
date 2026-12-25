@@ -65,7 +65,7 @@ an explicit `--overwrite` update. See the [source registry contract](./docs/sour
 The registry can also be consumed with the official shadcn CLI:
 
 ```bash
-pnpm dlx shadcn@latest add itstheilya/virtari-ui/button#cli-v0.1.9
+pnpm dlx shadcn@latest add itstheilya/virtari-ui/button#cli-v0.2.0
 ```
 
 ## Legacy package installation

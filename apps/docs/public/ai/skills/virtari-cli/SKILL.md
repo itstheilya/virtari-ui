@@ -5,7 +5,7 @@ description: "Use when building, reviewing, or troubleshooting virtari. Source-f
 
 # virtari
 
-Use the existing package and its composition API. Verify the installed version against this snapshot (0.1.9); do not invent exports, class names, CSS variables, or Tailwind utilities.
+Use the existing package and its composition API. Verify the installed version against this snapshot (0.2.0); do not invent exports, class names, CSS variables, or Tailwind utilities.
 
 **In a project that has `virtari.json`, import this from the local target, for example `<target>/components/<item>`.** Every `@virtari-packages/*` import path below applies only to package-consumer mode, and `virtari check` rejects it in a source-owned project. For props, the component's `.tsx` file in the target is short and authoritative.
 
