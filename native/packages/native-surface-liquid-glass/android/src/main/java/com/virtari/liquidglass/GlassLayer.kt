@@ -77,6 +77,7 @@ class GlassLayer(private val host: View) {
   private var frost = -1f
   private var lift = 1f
   private var finish = LIVE
+  private var zoom = LENS_ZOOM
 
   // Held glass keeps a picture while things move. The lens stays on `node`, so a glass in front that took this one
   // into its own picture keeps finding it: only what `node` shows changes, and `before` fades out over it.
@@ -142,6 +143,8 @@ class GlassLayer(private val host: View) {
    * own opacity, a soft shine and a lit rim, which never look at what lies behind them.
    */
   fun setFinish(value: String?) = set { finish = when (value) { "light" -> LIGHT; "held" -> HELD; else -> LIVE } }
+  /** A lens only: how large it shows what lies under it. Below 1 it draws it in, with the page around it, and its rim looks back at it. */
+  fun setZoom(value: Float) = set { zoom = value }
   /** A lens only: 0 draws nothing, 1 is the whole drop. Applied at once, for it is animated. */
   fun setLift(value: Float) {
     if (value == lift) return
@@ -579,7 +582,8 @@ class GlassLayer(private val host: View) {
       shader.setFloatUniform("uField", min(max(tl, bezel), least), min(max(tr, bezel), least), min(max(br, bezel), least), min(max(bl, bezel), least))
       return
     }
-    val band = deep * 0.35f
+    val shrinks = piece == LENS && zoom < 1f
+    val band = if (shrinks) KNOB_BAND * h else deep * 0.35f
     shader.setFloatUniform("uBand", band)
     shader.setFloatUniform("uField", min(max(tl, band), least), min(max(tr, band), least), min(max(br, band), least), min(max(bl, band), least))
     if (piece == CONTROL) {
@@ -588,9 +592,9 @@ class GlassLayer(private val host: View) {
       return
     }
     // The lens grows from nothing: its bend, its magnification, its light and its shadow all come with the lift.
-    shader.setFloatUniform("uRefract", (6f + 31f * pc) * 0.9f * unit * min(pc * 8f, 1f))
+    shader.setFloatUniform("uRefract", if (shrinks) KNOB_BEND * h * pc else (6f + 31f * pc) * 0.9f * unit * min(pc * 8f, 1f))
     shader.setFloatUniform("uSplit", 0.12f * 0.35f * pc)
-    shader.setFloatUniform("uLens", 0.12f * pc, 0.58f * least, min(0.55f * h, LENS_SIDE * density))
+    shader.setFloatUniform("uLens", (zoom - 1f) * pc, 0.58f * least, min(0.55f * h, LENS_SIDE * density))
     shader.setFloatUniform("uShadow", 0.12f * (0.55f + 0.45f * pc) * pc, 30.6f * (0.6f + 0.4f * pc) * unit, 19.8f * (0.5f + 0.5f * pc) * unit)
   }
 
@@ -621,6 +625,10 @@ class GlassLayer(private val host: View) {
     const val RIM_LIGHT = 0.9f
     const val RIM_DARK = 0.38f
     const val LENS_SIDE = 24f
+    const val LENS_ZOOM = 1.12f
+    /** A lens that draws in what it lies on: how wide its rim is and how far that looks, in heights of the lens. */
+    const val KNOB_BAND = 0.12f
+    const val KNOB_BEND = 0.62f
     const val UNIT_TALLEST = 64f
     const val BEZEL_WIDEST = 36f
     // GLOW in the kit's engine.

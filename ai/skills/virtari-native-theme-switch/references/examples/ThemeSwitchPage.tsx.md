@@ -14,6 +14,7 @@ import { Demo, DemoRow } from "../Demo";
 
 const LOOKS: { look: ThemeSwitchLook; name: string; effect: ThemeTransitionEffect }[] = [
   { look: "sky", name: "Sky", effect: "water" },
+  { look: "liquid", name: "Liquid", effect: "wave" },
   { look: "dial", name: "Dial", effect: "blinds" },
   { look: "pill", name: "Pill", effect: "circle" },
   { look: "morph", name: "Morph", effect: "ripple" },

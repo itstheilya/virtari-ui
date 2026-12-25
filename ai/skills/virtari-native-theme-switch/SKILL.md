@@ -1,6 +1,6 @@
 ---
 name: virtari-native-theme-switch
-description: "Use when building, reviewing, or troubleshooting @virtari-packages/native-theme-switch in a React Native or Expo app. Eight animated switches between the light and the dark theme, with the same drawings as on the web."
+description: "Use when building, reviewing, or troubleshooting @virtari-packages/native-theme-switch in a React Native or Expo app. Nine animated switches between the light and the dark theme, with the same drawings as on the web."
 ---
 
 # @virtari-packages/native-theme-switch
@@ -18,7 +18,7 @@ React Native package of Virtari Native (snapshot 0.1.0). It mirrors the web pack
 ## Integration rules
 
 - Control it with checked and onCheckedChange, and pass the result to the theme prop of VirtariProvider. checked means dark.
-- Pick a look. sky, pill and dial are tracks. morph, eclipse, horizon, bulb and coin are square icon buttons for a header.
+- Pick a look. sky, pill, dial and liquid are tracks. liquid is a plain track with the word Light or Dark and a glass bubble over it; translate the words with words={{ light, dark }}. morph, eclipse, horizon, bulb and coin are square icon buttons for a header.
 - For a wave or another screen transition, install native-theme-transition and pass its function: const transition = useThemeTransition({ effect: "wave" }); <ThemeSwitch transition={transition} checked={dark} onCheckedChange={setDark} />. Without it the theme changes in one step, and Skia is not needed.
 - accessibilityLabel defaults to "Dark mode". Translate it, and keep it the same in both states.
 - Save the choice yourself, for example with AsyncStorage, and offer the system setting next to it with a SegmentedControl.

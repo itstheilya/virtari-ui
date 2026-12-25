@@ -33,10 +33,10 @@ export function Switch({
   const field = useFieldControl({ accessibilityLabel, accessibilityLabelledBy, accessibilityHint, invalid, readOnly, required, disabled });
   const [checked, setChecked] = useControllableState({ value: given, defaultValue: defaultChecked, onChange: onCheckedChange });
   const geometry = switchGeometry(theme, size);
-  const { width, height, knob } = geometry;
+  const { width, height, knob, wide } = geometry;
   // In a mode with a lens the held knob is a drop of clear glass, and so is one on its way across.
   const lensed = useGlassLens() !== null && !reduced;
-  const travel = width - knob - SWITCH_GAP * 2;
+  const travel = width - wide - SWITCH_GAP * 2;
   const paint = switchPaint(theme);
 
   /** 0 is off and 1 is on, whichever way the page reads. */
@@ -128,14 +128,14 @@ export function Switch({
     const shown = Math.max(-limit, Math.min(1 + limit, place.value));
     const at = { translateX: SWITCH_GAP + (sign === 1 ? shown : 1 - shown) * travel };
     // The lens grows by its own amounts, so the box that carries it only moves.
-    return { transform: lensed ? [at] : [at, { scaleX: 1 + held.value * HELD.x }, { scaleY: 1 + held.value * HELD.y }] };
+    return { transform: lensed ? [at] : [at, { scale: 1 + held.value * HELD }] };
   });
   /** The lifted shadow comes as the knob is held. Under a lens it is the white knob that goes, and comes back as it is let go. */
   const lifted = useAnimatedStyle(() => {
     const up = Math.min(1, Math.max(0, held.value));
     return { opacity: lensed ? 1 - up : up };
   });
-  const round: ViewStyle = { width: knob, height: knob, borderRadius: knob / 2 };
+  const round: ViewStyle = { width: wide, height: knob, borderRadius: knob / 2 };
 
   return (
     <GestureDetector gesture={gesture} touchAction="pan-y">
@@ -168,7 +168,7 @@ export function Switch({
           {lensed ? (
             <Animated.View style={[styles.knob, round, { top: SWITCH_GAP }, moving]}>
               <Animated.View style={[StyleSheet.absoluteFill, round, { backgroundColor: paint.knob, boxShadow: paint.rest }, lifted]} />
-              <GlassDrop lift={held} radius={knob / 2} width={knob} height={knob} growth={switchLens(geometry)} />
+              <GlassDrop lift={held} radius={knob / 2} width={wide} height={knob} growth={switchLens(geometry)} zoom={LENS.zoom} />
             </Animated.View>
           ) : (
             <Animated.View style={[styles.knob, round, { top: SWITCH_GAP, backgroundColor: paint.knob, boxShadow: paint.rest }, moving]}>

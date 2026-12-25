@@ -347,6 +347,8 @@ export interface GlassLensProps {
   lift: { value: number };
   dark: boolean;
   radius: number;
+  /** How large it shows what lies under it, where the lens is ours to draw. Default 1.12. Below 1 it draws it in. */
+  zoom?: number;
   /** Fills the shape it is given, which moves and stretches. */
   style: StyleProp<ViewStyle>;
 }

@@ -78,7 +78,7 @@ One row per package. Read the package skill for exact exports and props.
 | `virtari-native-switch` | `Switch` | An on or off setting that takes effect at once, tapped or dragged. |
 | `virtari-native-tag-input` | `TagInput`, `TagInputLabels`, `TagRejection` | Text field that turns words into removable tags, with paste, validation and spoken feedback. |
 | `virtari-native-textarea` | `Textarea`, `TextareaField` | Multi-line text field that grows with its text between minRows and maxRows. |
-| `virtari-native-theme-switch` | `ThemeSwitch`, `ThemeSwitchLook` | Eight animated switches between the light and the dark theme, with the same drawings as on the web. |
+| `virtari-native-theme-switch` | `ThemeSwitch`, `ThemeSwitchLook`, `ThemeSwitchWords` | Nine animated switches between the light and the dark theme, with the same drawings as on the web. |
 
 ## foundation
 

@@ -39,6 +39,8 @@ export interface GlassDropProps {
   /** Share the drop lengthens by with its own speed, as a slider's thumb does. */
   stretch?: SharedValue<number>;
   vertical?: boolean;
+  /** How large the glass shows what lies under it. Below 1 a whole track fits into it, with the page around. */
+  zoom?: number;
 }
 
 /**
@@ -50,7 +52,7 @@ export function GlassDrop(props: GlassDropProps) {
   return Lens ? <KnobDrop {...props} Lens={Lens} /> : null;
 }
 
-function KnobDrop({ Lens, lift, radius, width, height, growth, stretch, vertical = false }: GlassDropProps & { Lens: GlassLens }) {
+function KnobDrop({ Lens, lift, radius, width, height, growth, stretch, vertical = false, zoom }: GlassDropProps & { Lens: GlassLens }) {
   const { isDark } = useTheme();
   const wide = width * (1 + growth.x) + (growth.points ?? 0), tall = height * (1 + growth.y) + (growth.points ?? 0);
   // Laid out at its lifted size, so the glass is drawn at full size when it is clear. The lens shows nothing at rest
@@ -69,7 +71,7 @@ function KnobDrop({ Lens, lift, radius, width, height, growth, stretch, vertical
   const lifted = Math.min(radius * (tall / height), wide / 2, tall / 2);
   return (
     <Animated.View {...hidden} style={[styles.absolute, { left: (width - wide) / 2, top: (height - tall) / 2, width: wide, height: tall }, box]}>
-      <Lens lift={lift} dark={isDark} radius={lifted} style={[StyleSheet.absoluteFill, { borderRadius: lifted }]} />
+      <Lens lift={lift} dark={isDark} radius={lifted} zoom={zoom} style={[StyleSheet.absoluteFill, { borderRadius: lifted }]} />
     </Animated.View>
   );
 }

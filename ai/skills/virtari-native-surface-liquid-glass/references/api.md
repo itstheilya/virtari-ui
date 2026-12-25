@@ -62,6 +62,8 @@ export interface AndroidGlassProps {
   pressed?: boolean;
   /** Lens only: 0 draws nothing, 1 is the full drop. A Reanimated shared value. */
   lift?: { value: number };
+  /** Lens only: how large it shows what lies under it. Default 1.12. Below 1 it draws it in, with the page around it. */
+  zoom?: number;
   /** Reduced motion: no light under a press. */
   still?: boolean;
   /**

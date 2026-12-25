@@ -4,7 +4,7 @@ import { useDirection, useReducedMotion, useTheme } from "@virtari-packages/nati
 import { Pressable, type PressableProps } from "@virtari-packages/native-primitives";
 import { mergeRefs, useControllableState, type ViewRef } from "@virtari-packages/native-utils";
 import { LOOKS, SceneContext, type Scene } from "./looks";
-import { TRACKS, switchBox, type ThemeSwitchLook, type ThemeSwitchSize } from "./ThemeSwitch.tokens";
+import { TRACKS, switchBox, type ThemeSwitchLook, type ThemeSwitchSize, type ThemeSwitchWords } from "./ThemeSwitch.tokens";
 
 export interface ThemeSwitchProps extends Omit<PressableProps, "children" | "scale" | "light" | "radius" | "ring" | "asChild" | "style"> {
   /** Dark is on. */
@@ -12,17 +12,19 @@ export interface ThemeSwitchProps extends Omit<PressableProps, "children" | "sca
   defaultChecked?: boolean;
   /** Set the theme here. */
   onCheckedChange?: (dark: boolean) => void;
-  /** `sky`, `pill` and `dial` are tracks. The others are icon buttons. Default `morph`. */
+  /** `sky`, `pill`, `dial` and `liquid` are tracks. The others are icon buttons. Default `morph`. */
   look?: ThemeSwitchLook;
+  /** The words on the track of the `liquid` look. Default `Light` and `Dark`. */
+  words?: Partial<ThemeSwitchWords>;
   size?: ThemeSwitchSize;
   /** What `useThemeTransition` of `native-theme-transition` returns. The change then runs inside it, from this switch. */
   transition?: (update: () => void, options: { origin: RefObject<ViewRef | null> }) => unknown;
   style?: StyleProp<ViewStyle>;
 }
 
-/** Turns the dark theme on and off, with the same eight drawings as on the web. */
+/** Turns the dark theme on and off, with the same nine drawings as on the web. */
 export function ThemeSwitch({
-  checked: given, defaultChecked = false, onCheckedChange, look = "morph", size = "md", transition, disabled,
+  checked: given, defaultChecked = false, onCheckedChange, look = "morph", words, size = "md", transition, disabled,
   accessibilityLabel = "Dark mode", onPress, style, ref, ...props
 }: ThemeSwitchProps) {
   const theme = useTheme();
@@ -68,9 +70,9 @@ export function ThemeSwitch({
       {/* Drawn left to right. In a right-to-left page a track is turned over, so dark is where the line ends. */}
       <View
         pointerEvents="none"
-        style={[art, { direction: "ltr" }, track ? { borderRadius: radius, overflow: "hidden" } : null, rtl && (look === "sky" || look === "pill") ? { transform: [{ scaleX: -1 }] } : null]}
+        style={[art, { direction: "ltr" }, track && look !== "liquid" ? { borderRadius: radius, overflow: "hidden" } : null, rtl && (look === "sky" || look === "pill" || look === "liquid") ? { transform: [{ scaleX: -1 }] } : null]}
       >
-        <SceneContext.Provider value={scene}><Art /></SceneContext.Provider>
+        <SceneContext.Provider value={scene}><Art words={{ light: words?.light ?? "Light", dark: words?.dark ?? "Dark" }} /></SceneContext.Provider>
       </View>
     </Pressable>
   );

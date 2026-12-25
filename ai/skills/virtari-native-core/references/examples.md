@@ -253,9 +253,9 @@ All documentation sections importing this package (some demonstrate another pack
 - `native-textarea/3` — Sizes; source `native/apps/example/src/pages/TextareaPage.tsx` lines 22–28.
 - `native-textarea/4` — States; source `native/apps/example/src/pages/TextareaPage.tsx` lines 29–35.
 - `native-textarea/5` — TextareaField; source `native/apps/example/src/pages/TextareaPage.tsx` lines 36–47.
-- `native-theme-switch/1` — Looks; source `native/apps/example/src/pages/ThemeSwitchPage.tsx` lines 27–36.
-- `native-theme-switch/2` — Sizes; source `native/apps/example/src/pages/ThemeSwitchPage.tsx` lines 37–41.
-- `native-theme-switch/3` — Disabled; source `native/apps/example/src/pages/ThemeSwitchPage.tsx` lines 42–44.
+- `native-theme-switch/1` — Looks; source `native/apps/example/src/pages/ThemeSwitchPage.tsx` lines 28–37.
+- `native-theme-switch/2` — Sizes; source `native/apps/example/src/pages/ThemeSwitchPage.tsx` lines 38–42.
+- `native-theme-switch/3` — Disabled; source `native/apps/example/src/pages/ThemeSwitchPage.tsx` lines 43–45.
 - `native-tooltip/1` — Toolbar; source `native/apps/example/src/pages/TooltipPage.tsx` lines 33–42.
 - `native-tooltip/2` — Sides; source `native/apps/example/src/pages/TooltipPage.tsx` lines 43–45.
 - `native-tooltip/3` — Sizes; source `native/apps/example/src/pages/TooltipPage.tsx` lines 46–48.

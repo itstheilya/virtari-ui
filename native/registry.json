@@ -4881,7 +4881,7 @@
       "name": "theme-switch",
       "type": "registry:ui",
       "title": "Theme Switch",
-      "description": "Eight animated switches between the light and the dark theme, with the same drawings as on the web.",
+      "description": "Nine animated switches between the light and the dark theme, with the same drawings as on the web.",
       "registryDependencies": [
         "@virtari-native/virtari-core",
         "@virtari-native/virtari-license",
@@ -4895,6 +4895,11 @@
       "docs": "Import from \"./src/virtari/components/theme-switch\". The source is yours to edit.",
       "author": "Virtari",
       "files": [
+        {
+          "path": "registry/virtari/theme-switch/Liquid.tsx",
+          "type": "registry:file",
+          "target": "~/src/virtari/components/theme-switch/Liquid.tsx"
+        },
         {
           "path": "registry/virtari/theme-switch/ThemeSwitch.tokens.ts",
           "type": "registry:file",
