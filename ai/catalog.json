@@ -12676,7 +12676,7 @@
 {"id":"apps/docs/src/styles/scale.css","sha256":"2e6fbb368363eedbaf4ffe3523dcb674e6425410c853c124956a5b5898fd9989","bytes":1676,"kind":"css"},
 {"id":"apps/docs/src/styles/shaders-page.css","sha256":"6d1192ee4175ceb7f2a4ed250091b948f2e72adb956eb3c3cce30e4a5943da9f","bytes":4825,"kind":"css"},
 {"id":"apps/docs/src/styles/shell.css","sha256":"8e8679777155d3b092b8c146440aa3c1803016fa4d02f47f45aab62eb275fd61","bytes":12941,"kind":"css"},
-{"id":"apps/docs/src/styles/site.css","sha256":"260b136aab9ccbc389d1a7d672d830b39f9500afd0a0820b9bd880e0c59c17f7","bytes":35980,"kind":"css"},
+{"id":"apps/docs/src/styles/site.css","sha256":"64b3dd1193a3d62dc6a0614504f5412466f50d37e78f8bfaeb58532369ea11a0","bytes":36015,"kind":"css"},
 {"id":"apps/docs/src/styles/stage.css","sha256":"32c957ffc57c89550ee008380b0bfbce435e39547e22734b75105f140958a227","bytes":9329,"kind":"css"},
 {"id":"docs/ai-standards.md","sha256":"6d869a6ce8c46b4b6795f6c5fd8512d2213db3e553c589f3d850f1a544a85039","bytes":8181,"kind":"md"},
 {"id":"docs/brand-assets.md","sha256":"ff8d1166697d98bed83ae9a50ec08b9bc6609043e8c39f306a0134d4082708b9","bytes":1417,"kind":"md"},

@@ -204,7 +204,7 @@
 .sp-bar { display: flex; align-items: center; gap: 4px; inline-size: 100%; max-inline-size: 520px; padding: 10px 12px 10px 20px; border-radius: var(--vds-radius-button); background: var(--vds-navigation-bg); border: 1px solid var(--vds-navigation-border, transparent); box-shadow: var(--vds-navigation-shadow, none); backdrop-filter: var(--vds-navigation-backdrop); }
 .sp-bar strong { margin-inline-end: 12px; }
 /* Three short steps fit a phone without the room a step usually keeps for its text. */
-.sp-wide .vds-stepper { --stepper-horizontal-item-min: 0px; }
+.sp-wide .vds-stepper { --stepper-horizontal-item-min: 0px; grid-auto-columns: minmax(0, 1fr); }
 .sp-phone { inline-size: 380px; max-inline-size: 100%; }
 .sp-side { display: grid; gap: 10px; inline-size: 220px; padding: 14px 8px 8px; border-radius: var(--vds-radius-card); background: var(--vds-navigation-bg); border: 1px solid var(--vds-navigation-border, transparent); box-shadow: var(--vds-navigation-shadow, none); backdrop-filter: var(--vds-navigation-backdrop); text-align: start; }
 .sp-side > :first-child { padding-inline: 12px; }
