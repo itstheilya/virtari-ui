@@ -1,4 +1,6 @@
-import { cn, prefersReducedMotion, useDirection } from "../../lib/utils";
+import { cn } from "../../lib/utils/cn";
+import { prefersReducedMotion } from "../../lib/utils/spring";
+import { useDirection } from "../../lib/utils/useDirection";
 import { useEffect, useRef, useState, type FocusEvent, type Ref, type ReactNode, type ComponentPropsWithoutRef } from "react";
 import {
   Button,
@@ -350,6 +352,18 @@ export function Carousel({
 
   const autoplays = Boolean(autoplay) && speed !== 0;
 
+  /* A direction change rebuilds this Swiper and the paired thumbs carousel in
+     one commit. The thumbs instance it was given is destroyed by then, and
+     Swiper throws on it, so it is held back until the new one arrives. */
+  const [settledDirection, setSettledDirection] = useState(direction);
+  useEffect(() => setSettledDirection(direction), [direction]);
+  const thumbsSwiper = thumbs?.swiper;
+  /* A destroyed instance keeps nothing but its `destroyed` flag. */
+  const staleThumbs =
+    typeof thumbsSwiper === "object" && thumbsSwiper !== null &&
+    ("destroyed" in thumbsSwiper ? Boolean(thumbsSwiper.destroyed) : "slideTo" in thumbsSwiper && settledDirection !== direction);
+  const liveThumbs = staleThumbs ? { ...thumbs, swiper: null } : thumbs;
+
   const modules = resolveModules({
     navigation,
     pagination,
@@ -434,7 +448,7 @@ export function Carousel({
           freeMode={freeMode as SwiperProps["freeMode"]}
           zoom={zoom as SwiperProps["zoom"]}
           parallax={parallax}
-          thumbs={thumbs}
+          thumbs={liveThumbs}
           grid={grid}
           virtual={virtual as SwiperProps["virtual"]}
           effect={effect === "slide" ? undefined : effect}

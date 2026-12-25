@@ -1,34 +1,7 @@
 // AUTO-GENERATED. DO NOT EDIT. Source: flag-icons/flags/4x3/gt.svg
-import { useId, type FC } from "react";
-import { cn } from "../../../../lib/utils";
-import type { FlagCoreProps } from "../../Flag";
+import { defineScopedFlag } from "../../defineFlag";
 
-const FlagGt: FC<FlagCoreProps> = ({
-  size,
-  rounded = true,
-  title,
-  className,
-  style,
-  ...rest
-}) => {
-  const uid = `${useId().replace(/[^\w-]/g, "")}-`;
-
-  return (
-  <svg
-    xmlns="http://www.w3.org/2000/svg"
-    viewBox="0 0 640 480"
-    className={cn("vds-flag", className)}
-    data-size={typeof size === "string" ? size : undefined}
-    data-rounded={rounded === false ? undefined : rounded === "full" ? "full" : ""}
-    data-code="gt"
-    role={title ? "img" : undefined}
-    aria-hidden={title ? undefined : true}
-    aria-label={title}
-    focusable="false"
-    style={typeof size === "number" ? { inlineSize: size, ...style } : style}
-    {...rest}
-  >
-    {title ? <title>{title}</title> : null}
+const FlagGt = /* @__PURE__ */ defineScopedFlag("gt", "0 0 640 480", (uid) => <>
     <defs>
     <radialGradient xlinkHref={`#${uid}gt-a`} id={`${uid}gt-d`} cx="447.4" cy="308.3" r="16.5" gradientUnits="userSpaceOnUse"/>
     <radialGradient id={`${uid}gt-a`}>
@@ -231,8 +204,6 @@ const FlagGt: FC<FlagCoreProps> = ({
       <path fill="#67923d" d="M445 370.3c-.7-3.7-10.5-3.4-20.4 4.8a70 70 0 0 1 20.4-4.8zm69.9 4.4c1.4-4.4 12.8-3.3 23.4 7.5a84 84 0 0 0-23.4-7.5z"/>
     </g>
   </g>
-  </svg>
-  );
-};
+</>);
 
 export default FlagGt;

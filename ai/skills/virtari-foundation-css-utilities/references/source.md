@@ -433,10 +433,15 @@ if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.me
     "*.css"
   ],
   "exports": {
-    ".": "./dist/utilities.css"
+    ".": "./dist/utilities.css",
+    "./purge": "./purge.mjs"
+  },
+  "bin": {
+    "virtari-utilities-purge": "./purge.mjs"
   },
   "files": [
     "dist",
+    "purge.mjs",
     "README.md",
     "LICENSE"
   ],

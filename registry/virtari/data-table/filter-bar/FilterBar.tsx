@@ -8,7 +8,7 @@ import {
   ChipRemove,
 } from "../../chip";
 import type { ChipVariant } from "../../chip";
-import { cn } from "../../../lib/utils";
+import { cn } from "../../../lib/utils/cn";
 import { IconPlus } from "../../icons";
 import { stickyAttr } from "../utils/sticky";
 import type { DataTableStickyMode } from "../utils/sticky";

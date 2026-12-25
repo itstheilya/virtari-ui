@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import type { InputHTMLAttributes, ReactNode } from "react";
 import { Input } from "../../input";
 import type { InputSize } from "../../input";
-import { cn } from "../../../lib/utils";
+import { cn } from "../../../lib/utils/cn";
 import { IconSearch, IconX } from "../../icons";
 
 import { useDataTableContext } from "../DataTableContext";

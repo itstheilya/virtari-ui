@@ -114,7 +114,7 @@ describe("Markdown", () => {
   });
   test("reads common Markdown it does not write", () => {
     expect(bare(fromMarkdown("#### Deep\nplain *em* __strong__\nwrapped line\n\n* star\n\n***\n"))).toEqual([
-      { type: "h3", text: "Deep" },
+      { type: "h4", text: "Deep" },
       { type: "paragraph", text: "plain em strong wrapped line", marks: [{ type: "italic", start: 6, end: 8 }, { type: "bold", start: 9, end: 15 }] },
       { type: "bullet", text: "star" },
       { type: "divider", text: "" },

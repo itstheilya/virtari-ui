@@ -1,6 +1,5 @@
 # Generated knowledge remains versioned and reviewable; authoring/source is primary.
 ai/catalog.json linguist-generated=true
-ai/sources.json linguist-generated=true
 ai/generated-files.json linguist-generated=true
 ai/dependencies/** linguist-generated=true
 ai/skills/** linguist-generated=true

@@ -1,3 +1,4 @@
+import "./Editor.css";
 export { EditorComposer } from "./EditorComposer";
 export { EditorSurface } from "./EditorSurface";
 export { useEditorContext } from "./context";

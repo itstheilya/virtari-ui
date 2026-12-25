@@ -1,0 +1,48 @@
+{
+  "name": "@virtari-packages/surface-bordered",
+  "version": "0.1.0",
+  "description": "The bordered surface mode for Virtari: separate surfaces by a line. Install only the modes an application uses.",
+  "license": "MIT",
+  "author": "Virtari",
+  "homepage": "https://github.com/itstheilya/virtari-ui/tree/main/packages/surface-bordered#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/itstheilya/virtari-ui.git",
+    "directory": "packages/surface-bordered"
+  },
+  "bugs": {
+    "url": "https://github.com/itstheilya/virtari-ui/issues"
+  },
+  "keywords": [
+    "virtari",
+    "design-system",
+    "react",
+    "ui",
+    "components",
+    "surface-mode",
+    "packages/surface-bordered"
+  ],
+  "type": "module",
+  "exports": {
+    ".": "./dist/index.css"
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "publishConfig": {
+    "access": "restricted",
+    "registry": "https://npm.pkg.github.com"
+  },
+  "scripts": {
+    "build": "postcss src/index.css -o dist/index.css",
+    "clean": "rm -rf dist"
+  },
+  "sideEffects": [
+    "*.css"
+  ],
+  "dependencies": {
+    "@virtari-packages/tokens": "workspace:*"
+  }
+}

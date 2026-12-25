@@ -47,7 +47,8 @@ export function WaterfallChart({
           <Connectors steps={steps} />
           <Bar
             {...BAR_MOTION}
-            dataKey={(row: WaterfallStep) => [row.start, row.end]}
+            /* Recharts fits the axis to [low, high] pairs, so a falling step is given lowest first. */
+            dataKey={(row: WaterfallStep) => [Math.min(row.start, row.end), Math.max(row.start, row.end)]}
             maxBarSize={56}
             shape={(bar: BarShapeProps) => {
               const step = bar.payload as WaterfallStep;

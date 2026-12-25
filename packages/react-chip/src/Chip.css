@@ -33,6 +33,8 @@
     white-space: nowrap;
     user-select: none;
     vertical-align: middle;
+    /* A long label shortens with an ellipsis instead of leaving its container. */
+    max-inline-size: 100%;
 
     transition:
       background-color var(--chip-transition-duration) var(--chip-transition-easing),
@@ -143,6 +145,13 @@
     min-block-size: 1lh;
     min-inline-size: 0;
     overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  /* The label is a flex box, where an ellipsis cannot form, so the text box
+     inside draws it. Clipping only the inline axis keeps the trimmed glyphs whole. */
+  .vds-chip-label > .vds-control-text {
+    overflow-x: clip;
     text-overflow: ellipsis;
   }
 

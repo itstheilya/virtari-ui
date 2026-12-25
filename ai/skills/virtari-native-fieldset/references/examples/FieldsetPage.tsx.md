@@ -7,7 +7,7 @@ import { useState } from "react";
 import { View } from "react-native";
 import { Button } from "@virtari-packages/native-button";
 import { useTheme } from "@virtari-packages/native-core";
-import { Field, Fieldset, FieldsetDescription, FieldsetLegend } from "@virtari-packages/native-fieldset";
+import { Field, FieldGrid, FieldSpan, Fieldset, FieldsetDescription, FieldsetLegend } from "@virtari-packages/native-fieldset";
 import { Input } from "@virtari-packages/native-input";
 import { Textarea } from "@virtari-packages/native-textarea";
 import { Demo, DemoRow } from "../Demo";
@@ -45,6 +45,12 @@ export function FieldsetPage() {
           </Field>
         </View>
       </Demo>
+      <Demo title="Label beside the field" description="labelPlacement auto goes by the field's own width, so it also holds in a narrow column of a wide screen.">
+        <View style={{ gap: theme.spacing.slotGap }}>
+          <Field label="Company" description="Shown on invoices." labelPlacement="auto"><Input autoComplete="organization" textContentType="organizationName" /></Field>
+          <Field label="Notes" labelPlacement="auto"><Textarea minRows={2} /></Field>
+        </View>
+      </Demo>
       <Demo title="States">
         <View style={{ gap: theme.spacing.slotGap }}>
           <Field label="Disabled" description="Nothing here can be changed." disabled>
@@ -62,11 +68,11 @@ export function FieldsetPage() {
         <Fieldset disabled={locked}>
           <FieldsetLegend required>Shipping address</FieldsetLegend>
           <FieldsetDescription>Where should we send the order?</FieldsetDescription>
-          <Field label="Street"><Input autoComplete="street-address" /></Field>
-          <View style={{ flexDirection: "row", gap: theme.spacing.stackGap }}>
-            <Field label="City" style={{ flex: 2 }}><Input /></Field>
-            <Field label="Postcode" style={{ flex: 1 }}><Input autoComplete="postal-code" /></Field>
-          </View>
+          <FieldGrid>
+            <FieldSpan><Field label="Street"><Input autoComplete="street-address" textContentType="fullStreetAddress" /></Field></FieldSpan>
+            <Field label="City"><Input autoComplete="address-line2" textContentType="addressCity" /></Field>
+            <Field label="Postcode"><Input autoComplete="postal-code" textContentType="postalCode" /></Field>
+          </FieldGrid>
         </Fieldset>
         <DemoRow>
           <Button variant="soft" onPress={() => setLocked(!locked)}>{locked ? "Enable" : "Disable"} fieldset</Button>

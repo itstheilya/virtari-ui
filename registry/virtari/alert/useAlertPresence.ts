@@ -1,4 +1,4 @@
-import { prefersReducedMotion } from "../../lib/utils";
+import { prefersReducedMotion } from "../../lib/utils/spring";
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
 
 const useIsomorphicLayoutEffect = typeof window === "undefined" ? useEffect : useLayoutEffect;

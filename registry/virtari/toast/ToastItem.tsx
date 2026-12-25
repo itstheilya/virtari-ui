@@ -11,14 +11,8 @@ import {
   type PointerEvent as ReactPointerEvent,
 } from "react";
 import * as ToastPrimitive from "../../lib/primitives/toast";
-import {
-  animateFrames,
-  cn,
-  prefersReducedMotion,
-  rubberBand,
-  SPRINGS,
-  stepSpring,
-} from "../../lib/utils";
+import { animateFrames, prefersReducedMotion, rubberBand, SPRINGS, stepSpring } from "../../lib/utils/spring";
+import { cn } from "../../lib/utils/cn";
 import { CloseIcon, TOAST_ICON_MAP } from "./icons";
 import { toastStore } from "./store";
 import type {

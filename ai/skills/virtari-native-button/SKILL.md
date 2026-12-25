@@ -22,6 +22,8 @@ React Native package of Virtari Native (snapshot 0.1.0). It mirrors the web pack
 - An icon-only button needs accessibilityLabel. It warns in development without one.
 - loading blocks presses, keeps the button's width and is announced as busy. Pass loadingText in the app's language.
 - A button stretches in a column like any React Native view. Use alignSelf or a Cluster to let it hug its label, and fullWidth to make it fill a row.
+- fullWidth has no maximum, on purpose: the design rules size things by their container, not by the device. On a tablet put the screen's content in a Container or a column of limited width, and the button is as wide as the form above it.
+- The label wraps and the button grows taller with enlarged text; it has a minimum height, never a fixed one.
 
 ## Known limits and mistakes to avoid
 
@@ -29,3 +31,11 @@ React Native package of Virtari Native (snapshot 0.1.0). It mirrors the web pack
 - Do not add your own press opacity or scale. The button already springs under the finger.
 
 Related package IDs: `native-button-group`, `native-icons`, `native-copy-button`. Discover their focused skills from the catalog; do not load all packages at once.
+
+## Always
+
+- Every color, space, size, radius, type size, shadow and spring comes from the theme (`useTheme()`). Never write a literal value.
+- Every pressable is the Virtari `Pressable`, with a role, a name and a state.
+- Lay out with `start` and `end`, never `left` and `right`. Nothing may overlap or clip in right-to-left, with large text, or in a glass surface mode.
+- Search the installed source before building: a component that exists is installed with `virtari add <item>`, not rebuilt.
+- Done means typecheck, tests and the native rule check pass. The full rules and conventions are kept once, in the `virtari-react-native` skill, which is installed next to this one; [design contracts](references/design.md) links to them.

@@ -9,7 +9,7 @@ import {
   type MouseEvent,
 } from "react";
 import * as ToastPrimitive from "../../lib/primitives/toast";
-import { cn } from "../../lib/utils";
+import { cn } from "../../lib/utils/cn";
 import { toastStore } from "./store";
 import { ToastItem, type ToastLayout } from "./ToastItem";
 import type { ToastData, ToasterProps, ToastPosition } from "./types";
@@ -238,6 +238,9 @@ export function Toaster({
         className={cn("vds-toaster", `vds-toaster--${position}`, className)}
         data-position={position}
         data-expanded={isExpanded || undefined}
+        // A modal dialog hides everything outside it from assistive technology
+        // except live regions, so this keeps toasts readable above a dialog.
+        aria-live="off"
         dir={dir}
         hotkey={effectiveHotkey as unknown as string[]}
         onMouseEnter={handleMouseEnter}

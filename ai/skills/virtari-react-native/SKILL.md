@@ -18,18 +18,17 @@ Virtari Native is the same design system as the web packages, built for React Na
 
 ```tsx
 import { VirtariProvider } from "@virtari-packages/native-core";
-import { expoGlass } from "@virtari-packages/native-glass";
 
 export function App() {
   return (
-    <VirtariProvider theme="system" surfaceStyle="tonal" radius="soft" glass={expoGlass}>
+    <VirtariProvider theme="system" radius="soft">
       <Screens />
     </VirtariProvider>
   );
 }
 ```
 
-`VirtariProvider` supplies the theme, gestures, safe areas and the place overlays are drawn, and follows the device's dark mode, direction, reduced motion, reduced transparency and contrast settings. Put exactly one at the root. Its props: `theme` (`system`, `light`, `dark`, `dark-oled`), `surfaceStyle` (the five modes), `radius` (`soft`, `sharp`, `round`, `pill`), `density` (`touch`, `compact`), `dir`, `motion`, `colors` (brand overrides by role name), `fonts`, and `glass`. Without `glass`, the glass modes draw solid surfaces. `ThemeScope` re-themes one region.
+`VirtariProvider` supplies the theme, gestures, safe areas and the place overlays are drawn, and follows the device's dark mode, direction, reduced motion, reduced transparency and contrast settings. Put exactly one at the root. Its props: `theme` (`system`, `light`, `dark`, `dark-oled`), `surfaceStyle` (a mode object, tonal when left out), `radius` (`soft`, `sharp`, `round`, `pill`), `density` (`touch`, `compact`), `dir`, `motion`, `colors` (brand overrides by role name), and `fonts`. `ThemeScope` re-themes one region.
 
 ## Every value comes from the theme
 
@@ -61,7 +60,7 @@ const useStyles = createStyles((t) => ({
 | hover | the pressed state; `onHoverIn` exists only with a pointer |
 | `asChild` | `asChild`, through `Slot` or `Pressable` |
 
-The foundation packages: `native-core` (provider, `useTheme`, `createStyles`, `Surface`, `useDirection`, `useReducedMotion`, `Portal`, field context), `native-tokens` (the theme), `native-utils` (`springTo`, `fadeTo`, `useControllableState`, ref types), `native-primitives` (`Pressable`, `Slot`, `Overlay`, `usePresence`, `useAnchor`, `Collapse`, `FieldFrame`), `native-icons` (`<Icon icon={IconCheck} />`), `native-text` (`Text`, `Heading`), `native-glass` (what draws glass).
+The foundation packages: `native-core` (provider, `useTheme`, `createStyles`, `Surface`, `useDirection`, `useReducedMotion`, `Portal`, field context), `native-tokens` (the theme), `native-utils` (`springTo`, `fadeTo`, `useControllableState`, ref types), `native-primitives` (`Pressable`, `Slot`, `Overlay`, `usePresence`, `useAnchor`, `Collapse`, `FieldFrame`), `native-icons` (`<Icon icon={IconCheck} />`), `native-text` (`Text`, `Heading`), and one package per surface mode other than tonal: `native-surface-bordered`, `native-surface-elevated`, `native-surface-glass`, `native-surface-liquid-glass`.
 
 ## Rules
 
@@ -82,7 +81,7 @@ The foundation packages: `native-core` (provider, `useTheme`, `createStyles`, `S
 | VDN021 | `position: "absolute"`, `StyleSheet.absoluteFill` | layout primitives and overlay components | node src/virtari/ai/virtari-native-check.mjs |
 | VDN022 | negative margins, negative insets, a fixed `translateX` or `translateY` | change the parent's gap or padding role | node src/virtari/ai/virtari-native-check.mjs |
 | VDN025 | `surfaceStyle` on a `ThemeScope` around a single card, field or control | set the mode once, on the app or a large region | node src/virtari/ai/virtari-native-check.mjs |
-| VDN026 | importing `expo-blur`, `expo-glass-effect` or another blur package; `backdropFilter` | `Surface` and `glass={expoGlass}` | node src/virtari/ai/virtari-native-check.mjs |
+| VDN026 | importing `expo-blur`, `expo-glass-effect` or another blur package; `backdropFilter` | `Surface`, and a glass mode on the provider: `surfaceStyle={glass}` | node src/virtari/ai/virtari-native-check.mjs |
 | VDN030 | `Text`, `TextInput`, `Pressable`, `Touchable*`, `Switch`, `Modal`, `Button`, `Alert`, `ActivityIndicator` or `SafeAreaView` from react-native; control roles and press handlers on a `View` or a `Text` | the Virtari component | node src/virtari/ai/virtari-native-check.mjs |
 | VDN031 | importing `@virtari-packages/*` in a project that has `virtari.json` | import from the local target | node src/virtari/ai/virtari-native-check.mjs |
 | VDN032 | a field with no `Field` around it and no `accessibilityLabel`; an icon-only or empty button with no `accessibilityLabel` | a `Field` with a label, or `accessibilityLabel` | node src/virtari/ai/virtari-native-check.mjs |
@@ -107,7 +106,15 @@ Until every rule above has an automatic check, these hold without exception:
 
 ## The five surface modes
 
-Set `surfaceStyle` once on the provider. Components and `Surface` draw the mode; application code uses the same roles in every mode.
+Tonal is built in. Every other mode is installed on its own, with `npx virtari add surface-<mode>` (or `npx virtari init --surface <mode>`), and exports one object: `bordered`, `elevated`, `glass` or `liquidGlass`. Install only the mode the app ships.
+
+```tsx
+import { liquidGlass } from "./virtari/surfaces/liquid-glass"; // or @virtari-packages/native-surface-liquid-glass
+
+<VirtariProvider surfaceStyle={liquidGlass}>
+```
+
+Set `surfaceStyle` once on the provider, never as a string. A glass mode brings its own material. Components and `Surface` draw the mode; application code uses the same roles in every mode and never imports a mode inside a component.
 
 | Mode | Separates by | Use for | Never |
 | --- | --- | --- | --- |
@@ -137,7 +144,7 @@ Set `surfaceStyle` once on the provider. Components and `Surface` draw the mode;
 - `virtari-native-alert-dialog`: Confirmation that has to be answered, with action and cancel buttons in the right colors.
 - `virtari-native-avatar`: Round picture of a person with initials as a fallback and stable identity colors.
 - `virtari-native-badge`: Short status, count, dot or removable tag with separate intent and appearance.
-- `virtari-native-bottom-nav`: The bar of three to five destinations at the bottom of a phone screen, with a mark that slides and can be dragged, badges, an action button and glass.
+- `virtari-native-bottom-nav`: The bar of three to five destinations at the bottom of a phone screen, which becomes a side rail on tablets and a low bar on a phone held sideways, with a mark that slides and can be dragged, badges, an action button and glass.
 - `virtari-native-breadcrumb`: Trail of links to the levels above the current screen, with a menu for the folded middle.
 - `virtari-native-button`: Press action with intent colors, five variants, icon slots and a loading state.
 - `virtari-native-button-group`: Related buttons in a row or column, separate or joined into one bar.
@@ -159,14 +166,15 @@ Set `surfaceStyle` once on the provider. Components and `Surface` draw the mode;
 - `virtari-native-dialog`: Modal dialog that stays above the keyboard, with fixed header and footer, a scrolling body and a built-in close button.
 - `virtari-native-drawer`: Panel from any edge that follows the finger, with snap points, a scrolling body that hands over to the drag, and keyboard avoidance.
 - `virtari-native-dropdown-menu`: Menu of actions that grows out of its trigger, with submenus, checkbox and radio items, and slide-to-choose.
-- `virtari-native-editor`: A block editor made of native text inputs: paragraphs, headings, lists, to-dos, quotes, code, dividers and images, inline marks stored as ranges, a formatting bar above the keyboard, and Markdown in and out.
+- `virtari-native-editor`: A block editor made of native text inputs, with no outside dependency, that runs in Expo Go: headings, nested lists, to-dos, quotes, callouts, toggles, tables, code, images, your own blocks, marks with colors, mentions, comments, find and replace, block selection, and Markdown and HTML in and out.
+- `virtari-native-editor-rich`: RichEditor and RichText: a rich text editor that is one native text input, built on react-native-enriched-html, with HTML in and out, a themed document, mentions, images, links, colors and a formatting bar. An optional package that needs a development build.
+- `virtari-native-editor-toolbar`: The formatting bar that editors share: groups of tools above the keyboard or above the document, panels for blocks, colors and choices, a list of suggestions, and a link row.
 - `virtari-native-empty-state`: What to show when there is nothing: a picture, a reason and a next step.
 - `virtari-native-fieldset`: Field wires a label, helper text, error and counter to the control inside it; Fieldset groups fields under a legend.
 - `virtari-native-file-upload`: File picking with limits, validation messages and a list with thumbnails, progress, retry and remove.
 - `virtari-native-flag`: Country and region flags at one size and shape. They use the device's own flag emoji, so more than 250 flags add almost nothing to the app.
 - `virtari-native-flow`: A node canvas that pans and pinches, with nodes a finger can drag, SVG edges, handles, controls, a mini map, a layered layout helper and persistence.
-- `virtari-native-form`: Form scope with next-field and submit behaviour, plus FormField, FormItem, FormLabel, FormControl, FormDescription and FormMessage.
-- `virtari-native-glass`: The glass material for VirtariProvider, drawn by the system on iOS 26 and by a blur elsewhere.
+- `virtari-native-form`: Form scope with next-field and submit behaviour, a keyboard-safe scroller, plus FormField, FormItem, FormLabel, FormControl, FormDescription and FormMessage.
 - `virtari-native-header`: App bar with rows for actions, titles and filters, a large title that collapses on scroll, and rows that hide or stay.
 - `virtari-native-icons`: Icon wrapper that takes any Tabler icon and follows the control it sits in.
 - `virtari-native-input`: Single-line text field with icons, addons, a clear button, password reveal and a password strength meter.
@@ -187,17 +195,26 @@ Set `surfaceStyle` once on the provider. Components and `Surface` draw the mode;
 - `virtari-native-segmented-control`: One choice out of two to five, all visible, on a track whose tile can be dragged.
 - `virtari-native-select`: Select for one value, Combobox for search and several values, and SelectField for a label, help and error. Short lists open as a menu, long ones as a sheet with search.
 - `virtari-native-separator`: Thin line between regions, horizontal or vertical, with optional words in the middle.
-- `virtari-native-sidebar`: Side navigation that is a drawer following the finger on phones and a column that folds into an icon rail on tablets.
+- `virtari-native-shaders`: Themed backgrounds and textures drawn on the graphics chip with Skia, with the same shaders, palettes and props as the web pack.
+- `virtari-native-shaders-core`: Shader sources, palettes, grain and cost limits, the same as on the web.
+- `virtari-native-sheet`: The panel for a choice: a bottom sheet on a phone, a popover at its trigger on a tablet and a centred panel in a low window.
+- `virtari-native-sidebar`: Side navigation that is a drawer following the finger on phones, an icon rail on medium windows and a full column on wide ones.
 - `virtari-native-skeleton`: Placeholder shapes while content loads, and a crossfade to the real content.
 - `virtari-native-slider`: Picks a number or a range by dragging, with marks, a value bubble and a vertical layout.
 - `virtari-native-spinner`: Activity of unknown length in six shapes, five sizes and three speeds.
 - `virtari-native-stepper`: Progress through a few numbered steps, across or down, with a status every step says aloud.
+- `virtari-native-surface-bordered`: The bordered surface mode for Virtari Native: surfaces separate by a line.
+- `virtari-native-surface-elevated`: The elevated surface mode for Virtari Native: surfaces separate by a shadow.
+- `virtari-native-surface-glass`: The glass surface mode for Virtari Native: surfaces separate by a blurred backdrop, drawn with expo-blur.
+- `virtari-native-surface-liquid-glass`: The liquid glass surface mode for Virtari Native: the system's Liquid Glass on iOS 26, and the blur of the glass mode elsewhere.
 - `virtari-native-switch`: An on or off setting that takes effect at once, tapped or dragged.
 - `virtari-native-table`: Table parts for small, hand-written tables, with measured columns, sideways scrolling, pinned columns, density, striping and selected rows.
 - `virtari-native-tabs`: Tabs with nine looks, an indicator that travels on a spring and can be dragged, a list that scrolls, and panels that swipe.
 - `virtari-native-tag-input`: Text field that turns words into removable tags, with paste, validation and spoken feedback.
 - `virtari-native-text`: Text and Heading with the Virtari type scale, tones and direction-aware alignment.
 - `virtari-native-textarea`: Multi-line text field that grows with its text between minRows and maxRows.
+- `virtari-native-theme-switch`: Eight animated switches between the light and the dark theme, with the same drawings as on the web.
+- `virtari-native-theme-transition`: Changes the theme of the whole app behind a wave, dripping paint, a ripple, a circle or blinds, or through water that bends the screen, drawn with Skia.
 - `virtari-native-timeline`: Events in order along a line, vertical or horizontal, with status marks, cards, badges and times.
 - `virtari-native-toast`: Short messages above the app that can be swiped away, stacked, updated by a promise and answered with an action.
 - `virtari-native-toggle`: A button that stays pressed, such as Bold or Favorite.

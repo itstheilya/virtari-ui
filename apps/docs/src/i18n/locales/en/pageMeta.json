@@ -87,6 +87,10 @@
     "title": "Page not found",
     "description": ""
   },
+  "theme-switch": {
+    "title": "Theme Switch",
+    "description": "Eight animated light and dark switches, and page transitions that bring the new theme in behind a wave."
+  },
   "switch": {
     "title": "Switch",
     "description": "Toggle control for binary states."
@@ -298,6 +302,10 @@
   "stepper": {
     "title": "Stepper",
     "description": "Multi-step progress indicator with variants, semantic tones, connector styles, and motion presets."
+  },
+  "shaders": {
+    "title": "Shaders",
+    "description": "Themed backgrounds and textures drawn on the graphics chip, for chosen places: a hero, a card header, an empty state, one marked card. They follow the theme, the brand color and the reading direction, and rest when out of view."
   },
   "charts": {
     "title": "Charts",

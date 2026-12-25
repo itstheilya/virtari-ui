@@ -1,7 +1,8 @@
 import { useCallback, useState } from "react";
 import type { ComponentRef, Ref } from "react";
 import * as SwitchPrimitive from "../../lib/primitives/switch";
-import { cn, useComposedRefs } from "../../lib/utils";
+import { cn } from "../../lib/utils/cn";
+import { useComposedRefs } from "../../lib/utils/useComposedRefs";
 import { useSwitchDrag } from "./useSwitchDrag";
 
 export type SwitchSize = "sm" | "md" | "lg";

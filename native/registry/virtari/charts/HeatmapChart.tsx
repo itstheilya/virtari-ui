@@ -82,7 +82,7 @@ function HeatGrid({ rows, columns, values, max, columnLabels, variant, labels, d
   return (
     <View>
       <MarkPlot
-        state={state} height={height} count={rows.length * wide} active={active} onActive={onActive} onWidth={setSize}
+        state={state} height={height} count={rows.length * columns.length} active={active} onActive={onActive} onWidth={setSize}
         words={active === null ? undefined : `${describe(cellOf(active))}, ${written(active)}`}
         hit={(px, py, width) => {
           const g = layout(width);

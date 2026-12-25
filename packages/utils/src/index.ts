@@ -29,4 +29,3 @@ export { dragSelection, type DragSelectionOptions } from "./dragSelection";
 export { bindListMotion, type ListMotionOptions } from "./listMotion";
 export { useFailedCheckShake } from "./useFailedCheckShake";
 export { useTravelingHighlight } from "./useTravelingHighlight";
-export { enableLiquidGlass, useLiquidGlass, LIQUID_GLASS_SELECTOR, type LiquidGlassOptions } from "./liquidGlass";

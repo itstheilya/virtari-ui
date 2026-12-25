@@ -190,6 +190,7 @@ function PlotBody(props: PlotBodyProps) {
     padding: { left: box.left, top: box.top, right: width - box.left - box.width, bottom: height - box.top - box.height },
     chartPressState: measure ? [first, second] : first,
     chartPressConfig: PRESS,
+    gestureHandlerConfig: WEB_TOUCH,
     children: () => null,
     renderOutside: () => (
       <>
@@ -231,6 +232,9 @@ const YKEYS = ["v"] as const;
 const UNIT: [number, number] = [0, 1];
 /* A sideways drag reads the chart and an upward one scrolls the page. A tap keeps the reading on screen. */
 const PRESS = { pan: { activeOffsetX: [-6, 6], failOffsetY: [-10, 10] }, tap: true } as const;
+
+/* In a browser the page still scrolls up and down under a finger on the plot. */
+const WEB_TOUCH = { touchAction: "pan-y" } as const;
 
 interface Cursor {
   glide: SharedValue<{ from: number[]; to: number[] }>;

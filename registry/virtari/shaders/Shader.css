@@ -1,0 +1,97 @@
+@import "./Shader.tokens.css";
+
+@layer design-system.components {
+  .vds-shader {
+    position: relative;
+    isolation: isolate;
+    border-radius: inherit;
+  }
+
+  /* Behind the siblings, whatever the parent's layout. */
+  .vds-shader[data-fill] {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+  }
+
+  :where(:has(> .vds-shader[data-fill])) {
+    position: relative;
+    isolation: isolate;
+  }
+
+  /* A Card pads its first slot. A shader that fills the card comes before that slot and must not take the padding away. */
+  .vds-card > .vds-shader[data-fill]:first-child + :where(.vds-card-header, .vds-card-content, .vds-card-footer) {
+    padding-block-start: var(--card-padding-block);
+  }
+
+  .vds-shader__art {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    overflow: hidden;
+    border-radius: inherit;
+    pointer-events: none;
+    contain: strict;
+  }
+
+  /* Shown until the first frame, without WebGL, and when the shader does not compile. The script sets its colors. */
+  .vds-shader__art::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: var(--shader-fallback, none);
+    opacity: var(--shader-strength, 1);
+    transition: opacity var(--shader-reveal);
+  }
+
+  .vds-shader__art[data-ready]::before {
+    opacity: 0;
+  }
+
+  .vds-shader__canvas {
+    position: absolute;
+    inset: 0;
+    display: block;
+    inline-size: 100%;
+    block-size: 100%;
+    opacity: 0;
+    transition: opacity var(--shader-reveal);
+  }
+
+  .vds-shader__art[data-ready] > .vds-shader__canvas {
+    opacity: 1;
+  }
+
+  /* One tile pixel on one screen pixel, so the grain is as fine as the screen. */
+  .vds-shader__grain {
+    position: absolute;
+    inset: 0;
+    background-size: 128px 128px;
+    opacity: calc(var(--shader-grain, 0) * 0.35);
+  }
+
+  @media (min-resolution: 1.5dppx) {
+    .vds-shader__grain { background-size: 64px 64px; }
+  }
+
+  @media (min-resolution: 2.5dppx) {
+    .vds-shader__grain { background-size: 42.6667px 42.6667px; }
+  }
+
+  .vds-shader__art[data-fade="top"] { mask-image: linear-gradient(to bottom, transparent, #000 var(--shader-fade-size)); }
+  .vds-shader__art[data-fade="bottom"] { mask-image: linear-gradient(to top, transparent, #000 var(--shader-fade-size)); }
+  .vds-shader__art[data-fade="start"] { mask-image: linear-gradient(to right, transparent, #000 var(--shader-fade-size)); }
+  .vds-shader__art[data-fade="end"] { mask-image: linear-gradient(to left, transparent, #000 var(--shader-fade-size)); }
+  .vds-shader__art[data-fade="start"]:dir(rtl) { mask-image: linear-gradient(to left, transparent, #000 var(--shader-fade-size)); }
+  .vds-shader__art[data-fade="end"]:dir(rtl) { mask-image: linear-gradient(to right, transparent, #000 var(--shader-fade-size)); }
+
+  .vds-shader__art[data-fade="edges"] {
+    mask-image: linear-gradient(to right, transparent, #000 25%, #000 75%, transparent), linear-gradient(to bottom, transparent, #000 25%, #000 75%, transparent);
+    mask-composite: intersect;
+  }
+
+  @media (prefers-contrast: more), (forced-colors: active) {
+    .vds-shader__art { display: none; }
+  }
+}

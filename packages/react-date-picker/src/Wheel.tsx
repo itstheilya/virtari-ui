@@ -142,6 +142,13 @@ export function ScrollWheel({
     }
   }, [centerValue, dragging, value]);
 
+  // Only the selected value is in the tab order, so focus follows it.
+  useEffect(() => {
+    if (wheelRef.current?.contains(document.activeElement)) {
+      itemRefs.current.get(activeValue)?.focus({ preventScroll: true });
+    }
+  }, [activeValue]);
+
   useEffect(() => {
     return () => {
       if (scrollTimerRef.current !== null) {

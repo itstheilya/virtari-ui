@@ -63,3 +63,23 @@ test("loading is announced and blocks touches", async () => {
   expect(announce).toHaveBeenCalledWith("Fetching");
   expect(screen.getByLabelText("Team").props.pointerEvents).toBe("none");
 });
+
+test("columns are measured again when the table gets narrower, and do not keep the widths of the wide screen", async () => {
+  await render(<People />);
+  const scroller = screen.getByLabelText("Team").parent!.parent!;
+  const width = (id: string) => StyleSheet.flatten(screen.getByTestId(id).props.style).minWidth;
+  const cells = async (size: number) => {
+    for (const id of ["cell-0", "cell-1"]) await fireEvent(screen.getByTestId(id), "layout", layout(size));
+    await act(async () => {});
+  };
+  await fireEvent(scroller, "layout", layout(1000));
+  await cells(100);
+  expect(width("cell-0")).toBe(500);
+  // What a stretched cell reports is its share, not its content.
+  await cells(500);
+  await fireEvent(scroller, "layout", layout(320));
+  expect(width("cell-0")).toBe(0);
+  await cells(100);
+  expect(width("cell-0")).toBe(160);
+  expect(width("cell-1")).toBe(160);
+});

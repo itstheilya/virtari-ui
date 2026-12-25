@@ -1,5 +1,5 @@
 import { forwardRef } from "react";
-import { cn } from "../../lib/utils";
+import { cn } from "../../lib/utils/cn";
 import { useEffect, useRef, useState, type ReactNode, type Ref } from "react";
 import { useDatePicker, useDateField } from "@react-aria/datepicker";
 import {
@@ -22,6 +22,7 @@ import {
   type MobilePickerSizeMode,
   type PickerOverlayMode,
   PickerActionBar,
+  focusPickerOnOpen,
   useFocusReturn,
   useIsMobileViewport,
 } from "./picker-overlay";
@@ -401,7 +402,7 @@ const DatePickerContent = forwardRef<HTMLDivElement, DatePickerProps>(function D
               className="vds-date-picker-content"
               data-size={size}
               dir={direction}
-              onOpenAutoFocus={(event) => event.preventDefault()}
+              onOpenAutoFocus={focusPickerOnOpen}
               {...focusReturn}
             >
               {overlayBody}

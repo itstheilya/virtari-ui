@@ -3,6 +3,7 @@ import { createRoot } from 'react-dom/client';
 import { RadioGroup, RadioField, RadioCard, SegmentedRadio, SegmentedRadioItem, PillRadio, PillRadioItem } from '@virtari-packages/react-radio-group';
 import '@virtari-packages/core';
 import '@virtari-packages/tokens';
+import './surfaces.css';
 import '@virtari-packages/react-radio-group/styles';
 
 const wait = () => new Promise(resolve => setTimeout(resolve, 80));

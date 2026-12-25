@@ -105,7 +105,8 @@ function SankeyPlot({ nodes, links, state }: { nodes: readonly SankeyNodeInput[]
 
   return (
     <div ref={(node) => { ref.current = node; plot.current = node; }} className="vds-chart-fill">
-      {width > 0 && (
+      {/* Recharts lays an empty flow list out as NaN. */}
+      {width > 0 && flows.length > 0 && (
         <div style={{ transform: rtl ? "scaleX(-1)" : undefined }}>
           <Sankey
             width={width} height={state.height} data={data} node={Node} link={Link} nodeWidth={10} nodePadding={compact ? 14 : 22} linkCurvature={0.5} iterations={48} sort={false}

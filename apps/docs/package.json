@@ -67,6 +67,7 @@
     "@virtari-packages/react-segmented-control": "workspace:*",
     "@virtari-packages/react-select": "workspace:*",
     "@virtari-packages/react-separator": "workspace:*",
+    "@virtari-packages/react-shaders": "workspace:*",
     "@virtari-packages/react-sidebar": "workspace:*",
     "@virtari-packages/react-skeleton": "workspace:*",
     "@virtari-packages/react-slider": "workspace:*",
@@ -79,6 +80,7 @@
     "@virtari-packages/react-text": "workspace:*",
     "@virtari-packages/react-textarea": "workspace:*",
     "@virtari-packages/react-timeline": "workspace:*",
+    "@virtari-packages/react-theme-switch": "workspace:*",
     "@virtari-packages/react-toast": "workspace:*",
     "@virtari-packages/react-toggle": "workspace:*",
     "@virtari-packages/react-tooltip": "workspace:*",
@@ -123,7 +125,11 @@
     "slate-dom": "^0.119.0",
     "slate-react": "^0.120.0",
     "virtari-color-engine": "workspace:*",
-    "zod": "^4.6.7"
+    "zod": "^4.6.7",
+    "@virtari-packages/surface-bordered": "workspace:*",
+    "@virtari-packages/surface-elevated": "workspace:*",
+    "@virtari-packages/surface-glass": "workspace:*",
+    "@virtari-packages/surface-liquid-glass": "workspace:*"
   },
   "devDependencies": {
     "@internationalized/date": "^3.5.6",

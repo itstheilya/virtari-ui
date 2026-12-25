@@ -1,5 +1,5 @@
-import { Children, createContext, isValidElement, useContext, useEffect, useMemo, type ReactElement, type ReactNode, type Ref } from "react";
-import { ScrollView, StyleSheet, View, useWindowDimensions, type GestureResponderEvent, type StyleProp, type ViewProps, type ViewStyle } from "react-native";
+import { Children, createContext, isValidElement, useContext, useEffect, useMemo, useState, type ReactElement, type ReactNode, type Ref } from "react";
+import { ScrollView, StyleSheet, View, useWindowDimensions, type GestureResponderEvent, type LayoutChangeEvent, type StyleProp, type ViewProps, type ViewStyle } from "react-native";
 import Animated, { Easing, ReduceMotion, cancelAnimation, interpolate, useAnimatedStyle, useSharedValue, withDelay, withRepeat, withTiming } from "react-native-reanimated";
 import Svg, { Line } from "react-native-svg";
 import IconAlertTriangle from "@tabler/icons-react-native/IconAlertTriangle";
@@ -9,7 +9,7 @@ import { ContentStyleContext, Surface, controlText, readableText, useReducedMoti
 import { Icon } from "@virtari-packages/native-icons";
 import { Pressable } from "@virtari-packages/native-primitives";
 import { Heading, Text, type HeadingProps, type TextProps } from "@virtari-packages/native-text";
-import type { ViewRef } from "@virtari-packages/native-utils";
+import { composeHandlers, type ViewRef } from "@virtari-packages/native-utils";
 import {
   CONNECTOR_MIN, EFFECT_BEAT, EFFECT_BEATS, EFFECT_REACH, HORIZONTAL_STEP, LINE, timelineMetrics, timelinePaint, toneForStatus,
   type TimelineDensity, type TimelineItemStatus, type TimelineMetrics, type TimelineSize, type TimelineTone, type TimelineVariant,
@@ -48,7 +48,7 @@ const usePaint = () => {
 type PartProps = Omit<ViewProps, "ref"> & { ref?: Ref<ViewRef> };
 
 export interface TimelineProps extends PartProps {
-  /** `center` and `alternate` need a window from 768 points. Narrower, they are drawn as `start`. */
+  /** `center` and `alternate` need the timeline itself to be 768 points wide. Narrower, they are drawn as `start`. */
   align?: TimelineAlign;
   /** Whether the line keeps a gap to the indicators or touches them. */
   connector?: TimelineConnectorMode;
@@ -64,10 +64,15 @@ export interface TimelineProps extends PartProps {
 /** Events in order, each with a mark on one line. */
 export function Timeline({
   align = "start", connector = "gap", density = "comfortable", line = "solid", orientation = "vertical", size = "md", variant = "default",
-  statusLabels, style, children, ...props
+  statusLabels, style, onLayout, children, ...props
 }: TimelineProps) {
   const theme = useTheme();
-  const wide = useWindowDimensions().width >= theme.breakpoint.md;
+  // Its own width decides: it may stand in a narrow column of a wide window. The window is the guess until it is measured.
+  const window = useWindowDimensions();
+  const [own, setOwn] = useState<number | null>(null);
+  const wide = (own ?? window.width) >= theme.breakpoint.md;
+  const sided = align !== "start" && orientation === "vertical";
+  const measure = sided ? composeHandlers(onLayout, (event: LayoutChangeEvent) => setOwn(event.nativeEvent.layout.width)) : onLayout;
   const metrics = useMemo(() => timelineMetrics(theme, size, density, variant), [theme, size, density, variant]);
   const root = useMemo<RootValue>(() => ({
     orientation, align: wide ? align : "start", variant, line, connector, metrics, statusLabels: { ...STATUS_LABELS, ...statusLabels },
@@ -76,11 +81,11 @@ export function Timeline({
   const items = steps.map((child, index) => (
     <PlaceContext.Provider key={(child as { key?: string }).key ?? index} value={{ index, last: index === steps.length - 1 }}>{child}</PlaceContext.Provider>
   ));
-  const list = { role: "list" as const, accessibilityLabel: "Timeline", ...props };
+  const list = { role: "list" as const, accessibilityLabel: "Timeline", ...props, onLayout: measure };
   return (
     <RootContext.Provider value={root}>
       {orientation === "horizontal" ? (
-        <ScrollView horizontal showsHorizontalScrollIndicator={false} style={[styles.scroller, style]} contentContainerStyle={{ flexGrow: 1, paddingVertical: metrics.ring + EFFECT_REACH / 2 }}>
+        <ScrollView horizontal nestedScrollEnabled showsHorizontalScrollIndicator={false} style={[styles.scroller, style]} contentContainerStyle={{ flexGrow: 1, paddingVertical: metrics.ring + EFFECT_REACH / 2 }}>
           <View {...list} style={styles.horizontal}>{items}</View>
         </ScrollView>
       ) : <View {...list} style={[{ gap: metrics.gap }, style]}>{items}</View>}

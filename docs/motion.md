@@ -119,8 +119,14 @@ off ? localStorage.setItem("motion", "none") : localStorage.removeItem("motion")
 
 How it works, for your own CSS: under `"none"` the duration tokens (`--vds-duration-*`, `--vds-spring-*-duration`, `--vds-press-light-*`) are 0 from the children down, and one rule sets every transition and animation, yours too, to 0 s and one run. So use the tokens, and give anything that must keep moving its own rule with `!important` in the `tokens` layer, as `motion.css` does for the spinner. Two limits: `"full"` restores the Virtari defaults of these tokens, not values you changed on `:root`; and a `"none"` inside a `"full"` inside a `"none"` only gets the tokens.
 
-## Light bending at glass edges
+## Changing the theme
 
-`useLiquidGlass()` or `enableLiquidGlass(root)` from `@virtari-packages/utils` bends the page at the edges of glass surfaces while `data-surface-style="liquid-glass"` is on. It is optional and only runs in Chromium; other browsers keep the blur. It stays off for coarse pointers, reduced transparency, more contrast and forced colors. `data-vds-liquid` adds an element, `data-vds-liquid="off"` removes one. It costs frame time while scrolling, so measure on your slowest target device before you turn it on for a full page.
+`react-theme-switch` brings a new theme in behind a moving edge. It is the one movement that covers the whole page, so it takes longer than the springs above: 550 ms for a circle, 700 to 1000 ms for the others. The page takes no part in it and stays usable: clicks pass through, and a second press turns the change around. `wave` and `drip` move a fixed outline with `translate` and move the page inside back by as much, so they run without the main thread. `water` and `droplet` bend the page along the edge with a displacement filter behind a layer that travels with it. Only Chromium can do that, so other browsers show `wave` and `ripple`. React Native has the same effects in `native-theme-transition`.
+
+## Liquid glass
+
+`useLiquidGlass()` or `enableLiquidGlass(root)` from `@virtari-packages/surface-liquid-glass/effect` draws real glass on Virtari's parts while `data-surface-style="liquid-glass"` is on: the page bends at the rim, a press lets light in, close buttons melt together, and the selection of Tabs, SegmentedControl and BottomNav and the knobs of Switch and Slider become a clear lens while they are held or travel. It uses WebGL2 and works on touch devices and in every current browser. Without the call, or without WebGL2, the stylesheet's frosted look stays, and so it does with reduced transparency, more contrast and forced colors. `data-vds-liquid="off"` leaves a part out.
+
+On drawn glass the renderer moves the button itself, so the button's own swell, press and pull step aside. Do not animate `scale` or `translate` on a part that carries `data-vds-glass-ready`.
 
 The press, travel and lens motion is adapted from Liquid Glass UI (MIT); see `THIRD_PARTY_NOTICES.md`.

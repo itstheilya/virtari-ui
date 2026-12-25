@@ -5,37 +5,35 @@
    * Same step semantics as neutral.css. Each intent has a dedicated hue
    * tuned for its role (primary CTAs, status indicators, accents).
    *
-   *   primary  indigo  h=265  brand action
+   *   primary  violet  h=292  brand action
    *   success  green   h=155  positive feedback
    *   warning  amber   h=85   caution (intentionally bright)
    *   danger   red     h=25   destructive / error
    *   info     cyan    h=210  informational
-   *   accent   orange  h=45   secondary CTA / highlight
+   *   accent   lime    h=130  highlight, bright solid with dark ink
    *
    * Brand themes override these in packages/tokens/src/brands/*.css.
    */
 
   :root,
   [data-theme="light"] {
-    /* ── Primary (indigo) — light ──
-     * Steps 9-11 follow the same monotonic-chroma rule as every other
-     * intent: chroma peaks at step 9 (base solid) and decreases toward
-     * step 12. Previously step 10 bumped chroma (0.200 → 0.205), which
-     * at hue 265° read as a perceptual hue shift to purple during hover
-     * since indigo-violet sits right on that hue boundary at high chroma.
+    /* ── Primary (ultraviolet) — light ──
+     * Chroma peaks at step 9 (the solid) and falls toward step 12. Steps
+     * 4 to 8 carry the most chroma that hue 292 can hold in sRGB at their
+     * lightness. White on step 9 measures 6.4:1.
      */
-    --vds-color-primary-1:  oklch(0.985 0.005 265);
-    --vds-color-primary-2:  oklch(0.970 0.010 265);
-    --vds-color-primary-3:  oklch(0.940 0.020 265);
-    --vds-color-primary-4:  oklch(0.905 0.040 265);
-    --vds-color-primary-5:  oklch(0.870 0.070 265);
-    --vds-color-primary-6:  oklch(0.825 0.110 265);
-    --vds-color-primary-7:  oklch(0.770 0.150 265);
-    --vds-color-primary-8:  oklch(0.700 0.190 265);
-    --vds-color-primary-9:  oklch(0.550 0.200 265);
-    --vds-color-primary-10: oklch(0.500 0.195 265);
-    --vds-color-primary-11: oklch(0.450 0.175 265);
-    --vds-color-primary-12: oklch(0.260 0.140 265);
+    --vds-color-primary-1:  oklch(0.985 0.007 292);
+    --vds-color-primary-2:  oklch(0.970 0.014 292);
+    --vds-color-primary-3:  oklch(0.940 0.027 292);
+    --vds-color-primary-4:  oklch(0.905 0.050 292);
+    --vds-color-primary-5:  oklch(0.870 0.066 292);
+    --vds-color-primary-6:  oklch(0.825 0.093 292);
+    --vds-color-primary-7:  oklch(0.770 0.127 292);
+    --vds-color-primary-8:  oklch(0.700 0.169 292);
+    --vds-color-primary-9:  oklch(0.520 0.270 292);
+    --vds-color-primary-10: oklch(0.470 0.261 292);
+    --vds-color-primary-11: oklch(0.420 0.234 292);
+    --vds-color-primary-12: oklch(0.260 0.150 292);
 
     /* ── Success (green) — light ── */
     --vds-color-success-1:  oklch(0.985 0.005 155);
@@ -93,37 +91,37 @@
     --vds-color-info-11: oklch(0.430 0.115 210);
     --vds-color-info-12: oklch(0.250 0.075 210);
 
-    /* ── Accent (orange) — light ── */
-    --vds-color-accent-1:  oklch(0.985 0.005 45);
-    --vds-color-accent-2:  oklch(0.970 0.015 45);
-    --vds-color-accent-3:  oklch(0.945 0.030 45);
-    --vds-color-accent-4:  oklch(0.915 0.055 45);
-    --vds-color-accent-5:  oklch(0.880 0.085 45);
-    --vds-color-accent-6:  oklch(0.830 0.115 45);
-    --vds-color-accent-7:  oklch(0.775 0.140 45);
-    --vds-color-accent-8:  oklch(0.720 0.160 45);
-    --vds-color-accent-9:  oklch(0.580 0.180 45);
-    --vds-color-accent-10: oklch(0.530 0.178 45);
-    --vds-color-accent-11: oklch(0.475 0.140 45);
-    --vds-color-accent-12: oklch(0.275 0.090 45);
+    /* ── Accent (lime) — light ── */
+    --vds-color-accent-1:  oklch(0.985 0.005 130);
+    --vds-color-accent-2:  oklch(0.970 0.011 130);
+    --vds-color-accent-3:  oklch(0.940 0.021 130);
+    --vds-color-accent-4:  oklch(0.905 0.042 130);
+    --vds-color-accent-5:  oklch(0.870 0.073 130);
+    --vds-color-accent-6:  oklch(0.825 0.116 130);
+    --vds-color-accent-7:  oklch(0.770 0.158 130);
+    --vds-color-accent-8:  oklch(0.700 0.187 130);
+    --vds-color-accent-9:  oklch(0.860 0.210 130);
+    --vds-color-accent-10: oklch(0.810 0.210 130);
+    --vds-color-accent-11: oklch(0.460 0.116 130);
+    --vds-color-accent-12: oklch(0.250 0.063 130);
   }
 
   /* Intent solids — dark mode */
   [data-theme="dark"],
   [data-theme="dark-oled"] {
     /* Primary */
-    --vds-color-primary-1:  oklch(0.190 0.020 265);
-    --vds-color-primary-2:  oklch(0.215 0.035 265);
-    --vds-color-primary-3:  oklch(0.245 0.060 265);
-    --vds-color-primary-4:  oklch(0.275 0.085 265);
-    --vds-color-primary-5:  oklch(0.310 0.110 265);
-    --vds-color-primary-6:  oklch(0.355 0.135 265);
-    --vds-color-primary-7:  oklch(0.420 0.160 265);
-    --vds-color-primary-8:  oklch(0.500 0.180 265);
-    --vds-color-primary-9:  oklch(0.575 0.200 265);
-    --vds-color-primary-10: oklch(0.665 0.195 265);
-    --vds-color-primary-11: oklch(0.768 0.175 265);
-    --vds-color-primary-12: oklch(0.910 0.080 265);
+    --vds-color-primary-1:  oklch(0.190 0.027 292);
+    --vds-color-primary-2:  oklch(0.215 0.047 292);
+    --vds-color-primary-3:  oklch(0.245 0.081 292);
+    --vds-color-primary-4:  oklch(0.275 0.115 292);
+    --vds-color-primary-5:  oklch(0.310 0.149 292);
+    --vds-color-primary-6:  oklch(0.355 0.182 292);
+    --vds-color-primary-7:  oklch(0.420 0.216 292);
+    --vds-color-primary-8:  oklch(0.500 0.243 292);
+    --vds-color-primary-9:  oklch(0.580 0.250 292);
+    --vds-color-primary-10: oklch(0.670 0.190 292);
+    --vds-color-primary-11: oklch(0.780 0.120 292);
+    --vds-color-primary-12: oklch(0.910 0.044 292);
 
     /* Success */
     --vds-color-success-1:  oklch(0.180 0.018 155);
@@ -182,18 +180,18 @@
     --vds-color-info-12: oklch(0.905 0.075 210);
 
     /* Accent */
-    --vds-color-accent-1:  oklch(0.185 0.020 45);
-    --vds-color-accent-2:  oklch(0.215 0.035 45);
-    --vds-color-accent-3:  oklch(0.245 0.060 45);
-    --vds-color-accent-4:  oklch(0.275 0.085 45);
-    --vds-color-accent-5:  oklch(0.315 0.110 45);
-    --vds-color-accent-6:  oklch(0.360 0.130 45);
-    --vds-color-accent-7:  oklch(0.420 0.150 45);
-    --vds-color-accent-8:  oklch(0.500 0.165 45);
-    --vds-color-accent-9:  oklch(0.580 0.180 45);
-    --vds-color-accent-10: oklch(0.715 0.175 45);
-    --vds-color-accent-11: oklch(0.795 0.155 45);
-    --vds-color-accent-12: oklch(0.920 0.080 45);
+    --vds-color-accent-1:  oklch(0.190 0.021 130);
+    --vds-color-accent-2:  oklch(0.215 0.037 130);
+    --vds-color-accent-3:  oklch(0.245 0.063 130);
+    --vds-color-accent-4:  oklch(0.275 0.077 130);
+    --vds-color-accent-5:  oklch(0.310 0.084 130);
+    --vds-color-accent-6:  oklch(0.355 0.098 130);
+    --vds-color-accent-7:  oklch(0.420 0.112 130);
+    --vds-color-accent-8:  oklch(0.500 0.133 130);
+    --vds-color-accent-9:  oklch(0.860 0.210 130);
+    --vds-color-accent-10: oklch(0.900 0.189 130);
+    --vds-color-accent-11: oklch(0.860 0.189 130);
+    --vds-color-accent-12: oklch(0.950 0.084 130);
   }
 
   /*
@@ -202,11 +200,11 @@
    * visible banding. Step 2+ keep the regular dark ladder.
    */
   [data-theme="dark-oled"] {
-    --vds-color-primary-1: oklch(0.080 0.015 265);
+    --vds-color-primary-1: oklch(0.080 0.015 292);
     --vds-color-success-1: oklch(0.075 0.012 155);
     --vds-color-warning-1: oklch(0.080 0.015 85);
     --vds-color-danger-1:  oklch(0.080 0.015 25);
     --vds-color-info-1:    oklch(0.075 0.012 210);
-    --vds-color-accent-1:  oklch(0.080 0.015 45);
+    --vds-color-accent-1:  oklch(0.080 0.015 130);
   }
 }

@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useMemo, useState, type ReactNode, type Ref } from "react";
-import { Platform, StyleSheet, View, type ViewProps, type ViewStyle } from "react-native";
+import { Platform, StyleSheet, View, type LayoutChangeEvent, type ViewProps, type ViewStyle } from "react-native";
 import { GestureDetector } from "react-native-gesture-handler";
 import Animated, { useAnimatedReaction } from "react-native-reanimated";
 import { scheduleOnRN } from "react-native-worklets";
@@ -24,7 +24,7 @@ export interface PaginationRootProps extends Omit<ViewProps, "ref" | "role"> {
   onPageChange: (page: number) => void;
   onPageSizeChange?: (size: number) => void;
   pageSizeOptions?: number[];
-  /** Page numbers in the middle window. Default 3, so the row fits a phone. */
+  /** Page numbers in the middle window. By default 3 on a phone, and 5 or 7 where its own width has room. */
   siblingCount?: number;
   size?: PaginationSize;
   /** The built-in words, in the app's language. */
@@ -33,8 +33,8 @@ export interface PaginationRootProps extends Omit<ViewProps, "ref" | "role"> {
 }
 
 export function PaginationRoot({
-  page, pageSize, total, onPageChange, onPageSizeChange, pageSizeOptions = [10, 25, 50, 100], siblingCount = 3, size = "sm",
-  labels: ownLabels, style, children, ref, ...props
+  page, pageSize, total, onPageChange, onPageSizeChange, pageSizeOptions = [10, 25, 50, 100], siblingCount: ownSiblings, size = "sm",
+  labels: ownLabels, style, onLayout, children, ref, ...props
 }: PaginationRootProps) {
   const theme = useTheme();
   const pageCount = Math.max(1, Math.ceil(total / Math.max(1, pageSize)));
@@ -47,17 +47,33 @@ export function PaginationRoot({
     if (Number.isFinite(next) && next > 0) onPageSizeChange?.(next);
   }, [onPageSizeChange]);
   const labels = useMemo(() => ({ ...PAGINATION_LABELS, ...ownLabels }), [ownLabels]);
+  // Its own width, not the window's: it may sit under a table in a narrow column of a tablet.
+  const [width, setWidth] = useState(0);
+  const siblingCount = ownSiblings ?? siblingsThatFit(width, theme.size[size], paginationPaint(theme));
   const value = useMemo<PaginationContextValue>(() => ({
     page: current, pageSize, total, pageCount, pageSizeOptions, siblingCount, size,
     canPrev: current > 0, canNext: current < pageCount - 1, labels, setPage, setPageSize,
   }), [current, pageSize, total, pageCount, pageSizeOptions, siblingCount, size, labels, setPage, setPageSize]);
   return (
     <PaginationContext.Provider value={value}>
-      <View role="navigation" accessibilityLabel={labels.navigation} {...props} ref={ref} style={[{ gap: theme.space[3] }, style]}>
+      <View
+        role="navigation"
+        accessibilityLabel={labels.navigation}
+        {...props}
+        ref={ref}
+        onLayout={composeHandlers(onLayout, (event: LayoutChangeEvent) => setWidth(event.nativeEvent.layout.width))}
+        style={[{ gap: theme.space[3] }, style]}
+      >
         {children}
       </View>
     </PaginationContext.Provider>
   );
+}
+
+/** Full-size cells for the middle window beside both arrows, both ends and both ellipses: 3, 5 or 7. */
+function siblingsThatFit(width: number, cell: number, paint: { gap: number; pageGap: number }): number {
+  const room = Math.floor((width - 2 * (cell + paint.gap) + paint.pageGap) / (cell + paint.pageGap)) - 4;
+  return room >= 7 ? 7 : room >= 5 ? 5 : 3;
 }
 
 /* Info */

@@ -81,8 +81,8 @@ export interface BreadcrumbProps extends Omit<ViewProps, "ref" | "role"> {
   separator?: BreadcrumbSeparatorPreset;
   /** The trail. The last one is the current page. `children` are ignored with it. */
   items?: BreadcrumbItemData[];
-  /** Longer trails fold their middle into a menu. 3 fits most phones. */
-  maxItems?: number;
+  /** Longer trails fold their middle into a menu. 3 fits most phones. `auto` picks by the trail's own width: 3 under 480 points, 5 under 840, all above. */
+  maxItems?: number | "auto";
   itemsBeforeCollapse?: number;
   itemsAfterCollapse?: number;
   /** Receives the `href` of a pressed item. */
@@ -101,7 +101,7 @@ Source: `native/packages/native-breadcrumb/src/Breadcrumb.tsx`
 ```tsx
 export function Breadcrumb({
   variant = "default", size = "md", separator = "chevron", items, maxItems, itemsBeforeCollapse = 1, itemsAfterCollapse = 1, onNavigate,
-  currentLabel = "current page", ellipsisLabel, accessibilityLabel = "Breadcrumb", children, ref, ...props
+  currentLabel = "current page", ellipsisLabel, accessibilityLabel = "Breadcrumb", onLayout, children, ref, ...props
 }: BreadcrumbProps);
 ```
 

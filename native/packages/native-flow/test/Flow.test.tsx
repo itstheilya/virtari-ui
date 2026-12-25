@@ -109,3 +109,18 @@ test("persistence saves the web's snapshot shape and survives bad data", async (
   await result.current.clear();
   expect(await result.current.restore()).toBe(false);
 });
+
+test("a fitted view is fitted again after a rotation, and a moved view keeps its centre", async () => {
+  const flow = createRef<FlowCanvasHandle>();
+  const onViewportChange = jest.fn();
+  await render(<FlowCanvas ref={flow} nodes={nodes} edges={edges} onViewportChange={onViewportChange} testID="canvas" fitViewOptions={{ padding: 0 }} maxZoom={4} />);
+  const size = (width: number, height: number) => fireEvent(screen.getByTestId("canvas"), "layout", layout(width, height));
+  await size(400, 400);
+  await fireEvent(screen.getByTestId("flow-node-a"), "layout", layout(100, 40));
+  await fireEvent(screen.getByTestId("flow-node-b"), "layout", layout(100, 40));
+  await size(800, 320);
+  expect(onViewportChange).toHaveBeenLastCalledWith({ x: 300, y: 0, zoom: 2 });
+  await act(async () => flow.current!.setViewport({ x: 10, y: 20, zoom: 1 }));
+  await size(400, 400);
+  expect(onViewportChange).toHaveBeenLastCalledWith({ x: -190, y: 60, zoom: 1 });
+});

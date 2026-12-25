@@ -1,4 +1,4 @@
-import { cn } from "../../lib/utils";
+import { cn } from "../../lib/utils/cn";
 import { Handle, type HandleProps } from "@xyflow/react";
 import type { FlowTone } from "./FlowCanvas";
 

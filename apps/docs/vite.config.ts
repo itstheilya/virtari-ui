@@ -2,8 +2,9 @@ import { existsSync, readFileSync } from "node:fs";
 import { createRequire } from "node:module";
 import path from "node:path";
 import { fileURLToPath, URL } from "node:url";
-import { defineConfig } from "vite";
+import { defineConfig, type Plugin } from "vite";
 import react from "@vitejs/plugin-react";
+import { readSources, skillFiles } from "../../scripts/ai-sources.mjs";
 
 const require = createRequire(import.meta.url);
 const prismGlobalScript = readFileSync(require.resolve("prismjs/prism.js"), "utf8");
@@ -34,8 +35,41 @@ const aiCounts = {
   nativePackages: aiCatalog.packages.filter((record: { platform: string }) => record.platform === "react-native").length,
 };
 
+/** Serves the AI files under /ai from the one copy in the repository, in the
+    dev server and in the build, so they are not committed again under public/. */
+function aiFiles(): Plugin {
+  const repository = fileURLToPath(new URL("../..", import.meta.url));
+  const types: Record<string, string> = { ".json": "application/json", ".md": "text/markdown", ".tsx": "text/plain", ".css": "text/css" };
+  const all = () => new Map<string, () => string | Buffer>([
+    ["ai/catalog.json", () => readFileSync(path.join(repository, "ai/catalog.json"))],
+    ["ai/sources.json", () => JSON.stringify(readSources(repository, aiCatalog))],
+    ...(skillFiles(repository) as [string, string][]).map(([name, file]): [string, () => Buffer] => [`ai/skills/${name}`, () => readFileSync(file)]),
+  ]);
+  // A build without public files, such as the motion lab, carries no AI files either.
+  let enabled = true;
+  return {
+    name: "virtari-ai-files",
+    configResolved(config) {
+      enabled = Boolean(config.publicDir);
+    },
+    configureServer(server) {
+      server.middlewares.use((request, response, next) => {
+        const name = decodeURIComponent((request.url ?? "").split("?")[0]).slice(1);
+        const content = enabled && name.startsWith("ai/") ? all().get(name) : undefined;
+        if (!content) return next();
+        response.setHeader("content-type", `${types[path.extname(name)] ?? "text/plain"}; charset=utf-8`);
+        response.end(content());
+      });
+    },
+    generateBundle() {
+      if (enabled) for (const [fileName, content] of all()) this.emitFile({ type: "asset", fileName, source: content() });
+    },
+  };
+}
+
 export default defineConfig({
   plugins: [
+    aiFiles(),
     {
       name: "virtari-prism-global",
       transformIndexHtml() {
@@ -72,8 +106,6 @@ export default defineConfig({
     // fails on workspace packages when new consumer files add imports. Order
     // matters: more specific subpaths must appear BEFORE the bare package name.
     alias: [
-      { find: /^@virtari-packages\/surface-liquid-glass\/styles$/, replacement: fileURLToPath(new URL("../../packages/surface-liquid-glass/src/index.css", import.meta.url)) },
-      { find: /^@virtari-packages\/surface-liquid-glass$/, replacement: fileURLToPath(new URL("../../packages/surface-liquid-glass/src/index.ts", import.meta.url)) },
       { find: /^@virtari-packages\/primitives\/switch$/, replacement: fileURLToPath(new URL("../../packages/primitives/src/switch/index.ts", import.meta.url)) },
       { find: /^@virtari-packages\/primitives\/checkbox$/, replacement: fileURLToPath(new URL("../../packages/primitives/src/checkbox/index.ts", import.meta.url)) },
       { find: /^@virtari-packages\/primitives\/radio-group$/, replacement: fileURLToPath(new URL("../../packages/primitives/src/radio-group/index.ts", import.meta.url)) },
@@ -208,6 +240,7 @@ export default defineConfig({
       { find: "@virtari-packages/react-flow", replacement: fileURLToPath(new URL("../../packages/react-flow/src/index.ts", import.meta.url)) },
       { find: "@virtari-packages/react-flag/styles", replacement: fileURLToPath(new URL("../../packages/react-flag/src/Flag.css", import.meta.url)) },
       { find: "@virtari-packages/react-flag/tokens", replacement: fileURLToPath(new URL("../../packages/react-flag/src/Flag.tokens.css", import.meta.url)) },
+      { find: "@virtari-packages/react-flag/dynamic", replacement: fileURLToPath(new URL("../../packages/react-flag/src/dynamic.ts", import.meta.url)) },
       { find: "@virtari-packages/react-flag", replacement: fileURLToPath(new URL("../../packages/react-flag/src/index.ts", import.meta.url)) },
       { find: "@virtari-packages/react-icons/styles", replacement: fileURLToPath(new URL("../../packages/react-icons/src/Icon.css", import.meta.url)) },
       { find: "@virtari-packages/react-icons/tokens", replacement: fileURLToPath(new URL("../../packages/react-icons/src/Icon.tokens.css", import.meta.url)) },
@@ -239,6 +272,10 @@ export default defineConfig({
       { find: "@virtari-packages/react-phone-input", replacement: fileURLToPath(new URL("../../packages/react-phone-input/src/index.ts", import.meta.url)) },
       { find: "@virtari-packages/react-popover/styles", replacement: fileURLToPath(new URL("../../packages/react-popover/src/Popover.css", import.meta.url)) },
       { find: "@virtari-packages/react-popover", replacement: fileURLToPath(new URL("../../packages/react-popover/src/index.ts", import.meta.url)) },
+      { find: "@virtari-packages/shaders-core", replacement: fileURLToPath(new URL("../../packages/shaders-core/src/index.ts", import.meta.url)) },
+      { find: "@virtari-packages/react-shaders/styles", replacement: fileURLToPath(new URL("../../packages/react-shaders/src/Shader.css", import.meta.url)) },
+      { find: "@virtari-packages/react-shaders/tokens", replacement: fileURLToPath(new URL("../../packages/react-shaders/src/Shader.tokens.css", import.meta.url)) },
+      { find: "@virtari-packages/react-shaders", replacement: fileURLToPath(new URL("../../packages/react-shaders/src/index.ts", import.meta.url)) },
       { find: "@virtari-packages/charts-core", replacement: fileURLToPath(new URL("../../packages/charts-core/src/index.ts", import.meta.url)) },
       { find: "@virtari-packages/react-charts/styles", replacement: fileURLToPath(new URL("../../packages/react-charts/src/Charts.css", import.meta.url)) },
       { find: "@virtari-packages/react-charts/tokens", replacement: fileURLToPath(new URL("../../packages/react-charts/src/Charts.tokens.css", import.meta.url)) },
@@ -274,6 +311,8 @@ export default defineConfig({
       { find: "@virtari-packages/react-stepper", replacement: fileURLToPath(new URL("../../packages/react-stepper/src/index.ts", import.meta.url)) },
       { find: "@virtari-packages/react-switch/styles", replacement: fileURLToPath(new URL("../../packages/react-switch/src/Switch.css", import.meta.url)) },
       { find: "@virtari-packages/react-switch", replacement: fileURLToPath(new URL("../../packages/react-switch/src/index.ts", import.meta.url)) },
+      { find: "@virtari-packages/react-theme-switch/styles", replacement: fileURLToPath(new URL("../../packages/react-theme-switch/src/ThemeSwitch.css", import.meta.url)) },
+      { find: "@virtari-packages/react-theme-switch", replacement: fileURLToPath(new URL("../../packages/react-theme-switch/src/index.ts", import.meta.url)) },
       { find: "@virtari-packages/react-table/styles", replacement: fileURLToPath(new URL("../../packages/react-table/src/Table.css", import.meta.url)) },
       { find: "@virtari-packages/react-table/tokens", replacement: fileURLToPath(new URL("../../packages/react-table/src/Table.tokens.css", import.meta.url)) },
       { find: "@virtari-packages/react-table", replacement: fileURLToPath(new URL("../../packages/react-table/src/index.ts", import.meta.url)) },

@@ -32,7 +32,8 @@ import type {
 } from "@tanstack/react-table";
 import { flexRender } from "@tanstack/react-table";
 import { Checkbox } from "../checkbox";
-import { cn, useComposedRefs } from "../../lib/utils";
+import { cn } from "../../lib/utils/cn";
+import { useComposedRefs } from "../../lib/utils/useComposedRefs";
 import {
   IconArrowsSort,
   IconChevronRight,

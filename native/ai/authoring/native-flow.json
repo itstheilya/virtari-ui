@@ -4,7 +4,8 @@
   "description": "A node canvas that pans and pinches, with nodes a finger can drag, SVG edges, handles, controls, a mini map, a layered layout helper and persistence.",
   "guidance": [
     "FlowCanvas takes nodes and edges in the shape @xyflow/react uses: node { id, position, data, type, width, height, sourcePosition, targetPosition, draggable, selectable, connectable, hidden } and edge { id, source, target, sourceHandle, targetHandle, type, data, animated, markerEnd, hidden }. A graph saved on the web opens here. This package does not use or need @xyflow/react.",
-    "Give the canvas a height, or flex: 1 inside a parent with a height. It is at least 240 points tall.",
+    "Give the canvas a height, or flex: 1 inside a parent with a height. It is at least 240 points tall. On a tablet let it fill the pane; a canvas across the screen that is only 240 high shows a thin strip of the graph.",
+    "When the canvas changes size, after a rotation or a split, a view that is still the fitted one is fitted again, and a view that was panned, pinched or set keeps its centre. Nodes and selection are untouched.",
     "nodes with onNodesChange is controlled, defaultNodes keeps its own state. onNodesChange receives the whole next array, not a list of changes, when a node is dropped or moved by a screen reader action. Edges are always controlled: add an edge yourself in onConnect.",
     "nodeTypes maps node.type to a component that receives { id, data, selected, sourcePosition, targetPosition }. Build it from FlowNodeShell with tone, FlowNodeHeader, Body, Footer, Eyebrow, Title, Meta, Description, Stats, Stat, StatLabel, StatValue and Actions. A node without a type shows data.label. Keep nodeTypes stable between renders.",
     "Put FlowHandle type=\"source\" or \"target\" directly inside the node's outer view. It follows the node's sourcePosition and targetPosition unless position is set, and an id lets an edge name it with sourceHandle or targetHandle.",
@@ -28,8 +29,13 @@
     "Node positions must stay within 5000 points of the origin on each axis. Beyond that a node is drawn but cannot be touched.",
     "A dropped node is reported through onNodesChange when its snap spring comes to rest, up to a second after the finger lifts. onNodeDragStop fires at the same moment.",
     "animated edges run their dashes for as long as they are shown, and stand still when motion is reduced. Use them for work in progress only.",
-    "Inside a vertical ScrollView the canvas and the scroll view compete for the same drag. Gestures were exercised in a browser with real touch input (pan, pinch, node drag, connect, tap); on iOS and Android they are untested, and a canvas inside a scroll view may need the scroll view from react-native-gesture-handler. A full-screen canvas has no such conflict.",
+    "Inside a vertical ScrollView the canvas takes every drag that starts on it, so leave room beside or below it to scroll the page. The pan starts after 6 points, under Android's 8 point touch slop, so that the canvas wins before the page moves. Gestures were exercised in a browser with real touch input (pan, pinch, node drag, connect, tap); on iOS and Android they are untested, and a canvas inside a scroll view may need the scroll view from react-native-gesture-handler. A full-screen canvas has no such conflict.",
     "The mini map shows nodes at their resting places and follows the viewport live; a node being dragged moves in it only when dropped."
   ],
-  "related": ["native-card", "native-button", "native-icons", "native-core"]
+  "related": [
+    "native-card",
+    "native-button",
+    "native-icons",
+    "native-core"
+  ]
 }

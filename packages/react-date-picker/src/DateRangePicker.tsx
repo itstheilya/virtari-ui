@@ -23,6 +23,7 @@ import {
   type MobilePickerSizeMode,
   type PickerOverlayMode,
   PickerActionBar,
+  focusPickerOnOpen,
   useFocusReturn,
   useIsMobileViewport,
   useResponsiveCalendarMonthCount,
@@ -480,7 +481,7 @@ const DateRangePickerContent = forwardRef<HTMLDivElement, DateRangePickerProps>(
               className="vds-date-range-picker-content"
               data-size={size}
               dir={direction}
-              onOpenAutoFocus={(event) => event.preventDefault()}
+              onOpenAutoFocus={focusPickerOnOpen}
               {...focusReturn}
             >
               {overlayBody}

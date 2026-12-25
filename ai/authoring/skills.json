@@ -7,6 +7,7 @@
     {"id": "virtari-react-screens", "area": "react"},
     {"id": "virtari-react-review", "area": "react"},
     {"id": "virtari-react-theming", "area": "react"},
+    {"id": "virtari-component-decisions", "area": "all", "include": [{"from": "docs/component-rules.md", "as": "references/component-rules.md"}]},
     {"id": "virtari-charts", "area": "all", "include": [{"from": "docs/charts.md", "as": "references/charts.md"}]},
     {"id": "virtari-react-native", "area": "react-native", "requires": ["native/packages"]},
     {"id": "virtari-react-native-screens", "area": "react-native", "requires": ["native/packages"]},

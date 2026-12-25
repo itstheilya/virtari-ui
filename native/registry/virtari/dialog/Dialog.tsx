@@ -1,11 +1,11 @@
 import { createContext, useContext, useMemo, type ReactNode, type Ref } from "react";
-import { Platform, StyleSheet, View, useWindowDimensions, type ScrollViewProps, type StyleProp, type ViewProps, type ViewStyle } from "react-native";
+import { Platform, StyleSheet, View, type ScrollViewProps, type StyleProp, type ViewProps, type ViewStyle } from "react-native";
 import Animated, { useAnimatedStyle, useDerivedValue } from "react-native-reanimated";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import IconX from "@tabler/icons-react-native/IconX";
-import { ContentStyleContext, Surface, controlText, useReducedMotion, useTheme } from "../../lib/core";
+import { ContentStyleContext, Surface, controlText, useDirection, useReducedMotion, useTheme } from "../../lib/core";
 import { Icon } from "../icons";
-import { Overlay, Pressable, usePresence, type PressableProps } from "../../lib/primitives";
+import { Overlay, Pressable, usePresence, useWindowClass, type PressableProps } from "../../lib/primitives";
 import { Heading, Text, type HeadingProps, type TextProps } from "../text";
 import { withAlpha, type ViewRef } from "../../lib/utils";
 import {
@@ -49,7 +49,7 @@ export interface DialogContentProps extends Omit<ViewProps, "role" | "ref" | "st
   /** Colored strip along the top. The title still has to say what it means. */
   intent?: DialogIntent;
   backdrop?: DialogBackdrop;
-  /** Fills the screen on phones. */
+  /** Fills the window when it is narrow or short: a phone either way up, or a small split window. */
   responsive?: boolean;
   showCloseButton?: boolean;
   closeButtonLabel?: string;
@@ -64,8 +64,8 @@ export function DialogContent(props: DialogContentProps) {
   const { animation = "scale", size = "md", responsive = false } = props;
   const context = useModalContext("DialogContent");
   const theme = useTheme();
-  const { width } = useWindowDimensions();
-  const full = size === "full" || (responsive && width <= theme.breakpoint.sm);
+  const { width, short } = useWindowClass();
+  const full = size === "full" || (responsive && (width <= theme.breakpoint.sm || short));
   const motion = DIALOG_MOTION[full && animation !== "none" ? "full" : animation];
   const presence = usePresence(context.open, { spring: motion.spring, exit: motion.time });
   if (!presence.mounted) return null;
@@ -86,7 +86,7 @@ function Panel({
   const theme = useTheme();
   const reduced = useReducedMotion();
   const insets = useSafeAreaInsets();
-  const { fontScale } = useWindowDimensions();
+  const { fontScale, short } = useWindowClass();
   const area = useModalArea(context.open);
   const { open, setOpen } = context;
   const { progress, opacity } = presence;
@@ -97,14 +97,15 @@ function Panel({
   const strip = intentColor(theme, intent);
   const slotted = !!has.header || !!has.body;
 
-  const margin = full ? 0 : theme.space[4];
+  const margin = full ? 0 : short ? theme.space[2] : theme.space[4];
   const top = full ? 0 : insets.top + margin;
   const rest = full ? 0 : insets.bottom + margin;
-  const start = full ? 0 : Math.max(insets.left, margin), end = full ? 0 : Math.max(insets.right, margin);
+  // A notch is on a physical side, whichever way the text runs. A full dialog keeps its content clear of it instead.
+  const left = full ? 0 : Math.max(insets.left, margin), right = full ? 0 : Math.max(insets.right, margin);
   const bottom = Math.max(rest, area.keyboard + margin);
-  const width = Math.min(metrics.width, area.width - start - end);
+  const width = Math.min(metrics.width, area.width - left - right);
   const border = full ? 0 : 2;
-  const safe = full ? { top: insets.top, bottom: area.keyboard ? 0 : insets.bottom } : { top: 0, bottom: 0 };
+  const safe = full ? { top: insets.top, bottom: area.keyboard ? 0 : insets.bottom, left: insets.left, right: insets.right } : { top: 0, bottom: 0, left: 0, right: 0 };
   const room = area.height - top - bottom - border - safe.top - safe.bottom;
 
   const strength = DIALOG_BACKDROP[backdrop];
@@ -141,7 +142,7 @@ function Panel({
       dismissOnBack={!preventCloseOnEscape}
     >
       <View ref={area.ref} onLayout={area.onLayout} pointerEvents="box-none" style={StyleSheet.absoluteFill}>
-        <Animated.View pointerEvents="box-none" style={[styles.place, { paddingTop: top, paddingStart: start, paddingEnd: end }, lift]}>
+        <Animated.View pointerEvents="box-none" style={[styles.place, { paddingTop: top, paddingLeft: left, paddingRight: right }, lift]}>
           <Animated.View
             onAccessibilityEscape={preventCloseOnEscape ? undefined : () => setOpen(false)}
             aria-labelledby={has.title ? context.titleId : undefined}
@@ -152,7 +153,7 @@ function Panel({
             style={[{ width: full ? "100%" : width }, full ? styles.fill : styles.shrink, pose]}
           >
             <Surface role="overlay" radius={radius} flat={full} style={[full ? styles.fill : styles.shrink, full ? styles.borderless : null, style]}>
-              <View style={[full ? styles.fill : styles.shrink, { borderRadius: Math.max(0, radius - 1), overflow: "hidden", paddingTop: safe.top, paddingBottom: safe.bottom }]}>
+              <View style={[full ? styles.fill : styles.shrink, { borderRadius: Math.max(0, radius - 1), overflow: "hidden", paddingTop: safe.top, paddingBottom: safe.bottom, paddingLeft: safe.left, paddingRight: safe.right }]}>
                 <ModalContext.Provider value={context}>
                   <SectionContext.Provider value={sections}>
                     <PanelContext.Provider value={panel}>
@@ -279,6 +280,8 @@ export function DialogCloseIcon({ accessibilityLabel = "Close", onPress, style, 
   const insets = useSafeAreaInsets();
   const { setOpen } = useModalContext("DialogCloseIcon");
   const { full } = usePanel("DialogCloseIcon");
+  const rtl = useDirection() === "rtl";
+  const side = full ? (rtl ? insets.left : insets.right) : 0;
   useSection("close");
   const { box, icon, inset } = DIALOG_CLOSE;
   const ink = theme.color.textMuted;
@@ -292,7 +295,7 @@ export function DialogCloseIcon({ accessibilityLabel = "Close", onPress, style, 
       radius={theme.radius.full}
       style={({ pressed, hovered }) => [
         styles.close,
-        { top: inset + (full ? insets.top : 0), end: inset, width: box, height: box, backgroundColor: pressed || hovered ? withAlpha(theme.color.text, 0.1) : "transparent" },
+        { top: inset + (full ? insets.top : 0), end: inset + side, width: box, height: box, backgroundColor: pressed || hovered ? withAlpha(theme.color.text, 0.1) : "transparent" },
         style,
       ]}
     >

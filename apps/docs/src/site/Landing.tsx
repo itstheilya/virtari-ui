@@ -28,7 +28,7 @@ import type { SurfaceStyle } from "../App";
 
 const INSTALL = "pnpm dlx virtari@latest init";
 
-const BRANDS: [name: string, fa: string, hue: number][] = [["Virtari blue", "آبی ویرتاری", 265], ["Teal", "سبزآبی", 185], ["Clay", "آجری", 45], ["Rose", "گلی", 5], ["Violet", "بنفش", 300]];
+const BRANDS: [name: string, fa: string, hue: number][] = [["Virtari violet", "بنفش ویرتاری", 292], ["Teal", "سبزآبی", 185], ["Clay", "آجری", 45], ["Rose", "گلی", 5], ["Blue", "آبی", 255]];
 const ROLES: [span: number, en: string, fa: string][] = [[2, "Canvas", "بوم"], [3, "Fills", "سطح کنترل"], [3, "Borders", "خط‌ها"], [2, "Solids", "یکدست"], [2, "Text", "متن"]];
 
 function GrayBand({ hue, setHue }: { hue: number; setHue: (hue: number) => void }) {
@@ -110,9 +110,11 @@ function DeliveryCard({ dir, cut }: { dir: "ltr" | "rtl"; cut: number }) {
 }
 
 function Mirror() {
-  const { say, fa } = useSite();
+  const { say, fa, number } = useSite();
   const stage = useRef<HTMLDivElement>(null);
   const [cut, setCut] = useState(50);
+  /* The seam can leave the card on both sides; the share it reports cannot. */
+  const share = Math.max(0, Math.min(100, Math.round(cut)));
   return (
     <section className="mirror" aria-labelledby="mirror-title">
       <div className="site-wrap mirror-in">
@@ -121,7 +123,7 @@ function Mirror() {
           <DeliveryCard dir="ltr" cut={cut} />
           <DeliveryCard dir="rtl" cut={cut} />
           <Seam stage={stage} value={cut} min={-12} max={112} label={say("Cut between English and Persian", "برش میان انگلیسی و فارسی")}
-            valueText={fa ? `${Math.round(cut)}٪ انگلیسی` : `${Math.max(0, Math.min(100, Math.round(cut)))}% English`}
+            valueText={fa ? `${number(share)}٪ انگلیسی` : `${share}% English`}
             onMove={value => { for (const element of stage.current!.children) (element as HTMLElement).style.setProperty("--at", `${value}%`); }} onCommit={setCut} />
         </div>
       </div>
@@ -208,6 +210,7 @@ export function Landing({ dark, radius, surfaceStyle, onSurfaceStyleChange }: La
             </div>
           </div>
         </div>
+        <h2 className="site-hidden-heading">{say("One interface in five materials", "یک رابط با پنج جنس")}</h2>
         <CutStage dark={dark} radius={radius} />
       </section>
       <GlassTest dark={dark} />

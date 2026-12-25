@@ -3,6 +3,7 @@ import { StyleSheet, View, type LayoutChangeEvent, type ViewProps } from "react-
 import Animated, { useAnimatedStyle, useSharedValue, type SharedValue } from "react-native-reanimated";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { Surface, useTheme } from "@virtari-packages/native-core";
+import { useWindowClass } from "@virtari-packages/native-primitives";
 import type { ViewRef } from "@virtari-packages/native-utils";
 import type { HeaderScroll } from "./useHeaderScroll";
 
@@ -14,6 +15,8 @@ interface HeaderContextValue {
   report: (slot: HeaderSlot, row: { height: number; scrolls: boolean } | null) => void;
   /** Scroll distance after which this row starts to leave: the height of the scrolling rows above it. */
   before: (slot: HeaderSlot) => number;
+  /** A window too low for a full bar: rows take the next lower height unless one is set. */
+  short: boolean;
   /** 0 while the large title is in view, 1 when it has gone. */
   titleGone: SharedValue<number>;
   hasTitle: boolean;
@@ -28,7 +31,7 @@ export function useHeader(part: string): HeaderContextValue {
 export interface HeaderProps extends Omit<ViewProps, "ref" | "role"> {
   /** From `useHeaderScroll()`. The header then floats over the scroller, and its rows can react to it. */
   scroll?: HeaderScroll;
-  /** Stay clear of the status bar. Default true. */
+  /** Stay clear of the status bar, and of a notch or camera at the sides when the device is held sideways. Default true. */
   safeArea?: boolean;
   /** Space above, for a banner over the header. */
   topOffset?: number;
@@ -44,7 +47,10 @@ export interface HeaderProps extends Omit<ViewProps, "ref" | "role"> {
 export function Header({ scroll, safeArea = true, topOffset = 0, transparent = false, bordered = true, style, children, ref, ...props }: HeaderProps) {
   const theme = useTheme();
   const insets = useSafeAreaInsets();
+  const { short } = useWindowClass();
   const top = topOffset + (safeArea ? insets.top : 0);
+  // Physical sides: a notch does not change sides with the reading direction.
+  const sides = safeArea && (insets.left || insets.right) ? { paddingLeft: insets.left, paddingRight: insets.right } : null;
   const [rows, setRows] = useState<Partial<Record<HeaderSlot, { height: number; scrolls: boolean }>>>({});
   const titleGone = useSharedValue(0);
 
@@ -56,9 +62,9 @@ export function Header({ scroll, safeArea = true, topOffset = 0, transparent = f
     return next;
   }), []);
   const context = useMemo<HeaderContextValue>(() => ({
-    scroll: scroll ?? null, report, titleGone, hasTitle: rows.title !== undefined,
+    scroll: scroll ?? null, report, short, titleGone, hasTitle: rows.title !== undefined,
     before: (slot) => ORDER.slice(0, ORDER.indexOf(slot)).reduce((sum, name) => sum + (rows[name]?.scrolls ? rows[name].height : 0), 0),
-  }), [scroll, report, titleGone, rows]);
+  }), [scroll, report, short, titleGone, rows]);
 
   const total = top + ORDER.reduce((sum, name) => sum + (rows[name]?.height ?? 0), 0);
   const setHeight = scroll?.setHeight;
@@ -73,7 +79,7 @@ export function Header({ scroll, safeArea = true, topOffset = 0, transparent = f
   const inside = (
     <HeaderContext.Provider value={context}>
       <View style={{ height: top }} />
-      {children}
+      {sides ? <View style={sides}>{children}</View> : children}
       {line}
     </HeaderContext.Provider>
   );

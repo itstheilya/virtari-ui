@@ -1,18 +1,26 @@
-import { createContext, useContext, useEffect, useId, useMemo, useState, type ReactNode, type Ref } from "react";
-import { Text, View, type TextProps, type ViewProps } from "react-native";
+import { Children, createContext, isValidElement, useContext, useEffect, useId, useMemo, useRef, useState, type ReactNode, type Ref } from "react";
+import { Text, View, type LayoutChangeEvent, type TextProps, type ViewProps } from "react-native";
 import { FieldContext, readableText, useTheme, type FieldState } from "@virtari-packages/native-core";
-import { FieldMessage, hasFieldContent, useTextStart, type FieldMessageProps } from "@virtari-packages/native-fieldset";
+import {
+  FIELD_LAYOUT, FieldMessage, FormScopePlaceProvider, hasFieldContent, useFormScopePlace, useTextStart, type FieldLabelPlacement, type FieldMessageProps,
+} from "@virtari-packages/native-fieldset";
 import { Label, LabelScope, type LabelProps } from "@virtari-packages/native-label";
-import type { TextRef, ViewRef } from "@virtari-packages/native-utils";
-import { FormItemContext, type FormItemContextValue } from "./context";
+import { composeHandlers, mergeRefs, type TextRef, type ViewRef } from "@virtari-packages/native-utils";
+import { FormFieldContext, FormItemContext, FormMethodsContext, type FormItemContextValue } from "./context";
 import { formTokens, type FormItemOrientation } from "./Form.tokens";
-import { useFormField } from "./use-form-field";
+import { useFormChanges, useFormField } from "./use-form-field";
 
-const OrientationContext = createContext<FormItemOrientation>("vertical");
+const NO_METHODS = {};
+
+/** `side`: the label is in its own column beside the rest. */
+type Shape = FormItemOrientation | "side";
+const OrientationContext = createContext<Shape>("vertical");
 
 export interface FormItemProps extends Omit<ViewProps, "ref"> {
   /** `horizontal` puts the label and one compact control, such as a switch, in a row. */
   orientation?: FormItemOrientation;
+  /** For a vertical item: `side` puts the label beside the control, `auto` only while the item itself is wide enough. Default `top`. */
+  labelPlacement?: FieldLabelPlacement;
   required?: boolean;
   disabled?: boolean;
   /** Spoken with the hint of a required control, in the app's language. */
@@ -21,8 +29,11 @@ export interface FormItemProps extends Omit<ViewProps, "ref"> {
 }
 
 /** One field of a form: its label, control, description and message. */
-export function FormItem({ orientation = "vertical", required = false, disabled = false, requiredLabel = "required", style, children, ref, ...props }: FormItemProps) {
+export function FormItem({
+  orientation = "vertical", labelPlacement = "top", required = false, disabled = false, requiredLabel = "required", style, children, onLayout, ref, ...props
+}: FormItemProps) {
   const id = useId();
+  const tokens = formTokens(useTheme());
   const [label, setLabel] = useState("");
   const [description, setDescription] = useState("");
   const [message, setMessage] = useState("");
@@ -30,12 +41,39 @@ export function FormItem({ orientation = "vertical", required = false, disabled 
     () => ({ id, required, disabled, requiredLabel, label, description, message, setLabel, setDescription, setMessage }),
     [id, required, disabled, requiredLabel, label, description, message],
   );
+  // Read here as well, so the form can find the item of the first error whatever control it holds.
+  const name = useContext(FormFieldContext)?.name;
+  const methods = useContext(FormMethodsContext)?.methods;
+  useFormChanges(methods ?? NO_METHODS, name ?? "");
+  const failure = name === undefined ? undefined : methods?.getFieldState?.(name, methods.formState)?.error;
+  const root = useRef<ViewRef>(null);
+  const place = useFormScopePlace(() => root.current, Boolean(failure), [label, failure?.message ?? message].filter(Boolean).join(". "));
+
+  const row = orientation === "horizontal";
+  const [wide, setWide] = useState(false);
+  const beside = !row && (labelPlacement === "side" || (labelPlacement === "auto" && wide));
+  const measure = !row && labelPlacement === "auto" ? (event: LayoutChangeEvent) => setWide(event.nativeEvent.layout.width >= FIELD_LAYOUT.side) : undefined;
+  // The labels go in one box and the rest in another, in both shapes, so nothing remounts when the shape changes.
+  const parts = Children.toArray(children);
+  const isLabel = (child: ReactNode) => isValidElement(child) && child.type === FormLabel;
+  const labels = parts.filter(isLabel);
   return (
     <FormItemContext.Provider value={value}>
-      <OrientationContext.Provider value={orientation}>
-        <LabelScope>
-          <View {...props} ref={ref} style={[orientation === "horizontal" ? { flexDirection: "row", alignItems: "center", flexWrap: "wrap" } : null, style]}>{children}</View>
-        </LabelScope>
+      <OrientationContext.Provider value={beside ? "side" : orientation}>
+        <FormScopePlaceProvider value={place}>
+          <LabelScope>
+            {row ? (
+              <View {...props} ref={mergeRefs(root, ref)} onLayout={onLayout} style={[{ flexDirection: "row", alignItems: "center", flexWrap: "wrap" }, style]}>{children}</View>
+            ) : (
+              <View {...props} ref={mergeRefs(root, ref)} onLayout={composeHandlers(onLayout, measure)} style={[beside ? { flexDirection: "row", alignItems: "flex-start", gap: tokens.sideGap } : null, style]}>
+                {labels.length ? (
+                  <View style={beside ? { width: FIELD_LAYOUT.label, maxWidth: FIELD_LAYOUT.labelMax, minHeight: tokens.sideLabelHeight, justifyContent: "center" } : null}>{labels}</View>
+                ) : null}
+                <View style={beside ? { flex: 1, minWidth: 0 } : null}>{parts.filter((child) => !isLabel(child))}</View>
+              </View>
+            )}
+          </LabelScope>
+        </FormScopePlaceProvider>
       </OrientationContext.Provider>
     </FormItemContext.Provider>
   );
@@ -61,7 +99,8 @@ export function FormLabel({ style, children, ...props }: FormLabelProps) {
   const theme = useTheme();
   const tokens = formTokens(theme);
   const item = useItem();
-  const row = useContext(OrientationContext) === "horizontal";
+  const shape = useContext(OrientationContext);
+  const row = shape === "horizontal";
   const { error, formLabelId } = useFormField();
   useWords(item.setLabel, readableText(children));
   return (
@@ -71,7 +110,7 @@ export function FormLabel({ style, children, ...props }: FormLabelProps) {
       disabled={item.disabled}
       invalid={Boolean(error)}
       {...props}
-      style={[row ? { flex: 1, marginEnd: tokens.rowGap } : { marginBottom: tokens.itemGap }, style]}
+      style={[row ? { flex: 1, marginEnd: tokens.rowGap } : shape === "side" ? null : { marginBottom: tokens.itemGap }, style]}
     >
       {children}
     </Label>

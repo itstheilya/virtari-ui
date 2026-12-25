@@ -11,7 +11,8 @@ import { Button } from "../../button";
 import { Chip, ChipLabel, ChipRemove } from "../../chip";
 import { Input } from "../../input";
 import { Switch } from "../../switch";
-import { cn } from "../../../lib/utils";
+import { cn } from "../../../lib/utils/cn";
+import { useOpenerFocus } from "../utils/use-opener-focus";
 import { IconChevronLeft } from "../../icons";
 
 import { FilterConfigPanel } from "./FilterConfigPanel";
@@ -135,6 +136,8 @@ export function DataTableFilterDrawer({
     onOpenChange(false);
   };
 
+  const openerFocus = useOpenerFocus();
+
   return (
     <Drawer
       direction={side}
@@ -146,6 +149,7 @@ export function DataTableFilterDrawer({
       <DrawerContent
         className="vds-data-table-filter-drawer"
         aria-label={title}
+        {...openerFocus}
       >
         <DrawerHeader>
           <div className="vds-data-table-filter-drawer-header">

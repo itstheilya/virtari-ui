@@ -9,10 +9,10 @@ import type { FollowLens, FollowLensKind } from './follow-lens'
 import type { GlassLayer } from './layer'
 import { GLASS_PARTS, type GlassPart } from './parts'
 
-export type LiquidGlassOptions = {
-  /** What to watch. Default: the whole document, overlays included. */
-  root?: HTMLElement | null
-}
+export { useLiquidGlass } from './react'
+export { GLASS_PARTS, type GlassPart } from './parts'
+export type { GlassLayerOptions, GlassMaterial, GlassOptics } from './layer'
+export type { GlassLook, GlassSurface } from './face'
 
 const MODE = '[data-surface-style="liquid-glass"]'
 const SELECTOR = GLASS_PARTS.map((part) => part.selector).join(',')
@@ -32,9 +32,10 @@ const PLAIN = '(prefers-reduced-transparency: reduce), (prefers-contrast: more),
 
 const isGlass = (el: Element) => el.closest('[data-surface-style]')?.matches(MODE) === true && !el.closest('[data-vds-liquid="off"]')
 
-export function enableLiquidGlass({ root }: LiquidGlassOptions = {}): () => void {
+/** `root`: what to watch. Default: the whole document, overlays included. The function returned turns the glass off. */
+export function enableLiquidGlass(root?: Document | HTMLElement | null): () => void {
   if (typeof window === 'undefined') return () => {}
-  const scope = root ?? document.documentElement
+  const scope = root instanceof HTMLElement ? root : document.documentElement
   const plain = window.matchMedia(PLAIN)
   const layers = new Map<HTMLElement, { layer: GlassLayer; look: string }>()
   const lenses = new Map<HTMLElement, FollowLens>()
@@ -113,7 +114,7 @@ export function enableLiquidGlass({ root }: LiquidGlassOptions = {}): () => void
     for (const lens of lenses.values()) lens.refresh()
   })
   watcher.observe(scope, { childList: true, subtree: true, attributes: true, attributeFilter: ['data-surface-style', 'data-animated', ...LOOK] })
-  themes.observe(document.documentElement, { attributes: true, subtree: true, attributeFilter: ['data-theme'] })
+  themes.observe(document.documentElement, { attributes: true, subtree: true, attributeFilter: ['data-theme', 'dir'] })
   plain.addEventListener('change', soon)
   sync()
 

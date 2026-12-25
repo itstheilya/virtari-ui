@@ -4,6 +4,7 @@ import { heightAt, slopes } from "../src/shapes";
 import { niceTicks } from "../src/ticks";
 import { tilesOf } from "../src/TreemapChart";
 import { valueScale } from "../src/CartesianPlot";
+import { fittingHeight } from "../src/ChartFrame";
 
 test("ticks are round and cover the data", () => {
   expect(niceTicks(0, 84_200, 6)).toEqual([0, 20_000, 40_000, 60_000, 80_000, 100_000]);
@@ -44,4 +45,11 @@ test("tiles keep their gaps and mirror in right to left", () => {
     expect(mirrored[i]!.x).toBeCloseTo(300 - tile.x - tile.width);
   });
   expect(tiles[0]!.width * tiles[0]!.height).toBeGreaterThan(tiles[1]!.width * tiles[1]!.height);
+});
+
+test("a chart without a height is never more than three times as wide as it is high, within limits", () => {
+  expect(fittingHeight(320)).toBe(260);
+  expect(fittingHeight(780)).toBe(260);
+  expect(fittingHeight(1000)).toBe(333);
+  expect(fittingHeight(1366)).toBe(416);
 });

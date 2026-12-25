@@ -4,7 +4,7 @@ import { Pressable } from "@virtari-packages/native-primitives";
 import { Text } from "@virtari-packages/native-text";
 import type { ViewRef } from "@virtari-packages/native-utils";
 import { useCallback, useMemo, useState, type ReactNode, type Ref } from "react";
-import { ScrollView, View, type StyleProp, type ViewStyle } from "react-native";
+import { ScrollView, View, useWindowDimensions, type StyleProp, type ViewStyle } from "react-native";
 import { CHART, chartColor, seriesColor, useChartStyles } from "./Charts.tokens";
 import { useChartCard, type ActivePoint } from "./context";
 
@@ -12,7 +12,7 @@ import { useChartCard, type ActivePoint } from "./context";
 export interface ChartBaseProps {
   /** Accessible name. Inside a ChartCard the card title is used when this is left out. */
   label?: string;
-  /** Plot height in points. */
+  /** Plot height in points. Left out, charts that default to 260 grow with their own width, up to 416, so they are not a thin strip on a tablet. */
   height?: number;
   /** How values are written: a preset, Intl options, or your own function. */
   format?: ChartFormat;
@@ -61,12 +61,19 @@ interface ChartFrameProps extends ChartBaseProps {
 
 const NO_SERIES: readonly LegendItem[] = [];
 
+/** Three wide to one high at most, between the standard height and 1.6 times it. */
+export const fittingHeight = (width: number) => Math.round(Math.min(CHART_MARKS.height * 1.6, Math.max(CHART_MARKS.height, width / 3)));
+
 /** Shared shell: name, legend, direction, focus state and the table view. */
 export function ChartFrame({
   kind, series = NO_SERIES, legend, toggleable = true, table, summary, children,
-  label, height = CHART_MARKS.height, format, locale, onActiveChange, style, ref,
+  label, height: ownHeight, format, locale, onActiveChange, style, ref,
 }: ChartFrameProps) {
   const theme = useTheme();
+  // Until the chart is measured the window is the guess, which is right for a chart across the screen.
+  const window = useWindowDimensions();
+  const [width, setWidth] = useState<number | null>(null);
+  const height = ownHeight ?? fittingHeight(width ?? window.width);
   const styles = useChartStyles();
   const card = useChartCard();
   const reduced = useReducedMotion();
@@ -98,7 +105,7 @@ export function ChartFrame({
   const description = [label ?? card?.title, summary].filter(Boolean).join(". ");
 
   return (
-    <View ref={ref} style={[styles.root, style]}>
+    <View ref={ref} style={[styles.root, style]} onLayout={ownHeight === undefined ? (event) => setWidth(event.nativeEvent.layout.width) : undefined}>
       {(legend ?? series.length > 1) && series.length > 0 && (
         <ChartLegend
           items={series} hidden={hidden} focus={focus} marker={kind === "line" || kind === "live" ? "line" : "square"}
@@ -180,7 +187,7 @@ function ChartTable({ head, rows, label }: ChartFrameProps["table"] & { label: s
   );
   return (
     <ScrollView nestedScrollEnabled style={{ maxHeight: CHART.scrollLimit }} accessibilityLabel={label}>
-      <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={{ minWidth: "100%" }}>
+      <ScrollView horizontal nestedScrollEnabled showsHorizontalScrollIndicator={false} contentContainerStyle={{ minWidth: "100%" }}>
         <View style={{ flexGrow: 1 }}>
           <View style={[styles.tableRow, styles.tableHead]}>{head.map((text, c) => cell(text, c, true))}</View>
           {rows.map((row, r) => (

@@ -1,0 +1,76 @@
+{
+  "name": "@virtari-packages/react-shaders",
+  "version": "0.0.0",
+  "description": "Virtari shaders — light, themed backgrounds and textures for chosen places: soft fields, patterns and materials, drawn with one shared WebGL context.",
+  "license": "MIT",
+  "author": "Virtari",
+  "homepage": "https://github.com/itstheilya/virtari-ui/tree/main/packages/react-shaders#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/itstheilya/virtari-ui.git",
+    "directory": "packages/react-shaders"
+  },
+  "bugs": {
+    "url": "https://github.com/itstheilya/virtari-ui/issues"
+  },
+  "keywords": [
+    "virtari",
+    "design-system",
+    "react",
+    "ui",
+    "components",
+    "shaders",
+    "webgl",
+    "background"
+  ],
+  "type": "module",
+  "sideEffects": [
+    "*.css"
+  ],
+  "exports": {
+    ".": {
+      "import": {
+        "types": "./dist/index.d.ts",
+        "default": "./dist/index.js"
+      },
+      "require": {
+        "types": "./dist/index.d.cts",
+        "default": "./dist/index.cjs"
+      }
+    },
+    "./styles": "./dist/Shader.css",
+    "./tokens": "./dist/Shader.tokens.css"
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "publishConfig": {
+    "access": "restricted",
+    "registry": "https://npm.pkg.github.com"
+  },
+  "scripts": {
+    "build": "tsup && postcss src/Shader.tokens.css -o dist/Shader.tokens.css && postcss src/Shader.css -o dist/Shader.css",
+    "clean": "rm -rf dist",
+    "typecheck": "tsc --noEmit",
+    "shoot": "node scripts/shoot.mjs",
+    "check:browser": "node scripts/check.mjs"
+  },
+  "dependencies": {
+    "@virtari-packages/shaders-core": "workspace:*",
+    "@virtari-packages/utils": "workspace:*"
+  },
+  "peerDependencies": {
+    "react": "^18.0.0 || ^19.0.0",
+    "react-dom": "^18.0.0 || ^19.0.0"
+  },
+  "devDependencies": {
+    "react": "^19.2.5",
+    "@types/react": "^19.2.14",
+    "typescript": "^5.5.0",
+    "tsup": "^8.0.0",
+    "react-dom": "^19.2.5",
+    "@types/react-dom": "^19.2.3"
+  }
+}

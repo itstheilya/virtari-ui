@@ -44,7 +44,8 @@ export function Sidebar(props: NavigationProps) {
 export function MobileSidebar({ open, onOpenChange, ...props }: NavigationProps & { open: boolean; onOpenChange: (open: boolean) => void }) {
   const { t } = useTranslation();
   return <Drawer direction="left" open={open} onOpenChange={onOpenChange} sizeMode="fixed" size="min(21rem, 90vw)">
-    <DrawerContent className="docs-sidebar-drawer">
+    {/* The menu button lives in the header; without this, closing leaves focus on the page body. */}
+    <DrawerContent className="docs-sidebar-drawer" onCloseAutoFocus={event => { event.preventDefault(); document.querySelector<HTMLElement>(".site-menu")?.focus({ preventScroll: true }); }}>
       <DrawerHeader>
         <DrawerTitle>{t("brand.wordmark")}</DrawerTitle>
         <DrawerDescription>{t("sidebar.mobileDescription")}</DrawerDescription>

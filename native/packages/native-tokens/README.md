@@ -29,6 +29,7 @@ import { colorsFor } from "@virtari-packages/native-tokens";
 - createTheme(options) makes a theme outside React, for example for a navigation library. The same options return the same object.
 - Names follow the web: --vds-color-text-muted is color.textMuted, --vds-space-2-5 is space[2.5], --vds-stack-gap is spacing.stackGap.
 - size is the touch ramp by default. The compact density brings the web's pointer ramp.
+- The tonal surface mode lives here. Every other mode is a SurfaceMode object from a native-surface package, passed as surfaceStyle. theme.surfaceStyle reports its name.
 
 ## Limits and mistakes to avoid
 
@@ -38,6 +39,6 @@ import { colorsFor } from "@virtari-packages/native-tokens";
 
 ## Exports
 
-`ColorScheme` (type), `RadiusMode` (type), `SurfaceStyle` (type), `Density` (type), `Intent` (type), `ControlSize` (type), `TextSize` (type), `FontWeight` (type), `ColorName` (type), `ThemeColors` (type), `Palettes` (type), `RadiusName` (type), `SpringName` (type), `FontFamily` (type), `ColorOverrides` (type), `SchemeColorOverrides` (type), `ThemeOptions` (type), `TypeStyle` (type), `Theme` (type), `colorsFor`, `mergeColors`, `createTheme`, `FieldMaterial` (type), `Material` (type), `MaterialKind` (type), `SurfaceRole` (type), `SurfaceTable` (type), `breakpoints`, `durations`, `easings`, `springLaws`.
+`ColorScheme` (type), `RadiusMode` (type), `SurfaceStyle` (type), `Density` (type), `Intent` (type), `ControlSize` (type), `TextSize` (type), `FontWeight` (type), `ColorName` (type), `ThemeColors` (type), `Palettes` (type), `RadiusName` (type), `SpringName` (type), `FontFamily` (type), `ColorOverrides` (type), `SchemeColorOverrides` (type), `ThemeOptions` (type), `TypeStyle` (type), `Theme` (type), `colorsFor`, `mergeColors`, `createTheme`, `pickFor`, `solidMaterial`, `surfaceShadows`, `tonal`, `tonalSurfaces`, `FieldMaterial` (type), `GlassLayer` (type), `GlassLayerProps` (type), `Material` (type), `MaterialKind` (type), `Neutral` (type), `SurfaceMode` (type), `SurfaceRole` (type), `SurfaceTable` (type), `breakpoints`, `durations`, `easings`, `springLaws`.
 
 MIT licensed.

@@ -12,7 +12,7 @@ export type ColJustify = "start" | "center" | "end" | "stretch";
 export interface ColProps extends Omit<ViewProps, "ref"> {
   /** Columns it takes on a phone. Default is one. */
   span?: ColSpan;
-  /** From a window width of 640. */
+  /** From a window width of 640, or a row width of 640 when the `Row` has `container`. */
   spanSm?: ColSpan;
   /** From 768. */
   spanMd?: ColSpan;

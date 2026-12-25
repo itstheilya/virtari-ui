@@ -23,7 +23,10 @@ import {
   type DropzoneRootProps,
   type FileRejection as DzFileRejection,
 } from "react-dropzone";
-import { bindListMotion, cn, useComposedRefs, useFormReset } from "../../lib/utils";
+import { bindListMotion } from "../../lib/utils/listMotion";
+import { cn } from "../../lib/utils/cn";
+import { useComposedRefs } from "../../lib/utils/useComposedRefs";
+import { useFormReset } from "../../lib/utils/useFormReset";
 import { IconCheck, IconX } from "../icons";
 import { Progress } from "../progress";
 
@@ -382,7 +385,19 @@ export const FileUploadItemRemove = forwardRef<
       className={cn("vds-file-upload-item-remove", className)}
       onClick={(e) => {
         onClick?.(e);
-        if (!e.defaultPrevented) removeFile(file);
+        if (e.defaultPrevented) return;
+        // The row leaves with this button: hand focus to a neighbouring row, else to the picker.
+        const row = e.currentTarget.closest("li");
+        const remove = ".vds-file-upload-item-remove:not(:disabled)";
+        const next =
+          [row?.nextElementSibling, row?.previousElementSibling]
+            .map((item) => (item instanceof HTMLElement && !item.inert ? item.querySelector<HTMLElement>(remove) : null))
+            .find(Boolean) ??
+          e.currentTarget
+            .closest(".vds-file-upload")
+            ?.querySelector<HTMLElement>("button:not(:disabled):not(.vds-file-upload-item-remove)");
+        removeFile(file);
+        next?.focus();
       }}
       {...props}
     >

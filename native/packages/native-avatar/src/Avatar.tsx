@@ -1,9 +1,9 @@
 import { useState, type Ref } from "react";
-import { StyleSheet, View, type ImageSourcePropType, type ViewProps } from "react-native";
+import { StyleSheet, View, useWindowDimensions, type ImageSourcePropType, type ViewProps } from "react-native";
 import Animated, { useAnimatedStyle, useSharedValue } from "react-native-reanimated";
 import { BaseText, useReducedMotion, useTheme } from "@virtari-packages/native-core";
 import { fadeTo, type ViewRef } from "@virtari-packages/native-utils";
-import { AVATAR_SIZES, avatarPaint, avatarSlot, type AvatarColor, type AvatarSize } from "./Avatar.tokens";
+import { AVATAR_GROWTH, AVATAR_SIZES, avatarPaint, avatarSlot, type AvatarColor, type AvatarSize } from "./Avatar.tokens";
 
 export interface AvatarProps extends Omit<ViewProps, "ref" | "children"> {
   /** An address, or a bundled picture from `require()`. */
@@ -23,7 +23,8 @@ export interface AvatarProps extends Omit<ViewProps, "ref" | "children"> {
 export function Avatar({ src, alt, fallback, size = "md", color = "neutral", colorKey, style, ref, ...props }: AvatarProps) {
   const theme = useTheme();
   const metrics = AVATAR_SIZES[size];
-  const side = theme.space[metrics.side];
+  // The circle grows with the reader's text, so enlarged initials are never cut by it.
+  const side = theme.space[metrics.side] * Math.min(AVATAR_GROWTH, Math.max(1, useWindowDimensions().fontScale));
   const paint = avatarPaint(theme, color === "auto" ? avatarSlot(colorKey ?? fallback) : color);
   const label = alt ?? fallback;
   const source = typeof src === "string" ? (src ? { uri: src } : undefined) : src;
@@ -39,7 +40,7 @@ export function Avatar({ src, alt, fallback, size = "md", color = "neutral", col
       ref={ref}
       style={[styles.root, { width: side, height: side, borderRadius: theme.radius.full, backgroundColor: paint.background }, style]}
     >
-      <BaseText aria-hidden numberOfLines={1} maxFontSizeMultiplier={1.3} style={[theme.type(metrics.text, "medium", "none"), { color: paint.ink }]}>{fallback}</BaseText>
+      <BaseText aria-hidden numberOfLines={1} maxFontSizeMultiplier={AVATAR_GROWTH} style={[theme.type(metrics.text, "medium", "none"), { color: paint.ink }]}>{fallback}</BaseText>
       {source ? <Picture key={String(address)} source={source} /> : null}
     </View>
   );

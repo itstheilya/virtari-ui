@@ -35,11 +35,15 @@ function normalizeSource(content) {
   return content.replace(/\r\n/g, "\n").replace(/\n*$/, "\n");
 }
 
+const isSurface = (directory) => directory.startsWith("surface-");
+
 function itemName(directory) {
+  if (isSurface(directory)) return directory;
   return directory.startsWith("react-") ? directory.slice(6) : `virtari-${directory}`;
 }
 
 function targetDirectory(directory) {
+  if (isSurface(directory)) return `src/virtari/surfaces/${directory.slice(8)}`;
   if (directory.startsWith("react-")) return `src/virtari/components/${directory.slice(6)}`;
   if (["core", "tokens", "utilities"].includes(directory)) return `src/virtari/styles/${directory}`;
   return `src/virtari/lib/${directory}`;
@@ -47,7 +51,7 @@ function targetDirectory(directory) {
 
 function registryType(directory) {
   if (directory.startsWith("react-")) return "registry:ui";
-  if (["core", "tokens", "utilities"].includes(directory)) return "registry:style";
+  if (["core", "tokens", "utilities"].includes(directory) || isSurface(directory)) return "registry:style";
   return "registry:lib";
 }
 
@@ -104,7 +108,7 @@ function sourceCandidate(info, subpath) {
   } else {
     candidates.push("src/index.ts", "src/index.tsx", "src/index.css");
   }
-  if (!subpath && ["core", "tokens", "utilities"].includes(info.directory)) {
+  if (!subpath && (["core", "tokens", "utilities"].includes(info.directory) || isSurface(info.directory))) {
     candidates.unshift("src/index.css");
   }
   for (const candidate of candidates) {
@@ -156,7 +160,65 @@ async function generatePackageSources() {
   }
 }
 
-function rewriteImports(content, importer, packageByName) {
+const utilsBarrel = /\b(import|export)(\s+type)?\s*\{([^}]*)\}\s*from\s*(["'])@virtari-packages\/utils\4;?/g;
+const utilItemName = (file) => `util-${file.replace(/\.tsx?$/, "").replace(/([a-z0-9])([A-Z])/g, "$1-$2").toLowerCase()}`;
+
+// Which utils file declares each name the barrel exports.
+async function readUtilExports(info) {
+  const barrel = await readFile(path.join(info.absolute, "src", "index.ts"), "utf8");
+  const names = new Map();
+  for (const match of barrel.matchAll(/export\s*(?:type\s*)?\{([^}]*)\}\s*from\s*["']\.\/([^"']+)["']/g)) {
+    const file = ["ts", "tsx"].map((extension) => `${match[2]}.${extension}`).find((candidate) => info.files.includes(candidate));
+    if (!file) throw new Error(`utils barrel exports from ./${match[2]}, which is not a source file`);
+    for (const part of match[1].split(",")) {
+      const name = part.trim().replace(/^type\s+/, "").split(/\s+as\s+/).at(-1);
+      if (name) names.set(name, file);
+    }
+  }
+  if (barrel.replace(/export\s*(?:type\s*)?\{[^}]*\}\s*from\s*["'][^"']+["'];?/g, "").trim()) {
+    throw new Error("utils/src/index.ts may hold only named re-exports, so installs can copy single helpers");
+  }
+  return names;
+}
+
+function utilFilesUsed(content, utilExports) {
+  const files = new Set();
+  for (const match of content.matchAll(utilsBarrel)) {
+    for (const part of match[3].split(",")) {
+      const name = part.trim().replace(/^type\s+/, "").split(/\s+as\s+/)[0];
+      if (!name) continue;
+      const file = utilExports.get(name);
+      if (!file) throw new Error(`@virtari-packages/utils does not export ${name}`);
+      files.add(file);
+    }
+  }
+  return files;
+}
+
+// An installed component imports each helper from its own file, so the
+// install copies those files and not the whole utils package.
+function splitUtilImports(content, importer, packageByName, utilExports) {
+  const utils = packageByName.get("@virtari-packages/utils");
+  return content.replace(utilsBarrel, (match, keyword, typeOnly = "", names, quote) => {
+    const byFile = new Map();
+    for (const part of names.split(",")) {
+      const specifier = part.trim();
+      if (!specifier) continue;
+      const file = utilExports.get(specifier.replace(/^type\s+/, "").split(/\s+as\s+/)[0]);
+      if (!file) throw new Error(`@virtari-packages/utils does not export ${specifier} (${importer.directory}/${importer.relative})`);
+      if (!byFile.has(file)) byFile.set(file, []);
+      byFile.get(file).push(specifier);
+    }
+    return [...byFile].map(([file, specifiers]) => {
+      let relative = posix(path.relative(path.posix.dirname(importer.target), posix(path.join(utils.targetDirectory, file))));
+      if (!relative.startsWith(".")) relative = `./${relative}`;
+      return `${keyword}${typeOnly} { ${specifiers.join(", ")} } from ${quote}${stripModuleExtension(relative)}${quote};`;
+    }).join("\n");
+  });
+}
+
+function rewriteImports(content, importer, packageByName, utilExports) {
+  if (utilExports && importer.directory !== "utils") content = splitUtilImports(content, importer, packageByName, utilExports);
   const packageImports = content.replace(/(["'])(@virtari-packages\/([a-z0-9-]+)(?:\/([^"']+))?)\1/g, (match, quote, specifier, packageDirectory, subpath = "") => {
     const dependency = packageByName.get(`@virtari-packages/${packageDirectory}`);
     if (!dependency) throw new Error(`Unknown internal import ${specifier} in ${importer.directory}/${importer.relative}`);
@@ -181,7 +243,7 @@ function rewriteImports(content, importer, packageByName) {
   });
 }
 
-async function dependencyData(info, packageByName) {
+async function dependencyData(info, packageByName, utilExports) {
   const registryDependencies = new Set();
   const dependencies = new Set();
   const allRuntime = { ...info.manifest.dependencies, ...info.manifest.optionalDependencies };
@@ -201,6 +263,10 @@ async function dependencyData(info, packageByName) {
         } else if (source.includes('"@virtari-packages/primitives"') || source.includes("'@virtari-packages/primitives'")) {
           registryDependencies.add(registryAddress("virtari-primitives"));
         }
+      } else if (dependency.directory === "utils") {
+        const barrelLeft = source.replace(utilsBarrel, "");
+        if (/["']@virtari-packages\/utils["']/.test(barrelLeft)) registryDependencies.add(registryAddress(dependency.item));
+        for (const file of utilFilesUsed(source, utilExports)) registryDependencies.add(registryAddress(utilItemName(file)));
       } else {
         registryDependencies.add(registryAddress(dependency.item));
       }
@@ -209,7 +275,7 @@ async function dependencyData(info, packageByName) {
     const dependency = externalDependency(name, range);
     if (dependency) dependencies.add(dependency);
   }
-  if (info.directory.startsWith("react-")) registryDependencies.add(registryAddress("virtari-base"));
+  if (info.directory.startsWith("react-") || isSurface(info.directory)) registryDependencies.add(registryAddress("virtari-base"));
   return {
     registryDependencies: [...registryDependencies].sort(),
     dependencies: [...dependencies].sort(),
@@ -218,6 +284,36 @@ async function dependencyData(info, packageByName) {
 
 function importedSpecifiers(content) {
   return [...content.matchAll(/(?:\bfrom\s+|\bimport\s*\(|\bimport\s+|\brequire\s*\(|@import\s+)(["'])([^"']+)\1/g)].map((match) => match[2]);
+}
+
+async function createUtilItems(info, packageByName, output) {
+  const items = [];
+  for (const relative of info.files) {
+    const sourcePath = path.join(info.absolute, "src", relative);
+    const item = relative === "index.ts" ? info.item : utilItemName(relative);
+    const registryRelative = posix(path.join("registry", "virtari", item, relative));
+    const original = await readFile(sourcePath, "utf8");
+    output.set(registryRelative, normalizeSource(original));
+    const registryDependencies = new Set();
+    for (const specifier of importedSpecifiers(original)) {
+      if (!specifier.startsWith("./")) continue;
+      const file = ["ts", "tsx"].map((extension) => `${specifier.slice(2)}.${extension}`).find((candidate) => info.files.includes(candidate));
+      if (!file) throw new Error(`Cannot resolve ${specifier} in utils/${relative}`);
+      registryDependencies.add(registryAddress(utilItemName(file)));
+    }
+    items.push({
+      name: item,
+      type: "registry:lib",
+      title: relative === "index.ts" ? "Virtari Utils" : `${relative.replace(/\.tsx?$/, "")} helper`,
+      description: relative === "index.ts"
+        ? "Every shared Virtari helper behind one import. Component installs copy single helpers automatically."
+        : `The ${relative.replace(/\.tsx?$/, "")} helper shared by Virtari components.`,
+      author: "Virtari",
+      ...(registryDependencies.size ? { registryDependencies: [...registryDependencies].sort() } : {}),
+      files: [{ path: registryRelative, type: "registry:file", target: `~/${posix(path.join(info.targetDirectory, relative))}` }],
+    });
+  }
+  return items;
 }
 
 async function createPrimitiveItems(info, packageByName, output) {
@@ -291,6 +387,7 @@ async function createOutput() {
   const packageByName = new Map(infos.map((info) => [info.manifest.name, info]));
   const output = new Map();
   const items = [];
+  const utilExports = await readUtilExports(packageByName.get("@virtari-packages/utils"));
 
   const license = normalizeSource(await readFile(path.join(root, "LICENSE"), "utf8"));
   const licensePath = "registry/virtari/virtari-license/LICENSE";
@@ -332,24 +429,38 @@ async function createOutput() {
       items.push(...await createPrimitiveItems(info, packageByName, output));
       continue;
     }
+    if (info.directory === "utils") {
+      items.push(...await createUtilItems(info, packageByName, output));
+      continue;
+    }
     const files = [];
     const styleEntry = info.directory.startsWith("react-") && info.manifest.exports?.["./styles"]
       ? sourceCandidate(info, "styles")
       : null;
+    // Every script entry of the package loads the styles, so a component
+    // imported through a subpath is styled as well.
+    const scriptEntries = new Set(["index.ts"]);
+    if (styleEntry) {
+      for (const key of Object.keys(info.manifest.exports ?? {})) {
+        if (key === "." || key.includes("*")) continue;
+        const entry = sourceCandidate(info, key.slice(2));
+        if (/^[^/]+\.tsx?$/.test(entry)) scriptEntries.add(entry);
+      }
+    }
     for (const relative of info.files) {
       const sourcePath = path.join(info.absolute, "src", relative);
       const registryRelative = posix(path.join("registry", "virtari", info.item, relative));
       const target = posix(path.join(info.targetDirectory, relative));
       let content = await readFile(sourcePath, "utf8");
-      content = rewriteImports(content, { ...info, relative, target, sourceAbsolute: sourcePath }, packageByName);
-      if (relative === "index.ts" && styleEntry && !content.includes(`./${styleEntry}`)) {
+      content = rewriteImports(content, { ...info, relative, target, sourceAbsolute: sourcePath }, packageByName, utilExports);
+      if (scriptEntries.has(relative) && styleEntry && !content.includes(`./${styleEntry}`)) {
         content = `import "./${styleEntry}";\n${content}`;
       }
       content = normalizeSource(content);
       output.set(registryRelative, content);
       files.push({ path: registryRelative, type: "registry:file", target: `~/${target}` });
     }
-    const dependency = await dependencyData(info, packageByName);
+    const dependency = await dependencyData(info, packageByName, utilExports);
     items.push({
       name: info.item,
       type: registryType(info.directory),
@@ -361,7 +472,9 @@ async function createOutput() {
       files,
       docs: info.directory.startsWith("react-")
         ? `Import from "./src/virtari/components/${info.item}". Source and styles are installed into your project and can be edited.`
-        : undefined,
+        : isSurface(info.directory)
+          ? `The Virtari CLI adds "../surfaces/${info.directory.slice(8)}/index.css" to src/virtari/styles/index.css. With another CLI, add that import after the tokens. Then set data-surface-style="${info.directory.slice(8)}" on the document root.`
+          : undefined,
     });
   }
 

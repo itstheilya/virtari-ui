@@ -30,7 +30,7 @@ export type TextareaSize = InputSize;
 Source: `native/packages/native-textarea/src/Textarea.tokens.ts`
 
 ```tsx
-export function textareaMetrics(theme: Theme, size: TextareaSize);
+export function textareaMetrics(theme: Theme, size: TextareaSize, fontScale = 1);
 ```
 
 Source: `native/packages/native-textarea/src/Textarea.tsx`
@@ -76,7 +76,7 @@ Source: `native/packages/native-textarea/src/TextareaField.tsx`
 
 ```tsx
 export function TextareaField({
-  label, description, error, afterControl, requiredLabel, metaLayout, descriptionAlign, errorAlign, counterAlign, labelProps,
+  label, description, error, afterControl, requiredLabel, metaLayout, descriptionAlign, errorAlign, counterAlign, labelProps, labelPlacement,
   counter, showCounter = false, counterFormatter = defaultCounterFormatter, invalid, required, disabled, readOnly, style,
   value, defaultValue, onChangeText, maxLength, ref, ...props
 }: TextareaFieldProps);

@@ -3,6 +3,7 @@ import { View, type DimensionValue, type StyleProp, type ViewProps, type ViewSty
 import { useTheme } from "../../lib/core";
 import type { ViewRef } from "../../lib/utils";
 import { CENTER_CHARACTERS, CENTER_GUTTER, characters } from "./Layout.tokens";
+import { WidthGuess } from "./Tracks";
 import { withText } from "./children";
 
 export type CenterMaxWidth = keyof typeof CENTER_CHARACTERS;
@@ -40,7 +41,7 @@ export function Center({ maxWidth = "md", gutter = "md", intrinsic = false, maxI
         style,
       ]}
     >
-      {withText(children)}
+      <WidthGuess max={typeof widest === "number" ? widest + side * 2 : widest} inset={side}>{withText(children)}</WidthGuess>
     </View>
   );
 }

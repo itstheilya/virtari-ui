@@ -1,4 +1,6 @@
-import { cn, controlText, useDirection } from "../../lib/utils";
+import { cn } from "../../lib/utils/cn";
+import { controlText } from "../../lib/utils/controlText";
+import { useDirection } from "../../lib/utils/useDirection";
 import { useDirection as usePrimitiveDirection } from "../../lib/primitives/direction";
 import {
   useContext,

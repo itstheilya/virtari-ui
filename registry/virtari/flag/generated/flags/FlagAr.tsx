@@ -1,34 +1,7 @@
 // AUTO-GENERATED. DO NOT EDIT. Source: flag-icons/flags/4x3/ar.svg
-import { useId, type FC } from "react";
-import { cn } from "../../../../lib/utils";
-import type { FlagCoreProps } from "../../Flag";
+import { defineScopedFlag } from "../../defineFlag";
 
-const FlagAr: FC<FlagCoreProps> = ({
-  size,
-  rounded = true,
-  title,
-  className,
-  style,
-  ...rest
-}) => {
-  const uid = `${useId().replace(/[^\w-]/g, "")}-`;
-
-  return (
-  <svg
-    xmlns="http://www.w3.org/2000/svg"
-    viewBox="0 0 640 480"
-    className={cn("vds-flag", className)}
-    data-size={typeof size === "string" ? size : undefined}
-    data-rounded={rounded === false ? undefined : rounded === "full" ? "full" : ""}
-    data-code="ar"
-    role={title ? "img" : undefined}
-    aria-hidden={title ? undefined : true}
-    aria-label={title}
-    focusable="false"
-    style={typeof size === "number" ? { inlineSize: size, ...style } : style}
-    {...rest}
-  >
-    {title ? <title>{title}</title> : null}
+const FlagAr = /* @__PURE__ */ defineScopedFlag("ar", "0 0 640 480", (uid) => <>
     <path fill="#74acdf" d="M0 0h640v480H0z"/>
   <path fill="#fff" d="M0 160h640v160H0z"/>
   <g id={`${uid}ar-c`} transform="translate(-64)scale(.96)">
@@ -59,8 +32,6 @@ const FlagAr: FC<FlagCoreProps> = ({
   <use xlinkHref={`#${uid}ar-h`} width="100%" height="100%" transform="translate(-18.4)"/>
   <circle id={`${uid}ar-f`} cx="310.9" cy="236.3" r="1.8" fill="#85340a" strokeWidth="1"/>
   <path id={`${uid}ar-g`} fill="#85340a" strokeWidth="1" d="M305.9 237.5c3.5 2.7 7 2.5 9 1.3 2-1.3 2-1.7 1.6-1.7s-.8.4-2.4 1.3c-1.7.8-4.1.8-8.2-.9"/>
-  </svg>
-  );
-};
+</>);
 
 export default FlagAr;

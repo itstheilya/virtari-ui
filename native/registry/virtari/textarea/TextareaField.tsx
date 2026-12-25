@@ -5,7 +5,7 @@ import type { TextInputRef } from "../../lib/utils";
 import { Textarea, type TextareaProps } from "./Textarea";
 
 type FieldPart = Pick<FieldProps,
-  "label" | "description" | "error" | "afterControl" | "requiredLabel" | "metaLayout" | "descriptionAlign" | "errorAlign" | "counterAlign" | "labelProps">;
+  "label" | "description" | "error" | "afterControl" | "requiredLabel" | "metaLayout" | "descriptionAlign" | "errorAlign" | "counterAlign" | "labelProps" | "labelPlacement">;
 
 export interface TextareaFieldProps extends FieldPart, Omit<TextareaProps, "style" | "ref"> {
   counter?: ReactNode;
@@ -21,7 +21,7 @@ const defaultCounterFormatter = (current: number, maxLength?: number): ReactNode
 
 /** A textarea with its label, helper text, error and counter wired up. The ref is the input. */
 export function TextareaField({
-  label, description, error, afterControl, requiredLabel, metaLayout, descriptionAlign, errorAlign, counterAlign, labelProps,
+  label, description, error, afterControl, requiredLabel, metaLayout, descriptionAlign, errorAlign, counterAlign, labelProps, labelPlacement,
   counter, showCounter = false, counterFormatter = defaultCounterFormatter, invalid, required, disabled, readOnly, style,
   value, defaultValue, onChangeText, maxLength, ref, ...props
 }: TextareaFieldProps) {
@@ -32,6 +32,7 @@ export function TextareaField({
       style={style}
       label={label}
       labelProps={labelProps}
+      labelPlacement={labelPlacement}
       description={description}
       error={error}
       counter={counter ?? (showCounter ? counterFormatter(text.length, maxLength) : undefined)}

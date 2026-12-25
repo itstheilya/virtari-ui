@@ -1,6 +1,6 @@
 import { createRef } from "react";
 import { Field } from "@virtari-packages/native-fieldset";
-import { fireEvent, render, screen } from "@virtari-packages/native-test";
+import { act, fireEvent, render, screen } from "@virtari-packages/native-test";
 import type { TextInputRef } from "@virtari-packages/native-utils";
 import { Input, InputAddon, InputField, InputGroup, PasswordInput, PasswordInputField, analyzePasswordStrength } from "../src";
 
@@ -81,4 +81,43 @@ test("the meter follows what is typed and reports it", async () => {
   expect(onStrengthChange).toHaveBeenLastCalledWith(strong);
   expect(screen.getByRole("progressbar").props.accessibilityValue).toMatchObject({ now: strong.percent, text: strong.label });
   expect(screen.getByLabelText("At least 12 characters, done")).toBeTruthy();
+});
+
+test("showing the password puts the caret back where it was", async () => {
+  const ref = createRef<TextInputRef>();
+  await render(<PasswordInput ref={ref} placeholder="Password" showStrengthMeter={false} defaultValue="secret" showPasswordLabel="Show" />);
+  const frame = () => act(async () => { await new Promise((resolve) => setTimeout(resolve, 60)); });
+  const setSelection = jest.fn();
+  Object.assign(ref.current!, { setSelection, isFocused: () => true });
+  await fireEvent(screen.getByPlaceholderText("Password"), "selectionChange", { nativeEvent: { selection: { start: 2, end: 4 } } });
+  await fireEvent.press(screen.getByRole("button", { name: "Show" }));
+  await frame();
+  expect(setSelection).toHaveBeenCalledWith(2, 4);
+  // Not focused: nothing to put back, and the field is not woken.
+  Object.assign(ref.current!, { isFocused: () => false });
+  setSelection.mockClear();
+  await fireEvent.press(screen.getByRole("button", { name: "Hide password" }));
+  await frame();
+  expect(setSelection).not.toHaveBeenCalled();
+});
+
+test("every kind of value has its keyboard, autofill and capitals on both platforms", async () => {
+  const kinds = {
+    name: { autoCapitalize: "words", autoComplete: "name", textContentType: "name" },
+    username: { autoCapitalize: "none", autoComplete: "username", textContentType: "username" },
+    email: { inputMode: "email", autoCapitalize: "none", autoComplete: "email", textContentType: "emailAddress" },
+    password: { secureTextEntry: true, autoComplete: "current-password", textContentType: "password" },
+    "new-password": { secureTextEntry: true, autoComplete: "new-password", textContentType: "newPassword" },
+    tel: { inputMode: "tel", autoComplete: "tel", textContentType: "telephoneNumber" },
+    url: { inputMode: "url", autoCapitalize: "none", autoComplete: "url", textContentType: "URL" },
+    number: { inputMode: "numeric" },
+    decimal: { inputMode: "decimal" },
+    search: { inputMode: "search", enterKeyHint: "search", autoCapitalize: "none" },
+    "one-time-code": { inputMode: "numeric", autoComplete: "one-time-code", textContentType: "oneTimeCode" },
+  } as const;
+  for (const [type, expected] of Object.entries(kinds)) {
+    const view = await render(<Input type={type as keyof typeof kinds} testID="kind" />);
+    expect(screen.getByTestId("kind").props).toMatchObject({ ...expected, keyboardAppearance: "light" });
+    await view.unmount();
+  }
 });

@@ -1,6 +1,6 @@
 import type { ReactNode, Ref } from "react";
 import { StyleSheet, type ViewProps } from "react-native";
-import { useFieldControl, type Direction, type FieldControlProps } from "@virtari-packages/native-core";
+import { useFieldControl, useTheme, type Direction, type FieldControlProps } from "@virtari-packages/native-core";
 import { SelectionRoot, TabsList, TabsTrigger, type TabsTriggerProps } from "@virtari-packages/native-tabs";
 import type { ViewRef } from "@virtari-packages/native-utils";
 import { SEGMENTED_SIZES, SEGMENTED_VARIANT, type SegmentedControlSize } from "./SegmentedControl.tokens";
@@ -11,7 +11,7 @@ export interface SegmentedControlProps extends Omit<ViewProps, "ref" | "role">, 
   onValueChange?: (value: string) => void;
   /** The whole control is `md`, 44 points, on touch. */
   size?: SegmentedControlSize;
-  /** Fills the row, with equal segments. */
+  /** Fills the row, with equal segments, up to 640 points unless `style` sets a width. */
   fullWidth?: boolean;
   orientation?: "horizontal" | "vertical";
   dir?: Direction;
@@ -26,6 +26,10 @@ export function SegmentedControl({
   disabled, readOnly, accessibilityLabel, accessibilityLabelledBy, accessibilityHint, style, children, ref, ...props
 }: SegmentedControlProps) {
   const field = useFieldControl({ disabled, readOnly, accessibilityLabel, accessibilityLabelledBy, accessibilityHint });
+  const theme = useTheme();
+  // Segments a third of a tablet wide are hard to read as one control. A width from the consumer is kept.
+  const own = StyleSheet.flatten(style);
+  const sized = own?.width !== undefined || own?.maxWidth !== undefined || own?.flex !== undefined || own?.flexGrow !== undefined;
   return (
     <SelectionRoot
       itemRole="radio"
@@ -36,7 +40,7 @@ export function SegmentedControl({
       dir={dir}
       disabled={field.disabled}
       readOnly={field.readOnly}
-      style={fullWidth ? styles.fill : styles.hug}
+      style={fullWidth ? [styles.fill, sized ? null : { maxWidth: theme.layout.containerWidthSm }] : styles.hug}
     >
       <TabsList
         {...props}

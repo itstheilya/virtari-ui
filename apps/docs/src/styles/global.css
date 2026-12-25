@@ -1,6 +1,11 @@
 /* Foundation — imported once at app root */
 @import "@virtari-packages/core";
 @import "@virtari-packages/tokens";
+/* The site can switch modes, so it needs them all. An application imports one. */
+@import "@virtari-packages/surface-bordered";
+@import "@virtari-packages/surface-elevated";
+@import "@virtari-packages/surface-glass";
+@import "@virtari-packages/surface-liquid-glass";
 
 /* Component styles. The editors, flow, data table and color picker are large, so
    the pages that show them import those stylesheets themselves. */
@@ -13,6 +18,7 @@
 @import "@virtari-packages/react-number-input/styles";
 @import "@virtari-packages/react-otp-input/styles";
 @import "@virtari-packages/react-switch/styles";
+@import "@virtari-packages/react-theme-switch/styles";
 @import "@virtari-packages/react-checkbox/styles";
 @import "@virtari-packages/react-toggle/styles";
 @import "@virtari-packages/react-avatar/styles";

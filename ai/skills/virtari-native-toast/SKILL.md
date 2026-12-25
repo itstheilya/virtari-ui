@@ -22,8 +22,8 @@ React Native package of Virtari Native (snapshot 0.1.0). It mirrors the web pack
 - toast.undo, confirm, withAction and withActions add buttons. An action is { label, onPress, variant, closeOnPress }.
 - Time on screen: 4 seconds, 8 for an error, 10 with an action, and loading or confirm until they are answered. duration on a toast overrides it, and 0 keeps it.
 - The time stops while a finger is on a toast, while the stack is open and while a screen reader is on.
-- People swipe a toast sideways or toward its edge. A tap on a stack opens it, and it folds up again after 8 seconds without a touch.
-- On a phone a toast is as wide as the screen. left and right in position only matter from a window width of 640, and mean start and end. Bottom toasts stay above the keyboard.
+- People swipe a toast toward the edge it came from, or sideways. In the middle of the window it leaves either way. At a side of a wider window it leaves by that side only and gives a little the other way. A tap on a stack opens it, and it folds up again after 8 seconds without a touch.
+- In a compact window, under 600 points wide, a toast is as wide as the window and every position is the middle. In a wider one, a tablet or a phone on its side, toasts are at most 420 wide and left and right in position mean start and end. They keep clear of the status bar, the home indicator and a notch on either side, and bottom toasts stay above a docked keyboard.
 - Every toast is announced with its type, title and description. Pass closeLabel, label and typeLabels in the app's language, and undoLabel or confirmLabel with those helpers.
 
 ## Known limits and mistakes to avoid
@@ -36,3 +36,11 @@ React Native package of Virtari Native (snapshot 0.1.0). It mirrors the web pack
 - The web's low-level parts, hotkey and pauseMode do not exist here, and onClick is onPress.
 
 Related package IDs: `native-alert`, `native-alert-dialog`, `native-button`. Discover their focused skills from the catalog; do not load all packages at once.
+
+## Always
+
+- Every color, space, size, radius, type size, shadow and spring comes from the theme (`useTheme()`). Never write a literal value.
+- Every pressable is the Virtari `Pressable`, with a role, a name and a state.
+- Lay out with `start` and `end`, never `left` and `right`. Nothing may overlap or clip in right-to-left, with large text, or in a glass surface mode.
+- Search the installed source before building: a component that exists is installed with `virtari add <item>`, not rebuilt.
+- Done means typecheck, tests and the native rule check pass. The full rules and conventions are kept once, in the `virtari-react-native` skill, which is installed next to this one; [design contracts](references/design.md) links to them.

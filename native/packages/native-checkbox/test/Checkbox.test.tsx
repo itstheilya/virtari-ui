@@ -1,3 +1,4 @@
+import { AccessibilityInfo, Platform } from "react-native";
 import { fireEvent, render, screen } from "@virtari-packages/native-test";
 import { FieldContext } from "@virtari-packages/native-core";
 import { Checkbox, CheckboxCard, CheckboxField, CheckboxGroup, PillCheckbox, PillCheckboxItem } from "../src";
@@ -55,4 +56,18 @@ test("cards and pills are checkboxes named by their words", async () => {
   </>);
   expect(screen.getByRole("checkbox", { name: "Support" }).props.accessibilityHint).toBe("€12, One day");
   expect(screen.getByRole("checkbox", { name: "Unread", checked: true })).toBeTruthy();
+});
+
+test("a group's new error is told on iOS, and its live region is there before the words", async () => {
+  const announce = jest.spyOn(AccessibilityInfo, "announceForAccessibilityWithOptions").mockImplementation(() => undefined);
+  announce.mockClear();
+  const os = Platform.OS;
+  Platform.OS = "ios";
+  const view = await render(<CheckboxGroup testID="group" label="Terms"><CheckboxField label="Accept" /></CheckboxGroup>);
+  const regions = () => screen.container.queryAll((node) => node.props.accessibilityLiveRegion === "polite");
+  expect(regions().length).toBeGreaterThan(0);
+  await view.rerender(<CheckboxGroup testID="group" label="Terms" error="Accept to go on"><CheckboxField label="Accept" /></CheckboxGroup>);
+  await view.rerender(<CheckboxGroup testID="group" label="Terms" error="Accept to go on"><CheckboxField label="Accept" /></CheckboxGroup>);
+  expect(announce.mock.calls).toEqual([["Accept to go on", { queue: true }]]);
+  Platform.OS = os;
 });

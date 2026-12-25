@@ -1,0 +1,20 @@
+{
+  "id": "native-surface-glass",
+  "category": "foundation",
+  "description": "The glass surface mode for Virtari Native: surfaces separate by a blurred backdrop, drawn with expo-blur.",
+  "guidance": [
+    "Pass the mode to the provider: <VirtariProvider surfaceStyle={glass}>. It brings its own material, so Surface and the components blur by themselves.",
+    "Every fill is 82%, which keeps primary and secondary text at 4.5:1 over any backdrop. Fields stay tonal.",
+    "iOS and the web blur the backdrop under the tint. Android draws a nearly opaque tint.",
+    "Install expo-blur with npx expo install. BlurMaterial and seeThrough are exported for the liquid glass mode, which reuses them."
+  ],
+  "pitfalls": [
+    "Do not draw BlurView yourself. Surface keeps the contrast floor, the reduced transparency setting and the rule that glass is never blurred inside glass.",
+    "Android has no blur here, on purpose: it needs the content wrapped in a target view and costs frames.",
+    "surfaceStyle takes the object, not the name. createTheme throws on a string."
+  ],
+  "related": [
+    "native-core",
+    "native-surface-liquid-glass"
+  ]
+}

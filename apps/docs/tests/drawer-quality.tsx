@@ -3,6 +3,7 @@ import { createRoot } from "react-dom/client";
 import { Drawer, DrawerTrigger, DrawerContent, DrawerHeader, DrawerTitle, DrawerDescription, DrawerHandle, DrawerBody, DrawerFooter, DrawerClose, type Direction } from "@virtari-packages/react-drawer";
 import "@virtari-packages/core";
 import "@virtari-packages/tokens";
+import './surfaces.css';
 import "@virtari-packages/react-drawer/styles";
 
 const params = new URLSearchParams(location.search);

@@ -23,6 +23,7 @@
     "packages/utils"
   ],
   "type": "module",
+  "sideEffects": false,
   "exports": {
     ".": {
       "import": {

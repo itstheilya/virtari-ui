@@ -196,9 +196,9 @@ Source: `native/packages/native-sidebar/src/SidebarProvider.tsx`
 
 ```tsx
 export interface SidebarStateProps {
-  /** `auto` docks from `theme.breakpoint.md` up and is a drawer below it. */
+  /** `auto` follows the window: a drawer under 600 points wide, a rail from there, the full column from 840. */
   presentation?: "auto" | SidebarPresentation;
-  /** Rail or full column, when docked. */
+  /** Rail or full column, when docked. Uncontrolled, a medium window starts as a rail and a wide one as `defaultCollapsed`. */
   collapsed?: boolean;
   defaultCollapsed?: boolean;
   onCollapsedChange?: (collapsed: boolean) => void;
