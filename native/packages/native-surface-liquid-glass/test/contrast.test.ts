@@ -1,4 +1,5 @@
 import { createTheme, type SurfaceRole } from "@virtari-packages/native-tokens";
+import { buttonGlass } from "@virtari-packages/native-button";
 import { GLASS_MUTED_INK } from "@virtari-packages/native-core";
 import { LIQUID_FLOOR, LIQUID_OPTICS, liquidGlass } from "../src";
 import { glassTint, parseColor } from "../src/color";
@@ -45,6 +46,14 @@ describe.each(["light", "dark", "dark-oled"] as const)("muted ink, the weakest t
     const fill = parse(theme.surface[role].fill);
     expect(fill[3]).toBe(LIQUID_FLOOR[dark ? "dark" : "light"]);
     expect(worst((backdrop) => over(fill, backdrop))).toBeGreaterThanOrEqual(4.5);
+  });
+
+  test("the label of a clear button, in every color, holds 4.5:1 under the tint alone and on the web", () => {
+    for (const name of ["primary", "danger", "warning", "success", "info", "accent", "contrast"] as const) for (const variant of ["outline", "soft"] as const) {
+      const glass = buttonGlass(theme, name, variant)!, label = parse(glass.ink).slice(0, 3) as Rgb, base = theme.surface.navigation.fill, { saturate, tint } = LIQUID_OPTICS.web.control;
+      const grounds = backdrops.flatMap((backdrop) => [over(parse(glassTint(base, null, glass.dye)), backdrop), over(parse(glassTint(base, tint, glass.dye)), toned(backdrop, dark, saturate))]);
+      expect(Math.min(...grounds.map((ground) => contrast(label, ground)))).toBeGreaterThanOrEqual(4.5);
+    }
   });
 
   test.each(Object.entries(PIECES))("%s holds 4.5:1 on the web's toned backdrop, with and without a dye", (role, piece) => {

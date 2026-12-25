@@ -71,7 +71,7 @@ const CATEGORIES = ["All", ...Array.from(new Set(ALL_ICONS.map((i) => i.category
 
 type IconStyle = "outline" | "filled";
 
-const SIZE_OPTIONS = [16, 20, 24, 32, 40] as const;
+const SIZE_OPTIONS = [16, 20, 24, 28, 32, 40] as const;
 const STROKE_OPTIONS = [1, 1.25, 1.5, 1.75, 2, 2.5] as const;
 
 const ICON_TILE_SIZE = 96;

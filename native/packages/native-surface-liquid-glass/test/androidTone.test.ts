@@ -1,3 +1,4 @@
+import { buttonGlass } from "@virtari-packages/native-button";
 import { GLASS_MUTED_INK } from "@virtari-packages/native-core";
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
@@ -48,6 +49,16 @@ describe.each(schemes)("%s glass", (scheme) => {
   test.each(["control", "card"] as const)("and on a %s frosted over text", (piece) => {
     let worst = Infinity;
     for (const surface of surfaces) for (const dye of dyes) for (const back of backdrops) worst = Math.min(worst, read(glassOver(back, surface, dark, piece, dye, true)));
+    expect(worst).toBeGreaterThanOrEqual(4.5);
+  });
+
+  test("the label of a clear button, in every color, holds it on a control", () => {
+    let worst = Infinity;
+    for (const name of ["primary", "danger", "warning", "success", "info", "accent", "contrast"] as const) {
+      const label = rgb(buttonGlass(theme, name, "outline")!.ink);
+      const dye = buttonGlass(theme, name, "soft")!.dye!.match(/[\d.]+/g)!.map((v, i) => (i < 3 ? Number(v) / 255 : Number(v))) as unknown as readonly [number, number, number, number];
+      for (const surface of surfaces) for (const back of backdrops) for (const laid of [undefined, dye]) for (const overText of [false, true]) worst = Math.min(worst, contrast(label, glassOver(back, surface, dark, "control", laid, overText)));
+    }
     expect(worst).toBeGreaterThanOrEqual(4.5);
   });
 

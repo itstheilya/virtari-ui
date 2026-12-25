@@ -992,24 +992,8 @@
 
   :root,
   [data-theme] {
-    /* ─── Color-scheme signaling ───
-     * Must state exactly one scheme here, and it must be the scheme the
-     * tokens are actually in.
-     *
-     * This used to say `light dark`, which invites the browser to honor
-     * prefers-color-scheme. Nothing in this repo does: there is not one
-     * `@media (prefers-color-scheme: …)` rule anywhere, and every dark
-     * value is keyed off `[data-theme="dark"]`. So on a machine set to
-     * dark, the browser darkened everything it owns — scrollbars, form
-     * controls, the canvas behind the page, autofill, spellcheck
-     * underlines, `<select>` popups — while every token stayed light.
-     * Dark chrome, light UI, on a theme nobody selected.
-     *
-     * `light` is the honest default because :root's token values are the
-     * light ones. `[data-theme]` below re-states it whenever the app
-     * actually switches. Add `light dark` back only together with real
-     * prefers-color-scheme support — that is a product decision, not a
-     * token one. */
+    /* One scheme, the one the tokens are in. Not `light dark`: dark values follow
+       `data-theme`, not the system, so the browser's own parts must do the same. */
     color-scheme: light;
   }
   [data-theme="light"] {
@@ -1027,10 +1011,7 @@
        neutral scale already carries the brand hue. */
     --vds-color-bg:          var(--vds-color-neutral-1);
     --vds-color-bg-subtle:   var(--vds-color-neutral-2);
-    /* Step 4, not 3: step 3 is the light tonal canvas and the dark tonal
-       surface, so a step 3 tint, track or skeleton vanishes on them. Opaque on
-       purpose; sticky bars and step markers use these and must hide what
-       passes behind them. */
+    /* Step 4 shows on step 3 layers. Opaque: sticky bars use it to hide what passes behind. */
     --vds-color-bg-muted:    var(--vds-color-neutral-4);
     --vds-color-bg-disabled: var(--vds-color-neutral-4);
     --vds-color-bg-inverse:  var(--vds-color-neutral-12);

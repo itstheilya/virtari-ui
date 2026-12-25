@@ -29,7 +29,7 @@ describe("liquid glass", () => {
   const { glass } = jest.requireActual("../../native-primitives/test/glassMode") as typeof import("../../native-primitives/test/glassMode");
   const flat = (id: string) => StyleSheet.flatten(screen.getByTestId(id).props.style);
 
-  test("outline and soft are clear glass with the text color; solid keeps its color whole; ghost and link have no glass", async () => {
+  test("outline and soft are clear glass; solid keeps its color whole; ghost and link have no glass", async () => {
     await render(<>{(["solid", "soft", "outline", "ghost", "link"] as const).map((variant) => <Button key={variant} testID={variant} variant={variant}>{variant}</Button>)}</>, glass);
     const layers = screen.getAllByTestId("glass-control");
     expect(layers).toHaveLength(2);
@@ -41,6 +41,15 @@ describe("liquid glass", () => {
     const text = StyleSheet.flatten(screen.getByText("solid").props.style).color;
     expect(StyleSheet.flatten(screen.getByText("outline").props.style).color).toBe(StyleSheet.flatten(screen.getByText("soft").props.style).color);
     expect(StyleSheet.flatten(screen.getByText("outline").props.style).color).not.toBe(text);
+  });
+
+  test("intents stay apart on glass: every outline label has a color of its own", async () => {
+    const colors = ["primary", "danger", "warning", "success", "contrast"] as const;
+    for (const theme of ["light", "dark"] as const) {
+      const view = await render(<>{colors.map((color) => <Button key={color} color={color} variant="outline">{color}</Button>)}</>, { ...glass, theme });
+      expect(new Set(colors.map((color) => StyleSheet.flatten(screen.getByText(color).props.style).color)).size).toBe(colors.length);
+      await view.unmount();
+    }
   });
 
   test("another mode draws no glass and keeps the brand color on an outline label", async () => {

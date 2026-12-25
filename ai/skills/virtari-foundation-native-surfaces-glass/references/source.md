@@ -614,7 +614,7 @@ export const liquidGlass: SurfaceMode = {
   // Liquid glass is round, as on the web: capsule controls, 24 point boxes of text, 28 point cards.
   radius: {
     button: 9999, buttonGroup: 9999, toggle: 9999, copyButton: 9999, input: 9999, dateField: 9999, segmented: 9999, tabsTrigger: 9999, bottomNav: 9999, navItem: 9999, action: 9999, controlAction: 9999, paginationButton: 9999, toastAction: 9999,
-    control: 24, textarea: 24, surface: 24, alert: 24, command: 24, selectContent: 24, dateContent: 24, card: 28, checkboxCard: 28, radioCard: 28, dialog: 28, alertDialog: 28, colorPicker: 28, drawer: 28, toast: 28,
+    control: 24, textarea: 24, surface: 24, dataTable: 24, alert: 24, command: 24, selectContent: 24, dateContent: 24, card: 28, checkboxCard: 28, radioCard: 28, dialog: 28, alertDialog: 28, colorPicker: 28, drawer: 28, toast: 28,
   },
   table(scheme, n, plain) {
     const pick = pickFor(scheme), tonal = tonalSurfaces(scheme, n), cast = liquidShadows(scheme);

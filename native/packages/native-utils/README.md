@@ -40,6 +40,6 @@ import { withAlpha } from "@virtari-packages/native-utils";
 
 ## Exports
 
-`withAlpha`, `useEvent`, `ControllableStateOptions` (type), `useControllableState`, `mergeRefs`, `composeHandlers`, `SPRINGS`, `springTo`, `springBy`, `fadeTo`, `rubberBand`, `ViewRef` (type), `TextRef` (type), `TextInputRef` (type), `ScrollViewRef` (type).
+`withAlpha`, `glassInk`, `useEvent`, `ControllableStateOptions` (type), `useControllableState`, `mergeRefs`, `composeHandlers`, `SPRINGS`, `springTo`, `springBy`, `fadeTo`, `rubberBand`, `ViewRef` (type), `TextRef` (type), `TextInputRef` (type), `ScrollViewRef` (type).
 
 MIT licensed.
