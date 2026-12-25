@@ -1,5 +1,5 @@
 import { useCallback, useLayoutEffect, useRef, type RefObject } from "react";
-import { prefersReducedMotion } from "../../lib/utils";
+import { prefersReducedMotion } from "../../lib/utils/spring";
 
 const TAG = ":scope > [data-tag]:not([data-motion='exit'])";
 

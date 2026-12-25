@@ -3,7 +3,7 @@ import type { CSSProperties, ReactNode } from "react";
 import { useSortable } from "@dnd-kit/sortable";
 import { CSS } from "@dnd-kit/utilities";
 import type { Header } from "@tanstack/react-table";
-import { cn } from "../../../lib/utils";
+import { cn } from "../../../lib/utils/cn";
 
 import { columnLabel } from "../utils/column-label";
 import {

@@ -1,6 +1,6 @@
 // AUTO-GENERATED. DO NOT EDIT. Source: assets/overrides/ir.svg
 import { useId, type FC } from "react";
-import { cn } from "../../../../lib/utils";
+import { cn } from "../../../../lib/utils/cn";
 import type { FlagCoreProps } from "../../Flag";
 
 const FlagIr: FC<FlagCoreProps> = ({

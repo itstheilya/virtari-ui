@@ -3,7 +3,7 @@ import {
   composeFieldDescribedBy,
   type FieldProps,
 } from "../fieldset";
-import { cn } from "../../lib/utils";
+import { cn } from "../../lib/utils/cn";
 import { useId, type CSSProperties } from "react";
 import { Editor } from "./Editor";
 import type { EditorProps } from "./types";

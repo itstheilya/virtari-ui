@@ -3,7 +3,7 @@ import {
   Pagination,
   type PaginationSize,
 } from "../../pagination";
-import { cn } from "../../../lib/utils";
+import { cn } from "../../../lib/utils/cn";
 
 import { useDataTableContext } from "../DataTableContext";
 import { stickyAttr } from "../utils/sticky";

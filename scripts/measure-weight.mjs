@@ -14,10 +14,11 @@ const asJson = flags.has("--json");
 const check = flags.has("--check");
 const updateBudget = flags.has("--update-budget");
 const sourceOnly = flags.has("--source-only");
-const known = new Set(["--json", "--check", "--update-budget", "--source-only"]);
+const detail = flags.has("--detail");
+const known = new Set(["--json", "--check", "--update-budget", "--source-only", "--detail"]);
 for (const flag of flags) {
   if (!known.has(flag)) {
-    console.error(`Unknown option ${flag}. Use --json, --check, --update-budget or --source-only.`);
+    console.error(`Unknown option ${flag}. Use --json, --check, --update-budget, --source-only or --detail.`);
     process.exit(2);
   }
 }
@@ -151,7 +152,22 @@ async function bundle(esbuild, name, workspace) {
       sizes.lazyChunks += 1;
     }
   }
-  return { name, ...sizes };
+  const contributors = new Map();
+  for (const [file, output] of Object.entries(outputs)) {
+    if (!file.endsWith(".js")) continue;
+    const scope = initial.has(file) ? "initial" : "lazy";
+    for (const [input, { bytesInOutput }] of Object.entries(output.inputs)) {
+      const absolute = path.resolve(process.cwd(), input);
+      const modules = absolute.split(`${path.sep}node_modules${path.sep}`);
+      const label = modules.length > 1
+        ? modules.at(-1).split(path.sep).slice(0, modules.at(-1).startsWith("@") ? 2 : 1).join("/")
+        : owner.get(absolute) ? `(virtari) ${owner.get(absolute)}` : "(entry)";
+      const id = `${scope} ${label}`;
+      contributors.set(id, (contributors.get(id) ?? 0) + bytesInOutput);
+    }
+  }
+  const top = [...contributors].sort((a, b) => b[1] - a[1]).slice(0, 14).map(([from, bytes]) => ({ from, bytes }));
+  return { name, ...sizes, ...(detail ? { top } : {}) };
 }
 
 const source = registry.items.map((item) => sourceRow(item.name)).sort((a, b) => b.sourceBytes - a.sourceBytes || a.name.localeCompare(b.name));
@@ -219,6 +235,12 @@ if (asJson) {
     console.log(`${"item".padEnd(16)}${"js".padStart(9)}${"js gz".padStart(9)}${"css".padStart(9)}${"css gz".padStart(9)}${"lazy js".padStart(9)}${"lazy gz".padStart(9)}${"chunks".padStart(8)}`);
     for (const row of bundles) {
       console.log(`${row.name.padEnd(16)}${kb(row.js).padStart(9)}${kb(row.jsGzip).padStart(9)}${kb(row.css).padStart(9)}${kb(row.cssGzip).padStart(9)}${kb(row.lazyJs).padStart(9)}${kb(row.lazyJsGzip).padStart(9)}${String(row.lazyChunks).padStart(8)}`);
+    }
+  }
+  if (detail) {
+    for (const row of bundles) {
+      console.log(`\n${row.name}: largest contributors to minified JS (KB)`);
+      for (const each of row.top) console.log(`  ${kb(each.bytes).padStart(8)}  ${each.from}`);
     }
   }
   if (check) console.log(failures.length ? `\n${failures.join("\n")}` : "\nWeight is within budget.");

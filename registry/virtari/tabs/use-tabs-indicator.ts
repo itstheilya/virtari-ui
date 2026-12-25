@@ -1,5 +1,6 @@
 import { useLayoutEffect, type RefObject } from "react";
-import { createTravel, dragSelection, type TravelBox } from "../../lib/utils";
+import { createTravel, type TravelBox } from "../../lib/utils/travel";
+import { dragSelection } from "../../lib/utils/dragSelection";
 import { chooseTab, type TabsLink } from "./tabs-link";
 
 const VARS = ["ready", "tx", "ty", "w", "h", "dx", "dy", "sx", "sy"];

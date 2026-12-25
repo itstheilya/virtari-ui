@@ -1,4 +1,6 @@
-import { cn, useComposedRefs, useLiquidPress } from "../../lib/utils";
+import { cn } from "../../lib/utils/cn";
+import { useComposedRefs } from "../../lib/utils/useComposedRefs";
+import { useLiquidPress } from "../../lib/utils/useLiquidPress";
 import { useRef } from "react";
 import { useNestedCardRadius } from "./useNestedCardRadius";
 import type { Ref } from "react";

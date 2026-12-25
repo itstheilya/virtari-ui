@@ -1,5 +1,5 @@
 import { Flag, type CountryCode } from "../flag";
-import { cn } from "../../lib/utils";
+import { cn } from "../../lib/utils/cn";
 import type { CSSProperties, HTMLAttributes } from "react";
 
 export interface LanguageMarkProps extends HTMLAttributes<HTMLSpanElement> {

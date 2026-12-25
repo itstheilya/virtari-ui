@@ -2,7 +2,8 @@ import { forwardRef, useEffect, useRef } from "react";
 import type { TdHTMLAttributes } from "react";
 import type { Cell, Column } from "@tanstack/react-table";
 import { flexRender } from "@tanstack/react-table";
-import { cn, useComposedRefs } from "../../../lib/utils";
+import { cn } from "../../../lib/utils/cn";
+import { useComposedRefs } from "../../../lib/utils/useComposedRefs";
 
 import { useDataTableContext } from "../DataTableContext";
 import { columnVar } from "../utils/css-vars";

@@ -1,4 +1,4 @@
-import { cn } from "../../lib/utils";
+import { cn } from "../../lib/utils/cn";
 import { Flag, type CountryCode } from "../flag";
 import {
   Combobox,

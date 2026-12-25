@@ -1,4 +1,7 @@
-import { cn, useComposedRefs, useDirection, useTravelingHighlight } from "../../lib/utils";
+import { cn } from "../../lib/utils/cn";
+import { useComposedRefs } from "../../lib/utils/useComposedRefs";
+import { useDirection } from "../../lib/utils/useDirection";
+import { useTravelingHighlight } from "../../lib/utils/useTravelingHighlight";
 import { useLayoutEffect, useState, type ComponentRef, type Ref } from "react";
 import * as DropdownMenuPrimitive from "../../lib/primitives/dropdown-menu";
 import { DirectionProvider } from "../../lib/primitives/direction";

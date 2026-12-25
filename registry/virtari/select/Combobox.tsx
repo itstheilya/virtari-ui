@@ -1,4 +1,7 @@
-import { cn, useComposedRefs, useFormReset, useTravelingHighlight } from "../../lib/utils";
+import { cn } from "../../lib/utils/cn";
+import { useComposedRefs } from "../../lib/utils/useComposedRefs";
+import { useFormReset } from "../../lib/utils/useFormReset";
+import { useTravelingHighlight } from "../../lib/utils/useTravelingHighlight";
 import * as PopoverPrimitive from "../../lib/primitives/popover";
 import {
   Chip,

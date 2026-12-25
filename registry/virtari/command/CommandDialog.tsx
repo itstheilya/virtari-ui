@@ -1,5 +1,6 @@
 import { useRef, type ReactNode } from "react";
-import { cn, useHotkey } from "../../lib/utils";
+import { cn } from "../../lib/utils/cn";
+import { useHotkey } from "../../lib/utils/useHotkey";
 import {
   Dialog,
   DialogContent,

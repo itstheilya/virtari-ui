@@ -1,4 +1,5 @@
-import { cn, useDirection } from "../../lib/utils";
+import { cn } from "../../lib/utils/cn";
+import { useDirection } from "../../lib/utils/useDirection";
 import type { ComponentRef, Ref } from "react";
 import * as TooltipPrimitive from "../../lib/primitives/tooltip";
 import { DirectionProvider } from "../../lib/primitives/direction";

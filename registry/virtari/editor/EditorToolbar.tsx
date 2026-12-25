@@ -103,7 +103,7 @@ import {
 } from "./editor-utils";
 import { SHORTCUTS } from "./editor-shortcuts";
 import { useEditorConfig } from "./context";
-import { cn } from "../../lib/utils";
+import { cn } from "../../lib/utils/cn";
 import {
   EditorDropdown,
   EditorDropdownItem,

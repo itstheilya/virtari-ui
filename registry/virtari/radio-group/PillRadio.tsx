@@ -1,4 +1,4 @@
-import { cn } from "../../lib/utils";
+import { cn } from "../../lib/utils/cn";
 import type { ComponentRef, Ref } from "react";
 import * as RadioGroupPrimitive from "../../lib/primitives/radio-group";
 import { useRadioDirection } from "./useRadioDirection";

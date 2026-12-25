@@ -12,12 +12,10 @@ import {
   type Ref,
 } from "react";
 import * as ScrollAreaPrimitive from "../../lib/primitives/scroll-area";
-import {
-  cn,
-  prefersReducedMotion,
-  useComposedRefs,
-  useDirection,
-} from "../../lib/utils";
+import { cn } from "../../lib/utils/cn";
+import { prefersReducedMotion } from "../../lib/utils/spring";
+import { useComposedRefs } from "../../lib/utils/useComposedRefs";
+import { useDirection } from "../../lib/utils/useDirection";
 import { ScrollAreaArrow } from "./ScrollAreaArrow";
 import { useDragScroll } from "./hooks/use-drag-scroll";
 import { useEdgeState, type EdgeState } from "./hooks/use-edge-state";
