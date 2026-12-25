@@ -1,9 +1,9 @@
 import { useRef, useState, type Ref } from "react";
 import { AccessibilityInfo, Platform, Pressable as RNPressable, StyleSheet, TextInput, type StyleProp, type TextInputProps, type TextStyle, type ViewStyle } from "react-native";
 import Animated, { LinearTransition, ReduceMotion } from "react-native-reanimated";
-import { useDirection, useFieldControl, useReducedMotion, useTheme } from "@virtari-packages/native-core";
+import { useDirection, useFieldControl, useReducedMotion, useGlassTheme } from "@virtari-packages/native-core";
 import { useFieldTarget } from "@virtari-packages/native-fieldset";
-import { FieldFrame } from "@virtari-packages/native-primitives";
+import { FieldFrame, useFieldGlass } from "@virtari-packages/native-primitives";
 import { SPRINGS, composeHandlers, mergeRefs, useControllableState, type TextInputRef } from "@virtari-packages/native-utils";
 import { Tag } from "./Tag";
 import { TAG_FIELD_MIN, TAG_FIELD_REST, TAG_INPUT_SIZES, editSize, type TagInputSize } from "./TagInput.tokens";
@@ -61,12 +61,12 @@ export function TagInput({
   size = "md", invalid: ownInvalid, required: ownRequired, disabled: ownDisabled, readOnly: ownReadOnly, labels, placeholder,
   accessibilityLabel, accessibilityLabelledBy, accessibilityHint, onFocus, onBlur, onKeyPress, onSubmitEditing, style, ref, ...props
 }: TagInputProps) {
-  const theme = useTheme();
   const rtl = useDirection() === "rtl";
   const reduced = useReducedMotion();
   const { invalid, required, disabled, readOnly, accessibilityProps } = useFieldControl({
     invalid: ownInvalid, required: ownRequired, disabled: ownDisabled, readOnly: ownReadOnly, accessibilityLabel, accessibilityLabelledBy: accessibilityLabelledBy as string | string[] | undefined, accessibilityHint,
   });
+  const theme = useGlassTheme(useFieldGlass(disabled));
   const words = { ...LABELS, ...labels };
   const [tags, setTags] = useControllableState({ value: controlledValue, defaultValue, onChange });
   const [draft, setDraft] = useState("");

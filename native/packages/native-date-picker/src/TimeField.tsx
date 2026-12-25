@@ -2,11 +2,11 @@ import { useCallback, useMemo, useRef, useState, type ReactNode, type Ref } from
 import { StyleSheet, View, type StyleProp, type ViewStyle } from "react-native";
 import IconClock from "@tabler/icons-react-native/IconClock";
 import { Time } from "@internationalized/date";
-import { BaseText, directionProps, readableText, useFieldControl, useTheme } from "@virtari-packages/native-core";
+import { BaseText, ControlGlass, GlassInk, directionProps, readableText, useFieldControl, useTheme } from "@virtari-packages/native-core";
 import { Icon } from "@virtari-packages/native-icons";
-import { Pressable } from "@virtari-packages/native-primitives";
+import { Pressable, useFieldGlass } from "@virtari-packages/native-primitives";
 import { useControllableState, type ViewRef } from "@virtari-packages/native-utils";
-import { FIELD_SIZES, dateFieldFrame, type DatePickerAppearance, type DatePickerSize } from "./DatePicker.tokens";
+import { FIELD_SIZES, dateFieldFrame, dateFieldGlass, type DatePickerAppearance, type DatePickerSize } from "./DatePicker.tokens";
 import { PickerActions, PickerSheet } from "./PickerSheet";
 import { FieldShell, SegmentedInput } from "./Segments";
 import { ScrollWheel, wheelHeight } from "./Wheel";
@@ -73,6 +73,7 @@ export function TimeField({
 
   const outOfRange = !!current && ((!!minValue && seconds(current) < seconds(minValue)) || (!!maxValue && seconds(current) > seconds(maxValue)));
   const field = useFieldControl({ accessibilityLabel, invalid: invalid ?? isInvalid ?? (outOfRange || undefined), required: isRequired, disabled: isDisabled, readOnly: isReadOnly });
+  const glass = dateFieldGlass(useFieldGlass(field.disabled), appearance);
   const name = field.accessibilityProps.accessibilityLabel ?? (readableText(label) || undefined);
 
   const parts = current ? partsOfTime(current) : draft;
@@ -96,26 +97,29 @@ export function TimeField({
           style={[
             styles.frame,
             { minHeight: theme.size[size], paddingStart: theme.spacing.controlPaddingInline, paddingEnd: showPicker ? theme.space[1] : theme.spacing.controlPaddingInline, gap: theme.spacing.gapIcon },
-            dateFieldFrame(theme, appearance, { focused, disabled: field.disabled, readOnly: field.readOnly, status: field.invalid ? "error" : undefined, radius: theme.radius.dateField }),
+            dateFieldFrame(theme, appearance, { focused, disabled: field.disabled, readOnly: field.readOnly, status: field.invalid ? "error" : undefined, radius: theme.radius.dateField, glass }),
           ]}
         >
-          <SegmentedInput
-            segments={segments}
-            labels={segmentLabels}
-            name={name}
-            hint={field.accessibilityProps.accessibilityHint}
-            text={text}
-            disabled={field.disabled}
-            readOnly={field.readOnly}
-            onFocusChange={setFocused}
-            onSet={(type, entered) => {
-              const next = editParts(parts, type, entered, cycle);
-              const built = timeFromParts(next, granularity, template);
-              setDraft(built ? {} : next);
-              if (built) setCurrent(built);
-              else if (current) setCurrent(null);
-            }}
-          />
+          {glass ? <ControlGlass radius={Math.min(theme.radius.dateField, theme.size[size] / 2)} /> : null}
+          <GlassInk on={glass}>
+            <SegmentedInput
+              segments={segments}
+              labels={segmentLabels}
+              name={name}
+              hint={field.accessibilityProps.accessibilityHint}
+              text={text}
+              disabled={field.disabled}
+              readOnly={field.readOnly}
+              onFocusChange={setFocused}
+              onSet={(type, entered) => {
+                const next = editParts(parts, type, entered, cycle);
+                const built = timeFromParts(next, granularity, template);
+                setDraft(built ? {} : next);
+                if (built) setCurrent(built);
+                else if (current) setCurrent(null);
+              }}
+            />
+          </GlassInk>
           <View style={styles.spring} />
           {showPicker ? (
             <Pressable

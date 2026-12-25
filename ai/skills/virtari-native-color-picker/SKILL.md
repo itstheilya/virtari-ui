@@ -36,6 +36,7 @@ React Native package of Virtari Native (snapshot 0.1.0). It mirrors the web pack
 - The center and shape of a radial gradient come from the value and are kept, but there is no control for them. A repeating gradient keeps its flag and is previewed without repeating.
 - Chroma outside sRGB is lowered to what the screen can show, so a typed oklch value can come back changed when you leave the field.
 - A picked color says nothing about contrast. Use createBrand or contrastRatio from native-color-engine.
+- Inside a glass popover the type and format segments keep their filled track: glass is not drawn on glass. Their selection still lifts into the lens.
 
 Related package IDs: `native-color-engine`, `native-button`, `native-core`, `native-popover`. Discover their focused skills from the catalog; do not load all packages at once.
 

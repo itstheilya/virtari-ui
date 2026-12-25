@@ -127,6 +127,7 @@ Repository-generated reference for the current Virtari packages. Read individual
 - [@virtari-packages/native-file-upload](/ai/skills/virtari-native-file-upload/SKILL.md): File picking with limits, validation messages and a list with thumbnails, progress, retry and remove.
 - [@virtari-packages/native-flag](/ai/skills/virtari-native-flag/SKILL.md): Country and region flags at one size and shape. They use the device's own flag emoji, so more than 250 flags add almost nothing to the app.
 - [@virtari-packages/native-flow](/ai/skills/virtari-native-flow/SKILL.md): A node canvas that pans and pinches, with nodes a finger can drag, SVG edges, handles, controls, a mini map, a layered layout helper and persistence.
+- [@virtari-packages/native-fonts](/ai/skills/virtari-native-fonts/SKILL.md): The Virtari typefaces for React Native: Geist, Geist Mono, Vazirmatn for Persian and Readex Pro for Arabic, chosen by language and loaded with expo-font.
 - [@virtari-packages/native-form](/ai/skills/virtari-native-form/SKILL.md): Form scope with next-field and submit behaviour, a keyboard-safe scroller, plus FormField, FormItem, FormLabel, FormControl, FormDescription and FormMessage.
 - [@virtari-packages/native-header](/ai/skills/virtari-native-header/SKILL.md): App bar with rows for actions, titles and filters, a large title that collapses on scroll, and rows that hide or stay.
 - [@virtari-packages/native-icons](/ai/skills/virtari-native-icons/SKILL.md): Icon wrapper that takes any Tabler icon and follows the control it sits in.
@@ -141,7 +142,7 @@ Repository-generated reference for the current Virtari packages. Read individual
 - [@virtari-packages/native-pagination](/ai/skills/virtari-native-pagination/SKILL.md): Page controls for a list or table: previous and next, page numbers with a highlight that can be dragged, a range, and rows per page.
 - [@virtari-packages/native-phone-input](/ai/skills/virtari-native-phone-input/SKILL.md): Phone number field with a searchable country sheet, formatting while typing and an E.164 result.
 - [@virtari-packages/native-popover](/ai/skills/virtari-native-popover/SKILL.md): Small interactive panel that grows out of its trigger and stays on screen.
-- [@virtari-packages/native-primitives](/ai/skills/virtari-native-primitives/SKILL.md): Behaviour without a look of its own: Pressable, Overlay, presence, anchoring, Collapse, FieldFrame and the draggable selection.
+- [@virtari-packages/native-primitives](/ai/skills/virtari-native-primitives/SKILL.md): Behaviour without a look of its own: Pressable, Overlay, presence, anchoring, Collapse and FieldFrame.
 - [@virtari-packages/native-progress](/ai/skills/virtari-native-progress/SKILL.md): How much is done, as a bar or a ring, or that work goes on when the amount is unknown.
 - [@virtari-packages/native-radio-group](/ai/skills/virtari-native-radio-group/SKILL.md): One choice out of a few, as radios, cards, pills or a segmented bar with a draggable tile.
 - [@virtari-packages/native-scroll-area](/ai/skills/virtari-native-scroll-area/SKILL.md): A scrolling region with edge fades, arrow buttons, an end-reached callback, or a marquee that can be dragged and paused.
@@ -159,7 +160,7 @@ Repository-generated reference for the current Virtari packages. Read individual
 - [@virtari-packages/native-surface-bordered](/ai/skills/virtari-native-surface-bordered/SKILL.md): The bordered surface mode for Virtari Native: surfaces separate by a line.
 - [@virtari-packages/native-surface-elevated](/ai/skills/virtari-native-surface-elevated/SKILL.md): The elevated surface mode for Virtari Native: surfaces separate by a shadow.
 - [@virtari-packages/native-surface-glass](/ai/skills/virtari-native-surface-glass/SKILL.md): The glass surface mode for Virtari Native: surfaces separate by a blurred backdrop, drawn with expo-blur.
-- [@virtari-packages/native-surface-liquid-glass](/ai/skills/virtari-native-surface-liquid-glass/SKILL.md): The liquid glass surface mode for Virtari Native: the system's Liquid Glass on iOS 26, and the blur of the glass mode elsewhere.
+- [@virtari-packages/native-surface-liquid-glass](/ai/skills/virtari-native-surface-liquid-glass/SKILL.md): The liquid glass surface mode for Virtari Native: clear glass with a lit rim on cards, bars, overlays and controls. The system's Liquid Glass on iOS 26, a thin blur before it, a lens on Android and a toned backdrop on the web.
 - [@virtari-packages/native-switch](/ai/skills/virtari-native-switch/SKILL.md): An on or off setting that takes effect at once, tapped or dragged.
 - [@virtari-packages/native-table](/ai/skills/virtari-native-table/SKILL.md): Table parts for small, hand-written tables, with measured columns, sideways scrolling, pinned columns, density, striping and selected rows.
 - [@virtari-packages/native-tabs](/ai/skills/virtari-native-tabs/SKILL.md): Tabs with nine looks, an indicator that travels on a spring and can be dragged, a list that scrolls, and panels that swipe.
@@ -173,6 +174,7 @@ Repository-generated reference for the current Virtari packages. Read individual
 - [@virtari-packages/native-toggle](/ai/skills/virtari-native-toggle/SKILL.md): A button that stays pressed, such as Bold or Favorite.
 - [@virtari-packages/native-tokens](/ai/skills/virtari-native-tokens/SKILL.md): The Virtari theme for React Native: color roles, spacing, sizes, radii, type, shadows, layers and spring laws, resolved from the web tokens.
 - [@virtari-packages/native-tooltip](/ai/skills/virtari-native-tooltip/SKILL.md): Short extra words about a control: hold it, hover it or focus it.
+- [@virtari-packages/native-travel](/ai/skills/virtari-native-travel/SKILL.md): The selection that travels: a spring-driven indicator a finger can drag between items, and the drop of clear glass it becomes.
 - [@virtari-packages/native-tree-view](/ai/skills/virtari-native-tree-view/SKILL.md): Nested rows that unfold in place, with optional single or multiple selection.
 - [@virtari-packages/native-utils](/ai/skills/virtari-native-utils/SKILL.md): Springs, fades and the small hooks every Virtari Native component is built with.
 - [@virtari-packages/native-visually-hidden](/ai/skills/virtari-native-visually-hidden/SKILL.md): Text that a screen reader speaks and nobody sees.

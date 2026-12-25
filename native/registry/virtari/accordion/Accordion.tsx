@@ -6,7 +6,7 @@ import IconCaretDownFilled from "@tabler/icons-react-native/IconCaretDownFilled"
 import IconChevronDown from "@tabler/icons-react-native/IconChevronDown";
 import IconMinus from "@tabler/icons-react-native/IconMinus";
 import IconPlus from "@tabler/icons-react-native/IconPlus";
-import { ContentStyleContext, Surface, controlText, useReducedMotion, useTheme } from "../../lib/core";
+import { ContentStyleContext, Surface, controlText, useControlGlass, useReducedMotion, useTheme } from "../../lib/core";
 import { Icon } from "../icons";
 import { Collapse, Pressable, type PressableProps } from "../../lib/primitives";
 import { Text, type TextStep } from "../text";
@@ -86,7 +86,9 @@ export function Accordion(all: AccordionProps) {
     </RootContext.Provider>
   );
   const radius = theme.radius.card;
-  if (variant === "contained") {
+  // In liquid glass a bordered group is one sheet of glass too, as on the web.
+  const glass = useControlGlass();
+  if (variant === "contained" || (variant === "bordered" && glass)) {
     return (
       <Surface {...props} radius={radius} style={[{ borderWidth: 1, borderColor: theme.color.borderMuted }, style]}>
         <View style={{ borderRadius: Math.max(0, radius - 1), overflow: "hidden" }}>{items}</View>
@@ -126,7 +128,15 @@ export function AccordionItem({ value, disabled: own, color: ownColor, style, ch
   const item = useMemo(() => ({ value, open, disabled, color, id }), [value, open, disabled, color, id]);
   const radius = theme.radius.card;
   const inside = <ItemContext.Provider value={item}>{children}</ItemContext.Provider>;
+  const glass = useControlGlass();
 
+  if (root.variant === "filled" && glass) {
+    return (
+      <Surface {...props} radius={radius} style={style}>
+        <View style={{ borderRadius: radius, overflow: "hidden" }}>{inside}</View>
+      </Surface>
+    );
+  }
   if (root.variant === "separated") {
     return (
       <Surface {...props} radius={radius} style={[{ borderWidth: 1, borderColor: open ? accordionPaint(theme, color).accent : theme.color.borderMuted }, style]}>

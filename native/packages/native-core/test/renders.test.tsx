@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { View } from "react-native";
 import { act, render as renderTree, screen } from "@testing-library/react-native";
-import { ThemeScope, VirtariProvider, useTheme } from "../src";
+import { ThemeScope, VirtariProvider, useGlassTheme, useTheme } from "../src";
 
 let renders = 0;
 const Consumer = () => { useTheme(); renders += 1; return <View testID="consumer" />; };
@@ -34,4 +34,15 @@ test("a changed value still reaches what reads the theme", async () => {
   expect(color).toBe("#111111");
   await view.rerender(<VirtariProvider theme="light" colors={{ primarySolid: "#222222" }}><Reader /></VirtariProvider>);
   expect(color).toBe("#222222");
+});
+
+test("every control on glass shares one inked theme, and it differs from the page's only in the muted inks", async () => {
+  const seen: ReturnType<typeof useTheme>[] = [];
+  const Control = ({ on }: { on: boolean }) => { seen.push(useGlassTheme(on)); return null; };
+  await renderTree(<VirtariProvider theme="light" motion="reduced"><Control on /><Control on /><Control on={false} /></VirtariProvider>);
+  const [first, second, plain] = seen.slice(-3);
+  expect(second).toBe(first);
+  expect(first).not.toBe(plain);
+  expect(first!.color.textMuted).not.toBe(plain!.color.textMuted);
+  expect(first!.color.text).toBe(plain!.color.text);
 });

@@ -31,6 +31,7 @@ React Native package of Virtari Native (snapshot 0.1.0). It mirrors the web pack
 - Inside a Field the controls read label, hint, invalid, required, disabled and read-only through useFieldControl. Their own label, description and errorMessage props work without one.
 - ScrollWheel is exported for other pickers: values, value, formatValue, onChange. It reports the value it is heading for when the finger lifts, and is one adjustable element with increment and decrement actions.
 - Calendar with apiRef, onViewChange and hideInternalActions lets a parent draw its own confirm bar for the month and year wheels, as the pickers do.
+- In liquid glass DateField, TimeField and the picker's field are clear glass, except with appearance ghost.
 
 ## Known limits and mistakes to avoid
 

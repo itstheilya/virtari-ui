@@ -60,7 +60,7 @@ const useStyles = createStyles((t) => ({
 | hover | the pressed state; `onHoverIn` exists only with a pointer |
 | `asChild` | `asChild`, through `Slot` or `Pressable` |
 
-The foundation packages: `native-core` (provider, `useTheme`, `createStyles`, `Surface`, `useDirection`, `useReducedMotion`, `Portal`, field context), `native-tokens` (the theme), `native-utils` (`springTo`, `fadeTo`, `useControllableState`, ref types), `native-primitives` (`Pressable`, `Slot`, `Overlay`, `usePresence`, `useAnchor`, `Collapse`, `FieldFrame`), `native-icons` (`<Icon icon={IconCheck} />`), `native-text` (`Text`, `Heading`), and one package per surface mode other than tonal: `native-surface-bordered`, `native-surface-elevated`, `native-surface-glass`, `native-surface-liquid-glass`.
+The foundation packages: `native-core` (provider, `useTheme`, `createStyles`, `Surface`, `useDirection`, `useReducedMotion`, `Portal`, field context), `native-tokens` (the theme), `native-utils` (`springTo`, `fadeTo`, `useControllableState`, ref types), `native-primitives` (`Pressable`, `Slot`, `Overlay`, `usePresence`, `useAnchor`, `Collapse`, `FieldFrame`), `native-travel` (`useTravel`, the selection that slides and can be dragged), `native-icons` (`<Icon icon={IconCheck} />`), `native-text` (`Text`, `Heading`), and one package per surface mode other than tonal: `native-surface-bordered`, `native-surface-elevated`, `native-surface-glass`, `native-surface-liquid-glass`.
 
 ## Rules
 

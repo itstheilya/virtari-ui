@@ -8,7 +8,8 @@
     "Variants: plain and ghost for settings inside a panel, contained or bordered for one framed group, separated or filled for cards of their own. contained and separated follow the surface style, so they turn to glass where panels do.",
     "Plain words in a trigger or content are styled for you. Pass elements for anything richer.",
     "Closed content is unmounted. Pass forceMount to AccordionContent to keep the state of a form inside.",
-    "FAQAccordion takes items with id, question and answer. It keeps its own state."
+    "FAQAccordion takes items with id, question and answer. It keeps its own state.",
+    "In liquid glass bordered and contained are one sheet of glass, and each item of separated and filled is its own. Plain and ghost have none."
   ],
   "pitfalls": [
     "Do not put a button inside AccordionTrigger. The whole row is one button and a screen reader would not reach the second one.",

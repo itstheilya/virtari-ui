@@ -19,6 +19,14 @@ React Native packages ship no stylesheet. Styles are objects built from the them
 - `PressableProps` (type) from `@virtari-packages/native-primitives`; source: `native/packages/native-primitives/src/index.ts`.
 - `PressScale` (type) from `@virtari-packages/native-primitives`; source: `native/packages/native-primitives/src/index.ts`.
 - `PressState` (type) from `@virtari-packages/native-primitives`; source: `native/packages/native-primitives/src/index.ts`.
+- `usePressMotion` (export) from `@virtari-packages/native-primitives`; source: `native/packages/native-primitives/src/index.ts`.
+- `LIQUID_PRESS` (export) from `@virtari-packages/native-primitives`; source: `native/packages/native-primitives/src/index.ts`.
+- `PressMotion` (type) from `@virtari-packages/native-primitives`; source: `native/packages/native-primitives/src/index.ts`.
+- `PressMotionOptions` (type) from `@virtari-packages/native-primitives`; source: `native/packages/native-primitives/src/index.ts`.
+- `PressContent` (export) from `@virtari-packages/native-primitives`; source: `native/packages/native-primitives/src/index.ts`.
+- `PRESS_LIGHT` (export) from `@virtari-packages/native-primitives`; source: `native/packages/native-primitives/src/index.ts`.
+- `PRESS_SWAP` (export) from `@virtari-packages/native-primitives`; source: `native/packages/native-primitives/src/index.ts`.
+- `PressContentProps` (type) from `@virtari-packages/native-primitives`; source: `native/packages/native-primitives/src/index.ts`.
 - `usePresence` (export) from `@virtari-packages/native-primitives`; source: `native/packages/native-primitives/src/index.ts`.
 - `Presence` (type) from `@virtari-packages/native-primitives`; source: `native/packages/native-primitives/src/index.ts`.
 - `PresenceOptions` (type) from `@virtari-packages/native-primitives`; source: `native/packages/native-primitives/src/index.ts`.
@@ -33,12 +41,10 @@ React Native packages ship no stylesheet. Styles are objects built from the them
 - `AnchorSide` (type) from `@virtari-packages/native-primitives`; source: `native/packages/native-primitives/src/index.ts`.
 - `Collapse` (export) from `@virtari-packages/native-primitives`; source: `native/packages/native-primitives/src/index.ts`.
 - `CollapseProps` (type) from `@virtari-packages/native-primitives`; source: `native/packages/native-primitives/src/index.ts`.
-- `useTravel` (export) from `@virtari-packages/native-primitives`; source: `native/packages/native-primitives/src/index.ts`.
-- `Travel` (type) from `@virtari-packages/native-primitives`; source: `native/packages/native-primitives/src/index.ts`.
-- `TravelBox` (type) from `@virtari-packages/native-primitives`; source: `native/packages/native-primitives/src/index.ts`.
-- `TravelOptions` (type) from `@virtari-packages/native-primitives`; source: `native/packages/native-primitives/src/index.ts`.
 - `FieldFrame` (export) from `@virtari-packages/native-primitives`; source: `native/packages/native-primitives/src/index.ts`.
 - `fieldFrameStyle` (export) from `@virtari-packages/native-primitives`; source: `native/packages/native-primitives/src/index.ts`.
+- `useFieldGlass` (export) from `@virtari-packages/native-primitives`; source: `native/packages/native-primitives/src/index.ts`.
+- `FIELD_GLASS_OUTLINE` (export) from `@virtari-packages/native-primitives`; source: `native/packages/native-primitives/src/index.ts`.
 - `FieldFrameProps` (type) from `@virtari-packages/native-primitives`; source: `native/packages/native-primitives/src/index.ts`.
 - `FieldFrameState` (type) from `@virtari-packages/native-primitives`; source: `native/packages/native-primitives/src/index.ts`.
 - `FieldStatus` (type) from `@virtari-packages/native-primitives`; source: `native/packages/native-primitives/src/index.ts`.
@@ -88,13 +94,15 @@ export interface FieldFrameState {
   readOnly?: boolean;
   status?: FieldStatus;
   radius?: number;
+  /** The field lies on `ControlGlass`: its fill is the glass, and an invalid one takes an outline. Ask `useFieldGlass`. */
+  glass?: boolean;
 }
 ```
 
 Source: `native/packages/native-primitives/src/FieldFrame.tsx`
 
 ```tsx
-export function fieldFrameStyle(theme: Theme, { focused, hovered, disabled, readOnly, status, radius = theme.radius.input }: FieldFrameState): ViewStyle;
+export function fieldFrameStyle(theme: Theme, { focused, hovered, disabled, readOnly, status, radius = theme.radius.input, glass = false }: FieldFrameState): ViewStyle;
 ```
 
 Source: `native/packages/native-primitives/src/FieldFrame.tsx`
@@ -175,8 +183,18 @@ Source: `native/packages/native-primitives/src/Pressable.tsx`
 export interface PressableProps extends Omit<RNPressableProps, "style" | "children" | "ref"> {
   /** Spring under the finger. `none` for rows and links. */
   scale?: PressScale;
-  /** A soft light where the finger landed, in this color or the label color. */
+  /** A soft light where the finger landed, in this color or the label color. It spreads as it fades. */
   light?: boolean | string;
+  /** Glass: the control swells under a press instead of giving. */
+  swell?: boolean;
+  /** A held finger pulls the control a few points after it, stretched like gel, and it swings back. */
+  pull?: boolean;
+  /** When this value changes, the control swells once and is lit at its middle: something has succeeded. */
+  pulse?: unknown;
+  /** Another body that moves in place of this control: the bar of an attached group. From `usePressMotion`. */
+  body?: PressMotion;
+  /** Drawn first, beneath the light and the content: the control's glass. */
+  under?: ReactNode;
   /** Corner radius, needed to clip the light and shape the focus ring. */
   radius?: number;
   /** Focus ring color. Pass `false` when the component draws its own. */
@@ -193,10 +211,64 @@ export interface PressableProps extends Omit<RNPressableProps, "style" | "childr
 Source: `native/packages/native-primitives/src/Pressable.tsx`
 
 ```tsx
-export function Pressable({
-  scale = "none", light = false, radius = 0, ring, ringInset = false, asChild, disabled, hitSlop, style, children,
-  onPressIn, onPressOut, onHoverIn, onHoverOut, onFocus, onBlur, onLayout, onKeyDown, accessibilityState, ref, ...props
-}: PressableProps);
+export function Pressable(props: PressableProps);
+```
+
+Source: `native/packages/native-primitives/src/PressLight.tsx`
+
+```tsx
+export interface PressLightValues {
+  glow: SharedValue<number>;
+  spread: SharedValue<number>;
+  /** Where the light is, from the control's middle. */
+  spot: SharedValue<{ x: number; y: number }>;
+  show(x: number, y: number): void;
+  hide(wait?: number): void;
+}
+```
+
+Source: `native/packages/native-primitives/src/PressLight.tsx`
+
+```tsx
+export function usePressLight(reduced: boolean): PressLightValues;
+```
+
+Source: `native/packages/native-primitives/src/PressLight.tsx`
+
+```tsx
+export interface PressLightProps {
+  light: PressLightValues;
+  color: string;
+  radius: number;
+  /** The control's width, which the light is as wide as. */
+  width: number;
+}
+```
+
+Source: `native/packages/native-primitives/src/PressLight.tsx`
+
+```tsx
+export function PressLight({ light, color, radius, width }: PressLightProps);
+```
+
+Source: `native/packages/native-primitives/src/PressLight.tsx`
+
+```tsx
+export interface PressContentProps {
+  /** When this value changes, the content comes in again out of a soft fade. Nothing plays for the first one. */
+  swap?: unknown;
+  /** Keeps its room and shows nothing, as under a spinner. */
+  hidden?: boolean;
+  style?: StyleProp<ViewStyle>;
+  children?: ReactNode;
+  ref?: Ref<ViewRef>;
+}
+```
+
+Source: `native/packages/native-primitives/src/PressLight.tsx`
+
+```tsx
+export function PressContent({ swap, hidden = false, style, children, ref }: PressContentProps);
 ```
 
 Source: `native/packages/native-primitives/src/Slot.tsx`
@@ -332,63 +404,68 @@ Source: `native/packages/native-primitives/src/usePresence.ts`
 export function usePresence(open: boolean, { spring = "slide", exit = 150, ready = true }: PresenceOptions = {}): Presence;
 ```
 
-Source: `native/packages/native-primitives/src/useTravel.ts`
+Source: `native/packages/native-primitives/src/usePressMotion.ts`
 
 ```tsx
-export interface TravelBox { x: number; y: number; w: number; h: number }
-```
-
-Source: `native/packages/native-primitives/src/useTravel.ts`
-
-```tsx
-export interface TravelOptions {
-  /** The selected value, or null when nothing is. */
-  value: string | null;
-  onSelect: (value: string) => void;
-  orientation?: "horizontal" | "vertical";
-  /** Pick the indicator up and drag it. Default true. */
-  draggable?: boolean;
-  /** Where the indicator rests on an item, for an underline or an inset pill. Must be a worklet-free pure function. */
-  boxOf?: (item: TravelBox) => TravelBox;
-  /** Points it grows while held. Default 4. */
-  lift?: number;
-  /** Points it can be pulled past the ends. Default 12. */
-  give?: number;
-  /**
-   * The track sits in a scroll view that scrolls along it. On web the track then leaves panning to the browser,
-   * and the selected item must carry `touchAction: "pan-y"` (or `"pan-x"` when vertical) itself to be draggable.
-   */
-  scrolls?: boolean;
+export interface PressMotionOptions {
+  /** What the body's scale goes to under a press. 1 leaves it alone. */
+  to?: number;
+  /** Glass: the body swells under a press instead. */
+  swell?: boolean;
+  /** A held finger pulls the body after it. */
+  pull?: boolean;
+  reduced?: boolean;
+  /** The view that moves, when it is not the one that is pressed: the bar of an attached group. */
+  host?: RefObject<unknown>;
 }
 ```
 
-Source: `native/packages/native-primitives/src/useTravel.ts`
+Source: `native/packages/native-primitives/src/usePressMotion.ts`
 
 ```tsx
-export interface Travel {
-  /** Give every item this as `onLayout`. Items must be direct children of the track. */
-  onItemLayout: (value: string, disabled?: boolean) => (event: LayoutChangeEvent) => void;
-  /** Give every item this as `onPress`. Browsers also report a press when a drag that began on the item ends, and this drops it. */
-  onItemPress: (value: string) => () => void;
-  /** Call when an item unmounts. */
-  removeItem: (value: string) => void;
-  /** Wrap the track in `<GestureDetector gesture={travel.gesture} touchAction={vertical ? "pan-x" : "pan-y"}>`. */
-  gesture: ReturnType<typeof usePanGesture>;
-  /**
-   * For an `Animated.View` inside a `StyleSheet.absoluteFill` parent with `direction: "ltr"`,
-   * because item boxes are measured from the physical left.
-   */
-  indicatorStyle: ViewStyle;
-  /** Value under the finger while dragging, otherwise the selected one. For labels that change with it. */
-  active: SharedValue<string | null>;
-  dragging: SharedValue<boolean>;
+export type PressRect = { left: number; top: number; width: number; height: number };
+```
+
+Source: `native/packages/native-primitives/src/usePressMotion.ts`
+
+```tsx
+export interface PressMotion {
+  /** For the view that moves. */
+  readonly body: StyleProp<ViewStyle>;
+  /** How much of the body's change of shape its content undoes. Read it through `PressContent`. */
+  readonly shape: { size: SharedValue<number>; tx: SharedValue<number>; ty: SharedValue<number>; gx: SharedValue<number>; gy: SharedValue<number>; box: SharedValue<Box> };
+  measure(width: number, height: number): void;
+  /** `at` is the body's box on screen, when the caller knows it better than the event does. */
+  down(event?: GestureResponderEvent, at?: PressRect | null): void;
+  move(event: GestureResponderEvent): void;
+  up(): void;
+  /** Swell once and let go, for something that has just succeeded. */
+  pulse(): void;
 }
 ```
 
-Source: `native/packages/native-primitives/src/useTravel.ts`
+Source: `native/packages/native-primitives/src/usePressMotion.ts`
 
 ```tsx
-export function useTravel({ value, onSelect, orientation = "horizontal", draggable = true, boxOf = identity, lift = 4, give = 12, scrolls = false }: TravelOptions): Travel;
+export function pressPose(k: number, gx: number, gy: number, tx: number, ty: number, w: number, h: number);
+```
+
+Source: `native/packages/native-primitives/src/usePressMotion.ts`
+
+```tsx
+export function touchPoint(event: GestureResponderEvent): Point | null;
+```
+
+Source: `native/packages/native-primitives/src/usePressMotion.ts`
+
+```tsx
+export function boxOf(target: unknown): PressRect | null;
+```
+
+Source: `native/packages/native-primitives/src/usePressMotion.ts`
+
+```tsx
+export function usePressMotion({ to = 1, swell = false, pull = false, reduced = false, host }: PressMotionOptions): PressMotion;
 ```
 
 Source: `native/packages/native-primitives/src/useWindowClass.ts`
@@ -424,11 +501,12 @@ export function useWindowClass(): WindowClass;
 - `native/packages/native-primitives/src/index.ts`
 - `native/packages/native-primitives/src/Overlay.tsx`
 - `native/packages/native-primitives/src/Pressable.tsx`
+- `native/packages/native-primitives/src/PressLight.tsx`
 - `native/packages/native-primitives/src/Slot.tsx`
 - `native/packages/native-primitives/src/SpinnerRing.tsx`
 - `native/packages/native-primitives/src/useAnchor.ts`
 - `native/packages/native-primitives/src/useKeyboard.ts`
 - `native/packages/native-primitives/src/usePresence.ts`
-- `native/packages/native-primitives/src/useTravel.ts`
+- `native/packages/native-primitives/src/usePressMotion.ts`
 - `native/packages/native-primitives/src/useWindowClass.ts`
 - `native/packages/native-primitives/package.json`

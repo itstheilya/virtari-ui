@@ -1,6 +1,6 @@
 import { createContext, useContext } from "react";
 import type { LayoutRectangle } from "react-native";
-import type { Travel } from "../../lib/primitives";
+import type { Travel } from "../../lib/travel";
 import type { BottomNavSize, BottomNavVariant } from "./BottomNav.tokens";
 
 export type BottomNavMatchStrategy = "exact" | "startsWith";

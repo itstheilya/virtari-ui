@@ -222,13 +222,13 @@
         "@virtari-native/virtari-core",
         "@virtari-native/virtari-license",
         "@virtari-native/virtari-primitives",
+        "@virtari-native/virtari-travel",
         "@virtari-native/virtari-utils"
       ],
       "dependencies": [
         "react-native-gesture-handler@~3.3.0",
         "react-native-reanimated@4.7.1",
-        "react-native-safe-area-context@~5.11.1",
-        "react-native-worklets@0.13.3"
+        "react-native-safe-area-context@~5.11.1"
       ],
       "docs": "Import from \"./src/virtari/components/bottom-nav\". The source is yours to edit.",
       "author": "Virtari",
@@ -910,6 +910,7 @@
         "@virtari-native/virtari-core",
         "@virtari-native/virtari-license",
         "@virtari-native/virtari-primitives",
+        "@virtari-native/virtari-travel",
         "@virtari-native/virtari-utils"
       ],
       "dependencies": [
@@ -2163,6 +2164,27 @@
       ]
     },
     {
+      "name": "fonts",
+      "type": "registry:ui",
+      "title": "Fonts",
+      "description": "The Virtari typefaces for React Native: Geist, Geist Mono, Vazirmatn for Persian and Readex Pro for Arabic, chosen by language and loaded with expo-font.",
+      "dependencies": [
+        "expo-font@~58.0.12"
+      ],
+      "docs": "Import from \"./src/virtari/components/fonts\". The source is yours to edit.",
+      "author": "Virtari",
+      "files": [
+        {
+          "path": "registry/virtari/fonts/index.ts",
+          "type": "registry:file",
+          "target": "~/src/virtari/components/fonts/index.ts"
+        }
+      ],
+      "registryDependencies": [
+        "@virtari-native/virtari-license"
+      ]
+    },
+    {
       "name": "form",
       "type": "registry:ui",
       "title": "Form",
@@ -2742,13 +2764,13 @@
         "@virtari-native/virtari-core",
         "@virtari-native/virtari-license",
         "@virtari-native/virtari-primitives",
+        "@virtari-native/virtari-travel",
         "@virtari-native/virtari-utils"
       ],
       "dependencies": [
         "@tabler/icons-react-native@^3.62.0",
         "react-native-gesture-handler@~3.3.0",
-        "react-native-reanimated@4.7.1",
-        "react-native-worklets@0.13.3"
+        "react-native-reanimated@4.7.1"
       ],
       "docs": "Import from \"./src/virtari/components/pagination\". The source is yours to edit.",
       "author": "Virtari",
@@ -2893,14 +2915,13 @@
       "name": "virtari-primitives",
       "type": "registry:lib",
       "title": "Primitives",
-      "description": "Behaviour without a look of its own: Pressable, Overlay, presence, anchoring, Collapse, FieldFrame and the draggable selection.",
+      "description": "Behaviour without a look of its own: Pressable, Overlay, presence, anchoring, Collapse and FieldFrame.",
       "registryDependencies": [
         "@virtari-native/virtari-core",
         "@virtari-native/virtari-license",
         "@virtari-native/virtari-utils"
       ],
       "dependencies": [
-        "react-native-gesture-handler@~3.3.0",
         "react-native-reanimated@4.7.1",
         "react-native-safe-area-context@~5.11.1",
         "react-native-svg@15.16.0",
@@ -2923,6 +2944,11 @@
           "path": "registry/virtari/virtari-primitives/Overlay.tsx",
           "type": "registry:file",
           "target": "~/src/virtari/lib/primitives/Overlay.tsx"
+        },
+        {
+          "path": "registry/virtari/virtari-primitives/PressLight.tsx",
+          "type": "registry:file",
+          "target": "~/src/virtari/lib/primitives/PressLight.tsx"
         },
         {
           "path": "registry/virtari/virtari-primitives/Pressable.tsx",
@@ -2960,9 +2986,9 @@
           "target": "~/src/virtari/lib/primitives/usePresence.ts"
         },
         {
-          "path": "registry/virtari/virtari-primitives/useTravel.ts",
+          "path": "registry/virtari/virtari-primitives/usePressMotion.ts",
           "type": "registry:file",
-          "target": "~/src/virtari/lib/primitives/useTravel.ts"
+          "target": "~/src/virtari/lib/primitives/usePressMotion.ts"
         },
         {
           "path": "registry/virtari/virtari-primitives/useWindowClass.ts",
@@ -3030,12 +3056,12 @@
         "@virtari-native/virtari-core",
         "@virtari-native/virtari-license",
         "@virtari-native/virtari-primitives",
+        "@virtari-native/virtari-travel",
         "@virtari-native/virtari-utils"
       ],
       "dependencies": [
         "react-native-gesture-handler@~3.3.0",
-        "react-native-reanimated@4.7.1",
-        "react-native-worklets@0.13.3"
+        "react-native-reanimated@4.7.1"
       ],
       "docs": "Import from \"./src/virtari/components/radio-group\". The source is yours to edit.",
       "author": "Virtari",
@@ -4272,6 +4298,7 @@
       "registryDependencies": [
         "@virtari-native/virtari-core",
         "@virtari-native/virtari-license",
+        "@virtari-native/virtari-travel",
         "@virtari-native/virtari-utils"
       ],
       "dependencies": [
@@ -4462,27 +4489,86 @@
       "name": "surface-liquid-glass",
       "type": "registry:lib",
       "title": "Surface Liquid Glass",
-      "description": "The liquid glass surface mode for Virtari Native: the system's Liquid Glass on iOS 26, and the blur of the glass mode elsewhere.",
+      "description": "The liquid glass surface mode for Virtari Native: clear glass with a lit rim on cards, bars, overlays and controls. The system's Liquid Glass on iOS 26, a thin blur before it, a lens on Android and a toned backdrop on the web.",
       "registryDependencies": [
         "@virtari-native/surface-glass",
         "@virtari-native/virtari-license",
         "@virtari-native/virtari-tokens"
       ],
       "dependencies": [
-        "expo-glass-effect@~58.0.6"
+        "expo-blur@~58.0.7",
+        "expo-glass-effect@~58.0.6",
+        "expo@~58.1.5",
+        "react-native-reanimated@4.7.1",
+        "react-native-worklets@0.13.3"
       ],
-      "docs": "Import its mode from \"./src/virtari/surfaces/liquid-glass\" and pass it to the provider: <VirtariProvider surfaceStyle={…}>. Install only the modes the app uses.",
+      "docs": "It has Android code. Add \"expo\": { \"autolinking\": { \"nativeModulesDir\": \"./src/virtari/native-modules\" } } to package.json (or move src/virtari/native-modules/virtari-surface-liquid-glass into the app's own modules folder) and rebuild the app. Until then Android draws a plain tint. Import its mode from \"./src/virtari/surfaces/liquid-glass\" and pass it to the provider: <VirtariProvider surfaceStyle={…}>. Install only the modes the app uses.",
       "author": "Virtari",
       "files": [
+        {
+          "path": "registry/virtari/surface-liquid-glass/AndroidGlass.tsx",
+          "type": "registry:file",
+          "target": "~/src/virtari/surfaces/liquid-glass/AndroidGlass.tsx"
+        },
+        {
+          "path": "registry/virtari/surface-liquid-glass/LiquidLens.tsx",
+          "type": "registry:file",
+          "target": "~/src/virtari/surfaces/liquid-glass/LiquidLens.tsx"
+        },
         {
           "path": "registry/virtari/surface-liquid-glass/LiquidMaterial.tsx",
           "type": "registry:file",
           "target": "~/src/virtari/surfaces/liquid-glass/LiquidMaterial.tsx"
         },
         {
+          "path": "registry/virtari/surface-liquid-glass/color.ts",
+          "type": "registry:file",
+          "target": "~/src/virtari/surfaces/liquid-glass/color.ts"
+        },
+        {
           "path": "registry/virtari/surface-liquid-glass/index.ts",
           "type": "registry:file",
           "target": "~/src/virtari/surfaces/liquid-glass/index.ts"
+        },
+        {
+          "path": "registry/virtari/surface-liquid-glass/native/android/build.gradle",
+          "type": "registry:file",
+          "target": "~/src/virtari/native-modules/virtari-surface-liquid-glass/android/build.gradle"
+        },
+        {
+          "path": "registry/virtari/surface-liquid-glass/native/android/src/main/AndroidManifest.xml",
+          "type": "registry:file",
+          "target": "~/src/virtari/native-modules/virtari-surface-liquid-glass/android/src/main/AndroidManifest.xml"
+        },
+        {
+          "path": "registry/virtari/surface-liquid-glass/native/android/src/main/java/com/virtari/liquidglass/GlassBackdrop.kt",
+          "type": "registry:file",
+          "target": "~/src/virtari/native-modules/virtari-surface-liquid-glass/android/src/main/java/com/virtari/liquidglass/GlassBackdrop.kt"
+        },
+        {
+          "path": "registry/virtari/surface-liquid-glass/native/android/src/main/java/com/virtari/liquidglass/GlassCoordinator.kt",
+          "type": "registry:file",
+          "target": "~/src/virtari/native-modules/virtari-surface-liquid-glass/android/src/main/java/com/virtari/liquidglass/GlassCoordinator.kt"
+        },
+        {
+          "path": "registry/virtari/surface-liquid-glass/native/android/src/main/java/com/virtari/liquidglass/GlassLayer.kt",
+          "type": "registry:file",
+          "target": "~/src/virtari/native-modules/virtari-surface-liquid-glass/android/src/main/java/com/virtari/liquidglass/GlassLayer.kt"
+        },
+        {
+          "path": "registry/virtari/surface-liquid-glass/native/android/src/main/java/com/virtari/liquidglass/GlassShaders.kt",
+          "type": "registry:file",
+          "target": "~/src/virtari/native-modules/virtari-surface-liquid-glass/android/src/main/java/com/virtari/liquidglass/GlassShaders.kt"
+        },
+        {
+          "path": "registry/virtari/surface-liquid-glass/native/android/src/main/java/com/virtari/liquidglass/VirtariLiquidGlassModule.kt",
+          "type": "registry:file",
+          "target": "~/src/virtari/native-modules/virtari-surface-liquid-glass/android/src/main/java/com/virtari/liquidglass/VirtariLiquidGlassModule.kt"
+        },
+        {
+          "path": "registry/virtari/surface-liquid-glass/native/expo-module.config.json",
+          "type": "registry:file",
+          "target": "~/src/virtari/native-modules/virtari-surface-liquid-glass/expo-module.config.json"
         }
       ]
     },
@@ -4495,6 +4581,7 @@
         "@virtari-native/virtari-core",
         "@virtari-native/virtari-license",
         "@virtari-native/virtari-primitives",
+        "@virtari-native/virtari-travel",
         "@virtari-native/virtari-utils"
       ],
       "dependencies": [
@@ -4577,6 +4664,7 @@
         "@virtari-native/virtari-core",
         "@virtari-native/virtari-license",
         "@virtari-native/virtari-primitives",
+        "@virtari-native/virtari-travel",
         "@virtari-native/virtari-utils"
       ],
       "dependencies": [
@@ -5039,6 +5127,41 @@
       ]
     },
     {
+      "name": "virtari-travel",
+      "type": "registry:lib",
+      "title": "Travel",
+      "description": "The selection that travels: a spring-driven indicator a finger can drag between items, and the drop of clear glass it becomes.",
+      "registryDependencies": [
+        "@virtari-native/virtari-core",
+        "@virtari-native/virtari-license",
+        "@virtari-native/virtari-utils"
+      ],
+      "dependencies": [
+        "react-native-gesture-handler@~3.3.0",
+        "react-native-reanimated@4.7.1",
+        "react-native-worklets@0.13.3"
+      ],
+      "docs": "Import from \"./src/virtari/lib/travel\". The source is yours to edit.",
+      "author": "Virtari",
+      "files": [
+        {
+          "path": "registry/virtari/virtari-travel/TravelDrop.tsx",
+          "type": "registry:file",
+          "target": "~/src/virtari/lib/travel/TravelDrop.tsx"
+        },
+        {
+          "path": "registry/virtari/virtari-travel/index.ts",
+          "type": "registry:file",
+          "target": "~/src/virtari/lib/travel/index.ts"
+        },
+        {
+          "path": "registry/virtari/virtari-travel/useTravel.ts",
+          "type": "registry:file",
+          "target": "~/src/virtari/lib/travel/useTravel.ts"
+        }
+      ]
+    },
+    {
       "name": "tree-view",
       "type": "registry:ui",
       "title": "Tree View",
@@ -5233,6 +5356,7 @@
         "@virtari-native/virtari-primitives",
         "@virtari-native/virtari-shaders-core",
         "@virtari-native/virtari-tokens",
+        "@virtari-native/virtari-travel",
         "@virtari-native/virtari-utils",
         "@virtari-native/visually-hidden"
       ],

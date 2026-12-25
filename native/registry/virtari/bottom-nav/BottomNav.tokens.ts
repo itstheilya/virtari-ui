@@ -1,4 +1,5 @@
 import type { Intent, TextSize, Theme } from "../../lib/core";
+import { glassPill } from "../../lib/travel";
 import { withAlpha } from "../../lib/utils";
 
 export type BottomNavVariant = "material" | "ios" | "floating" | "underline";
@@ -22,15 +23,24 @@ export const RAIL_WIDTH = 80;
 /** Space between a floating bar and the screen edges. */
 export const FLOAT_MARGIN = { side: 24, bottom: 12 };
 
+/**
+ * The mark as a lens: the pill reaches `over` points past its item, a mark on its way has landed within `near` points,
+ * and it stays up `hang` milliseconds at the least.
+ */
+export const LENS = { over: 4, near: 8, hang: 220 };
+
 /** How the selected item is marked. `none` leaves it to color and weight. */
 export type BottomNavMark = "pill" | "capsule" | "underline" | "none";
 
-export function bottomNavPaint(theme: Theme, variant: BottomNavVariant) {
+/** `glassy`: the mode has a lens, so the pill and the capsule rest as the soft darker pill of a bar of glass. */
+export function bottomNavPaint(theme: Theme, variant: BottomNavVariant, glassy = false) {
   const mark: BottomNavMark = variant === "material" ? "pill" : variant === "floating" ? "capsule" : variant === "underline" ? "underline" : "none";
   const barRadius = variant === "floating" ? theme.radius.bottomNav : 0;
   const inset = theme.space[2];
   return {
     mark,
+    /** The mark takes its whole item. */
+    wide: glassy && mark !== "underline" && mark !== "none",
     barRadius,
     inset,
     itemRadius: variant === "floating" ? Math.max(0, barRadius - theme.space[1]) : theme.radius.navItem,
@@ -38,9 +48,10 @@ export function bottomNavPaint(theme: Theme, variant: BottomNavVariant) {
     inkActive: theme.color.primaryText,
     // Translucent, so the same mark sits on a solid bar and on glass.
     markFill: mark === "underline" ? theme.color.primarySolid
+      : glassy && mark !== "none" ? glassPill(theme)
       : mark === "capsule" ? withAlpha(theme.color.text, theme.stateOpacity.hover)
       : withAlpha(theme.color.primarySolid, theme.stateOpacity.pressed),
-    markRadius: mark === "capsule" ? Math.max(0, barRadius - theme.space[1]) : theme.radius.full,
+    markRadius: glassy && mark === "pill" ? theme.radius.full : mark === "capsule" ? Math.max(0, barRadius - theme.space[1]) : theme.radius.full,
   };
 }
 export type BottomNavPaint = ReturnType<typeof bottomNavPaint>;

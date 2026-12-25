@@ -38,7 +38,14 @@ React Native packages ship no stylesheet. Styles are objects built from the them
 - `useFieldControl` (export) from `@virtari-packages/native-core`; source: `native/packages/native-core/src/field.ts`.
 - `SurfaceProps` (type) from `@virtari-packages/native-core`; source: `native/packages/native-core/src/surface.tsx`.
 - `cornerStyle` (export) from `@virtari-packages/native-core`; source: `native/packages/native-core/src/surface.tsx`.
+- `GLASS_MUTED_INK` (export) from `@virtari-packages/native-core`; source: `native/packages/native-core/src/surface.tsx`.
 - `Surface` (export) from `@virtari-packages/native-core`; source: `native/packages/native-core/src/surface.tsx`.
+- `useControlGlass` (export) from `@virtari-packages/native-core`; source: `native/packages/native-core/src/surface.tsx`.
+- `ControlGlassProps` (type) from `@virtari-packages/native-core`; source: `native/packages/native-core/src/surface.tsx`.
+- `ControlGlass` (export) from `@virtari-packages/native-core`; source: `native/packages/native-core/src/surface.tsx`.
+- `useGlassLens` (export) from `@virtari-packages/native-core`; source: `native/packages/native-core/src/surface.tsx`.
+- `useGlassTheme` (export) from `@virtari-packages/native-core`; source: `native/packages/native-core/src/surface.tsx`.
+- `GlassInk` (export) from `@virtari-packages/native-core`; source: `native/packages/native-core/src/surface.tsx`.
 - `Portal` (export) from `@virtari-packages/native-core`; source: `native/packages/native-core/src/index.ts`.
 - `PortalHost` (export) from `@virtari-packages/native-core`; source: `native/packages/native-core/src/index.ts`.
 - `usePortalOrigin` (export) from `@virtari-packages/native-core`; source: `native/packages/native-core/src/index.ts`.
@@ -133,6 +140,8 @@ export interface SurfaceProps extends Omit<ViewProps, "role" | "ref"> {
   flat?: boolean;
   /** Lets the system glass react to touch, where it can. */
   interactive?: boolean;
+  /** Which piece of glass it is, in a mode that tells them apart. Default: from `role`, where an overlay is a `pane`. */
+  piece?: GlassPiece;
   children?: ReactNode;
   ref?: Ref<ViewRef>;
 }
@@ -141,7 +150,42 @@ export interface SurfaceProps extends Omit<ViewProps, "role" | "ref"> {
 Source: `native/packages/native-core/src/surface.tsx`
 
 ```tsx
-export function Surface({ role = "surface", radius = 0, flat = false, interactive, style, children, ref, ...props }: SurfaceProps);
+export function Surface({ role = "surface", radius = 0, flat = false, interactive, piece = role === "surface" ? "card" : role === "navigation" ? "control" : "pane", style, children, ref, ...props }: SurfaceProps);
+```
+
+Source: `native/packages/native-core/src/surface.tsx`
+
+```tsx
+export function useControlGlass();
+```
+
+Source: `native/packages/native-core/src/surface.tsx`
+
+```tsx
+export interface ControlGlassProps {
+  radius: number;
+  /** Translucent color of a state, laid into the glass. */
+  dye?: string;
+  interactive?: boolean;
+}
+```
+
+Source: `native/packages/native-core/src/surface.tsx`
+
+```tsx
+export function ControlGlass({ radius, dye, interactive = false }: ControlGlassProps);
+```
+
+Source: `native/packages/native-core/src/surface.tsx`
+
+```tsx
+export function useGlassLens();
+```
+
+Source: `native/packages/native-core/src/surface.tsx`
+
+```tsx
+export function GlassInk({ on, children }: { on: boolean; children?: ReactNode });
 ```
 
 Source: `native/packages/native-core/src/text.tsx`

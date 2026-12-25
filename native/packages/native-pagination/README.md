@@ -13,7 +13,7 @@ Copy the source into an app that is [set up for Virtari Native](https://github.c
 npx virtari add pagination
 ```
 
-It uses `@tabler/icons-react-native`, `react-native-gesture-handler`, `react-native-reanimated`, `react-native-worklets`. The package itself is not on a registry yet.
+It uses `@tabler/icons-react-native`, `react-native-gesture-handler`, `react-native-reanimated`. The package itself is not on a registry yet.
 
 The app needs one `VirtariProvider` at its root. See the [Virtari Native README](https://github.com/itstheilya/virtari-ui/tree/main/native#readme).
 
@@ -46,6 +46,7 @@ From the example page (`Orders`):
 - Rows per page is a segmented control of pageSizeOptions, because a few sizes are better seen at once on a phone than opened from a menu. Reset page to 0 when the size changes.
 - Pass labels to translate every built-in word: navigation, previous, next, page(number), rowsPerPage and range({ start, end, total }).
 - siblingCount is how many numbers show in the middle window. Left out, it is 3 on a phone and 5 or 7 where the control's own width has room for full-size cells, so it also fits a narrow column on a tablet. The window keeps its size at both ends.
+- With liquidGlass the highlight lifts into a drop of clear glass while held, dragged or on its way, and resting a finger on another number draws it over.
 
 ## Limits and mistakes to avoid
 

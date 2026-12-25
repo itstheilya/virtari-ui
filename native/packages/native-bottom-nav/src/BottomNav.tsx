@@ -1,14 +1,14 @@
 import { useCallback, useEffect, useId, useMemo, useRef, useState, type ReactNode, type Ref } from "react";
 import { Platform, StyleSheet, View, type GestureResponderEvent, type LayoutChangeEvent, type LayoutRectangle, type ViewProps, type ViewStyle } from "react-native";
 import { GestureDetector } from "react-native-gesture-handler";
-import Animated, { useAnimatedReaction, useAnimatedStyle, useSharedValue } from "react-native-reanimated";
+import Animated, { useAnimatedStyle, useSharedValue } from "react-native-reanimated";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
-import { scheduleOnRN } from "react-native-worklets";
-import { BaseText, ContentStyleContext, Surface, directionProps, useDirection, useReducedMotion, useTheme } from "@virtari-packages/native-core";
-import { Pressable, useTravel, useWindowClass, type PressableProps, type TravelBox } from "@virtari-packages/native-primitives";
+import { BaseText, ContentStyleContext, Surface, directionProps, useDirection, useGlassLens, useReducedMotion, useTheme } from "@virtari-packages/native-core";
+import { Pressable, useWindowClass, type PressableProps } from "@virtari-packages/native-primitives";
+import { DROP_BAR, TravelDrop, useTravel, type TravelBox } from "@virtari-packages/native-travel";
 import { composeHandlers, springTo, type ViewRef } from "@virtari-packages/native-utils";
 import {
-  BADGE, BOTTOM_NAV_SIZES, FAB, FLOAT_MARGIN, PILL_REACH, RAIL_WIDTH, UNDERLINE, bottomNavPaint, fabPaint,
+  BADGE, BOTTOM_NAV_SIZES, FAB, FLOAT_MARGIN, LENS, PILL_REACH, RAIL_WIDTH, UNDERLINE, bottomNavPaint, fabPaint,
   type BottomNavFabColor, type BottomNavSize, type BottomNavVariant,
 } from "./BottomNav.tokens";
 import { BottomNavContext, matchesCurrent, useBottomNav, type BottomNavContextValue, type BottomNavLayout, type BottomNavMatchStrategy } from "./context";
@@ -61,7 +61,9 @@ export function BottomNav({
   const rtl = useDirection() === "rtl";
   const layout = useBottomNavLayout(wanted);
   const rail = layout === "rail";
-  const paint = bottomNavPaint(theme, variant);
+  // Where the mode has a lens, the mark is a soft pill as wide as its item, which lifts into the lens.
+  const glassy = useGlassLens() !== null;
+  const paint = bottomNavPaint(theme, variant, glassy);
   const floating = variant === "floating";
   const marked = animatedIndicator && paint.mark !== "none";
   const iconSize = BOTTOM_NAV_SIZES[size].icon;
@@ -78,13 +80,10 @@ export function BottomNav({
 
   const travel = useTravel({
     value: marked ? active : null, onSelect: press, draggable: draggable && marked, orientation: rail ? "vertical" : "horizontal",
-    boxOf: paint.mark !== "underline" ? undefined : !rail ? underline : rtl ? sidelineRight : sideline,
+    boxOf: paint.mark !== "underline" ? (paint.wide && !rail ? reaching : undefined) : !rail ? underline : rtl ? sidelineRight : sideline,
+    lens: paint.mark !== "underline", near: LENS.near, hang: LENS.hang,
   });
-  const [hot, setHot] = useState<string | null>(null);
-  useAnimatedReaction(
-    () => (travel.dragging.value ? travel.active.value : null),
-    (now, before) => { if (now !== before) scheduleOnRN(setHot, now); },
-  );
+  const { hot } = travel;
 
   /* The mark hugs the icon or spans part of the item, so its box is built from both measurements. */
   const parts = useRef(new Map<string, { item?: LayoutRectangle; icon?: LayoutRectangle }>());
@@ -97,11 +96,11 @@ export function BottomNav({
     if (!item || !icon) return;
     // The pill is told its own box, which is also what a finger grabs. The other marks are grabbed by the whole item.
     // Beside its label the icon is off centre, so the pill takes the whole item.
-    const mark = paint.mark === "pill" && layout !== "compact"
+    const mark = paint.mark === "pill" && layout !== "compact" && !paint.wide
       ? { x: item.x + icon.x + icon.width / 2 - iconSize / 2 - PILL_REACH.x, y: item.y + icon.y, width: iconSize + PILL_REACH.x * 2, height: icon.height }
       : item;
     onItemLayout(id, items.current.get(id)?.disabled)({ nativeEvent: { layout: mark } } as LayoutChangeEvent);
-  }, [iconSize, onItemLayout, paint.mark, layout]);
+  }, [iconSize, onItemLayout, paint.mark, paint.wide, layout]);
 
   const context = useMemo<BottomNavContextValue>(
     () => ({ variant, layout, size, currentPath, matchStrategy, travel: marked ? travel : null, hot, setItem, place }),
@@ -172,6 +171,7 @@ export function BottomNav({
               </View>
             ) : null}
             <BottomNavContext.Provider value={context}>{children}</BottomNavContext.Provider>
+            {marked ? <TravelDrop travel={travel} radius={paint.markRadius} growth={DROP_BAR} /> : null}
           </View>
         </GestureDetector>
       </Surface>
@@ -182,6 +182,8 @@ export function BottomNav({
 /** In a rail the line runs down the edge of the screen. Boxes are measured from the physical left. */
 const sideline = (item: TravelBox): TravelBox => ({ x: 0, y: item.y + (item.h * (1 - UNDERLINE.span)) / 2, w: UNDERLINE.thickness, h: item.h * UNDERLINE.span });
 const sidelineRight = (item: TravelBox): TravelBox => ({ ...sideline(item), x: item.x + item.w - UNDERLINE.thickness });
+/** The pill of a bar of glass reaches a little past its item at each side. */
+const reaching = (item: TravelBox): TravelBox => ({ ...item, x: item.x - LENS.over, w: item.w + LENS.over * 2 });
 /** A short line along the top edge of the bar. */
 const underline = (item: TravelBox): TravelBox => ({ x: item.x + (item.w * (1 - UNDERLINE.span)) / 2, y: 0, w: item.w * UNDERLINE.span, h: UNDERLINE.thickness });
 
@@ -208,7 +210,7 @@ export function BottomNavItem({
   const theme = useTheme();
   const { variant, layout, size, currentPath, matchStrategy, travel, hot, setItem, place } = useBottomNav();
   const id = useId();
-  const paint = bottomNavPaint(theme, variant);
+  const paint = bottomNavPaint(theme, variant, useGlassLens() !== null);
   const metrics = BOTTOM_NAV_SIZES[size];
   const active = ownActive ?? matchesCurrent(href, currentPath, matchStrategy);
   // While the mark is dragged, the item under it reads as the active one.

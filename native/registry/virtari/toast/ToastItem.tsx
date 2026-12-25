@@ -203,7 +203,7 @@ export function ToastItem({ toast, place, bottom, toward, paused, reader, timerM
         onAccessibilityEscape={dismissible ? () => toastStore.close(id) : undefined}
         style={[styles.item, bottom ? styles.fromBottom : styles.fromTop, { zIndex: 100 - index }, placed]}
       >
-        <Surface role="overlay" radius={theme.radius.toast} style={[styles.surface, { borderWidth: 1, borderColor: theme.surface.overlay.border ?? theme.color.borderMuted }]}>
+        <Surface role="overlay" piece="notice" radius={theme.radius.toast} style={[styles.surface, { borderWidth: 1, borderColor: theme.surface.overlay.border ?? (theme.surface.overlay.kind === "liquid" ? "transparent" : theme.color.borderMuted) }]}>
           <View style={[styles.clip, { borderRadius: Math.max(0, theme.radius.toast - 1) }]}>
             <Animated.View
               {...live}

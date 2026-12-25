@@ -1,9 +1,10 @@
 import { useMemo, useState, type ReactNode } from "react";
 import { Platform, StyleSheet, View, type FocusEvent, type ViewStyle } from "react-native";
 import Animated, { useAnimatedReaction, useAnimatedStyle, useDerivedValue, useSharedValue, withSpring, type SharedValue } from "react-native-reanimated";
-import { ContentStyleContext, controlText, useReducedMotion, useTheme } from "../../lib/core";
+import { ContentStyleContext, controlText, useGlassLens, useReducedMotion, useTheme } from "../../lib/core";
+import { GlassDrop } from "../../lib/travel";
 import { SPRINGS, fadeTo, springTo } from "../../lib/utils";
-import { STRETCH, STRETCH_PER_SPEED, SWELL, sliderPaint } from "./Slider.tokens";
+import { LENS, STRETCH, STRETCH_PER_SPEED, SWELL, sliderPaint } from "./Slider.tokens";
 
 export interface SliderThumbProps {
   index: number;
@@ -42,6 +43,8 @@ export function SliderThumb({ index, places, held, span, vertical, area, size, b
   const paint = sliderPaint(theme);
   const [focused, setFocused] = useState(false);
   const enabled = !disabled && !readOnly;
+  // In a mode with a lens the held thumb is a drop of clear glass that shows the track through it.
+  const lensed = useGlassLens() !== null && !reduced;
 
   const swell = useDerivedValue(() => springTo(held.value === index ? 1 : 0, "press", reduced));
   const shown = useDerivedValue(() => {
@@ -60,10 +63,13 @@ export function SliderThumb({ index, places, held, span, vertical, area, size, b
   const travel = useAnimatedStyle(() => ({ transform: vertical ? [{ translateY: (places.value[index] ?? 0) - size / 2 }] : [{ translateX: (places.value[index] ?? 0) - size / 2 }] }));
   const ball = useAnimatedStyle(() => {
     const grown = 1 + swell.value * (SWELL - 1), long = grown * (1 + flex.value), thin = grown * (1 - flex.value * 0.45);
-    return { transform: [{ scaleX: vertical ? thin : long }, { scaleY: vertical ? long : thin }] };
+    // The white thumb gives way to the lens, which grows by its own amounts.
+    if (lensed) return { opacity: 1 - Math.min(1, Math.max(0, swell.value)), transform: [{ scaleX: 1 }, { scaleY: 1 }] };
+    return { opacity: 1, transform: [{ scaleX: vertical ? thin : long }, { scaleY: vertical ? long : thin }] };
   });
+  const thick = LENS.tall - 1, long = LENS.tall * LENS.long - 1;
 
-  const reach = (size * SWELL) / 2 + theme.space[1.5];
+  const reach = (size * (lensed ? LENS.tall : SWELL)) / 2 + theme.space[1.5];
   const width = useSharedValue(0);
   /** The bubble is above the thumb. Near an end it stays over the slider instead of leaving the screen. */
   const popped = useAnimatedStyle(() => {
@@ -134,6 +140,7 @@ export function SliderThumb({ index, places, held, span, vertical, area, size, b
             ball,
           ]}
         />
+        {lensed ? <GlassDrop lift={swell} radius={size / 2} width={size} height={size} growth={vertical ? { x: thick, y: long } : { x: long, y: thick }} stretch={flex} vertical={vertical} /> : null}
       </Animated.View>
       {bubble === null ? null : (
         // Bottom edge on the top edge of the slider, then moved into place.
