@@ -38,7 +38,7 @@ export function SiteSearchButton({ onClick }: { onClick: () => void }) {
   const platform = useKeyboardPlatform();
   return (
     <Button variant="ghost" color="contrast" className="site-search" onClick={onClick} aria-label={say("Search", "جست‌وجو")} aria-haspopup="dialog" aria-keyshortcuts={ariaKeyShortcuts("mod+k", platform)}>
-      <IconSearch size={18} />
+      <IconSearch />
       <span className="site-search-text">{say("Search", "جست‌وجو")}</span>
       <KbdShortcut combo="mod+k" />
     </Button>
@@ -67,14 +67,14 @@ export function SiteSearch({ open, onOpenChange, activePage, onNavigate }: SiteS
   const item = (path: string, prefix = "") => (
     <CommandItem key={prefix + path} value={`${prefix}${pageLabel(path)} ${path}`} onSelect={() => follow(path)}
       leftSection={<span className="site-search-icon">{getPageIcon(path)}</span>}
-      rightSection={<IconCornerDownLeft className="site-search-enter" size={16} aria-hidden="true" />}>{pageLabel(path)}</CommandItem>
+      rightSection={<IconCornerDownLeft className="site-search-enter" aria-hidden="true" />}>{pageLabel(path)}</CommandItem>
   );
 
   return (
     <CommandDialog open={open} onOpenChange={change} hotkey="mod+k" className="site-search-dialog" title={say("Search", "جست‌وجو")} description={say("Find a component or guide.", "یک کامپوننت یا راهنما پیدا کنید.")}>
       <CommandInput value={query} onValueChange={setQuery} placeholder={say("Search components and guides", "جست‌وجوی کامپوننت‌ها و راهنماها")}
-        leftSection={<IconSearch size={20} />}
-        rightSection={<Button variant="ghost" color="contrast" size="sm" aria-label={say("Close search", "بستن جست‌وجو")} onClick={() => onOpenChange(false)}><IconX size={18} /></Button>} />
+        leftSection={<IconSearch />}
+        rightSection={<Button variant="ghost" color="contrast" size="sm" aria-label={say("Close search", "بستن جست‌وجو")} onClick={() => onOpenChange(false)}><IconX /></Button>} />
       <CommandList>
         <CommandEmpty>
           <span className="site-search-empty">

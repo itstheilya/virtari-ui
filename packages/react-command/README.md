@@ -142,7 +142,7 @@ Styles sit in the `design-system.components` cascade layer.
 
 ```tsx
 <CommandDialog open={open} onOpenChange={setOpen}>
-  <CommandInput leftSection={<IconSearch size={20} />} rightSection={<CloseButton />} placeholder="Search" />
+  <CommandInput leftSection={<IconSearch />} rightSection={<CloseButton />} placeholder="Search" />
   <CommandList>…</CommandList>
   <CommandFooter>Press Enter to open</CommandFooter>
 </CommandDialog>

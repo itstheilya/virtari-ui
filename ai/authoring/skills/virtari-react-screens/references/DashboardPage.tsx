@@ -153,7 +153,7 @@ export function DashboardPage() {
                       aria-label="Open navigation"
                       className="dashboard__menu"
                     >
-                      <Icon icon={IconMenu2} size="sm" />
+                      <Icon icon={IconMenu2} />
                     </Button>
                   </DrawerTrigger>
                   <DrawerContent>
@@ -213,7 +213,7 @@ export function DashboardPage() {
             <Cluster gap="md" align="center">
               <InputWrapper className="dashboard__search">
                 <InputIcon side="start">
-                  <Icon icon={IconSearch} size="sm" />
+                  <Icon icon={IconSearch} />
                 </InputIcon>
                 <Input
                   type="search"
@@ -237,7 +237,7 @@ export function DashboardPage() {
               </Select>
               <DatePicker aria-label="Order date" />
               <Button variant="outline" iconOnly aria-label="Refresh orders">
-                <Icon icon={IconRefresh} size="sm" />
+                <Icon icon={IconRefresh} />
               </Button>
             </Cluster>
 

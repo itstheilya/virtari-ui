@@ -102,7 +102,7 @@ export function SettingsDrawer({
         <DrawerHeader className="settings-head">
           <DrawerTitle>{t("settings.title")}</DrawerTitle>
           <DrawerDescription className="site-hidden-heading">{t("settings.description")}</DrawerDescription>
-          <DrawerClose asChild><Button variant="ghost" color="contrast" aria-label={t("settings.close")}><IconX size={18} /></Button></DrawerClose>
+          <DrawerClose asChild><Button variant="ghost" color="contrast" aria-label={t("settings.close")}><IconX /></Button></DrawerClose>
         </DrawerHeader>
         <DrawerBody className="settings-body">
           <ScrollArea className="settings-scroll" viewportProps={{ role: "region", "aria-label": t("settings.title") }}><div className="settings-parts">

@@ -113,7 +113,8 @@ Rules that follow from the tables:
 | Control height, comfortable | `--vds-size-lg` (40px) |
 | Control height, touch | `--vds-size-xl` (44px) or larger |
 | Full control ramp | `--vds-size-2xs` 24, `-xs` 28, `-sm` 32, `-md` 36, `-lg` 40, `-xl` 44, `-2xl` 52, `-3xl` 64. Not every component supports every size. |
-| Icon | `Icon size`: xs 12, sm 16, md 20 (default), lg 24, xl 32 |
+| Icon that stands alone, outside a control | `Icon size`: xs 12, sm 16, md 20 (default), lg 24, xl 32 |
+| Icon inside a control | nothing. The control sets it; see "Icons in controls" |
 | Avatar | `Avatar size`: xs 24, sm 32, md 36 (default), lg 44, xl 52 |
 | Popover, menu, dialog width; a fixed-width control such as a search field | `--vds-surface-width-xs` (320) to `--vds-surface-width-2xl` (1280) |
 | Page content width | `Container width`, or `--vds-container-width-*` |
@@ -121,6 +122,23 @@ Rules that follow from the tables:
 | Sidebar | `--vds-sidebar-width-*`, `--vds-sidebar-rail-width` |
 
 An interactive target is never smaller than 24px, and never smaller than 44px on a touch screen. Text is never smaller than `--vds-text-xs` (12px). On touch screens use `size="lg"` or larger for text inputs so their text is 16px and the browser does not zoom.
+
+### Icons in controls
+
+**Never give an icon inside a control a size.** Write `<Button leftSection={<IconPlus />}>Create</Button>` or `<Icon icon={IconPlus} />`, with no `size`, `width`, `height`, class or style. The control gives every icon the one size that balances its text. A fixed `size={16}` stays 16px in every button, looks lost beside 16px text, and is the most common reason a button looks wrong.
+
+| Text of the control | Icon | Token | `Button`, `Tabs`, `SegmentedControl` size |
+| --- | --- | --- | --- |
+| 12px | 16px | `--vds-icon-beside-xs` | `2xs`, `xs` |
+| 14px | 20px | `--vds-icon-beside-sm` | `sm`, `md` |
+| 16px | 22px | `--vds-icon-beside-base` | `lg`, `xl` |
+| 18px | 24px | `--vds-icon-beside-lg` | `2xl` |
+| 20px | 28px | `--vds-icon-beside-xl` | `3xl` |
+
+- The same table holds for `Toggle`, `Chip`, `Nav`, `Input`, `CopyButton`, menu, command and select items: find the row by the control's text size. An icon-only button has the icon of a button of the same size with text, so the two match side by side.
+- A `Badge` is quieter: 12, 14, 14 and 16px for `xs`, `sm`, `md` and `lg`.
+- If an icon looks too small, the control is too small: choose a larger `size` on the control, not on the icon.
+- For a control of your own, use the token of the row that has its text size, `--vds-gap-icon` between the two (`--vds-gap-icon-compact` at 12px), and `--vds-icon-beside-stroke` as the stroke width.
 
 ### Shape
 
@@ -381,6 +399,7 @@ An error page is a full-height section of its own with the message in the exact 
 | VDS030 | raw-element | raw `<button>`, `<input>`, `<select>`, `<textarea>`, `<dialog>`, `<table>`, `<hr>`, also through `createElement`, `as=` or `motion.*`; `role="button"` and similar on a plain element; click handlers on non-interactive elements | the Virtari component |
 | VDS031 | package-import | importing `@virtari-packages/*` in a project that has `virtari.json` | import from the local target |
 | VDS032 | unnamed-control | a form control with no `id`, wrapping label or field, `aria-label` or `aria-labelledby`; an icon-only or empty button with no `aria-label` | a bound `Label`, or `aria-label`; for `Select`, name the `SelectTrigger` |
+| VDS033 | hand-sized-icon | `size`, `width`, `height` or a size style on an icon inside a control: `Button`, `Toggle`, `TabsTrigger`, `SegmentedControlItem`, `Chip`, `Badge`, `NavItem`, `InputIcon`, menu, command and select items | leave the size out; the control sets it. See "Icons in controls" |
 | VDS090 | allow-without-reason | a `virtari-allow` comment with no rule ID, more than one rule ID, a reason shorter than three words, or no matching finding | write the reason, or delete the comment |
 <!-- virtari-rules:end -->
 

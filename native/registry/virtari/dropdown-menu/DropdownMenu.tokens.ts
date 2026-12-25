@@ -1,4 +1,4 @@
-import { innerRadius, type Theme } from "../../lib/core";
+import { CONTROL_ICON, innerRadius, type Theme } from "../../lib/core";
 
 /** Hold the trigger this long, in milliseconds, and the menu opens under the finger. */
 export const HOLD = 180;
@@ -20,7 +20,7 @@ export const menuMetrics = (theme: Theme) => {
     maxWidth: theme.layout.surfaceWidthXs,
     rowHeight: theme.size.md,
     rowPadding: theme.space[3],
-    icon: 20,
+    icon: CONTROL_ICON.base,
     gap: theme.space[2.5],
   };
 };

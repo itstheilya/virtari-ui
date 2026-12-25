@@ -105,7 +105,7 @@ function DialogCommand() {
     <Stack>
       <div style={{ display: "flex", alignItems: "center", gap: "var(--vds-space-3, 0.75rem)", flexWrap: "wrap" }}>
         <Button onClick={() => setOpen(true)} aria-keyshortcuts={ariaKeyShortcuts("mod+shift+k", keyboardPlatform)}>
-          <IconSearch size={16} aria-hidden="true" />
+          <IconSearch aria-hidden="true" />
           Open palette
         </Button>
         <span style={{ color: "var(--vds-color-text-muted, #6b7280)" }}>

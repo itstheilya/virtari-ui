@@ -115,7 +115,7 @@ function FloatingToolbarButton({
           onMouseDown={(event) => event.preventDefault()}
           onClick={onClick}
         >
-          <Icon icon={icon} size={FLOATING_TOOLBAR_ICON_SIZE} />
+          <Icon icon={icon} />
         </Button>
       </TooltipTrigger>
       <TooltipContent
@@ -523,7 +523,7 @@ export function EditorFloatingToolbar({
                       closeLinkEditor();
                     }}
                   >
-                    <Icon icon={IconLinkOff} size={FLOATING_TOOLBAR_ICON_SIZE} />
+                    <Icon icon={IconLinkOff} />
                   </Button>
                 </TooltipTrigger>
                 <TooltipContent

@@ -158,6 +158,7 @@ export function MenuRow({ onChoose, onDwell, disabled = false, danger = false, e
   });
   const ink = danger ? theme.color.dangerText : theme.color.text;
   const content = useMemo(() => ({ color: ink, iconSize: metrics.icon, text: theme.type("base", "normal", "snug") }), [ink, theme, metrics.icon]);
+  const label = useMemo(() => ({ ...content, ownsIcons: true }), [content]);
 
   return (
     <Animated.View style={enter}>
@@ -181,7 +182,7 @@ export function MenuRow({ onChoose, onDwell, disabled = false, danger = false, e
         ]}
       >
         <ContentStyleContext.Provider value={content}>
-          <View style={[styles.label, { gap: metrics.gap }]}>{controlText(children, { style: styles.text })}</View>
+          <ContentStyleContext.Provider value={label}><View style={[styles.label, { gap: metrics.gap }]}>{controlText(children, { style: styles.text })}</View></ContentStyleContext.Provider>
           {end}
         </ContentStyleContext.Provider>
       </Pressable>

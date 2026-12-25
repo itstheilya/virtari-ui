@@ -4,7 +4,7 @@ import { innerRadius, useReducedMotion, useTheme } from "../../lib/core";
 import { Icon, type IconComponent } from "../icons";
 import { Pressable, usePresence } from "../../lib/primitives";
 import { springTo } from "../../lib/utils";
-import { ACTION_MOTION, INPUT_SIZES } from "./Input.tokens";
+import { ACTION_MOTION, INPUT_SIZES, inputIconSize } from "./Input.tokens";
 import { useShell } from "./InputShell";
 
 export interface InputActionProps {
@@ -21,7 +21,8 @@ export function InputAction({ label, icon, onPress, visible = true, testID }: In
   const theme = useTheme();
   const reduced = useReducedMotion();
   const shell = useShell();
-  const metrics = INPUT_SIZES[shell?.state.size ?? "md"];
+  const size = shell?.state.size ?? "md";
+  const metrics = INPUT_SIZES[size];
   const { mounted, progress, opacity } = usePresence(visible, { spring: "bud", exit: ACTION_MOTION.exit });
   const land = useSharedValue(1);
   useEffect(() => {
@@ -54,7 +55,7 @@ export function InputAction({ label, icon, onPress, visible = true, testID }: In
           backgroundColor: state.pressed || state.hovered ? theme.color.surfaceHover : "transparent",
         })}
       >
-        <Animated.View style={swap}><Icon icon={icon} stroke={1.75} /></Animated.View>
+        <Animated.View style={swap}><Icon icon={icon} size={Math.min(inputIconSize(theme, size), metrics.action - 4)} stroke={1.75} /></Animated.View>
       </Pressable>
     </Animated.View>
   );

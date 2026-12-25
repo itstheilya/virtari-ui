@@ -92,11 +92,29 @@ Rules that follow from the tables:
 | Control height, dense | `theme.size.sm` (40). Still pressed through a 44 point area. |
 | Full control ramp on touch | `2xs` 32, `xs` 36, `sm` 40, `md` 44, `lg` 48, `xl` 52, `2xl` 56, `3xl` 64. Not every component supports every size. |
 | Smallest side of anything pressable | `theme.targetMin` (44) |
-| Icon | `Icon size`: xs 12, sm 16, md 20 (default), lg 24, xl 32. Inside a control, leave it out: the control sets it. |
+| Icon that stands alone, outside a control | `Icon size`: xs 12, sm 16, md 20 (default), lg 24, xl 32 |
+| Icon inside a control | nothing. The control sets it; see "Icons in controls" |
 | Page content width on tablets | `Container width`, or `theme.layout.containerWidthSm` (640) and up |
 | Popover, menu, dialog width | `theme.layout.surfaceWidthXs` (320) and up; the component sets it |
 
 `density="compact"` on the provider switches to the web pointer ramp (`md` 36) and a 24 point target. It is for tablets used with a trackpad, never for phones.
+
+### Icons in controls
+
+**Never give an icon inside a control a size.** Write `<Button leftSection={<Icon icon={IconPlus} />}>Create</Button>`, with no `size` and no style. The control gives every icon the one size that balances its text, and ignores a `size` on the icon. Use `Icon`, not the bare glyph: only `Icon` hears from the control how large and in which color to draw.
+
+| Text of the control | Icon | `Button`, `Tabs` size |
+| --- | --- | --- |
+| 12 | 16 | `2xs`, `xs` |
+| 14 | 20 | `sm`, `md` |
+| 16 | 22 | `lg`, `xl` |
+| 18 | 24 | `2xl` |
+| 20 | 28 | `3xl` |
+
+- The same table holds for `Toggle`, `Chip`, `Input`, `CopyButton`, menu rows and select options: find the row by the control's text size. Text in a field is at least 16 on touch, so its icon is at least 22. An icon-only button has the icon of a button of the same size with text.
+- A `Badge` is quieter: 12, 14, 14 and 16 for `xs`, `sm`, `md` and `lg`. `Nav` has 16, 20 and 24, so that an icon stays in place when a sidebar becomes a rail.
+- If an icon looks too small, the control is too small: choose a larger `size` on the control, not on the icon.
+- For a control of your own, publish `iconSize: CONTROL_ICON.sm` (the step of its text) and `ownsIcons: true` in `ContentStyleContext`, both from `@virtari-packages/native-core`.
 
 ### Shape
 
@@ -400,6 +418,7 @@ An error page is a full-height screen of its own with the message in the exact m
 | VDN034 | fixed-text-box | a fixed `height` on a box that holds text, except scrollers | `minHeight` with a size role |
 | VDN035 | icon-index-import | importing from `@tabler/icons-react-native` itself | import each icon by its own path |
 | VDN036 | bare-text | words directly inside a `View`, `ScrollView` or `Surface`, which crash the app | `Text` or `Heading` |
+| VDN037 | hand-sized-icon | `size` on an icon inside a control: `Button`, `Toggle`, `TabsTrigger`, `SegmentedControlItem`, `Chip`, `Badge`, `NavItem`, `InputIcon`, menu and select items | leave the size out; the control sets it. See "Icons in controls" |
 | VDN090 | allow-without-reason | a `virtari-allow` comment with no rule ID, more than one rule ID, a reason shorter than three words, or no matching finding | write the reason, or delete the comment |
 <!-- virtari-rules:end -->
 

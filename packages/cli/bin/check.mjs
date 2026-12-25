@@ -37,6 +37,7 @@ export const RULES = {
   VDS030: { name: "raw-element", fix: "Use the Virtari component instead of the raw element, a role attribute or a click handler on a non-interactive element (`virtari add <item>` if it is not installed yet)." },
   VDS031: { name: "package-import", fix: "This project owns its Virtari source. Import from the local target named in virtari.json, not from the published @virtari-packages scope." },
   VDS032: { name: "unnamed-control", fix: "Give the control an accessible name: a visible Label bound by id/htmlFor, a wrapping label or Field, or a non-empty aria-label / aria-labelledby. For Select, name the SelectTrigger. Icon-only buttons always need aria-label." },
+  VDS033: { name: "hand-sized-icon", fix: "Remove size, width, height and size styles from the icon: <IconPlus /> or <Icon icon={IconPlus} />. The control sizes its icons to fit its text. For a larger icon, choose a larger size of the control." },
   VDS090: { name: "allow-without-reason", fix: "Write the exception as a one-line comment directly above the line: `virtari-allow VDS0NN: <why this case cannot follow the rule>`, with one rule ID and a reason of at least three words. One comment waives one finding." },
 };
 
@@ -801,6 +802,46 @@ function scanStackedSelectors(text, emit) {
   }
 }
 
+/* Controls that size the icons in their props and children. A NavItem's children may be a whole submenu, so only its props are read. */
+const ICON_CONTROL = /<(Button|IconButton|Toggle|TabsTrigger|SegmentedControlItem|Chip|ChipIcon|Badge|NavIcon|NavItem|InputIcon|InputField|DropdownMenuItem|DropdownMenuSubTrigger|CommandInput|CommandItem|SelectItem|BottomNavItem)(?=[\s/>])/g;
+const ICON_CONTROL_PROPS_ONLY = /^(NavItem|InputField|CommandInput|BottomNavItem)$/;
+
+/** A tag without the props that hold other elements. */
+function ownAttributes(tag) {
+  let result = "";
+  for (let index = 0; index < tag.length; index += 1) {
+    const end = tag[index] === "{" ? balanced(tag, index, "{", "}") : -1;
+    if (end === -1) { result += tag[index]; continue; }
+    const value = tag.slice(index, end + 1);
+    result += /<[A-Za-z]/.test(value) ? blank(value) : value;
+    index = end;
+  }
+  return result;
+}
+
+/* `<IconPlus size={16} />` in a control stays at 16px whatever the size of the control, so it no longer fits the text. */
+function scanSizedIcons(text, emit) {
+  const found = new Set();
+  for (const control of text.matchAll(ICON_CONTROL)) {
+    const end = ICON_CONTROL_PROPS_ONLY.test(control[1]) ? tagEnd(text, control.index) : elementEnd(text, control.index, control[1]);
+    const from = control.index + control[0].length;
+    for (const icon of text.slice(from, end === -1 ? from : end).matchAll(/<([A-Za-z][\w.]*)(?=[\s/>])/g)) {
+      const at = from + icon.index;
+      const close = tagEnd(text, at);
+      if (close === -1 || found.has(at) || /^Icon(Button|Provider)$/.test(icon[1])) continue;
+      // Elements inside its own props are looked at by themselves.
+      const tag = ownAttributes(text.slice(at, close + 1));
+      const named = /^(svg|Icon.*|[A-Z].*Icon|[A-Z].*Glyph)$/.test(icon[1]) && !/^(Chip|Nav|Input)Icon$/.test(icon[1]);
+      // An icon of another library has any name; a size in plain numbers gives it away.
+      const other = /^[A-Z]/.test(icon[1]) && text[close - 1] === "/" && /(?<![\w-])size\s*=\s*\{\s*[\d.]+\s*\}/.test(tag);
+      const sized = /(?<![\w-])(size|width|height)\s*=\s*(?:"[^"]*"|'[^']*'|\{[^}]*\})/.exec(tag) ?? /(?<![\w-])(?:width|height|inlineSize|blockSize|fontSize)\s*:\s*[^,}]+/.exec(tag);
+      if (!sized || !(named || other)) continue;
+      found.add(at);
+      emit("VDS033", `<${icon[1]}> in <${control[1]}> has a size of its own (${sized[0].replace(/\s+/g, " ").trim()}).`, at);
+    }
+  }
+}
+
 function enclosingTabs(text, offset) {
   const opens = [...text.slice(0, offset).matchAll(/<(\/?)Tabs(?=[\s>])/g)];
   let depth = 0;
@@ -814,6 +855,7 @@ function enclosingTabs(text, offset) {
 
 function scanMarkup(file, text, context, emit, withBlocks) {
   scanStackedSelectors(text, emit);
+  scanSizedIcons(text, emit);
   const html = file.extension === ".html" || file.extension === ".htm";
   for (const match of text.matchAll(new RegExp("(?<![\"'`\\w])<(button|input|select|textarea|dialog|table|hr)(?=[\\s/>])", html ? "gi" : "g"))) {
     const end = tagEnd(text, match.index);

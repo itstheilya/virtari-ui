@@ -1,6 +1,6 @@
 import { useMemo, type ReactNode, type Ref } from "react";
 import { Platform, View, type LayoutChangeEvent, type Role } from "react-native";
-import { ContentStyleContext, controlText, useTheme } from "@virtari-packages/native-core";
+import { CONTROL_ICON, ContentStyleContext, controlText, useTheme } from "@virtari-packages/native-core";
 import { MenuCheck } from "@virtari-packages/native-dropdown-menu";
 import { Pressable } from "@virtari-packages/native-primitives";
 import type { ViewRef } from "@virtari-packages/native-utils";
@@ -25,7 +25,8 @@ export interface OptionRowProps {
 export function OptionRow({ selected, active = false, disabled = false, role = "option", end, children, ...props }: OptionRowProps) {
   const theme = useTheme();
   const metrics = sheetMetrics(theme);
-  const content = useMemo(() => ({ color: theme.color.text, iconSize: 20, text: theme.type("base", "normal", "snug") }), [theme]);
+  const content = useMemo(() => ({ color: theme.color.text, iconSize: CONTROL_ICON.base, text: theme.type("base", "normal", "snug") }), [theme]);
+  const label = useMemo(() => ({ ...content, ownsIcons: true }), [content]);
   return (
     <Pressable
       {...props}
@@ -44,7 +45,7 @@ export function OptionRow({ selected, active = false, disabled = false, role = "
       ]}
     >
       <ContentStyleContext.Provider value={content}>
-        <View style={{ flex: 1, flexDirection: "row", alignItems: "center", gap: theme.space[3] }}>{controlText(children, { style: { flexShrink: 1 } })}</View>
+        <ContentStyleContext.Provider value={label}><View style={{ flex: 1, flexDirection: "row", alignItems: "center", gap: theme.space[3] }}>{controlText(children, { style: { flexShrink: 1 } })}</View></ContentStyleContext.Provider>
         {end === undefined ? <MenuCheck checked={selected} /> : end}
       </ContentStyleContext.Provider>
     </Pressable>

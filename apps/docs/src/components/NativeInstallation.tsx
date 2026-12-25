@@ -78,7 +78,7 @@ export function Note() {
 
     <Section title={say("Update and list", "به‌روزرسانی و فهرست")}>
       <CodeBlock renderer="static" language="shell" code={"pnpm dlx virtari@latest list\npnpm dlx virtari@latest diff button\npnpm dlx virtari@latest add button --overwrite"} />
-      <Button asChild variant="soft" rightSection={<IconArrowRight className="docs-directional-icon" size={16}/>}><a href={href("button")}>{say("Open the first component", "دیدن اولین کامپوننت")}</a></Button>
+      <Button asChild variant="soft" rightSection={<IconArrowRight className="docs-directional-icon"/>}><a href={href("button")}>{say("Open the first component", "دیدن اولین کامپوننت")}</a></Button>
     </Section>
   </>;
 }

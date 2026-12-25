@@ -1,4 +1,5 @@
 import type { TextInputProps } from "react-native";
+import { CONTROL_ICON } from "@virtari-packages/native-core";
 import type { ControlSize, Direction, TextSize, Theme } from "@virtari-packages/native-core";
 import type { PasswordStrengthColor } from "./passwordStrength";
 
@@ -6,13 +7,13 @@ export type InputSize = Exclude<ControlSize, "3xl">;
 
 /** `inset` is the space between the frame and its text, `action` the side of a button inside the frame. */
 export const INPUT_SIZES: Record<InputSize, { inset: keyof Theme["space"]; text: TextSize; icon: number; iconGap: number; action: number }> = {
-  "2xs": { inset: 1.5, text: "xs", icon: 12, iconGap: 4, action: 20 },
-  xs: { inset: 2, text: "xs", icon: 14, iconGap: 6, action: 24 },
-  sm: { inset: 2.5, text: "sm", icon: 16, iconGap: 8, action: 28 },
-  md: { inset: 3, text: "sm", icon: 18, iconGap: 8, action: 32 },
-  lg: { inset: 4, text: "base", icon: 20, iconGap: 8, action: 36 },
-  xl: { inset: 5, text: "lg", icon: 22, iconGap: 8, action: 40 },
-  "2xl": { inset: 6, text: "xl", icon: 24, iconGap: 8, action: 48 },
+  "2xs": { inset: 1.5, text: "xs", icon: 16, iconGap: 4, action: 20 },
+  xs: { inset: 2, text: "xs", icon: 16, iconGap: 6, action: 24 },
+  sm: { inset: 2.5, text: "sm", icon: 20, iconGap: 8, action: 28 },
+  md: { inset: 3, text: "sm", icon: 20, iconGap: 8, action: 32 },
+  lg: { inset: 4, text: "base", icon: 22, iconGap: 8, action: 36 },
+  xl: { inset: 5, text: "lg", icon: 24, iconGap: 8, action: 40 },
+  "2xl": { inset: 6, text: "xl", icon: 28, iconGap: 8, action: 48 },
 };
 
 /** Text someone edits with a finger is never under 16 points: it stays legible, and iOS Safari does not zoom in on focus. */
@@ -21,6 +22,10 @@ export function inputFontSize(theme: Theme, size: InputSize): number {
   const named = theme.fontSize[INPUT_SIZES[size].text];
   return theme.density === "touch" ? Math.max(TOUCH_TEXT_FLOOR, named) : named;
 }
+
+/** The icon that fits the text of the field, which is larger under a finger than its size says. */
+export const inputIconSize = (theme: Theme, size: InputSize): number =>
+  Math.max(INPUT_SIZES[size].icon, theme.density === "touch" ? CONTROL_ICON.base : 0);
 
 /** The side text starts on. React Native has no `start` for text, and swaps the sides when the whole app is right-to-left. */
 export const textStart = (direction: Direction, appIsRTL: boolean, platform: string) =>

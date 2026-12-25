@@ -48,7 +48,7 @@ export function SiteHeader(p: HeaderProps) {
   return <>
     <a className="docs-skip-link" href="#main" onClick={event => { event.preventDefault(); document.getElementById("main")?.focus(); }}>{say("Skip to content", "رفتن به محتوا")}</a>
     <header className="site-header" data-floats={p.activePage === "home" || undefined}>
-      <Button variant="ghost" color="contrast" className="site-menu" aria-label={t("layout.toggleSidebar")} onClick={p.onToggleSidebar}><IconMenu2 size={20}/></Button>
+      <Button variant="ghost" color="contrast" className="site-menu" aria-label={t("layout.toggleSidebar")} onClick={p.onToggleSidebar}><IconMenu2/></Button>
       <a href={p.hrefFor("home")} className="site-logo" aria-label={t("brand.homeLabel")}><SiteLogo /></a>
       <nav aria-label={say("Site", "سایت")}>{links.map(([page, name, current]) => <a key={page} href={p.hrefFor(page)} data-current={current || undefined}>{name}</a>)}</nav>
       <div className="site-tools">

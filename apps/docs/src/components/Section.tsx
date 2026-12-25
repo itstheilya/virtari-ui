@@ -65,7 +65,7 @@ function Example({ page, title, children }: { page: string; title: string; child
         <div className="preview-body" onClick={holdSampleLink}>{run.nodes}</div>
         {samples[index] && <div className="preview-code" dir="ltr">{samples[index]}</div>}
         {index === firstLive && !samples[index] && code && <div className="preview-foot">
-          <Button variant="ghost" color="contrast" size="sm" aria-expanded={open} leftSection={<IconCode size={16} />} onClick={() => setOpen(value => !value)}>{open ? say("Hide code", "پنهان کردن کد") : say("Show code", "نمایش کد")}</Button>
+          <Button variant="ghost" color="contrast" size="sm" aria-expanded={open} leftSection={<IconCode />} onClick={() => setOpen(value => !value)}>{open ? say("Hide code", "پنهان کردن کد") : say("Show code", "نمایش کد")}</Button>
         </div>}
         {index === firstLive && !samples[index] && code && open && <div className="preview-code" dir="ltr"><CodeBlock renderer="static" language="tsx" code={code} /></div>}
       </div>

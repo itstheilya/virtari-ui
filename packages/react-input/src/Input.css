@@ -169,44 +169,44 @@
   :is(.vds-input-wrapper, .vds-input-field-control, .vds-input-group) {
     --input-slot-inset: var(--vds-space-3);
     --input-slot-font-size: var(--vds-text-sm);
-    --input-icon-size: 1.125rem;
+    --input-icon-size: var(--vds-icon-beside-sm, 1.25rem);
     --input-icon-gap: var(--vds-space-2);
     --input-action-size: var(--vds-space-8);
     &:has(> .vds-input[data-size="2xs"]) {
       --input-slot-inset: var(--vds-space-1-5);
       --input-slot-font-size: var(--vds-text-xs);
-      --input-icon-size: 0.75rem;
+      --input-icon-size: var(--vds-icon-beside-xs, 1rem);
       --input-icon-gap: var(--vds-space-1);
       --input-action-size: var(--vds-space-5);
     }
     &:has(> .vds-input[data-size="xs"]) {
       --input-slot-inset: var(--vds-space-2);
       --input-slot-font-size: var(--vds-text-xs);
-      --input-icon-size: 0.875rem;
+      --input-icon-size: var(--vds-icon-beside-xs, 1rem);
       --input-icon-gap: var(--vds-space-1-5);
       --input-action-size: var(--vds-space-6);
     }
     &:has(> .vds-input[data-size="sm"]) {
       --input-slot-inset: var(--vds-space-2-5);
-      --input-icon-size: 1rem;
+      --input-icon-size: var(--vds-icon-beside-sm, 1.25rem);
       --input-action-size: var(--vds-space-7);
     }
     &:has(> .vds-input[data-size="lg"]) {
       --input-slot-inset: var(--vds-space-4);
       --input-slot-font-size: var(--vds-text-base);
-      --input-icon-size: 1.25rem;
+      --input-icon-size: var(--vds-icon-beside-base, 1.375rem);
       --input-action-size: var(--vds-space-9);
     }
     &:has(> .vds-input[data-size="xl"]) {
       --input-slot-inset: var(--vds-space-5);
       --input-slot-font-size: var(--vds-text-lg);
-      --input-icon-size: 1.375rem;
+      --input-icon-size: var(--vds-icon-beside-lg, 1.5rem);
       --input-action-size: var(--vds-space-10);
     }
     &:has(> .vds-input[data-size="2xl"]) {
       --input-slot-inset: var(--vds-space-6);
       --input-slot-font-size: var(--vds-text-xl);
-      --input-icon-size: 1.5rem;
+      --input-icon-size: var(--vds-icon-beside-xl, 1.75rem);
       --input-action-size: var(--vds-space-12);
     }
   }
@@ -221,6 +221,7 @@
 
   :is(.vds-input-wrapper, .vds-input-field-control) {
     & > .vds-input-icon {
+      --vds-icon-stroke: var(--vds-icon-beside-stroke, 1.75);
       position: absolute;
       z-index: 1;
       display: inline-flex;

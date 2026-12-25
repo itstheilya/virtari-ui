@@ -11,7 +11,11 @@ export interface ContentStyle {
   color?: string;
   text?: StyleProp<TextStyle>;
   iconSize?: number;
+  /** The component sizes its icons to fit its text: `iconSize` wins over an `Icon`'s own size. */
+  ownsIcons?: boolean;
 }
+/** The size of an icon beside text in a control, by the size of that text. The same steps as `--vds-control-icon-*` on the web. */
+export const CONTROL_ICON: Record<"xs" | "sm" | "base" | "lg" | "xl", number> = { xs: 16, sm: 20, base: 22, lg: 24, xl: 28 };
 export const ContentStyleContext = createContext<ContentStyle>({});
 export const useContentStyle = () => useContext(ContentStyleContext);
 

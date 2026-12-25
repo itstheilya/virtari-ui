@@ -148,6 +148,7 @@ function Content({ color, size, link, children }: { color: string; size: ButtonS
   const value = useMemo(() => ({
     color,
     iconSize: metrics.icon,
+    ownsIcons: true,
     text: [theme.type(metrics.text, "medium"), link ? styles.link : null],
   }), [color, metrics, theme, link]);
   return <ContentStyleContext.Provider value={value}>{children}</ContentStyleContext.Provider>;

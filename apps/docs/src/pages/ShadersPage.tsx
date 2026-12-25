@@ -171,7 +171,7 @@ function Place({ title, note, code, padded = false, children }: { title: string;
       <div className="shaders-frame" data-padded={padded || undefined}>{children}</div>
       <Collapsible open={open} onOpenChange={setOpen}>
         <CollapsibleTrigger asChild>
-          <Button variant="ghost" color="contrast" size="sm" leftSection={<IconCode size={16} />}>{open ? say("Hide code", "پنهان کردن کد") : say("Show code", "نمایش کد")}</Button>
+          <Button variant="ghost" color="contrast" size="sm" leftSection={<IconCode />}>{open ? say("Hide code", "پنهان کردن کد") : say("Show code", "نمایش کد")}</Button>
         </CollapsibleTrigger>
         <CollapsibleContent><div dir="ltr"><CodeBlock renderer="static" language="tsx" code={code} /></div></CollapsibleContent>
       </Collapsible>
@@ -386,10 +386,10 @@ export function ShadersPage() {
               </CardContent>
               <CardFooter>
                 <Cluster gap="sm" align="center">
-                  <Button variant="soft" color="contrast" leftSection={<IconArrowsShuffle size={16} />} onClick={() => setSeed((current) => (current + 1) % 100)}>
+                  <Button variant="soft" color="contrast" leftSection={<IconArrowsShuffle />} onClick={() => setSeed((current) => (current + 1) % 100)}>
                     {say("Another arrangement", "چینش دیگر")}
                   </Button>
-                  <Button variant="ghost" color="contrast" leftSection={<IconRestore size={16} />} disabled={!changed} onClick={reset}>{say("Reset", "بازنشانی")}</Button>
+                  <Button variant="ghost" color="contrast" leftSection={<IconRestore />} disabled={!changed} onClick={reset}>{say("Reset", "بازنشانی")}</Button>
                   <Text size="2" tone="muted">{say("Seed", "بذر")} <span className="shaders-number" dir="ltr">{number(seed)}</span></Text>
                 </Cluster>
               </CardFooter>

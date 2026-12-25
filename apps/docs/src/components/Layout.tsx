@@ -116,7 +116,7 @@ export function Layout(p: LayoutProps) {
               </p>)}
           <div className="docs-page-actions">
             {installItem && <span className="site-command" dir="ltr"><code>{install}</code><CopyButton text={install} copyLabel={say("Copy install command", "کپی فرمان نصب")} /></span>}
-            <Button variant="ghost" color="contrast" leftSection={<IconCopy size={16}/>} onClick={copyPage}>{say("Copy page", "کپی صفحه")}</Button>
+            <Button variant="ghost" color="contrast" leftSection={<IconCopy/>} onClick={copyPage}>{say("Copy page", "کپی صفحه")}</Button>
           </div>
           {native && !guide && <p className="docs-platform-note">{say("First component in this app?", "اولین کامپوننت این اپ است؟")} <a href={p.hrefFor("installation")}>{say("Set up React Native first", "اول React Native را راه‌اندازی کنید")}</a></p>}
         </header>
@@ -133,7 +133,7 @@ export function Layout(p: LayoutProps) {
           </div>
           <div className="docs-stage-body" data-vds-liquid={FLOATS.has(p.activePage) ? undefined : "on"}><Specimen id={p.activePage} /></div>
         </section>}
-        {sections.length > 1 && <Collapsible className="docs-mobile-toc"><CollapsibleTrigger asChild><Button color="contrast" variant="soft" size="xl" fullWidth rightSection={<IconChevronDown size={18}/>}>{say("On this page", "در این صفحه")}</Button></CollapsibleTrigger><CollapsibleContent>{sectionLinks}</CollapsibleContent></Collapsible>}
+        {sections.length > 1 && <Collapsible className="docs-mobile-toc"><CollapsibleTrigger asChild><Button color="contrast" variant="soft" size="xl" fullWidth rightSection={<IconChevronDown/>}>{say("On this page", "در این صفحه")}</Button></CollapsibleTrigger><CollapsibleContent>{sectionLinks}</CollapsibleContent></Collapsible>}
         <PreviewPage value={component && !native ? p.activePage : null}>
           <div className="docs-content" ref={contentRef} key={`${p.activePage} ${native}`}>
             {!native ? p.children : guide ? <NativeInstallation /> : doc ? <NativeReference doc={doc} /> : <SkeletonGroup aria-busy="true"><Skeleton width="30%" height={28} /><Skeleton height={240} /></SkeletonGroup>}

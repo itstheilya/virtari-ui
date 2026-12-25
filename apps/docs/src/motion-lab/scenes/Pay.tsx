@@ -43,7 +43,7 @@ export function Pay() {
               </dl>
             </DrawerBody>
             <DrawerFooter>
-              <DrawerClose asChild><Button size="xl" fullWidth onClick={pay}><IconLock size={18} aria-hidden /> Pay now</Button></DrawerClose>
+              <DrawerClose asChild><Button size="xl" fullWidth onClick={pay}><IconLock aria-hidden /> Pay now</Button></DrawerClose>
               <DrawerClose asChild><Button size="lg" variant="ghost" fullWidth>Not now</Button></DrawerClose>
             </DrawerFooter>
           </DrawerContent>

@@ -467,7 +467,7 @@ function NavTree() {
     <Nav collapsed={collapsed} currentPath={path} aria-label="Primary">
       <NavList>
         <NavItem href="/dashboard"
-          icon={<IconLayoutDashboard size={18} />}
+          icon={<IconLayoutDashboard />}
           label="Dashboard" />
       </NavList>
     </Nav>
@@ -887,7 +887,7 @@ function ExternalTriggerDemo() {
                   variant="ghost"
                   onClick={() => setCollapsed((c) => !c)}
                   aria-label={collapsed ? "Expand sidebar" : "Collapse sidebar"}
-                  leftSection={<IconMenu2 size={16} stroke={1.75} />}
+                  leftSection={<IconMenu2 stroke={1.75} />}
                 >
                   Toggle
                 </Button>
