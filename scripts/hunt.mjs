@@ -1,25 +1,23 @@
+// Temporary: which part of the page makes WebKit stop answering. Every case runs several times in a new browser.
 import { createServer } from "node:http"; import { readFileSync, readdirSync } from "node:fs"; import { join, extname } from "node:path"; import { execSync } from "node:child_process";
-import { webkit } from "playwright"; import postcss from "postcss";
+import { webkit } from "playwright";
 const site = process.argv[2]; const T = { ".html": "text/html", ".js": "text/javascript", ".css": "text/css", ".woff2": "font/woff2", ".webp": "image/webp", ".png": "image/png" };
-let swap = {}, block = () => false; const sh = (c) => { try { return execSync(c, { stdio: ["ignore", "pipe", "ignore"], maxBuffer: 1e8 }).toString(); } catch (e) { return String(e.stdout ?? ""); } };
-const server = createServer((q, s) => { const p = new URL(q.url, "http://x").pathname; if (block(p)) return s.writeHead(404).end(); try { s.writeHead(200, { "content-type": T[extname(p)] ?? "application/octet-stream" }).end(swap[p] ?? readFileSync(join(site, p))); } catch { s.writeHead(404).end(); } });
+let edit = (t) => t; const sh = (c) => { try { return execSync(c, { stdio: ["ignore", "pipe", "ignore"], maxBuffer: 1e8 }).toString(); } catch (e) { return String(e.stdout ?? ""); } };
+const server = createServer((q, s) => { const p = new URL(q.url, "http://x").pathname; try { let b = readFileSync(join(site, p)); if (p.endsWith(".css")) b = edit(b.toString()); s.writeHead(200, { "content-type": T[extname(p)] ?? "application/octet-stream" }).end(b); } catch { s.writeHead(404).end(); } });
 await new Promise((d) => server.listen(0, "127.0.0.1", d)); const home = `http://127.0.0.1:${server.address().port}`;
-const cssName = "/assets/" + readdirSync(join(site, "assets")).find((f) => /^style.*css$/.test(f)); const css = (() => { const r = postcss.parse(readFileSync(join(site, cssName), "utf8")); r.walkComments((x) => { x.remove(); }); return r.toString(); })();
-let browser = await webkit.launch(); console.log("version", browser.version());
-const fresh = async () => { sh("pkill -9 -f WPEWebProcess; pkill -9 -f pw_run; pkill -9 -f MiniBrowser"); await Promise.race([browser.close().catch(() => {}), new Promise((d) => setTimeout(d, 1500))]); browser = await webkit.launch(); };
-let body; { block = (p) => p.endsWith(".css"); const page = await browser.newPage(); await page.goto(`${home}/motion-lab.html`); await page.waitForTimeout(2500); body = await page.evaluate(() => { document.querySelectorAll("script,canvas,link,style").forEach((x) => x.remove()); return document.body.outerHTML; }); const attrs = await page.evaluate(() => [...document.documentElement.attributes].map((a) => `${a.name}="${a.value}"`).join(" ")); body = `<!doctype html><html ${attrs}><head><link rel=stylesheet href="/x.css"></head>${body}</html>`; await page.close(); block = () => false; }
-let n = 0; const limit = 4000; const bad = async (h, c) => { n++; swap = { "/x.html": h, "/x.css": c }; const page = await browser.newPage(); let ok = false; const p = (async () => { await page.goto(`${home}/x.html`, { timeout: limit }); await page.evaluate(() => new Promise((d) => requestAnimationFrame(() => setTimeout(d, 30)))); ok = true; })().catch(() => {}); await Promise.race([p, new Promise((d) => setTimeout(d, limit))]); if (ok) await page.close(); else await fresh(); return !ok; };
-const t0 = Date.now(); const first = await bad(body, css); console.log("static page", first ? "HANGS" : "ok", Date.now() - t0, "body", body.length);
-if (first) {
-  const end = Date.now() + 660000;
-  const ddmin = async (cur, test, label) => { let g = 2; while (cur.length > 1 && Date.now() < end) { const size = Math.ceil(cur.length / g); let hit = false; for (let i = 0; i < cur.length && Date.now() < end; i += size) { if (g === 2 && (await test(cur.slice(i, i + size)))) { cur = cur.slice(i, i + size); hit = true; break; } const rest = [...cur.slice(0, i), ...cur.slice(i + size)]; if (g > 2 && (await test(rest))) { cur = rest; g = Math.max(g - 1, 2); hit = true; break; } } if (!hit) { if (g >= cur.length) break; g = Math.min(cur.length, g * 2); } } console.log(label, "trials", n, "left", cur.length, Math.round((end - Date.now()) / 1000)); return cur; };
-  const pick = (text, units, keep) => { const r = postcss.parse(text); const s = new Set(keep); units(r).forEach((x, i) => { if (!s.has(i)) x.remove(); }); let again = true; while (again) { again = false; r.walk((x) => { if (x.type !== "decl" && x.nodes && !x.nodes.length) { x.remove(); again = true; } }); } return r.toString(); };
-  const rules = (r) => { const o = []; r.walk((x) => { if ((x.type === "rule" && !x.nodes.some((c) => c.nodes)) || (x.type === "atrule" && (!x.nodes || /font-face|keyframes|property/.test(x.name)))) if (!/keyframes/.test(x.parent?.name ?? "")) o.push(x); }); return o; };
-  const decls = (r) => { const o = []; r.walkDecls((d) => o.push(d)); return o; };
-  let c = css, h = body; let k = await ddmin(rules(postcss.parse(c)).map((_, i) => i), (l) => bad(h, pick(c, rules, l)), "rules"); c = pick(c, rules, k); console.log("CSS1", c.length);
-  k = await ddmin(decls(postcss.parse(c)).map((_, i) => i), (l) => bad(h, pick(c, decls, l)), "decls"); c = pick(c, decls, k); console.log("CSS2", c.slice(0, 7000));
-  const prune = async (html, keep) => { const page = await browser.newPage(); const r = await page.evaluate(([html, keep]) => { const d = new DOMParser().parseFromString(html, "text/html"); const all = [...d.body.querySelectorAll("*")]; if (!keep) return all.length; const k = new Set(keep.flatMap((i) => { const o = []; for (let x = all[i]; x && x !== d.body; x = x.parentElement) o.push(x); return o; })); all.forEach((x) => { if (!k.has(x)) x.remove(); }); d.body.querySelectorAll("*").forEach((x) => [...x.childNodes].forEach((t) => { if (t.nodeType === 3 || t.nodeType === 8) t.remove(); })); return "<!doctype html>" + d.documentElement.outerHTML; }, [html, keep]); await page.close(); return r; };
-  const total = await prune(h); console.log("elements", total);
-  const ek = await ddmin([...Array(total).keys()], async (l) => bad(await prune(h, l), c), "elements"); h = await prune(h, ek); console.log("HTML", (await bad(h, c)) ? "HANGS" : "ok", h.slice(0, 5000));
-}
-await fresh(); process.exit(0);
+const one = async (route, look) => {
+  const browser = await webkit.launch(); const page = await browser.newPage(); let crash = ""; const fonts = []; const t0 = Date.now(); let last = 0;
+  page.on("crash", () => { crash = " CRASH"; }); page.on("requestfinished", (r) => { if (/gstatic|googleapis/.test(r.url())) fonts.push(r.url().replace(/.*\/s\/(\w+)\/.*/, "$1").slice(0, 40)); });
+  if (route) await page.route("**/*", route);
+  const run = (async () => { await page.goto(`${home}/motion-lab.html`, { timeout: 20000 }); const e = Date.now() + 12000; while (Date.now() < e) { await page.evaluate(() => new Promise((d) => requestAnimationFrame(() => setTimeout(d, 30)))); last = Date.now() - t0; await page.waitForTimeout(300); } return "ok"; })().catch((e) => "ERR " + String(e).slice(0, 80));
+  const r = await Promise.race([run, new Promise((d) => setTimeout(() => d("STUCK"), 26000))]);
+  let threads = ""; if (r !== "ok" && look) { const pid = sh("pgrep -f WPEWebProcess | tail -1").trim(); threads = "\n" + sh(`ps -L -o comm,stat,time,wchan:32 -p ${pid} | head -60`); threads += sh(`sudo gdb -batch -p ${pid} -ex "thread apply 1 bt 40" 2>/dev/null | grep '^#' | cut -c1-220`); }
+  sh("pkill -9 -f WPEWebProcess; pkill -9 -f MiniBrowser"); await Promise.race([browser.close().catch(() => {}), new Promise((d) => setTimeout(d, 1500))]);
+  return `${r}${crash} answered until ${last} fonts ${fonts.length} ${[...new Set(fonts)].join(",")}${threads}`;
+};
+const noImport = (t) => t.replace(/@import\s*(url\()?"https:\/\/fonts[^;]*;/g, "");
+const plain = (t) => t.replace(/(-webkit-)?backdrop-filter:[^;}]*/g, "");
+const family = (f) => (t) => t.replace(/@import\s*(url\()?"https:\/\/fonts[^;]*;/g, `@import url("https://fonts.googleapis.com/css2?family=${f}&display=swap");`);
+const cases = { "as it is": [(t) => t], "no web fonts": [noImport], "font files blocked": [(t) => t, (r) => /gstatic/.test(r.request().url()) ? r.abort() : r.continue()], "no backdrop-filter": [plain], "no animation": [(t) => t + "*,*::before,*::after{animation:none!important;transition:none!important}"], "Geist only": [family("Geist:wght@400..700")], "Geist fixed weights": [family("Geist:wght@400;600")], "Vazirmatn only": [family("Vazirmatn:wght@400..700")] };
+for (const round of [1, 2, 3]) for (const [name, [e, route]] of Object.entries(cases)) { edit = e; console.log(`R${round} ${name}: ${await one(route, round === 1 && name === "as it is")}`); }
+process.exit(0);
