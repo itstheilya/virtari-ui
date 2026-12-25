@@ -315,6 +315,10 @@
     "title": "Shaders",
     "description": "Themed backgrounds and textures drawn on the graphics chip, for chosen places: a hero, a card header, an empty state, one marked card. They follow the theme, the brand color and the reading direction, and rest when out of view."
   },
+  "wave": {
+    "title": "Wave",
+    "description": "A wave of color that carries a new theme, a box whose content changes or a confirmation, and bends what it passes."
+  },
   "charts": {
     "title": "Charts",
     "description": "Nineteen animated charts on Recharts with one legend, tooltip, table view and motion system. They follow the theme, the surface mode and the reading direction."

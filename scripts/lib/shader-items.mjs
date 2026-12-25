@@ -3,6 +3,8 @@
  * Each shader installs alone, so an app copies only the ones it draws, and
  * groups install the shaders of one use together.
  */
+import { posix } from "node:path";
+
 export const SHADER_CORE = "shaders-core";
 /** Comes with the component, so that `virtari add shaders` draws something at once. */
 const INCLUDED = "mesh";
@@ -11,6 +13,7 @@ const GROUPS = {
   touch: ["Touch", "that answer a finger or a mouse", ["ripple", "trail", "stir", "relief", "cloth", "filings"]],
   scroll: ["Scroll", "that answer scrolling", ["portal", "strata", "current", "melt"]],
   controls: ["Control", "that show the state of a control, such as a swiped row or a slider", ["wake", "pull", "swipe", "level", "edge", "reveal", "voice"]],
+  waves: ["Wave", "that cross a page or a box when it changes, as `playWave` and `useWave` send them", ["surge", "burst"]],
   backgrounds: ["Background", "for a hero, a card or an empty state", [
     "mesh", "liquid", "silk", "aurora", "film", "smoke", "gel", "fluted", "dots", "contour", "halo", "chrome", "caustics", "foam", "pins", "nebula", "filaments", "dust",
   ]],
@@ -32,6 +35,38 @@ export function installedCoreIndex(text) {
 /** What the component needs besides its own imports. */
 export const COMPONENT_NEEDS = [`shader-${INCLUDED}`];
 export const EVERY_SHADER = "shaders-all";
+
+/** Which shader each name comes from, such as `burstFront` from `burst`. `read` returns the text of a core file. */
+export function shaderExports(files, read) {
+  const found = new Map();
+  for (const file of files) {
+    const shader = shaderOf(file);
+    if (shader) for (const [, name] of read(file).matchAll(/^export (?:const|function|interface|type) (\w+)/gm)) found.set(name, shader);
+  }
+  return found;
+}
+
+/**
+ * A component that draws shaders by name, such as Wave. The installed core has no list of shaders,
+ * so each one is imported from its own file and comes as its own item.
+ * `text` already has its relative imports. `from`, `component` and `core` are folders in the app.
+ */
+export function namedShaders(text, { from, component, core, exported }) {
+  const pathTo = (target) => { const relative = posix.relative(from, target); return relative.startsWith(".") ? relative : `./${relative}`; };
+  const needs = new Set(), source = pathTo(component);
+  const split = text.replace(/^import( type)? \{([^}]*)\} from (["'])([^"']+)\3;$/gm, (line, type = "", list, quote, specifier) => {
+    if (specifier !== source) return line;
+    const byShader = new Map([["", []]]);
+    for (const name of list.split(",").map((each) => each.trim()).filter(Boolean)) {
+      const shader = exported.get(name.replace(/^type\s+/, "").split(/\s+as\s+/)[0]) ?? "";
+      byShader.set(shader, [...(byShader.get(shader) ?? []), name]);
+      if (shader) needs.add(`shader-${shader}`);
+    }
+    return [...byShader].filter(([, names]) => names.length)
+      .map(([shader, names]) => `import${type} { ${names.join(", ")} } from ${quote}${shader ? pathTo(`${core}/shaders/${shader}`) : source}${quote};`).join("\n");
+  });
+  return { text: split, needs: [...needs].sort() };
+}
 
 /**
  * One item for each shader, one for each group and one for all.

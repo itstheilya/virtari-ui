@@ -87,6 +87,13 @@ Use CSS entry points only if they appear in this map. Foundation CSS packages ex
 - `edge` (export) from `@virtari-packages/shaders-core`; source: `packages/shaders-core/src/shaders/index.ts`.
 - `reveal` (export) from `@virtari-packages/shaders-core`; source: `packages/shaders-core/src/shaders/index.ts`.
 - `voice` (export) from `@virtari-packages/shaders-core`; source: `packages/shaders-core/src/shaders/index.ts`.
+- `SURGE_TIME` (export) from `@virtari-packages/shaders-core`; source: `packages/shaders-core/src/shaders/index.ts`.
+- `surge` (export) from `@virtari-packages/shaders-core`; source: `packages/shaders-core/src/shaders/index.ts`.
+- `surgeFront` (export) from `@virtari-packages/shaders-core`; source: `packages/shaders-core/src/shaders/index.ts`.
+- `BURST_TIME` (export) from `@virtari-packages/shaders-core`; source: `packages/shaders-core/src/shaders/index.ts`.
+- `burst` (export) from `@virtari-packages/shaders-core`; source: `packages/shaders-core/src/shaders/index.ts`.
+- `burstFront` (export) from `@virtari-packages/shaders-core`; source: `packages/shaders-core/src/shaders/index.ts`.
+- `BurstFront` (type) from `@virtari-packages/shaders-core`; source: `packages/shaders-core/src/shaders/index.ts`.
 
 ## Source type declarations
 
@@ -236,6 +243,38 @@ Source: `packages/shaders-core/src/settings.ts`
 export function densityFor(width: number, height: number, wanted: number, budget: number): number;
 ```
 
+Source: `packages/shaders-core/src/shaders/burst.ts`
+
+```tsx
+export interface BurstFront {
+  left: number;
+  top: number;
+  right: number;
+  bottom: number;
+  round: number;
+  /** How far the change from old to new reaches on either side of the outline. */
+  soft: number;
+  /** How hard the front bends what it passes, 0 to 1. */
+  force: number;
+  /** Lengths are multiples of this: 1 on a box the size of a phone. */
+  unit: number;
+  /** The front has left the box, so nothing of the old content is left. */
+  gone: boolean;
+}
+```
+
+Source: `packages/shaders-core/src/shaders/burst.ts`
+
+```tsx
+export function burstFront(progress: number, width: number, height: number, x: number, y: number, corner = 0): BurstFront;
+```
+
+Source: `packages/shaders-core/src/shaders/surge.ts`
+
+```tsx
+export function surgeFront(progress: number): { at: number; soft: number; gone: boolean };
+```
+
 Source: `packages/shaders-core/src/types.ts`
 
 ```tsx
@@ -308,6 +347,7 @@ export interface ShaderPalette {
 - `packages/shaders-core/src/palettes.ts`
 - `packages/shaders-core/src/settings.ts`
 - `packages/shaders-core/src/shaders/aurora.ts`
+- `packages/shaders-core/src/shaders/burst.ts`
 - `packages/shaders-core/src/shaders/caustics.ts`
 - `packages/shaders-core/src/shaders/chrome.ts`
 - `packages/shaders-core/src/shaders/cloth.ts`
@@ -339,6 +379,7 @@ export interface ShaderPalette {
 - `packages/shaders-core/src/shaders/smoke.ts`
 - `packages/shaders-core/src/shaders/stir.ts`
 - `packages/shaders-core/src/shaders/strata.ts`
+- `packages/shaders-core/src/shaders/surge.ts`
 - `packages/shaders-core/src/shaders/swipe.ts`
 - `packages/shaders-core/src/shaders/trail.ts`
 - `packages/shaders-core/src/shaders/voice.ts`

@@ -1,0 +1,26 @@
+{
+  "id": "native-wave",
+  "category": "media",
+  "description": "Sends one wave of color across the app or a box, for a change of theme, a box whose content changes or a confirmation, drawn with Skia. The new content comes in behind the wave, and the wave bends what it passes.",
+  "guidance": [
+    "Put <Wave> around the whole app, outside VirtariProvider, once. Put another <Wave radius={theme.radius.card}> around a box that gets waves of its own.",
+    "Theme: const wave = useThemeWave(); <ThemeSwitch transition={wave} checked={dark} onCheckedChange={setDark} />. The switch turns first, then the wave crosses the whole app. from=\"origin\" sends the front from the switch.",
+    "A box that changes: const box = useRef<WaveRef>(null), play = useWave(box); play({ origin: buttonRef, update: () => setPaid(true) }). Without a ref useWave takes the nearest Wave around the component.",
+    "A confirmation: play({ origin: buttonRef }) without update. Only the light passes.",
+    "from is origin, a front from one place that takes the shape of the box (default), or top, bottom, start or end, a broad band from that side. start and end follow the reading direction. palette is brand by default and takes a palette of the shaders or one to four theme colors.",
+    "Use it for a rare moment that means something: the theme, a payment, an order that was sent. Say the result in words as well, in the content or a toast.",
+    "It needs react-native-skia, react-native-reanimated and react-native-worklets, like native-shaders."
+  ],
+  "pitfalls": [
+    "Not for navigation, tabs, menus, lists that refresh or anything that happens often, and not for an error or a destructive action.",
+    "update must change the content synchronously. Load the data first.",
+    "The old content is a still picture for a moment, so a video stands still until the wave has passed it. Content in a native modal window is not in the picture.",
+    "With reduced motion, with high contrast in the theme, without a Wave around it and in a browser the content changes in one step. In a browser use react-wave."
+  ],
+  "related": [
+    "native-theme-switch",
+    "native-shaders",
+    "native-theme-transition",
+    "native-toast"
+  ]
+}

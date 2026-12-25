@@ -1362,6 +1362,18 @@ importers:
         specifier: workspace:*
         version: link:../native-utils
 
+  packages/native-wave:
+    dependencies:
+      '@virtari-packages/native-core':
+        specifier: workspace:*
+        version: link:../native-core
+      '@virtari-packages/native-shaders':
+        specifier: workspace:*
+        version: link:../native-shaders
+      '@virtari-packages/native-utils':
+        specifier: workspace:*
+        version: link:../native-utils
+
 packages:
 
   2g@1.0.1:

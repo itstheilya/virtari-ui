@@ -18,7 +18,7 @@ React Native package of Virtari Native (snapshot 0.1.0). It mirrors the web pack
 ## Integration rules
 
 - Wrap content, <Shader shader={mesh}><Hero /></Shader>, or put <Shader shader={mesh} fill /> first inside a Card or any other parent so it lies behind the rest. Give a wrapping shader its size with style or with its content.
-- Import each shader by name from the package, such as mesh. Only the ones you import are bundled and compiled. In a source-owned app, virtari add shaders installs the component with mesh only; add each other shader with virtari add shader-<name>, or a group with shaders-touch, shaders-scroll, shaders-controls or shaders-backgrounds, and import it from lib/shaders-core/shaders/<name>.
+- Import each shader by name from the package, such as mesh. Only the ones you import are bundled and compiled. In a source-owned app, virtari add shaders installs the component with mesh only; add each other shader with virtari add shader-<name>, or a group with shaders-touch, shaders-scroll, shaders-controls, shaders-waves or shaders-backgrounds, and import it from lib/shaders-core/shaders/<name>.
 - palette takes a name from SHADER_PALETTES, which follows the theme in light, dark and OLED and turns to the hues of the primary and accent colors, or one to four theme colors from faint to strong, such as [theme.color.primaryBg, theme.color.primarySolid].
 - strength is quiet, soft or vivid, or a number from 0 to 1. Keep quiet under body text. fade melts one edge, or all four with edges, into the surface behind.
 - The ground is the canvas, or the panel color with fill. On any other surface pass ground with that surface's theme color, so weak strengths and fades end in the right color.
@@ -37,6 +37,7 @@ React Native package of Virtari Native (snapshot 0.1.0). It mirrors the web pack
 
 ## Known limits and mistakes to avoid
 
+- surge and burst are one passing wave, not backgrounds. Use native-wave, which draws them with ShaderLayer and changes the content behind them.
 - The shader cannot tell that it is covered by another screen or inside a hidden tab that stays laid out in the window. It keeps drawing there until you set paused.
 - Where the box is comes from measure() on the UI thread. A sleeping shader notices that it came into the window, or that the page began to scroll, up to a quarter of a second late. On a device the measured place may be old while a scroll view is being dragged; following a scroll was checked in a browser only, not on a phone. Pass scroll when the image must follow the list exactly.
 - A fill shader gets no touches without touch, and hover does nothing with fill. A wrapping Shader with a touch source stops reading its own touches.
@@ -49,7 +50,7 @@ React Native package of Virtari Native (snapshot 0.1.0). It mirrors the web pack
 - If a shader does not compile on a device, a plain gradient of the palette is shown and the error is logged once. With high contrast on in the theme nothing is drawn.
 - The enlarged field is smoothed by the system and not dithered again as on the web, so with grain={0} very slow gradients can show faint bands on some screens.
 
-Related package IDs: `native-shaders-core`, `native-card`, `native-core`. Discover their focused skills from the catalog; do not load all packages at once.
+Related package IDs: `native-shaders-core`, `native-card`, `native-core`, `native-wave`. Discover their focused skills from the catalog; do not load all packages at once.
 
 ## Always
 

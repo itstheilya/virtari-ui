@@ -21,6 +21,7 @@ import { crystalGlass, liquidGlass } from "@virtari-packages/native-surface-liqu
 import { ErrorBoundary, ErrorPage, ErrorPageActions, ErrorPageArt, ErrorPageCode, ErrorPageDescription, ErrorPageMedia, ErrorPageTitle } from "@virtari-packages/native-error-page";
 import { Heading, Text } from "@virtari-packages/native-text";
 import { ThemeTransition } from "@virtari-packages/native-theme-transition";
+import { Wave } from "@virtari-packages/native-wave";
 import { AppThemeContext } from "./appTheme";
 import { pages } from "./pages";
 
@@ -63,6 +64,7 @@ export function App() {
   const appTheme = useMemo(() => ({ dark, setDark: (next: boolean) => setSettings((now) => ({ ...now, theme: next ? "dark" : "light" })) }), [dark]);
   return (
     <ThemeTransition>
+    <Wave>
     <AppThemeContext.Provider value={appTheme}>
     <VirtariProvider theme={settings.theme} surfaceStyle={settings.style === "liquid-glass" ? GLASS[settings.glass] : MODES[settings.style]} radius={settings.radius === "auto" ? undefined : settings.radius} fonts={fonts} dir={settings.dir} motion={settings.motion}>
       <ErrorBoundary
@@ -90,6 +92,7 @@ export function App() {
       </ErrorBoundary>
     </VirtariProvider>
     </AppThemeContext.Provider>
+    </Wave>
     </ThemeTransition>
   );
 }

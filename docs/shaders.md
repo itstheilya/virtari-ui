@@ -23,6 +23,7 @@ virtari add shader-ripple shader-swipe
 virtari add shaders-touch        # ripple, trail, stir, relief, cloth, filings
 virtari add shaders-scroll       # portal, strata, current, melt
 virtari add shaders-controls     # wake, pull, swipe, level, edge, reveal, voice
+virtari add shaders-waves        # surge, burst; `virtari add wave` brings them too
 virtari add shaders-backgrounds  # the other 18
 virtari add shaders-all
 ```
@@ -135,6 +136,15 @@ These show the state of a control and read no input of their own. Give the state
 <Shader fill shader={swipe} strength="vivid" motion="still" params={() => ({ reach: drag.x / width, y: drag.y, speed: drag.speed })} />
 ```
 
+#### Waves
+
+These pass once, when something changes. They are not backgrounds: `playWave` and `themeWave` of `react-wave`, and `useWave` and `useThemeWave` of `native-wave`, send them, change the content behind them and bend what they pass.
+
+| Shader | Kind | What it is | Drive |
+| --- | --- | --- | --- |
+| `surge` | field | A broad bowed band of color that crosses from one side. Transparent around it | `progress` 0 to 1, `side` (0 top, 1 bottom, 2 start, 3 end), `at` along that side, `light`. `surgeFront(progress)` tells where the content changes |
+| `burst` | field | A front of light that leaves one place, takes the shape of the box and lands on its outline | `progress` 0 to 1, `x`, `y`, `corner` of the box. `burstFront(…)` tells where the content changes |
+
 A `field` fills its box and is drawn small, then enlarged, so its cost does not grow with the pixel density of the screen. A `detail` is drawn at the density of the screen, up to 2, and leaves the surface visible between its marks.
 
 ### Where not to use one
@@ -214,7 +224,7 @@ At rest all of them are calm: presence, speed, hold and scroll speed are 0. The 
 
 A shader for a control, such as a slider or a swiped row, takes the state of that control through `params`, driven by a function, because only the application knows it.
 
-It returns OKLab color with alpha. `field` shaders return alpha 1. `detail` shaders return 0 where the surface should show.
+It returns OKLab color with alpha. `field` shaders return alpha 1, except `surge`, which leaves the page visible around its band. `detail` shaders return 0 where the surface should show.
 
 Rules:
 

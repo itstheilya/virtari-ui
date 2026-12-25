@@ -1,6 +1,6 @@
 ---
 name: virtari-react-shaders
-description: "Use when building, reviewing, or troubleshooting @virtari-packages/react-shaders. Draw themed backgrounds and textures on the graphics chip for chosen places: a hero, a card header, an empty state, one marked card, and shaders that answer touch, drag, scroll or a control. One Shader component, 35 shaders, nine palettes, one shared WebGL context."
+description: "Use when building, reviewing, or troubleshooting @virtari-packages/react-shaders. Draw themed backgrounds and textures on the graphics chip for chosen places: a hero, a card header, an empty state, one marked card, and shaders that answer touch, drag, scroll or a control. One Shader component, 37 shaders, nine palettes, one shared WebGL context."
 ---
 
 # @virtari-packages/react-shaders
@@ -19,7 +19,7 @@ Use the existing package and its composition API. Verify the installed version a
 
 ## Integration rules
 
-- Import Shader and each shader by name (such as mesh, ripple or swipe) and import @virtari-packages/react-shaders/styles once. In a source-owned project, virtari add shaders installs the component with mesh only. Add each other shader you draw with virtari add shader-<name>, or a group with shaders-touch, shaders-scroll, shaders-controls or shaders-backgrounds, and import it from <target>/lib/shaders-core/shaders/<name>.
+- Import Shader and each shader by name (such as mesh, ripple or swipe) and import @virtari-packages/react-shaders/styles once. In a source-owned project, virtari add shaders installs the component with mesh only. Add each other shader you draw with virtari add shader-<name>, or a group with shaders-touch, shaders-scroll, shaders-controls, shaders-waves or shaders-backgrounds, and import it from <target>/lib/shaders-core/shaders/<name>.
 - Wrap content with <Shader shader={mesh}> to give it a background, or put <Shader fill … /> as the first child of a positioned parent such as Card to lie behind its content.
 - Pick by place: mesh is the default background, smoke the quietest one behind text, silk and aurora for heroes and bands, liquid, gel and film for a hero or one feature card, fluted, dots and contour as texture, halo around one highlighted card or prompt field, chrome, caustics, foam, pins and nebula for one special hero or card, filaments and dust as light texture. docs/shaders.md has the full tables.
 - Use strength="quiet" under text: --vds-color-text and --vds-color-text-muted stay above 4.5:1 in every shader and named palette. soft and vivid are for places with no text on them.
@@ -33,6 +33,7 @@ Use the existing package and its composition API. Verify the installed version a
 ## Known limits and mistakes to avoid
 
 - Never put a shader behind a table, a form, a chart or long text, or in every card of a grid. Each instance has its own canvas. On a control use only the shaders made to show its state, and keep the label, the keyboard and a button that does the same as the gesture.
+- surge and burst are one passing wave, not backgrounds. Use playWave or themeWave of react-wave, which also bends the content and changes it behind the wave. createShaderLayer, which it uses, draws one shader frame by frame outside React.
 - The picture is decorative: it is hidden from assistive technology and removed under prefers-contrast: more and forced colors. Nothing may depend on it, including the highlight of a card; mark that with border-color: var(--vds-color-border-primary-strong).
 - Colors are read on mount, when palette changes and when data-theme, data-brand or data-surface-style changes on an ancestor. After a class-based theme switch or a later change of --shader-ground, give the shader a new key.
 - Without WebGL, before the first frame and when a shader does not compile, a plain gradient in the palette's colors is shown. It is set by script, so server-rendered markup shows the plain surface until hydration.
@@ -40,7 +41,7 @@ Use the existing package and its composition API. Verify the installed version a
 - interactive only has an effect in shaders that list an input. trail is empty until it is touched, so it is not a background. motion="hover" never moves on touch.
 - Do not edit shader sources in an application. A new shader is one file in shaders-core, following docs/shaders.md.
 
-Related package IDs: `shaders-core`, `react-card`, `react-empty-state`, `react-layout`, `tokens`. Discover their focused skills from the catalog; do not load all packages at once.
+Related package IDs: `shaders-core`, `react-card`, `react-empty-state`, `react-layout`, `tokens`, `react-wave`. Discover their focused skills from the catalog; do not load all packages at once.
 
 ## Always
 

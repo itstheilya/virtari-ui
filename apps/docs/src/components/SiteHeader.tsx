@@ -4,6 +4,7 @@ import { Button } from "@virtari-packages/react-button";
 import { IconMenu2 } from "@virtari-packages/react-icons";
 import { ThemeSwitch } from "@virtari-packages/react-theme-switch";
 import { SettingsButton } from "./SettingsButton";
+import { themeWave } from "@virtari-packages/react-wave";
 import { SettingsDrawer } from "./SettingsDrawer";
 import { SiteSearch, SiteSearchButton } from "./SiteSearch";
 import { SiteLogo } from "./branding/SiteLogo";
@@ -12,6 +13,8 @@ import { isComponentPage } from "../site/catalog";
 import { useSite } from "../site/useSite";
 import type { RadiusMode, Direction, SurfaceStyle } from "../App";
 import type { Locale } from "../i18n";
+
+const THEME_WAVE = themeWave();
 
 export type SiteSettings = {
   dark: boolean; onToggleDark: (v: boolean) => void;
@@ -50,7 +53,7 @@ export function SiteHeader(p: HeaderProps) {
       <nav aria-label={say("Site", "سایت")}>{links.map(([page, name, current]) => <a key={page} href={p.hrefFor(page)} data-current={current || undefined}>{name}</a>)}</nav>
       <div className="site-tools">
         <SiteSearchButton onClick={() => setSearchOpen(true)} />
-        <ThemeSwitch className="site-theme" look="sky" effect="wave" size="sm" checked={p.dark} onCheckedChange={p.onToggleDark} aria-label={say("Dark theme", "حالت تیره")} />
+        <ThemeSwitch className="site-theme" look="sky" effect={THEME_WAVE} size="sm" checked={p.dark} onCheckedChange={p.onToggleDark} aria-label={say("Dark theme", "حالت تیره")} />
         <SettingsButton ref={settingsButton} open={settingsOpen} onClick={() => setSettingsOpen(true)} />
       </div>
     </header>
