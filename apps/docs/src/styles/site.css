@@ -151,6 +151,8 @@
 /* One frame and one light for every specimen: the gallery tile, the wall and the stage of a component page.
    The ground is a step under the page and lit from above, so a surface standing on it reads as raised. */
 .docs-app { --frame-bg: linear-gradient(var(--vds-color-surface-container-low), var(--vds-color-bg-muted)); --frame-edge: inset 0 0 0 1px var(--vds-color-neutral-a3), inset 0 1px 0 var(--vds-color-white-a9); }
+/* In dark a card is lighter than what it stands on, so the frame stays at the page's own color. */
+.docs-app[data-theme="dark"] { --frame-bg: var(--vds-color-bg); }
 .docs-app[data-theme="dark"] { --frame-edge: inset 0 0 0 1px var(--vds-color-neutral-a3), inset 0 1px 0 var(--vds-color-white-a3); }
 [data-theme="dark"] .tile-shot { --vds-surface-bg: var(--vds-color-surface-container-high); }
 :is([data-surface-style="bordered"], [data-surface-style="glass"], [data-surface-style="liquid-glass"]) .tile-shot { --vds-surface-bg: initial; }

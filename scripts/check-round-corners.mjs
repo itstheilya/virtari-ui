@@ -114,7 +114,8 @@ await Promise.all(Array.from({ length: 4 }, async () => {
       if (loaded !== mode) await page.goto(`${home}?radius=${mode}#/${id}`);
       else await page.evaluate((next) => { location.hash = `#/${next}`; }, id);
       loaded = mode;
-      await page.waitForSelector(`[data-page="${id}"] main h1`, { timeout: 15000 });
+      // The skeleton of the page has its title too, so wait until it has given way.
+      await page.waitForSelector(`[data-page="${id}"]:not(:has([aria-busy].page-wait)) main h1`, { timeout: 15000 });
       await page.waitForTimeout(300);
       await note();
       if (mode === "round") {
