@@ -70,7 +70,7 @@ export function TriggerFrame({
       ref={mergeRefs(triggerRef, ref)}
       disabled={control.disabled}
       scale="wide"
-      ring={false}
+      ring={control.invalid ? theme.color.ringError : undefined}
       radius={theme.radius.input}
       under={glass ? <ControlGlass radius={Math.min(theme.radius.input, theme.size[size] / 2)} /> : null}
       onPress={(event) => {
@@ -83,7 +83,7 @@ export function TriggerFrame({
           paddingStart: padding, paddingEnd: padding, paddingVertical: theme.space[0.5],
         },
         selectFrame(theme, appearance, {
-          focused: state.focusVisible || open, pressed: state.pressed, hovered: state.hovered, disabled: control.disabled, readOnly: control.readOnly, status: control.invalid ? "error" : undefined, glass,
+          focused: open, pressed: state.pressed, hovered: state.hovered, disabled: control.disabled, readOnly: control.readOnly, status: control.invalid ? "error" : undefined, glass,
         }),
       ]}
     >

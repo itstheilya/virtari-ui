@@ -66,6 +66,7 @@
     --_vds-liquid-field-rest-bg: var(--_vds-on-liquid) var(--vds-color-glass);
     --_vds-liquid-field-border: var(--_vds-on-liquid) color-mix(in oklch, var(--vds-color-text-muted) 55%, var(--vds-color-border-interactive));
     --_vds-liquid-field-border-hover: var(--_vds-on-liquid) var(--vds-color-text-muted);
+    --_vds-liquid-field-focus-border: var(--_vds-on-liquid) var(--vds-color-text);
     --_vds-liquid-field-indicator: var(--_vds-on-liquid) transparent;
     --_vds-liquid-field-indicator-hover: var(--_vds-on-liquid) transparent;
     --_vds-liquid-surface-shadow: var(--_vds-on-liquid)
@@ -334,12 +335,16 @@
   --button-text-active: var(--button-text);
 }
 
-/* ── States ───────────────────────────────────────────────────────────────────────────────────
+/* ── States ──
    A border under the glass is not seen, so a state that was a border color is an outline or a
    color in the glass. */
-:is(.vds-input, .vds-textarea, .vds-select-trigger, .vds-combobox-trigger, .vds-number-input, .vds-tag-input)[data-vds-glass-ready]:is([aria-invalid="true"], [data-invalid]):not(:focus-visible, :focus-within) {
+:is(.vds-input, .vds-textarea, .vds-select-trigger, .vds-combobox-trigger, .vds-number-input, .vds-tag-input)[data-vds-glass-ready]:is([aria-invalid="true"], [data-invalid]):not(button:focus-visible) {
   outline: 1.5px solid var(--vds-color-danger-9);
   outline-offset: -1.5px;
+}
+:is(.vds-input, .vds-textarea, .vds-number-input, .vds-tag-input)[data-vds-glass-ready]:focus-within {
+  outline: 1px solid var(--vds-field-focus-border);
+  outline-offset: -1px;
 }
 :is(.vds-checkbox-card:has([data-state="checked"]), .vds-radio-card:has([data-state="checked"]))[data-vds-glass] {
   --vds-glass-dye: color-mix(in oklch, var(--vds-color-primary-9) 22%, transparent);

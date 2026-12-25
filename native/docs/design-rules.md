@@ -138,10 +138,12 @@ The numbers change with `radius` on the provider (`sharp`, `soft`, `round`, `pil
 | Pressed row, selected row | `theme.color.surfaceActive`, `theme.color.surfaceSelected` |
 | Pressed solid | `theme.color.{intent}SolidActive` |
 | Link | `theme.color.textLink`, underlined |
-| Focus ring | `theme.color.ring`; `Pressable` from `native-primitives` draws it |
+| Keyboard focus on anything that is pressed | `theme.color.ring`; `Pressable` from `native-primitives` draws it |
+| A field while someone types in it | its own edge turns to ink; `FieldFrame` from `native-primitives` draws it from `focused`. No ring and no glow |
 
 `{intent}` is `primary`, `success`, `warning`, `danger`, `info` or `accent`; `{Intent}` is the same word capitalized.
 
+- A page of text (`Editor`, `RichEditor`, `CodeEditor`) gets no frame while it is edited: the caret already marks the place.
 - Use the pairs in the table. Any other pairing has not been checked for contrast. Body text needs 4.5:1; control boundaries, icons, focus rings and selected indicators need 3:1.
 - A solid fill takes only its own `theme.color.on{Intent}` ink. `theme.color.onWarning` is dark and the others are light, so never hard-code white.
 - The solid step is not text ink. Status text uses `theme.color.{intent}Text`, never `theme.color.{intent}Solid` or `theme.color.{intent}`.

@@ -40,7 +40,8 @@ Read `virtari-design-file` first for the session, the commands and the audits. T
 
 ## States must look like the code
 
-- Focus: the focus ring is drawn outside the control with the focus ring variable. It is never an inner border and never removed.
+- Focus on something that is pressed: the focus ring is drawn outside the control with the focus ring variable. It is never an inner border and never removed.
+- Focus on a text field: its own 1px edge turns to the focused field border color. No ring and no glow. An editor has no frame at all, only the caret.
 - Disabled: the disabled color roles, not lowered layer opacity on a colored control.
 - Invalid: the danger border role plus the message text. Color is never the only cue.
 - Loading: the label keeps its width; the spinner replaces the icon or sits over the label.

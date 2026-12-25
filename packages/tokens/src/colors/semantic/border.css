@@ -12,7 +12,7 @@
    *   border-disabled    = disabled element       (neutral-5)
    *   border-input       = form input border      (neutral-7)
    *   border-input-hover = form input on hover    (neutral-8)
-   *   border-input-focus = form input on focus    (primary-9)
+   *   border-input-focus = form input on focus    (neutral-11)
    *   border-focus       = generic focus border   (primary-9)
    *   divider            = horiz/vert separator   (neutral-a6)
    *   border-{intent}         = per-intent border (intent-7)
@@ -44,7 +44,7 @@
     /* ─── Form input borders ─── */
     --vds-color-border-input:       var(--vds-color-neutral-7);
     --vds-color-border-input-hover: var(--vds-color-neutral-8);
-    --vds-color-border-input-focus: var(--vds-color-primary-9);
+    --vds-color-border-input-focus: var(--vds-color-neutral-11);
 
     /* ─── Focus border ─── */
     --vds-color-border-focus: var(--vds-color-primary-9);

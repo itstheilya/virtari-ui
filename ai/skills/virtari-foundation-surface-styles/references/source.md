@@ -58,6 +58,11 @@
        for anyone who asks for more contrast (the prefers-contrast block below). */
     --vds-field-border: var(--_vds-bordered-field-border, var(--_vds-liquid-field-border, transparent));
     --vds-field-border-hover: var(--_vds-bordered-field-border-hover, var(--_vds-liquid-field-border-hover, transparent));
+    /* The field someone types in: its 1px edge turns to ink, in the gray of the
+       page. No ring and no glow, because the caret already marks the place. */
+    --vds-field-focus-border: var(--_vds-liquid-field-focus-border, var(--vds-color-border-input-focus));
+    --vds-field-focus-border-error: var(--vds-color-danger-text);
+    --vds-field-focus-shadow: var(--_vds-elevated-field-focus-shadow, 0 0 0 0 transparent);
     --vds-field-indicator: var(--_vds-bordered-field-indicator, var(--_vds-liquid-field-indicator, transparent));
     --vds-field-indicator-hover: var(--_vds-bordered-field-indicator-hover, var(--_vds-liquid-field-indicator-hover, transparent));
     /* Overlays float over unknown content, so they keep a shadow in every mode. */
@@ -77,6 +82,8 @@
       --vds-overlay-border: var(--vds-color-text-muted);
       --vds-field-border: var(--vds-color-text-muted);
       --vds-field-border-hover: var(--vds-color-text);
+      --vds-field-focus-border: var(--vds-color-text);
+      --vds-field-focus-shadow: inset 0 0 0 1px var(--vds-color-text);
       --vds-field-indicator: transparent;
       --vds-field-indicator-hover: transparent;
       --vds-outline-field-border: var(--vds-color-text-muted);
@@ -195,6 +202,7 @@
       0 4px 6px -4px oklch(var(--vds-shadow-ink) / calc(0.1 * var(--vds-shadow-strength))),
       inset 0 1px 0 0 var(--vds-color-mode-elevated-highlight);
     --_vds-elevated-field-shadow: var(--_vds-on-elevated) 0 1px 2px 0 oklch(var(--vds-shadow-ink) / calc(0.05 * var(--vds-shadow-strength)));
+    --_vds-elevated-field-focus-shadow: var(--_vds-on-elevated) 0 2px 6px -1px oklch(var(--vds-shadow-ink) / calc(0.12 * var(--vds-shadow-strength)));
   }
 }
 
@@ -375,6 +383,7 @@
     --_vds-liquid-field-rest-bg: var(--_vds-on-liquid) var(--vds-color-glass);
     --_vds-liquid-field-border: var(--_vds-on-liquid) color-mix(in oklch, var(--vds-color-text-muted) 55%, var(--vds-color-border-interactive));
     --_vds-liquid-field-border-hover: var(--_vds-on-liquid) var(--vds-color-text-muted);
+    --_vds-liquid-field-focus-border: var(--_vds-on-liquid) var(--vds-color-text);
     --_vds-liquid-field-indicator: var(--_vds-on-liquid) transparent;
     --_vds-liquid-field-indicator-hover: var(--_vds-on-liquid) transparent;
     --_vds-liquid-surface-shadow: var(--_vds-on-liquid)
@@ -643,12 +652,16 @@
   --button-text-active: var(--button-text);
 }
 
-/* ── States ───────────────────────────────────────────────────────────────────────────────────
+/* ── States ──
    A border under the glass is not seen, so a state that was a border color is an outline or a
    color in the glass. */
-:is(.vds-input, .vds-textarea, .vds-select-trigger, .vds-combobox-trigger, .vds-number-input, .vds-tag-input)[data-vds-glass-ready]:is([aria-invalid="true"], [data-invalid]):not(:focus-visible, :focus-within) {
+:is(.vds-input, .vds-textarea, .vds-select-trigger, .vds-combobox-trigger, .vds-number-input, .vds-tag-input)[data-vds-glass-ready]:is([aria-invalid="true"], [data-invalid]):not(button:focus-visible) {
   outline: 1.5px solid var(--vds-color-danger-9);
   outline-offset: -1.5px;
+}
+:is(.vds-input, .vds-textarea, .vds-number-input, .vds-tag-input)[data-vds-glass-ready]:focus-within {
+  outline: 1px solid var(--vds-field-focus-border);
+  outline-offset: -1px;
 }
 :is(.vds-checkbox-card:has([data-state="checked"]), .vds-radio-card:has([data-state="checked"]))[data-vds-glass] {
   --vds-glass-dye: color-mix(in oklch, var(--vds-color-primary-9) 22%, transparent);
@@ -927,7 +940,7 @@
    *   border-disabled    = disabled element       (neutral-5)
    *   border-input       = form input border      (neutral-7)
    *   border-input-hover = form input on hover    (neutral-8)
-   *   border-input-focus = form input on focus    (primary-9)
+   *   border-input-focus = form input on focus    (neutral-11)
    *   border-focus       = generic focus border   (primary-9)
    *   divider            = horiz/vert separator   (neutral-a6)
    *   border-{intent}         = per-intent border (intent-7)
@@ -959,7 +972,7 @@
     /* ─── Form input borders ─── */
     --vds-color-border-input:       var(--vds-color-neutral-7);
     --vds-color-border-input-hover: var(--vds-color-neutral-8);
-    --vds-color-border-input-focus: var(--vds-color-primary-9);
+    --vds-color-border-input-focus: var(--vds-color-neutral-11);
 
     /* ─── Focus border ─── */
     --vds-color-border-focus: var(--vds-color-primary-9);

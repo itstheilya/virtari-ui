@@ -39,9 +39,7 @@
     --select-trigger-focus-ring-color: var(--vds-color-ring, #6366f1);
     --select-trigger-focus-ring-width: var(--vds-focus-ring-width, 2px);
     --select-trigger-focus-ring-offset: var(--vds-focus-ring-offset, 2px);
-    --select-trigger-focus-border-color: var(--vds-color-primary-9, #6366f1);
-    --select-trigger-focus-alpha: var(--vds-color-primary-a4);
-    --select-trigger-focus-soft-alpha: var(--vds-color-primary-a2);
+    --select-trigger-focus-border-color: var(--vds-field-focus-border, var(--vds-color-text-muted, #6366f1));
 
     /* Motion */
     --select-trigger-transition-duration: var(--vds-duration-fast, 100ms);
@@ -202,9 +200,7 @@
     --_field-line: transparent;
     --select-trigger-border-color-hover: var(--vds-color-danger-solid-hover, #dc2626);
     --select-trigger-focus-ring-color: var(--vds-color-danger-solid, #ef4444);
-    --select-trigger-focus-border-color: var(--vds-color-danger-solid, #ef4444);
-    --select-trigger-focus-alpha: var(--vds-color-danger-a4);
-    --select-trigger-focus-soft-alpha: var(--vds-color-danger-a2);
+    --select-trigger-focus-border-color: var(--vds-field-focus-border-error, var(--vds-color-danger-text, #ef4444));
   }
 
   /* Loading — slightly dim chevron, trigger stays interactive enough to close */

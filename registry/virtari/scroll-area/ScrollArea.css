@@ -62,8 +62,8 @@
     overscroll-behavior: contain;
   }
   .vds-scroll-area-viewport:focus-visible {
-    outline: 2px solid var(--vds-color-border-focus, Highlight);
-    outline-offset: -2px;
+    outline: var(--vds-focus-ring-width, 2px) solid var(--vds-color-ring, Highlight);
+    outline-offset: calc(var(--vds-focus-ring-width, 2px) * -1);
   }
 
   /* Drag-to-scroll cursor affordance */

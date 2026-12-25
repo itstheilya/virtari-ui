@@ -260,10 +260,9 @@
     }
   }
   .vds-language-picker-drawer-search:focus-within {
-    border-color: var(--vds-color-border-input-focus, var(--vds-color-primary-solid, #6366f1));
-    outline: var(--vds-focus-ring-width) solid var(--vds-color-ring);
-    outline-offset: -1px;
-    box-shadow: 0 0 0 4px var(--vds-color-primary-a4), 0 0 12px 2px var(--vds-color-primary-a2);
+    border-color: var(--vds-field-focus-border, var(--vds-color-text-muted));
+    outline: none;
+    box-shadow: var(--vds-field-focus-shadow, 0 0 transparent);
     @media (forced-colors: active) {
       outline: 2px solid Highlight;
       outline-offset: 2px;
@@ -315,7 +314,6 @@
   button.vds-language-picker-drawer-option:focus-visible {
     outline: var(--vds-focus-ring-width) solid var(--vds-color-ring);
     outline-offset: -2px;
-    box-shadow: 0 0 0 4px var(--vds-color-primary-a4), 0 0 12px 2px var(--vds-color-primary-a2);
 
     @media (forced-colors: active) {
       outline: 2px solid Highlight;

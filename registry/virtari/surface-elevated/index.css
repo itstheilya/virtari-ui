@@ -48,5 +48,6 @@
       0 4px 6px -4px oklch(var(--vds-shadow-ink) / calc(0.1 * var(--vds-shadow-strength))),
       inset 0 1px 0 0 var(--vds-color-mode-elevated-highlight);
     --_vds-elevated-field-shadow: var(--_vds-on-elevated) 0 1px 2px 0 oklch(var(--vds-shadow-ink) / calc(0.05 * var(--vds-shadow-strength)));
+    --_vds-elevated-field-focus-shadow: var(--_vds-on-elevated) 0 2px 6px -1px oklch(var(--vds-shadow-ink) / calc(0.12 * var(--vds-shadow-strength)));
   }
 }

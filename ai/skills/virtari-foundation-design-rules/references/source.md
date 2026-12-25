@@ -137,11 +137,13 @@ The pixel values change with `data-radius` (`sharp`, `soft`, `round`, `pill`), w
 | Hover, pressed, selected row | `--vds-color-surface-hover`, `--vds-color-surface-active`, `--vds-color-surface-selected` |
 | Hover and pressed on a solid | `--vds-color-{intent}-solid-hover`, `--vds-color-{intent}-solid-active` |
 | Link | `--vds-color-text-link`, `--vds-color-text-link-hover`, underlined |
-| Focus ring | `--vds-color-ring`, `--vds-focus-ring-width`, `--vds-focus-ring-offset` |
+| Keyboard focus on anything that is pressed (button, link, tab, card, checkbox) | the ring: `--vds-color-ring`, `--vds-focus-ring-width`, `--vds-focus-ring-offset` |
+| A field while someone types in it | its own 1px edge in `--vds-field-focus-border`, with `--vds-field-focus-shadow`; no ring and no glow. Invalid: `--vds-field-focus-border-error` |
 | Validation ring | `--vds-color-ring-error`, `--vds-color-ring-success`, `--vds-color-ring-warning` |
 
 `{intent}` is `primary`, `success`, `warning`, `danger`, `info` or `accent`.
 
+- Focus has three looks and no others. Something that is pressed gets the ring, under `:focus-visible` only, so a mouse never shows it. A text field turns its own edge to ink. A page of text (`Editor`, `YooptaEditor`, `CodeEditor`) gets no frame, because the caret already marks the place. Never add a glow, a halo or a second line to any of them.
 - Use the pairs in the table. Any other pairing has not been checked for contrast. Body text needs 4.5:1; control boundaries, icons, focus rings and selected indicators need 3:1.
 - A solid fill takes only its own `--vds-color-on-{intent}` ink. `--vds-color-on-warning` is dark and the others are light, so never hard-code white.
 - Never use a numbered step in application code (`--vds-color-primary-9`, `--vds-color-neutral-a4`, or the legacy `--vds-color-primary-500`). Steps exist to be themed.
