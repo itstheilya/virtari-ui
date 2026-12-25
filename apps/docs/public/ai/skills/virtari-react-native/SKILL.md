@@ -137,7 +137,7 @@ Set `surfaceStyle` once on the provider. Components and `Surface` draw the mode;
 - `virtari-native-alert-dialog`: Confirmation that has to be answered, with action and cancel buttons in the right colors.
 - `virtari-native-avatar`: Round picture of a person with initials as a fallback and stable identity colors.
 - `virtari-native-badge`: Short status, count, dot or removable tag with separate intent and appearance.
-- `virtari-native-bottom-nav`: The bar of three to five destinations at the bottom of a phone screen, with a mark that slides and can be dragged, badges, an action button and glass.
+- `virtari-native-bottom-nav`: The bar of three to five destinations at the bottom of a phone screen, which becomes a side rail on tablets and a low bar on a phone held sideways, with a mark that slides and can be dragged, badges, an action button and glass.
 - `virtari-native-breadcrumb`: Trail of links to the levels above the current screen, with a menu for the folded middle.
 - `virtari-native-button`: Press action with intent colors, five variants, icon slots and a loading state.
 - `virtari-native-button-group`: Related buttons in a row or column, separate or joined into one bar.
@@ -159,13 +159,15 @@ Set `surfaceStyle` once on the provider. Components and `Surface` draw the mode;
 - `virtari-native-dialog`: Modal dialog that stays above the keyboard, with fixed header and footer, a scrolling body and a built-in close button.
 - `virtari-native-drawer`: Panel from any edge that follows the finger, with snap points, a scrolling body that hands over to the drag, and keyboard avoidance.
 - `virtari-native-dropdown-menu`: Menu of actions that grows out of its trigger, with submenus, checkbox and radio items, and slide-to-choose.
-- `virtari-native-editor`: A block editor made of native text inputs: paragraphs, headings, lists, to-dos, quotes, code, dividers and images, inline marks stored as ranges, a formatting bar above the keyboard, and Markdown in and out.
+- `virtari-native-editor`: A block editor made of native text inputs, with no outside dependency, that runs in Expo Go: headings, nested lists, to-dos, quotes, callouts, toggles, tables, code, images, your own blocks, marks with colors, mentions, comments, find and replace, block selection, and Markdown and HTML in and out.
+- `virtari-native-editor-rich`: RichEditor and RichText: a rich text editor that is one native text input, built on react-native-enriched-html, with HTML in and out, a themed document, mentions, images, links, colors and a formatting bar. An optional package that needs a development build.
+- `virtari-native-editor-toolbar`: The formatting bar that editors share: groups of tools above the keyboard or above the document, panels for blocks, colors and choices, a list of suggestions, and a link row.
 - `virtari-native-empty-state`: What to show when there is nothing: a picture, a reason and a next step.
 - `virtari-native-fieldset`: Field wires a label, helper text, error and counter to the control inside it; Fieldset groups fields under a legend.
 - `virtari-native-file-upload`: File picking with limits, validation messages and a list with thumbnails, progress, retry and remove.
 - `virtari-native-flag`: Country and region flags at one size and shape. They use the device's own flag emoji, so more than 250 flags add almost nothing to the app.
 - `virtari-native-flow`: A node canvas that pans and pinches, with nodes a finger can drag, SVG edges, handles, controls, a mini map, a layered layout helper and persistence.
-- `virtari-native-form`: Form scope with next-field and submit behaviour, plus FormField, FormItem, FormLabel, FormControl, FormDescription and FormMessage.
+- `virtari-native-form`: Form scope with next-field and submit behaviour, a keyboard-safe scroller, plus FormField, FormItem, FormLabel, FormControl, FormDescription and FormMessage.
 - `virtari-native-glass`: The glass material for VirtariProvider, drawn by the system on iOS 26 and by a blur elsewhere.
 - `virtari-native-header`: App bar with rows for actions, titles and filters, a large title that collapses on scroll, and rows that hide or stay.
 - `virtari-native-icons`: Icon wrapper that takes any Tabler icon and follows the control it sits in.
@@ -187,7 +189,7 @@ Set `surfaceStyle` once on the provider. Components and `Surface` draw the mode;
 - `virtari-native-segmented-control`: One choice out of two to five, all visible, on a track whose tile can be dragged.
 - `virtari-native-select`: Select for one value, Combobox for search and several values, and SelectField for a label, help and error. Short lists open as a menu, long ones as a sheet with search.
 - `virtari-native-separator`: Thin line between regions, horizontal or vertical, with optional words in the middle.
-- `virtari-native-sidebar`: Side navigation that is a drawer following the finger on phones and a column that folds into an icon rail on tablets.
+- `virtari-native-sidebar`: Side navigation that is a drawer following the finger on phones, an icon rail on medium windows and a full column on wide ones.
 - `virtari-native-skeleton`: Placeholder shapes while content loads, and a crossfade to the real content.
 - `virtari-native-slider`: Picks a number or a range by dragging, with marks, a value bubble and a vertical layout.
 - `virtari-native-spinner`: Activity of unknown length in six shapes, five sizes and three speeds.

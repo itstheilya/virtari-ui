@@ -34,6 +34,35 @@ React Native packages ship no stylesheet. Styles are objects built from the them
 
 ## Source type declarations
 
+Source: `native/packages/native-toast/src/swipe.ts`
+
+```tsx
+export interface Swipe {
+  /** Sideways, or along the edge the stack hangs from. */
+  across: boolean;
+  /** Points moved and points a second, signed. */
+  moved: number;
+  speed: number;
+  /** The side edge the toast sits at: 1 right, -1 left, 0 in the middle. */
+  toward: -1 | 0 | 1;
+  /** 1 for a stack at the top, -1 at the bottom. */
+  side: 1 | -1;
+  threshold: number;
+}
+```
+
+Source: `native/packages/native-toast/src/swipe.ts`
+
+```tsx
+export function swipeAllowed(across: boolean, way: number, toward: number, side: number): boolean;
+```
+
+Source: `native/packages/native-toast/src/swipe.ts`
+
+```tsx
+export function swipeDismisses({ across, moved, speed, toward, side, threshold }: Swipe): boolean;
+```
+
 Source: `native/packages/native-toast/src/Toast.tokens.ts`
 
 ```tsx
@@ -141,7 +170,7 @@ export interface ToastPlace {
 Source: `native/packages/native-toast/src/ToastItem.tsx`
 
 ```tsx
-export function ToastItem({ toast, place, bottom, paused, reader, timerMode, threshold, closeLabel, typeLabels, onHeight, onHold, onToggle }: ToastItemProps);
+export function ToastItem({ toast, place, bottom, toward, paused, reader, timerMode, threshold, closeLabel, typeLabels, onHeight, onHold, onToggle }: ToastItemProps);
 ```
 
 Source: `native/packages/native-toast/src/types.ts`
@@ -223,6 +252,7 @@ export interface ToastData extends Omit<ToastOptions, "id" | "type" | "duration"
 
 - `native/packages/native-toast/src/index.ts`
 - `native/packages/native-toast/src/store.ts`
+- `native/packages/native-toast/src/swipe.ts`
 - `native/packages/native-toast/src/Toast.tokens.ts`
 - `native/packages/native-toast/src/toast.ts`
 - `native/packages/native-toast/src/Toaster.tsx`

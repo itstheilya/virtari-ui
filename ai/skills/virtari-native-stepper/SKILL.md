@@ -21,6 +21,7 @@ React Native package of Virtari Native (snapshot 0.1.0). It mirrors the web pack
 - Set status="error" on a step that failed. It shows a cross and says Error.
 - Each step is announced as its label, its status and its description. Replace the status words with statusLabels, in the app's language.
 - orientation="vertical" suits a phone when steps have descriptions or content: a step's children render under its description. Horizontal fits three or four short labels.
+- collapseAt turns a horizontal stepper vertical when its own width is under that many points, so one screen serves a phone, a split view and a tablet. Allow about 80 points per step: collapseAt={480} for six steps.
 - variant is default, soft, outlined, minimal or cards. tone is primary, neutral or an intent. size is sm, md or lg. line is solid or dashed.
 - When activeStep changes, progress crosses the steps in order: a line fills, then the step at its end lights up, in at most 360 ms. Going back is twice as fast.
 - animation (none, fade, slide, scale) is how the steps arrive when the stepper first appears. indicator replaces the number, check or cross of one step.
@@ -30,6 +31,6 @@ React Native package of Virtari Native (snapshot 0.1.0). It mirrors the web pack
 - Steps are not pressable. To let people jump back, put your own buttons in the step's children.
 - StepperStep must be a direct child of Stepper, which numbers the steps.
 - There is no pulse animation and no gradient line, unlike the web package. Nothing here moves by itself.
-- Horizontal steps share the width equally and long labels wrap. With more than four steps use vertical.
+- Horizontal steps share the width equally and long labels wrap. With more than four steps set collapseAt, or use vertical.
 
 Related package IDs: `native-progress`, `native-tabs`, `native-timeline`. Discover their focused skills from the catalog; do not load all packages at once.

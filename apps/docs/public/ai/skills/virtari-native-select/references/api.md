@@ -497,46 +497,6 @@ Source: `native/packages/native-select/src/SelectField.tsx`
 export function SelectField({ label, description, error, counter, invalid, required = false, disabled, readOnly, requiredLabel = "required", style, children }: SelectFieldProps);
 ```
 
-Source: `native/packages/native-select/src/Sheet.tsx`
-
-```tsx
-export interface SheetScroll {
-  onScroll: (event: NativeSyntheticEvent<NativeScrollEvent>) => void;
-  scrollEventThrottle: number;
-  bounces: boolean;
-  overScrollMode: "never";
-  keyboardShouldPersistTaps: "handled";
-  keyboardDismissMode: "on-drag";
-}
-```
-
-Source: `native/packages/native-select/src/Sheet.tsx`
-
-```tsx
-export interface SheetProps {
-  open: boolean;
-  onDismiss: () => void;
-  title?: ReactNode;
-  description?: ReactNode;
-  /** Leaves out the title row. The sheet still needs `accessibilityLabel`. */
-  hideTitle?: boolean;
-  accessibilityLabel?: string;
-  closeLabel?: string;
-  /** Words on the button that ends a multiple choice. Without it the button is a cross. */
-  doneLabel?: string;
-  /** Keeps one height while the content changes. For lists with search. */
-  tall?: boolean;
-  triggerRef?: { current: ViewRef | null };
-  children: ReactNode;
-}
-```
-
-Source: `native/packages/native-select/src/Sheet.tsx`
-
-```tsx
-export function Sheet({ open, onDismiss, title, description, hideTitle = false, accessibilityLabel, closeLabel = "Close", doneLabel, tall = false, triggerRef, children }: SheetProps);
-```
-
 Source: `native/packages/native-select/src/TriggerFrame.tsx`
 
 ```tsx

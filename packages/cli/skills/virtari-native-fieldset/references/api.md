@@ -24,16 +24,25 @@ React Native packages ship no stylesheet. Styles are objects built from the them
 - `hasFieldContent` (export) from `@virtari-packages/native-fieldset`; source: `native/packages/native-fieldset/src/index.ts`.
 - `FieldProps` (type) from `@virtari-packages/native-fieldset`; source: `native/packages/native-fieldset/src/index.ts`.
 - `FieldMessageProps` (type) from `@virtari-packages/native-fieldset`; source: `native/packages/native-fieldset/src/index.ts`.
+- `FieldGrid` (export) from `@virtari-packages/native-fieldset`; source: `native/packages/native-fieldset/src/index.ts`.
+- `FieldSpan` (export) from `@virtari-packages/native-fieldset`; source: `native/packages/native-fieldset/src/index.ts`.
+- `columnsThatFit` (export) from `@virtari-packages/native-fieldset`; source: `native/packages/native-fieldset/src/index.ts`.
+- `FieldGridProps` (type) from `@virtari-packages/native-fieldset`; source: `native/packages/native-fieldset/src/index.ts`.
+- `FIELD_LAYOUT` (export) from `@virtari-packages/native-fieldset`; source: `native/packages/native-fieldset/src/index.ts`.
+- `FieldLabelPlacement` (type) from `@virtari-packages/native-fieldset`; source: `native/packages/native-fieldset/src/index.ts`.
 - `FieldMetaAlign` (type) from `@virtari-packages/native-fieldset`; source: `native/packages/native-fieldset/src/index.ts`.
 - `FieldMetaLayout` (type) from `@virtari-packages/native-fieldset`; source: `native/packages/native-fieldset/src/index.ts`.
 - `useFailedCheckShake` (export) from `@virtari-packages/native-fieldset`; source: `native/packages/native-fieldset/src/index.ts`.
 - `FormScopeContext` (export) from `@virtari-packages/native-fieldset`; source: `native/packages/native-fieldset/src/index.ts`.
+- `FormScopePlaceProvider` (export) from `@virtari-packages/native-fieldset`; source: `native/packages/native-fieldset/src/index.ts`.
 - `inReadingOrder` (export) from `@virtari-packages/native-fieldset`; source: `native/packages/native-fieldset/src/index.ts`.
 - `useFormScope` (export) from `@virtari-packages/native-fieldset`; source: `native/packages/native-fieldset/src/index.ts`.
 - `useFormScopeField` (export) from `@virtari-packages/native-fieldset`; source: `native/packages/native-fieldset/src/index.ts`.
+- `useFormScopePlace` (export) from `@virtari-packages/native-fieldset`; source: `native/packages/native-fieldset/src/index.ts`.
 - `FormScope` (type) from `@virtari-packages/native-fieldset`; source: `native/packages/native-fieldset/src/index.ts`.
 - `FormScopeEntry` (type) from `@virtari-packages/native-fieldset`; source: `native/packages/native-fieldset/src/index.ts`.
 - `FormScopeFieldOptions` (type) from `@virtari-packages/native-fieldset`; source: `native/packages/native-fieldset/src/index.ts`.
+- `FormScopePlace` (type) from `@virtari-packages/native-fieldset`; source: `native/packages/native-fieldset/src/index.ts`.
 - `useTextStart` (export) from `@virtari-packages/native-fieldset`; source: `native/packages/native-fieldset/src/index.ts`.
 - `useFieldTarget` (export) from `@virtari-packages/native-fieldset`; source: `native/packages/native-fieldset/src/index.ts`.
 
@@ -90,6 +99,8 @@ export interface FieldProps extends Omit<ViewProps, "children" | "ref"> {
   errorAlign?: FieldMetaAlign;
   counterAlign?: FieldMetaAlign;
   labelProps?: Omit<LabelProps, "children">;
+  /** `side` puts the label beside the control; `auto` does so only while the field itself is wide enough. Default `top`. */
+  labelPlacement?: FieldLabelPlacement;
   controlStyle?: StyleProp<ViewStyle>;
   ref?: Ref<ViewRef>;
 }
@@ -100,8 +111,32 @@ Source: `native/packages/native-fieldset/src/Field.tsx`
 ```tsx
 export function Field({
   children, label, description, error, counter, afterControl, invalid, required = false, disabled, readOnly, requiredLabel = "required",
-  metaLayout = "stacked", descriptionAlign = "start", errorAlign = "start", counterAlign = "end", labelProps, controlStyle, style, ref, ...props
+  metaLayout = "stacked", descriptionAlign = "start", errorAlign = "start", counterAlign = "end", labelProps, labelPlacement = "top", controlStyle, style, onLayout, ref, ...props
 }: FieldProps);
+```
+
+Source: `native/packages/native-fieldset/src/FieldGrid.tsx`
+
+```tsx
+export interface FieldGridProps extends Omit<ViewProps, "ref"> {
+  /** Most columns. Fewer are used while a column would be narrower than `minColumnWidth`. Default 2. */
+  columns?: number;
+  /** Narrowest a column may get, in points. Default 240. */
+  minColumnWidth?: number;
+  ref?: Ref<ViewRef>;
+}
+```
+
+Source: `native/packages/native-fieldset/src/FieldGrid.tsx`
+
+```tsx
+export function FieldGrid({ columns = 2, minColumnWidth = FIELD_LAYOUT.column, style, children, onLayout, ref, ...props }: FieldGridProps);
+```
+
+Source: `native/packages/native-fieldset/src/FieldGrid.tsx`
+
+```tsx
+export function FieldSpan({ children }: { children?: ReactNode });
 ```
 
 Source: `native/packages/native-fieldset/src/Fieldset.tokens.ts`
@@ -114,6 +149,12 @@ Source: `native/packages/native-fieldset/src/Fieldset.tokens.ts`
 
 ```tsx
 export type FieldMetaAlign = "start" | "end";
+```
+
+Source: `native/packages/native-fieldset/src/Fieldset.tokens.ts`
+
+```tsx
+export type FieldLabelPlacement = "top" | "side" | "auto";
 ```
 
 Source: `native/packages/native-fieldset/src/Fieldset.tokens.ts`
@@ -181,6 +222,21 @@ export interface FormScopeEntry {
   invalid(): boolean;
   /** False for a control that cannot take focus now. It is skipped. */
   enabled(): boolean;
+  /** The `Field` or `FormItem` around it: what to bring into view with it, and what to say. */
+  field?(): FormScopePlace | null;
+}
+```
+
+Source: `native/packages/native-fieldset/src/formScope.ts`
+
+```tsx
+export interface FormScopePlace {
+  node(): unknown;
+  invalid(): boolean;
+  /** Its label and error, for an announcement. */
+  words(): string;
+  /** A text field inside it has registered itself, so it is reached through that. */
+  hasText(): boolean;
 }
 ```
 
@@ -195,13 +251,24 @@ export interface FormScope {
   submit(): void;
   /** Counts submit attempts, so a field that is still invalid can say so again. */
   attempt: number;
+  registerPlace?(place: FormScopePlace): () => void;
+  /** Scrolls the form's scroller, when it has one, until the node is in view. */
+  reveal?(node: unknown): void;
+  /** A scroller inside the form offers its `reveal` here. */
+  setScroller?(reveal: ((node: unknown) => void) | null): void;
 }
 ```
 
 Source: `native/packages/native-fieldset/src/formScope.ts`
 
 ```tsx
-export function inReadingOrder(entries: FormScopeEntry[]): FormScopeEntry[];
+export function inReadingOrder<T extends { node(): unknown }>(entries: T[]): T[];
+```
+
+Source: `native/packages/native-fieldset/src/formScope.ts`
+
+```tsx
+export function useFormScopePlace(node: () => unknown, invalid: boolean, words: string);
 ```
 
 Source: `native/packages/native-fieldset/src/formScope.ts`
@@ -242,6 +309,7 @@ export function useFieldTarget(input: RefObject<TextInputRef | null>, { invalid,
 ## Source files
 
 - `native/packages/native-fieldset/src/Field.tsx`
+- `native/packages/native-fieldset/src/FieldGrid.tsx`
 - `native/packages/native-fieldset/src/Fieldset.tokens.ts`
 - `native/packages/native-fieldset/src/Fieldset.tsx`
 - `native/packages/native-fieldset/src/formScope.ts`

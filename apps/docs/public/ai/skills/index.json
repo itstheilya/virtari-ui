@@ -219,7 +219,7 @@
     "name": "virtari-native-bottom-nav",
     "area": "react-native",
     "kind": "package",
-    "description": "Use when building, reviewing, or troubleshooting @virtari-packages/native-bottom-nav in a React Native or Expo app. The bar of three to five destinations at the bottom of a phone screen, with a mark that slides and can be dragged, badges, an action button and glass."
+    "description": "Use when building, reviewing, or troubleshooting @virtari-packages/native-bottom-nav in a React Native or Expo app. The bar of three to five destinations at the bottom of a phone screen, which becomes a side rail on tablets and a low bar on a phone held sideways, with a mark that slides and can be dragged, badges, an action button and glass."
   },
   {
     "name": "virtari-native-breadcrumb",
@@ -351,7 +351,19 @@
     "name": "virtari-native-editor",
     "area": "react-native",
     "kind": "package",
-    "description": "Use when building, reviewing, or troubleshooting @virtari-packages/native-editor in a React Native or Expo app. A block editor made of native text inputs: paragraphs, headings, lists, to-dos, quotes, code, dividers and images, inline marks stored as ranges, a formatting bar above the keyboard, and Markdown in and out."
+    "description": "Use when building, reviewing, or troubleshooting @virtari-packages/native-editor in a React Native or Expo app. A block editor made of native text inputs, with no outside dependency, that runs in Expo Go: headings, nested lists, to-dos, quotes, callouts, toggles, tables, code, images, your own blocks, marks with colors, mentions, comments, find and replace, block selection, and Markdown and HTML in and out."
+  },
+  {
+    "name": "virtari-native-editor-rich",
+    "area": "react-native",
+    "kind": "package",
+    "description": "Use when building, reviewing, or troubleshooting @virtari-packages/native-editor-rich in a React Native or Expo app. RichEditor and RichText: a rich text editor that is one native text input, built on react-native-enriched-html, with HTML in and out, a themed document, mentions, images, links, colors and a formatting bar. An optional package that needs a development build."
+  },
+  {
+    "name": "virtari-native-editor-toolbar",
+    "area": "react-native",
+    "kind": "package",
+    "description": "Use when building, reviewing, or troubleshooting @virtari-packages/native-editor-toolbar in a React Native or Expo app. The formatting bar that editors share: groups of tools above the keyboard or above the document, panels for blocks, colors and choices, a list of suggestions, and a link row."
   },
   {
     "name": "virtari-native-empty-state",
@@ -387,7 +399,7 @@
     "name": "virtari-native-form",
     "area": "react-native",
     "kind": "package",
-    "description": "Use when building, reviewing, or troubleshooting @virtari-packages/native-form in a React Native or Expo app. Form scope with next-field and submit behaviour, plus FormField, FormItem, FormLabel, FormControl, FormDescription and FormMessage."
+    "description": "Use when building, reviewing, or troubleshooting @virtari-packages/native-form in a React Native or Expo app. Form scope with next-field and submit behaviour, a keyboard-safe scroller, plus FormField, FormItem, FormLabel, FormControl, FormDescription and FormMessage."
   },
   {
     "name": "virtari-native-glass",
@@ -519,7 +531,7 @@
     "name": "virtari-native-sidebar",
     "area": "react-native",
     "kind": "package",
-    "description": "Use when building, reviewing, or troubleshooting @virtari-packages/native-sidebar in a React Native or Expo app. Side navigation that is a drawer following the finger on phones and a column that folds into an icon rail on tablets."
+    "description": "Use when building, reviewing, or troubleshooting @virtari-packages/native-sidebar in a React Native or Expo app. Side navigation that is a drawer following the finger on phones, an icon rail on medium windows and a full column on wide ones."
   },
   {
     "name": "virtari-native-skeleton",

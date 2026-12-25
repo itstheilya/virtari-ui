@@ -20,7 +20,7 @@ React Native package of Virtari Native (snapshot 0.1.0). It mirrors the web pack
 - SegmentedControl owns value, defaultValue and onValueChange. Each SegmentedControlItem has a string value and its label as children; icon puts a glyph before the label.
 - It is a radio group to assistive technology. Name it with accessibilityLabel, or put it in a Field, whose label, description, disabled and read-only state it picks up.
 - The tile springs to the selected segment and can be picked up and dragged to another. Set draggable={false} inside something that itself pans sideways.
-- size is sm, md or lg and is the height of the whole control: md is 44 points. fullWidth fills the row with equal segments. orientation="vertical" stacks them.
+- size is sm, md or lg and is the height of the whole control: md is 44 points. fullWidth fills the row with equal segments, up to 640 points so it stays one control on a tablet; a width, maxWidth or flex in style lifts that limit. orientation="vertical" stacks them.
 - disabled dims the whole control. disabled on one item dims only it, and a drag skips it. readOnly shows the selection and refuses to change it.
 
 ## Known limits and mistakes to avoid

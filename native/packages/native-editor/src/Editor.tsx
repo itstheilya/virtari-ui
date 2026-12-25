@@ -101,7 +101,7 @@ export interface EditorProps {
   scrollRef?: RefObject<ScrollViewRef | null>;
   /** Block selection copies. Default: the clipboard on web, the share sheet on iOS and Android. */
   onCopyBlocks?: (copy: EditorCopy) => void;
-  /** Android only: opens each block with an invisible character so Backspace at the start is noticed on every keyboard. Default true. */
+  /** Android only: opens each block with an invisible character, for a keyboard that reports no key for Backspace at the start. It stops such a block from starting with a capital by itself. Default false. */
   backspaceGuard?: boolean;
   /** Level a read-only "Heading 1" is announced at, so the document fits under the screen's own title. Default 2. */
   headingLevel?: number;
@@ -130,7 +130,7 @@ export function Editor({
   value: given, defaultValue, onValueChange, readOnly: ownReadOnly, disabled: ownDisabled, placeholder, autoFocus = false, variant = "field",
   toolbar = true, toolbarPlacement = "auto", tools = ALL_TOOLS, slashMenu = true, markdownShortcuts = true, autoLinks = true, draggableBlocks = true,
   blockTypes = ALL_BLOCKS, onRequestImage, renderBlock, mentions, comments, onCommentsChange, onCommentPress, maxLength, statusBar = false, scroll = false,
-  scrollRef: outerScroll, onCopyBlocks, backspaceGuard = true, onLinkPress, headingLevel = 2, onFocus, onBlur, labels: ownLabels, accessibilityLabel,
+  scrollRef: outerScroll, onCopyBlocks, backspaceGuard = false, onLinkPress, headingLevel = 2, onFocus, onBlur, labels: ownLabels, accessibilityLabel,
   invalid: ownInvalid, style, ref, testID,
 }: EditorProps) {
   const theme = useTheme();

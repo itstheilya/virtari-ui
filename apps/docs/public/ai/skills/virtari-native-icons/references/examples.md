@@ -15,16 +15,18 @@ All documentation sections importing this package (some demonstrate another pack
 - `native-badge/4` — Counts; source `native/apps/example/src/pages/BadgePage.tsx` lines 39–46.
 - `native-badge/5` — Removable; source `native/apps/example/src/pages/BadgePage.tsx` lines 47–52.
 - `native-badge/6` — Status dots; source `native/apps/example/src/pages/BadgePage.tsx` lines 53–60.
-- `native-bottom-nav/1` — Over content; source `native/apps/example/src/pages/BottomNavPage.tsx` lines 53–55.
-- `native-bottom-nav/2` — Variants; source `native/apps/example/src/pages/BottomNavPage.tsx` lines 56–60.
-- `native-bottom-nav/3` — With an action; source `native/apps/example/src/pages/BottomNavPage.tsx` lines 61–65.
-- `native-bottom-nav/4` — Sizes; source `native/apps/example/src/pages/BottomNavPage.tsx` lines 66–71.
-- `native-bottom-nav/5` — Icons only, and a disabled item; source `native/apps/example/src/pages/BottomNavPage.tsx` lines 72–78.
+- `native-bottom-nav/1` — Over content; source `native/apps/example/src/pages/BottomNavPage.tsx` lines 54–56.
+- `native-bottom-nav/2` — Variants; source `native/apps/example/src/pages/BottomNavPage.tsx` lines 57–61.
+- `native-bottom-nav/3` — Rail and low bar; source `native/apps/example/src/pages/BottomNavPage.tsx` lines 62–71.
+- `native-bottom-nav/4` — With an action; source `native/apps/example/src/pages/BottomNavPage.tsx` lines 72–76.
+- `native-bottom-nav/5` — Sizes; source `native/apps/example/src/pages/BottomNavPage.tsx` lines 77–82.
+- `native-bottom-nav/6` — Icons only, and a disabled item; source `native/apps/example/src/pages/BottomNavPage.tsx` lines 83–89.
 - `native-button-group/1` — Separate; source `native/apps/example/src/pages/ButtonGroupPage.tsx` lines 13–15.
 - `native-button-group/2` — Attached; source `native/apps/example/src/pages/ButtonGroupPage.tsx` lines 16–22.
 - `native-button-group/3` — Full width; source `native/apps/example/src/pages/ButtonGroupPage.tsx` lines 23–26.
-- `native-button-group/4` — Vertical; source `native/apps/example/src/pages/ButtonGroupPage.tsx` lines 27–29.
-- `native-button-group/5` — Disabled; source `native/apps/example/src/pages/ButtonGroupPage.tsx` lines 30–30.
+- `native-button-group/4` — When it does not fit; source `native/apps/example/src/pages/ButtonGroupPage.tsx` lines 27–30.
+- `native-button-group/5` — Vertical; source `native/apps/example/src/pages/ButtonGroupPage.tsx` lines 31–33.
+- `native-button-group/6` — Disabled; source `native/apps/example/src/pages/ButtonGroupPage.tsx` lines 34–34.
 - `native-button/1` — Variants; source `native/apps/example/src/pages/ButtonPage.tsx` lines 16–18.
 - `native-button/2` — Colors; source `native/apps/example/src/pages/ButtonPage.tsx` lines 19–22.
 - `native-button/3` — Sizes; source `native/apps/example/src/pages/ButtonPage.tsx` lines 23–25.
@@ -55,6 +57,13 @@ All documentation sections importing this package (some demonstrate another pack
 - `native-dropdown-menu/1` — Menu of actions; source `native/apps/example/src/pages/DropdownMenuPage.tsx` lines 29–43.
 - `native-dropdown-menu/2` — Choices; source `native/apps/example/src/pages/DropdownMenuPage.tsx` lines 44–61.
 - `native-dropdown-menu/3` — In a list; source `native/apps/example/src/pages/DropdownMenuPage.tsx` lines 62–86.
+- `native-editor-rich/1` — Document; source `native/apps/example/src/pages/EditorRichPage.tsx` lines 72–90.
+- `native-editor-rich/2` — Chat composer; source `native/apps/example/src/pages/EditorRichPage.tsx` lines 92–118.
+- `native-editor-rich/3` — Read only; source `native/apps/example/src/pages/EditorRichPage.tsx` lines 120–130.
+- `native-editor-rich/4` — States; source `native/apps/example/src/pages/EditorRichPage.tsx` lines 132–143.
+- `native-editor-toolbar/1` — Top placement; source `native/apps/example/src/pages/EditorToolbarPage.tsx` lines 157–182.
+- `native-editor-toolbar/2` — Link with its words; source `native/apps/example/src/pages/EditorToolbarPage.tsx` lines 184–191.
+- `native-editor-toolbar/3` — Panels by themselves; source `native/apps/example/src/pages/EditorToolbarPage.tsx` lines 193–198.
 - `native-empty-state/1` — First use; source `native/apps/example/src/pages/EmptyStatePage.tsx` lines 15–25.
 - `native-empty-state/2` — Small, in a card; source `native/apps/example/src/pages/EmptyStatePage.tsx` lines 26–34.
 - `native-empty-state/3` — Large; source `native/apps/example/src/pages/EmptyStatePage.tsx` lines 35–41.
@@ -107,9 +116,10 @@ All documentation sections importing this package (some demonstrate another pack
 - `native-slider/5` — Disabled and inverted; source `native/apps/example/src/pages/SliderPage.tsx` lines 42–45.
 - `native-stepper/1` — Checkout; source `native/apps/example/src/pages/StepperPage.tsx` lines 18–30.
 - `native-stepper/2` — Horizontal; source `native/apps/example/src/pages/StepperPage.tsx` lines 31–37.
-- `native-stepper/3` — Variants; source `native/apps/example/src/pages/StepperPage.tsx` lines 38–48.
-- `native-stepper/4` — Tones, sizes and a dashed line; source `native/apps/example/src/pages/StepperPage.tsx` lines 49–59.
-- `native-stepper/5` — An error; source `native/apps/example/src/pages/StepperPage.tsx` lines 60–66.
+- `native-stepper/3` — Many steps; source `native/apps/example/src/pages/StepperPage.tsx` lines 38–42.
+- `native-stepper/4` — Variants; source `native/apps/example/src/pages/StepperPage.tsx` lines 43–53.
+- `native-stepper/5` — Tones, sizes and a dashed line; source `native/apps/example/src/pages/StepperPage.tsx` lines 54–64.
+- `native-stepper/6` — An error; source `native/apps/example/src/pages/StepperPage.tsx` lines 65–71.
 - `native-tabs/1` — Settings; source `native/apps/example/src/pages/TabsPage.tsx` lines 36–49.
 - `native-tabs/2` — Variants; source `native/apps/example/src/pages/TabsPage.tsx` lines 51–64.
 - `native-tabs/3` — Sizes; source `native/apps/example/src/pages/TabsPage.tsx` lines 66–78.

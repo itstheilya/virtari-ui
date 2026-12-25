@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { Platform, Text as RNText, TextInput, View, type TextStyle } from "react-native";
 import { useTheme } from "@virtari-packages/native-core";
 import type { TextInputRef } from "@virtari-packages/native-utils";
@@ -8,13 +8,16 @@ import type { EditorDecoration, EditorSelection, EditorText } from "./types";
 const WEB = Platform.OS === "web";
 
 /**
- * An invisible character that opens every block on Android, where a keyboard
- * may report nothing for Backspace at the very start of an input: there the
+ * An invisible character that can open every block on Android, for a keyboard
+ * that reports nothing for Backspace at the very start of an input: there the
  * guard is what Backspace deletes, and its going is the report. It never
  * reaches the document, and offsets are counted without it.
  */
 export const GUARD = "\u2060";
 export const stripGuards = (text: string) => (text.includes(GUARD) ? text.split(GUARD).join("") : text);
+
+/* While a word is being composed, Android reports the Backspace that removed the block's first letter after the caret has already reached the start. */
+const SAME_PRESS = 40;
 
 export interface InputHandlers {
   register: (key: string, input: TextInputRef | null) => void;
@@ -58,6 +61,8 @@ export function BlockInput({ unitKey, unit, style, editable, placeholder, access
   /** The caret went before the guard. It is put back after it, so Backspace always has the guard to delete. */
   const [nudge, setNudge] = useState<EditorSelection | undefined>(undefined);
 
+  const caret = useRef({ at: 0, moved: 0 });
+
   const shared = {
     ref: (input: TextInputRef | null) => on.register(unitKey, input),
     testID: `editor-block-${unitKey}`,
@@ -73,13 +78,14 @@ export function BlockInput({ unitKey, unit, style, editable, placeholder, access
     ...(cell ? { submitBehavior: "submit" as const, returnKeyType: "next" as const, onSubmitEditing: () => on.submit(unitKey) } : null),
     onSelectionChange: (event: { nativeEvent: { selection: EditorSelection } }) => {
       const { start, end } = event.nativeEvent.selection;
+      if (start !== caret.current.at) caret.current = { at: start, moved: Date.now() };
       if (shift && start < shift) setNudge({ start: shift, end: Math.max(shift, end) });
       else if (nudge) setNudge(undefined);
       on.select(unitKey, { start: Math.max(0, start - shift), end: Math.max(0, end - shift) });
     },
     onKeyPress: (event: { nativeEvent: { key: string; shiftKey?: boolean }; preventDefault?: () => void }) => {
       // With a guard, Backspace at the start is seen as the guard going, on every keyboard. Acting on the key as well would act twice.
-      if (guard && event.nativeEvent.key === "Backspace") return;
+      if (event.nativeEvent.key === "Backspace" && (guard || (Platform.OS === "android" && Date.now() - caret.current.moved < SAME_PRESS))) return;
       if (on.key(unitKey, event.nativeEvent.key, event.nativeEvent.shiftKey)) event.preventDefault?.();
     },
     onFocus: () => on.focus(unitKey),

@@ -17,6 +17,7 @@ React Native packages ship no stylesheet. Styles are objects built from the them
 - `ButtonProps` (type) from `@virtari-packages/native-button`; source: `native/packages/native-button/src/index.ts`.
 - `ButtonGroupContext` (export) from `@virtari-packages/native-button`; source: `native/packages/native-button/src/index.ts`.
 - `ButtonGroupContextValue` (type) from `@virtari-packages/native-button`; source: `native/packages/native-button/src/index.ts`.
+- `BUTTON_SIZES` (export) from `@virtari-packages/native-button`; source: `native/packages/native-button/src/index.ts`.
 - `buttonPaint` (export) from `@virtari-packages/native-button`; source: `native/packages/native-button/src/index.ts`.
 - `ButtonColor` (type) from `@virtari-packages/native-button`; source: `native/packages/native-button/src/index.ts`.
 - `ButtonSize` (type) from `@virtari-packages/native-button`; source: `native/packages/native-button/src/index.ts`.

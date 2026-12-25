@@ -105,7 +105,7 @@ describe("Android Backspace guard", () => {
   afterEach(() => os.restore());
 
   test("every block opens with an invisible character that never reaches the document or its offsets", async () => {
-    await render(<Host start={{ version: 1, blocks: [{ id: "a", type: "paragraph", text: "One" }, { id: "b", type: "h2", text: "Two" }] }} />);
+    await render(<Host start={{ version: 1, blocks: [{ id: "a", type: "paragraph", text: "One" }, { id: "b", type: "h2", text: "Two" }] }} backspaceGuard />);
     expect(lead("b")).toBe(GUARD);
     await fireEvent(input("b"), "focus");
     await fireEvent.changeText(input("b"), `${GUARD}Two!`);
@@ -116,7 +116,7 @@ describe("Android Backspace guard", () => {
   });
 
   test("the guard going away is Backspace at the start, with no key event needed", async () => {
-    await render(<Host start={{ version: 1, blocks: [{ id: "a", type: "paragraph", text: "One" }, { id: "b", type: "h2", text: "Two" }] }} />);
+    await render(<Host start={{ version: 1, blocks: [{ id: "a", type: "paragraph", text: "One" }, { id: "b", type: "h2", text: "Two" }] }} backspaceGuard />);
     await fireEvent.changeText(input("b"), "Two");
     expect(shape()).toEqual([{ type: "paragraph", text: "One" }, { type: "paragraph", text: "Two" }]);
     // A keyboard that does send the key is not counted twice.
@@ -127,7 +127,7 @@ describe("Android Backspace guard", () => {
   });
 
   test("a caret before the guard is put after it, and the placeholder is drawn by the editor", async () => {
-    await render(<Host start={one()} placeholder="Write here" />);
+    await render(<Host start={one()} placeholder="Write here" backspaceGuard />);
     expect(screen.getByText("Write here", { includeHiddenElements: true })).toBeTruthy();
     await fireEvent(input("a"), "selectionChange", { nativeEvent: { selection: { start: 0, end: 0 } } });
     expect(input("a").props.selection).toEqual({ start: 1, end: 1 });
@@ -135,9 +135,19 @@ describe("Android Backspace guard", () => {
     expect(last().blocks[0]!.text).toBe("x");
   });
 
-  test("backspaceGuard={false} leaves the input as it is", async () => {
-    await render(<Host start={one("Hi")} backspaceGuard={false} />);
-    expect(lead("a")).toBe("");
+  test("without it the input is left as it is, and the key event alone joins blocks", async () => {
+    await render(<Host start={{ version: 1, blocks: [{ id: "a", type: "paragraph", text: "One" }, { id: "b", type: "paragraph", text: "T" }] }} />);
+    expect(lead("b")).toBe("");
+    await fireEvent(input("b"), "focus");
+    // The Backspace that removes the first letter of a word being composed is reported after the caret has moved to the start.
+    await fireEvent(input("b"), "selectionChange", { nativeEvent: { selection: { start: 1, end: 1 } } });
+    await fireEvent.changeText(input("b"), "");
+    await fireEvent(input("b"), "selectionChange", { nativeEvent: { selection: { start: 0, end: 0 } } });
+    await key("b", "Backspace");
+    expect(shape()).toHaveLength(2);
+    await new Promise((resolve) => setTimeout(resolve, 60));
+    await key("b", "Backspace");
+    expect(shape()).toEqual([{ type: "paragraph", text: "One" }]);
   });
 });
 

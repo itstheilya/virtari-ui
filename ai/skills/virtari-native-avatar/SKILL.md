@@ -22,11 +22,13 @@ React Native package of Virtari Native (snapshot 0.1.0). It mirrors the web pack
 - color="auto" with a stable colorKey, such as a user id, always gives the same one of eight colors, and the same slot as on the web.
 - src takes an address or a bundled picture from require().
 - Sizes are 24, 32, 40, 48 and 64 points. They do not follow the control sizes, because an avatar is not a control.
+- The circle and its initials grow with the reader's text size, up to twice their size, so enlarged initials are never cut. A width and height in style win.
 
 ## Known limits and mistakes to avoid
 
 - Eight colors cannot be unique per person.
 - Without alt the initials are read, which is rarely a name.
 - Avatar is not pressable. Wrap it in Pressable with a role, a name and the full radius.
+- Leave room in a row of avatars for the larger circle at large text sizes: let the row wrap, do not give it a fixed height.
 
 Related package IDs: `native-chip`, `native-badge`, `native-text`. Discover their focused skills from the catalog; do not load all packages at once.

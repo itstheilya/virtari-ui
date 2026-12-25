@@ -19,7 +19,8 @@ React Native package of Virtari Native (snapshot 0.1.0). It mirrors the web pack
 
 - Values are CalendarDate, CalendarDateTime, ZonedDateTime and Time from @internationalized/date, re-exported here. onChange reports the same type and calendar as the value you passed, or a Gregorian CalendarDate when the control started empty; pass placeholderValue to decide the type and calendar of an empty control.
 - Prop names follow the web package: value, defaultValue, onChange, minValue, maxValue, isDateUnavailable, isDisabled, isReadOnly, isRequired, isInvalid or invalid, granularity, hourCycle, size, appearance, calendar, locale, label, description, errorMessage. aria-label is accessibilityLabel and className is style.
-- DatePicker and DateRangePicker show a read-only field that is one button. The date is chosen in a bottom sheet and kept only on Apply; Cancel, back, a tap outside or pulling the sheet's header down drops it. shouldCloseOnSelect takes a tapped day at once when no time is picked.
+- DatePicker and DateRangePicker show a read-only field that is one button. The date is chosen in a sheet and kept only on Apply; Cancel, back, Escape, a tap outside or pulling the sheet down drops it. shouldCloseOnSelect takes a tapped day at once when no time is picked.
+- The sheet follows the window. In a compact one it is a bottom sheet. In a medium or expanded one it opens as a popover at the field, as wide as a calendar. In a short one, such as a phone on its side, it uses the whole height: the calendar scrolls and the title, Cancel and Apply stay in reach. A chosen day and the step it is on survive a turn of the device.
 - Months follow the finger: swipe the grid sideways, or use the arrows. Tapping the month or the year in the heading swaps the grid for a wheel.
 - In RangeCalendar and DateRangePicker a range is two taps, in either order, or one gesture: hold a day for a moment and drag. Holding an end of an existing range moves that end. The two taps are the accessible route.
 - With granularity hour, minute or second the sheet shows a Time row that turns the sheet to momentum wheels. Set time returns to the calendar, Apply then keeps date and time together. defaultTimeValue seeds the time, otherwise it is now.
@@ -33,7 +34,7 @@ React Native package of Virtari Native (snapshot 0.1.0). It mirrors the web pack
 
 ## Known limits and mistakes to avoid
 
-- Not on native: overlayMode, mobilePresentation and mobileSizeMode (a picker is always a bottom sheet), visibleDuration and pageBehavior (one month at a time), appearance on Calendar, showTimePicker, hideTimeZone, autoFocus, name, form, validationBehavior, FieldSegment. onTriggerClick is onTriggerPress.
+- Not on native: overlayMode, mobilePresentation and mobileSizeMode (the picker chooses between a bottom sheet, a popover and a panel by the window), visibleDuration and pageBehavior (one month at a time), appearance on Calendar, showTimePicker, hideTimeZone, autoFocus, name, form, validationBehavior, FieldSegment. onTriggerClick is onTriggerPress.
 - Hermes has only part of Intl. Month names, weekday names, AM and PM and the order of the date segments use Intl when the engine really has the language and calendar, and otherwise built-in tables: English, Persian and Arabic names for the Gregorian, Persian and Islamic calendars. Any other calendar without Intl support shows month numbers.
 - Digits are mapped by the library, not Intl: Persian, Arabic, Bengali, Devanagari and Myanmar digits follow the locale, everything else is Latin. Add -u-nu-latn to a locale to force Latin digits.
 - The default calendar of a locale comes from a short table (fa and ps: Persian, th-TH: Buddhist, ar-SA: Umm al-Qura), not from the device. Name it with the calendar prop or -u-ca- in the locale for anything else.
@@ -43,7 +44,7 @@ React Native package of Virtari Native (snapshot 0.1.0). It mirrors the web pack
 - minValue and maxValue disable days in a calendar and mark a typed field invalid; they do not stop typing. Show errorMessage for that case.
 - The calendar always reserves six week rows so the sheet does not change height between months.
 - The time fields do not close the range picker's gap: start and end times are not checked against each other on the same day.
-- Do not put a picker's sheet content inside your own ScrollView or pan handler; the wheels and the month swipe are gestures of their own. The sheet scrolls by itself only when its content is taller than the screen.
+- Do not put a picker's sheet content inside your own ScrollView or pan handler; the wheels and the month swipe are gestures of their own. The sheet scrolls by itself only when its content is taller than the room.
 - Days are buttons and the pages beside the current month are hidden from screen readers. There is no arrow-key grid navigation; with a hardware keyboard Tab walks the days.
 
 Related package IDs: `native-button`, `native-fieldset`, `native-drawer`, `native-select`. Discover their focused skills from the catalog; do not load all packages at once.

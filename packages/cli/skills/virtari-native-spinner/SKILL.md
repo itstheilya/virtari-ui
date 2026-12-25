@@ -21,11 +21,12 @@ React Native package of Virtari Native (snapshot 0.1.0). It mirrors the web pack
 - label is read and defaults to "Loading". Pass it in the app's language, or "" when words next to the spinner say the same.
 - color="current" takes the color of the control it sits in.
 - With reduced motion the shape stands still and breathes, so it still reads as working.
+- A named spinner is a polite live region on Android and the web, and on iOS its label is announced when it appears, queued behind whatever is being read.
 
 ## Known limits and mistakes to avoid
 
 - Use Progress when you know how much is done, and Skeleton when you know what will appear.
 - Button has its own loading state. Do not put a Spinner in it.
-- iOS has no live regions, so VoiceOver reads the spinner when it is reached and not when it appears.
+- Many named spinners appearing together are announced one after another. Give all but one of them label="".
 
 Related package IDs: `native-progress`, `native-skeleton`, `native-button`. Discover their focused skills from the catalog; do not load all packages at once.

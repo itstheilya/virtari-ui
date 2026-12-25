@@ -17,6 +17,7 @@ React Native packages ship no stylesheet. Styles are objects built from the them
 - `BottomNavItem` (export) from `@virtari-packages/native-bottom-nav`; source: `native/packages/native-bottom-nav/src/index.ts`.
 - `BottomNavBadge` (export) from `@virtari-packages/native-bottom-nav`; source: `native/packages/native-bottom-nav/src/index.ts`.
 - `BottomNavFab` (export) from `@virtari-packages/native-bottom-nav`; source: `native/packages/native-bottom-nav/src/index.ts`.
+- `useBottomNavLayout` (export) from `@virtari-packages/native-bottom-nav`; source: `native/packages/native-bottom-nav/src/index.ts`.
 - `BottomNavProps` (type) from `@virtari-packages/native-bottom-nav`; source: `native/packages/native-bottom-nav/src/index.ts`.
 - `BottomNavItemProps` (type) from `@virtari-packages/native-bottom-nav`; source: `native/packages/native-bottom-nav/src/index.ts`.
 - `BottomNavBadgeProps` (type) from `@virtari-packages/native-bottom-nav`; source: `native/packages/native-bottom-nav/src/index.ts`.
@@ -29,6 +30,7 @@ React Native packages ship no stylesheet. Styles are objects built from the them
 - `BottomNavContext` (export) from `@virtari-packages/native-bottom-nav`; source: `native/packages/native-bottom-nav/src/index.ts`.
 - `useBottomNav` (export) from `@virtari-packages/native-bottom-nav`; source: `native/packages/native-bottom-nav/src/index.ts`.
 - `BottomNavContextValue` (type) from `@virtari-packages/native-bottom-nav`; source: `native/packages/native-bottom-nav/src/index.ts`.
+- `BottomNavLayout` (type) from `@virtari-packages/native-bottom-nav`; source: `native/packages/native-bottom-nav/src/index.ts`.
 - `BottomNavMatchStrategy` (type) from `@virtari-packages/native-bottom-nav`; source: `native/packages/native-bottom-nav/src/index.ts`.
 - `useAutoHide` (export) from `@virtari-packages/native-bottom-nav`; source: `native/packages/native-bottom-nav/src/index.ts`.
 
@@ -85,11 +87,19 @@ export type BottomNavPosition = "fixed" | "static";
 Source: `native/packages/native-bottom-nav/src/BottomNav.tsx`
 
 ```tsx
+export function useBottomNavLayout(layout: "auto" | BottomNavLayout = "auto"): BottomNavLayout;
+```
+
+Source: `native/packages/native-bottom-nav/src/BottomNav.tsx`
+
+```tsx
 export interface BottomNavProps extends Omit<ViewProps, "ref" | "role"> {
   variant?: BottomNavVariant;
+  /** Default `auto`, which follows the window: see `useBottomNavLayout`. `bar` keeps it along the bottom everywhere. */
+  layout?: "auto" | BottomNavLayout;
   /** Every size keeps a 44 point target. */
   size?: BottomNavSize;
-  /** `fixed` pins the bar to the bottom of its parent. `static` leaves it in the layout. */
+  /** `fixed` pins the bar to the bottom of its parent, or a rail to its start edge. `static` leaves it in the layout. */
   position?: BottomNavPosition;
   /** The current route. An item whose `href` matches is the active one. */
   currentPath?: string;
@@ -111,7 +121,7 @@ Source: `native/packages/native-bottom-nav/src/BottomNav.tsx`
 
 ```tsx
 export function BottomNav({
-  variant = "material", size = "md", position = "fixed", currentPath, matchStrategy = "exact", safeArea = true,
+  variant = "material", layout: wanted = "auto", size = "md", position = "fixed", currentPath, matchStrategy = "exact", safeArea = true,
   animatedIndicator = true, draggable = true, elevated = false, hidden = false, accessibilityLabel = "Bottom navigation",
   style, children, ref, ...props
 }: BottomNavProps);
@@ -188,8 +198,15 @@ export type BottomNavMatchStrategy = "exact" | "startsWith";
 Source: `native/packages/native-bottom-nav/src/context.ts`
 
 ```tsx
+export type BottomNavLayout = "bar" | "rail" | "compact";
+```
+
+Source: `native/packages/native-bottom-nav/src/context.ts`
+
+```tsx
 export interface BottomNavContextValue {
   variant: BottomNavVariant;
+  layout: BottomNavLayout;
   size: BottomNavSize;
   currentPath?: string;
   matchStrategy: BottomNavMatchStrategy;

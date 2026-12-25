@@ -4,10 +4,18 @@
 
 All documentation sections importing this package (some demonstrate another package):
 
+- `native-editor-rich/1` — Document; source `native/apps/example/src/pages/EditorRichPage.tsx` lines 72–90.
+- `native-editor-rich/2` — Chat composer; source `native/apps/example/src/pages/EditorRichPage.tsx` lines 92–118.
+- `native-editor-rich/3` — Read only; source `native/apps/example/src/pages/EditorRichPage.tsx` lines 120–130.
+- `native-editor-rich/4` — States; source `native/apps/example/src/pages/EditorRichPage.tsx` lines 132–143.
 - `native-fieldset/1` — Field; source `native/apps/example/src/pages/FieldsetPage.tsx` lines 19–32.
 - `native-fieldset/2` — Counter and layout; source `native/apps/example/src/pages/FieldsetPage.tsx` lines 33–42.
-- `native-fieldset/3` — States; source `native/apps/example/src/pages/FieldsetPage.tsx` lines 43–55.
-- `native-fieldset/4` — Fieldset; source `native/apps/example/src/pages/FieldsetPage.tsx` lines 56–74.
+- `native-fieldset/3` — Label beside the field; source `native/apps/example/src/pages/FieldsetPage.tsx` lines 43–48.
+- `native-fieldset/4` — States; source `native/apps/example/src/pages/FieldsetPage.tsx` lines 49–61.
+- `native-fieldset/5` — Fieldset; source `native/apps/example/src/pages/FieldsetPage.tsx` lines 62–80.
+- `native-form/1` — With form state; source `native/apps/example/src/pages/FormPage.tsx` lines 131–133.
+- `native-form/2` — In a scroller; source `native/apps/example/src/pages/FormPage.tsx` lines 134–136.
+- `native-form/3` — Without a form library; source `native/apps/example/src/pages/FormPage.tsx` lines 137–139.
 - `native-number-input/1` — Booking; source `native/apps/example/src/pages/NumberInputPage.tsx` lines 19–23.
 - `native-number-input/2` — Drag to change; source `native/apps/example/src/pages/NumberInputPage.tsx` lines 24–28.
 - `native-number-input/3` — Steppers; source `native/apps/example/src/pages/NumberInputPage.tsx` lines 29–32.

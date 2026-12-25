@@ -43,6 +43,20 @@ React Native packages ship no stylesheet. Styles are objects built from the them
 - `FieldFrameState` (type) from `@virtari-packages/native-primitives`; source: `native/packages/native-primitives/src/index.ts`.
 - `FieldStatus` (type) from `@virtari-packages/native-primitives`; source: `native/packages/native-primitives/src/index.ts`.
 - `SpinnerRing` (export) from `@virtari-packages/native-primitives`; source: `native/packages/native-primitives/src/index.ts`.
+- `useWindowClass` (export) from `@virtari-packages/native-primitives`; source: `native/packages/native-primitives/src/index.ts`.
+- `WindowClass` (type) from `@virtari-packages/native-primitives`; source: `native/packages/native-primitives/src/index.ts`.
+- `WindowWidthClass` (type) from `@virtari-packages/native-primitives`; source: `native/packages/native-primitives/src/index.ts`.
+- `useKeyboard` (export) from `@virtari-packages/native-primitives`; source: `native/packages/native-primitives/src/index.ts`.
+- `useKeyboardInset` (export) from `@virtari-packages/native-primitives`; source: `native/packages/native-primitives/src/index.ts`.
+- `KeyboardPlace` (type) from `@virtari-packages/native-primitives`; source: `native/packages/native-primitives/src/index.ts`.
+- `Sheet` (export) from `@virtari-packages/native-primitives`; source: `native/packages/native-primitives/src/index.ts`.
+- `useSheetMode` (export) from `@virtari-packages/native-primitives`; source: `native/packages/native-primitives/src/index.ts`.
+- `useSheetScroll` (export) from `@virtari-packages/native-primitives`; source: `native/packages/native-primitives/src/index.ts`.
+- `SheetProps` (type) from `@virtari-packages/native-primitives`; source: `native/packages/native-primitives/src/index.ts`.
+- `SheetScroll` (type) from `@virtari-packages/native-primitives`; source: `native/packages/native-primitives/src/index.ts`.
+- `sheetMetrics` (export) from `@virtari-packages/native-primitives`; source: `native/packages/native-primitives/src/index.ts`.
+- `SheetMode` (type) from `@virtari-packages/native-primitives`; source: `native/packages/native-primitives/src/index.ts`.
+- `SheetPresentation` (type) from `@virtari-packages/native-primitives`; source: `native/packages/native-primitives/src/index.ts`.
 
 ## Source type declarations
 
@@ -193,6 +207,76 @@ export function Pressable({
 }: PressableProps);
 ```
 
+Source: `native/packages/native-primitives/src/Sheet.tokens.ts`
+
+```tsx
+export type SheetMode = "sheet" | "popover" | "panel";
+```
+
+Source: `native/packages/native-primitives/src/Sheet.tokens.ts`
+
+```tsx
+export type SheetPresentation = "auto" | "sheet";
+```
+
+Source: `native/packages/native-primitives/src/Sheet.tsx`
+
+```tsx
+export interface SheetScroll {
+  onScroll: (event: NativeSyntheticEvent<NativeScrollEvent>) => void;
+  scrollEventThrottle: number;
+  bounces: boolean;
+  overScrollMode: "never";
+  keyboardShouldPersistTaps: "handled";
+  keyboardDismissMode: "on-drag";
+  nestedScrollEnabled: boolean;
+}
+```
+
+Source: `native/packages/native-primitives/src/Sheet.tsx`
+
+```tsx
+export interface SheetProps {
+  open: boolean;
+  /** Back, Escape, a tap outside, the close button and a pull down all call this. */
+  onDismiss: () => void;
+  title?: ReactNode;
+  description?: ReactNode;
+  /** Leaves out the title row. The sheet still needs `accessibilityLabel`. */
+  hideTitle?: boolean;
+  accessibilityLabel?: string;
+  closeLabel?: string;
+  /** Words on the button that ends a multiple choice. Without it the button is a cross. */
+  doneLabel?: string;
+  /** Keeps one height while the content changes. For lists with search. */
+  tall?: boolean;
+  /** Focus returns here. In a medium or expanded window the sheet opens next to it. */
+  triggerRef?: { current: ViewRef | null };
+  /** Stays under the content, above the keyboard. For actions that must be reachable. They replace the close button. */
+  footer?: ReactNode;
+  /** Scrolls the content when it is taller than the room. Leave it out when the content brings its own list. */
+  scroll?: boolean;
+  /** Inside the scroll area of `scroll`. */
+  contentStyle?: StyleProp<ViewStyle>;
+  /** Width as a popover or a centred panel. By default 384, and as a popover the width of a wider trigger up to 512. */
+  width?: number;
+  /** `sheet` keeps the bottom sheet in a wide window too. Default `auto`. */
+  presentation?: SheetPresentation;
+  /** From `theme.layer`. Default `popover`. */
+  layer?: number;
+  children: ReactNode;
+}
+```
+
+Source: `native/packages/native-primitives/src/Sheet.tsx`
+
+```tsx
+export function Sheet({
+  open, onDismiss, title, description, hideTitle = false, accessibilityLabel, closeLabel = "Close", doneLabel, tall = false, triggerRef,
+  footer, scroll: scrolls = false, contentStyle, width: ownWidth, presentation = "auto", layer, children,
+}: SheetProps);
+```
+
 Source: `native/packages/native-primitives/src/Slot.tsx`
 
 ```tsx
@@ -260,6 +344,8 @@ export interface Anchor {
   arrow: number;
   /** Call when the trigger may have moved. */
   update: () => void;
+  /** Most room there is above or below the trigger, whichever side it ends up on. 0 until measured. */
+  room: number;
 }
 ```
 
@@ -267,6 +353,29 @@ Source: `native/packages/native-primitives/src/useAnchor.ts`
 
 ```tsx
 export function useAnchor({ open, side = "bottom", align = "start", sideOffset = 6, alignOffset = 0, collisionPadding = 12, matchWidth = false, point }: AnchorOptions): Anchor;
+```
+
+Source: `native/packages/native-primitives/src/useKeyboard.ts`
+
+```tsx
+export interface KeyboardPlace {
+  /** Where the keyboard starts, from the top of the window. */
+  top: number;
+  /** Milliseconds it takes to get there. 0 when it is already there. */
+  duration: number;
+}
+```
+
+Source: `native/packages/native-primitives/src/useKeyboard.ts`
+
+```tsx
+export function useKeyboard(active = true): KeyboardPlace | null;
+```
+
+Source: `native/packages/native-primitives/src/useKeyboard.ts`
+
+```tsx
+export function useKeyboardInset(active = true): { inset: number; duration: number };
 ```
 
 Source: `native/packages/native-primitives/src/usePresence.ts`
@@ -360,6 +469,32 @@ Source: `native/packages/native-primitives/src/useTravel.ts`
 export function useTravel({ value, onSelect, orientation = "horizontal", draggable = true, boxOf = identity, lift = 4, give = 12, scrolls = false }: TravelOptions): Travel;
 ```
 
+Source: `native/packages/native-primitives/src/useWindowClass.ts`
+
+```tsx
+export type WindowWidthClass = "compact" | "medium" | "expanded";
+```
+
+Source: `native/packages/native-primitives/src/useWindowClass.ts`
+
+```tsx
+export interface WindowClass {
+  width: number;
+  height: number;
+  size: WindowWidthClass;
+  /** Too low for stacked bars and tall panels: a phone on its side, or a short split window. */
+  short: boolean;
+  /** The size of the reader's text, 1 for the system default. */
+  fontScale: number;
+}
+```
+
+Source: `native/packages/native-primitives/src/useWindowClass.ts`
+
+```tsx
+export function useWindowClass(): WindowClass;
+```
+
 ## Source files
 
 - `native/packages/native-primitives/src/Collapse.tsx`
@@ -367,9 +502,13 @@ export function useTravel({ value, onSelect, orientation = "horizontal", draggab
 - `native/packages/native-primitives/src/index.ts`
 - `native/packages/native-primitives/src/Overlay.tsx`
 - `native/packages/native-primitives/src/Pressable.tsx`
+- `native/packages/native-primitives/src/Sheet.tokens.ts`
+- `native/packages/native-primitives/src/Sheet.tsx`
 - `native/packages/native-primitives/src/Slot.tsx`
 - `native/packages/native-primitives/src/SpinnerRing.tsx`
 - `native/packages/native-primitives/src/useAnchor.ts`
+- `native/packages/native-primitives/src/useKeyboard.ts`
 - `native/packages/native-primitives/src/usePresence.ts`
 - `native/packages/native-primitives/src/useTravel.ts`
+- `native/packages/native-primitives/src/useWindowClass.ts`
 - `native/packages/native-primitives/package.json`

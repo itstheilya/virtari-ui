@@ -255,7 +255,6 @@ export function EditorToolbar({
   const [width, setWidth] = useState(0);
   const [barHeight, setBarHeight] = useState(0);
   const [trayHeight, setTrayHeight] = useState(0);
-  const [lines, setLines] = useState(1);
   const [edges, setEdges] = useState({ back: false, forward: false });
   const scroller = useRef<ScrollViewRef>(null);
   const scroll = useRef({ x: 0, view: 0, content: 0 });
@@ -338,12 +337,16 @@ export function EditorToolbar({
       onPress={item.type === "menu" ? () => { if (item.key === panel) closePanel(); else setPanel(item.key); } : item.onPress}
     />
   );
-  const tools = groups.filter((group) => group.items.length).flatMap((group, index) => [
-    index ? <View key={`${group.key}-line`} style={{ width: 1, height: tool / 2, marginHorizontal: theme.space[0.5], backgroundColor: lines > 1 ? "transparent" : theme.color.divider }} /> : null,
-    <View key={group.key} role="group" aria-label={group.label} accessibilityLabel={group.label} style={{ flexDirection: "row", alignItems: "center", gap: theme.space[0.5] }}>
-      {group.items.map(button)}
-    </View>,
-  ]);
+  // Each group brings the line before it. The row reaches out by one line at the start and cuts it off, so no wrapped row opens or ends with a line.
+  const lead = 1 + theme.space[1];
+  const tools = groups.filter((group) => group.items.length).map((group) => (
+    <View key={group.key} style={{ flexDirection: "row", alignItems: "center", gap: theme.space[1] }}>
+      <View style={{ width: 1, height: tool / 2, backgroundColor: theme.color.divider }} />
+      <View role="group" aria-label={group.label} accessibilityLabel={group.label} style={{ flexDirection: "row", alignItems: "center", gap: theme.space[0.5] }}>
+        {group.items.map(button)}
+      </View>
+    </View>
+  ));
 
   // Arrow keys move between the tools, as in any toolbar. Tab leaves it.
   const arrows = (event: { key?: string; nativeEvent?: { key?: string }; currentTarget: unknown; preventDefault(): void }) => {
@@ -378,11 +381,8 @@ export function EditorToolbar({
   const row = hasEntry ? entry : (
     <>
       {wraps ? (
-        <View
-          onLayout={(event) => setLines(event.nativeEvent.layout.height > tool * 1.5 ? 2 : 1)}
-          style={{ flex: 1, flexDirection: "row", flexWrap: "wrap", alignItems: "center", gap: theme.space[1] }}
-        >
-          {tools}
+        <View style={{ flex: 1, overflow: "hidden" }}>
+          <View style={{ flexDirection: "row", flexWrap: "wrap", alignItems: "center", gap: theme.space[1], marginStart: -lead }}>{tools}</View>
         </View>
       ) : (
         <View style={styles.fill}>
@@ -395,7 +395,7 @@ export function EditorToolbar({
             onScroll={(event: NativeSyntheticEvent<NativeScrollEvent>) => { scroll.current.x = event.nativeEvent.contentOffset.x; sync(); }}
             onLayout={(event) => { scroll.current.view = event.nativeEvent.layout.width; sync(); }}
             onContentSizeChange={(contentWidth) => { scroll.current.content = contentWidth; sync(); }}
-            contentContainerStyle={{ flexGrow: 1, alignItems: "center", justifyContent: wide ? "center" : "flex-start", gap: theme.space[1] }}
+            contentContainerStyle={{ flexGrow: 1, alignItems: "center", justifyContent: wide ? "center" : "flex-start", gap: theme.space[1], marginStart: -lead }}
           >
             {tools}
           </ScrollView>

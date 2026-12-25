@@ -36,7 +36,7 @@ export interface SegmentedControlProps extends Omit<ViewProps, "ref" | "role">, 
   onValueChange?: (value: string) => void;
   /** The whole control is `md`, 44 points, on touch. */
   size?: SegmentedControlSize;
-  /** Fills the row, with equal segments. */
+  /** Fills the row, with equal segments, up to 640 points unless `style` sets a width. */
   fullWidth?: boolean;
   orientation?: "horizontal" | "vertical";
   dir?: Direction;

@@ -99,7 +99,7 @@ export interface PaginationRootProps extends Omit<ViewProps, "ref" | "role"> {
   onPageChange: (page: number) => void;
   onPageSizeChange?: (size: number) => void;
   pageSizeOptions?: number[];
-  /** Page numbers in the middle window. Default 3, so the row fits a phone. */
+  /** Page numbers in the middle window. By default 3 on a phone, and 5 or 7 where its own width has room. */
   siblingCount?: number;
   size?: PaginationSize;
   /** The built-in words, in the app's language. */
@@ -112,8 +112,8 @@ Source: `native/packages/native-pagination/src/Pagination.tsx`
 
 ```tsx
 export function PaginationRoot({
-  page, pageSize, total, onPageChange, onPageSizeChange, pageSizeOptions = [10, 25, 50, 100], siblingCount = 3, size = "sm",
-  labels: ownLabels, style, children, ref, ...props
+  page, pageSize, total, onPageChange, onPageSizeChange, pageSizeOptions = [10, 25, 50, 100], siblingCount: ownSiblings, size = "sm",
+  labels: ownLabels, style, onLayout, children, ref, ...props
 }: PaginationRootProps);
 ```
 

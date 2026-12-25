@@ -144,6 +144,10 @@ Source: `native/packages/native-file-upload/src/FileUpload.tsx`
 
 ```tsx
 export interface FileUploadListProps extends Omit<ViewProps, "ref"> {
+  /** Most columns. Fewer are used while a row would be narrower than `minColumnWidth`. Default 3; 1 keeps one column at any width. */
+  columns?: number;
+  /** Narrowest a row may get before the list takes fewer columns, in points. Default 320. */
+  minColumnWidth?: number;
   ref?: Ref<ViewRef>;
 }
 ```
@@ -151,7 +155,7 @@ export interface FileUploadListProps extends Omit<ViewProps, "ref"> {
 Source: `native/packages/native-file-upload/src/FileUpload.tsx`
 
 ```tsx
-export function FileUploadList({ children, style, ...props }: FileUploadListProps);
+export function FileUploadList({ children, columns = 3, minColumnWidth, style, onLayout, ...props }: FileUploadListProps);
 ```
 
 Source: `native/packages/native-file-upload/src/FileUpload.tsx`

@@ -45,6 +45,16 @@ export function LayoutPage() {
           <Col start={1} span={3} order={-1}><Box>order -1</Box></Col>
         </Row>
       </Demo>
+      <Demo title="Row, container" description="The same spans, read from the row's own width. In a side column of a tablet it stacks while the window is wide.">
+        <Row gap="sm" cols={12}>
+          <Col span={12} spanMd={4}>
+            <Row container gap="sm"><Col span={12} spanSm={6}><Box>narrow column</Box></Col><Col span={12} spanSm={6}><Box>stacks</Box></Col></Row>
+          </Col>
+          <Col span={12} spanMd={8}>
+            <Row container gap="sm"><Col span={12} spanSm={6}><Box>wide column</Box></Col><Col span={12} spanSm={6}><Box>side by side from 640</Box></Col></Row>
+          </Col>
+        </Row>
+      </Demo>
       <Demo title="Row, flex" description="Content sets the widths. The middle column takes what is left.">
         <Row mode="flex" gap="sm" align="center">
           <Col><Box>Fixed</Box></Col>

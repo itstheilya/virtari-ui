@@ -23,6 +23,7 @@ React Native package of Virtari Native (snapshot 0.1.0). It mirrors the web pack
 - PillRadio is for a wrapping row of choices. The selected pill has a check mark as well as its color.
 - SegmentedRadio and PillRadio have no label of their own. Name them with accessibilityLabel, or put them in a Field.
 - RadioCard has the same content props as CheckboxCard. Its children replace the built-in text; give accessibilityLabel then.
+- A group's error is a polite live region that is there before the words arrive, for Android and the web, and a new error is announced on iOS.
 
 ## Known limits and mistakes to avoid
 

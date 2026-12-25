@@ -98,7 +98,7 @@ export type CardTitleProps = HeadingProps;
 Source: `native/packages/native-card/src/Card.tsx`
 
 ```tsx
-export function CardTitle({ level = 3, ...props }: CardTitleProps);
+export function CardTitle({ level = 3, style, ...props }: CardTitleProps);
 ```
 
 Source: `native/packages/native-card/src/Card.tsx`
@@ -110,7 +110,7 @@ export type CardDescriptionProps = TextProps;
 Source: `native/packages/native-card/src/Card.tsx`
 
 ```tsx
-export function CardDescription(props: CardDescriptionProps);
+export function CardDescription({ style, ...props }: CardDescriptionProps);
 ```
 
 Source: `native/packages/native-card/src/Card.tsx`

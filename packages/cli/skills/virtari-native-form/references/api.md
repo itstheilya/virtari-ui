@@ -15,6 +15,9 @@ React Native packages ship no stylesheet. Styles are objects built from the them
 
 - `Form` (export) from `@virtari-packages/native-form`; source: `native/packages/native-form/src/index.ts`.
 - `FormProps` (type) from `@virtari-packages/native-form`; source: `native/packages/native-form/src/index.ts`.
+- `FormScrollView` (export) from `@virtari-packages/native-form`; source: `native/packages/native-form/src/index.ts`.
+- `offsetToReveal` (export) from `@virtari-packages/native-form`; source: `native/packages/native-form/src/index.ts`.
+- `FormScrollViewProps` (type) from `@virtari-packages/native-form`; source: `native/packages/native-form/src/index.ts`.
 - `FormField` (export) from `@virtari-packages/native-form`; source: `native/packages/native-form/src/index.ts`.
 - `FormFieldControl` (type) from `@virtari-packages/native-form`; source: `native/packages/native-form/src/index.ts`.
 - `FormFieldProps` (type) from `@virtari-packages/native-form`; source: `native/packages/native-form/src/index.ts`.
@@ -39,6 +42,8 @@ React Native packages ship no stylesheet. Styles are objects built from the them
 - `LocalFormOptions` (type) from `@virtari-packages/native-form`; source: `native/packages/native-form/src/index.ts`.
 - `FormFieldContext` (export) from `@virtari-packages/native-form`; source: `native/packages/native-form/src/index.ts`.
 - `FormItemContext` (export) from `@virtari-packages/native-form`; source: `native/packages/native-form/src/index.ts`.
+- `FormScrollContext` (export) from `@virtari-packages/native-form`; source: `native/packages/native-form/src/index.ts`.
+- `FormScroll` (type) from `@virtari-packages/native-form`; source: `native/packages/native-form/src/index.ts`.
 - `FormFieldContextValue` (type) from `@virtari-packages/native-form`; source: `native/packages/native-form/src/index.ts`.
 - `FormFieldError` (type) from `@virtari-packages/native-form`; source: `native/packages/native-form/src/index.ts`.
 - `FormFieldState` (type) from `@virtari-packages/native-form`; source: `native/packages/native-form/src/index.ts`.
@@ -82,6 +87,12 @@ export interface FormFieldState {
 Source: `native/packages/native-form/src/context.ts`
 
 ```tsx
+export interface FormScroll { reveal(node: unknown): void }
+```
+
+Source: `native/packages/native-form/src/context.ts`
+
+```tsx
 export interface FormFieldContextValue { name: string }
 ```
 
@@ -119,7 +130,7 @@ export interface FormProps extends FormMethods {
    * With react-hook-form: `onSubmit={methods.handleSubmit(save)}`.
    */
   onSubmit?: () => unknown;
-  /** After a failed submit, move focus to the first invalid text field. */
+  /** After a failed submit, scroll the first invalid field into view, and focus it when it is a text field. */
   focusFirstInvalid?: boolean;
   children?: ReactNode;
 }
@@ -182,6 +193,8 @@ Source: `native/packages/native-form/src/FormItem.tsx`
 export interface FormItemProps extends Omit<ViewProps, "ref"> {
   /** `horizontal` puts the label and one compact control, such as a switch, in a row. */
   orientation?: FormItemOrientation;
+  /** For a vertical item: `side` puts the label beside the control, `auto` only while the item itself is wide enough. Default `top`. */
+  labelPlacement?: FieldLabelPlacement;
   required?: boolean;
   disabled?: boolean;
   /** Spoken with the hint of a required control, in the app's language. */
@@ -193,7 +206,9 @@ export interface FormItemProps extends Omit<ViewProps, "ref"> {
 Source: `native/packages/native-form/src/FormItem.tsx`
 
 ```tsx
-export function FormItem({ orientation = "vertical", required = false, disabled = false, requiredLabel = "required", style, children, ref, ...props }: FormItemProps);
+export function FormItem({
+  orientation = "vertical", labelPlacement = "top", required = false, disabled = false, requiredLabel = "required", style, children, onLayout, ref, ...props
+}: FormItemProps);
 ```
 
 Source: `native/packages/native-form/src/FormItem.tsx`
@@ -247,6 +262,26 @@ Source: `native/packages/native-form/src/FormItem.tsx`
 
 ```tsx
 export function FormMessage({ children, style, ...props }: FormMessageProps);
+```
+
+Source: `native/packages/native-form/src/FormScrollView.tsx`
+
+```tsx
+export interface FormScrollViewProps extends ScrollViewProps {
+  ref?: Ref<ScrollViewRef>;
+}
+```
+
+Source: `native/packages/native-form/src/FormScrollView.tsx`
+
+```tsx
+export function offsetToReveal(top: number, bottom: number, offset: number, visible: number): number | null;
+```
+
+Source: `native/packages/native-form/src/FormScrollView.tsx`
+
+```tsx
+export function FormScrollView({ contentContainerStyle, onScroll, onLayout, children, ref, ...props }: FormScrollViewProps);
 ```
 
 Source: `native/packages/native-form/src/use-form-field.ts`
@@ -317,6 +352,7 @@ export function useLocalForm<V extends Record<string, unknown>>({ defaultValues,
 - `native/packages/native-form/src/Form.tsx`
 - `native/packages/native-form/src/FormField.tsx`
 - `native/packages/native-form/src/FormItem.tsx`
+- `native/packages/native-form/src/FormScrollView.tsx`
 - `native/packages/native-form/src/index.ts`
 - `native/packages/native-form/src/use-form-field.ts`
 - `native/packages/native-form/src/useLocalForm.ts`

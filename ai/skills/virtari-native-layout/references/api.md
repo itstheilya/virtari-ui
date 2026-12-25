@@ -175,7 +175,7 @@ Source: `native/packages/native-layout/src/Col.tsx`
 export interface ColProps extends Omit<ViewProps, "ref"> {
   /** Columns it takes on a phone. Default is one. */
   span?: ColSpan;
-  /** From a window width of 640. */
+  /** From a window width of 640, or a row width of 640 when the `Row` has `container`. */
   spanSm?: ColSpan;
   /** From 768. */
   spanMd?: ColSpan;
@@ -370,6 +370,8 @@ export interface RowProps extends Omit<ViewProps, "ref"> {
   autoFit?: boolean;
   /** Narrowest column of `autoFit`, in points. */
   minColWidth?: number;
+  /** Spans follow the row's own width instead of the window's, for a row in a side column or a split pane. */
+  container?: boolean;
   style?: StyleProp<ViewStyle>;
   children?: ReactNode;
   ref?: Ref<ViewRef>;
@@ -381,7 +383,7 @@ Source: `native/packages/native-layout/src/Row.tsx`
 ```tsx
 export function Row({
   mode = "grid", cols = 12, gap = "md", colGap = gap, rowGap = gap, align, justify, wrap = false, reverse = false,
-  autoFit = false, minColWidth, style, children, ...props
+  autoFit = false, minColWidth, container = false, style, children, ...props
 }: RowProps);
 ```
 
@@ -525,7 +527,19 @@ export interface Cell extends Item { node: ReactElement; align?: ViewStyle["alig
 Source: `native/packages/native-layout/src/Tracks.tsx`
 
 ```tsx
-export function Tracks({ cells, cols, colGap, rowGap, align, justify, style, ...props }: TracksProps);
+export function useWidthGuess(): number;
+```
+
+Source: `native/packages/native-layout/src/Tracks.tsx`
+
+```tsx
+export function WidthGuess({ max, inset, children }: { max?: DimensionValue; inset: number; children: ReactNode });
+```
+
+Source: `native/packages/native-layout/src/Tracks.tsx`
+
+```tsx
+export function Tracks({ cells: given, cols, colGap, rowGap, align, justify, style, ...props }: TracksProps);
 ```
 
 ## Source files
