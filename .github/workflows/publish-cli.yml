@@ -52,6 +52,11 @@ jobs:
       - name: Verify release contents
         run: pnpm release:cli:check
 
+      # prepack does this as well; the explicit step keeps the bundle in the
+      # package for a publish command that skips lifecycle scripts.
+      - name: Bundle the skills into the package
+        run: node packages/cli/scripts/bundle-skills.mjs
+
       - name: Check for an existing release
         id: release
         working-directory: packages/cli

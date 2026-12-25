@@ -14,7 +14,15 @@ const CONFIG_NAME = "virtari.json";
 const TRACKING_PATH = ".virtari/installed.json";
 const SOURCE_PREFIX = "src/virtari";
 const DEFAULT_SKILLS_DIRECTORY = ".agents/skills";
-const SKILLS_ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../skills");
+// The published package carries the skills in skills/. A checkout of the repository
+// keeps them once, in ai/skills, and the package gets its copy when it is packed.
+const SKILLS_ROOT = (() => {
+  const here = path.dirname(fileURLToPath(import.meta.url));
+  const bundled = path.resolve(here, "../skills");
+  const repository = path.resolve(here, "../../..");
+  const checkout = existsSync(path.join(repository, "ai/authoring/skills.json")) && path.resolve(repository, "packages/cli/bin") === here;
+  return !existsSync(bundled) && checkout ? path.join(repository, "ai/skills") : bundled;
+})();
 const AGENT_CONTRACT_PATH = "AGENTS.md";
 const AGENT_CONTRACT_START = "<!-- virtari:ai:start -->";
 const AGENT_CONTRACT_END = "<!-- virtari:ai:end -->";
