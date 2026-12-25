@@ -18,7 +18,10 @@ export function ComponentsPage() {
   return (
     <main id="main" tabIndex={-1} className="site-wrap gallery">
       <header className="gallery-head">
-        <h1>{say("Components", "کامپوننت‌ها")}</h1>
+        <div className="docs-page-title">
+          <h1>{say("Components", "کامپوننت‌ها")}</h1>
+          <p className="docs-lead">{say("Every one opens with a live preview, its options and its source.", "هر کدام با پیش‌نمایش زنده، گزینه‌ها و کدش باز می‌شود.")}</p>
+        </div>
         <InputWrapper className="gallery-search">
           <InputIcon><IconSearch size={18} /></InputIcon>
           <Input type="search" size="lg" value={query} onChange={event => setQuery(event.target.value)} aria-label={say("Filter components", "فیلتر کامپوننت‌ها")} placeholder={say("Filter components", "فیلتر کامپوننت‌ها")} />

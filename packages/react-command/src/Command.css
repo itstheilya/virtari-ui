@@ -12,6 +12,14 @@
     --dialog-width: var(--command-dialog-width);
   }
 
+  /* Held by its top edge: the field stays still while the results under it grow and shrink. */
+  .vds-dialog-content.vds-command-dialog {
+    --dialog-max-width: calc(100vw - 2 * var(--vds-space-4, 1rem));
+    inset-block-start: var(--command-dialog-top);
+    max-block-size: calc(100dvh - 2 * var(--command-dialog-top));
+    translate: var(--_dialog-center) var(--_dialog-shift, 0px);
+  }
+
   /* Opened many times a day, so it is in place sooner than a dialog. */
   .vds-dialog-content.vds-command-dialog[data-animation="scale"] {
     --dialog-enter-duration: var(--vds-spring-slide-duration, 330ms);
@@ -60,10 +68,16 @@
     backdrop-filter: none;
   }
 
+  /* The results give way first when the window is short, never the field or the footer. */
+  .vds-command-dialog > .vds-command { min-block-size: 0; }
+  .vds-command > .vds-command-list { flex: 0 1 auto; min-block-size: 0; }
+  .vds-command > :is(.vds-command-input-wrapper, .vds-command-footer) { flex: none; }
+
   /* Input */
   .vds-command-input-wrapper {
     display: flex;
     align-items: center;
+    gap: var(--vds-command-input-gap);
     padding-inline: var(--vds-command-input-padding-inline);
     border-block-end: var(--vds-command-input-border-block-end);
   }
@@ -79,7 +93,18 @@
     padding-block: var(--vds-command-input-padding-block);
     color: var(--vds-command-input-fg);
     background-color: var(--vds-command-input-bg);
-    font-size: var(--vds-text-sm, 0.875rem);
+    font-size: var(--vds-command-input-font-size);
+  }
+  .vds-command-input-left,
+  .vds-command-input-right {
+    display: inline-flex;
+    align-items: center;
+    flex: none;
+    color: var(--vds-command-item-fg-muted);
+  }
+  /* Browsers on phones zoom the page in on a field with text under 16px. */
+  @media (pointer: coarse) {
+    .vds-command-input { font-size: max(1rem, var(--vds-command-input-font-size)); }
   }
   .vds-command-input::placeholder {
     color: var(--vds-command-input-placeholder-fg);
@@ -261,6 +286,18 @@
     background-color: var(--vds-command-separator-color);
     margin-inline: var(--vds-space-1, 0.25rem);
     margin-block: var(--vds-space-1, 0.25rem);
+  }
+
+  /* Footer */
+  .vds-command-footer {
+    display: flex;
+    align-items: center;
+    gap: var(--vds-space-4, 1rem);
+    padding-inline: var(--vds-command-input-padding-inline);
+    padding-block: var(--vds-space-2, 0.5rem);
+    border-block-start: 1px solid var(--vds-command-separator-color);
+    color: var(--vds-command-item-fg-muted);
+    font-size: var(--vds-text-xs, 0.75rem);
   }
 
   /* Screen-reader-only utility (used by CommandDialog for visually-hidden title). */
