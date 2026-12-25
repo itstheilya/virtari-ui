@@ -225,3 +225,40 @@ test("a selection whose item is gone is not left on its way, so the lens comes d
   await wait(1500);
   expect(lift()).toBeCloseTo(0, 2);
 });
+
+test("held by its edge it is still on its own item: the item under its middle counts, not the one under the finger", async () => {
+  const onSelect = jest.fn();
+  await mount({ onSelect });
+  // Taken 5 points from its right edge and moved 10: the finger is over b, the selection is not.
+  await act(async () => { pan.onTouchesDown!(touch(95, 20)); pan.onActivate!({}); pan.onUpdate!({ x: 105, y: 20 }); });
+  await wait(300);
+  expect(travel.shape.x.value).toBeCloseTo(60, 0);
+  expect(travel.hot).toBe("a");
+  await act(async () => { pan.onUpdate!({ x: 150, y: 20 }); });
+  await wait(300);
+  expect(travel.hot).toBe("b");
+  await act(async () => { pan.onDeactivate!({ velocityX: 0, velocityY: 0 }); pan.onFinalize!({ x: 150, y: 20, canceled: false }); });
+  await wait(50);
+  expect(onSelect).toHaveBeenCalledWith("b");
+});
+
+test("a slanted scroll that starts on the selection is not a drag", async () => {
+  const { GestureStateManager: state } = jest.requireMock("react-native-gesture-handler");
+  state.activate.mockClear(); state.fail.mockClear();
+  await mount();
+  await act(async () => { pan.onTouchesDown!(touch(50, 20)); pan.onTouchesMove!(touch(56, 28)); });
+  expect(state.activate).not.toHaveBeenCalled();
+  await act(async () => { pan.onTouchesMove!(touch(58, 34)); });
+  expect(state.fail).toHaveBeenCalledTimes(1);
+});
+
+test("a finger that moves on as the lens comes to its item does not yank it over", async () => {
+  await mount();
+  await act(async () => { pan.onTouchesDown!(touch(250, 20)); });
+  await wait(120);
+  await act(async () => { pan.onTouchesMove!(touch(244, 20)); pan.onActivate!({}); pan.onUpdate!({ x: 244, y: 20 }); });
+  await wait(34);
+  expect(travel.shape.x.value).toBeLessThan(200);
+  await wait(900);
+  expect(travel.shape.x.value).toBeCloseTo(244, 0);
+});

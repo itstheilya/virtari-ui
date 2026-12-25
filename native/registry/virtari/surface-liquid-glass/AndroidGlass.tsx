@@ -10,11 +10,16 @@ export type AndroidGlassKind = "lens" | "blur" | "none";
 export interface AndroidGlassProps {
   piece: GlassPiece | "lens";
   dark: boolean;
+  /**
+   * What it may cost. Default: the lens, which is live. `frost` is a blur under the surface color, live but without the lens.
+   * `light` is the tint at its own opacity with a lit rim: two shapes that never look at what lies behind them.
+   */
+  finish?: "frost" | "light";
   /** Corner radius in points. */
   radius: number;
   /** Physical corners in points: top left, top right, bottom right, bottom left. Wins over `radius`. */
   corners?: readonly [number, number, number, number];
-  /** The surface color. Only its hue is used: each piece carries its own share of it (`ANDROID_GLASS_COVER`). */
+  /** The surface color. Only its hue is used: each piece carries its own share of it (`ANDROID_GLASS_COVER`). `light` uses its opacity too. */
   tint: string;
   /** Translucent color of a state, laid into the glass at its own opacity. */
   dye?: string;
@@ -101,6 +106,7 @@ export function glassUnderBlur(color: Rgb, surface: Rgb, dark: boolean): [number
 
 type NativeProps = ViewProps & {
   piece: AndroidGlassProps["piece"];
+  finish?: AndroidGlassProps["finish"];
   dark: boolean;
   radius: number;
   corners?: readonly number[];
@@ -119,13 +125,15 @@ const native = Platform.OS === "android" ? requireOptionalNativeModule<{ kind?: 
 
 export const androidGlass: AndroidGlassKind = native?.kind === "lens" || native?.kind === "blur" ? native.kind : "none";
 
-const NativeGlass: ComponentType<NativeProps> | null = androidGlass === "none" ? null : requireNativeView<NativeProps>(MODULE);
+/** The native side is built in. It draws `light` glass on every Android, also where `androidGlass` is "none". */
+const NativeGlass: ComponentType<NativeProps> | null = native ? requireNativeView<NativeProps>(MODULE) : null;
+export const androidLight = NativeGlass !== null;
 const AnimatedGlass = NativeGlass && Animated.createAnimatedComponent(NativeGlass);
 
 const HIDDEN = { pointerEvents: "none", accessible: false, importantForAccessibility: "no-hide-descendants", collapsable: false } as const;
 
-function nativeProps({ piece, dark, radius, corners, tint, dye, interactive, pressed, still, frost, style }: AndroidGlassProps): NativeProps {
-  return { ...HIDDEN, piece, dark, radius, corners, tint: processColor(tint), dye: dye ? processColor(dye) : undefined, interactive, pressed, still, frost, style };
+function nativeProps({ piece, finish, dark, radius, corners, tint, dye, interactive, pressed, still, frost, style }: AndroidGlassProps): NativeProps {
+  return { ...HIDDEN, piece, finish, dark, radius, corners, tint: processColor(tint), dye: dye ? processColor(dye) : undefined, interactive, pressed, still, frost, style };
 }
 
 function AndroidLens(props: AndroidGlassProps & { lift: { value: number } }) {
@@ -138,10 +146,10 @@ function AndroidLens(props: AndroidGlassProps & { lift: { value: number } }) {
 /**
  * One piece of glass drawn by the Android lens. It works out what lies behind it from the view tree, so it
  * needs no wrapper around the page. It takes no touches and is hidden from screen readers.
- * Renders nothing where `androidGlass` is "none".
+ * Renders nothing where `androidGlass` is "none", except `light` glass, which needs only the native side.
  */
 export function AndroidGlassView(props: AndroidGlassProps) {
-  if (!NativeGlass) return null;
+  if (!NativeGlass || (androidGlass === "none" && props.finish !== "light")) return null;
   if (props.piece === "lens" && props.lift) return <AndroidLens {...props} lift={props.lift} />;
   return <NativeGlass {...nativeProps(props)} />;
 }

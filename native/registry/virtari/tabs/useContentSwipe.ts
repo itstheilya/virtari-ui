@@ -2,6 +2,7 @@ import { usePanGesture } from "react-native-gesture-handler";
 import { useSharedValue, type SharedValue } from "react-native-reanimated";
 import { scheduleOnRN } from "react-native-worklets";
 import { useReducedMotion } from "../../lib/core";
+import { useAxisGate } from "../../lib/travel";
 import { rubberBand, springTo, useEvent } from "../../lib/utils";
 import { neighbour, useTabs } from "./context";
 
@@ -37,19 +38,24 @@ export function useContentSwipe({ enabled, order, threshold, maxOffset, width }:
   const sign = rtl ? -1 : 1;
   const choose = useEvent(select);
 
+  const gate = useAxisGate({ slop: 12 });
+  const origin = useSharedValue(0);
   const gesture = usePanGesture({
     enabled,
-    activeOffsetX: [-12, 12],
-    failOffsetY: [-16, 16],
-    onActivate: () => {
+    manualActivation: true,
+    onTouchesDown: gate.onTouchesDown,
+    onTouchesMove: gate.onTouchesMove,
+    onActivate: (event) => {
       "worklet";
       live.value = true;
       travelled.value = speed.value = 0;
       pullFrom.value = current.value;
+      // From where the content is, so it neither skips the way to activation nor jumps when caught as it settles.
+      origin.value = event.translationX - drag.value;
     },
     onUpdate: (event) => {
       "worklet";
-      const moved = event.translationX;
+      const moved = event.translationX - origin.value;
       travelled.value = moved;
       speed.value = event.velocityX;
       const to = neighbour(boxes.value, order, current.value, moved * sign < 0 ? 1 : -1);

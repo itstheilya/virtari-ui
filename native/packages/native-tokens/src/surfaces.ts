@@ -45,11 +45,11 @@ export interface SurfaceTable {
 }
 
 /**
- * Which piece of glass is drawn. A `control` (button, field, track, bar) stays clear and bends what is behind it
- * at the rim. A `card` lies on the page and bends deeper. What opens over the page is frosted: a `pane` (a menu)
+ * Which piece of glass is drawn. A `control` (button, field, track) stays clear and bends what is behind it
+ * at the rim, and so does a `bar`, which stays on the screen while the page moves under it. A `card` lies on the page and bends deeper. What opens over the page is frosted: a `pane` (a menu)
  * covers the least, a `notice` (a toast) more, a `sheet` (a dialog, a drawer) the most.
  */
-export type GlassPiece = "control" | "card" | "pane" | "notice" | "sheet";
+export type GlassPiece = "control" | "bar" | "card" | "pane" | "notice" | "sheet";
 
 export interface GlassLayerProps {
   kind: Exclude<MaterialKind, "solid">;

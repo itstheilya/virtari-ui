@@ -1,9 +1,9 @@
 import { I18nManager, Platform, StyleSheet, View, type StyleProp, type ViewStyle } from "react-native";
 import { BlurView } from "expo-blur";
 import { GlassView, isGlassEffectAPIAvailable, isLiquidGlassAvailable } from "expo-glass-effect";
-import type { GlassLayer, GlassLayerProps } from "../../lib/tokens";
+import type { GlassLayer, GlassLayerProps, GlassPiece } from "../../lib/tokens";
 import { BlurMaterial } from "../glass";
-import { AndroidGlassView, androidGlass } from "./AndroidGlass";
+import { AndroidGlassView, androidGlass, androidLight } from "./AndroidGlass";
 import { glassTint } from "./color";
 
 /** True where the system draws real Liquid Glass (iOS 26 and later). */
@@ -61,14 +61,18 @@ function physicalCorners(style: StyleProp<ViewStyle>, radius: number): [number, 
   ];
 }
 
+/** A bar is glass like a control. Only the hybrid tells them apart. */
+const made = (piece: GlassPiece = "card") => (piece === "bar" ? "control" : piece);
+
 /**
  * Clear glass with a lit rim. iOS 26 draws the system's Liquid Glass, earlier iOS a thin blur under
  * the tint, Android the lens of this package (a blur on Android 12, the tint before that), and the
  * web a toned backdrop filter. `dye` is laid into the glass on each of them.
  */
 export const LiquidMaterial: GlassLayer = function LiquidMaterial(props: GlassLayerProps) {
-  const { piece = "card", dark, radius, tint, dye, interactive, style } = props;
+  const { dark, radius, tint, dye, interactive, style } = props;
 
+  const piece = made(props.piece);
   if (Platform.OS === "android") {
     if (androidGlass === "none") return <BlurMaterial {...props} tint={glassTint(tint, null, dye)} />;
     return <AndroidGlassView piece={piece} dark={dark} radius={radius} corners={physicalCorners(style, radius)} tint={tint} dye={dye} interactive={interactive} style={style} />;
@@ -101,6 +105,28 @@ export const LiquidMaterial: GlassLayer = function LiquidMaterial(props: GlassLa
       <View style={[StyleSheet.absoluteFill, cornersOf(style), { backgroundColor: glassTint(tint, null, dye), boxShadow: liquidRim(dark) }]} />
     </View>
   );
+};
+
+/**
+ * The tint and the rim, and nothing live: no blur, no lens, no look at what lies behind. The tint of a surface
+ * holds the contrast floor alone (`LIQUID_FLOOR`), so text on it is as readable as on live glass.
+ */
+function LightGlass({ piece, dark, radius, tint, dye, style }: GlassLayerProps) {
+  const fill = glassTint(tint, null, dye);
+  if (Platform.OS === "android" && androidLight) return <AndroidGlassView finish="light" piece={made(piece)} dark={dark} radius={radius} corners={physicalCorners(style, radius)} tint={fill} style={style} />;
+  return <View {...BEHIND} style={[style, { backgroundColor: fill, boxShadow: liquidRim(dark) }]} />;
+}
+
+/**
+ * Liquid glass a phone can scroll. What scrolls with the page (controls, fields, tracks, cards) is light glass. What
+ * stays on the screen or opens over the page (a bar, a pane, a notice, a sheet) keeps the blur of the system; there are
+ * few of those at a time. The drop of a held or travelling selection is `LiquidLens` in both, for it is live only while it moves.
+ */
+export const HybridMaterial: GlassLayer = function HybridMaterial(props: GlassLayerProps) {
+  const { piece = "card", dark, radius, tint, style } = props;
+  if (piece === "control" || piece === "card") return <LightGlass {...props} />;
+  if (Platform.OS === "android" && androidGlass !== "none") return <AndroidGlassView finish="frost" piece={made(piece)} dark={dark} radius={radius} corners={physicalCorners(style, radius)} tint={tint} style={style} />;
+  return <LiquidMaterial {...props} />;
 };
 
 const styles = StyleSheet.create({ open: { overflow: "visible" } });

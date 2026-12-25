@@ -29,6 +29,8 @@ export function ColorArea({ saturation, brightness, hue, s, v, locked, labels, o
   const rtl = useDirection() === "rtl";
   const id = useSvgId();
   const box = useSharedValue({ w: 0, h: 0 });
+  /** From the finger to the middle of the thumb. */
+  const grip = useSharedValue({ x: 0, y: 0 });
   const lift = useSharedValue(1);
   const held = useRef(false);
   const [released, setReleased] = useState(0);
@@ -46,18 +48,24 @@ export function ColorArea({ saturation, brightness, hue, s, v, locked, labels, o
     "worklet";
     const { w, h } = box.value;
     if (!w || !h) return;
-    const along = Math.min(1, Math.max(0, x / w));
+    const along = Math.min(1, Math.max(0, (x + grip.value.x) / w));
     const nextS = (rtl ? 1 - along : along) * 100;
-    const nextV = (1 - Math.min(1, Math.max(0, y / h))) * 100;
+    const nextV = (1 - Math.min(1, Math.max(0, (y + grip.value.y) / h))) * 100;
     s.value = reduced ? nextS : withSpring(nextS, SPRINGS.drag);
     v.value = reduced ? nextV : withSpring(nextV, SPRINGS.drag);
     scheduleOnRN(move, nextS, nextV);
-  }, [box, s, v, rtl, reduced, move]);
+  }, [box, grip, s, v, rtl, reduced, move]);
 
   const pan = usePanGesture({
     enabled: !locked,
     minDistance: 0,
-    onBegin: () => { "worklet"; lift.value = springTo(THUMB_LIFT, "press", reduced); },
+    onBegin: (event) => {
+      "worklet";
+      // Taken by the thumb it stays where it is under the finger. Anywhere else it comes to the finger.
+      const x = (rtl ? 1 - s.value / 100 : s.value / 100) * box.value.w - event.x, y = (1 - v.value / 100) * box.value.h - event.y;
+      grip.value = Math.hypot(x, y) <= PICKER.thumb / 2 ? { x, y } : { x: 0, y: 0 };
+      lift.value = springTo(THUMB_LIFT, "press", reduced);
+    },
     onActivate: (event) => { "worklet"; follow(event.x, event.y); },
     onUpdate: (event) => { "worklet"; follow(event.x, event.y); },
     onDeactivate: () => { "worklet"; scheduleOnRN(drop); },

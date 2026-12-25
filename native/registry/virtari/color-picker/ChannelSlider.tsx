@@ -5,6 +5,7 @@ import Animated, { useAnimatedStyle, useSharedValue, withSpring, type SharedValu
 import { scheduleOnRN } from "react-native-worklets";
 import Svg from "react-native-svg";
 import { useDirection, useReducedMotion, useTheme } from "../../lib/core";
+import { useAxisGate } from "../../lib/travel";
 import { SPRINGS, springTo, useEvent } from "../../lib/utils";
 import { PICKER, THUMB_LIFT, hsvaCss, thumbFrame } from "./ColorPicker.tokens";
 import { adjustableProps } from "./adjustable";
@@ -38,6 +39,8 @@ export function ChannelSlider({ label, value, text, max, position, thumb: { h, s
   const [released, setReleased] = useState(0);
   const [focused, setFocused] = useState(false);
   const span = useSharedValue(0);
+  /** From the finger to the middle of the thumb. */
+  const grip = useSharedValue(0);
   const lift = useSharedValue(1);
   const held = useRef(false);
 
@@ -48,18 +51,26 @@ export function ChannelSlider({ label, value, text, max, position, thumb: { h, s
   const follow = useCallback((x: number, done: boolean) => {
     "worklet";
     if (span.value <= 0) return;
-    const along = Math.min(1, Math.max(0, (x - EDGE) / span.value));
+    const along = Math.min(1, Math.max(0, (x + grip.value - EDGE) / span.value));
     const next = Math.round((rtl ? 1 - along : along) * max * 10) / 10;
     position.value = reduced ? next : withSpring(next, SPRINGS.drag);
     scheduleOnRN(done ? drop : move, next);
-  }, [span, rtl, max, position, reduced, move, drop]);
+  }, [span, grip, rtl, max, position, reduced, move, drop]);
 
+  const gate = useAxisGate();
   const pan = usePanGesture({
     enabled: !locked,
     // Up and down stays with the page.
-    activeOffsetX: [-4, 4],
-    failOffsetY: [-14, 14],
-    onBegin: () => { "worklet"; lift.value = springTo(THUMB_LIFT, "press", reduced); },
+    manualActivation: true,
+    onTouchesDown: gate.onTouchesDown,
+    onTouchesMove: gate.onTouchesMove,
+    onBegin: (event) => {
+      "worklet";
+      // Taken by the thumb it stays where it is under the finger. Anywhere else it comes to the finger.
+      const along = Math.min(1, Math.max(0, position.value / max)), middle = EDGE + (rtl ? 1 - along : along) * span.value;
+      grip.value = Math.abs(event.x - middle) <= PICKER.thumb / 2 ? middle - event.x : 0;
+      lift.value = springTo(THUMB_LIFT, "press", reduced);
+    },
     onUpdate: (event) => { "worklet"; follow(event.x, false); },
     onDeactivate: (event) => { "worklet"; follow(event.x, true); },
     onFinalize: () => { "worklet"; lift.value = springTo(1, "press", reduced); },

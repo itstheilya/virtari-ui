@@ -5205,6 +5205,11 @@
           "target": "~/src/virtari/lib/travel/index.ts"
         },
         {
+          "path": "registry/virtari/virtari-travel/useAxisGate.ts",
+          "type": "registry:file",
+          "target": "~/src/virtari/lib/travel/useAxisGate.ts"
+        },
+        {
           "path": "registry/virtari/virtari-travel/useTravel.ts",
           "type": "registry:file",
           "target": "~/src/virtari/lib/travel/useTravel.ts"

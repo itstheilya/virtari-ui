@@ -106,13 +106,14 @@ import { liquidGlass } from "@virtari-packages/native-surface-liquid-glass";
 
 `ThemeScope` takes the same prop for one large region. `theme.surfaceStyle` reports the mode's name. An app whose people can switch modes installs each one it offers.
 
-`glass` needs `expo-blur`; `liquidGlass` needs `expo-glass-effect` and `expo-blur` (`npx expo install expo-blur expo-glass-effect`). `glass` blurs panels, bars and overlays. `liquidGlass` makes everything glass: bars, menus and sheets are the thin layer, cards are thicker with the same bright edge, and fields take a translucent fill. A blur costs the most in long lists, so measure those on your slowest device.
+`glass` needs `expo-blur`; `liquidGlass` needs `expo-glass-effect` and `expo-blur` (`npx expo install expo-blur expo-glass-effect`). `glass` blurs panels, bars and overlays. `liquidGlass` makes everything glass, with a lit rim. On a phone or tablet `liquidGlass` is a hybrid: the drop of a moving selection or a held knob is live, bars and overlays are blurred, and buttons, fields, tracks and cards are light glass, a tint with a lit rim that costs nothing while the page scrolls. `liquidGlassFull` makes every piece live, `liquidGlassHybrid` asks for the hybrid by name. A blur costs the most in long lists, so measure `glass` and `liquidGlassFull` on your slowest device.
 
 | Device | `glass` | `liquidGlass` |
 | --- | --- | --- |
-| iOS 26 and later | a blur under a tint that keeps text readable | the system's Liquid Glass under the same tint |
-| Earlier iOS, web | a blur under the tint | a stronger blur under the tint |
-| Android | a nearly opaque tint, no blur | a nearly opaque tint, no blur |
+| iOS 26 and later | a blur under a tint that keeps text readable | the system's Liquid Glass for bars, overlays and the drop, light glass for the rest |
+| Earlier iOS, web | a blur under the tint | a blur for bars and overlays, light glass for the rest |
+| Android 12 and later | a nearly opaque tint, no blur | the same as earlier iOS, with a bending lens for the drop from Android 13 |
+| Earlier Android | a nearly opaque tint, no blur | light glass, and a nearly opaque tint, no blur for bars and overlays |
 | Reduce Transparency or higher contrast on | solid surfaces | solid surfaces |
 
 ## Fonts

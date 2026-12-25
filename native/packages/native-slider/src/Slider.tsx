@@ -5,6 +5,7 @@ import Animated, { makeMutable, useAnimatedStyle, useDerivedValue, useSharedValu
 import { scheduleOnRN } from "react-native-worklets";
 import { useDirection, useFieldControl, useReducedMotion, useTheme, type Direction } from "@virtari-packages/native-core";
 import { springTo, useControllableState, useEvent, type ViewRef } from "@virtari-packages/native-utils";
+import { useAxisGate } from "@virtari-packages/native-travel";
 import { SliderMark, SliderMarkLabel, type MarkItem } from "./SliderMarks";
 import { SliderThumb } from "./SliderThumb";
 import { GRAB, VERTICAL_LENGTH, sliderGeometry, sliderPaint } from "./Slider.tokens";
@@ -128,15 +129,15 @@ export function Slider({
   };
   const sign = reversed ? -1 : 1;
 
+  const gate = useAxisGate({ vertical });
   const pan = usePanGesture({
     // @ts-expect-error Not in the types. Without it, browsers block scrolling again after every render.
     touchAction: vertical ? "pan-x" : "pan-y",
     enabled,
     maxPointers: 1,
-    activeOffsetX: vertical ? undefined : [-4, 4],
-    activeOffsetY: vertical ? [-4, 4] : undefined,
-    failOffsetX: vertical ? [-12, 12] : undefined,
-    failOffsetY: vertical ? undefined : [-12, 12],
+    manualActivation: true,
+    onTouchesDown: gate.onTouchesDown,
+    onTouchesMove: gate.onTouchesMove,
     onBegin: (event) => {
       "worklet";
       // Measured from here, because platforms disagree on whether a translation counts the slop.

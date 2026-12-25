@@ -10,7 +10,7 @@ The five surface modes, the Surface component, glass on each platform, shadows a
 - Set surfaceStyle once, to a mode object: tonal (default, built in) separates by lightness, bordered by line, elevated by shadow, glass by blur, and liquid-glass by blur with a bright rim, thinner on the bars, menus and sheets that float.
 - Draw a panel with Surface role="surface", a bar with role="navigation" and a floating layer with role="overlay". It resolves fill, border, inner light and shadow for the mode.
 - Every mode but tonal is its own install: npx virtari add surface-<mode>, or the native-surface-<mode> package. Each exports one object: bordered, elevated, glass, liquidGlass. Pass it: <VirtariProvider surfaceStyle={liquidGlass}>. A glass mode brings its own material.
-- liquidGlass draws the system's Liquid Glass on iOS 26, tinted to the contrast floor. glass, and liquidGlass on earlier iOS and the web, blur under the tint. Android draws a nearly opaque tint without blur.
+- liquidGlass on a phone or tablet is a hybrid: the drop of a moving selection is live, bars and overlays are the system's Liquid Glass on iOS 26 and a blur elsewhere, and what scrolls (controls, fields, cards) is a tint at the contrast floor with a lit rim. liquidGlassFull makes every piece live. glass blurs under the tint on iOS and the web, and is a nearly opaque tint on Android.
 - Reduce Transparency, Increase Contrast and high contrast text turn glass solid with a border. That happens by itself.
 - Surface role="navigation" that touches the screen edge takes flat, which drops its shadow.
 
@@ -20,7 +20,7 @@ Use only names present in the source reference or MCP inventory. Do not invent C
 
 ## Pitfalls
 
-- Do not put a long list of cards on liquid glass without measuring it on a slow device: every card is a blur. Never stack liquid on liquid.
+- Do not put a long list of cards on glass or liquidGlassFull without measuring it on a slow device: every card is live. liquidGlass is made for it. Never stack liquid on liquid.
 - Only primary text keeps its contrast on floating liquid glass. Surface turns muted text primary there; make hierarchy with size and weight.
 - A glass bar over a plain canvas looks flat. Let content scroll behind it.
 - Do not import expo-blur or expo-glass-effect in application code.

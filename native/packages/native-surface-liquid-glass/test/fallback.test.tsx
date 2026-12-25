@@ -1,7 +1,7 @@
 import { Platform, StyleSheet } from "react-native";
 import { ControlGlass, Surface, createTheme } from "@virtari-packages/native-core";
 import { render, screen } from "@virtari-packages/native-test";
-import { LIQUID_OPTICS, hasSystemGlass, liquidGlass, liquidRim } from "../src";
+import { LIQUID_OPTICS, hasSystemGlass, liquidGlassFull as liquidGlass, liquidRim } from "../src";
 import { glassTint } from "../src/color";
 
 jest.mock("expo-glass-effect", () => ({ ...jest.requireActual("expo-glass-effect"), isLiquidGlassAvailable: () => false }));

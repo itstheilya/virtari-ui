@@ -48,11 +48,11 @@ export interface SurfaceTable {
 }
 
 /**
- * Which piece of glass is drawn. A `control` (button, field, track, bar) stays clear and bends what is behind it
- * at the rim. A `card` lies on the page and bends deeper. What opens over the page is frosted: a `pane` (a menu)
+ * Which piece of glass is drawn. A `control` (button, field, track) stays clear and bends what is behind it
+ * at the rim, and so does a `bar`, which stays on the screen while the page moves under it. A `card` lies on the page and bends deeper. What opens over the page is frosted: a `pane` (a menu)
  * covers the least, a `notice` (a toast) more, a `sheet` (a dialog, a drawer) the most.
  */
-export type GlassPiece = "control" | "card" | "pane" | "notice" | "sheet";
+export type GlassPiece = "control" | "bar" | "card" | "pane" | "notice" | "sheet";
 
 export interface GlassLayerProps {
   kind: Exclude<MaterialKind, "solid">;
@@ -160,7 +160,7 @@ export interface SurfaceProps extends Omit<ViewProps, "role" | "ref"> {
   flat?: boolean;
   /** Lets the system glass react to touch, where it can. */
   interactive?: boolean;
-  /** Which piece of glass it is, in a mode that tells them apart. Default: from `role`, where an overlay is a `pane`. */
+  /** Which piece of glass it is, in a mode that tells them apart. Default: from `role`, where navigation is a `bar` and an overlay a `pane`. */
   piece?: GlassPiece;
   children?: ReactNode;
   ref?: Ref<ViewRef>;
@@ -192,7 +192,7 @@ function useInk(environment: Environment, on: boolean): Environment {
 }
 
 /** A panel, bar or overlay that follows the theme's surface style. */
-export function Surface({ role = "surface", radius = 0, flat = false, interactive, piece = role === "surface" ? "card" : role === "navigation" ? "control" : "pane", style, children, ref, ...props }: SurfaceProps) {
+export function Surface({ role = "surface", radius = 0, flat = false, interactive, piece = role === "surface" ? "card" : role === "navigation" ? "bar" : "pane", style, children, ref, ...props }: SurfaceProps) {
   const environment = useEnvironment();
   const { theme } = environment;
   // The mode brings what draws its blur. A mode without one, and tonal, are painted solid.
@@ -571,7 +571,8 @@ export const BlurMaterial: GlassLayer = function BlurMaterial({ kind, dark, tint
 import { pickFor, tonalSurfaces, type ColorScheme, type Material, type SurfaceMode } from "@virtari-packages/native-tokens";
 import { alpha, seeThrough } from "@virtari-packages/native-surface-glass";
 import { LiquidLens } from "./LiquidLens";
-import { LiquidMaterial, hasSystemGlass } from "./LiquidMaterial";
+import { Platform } from "react-native";
+import { HybridMaterial, LiquidMaterial, hasSystemGlass } from "./LiquidMaterial";
 
 /*
  * The share of the surface color that keeps text, and the 88% ink muted text takes, at 4.5:1 over black, white and any strong color
@@ -592,10 +593,9 @@ function liquidShadows(scheme: ColorScheme) {
   };
 }
 
-/** Everything is clear glass with a lit rim: cards, bars, overlays, and the controls and fields on the page. */
-export const liquidGlass: SurfaceMode = {
+const liquidMode = (hybrid: boolean): SurfaceMode => ({
   name: "liquid-glass",
-  material: LiquidMaterial,
+  material: hybrid ? HybridMaterial : LiquidMaterial,
   glassControls: true,
   lens: LiquidLens,
   // Liquid glass is round, as on the web: capsule controls, 24 point boxes of text, 28 point cards.
@@ -612,19 +612,34 @@ export const liquidGlass: SurfaceMode = {
       const made = seeThrough(scheme, n, plain, "liquid", floor, base, shadow ?? "");
       return plain ? made : { ...made, border: null, rim: null, shadow };
     };
-    // The system's glass casts the short shadow of a card or a bar itself. The wide one of an overlay is ours everywhere.
+    // The system's glass casts the short shadow of a card or a bar itself, and a card of the hybrid is not made of it.
+    // The wide one of an overlay is ours everywhere.
     const low = (shadow: string) => (hasSystemGlass ? null : shadow);
     return {
       canvas: pick(n[2], n[1]),
-      surface: sheet(tonal.surface, low(cast.surface)),
+      surface: sheet(tonal.surface, hybrid ? cast.surface : low(cast.surface)),
       navigation: sheet(tonal.navigation, low(cast.navigation)),
       overlay: sheet(tonal.overlay, cast.overlay),
       field: plain ? tonal.field : { fill: alpha(pick(n[1], n[2]), 0.82), cue: "border", line: n.a9, lineHover: n.a10, shadow: null },
     };
   },
-};
+});
 
-export { LIQUID_OPTICS, LiquidMaterial, hasSystemGlass, liquidRim } from "./LiquidMaterial";
+/**
+ * Live glass where it shows most, light glass where the page scrolls: the drop of a held or travelling selection bends
+ * what is under it, bars and what opens over the page are blurred, and controls, fields, tracks and cards are a tint with a lit rim.
+ */
+export const liquidGlassHybrid: SurfaceMode = liquidMode(true);
+
+/** Everything is live glass with a lit rim: cards, bars, overlays, and the controls and fields on the page. Every glass in view is drawn again while the page scrolls. */
+export const liquidGlassFull: SurfaceMode = liquidMode(false);
+
+const touch = Platform.OS !== "web" || (typeof matchMedia === "function" && matchMedia("(hover: none) and (pointer: coarse)").matches);
+
+/** Liquid glass, as heavy as the device should carry: the hybrid on phones and tablets, the full one on the web with a mouse. */
+export const liquidGlass: SurfaceMode = touch ? liquidGlassHybrid : liquidGlassFull;
+
+export { HybridMaterial, LIQUID_OPTICS, LiquidMaterial, hasSystemGlass, liquidRim } from "./LiquidMaterial";
 export { LiquidLens } from "./LiquidLens";
 export { ANDROID_GLASS_FROST, ANDROID_GLASS_OVER_TEXT, androidGlass, type AndroidGlassKind } from "./AndroidGlass";
 
@@ -636,9 +651,9 @@ export { ANDROID_GLASS_FROST, ANDROID_GLASS_OVER_TEXT, androidGlass, type Androi
 import { I18nManager, Platform, StyleSheet, View, type StyleProp, type ViewStyle } from "react-native";
 import { BlurView } from "expo-blur";
 import { GlassView, isGlassEffectAPIAvailable, isLiquidGlassAvailable } from "expo-glass-effect";
-import type { GlassLayer, GlassLayerProps } from "@virtari-packages/native-tokens";
+import type { GlassLayer, GlassLayerProps, GlassPiece } from "@virtari-packages/native-tokens";
 import { BlurMaterial } from "@virtari-packages/native-surface-glass";
-import { AndroidGlassView, androidGlass } from "./AndroidGlass";
+import { AndroidGlassView, androidGlass, androidLight } from "./AndroidGlass";
 import { glassTint } from "./color";
 
 /** True where the system draws real Liquid Glass (iOS 26 and later). */
@@ -696,14 +711,18 @@ function physicalCorners(style: StyleProp<ViewStyle>, radius: number): [number, 
   ];
 }
 
+/** A bar is glass like a control. Only the hybrid tells them apart. */
+const made = (piece: GlassPiece = "card") => (piece === "bar" ? "control" : piece);
+
 /**
  * Clear glass with a lit rim. iOS 26 draws the system's Liquid Glass, earlier iOS a thin blur under
  * the tint, Android the lens of this package (a blur on Android 12, the tint before that), and the
  * web a toned backdrop filter. `dye` is laid into the glass on each of them.
  */
 export const LiquidMaterial: GlassLayer = function LiquidMaterial(props: GlassLayerProps) {
-  const { piece = "card", dark, radius, tint, dye, interactive, style } = props;
+  const { dark, radius, tint, dye, interactive, style } = props;
 
+  const piece = made(props.piece);
   if (Platform.OS === "android") {
     if (androidGlass === "none") return <BlurMaterial {...props} tint={glassTint(tint, null, dye)} />;
     return <AndroidGlassView piece={piece} dark={dark} radius={radius} corners={physicalCorners(style, radius)} tint={tint} dye={dye} interactive={interactive} style={style} />;
@@ -736,6 +755,28 @@ export const LiquidMaterial: GlassLayer = function LiquidMaterial(props: GlassLa
       <View style={[StyleSheet.absoluteFill, cornersOf(style), { backgroundColor: glassTint(tint, null, dye), boxShadow: liquidRim(dark) }]} />
     </View>
   );
+};
+
+/**
+ * The tint and the rim, and nothing live: no blur, no lens, no look at what lies behind. The tint of a surface
+ * holds the contrast floor alone (`LIQUID_FLOOR`), so text on it is as readable as on live glass.
+ */
+function LightGlass({ piece, dark, radius, tint, dye, style }: GlassLayerProps) {
+  const fill = glassTint(tint, null, dye);
+  if (Platform.OS === "android" && androidLight) return <AndroidGlassView finish="light" piece={made(piece)} dark={dark} radius={radius} corners={physicalCorners(style, radius)} tint={fill} style={style} />;
+  return <View {...BEHIND} style={[style, { backgroundColor: fill, boxShadow: liquidRim(dark) }]} />;
+}
+
+/**
+ * Liquid glass a phone can scroll. What scrolls with the page (controls, fields, tracks, cards) is light glass. What
+ * stays on the screen or opens over the page (a bar, a pane, a notice, a sheet) keeps the blur of the system; there are
+ * few of those at a time. The drop of a held or travelling selection is `LiquidLens` in both, for it is live only while it moves.
+ */
+export const HybridMaterial: GlassLayer = function HybridMaterial(props: GlassLayerProps) {
+  const { piece = "card", dark, radius, tint, style } = props;
+  if (piece === "control" || piece === "card") return <LightGlass {...props} />;
+  if (Platform.OS === "android" && androidGlass !== "none") return <AndroidGlassView finish="frost" piece={made(piece)} dark={dark} radius={radius} corners={physicalCorners(style, radius)} tint={tint} style={style} />;
+  return <LiquidMaterial {...props} />;
 };
 
 const styles = StyleSheet.create({ open: { overflow: "visible" } });
