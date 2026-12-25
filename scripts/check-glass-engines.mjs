@@ -7,7 +7,7 @@ import { createRequire } from "node:module";
 
 const [engine, site, out] = process.argv.slice(2);
 const playwright = createRequire(join(process.cwd(), "noop.js"))("playwright");
-const TYPES = { ".html": "text/html", ".js": "text/javascript", ".css": "text/css", ".woff2": "font/woff2", ".avif": "image/avif" };
+const TYPES = { ".html": "text/html", ".js": "text/javascript", ".css": "text/css", ".woff2": "font/woff2", ".avif": "image/avif", ".webp": "image/webp", ".png": "image/png" };
 const server = createServer(async (request, response) => {
   const path = normalize(new URL(request.url, "http://x").pathname);
   try {
@@ -20,7 +20,8 @@ const server = createServer(async (request, response) => {
 await new Promise((done) => server.listen(0, "127.0.0.1", done));
 await mkdir(out, { recursive: true });
 
-const browser = await playwright[engine].launch();
+// A runner has no graphics card: Firefox draws WebGL in software only when it is told to.
+const browser = await playwright[engine].launch(engine === "firefox" ? { firefoxUserPrefs: { "webgl.force-enabled": true, "webgl.disable-fail-if-major-performance-caveat": true } } : {});
 let failed = false;
 for (const [name, width, height] of [["desktop", 1280, 900], ["phone", 390, 844]]) {
   const page = await browser.newPage({ viewport: { width, height }, deviceScaleFactor: 2, hasTouch: name === "phone" });

@@ -24,6 +24,8 @@ const LENSES: [string, FollowLensKind][] = [
   ['.vds-slider', 'slider'],
 ]
 const LENS_SELECTOR = LENSES.map(([selector]) => selector).join(',')
+/** Glass over something that keeps drawing looks at it again this often, in ms. */
+const PICTURE_EVERY = 120
 /** A part's look is read when its glass is made: a change of these makes it anew. */
 const LOOK = ['data-variant', 'data-effect', 'data-animation', 'data-surface', 'data-vds-liquid']
 
@@ -170,14 +172,33 @@ export function enableLiquidGlass(root?: Document | HTMLElement | null): () => v
     for (const lens of lenses.values()) lens.refresh()
   }
   const themes = new MutationObserver(again)
+  // Something behind the glass has drawn itself (a shader, a canvas): what stands in front of it looks again.
+  const drew = new Set<Element>()
+  let look = 0
+  const pictured = (event: Event) => {
+    if (event.target instanceof Element) drew.add(event.target)
+    look ||= window.setTimeout(() => {
+      look = 0
+      const areas = [...drew].map((el) => el.getBoundingClientRect())
+      drew.clear()
+      const over = (el: HTMLElement) => {
+        const r = el.getBoundingClientRect()
+        return areas.some((a) => r.left < a.right && r.right > a.left && r.top < a.bottom && r.bottom > a.top)
+      }
+      for (const [el, { layer }] of layers) if (over(el)) layer.refresh()
+    }, PICTURE_EVERY)
+  }
   watcher.observe(scope, { childList: true, subtree: true, attributes: true, attributeFilter: ['data-surface-style', 'data-animated', ...LOOK] })
   themes.observe(document.documentElement, { attributes: true, subtree: true, attributeFilter: ['data-theme', 'data-brand', 'data-radius', 'data-size', 'dir'] })
   plain.addEventListener('change', soon)
   // Styles that arrive after the script bring the real colours with them.
   if (document.readyState !== 'complete') window.addEventListener('load', again, { once: true })
+  document.addEventListener('vds-picture', pictured)
   sync()
 
   return () => {
+    clearTimeout(look)
+    document.removeEventListener('vds-picture', pictured)
     stopped = true
     cancelAnimationFrame(frame)
     watcher.disconnect()

@@ -2999,6 +2999,14 @@ function createEngine(): GlassEngine | null {
       du: m.unit * g,
     }
   }
+  /** What holds a host in place while the page scrolls (a sticky bar, a fixed one), or null: read for glasses in reach only. */
+  const pinOf = (host: Element) => {
+    for (let el: Element | null = host; el && el !== document.body; el = el.parentElement) {
+      const { position } = getComputedStyle(el)
+      if (position === 'fixed' || position === 'sticky') return el
+    }
+    return null
+  }
   /** A host's own z-index (0 when it has none): read for the glasses that melt only, two a pair. */
   const stackOf = (host: Element) => Number.parseInt(getComputedStyle(host).zIndex) || 0
   /**
@@ -3052,6 +3060,12 @@ function createEngine(): GlassEngine | null {
     const changed = new Set<GlassView>()
     const regrouped = new Set<GlassView>()
     const melted = new Set<GlassView>()
+    const pins = new Map<Element, Element | null>()
+    const pinned = (host: Element) => {
+      let pin = pins.get(host)
+      if (pin === undefined) pins.set(host, (pin = pinOf(host)))
+      return pin
+    }
     for (const a of pool) {
       const found: { b: Melt; gap: number; k: number; join: number }[] = []
       for (const b of pool) {
@@ -3064,7 +3078,8 @@ function createEngine(): GlassEngine | null {
         const k = soft * (1 - smooth(0.5, 1, gap / soft))
         // Joined from the moment the bridge forms (half of `soft` apart), fully once it has some body
         // (a quarter of `soft` apart); for the light, by as much as COHESION.light lets it run on.
-        if (k > 0.05) found.push({ b, gap, k, join: (1 - smooth(soft / 4, soft / 2, gap)) * clamp(COHESION.light) })
+        // A button that scrolls under a pinned bar passes the bar's buttons, and stays apart from them.
+        if (k > 0.05 && pinned(a.host) === pinned(b.host)) found.push({ b, gap, k, join: (1 - smooth(soft / 4, soft / 2, gap)) * clamp(COHESION.light) })
       }
       found.sort((p, q) => p.gap - q.gap)
       const values: number[] = []

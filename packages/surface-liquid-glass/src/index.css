@@ -257,6 +257,14 @@
   box-shadow: var(--vds-glass-cast, 0 0 0 0 transparent) !important;
 }
 [data-vds-glass-ready] > .vds-button-light { display: none; }
+/* A list that fills the glass it lies in has no surface of its own there. */
+[data-vds-glass-ready] .vds-command:not([data-vds-glass-ready]) {
+  border-color: transparent;
+  background: transparent;
+  box-shadow: none;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
 /* Glass that lies inside its host's border (the host scrolls or clips): the border is the line round it. */
 [data-vds-glass-ready][data-vds-glass~="inside"] {
   border-color: rgb(0 0 0 / 0.1) !important;
@@ -313,7 +321,7 @@
    is behind the glass: as dark as the text on light glass, as light on dark glass. */
 .vds-button[data-vds-glass-tone="light"]:not([data-variant="solid"]),
 .vds-button-group[data-vds-glass-tone="light"] > .vds-button:not([data-variant="solid"]) {
-  --vds-glass-ink: oklch(from var(--button-color-text) min(l, 0.32) c h);
+  --vds-glass-ink: oklch(from var(--button-color-text) min(l, 0.29) c h);
 }
 .vds-button[data-vds-glass-tone="dark"]:not([data-variant="solid"]),
 .vds-button-group[data-vds-glass-tone="dark"] > .vds-button:not([data-variant="solid"]) {

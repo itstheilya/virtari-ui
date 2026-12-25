@@ -61,9 +61,9 @@ const paneOf = (cover: number, blur: number) => (more?: GlassLayerOptions): Glas
   optics: { ...PANE, frostMix: 1, dark: { ...PANE.dark, tint: cover } },
   ...more,
 })
-const pane = paneOf(0.74, 14)
-const notice = paneOf(0.8, 16)
-const sheet = paneOf(0.82, 20)
+const pane = paneOf(0.62, 12)
+const notice = paneOf(0.7, 14)
+const sheet = paneOf(0.74, 18)
 /**
  * Clear glass, what everything on the page is made of: what is behind stays sharp, the rim bends it
  * and catches the light. Over text it takes a little more tint and blur, so its label can be read.
@@ -76,7 +76,7 @@ const surface = (more?: GlassLayerOptions): GlassLayerOptions => ({ ...CLEAR, ti
 
 /** Glass that other parts sit on. A surface inside one of these keeps its CSS look: one frost is enough. */
 const SURFACES =
-  '.vds-card, .vds-dialog-content, .vds-drawer-content, .vds-popover-content, .vds-dropdown-menu-content, .vds-select-content, .vds-combobox-content, .vds-command, .vds-date-picker-content, .vds-date-range-picker-content, .vds-time-field-picker-content, .vds-toast, .vds-sidebar, .vds-header__row, .vds-nav__submenu, .vds-nav__mega, .vds-color-picker, .vds-accordion-item, .vds-accordion[data-variant="bordered"], .vds-accordion[data-variant="contained"], .vds-checkbox-card, .vds-radio-card, .vds-file-upload-dropzone'
+  '.vds-card, .vds-dialog-content, .vds-drawer-content, .vds-popover-content, .vds-dropdown-menu-content, .vds-select-content, .vds-combobox-content, .vds-command, .vds-date-picker-content, .vds-date-range-picker-content, .vds-time-field-picker-content, .vds-toast, .vds-sidebar, .vds-header__row, .vds-nav__submenu, .vds-nav__mega, .vds-color-picker, .vds-accordion-item, .vds-accordion[data-variant="bordered"], .vds-accordion[data-variant="contained"], .vds-checkbox-card, .vds-radio-card, .vds-file-upload-dropzone, [data-vds-liquid="on"]'
 const nested = (el: HTMLElement) => !!el.parentElement?.closest(SURFACES)
 const alone = (make: (el: HTMLElement) => GlassLayerOptions | null) => (el: HTMLElement) => (nested(el) ? null : make(el))
 
@@ -131,6 +131,8 @@ export const GLASS_PARTS: GlassPart[] = [
   { selector: '.vds-accordion[data-variant="bordered"], .vds-accordion[data-variant="contained"]', options: alone(() => surface()) },
   // (An item grows as it opens, and pushes the ones under it: room in their pictures.)
   { selector: '.vds-accordion[data-variant="separated"] > .vds-accordion-item, .vds-accordion[data-variant="filled"] > .vds-accordion-item', options: alone(() => surface({ slack: { x: 0, y: 96, fixedWidth: true } })) },
+  // A panel of the app's own, asked for by name.
+  { selector: '[data-vds-liquid="on"]', options: alone(() => surface({ open: true })) },
   // What opens over the page. The dim behind a dialog is left out of its picture, as it fades in after it.
   { selector: '.vds-dialog-content', options: () => sheet({ open: true, except: '.vds-dialog-overlay' }) },
   { selector: '.vds-drawer-content', options: drawer },

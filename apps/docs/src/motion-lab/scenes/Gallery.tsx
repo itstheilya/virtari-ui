@@ -1,9 +1,9 @@
 import { Carousel, CarouselSlide } from "@virtari-packages/react-carousel";
-import contour from "../prints/contour.avif";
-import film from "../prints/film.avif";
-import dusk from "../prints/hero-dark.avif";
-import dawn from "../prints/hero-light.avif";
-import molten from "../prints/molten.avif";
+import contour from "../prints/contour.webp";
+import film from "../prints/film.webp";
+import dusk from "../prints/hero-dark.webp";
+import dawn from "../prints/hero-light.webp";
+import molten from "../prints/molten.webp";
 import { Scene } from "./Scene";
 
 const PRINTS = [

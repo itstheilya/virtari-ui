@@ -14,14 +14,12 @@ permissions:
 
 jobs:
   draw:
-    name: Draw in ${{ matrix.engine }} on ${{ matrix.os }}
+    name: Draw in ${{ matrix.engine }}
     strategy:
       fail-fast: false
       matrix:
-        include:
-          - { engine: webkit, os: macos-latest }
-          - { engine: firefox, os: macos-latest }
-    runs-on: ${{ matrix.os }}
+        engine: [webkit, firefox]
+    runs-on: ubuntu-latest
     timeout-minutes: 25
     steps:
       - name: Checkout
@@ -47,12 +45,12 @@ jobs:
       - name: Install the browser
         run: |
           mkdir -p "$RUNNER_TEMP/browser" && cd "$RUNNER_TEMP/browser"
-          npm init -y > /dev/null && npm install playwright@1.61.1 && npx playwright install ${{ matrix.engine }}
+          npm init -y > /dev/null && npm install playwright@1.61.1 && npx playwright install --with-deps ${{ matrix.engine }}
 
       - name: Draw
         run: |
           cd "$RUNNER_TEMP/browser"
-          node "$GITHUB_WORKSPACE/scripts/check-glass-engines.mjs" ${{ matrix.engine }} "$GITHUB_WORKSPACE/apps/docs/dist-lab" pictures
+          xvfb-run -a node "$GITHUB_WORKSPACE/scripts/check-glass-engines.mjs" ${{ matrix.engine }} "$GITHUB_WORKSPACE/apps/docs/dist-lab" pictures
 
       - name: Keep the pictures
         if: always()
