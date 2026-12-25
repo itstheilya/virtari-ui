@@ -109,7 +109,8 @@
 /* Fine grain over the light: without it eight-bit gradients this wide show steps. */
 .room::after { content: ""; background: url("../assets/mesh/grain.png") 0 0 / var(--bd-grain-size); opacity: var(--room-grain); mix-blend-mode: soft-light; }
 
-/* Panels: the few large things that hang in the room. The surface mode still decides line and shadow. */
+/* Panels: the few large things that hang in the room. The surface mode still decides line and shadow. Only the smooth
+   light of the room lies behind them, so they are see-through without a blur: it would show nothing, and cost most of a frame. */
 .landing, .part, .docs-app[data-page="home"] {
   --panel-r: calc(clamp(28px, 3.4vw, 48px) * var(--site-r));
   --panel-bg: color-mix(in srgb, var(--vds-color-bg) 74%, transparent);
@@ -125,7 +126,7 @@
 }
 .panel, .charts-grid > .vds-card, .docs-app[data-page="home"] .site-footer > div {
   border-radius: var(--panel-r); background: var(--panel-bg); border: 1px solid var(--vds-surface-border, transparent);
-  box-shadow: inset 0 1px 0 var(--panel-edge), var(--panel-lift); backdrop-filter: blur(48px) saturate(1.5);
+  box-shadow: inset 0 1px 0 var(--panel-edge), var(--panel-lift); backdrop-filter: none;
 }
 
 /* Type */
@@ -291,7 +292,7 @@
 /* Source you own: a centered code window, the result beside the code that makes it */
 .own { display: grid; grid-template-columns: minmax(0, 1fr); justify-items: center; gap: clamp(28px, 3.4vw, 48px); }
 .own-copy { display: grid; justify-items: center; gap: 16px; max-inline-size: 760px; text-align: center; }
-.own-desk { display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; inline-size: 100%; max-inline-size: 1040px; min-block-size: 560px; align-content: start; min-inline-size: 0; padding: 16px; border-radius: var(--panel-r); background: color-mix(in srgb, var(--vds-color-bg) 86%, transparent); color: var(--vds-color-text); box-shadow: inset 0 1px 0 var(--vds-color-white-a3), 0 0 0 1px var(--vds-color-neutral-a3), var(--panel-lift); backdrop-filter: blur(28px) saturate(1.5); --own-r: min(20px, max(calc(var(--panel-r) - 16px), var(--vds-radius-sm))); }
+.own-desk { display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; inline-size: 100%; max-inline-size: 1040px; min-block-size: 560px; align-content: start; min-inline-size: 0; padding: 16px; border-radius: var(--panel-r); background: color-mix(in srgb, var(--vds-color-bg) 86%, transparent); color: var(--vds-color-text); box-shadow: inset 0 1px 0 var(--vds-color-white-a3), 0 0 0 1px var(--vds-color-neutral-a3), var(--panel-lift); --own-r: min(20px, max(calc(var(--panel-r) - 16px), var(--vds-radius-sm))); }
 .own-bar { display: flex; align-items: center; }
 .own-desk .vds-code { border-radius: var(--own-r); }
 .own-edit { display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; }

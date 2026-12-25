@@ -295,6 +295,18 @@ const GROW = 24
  */
 const GROW_WIDE = 128
 
+/** More things than this that may move by themselves are not followed one by one: the glass takes a new picture on each frame of a scroll. */
+const LOOSE = 12
+/** Where an element stands from the glass, its size and its own transform; null while an animation runs on it. */
+type Stance = { x: number; y: number; w: number; h: number; turn: string } | null
+const stanceOf = (el: Element, x: number, y: number): Stance => {
+  if (!el.isConnected || el.getAnimations().some((a) => a.playState === 'running')) return null
+  const b = el.getBoundingClientRect()
+  const { transform = '', translate = '', rotate = '', scale = '' } = (el as HTMLElement).style ?? {}
+  return { x: b.left - x, y: b.top - y, w: b.width, h: b.height, turn: `${transform}|${translate}|${rotate}|${scale}` }
+}
+const standsAs = (a: Stance, b: Stance) =>
+  !!a && !!b && a.turn === b.turn && Math.abs(a.x - b.x) < 0.05 && Math.abs(a.y - b.y) < 0.05 && Math.abs(a.w - b.w) < 0.05 && Math.abs(a.h - b.h) < 0.05
 
 type State = {
   droplet: GlassDroplet
@@ -445,7 +457,7 @@ export function createGlassLayer(host: HTMLElement, options: GlassLayerOptions =
     /** What the picture of a large glass shows, as one number (printOf). */
     print: null as number | null,
     // Where the glass and the page were when the picture was taken, and what the walk found:
-    // elements pinned to the viewport, and whether everything else scrolls as one piece.
+    // elements pinned to the viewport, and whether everything else can scroll as one piece.
     size: '',
     lx: 0,
     ly: 0,
@@ -456,6 +468,8 @@ export function createGlassLayer(host: HTMLElement, options: GlassLayerOptions =
     painted: [] as Element[],
     pins: [] as { left: number; top: number; right: number; bottom: number }[],
     rigid: false,
+    /** What may move by itself in the picture, and how it stood then: while each still stands so, it scrolls with the rest. */
+    loose: [] as { el: Element; stood: Stance }[],
     // A picture with room to spare (`slack`): how much each way (device px), the scale and offset
     // it was drawn at, and the part of the page it holds, measured from where the glass was.
     ex: 0,
@@ -1093,8 +1107,6 @@ export function createGlassLayer(host: HTMLElement, options: GlassLayerOptions =
                 const fill = rgbCss(surface)
                 const recoloured = fill !== page.fill
                 page.fill = fill
-                back.fillStyle = fill
-                back.fillRect(-padX, -padTop, w + 2 * padX + spare, h + padTop + padBottom)
                 const root = (backdrop ? host.closest(backdrop) : null) ?? document.body
                 const from = placeOf(host.getBoundingClientRect())
                 const lx = from.x
@@ -1118,7 +1130,7 @@ export function createGlassLayer(host: HTMLElement, options: GlassLayerOptions =
                 const still =
                   scrollX === page.sx && scrollY === page.sy
                     ? touching.every((el) => page.painted.includes(el))
-                    : page.rigid && !touching.length && !page.pins.some((b) => b.right > dx - padX && b.left < dx + w + padX && b.bottom > dy - padTop && b.top < dy + h + padBottom)
+                    : page.rigid && !touching.length && page.loose.every(({ el, stood }) => standsAs(stood, stanceOf(el, lx, ly))) && !page.pins.some((b) => b.right > dx - padX && b.left < dx + w + padX && b.bottom > dy - padTop && b.top < dy + h + padBottom)
                 const rides = !live && still && page.size === `${target.width}:${target.height}` && Math.abs(dx) < 0.05 && Math.abs(dy) < 0.05
                 // A picture taken with room to spare (`slack`) still holds the page behind glass that
                 // has moved or grown since, as long as all the glass reads lies inside it: it is read
@@ -1183,7 +1195,7 @@ export function createGlassLayer(host: HTMLElement, options: GlassLayerOptions =
                   pc2.setTransform(1, 0, 0, 1, 0, 0)
                   pc2.clearRect(0, 0, page.canvas.width, page.canvas.height)
                   pc2.setTransform(at.a, at.b, at.c, at.d, at.e + ex, at.f + ey)
-                  const found = { pinned: [] as Element[], touched: false, loose: false, text: false, within: { left: lx, top: ly, right: lx + w, bottom: ly + h } }
+                  const found = { pinned: [] as Element[], touched: false, loose: [] as Element[], fixed: false, text: false, within: { left: lx, top: ly, right: lx + w, bottom: ly + h } }
                   drawDom(pc2, root, {
                     origin: { left: lx, top: ly },
                     region: reach,
@@ -1201,7 +1213,8 @@ export function createGlassLayer(host: HTMLElement, options: GlassLayerOptions =
                   if (state.covers || state.surfaced === 'hybrid') overText(found.text)
                   readPage({ x: at.e + ex, y: at.f + ey, a: at.a, d: at.d })
                   page.pinned = found.pinned
-                  page.rigid = !found.loose
+                  page.rigid = !found.fixed && found.loose.length <= LOOSE
+                  page.loose = page.rigid ? found.loose.map((el) => ({ el, stood: stanceOf(el, lx, ly) })) : []
                   page.painted = []
                   page.pins = []
                   for (const el of found.touched ? found.pinned : []) {
@@ -1215,14 +1228,10 @@ export function createGlassLayer(host: HTMLElement, options: GlassLayerOptions =
                   same = print !== null && print === page.print
                   page.print = print
                 }
-                back.save()
-                back.setTransform(1, 0, 0, 1, 0, 0)
                 // Whole device pixels: the picture is not resampled on the way.
                 const kept = holds && !again
                 const ox = kept ? -Math.round(page.ex + page.a * dx + page.e - at.e) : -page.ex
                 const oy = kept ? -Math.round(page.ey + page.d * dy + page.f - at.f) : -page.ey
-                back.drawImage(page.canvas, ox, oy)
-                back.restore()
                 // Away from where the picture was taken, or asked to draw again with one that has
                 // aged: once the glass has been still for a moment it takes a picture of its own,
                 // where it rests. One glass at a time (SETTLE). A scroll is no reason for glass with
@@ -1243,7 +1252,18 @@ export function createGlassLayer(host: HTMLElement, options: GlassLayerOptions =
                 const shifted = read !== page.read
                 page.read = read
                 if (kept && shifted) movedAt = now
-                return (again && !same) || recoloured || shifted
+                const changed = (again && !same) || recoloured || shifted
+                // Glass that scrolls with the page comes here on every frame with nothing new behind it:
+                // its texture stays, so nothing is painted for it.
+                if (changed || !view.textured) {
+                  back.fillStyle = fill
+                  back.fillRect(-padX, -padTop, w + 2 * padX + spare, h + padTop + padBottom)
+                  back.save()
+                  back.setTransform(1, 0, 0, 1, 0, 0)
+                  back.drawImage(page.canvas, ox, oy)
+                  back.restore()
+                }
+                return changed
               },
               refract: lerp(44, 37, pc) * Math.max(0, o?.refraction ?? 1),
               magnify: Math.max(0, o?.magnify ?? 0),
