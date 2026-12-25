@@ -76,7 +76,7 @@ Until every rule above has an automatic check, these hold without exception:
 6. **Nested corners follow the container.** Inner radius = outer radius minus the gap (border plus padding), never below zero: `innerRadius(outer, gap, own)` from `native-core`. `own` is the role the part keeps when the gap is larger than the corner. With several levels, one level at a time. Components do this themselves.
 7. **Text grows.** Never a fixed `height` on a box that holds text; use `minHeight`. Never turn off font scaling.
 8. **Springs move things, fades fade them.** Exits are shorter than entrances and never bounce. Pass `useReducedMotion()` to every `springTo`. Never animate a text color with a spring.
-9. **Glass comes from `Surface`.** Never draw your own blur, never lower a fill's opacity, never glass inside glass. Which parts are glass in each surface style is decided by the theme, not by the screen.
+9. **Glass comes from `Surface`.** Never draw your own blur, never lower a fill's opacity, never glass inside glass. Which parts are glass in each surface style is decided by the theme, not by the screen. A selected part on glass is a nearly opaque fill lighter than its track, or the accent fill, with a label that differs from the others: never a faint shade.
 10. **Status is never color alone.** Add an icon, text or shape. A solid fill takes only its own `on…` ink.
 11. **Overlays** use `usePresence`, `Overlay` and `Surface role="overlay"`, with `useAnchor` when they belong to a trigger, and render only while `presence.mounted`.
 

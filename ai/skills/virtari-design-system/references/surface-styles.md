@@ -17,6 +17,21 @@ Tonal is part of the tokens. Every other mode is an install of its own, so an ap
 
 Liquid glass and Crystal glass are two modes. Liquid glass is live on every device and never becomes crystal by itself. Crystal glass is for a long page on a phone: what moves under the finger is live, the rest is drawn once. It is a way to draw liquid glass, so it brings the liquid glass package with it, the attribute stays `data-surface-style="liquid-glass"`, and `useCrystalGlass()` takes the place of `useLiquidGlass()`. A liquid glass install has no crystal code in it.
 
+### Selected on glass
+
+Glass shows the page behind it, so a selection that is only a shade darker disappears. Both glass modes follow four rules, and components bring them:
+
+1. **On a track of glass** (SegmentedControl, segmented Tabs, SegmentedRadio, BottomNav) the selection is a raised, nearly opaque part that is lighter than the track: white in light, gray in dark. It is a fill with a small shadow and never a second glass. The other labels are quieter (78% ink).
+2. **A part that stands alone** (Toggle, PillRadio, PillCheckbox, the current Nav link and page) is filled with the accent and has the accent's own text color.
+3. **A large part** (CheckboxCard, RadioCard) has an accent edge, an accent wash and its check or dot. **A row in a menu** has the check and an accent label.
+4. **Never one faint sign.** Either the fill differs from its neighbor by 3:1, or at least two signs differ: fill, label color, line, mark.
+
+The fill reaches 3.2:1 in dark. In light a white pill on a track that is still glass reaches 1.4:1, so the shadow and the label carry the rest. `scripts/check-glass-selected.mjs` measures all of this in a browser, in both modes and themes and over a plain and a colorful page. Values to override: `--vds-glass-selected`, `--vds-glass-selected-shadow`, `--vds-glass-selected-ink` and `--vds-glass-track`.
+
+A control with no material of its own (underline Tabs, Pagination, Calendar) takes its contrast from what it lies on: put it on a surface when the page is a picture.
+
+Sources: Apple's [Materials](https://developer.apple.com/design/human-interface-guidelines/materials), [Color](https://developer.apple.com/design/human-interface-guidelines/color), [Tab bars](https://developer.apple.com/design/human-interface-guidelines/tab-bars), [Segmented controls](https://developer.apple.com/design/human-interface-guidelines/segmented-controls) and [Meet Liquid Glass](https://developer.apple.com/videos/play/wwdc2025/219/); WCAG [1.4.11](https://www.w3.org/WAI/WCAG21/Understanding/non-text-contrast.html).
+
 React Native has the same split: tonal is in `native-tokens`, and each other mode is a `native-surface-<mode>` package and a `surface-<mode>` item that exports one mode object for `VirtariProvider`; see `native/README.md`.
 
 `virtari init --surface <mode>` does it in one step. An application whose people can switch modes installs each one it offers, separated by commas. The CLI adds the stylesheet to `styles/index.css`, after the tokens. A mode that is not installed leaves the roles tonal, and `virtari check` reports it.

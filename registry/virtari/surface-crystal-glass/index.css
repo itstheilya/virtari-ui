@@ -114,14 +114,6 @@
   outline: 1px solid var(--vds-field-focus-border);
   outline-offset: -1px;
 }
-:is(.vds-checkbox-card:has([data-state="checked"]), .vds-radio-card:has([data-state="checked"]))[data-vds-glass-still] {
-  --vds-glass-dye: color-mix(in oklch, var(--vds-color-primary-9) 22%, transparent);
-  outline: 1.5px solid var(--vds-color-primary-9);
-  outline-offset: -1.5px;
-}
-.vds-toggle[data-state="on"][data-vds-glass-still] {
-  --vds-glass-dye: color-mix(in oklch, var(--vds-color-primary-9) 30%, transparent);
-}
 .vds-button[data-variant="soft"][data-vds-glass-still] {
   --vds-glass-tint: oklch(from var(--button-color-solid) var(--_vds-glass-dye-l, 0.88) min(c, 0.13) h);
 }
@@ -153,19 +145,17 @@
 .vds-button-group[data-vds-glass-still]:has(> .vds-button[data-color="info"]) { --vds-glass-group-color: var(--vds-color-info-solid); }
 .vds-button-group[data-vds-glass-still]:has(> .vds-button[data-color="accent"]) { --vds-glass-group-color: var(--vds-color-accent-solid, var(--vds-color-accent-emphasis)); }
 .vds-button-group[data-vds-glass-still]:has(> .vds-button[data-color="contrast"]) { --vds-glass-group-color: var(--vds-color-bg-inverse); }
-.vds-tabs-list[data-variant="segmented"][data-vds-glass-still] {
-  --vds-glass-pill: rgb(0 0 0 / 0.075);
-}
-.vds-tabs-list[data-variant="segmented"][data-vds-glass-still][data-vds-glass-tone="dark"] {
-  --vds-glass-pill: rgb(0 0 0 / 0.34);
+/* The track of a selection is a shade darker than other glass, so the raised pill stands out. */
+:is(.vds-tabs-list[data-variant="segmented"], .vds-segmented-radio, .vds-bottom-nav)[data-vds-glass-still][data-vds-glass-tone="light"] {
+  --_vds-still-cover: color-mix(in srgb, var(--vds-glass-track) 72%, transparent);
 }
 .vds-tabs-list[data-variant="segmented"][data-vds-glass-still] .vds-tabs-trigger {
-  --tabs-trigger-color: var(--vds-color-text);
+  --tabs-trigger-color: color-mix(in oklch, var(--vds-color-text) 78%, transparent);
   --tabs-trigger-color-hover: var(--vds-color-text);
-  --tabs-trigger-bg-active: var(--vds-glass-pill);
-  --tabs-trigger-shadow-active: none;
+  --tabs-trigger-bg-active: var(--vds-glass-selected);
+  --tabs-trigger-shadow-active: var(--vds-glass-selected-shadow);
 }
 .vds-tabs-list[data-variant="segmented"][data-vds-glass-still][data-animated="true"]::after {
-  background-color: var(--vds-glass-pill);
-  box-shadow: none;
+  background-color: var(--vds-glass-selected);
+  box-shadow: var(--vds-glass-selected-shadow);
 }

@@ -660,13 +660,82 @@
   outline: 1px solid var(--vds-field-focus-border);
   outline-offset: -1px;
 }
-:is(.vds-checkbox-card:has([data-state="checked"]), .vds-radio-card:has([data-state="checked"]))[data-vds-glass] {
-  --vds-glass-dye: color-mix(in oklch, var(--vds-color-primary-9) 22%, transparent);
+/* ── Selected ─────────────────────────────────────────────────────────────────────────────────
+   Glass shows the page, so a faint shade is not a state. On a track of glass the selection is a
+   raised, nearly opaque part lighter than the track, and the other labels are quieter. A part that
+   stands alone is filled with the accent. Never glass on glass. Measured by
+   scripts/check-glass-selected.mjs. */
+[data-surface-style="liquid-glass"] {
+  --vds-glass-selected: rgb(255 255 255 / 0.94);
+  --vds-glass-selected-shadow: 0 0 0 0.5px rgb(30 20 70 / 0.12), 0 1px 2px rgb(30 20 70 / 0.16), 0 3px 8px -2px rgb(30 20 70 / 0.22);
+  --vds-glass-selected-ink: var(--vds-color-primary-text);
+  --vds-glass-track: oklch(from var(--vds-color-primary-9) 0.74 min(c, 0.02) h);
+}
+:is([data-theme="dark"], [data-theme="dark-oled"]):is([data-surface-style="liquid-glass"], [data-surface-style="liquid-glass"] *),
+:is([data-theme="dark"], [data-theme="dark-oled"]) [data-surface-style="liquid-glass"] {
+  --vds-glass-selected: rgb(112 111 122 / 0.88);
+  --vds-glass-selected-shadow: inset 0 0.5px 0 rgb(255 255 255 / 0.3), 0 1px 3px rgb(0 0 0 / 0.5);
+  --vds-glass-selected-ink: color-mix(in oklch, var(--vds-color-primary-text) 12%, white);
+  --vds-glass-track: initial;
+}
+[data-surface-style="liquid-glass"] :is(.vds-pill-radio-item, .vds-pill-checkbox-item) {
+  --vds-control-fill: 80%;
+}
+[data-surface-style="liquid-glass"] :is(.vds-pill-radio-item, .vds-pill-checkbox-item)[data-state="checked"] {
+  background-color: var(--vds-color-primary-solid);
+  border-color: transparent;
+  color: var(--vds-color-on-primary);
+}
+[data-surface-style="liquid-glass"] .vds-nav:not([data-variant="underline"]) .vds-nav__link[aria-current="page"] {
+  --item-icon-color-current: var(--vds-color-on-primary);
+  background-color: var(--vds-color-primary-solid);
+  color: var(--vds-color-on-primary);
+}
+[data-surface-style="liquid-glass"] .vds-pagination {
+  --vds-pagination-button-bg-active: var(--vds-color-primary-solid);
+  --vds-pagination-button-color-active: var(--vds-color-on-primary);
+}
+[data-surface-style="liquid-glass"] :is(.vds-tabs-list[data-variant="soft"], .vds-bottom-nav[data-variant="material"]) {
+  --vds-control-fill: 100%;
+}
+[data-surface-style="liquid-glass"] :is(.vds-select-item[data-state="checked"], .vds-combobox-item[aria-selected="true"]) {
+  color: var(--vds-color-primary-text);
+}
+[data-surface-style="liquid-glass"] .vds-segmented-radio {
+  --segmented-item-color: color-mix(in oklch, var(--vds-color-text) 78%, transparent);
+  --segmented-item-checked-shadow: var(--vds-glass-selected-shadow);
+}
+[data-surface-style="liquid-glass"] .vds-segmented-radio-item[data-state="checked"]::before {
+  background-color: var(--vds-glass-selected);
+}
+[data-surface-style="liquid-glass"] .vds-tabs-list[data-variant="soft"] {
+  --tabs-indicator-color: var(--vds-color-primary-container);
+}
+[data-surface-style="liquid-glass"] .vds-tabs-list[data-variant="ghost"] .vds-tabs-trigger {
+  --tabs-trigger-bg-active: var(--vds-color-neutral-a4);
+}
+[data-surface-style="liquid-glass"] .vds-bottom-nav .vds-bottom-nav__item {
+  --item-color-active: var(--vds-glass-selected-ink);
+}
+/* The fill lies on the glass, under the label. */
+.vds-toggle[data-state="on"][data-vds-glass] {
+  color: var(--vds-color-on-primary);
+}
+:is(.vds-toggle[data-state="on"], .vds-checkbox-card:has([data-state="checked"]), .vds-radio-card:has([data-state="checked"]))[data-vds-glass]::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  background-color: var(--vds-color-primary-solid);
+  pointer-events: none;
+}
+:is(.vds-checkbox-card, .vds-radio-card):has([data-state="checked"])[data-vds-glass] {
   outline: 1.5px solid var(--vds-color-primary-9);
   outline-offset: -1.5px;
 }
-.vds-toggle[data-state="on"][data-vds-glass] {
-  --vds-glass-dye: color-mix(in oklch, var(--vds-color-primary-9) 30%, transparent);
+:is(.vds-checkbox-card, .vds-radio-card):has([data-state="checked"])[data-vds-glass]::before {
+  opacity: 0.16;
 }
 /* A soft button is dyed lightly in its color: the tint of its glass, pale on a light page and deep
    on a dark one, so the glass keeps the tone of the page and its label the same ink. */
@@ -733,22 +802,19 @@
    The selection of Tabs, SegmentedControl and BottomNav and the knob of a Switch or Slider, at
    rest and while a lens is drawn in their place (follow-lens.ts). Keep this section last. */
 
-/* On a track of glass the selection rests as a soft darker pill, and every label has the text color. */
-.vds-tabs-list[data-variant="segmented"][data-vds-glass-ready] {
-  --vds-glass-pill: rgb(0 0 0 / 0.075);
-}
-.vds-tabs-list[data-variant="segmented"][data-vds-glass-ready][data-vds-glass-tone="dark"] {
-  --vds-glass-pill: rgb(0 0 0 / 0.34);
+/* On a track of glass the selection rests as a raised pill (Selected, above). */
+:is(.vds-tabs-list[data-variant="segmented"], .vds-segmented-radio, .vds-bottom-nav)[data-vds-glass] {
+  --vds-glass-tint: var(--vds-glass-track);
 }
 .vds-tabs-list[data-variant="segmented"][data-vds-glass-ready] .vds-tabs-trigger {
-  --tabs-trigger-color: var(--vds-color-text);
+  --tabs-trigger-color: color-mix(in oklch, var(--vds-color-text) 78%, transparent);
   --tabs-trigger-color-hover: var(--vds-color-text);
-  --tabs-trigger-bg-active: var(--vds-glass-pill);
-  --tabs-trigger-shadow-active: none;
+  --tabs-trigger-bg-active: var(--vds-glass-selected);
+  --tabs-trigger-shadow-active: var(--vds-glass-selected-shadow);
 }
 .vds-tabs-list[data-variant="segmented"][data-vds-glass-ready][data-animated="true"]::after {
-  background-color: var(--vds-glass-pill);
-  box-shadow: none;
+  background-color: var(--vds-glass-selected);
+  box-shadow: var(--vds-glass-selected-shadow);
 }
 
 /* The lens has taken the pill's place. Around it the labels read as unselected: the lens paints
@@ -769,10 +835,8 @@
 
 /* A bar of glass: the selection is a pill as wide as its tab, and the component's own is not shown. */
 [data-vds-glass-pill] {
-  background-color: rgb(0 0 0 / 0.075);
-}
-[data-vds-glass-tone="dark"] > [data-vds-glass-pill] {
-  background-color: rgb(0 0 0 / 0.34);
+  background-color: var(--vds-glass-selected);
+  box-shadow: var(--vds-glass-selected-shadow);
 }
 .vds-bottom-nav[data-vds-glass-lensed] .vds-bottom-nav__sliding-indicator {
   visibility: hidden;
@@ -926,14 +990,6 @@
   outline: 1px solid var(--vds-field-focus-border);
   outline-offset: -1px;
 }
-:is(.vds-checkbox-card:has([data-state="checked"]), .vds-radio-card:has([data-state="checked"]))[data-vds-glass-still] {
-  --vds-glass-dye: color-mix(in oklch, var(--vds-color-primary-9) 22%, transparent);
-  outline: 1.5px solid var(--vds-color-primary-9);
-  outline-offset: -1.5px;
-}
-.vds-toggle[data-state="on"][data-vds-glass-still] {
-  --vds-glass-dye: color-mix(in oklch, var(--vds-color-primary-9) 30%, transparent);
-}
 .vds-button[data-variant="soft"][data-vds-glass-still] {
   --vds-glass-tint: oklch(from var(--button-color-solid) var(--_vds-glass-dye-l, 0.88) min(c, 0.13) h);
 }
@@ -965,21 +1021,19 @@
 .vds-button-group[data-vds-glass-still]:has(> .vds-button[data-color="info"]) { --vds-glass-group-color: var(--vds-color-info-solid); }
 .vds-button-group[data-vds-glass-still]:has(> .vds-button[data-color="accent"]) { --vds-glass-group-color: var(--vds-color-accent-solid, var(--vds-color-accent-emphasis)); }
 .vds-button-group[data-vds-glass-still]:has(> .vds-button[data-color="contrast"]) { --vds-glass-group-color: var(--vds-color-bg-inverse); }
-.vds-tabs-list[data-variant="segmented"][data-vds-glass-still] {
-  --vds-glass-pill: rgb(0 0 0 / 0.075);
-}
-.vds-tabs-list[data-variant="segmented"][data-vds-glass-still][data-vds-glass-tone="dark"] {
-  --vds-glass-pill: rgb(0 0 0 / 0.34);
+/* The track of a selection is a shade darker than other glass, so the raised pill stands out. */
+:is(.vds-tabs-list[data-variant="segmented"], .vds-segmented-radio, .vds-bottom-nav)[data-vds-glass-still][data-vds-glass-tone="light"] {
+  --_vds-still-cover: color-mix(in srgb, var(--vds-glass-track) 72%, transparent);
 }
 .vds-tabs-list[data-variant="segmented"][data-vds-glass-still] .vds-tabs-trigger {
-  --tabs-trigger-color: var(--vds-color-text);
+  --tabs-trigger-color: color-mix(in oklch, var(--vds-color-text) 78%, transparent);
   --tabs-trigger-color-hover: var(--vds-color-text);
-  --tabs-trigger-bg-active: var(--vds-glass-pill);
-  --tabs-trigger-shadow-active: none;
+  --tabs-trigger-bg-active: var(--vds-glass-selected);
+  --tabs-trigger-shadow-active: var(--vds-glass-selected-shadow);
 }
 .vds-tabs-list[data-variant="segmented"][data-vds-glass-still][data-animated="true"]::after {
-  background-color: var(--vds-glass-pill);
-  box-shadow: none;
+  background-color: var(--vds-glass-selected);
+  box-shadow: var(--vds-glass-selected-shadow);
 }
 
 ```
