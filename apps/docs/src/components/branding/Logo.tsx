@@ -39,6 +39,9 @@ const SymbolPaths = () => (
   </>
 );
 
+/** The symbol as two paths inside another drawing, so each part can move by itself. */
+export { SymbolPaths };
+
 // Wordmark paths — `Virtari` letterforms, positioned to the right of the symbol.
 const WordmarkPaths = () => (
   <>

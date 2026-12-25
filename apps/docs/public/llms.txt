@@ -66,7 +66,7 @@ Repository-generated reference for the current Virtari packages. Read individual
 - [@virtari-packages/react-segmented-control](/ai/skills/virtari-react-segmented-control/SKILL.md): Single-value segmented radio control sharing the Tabs segmented track and nested-radius styling.
 - [@virtari-packages/react-select](/ai/skills/virtari-react-select/SKILL.md): Single-choice Select and searchable, multiple, asynchronous or virtualized Combobox compositions.
 - [@virtari-packages/react-separator](/ai/skills/virtari-react-separator/SKILL.md): Separate adjacent regions with decorative or semantic horizontal and vertical rules and optional horizontal labels.
-- [@virtari-packages/react-shaders](/ai/skills/virtari-react-shaders/SKILL.md): Draw themed backgrounds and textures on the graphics chip for chosen places: a hero, a card header, an empty state, one marked card, and shaders that answer touch, drag, scroll or a control. One Shader component, 35 shaders, nine palettes, one shared WebGL context.
+- [@virtari-packages/react-shaders](/ai/skills/virtari-react-shaders/SKILL.md): Draw themed backgrounds and textures on the graphics chip for chosen places: a hero, a card header, an empty state, one marked card, and shaders that answer touch, drag, scroll or a control. One Shader component, 37 shaders, nine palettes, one shared WebGL context.
 - [@virtari-packages/react-sidebar](/ai/skills/virtari-react-sidebar/SKILL.md): Application sidebar shell with independent header/body/footer regions, logical placement and controlled or internal collapse state.
 - [@virtari-packages/react-skeleton](/ai/skills/virtari-react-skeleton/SKILL.md): Reserve loading geometry using rectangular or circular placeholders sized to the forthcoming content.
 - [@virtari-packages/react-slider](/ai/skills/virtari-react-slider/SKILL.md): Primitive-backed numeric slider with automatic thumb rendering and direction support.
@@ -85,6 +85,7 @@ Repository-generated reference for the current Virtari packages. Read individual
 - [@virtari-packages/react-tooltip](/ai/skills/virtari-react-tooltip/SKILL.md): Provider-scoped supplemental labels with portaled placement, color variants and an optional arrow.
 - [@virtari-packages/react-tree-view](/ai/skills/virtari-react-tree-view/SKILL.md): Hierarchical item display with controlled expansion and optional single/multiple selection; current keyboard behavior is limited.
 - [@virtari-packages/react-visually-hidden](/ai/skills/virtari-react-visually-hidden/SKILL.md): Keep short accessible text in the accessibility tree while visually hiding it with the shared core utility.
+- [@virtari-packages/react-wave](/ai/skills/virtari-react-wave/SKILL.md): Send one wave of color across the page or a box, for a change of theme, a box whose content changes, or a confirmation. The new content comes in behind the wave, and the wave bends what it passes.
 - [@virtari-packages/shaders-core](/ai/skills/virtari-shaders-core/SKILL.md): Shader sources, palettes, strengths and cost limits shared by the web and React Native shader packs, without DOM or React.
 - [@virtari-packages/surface-bordered](/ai/skills/virtari-surface-bordered/SKILL.md): The bordered surface mode as its own install, for data-heavy screens such as tables, settings and admin tools. Surfaces separate by a line.
 - [@virtari-packages/surface-elevated](/ai/skills/virtari-surface-elevated/SKILL.md): The elevated surface mode as its own install, for card-based and marketing layouts. Surfaces separate by a shadow.
@@ -182,3 +183,4 @@ Repository-generated reference for the current Virtari packages. Read individual
 - [@virtari-packages/native-tree-view](/ai/skills/virtari-native-tree-view/SKILL.md): Nested rows that unfold in place, with optional single or multiple selection.
 - [@virtari-packages/native-utils](/ai/skills/virtari-native-utils/SKILL.md): Springs, fades and the small hooks every Virtari Native component is built with.
 - [@virtari-packages/native-visually-hidden](/ai/skills/virtari-native-visually-hidden/SKILL.md): Text that a screen reader speaks and nobody sees.
+- [@virtari-packages/native-wave](/ai/skills/virtari-native-wave/SKILL.md): Sends one wave of color across the app or a box, for a change of theme, a box whose content changes or a confirmation, drawn with Skia. The new content comes in behind the wave, and the wave bends what it passes.

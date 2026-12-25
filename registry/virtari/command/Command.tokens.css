@@ -25,7 +25,7 @@
       var(--vds-color-border-default, var(--vds-color-border, #e5e7eb));
 
     --vds-command-list-max-block-size: 20rem;
-    --vds-command-list-padding: var(--vds-space-2, 0.5rem);
+    --vds-command-list-padding: var(--vds-space-1, 0.25rem);
 
     --vds-command-item-padding-inline: var(--vds-space-3, 0.75rem);
     --vds-command-item-padding-block: var(--vds-space-2, 0.5rem);

@@ -394,7 +394,7 @@ export function Editor({
       accessibilityHint={field.accessibilityProps.accessibilityHint}
       {...({ onKeyDown: run } as object)}
       style={[
-        framed ? [fieldFrameStyle(theme, { focused: focused !== null, disabled: field.disabled, readOnly: field.readOnly, status: field.invalid ? "error" : undefined, radius: theme.radius.textarea }), { padding: theme.space[3], minHeight: theme.size.md * 2 }] : null,
+        framed ? [fieldFrameStyle(theme, { disabled: field.disabled, readOnly: field.readOnly, status: field.invalid ? "error" : undefined, radius: theme.radius.textarea }), { padding: theme.space[3], minHeight: theme.size.md * 2 }] : null,
         field.disabled ? { opacity: theme.opacity.disabled } : null,
         style,
       ]}

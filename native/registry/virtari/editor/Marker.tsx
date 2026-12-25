@@ -70,7 +70,7 @@ export function Marker({ block, ordinal, lineHeight, shared }: { block: EditorBl
         accessibilityState={{ expanded: open }}
         onPress={() => on.fold(block.id)}
         scale="icon"
-        radius={theme.radius.control}
+        radius={theme.radius.action}
         style={[box, { alignItems: "flex-start" }]}
       >
         <View style={{ transform: [{ rotate: open ? "90deg" : rtl ? "180deg" : "0deg" }] }}><Icon icon={IconChevronRight} size={EDITOR.sign} color="muted" /></View>
@@ -87,7 +87,7 @@ export function Marker({ block, ordinal, lineHeight, shared }: { block: EditorBl
         accessibilityLabel={`${labels.tone}: ${labels.tones[tone]}`}
         onPress={() => on.patch(block.id, { tone: TONES[(TONES.indexOf(tone) + 1) % TONES.length] })}
         scale="icon"
-        radius={theme.radius.control}
+        radius={theme.radius.action}
         style={[box, { alignItems: "flex-start" }]}
       >
         {sign}

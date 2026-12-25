@@ -21,15 +21,14 @@ import { crystalGlass, liquidGlass } from "@virtari-packages/native-surface-liqu
 import { ErrorBoundary, ErrorPage, ErrorPageActions, ErrorPageArt, ErrorPageCode, ErrorPageDescription, ErrorPageMedia, ErrorPageTitle } from "@virtari-packages/native-error-page";
 import { Heading, Text } from "@virtari-packages/native-text";
 import { ThemeTransition } from "@virtari-packages/native-theme-transition";
+import { Wave } from "@virtari-packages/native-wave";
 import { AppThemeContext } from "./appTheme";
 import { pages } from "./pages";
 
-interface Settings { theme: "system" | ColorScheme; style: SurfaceStyle; radius: RadiusMode | "auto"; dir: Direction; motion: "system" | "reduced"; glass: keyof typeof GLASS }
-/* How much of liquid glass is live. */
-const GLASS = { crystal: crystalGlass, liquid: liquidGlass };
+interface Settings { theme: "system" | ColorScheme; style: SurfaceStyle; radius: RadiusMode | "auto"; dir: Direction; motion: "system" | "reduced" }
 const THEMES: Settings["theme"][] = ["system", "light", "dark", "dark-oled"];
 /* The example offers every mode, so it installs every mode. An app imports only the one it ships. */
-const MODES: Record<SurfaceStyle, SurfaceMode> = { tonal, bordered, elevated, glass, "liquid-glass": liquidGlass };
+const MODES: Record<SurfaceStyle, SurfaceMode> = { tonal, bordered, elevated, glass, "liquid-glass": liquidGlass, "crystal-glass": crystalGlass };
 const STYLES = Object.keys(MODES) as SurfaceStyle[];
 /* `auto` leaves the corners to the mode: liquid glass is round, the others are soft. */
 const RADII: Settings["radius"][] = ["auto", "soft", "sharp", "round", "pill"];
@@ -44,7 +43,6 @@ function fromAddress(): { page: string | null; settings: Settings } {
     page: query.get("page"),
     settings: {
       theme: (query.get("theme") as Settings["theme"]) ?? "system",
-      glass: query.get("glass") === "liquid" ? "liquid" : "crystal",
       style: STYLES.find((name) => name === query.get("style")) ?? "tonal",
       radius: (query.get("radius") as Settings["radius"]) ?? "auto",
       dir: (query.get("dir") as Direction) ?? "ltr",
@@ -63,8 +61,9 @@ export function App() {
   const appTheme = useMemo(() => ({ dark, setDark: (next: boolean) => setSettings((now) => ({ ...now, theme: next ? "dark" : "light" })) }), [dark]);
   return (
     <ThemeTransition>
+    <Wave>
     <AppThemeContext.Provider value={appTheme}>
-    <VirtariProvider theme={settings.theme} surfaceStyle={settings.style === "liquid-glass" ? GLASS[settings.glass] : MODES[settings.style]} radius={settings.radius === "auto" ? undefined : settings.radius} fonts={fonts} dir={settings.dir} motion={settings.motion}>
+    <VirtariProvider theme={settings.theme} surfaceStyle={MODES[settings.style]} radius={settings.radius === "auto" ? undefined : settings.radius} fonts={fonts} dir={settings.dir} motion={settings.motion}>
       <ErrorBoundary
         resetKeys={[page]}
         fallback={
@@ -90,6 +89,7 @@ export function App() {
       </ErrorBoundary>
     </VirtariProvider>
     </AppThemeContext.Provider>
+    </Wave>
     </ThemeTransition>
   );
 }
@@ -119,7 +119,6 @@ function Shell({ page, setPage, settings, change }: { page: string | null; setPa
             <View style={{ flexDirection: "row", flexWrap: "wrap", gap: theme.spacing.clusterGap }}>
               <Button size="sm" variant="soft" onPress={() => change({ theme: next(THEMES, settings.theme) })}>{`Theme: ${settings.theme}`}</Button>
               <Button size="sm" variant="soft" onPress={() => change({ style: next(STYLES, settings.style) })}>{`Surface: ${settings.style}`}</Button>
-              {settings.style === "liquid-glass" ? <Button size="sm" variant="soft" onPress={() => change({ glass: next(["crystal", "liquid"] as const, settings.glass) })}>{settings.glass === "crystal" ? "Crystal glass" : "Liquid glass"}</Button> : null}
               <Button size="sm" variant="soft" onPress={() => change({ radius: next(RADII, settings.radius) })}>{`Radius: ${settings.radius}`}</Button>
               <Button size="sm" variant="soft" onPress={() => change({ dir: settings.dir === "ltr" ? "rtl" : "ltr" })}>{`Direction: ${settings.dir}`}</Button>
             </View>

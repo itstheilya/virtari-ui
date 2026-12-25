@@ -605,7 +605,7 @@ function liquidShadows(scheme: ColorScheme) {
 }
 
 const liquidMode = (crystal: boolean): SurfaceMode => ({
-  name: "liquid-glass",
+  name: crystal ? "crystal-glass" : "liquid-glass",
   material: crystal ? CrystalMaterial : LiquidMaterial,
   glassControls: true,
   lens: LiquidLens,
@@ -636,11 +636,11 @@ const liquidMode = (crystal: boolean): SurfaceMode => ({
   },
 });
 
-/** Everything is live glass with a lit rim: cards, bars, overlays, and the controls and fields on the page. Every glass in view is drawn again while the page scrolls. */
+/** Everything is live glass with a lit rim: cards, bars, overlays, and the controls and fields on the page. Every glass in view is drawn again while the page scrolls. It stays this on every device: nothing puts `crystalGlass` in its place. */
 export const liquidGlass: SurfaceMode = liquidMode(false);
 
 /**
- * Liquid glass a phone can scroll, and the one to choose for an app. Moving selections, bars and overlays are live glass.
+ * A mode of its own, made to scroll on a phone. Moving selections, bars and overlays are live glass.
  * Controls, fields, tracks and cards hold still: they keep the page they last bent until it rests again (Android 13 and
  * later), or are a tint with a shine and a lit rim.
  */

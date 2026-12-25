@@ -125,7 +125,7 @@
   /* ── underline (default) ── */
   .vds-tabs-list[data-variant="underline"] {
     --tabs-list-gap: var(--vds-space-4, 1rem);
-    --tabs-list-border-width: 1px;
+    --tabs-list-rule-width: 1px;
     --tabs-indicator-display: block;
     --tabs-indicator-thickness: 2px;
     --tabs-indicator-inset: 0;
@@ -137,7 +137,7 @@
   /* ── line (top) ── */
   .vds-tabs-list[data-variant="line"] {
     --tabs-list-gap: var(--vds-space-4, 1rem);
-    --tabs-list-border-width: 1px;
+    --tabs-list-rule-width: 1px;
     --tabs-indicator-display: block;
     --tabs-indicator-thickness: 2px;
     --tabs-indicator-inset: 0;
@@ -212,11 +212,11 @@
   }
 
   /* A vertical track contains several short rows. Making the entire stack a
-   * capsule would curve underneath the first/last labels, so it uses the
-   * finite field shell even in pill mode. The tile and indicator keep deriving
-   * their corners from this same track radius. */
+   * capsule would curve underneath the first/last labels, so the corner stops
+   * at 24px, which still leaves a one-line tile a capsule. The tile and
+   * indicator keep deriving their corners from this same track radius. */
   .vds-tabs-list[data-variant="segmented"][data-orientation="vertical"] {
-    --tabs-list-radius: var(--vds-radius-control, var(--vds-radius-element, 0.375rem));
+    --tabs-list-radius: min(var(--vds-radius-segmented, var(--vds-radius-element, 0.375rem)), var(--vds-radius-7, 1.5rem));
   }
 
   /* ── boxed (Chrome-style browser tabs with inverted curves) ── */

@@ -11,7 +11,7 @@ import { existsSync, mkdirSync, rmSync, writeFileSync } from "node:fs";
 import path from "node:path";
 import process from "node:process";
 import { FOUNDATION, SCOPE, byName, compare, isOptional, isSurface, discoverPackages, moduleNodes, native, packageOf, read, readJson, repository } from "./lib/packages.mjs";
-import { COMPONENT_NEEDS, EVERY_SHADER, SHADER_CORE, installedCoreIndex, isSharedFile, shaderItems } from "../../scripts/lib/shader-items.mjs";
+import { COMPONENT_NEEDS, EVERY_SHADER, SHADER_CORE, installedCoreIndex, isSharedFile, namedShaders, shaderExports, shaderItems } from "../../scripts/lib/shader-items.mjs";
 
 const checkOnly = process.argv.includes("--check");
 const FOLDER = "registry/virtari";
@@ -73,21 +73,29 @@ add({
   registryDependencies: ["virtari-core", "virtari-primitives"].map(address),
   docs: 'Wrap the app in VirtariProvider from "./src/virtari/lib/core".',
 });
+const shaderCore = packages.find(({ short }) => short === SHADER_CORE), shaderNames = shaderExports(shaderCore.files, (file) => read(path.join(shaderCore.directory, "src", file)));
 for (const entry of packages) {
   const guide = path.join(native, "ai/authoring", `${entry.id}.json`);
   const dependencies = entry.external.filter((name) => !APP_PROVIDES.has(name)).flatMap(withTypes).sort(byName);
   const own = entry.internal.filter((id) => known.has(id)).map((id) => address(itemName(known.get(id))));
   const isShaderCore = entry.short === SHADER_CORE;
   if (entry.id === "native-shaders") own.push(...COMPONENT_NEEDS.map(address));
+  const installed = (file) => {
+    if (file.endsWith(".json")) return read(path.join(entry.directory, "src", file));
+    const text = rewrite(entry, file);
+    if (isShaderCore && file === "index.ts") return installedCoreIndex(text);
+    if (!entry.internal.includes("native-shaders")) return text;
+    const named = namedShaders(text, { from: path.posix.dirname(`${targetOf(entry)}/${file}`), component: targetOf(known.get("native-shaders")), core: targetOf(shaderCore), exported: shaderNames });
+    own.push(...named.needs.map(address).filter((need) => !own.includes(need)));
+    return named.text;
+  };
+  const files = entry.files.filter((file) => !isShaderCore || isSharedFile(file)).map((file) => [file, installed(file), `${targetOf(entry)}/${file}`]);
   add({
     name: itemName(entry), type: FOUNDATION.has(entry.id) || isSurface(entry.id) ? "registry:lib" : "registry:ui", title: title(entry),
     description: existsSync(guide) ? readJson(guide).description : `${title(entry)} for React Native, as editable source.`,
     ...(own.length ? { registryDependencies: own } : {}),
     ...(dependencies.length ? { dependencies } : {}),
-    files: entry.files.filter((file) => !isShaderCore || isSharedFile(file)).map((file) => {
-      const text = file.endsWith(".json") ? read(path.join(entry.directory, "src", file)) : rewrite(entry, file);
-      return [file, isShaderCore && file === "index.ts" ? installedCoreIndex(text) : text, `${targetOf(entry)}/${file}`];
-    }).concat(entry.nativeFiles.map((file) => [`native/${file}`, read(path.join(entry.directory, file)), `${MODULES}/virtari-${entry.short}/${file}`])),
+    files: files.concat(entry.nativeFiles.map((file) => [`native/${file}`, read(path.join(entry.directory, file)), `${MODULES}/virtari-${entry.short}/${file}`])),
     docs: isSurface(entry.id)
       ? `${entry.nativeFiles.length ? `It has Android code. Add "expo": { "autolinking": { "nativeModulesDir": "./${MODULES}" } } to package.json (or move ${MODULES}/virtari-${entry.short} into the app's own modules folder) and rebuild the app. Until then Android draws a plain tint. ` : ""}Import its mode from "./${targetOf(entry)}" and pass it to the provider: <VirtariProvider surfaceStyle={…}>. Install only the modes the app uses.`
       : `Import from "./${targetOf(entry)}". The source is yours to edit.`,

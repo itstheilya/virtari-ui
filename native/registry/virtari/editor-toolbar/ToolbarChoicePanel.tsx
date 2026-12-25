@@ -39,7 +39,7 @@ export function ToolbarChoicePanel({ label, options, onSelect, layout = "grid" }
             onPress={() => onSelect(key)}
             scale={list ? "wide" : "control"}
             light={ink}
-            radius={theme.radius.control}
+            radius={theme.radius.navItem}
             ringInset
             style={({ pressed, hovered }) => [
               {

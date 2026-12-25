@@ -20,6 +20,8 @@ interface HeaderContextValue {
   /** 0 while the large title is in view, 1 when it has gone. */
   titleGone: SharedValue<number>;
   hasTitle: boolean;
+  /** The bottom line, for a row whose own fill would cover it. Null unless this row is the last one. */
+  lineFor: (slot: HeaderSlot) => ReactNode;
 }
 const HeaderContext = createContext<HeaderContextValue | null>(null);
 export function useHeader(part: string): HeaderContextValue {
@@ -61,26 +63,28 @@ export function Header({ scroll, safeArea = true, topOffset = 0, transparent = f
     if (row) next[slot] = row; else delete next[slot];
     return next;
   }), []);
+  const y = scroll?.y;
+  const under = useAnimatedStyle(() => ({ opacity: y ? Math.min(1, Math.max(0, y.value / 12)) : 1 }));
+  // Under the rows, so that the line of a current item in the last row lies on it and the two are one line.
+  const line = useMemo(() => (bordered && transparent !== true
+    ? <Animated.View pointerEvents="none" style={[styles.line, { backgroundColor: theme.color.borderMuted }, under]} />
+    : null), [bordered, transparent, theme, under]);
   const context = useMemo<HeaderContextValue>(() => ({
     scroll: scroll ?? null, report, short, titleGone, hasTitle: rows.title !== undefined,
+    lineFor: (slot) => (slot === ORDER.filter((name) => rows[name]).pop() ? line : null),
     before: (slot) => ORDER.slice(0, ORDER.indexOf(slot)).reduce((sum, name) => sum + (rows[name]?.scrolls ? rows[name].height : 0), 0),
-  }), [scroll, report, short, titleGone, rows]);
+  }), [scroll, report, short, titleGone, rows, line]);
 
   const total = top + ORDER.reduce((sum, name) => sum + (rows[name]?.height ?? 0), 0);
   const setHeight = scroll?.setHeight;
   useEffect(() => { setHeight?.(total); }, [setHeight, total]);
 
-  const y = scroll?.y;
-  const under = useAnimatedStyle(() => ({ opacity: y ? Math.min(1, Math.max(0, y.value / 12)) : 1 }));
-  const line = bordered && transparent !== true
-    ? <Animated.View pointerEvents="none" style={[styles.line, { backgroundColor: theme.color.borderMuted }, under]} />
-    : null;
   const place = scroll ? styles.floating : null;
   const inside = (
     <HeaderContext.Provider value={context}>
+      {line}
       <View style={{ height: top }} />
       {sides ? <View style={sides}>{children}</View> : children}
-      {line}
     </HeaderContext.Provider>
   );
   if (!transparent) return <Surface {...props} ref={ref} role="navigation" flush style={[{ zIndex: theme.layer.sticky }, place, style]}>{inside}</Surface>;

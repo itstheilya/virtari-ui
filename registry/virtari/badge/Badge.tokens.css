@@ -216,7 +216,8 @@
    * 5. Shape modifier — switch from pill to a rectangular tag radius.
    * ========================================================================= */
   .vds-badge[data-shape="square"] {
-    --badge-radius: var(--vds-radius-nav-item, 0.375rem);
+    /* Capped, or round mode would give back the pill this opts out of. */
+    --badge-radius: min(var(--vds-radius-nav-item, 0.375rem), var(--vds-radius-4, 0.5rem));
   }
 
   /* =========================================================================

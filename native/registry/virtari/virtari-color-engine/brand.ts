@@ -65,7 +65,7 @@ function overrides(options: CreateBrandOptions, scheme: ColorScheme): ColorOverr
   const chart = name === "light" ? p.solid : p.step("10");
   return {
     primary: p.solid, primarySolid: p.solid, primaryEmphasis: p.solid, iconPrimary: p.solid, borderPrimaryStrong: p.solid,
-    ring: p.solid, borderFocus: p.solid, borderInputFocus: p.solid,
+    ring: p.solid, borderFocus: p.solid,
     primarySolidHover: p.hover, primarySolidHoverTone: p.hover,
     primarySolidActive: p.active, primarySolidActiveTone: p.active,
     onPrimary: p.on, iconOnPrimary: p.on, primaryOnEmphasis: p.on, primaryContrast: p.on,

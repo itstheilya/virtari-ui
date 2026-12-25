@@ -65,7 +65,7 @@ describe("crystal glass", () => {
   const crystal = createTheme({ scheme: "light", surfaceStyle: crystalGlass });
 
   test("is the same mode with the same lens", () => {
-    expect(crystalGlass).toMatchObject({ name: "liquid-glass", material: CrystalMaterial, lens: LiquidLens, glassControls: true });
+    expect(crystalGlass).toMatchObject({ name: "crystal-glass", material: CrystalMaterial, lens: LiquidLens, glassControls: true });
     expect(crystalGlass.radius).toEqual(liquidGlass.radius);
   });
 

@@ -94,7 +94,7 @@ export interface FieldFrameState {
   readOnly?: boolean;
   status?: FieldStatus;
   radius?: number;
-  /** The field lies on `ControlGlass`: its fill is the glass, and an invalid one takes an outline. Ask `useFieldGlass`. */
+  /** The field lies on `ControlGlass`: its fill is the glass, and an invalid or focused one takes an outline inside its edge. Ask `useFieldGlass`. */
   glass?: boolean;
 }
 ```

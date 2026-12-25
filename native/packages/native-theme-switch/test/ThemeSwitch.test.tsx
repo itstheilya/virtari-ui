@@ -46,6 +46,21 @@ describe("with a transition", () => {
     expect(onCheckedChange).not.toHaveBeenCalled();
   });
 
+  test("a press during a transition waits for its end", async () => {
+    let end!: () => void;
+    const transition = jest.fn((update: () => void) => { update(); return new Promise<void>((done) => { end = done; }); });
+    await render(<ThemeSwitch transition={transition} />, { motion: "full" });
+    await press();
+    await wait(THEME_LEAD);
+    await press();
+    await wait(THEME_LEAD * 3);
+    expect(screen.getByRole("switch", { checked: false })).toBeTruthy();
+    expect(transition).toHaveBeenCalledTimes(1);
+    end();
+    await wait(1);
+    expect(transition).toHaveBeenCalledTimes(2);
+  });
+
   test("with reduced motion the app does not wait, and a switch that goes away still counts", async () => {
     const onCheckedChange = jest.fn(), transition = jest.fn();
     const still = await render(<ThemeSwitch onCheckedChange={onCheckedChange} transition={transition} />, { motion: "reduced" });

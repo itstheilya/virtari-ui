@@ -46,10 +46,8 @@ export function useSegmentedIndicator(
       const fits = start >= 0 && end <= el.clientWidth + 1;
       el.toggleAttribute("data-fits", fits);
       // A finger may drag along the row only where the row itself cannot scroll.
-      el.toggleAttribute(
-        "data-touch-drag",
-        el.dataset.orientation !== "vertical" && fits,
-      );
+      if (el.dataset.orientation !== "vertical" && fits) el.setAttribute("data-touch-drag", "all");
+      else el.removeAttribute("data-touch-drag");
       const active = el.querySelector<HTMLElement>('[data-state="checked"]');
       if (!active) {
         el.style.setProperty("--tabs-indicator-ready", "0");

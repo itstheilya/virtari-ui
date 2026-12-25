@@ -26,6 +26,7 @@ The design file and the code share names on purpose. Translate names; never copy
 | Horizontal auto layout with fill children | `Row` and `Col`, or `Grid` | a row `View` with `flex: 1` children |
 | Gap bound to `space/4` (16) | the layout prop that means 16 for that primitive (`gap="md"` on `Stack`), or `var(--vds-space-4)` | `theme.space[4]` |
 | Fill bound to a Theme role | the same role as a token, for example `var(--vds-color-surface-container)` | the same role on the theme, for example `theme.color.surfaceContainer` |
+| A layer nested in the corner of a rounded one | leave it to the component; for your own element `calc()` of the container role minus its padding token | `innerRadius(outer, gap, own)` |
 | Radius bound to a Radius role | `var(--vds-radius-card)` and its siblings | `theme.radius.card` |
 | Text style `Body/Base`, `Heading/H2` | `Text` and `Heading` with their `size` prop | the native `Text` and `Heading` |
 | Effect style `Shadow/*` | an elevation role; never a hand-written shadow | `Surface` with its role |

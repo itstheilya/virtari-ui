@@ -42,7 +42,7 @@ export function ImageBlock({ block, shared }: { block: EditorBlock; shared: RowS
             accessibilityState={{ expanded: options }}
             onPress={() => setOptions((now) => !now)}
             scale="icon"
-            radius={theme.radius.control}
+            radius={theme.radius.action}
             style={{ position: "absolute", top: theme.space[2], end: theme.space[2], width: theme.size["2xs"], height: theme.size["2xs"], alignItems: "center", justifyContent: "center", backgroundColor: theme.color.surfaceRaised, boxShadow: theme.shadow.sm }}
           >
             <Icon icon={IconAdjustmentsHorizontal} size={18} />
@@ -88,7 +88,7 @@ export function ImageBlock({ block, shared }: { block: EditorBlock; shared: RowS
             placeholder={labels.image.alt}
             placeholderTextColor={theme.color.textPlaceholder}
             accessibilityLabel={labels.image.alt}
-            style={[fieldFrameStyle(theme, { radius: theme.radius.control }), theme.type("sm"), { color: theme.color.text, minHeight: theme.size.sm, paddingHorizontal: theme.space[3], paddingVertical: theme.space[2], includeFontPadding: false }]}
+            style={[fieldFrameStyle(theme, { radius: theme.radius.input }), theme.type("sm"), { color: theme.color.text, minHeight: theme.size.sm, paddingHorizontal: theme.space[3], paddingVertical: theme.space[2], includeFontPadding: false }]}
           />
         </View>
       ) : null}

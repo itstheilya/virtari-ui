@@ -47,6 +47,7 @@ Lines with `-` are the project's own. Decide for each edit and write the decisio
 
 | The edit | Do |
 | --- | --- |
+| rounds an inner part by hand to match its container | drop it; components take the outer radius minus the padding themselves |
 | changes a look (color, space, radius, shadow, motion) | drop it, and use a prop, a theme attribute or a token override in application CSS |
 | fixes a defect | check whether the new source has the fix; if not, apply it again after the update |
 | adds behavior | apply it again after the update |

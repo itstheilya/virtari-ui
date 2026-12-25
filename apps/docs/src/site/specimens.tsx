@@ -1,4 +1,4 @@
-import { lazy, Suspense, useState, type ReactNode } from "react";
+import { lazy, Suspense, useRef, useState, type ReactNode } from "react";
 import { parseDate } from "@internationalized/date";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@virtari-packages/react-accordion";
 import { AlertDialog, AlertDialogAction, AlertDialogCancel, AlertDialogContent, AlertDialogDescription, AlertDialogFooter, AlertDialogHeader, AlertDialogTitle, AlertDialogTrigger } from "@virtari-packages/react-alert-dialog";
@@ -50,6 +50,7 @@ import { Heading, Text } from "@virtari-packages/react-text";
 import { TextareaField } from "@virtari-packages/react-textarea";
 import { Timeline, TimelineConnector, TimelineContent, TimelineDescription, TimelineIndicator, TimelineItem, TimelineTitle } from "@virtari-packages/react-timeline";
 import { ThemeSwitch } from "@virtari-packages/react-theme-switch";
+import { playWave } from "@virtari-packages/react-wave";
 import { toast } from "@virtari-packages/react-toast";
 import { Toggle } from "@virtari-packages/react-toggle";
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "@virtari-packages/react-tooltip";
@@ -89,10 +90,6 @@ function View() {
   const { say } = useSite();
   return (
     <div className="sp-rows">
-      <SegmentedControl defaultValue="grid" aria-label={say("View", "نما")}>
-        <SegmentedControlItem value="list" icon={<IconList size={16} />}>{say("List", "فهرست")}</SegmentedControlItem>
-        <SegmentedControlItem value="grid" icon={<IconLayoutGrid size={16} />}>{say("Grid", "شبکه")}</SegmentedControlItem>
-      </SegmentedControl>
       <SegmentedControl defaultValue="week" size="sm" aria-label={say("Period", "بازه")}>
         <SegmentedControlItem value="day">{say("Day", "روز")}</SegmentedControlItem>
         <SegmentedControlItem value="week">{say("Week", "هفته")}</SegmentedControlItem>
@@ -121,6 +118,13 @@ function Range() {
       <Slider aria-label={say("Distance", "فاصله")} max={40} value={radius} onValueChange={setRadius} />
     </div>
   );
+}
+
+/** One card that changes, so the wave stays in its frame. */
+function WaveCard() {
+  const { say } = useSite(), card = useRef<HTMLDivElement>(null);
+  const [paid, setPaid] = useState(false);
+  return <Card ref={card} className="sp-narrow"><CardHeader><CardTitle>{paid ? say("Payment received", "پرداخت انجام شد") : say("Team plan", "طرح تیمی")}</CardTitle><CardDescription>{paid ? say("The receipt is in your inbox.", "رسید در ایمیل شماست.") : say("Five seats, billed each month.", "پنج نفر، پرداخت ماهانه.")}</CardDescription></CardHeader><CardFooter><Button fullWidth onClick={event => void playWave({ target: card.current, origin: event.currentTarget, update: () => setPaid(!paid) })}>{paid ? say("Start again", "دوباره") : say("Pay now", "پرداخت")}</Button></CardFooter></Card>;
 }
 
 /** Its own small state: the specimen shows the control, the site keeps its theme. */
@@ -183,6 +187,7 @@ export const SPECIMENS: Record<string, Specimen> = {
   checkbox: s(say => <Fieldset><FieldsetLegend>{say("Email me about", "برایم ایمیل بفرست دربارهٔ")}</FieldsetLegend><CheckboxField label={say("Product updates", "به‌روزرسانی محصول")} description={say("New components and fixes.", "کامپوننت‌ها و اصلاح‌های تازه.")} defaultChecked /><CheckboxField label={say("Weekly summary", "خلاصهٔ هفتگی")} defaultChecked /><CheckboxField label={say("Events near me", "رویدادهای نزدیک من")} /></Fieldset>, false, 0.8),
   "radio-group": s(say => <RadioGroup defaultValue="team" aria-label={say("Who can see this", "چه کسی ببیند")}><RadioField value="me" label={say("Only me", "فقط من")} description={say("A private draft.", "پیش‌نویس خصوصی.")} /><RadioField value="team" label={say("My team", "تیم من")} description={say("12 people can comment.", "۱۲ نفر می‌توانند نظر بدهند.")} /><RadioField value="link" label={say("Anyone with the link", "هر کس پیوند را دارد")} /></RadioGroup>, false, 0.85),
   "segmented-control": { render: () => <View /> },
+  wave: { render: () => <WaveCard /> },
   "theme-switch": { render: () => <Theme /> },
   switch: s(say => <div className="sp-card sp-set"><div className="sp-pair"><Label htmlFor="sp-switch">{say("Notifications", "اعلان‌ها")}</Label><Switch id="sp-switch" defaultChecked /></div><div className="sp-pair"><Label htmlFor="sp-sound">{say("Sounds", "صداها")}</Label><Switch id="sp-sound" /></div><div className="sp-pair"><Label htmlFor="sp-quiet">{say("Quiet at night", "سکوت شبانه")}</Label><Switch id="sp-quiet" defaultChecked /></div></div>),
   toggle: s(say => line(<><Toggle size="lg" defaultPressed aria-label={say("Bold", "ضخیم")}><IconBold size={20} /></Toggle><Toggle size="lg" aria-label={say("Italic", "مورب")}><IconItalic size={20} /></Toggle><Toggle size="lg" defaultPressed aria-label={say("Underline", "زیرخط")}><IconUnderline size={20} /></Toggle><Toggle size="lg" variant="outline" aria-label={say("List", "فهرست")}><IconList size={20} /></Toggle><Toggle size="lg" variant="outline" defaultPressed aria-label={say("Grid", "شبکه")}><IconLayoutGrid size={20} /></Toggle></>)),

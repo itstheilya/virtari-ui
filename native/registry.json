@@ -3426,6 +3426,11 @@
       "author": "Virtari",
       "files": [
         {
+          "path": "registry/virtari/shaders/Layer.tsx",
+          "type": "registry:file",
+          "target": "~/src/virtari/components/shaders/Layer.tsx"
+        },
+        {
           "path": "registry/virtari/shaders/Shader.tokens.ts",
           "type": "registry:file",
           "target": "~/src/virtari/components/shaders/Shader.tokens.ts"
@@ -3434,6 +3439,11 @@
           "path": "registry/virtari/shaders/Shader.tsx",
           "type": "registry:file",
           "target": "~/src/virtari/components/shaders/Shader.tsx"
+        },
+        {
+          "path": "registry/virtari/shaders/compile.ts",
+          "type": "registry:file",
+          "target": "~/src/virtari/components/shaders/compile.ts"
         },
         {
           "path": "registry/virtari/shaders/index.ts",
@@ -3516,6 +3526,25 @@
           "path": "registry/virtari/shader-aurora/aurora.ts",
           "type": "registry:file",
           "target": "~/src/virtari/lib/shaders-core/shaders/aurora.ts"
+        }
+      ]
+    },
+    {
+      "name": "shader-burst",
+      "type": "registry:lib",
+      "title": "Burst Shader",
+      "description": "The burst shader, with the Shader component that draws it.",
+      "docs": "Import { burst } from \"./src/virtari/lib/shaders-core/shaders/burst\" and pass it to Shader from \"./src/virtari/components/shaders\".",
+      "registryDependencies": [
+        "@virtari-native/shaders",
+        "@virtari-native/virtari-license"
+      ],
+      "author": "Virtari",
+      "files": [
+        {
+          "path": "registry/virtari/shader-burst/burst.ts",
+          "type": "registry:file",
+          "target": "~/src/virtari/lib/shaders-core/shaders/burst.ts"
         }
       ]
     },
@@ -4090,6 +4119,25 @@
       ]
     },
     {
+      "name": "shader-surge",
+      "type": "registry:lib",
+      "title": "Surge Shader",
+      "description": "The surge shader, with the Shader component that draws it.",
+      "docs": "Import { surge } from \"./src/virtari/lib/shaders-core/shaders/surge\" and pass it to Shader from \"./src/virtari/components/shaders\".",
+      "registryDependencies": [
+        "@virtari-native/shaders",
+        "@virtari-native/virtari-license"
+      ],
+      "author": "Virtari",
+      "files": [
+        {
+          "path": "registry/virtari/shader-surge/surge.ts",
+          "type": "registry:file",
+          "target": "~/src/virtari/lib/shaders-core/shaders/surge.ts"
+        }
+      ]
+    },
+    {
       "name": "shader-swipe",
       "type": "registry:lib",
       "title": "Swipe Shader",
@@ -4213,6 +4261,18 @@
       "author": "Virtari"
     },
     {
+      "name": "shaders-waves",
+      "type": "registry:block",
+      "title": "Wave Shaders",
+      "description": "The 2 shaders that cross a page or a box when it changes, as `playWave` and `useWave` send them: surge, burst.",
+      "registryDependencies": [
+        "@virtari-native/shader-burst",
+        "@virtari-native/shader-surge",
+        "@virtari-native/virtari-license"
+      ],
+      "author": "Virtari"
+    },
+    {
       "name": "shaders-backgrounds",
       "type": "registry:block",
       "title": "Background Shaders",
@@ -4244,13 +4304,14 @@
       "name": "shaders-all",
       "type": "registry:block",
       "title": "All Shaders",
-      "description": "All 35 shaders. Prefer single ones or a group for a smaller app.",
+      "description": "All 37 shaders. Prefer single ones or a group for a smaller app.",
       "docs": "Import any shader from \"./src/virtari/lib/shaders-core/shaders\".",
       "registryDependencies": [
         "@virtari-native/shaders-backgrounds",
         "@virtari-native/shaders-controls",
         "@virtari-native/shaders-scroll",
         "@virtari-native/shaders-touch",
+        "@virtari-native/shaders-waves",
         "@virtari-native/virtari-license"
       ],
       "author": "Virtari",
@@ -5204,6 +5265,11 @@
           "target": "~/src/virtari/lib/tokens/index.ts"
         },
         {
+          "path": "registry/virtari/virtari-tokens/innerRadius.ts",
+          "type": "registry:file",
+          "target": "~/src/virtari/lib/tokens/innerRadius.ts"
+        },
+        {
           "path": "registry/virtari/virtari-tokens/surfaces.ts",
           "type": "registry:file",
           "target": "~/src/virtari/lib/tokens/surfaces.ts"
@@ -5397,6 +5463,69 @@
       ]
     },
     {
+      "name": "wave",
+      "type": "registry:ui",
+      "title": "Wave",
+      "description": "Sends one wave of color across the app or a box, for a change of theme, a box whose content changes or a confirmation, drawn with Skia. The new content comes in behind the wave, and the wave bends what it passes.",
+      "registryDependencies": [
+        "@virtari-native/shader-burst",
+        "@virtari-native/shader-surge",
+        "@virtari-native/shaders",
+        "@virtari-native/virtari-core",
+        "@virtari-native/virtari-license",
+        "@virtari-native/virtari-utils"
+      ],
+      "dependencies": [
+        "react-native-reanimated@4.7.1",
+        "react-native-skia@2.15.7",
+        "react-native-worklets@0.13.3"
+      ],
+      "docs": "Import from \"./src/virtari/components/wave\". The source is yours to edit.",
+      "author": "Virtari",
+      "files": [
+        {
+          "path": "registry/virtari/wave/Wave.tsx",
+          "type": "registry:file",
+          "target": "~/src/virtari/components/wave/Wave.tsx"
+        },
+        {
+          "path": "registry/virtari/wave/Wave.web.tsx",
+          "type": "registry:file",
+          "target": "~/src/virtari/components/wave/Wave.web.tsx"
+        },
+        {
+          "path": "registry/virtari/wave/bend.ts",
+          "type": "registry:file",
+          "target": "~/src/virtari/components/wave/bend.ts"
+        },
+        {
+          "path": "registry/virtari/wave/context.ts",
+          "type": "registry:file",
+          "target": "~/src/virtari/components/wave/context.ts"
+        },
+        {
+          "path": "registry/virtari/wave/index.ts",
+          "type": "registry:file",
+          "target": "~/src/virtari/components/wave/index.ts"
+        },
+        {
+          "path": "registry/virtari/wave/motion.ts",
+          "type": "registry:file",
+          "target": "~/src/virtari/components/wave/motion.ts"
+        },
+        {
+          "path": "registry/virtari/wave/types.ts",
+          "type": "registry:file",
+          "target": "~/src/virtari/components/wave/types.ts"
+        },
+        {
+          "path": "registry/virtari/wave/useWave.ts",
+          "type": "registry:file",
+          "target": "~/src/virtari/components/wave/useWave.ts"
+        }
+      ]
+    },
+    {
       "name": "virtari-all",
       "type": "registry:block",
       "title": "Virtari Native complete",
@@ -5488,7 +5617,8 @@
         "@virtari-native/virtari-tokens",
         "@virtari-native/virtari-travel",
         "@virtari-native/virtari-utils",
-        "@virtari-native/visually-hidden"
+        "@virtari-native/visually-hidden",
+        "@virtari-native/wave"
       ],
       "author": "Virtari"
     },

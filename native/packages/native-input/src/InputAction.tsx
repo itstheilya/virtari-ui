@@ -1,6 +1,6 @@
 import { useEffect, type ReactNode } from "react";
 import Animated, { useAnimatedStyle, useSharedValue } from "react-native-reanimated";
-import { useReducedMotion, useTheme } from "@virtari-packages/native-core";
+import { innerRadius, useReducedMotion, useTheme } from "@virtari-packages/native-core";
 import { Icon, type IconComponent } from "@virtari-packages/native-icons";
 import { Pressable, usePresence } from "@virtari-packages/native-primitives";
 import { springTo } from "@virtari-packages/native-utils";
@@ -48,7 +48,7 @@ export function InputAction({ label, icon, onPress, visible = true, testID }: In
         onPress={onPress}
         scale="icon"
         light
-        radius={Math.max(0, theme.radius.input - theme.space[1])}
+        radius={innerRadius(theme.radius.input, theme.space[1])}
         style={(state) => ({
           width: metrics.action, height: metrics.action, alignItems: "center", justifyContent: "center",
           backgroundColor: state.pressed || state.hovered ? theme.color.surfaceHover : "transparent",

@@ -13,7 +13,9 @@
     --combobox-trigger-padding-inline: var(--vds-space-3, 0.75rem);
     --combobox-trigger-padding-block: min(var(--vds-space-1, 0.25rem), max(0px, calc((var(--combobox-trigger-min-block-size) - var(--combobox-trigger-font-size) * var(--combobox-trigger-line-height) - 2 * var(--combobox-trigger-border-width)) / 2)));
     --combobox-trigger-optical-offset: var(--vds-control-optical-offset, 0px);
-    --combobox-trigger-radius: var(--vds-radius-input, var(--vds-radius-element, 0.5rem));
+    /* The trigger grows with its chips, so its corner stops at 24px: a capsule
+       with one row, a rounded box with more. */
+    --combobox-trigger-radius: min(var(--vds-radius-input, var(--vds-radius-element, 0.5rem)), var(--vds-radius-7, 1.5rem));
     --combobox-trigger-border-width: 1px;
     --combobox-trigger-chip-gap: var(--vds-space-1, 0.25rem);
 
@@ -39,9 +41,7 @@
     --combobox-trigger-focus-ring-color: var(--vds-color-ring, #6366f1);
     --combobox-trigger-focus-ring-width: var(--vds-focus-ring-width, 2px);
     --combobox-trigger-focus-ring-offset: var(--vds-focus-ring-offset, 2px);
-    --combobox-trigger-focus-border-color: var(--vds-color-primary-9, #6366f1);
-    --combobox-trigger-focus-alpha: var(--vds-color-primary-a4);
-    --combobox-trigger-focus-soft-alpha: var(--vds-color-primary-a2);
+    --combobox-trigger-focus-border-color: var(--vds-field-focus-border, var(--vds-color-text-muted, #6366f1));
 
     /* Motion */
     --combobox-trigger-transition-duration: var(--vds-duration-fast, 100ms);
@@ -86,7 +86,11 @@
     --combobox-item-gap: var(--vds-space-2, 0.5rem);
     --combobox-item-padding-inline: var(--vds-space-2-5, 0.625rem);
     --combobox-item-padding-block: var(--vds-space-2, 0.5rem);
-    --combobox-item-radius: var(--vds-radius-xs, 0.25rem);
+    /* The panel's corner less its border and padding, at most the item role. */
+    --combobox-item-radius: min(
+      var(--vds-radius-nav-item, 0.5rem),
+      max(0px, calc(var(--combobox-content-radius, var(--vds-radius-select-content, 1.25rem)) - 1px - var(--combobox-content-padding, var(--vds-space-1, 0.25rem))))
+    );
     --combobox-item-font-size: var(--vds-text-sm, 0.875rem);
 
     --combobox-item-bg: transparent;
@@ -210,9 +214,7 @@
     --_field-line: transparent;
     --combobox-trigger-border-color-hover: var(--vds-color-danger-solid-hover, #dc2626);
     --combobox-trigger-focus-ring-color: var(--vds-color-danger-solid, #ef4444);
-    --combobox-trigger-focus-border-color: var(--vds-color-danger-solid, #ef4444);
-    --combobox-trigger-focus-alpha: var(--vds-color-danger-a4);
-    --combobox-trigger-focus-soft-alpha: var(--vds-color-danger-a2);
+    --combobox-trigger-focus-border-color: var(--vds-field-focus-border-error, var(--vds-color-danger-text, #ef4444));
   }
   .vds-combobox-trigger[aria-busy="true"] {
     --combobox-trigger-icon-opacity: 0.6;

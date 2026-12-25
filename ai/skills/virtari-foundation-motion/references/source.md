@@ -45,7 +45,7 @@
      * (slide, settle). Only large surfaces take longer (glide). Overshoot stays
      * small, and only where something was touched or thrown.
      * swell: hover. bud: a small part arriving. gel: a pulled control returning.
-     * The laws follow bilalgursen/liquid-glass (MIT), see THIRD_PARTY_NOTICES.md.
+     * Notices: THIRD_PARTY_NOTICES.md.
      * Never use them for opacity or color.
      */
     --vds-spring-press: linear(0, 0.053, 0.181, 0.342, 0.508, 0.661, 0.79, 0.892, 0.967, 1.017, 1.046, 1.06, 1.063, 1.059, 1.05, 1.04, 1.029, 1.02, 1.012, 1.006, 1.001, 0.998, 0.997, 0.996, 1);

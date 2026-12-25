@@ -1,12 +1,20 @@
 ## @virtari-packages/shaders-core 0.0.0
 
-Forwarded by `@virtari-packages/react-shaders`; 66 dependency names. MCP source ID: `ai/dependencies/virtari-packages-shaders-core-exports.json`.
+Forwarded by `@virtari-packages/react-shaders`; 73 dependency names. MCP source ID: `ai/dependencies/virtari-packages-shaders-core-exports.json`.
 
 ```json
 {
   "module": "@virtari-packages/shaders-core",
   "version": "0.0.0",
   "symbols": [
+    {
+      "name": "BURST_TIME",
+      "kind": "export"
+    },
+    {
+      "name": "BurstFront",
+      "kind": "type"
+    },
     {
       "name": "ENLARGE",
       "kind": "export"
@@ -25,6 +33,10 @@ Forwarded by `@virtari-packages/react-shaders`; 66 dependency names. MCP source 
     },
     {
       "name": "SHADER_STRENGTH",
+      "kind": "export"
+    },
+    {
+      "name": "SURGE_TIME",
       "kind": "export"
     },
     {
@@ -61,6 +73,14 @@ Forwarded by `@virtari-packages/react-shaders`; 66 dependency names. MCP source 
     },
     {
       "name": "aurora",
+      "kind": "export"
+    },
+    {
+      "name": "burst",
+      "kind": "export"
+    },
+    {
+      "name": "burstFront",
       "kind": "export"
     },
     {
@@ -245,6 +265,14 @@ Forwarded by `@virtari-packages/react-shaders`; 66 dependency names. MCP source 
     },
     {
       "name": "strengthOf",
+      "kind": "export"
+    },
+    {
+      "name": "surge",
+      "kind": "export"
+    },
+    {
+      "name": "surgeFront",
       "kind": "export"
     },
     {

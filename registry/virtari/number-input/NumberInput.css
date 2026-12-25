@@ -3,16 +3,7 @@
 @import "./NumberInput.tokens.css";
 
 @keyframes vds-number-typing-pulse {
-  0% {
-    box-shadow: 0 0 0 0 color-mix(in oklch, var(--vds-color-ring) 0%, transparent);
-  }
-  35% {
-    box-shadow: 0 0 0 calc(1px + var(--_ti, 0.4) * 3px)
-      color-mix(in oklch, var(--vds-color-ring) 22%, transparent);
-  }
-  100% {
-    box-shadow: 0 0 0 0 color-mix(in oklch, var(--vds-color-ring) 0%, transparent);
-  }
+  35% { box-shadow: 0 0 0 calc(1px + var(--_ti, 0.4) * 3px) var(--vds-color-neutral-a4); }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -41,10 +32,9 @@
       box-shadow var(--vds-duration-fast, 100ms) var(--vds-ease-out, ease-out);
 
     &:focus-within {
-      border-color: var(--vds-color-primary-9);
-      outline: var(--vds-focus-ring-width) solid var(--vds-color-ring);
-      outline-offset: -1px;
-      box-shadow: 0 0 0 4px var(--vds-color-primary-a4), 0 0 12px 2px var(--vds-color-primary-a2);
+      border-color: var(--vds-field-focus-border, var(--vds-color-text-muted));
+      outline: none;
+      box-shadow: var(--vds-field-focus-shadow, 0 0 transparent);
       @media (forced-colors: active) {
         outline: 2px solid Highlight;
         outline-offset: 2px;
@@ -56,9 +46,9 @@
       border-color: var(--vds-color-danger-9);
       --_field-line: transparent;
       &:focus-within {
-        outline: var(--vds-focus-ring-width) solid var(--vds-color-ring-error);
-        outline-offset: -1px;
-        box-shadow: 0 0 0 4px var(--vds-color-danger-a4), 0 0 12px 2px var(--vds-color-danger-a2);
+        border-color: var(--vds-field-focus-border-error, var(--vds-color-danger-text));
+        outline: none;
+        box-shadow: inset 0 0 0 1px var(--vds-field-focus-border-error, var(--vds-color-danger-text));
 
         @media (forced-colors: active) {
           outline: 2px solid Highlight;

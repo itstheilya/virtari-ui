@@ -11,24 +11,30 @@ export interface FieldFrameState {
   readOnly?: boolean;
   status?: FieldStatus;
   radius?: number;
-  /** The field lies on `ControlGlass`: its fill is the glass, and an invalid one takes an outline. Ask `useFieldGlass`. */
+  /** The field lies on `ControlGlass`: its fill is the glass, and an invalid or focused one takes an outline inside its edge. Ask `useFieldGlass`. */
   glass?: boolean;
 }
 
-/** How wide the outline of an invalid field on glass is. It lies inside the edge. */
+/** How wide the outline of an invalid or focused field on glass is. It lies inside the edge. */
 export const FIELD_GLASS_OUTLINE = 1.5;
 
 /** Whether a field is drawn as glass. A disabled one keeps its opaque fill, which says it is off. */
 export const useFieldGlass = (disabled = false): boolean => useControlGlass() && !disabled;
 
-/** Fill, 3:1 boundary, status and focus ring shared by every editable control. */
+/**
+ * Fill, 3:1 boundary, status and focus shared by every editable control. The field someone types in
+ * has an edge of ink and no ring: its caret already marks the place. Leave `focused` out for a page
+ * of text, which needs no frame while it is edited.
+ */
 export function fieldFrameStyle(theme: Theme, { focused, hovered, disabled, readOnly, status, radius = theme.radius.input, glass = false }: FieldFrameState): ViewStyle {
   const { fill, cue, line, lineHover, shadow } = theme.surface.field;
   const { color } = theme;
   const tone = status === "error" ? color.ringError : status === "success" ? color.ringSuccess : status === "warning" ? color.ringWarning : null;
-  const edge = disabled ? color.borderDisabled : tone ?? (focused ? color.borderInputFocus : hovered ? lineHover : line);
+  // Where the resting edge is a full line already, the darkest ink sets the focused one apart.
+  const ink = cue === "border" || glass ? color.text : color.borderInputFocus;
+  const edge = disabled ? color.borderDisabled : tone ?? (focused ? ink : hovered ? lineHover : line);
   const clear = glass && !disabled;
-  const full = cue === "border" || tone !== null || clear;
+  const full = cue === "border" || tone !== null || clear || !!focused;
   return {
     borderRadius: radius,
     backgroundColor: disabled ? color.bgDisabled : readOnly || clear ? "transparent" : fill,
@@ -36,8 +42,11 @@ export function fieldFrameStyle(theme: Theme, { focused, hovered, disabled, read
     borderColor: full ? edge : "transparent",
     borderBottomColor: edge,
     boxShadow: shadow && !disabled ? shadow : undefined,
-    ...(focused
-      ? { outlineStyle: "solid", outlineWidth: theme.focusRing.width, outlineOffset: 0, outlineColor: tone ?? color.ring }
+    // A status colors the edge at rest, so focus makes that edge thicker, inside the field.
+    ...(focused && tone
+      ? { outlineStyle: "solid", outlineWidth: theme.focusRing.width, outlineOffset: -theme.focusRing.width, outlineColor: tone }
+      : clear && focused
+      ? { outlineStyle: "solid", outlineWidth: FIELD_GLASS_OUTLINE, outlineOffset: -FIELD_GLASS_OUTLINE, outlineColor: ink }
       : clear && status === "error" ? { outlineStyle: "solid", outlineWidth: FIELD_GLASS_OUTLINE, outlineOffset: -FIELD_GLASS_OUTLINE, outlineColor: color.ringError }
       : Platform.OS === "web" ? { outlineWidth: 0 } : null),
   };

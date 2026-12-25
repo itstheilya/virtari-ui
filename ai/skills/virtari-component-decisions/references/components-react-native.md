@@ -90,7 +90,7 @@ One row per package. Read the package skill for exact exports and props.
 | `virtari-native-editor-document` | `EditorToggleMark`, `EditorColorKey`, `EditorMark`, `EditorSource`, `EditorAlignment`, `EditorText`, `EditorTableCell`, `EditorItem` | The document every Virtari editor can open, as plain TypeScript with no React and no react-native: its types, the functions that change it, and HTML and Markdown in and out. For a converter, a server or a reader that must not load the editor. |
 | `virtari-native-fonts` | `VirtariFonts`, `FontFiles` | The Virtari typefaces for React Native: Geist, Geist Mono, Vazirmatn for Persian and Readex Pro for Arabic, chosen by language and loaded with expo-font. |
 | `virtari-native-primitives` | `Slot`, `Pressable`, `PressScale`, `PressState`, `PressMotion`, `PressContent`, `Presence`, `Overlay` | Behaviour without a look of its own: Pressable, Overlay, presence, anchoring, Collapse and FieldFrame. |
-| `virtari-native-shaders-core` | `Lab`, `ShaderParam`, `ShaderDefinition`, `ShaderPalette`, `ShaderStrength`, `ShaderPaletteName`, `ShaderInputState` | Shader sources, palettes, grain and cost limits, the same as on the web. |
+| `virtari-native-shaders-core` | `Lab`, `ShaderParam`, `ShaderDefinition`, `ShaderPalette`, `ShaderStrength`, `ShaderPaletteName`, `ShaderInputState`, `BurstFront` | Shader sources, palettes, grain and cost limits, the same as on the web. |
 | `virtari-native-sheet` | `Sheet`, `SheetScroll`, `SheetPresentation` | The panel for a choice: a bottom sheet on a phone, a popover at its trigger on a tablet and a centred panel in a low window. |
 | `virtari-native-surface-bordered` | no component | The bordered surface mode for Virtari Native: surfaces separate by a line. |
 | `virtari-native-surface-elevated` | no component | The elevated surface mode for Virtari Native: surfaces separate by a shadow. |
@@ -121,7 +121,8 @@ One row per package. Read the package skill for exact exports and props.
 | Skill | Main exports | Use for |
 | --- | --- | --- |
 | `virtari-native-icons` | `Icon`, `IconProvider`, `IconComponent`, `IconDefaults` | Icon wrapper that takes any Tabler icon and follows the control it sits in. |
-| `virtari-native-shaders` | `Shader`, `ShaderTouch`, `ShaderTouchEvent`, `ShaderTouchFeed`, `ShaderTouchHandlers`, `CanvasPlan`, `ShaderPaletteInput` | Themed backgrounds and textures drawn on the graphics chip with Skia, with the same shaders, palettes and props as the web pack. |
+| `virtari-native-shaders` | `Shader`, `ShaderLayer`, `ShaderTouch`, `ShaderTouchEvent`, `ShaderTouchFeed`, `ShaderTouchHandlers`, `CanvasPlan`, `ShaderColors` | Themed backgrounds and textures drawn on the graphics chip with Skia, with the same shaders, palettes and props as the web pack. |
+| `virtari-native-wave` | `Wave`, `PlayWave`, `WaveFrom` | Sends one wave of color across the app or a box, for a change of theme, a box whose content changes or a confirmation, drawn with Skia. The new content comes in behind the wave, and the wave bends what it passes. |
 
 ## navigation
 

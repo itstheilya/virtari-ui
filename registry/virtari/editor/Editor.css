@@ -69,15 +69,11 @@
     box-sizing: border-box;
   }
 
-  .vds-editor:focus-within {
-    border-color: var(--vds-editor-border-focus);
-    outline: var(--vds-focus-ring-width) solid var(--vds-color-ring);
-    outline-offset: -1px;
-    box-shadow: 0 0 0 4px var(--vds-color-primary-a4), 0 0 12px 2px var(--vds-color-primary-a2);
-    @media (forced-colors: active) {
+  /* A page of text needs no frame while it is edited: the caret says where the typing goes. */
+  @media (forced-colors: active) {
+    .vds-editor:focus-within {
       outline: 2px solid Highlight;
       outline-offset: 2px;
-      box-shadow: none;
     }
   }
 
@@ -276,11 +272,13 @@
     }
   }
 
-  .vds-editor-toolbar-select:focus-visible,
-  .vds-editor-toolbar-link-input:focus-visible {
-    outline: var(--vds-focus-ring-width) solid var(--vds-color-ring);
+  .vds-editor-toolbar-select:focus-visible {
     outline-offset: -2px;
-    box-shadow: 0 0 0 4px var(--vds-color-primary-a4), 0 0 12px 2px var(--vds-color-primary-a2);
+  }
+
+  .vds-editor-toolbar-link-input:focus-visible {
+    outline: none;
+    box-shadow: inset 0 0 0 1px var(--vds-field-focus-border, var(--vds-color-text-muted));
 
     @media (forced-colors: active) {
       outline: 2px solid Highlight;
@@ -308,8 +306,6 @@
       --select-trigger-border-color-hover: var(--vds-editor-toolbar-button-border);
       --select-trigger-color: var(--vds-editor-text);
       --select-trigger-placeholder-color: var(--vds-editor-text-muted);
-      --select-trigger-focus-ring-color: var(--vds-editor-border-focus);
-      --select-trigger-focus-border-color: var(--vds-editor-border-focus);
       inline-size: auto;
       min-block-size: 2.1rem;
       font: inherit;
@@ -943,12 +939,8 @@
 
   .vds-editor-color-swatch[data-active] {
     box-shadow:
-      0 0 0 2px color-mix(in oklch, var(--vds-editor-bg) 100%, transparent),
-      0 0 0 4px color-mix(
-        in oklch,
-        var(--vds-color-primary-solid, #2563eb) 42%,
-        transparent
-      );
+      0 0 0 2px var(--vds-editor-bg),
+      0 0 0 3px var(--vds-color-text);
   }
 
   .vds-editor-color-saturation {
@@ -1403,6 +1395,7 @@
 
   .vds-editor-media-dialog-body {
     display: grid;
+    align-content: start;
     gap: var(--vds-space-2-5, 0.625rem);
   }
 
@@ -2035,14 +2028,21 @@
   }
 
   .vds-editor-slash-menu {
+    /* The menu is drawn at the end of the page, outside the editor's tokens. */
+    --vds-editor-border: var(--vds-color-border, #d4d4d8);
+    --vds-editor-bg-muted: var(--vds-color-surface-raised, #f5f7fb);
+    --vds-editor-text-muted: var(--vds-color-text-muted, #475569);
+    --vds-editor-text-subtle: var(--vds-color-text-subtle, #64748b);
+    --vds-editor-toolbar-button-bg-hover: var(--vds-color-surface-hover, #eef2ff);
     display: grid;
+    color: var(--vds-color-text, #111827);
     gap: var(--vds-space-1, 0.25rem);
     inline-size: min(22rem, calc(100vw - 2rem));
     margin-block-start: var(--vds-space-2, 0.5rem);
     padding: var(--_vds-editor-slash-menu-padding);
     border: var(--_vds-editor-slash-menu-border-width) solid var(--vds-editor-border);
     border-radius: var(--vds-editor-radius-popover, 1rem);
-    background: var(--vds-editor-bg);
+    background: var(--vds-overlay-bg, var(--vds-color-surface, #ffffff));
     box-shadow:
       var(--vds-control-rim, 0 0 0 0 transparent),
       0 16px 42px -24px color-mix(in oklch, black 30%, transparent),

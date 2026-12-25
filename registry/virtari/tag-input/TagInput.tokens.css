@@ -12,7 +12,8 @@
     --_glass-line: color-mix(in oklch, var(--vds-color-text-muted) 55%, var(--vds-color-border-interactive));
     --tag-input-border-color:  color-mix(in oklch, var(--_glass-line) var(--_glass-edge), var(--vds-field-border, var(--vds-color-border-interactive, #6b7280)));
     --tag-input-border-width:  1px;
-    --tag-input-radius:        var(--vds-radius-input, var(--vds-radius-element, 0.5rem));
+    /* Grows with its tags: a capsule with one row, a 24px corner with more. */
+    --tag-input-radius:        min(var(--vds-radius-input, var(--vds-radius-element, 0.5rem)), var(--vds-radius-7, 1.5rem));
 
     /* ─── Input field ─── */
     --tag-input-field-size:    var(--vds-text-sm, 0.875rem);

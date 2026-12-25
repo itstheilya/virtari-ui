@@ -23,10 +23,10 @@ export function CommentEntry({ labels, onDone }: { labels: EditorLabels["comment
         accessibilityLabel={labels.body}
         returnKeyType="done"
         onSubmitEditing={() => onDone(body)}
-        style={[fieldFrameStyle(theme, { radius: theme.radius.control }), theme.type("sm"), { flex: 1, minHeight: theme.size.sm, color: theme.color.text, paddingHorizontal: theme.space[3], paddingVertical: theme.space[2], includeFontPadding: false }]}
+        style={[fieldFrameStyle(theme, { radius: theme.radius.input }), theme.type("sm"), { flex: 1, minHeight: theme.size.sm, color: theme.color.text, paddingHorizontal: theme.space[3], paddingVertical: theme.space[2], includeFontPadding: false }]}
       />
-      <Pressable accessibilityRole="button" accessibilityLabel={labels.save} disabled={!body.trim()} onPress={() => onDone(body)} scale="icon" radius={theme.radius.control} style={[button, { opacity: body.trim() ? 1 : theme.opacity.disabled }]}><Icon icon={IconCheck} /></Pressable>
-      <Pressable accessibilityRole="button" accessibilityLabel={labels.cancel} onPress={() => onDone(null)} scale="icon" radius={theme.radius.control} style={button}><Icon icon={IconX} /></Pressable>
+      <Pressable accessibilityRole="button" accessibilityLabel={labels.save} disabled={!body.trim()} onPress={() => onDone(body)} scale="icon" radius={theme.radius.action} style={[button, { opacity: body.trim() ? 1 : theme.opacity.disabled }]}><Icon icon={IconCheck} /></Pressable>
+      <Pressable accessibilityRole="button" accessibilityLabel={labels.cancel} onPress={() => onDone(null)} scale="icon" radius={theme.radius.action} style={button}><Icon icon={IconX} /></Pressable>
     </View>
   );
 }

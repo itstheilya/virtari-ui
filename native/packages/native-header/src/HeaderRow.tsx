@@ -88,7 +88,7 @@ export function HeaderRow({
     report: (side: "start" | "end", w: number) => setEnds((now) => (Math.abs(now[side] - w) < 0.5 ? now : { ...now, [side]: w })),
   }), [theme, gap, center, ends]);
   return (
-    <Fold shown={shown} gone={gone} height={row.height} still={!header.scroll || sticky === "always"} fill={fill}>
+    <Fold shown={shown} gone={gone} height={row.height} still={!header.scroll || sticky === "always"} fill={fill} line={fill ? header.lineFor(slot) : null}>
       <ContentStyleContext.Provider value={{ color: ink }}>
         <RowContext.Provider value={value}>
           <View
@@ -112,11 +112,12 @@ export function HeaderRow({
 }
 
 /** Slides its content up out of view as `shown` goes to 0, and takes no room for what is hidden. */
-function Fold({ shown, gone, height, still, fill, children }: { shown: { value: number }; gone: boolean; height: number; still: boolean; fill?: string; children: ReactNode }) {
+function Fold({ shown, gone, height, still, fill, line, children }: { shown: { value: number }; gone: boolean; height: number; still: boolean; fill?: string; line?: ReactNode; children: ReactNode }) {
   const clip = useAnimatedStyle(() => (still || !height ? { height: "auto" as const } : { height: height * shown.value }));
   const fade = useAnimatedStyle(() => ({ opacity: still ? 1 : clamp(shown.value * 1.6 - 0.6, 0, 1) }));
   return (
     <Animated.View style={[styles.clip, { backgroundColor: fill }, clip]}>
+      {line}
       {/* Out of view means out of reach: nothing in a hidden row can be focused or read. */}
       <Animated.View style={[still || !height ? null : styles.bottom, fade, gone ? styles.none : null]}>{children}</Animated.View>
     </Animated.View>
@@ -142,12 +143,13 @@ export function HeaderSection({ side, style, children, ref, ...props }: HeaderSe
   const row = useContext(RowContext);
   const center = row?.center ?? false;
   const inner = controlText(children);
-  const line = { flexDirection: "row", alignItems: "center", gap: theme.space[1] } as const;
+  // As high as the row, so that what marks its current item with a line can reach the header's own.
+  const line = { flexDirection: "row", alignItems: "center", alignSelf: "stretch", gap: theme.space[1] } as const;
   if (side === "center") return <View {...props} ref={ref} style={[line, { flex: 1, minWidth: 0, justifyContent: center ? "center" : "flex-start" }, style]}>{inner}</View>;
   return (
     // In a centred row both ends take the width of the wider one.
-    <View {...props} ref={ref} style={[{ flexShrink: 0, minWidth: center ? row?.side : undefined, alignItems: side === "start" ? "flex-start" : "flex-end" }, style]}>
-      <View style={line} onLayout={(event) => row?.report(side, event.nativeEvent.layout.width)}>{inner}</View>
+    <View {...props} ref={ref} style={[{ flexShrink: 0, alignSelf: "stretch", minWidth: center ? row?.side : undefined, alignItems: side === "start" ? "flex-start" : "flex-end" }, style]}>
+      <View style={[line, styles.tall]} onLayout={(event) => row?.report(side, event.nativeEvent.layout.width)}>{inner}</View>
     </View>
   );
 }
@@ -214,5 +216,6 @@ const styles = StyleSheet.create({
   clip: { overflow: "hidden" },
   bottom: { position: "absolute", bottom: 0, start: 0, end: 0 },
   none: { display: "none" },
+  tall: { flexGrow: 1, alignSelf: "auto" },
   shrink: { flexShrink: 1, minWidth: 0 },
 });

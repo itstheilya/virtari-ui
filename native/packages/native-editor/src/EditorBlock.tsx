@@ -144,7 +144,7 @@ export const EditorBlockRow = memo(function EditorBlockRow(props: EditorBlockRow
           accessibilityLabel={`${labels.removeBlock}: ${name}`}
           onPress={() => on.remove(block.id)}
           scale="icon"
-          radius={theme.radius.control}
+          radius={theme.radius.action}
           style={{ width: EDITOR.grip, height: side, alignItems: "flex-end", justifyContent: "center" }}
         >
           <Icon icon={IconTrash} size={EDITOR.gripIcon} color="subtle" />

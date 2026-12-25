@@ -107,7 +107,8 @@
   }
 
   /* Sideways drags the selection; the page still scrolls up and down. */
-  .vds-bottom-nav[data-touch-drag] .vds-bottom-nav__item[data-active="true"] {
+  .vds-bottom-nav[data-touch-drag],
+  .vds-bottom-nav[data-touch-drag] .vds-bottom-nav__item {
     touch-action: pan-y;
   }
   .vds-bottom-nav[data-dragging] .vds-bottom-nav__item {

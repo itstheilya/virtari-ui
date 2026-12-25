@@ -1,7 +1,7 @@
 /*
  * A selection that travels: it slides on a spring, lengthens with its own
  * speed and thins across it, then gathers as it lands.
- * Adapted from Liquid Glass UI (MIT), see THIRD_PARTY_NOTICES.md.
+ * Notices: THIRD_PARTY_NOTICES.md.
  */
 import { SPRINGS, animateFrames, prefersReducedMotion, stepSpring, type Spring, type SpringConfig } from "./spring";
 

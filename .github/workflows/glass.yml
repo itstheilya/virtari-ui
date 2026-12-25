@@ -42,10 +42,13 @@ jobs:
       - name: Build
         run: pnpm run build && pnpm --filter @virtari-packages/docs exec vite build -c vite.lab.config.ts
 
+      # 1.61.1 brings WebKit 26.5, whose Linux build aborts by itself on this page (std::terminate inside
+      # libWPEWebKit, at times before any glass is drawn). Newer WebKit builds open it. This says nothing
+      # about Safari 26.5 on a Mac or an iPhone, which has to be tried there.
       - name: Install the browser
         run: |
           mkdir -p "$RUNNER_TEMP/browser" && cd "$RUNNER_TEMP/browser"
-          npm init -y > /dev/null && npm install playwright@1.61.1 && npx playwright install --with-deps ${{ matrix.engine }}
+          npm init -y > /dev/null && npm install playwright@1.66.1 && npx playwright install --with-deps ${{ matrix.engine }}
 
       - name: Draw
         run: |

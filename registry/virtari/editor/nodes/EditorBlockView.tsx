@@ -16,8 +16,6 @@ import {
 import { $getRoot, $isElementNode, type LexicalNode, type NodeKey } from "lexical";
 import {
   Fragment,
-  Suspense,
-  lazy,
   useEffect,
   useRef,
   useState,
@@ -33,11 +31,10 @@ import {
   saveBlock,
   type EditorFormBlockType,
 } from "./block-edit";
+import EditorBlockForm from "./EditorBlockForm";
 import { highlightColorValue, textColorValue } from "./colors";
 import { Formula } from "./Formula";
 import type { EditorNativeBlock } from "./serialized";
-
-import EditorBlockForm from "./EditorBlockForm";
 
 /*
  * How a file, a formula, a table of contents, tabs, steps and slides look: the
@@ -485,20 +482,18 @@ export default function EditorBlockView({
         </>
       )}
       {open ? (
-        <Suspense fallback={null}>
-          <EditorBlockForm
-            block={block as EditorNativeBlock & { type: EditorFormBlockType }}
-            fresh={isBlockFresh(editor, nodeKey)}
-            onClose={() => {
-              setOpen(false);
-              leaveBlock(editor, nodeKey);
-            }}
-            onSave={(next) => {
-              setOpen(false);
-              saveBlock(editor, nodeKey, next);
-            }}
-          />
-        </Suspense>
+        <EditorBlockForm
+          block={block as EditorNativeBlock & { type: EditorFormBlockType }}
+          fresh={isBlockFresh(editor, nodeKey)}
+          onClose={() => {
+            setOpen(false);
+            leaveBlock(editor, nodeKey);
+          }}
+          onSave={(next) => {
+            setOpen(false);
+            saveBlock(editor, nodeKey, next);
+          }}
+        />
       ) : null}
     </>
   );

@@ -2,9 +2,8 @@
 
 ```tsx
 /*
- * Spring laws come from the web tokens, so both platforms move alike. They follow
- * Liquid Glass UI (MIT, Copyright (c) 2026 Bilal Abdullah Gürşen) and Glass HQ's
- * liquid-glass (MIT). See THIRD_PARTY_NOTICES.md.
+ * Spring laws come from the web tokens, so both platforms move alike.
+ * Notices: THIRD_PARTY_NOTICES.md.
  */
 import { Easing, ReduceMotion, withSpring, withTiming, type WithSpringConfig } from "react-native-reanimated";
 import { durations, easings, springLaws, type SpringName } from "@virtari-packages/native-tokens";
@@ -133,8 +132,8 @@ export function usePresence(open: boolean, { spring = "slide", exit = 150, ready
 /*
  * A selection that travels: it slides on a spring, lengthens with its own speed
  * and thins across it, then gathers as it lands. A finger can pick it up and
- * drag it between items. Port of packages/utils/src/{travel,dragSelection}.ts,
- * adapted from Liquid Glass UI (MIT). See THIRD_PARTY_NOTICES.md.
+ * drag it between items. Port of packages/utils/src/{travel,dragSelection}.ts.
+ * Notices: THIRD_PARTY_NOTICES.md.
  */
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import type { LayoutChangeEvent, ViewStyle } from "react-native";

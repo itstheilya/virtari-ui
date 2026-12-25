@@ -1,7 +1,6 @@
 /*
- * A label that changes comes in out of a soft blur, letter by letter. After
- * GlassSwap of Liquid Glass UI (MIT, Copyright (c) 2026 Bilal Abdullah Gürşen).
- * See THIRD_PARTY_NOTICES.md.
+ * A label that changes comes in out of a soft blur, letter by letter.
+ * Notices: THIRD_PARTY_NOTICES.md.
  */
 import { createElement, isValidElement, useLayoutEffect, useRef, useState, type ReactNode, type RefObject } from "react";
 import { prefersReducedMotion } from "./spring";

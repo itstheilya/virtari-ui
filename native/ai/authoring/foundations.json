@@ -49,7 +49,7 @@
       "guidance": [
         "Set surfaceStyle once, to a mode object: tonal (default, built in) separates by lightness, bordered by line, elevated by shadow, glass by blur, and liquid-glass by blur with a bright rim, thinner on the bars, menus and sheets that float.",
         "Draw a panel with Surface role=\"surface\", a bar with role=\"navigation\" and a floating layer with role=\"overlay\". It resolves fill, border, inner light and shadow for the mode.",
-        "Every mode but tonal is its own install: npx virtari add surface-<mode>, or the native-surface-<mode> package. Each exports one object: bordered, elevated, glass, liquidGlass. The liquid glass package also exports crystalGlass, its lighter version for phones. Pass it: <VirtariProvider surfaceStyle={crystalGlass}>. A glass mode brings its own material.",
+        "Every mode but tonal is its own install: npx virtari add surface-<mode>, or the native-surface-<mode> package. Each exports one object: bordered, elevated, glass, liquidGlass. The liquid glass package also exports crystalGlass, a mode of its own (\"crystal-glass\") that is lighter on a phone. Pass it: <VirtariProvider surfaceStyle={crystalGlass}>. A glass mode brings its own material.",
         "liquidGlass makes every piece live. crystalGlass is made to scroll: moving selections, bars and overlays are live, and controls, fields and cards are real glass that holds still while things move (Android 13 and later) or a tint with a shine and a lit rim. glass blurs under the tint on iOS and the web, and is a nearly opaque tint on Android.",
         "Reduce Transparency, Increase Contrast and high contrast text turn glass solid with a border. That happens by itself.",
         "Surface role=\"navigation\" that touches the screen edge takes flat, which drops its shadow."
@@ -73,13 +73,14 @@
         "Choose spacing by relationship with theme.spacing: labelGap 6, clusterGap 8, stackGap 12, slotGap 16, gapSection 24. theme.space is the plain scale.",
         "Spacing between siblings is gap on the parent. Children carry no outer margins.",
         "Sizes keep their web names and are finger-sized: md is 44. Use minHeight, so a box grows with its text.",
-        "Use the radius role of the thing: control, button, card, dialog, badge. The number changes with the provider's radius mode.",
+        "Use the radius role of the thing: input, button, card, dialog, badge. The number changes with the provider's radius mode.",
+        "A part inside a rounded container takes the outer radius less the gap (border + padding), never below zero: innerRadius(outer, gap, own). With several levels, subtract one level at a time.",
         "density=\"compact\" brings the web pointer ramp for tablets with a trackpad."
       ],
       "pitfalls": [
         "Do not use compact density on a phone. Targets drop to 24 points.",
         "A token multiplied by an arbitrary factor is still a raw value.",
-        "In pill mode theme.radius.button is 9999. Do not compute with it."
+        "In round and pill mode theme.radius.button and theme.radius.input are 9999. Do not compute with them, except through innerRadius()."
       ]
     },
     {

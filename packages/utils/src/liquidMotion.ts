@@ -1,8 +1,7 @@
 /*
  * How a pressable control moves: the swell under a pointer, the press, the
- * pull and the swing back. The laws and the pull numbers are adapted from
- * Liquid Glass UI (MIT, Copyright (c) 2026 Bilal Abdullah Gürşen,
- * https://github.com/bilalgursen/liquid-glass). See THIRD_PARTY_NOTICES.md.
+ * pull and the swing back.
+ * Notices: THIRD_PARTY_NOTICES.md.
  */
 import { SPRINGS, animateFrames, prefersReducedMotion, rubberBand, stepSpring, type Spring, type SpringConfig } from "./spring";
 

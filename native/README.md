@@ -106,7 +106,7 @@ import { liquidGlass } from "@virtari-packages/native-surface-liquid-glass";
 
 `ThemeScope` takes the same prop for one large region. `theme.surfaceStyle` reports the mode's name. An app whose people can switch modes installs each one it offers.
 
-`glass` needs `expo-blur`; `liquidGlass` needs `expo-glass-effect` and `expo-blur` (`npx expo install expo-blur expo-glass-effect`). `glass` blurs panels, bars and overlays. `liquidGlass` makes everything glass, with a lit rim. `crystalGlass`, from the same package, is the lighter version for phones: moving selections, bars and overlays stay live, and buttons, fields and cards hold still while the page scrolls. They bend the page again when it rests on Android 13 and later, and are a tint with a shine and a lit rim elsewhere. A blur costs the most in long lists, so measure `glass` and `liquidGlass` on your slowest device.
+`glass` needs `expo-blur`; `liquidGlass` needs `expo-glass-effect` and `expo-blur` (`npx expo install expo-blur expo-glass-effect`). `glass` blurs panels, bars and overlays. `liquidGlass` makes everything glass, with a lit rim. `crystalGlass`, from the same package, is a mode of its own that is lighter on a phone: moving selections, bars and overlays stay live, and buttons, fields and cards hold still while the page scrolls. They bend the page again when it rests on Android 13 and later, and are a tint with a shine and a lit rim elsewhere. A blur costs the most in long lists, so measure `glass` and `liquidGlass` on your slowest device.
 
 | Device | `glass` | `liquidGlass` |
 | --- | --- | --- |

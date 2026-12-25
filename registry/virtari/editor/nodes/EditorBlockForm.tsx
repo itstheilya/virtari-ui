@@ -349,6 +349,7 @@ export default function EditorBlockForm({
                     </div>
                     <Input
                       inputSize="sm"
+                      autoFocus={index === 0}
                       dir="auto"
                       aria-label={`Title of ${name}`}
                       placeholder="Title"

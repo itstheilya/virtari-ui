@@ -2,7 +2,7 @@ import { useContext, useEffect, useMemo, type ReactNode, type Ref } from "react"
 import { StyleSheet, View, type ViewProps } from "react-native";
 import { GestureDetector } from "react-native-gesture-handler";
 import Animated from "react-native-reanimated";
-import { ContentStyleContext, ControlGlass, controlText, useControlGlass, useTheme } from "@virtari-packages/native-core";
+import { ContentStyleContext, ControlGlass, controlText, innerRadius, useControlGlass, useTheme } from "@virtari-packages/native-core";
 import { choiceWords } from "@virtari-packages/native-checkbox";
 import { Pressable } from "@virtari-packages/native-primitives";
 import { TravelDrop, useTravel } from "@virtari-packages/native-travel";
@@ -32,7 +32,7 @@ export function SegmentedRadio({ value, defaultValue, onValueChange, disabled, r
   const segments = useMemo(() => ({ travel, over, vertical, glass }), [travel, over, vertical, glass]);
   const paint = segmentedPaint(theme, glass);
   const radius = segmentedRadius(theme, size, glass && !vertical);
-  const tile = Math.max(0, radius - SEGMENT_INSET);
+  const tile = innerRadius(radius, SEGMENT_INSET);
   return (
     <RadioGroupContext.Provider value={context}>
       <SegmentedContext.Provider value={segments}>
@@ -88,7 +88,7 @@ export function SegmentedRadioItem({ children, onLayout, ...props }: SegmentedRa
       {...pressable}
       onPress={(event) => { props.onPress?.(event); if (!event?.defaultPrevented) guarded(); }}
       onLayout={composeHandlers(onLayout, travel.onItemLayout(value, Boolean(pressable.disabled)))}
-      radius={Math.max(0, segmentedRadius(theme, size, glass && !vertical) - SEGMENT_INSET)}
+      radius={innerRadius(segmentedRadius(theme, size, glass && !vertical), SEGMENT_INSET)}
       ringInset
       style={[
         styles.item,

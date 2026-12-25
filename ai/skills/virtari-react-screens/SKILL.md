@@ -30,10 +30,14 @@ A screen that follows this order cannot overlap, because nothing in it is positi
 | One centered column (sign-in) | `Center maxWidth` | absolute centering or `margin: auto` |
 | Content beside a fixed-width panel | the layout `Sidebar` primitive | floats or absolute panels |
 | Application navigation | `Sidebar` from `components/sidebar`, `Header`, `Nav`; a `Drawer` below 768px | a fixed-position sidebar |
+| A second level under tabs | the items together in a `Grid`, headings on one page, a `Select` in the panel header, or a vertical list beside the panel | a second row of tabs or segments (`VDS026`) |
+| Tabs or navigation with a line marker in a header | `Nav variant="underline"` or `TabsList variant="underline"` directly in the `Header`, which lay the marker on its bottom line | a wrapper with padding that lifts the line off the border (`VDS027`) |
 | Something above the page (menu, dialog, toast, tooltip) | the overlay component | `position: absolute` or `fixed` and a `z-index` |
 | A label or badge on the corner of a card | a `Badge` at the end of a `Cluster justify="between"` in the card header | an absolutely positioned ribbon |
 
 A `Card`, `Dialog` and `Drawer` pad their own slots. Do not add padding inside `CardContent`, and do not put a `Card` directly inside a `Card`.
+
+Nested corners follow one formula: inner radius = outer radius minus the gap (border plus padding), never below zero. When the gap is as large as the outer radius, the part keeps its own role; inside a capsule it is a capsule; with several levels, subtract one level at a time. Virtari components do this themselves. For your own element write it with the same tokens as the container, such as `max(var(--vds-radius-xs), calc(var(--vds-radius-card) - var(--vds-space-2)))`. The table of cases is under Radius hierarchy in `virtari-foundation-design-rules`.
 
 ## Complete screens
 

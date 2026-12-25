@@ -155,13 +155,18 @@ interface ActiveStopSnapshot {
 }
 
 /** Follow a pointer drag until it ends, including canceled gestures. */
-function trackPointerDrag(onMove: (event: PointerEvent) => void) {
-  const stop = () => {
-    window.removeEventListener("pointermove", onMove);
+/** Follows the pointer that pressed until it is let go. Another finger changes nothing. */
+function trackPointerDrag(pointerId: number, onMove: (event: PointerEvent) => void) {
+  const move = (event: PointerEvent) => {
+    if (event.pointerId === pointerId) onMove(event);
+  };
+  const stop = (event: PointerEvent) => {
+    if (event.pointerId !== pointerId) return;
+    window.removeEventListener("pointermove", move);
     window.removeEventListener("pointerup", stop);
     window.removeEventListener("pointercancel", stop);
   };
-  window.addEventListener("pointermove", onMove);
+  window.addEventListener("pointermove", move);
   window.addEventListener("pointerup", stop);
   window.addEventListener("pointercancel", stop);
 }
@@ -268,7 +273,7 @@ function SliderControl({
     event.preventDefault();
     updateFromClientX(event.clientX);
 
-    trackPointerDrag((nativeEvent) => updateFromClientX(nativeEvent.clientX));
+    trackPointerDrag(event.pointerId, (nativeEvent) => updateFromClientX(nativeEvent.clientX));
   }
 
   function handleKeyDown(event: KeyboardEvent<HTMLDivElement>) {
@@ -562,7 +567,7 @@ function SolidEditor({
     };
 
     update(event.clientX, event.clientY);
-    trackPointerDrag((e) => update(e.clientX, e.clientY));
+    trackPointerDrag(event.pointerId, (e) => update(e.clientX, e.clientY));
   }
 
   function handleSaturationKeyDown(event: KeyboardEvent<HTMLDivElement>) {
@@ -1041,7 +1046,7 @@ export const ColorPicker = forwardRef<HTMLDivElement, ColorPickerProps>(function
     };
 
     stopDraggedRef.current = false;
-    trackPointerDrag((e) => {
+    trackPointerDrag(event.pointerId, (e) => {
       if (Math.abs(e.clientX - startX) > 2) moved = true;
       if (!moved) return;
       stopDraggedRef.current = true;
