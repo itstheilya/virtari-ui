@@ -115,6 +115,16 @@
         "default": "./dist/context/index.cjs"
       }
     },
+    "./control-name": {
+      "import": {
+        "types": "./dist/control-name/index.d.ts",
+        "default": "./dist/control-name/index.js"
+      },
+      "require": {
+        "types": "./dist/control-name/index.d.cts",
+        "default": "./dist/control-name/index.cjs"
+      }
+    },
     "./dialog": {
       "import": {
         "types": "./dist/dialog/index.d.ts",
@@ -453,6 +463,16 @@
       "require": {
         "types": "./dist/use-escape-keydown/index.d.cts",
         "default": "./dist/use-escape-keydown/index.cjs"
+      }
+    },
+    "./use-fieldset-disabled": {
+      "import": {
+        "types": "./dist/use-fieldset-disabled/index.d.ts",
+        "default": "./dist/use-fieldset-disabled/index.js"
+      },
+      "require": {
+        "types": "./dist/use-fieldset-disabled/index.d.cts",
+        "default": "./dist/use-fieldset-disabled/index.cjs"
       }
     },
     "./use-is-hydrated": {

@@ -7,7 +7,7 @@ const root = new URL('../../../', import.meta.url);
 const data = new URL('ai/', root);
 const output = new URL('../dist/', import.meta.url);
 fs.mkdirSync(new URL('data/', output), { recursive: true });
-for (const file of ['server.mjs', 'knowledge.mjs', 'native.mjs']) fs.copyFileSync(new URL(`../src/${file}`, import.meta.url), new URL(file, output));
+for (const file of ['server.mjs', 'knowledge.mjs', 'native.mjs', 'syntax.mjs']) fs.copyFileSync(new URL(`../src/${file}`, import.meta.url), new URL(file, output));
 fs.copyFileSync(new URL('catalog.json', data), new URL('data/catalog.json', output));
 // The source text is not committed twice: it is read from the repository files the catalog names.
 const catalog = JSON.parse(fs.readFileSync(new URL('catalog.json', data), 'utf8'));

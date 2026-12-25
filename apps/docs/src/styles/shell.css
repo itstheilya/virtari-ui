@@ -11,9 +11,6 @@
    Its picture is set under "Backdrop" in site.css. */
 .docs-app[data-surface-style="liquid-glass"] { isolation: isolate; background: none; }
 .docs-app[data-surface-style="liquid-glass"]::before { content: ""; position: fixed; inset: 0; z-index: -1; }
-/* The drawer hides the overflow of the wrapper it scales. That makes the wrapper a scroll container, so the
-   header, rail and outline would scroll away instead of sticking. Clipping keeps the edge without that. */
-.docs-app[data-vds-drawer-wrapper] { overflow: clip; }
 /* Inter for Latin; Vazirmatn picks up Persian and Arabic, which Inter does not cover. */
 :root { --vds-font-sans: "Inter", "Vazirmatn", ui-sans-serif, system-ui, sans-serif; }
 html { scroll-padding-block-start: 88px; }

@@ -3,11 +3,13 @@
     {
       "id": "cli",
       "category": "tooling",
-      "description": "Source-first CLI that installs editable Virtari React and CSS files with transitive dependencies, conflict protection, diffing, and health checks.",
+      "description": "Source-first CLI that installs editable Virtari source for React and React Native with transitive dependencies, protection of edited files, line diffs, the design-rule check and health checks.",
       "guidance": [
         "Run virtari init once, import the installed styles/index.css at the application root, then add only the component items the application needs.",
         "Import installed components from the local target in virtari.json. Source-owned projects must not add @virtari-packages/* runtime imports.",
-        "Use virtari diff and --dry-run before updating customized files. Pass --overwrite only after reviewing local changes.",
+        "Update an installed item with virtari add <item>. Files nobody edited are updated; an edited file stops the command and is named. Read virtari diff <item>, which prints the lines that differ, and pass --overwrite only after reviewing local changes. --dry-run previews any install.",
+        "Commit .virtari/installed.json. It holds the hash of every installed file, and without it the CLI treats every file that differs as edited.",
+        "In an Expo or React Native project, virtari init uses the Virtari Native registry, writes the React Native contract and installs the virtari-ai item; virtari check then runs the native rules (VDN), never the web rules.",
         "The root registry.json is compatible with shadcn GitHub registries; package source remains authoritative and pnpm registry:build regenerates transformed files."
       ],
       "pitfalls": [

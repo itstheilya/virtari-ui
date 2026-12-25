@@ -170,7 +170,8 @@ function useImageLoadingStatus(
       image.referrerPolicy = referrerPolicy;
     }
     if (typeof crossOrigin === 'string') {
-      image.crossOrigin = crossOrigin;
+      // An empty value means anonymous, and newer DOM types reject ''.
+      image.crossOrigin = crossOrigin === '' ? 'anonymous' : crossOrigin;
     }
 
     return () => {

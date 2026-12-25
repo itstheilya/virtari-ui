@@ -13,9 +13,9 @@ import {
   type Ref,
 } from "react";
 import { usePhoneInput, type PhoneInputValue } from "./use-phone-input";
-import { countriesByCode } from "./generated/countries";
 import {
   PhoneInputCountrySelect,
+  resolveLocale,
   type PhoneInputSize,
 } from "./PhoneInputCountrySelect";
 
@@ -52,6 +52,11 @@ export interface PhoneInputProps
   name?: string;
   /** Optional label propagated to the country-trigger `aria-label`. */
   label?: string;
+  /**
+   * What a screen reader hears when the country changes. Defaults to a
+   * sentence in `locale` (English, Persian or Arabic).
+   */
+  countryAnnouncement?: (country: { name: string; dialCode: string }) => string;
   /** Placeholder for the tel input. */
   placeholder?: string;
   /** Placeholder text for the country-search input. */
@@ -80,6 +85,7 @@ export const PhoneInput = forwardRef<HTMLInputElement, PhoneInputProps>(function
   normalizeDigits = true,
   name,
   label,
+  countryAnnouncement,
   placeholder,
   searchPlaceholder,
   className,
@@ -119,9 +125,10 @@ export const PhoneInput = forwardRef<HTMLInputElement, PhoneInputProps>(function
   useEffect(() => {
     if (!announceRef.current || announcedCountry.current === countryEntry.code) return;
     announcedCountry.current = countryEntry.code;
-    announceRef.current.textContent =
-      `${countryEntry.names.en} selected — dial code ${countryEntry.dialCode}`;
-  }, [countryEntry]);
+    const language = resolveLocale(locale);
+    const country = { name: countryEntry.names[language], dialCode: countryEntry.dialCode };
+    announceRef.current.textContent = countryAnnouncement?.(country) ?? announcementFor(language, country);
+  }, [countryEntry, locale, countryAnnouncement]);
 
   const handleCountryChange = useCallback(
     (code: CountryCode) => {
@@ -210,3 +217,9 @@ export const PhoneInput = forwardRef<HTMLInputElement, PhoneInputProps>(function
 export { PhoneInputCountrySelect };
 export { countries, countriesByCode, dialCodeToCountries } from "./generated/countries";
 export type { CountryEntry } from "./generated/countries";
+
+function announcementFor(locale: "en" | "fa" | "ar", { name, dialCode }: { name: string; dialCode: string }): string {
+  if (locale === "fa") return `${name} انتخاب شد — پیش‌شماره ${dialCode}`;
+  if (locale === "ar") return `تم اختيار ${name} — رمز الاتصال ${dialCode}`;
+  return `${name} selected — dial code ${dialCode}`;
+}

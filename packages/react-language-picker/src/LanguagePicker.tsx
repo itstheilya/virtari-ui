@@ -458,7 +458,7 @@ export function LanguagePicker({
             }}
           >
             <DrawerHeader variant="bordered" className="vds-language-picker-drawer-header">
-              <DrawerTitle>{drawerTitle ?? "Select language"}</DrawerTitle>
+              <DrawerTitle>{drawerTitle ?? drawerTitleFor(ui)}</DrawerTitle>
               {drawerDescription ? (
                 <DrawerDescription>{drawerDescription}</DrawerDescription>
               ) : null}
@@ -535,7 +535,7 @@ export function LanguagePicker({
                 color="contrast"
                 onClick={handleDrawerCancel}
               >
-                {cancelLabel ?? "Cancel"}
+                {cancelLabel ?? cancelLabelFor(ui)}
               </Button>
               <Button
                 type="button"
@@ -543,7 +543,7 @@ export function LanguagePicker({
                 onClick={handleDrawerApply}
                 disabled={!drawerDraftValue}
               >
-                {applyLabel ?? "Apply"}
+                {applyLabel ?? applyLabelFor(ui)}
               </Button>
             </DrawerFooter>
           </DrawerContent>
@@ -643,6 +643,21 @@ function languageLabelFor(ui: UiLocale): string {
   if (ui === "fa") return "زبان";
   if (ui === "ar") return "اللغة";
   return "Language";
+}
+function drawerTitleFor(ui: UiLocale): string {
+  if (ui === "fa") return "انتخاب زبان";
+  if (ui === "ar") return "اختر اللغة";
+  return "Select language";
+}
+function cancelLabelFor(ui: UiLocale): string {
+  if (ui === "fa") return "انصراف";
+  if (ui === "ar") return "إلغاء";
+  return "Cancel";
+}
+function applyLabelFor(ui: UiLocale): string {
+  if (ui === "fa") return "اعمال";
+  if (ui === "ar") return "تطبيق";
+  return "Apply";
 }
 function placeholderFor(ui: "en" | "fa" | "ar"): string {
   if (ui === "fa") return "انتخاب زبان…";

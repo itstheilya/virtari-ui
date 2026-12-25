@@ -17,7 +17,7 @@ export function useTravelingHighlight(selector: string, colorProperty: string) {
     if (!node) return;
     let gap = 0;
 
-    const place = () => {
+    const place = (moved = true) => {
       const row = node.querySelector<HTMLElement>(selector);
       if (!row) {
         gap ||= window.setTimeout(() => {
@@ -47,7 +47,8 @@ export function useTravelingHighlight(selector: string, colorProperty: string) {
         const name = `--_highlight-${key}`;
         if (node.style.getPropertyValue(name) !== next[key]) node.style.setProperty(name, next[key]!);
       }
-      const phase = node.hasAttribute("data-highlight") ? "travel" : "place";
+      const shown = node.getAttribute("data-highlight");
+      const phase = !shown ? "place" : moved ? "travel" : shown;
       if (node.getAttribute("data-highlight") !== phase) node.setAttribute("data-highlight", phase);
     };
 
@@ -61,7 +62,12 @@ export function useTravelingHighlight(selector: string, colorProperty: string) {
       attributes: true,
       attributeFilter: ["data-highlighted", "data-selected", "style"],
     });
+    // A popup gets its final width after it is placed (the trigger's width, for
+    // one), which changes no watched attribute. Measure the row again in place.
+    const resize = typeof ResizeObserver === "undefined" ? null : new ResizeObserver(() => place(false));
+    resize?.observe(node);
     return () => {
+      resize?.disconnect();
       observer.disconnect();
       window.clearTimeout(gap);
     };
