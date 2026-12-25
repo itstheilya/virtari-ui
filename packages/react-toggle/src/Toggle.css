@@ -33,8 +33,10 @@
     transition:
       background-color var(--vds-duration-fast) var(--vds-ease-out),
       color var(--vds-duration-fast) var(--vds-ease-out),
-      box-shadow var(--vds-duration-fast) var(--vds-ease-out),
-      scale var(--vds-spring-press-duration) var(--vds-spring-press);
+      box-shadow var(--vds-duration-fast) var(--vds-ease-out);
+    /* The body moves on springs driven by useLiquidPress, which reads these. */
+    --vds-press-scale: 0.95;
+    --vds-hover-scale: 1.02;
 
     box-sizing: border-box;
     min-block-size: max(var(--_toggle-height), calc(1em * var(--_toggle-line-height) + 2px));
@@ -72,15 +74,6 @@
         outline-offset: 2px;
         box-shadow: none;
       }
-    }
-
-    &:active:not(:disabled) {
-      scale: 0.95;
-      transition:
-        background-color var(--vds-duration-fast) var(--vds-ease-out),
-        color var(--vds-duration-fast) var(--vds-ease-out),
-        box-shadow var(--vds-duration-fast) var(--vds-ease-out),
-        scale var(--vds-spring-quick-duration) var(--vds-spring-quick);
     }
 
     /* Press light, under the content and clipped by its own corners. */
@@ -173,7 +166,8 @@
     }
 
     /* ── Icon-only ── */
-    &:has(> svg:only-child),
+    /* A liquid glass canvas may sit beside the icon: it does not count. */
+    &:has(> svg):not(:has(> :not(svg, canvas))),
     &[data-icon-only] {
       padding-inline: 0;
       inline-size: var(--_toggle-height);
@@ -189,7 +183,14 @@
 
     @media (prefers-reduced-motion: reduce) {
       transition-duration: 0s;
-      &:active:not(:disabled) { scale: 1; }
+      --vds-press-scale: 1;
+      --vds-hover-scale: 1;
     }
+  }
+  [data-motion="none"] .vds-toggle {
+    transition-duration: 0s;
+    --vds-press-scale: 1;
+    --vds-hover-scale: 1;
+    &::after { transition-duration: 0s; }
   }
 }

@@ -51,9 +51,11 @@
     text-decoration: none;
   }
 
-  .vds-chip:is([data-interactive="true"], button, a):active:not(:has(.vds-chip-remove:active)) {
-    scale: 0.95;
-    --chip-press-transition: scale var(--vds-spring-quick-duration, 190ms) var(--vds-spring-quick, ease-out);
+  /* The body moves on springs driven by useLiquidPress, which reads these. A
+     press on the remove button belongs to that button. */
+  .vds-chip:is([data-interactive="true"], button, a) {
+    --vds-press-scale: 0.95;
+    --vds-hover-scale: 1.02;
   }
 
   /* Press light, under the content and clipped by its own corners. */
@@ -216,7 +218,11 @@
   @media (prefers-reduced-motion: reduce) {
     .vds-chip[data-motion] { animation: none; }
     .vds-chip[data-motion="exit"] { opacity: 0; }
-    .vds-chip:is([data-interactive="true"], button, a):active:not(:has(.vds-chip-remove:active)),
+    .vds-chip:is([data-interactive="true"], button, a) { --vds-press-scale: 1; --vds-hover-scale: 1; }
     .vds-chip-remove:active { scale: 1; }
   }
+  [data-motion="none"] .vds-chip:is([data-interactive="true"], button, a) { --vds-press-scale: 1; --vds-hover-scale: 1; }
+  [data-motion="none"] .vds-chip-remove:active { scale: 1; }
+  [data-motion="none"] .vds-chip[data-motion] { animation: none; }
+  [data-motion="none"] .vds-chip[data-motion="exit"] { opacity: 0; }
 }

@@ -49,20 +49,12 @@
    * Inner radii collapse, trailing border of each non-last child is removed
    * so outlined variants read as a single bar with no doubled edges.
    * ========================================================================= */
+  /* One body moves as one: the group swells, presses and is pulled, and its
+     members stay still inside it. A member scaling alone would open the seams. */
   .vds-button-group[data-attached] {
     gap: 0;
-    transition: scale var(--vds-spring-press-duration, 300ms) var(--vds-spring-press, ease-out);
-  }
-
-  /* One body presses as one: a member scaling alone would open the seams. */
-  .vds-button-group[data-attached] > .vds-button {
-    --button-hover-scale: 1;
-    --button-press-scale: 1;
-  }
-
-  .vds-button-group[data-attached][data-pressed] {
-    scale: 0.98;
-    transition: scale var(--vds-spring-quick-duration, 190ms) var(--vds-spring-quick, ease-out);
+    --vds-press-scale: 0.98;
+    --vds-hover-scale: 1.01;
   }
 
   /* One body is one piece of glass: the group carries the blur and the rim. */
@@ -86,9 +78,9 @@
   }
 
   @media (prefers-reduced-motion: reduce) {
-    .vds-button-group[data-attached],
-    .vds-button-group[data-attached][data-pressed] { transition: none; scale: 1; }
+    .vds-button-group[data-attached] { --vds-press-scale: 1; --vds-hover-scale: 1; }
   }
+  [data-motion="none"] .vds-button-group[data-attached] { --vds-press-scale: 1; --vds-hover-scale: 1; }
 
   /* A loading Button renders its live status after itself; it is still last. */
   /* ── Horizontal attached — inline axis ── */

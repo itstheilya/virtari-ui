@@ -53,7 +53,8 @@ const atRest = (s: Spring, target: number) => Math.abs(s.x - target) < 0.1 && Ma
 
 const spring = (x = 0): Spring => ({ x, v: 0 });
 
-export function createTravel(draw: (frame: TravelFrame) => void, liftBy: number | (() => number) = 0): Travel {
+/** `within`: the element that holds the selection, so a `data-motion` around it is seen. */
+export function createTravel(draw: (frame: TravelFrame) => void, liftBy: number | (() => number) = 0, within?: Element | null): Travel {
   const x = spring();
   const y = spring();
   const w = spring();
@@ -121,7 +122,7 @@ export function createTravel(draw: (frame: TravelFrame) => void, liftBy: number 
     w.x = box.w;
     h.x = box.h;
     flex.x = lean.x = 0;
-    rise.x = prefersReducedMotion() ? 0 : raised;
+    rise.x = prefersReducedMotion(within) ? 0 : raised;
     paint();
   };
 
@@ -143,13 +144,13 @@ export function createTravel(draw: (frame: TravelFrame) => void, liftBy: number 
         // Not laid out (a closed panel, say): be there the next time it is measured.
         box = null;
         stop();
-      } else if (shown && (animate || halt) && !prefersReducedMotion()) run();
+      } else if (shown && (animate || halt) && !prefersReducedMotion(within)) run();
       else rest();
     },
     follow(next, at, vertical) {
       box = next;
       const middle = { x: next.x + next.w / 2, y: next.y + next.h / 2 };
-      if (prefersReducedMotion()) {
+      if (prefersReducedMotion(within)) {
         // No gliding: it steps from item to item under the pointer.
         goal = middle;
         held = true;
@@ -164,7 +165,7 @@ export function createTravel(draw: (frame: TravelFrame) => void, liftBy: number 
       const next = on ? (typeof liftBy === "function" ? liftBy() : liftBy) : 0;
       if (next === raised) return;
       raised = next;
-      if (box && !prefersReducedMotion()) run();
+      if (box && !prefersReducedMotion(within)) run();
     },
     centre: () => ({ x: x.x, y: y.x }),
     hide() {

@@ -250,7 +250,7 @@ export function useSwitchDrag(config: SwitchDragConfig): SwitchDragBinding {
         Math.max(session.startTranslate + deltaX, session.minTranslate),
         session.maxTranslate,
       );
-      const over = prefersReducedMotion() ? 0 : rubberBand(session.startTranslate + deltaX - next, OVERPULL_PX);
+      const over = prefersReducedMotion(rootElRef.current) ? 0 : rubberBand(session.startTranslate + deltaX - next, OVERPULL_PX);
       const thumb = thumbElRef.current;
       if (thumb) thumb.style.translate = `${(next + over).toFixed(2)}px -50%`;
     };

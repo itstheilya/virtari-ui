@@ -51,7 +51,7 @@ export function useAlertPresence<T extends HTMLElement>(open: boolean) {
       return;
     }
     if (node && !open) moveFocusOut(node);
-    if (!node || typeof node.animate !== "function" || prefersReducedMotion()) {
+    if (!node || typeof node.animate !== "function" || prefersReducedMotion(node)) {
       setMounted(open);
       return;
     }

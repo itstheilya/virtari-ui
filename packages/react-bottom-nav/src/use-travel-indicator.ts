@@ -37,7 +37,7 @@ export function useTravelIndicator(
       style.scale = line ? `${sx.toFixed(4)} 1` : `${sx.toFixed(4)} ${sy.toFixed(4)}`;
       style.setProperty("--bottom-nav-indicator-sx", sx.toFixed(4));
       style.setProperty("--bottom-nav-indicator-sy", line ? "1" : sy.toFixed(4));
-    }, line ? 0 : 6);
+    }, line ? 0 : 6, host);
 
     const boxOf = (item: HTMLElement): TravelBox => {
       const at = offsetIn(host, item);
