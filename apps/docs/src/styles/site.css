@@ -20,10 +20,8 @@
 }
 .site-logo { display: inline-flex; align-self: center; color: var(--vds-color-text); border-radius: 4px; }
 /* The name of the site: the Virtari mark and its lettering, one drawing in one color. */
-.brand { display: block; flex: none; block-size: 32px; inline-size: auto; overflow: visible; color: var(--vds-color-text); }
-.brand[data-size="lg"] { block-size: 48px; max-inline-size: 100%; }
-/* At header size the thin strokes need a little more ink. */
-.brand-kind { stroke: currentColor; stroke-width: .9; }
+.brand { display: block; flex: none; block-size: 36px; inline-size: auto; overflow: visible; color: var(--vds-color-text); }
+.brand[data-size="lg"] { block-size: 52px; max-inline-size: 100%; }
 .brand-mark path { transform-box: fill-box; transform-origin: 40% 100%; }
 /* The two parts of the mark fall into place once and the words follow; pointed at, the parts spring apart and together. */
 @media (prefers-reduced-motion: no-preference) {
@@ -322,8 +320,7 @@
   .docs-app { --site-header: 60px; }
   .site-header { gap: 4px; }
   .site-header .site-tools { gap: 0; }
-  .site-header .brand { block-size: 28px; }
-  .site-header .brand:lang(fa) { block-size: 24px; }
+  .site-header .brand { block-size: 32px; }
   .site-header nav { display: none; }
   .site-menu.vds-button { display: inline-flex; margin-inline-start: -8px; }
   .site-search :is(.vds-kbd, kbd, .site-search-text) { display: none; }
