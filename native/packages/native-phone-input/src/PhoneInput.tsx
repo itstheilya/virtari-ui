@@ -1,9 +1,9 @@
 import { useRef, useState, type Ref } from "react";
 import { Platform, StyleSheet, TextInput, type StyleProp, type TextInputProps, type TextStyle, type ViewStyle } from "react-native";
 import Animated from "react-native-reanimated";
-import { useDirection, useFieldControl, useTheme } from "@virtari-packages/native-core";
+import { useDirection, useFieldControl, useGlassTheme } from "@virtari-packages/native-core";
 import { useFailedCheckShake, useFieldTarget } from "@virtari-packages/native-fieldset";
-import { FieldFrame } from "@virtari-packages/native-primitives";
+import { FieldFrame, useFieldGlass } from "@virtari-packages/native-primitives";
 import { composeHandlers, mergeRefs, type TextInputRef } from "@virtari-packages/native-utils";
 import type { CountryCode } from "./countries";
 import type { PhoneInputValue } from "./phone";
@@ -37,12 +37,12 @@ export function PhoneInput({
   size = "md", invalid: ownInvalid, required: ownRequired, disabled: ownDisabled, readOnly: ownReadOnly,
   accessibilityLabel, accessibilityLabelledBy, accessibilityHint, onFocus, onBlur, onSubmitEditing, style, ref, ...props
 }: PhoneInputProps) {
-  const theme = useTheme();
   const rtl = useDirection() === "rtl";
   const { invalid, required, disabled, readOnly, accessibilityProps } = useFieldControl({
     invalid: ownInvalid, required: ownRequired, disabled: ownDisabled, readOnly: ownReadOnly,
     accessibilityLabel: accessibilityLabel ?? label, accessibilityLabelledBy: accessibilityLabelledBy as string | string[] | undefined, accessibilityHint,
   });
+  const theme = useGlassTheme(useFieldGlass(disabled));
   const phone = usePhoneInput({ value, defaultValue, defaultCountry, allowedCountries, onChange, onValidityChange, normalize: normalizeDigits });
   const [focused, setFocused] = useState(false);
   const input = useRef<TextInputRef>(null);
@@ -104,7 +104,7 @@ export function PhoneInput({
 }
 
 /* A phone number reads left to right in every language. It still starts next to the country. */
-const platformInput = (Platform.OS === "web" ? { outlineStyle: "none" } : { direction: "ltr" }) as unknown as TextStyle;
+const platformInput = (Platform.OS === "web" ? { outlineStyle: "none", position: "relative" } : { direction: "ltr" }) as unknown as TextStyle;
 const styles = StyleSheet.create({
   frame: { paddingHorizontal: 0, gap: 0, alignItems: "stretch" },
   input: { flex: 1, minWidth: 0, paddingVertical: 0, writingDirection: "ltr", fontVariant: ["tabular-nums"] },

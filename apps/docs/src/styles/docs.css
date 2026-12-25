@@ -496,3 +496,6 @@
   min-block-size: 36rem;
   min-inline-size: 0;
 }
+
+/* Five short words in a narrow drawer. */
+.docs-settings-radius .vds-tabs-trigger { --tabs-trigger-padding-inline: 2px; }

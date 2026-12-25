@@ -23,6 +23,7 @@ Use CSS entry points only if they appear in this map. Foundation CSS packages ex
 
 - `Lab` (type) from `@virtari-packages/shaders-core`; source: `packages/shaders-core/src/types.ts`.
 - `ShaderParam` (type) from `@virtari-packages/shaders-core`; source: `packages/shaders-core/src/types.ts`.
+- `ShaderInputKind` (type) from `@virtari-packages/shaders-core`; source: `packages/shaders-core/src/types.ts`.
 - `ShaderDefinition` (type) from `@virtari-packages/shaders-core`; source: `packages/shaders-core/src/types.ts`.
 - `ShaderPalette` (type) from `@virtari-packages/shaders-core`; source: `packages/shaders-core/src/types.ts`.
 - `SHADER_STRENGTH` (export) from `@virtari-packages/shaders-core`; source: `packages/shaders-core/src/settings.ts`.
@@ -41,6 +42,15 @@ Use CSS entry points only if they appear in this map. Foundation CSS packages ex
 - `VERTEX` (export) from `@virtari-packages/shaders-core`; source: `packages/shaders-core/src/index.ts`.
 - `toGlsl` (export) from `@virtari-packages/shaders-core`; source: `packages/shaders-core/src/index.ts`.
 - `toSksl` (export) from `@virtari-packages/shaders-core`; source: `packages/shaders-core/src/index.ts`.
+- `createInput` (export) from `@virtari-packages/shaders-core`; source: `packages/shaders-core/src/index.ts`.
+- `inputUniforms` (export) from `@virtari-packages/shaders-core`; source: `packages/shaders-core/src/index.ts`.
+- `moveInput` (export) from `@virtari-packages/shaders-core`; source: `packages/shaders-core/src/index.ts`.
+- `placeInput` (export) from `@virtari-packages/shaders-core`; source: `packages/shaders-core/src/index.ts`.
+- `pressInput` (export) from `@virtari-packages/shaders-core`; source: `packages/shaders-core/src/index.ts`.
+- `releaseInput` (export) from `@virtari-packages/shaders-core`; source: `packages/shaders-core/src/index.ts`.
+- `scrollInput` (export) from `@virtari-packages/shaders-core`; source: `packages/shaders-core/src/index.ts`.
+- `stepInput` (export) from `@virtari-packages/shaders-core`; source: `packages/shaders-core/src/index.ts`.
+- `ShaderInputState` (type) from `@virtari-packages/shaders-core`; source: `packages/shaders-core/src/index.ts`.
 - `grainTile` (export) from `@virtari-packages/shaders-core`; source: `packages/shaders-core/src/index.ts`.
 - `mesh` (export) from `@virtari-packages/shaders-core`; source: `packages/shaders-core/src/shaders/index.ts`.
 - `liquid` (export) from `@virtari-packages/shaders-core`; source: `packages/shaders-core/src/shaders/index.ts`.
@@ -54,6 +64,29 @@ Use CSS entry points only if they appear in this map. Foundation CSS packages ex
 - `contour` (export) from `@virtari-packages/shaders-core`; source: `packages/shaders-core/src/shaders/index.ts`.
 - `wake` (export) from `@virtari-packages/shaders-core`; source: `packages/shaders-core/src/shaders/index.ts`.
 - `halo` (export) from `@virtari-packages/shaders-core`; source: `packages/shaders-core/src/shaders/index.ts`.
+- `chrome` (export) from `@virtari-packages/shaders-core`; source: `packages/shaders-core/src/shaders/index.ts`.
+- `caustics` (export) from `@virtari-packages/shaders-core`; source: `packages/shaders-core/src/shaders/index.ts`.
+- `foam` (export) from `@virtari-packages/shaders-core`; source: `packages/shaders-core/src/shaders/index.ts`.
+- `pins` (export) from `@virtari-packages/shaders-core`; source: `packages/shaders-core/src/shaders/index.ts`.
+- `filaments` (export) from `@virtari-packages/shaders-core`; source: `packages/shaders-core/src/shaders/index.ts`.
+- `nebula` (export) from `@virtari-packages/shaders-core`; source: `packages/shaders-core/src/shaders/index.ts`.
+- `dust` (export) from `@virtari-packages/shaders-core`; source: `packages/shaders-core/src/shaders/index.ts`.
+- `ripple` (export) from `@virtari-packages/shaders-core`; source: `packages/shaders-core/src/shaders/index.ts`.
+- `trail` (export) from `@virtari-packages/shaders-core`; source: `packages/shaders-core/src/shaders/index.ts`.
+- `cloth` (export) from `@virtari-packages/shaders-core`; source: `packages/shaders-core/src/shaders/index.ts`.
+- `stir` (export) from `@virtari-packages/shaders-core`; source: `packages/shaders-core/src/shaders/index.ts`.
+- `filings` (export) from `@virtari-packages/shaders-core`; source: `packages/shaders-core/src/shaders/index.ts`.
+- `relief` (export) from `@virtari-packages/shaders-core`; source: `packages/shaders-core/src/shaders/index.ts`.
+- `portal` (export) from `@virtari-packages/shaders-core`; source: `packages/shaders-core/src/shaders/index.ts`.
+- `strata` (export) from `@virtari-packages/shaders-core`; source: `packages/shaders-core/src/shaders/index.ts`.
+- `current` (export) from `@virtari-packages/shaders-core`; source: `packages/shaders-core/src/shaders/index.ts`.
+- `melt` (export) from `@virtari-packages/shaders-core`; source: `packages/shaders-core/src/shaders/index.ts`.
+- `pull` (export) from `@virtari-packages/shaders-core`; source: `packages/shaders-core/src/shaders/index.ts`.
+- `swipe` (export) from `@virtari-packages/shaders-core`; source: `packages/shaders-core/src/shaders/index.ts`.
+- `level` (export) from `@virtari-packages/shaders-core`; source: `packages/shaders-core/src/shaders/index.ts`.
+- `edge` (export) from `@virtari-packages/shaders-core`; source: `packages/shaders-core/src/shaders/index.ts`.
+- `reveal` (export) from `@virtari-packages/shaders-core`; source: `packages/shaders-core/src/shaders/index.ts`.
+- `voice` (export) from `@virtari-packages/shaders-core`; source: `packages/shaders-core/src/shaders/index.ts`.
 
 ## Source type declarations
 
@@ -79,6 +112,80 @@ Source: `packages/shaders-core/src/grain.ts`
 
 ```tsx
 export function grainTile(size = 128): Uint8ClampedArray;
+```
+
+Source: `packages/shaders-core/src/input.ts`
+
+```tsx
+export interface ShaderInputState {
+  /** Where the finger is, 0 to 1 in the box, and whether it is there. */
+  aim: Three;
+  /** The same, eased. This is `u_pointer`. */
+  place: Three;
+  /** Eased speed of the finger in boxes per second, -1 to 1 on each axis. */
+  velocity: [number, number];
+  /** 0 to 1 while pressed. A spring, so it passes 1 for a moment and swings after release. */
+  hold: number;
+  holdSpeed: number;
+  pressed: boolean;
+  /** Six points on a chain behind the finger, nearest first, each with its strength. */
+  trail: Three[];
+  /** The last four presses: place, then seconds since. A negative age is an empty place. */
+  taps: Three[];
+  nextTap: number;
+  /** How far the box has passed through the screen, 0 to 1, and the eased scroll speed, -1 to 1. */
+  scroll: [number, number];
+  scrollAim: number;
+  scrolled: number;
+}
+```
+
+Source: `packages/shaders-core/src/input.ts`
+
+```tsx
+export function createInput(): ShaderInputState;
+```
+
+Source: `packages/shaders-core/src/input.ts`
+
+```tsx
+export function moveInput(state: ShaderInputState, x: number, y: number): void;
+```
+
+Source: `packages/shaders-core/src/input.ts`
+
+```tsx
+export function pressInput(state: ShaderInputState, x: number, y: number): void;
+```
+
+Source: `packages/shaders-core/src/input.ts`
+
+```tsx
+export function releaseInput(state: ShaderInputState, gone: boolean): void;
+```
+
+Source: `packages/shaders-core/src/input.ts`
+
+```tsx
+export function scrollInput(state: ShaderInputState, place: number, moved: number): void;
+```
+
+Source: `packages/shaders-core/src/input.ts`
+
+```tsx
+export function placeInput(state: ShaderInputState, place: number): void;
+```
+
+Source: `packages/shaders-core/src/input.ts`
+
+```tsx
+export function stepInput(state: ShaderInputState, seconds: number): boolean;
+```
+
+Source: `packages/shaders-core/src/input.ts`
+
+```tsx
+export function inputUniforms(state: ShaderInputState, kinds: readonly ShaderInputKind[] = []): Record<string, number | number[]>;
 ```
 
 Source: `packages/shaders-core/src/palettes.ts`
@@ -148,6 +255,12 @@ export interface ShaderParam {
 Source: `packages/shaders-core/src/types.ts`
 
 ```tsx
+export type ShaderInputKind = "pointer" | "trail" | "taps" | "scroll";
+```
+
+Source: `packages/shaders-core/src/types.ts`
+
+```tsx
 export interface ShaderDefinition<Params extends string = string> {
   name: string;
   /**
@@ -169,8 +282,8 @@ export interface ShaderDefinition<Params extends string = string> {
   still: number;
   /** Default film grain, 0 to 1. */
   grain?: number;
-  /** True when the source reads `u_pointer`. */
-  pointer?: boolean;
+  /** What it reacts to. Only these uniforms exist in the source. */
+  input?: readonly ShaderInputKind[];
 }
 ```
 
@@ -191,20 +304,44 @@ export interface ShaderPalette {
 - `packages/shaders-core/src/glsl.ts`
 - `packages/shaders-core/src/grain.ts`
 - `packages/shaders-core/src/index.ts`
+- `packages/shaders-core/src/input.ts`
 - `packages/shaders-core/src/palettes.ts`
 - `packages/shaders-core/src/settings.ts`
 - `packages/shaders-core/src/shaders/aurora.ts`
+- `packages/shaders-core/src/shaders/caustics.ts`
+- `packages/shaders-core/src/shaders/chrome.ts`
+- `packages/shaders-core/src/shaders/cloth.ts`
 - `packages/shaders-core/src/shaders/contour.ts`
+- `packages/shaders-core/src/shaders/current.ts`
 - `packages/shaders-core/src/shaders/dots.ts`
+- `packages/shaders-core/src/shaders/dust.ts`
+- `packages/shaders-core/src/shaders/edge.ts`
+- `packages/shaders-core/src/shaders/filaments.ts`
+- `packages/shaders-core/src/shaders/filings.ts`
 - `packages/shaders-core/src/shaders/film.ts`
 - `packages/shaders-core/src/shaders/fluted.ts`
+- `packages/shaders-core/src/shaders/foam.ts`
 - `packages/shaders-core/src/shaders/gel.ts`
 - `packages/shaders-core/src/shaders/halo.ts`
 - `packages/shaders-core/src/shaders/index.ts`
+- `packages/shaders-core/src/shaders/level.ts`
 - `packages/shaders-core/src/shaders/liquid.ts`
+- `packages/shaders-core/src/shaders/melt.ts`
 - `packages/shaders-core/src/shaders/mesh.ts`
+- `packages/shaders-core/src/shaders/nebula.ts`
+- `packages/shaders-core/src/shaders/pins.ts`
+- `packages/shaders-core/src/shaders/portal.ts`
+- `packages/shaders-core/src/shaders/pull.ts`
+- `packages/shaders-core/src/shaders/relief.ts`
+- `packages/shaders-core/src/shaders/reveal.ts`
+- `packages/shaders-core/src/shaders/ripple.ts`
 - `packages/shaders-core/src/shaders/silk.ts`
 - `packages/shaders-core/src/shaders/smoke.ts`
+- `packages/shaders-core/src/shaders/stir.ts`
+- `packages/shaders-core/src/shaders/strata.ts`
+- `packages/shaders-core/src/shaders/swipe.ts`
+- `packages/shaders-core/src/shaders/trail.ts`
+- `packages/shaders-core/src/shaders/voice.ts`
 - `packages/shaders-core/src/shaders/wake.ts`
 - `packages/shaders-core/src/types.ts`
 - `packages/shaders-core/package.json`

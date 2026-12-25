@@ -61,7 +61,7 @@ export function legible(face: Pick<GlassFace, 'dark' | 'lift' | 'gain' | 'curve'
 Source: `packages/surface-liquid-glass/src/adapt.ts`
 
 ```tsx
-export function legibleCover(levels: GlassLevels, dark: boolean);
+export function legibleCover(levels: GlassLevels, dark: boolean, tint?: readonly [number, number, number]);
 ```
 
 Source: `packages/surface-liquid-glass/src/effect.ts`
@@ -505,6 +505,18 @@ Source: `packages/surface-liquid-glass/src/engine.ts`
 
 ```tsx
 export function surfaceColorOf(el: Element | null): string;
+```
+
+Source: `packages/surface-liquid-glass/src/engine.ts`
+
+```tsx
+export function onGlassEngineLost(listener: (again: boolean) => void);
+```
+
+Source: `packages/surface-liquid-glass/src/engine.ts`
+
+```tsx
+export function reviveGlassEngine();
 ```
 
 Source: `packages/surface-liquid-glass/src/engine.ts`

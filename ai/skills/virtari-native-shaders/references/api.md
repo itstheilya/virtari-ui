@@ -15,6 +15,11 @@ React Native packages ship no stylesheet. Styles are objects built from the them
 
 - `Shader` (export) from `@virtari-packages/native-shaders`; source: `native/packages/native-shaders/src/index.ts`.
 - `ShaderProps` (type) from `@virtari-packages/native-shaders`; source: `native/packages/native-shaders/src/index.ts`.
+- `useShaderTouch` (export) from `@virtari-packages/native-shaders`; source: `native/packages/native-shaders/src/index.ts`.
+- `ShaderTouch` (type) from `@virtari-packages/native-shaders`; source: `native/packages/native-shaders/src/index.ts`.
+- `ShaderTouchEvent` (type) from `@virtari-packages/native-shaders`; source: `native/packages/native-shaders/src/index.ts`.
+- `ShaderTouchFeed` (type) from `@virtari-packages/native-shaders`; source: `native/packages/native-shaders/src/index.ts`.
+- `ShaderTouchHandlers` (type) from `@virtari-packages/native-shaders`; source: `native/packages/native-shaders/src/index.ts`.
 - `canvasPlan` (export) from `@virtari-packages/native-shaders`; source: `native/packages/native-shaders/src/index.ts`.
 - `CanvasPlan` (type) from `@virtari-packages/native-shaders`; source: `native/packages/native-shaders/src/index.ts`.
 - `ShaderPaletteInput` (type) from `@virtari-packages/native-shaders`; source: `native/packages/native-shaders/src/index.ts`.
@@ -82,17 +87,33 @@ export interface ShaderProps<P extends string = string> extends Omit<ViewProps, 
   seed?: number;
   /** Fine film grain, 0 to 1. Each shader has its own default. */
   grain?: number;
-  /** The numbers of this shader. Pass a worklet to change them on every frame without a render. */
+  /**
+   * The numbers of this shader. Pass a worklet to drive them from shared values without a render:
+   * it runs again whenever one of them changes, also in a still image.
+   */
   params?: ShaderParams<P> | (() => ShaderParams<P>);
   /** Melts an edge into the surface behind. */
   fade?: Fade;
-  /** Follow the finger or pointer, in shaders that support it. Needs content inside: a `fill` shader takes no touches. */
+  /**
+   * React to the finger, the pointer and scrolling, in shaders that list them in `input`.
+   * On by default for those. Reduced motion turns it off.
+   */
   interactive?: boolean;
+  /**
+   * Where the touches come from, made with `useShaderTouch`. Needed with `fill`, which takes no touches itself:
+   * put `touch.handlers` on the parent, or feed it from a gesture. Without it a wrapping shader reads its own touches.
+   */
+  touch?: ShaderTouch;
+  /**
+   * The vertical offset of the scroll view around it, for shaders that read the scroll.
+   * Without it the shader measures its own place, which can lag while a list is dragged.
+   */
+  scroll?: SharedValue<number>;
   /** Lie behind the other children of a parent, such as a Card, instead of wrapping content. Put it first. */
   fill?: boolean;
   /** Holds the animation at this second. For pictures and tests. */
   time?: number;
-  /** Stops the movement. Set it while the shader is scrolled out of view or covered, which it cannot find out itself. */
+  /** Stops it. It stops by itself outside the window; set this while it is covered, such as on a screen under another one. */
   paused?: boolean;
   /** The theme color of the surface behind, when that is neither the canvas nor, with `fill`, a panel. */
   ground?: string;
@@ -106,8 +127,62 @@ Source: `native/packages/native-shaders/src/Shader.tsx`
 ```tsx
 export function Shader<P extends string = string>({
   shader, palette = "brand", strength = "soft", motion = "auto", speed = 1, scale = 1, angle = 0, seed = 0, grain, params, fade = "none",
-  interactive = false, fill = false, time, paused = false, ground, style, children, ref, ...rest
+  interactive = true, touch, scroll, fill = false, time, paused = false, ground, style, children, ref, ...rest
 }: ShaderProps<P>);
+```
+
+Source: `native/packages/native-shaders/src/touch.ts`
+
+```tsx
+export type ShaderTouchEvent = [kind: 0 | 1 | 2 | 3, x: number, y: number];
+```
+
+Source: `native/packages/native-shaders/src/touch.ts`
+
+```tsx
+export interface ShaderTouchFeed { count: number; list: ShaderTouchEvent[] }
+```
+
+Source: `native/packages/native-shaders/src/touch.ts`
+
+```tsx
+export interface ShaderTouchHandlers {
+  onTouchStart?: (event: GestureResponderEvent) => void;
+  onTouchMove?: (event: GestureResponderEvent) => void;
+  onTouchEnd?: (event: GestureResponderEvent) => void;
+  onTouchCancel?: (event: GestureResponderEvent) => void;
+  onPointerDown: (event: PointerEvent) => void;
+  onPointerMove: (event: PointerEvent) => void;
+  onPointerUp: (event: PointerEvent) => void;
+  onPointerCancel?: (event: PointerEvent) => void;
+  onPointerLeave: (event: PointerEvent) => void;
+}
+```
+
+Source: `native/packages/native-shaders/src/touch.ts`
+
+```tsx
+export interface ShaderTouch {
+  /**
+   * Spread these on the view whose touches the shader follows, usually the parent of a `fill` shader.
+   * They only listen as the touch passes, so presses and scrolling inside work as before.
+   */
+  handlers: ShaderTouchHandlers;
+  /** For a gesture of the app. A finger went down at this place in the window, such as `absoluteX` and `absoluteY`. Runs on either thread. */
+  press: (x: number, y: number) => void;
+  /** The finger or pointer is at this place in the window. */
+  move: (x: number, y: number) => void;
+  /** The finger lifted, or the gesture was taken over. Pass false for a mouse that is still over the box. */
+  release: (gone?: boolean) => void;
+  /** What the shader reads. */
+  feed: SharedValue<ShaderTouchFeed>;
+}
+```
+
+Source: `native/packages/native-shaders/src/touch.ts`
+
+```tsx
+export function useShaderTouch(): ShaderTouch;
 ```
 
 ## Source files
@@ -115,4 +190,5 @@ export function Shader<P extends string = string>({
 - `native/packages/native-shaders/src/index.ts`
 - `native/packages/native-shaders/src/Shader.tokens.ts`
 - `native/packages/native-shaders/src/Shader.tsx`
+- `native/packages/native-shaders/src/touch.ts`
 - `native/packages/native-shaders/package.json`

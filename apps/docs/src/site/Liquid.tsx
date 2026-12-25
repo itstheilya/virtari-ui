@@ -14,7 +14,7 @@ const SHORT: Partial<Record<SurfaceStyle, [en: string, fa: string]>> = { "liquid
 const NUDGE_WAIT = 2000;
 const order = (mode: SurfaceStyle) => SURFACES.findIndex(surface => surface.id === mode);
 
-type Drag = { id: number; side: number; x: number; y: number; last: number; height: number; held: boolean; moved: boolean; trail: [time: number, x: number][] };
+type Drag = { id: number; side: number; flying: boolean; x: number; last: number; height: number; held: boolean; moved: boolean; trail: [time: number, x: number][] };
 
 type LiquidProps = {
   mode: SurfaceStyle;
@@ -50,8 +50,8 @@ export function Liquid({ mode, onMode, dark, persian, state, wake }: LiquidProps
 
   useLayoutEffect(() => {
     const made = new Engine(
-      { root: root.current!, panels: panels.current as HTMLElement[], faces: faces.current as HTMLElement[], grips: grips.current, pills: pills.current as SVGPathElement[], ring: ring.current!, well: root.current!.querySelector<HTMLElement>(":scope > .backdrop") },
-      { onCompact: setCompact, onBusy: () => setBusy(true), onRest: () => { setBusy(false); setExtra([]); } },
+      { root: root.current!, panels: panels.current as HTMLElement[], faces: faces.current as HTMLElement[], apps: apps.current, grips: grips.current, pills: pills.current as SVGPathElement[], ring: ring.current!, well: root.current!.querySelector<HTMLElement>(":scope > .backdrop") },
+      { onCompact: setCompact, onNeed: need, onBusy: () => setBusy(true), onRest: () => { setBusy(false); setExtra(now => (now.length ? [] : now)); } },
       index,
     );
     engine.current = made;
@@ -62,12 +62,17 @@ export function Liquid({ mode, onMode, dark, persian, state, wake }: LiquidProps
     calm.addEventListener("change", still);
     made.measure();
     const size = new ResizeObserver(() => made.measure());
+    /* The radius setting changes the shape and not the size. */
+    const shape = new MutationObserver(() => made.measure());
+    shape.observe(document.documentElement, { attributes: true, attributeFilter: ["data-radius"] });
     size.observe(root.current!);
-    return () => { size.disconnect(); calm.removeEventListener("change", still); made.destroy(); engine.current = null; };
+    return () => { size.disconnect(); shape.disconnect(); calm.removeEventListener("change", still); made.destroy(); engine.current = null; };
   }, []);
 
   /* The faces change element between the two layouts, and the app's direction can change its height. */
   useLayoutEffect(() => { engine.current?.measure(); }, [compact, persian]);
+  /* An app that has just been mounted is put where the others stand before it is painted. */
+  useLayoutEffect(() => { engine.current?.sync(); }, [extra]);
 
   /* Shows once that the seam moves: a short pull and release, two seconds after the window is in view.
      A press or a key anywhere cancels it for good; scrolling does not, since that is how the window comes into view,
@@ -89,16 +94,9 @@ export function Liquid({ mode, onMode, dark, persian, state, wake }: LiquidProps
     return stop;
   }, []);
 
-  /* Bends the picture at the glass edges. Fine pointers only: the library skips phones to save battery.
-     Not while the row moves: the lenses would be recomputed every frame. */
-  useEffect(() => {
-    if (mode !== "liquid-glass" || busy) return;
-    let stop: (() => void) | undefined;
-    let left = false;
-    void import("./refraction").then(({ enableLiquidGlass }) => { if (!left && apps.current[index]) stop = enableLiquidGlass(apps.current[index]!); });
-    return () => { left = true; stop?.(); };
-  }, [mode, busy, index]);
-
+  function need(panel: number) {
+    if (panel >= 0 && panel < SURFACES.length) setExtra(now => (now.includes(panel) ? now : [...now, panel]));
+  }
   function choose(next: number, height = 0.5) {
     if (next === index || next < 0 || next >= SURFACES.length) return;
     setExtra(now => [...now, index]);
@@ -119,32 +117,23 @@ export function Liquid({ mode, onMode, dark, persian, state, wake }: LiquidProps
     faces.current[next]?.parentElement?.focus();
   }
 
-  /* Pulling a seam. A touch first has to show that it goes sideways; a vertical one is left to the page. */
+  /* Pulling a seam. It is taken at the first touch, so there is no stretch of travel in which nothing answers.
+     A touch that turns out to scroll the page is cancelled by the browser, and the seam goes back. */
   function down(side: number, event: PointerEvent<HTMLDivElement>) {
     if (event.pointerType === "mouse" && event.button !== 0) return;
-    const neighbour = index + (side === 0 ? -1 : 1);
-    drag.current = { id: event.pointerId, side, x: event.clientX, y: event.clientY, last: event.clientX, height: heightOf(event.clientY), held: false, moved: false, trail: [] };
-    setExtra(now => (now.includes(neighbour) ? now : [...now, neighbour]));
-    if (event.pointerType !== "touch") { event.preventDefault(); take(event); }
-  }
-  function take(event: PointerEvent<HTMLDivElement>) {
-    const now = drag.current!;
-    now.held = engine.current?.hold(now.side, now.height) ?? false;
-    now.last = event.clientX;
-    now.trail.push([event.timeStamp, event.clientX]);
+    const liquid = engine.current;
+    if (!liquid) return;
+    const now: Drag = { id: event.pointerId, side, flying: liquid.moving, x: event.clientX, last: event.clientX, height: heightOf(event.clientY), held: false, moved: false, trail: [[event.timeStamp, event.clientX]] };
+    drag.current = now;
+    if (event.pointerType !== "touch") event.preventDefault();
+    now.held = liquid.hold(side, now.height, event.pointerType === "touch");
     /* Capture can be refused (the pointer may be gone already); the pull then ends when it leaves the strip. */
     if (now.held) try { event.currentTarget.setPointerCapture(event.pointerId); } catch { /* keep going without capture */ }
   }
   function move(event: PointerEvent<HTMLDivElement>) {
     const now = drag.current;
-    if (!now || now.id !== event.pointerId) return;
-    const dx = event.clientX - now.x, dy = event.clientY - now.y;
-    if (!now.held) {
-      if (Math.abs(dx) > 5 && Math.abs(dx) > Math.abs(dy)) take(event);
-      else if (Math.abs(dy) > 10) { drag.current = null; if (!engine.current?.moving) setExtra([]); }
-      return;
-    }
-    if (Math.abs(dx) > 3) now.moved = true;
+    if (!now || now.id !== event.pointerId || !now.held) return;
+    if (Math.abs(event.clientX - now.x) > 3) now.moved = true;
     engine.current?.pull((event.clientX - now.last) * turn());
     now.last = event.clientX;
     now.trail.push([event.timeStamp, event.clientX]);
@@ -156,18 +145,20 @@ export function Liquid({ mode, onMode, dark, persian, state, wake }: LiquidProps
     drag.current = null;
     const liquid = engine.current!;
     if (now.held && now.moved && !cancelled) {
-      const first = now.trail.find(([time]) => event.timeStamp - time < 90) ?? now.trail[0];
-      const lapse = first ? (event.timeStamp - first[0]) / 1000 : 0;
-      const speed = first && lapse > 0.008 ? ((event.clientX - first[1]) / lapse) * turn() : 0;
+      /* The speed of the last moves, not diluted by the wait for the release; a hand that stopped first has none. */
+      const end = now.trail[now.trail.length - 1], first = now.trail.find(([time]) => end[0] - time < 80) ?? end;
+      const lapse = (end[0] - first[0]) / 1000;
+      const speed = lapse > 0.004 && event.timeStamp - end[0] < 60 ? ((end[1] - first[1]) / lapse) * turn() : 0;
       const opened = liquid.drop(speed);
       if (opened !== null) { setExtra(list => [...list, index]); onMode(SURFACES[opened].id); }
       return;
     }
     if (now.held) liquid.drop(0, true);
-    /* A tap: on a phone the sliver is the neighbour, so it opens; on a desktop the seam only trembles. */
-    if (!cancelled && compact) choose(index + (now.side === 0 ? -1 : 1), now.height);
-    else if (!cancelled) liquid.pluck(now.side, now.height);
-    if (!liquid.moving) setExtra([]);
+    /* A tap: on a phone the sliver is the neighbour, so it opens; on a desktop the seam only trembles.
+       A seam caught on its way and let go again just goes on. */
+    if (cancelled || now.flying) { /* nothing more */ }
+    else if (compact) choose(index + (now.side === 0 ? -1 : 1), now.height);
+    else liquid.pluck(now.side, now.height);
   }
 
   return (
@@ -197,7 +188,7 @@ export function Liquid({ mode, onMode, dark, persian, state, wake }: LiquidProps
                 : <button type="button" className="liquid-face" role="tab" id={`${id}-tab-${i}`} aria-selected={open} aria-controls={open ? `${id}-app` : undefined}
                     tabIndex={open ? 0 : -1} onKeyDown={keys} onFocus={event => engine.current?.ring(event.currentTarget.matches(":focus-visible"))} onBlur={() => engine.current?.ring(false)} onClick={event => choose(i, heightOf(event.clientY || root.current!.getBoundingClientRect().top + root.current!.clientHeight / 2))}>{face}</button>}
               {(open || extra.includes(i)) && (
-                <div ref={node => { apps.current[i] = node; }} className="liquid-app" id={open ? `${id}-app` : undefined} inert={!open}
+                <div ref={node => { apps.current[i] = node; }} className="liquid-app" data-vds-liquid={busy ? "off" : undefined} id={open ? `${id}-app` : undefined} inert={!open}
                   role={open ? (compact ? "group" : "tabpanel") : undefined} aria-label={open && compact ? pick(surface.name) : undefined} aria-labelledby={open && !compact ? `${id}-tab-${i}` : undefined}
                   dir={persian ? "rtl" : "ltr"} lang={persian ? "fa" : "en"}>
                   {glass && <Backdrop name="glass" />}
@@ -209,8 +200,7 @@ export function Liquid({ mode, onMode, dark, persian, state, wake }: LiquidProps
         })}
         <svg className="liquid-ink" aria-hidden="true">
           <path ref={ring} className="liquid-ring" />
-          <path ref={node => { pills.current[0] = node; }} className="liquid-pill" />
-          <path ref={node => { pills.current[1] = node; }} className="liquid-pill" />
+          {SURFACES.slice(1).map((surface, seam) => <path key={surface.id} ref={node => { pills.current[seam] = node; }} className="liquid-pill" />)}
         </svg>
         {[0, 1].map(side => (
           <div key={side} ref={node => { grips.current[side] = node; }} className="liquid-grip" aria-hidden="true"

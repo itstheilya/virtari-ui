@@ -9,6 +9,8 @@ import { Shader, fluted, mesh, silk, type ShaderDefinition } from "@virtari-pack
 const RANGES = ["Day", "Week", "Month", "Year"];
 const SCENES = { grid: null, mesh, silk, fluted } satisfies Record<string, ShaderDefinition | null>;
 type Scene = keyof typeof SCENES;
+/* Four wide tabs do not fit a phone without breaking a label, so there they keep their own width. */
+const WIDE = matchMedia("(min-width: 600px)").matches;
 const NAV = [["Home", IconHome], ["Search", IconSearch], ["Alerts", IconBell], ["Profile", IconUser]] as const;
 
 /** The first thing on the page: glass tabs to hold and drag, over a background of your choice. */
@@ -22,10 +24,10 @@ export function Hero() {
       <div className="lab-hero__scene" data-scene={scene} aria-hidden="true">
         {shader && <Shader key={scene} shader={shader} strength="vivid" motion="still" style={{ position: "absolute", inset: 0 }} />}
       </div>
-      <SegmentedControl className="lab-hero__tabs" size="lg" value={range} onValueChange={setRange} aria-label="Range">
+      <SegmentedControl className="lab-hero__tabs" size="lg" fullWidth={WIDE} value={range} onValueChange={setRange} aria-label="Range">
         {RANGES.map((name) => <SegmentedControlItem key={name} value={name}>{name}</SegmentedControlItem>)}
       </SegmentedControl>
-      <p className="lab-hero__hint">Hold a tab and drag it along</p>
+      <h1 className="lab-hero__hint">Hold a tab and drag it along</h1>
       <div className="lab-hero__row">
         <Button size="xl" variant="outline" color="contrast"><IconPlayerPlay size={20} aria-hidden /> Play</Button>
         <Button size="xl">Get started</Button>
@@ -40,7 +42,7 @@ export function Hero() {
           <BottomNavItem key={name} href={`#${name}`} icon={<Icon size={22} />} label={name} active={place === name} onClick={(e) => { e.preventDefault(); setPlace(name); }} />
         ))}
       </BottomNav>
-      <SegmentedControl className="lab-hero__scenes" size="sm" value={scene} onValueChange={(next) => setScene(next as Scene)} aria-label="Background">
+      <SegmentedControl className="lab-hero__scenes" value={scene} onValueChange={(next) => setScene(next as Scene)} aria-label="Background">
         {Object.keys(SCENES).map((name) => <SegmentedControlItem key={name} value={name}>{name[0]!.toUpperCase() + name.slice(1)}</SegmentedControlItem>)}
       </SegmentedControl>
     </section>

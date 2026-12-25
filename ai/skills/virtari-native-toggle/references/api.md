@@ -38,10 +38,16 @@ Source: `native/packages/native-toggle/src/Toggle.tokens.ts`
 export function togglePaint({ color }: Theme, variant: ToggleVariant, on: boolean, pressed: boolean);
 ```
 
+Source: `native/packages/native-toggle/src/Toggle.tokens.ts`
+
+```tsx
+export function toggleGlass({ color }: Theme);
+```
+
 Source: `native/packages/native-toggle/src/Toggle.tsx`
 
 ```tsx
-export interface ToggleProps extends Omit<PressableProps, "children" | "scale" | "light" | "radius" | "ring"> {
+export interface ToggleProps extends Omit<PressableProps, "children" | "scale" | "light" | "radius" | "ring" | "swell" | "pull" | "pulse" | "body" | "under"> {
   /** Whether it is on. */
   pressed?: boolean;
   defaultPressed?: boolean;

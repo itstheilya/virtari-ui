@@ -8,6 +8,8 @@ export type ShaderStrength = keyof typeof SHADER_STRENGTH;
 export const SHADER_LIMITS = {
   /** Frames per second. Slow movement looks the same at 30 as at 60. */
   fps: 30,
+  /** While it follows a finger or a scroll. At 30 a drag would look late. */
+  liveFps: 60,
   /** Pixels per CSS pixel for `detail` shaders. */
   density: 2,
   /** Most pixels one shader fills per frame. Beyond it the density drops. */

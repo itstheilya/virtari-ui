@@ -1,0 +1,24 @@
+{
+  "id": "native-travel",
+  "category": "foundation",
+  "description": "The selection that travels: a spring-driven indicator a finger can drag between items, and the drop of clear glass it becomes.",
+  "guidance": [
+    "Use it for a component with a selection that moves between items. Tabs, SegmentedRadio, BottomNav, Pagination, Switch and Slider already stand on it.",
+    "useTravel moves a selection indicator on a spring and lets a finger drag it between items. It returns lift (a shared value: 0 at rest, toward 1 while the selection is held, dragged or on its way after a press, 0 again when it lands, always 0 with reduced motion and where the selection takes no lens, so no spring runs for it in other modes), hot (the item whose label reads as selected while the selection is over it, as React state) and raised.",
+    "In a mode with a lens (liquidGlass), put <TravelDrop travel={travel} radius={restingRadius} /> as the last child of the track: the selection lifts into a drop of clear glass above the labels, 12 % wider and 35 % taller (DROP_BAR: 16 points), while indicatorStyle fades the flat shape out. It renders nothing in other modes and with reduced motion. Pass lens: false to useTravel for a line.",
+    "With a lens, a finger that rests 100 ms on another item draws the selection over to it, and can drag on from there. In a row that scrolls (scrolls: true) a finger that moves first is left to the scroll view.",
+    "GlassDrop is the same drop for a knob of fixed size, driven by the control's own 0 to 1 value. Ask useGlassLens() first, and fade the knob out as the value rises.",
+    "On a track drawn with ControlGlass, glassPill(theme) is the resting selection: 7.5 % black on light, 34 % on dark, no shadow."
+  ],
+  "pitfalls": [
+    "Never put an opacity on a lens or on a view around it: the system glass of iOS 26 is not drawn under an opacity below 1. The lens shows nothing at rest by itself.",
+    "A lifted drop reaches past its track. A parent that clips, such as a ScrollView, must be made larger by dropRoom(height) and pulled back by the same margins, as TabsList does.",
+    "A selection chosen by a key or from outside slides flat. Only a press or a drag lifts it."
+  ],
+  "related": [
+    "native-primitives",
+    "native-core",
+    "native-tabs",
+    "native-surface-liquid-glass"
+  ]
+}

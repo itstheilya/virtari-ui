@@ -6,9 +6,9 @@ import {
 import { GestureDetector, usePanGesture } from "react-native-gesture-handler";
 import Animated, { useAnimatedStyle, useSharedValue } from "react-native-reanimated";
 import { scheduleOnRN } from "react-native-worklets";
-import { useDirection, useFieldControl, useReducedMotion, useTheme } from "@virtari-packages/native-core";
+import { useDirection, useFieldControl, useReducedMotion, useGlassTheme } from "@virtari-packages/native-core";
 import { useFailedCheckShake, useFieldTarget } from "@virtari-packages/native-fieldset";
-import { FieldFrame } from "@virtari-packages/native-primitives";
+import { FieldFrame, useFieldGlass } from "@virtari-packages/native-primitives";
 import { composeHandlers, mergeRefs, rubberBand, springTo, type TextInputRef } from "@virtari-packages/native-utils";
 import { DigitRoll, type Roll } from "./DigitRoll";
 import { localize, numberSymbols, parseDraft, toDraft } from "./number";
@@ -51,12 +51,12 @@ export function NumberInput(allProps: NumberInputProps) {
     invalid: ownInvalid, required: ownRequired, disabled: ownDisabled, readOnly: ownReadOnly,
     accessibilityLabel, accessibilityLabelledBy, accessibilityHint, keyboardType, onFocus, onBlur, onKeyPress, onSubmitEditing, onAccessibilityAction, style, ref, ...props
   } = allProps;
-  const theme = useTheme();
   const rtl = useDirection() === "rtl";
   const reduced = useReducedMotion();
   const { invalid, required, disabled, readOnly, accessibilityProps } = useFieldControl({
     invalid: ownInvalid, required: ownRequired, disabled: ownDisabled, readOnly: ownReadOnly, accessibilityLabel, accessibilityLabelledBy: accessibilityLabelledBy as string | string[] | undefined, accessibilityHint,
   });
+  const theme = useGlassTheme(useFieldGlass(disabled));
   const symbols = useMemo(() => numberSymbols(locale), [locale]);
   const controlled = "value" in allProps;
   const [draft, setDraft] = useState(() => String(value ?? defaultValue ?? ""));

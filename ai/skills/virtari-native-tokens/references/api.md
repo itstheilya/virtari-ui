@@ -43,6 +43,9 @@ React Native packages ship no stylesheet. Styles are objects built from the them
 - `FieldMaterial` (type) from `@virtari-packages/native-tokens`; source: `native/packages/native-tokens/src/index.ts`.
 - `GlassLayer` (type) from `@virtari-packages/native-tokens`; source: `native/packages/native-tokens/src/index.ts`.
 - `GlassLayerProps` (type) from `@virtari-packages/native-tokens`; source: `native/packages/native-tokens/src/index.ts`.
+- `GlassLens` (type) from `@virtari-packages/native-tokens`; source: `native/packages/native-tokens/src/index.ts`.
+- `GlassLensProps` (type) from `@virtari-packages/native-tokens`; source: `native/packages/native-tokens/src/index.ts`.
+- `GlassPiece` (type) from `@virtari-packages/native-tokens`; source: `native/packages/native-tokens/src/index.ts`.
 - `Material` (type) from `@virtari-packages/native-tokens`; source: `native/packages/native-tokens/src/index.ts`.
 - `MaterialKind` (type) from `@virtari-packages/native-tokens`; source: `native/packages/native-tokens/src/index.ts`.
 - `Neutral` (type) from `@virtari-packages/native-tokens`; source: `native/packages/native-tokens/src/index.ts`.
@@ -309,12 +312,22 @@ export interface SurfaceTable {
 Source: `native/packages/native-tokens/src/surfaces.ts`
 
 ```tsx
+export type GlassPiece = "control" | "card" | "pane" | "notice" | "sheet";
+```
+
+Source: `native/packages/native-tokens/src/surfaces.ts`
+
+```tsx
 export interface GlassLayerProps {
   kind: Exclude<MaterialKind, "solid">;
+  /** Default `card`. A mode with one look for all of them ignores it. */
+  piece?: GlassPiece;
   dark: boolean;
   radius: number;
   /** Translucent fill that keeps text readable over any content. The layer must draw it. */
   tint: string;
+  /** Translucent color of a state (selected, soft) laid into the glass. */
+  dye?: string;
   interactive?: boolean;
   style: StyleProp<ViewStyle>;
 }
@@ -329,6 +342,25 @@ export type GlassLayer = ComponentType<GlassLayerProps>;
 Source: `native/packages/native-tokens/src/surfaces.ts`
 
 ```tsx
+export interface GlassLensProps {
+  /** 0 is at rest, 1 is lifted. A Reanimated shared value; it may overshoot a little either way. */
+  lift: { value: number };
+  dark: boolean;
+  radius: number;
+  /** Fills the shape it is given, which moves and stretches. */
+  style: StyleProp<ViewStyle>;
+}
+```
+
+Source: `native/packages/native-tokens/src/surfaces.ts`
+
+```tsx
+export type GlassLens = ComponentType<GlassLensProps>;
+```
+
+Source: `native/packages/native-tokens/src/surfaces.ts`
+
+```tsx
 export interface SurfaceMode {
   /** What `theme.surfaceStyle` reports. */
   readonly name: SurfaceStyle;
@@ -336,6 +368,12 @@ export interface SurfaceMode {
   table(scheme: ColorScheme, neutral: Neutral, plain: boolean): SurfaceTable;
   /** What draws the blur of a glass mode. `Surface` paints the opaque stand-in where there is none. */
   readonly material?: GlassLayer;
+  /** Controls, fields and tracks are drawn with `material` too, not only surfaces. */
+  readonly glassControls?: boolean;
+  /** What a travelling selection or a held knob turns into. */
+  readonly lens?: GlassLens;
+  /** Corners the mode asks for, by role. A `radius` given to the provider wins over all of them. */
+  readonly radius?: Partial<Readonly<Record<RadiusName, number>>>;
 }
 ```
 

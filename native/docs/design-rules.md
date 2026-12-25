@@ -204,7 +204,9 @@ Use `Text` and `Heading`. The steps are strings:
 - `size` on `Heading` changes the look and keeps the announced level. Heading levels do not skip. One level 1 per screen.
 - Weights are `normal`, `medium`, `semibold`, `bold`. In a style, use `theme.type("sm", "medium")`; it carries the family, size, weight and line height together.
 - Text is never smaller than step 1 (12).
-- On Android a custom family has no synthesized weights, so pass one file per weight in `fonts`.
+- On Android a custom family has no synthesized weights, so load one file per weight: as faces of one family, or as one name per weight in `fonts`.
+- The Virtari typefaces come from `native-fonts`, by app language and not by direction: Geist, Readex Pro for `ar`, Vazirmatn for `fa`, Geist Mono for code. Use `fontsFor(language)` or `useVirtariFonts(files, language)`; do not write a family name in a style.
+- A `Text` has one family. Letters it lacks come from the system font, so Persian or Arabic in a Latin-language app is not drawn by Vazirmatn or Readex Pro unless it is wrapped in `<ThemeScope fonts={…}>`.
 - Persian and Arabic letters are joined. Do not set `letterSpacing` on text that may be translated.
 
 ### Motion

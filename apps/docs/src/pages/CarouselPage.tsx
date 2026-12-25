@@ -4,6 +4,7 @@ import {
   Carousel,
   CarouselSlide,
   type CarouselColor,
+  type CarouselEffect,
   type CarouselVariant,
   type CarouselSize,
   type CarouselRef,
@@ -89,6 +90,54 @@ function SlideCard({
     </div>
   );
 }
+
+/* An opaque slide, so one slide can lie over another. The three lines are
+   marked to trail the slide and arrive one after the other. */
+function EffectSlide({ hue, title, text }: { hue: string; title: string; text: string }) {
+  return (
+    <div
+      style={{
+        display: "flex",
+        flexDirection: "column",
+        justifyContent: "center",
+        gap: "var(--vds-space-1)",
+        paddingBlock: "var(--vds-space-6)",
+        paddingInline: "var(--vds-space-16)",
+        blockSize: "15rem",
+        boxSizing: "border-box",
+        borderRadius: "var(--vds-radius-card)",
+        border: "1px solid var(--vds-color-border-subtle, var(--vds-color-border))",
+        background: `linear-gradient(135deg, var(--vds-color-${hue}-bg), var(--vds-color-${hue}-bg-subtle, var(--vds-color-${hue}-bg))), var(--vds-color-surface)`,
+        color: "var(--vds-color-text)",
+        userSelect: "none",
+      }}
+    >
+      <span data-carousel-enter="1" style={{ fontSize: "var(--vds-text-xs)", color: `var(--vds-color-${hue}-text)`, fontWeight: 600 }}>
+        {hue}
+      </span>
+      <strong data-carousel-enter="2" style={{ fontSize: "var(--vds-text-2xl)", letterSpacing: "var(--vds-tracking-tight)" }}>
+        {title}
+      </strong>
+      <span data-carousel-enter="3" style={{ fontSize: "var(--vds-text-sm)", color: "var(--vds-color-text-muted)" }}>
+        {text}
+      </span>
+    </div>
+  );
+}
+
+const EFFECT_SLIDES = [
+  { hue: "primary", title: "Plan", text: "Set the goal for the week." },
+  { hue: "info", title: "Build", text: "Work in small steps." },
+  { hue: "success", title: "Ship", text: "Release when it is ready." },
+  { hue: "accent", title: "Learn", text: "Read what people say." },
+];
+
+const EFFECTS: Array<{ effect: CarouselEffect; text: string }> = [
+  { effect: "depth", text: "The slide that leaves steps back and dims. The next one comes over it." },
+  { effect: "reveal", text: "The next slide is uncovered behind a moving edge." },
+  { effect: "stack", text: "A pile of cards. The next ones peek out below." },
+  { effect: "focus", text: "The middle slide at full size, its neighbours smaller and softer." },
+];
 
 const COLORS: CarouselColor[] = [
   "primary",
@@ -308,10 +357,68 @@ export function CarouselPage() {
         </div>
       </Section>
 
+      {/* ───────────────── Effects that follow the finger ───────────────── */}
+      <Section
+        title="Effects"
+        description="depth, reveal, stack and focus follow the finger while you drag and settle on the same spring as the row. They need no extra CSS, work in RTL and vertically, and change at once when animation is off. Mark parts of a slide with data-carousel-enter (1 to 3) to let them arrive one after the other."
+      >
+        <div style={{ display: "grid", gap: "var(--vds-space-6)" }}>
+          {EFFECTS.map(({ effect, text }) => (
+            <div key={effect} data-effect-demo={effect}>
+              <p style={{ margin: 0, marginBlockEnd: "var(--vds-space-2)", fontSize: "var(--vds-text-sm)", color: "var(--vds-color-text-muted)" }}>
+                <code>effect="{effect}"</code> {text}
+              </p>
+              <Carousel
+                effect={effect}
+                variant="inside"
+                navigation
+                pagination
+                paginationPosition="outside"
+                spaceBetween={effect === "focus" ? 0 : 16}
+                aria-label={`${effect} effect`}
+              >
+                {EFFECT_SLIDES.map((slide) => (
+                  <CarouselSlide key={slide.hue}>
+                    <EffectSlide {...slide} />
+                  </CarouselSlide>
+                ))}
+              </Carousel>
+            </div>
+          ))}
+          <div data-effect-demo="vertical">
+            <p style={{ margin: 0, marginBlockEnd: "var(--vds-space-2)", fontSize: "var(--vds-text-sm)", color: "var(--vds-color-text-muted)" }}>
+              <code>orientation="vertical"</code> The same effects along the other axis. Here: reveal.
+            </p>
+            <div style={{ blockSize: "15rem" }}>
+              <Carousel effect="reveal" orientation="vertical" variant="inside" navigation pagination aria-label="Vertical reveal effect">
+                {EFFECT_SLIDES.map((slide) => (
+                  <CarouselSlide key={slide.hue}>
+                    <EffectSlide {...slide} />
+                  </CarouselSlide>
+                ))}
+              </Carousel>
+            </div>
+          </div>
+        </div>
+        <VirtariCodeBlock renderer="static" language="tsx" code={`<Carousel effect="depth" navigation pagination>
+  <CarouselSlide>
+    <h3 data-carousel-enter="1">Plan</h3>
+    <p data-carousel-enter="2">Set the goal for the week.</p>
+  </CarouselSlide>
+</Carousel>
+
+/* Amounts are tokens on .vds-carousel */
+--carousel-depth-scale: 0.9;     --carousel-depth-opacity: 0.5;
+--carousel-reveal-shift: 0.25;
+--carousel-stack-peek: 0.75rem;  --carousel-stack-scale: 0.94;
+--carousel-focus-scale: 0.86;    --carousel-focus-opacity: 0.55;
+--carousel-enter-shift: 2rem;`} />
+      </Section>
+
       {/* ───────────────── Effects (fade) ───────────────── */}
       <Section
         title="Fade effect"
-        description="effect='fade' cross-fades between slides. Heavier 3D effects (cube, coverflow, cards, flip) require swiper's bundled effect CSS — see the package README."
+        description="effect='fade' cross-fades between slides. Swiper's 3D effects (cube, coverflow, cards, flip) need Swiper's effect CSS."
       >
         <Carousel
           color="info"

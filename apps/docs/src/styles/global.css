@@ -80,7 +80,9 @@
 @import "./docs.css";
 @import "./gray-shade-maker.css";
 @import "./color-generator.css";
-@import "@fontsource-variable/mona-sans/wdth.css";
+@import "./fonts.css";
 @import "./shell.css";
 @import "./site.css";
 @import "./stage.css";
+@import "./app.css";
+@import "./hero.css";

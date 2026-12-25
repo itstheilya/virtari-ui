@@ -33,7 +33,7 @@ One row per package. Read the package skill for exact exports and props.
 | `virtari-react-icons` | `TablerIcon`, `Icon`, `IconProvider`, `IconDefaults` | Use the exported Tabler icon set through a Virtari wrapper with token sizes, semantic colors and accessible labeling. |
 | `virtari-react-kbd` | `Kbd`, `KbdShortcut` | Display semantic keycaps and platform-aware keyboard shortcut labels without binding keyboard events. |
 | `virtari-react-separator` | `Separator` | Separate adjacent regions with decorative or semantic horizontal and vertical rules and optional horizontal labels. |
-| `virtari-react-shaders` | `Shader`, `ShaderPaletteInput` | Draw themed backgrounds and textures on the graphics chip for chosen places: a hero, a card header, an empty state, one marked card. One Shader component, twelve shaders, nine palettes, one shared WebGL context. |
+| `virtari-react-shaders` | `Shader`, `ShaderPaletteInput` | Draw themed backgrounds and textures on the graphics chip for chosen places: a hero, a card header, an empty state, one marked card, and shaders that answer touch, drag, scroll or a control. One Shader component, 35 shaders, nine palettes, one shared WebGL context. |
 | `virtari-react-text` | `Text`, `Heading`, `HeadingLevel`, `HeadingTracking` | Apply shared typography while keeping text element semantics and heading levels separate from visual size. |
 | `virtari-react-timeline` | `Timeline`, `TimelineItem`, `TimelineIndicator`, `TimelineConnector`, `TimelineOppositeContent`, `TimelineContent`, `TimelineCard`, `TimelineTitle` | Compose ordered event histories with indicators, connectors, status tones, timestamps and optional content cards. |
 | `virtari-react-visually-hidden` | `VisuallyHidden` | Keep short accessible text in the accessibility tree while visually hiding it with the shared core utility. |
@@ -142,7 +142,7 @@ One row per package. Read the package skill for exact exports and props.
 | --- | --- | --- |
 | `virtari-charts-core` | `ChartRow`, `SankeyNodeInput`, `SankeyLinkInput`, `Corners`, `WaterfallStep`, `HeatCell`, `CalendarDay` | Chart types, number formats, springs, mark sizes and path geometry shared by the web and React Native charts, without DOM or React. |
 | `virtari-cli` | no component | Source-first CLI that installs editable Virtari source for React and React Native with transitive dependencies, protection of edited files, line diffs, the design-rule check and health checks. |
-| `virtari-shaders-core` | `Lab`, `ShaderParam`, `ShaderDefinition`, `ShaderPalette`, `ShaderStrength`, `ShaderPaletteName` | Shader sources, palettes, strengths and cost limits shared by the web and React Native shader packs, without DOM or React. |
+| `virtari-shaders-core` | `Lab`, `ShaderParam`, `ShaderDefinition`, `ShaderPalette`, `ShaderStrength`, `ShaderPaletteName`, `ShaderInputState` | Shader sources, palettes, strengths and cost limits shared by the web and React Native shader packs, without DOM or React. |
 
 ## utilities
 

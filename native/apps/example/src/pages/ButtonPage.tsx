@@ -1,5 +1,6 @@
 import { useState } from "react";
 import IconArrowRight from "@tabler/icons-react-native/IconArrowRight";
+import IconDeviceFloppy from "@tabler/icons-react-native/IconDeviceFloppy";
 import IconPlus from "@tabler/icons-react-native/IconPlus";
 import { Button, type ButtonColor, type ButtonSize, type ButtonVariant } from "@virtari-packages/native-button";
 import { Icon } from "@virtari-packages/native-icons";
@@ -11,6 +12,9 @@ const SIZES: ButtonSize[] = ["2xs", "xs", "sm", "md", "lg", "xl", "2xl", "3xl"];
 
 export function ButtonPage() {
   const [loading, setLoading] = useState(false);
+  const [saved, setSaved] = useState(false);
+  const [starred, setStarred] = useState(false);
+  const save = () => { setSaved(true); setTimeout(() => setSaved(false), 2000); };
   return (
     <>
       <Demo title="Variants" description="One solid button per view.">
@@ -28,6 +32,13 @@ export function ButtonPage() {
           <Button leftSection={<Icon icon={IconPlus} />}>New project</Button>
           <Button variant="soft" rightSection={<Icon icon={IconArrowRight} directional />}>Continue</Button>
           <Button variant="outline" accessibilityLabel="Add"><Icon icon={IconPlus} /></Button>
+        </DemoRow>
+      </Demo>
+      <Demo title="Success and motion" description="A button swells or gives under a press, is lit where the finger lands, and follows a held finger a little way before it swings back. On success it swells once, draws a check and says its name.">
+        <DemoRow>
+          <Button status={saved ? "success" : undefined} leftSection={<Icon icon={IconDeviceFloppy} />} onPress={save}>{saved ? "Saved" : "Save"}</Button>
+          <Button variant="soft" status={saved ? "success" : undefined} onPress={save}>{saved ? "Sent" : "Send"}</Button>
+          <Button variant="outline" status={starred ? "success" : undefined} aria-label={starred ? "Added" : "Add"} onPress={() => { setStarred(true); setTimeout(() => setStarred(false), 2000); }}><Icon icon={IconPlus} /></Button>
         </DemoRow>
       </Demo>
       <Demo title="States">

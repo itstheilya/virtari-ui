@@ -1,6 +1,6 @@
 import { createContext, useContext } from "react";
 import type { SharedValue } from "react-native-reanimated";
-import type { TravelBox } from "../../lib/primitives";
+import type { TravelBox } from "../../lib/travel";
 import type { TabsOrientation } from "./Tabs.tokens";
 
 /** Where the indicator rests on one tab, measured from the physical left of the list. */

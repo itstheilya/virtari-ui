@@ -24,6 +24,7 @@ React Native package of Virtari Native (snapshot 0.1.0). It mirrors the web pack
 - PillCheckbox holds PillCheckboxItem children for filters. The check slides in without changing the pill's width, so neighbors do not move. Name the group with accessibilityLabel.
 - Name and hint come from the words in label, description, trailing and badge. Set accessibilityLabel or accessibilityHint when those are custom components whose text cannot be read, and translate requiredLabel, which is spoken in place of the asterisk.
 - A group's error is a polite live region that is there before the words arrive, for Android and the web, and a new error is announced on iOS.
+- In liquid glass a card is a sheet of glass. A chosen card lays the primary color in at 22% with its outline, and its description and badge take the text color.
 
 ## Known limits and mistakes to avoid
 

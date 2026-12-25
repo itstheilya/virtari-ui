@@ -24,11 +24,17 @@ React Native package of Virtari Native (snapshot 0.1.0). It mirrors the web pack
 - A button stretches in a column like any React Native view. Use alignSelf or a Cluster to let it hug its label, and fullWidth to make it fill a row.
 - fullWidth has no maximum, on purpose: the design rules size things by their container, not by the device. On a tablet put the screen's content in a Container or a column of limited width, and the button is as wide as the form above it.
 - The label wraps and the button grows taller with enlarged text; it has a minimum height, never a fixed one.
+- status="success" swells the button once, draws a check in the leading icon slot (or in place of the icon of an icon-only button) and speaks the button's name. Put what succeeded in the label, such as Saved, and clear the status yourself.
+- A label that changes fades in softly. Blur is not drawn on iOS, so the change is opacity and a short rise on every system.
+- In liquid glass outline and soft buttons are clear glass with the text color for a label, and soft lays its color in at 38%. Solid keeps its color whole. Ghost and link have no glass. All but ghost and link swell under a press. On a surface that is already glass a button keeps its usual look.
+- A held button follows the finger a few points and swings back. In an attached ButtonGroup the bar moves, not the button.
 
 ## Known limits and mistakes to avoid
 
 - Do not use variant for danger. Use color="danger".
-- Do not add your own press opacity or scale. The button already springs under the finger.
+- Do not add your own press opacity, scale, ripple or drag. The button already gives or swells under the finger, is lit where it was touched and follows a held finger.
+- The success check is decoration. A button whose label stays Save says nothing new when it succeeds.
+- Outline buttons of different colors look alike in liquid glass, because only the text color is readable on clear glass. Use solid or soft where the color carries meaning.
 
 Related package IDs: `native-button-group`, `native-icons`, `native-copy-button`. Discover their focused skills from the catalog; do not load all packages at once.
 

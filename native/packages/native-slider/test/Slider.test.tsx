@@ -1,3 +1,5 @@
+import { StyleSheet, View } from "react-native";
+import { tonalSurfaces, type GlassLayerProps, type GlassLensProps, type SurfaceMode } from "@virtari-packages/native-core";
 import { fireEvent, render, screen } from "@virtari-packages/native-test";
 import { Slider } from "../src";
 import { nearest, room, snap } from "../src/values";
@@ -48,4 +50,38 @@ test("values land on steps without rounding noise", () => {
   expect(room([0.2, 0.5], 0, scale)).toEqual([0, 0.4]);
   expect(nearest([1, 1], 0.9)).toBe(0);
   expect(nearest([0, 0], 0.1)).toBe(1);
+});
+
+/* A stand-in for the liquid glass mode: glass controls, a lens, and a navigation material that is not solid. */
+const lensMode: SurfaceMode = {
+  name: "liquid-glass",
+  glassControls: true,
+  material: ({ style }: GlassLayerProps) => <View testID="glass" style={style} />,
+  lens: ({ style }: GlassLensProps) => <View testID="lens" style={style} />,
+  table: (scheme, neutral) => { const table = tonalSurfaces(scheme, neutral); return { ...table, navigation: { ...table.navigation, kind: "liquid" } }; },
+};
+const liquid = { motion: "full", surfaceStyle: lensMode } as const;
+const count = (id: string) => screen.queryAllByTestId(id, { includeHiddenElements: true }).length;
+
+test("in a mode with a lens every thumb carries one, long along the track, and the slider still answers", async () => {
+  const onValueChange = jest.fn();
+  await render(<Slider accessibilityLabel="Volume" defaultValue={[40]} onValueChange={onValueChange} />, liquid);
+  expect(count("lens")).toBe(1);
+  const box = (id: string) => StyleSheet.flatten(screen.getByTestId(id, { includeHiddenElements: true }).parent!.props.style);
+  expect(box("lens").width).toBeGreaterThan(box("lens").height * 2);
+  await act("Volume", "increment");
+  expect(onValueChange).toHaveBeenCalled();
+});
+
+test("a vertical slider's lens is long down the track, and other modes and reduced motion have none", async () => {
+  const upright = await render(<Slider accessibilityLabel="Volume" orientation="vertical" defaultValue={[20, 60]} />, liquid);
+  expect(count("lens")).toBe(2);
+  const box = StyleSheet.flatten(screen.getAllByTestId("lens", { includeHiddenElements: true })[0]!.parent!.props.style);
+  expect(box.height).toBeGreaterThan(box.width * 2);
+  await upright.unmount();
+  for (const provider of [undefined, { motion: "full" } as const, { motion: "reduced", surfaceStyle: lensMode } as const]) {
+    const view = await render(<Slider accessibilityLabel="Volume" />, provider);
+    expect(count("lens")).toBe(0);
+    await view.unmount();
+  }
 });

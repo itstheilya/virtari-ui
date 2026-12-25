@@ -9,7 +9,10 @@ export const repository = path.resolve(native, "..");
 export const ts = loadTypeScript(native);
 export const SCOPE = "@virtari-packages/";
 /** Packages without a component of their own. */
-export const FOUNDATION = new Set(["native-core", "native-tokens", "native-utils", "native-primitives", "native-color-engine", "native-charts-core", "native-shaders-core"]);
+export const FOUNDATION = new Set(["native-core", "native-tokens", "native-utils", "native-primitives", "native-travel", "native-color-engine", "native-charts-core", "native-shaders-core"]);
+
+/** Installed only when asked for by name: `virtari-all` leaves them out. */
+export const isOptional = (id) => isSurface(id) || id === "native-fonts";
 
 /** A surface mode, `native-surface-<mode>`: installed on its own, never with the rest. */
 export const isSurface = (id) => id.startsWith("native-surface-");
@@ -64,7 +67,9 @@ export function discoverPackages() {
         if (name.startsWith(SCOPE)) { if (name !== SCOPE + id) internal.add(name.slice(SCOPE.length)); }
         else external.add(name);
       }
-      return { id, name: SCOPE + id, short: shortName(id), directory, files, internal: [...internal].sort(byName), external: [...external].sort(byName) };
+      // Kotlin, Gradle and the Expo module config of a package with native code of its own.
+      const nativeFiles = [...walk(path.join(directory, "android")).filter((file) => !/^(build|\.gradle|\.cxx)\//.test(file)).map((file) => `android/${file}`), ...(existsSync(path.join(directory, "expo-module.config.json")) ? ["expo-module.config.json"] : [])];
+      return { id, name: SCOPE + id, short: shortName(id), directory, files, nativeFiles, internal: [...internal].sort(byName), external: [...external].sort(byName) };
     });
 }
 

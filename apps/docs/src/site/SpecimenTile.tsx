@@ -1,3 +1,4 @@
+import type React from "react";
 import { useTranslation } from "react-i18next";
 import { SPECIMENS } from "./specimens";
 import { useSite } from "./useSite";
@@ -9,7 +10,7 @@ export function SpecimenTile({ id }: { id: string }) {
   const specimen = SPECIMENS[id];
   return (
     <div className="tile" data-tile={id} data-wide={specimen?.wide || undefined}>
-      <div className="tile-shot" inert aria-hidden="true">{(specimen?.rest ?? specimen?.render)?.()}</div>
+      <div className="tile-shot" style={specimen?.fit ? { "--fit": specimen.fit } as React.CSSProperties : undefined} inert aria-hidden="true">{(specimen?.rest ?? specimen?.render)?.()}</div>
       <a className="tile-name" href={href(id)}>{t(`nav:${id}`, { defaultValue: id })}</a>
     </div>
   );

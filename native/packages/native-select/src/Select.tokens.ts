@@ -24,7 +24,8 @@ export const SELECT_SIZES: Record<SelectSize, { padding: keyof Theme["space"]; t
 
 export function selectFrame(theme: Theme, appearance: SelectAppearance, state: FieldFrameState & { pressed?: boolean }): ViewStyle {
   const base = fieldFrameStyle(theme, state);
-  if (state.disabled || appearance === "soft") return base;
+  // On glass every appearance but ghost is the same clear glass with its edge.
+  if (state.disabled || appearance === "soft" || state.glass) return base;
   const { neutral } = theme.palette;
   // Status and focus keep their colored edge in every appearance.
   const edge = state.status || state.focused ? null : appearance === "outline"

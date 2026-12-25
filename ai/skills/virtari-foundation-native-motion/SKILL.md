@@ -11,7 +11,7 @@ The named springs, fades, reduced motion and gestures.
 - Move things with springTo(value, name, reduced). quick is for pressing down and closing, press for letting go, slide for menus and selection indicators, glide for dialogs, drawers and sheets, settle for lists making room, bud for a small part arriving.
 - Fade with fadeTo(value, "fast"). Opacity and color never use a spring.
 - Pass useReducedMotion() on. It follows the device unless the provider's motion prop says otherwise.
-- Collapse opens content in the page. usePresence keeps an overlay mounted until its exit has finished. useTravel is the indicator that can be dragged between items.
+- Collapse opens content in the page. usePresence keeps an overlay mounted until its exit has finished. useTravel (native-travel) is the indicator that can be dragged between items.
 - Gestures use the hooks of Gesture Handler 3, and call back to React with scheduleOnRN from react-native-worklets.
 
 ## Required usage

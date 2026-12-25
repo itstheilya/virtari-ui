@@ -70,6 +70,8 @@ export interface SegmentedContextValue {
   /** The segment under the finger while dragging, otherwise the selected one. */
   over: string | null;
   vertical: boolean;
+  /** The track is drawn as glass. */
+  glass: boolean;
 }
 ```
 

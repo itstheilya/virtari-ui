@@ -1,7 +1,7 @@
 {
   "name": "@virtari-packages/native-surface-liquid-glass",
   "version": "0.1.0",
-  "description": "The liquid glass surface mode for Virtari Native: the system's Liquid Glass on iOS 26, and the blur of the glass mode elsewhere.",
+  "description": "The liquid glass surface mode for Virtari Native: clear glass with a lit rim on cards, bars, overlays and controls. The system's Liquid Glass on iOS 26, a thin blur before it, a lens on Android and a toned backdrop on the web.",
   "license": "MIT",
   "author": "Virtari",
   "homepage": "https://github.com/itstheilya/virtari-ui/tree/main/native/packages/native-surface-liquid-glass#readme",
@@ -31,8 +31,11 @@
   },
   "files": [
     "src",
+    "android",
+    "expo-module.config.json",
     "README.md",
-    "LICENSE"
+    "LICENSE",
+    "THIRD_PARTY_NOTICES.md"
   ],
   "publishConfig": {
     "access": "restricted",
@@ -43,7 +46,12 @@
     "@virtari-packages/native-tokens": "workspace:*"
   },
   "peerDependencies": {
+    "expo": ">=58.0.0",
+    "expo-blur": ">=58.0.0",
     "expo-glass-effect": ">=58.0.0",
-    "react-native": ">=0.88.0"
+    "react": ">=19.0.0",
+    "react-native": ">=0.88.0",
+    "react-native-reanimated": "^4.7.0",
+    "react-native-worklets": ">=0.13.0"
   }
 }
