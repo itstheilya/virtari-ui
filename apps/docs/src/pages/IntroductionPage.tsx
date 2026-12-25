@@ -33,8 +33,8 @@ export function IntroductionPage() {
           </Card>)}
         </Grid>
       </Section>
-      <Section title={label("Five surface styles, one system", "پنج سبک سطح، یک سیستم")}>
-        <p className="docs-prose">{label("The same fields and nested cards in each style. Change radius in Settings to compare their shape together.", "همان ورودی‌ها و کارت‌های تو‌در‌تو در هر پنج سبک. با تغییر رادیوس در تنظیمات، شکل همه را هم‌زمان مقایسه کنید.")}</p>
+      <Section title={label("Six surface styles, one system", "شش سبک سطح، یک سیستم")}>
+        <p className="docs-prose">{label("The same fields and nested cards in each style. Change radius in Settings to compare their shape together.", "همان ورودی‌ها و کارت‌های تو‌در‌تو در هر شش سبک. با تغییر رادیوس در تنظیمات، شکل همه را هم‌زمان مقایسه کنید.")}</p>
         <SurfaceStylesExample/>
       </Section>
       <Section title={label("Fields on colored surfaces", "ورودی‌ها روی سطوح رنگی")}

@@ -6,8 +6,9 @@
 /* The page is built under its skeleton, in the same cell, and comes forward when all of it is there. */
 .page-stack { display: grid; grid-template-columns: minmax(0, 1fr); }
 .page-stack > * { grid-area: 1 / 1; box-sizing: border-box; inline-size: 100%; min-inline-size: 0; }
-.page-stack > *, .docs-main, .docs-outline { transition: filter var(--vds-duration-fast) var(--vds-ease-out); }
-.page-wait ~ * { filter: opacity(0); pointer-events: none; }
+/* Hidden by a mask of no size. Glass takes no notice of that kind and draws the page behind it as it will be, and unlike
+   a filter it leaves fixed parts where they are. */
+.page-wait ~ * { mask: linear-gradient(transparent, transparent) 0 0 / 1px 1px no-repeat; pointer-events: none; }
 .backdrop > .vds-shader { --shader-reveal: 0s; }
 /* In view, because a shader out of view is not drawn. */
 .keep-light { position: fixed; inset-block-end: 0; inset-inline-start: 0; inline-size: 1px; block-size: 1px; overflow: hidden; opacity: 0; pointer-events: none; }
@@ -78,11 +79,10 @@
    sides and one rising at the end. It is a part like the sections: each reads its own palette, so the brand ring retints the air. It is laid along the page, not pinned. */
 .docs-app[data-page="home"] { position: relative; isolation: isolate; background: none; }
 /* After the first page, the next one comes in softly instead of being cut to. */
-.docs-app[data-moved] :is(.landing, .gallery:not(.page-wait), .docs-page-actions, .docs-stage, .docs-content) { animation: page-in var(--vds-duration-slow) var(--vds-ease-out); }
+.docs-app[data-moved]:not([data-surface-style="glass"], [data-surface-style="liquid-glass"]) :is(.landing, .gallery:not(.page-wait), .docs-page-actions, .docs-stage, .docs-content) { animation: page-in var(--vds-duration-slow) var(--vds-ease-out); }
 /* A long page is laid out as it is reached, so opening it does not hold up the header on its way. */
 .gallery > section { content-visibility: auto; contain-intrinsic-block-size: auto 1200px; }
-/* A filter and not `opacity`: liquid glass draws the page behind it with its opacity, so in a fading page it would come out black. */
-@keyframes page-in { from { filter: opacity(0); } }
+@keyframes page-in { from { opacity: 0; } }
 .landing { --site-header: 84px; --sec: clamp(72px, 9vw, 144px); overflow-x: clip; }
 .room {
   --room: var(--vds-color-bg);
@@ -203,6 +203,8 @@
 .sp-command.vds-card { padding: 0; }
 .sp-bar { display: flex; align-items: center; gap: 4px; inline-size: 100%; max-inline-size: 520px; padding: 10px 12px 10px 20px; border-radius: var(--vds-radius-button); background: var(--vds-navigation-bg); border: 1px solid var(--vds-navigation-border, transparent); box-shadow: var(--vds-navigation-shadow, none); backdrop-filter: var(--vds-navigation-backdrop); }
 .sp-bar strong { margin-inline-end: 12px; }
+/* Three short steps fit a phone without the room a step usually keeps for its text. */
+.sp-wide .vds-stepper { --stepper-horizontal-item-min: 0px; }
 .sp-phone { inline-size: 380px; max-inline-size: 100%; }
 .sp-side { display: grid; gap: 10px; inline-size: 220px; padding: 14px 8px 8px; border-radius: var(--vds-radius-card); background: var(--vds-navigation-bg); border: 1px solid var(--vds-navigation-border, transparent); box-shadow: var(--vds-navigation-shadow, none); backdrop-filter: var(--vds-navigation-backdrop); text-align: start; }
 .sp-side > :first-child { padding-inline: 12px; }

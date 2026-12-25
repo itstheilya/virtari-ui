@@ -74,7 +74,7 @@ export function Hero({ dark, surfaceStyle, onSurfaceStyleChange }: HeroProps) {
         </div>
         <div className="hero-foot">
           <div className="hero-lead">
-            <p className="hero-sub">{say(`${COMPONENT_COUNT} components for React and React Native, in five surface modes, installed as source you own.`, `${number(COMPONENT_COUNT)} کامپوننت برای ری‌اکت و ری‌اکت نیتیو، در پنج سبک سطح، به‌صورت سورسی که مال خودتان است.`)}</p>
+            <p className="hero-sub">{say(`${COMPONENT_COUNT} components for React and React Native, in six surface modes, installed as source you own.`, `${number(COMPONENT_COUNT)} کامپوننت برای ری‌اکت و ری‌اکت نیتیو، در شش سبک سطح، به‌صورت سورسی که مال خودتان است.`)}</p>
             <div className="hero-actions">
               <Button asChild size="xl"><a href={href("components")}>{say("Browse components", "دیدن کامپوننت‌ها")}</a></Button>
               <Button asChild size="xl" variant="outline" color="contrast"><a href={href("installation")}>{say("Get started", "شروع کنید")}</a></Button>

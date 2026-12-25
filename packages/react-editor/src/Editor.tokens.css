@@ -30,22 +30,23 @@
     --vds-editor-text-muted: var(--vds-color-text-muted, #475569);
     --vds-editor-text-subtle: var(--vds-color-text-subtle, #64748b);
     --vds-editor-link: var(--vds-color-text-link, #1d4ed8);
+    /* Mixed in oklab: a translucent field color is white with a hue of 0, and oklch turns a blend with it pink. */
     --vds-editor-toolbar-bg: color-mix(
-      in oklch,
+      in oklab,
       var(--vds-editor-bg-muted) 78%,
       var(--vds-editor-bg)
     );
     --vds-editor-toolbar-button-bg: transparent;
     --vds-editor-toolbar-button-bg-hover: var(--vds-editor-bg-hover);
     --vds-editor-toolbar-button-bg-active: color-mix(
-      in oklch,
+      in oklab,
       var(--vds-color-primary-solid, #2563eb) 14%,
       transparent
     );
     --vds-editor-toolbar-button-fg: var(--vds-editor-text-muted);
     --vds-editor-toolbar-button-fg-active: var(--vds-color-primary-text, #1d4ed8);
     --vds-editor-toolbar-button-border: color-mix(
-      in oklch,
+      in oklab,
       var(--vds-editor-border) 75%,
       transparent
     );
@@ -67,58 +68,47 @@
     --vds-editor-block-tools-gap: 0.125rem;
     --vds-editor-block-tools-edge-outset: -1.625rem;
     --vds-editor-block-tools-bg-hover: color-mix(
-      in oklch,
+      in oklab,
       var(--vds-color-primary-bg-active, #bfdbfe) 72%,
       var(--vds-editor-bg) 28%
     );
     --vds-editor-block-tools-color: var(--vds-color-primary-text-muted, #2563eb);
     --vds-editor-block-tools-color-hover: var(--vds-color-primary-text, #172554);
     --vds-editor-block-tools-border-hover: color-mix(
-      in oklch,
+      in oklab,
       var(--vds-color-primary-8, #60a5fa) 56%,
       transparent
     );
     --vds-editor-block-tools-shadow-hover: 0 0.5rem 1.5rem
-      color-mix(in oklch, var(--vds-color-primary-solid, #2563eb) 14%, transparent);
-    --vds-editor-insert-accent-bg: color-mix(
-      in oklch,
-      var(--vds-color-primary-solid, #2563eb) 30%,
-      var(--vds-editor-bg)
-    );
-    --vds-editor-insert-accent-bg-hover: color-mix(
-      in oklch,
-      var(--vds-color-primary-solid, #2563eb) 44%,
-      var(--vds-editor-bg)
-    );
+      color-mix(in oklab, var(--vds-color-primary-solid, #2563eb) 14%, transparent);
+    --vds-editor-insert-accent-bg: var(--vds-color-primary-bg, #dbeafe);
+    --vds-editor-insert-accent-bg-hover: var(--vds-color-primary-bg-hover, #bfdbfe);
+    --vds-editor-insert-accent-bg-active: var(--vds-color-primary-bg-active, #93c5fd);
     --vds-editor-insert-accent-fg: var(--vds-color-primary-text, #172554);
-    --vds-editor-insert-accent-border: color-mix(
-      in oklch,
-      var(--vds-color-primary-8, #60a5fa) 62%,
-      transparent
-    );
+    --vds-editor-insert-accent-border: transparent;
     --vds-editor-drop-line-color: var(--vds-color-primary-solid, #2563eb);
     --vds-editor-drop-line-shadow:
-      0 0 0 1px color-mix(in oklch, var(--vds-editor-bg) 86%, transparent),
-      0 0.5rem 1.25rem color-mix(in oklch, var(--vds-color-primary-solid, #2563eb) 24%, transparent);
+      0 0 0 1px color-mix(in oklab, var(--vds-editor-bg) 86%, transparent),
+      0 0.5rem 1.25rem color-mix(in oklab, var(--vds-color-primary-solid, #2563eb) 24%, transparent);
     --vds-editor-drag-placeholder-size: 2.35rem;
     --vds-editor-drag-placeholder-bg: color-mix(
-      in oklch,
+      in oklab,
       var(--vds-color-primary-solid, #2563eb) 14%,
       var(--vds-editor-bg)
     );
     --vds-editor-drag-placeholder-border: color-mix(
-      in oklch,
+      in oklab,
       var(--vds-color-primary-8, #60a5fa) 62%,
       transparent
     );
     --vds-editor-popover-z-index: 90;
     --vds-editor-panel-bg: color-mix(
-      in oklch,
+      in oklab,
       var(--vds-editor-bg) 98%,
       var(--vds-editor-bg-muted)
     );
     --vds-editor-status-bg: color-mix(
-      in oklch,
+      in oklab,
       var(--vds-editor-bg-muted) 70%,
       var(--vds-editor-bg)
     );
@@ -136,7 +126,7 @@
     --vds-editor-comment-bg-strong: var(--vds-editor-comment-bg);
     --vds-editor-comment-border: var(--vds-color-border-warning, #fcd34d);
     --vds-editor-source-bg: color-mix(
-      in oklch,
+      in oklab,
       var(--vds-editor-bg-muted) 80%,
       var(--vds-editor-bg)
     );
@@ -162,7 +152,7 @@
     --vds-editor-table-border: var(--vds-color-border, #d4d4d8);
     --vds-editor-divider-color: var(--vds-color-border, #d4d4d8);
     --vds-editor-danger-soft: color-mix(
-      in oklch,
+      in oklab,
       var(--vds-color-danger-solid, #dc2626) 16%,
       transparent
     );
