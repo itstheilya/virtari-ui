@@ -7,9 +7,7 @@ import { useComposedRefs } from "../../lib/utils/useComposedRefs";
 import { useTravelingHighlight } from "../../lib/utils/useTravelingHighlight";
 import { KbdShortcut } from "../kbd";
 
-/* ────────────────────────────────────────────────────────────
- * Root
- * ──────────────────────────────────────────────────────────── */
+/* Root */
 
 export interface CommandRootProps
   extends ComponentPropsWithoutRef<typeof CommandPrimitive> {}
@@ -54,9 +52,7 @@ export const CommandRoot = forwardRef<HTMLDivElement, CommandRootProps>(
   },
 );
 
-/* ────────────────────────────────────────────────────────────
- * Input
- * ──────────────────────────────────────────────────────────── */
+/* Input */
 
 export interface CommandInputProps
   extends ComponentPropsWithoutRef<typeof CommandPrimitive.Input> {
@@ -88,9 +84,7 @@ export const CommandInput = forwardRef<HTMLInputElement, CommandInputProps>(
   },
 );
 
-/* ────────────────────────────────────────────────────────────
- * List, Group, Item, Empty, Loading, Separator, Footer
- * ──────────────────────────────────────────────────────────── */
+/* List, Group, Item, Empty, Loading, Separator, Footer */
 
 /**
  * cmdk sorts the items inside a group but leaves the groups where they are

@@ -2872,11 +2872,8 @@ function createEngine(): GlassEngine | null {
     const dx = pointer.x - m.screenX
     const dy = pointer.y - m.screenY
     const d = Math.hypot(dx, dy)
-    // The light turns in half-degree steps (one step is less than a level of rim light on an
-    // 8-bit screen), and stays put while it is off: a cursor moving far away, or over glass
-    // without cursor light, leaves the frame as it is.
-    // Glass the cursor is not near turns in larger steps (AIM): every glass on screen was drawn
-    // anew for each move of the mouse, whatever it was over.
+    // The light turns in half-degree steps (less than a level of rim light on an 8-bit screen), in
+    // larger ones where the cursor is not near (AIM), and stays put while it is off.
     const mix = m.cursorLight || m.face?.follow ? pointer.mix : 0
     const away = Math.abs(dx) > m.width / 2 + AIM.reach || Math.abs(dy) > m.height / 2 + AIM.reach
     const step = ((away ? AIM.far : AIM.near) * Math.PI) / 180
@@ -3781,11 +3778,8 @@ function createEngine(): GlassEngine | null {
       let fading = turning.delete(v)
       if (!v.visible) continue
       const again = v.repaint === true
-      // What surrounds it has changed (`around`): its picture of that is due, and the glass is
-      // drawn for it as for a fade, with the layers it has. Glass that mirrors nothing has none.
-      // One such picture a frame: each is a walk of the page around the glass, and the glasses
-      // told on one frame (the buttons beside one list) take theirs a frame apart, which in a
-      // fade of MIRROR.fade does not show; all on one frame made that frame late.
+      // What surrounds it has changed (`around`): its picture of that is due. One such picture a
+      // frame, as each is a walk of the page: glasses told on one frame take theirs a frame apart.
       if (v.around === 'changed') {
         const a = mirrored.get(v)
         if (a && walked) waiting = true
