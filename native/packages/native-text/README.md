@@ -23,17 +23,10 @@ The app needs one `VirtariProvider` at its root. See the [Virtari Native README]
 import { Text } from "@virtari-packages/native-text";
 ```
 
-From the example page (`FAQ`):
+From the example page (`Sizes`):
 
 ```tsx
-<FAQAccordion
-  defaultOpen={["plan"]}
-  items={[
-    { id: "plan", question: "Can I change my plan later?", answer: "Any time. The new price counts from the next invoice, and what you have already paid is credited." },
-    { id: "seats", question: "How are seats counted?", answer: "A seat is a person who signed in during the month." },
-    { id: "data", question: "Where is my data kept, and can I choose the region myself?", answer: "In Frankfurt by default. Enterprise plans can pick another region." },
-  ]}
-/>
+<Stack gap="xs">{SIZES.map((size) => <Text key={size} size={size}>{`Size ${size}`}</Text>)}</Stack>
 ```
 
 ## Good to know
