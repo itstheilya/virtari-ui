@@ -24,11 +24,20 @@ React Native package of Virtari Native (snapshot 0.1.0). It mirrors the web pack
 - size is the thickness of a bar (4, 6, 8, 12, 16) and the width of a ring (24, 32, 56, 80, 120).
 - color takes an intent, contrast, or any color string. Values move without overshoot.
 - animated="pulse" or "glow" shows that work goes on while the value stands still. It stops when done.
+- Reaching the end is announced once on iOS and Android, as the accessibilityLabel and the value. Steps on the way are not, because they would never stop talking; a reader hears the current value when it reaches the bar.
 
 ## Known limits and mistakes to avoid
 
 - striped only shows on a bar. A ring stays solid.
 - With reduced motion an unknown amount is a full bar or ring that breathes.
-- New values are not announced by themselves. Announce the end when it matters.
+- The number inside a ring grows only a little with the text size, because the ring does not. The full value is in accessibilityValue, and showLabel on a bar grows freely.
 
 Related package IDs: `native-spinner`, `native-skeleton`, `native-text`. Discover their focused skills from the catalog; do not load all packages at once.
+
+## Always
+
+- Every color, space, size, radius, type size, shadow and spring comes from the theme (`useTheme()`). Never write a literal value.
+- Every pressable is the Virtari `Pressable`, with a role, a name and a state.
+- Lay out with `start` and `end`, never `left` and `right`. Nothing may overlap or clip in right-to-left, with large text, or in a glass surface mode.
+- Search the installed source before building: a component that exists is installed with `virtari add <item>`, not rebuilt.
+- Done means typecheck, tests and the native rule check pass. The full rules and conventions are kept once, in the `virtari-react-native` skill, which is installed next to this one; [design contracts](references/design.md) links to them.

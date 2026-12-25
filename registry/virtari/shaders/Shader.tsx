@@ -1,4 +1,6 @@
-import { cn, useComposedRefs, useDirection } from "../../lib/utils";
+import { cn } from "../../lib/utils/cn";
+import { useComposedRefs } from "../../lib/utils/useComposedRefs";
+import { useDirection } from "../../lib/utils/useDirection";
 import {
   SHADER_LIMITS, densityFor, grainTile, paramsOf, strengthOf,
   type ShaderDefinition, type ShaderPalette, type ShaderStrength,

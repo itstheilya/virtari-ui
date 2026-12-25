@@ -15,7 +15,12 @@
         "Do not edit generated registry files. Change packages/*/src, rebuild the registry, and commit both source and generated output.",
         "Preserve the MIT notice when distributing substantial portions of Virtari source."
       ],
-      "related": ["core", "tokens", "utils", "primitives"]
+      "related": [
+        "core",
+        "tokens",
+        "utils",
+        "primitives"
+      ]
     },
     {
       "id": "charts-core",
@@ -32,6 +37,74 @@
       "related": [
         "react-charts",
         "tokens"
+      ]
+    },
+    {
+      "id": "surface-bordered",
+      "category": "foundation",
+      "description": "The bordered surface mode as its own install, for data-heavy screens such as tables, settings and admin tools. Surfaces separate by a line.",
+      "guidance": [
+        "Install it with `virtari init --surface bordered` or `virtari add surface-bordered`; the CLI adds the stylesheet after the tokens. As a package, import `@virtari-packages/surface-bordered` after `@virtari-packages/tokens`.",
+        "Set data-surface-style=\"bordered\" once, on the document root. Components need no change, because they read the same surface, overlay, navigation and field roles in every mode."
+      ],
+      "pitfalls": [
+        "Do not install a mode the application does not use, and do not copy its rules into application CSS."
+      ],
+      "related": [
+        "tokens",
+        "core"
+      ]
+    },
+    {
+      "id": "surface-elevated",
+      "category": "foundation",
+      "description": "The elevated surface mode as its own install, for card-based and marketing layouts. Surfaces separate by a shadow.",
+      "guidance": [
+        "Install it with `virtari init --surface elevated` or `virtari add surface-elevated`; the CLI adds the stylesheet after the tokens. As a package, import `@virtari-packages/surface-elevated` after `@virtari-packages/tokens`.",
+        "Set data-surface-style=\"elevated\" once, on the document root. Components need no change, because they read the same surface, overlay, navigation and field roles in every mode."
+      ],
+      "pitfalls": [
+        "Do not install a mode the application does not use, and do not copy its rules into application CSS."
+      ],
+      "related": [
+        "tokens",
+        "core"
+      ]
+    },
+    {
+      "id": "surface-glass",
+      "category": "foundation",
+      "description": "The glass surface mode as its own install, for interfaces over media or a colorful backdrop. Surfaces separate by a blurred backdrop.",
+      "guidance": [
+        "Install it with `virtari init --surface glass` or `virtari add surface-glass`; the CLI adds the stylesheet after the tokens. As a package, import `@virtari-packages/surface-glass` after `@virtari-packages/tokens`.",
+        "Set data-surface-style=\"glass\" once, on the document root. Components need no change, because they read the same surface, overlay, navigation and field roles in every mode.",
+        "Reduced transparency, increased contrast, forced colors and a missing backdrop blur all resolve to solid tonal values with a container border."
+      ],
+      "pitfalls": [
+        "Do not install a mode the application does not use, and do not copy its rules into application CSS."
+      ],
+      "related": [
+        "tokens",
+        "core"
+      ]
+    },
+    {
+      "id": "surface-liquid-glass",
+      "category": "foundation",
+      "description": "The liquid glass surface mode as its own install, for interfaces that should look like one lit sheet of glass. Surfaces separate by liquid glass, on surfaces and controls.",
+      "guidance": [
+        "Install it with `virtari init --surface liquid-glass` or `virtari add surface-liquid-glass`; the CLI adds the stylesheet after the tokens. As a package, import `@virtari-packages/surface-liquid-glass` after `@virtari-packages/tokens`.",
+        "Set data-surface-style=\"liquid-glass\" once, on the document root. Components need no change, because they read the same surface, overlay, navigation and field roles in every mode.",
+        "Reduced transparency, increased contrast, forced colors and a missing backdrop blur all resolve to solid tonal values with a container border.",
+        "The stylesheet works alone. The edge effect is an optional script in the same package; load it from the application, not from a component."
+      ],
+      "pitfalls": [
+        "Do not install a mode the application does not use, and do not copy its rules into application CSS.",
+        "Do not import the effect in an application that offers other modes without loading it on demand, because then every visitor downloads it."
+      ],
+      "related": [
+        "tokens",
+        "core"
       ]
     },
     {
@@ -61,7 +134,12 @@
       "id": "source-registry",
       "name": "Source-owned installation and registry",
       "description": "Use Virtari as editable project source through its CLI or the shadcn-compatible GitHub registry.",
-      "sourcePaths": ["docs/source-registry.md", "virtari.schema.json", "registry.json", "packages/cli/bin/virtari.mjs"],
+      "sourcePaths": [
+        "docs/source-registry.md",
+        "virtari.schema.json",
+        "registry.json",
+        "packages/cli/bin/virtari.mjs"
+      ],
       "guidance": [
         "Read virtari.json to locate the installed source tree; the consumer's local source is authoritative after installation.",
         "Use registry dependencies for transitive Virtari source and dependencies for external npm packages.",

@@ -20,6 +20,8 @@ React Native package of Virtari Native (snapshot 0.1.0). It mirrors the web pack
 - Put one element per slide inside Carousel. CarouselSlide fills its place and wraps plain words. All slides are as tall as the tallest.
 - Dots are on by default. They are one control: tap one, slide a finger along them, or swipe up and down with a screen reader. Turn them off only when navigation is on. Over ten pages a number is drawn.
 - slidesPerView={1.2} with spaceBetween lets the next slide peek in. centeredSlides keeps the active one in the middle.
+- minSlideWidth makes it responsive to its own width: as many slides as fit at that width are shown, never fewer than slidesPerView, and a peeking part such as the .2 of 1.2 is kept. One card on a phone becomes three on a tablet without reading the window.
+- After a rotation, a split or any other change of width the same slide is put back in place, without an animation.
 - onSlideChange gives the index. The ref has slideTo, slideNext, slidePrev, play, pause and activeIndex.
 - autoplay always draws a pause button. It stops when somebody swipes or presses, waits while a finger is down, and does not start with reduced motion or a screen reader.
 - effect is slide, fade or coverflow. orientation vertical needs a height on the carousel.
@@ -34,3 +36,11 @@ React Native package of Virtari Native (snapshot 0.1.0). It mirrors the web pack
 - loop needs more slides than are visible at once, otherwise it is ignored.
 
 Related package IDs: `native-scroll-area`, `native-button`, `native-card`. Discover their focused skills from the catalog; do not load all packages at once.
+
+## Always
+
+- Every color, space, size, radius, type size, shadow and spring comes from the theme (`useTheme()`). Never write a literal value.
+- Every pressable is the Virtari `Pressable`, with a role, a name and a state.
+- Lay out with `start` and `end`, never `left` and `right`. Nothing may overlap or clip in right-to-left, with large text, or in a glass surface mode.
+- Search the installed source before building: a component that exists is installed with `virtari add <item>`, not rebuilt.
+- Done means typecheck, tests and the native rule check pass. The full rules and conventions are kept once, in the `virtari-react-native` skill, which is installed next to this one; [design contracts](references/design.md) links to them.

@@ -9,6 +9,7 @@ import {Checkbox} from '@virtari-packages/react-checkbox';
 import {Kbd} from '@virtari-packages/react-kbd';
 import {Card, CardContent} from '@virtari-packages/react-card';
 import '@virtari-packages/tokens';
+import './surfaces.css';
 import '@virtari-packages/core';
 import '@virtari-packages/react-button/styles';
 import '@virtari-packages/react-input/styles';

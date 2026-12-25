@@ -28,9 +28,9 @@ export interface ButtonGroupProps extends Omit<ViewProps, "role" | "ref" | "styl
   size?: ButtonSize;
   disabled?: boolean;
   orientation?: "horizontal" | "vertical";
-  /** Joins the buttons into one bar that presses as one body. The buttons must be its direct children. */
+  /** Joins the buttons into one bar that presses as one body. The buttons must be its direct children. A row that does not fit becomes a column. */
   attached?: boolean;
-  /** Buttons share the full width equally. */
+  /** Buttons share the full width equally, and stack when their labels would not fit side by side. */
   fullWidth?: boolean;
   style?: StyleProp<ViewStyle>;
   children?: ReactNode;
@@ -41,7 +41,7 @@ export interface ButtonGroupProps extends Omit<ViewProps, "role" | "ref" | "styl
 Source: `native/packages/native-button-group/src/ButtonGroup.tsx`
 
 ```tsx
-export function ButtonGroup({ color, variant, size, disabled, orientation = "horizontal", attached = false, fullWidth = false, style, children, ref, ...props }: ButtonGroupProps);
+export function ButtonGroup({ color, variant, size, disabled, orientation = "horizontal", attached = false, fullWidth = false, style, children, onLayout, ref, ...props }: ButtonGroupProps);
 ```
 
 ## Source files

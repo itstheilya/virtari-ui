@@ -8,7 +8,9 @@
     "With onPress the whole card is one button that springs and lights under the finger. Give it accessibilityLabel when its text is long.",
     "A card inside a card takes the outer radius less the padding between them, never under the theme's xs radius, and steps one tone away. It does not blur again on glass.",
     "Children between sections, such as a picture, run edge to edge and are clipped to the corners.",
-    "CardTitle is a level 3 heading. Set level to fit the screen. Its size follows the card."
+    "CardTitle is a level 3 heading. Set level to fit the screen. Its size follows the card.",
+    "CardTitle and CardDescription stop at about 70 characters (630 points), so a card across a tablet keeps readable lines. Centred or end-aligned text keeps the full width, and maxWidth in style changes the limit. Your own Text in a card is not limited: put long prose in a Center or give it a maxWidth.",
+    "The card takes the width of its parent. For cards side by side on a tablet use Grid minItemWidth or Row with Col spans; do not give cards a fixed width."
   ],
   "pitfalls": [
     "Sections must be direct children of Card, or inside a fragment. A section wrapped in your own component is not recognized, and gets the plain padding of the card.",

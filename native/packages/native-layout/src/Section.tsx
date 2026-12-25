@@ -3,6 +3,7 @@ import { View, useWindowDimensions, type DimensionValue, type StyleProp, type Vi
 import { ThemeScope, useTheme } from "@virtari-packages/native-core";
 import type { ViewRef } from "@virtari-packages/native-utils";
 import { GUTTER, SECTION_GAP, SECTION_PADDING, contentWidth, type LayoutWidth } from "./Layout.tokens";
+import { WidthGuess } from "./Tracks";
 import { withText } from "./children";
 
 export type SectionPadding = keyof typeof SECTION_PADDING;
@@ -43,11 +44,12 @@ export function Section({
   const theme = useTheme();
   const window = useWindowDimensions();
   const fill = { none: undefined, subtle: theme.color.bgSubtle, muted: theme.color.bgMuted, emphasis: theme.color.bgEmphasis }[background];
+  const widest = contained ? maxInlineSize ?? contentWidth(theme, width) : undefined;
   const inner = (
     <View
       style={{
         width: "100%",
-        maxWidth: contained ? maxInlineSize ?? contentWidth(theme, width) : undefined,
+        maxWidth: widest,
         marginStart: align === "start" ? 0 : "auto",
         marginEnd: align === "end" ? 0 : "auto",
         flexGrow: fullHeight ? 1 : undefined,
@@ -55,7 +57,7 @@ export function Section({
         gap: theme.space[SECTION_GAP[gap]],
       }}
     >
-      {withText(children)}
+      <WidthGuess max={widest} inset={theme.layout[GUTTER[gutter]]}>{withText(children)}</WidthGuess>
     </View>
   );
   return (

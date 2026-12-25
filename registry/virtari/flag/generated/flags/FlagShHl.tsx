@@ -1,31 +1,7 @@
 // AUTO-GENERATED. DO NOT EDIT. Source: flag-icons/flags/4x3/sh-hl.svg
-import type { FC } from "react";
-import { cn } from "../../../../lib/utils";
-import type { FlagCoreProps } from "../../Flag";
+import { defineFlag } from "../../defineFlag";
 
-const FlagShHl: FC<FlagCoreProps> = ({
-  size,
-  rounded = true,
-  title,
-  className,
-  style,
-  ...rest
-}) => (
-  <svg
-    xmlns="http://www.w3.org/2000/svg"
-    viewBox="0 0 640 480"
-    className={cn("vds-flag", className)}
-    data-size={typeof size === "string" ? size : undefined}
-    data-rounded={rounded === false ? undefined : rounded === "full" ? "full" : ""}
-    data-code="sh-hl"
-    role={title ? "img" : undefined}
-    aria-hidden={title ? undefined : true}
-    aria-label={title}
-    focusable="false"
-    style={typeof size === "number" ? { inlineSize: size, ...style } : style}
-    {...rest}
-  >
-    {title ? <title>{title}</title> : null}
+const FlagShHl = /* @__PURE__ */ defineFlag("sh-hl", "0 0 640 480", <>
     <path fill="#006" d="M640 480V0H0v480z"/>
   <path fill="#012169" d="M0 0h320v240H0Z"/>
   <path fill="#fff" d="m37.5 0 122 90.5L281 0h39v31l-120 89.5 120 89V240h-40l-120-89.5L40.5 240H0v-30l119.5-89L0 32V0Z"/>
@@ -188,7 +164,6 @@ const FlagShHl: FC<FlagCoreProps> = ({
   <path fill="#69737c" d="M488.6 143.8a5 5 0 0 1-2.8.7c-.9.3-2.3-.5-2.6.6-.4 1 .7 1.4 1.3 1.8 1.8 1 3.8 1 5.7 1 .6 0 2.3-.2 1.4-.8q-1.5-1.2-2.5-2.7zm9.8.6-1.2-.3-1.4-.8-2-1q-.5-.4 0-.6c.4 0 .6-.5 1-.1q.6.3 1.1 1t1.4.8q.8.4 1 1zm-1.4 1.8s-1.7.5-2.5.2q-1-.2-1.8-.6-1.2-.5-2-1.3c-.5-.5 0-1.4.8-1.2.4-.1.2-1 1-.6s1.7.8 2.4 1.4l1.5 1.3zm-13.2-12.4c1.2.3 2.6.8 3.3 2 1 1.1-1 1.9-2 1.1q-2.2-1.1-4.5-2c-1.6.3.6 1.2 1 1.5q1.3.9 1.3 2c-1 .8-2.3 0-3.4-.2-1.2-.1-2-1.2-2.7-2q-.9-1-2-.6c0 1 .8 1.3 1.3 2.2.4.5 2 1.8.5 1.9a5 5 0 0 1-2.9-2.2c-.7-.7-1.2-2.2.2-2.4q2-1 4.2-1c1.5-.2 3.1 0 4.7-.4.2 0 1.2-.5 1 0z"/>
   <path fill="#fff" d="m471.9 134.7-.4 1v1.2l.4 1q.3.6.8.8.3.4.8.6l.7.4 1 .2q.5 0 .7-.3.3-.3-.2-.5-.4 0-.7-.5l-.7-.7q0-.4-.4-.8l-.6-.7-.7-.7-.6-.8zm10.4 4-2.6-.5a5 5 0 0 1-2.2-1.6q-1-1-2-1.7c-.9-.3-1.2.9-.7 1.3l1.6 2 2 1.4a7 7 0 0 0 3.1.8q1.2-.1 1.6-1-.2-.7-.8-.6zm-2.4 5.4q-.9 0-1.7-.3a3 3 0 0 1-1-1.2q-.8-.9-1.5-1.1c-.5-.1-1.2.2-1 .8q.1.7.8 1.3 1 .7 2 1.1.6.3 1.2.2c.5 0 1 .2 1.2-.3zm5.9-1.7q.8.4.5 1.3-.6.8-1.7.8l-1.6-.1-1.7-.8c-.6-.2-.7-.9-1-1.3s.5-.7.9-.6c.5.2 1 .8 1.4 1l1.5.5c.4 0 1 .2 1.2-.2l.4-.6zm5-1.3c.5.4.2 1.3-.5 1.5h-1.4l-2-1q-.8-.3-1.3-.9c-.2-.6.5-1 1-.8q1.2.2 2.4.8.7.4 1.7.5z"/>
   <path fill="none" stroke="#000" strokeWidth=".7" d="M492.4 135.4a41 41 0 0 1 7.1 7c1.5 1.8 2.4 4.3 4.8 5.4 3.2 3.4 16.9 7.4 17 8.5-3.2-1.3-4.6 3-7.7 2.3-2.8.8-5.2-1-7.6-2-3.8-.2-7.6 0-10.9 1.9-1.8 1-3.9-.5-5.3 0l-.2.2-.2.2m-17.5-6.5c-2.2-1.1-3.8-3.2-5.9-4.4-1.5-2.2-3.6-4.5-3.5-7.4-.2-3-1-7.2.4-10-1-2.3-2.4-3-3.6-5.1-.8-3.1-3.9-4.9-2-7.2 2-1.9 3.5-4 6.2-5a12 12 0 0 1 6.6.5c2.7.3 4.2 2.6 5.7 4.7a23 23 0 0 1 3.4 9.1c1.3 2.6 4.7 3.2 7.2 4.3 2 1 4.2 1.9 6 3.5"/>
-  </svg>
-);
+</>);
 
 export default FlagShHl;

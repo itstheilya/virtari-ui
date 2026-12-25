@@ -18,7 +18,7 @@ React Native package of Virtari Native (snapshot 0.1.0). It mirrors the web pack
 ## Integration rules
 
 - Compose Tooltip, TooltipTrigger asChild and TooltipContent. TooltipProvider is optional and sets the delays for everything inside.
-- On touch it opens on a long press and stays until the next tap. With a mouse it opens after delayDuration, 300 milliseconds, and with a keyboard on focus.
+- On touch it opens on a long press and stays until the next tap. With a mouse or a trackpad it opens after delayDuration, 300 milliseconds, and with a keyboard on focus. It is placed again when the window changes while it is open.
 - Screen readers read the words as the trigger's hint without opening anything. Set hint when the content is not plain text. An icon button still needs its own accessibilityLabel.
 - variant is default, inverted, info, success, warning or danger, size is sm, md or lg, and arrow draws a pointer.
 - side is top, bottom, start or end, and it moves when there is no room.
@@ -29,5 +29,14 @@ React Native package of Virtari Native (snapshot 0.1.0). It mirrors the web pack
 - Do not put buttons or links in it. Use Popover.
 - It takes over onLongPress on its trigger, so do not use it on something with its own long-press action.
 - A disabled trigger cannot open it.
+- Hover comes from the hover events of Pressable. A browser always sends them. On an iPad or an Android tablet with a mouse they depend on the pointer events of the React Native version in use, so keep the long press and the focus path working and never rely on hover alone.
 
 Related package IDs: `native-popover`, `native-button`, `native-kbd`. Discover their focused skills from the catalog; do not load all packages at once.
+
+## Always
+
+- Every color, space, size, radius, type size, shadow and spring comes from the theme (`useTheme()`). Never write a literal value.
+- Every pressable is the Virtari `Pressable`, with a role, a name and a state.
+- Lay out with `start` and `end`, never `left` and `right`. Nothing may overlap or clip in right-to-left, with large text, or in a glass surface mode.
+- Search the installed source before building: a component that exists is installed with `virtari add <item>`, not rebuilt.
+- Done means typecheck, tests and the native rule check pass. The full rules and conventions are kept once, in the `virtari-react-native` skill, which is installed next to this one; [design contracts](references/design.md) links to them.

@@ -1,34 +1,7 @@
 // AUTO-GENERATED. DO NOT EDIT. Source: flag-icons/flags/4x3/ky.svg
-import { useId, type FC } from "react";
-import { cn } from "../../../../lib/utils";
-import type { FlagCoreProps } from "../../Flag";
+import { defineScopedFlag } from "../../defineFlag";
 
-const FlagKy: FC<FlagCoreProps> = ({
-  size,
-  rounded = true,
-  title,
-  className,
-  style,
-  ...rest
-}) => {
-  const uid = `${useId().replace(/[^\w-]/g, "")}-`;
-
-  return (
-  <svg
-    xmlns="http://www.w3.org/2000/svg"
-    viewBox="0 0 640 480"
-    className={cn("vds-flag", className)}
-    data-size={typeof size === "string" ? size : undefined}
-    data-rounded={rounded === false ? undefined : rounded === "full" ? "full" : ""}
-    data-code="ky"
-    role={title ? "img" : undefined}
-    aria-hidden={title ? undefined : true}
-    aria-label={title}
-    focusable="false"
-    style={typeof size === "number" ? { inlineSize: size, ...style } : style}
-    {...rest}
-  >
-    {title ? <title>{title}</title> : null}
+const FlagKy = /* @__PURE__ */ defineScopedFlag("ky", "0 0 640 480", (uid) => <>
     <path fill="#006" d="M0 0h640v480H0z"/>
   <path fill="#012169" d="M0 0h320v240H0z"/>
   <path fill="#fff" d="m37.5 0 122 90.5L281 0h39v31l-120 89.5 120 89V240h-40l-120-89.5L40.5 240H0v-30l119.5-89L0 32V0z"/>
@@ -130,8 +103,6 @@ const FlagKy: FC<FlagCoreProps> = ({
     <use xlinkHref={`#${uid}ky-h`} width="100%" height="100%" x="45" y="52.2"/>
     <path fill="none" stroke="#000" d="M989.7 233v93.4c0 81-38.3 108.8-89.6 130.8-51.3-22-90-49.8-90-130.8v-93.5h179.6z"/>
   </g>
-  </svg>
-  );
-};
+</>);
 
 export default FlagKy;

@@ -23,6 +23,7 @@ React Native package of Virtari Native (snapshot 0.1.0). It mirrors the web pack
 - CheckboxCard takes label, description, trailing and badge. Giving it an icon switches it to the centered icon-grid layout; set layout to override that. Put cards side by side in a row and give each style={{ flex: 1 }}.
 - PillCheckbox holds PillCheckboxItem children for filters. The check slides in without changing the pill's width, so neighbors do not move. Name the group with accessibilityLabel.
 - Name and hint come from the words in label, description, trailing and badge. Set accessibilityLabel or accessibilityHint when those are custom components whose text cannot be read, and translate requiredLabel, which is spoken in place of the asterisk.
+- A group's error is a polite live region that is there before the words arrive, for Android and the web, and a new error is announced on iOS.
 
 ## Known limits and mistakes to avoid
 
@@ -32,3 +33,11 @@ React Native package of Virtari Native (snapshot 0.1.0). It mirrors the web pack
 - ChoiceRow, ChoiceCard, ChoiceChip and ChoiceGroupFrame are exported for native-radio-group. Use the checkbox and radio components in application code.
 
 Related package IDs: `native-radio-group`, `native-switch`, `native-toggle`, `native-icons`. Discover their focused skills from the catalog; do not load all packages at once.
+
+## Always
+
+- Every color, space, size, radius, type size, shadow and spring comes from the theme (`useTheme()`). Never write a literal value.
+- Every pressable is the Virtari `Pressable`, with a role, a name and a state.
+- Lay out with `start` and `end`, never `left` and `right`. Nothing may overlap or clip in right-to-left, with large text, or in a glass surface mode.
+- Search the installed source before building: a component that exists is installed with `virtari add <item>`, not rebuilt.
+- Done means typecheck, tests and the native rule check pass. The full rules and conventions are kept once, in the `virtari-react-native` skill, which is installed next to this one; [design contracts](references/design.md) links to them.

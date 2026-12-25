@@ -18,13 +18,13 @@ React Native package of Virtari Native (snapshot 0.1.0). It mirrors the web pack
 ## Integration rules
 
 - Compose Drawer, DrawerTrigger asChild and DrawerContent with DrawerHeader, DrawerTitle, DrawerDescription, DrawerBody and DrawerFooter. Bottom is the default. left and right swap sides in right-to-left.
-- A bottom or top drawer hugs its content. sizeMode full takes all the room and size sets a length, as points or as a share of the room up to 1. A bottom drawer is at most 640 wide and centered on tablets.
+- A bottom or top drawer hugs its content. sizeMode full takes all the room and size sets a length, as points or as a share of the room up to 1. A bottom or top drawer is at most 640 wide and centered in a wider window. A left or right drawer that names no size is a third of the window, between 288 and 448 points, and keeps its content clear of a notch on its side.
 - snapPoints lists the heights it can rest at, such as [0.5, 1] or [96, 1]. Values up to 1 are shares of the room on screen, larger ones are points. It opens at the last one unless defaultSnapPoint says otherwise. The footer stays in view at every height.
 - Dragging works anywhere on the drawer. In DrawerBody a pull first raises the drawer to its full height, then scrolls, and at the top of the content it lowers the drawer again.
 - The handle is drawn for you on top and bottom drawers. With several snap points it is a button that moves between them, for people who cannot drag. Translate handleLabel and closeLabel on DrawerContent.
 - offset floats the drawer away from the edges with all corners round.
 - dismissible false stops dragging, tapping outside and back from closing it. DrawerClose still works, so include one. modal false leaves the page behind usable, for a player or a map sheet.
-- When the keyboard opens the drawer moves above it and goes to its largest snap point.
+- When a docked keyboard opens the drawer moves above it and goes to its largest snap point. A floating keyboard on an iPad moves nothing.
 
 ## Known limits and mistakes to avoid
 
@@ -34,3 +34,11 @@ React Native package of Virtari Native (snapshot 0.1.0). It mirrors the web pack
 - DrawerClose also closes the nearest Dialog when it is used inside one, and DialogClose the nearest Drawer.
 
 Related package IDs: `native-dialog`, `native-popover`, `native-select`, `native-button`. Discover their focused skills from the catalog; do not load all packages at once.
+
+## Always
+
+- Every color, space, size, radius, type size, shadow and spring comes from the theme (`useTheme()`). Never write a literal value.
+- Every pressable is the Virtari `Pressable`, with a role, a name and a state.
+- Lay out with `start` and `end`, never `left` and `right`. Nothing may overlap or clip in right-to-left, with large text, or in a glass surface mode.
+- Search the installed source before building: a component that exists is installed with `virtari add <item>`, not rebuilt.
+- Done means typecheck, tests and the native rule check pass. The full rules and conventions are kept once, in the `virtari-react-native` skill, which is installed next to this one; [design contracts](references/design.md) links to them.

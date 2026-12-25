@@ -26,7 +26,8 @@
     --vds-color-on-warning: var(--vds-color-black);
     --vds-color-on-danger:  var(--vds-color-white);
     --vds-color-on-info:    var(--vds-color-white);
-    --vds-color-on-accent:  var(--vds-color-white);
+    /* The accent solid is a bright lime, so its ink is dark in every theme. */
+    --vds-color-on-accent:  oklch(0.16 0.03 130);
 
     /* ─── Primary ─── */
     --vds-color-primary-bg-subtle:    var(--vds-color-primary-2);
@@ -139,8 +140,8 @@
     --vds-color-danger-solid-active-tone: var(--vds-color-danger-11);
     --vds-color-info-solid-hover-tone:  var(--vds-color-info-10);
     --vds-color-info-solid-active-tone: var(--vds-color-info-11);
-    --vds-color-accent-solid-hover-tone:  var(--vds-color-accent-10);
-    --vds-color-accent-solid-active-tone: var(--vds-color-accent-11);
+    --vds-color-accent-solid-hover-tone:  color-mix(in oklch, var(--vds-color-accent-9), black 8%);
+    --vds-color-accent-solid-active-tone: color-mix(in oklch, var(--vds-color-accent-9), black 16%);
   }
 
   [data-theme="dark"],

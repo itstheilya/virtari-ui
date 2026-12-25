@@ -51,20 +51,28 @@ export function MarkPlot({ state, height, count, active, onActive, hit, words, o
   }, [active, leave]);
 
   const pan = usePanGesture({
+    // @ts-expect-error Not in the types. Without it, browsers block scrolling again after every render.
+    touchAction: "pan-y",
     activeOffsetX: [-6, 6],
     failOffsetY: [-10, 10],
     onActivate: (event) => { "worklet"; scheduleOnRN(move, event.x, event.y); },
     onUpdate: (event) => { "worklet"; scheduleOnRN(move, event.x, event.y); },
     onDeactivate: () => { "worklet"; scheduleOnRN(leave); },
   });
-  const press = useTapGesture({ onActivate: (event) => { "worklet"; scheduleOnRN(tap, event.x, event.y); } });
+  const press = useTapGesture({
+    // @ts-expect-error As on the pan: each gesture of the three sets it on the same view.
+    touchAction: "pan-y",
+    onActivate: (event) => { "worklet"; scheduleOnRN(tap, event.x, event.y); },
+  });
   const hover = useHoverGesture({
+    // @ts-expect-error As on the pan: each gesture of the three sets it on the same view.
+    touchAction: "pan-y",
     enabled: Platform.OS === "web",
     onUpdate: (event) => { "worklet"; scheduleOnRN(move, event.x, event.y); },
     onDeactivate: () => { "worklet"; scheduleOnRN(leave); },
   });
   const gesture = useSimultaneousGestures(pan, press, hover);
-  const step = useCallback((by: number) => onActive(Math.max(0, Math.min(count - 1, (active ?? (by > 0 ? -1 : count)) + by))), [active, count, onActive]);
+  const step = useCallback((by: number) => count > 0 && onActive(Math.max(0, Math.min(count - 1, (active ?? (by > 0 ? -1 : count)) + by))), [active, count, onActive]);
 
   return (
     <View style={{ height }} onLayout={(event) => { setWidth(event.nativeEvent.layout.width); onWidth?.(event.nativeEvent.layout.width); }}>

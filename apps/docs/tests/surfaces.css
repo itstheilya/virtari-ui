@@ -1,0 +1,5 @@
+/* Every surface mode, for the pages that compare them. An application imports one. */
+@import "@virtari-packages/surface-bordered";
+@import "@virtari-packages/surface-elevated";
+@import "@virtari-packages/surface-glass";
+@import "@virtari-packages/surface-liquid-glass";

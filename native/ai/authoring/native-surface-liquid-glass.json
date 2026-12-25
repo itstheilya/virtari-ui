@@ -1,0 +1,21 @@
+{
+  "id": "native-surface-liquid-glass",
+  "category": "foundation",
+  "description": "The liquid glass surface mode for Virtari Native: the system's Liquid Glass on iOS 26, and the blur of the glass mode elsewhere.",
+  "guidance": [
+    "Pass the mode to the provider: <VirtariProvider surfaceStyle={liquidGlass}>. It brings its own material, so Surface and the components draw it by themselves.",
+    "Bars, menus, sheets and toasts are the thin layer (66%), where only primary text is allowed. Cards and fields are thicker (82%), so secondary text stays readable.",
+    "iOS 26 and later draw the system's Liquid Glass, tinted to the contrast floor. Earlier iOS and the web blur under the same tint. Android draws a nearly opaque tint.",
+    "hasSystemGlass tells whether the system draws real Liquid Glass.",
+    "Install expo-glass-effect and expo-blur with npx expo install. The package depends on native-surface-glass for the blur."
+  ],
+  "pitfalls": [
+    "Do not draw GlassView or BlurView yourself. Surface keeps the contrast floor and the reduced transparency setting.",
+    "Over a plain canvas the mode shows nothing and costs a material per surface. Use it over colorful, moving content.",
+    "surfaceStyle takes the object, not the name. createTheme throws on a string."
+  ],
+  "related": [
+    "native-core",
+    "native-surface-glass"
+  ]
+}

@@ -7,10 +7,10 @@ description: "Use when implementing or reviewing Virtari Surfaces, glass and ele
 
 The five surface modes, the Surface component, glass on each platform, shadows and layers.
 
-- Set surfaceStyle once: tonal (default) separates by lightness, bordered by line, elevated by shadow, glass by blur, and liquid-glass by blur with a bright rim, thinner on the bars, menus and sheets that float.
+- Set surfaceStyle once, to a mode object: tonal (default, built in) separates by lightness, bordered by line, elevated by shadow, glass by blur, and liquid-glass by blur with a bright rim, thinner on the bars, menus and sheets that float.
 - Draw a panel with Surface role="surface", a bar with role="navigation" and a floating layer with role="overlay". It resolves fill, border, inner light and shadow for the mode.
-- Glass also needs glass={expoGlass} from native-glass on the provider. Without it, glass surfaces are drawn solid.
-- iOS 26 draws the system's Liquid Glass on bars and overlays and a blur on cards. Earlier iOS and the web blur under a tint. Android draws a nearly opaque tint without blur.
+- Every mode but tonal is its own install: npx virtari add surface-<mode>, or the native-surface-<mode> package. Each exports one object: bordered, elevated, glass, liquidGlass. Pass it: <VirtariProvider surfaceStyle={liquidGlass}>. A glass mode brings its own material.
+- liquidGlass draws the system's Liquid Glass on iOS 26, tinted to the contrast floor. glass, and liquidGlass on earlier iOS and the web, blur under the tint. Android draws a nearly opaque tint without blur.
 - Reduce Transparency, Increase Contrast and high contrast text turn glass solid with a border. That happens by itself.
 - Surface role="navigation" that touches the screen edge takes flat, which drops its shadow.
 

@@ -9,8 +9,9 @@ pnpm dlx virtari@latest add virtari-utilities
 pnpm dlx virtari@latest add virtari-all
 ```
 
-`init` also installs the complete portable AI skill bundle in
-`.agents/skills` and adds a managed Virtari contract to the project's
+`init` also installs the portable AI skills the project needs in
+`.agents/skills` (the start, task and foundation skills, and one skill for each
+installed item; `add` brings the skill of each item it installs) and adds a managed Virtari contract to the project's
 `AGENTS.md`. The contract requires an agent to search the local source and
 registry before creating UI, install an existing component when available,
 and use only documented Virtari variables and utilities when composing a
@@ -24,7 +25,10 @@ pnpm dlx virtari@latest skills sync
 
 Use `--no-skills` with `init` to opt out, or `--skills-dir <path>` to select a
 different project-local skill directory. `skills add <name...>` installs only
-the selected focused skills; omitting names installs the complete bundle.
+the selected focused skills, each with the skill that owns the documents it
+links. Omitting names covers what the project uses, `--area all` installs every
+skill, and `skills sync` refreshes the installed skills after an upgrade. An
+edited skill file is never replaced without `--overwrite` or `skills sync`.
 
 Run `pnpm dlx virtari@latest list` to discover every installable item. Pass one
 name for a single component, several names for a feature set, or `virtari-all`

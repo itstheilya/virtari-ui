@@ -1,7 +1,7 @@
 {
   "name": "@virtari-packages/native-editor",
   "version": "0.1.0",
-  "description": "A block editor made of native text inputs: paragraphs, headings, lists, to-dos, quotes, code, dividers and images, inline marks stored as ranges, a formatting bar above the keyboard, and Markdown in and out.",
+  "description": "A block editor made of native text inputs, with no outside dependency, that runs in Expo Go: headings, nested lists, to-dos, quotes, callouts, toggles, tables, code, images, your own blocks, marks with colors, mentions, comments, find and replace, block selection, and Markdown and HTML in and out.",
   "license": "MIT",
   "author": "Virtari",
   "homepage": "https://github.com/itstheilya/virtari-ui/tree/main/native/packages/native-editor#readme",
@@ -41,6 +41,7 @@
   "dependencies": {
     "@virtari-packages/native-code": "workspace:*",
     "@virtari-packages/native-core": "workspace:*",
+    "@virtari-packages/native-editor-toolbar": "workspace:*",
     "@virtari-packages/native-icons": "workspace:*",
     "@virtari-packages/native-primitives": "workspace:*",
     "@virtari-packages/native-utils": "workspace:*"
@@ -51,7 +52,6 @@
     "react-native": ">=0.88.0",
     "react-native-gesture-handler": "^3.3.0",
     "react-native-reanimated": "^4.7.0",
-    "react-native-safe-area-context": "^5.11.0",
     "react-native-worklets": ">=0.13.0"
   }
 }

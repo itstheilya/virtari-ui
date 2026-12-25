@@ -1,5 +1,6 @@
 import { useRef, type Ref } from "react";
-import { useComposedRefs, useDirection } from "../../lib/utils";
+import { useComposedRefs } from "../../lib/utils/useComposedRefs";
+import { useDirection } from "../../lib/utils/useDirection";
 import { useDirection as usePrimitiveDirection } from "../../lib/primitives/direction";
 
 /** Read the parent because the headless root writes its own resolved dir. */

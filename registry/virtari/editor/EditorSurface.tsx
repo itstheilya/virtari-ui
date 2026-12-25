@@ -8,7 +8,7 @@ import {
 import {
   RichTextPlugin,
 } from "@lexical/react/LexicalRichTextPlugin";
-import { cn } from "../../lib/utils";
+import { cn } from "../../lib/utils/cn";
 import { useEditorConfig } from "./context";
 import type { EditorSurfaceProps } from "./types";
 

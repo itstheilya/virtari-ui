@@ -4,7 +4,9 @@
       "id": "design-rules",
       "name": "Design rules and automatic check",
       "description": "Lookup tables for spacing, size, shape, color, elevation, type and motion, the layout rules that prevent overlapping components, and the rule IDs that virtari check enforces.",
-      "sourcePaths": ["docs/design-rules.md"],
+      "sourcePaths": [
+        "docs/design-rules.md"
+      ],
       "guidance": [
         "Follow the loop: discover the component, compose from layout primitives, run virtari check, then look at the result at 375, 768 and 1280px, in light and dark, and in RTL. Work is not done while virtari check fails; if the page cannot be rendered, say so instead of claiming it was looked at.",
         "Choose spacing by relationship: icon and label 4 or 8px, label and helper 6px, closely related siblings 12px, form fields, cards in a grid and surface slots 16px, surface edge and sections 24px. The gap prop means different distances on Stack, Cluster, Row and Section; read the gap table. A gap inside a group is always smaller than the gap between groups.",
@@ -25,7 +27,15 @@
       "id": "foundation-imports",
       "name": "Foundation imports and cascade",
       "description": "The actual package exports and stylesheet dependency order that every integration needs.",
-      "sourcePaths": ["packages/tokens/package.json", "packages/tokens/src/index.css", "packages/core/package.json", "packages/core/src/index.css", "packages/core/src/layers.css", "packages/utilities/package.json", "packages/react-layout/package.json"],
+      "sourcePaths": [
+        "packages/tokens/package.json",
+        "packages/tokens/src/index.css",
+        "packages/core/package.json",
+        "packages/core/src/index.css",
+        "packages/core/src/layers.css",
+        "packages/utilities/package.json",
+        "packages/react-layout/package.json"
+      ],
       "guidance": [
         "Import CSS with import '@virtari-packages/core'; import '@virtari-packages/tokens'; then each React package's documented /styles export. Core establishes cascade layer order before any layer is populated. Import '@virtari-packages/utilities' when using vds-u-* classes.",
         "Core declares top-level layers in this order: reset, tokens, base, components, design-system, utilities. React layout uses design-system.components; generated utility CSS uses utilities.",
@@ -44,7 +54,16 @@
       "id": "colors",
       "name": "Colors, themes and brands",
       "description": "Use semantic purpose rather than reconstructing palettes or guessing theme behavior.",
-      "sourcePaths": ["packages/tokens/src/colors.css", "packages/tokens/src/colors/primitives/neutral.css", "packages/tokens/src/colors/primitives/intents.css", "packages/tokens/src/colors/primitives/alphas.css", "packages/tokens/src/colors/semantic/index.css", "packages/tokens/src/colors/aliases.css", "packages/tokens/src/brands/virtari.css", "packages/tokens/src/brands/_template.css"],
+      "sourcePaths": [
+        "packages/tokens/src/colors.css",
+        "packages/tokens/src/colors/primitives/neutral.css",
+        "packages/tokens/src/colors/primitives/intents.css",
+        "packages/tokens/src/colors/primitives/alphas.css",
+        "packages/tokens/src/colors/semantic/index.css",
+        "packages/tokens/src/colors/aliases.css",
+        "packages/tokens/src/brands/virtari.css",
+        "packages/tokens/src/brands/_template.css"
+      ],
       "guidance": [
         "The color cascade is primitives in tokens.base, brand overrides in tokens.brand, then purpose-based semantic variables and compatibility aliases in tokens. Preserve this order.",
         "Set data-theme='light', 'dark' or 'dark-oled' on the root or a scope. Prefer --vds-color-bg, --vds-color-text and the relevant surface, interactive, status or data-viz roles in component CSS.",
@@ -64,16 +83,27 @@
       "id": "surface-styles",
       "name": "Surface styles and field tones",
       "description": "One scoped appearance contract for quiet borders, tonal fills, shadows and stronger tinted fields.",
-      "sourcePaths": ["packages/tokens/src/surface-styles.css", "packages/tokens/src/colors/semantic/background.css", "packages/tokens/src/colors/semantic/border.css", "docs/surface-styles.md"],
+      "sourcePaths": [
+        "packages/tokens/src/surface-styles.css",
+        "packages/surface-bordered/src/index.css",
+        "packages/surface-elevated/src/index.css",
+        "packages/surface-glass/src/index.css",
+        "packages/surface-liquid-glass/src/index.css",
+        "packages/tokens/src/colors/semantic/background.css",
+        "packages/tokens/src/colors/semantic/border.css",
+        "docs/surface-styles.md"
+      ],
       "guidance": [
+        "Tonal is the default and part of the tokens. Bordered, elevated, glass and liquid glass are separate installs: `virtari init --surface <mode>` or `virtari add surface-<mode>`. Install one mode, or several only when the people using the application can switch between them.",
         "Use data-surface-style='tonal', 'bordered', 'elevated', 'glass' or 'liquid-glass', set once on the document root or one large region. The default token intent is tonal. Components consume --vds-surface-*, --vds-overlay-*, --vds-navigation-bg and --vds-field-* roles, so application code uses the same roles in every mode.",
         "Glass blurs the application's own backdrop behind surfaces; liquid glass makes everything glass: surfaces, controls, bars and overlays bring their own translucent fill, tone filter and rim, so application code adds no backdrop-filter and lowers no fill's opacity. Both resolve to solid tonal values under reduced transparency, increased contrast, forced colors and where backdrop blur is unsupported. With MCP, the modes collection holds one record per mode with its rules.",
-        "Bordered uses neutral-a4 decorative surface boundaries, neutral-a6 field boundaries and neutral-a8 field hover boundaries. Elevated uses shadow-sm surfaces, shadow-lg overlays and shadow-xs fields.",
+        "Bordered uses step 6 on containers, which is decorative, and neutral-a9 on controls. Elevated uses a small shadow on surfaces and fields and a large one on overlays.",
         "Use data-field-tone='strong' on a field or group to select neutral-a4 alpha fill; use data-field-tone='default' to reset within that group. Strong deepens light surfaces and lifts dark surfaces while retaining host tint.",
-        "Colors rebind at theme, style and tone boundaries. The internal numeric intent flags retain the chosen mode through nested theme scopes; use the public attributes rather than writing those flags.",
+        "Colors rebind at theme, style and tone boundaries, so a nested theme keeps the mode around it. Variables that start with --_vds- are private to the mode packages; use the public attributes rather than writing them.",
         "Stronger contrast and forced colors preferences replace quiet boundary roles without removing semantic errors, selection or focus indicators."
       ],
       "pitfalls": [
+        "data-surface-style does nothing for a mode that is not installed: the roles stay tonal. `virtari check` reports it as VDS025.",
         "Bordered does not mean heavy borders. Quiet decorative borders are not a guaranteed 3:1 control boundary on every host.",
         "Style and tone are independent of radius mode. Do not encode a radius personality into a surface appearance name.",
         "Do not overwrite a component's validation or explicit outline behavior merely to force the global tonal mode."
@@ -83,7 +113,10 @@
       "id": "sizing",
       "name": "Control and floating-surface sizing",
       "description": "Separate control height, overlay width and spacing scales.",
-      "sourcePaths": ["packages/tokens/src/sizing.css", "packages/tokens/src/layout/primitives.css"],
+      "sourcePaths": [
+        "packages/tokens/src/sizing.css",
+        "packages/tokens/src/layout/primitives.css"
+      ],
       "guidance": [
         "The shared control-height scale --vds-size-{2xs,xs,sm,md,lg,xl,2xl,3xl} is 1.5, 1.75, 2, 2.25, 2.5, 2.75, 3.25 and 4rem. At a 16px root these are 24, 28, 32, 36, 40, 44, 52 and 64px.",
         "Use --vds-surface-width-{xs,sm,md,lg,xl,2xl} for floating panels: 20, 24, 32, 48, 64 and 80rem. Bound the panel to the available viewport.",
@@ -100,7 +133,12 @@
       "id": "spacing",
       "name": "Spacing and grouping hierarchy",
       "description": "Primitive distances plus semantic interior and page-layout relationships.",
-      "sourcePaths": ["packages/tokens/src/spacing.css", "packages/tokens/src/spacing/semantic.css", "packages/tokens/src/design-language.css", "packages/tokens/src/layout/semantic.css"],
+      "sourcePaths": [
+        "packages/tokens/src/spacing.css",
+        "packages/tokens/src/spacing/semantic.css",
+        "packages/tokens/src/design-language.css",
+        "packages/tokens/src/layout/semantic.css"
+      ],
       "guidance": [
         "Use the 35-key --vds-space-* primitive scale for supported one-off geometry. Keys 0-5, 1-5, 2-5 and 3-5 denote half steps, not negative values.",
         "Prefer semantic interior roles: surface padding=space-6, slot gap=space-4, stack gap=space-3, cluster gap=space-2 and label gap=space-1-5. At a 16px root the default hierarchy is 24 > 16 > 12 > 8 > 6px.",
@@ -117,7 +155,13 @@
       "id": "shape",
       "name": "Radius roles and concentric nesting",
       "description": "Stable component families with deliberate differences and bounded nested geometry.",
-      "sourcePaths": ["packages/tokens/src/radii/primitives.css", "packages/tokens/src/radii/modes.css", "packages/tokens/src/radii/components.css", "packages/tokens/src/radii/nesting.css", "docs/radius-audit.md"],
+      "sourcePaths": [
+        "packages/tokens/src/radii/primitives.css",
+        "packages/tokens/src/radii/modes.css",
+        "packages/tokens/src/radii/components.css",
+        "packages/tokens/src/radii/nesting.css",
+        "docs/radius-audit.md"
+      ],
       "guidance": [
         "Use data-radius='sharp', 'soft', 'round' or 'pill'; soft is the default. Component-specific --vds-radius-* roles are the integration contract, not arbitrary border-radius literals.",
         "Soft semantic xs/sm/md/lg/xl/2xl resolves to 4/8/12/20/28/32px at a 16px root. Inputs and segmented tracks use control geometry; cards and modal sheets use different surface roles.",
@@ -136,7 +180,11 @@
       "id": "typography",
       "name": "Typography, bidi and text alignment",
       "description": "Shared font, text-size and line-box roles without universal optical-offset assumptions.",
-      "sourcePaths": ["packages/tokens/src/typography.css", "packages/tokens/src/fonts.css", "packages/core/src/base.css"],
+      "sourcePaths": [
+        "packages/tokens/src/typography.css",
+        "packages/tokens/src/fonts.css",
+        "packages/core/src/base.css"
+      ],
       "guidance": [
         "Typography supplies normal/medium/semibold/bold weights, sans/Latin/mono stacks, xs through 6xl sizes, six line-height roles and six tracking roles.",
         "The default sans stack starts Vazirmatn then Inter; the Latin stack starts Inter; the mono stack starts JetBrains Mono. The root font import fetches Vazirmatn and Inter from Google Fonts.",
@@ -154,7 +202,15 @@
       "id": "motion",
       "name": "Motion, transitions and effects",
       "description": "Reusable duration/easing pairs with reduced-motion behavior and explicit effect roles.",
-      "sourcePaths": ["packages/tokens/src/motion.css", "packages/tokens/src/transition.css", "packages/tokens/src/shadows.css", "packages/tokens/src/opacity.css", "packages/tokens/src/filter.css", "packages/tokens/src/gradient.css", "packages/tokens/src/design-language.css"],
+      "sourcePaths": [
+        "packages/tokens/src/motion.css",
+        "packages/tokens/src/transition.css",
+        "packages/tokens/src/shadows.css",
+        "packages/tokens/src/opacity.css",
+        "packages/tokens/src/filter.css",
+        "packages/tokens/src/gradient.css",
+        "packages/tokens/src/design-language.css"
+      ],
       "guidance": [
         "Use duration roles 50/100/200/300/400/500ms and easing roles in, out, in-out, bounce, spring, ios, swift or fluid. Transition presets pair a duration with easing, for example transition: opacity var(--vds-transition-base).",
         "The liquid springs --vds-spring-press, swell, slide, settle, bud, gel and quick are damped springs sampled as linear(). Each is always paired with its own duration token, for example transition: scale var(--vds-spring-press-duration) var(--vds-spring-press). Use them for movement and scale, never for opacity or color. With MCP, the motion collection says what each role is for.",
@@ -176,7 +232,18 @@
       "id": "layout-utilities",
       "name": "React layout utilities",
       "description": "Semantic page primitives and small reusable arrangements instead of repeated bespoke wrappers.",
-      "sourcePaths": ["packages/react-layout/src/index.ts", "packages/react-layout/src/Main.tsx", "packages/react-layout/src/Section.tsx", "packages/react-layout/src/Container.tsx", "packages/react-layout/src/Row.tsx", "packages/react-layout/src/Col.tsx", "packages/react-layout/src/Grid.tsx", "packages/react-layout/src/Stack.tsx", "packages/react-layout/src/Sidebar.tsx", "packages/tokens/src/layout/semantic.css"],
+      "sourcePaths": [
+        "packages/react-layout/src/index.ts",
+        "packages/react-layout/src/Main.tsx",
+        "packages/react-layout/src/Section.tsx",
+        "packages/react-layout/src/Container.tsx",
+        "packages/react-layout/src/Row.tsx",
+        "packages/react-layout/src/Col.tsx",
+        "packages/react-layout/src/Grid.tsx",
+        "packages/react-layout/src/Stack.tsx",
+        "packages/react-layout/src/Sidebar.tsx",
+        "packages/tokens/src/layout/semantic.css"
+      ],
       "guidance": [
         "Import Main, Section, Container, Row, Col, Stack, Cluster, Grid, Sidebar and Center from '@virtari-packages/react-layout'; load '@virtari-packages/react-layout/styles'.",
         "Use Main for the document's dominant landmark; it defaults id='main', tabIndex=-1, padding='none' and gutter='none'. Section owns page bands and an optional inner container.",
@@ -196,7 +263,12 @@
       "id": "css-utilities",
       "name": "CSS utilities and selector grammar",
       "description": "Finite generated token-backed utilities, grouped independently from React helpers.",
-      "sourcePaths": ["packages/utilities/scripts/generate.mjs", "packages/utilities/package.json", "packages/tokens/src/breakpoints.css", "packages/core/src/utilities.css"],
+      "sourcePaths": [
+        "packages/utilities/scripts/generate.mjs",
+        "packages/utilities/package.json",
+        "packages/tokens/src/breakpoints.css",
+        "packages/core/src/utilities.css"
+      ],
       "guidance": [
         "The canonical generator emits vds-u-* classes in the utilities layer. Import '@virtari-packages/utilities'. Supported families are display, spacing, gap, flex/alignment, grid, logical sizing, position/inset, overflow and semantic z-index.",
         "Spacing fragments are m/p (all), mi/pi (inline), mb/pb (block), mis/pis and mie/pie (inline start/end), mbs/pbs and mbe/pbe (block start/end). Example: vds-u-pi-4 is padding-inline: var(--vds-space-4).",
@@ -219,7 +291,12 @@
       "id": "stacking-focus-scroll",
       "name": "Stacking, focus and native scrolling",
       "description": "Shared interaction infrastructure beyond component-specific visuals.",
-      "sourcePaths": ["packages/tokens/src/z-index.css", "packages/tokens/src/sizing.css", "packages/core/src/base.css", "packages/core/src/reset.css"],
+      "sourcePaths": [
+        "packages/tokens/src/z-index.css",
+        "packages/tokens/src/sizing.css",
+        "packages/core/src/base.css",
+        "packages/core/src/reset.css"
+      ],
       "guidance": [
         "Use semantic --vds-z-* roles. Overlay=1300 and modal=1400 sit below dropdown=1500 and popover=1600; toast=1700 and tooltip=1800 remain above these roles.",
         "Global focus-visible uses the shared ring color and 2px width/offset roles. A component may draw an equivalent shadow or inset indicator where its geometry requires it.",
@@ -236,7 +313,16 @@
       "id": "js-utils",
       "name": "JavaScript and React utilities",
       "description": "Shared class, ref, native-form, direction and keyboard behavior with explicit contracts.",
-      "sourcePaths": ["packages/utils/src/index.ts", "packages/utils/src/cn.ts", "packages/utils/src/useComposedRefs.ts", "packages/utils/src/useFormReset.ts", "packages/utils/src/useDirection.ts", "packages/utils/src/useHotkey.ts", "packages/utils/src/keyboard.ts", "packages/utils/src/keyboardPlatform.ts"],
+      "sourcePaths": [
+        "packages/utils/src/index.ts",
+        "packages/utils/src/cn.ts",
+        "packages/utils/src/useComposedRefs.ts",
+        "packages/utils/src/useFormReset.ts",
+        "packages/utils/src/useDirection.ts",
+        "packages/utils/src/useHotkey.ts",
+        "packages/utils/src/keyboard.ts",
+        "packages/utils/src/keyboardPlatform.ts"
+      ],
       "guidance": [
         "Import helpers from '@virtari-packages/utils'. cn joins truthy string arguments; useComposedRefs combines object/callback refs and supports React 19 callback cleanup.",
         "controlText groups adjacent plain text in vds-control-text spans and preserves consumer elements/fragments. Core supplies font-metric text-box trimming for supported browsers, with ordinary line boxes as fallback. Use this inside icon/text flex rows instead of fixed per-label transforms; arbitrary custom child components keep their own typography.",
@@ -256,11 +342,136 @@
     }
   ],
   "packages": [
-    {"id":"tokens","category":"foundations","description":"CSS design tokens with theme, surface, radius, spacing, layout, typography and motion roles.","guidance":["Load '@virtari-packages/tokens' once, or use only package.json-listed granular exports with their dependencies.","Retrieve exact token names, values and scopes from source-derived inventories; use semantic/component roles for application intent.","Validate theme/style/tone/radius combinations on the actual composed host."],"pitfalls":["CSS package: no React named exports and no /styles entry.","Root import loads external Google Fonts CSS.","Some alias families resolve only at their declaration scope; do not assume every low-level descendant override propagates transitively."],"related":["core","utilities","react-layout","react-text"]},
-    {"id":"core","category":"foundations","description":"Global CSS reset, cascade ordering, base typography, focus, native scrolling and visually hidden helpers.","guidance":["Import '@virtari-packages/core' before token CSS to establish layer order first; the only public export is the root stylesheet.","Core declares reset, tokens, base, components, design-system and utilities layer order.","Preserve focus visibility, forced-colors support and native input semantics when adding application overrides."],"pitfalls":["Generic README examples for named JS imports and /styles do not match current package exports.","The tokens dependency does not automatically load token CSS.","Core does not include the full generated vds-u-* utility catalog."],"related":["tokens","utilities","react-scroll-area","react-visually-hidden"]},
-    {"id":"utilities","category":"utilities","description":"Finite generated vds-u-* CSS classes for layout, spacing, sizing, positioning, overflow and z-index.","guidance":["Import '@virtari-packages/utilities' with token CSS; there is no separate /styles entry.","Use exact catalog entries and breakpoint prefixes, such as vds-u-pi-4 and md:vds-u-grid-cols-3.","The generator at packages/utilities/scripts/generate.mjs is the authoritative class source; rebuild rather than editing dist."],"pitfalls":["Do not invent Tailwind syntax, color utilities, arbitrary values or state variants.","Logical mb/pb means both block edges, not physical bottom.","Only the documented scale subsets are generated for gap and sizing."],"related":["tokens","core","react-layout","utils"]},
-    {"id":"utils","category":"utilities","description":"JavaScript and React helpers for class joining, refs, native reset, direction and platform-aware shortcuts.","guidance":["Import named helpers from '@virtari-packages/utils'; it has no stylesheet.","Use the same mod-based shortcut string for binding, visual keys and spoken/ARIA labels.","Keep native form cancellation and React ref cleanup contracts intact when composing controls."],"pitfalls":["cn accepts truthy strings, not object syntax or conflict-merging semantics.","Direction updates are driven by dir attribute observation.","Shortcut presentation does not itself register a key handler."],"related":["react-kbd","react-command","react-form","react-layout","utilities"]},
-    {"id":"react-layout","category":"layout","description":"Semantic page regions and composable Stack, Cluster, Grid, split Sidebar and Center arrangements.","guidance":["Import components from '@virtari-packages/react-layout' and CSS from '@virtari-packages/react-layout/styles'.","Choose Main/Section/Container for page structure and Stack/Cluster/Grid or Row/Col for internal arrangements.","Use the actual responsive span and semantic gap props; scope layout token overrides for deliberate page requirements."],"pitfalls":["The layout Sidebar is a two-child split, not react-sidebar app navigation.","Avoid duplicate visible Main landmarks.","Recursive Stack margins and visual ordering can conflict with child component geometry or reading order."],"related":["tokens","utilities","utils","react-sidebar","react-header"]},
-    {"id":"color-engine","category":"foundations","description":"Framework-agnostic OKLCH scale generation, brand-aware neutral recommendations, accent harmony suggestions, WCAG contrast selection and portable Virtari theme export.","guidance":["Install 'virtari-color-engine' for headless use, or add its editable source through the Virtari source registry.","Use NEUTRAL_PALETTE_PRESETS for curated named gray foundations and recommendNeutralPalette(primary, accent?) for an automatic brand-aware neutral tint.","Use generateNeutralScale for tinted gray palettes, suggestAccents for color-theory candidates and generateVirtariTheme for complete light, dark and dark-oled token documents.","For a No Accent system, pass neutralAccent: true. Components retain their accent token roles, but those roles resolve to the neutral scale; do not introduce another brand color role.","Use themeToCss or themeToJson for portable outputs. The CSS export binds Virtari primitive scales and the canonical on-primary and on-accent foreground roles.","Use chooseForeground and contrastRatio for opaque sRGB pairs, then validate the final composited interface in its real states."],"pitfalls":["The contrast result covers the supplied color pair; it does not establish page-level WCAG conformance.","Do not present WCAG 3 or APCA as stable conformance standards.","Virtari color themes use Primary, Accent and Neutral roles. Keep Accent naming consistent across code and documentation.","Do not create parallel color variables when a generated Virtari role already exists."],"related":["tokens","react-color-picker","react-layout"]}
+    {
+      "id": "tokens",
+      "category": "foundations",
+      "description": "CSS design tokens with theme, surface, radius, spacing, layout, typography and motion roles.",
+      "guidance": [
+        "Load '@virtari-packages/tokens' once, or use only package.json-listed granular exports with their dependencies.",
+        "Retrieve exact token names, values and scopes from source-derived inventories; use semantic/component roles for application intent.",
+        "Validate theme/style/tone/radius combinations on the actual composed host."
+      ],
+      "pitfalls": [
+        "CSS package: no React named exports and no /styles entry.",
+        "Root import loads external Google Fonts CSS.",
+        "Some alias families resolve only at their declaration scope; do not assume every low-level descendant override propagates transitively."
+      ],
+      "related": [
+        "core",
+        "utilities",
+        "react-layout",
+        "react-text"
+      ]
+    },
+    {
+      "id": "core",
+      "category": "foundations",
+      "description": "Global CSS reset, cascade ordering, base typography, focus, native scrolling and visually hidden helpers.",
+      "guidance": [
+        "Import '@virtari-packages/core' before token CSS to establish layer order first; the only public export is the root stylesheet.",
+        "Core declares reset, tokens, base, components, design-system and utilities layer order.",
+        "Preserve focus visibility, forced-colors support and native input semantics when adding application overrides."
+      ],
+      "pitfalls": [
+        "Generic README examples for named JS imports and /styles do not match current package exports.",
+        "The tokens dependency does not automatically load token CSS.",
+        "Core does not include the full generated vds-u-* utility catalog."
+      ],
+      "related": [
+        "tokens",
+        "utilities",
+        "react-scroll-area",
+        "react-visually-hidden"
+      ]
+    },
+    {
+      "id": "utilities",
+      "category": "utilities",
+      "description": "Finite generated vds-u-* CSS classes for layout, spacing, sizing, positioning, overflow and z-index.",
+      "guidance": [
+        "Import '@virtari-packages/utilities' with token CSS; there is no separate /styles entry.",
+        "Use exact catalog entries and breakpoint prefixes, such as vds-u-pi-4 and md:vds-u-grid-cols-3.",
+        "The generator at packages/utilities/scripts/generate.mjs is the authoritative class source; rebuild rather than editing dist."
+      ],
+      "pitfalls": [
+        "Do not invent Tailwind syntax, color utilities, arbitrary values or state variants.",
+        "Logical mb/pb means both block edges, not physical bottom.",
+        "Only the documented scale subsets are generated for gap and sizing."
+      ],
+      "related": [
+        "tokens",
+        "core",
+        "react-layout",
+        "utils"
+      ]
+    },
+    {
+      "id": "utils",
+      "category": "utilities",
+      "description": "JavaScript and React helpers for class joining, refs, native reset, direction and platform-aware shortcuts.",
+      "guidance": [
+        "Import named helpers from '@virtari-packages/utils'; it has no stylesheet.",
+        "Use the same mod-based shortcut string for binding, visual keys and spoken/ARIA labels.",
+        "Keep native form cancellation and React ref cleanup contracts intact when composing controls."
+      ],
+      "pitfalls": [
+        "cn accepts truthy strings, not object syntax or conflict-merging semantics.",
+        "Direction updates are driven by dir attribute observation.",
+        "Shortcut presentation does not itself register a key handler."
+      ],
+      "related": [
+        "react-kbd",
+        "react-command",
+        "react-form",
+        "react-layout",
+        "utilities"
+      ]
+    },
+    {
+      "id": "react-layout",
+      "category": "layout",
+      "description": "Semantic page regions and composable Stack, Cluster, Grid, split Sidebar and Center arrangements.",
+      "guidance": [
+        "Import components from '@virtari-packages/react-layout' and CSS from '@virtari-packages/react-layout/styles'.",
+        "Choose Main/Section/Container for page structure and Stack/Cluster/Grid or Row/Col for internal arrangements.",
+        "Use the actual responsive span and semantic gap props; scope layout token overrides for deliberate page requirements."
+      ],
+      "pitfalls": [
+        "The layout Sidebar is a two-child split, not react-sidebar app navigation.",
+        "Avoid duplicate visible Main landmarks.",
+        "Recursive Stack margins and visual ordering can conflict with child component geometry or reading order."
+      ],
+      "related": [
+        "tokens",
+        "utilities",
+        "utils",
+        "react-sidebar",
+        "react-header"
+      ]
+    },
+    {
+      "id": "color-engine",
+      "category": "foundations",
+      "description": "Framework-agnostic OKLCH scale generation, brand-aware neutral recommendations, accent harmony suggestions, WCAG contrast selection and portable Virtari theme export.",
+      "guidance": [
+        "Install 'virtari-color-engine' for headless use, or add its editable source through the Virtari source registry.",
+        "Use NEUTRAL_PALETTE_PRESETS for curated named gray foundations and recommendNeutralPalette(primary, accent?) for an automatic brand-aware neutral tint.",
+        "Use generateNeutralScale for tinted gray palettes, suggestAccents for color-theory candidates and generateVirtariTheme for complete light, dark and dark-oled token documents.",
+        "For a No Accent system, pass neutralAccent: true. Components retain their accent token roles, but those roles resolve to the neutral scale; do not introduce another brand color role.",
+        "Use themeToCss or themeToJson for portable outputs. The CSS export binds Virtari primitive scales and the canonical on-primary and on-accent foreground roles.",
+        "Use chooseForeground and contrastRatio for opaque sRGB pairs, then validate the final composited interface in its real states."
+      ],
+      "pitfalls": [
+        "The contrast result covers the supplied color pair; it does not establish page-level WCAG conformance.",
+        "Do not present WCAG 3 or APCA as stable conformance standards.",
+        "Virtari color themes use Primary, Accent and Neutral roles. Keep Accent naming consistent across code and documentation.",
+        "Do not create parallel color variables when a generated Virtari role already exists."
+      ],
+      "related": [
+        "tokens",
+        "react-color-picker",
+        "react-layout"
+      ]
+    }
   ]
 }

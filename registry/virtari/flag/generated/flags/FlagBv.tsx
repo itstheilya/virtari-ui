@@ -1,34 +1,7 @@
 // AUTO-GENERATED. DO NOT EDIT. Source: flag-icons/flags/4x3/bv.svg
-import { useId, type FC } from "react";
-import { cn } from "../../../../lib/utils";
-import type { FlagCoreProps } from "../../Flag";
+import { defineScopedFlag } from "../../defineFlag";
 
-const FlagBv: FC<FlagCoreProps> = ({
-  size,
-  rounded = true,
-  title,
-  className,
-  style,
-  ...rest
-}) => {
-  const uid = `${useId().replace(/[^\w-]/g, "")}-`;
-
-  return (
-  <svg
-    xmlns="http://www.w3.org/2000/svg"
-    viewBox="0 0 640 480"
-    className={cn("vds-flag", className)}
-    data-size={typeof size === "string" ? size : undefined}
-    data-rounded={rounded === false ? undefined : rounded === "full" ? "full" : ""}
-    data-code="bv"
-    role={title ? "img" : undefined}
-    aria-hidden={title ? undefined : true}
-    aria-label={title}
-    focusable="false"
-    style={typeof size === "number" ? { inlineSize: size, ...style } : style}
-    {...rest}
-  >
-    {title ? <title>{title}</title> : null}
+const FlagBv = /* @__PURE__ */ defineScopedFlag("bv", "0 0 640 480", (uid) => <>
     <defs>
     <clipPath id={`${uid}bv-a`}>
       <path fillOpacity=".7" d="M0 0h640v480H0z"/>
@@ -40,8 +13,6 @@ const FlagBv: FC<FlagCoreProps> = ({
     <path fill="#003897" d="M196.7-25.4H261v535.7h-64.5z"/>
     <path fill="#003897" d="M-27.6 224.8h698v63.5h-698z"/>
   </g>
-  </svg>
-  );
-};
+</>);
 
 export default FlagBv;

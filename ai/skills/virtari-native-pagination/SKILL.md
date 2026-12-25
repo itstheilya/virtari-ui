@@ -23,7 +23,7 @@ React Native package of Virtari Native (snapshot 0.1.0). It mirrors the web pack
 - Prev and Next are chevrons that mirror in right-to-left. Give them children for buttons with words.
 - Rows per page is a segmented control of pageSizeOptions, because a few sizes are better seen at once on a phone than opened from a menu. Reset page to 0 when the size changes.
 - Pass labels to translate every built-in word: navigation, previous, next, page(number), rowsPerPage and range({ start, end, total }).
-- siblingCount is how many numbers show in the middle window. The default 3 keeps the row within a phone's width; the window keeps its size at both ends.
+- siblingCount is how many numbers show in the middle window. Left out, it is 3 on a phone and 5 or 7 where the control's own width has room for full-size cells, so it also fits a narrow column on a tablet. The window keeps its size at both ends.
 
 ## Known limits and mistakes to avoid
 
@@ -34,3 +34,11 @@ React Native package of Virtari Native (snapshot 0.1.0). It mirrors the web pack
 - The default size is sm, 40 points high, as on the web. Page numbers narrow down to 28 points wide to fit, so prefer md or lg where there is room.
 
 Related package IDs: `native-table`, `native-data-table`, `native-segmented-control`. Discover their focused skills from the catalog; do not load all packages at once.
+
+## Always
+
+- Every color, space, size, radius, type size, shadow and spring comes from the theme (`useTheme()`). Never write a literal value.
+- Every pressable is the Virtari `Pressable`, with a role, a name and a state.
+- Lay out with `start` and `end`, never `left` and `right`. Nothing may overlap or clip in right-to-left, with large text, or in a glass surface mode.
+- Search the installed source before building: a component that exists is installed with `virtari add <item>`, not rebuilt.
+- Done means typecheck, tests and the native rule check pass. The full rules and conventions are kept once, in the `virtari-react-native` skill, which is installed next to this one; [design contracts](references/design.md) links to them.

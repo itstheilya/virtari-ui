@@ -13,7 +13,7 @@ Copy the source into an app that is [set up for Virtari Native](https://github.c
 npx virtari add select
 ```
 
-It uses `@tabler/icons-react-native`, `react-native-gesture-handler`, `react-native-reanimated`, `react-native-safe-area-context`, `react-native-worklets`. The package itself is not on a registry yet.
+It uses `@tabler/icons-react-native`, `react-native-gesture-handler`, `react-native-reanimated`. The package itself is not on a registry yet.
 
 The app needs one `VirtariProvider` at its root. See the [Virtari Native README](https://github.com/itstheilya/virtari-ui/tree/main/native#readme).
 
@@ -53,8 +53,8 @@ From the example page (`In a form`):
 ## Good to know
 
 - Compose Select > SelectTrigger > SelectValue, and SelectContent with SelectItem. value, defaultValue and onValueChange belong on Select. size, appearance, loading, clearable and invalid belong on SelectTrigger. An empty string is no selection.
-- SelectContent chooses its form from the number of items: up to eight open as a menu under the field, more open as a bottom sheet with search. Force it with presentation="menu" or "sheet", and turn search on or off with searchable.
-- In a menu, hold the field, slide to an item and let go. A sheet closes when it is pulled down by its top, or by the list once that is at its start.
+- SelectContent chooses its form from the number of items: up to eight open as a menu under the field, more open as a sheet with search. Force it with presentation="menu" or "sheet", and turn search on or off with searchable.
+- In a menu, hold the field, slide to an item and let go. In a compact window the sheet is a bottom sheet that closes when it is pulled down by its top, or by the list once that is at its start. In a medium or expanded window it opens as a popover at the field, and in a short one, such as a phone on its side, as a centred panel that uses the height there is. The title and the close or Done button stay in reach while the list scrolls. Search text, scroll and selection survive a turn of the device.
 - Wrap the control in SelectField, or any field that provides FieldContext. The trigger takes its name, hint, error, required, disabled and read-only state from there, and the sheet takes its title. Without a field, pass accessibilityLabel.
 - Give SelectItem a textValue when its children are more than text. Search and screen readers use it.
 - clearable shows a button while something is selected. It empties the value itself, then calls onClear. The web only calls onClear.
@@ -63,6 +63,7 @@ From the example page (`In a form`):
 - ComboboxOptions draws only the rows near the screen, so thousands of items are fine. There is no virtualized prop.
 - Translate the built-in words: searchPlaceholder, emptyMessage, closeLabel, doneLabel, clearLabel and removeLabel.
 - The search field waits for a tap, so the keyboard does not cover the list at once. Set autoFocus on ComboboxInput when typing is the only sensible start.
+- Sheet, useSheetScroll and useSheetMode come from native-primitives and are exported here too. Use them for a picker of your own.
 
 ## Limits and mistakes to avoid
 
@@ -74,6 +75,6 @@ From the example page (`In a form`):
 
 ## Exports
 
-`Select`, `SelectTrigger`, `SelectValue`, `SelectContent`, `SelectItem`, `SelectGroup`, `SelectLabel`, `SelectSeparator`, `SelectEmpty`, `SelectProps` (type), `SelectTriggerProps` (type), `SelectValueProps` (type), `SelectContentProps` (type), `SelectItemProps` (type), `SelectGroupProps` (type), `SelectLabelProps` (type), `SelectEmptyProps` (type), `SelectAppearance` (type), `SelectPresentation` (type), `SelectSize` (type), `SelectField`, `SelectFieldProps` (type), `Combobox`, `ComboboxTrigger`, `ComboboxContent`, `ComboboxInput`, `ComboboxList`, `ComboboxOptions`, `ComboboxItem`, `ComboboxGroup`, `ComboboxEmpty`, `ComboboxLoading`, `ComboboxSeparator`, `ComboboxProps` (type), `ComboboxSize` (type), `ComboboxAppearance` (type), `ComboboxTriggerProps` (type), `ComboboxContentProps` (type), `ComboboxInputProps` (type), `ComboboxListProps` (type), `ComboboxOptionsProps` (type), `ComboboxItemProps` (type), `ComboboxGroupProps` (type), `ComboboxEmptyProps` (type), `ComboboxLoadingProps` (type), `useComboboxContext`, `ComboboxContextValue` (type), `ComboboxFilter` (type), `ComboboxItemData` (type), `UseComboboxProps` (type), `Sheet`, `useSheetScroll`, `SheetProps` (type), `SheetScroll` (type), `SearchField`, `SearchFieldProps` (type), `OptionLabel`, `OptionNote`, `OptionRow`, `OptionSeparator`, `OptionRowProps` (type), `foldText`.
+`Select`, `SelectTrigger`, `SelectValue`, `SelectContent`, `SelectItem`, `SelectGroup`, `SelectLabel`, `SelectSeparator`, `SelectEmpty`, `SelectProps` (type), `SelectTriggerProps` (type), `SelectValueProps` (type), `SelectContentProps` (type), `SelectItemProps` (type), `SelectGroupProps` (type), `SelectLabelProps` (type), `SelectEmptyProps` (type), `SelectAppearance` (type), `SelectPresentation` (type), `SelectSize` (type), `SelectField`, `SelectFieldProps` (type), `Combobox`, `ComboboxTrigger`, `ComboboxContent`, `ComboboxInput`, `ComboboxList`, `ComboboxOptions`, `ComboboxItem`, `ComboboxGroup`, `ComboboxEmpty`, `ComboboxLoading`, `ComboboxSeparator`, `ComboboxProps` (type), `ComboboxSize` (type), `ComboboxAppearance` (type), `ComboboxTriggerProps` (type), `ComboboxContentProps` (type), `ComboboxInputProps` (type), `ComboboxListProps` (type), `ComboboxOptionsProps` (type), `ComboboxItemProps` (type), `ComboboxGroupProps` (type), `ComboboxEmptyProps` (type), `ComboboxLoadingProps` (type), `useComboboxContext`, `ComboboxContextValue` (type), `ComboboxFilter` (type), `ComboboxItemData` (type), `UseComboboxProps` (type), `Sheet`, `useSheetScroll`, `SheetProps`, `SheetScroll`, `SearchField`, `SearchFieldProps` (type), `OptionLabel`, `OptionNote`, `OptionRow`, `OptionSeparator`, `OptionRowProps` (type), `foldText`.
 
 MIT licensed.

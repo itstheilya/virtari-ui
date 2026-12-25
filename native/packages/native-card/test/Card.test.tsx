@@ -30,3 +30,18 @@ test("only the outer sections carry the card's outer padding", async () => {
   expect([style("body").paddingTop, style("body").paddingBottom]).toEqual([12, 0]);
   expect([style("foot").paddingTop, style("foot").paddingBottom]).toEqual([12, 16]);
 });
+
+test("title and description stop at a reading width, unless they are centred or given a width", async () => {
+  await render(
+    <Card><CardHeader>
+      <CardTitle testID="title">Report</CardTitle>
+      <CardDescription testID="words">May</CardDescription>
+      <CardDescription testID="centred" align="center">May</CardDescription>
+      <CardDescription testID="own" style={{ maxWidth: 900 }}>May</CardDescription>
+    </CardHeader></Card>,
+  );
+  expect(style("title").maxWidth).toBe(630);
+  expect(style("words").maxWidth).toBe(630);
+  expect(style("centred").maxWidth).toBeUndefined();
+  expect(style("own").maxWidth).toBe(900);
+});

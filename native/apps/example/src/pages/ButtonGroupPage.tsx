@@ -24,6 +24,10 @@ export function ButtonGroupPage() {
         <ButtonGroup fullWidth size="lg" accessibilityLabel="Answer"><Button variant="outline" color="contrast">Decline</Button><Button>Accept</Button></ButtonGroup>
         <ButtonGroup fullWidth attached variant="outline" accessibilityLabel="Zoom"><Button>Out</Button><Button>Fit</Button><Button>In</Button></ButtonGroup>
       </Demo>
+      <Demo title="When it does not fit" description="Equal shares stack, and a joined bar becomes a column, once the labels would no longer fit side by side.">
+        <ButtonGroup fullWidth accessibilityLabel="Subscription"><Button variant="outline" color="contrast">Keep my current plan</Button><Button>Upgrade to the yearly plan</Button></ButtonGroup>
+        <ButtonGroup attached variant="outline" color="contrast" accessibilityLabel="Range"><Button>Last seven days</Button><Button>Last thirty days</Button><Button>This quarter</Button><Button>All time</Button></ButtonGroup>
+      </Demo>
       <Demo title="Vertical">
         <ButtonGroup orientation="vertical" attached variant="outline" color="contrast" accessibilityLabel="Order"><Button>Move up</Button><Button>Move down</Button><Button>Remove</Button></ButtonGroup>
       </Demo>

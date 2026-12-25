@@ -68,7 +68,7 @@ function RadarPlot({ data, axis, max, filled, round, state }: { data: readonly C
       overlay={(width) => {
         const { cx, cy, radius } = layout(width);
         const line = theme.fontSize.xs * PixelRatio.getFontScale() * 1.4;
-        const spot = active === null ? null : polar(cx, cy, radius * Math.max(0, ...visible.map((s) => reach(toNumber(row?.[s.series.key])))), angle(active));
+        const spot = active === null ? null : polar(cx, cy, radius * Math.max(0, ...visible.map((s) => reach(toNumber(row?.[s.series.key]) || 0))), angle(active));
         return (
           <>
             {data.map((item, i) => {

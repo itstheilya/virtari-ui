@@ -1,4 +1,4 @@
-import { cn } from "../../lib/utils";
+import { cn } from "../../lib/utils/cn";
 import { useId, useMemo, type ComponentPropsWithoutRef, type ReactNode, type Ref } from "react";
 import { IconAlertCircle } from "../icons";
 import { CheckboxGroupContext } from "./context";

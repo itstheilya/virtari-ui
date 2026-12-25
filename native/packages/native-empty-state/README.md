@@ -44,6 +44,7 @@ From the example page (`First use`):
 - orientation="horizontal" puts the icon beside the words, for a band inside a page.
 - EmptyStateTitle is a level 3 heading. Set level to fit the screen.
 - The parts follow one another in once, when it appears. Reduced motion shows them at once.
+- It is at most 320, 448 or 576 points wide by size and centres itself, so it reads the same on a phone and in the middle of a tablet. Set maxWidth in style to change that.
 
 ## Limits and mistakes to avoid
 

@@ -1,11 +1,11 @@
 import { Children, cloneElement, isValidElement, useEffect, useMemo, useState, type ReactElement, type ReactNode, type Ref } from "react";
-import { StyleSheet, View, type ViewProps } from "react-native";
+import { StyleSheet, View, useWindowDimensions, type LayoutChangeEvent, type ViewProps } from "react-native";
 import Animated, { useAnimatedStyle, useSharedValue, withDelay } from "react-native-reanimated";
 import IconCheck from "@tabler/icons-react-native/IconCheck";
 import IconX from "@tabler/icons-react-native/IconX";
 import { BaseText, ContentStyleContext, useDirection, useReducedMotion, useTheme } from "../../lib/core";
 import { Icon } from "../icons";
-import { fadeTo, springTo, type ViewRef } from "../../lib/utils";
+import { composeHandlers, fadeTo, springTo, type ViewRef } from "../../lib/utils";
 import {
   CONNECTOR_MIN, ENTER, RING, STEPPER_SIZES, indicatorPaint, stepperPaint, travelDelays,
   type StepperAnimation, type StepperLine, type StepperOrientation, type StepperSize, type StepperStepStatus, type StepperTone, type StepperVariant,
@@ -16,6 +16,8 @@ export interface StepperProps extends Omit<ViewProps, "ref" | "role" | "children
   /** Index of the current step, from 0. Pass the number of steps when all are done. */
   activeStep: number;
   orientation?: StepperOrientation;
+  /** A horizontal stepper narrower than this many points lays out vertically. About 80 per step keeps labels readable. */
+  collapseAt?: number;
   size?: StepperSize;
   variant?: StepperVariant;
   tone?: StepperTone;
@@ -29,10 +31,14 @@ export interface StepperProps extends Omit<ViewProps, "ref" | "role" | "children
 }
 
 export function Stepper({
-  activeStep, orientation = "horizontal", size = "md", variant = "default", tone = "primary", animation = "slide", line = "solid",
-  statusLabels, accessibilityLabel = "Progress steps", style, children, ref, ...props
+  activeStep, orientation: wanted = "horizontal", collapseAt, size = "md", variant = "default", tone = "primary", animation = "slide", line = "solid",
+  statusLabels, accessibilityLabel = "Progress steps", style, onLayout, children, ref, ...props
 }: StepperProps) {
   const theme = useTheme();
+  // Its own width decides. Until that is known the window is the guess, so a phone starts out right.
+  const window = useWindowDimensions();
+  const [width, setWidth] = useState<number | null>(null);
+  const orientation = wanted === "horizontal" && collapseAt !== undefined && (width ?? window.width) < collapseAt ? "vertical" : wanted;
   const steps = Children.toArray(children);
   const [moved, setMoved] = useState({ from: activeStep, to: activeStep });
   if (moved.to !== activeStep) setMoved({ from: moved.to, to: activeStep });
@@ -48,6 +54,7 @@ export function Stepper({
         accessibilityLabel={accessibilityLabel}
         {...props}
         ref={ref}
+        onLayout={collapseAt === undefined ? onLayout : composeHandlers(onLayout, (event: LayoutChangeEvent) => setWidth(event.nativeEvent.layout.width))}
         style={[orientation === "horizontal" ? styles.row : null, { gap: orientation === "horizontal" ? 0 : theme.space[1] }, style]}
       >
         {steps.map((child, index) => (isValidElement(child) ? cloneElement(child as ReactElement<StepperStepProps>, { index }) : child))}
@@ -222,7 +229,7 @@ export function StepperIndicator({ index = 0, status = "pending", style, childre
       ]}
     >
       <ContentStyleContext.Provider value={content}>
-        {children ?? (status === "complete" ? <Icon icon={IconCheck} stroke={2.5} /> : status === "error" ? <Icon icon={IconX} stroke={2.5} /> : <BaseText>{index + 1}</BaseText>)}
+        {children ?? (status === "complete" ? <Icon icon={IconCheck} stroke={2.5} /> : status === "error" ? <Icon icon={IconX} stroke={2.5} /> : <BaseText maxFontSizeMultiplier={1.3}>{index + 1}</BaseText>)}
       </ContentStyleContext.Provider>
     </Animated.View>
   );

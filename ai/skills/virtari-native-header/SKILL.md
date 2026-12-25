@@ -23,7 +23,9 @@ React Native package of Virtari Native (snapshot 0.1.0). It mirrors the web pack
 - With scroll, each row has a sticky mode: none scrolls away, always stays, smart returns on the way up, collapse folds past collapseAt.
 - For the iOS pattern use HeaderMain sticky="always" with a HeaderTitle, and a HeaderLargeTitle with the same words. The small title fades in when the large one has left.
 - transparent="at-top" keeps the header clear until the page moves under it.
-- It pads the status bar by itself. Set safeArea={false} inside a safe area view.
+- It pads the status bar by itself, and the sides when a notch or camera is there in landscape. Set safeArea={false} inside a safe area view.
+- In a window under 480 points high, such as a phone on its side, a row without height is 48 points instead of 56. A height you set is kept.
+- Rows are centred and at most 1280 points wide (width="xl"), so on a tablet the bar lines up with a Section of the same width. Set width or contained={false} to change it.
 
 ## Known limits and mistakes to avoid
 
@@ -36,3 +38,11 @@ React Native package of Virtari Native (snapshot 0.1.0). It mirrors the web pack
 - Focus does not bring back a hidden row, but nothing in it can be focused or read.
 
 Related package IDs: `native-sidebar`, `native-nav`, `native-button`, `native-bottom-nav`. Discover their focused skills from the catalog; do not load all packages at once.
+
+## Always
+
+- Every color, space, size, radius, type size, shadow and spring comes from the theme (`useTheme()`). Never write a literal value.
+- Every pressable is the Virtari `Pressable`, with a role, a name and a state.
+- Lay out with `start` and `end`, never `left` and `right`. Nothing may overlap or clip in right-to-left, with large text, or in a glass surface mode.
+- Search the installed source before building: a component that exists is installed with `virtari add <item>`, not rebuilt.
+- Done means typecheck, tests and the native rule check pass. The full rules and conventions are kept once, in the `virtari-react-native` skill, which is installed next to this one; [design contracts](references/design.md) links to them.

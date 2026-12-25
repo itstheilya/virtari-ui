@@ -1,4 +1,4 @@
-import { Children, Fragment, createContext, isValidElement, useContext, useEffect, useState, type ReactNode } from "react";
+import { Children, Fragment, createContext, isValidElement, useContext, useEffect, useState, type MouseEvent, type ReactNode } from "react";
 import { Stack as VdsStack, Cluster, type StackProps, type ClusterProps } from "@virtari-packages/react-layout";
 import { Button } from "@virtari-packages/react-button";
 import { CodeBlock } from "@virtari-packages/react-code";
@@ -33,6 +33,12 @@ function group(children: ReactNode) {
   return runs;
 }
 
+/** Sample links name made-up addresses (/pricing, #files). Following one would leave the docs for a missing page. */
+function holdSampleLink(event: MouseEvent) {
+  const href = (event.target as Element).closest?.("a[href]")?.getAttribute("href") ?? "";
+  if (href.startsWith("/") || (href.startsWith("#") && !href.startsWith("#/"))) event.preventDefault();
+}
+
 function Example({ page, title, children }: { page: string; title: string; children: ReactNode }) {
   const { say } = useSite();
   const [code, setCode] = useState<string | null>(null);
@@ -46,7 +52,7 @@ function Example({ page, title, children }: { page: string; title: string; child
   const firstLive = runs.findIndex(run => run.live);
   return <>{runs.map((run, index) => run.live
     ? <div className="preview" key={index}>
-        <div className="preview-body">{run.nodes}</div>
+        <div className="preview-body" onClick={holdSampleLink}>{run.nodes}</div>
         {index === firstLive && code && <div className="preview-foot">
           <Button variant="ghost" color="contrast" size="sm" aria-expanded={open} leftSection={<IconCode size={16} />} onClick={() => setOpen(value => !value)}>{open ? say("Hide code", "پنهان کردن کد") : say("Show code", "نمایش کد")}</Button>
         </div>}

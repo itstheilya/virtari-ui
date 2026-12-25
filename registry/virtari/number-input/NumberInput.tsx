@@ -1,5 +1,7 @@
 import { useFailedCheckShake } from "../fieldset";
-import { cn, useComposedRefs, useFormReset } from "../../lib/utils";
+import { cn } from "../../lib/utils/cn";
+import { useComposedRefs } from "../../lib/utils/useComposedRefs";
+import { useFormReset } from "../../lib/utils/useFormReset";
 import { forwardRef, useCallback, useEffect, useRef, useState } from "react";
 import type { Ref } from "react";
 import { useDigitRoll } from "./useDigitRoll";
@@ -62,6 +64,11 @@ export interface NumberInputProps
   typingPulse?: boolean;
 }
 
+
+/** Persian and Arabic-Indic digits and the Arabic decimal separator, as those keyboards type them. */
+function toAsciiNumber(text: string): string {
+  return text.replace(/[\u06F0-\u06F9\u0660-\u0669]/g, (digit) => String(digit.charCodeAt(0) & 0xf)).replace(/\u066B/g, ".");
+}
 
 function parseNumber(text: string): number | undefined {
   if (!text.trim()) return undefined;
@@ -163,8 +170,16 @@ export const NumberInput = forwardRef<HTMLInputElement, NumberInputProps>(functi
     disabled={disabled} readOnly={readOnly} value={text}
     onChange={(event) => {
       if (disabled || readOnly) return;
-      const raw = event.target.value;
-      if (/^[+-]?(?:\d*\.?\d*)(?:[eE][+-]?\d*)?$/.test(raw)) { roll(0); commit(raw); }
+      const typed = event.target.value;
+      const raw = toAsciiNumber(typed);
+      if (!/^[+-]?(?:\d*\.?\d*)(?:[eE][+-]?\d*)?$/.test(raw)) return;
+      if (raw !== typed) {
+        // Swap the digits in place so the caret stays where the person is typing.
+        const caret = event.target.selectionStart;
+        event.target.value = raw;
+        event.target.setSelectionRange(caret, caret);
+      }
+      roll(0); commit(raw);
     }}
     onBlur={(event) => {
       if (!disabled && !readOnly) {

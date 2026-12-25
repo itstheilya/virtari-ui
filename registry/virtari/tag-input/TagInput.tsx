@@ -1,4 +1,7 @@
-import { cn, useComposedRefs, useFormReset, useFailedCheckShake } from "../../lib/utils";
+import { cn } from "../../lib/utils/cn";
+import { useComposedRefs } from "../../lib/utils/useComposedRefs";
+import { useFormReset } from "../../lib/utils/useFormReset";
+import { useFailedCheckShake } from "../../lib/utils/useFailedCheckShake";
 import { useTagTravel } from "./useTagTravel";
 import { Chip, ChipLabel, ChipRemove } from "../chip";
 import {
@@ -13,6 +16,8 @@ import {
 } from "react";
 
 export type TagInputSize = "sm" | "md" | "lg";
+/** Why a tag was refused. */
+export type TagRejection = "duplicate" | "limit" | "invalid";
 
 export interface TagInputProps
   extends Omit<InputHTMLAttributes<HTMLInputElement>, "value" | "onChange" | "size"> {
@@ -26,6 +31,8 @@ export interface TagInputProps
   allowDuplicates?: boolean;
   /** Custom validation — return true to allow, string for an error message. */
   validate?: (tag: string) => boolean | string;
+  /** Runs when a tag is refused. Show `message`, the string `validate` returned, as the field's error. */
+  onInvalidTag?: (tag: string, reason: TagRejection, message?: string) => void;
   /** Characters that trigger tag creation (in addition to Enter). Default: [","]. */
   delimiters?: string[];
   size?: TagInputSize;
@@ -39,7 +46,7 @@ function normalize(val: string) {
 
 
 export const TagInput = forwardRef<HTMLInputElement, TagInputProps>(function TagInput({
-  value, onChange, maxTags, allowDuplicates = false, validate, delimiters = [","],
+  value, onChange, maxTags, allowDuplicates = false, validate, onInvalidTag, delimiters = [","],
   size = "md", disabled, readOnly, invalid, placeholder, className, id,
   onKeyDown, onPaste, name, form, required, ...rest
 }, ref) {
@@ -70,9 +77,14 @@ export const TagInput = forwardRef<HTMLInputElement, TagInputProps>(function Tag
     let accepted = false;
     for (const raw of rawTags) {
       const tag = normalize(raw);
-      if (!tag || (maxTags !== undefined && next.length >= maxTags) || (!allowDuplicates && next.includes(tag))) continue;
+      if (!tag) continue;
+      if (maxTags !== undefined && next.length >= maxTags) { onInvalidTag?.(tag, "limit"); continue; }
+      if (!allowDuplicates && next.includes(tag)) { onInvalidTag?.(tag, "duplicate"); continue; }
       const result = validate?.(tag);
-      if (result !== undefined && result !== true) continue;
+      if (result !== undefined && result !== true) {
+        onInvalidTag?.(tag, "invalid", typeof result === "string" ? result : undefined);
+        continue;
+      }
       next.push(tag); accepted = true;
     }
     if (accepted) { beforeChange(); onChange(next); }

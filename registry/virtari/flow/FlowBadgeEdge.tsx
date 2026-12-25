@@ -71,8 +71,9 @@ export function FlowBadgeEdge({
         markerStart={markerStart}
         style={{
           fill: "none",
-          stroke,
-          opacity: 0.18,
+          /* Both are replaced in ReactFlow.css while the edge has keyboard focus. */
+          stroke: `var(--_flow-edge-halo, ${stroke})`,
+          opacity: "var(--_flow-edge-halo-opacity, 0.18)",
           strokeWidth: 10,
           strokeLinecap: "round",
           strokeLinejoin: "round",

@@ -29,6 +29,10 @@ export interface FormFieldState {
 
 export const FormMethodsContext = createContext<{ methods: FormMethods } | null>(null);
 
+/** What a scroller offers the forms inside it. */
+export interface FormScroll { reveal(node: unknown): void }
+export const FormScrollContext = createContext<FormScroll | null>(null);
+
 export interface FormFieldContextValue { name: string }
 export const FormFieldContext = createContext<FormFieldContextValue | null>(null);
 

@@ -5,8 +5,12 @@ import type { BottomNavSize, BottomNavVariant } from "./BottomNav.tokens";
 
 export type BottomNavMatchStrategy = "exact" | "startsWith";
 
+/** `bar` along the bottom, `rail` down the start edge, `compact` a low bar with each label beside its icon. */
+export type BottomNavLayout = "bar" | "rail" | "compact";
+
 export interface BottomNavContextValue {
   variant: BottomNavVariant;
+  layout: BottomNavLayout;
   size: BottomNavSize;
   currentPath?: string;
   matchStrategy: BottomNavMatchStrategy;

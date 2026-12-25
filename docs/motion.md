@@ -59,6 +59,6 @@ The indicator of Tabs, SegmentedControl and BottomNav can be held and dragged. I
 
 ## Light bending at glass edges
 
-`useLiquidGlass()` or `enableLiquidGlass(root)` from `@virtari-packages/utils` bends the page at the edges of glass surfaces while `data-surface-style="liquid-glass"` is on. It is optional and only runs in Chromium; other browsers keep the blur. It stays off for coarse pointers, reduced transparency, more contrast and forced colors. `data-vds-liquid` adds an element, `data-vds-liquid="off"` removes one. It costs frame time while scrolling, so measure on your slowest target device before you turn it on for a full page.
+`useLiquidGlass()` or `enableLiquidGlass(root)` from `@virtari-packages/surface-liquid-glass/effect` bends the page at the edges of glass surfaces while `data-surface-style="liquid-glass"` is on. It is optional and only runs in Chromium; other browsers keep the blur. It stays off for coarse pointers, reduced transparency, more contrast and forced colors. `data-vds-liquid` adds an element, `data-vds-liquid="off"` removes one. It costs frame time while scrolling, so measure on your slowest target device before you turn it on for a full page.
 
 The press, travel and lens motion is adapted from Liquid Glass UI (MIT); see `THIRD_PARTY_NOTICES.md`.

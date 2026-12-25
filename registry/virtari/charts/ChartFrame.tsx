@@ -1,4 +1,5 @@
-import { cn, useDirection } from "../../lib/utils";
+import { cn } from "../../lib/utils/cn";
+import { useDirection } from "../../lib/utils/useDirection";
 import { CHART_MARKS, createFormatter, seriesLabel, type ChartFormat, type ChartSeries } from "../../lib/charts-core";
 import { useCallback, useId, useMemo, useRef, useState, type CSSProperties, type ReactNode, type Ref } from "react";
 import { seriesColor } from "./color";

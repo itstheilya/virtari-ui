@@ -9,7 +9,10 @@ export const repository = path.resolve(native, "..");
 export const ts = loadTypeScript(native);
 export const SCOPE = "@virtari-packages/";
 /** Packages without a component of their own. */
-export const FOUNDATION = new Set(["native-core", "native-tokens", "native-utils", "native-primitives", "native-glass", "native-color-engine", "native-charts-core", "native-shaders-core"]);
+export const FOUNDATION = new Set(["native-core", "native-tokens", "native-utils", "native-primitives", "native-color-engine", "native-charts-core", "native-shaders-core"]);
+
+/** A surface mode, `native-surface-<mode>`: installed on its own, never with the rest. */
+export const isSurface = (id) => id.startsWith("native-surface-");
 
 export const posix = (value) => value.split(path.sep).join("/");
 export const read = (file) => readFileSync(file, "utf8").replace(/\r\n/g, "\n");

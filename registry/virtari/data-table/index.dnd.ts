@@ -1,3 +1,4 @@
+import "./DataTable.css";
 /* /dnd subpath — any feature that depends on @dnd-kit lives here so
  * consumers who never import it don't pay the bundle cost. */
 

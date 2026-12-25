@@ -20,7 +20,7 @@ React Native package of Virtari Native (snapshot 0.1.0). It mirrors the web pack
 - Tabs owns value, defaultValue and onValueChange. Give every TabsTrigger and its TabsContent the same string value.
 - TabsList takes variant (underline, line, pills, segmented, boxed, bordered, solid, soft, ghost), size and fullWidth. The default is underline, md. fullWidth gives every tab an equal share of the row.
 - In every variant the indicator springs to the selected tab and can be picked up and dragged to another one, in both orientations. Disabled tabs are skipped. Turn it off with draggable={false}.
-- A horizontal list scrolls by itself when the tabs do not fit, and brings the selected tab into view. A drag that starts on the selected tab moves the indicator and scrolls the list as it nears the edge; a drag that starts anywhere else scrolls.
+- A horizontal list scrolls by itself when the tabs do not fit, and brings the selected tab into view. A drag that starts on the selected tab moves the indicator and scrolls the list as it nears the edge; a drag that starts anywhere else scrolls. After a rotation or a split it brings the selected tab into view again.
 - Wrap the TabsContent children in TabsPanels to lay them out as pages. The pages follow a finger, the indicator moves with the drag, and letting go past swipeThreshold or with a flick selects the next tab. mountStrategy="adjacent" mounts only the open page and its neighbours.
 - Without TabsPanels, swipeable on Tabs lets a sideways swipe on the open panel change tab. The panel gives up to swipeMaxOffset points and the next one arrives from the side its tab is on.
 - orientation="vertical" puts the list beside the panels. collapseAt turns it back to horizontal when Tabs is narrower than that many points.
@@ -38,3 +38,11 @@ React Native package of Virtari Native (snapshot 0.1.0). It mirrors the web pack
 - Do not use Tabs to pick a value in a form. Use native-segmented-control, which is a radio group.
 
 Related package IDs: `native-segmented-control`, `native-bottom-nav`, `native-carousel`. Discover their focused skills from the catalog; do not load all packages at once.
+
+## Always
+
+- Every color, space, size, radius, type size, shadow and spring comes from the theme (`useTheme()`). Never write a literal value.
+- Every pressable is the Virtari `Pressable`, with a role, a name and a state.
+- Lay out with `start` and `end`, never `left` and `right`. Nothing may overlap or clip in right-to-left, with large text, or in a glass surface mode.
+- Search the installed source before building: a component that exists is installed with `virtari add <item>`, not rebuilt.
+- Done means typecheck, tests and the native rule check pass. The full rules and conventions are kept once, in the `virtari-react-native` skill, which is installed next to this one; [design contracts](references/design.md) links to them.

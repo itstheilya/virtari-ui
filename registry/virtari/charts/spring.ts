@@ -1,4 +1,4 @@
-import { SPRINGS, animateFrames, prefersReducedMotion, stepSpring, type Spring } from "../../lib/utils";
+import { SPRINGS, animateFrames, prefersReducedMotion, stepSpring, type Spring } from "../../lib/utils/spring";
 import { useEffect, useRef, useState } from "react";
 
 /** Follows `targets` on the settle spring. A change in the number of values jumps instead. */

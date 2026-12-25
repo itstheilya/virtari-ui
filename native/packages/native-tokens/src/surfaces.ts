@@ -1,15 +1,16 @@
+import type { ComponentType } from "react";
+import type { StyleProp, ViewStyle } from "react-native";
 import type { ColorScheme, SurfaceStyle } from "./createTheme";
 import type { palettes } from "./generated";
 
 /*
- * The surface modes. Each answers one question: how does a surface separate from
- * what is behind it? Tonal by lightness, bordered by line, elevated by shadow,
- * glass by blur, and liquid glass by blur with a bright rim, thinner on the bars and overlays that float.
- * The opacities are floors, calculated so text keeps 4.5:1 over any backdrop: 82% for
- * muted text, 66% for primary text alone. The web gets by with less on content, because
- * it filters the tone of the backdrop, which no native blur can. test/glass.test.ts holds them.
+ * A surface mode answers one question: how does a surface separate from what is
+ * behind it? Tonal, the default, does it by lightness and lives here. Bordered (line),
+ * elevated (shadow), glass (blur) and liquid glass (blur with a bright rim) are packages
+ * of their own, `native-surface-<mode>`, so an app ships only the mode it uses. Each
+ * exports one `SurfaceMode` for `surfaceStyle` on `VirtariProvider` or `ThemeScope`.
  */
-type Neutral = { readonly [K in keyof typeof palettes.light.neutral]: string };
+export type Neutral = { readonly [K in keyof typeof palettes.light.neutral]: string };
 
 export type SurfaceRole = "surface" | "navigation" | "overlay";
 /** `solid` paints `fill`. `glass` and `liquid` put `fill` over a blurred backdrop and use `solid` where they cannot. */
@@ -43,82 +44,61 @@ export interface SurfaceTable {
   field: FieldMaterial;
 }
 
-const alpha = (hex: string, a: number) => {
-  const n = parseInt(hex.slice(1), 16);
-  return `rgba(${(n >> 16) & 255}, ${(n >> 8) & 255}, ${n & 255}, ${a})`;
+export interface GlassLayerProps {
+  kind: Exclude<MaterialKind, "solid">;
+  dark: boolean;
+  radius: number;
+  /** Translucent fill that keeps text readable over any content. The layer must draw it. */
+  tint: string;
+  interactive?: boolean;
+  style: StyleProp<ViewStyle>;
+}
+/** Draws the blurred material behind a glass surface. A glass mode brings its own. */
+export type GlassLayer = ComponentType<GlassLayerProps>;
+
+/** One surface mode: what `surfaceStyle` takes. Tonal is `tonal`; the others come from `native-surface-<mode>`. */
+export interface SurfaceMode {
+  /** What `theme.surfaceStyle` reports. */
+  readonly name: SurfaceStyle;
+  /** The surface table for a scheme and its neutral ramp. `plain` asks for opaque values: Reduce Transparency or high contrast is on. */
+  table(scheme: ColorScheme, neutral: Neutral, plain: boolean): SurfaceTable;
+  /** What draws the blur of a glass mode. `Surface` paints the opaque stand-in where there is none. */
+  readonly material?: GlassLayer;
+}
+
+/** Light or dark value for a scheme. */
+export const pickFor = (scheme: ColorScheme) => {
+  const dark = scheme !== "light";
+  return (light: string, inDark: string) => (dark ? inDark : light);
 };
 
-export function surfaceTable(scheme: ColorScheme, style: SurfaceStyle, n: Neutral, plain: boolean): SurfaceTable {
+/** The shadow ramp every mode casts from. */
+export function surfaceShadows(scheme: ColorScheme) {
   const dark = scheme !== "light";
-  const pick = (light: string, inDark: string) => (dark ? inDark : light);
   const ink = (a: number) => (dark ? `rgba(0, 0, 0, ${Math.min(1, a * 3).toFixed(2)})` : `rgba(18, 22, 37, ${a})`);
-  const shadow = {
+  return {
     xs: `0px 1px 2px 0px ${ink(0.06)}`,
     sm: `0px 1px 2px 0px ${ink(0.08)}, 0px 2px 6px 0px ${ink(0.06)}`,
     md: `0px 2px 4px 0px ${ink(0.08)}, 0px 8px 20px 0px ${ink(0.08)}`,
     lg: `0px 4px 8px 0px ${ink(0.08)}, 0px 16px 36px 0px ${ink(0.12)}`,
     xl: `0px 6px 12px 0px ${ink(0.08)}, 0px 24px 56px 0px ${ink(0.16)}`,
   };
-  const solid = (fill: string, border: string | null, cast: string | null, rim: string | null = null): Material =>
-    ({ kind: "solid", fill, solid: fill, border, solidBorder: border, rim, shadow: cast });
-  const topLight = dark ? "inset 0px 1px 0px 0px rgba(255, 255, 255, 0.06)" : null;
-  const oledEdge = scheme === "dark-oled" ? "rgba(255, 255, 255, 0.08)" : null;
+}
 
-  const tonal: SurfaceTable = {
+export const solidMaterial = (fill: string, border: string | null, cast: string | null, rim: string | null = null): Material =>
+  ({ kind: "solid", fill, solid: fill, border, solidBorder: border, rim, shadow: cast });
+
+/** The tonal table. The glass modes fall back to it. */
+export function tonalSurfaces(scheme: ColorScheme, n: Neutral): SurfaceTable {
+  const pick = pickFor(scheme);
+  return {
     canvas: n[1],
-    surface: solid(n[2], null, null),
-    navigation: solid(pick(n[3], n[2]), null, null),
-    overlay: solid(pick(n[1], n[4]), null, shadow.lg),
+    surface: solidMaterial(n[2], null, null),
+    navigation: solidMaterial(pick(n[3], n[2]), null, null),
+    overlay: solidMaterial(pick(n[1], n[4]), null, surfaceShadows(scheme).lg),
     field: { fill: n.a3, cue: "line", line: n.a9, lineHover: n.a10, shadow: null },
   };
-  const seeThrough = (kind: "glass" | "liquid", opacity: number, base: Material, cast: string): Material => plain
-    ? { ...base, border: n[6], solidBorder: n[6] }
-    : {
-        kind,
-        fill: alpha(pick(n[1], n[2]), opacity),
-        solid: base.fill,
-        border: kind === "liquid" ? (dark ? "rgba(255, 255, 255, 0.14)" : "rgba(255, 255, 255, 0.5)") : n.a3,
-        solidBorder: n[6],
-        rim: `inset 0px 1px 0px 0px rgba(255, 255, 255, ${pick(kind === "liquid" ? "0.9" : "0.7", kind === "liquid" ? "0.3" : "0.1")})`,
-        shadow: cast,
-      };
-
-  switch (style) {
-    case "bordered":
-      return {
-        canvas: n[1],
-        surface: solid(n[1], n[6], null),
-        navigation: solid(n[1], n[6], null),
-        overlay: solid(pick(n[1], n[2]), n[6], shadow.md),
-        field: { fill: n[1], cue: "border", line: n.a9, lineHover: n.a10, shadow: null },
-      };
-    case "elevated":
-      return {
-        canvas: pick(n[2], n[1]),
-        surface: solid(pick(n[1], n[3]), oledEdge, shadow.sm, topLight),
-        navigation: solid(pick(n[1], n[3]), oledEdge, shadow.sm, topLight),
-        overlay: solid(pick(n[1], n[4]), oledEdge, shadow.lg, topLight),
-        field: { fill: pick(n[1], n[2]), cue: "line", line: n.a9, lineHover: n.a10, shadow: shadow.xs },
-      };
-    case "glass":
-      return {
-        canvas: pick(n[2], n[1]),
-        surface: seeThrough("glass", 0.82, tonal.surface, shadow.md),
-        navigation: seeThrough("glass", 0.82, tonal.navigation, shadow.md),
-        overlay: seeThrough("glass", 0.82, tonal.overlay, shadow.lg),
-        field: tonal.field,
-      };
-    case "liquid-glass":
-      return {
-        canvas: pick(n[2], n[1]),
-        // Content is blurred glass with the liquid edge. The system material is for what floats above it.
-        surface: plain ? seeThrough("glass", 0.82, tonal.surface, shadow.md) : { ...seeThrough("liquid", 0.82, tonal.surface, shadow.md), kind: "glass" },
-        // Thin, so `Surface` allows only primary ink on it.
-        navigation: seeThrough("liquid", 0.66, tonal.navigation, shadow.lg),
-        overlay: seeThrough("liquid", 0.66, tonal.overlay, shadow.xl),
-        field: plain ? tonal.field : { fill: alpha(pick(n[1], n[2]), 0.82), cue: "border", line: n.a9, lineHover: n.a10, shadow: null },
-      };
-    default:
-      return tonal;
-  }
 }
+
+/** Separates by lightness. The default when `surfaceStyle` is not given. */
+export const tonal: SurfaceMode = { name: "tonal", table: tonalSurfaces };

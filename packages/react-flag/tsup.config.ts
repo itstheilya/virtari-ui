@@ -2,7 +2,7 @@ import { defineConfig } from "tsup";
 import prependUseClient from "../../scripts/prepend-use-client.mjs";
 
 export default defineConfig({
-  entry: ["src/index.ts"],
+  entry: ["src/index.ts", "src/dynamic.ts"],
   format: ["esm", "cjs"],
   dts: true,
   clean: true,

@@ -27,6 +27,9 @@ export function useFileUploadContext(): FileUploadContextValue {
   return context;
 }
 
+/** How many columns the list around an item has. */
+export const FileUploadColumnsContext = createContext(1);
+
 export interface FileUploadItemContextValue {
   file: UploadFile;
   progress?: number;

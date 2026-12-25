@@ -1,4 +1,4 @@
-import { createContext, useContext, useEffect, useMemo, type ReactNode, type Ref } from "react";
+import { Children, createContext, isValidElement, useContext, useEffect, useMemo, useState, type ReactNode, type Ref } from "react";
 import { AccessibilityInfo, Platform, StyleSheet, View, type StyleProp, type ViewProps, type ViewStyle } from "react-native";
 import IconAlertTriangle from "@tabler/icons-react-native/IconAlertTriangle";
 import IconCircleCheck from "@tabler/icons-react-native/IconCircleCheck";
@@ -9,13 +9,13 @@ import { ContentStyleContext, controlText, readableText, useTheme } from "@virta
 import { Icon } from "@virtari-packages/native-icons";
 import { Collapse, Pressable, type PressableProps } from "@virtari-packages/native-primitives";
 import { Text, type TextProps } from "@virtari-packages/native-text";
-import { useEvent, withAlpha, type ViewRef } from "@virtari-packages/native-utils";
-import { ALERT_SIZES, alertPaint, type AlertAppearance, type AlertPaint, type AlertSize, type AlertVariant } from "./Alert.tokens";
+import { composeHandlers, useEvent, withAlpha, type ViewRef } from "@virtari-packages/native-utils";
+import { ALERT_ACTIONS_BESIDE, ALERT_SIZES, alertPaint, type AlertAppearance, type AlertPaint, type AlertSize, type AlertVariant } from "./Alert.tokens";
 
 const GLYPHS = { info: IconInfoCircle, success: IconCircleCheck, warning: IconAlertTriangle, danger: IconExclamationCircle };
 const SEVERITY: Record<AlertVariant, string> = { info: "Information", success: "Success", warning: "Warning", danger: "Error" };
 
-interface AlertScope { variant: AlertVariant; size: AlertSize; paint: AlertPaint; severity: string }
+interface AlertScope { variant: AlertVariant; size: AlertSize; paint: AlertPaint; severity: string; beside: boolean; indent: number }
 const AlertContext = createContext<AlertScope | null>(null);
 function useAlert(part: string): AlertScope {
   const alert = useContext(AlertContext);
@@ -45,13 +45,26 @@ export function Alert({ open, style, ...props }: AlertProps) {
 }
 
 function AlertBody({
-  variant = "info", size = "md", appearance = "soft", live = variant === "danger" ? "assertive" : "polite", severityLabel, style, children, ref, ...props
+  variant = "info", size = "md", appearance = "soft", live = variant === "danger" ? "assertive" : "polite", severityLabel, style, children, onLayout, ref, ...props
 }: Omit<AlertProps, "open">) {
   const theme = useTheme();
   const metrics = ALERT_SIZES[size];
   const paint = useMemo(() => alertPaint(theme, variant, appearance), [theme, variant, appearance]);
   const severity = severityLabel ?? SEVERITY[variant];
-  const scope = useMemo(() => ({ variant, size, paint, severity }), [variant, size, paint, severity]);
+  // Actions go beside the words only while the alert itself is wide enough, wherever it sits on the screen.
+  const parts = Children.toArray(children);
+  const isActions = (child: ReactNode) => isValidElement(child) && child.type === AlertActions;
+  const has = (type: unknown) => parts.some((child) => isValidElement(child) && child.type === type);
+  const acts = parts.some(isActions);
+  const [wide, setWide] = useState(false);
+  const beside = acts && wide;
+  // The close button is written before the actions and stays on the first row; narrow, the actions take a row of their own below it.
+  const closes = parts.filter((child) => isValidElement(child) && child.type === AlertClose);
+  const actions = parts.filter(isActions);
+  const main = parts.filter((child) => !closes.includes(child) && !actions.includes(child));
+  const ordered = [...main, ...(beside ? [...actions, ...closes] : [...closes, ...actions])];
+  const indent = has(AlertIcon) ? metrics.icon + theme.space[metrics.gap] : 0;
+  const scope = useMemo(() => ({ variant, size, paint, severity, beside, indent }), [variant, size, paint, severity, beside, indent]);
   const content = useMemo(() => ({ color: paint.ink, iconSize: metrics.icon, text: theme.type(metrics.description === "1" ? "xs" : "sm") }), [paint, metrics, theme]);
 
   // iOS has no live regions, so the words are sent to VoiceOver.
@@ -68,8 +81,10 @@ function AlertBody({
       accessibilityLiveRegion={live === "off" ? "none" : live}
       {...props}
       ref={ref}
+      onLayout={acts ? composeHandlers(onLayout, (event) => setWide(event.nativeEvent.layout.width >= ALERT_ACTIONS_BESIDE)) : onLayout}
       style={[
         styles.root,
+        acts ? styles.wrap : null,
         {
           gap: theme.space[metrics.gap],
           paddingHorizontal: theme.space[metrics.inline],
@@ -82,7 +97,10 @@ function AlertBody({
       ]}
     >
       <AlertContext.Provider value={scope}>
-        <ContentStyleContext.Provider value={content}>{controlText(children, { style: styles.grow })}</ContentStyleContext.Provider>
+        <ContentStyleContext.Provider value={content}>
+          {/* One keyed list in either order, so a button keeps its state when the actions move. */}
+          {acts ? controlText(ordered, { style: styles.grow }) : controlText(children, { style: styles.grow })}
+        </ContentStyleContext.Provider>
       </AlertContext.Provider>
     </View>
   );
@@ -131,6 +149,34 @@ export function AlertDescription(props: AlertDescriptionProps) {
   return <Text size={ALERT_SIZES[size].description} tone="inherit" {...props} />;
 }
 
+export interface AlertActionsProps extends Omit<ViewProps, "ref"> {
+  ref?: Ref<ViewRef>;
+}
+
+/**
+ * Buttons that answer the alert. They sit under the words while the alert is
+ * narrow and beside them once it is wide enough, by the alert's own width.
+ */
+export function AlertActions({ style, children, ref, ...props }: AlertActionsProps) {
+  const theme = useTheme();
+  const { size, beside, indent } = useAlert("AlertActions");
+  const { titleLine } = ALERT_SIZES[size];
+  return (
+    <View
+      {...props}
+      ref={ref}
+      style={[
+        styles.actions,
+        { gap: theme.spacing.clusterGap },
+        beside ? { flexShrink: 0, alignSelf: "center", minHeight: titleLine } : { width: "100%", paddingStart: indent },
+        style,
+      ]}
+    >
+      {children}
+    </View>
+  );
+}
+
 export interface AlertCloseProps extends Omit<PressableProps, "children" | "style" | "scale" | "light" | "radius" | "asChild"> {
   style?: StyleProp<ViewStyle>;
   /** Replaces the cross. */
@@ -164,6 +210,8 @@ export function AlertClose({ accessibilityLabel = "Dismiss", style, children, ..
 
 const styles = StyleSheet.create({
   root: { flexDirection: "row", alignItems: "flex-start", borderWidth: 1 },
+  wrap: { flexWrap: "wrap" },
+  actions: { flexDirection: "row", flexWrap: "wrap", alignItems: "center" },
   part: { alignItems: "center", justifyContent: "center", flexShrink: 0 },
   grow: { flexGrow: 1, flexShrink: 1, flexBasis: 0, minWidth: 0 },
 });

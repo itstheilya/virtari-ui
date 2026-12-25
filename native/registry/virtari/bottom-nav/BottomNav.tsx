@@ -4,22 +4,34 @@ import { GestureDetector } from "react-native-gesture-handler";
 import Animated, { useAnimatedReaction, useAnimatedStyle, useSharedValue } from "react-native-reanimated";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { scheduleOnRN } from "react-native-worklets";
-import { BaseText, ContentStyleContext, Surface, directionProps, useReducedMotion, useTheme } from "../../lib/core";
-import { Pressable, useTravel, type PressableProps, type TravelBox } from "../../lib/primitives";
+import { BaseText, ContentStyleContext, Surface, directionProps, useDirection, useReducedMotion, useTheme } from "../../lib/core";
+import { Pressable, useTravel, useWindowClass, type PressableProps, type TravelBox } from "../../lib/primitives";
 import { composeHandlers, springTo, type ViewRef } from "../../lib/utils";
 import {
-  BADGE, BOTTOM_NAV_SIZES, FAB, FLOAT_MARGIN, PILL_REACH, UNDERLINE, bottomNavPaint, fabPaint,
+  BADGE, BOTTOM_NAV_SIZES, FAB, FLOAT_MARGIN, PILL_REACH, RAIL_WIDTH, UNDERLINE, bottomNavPaint, fabPaint,
   type BottomNavFabColor, type BottomNavSize, type BottomNavVariant,
 } from "./BottomNav.tokens";
-import { BottomNavContext, matchesCurrent, useBottomNav, type BottomNavContextValue, type BottomNavMatchStrategy } from "./context";
+import { BottomNavContext, matchesCurrent, useBottomNav, type BottomNavContextValue, type BottomNavLayout, type BottomNavMatchStrategy } from "./context";
 
 export type BottomNavPosition = "fixed" | "static";
 
+/**
+ * The shape the navigation takes in this window. `auto` is a rail down the start edge from 600 points wide,
+ * a low bar with labels beside the icons in a window under 480 points high, and the bar otherwise.
+ * Use it to pad the page: the bottom for `bar` and `compact`, the start side for `rail`.
+ */
+export function useBottomNavLayout(layout: "auto" | BottomNavLayout = "auto"): BottomNavLayout {
+  const { size, short } = useWindowClass();
+  return layout !== "auto" ? layout : short ? "compact" : size === "compact" ? "bar" : "rail";
+}
+
 export interface BottomNavProps extends Omit<ViewProps, "ref" | "role"> {
   variant?: BottomNavVariant;
+  /** Default `auto`, which follows the window: see `useBottomNavLayout`. `bar` keeps it along the bottom everywhere. */
+  layout?: "auto" | BottomNavLayout;
   /** Every size keeps a 44 point target. */
   size?: BottomNavSize;
-  /** `fixed` pins the bar to the bottom of its parent. `static` leaves it in the layout. */
+  /** `fixed` pins the bar to the bottom of its parent, or a rail to its start edge. `static` leaves it in the layout. */
   position?: BottomNavPosition;
   /** The current route. An item whose `href` matches is the active one. */
   currentPath?: string;
@@ -39,13 +51,16 @@ export interface BottomNavProps extends Omit<ViewProps, "ref" | "role"> {
 interface Item { active: boolean; disabled: boolean; press: () => void }
 
 export function BottomNav({
-  variant = "material", size = "md", position = "fixed", currentPath, matchStrategy = "exact", safeArea = true,
+  variant = "material", layout: wanted = "auto", size = "md", position = "fixed", currentPath, matchStrategy = "exact", safeArea = true,
   animatedIndicator = true, draggable = true, elevated = false, hidden = false, accessibilityLabel = "Bottom navigation",
   style, children, ref, ...props
 }: BottomNavProps) {
   const theme = useTheme();
   const reduced = useReducedMotion();
   const insets = useSafeAreaInsets();
+  const rtl = useDirection() === "rtl";
+  const layout = useBottomNavLayout(wanted);
+  const rail = layout === "rail";
   const paint = bottomNavPaint(theme, variant);
   const floating = variant === "floating";
   const marked = animatedIndicator && paint.mark !== "none";
@@ -61,7 +76,10 @@ export function BottomNav({
   }, []);
   const press = useCallback((id: string) => items.current.get(id)?.press(), []);
 
-  const travel = useTravel({ value: marked ? active : null, onSelect: press, draggable: draggable && marked, boxOf: paint.mark === "underline" ? underline : undefined });
+  const travel = useTravel({
+    value: marked ? active : null, onSelect: press, draggable: draggable && marked, orientation: rail ? "vertical" : "horizontal",
+    boxOf: paint.mark !== "underline" ? undefined : !rail ? underline : rtl ? sidelineRight : sideline,
+  });
   const [hot, setHot] = useState<string | null>(null);
   useAnimatedReaction(
     () => (travel.dragging.value ? travel.active.value : null),
@@ -78,23 +96,33 @@ export function BottomNav({
     const { item, icon } = entry;
     if (!item || !icon) return;
     // The pill is told its own box, which is also what a finger grabs. The other marks are grabbed by the whole item.
-    const layout = paint.mark === "pill"
+    // Beside its label the icon is off centre, so the pill takes the whole item.
+    const mark = paint.mark === "pill" && layout !== "compact"
       ? { x: item.x + icon.x + icon.width / 2 - iconSize / 2 - PILL_REACH.x, y: item.y + icon.y, width: iconSize + PILL_REACH.x * 2, height: icon.height }
       : item;
-    onItemLayout(id, items.current.get(id)?.disabled)({ nativeEvent: { layout } } as LayoutChangeEvent);
-  }, [iconSize, onItemLayout, paint.mark]);
+    onItemLayout(id, items.current.get(id)?.disabled)({ nativeEvent: { layout: mark } } as LayoutChangeEvent);
+  }, [iconSize, onItemLayout, paint.mark, layout]);
 
   const context = useMemo<BottomNavContextValue>(
-    () => ({ variant, size, currentPath, matchStrategy, travel: marked ? travel : null, hot, setItem, place }),
-    [variant, size, currentPath, matchStrategy, marked, travel, hot, setItem, place],
+    () => ({ variant, layout, size, currentPath, matchStrategy, travel: marked ? travel : null, hot, setItem, place }),
+    [variant, layout, size, currentPath, matchStrategy, marked, travel, hot, setItem, place],
   );
 
   /* Hiding */
   const [height, setHeight] = useState(0);
+  const [width, setWidth] = useState(0);
   const away = useSharedValue(hidden ? 1 : 0);
   useEffect(() => { away.value = springTo(hidden ? 1 : 0, hidden ? "quick" : "slide", reduced); }, [away, hidden, reduced]);
   const below = (floating ? Math.max(insets.bottom, FLOAT_MARGIN.bottom) : 0);
-  const sliding = useAnimatedStyle(() => ({ transform: [{ translateY: away.value * (height + below + theme.space[4]) }] }), [height, below, theme]);
+  const beside = floating ? FLOAT_MARGIN.side : 0;
+  const sliding = useAnimatedStyle(() => ({
+    transform: [rail
+      ? { translateX: away.value * (width + beside + theme.space[4]) * (rtl ? 1 : -1) }
+      : { translateY: away.value * (height + below + theme.space[4]) }],
+  }), [rail, rtl, width, beside, height, below, theme]);
+  // The physical side the rail sits on. A notch does not change sides with the reading direction.
+  const near = safeArea ? (rtl ? insets.right : insets.left) : 0;
+  const top = safeArea ? insets.top : 0, bottom = safeArea ? insets.bottom : 0;
 
   const landmark = Platform.OS === "web" ? "navigation" : "tablist";
   return (
@@ -104,10 +132,13 @@ export function BottomNav({
       aria-hidden={hidden || undefined}
       importantForAccessibility={hidden ? "no-hide-descendants" : "auto"}
       accessibilityElementsHidden={hidden}
-      onLayout={(event) => setHeight(event.nativeEvent.layout.height)}
+      onLayout={(event) => { setHeight(event.nativeEvent.layout.height); setWidth(event.nativeEvent.layout.width); }}
       style={[
-        position === "fixed" ? styles.fixed : null,
-        floating ? { marginHorizontal: FLOAT_MARGIN.side, marginBottom: safeArea ? below : FLOAT_MARGIN.bottom } : null,
+        rail ? (position === "fixed" ? styles.fixedRail : styles.staticRail) : position === "fixed" ? styles.fixed : null,
+        rail ? { width: RAIL_WIDTH + (floating ? 0 : near) } : null,
+        !floating ? null : rail
+          ? { marginStart: Math.max(near, FLOAT_MARGIN.side), marginTop: Math.max(top, FLOAT_MARGIN.bottom), marginBottom: Math.max(bottom, FLOAT_MARGIN.bottom) }
+          : { marginHorizontal: safeArea ? Math.max(FLOAT_MARGIN.side, insets.left, insets.right) : FLOAT_MARGIN.side, marginBottom: safeArea ? below : FLOAT_MARGIN.bottom },
         { zIndex: theme.layer.banner },
         style,
         sliding,
@@ -123,11 +154,18 @@ export function BottomNav({
         accessibilityLabel={accessibilityLabel}
         style={[
           elevated && !floating ? { boxShadow: theme.shadow.lg } : null,
-          { paddingBottom: safeArea && !floating ? insets.bottom : 0 },
+          rail
+            ? [styles.fill, floating ? null : { paddingTop: top, paddingBottom: bottom, paddingStart: near }]
+            : { paddingBottom: safeArea && !floating ? insets.bottom : 0, paddingHorizontal: floating || !safeArea ? 0 : Math.max(insets.left, insets.right) },
         ]}
       >
-        <GestureDetector gesture={travel.gesture} touchAction="pan-y">
-          <View key={`${variant}-${size}`} style={[styles.track, { minHeight: theme.size[BOTTOM_NAV_SIZES[size].height], paddingHorizontal: paint.inset, paddingVertical: theme.space[1], gap: theme.space[1] }]}>
+        <GestureDetector gesture={travel.gesture} touchAction={rail ? "pan-x" : "pan-y"}>
+          <View
+            key={`${variant}-${size}-${layout}`}
+            style={rail
+              ? [styles.rail, { paddingVertical: paint.inset, paddingHorizontal: theme.space[1], gap: theme.space[2] }]
+              : [styles.track, { minHeight: theme.size[layout === "compact" ? "lg" : BOTTOM_NAV_SIZES[size].height], paddingHorizontal: paint.inset, paddingVertical: theme.space[1], gap: theme.space[1] }]}
+          >
             {marked ? (
               <View pointerEvents="none" {...directionProps("ltr")} style={[StyleSheet.absoluteFill, PHYSICAL]}>
                 <Animated.View style={[{ backgroundColor: paint.markFill, borderRadius: paint.markRadius }, travel.indicatorStyle]} />
@@ -141,6 +179,9 @@ export function BottomNav({
   );
 }
 
+/** In a rail the line runs down the edge of the screen. Boxes are measured from the physical left. */
+const sideline = (item: TravelBox): TravelBox => ({ x: 0, y: item.y + (item.h * (1 - UNDERLINE.span)) / 2, w: UNDERLINE.thickness, h: item.h * UNDERLINE.span });
+const sidelineRight = (item: TravelBox): TravelBox => ({ ...sideline(item), x: item.x + item.w - UNDERLINE.thickness });
 /** A short line along the top edge of the bar. */
 const underline = (item: TravelBox): TravelBox => ({ x: item.x + (item.w * (1 - UNDERLINE.span)) / 2, y: 0, w: item.w * UNDERLINE.span, h: UNDERLINE.thickness });
 
@@ -165,7 +206,7 @@ export function BottomNavItem({
   href, icon, label, badge, badgeLabel, active: ownActive, disabled = false, onPress, onLayout, accessibilityLabel, accessibilityState, style, ...props
 }: BottomNavItemProps) {
   const theme = useTheme();
-  const { variant, size, currentPath, matchStrategy, travel, hot, setItem, place } = useBottomNav();
+  const { variant, layout, size, currentPath, matchStrategy, travel, hot, setItem, place } = useBottomNav();
   const id = useId();
   const paint = bottomNavPaint(theme, variant);
   const metrics = BOTTOM_NAV_SIZES[size];
@@ -205,8 +246,8 @@ export function BottomNavItem({
       onPress={guarded ? (event) => { tap.current = event; guarded(); } : onPress}
       onLayout={composeHandlers(onLayout, (event: LayoutChangeEvent) => place(id, "item", event.nativeEvent.layout))}
       style={(state) => [
-        styles.item,
-        { gap: variant === "ios" ? theme.space[0.5] : theme.space[1], paddingHorizontal: theme.space[2], paddingVertical: theme.space[0.5] },
+        layout === "rail" ? [styles.railItem, { minHeight: theme.size[metrics.height] }] : layout === "compact" ? styles.compactItem : styles.item,
+        { gap: layout === "compact" ? theme.space[2] : variant === "ios" ? theme.space[0.5] : theme.space[1], paddingHorizontal: theme.space[2], paddingVertical: theme.space[0.5] },
         variant === "ios" && (state.pressed || state.hovered) && !active ? { backgroundColor: theme.color.hover } : null,
         typeof style === "function" ? style(state) : style,
       ]}
@@ -214,7 +255,8 @@ export function BottomNavItem({
       <ContentStyleContext.Provider value={content}>
         <View
           onLayout={(event) => place(id, "icon", event.nativeEvent.layout)}
-          style={[styles.icon, { minWidth: metrics.icon, height: metrics.icon + PILL_REACH.y * 2 }]}
+          // Beside the icon, a count needs room before the label starts.
+          style={[styles.icon, { minWidth: metrics.icon, height: metrics.icon + PILL_REACH.y * 2 }, layout === "compact" && count !== null ? { marginEnd: theme.space[2] } : null]}
         >
           {icon}
           {badge == null || badge === false ? null : (
@@ -224,7 +266,7 @@ export function BottomNavItem({
           )}
         </View>
         {label == null ? null : (
-          <BaseText numberOfLines={1} style={[theme.type(metrics.text, lit ? "semibold" : "medium", "tight"), styles.label]}>{label}</BaseText>
+          <BaseText numberOfLines={1} style={[theme.type(layout === "compact" ? "sm" : metrics.text, lit ? "semibold" : "medium", "tight"), layout === "compact" ? styles.besideLabel : styles.label]}>{label}</BaseText>
         )}
       </ContentStyleContext.Provider>
     </Pressable>
@@ -258,7 +300,7 @@ export function BottomNavBadge({ dot = false, count, max = 99, style, children, 
       ]}
     >
       {bare ? null : (
-        <BaseText style={[theme.type(BADGE.text, "semibold", 1.2), { color: theme.color.onDanger }]}>
+        <BaseText maxFontSizeMultiplier={1.3} style={[theme.type(BADGE.text, "semibold", 1.2), { color: theme.color.onDanger }]}>
           {children ?? (count! > max ? `${max}+` : String(count))}
         </BaseText>
       )}
@@ -278,10 +320,12 @@ export interface BottomNavFabProps extends Omit<PressableProps, "children" | "sc
 /** The one main action, raised out of the bar between the items. */
 export function BottomNavFab({ icon, label, color = "primary", style, ...props }: BottomNavFabProps) {
   const theme = useTheme();
+  const { layout } = useBottomNav();
   const ink = fabPaint(theme, color, false).ink;
   const content = useMemo(() => ({ color: ink, iconSize: FAB.icon }), [ink]);
   return (
-    <View style={styles.fabSlot}>
+    // The lift is on the slot: the button's own press spring would replace a transform given to it.
+    <View style={layout === "rail" ? styles.fabRail : [styles.fabSlot, layout === "bar" ? styles.lifted : null]}>
       <Pressable
         accessibilityRole="button"
         accessibilityLabel={label}
@@ -291,6 +335,8 @@ export function BottomNavFab({ icon, label, color = "primary", style, ...props }
         radius={theme.radius.full}
         style={(state) => [
           styles.fab,
+          // A rail has room for it, and a low bar no room above: it sits in line there.
+          layout === "compact" ? { width: theme.size.md, height: theme.size.md } : null,
           { backgroundColor: fabPaint(theme, color, state.pressed || state.hovered).fill, boxShadow: theme.shadow.lg },
           props.disabled ? { opacity: theme.opacity.disabled } : null,
           typeof style === "function" ? style(state) : style,
@@ -307,12 +353,21 @@ const PHYSICAL: ViewStyle | null = Platform.OS === "web" ? null : { direction: "
 
 const styles = StyleSheet.create({
   fixed: { position: "absolute", start: 0, end: 0, bottom: 0 },
+  fixedRail: { position: "absolute", start: 0, top: 0, bottom: 0 },
+  staticRail: { alignSelf: "stretch" },
+  fill: { flex: 1 },
   track: { flexDirection: "row", alignItems: "stretch" },
+  rail: { flex: 1, alignItems: "stretch", justifyContent: "center" },
   item: { flex: 1, minWidth: 0, alignItems: "center", justifyContent: "center" },
+  railItem: { minWidth: 0, alignItems: "center", justifyContent: "center" },
+  compactItem: { flex: 1, minWidth: 0, flexDirection: "row", alignItems: "center", justifyContent: "center" },
+  besideLabel: { flexShrink: 1 },
+  fabRail: { alignItems: "center", justifyContent: "center" },
+  lifted: { transform: [{ translateY: -FAB.lift }] },
   icon: { alignItems: "center", justifyContent: "center" },
   label: { maxWidth: "100%", textAlign: "center" },
   badge: { position: "absolute", top: 0, start: "50%" },
   badgeBody: { alignItems: "center", justifyContent: "center" },
   fabSlot: { width: FAB.size, alignItems: "center", justifyContent: "center" },
-  fab: { width: FAB.size, height: FAB.size, alignItems: "center", justifyContent: "center", transform: [{ translateY: -FAB.lift }] },
+  fab: { width: FAB.size, height: FAB.size, alignItems: "center", justifyContent: "center" },
 });

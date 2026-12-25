@@ -1,4 +1,4 @@
-import { cn } from "../../lib/utils";
+import { cn } from "../../lib/utils/cn";
 import { useState, type ReactNode, type Ref } from "react";
 
 export interface SkeletonSwapProps extends React.HTMLAttributes<HTMLDivElement> {

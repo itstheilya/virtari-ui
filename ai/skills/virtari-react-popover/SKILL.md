@@ -31,3 +31,12 @@ Use the existing package and its composition API. Verify the installed version a
 - Portal content can leave a locally themed DOM ancestor; verify its theme in the actual portal location instead of assuming all local CSS variables travel with React context.
 
 Related package IDs: `react-tooltip`, `react-dialog`, `react-button`, `react-form`. Discover their focused skills from the catalog; do not load all packages at once.
+
+## Always
+
+- Never write a raw value: no hex, rgb or named color, and no px, rem or em for spacing, size, radius, shadow, type, z-index or motion (1px and 2px borders excepted). Use `var(--vds-*)` semantic roles, never numbered color steps.
+- Never guess a name. A `--vds-*` token or `vds-u-*` class must exist in the installed source. There are no Tailwind classes, arbitrary values or `hover:` variants.
+- Never write a raw `<button>`, `<input>`, `<select>`, `<textarea>`, `<dialog>`, `<table>` or `<hr>` when the Virtari component exists. Search the target, then `virtari list`, before creating one.
+- Never position application content with `absolute` or `fixed`, a negative margin or a `translate` nudge. Lay siblings out with Stack, Cluster, Row or Grid and a gap.
+- Never use `left`/`right` properties, `!important` or `outline: none`. Every control has an accessible name.
+- Done means `virtari check` reports no finding. The lookup tables and every rule are in `virtari-foundation-design-rules`; the shared design contracts are kept once, in the `virtari-design-system` skill, which is installed next to this one; [design contracts](references/design.md) links to them.

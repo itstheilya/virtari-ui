@@ -1,5 +1,7 @@
 @layer design-system.components {
-  .vds-file-upload {
+  /* FileUploadInput is used on its own, outside a FileUploadRoot. */
+  .vds-file-upload,
+  .vds-file-upload-input {
     --vds-file-upload-gap: var(--vds-space-3, 0.75rem);
 
     --vds-file-upload-dropzone-border: 2px dashed

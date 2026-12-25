@@ -90,3 +90,18 @@ test("InlineCode nests in text", async () => {
   await render(<Text>Run <InlineCode>pnpm dev</InlineCode> first.</Text>);
   expect(screen.getByText("pnpm dev")).toBeTruthy();
 });
+
+test("every sideways scroller is marked as nested, so Android scrolls it inside a scrolling page", async () => {
+  await render(<><CodeBlock code="const a = 1;" maxHeight={120} /><CodeEditor value="x" onValueChange={() => {}} /></>);
+  type Node = { type: string; props: Record<string, unknown>; children: (Node | string)[] | null };
+  const scrollers: Node[] = [];
+  const walk = (node: Node | string | Node[] | null) => {
+    if (!node || typeof node === "string") return;
+    if (Array.isArray(node)) { node.forEach(walk); return; }
+    if (node.type === "RCTScrollView") scrollers.push(node);
+    node.children?.forEach(walk);
+  };
+  walk(screen.toJSON() as Node | Node[] | null);
+  expect(scrollers.filter((node) => node.props.horizontal)).toHaveLength(2);
+  expect(scrollers.every((node) => node.props.nestedScrollEnabled)).toBe(true);
+});

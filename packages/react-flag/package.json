@@ -36,6 +36,16 @@
         "default": "./dist/index.cjs"
       }
     },
+    "./dynamic": {
+      "import": {
+        "types": "./dist/dynamic.d.ts",
+        "default": "./dist/dynamic.js"
+      },
+      "require": {
+        "types": "./dist/dynamic.d.cts",
+        "default": "./dist/dynamic.cjs"
+      }
+    },
     "./styles": {
       "style": "./dist/Flag.css",
       "default": "./dist/Flag.css"

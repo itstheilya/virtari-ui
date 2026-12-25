@@ -8,6 +8,8 @@ Start with `ai/skills/virtari-design-system/SKILL.md`. It names the skill for ea
 
 `node packages/cli/bin/check.mjs <path> --inventory packages` (published as `virtari check`) enforces the rules: raw colors and lengths, invented `--vds-*` tokens and `vds-u-*` classes, Tailwind classes, raw form elements, `position: absolute|fixed`, negative margins, physical left/right properties, `!important`, removed focus outlines and unnamed controls. Run it on any application or example code you write and fix every finding before reporting the work as done. Do not add a `virtari-allow` exception to make it pass without asking the person.
 
+`docs/component-rules.md` decides which component fits a need, when a new component may be made, when installed source may be edited and which class names may be written (rules `VCP001` onwards, for every area). Its choice table is verified by the AI build: a component name that no package exports fails `pnpm ai:build`. Read it, or the `virtari-component-decisions` skill, before adding or changing any component.
+
 The design file has its own rules, `VDF001` onwards, in `docs/design-file-rules.md`; React Native has `VDN` rules in `native/docs/design-rules.md`. The AI catalog reads all three tables, so a rule added to a table reaches the skills and the MCP server with the next `pnpm ai:build`.
 
 When a rule changes, change `docs/design-rules.md` and `packages/cli/bin/check.mjs` together; `packages/cli/tests/check.test.mjs` fails if the rule table and the checker differ, or if any guide names a token or utility that does not exist.
@@ -19,6 +21,8 @@ Reuse existing Virtari components and semantic token roles. Check `docs/design-l
 For component or documentation quality work, follow `docs/component-quality.md`. Page review ownership and evidence live under `docs/page-audit/`; package defects must be corrected in the package so consumers receive the fix.
 
 After changing package source, documentation examples or authored guidance, run `pnpm ai:build`, `pnpm ai:check` and `pnpm ai:test`. For MCP changes also run `pnpm mcp:build` and `pnpm mcp:test`. Run component checks appropriate to the behavioral change. Edit `ai/authoring/*.json` for curated guidance and `ai/authoring/skills/<id>/` for the task skills listed in `ai/authoring/skills.json`; never manually patch generated catalogs or skills. In a task skill, `{{rules:react}}`, `{{rules:react-native}}`, `{{rules:design-file}}`, `{{surface-modes}}`, `{{springs}}`, `{{react-packages}}`, `{{native-packages}}`, `{{chart-packages}}` and `{{chart-colors}}` are filled from source by the build, so a list is never typed by hand.
+
+`ai/skills` is the one committed copy of the skills, and a shared document is emitted once, into the skill that owns it. Do not add a second copy: the CLI package bundles `ai/skills` when it is packed (`packages/cli/scripts/bundle-skills.mjs`), the documentation build serves `ai/catalog.json`, the source text and `ai/skills` under `/ai`, and the MCP build reads the source text from the repository (`scripts/ai-sources.mjs`).
 
 Do not run `sync:metadata` as part of knowledge generation: its legacy README generator overwrites package documentation. The AI build has its own deterministic generator.
 

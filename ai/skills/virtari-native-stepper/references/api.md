@@ -124,6 +124,8 @@ export interface StepperProps extends Omit<ViewProps, "ref" | "role" | "children
   /** Index of the current step, from 0. Pass the number of steps when all are done. */
   activeStep: number;
   orientation?: StepperOrientation;
+  /** A horizontal stepper narrower than this many points lays out vertically. About 80 per step keeps labels readable. */
+  collapseAt?: number;
   size?: StepperSize;
   variant?: StepperVariant;
   tone?: StepperTone;
@@ -141,8 +143,8 @@ Source: `native/packages/native-stepper/src/Stepper.tsx`
 
 ```tsx
 export function Stepper({
-  activeStep, orientation = "horizontal", size = "md", variant = "default", tone = "primary", animation = "slide", line = "solid",
-  statusLabels, accessibilityLabel = "Progress steps", style, children, ref, ...props
+  activeStep, orientation: wanted = "horizontal", collapseAt, size = "md", variant = "default", tone = "primary", animation = "slide", line = "solid",
+  statusLabels, accessibilityLabel = "Progress steps", style, onLayout, children, ref, ...props
 }: StepperProps);
 ```
 

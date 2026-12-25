@@ -28,3 +28,11 @@ React Native package of Virtari Native (snapshot 0.1.0). It has no web twin; the
 - A shader source must compile as WebGL 1 and as SkSL. docs/shaders.md at the repository root lists what that rules out, and the native-shaders tests compile every exported shader with Skia.
 
 Related package IDs: `native-shaders`, `native-tokens`. Discover their focused skills from the catalog; do not load all packages at once.
+
+## Always
+
+- Every color, space, size, radius, type size, shadow and spring comes from the theme (`useTheme()`). Never write a literal value.
+- Every pressable is the Virtari `Pressable`, with a role, a name and a state.
+- Lay out with `start` and `end`, never `left` and `right`. Nothing may overlap or clip in right-to-left, with large text, or in a glass surface mode.
+- Search the installed source before building: a component that exists is installed with `virtari add <item>`, not rebuilt.
+- Done means typecheck, tests and the native rule check pass. The full rules and conventions are kept once, in the `virtari-react-native` skill, which is installed next to this one; [design contracts](references/design.md) links to them.

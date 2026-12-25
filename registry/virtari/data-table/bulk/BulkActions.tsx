@@ -6,7 +6,7 @@ import type {
   ReactNode,
 } from "react";
 import type { Row } from "@tanstack/react-table";
-import { cn } from "../../../lib/utils";
+import { cn } from "../../../lib/utils/cn";
 
 import { useDataTableContext } from "../DataTableContext";
 import { stickyAttr } from "../utils/sticky";

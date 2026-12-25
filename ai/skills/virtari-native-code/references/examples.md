@@ -11,10 +11,14 @@ All documentation sections importing this package (some demonstrate another pack
 - `native-code/5` — Sizes; source `native/apps/example/src/pages/CodePage.tsx` lines 74–76.
 - `native-code/6` — Editor; source `native/apps/example/src/pages/CodePage.tsx` lines 78–80.
 - `native-code/7` — Editor states; source `native/apps/example/src/pages/CodePage.tsx` lines 82–86.
-- `native-editor/1` — Document; source `native/apps/example/src/pages/EditorPage.tsx` lines 40–54.
-- `native-editor/2` — Markdown; source `native/apps/example/src/pages/EditorPage.tsx` lines 56–58.
-- `native-editor/3` — Empty; source `native/apps/example/src/pages/EditorPage.tsx` lines 60–62.
-- `native-editor/4` — Plain and read only; source `native/apps/example/src/pages/EditorPage.tsx` lines 64–66.
-- `native-editor/5` — States; source `native/apps/example/src/pages/EditorPage.tsx` lines 68–71.
+- `native-editor/1` — Comment box; source `native/apps/example/src/pages/EditorPage.tsx` lines 126–139.
+- `native-editor/2` — Document; source `native/apps/example/src/pages/EditorPage.tsx` lines 141–163.
+- `native-editor/3` — Markdown and HTML; source `native/apps/example/src/pages/EditorPage.tsx` lines 165–171.
+- `native-editor/4` — Read only; source `native/apps/example/src/pages/EditorPage.tsx` lines 173–175.
+- `native-editor/5` — States; source `native/apps/example/src/pages/EditorPage.tsx` lines 177–180.
+- `native-editor-rich/1` — Document; source `native/apps/example/src/pages/EditorRichPage.tsx` lines 72–90.
+- `native-editor-rich/2` — Chat composer; source `native/apps/example/src/pages/EditorRichPage.tsx` lines 92–118.
+- `native-editor-rich/3` — Read only; source `native/apps/example/src/pages/EditorRichPage.tsx` lines 120–130.
+- `native-editor-rich/4` — States; source `native/apps/example/src/pages/EditorRichPage.tsx` lines 132–143.
 
 MCP: `get_record({collection:"examples",id:"<example ID>"})`; then `read_source` for full page context. A section fragment may reference imports, state, helper components, assets, docs CSS or shared page scaffolding.

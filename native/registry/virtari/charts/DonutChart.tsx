@@ -30,7 +30,7 @@ const LEAST = 3;
 export function sliceAngles(values: readonly number[], half: boolean): { start: number; end: number }[] {
   const from = half ? -90 : 0;
   const sweep = half ? 180 : 360;
-  const drawn = values.map((value) => Math.max(0, value));
+  const drawn = values.map((value) => Math.max(0, value) || 0);
   const count = drawn.filter(Boolean).length;
   const gap = count > 1 ? GAP : 0;
   const total = drawn.reduce((sum, value) => sum + value, 0) || 1;
@@ -50,10 +50,10 @@ export function sliceAngles(values: readonly number[], half: boolean): { start: 
 
 /** Parts of a whole. The middle shows the total, or the slice that was touched. */
 export function DonutChart({ data, caption, thickness = 0.32, half = false, legend = true, onSelect, ...frame }: DonutChartProps) {
-  const total = data.reduce((sum, slice) => sum + Math.max(0, slice.value), 0);
+  const total = data.reduce((sum, slice) => sum + (Math.max(0, slice.value) || 0), 0);
   const percent = useMemo(() => createFormatter("percent", frame.locale), [frame.locale]);
   const write = useMemo(() => createFormatter(frame.format, frame.locale), [frame.format, frame.locale]);
-  const share = (slice: ChartSlice) => percent(total ? slice.value / total : 0);
+  const share = (slice: ChartSlice) => percent(total ? (slice.value || 0) / total : 0);
   return (
     <ChartFrame
       {...frame} kind="donut" series={data.map((slice) => ({ ...slice, value: share(slice) }))} legend={legend} toggleable={false}

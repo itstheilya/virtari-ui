@@ -9,7 +9,7 @@ import {
   ModalClose, ModalContext, ModalScroll, ModalTrigger, SectionContext, useModalArea, useModalContext, useModalRoot, useScrollState, useSection, useSections,
   type ModalRootOptions, type ModalTriggerProps, type ScrollState,
 } from "@virtari-packages/native-dialog";
-import { Overlay, Pressable } from "@virtari-packages/native-primitives";
+import { Overlay, Pressable, useWindowClass } from "@virtari-packages/native-primitives";
 import { Heading, Text, type HeadingProps, type TextProps } from "@virtari-packages/native-text";
 import { fadeTo, mergeRefs, rubberBand, springTo, useControllableState, type ViewRef } from "@virtari-packages/native-utils";
 import {
@@ -213,12 +213,13 @@ function Panel({ onGone, handleLabel = "Resize", closeLabel = "Close", style, ch
     settle(!resting);
   }, [open, target, index, reduced, at, goal, veil, gone, settle]);
 
-  // While typing, all of the room is for the form.
-  const typing = keyboard > 0;
+  // While typing, all of the room is for the form. In a low window, such as a phone on its side, half of it would show one row.
+  const { short } = useWindowClass();
+  const cramped = keyboard > 0 || (vertical && short);
   useEffect(() => {
     const top = live.current.stages.at(-1);
-    if (typing && top) setSnap(top.value);
-  }, [typing, setSnap]);
+    if (cramped && top) setSnap(top.value);
+  }, [cramped, setSnap]);
 
   const dragged = useRef(0);
   const markDragged = useCallback(() => { dragged.current = Date.now(); }, []);
@@ -356,7 +357,7 @@ function Panel({ onGone, handleLabel = "Resize", closeLabel = "Close", style, ch
 
   const safe = {
     top: floating || direction === "bottom" ? 0 : insets.top,
-    bottom: floating || direction === "top" || typing ? 0 : insets.bottom,
+    bottom: floating || direction === "top" || keyboard > 0 ? 0 : insets.bottom,
   };
   const inside = indicator === "inside" || indicator === "progress";
   const panel = useMemo<PanelContextValue>(

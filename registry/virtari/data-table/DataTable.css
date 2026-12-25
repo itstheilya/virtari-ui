@@ -112,11 +112,14 @@
     z-index: 6;
   }
 
-  .vds-data-table-sticky-header-rail .vds-data-table-header-cell {
+  /* The rail itself sticks, so its cells must not carry the offset as well.
+     Matches the specificity of the rule above; a dragged cell is given
+     position: relative and would otherwise jump by that offset. */
+  .vds-data-table[data-sticky-header] .vds-data-table-sticky-header-rail .vds-data-table-header-cell {
     position: relative;
     inset-block-start: auto;
   }
-  .vds-data-table-sticky-header-rail
+  .vds-data-table[data-sticky-header] .vds-data-table-sticky-header-rail
     .vds-data-table-header-cell[data-pinned] {
     position: sticky;
     inset-block-start: auto;
@@ -706,8 +709,11 @@
     font-variant-numeric: tabular-nums;
     font-weight: var(--vds-font-weight-semibold, 600);
   }
+  /* Hover and selected fills are translucent. They are painted over the solid
+     pin color, so cells that scroll underneath never show through. */
   .vds-data-table-cell[data-pinned] {
-    background-color: var(--data-table-row-bg);
+    background-color: var(--data-table-pin-bg);
+    background-image: linear-gradient(var(--data-table-row-bg), var(--data-table-row-bg));
   }
   .vds-data-table-footer-cell[data-pinned] {
     background-color: var(--data-table-footer-bg);

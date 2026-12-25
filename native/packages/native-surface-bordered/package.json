@@ -1,0 +1,45 @@
+{
+  "name": "@virtari-packages/native-surface-bordered",
+  "version": "0.1.0",
+  "description": "The bordered surface mode for Virtari Native: surfaces separate by a line.",
+  "license": "MIT",
+  "author": "Virtari",
+  "homepage": "https://github.com/itstheilya/virtari-ui/tree/main/native/packages/native-surface-bordered#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/itstheilya/virtari-ui.git",
+    "directory": "native/packages/native-surface-bordered"
+  },
+  "bugs": {
+    "url": "https://github.com/itstheilya/virtari-ui/issues"
+  },
+  "keywords": [
+    "virtari",
+    "design-system",
+    "react-native",
+    "expo",
+    "ui",
+    "surface-bordered"
+  ],
+  "type": "module",
+  "sideEffects": false,
+  "main": "./src/index.ts",
+  "types": "./src/index.ts",
+  "exports": {
+    ".": "./src/index.ts",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "src",
+    "README.md",
+    "LICENSE"
+  ],
+  "publishConfig": {
+    "access": "restricted",
+    "registry": "https://npm.pkg.github.com"
+  },
+  "dependencies": {
+    "@virtari-packages/native-tokens": "workspace:*"
+  },
+  "peerDependencies": {}
+}

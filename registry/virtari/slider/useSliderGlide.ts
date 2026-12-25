@@ -1,5 +1,5 @@
 import { useEffect, type RefObject } from "react";
-import { SPRINGS, animateFrames, prefersReducedMotion, stepSpring, type Spring } from "../../lib/utils";
+import { SPRINGS, animateFrames, prefersReducedMotion, stepSpring, type Spring } from "../../lib/utils/spring";
 
 /** Once a held thumb has caught up, it stays this close to the pointer. */
 const FOLLOW = { omega: 120, zeta: 1 };

@@ -3,8 +3,6 @@
 .site-loading { min-block-size: 100dvh; display: grid; place-items: center; }
 
 /* Header */
-/* The drawer package hides overflow on its wrapper, which stops anything inside from sticking. Clipping looks the same and lets the header stick. */
-.docs-app[data-vds-drawer-wrapper] { overflow: clip; }
 .site-header {
   position: sticky; inset-block-start: 0; z-index: var(--vds-z-sticky);
   display: flex; align-items: center; gap: 32px; block-size: var(--site-header); padding-inline: var(--site-gutter);

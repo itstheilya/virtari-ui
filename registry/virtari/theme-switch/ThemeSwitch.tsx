@@ -1,5 +1,6 @@
 import { useId, useRef, useState, type ComponentPropsWithoutRef, type MouseEvent, type Ref } from "react";
-import { cn, useComposedRefs } from "../../lib/utils";
+import { cn } from "../../lib/utils/cn";
+import { useComposedRefs } from "../../lib/utils/useComposedRefs";
 import { LOOKS, type ThemeSwitchLook } from "./looks";
 import { startThemeTransition, type ThemeTransitionEffect, type ThemeTransitionOptions } from "./themeTransition";
 

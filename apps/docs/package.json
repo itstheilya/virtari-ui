@@ -125,7 +125,11 @@
     "slate-dom": "^0.119.0",
     "slate-react": "^0.120.0",
     "virtari-color-engine": "workspace:*",
-    "zod": "^4.6.7"
+    "zod": "^4.6.7",
+    "@virtari-packages/surface-bordered": "workspace:*",
+    "@virtari-packages/surface-elevated": "workspace:*",
+    "@virtari-packages/surface-glass": "workspace:*",
+    "@virtari-packages/surface-liquid-glass": "workspace:*"
   },
   "devDependencies": {
     "@internationalized/date": "^3.5.6",

@@ -174,7 +174,8 @@ export function inventoryFromStyles(stylesheets) {
   const tokens = new Map();
   const utilities = new Set();
   const classes = new Set();
-  const surfaceStyles = new Set();
+  // Tonal is part of the tokens and has no selector of its own.
+  const surfaceStyles = new Set(["tonal"]);
   for (const stylesheet of stylesheets) {
     const text = stripCssComments(stylesheet, false);
     for (const match of text.matchAll(/(?<![\w-])(--vds-[a-z0-9-]+)\s*:\s*([^;{}]+)/gi)) if (!tokens.has(match[1])) tokens.set(match[1], match[2].trim());
@@ -747,7 +748,7 @@ function scanMarkup(file, text, context, emit, withBlocks) {
   for (const match of text.matchAll(/(?<![\w-])data-surface-style\s*=\s*\{?\s*(["'])([^"']*)\1/g)) {
     const owner = enclosingTag(text, match.index);
     const known = context.inventory.surfaceStyles;
-    if (known.size && !known.has(match[2])) emit("VDS025", `data-surface-style="${match[2]}" is not an installed mode. Installed: ${[...known].sort().join(", ")}.`, match.index);
+    if (context.inventory.tokens.size && !known.has(match[2])) emit("VDS025", `data-surface-style="${match[2]}" is not an installed mode. Installed: ${[...known].sort().join(", ")}. Add one with \`virtari add surface-<mode>\`.`, match.index);
     else if (owner && /^(Card\w*|Input\w*|Textarea|Select\w*|Button\w*|Badge|Chip|Alert|Table\w*|DataTable|Checkbox\w*|Switch|Toggle|input|button|select|textarea|td|tr|li)$/.test(owner.name)) emit("VDS025", `data-surface-style is set on a single <${owner.name}>; a mode belongs to the app or a large region.`, match.index);
   }
   for (const match of text.matchAll(/\bcreateElement\(\s*["'](button|input|select|textarea|dialog|table|hr)["']|(?<![\w-])as\s*=\s*\{?\s*["'](button|input|select|textarea)["']|<motion\.(button|input|select|textarea)\b/g)) {

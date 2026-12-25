@@ -26,7 +26,7 @@ import {
   IconPlus,
   IconRepeat,
 } from "../icons";
-import { cn } from "../../lib/utils";
+import { cn } from "../../lib/utils/cn";
 import {
   forwardRef,
   useEffect,
@@ -1625,6 +1625,8 @@ export const ColorPicker = forwardRef<HTMLDivElement, ColorPickerProps>(function
           <PickerTextarea
             className="vds-color-picker-code-input"
             aria-label="CSS color value"
+            // CSS reads left to right in every language.
+            dir="ltr"
             aria-invalid={codeError ? true : undefined}
             value={codeDraft}
             onChange={(event) => {

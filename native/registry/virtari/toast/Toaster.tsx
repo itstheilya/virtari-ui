@@ -1,7 +1,8 @@
 import { useCallback, useEffect, useRef, useState, useSyncExternalStore } from "react";
-import { AccessibilityInfo, Keyboard, Platform, View, useWindowDimensions } from "react-native";
+import { AccessibilityInfo, Platform, View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
-import { Portal, useTheme } from "../../lib/core";
+import { Portal, useDirection, useTheme } from "../../lib/core";
+import { useKeyboardInset, useWindowClass } from "../../lib/primitives";
 import { FIRST_HEIGHT, OPEN_TIME, PEEK, STACK_GAP, TOAST_WIDTH } from "./Toast.tokens";
 import { ToastItem, type ToastPlace } from "./ToastItem";
 import { toastStore } from "./store";
@@ -35,10 +36,12 @@ export function Toaster({
 }: ToasterProps) {
   const theme = useTheme();
   const insets = useSafeAreaInsets();
-  const window = useWindowDimensions();
+  const window = useWindowClass();
+  const rtl = useDirection() === "rtl";
   const reader = useScreenReader();
-  const keyboard = useKeyboardHeight();
   const toasts = useSyncExternalStore(toastStore.subscribe, toastStore.getSnapshot, toastStore.getSnapshot);
+  const bottom = position.startsWith("bottom");
+  const { inset: keyboard } = useKeyboardInset(bottom && toasts.length > 0);
   useEffect(() => toastStore.attach(), []);
   useEffect(() => toastStore.setDefaultDuration(duration), [duration]);
   useEffect(() => toastStore.setMaxToasts(maxToasts), [maxToasts]);
@@ -86,16 +89,19 @@ export function Toaster({
   useEffect(() => { for (const toast of toasts) if (toast.closing && !places.current.has(toast.id)) toastStore.remove(toast.id); }, [toasts]);
 
   if (!toasts.length) return null;
-  const bottom = position.startsWith("bottom");
-  const margin = window.width >= theme.breakpoint.sm ? theme.space[6] : theme.space[3];
+  // A compact window has room for one column only, so every position is the middle there.
+  const roomy = window.size !== "compact";
+  const margin = roomy && !window.short ? theme.space[6] : theme.space[3];
   const width = Math.min(TOAST_WIDTH, window.width - insets.left - insets.right - margin * 2);
-  const align = position.endsWith("center") || window.width < theme.breakpoint.sm ? "center" : position.endsWith("left") ? "flex-start" : "flex-end";
+  const align = position.endsWith("center") || !roomy ? "center" : position.endsWith("left") ? "flex-start" : "flex-end";
+  // The side of the screen it sits at, which is the way a sideways swipe sends it. 0 in the middle, where both ways are as near.
+  const toward = align === "center" ? 0 : (align === "flex-end") !== rtl ? 1 : -1;
   return (
     <Portal layer={theme.layer.toast}>
       <View
         pointerEvents="box-none"
         style={{
-          flex: 1, alignItems: align, paddingHorizontal: margin,
+          flex: 1, alignItems: align, paddingLeft: insets.left + margin, paddingRight: insets.right + margin,
           paddingTop: insets.top + margin, paddingBottom: Math.max(insets.bottom, keyboard) + margin,
         }}
       >
@@ -104,7 +110,7 @@ export function Toaster({
             const place = next.get(toast.id);
             return place ? (
               <ToastItem
-                key={toast.id} toast={toast} place={place} bottom={bottom} paused={held || opened} reader={reader} timerMode={timerMode} threshold={swipeThreshold}
+                key={toast.id} toast={toast} place={place} bottom={bottom} toward={toward} paused={held || opened} reader={reader} timerMode={timerMode} threshold={swipeThreshold}
                 closeLabel={closeLabel} typeLabels={{ ...TYPE_LABELS, ...typeLabels }} onHeight={onHeight} onHold={setHeld}
                 onToggle={() => { if (many && !expand) setOpened((now) => !now); }}
               />
@@ -127,16 +133,4 @@ function useScreenReader() {
     return () => { live = false; subscription?.remove?.(); };
   }, []);
   return on;
-}
-
-function useKeyboardHeight() {
-  const [height, setHeight] = useState(0);
-  useEffect(() => {
-    if (Platform.OS === "web") return;
-    const ios = Platform.OS === "ios";
-    const show = Keyboard.addListener(ios ? "keyboardWillShow" : "keyboardDidShow", (event) => setHeight(event.endCoordinates.height));
-    const hide = Keyboard.addListener(ios ? "keyboardWillHide" : "keyboardDidHide", () => setHeight(0));
-    return () => { show.remove(); hide.remove(); };
-  }, []);
-  return height;
 }

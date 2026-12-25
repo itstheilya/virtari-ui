@@ -24,7 +24,7 @@ React Native package of Virtari Native (snapshot 0.1.0). It mirrors the web pack
 - Use color="danger" for actions that are hard to undo, and say what is deleted in the words. Put them last, after a separator.
 - DropdownMenuSub unfolds inside the menu, because a phone has no room beside it. A held finger that rests on the row opens it. Use one level at most.
 - Put icons in leftSection and short hints in rightSection. They take the row's color and size.
-- The menu flips to the side with more room, stays inside the safe area and scrolls when it is taller than the screen. align="end" suits a trigger at the end of a row.
+- The menu flips to the side with more room, stays inside the safe area and above a docked keyboard, and scrolls when it is taller than the room. It is placed again when the device turns while it is open. Android back and Escape close it, and focus returns to the trigger. align="end" suits a trigger at the end of a row.
 
 ## Known limits and mistakes to avoid
 
@@ -34,3 +34,11 @@ React Native package of Virtari Native (snapshot 0.1.0). It mirrors the web pack
 - A held finger does not open the menu while a surrounding list is already scrolling: the finger must rest for about a fifth of a second first.
 
 Related package IDs: `native-button`, `native-select`, `native-popover`, `native-command`. Discover their focused skills from the catalog; do not load all packages at once.
+
+## Always
+
+- Every color, space, size, radius, type size, shadow and spring comes from the theme (`useTheme()`). Never write a literal value.
+- Every pressable is the Virtari `Pressable`, with a role, a name and a state.
+- Lay out with `start` and `end`, never `left` and `right`. Nothing may overlap or clip in right-to-left, with large text, or in a glass surface mode.
+- Search the installed source before building: a component that exists is installed with `virtari add <item>`, not rebuilt.
+- Done means typecheck, tests and the native rule check pass. The full rules and conventions are kept once, in the `virtari-react-native` skill, which is installed next to this one; [design contracts](references/design.md) links to them.

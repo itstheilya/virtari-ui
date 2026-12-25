@@ -25,6 +25,9 @@ React Native package of Virtari Native (snapshot 0.1.0). It mirrors the web pack
 - PasswordInput has an eye whose name says what a press will do (showPasswordLabel, hidePasswordLabel) and, by default, a strength meter. showStrengthMeter={false} is for sign-in and switches autofill from new-password to current-password.
 - Inside a Form the return key reads next and moves to the following field, and done on the last one, which submits. Your own returnKeyType, enterKeyHint or submitBehavior wins.
 - style lays out the frame and inputStyle styles the text. Build another text control from InputShell, TextControl and InputAction.
+- Per type, on both platforms: name (words, name autofill), username, email (email keyboard, no capitals or correction), password and new-password (secure, current-password or new-password autofill, which is what lets iOS and Android offer a saved or a strong password), tel (phone pad), url, number (number pad), decimal (pad with a decimal mark), search (search return key), one-time-code (number pad, code from the text message). textContentType is for iOS and autoComplete for both; both are set.
+- The eye of PasswordInput keeps the caret and the selection where they were when the field is focused, and while the password is shown Android gets the visible-password keyboard so the keyboard does not learn or suggest it.
+- The keyboard follows the theme (keyboardAppearance) on iOS. InputField, PasswordInputField and TextareaField take labelPlacement from Field.
 
 ## Known limits and mistakes to avoid
 
@@ -34,5 +37,17 @@ React Native package of Virtari Native (snapshot 0.1.0). It mirrors the web pack
 - minLength on PasswordInput only informs the meter. Validate the length yourself.
 - InputIcon is decorative and hidden from screen readers. An action inside the frame needs a named button, such as InputAction.
 - On the web build the control's hint is sent as aria-description, which not every screen reader speaks.
+- iOS clears a secure field when typing starts again after it was hidden. That is the system's behaviour and the reveal button does not change it.
+- type number shows a pad without a minus or a decimal mark on iOS. Use decimal, or NumberInput, for those.
+- Autofill for sign-in needs both fields on one screen: type username or email, then type password.
+- A form on a tablet should not be as wide as the window. Limit the column it sits in; the input fills what it is given.
 
 Related package IDs: `native-fieldset`, `native-textarea`, `native-form`, `native-label`. Discover their focused skills from the catalog; do not load all packages at once.
+
+## Always
+
+- Every color, space, size, radius, type size, shadow and spring comes from the theme (`useTheme()`). Never write a literal value.
+- Every pressable is the Virtari `Pressable`, with a role, a name and a state.
+- Lay out with `start` and `end`, never `left` and `right`. Nothing may overlap or clip in right-to-left, with large text, or in a glass surface mode.
+- Search the installed source before building: a component that exists is installed with `virtari add <item>`, not rebuilt.
+- Done means typecheck, tests and the native rule check pass. The full rules and conventions are kept once, in the `virtari-react-native` skill, which is installed next to this one; [design contracts](references/design.md) links to them.

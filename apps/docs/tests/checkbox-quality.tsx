@@ -2,6 +2,7 @@ import React, { useEffect, useState } from 'react';
 import { createRoot } from 'react-dom/client';
 import '@virtari-packages/core';
 import '@virtari-packages/tokens';
+import './surfaces.css';
 import { Checkbox, CheckboxField, CheckboxGroup, CheckboxCard, PillCheckbox, PillCheckboxItem } from '@virtari-packages/react-checkbox';
 import '@virtari-packages/react-checkbox/styles';
 

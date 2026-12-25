@@ -62,9 +62,9 @@ export function buildServer() {
 
   server.registerTool('get_started', {
     title: 'Start work in one Virtari area',
-    description: 'Call this first. Returns the working method for one area (react, react-native or design-file): the instructions to follow, the rules with their IDs, the check that must pass before work is reported as done, the other skills for that area, its packages and the five surface modes.',
+    description: 'Call this first. Returns the working method for one area (react, react-native or design-file): the instructions to follow, the rules with their IDs (the value rules of the area and the component rules that hold everywhere), the check that must pass before work is reported as done, the other skills for that area, its packages and the five surface modes.',
     inputSchema: z.strictObject({ area: z.enum(AREAS) }),
-    outputSchema: z.object({ area: z.enum(AREAS), available: z.boolean(), skillId: z.string().nullable(), instructions: z.string(), check: z.string(), rules: z.array(z.record(z.string(), z.unknown())), skills: z.array(z.record(z.string(), z.unknown())), packages: z.array(z.object({ id: z.string(), description: z.string() })), surfaceModes: z.array(z.record(z.string(), z.unknown())), next: z.string() }),
+    outputSchema: z.object({ area: z.enum(AREAS), available: z.boolean(), skillId: z.string().nullable(), instructions: z.string(), check: z.string(), componentDecisions: z.string().nullable(), rules: z.array(z.record(z.string(), z.unknown())), skills: z.array(z.record(z.string(), z.unknown())), packages: z.array(z.object({ id: z.string(), description: z.string() })), surfaceModes: z.array(z.record(z.string(), z.unknown())), next: z.string() }),
     annotations,
   }, guarded(({ area }) => getStarted(knowledge, area, { nativeCheck: Boolean(nativeCheck) })));
   const finding = z.object({ file: z.string(), line: z.number().int(), column: z.number().int(), rule: z.string(), name: z.string(), message: z.string(), fix: z.string() });

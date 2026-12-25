@@ -1,4 +1,4 @@
-import { cn } from "../../lib/utils";
+import { cn } from "../../lib/utils/cn";
 import type { ElementType, HTMLAttributes, Ref } from "react";
 
 /* ── SidebarHeader — branding / logo area ── */
