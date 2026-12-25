@@ -69,7 +69,7 @@ export function TypographyPage() {
               className="docs-type-sample"
               style={{ fontFamily: "var(--vds-font-sans)", fontSize: "var(--vds-text-lg)" }}
             >
-              Inter — The quick brown fox jumps over the lazy dog
+              Geist — The quick brown fox jumps over the lazy dog
             </span>
           </div>
           <div className="docs-type-row">
@@ -78,7 +78,7 @@ export function TypographyPage() {
               className="docs-type-sample"
               style={{ fontFamily: "var(--vds-font-mono)", fontSize: "var(--vds-text-lg)" }}
             >
-              JetBrains Mono — const x = 42;
+              Geist Mono — const x = 42;
             </span>
           </div>
         </div>
