@@ -33,6 +33,15 @@ test("the system's glass casts the low shadow itself, and an overlay keeps its w
   expect(theme.surface.overlay.shadow).toMatch(/^0px 16px 36px 0px .+, 0px 26px 56px 0px /);
 });
 
+test("a flush bar keeps its outline and its lit rim outside of what is seen", async () => {
+  await render(<Surface role="navigation" flush testID="glass" />, { surfaceStyle: liquidGlass });
+  const clip = glassOf("glass"), glass = clip.children![0]!;
+  expect(StyleSheet.flatten(clip.props.style as never)).toMatchObject({ overflow: "hidden", top: 0, bottom: 0 });
+  expect(StyleSheet.flatten(glass.props.style as never)).toMatchObject({ top: -20, bottom: -20, left: -20, right: -20 });
+  await render(<Surface role="navigation" flush testID="solid" />);
+  expect(StyleSheet.flatten(screen.getByTestId("solid").props.style).borderWidth).toBeUndefined();
+});
+
 test.each([["surface", "card"], ["navigation", "control"], ["overlay", "pane"]] as const)("a %s is the system's regular glass with the tint of a %s, and is not clipped", async (role, piece) => {
   await render(<Surface role={role} radius={[20, 20, 0, 0]} testID="glass" />, { surfaceStyle: liquidGlass });
   expect(hosts("ExpoGlassEffect")).toBe(1);

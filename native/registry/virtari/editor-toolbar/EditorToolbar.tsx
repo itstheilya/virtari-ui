@@ -446,7 +446,7 @@ export function EditorToolbar({
             <Surface role="navigation" radius={theme.radius.card} testID={testID} style={{ width: "100%", maxWidth: theme.layout.containerWidthMd }}>{body}</Surface>
           </View>
         ) : (
-          <Surface role="navigation" flat testID={testID} style={[sides, { paddingBottom: bottomSafe, borderWidth: 0, borderTopWidth: 1, borderTopColor: theme.color.borderSubtle }]}>{body}</Surface>
+          <Surface role="navigation" flat flush testID={testID} style={[sides, { paddingBottom: bottomSafe, borderTopWidth: 1, borderTopColor: theme.color.borderSubtle }]}>{body}</Surface>
         )}
       </Animated.View>
     </Portal>

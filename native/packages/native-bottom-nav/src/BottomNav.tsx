@@ -148,11 +148,13 @@ export function BottomNav({
         role="navigation"
         radius={paint.barRadius}
         flat={!elevated && !floating}
+        flush={!floating}
         interactive
         accessibilityRole={landmark as "tablist"}
         accessibilityLabel={accessibilityLabel}
         style={[
           elevated && !floating ? { boxShadow: theme.shadow.lg } : null,
+          floating ? null : { [rail ? "borderEndWidth" : "borderTopWidth"]: 1, borderColor: theme.color.borderMuted },
           rail
             ? [styles.fill, floating ? null : { paddingTop: top, paddingBottom: bottom, paddingStart: near }]
             : { paddingBottom: safeArea && !floating ? insets.bottom : 0, paddingHorizontal: floating || !safeArea ? 0 : Math.max(insets.left, insets.right) },
