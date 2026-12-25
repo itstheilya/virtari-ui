@@ -31,7 +31,6 @@ const smooth = (from: number, to: number, x: number) => {
 const busyOf = (levels: GlassLevels) => smooth(0.1, 0.4, levels.detail)
 
 let reader: CanvasRenderingContext2D | null | undefined
-/** Reads a box of a picture (px of that picture; `scale`: how many of them make a CSS px) over the colour that shows where it is empty. */
 let printer: CanvasRenderingContext2D | null | undefined
 /**
  * A number that stands for a picture of the page, read at `PRINT` px across: two pictures with the
@@ -59,6 +58,7 @@ export function printOf(picture: HTMLCanvasElement): number | null {
   }
 }
 
+/** Reads a box of a picture (px of that picture; `scale`: how many of them make a CSS px) over the colour that shows where it is empty. */
 export function readLevels(picture: HTMLCanvasElement, box: { x: number; y: number; w: number; h: number }, scale: number, fill: string): GlassLevels | null {
   if (reader === undefined) reader = document.createElement('canvas').getContext('2d', { willReadFrequently: true })
   // Points 1.5 CSS px apart tell text from colour: the box keeps its CSS size, unless it is huge.

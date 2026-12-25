@@ -2668,6 +2668,48 @@ Read [source-registry.md](../../virtari-design-system/references/source-registry
       "docs": "Import from \"./src/virtari/components/color-picker\". Source and styles are installed into your project and can be edited."
     },
     {
+      "name": "color-ring",
+      "type": "registry:ui",
+      "title": "Color Ring",
+      "description": "Color Ring source component with Virtari tokens, behavior, and editable styles.",
+      "author": "Virtari",
+      "registryDependencies": [
+        "itstheilya/virtari-ui/util-cn#cli-v0.1.9",
+        "itstheilya/virtari-ui/util-spring#cli-v0.1.9",
+        "itstheilya/virtari-ui/util-use-form-reset#cli-v0.1.9",
+        "itstheilya/virtari-ui/virtari-base#cli-v0.1.9",
+        "itstheilya/virtari-ui/virtari-license#cli-v0.1.9"
+      ],
+      "files": [
+        {
+          "path": "registry/virtari/color-ring/color.ts",
+          "type": "registry:file",
+          "target": "~/src/virtari/components/color-ring/color.ts"
+        },
+        {
+          "path": "registry/virtari/color-ring/ColorRing.css",
+          "type": "registry:file",
+          "target": "~/src/virtari/components/color-ring/ColorRing.css"
+        },
+        {
+          "path": "registry/virtari/color-ring/ColorRing.tsx",
+          "type": "registry:file",
+          "target": "~/src/virtari/components/color-ring/ColorRing.tsx"
+        },
+        {
+          "path": "registry/virtari/color-ring/index.ts",
+          "type": "registry:file",
+          "target": "~/src/virtari/components/color-ring/index.ts"
+        },
+        {
+          "path": "registry/virtari/color-ring/turn.ts",
+          "type": "registry:file",
+          "target": "~/src/virtari/components/color-ring/turn.ts"
+        }
+      ],
+      "docs": "Import from \"./src/virtari/components/color-ring\". Source and styles are installed into your project and can be edited."
+    },
+    {
       "name": "command",
       "type": "registry:ui",
       "title": "Command",
@@ -9122,6 +9164,7 @@ Read [source-registry.md](../../virtari-design-system/references/source-registry
         "itstheilya/virtari-ui/code#cli-v0.1.9",
         "itstheilya/virtari-ui/collapsible#cli-v0.1.9",
         "itstheilya/virtari-ui/color-picker#cli-v0.1.9",
+        "itstheilya/virtari-ui/color-ring#cli-v0.1.9",
         "itstheilya/virtari-ui/command#cli-v0.1.9",
         "itstheilya/virtari-ui/copy-button#cli-v0.1.9",
         "itstheilya/virtari-ui/data-table#cli-v0.1.9",

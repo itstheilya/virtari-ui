@@ -39,7 +39,7 @@ function InlineCommand() {
         }}
       >
         <Command.Root label="Inline command palette">
-          <Command.Input placeholder="Search actions…" />
+          <Command.Input leftSection={<IconSearch size={18} />} placeholder="Search actions…" />
           <Command.List>
             <Command.Empty>No results.</Command.Empty>
             <Command.Group heading="Account">

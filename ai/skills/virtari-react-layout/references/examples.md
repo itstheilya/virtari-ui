@@ -56,6 +56,13 @@ All documentation sections importing this package (some demonstrate another pack
 - `code/11` — Inline code; source `apps/docs/src/pages/CodePage.tsx` lines 453–463.
 - `code/12` — In context — embedded inside a Card; source `apps/docs/src/pages/CodePage.tsx` lines 466–483.
 - `color-generator/1` — Build your color system; source `apps/docs/src/pages/ColorGeneratorPage.tsx` lines 152–156.
+- `color-ring/1` — Basic; source `apps/docs/src/pages/ColorRingPage.tsx` lines 20–24.
+- `color-ring/2` — Color value; source `apps/docs/src/pages/ColorRingPage.tsx` lines 26–34.
+- `color-ring/3` — Marks; source `apps/docs/src/pages/ColorRingPage.tsx` lines 36–45.
+- `color-ring/4` — Sizes; source `apps/docs/src/pages/ColorRingPage.tsx` lines 47–53.
+- `color-ring/5` — Your own middle; source `apps/docs/src/pages/ColorRingPage.tsx` lines 55–61.
+- `color-ring/6` — Disabled; source `apps/docs/src/pages/ColorRingPage.tsx` lines 63–67.
+- `color-ring/7` — Usage; source `apps/docs/src/pages/ColorRingPage.tsx` lines 69–89.
 - `colors/1` — {copy("Color catalog", "فهرست رنگ‌ها")}; source `apps/docs/src/pages/ColorsPage.tsx` lines 43–62.
 - `composition/1` — Stack; source `apps/docs/src/pages/CompositionPage.tsx` lines 28–44.
 - `composition/2` — Cluster; source `apps/docs/src/pages/CompositionPage.tsx` lines 46–65.
