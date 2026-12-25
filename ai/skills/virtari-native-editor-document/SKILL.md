@@ -29,7 +29,7 @@ React Native package of Virtari Native (snapshot 0.1.0). It has no web twin; the
 - It has no theme and draws nothing. Colors here are keys or hex values, never the ink of a theme.
 - block.source and mark.source hold what a web document said that the model has no field for. Keep them when you copy or store a value, or saving in the web format writes a new document.
 
-Related package IDs: `native-editor`, `native-editor-formats`, `native-editor-rich`. Discover their focused skills from the catalog; do not load all packages at once.
+Related package IDs: `native-editor`, `native-editor-formats`. Discover their focused skills from the catalog; do not load all packages at once.
 
 ## Always
 

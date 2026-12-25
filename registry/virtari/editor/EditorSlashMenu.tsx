@@ -24,9 +24,16 @@ import {
   IconList,
   IconListCheck,
   IconListNumbers,
+  IconListTree,
+  IconLayoutNavbar,
+  IconMath,
+  IconMathFunction,
   IconNote,
+  IconPaperclip,
   IconQuote,
   IconSeparatorHorizontal,
+  IconSlideshow,
+  IconStairs,
   IconTable,
   IconTypography,
 } from "../icons";
@@ -36,6 +43,7 @@ import {
   applyBlockType,
   insertBlock,
   insertDefaultTable,
+  insertInlineFormula,
   toggleBulletList,
   toggleCheckList,
   toggleNumberList,
@@ -226,6 +234,70 @@ export function EditorSlashMenu({
           icon: IconTable,
           run: (currentEditor) => insertDefaultTable(currentEditor),
         });
+      }
+
+      next.push(
+        {
+          key: "math",
+          title: "Formula",
+          description: "A formula on its own line, in LaTeX.",
+          keywords: ["math", "equation", "latex", "katex"],
+          icon: IconMathFunction,
+          run: (currentEditor) => insertBlock(currentEditor, "math"),
+        },
+        {
+          key: "math-inline",
+          title: "Formula in the line",
+          description: "A formula between words.",
+          keywords: ["math", "equation", "latex", "inline"],
+          icon: IconMath,
+          run: (currentEditor) => insertInlineFormula(currentEditor),
+        },
+        {
+          key: "toc",
+          title: "Table of contents",
+          description: "The headings of this document, as links.",
+          keywords: ["contents", "outline", "toc"],
+          icon: IconListTree,
+          run: (currentEditor) => insertBlock(currentEditor, "toc"),
+        },
+        {
+          key: "tabs",
+          title: "Tabs",
+          description: "Texts that share one place.",
+          keywords: ["tab", "switch"],
+          icon: IconLayoutNavbar,
+          run: (currentEditor) => insertBlock(currentEditor, "tabs"),
+        },
+        {
+          key: "steps",
+          title: "Steps",
+          description: "Numbered steps with a title and a text.",
+          keywords: ["stepper", "guide", "how to"],
+          icon: IconStairs,
+          run: (currentEditor) => insertBlock(currentEditor, "steps"),
+        },
+      );
+
+      if (features.media) {
+        next.push(
+          {
+            key: "file",
+            title: "File",
+            description: "A file to download.",
+            keywords: ["attachment", "upload", "pdf", "document"],
+            icon: IconPaperclip,
+            run: (currentEditor) => insertBlock(currentEditor, "file"),
+          },
+          {
+            key: "carousel",
+            title: "Carousel",
+            description: "Slides with pictures and text.",
+            keywords: ["slides", "gallery", "slider"],
+            icon: IconSlideshow,
+            run: (currentEditor) => insertBlock(currentEditor, "carousel"),
+          },
+        );
       }
 
       return next;

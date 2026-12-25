@@ -21,7 +21,6 @@ Read [the quality contract](../component-quality.md) and [shared corrections](sh
 | otp-input | [Reviewed](otp-input.md) |
 | textarea | [Reviewed](textarea.md) |
 | editor | Pending |
-| yoopta-editor | Pending |
 | select | [Reviewed](select.md) |
 | checkbox | [Reviewed](checkbox.md) |
 | radio-group | [Reviewed](radio-group.md) |

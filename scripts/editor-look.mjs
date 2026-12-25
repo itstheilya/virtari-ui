@@ -2,8 +2,8 @@
 /*
  * Measures that one document looks the same in every editor, by the rules of docs/editor-content.md.
  *
- * It renders editor-documents/native/full.json in Chromium in react-editor, react-yoopta-editor, native-editor, native-editor-rich
- * and RichText (the native ones through react-native-web), while editing and while reading, and compares block by block and mark by
+ * It renders editor-documents/native/full.json in Chromium in react-editor and native-editor (the native
+ * one through react-native-web), while editing and while reading, and compares block by block and mark by
  * mark what the browser computed: typeface, size, weight, line height, color, fill, edges, corners, the room inside a box, where the
  * text starts and the distance to the block before.
  *
@@ -46,12 +46,8 @@ const metro = `http://localhost:${port}`;
 const TARGETS = [
   { name: "react-editor", kind: "web", target: "lexical", editable: true, root: ".vds-editor-content" },
   { name: "react-editor read", kind: "web", target: "lexical", editable: false, root: ".vds-editor-content" },
-  { name: "yoopta", kind: "web", target: "yoopta", editable: true, root: ".vds-yoopta-editor" },
-  { name: "yoopta read", kind: "web", target: "yoopta", editable: false, root: ".vds-yoopta-editor" },
   { name: "native-editor", kind: "native", target: "editor", editable: true, root: "[data-testid=look-root]" },
   { name: "native-editor read", kind: "native", target: "editor", editable: false, root: "[data-testid=look-root]" },
-  { name: "native-editor-rich", kind: "native", target: "rich", editable: true, root: "[data-testid=look-root]" },
-  { name: "RichText", kind: "native", target: "rich-text", editable: false, root: "[data-testid=look-root]" },
 ].filter((target) => !only || only.some((name) => target.name.startsWith(name)));
 
 function loadChromium() {
@@ -68,7 +64,7 @@ async function buildWeb() {
   const outdir = mkdtempSync(path.join(tmpdir(), "vds-editor-look-"));
   await esbuild.build({
     absWorkingDir: root, bundle: true, define: { "process.env.NODE_ENV": '"development"' }, entryPoints: [path.join(here, "web.tsx")], format: "iife", jsx: "automatic",
-    nodePaths: [path.join(root, "packages/react-editor/node_modules"), path.join(root, "packages/react-yoopta-editor/node_modules")],
+    nodePaths: [path.join(root, "packages/react-editor/node_modules")],
     loader: { ".woff": "empty", ".woff2": "empty", ".ttf": "empty" }, logLevel: "error", outdir,
   });
   return { script: path.join(outdir, "web.js"), styles: readFileSync(path.join(outdir, "web.css"), "utf8") };
@@ -167,9 +163,9 @@ async function main() {
 
   // The native page turns the document into what each web editor stores, so every editor is given the same one.
   const setup = await browser.newContext();
-  const converter = await nativePage(setup, { target: "convert", editable: false, theme: "light", style: "tonal", dir: "ltr", value: written, html: "" });
+  const converter = await nativePage(setup, { target: "convert", editable: false, theme: "light", style: "tonal", dir: "ltr", value: written });
   await converter.waitForFunction(() => globalThis.lookConvert, null, { timeout: 120000 });
-  for (const doc of Object.values(docs)) doc.stored = await converter.evaluate((document) => ({ lexical: globalThis.lookConvert.toLexical(document), yoopta: globalThis.lookConvert.toYoopta(document), html: globalThis.lookConvert.toHTML(document) }), doc.value);
+  for (const doc of Object.values(docs)) doc.stored = await converter.evaluate((document) => ({ lexical: globalThis.lookConvert.toLexical(document) }), doc.value);
   await setup.close();
 
   const runs = [];
@@ -190,7 +186,7 @@ async function main() {
         const errors = await page.evaluate((look) => globalThis.lookWeb.mount(look), { target: target.target, editable: target.editable, value: stored[target.target] });
         for (const error of errors) problems.push(`${target.name}: ${error}`);
       } else {
-        page = await nativePage(context, { target: target.target, editable: target.editable, theme, style, dir, value, html: stored.html });
+        page = await nativePage(context, { target: target.target, editable: target.editable, theme, style, dir, value });
         await page.waitForSelector(target.root, { timeout: 120000 });
       }
       await page.evaluate(() => document.fonts.ready);

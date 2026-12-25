@@ -15,10 +15,6 @@ All documentation sections importing this package (some demonstrate another pack
 - `native-editor/4` — Markdown and HTML; source `native/apps/example/src/pages/EditorPage.tsx` lines 235–241.
 - `native-editor/5` — Read only; source `native/apps/example/src/pages/EditorPage.tsx` lines 243–245.
 - `native-editor/6` — States; source `native/apps/example/src/pages/EditorPage.tsx` lines 247–250.
-- `native-editor-rich/1` — Document; source `native/apps/example/src/pages/EditorRichPage.tsx` lines 72–90.
-- `native-editor-rich/2` — Chat composer; source `native/apps/example/src/pages/EditorRichPage.tsx` lines 92–118.
-- `native-editor-rich/3` — Read only; source `native/apps/example/src/pages/EditorRichPage.tsx` lines 120–130.
-- `native-editor-rich/4` — States; source `native/apps/example/src/pages/EditorRichPage.tsx` lines 132–143.
 - `native-skeleton/1` — Shapes; source `native/apps/example/src/pages/SkeletonPage.tsx` lines 17–22.
 - `native-skeleton/2` — Swap; source `native/apps/example/src/pages/SkeletonPage.tsx` lines 23–41.
 

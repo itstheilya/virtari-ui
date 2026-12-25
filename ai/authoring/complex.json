@@ -78,7 +78,7 @@
         "readOnly updates Lexical editability. If using characterLimit, choose maxLength and charset deliberately; UTF-16 code units and UTF-8 bytes are not user-perceived grapheme counts.",
         "Callout (EditorCalloutNode, 'vds-callout', tone neutral|info|success|warning|danger), toggle (EditorToggleNode holding EditorToggleTitleNode and EditorToggleContentNode, 'vds-toggle' with open), mention (EditorMentionNode, 'vds-mention' with id, trigger and text) and kept block (EditorBlockNode, 'vds-block') are registered in every preset together with Lexical's MarkNode, so a stored document opens whatever tools are on. Callout and toggle are in the insert and slash menus; applyCallout(editor, tone) and applyToggle(editor) do the same from code. Mentions have no picker: insert one with $createEditorMentionNode(id, text, trigger).",
         "In a callout Enter ends it, Shift+Enter breaks the line, Enter at its very start pushes it down, and an empty callout or Backspace at its start turns it into a paragraph. In a toggle title Enter goes to the first line inside an open toggle or after a closed one, Mod+Enter folds it, and an empty last line inside steps out. The toggle button carries aria-expanded; in readOnly it still folds without changing the document.",
-        "EditorBlockNode shows a block this editor cannot edit (file, math, toc, tabs, steps, carousel, embed, or a block of a later release) as a quiet card with its name and text and writes block back untouched. A Lexical node type with no registered class, such as a table in an editor without tables, is kept the same way on load and written back as it was stored in the json of onChange; call restoreUnknownEditorNodes on editorState.toJSON() when serializing by hand.",
+        "File, formula (math), table of contents (toc), tabs, steps and carousel are EditorBlockNode too. They are in the insert and slash menus and are filled in through a form that opens from the pencil on the block; insertBlock's kinds have the same names. A formula is LaTeX in block.text, set as MathML by KaTeX, which loads with the first formula; the slash menu also puts one inside a line. A chosen file or picture is kept in the document as a data URL, so give an address instead for anything large. Files and carousels need features.media. A block it does not know (an embed without an address, a block of a later release) is a quiet card with its name and text and is written back untouched. A Lexical node type with no registered class, such as a table in an editor without tables, is kept the same way on load and written back as it was stored in the json of onChange; call restoreUnknownEditorNodes on editorState.toJSON() when serializing by hand.",
         "vds-editor-media accepts optional caption, width (small|wide|full) and aspectRatio through $createEditorMediaNode(kind, src, alt, options) or node.setOptions. A node without them loads and exports exactly as before, with the description shown as the caption.",
         "HTML import and export share one vocabulary with the native editor: ul[data-type=checklist] > li[data-checked], aside[data-callout], details[open] > summary, span[data-color] and mark[data-color] (keys gray, red, yellow, green, blue, accent, primary, or a hex color in style), span[data-mention][data-trigger], span[data-comment], figure[data-width] > img + figcaption, [data-indent], div[data-embed][data-data], div[data-block], and one pre[data-language] of plain text. EditorComposer sets this up; a hand-made Lexical editor needs createEditor({ nodes: buildEditorNodes(features), html: buildEditorHtmlConfig() }).",
         "A color key is stored as its token in the text node's style, for example color: var(--vds-color-danger-text) or background-color: var(--vds-color-warning-bg-hover); EDITOR_TEXT_COLOR_VALUES and EDITOR_HIGHLIGHT_COLOR_VALUES hold the table. Use these values for swatches so a document reads in light and dark and on the phone.",
@@ -96,7 +96,7 @@
         "Lexical caches the style of the next character as textStyle and textFormat on elements, and the editor keeps an empty paragraph at the end of an editable document. Compare stored documents without those when checking that a document came back unchanged.",
         "Backspace at the start of a callout or toggle title makes it a paragraph first, as the native editor does; Lexical's own blocks, such as a quote, still join the block above."
       ],
-      "related": ["react-fieldset", "react-yoopta-editor", "react-code", "react-tabs", "react-file-upload"]
+      "related": ["react-fieldset", "react-code", "react-tabs", "react-file-upload"]
     },
     {
       "id": "react-flow",
@@ -118,31 +118,6 @@
         "No dedicated SSR adapter is supplied. Test actual canvas measurement and provider initialization at the consuming framework's client boundary."
       ],
       "related": ["react-card", "react-button", "react-icons", "react-layout", "tokens"]
-    },
-    {
-      "id": "react-yoopta-editor",
-      "category": "editors",
-      "description": "Yoopta block editor with Virtari chrome and plugins, distinct document state and extension exports.",
-      "guidance": [
-        "Use YooptaEditor with a YooptaContentValue and onChange(value, options). The document is a keyed block object, not Lexical JSON, HTML, Markdown or an array of strings. STARTER_CONTENT is a full playground document; omitting value creates an empty paragraph.",
-        "The wrapper creates one engine instance and preserves identity when a parent echoes the current document. A different external document is applied without saving history and remounts the block view; undefined after initialization retains current content, while an empty object replaces it with an empty paragraph.",
-        "readOnly is applied to the existing editor instance on rerender. autoFocus, placeholder, onPathChange and editorRef (the Yoopta editor instance, to read getEditorValue() without waiting for a change) are explicit wrapper props; className/style apply to the outer container.",
-        "Load the package /styles entry for Virtari chrome and tokens. The editor imports KaTeX CSS as a module side effect; the consuming bundler must handle CSS imports.",
-        "YOOPTA_PLUGINS, YOOPTA_MARKS, createYooptaEditor, Blocks, Elements, Marks and Paths are public extension building blocks. For custom plugins or upload handlers, compose the underlying Yoopta editor using these exports; the assembled wrapper does not expose a plugins or upload prop.",
-        "Keep external updates intentional and preserve selection while persisting ordinary edits. Serialize application form state explicitly; the wrapper has no native input name or automatic form submission value.",
-        "A document written by another Virtari editor carries what Yoopta has no element for in props.vds of a block's element and as plain props of a text leaf. The editor keeps all of it and hands it back unchanged. It shows a HeadingThree whose props.vds.type is h4, h5 or h6 at that level, a Paragraph whose props.vds.block holds another editor's block as a named quiet card, and the leaf props sub, sup, fontFamily, fontSize, textTransform and comments (an array of thread ids) as marks. YOOPTA_MARKS and YOOPTA_PLUGINS include these renderers; a custom editor must use them to show such documents the same way.",
-        "How a document looks is docs/editor-content.md, shared with react-editor and the React Native editors. Each block is wrapped by renderBlockFrame in div.vds-yoopta-editor__block, which carries data-kind (paragraph, h1 to h6, bullet, number, check, quote, callout, toggle, code, table, card and so on), data-gap (the step of the spacing scale above it), data-level and, for a callout, data-tone; YooptaEditor.css draws from those. TableCellElement draws merges, header, fill and alignment of a cell, and CodeElement gives the pre its data-language. Run node scripts/editor-look.mjs after a change to the style sheet."
-      ],
-      "pitfalls": [
-        "Built-in image, video and file handlers create browser object URLs. These are previews, not uploaded or durable assets; persisting the document does not preserve their contents after the browser session. No remote storage service is implemented.",
-        "The wrapper does not accept arbitrary HTML/ARIA attributes, dir, an editor ref or a label prop. Do not invent these props; accessible labeling or deeper locale/direction integration requires supported underlying-engine composition or a wrapper improvement.",
-        "The mounted editor has an internal 100-pixel bottom padding. Outer style changes do not necessarily control the internal content padding.",
-        "Deep comparison of external values uses JSON.stringify; large documents incur serialization work. Avoid constructing unrelated external document values on every parent render.",
-        "DOM selection, portals, uploads and block layout are browser behaviors. Verify client initialization and hydration in the target framework; the wrapper provides no SSR-specific adapter.",
-        "This package and react-editor use different engines and document formats, and neither reads the other's JSON. A document moves between them through the format converters of the native editor packages, not through a prop of either component.",
-        "The marks for sub, sup, font family, font size, case and comments have no toolbar control and no shortcut: they show and keep what a document carries. Stored font values are checked before they are applied as a style; a value that fails the check is kept in the document and not shown."
-      ],
-      "related": ["react-editor", "react-file-upload", "react-popover", "react-tabs", "react-tooltip"]
     }
   ]
 }

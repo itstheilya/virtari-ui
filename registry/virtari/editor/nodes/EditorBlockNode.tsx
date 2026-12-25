@@ -16,7 +16,7 @@ import type {
 } from "./serialized";
 
 /* Most documents hold none of these, so what draws them comes with the first one that does. */
-const EditorBlockView = lazy(() => import("./EditorBlockView"));
+import EditorBlockView from "./EditorBlockView";
 const DRAWN = ["carousel", "file", "math", "steps", "tabs", "toc"];
 
 const BLOCK_NAMES: Record<string, string> = {
@@ -129,10 +129,10 @@ function convertBlockElement(element: HTMLElement): DOMConversionOutput | null {
 }
 
 /**
- * A block this editor cannot edit: a file, a formula, tabs, a block of a
- * later release, or a Lexical node whose class is not registered. The types
- * this release knows look as they do in the other editors, any other is a
- * quiet card, and all are written back exactly as they came.
+ * A block that is one piece: a file, a formula, a table of contents, tabs,
+ * steps or slides, which are filled in through a form, or one this editor
+ * only keeps (a block of a later release, a Lexical node whose class is not
+ * registered). Those are a quiet card and are written back exactly as they came.
  */
 export class EditorBlockNode extends DecoratorNode<ReactNode> {
   __block: EditorNativeBlock;
@@ -219,6 +219,13 @@ export class EditorBlockNode extends DecoratorNode<ReactNode> {
     return this.block;
   }
 
+  setBlock(block: EditorNativeBlock): this {
+    const node = this.getWritable();
+
+    node.__block = normalizeEditorBlock(block);
+    return node;
+  }
+
   getTextContent(): string {
     return getEditorBlockText(this.__block);
   }
@@ -235,8 +242,10 @@ export class EditorBlockNode extends DecoratorNode<ReactNode> {
     const name = getEditorBlockName(this.__block);
     const text = getEditorBlockText(this.__block);
     const Tag = this.__inline ? "span" : "div";
-    const label = `${name}. Shown as it was saved; it cannot be edited here.`;
     const drawn = DRAWN.includes(this.__block.type);
+    const label = drawn
+      ? name
+      : `${name}. Shown as it was saved; it cannot be edited here.`;
     const card = (
       <Tag
         className="vds-editor-block-card"
@@ -258,6 +267,7 @@ export class EditorBlockNode extends DecoratorNode<ReactNode> {
             block={this.__block}
             inline={this.__inline}
             fallback={card}
+            nodeKey={this.__key}
           />
         </Suspense>
       </Tag>

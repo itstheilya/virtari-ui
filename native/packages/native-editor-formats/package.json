@@ -1,7 +1,7 @@
 {
   "name": "@virtari-packages/native-editor-formats",
   "version": "0.1.0",
-  "description": "Opens and saves the documents of the web editors on a phone: Lexical (react-editor) and Yoopta (react-yoopta-editor) JSON to the native editor's document and back with nothing lost, plus one door that tells which format a stored document is in. Plain TypeScript that stands on native-editor-document alone: no React, no react-native and none of the editor's components come with it, so a server can run it.",
+  "description": "Opens and saves documents that were not made on a phone: Lexical JSON of the web editor (react-editor) and Yoopta JSON of the block editor Virtari had on the web before to the native editor's document and back with nothing lost, plus one door that tells which format a stored document is in. Plain TypeScript that stands on native-editor-document alone: no React, no react-native and none of the editor's components come with it, so a server can run it.",
   "license": "MIT",
   "author": "Virtari",
   "homepage": "https://github.com/itstheilya/virtari-ui/tree/main/native/packages/native-editor-formats#readme",

@@ -614,24 +614,6 @@ importers:
         specifier: workspace:*
         version: link:../native-editor-document
 
-  packages/native-editor-rich:
-    dependencies:
-      '@virtari-packages/native-core':
-        specifier: workspace:*
-        version: link:../native-core
-      '@virtari-packages/native-editor-toolbar':
-        specifier: workspace:*
-        version: link:../native-editor-toolbar
-      '@virtari-packages/native-icons':
-        specifier: workspace:*
-        version: link:../native-icons
-      '@virtari-packages/native-primitives':
-        specifier: workspace:*
-        version: link:../native-primitives
-      '@virtari-packages/native-utils':
-        specifier: workspace:*
-        version: link:../native-utils
-
   packages/native-editor-toolbar:
     dependencies:
       '@virtari-packages/native-core':

@@ -92,7 +92,6 @@ These paths are relative to the installed skill bundle root. Load the focused sk
 - `virtari-react-tooltip/SKILL.md` — Provider-scoped supplemental labels with portaled placement, color variants and an optional arrow.
 - `virtari-react-tree-view/SKILL.md` — Hierarchical item display with controlled expansion and optional single/multiple selection; current keyboard behavior is limited.
 - `virtari-react-visually-hidden/SKILL.md` — Keep short accessible text in the accessibility tree while visually hiding it with the shared core utility.
-- `virtari-react-yoopta-editor/SKILL.md` — Yoopta block editor with Virtari chrome and plugins, distinct document state and extension exports.
 
 ## Web foundation packages
 
@@ -141,8 +140,7 @@ These paths are relative to the installed skill bundle root. Load the focused sk
 - `virtari-native-dropdown-menu/SKILL.md` — Menu of actions that grows out of its trigger, with submenus, checkbox and radio items, and slide-to-choose.
 - `virtari-native-editor/SKILL.md` — A block editor made of native text inputs, with no outside dependency, that runs in Expo Go: headings, nested lists, to-dos, quotes, callouts, toggles, tables, code, images, your own blocks, marks with colors, mentions, comments, find and replace, block selection, and Markdown and HTML in and out.
 - `virtari-native-editor-document/SKILL.md` — The document every Virtari editor can open, as plain TypeScript with no React and no react-native: its types, the functions that change it, and HTML and Markdown in and out. For a converter, a server or a reader that must not load the editor.
-- `virtari-native-editor-formats/SKILL.md` — Opens and saves the documents of the web editors on a phone: Lexical (react-editor) and Yoopta (react-yoopta-editor) JSON to the native editor's document and back with nothing lost, plus one door that tells which format a stored document is in. Plain TypeScript that stands on native-editor-document alone: no React, no react-native and none of the editor's components come with it, so a server can run it.
-- `virtari-native-editor-rich/SKILL.md` — RichEditor and RichText: a rich text editor that is one native text input, built on react-native-enriched-html, with HTML in and out, a themed document, mentions, images, links, colors and a formatting bar. An optional package that needs a development build.
+- `virtari-native-editor-formats/SKILL.md` — Opens and saves documents that were not made on a phone: Lexical JSON of the web editor (react-editor) and Yoopta JSON of the block editor Virtari had on the web before to the native editor's document and back with nothing lost, plus one door that tells which format a stored document is in. Plain TypeScript that stands on native-editor-document alone: no React, no react-native and none of the editor's components come with it, so a server can run it.
 - `virtari-native-editor-toolbar/SKILL.md` — The formatting bar that editors share: groups of tools above the keyboard or above the document, panels for blocks, colors and choices, a list of suggestions, and a link row.
 - `virtari-native-empty-state/SKILL.md` — What to show when there is nothing: a picture, a reason and a next step.
 - `virtari-native-error-page/SKILL.md` — A full-height, centered screen for a crash, a missing page, no access, no connection or maintenance, and the error boundary that shows it.

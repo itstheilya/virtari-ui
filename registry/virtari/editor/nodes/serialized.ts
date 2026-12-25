@@ -70,7 +70,7 @@ export interface SerializedEditorMentionNode extends SerializedTextNode {
 }
 
 /**
- * A block this editor shows but cannot edit. `block` is the native editor's
+ * A block that is one piece. `block` is the native editor's
  * block (`type`, `text` and whatever else it carries: `src`, `items`, `kind`,
  * `data`…) and is written back untouched.
  *

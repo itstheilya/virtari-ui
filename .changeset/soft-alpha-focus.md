@@ -18,7 +18,6 @@
 "@virtari-packages/react-editor": patch
 "@virtari-packages/react-code": patch
 "@virtari-packages/react-data-table": patch
-"@virtari-packages/react-yoopta-editor": patch
 "@virtari-packages/react-command": patch
 ---
 

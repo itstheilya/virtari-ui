@@ -105,17 +105,25 @@ import {
   type EditorMediaOptions,
 } from "./EditorMediaNode";
 import { $createEditorCalloutNode } from "./nodes/EditorCalloutNode";
+import { hasBlockForm, markBlockFresh } from "./nodes/block-edit";
 import { $createEditorToggle } from "./nodes/commands";
+import { $createEditorBlockNode } from "./nodes/EditorBlockNode";
 import { restoreUnknownEditorNodes } from "./nodes/preserve";
 
 export type EditorInsertBlockKind =
   | EditorBlockType
   | "callout"
-  | "toggle"
+  | "carousel"
   | "divider"
   | "embed"
+  | "file"
   | "image"
+  | "math"
+  | "steps"
   | "table"
+  | "tabs"
+  | "toc"
+  | "toggle"
   | "video";
 
 export interface EditorMediaPayload extends EditorMediaOptions {
@@ -1173,6 +1181,19 @@ function createBlockInsertion(kind: EditorInsertBlockKind) {
         focusNode: paragraph,
       };
     }
+    case "carousel":
+    case "file":
+    case "math":
+    case "steps":
+    case "tabs":
+    case "toc": {
+      const paragraph = createSelectableParagraph();
+
+      return {
+        nodes: [$createEditorBlockNode({ type: kind }), paragraph],
+        focusNode: paragraph,
+      };
+    }
     case "image":
     case "embed":
     case "video": {
@@ -1198,6 +1219,25 @@ export function insertBlock(
 
     insertAfterNode(targetNode, nodes);
     focusNode.select();
+    // An empty one opens its form.
+    if (hasBlockForm(kind)) markBlockFresh(editor, nodes[0]!.getKey());
+  });
+}
+
+/** A formula inside the line, at the caret. Selected words become its source. */
+export function insertInlineFormula(editor: LexicalEditor) {
+  editor.update(() => {
+    const selection = $getSelection();
+
+    if (!$isRangeSelection(selection)) return;
+
+    const node = $createEditorBlockNode(
+      { type: "math", text: selection.getTextContent().trim() },
+      true,
+    );
+
+    selection.insertNodes([node]);
+    markBlockFresh(editor, node.getKey());
   });
 }
 

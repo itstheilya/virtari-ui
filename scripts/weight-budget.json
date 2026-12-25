@@ -196,8 +196,7 @@
     "virtari-tokens": 133120,
     "virtari-utilities": 419584,
     "virtari-utils": 72448,
-    "visually-hidden": 150016,
-    "yoopta-editor": 1150208
+    "visually-hidden": 150016
   },
   "bundles": {
     "virtari-base": {
@@ -234,7 +233,7 @@
     },
     "editor": {
       "jsGzip": 296704,
-      "cssGzip": 70400
+      "cssGzip": 77824
     },
     "charts": {
       "jsGzip": 210176,

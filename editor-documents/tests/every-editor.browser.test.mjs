@@ -4,8 +4,8 @@
  * A document is opened with `openDocument`, saved for a web editor with
  * `saveDocument`, loaded into that editor in Chromium, left alone, read back
  * from the editor, opened again and compared with what went in. Every pair of
- * editors, both ways: the native document to the Lexical editor and back, to
- * the Yoopta editor and back, and from one web editor to the other.
+ * editors, both ways. A document of the block editor Virtari had before is
+ * opened and put into the Lexical editor like the others.
  *
  *   node --test editor-documents/tests/every-editor.browser.test.mjs
  *
@@ -22,7 +22,6 @@ import { after, before, describe, test } from "node:test";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import { isDeepStrictEqual } from "node:util";
 import { buildHarness as buildLexical, loadChromium } from "../../packages/react-editor/tests/build.mjs";
-import { buildHarness as buildYoopta } from "../../packages/react-yoopta-editor/tests/build.mjs";
 
 const here = fileURLToPath(new URL(".", import.meta.url));
 const root = join(here, "..", "..");
@@ -92,9 +91,7 @@ function compare(before, after) {
 const chromium = await loadChromium();
 const PATHS = [
   ["native → Lexical → native", ["lexical"]],
-  ["native → Yoopta → native", ["yoopta"]],
-  ["Lexical → Yoopta (native → Lexical → Yoopta → native)", ["lexical", "yoopta"]],
-  ["Yoopta → Lexical (native → Yoopta → Lexical → native)", ["yoopta", "lexical"]],
+  ["native → Lexical → Lexical → native", ["lexical", "lexical"]],
 ];
 
 describe("every shared document through every editor", { skip: chromium ? false : "Playwright is not installed" }, () => {
@@ -106,7 +103,7 @@ describe("every shared document through every editor", { skip: chromium ? false 
   before(async () => {
     formats = await loadFormats();
     browser = await chromium.launch();
-    for (const [name, build] of [["lexical", buildLexical], ["yoopta", buildYoopta]]) {
+    for (const [name, build] of [["lexical", buildLexical]]) {
       const { script, styles } = await build();
       const page = await (await browser.newContext()).newPage();
 
@@ -124,9 +121,9 @@ describe("every shared document through every editor", { skip: chromium ? false 
     const width = Math.max(...rows.map((row) => row[0].length));
 
     console.log("\nWhat each path keeps (blocks that come back the same, of all blocks):\n");
-    console.log(`${"document".padEnd(width)}  N→L→N   N→Y→N   L→Y     Y→L     own format`);
+    console.log(`${"document".padEnd(width)}  once    twice   own format`);
     for (const [name, ...cells] of rows) console.log(`${name.padEnd(width)}  ${cells.map((cell) => cell.padEnd(7)).join(" ")}`);
-    console.log("\nN native, L Lexical (react-editor), Y Yoopta. `own format`: a web document opened, saved in its format, loaded into its editor and read back, compared key for key.\n");
+    console.log("\n`once`: through react-editor and back. `twice`: opened there a second time. `own format`: a web document opened, saved in its format, loaded into its editor and read back, compared key for key.\n");
   });
 
   /** What the Lexical editor holds after it opened a stored document: its own `onChange` value. */
@@ -136,17 +133,6 @@ describe("every shared document through every editor", { skip: chromium ? false 
     assert.deepEqual(errors, [], "react-editor opened the document without an error");
     return JSON.parse(await pages.lexical.evaluate(() => window.harness.json()));
   }
-
-  /** What the Yoopta editor holds after it opened a stored document, read from the editor itself: nothing is typed. */
-  async function throughYoopta(stored) {
-    await pages.yoopta.evaluate((value) => window.harness.mount({ value }), stored);
-    const value = await pages.yoopta.evaluate(() => window.harness.current());
-
-    assert.ok(value, "the Yoopta editor holds a value");
-    return JSON.parse(value);
-  }
-
-  const through = (format, stored) => (format === "lexical" ? throughLexical(stored) : throughYoopta(stored));
 
   for (const name of shared) {
     test(name, async () => {
@@ -159,17 +145,17 @@ describe("every shared document through every editor", { skip: chromium ? false 
       for (const [label, steps] of PATHS) {
         let value = opened.value;
 
-        for (const format of steps) value = formats.openDocument(await through(format, formats.saveDocument(value, format))).value;
+        for (const format of steps) value = formats.openDocument(await throughLexical(formats.saveDocument(value, format))).value;
         const { kept, total, lost } = compare(opened.value, value);
 
         row.push(`${kept}/${total}`);
         if (lost.length) differences.push(`${label}: ${lost.join(", ")}`);
       }
       // A web document in its own editor: what the editor returns is what was stored.
-      if (opened.format === "lexical" || opened.format === "yoopta") {
+      if (opened.format === "lexical") {
         const stored = JSON.parse(text), saved = formats.saveDocument(opened.value, opened.format);
-        const back = await through(opened.format, saved);
-        const trimmed = opened.format === "lexical" ? withoutTypingLine(back, stored) : back;
+        const back = await throughLexical(saved);
+        const trimmed = withoutTypingLine(back, stored);
 
         const same = isDeepStrictEqual(saved, stored) && isDeepStrictEqual(withoutCaretStyle(trimmed), withoutCaretStyle(stored));
 

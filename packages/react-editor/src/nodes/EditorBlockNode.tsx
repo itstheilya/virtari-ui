@@ -9,14 +9,14 @@ import {
   type NodeKey,
   type SerializedLexicalNode,
 } from "lexical";
-import { lazy, Suspense, type ReactNode } from "react";
+import type { ReactNode } from "react";
+import EditorBlockView from "./EditorBlockView";
 import type {
   EditorNativeBlock,
   SerializedEditorBlockNode,
 } from "./serialized";
 
-/* Most documents hold none of these, so what draws them comes with the first one that does. */
-const EditorBlockView = lazy(() => import("./EditorBlockView"));
+/* The blocks that are drawn; every other one is a card with its name. */
 const DRAWN = ["carousel", "file", "math", "steps", "tabs", "toc"];
 
 const BLOCK_NAMES: Record<string, string> = {
@@ -262,14 +262,12 @@ export class EditorBlockNode extends DecoratorNode<ReactNode> {
     if (!drawn) return card;
     return (
       <Tag className="vds-editor-block-view" role="group" aria-label={label}>
-        <Suspense fallback={card}>
-          <EditorBlockView
-            block={this.__block}
-            inline={this.__inline}
-            fallback={card}
-            nodeKey={this.__key}
-          />
-        </Suspense>
+        <EditorBlockView
+          block={this.__block}
+          inline={this.__inline}
+          fallback={card}
+          nodeKey={this.__key}
+        />
       </Tag>
     );
   }

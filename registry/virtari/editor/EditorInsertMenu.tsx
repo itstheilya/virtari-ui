@@ -16,11 +16,17 @@ import {
   IconList,
   IconListCheck,
   IconListNumbers,
+  IconListTree,
+  IconLayoutNavbar,
+  IconMathFunction,
   IconMinus,
+  IconPaperclip,
   IconPhoto,
   IconPlus,
   IconQuote,
   IconSeparatorHorizontal,
+  IconSlideshow,
+  IconStairs,
   IconTable,
   IconTypography,
   IconVideo,
@@ -98,6 +104,46 @@ function createDefaultItems(
       kind: "toggle",
       run: (editor, targetBlockElement) =>
         insertBlock(editor, "toggle", targetBlockElement),
+    },
+    {
+      key: "math",
+      title: "Formula",
+      description: "Insert a formula, in LaTeX.",
+      keywords: ["math", "equation", "latex"],
+      icon: IconMathFunction,
+      kind: "math",
+      run: (editor, targetBlockElement) =>
+        insertBlock(editor, "math", targetBlockElement),
+    },
+    {
+      key: "toc",
+      title: "Table of contents",
+      description: "Insert the headings of this document, as links.",
+      keywords: ["contents", "outline"],
+      icon: IconListTree,
+      kind: "toc",
+      run: (editor, targetBlockElement) =>
+        insertBlock(editor, "toc", targetBlockElement),
+    },
+    {
+      key: "tabs",
+      title: "Tabs",
+      description: "Insert texts that share one place.",
+      keywords: ["tab", "switch"],
+      icon: IconLayoutNavbar,
+      kind: "tabs",
+      run: (editor, targetBlockElement) =>
+        insertBlock(editor, "tabs", targetBlockElement),
+    },
+    {
+      key: "steps",
+      title: "Steps",
+      description: "Insert numbered steps.",
+      keywords: ["stepper", "guide"],
+      icon: IconStairs,
+      kind: "steps",
+      run: (editor, targetBlockElement) =>
+        insertBlock(editor, "steps", targetBlockElement),
     },
   );
 
@@ -226,6 +272,26 @@ function createDefaultItems(
         kind: "embed",
         run: (editor, targetBlockElement) =>
           insertBlock(editor, "embed", targetBlockElement),
+      },
+      {
+        key: "file",
+        title: "File",
+        description: "Insert a file to download.",
+        keywords: ["attachment", "upload", "pdf"],
+        icon: IconPaperclip,
+        kind: "file",
+        run: (editor, targetBlockElement) =>
+          insertBlock(editor, "file", targetBlockElement),
+      },
+      {
+        key: "carousel",
+        title: "Carousel",
+        description: "Insert slides with pictures and text.",
+        keywords: ["slides", "gallery"],
+        icon: IconSlideshow,
+        kind: "carousel",
+        run: (editor, targetBlockElement) =>
+          insertBlock(editor, "carousel", targetBlockElement),
       },
     );
   }

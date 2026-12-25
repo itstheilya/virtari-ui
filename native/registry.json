@@ -1832,7 +1832,7 @@
       "name": "editor-formats",
       "type": "registry:ui",
       "title": "Editor Formats",
-      "description": "Opens and saves the documents of the web editors on a phone: Lexical (react-editor) and Yoopta (react-yoopta-editor) JSON to the native editor's document and back with nothing lost, plus one door that tells which format a stored document is in. Plain TypeScript that stands on native-editor-document alone: no React, no react-native and none of the editor's components come with it, so a server can run it.",
+      "description": "Opens and saves documents that were not made on a phone: Lexical JSON of the web editor (react-editor) and Yoopta JSON of the block editor Virtari had on the web before to the native editor's document and back with nothing lost, plus one door that tells which format a stored document is in. Plain TypeScript that stands on native-editor-document alone: no React, no react-native and none of the editor's components come with it, so a server can run it.",
       "registryDependencies": [
         "@virtari-native/virtari-editor-document",
         "@virtari-native/virtari-license"
@@ -1874,78 +1874,6 @@
           "path": "registry/virtari/editor-formats/yoopta.ts",
           "type": "registry:file",
           "target": "~/src/virtari/components/editor-formats/yoopta.ts"
-        }
-      ]
-    },
-    {
-      "name": "editor-rich",
-      "type": "registry:ui",
-      "title": "Editor Rich",
-      "description": "RichEditor and RichText: a rich text editor that is one native text input, built on react-native-enriched-html, with HTML in and out, a themed document, mentions, images, links, colors and a formatting bar. An optional package that needs a development build.",
-      "registryDependencies": [
-        "@virtari-native/editor-toolbar",
-        "@virtari-native/icons",
-        "@virtari-native/virtari-core",
-        "@virtari-native/virtari-license",
-        "@virtari-native/virtari-primitives",
-        "@virtari-native/virtari-utils"
-      ],
-      "dependencies": [
-        "@tabler/icons-react-native@^3.62.0",
-        "react-native-enriched-html@^1.3.1"
-      ],
-      "docs": "Import from \"./src/virtari/components/editor-rich\". The source is yours to edit.",
-      "author": "Virtari",
-      "files": [
-        {
-          "path": "registry/virtari/editor-rich/RichEditor.tokens.ts",
-          "type": "registry:file",
-          "target": "~/src/virtari/components/editor-rich/RichEditor.tokens.ts"
-        },
-        {
-          "path": "registry/virtari/editor-rich/RichEditor.tsx",
-          "type": "registry:file",
-          "target": "~/src/virtari/components/editor-rich/RichEditor.tsx"
-        },
-        {
-          "path": "registry/virtari/editor-rich/RichText.tsx",
-          "type": "registry:file",
-          "target": "~/src/virtari/components/editor-rich/RichText.tsx"
-        },
-        {
-          "path": "registry/virtari/editor-rich/colors.ts",
-          "type": "registry:file",
-          "target": "~/src/virtari/components/editor-rich/colors.ts"
-        },
-        {
-          "path": "registry/virtari/editor-rich/engine.ts",
-          "type": "registry:file",
-          "target": "~/src/virtari/components/editor-rich/engine.ts"
-        },
-        {
-          "path": "registry/virtari/editor-rich/index.ts",
-          "type": "registry:file",
-          "target": "~/src/virtari/components/editor-rich/index.ts"
-        },
-        {
-          "path": "registry/virtari/editor-rich/labels.ts",
-          "type": "registry:file",
-          "target": "~/src/virtari/components/editor-rich/labels.ts"
-        },
-        {
-          "path": "registry/virtari/editor-rich/sanitize.ts",
-          "type": "registry:file",
-          "target": "~/src/virtari/components/editor-rich/sanitize.ts"
-        },
-        {
-          "path": "registry/virtari/editor-rich/support.ts",
-          "type": "registry:file",
-          "target": "~/src/virtari/components/editor-rich/support.ts"
-        },
-        {
-          "path": "registry/virtari/editor-rich/tools.tsx",
-          "type": "registry:file",
-          "target": "~/src/virtari/components/editor-rich/tools.tsx"
         }
       ]
     },
@@ -5501,7 +5429,6 @@
         "@virtari-native/dropdown-menu",
         "@virtari-native/editor",
         "@virtari-native/editor-formats",
-        "@virtari-native/editor-rich",
         "@virtari-native/editor-toolbar",
         "@virtari-native/empty-state",
         "@virtari-native/error-page",

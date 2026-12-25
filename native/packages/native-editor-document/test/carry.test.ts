@@ -150,10 +150,7 @@ describe("what other editors and the release before wrote", () => {
       { type: "math", value: "x^2", start: 23, end: 26 }, { type: "comment", id: "c1", start: 27, end: 30 },
     ]));
   });
-  test("the rich editor's to-do list and picture", () => {
-    const value = fromHTML(read("html/rich-editor.html"));
-    expect(value.blocks.filter((block) => block.type === "check").map((block) => [block.text, block.checked])).toEqual([["done", true], ["open", false]]);
-    expect(find(value, "image")!.aspectRatio).toBeCloseTo(320 / 180);
+  test("a to-do list as other native editors write it", () => {
     expect(fromHTML('<ul data-type="checkbox"><li checked="">a</li><li>b</li></ul><ul><li checked>plain</li></ul>').blocks.map((block) => [block.type, block.checked])).toEqual([["check", true], ["check", false], ["bullet", undefined]]);
   });
   test("a picture states its shape on the tag itself", () => {

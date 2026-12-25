@@ -331,11 +331,17 @@ Source: `packages/react-editor/src/editor-utils.ts`
 export type EditorInsertBlockKind =
   | EditorBlockType
   | "callout"
-  | "toggle"
+  | "carousel"
   | "divider"
   | "embed"
+  | "file"
   | "image"
+  | "math"
+  | "steps"
   | "table"
+  | "tabs"
+  | "toc"
+  | "toggle"
   | "video";
 ```
 
@@ -690,6 +696,12 @@ export function insertBlock(
   kind: EditorInsertBlockKind,
   targetBlockElement?: HTMLElement | null,
 );
+```
+
+Source: `packages/react-editor/src/editor-utils.ts`
+
+```tsx
+export function insertInlineFormula(editor: LexicalEditor);
 ```
 
 Source: `packages/react-editor/src/editor-utils.ts`
@@ -1158,6 +1170,45 @@ Source: `packages/react-editor/src/LazyCodeEditor.tsx`
 export function LazyCodeEditor(props: CodeEditorProps);
 ```
 
+Source: `packages/react-editor/src/nodes/block-edit.ts`
+
+```tsx
+export type EditorFormBlockType =
+  | "carousel"
+  | "file"
+  | "math"
+  | "steps"
+  | "tabs";
+```
+
+Source: `packages/react-editor/src/nodes/block-edit.ts`
+
+```tsx
+export function markBlockFresh(editor: LexicalEditor, key: NodeKey);
+```
+
+Source: `packages/react-editor/src/nodes/block-edit.ts`
+
+```tsx
+export function saveBlock(
+  editor: LexicalEditor,
+  key: NodeKey,
+  block: EditorNativeBlock,
+);
+```
+
+Source: `packages/react-editor/src/nodes/block-edit.ts`
+
+```tsx
+export function leaveBlock(editor: LexicalEditor, key: NodeKey);
+```
+
+Source: `packages/react-editor/src/nodes/block-edit.ts`
+
+```tsx
+export function rewrite(value: unknown, text: string);
+```
+
 Source: `packages/react-editor/src/nodes/colors.ts`
 
 ```tsx
@@ -1198,6 +1249,29 @@ Source: `packages/react-editor/src/nodes/commands.ts`
 export function applyToggle(editor: LexicalEditor);
 ```
 
+Source: `packages/react-editor/src/nodes/EditorBlockForm.tsx`
+
+```tsx
+export interface EditorBlockFormProps {
+  block: EditorNativeBlock & { type: EditorFormBlockType };
+  /** The block was just inserted. */
+  fresh: boolean;
+  onClose: () => void;
+  onSave: (block: EditorNativeBlock) => void;
+}
+```
+
+Source: `packages/react-editor/src/nodes/EditorBlockForm.tsx`
+
+```tsx
+export default function EditorBlockForm({
+  block,
+  fresh,
+  onClose,
+  onSave,
+}: EditorBlockFormProps);
+```
+
 Source: `packages/react-editor/src/nodes/EditorBlockNode.tsx`
 
 ```tsx
@@ -1236,11 +1310,8 @@ export function $isEditorBlockNode(
 Source: `packages/react-editor/src/nodes/EditorBlockView.tsx`
 
 ```tsx
-export interface EditorBlockViewProps {
-  block: EditorNativeBlock;
-  inline: boolean;
-  /** Drawn for a block with nothing in it to draw. */
-  fallback: ReactNode;
+export interface EditorBlockViewProps extends DrawnProps {
+  nodeKey: NodeKey;
 }
 ```
 
@@ -1248,9 +1319,8 @@ Source: `packages/react-editor/src/nodes/EditorBlockView.tsx`
 
 ```tsx
 export default function EditorBlockView({
-  block,
-  inline,
-  fallback,
+  nodeKey,
+  ...props
 }: EditorBlockViewProps);
 ```
 
@@ -1348,6 +1418,12 @@ Source: `packages/react-editor/src/nodes/EditorToggleNodes.ts`
 export function $isEditorToggleContentNode(
   node: LexicalNode | null | undefined,
 ): node is EditorToggleContentNode;
+```
+
+Source: `packages/react-editor/src/nodes/Formula.tsx`
+
+```tsx
+export function Formula({ source, block }: { source: string; block: boolean });
 ```
 
 Source: `packages/react-editor/src/nodes/html.ts`
@@ -1530,6 +1606,12 @@ export interface EditorNativeBlock {
 }
 ```
 
+Source: `packages/react-editor/src/read-file.ts`
+
+```tsx
+export function readFileAsDataUrl(file: File);
+```
+
 Source: `packages/react-editor/src/safe-url.ts`
 
 ```tsx
@@ -1543,6 +1625,12 @@ export function sanitizeMediaSource(
   kind: "embed" | "image" | "video",
   value: string | null | undefined,
 );
+```
+
+Source: `packages/react-editor/src/safe-url.ts`
+
+```tsx
+export function sanitizeFileSource(value: string | null | undefined);
 ```
 
 Source: `packages/react-editor/src/types.ts`
@@ -1963,19 +2051,23 @@ export interface EditorProps
 - `packages/react-editor/src/index.core.ts`
 - `packages/react-editor/src/index.ts`
 - `packages/react-editor/src/LazyCodeEditor.tsx`
+- `packages/react-editor/src/nodes/block-edit.ts`
 - `packages/react-editor/src/nodes/colors.ts`
 - `packages/react-editor/src/nodes/commands.ts`
+- `packages/react-editor/src/nodes/EditorBlockForm.tsx`
 - `packages/react-editor/src/nodes/EditorBlockNode.tsx`
 - `packages/react-editor/src/nodes/EditorBlockView.tsx`
 - `packages/react-editor/src/nodes/EditorCalloutNode.ts`
 - `packages/react-editor/src/nodes/EditorMentionNode.ts`
 - `packages/react-editor/src/nodes/EditorToggleNodes.ts`
+- `packages/react-editor/src/nodes/Formula.tsx`
 - `packages/react-editor/src/nodes/html.ts`
 - `packages/react-editor/src/nodes/index.ts`
 - `packages/react-editor/src/nodes/inline-style.ts`
 - `packages/react-editor/src/nodes/markdown.ts`
 - `packages/react-editor/src/nodes/preserve.ts`
 - `packages/react-editor/src/nodes/serialized.ts`
+- `packages/react-editor/src/read-file.ts`
 - `packages/react-editor/src/safe-url.ts`
 - `packages/react-editor/src/theme.ts`
 - `packages/react-editor/src/types.ts`

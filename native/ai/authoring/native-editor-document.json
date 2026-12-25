@@ -16,7 +16,6 @@
   ],
   "related": [
     "native-editor",
-    "native-editor-formats",
-    "native-editor-rich"
+    "native-editor-formats"
   ]
 }

@@ -1,6 +1,6 @@
 # How a document looks
 
-One table for every editor of Virtari: `react-editor`, `react-yoopta-editor`, `native-editor`, `native-editor-rich` and `RichText`. The engines differ; the look does not. A value here is a token, and a size in px on the web is the same number in points on a device.
+One table for the two editors of Virtari: `react-editor` on the web and `native-editor` in React Native. The engines differ; the look does not. A value here is a token, and a size in px on the web is the same number in points on a device.
 
 `node scripts/editor-look.mjs` measures it: it draws `editor-documents/native/full.json` in every editor in Chromium, while editing and while reading, and compares block by block and mark by mark what the browser computed. A difference that cannot be removed is listed in `scripts/editor-look/known.json` with its reason; any other fails the run.
 
@@ -10,7 +10,7 @@ One table for every editor of Virtari: `react-editor`, `react-yoopta-editor`, `n
 2. Text is `text` on the surface the editor stands on. A block takes a fill only where the table gives one. Fills and inks are token roles, so every block follows light, dark and the surface style.
 3. Everything is logical: start and end, never left and right. Code is the exception: it reads left to right in every language, and its label stands where the page starts.
 4. A stored color is a key (`yellow`, `red`), drawn with the role in the table. A stored hex color is drawn as it is.
-5. When this table changes, change the tokens of each editor (`Editor.tokens.css`, `YooptaEditor.tokens.css`, `Editor.tokens.ts`, `RichEditor.tokens.ts`) in the same change and run the script.
+5. When this table changes, change the tokens of each editor (`Editor.tokens.css`, `Editor.tokens.ts`) in the same change and run the script.
 
 ## Text
 
@@ -102,9 +102,7 @@ The frame, the bars and the menus are Virtari controls and take their roles and 
 
 Kept in `scripts/editor-look/known.json`, which the script prints with a count. In short:
 
-- `react-editor` draws a file, a formula, contents, tabs, steps and a carousel as the others do, but cannot edit them; it keeps them as they came. A type it does not know is a card.
-- `native-editor-rich` and `RichText` draw with an engine that takes a few values only: no distance between blocks, no line height for headings, no indent, no table, callout or toggle. They are for comments and messages.
-- A formula is typeset in Yoopta only; the others show its source.
-- A mention in Yoopta carries no marks, and what a closed toggle holds beyond one paragraph follows the toggle as blocks, so it stays visible.
+- `react-editor` edits a file, a formula, tabs, steps and a carousel in a form, `native-editor` in place. A type an editor does not know is a card.
+- `react-editor` sets a formula as mathematics; `native-editor` shows its source.
 - The native Code component rounds its line height (22 for 22.4), and control sizes are 8px smaller for a mouse than for a finger.
 - While typing in a browser, `native-editor` draws marks without changing the width of letters. On a device it draws them as above.

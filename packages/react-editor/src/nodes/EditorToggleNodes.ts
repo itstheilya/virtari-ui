@@ -41,7 +41,7 @@ function convertDetailsElement(element: HTMLElement): DOMConversionOutput {
   }
   element.replaceChildren(summary ?? document.createElement("summary"), content);
 
-  // Toggles that share a group are one accordion in the native editor and in Yoopta.
+  // Toggles that share a group are one accordion in the native editor.
   const toggle = $createEditorToggleNode(
     element.hasAttribute("open"),
     element.getAttribute("data-group") || undefined,

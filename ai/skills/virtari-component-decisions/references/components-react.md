@@ -43,7 +43,6 @@ One row per package. Read the package skill for exact exports and props.
 | Skill | Main exports | Use for |
 | --- | --- | --- |
 | `virtari-react-editor` | `EditorComposer`, `EditorSurface`, `EditorMediaNode`, `SerializedEditorMediaNode`, `EditorBlockNode`, `EditorCalloutNode`, `EditorMentionNode`, `EditorToggleContentNode` | Lexical rich-text editor with a composable core, optional productivity chrome, source modes and field integration. |
-| `virtari-react-yoopta-editor` | `YooptaEditor`, `YooptaPath`, `YooptaPathIndex`, `YooptaBlockData`, `YooptaBlock`, `YooptaPlugin`, `YooEditor`, `Blocks` | Yoopta block editor with Virtari chrome and plugins, distinct document state and extension exports. |
 
 ## feedback
 

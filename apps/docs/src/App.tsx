@@ -31,7 +31,6 @@ const PAGES: Record<string, ComponentType> = {
   "otp-input": lazy(() => import("./pages/OtpInputPage").then((m) => ({ default: m.OtpInputPage }))),
   textarea: lazy(() => import("./pages/TextareaPage").then((m) => ({ default: m.TextareaPage }))),
   editor: lazy(() => import("./pages/EditorPage").then((m) => ({ default: m.EditorPage }))),
-  "yoopta-editor": lazy(() => import("./pages/YooptaEditorPage").then((m) => ({ default: m.YooptaEditorPage }))),
   select: lazy(() => import("./pages/SelectPage").then((m) => ({ default: m.SelectPage }))),
   checkbox: lazy(() => import("./pages/CheckboxPage").then((m) => ({ default: m.CheckboxPage }))),
   "radio-group": lazy(() => import("./pages/RadioGroupPage").then((m) => ({ default: m.RadioGroupPage }))),
