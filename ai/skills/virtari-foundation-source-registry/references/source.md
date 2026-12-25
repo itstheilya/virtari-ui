@@ -1752,9 +1752,11 @@ publishing with OIDC.
       "registryDependencies": [
         "itstheilya/virtari-ui/icons#cli-v0.1.9",
         "itstheilya/virtari-ui/primitive-accordion#cli-v0.1.9",
+        "itstheilya/virtari-ui/util-cn#cli-v0.1.9",
+        "itstheilya/virtari-ui/util-spring#cli-v0.1.9",
+        "itstheilya/virtari-ui/util-use-composed-refs#cli-v0.1.9",
         "itstheilya/virtari-ui/virtari-base#cli-v0.1.9",
-        "itstheilya/virtari-ui/virtari-license#cli-v0.1.9",
-        "itstheilya/virtari-ui/virtari-utils#cli-v0.1.9"
+        "itstheilya/virtari-ui/virtari-license#cli-v0.1.9"
       ],
       "dependencies": [
         "@tabler/icons-react@^3.0.0"
@@ -1801,9 +1803,11 @@ publishing with OIDC.
       "author": "Virtari",
       "registryDependencies": [
         "itstheilya/virtari-ui/primitive-slot#cli-v0.1.9",
+        "itstheilya/virtari-ui/util-cn#cli-v0.1.9",
+        "itstheilya/virtari-ui/util-spring#cli-v0.1.9",
+        "itstheilya/virtari-ui/util-use-composed-refs#cli-v0.1.9",
         "itstheilya/virtari-ui/virtari-base#cli-v0.1.9",
-        "itstheilya/virtari-ui/virtari-license#cli-v0.1.9",
-        "itstheilya/virtari-ui/virtari-utils#cli-v0.1.9"
+        "itstheilya/virtari-ui/virtari-license#cli-v0.1.9"
       ],
       "files": [
         {
@@ -1842,9 +1846,9 @@ publishing with OIDC.
       "author": "Virtari",
       "registryDependencies": [
         "itstheilya/virtari-ui/primitive-alert-dialog#cli-v0.1.9",
+        "itstheilya/virtari-ui/util-cn#cli-v0.1.9",
         "itstheilya/virtari-ui/virtari-base#cli-v0.1.9",
-        "itstheilya/virtari-ui/virtari-license#cli-v0.1.9",
-        "itstheilya/virtari-ui/virtari-utils#cli-v0.1.9"
+        "itstheilya/virtari-ui/virtari-license#cli-v0.1.9"
       ],
       "files": [
         {
@@ -1873,9 +1877,9 @@ publishing with OIDC.
       "author": "Virtari",
       "registryDependencies": [
         "itstheilya/virtari-ui/primitive-avatar#cli-v0.1.9",
+        "itstheilya/virtari-ui/util-cn#cli-v0.1.9",
         "itstheilya/virtari-ui/virtari-base#cli-v0.1.9",
-        "itstheilya/virtari-ui/virtari-license#cli-v0.1.9",
-        "itstheilya/virtari-ui/virtari-utils#cli-v0.1.9"
+        "itstheilya/virtari-ui/virtari-license#cli-v0.1.9"
       ],
       "files": [
         {
@@ -1904,9 +1908,9 @@ publishing with OIDC.
       "author": "Virtari",
       "registryDependencies": [
         "itstheilya/virtari-ui/primitive-slot#cli-v0.1.9",
+        "itstheilya/virtari-ui/util-cn#cli-v0.1.9",
         "itstheilya/virtari-ui/virtari-base#cli-v0.1.9",
-        "itstheilya/virtari-ui/virtari-license#cli-v0.1.9",
-        "itstheilya/virtari-ui/virtari-utils#cli-v0.1.9"
+        "itstheilya/virtari-ui/virtari-license#cli-v0.1.9"
       ],
       "files": [
         {
@@ -1940,9 +1944,11 @@ publishing with OIDC.
       "author": "Virtari",
       "registryDependencies": [
         "itstheilya/virtari-ui/primitive-slot#cli-v0.1.9",
+        "itstheilya/virtari-ui/util-cn#cli-v0.1.9",
+        "itstheilya/virtari-ui/util-drag-selection#cli-v0.1.9",
+        "itstheilya/virtari-ui/util-travel#cli-v0.1.9",
         "itstheilya/virtari-ui/virtari-base#cli-v0.1.9",
-        "itstheilya/virtari-ui/virtari-license#cli-v0.1.9",
-        "itstheilya/virtari-ui/virtari-utils#cli-v0.1.9"
+        "itstheilya/virtari-ui/virtari-license#cli-v0.1.9"
       ],
       "files": [
         {
@@ -2008,9 +2014,11 @@ publishing with OIDC.
         "itstheilya/virtari-ui/dropdown-menu#cli-v0.1.9",
         "itstheilya/virtari-ui/icons#cli-v0.1.9",
         "itstheilya/virtari-ui/primitive-slot#cli-v0.1.9",
+        "itstheilya/virtari-ui/util-cn#cli-v0.1.9",
+        "itstheilya/virtari-ui/util-spring#cli-v0.1.9",
+        "itstheilya/virtari-ui/util-use-composed-refs#cli-v0.1.9",
         "itstheilya/virtari-ui/virtari-base#cli-v0.1.9",
-        "itstheilya/virtari-ui/virtari-license#cli-v0.1.9",
-        "itstheilya/virtari-ui/virtari-utils#cli-v0.1.9"
+        "itstheilya/virtari-ui/virtari-license#cli-v0.1.9"
       ],
       "files": [
         {
@@ -2044,9 +2052,12 @@ publishing with OIDC.
       "author": "Virtari",
       "registryDependencies": [
         "itstheilya/virtari-ui/primitive-slot#cli-v0.1.9",
+        "itstheilya/virtari-ui/util-cn#cli-v0.1.9",
+        "itstheilya/virtari-ui/util-control-text#cli-v0.1.9",
+        "itstheilya/virtari-ui/util-use-composed-refs#cli-v0.1.9",
+        "itstheilya/virtari-ui/util-use-liquid-press#cli-v0.1.9",
         "itstheilya/virtari-ui/virtari-base#cli-v0.1.9",
-        "itstheilya/virtari-ui/virtari-license#cli-v0.1.9",
-        "itstheilya/virtari-ui/virtari-utils#cli-v0.1.9"
+        "itstheilya/virtari-ui/virtari-license#cli-v0.1.9"
       ],
       "files": [
         {
@@ -2095,9 +2106,11 @@ publishing with OIDC.
       "author": "Virtari",
       "registryDependencies": [
         "itstheilya/virtari-ui/button#cli-v0.1.9",
+        "itstheilya/virtari-ui/util-cn#cli-v0.1.9",
+        "itstheilya/virtari-ui/util-use-composed-refs#cli-v0.1.9",
+        "itstheilya/virtari-ui/util-use-liquid-press#cli-v0.1.9",
         "itstheilya/virtari-ui/virtari-base#cli-v0.1.9",
-        "itstheilya/virtari-ui/virtari-license#cli-v0.1.9",
-        "itstheilya/virtari-ui/virtari-utils#cli-v0.1.9"
+        "itstheilya/virtari-ui/virtari-license#cli-v0.1.9"
       ],
       "files": [
         {
@@ -2130,9 +2143,11 @@ publishing with OIDC.
       "description": "Card source component with Virtari tokens, behavior, and editable styles.",
       "author": "Virtari",
       "registryDependencies": [
+        "itstheilya/virtari-ui/util-cn#cli-v0.1.9",
+        "itstheilya/virtari-ui/util-use-composed-refs#cli-v0.1.9",
+        "itstheilya/virtari-ui/util-use-liquid-press#cli-v0.1.9",
         "itstheilya/virtari-ui/virtari-base#cli-v0.1.9",
-        "itstheilya/virtari-ui/virtari-license#cli-v0.1.9",
-        "itstheilya/virtari-ui/virtari-utils#cli-v0.1.9"
+        "itstheilya/virtari-ui/virtari-license#cli-v0.1.9"
       ],
       "files": [
         {
@@ -2172,9 +2187,11 @@ publishing with OIDC.
       "registryDependencies": [
         "itstheilya/virtari-ui/button#cli-v0.1.9",
         "itstheilya/virtari-ui/icons#cli-v0.1.9",
+        "itstheilya/virtari-ui/util-cn#cli-v0.1.9",
+        "itstheilya/virtari-ui/util-spring#cli-v0.1.9",
+        "itstheilya/virtari-ui/util-use-direction#cli-v0.1.9",
         "itstheilya/virtari-ui/virtari-base#cli-v0.1.9",
-        "itstheilya/virtari-ui/virtari-license#cli-v0.1.9",
-        "itstheilya/virtari-ui/virtari-utils#cli-v0.1.9"
+        "itstheilya/virtari-ui/virtari-license#cli-v0.1.9"
       ],
       "dependencies": [
         "swiper@^12.1.2"
@@ -2218,10 +2235,12 @@ publishing with OIDC.
         "itstheilya/virtari-ui/button#cli-v0.1.9",
         "itstheilya/virtari-ui/card#cli-v0.1.9",
         "itstheilya/virtari-ui/icons#cli-v0.1.9",
+        "itstheilya/virtari-ui/util-cn#cli-v0.1.9",
+        "itstheilya/virtari-ui/util-spring#cli-v0.1.9",
+        "itstheilya/virtari-ui/util-use-direction#cli-v0.1.9",
         "itstheilya/virtari-ui/virtari-base#cli-v0.1.9",
         "itstheilya/virtari-ui/virtari-charts-core#cli-v0.1.9",
-        "itstheilya/virtari-ui/virtari-license#cli-v0.1.9",
-        "itstheilya/virtari-ui/virtari-utils#cli-v0.1.9"
+        "itstheilya/virtari-ui/virtari-license#cli-v0.1.9"
       ],
       "dependencies": [
         "react-is@^18.0.0 || ^19.0.0",
@@ -2400,9 +2419,9 @@ publishing with OIDC.
       "registryDependencies": [
         "itstheilya/virtari-ui/icons#cli-v0.1.9",
         "itstheilya/virtari-ui/primitive-checkbox#cli-v0.1.9",
+        "itstheilya/virtari-ui/util-cn#cli-v0.1.9",
         "itstheilya/virtari-ui/virtari-base#cli-v0.1.9",
-        "itstheilya/virtari-ui/virtari-license#cli-v0.1.9",
-        "itstheilya/virtari-ui/virtari-utils#cli-v0.1.9"
+        "itstheilya/virtari-ui/virtari-license#cli-v0.1.9"
       ],
       "dependencies": [
         "@tabler/icons-react@^3.0.0"
@@ -2484,9 +2503,12 @@ publishing with OIDC.
       "author": "Virtari",
       "registryDependencies": [
         "itstheilya/virtari-ui/primitive-slot#cli-v0.1.9",
+        "itstheilya/virtari-ui/util-cn#cli-v0.1.9",
+        "itstheilya/virtari-ui/util-control-text#cli-v0.1.9",
+        "itstheilya/virtari-ui/util-use-composed-refs#cli-v0.1.9",
+        "itstheilya/virtari-ui/util-use-liquid-press#cli-v0.1.9",
         "itstheilya/virtari-ui/virtari-base#cli-v0.1.9",
-        "itstheilya/virtari-ui/virtari-license#cli-v0.1.9",
-        "itstheilya/virtari-ui/virtari-utils#cli-v0.1.9"
+        "itstheilya/virtari-ui/virtari-license#cli-v0.1.9"
       ],
       "files": [
         {
@@ -2520,9 +2542,9 @@ publishing with OIDC.
       "author": "Virtari",
       "registryDependencies": [
         "itstheilya/virtari-ui/copy-button#cli-v0.1.9",
+        "itstheilya/virtari-ui/util-cn#cli-v0.1.9",
         "itstheilya/virtari-ui/virtari-base#cli-v0.1.9",
-        "itstheilya/virtari-ui/virtari-license#cli-v0.1.9",
-        "itstheilya/virtari-ui/virtari-utils#cli-v0.1.9"
+        "itstheilya/virtari-ui/virtari-license#cli-v0.1.9"
       ],
       "dependencies": [
         "@codemirror/autocomplete@^6.18.4",
@@ -2612,9 +2634,11 @@ publishing with OIDC.
       "author": "Virtari",
       "registryDependencies": [
         "itstheilya/virtari-ui/primitive-collapsible#cli-v0.1.9",
+        "itstheilya/virtari-ui/util-cn#cli-v0.1.9",
+        "itstheilya/virtari-ui/util-spring#cli-v0.1.9",
+        "itstheilya/virtari-ui/util-use-composed-refs#cli-v0.1.9",
         "itstheilya/virtari-ui/virtari-base#cli-v0.1.9",
-        "itstheilya/virtari-ui/virtari-license#cli-v0.1.9",
-        "itstheilya/virtari-ui/virtari-utils#cli-v0.1.9"
+        "itstheilya/virtari-ui/virtari-license#cli-v0.1.9"
       ],
       "files": [
         {
@@ -2653,9 +2677,9 @@ publishing with OIDC.
         "itstheilya/virtari-ui/popover#cli-v0.1.9",
         "itstheilya/virtari-ui/select#cli-v0.1.9",
         "itstheilya/virtari-ui/textarea#cli-v0.1.9",
+        "itstheilya/virtari-ui/util-cn#cli-v0.1.9",
         "itstheilya/virtari-ui/virtari-base#cli-v0.1.9",
-        "itstheilya/virtari-ui/virtari-license#cli-v0.1.9",
-        "itstheilya/virtari-ui/virtari-utils#cli-v0.1.9"
+        "itstheilya/virtari-ui/virtari-license#cli-v0.1.9"
       ],
       "files": [
         {
@@ -2706,9 +2730,14 @@ publishing with OIDC.
         "itstheilya/virtari-ui/dialog#cli-v0.1.9",
         "itstheilya/virtari-ui/icons#cli-v0.1.9",
         "itstheilya/virtari-ui/kbd#cli-v0.1.9",
+        "itstheilya/virtari-ui/util-cn#cli-v0.1.9",
+        "itstheilya/virtari-ui/util-control-text#cli-v0.1.9",
+        "itstheilya/virtari-ui/util-keyboard#cli-v0.1.9",
+        "itstheilya/virtari-ui/util-use-composed-refs#cli-v0.1.9",
+        "itstheilya/virtari-ui/util-use-hotkey#cli-v0.1.9",
+        "itstheilya/virtari-ui/util-use-traveling-highlight#cli-v0.1.9",
         "itstheilya/virtari-ui/virtari-base#cli-v0.1.9",
-        "itstheilya/virtari-ui/virtari-license#cli-v0.1.9",
-        "itstheilya/virtari-ui/virtari-utils#cli-v0.1.9"
+        "itstheilya/virtari-ui/virtari-license#cli-v0.1.9"
       ],
       "dependencies": [
         "cmdk@^1.0.0"
@@ -2755,9 +2784,11 @@ publishing with OIDC.
       "author": "Virtari",
       "registryDependencies": [
         "itstheilya/virtari-ui/icons#cli-v0.1.9",
+        "itstheilya/virtari-ui/util-cn#cli-v0.1.9",
+        "itstheilya/virtari-ui/util-use-composed-refs#cli-v0.1.9",
+        "itstheilya/virtari-ui/util-use-liquid-press#cli-v0.1.9",
         "itstheilya/virtari-ui/virtari-base#cli-v0.1.9",
-        "itstheilya/virtari-ui/virtari-license#cli-v0.1.9",
-        "itstheilya/virtari-ui/virtari-utils#cli-v0.1.9"
+        "itstheilya/virtari-ui/virtari-license#cli-v0.1.9"
       ],
       "files": [
         {
@@ -2804,9 +2835,10 @@ publishing with OIDC.
         "itstheilya/virtari-ui/select#cli-v0.1.9",
         "itstheilya/virtari-ui/switch#cli-v0.1.9",
         "itstheilya/virtari-ui/tabs#cli-v0.1.9",
+        "itstheilya/virtari-ui/util-cn#cli-v0.1.9",
+        "itstheilya/virtari-ui/util-use-composed-refs#cli-v0.1.9",
         "itstheilya/virtari-ui/virtari-base#cli-v0.1.9",
-        "itstheilya/virtari-ui/virtari-license#cli-v0.1.9",
-        "itstheilya/virtari-ui/virtari-utils#cli-v0.1.9"
+        "itstheilya/virtari-ui/virtari-license#cli-v0.1.9"
       ],
       "dependencies": [
         "@dnd-kit/core@^6.1.0",
@@ -3183,9 +3215,11 @@ publishing with OIDC.
         "itstheilya/virtari-ui/icons#cli-v0.1.9",
         "itstheilya/virtari-ui/primitive-popover#cli-v0.1.9",
         "itstheilya/virtari-ui/radio-group#cli-v0.1.9",
+        "itstheilya/virtari-ui/util-cn#cli-v0.1.9",
+        "itstheilya/virtari-ui/util-spring#cli-v0.1.9",
+        "itstheilya/virtari-ui/util-use-composed-refs#cli-v0.1.9",
         "itstheilya/virtari-ui/virtari-base#cli-v0.1.9",
-        "itstheilya/virtari-ui/virtari-license#cli-v0.1.9",
-        "itstheilya/virtari-ui/virtari-utils#cli-v0.1.9"
+        "itstheilya/virtari-ui/virtari-license#cli-v0.1.9"
       ],
       "dependencies": [
         "@internationalized/date@^3.5.6",
@@ -3324,9 +3358,9 @@ publishing with OIDC.
       "registryDependencies": [
         "itstheilya/virtari-ui/icons#cli-v0.1.9",
         "itstheilya/virtari-ui/primitive-dialog#cli-v0.1.9",
+        "itstheilya/virtari-ui/util-cn#cli-v0.1.9",
         "itstheilya/virtari-ui/virtari-base#cli-v0.1.9",
-        "itstheilya/virtari-ui/virtari-license#cli-v0.1.9",
-        "itstheilya/virtari-ui/virtari-utils#cli-v0.1.9"
+        "itstheilya/virtari-ui/virtari-license#cli-v0.1.9"
       ],
       "dependencies": [
         "@tabler/icons-react@^3.0.0"
@@ -3363,9 +3397,11 @@ publishing with OIDC.
       "author": "Virtari",
       "registryDependencies": [
         "itstheilya/virtari-ui/primitive-dialog#cli-v0.1.9",
+        "itstheilya/virtari-ui/util-cn#cli-v0.1.9",
+        "itstheilya/virtari-ui/util-spring#cli-v0.1.9",
+        "itstheilya/virtari-ui/util-use-composed-refs#cli-v0.1.9",
         "itstheilya/virtari-ui/virtari-base#cli-v0.1.9",
-        "itstheilya/virtari-ui/virtari-license#cli-v0.1.9",
-        "itstheilya/virtari-ui/virtari-utils#cli-v0.1.9"
+        "itstheilya/virtari-ui/virtari-license#cli-v0.1.9"
       ],
       "files": [
         {
@@ -3415,9 +3451,12 @@ publishing with OIDC.
       "registryDependencies": [
         "itstheilya/virtari-ui/primitive-direction#cli-v0.1.9",
         "itstheilya/virtari-ui/primitive-dropdown-menu#cli-v0.1.9",
+        "itstheilya/virtari-ui/util-cn#cli-v0.1.9",
+        "itstheilya/virtari-ui/util-use-composed-refs#cli-v0.1.9",
+        "itstheilya/virtari-ui/util-use-direction#cli-v0.1.9",
+        "itstheilya/virtari-ui/util-use-traveling-highlight#cli-v0.1.9",
         "itstheilya/virtari-ui/virtari-base#cli-v0.1.9",
-        "itstheilya/virtari-ui/virtari-license#cli-v0.1.9",
-        "itstheilya/virtari-ui/virtari-utils#cli-v0.1.9"
+        "itstheilya/virtari-ui/virtari-license#cli-v0.1.9"
       ],
       "files": [
         {
@@ -3459,9 +3498,9 @@ publishing with OIDC.
         "itstheilya/virtari-ui/tabs#cli-v0.1.9",
         "itstheilya/virtari-ui/textarea#cli-v0.1.9",
         "itstheilya/virtari-ui/tooltip#cli-v0.1.9",
+        "itstheilya/virtari-ui/util-cn#cli-v0.1.9",
         "itstheilya/virtari-ui/virtari-base#cli-v0.1.9",
-        "itstheilya/virtari-ui/virtari-license#cli-v0.1.9",
-        "itstheilya/virtari-ui/virtari-utils#cli-v0.1.9"
+        "itstheilya/virtari-ui/virtari-license#cli-v0.1.9"
       ],
       "dependencies": [
         "@lexical/code@^0.38.2",
@@ -3627,6 +3666,11 @@ publishing with OIDC.
           "target": "~/src/virtari/components/editor/index.ts"
         },
         {
+          "path": "registry/virtari/editor/LazyCodeEditor.tsx",
+          "type": "registry:file",
+          "target": "~/src/virtari/components/editor/LazyCodeEditor.tsx"
+        },
+        {
           "path": "registry/virtari/editor/safe-url.ts",
           "type": "registry:file",
           "target": "~/src/virtari/components/editor/safe-url.ts"
@@ -3651,9 +3695,9 @@ publishing with OIDC.
       "description": "Empty State source component with Virtari tokens, behavior, and editable styles.",
       "author": "Virtari",
       "registryDependencies": [
+        "itstheilya/virtari-ui/util-cn#cli-v0.1.9",
         "itstheilya/virtari-ui/virtari-base#cli-v0.1.9",
-        "itstheilya/virtari-ui/virtari-license#cli-v0.1.9",
-        "itstheilya/virtari-ui/virtari-utils#cli-v0.1.9"
+        "itstheilya/virtari-ui/virtari-license#cli-v0.1.9"
       ],
       "files": [
         {
@@ -3686,9 +3730,10 @@ publishing with OIDC.
       "description": "Fieldset source component with Virtari tokens, behavior, and editable styles.",
       "author": "Virtari",
       "registryDependencies": [
+        "itstheilya/virtari-ui/util-cn#cli-v0.1.9",
+        "itstheilya/virtari-ui/util-use-failed-check-shake#cli-v0.1.9",
         "itstheilya/virtari-ui/virtari-base#cli-v0.1.9",
-        "itstheilya/virtari-ui/virtari-license#cli-v0.1.9",
-        "itstheilya/virtari-ui/virtari-utils#cli-v0.1.9"
+        "itstheilya/virtari-ui/virtari-license#cli-v0.1.9"
       ],
       "files": [
         {
@@ -3729,9 +3774,12 @@ publishing with OIDC.
         "itstheilya/virtari-ui/icons#cli-v0.1.9",
         "itstheilya/virtari-ui/primitive-slot#cli-v0.1.9",
         "itstheilya/virtari-ui/progress#cli-v0.1.9",
+        "itstheilya/virtari-ui/util-cn#cli-v0.1.9",
+        "itstheilya/virtari-ui/util-list-motion#cli-v0.1.9",
+        "itstheilya/virtari-ui/util-use-composed-refs#cli-v0.1.9",
+        "itstheilya/virtari-ui/util-use-form-reset#cli-v0.1.9",
         "itstheilya/virtari-ui/virtari-base#cli-v0.1.9",
-        "itstheilya/virtari-ui/virtari-license#cli-v0.1.9",
-        "itstheilya/virtari-ui/virtari-utils#cli-v0.1.9"
+        "itstheilya/virtari-ui/virtari-license#cli-v0.1.9"
       ],
       "dependencies": [
         "react-dropzone@^14.2.0"
@@ -3782,11 +3830,21 @@ publishing with OIDC.
       "description": "Flag source component with Virtari tokens, behavior, and editable styles.",
       "author": "Virtari",
       "registryDependencies": [
+        "itstheilya/virtari-ui/util-cn#cli-v0.1.9",
         "itstheilya/virtari-ui/virtari-base#cli-v0.1.9",
-        "itstheilya/virtari-ui/virtari-license#cli-v0.1.9",
-        "itstheilya/virtari-ui/virtari-utils#cli-v0.1.9"
+        "itstheilya/virtari-ui/virtari-license#cli-v0.1.9"
       ],
       "files": [
+        {
+          "path": "registry/virtari/flag/defineFlag.tsx",
+          "type": "registry:file",
+          "target": "~/src/virtari/components/flag/defineFlag.tsx"
+        },
+        {
+          "path": "registry/virtari/flag/dynamic.ts",
+          "type": "registry:file",
+          "target": "~/src/virtari/components/flag/dynamic.ts"
+        },
         {
           "path": "registry/virtari/flag/Flag.css",
           "type": "registry:file",
@@ -5187,9 +5245,9 @@ publishing with OIDC.
       "description": "Flow source component with Virtari tokens, behavior, and editable styles.",
       "author": "Virtari",
       "registryDependencies": [
+        "itstheilya/virtari-ui/util-cn#cli-v0.1.9",
         "itstheilya/virtari-ui/virtari-base#cli-v0.1.9",
-        "itstheilya/virtari-ui/virtari-license#cli-v0.1.9",
-        "itstheilya/virtari-ui/virtari-utils#cli-v0.1.9"
+        "itstheilya/virtari-ui/virtari-license#cli-v0.1.9"
       ],
       "dependencies": [
         "@xyflow/react@^12.10.2"
@@ -5247,9 +5305,9 @@ publishing with OIDC.
       "registryDependencies": [
         "itstheilya/virtari-ui/label#cli-v0.1.9",
         "itstheilya/virtari-ui/primitive-slot#cli-v0.1.9",
+        "itstheilya/virtari-ui/util-cn#cli-v0.1.9",
         "itstheilya/virtari-ui/virtari-base#cli-v0.1.9",
-        "itstheilya/virtari-ui/virtari-license#cli-v0.1.9",
-        "itstheilya/virtari-ui/virtari-utils#cli-v0.1.9"
+        "itstheilya/virtari-ui/virtari-license#cli-v0.1.9"
       ],
       "dependencies": [
         "react-hook-form@^7.0.0"
@@ -5325,9 +5383,9 @@ publishing with OIDC.
       "description": "Header source component with Virtari tokens, behavior, and editable styles.",
       "author": "Virtari",
       "registryDependencies": [
+        "itstheilya/virtari-ui/util-cn#cli-v0.1.9",
         "itstheilya/virtari-ui/virtari-base#cli-v0.1.9",
-        "itstheilya/virtari-ui/virtari-license#cli-v0.1.9",
-        "itstheilya/virtari-ui/virtari-utils#cli-v0.1.9"
+        "itstheilya/virtari-ui/virtari-license#cli-v0.1.9"
       ],
       "files": [
         {
@@ -5375,9 +5433,9 @@ publishing with OIDC.
       "description": "Icons source component with Virtari tokens, behavior, and editable styles.",
       "author": "Virtari",
       "registryDependencies": [
+        "itstheilya/virtari-ui/util-cn#cli-v0.1.9",
         "itstheilya/virtari-ui/virtari-base#cli-v0.1.9",
-        "itstheilya/virtari-ui/virtari-license#cli-v0.1.9",
-        "itstheilya/virtari-ui/virtari-utils#cli-v0.1.9"
+        "itstheilya/virtari-ui/virtari-license#cli-v0.1.9"
       ],
       "dependencies": [
         "@tabler/icons-react@^3.0.0"
@@ -5420,9 +5478,11 @@ publishing with OIDC.
       "registryDependencies": [
         "itstheilya/virtari-ui/fieldset#cli-v0.1.9",
         "itstheilya/virtari-ui/icons#cli-v0.1.9",
+        "itstheilya/virtari-ui/util-cn#cli-v0.1.9",
+        "itstheilya/virtari-ui/util-use-composed-refs#cli-v0.1.9",
+        "itstheilya/virtari-ui/util-use-form-reset#cli-v0.1.9",
         "itstheilya/virtari-ui/virtari-base#cli-v0.1.9",
-        "itstheilya/virtari-ui/virtari-license#cli-v0.1.9",
-        "itstheilya/virtari-ui/virtari-utils#cli-v0.1.9"
+        "itstheilya/virtari-ui/virtari-license#cli-v0.1.9"
       ],
       "files": [
         {
@@ -5470,9 +5530,10 @@ publishing with OIDC.
       "description": "Kbd source component with Virtari tokens, behavior, and editable styles.",
       "author": "Virtari",
       "registryDependencies": [
+        "itstheilya/virtari-ui/util-cn#cli-v0.1.9",
+        "itstheilya/virtari-ui/util-keyboard#cli-v0.1.9",
         "itstheilya/virtari-ui/virtari-base#cli-v0.1.9",
-        "itstheilya/virtari-ui/virtari-license#cli-v0.1.9",
-        "itstheilya/virtari-ui/virtari-utils#cli-v0.1.9"
+        "itstheilya/virtari-ui/virtari-license#cli-v0.1.9"
       ],
       "files": [
         {
@@ -5501,9 +5562,9 @@ publishing with OIDC.
       "author": "Virtari",
       "registryDependencies": [
         "itstheilya/virtari-ui/primitive-label#cli-v0.1.9",
+        "itstheilya/virtari-ui/util-cn#cli-v0.1.9",
         "itstheilya/virtari-ui/virtari-base#cli-v0.1.9",
-        "itstheilya/virtari-ui/virtari-license#cli-v0.1.9",
-        "itstheilya/virtari-ui/virtari-utils#cli-v0.1.9"
+        "itstheilya/virtari-ui/virtari-license#cli-v0.1.9"
       ],
       "files": [
         {
@@ -5535,9 +5596,9 @@ publishing with OIDC.
         "itstheilya/virtari-ui/drawer#cli-v0.1.9",
         "itstheilya/virtari-ui/flag#cli-v0.1.9",
         "itstheilya/virtari-ui/select#cli-v0.1.9",
+        "itstheilya/virtari-ui/util-cn#cli-v0.1.9",
         "itstheilya/virtari-ui/virtari-base#cli-v0.1.9",
-        "itstheilya/virtari-ui/virtari-license#cli-v0.1.9",
-        "itstheilya/virtari-ui/virtari-utils#cli-v0.1.9"
+        "itstheilya/virtari-ui/virtari-license#cli-v0.1.9"
       ],
       "files": [
         {
@@ -5595,9 +5656,9 @@ publishing with OIDC.
       "description": "Layout source component with Virtari tokens, behavior, and editable styles.",
       "author": "Virtari",
       "registryDependencies": [
+        "itstheilya/virtari-ui/util-cn#cli-v0.1.9",
         "itstheilya/virtari-ui/virtari-base#cli-v0.1.9",
-        "itstheilya/virtari-ui/virtari-license#cli-v0.1.9",
-        "itstheilya/virtari-ui/virtari-utils#cli-v0.1.9"
+        "itstheilya/virtari-ui/virtari-license#cli-v0.1.9"
       ],
       "files": [
         {
@@ -5761,9 +5822,11 @@ publishing with OIDC.
       "author": "Virtari",
       "registryDependencies": [
         "itstheilya/virtari-ui/primitive-slot#cli-v0.1.9",
+        "itstheilya/virtari-ui/util-cn#cli-v0.1.9",
+        "itstheilya/virtari-ui/util-use-composed-refs#cli-v0.1.9",
+        "itstheilya/virtari-ui/util-use-direction#cli-v0.1.9",
         "itstheilya/virtari-ui/virtari-base#cli-v0.1.9",
-        "itstheilya/virtari-ui/virtari-license#cli-v0.1.9",
-        "itstheilya/virtari-ui/virtari-utils#cli-v0.1.9"
+        "itstheilya/virtari-ui/virtari-license#cli-v0.1.9"
       ],
       "dependencies": [
         "@floating-ui/react@^0.27.0"
@@ -5831,9 +5894,12 @@ publishing with OIDC.
       "registryDependencies": [
         "itstheilya/virtari-ui/fieldset#cli-v0.1.9",
         "itstheilya/virtari-ui/icons#cli-v0.1.9",
+        "itstheilya/virtari-ui/util-cn#cli-v0.1.9",
+        "itstheilya/virtari-ui/util-spring#cli-v0.1.9",
+        "itstheilya/virtari-ui/util-use-composed-refs#cli-v0.1.9",
+        "itstheilya/virtari-ui/util-use-form-reset#cli-v0.1.9",
         "itstheilya/virtari-ui/virtari-base#cli-v0.1.9",
-        "itstheilya/virtari-ui/virtari-license#cli-v0.1.9",
-        "itstheilya/virtari-ui/virtari-utils#cli-v0.1.9"
+        "itstheilya/virtari-ui/virtari-license#cli-v0.1.9"
       ],
       "files": [
         {
@@ -5876,9 +5942,13 @@ publishing with OIDC.
       "description": "Otp Input source component with Virtari tokens, behavior, and editable styles.",
       "author": "Virtari",
       "registryDependencies": [
+        "itstheilya/virtari-ui/util-cn#cli-v0.1.9",
+        "itstheilya/virtari-ui/util-spring#cli-v0.1.9",
+        "itstheilya/virtari-ui/util-use-composed-refs#cli-v0.1.9",
+        "itstheilya/virtari-ui/util-use-failed-check-shake#cli-v0.1.9",
+        "itstheilya/virtari-ui/util-use-form-reset#cli-v0.1.9",
         "itstheilya/virtari-ui/virtari-base#cli-v0.1.9",
-        "itstheilya/virtari-ui/virtari-license#cli-v0.1.9",
-        "itstheilya/virtari-ui/virtari-utils#cli-v0.1.9"
+        "itstheilya/virtari-ui/virtari-license#cli-v0.1.9"
       ],
       "files": [
         {
@@ -5918,9 +5988,10 @@ publishing with OIDC.
       "registryDependencies": [
         "itstheilya/virtari-ui/icons#cli-v0.1.9",
         "itstheilya/virtari-ui/select#cli-v0.1.9",
+        "itstheilya/virtari-ui/util-cn#cli-v0.1.9",
+        "itstheilya/virtari-ui/util-spring#cli-v0.1.9",
         "itstheilya/virtari-ui/virtari-base#cli-v0.1.9",
-        "itstheilya/virtari-ui/virtari-license#cli-v0.1.9",
-        "itstheilya/virtari-ui/virtari-utils#cli-v0.1.9"
+        "itstheilya/virtari-ui/virtari-license#cli-v0.1.9"
       ],
       "files": [
         {
@@ -5972,9 +6043,11 @@ publishing with OIDC.
         "itstheilya/virtari-ui/input#cli-v0.1.9",
         "itstheilya/virtari-ui/primitive-popover#cli-v0.1.9",
         "itstheilya/virtari-ui/select#cli-v0.1.9",
+        "itstheilya/virtari-ui/util-cn#cli-v0.1.9",
+        "itstheilya/virtari-ui/util-use-composed-refs#cli-v0.1.9",
+        "itstheilya/virtari-ui/util-use-form-reset#cli-v0.1.9",
         "itstheilya/virtari-ui/virtari-base#cli-v0.1.9",
-        "itstheilya/virtari-ui/virtari-license#cli-v0.1.9",
-        "itstheilya/virtari-ui/virtari-utils#cli-v0.1.9"
+        "itstheilya/virtari-ui/virtari-license#cli-v0.1.9"
       ],
       "dependencies": [
         "libphonenumber-js@^1.11.0"
@@ -6042,9 +6115,10 @@ publishing with OIDC.
       "registryDependencies": [
         "itstheilya/virtari-ui/primitive-direction#cli-v0.1.9",
         "itstheilya/virtari-ui/primitive-popover#cli-v0.1.9",
+        "itstheilya/virtari-ui/util-cn#cli-v0.1.9",
+        "itstheilya/virtari-ui/util-use-direction#cli-v0.1.9",
         "itstheilya/virtari-ui/virtari-base#cli-v0.1.9",
-        "itstheilya/virtari-ui/virtari-license#cli-v0.1.9",
-        "itstheilya/virtari-ui/virtari-utils#cli-v0.1.9"
+        "itstheilya/virtari-ui/virtari-license#cli-v0.1.9"
       ],
       "files": [
         {
@@ -6078,9 +6152,9 @@ publishing with OIDC.
       "author": "Virtari",
       "registryDependencies": [
         "itstheilya/virtari-ui/primitive-progress#cli-v0.1.9",
+        "itstheilya/virtari-ui/util-cn#cli-v0.1.9",
         "itstheilya/virtari-ui/virtari-base#cli-v0.1.9",
-        "itstheilya/virtari-ui/virtari-license#cli-v0.1.9",
-        "itstheilya/virtari-ui/virtari-utils#cli-v0.1.9"
+        "itstheilya/virtari-ui/virtari-license#cli-v0.1.9"
       ],
       "files": [
         {
@@ -6116,9 +6190,12 @@ publishing with OIDC.
         "itstheilya/virtari-ui/icons#cli-v0.1.9",
         "itstheilya/virtari-ui/primitive-direction#cli-v0.1.9",
         "itstheilya/virtari-ui/primitive-radio-group#cli-v0.1.9",
+        "itstheilya/virtari-ui/util-cn#cli-v0.1.9",
+        "itstheilya/virtari-ui/util-spring#cli-v0.1.9",
+        "itstheilya/virtari-ui/util-use-composed-refs#cli-v0.1.9",
+        "itstheilya/virtari-ui/util-use-direction#cli-v0.1.9",
         "itstheilya/virtari-ui/virtari-base#cli-v0.1.9",
-        "itstheilya/virtari-ui/virtari-license#cli-v0.1.9",
-        "itstheilya/virtari-ui/virtari-utils#cli-v0.1.9"
+        "itstheilya/virtari-ui/virtari-license#cli-v0.1.9"
       ],
       "dependencies": [
         "@tabler/icons-react@^3.0.0"
@@ -6210,9 +6287,12 @@ publishing with OIDC.
       "author": "Virtari",
       "registryDependencies": [
         "itstheilya/virtari-ui/primitive-scroll-area#cli-v0.1.9",
+        "itstheilya/virtari-ui/util-cn#cli-v0.1.9",
+        "itstheilya/virtari-ui/util-spring#cli-v0.1.9",
+        "itstheilya/virtari-ui/util-use-composed-refs#cli-v0.1.9",
+        "itstheilya/virtari-ui/util-use-direction#cli-v0.1.9",
         "itstheilya/virtari-ui/virtari-base#cli-v0.1.9",
-        "itstheilya/virtari-ui/virtari-license#cli-v0.1.9",
-        "itstheilya/virtari-ui/virtari-utils#cli-v0.1.9"
+        "itstheilya/virtari-ui/virtari-license#cli-v0.1.9"
       ],
       "files": [
         {
@@ -6273,9 +6353,14 @@ publishing with OIDC.
         "itstheilya/virtari-ui/primitive-direction#cli-v0.1.9",
         "itstheilya/virtari-ui/primitive-radio-group#cli-v0.1.9",
         "itstheilya/virtari-ui/tabs#cli-v0.1.9",
+        "itstheilya/virtari-ui/util-cn#cli-v0.1.9",
+        "itstheilya/virtari-ui/util-control-text#cli-v0.1.9",
+        "itstheilya/virtari-ui/util-drag-selection#cli-v0.1.9",
+        "itstheilya/virtari-ui/util-travel#cli-v0.1.9",
+        "itstheilya/virtari-ui/util-use-composed-refs#cli-v0.1.9",
+        "itstheilya/virtari-ui/util-use-direction#cli-v0.1.9",
         "itstheilya/virtari-ui/virtari-base#cli-v0.1.9",
-        "itstheilya/virtari-ui/virtari-license#cli-v0.1.9",
-        "itstheilya/virtari-ui/virtari-utils#cli-v0.1.9"
+        "itstheilya/virtari-ui/virtari-license#cli-v0.1.9"
       ],
       "files": [
         {
@@ -6319,9 +6404,13 @@ publishing with OIDC.
         "itstheilya/virtari-ui/primitive-direction#cli-v0.1.9",
         "itstheilya/virtari-ui/primitive-popover#cli-v0.1.9",
         "itstheilya/virtari-ui/primitive-select#cli-v0.1.9",
+        "itstheilya/virtari-ui/util-cn#cli-v0.1.9",
+        "itstheilya/virtari-ui/util-use-composed-refs#cli-v0.1.9",
+        "itstheilya/virtari-ui/util-use-direction#cli-v0.1.9",
+        "itstheilya/virtari-ui/util-use-form-reset#cli-v0.1.9",
+        "itstheilya/virtari-ui/util-use-traveling-highlight#cli-v0.1.9",
         "itstheilya/virtari-ui/virtari-base#cli-v0.1.9",
-        "itstheilya/virtari-ui/virtari-license#cli-v0.1.9",
-        "itstheilya/virtari-ui/virtari-utils#cli-v0.1.9"
+        "itstheilya/virtari-ui/virtari-license#cli-v0.1.9"
       ],
       "dependencies": [
         "@tabler/icons-react@^3.0.0",
@@ -6389,9 +6478,9 @@ publishing with OIDC.
       "author": "Virtari",
       "registryDependencies": [
         "itstheilya/virtari-ui/primitive-separator#cli-v0.1.9",
+        "itstheilya/virtari-ui/util-cn#cli-v0.1.9",
         "itstheilya/virtari-ui/virtari-base#cli-v0.1.9",
-        "itstheilya/virtari-ui/virtari-license#cli-v0.1.9",
-        "itstheilya/virtari-ui/virtari-utils#cli-v0.1.9"
+        "itstheilya/virtari-ui/virtari-license#cli-v0.1.9"
       ],
       "files": [
         {
@@ -6419,9 +6508,9 @@ publishing with OIDC.
       "description": "Sidebar source component with Virtari tokens, behavior, and editable styles.",
       "author": "Virtari",
       "registryDependencies": [
+        "itstheilya/virtari-ui/util-cn#cli-v0.1.9",
         "itstheilya/virtari-ui/virtari-base#cli-v0.1.9",
-        "itstheilya/virtari-ui/virtari-license#cli-v0.1.9",
-        "itstheilya/virtari-ui/virtari-utils#cli-v0.1.9"
+        "itstheilya/virtari-ui/virtari-license#cli-v0.1.9"
       ],
       "files": [
         {
@@ -6464,9 +6553,9 @@ publishing with OIDC.
       "description": "Skeleton source component with Virtari tokens, behavior, and editable styles.",
       "author": "Virtari",
       "registryDependencies": [
+        "itstheilya/virtari-ui/util-cn#cli-v0.1.9",
         "itstheilya/virtari-ui/virtari-base#cli-v0.1.9",
-        "itstheilya/virtari-ui/virtari-license#cli-v0.1.9",
-        "itstheilya/virtari-ui/virtari-utils#cli-v0.1.9"
+        "itstheilya/virtari-ui/virtari-license#cli-v0.1.9"
       ],
       "files": [
         {
@@ -6501,9 +6590,12 @@ publishing with OIDC.
       "registryDependencies": [
         "itstheilya/virtari-ui/primitive-direction#cli-v0.1.9",
         "itstheilya/virtari-ui/primitive-slider#cli-v0.1.9",
+        "itstheilya/virtari-ui/util-cn#cli-v0.1.9",
+        "itstheilya/virtari-ui/util-spring#cli-v0.1.9",
+        "itstheilya/virtari-ui/util-use-composed-refs#cli-v0.1.9",
+        "itstheilya/virtari-ui/util-use-direction#cli-v0.1.9",
         "itstheilya/virtari-ui/virtari-base#cli-v0.1.9",
-        "itstheilya/virtari-ui/virtari-license#cli-v0.1.9",
-        "itstheilya/virtari-ui/virtari-utils#cli-v0.1.9"
+        "itstheilya/virtari-ui/virtari-license#cli-v0.1.9"
       ],
       "files": [
         {
@@ -6536,9 +6628,9 @@ publishing with OIDC.
       "description": "Spinner source component with Virtari tokens, behavior, and editable styles.",
       "author": "Virtari",
       "registryDependencies": [
+        "itstheilya/virtari-ui/util-cn#cli-v0.1.9",
         "itstheilya/virtari-ui/virtari-base#cli-v0.1.9",
-        "itstheilya/virtari-ui/virtari-license#cli-v0.1.9",
-        "itstheilya/virtari-ui/virtari-utils#cli-v0.1.9"
+        "itstheilya/virtari-ui/virtari-license#cli-v0.1.9"
       ],
       "files": [
         {
@@ -6571,9 +6663,9 @@ publishing with OIDC.
       "description": "Stepper source component with Virtari tokens, behavior, and editable styles.",
       "author": "Virtari",
       "registryDependencies": [
+        "itstheilya/virtari-ui/util-cn#cli-v0.1.9",
         "itstheilya/virtari-ui/virtari-base#cli-v0.1.9",
-        "itstheilya/virtari-ui/virtari-license#cli-v0.1.9",
-        "itstheilya/virtari-ui/virtari-utils#cli-v0.1.9"
+        "itstheilya/virtari-ui/virtari-license#cli-v0.1.9"
       ],
       "files": [
         {
@@ -6612,9 +6704,11 @@ publishing with OIDC.
       "author": "Virtari",
       "registryDependencies": [
         "itstheilya/virtari-ui/primitive-switch#cli-v0.1.9",
+        "itstheilya/virtari-ui/util-cn#cli-v0.1.9",
+        "itstheilya/virtari-ui/util-spring#cli-v0.1.9",
+        "itstheilya/virtari-ui/util-use-composed-refs#cli-v0.1.9",
         "itstheilya/virtari-ui/virtari-base#cli-v0.1.9",
-        "itstheilya/virtari-ui/virtari-license#cli-v0.1.9",
-        "itstheilya/virtari-ui/virtari-utils#cli-v0.1.9"
+        "itstheilya/virtari-ui/virtari-license#cli-v0.1.9"
       ],
       "files": [
         {
@@ -6647,9 +6741,11 @@ publishing with OIDC.
       "description": "Table source component with Virtari tokens, behavior, and editable styles.",
       "author": "Virtari",
       "registryDependencies": [
+        "itstheilya/virtari-ui/util-cn#cli-v0.1.9",
+        "itstheilya/virtari-ui/util-list-motion#cli-v0.1.9",
+        "itstheilya/virtari-ui/util-use-composed-refs#cli-v0.1.9",
         "itstheilya/virtari-ui/virtari-base#cli-v0.1.9",
-        "itstheilya/virtari-ui/virtari-license#cli-v0.1.9",
-        "itstheilya/virtari-ui/virtari-utils#cli-v0.1.9"
+        "itstheilya/virtari-ui/virtari-license#cli-v0.1.9"
       ],
       "files": [
         {
@@ -6684,9 +6780,13 @@ publishing with OIDC.
       "registryDependencies": [
         "itstheilya/virtari-ui/primitive-direction#cli-v0.1.9",
         "itstheilya/virtari-ui/primitive-tabs#cli-v0.1.9",
+        "itstheilya/virtari-ui/util-cn#cli-v0.1.9",
+        "itstheilya/virtari-ui/util-control-text#cli-v0.1.9",
+        "itstheilya/virtari-ui/util-drag-selection#cli-v0.1.9",
+        "itstheilya/virtari-ui/util-travel#cli-v0.1.9",
+        "itstheilya/virtari-ui/util-use-direction#cli-v0.1.9",
         "itstheilya/virtari-ui/virtari-base#cli-v0.1.9",
-        "itstheilya/virtari-ui/virtari-license#cli-v0.1.9",
-        "itstheilya/virtari-ui/virtari-utils#cli-v0.1.9"
+        "itstheilya/virtari-ui/virtari-license#cli-v0.1.9"
       ],
       "files": [
         {
@@ -6760,9 +6860,13 @@ publishing with OIDC.
       "author": "Virtari",
       "registryDependencies": [
         "itstheilya/virtari-ui/chip#cli-v0.1.9",
+        "itstheilya/virtari-ui/util-cn#cli-v0.1.9",
+        "itstheilya/virtari-ui/util-spring#cli-v0.1.9",
+        "itstheilya/virtari-ui/util-use-composed-refs#cli-v0.1.9",
+        "itstheilya/virtari-ui/util-use-failed-check-shake#cli-v0.1.9",
+        "itstheilya/virtari-ui/util-use-form-reset#cli-v0.1.9",
         "itstheilya/virtari-ui/virtari-base#cli-v0.1.9",
-        "itstheilya/virtari-ui/virtari-license#cli-v0.1.9",
-        "itstheilya/virtari-ui/virtari-utils#cli-v0.1.9"
+        "itstheilya/virtari-ui/virtari-license#cli-v0.1.9"
       ],
       "files": [
         {
@@ -6801,9 +6905,9 @@ publishing with OIDC.
       "author": "Virtari",
       "registryDependencies": [
         "itstheilya/virtari-ui/primitive-slot#cli-v0.1.9",
+        "itstheilya/virtari-ui/util-cn#cli-v0.1.9",
         "itstheilya/virtari-ui/virtari-base#cli-v0.1.9",
-        "itstheilya/virtari-ui/virtari-license#cli-v0.1.9",
-        "itstheilya/virtari-ui/virtari-utils#cli-v0.1.9"
+        "itstheilya/virtari-ui/virtari-license#cli-v0.1.9"
       ],
       "files": [
         {
@@ -6852,9 +6956,11 @@ publishing with OIDC.
       "author": "Virtari",
       "registryDependencies": [
         "itstheilya/virtari-ui/fieldset#cli-v0.1.9",
+        "itstheilya/virtari-ui/util-cn#cli-v0.1.9",
+        "itstheilya/virtari-ui/util-use-composed-refs#cli-v0.1.9",
+        "itstheilya/virtari-ui/util-use-form-reset#cli-v0.1.9",
         "itstheilya/virtari-ui/virtari-base#cli-v0.1.9",
-        "itstheilya/virtari-ui/virtari-license#cli-v0.1.9",
-        "itstheilya/virtari-ui/virtari-utils#cli-v0.1.9"
+        "itstheilya/virtari-ui/virtari-license#cli-v0.1.9"
       ],
       "files": [
         {
@@ -6887,9 +6993,9 @@ publishing with OIDC.
       "description": "Timeline source component with Virtari tokens, behavior, and editable styles.",
       "author": "Virtari",
       "registryDependencies": [
+        "itstheilya/virtari-ui/util-cn#cli-v0.1.9",
         "itstheilya/virtari-ui/virtari-base#cli-v0.1.9",
-        "itstheilya/virtari-ui/virtari-license#cli-v0.1.9",
-        "itstheilya/virtari-ui/virtari-utils#cli-v0.1.9"
+        "itstheilya/virtari-ui/virtari-license#cli-v0.1.9"
       ],
       "files": [
         {
@@ -6924,9 +7030,10 @@ publishing with OIDC.
       "registryDependencies": [
         "itstheilya/virtari-ui/icons#cli-v0.1.9",
         "itstheilya/virtari-ui/primitive-toast#cli-v0.1.9",
+        "itstheilya/virtari-ui/util-cn#cli-v0.1.9",
+        "itstheilya/virtari-ui/util-spring#cli-v0.1.9",
         "itstheilya/virtari-ui/virtari-base#cli-v0.1.9",
-        "itstheilya/virtari-ui/virtari-license#cli-v0.1.9",
-        "itstheilya/virtari-ui/virtari-utils#cli-v0.1.9"
+        "itstheilya/virtari-ui/virtari-license#cli-v0.1.9"
       ],
       "dependencies": [
         "@tabler/icons-react@^3.0.0"
@@ -6998,9 +7105,12 @@ publishing with OIDC.
       "author": "Virtari",
       "registryDependencies": [
         "itstheilya/virtari-ui/primitive-toggle#cli-v0.1.9",
+        "itstheilya/virtari-ui/util-cn#cli-v0.1.9",
+        "itstheilya/virtari-ui/util-control-text#cli-v0.1.9",
+        "itstheilya/virtari-ui/util-use-composed-refs#cli-v0.1.9",
+        "itstheilya/virtari-ui/util-use-liquid-press#cli-v0.1.9",
         "itstheilya/virtari-ui/virtari-base#cli-v0.1.9",
-        "itstheilya/virtari-ui/virtari-license#cli-v0.1.9",
-        "itstheilya/virtari-ui/virtari-utils#cli-v0.1.9"
+        "itstheilya/virtari-ui/virtari-license#cli-v0.1.9"
       ],
       "files": [
         {
@@ -7030,9 +7140,10 @@ publishing with OIDC.
       "registryDependencies": [
         "itstheilya/virtari-ui/primitive-direction#cli-v0.1.9",
         "itstheilya/virtari-ui/primitive-tooltip#cli-v0.1.9",
+        "itstheilya/virtari-ui/util-cn#cli-v0.1.9",
+        "itstheilya/virtari-ui/util-use-direction#cli-v0.1.9",
         "itstheilya/virtari-ui/virtari-base#cli-v0.1.9",
-        "itstheilya/virtari-ui/virtari-license#cli-v0.1.9",
-        "itstheilya/virtari-ui/virtari-utils#cli-v0.1.9"
+        "itstheilya/virtari-ui/virtari-license#cli-v0.1.9"
       ],
       "files": [
         {
@@ -7065,9 +7176,11 @@ publishing with OIDC.
       "description": "Tree View source component with Virtari tokens, behavior, and editable styles.",
       "author": "Virtari",
       "registryDependencies": [
+        "itstheilya/virtari-ui/util-cn#cli-v0.1.9",
+        "itstheilya/virtari-ui/util-spring#cli-v0.1.9",
+        "itstheilya/virtari-ui/util-use-composed-refs#cli-v0.1.9",
         "itstheilya/virtari-ui/virtari-base#cli-v0.1.9",
-        "itstheilya/virtari-ui/virtari-license#cli-v0.1.9",
-        "itstheilya/virtari-ui/virtari-utils#cli-v0.1.9"
+        "itstheilya/virtari-ui/virtari-license#cli-v0.1.9"
       ],
       "files": [
         {
@@ -7106,9 +7219,9 @@ publishing with OIDC.
       "author": "Virtari",
       "registryDependencies": [
         "itstheilya/virtari-ui/primitive-slot#cli-v0.1.9",
+        "itstheilya/virtari-ui/util-cn#cli-v0.1.9",
         "itstheilya/virtari-ui/virtari-base#cli-v0.1.9",
-        "itstheilya/virtari-ui/virtari-license#cli-v0.1.9",
-        "itstheilya/virtari-ui/virtari-utils#cli-v0.1.9"
+        "itstheilya/virtari-ui/virtari-license#cli-v0.1.9"
       ],
       "files": [
         {
@@ -7141,9 +7254,9 @@ publishing with OIDC.
         "itstheilya/virtari-ui/scroll-area#cli-v0.1.9",
         "itstheilya/virtari-ui/tabs#cli-v0.1.9",
         "itstheilya/virtari-ui/tooltip#cli-v0.1.9",
+        "itstheilya/virtari-ui/util-cn#cli-v0.1.9",
         "itstheilya/virtari-ui/virtari-base#cli-v0.1.9",
-        "itstheilya/virtari-ui/virtari-license#cli-v0.1.9",
-        "itstheilya/virtari-ui/virtari-utils#cli-v0.1.9"
+        "itstheilya/virtari-ui/virtari-license#cli-v0.1.9"
       ],
       "dependencies": [
         "@yoopta/accordion@^6.0.3",
@@ -7654,89 +7767,292 @@ publishing with OIDC.
       ]
     },
     {
-      "name": "virtari-utils",
+      "name": "util-cn",
       "type": "registry:lib",
-      "title": "Utils",
-      "description": "Small internal helpers shared across Virtari React packages.",
+      "title": "cn helper",
+      "description": "The cn helper shared by Virtari components.",
       "author": "Virtari",
       "files": [
         {
-          "path": "registry/virtari/virtari-utils/cn.ts",
+          "path": "registry/virtari/util-cn/cn.ts",
           "type": "registry:file",
           "target": "~/src/virtari/lib/utils/cn.ts"
-        },
+        }
+      ],
+      "registryDependencies": [
+        "itstheilya/virtari-ui/virtari-license#cli-v0.1.9"
+      ]
+    },
+    {
+      "name": "util-control-text",
+      "type": "registry:lib",
+      "title": "controlText helper",
+      "description": "The controlText helper shared by Virtari components.",
+      "author": "Virtari",
+      "files": [
         {
-          "path": "registry/virtari/virtari-utils/controlText.ts",
+          "path": "registry/virtari/util-control-text/controlText.ts",
           "type": "registry:file",
           "target": "~/src/virtari/lib/utils/controlText.ts"
-        },
+        }
+      ],
+      "registryDependencies": [
+        "itstheilya/virtari-ui/virtari-license#cli-v0.1.9"
+      ]
+    },
+    {
+      "name": "util-drag-selection",
+      "type": "registry:lib",
+      "title": "dragSelection helper",
+      "description": "The dragSelection helper shared by Virtari components.",
+      "author": "Virtari",
+      "registryDependencies": [
+        "itstheilya/virtari-ui/util-spring#cli-v0.1.9",
+        "itstheilya/virtari-ui/util-travel#cli-v0.1.9",
+        "itstheilya/virtari-ui/virtari-license#cli-v0.1.9"
+      ],
+      "files": [
         {
-          "path": "registry/virtari/virtari-utils/dragSelection.ts",
+          "path": "registry/virtari/util-drag-selection/dragSelection.ts",
           "type": "registry:file",
           "target": "~/src/virtari/lib/utils/dragSelection.ts"
-        },
+        }
+      ]
+    },
+    {
+      "name": "virtari-utils",
+      "type": "registry:lib",
+      "title": "Virtari Utils",
+      "description": "Every shared Virtari helper behind one import. Component installs copy single helpers automatically.",
+      "author": "Virtari",
+      "registryDependencies": [
+        "itstheilya/virtari-ui/util-cn#cli-v0.1.9",
+        "itstheilya/virtari-ui/util-control-text#cli-v0.1.9",
+        "itstheilya/virtari-ui/util-drag-selection#cli-v0.1.9",
+        "itstheilya/virtari-ui/util-keyboard#cli-v0.1.9",
+        "itstheilya/virtari-ui/util-list-motion#cli-v0.1.9",
+        "itstheilya/virtari-ui/util-spring#cli-v0.1.9",
+        "itstheilya/virtari-ui/util-travel#cli-v0.1.9",
+        "itstheilya/virtari-ui/util-use-composed-refs#cli-v0.1.9",
+        "itstheilya/virtari-ui/util-use-direction#cli-v0.1.9",
+        "itstheilya/virtari-ui/util-use-failed-check-shake#cli-v0.1.9",
+        "itstheilya/virtari-ui/util-use-form-reset#cli-v0.1.9",
+        "itstheilya/virtari-ui/util-use-hotkey#cli-v0.1.9",
+        "itstheilya/virtari-ui/util-use-liquid-press#cli-v0.1.9",
+        "itstheilya/virtari-ui/util-use-traveling-highlight#cli-v0.1.9",
+        "itstheilya/virtari-ui/virtari-license#cli-v0.1.9"
+      ],
+      "files": [
         {
           "path": "registry/virtari/virtari-utils/index.ts",
           "type": "registry:file",
           "target": "~/src/virtari/lib/utils/index.ts"
-        },
+        }
+      ]
+    },
+    {
+      "name": "util-keyboard",
+      "type": "registry:lib",
+      "title": "keyboard helper",
+      "description": "The keyboard helper shared by Virtari components.",
+      "author": "Virtari",
+      "registryDependencies": [
+        "itstheilya/virtari-ui/util-keyboard-platform#cli-v0.1.9",
+        "itstheilya/virtari-ui/util-use-hotkey#cli-v0.1.9",
+        "itstheilya/virtari-ui/virtari-license#cli-v0.1.9"
+      ],
+      "files": [
         {
-          "path": "registry/virtari/virtari-utils/keyboard.ts",
+          "path": "registry/virtari/util-keyboard/keyboard.ts",
           "type": "registry:file",
           "target": "~/src/virtari/lib/utils/keyboard.ts"
-        },
+        }
+      ]
+    },
+    {
+      "name": "util-keyboard-platform",
+      "type": "registry:lib",
+      "title": "keyboardPlatform helper",
+      "description": "The keyboardPlatform helper shared by Virtari components.",
+      "author": "Virtari",
+      "files": [
         {
-          "path": "registry/virtari/virtari-utils/keyboardPlatform.ts",
+          "path": "registry/virtari/util-keyboard-platform/keyboardPlatform.ts",
           "type": "registry:file",
           "target": "~/src/virtari/lib/utils/keyboardPlatform.ts"
-        },
+        }
+      ],
+      "registryDependencies": [
+        "itstheilya/virtari-ui/virtari-license#cli-v0.1.9"
+      ]
+    },
+    {
+      "name": "util-list-motion",
+      "type": "registry:lib",
+      "title": "listMotion helper",
+      "description": "The listMotion helper shared by Virtari components.",
+      "author": "Virtari",
+      "registryDependencies": [
+        "itstheilya/virtari-ui/util-spring#cli-v0.1.9",
+        "itstheilya/virtari-ui/virtari-license#cli-v0.1.9"
+      ],
+      "files": [
         {
-          "path": "registry/virtari/virtari-utils/listMotion.ts",
+          "path": "registry/virtari/util-list-motion/listMotion.ts",
           "type": "registry:file",
           "target": "~/src/virtari/lib/utils/listMotion.ts"
-        },
+        }
+      ]
+    },
+    {
+      "name": "util-spring",
+      "type": "registry:lib",
+      "title": "spring helper",
+      "description": "The spring helper shared by Virtari components.",
+      "author": "Virtari",
+      "files": [
         {
-          "path": "registry/virtari/virtari-utils/spring.ts",
+          "path": "registry/virtari/util-spring/spring.ts",
           "type": "registry:file",
           "target": "~/src/virtari/lib/utils/spring.ts"
-        },
+        }
+      ],
+      "registryDependencies": [
+        "itstheilya/virtari-ui/virtari-license#cli-v0.1.9"
+      ]
+    },
+    {
+      "name": "util-travel",
+      "type": "registry:lib",
+      "title": "travel helper",
+      "description": "The travel helper shared by Virtari components.",
+      "author": "Virtari",
+      "registryDependencies": [
+        "itstheilya/virtari-ui/util-spring#cli-v0.1.9",
+        "itstheilya/virtari-ui/virtari-license#cli-v0.1.9"
+      ],
+      "files": [
         {
-          "path": "registry/virtari/virtari-utils/travel.ts",
+          "path": "registry/virtari/util-travel/travel.ts",
           "type": "registry:file",
           "target": "~/src/virtari/lib/utils/travel.ts"
-        },
+        }
+      ]
+    },
+    {
+      "name": "util-use-composed-refs",
+      "type": "registry:lib",
+      "title": "useComposedRefs helper",
+      "description": "The useComposedRefs helper shared by Virtari components.",
+      "author": "Virtari",
+      "files": [
         {
-          "path": "registry/virtari/virtari-utils/useComposedRefs.ts",
+          "path": "registry/virtari/util-use-composed-refs/useComposedRefs.ts",
           "type": "registry:file",
           "target": "~/src/virtari/lib/utils/useComposedRefs.ts"
-        },
+        }
+      ],
+      "registryDependencies": [
+        "itstheilya/virtari-ui/virtari-license#cli-v0.1.9"
+      ]
+    },
+    {
+      "name": "util-use-direction",
+      "type": "registry:lib",
+      "title": "useDirection helper",
+      "description": "The useDirection helper shared by Virtari components.",
+      "author": "Virtari",
+      "files": [
         {
-          "path": "registry/virtari/virtari-utils/useDirection.ts",
+          "path": "registry/virtari/util-use-direction/useDirection.ts",
           "type": "registry:file",
           "target": "~/src/virtari/lib/utils/useDirection.ts"
-        },
+        }
+      ],
+      "registryDependencies": [
+        "itstheilya/virtari-ui/virtari-license#cli-v0.1.9"
+      ]
+    },
+    {
+      "name": "util-use-failed-check-shake",
+      "type": "registry:lib",
+      "title": "useFailedCheckShake helper",
+      "description": "The useFailedCheckShake helper shared by Virtari components.",
+      "author": "Virtari",
+      "registryDependencies": [
+        "itstheilya/virtari-ui/util-spring#cli-v0.1.9",
+        "itstheilya/virtari-ui/virtari-license#cli-v0.1.9"
+      ],
+      "files": [
         {
-          "path": "registry/virtari/virtari-utils/useFailedCheckShake.ts",
+          "path": "registry/virtari/util-use-failed-check-shake/useFailedCheckShake.ts",
           "type": "registry:file",
           "target": "~/src/virtari/lib/utils/useFailedCheckShake.ts"
-        },
+        }
+      ]
+    },
+    {
+      "name": "util-use-form-reset",
+      "type": "registry:lib",
+      "title": "useFormReset helper",
+      "description": "The useFormReset helper shared by Virtari components.",
+      "author": "Virtari",
+      "files": [
         {
-          "path": "registry/virtari/virtari-utils/useFormReset.ts",
+          "path": "registry/virtari/util-use-form-reset/useFormReset.ts",
           "type": "registry:file",
           "target": "~/src/virtari/lib/utils/useFormReset.ts"
-        },
+        }
+      ],
+      "registryDependencies": [
+        "itstheilya/virtari-ui/virtari-license#cli-v0.1.9"
+      ]
+    },
+    {
+      "name": "util-use-hotkey",
+      "type": "registry:lib",
+      "title": "useHotkey helper",
+      "description": "The useHotkey helper shared by Virtari components.",
+      "author": "Virtari",
+      "registryDependencies": [
+        "itstheilya/virtari-ui/util-keyboard-platform#cli-v0.1.9",
+        "itstheilya/virtari-ui/virtari-license#cli-v0.1.9"
+      ],
+      "files": [
         {
-          "path": "registry/virtari/virtari-utils/useHotkey.ts",
+          "path": "registry/virtari/util-use-hotkey/useHotkey.ts",
           "type": "registry:file",
           "target": "~/src/virtari/lib/utils/useHotkey.ts"
-        },
+        }
+      ]
+    },
+    {
+      "name": "util-use-liquid-press",
+      "type": "registry:lib",
+      "title": "useLiquidPress helper",
+      "description": "The useLiquidPress helper shared by Virtari components.",
+      "author": "Virtari",
+      "registryDependencies": [
+        "itstheilya/virtari-ui/util-spring#cli-v0.1.9",
+        "itstheilya/virtari-ui/virtari-license#cli-v0.1.9"
+      ],
+      "files": [
         {
-          "path": "registry/virtari/virtari-utils/useLiquidPress.ts",
+          "path": "registry/virtari/util-use-liquid-press/useLiquidPress.ts",
           "type": "registry:file",
           "target": "~/src/virtari/lib/utils/useLiquidPress.ts"
-        },
+        }
+      ]
+    },
+    {
+      "name": "util-use-traveling-highlight",
+      "type": "registry:lib",
+      "title": "useTravelingHighlight helper",
+      "description": "The useTravelingHighlight helper shared by Virtari components.",
+      "author": "Virtari",
+      "files": [
         {
-          "path": "registry/virtari/virtari-utils/useTravelingHighlight.ts",
+          "path": "registry/virtari/util-use-traveling-highlight/useTravelingHighlight.ts",
           "type": "registry:file",
           "target": "~/src/virtari/lib/utils/useTravelingHighlight.ts"
         }
