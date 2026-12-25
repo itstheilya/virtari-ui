@@ -12679,7 +12679,7 @@
 {"id":"docs/brand-assets.md","sha256":"ff8d1166697d98bed83ae9a50ec08b9bc6609043e8c39f306a0134d4082708b9","bytes":1417,"kind":"md"},
 {"id":"docs/charts.md","sha256":"a639f217bd4848c1d367ebaa3cf2cc2b95c13ac6832dba9fd33da90e09469ac4","bytes":3624,"kind":"md"},
 {"id":"docs/color-engine.md","sha256":"7c125238151408ac459503f28003de355071dab8b59f33e73b422de5f71ce507","bytes":2140,"kind":"md"},
-{"id":"docs/color-system.md","sha256":"264521da6184ff6beba2f5aea66e07d9dea7c71bc183fbe5fdc417439f99dcd2","bytes":21199,"kind":"md"},
+{"id":"docs/color-system.md","sha256":"d479d32642eb194aaeb0350eec45889a467dbbd05845d2e0e29ac713da44250c","bytes":21291,"kind":"md"},
 {"id":"docs/component-quality.md","sha256":"7e5d189693f59d1b7224fe767bd67e39ec72c055bdf50411020e1cb1f0ea6005","bytes":5682,"kind":"md"},
 {"id":"docs/component-rules.md","sha256":"c1e76074dc4bbe440465717405360d743a3bc1b6b31f63020f360d8944cf83b4","bytes":21163,"kind":"md"},
 {"id":"docs/control-typography.md","sha256":"0ffab04ac580d0c8f64b625352f8620979a9bf42cc9990c5a8305e788264a369","bytes":1642,"kind":"md"},
