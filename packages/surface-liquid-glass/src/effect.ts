@@ -24,6 +24,8 @@ const LENSES: [string, FollowLensKind][] = [
   ['.vds-slider', 'slider'],
 ]
 const LENS_SELECTOR = LENSES.map(([selector]) => selector).join(',')
+/** Glass over something that keeps drawing looks at it again this often, in ms. */
+const PICTURE_EVERY = 120
 /** A part's look is read when its glass is made: a change of these makes it anew. */
 const LOOK = ['data-variant', 'data-effect', 'data-animation', 'data-surface', 'data-vds-liquid']
 
@@ -31,6 +33,14 @@ const LOOK = ['data-variant', 'data-effect', 'data-animation', 'data-surface', '
 const PLAIN = '(prefers-reduced-transparency: reduce), (prefers-contrast: more), (forced-colors: active)'
 
 const isGlass = (el: Element) => el.closest('[data-surface-style]')?.matches(MODE) === true && !el.closest('[data-vds-liquid="off"]')
+
+/**
+ * A phone takes the graphics context of a page in the background, and a driver may drop it. The
+ * glass is then made anew on a fresh engine, by itself: at most REVIVE.tries times within
+ * REVIVE.within ms, each try REVIVE.wait ms after the last (doubling). Past that the CSS look
+ * stays, until the page is next shown again.
+ */
+const REVIVE = { tries: 3, within: 60_000, wait: 300 }
 
 /** `root`: what to watch. Default: the whole document, overlays included. The function returned turns the glass off. */
 export function enableLiquidGlass(root?: Document | HTMLElement | null): () => void {
@@ -41,6 +51,12 @@ export function enableLiquidGlass(root?: Document | HTMLElement | null): () => v
   const lenses = new Map<HTMLElement, FollowLens>()
   let create: typeof import('./follow-lens').createGlassLayer | null = null
   let follow: typeof import('./follow-lens').createFollowLens | null = null
+  let revive: typeof import('./follow-lens').reviveGlassEngine | null = null
+  let unhear: (() => void) | null = null
+  /** When the engine was lost or failed to come back, lately (ms). */
+  const losses: number[] = []
+  let reviving = 0
+  let gaveUp = false
   let loading = false
   let stopped = false
   let frame = 0
@@ -59,8 +75,11 @@ export function enableLiquidGlass(root?: Document | HTMLElement | null): () => v
       loading = true
       // The layers and the lenses come as one file.
       void import('./follow-lens').then((module) => {
+        if (stopped) return
         create = module.createGlassLayer
         follow = module.createFollowLens
+        revive = module.reviveGlassEngine
+        unhear = module.onGlassEngineLost(lost)
         sync()
       })
       return
@@ -99,6 +118,45 @@ export function enableLiquidGlass(root?: Document | HTMLElement | null): () => v
       if (lens) lenses.set(el, lens)
     }
   }
+  const drop = () => {
+    for (const { layer } of layers.values()) layer.destroy()
+    layers.clear()
+    for (const lens of lenses.values()) lens.destroy()
+    lenses.clear()
+  }
+  /** Tries for a new engine once the page is in view, and makes the glass anew on it. */
+  const retry = () => {
+    reviving = 0
+    if (stopped || gaveUp) return
+    // A page in the background would lose it again: `shown` tries when it is back.
+    if (document.hidden) return
+    if (revive?.()) return sync()
+    lost(true)
+  }
+  /** The engine is gone and every glass is on its CSS look: what was made is let go of, and a new try is set. */
+  function lost(again: boolean) {
+    drop()
+    const now = performance.now()
+    while (losses.length && now - losses[0] > REVIVE.within) losses.shift()
+    losses.push(now)
+    clearTimeout(reviving)
+    reviving = 0
+    if (!again || losses.length > REVIVE.tries) {
+      gaveUp = true
+      return
+    }
+    reviving = window.setTimeout(retry, REVIVE.wait * 2 ** (losses.length - 1))
+  }
+  /** The page is shown again: a context taken in the background can be had back now, whatever was tried before. */
+  const shown = () => {
+    if (document.hidden || stopped || !revive || reviving) return
+    if (gaveUp) {
+      gaveUp = false
+      losses.length = 0
+    } else if (!losses.length) return
+    reviving = window.setTimeout(retry, 0)
+  }
+  document.addEventListener('visibilitychange', shown)
   const soon = () => {
     frame ||= requestAnimationFrame(sync)
   }
@@ -109,24 +167,47 @@ export function enableLiquidGlass(root?: Document | HTMLElement | null): () => v
       return soon()
     }
   })
-  const themes = new MutationObserver(() => {
+  const again = () => {
     for (const { layer } of layers.values()) layer.refresh()
     for (const lens of lenses.values()) lens.refresh()
-  })
+  }
+  const themes = new MutationObserver(again)
+  // Something behind the glass has drawn itself (a shader, a canvas): what stands in front of it looks again.
+  const drew = new Set<Element>()
+  let look = 0
+  const pictured = (event: Event) => {
+    if (event.target instanceof Element) drew.add(event.target)
+    look ||= window.setTimeout(() => {
+      look = 0
+      const areas = [...drew].map((el) => el.getBoundingClientRect())
+      drew.clear()
+      const over = (el: HTMLElement) => {
+        const r = el.getBoundingClientRect()
+        return areas.some((a) => r.left < a.right && r.right > a.left && r.top < a.bottom && r.bottom > a.top)
+      }
+      for (const [el, { layer }] of layers) if (over(el)) layer.refresh()
+    }, PICTURE_EVERY)
+  }
   watcher.observe(scope, { childList: true, subtree: true, attributes: true, attributeFilter: ['data-surface-style', 'data-animated', ...LOOK] })
-  themes.observe(document.documentElement, { attributes: true, subtree: true, attributeFilter: ['data-theme', 'dir'] })
+  themes.observe(document.documentElement, { attributes: true, subtree: true, attributeFilter: ['data-theme', 'data-brand', 'data-radius', 'data-size', 'dir'] })
   plain.addEventListener('change', soon)
+  // Styles that arrive after the script bring the real colours with them.
+  if (document.readyState !== 'complete') window.addEventListener('load', again, { once: true })
+  document.addEventListener('vds-picture', pictured)
   sync()
 
   return () => {
+    clearTimeout(look)
+    document.removeEventListener('vds-picture', pictured)
     stopped = true
     cancelAnimationFrame(frame)
     watcher.disconnect()
     themes.disconnect()
     plain.removeEventListener('change', soon)
-    for (const { layer } of layers.values()) layer.destroy()
-    layers.clear()
-    for (const lens of lenses.values()) lens.destroy()
-    lenses.clear()
+    window.removeEventListener('load', again)
+    document.removeEventListener('visibilitychange', shown)
+    clearTimeout(reviving)
+    unhear?.()
+    drop()
   }
 }

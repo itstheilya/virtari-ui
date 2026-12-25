@@ -170,6 +170,7 @@ Set `surfaceStyle` once on the provider, never as a string. A glass mode brings 
 - `virtari-native-editor-rich`: RichEditor and RichText: a rich text editor that is one native text input, built on react-native-enriched-html, with HTML in and out, a themed document, mentions, images, links, colors and a formatting bar. An optional package that needs a development build.
 - `virtari-native-editor-toolbar`: The formatting bar that editors share: groups of tools above the keyboard or above the document, panels for blocks, colors and choices, a list of suggestions, and a link row.
 - `virtari-native-empty-state`: What to show when there is nothing: a picture, a reason and a next step.
+- `virtari-native-error-page`: A full-height, centered screen for a crash, a missing page, no access, no connection or maintenance, and the error boundary that shows it.
 - `virtari-native-fieldset`: Field wires a label, helper text, error and counter to the control inside it; Fieldset groups fields under a legend.
 - `virtari-native-file-upload`: File picking with limits, validation messages and a list with thumbnails, progress, retry and remove.
 - `virtari-native-flag`: Country and region flags at one size and shape. They use the device's own flag emoji, so more than 250 flags add almost nothing to the app.

@@ -2,7 +2,6 @@ import { useState } from "react";
 import { Button } from "@virtari-packages/react-button";
 import { CopyButton } from "@virtari-packages/react-copy-button";
 import { SegmentedControl, SegmentedControlItem } from "@virtari-packages/react-segmented-control";
-import { useBrand } from "./brand";
 import { COMPONENT_COUNT } from "./catalog";
 import { AI_COUNTS } from "./counts";
 import { useSite } from "./useSite";
@@ -22,7 +21,6 @@ type Platform = "web" | "native";
 /** The install command and the copied file, with three values you can press to change. */
 export function Own() {
   const { say, href, number } = useSite();
-  const brand = useBrand();
   const [platform, setPlatform] = useState<Platform>("web");
   const native = platform === "native";
   const command = native ? INSTALL_NATIVE : INSTALL;
@@ -43,7 +41,7 @@ export function Own() {
         <h2 id="own-title">{say("Installed as source. Yours to edit.", "به‌صورت سورس نصب می‌شود. ویرایشش با شما.")}</h2>
         <p>{say("One command copies a component, its styles and only the parts it needs into your project. React Native has the same components with the same names and props, rebuilt for touch.", "یک فرمان، کامپوننت و استایل‌ها و فقط بخش‌های لازم را در پروژهٔ شما کپی می‌کند. ری‌اکت نیتیو همین کامپوننت‌ها را با همین نام‌ها و پراپ‌ها دارد که برای لمس از نو ساخته شده‌اند.")}</p>
       </div>
-      <div className="own-desk" data-theme="dark" data-surface-style="tonal" style={brand.dark}>
+      <div className="own-desk" data-theme="dark" data-surface-style="tonal">
         <div className="own-bar">
           <SegmentedControl size="sm" value={platform} onValueChange={next => setPlatform(next as Platform)} aria-label={say("Platform", "پلتفرم")}>
             <SegmentedControlItem value="web">React</SegmentedControlItem>

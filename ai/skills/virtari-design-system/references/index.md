@@ -47,6 +47,7 @@ These paths are relative to the installed skill bundle root. Load the focused sk
 - `virtari-react-dropdown-menu/SKILL.md` — Portaled action menu with primitive keyboard navigation, item selection and direction-aware placement.
 - `virtari-react-editor/SKILL.md` — Lexical rich-text editor with a composable core, optional productivity chrome, source modes and field integration.
 - `virtari-react-empty-state/SKILL.md` — Compose empty or no-results views with a decorative illustration, clear title, description and recovery actions.
+- `virtari-react-error-page/SKILL.md` — Show a full-height, centered page for a crash, a missing page, no access, no connection or maintenance, and catch render errors with the error boundary that shows it.
 - `virtari-react-fieldset/SKILL.md` — Native field grouping and reusable label/control/help/error/counter layout.
 - `virtari-react-file-upload/SKILL.md` — File selection/dropzone composition, previews and application-driven upload progress.
 - `virtari-react-flag/SKILL.md` — Render supported country and region SVG flags through static named imports or lazy code-based selection.
@@ -71,7 +72,7 @@ These paths are relative to the installed skill bundle root. Load the focused sk
 - `virtari-react-segmented-control/SKILL.md` — Single-value segmented radio control sharing the Tabs segmented track and nested-radius styling.
 - `virtari-react-select/SKILL.md` — Single-choice Select and searchable, multiple, asynchronous or virtualized Combobox compositions.
 - `virtari-react-separator/SKILL.md` — Separate adjacent regions with decorative or semantic horizontal and vertical rules and optional horizontal labels.
-- `virtari-react-shaders/SKILL.md` — Draw themed backgrounds and textures on the graphics chip for chosen places: a hero, a card header, an empty state, one marked card. One Shader component, twelve shaders, nine palettes, one shared WebGL context.
+- `virtari-react-shaders/SKILL.md` — Draw themed backgrounds and textures on the graphics chip for chosen places: a hero, a card header, an empty state, one marked card, and shaders that answer touch, drag, scroll or a control. One Shader component, 35 shaders, nine palettes, one shared WebGL context.
 - `virtari-react-sidebar/SKILL.md` — Application sidebar shell with independent header/body/footer regions, logical placement and controlled or internal collapse state.
 - `virtari-react-skeleton/SKILL.md` — Reserve loading geometry using rectangular or circular placeholders sized to the forthcoming content.
 - `virtari-react-slider/SKILL.md` — Primitive-backed numeric slider with automatic thumb rendering and direction support.
@@ -140,6 +141,7 @@ These paths are relative to the installed skill bundle root. Load the focused sk
 - `virtari-native-editor-rich/SKILL.md` — RichEditor and RichText: a rich text editor that is one native text input, built on react-native-enriched-html, with HTML in and out, a themed document, mentions, images, links, colors and a formatting bar. An optional package that needs a development build.
 - `virtari-native-editor-toolbar/SKILL.md` — The formatting bar that editors share: groups of tools above the keyboard or above the document, panels for blocks, colors and choices, a list of suggestions, and a link row.
 - `virtari-native-empty-state/SKILL.md` — What to show when there is nothing: a picture, a reason and a next step.
+- `virtari-native-error-page/SKILL.md` — A full-height, centered screen for a crash, a missing page, no access, no connection or maintenance, and the error boundary that shows it.
 - `virtari-native-fieldset/SKILL.md` — Field wires a label, helper text, error and counter to the control inside it; Fieldset groups fields under a legend.
 - `virtari-native-file-upload/SKILL.md` — File picking with limits, validation messages and a list with thumbnails, progress, retry and remove.
 - `virtari-native-flag/SKILL.md` — Country and region flags at one size and shape. They use the device's own flag emoji, so more than 250 flags add almost nothing to the app.

@@ -20,6 +20,7 @@ import { faceOf } from './face'
 
 // One chunk: whoever loads the lenses has the layers too.
 export { createGlassLayer } from './layer'
+export { onGlassEngineLost, reviveGlassEngine } from './engine'
 
 export type FollowLensKind = 'track' | 'bar' | 'switch' | 'slider'
 export type FollowLens = {

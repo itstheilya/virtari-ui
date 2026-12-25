@@ -20,6 +20,7 @@ export type SiteSettings = {
   radius: RadiusMode; onRadiusChange: (v: RadiusMode) => void;
   direction: Direction; onDirectionChange: (v: Direction) => void;
   locale: Locale; onLocaleChange: (v: Locale) => void;
+  animations: boolean; onAnimationsChange: (v: boolean) => void;
   microInteractions: boolean; onMicroInteractionsChange: (v: boolean) => void;
 };
 
@@ -60,7 +61,7 @@ export function SiteHeader(p: HeaderProps) {
       <CommandInput placeholder={say("Search components and guides", "جست‌وجوی کامپوننت‌ها و راهنماها")} />
       <CommandList><CommandEmpty>{say("No pages found.", "صفحه‌ای پیدا نشد.")}</CommandEmpty>{NAV_ITEMS.map(group => <CommandGroup key={group.groupKey} heading={t(group.groupKey)}>{group.items.map(path => <CommandItem key={path} leftSection={getPageIcon(path)} value={`${pageLabel(path)} ${path}`} onSelect={() => { p.onNavigate(path); setSearchOpen(false); }}>{pageLabel(path)}</CommandItem>)}</CommandGroup>)}</CommandList>
     </CommandDialog>
-    <SettingsDrawer surfaceStyle={p.surfaceStyle} onSurfaceStyleChange={p.onSurfaceStyleChange} open={settingsOpen} onOpenChange={setSettingsOpen} dark={p.dark} onDarkChange={p.onToggleDark} radius={p.radius} onRadiusChange={p.onRadiusChange} direction={p.direction} onDirectionChange={p.onDirectionChange} locale={p.locale} onLocaleChange={p.onLocaleChange} microInteractions={p.microInteractions} onMicroInteractionsChange={p.onMicroInteractionsChange}
+    <SettingsDrawer surfaceStyle={p.surfaceStyle} onSurfaceStyleChange={p.onSurfaceStyleChange} open={settingsOpen} onOpenChange={setSettingsOpen} dark={p.dark} onDarkChange={p.onToggleDark} radius={p.radius} onRadiusChange={p.onRadiusChange} direction={p.direction} onDirectionChange={p.onDirectionChange} locale={p.locale} onLocaleChange={p.onLocaleChange} animations={p.animations} onAnimationsChange={p.onAnimationsChange} microInteractions={p.microInteractions} onMicroInteractionsChange={p.onMicroInteractionsChange}
       /* The drawer has no trigger of its own, so closing it would leave focus on the page body. */
       onCloseAutoFocus={event => { event.preventDefault(); settingsButton.current?.focus({ preventScroll: true }); }}/>
   </>;

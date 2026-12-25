@@ -61,6 +61,8 @@ export interface Frame {
   strength: number;
   /** Place from 0 to 1, then how strong it is. */
   pointer: readonly [number, number, number];
+  /** The uniforms of the shader's inputs, from `inputUniforms`. */
+  inputs?: Record<string, number | number[]>;
   params: readonly [number, number, number, number];
 }
 ```
@@ -107,11 +109,17 @@ export interface ShaderProps<P extends string = string> extends HTMLAttributes<H
   seed?: number;
   /** Fine film grain, 0 to 1. Each shader has its own default. */
   grain?: number;
-  /** The numbers of this shader. Pass a function to change them on every frame without a render. */
+  /**
+   * The numbers of this shader. Pass a function to drive them without a render, as from the spring of a control.
+   * It is called on every frame while on screen, and the image follows it also under reduced motion.
+   */
   params?: ShaderParams<P> | (() => ShaderParams<P>);
   /** Melts an edge into the surface behind. */
   fade?: "none" | "top" | "bottom" | "start" | "end" | "edges";
-  /** Follow the pointer, in shaders that support it. */
+  /**
+   * React to the finger, the pointer and scrolling, in shaders that list them in `input`.
+   * On by default for those. Reduced motion turns it off.
+   */
   interactive?: boolean;
   /** Lie behind the other children of a positioned parent, such as a Card, instead of wrapping content. */
   fill?: boolean;
@@ -126,7 +134,7 @@ Source: `packages/react-shaders/src/Shader.tsx`
 ```tsx
 export function Shader<P extends string = string>({
   shader, palette = "brand", strength = "soft", motion = "auto", speed = 1, scale = 1, angle = 0, seed = 0, grain, params, fade = "none",
-  interactive = false, fill = false, time, className, children, style, ref, ...rest
+  interactive = true, fill = false, time, className, children, style, ref, ...rest
 }: ShaderProps<P>);
 ```
 

@@ -2,7 +2,8 @@ import { Badge } from "@virtari-packages/react-badge";
 import { Button } from "@virtari-packages/react-button";
 import { Progress } from "@virtari-packages/react-progress";
 import { Switch } from "@virtari-packages/react-switch";
-import { seedFor, STEPS, useBrand } from "./brand";
+import { seedFor, STEPS } from "./brand";
+import { hueTurn, useChosenHue } from "./hue";
 import { HueDial } from "./HueDial";
 import { useSite } from "./useSite";
 
@@ -10,9 +11,9 @@ const BRANDS = ([["Violet", "بنفش", 292], ["Blue", "آبی", 255], ["Teal", 
 const steps = Array.from({ length: STEPS }, (_, index) => index + 1);
 
 /** One turn retints the page: the gray scale shares its hue with the brand color, and so does the light in the room. */
-export function BrandHue({ hue, setHue }: { hue: number; setHue: (hue: number) => void }) {
+export function BrandHue() {
   const { say, pick, number } = useSite();
-  const brand = useBrand();
+  const hue = useChosenHue();
   return (
     <section className="site-wrap sec hue" aria-labelledby="hue-title">
       <div className="panel hue-panel">
@@ -20,14 +21,14 @@ export function BrandHue({ hue, setHue }: { hue: number; setHue: (hue: number) =
           <h2 id="hue-title">{say("Turn the color. The room follows.", "رنگ را بچرخانید. همه‌چیز دنبالش می‌آید.")}</h2>
           <p>{say("The grays share their hue with your brand color, so one turn retints this whole page and the light behind it. Lightness never moves, so contrast holds in light and dark.", "خاکستری‌ها فام خود را از رنگ برند می‌گیرند، پس یک چرخش کل این صفحه و نور پشتش را رنگ می‌کند. روشنایی ثابت می‌ماند و کنتراست در روشن و تیره حفظ می‌شود.")}</p>
         </div>
-        <HueDial hue={hue} setHue={setHue} label={say("Brand hue", "فام برند")} value={`${number(hue)}°`} />
+        <HueDial label={say("Brand hue", "فام برند")} format={shown => `${number(shown)}°`} />
         <div className="hue-side">
           <div className="hue-brands">{BRANDS.map(preset => (
-            <Button key={preset.hue} size="sm" variant="outline" color="contrast" aria-pressed={hue === preset.hue} onClick={() => setHue(preset.hue)} leftSection={<i style={{ background: preset.seed }} />}>{pick(preset.name)}</Button>
+            <Button key={preset.hue} size="sm" variant="outline" color="contrast" aria-pressed={hue === preset.hue} onClick={() => hueTurn.to(preset.hue)} leftSection={<i style={{ background: preset.seed }} />}>{pick(preset.name)}</Button>
           ))}</div>
           <div className="hue-themes">
             {(["light", "dark"] as const).map(theme => (
-              <div key={theme} className="hue-theme" data-theme={theme} data-surface-style="tonal" style={brand[theme]}>
+              <div key={theme} className="hue-theme" data-theme={theme} data-surface-style="tonal">
                 {(["neutral", "primary"] as const).map(scale => (
                   <div key={scale} className="hue-ramp" role="img" aria-label={scale === "neutral" ? say(`Gray scale, ${theme}`, `مقیاس خاکستری، ${theme === "light" ? "روشن" : "تیره"}`) : say(`Brand scale, ${theme}`, `مقیاس برند، ${theme === "light" ? "روشن" : "تیره"}`)}>
                     {steps.map(step => <i key={step} style={{ background: `var(${"--vds-color-" + scale}-${step})` }} />)}

@@ -295,6 +295,10 @@
     "title": "Empty State",
     "description": "Zero-data messaging pattern — icon, title, description, and actions slots. Two orientations, three sizes, fully composable."
   },
+  "error-page": {
+    "title": "Error page",
+    "description": "A full-height page for a crash, a missing page, no access, no connection and maintenance, with the error boundary that shows it."
+  },
   "fieldset": {
     "title": "Fieldset",
     "description": "Semantic form section grouping — native fieldset + legend with token-driven border, invalid and disabled cascade states."

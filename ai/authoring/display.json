@@ -114,7 +114,38 @@
         "EmptyState does not fetch data, detect emptiness, expose a built-in status role or wire recovery actions.",
         "Avoid placing essential labels or interactive controls inside the aria-hidden icon slot."
       ],
-      "related": ["react-button", "react-icons", "react-text"]
+      "related": ["react-button", "react-icons", "react-text", "react-error-page"]
+    },
+    {
+      "id": "react-error-page",
+      "category": "feedback",
+      "description": "Show a full-height, centered page for a crash, a missing page, no access, no connection or maintenance, and catch render errors with the error boundary that shows it.",
+      "guidance": [
+        "Use ErrorPage when an error or a missing thing takes the place of a whole page or a whole region. A failed part of a page that still works is an Alert, and a list with nothing in it is an EmptyState.",
+        "fill=\"screen\" (the default) renders main and is at least as tall as the window. Below a header that stays, set --error-page-offset once on the shell to the header's height, and the page takes exactly the rest.",
+        "fill=\"region\" renders a section that fills what its parent has left, at least 24rem, so the header and the sidebar stay. The parent must pass its height on: a flex column, a 1fr grid row or a definite height.",
+        "Order the parts as ErrorPageMedia, ErrorPageCode, ErrorPageTitle, ErrorPageDescription, ErrorPageActions. The message is in the exact middle. Add no padding, margin, Card, Center or Section around it.",
+        "ErrorPageArt draws the kinds crash, not-found, forbidden, offline and maintenance in the theme's colors, and mirrors in right-to-left. Its parts move into place once, and stand still with reduced motion. An Icon or an image also fits in ErrorPageMedia.",
+        "Say what happened, whether anything was lost, and what to do. Give one solid Button size=\"lg\" and at most one ghost one. Below 30rem of its own width they stand one above the other.",
+        "Put ErrorPageDetails with a static CodeBlock in footer. It uses the browser's details element, stays closed at the bottom and does not move the message while there is room.",
+        "Use two boundaries: ErrorBoundary around the application with a screen, and one around the routed content with a region and resetKeys={[route]}, which clears the error when the person goes elsewhere. fallback is a node or a function of { error, reset }, and onError is the place to report.",
+        "Set focusOnMount when the page replaces something a person was using. Focus moves to the title, so it is read out. Leave it off when the browser itself loaded a 404 page."
+      ],
+      "pitfalls": [
+        "ErrorBoundary catches errors thrown while rendering. Errors in event handlers, timers and promises, and errors during server rendering, do not reach it: catch them and set state.",
+        "ErrorPageTitle is an h1. Set level={2} in a region of a page that has its own title.",
+        "There must be one main per document. When fill=\"screen\" is rendered inside an existing main, pass as=\"section\".",
+        "The picture is hidden from assistive technology, so the title has to say what happened.",
+        "ErrorPage does not set the document title or the HTTP status. A server must still answer 404 or 503.",
+        "Never show a stack trace, an address or a token of the person in the visible message. In production leave technical details out, or show only a reference number."
+      ],
+      "related": [
+        "react-button",
+        "react-empty-state",
+        "react-alert",
+        "react-code",
+        "react-layout"
+      ]
     },
     {
       "id": "react-flag",
@@ -308,24 +339,26 @@
     {
       "id": "react-shaders",
       "category": "display",
-      "description": "Draw themed backgrounds and textures on the graphics chip for chosen places: a hero, a card header, an empty state, one marked card. One Shader component, twelve shaders, nine palettes, one shared WebGL context.",
+      "description": "Draw themed backgrounds and textures on the graphics chip for chosen places: a hero, a card header, an empty state, one marked card, and shaders that answer touch, drag, scroll or a control. One Shader component, 35 shaders, nine palettes, one shared WebGL context.",
       "guidance": [
-        "Import Shader and each shader by name (mesh, smoke, silk, aurora, liquid, gel, film, fluted, dots, contour, halo, wake) and import @virtari-packages/react-shaders/styles once. In a source-owned project run virtari add shaders; it installs alone.",
+        "Import Shader and each shader by name (such as mesh, ripple or swipe) and import @virtari-packages/react-shaders/styles once. In a source-owned project, virtari add shaders installs the component with mesh only. Add each other shader you draw with virtari add shader-<name>, or a group with shaders-touch, shaders-scroll, shaders-controls or shaders-backgrounds, and import it from <target>/lib/shaders-core/shaders/<name>.",
         "Wrap content with <Shader shader={mesh}> to give it a background, or put <Shader fill … /> as the first child of a positioned parent such as Card to lie behind its content.",
-        "Pick by place: mesh is the default background, smoke the quietest one behind text, silk and aurora for heroes and bands, liquid, gel and film for a hero or one feature card, fluted, dots and contour as texture, halo around one highlighted card or prompt field, wake around a dragged divider. docs/shaders.md has the full table.",
+        "Pick by place: mesh is the default background, smoke the quietest one behind text, silk and aurora for heroes and bands, liquid, gel and film for a hero or one feature card, fluted, dots and contour as texture, halo around one highlighted card or prompt field, chrome, caustics, foam, pins and nebula for one special hero or card, filaments and dust as light texture. docs/shaders.md has the full tables.",
         "Use strength=\"quiet\" under text: --vds-color-text and --vds-color-text-muted stay above 4.5:1 in every shader and named palette. soft and vivid are for places with no text on them.",
         "Let at most one shader move in view. Give the others motion=\"still\" or motion=\"hover\". Reduced motion, a software renderer, a fixed time and speed 0 draw one frame.",
         "palette takes brand, spark (brand with the accent as a highlight), neutral, ink, pearl (these turn with the brand hue), dusk, tide, ember, moss, or one to four CSS colors from faint to strong, which may be var(--vds-…) tokens. The picture follows data-theme, data-brand and the reading direction.",
         "Set --shader-ground in CSS when the shader sits on a surface other than the page canvas, or the card when fill is used. fade melts one edge, or all four, into that surface.",
-        "Pass params for the shader's own numbers; pass a function to change them on every frame without a render, as wake needs."
+        "For touch and drag use ripple, trail, stir, relief, cloth or filings; for scrolling portal, strata, current or melt. They react by themselves, with springs, and stop drawing at rest. Set touch-action: pan-y on the touched box so that a sideways drag on a phone stays with the shader. interactive={false} turns the reaction off.",
+        "For the state of a control use wake (dragged divider), pull (pull to refresh), swipe (row action), level (slider, progress, quota), edge (end of a list, opening sheet), reveal (opening a page) or voice (listening). Pass params as a function that returns the numbers from the gesture or its spring. It is called on every frame without a render and also shows with motion=\"still\" and under reduced motion.",
+        "Pass params as an object for the shader's own numbers when nothing drives them."
       ],
       "pitfalls": [
-        "Never put a shader behind a table, a form, a chart or long text, on a control, or in every card of a grid. Each instance has its own canvas.",
+        "Never put a shader behind a table, a form, a chart or long text, or in every card of a grid. Each instance has its own canvas. On a control use only the shaders made to show its state, and keep the label, the keyboard and a button that does the same as the gesture.",
         "The picture is decorative: it is hidden from assistive technology and removed under prefers-contrast: more and forced colors. Nothing may depend on it, including the highlight of a card; mark that with border-color: var(--vds-color-border-primary-strong).",
         "Colors are read on mount, when palette changes and when data-theme, data-brand or data-surface-style changes on an ancestor. After a class-based theme switch or a later change of --shader-ground, give the shader a new key.",
         "Without WebGL, before the first frame and when a shader does not compile, a plain gradient in the palette's colors is shown. It is set by script, so server-rendered markup shows the plain surface until hydration.",
         "In a Card put the fill shader first. Placed last it takes the bottom padding of the footer away.",
-        "interactive only has an effect in shaders that read the pointer; today that is dots. motion=\"hover\" never moves on touch.",
+        "interactive only has an effect in shaders that list an input. trail is empty until it is touched, so it is not a background. motion=\"hover\" never moves on touch.",
         "Do not edit shader sources in an application. A new shader is one file in shaders-core, following docs/shaders.md."
       ],
       "related": [

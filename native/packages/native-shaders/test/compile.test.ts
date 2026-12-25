@@ -1,6 +1,6 @@
 /** @jest-environment react-native-skia/jestEnv.js */
 import * as pack from "@virtari-packages/native-shaders-core";
-import { SHADER_PALETTES, createPalette, paramsOf, toSksl, type ShaderDefinition } from "@virtari-packages/native-shaders-core";
+import { SHADER_PALETTES, createInput, createPalette, inputUniforms, moveInput, paramsOf, pressInput, scrollInput, stepInput, toSksl, type ShaderDefinition, type ShaderInputState } from "@virtari-packages/native-shaders-core";
 
 /* The real Skia compiler, as WebAssembly. A shader added to shaders-core is picked up from its export. */
 interface Kit {
@@ -24,15 +24,25 @@ function build(shader: ShaderDefinition): Effect {
   return effect;
 }
 
+/** A finger that pressed, moved and is still down, on a box that scrolls. */
+function touched(): ShaderInputState {
+  const input = createInput();
+  pressInput(input, 0.3, 0.4);
+  for (let index = 0; index < 12; index++) { moveInput(input, 0.3 + index * 0.03, 0.4); scrollInput(input, 0.5 + index * 0.01, 12); stepInput(input, 1 / 60); }
+  return input;
+}
+
 /** Draws one frame on the processor and returns its pixels. */
-function draw(shader: ShaderDefinition, time: number, dark = false, size = 24): Uint8Array {
+function draw(shader: ShaderDefinition, time: number, dark = false, input = createInput(), size = 24): Uint8Array {
   const effect = build(shader);
   const palette = createPalette("brand", { ground: dark ? [0.2, 0, 0] : [0.98, 0, 0], brandHue: 265, accentHue: 130, dark });
   const values: Record<string, number[]> = {
     u_size: [size, size], u_time: [time], u_scale: [1], u_angle: [0], u_seed: [0], u_mirror: [0], u_dark: [dark ? 1 : 0], u_strength: [1], u_density: [1],
-    u_pointer: [0.5, 0.5, 0], u_param: paramsOf(shader), u_ground: [...palette.ground],
+    u_pointer: input.place, u_param: paramsOf(shader), u_ground: [...palette.ground],
     u_c1: [...palette.colors[0]], u_c2: [...palette.colors[1]], u_c3: [...palette.colors[2]], u_c4: [...palette.colors[3]],
   };
+  // Only what the shader lists in `input` is declared, and Skia needs every declared uniform.
+  for (const [name, value] of Object.entries(inputUniforms(input, shader.input))) values[name] = [value].flat();
   const uniforms: number[] = [];
   for (let index = 0; index < effect.getUniformCount(); index++) {
     const name = effect.getUniformName(index), { columns, rows } = effect.getUniform(index), value = values[name];
@@ -70,7 +80,23 @@ describe.each(shaders.map((shader) => [shader.name, shader] as const))("%s", (_n
     expect(pixels.some((value) => Number.isNaN(value))).toBe(false);
     const alphas = pixels.filter((_, index) => index % 4 === 3);
     if (shader.kind === "field") expect(alphas.every((alpha) => alpha === 255)).toBe(true);
+    // A layer that only shows a touch is empty at rest. The next test draws it under a finger.
+    else if (shader.input?.includes("trail")) expect(alphas.every((alpha) => alpha === 0)).toBe(true);
     else expect(alphas.some((alpha) => alpha > 0)).toBe(true);
+  });
+
+  if (shader.input?.length) test(`reacts to ${shader.input.join(", ")}: declares those uniforms and no others, and draws under a finger`, () => {
+    const effect = build(shader), declared = new Set(Array.from({ length: effect.getUniformCount() }, (_, index) => effect.getUniformName(index)));
+    const all = Object.keys(inputUniforms(createInput(), ["pointer", "trail", "taps", "scroll"])), wanted = Object.keys(inputUniforms(createInput(), shader.input));
+    expect(all.filter((name) => declared.has(name)).sort()).toEqual(wanted.sort());
+    const rest = draw(shader, shader.still), live = draw(shader, shader.still, false, touched());
+    const alphas = live.filter((_, index) => index % 4 === 3);
+    if (shader.kind === "field") expect(alphas.every((alpha) => alpha === 255)).toBe(true);
+    expect(live.some((value, index) => value !== rest[index])).toBe(true);
+  });
+  else test("declares no input uniforms", () => {
+    const effect = build(shader), declared = Array.from({ length: effect.getUniformCount() }, (_, index) => effect.getUniformName(index));
+    expect(declared.filter((name) => /^u_(velocity|hold|trail|tap|scroll)/.test(name))).toEqual([]);
   });
 });
 
