@@ -633,7 +633,9 @@
      * 3 = muted component background. */
     --vds-color-neutral-solid:       var(--vds-color-neutral-10);
     --vds-color-neutral-solid-hover: var(--vds-color-neutral-11);
-    --vds-color-neutral-bg:          var(--vds-color-neutral-3);
+    /* Translucent, so a neutral tint shows on any layer: a solid step 3 is the
+       light tonal canvas and the dark tonal surface. */
+    --vds-color-neutral-bg:          var(--vds-color-neutral-a4);
     --vds-color-neutral-text:        var(--vds-color-neutral-11);
 
     /* ─── `*-emphasis` family (GitHub Primer naming) ───
