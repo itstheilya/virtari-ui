@@ -65,6 +65,13 @@ export function useScrolling(scrollRef: RefObject<ScrollViewRef | null> | undefi
     if (target !== null) scroller.view.scrollTo({ y: Math.min(target, scroller.max + inset), animated: true });
   });
 
+  /** Brings a point of a view to the top of the scroll view: `y` is counted from the top of `node`. */
+  const jump = useEvent(async (node: unknown, y: number) => {
+    const [scroller, box] = await Promise.all([read(), measure(node as never)]);
+    if (!scroller || !box) return;
+    scroller.view.scrollTo({ y: Math.max(0, Math.min(scroller.max, scroller.offset + box.y + y - scroller.frame.y - EDITOR.caretMargin)), animated: true });
+  });
+
   const from = useSharedValue(-1), to = useSharedValue(-1), y = useSharedValue(0), scrolled = useSharedValue(0), top = useSharedValue(-1), bottom = useSharedValue(-1);
   const rows = useSharedValue<Array<{ y: number; h: number }>>([]);
   const drag = useRef<DragState>({ from, to, y, scrolled, top, bottom, rows }).current;
@@ -97,5 +104,5 @@ export function useScrolling(scrollRef: RefObject<ScrollViewRef | null> | undefi
     });
   });
 
-  return { drag, reveal, dragStart, dragScroll, stopDragScroll: stop };
+  return { drag, reveal, jump, dragStart, dragScroll, stopDragScroll: stop };
 }

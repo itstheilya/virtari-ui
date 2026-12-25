@@ -8,7 +8,7 @@ import { Pressable } from "@virtari-packages/native-primitives";
 import { springTo, withAlpha } from "@virtari-packages/native-utils";
 import { BlockInput } from "./BlockInput";
 import { markedText } from "./BlockText";
-import { EDITOR, blockSpace, blockText, calloutColors, textAlignOf } from "./Editor.tokens";
+import { EDITOR, FRAME, blockSpace, blockText, calloutColors, textAlignOf } from "./Editor.tokens";
 import { Grip, PickMark } from "./Grip";
 import { ImageBlock } from "./ImageBlock";
 import { Marker } from "./Marker";
@@ -24,9 +24,14 @@ const CodeBody = lazy(() => Promise.resolve().then(() => require("./CodeBody") a
 // eslint-disable-next-line @typescript-eslint/no-require-imports
 const TableBlock = lazy(() => Promise.resolve().then(() => require("./TableBlock") as typeof import("./TableBlock")));
 
+// eslint-disable-next-line @typescript-eslint/no-require-imports
+const ExtraBlock = lazy(() => Promise.resolve().then(() => require("./ExtraBlock") as typeof import("./ExtraBlock")));
+/** Built-in blocks an app may draw itself through `renderBlock`, by their own name. */
+const EXTRA = ["video", "file", "math", "toc", "tabs", "steps", "carousel"];
+
 /** One block: grip, marker and its input, or the read-only text. */
 export const EditorBlockRow = memo(function EditorBlockRow(props: EditorBlockRowProps) {
-  const { block, index, last, ordinal, previous, forced, resync, found, selecting, selected, shared } = props;
+  const { block, index, last, ordinal, previous, forced, resync, found, selecting, selected, shared, frame } = props;
   const { editable, draggable, labels, drag, on } = shared;
   const theme = useTheme();
   const reduced = useReducedMotion();
@@ -69,9 +74,15 @@ export const EditorBlockRow = memo(function EditorBlockRow(props: EditorBlockRow
         <TableBlock block={block} shared={shared} forced={forced} resync={resync} found={found} />
       </Suspense>
     );
-  } else if (block.type === "embed" || isUnknownBlock(block)) {
-    const renderer = block.type === "embed" ? shared.renderBlock?.[block.kind ?? ""] : undefined;
-    body = (
+  } else if (block.type === "embed" || isUnknownBlock(block) || EXTRA.includes(block.type)) {
+    const renderer = block.type === "embed" ? shared.renderBlock?.[block.kind ?? ""] : isUnknownBlock(block) ? undefined : shared.renderBlock?.[block.type];
+    // What the editor draws itself: the new blocks, and a web page that came as an embed with an address and no renderer.
+    const own = !renderer && (EXTRA.includes(block.type) || (block.type === "embed" && Boolean(block.src)));
+    body = own ? (
+      <Suspense fallback={<View style={{ flex: 1, minHeight: theme.size.md, borderRadius: theme.radius.md, backgroundColor: theme.color.bgSubtle }} />}>
+        <ExtraBlock block={block} shared={shared} forced={forced} resync={resync} found={found} />
+      </Suspense>
+    ) : (
       <View style={{ flex: 1 }}>
         {renderer
           ? renderer.render({ block, editable, update: (fields) => on.patch(block.id, fields), remove: () => on.remove(block.id) })
@@ -79,7 +90,7 @@ export const EditorBlockRow = memo(function EditorBlockRow(props: EditorBlockRow
       </View>
     );
   } else {
-    const options = { onLinkPress: on.link, onCommentPress: on.comment, comments: shared.comments, decorations: found?.get(block.id) };
+    const options = { onLinkPress: on.link, onCommentPress: on.comment, comments: shared.comments, decorations: found?.get(block.id), size: style.fontSize };
     const text = (
       <>
         <Marker block={block} ordinal={ordinal} lineHeight={lineHeight} shared={shared} />
@@ -94,12 +105,31 @@ export const EditorBlockRow = memo(function EditorBlockRow(props: EditorBlockRow
     } else body = text;
   }
 
+  // A row of an accordion: the frame runs on from row to row, with a line above each title.
+  const framed = frame !== undefined;
+  const base = framed ? Math.floor(frame / FRAME.base) : 0;
+  if (framed) {
+    const head = Boolean(frame & FRAME.head), first = Boolean(frame & FRAME.first), end = Boolean(frame & FRAME.last);
+    const edge = theme.color.border, corner = theme.radius.md;
+    body = (
+      <View
+        style={{
+          flex: 1, flexDirection: "row", alignItems: "flex-start", paddingHorizontal: theme.space[3], paddingTop: head ? theme.space[2.5] : 0, paddingBottom: theme.space[2.5],
+          paddingStart: theme.space[3] + ((block.indent ?? 0) - base) * EDITOR.indent, borderStartWidth: 1, borderEndWidth: 1, borderTopWidth: head ? 1 : 0, borderBottomWidth: end ? 1 : 0, borderColor: edge,
+          borderTopStartRadius: first ? corner : 0, borderTopEndRadius: first ? corner : 0, borderBottomStartRadius: end ? corner : 0, borderBottomEndRadius: end ? corner : 0,
+        }}
+      >
+        {body}
+      </View>
+    );
+  }
+
   const name = labels.blocks[block.type] ?? labels.blocks.embed;
   const side = boxed ? theme.size["2xs"] : lineHeight;
   return (
     <Animated.View
       onLayout={(event) => on.layout(block.id, event.nativeEvent.layout.y, event.nativeEvent.layout.height)}
-      style={[{ flexDirection: "row", alignItems: "flex-start", marginTop: blockSpace(theme, block, previous), paddingStart: (block.indent ?? 0) * EDITOR.indent }, placed]}
+      style={[{ flexDirection: "row", alignItems: "flex-start", marginTop: framed && !(frame & FRAME.first) ? 0 : blockSpace(theme, block, previous), paddingStart: (framed ? base : block.indent ?? 0) * EDITOR.indent }, placed]}
     >
       <Animated.View pointerEvents="none" style={[COVER(theme.space[1]), { borderRadius: theme.radius.md, backgroundColor: theme.color.surfaceRaised, boxShadow: theme.shadow.lg, borderWidth: 1, borderColor: withAlpha(theme.color.text, 0.08) }, backdrop]} />
       {selected ? <View pointerEvents="none" style={[COVER(theme.space[1]), { borderRadius: theme.radius.md, backgroundColor: theme.color.primaryBg }]} /> : null}

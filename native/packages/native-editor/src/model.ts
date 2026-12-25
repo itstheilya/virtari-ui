@@ -1,11 +1,13 @@
 /* Blocks and every change to them, as plain functions. Nothing here knows about React. */
 import { joinText, sliceText, withMarks } from "./marks";
-import { MAX_INDENT, type EditorBlock, type EditorBlockType, type EditorTable, type EditorTableAction, type EditorTableCell, type EditorText, type EditorValue } from "./types";
+import { MAX_INDENT, type EditorBlock, type EditorBlockType, type EditorItem, type EditorTable, type EditorTableAction, type EditorTableCell, type EditorText, type EditorValue } from "./types";
 
 export * from "./types";
 export * from "./marks";
 
-const NO_TEXT: readonly EditorBlockType[] = ["divider", "image", "table", "embed"];
+const NO_TEXT: readonly EditorBlockType[] = ["divider", "image", "table", "embed", "video", "file", "math", "toc", "tabs", "steps", "carousel"];
+/** Blocks made of items: panels, steps or slides. */
+export const isItemBlock = (block: Pick<EditorBlock, "type">) => block.type === "tabs" || block.type === "steps" || block.type === "carousel";
 export const TEXT_BLOCKS: readonly EditorBlockType[] = ["paragraph", "h1", "h2", "h3", "h4", "h5", "h6", "bullet", "number", "check", "quote", "callout", "toggle", "code"];
 /** True for a block that is one text input. A type from a later release is not: its text is not ours to edit. */
 export const isTextBlock = (block: Pick<EditorBlock, "type">) => TEXT_BLOCKS.includes(block.type);
@@ -78,7 +80,7 @@ export function mergeBlocks(previous: EditorBlock, block: EditorBlock): EditorBl
 
 /** Changes what a block is and drops what the new type cannot hold. */
 export function setBlockType(block: EditorBlock, type: EditorBlockType): EditorBlock {
-  const next: EditorBlock = { id: block.id, type, text: NO_TEXT.includes(type) ? "" : block.text };
+  const next: EditorBlock = { id: block.id, type, text: NO_TEXT.includes(type) && type !== "math" ? "" : block.text };
   const marked = type !== "code" && !NO_TEXT.includes(type);
   if (block.marks && marked) next.marks = block.marks;
   if (block.align && marked) next.align = block.align;
@@ -87,6 +89,7 @@ export function setBlockType(block: EditorBlock, type: EditorBlockType): EditorB
   if (type === "code" && block.language) next.language = block.language;
   if (type === "callout") next.tone = block.tone ?? "info";
   if (type === "table") next.table = block.table ?? createTable(3, 3);
+  if (type === "tabs" || type === "steps" || type === "carousel") next.items = block.items ?? [createItem(), createItem()];
   return next;
 }
 
@@ -144,10 +147,12 @@ export function ordinalsOf(blocks: EditorBlock[]): number[] {
     const level = indentOf(block);
     counts.length = Math.min(counts.length, level + 1);
     if (block.type !== "number") { counts.length = Math.min(counts.length, level); return 0; }
-    counts[level] = (counts[level] ?? 0) + 1;
+    // Only the item that opens a list says where it starts.
+    counts[level] = counts[level] === undefined ? startOf(block) : counts[level]! + 1;
     return counts[level]!;
   });
 }
+const startOf = (block: EditorBlock) => (typeof block.startAt === "number" && Number.isFinite(block.startAt) ? Math.max(0, Math.floor(block.startAt)) : 1);
 export const ordinalOf = (blocks: EditorBlock[], index: number): number => ordinalsOf(blocks)[index] ?? 0;
 
 const roman = (n: number) => {
@@ -203,7 +208,9 @@ export function moveBlocks(value: EditorValue, ids: Iterable<string>, by: 1 | -1
 
 const freshTable = (table: EditorTable): EditorTable => ({ ...table, rows: table.rows.map((row) => row.map((cell) => ({ ...cell, id: createBlockId() }))) });
 /** A copy with new ids, safe to put in the same document. */
-export const cloneBlock = (block: EditorBlock): EditorBlock => ({ ...block, id: createBlockId(), ...(block.table ? { table: freshTable(block.table) } : null) });
+export const cloneBlock = (block: EditorBlock): EditorBlock => ({
+  ...block, id: createBlockId(), ...(block.table ? { table: freshTable(block.table) } : null), ...(block.items ? { items: block.items.map((item) => ({ ...item, id: createBlockId() })) } : null),
+});
 
 /** Copies the chosen blocks, each run placed after its last block. */
 export function duplicateBlocks(value: EditorValue, ids: Iterable<string>): EditorValue {
@@ -227,6 +234,9 @@ export function removeBlocks(value: EditorValue, ids: Iterable<string>): EditorV
 /* ── Units: a block's text, or one cell of a table ───────────────────── */
 
 export const cellKey = (block: string, cell: string) => `${block}/${cell}`;
+/** The key of the title or the body of an item of `tabs`, `steps` or a `carousel`. */
+export const itemKey = (block: string, item: string, part: "title" | "body") => `${block}/${item}:${part}`;
+export const createItem = (fields: Partial<EditorItem> = {}): EditorItem => ({ id: createBlockId(), title: { text: "" }, body: { text: "" }, ...fields });
 
 export interface EditorUnit {
   key: string;
@@ -234,8 +244,11 @@ export interface EditorUnit {
   index: number;
   /** Set when the unit is a table cell. */
   cell?: { row: number; column: number };
+  /** Set when the unit is the title or the body of an item. */
+  item?: { index: number; part: "title" | "body" };
   text: EditorText;
 }
+const NO_WORDS: EditorText = { text: "" };
 
 /** Finds what a key names: a block by its id, or a cell by `block/cell`. */
 export function getUnit(value: EditorValue, key: string | null | undefined): EditorUnit | null {
@@ -246,7 +259,13 @@ export function getUnit(value: EditorValue, key: string | null | undefined): Edi
   if (cut < 0) return null;
   const owner = key.slice(0, cut), id = key.slice(cut + 1);
   index = value.blocks.findIndex((block) => block.id === owner);
-  const rows = value.blocks[index]?.table?.rows;
+  const owned = value.blocks[index];
+  if (owned?.items) {
+    const part = id.endsWith(":title") ? "title" : id.endsWith(":body") ? "body" : null;
+    const at = part ? owned.items.findIndex((item) => `${item.id}:${part}` === id) : -1;
+    return part && at >= 0 ? { key, block: owned, index, item: { index: at, part }, text: owned.items[at]![part] ?? NO_WORDS } : null;
+  }
+  const rows = owned?.table?.rows;
   if (!rows) return null;
   for (let row = 0; row < rows.length; row++) {
     const column = rows[row]!.findIndex((cell) => cell.id === id);
@@ -257,12 +276,19 @@ export function getUnit(value: EditorValue, key: string | null | undefined): Edi
 
 /** The block with the unit's text replaced. */
 export function withUnitText(unit: EditorUnit, next: EditorText): EditorBlock {
+  if (unit.item) {
+    const { index, part } = unit.item;
+    const words: EditorText = next.marks?.length ? { text: next.text, marks: next.marks } : { text: next.text };
+    return { ...unit.block, items: unit.block.items!.map((item, i) => (i === index ? { ...item, [part]: words } : item)) };
+  }
   if (!unit.cell) {
     const { marks: _marks, ...rest } = unit.block;
     return { ...rest, text: next.text, ...(next.marks?.length ? { marks: next.marks } : null) };
   }
   const { row, column } = unit.cell, table = unit.block.table!;
-  const cell: EditorTableCell = { id: table.rows[row]![column]!.id, text: next.text, ...(next.marks?.length ? { marks: next.marks } : null) };
+  // Spans, color and the rest of the cell stay: only its words change.
+  const { marks: _old, ...kept } = table.rows[row]![column]!;
+  const cell: EditorTableCell = { ...kept, text: next.text, ...(next.marks?.length ? { marks: next.marks } : null) };
   return { ...unit.block, table: { ...table, rows: table.rows.map((cells, r) => (r === row ? cells.map((old, c) => (c === column ? cell : old)) : cells)) } };
 }
 
@@ -285,34 +311,144 @@ const moved = <T,>(list: T[], from: number, to: number): T[] => {
   return next;
 };
 
-/** One change to a table, made from the cell at `row`, `column`. A table keeps at least one row and one column. */
-export function editTable(table: EditorTable, action: EditorTableAction, row: number, column: number): EditorTable {
+/** Where a cell is drawn from: itself, or the merged cell that covers it. */
+export interface EditorCellPlace { row: number; column: number; rowSpan: number; colSpan: number }
+
+/**
+ * For every cell, the merged cell it belongs to, with spans cut to what the table holds. A cell that is its own place is drawn;
+ * the others are covered. Where two merges claim the same cell the first one keeps it.
+ */
+export function tableLayout(table: EditorTable): EditorCellPlace[][] {
   const { rows } = table, width = rows[0]?.length ?? 0;
-  const set = (next: EditorTableCell[][]): EditorTable => (next === rows ? table : { ...table, rows: next });
+  const places: EditorCellPlace[][] = rows.map(() => new Array<EditorCellPlace>(width));
+  for (let r = 0; r < rows.length; r++) {
+    for (let c = 0; c < width; c++) {
+      if (places[r]![c]) continue;
+      const own = rows[r]![c];
+      let colSpan = Math.max(1, Math.min(width - c, Math.floor(own?.colSpan ?? 1) || 1));
+      const rowSpan = Math.max(1, Math.min(rows.length - r, Math.floor(own?.rowSpan ?? 1) || 1));
+      for (let x = c + 1; x < c + colSpan; x++) if (places[r]![x]) { colSpan = x - c; break; }
+      const place = { row: r, column: c, rowSpan, colSpan };
+      for (let y = r; y < r + rowSpan; y++) for (let x = c; x < c + colSpan; x++) places[y]![x] ??= place;
+    }
+  }
+  return places;
+}
+const isAnchor = (places: EditorCellPlace[][], row: number, column: number) => places[row]?.[column]?.row === row && places[row]?.[column]?.column === column;
+
+/** The cell with its spans set, and the fields dropped when a span is 1. */
+const spanned = (cell: EditorTableCell, rowSpan: number, colSpan: number): EditorTableCell => {
+  const { rowSpan: _r, colSpan: _c, ...rest } = cell;
+  return { ...rest, ...(rowSpan > 1 ? { rowSpan } : null), ...(colSpan > 1 ? { colSpan } : null) };
+};
+const joined = (a: EditorTableCell, b: EditorTableCell): EditorTableCell => {
+  if (!b.text) return a;
+  const { marks: _marks, text: _text, ...rest } = a;
+  return { ...rest, ...joinText(a.text ? joinText(a, { text: " " }) : a, b) };
+};
+
+/** True when the action would cut a merged cell in two, so it is not done: rows and columns move only when no merge crosses them. */
+export function tableActionBlocked(table: EditorTable, action: EditorTableAction, row: number, column: number): boolean {
+  const places = tableLayout(table), height = table.rows.length, width = table.rows[0]?.length ?? 0;
+  const tall = (r: number) => places[r]?.some((place) => place.rowSpan > 1) ?? false;
+  const wide = (c: number) => places.some((cells) => (cells[c]?.colSpan ?? 1) > 1);
+  const at = places[row]?.[column];
   switch (action) {
-    case "rowAbove": case "rowBelow": {
-      const at = action === "rowAbove" ? row : row + 1;
-      return set([...rows.slice(0, at), Array.from({ length: width }, () => cell()), ...rows.slice(at)]);
-    }
-    case "columnBefore": case "columnAfter": {
-      const at = action === "columnBefore" ? column : column + 1;
-      return set(rows.map((cells) => [...cells.slice(0, at), cell(), ...cells.slice(at)]));
-    }
-    case "removeRow": return rows.length > 1 ? set(rows.filter((_, r) => r !== row)) : table;
-    case "removeColumn": return width > 1 ? set(rows.map((cells) => cells.filter((_, c) => c !== column))) : table;
-    case "rowUp": return set(moved(rows, row, row - 1));
-    case "rowDown": return set(moved(rows, row, row + 1));
-    case "columnBack": return column > 0 ? set(rows.map((cells) => moved(cells, column, column - 1))) : table;
-    case "columnForward": return column < width - 1 ? set(rows.map((cells) => moved(cells, column, column + 1))) : table;
-    case "header": return { ...table, header: !table.header };
+    case "rowUp": return row < 1 || tall(row) || tall(row - 1);
+    case "rowDown": return row >= height - 1 || tall(row) || tall(row + 1);
+    case "columnBack": return column < 1 || wide(column) || wide(column - 1);
+    case "columnForward": return column >= width - 1 || wide(column) || wide(column + 1);
+    case "removeRow": return height < 2;
+    case "removeColumn": return width < 2;
+    case "mergeRight": { const next = at && places[at.row]?.[at.column + at.colSpan]; return !at || !next || !isAnchor(places, at.row, at.column + at.colSpan) || next.rowSpan !== at.rowSpan; }
+    case "mergeDown": { const next = at && places[at.row + at.rowSpan]?.[at.column]; return !at || !next || !isAnchor(places, at.row + at.rowSpan, at.column) || next.colSpan !== at.colSpan; }
+    case "split": return !at || (at.rowSpan < 2 && at.colSpan < 2);
+    default: return false;
   }
 }
 
-/** The cell the Next key goes to, row by row. Null after the last one. */
+/**
+ * One change to a table, made from the cell at `row`, `column`. A table keeps at least one row and one column, and every row its
+ * length. A merged cell grows with a row or column put inside it, shrinks when one is taken out, and hands its words to the next
+ * cell when its own row or column goes.
+ */
+export function editTable(table: EditorTable, action: EditorTableAction, row: number, column: number): EditorTable {
+  const { rows } = table, width = rows[0]?.length ?? 0;
+  if (tableActionBlocked(table, action, row, column)) return table;
+  const places = tableLayout(table);
+  const set = (next: EditorTableCell[][], widths: number[] | undefined = table.widths): EditorTable => {
+    if (next === rows) return table;
+    const { widths: _widths, ...rest } = table;
+    return widths?.length ? { ...rest, rows: next, widths } : { ...rest, rows: next };
+  };
+  /** Rewrites the spans of the merged cells an insert or a removal at `at` touches. `axis` says which span. */
+  const respan = (grid: EditorTableCell[][], axis: "row" | "column", at: number, by: 1 | -1): EditorTableCell[][] => {
+    const changed = new Map<EditorTableCell, EditorTableCell>();
+    for (const cells of places) for (const place of cells) {
+      const from = axis === "row" ? place.row : place.column, span = axis === "row" ? place.rowSpan : place.colSpan;
+      const inside = at > from && at < from + span;
+      const own = rows[place.row]![place.column]!;
+      if (inside && !changed.has(own)) changed.set(own, axis === "row" ? spanned(own, place.rowSpan + by, place.colSpan) : spanned(own, place.rowSpan, place.colSpan + by));
+    }
+    return changed.size ? grid.map((cells) => cells.map((item) => changed.get(item) ?? item)) : grid;
+  };
+  switch (action) {
+    case "rowAbove": case "rowBelow": {
+      // Below a merged cell means below all of it.
+      const at = action === "rowAbove" ? row : (places[row]?.[column] ? places[row]![column]!.row + places[row]![column]!.rowSpan : row + 1);
+      const grown = respan(rows, "row", at, 1);
+      return set([...grown.slice(0, at), Array.from({ length: width }, () => cell()), ...grown.slice(at)]);
+    }
+    case "columnBefore": case "columnAfter": {
+      const at = action === "columnBefore" ? column : (places[row]?.[column] ? places[row]![column]!.column + places[row]![column]!.colSpan : column + 1);
+      const grown = respan(rows, "column", at, 1);
+      const widths = table.widths?.length ? [...table.widths.slice(0, at), table.widths[Math.min(at, table.widths.length - 1)]!, ...table.widths.slice(at)] : undefined;
+      return set(grown.map((cells) => [...cells.slice(0, at), cell(), ...cells.slice(at)]), widths);
+    }
+    case "removeRow": {
+      let next = respan(rows, "row", row, -1);
+      // A merged cell that starts in this row goes on in the row below.
+      next = next.map((cells, r) => (r !== row + 1 ? cells : cells.map((item, c) => {
+        const place = places[row]![c]!;
+        return place.row === row && place.column === c && place.rowSpan > 1 ? { ...spanned(rows[row]![c]!, place.rowSpan - 1, place.colSpan), id: item.id } : item;
+      })));
+      return set(next.filter((_, r) => r !== row));
+    }
+    case "removeColumn": {
+      let next = respan(rows, "column", column, -1);
+      next = next.map((cells, r) => cells.map((item, c) => {
+        const place = places[r]![column]!;
+        return c === column + 1 && place.row === r && place.column === column && place.colSpan > 1 ? { ...spanned(rows[r]![column]!, place.rowSpan, place.colSpan - 1), id: item.id } : item;
+      }));
+      return set(next.map((cells) => cells.filter((_, c) => c !== column)), table.widths?.filter((_, c) => c !== column));
+    }
+    case "rowUp": return set(moved(rows, row, row - 1));
+    case "rowDown": return set(moved(rows, row, row + 1));
+    case "columnBack": return set(rows.map((cells) => moved(cells, column, column - 1)), table.widths && moved(table.widths, column, column - 1));
+    case "columnForward": return set(rows.map((cells) => moved(cells, column, column + 1)), table.widths && moved(table.widths, column, column + 1));
+    case "header": return { ...table, header: !table.header };
+    case "mergeRight": case "mergeDown": {
+      const at = places[row]![column]!;
+      const other = action === "mergeRight" ? places[at.row]![at.column + at.colSpan]! : places[at.row + at.rowSpan]![at.column]!;
+      const taken = rows[other.row]![other.column]!;
+      const whole = spanned(joined(rows[at.row]![at.column]!, taken), action === "mergeDown" ? at.rowSpan + other.rowSpan : at.rowSpan, action === "mergeRight" ? at.colSpan + other.colSpan : at.colSpan);
+      return set(rows.map((cells, r) => cells.map((item, c) => (r === at.row && c === at.column ? whole : r === other.row && c === other.column ? { id: item.id, text: "" } : item))));
+    }
+    case "split": {
+      const at = places[row]![column]!;
+      return set(rows.map((cells, r) => cells.map((item, c) => (r === at.row && c === at.column ? spanned(item, 1, 1) : item))));
+    }
+  }
+}
+
+/** The cell the Next key goes to, row by row, passing over the cells a merged one covers. Null after the last one. */
 export function nextCell(table: EditorTable, row: number, column: number, by: 1 | -1 = 1): EditorTableCell | null {
-  const width = table.rows[0]?.length ?? 0;
-  const at = row * width + column + by;
-  return table.rows[Math.floor(at / width)]?.[at % width] ?? null;
+  const width = table.rows[0]?.length ?? 0, places = tableLayout(table);
+  for (let at = row * width + column + by; at >= 0 && at < table.rows.length * width; at += by) {
+    const r = Math.floor(at / width), c = at % width;
+    if (isAnchor(places, r, c)) return table.rows[r]![c] ?? null;
+  }
+  return null;
 }
 
 /* ── Reading ─────────────────────────────────────────────────────────── */
@@ -322,6 +458,8 @@ export function toPlainText(value: EditorValue): string {
   for (const block of value.blocks) {
     if (block.type === "table") lines.push(...(block.table?.rows ?? []).map((row) => row.map((item) => item.text).join("\t")));
     else if (block.type === "image") { if (block.caption) lines.push(block.caption); }
+    else if (block.items) lines.push(...block.items.flatMap((item) => [item.title?.text, item.body?.text]).filter((words): words is string => Boolean(words)));
+    else if (block.type === "math" || block.type === "file") { if (block.text) lines.push(block.text); }
     else if (isTextBlock(block)) lines.push(block.text);
   }
   return lines.join("\n");

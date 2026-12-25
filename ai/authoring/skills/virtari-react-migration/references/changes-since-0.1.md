@@ -34,6 +34,8 @@ Compared with release 0.1.9. The source of 0.1.0 to 0.1.8 is close enough to 0.1
 - **Dialog and drawer.** Without a trigger, closing returns focus to the element that had it before. Remove a hand-written focus return if it now fights with this.
 - **Required checkbox, switch and radio group.** A failed native validation moves focus to the visible control.
 - **One-time code.** Each slot sits inside a cell element, so a selector or test that expects slots as direct children fails.
+- **Editor.** Pasted and imported HTML keeps text color, highlight, font family, font size and case from inline styles, and checklists, indent and comments; before, it dropped them. Exported HTML writes a code block as plain text in one `pre`, without highlighting spans or `<br>`, and adds `data-indent`, `data-type="checklist"`, `data-checked`, `data-color` and `data-comment`. The default Markdown transformers read `> [!NOTE]` as a callout and `<details>` as a toggle, where they were a quote and plain text. A stored document with a node the editor has no class for opens with that node as a card, where it threw. The insert and slash menus have Callout and Toggle. Tests that compare exported HTML or Markdown need a look.
+- **Block editor (Yoopta).** A level three heading whose `props.vds.type` is `h4` to `h6` is drawn as that level, and text shows `sub`, `sup`, font, size, case and comment props that a document from another Virtari editor carries.
 
 ## New files
 

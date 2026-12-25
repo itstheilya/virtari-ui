@@ -12,19 +12,26 @@ import {
 import { useMemo, useState } from "react";
 import {
   Icon,
+  IconAlertOctagon,
+  IconAlertTriangle,
+  IconBulb,
+  IconCaretRight,
   IconCode,
   IconH1,
   IconH2,
   IconH3,
+  IconInfoCircle,
   IconList,
   IconListCheck,
   IconListNumbers,
+  IconNote,
   IconQuote,
   IconSeparatorHorizontal,
   IconTable,
   IconTypography,
 } from "@virtari-packages/react-icons";
 import { useEditorConfig } from "./context";
+import { applyCallout, applyToggle } from "./nodes/commands";
 import {
   applyBlockType,
   insertBlock,
@@ -103,6 +110,58 @@ export function EditorSlashMenu({
           run: (currentEditor) => applyBlockType(currentEditor, "quote"),
         },
       ];
+
+      // Inside a callout these change its tone.
+      next.push(
+        {
+          key: "callout",
+          title: "Callout",
+          description: "A tinted box for a note.",
+          keywords: ["info", "note", "aside", "alert"],
+          icon: IconInfoCircle,
+          run: (currentEditor) => applyCallout(currentEditor, "info"),
+        },
+        {
+          key: "callout-success",
+          title: "Tip callout",
+          description: "A callout for advice that helps.",
+          keywords: ["success", "tip", "callout"],
+          icon: IconBulb,
+          run: (currentEditor) => applyCallout(currentEditor, "success"),
+        },
+        {
+          key: "callout-warning",
+          title: "Warning callout",
+          description: "A callout for something to watch.",
+          keywords: ["warning", "caution", "callout"],
+          icon: IconAlertTriangle,
+          run: (currentEditor) => applyCallout(currentEditor, "warning"),
+        },
+        {
+          key: "callout-danger",
+          title: "Danger callout",
+          description: "A callout for something that can go wrong.",
+          keywords: ["danger", "error", "callout"],
+          icon: IconAlertOctagon,
+          run: (currentEditor) => applyCallout(currentEditor, "danger"),
+        },
+        {
+          key: "callout-neutral",
+          title: "Plain callout",
+          description: "A callout with no tone.",
+          keywords: ["neutral", "important", "callout"],
+          icon: IconNote,
+          run: (currentEditor) => applyCallout(currentEditor, "neutral"),
+        },
+        {
+          key: "toggle",
+          title: "Toggle",
+          description: "A section that folds under its title.",
+          keywords: ["details", "collapse", "accordion", "fold"],
+          icon: IconCaretRight,
+          run: (currentEditor) => applyToggle(currentEditor),
+        },
+      );
 
       if (features.lists) {
         next.push(

@@ -1,0 +1,363 @@
+{
+  "b1": {
+    "id": "b1",
+    "type": "HeadingOne",
+    "value": [
+      {
+        "id": "b1-0",
+        "type": "heading-one",
+        "children": [
+          {
+            "text": "Shared document"
+          }
+        ],
+        "props": {
+          "nodeType": "block"
+        }
+      }
+    ],
+    "meta": {
+      "align": "left",
+      "depth": 0,
+      "order": 0
+    }
+  },
+  "b2": {
+    "id": "b2",
+    "type": "HeadingThree",
+    "value": [
+      {
+        "id": "b2-0",
+        "type": "heading-three",
+        "children": [
+          {
+            "text": "A real level three"
+          }
+        ],
+        "props": {
+          "nodeType": "block"
+        }
+      }
+    ],
+    "meta": {
+      "align": "left",
+      "depth": 0,
+      "order": 1
+    }
+  },
+  "b3": {
+    "id": "b3",
+    "type": "HeadingThree",
+    "value": [
+      {
+        "id": "b3-0",
+        "type": "heading-three",
+        "children": [
+          {
+            "text": "Level four"
+          }
+        ],
+        "props": {
+          "nodeType": "block",
+          "vds": {
+            "type": "h4"
+          }
+        }
+      }
+    ],
+    "meta": {
+      "align": "left",
+      "depth": 0,
+      "order": 2
+    }
+  },
+  "b4": {
+    "id": "b4",
+    "type": "HeadingThree",
+    "value": [
+      {
+        "id": "b4-0",
+        "type": "heading-three",
+        "children": [
+          {
+            "text": "Level five"
+          }
+        ],
+        "props": {
+          "nodeType": "block",
+          "vds": {
+            "type": "h5"
+          }
+        }
+      }
+    ],
+    "meta": {
+      "align": "left",
+      "depth": 0,
+      "order": 3
+    }
+  },
+  "b5": {
+    "id": "b5",
+    "type": "HeadingThree",
+    "value": [
+      {
+        "id": "b5-0",
+        "type": "heading-three",
+        "children": [
+          {
+            "text": "Level six"
+          }
+        ],
+        "props": {
+          "nodeType": "block",
+          "vds": {
+            "type": "h6"
+          }
+        }
+      }
+    ],
+    "meta": {
+      "align": "left",
+      "depth": 0,
+      "order": 4
+    }
+  },
+  "b6": {
+    "id": "b6",
+    "type": "Paragraph",
+    "value": [
+      {
+        "id": "b6-0",
+        "type": "paragraph",
+        "children": [
+          {
+            "text": "H"
+          },
+          {
+            "text": "2",
+            "sub": true
+          },
+          {
+            "text": "O, x"
+          },
+          {
+            "text": "2",
+            "sup": true
+          },
+          {
+            "text": " "
+          },
+          {
+            "text": "serif",
+            "fontFamily": "Georgia, serif"
+          },
+          {
+            "text": " "
+          },
+          {
+            "text": "big",
+            "fontSize": "24px"
+          },
+          {
+            "text": " "
+          },
+          {
+            "text": "shout",
+            "textTransform": "uppercase"
+          },
+          {
+            "text": " "
+          },
+          {
+            "text": "noted",
+            "comments": [
+              "c1",
+              "c2"
+            ]
+          },
+          {
+            "text": " "
+          },
+          {
+            "text": "red",
+            "highlight": {
+              "color": "var(--vds-color-danger-text)"
+            }
+          },
+          {
+            "text": " "
+          },
+          {
+            "text": "all",
+            "bold": true,
+            "italic": true,
+            "sub": true,
+            "fontSize": "12px",
+            "comments": [
+              "c1"
+            ]
+          }
+        ],
+        "props": {
+          "nodeType": "block"
+        }
+      }
+    ],
+    "meta": {
+      "align": "left",
+      "depth": 0,
+      "order": 5
+    }
+  },
+  "b7": {
+    "id": "b7",
+    "type": "Paragraph",
+    "value": [
+      {
+        "id": "b7-0",
+        "type": "paragraph",
+        "children": [
+          {
+            "text": "[poll]"
+          }
+        ],
+        "props": {
+          "nodeType": "block",
+          "vds": {
+            "block": {
+              "type": "embed",
+              "text": "",
+              "kind": "poll",
+              "data": {
+                "question": "Tea?"
+              }
+            }
+          }
+        }
+      }
+    ],
+    "meta": {
+      "align": "left",
+      "depth": 0,
+      "order": 6
+    }
+  },
+  "b8": {
+    "id": "b8",
+    "type": "Paragraph",
+    "value": [
+      {
+        "id": "b8-0",
+        "type": "paragraph",
+        "children": [
+          {
+            "text": "e = mc^2"
+          }
+        ],
+        "props": {
+          "nodeType": "block",
+          "vds": {
+            "block": {
+              "type": "later-release",
+              "text": "e = mc^2",
+              "anything": [
+                1,
+                {
+                  "a": null
+                }
+              ]
+            }
+          }
+        }
+      }
+    ],
+    "meta": {
+      "align": "left",
+      "depth": 0,
+      "order": 7
+    }
+  },
+  "b9": {
+    "id": "b9",
+    "type": "Callout",
+    "value": [
+      {
+        "id": "b9-0",
+        "type": "callout",
+        "children": [
+          {
+            "text": "Careful"
+          }
+        ],
+        "props": {
+          "nodeType": "block",
+          "theme": "warning",
+          "vds": {
+            "source": {
+              "format": "lexical",
+              "data": {
+                "type": "vds-callout",
+                "direction": "rtl"
+              }
+            }
+          }
+        }
+      }
+    ],
+    "meta": {
+      "align": "left",
+      "depth": 0,
+      "order": 8
+    }
+  },
+  "b10": {
+    "id": "b10",
+    "type": "Paragraph",
+    "value": [
+      {
+        "id": "b10-0",
+        "type": "paragraph",
+        "children": [
+          {
+            "text": "Indented and centered"
+          }
+        ],
+        "props": {
+          "nodeType": "block",
+          "vds": {
+            "align": "justify"
+          }
+        }
+      }
+    ],
+    "meta": {
+      "align": "center",
+      "depth": 1,
+      "order": 9
+    }
+  },
+  "b11": {
+    "id": "b11",
+    "type": "Paragraph",
+    "value": [
+      {
+        "id": "b11-0",
+        "type": "paragraph",
+        "children": [
+          {
+            "text": "End"
+          }
+        ],
+        "props": {
+          "nodeType": "block"
+        }
+      }
+    ],
+    "meta": {
+      "align": "left",
+      "depth": 0,
+      "order": 10
+    }
+  }
+}

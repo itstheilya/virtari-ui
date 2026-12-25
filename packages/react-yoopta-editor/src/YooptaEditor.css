@@ -50,7 +50,9 @@
   .vds-yoopta-editor h1,
   .vds-yoopta-editor h2,
   .vds-yoopta-editor h3,
-  .vds-yoopta-editor h4 {
+  .vds-yoopta-editor h4,
+  .vds-yoopta-editor h5,
+  .vds-yoopta-editor h6 {
     margin: 0;
     font-weight: var(--vds-font-weight-semibold);
     line-height: var(--vds-leading-tight);
@@ -70,6 +72,42 @@
   }
   .vds-yoopta-editor h4 {
     font-size: var(--vds-text-xl);
+  }
+  .vds-yoopta-editor h5 {
+    font-size: var(--vds-text-lg);
+  }
+  .vds-yoopta-editor h6 {
+    font-size: var(--vds-text-base);
+    color: var(--vds-yoopta-color-text-muted);
+  }
+
+  /* A comment thread on a run of text, from a document another Virtari editor wrote. */
+  .vds-yoopta-editor__comment {
+    border-radius: var(--vds-radius-sm);
+    background: var(--vds-color-warning-bg-subtle);
+    box-shadow: inset 0 -1px 0 var(--vds-color-border-warning);
+  }
+
+  /* A block this editor has no plugin for: named, quiet, and left as it is. */
+  .vds-yoopta-editor .vds-yoopta-editor__kept-block {
+    display: grid;
+    gap: var(--vds-space-1);
+    margin-block: var(--vds-space-1);
+    padding: var(--vds-space-3);
+    border: 1px dashed var(--vds-yoopta-color-border-strong);
+    border-radius: var(--vds-radius-md);
+    background: var(--vds-yoopta-color-surface-raised);
+    color: var(--vds-yoopta-color-text-muted);
+    font-size: var(--vds-text-sm);
+  }
+  .vds-yoopta-editor .vds-yoopta-editor__kept-block::before {
+    content: attr(data-block-name);
+    color: var(--vds-yoopta-color-text-muted);
+    font-size: var(--vds-text-xs);
+    font-weight: var(--vds-font-weight-semibold);
+  }
+  .vds-yoopta-editor .vds-yoopta-editor__kept-block::first-letter {
+    text-transform: uppercase;
   }
 
   .vds-yoopta-editor blockquote {

@@ -15,12 +15,78 @@ import { sanitizeMediaSource } from "./safe-url";
 
 export type EditorMediaKind = "embed" | "image" | "video";
 
-export interface SerializedEditorMediaNode extends SerializedLexicalNode {
+export type EditorMediaWidth = "small" | "wide" | "full";
+
+/** What a media block may carry beyond its source and description. */
+export interface EditorMediaOptions {
+  /** A line shown under it. Without one, the description is shown, as before. */
+  caption?: string;
+  /** Default `full`. */
+  width?: EditorMediaWidth;
+  /** Width divided by height, so the page does not jump when it loads. */
+  aspectRatio?: number;
+}
+
+export interface SerializedEditorMediaNode
+  extends SerializedLexicalNode,
+    EditorMediaOptions {
   alt: string;
   kind: EditorMediaKind;
   src: string;
   type: "vds-editor-media";
   version: 1;
+}
+
+const DEFAULT_LABELS: Record<EditorMediaKind, string> = {
+  embed: "Embed",
+  image: "Image",
+  video: "Video",
+};
+
+function normalizeOptions(options: EditorMediaOptions = {}): EditorMediaOptions {
+  const { aspectRatio, caption, width } = options;
+  const next: EditorMediaOptions = {};
+
+  if (typeof caption === "string") next.caption = caption;
+  if (width === "small" || width === "wide" || width === "full") {
+    next.width = width;
+  }
+  if (typeof aspectRatio === "number" && aspectRatio > 0 && Number.isFinite(aspectRatio)) {
+    next.aspectRatio = aspectRatio;
+  }
+  return next;
+}
+
+/** The ratio an element states: `data-aspect-ratio`, or its `width` and `height`. */
+function readAspectRatio(element: Element | null | undefined) {
+  if (!element) return undefined;
+
+  const stated = Number(element.getAttribute("data-aspect-ratio"));
+  const width = Number(element.getAttribute("width"));
+  const height = Number(element.getAttribute("height"));
+
+  if (stated > 0) return stated;
+  return width > 0 && height > 0 ? width / height : undefined;
+}
+
+function readFigureOptions(
+  element: HTMLElement,
+  media: Element | null,
+  kind: EditorMediaKind,
+  alt: string,
+): EditorMediaOptions {
+  const caption = getFigureCaption(element);
+  const width = element.getAttribute("data-width");
+  // Earlier releases wrote the description, or the kind, as the caption.
+  const repeated =
+    element.dataset.vdsEditorMedia !== undefined &&
+    (caption === alt || caption === DEFAULT_LABELS[kind]);
+
+  return normalizeOptions({
+    aspectRatio: readAspectRatio(media) ?? readAspectRatio(element),
+    ...(caption && !repeated ? { caption } : null),
+    ...(width ? { width: width as EditorMediaWidth } : null),
+  });
 }
 
 function normalizeKind(kind: string | null | undefined): EditorMediaKind {
@@ -49,6 +115,7 @@ function convertImageElement(element: HTMLElement): DOMConversionOutput {
       "image",
       image.getAttribute("src") ?? "",
       getElementLabel(image),
+      { aspectRatio: readAspectRatio(image) },
     ),
   };
 }
@@ -109,6 +176,12 @@ function convertFigureElement(
         "image",
         mediaElement.getAttribute("src") ?? "",
         getElementLabel(mediaElement, caption),
+        readFigureOptions(
+          element,
+          mediaElement,
+          "image",
+          getElementLabel(mediaElement, caption),
+        ),
       ),
     };
   }
@@ -119,6 +192,12 @@ function convertFigureElement(
         "video",
         mediaElement.getAttribute("src") ?? "",
         getElementLabel(mediaElement, caption),
+        readFigureOptions(
+          element,
+          mediaElement,
+          "video",
+          getElementLabel(mediaElement, caption),
+        ),
       ),
     };
   }
@@ -129,6 +208,12 @@ function convertFigureElement(
         mediaKind,
         mediaElement.getAttribute("src") ?? "",
         getElementLabel(mediaElement, caption),
+        readFigureOptions(
+          element,
+          mediaElement,
+          mediaKind,
+          getElementLabel(mediaElement, caption),
+        ),
       ),
     };
   }
@@ -174,13 +259,20 @@ export class EditorMediaNode extends DecoratorNode<ReactNode> {
   __alt: string;
   __kind: EditorMediaKind;
   __src: string;
+  __options: EditorMediaOptions;
 
   static getType() {
     return "vds-editor-media";
   }
 
   static clone(node: EditorMediaNode) {
-    return new EditorMediaNode(node.__kind, node.__src, node.__alt, node.__key);
+    return new EditorMediaNode(
+      node.__kind,
+      node.__src,
+      node.__alt,
+      node.__key,
+      node.__options,
+    );
   }
 
   static importDOM(): DOMConversionMap | null {
@@ -207,14 +299,21 @@ export class EditorMediaNode extends DecoratorNode<ReactNode> {
   static importJSON(serializedNode: SerializedLexicalNode): EditorMediaNode {
     const media = serializedNode as SerializedEditorMediaNode;
 
-    return $createEditorMediaNode(media.kind, media.src, media.alt);
+    return $createEditorMediaNode(media.kind, media.src, media.alt, media);
   }
 
-  constructor(kind: EditorMediaKind, src = "", alt = "", key?: NodeKey) {
+  constructor(
+    kind: EditorMediaKind,
+    src = "",
+    alt = "",
+    key?: NodeKey,
+    options?: EditorMediaOptions,
+  ) {
     super(key);
     this.__kind = kind;
     this.__src = sanitizeMediaSource(kind, src);
     this.__alt = alt;
+    this.__options = normalizeOptions(options);
   }
 
   createDOM(_config: EditorConfig): HTMLElement {
@@ -222,10 +321,15 @@ export class EditorMediaNode extends DecoratorNode<ReactNode> {
 
     element.className = "vds-editor-media-block";
     element.dataset.kind = this.__kind;
+    if (this.__options.width) element.dataset.width = this.__options.width;
     return element;
   }
 
-  updateDOM(): false {
+  updateDOM(previous: EditorMediaNode, element: HTMLElement): false {
+    if (previous.__options.width !== this.__options.width) {
+      if (this.__options.width) element.dataset.width = this.__options.width;
+      else delete element.dataset.width;
+    }
     return false;
   }
 
@@ -233,7 +337,10 @@ export class EditorMediaNode extends DecoratorNode<ReactNode> {
     const figure = document.createElement("figure");
     const caption = document.createElement("figcaption");
 
+    const { aspectRatio, caption: ownCaption, width } = this.__options;
+
     figure.dataset.vdsEditorMedia = this.__kind;
+    if (width) figure.dataset.width = width;
 
     if (this.__kind === "image") {
       const image = document.createElement("img");
@@ -242,6 +349,10 @@ export class EditorMediaNode extends DecoratorNode<ReactNode> {
         image.src = this.__src;
       }
       image.alt = this.__alt;
+      if (aspectRatio) {
+        image.dataset.aspectRatio = String(aspectRatio);
+        image.style.aspectRatio = String(aspectRatio);
+      }
       figure.append(image);
       caption.textContent = this.__alt || "Image";
     } else if (this.__kind === "video" && isDirectVideoSource(this.__src)) {
@@ -268,7 +379,13 @@ export class EditorMediaNode extends DecoratorNode<ReactNode> {
       caption.textContent = this.__alt || (this.__kind === "video" ? "Video" : "Embed");
     }
 
-    figure.append(caption);
+    // A node with its own caption writes that one, and none when it is empty.
+    if (ownCaption === undefined) {
+      figure.append(caption);
+    } else if (ownCaption) {
+      caption.textContent = ownCaption;
+      figure.append(caption);
+    }
 
     return { element: figure };
   }
@@ -281,7 +398,28 @@ export class EditorMediaNode extends DecoratorNode<ReactNode> {
       src: this.__src,
       type: "vds-editor-media",
       version: 1,
+      // Only what was set, so a document from an earlier release is written as it was.
+      ...this.__options,
     };
+  }
+
+  getCaption(): string | undefined {
+    return this.getLatest().__options.caption;
+  }
+
+  getWidth(): EditorMediaWidth | undefined {
+    return this.getLatest().__options.width;
+  }
+
+  getAspectRatio(): number | undefined {
+    return this.getLatest().__options.aspectRatio;
+  }
+
+  setOptions(options: EditorMediaOptions): this {
+    const writable = this.getWritable();
+
+    writable.__options = normalizeOptions({ ...writable.__options, ...options });
+    return writable;
   }
 
   getTextContent() {
@@ -311,18 +449,25 @@ export class EditorMediaNode extends DecoratorNode<ReactNode> {
           ? "Embed"
           : "Image";
     const detail = this.__alt || getSourceLabel(this.__src);
+    const { aspectRatio, width } = this.__options;
+    const shownCaption = this.__options.caption ?? this.__alt;
 
     if (this.__kind === "image" && this.__src) {
       return (
-        <figure className="vds-editor-media-figure" data-kind={this.__kind}>
+        <figure
+          className="vds-editor-media-figure"
+          data-kind={this.__kind}
+          data-width={width}
+        >
           <img
             className="vds-editor-media-preview"
             src={this.__src}
             alt={this.__alt}
+            style={aspectRatio ? { aspectRatio } : undefined}
           />
-          {this.__alt ? (
+          {shownCaption ? (
             <figcaption className="vds-editor-media-caption">
-              {this.__alt}
+              {shownCaption}
             </figcaption>
           ) : null}
         </figure>
@@ -331,16 +476,20 @@ export class EditorMediaNode extends DecoratorNode<ReactNode> {
 
     if (this.__kind === "video" && this.__src && isDirectVideoSource(this.__src)) {
       return (
-        <figure className="vds-editor-media-figure" data-kind={this.__kind}>
+        <figure
+          className="vds-editor-media-figure"
+          data-kind={this.__kind}
+          data-width={width}
+        >
           <video
             className="vds-editor-media-preview"
             src={this.__src}
             aria-label={this.__alt || undefined}
             controls
           />
-          {this.__alt ? (
+          {shownCaption ? (
             <figcaption className="vds-editor-media-caption">
-              {this.__alt}
+              {shownCaption}
             </figcaption>
           ) : null}
         </figure>
@@ -349,7 +498,11 @@ export class EditorMediaNode extends DecoratorNode<ReactNode> {
 
     if (this.__src && (this.__kind === "embed" || this.__kind === "video")) {
       return (
-        <figure className="vds-editor-media-figure" data-kind={this.__kind}>
+        <figure
+          className="vds-editor-media-figure"
+          data-kind={this.__kind}
+          data-width={width}
+        >
           <iframe
             className="vds-editor-media-frame"
             src={this.__src}
@@ -359,9 +512,9 @@ export class EditorMediaNode extends DecoratorNode<ReactNode> {
             loading="lazy"
             referrerPolicy="strict-origin-when-cross-origin"
           />
-          {this.__alt ? (
+          {shownCaption ? (
             <figcaption className="vds-editor-media-caption">
-              {this.__alt}
+              {shownCaption}
             </figcaption>
           ) : null}
         </figure>
@@ -381,9 +534,10 @@ export function $createEditorMediaNode(
   kind: EditorMediaKind,
   src = "",
   alt = "",
+  options?: EditorMediaOptions,
 ) {
   return $applyNodeReplacement(
-    new EditorMediaNode(normalizeKind(kind), src, alt),
+    new EditorMediaNode(normalizeKind(kind), src, alt, undefined, options),
   );
 }
 

@@ -1,6 +1,6 @@
 /* Markdown out. What Markdown has no words for is written as the small HTML that `fromMarkdown` reads back. */
 import { escapeHtml } from "./html-tokens";
-import { inlineHtml } from "./html-write";
+import { inlineHtml, tableHtml } from "./html-write";
 import { segmentsOf } from "./marks";
 import { childrenEnd, headingLevel, isListBlock, isUnknownBlock, ordinalsOf } from "./model";
 import type { EditorBlock, EditorCalloutTone, EditorText, EditorValue } from "./types";
@@ -10,6 +10,9 @@ export { fromMarkdown } from "./markdown-read";
 const escapeText = (text: string) => text.replace(/([\\*_`[\]~<|])/g, "\\$1");
 /** A line that would start a heading, list or quote keeps its first character as text. */
 const escapeLead = (text: string) => text.replace(/^(\d+)([.)]\s)/, "$1\\$2").replace(/^([#>+-])/, "\\$1");
+
+/** Blocks Markdown has no words for, written whole in a comment. */
+const WHOLE: readonly string[] = ["video", "file", "math", "toc", "tabs", "steps", "carousel"];
 
 export const ALERTS: Record<EditorCalloutTone, string> = { info: "NOTE", success: "TIP", warning: "WARNING", danger: "CAUTION", neutral: "IMPORTANT" };
 
@@ -27,13 +30,23 @@ export function inlineMarkdown(unit: EditorText): string {
     while (open.length > depth) out += open.pop()!.close;
     out += space;
   };
+  let at = 0;
+  const notes = (unit.marks ?? []).filter((mark) => mark.type === "comment" && mark.id);
   for (const segment of segmentsOf(unit)) {
     const wanted: Wrap[] = [];
-    if (segment.comment) wanted.push({ key: `comment:${segment.comment}`, open: `<span data-comment="${escapeHtml(segment.comment)}">`, close: "</span>" });
+    const start = at, end = (at += segment.text.length);
+    // Two notes may cover the same words: each is written.
+    for (const id of new Set(notes.filter((mark) => mark.start <= start && mark.end >= end).map((mark) => mark.id!))) wanted.push({ key: `comment:${id}`, open: `<span data-comment="${escapeHtml(id)}">`, close: "</span>" });
     if (segment.href !== undefined) wanted.push({ key: `link:${segment.href}`, open: "[", close: `](${segment.href.replace(/[()\s]/g, encodeURIComponent)})` });
     if (segment.mention !== undefined) wanted.push({ key: `mention:${segment.mention}`, open: `<span data-mention="${escapeHtml(segment.mention)}" data-trigger="${escapeHtml(segment.text[0] ?? "@")}">`, close: "</span>" });
     if (segment.color) wanted.push({ key: `color:${segment.color}`, open: `<span data-color="${escapeHtml(segment.color)}">`, close: "</span>" });
     if (segment.highlight) wanted.push({ key: `highlight:${segment.highlight}`, open: segment.highlight === "yellow" ? "<mark>" : `<mark data-color="${escapeHtml(segment.highlight)}">`, close: "</mark>" });
+    // A declaration that could end the tag or load something is not written.
+    const look = [["font-family", segment.font], ["font-size", segment.size], ["text-transform", segment.case]].filter(([, value]) => value && !/[;{}<>"\\]|url\s*\(|expression/i.test(value)).map(([name, value]) => `${name}:${value}`).join(";");
+    if (look) wanted.push({ key: `look:${look}`, open: `<span style="${escapeHtml(look)}">`, close: "</span>" });
+    if (segment.math !== undefined) wanted.push({ key: `math:${segment.math}`, open: `<span data-block="${escapeHtml(JSON.stringify({ type: "math", text: segment.math }))}">`, close: "</span>" });
+    if (segment.sub) wanted.push({ key: "sub", open: "<sub>", close: "</sub>" });
+    else if (segment.sup) wanted.push({ key: "sup", open: "<sup>", close: "</sup>" });
     if (segment.underline) wanted.push({ key: "underline", open: "<u>", close: "</u>" });
     if (segment.bold) wanted.push({ key: "bold", open: "**", close: "**" });
     if (segment.italic) wanted.push({ key: "italic", open: "_", close: "_" });
@@ -48,6 +61,9 @@ export function inlineMarkdown(unit: EditorText): string {
       out += lead;
       body = body.slice(lead.length);
       for (const wrap of fresh) { out += wrap.open; open.push(wrap); }
+    } else if (!body.trim()) {
+      // A Markdown marker cannot hold only a space. A tag can, and a note or a color that runs across a space stays one range.
+      for (const wrap of fresh) { if (wrap.open[0] !== "<") break; out += wrap.open; open.push(wrap); }
     }
     if (segment.code && body.trim()) {
       const fence = "`".repeat(Math.max(0, ...(body.match(/`+/g) ?? []).map((run) => run.length)) + 1);
@@ -61,6 +77,8 @@ export function inlineMarkdown(unit: EditorText): string {
 function tableMarkdown(block: EditorBlock): string {
   const rows = block.table?.rows ?? [];
   if (!rows.length) return "";
+  // Markdown has no merged cells, colors, alignment per cell or widths: a table with any of them is written as HTML.
+  if (block.table?.widths || rows.some((row, r) => row.some((cell) => cell.colSpan || cell.rowSpan || cell.background || cell.align || (cell.header && !(r === 0 && block.table?.header))))) return tableHtml(block.table);
   const line = (cells: EditorText[]) => `| ${cells.map((cell) => inlineMarkdown(cell).replace(/\n/g, "<br>") || " ").join(" | ")} |`;
   // A Markdown table always has a title row. Without one, the titles are left empty.
   const head = block.table?.header ? rows[0]! : rows[0]!.map(() => ({ text: "" }));
@@ -68,14 +86,22 @@ function tableMarkdown(block: EditorBlock): string {
   return [line(head), `| ${head.map(() => "---").join(" | ")} |`, ...body.map(line)].join("\n");
 }
 
-function blockMarkdown(block: EditorBlock, ordinal: number): string {
+/** `indent` is set for a heading or paragraph that sits deeper with no list above it to say so: Markdown would read its spaces as code. */
+function blockMarkdown(block: EditorBlock, ordinal: number, indent = 0): string {
   const level = headingLevel(block.type);
-  if (block.align && block.align !== "start" && (level || block.type === "paragraph")) {
+  const aligned = block.align && block.align !== "start";
+  if ((aligned || indent > 0) && (level || block.type === "paragraph")) {
     const tag = level ? `h${level}` : "p";
-    return `<${tag} align="${block.align}">${inlineHtml(block)}</${tag}>`;
+    return `<${tag}${indent > 0 ? ` data-indent="${indent}"` : ""}${aligned ? ` align="${block.align}"` : ""}>${inlineHtml(block)}</${tag}>`;
+  }
+  // A quote or a callout has no alignment in Markdown either.
+  if (aligned && (block.type === "quote" || block.type === "callout")) {
+    const tag = block.type === "quote" ? "blockquote" : `aside data-callout="${block.tone ?? "info"}"`;
+    return `<${tag} align="${block.align}">${inlineHtml(block)}</${tag.split(" ")[0]}>`;
   }
   if (level) return `${"#".repeat(level)} ${inlineMarkdown(block)}`;
-  if (isUnknownBlock(block)) return `<!-- block:${JSON.stringify(block).replace(/>/g, "\\u003e")} -->`;
+  const framed = block.type === "embed" && Boolean(block.src);
+  if (isUnknownBlock(block) || WHOLE.includes(block.type) || framed) return `<!-- block:${JSON.stringify(block).replace(/>/g, "\\u003e")} -->`;
   switch (block.type) {
     case "bullet": return `- ${inlineMarkdown(block)}`;
     case "number": return `${ordinal}. ${inlineMarkdown(block)}`;
@@ -88,7 +114,7 @@ function blockMarkdown(block: EditorBlock, ordinal: number): string {
     }
     case "divider": return "---";
     case "image": {
-      if (block.width && block.width !== "full") return `<figure data-width="${block.width}"><img src="${escapeHtml(block.src ?? "")}" alt="${escapeHtml(block.text)}">${block.caption ? `<figcaption>${escapeHtml(block.caption)}</figcaption>` : ""}</figure>`;
+      if ((block.width && block.width !== "full") || block.aspectRatio) return `<figure${block.width && block.width !== "full" ? ` data-width="${block.width}"` : ""}><img src="${escapeHtml(block.src ?? "")}" alt="${escapeHtml(block.text)}"${block.aspectRatio ? ` data-aspect-ratio="${block.aspectRatio}"` : ""}>${block.caption ? `<figcaption>${escapeHtml(block.caption)}</figcaption>` : ""}</figure>`;
       return `![${escapeText(block.text)}](${(block.src ?? "").replace(/[()\s]/g, encodeURIComponent)}${block.caption ? ` "${block.caption.replace(/"/g, "'")}"` : ""})`;
     }
     case "table": return tableMarkdown(block);
@@ -107,9 +133,17 @@ function rangeMarkdown(blocks: EditorBlock[], ordinals: number[], from: number, 
     if (block.type === "toggle") {
       const end = Math.min(to, childrenEnd(blocks, i));
       const inner = rangeMarkdown(blocks, ordinals, i + 1, end, (block.indent ?? 0) + 1);
-      out += `<details${block.collapsed ? "" : " open"}>\n<summary>${inlineHtml(block)}</summary>\n${inner ? `\n${inner}\n` : ""}\n</details>`;
+      out += `<details${block.collapsed ? "" : " open"}${block.group ? ` data-group="${escapeHtml(block.group)}"` : ""}>\n<summary>${inlineHtml(block)}</summary>\n${inner ? `\n${inner}\n` : ""}\n</details>`;
       i = end - 1;
-    } else out += blockMarkdown(block, ordinals[i] ?? 1).split("\n").map((line) => pad + line).join("\n");
+    } else {
+      // Spaces mean depth only under a list item. Elsewhere the depth is written out.
+      const depth = (block.indent ?? 0) - base;
+      let above = i - 1;
+      while (above >= from && (blocks[above]!.indent ?? 0) >= (block.indent ?? 0)) above--;
+      const listed = isListBlock(block) || (above >= from && isListBlock(blocks[above]!));
+      const stated = depth > 0 && !listed && (block.type === "paragraph" || headingLevel(block.type) > 0);
+      out += stated ? blockMarkdown(block, ordinals[i] ?? 1, depth) : blockMarkdown(block, ordinals[i] ?? 1).split("\n").map((line) => pad + line).join("\n");
+    }
   }
   return out;
 }

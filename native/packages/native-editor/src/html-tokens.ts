@@ -6,7 +6,9 @@ export type HtmlToken =
   | { type: "text"; text: string };
 
 /** Elements whose content is not text of the document. */
-const DROPPED = new Set(["script", "style", "iframe", "object", "embed", "noscript", "template", "head", "title", "svg", "math", "canvas", "audio", "video", "select", "textarea", "button", "frameset", "applet", "link", "meta", "base"]);
+const DROPPED = new Set(["script", "style", "object", "embed", "noscript", "template", "head", "title", "svg", "math", "canvas", "audio", "select", "textarea", "button", "frameset", "applet", "link", "meta", "base"]);
+/** Media that is read as one tag: its address is kept for the reader to check, and what it holds is left out. */
+const ATOMS = new Set(["iframe", "video"]);
 const VOID = new Set(["br", "hr", "img", "input", "col", "wbr", "area", "source", "track", "param"]);
 const NAMED: Record<string, string> = { amp: "&", lt: "<", gt: ">", quot: "\"", apos: "'", nbsp: "\u00a0", copy: "©", reg: "®", trade: "™", hellip: "…", mdash: "—", ndash: "–", lsquo: "‘", rsquo: "’", ldquo: "“", rdquo: "”", bull: "•", middot: "·", laquo: "«", raquo: "»", euro: "€", pound: "£", deg: "°", times: "×" };
 
@@ -68,7 +70,21 @@ export function tokenizeHtml(html: string): HtmlToken[] {
       at = close ? at + close.index + close[0].length : length;
       continue;
     }
-    tokens.push({ type: "open", tag: name, attrs: readAttrs(inside), selfClosing: VOID.has(name) || /\/\s*$/.test(inside) });
+    const attrs = readAttrs(inside);
+    if (ATOMS.has(name)) {
+      let held = "";
+      if (!/\/\s*$/.test(inside)) {
+        const close = new RegExp(`</${name}\\s*>`, "i").exec(html.slice(at));
+        held = close ? html.slice(at, at + close.index) : "";
+        at = close ? at + close.index + close[0].length : length;
+      }
+      // A video may name its file in a `source` inside it.
+      const source = name === "video" && !attrs.src ? /<source\b[^>]*>/i.exec(held) : null;
+      if (source) { const src = readAttrs(source[0].slice(7)).src; if (src) attrs.src = src; }
+      tokens.push({ type: "open", tag: name, attrs, selfClosing: true });
+      continue;
+    }
+    tokens.push({ type: "open", tag: name, attrs, selfClosing: VOID.has(name) || /\/\s*$/.test(inside) });
   }
   return tokens;
 }

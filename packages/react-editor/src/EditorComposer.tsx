@@ -66,6 +66,10 @@ import {
   resolveMarkdownTransformers,
 } from "./defaults";
 import { EditorShortcutsPlugin } from "./EditorShortcutsPlugin";
+import { EditorBlocksPlugin } from "./EditorBlocksPlugin";
+import { buildEditorHtmlConfig } from "./nodes/html";
+import { setEditorMarkdownScope } from "./nodes/markdown";
+import type { Transformer } from "@lexical/markdown";
 import { isSafeLinkUrl } from "./safe-url";
 import type { EditorComposerProps } from "./types";
 
@@ -87,6 +91,21 @@ function EditorSafeLinksPlugin() {
       }),
     [editor],
   );
+
+  return null;
+}
+
+/** Lets a toggle read and write the blocks inside it with this editor's own transformers. */
+function EditorMarkdownScopePlugin({
+  transformers,
+}: {
+  transformers: Transformer[];
+}) {
+  const [editor] = useLexicalComposerContext();
+
+  useEffect(() => {
+    setEditorMarkdownScope(editor, transformers);
+  }, [editor, transformers]);
 
   return null;
 }
@@ -140,6 +159,10 @@ export function EditorComposer({
       namespace,
       editable: !readOnly,
       nodes: buildEditorNodes(resolvedFeatures),
+      html: buildEditorHtmlConfig({
+        codeBlocks: resolvedFeatures.codeBlocks,
+        lists: resolvedFeatures.lists || resolvedFeatures.checklists,
+      }),
       onError,
       theme: EDITOR_THEME,
       editorState: createInitialEditorState(
@@ -209,6 +232,8 @@ export function EditorComposer({
         <EditorMetricsContext.Provider value={metrics}>
         {editorRef ? <EditorRefPlugin editorRef={editorRef} /> : null}
         <EditorEditablePlugin editable={!readOnly} />
+        <EditorMarkdownScopePlugin transformers={markdownTransformers} />
+        <EditorBlocksPlugin />
 
         {resolvedFeatures.history ? <HistoryPlugin /> : null}
         {resolvedFeatures.links ? <LinkPlugin /> : null}

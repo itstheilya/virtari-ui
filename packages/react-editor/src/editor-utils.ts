@@ -102,17 +102,23 @@ import { isSafeLinkUrl } from "./safe-url";
 import {
   $createEditorMediaNode,
   type EditorMediaKind,
+  type EditorMediaOptions,
 } from "./EditorMediaNode";
+import { $createEditorCalloutNode } from "./nodes/EditorCalloutNode";
+import { $createEditorToggle } from "./nodes/commands";
+import { restoreUnknownEditorNodes } from "./nodes/preserve";
 
 export type EditorInsertBlockKind =
   | EditorBlockType
+  | "callout"
+  | "toggle"
   | "divider"
   | "embed"
   | "image"
   | "table"
   | "video";
 
-export interface EditorMediaPayload {
+export interface EditorMediaPayload extends EditorMediaOptions {
   alt?: string;
   src: string;
 }
@@ -281,10 +287,12 @@ export function buildEditorChangePayload(
       markdown = $convertToMarkdownString(markdownTransformers);
     }
     isEmpty = !hasTextContent(text);
-  });
+    // Naming the editor lets a toggle write its blocks with this editor's transformers.
+  }, { editor });
 
+  // Nodes kept for an editor that could not build them go out as they came in.
   const json = includeJson
-    ? (editorState.toJSON() as SerializedEditorState)
+    ? restoreUnknownEditorNodes(editorState.toJSON() as SerializedEditorState)
     : null;
 
   return {
@@ -409,7 +417,7 @@ export function readSourceValue(
   mode: Exclude<EditorMode, "rich-text">,
   markdownTransformers: Transformer[],
 ) {
-  return editor.getEditorState().read(() => {
+  return editor.read(() => {
     const root = $getRoot();
     const existingCodeNode = getSourceModeCodeNode(root, mode);
 
@@ -1117,6 +1125,24 @@ function createBlockInsertion(kind: EditorInsertBlockKind) {
         focusNode: quote,
       };
     }
+    case "callout": {
+      const callout = $createEditorCalloutNode("info");
+
+      callout.append($createTextNode(""));
+      return {
+        nodes: [callout],
+        focusNode: callout,
+      };
+    }
+    case "toggle": {
+      const { toggle, title } = $createEditorToggle();
+
+      title.append($createTextNode(""));
+      return {
+        nodes: [toggle],
+        focusNode: title,
+      };
+    }
     case "code": {
       const code = $createCodeNode(DEFAULT_CODE_LANGUAGE);
       const paragraph = createSelectableParagraph();
@@ -1183,7 +1209,12 @@ export function insertMediaBlock(
 ) {
   editor.update(() => {
     const targetNode = resolveInsertionTargetNode(targetBlockElement);
-    const media = $createEditorMediaNode(kind, payload.src, payload.alt ?? "");
+    const media = $createEditorMediaNode(
+      kind,
+      payload.src,
+      payload.alt ?? "",
+      payload,
+    );
     const paragraph = createSelectableParagraph();
 
     insertAfterNode(targetNode, [media, paragraph]);

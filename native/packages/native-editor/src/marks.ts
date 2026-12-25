@@ -11,9 +11,11 @@ function same(a: EditorMark, b: EditorMark): boolean {
   return true;
 }
 /** A range holds one of these at most, so a new one replaces what it covers. */
-const SINGLE: readonly EditorMarkType[] = ["link", "color", "highlight", "mention"];
+const SINGLE: readonly EditorMarkType[] = ["link", "color", "highlight", "mention", "font", "size", "case", "math"];
 /** Typing at the end of these does not extend them. */
-const CLOSED: readonly EditorMarkType[] = ["mention", "comment"];
+const CLOSED: readonly EditorMarkType[] = ["mention", "comment", "math"];
+/** Each of these is one thing: two that touch stay two. */
+const UNITS: readonly EditorMarkType[] = ["mention", "math"];
 
 /** Sorted, merged where two of a kind touch, empty ones dropped. */
 export function normalizeMarks(marks: EditorMark[], length = Infinity): EditorMark[] {
@@ -24,7 +26,7 @@ export function normalizeMarks(marks: EditorMark[], length = Infinity): EditorMa
   const merged: EditorMark[] = [];
   for (const mark of sorted) {
     const last = merged[merged.length - 1];
-    if (last && same(last, mark) && mark.type !== "mention" && mark.start <= last.end) last.end = Math.max(last.end, mark.end);
+    if (last && same(last, mark) && !UNITS.includes(mark.type) && mark.start <= last.end) last.end = Math.max(last.end, mark.end);
     else merged.push(mark);
   }
   return merged.sort((a, b) => a.start - b.start || a.end - b.end || a.type.localeCompare(b.type));
@@ -86,7 +88,7 @@ export const linkAt = (unit: EditorText, range: EditorSelection) => markAt(unit,
 /** Removes every mark from a range, or from all of the text. Comments stay: they are not formatting. */
 export function clearMarks<T extends EditorText>(unit: T, range: EditorSelection = { start: 0, end: unit.text.length }): T {
   let next = unit;
-  for (const type of ["bold", "italic", "underline", "strike", "code", "link", "color", "highlight"] as const) next = removeMark(next, type, range);
+  for (const type of ["bold", "italic", "underline", "strike", "code", "sub", "sup", "link", "color", "highlight", "font", "size", "case"] as const) next = removeMark(next, type, range);
   return next;
 }
 
@@ -185,6 +187,7 @@ export function segmentsOf(unit: EditorText, decorations?: EditorDecoration[]): 
       if (mark.type === "link") segment.href = mark.href ?? "";
       else if (mark.type === "color" || mark.type === "highlight") segment[mark.type] = mark.color;
       else if (mark.type === "mention" || mark.type === "comment") segment[mark.type] = mark.id ?? "";
+      else if (mark.type === "font" || mark.type === "size" || mark.type === "case" || mark.type === "math") segment[mark.type] = mark.value ?? "";
       else segment[mark.type] = true;
     }
     for (const decoration of decorations ?? []) {

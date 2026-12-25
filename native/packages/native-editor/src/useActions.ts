@@ -5,7 +5,7 @@ import type { EditorCore } from "./core";
 import { toHTML } from "./html-write";
 import { toMarkdown } from "./markdown";
 import {
-  addMark, cellKey, createBlock, createBlockId, createTable, duplicateBlocks, editTable, getUnit, hasMark, indentBlock, isTextBlock, markAt, moveBlocks,
+  addMark, cellKey, createBlock, createBlockId, createItem, createTable, itemKey, duplicateBlocks, editTable, getUnit, hasMark, indentBlock, isTextBlock, markAt, moveBlocks,
   removeBlocks, removeMark, setBlockType, toPlainText, toggleMark,
 } from "./model";
 import type { EditorBlockRenderer } from "./row-types";
@@ -25,7 +25,8 @@ export interface ActionOptions {
 
 export type EditorEntry =
   | { kind: "link"; key: string; href: string; range: EditorSelection; existing: boolean }
-  | { kind: "comment"; key: string; range: EditorSelection; quote: string };
+  | { kind: "comment"; key: string; range: EditorSelection; quote: string }
+  | { kind: "video"; key: string; empty: boolean; slashed: boolean };
 
 /** Everything a tool, a shortcut or the ref can do to the document. */
 export function useActions(core: EditorCore, options: ActionOptions) {
@@ -35,7 +36,7 @@ export function useActions(core: EditorCore, options: ActionOptions) {
   const [picked, setPicked] = useState<string[] | null>(null);
   const here = () => getUnit(latest.current, core.focused ?? caret.current.key);
   const range = (): EditorSelection => ({ start: caret.current.start, end: caret.current.end });
-  const marked = () => { const unit = getUnit(latest.current, caret.current.key); return unit && (unit.cell || (isTextBlock(unit.block) && unit.block.type !== "code")) ? unit : null; };
+  const marked = () => { const unit = getUnit(latest.current, caret.current.key); return unit && (unit.cell || unit.item || (isTextBlock(unit.block) && unit.block.type !== "code")) ? unit : null; };
 
   const mark = useEvent((type: EditorToggleMark) => {
     const unit = marked();
@@ -67,7 +68,7 @@ export function useActions(core: EditorCore, options: ActionOptions) {
     const unit = here();
     if (!unit) return;
     const { block } = unit;
-    const slashed = options.slash !== null && !unit.cell;
+    const slashed = options.slash !== null && !unit.cell && !unit.item;
     const base: EditorBlock = slashed ? { id: block.id, type: block.type, text: "", ...(block.indent ? { indent: block.indent } : null) } : block;
     const empty = !base.text && base.type === "paragraph";
     if (type === "divider") { insertAfter(base, createBlock("divider"), empty); return; }
@@ -79,13 +80,24 @@ export function useActions(core: EditorCore, options: ActionOptions) {
       }, () => {});
       return;
     }
+    if (type === "toc") { insertAfter(base, createBlock("toc"), empty); return; }
+    if (type === "math") { insertAfter(base, createBlock("math"), empty); return; }
+    if (type === "tabs" || type === "steps" || type === "carousel") {
+      const made = createBlock(type, { items: [createItem(), createItem()] });
+      replace(block.id, empty ? [made, createBlock()] : [base, made, createBlock()]);
+      focusUnit(itemKey(made.id, made.items![0]!.id, "title"), 0);
+      return;
+    }
+    // A video is asked for by its address, in the bar.
+    if (type === "video") { setEntry({ kind: "video", key: block.id, empty, slashed }); return; }
+    if (type === "file") return;
     if (type === "embed") {
       const renderer = kind ? options.renderBlock?.[kind] : undefined;
       if (!kind || !renderer) return;
       void Promise.resolve(renderer.create ? renderer.create() : {}).then((fields) => { if (fields) insertAfter(base, createBlock("embed", { ...fields, kind }), empty); }, () => {});
       return;
     }
-    if (unit.cell || !isTextBlock(block)) return;
+    if (unit.cell || unit.item || !isTextBlock(block)) return;
     replace(block.id, [setBlockType(base, type)]);
     focusUnit(block.id, Math.min(caret.current.start, base.text.length), Math.min(caret.current.end, base.text.length));
   });
@@ -112,6 +124,17 @@ export function useActions(core: EditorCore, options: ActionOptions) {
     if (unit && href !== null) setText(unit, href ? addMark(unit.text, { type: "link", ...entry.range, href }) : removeMark(unit.text, "link", entry.range));
     setEntry(null);
     focusUnit(entry.key, entry.range.end);
+  });
+
+  /** An address puts a video after the block it was asked from. Null or nothing cancels. */
+  const videoDone = useEvent((src: string | null) => {
+    if (entry?.kind !== "video") return;
+    const block = latest.current.blocks.find((item) => item.id === entry.key);
+    setEntry(null);
+    if (!block) return;
+    if (!src) { focusUnit(block.id, block.text.length); return; }
+    const base: EditorBlock = entry.slashed ? { id: block.id, type: block.type, text: "", ...(block.indent ? { indent: block.indent } : null) } : block;
+    insertAfter(base, createBlock("video", { src }), entry.empty);
   });
 
   const commentOpen = useEvent(() => {
@@ -196,7 +219,7 @@ export function useActions(core: EditorCore, options: ActionOptions) {
     commit({ ...latest.current, blocks: [...all.slice(0, at), ...blocks, ...all.slice(at)] });
   });
   return {
-    entry, picked, setPicked, mark, color, turnInto, indent, align, linkOpen, linkDone, commentOpen, commentDone, table, patch, pick, pickedMove, pickedDuplicate,
+    entry, picked, setPicked, mark, color, turnInto, indent, align, linkOpen, linkDone, videoDone, commentOpen, commentDone, table, patch, pick, pickedMove, pickedDuplicate,
     pickedRemove, pickedTurnInto, pickedCopy, fold, check, remove, insert,
   };
 }

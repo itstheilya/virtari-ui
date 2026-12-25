@@ -44,6 +44,7 @@ import {
   CarouselContainerElement,
   CarouselListItemElement,
 } from "./elements/CarouselElements";
+import { HeadingThreeElement, ParagraphElement } from "./elements/SharedElements";
 import { imageUpload, videoUpload, fileUpload } from "./uploads";
 
 type AnyPlugin = YooptaPlugin<Record<string, SlateElement>, Record<string, unknown>>;
@@ -77,12 +78,16 @@ export const YOOPTA_PLUGINS: AnyPlugin[] = [
     },
   }) as unknown as AnyPlugin,
   Divider as unknown as AnyPlugin,
-  Paragraph as unknown as AnyPlugin,
+  Paragraph.extend({
+    elements: { paragraph: { render: ParagraphElement as never } },
+  }) as unknown as AnyPlugin,
   HeadingOne.extend({
     elements: { "heading-one": { placeholder: "Heading 1" } },
   }) as unknown as AnyPlugin,
   HeadingTwo as unknown as AnyPlugin,
-  HeadingThree as unknown as AnyPlugin,
+  HeadingThree.extend({
+    elements: { "heading-three": { render: HeadingThreeElement as never } },
+  }) as unknown as AnyPlugin,
   Blockquote as unknown as AnyPlugin,
   Callout as unknown as AnyPlugin,
   Link.extend({

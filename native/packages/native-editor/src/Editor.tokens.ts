@@ -1,3 +1,4 @@
+import { createContext } from "react";
 import { I18nManager, Platform, type TextStyle } from "react-native";
 import type { Theme } from "@virtari-packages/native-core";
 import { headingLevel, isListBlock } from "./model";
@@ -16,6 +17,8 @@ export const EDITOR = {
   indent: 24,
   /** A table column is never narrower or wider than this, so a small table does not stretch across a tablet. */
   columnMin: 112,
+  /** A width a document sets is kept down to this, where a word still fits. */
+  columnLeast: 56,
   columnMax: 240,
   /** A document line stays readable on a wide screen. */
   measure: 720,
@@ -26,6 +29,23 @@ export const EDITOR = {
   caretMargin: 24,
   imageWidth: { small: 0.5, wide: 0.75, full: 1 } satisfies Record<EditorImageWidth, number>,
 };
+
+/** A heading of the document, for a table of contents. */
+export interface EditorHeading { id: string; text: string; level: number }
+/** Changes only when a heading does, so a table of contents is not drawn again for every letter typed elsewhere. */
+export const HeadingsContext = createContext<readonly EditorHeading[]>([]);
+
+/** "1.4 MB" for a number of bytes, or "" when it is not known. */
+export function fileSize(bytes: number | undefined): string {
+  if (typeof bytes !== "number" || !Number.isFinite(bytes) || bytes < 0) return "";
+  const units = ["B", "KB", "MB", "GB", "TB"];
+  let value = bytes, unit = 0;
+  while (value >= 1024 && unit < units.length - 1) { value /= 1024; unit++; }
+  return `${unit && value < 10 ? value.toFixed(1) : Math.round(value)} ${units[unit]}`;
+}
+
+/** Where a row stands in an accordion, a run of toggles of one group, packed into a number so a row that did not move is not drawn again. */
+export const FRAME = { head: 1, first: 2, last: 4, base: 8 };
 
 /** Text style of a block. Headings are whole-block weights, so the web's mirrored text keeps the input's metrics. */
 export function blockText(theme: Theme, type: EditorBlockType, done = false): TextStyle {
@@ -56,6 +76,8 @@ export function textAlignOf(align: EditorAlignment | undefined, rtl: boolean): T
 export function blockSpace(theme: Theme, block: Pick<EditorBlock, "type">, previous: EditorBlockType | undefined): number {
   if (!previous) return 0;
   if (isListBlock(block) && isListBlock({ type: previous })) return theme.space[1];
+  // A step and a tab hold their own numbers and titles, so they stand a little apart, as a table does.
+  if (block.type === "tabs" || block.type === "steps" || block.type === "carousel" || block.type === "video") return theme.space[4];
   const level = headingLevel(block.type);
   if (level) return level <= 3 ? theme.space[5] : theme.space[4];
   return theme.space[3];

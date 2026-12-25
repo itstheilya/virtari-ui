@@ -1,4 +1,4 @@
-import { createBlock, fromHTML, fromMarkdown, toHTML, toMarkdown, toPlainText, type EditorBlock, type EditorValue } from "../src";
+import { createBlock, MAX_INDENT, fromHTML, fromMarkdown, toHTML, toMarkdown, toPlainText, type EditorBlock, type EditorValue } from "../src";
 import { decodeEntities, tokenizeHtml } from "../src/html-tokens";
 import { isSafeLinkUrl, safeImageSource } from "../src/safe-url";
 
@@ -163,7 +163,7 @@ describe("hostile input", () => {
     const deep = `${"<div><ul><li>".repeat(2000)}x${"</li></ul></div>".repeat(2000)}`;
     const started = Date.now();
     const value = fromHTML(deep);
-    expect(value.blocks[0]).toMatchObject({ text: "x", indent: 5 });
+    expect(value.blocks[0]).toMatchObject({ text: "x", indent: MAX_INDENT });
     const long = fromMarkdown(`${"*".repeat(5000)} ${"[".repeat(3000)} ${"<span>".repeat(3000)}\n${"> ".repeat(2000)}q\n${"| a ".repeat(500)}|\n${"| --- ".repeat(500)}|`);
     expect(long.blocks.length).toBeGreaterThan(0);
     expect(Date.now() - started).toBeLessThan(3000);
