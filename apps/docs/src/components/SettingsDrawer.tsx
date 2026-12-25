@@ -6,7 +6,7 @@ import { SegmentedControl, SegmentedControlItem } from "@virtari-packages/react-
 import { Switch } from "@virtari-packages/react-switch";
 import { ScrollArea } from "@virtari-packages/react-scroll-area";
 import { IconClick, IconMoon, IconSun, IconTextDirectionLtr, IconTextDirectionRtl, IconWaveSine, IconX } from "@virtari-packages/react-icons";
-import { SURFACE_CHOICES } from "../site/surfaces";
+import { SURFACES } from "../site/surfaces";
 import { useSite } from "../site/useSite";
 import type { RadiusMode, Direction, SurfaceChoice } from "../App";
 import { SUPPORTED_LOCALES, type Locale } from "../i18n";
@@ -114,7 +114,7 @@ export function SettingsDrawer({
             </Setting>
             <Setting label={surfaceLabel}>
               <SegmentedControl className="settings-surfaces" fullWidth orientation="vertical" value={surfaceStyle} onValueChange={value => onSurfaceStyleChange(value as SurfaceChoice)} aria-label={surfaceLabel}>
-                {SURFACE_CHOICES.map(surface => <SegmentedControlItem key={surface.id} value={surface.id} icon={<SurfaceIcon surface={surface.id} />} aria-label={pick(surface.name)}>
+                {SURFACES.map(surface => <SegmentedControlItem key={surface.id} value={surface.id} icon={<SurfaceIcon surface={surface.id} />} aria-label={pick(surface.name)}>
                   <span className="settings-surface"><span>{pick(surface.name)}</span><small>{pick(surface.cue)}</small></span>
                 </SegmentedControlItem>)}
               </SegmentedControl>
