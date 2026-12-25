@@ -18,7 +18,7 @@ export function usePagesMotion(listRef: RefObject<HTMLUListElement | null>, page
     const token = (name: string, fallback: string) => css.getPropertyValue(name).trim() || fallback;
     const duration = parseFloat(token("--vds-spring-settle-duration", "350"));
     const easing = token("--vds-spring-settle", "ease-out");
-    const moves = shown.current !== null && !prefersReducedMotion() && duration > 0 && !!list.animate;
+    const moves = shown.current !== null && !prefersReducedMotion(list) && duration > 0 && !!list.animate;
 
     const active = list.querySelector<HTMLElement>("[data-active]");
     const before = places.current;

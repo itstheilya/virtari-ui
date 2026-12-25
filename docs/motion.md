@@ -36,8 +36,9 @@ Color, opacity and blur use `--vds-duration-fast` to `--vds-duration-normal` wit
 
 | Component | Enter or change | Exit | Press |
 | --- | --- | --- | --- |
-| Button | | | scale 0.96, icon only 0.92, full width 0.985 |
-| Chip, Toggle, Badge | chip from scale 0.6, `bud` | 120 ms | scale 0.95 |
+| Button | label and icon changes come in out of a blur; see Buttons | | scale 0.96, icon only 0.92, full width 0.985 |
+| ButtonGroup, attached | | | the group as one body, scale 0.98 |
+| Chip, Toggle, CopyButton, Badge | chip from scale 0.6, `bud`; a toggle turned on swells once | 120 ms | scale 0.95, copy button 0.94 |
 | Card, interactive | | | scale 0.985 |
 | Tabs, SegmentedControl, BottomNav | indicator on `slide`, slower over long distances | | indicator lifts and can be dragged |
 | Menu, Select, Combobox | from the trigger, `slide`, rows 12 ms apart | 120 ms | |
@@ -49,9 +50,74 @@ Color, opacity and blur use `--vds-duration-fast` to `--vds-duration-normal` wit
 | Switch, Slider | knob on `slide`, thumb glides on `settle` | | knob or thumb grows |
 | Accordion, Collapsible, TreeView | height on `slide` or `settle` | 190 ms, `quick` | |
 
+## Buttons
+
+Button, ButtonGroup, Toggle, CopyButton and an interactive Chip move as one family. `useLiquidPress(ref, { body: true })` from `@virtari-packages/utils` drives them; every number is in `LIQUID_MOTION` and `LIQUID_SWAP` there. The motion is played as one Web Animation per change, so the swing back stays smooth while a click handler is busy.
+
+| Moment | What happens | Values |
+| --- | --- | --- |
+| Point (mouse or pen only) | The body grows by 3.5% of its height on every side (1 to 2 px). Width and height each have a spring, so they settle out of phase like a drop. The content takes a quarter of it. A soft light eases in and follows the pointer. A trailing icon leans 2 px the way the text runs. | width 18 / 0.5, height 13 / 0.45 (frequency / damping ratio); light 200 ms in, 300 ms out; lean on `swell` |
+| Press | Starts in the same frame. The swell lets go and the body goes down to `--button-press-scale`. The press light blooms from the point that was touched, holds, then spreads and fades. The icon leans 3 px. | down `quick` (93 ms to arrive); light in 60 ms, bloom 180 ms, out 320 to 450 ms |
+| Release | The body comes back on `press` with a small overshoot, then the swell returns on its own two springs. | `press` |
+| Touch | The press shows 40 ms after the finger lands, or at once when the finger lifts sooner. A finger that moves 8 px first, or a scroll the browser takes over, never shows a press. A press stays visible for at least 130 ms. No swell, no pull. | 40 ms, 8 px, 130 ms |
+| Pull (mouse or pen, held and dragged) | The body follows through a rubber band: controls up to 72 px follow from the press point, larger ones once the pointer is past their edge. It stretches along the pull and thins across it, at most 20% for small and 12% for larger controls; the content takes a quarter. Let go, it swings back like gel. | reach 4 px + 15% of size (small), 3 px + 4% up to 10 px (larger); band 0.55; follow 0.18 s + 0.5 ms per px, no bounce; back 12.6 / 0.58 |
+| Keyboard | Space and Enter press and light from the middle, with the same minimum time. | |
+| Label or icon change | Text comes in letter by letter out of a 5 px blur, 300 ms each, 14 ms apart, all within about 520 ms. Scripts whose letters join or stack (Arabic, Persian, Hebrew, Indic, Thai) come in word by word. Screen readers get the text as one piece. An icon comes in as one piece. The body flows from the old width to the new one. | `LiquidSwap`, `useLiquidEnter`; width on 22 / 0.78 |
+| `loading` | The label leaves into a blur while the spinner buds in; the width does not change. | 100 ms out, spinner on `bud`, 200 ms back |
+| `status="success"` | The body swells once to 1.8 times the hover swell for 220 ms, and a check draws itself in the leading icon slot. | check 420 ms after 120 ms |
+| Toggle turned on, chosen button in an attached group | The toggle swells once; the chosen button's content springs in from 0.86. | `bud` |
+| Attached ButtonGroup | The group swells, presses and is pulled as one body; the members stay still and only show their own light. | press 0.98 |
+
+`--button-press-scale` and `--button-hover-scale` still set the amounts: `--button-hover-scale: 1` turns the swell off. Give any icon in a button `data-lean` (`end`, `start`, `up`, `down`) to make it lean, or `data-lean="off"` on a trailing icon to keep it still.
+
+With reduced motion or `data-motion="none"` on an ancestor nothing moves and nothing waits: the press and hover lights and the colours still answer, text and icons are replaced at once, the check appears drawn. Where the liquid glass engine has taken a part (`data-vds-glass-ready`), it owns `scale`, `translate` and the press light, and this motion steps aside; label changes, loading and the icon lean still play.
+
+The `effect` options ride on the same springs: `raised` and `candy` go down on `quick` and come up on `press`; `glow` and `outline-glow` ease in over 300 ms; the `shine` sheen crosses once in 720 ms. `animation="pulse"` and `"bounce"` play three times and stop, so nothing moves for longer than about five seconds; `shake` and `jiggle` play once and die out.
+
 ## Dragging a selection
 
 The indicator of Tabs, SegmentedControl and BottomNav can be held and dragged. It stretches with speed, gives 12 px past the ends, moves one item at most on a flick, and lands on the nearest enabled item. Escape cancels. Touch starts a drag only on the selected item, so scrolling keeps working. Clicks and arrow keys work as before. `TabsList draggableIndicator={false}` turns it off.
+
+## Turning animation off
+
+`data-motion="none"` turns animation off in every surface style, liquid glass included. Put it on `<html>` for the whole page, overlays in a portal included, or on any element for what is inside it. `data-motion="full"` on an element inside turns it on again there. Without the attribute nothing changes.
+
+```html
+<html data-motion="none">
+  <body>
+    <main>No animation here.</main>
+    <section data-motion="full">This part still moves.</section>
+  </body>
+</html>
+```
+
+- **The system setting wins.** With `prefers-reduced-motion: reduce`, motion stays off and `"full"` cannot turn it on.
+- **States change at once.** Colour, press light and focus still answer. Panels open and close in one step, and a closing part still unmounts.
+- **Work in progress still shows.** Spinner, unknown Progress, Skeleton and a loading Toast stand still and change opacity slowly.
+- **Nothing runs by itself.** Carousel autoplay, the ScrollArea marquee and BottomNav auto-hide stop. The marquee becomes a plain scroller.
+
+In script, ask before you animate. `prefersReducedMotion(el)` is true when the system setting or the nearest `data-motion` around `el` says so; without `el` it reads `<html>`. `useReducedMotion(ref)` is the same as state and follows changes. `setMotion("none" | "full" | null, el?)` writes the attribute.
+
+```tsx
+import { prefersReducedMotion, setMotion, useReducedMotion } from "@virtari-packages/utils";
+
+if (!prefersReducedMotion(node)) node.animate(keyframes, 200);
+const still = useReducedMotion(ref);
+setMotion("none"); // the whole page
+```
+
+Virtari does not store the choice. To keep it, save it yourself and put this line in `<head>` before the styles, so the first paint is already right. It also works with server rendering:
+
+```html
+<script>try{var m=localStorage.getItem("motion");if(m)document.documentElement.setAttribute("data-motion",m)}catch(e){}</script>
+```
+
+```ts
+setMotion(off ? "none" : null);
+off ? localStorage.setItem("motion", "none") : localStorage.removeItem("motion");
+```
+
+How it works, for your own CSS: under `"none"` the duration tokens (`--vds-duration-*`, `--vds-spring-*-duration`, `--vds-press-light-*`) are 0 from the children down, and one rule sets every transition and animation, yours too, to 0 s and one run. So use the tokens, and give anything that must keep moving its own rule with `!important` in the `tokens` layer, as `motion.css` does for the spinner. Two limits: `"full"` restores the Virtari defaults of these tokens, not values you changed on `:root`; and a `"none"` inside a `"full"` inside a `"none"` only gets the tokens.
 
 ## Light bending at glass edges
 

@@ -27,7 +27,7 @@ import {
   type Rgb,
   type Spring,
 } from './engine'
-import { createAdapting, readLevels } from './adapt'
+import { createAdapting, legible, legibleCover, readLevels, type GlassLevels } from './adapt'
 import { FROSTED, faceOf, frameOf, labelsOn, type GlassLook, type GlassSurface } from './face'
 
 /** `clear` bends the page behind it. `tinted` is painted in the host's own CSS background colour. */
@@ -140,6 +140,11 @@ export type GlassLayerOptions = GlassLayerTuning & {
   flash?: number
   /** A held pointer pulls it a little way, stretched like gel. */
   pull?: boolean
+  /**
+   * The host cuts off what reaches past it (`overflow: hidden`) only to round its corners: it may
+   * stop, so the glass keeps its rim and its shadow. A host that scrolls its own content is never opened.
+   */
+  open?: boolean
 }
 export type GlassLayer = {
   host: HTMLElement
@@ -186,6 +191,51 @@ const OVER_TEXT = { tint: 0.85, blur: 3, in: 14, out: 7, after: 500 }
 
 /** Glass that answers its page (GlassLook.adaptive) reads it at most this often, in ms. */
 const READ_EVERY = 200
+
+/**
+ * The page behind is the other tone (a dark picture on a light page): the glass takes that tone,
+ * so what is written on it stays readable. Light glass turns dark under `dark` of mean light, dark
+ * glass turns light over `light`; between the two it keeps what it has.
+ */
+const FLIP = { dark: 0.2, light: 0.66 }
+
+/** How many glasses lie beside a child of this element (see `beside`). */
+const mounts = new WeakMap<Element, number>()
+
+/** The nearest box that scrolls what is in it, the part too. None if a box in between cuts the part off, or the part is fixed to the screen. */
+function scrollerOf(part: Element): Element | null {
+  for (let at: Element | null = part; at && at !== document.documentElement; ) {
+    const position: string = getComputedStyle(at).position
+    if (position === 'fixed') return null
+    const up: Element | null = position === 'absolute' ? ((at as HTMLElement).offsetParent ?? document.documentElement) : at.parentElement
+    if (!up || up === document.documentElement || up === document.body) return document.documentElement
+    const style = getComputedStyle(up)
+    const flow = style.overflowX + ' ' + style.overflowY
+    if (/auto|scroll/.test(flow)) return up
+    if (/hidden|clip/.test(flow)) return null
+    at = up
+  }
+  return null
+}
+/** How far the content of a box that scrolls reaches without the canvases in it. Read at most five times a second: it costs a layout. */
+const owns = new WeakMap<Element, { at: number; width: number; height: number }>()
+function ownSize(box: Element) {
+  const now = performance.now()
+  const known = owns.get(box)
+  if (known && now - known.at < 200) return known
+  box.setAttribute('data-vds-glass-measure', '')
+  const size = { at: now, width: box.scrollWidth, height: box.scrollHeight }
+  box.removeAttribute('data-vds-glass-measure')
+  owns.set(box, size)
+  return size
+}
+/** A CSS `background-image` that paints nothing: none, or gradients whose every colour is transparent. */
+const paintsNothing = (image: string) => {
+  if (image === 'none') return true
+  if (/url\(|image-set\(|element\(|cross-fade\(/.test(image)) return false
+  const colours = image.match(/(?:rgba?|hsla?|hwb|lab|lch|oklab|oklch|color)\([^()]*\)|transparent/g)
+  return !!colours && colours.every((c) => c === 'transparent' || /(?:,|\/)\s*0(?:\.0+)?%?\s*\)$/.test(c))
+}
 
 /** A pulse: the glass swells as if hovered and pressed for this long (seconds, unless `pulseHold` says otherwise), then lets go. */
 const PULSE = 0.16
@@ -298,8 +348,25 @@ export function createGlassLayer(host: HTMLElement, options: GlassLayerOptions =
   if (!engine || !ctx) return null
   canvas.setAttribute('aria-hidden', 'true')
   canvas.setAttribute('data-vds-glass-canvas', '')
-  canvas.style.cssText = 'position:absolute;z-index:-1;max-width:none;pointer-events:none;width:0;height:0'
-  host.append(canvas)
+  // An input cannot hold a canvas: its glass lies beside it in its parent, under it.
+  const alongside = host instanceof HTMLInputElement || host instanceof HTMLTextAreaElement || host instanceof HTMLSelectElement
+  const mount = alongside ? host.parentElement : host
+  if (!mount) return null
+  // Under everything the host draws itself at z-index -1 (a selection indicator).
+  canvas.style.cssText = 'position:absolute;z-index:-2;max-width:none;pointer-events:none;width:0;height:0'
+  if (alongside) {
+    mount.insertBefore(canvas, host)
+    mounts.set(mount, (mounts.get(mount) ?? 0) + 1)
+    mount.setAttribute('data-vds-glass-mount', '')
+  } else host.append(canvas)
+  // What the host needs to carry glass is CSS on these words (index.css): `static` gives the canvas
+  // a box to be placed in, `open` lifts a clip that only rounds corners, `beside` marks an input.
+  {
+    const made = getComputedStyle(host)
+    const clips = made.overflowX !== 'visible' || made.overflowY !== 'visible'
+    const scrolls = /auto|scroll/.test(made.overflowX + made.overflowY)
+    host.dataset.vdsGlass = [alongside ? 'beside' : '', !alongside && made.position === 'static' ? 'static' : '', options.open && clips && !scrolls ? 'open' : ''].filter(Boolean).join(' ')
+  }
   let tuning: GlassLayerTuning = options
   let state = stateOf(material, tuning)
   const roomX = Math.max(0, typeof slack === 'number' ? slack : (slack.x ?? 0))
@@ -309,6 +376,35 @@ export function createGlassLayer(host: HTMLElement, options: GlassLayerOptions =
   const clear = material === 'clear'
   let w = 0
   let h = 0
+  /** The host's own size, which its glass has unless it is `inside`. */
+  let ow = 0
+  /**
+   * The host cuts off what reaches past its padding box (it scrolls, or clips for good): the
+   * glass is that box and its canvas is no larger, so nothing of it is cut and it adds nothing
+   * to scroll. `skew`: the middle of that box from the middle of the host.
+   */
+  let inside = false
+  let skewX = 0
+  let skewY = 0
+  /** Inside a host that scrolls: the canvas is `sticky`, so the browser holds it still as the content goes by. */
+  let pinned = false
+  /** Its sticky insets: the browser measures them to the canvas's margin edge, which lies this far in. */
+  let scroller: Element | null = null
+  let pinX = 0
+  let pinY = 0
+  /** The tone the page behind calls for, when it is not the page's own (FLIP). */
+  let flipped: 'light' | 'dark' | null = null
+  /** What the glass last read behind itself. */
+  let seen: GlassLevels | null = null
+  /** The theme around the host is a dark one. */
+  let darkTheme = false
+  /** The `data-theme` this glass has put on its host (see `setTone`). */
+  let themed: 'light' | 'dark' | null = null
+  /** Where the glass begins on screen, measured about the host's middle as if the host were not scaled. */
+  const placeOf = (r: DOMRect) => {
+    const g = ow > 0 ? r.width / ow : 1
+    return { x: r.left + r.width / 2 + skewX * g - w / 2, y: r.top + r.height / 2 + skewY * g - h / 2 }
+  }
   let hasDroplet = false
   /** The host's own corner radius in px; null = a pill. */
   let corner: number | null = null
@@ -470,8 +566,24 @@ export function createGlassLayer(host: HTMLElement, options: GlassLayerOptions =
       return
     }
     readAt = now
-    const levels = adapting && readLevels(page.canvas, { x: at.x, y: at.y, w: w * at.a, h: h * at.d }, at.a, page.fill)
-    if (!levels || !adapting?.read(levels)) return
+    const levels = readLevels(page.canvas, { x: at.x, y: at.y, w: w * at.a, h: h * at.d }, at.a, page.fill)
+    if (!levels) return
+    const turn = darkGlass ? (levels.luma > FLIP.light ? 'light' : null) : levels.luma < FLIP.dark ? 'dark' : null
+    if (turn) {
+      // (Read again as the other glass: its colours, its face and its labels.)
+      flipped = turn
+      seen = null
+      view.dirty = true
+      engine.wake()
+      return
+    }
+    // Its darkest and brightest parts decide how far the glass must tone the page for its text (LEGIBLE).
+    if (!seen || (['lowR', 'lowG', 'lowB', 'highR', 'highG', 'highB'] as const).some((key) => Math.abs(seen![key] - levels[key]) > 0.03)) {
+      seen = levels
+      view.dirty = true
+      engine.wake()
+    }
+    if (!adapting?.read(levels)) return
     answered = true
     view.dirty = true
     engine.wake()
@@ -481,6 +593,16 @@ export function createGlassLayer(host: HTMLElement, options: GlassLayerOptions =
     const called = dyed && labelsOn(dyed.color, dyed.alpha)
     const tone = called ? (called === 'light' ? 'dark' : 'light') : (adapting?.tone() ?? (darkGlass ? 'dark' : 'light'))
     if (host.dataset.vdsGlassTone !== tone) host.dataset.vdsGlassTone = tone
+    // The glass is not the tone of the theme around it: what is on it takes the other theme, so every
+    // role of Virtari's is resolved again for it (text, icons, the controls inside). A theme the
+    // host was given by its owner is left alone; the CSS then swaps the text roles (index.css).
+    const flip = (tone === 'dark') !== darkTheme
+    if (flip ? themed !== tone && (themed !== null || !host.hasAttribute('data-theme')) : themed !== null) {
+      themed = flip ? tone : null
+      if (themed) host.setAttribute('data-theme', themed)
+      else host.removeAttribute('data-theme')
+    }
+    host.toggleAttribute('data-vds-glass-flip', flip)
   }
   const view: GlassView = {
     canvas,
@@ -567,11 +689,38 @@ export function createGlassLayer(host: HTMLElement, options: GlassLayerOptions =
     },
     lens: (refresh) => {
       if (refresh) {
-        w = host.offsetWidth
-        h = host.offsetHeight
-        // The glass takes the host's corners (`rounded-lg`); round enough is a pill.
         const style = getComputedStyle(host)
-        const pxOf = (rounding: string) => (rounding.endsWith('%') ? (Math.min(w, h) * parseFloat(rounding)) / 100 : parseFloat(rounding) || 0)
+        ow = host.offsetWidth
+        const oh = host.offsetHeight
+        const scrolls = /auto|scroll/.test(style.overflowX + style.overflowY)
+        inside = !alongside && (style.overflowX !== 'visible' || style.overflowY !== 'visible' || /paint|strict|content/.test(style.contain))
+        w = inside ? host.clientWidth : ow
+        h = inside ? host.clientHeight : oh
+        skewX = inside ? host.clientLeft + w / 2 - ow / 2 : 0
+        skewY = inside ? host.clientTop + h / 2 - oh / 2 : 0
+        // (The CSS draws the line round glass that lies inside its host's border.)
+        if (inside !== host.dataset.vdsGlass?.includes('inside')) host.dataset.vdsGlass = `${(host.dataset.vdsGlass ?? '').replace(/\s*inside/, '')}${inside ? ' inside' : ''}`.trim()
+        // In a block that scrolls, the canvas is the first thing in it and sticks to its top: it takes no room (its margins take back its height).
+        const pin = inside && scrolls && (style.display === 'block' || style.display === 'flow-root')
+        if (pin !== pinned) {
+          pinned = pin
+          canvas.style.position = pin ? 'sticky' : 'absolute'
+          canvas.style.display = pin ? 'block' : ''
+          if (!pin) canvas.style.margin = ''
+        }
+        if (pinned) {
+          if (host.firstChild !== canvas) host.prepend(canvas)
+          pinY = -(parseFloat(style.paddingTop) || 0)
+          pinX = -(parseFloat(style.paddingInlineStart) || 0)
+          canvas.style.marginBlock = `${pinY}px ${-pinY - h}px`
+          // (Its margin box is empty both ways, so it adds nothing to the size of the host or to what scrolls in it.)
+          canvas.style.marginInline = `${pinX}px ${-pinX - w}px`
+        }
+        const text = getComputedStyle((themed ? host.parentElement : null) ?? host).getPropertyValue('--vds-color-neutral-12').trim()
+        const ink = text ? engine.resolveColor(text) : null
+        darkTheme = ink ? 0.2126 * ink[0] + 0.7152 * ink[1] + 0.0722 * ink[2] > 0.5 : getComputedStyle(document.documentElement).colorScheme.includes('dark')
+        // The glass takes the host's corners (`rounded-lg`); round enough is a pill. (Inside the border, they are that much tighter.)
+        const pxOf = (rounding: string) => Math.max(0, (rounding.endsWith('%') ? (Math.min(ow, oh) * parseFloat(rounding)) / 100 : parseFloat(rounding) || 0) - (inside ? host.clientLeft : 0))
         const px = pxOf(style.borderTopLeftRadius)
         corner = px >= Math.min(w, h) / 2 - 0.5 ? null : px
         // A host whose corners differ (`rounded-t-2xl`) keeps each its own.
@@ -603,7 +752,7 @@ export function createGlassLayer(host: HTMLElement, options: GlassLayerOptions =
         surface = [s[0], s[1], s[2]]
         if (clear) {
           const o = state.optics
-          const luminance = 0.2126 * surface[0] + 0.7152 * surface[1] + 0.0722 * surface[2]
+          const luminance = flipped ? (flipped === 'light' ? 1 : 0) : 0.2126 * surface[0] + 0.7152 * surface[1] + 0.0722 * surface[2]
           // Yours first; on a dark page, the dark glass's own colour before plain black.
           const custom = o?.tintColor || getComputedStyle(host).getPropertyValue('--vds-glass-tint').trim() || (luminance > 0.5 ? '' : (o?.dark?.tintColor ?? ''))
           const t = custom ? engine.resolveColor(custom) : null
@@ -611,7 +760,9 @@ export function createGlassLayer(host: HTMLElement, options: GlassLayerOptions =
           // Light or dark glass: lets the host pick a readable text colour (data-[glass-tone=…]:).
           const tone = 0.2126 * tc[0] + 0.7152 * tc[1] + 0.0722 * tc[2] > 0.5 ? 'light' : 'dark'
           darkGlass = tone === 'dark'
-          const { dye, adaptive, surfaced: kind } = state
+          const { adaptive, surfaced: kind } = state
+          // The host's CSS may colour its glass for a state it is in (selected, invalid): `--vds-glass-dye`.
+          const dye = style.getPropertyValue('--vds-glass-dye').trim() || state.dye
           const c = dye ? engine.resolveColor(dye) : null
           dyed = c ? { color: [c[0], c[1], c[2]], alpha: c[3] } : undefined
           const as = adaptive ? `${kind}:${darkGlass}` : ''
@@ -643,7 +794,7 @@ export function createGlassLayer(host: HTMLElement, options: GlassLayerOptions =
           const fill = engine.resolveColor(st.backgroundColor)
           const bw = st.borderTopStyle === 'solid' ? parseFloat(st.borderTopWidth) || 0 : 0
           const bc = engine.resolveColor(st.borderTopColor)
-          const cannot = st.backgroundImage !== 'none' || (st.borderTopStyle !== 'solid' && st.borderTopStyle !== 'none')
+          const cannot = !paintsNothing(st.backgroundImage) || (st.borderTopStyle !== 'solid' && st.borderTopStyle !== 'none')
           if (had) {
             host.dataset.vdsGlassReady = ''
             void getComputedStyle(host).backgroundColor
@@ -720,9 +871,14 @@ export function createGlassLayer(host: HTMLElement, options: GlassLayerOptions =
       // A frosted face: its frost gathers, and its shadow reaches, this far past the glass.
       const kind = darkGlass ? state.surfacedDark : state.surfaced
       const face = kind && kind !== 'liquid' ? faceOf(kind, w, sh, darkGlass, state.floating, state.amount) : undefined
+      if (face && dyed) face.tint = dyed
+      if (face && seen) {
+        const need = legible(face, seen)
+        face.lift += need.lift
+        if (need.dim) face.dim = Math.max(face.dim ?? 0, need.dim)
+      }
       if (face && state.squircle) {
         face.squircle = true
-        face.tint = dyed
         adapting?.apply(face, dyed && labelsOn(dyed.color, dyed.alpha))
       }
       const faceRoom = face ? Math.ceil(2.5 * Math.max(FROSTED.frost, face.frost ?? 0, face.shadow.sigma)) + 2 : 0
@@ -731,19 +887,42 @@ export function createGlassLayer(host: HTMLElement, options: GlassLayerOptions =
       const frameRoom = !frame ? 0 : fixedWidth ? 14 : 26
       const besideFor = (stretch: number) => Math.max(8, faceRoom, frameRoom, Math.ceil(reach * (1 + stretch) - w / 2 + 2), melt, swing, beside, outward, budSide ? Math.ceil(Math.abs(budSide)) + 10 : 0)
       const aboveFor = (stretch: number) => Math.max(10, faceRoom, frameRoom, Math.ceil(hy * (1 + stretch) - h / 2 + 2), melt, Math.ceil(beside / 3), outward, budRise ? Math.ceil(budRise) + 10 : 0)
-      const padX = besideFor(most)
-      const above = aboveFor(most)
+      // (Inside its host the canvas is the glass and no more: what reached past it would be cut, or scrolled to.)
+      const fullX = inside ? 0 : besideFor(most)
+      const above = inside ? 0 : aboveFor(most)
       // Below the glass the canvas keeps room for its drop shadow. Glass that casts none (a card:
       // its shadow is CSS) needs no more there than above it, and a canvas that much smaller is
       // that much less to paint, upload, shade and copy on every frame.
-      const padBottom = Math.max(face ? faceRoom + face.shadow.y : !cast ? above : Math.round(sh * Math.max(0.8, below + 0.08) + 4) + (beside ? 8 : 0), outward)
+      const fullBottom = inside ? 0 : Math.max(face ? faceRoom + face.shadow.y : !cast ? above : Math.round(sh * Math.max(0.8, below + 0.08) + 4) + (beside ? 8 : 0), outward)
+      // In a box that scrolls, a canvas that reached past what is in the box would be scrolled to: a
+      // popover with a field at its edge got a scrollbar. It ends where the box's own content ends,
+      // which loses nothing: past that the box cuts it.
+      let padX = fullX
+      let padBottom = fullBottom
+      if (!inside && roomX <= 0 && roomY <= 0) {
+        if (!scroller || !scroller.contains(host)) scroller = scrollerOf(host) ?? host
+        if (scroller !== host) {
+          const box = scroller
+          const root = box === document.documentElement
+          const at = host.getBoundingClientRect()
+          const around = root ? undefined : box.getBoundingClientRect()
+          const bottom = at.bottom - (around ? around.top + box.clientTop - box.scrollTop : -scrollY)
+          const left = at.left - (around ? around.left + box.clientLeft - box.scrollLeft : -scrollX)
+          const rtl = getComputedStyle(box).direction === 'rtl'
+          if (bottom + fullBottom > box.scrollHeight - 1 || (rtl ? left - fullX < box.clientWidth - box.scrollWidth + 1 : left + at.width + fullX > box.scrollWidth - 1)) {
+            const own = ownSize(box)
+            padBottom = Math.min(fullBottom, Math.max(0, Math.floor(own.height - bottom)))
+            padX = Math.min(fullX, Math.max(0, Math.floor(rtl ? left - (box.clientWidth - own.width) : own.width - left - at.width)))
+          }
+        }
+      }
       // Glass that grows keeps its canvas to steps of GROW: the rest of a step is spare room above it.
-      const padTop = above + (roomX > 0 || roomY > 0 ? (GROW - ((Math.ceil(h) + above + padBottom) % GROW)) % GROW : 0)
+      const padTop = inside ? 0 : above + (roomX > 0 || roomY > 0 ? (GROW - ((Math.ceil(h) + above + padBottom) % GROW)) % GROW : 0)
       // The room a pull takes is for the glass alone: the shadow ends where it did before the
       // pull (it fades out before the canvas's edge, and would jump with that edge otherwise).
-      const pullRoom = most ? { x: padX - besideFor(0), top: above - aboveFor(0) } : undefined
+      const pullRoom = most ? { x: Math.max(0, padX - besideFor(0)), top: above - aboveFor(0) } : undefined
       // Glass that grows sideways keeps its canvas's width to steps of GROW_WIDE: the rest of a step is spare room past its right edge.
-      const spare = roomX > 0 && !fixedWidth ? (GROW_WIDE - ((Math.ceil(w) + 2 * padX) % GROW_WIDE)) % GROW_WIDE : 0
+      const spare = roomX > 0 && !fixedWidth && !inside ? (GROW_WIDE - ((Math.ceil(w) + 2 * padX) % GROW_WIDE)) % GROW_WIDE : 0
       const origin = `${padX + w / 2}px ${padTop + h / 2}px`
       const undo = px === 1 && py === 1 ? '' : `${(1 / px).toFixed(6)} ${(1 / py).toFixed(6)}`
       if (undo !== unstretched || (undo && origin !== unstretchedAt)) {
@@ -751,6 +930,20 @@ export function createGlassLayer(host: HTMLElement, options: GlassLayerOptions =
         canvas.style.scale = unstretched = undo
       }
       const rect = host.getBoundingClientRect()
+      // An input's place in the box its canvas is placed in.
+      let sideX = 0
+      let sideY = 0
+      if (alongside) {
+        const box = canvas.offsetParent
+        if (box === host.offsetParent) {
+          sideX = host.offsetLeft
+          sideY = host.offsetTop
+        } else {
+          const b = box?.getBoundingClientRect()
+          sideX = rect.left - (b ? b.left + box!.clientLeft - box!.scrollLeft : -scrollX)
+          sideY = rect.top - (b ? b.top + box!.clientTop - box!.scrollTop : -scrollY)
+        }
+      }
       const pc = clamp(press.x)
       const unit = sh / DESIGN_HEIGHT
       const bevel = lerp(DESIGN_HEIGHT * 0.42, 62, pc)
@@ -762,7 +955,9 @@ export function createGlassLayer(host: HTMLElement, options: GlassLayerOptions =
       const tint = over ? lerp(state.tint, Math.max(state.tint, OVER_TEXT.tint), over) : state.tint
       const blur = over ? lerp(state.blur, Math.max(state.blur, OVER_TEXT.blur), over) : state.blur
       // How much its own colour covers it. (A face has none; under the kit's light its rim mirrors as much as glass so covered would.)
-      const own = clamp(darkGlass ? (o?.dark?.tint ?? tint) : tint)
+      // (A dark pane has no face: its own colour covers as much as its text needs.)
+      const covered = clamp(darkGlass ? (o?.dark?.tint ?? tint) : tint)
+      const own = !face && darkGlass && seen ? Math.max(covered, legibleCover(seen)) : covered
       if (face?.kitLight !== undefined) face.kitLight = own
       // The engine scales the shadow with the light too; divide it back out, so they tune apart.
       const strength = Math.max(clamp(o?.light ?? 1, 0, 3), 1e-4)
@@ -788,8 +983,9 @@ export function createGlassLayer(host: HTMLElement, options: GlassLayerOptions =
           })
       return {
         // The canvas is placed against the padding box; the glass is measured on the border box.
-        left: -padX - host.clientLeft,
-        top: -padTop - host.clientTop,
+        // (Inside a host that scrolls it is moved back by the scroll, unless the browser holds it. Beside an input it is placed where the input is.)
+        left: inside ? (pinned ? pinX : host.scrollLeft) : alongside ? sideX - padX : -padX - host.clientLeft,
+        top: inside ? (pinned ? pinY : host.scrollTop) : alongside ? sideY - padTop : -padTop - host.clientTop,
         width: w + 2 * padX + spare,
         height: h + padTop + padBottom,
         room: pullRoom,
@@ -848,8 +1044,8 @@ export function createGlassLayer(host: HTMLElement, options: GlassLayerOptions =
           height: sh,
           live,
           paint: (around, reach) => {
-            const r = host.getBoundingClientRect()
-            const box = { left: r.left + (r.width - w) / 2 - padX, top: r.top + (r.height - h) / 2 - padTop, width: w + 2 * padX + spare, height: h + padTop + padBottom }
+            const at = placeOf(host.getBoundingClientRect())
+            const box = { left: at.x - padX, top: at.y - padTop, width: w + 2 * padX + spare, height: h + padTop + padBottom }
             drawAround(around, (backdrop ? host.closest(backdrop) : null) ?? document.body, box, reach, {
               skip: (el) => el === host || el.hasAttribute('data-vds-glass-skip') || (!!except && el.matches(except)),
               onStale: dirty,
@@ -866,9 +1062,9 @@ export function createGlassLayer(host: HTMLElement, options: GlassLayerOptions =
                 back.fillStyle = fill
                 back.fillRect(-padX, -padTop, w + 2 * padX + spare, h + padTop + padBottom)
                 const root = (backdrop ? host.closest(backdrop) : null) ?? document.body
-                const r = host.getBoundingClientRect()
-                const lx = r.left + (r.width - w) / 2
-                const ly = r.top + (r.height - h) / 2
+                const from = placeOf(host.getBoundingClientRect())
+                const lx = from.x
+                const ly = from.y
                 const target = back.canvas
                 const key = `${target.width}:${target.height}:${Math.round(lx * 2)}:${Math.round(ly * 2)}:${Math.round(scrollX)}:${Math.round(scrollY)}`
                 const now = performance.now()
@@ -974,7 +1170,7 @@ export function createGlassLayer(host: HTMLElement, options: GlassLayerOptions =
                     found,
                   })
                   if (state.covers || state.surfaced === 'hybrid') overText(found.text)
-                  if (adapting) readPage({ x: at.e + ex, y: at.f + ey, a: at.a, d: at.d })
+                  readPage({ x: at.e + ex, y: at.f + ey, a: at.a, d: at.d })
                   page.pinned = found.pinned
                   page.rigid = !found.loose
                   page.painted = []
@@ -1028,10 +1224,10 @@ export function createGlassLayer(host: HTMLElement, options: GlassLayerOptions =
               bezel,
             }
           : undefined,
-        screenX: rect.left + rect.width / 2,
-        screenY: rect.top + rect.height / 2,
+        screenX: placeOf(rect).x + w / 2,
+        screenY: placeOf(rect).y + h / 2,
         // The host's scale on screen (its own and its ancestors'), without a pull's stretch, which the canvas undoes.
-        scale: rect.width / Math.max(w * px, 1e-3),
+        scale: rect.width / Math.max(ow * px, 1e-3),
       }
     },
     drawn: () => {
@@ -1140,6 +1336,9 @@ export function createGlassLayer(host: HTMLElement, options: GlassLayerOptions =
   // box that scrolls beside it is the engine's to take again: see `around` on GlassView.)
   const onScroll = (e: Event) => {
     const box = e.target instanceof Element ? e.target : null
+    // The host scrolls its own content: the glass stays, and only its canvas is put back (unless the browser holds it).
+    if (box === host) return pinned ? undefined : dirty()
+    if (!clear) return
     if (!box) page.scrolled = true
     else if (box.contains(host)) page.stale = true
     else {
@@ -1150,7 +1349,13 @@ export function createGlassLayer(host: HTMLElement, options: GlassLayerOptions =
     view.repaint = true
     engine.wake()
   }
-  if (clear) addEventListener('scroll', onScroll, { passive: true, capture: true })
+  addEventListener('scroll', onScroll, { passive: true, capture: true })
+  // Glass beside an input does not move with it by itself: what can move the input is watched.
+  if (alongside) {
+    ro.observe(mount)
+    if (host.offsetParent) ro.observe(host.offsetParent)
+    addEventListener('resize', dirty)
+  }
   engine.add(view)
 
   const destroy = () => {
@@ -1171,6 +1376,15 @@ export function createGlassLayer(host: HTMLElement, options: GlassLayerOptions =
     target.removeEventListener('pointerleave', onLeave)
     delete host.dataset.vdsGlassReady
     delete host.dataset.vdsGlassTone
+    delete host.dataset.vdsGlass
+    host.removeAttribute('data-vds-glass-flip')
+    if (themed) host.removeAttribute('data-theme')
+    if (alongside) {
+      removeEventListener('resize', dirty)
+      const left = (mounts.get(mount) ?? 1) - 1
+      mounts.set(mount, left)
+      if (!left) mount.removeAttribute('data-vds-glass-mount')
+    }
     host.style.removeProperty('--vds-glass-bend')
     for (const b of buds) for (const name of ['--vds-glass-drop-x', '--vds-glass-drop-size', '--vds-glass-drop-out']) b.el.style.removeProperty(name)
     canvas.remove()
@@ -1178,7 +1392,9 @@ export function createGlassLayer(host: HTMLElement, options: GlassLayerOptions =
   }
   return {
     host,
-    canvas,
+    // effect.ts puts a canvas back into its host when it is not there. Beside an input it never is:
+    // what is handed out says it is, so it is left where it lies. (Until effect.ts asks the layer.)
+    canvas: alongside ? (Object.create(canvas, { parentElement: { get: () => host } }) as HTMLCanvasElement) : canvas,
     update: (next) => {
       const before = state.droplet
       tuning = { ...tuning, ...next }

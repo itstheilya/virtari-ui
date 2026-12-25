@@ -10,8 +10,8 @@
 
 import type { GlassFace } from './engine'
 
-/** What lies behind the glass, 0–1 each: its mean light, how much that varies, the bright share, and how much fine detail there is (text). */
-export type GlassLevels = { luma: number; contrast: number; bright: number; detail: number }
+/** What lies behind the glass, 0–1 each: its mean light, how much that varies, the bright share, how much fine detail there is (text), and the colour where its darkest and its brightest twentieth begin (`low…`, `high…`). */
+export type GlassLevels = { luma: number; contrast: number; bright: number; detail: number; lowR: number; lowG: number; lowB: number; highR: number; highG: number; highB: number }
 
 /** Seconds a reading takes to settle into the glass; how long the page must call for other labels before they change; and how long that takes. */
 const SETTLE = { frosted: 0.29, clear: 0.55, hold: 0.35, fade: 0.5 }
@@ -59,6 +59,7 @@ export function readLevels(picture: HTMLCanvasElement, box: { x: number; y: numb
   let squares = 0
   let bright = 0
   let detail = 0
+  const lights: [number, number][] = []
   for (let y = 0; y < GRID; y++) {
     for (let x = 0; x < GRID; x++) {
       // A fixed jitter in each cell keeps the grid from locking onto lines of text.
@@ -70,6 +71,7 @@ export function readLevels(picture: HTMLCanvasElement, box: { x: number; y: numb
       // (1.5 px on: halfway between the next two.)
       detail += Math.abs((at(px + 1, py) + at(px + 2, py)) / 2 - l) + Math.abs((at(px, py + 1) + at(px, py + 2)) / 2 - l)
       sum += l
+      lights.push([l, (Math.min(h - 1, py) * w + Math.min(w - 1, px)) * 4])
       squares += l * l
       bright += l >= 0.6 ? 1 : 0
     }
@@ -79,7 +81,24 @@ export function readLevels(picture: HTMLCanvasElement, box: { x: number; y: numb
   // together there by about as much.
   const coarse = Math.min(2, Math.max(1, 1 / scale))
   const luma = sum / n
-  return { luma, contrast: Math.min(1, 2 * Math.sqrt(Math.max(0, squares / n - luma * luma))), bright: bright / n, detail: Math.min(1, (2 * detail * coarse) / n) }
+  // (By the light the eye sees, not the luma: a pure red is far brighter than a grey of its luma.)
+  const seenAt = (i: number) => 0.2126 * linear(data[i] / 255) + 0.7152 * linear(data[i + 1] / 255) + 0.0722 * linear(data[i + 2] / 255)
+  for (const one of lights) one[0] = seenAt(one[1])
+  lights.sort((a, b) => a[0] - b[0])
+  const low = lights[Math.floor(n * 0.05)][1]
+  const high = lights[Math.floor(n * 0.95)][1]
+  return {
+    luma,
+    contrast: Math.min(1, 2 * Math.sqrt(Math.max(0, squares / n - luma * luma))),
+    bright: bright / n,
+    detail: Math.min(1, (2 * detail * coarse) / n),
+    lowR: data[low] / 255,
+    lowG: data[low + 1] / 255,
+    lowB: data[low + 2] / 255,
+    highR: data[high] / 255,
+    highG: data[high + 1] / 255,
+    highB: data[high + 2] / 255,
+  }
 }
 
 const clearLook = (levels: GlassLevels) => {
@@ -162,4 +181,47 @@ export function createAdapting(clear: boolean, dark: boolean) {
       face.shadow = { ...face.shadow, alpha: Math.min(1, face.shadow.alpha * (1 + SHADOW.text * busy) * (1 - SHADOW.light * smooth(0.6, 0.95, flat))) }
     },
   }
+}
+
+/** A share of light (0–1) as CSS writes it, to the light itself, and back. */
+const linear = (c: number) => (c <= 0.04045 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4)
+const written = (l: number) => (l <= 0.0031308 ? l * 12.92 : 1.055 * l ** (1 / 2.4) - 0.055)
+
+/**
+ * What keeps text readable on the glass over a strong colour (4.5:1 for the theme's text, muted
+ * text too): what shows through may not be brighter to the eye than `dark` under light text, nor
+ * darker than `light` under dark text (relative luminance, 0–1).
+ */
+export const LEGIBLE = { dark: 0.09, light: 0.36 }
+/** How bright a colour behind the glass comes out of a face: each channel toned as the face tones light, `lift + c × (gain − curve × luma)`, then its saturation. */
+function through(face: Pick<GlassFace, 'lift' | 'gain' | 'curve' | 'saturation'>, r: number, g: number, b: number, lift = face.lift) {
+  const luma = 0.2126 * r + 0.7152 * g + 0.0722 * b
+  const by = face.gain - face.curve * luma
+  const grey = lift + luma * by
+  const out = (c: number) => linear(Math.min(1, Math.max(0, grey + (lift + c * by - grey) * face.saturation)))
+  return 0.2126 * out(r) + 0.7152 * out(g) + 0.0722 * out(b)
+}
+/** How much darker a dark face must be (`dim`, 0–1), or how much more a light one must be lifted, over what was read. */
+export function legible(face: Pick<GlassFace, 'dark' | 'lift' | 'gain' | 'curve' | 'saturation'>, levels: GlassLevels) {
+  if (face.dark) {
+    // (The face darkens what it gathers before it tones it, so the share is searched for.)
+    const at = (dim: number) => through(face, levels.highR * (1 - dim), levels.highG * (1 - dim), levels.highB * (1 - dim))
+    if (at(0) <= LEGIBLE.dark) return { dim: 0, lift: 0 }
+    let none = 0
+    let all = 1
+    for (let i = 0; i < 7; i++) {
+      const half = (none + all) / 2
+      if (at(half) > LEGIBLE.dark) none = half
+      else all = half
+    }
+    return { dim: all, lift: 0 }
+  }
+  let lift = 0
+  for (let i = 0; i < 8 && through(face, levels.lowR, levels.lowG, levels.lowB, face.lift + lift) < LEGIBLE.light; i++) lift += 0.04
+  return { dim: 0, lift }
+}
+/** The same for a dark pane, which has no face but a cover of its own colour: how much of it the brightest part behind it needs. */
+export function legibleCover(levels: GlassLevels) {
+  const bright = 0.2126 * linear(levels.highR) + 0.7152 * linear(levels.highG) + 0.0722 * linear(levels.highB)
+  return bright > LEGIBLE.dark ? 1 - written(LEGIBLE.dark) / written(bright) : 0
 }

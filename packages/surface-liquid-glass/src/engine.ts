@@ -2582,6 +2582,19 @@ function createEngine(): GlassEngine | null {
 
   const views = new Set<GlassView>()
   const reduced = window.matchMedia('(prefers-reduced-motion: reduce)')
+  // Animation turned off on the page: the nearest `data-motion` around a canvas is "none"
+  // ("full" inside it turns it on again). Kept per view until an attribute changes or the
+  // view is read again.
+  const MOTION = '[data-motion="none"], [data-motion="full"]'
+  const motionOff = (el: Element) => el.closest(MOTION)?.getAttribute('data-motion') === 'none'
+  let quiet = new WeakMap<GlassView, boolean>()
+  let quietPage: boolean | undefined
+  const stillOf = (v: GlassView) => {
+    if (reduced.matches) return true
+    let off = quiet.get(v)
+    if (off === undefined) quiet.set(v, (off = motionOff(v.canvas)))
+    return off
+  }
   let dead = false
 
   // Colour resolving: paint any CSS colour into a 1×1 canvas and read it back.
@@ -3626,8 +3639,7 @@ function createEngine(): GlassEngine | null {
     if (dead) return
     const dt = last ? Math.min((now - last) / 1000, 1 / 30) : 1 / 60
     last = now
-    const still = reduced.matches
-    const target = pointer.active && !still ? 1 : 0
+    const target = pointer.active && !reduced.matches && !(quietPage ??= motionOff(document.documentElement)) ? 1 : 0
     const before = pointer.mix
     pointer.mix += (target - pointer.mix) * Math.min(1, dt * 6)
     if (Math.abs(pointer.mix - target) < 0.002) pointer.mix = target
@@ -3654,6 +3666,8 @@ function createEngine(): GlassEngine | null {
     let regroup = meltsChanged
     meltsChanged = false
     for (const v of views) {
+      if (v.dirty) quiet.delete(v)
+      const still = stillOf(v)
       const stepped = v.step(dt, still)
       // After the view's own springs: its `grow` is this frame's.
       const pulled = stepPull(v, dt, still)
@@ -3829,7 +3843,7 @@ function createEngine(): GlassEngine | null {
           heldHost = host
         }
       }
-      if (!held || !heldHost) return
+      if (!held || !heldHost || stillOf(held)) return
       const p = pulledOf(held)
       // The host's own translate is read while the pull's is off it.
       if (!p.moved) {
@@ -4015,6 +4029,11 @@ function createEngine(): GlassEngine | null {
   })
   new MutationObserver(invalidateAll).observe(document.body, { attributes: true, attributeFilter: ['data-theme'], subtree: true })
   window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', invalidateAll)
+  new MutationObserver(() => {
+    quiet = new WeakMap()
+    quietPage = undefined
+    wake()
+  }).observe(document.documentElement, { attributes: true, attributeFilter: ['data-motion'], subtree: true })
   // A radial bend scales with the viewport.
   window.addEventListener('resize', invalidateAll, { passive: true })
   glCanvas.addEventListener('webglcontextlost', () => {

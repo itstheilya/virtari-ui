@@ -5,6 +5,7 @@
 // it. The renderer (WebGL2) is fetched the first time the mode is on, so an app that never turns
 // it on never loads it. Until it is there, and wherever it cannot run, the CSS look stays.
 
+import type { FollowLens, FollowLensKind } from './follow-lens'
 import type { GlassLayer } from './layer'
 import { GLASS_PARTS, type GlassPart } from './parts'
 
@@ -15,6 +16,14 @@ export type LiquidGlassOptions = {
 
 const MODE = '[data-surface-style="liquid-glass"]'
 const SELECTOR = GLASS_PARTS.map((part) => part.selector).join(',')
+/** The parts whose selection or knob travels as a lens (follow-lens.ts), on top of whatever glass they are made of. */
+const LENSES: [string, FollowLensKind][] = [
+  ['.vds-tabs-list[data-animated="true"]:is([data-variant="segmented"], [data-variant="pills"])', 'track'],
+  ['.vds-bottom-nav:not([data-variant="underline"])', 'bar'],
+  ['.vds-switch', 'switch'],
+  ['.vds-slider', 'slider'],
+]
+const LENS_SELECTOR = LENSES.map(([selector]) => selector).join(',')
 /** A part's look is read when its glass is made: a change of these makes it anew. */
 const LOOK = ['data-variant', 'data-effect', 'data-animation', 'data-surface', 'data-vds-liquid']
 
@@ -28,7 +37,9 @@ export function enableLiquidGlass({ root }: LiquidGlassOptions = {}): () => void
   const scope = root ?? document.documentElement
   const plain = window.matchMedia(PLAIN)
   const layers = new Map<HTMLElement, { layer: GlassLayer; look: string }>()
-  let create: typeof import('./layer').createGlassLayer | null = null
+  const lenses = new Map<HTMLElement, FollowLens>()
+  let create: typeof import('./follow-lens').createGlassLayer | null = null
+  let follow: typeof import('./follow-lens').createFollowLens | null = null
   let loading = false
   let stopped = false
   let frame = 0
@@ -41,11 +52,14 @@ export function enableLiquidGlass({ root }: LiquidGlassOptions = {}): () => void
     if (stopped) return
     const on = !plain.matches && (scope.closest(MODE) || scope.matches(MODE) || scope.querySelector(MODE))
     const wanted = on ? [...scope.querySelectorAll<HTMLElement>(SELECTOR)].filter(isGlass) : []
-    if (wanted.length && !create) {
+    const lensed = on ? [...scope.querySelectorAll<HTMLElement>(LENS_SELECTOR)].filter(isGlass) : []
+    if ((wanted.length || lensed.length) && !create) {
       if (loading) return
       loading = true
-      void import('./layer').then((module) => {
+      // The layers and the lenses come as one file.
+      void import('./follow-lens').then((module) => {
         create = module.createGlassLayer
+        follow = module.createFollowLens
         sync()
       })
       return
@@ -67,11 +81,27 @@ export function enableLiquidGlass({ root }: LiquidGlassOptions = {}): () => void
       const layer = options && create?.(el, options)
       if (layer) layers.set(el, { layer, look: lookOf(el) })
     }
+    const lit = new Set(lensed)
+    for (const [el, lens] of lenses) {
+      if (lit.has(el)) continue
+      lens.destroy()
+      lenses.delete(el)
+    }
+    for (const el of lensed) {
+      const had = lenses.get(el)
+      if (had) {
+        for (const node of had.nodes) if (node.parentElement !== el) el.append(node)
+        continue
+      }
+      const kind = LENSES.find(([selector]) => el.matches(selector))?.[1]
+      const lens = kind && follow?.(el, kind)
+      if (lens) lenses.set(el, lens)
+    }
   }
   const soon = () => {
     frame ||= requestAnimationFrame(sync)
   }
-  const isOurs = (node: Node) => node instanceof HTMLCanvasElement && node.hasAttribute('data-vds-glass-canvas')
+  const isOurs = (node: Node) => node instanceof HTMLElement && (node.hasAttribute('data-vds-glass-canvas') || node.hasAttribute('data-vds-glass-lens') || node.hasAttribute('data-vds-glass-pill'))
   const watcher = new MutationObserver((records) => {
     for (const record of records) {
       if (record.type === 'childList' && ![...record.addedNodes, ...record.removedNodes].some((n) => n instanceof Element && (!isOurs(n) || record.removedNodes.length))) continue
@@ -80,8 +110,9 @@ export function enableLiquidGlass({ root }: LiquidGlassOptions = {}): () => void
   })
   const themes = new MutationObserver(() => {
     for (const { layer } of layers.values()) layer.refresh()
+    for (const lens of lenses.values()) lens.refresh()
   })
-  watcher.observe(scope, { childList: true, subtree: true, attributes: true, attributeFilter: ['data-surface-style', ...LOOK] })
+  watcher.observe(scope, { childList: true, subtree: true, attributes: true, attributeFilter: ['data-surface-style', 'data-animated', ...LOOK] })
   themes.observe(document.documentElement, { attributes: true, subtree: true, attributeFilter: ['data-theme'] })
   plain.addEventListener('change', soon)
   sync()
@@ -94,5 +125,7 @@ export function enableLiquidGlass({ root }: LiquidGlassOptions = {}): () => void
     plain.removeEventListener('change', soon)
     for (const { layer } of layers.values()) layer.destroy()
     layers.clear()
+    for (const lens of lenses.values()) lens.destroy()
+    lenses.clear()
   }
 }

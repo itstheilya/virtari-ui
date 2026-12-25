@@ -1,4 +1,4 @@
-import { cn, prefersReducedMotion, useDirection } from "@virtari-packages/utils";
+import { cn, useReducedMotion, useDirection } from "@virtari-packages/utils";
 import { useEffect, useRef, useState, type FocusEvent, type Ref, type ReactNode, type ComponentPropsWithoutRef } from "react";
 import {
   Button,
@@ -339,16 +339,17 @@ export function Carousel({
   const direction = useDirection(rootRef);
 
   /* A slide change is a jump under reduced motion. Read after mount: the server cannot know. */
-  const [speed, setSpeed] = useState(SLIDE_MS);
-  useEffect(() => {
-    const query = window.matchMedia?.("(prefers-reduced-motion: reduce)");
-    const update = () => setSpeed(prefersReducedMotion() ? 0 : SLIDE_MS);
-    update();
-    query?.addEventListener("change", update);
-    return () => query?.removeEventListener("change", update);
-  }, []);
+  const speed = useReducedMotion(rootRef) ? 0 : SLIDE_MS;
 
   const autoplays = Boolean(autoplay) && speed !== 0;
+  /* Swiper keeps a running autoplay when the option goes away, and does not start one that comes back. */
+  const autoplayed = useRef(autoplays);
+  useEffect(() => {
+    if (autoplayed.current === autoplays || !swiper || swiper.destroyed) return;
+    autoplayed.current = autoplays;
+    if (autoplays) swiper.autoplay?.start();
+    else swiper.autoplay?.stop();
+  }, [swiper, autoplays]);
 
   const modules = resolveModules({
     navigation,
