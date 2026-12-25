@@ -138,13 +138,48 @@ for (const [name, width, height] of [["desktop", 1280, 900], ["phone", 390, 844]
   await drag();
   await shot("dark");
   await page.mouse.up();
+  // The page behind the glass is given other content, and then its old content back: the glass shows what is there.
+  await page.mouse.move(2, 2);
+  await page.waitForTimeout(1500);
+  await shot("before");
+  await page.evaluate(() => {
+    const cover = Object.assign(document.createElement("div"), { id: "cover" });
+    cover.style.cssText = "position:absolute;inset:0;background:rgb(0 200 60)";
+    document.querySelector(".lab-hero__scene").append(cover);
+  });
+  await page.waitForTimeout(2000);
+  await shot("covered");
+  await page.evaluate(() => document.getElementById("cover").remove());
+  await page.waitForTimeout(2000);
+  await shot("after");
+  const apart = (a, b) => Math.max(...looks[a].mean.map((c, i) => Math.abs(c - looks[b].mean[i])));
+  // A page that comes in through a filter is the box its glass is placed in until the filter goes.
+  const beside = await page.evaluate(async () => {
+    const wait = (ms) => new Promise((done) => setTimeout(done, ms));
+    const view = document.createElement("div");
+    view.style.cssText = "position:static;margin:24px;filter:opacity(0.2);transition:filter 100ms";
+    const input = Object.assign(document.createElement("input"), { className: "vds-input" });
+    view.append(input);
+    document.querySelector(".lab-hero").before(view);
+    view.scrollIntoView({ block: "center", behavior: "instant" });
+    await wait(2500);
+    const drawn = "vdsGlassReady" in input.dataset;
+    view.style.filter = "none";
+    await wait(2000);
+    const canvas = view.querySelector("canvas")?.getBoundingClientRect();
+    const box = input.getBoundingClientRect();
+    view.remove();
+    return { drawn, off: canvas ? Math.round(Math.max(Math.abs(canvas.x + canvas.width / 2 - box.x - box.width / 2), Math.abs(canvas.y + canvas.height / 2 - box.y - box.height / 2))) : null };
+  });
+  const swap = { covered: apart("before", "covered"), after: apart("before", "after"), ...beside };
   const info = await page.evaluate(() => {
     const gl = document.createElement("canvas").getContext("webgl2");
     const names = gl?.getExtension("WEBGL_debug_renderer_info");
     return { agent: navigator.userAgent, gpu: gl?.getParameter(names ? names.UNMASKED_RENDERER_WEBGL : gl.RENDERER) ?? "no WebGL2", glass: document.querySelectorAll("[data-vds-glass-ready]").length };
   });
-  console.log(JSON.stringify({ engine, name, ready, moving, looks, ...info, errors }));
+  console.log(JSON.stringify({ engine, name, ready, moving, looks, swap, ...info, errors }));
   failed ||= !ready || errors.length > 0 || Object.values(looks).some((look) => look.spread < 3);
+  failed ||= swap.covered < 25 || swap.after > 6 || !swap.drawn || swap.off === null || swap.off > 24;
   await page.close();
 }
 await browser.close();

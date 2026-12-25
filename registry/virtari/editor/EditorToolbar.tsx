@@ -879,6 +879,29 @@ export function EditorToolbar({
       data-read-only={readOnly || undefined}
       data-source-mode={sourceModeActive || undefined}
     >
+      <div className="vds-editor-toolbar-bar">
+        {features.history ? (
+          <div
+            role="group"
+            className="vds-editor-toolbar-group vds-editor-toolbar-history"
+            aria-label="History"
+          >
+            <ToolbarButton
+              label="Undo"
+              disabled={historyControlsDisabled || !canUndo}
+              onClick={() => undo(editor)}
+            >
+              <Icon icon={IconArrowBackUp} size="sm" />
+            </ToolbarButton>
+            <ToolbarButton
+              label="Redo"
+              disabled={historyControlsDisabled || !canRedo}
+              onClick={() => redo(editor)}
+            >
+              <Icon icon={IconArrowForwardUp} size="sm" />
+            </ToolbarButton>
+          </div>
+        ) : null}
       <ScrollArea
         className="vds-editor-toolbar-scroll"
         orientation="horizontal"
@@ -890,29 +913,6 @@ export function EditorToolbar({
         hideScrollbar
       >
         <div className="vds-editor-toolbar-row">
-          {features.history ? (
-            <div
-              role="group"
-              className="vds-editor-toolbar-group vds-editor-toolbar-group-sticky"
-              aria-label="History"
-            >
-              <ToolbarButton
-                label="Undo"
-                disabled={historyControlsDisabled || !canUndo}
-                onClick={() => undo(editor)}
-              >
-                <Icon icon={IconArrowBackUp} size="sm" />
-              </ToolbarButton>
-              <ToolbarButton
-                label="Redo"
-                disabled={historyControlsDisabled || !canRedo}
-                onClick={() => redo(editor)}
-              >
-                <Icon icon={IconArrowForwardUp} size="sm" />
-              </ToolbarButton>
-            </div>
-          ) : null}
-
           <div
             role="group"
             className="vds-editor-toolbar-group vds-editor-toolbar-rich-group"
@@ -1357,6 +1357,7 @@ export function EditorToolbar({
           ) : null}
         </div>
       </ScrollArea>
+      </div>
 
       {linkEditorOpen ? (
         <div className="vds-editor-toolbar-link-row">
