@@ -14,7 +14,7 @@ import * as PopperPrimitive from '../popper';
 import { createPopperScope } from '../popper';
 import { Portal as PortalPrimitive } from '../portal';
 import { Primitive } from '../primitive';
-import { controlName } from '../primitive/control-name';
+import { controlName } from '../control-name';
 import { createSlot } from '../slot';
 import { useCallbackRef } from '../use-callback-ref';
 import { useControllableState } from '../use-controllable-state';

@@ -8,7 +8,7 @@ import { useDirection } from '../direction';
 import { usePrevious } from '../use-previous';
 import { useSize } from '../use-size';
 import { Primitive } from '../primitive';
-import { useFieldsetDisabled } from '../primitive/use-fieldset-disabled';
+import { useFieldsetDisabled } from '../use-fieldset-disabled';
 import { createCollection } from '../collection';
 
 import type { Scope } from '../context';

@@ -6,7 +6,7 @@
 export function controlName(
   control: HTMLElement | null | undefined,
   useText = false
-): { "aria-label"?: string; "aria-labelledby"?: string } {
+): { 'aria-label'?: string; 'aria-labelledby'?: string } {
   if (!control) return {};
   const labelledBy = control.getAttribute('aria-labelledby');
   if (labelledBy) return { 'aria-labelledby': labelledBy };

@@ -581,7 +581,7 @@ export function getReleaseTiming(
 Source: `packages/react-drawer/src/utils.ts`
 
 ```tsx
-export function getBackgroundTransformOrigin(direction: Direction, rtl = false): string;
+export function getBackgroundTransformOrigin(direction: Direction, rtl = false, wrapper?: DOMRect): string;
 ```
 
 Source: `packages/react-drawer/src/utils.ts`

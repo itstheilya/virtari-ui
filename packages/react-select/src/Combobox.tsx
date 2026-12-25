@@ -30,7 +30,7 @@ import {
   type UseComboboxProps,
 } from "./use-combobox";
 import { useComboboxVirtualizer } from "./virtualizer";
-import { controlName } from "./control-name";
+import { controlName } from "@virtari-packages/primitives/control-name";
 import type { SelectSize, SelectAppearance } from "./Select";
 
 export type ComboboxSize = SelectSize;

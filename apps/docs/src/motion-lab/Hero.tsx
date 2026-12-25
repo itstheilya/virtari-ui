@@ -4,10 +4,10 @@ import { Button } from "@virtari-packages/react-button";
 import { Card, CardDescription, CardTitle } from "@virtari-packages/react-card";
 import { IconBell, IconHeart, IconHome, IconPlayerPlay, IconSearch, IconUser } from "@virtari-packages/react-icons";
 import { SegmentedControl, SegmentedControlItem } from "@virtari-packages/react-segmented-control";
-import { Shader, fluted, mesh, silk } from "@virtari-packages/react-shaders";
+import { Shader, fluted, mesh, silk, type ShaderDefinition } from "@virtari-packages/react-shaders";
 
 const RANGES = ["Day", "Week", "Month", "Year"];
-const SCENES = { grid: null, mesh, silk, fluted };
+const SCENES = { grid: null, mesh, silk, fluted } satisfies Record<string, ShaderDefinition | null>;
 type Scene = keyof typeof SCENES;
 const NAV = [["Home", IconHome], ["Search", IconSearch], ["Alerts", IconBell], ["Profile", IconUser]] as const;
 
@@ -16,7 +16,7 @@ export function Hero() {
   const [range, setRange] = useState("Week");
   const [scene, setScene] = useState<Scene>("mesh");
   const [place, setPlace] = useState("Home");
-  const shader = SCENES[scene];
+  const shader: ShaderDefinition | null = SCENES[scene];
   return (
     <section className="lab-hero" aria-label="Liquid glass tabs">
       <div className="lab-hero__scene" data-scene={scene} aria-hidden="true">

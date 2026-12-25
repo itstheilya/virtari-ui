@@ -3,7 +3,7 @@ import { composeEventHandlers } from '../event-handlers';
 import { useComposedRefs } from '../compose-refs';
 import { createContextScope } from '../context';
 import { Primitive } from '../primitive';
-import { useFieldsetDisabled } from '../primitive/use-fieldset-disabled';
+import { useFieldsetDisabled } from '../use-fieldset-disabled';
 import * as RovingFocusGroup from '../roving-focus';
 import { createRovingFocusGroupScope } from '../roving-focus';
 import { useControllableState } from '../use-controllable-state';

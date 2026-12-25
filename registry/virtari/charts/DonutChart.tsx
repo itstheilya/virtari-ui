@@ -1,8 +1,8 @@
 import { createFormatter, seriesLabel, type ChartFormat, type ChartSlice } from "../../lib/charts-core";
-import { useMemo, useState, type ReactNode } from "react";
+import { useMemo, useState, type CSSProperties, type ReactNode } from "react";
 import { Pie, PieChart, Sector, type PieSectorShapeProps } from "recharts";
 import { chartColor } from "./color";
-import { ChartFrame, type ChartBaseProps } from "./ChartFrame";
+import { ChartFrame, type ChartBaseProps, type FrameState } from "./ChartFrame";
 import { ChartValue } from "./ChartValue";
 import { useCurveMotion } from "./parts";
 
@@ -35,9 +35,9 @@ export function DonutChart({ data, caption, thickness = 0.32, half, legend = tru
       table={{ head: ["", String(caption ?? "Σ"), "%"], rows: data.map((s) => [seriesLabel(s), write(s.value), share(s)]) }}
       summary={data.map((s) => `${seriesLabel(s)} ${write(s.value)} (${share(s)})`).join(", ")}
     >
-      {({ focus, setFocus, setActive, height, rtl }) => (
+      {({ focus, setFocus, setActive, height, rtl, name }) => (
         <DonutPlot
-          data={data} total={total} caption={caption} thickness={thickness} half={half} focus={focus} height={height} rtl={rtl}
+          name={name} data={data} total={total} caption={caption} thickness={thickness} half={half} focus={focus} height={height} rtl={rtl}
           format={frame.format} locale={frame.locale} onSelect={onSelect}
           onFocus={(slice) => {
             setFocus(slice?.key ?? null);
@@ -50,6 +50,7 @@ export function DonutChart({ data, caption, thickness = 0.32, half, legend = tru
 }
 
 interface DonutPlotProps {
+  name: FrameState["name"];
   data: readonly ChartSlice[];
   total: number;
   caption?: ReactNode;
@@ -64,7 +65,7 @@ interface DonutPlotProps {
   onSelect?: DonutChartProps["onSelect"];
 }
 
-function DonutPlot({ data, total, caption, thickness, half, focus, height, rtl, format, locale, onFocus, onSelect }: DonutPlotProps) {
+function DonutPlot({ name, data, total, caption, thickness, half, focus, height, rtl, format, locale, onFocus, onSelect }: DonutPlotProps) {
   const motion = useCurveMotion();
   const [cursor, setCursor] = useState(-1);
   const active = data.find((slice) => slice.key === focus);
@@ -81,6 +82,7 @@ function DonutPlot({ data, total, caption, thickness, half, focus, height, rtl, 
       tabIndex={0}
       role="group"
       aria-roledescription="chart"
+      {...name}
       onKeyDown={(event) => {
         const step = event.key === "ArrowRight" || event.key === "ArrowDown" ? 1 : event.key === "ArrowLeft" || event.key === "ArrowUp" ? -1 : 0;
         const slice = data[cursor];
@@ -128,8 +130,12 @@ function DonutPlot({ data, total, caption, thickness, half, focus, height, rtl, 
           }}
         />
       </PieChart>
-      <div className="vds-chart-center" data-half={half || undefined} dir={rtl ? "rtl" : "ltr"} role="status">
-        <ChartValue value={active?.value ?? total} format={format} locale={locale} />
+      <div
+        className="vds-chart-center" data-half={half || undefined} dir={rtl ? "rtl" : "ltr"} role="status"
+        /* The hole as a share of the radius the pie is drawn from, less the curve at the height of the text. */
+        style={{ "--_hole": (parseFloat(radius) / 100) * (1 - thickness) * 0.9 } as CSSProperties}
+      >
+        <ChartValue tight value={active?.value ?? total} format={format} locale={locale} />
         <span className="vds-chart-caption">{active ? seriesLabel(active) : caption}</span>
       </div>
     </div>

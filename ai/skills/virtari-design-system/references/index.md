@@ -94,7 +94,7 @@ These paths are relative to the installed skill bundle root. Load the focused sk
 ## Web foundation packages
 
 - `virtari-charts-core/SKILL.md` — Chart types, number formats, springs, mark sizes and path geometry shared by the web and React Native charts, without DOM or React.
-- `virtari-cli/SKILL.md` — Source-first CLI that installs editable Virtari React and CSS files with transitive dependencies, conflict protection, diffing, and health checks.
+- `virtari-cli/SKILL.md` — Source-first CLI that installs editable Virtari source for React and React Native with transitive dependencies, protection of edited files, line diffs, the design-rule check and health checks.
 - `virtari-color-engine/SKILL.md` — Framework-agnostic OKLCH scale generation, brand-aware neutral recommendations, accent harmony suggestions, WCAG contrast selection and portable Virtari theme export.
 - `virtari-core/SKILL.md` — Global CSS reset, cascade ordering, base typography, focus, native scrolling and visually hidden helpers.
 - `virtari-shaders-core/SKILL.md` — Shader sources, palettes, strengths and cost limits shared by the web and React Native shader packs, without DOM or React.
