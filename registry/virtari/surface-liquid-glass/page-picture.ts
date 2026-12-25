@@ -752,10 +752,10 @@ export type DomSnapshotOptions = {
   /**
    * Filled in by the walk, for a caller that wants to know whether its picture survives a scroll:
    * `pinned` gets every fixed or sticky element met, `touched` says one of them reaches the region,
-   * and `loose` that something painted may move by itself (an animation, an inline transform, a fixed background).
+   * `loose` what of the painted may move by itself (an animation, an inline transform), and `fixed` that a background stays with the viewport.
    * `text` says that a line of text was painted inside `within` (a viewport rectangle).
    */
-  found?: { pinned: Element[]; touched: boolean; loose: boolean; text?: boolean; within?: { left: number; top: number; right: number; bottom: number } }
+  found?: { pinned: Element[]; touched: boolean; loose: Element[]; fixed?: boolean; text?: boolean; within?: { left: number; top: number; right: number; bottom: number } }
 }
 
 /**
@@ -819,7 +819,7 @@ export function textBehind(host: Element) {
   if (!ctx) return false
   probe.width = probe.height = 1
   const r = host.getBoundingClientRect()
-  const found = { pinned: [] as Element[], touched: false, loose: false, text: false, within: r }
+  const found = { pinned: [] as Element[], touched: false, loose: [] as Element[], fixed: false, text: false, within: r }
   drawDom(ctx, document.body, { origin: r, region: r, behind: host, skip: (el) => el === host || el.hasAttribute('data-vds-glass-skip'), found })
   return found.text
 }
@@ -917,13 +917,11 @@ export function drawDom(ctx: CanvasRenderingContext2D, root: Element, options: D
     if (isEmpty(rect) || !intersects(rect)) return
     if (found) {
       if (isDeferred) found.touched = true
-      else if (!found.loose) {
+      else {
         // A transform from a stylesheet stays put (a centred box); one written inline is a script's, and may follow the scroll.
         const inline = (element as HTMLElement).style as CSSStyleDeclaration | undefined
-        found.loose =
-          style.animationName !== 'none' ||
-          (style.backgroundImage !== 'none' && style.backgroundAttachment.includes('fixed')) ||
-          (!!inline && !!(inline.transform || inline.translate || inline.rotate || inline.scale))
+        if (style.animationName !== 'none' || (!!inline && !!(inline.transform || inline.translate || inline.rotate || inline.scale))) found.loose.push(element)
+        if (style.backgroundImage !== 'none' && style.backgroundAttachment.includes('fixed')) found.fixed = true
       }
     }
     const box: Box = { x: rect.left - originX, y: rect.top - originY, w: rect.width, h: rect.height }

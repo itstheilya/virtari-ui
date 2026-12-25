@@ -463,6 +463,11 @@ export type GlassView = {
    * (GlassLayer does). The list is replaced only when the glass it names changes.
    */
   near?: Element[]
+  /**
+   * Set by the engine before it asks for the layers: the textures it has are the right size and
+   * hold all the glass reads. A painter that then returns `false` need not have painted anything.
+   */
+  textured?: boolean
 }
 ```
 
@@ -828,10 +833,10 @@ export type DomSnapshotOptions = {
   /**
    * Filled in by the walk, for a caller that wants to know whether its picture survives a scroll:
    * `pinned` gets every fixed or sticky element met, `touched` says one of them reaches the region,
-   * and `loose` that something painted may move by itself (an animation, an inline transform, a fixed background).
+   * `loose` what of the painted may move by itself (an animation, an inline transform), and `fixed` that a background stays with the viewport.
    * `text` says that a line of text was painted inside `within` (a viewport rectangle).
    */
-  found?: { pinned: Element[]; touched: boolean; loose: boolean; text?: boolean; within?: { left: number; top: number; right: number; bottom: number } }
+  found?: { pinned: Element[]; touched: boolean; loose: Element[]; fixed?: boolean; text?: boolean; within?: { left: number; top: number; right: number; bottom: number } }
 }
 ```
 

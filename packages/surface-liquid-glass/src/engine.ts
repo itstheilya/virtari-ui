@@ -341,6 +341,11 @@ export type GlassView = {
    * (GlassLayer does). The list is replaced only when the glass it names changes.
    */
   near?: Element[]
+  /**
+   * Set by the engine before it asks for the layers: the textures it has are the right size and
+   * hold all the glass reads. A painter that then returns `false` need not have painted anything.
+   */
+  textured?: boolean
 }
 
 export type GlassEngine = {
@@ -3293,7 +3298,8 @@ function createEngine(): GlassEngine | null {
           l.front.ctx!.setTransform(dpr, 0, 0, dpr, 0, 0)
         }
         // A painter that says nothing changed keeps the textures it already has.
-        fresh = r.paint(l.back.ctx!, (l.front ?? front).ctx!) === false && sized && held
+        v.textured = sized && held
+        fresh = r.paint(l.back.ctx!, (l.front ?? front).ctx!) === false && v.textured
         if (!fresh) {
           layers = l
           p.w = devW
