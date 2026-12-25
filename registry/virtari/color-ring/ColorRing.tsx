@@ -6,6 +6,7 @@ import { cn } from "../../lib/utils/cn";
 import { prefersReducedMotion } from "../../lib/utils/spring";
 import { useFormReset } from "../../lib/utils/useFormReset";
 import { hueColor } from "./color";
+import { dropShape } from "./drop";
 import { Turn, between, whole, wrap } from "./turn";
 
 export type ColorRingSize = "sm" | "md" | "lg" | "full";
@@ -49,8 +50,8 @@ const FINGER = 24;
 /** How far out the bead sits, as a part of the width. */
 const BEAD_AT = 0.398;
 const PULL = 7;
-/** The blur that joins the drops, as a part of the width. */
-const GOO = 7 / 340;
+/** The outlines of the drops: the bead, the bead while it is held, and the one that trails it. */
+const SHAPES = { "--_drop": dropShape(1), "--_drop-held": dropShape(1.18), "--_drop-late": dropShape(0.72) };
 
 const degrees = (hue: number) => `${hue}°`;
 const useIsoLayoutEffect = typeof window === "undefined" ? useEffect : useLayoutEffect;
@@ -62,7 +63,6 @@ export function ColorRing({
   "aria-label": ariaLabel, "aria-labelledby": ariaLabelledBy, "aria-describedby": ariaDescribedBy, ...props
 }: ColorRingProps) {
   const uid = useId();
-  const goo = `vds-color-ring-${uid.replace(/[^\w-]/g, "")}`;
   const [turn] = useState(() => new Turn(value ?? defaultValue));
   /** Drawn by React once, so a server page shows the right hue. After that the turn writes it. */
   const [first] = useState(() => wrap(value ?? defaultValue));
@@ -71,7 +71,6 @@ export function ColorRing({
   const lead = useRef<HTMLElement>(null);
   const late = useRef<HTMLElement>(null);
   const dot = useRef<HTMLElement>(null);
-  const blur = useRef<SVGFEGaussianBlurElement>(null);
   const grip = useRef<{ id: number; offset: number } | null>(null);
   useImperativeHandle(ref, () => root.current!);
   useImperativeHandle(inputRef, () => input.current!);
@@ -84,25 +83,22 @@ export function ColorRing({
 
   useIsoLayoutEffect(() => {
     const el = root.current!;
+    let painted = -1;
     turn.place = (at) => {
       lead.current!.style.rotate = dot.current!.style.rotate = `${at.lead.toFixed(2)}deg`;
       late.current!.style.rotate = `${at.late.toFixed(2)}deg`;
-      const hue = wrap(at.lead);
-      el.style.setProperty("--_hue", hue.toFixed(1));
+      // The turn itself paints nothing. A new color does, so it waits for the next whole degree.
+      const hue = whole(at.lead);
+      if (hue === painted) return;
+      painted = hue;
+      el.style.setProperty("--_hue", String(hue));
       el.style.setProperty("--_color", hueColor(hue));
     };
     turn.still = () => prefersReducedMotion(el);
     turn.onTurn = (hue) => latest.current.onTurn?.(hue);
     turn.onRest = (hue) => latest.current.onTurnEnd?.(hue);
     turn.draw();
-    const fit = () => blur.current?.setAttribute("stdDeviation", (el.offsetWidth * GOO).toFixed(2));
-    fit();
-    const watch = typeof ResizeObserver === "undefined" ? null : new ResizeObserver(fit);
-    watch?.observe(el);
-    return () => {
-      watch?.disconnect();
-      turn.destroy();
-    };
+    return () => turn.destroy();
   }, [turn]);
 
   /** Back to what the consumer holds, which may not be what was asked for. */
@@ -195,17 +191,10 @@ export function ColorRing({
       {...props}
       ref={root}
       className={cn("vds-color-ring", className)}
-      style={{ "--_hue": first, "--_color": hueColor(first), ...style } as CSSProperties}
+      style={{ "--_hue": first, "--_color": hueColor(first), ...SHAPES, ...style } as CSSProperties}
       data-size={size}
       data-disabled={disabled || undefined}
     >
-      <svg className="vds-color-ring-defs" aria-hidden="true" focusable="false">
-        <filter id={goo} colorInterpolationFilters="sRGB">
-          <feGaussianBlur ref={blur} in="SourceGraphic" stdDeviation="5" result="soft" />
-          <feColorMatrix in="soft" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 24 -10" result="goo" />
-          <feComposite in="SourceGraphic" in2="goo" operator="atop" />
-        </filter>
-      </svg>
       <input
         ref={input}
         className="vds-color-ring-input"
@@ -233,15 +222,15 @@ export function ColorRing({
         onPointerCancel={up}
         onLostPointerCapture={up}
       >
-        <span className="vds-color-ring-goo" style={{ filter: `url("#${goo}")` }} aria-hidden="true">
+        <span className="vds-color-ring-art" aria-hidden="true">
           <i className="vds-color-ring-band" />
-          <i ref={lead} className="vds-color-ring-bead" style={{ rotate: `${first}deg` }} />
           <i ref={late} className="vds-color-ring-bead" data-late="" style={{ rotate: `${first}deg` }} />
+          <i ref={lead} className="vds-color-ring-bead" style={{ rotate: `${first}deg` }} />
+          {marks?.map((mark) => (
+            <i key={mark} className="vds-color-ring-mark" style={{ rotate: `${mark}deg` }} />
+          ))}
+          <i ref={dot} className="vds-color-ring-dot" style={{ rotate: `${first}deg` }} />
         </span>
-        {marks?.map((mark) => (
-          <i key={mark} className="vds-color-ring-mark" style={{ rotate: `${mark}deg` }} aria-hidden="true" />
-        ))}
-        <i ref={dot} className="vds-color-ring-dot" style={{ rotate: `${first}deg` }} aria-hidden="true" />
       </div>
       <div className="vds-color-ring-core">
         <Core turn={turn} format={formatValue} label={label} labelId={`${uid}label`}>{children}</Core>

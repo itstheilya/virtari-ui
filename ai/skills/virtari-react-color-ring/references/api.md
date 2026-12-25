@@ -86,6 +86,12 @@ export function ColorRing({
 }: ColorRingProps);
 ```
 
+Source: `packages/react-color-ring/src/drop.ts`
+
+```tsx
+export function dropShape(size: number): string;
+```
+
 Source: `packages/react-color-ring/src/turn.ts`
 
 ```tsx
@@ -101,6 +107,7 @@ export interface TurnPlace {
 - `packages/react-color-ring/src/color.ts`
 - `packages/react-color-ring/src/ColorRing.css`
 - `packages/react-color-ring/src/ColorRing.tsx`
+- `packages/react-color-ring/src/drop.ts`
 - `packages/react-color-ring/src/index.ts`
 - `packages/react-color-ring/src/turn.ts`
 - `packages/react-color-ring/package.json`

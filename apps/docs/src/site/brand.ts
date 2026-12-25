@@ -42,7 +42,7 @@ const sheet = (scope: string) => {
    whole landing would take most of a frame. The rest is painted once, when the turn has settled. */
 const settled = sheet(".landing"), live = sheet(".landing [data-live]");
 
-/** Colors the parts marked `data-live` in a hue. Cheap enough for every frame. */
+/** Colors the parts marked `data-live` in a hue. For while the ring turns. */
 export const paintLive = (hue: number) => live.paint(hue);
 /** Colors the whole landing in a hue. */
 export function paintBrand(hue: number) { settled.paint(hue); live.clear(); }

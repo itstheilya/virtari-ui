@@ -83,9 +83,10 @@
     -webkit-backdrop-filter: var(--vds-control-backdrop, none);
     backdrop-filter: var(--vds-control-backdrop, none);
   }
-  /* Content of a blurred card is not blurred again. */
+  /* Content of a blurred card is not blurred again: a checkbox card in it has only the card behind it. */
   .vds-card:not([data-variant="ghost"]) > * {
     --vds-control-backdrop: none;
+    --vds-surface-backdrop: none;
   }
 
   .vds-card[data-interactive]:hover {

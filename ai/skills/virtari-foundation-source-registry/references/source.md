@@ -2723,6 +2723,11 @@ Read [source-registry.md](../../virtari-design-system/references/source-registry
           "target": "~/src/virtari/components/color-ring/ColorRing.tsx"
         },
         {
+          "path": "registry/virtari/color-ring/drop.ts",
+          "type": "registry:file",
+          "target": "~/src/virtari/components/color-ring/drop.ts"
+        },
+        {
           "path": "registry/virtari/color-ring/index.ts",
           "type": "registry:file",
           "target": "~/src/virtari/components/color-ring/index.ts"

@@ -25,12 +25,6 @@
     &:has(> .vds-color-ring-input:disabled) { opacity: var(--vds-opacity-disabled, 0.5); }
   }
 
-  .vds-color-ring-defs {
-    position: absolute;
-    inline-size: 0;
-    block-size: 0;
-  }
-
   /* The real control: it holds the focus, the name and the form value. The ring around it reads the pointer. */
   .vds-color-ring-input {
     position: absolute;
@@ -47,8 +41,6 @@
     position: absolute;
     inset: 0;
     border-radius: 50%;
-    /* The turned layers are squares: their corners would give a narrow page something to scroll to. */
-    overflow: clip;
     cursor: grab;
     touch-action: none;
     forced-color-adjust: none;
@@ -57,9 +49,11 @@
     .vds-color-ring:has(> .vds-color-ring-input:disabled) & { cursor: not-allowed; touch-action: auto; }
   }
 
-  .vds-color-ring-goo {
+  /* A turned box is square: its corners would give a narrow page something to scroll to. */
+  .vds-color-ring-art {
     position: absolute;
     inset: 0;
+    overflow: clip;
     pointer-events: none;
   }
 
@@ -68,43 +62,73 @@
     inset: 6%;
     border-radius: 50%;
     background: conic-gradient(in oklch longer hue, oklch(0.68 0.17 0), oklch(0.68 0.17 360));
-    mask: radial-gradient(closest-side, transparent 81%, var(--vds-color-black) 82%);
+    mask: radial-gradient(closest-side, transparent 80.5%, var(--vds-color-black) 81.3%);
   }
 
+  /* A drop is a small box at the top of the ring that turns around the middle of it. It has a layer of its own, so a
+     turn moves what is drawn already: no filter, and the band is painted once. */
   .vds-color-ring-bead,
   .vds-color-ring-dot,
   .vds-color-ring-mark {
     position: absolute;
-    inset: 0;
+    inset-block-start: 0;
+    inset-inline-start: 36%;
+    inline-size: 28%;
+    block-size: 22%;
+    transform-origin: 50% calc(100% * 50 / 22);
     pointer-events: none;
-
-    &::before {
-      content: "";
-      position: absolute;
-      inset-block-start: 2.2%;
-      inset-inline: 0;
-      margin-inline: auto;
-      inline-size: 16%;
-      aspect-ratio: 1;
-      border-radius: 50%;
-    }
   }
+  .vds-color-ring-bead,
+  .vds-color-ring-dot { will-change: rotate; }
 
+  /* The liquid around the bead is a piece of the band: the same gradient, turned back by the turn of the box. */
   .vds-color-ring-bead::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: conic-gradient(from calc(var(--_hue) * -1deg) at 50% calc(100% * 50 / 22) in oklch longer hue, oklch(0.68 0.17 0), oklch(0.68 0.17 360));
+    clip-path: var(--_drop);
+    transition: clip-path var(--vds-spring-press-duration, 340ms) var(--vds-spring-press, ease-out);
+  }
+  .vds-color-ring-bead::after {
+    content: "";
+    position: absolute;
+    inset-block-start: calc(100% * 2.07 / 22);
+    inset-inline: 0;
+    margin-inline: auto;
+    inline-size: calc(100% * 16 / 28);
+    aspect-ratio: 1;
+    border-radius: 50%;
     background: oklch(0.68 0.17 calc(var(--_hue) * 1deg));
     transition: scale var(--vds-spring-press-duration, 340ms) var(--vds-spring-press, ease-out);
   }
-  .vds-color-ring-bead[data-late]::before { scale: 0.72; }
-  .vds-color-ring[data-held] .vds-color-ring-bead:not([data-late])::before { scale: 1.18; }
+  .vds-color-ring-bead[data-late] {
+    &::before { clip-path: var(--_drop-late); }
+    &::after { scale: 0.72; }
+  }
+  .vds-color-ring[data-held] .vds-color-ring-bead:not([data-late]) {
+    &::before { clip-path: var(--_drop-held); }
+    &::after { scale: 1.18; }
+  }
 
-  .vds-color-ring-dot::before {
-    scale: 0.36;
+  .vds-color-ring-dot::before,
+  .vds-color-ring-mark::before {
+    content: "";
+    position: absolute;
+    inset-inline: 0;
+    margin-inline: auto;
+    aspect-ratio: 1;
+    border-radius: 50%;
     background: var(--vds-color-white);
-    box-shadow: 0 1px 3px var(--vds-color-black-a6);
+  }
+  .vds-color-ring-dot::before {
+    inset-block-start: calc(100% * 7.32 / 22);
+    inline-size: calc(100% * 5.76 / 28);
+    box-shadow: 0 0.4px 1px var(--vds-color-black-a6);
   }
   .vds-color-ring-mark::before {
-    scale: 0.14;
-    background: var(--vds-color-white);
+    inset-block-start: calc(100% * 9.08 / 22);
+    inline-size: calc(100% * 2.24 / 28);
   }
 
   .vds-color-ring-core {
@@ -143,7 +167,9 @@
   .vds-color-ring:is([data-size="lg"], [data-size="full"]) .vds-color-ring-label { font-size: var(--vds-text-sm); }
 
   @media (prefers-reduced-motion: reduce) {
-    .vds-color-ring-bead::before { transition: none; }
+    .vds-color-ring-bead::before,
+    .vds-color-ring-bead::after { transition: none; }
   }
-  [data-motion="none"] .vds-color-ring-bead::before { transition: none; }
+  [data-motion="none"] .vds-color-ring-bead::before,
+  [data-motion="none"] .vds-color-ring-bead::after { transition: none; }
 }
