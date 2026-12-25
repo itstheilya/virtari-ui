@@ -13,7 +13,7 @@ Copy the source into an app that is [set up for Virtari Native](https://github.c
 npx virtari add theme-switch
 ```
 
-It uses `react-native-reanimated`, `react-native-svg`. The package itself is not on a registry yet.
+It uses `react-native-gesture-handler`, `react-native-reanimated`, `react-native-svg`, `react-native-worklets`. The package itself is not on a registry yet.
 
 The app needs one `VirtariProvider` at its root. See the [Virtari Native README](https://github.com/itstheilya/virtari-ui/tree/main/native#readme).
 
@@ -39,7 +39,7 @@ From the example page (`Looks`):
 ## Good to know
 
 - Control it with checked and onCheckedChange, and pass the result to the theme prop of VirtariProvider. checked means dark.
-- Pick a look. sky, pill, dial and liquid are tracks. liquid is a plain track with the word Light or Dark and a glass bubble over it; translate the words with words={{ light, dark }}. morph, eclipse, horizon, bulb and coin are square icon buttons for a header.
+- Pick a look. sky, pill, dial and liquid are tracks. liquid is a plain track with the word Light or Dark; its thumb opens into glass while it is touched, can be dragged, and turns the switch as it crosses the middle. Translate the words with words={{ light, dark }}. morph, eclipse, horizon, bulb and coin are square icon buttons for a header.
 - For a wave or another screen transition, install native-theme-transition and pass its function: const transition = useThemeTransition({ effect: "wave" }); <ThemeSwitch transition={transition} checked={dark} onCheckedChange={setDark} />. Without it the theme changes in one step, and Skia is not needed.
 - accessibilityLabel defaults to "Dark mode". Translate it, and keep it the same in both states.
 - Save the choice yourself, for example with AsyncStorage, and offer the system setting next to it with a SegmentedControl.
@@ -47,10 +47,10 @@ From the example page (`Looks`):
 ## Limits and mistakes to avoid
 
 - It does not change the theme by itself. onCheckedChange has to.
-- It cannot be dragged. Use Switch for a setting that should follow the finger.
+- Only the liquid look can be dragged. Use Switch for a setting that should follow the finger.
 
 ## Exports
 
-`ThemeSwitch`, `ThemeSwitchProps` (type), `ThemeSwitchLook` (type), `ThemeSwitchSize` (type), `ThemeSwitchWords` (type).
+`THEME_LEAD`, `ThemeSwitch`, `ThemeSwitchProps` (type), `ThemeSwitchLook` (type), `ThemeSwitchSize` (type), `ThemeSwitchWords` (type).
 
 MIT licensed.

@@ -20,7 +20,7 @@ export function switchBox(theme: Theme, look: ThemeSwitchLook, size: ThemeSwitch
 
 /** Greys that carry a white word in both themes. The web draws the same ones. */
 export const LIQUID = {
-  day: ["#60636a", "#74777f"], night: ["#26262b", "#35353a"], word: "#ffffff",
+  day: ["#60636a", "#74777f"], night: ["#26262b", "#35353a"], word: "#ffffff", thumb: "#ffffff", ink: "#44464d",
   light: { glare: "#ffffff", glow: 0.95, rim: "#60636a", edge: 0.8 }, dark: { glare: "#ffffff", glow: 0.24, rim: "#ffffff", edge: 0.6 },
 } as const;
 

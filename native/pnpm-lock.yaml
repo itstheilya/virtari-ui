@@ -1242,6 +1242,9 @@ importers:
       '@virtari-packages/native-primitives':
         specifier: workspace:*
         version: link:../native-primitives
+      '@virtari-packages/native-travel':
+        specifier: workspace:*
+        version: link:../native-travel
       '@virtari-packages/native-utils':
         specifier: workspace:*
         version: link:../native-utils

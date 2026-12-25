@@ -13,6 +13,7 @@ React Native packages ship no stylesheet. Styles are objects built from the them
 
 ## Public symbols
 
+- `THEME_LEAD` (export) from `@virtari-packages/native-theme-switch`; source: `native/packages/native-theme-switch/src/index.ts`.
 - `ThemeSwitch` (export) from `@virtari-packages/native-theme-switch`; source: `native/packages/native-theme-switch/src/index.ts`.
 - `ThemeSwitchProps` (type) from `@virtari-packages/native-theme-switch`; source: `native/packages/native-theme-switch/src/index.ts`.
 - `ThemeSwitchLook` (type) from `@virtari-packages/native-theme-switch`; source: `native/packages/native-theme-switch/src/index.ts`.
@@ -24,13 +25,42 @@ React Native packages ship no stylesheet. Styles are objects built from the them
 Source: `native/packages/native-theme-switch/src/Liquid.tsx`
 
 ```tsx
+export interface LiquidHoldProps {
+  dark: boolean;
+  height: number;
+  reduced: boolean;
+  rtl: boolean;
+  enabled: boolean;
+  /** Set while a drag is on, and a moment longer. */
+  dragged: RefObject<boolean>;
+  /** Turns the switch to its other side. */
+  onTurn: () => void;
+  children: ReactElement;
+}
+```
+
+Source: `native/packages/native-theme-switch/src/Liquid.tsx`
+
+```tsx
+export function LiquidHold({ dark, height, reduced, rtl, enabled, dragged, onTurn, children }: LiquidHoldProps);
+```
+
+Source: `native/packages/native-theme-switch/src/Liquid.tsx`
+
+```tsx
+export function around(x: number, width: number, height: number): string;
+```
+
+Source: `native/packages/native-theme-switch/src/Liquid.tsx`
+
+```tsx
 export function Liquid({ words, children }: { words: ThemeSwitchWords; children: ReactNode });
 ```
 
 Source: `native/packages/native-theme-switch/src/looks.tsx`
 
 ```tsx
-export interface Scene { dark: boolean; reduced: boolean; width: number; height: number; ink: string }
+export interface Scene { dark: boolean; reduced: boolean; width: number; height: number; ink: string; /** Where a finger or a spring of its own has the drawing, 0 light and 1 dark. */ at?: SharedValue<number> }
 ```
 
 Source: `native/packages/native-theme-switch/src/looks.tsx`
@@ -83,7 +113,10 @@ export interface ThemeSwitchProps extends Omit<PressableProps, "children" | "sca
   /** The words on the track of the `liquid` look. Default `Light` and `Dark`. */
   words?: Partial<ThemeSwitchWords>;
   size?: ThemeSwitchSize;
-  /** What `useThemeTransition` of `native-theme-transition` returns. The change then runs inside it, from this switch. */
+  /**
+   * What `useThemeTransition` of `native-theme-transition` or `useThemeWave` of `native-wave` returns. The switch
+   * turns at once, and `THEME_LEAD` later the change runs inside it, from this switch.
+   */
   transition?: (update: () => void, options: { origin: RefObject<ViewRef | null> }) => unknown;
   style?: StyleProp<ViewStyle>;
 }
