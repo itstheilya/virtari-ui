@@ -7,6 +7,17 @@
   background: var(--vds-canvas-bg, var(--vds-color-bg));
   color: var(--vds-color-text);
 }
+/* Glass needs something behind it, so in liquid glass a quiet picture stays put while the page scrolls over it. */
+.docs-app[data-surface-style="liquid-glass"] { isolation: isolate; background: none; }
+.docs-app[data-surface-style="liquid-glass"]::before {
+  content: ""; position: fixed; inset: 0; z-index: -1;
+  --veil: color-mix(in oklch, var(--vds-canvas-bg) 88%, transparent);
+  background: linear-gradient(var(--veil), var(--veil)), url("../assets/mesh/film-sm.avif") center / cover;
+}
+.docs-app[data-surface-style="liquid-glass"][data-theme="dark"]::before {
+  --veil: color-mix(in oklch, var(--vds-canvas-bg) 78%, transparent);
+  background-image: linear-gradient(var(--veil), var(--veil)), url("../assets/mesh/hero-dark-sm.avif");
+}
 /* Inter for Latin; Vazirmatn picks up Persian and Arabic, which Inter does not cover. */
 :root { --vds-font-sans: "Inter", "Vazirmatn", ui-sans-serif, system-ui, sans-serif; }
 html { scroll-padding-block-start: 88px; }
@@ -87,6 +98,7 @@ html, body { margin: 0; background: var(--vds-canvas-bg, var(--vds-color-bg)); }
 .docs-stage-body > :only-child { max-inline-size: 100%; }
 /* A component without a surface of its own stands on a card, so its text always has a ground. */
 .docs-stage-body { margin: 40px auto 0; inline-size: min(100% - 48px, 34rem); padding: 40px 24px; border-radius: var(--vds-radius-card); background: var(--vds-surface-bg); border: 1px solid var(--vds-surface-border); box-shadow: var(--vds-surface-shadow); backdrop-filter: var(--vds-surface-backdrop); }
+[data-surface-style="liquid-glass"] .docs-stage[data-floats] .docs-stage-body { background: none; border-color: transparent; box-shadow: none; backdrop-filter: none; }
 [data-surface-style="glass"] .docs-stage-body .vds-card { backdrop-filter: none; }
 .docs-stage-bar { display: flex; justify-content: center; padding: 24px; min-inline-size: 0; }
 

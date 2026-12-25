@@ -21,6 +21,11 @@ type LayoutProps = Pick<SiteSettings, "surfaceStyle" | "onSurfaceStyleChange" | 
   activePage: string; hrefFor: (page: string) => string;
 };
 
+/** Specimens whose every part brings its own surface. In liquid glass they stand on the picture
+ *  itself, because glass over a panel has nothing to bend. */
+const FLOATS = new Set(["button", "button-group", "number-input", "otp-input", "select", "segmented-control", "toggle", "language-picker", "tag-input",
+  "avatar", "badge", "chip", "card", "kbd", "dialog", "drawer", "alert-dialog", "toast", "command", "header", "bottom-nav", "sidebar", "table", "data-table"]);
+
 export function Layout(p: LayoutProps) {
   const { t } = useTranslation();
   const { say, pick } = useSite();
@@ -88,7 +93,7 @@ export function Layout(p: LayoutProps) {
             <Button variant="ghost" color="contrast" leftSection={<IconCopy size={16}/>} onClick={copyPage}>{say("Copy page", "کپی صفحه")}</Button>
           </div>
         </div>
-        {component && <div className="docs-stage">
+        {component && <div className="docs-stage" data-floats={FLOATS.has(p.activePage) || undefined}>
           <Mesh small />
           <div className="docs-stage-body"><Specimen id={p.activePage} /></div>
           <div className="docs-stage-bar">
