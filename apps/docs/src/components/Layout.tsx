@@ -142,8 +142,8 @@ export function Layout(p: LayoutProps) {
           </div>
         </PreviewPage>
         <nav className="docs-pager" aria-label={say("More pages", "صفحه‌های دیگر")}>
-          {previous && <a href={p.hrefFor(previous)}><IconArrowLeft className="docs-directional-icon" size={20}/><span><small>{say("Previous", "قبلی")}</small>{pageLabel(previous)}</span></a>}
-          {next && <a href={p.hrefFor(next)} data-next><span><small>{say("Next", "بعدی")}</small>{pageLabel(next)}</span><IconArrowRight className="docs-directional-icon" size={20}/></a>}
+          {previous && <a href={p.hrefFor(previous)}><IconArrowLeft className="docs-directional-icon"/><span><small>{say("Previous", "قبلی")}</small>{pageLabel(previous)}</span></a>}
+          {next && <a href={p.hrefFor(next)} data-next><span><small>{say("Next", "بعدی")}</small>{pageLabel(next)}</span><IconArrowRight className="docs-directional-icon"/></a>}
         </nav>
       </main>
       <aside className="docs-outline" aria-label={say("Page contents", "فهرست صفحه")}>

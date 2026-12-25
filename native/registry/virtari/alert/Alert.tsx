@@ -65,7 +65,7 @@ function AlertBody({
   const ordered = [...main, ...(beside ? [...actions, ...closes] : [...closes, ...actions])];
   const indent = has(AlertIcon) ? metrics.icon + theme.space[metrics.gap] : 0;
   const scope = useMemo(() => ({ variant, size, paint, severity, beside, indent }), [variant, size, paint, severity, beside, indent]);
-  const content = useMemo(() => ({ color: paint.ink, iconSize: metrics.icon, text: theme.type(metrics.description === "1" ? "xs" : "sm") }), [paint, metrics, theme]);
+  const content = useMemo(() => ({ color: paint.ink, ownsIcons: true, iconSize: metrics.icon, text: theme.type(metrics.description === "1" ? "xs" : "sm") }), [paint, metrics, theme]);
 
   // iOS has no live regions, so the words are sent to VoiceOver.
   const words = readableText(children);
@@ -116,7 +116,7 @@ export interface AlertIconProps extends Omit<ViewProps, "ref"> {
 export function AlertIcon({ children, style, ref, ...props }: AlertIconProps) {
   const { variant, size, paint, severity } = useAlert("AlertIcon");
   const { icon, titleLine } = ALERT_SIZES[size];
-  const content = useMemo(() => ({ color: paint.icon, iconSize: icon }), [paint.icon, icon]);
+  const content = useMemo(() => ({ color: paint.icon, ownsIcons: true, iconSize: icon }), [paint.icon, icon]);
   return (
     <View accessible accessibilityRole="image" accessibilityLabel={severity} {...props} ref={ref} style={[{ width: icon, height: icon, marginTop: (titleLine - icon) / 2 }, styles.part, style]}>
       <ContentStyleContext.Provider value={content}>{children ?? <Icon icon={GLYPHS[variant]} />}</ContentStyleContext.Provider>

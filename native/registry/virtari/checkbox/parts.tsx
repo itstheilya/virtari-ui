@@ -260,7 +260,7 @@ export function ChoiceGroupFrame({ label, description, error, required = false, 
       <View accessibilityLiveRegion="polite" aria-live="polite">
         <Collapse open={Boolean(error)}>
           <View style={[styles.error, { gap: theme.space[1] }]}>
-            <Tinted color={theme.color.dangerText} size="xs" icon={14}>
+            <Tinted color={theme.color.dangerText} size="xs" icon={16}>
               <Icon icon={IconAlertCircle} />
               {error}
             </Tinted>

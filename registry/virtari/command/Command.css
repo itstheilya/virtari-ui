@@ -245,11 +245,13 @@
     overflow: clip visible;
     text-overflow: ellipsis;
   }
-  .vds-command-item-left > svg,
-  .vds-command-item-label > svg {
+  /* The control sizes its icons, also an `Icon` with a size of its own, so an
+     icon always fits the text beside it. */
+  .vds-command { --vds-icon-stroke: var(--vds-icon-beside-stroke, 1.75); }
+  .vds-command :is(.vds-command-input-left, .vds-command-item-left, .vds-command-item-label) > svg {
     display: block;
-    inline-size: var(--vds-space-4, 1rem);
-    block-size: var(--vds-space-4, 1rem);
+    inline-size: var(--vds-icon-beside-sm, 1.25rem);
+    block-size: var(--vds-icon-beside-sm, 1.25rem);
     flex: none;
   }
   .vds-command-item-right {

@@ -93,28 +93,37 @@ Rules that follow from the tables:
 | Full control ramp on touch | `2xs` 32, `xs` 36, `sm` 40, `md` 44, `lg` 48, `xl` 52, `2xl` 56, `3xl` 64. Not every component supports every size. |
 | Smallest side of anything pressable | `theme.targetMin` (44) |
 | Icon that stands alone, outside a control | `Icon size`: xs 12, sm 16, md 20 (default), lg 24, xl 32 |
-| Icon inside a control | nothing. The control sets it; see "Icons in controls" |
+| Icon beside text, in a control, a field or a heading | nothing. The component sets it; see "Icons beside text" |
 | Page content width on tablets | `Container width`, or `theme.layout.containerWidthSm` (640) and up |
 | Popover, menu, dialog width | `theme.layout.surfaceWidthXs` (320) and up; the component sets it |
 
 `density="compact"` on the provider switches to the web pointer ramp (`md` 36) and a 24 point target. It is for tablets used with a trackpad, never for phones.
 
-### Icons in controls
+### Icons beside text
 
-**Never give an icon inside a control a size.** Write `<Button leftSection={<Icon icon={IconPlus} />}>Create</Button>`, with no `size` and no style. The control gives every icon the one size that balances its text, and ignores a `size` on the icon. Use `Icon`, not the bare glyph: only `Icon` hears from the control how large and in which color to draw.
+**Never give an icon beside text a size.** The text decides it, and the component that holds the text sets it. Write `<Button leftSection={<Icon icon={IconPlus} />}>Create</Button>` or `<Heading leftSection={<Icon icon={IconUsers} />}>Team</Heading>`, with no `size` and no style on the icon. The component ignores a `size` there. Use `Icon`, not the bare glyph: only `Icon` hears how large and in which color to draw.
 
-| Text of the control | Icon | `Button`, `Tabs` size |
-| --- | --- | --- |
-| 12 | 16 | `2xs`, `xs` |
-| 14 | 20 | `sm`, `md` |
-| 16 | 22 | `lg`, `xl` |
-| 18 | 24 | `2xl` |
-| 20 | 28 | `3xl` |
+There is one icon size for each text size, the same as on the web:
 
-- The same table holds for `Toggle`, `Chip`, `Input`, `CopyButton`, menu rows and select options: find the row by the control's text size. Text in a field is at least 16 on touch, so its icon is at least 22. An icon-only button has the icon of a button of the same size with text.
-- A `Badge` is quieter: 12, 14, 14 and 16 for `xs`, `sm`, `md` and `lg`. `Nav` has 16, 20 and 24, so that an icon stays in place when a sidebar becomes a rail.
-- If an icon looks too small, the control is too small: choose a larger `size` on the control, not on the icon.
-- For a control of your own, publish `iconSize: CONTROL_ICON.sm` (the step of its text) and `ownsIcons: true` in `ContentStyleContext`, both from `@virtari-packages/native-core`.
+| Text | Icon | `Button`, `Tabs` | `Heading` | `Text` |
+| --- | --- | --- | --- | --- |
+| 12 | 16 | `2xs`, `xs` |  | `1` |
+| 14 | 20 | `sm`, `md` | `1` | `2` |
+| 16 | 22 | `lg`, `xl` | `2` | `3` |
+| 18 | 24 | `2xl` | `3` | `4` |
+| 20 | 28 | `3xl` | `4` | `5` |
+| 24 | 32 |  | `5` | `6` |
+| 30 | 36 |  | `6` | `7` |
+| 36 | 44 |  | `7` | `8` |
+| 48 | 56 |  | `8` | `9` |
+| 60 | 68 |  | `9` |  |
+
+- The table holds in every component that has an icon and a text: button, toggle, chip, input, menu rows, select options, alert, toast, breadcrumb, tree and step. Find the row by the text size. Text in a field is at least 16 on touch, so its icon is at least 22. An icon-only button has the icon of a button of the same size with text.
+- An icon and a heading or a line of text are one component: `leftSection` or `rightSection` of `Heading`, `Text` and `CardTitle`. Do not build a row for them. The icon stays on the first line when the text wraps.
+- A `Badge` and a `Kbd` are quieter: 12, 14, 14 and 16 for a badge in `xs`, `sm`, `md` and `lg`, and 14 in a key. `Nav` has 16, 20 and 24, so that an icon stays in place when a sidebar becomes a rail. Marks that belong to a component, such as a chevron or a check, are smaller too.
+- If an icon looks too small, the text or the control is too small: choose a larger `size` there, not on the icon.
+- Only an icon that stands alone has a size: above the title of an empty state, in a feature tile, in a picture.
+- For a component of your own, publish `iconSize: ICON_BESIDE.sm` (the step of its text) and `ownsIcons: true` in `ContentStyleContext`, all from `@virtari-packages/native-core`.
 
 ### Shape
 
@@ -418,7 +427,7 @@ An error page is a full-height screen of its own with the message in the exact m
 | VDN034 | fixed-text-box | a fixed `height` on a box that holds text, except scrollers | `minHeight` with a size role |
 | VDN035 | icon-index-import | importing from `@tabler/icons-react-native` itself | import each icon by its own path |
 | VDN036 | bare-text | words directly inside a `View`, `ScrollView` or `Surface`, which crash the app | `Text` or `Heading` |
-| VDN037 | hand-sized-icon | `size` on an icon inside a control: `Button`, `Toggle`, `TabsTrigger`, `SegmentedControlItem`, `Chip`, `Badge`, `NavItem`, `InputIcon`, menu and select items | leave the size out; the control sets it. See "Icons in controls" |
+| VDN037 | hand-sized-icon | `size` on an icon inside a component that has text: `Button`, `Toggle`, `TabsTrigger`, `SegmentedControlItem`, `Chip`, `Badge`, `NavItem`, `InputIcon`, menu and select items, `Heading`, `Text`, `CardTitle`, `AlertIcon` and the like | leave the size out; the component sets it. Beside a heading or a text, use its `leftSection`. See "Icons beside text" |
 | VDN090 | allow-without-reason | a `virtari-allow` comment with no rule ID, more than one rule ID, a reason shorter than three words, or no matching finding | write the reason, or delete the comment |
 <!-- virtari-rules:end -->
 

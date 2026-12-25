@@ -4,7 +4,7 @@ import { GestureDetector } from "react-native-gesture-handler";
 import Animated, { useAnimatedStyle, useDerivedValue } from "react-native-reanimated";
 import IconChevronDown from "@tabler/icons-react-native/IconChevronDown";
 import IconX from "@tabler/icons-react-native/IconX";
-import { CONTROL_ICON, ContentStyleContext, ControlGlass, GlassInk, useFieldControl, useGlassTheme, useReducedMotion, type FieldControlProps } from "@virtari-packages/native-core";
+import { ICON_BESIDE, ContentStyleContext, ControlGlass, GlassInk, useFieldControl, useGlassTheme, useReducedMotion, type FieldControlProps } from "@virtari-packages/native-core";
 import type { MenuTrack } from "@virtari-packages/native-dropdown-menu";
 import { Icon } from "@virtari-packages/native-icons";
 import { Pressable, SpinnerRing, useFieldGlass, type PressableProps } from "@virtari-packages/native-primitives";
@@ -56,7 +56,7 @@ export function TriggerFrame({
   const turn = useDerivedValue(() => springTo(open ? 180 : 0, "slide", reduced));
   const chevron = useAnimatedStyle(() => ({ transform: [{ rotate: `${turn.value}deg` }] }));
   const ink = control.disabled ? theme.color.textDisabled : filled ? theme.color.text : theme.color.textPlaceholder;
-  const content = useMemo(() => ({ color: ink, iconSize: CONTROL_ICON[metrics.text as keyof typeof CONTROL_ICON], ownsIcons: true, text: theme.type(metrics.text, "normal", "snug") }), [ink, metrics, theme]);
+  const content = useMemo(() => ({ color: ink, iconSize: ICON_BESIDE[metrics.text as keyof typeof ICON_BESIDE], ownsIcons: true, text: theme.type(metrics.text, "normal", "snug") }), [ink, metrics, theme]);
 
   const field = (
     <Pressable

@@ -104,7 +104,8 @@
     transform: translateY(var(--breadcrumb-icon-offset));
   }
 
-  .vds-breadcrumb__icon > svg {
+  .vds-breadcrumb__icon.vds-breadcrumb__icon > svg {
+    --vds-icon-stroke: var(--vds-icon-beside-stroke, 1.75);
     display: block;
     inline-size: var(--breadcrumb-leading-icon-size);
     block-size: var(--breadcrumb-leading-icon-size);

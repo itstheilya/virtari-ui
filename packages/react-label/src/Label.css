@@ -13,4 +13,16 @@
       cursor: not-allowed;
     }
   }
+
+  /* An icon in the label takes its size from the label. */
+  .vds-label.vds-label > svg {
+    --label-icon-size: var(--vds-icon-beside-sm, 1.25rem);
+    --vds-icon-stroke: var(--vds-icon-beside-stroke, 1.75);
+    display: inline-block;
+    inline-size: var(--label-icon-size);
+    block-size: var(--label-icon-size);
+    margin-block: min(0px, calc((1lh - var(--label-icon-size)) / 2));
+    margin-inline-end: 0.25em;
+    vertical-align: calc(0.36em - var(--label-icon-size) / 2);
+  }
 }

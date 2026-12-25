@@ -49,7 +49,7 @@ export const fieldTokens = (theme: Theme) => ({
   description: theme.color.textMuted,
   error: theme.color.dangerText,
   counter: theme.color.textSubtle,
-  errorIcon: 14,
+  errorIcon: 16,
   errorIconGap: theme.space[1],
 });
 

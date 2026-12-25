@@ -50,6 +50,7 @@
   z-index: 1;
   transition: opacity var(--vds-transition-slow);
 }
+.hero-hint svg { inline-size: var(--vds-icon-beside-sm); block-size: var(--vds-icon-beside-sm); }
 .hero-hint[data-used] { opacity: 0; }
 
 .hero-drop {

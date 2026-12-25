@@ -65,7 +65,7 @@ export function Hero({ dark, surfaceStyle, onSurfaceStyleChange }: HeroProps) {
             {lines.map((line, index) => <span key={line} className="hero-line" data-line="">{line}{index < lines.length - 1 ? " " : ""}<span className="hero-base" data-base="" /></span>)}
           </h1>
           <div ref={room} />
-          <p className="hero-hint" ref={hint} data-used={used ? "" : undefined} aria-hidden="true"><IconArrowsHorizontal size={16} aria-hidden />{say("Drag the drop", "قطره را بکشید")}</p>
+          <p className="hero-hint" ref={hint} data-used={used ? "" : undefined} aria-hidden="true"><IconArrowsHorizontal aria-hidden />{say("Drag the drop", "قطره را بکشید")}</p>
           <div className="hero-drop" dir="ltr" ref={layer}>
             <canvas className="hero-glass" ref={canvas} aria-hidden="true" />
             <Button ref={grip} className="hero-grip" variant="link" aria-label={say("Glass drop. Drag it, or move it with the arrow keys.", "قطرهٔ شیشه‌ای. آن را بکشید یا با کلیدهای جهت جابه‌جا کنید.")} />

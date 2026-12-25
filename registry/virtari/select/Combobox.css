@@ -296,7 +296,8 @@
     color: var(--combobox-input-icon-color);
     flex: none;
   }
-  .vds-combobox-input-icon > svg {
+  .vds-combobox-input-icon.vds-combobox-input-icon > svg {
+    --vds-icon-stroke: var(--vds-icon-beside-stroke, 1.75);
     inline-size: 100%;
     block-size: 100%;
   }

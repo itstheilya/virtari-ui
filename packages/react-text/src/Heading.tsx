@@ -1,6 +1,7 @@
 import { cn } from "@virtari-packages/utils";
-import type { ElementType, Ref } from "react";
+import type { ElementType, ReactNode, Ref } from "react";
 import { Slot } from "@virtari-packages/primitives/slot";
+import { withSections } from "./sections";
 
 /* ── Types ── */
 
@@ -44,6 +45,10 @@ export interface HeadingProps extends React.HTMLAttributes<HTMLHeadingElement> {
   tracking?: HeadingTracking;
   truncate?: boolean;
   wrap?: HeadingWrap;
+  /** An icon before the text. It takes its size from the text, so give it none. */
+  leftSection?: ReactNode;
+  /** An icon after the text. */
+  rightSection?: ReactNode;
   asChild?: boolean;
   ref?: Ref<HTMLHeadingElement>;
 }
@@ -58,14 +63,18 @@ export function Heading({
   tracking,
   truncate = false,
   wrap,
+  leftSection,
+  rightSection,
   asChild = false,
   className,
+  children,
   ref,
   ...props
 }: HeadingProps) {
   const Tag = `h${level}` as const;
   const Comp: ElementType = asChild ? Slot : Tag;
   const resolvedSize = size ?? LEVEL_TO_SIZE[level];
+  const sections = leftSection != null || rightSection != null;
 
   return (
     <Comp
@@ -79,7 +88,10 @@ export function Heading({
       data-tracking={tracking}
       data-truncate={truncate ? "true" : undefined}
       data-wrap={wrap}
+      data-sections={sections ? "" : undefined}
       {...props}
-    />
+    >
+      {sections ? withSections("vds-heading", children, asChild, leftSection, rightSection) : children}
+    </Comp>
   );
 }

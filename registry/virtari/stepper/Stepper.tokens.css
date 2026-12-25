@@ -10,7 +10,7 @@
 
     /* Indicator */
     --stepper-indicator-size: 2rem;
-    --stepper-indicator-icon-size: 1rem;
+    --stepper-indicator-icon-size: var(--vds-icon-beside-sm, 1.25rem);
     --stepper-indicator-radius: var(--vds-radius-full, 9999px);
     --stepper-indicator-border-width: 1px;
     --stepper-indicator-font: var(--vds-text-sm, 0.875rem);
@@ -194,7 +194,7 @@
   .vds-stepper[data-size="sm"] {
     --stepper-horizontal-item-min: 5rem;
     --stepper-indicator-size: 1.625rem;
-    --stepper-indicator-icon-size: 0.8125rem;
+    --stepper-indicator-icon-size: var(--vds-icon-beside-xs, 1rem);
     --stepper-indicator-font: var(--vds-text-xs, 0.75rem);
     --stepper-connector-size: 2px;
     --stepper-label-size: var(--vds-text-xs, 0.75rem);
@@ -204,7 +204,7 @@
   .vds-stepper[data-size="lg"] {
     --stepper-horizontal-item-min: 10rem;
     --stepper-indicator-size: 2.5rem;
-    --stepper-indicator-icon-size: 1.25rem;
+    --stepper-indicator-icon-size: var(--vds-icon-beside-base, 1.375rem);
     --stepper-indicator-font: var(--vds-text-base, 1rem);
     --stepper-step-gap: var(--vds-space-4, 1rem);
     --stepper-label-size: var(--vds-text-base, 1rem);

@@ -1,5 +1,5 @@
 import type { TextInputProps } from "react-native";
-import { CONTROL_ICON } from "@virtari-packages/native-core";
+import { ICON_BESIDE } from "@virtari-packages/native-core";
 import type { ControlSize, Direction, TextSize, Theme } from "@virtari-packages/native-core";
 import type { PasswordStrengthColor } from "./passwordStrength";
 
@@ -25,7 +25,7 @@ export function inputFontSize(theme: Theme, size: InputSize): number {
 
 /** The icon that fits the text of the field, which is larger under a finger than its size says. */
 export const inputIconSize = (theme: Theme, size: InputSize): number =>
-  Math.max(INPUT_SIZES[size].icon, theme.density === "touch" ? CONTROL_ICON.base : 0);
+  Math.max(INPUT_SIZES[size].icon, theme.density === "touch" ? ICON_BESIDE.base : 0);
 
 /** The side text starts on. React Native has no `start` for text, and swaps the sides when the whole app is right-to-left. */
 export const textStart = (direction: Direction, appIsRTL: boolean, platform: string) =>

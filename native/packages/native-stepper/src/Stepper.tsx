@@ -195,7 +195,7 @@ export function StepperIndicator({ index = 0, status = "pending", style, childre
   const metrics = STEPPER_SIZES[size];
   const paint = indicatorPaint(theme, variant, tone, status);
   const content = useMemo(
-    () => ({ color: paint.ink, iconSize: metrics.icon, text: theme.type(metrics.number, "semibold", 1.2) }),
+    () => ({ color: paint.ink, ownsIcons: true, iconSize: metrics.icon, text: theme.type(metrics.number, "semibold", 1.2) }),
     [paint.ink, metrics, theme],
   );
 

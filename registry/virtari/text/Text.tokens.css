@@ -18,6 +18,7 @@
   .vds-text {
     --text-font-family: var(--vds-font-sans, ui-sans-serif, system-ui, sans-serif);
     --text-font-size: var(--vds-text-base, 1rem);
+    --text-icon-size: var(--vds-icon-beside-base, 1.375rem);
     --text-line-height: var(--vds-leading-normal, 1.5);
     --text-font-weight: var(--vds-font-weight-normal, 400);
     --text-letter-spacing: var(--vds-tracking-normal, 0);
@@ -31,38 +32,47 @@
    * ─────────────────────────────────────────── */
   .vds-text[data-size="1"] {
     --text-font-size: var(--vds-text-xs, 0.75rem);
+    --text-icon-size: var(--vds-icon-beside-xs, 1rem);
     --text-line-height: var(--vds-leading-normal, 1.5);
   }
   .vds-text[data-size="2"] {
     --text-font-size: var(--vds-text-sm, 0.875rem);
+    --text-icon-size: var(--vds-icon-beside-sm, 1.25rem);
     --text-line-height: var(--vds-leading-normal, 1.5);
   }
   .vds-text[data-size="3"] {
     --text-font-size: var(--vds-text-base, 1rem);
+    --text-icon-size: var(--vds-icon-beside-base, 1.375rem);
     --text-line-height: var(--vds-leading-normal, 1.5);
   }
   .vds-text[data-size="4"] {
     --text-font-size: var(--vds-text-lg, 1.125rem);
+    --text-icon-size: var(--vds-icon-beside-lg, 1.5rem);
     --text-line-height: var(--vds-leading-snug, 1.375);
   }
   .vds-text[data-size="5"] {
     --text-font-size: var(--vds-text-xl, 1.25rem);
+    --text-icon-size: var(--vds-icon-beside-xl, 1.75rem);
     --text-line-height: var(--vds-leading-snug, 1.375);
   }
   .vds-text[data-size="6"] {
     --text-font-size: var(--vds-text-2xl, 1.5rem);
+    --text-icon-size: var(--vds-icon-beside-2xl, 2rem);
     --text-line-height: var(--vds-leading-snug, 1.375);
   }
   .vds-text[data-size="7"] {
     --text-font-size: var(--vds-text-3xl, 1.875rem);
+    --text-icon-size: var(--vds-icon-beside-3xl, 2.25rem);
     --text-line-height: var(--vds-leading-tight, 1.25);
   }
   .vds-text[data-size="8"] {
     --text-font-size: var(--vds-text-4xl, 2.25rem);
+    --text-icon-size: var(--vds-icon-beside-4xl, 2.75rem);
     --text-line-height: var(--vds-leading-tight, 1.25);
   }
   .vds-text[data-size="9"] {
     --text-font-size: var(--vds-text-5xl, 3rem);
+    --text-icon-size: var(--vds-icon-beside-5xl, 3.5rem);
     --text-line-height: var(--vds-leading-tight, 1.25);
   }
 

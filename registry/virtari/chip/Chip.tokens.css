@@ -29,7 +29,7 @@
      * sits 9px in from that edge (padding − the negative margin + border),
      * so the concentric answer is 9px on a 16px box: past the point where
      * the arc closes, i.e. a circle. */
-    --chip-icon-size: 1rem;
+    --chip-icon-size: var(--vds-icon-beside-sm, 1.25rem);
     --chip-icon-radius: var(--vds-radius-full, 9999px);
     --chip-icon-inset-inline-start: calc(var(--vds-space-1, 0.25rem) * -1);
 
@@ -225,7 +225,7 @@
     --chip-padding-inline: var(--vds-space-2-5, 0.625rem);
     --chip-gap: var(--vds-gap-icon-compact, 0.25rem);
     --chip-font-size: var(--vds-text-xs, 0.75rem);
-    --chip-icon-size: 0.875rem;
+    --chip-icon-size: var(--vds-icon-beside-xs, 1rem);
     --chip-remove-size: 0.875rem;
     --chip-remove-icon-size: 0.5rem;
   }
@@ -235,7 +235,7 @@
     --chip-padding-inline: var(--vds-space-4, 1rem);
     --chip-gap: var(--vds-gap-icon, 0.5rem);
     --chip-font-size: var(--vds-text-base, 1rem);
-    --chip-icon-size: 1.25rem;
+    --chip-icon-size: var(--vds-icon-beside-base, 1.375rem);
     --chip-remove-size: 1.25rem;
     --chip-remove-icon-size: 0.75rem;
   }

@@ -4987,6 +4987,11 @@
           "path": "registry/virtari/text/index.ts",
           "type": "registry:file",
           "target": "~/src/virtari/components/text/index.ts"
+        },
+        {
+          "path": "registry/virtari/text/sections.tsx",
+          "type": "registry:file",
+          "target": "~/src/virtari/components/text/sections.tsx"
         }
       ]
     },

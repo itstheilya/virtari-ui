@@ -176,7 +176,7 @@
       transform var(--timeline-transition);
   }
 
-  .vds-timeline-indicator > svg {
+  .vds-timeline-indicator.vds-timeline-indicator > svg {
     inline-size: var(--timeline-indicator-icon-size);
     block-size: var(--timeline-indicator-icon-size);
     flex: none;

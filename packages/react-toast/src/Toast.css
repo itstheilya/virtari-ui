@@ -213,7 +213,8 @@
     margin-block-start: var(--toast-icon-optical-nudge);
   }
 
-  .vds-toast__icon > svg {
+  .vds-toast__icon.vds-toast__icon > svg {
+    --vds-icon-stroke: var(--vds-icon-beside-stroke, 1.75);
     inline-size: var(--toast-icon-size);
     block-size: var(--toast-icon-size);
   }

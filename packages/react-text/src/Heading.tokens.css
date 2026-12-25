@@ -15,6 +15,7 @@
   .vds-heading {
     --heading-font-family: var(--vds-font-sans, ui-sans-serif, system-ui, sans-serif);
     --heading-font-size: var(--vds-text-2xl, 1.5rem);
+    --heading-icon-size: var(--vds-icon-beside-2xl, 2rem);
     --heading-line-height: var(--vds-leading-tight, 1.25);
     --heading-font-weight: var(--vds-font-weight-semibold, 600);
     --heading-letter-spacing: var(--vds-tracking-tight, -0.025em);
@@ -27,43 +28,52 @@
    * ─────────────────────────────────────────── */
   .vds-heading[data-size="1"] {
     --heading-font-size: var(--vds-text-sm, 0.875rem);
+    --heading-icon-size: var(--vds-icon-beside-sm, 1.25rem);
     --heading-line-height: var(--vds-leading-snug, 1.375);
     --heading-letter-spacing: var(--vds-tracking-normal, 0);
   }
   .vds-heading[data-size="2"] {
     --heading-font-size: var(--vds-text-base, 1rem);
+    --heading-icon-size: var(--vds-icon-beside-base, 1.375rem);
     --heading-line-height: var(--vds-leading-snug, 1.375);
     --heading-letter-spacing: var(--vds-tracking-normal, 0);
   }
   .vds-heading[data-size="3"] {
     --heading-font-size: var(--vds-text-lg, 1.125rem);
+    --heading-icon-size: var(--vds-icon-beside-lg, 1.5rem);
     --heading-line-height: var(--vds-leading-snug, 1.375);
     --heading-letter-spacing: var(--vds-tracking-normal, 0);
   }
   .vds-heading[data-size="4"] {
     --heading-font-size: var(--vds-text-xl, 1.25rem);
+    --heading-icon-size: var(--vds-icon-beside-xl, 1.75rem);
     --heading-line-height: var(--vds-leading-snug, 1.375);
   }
   .vds-heading[data-size="5"] {
     --heading-font-size: var(--vds-text-2xl, 1.5rem);
+    --heading-icon-size: var(--vds-icon-beside-2xl, 2rem);
     --heading-line-height: var(--vds-leading-tight, 1.25);
   }
   .vds-heading[data-size="6"] {
     --heading-font-size: var(--vds-text-3xl, 1.875rem);
+    --heading-icon-size: var(--vds-icon-beside-3xl, 2.25rem);
     --heading-line-height: var(--vds-leading-tight, 1.25);
   }
   .vds-heading[data-size="7"] {
     --heading-font-size: var(--vds-text-4xl, 2.25rem);
+    --heading-icon-size: var(--vds-icon-beside-4xl, 2.75rem);
     --heading-line-height: var(--vds-leading-tight, 1.25);
     --heading-letter-spacing: var(--vds-tracking-tight, -0.025em);
   }
   .vds-heading[data-size="8"] {
     --heading-font-size: var(--vds-text-5xl, 3rem);
+    --heading-icon-size: var(--vds-icon-beside-5xl, 3.5rem);
     --heading-line-height: var(--vds-leading-none, 1);
     --heading-letter-spacing: var(--vds-tracking-tighter, -0.05em);
   }
   .vds-heading[data-size="9"] {
     --heading-font-size: var(--vds-text-6xl, 3.75rem);
+    --heading-icon-size: var(--vds-icon-beside-6xl, 4.25rem);
     --heading-line-height: var(--vds-leading-none, 1);
     --heading-letter-spacing: var(--vds-tracking-tighter, -0.05em);
   }

@@ -122,8 +122,10 @@
     color: var(--chip-icon-color);
   }
 
-  .vds-chip-icon > svg,
-  .vds-chip-icon > img {
+  /* The control sizes its icons, also an `Icon` with a size of its own, so an
+     icon always fits the text beside it. */
+  .vds-chip { --vds-icon-stroke: var(--vds-icon-beside-stroke, 1.75); }
+  .vds-chip .vds-chip-icon > :is(svg, img) {
     inline-size: 100%;
     block-size: 100%;
     display: block;
@@ -131,7 +133,7 @@
     border-radius: inherit;
   }
 
-  .vds-chip > svg {
+  .vds-chip[data-size] > svg {
     display: block;
     inline-size: var(--chip-icon-size);
     block-size: var(--chip-icon-size);

@@ -80,8 +80,6 @@ const FLOATING_BLOCK_OPTIONS: Array<{
 ];
 import type { EditorFloatingToolbarProps } from "./types";
 
-const FLOATING_TOOLBAR_ICON_SIZE: ComponentProps<typeof Icon>["size"] = "md";
-
 interface EditorFloatingToolbarComponentProps extends EditorFloatingToolbarProps {
   anchorElement: HTMLElement | null;
 }

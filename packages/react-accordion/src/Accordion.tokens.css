@@ -19,6 +19,7 @@
     --accordion-trigger-gap:            var(--vds-space-3, 0.75rem);
     --accordion-trigger-font-family:    var(--vds-font-sans, ui-sans-serif, system-ui, sans-serif);
     --accordion-trigger-font-size:      var(--vds-text-sm, 0.875rem);
+    --accordion-label-icon-size: var(--vds-icon-beside-sm, 1.25rem);
     --accordion-trigger-font-weight:    var(--vds-font-weight-medium, 500);
     --accordion-trigger-line-height:    var(--vds-leading-tight, 1.25);
 
@@ -265,9 +266,10 @@
   .vds-accordion[data-size="sm"] {
     --accordion-trigger-padding-block: var(--vds-space-2-5, 0.625rem);
     --accordion-trigger-font-size:     var(--vds-text-sm, 0.875rem);
+    --accordion-label-icon-size: var(--vds-icon-beside-sm, 1.25rem);
     --accordion-content-padding-block-end: var(--vds-space-2-5, 0.625rem);
     --accordion-content-font-size:     var(--vds-text-xs, 0.75rem);
-    --accordion-icon-size: 0.875rem;
+    --accordion-icon-size: 1rem;
   }
 
   /* md is the base */
@@ -275,6 +277,7 @@
   .vds-accordion[data-size="lg"] {
     --accordion-trigger-padding-block: var(--vds-space-5, 1.25rem);
     --accordion-trigger-font-size:     var(--vds-text-base, 1rem);
+    --accordion-label-icon-size: var(--vds-icon-beside-base, 1.375rem);
     --accordion-content-padding-block-end: var(--vds-space-5, 1.25rem);
     --accordion-content-font-size:     var(--vds-text-base, 1rem);
     --accordion-icon-size: 1.25rem;

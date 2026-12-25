@@ -16,9 +16,9 @@ export function IntroductionPage() {
   const label = (en: string, persian: string) => fa ? persian : en;
   const href = (page: string) => fa ? `#/fa/${page}` : `#/${page}`;
   const principles = [
-    { icon: <IconPalette size={24}/>, title: label("Color with purpose", "رنگ هدفمند"), body: label("Gray steps create hierarchy. Primary color marks the action and the current destination.", "پله‌های خاکستری سلسله‌مراتب می‌سازند؛ رنگ اصلی، اقدام و مقصد فعال را مشخص می‌کند."), path: "colors" },
-    { icon: <IconLayout size={24}/>, title: label("A shared rhythm", "ریتم مشترک"), body: label("Space follows relationships: tight within a control, generous between groups. Components do the work.", "فاصله از رابطه می‌آید: کم درون کنترل، بیشتر میان گروه‌ها. این قواعد در کامپوننت‌ها مشترک‌اند."), path: "composition" },
-    { icon: <IconTypography size={24}/>, title: label("Every script belongs", "جا برای هر زبان"), body: label("Centered line boxes, logical spacing, and flexible controls give every script room to breathe.", "خطوط متن وسط‌چین، فاصله‌گذاری منطقی و کنترل‌های منعطف، به هر خط و زبان فضای کافی می‌دهند."), path: "typography" },
+    { icon: <IconPalette/>, title: label("Color with purpose", "رنگ هدفمند"), body: label("Gray steps create hierarchy. Primary color marks the action and the current destination.", "پله‌های خاکستری سلسله‌مراتب می‌سازند؛ رنگ اصلی، اقدام و مقصد فعال را مشخص می‌کند."), path: "colors" },
+    { icon: <IconLayout/>, title: label("A shared rhythm", "ریتم مشترک"), body: label("Space follows relationships: tight within a control, generous between groups. Components do the work.", "فاصله از رابطه می‌آید: کم درون کنترل، بیشتر میان گروه‌ها. این قواعد در کامپوننت‌ها مشترک‌اند."), path: "composition" },
+    { icon: <IconTypography/>, title: label("Every script belongs", "جا برای هر زبان"), body: label("Centered line boxes, logical spacing, and flexible controls give every script room to breathe.", "خطوط متن وسط‌چین، فاصله‌گذاری منطقی و کنترل‌های منعطف، به هر خط و زبان فضای کافی می‌دهند."), path: "typography" },
   ];
 
   return (

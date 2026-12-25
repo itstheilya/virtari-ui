@@ -218,29 +218,29 @@ function IconsSection() {
       >
         <Nav orientation="vertical" currentPath="/inbox">
           <NavList>
-            <NavItem href="/home" label="Home" icon={<IconHome size={18} />} />
+            <NavItem href="/home" label="Home" icon={<IconHome />} />
             <NavItem
               href="/inbox"
               label="Inbox"
-              icon={<IconMail size={18} />}
+              icon={<IconMail />}
               badge={<Badge variant="secondary">12</Badge>}
             />
             <NavItem
               href="/search"
               label="Search"
-              icon={<IconSearch size={18} />}
+              icon={<IconSearch />}
               kbd={formatCombo("mod+k").join(" ")}
             />
             <NavItem
               href="/notifications"
               label="Notifications"
-              icon={<IconBell size={18} />}
+              icon={<IconBell />}
               badge={<Badge variant="destructive">3</Badge>}
             />
             <NavItem
               href="/store"
               label="Store"
-              icon={<IconShoppingCart size={18} />}
+              icon={<IconShoppingCart />}
               kbd={formatCombo("mod+s").join(" ")}
             />
           </NavList>
@@ -276,17 +276,17 @@ function DeclarativeSidebar() {
         <Nav orientation="vertical" currentPath="/components/button">
           <NavGroup label="Workspace">
             <NavList>
-              <NavItem href="/" label="Home" icon={<IconHome size={18} />} />
+              <NavItem href="/" label="Home" icon={<IconHome />} />
               <NavItem
                 href="/team"
                 label="Team"
-                icon={<IconUsers size={18} />}
+                icon={<IconUsers />}
                 badge={<Badge variant="secondary">3</Badge>}
               />
               <NavItem
                 href="/settings"
                 label="Settings"
-                icon={<IconSettings size={18} />}
+                icon={<IconSettings />}
                 kbd={formatCombo("mod+,").join(" ")}
               />
             </NavList>
@@ -298,7 +298,7 @@ function DeclarativeSidebar() {
             <NavList>
               <NavItem
                 label="Primitives"
-                icon={<IconBox size={18} />}
+                icon={<IconBox />}
                 submenu={
                   <NavSubmenu>
                     <NavList>
@@ -311,7 +311,7 @@ function DeclarativeSidebar() {
               />
               <NavItem
                 label="Layout"
-                icon={<IconLayoutGrid size={18} />}
+                icon={<IconLayoutGrid />}
                 submenu={
                   <NavSubmenu>
                     <NavList>
@@ -345,7 +345,7 @@ function CompoundSidebar() {
           <NavList>
             <NavItem>
               <NavLink href="/dashboard" active>
-                <NavIcon><IconHome size={18} /></NavIcon>
+                <NavIcon><IconHome /></NavIcon>
                 <NavLabel>Dashboard</NavLabel>
                 <NavKbd>{formatCombo("mod+1").join(" ")}</NavKbd>
               </NavLink>
@@ -353,7 +353,7 @@ function CompoundSidebar() {
 
             <NavItem>
               <NavTrigger>
-                <NavIcon><IconBox size={18} /></NavIcon>
+                <NavIcon><IconBox /></NavIcon>
                 <NavLabel>Inventory</NavLabel>
                 <NavChevron />
               </NavTrigger>
@@ -378,7 +378,7 @@ function CompoundSidebar() {
 
             <NavItem>
               <NavLink href="/reports">
-                <NavIcon><IconFileText size={18} /></NavIcon>
+                <NavIcon><IconFileText /></NavIcon>
                 <NavLabel>Reports</NavLabel>
               </NavLink>
             </NavItem>
@@ -416,9 +416,9 @@ function GroupsSection() {
         <Nav orientation="vertical" currentPath="/tokens/colors">
           <NavGroup label="Foundations">
             <NavList>
-              <NavItem href="/tokens/colors" label="Colors" icon={<IconPalette size={18} />} />
-              <NavItem href="/tokens/typography" label="Typography" icon={<IconFileText size={18} />} />
-              <NavItem href="/tokens/spacing" label="Spacing" icon={<IconLayoutGrid size={18} />} />
+              <NavItem href="/tokens/colors" label="Colors" icon={<IconPalette />} />
+              <NavItem href="/tokens/typography" label="Typography" icon={<IconFileText />} />
+              <NavItem href="/tokens/spacing" label="Spacing" icon={<IconLayoutGrid />} />
             </NavList>
           </NavGroup>
 
@@ -426,9 +426,9 @@ function GroupsSection() {
 
           <NavGroup label="Primitives">
             <NavList>
-              <NavItem href="/components/button" label="Button" icon={<IconBox size={18} />} />
-              <NavItem href="/components/input" label="Input" icon={<IconCode size={18} />} />
-              <NavItem href="/components/select" label="Select" icon={<IconBox size={18} />} />
+              <NavItem href="/components/button" label="Button" icon={<IconBox />} />
+              <NavItem href="/components/input" label="Input" icon={<IconCode />} />
+              <NavItem href="/components/select" label="Select" icon={<IconBox />} />
             </NavList>
           </NavGroup>
 
@@ -436,8 +436,8 @@ function GroupsSection() {
 
           <NavGroup label="Resources">
             <NavList>
-              <NavItem href="/docs" label="Documentation" icon={<IconBook2 size={18} />} />
-              <NavItem href="/github" label="GitHub" icon={<IconBrandGithub size={18} />} />
+              <NavItem href="/docs" label="Documentation" icon={<IconBook2 />} />
+              <NavItem href="/github" label="GitHub" icon={<IconBrandGithub />} />
             </NavList>
           </NavGroup>
         </Nav>
@@ -498,9 +498,9 @@ function CollapsedSection() {
         >
           <NavGroup label="Workspace">
             <NavList>
-              <NavItem href="/" label="Home" icon={<IconHome size={18} />} />
-              <NavItem href="/team" label="Team" icon={<IconUsers size={18} />} />
-              <NavItem href="/settings" label="Settings" icon={<IconSettings size={18} />} />
+              <NavItem href="/" label="Home" icon={<IconHome />} />
+              <NavItem href="/team" label="Team" icon={<IconUsers />} />
+              <NavItem href="/settings" label="Settings" icon={<IconSettings />} />
             </NavList>
           </NavGroup>
 
@@ -510,7 +510,7 @@ function CollapsedSection() {
             <NavList>
               <NavItem
                 label="Products"
-                icon={<IconBox size={18} />}
+                icon={<IconBox />}
                 submenu={
                   <NavSubmenu>
                     <NavList>
@@ -523,7 +523,7 @@ function CollapsedSection() {
               />
               <NavItem
                 label="Layout"
-                icon={<IconLayoutGrid size={18} />}
+                icon={<IconLayoutGrid />}
                 submenu={
                   <NavSubmenu>
                     <NavList>
@@ -534,7 +534,7 @@ function CollapsedSection() {
                   </NavSubmenu>
                 }
               />
-              <NavItem href="/docs" label="Docs" icon={<IconBook2 size={18} />} />
+              <NavItem href="/docs" label="Docs" icon={<IconBook2 />} />
             </NavList>
           </NavGroup>
         </Nav>
@@ -558,7 +558,7 @@ function NestedSection() {
           <NavList>
             <NavItem
               label="Documentation"
-              icon={<IconBook2 size={18} />}
+              icon={<IconBook2 />}
               submenu={
                 <NavSubmenu>
                   <NavList>
@@ -624,7 +624,7 @@ function TenLevelTree() {
     node = (
       <NavItem
         label={`Level ${depth}`}
-        icon={depth === 1 ? <IconBook2 size={18} /> : undefined}
+        icon={depth === 1 ? <IconBook2 /> : undefined}
         submenu={submenu}
       />
     );
@@ -656,9 +656,9 @@ function MenubarSection() {
               submenu={
                 <NavSubmenu>
                   <NavList>
-                    <NavItem href="/products/design" label="Design tools" icon={<IconPalette size={16} />} />
-                    <NavItem href="/products/dev" label="Developer tools" icon={<IconCode size={16} />} />
-                    <NavItem href="/products/team" label="Team" icon={<IconUsers size={16} />} />
+                    <NavItem href="/products/design" label="Design tools" icon={<IconPalette />} />
+                    <NavItem href="/products/dev" label="Developer tools" icon={<IconCode />} />
+                    <NavItem href="/products/team" label="Team" icon={<IconUsers />} />
                   </NavList>
                 </NavSubmenu>
               }
@@ -668,9 +668,9 @@ function MenubarSection() {
               submenu={
                 <NavSubmenu>
                   <NavList>
-                    <NavItem href="/docs" label="Documentation" icon={<IconBook2 size={16} />} />
-                    <NavItem href="/blog" label="Blog" icon={<IconFileText size={16} />} />
-                    <NavItem href="/showcase" label="Showcase" icon={<IconStar size={16} />} />
+                    <NavItem href="/docs" label="Documentation" icon={<IconBook2 />} />
+                    <NavItem href="/blog" label="Blog" icon={<IconFileText />} />
+                    <NavItem href="/showcase" label="Showcase" icon={<IconStar />} />
                   </NavList>
                 </NavSubmenu>
               }
@@ -704,17 +704,17 @@ function MegaSection() {
                 <NavMega columns={3}>
                   <NavMegaSection heading="Design">
                     <NavList>
-                      <NavItem href="/design/tokens" label="Tokens" icon={<IconPalette size={16} />} />
-                      <NavItem href="/design/components" label="Components" icon={<IconBox size={16} />} />
-                      <NavItem href="/design/templates" label="Templates" icon={<IconLayoutGrid size={16} />} />
+                      <NavItem href="/design/tokens" label="Tokens" icon={<IconPalette />} />
+                      <NavItem href="/design/components" label="Components" icon={<IconBox />} />
+                      <NavItem href="/design/templates" label="Templates" icon={<IconLayoutGrid />} />
                     </NavList>
                   </NavMegaSection>
 
                   <NavMegaSection heading="Develop">
                     <NavList>
-                      <NavItem href="/dev/sdk" label="SDK" icon={<IconBolt size={16} />} />
-                      <NavItem href="/dev/cli" label="CLI" icon={<IconCode size={16} />} />
-                      <NavItem href="/dev/api" label="REST API" icon={<IconCompass size={16} />} />
+                      <NavItem href="/dev/sdk" label="SDK" icon={<IconBolt />} />
+                      <NavItem href="/dev/cli" label="CLI" icon={<IconCode />} />
+                      <NavItem href="/dev/api" label="REST API" icon={<IconCompass />} />
                     </NavList>
                   </NavMegaSection>
 
@@ -742,7 +742,7 @@ function MegaSection() {
                           fontSize: "var(--vds-text-sm)",
                         }}
                       >
-                        <IconRocket size={18} /> Virtari 2.0
+                        <IconRocket /> Virtari 2.0
                       </div>
                       <div
                         style={{
@@ -763,7 +763,7 @@ function MegaSection() {
                           gap: 4,
                         }}
                       >
-                        Read more <IconArrowRight size={14} />
+                        Read more <IconArrowRight />
                       </div>
                     </a>
                   </NavMegaSection>
@@ -848,9 +848,9 @@ function VariantsSection() {
       <DemoFrame label={`Variant: ${variant}`}>
         <Nav orientation="horizontal" variant={variant} currentPath="/docs">
           <NavList>
-            <NavItem href="/" label="Home" icon={<IconHome size={16} />} />
-            <NavItem href="/docs" label="Docs" icon={<IconBook2 size={16} />} />
-            <NavItem href="/blog" label="Blog" icon={<IconFileText size={16} />} />
+            <NavItem href="/" label="Home" icon={<IconHome />} />
+            <NavItem href="/docs" label="Docs" icon={<IconBook2 />} />
+            <NavItem href="/blog" label="Blog" icon={<IconFileText />} />
             <NavItem href="/pricing" label="Pricing" />
           </NavList>
         </Nav>
@@ -918,7 +918,7 @@ function TreeSection() {
           <NavList>
             <NavItem
               label="src"
-              icon={<IconBook2 size={18} />}
+              icon={<IconBook2 />}
               submenu={
                 <NavSubmenu>
                   <NavList>
@@ -953,7 +953,7 @@ function TreeSection() {
             />
             <NavItem
               label="public"
-              icon={<IconBook2 size={18} />}
+              icon={<IconBook2 />}
               submenu={
                 <NavSubmenu>
                   <NavList>
@@ -963,7 +963,7 @@ function TreeSection() {
                 </NavSubmenu>
               }
             />
-            <NavItem href="/readme" label="README.md" icon={<IconFileText size={18} />} />
+            <NavItem href="/readme" label="README.md" icon={<IconFileText />} />
           </NavList>
         </Nav>
       </SidebarFrame>
@@ -1014,9 +1014,9 @@ function SizesSection() {
             </div>
             <Nav orientation="horizontal" size={size} currentPath="/docs">
               <NavList>
-                <NavItem href="/" label="Home" icon={<IconHome size={size === "lg" ? 20 : size === "sm" ? 14 : 16} />} />
-                <NavItem href="/docs" label="Docs" icon={<IconBook2 size={size === "lg" ? 20 : size === "sm" ? 14 : 16} />} />
-                <NavItem href="/settings" label="Settings" icon={<IconSettings size={size === "lg" ? 20 : size === "sm" ? 14 : 16} />} kbd={formatCombo("mod+,").join(" ")} />
+                <NavItem href="/" label="Home" icon={<IconHome />} />
+                <NavItem href="/docs" label="Docs" icon={<IconBook2 />} />
+                <NavItem href="/settings" label="Settings" icon={<IconSettings />} kbd={formatCombo("mod+,").join(" ")} />
               </NavList>
             </Nav>
           </DemoFrame>
@@ -1039,23 +1039,23 @@ function StatesSection() {
       <SidebarFrame label="States sidebar" height="18rem">
         <Nav orientation="vertical">
           <NavList>
-            <NavItem href="/home" label="Home" icon={<IconHome size={18} />} active />
-            <NavItem href="/profile" label="Profile" icon={<IconUsers size={18} />} />
+            <NavItem href="/home" label="Home" icon={<IconHome />} active />
+            <NavItem href="/profile" label="Profile" icon={<IconUsers />} />
             <NavItem
               href="/billing"
               label="Billing"
-              icon={<IconFileText size={18} />}
+              icon={<IconFileText />}
               disabled
             />
             <NavItem
               href="/experimental"
               label="Experimental"
-              icon={<IconBolt size={18} />}
+              icon={<IconBolt />}
               badge={<Badge variant="outline">beta</Badge>}
             />
             <NavItem
               label="Disabled submenu"
-              icon={<IconBox size={18} />}
+              icon={<IconBox />}
               disabled
               submenu={
                 <NavSubmenu>

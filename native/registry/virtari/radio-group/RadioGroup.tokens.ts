@@ -8,7 +8,7 @@ export const DOT_SIZES: Record<ChoiceSize, number> = { sm: 6, md: 8, lg: 10 };
 export const SEGMENT_INSET = 3;
 export const SEGMENTED_SIZES: Record<ChoiceSize, { height: ControlSize; padding: keyof Theme["space"]; text: TextSize; icon: number }> = {
   sm: { height: "sm", padding: 2.5, text: "xs", icon: 16 },
-  md: { height: "md", padding: 3, text: "sm", icon: 18 },
+  md: { height: "md", padding: 3, text: "sm", icon: 20 },
   lg: { height: "lg", padding: 4, text: "sm", icon: 20 },
 };
 

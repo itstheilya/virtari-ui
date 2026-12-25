@@ -155,7 +155,7 @@
       var(--stepper-arrive-delay, 0ms) backwards;
   }
 
-  .vds-stepper-indicator > svg {
+  .vds-stepper-indicator.vds-stepper-indicator > svg {
     inline-size: var(--stepper-indicator-icon-size);
     block-size: var(--stepper-indicator-icon-size);
     flex: none;

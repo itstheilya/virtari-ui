@@ -1,6 +1,7 @@
 import { cn } from "@virtari-packages/utils";
-import type { ElementType, Ref } from "react";
+import type { ElementType, ReactNode, Ref } from "react";
 import { Slot } from "@virtari-packages/primitives/slot";
+import { withSections } from "./sections";
 
 /* ── Types ── */
 
@@ -31,6 +32,10 @@ export interface TextProps extends React.HTMLAttributes<HTMLElement> {
   leading?: TextLeading;
   truncate?: boolean;
   wrap?: TextWrap;
+  /** An icon before the text. It takes its size from the text, so give it none. */
+  leftSection?: ReactNode;
+  /** An icon after the text. */
+  rightSection?: ReactNode;
   asChild?: boolean;
   /** Associates `as="label"` with a control id. */
   htmlFor?: string;
@@ -46,12 +51,16 @@ export function Text({
   leading,
   truncate = false,
   wrap,
+  leftSection,
+  rightSection,
   asChild = false,
   className,
+  children,
   ref,
   ...props
 }: TextProps) {
   const Comp: ElementType = asChild ? Slot : as;
+  const sections = leftSection != null || rightSection != null;
 
   return (
     <Comp
@@ -64,7 +73,10 @@ export function Text({
       data-leading={leading}
       data-truncate={truncate ? "true" : undefined}
       data-wrap={wrap}
+      data-sections={sections ? "" : undefined}
       {...props}
-    />
+    >
+      {sections ? withSections("vds-text", children, asChild, leftSection, rightSection) : children}
+    </Comp>
   );
 }

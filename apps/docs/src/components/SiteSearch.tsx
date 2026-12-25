@@ -86,8 +86,8 @@ export function SiteSearch({ open, onOpenChange, activePage, onNavigate }: SiteS
         {NAV_ITEMS.map(group => <CommandGroup key={group.groupKey} heading={t(group.groupKey)}>{group.items.map(path => item(path))}</CommandGroup>)}
       </CommandList>
       <CommandFooter className="site-search-keys" aria-hidden="true">
-        <span><Kbd><IconArrowUp size={12} /></Kbd><Kbd><IconArrowDown size={12} /></Kbd>{say("Move", "حرکت")}</span>
-        <span><Kbd><IconCornerDownLeft size={12} /></Kbd>{say("Open", "باز کردن")}</span>
+        <span><Kbd><IconArrowUp /></Kbd><Kbd><IconArrowDown /></Kbd>{say("Move", "حرکت")}</span>
+        <span><Kbd><IconCornerDownLeft /></Kbd>{say("Open", "باز کردن")}</span>
         <span><Kbd>Esc</Kbd>{say("Close", "بستن")}</span>
       </CommandFooter>
     </CommandDialog>

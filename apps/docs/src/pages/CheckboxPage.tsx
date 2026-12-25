@@ -566,21 +566,21 @@ export function CheckboxPage() {
           >
             <CheckboxCard
               layout="icon-grid"
-              icon={<IconBrandSlack size={20} stroke={1.75} aria-hidden />}
+              icon={<IconBrandSlack aria-hidden />}
               label="Slack"
               description="Team messaging"
               defaultChecked
             />
             <CheckboxCard
               layout="icon-grid"
-              icon={<IconMail size={20} stroke={1.75} aria-hidden />}
+              icon={<IconMail aria-hidden />}
               label="Gmail"
               description="Email integration"
               defaultChecked
             />
             <CheckboxCard
               layout="icon-grid"
-              icon={<IconCalendar size={20} stroke={1.75} aria-hidden />}
+              icon={<IconCalendar aria-hidden />}
               label="Calendar"
               description="Schedule sync"
             />

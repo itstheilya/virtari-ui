@@ -90,6 +90,7 @@ The foundation packages: `native-core` (provider, `useTheme`, `createStyles`, `S
 | VDN034 | a fixed `height` on a box that holds text, except scrollers | `minHeight` with a size role | node src/virtari/ai/virtari-native-check.mjs |
 | VDN035 | importing from `@tabler/icons-react-native` itself | import each icon by its own path | node src/virtari/ai/virtari-native-check.mjs |
 | VDN036 | words directly inside a `View`, `ScrollView` or `Surface`, which crash the app | `Text` or `Heading` | node src/virtari/ai/virtari-native-check.mjs |
+| VDN037 | `size` on an icon inside a component that has text: `Button`, `Toggle`, `TabsTrigger`, `SegmentedControlItem`, `Chip`, `Badge`, `NavItem`, `InputIcon`, menu and select items, `Heading`, `Text`, `CardTitle`, `AlertIcon` and the like | leave the size out; the component sets it. Beside a heading or a text, use its `leftSection`. See "Icons beside text" | node src/virtari/ai/virtari-native-check.mjs |
 | VDN090 | a `virtari-allow` comment with no rule ID, more than one rule ID, a reason shorter than three words, or no matching finding | write the reason, or delete the comment | node src/virtari/ai/virtari-native-check.mjs |
 
 Until every rule above has an automatic check, these hold without exception:
@@ -100,11 +101,12 @@ Until every rule above has an automatic check, these hold without exception:
 4. **Everything has a role, a name and a state**: `accessibilityRole`, `accessibilityLabel` for anything without visible text, `accessibilityState`. Words come from props, so they can be translated.
 5. **Start and end, never left and right**: `marginStart`, `paddingEnd`, `start`, `end`. Layout mirrors by itself; transforms, gestures and measured positions do not, so multiply those by `useDirection() === "rtl" ? -1 : 1`.
 6. **Nested corners follow the container.** Inner radius = outer radius minus the gap (border plus padding), never below zero: `innerRadius(outer, gap, own)` from `native-core`. `own` is the role the part keeps when the gap is larger than the corner. With several levels, one level at a time. Components do this themselves.
-7. **Text grows.** Never a fixed `height` on a box that holds text; use `minHeight`. Never turn off font scaling.
-8. **Springs move things, fades fade them.** Exits are shorter than entrances and never bounce. Pass `useReducedMotion()` to every `springTo`. Never animate a text color with a spring.
-9. **Glass comes from `Surface`.** Never draw your own blur, never lower a fill's opacity, never glass inside glass. Which parts are glass in each surface style is decided by the theme, not by the screen.
-10. **Status is never color alone.** Add an icon, text or shape. A solid fill takes only its own `on…` ink.
-11. **Overlays** use `usePresence`, `Overlay` and `Surface role="overlay"`, with `useAnchor` when they belong to a trigger, and render only while `presence.mounted`.
+7. **An icon beside text has no `size`.** `<Heading leftSection={<Icon icon={IconUsers} />}>`, and the same in `Text`, `Button` and every other component with text. The text decides the size: 12 takes 16, 14 takes 20, 16 takes 22, 18 takes 24, 20 takes 28, 24 takes 32.
+8. **Text grows.** Never a fixed `height` on a box that holds text; use `minHeight`. Never turn off font scaling.
+9. **Springs move things, fades fade them.** Exits are shorter than entrances and never bounce. Pass `useReducedMotion()` to every `springTo`. Never animate a text color with a spring.
+10. **Glass comes from `Surface`.** Never draw your own blur, never lower a fill's opacity, never glass inside glass. Which parts are glass in each surface style is decided by the theme, not by the screen.
+11. **Status is never color alone.** Add an icon, text or shape. A solid fill takes only its own `on…` ink.
+12. **Overlays** use `usePresence`, `Overlay` and `Surface role="overlay"`, with `useAnchor` when they belong to a trigger, and render only while `presence.mounted`.
 
 ## The surface modes
 

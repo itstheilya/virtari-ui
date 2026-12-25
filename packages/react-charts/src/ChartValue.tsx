@@ -78,7 +78,7 @@ export function ChartDelta({ change, lowerIsBetter, locale, className, ...props 
   const tone = rounded === 0 ? "neutral" : rounded > 0 !== !!lowerIsBetter ? "positive" : "negative";
   return (
     <span {...props} data-tone={tone} className={cn("vds-chart-delta", className)}>
-      <Icon size={14} stroke={2.25} aria-hidden="true" />
+      <Icon size={16} stroke={2.25} aria-hidden="true" />
       {formatChange(change, locale)}
     </span>
   );

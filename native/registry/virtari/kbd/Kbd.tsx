@@ -11,7 +11,7 @@ export interface KbdProps extends Omit<ViewProps, "ref"> {
 /** A keycap, for people with a keyboard attached. */
 export function Kbd({ style, children, ref, ...props }: KbdProps) {
   const theme = useTheme();
-  const content = useMemo(() => ({ color: theme.color.text, iconSize: 14, text: theme.type("xs", "medium", "normal", "mono") }), [theme]);
+  const content = useMemo(() => ({ color: theme.color.text, ownsIcons: true, iconSize: 14, text: theme.type("xs", "medium", "normal", "mono") }), [theme]);
   return (
     <View
       {...props}

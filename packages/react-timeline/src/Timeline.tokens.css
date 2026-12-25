@@ -15,7 +15,7 @@
 
     /* Indicator */
     --timeline-indicator-size: 2rem;
-    --timeline-indicator-icon-size: 1rem;
+    --timeline-indicator-icon-size: var(--vds-icon-beside-sm, 1.25rem);
     --timeline-indicator-border-width: 2px;
     --timeline-indicator-radius: var(--vds-radius-full, 9999px);
     --timeline-indicator-offset: 0;
@@ -69,7 +69,7 @@
 
   .vds-timeline[data-size="sm"] {
     --timeline-indicator-size: 1.5rem;
-    --timeline-indicator-icon-size: 0.8125rem;
+    --timeline-indicator-icon-size: var(--vds-icon-beside-xs, 1rem);
     --timeline-title-line-box: 1rem;
     --timeline-title-size: var(--vds-text-xs, 0.75rem);
     --timeline-description-size: var(--vds-text-xs, 0.75rem);
@@ -79,7 +79,7 @@
 
   .vds-timeline[data-size="lg"] {
     --timeline-indicator-size: 2.5rem;
-    --timeline-indicator-icon-size: 1.25rem;
+    --timeline-indicator-icon-size: var(--vds-icon-beside-base, 1.375rem);
     --timeline-title-line-box: 1.375rem;
     --timeline-title-size: var(--vds-text-base, 1rem);
     --timeline-description-size: var(--vds-text-sm, 0.875rem);

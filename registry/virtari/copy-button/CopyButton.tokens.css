@@ -5,7 +5,7 @@
    * restates `sm`; there is deliberately no `[data-size="sm"]` block. */
   .vds-copy-button {
     --_copy-btn-padding:   var(--vds-space-1-5);
-    --_copy-btn-icon-size: 1rem;
+    --_copy-btn-icon-size: var(--vds-icon-beside-sm, 1.25rem);
     --_copy-btn-font-size: var(--vds-text-sm);
     --_copy-btn-radius:    var(--vds-radius-copy-button, var(--vds-radius-element));
     --_copy-btn-gap:       var(--vds-space-1-5);
@@ -16,25 +16,25 @@
 
     &[data-size="2xs"] {
       --_copy-btn-padding:   var(--vds-space-0-5);
-      --_copy-btn-icon-size: 0.75rem;
+      --_copy-btn-icon-size: var(--vds-icon-beside-xs, 1rem);
       --_copy-btn-font-size: var(--vds-text-xs);
     }
 
     &[data-size="xs"] {
       --_copy-btn-padding:   var(--vds-space-1);
-      --_copy-btn-icon-size: 0.875rem;
+      --_copy-btn-icon-size: var(--vds-icon-beside-xs, 1rem);
       --_copy-btn-font-size: var(--vds-text-xs);
     }
 
     &[data-size="md"] {
       --_copy-btn-padding:   var(--vds-space-2);
-      --_copy-btn-icon-size: 1.125rem;
+      --_copy-btn-icon-size: var(--vds-icon-beside-base, 1.375rem);
       --_copy-btn-font-size: var(--vds-text-base);
     }
 
     &[data-size="lg"] {
       --_copy-btn-padding:   var(--vds-space-2-5);
-      --_copy-btn-icon-size: 1.25rem;
+      --_copy-btn-icon-size: var(--vds-icon-beside-lg, 1.5rem);
       --_copy-btn-font-size: var(--vds-text-lg);
     }
   }

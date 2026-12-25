@@ -477,7 +477,7 @@ export default function EditorBlockView({
             color="contrast"
             size="xs"
           >
-            <IconPencil size={16} aria-hidden="true" />
+            <IconPencil aria-hidden="true" />
           </Button>
         </>
       )}

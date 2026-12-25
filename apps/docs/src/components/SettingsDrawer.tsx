@@ -137,8 +137,8 @@ export function SettingsDrawer({
             </Setting>
             <Setting label={say("Motion", "حرکت")}>
               <div className="settings-rows">
-                <SwitchRow icon={<IconWaveSine size={18} />} title={t("settings.animations")} hint={t("settings.animationsHint")} checked={animations} onChange={onAnimationsChange} />
-                <SwitchRow icon={<IconClick size={18} />} title={t("settings.microInteractions")} hint={t("settings.microInteractionsHint")} checked={microInteractions} onChange={onMicroInteractionsChange} />
+                <SwitchRow icon={<IconWaveSine />} title={t("settings.animations")} hint={t("settings.animationsHint")} checked={animations} onChange={onAnimationsChange} />
+                <SwitchRow icon={<IconClick />} title={t("settings.microInteractions")} hint={t("settings.microInteractionsHint")} checked={microInteractions} onChange={onMicroInteractionsChange} />
               </div>
             </Setting>
           </div></ScrollArea>

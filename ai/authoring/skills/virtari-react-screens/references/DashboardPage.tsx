@@ -191,12 +191,12 @@ export function DashboardPage() {
                           {s.value}
                         </Text>
                         <Cluster gap="xs" align="center">
-                          <Icon
-                            icon={s.up ? IconTrendingUp : IconTrendingDown}
-                            size="sm"
-                            color={s.good ? "success" : "danger"}
-                          />
-                          <Text as="span" size="2" tone={s.good ? "success" : "danger"}>
+                          <Text
+                            as="span"
+                            size="2"
+                            tone={s.good ? "success" : "danger"}
+                            leftSection={<Icon icon={s.up ? IconTrendingUp : IconTrendingDown} />}
+                          >
                             {s.up ? "Up" : "Down"} {s.trend}
                           </Text>
                           <Text as="span" size="2" tone="muted">

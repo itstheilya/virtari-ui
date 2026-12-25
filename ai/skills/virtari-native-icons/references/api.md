@@ -64,7 +64,7 @@ Source: `native/packages/native-icons/src/Icon.tsx`
 ```tsx
 export interface IconProps {
   icon: IconComponent;
-  /** Inside a control it follows the control's size. */
+  /** Only for an icon that stands alone. A control, such as a button, a tab or a chip, sizes its own icons and ignores this. */
   size?: IconSize;
   /** Inside a control it follows the label. */
   color?: IconColor;

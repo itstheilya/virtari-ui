@@ -130,11 +130,11 @@ export function TreeViewItem({ id, label, icon, disabled = false, children, acce
           })}
         >
           {icon != null ? (
-            <ContentStyleContext.Provider value={{ color: treePaint(theme, selected, false).icon, iconSize: TREE.icon }}>
+            <ContentStyleContext.Provider value={{ color: treePaint(theme, selected, false).icon, ownsIcons: true, iconSize: TREE.icon }}>
               <View aria-hidden importantForAccessibility="no-hide-descendants">{icon}</View>
             </ContentStyleContext.Provider>
           ) : null}
-          <ContentStyleContext.Provider value={{ color: treePaint(theme, selected, false).ink, text: theme.type("sm", selected ? "medium" : "normal", "snug"), iconSize: TREE.icon }}>
+          <ContentStyleContext.Provider value={{ color: treePaint(theme, selected, false).ink, text: theme.type("sm", selected ? "medium" : "normal", "snug"), ownsIcons: true, iconSize: TREE.icon }}>
             <View style={styles.label}>{controlText(label, { numberOfLines: 2, style: styles.words })}</View>
             {selected ? <Icon icon={IconCheck} size={TREE.check} stroke={2.25} /> : null}
           </ContentStyleContext.Provider>

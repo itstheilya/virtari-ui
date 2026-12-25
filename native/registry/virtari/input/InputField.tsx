@@ -1,10 +1,11 @@
-import { useRef, useState, type ReactNode, type Ref } from "react";
+import { isValidElement, useRef, useState, type ReactNode, type Ref } from "react";
 import type { StyleProp, ViewStyle } from "react-native";
 import IconX from "@tabler/icons-react-native/IconX";
 import { useField } from "../../lib/core";
 import { Field, type FieldProps } from "../fieldset";
+import { Icon } from "../icons";
 import { mergeRefs, type TextInputRef } from "../../lib/utils";
-import { Input, type InputProps } from "./Input";
+import { Input, InputIcon, type InputProps } from "./Input";
 import { InputAction, defaultCounterFormatter, trackedText } from "./InputAction";
 import { InputShell } from "./InputShell";
 
@@ -20,7 +21,7 @@ export interface InputFieldProps extends FieldPart, Omit<InputProps, "style" | "
   clearable?: boolean;
   /** Name of the clear button, in the app's language. */
   clearLabel?: string;
-  /** Inside the frame before the text: an `InputIcon` or an `InputAddon`. */
+  /** Inside the frame before the text: an `Icon` without a size, or an `InputAddon`. */
   leftSection?: ReactNode;
   /** Inside the frame after the text. */
   rightSection?: ReactNode;
@@ -30,6 +31,10 @@ export interface InputFieldProps extends FieldPart, Omit<InputProps, "style" | "
 }
 
 /** An input with its label, helper text, error and counter wired up. The ref is the input. */
+/** A bare `Icon` gets the place of an `InputIcon`. */
+const iconInField = (section: ReactNode, side: "start" | "end") =>
+  isValidElement(section) && section.type === Icon ? <InputIcon side={side}>{section}</InputIcon> : section;
+
 export function InputField({
   label, description, error, afterControl, requiredLabel, metaLayout, descriptionAlign, errorAlign, counterAlign, labelProps, labelPlacement,
   counter, showCounter = false, counterFormatter = defaultCounterFormatter, clearable = false, clearLabel = "Clear", leftSection, rightSection,
@@ -66,9 +71,9 @@ export function InputField({
       counterAlign={counterAlign}
     >
       <InputShell size={size}>
-        {leftSection}
+        {iconInField(leftSection, "start")}
         <Input {...props} ref={mergeRefs(input, ref)} size={size} value={value} defaultValue={defaultValue} onChangeText={change} maxLength={maxLength} />
-        {rightSection}
+        {iconInField(rightSection, "end")}
         {clearable ? <InputAction label={clearLabel} icon={IconX} onPress={clear} visible={text.length > 0 && !locked} /> : null}
       </InputShell>
     </Field>

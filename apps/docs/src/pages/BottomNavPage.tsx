@@ -88,20 +88,20 @@ function DemoNav({
   const [active, setActive] = useState(initialKey);
 
   const items = [
-    { key: "home", icon: <IconHome size={22} />, label: "Home" },
-    { key: "search", icon: <IconSearch size={22} />, label: "Search" },
+    { key: "home", icon: <IconHome />, label: "Home" },
+    { key: "search", icon: <IconSearch />, label: "Search" },
     ...(withFab
       ? ([] as const)
-      : ([{ key: "likes", icon: <IconHeart size={22} />, label: "Likes" }] as const)),
+      : ([{ key: "likes", icon: <IconHeart />, label: "Likes" }] as const)),
     {
       key: "alerts",
-      icon: <IconBell size={22} />,
+      icon: <IconBell />,
       label: "Alerts",
       badge: withBadges ? 3 : undefined,
     },
     {
       key: "me",
-      icon: <IconUser size={22} />,
+      icon: <IconUser />,
       label: "Profile",
       badge: withBadges ? true : undefined,
     },
@@ -130,7 +130,7 @@ function DemoNav({
           badge={"badge" in item ? item.badge : undefined}
         />
       ))}
-      {withFab && <BottomNavFab icon={<IconPlus size={26} />} label="Compose" />}
+      {withFab && <BottomNavFab icon={<IconPlus />} label="Compose" />}
       {after.map((item) => (
         <BottomNavItem
           key={item.key}
@@ -424,7 +424,7 @@ function FlatFabDemo() {
         active={active === "search"}
         onClick={() => setActive("search")}
       />
-      <BottomNavFab icon={<IconPlus size={26} />} color="accent" label="Add" />
+      <BottomNavFab icon={<IconPlus />} color="accent" label="Add" />
       <BottomNavItem
         icon={<IconBell />}
         label="Alerts"

@@ -44,20 +44,20 @@ function InlineCommand() {
         }}
       >
         <Command.Root label="Inline command palette">
-          <Command.Input leftSection={<IconSearch size={18} />} placeholder="Search actions…" />
+          <Command.Input leftSection={<IconSearch />} placeholder="Search actions…" />
           <Command.List>
             <Command.Empty>No results.</Command.Empty>
             <Command.Group heading="Account">
               <Command.Item
                 value="profile"
-                leftSection={<IconUser size={16} aria-hidden="true" />}
+                leftSection={<IconUser aria-hidden="true" />}
                 onSelect={() => setSelected("profile")}
               >
                 Open profile
               </Command.Item>
               <Command.Item
                 value="settings"
-                leftSection={<IconSettings size={16} aria-hidden="true" />}
+                leftSection={<IconSettings aria-hidden="true" />}
                 shortcut="mod+,"
                 onSelect={() => setSelected("settings")}
               >
@@ -68,7 +68,7 @@ function InlineCommand() {
             <Command.Group heading="Actions">
               <Command.Item
                 value="new-doc"
-                leftSection={<IconPlus size={16} aria-hidden="true" />}
+                leftSection={<IconPlus aria-hidden="true" />}
                 shortcut="mod+n"
                 onSelect={() => setSelected("new-doc")}
               >
@@ -76,7 +76,7 @@ function InlineCommand() {
               </Command.Item>
               <Command.Item
                 value="notifications"
-                leftSection={<IconBell size={16} aria-hidden="true" />}
+                leftSection={<IconBell aria-hidden="true" />}
                 onSelect={() => setSelected("notifications")}
               >
                 Toggle notifications
@@ -110,7 +110,7 @@ function DialogCommand() {
     <Stack>
       <div style={{ display: "flex", alignItems: "center", gap: "var(--vds-space-3, 0.75rem)", flexWrap: "wrap" }}>
         <Button onClick={() => setOpen(true)} aria-keyshortcuts={ariaKeyShortcuts("mod+shift+k", keyboardPlatform)}>
-          <IconSearch size={16} aria-hidden="true" />
+          <IconSearch aria-hidden="true" />
           Open palette
         </Button>
         <span style={{ color: "var(--vds-color-text-muted, #6b7280)" }}>
@@ -130,7 +130,7 @@ function DialogCommand() {
           <Command.Group heading="Navigation">
             <Command.Item
               value="users"
-              leftSection={<IconUsers size={16} aria-hidden="true" />}
+              leftSection={<IconUsers aria-hidden="true" />}
               shortcut="mod+u"
               onSelect={() => select("users")}
             >
@@ -138,7 +138,7 @@ function DialogCommand() {
             </Command.Item>
             <Command.Item
               value="files"
-              leftSection={<IconFile size={16} aria-hidden="true" />}
+              leftSection={<IconFile aria-hidden="true" />}
               shortcut="mod+shift+f"
               onSelect={() => select("files")}
             >
@@ -146,7 +146,7 @@ function DialogCommand() {
             </Command.Item>
             <Command.Item
               value="calendar"
-              leftSection={<IconCalendar size={16} aria-hidden="true" />}
+              leftSection={<IconCalendar aria-hidden="true" />}
               onSelect={() => select("calendar")}
             >
               Calendar
@@ -156,7 +156,7 @@ function DialogCommand() {
           <Command.Group heading="Actions">
             <Command.Item
               value="new-project"
-              leftSection={<IconPlus size={16} aria-hidden="true" />}
+              leftSection={<IconPlus aria-hidden="true" />}
               shortcut="mod+shift+n"
               onSelect={() => select("new-project")}
             >
@@ -164,7 +164,7 @@ function DialogCommand() {
             </Command.Item>
             <Command.Item
               value="settings"
-              leftSection={<IconSettings size={16} aria-hidden="true" />}
+              leftSection={<IconSettings aria-hidden="true" />}
               shortcut="mod+,"
               onSelect={() => select("settings")}
             >

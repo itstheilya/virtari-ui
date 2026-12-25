@@ -1,6 +1,6 @@
 import { useMemo, type ReactNode, type Ref } from "react";
 import { Platform, View, type LayoutChangeEvent, type Role } from "react-native";
-import { CONTROL_ICON, ContentStyleContext, controlText, useTheme } from "../../lib/core";
+import { ICON_BESIDE, ContentStyleContext, controlText, useTheme } from "../../lib/core";
 import { MenuCheck } from "../dropdown-menu";
 import { Pressable } from "../../lib/primitives";
 import type { ViewRef } from "../../lib/utils";
@@ -25,7 +25,7 @@ export interface OptionRowProps {
 export function OptionRow({ selected, active = false, disabled = false, role = "option", end, children, ...props }: OptionRowProps) {
   const theme = useTheme();
   const metrics = sheetMetrics(theme);
-  const content = useMemo(() => ({ color: theme.color.text, iconSize: CONTROL_ICON.base, text: theme.type("base", "normal", "snug") }), [theme]);
+  const content = useMemo(() => ({ color: theme.color.text, iconSize: ICON_BESIDE.base, text: theme.type("base", "normal", "snug") }), [theme]);
   const label = useMemo(() => ({ ...content, ownsIcons: true }), [content]);
   return (
     <Pressable

@@ -691,7 +691,7 @@ function SolidEditor({
               aria-label="Pick color from screen"
               onClick={handleEyeDropper}
               disabled={disabled}
-              leftSection={<IconColorPicker size={16} stroke={1.75} aria-hidden="true" />}
+              leftSection={<IconColorPicker aria-hidden="true" />}
             />
           ) : (
             <span className="vds-color-picker-slider-spacer" aria-hidden="true" />
@@ -1196,7 +1196,7 @@ export const ColorPicker = forwardRef<HTMLDivElement, ColorPickerProps>(function
                     aria-label={option.label}
                     onClick={() => handleModeChange(option.mode)}
                     disabled={disabled}
-                    leftSection={<Icon size={16} stroke={1.75} aria-hidden="true" />}
+                    leftSection={<Icon aria-hidden="true" />}
                   />
                 );
               })}
@@ -1214,7 +1214,7 @@ export const ColorPicker = forwardRef<HTMLDivElement, ColorPickerProps>(function
                 aria-label="Toggle code mode"
                 onClick={() => setCurrentView(currentView === "code" ? "visual" : "code")}
                 disabled={disabled}
-                leftSection={<IconCode size={16} stroke={1.75} aria-hidden="true" />}
+                leftSection={<IconCode aria-hidden="true" />}
               />
             </div>
           ) : null}
@@ -1270,7 +1270,7 @@ export const ColorPicker = forwardRef<HTMLDivElement, ColorPickerProps>(function
                 aria-label="Reverse gradient stops"
                 onClick={handleReverseStops}
                 disabled={disabled}
-                leftSection={<IconArrowsLeftRight size={16} stroke={1.75} aria-hidden="true" />}
+                leftSection={<IconArrowsLeftRight aria-hidden="true" />}
               />
               {"angle" in currentValue ? (
                 <label
@@ -1300,7 +1300,7 @@ export const ColorPicker = forwardRef<HTMLDivElement, ColorPickerProps>(function
                   aria-label="Toggle repeating gradient"
                   onClick={() => handleGradientMetaChange({ repeating: !currentValue.repeating })}
                   disabled={disabled}
-                  leftSection={<IconRepeat size={16} stroke={1.75} aria-hidden="true" />}
+                  leftSection={<IconRepeat aria-hidden="true" />}
                 />
               )}
             </div>
@@ -1355,7 +1355,7 @@ export const ColorPicker = forwardRef<HTMLDivElement, ColorPickerProps>(function
                   emitValue(result.value, result.stopId);
                 }}
                 disabled={disabled}
-                leftSection={<IconPlus size={14} stroke={2} aria-hidden="true" />}
+                leftSection={<IconPlus aria-hidden="true" />}
               />
             </div>
             {gradientStops.map((stop) => (
@@ -1507,7 +1507,7 @@ export const ColorPicker = forwardRef<HTMLDivElement, ColorPickerProps>(function
                     handleRemoveStop(stop.id);
                   }}
                   disabled={disabled || gradientStops.length <= 2}
-                  leftSection={<IconMinus size={14} stroke={2} aria-hidden="true" />}
+                  leftSection={<IconMinus aria-hidden="true" />}
                 />
               </div>
             ))}
@@ -1615,8 +1615,8 @@ export const ColorPicker = forwardRef<HTMLDivElement, ColorPickerProps>(function
                 onClick={handleCopyCss}
                 disabled={disabled}
                 leftSection={copied
-                  ? <IconCheck size={16} stroke={2} aria-hidden="true" />
-                  : <IconCopy size={16} stroke={1.75} aria-hidden="true" />}
+                  ? <IconCheck aria-hidden="true" />
+                  : <IconCopy aria-hidden="true" />}
               />
               <Button
                 type="button"

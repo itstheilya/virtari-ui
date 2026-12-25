@@ -356,14 +356,11 @@ export function ShadersPage() {
               )}
             </Shader>
             <Cluster justify="between" align="center" gap="md">
-              <p className="shaders-verdict">
-                {strength === "quiet" ? <IconCheck size={16} aria-hidden="true" /> : <IconX size={16} aria-hidden="true" />}
-                <Text as="span" size="2" tone="muted">
-                  {strength === "quiet"
-                    ? say("quiet keeps body and muted text above 4.5:1 on every named palette.", "quiet متن اصلی و کم‌رنگ را روی همهٔ پالت‌های آماده بالای ۴٫۵ به ۱ نگه می‌دارد.")
-                    : say(`${strength} is for places without text on it. Put text on a card, or use quiet.`, `${strength} برای جاهایی است که متنی رویش نیست. متن را روی کارت بگذارید یا از quiet استفاده کنید.`)}
-                </Text>
-              </p>
+              <Text className="shaders-verdict" size="2" tone="muted" leftSection={strength === "quiet" ? <IconCheck aria-hidden="true" /> : <IconX aria-hidden="true" />}>
+                {strength === "quiet"
+                  ? say("quiet keeps body and muted text above 4.5:1 on every named palette.", "quiet متن اصلی و کم‌رنگ را روی همهٔ پالت‌های آماده بالای ۴٫۵ به ۱ نگه می‌دارد.")
+                  : say(`${strength} is for places without text on it. Put text on a card, or use quiet.`, `${strength} برای جاهایی است که متنی رویش نیست. متن را روی کارت بگذارید یا از quiet استفاده کنید.`)}
+              </Text>
               <Cluster gap="sm" align="center">
                 <Switch id={sampleId} size="sm" checked={sample} onCheckedChange={setSample} />
                 <Label htmlFor={sampleId}>{say("Sample text", "متن نمونه")}</Label>
@@ -460,7 +457,7 @@ export function ShadersPage() {
                     </Cluster>
                     <ul className="shaders-list">
                       {[say("Unlimited projects", "پروژهٔ نامحدود"), say("Guests and shared views", "مهمان و نمای مشترک"), say("Priority support", "پشتیبانی با اولویت")].map((feature) => (
-                        <li key={feature}><IconCheck size={16} aria-hidden="true" /><Text>{feature}</Text></li>
+                        <li key={feature}><Text leftSection={<IconCheck aria-hidden="true" />}>{feature}</Text></li>
                       ))}
                     </ul>
                   </Stack>

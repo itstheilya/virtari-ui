@@ -121,7 +121,7 @@ Use the component slots instead of positioning icons with page CSS:
 `InputField` takes the same icon as `leftSection`, next to its label, error and clear button:
 
 ```tsx
-<InputField label="Search" type="search" clearable leftSection={<InputIcon><SearchIcon /></InputIcon>} />
+<InputField label="Search" type="search" clearable leftSection={<SearchIcon />} />
 ```
 
 `side` is logical and follows the wrapper's writing direction. When omitted, the first or last child supplies the placement for existing compositions. `InputIcon` is decorative and does not intercept pointer events; use `PasswordInput` for the built-in reveal action, or an accessible button for an interactive action.

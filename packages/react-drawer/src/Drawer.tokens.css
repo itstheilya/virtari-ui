@@ -46,6 +46,7 @@
     /* Typography */
     --drawer-title-font-family: var(--vds-font-sans, ui-sans-serif, system-ui, sans-serif);
     --drawer-title-font-size: var(--vds-text-lg, 1.125rem);
+    --drawer-title-icon-size: var(--vds-icon-beside-lg, 1.5rem);
     --drawer-title-font-weight: var(--vds-font-weight-semibold, 600);
     --drawer-title-line-height: var(--vds-leading-tight, 1.25);
     --drawer-title-color: var(--vds-color-text, #111827);

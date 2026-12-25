@@ -5,7 +5,7 @@ import Svg, { Line } from "react-native-svg";
 import IconAlertTriangle from "@tabler/icons-react-native/IconAlertTriangle";
 import IconCheck from "@tabler/icons-react-native/IconCheck";
 import IconX from "@tabler/icons-react-native/IconX";
-import { ContentStyleContext, Surface, controlText, readableText, useReducedMotion, useTheme } from "@virtari-packages/native-core";
+import { ContentStyleContext, ICON_BESIDE, Surface, controlText, readableText, useReducedMotion, useTheme } from "@virtari-packages/native-core";
 import { Icon } from "@virtari-packages/native-icons";
 import { Pressable } from "@virtari-packages/native-primitives";
 import { Heading, Text, type HeadingProps, type TextProps } from "@virtari-packages/native-text";
@@ -190,7 +190,7 @@ export function TimelineIndicator({ style, children, ...props }: PartProps) {
   const { metrics } = useRoot();
   const { status, effect, statusLabel } = useContext(ItemContext);
   const paint = usePaint();
-  const ink = useMemo(() => ({ color: paint.ink, iconSize: metrics.icon, text: theme.type("xs", "semibold", "tight") }), [paint.ink, metrics.icon, theme]);
+  const ink = useMemo(() => ({ color: paint.ink, ownsIcons: true, iconSize: metrics.icon, text: theme.type("xs", "semibold", "tight") }), [paint.ink, metrics.icon, theme]);
   const label = [readableText(children), statusLabel].filter(Boolean).join(", ");
   const glyph = GLYPHS[status as keyof typeof GLYPHS];
   const glow = effect === "glow";
@@ -349,7 +349,7 @@ export function TimelineTime({ align, ...props }: TimelineTimeProps) {
 /** A line of small facts that wraps. */
 export function TimelineMeta({ style, children, ...props }: PartProps) {
   const { theme, across } = useBody();
-  const text = useMemo(() => ({ color: theme.color.textMuted, iconSize: 14, text: theme.type("xs", "normal", "snug") }), [theme]);
+  const text = useMemo(() => ({ color: theme.color.textMuted, ownsIcons: true, iconSize: ICON_BESIDE.xs, text: theme.type("xs", "normal", "snug") }), [theme]);
   return (
     <View {...props} style={[styles.wrap, { columnGap: theme.space[2], rowGap: theme.space[1], justifyContent: across ? "center" : undefined }, style]}>
       <ContentStyleContext.Provider value={text}>{controlText(children)}</ContentStyleContext.Provider>

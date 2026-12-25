@@ -126,11 +126,11 @@ function TagInput() {
 
 /* ─── Multi-select filter bar — toggleable category chips ─── */
 const CATEGORIES = [
-  { id: "all", label: "All", icon: <IconWorld size={14} /> },
-  { id: "design", label: "Design", icon: <IconPalette size={14} /> },
-  { id: "engineering", label: "Engineering", icon: <IconCode size={14} /> },
-  { id: "product", label: "Product", icon: <IconSparkles size={14} /> },
-  { id: "trending", label: "Trending", icon: <IconFlame size={14} /> },
+  { id: "all", label: "All", icon: <IconWorld /> },
+  { id: "design", label: "Design", icon: <IconPalette /> },
+  { id: "engineering", label: "Engineering", icon: <IconCode /> },
+  { id: "product", label: "Product", icon: <IconSparkles /> },
+  { id: "trending", label: "Trending", icon: <IconFlame /> },
 ] as const;
 
 function CategoryFilter() {

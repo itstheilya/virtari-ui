@@ -37,7 +37,7 @@ export const RULES = {
   VDS030: { name: "raw-element", fix: "Use the Virtari component instead of the raw element, a role attribute or a click handler on a non-interactive element (`virtari add <item>` if it is not installed yet)." },
   VDS031: { name: "package-import", fix: "This project owns its Virtari source. Import from the local target named in virtari.json, not from the published @virtari-packages scope." },
   VDS032: { name: "unnamed-control", fix: "Give the control an accessible name: a visible Label bound by id/htmlFor, a wrapping label or Field, or a non-empty aria-label / aria-labelledby. For Select, name the SelectTrigger. Icon-only buttons always need aria-label." },
-  VDS033: { name: "hand-sized-icon", fix: "Remove size, width, height and size styles from the icon: <IconPlus /> or <Icon icon={IconPlus} />. The control sizes its icons to fit its text. For a larger icon, choose a larger size of the control." },
+  VDS033: { name: "hand-sized-icon", fix: "Remove size, width, height and size styles from the icon: <IconPlus /> or <Icon icon={IconPlus} />. Beside a text, give it to the text: <Heading leftSection={<IconPlus />}>. The component sizes its icons to fit its text. For a larger icon, choose a larger size of the component." },
   VDS090: { name: "allow-without-reason", fix: "Write the exception as a one-line comment directly above the line: `virtari-allow VDS0NN: <why this case cannot follow the rule>`, with one rule ID and a reason of at least three words. One comment waives one finding." },
 };
 
@@ -803,8 +803,8 @@ function scanStackedSelectors(text, emit) {
 }
 
 /* Controls that size the icons in their props and children. A NavItem's children may be a whole submenu, so only its props are read. */
-const ICON_CONTROL = /<(Button|IconButton|Toggle|TabsTrigger|SegmentedControlItem|Chip|ChipIcon|Badge|NavIcon|NavItem|InputIcon|InputField|DropdownMenuItem|DropdownMenuSubTrigger|CommandInput|CommandItem|SelectItem|BottomNavItem)(?=[\s/>])/g;
-const ICON_CONTROL_PROPS_ONLY = /^(NavItem|InputField|CommandInput|BottomNavItem)$/;
+const ICON_CONTROL = /<(Button|IconButton|Toggle|TabsTrigger|SegmentedControlItem|Chip|ChipIcon|Badge|NavIcon|NavItem|InputIcon|InputField|DropdownMenuItem|DropdownMenuSubTrigger|CommandInput|CommandItem|SelectItem|BottomNavItem|Heading|Text|Label|CardTitle|DialogTitle|DrawerTitle|FieldsetLegend|AccordionTrigger|AlertIcon|BreadcrumbLink|BreadcrumbPage|StepperIndicator|TimelineIndicator|CheckboxCard|Kbd)(?=[\s/>])/g;
+const ICON_CONTROL_PROPS_ONLY = /^(NavItem|InputField|CommandInput|BottomNavItem|CheckboxCard)$/;
 
 /** A tag without the props that hold other elements. */
 function ownAttributes(tag) {
@@ -839,6 +839,19 @@ function scanSizedIcons(text, emit) {
       found.add(at);
       emit("VDS033", `<${icon[1]}> in <${control[1]}> has a size of its own (${sized[0].replace(/\s+/g, " ").trim()}).`, at);
     }
+  }
+  // A row of an icon and a text is what the text's own section is for.
+  for (const row of text.matchAll(/<Cluster(?=[\s>])/g)) {
+    const open = tagEnd(text, row.index);
+    const icon = open === -1 ? null : /^\s*<(Icon[A-Za-z0-9]*)(?=[\s/>])/.exec(text.slice(open + 1));
+    if (!icon || /^Icon(Button|Provider)$/.test(icon[1])) continue;
+    const at = open + 1 + icon[0].lastIndexOf("<");
+    const close = tagEnd(text, at);
+    const beside = close === -1 ? null : /^\s*<(Heading|Text)(?=[\s>])/.exec(text.slice(close + 1));
+    const sized = /(?<![\w-])size\s*=\s*(?:"[^"]*"|\{[^}]*\})/.exec(ownAttributes(text.slice(at, close + 1)));
+    if (!beside || !sized || found.has(at)) continue;
+    found.add(at);
+    emit("VDS033", `<${icon[1]}> beside <${beside[1]}> has a size of its own (${sized[0]}); write it as the leftSection of the ${beside[1]}.`, at);
   }
 }
 

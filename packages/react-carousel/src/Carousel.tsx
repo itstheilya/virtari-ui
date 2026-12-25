@@ -537,17 +537,6 @@ export function Carousel({
   );
 }
 
-/** Map carousel size → numeric pixel size for the Tabler icon. */
-function iconSizeFor(size: CarouselSize): number {
-  switch (size) {
-    case "xs": return 14;
-    case "sm": return 16;
-    case "lg": return 22;
-    case "md":
-    default: return 18;
-  }
-}
-
 /* -------------------------------------------------------------------------- */
 /*  Sub-components & re-exports                                               */
 /* -------------------------------------------------------------------------- */

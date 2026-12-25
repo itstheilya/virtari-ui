@@ -239,6 +239,20 @@
       }
     }
 
+    /* An icon written straight into the field stands where an InputIcon would. */
+    & > svg:first-child {
+      --vds-icon-stroke: var(--vds-icon-beside-stroke, 1.75);
+      position: absolute;
+      z-index: 1;
+      inset-block: 0;
+      inset-inline-start: var(--input-slot-inset);
+      inline-size: var(--input-icon-size);
+      block-size: var(--input-icon-size);
+      margin-block: auto;
+      color: var(--vds-color-text-muted);
+      pointer-events: none;
+    }
+
     & > .vds-input-icon:is([data-side="start"], :first-child:not([data-side])) {
       inset-inline-start: var(--input-slot-inset);
     }
@@ -246,6 +260,7 @@
       inset-inline-end: var(--input-slot-inset);
     }
     &:has(> .vds-input-icon:is([data-side="start"], :first-child:not([data-side]))) > .vds-input,
+    &:has(> svg:first-child) > .vds-input,
     &[data-icon-start] > .vds-input {
       padding-inline-start: calc(var(--input-slot-inset) + var(--input-icon-size) + var(--input-icon-gap));
     }

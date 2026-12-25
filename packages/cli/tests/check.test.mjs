@@ -80,7 +80,10 @@ test("a control sizes its own icons, and an icon elsewhere may have a size", asy
     "Nested.tsx": [1, 'export const A = () => <NavItem label="Docs"><NavSubmenu><NavItem href="/a" label="A" icon={<IconBook size={16} />} /></NavSubmenu></NavItem>;'],
     "Trigger.tsx": [1, 'export const A = () => <Button leftSection={<IconBook size={16} />}><Badge leftSection={<IconBell />}>1</Badge> Docs</Button>;'],
     "Own.tsx": [0, 'export const A = () => <Button leftSection={<IconPlus />}><Icon icon={IconPlus} stroke={2} /> Add</Button>;'],
-    "Alone.tsx": [0, 'export const A = () => <Text><IconPlus size={16} /> <Icon icon={IconPlus} size="lg" /></Text>;'],
+    "Heading.tsx": [2, 'export const A = () => <Heading leftSection={<IconUsers size={20} />}><Icon icon={IconPlus} size="sm" /> Team</Heading>;'],
+    "Row.tsx": [1, 'export const A = () => <Cluster gap="sm"><IconUsers size={20} /><Text>Team</Text></Cluster>;'],
+    "RowOwn.tsx": [0, 'export const A = () => <><Text leftSection={<IconUsers />}>Team</Text><Cluster><IconFile size={48} /><Button>Open</Button></Cluster></>;'],
+    "Alone.tsx": [0, 'export const A = () => <EmptyStateIcon><IconPlus size={16} /> <Icon icon={IconPlus} size="lg" /></EmptyStateIcon>;'],
     "After.tsx": [0, 'export const A = () => <><Button>Go</Button><IconPlus size={16} /></>;'],
     "Avatar.tsx": [0, 'export const A = () => <Button leftSection={<Avatar size="xs" name="Ada" />}>Ada</Button>;'],
   };

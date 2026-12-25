@@ -25,6 +25,7 @@ Run `node src/virtari/ai/virtari-native-check.mjs --no-allow` in the project fir
 | `withTiming(` or `withSpring(` with literal numbers, `duration:` followed by a number | raw motion | `springTo`, `fadeTo` and the theme's durations |
 | `BlurView`, `expo-blur` | hand-made glass | `Surface`, with `glass` set on the provider |
 | `<Text` imported from `react-native` | text without the theme's type and color | `Text` or `Heading` from `@virtari-packages/native-text` |
+| `size=` on an `Icon` in a button, a field, a `Heading` or another component with text, or an `Icon` in a row with a `Text` | an icon that does not fit its text | no `size`; beside a text, its `leftSection` |
 | a `Pressable` or icon button without `accessibilityLabel` and without visible text | unnamed control | add the label through a prop |
 
 | ID | Fails on | Do instead | Checked by |
@@ -53,6 +54,7 @@ Run `node src/virtari/ai/virtari-native-check.mjs --no-allow` in the project fir
 | VDN034 | a fixed `height` on a box that holds text, except scrollers | `minHeight` with a size role | node src/virtari/ai/virtari-native-check.mjs |
 | VDN035 | importing from `@tabler/icons-react-native` itself | import each icon by its own path | node src/virtari/ai/virtari-native-check.mjs |
 | VDN036 | words directly inside a `View`, `ScrollView` or `Surface`, which crash the app | `Text` or `Heading` | node src/virtari/ai/virtari-native-check.mjs |
+| VDN037 | `size` on an icon inside a component that has text: `Button`, `Toggle`, `TabsTrigger`, `SegmentedControlItem`, `Chip`, `Badge`, `NavItem`, `InputIcon`, menu and select items, `Heading`, `Text`, `CardTitle`, `AlertIcon` and the like | leave the size out; the component sets it. Beside a heading or a text, use its `leftSection`. See "Icons beside text" | node src/virtari/ai/virtari-native-check.mjs |
 | VDN090 | a `virtari-allow` comment with no rule ID, more than one rule ID, a reason shorter than three words, or no matching finding | write the reason, or delete the comment | node src/virtari/ai/virtari-native-check.mjs |
 
 ## 2. Check with the app running
