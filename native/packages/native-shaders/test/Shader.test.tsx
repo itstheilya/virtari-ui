@@ -32,10 +32,18 @@ const flat = (style: unknown): Record<string, any> => Object.assign({}, ...[styl
 const uniforms = (): Record<string, any> => all("skShader")[0]!.props.uniforms.value; // eslint-disable-line @typescript-eslint/no-explicit-any
 const frames = async (from: number, count: number, gap = 1000 / 60) => act(async () => { for (let index = 0; index < count; index++) mockFrame.step({ timestamp: from + index * gap }); });
 
+/** Reanimated starts to follow a value in the next frame, and `act` does not wait for one. */
+const attached = () => act(async () => {
+  const frame = new Promise((done) => requestAnimationFrame(done));
+  if ("clock" in setTimeout) jest.advanceTimersByTime(1);
+  await frame;
+});
+
 async function show(props: Partial<ShaderProps> = {}, provider?: Parameters<typeof render>[1], size = { width: 300, height: 200 }) {
   const element = (more: Partial<ShaderProps> = {}) => <Shader shader={mesh} {...props} {...more} />;
   const view = await render(element(), { motion: "full", ...provider });
   await act(async () => art().props.onLayout({ nativeEvent: { layout: { x: 0, y: 0, ...size } } }));
+  await attached();
   return { update: (more: Partial<ShaderProps>) => view.rerender(element(more)) };
 }
 
@@ -319,6 +327,7 @@ test("a filled shader follows the touches of its parent through useShaderTouch, 
   }
   await render(<Panel />, { motion: "full" });
   await act(async () => art().props.onLayout({ nativeEvent: { layout: { x: 0, y: 0, width: 300, height: 200 } } }));
+  await attached();
   mockBox.at = { pageX: 20, pageY: 40, width: 300, height: 200 };
   await fireEvent(screen.getByTestId("panel"), "touchStart", { nativeEvent: { pageX: 20 + 60, pageY: 40 + 50 } });
   await frames(1000, 200);
