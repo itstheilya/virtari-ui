@@ -58,6 +58,8 @@
     radial-gradient(circle var(--room-r) at 50% calc(64lvh + var(--room-r)), var(--room-body) 0, var(--room-body) calc(100% - 2px), var(--room-rim) calc(100% - .5px), var(--room-glow) 100%, transparent calc(100% + 40lvh)),
     var(--room);
 }
+/* The sky: the shader moves only above the horizon, and its light gathers where the world begins. */
+.landing > .backdrop { inset: 0 0 auto; block-size: 100lvh; background: none; mask-image: radial-gradient(circle var(--room-r) at 50% calc(64lvh + var(--room-r)), transparent 100%, #000 calc(100% + 1px), #000 calc(100% + 14lvh), transparent calc(100% + 62lvh)); }
 /* Fine grain over the light: without it eight-bit gradients this wide show steps. */
 .landing::after { background: url("../assets/mesh/grain.png") 0 0 / var(--bd-grain-size); opacity: var(--room-grain); mix-blend-mode: soft-light; }
 
@@ -99,7 +101,7 @@
 .hero { padding-block: clamp(40px, 7vw, 104px) var(--sec); }
 .hero-copy { display: grid; justify-items: center; gap: clamp(16px, 1.6vw, 24px); margin-block-end: clamp(36px, 5vw, 72px); text-align: center; }
 .hero-copy h1 { max-inline-size: 12ch; }
-.landing .hero-copy p { max-inline-size: min(40ch, 100% - 24px); font-size: clamp(17px, .5vw + 15px, 22px); line-height: 1.45; }
+.landing .hero-copy p { color: color-mix(in oklch, var(--vds-color-text) 82%, var(--vds-color-text-muted)); max-inline-size: min(40ch, 100% - 24px); font-size: clamp(17px, .5vw + 15px, 22px); line-height: 1.45; }
 .hero-copy .site-actions { justify-content: center; margin-block-start: 8px; }
 
 /* Tiles */
@@ -342,9 +344,9 @@
 
 /* Backdrop */
 /* One picture, three layers: screen(X, folds * Y). X and Y are a radial gradient each, `folds` is a grey light map
-   rendered by assets/mesh/render.mjs from the shader in site/Backdrop.tsx, which draws the same thing live.
+   rendered by assets/mesh/render.mjs. Text pages and small previews use it as it is; in front of it, site/Backdrop.tsx runs a shader.
    Light: Y is white, so the folds lift a pastel X to white. Dark: X is the canvas, so the folds add a glow Y.
-   Hue comes from the brand, with one neighbor 22 degrees away. Shapes repeat SHAPES in Backdrop.tsx. */
+   Hue comes from the brand, with one neighbor 22 degrees away. */
 :root, [data-theme="light"] {
   --bd-night: 0%; --bd-hue: var(--vds-neutral-hue, 265); --bd-next: calc(var(--vds-neutral-hue, 265) - 22);
   --bd-hero-a: oklch(.82 .095 var(--bd-hue)); --bd-hero-b: oklch(.89 .065 var(--bd-next));
@@ -357,7 +359,7 @@
   --bd-glass-a: oklch(.56 .19 var(--bd-hue)); --bd-glass-b: oklch(.43 .095 var(--bd-next));
   --bd-quiet-a: oklch(.245 .05 var(--bd-hue)); --bd-quiet-b: oklch(.215 .035 var(--bd-next));
 }
-/* The grain is drawn one image pixel to one device pixel; Backdrop.tsx sets the exact size once it runs. */
+/* The grain is drawn one image pixel to one device pixel. */
 :root { --bd-grain-size: 192px; }
 @media (min-resolution: 1.5dppx) { :root { --bd-grain-size: 96px; } }
 @media (min-resolution: 2.5dppx) { :root { --bd-grain-size: 64px; } }
@@ -391,13 +393,6 @@
 .tile:nth-child(4n) .tile-shot { --bd-map-at: 95% 60%; }
 .tile:nth-child(8n + 5) .tile-shot { --bd-map-at: 60% 45%; }
 
-/* The element form: the live canvas covers the still, and the grain lies over both. */
+/* The element form: the shader covers the still as soon as it runs. */
 :where(:has(> .backdrop)) { isolation: isolate; }
-.backdrop { position: absolute; inset: 0; z-index: -1; overflow: hidden; pointer-events: none; --bd-grain: none; }
-.backdrop > canvas {
-  position: absolute; inset: 0; inline-size: 100%; block-size: 100%; opacity: 0; transition: opacity .9s linear;
-  /* Read by Backdrop.tsx: the palette, resolved where the picture stands. */
-  color: var(--bd-a); outline: 0 solid var(--bd-b); text-decoration-color: var(--vds-canvas-bg);
-}
-.backdrop > canvas[data-live] { opacity: 1; }
-.backdrop::after { content: ""; position: absolute; inset: 0; background: url("../assets/mesh/grain.png") 0 0 / var(--bd-grain-size); }
+.backdrop { position: absolute; inset: 0; z-index: -1; overflow: hidden; pointer-events: none; }

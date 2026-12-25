@@ -1,18 +1,66 @@
 /* Renders the stills behind the docs site's backdrops into apps/docs/src/assets/mesh:
-     folds-wide.webp, folds-deep.webp  the grey light maps, drawn by the shader in apps/docs/src/site/Backdrop.tsx
+     folds-wide.webp, folds-deep.webp  the grey light maps, drawn by the shader below
      grain.png                          a seamless film-grain tile, laid over them one pixel to one device pixel
    The maps hold no grain, so they compress to a few kilobytes and stretch to any size.
    Run `node assets/mesh/render.mjs` after changing the shader. Needs Playwright's Chromium; no GPU. */
-import { readFileSync, writeFileSync } from "node:fs";
+import { writeFileSync } from "node:fs";
 import { createRequire } from "node:module";
 import { deflateSync } from "node:zlib";
 
 const require = createRequire(import.meta.url);
 const { chromium } = require("playwright");
 const site = new URL("../../apps/docs/src/", import.meta.url);
-const source = readFileSync(new URL("site/Backdrop.tsx", site), "utf8");
-const fragment = source.match(/const FRAGMENT = `([\s\S]*?)`;/)[1];
-const vertex = source.match(/const VERTEX = "([^"]*)";/)[1];
+const vertex = "attribute vec2 a;void main(){gl_Position=vec4(a,0.,1.);}";
+/* Only sines, so every machine renders the same folds. */
+const fragment = `
+precision highp float;
+uniform vec2 u_res;
+uniform float u_time;
+uniform float u_map;
+uniform float u_gray;
+uniform vec2 u_pointer;
+uniform vec4 u_geo;
+uniform float u_mid;
+uniform vec3 u_xa, u_xb, u_xc, u_ya, u_yb;
+
+float height(vec2 p, float t) {
+  vec2 q = p * mix(1.6, 2.2, u_map);
+  q += 0.55 * sin(q.yx * 1.1 + vec2(0.6, 2.1) + t * vec2(0.21, -0.17));
+  q += 0.28 * sin(q.yx * 1.9 + vec2(3.9, 1.2) + t * vec2(-0.13, 0.19));
+  float along = q.x * 0.75 + q.y * 1.25;
+  float sway = 1.2 * sin(q.x * 0.9 - q.y * 0.5 + 1.7 + t * 0.07);
+  return 0.6 * sin(along * 1.3 + sway) + 0.28 * sin(along * 2.9 - sway * 0.6 + q.x * 0.8 + 0.9) + 0.09 * sin(along * 4.7 + q.y * 1.1 + 2.4);
+}
+
+vec3 ramp(vec3 a, vec3 b, vec3 c, float t) {
+  return t < u_mid ? mix(a, b, t / u_mid) : mix(b, c, clamp((t - u_mid) / (1.0 - u_mid), 0.0, 1.0));
+}
+
+void main() {
+  vec2 frag = gl_FragCoord.xy;
+  /* The still is 16:10 and laid out with background-size: cover. */
+  vec2 p = (frag - 0.5 * u_res) / max(u_res.x / 1.6, u_res.y);
+  p += u_pointer * 0.018;
+  float e = 0.004;
+  float h = height(p, u_time);
+  vec2 slope = vec2(height(p + vec2(e, 0.0), u_time) - h, height(p + vec2(0.0, e), u_time) - h) / e;
+  vec2 from = normalize(vec2(-0.55 + u_pointer.x * 0.12, 0.83 - u_pointer.y * 0.12));
+  float d = dot(slope, from) * mix(0.44, 0.62, u_map);
+  float lit = d / sqrt(1.0 + d * d);
+  float m = 0.46 + 0.43 * lit;
+  m += mix(0.08, 0.1, u_map) * pow(max(lit, 0.0), 4.0);
+  m = clamp(m, 0.0, 1.0);
+  if (u_gray > 0.5) { gl_FragColor = vec4(vec3(m), 1.0); return; }
+
+  vec2 uv = vec2(frag.x / u_res.x, 1.0 - frag.y / u_res.y);
+  float t = length((uv - u_geo.xy) / u_geo.zw);
+  vec3 x = ramp(u_xa, u_xb, u_xc, t);
+  vec3 y = ramp(u_ya, u_yb, vec3(0.0), t);
+  vec3 color = 1.0 - (1.0 - x) * (1.0 - m * y);
+  /* The colour field is small and stretched; half a step of noise keeps its ramps from banding. */
+  float dither = fract(52.9829189 * fract(dot(frag, vec2(0.06711056, 0.00583715)))) - 0.5;
+  gl_FragColor = vec4(color + dither / 255.0, 1.0);
+}`;
 
 const WIDTH = 1600, HEIGHT = 1000, QUALITY = 0.9;
 const browser = await chromium.launch({ args: ["--use-gl=angle", "--use-angle=swiftshader", "--enable-unsafe-swiftshader"] });

@@ -431,6 +431,7 @@ export class Liquid {
     const wake = this.wake;
     const seamAt = live ? (at[lead - 1] + at[lead]) / 2 + bend : (at[this.open * 2] + at[this.open * 2 + 1]) / 2;
     wake.x = clamp((rtl ? width - seamAt : seamAt) / width, 0, 1);
+    if (light > 0) parts.well?.style.setProperty("--liquid-seam", `${seamAt.toFixed(1)}px`);
     wake.y = peak;
     wake.pull = clamp(((rtl ? -1 : 1) * bend) / (this.limit * 0.8), -1, 1);
     wake.open = openness;

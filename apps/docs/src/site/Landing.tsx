@@ -1,6 +1,7 @@
 import { lazy, useMemo, useState } from "react";
 import { Button } from "@virtari-packages/react-button";
 import { BrandContext, brandFor, tokenHue } from "./brand";
+import { Backdrop } from "./Backdrop";
 import { BrandHue } from "./BrandHue";
 import { COMPONENT_COUNT } from "./catalog";
 import { GooFilter } from "./Goo";
@@ -25,6 +26,7 @@ export function Landing({ dark, surfaceStyle, onSurfaceStyleChange }: LandingPro
   return (
     <BrandContext value={brand}><main id="main" tabIndex={-1} className="landing" data-theme={theme} data-surface-style={surfaceStyle} style={brand[theme]}>
       <GooFilter />
+      <Backdrop name="hero" moving />
       <section className="hero" aria-labelledby="hero-title">
         <div className="site-wrap hero-copy">
           <h1 id="hero-title">{say("A design system you can touch.", "دیزاین سیستمی که می‌شود لمسش کرد.")}</h1>

@@ -183,7 +183,7 @@ export function Liquid({ mode, onMode, dark, persian, state, wake }: LiquidProps
         </div>
       )}
       <div ref={root} className="liquid" data-theme={theme} data-surface-style="glass" data-compact={compact || undefined} style={brand[theme]}>
-        <Backdrop name="glass" />
+        <Backdrop name="wake" wake={() => engine.current?.wake ?? {}} moving={extra.length > 0} />
         {!compact && <div role="tablist" aria-label={say("Surface mode of the interface", "سبک سطح رابط")} aria-owns={SURFACES.map((_, i) => `${id}-tab-${i}`).join(" ")} />}
         {SURFACES.map((surface, i) => {
           const open = i === index, glass = surface.id === "glass" || surface.id === "liquid-glass";
