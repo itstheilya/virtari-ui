@@ -118,6 +118,12 @@ Use the component slots instead of positioning icons with page CSS:
 </InputWrapper>
 ```
 
+`InputField` takes the same icon as `leftSection`, next to its label, error and clear button:
+
+```tsx
+<InputField label="Search" type="search" clearable leftSection={<InputIcon><SearchIcon /></InputIcon>} />
+```
+
 `side` is logical and follows the wrapper's writing direction. When omitted, the first or last child supplies the placement for existing compositions. `InputIcon` is decorative and does not intercept pointer events; use `PasswordInput` for the built-in reveal action, or an accessible button for an interactive action.
 
 The wrapper derives outer inset, icon size, and icon-to-text gap from the direct Input child's `size`. Customize `--input-slot-inset`, `--input-icon-size`, and `--input-icon-gap` on the wrapper when necessary. Native input padding reserves the complete slot width. Native fields keep a unitless line height and symmetric block padding; there is no default per-font pixel translation. Fonts have different glyph metrics, so geometrically centered line boxes do not guarantee identical optical centering for every font.
