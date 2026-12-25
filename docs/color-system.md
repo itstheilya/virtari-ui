@@ -89,7 +89,7 @@ Each mode answers one question differently: how does a surface separate from wha
 | Surface (card, panel) | 2 / 2 | 1 / 1 | 1 / 3 | 1 at 72% / 2 at 72%, blurred | 1 at 72% / 2 at 72%, blurred |
 | Navigation (sidebar, header) | 2 / 2 | 1 / 1 | 1 / 3 | 1 at 72% / 2 at 72% | liquid: 1 at 66% / 2 at 66% |
 | Overlay (menu, popover, dialog) | 1 / 4 | 1 / 2 | 1 / 4 | thick: 1 at 82% / 2 at 82% | liquid: 1 at 66% / 2 at 66% |
-| Field fill | neutral-a3 | 1 / 1 | 1 / 2 | neutral-a3 | 1 at 72% / 2 at 72%, not blurred |
+| Field fill | neutral-a3 | 1 / 1 | neutral-a3 / 2 | neutral-a3 | 1 at 72% / 2 at 72%, not blurred |
 | Surface border | none | neutral-a4 | none (dark: white-a2 top highlight) | rim: white-a8 / white-a2 inner top edge, neutral-a3 outline | specular rim: white-a9 to white-a2 gradient / white-a4 to white-a1 |
 | Surface shadow | none | none | shadow-sm (dark: 3x alpha) | soft shadow-md | soft shadow-lg |
 | Overlay shadow | shadow-lg | shadow-md + step 6 border | shadow-lg | shadow-lg | shadow-xl |
@@ -116,6 +116,7 @@ Overlays carry a shadow in every solid mode. A transient layer floats over unkno
 
 **elevated** — separation by shadow.
 - Light: the canvas is one step darker (step 2) than the surfaces (step 1), otherwise a shadow has nothing to read against.
+- Light fields are `neutral-a3` (step 3 on a card) with shadow-xs; a field that shares the card's step 1 fill is invisible once it has no border. Dark fields are step 2, one step below the step 3 surface.
 - Three levels only: resting shadow-sm, raised or hover shadow-md, overlay shadow-lg. Each shadow is two layers (a tight key shadow and a wide ambient one).
 - Shadow color is the gray hue, not pure black, in light.
 - Dark: shadows barely show, so elevation is shown by a lighter surface (canvas 1, surface 3, overlay 4) plus a 1px white 6% top highlight, and shadow alpha is tripled. OLED: add a white-a2 outline because shadows vanish on black.

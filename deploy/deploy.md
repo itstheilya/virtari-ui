@@ -112,7 +112,11 @@ ssh taskmanager
 apt-get update
 apt-get install -y nginx certbot python3-certbot-nginx git curl ca-certificates
 corepack enable
+corepack prepare pnpm@10.28.0 --activate
 ```
+
+The build needs Node.js 22.12 or newer and about 3 GB of free memory and 2 GB of disk. Check with
+`node -v`, `free -h` and `df -h /opt /var/www`.
 
 Clone the repository:
 
@@ -167,12 +171,20 @@ bash deploy/update.sh
 `deploy/update.sh` does:
 
 1. Fetch and fast-forward `origin/main`.
-2. Enable Corepack and install with `pnpm install --frozen-lockfile`.
+2. Enable Corepack with pnpm 10, as in CI, and install with `pnpm install --frozen-lockfile`.
 3. Build the package workspace and the docs app through `@virtari-packages/docs`.
 4. Copy `apps/docs/dist` to a new timestamped release directory.
 5. Atomically move `current` to the new release.
 6. Keep the newest five releases and remove older releases.
 7. Run a local static-file smoke check.
+
+To go back to an earlier release, point `current` at it. Nginx needs no reload:
+
+```bash
+ls -1 /var/www/sites/virtari.iamilya.com/releases
+ln -sfn /var/www/sites/virtari.iamilya.com/releases/<release> /var/www/sites/virtari.iamilya.com/current.next
+mv -Tf /var/www/sites/virtari.iamilya.com/current.next /var/www/sites/virtari.iamilya.com/current
+```
 
 Equivalent manual commands:
 
@@ -184,6 +196,7 @@ git checkout main
 git pull --ff-only origin main
 
 corepack enable
+corepack prepare pnpm@10.28.0 --activate
 pnpm install --frozen-lockfile
 pnpm --filter @virtari-packages/docs run build
 

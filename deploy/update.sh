@@ -24,6 +24,8 @@ git pull --ff-only origin "$BRANCH"
 
 if command -v corepack >/dev/null 2>&1; then
   corepack enable
+  # The same major version as CI. Without this, Corepack takes the newest pnpm.
+  corepack prepare "pnpm@${PNPM_VERSION:-10.28.0}" --activate
 fi
 
 pnpm install --frozen-lockfile

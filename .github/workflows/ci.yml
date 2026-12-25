@@ -39,8 +39,8 @@ jobs:
       - name: Typecheck
         run: pnpm run typecheck
 
-      - name: Verify license and source comments
-        run: pnpm license:check && pnpm comments:check
+      - name: Verify licenses, source comments and changesets
+        run: pnpm license:check && pnpm comments:check && pnpm changesets:check
 
       - name: Verify AI knowledge snapshot and skills
         run: pnpm ai:check && pnpm ai:test
