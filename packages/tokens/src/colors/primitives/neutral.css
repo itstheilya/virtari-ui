@@ -3,7 +3,7 @@
    * Neutral 12-step scale: "Virtari Slate".
    *
    * One gray family for the whole system. Every step shares one hue, which
-   * defaults to the primary hue (265) so grays and brand color sit together.
+   * defaults to the primary hue (292) so grays and brand color sit together.
    * Chroma is low at both ends and peaks in the middle steps: backgrounds
    * stay clean, borders and secondary text carry a little of the brand.
    *
@@ -12,14 +12,14 @@
    *
    * Brands retint every gray with two numbers and nothing else:
    *   --vds-neutral-hue     the hue angle (set it to the brand primary hue)
-   *   --vds-neutral-chroma  0 = pure gray, 1 = default, keep it at or below 1.5
+   *   --vds-neutral-chroma  0 = pure gray, 1 = the base curve, 1.2 = default, keep it at or below 1.5
    * Do not build a surface by mixing a gray with primary; pick a step.
    */
 
   :root,
   [data-theme="light"] {
-    --vds-neutral-hue: 265;
-    --vds-neutral-chroma: 1;
+    --vds-neutral-hue: 292;
+    --vds-neutral-chroma: 1.2;
 
     /* Absolute anchors for alpha primitives, shadows and scrims. */
     --vds-color-white: oklch(1 0 0);

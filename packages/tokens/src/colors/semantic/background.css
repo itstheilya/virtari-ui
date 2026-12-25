@@ -67,7 +67,7 @@
        data-surface-style. Light values here, dark values below. */
     /* The selected segment of a tab strip: always lighter than its track. */
     --vds-color-segment-selected:       var(--vds-color-neutral-1);
-    --vds-color-mode-nav-tonal:         var(--vds-color-neutral-3);
+    --vds-color-mode-nav-tonal:         var(--vds-color-neutral-2);
     --vds-color-mode-overlay-solid:     var(--vds-color-neutral-1);
     --vds-color-mode-overlay-bordered:  var(--vds-color-neutral-1);
     --vds-color-mode-canvas-elevated:   var(--vds-color-neutral-2);

@@ -7,6 +7,9 @@
    * color-blind readers: assign slots 1, 2, 3… and never skip or cycle.
    * Lowest difference between neighbors under protan and deutan vision, and
    * between any two of the first four, is 13 (OKLab x100; 8 is the target).
+   * chart-7 is the contrast slot, deep teal in light and ice in dark. It was
+   * violet until the brand became violet; it now stays 10 or more away from
+   * every other slot, chart-1 included, under normal, protan and deutan vision.
    * Every slot is 3:1 or better on neutral steps 1 to 2 in light, 1 to 4 in dark.
    *
    * Declared at zero specificity so brand layers keep the upper hand, and
@@ -21,7 +24,7 @@
     --vds-color-chart-4: oklch(0.500 0.210 345); /* magenta */
     --vds-color-chart-5: oklch(0.616 0.134 238); /* sky */
     --vds-color-chart-6: oklch(0.655 0.134 79);  /* amber */
-    --vds-color-chart-7: oklch(0.654 0.206 295); /* violet */
+    --vds-color-chart-7: oklch(0.320 0.055 200); /* deep teal */
     --vds-color-chart-8: oklch(0.542 0.178 141); /* green */
 
     /* ─── One-hue scale, low to high, for heatmaps and ordered steps ─── */
@@ -48,7 +51,7 @@
     --vds-color-chart-4: oklch(0.576 0.210 353);
     --vds-color-chart-5: oklch(0.700 0.130 225);
     --vds-color-chart-6: oklch(0.603 0.122 82);
-    --vds-color-chart-7: oklch(0.595 0.210 305);
+    --vds-color-chart-7: oklch(0.860 0.090 200);
     --vds-color-chart-8: oklch(0.660 0.202 138);
 
     --vds-color-chart-scale-1: var(--vds-color-primary-6);
