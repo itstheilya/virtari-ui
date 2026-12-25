@@ -1,25 +1,9 @@
-import { createContext, useContext, useMemo, type ComponentType, type ReactNode, type Ref } from "react";
-import { StyleSheet, View, type StyleProp, type ViewProps, type ViewStyle } from "react-native";
-import { createTheme, mergeColors, type MaterialKind, type SurfaceRole } from "../tokens";
+import { createContext, useContext, useMemo, type ReactNode, type Ref } from "react";
+import { StyleSheet, View, type ViewProps, type ViewStyle } from "react-native";
+import { createTheme, mergeColors, type SurfaceRole } from "../tokens";
 import type { ViewRef } from "../utils";
 import { EnvironmentContext, useEnvironment } from "./theme";
 
-export interface GlassLayerProps {
-  kind: Exclude<MaterialKind, "solid">;
-  dark: boolean;
-  radius: number;
-  /** Translucent fill that keeps text readable over any content. The layer must draw it. */
-  tint: string;
-  interactive?: boolean;
-  style: StyleProp<ViewStyle>;
-}
-/**
- * Draws the blurred material behind a glass surface. Core has no native
- * dependency for it: `@virtari-packages/native-glass` supplies one. Without a
- * layer the opaque stand-in is drawn, so text always keeps its contrast.
- */
-export type GlassLayer = ComponentType<GlassLayerProps>;
-export const GlassLayerContext = createContext<GlassLayer | null>(null);
 /** Glass is never blurred inside glass. */
 const InsideGlassContext = createContext(false);
 
@@ -44,7 +28,8 @@ export const cornerStyle = (radius: NonNullable<SurfaceProps["radius"]>): ViewSt
 export function Surface({ role = "surface", radius = 0, flat = false, interactive, style, children, ref, ...props }: SurfaceProps) {
   const environment = useEnvironment();
   const { theme } = environment;
-  const Glass = useContext(GlassLayerContext);
+  // The mode brings what draws its blur. A mode without one, and tonal, are painted solid.
+  const Glass = environment.options.surfaceStyle?.material ?? null;
   const nested = useContext(InsideGlassContext);
   const material = theme.surface[role];
   const glass = material.kind !== "solid" && Glass !== null && !nested;

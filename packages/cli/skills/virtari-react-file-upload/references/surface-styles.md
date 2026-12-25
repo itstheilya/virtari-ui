@@ -14,6 +14,8 @@ Tonal is part of the tokens. Every other mode is an install of its own, so an ap
 | glass | `virtari add surface-glass` | `@virtari-packages/surface-glass` |
 | liquid-glass | `virtari add surface-liquid-glass` | `@virtari-packages/surface-liquid-glass` |
 
+React Native has the same split: tonal is in `native-tokens`, and each other mode is a `native-surface-<mode>` package and a `surface-<mode>` item that exports one mode object for `VirtariProvider`; see `native/README.md`.
+
 `virtari init --surface <mode>` does it in one step. An application whose people can switch modes installs each one it offers, separated by commas. The CLI adds the stylesheet to `styles/index.css`, after the tokens. A mode that is not installed leaves the roles tonal, and `virtari check` reports it.
 
 `tokens/src/surface-styles.css` owns the role names and their tonal values. A mode package publishes its own value for a role as `--_vds-<mode>-<role>`, which is invalid while the mode is off, so the role falls through to the next mode and at last to tonal. Components never select on a mode and never import one. Code that only one mode needs lives in that mode's package.

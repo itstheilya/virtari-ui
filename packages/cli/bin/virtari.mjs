@@ -517,10 +517,16 @@ async function installPlan({ cwd, registryData, config, plan, overwrite, dryRun,
   return { items: plan.items.map((item) => item.name), written: changed.length, unchanged: unchanged.length, dependencies: addedDependencies };
 }
 
-function printSurfaceHelp(items) {
+// A web mode is a stylesheet behind an attribute. A React Native mode is an object the provider takes.
+function printSurfaceHelp(items, registry, config) {
+  const native = registry?.name === "virtari-native";
   for (const item of items) {
     const name = typeof item === "string" ? item : item.name;
-    if (name.startsWith("surface-")) console.log(`Turn on ${name.slice(8)} with data-surface-style="${name.slice(8)}" on the <html> element.`);
+    if (!name.startsWith("surface-")) continue;
+    const mode = name.slice(8);
+    const exported = mode.replace(/-([a-z])/g, (_, letter) => letter.toUpperCase());
+    if (native) console.log(`Turn on ${mode} with <VirtariProvider surfaceStyle={${exported}}>, after import { ${exported} } from "${(config?.target ?? SOURCE_PREFIX).replace(/\/$/, "")}/surfaces/${mode}".`);
+    else console.log(`Turn on ${mode} with data-surface-style="${mode}" on the <html> element.`);
   }
 }
 
@@ -564,7 +570,7 @@ async function commandInit(options) {
     ? await installSkills({ cwd: options.cwd, config, names: [], area: options.area, skillsDirectory: options.skillsDir, overwrite: options.overwrite, dryRun: options.dryRun })
     : null;
   console.log(`Initialized Virtari in ${path.relative(process.cwd(), options.cwd) || "."} (${result.written} files).`);
-  if (!options.dryRun) printSurfaceHelp(surfaces);
+  if (!options.dryRun) printSurfaceHelp(surfaces, registryData.value, config);
   if (skillResult) console.log(`${options.dryRun ? "Would install" : "Installed"} ${skillResult.skills.length} AI skills in ${skillResult.directory} (${skillResult.written} files, ${skillResult.unchanged} unchanged).`);
 }
 
@@ -582,7 +588,7 @@ async function commandAdd(names, options) {
   const result = await installPlan({ cwd: options.cwd, registryData, config, plan, overwrite: options.overwrite, dryRun: options.dryRun, install: options.install && config.install !== false });
   const verb = options.dryRun ? "Would install" : "Installed";
   console.log(`${verb} ${result.items.join(", ")} (${result.written} files, ${result.unchanged} unchanged).`);
-  if (!options.dryRun) printSurfaceHelp(result.items);
+  if (!options.dryRun) printSurfaceHelp(result.items.filter((item) => names.some((name) => registryDependencyName(name) === item)), registryData.value, config);
   if (result.dependencies.length) console.log(`${options.dryRun ? "Would add" : "Added"} dependencies: ${result.dependencies.join(", ")}`);
 }
 

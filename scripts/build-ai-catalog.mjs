@@ -283,7 +283,7 @@ const ruleRecords = readRuleTables(ruleDocuments, CHECK_RULES);
 unique(ruleRecords, 'rule');
 for (const id of Object.keys(CHECK_RULES)) if (!ruleRecords.some(r => r.id === id)) throw new Error(`Checker rule ${id} is missing from the rule table in docs/design-rules.md`);
 const optionalSource = p => exists(p) ? sources[source(p)] : null;
-const modes = buildModes(authoredModes, tokens, optionalSource(`${NATIVE}/packages/native-tokens/src/createTheme.ts`));
+const modes = buildModes(authoredModes, tokens, file => optionalSource(`${NATIVE}/packages/${file}`));
 const motion = buildMotion(authoredMotion, tokens, optionalSource(`${NATIVE}/packages/native-tokens/src/generated.ts`));
 const iconExports = Object.keys(sources).find(p => /^ai\/dependencies\/tabler-icons-react-exports\.json$/.test(p));
 const icons = buildIcons(iconExports ? JSON.parse(sources[iconExports]) : null);

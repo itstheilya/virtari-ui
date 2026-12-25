@@ -38,7 +38,15 @@ export function readRuleTables(documents, checkerRules) {
 }
 
 /** One record per data-surface-style value, with the tokens its selector sets. */
-export function buildModes(authoredModes, tokens, nativeSurfaceSource) {
+/** How a mode is turned on in React Native: tonal is in the tokens, every other mode is the object its `native-surface-<mode>` package exports. */
+function nativeMode(id, nativeSource) {
+  if (id === 'tonal') return /export const tonal\s*:\s*SurfaceMode\b/.test(nativeSource('native-tokens/src/surfaces.ts') ?? '') ? '<VirtariProvider>, which is tonal when surfaceStyle is left out' : null;
+  const name = (nativeSource(`native-surface-${id}/src/index.ts`) ?? '').match(/export const (\w+)\s*:\s*SurfaceMode\b/)?.[1];
+  return name ? `import { ${name} } from "@virtari-packages/native-surface-${id}"; <VirtariProvider surfaceStyle={${name}}>` : null;
+}
+
+/** `nativeSource` reads a file under native/packages, or returns null when it is not in the snapshot. */
+export function buildModes(authoredModes, tokens, nativeSource = () => null) {
   // Tonal is the default, so it is written on the bare selectors of the tokens. Every other mode is a surface-* package.
   const isTonal = token => token.sourceId === 'packages/tokens/src/surface-styles.css' && /^(:root|\[data-surface-style\])/.test(token.selector);
   const selectorOf = id => new RegExp(`\\[data-surface-style=["']?${id}["']?\\]`);
@@ -53,7 +61,7 @@ export function buildModes(authoredModes, tokens, nativeSurfaceSource) {
       attribute: 'data-surface-style',
       install: mode.id === 'tonal' ? null : `virtari add surface-${mode.id}`,
       react: `<html data-surface-style="${mode.id}">, or the same attribute on one large region`,
-      reactNative: new RegExp(`SurfaceStyle\\s*=[^;]*["']${mode.id}["']`).test(nativeSurfaceSource ?? '') ? `<VirtariProvider surfaceStyle="${mode.id}">` : null,
+      reactNative: nativeMode(mode.id, nativeSource),
       tokenNames: names,
       sourceIds: [...new Set(own.map(token => token.sourceId))].sort(),
     };

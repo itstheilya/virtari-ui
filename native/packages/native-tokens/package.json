@@ -39,6 +39,7 @@
     "registry": "https://npm.pkg.github.com"
   },
   "peerDependencies": {
+    "react": ">=19.0.0",
     "react-native": ">=0.88.0"
   }
 }

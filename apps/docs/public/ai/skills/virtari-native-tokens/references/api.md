@@ -35,9 +35,18 @@ React Native packages ship no stylesheet. Styles are objects built from the them
 - `colorsFor` (export) from `@virtari-packages/native-tokens`; source: `native/packages/native-tokens/src/createTheme.ts`.
 - `mergeColors` (export) from `@virtari-packages/native-tokens`; source: `native/packages/native-tokens/src/createTheme.ts`.
 - `createTheme` (export) from `@virtari-packages/native-tokens`; source: `native/packages/native-tokens/src/createTheme.ts`.
+- `pickFor` (export) from `@virtari-packages/native-tokens`; source: `native/packages/native-tokens/src/index.ts`.
+- `solidMaterial` (export) from `@virtari-packages/native-tokens`; source: `native/packages/native-tokens/src/index.ts`.
+- `surfaceShadows` (export) from `@virtari-packages/native-tokens`; source: `native/packages/native-tokens/src/index.ts`.
+- `tonal` (export) from `@virtari-packages/native-tokens`; source: `native/packages/native-tokens/src/index.ts`.
+- `tonalSurfaces` (export) from `@virtari-packages/native-tokens`; source: `native/packages/native-tokens/src/index.ts`.
 - `FieldMaterial` (type) from `@virtari-packages/native-tokens`; source: `native/packages/native-tokens/src/index.ts`.
+- `GlassLayer` (type) from `@virtari-packages/native-tokens`; source: `native/packages/native-tokens/src/index.ts`.
+- `GlassLayerProps` (type) from `@virtari-packages/native-tokens`; source: `native/packages/native-tokens/src/index.ts`.
 - `Material` (type) from `@virtari-packages/native-tokens`; source: `native/packages/native-tokens/src/index.ts`.
 - `MaterialKind` (type) from `@virtari-packages/native-tokens`; source: `native/packages/native-tokens/src/index.ts`.
+- `Neutral` (type) from `@virtari-packages/native-tokens`; source: `native/packages/native-tokens/src/index.ts`.
+- `SurfaceMode` (type) from `@virtari-packages/native-tokens`; source: `native/packages/native-tokens/src/index.ts`.
 - `SurfaceRole` (type) from `@virtari-packages/native-tokens`; source: `native/packages/native-tokens/src/index.ts`.
 - `SurfaceTable` (type) from `@virtari-packages/native-tokens`; source: `native/packages/native-tokens/src/index.ts`.
 - `breakpoints` (export) from `@virtari-packages/native-tokens`; source: `native/packages/native-tokens/src/index.ts`.
@@ -149,7 +158,8 @@ Source: `native/packages/native-tokens/src/createTheme.ts`
 export interface ThemeOptions {
   scheme?: ColorScheme;
   radius?: RadiusMode;
-  surfaceStyle?: SurfaceStyle;
+  /** A mode object: `tonal` from here, or `bordered`, `elevated`, `glass`, `liquidGlass` from their `native-surface-<mode>` package. Tonal when left out. */
+  surfaceStyle?: SurfaceMode;
   density?: Density;
   /**
    * Brand overrides by role name, such as `{ primarySolid: "#6b46ff", onPrimary: "#ffffff" }`, for every scheme,
@@ -238,6 +248,12 @@ export function createTheme(options: ThemeOptions = {}): Theme;
 Source: `native/packages/native-tokens/src/surfaces.ts`
 
 ```tsx
+export type Neutral = { readonly [K in keyof typeof palettes.light.neutral]: string };
+```
+
+Source: `native/packages/native-tokens/src/surfaces.ts`
+
+```tsx
 export type SurfaceRole = "surface" | "navigation" | "overlay";
 ```
 
@@ -293,7 +309,46 @@ export interface SurfaceTable {
 Source: `native/packages/native-tokens/src/surfaces.ts`
 
 ```tsx
-export function surfaceTable(scheme: ColorScheme, style: SurfaceStyle, n: Neutral, plain: boolean): SurfaceTable;
+export interface GlassLayerProps {
+  kind: Exclude<MaterialKind, "solid">;
+  dark: boolean;
+  radius: number;
+  /** Translucent fill that keeps text readable over any content. The layer must draw it. */
+  tint: string;
+  interactive?: boolean;
+  style: StyleProp<ViewStyle>;
+}
+```
+
+Source: `native/packages/native-tokens/src/surfaces.ts`
+
+```tsx
+export type GlassLayer = ComponentType<GlassLayerProps>;
+```
+
+Source: `native/packages/native-tokens/src/surfaces.ts`
+
+```tsx
+export interface SurfaceMode {
+  /** What `theme.surfaceStyle` reports. */
+  readonly name: SurfaceStyle;
+  /** The surface table for a scheme and its neutral ramp. `plain` asks for opaque values: Reduce Transparency or high contrast is on. */
+  table(scheme: ColorScheme, neutral: Neutral, plain: boolean): SurfaceTable;
+  /** What draws the blur of a glass mode. `Surface` paints the opaque stand-in where there is none. */
+  readonly material?: GlassLayer;
+}
+```
+
+Source: `native/packages/native-tokens/src/surfaces.ts`
+
+```tsx
+export function surfaceShadows(scheme: ColorScheme);
+```
+
+Source: `native/packages/native-tokens/src/surfaces.ts`
+
+```tsx
+export function tonalSurfaces(scheme: ColorScheme, n: Neutral): SurfaceTable;
 ```
 
 ## Source files

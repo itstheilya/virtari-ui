@@ -199,6 +199,24 @@ test("a surface mode is installed only when it is asked for", async (t) => {
   assert.match(run(cwd, ["add", "surface-glass", "--no-install"], 1).stderr, /Edited files would be overwritten/);
 });
 
+test("a React Native registry installs a surface mode as source and names the provider prop", async (t) => {
+  const native = path.join(repositoryRoot, "native/registry.json");
+  const cwd = await fixture(t);
+  const init = run(cwd, ["init", "--registry", native, "--surface", "glass", "--no-install", "--no-skills"]);
+  assert.match(init.stdout, /<VirtariProvider surfaceStyle=\{glass\}>.*from "src\/virtari\/surfaces\/glass"/);
+  assert.doesNotMatch(init.stdout, /data-surface-style/);
+  assert.deepEqual(await readdir(path.join(cwd, "src/virtari/surfaces")), ["glass"]);
+  assert.match(await readFile(path.join(cwd, "src/virtari/surfaces/glass/index.ts"), "utf8"), /from "\.\.\/\.\.\/lib\/tokens"/);
+  assert.match(JSON.parse(await readFile(path.join(cwd, "package.json"), "utf8")).dependencies["expo-blur"], /\d/);
+
+  // Liquid glass reuses the blur of glass, and only the mode that was asked for is announced.
+  const add = run(cwd, ["add", "surface-liquid-glass", "--no-install"]);
+  assert.match(add.stdout, /surfaceStyle=\{liquidGlass\}/);
+  assert.doesNotMatch(add.stdout, /surfaceStyle=\{glass\}/);
+  assert.deepEqual(await readdir(path.join(cwd, "src/virtari/surfaces")), ["glass", "liquid-glass"]);
+  assert.equal(existsSync(path.join(cwd, "src/virtari/surfaces/bordered")), false);
+});
+
 test("init --surface installs the named modes and refuses an unknown one", async (t) => {
   const cwd = await fixture(t);
   assert.match(run(cwd, ["init", "--registry", registry, "--surface", "frosted", "--no-install", "--no-skills"], 1).stderr, /Unknown surface mode: frosted/);

@@ -154,7 +154,7 @@ The numbers change with `radius` on the provider (`sharp`, `soft`, `round`, `pil
 
 ### Surface modes
 
-A surface mode answers one question: how does a surface separate from what is behind it? The mode is set with `surfaceStyle` once, on `VirtariProvider` or on a `ThemeScope` around one large region. It is never set for a single card or control and never mixed between sibling surfaces. `Surface` and the components resolve every fill, border and shadow for the active mode, so application code never writes a mode's values itself.
+A surface mode answers one question: how does a surface separate from what is behind it? Tonal is built in; every other mode is installed on its own (`npx virtari add surface-<mode>`, or the `native-surface-<mode>` package) and exports one mode object: `bordered`, `elevated`, `glass`, `liquidGlass`. The mode is set with `surfaceStyle={…}` once, on `VirtariProvider` or on a `ThemeScope` around one large region. It is never set for a single card or control and never mixed between sibling surfaces. `Surface` and the components resolve every fill, border and shadow for the active mode, so application code never writes a mode's values itself.
 
 | Mode | Separates by | Rules | Why |
 | --- | --- | --- | --- |
@@ -164,14 +164,14 @@ A surface mode answers one question: how does a surface separate from what is be
 | `glass` | blur over the app's own backdrop | Every fill is 82%, which keeps primary and secondary text at 4.5:1 over any backdrop. Solid fills stay opaque. At most two glass layers. No glass field inside a glass card. | Text sits over colors you do not control, so opacity has a calculated floor and is never chosen by eye. |
 | `liquid-glass` | blur with a bright rim, floating bars above it | Everything is glass. Bars, menus, sheets and toasts are the thin floating layer: primary text only, hierarchy from size and weight. Cards, tables and fields are thicker (82%), so secondary text stays readable; a field is translucent but never blurred. Controls take their fill from the mode. Buttons and solid fills stay opaque, one tinted element per view. At most two glass layers, and never glass blurred inside glass. | The rim and the blur say what floats, and the floors keep text readable over content you do not control. Use it over colorful, moving content; over a plain canvas it shows nothing and costs a blur per surface. |
 
-Glass needs two things: `surfaceStyle` set to a glass mode, and `glass={expoGlass}` from `native-glass` on the provider. Without the second, glass surfaces are solid. What is drawn then depends on the device:
+A glass mode brings its own material, so nothing else is passed to the provider. What is drawn depends on the device:
 
-| Device | Material |
-| --- | --- |
-| iOS 26 and later | the system's Liquid Glass on bars and overlays, a blur on cards, both tinted to the contrast floor |
-| Earlier iOS, web | a blur under the same tint |
-| Android | a nearly opaque tint without blur |
-| Reduce Transparency or higher contrast on | solid surfaces with a border |
+| Device | `glass` | `liquidGlass` |
+| --- | --- | --- |
+| iOS 26 and later | a blur under a tint at the contrast floor | the system's Liquid Glass under the same tint |
+| Earlier iOS, web | a blur under the tint | a stronger blur under the tint |
+| Android | a nearly opaque tint without blur | a nearly opaque tint without blur |
+| Reduce Transparency or higher contrast on | solid surfaces with a border | solid surfaces with a border |
 
 - An overlay always carries a shadow. It floats over unknown content, and that is about stacking, not style.
 - A field always has a 3:1 cue: a full border in `bordered` and `liquid-glass`, a bottom line in the other modes. The field component draws it; never remove it and never add a second one.
@@ -189,7 +189,7 @@ Glass needs two things: `surfaceStyle` set to a glass mode, and `glass={expoGlas
 
 Layer order is sticky < banner < overlay < modal < dropdown < popover < toast < tooltip. Overlays are drawn in a `Portal` and manage their own layer, so application code should almost never write `zIndex`. `zIndex` only orders siblings in React Native; it cannot lift a view above another branch of the tree.
 
-In the default `tonal` mode surfaces have no shadow on purpose. Never add a shadow to make a card visible. If the product wants shadows, set `surfaceStyle="elevated"` on the provider.
+In the default `tonal` mode surfaces have no shadow on purpose. Never add a shadow to make a card visible. If the product wants shadows, install `surface-elevated` and set `surfaceStyle={elevated}` on the provider.
 
 ### Type
 
@@ -311,7 +311,7 @@ Overlapping components always come from taking a box out of the layout or from s
 | VDN021 | out-of-flow | `position: "absolute"`, `StyleSheet.absoluteFill` | layout primitives and overlay components |
 | VDN022 | displaced-box | negative margins, negative insets, a fixed `translateX` or `translateY` | change the parent's gap or padding role |
 | VDN025 | surface-mode | `surfaceStyle` on a `ThemeScope` around a single card, field or control | set the mode once, on the app or a large region |
-| VDN026 | own-glass | importing `expo-blur`, `expo-glass-effect` or another blur package; `backdropFilter` | `Surface` and `glass={expoGlass}` |
+| VDN026 | own-glass | importing `expo-blur`, `expo-glass-effect` or another blur package; `backdropFilter` | `Surface`, and a glass mode on the provider: `surfaceStyle={glass}` |
 | VDN030 | raw-element | `Text`, `TextInput`, `Pressable`, `Touchable*`, `Switch`, `Modal`, `Button`, `Alert`, `ActivityIndicator` or `SafeAreaView` from react-native; control roles and press handlers on a `View` or a `Text` | the Virtari component |
 | VDN031 | package-import | importing `@virtari-packages/*` in a project that has `virtari.json` | import from the local target |
 | VDN032 | unnamed-control | a field with no `Field` around it and no `accessibilityLabel`; an icon-only or empty button with no `accessibilityLabel` | a `Field` with a label, or `accessibilityLabel` |
@@ -387,8 +387,8 @@ export const RULES = {
   VDN020: { name: "physical-direction", fix: "Use start and end so the layout survives right-to-left: marginStart, paddingEnd, start, end, borderStartWidth, borderTopStartRadius, and align=\"start\" on Text." },
   VDN021: { name: "out-of-flow", fix: "Do not position application content with absolute or StyleSheet.absoluteFill; it is the main cause of overlapping components. Use Stack, Cluster, Row, Grid or the overlay components (Dialog, Drawer, Popover, Tooltip, Toast), which position themselves. A corner badge goes at the end of a Cluster with justify between in the card header." },
   VDN022: { name: "displaced-box", fix: "Do not move a box out of its layout slot with a negative margin, a negative inset or a fixed translate. Change the gap or padding role on the parent instead." },
-  VDN025: { name: "surface-mode", fix: "Set surfaceStyle once, on VirtariProvider or on a ThemeScope around a large region. Never set it for a single card, field or control, and never mix modes between sibling surfaces." },
-  VDN026: { name: "own-glass", fix: "Glass comes from Surface and from the components that use it. Pass glass={expoGlass} to VirtariProvider and pick surfaceStyle; never draw a BlurView, a GlassView or a backdropFilter in application code." },
+  VDN025: { name: "surface-mode", fix: "Set surfaceStyle once, to a mode object such as {bordered}, on VirtariProvider or on a ThemeScope around a large region. Never set it for a single card, field or control, and never mix modes between sibling surfaces." },
+  VDN026: { name: "own-glass", fix: "Glass comes from Surface and from the components that use it. Pass a glass mode to VirtariProvider, such as surfaceStyle={glass} from native-surface-glass; never draw a BlurView, a GlassView or a backdropFilter in application code." },
   VDN030: { name: "raw-element", fix: "Use the Virtari component instead of the React Native one, a role attribute or a press handler on a non-interactive element." },
   VDN031: { name: "package-import", fix: "This project owns its Virtari source. Import from the local target named in virtari.json, not from the published @virtari-packages scope." },
   VDN032: { name: "unnamed-control", fix: "Give the control an accessible name: a Field or *Field component with a label around it, or a non-empty accessibilityLabel. A placeholder is not a name. Icon-only buttons always need accessibilityLabel." },

@@ -21,6 +21,7 @@ React Native package of Virtari Native (snapshot 0.1.0). It has no web twin; the
 - createTheme(options) makes a theme outside React, for example for a navigation library. The same options return the same object.
 - Names follow the web: --vds-color-text-muted is color.textMuted, --vds-space-2-5 is space[2.5], --vds-stack-gap is spacing.stackGap.
 - size is the touch ramp by default. The compact density brings the web's pointer ramp.
+- The tonal surface mode lives here. Every other mode is a SurfaceMode object from a native-surface package, passed as surfaceStyle. theme.surfaceStyle reports its name.
 
 ## Known limits and mistakes to avoid
 

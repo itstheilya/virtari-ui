@@ -29,7 +29,7 @@ The design file and the code share names on purpose. Translate names; never copy
 | Radius bound to a Radius role | `var(--vds-radius-card)` and its siblings | `theme.radius.card` |
 | Text style `Body/Base`, `Heading/H2` | `Text` and `Heading` with their `size` prop | the native `Text` and `Heading` |
 | Effect style `Shadow/*` | an elevation role; never a hand-written shadow | `Surface` with its role |
-| Frame with Surface style mode set | `data-surface-style` on the root or one large region | `surfaceStyle` on `VirtariProvider` |
+| Frame with Surface style mode set | `data-surface-style` on the root or one large region | `surfaceStyle={mode}` on `VirtariProvider`, with the mode object from its `surface-<mode>` install |
 | Frame with Theme mode Dark | `data-theme="dark"` on the root | `theme="dark"` on `VirtariProvider` |
 
 The `gap` prop means different distances on different primitives. Read the gap table in `virtari-foundation-design-rules` before choosing a value; never assume `md` is the same everywhere.

@@ -50,12 +50,12 @@ export default function App() {
 | Prop | Values | Default |
 | --- | --- | --- |
 | `theme` | `system`, `light`, `dark`, `dark-oled` | `system` |
-| `surfaceStyle` | `tonal`, `bordered`, `elevated`, `glass`, `liquid-glass` | `tonal` |
+| `surfaceStyle` | a mode object: `bordered`, `elevated`, `glass` or `liquidGlass`, each from its own package (see below) | tonal |
 | `radius` | `sharp`, `soft`, `round`, `pill` | `soft` |
 | `density` | `touch`, `compact` (the web's pointer sizes, for tablets with a trackpad) | `touch` |
 | `dir` | `ltr`, `rtl` | the device's direction |
 | `motion` | `system`, `full`, `reduced` | `system` |
-| `colors`, `fonts`, `glass` | see below | |
+| `colors`, `fonts` | see below | |
 
 A screen that the system presents in its own window, such as a native modal route, needs a `<PortalHost>` around its content. Otherwise overlays opened there appear behind it.
 
@@ -82,22 +82,36 @@ const brand = createBrand({ primary: "#7c3aed" });
 
 `createBrand` works out every role that follows the primary color, for light, dark and OLED, and keeps text and solids readable. Create it outside a component or in `useMemo`. For single changes pass role names: `colors={{ primarySolid: "#7c3aed", onPrimary: "#ffffff" }}`, or one map per scheme.
 
-## Glass
+## Surface modes
+
+Tonal is the default and part of the tokens. Every other mode is a package and a registry item of its own, so an app ships only the mode it uses:
+
+| Mode | Source install | Package | Export |
+| --- | --- | --- | --- |
+| tonal | part of `virtari-base` | `@virtari-packages/native-tokens` | `tonal` |
+| bordered | `npx virtari add surface-bordered` | `@virtari-packages/native-surface-bordered` | `bordered` |
+| elevated | `npx virtari add surface-elevated` | `@virtari-packages/native-surface-elevated` | `elevated` |
+| glass | `npx virtari add surface-glass` | `@virtari-packages/native-surface-glass` | `glass` |
+| liquid-glass | `npx virtari add surface-liquid-glass` | `@virtari-packages/native-surface-liquid-glass` | `liquidGlass` |
+
+`npx virtari init --surface <mode>` does it in one step. The source lands in `src/virtari/surfaces/<mode>`. Pass the mode to the provider:
 
 ```tsx
-import { expoGlass } from "@virtari-packages/native-glass";
+import { liquidGlass } from "@virtari-packages/native-surface-liquid-glass";
 
-<VirtariProvider surfaceStyle="liquid-glass" glass={expoGlass}>
+<VirtariProvider surfaceStyle={liquidGlass}>
 ```
 
-It needs `expo-blur` and `expo-glass-effect` (`npx expo install expo-blur expo-glass-effect`). `glass` blurs panels, bars and overlays. `liquid-glass` makes everything glass: bars, menus and sheets take the system's Liquid Glass, cards a thicker blur with the same bright edge, and fields a translucent fill. A blur costs the most in long lists, so measure those on your slowest device.
+`ThemeScope` takes the same prop for one large region. `theme.surfaceStyle` reports the mode's name. An app whose people can switch modes installs each one it offers.
 
-| Device | What is drawn |
-| --- | --- |
-| iOS 26 and later | the system's Liquid Glass on bars and overlays, a blur on cards, tinted so text stays readable |
-| Earlier iOS, web | a blur under the same tint |
-| Android | a nearly opaque tint, no blur |
-| Reduce Transparency or higher contrast on, or no `glass` prop | solid surfaces |
+`glass` needs `expo-blur`; `liquidGlass` needs `expo-glass-effect` and `expo-blur` (`npx expo install expo-blur expo-glass-effect`). `glass` blurs panels, bars and overlays. `liquidGlass` makes everything glass: bars, menus and sheets are the thin layer, cards are thicker with the same bright edge, and fields take a translucent fill. A blur costs the most in long lists, so measure those on your slowest device.
+
+| Device | `glass` | `liquidGlass` |
+| --- | --- | --- |
+| iOS 26 and later | a blur under a tint that keeps text readable | the system's Liquid Glass under the same tint |
+| Earlier iOS, web | a blur under the tint | a stronger blur under the tint |
+| Android | a nearly opaque tint, no blur | a nearly opaque tint, no blur |
+| Reduce Transparency or higher contrast on | solid surfaces | solid surfaces |
 
 ## Fonts
 

@@ -6,14 +6,14 @@ import {
   breakpoints, colors, durations, easings, elevation, focusRing, fontSizes, fontWeights, layers, layout,
   leading, opacity, palettes, pointerSizes, radii, shadows, space, spacing, springLaws, stateOpacity, tracking,
 } from "./generated";
-import { surfaceTable, type SurfaceTable } from "./surfaces";
+import { tonal, type SurfaceMode, type SurfaceTable } from "./surfaces";
 
 /** iOS has no family called "monospace". */
 const SYSTEM_MONO = Platform.OS === "ios" ? "ui-monospace" : "monospace";
 
 export type ColorScheme = "light" | "dark" | "dark-oled";
 export type RadiusMode = "sharp" | "soft" | "round" | "pill";
-/** `glass` blurs panels too. `liquid-glass` does too, with a bright rim, and draws bars, menus and sheets in the system's own Liquid Glass. */
+/** The name of a surface mode, as `theme.surfaceStyle` reports it. Every mode but `tonal` is a `native-surface-<mode>` package. */
 export type SurfaceStyle = "tonal" | "bordered" | "elevated" | "glass" | "liquid-glass";
 /** `touch` lifts the control ramp to finger size. `compact` is the web pointer ramp, for tablets with a trackpad. */
 export type Density = "touch" | "compact";
@@ -41,7 +41,8 @@ export type SchemeColorOverrides = Partial<Record<ColorScheme, ColorOverrides>>;
 export interface ThemeOptions {
   scheme?: ColorScheme;
   radius?: RadiusMode;
-  surfaceStyle?: SurfaceStyle;
+  /** A mode object: `tonal` from here, or `bordered`, `elevated`, `glass`, `liquidGlass` from their `native-surface-<mode>` package. Tonal when left out. */
+  surfaceStyle?: SurfaceMode;
   density?: Density;
   /**
    * Brand overrides by role name, such as `{ primarySolid: "#6b46ff", onPrimary: "#ffffff" }`, for every scheme,
@@ -122,12 +123,24 @@ const cache = new Map<string, Theme>();
 /** Enough for every scope of an app, and a bound for one that tries colors live. */
 const CACHE_LIMIT = 64;
 
+/* A mode holds functions, which JSON drops, so the cache key carries a number that is the mode object's own. */
+const modeIds = new WeakMap<SurfaceMode, number>();
+let nextModeId = 1;
+function modeId(mode: SurfaceMode): number {
+  let id = modeIds.get(mode);
+  if (!id) modeIds.set(mode, (id = nextModeId++));
+  return id;
+}
+
 export function createTheme(options: ThemeOptions = {}): Theme {
-  const key = JSON.stringify(options);
+  const mode = options.surfaceStyle ?? tonal;
+  if (typeof mode?.table !== "function") throw new Error("surfaceStyle takes a mode object, such as `glass` from @virtari-packages/native-surface-glass, not its name.");
+  const key = JSON.stringify({ ...options, surfaceStyle: modeId(mode) });
   const known = cache.get(key);
   if (known) return known;
 
-  const { scheme = "light", radius = "soft", surfaceStyle = "tonal", density = "touch", highContrast = false, reduceTransparency = false } = options;
+  const { scheme = "light", radius = "soft", density = "touch", highContrast = false, reduceTransparency = false } = options;
+  const surfaceStyle = mode.name;
   const palette = palettes[scheme] as Palettes;
   const overrides = colorsFor(options.colors, scheme);
   const color = {
@@ -145,7 +158,7 @@ export function createTheme(options: ThemeOptions = {}): Theme {
     });
   }
 
-  const table = surfaceTable(scheme, surfaceStyle, palette.neutral, highContrast || reduceTransparency);
+  const table = mode.table(scheme, palette.neutral, highContrast || reduceTransparency);
   const surface: SurfaceTable = highContrast
     ? {
         ...table,

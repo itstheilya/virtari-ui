@@ -47,7 +47,7 @@ ai/authoring/native-<name>.json              guidance the skill is generated fro
 7. **Right-to-left.** Use start and end. Layout mirrors by itself; transforms, gestures and measured positions do not, so multiply by `useDirection() === "rtl" ? -1 : 1`. A measured, absolutely placed element sits in an `absoluteFill` view with `direction: "ltr"`.
 8. **Motion.** Springs move things, `fadeTo` fades them. Exits are shorter than entrances and never bounce. Pass `useReducedMotion()` on. Never animate text color with a spring. Nothing moves by itself for over five seconds without a pause control, except a busy indicator.
 9. **Overlays** use `usePresence` + `Overlay` + `Surface role="overlay"`, and `useAnchor` when they belong to a trigger. A `Portal` keeps theme and direction but no other context, so provide your component's own context again inside it. Render the overlay only while `presence.mounted`.
-10. **Glass** comes from `Surface`. Never draw your own blur. In `liquid-glass`, cards and fields take the thicker content glass and only what floats takes the system material; `Surface` decides by `role`.
+10. **Glass** comes from `Surface`, which draws the material of the active mode. Never draw your own blur, and never import a `native-surface-*` package in a component: the app picks the mode, and a component reads `theme.surface` and `theme.surfaceStyle`. In `liquid-glass`, cards and fields take the thicker content glass and what floats takes the thin one; `Surface` decides by `role`.
 11. **Status is never color alone.** Add an icon, text or shape. A solid fill takes only its own `on…` ink.
 12. **Text grows.** Never give a box that holds text a fixed height. Use `minHeight`. Do not turn off font scaling.
 13. **Refs** are typed with `ViewRef`, `TextRef`, `TextInputRef`, `ScrollViewRef` from `native-utils`, and `ref` is an ordinary prop.
@@ -63,6 +63,7 @@ Gestures use the hooks of Gesture Handler 3 (`usePanGesture({ onActivate, onUpda
 - `native-primitives`: `Pressable`, `Slot`, `Overlay`, `usePresence`, `useAnchor`, `useDismissKey`, `Collapse`, `FieldFrame`, `fieldFrameStyle`, `useTravel` (a selection indicator that springs between items and can be dragged), `SpinnerRing`
 - `native-icons`: `<Icon icon={IconCheck} />`; import each icon by itself, `import IconCheck from "@tabler/icons-react-native/IconCheck"`, because the package index loads thousands
 - `native-text`: `Text`, `Heading`
+- `native-surface-bordered`, `-elevated`, `-glass`, `-liquid-glass`: one mode object each, for `surfaceStyle`. Only an app imports them
 
 ## Checks
 
