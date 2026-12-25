@@ -63,6 +63,7 @@ export function Toggle({
   asChild,
   children,
   ref,
+  onPressedChange,
   ...props
 }: ToggleProps);
 ```

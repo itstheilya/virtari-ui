@@ -363,10 +363,10 @@ export function getReleaseTiming(
   from: number,
   to: number,
   velocity: number,
-  { closing, fullSize }: { closing: boolean; fullSize: number },
+  { closing, fullSize, within }: { closing: boolean; fullSize: number; within?: Element | null },
 ): { ms: number; ease: string } | null {
   const distance = to - from;
-  if (Math.abs(distance) < 1 || prefersReducedMotion()) return null;
+  if (Math.abs(distance) < 1 || prefersReducedMotion(within)) return null;
   if (!CSS.supports("transition-timing-function", "linear(0, 1)")) return null;
 
   const spring = { x: 0, v: clamp((velocity * 1000) / distance, -4, 40) };

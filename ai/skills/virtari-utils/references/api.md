@@ -45,8 +45,20 @@ Use CSS entry points only if they appear in this map. Foundation CSS packages ex
 - `prefersReducedMotion` (export) from `@virtari-packages/utils`; source: `packages/utils/src/index.ts`.
 - `Spring` (type) from `@virtari-packages/utils`; source: `packages/utils/src/index.ts`.
 - `SpringConfig` (type) from `@virtari-packages/utils`; source: `packages/utils/src/index.ts`.
+- `setMotion` (export) from `@virtari-packages/utils`; source: `packages/utils/src/index.ts`.
+- `watchMotion` (export) from `@virtari-packages/utils`; source: `packages/utils/src/index.ts`.
+- `useReducedMotion` (export) from `@virtari-packages/utils`; source: `packages/utils/src/index.ts`.
 - `useLiquidPress` (export) from `@virtari-packages/utils`; source: `packages/utils/src/index.ts`.
 - `LiquidPressOptions` (type) from `@virtari-packages/utils`; source: `packages/utils/src/index.ts`.
+- `bindLiquidMotion` (export) from `@virtari-packages/utils`; source: `packages/utils/src/index.ts`.
+- `liquidSettle` (export) from `@virtari-packages/utils`; source: `packages/utils/src/index.ts`.
+- `LIQUID_MOTION` (export) from `@virtari-packages/utils`; source: `packages/utils/src/index.ts`.
+- `LiquidMotion` (type) from `@virtari-packages/utils`; source: `packages/utils/src/index.ts`.
+- `LiquidMotionOptions` (type) from `@virtari-packages/utils`; source: `packages/utils/src/index.ts`.
+- `LiquidSwap` (export) from `@virtari-packages/utils`; source: `packages/utils/src/index.ts`.
+- `useLiquidEnter` (export) from `@virtari-packages/utils`; source: `packages/utils/src/index.ts`.
+- `LIQUID_SWAP` (export) from `@virtari-packages/utils`; source: `packages/utils/src/index.ts`.
+- `LiquidSwapProps` (type) from `@virtari-packages/utils`; source: `packages/utils/src/index.ts`.
 - `createTravel` (export) from `@virtari-packages/utils`; source: `packages/utils/src/index.ts`.
 - `Travel` (type) from `@virtari-packages/utils`; source: `packages/utils/src/index.ts`.
 - `TravelBox` (type) from `@virtari-packages/utils`; source: `packages/utils/src/index.ts`.
@@ -133,6 +145,75 @@ Source: `packages/utils/src/keyboardPlatform.ts`
 export function useKeyboardPlatform(): KeyboardPlatform;
 ```
 
+Source: `packages/utils/src/liquidMotion.ts`
+
+```tsx
+export interface LiquidMotionOptions {
+  /** Let a held mouse or pen pull the control a few pixels, then swing back. Default true. */
+  pull?: boolean;
+  /**
+   * Move the control's body on springs: it swells under a fine pointer, goes
+   * down under a press, stretches along a pull and swings back. The amounts
+   * come from `--vds-press-scale` and `--vds-hover-scale` on the control.
+   * Off, only the press light and the pull are driven. Default false.
+   */
+  body?: boolean;
+  /** The children that keep their shape while the body swells or stretches around them. */
+  content?: string;
+  /** A press that starts inside a part matching this belongs to that part, not to the control. */
+  ignore?: string;
+  /**
+   * When the control's own size changes (its label became another), the body
+   * flows from the old size to the new one instead of jumping. Needs `body`.
+   * Default false.
+   */
+  fit?: boolean;
+}
+```
+
+Source: `packages/utils/src/liquidMotion.ts`
+
+```tsx
+export interface LiquidMotion {
+  /** Swell once and let go, for something that has just succeeded or settled. */
+  pulse(): void;
+  destroy(): void;
+}
+```
+
+Source: `packages/utils/src/liquidMotion.ts`
+
+```tsx
+export function bindLiquidMotion(el: HTMLElement, { pull = true, body = false, content, ignore, fit = false }: LiquidMotionOptions = {}): LiquidMotion;
+```
+
+Source: `packages/utils/src/liquidMotion.ts`
+
+```tsx
+export function liquidSettle(el: HTMLElement | null, from = 0.86);
+```
+
+Source: `packages/utils/src/liquidSwap.ts`
+
+```tsx
+export interface LiquidSwapProps {
+  /** Plain text. When it changes, the new text comes in letter by letter. */
+  children: string;
+}
+```
+
+Source: `packages/utils/src/liquidSwap.ts`
+
+```tsx
+export function LiquidSwap({ children: text }: LiquidSwapProps): ReactNode;
+```
+
+Source: `packages/utils/src/liquidSwap.ts`
+
+```tsx
+export function useLiquidEnter(ref: RefObject<HTMLElement | null>, look: ReactNode);
+```
+
 Source: `packages/utils/src/listMotion.ts`
 
 ```tsx
@@ -150,6 +231,30 @@ Source: `packages/utils/src/listMotion.ts`
 
 ```tsx
 export function bindListMotion(list: HTMLElement, { items, container, ghost }: ListMotionOptions): () => void;
+```
+
+Source: `packages/utils/src/motion.ts`
+
+```tsx
+export function prefersReducedMotion(el?: Element | null): boolean;
+```
+
+Source: `packages/utils/src/motion.ts`
+
+```tsx
+export function setMotion(motion: "none" | "full" | null, el?: Element | null): void;
+```
+
+Source: `packages/utils/src/motion.ts`
+
+```tsx
+export function watchMotion(listener: () => void): () => void;
+```
+
+Source: `packages/utils/src/motion.ts`
+
+```tsx
+export function useReducedMotion(target?: { readonly current: Element | null } | Element | null): boolean;
 ```
 
 Source: `packages/utils/src/spring.ts`
@@ -174,12 +279,6 @@ Source: `packages/utils/src/spring.ts`
 
 ```tsx
 export function rubberBand(offset: number, limit: number, resistance = 0.55): number;
-```
-
-Source: `packages/utils/src/spring.ts`
-
-```tsx
-export function prefersReducedMotion(): boolean;
 ```
 
 Source: `packages/utils/src/spring.ts`
@@ -228,7 +327,7 @@ export interface Travel {
 Source: `packages/utils/src/travel.ts`
 
 ```tsx
-export function createTravel(draw: (frame: TravelFrame) => void, liftBy: number | (() => number) = 0): Travel;
+export function createTravel(draw: (frame: TravelFrame) => void, liftBy: number | (() => number) = 0, within?: Element | null): Travel;
 ```
 
 Source: `packages/utils/src/useComposedRefs.ts`
@@ -319,17 +418,20 @@ export function useHotkey(
 Source: `packages/utils/src/useLiquidPress.ts`
 
 ```tsx
-export interface LiquidPressOptions {
-  /** Let a held pointer pull the control a few pixels, then swing back. Default true. */
-  pull?: boolean;
+export interface LiquidPressOptions extends LiquidMotionOptions {
   disabled?: boolean;
+  /** When this value changes, the control swells once and lets go. Needs `body`. */
+  pulse?: unknown;
 }
 ```
 
 Source: `packages/utils/src/useLiquidPress.ts`
 
 ```tsx
-export function useLiquidPress(ref: RefObject<HTMLElement | null>, { pull = true, disabled = false }: LiquidPressOptions = {});
+export function useLiquidPress(
+  ref: RefObject<HTMLElement | null>,
+  { pull = true, body = false, content, ignore, fit = false, disabled = false, pulse }: LiquidPressOptions = {},
+);
 ```
 
 Source: `packages/utils/src/useTravelingHighlight.ts`
@@ -346,7 +448,10 @@ export function useTravelingHighlight(selector: string, colorProperty: string);
 - `packages/utils/src/index.ts`
 - `packages/utils/src/keyboard.ts`
 - `packages/utils/src/keyboardPlatform.ts`
+- `packages/utils/src/liquidMotion.ts`
+- `packages/utils/src/liquidSwap.ts`
 - `packages/utils/src/listMotion.ts`
+- `packages/utils/src/motion.ts`
 - `packages/utils/src/spring.ts`
 - `packages/utils/src/travel.ts`
 - `packages/utils/src/useComposedRefs.ts`

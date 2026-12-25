@@ -1,0 +1,104 @@
+// Which Virtari parts are made of glass, and which glass each one is.
+//
+// Three kinds, after Liquid Glass UI (MIT, see THIRD_PARTY_NOTICES.md):
+//   a control (button, field, track, bar) is `hybrid`: frosted, with a bright rim;
+//   a surface on the page (card, panel) is `frosted` and answers what is behind it;
+//   what opens over the page (menu, dialog, toast) is the pane: a 60% tint over a 10 px frost.
+// Small or numerous parts (rows, chips, badges, table cells, tooltips) get no glass of their own:
+// they keep their translucent CSS, which sits on the glass of the surface they are in.
+
+import type { GlassLayerOptions, GlassOptics } from './layer'
+
+export type GlassPart = {
+  /** Matched inside a liquid glass root. */
+  selector: string
+  /** Read once when the glass is made. Null: this one keeps its CSS look. */
+  options: (el: HTMLElement) => GlassLayerOptions | null
+}
+
+/** The card's own optics (GlassCard): no light of its own, no shadow from the glass: the CSS casts it. */
+const CARD: GlassOptics = {
+  bendMode: 'radial',
+  borderColor: '#000000',
+  borderAlpha: 0,
+  borderWidth: 0.95,
+  outlineColor: '#000000',
+  outlineAlpha: 0,
+  outlineWidth: 0.1,
+  frostMix: 1,
+  frostEdge: 1,
+  saturation: 1.5,
+  refraction: 1,
+  bendDepth: 0.7,
+  bendCurve: 12,
+  dispersion: 0,
+  magnify: 0,
+  light: 0,
+  cursorLight: false,
+  shadow: 0,
+  dark: { tintColor: '#282828', tint: 0.62, borderColor: '#ffffff', borderAlpha: 0.45, outlineColor: '#000000', outlineAlpha: 0.17 },
+}
+/** The pane (GlassDialog, and every surface GlassPopup opens): the card in a frame, a little heavier at the rim. */
+const PANE: GlassOptics = {
+  ...CARD,
+  frame: true,
+  borderWidth: 0.3,
+  frostMix: 0.89,
+  frostEdge: 1.15,
+  dark: { tintColor: '#000000', tint: 0.6, borderColor: '#ffffff', borderAlpha: 0, outlineColor: '#000000', outlineAlpha: 0.17 },
+}
+const pane = (more?: GlassLayerOptions): GlassLayerOptions => ({ surface: 'liquid', tint: 0.6, blur: 10.25, swell: false, optics: PANE, ...more })
+const surface = (more?: GlassLayerOptions): GlassLayerOptions => ({ surface: 'frosted', look: { adaptive: true }, tint: 0.85, blur: 3, swell: false, optics: CARD, ...more })
+const control = (more?: GlassLayerOptions): GlassLayerOptions => ({ surface: 'hybrid', swell: false, ...more })
+
+/** Glass that other parts sit on. A surface inside one of these keeps its CSS look: one frost is enough. */
+const SURFACES =
+  '.vds-card, .vds-dialog-content, .vds-drawer-content, .vds-popover-content, .vds-dropdown-menu-content, .vds-select-content, .vds-combobox-content, .vds-command, .vds-date-picker-content, .vds-date-range-picker-content, .vds-time-field-picker-content, .vds-toast, .vds-sidebar, .vds-header__row, .vds-nav__submenu, .vds-nav__mega, .vds-color-picker, .vds-accordion-item, .vds-accordion[data-variant="bordered"], .vds-accordion[data-variant="contained"], .vds-checkbox-card, .vds-radio-card, .vds-file-upload-dropzone'
+const nested = (el: HTMLElement) => !!el.parentElement?.closest(SURFACES)
+const alone = (make: (el: HTMLElement) => GlassLayerOptions | null) => (el: HTMLElement) => (nested(el) ? null : make(el))
+
+/** Buttons swell under the pointer and are pulled by it; a button in an attached group moves with the group. */
+const button = (el: HTMLElement): GlassLayerOptions | null => {
+  const { variant, effect, animation } = el.dataset
+  if (variant === 'link' || variant === 'ghost') return null
+  const still = !!animation || effect === 'raised' || effect === 'candy' || !!el.closest('.vds-button-group[data-attached]')
+  if (variant === 'solid') return { material: 'tinted', pull: !still }
+  return { surface: 'hybrid', pull: !still }
+}
+
+/** A sheet travels its own length over a page that stays: its picture of the page has that much room, so it is taken once. */
+const drawer = (el: HTMLElement): GlassLayerOptions => {
+  const across = el.dataset.direction === 'left' || el.dataset.direction === 'right'
+  const room = Math.min(across ? el.offsetWidth : el.offsetHeight, 720)
+  return pane({ slack: across ? { x: room, y: 0, fixedWidth: true } : { x: 0, y: room, fixedWidth: true }, except: '.vds-drawer-overlay' })
+}
+
+/** A bar pinned to the screen: the page goes by under it, and it reads this much of it from one picture. */
+const PINNED = { x: 0, y: 240, fixedWidth: true }
+
+export const GLASS_PARTS: GlassPart[] = [
+  // Controls.
+  { selector: '.vds-button', options: button },
+  { selector: '.vds-toggle', options: (el) => (el.dataset.variant === 'ghost' ? null : control({ swell: true, pull: false })) },
+  // Fields. One welded to an addon keeps its CSS look, as the addon does.
+  { selector: '.vds-input', options: (el) => (el.closest('.vds-input-group, .vds-number-input, .vds-otp-input, .vds-color-picker') ? null : control()) },
+  { selector: '.vds-textarea, .vds-select-trigger, .vds-combobox-trigger, .vds-number-input, .vds-tag-input', options: () => control() },
+  // Tracks and bars.
+  { selector: '.vds-tabs-list[data-variant="segmented"], .vds-segmented-radio', options: () => control() },
+  { selector: '.vds-bottom-nav', options: (el) => control({ floating: true, flash: 0.25, slack: el.dataset.position === 'static' ? 0 : PINNED }) },
+  { selector: '.vds-header__row', options: () => surface({ slack: PINNED }) },
+  { selector: '.vds-sidebar', options: () => surface({ slack: PINNED }) },
+  // Surfaces on the page.
+  { selector: '.vds-card', options: alone((el) => (el.dataset.variant === 'ghost' ? null : surface({ open: true }))) },
+  { selector: '.vds-checkbox-card, .vds-radio-card, .vds-file-upload-dropzone', options: alone(() => surface({ look: {}, open: true })) },
+  { selector: '.vds-color-picker', options: alone((el) => (el.dataset.appearance === 'flat' ? null : surface({ open: true }))) },
+  { selector: '.vds-accordion[data-variant="bordered"], .vds-accordion[data-variant="contained"]', options: alone(() => surface({ look: {} })) },
+  // (An item grows as it opens, and pushes the ones under it: room in their pictures.)
+  { selector: '.vds-accordion[data-variant="separated"] > .vds-accordion-item, .vds-accordion[data-variant="filled"] > .vds-accordion-item', options: alone(() => surface({ look: {}, slack: { x: 0, y: 96, fixedWidth: true } })) },
+  // What opens over the page. The dim behind a dialog is left out of its picture, as it fades in after it.
+  { selector: '.vds-dialog-content', options: () => pane({ open: true, except: '.vds-dialog-overlay' }) },
+  { selector: '.vds-drawer-content', options: drawer },
+  { selector: '.vds-popover-content, .vds-dropdown-menu-content, .vds-select-content, .vds-combobox-content, .vds-date-picker-content, .vds-date-range-picker-content, .vds-time-field-picker-content, .vds-nav__submenu[data-mode="popover"], .vds-nav__mega', options: alone(() => pane({ open: true })) },
+  { selector: '.vds-command', options: alone(() => pane({ open: true })) },
+  { selector: '.vds-toast', options: () => pane({ slack: { x: 96, y: 240, fixedWidth: true } }) },
+]

@@ -53,9 +53,7 @@ export function rubberBand(offset: number, limit: number, resistance = 0.55): nu
   return Math.sign(offset) * limit * (1 - 1 / ((Math.abs(offset) * resistance) / limit + 1));
 }
 
-export function prefersReducedMotion(): boolean {
-  return typeof window !== "undefined" && !!window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
-}
+export { prefersReducedMotion } from "./motion";
 
 /** Runs `step(dt)` every frame until it returns false. Returns a stop function. */
 export function animateFrames(step: (dt: number) => boolean): () => void {

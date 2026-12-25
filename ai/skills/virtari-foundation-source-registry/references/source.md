@@ -1809,6 +1809,7 @@ Read [source-registry.md](../../virtari-design-system/references/source-registry
         "itstheilya/virtari-ui/primitive-slot#cli-v0.1.9",
         "itstheilya/virtari-ui/util-cn#cli-v0.1.9",
         "itstheilya/virtari-ui/util-drag-selection#cli-v0.1.9",
+        "itstheilya/virtari-ui/util-motion#cli-v0.1.9",
         "itstheilya/virtari-ui/util-travel#cli-v0.1.9",
         "itstheilya/virtari-ui/virtari-base#cli-v0.1.9",
         "itstheilya/virtari-ui/virtari-license#cli-v0.1.9"
@@ -1917,6 +1918,8 @@ Read [source-registry.md](../../virtari-design-system/references/source-registry
         "itstheilya/virtari-ui/primitive-slot#cli-v0.1.9",
         "itstheilya/virtari-ui/util-cn#cli-v0.1.9",
         "itstheilya/virtari-ui/util-control-text#cli-v0.1.9",
+        "itstheilya/virtari-ui/util-liquid-motion#cli-v0.1.9",
+        "itstheilya/virtari-ui/util-liquid-swap#cli-v0.1.9",
         "itstheilya/virtari-ui/util-use-composed-refs#cli-v0.1.9",
         "itstheilya/virtari-ui/util-use-liquid-press#cli-v0.1.9",
         "itstheilya/virtari-ui/virtari-base#cli-v0.1.9",
@@ -2051,6 +2054,7 @@ Read [source-registry.md](../../virtari-design-system/references/source-registry
         "itstheilya/virtari-ui/button#cli-v0.1.9",
         "itstheilya/virtari-ui/icons#cli-v0.1.9",
         "itstheilya/virtari-ui/util-cn#cli-v0.1.9",
+        "itstheilya/virtari-ui/util-motion#cli-v0.1.9",
         "itstheilya/virtari-ui/util-spring#cli-v0.1.9",
         "itstheilya/virtari-ui/util-use-direction#cli-v0.1.9",
         "itstheilya/virtari-ui/virtari-base#cli-v0.1.9",
@@ -2648,6 +2652,7 @@ Read [source-registry.md](../../virtari-design-system/references/source-registry
       "registryDependencies": [
         "itstheilya/virtari-ui/icons#cli-v0.1.9",
         "itstheilya/virtari-ui/util-cn#cli-v0.1.9",
+        "itstheilya/virtari-ui/util-liquid-swap#cli-v0.1.9",
         "itstheilya/virtari-ui/util-use-composed-refs#cli-v0.1.9",
         "itstheilya/virtari-ui/util-use-liquid-press#cli-v0.1.9",
         "itstheilya/virtari-ui/virtari-base#cli-v0.1.9",
@@ -6156,6 +6161,7 @@ Read [source-registry.md](../../virtari-design-system/references/source-registry
       "registryDependencies": [
         "itstheilya/virtari-ui/primitive-scroll-area#cli-v0.1.9",
         "itstheilya/virtari-ui/util-cn#cli-v0.1.9",
+        "itstheilya/virtari-ui/util-motion#cli-v0.1.9",
         "itstheilya/virtari-ui/util-spring#cli-v0.1.9",
         "itstheilya/virtari-ui/util-use-composed-refs#cli-v0.1.9",
         "itstheilya/virtari-ui/util-use-direction#cli-v0.1.9",
@@ -6704,6 +6710,7 @@ Read [source-registry.md](../../virtari-design-system/references/source-registry
         "itstheilya/virtari-ui/util-cn#cli-v0.1.9",
         "itstheilya/virtari-ui/util-control-text#cli-v0.1.9",
         "itstheilya/virtari-ui/util-drag-selection#cli-v0.1.9",
+        "itstheilya/virtari-ui/util-spring#cli-v0.1.9",
         "itstheilya/virtari-ui/util-travel#cli-v0.1.9",
         "itstheilya/virtari-ui/util-use-direction#cli-v0.1.9",
         "itstheilya/virtari-ui/virtari-base#cli-v0.1.9",
@@ -7594,14 +7601,54 @@ Read [source-registry.md](../../virtari-design-system/references/source-registry
       ],
       "files": [
         {
+          "path": "registry/virtari/surface-liquid-glass/adapt.ts",
+          "type": "registry:file",
+          "target": "~/src/virtari/surfaces/liquid-glass/adapt.ts"
+        },
+        {
           "path": "registry/virtari/surface-liquid-glass/effect.ts",
           "type": "registry:file",
           "target": "~/src/virtari/surfaces/liquid-glass/effect.ts"
         },
         {
+          "path": "registry/virtari/surface-liquid-glass/engine.ts",
+          "type": "registry:file",
+          "target": "~/src/virtari/surfaces/liquid-glass/engine.ts"
+        },
+        {
+          "path": "registry/virtari/surface-liquid-glass/face.ts",
+          "type": "registry:file",
+          "target": "~/src/virtari/surfaces/liquid-glass/face.ts"
+        },
+        {
+          "path": "registry/virtari/surface-liquid-glass/follow-lens.ts",
+          "type": "registry:file",
+          "target": "~/src/virtari/surfaces/liquid-glass/follow-lens.ts"
+        },
+        {
           "path": "registry/virtari/surface-liquid-glass/index.css",
           "type": "registry:file",
           "target": "~/src/virtari/surfaces/liquid-glass/index.css"
+        },
+        {
+          "path": "registry/virtari/surface-liquid-glass/layer.ts",
+          "type": "registry:file",
+          "target": "~/src/virtari/surfaces/liquid-glass/layer.ts"
+        },
+        {
+          "path": "registry/virtari/surface-liquid-glass/page-picture.ts",
+          "type": "registry:file",
+          "target": "~/src/virtari/surfaces/liquid-glass/page-picture.ts"
+        },
+        {
+          "path": "registry/virtari/surface-liquid-glass/parts.ts",
+          "type": "registry:file",
+          "target": "~/src/virtari/surfaces/liquid-glass/parts.ts"
+        },
+        {
+          "path": "registry/virtari/surface-liquid-glass/react.ts",
+          "type": "registry:file",
+          "target": "~/src/virtari/surfaces/liquid-glass/react.ts"
         }
       ],
       "docs": "The Virtari CLI adds \"../surfaces/liquid-glass/index.css\" to src/virtari/styles/index.css. With another CLI, add that import after the tokens. Then set data-surface-style=\"liquid-glass\" on the document root."
@@ -7920,7 +7967,10 @@ Read [source-registry.md](../../virtari-design-system/references/source-registry
         "itstheilya/virtari-ui/util-control-text#cli-v0.1.9",
         "itstheilya/virtari-ui/util-drag-selection#cli-v0.1.9",
         "itstheilya/virtari-ui/util-keyboard#cli-v0.1.9",
+        "itstheilya/virtari-ui/util-liquid-motion#cli-v0.1.9",
+        "itstheilya/virtari-ui/util-liquid-swap#cli-v0.1.9",
         "itstheilya/virtari-ui/util-list-motion#cli-v0.1.9",
+        "itstheilya/virtari-ui/util-motion#cli-v0.1.9",
         "itstheilya/virtari-ui/util-spring#cli-v0.1.9",
         "itstheilya/virtari-ui/util-travel#cli-v0.1.9",
         "itstheilya/virtari-ui/util-use-composed-refs#cli-v0.1.9",
@@ -7977,6 +8027,42 @@ Read [source-registry.md](../../virtari-design-system/references/source-registry
       ]
     },
     {
+      "name": "util-liquid-motion",
+      "type": "registry:lib",
+      "title": "liquidMotion helper",
+      "description": "The liquidMotion helper shared by Virtari components.",
+      "author": "Virtari",
+      "registryDependencies": [
+        "itstheilya/virtari-ui/util-spring#cli-v0.1.9",
+        "itstheilya/virtari-ui/virtari-license#cli-v0.1.9"
+      ],
+      "files": [
+        {
+          "path": "registry/virtari/util-liquid-motion/liquidMotion.ts",
+          "type": "registry:file",
+          "target": "~/src/virtari/lib/utils/liquidMotion.ts"
+        }
+      ]
+    },
+    {
+      "name": "util-liquid-swap",
+      "type": "registry:lib",
+      "title": "liquidSwap helper",
+      "description": "The liquidSwap helper shared by Virtari components.",
+      "author": "Virtari",
+      "registryDependencies": [
+        "itstheilya/virtari-ui/util-spring#cli-v0.1.9",
+        "itstheilya/virtari-ui/virtari-license#cli-v0.1.9"
+      ],
+      "files": [
+        {
+          "path": "registry/virtari/util-liquid-swap/liquidSwap.ts",
+          "type": "registry:file",
+          "target": "~/src/virtari/lib/utils/liquidSwap.ts"
+        }
+      ]
+    },
+    {
       "name": "util-list-motion",
       "type": "registry:lib",
       "title": "listMotion helper",
@@ -7995,20 +8081,38 @@ Read [source-registry.md](../../virtari-design-system/references/source-registry
       ]
     },
     {
+      "name": "util-motion",
+      "type": "registry:lib",
+      "title": "motion helper",
+      "description": "The motion helper shared by Virtari components.",
+      "author": "Virtari",
+      "files": [
+        {
+          "path": "registry/virtari/util-motion/motion.ts",
+          "type": "registry:file",
+          "target": "~/src/virtari/lib/utils/motion.ts"
+        }
+      ],
+      "registryDependencies": [
+        "itstheilya/virtari-ui/virtari-license#cli-v0.1.9"
+      ]
+    },
+    {
       "name": "util-spring",
       "type": "registry:lib",
       "title": "spring helper",
       "description": "The spring helper shared by Virtari components.",
       "author": "Virtari",
+      "registryDependencies": [
+        "itstheilya/virtari-ui/util-motion#cli-v0.1.9",
+        "itstheilya/virtari-ui/virtari-license#cli-v0.1.9"
+      ],
       "files": [
         {
           "path": "registry/virtari/util-spring/spring.ts",
           "type": "registry:file",
           "target": "~/src/virtari/lib/utils/spring.ts"
         }
-      ],
-      "registryDependencies": [
-        "itstheilya/virtari-ui/virtari-license#cli-v0.1.9"
       ]
     },
     {
@@ -8123,7 +8227,7 @@ Read [source-registry.md](../../virtari-design-system/references/source-registry
       "description": "The useLiquidPress helper shared by Virtari components.",
       "author": "Virtari",
       "registryDependencies": [
-        "itstheilya/virtari-ui/util-spring#cli-v0.1.9",
+        "itstheilya/virtari-ui/util-liquid-motion#cli-v0.1.9",
         "itstheilya/virtari-ui/virtari-license#cli-v0.1.9"
       ],
       "files": [

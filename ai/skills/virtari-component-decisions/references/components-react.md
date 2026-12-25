@@ -87,7 +87,7 @@ One row per package. Read the package skill for exact exports and props.
 | `virtari-surface-bordered` | no component | The bordered surface mode as its own install, for data-heavy screens such as tables, settings and admin tools. Surfaces separate by a line. |
 | `virtari-surface-elevated` | no component | The elevated surface mode as its own install, for card-based and marketing layouts. Surfaces separate by a shadow. |
 | `virtari-surface-glass` | no component | The glass surface mode as its own install, for interfaces over media or a colorful backdrop. Surfaces separate by a blurred backdrop. |
-| `virtari-surface-liquid-glass` | no component | The liquid glass surface mode as its own install, for interfaces that should look like one lit sheet of glass. Surfaces separate by liquid glass, on surfaces and controls. |
+| `virtari-surface-liquid-glass` | `GlassPart`, `GlassMaterial`, `GlassOptics`, `GlassLook`, `GlassSurface` | The liquid glass surface mode as its own install, for interfaces that should look like one lit sheet of glass. Surfaces separate by liquid glass, on surfaces and controls. |
 
 ## foundations
 
@@ -148,4 +148,4 @@ One row per package. Read the package skill for exact exports and props.
 | Skill | Main exports | Use for |
 | --- | --- | --- |
 | `virtari-utilities` | no component | Finite generated vds-u-* CSS classes for layout, spacing, sizing, positioning, overflow and z-index. |
-| `virtari-utils` | `KeyboardPlatform`, `Direction`, `ParsedCombo`, `Travel`, `TravelBox`, `TravelFrame` | JavaScript and React helpers for class joining, refs, native reset, direction and platform-aware shortcuts. |
+| `virtari-utils` | `KeyboardPlatform`, `Direction`, `ParsedCombo`, `LiquidMotion`, `LiquidSwap`, `Travel`, `TravelBox`, `TravelFrame` | JavaScript and React helpers for class joining, refs, native reset, direction and platform-aware shortcuts. |
