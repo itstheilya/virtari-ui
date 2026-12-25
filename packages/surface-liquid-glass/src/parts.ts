@@ -113,6 +113,12 @@ const drawer = (el: HTMLElement): GlassLayerOptions => {
 
 /** A bar pinned to the screen: the page goes by under it, and it reads this much of it from one picture. */
 const PINNED = { x: 0, y: 240, fixedWidth: true }
+/**
+ * A square bar runs along the edges of the screen or of its frame. Glass has a rim all the way round, which would be
+ * an outline there, so such a bar keeps its CSS look: frost, and its own line on the side of the page.
+ */
+const rounded = (el: HTMLElement) => parseFloat(getComputedStyle(el).borderEndEndRadius) > 0
+const bar = (el: HTMLElement) => (rounded(el) ? surface({ slack: PINNED }) : null)
 
 export const GLASS_PARTS: GlassPart[] = [
   // Controls.
@@ -124,9 +130,9 @@ export const GLASS_PARTS: GlassPart[] = [
   { selector: '.vds-textarea, .vds-select-trigger, .vds-combobox-trigger, .vds-number-input, .vds-tag-input', options: () => control() },
   // Tracks and bars.
   { selector: '.vds-tabs-list[data-variant="segmented"], .vds-segmented-radio', options: () => control(), still: () => 'bar' },
-  { selector: '.vds-bottom-nav', options: (el) => control({ floating: true, flash: 0.25, slack: el.dataset.position === 'static' ? 0 : PINNED }), still: () => 'bar' },
-  { selector: '.vds-header__row', options: () => surface({ slack: PINNED }), still: () => 'bar' },
-  { selector: '.vds-sidebar', options: () => surface({ slack: PINNED }), still: () => 'bar' },
+  { selector: '.vds-bottom-nav', options: (el) => (el.dataset.variant === 'floating' ? control({ floating: true, flash: 0.25, slack: el.dataset.position === 'static' ? 0 : PINNED }) : null), still: () => 'bar' },
+  { selector: '.vds-header__row', options: bar, still: () => 'bar' },
+  { selector: '.vds-sidebar', options: bar, still: () => 'bar' },
   // Surfaces on the page.
   { selector: '.vds-card', options: alone((el) => (el.dataset.variant === 'ghost' ? null : surface({ open: true }))), still: () => 'card' },
   { selector: '.vds-checkbox-card, .vds-radio-card, .vds-file-upload-dropzone', options: alone(() => surface({ open: true })), still: () => 'card' },

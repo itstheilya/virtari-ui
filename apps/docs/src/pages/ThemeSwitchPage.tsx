@@ -71,8 +71,8 @@ export function ThemeSwitchPage() {
         </Row>
       </Section>
 
-      <Section title="Sizes" description="sm, md (default), lg.">
-        {(["sm", "md", "lg"] as const).map((size) => (
+      <Section title="Sizes" description="xs, sm, md (default), lg, xl. Each is as high as a Button of the same size.">
+        {(["xs", "sm", "md", "lg", "xl"] as const).map((size) => (
           <Row key={size} style={{ alignItems: "center" }}>
             {LOOKS.map(({ look, name }) => <ThemeSwitch key={look} look={look} size={size} checked={dark} onCheckedChange={setDark} aria-label={`Dark mode, ${name} ${size}`} />)}
           </Row>

@@ -73,12 +73,9 @@
       inset 1px 1px 0.5px -0.5px rgb(255 255 255 / var(--_vds-rim-light)),
       inset -1px -1px 0.5px -0.5px rgb(255 255 255 / calc(var(--_vds-rim-light) * 0.6)),
       inset 0 0 8px 0 rgb(255 255 255 / calc(var(--_vds-rim-light) * 0.2));
+    /* A bar runs from edge to edge of the screen: light on its rim would be an outline round the page. */
     --_vds-liquid-navigation-shadow: var(--_vds-on-liquid)
-      0 12px 32px -8px oklch(var(--vds-shadow-ink) / calc(0.14 * var(--vds-shadow-strength))),
-      inset 1px 1px 0.5px -0.5px rgb(255 255 255 / var(--_vds-rim-light)),
-      inset -1px -1px 0.5px -0.5px rgb(255 255 255 / calc(var(--_vds-rim-light) * 0.6)),
-      inset 0 0 8px 0 rgb(255 255 255 / calc(var(--_vds-rim-light) * 0.2)),
-      inset 0 1px 0 0 var(--vds-color-glass-rim);
+      0 12px 32px -8px oklch(var(--vds-shadow-ink) / calc(0.14 * var(--vds-shadow-strength)));
     --_vds-liquid-overlay-shadow: var(--_vds-on-liquid)
       0 20px 25px -5px oklch(var(--vds-shadow-ink) / calc(0.1 * var(--vds-shadow-strength))),
       0 8px 10px -6px oklch(var(--vds-shadow-ink) / calc(0.1 * var(--vds-shadow-strength))),
@@ -289,7 +286,7 @@
 [data-vds-glass-crystal] {
   --vds-control-backdrop: none;
   --vds-surface-backdrop: none;
-  --vds-navigation-backdrop: blur(14px) saturate(1.7);
+  --vds-navigation-backdrop: blur(14px) saturate(1.7) var(--_vds-liquid-tone);
   --vds-overlay-backdrop: blur(14px) saturate(1.7);
 }
 [data-vds-glass-still] {
