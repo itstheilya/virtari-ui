@@ -8,6 +8,7 @@ const writeMode = process.argv.includes("--write");
 const canonicalRepository = "git+https://github.com/itstheilya/virtari-ui.git";
 const staleRepository = /IamMrTrick\/virtari-design-system/g;
 const rootLicense = fs.readFileSync(path.join(root, "LICENSE"), "utf8");
+const notices = fs.readFileSync(path.join(root, "THIRD_PARTY_NOTICES.md"), "utf8");
 const brandLicensePath = path.join(root, "BRAND_ASSETS_LICENSE.md");
 const failures = [];
 const normalizeEol = (value) => value.replace(/\r\n/g, "\n");
@@ -62,6 +63,27 @@ for (const dir of packageDirs) {
   const matches = normalizeEol(current) === normalizeEol(rootLicense);
   if (writeMode && !matches) fs.writeFileSync(licensePath, rootLicense);
   if (!writeMode && !matches) failures.push(`${path.relative(root, licensePath)} must match the root MIT license.`);
+}
+
+/** Packages that carry or export other people's work without a comment in their source that says so. */
+const noticePackages = new Set(["react-icons", "react-flag", "react-phone-input"]);
+const creditsOthers = (dir) => noticePackages.has(path.basename(dir)) || fs
+  .readdirSync(path.join(dir, "src"), { recursive: true })
+  .filter((file) => /\.(?:tsx?|css)$/.test(file))
+  .some((file) => /THIRD_PARTY_NOTICES|liquid[- ]glass (?:ui )?\(MIT|unzoid\/liquid-glass/i.test(fs.readFileSync(path.join(dir, "src", file), "utf8")));
+
+for (const dir of packageDirs.filter((entry) => fs.existsSync(path.join(entry, "src")) && creditsOthers(entry))) {
+  const noticesPath = path.join(dir, "THIRD_PARTY_NOTICES.md");
+  const manifestPath = path.join(dir, "package.json");
+  const manifest = JSON.parse(fs.readFileSync(manifestPath, "utf8"));
+  const current = fs.existsSync(noticesPath) ? fs.readFileSync(noticesPath, "utf8") : "";
+  const matches = normalizeEol(current) === normalizeEol(notices) && manifest.files?.includes("THIRD_PARTY_NOTICES.md");
+  if (writeMode && !matches) {
+    fs.writeFileSync(noticesPath, notices);
+    manifest.files = [...new Set([...(manifest.files ?? []), "THIRD_PARTY_NOTICES.md"])];
+    fs.writeFileSync(manifestPath, `${JSON.stringify(manifest, null, 2)}\n`);
+  }
+  if (!writeMode && !matches) failures.push(`${path.relative(root, dir)} must ship the root THIRD_PARTY_NOTICES.md. Run pnpm license:sync.`);
 }
 
 const maintainedTextFiles = [

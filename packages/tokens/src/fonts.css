@@ -1,2 +1,7 @@
-/* Primary sans font: Vazirmatn (Persian/Arabic + Latin) with Inter fallback for Latin polish. */
-@import url("https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap");
+/* Geist for Latin text and Geist Mono for code. Vazirmatn sets Persian, and
+   Readex Pro sets Arabic where the page or an element is marked lang="ar".
+   Google Fonts splits each family by script, so a browser downloads the
+   Arabic-script file of Vazirmatn or Readex Pro only on a page that shows
+   that script in that family. All four families are under the SIL Open Font
+   License 1.1. */
+@import url("https://fonts.googleapis.com/css2?family=Geist:wght@400..700&family=Geist+Mono:wght@400..600&family=Vazirmatn:wght@400..700&family=Readex+Pro:wght@400..700&display=swap");

@@ -7,7 +7,7 @@
    * ========================================================================= */
   .vds-code {
     /* ── Typography ── */
-    --vds-code-font-family: var(--vds-font-mono, "JetBrains Mono", ui-monospace, "Cascadia Code", "Source Code Pro", monospace);
+    --vds-code-font-family: var(--vds-font-mono, "Geist Mono", ui-monospace, "Cascadia Code", "Source Code Pro", monospace);
     --vds-code-font-size: var(--vds-text-sm, 0.875rem);
     --vds-code-line-height: 1.6;
     --vds-code-letter-spacing: 0;

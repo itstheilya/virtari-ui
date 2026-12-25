@@ -10,7 +10,7 @@ Open `ai/skills/virtari-design-system/SKILL.md` first. It sends you to the skill
 
 | Area | Start skill | Task skills | Check |
 | --- | --- | --- | --- |
-| React | `virtari-design-system` | `virtari-react-new-project`, `virtari-react-screens`, `virtari-react-theming`, `virtari-react-review` | `virtari check`, rules `VDS` |
+| React | `virtari-design-system` | `virtari-react-new-project`, `virtari-react-migration`, `virtari-react-screens`, `virtari-react-theming`, `virtari-react-review` | `virtari check`, rules `VDS` |
 | React Native | `virtari-react-native` | `virtari-react-native-screens`, `virtari-react-native-review` | `node src/virtari/ai/virtari-native-check.mjs`, rules `VDN` |
 | Design file | `virtari-design-file` | `virtari-design-file-components` | `design.audit` and the overlap audit, rules `VDF` |
 

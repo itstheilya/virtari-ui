@@ -164,6 +164,13 @@ const utilsBarrel = /\b(import|export)(\s+type)?\s*\{([^}]*)\}\s*from\s*(["'])@v
 const utilItemName = (file) => `util-${file.replace(/\.tsx?$/, "").replace(/([a-z0-9])([A-Z])/g, "$1-$2").toLowerCase()}`;
 
 // Which utils file declares each name the barrel exports.
+/** Items with Tabler icons, flags, country data or adapted motion install the notices with them. */
+function creditsOthers(item, output) {
+  return ["flag", "phone-input"].includes(item.name)
+    || (item.dependencies ?? []).some((dependency) => dependency.startsWith("@tabler/"))
+    || (item.files ?? []).some((file) => /THIRD_PARTY_NOTICES|liquid[- ]glass (?:ui )?\(MIT|unzoid\/liquid-glass/i.test(String(output.get(file.path) ?? "")));
+}
+
 async function readUtilExports(info) {
   const barrel = await readFile(path.join(info.absolute, "src", "index.ts"), "utf8");
   const names = new Map();
@@ -392,6 +399,8 @@ async function createOutput() {
   const license = normalizeSource(await readFile(path.join(root, "LICENSE"), "utf8"));
   const licensePath = "registry/virtari/virtari-license/LICENSE";
   output.set(licensePath, license);
+  const noticesPath = "registry/virtari/virtari-notices/THIRD_PARTY_NOTICES.md";
+  output.set(noticesPath, normalizeSource(await readFile(path.join(root, "THIRD_PARTY_NOTICES.md"), "utf8")));
   items.push({
     name: "virtari-license",
     type: "registry:file",
@@ -402,6 +411,18 @@ async function createOutput() {
       path: licensePath,
       type: "registry:file",
       target: "~/src/virtari/LICENSE",
+    }],
+  });
+  items.push({
+    name: "virtari-notices",
+    type: "registry:file",
+    title: "Third-party notices",
+    description: "The licenses of the icons, flags, motion and data that Virtari source includes or adapts.",
+    author: "Virtari",
+    files: [{
+      path: noticesPath,
+      type: "registry:file",
+      target: "~/src/virtari/THIRD_PARTY_NOTICES.md",
     }],
   });
 
@@ -489,9 +510,11 @@ async function createOutput() {
   });
 
   const licenseAddress = registryAddress("virtari-license");
+  const noticesAddress = registryAddress("virtari-notices");
   for (const item of items) {
     if (item.name === "virtari-license") continue;
-    item.registryDependencies = [...new Set([licenseAddress, ...(item.registryDependencies ?? [])])].sort();
+    const credits = item.name !== "virtari-notices" && creditsOthers(item, output);
+    item.registryDependencies = [...new Set([licenseAddress, ...(credits ? [noticesAddress] : []), ...(item.registryDependencies ?? [])])].sort();
   }
 
   const registry = {
