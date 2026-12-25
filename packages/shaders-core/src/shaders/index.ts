@@ -33,3 +33,5 @@ export { level } from "./level";
 export { edge } from "./edge";
 export { reveal } from "./reveal";
 export { voice } from "./voice";
+export { SURGE_TIME, surge, surgeBow, surgeFront } from "./surge";
+export { BURST_TIME, burst, burstFront, type BurstFront } from "./burst";

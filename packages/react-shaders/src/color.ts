@@ -34,7 +34,7 @@ function resolve(host: HTMLElement, value: string): string {
 export type ShaderPaletteInput = ShaderPaletteName | readonly string[];
 
 export function readPalette(host: HTMLElement, palette: ShaderPaletteInput): { palette: ShaderPalette; dark: boolean } {
-  const ground = readColor(resolve(host, "var(--shader-ground)"), resolve(host, "var(--vds-canvas-bg, Canvas)"));
+  const ground = readColor(resolve(host, "var(--shader-ground, var(--vds-canvas-bg, Canvas))"), resolve(host, "var(--vds-canvas-bg, Canvas)"));
   const dark = ground[0] < 0.55;
   if (typeof palette !== "string") return { palette: paletteFrom(palette.map((color) => readColor(resolve(host, color))), ground), dark };
   const hue = (token: string) => hueOf(readColor(resolve(host, token)));
