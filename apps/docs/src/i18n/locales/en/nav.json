@@ -85,5 +85,7 @@
   "guidelines": "Design guidelines",
   "brand": "Brand",
   "gray-shade-maker": "Gray Shade Maker",
-  "color-generator": "Color Generator"
+  "color-generator": "Color Generator",
+  "sheet": "Sheet",
+  "editor-toolbar": "Editor Toolbar"
 }

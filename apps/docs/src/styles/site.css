@@ -143,6 +143,10 @@
 
 /* Tiles */
 .wall-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 280px), 1fr)); gap: var(--vds-space-8) var(--site-gap-block); grid-auto-flow: dense; }
+/* Components without a web version have no live tile. */
+.native-only { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 280px), 1fr)); gap: var(--site-gap-block); }
+.native-only a { display: grid; align-content: start; gap: var(--vds-space-1); padding: var(--vds-space-5); border-radius: var(--vds-radius-card); background: var(--frame-bg); box-shadow: var(--frame-edge); color: var(--vds-color-text); text-decoration: none; }
+.native-only span { font-size: var(--site-small); line-height: var(--site-leading); color: var(--vds-color-text-muted); }
 /* The name is the link; its hit area covers the whole tile. */
 .tile { position: relative; display: grid; gap: 12px; min-inline-size: 0; }
 /* A tile is a ground, so a surface on it steps back towards the canvas. */

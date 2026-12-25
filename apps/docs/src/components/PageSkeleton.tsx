@@ -2,6 +2,7 @@ import { useTranslation } from "react-i18next";
 import { Skeleton, SkeletonGroup } from "@virtari-packages/react-skeleton";
 import { NAV_ITEMS } from "./navigation";
 import { isComponentPage } from "../site/catalog";
+import { NATIVE_ONLY } from "../site/platform";
 
 type PageSkeletonProps = { page: string; title: string; description: string };
 
@@ -70,7 +71,7 @@ export function PageSkeleton({ page, title, description }: PageSkeletonProps) {
       <div className="wait-part">
         <SkeletonGroup>
           <div className="wait-actions"><Skeleton width="min(60%, 21rem)" height={40} style={{ borderRadius: "var(--vds-radius-control-action)" }} /><Skeleton width={112} height={40} style={{ borderRadius: "var(--vds-radius-control-action)" }} /></div>
-          {isComponentPage(page) && <div className="wait-stage"><SampleShape /></div>}
+          {isComponentPage(page) && !NATIVE_ONLY.has(page) && <div className="wait-stage"><SampleShape /></div>}
           <div className="wait-text">
             {[72, 58].map(width => (
               <div key={width} className="wait-lines">

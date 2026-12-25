@@ -350,5 +350,13 @@
   "color-generator": {
     "title": "Color Generator",
     "description": "Turn brand colors and neutral shades into an accessible, live Virtari theme."
+  },
+  "sheet": {
+    "title": "Sheet",
+    "description": "The panel for a choice: a bottom sheet on a phone, a popover next to its button on a tablet."
+  },
+  "editor-toolbar": {
+    "title": "Editor Toolbar",
+    "description": "The formatting bar of a rich text editor, above the keyboard or on top of the text."
   }
 }

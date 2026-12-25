@@ -10,6 +10,7 @@ import { KeepLight } from "./site/KeepLight";
 import { Arrived } from "./components/Arrived";
 import { PageSkeleton } from "./components/PageSkeleton";
 import { isComponentPage } from "./site/catalog";
+import { NATIVE_ONLY, isPlatform, preloadNative, type Platform } from "./site/platform";
 import { SiteFooter } from "./site/SiteFooter";
 import { NotFound, PageErrorBoundary } from "./components/PageState";
 import { SUPPORTED_LOCALES, isLocale, DEFAULT_LOCALE, type Locale } from "./i18n";
@@ -113,6 +114,10 @@ const PAGES: Record<string, ComponentType & Loaded> = {
   flow: page(() => import("./pages/FlowPage").then((m) => ({ default: m.FlowPage }))),
 };
 
+/* A page for a component that only React Native has. The layout fills it from the native packages. */
+const NativeOnly = () => null;
+for (const id of NATIVE_ONLY) PAGES[id] = NativeOnly;
+
 const Layout = page(() => import("./components/Layout").then((m) => ({ default: m.Layout })));
 const NOT_FOUND = "not-found";
 
@@ -170,6 +175,7 @@ function preload(id: string) {
   if (!PAGES[id]) return;
   void Layout.load().catch(() => {});
   if (isComponentPage(id)) void import("./site/specimens").catch(() => {});
+  if (readSettings().platform === "react-native") preloadNative(id);
 }
 
 /** A link says where the reader is about to go: its page is on the way before the click is over.
@@ -248,6 +254,8 @@ export type Settings = {
   microInteractions: boolean;
   animations: boolean;
   surfaceStyle: SurfaceChoice;
+  /** Whose code the component pages show. */
+  platform: Platform;
 };
 
 const DEFAULT_SETTINGS: Settings = {
@@ -258,6 +266,7 @@ const DEFAULT_SETTINGS: Settings = {
   microInteractions: true,
   animations: true,
   surfaceStyle: "tonal",
+  platform: "react",
 };
 
 function readSettings(): Settings {
@@ -286,6 +295,7 @@ function readSettings(): Settings {
         typeof parsed.microInteractions === "boolean"
           ? parsed.microInteractions
           : DEFAULT_SETTINGS.microInteractions,
+      platform: isPlatform(parsed.platform) ? parsed.platform : DEFAULT_SETTINGS.platform,
     };
   } catch {
     return DEFAULT_SETTINGS;
@@ -312,6 +322,7 @@ export default function App({ start }: { start?: Partial<Settings> } = {}) {
   const [locale, setLocaleState] = useState<Locale>(() => (window.location.hash ? hashLocale : saved.locale));
   const [microInteractions, setMicroInteractions] = useState(() => saved.microInteractions);
   const [animations, setAnimations] = useState(() => saved.animations);
+  const [platform, setPlatform] = useState(() => saved.platform);
   const [sidebarOpen, setSidebarOpen] = useState(false);
   const [arrived, setArrived] = useState<string | null>(null);
 
@@ -392,12 +403,12 @@ export default function App({ start }: { start?: Partial<Settings> } = {}) {
     try {
       window.localStorage.setItem(
         SETTINGS_KEY,
-        JSON.stringify({ theme: dark ? "dark" : "light", radius, direction, locale, microInteractions, animations, surfaceStyle }),
+        JSON.stringify({ theme: dark ? "dark" : "light", radius, direction, locale, microInteractions, animations, surfaceStyle, platform }),
       );
     } catch {
       /* storage disabled — ignore */
     }
-  }, [dark, radius, direction, locale, microInteractions, animations, surfaceStyle, material, crystal]);
+  }, [dark, radius, direction, locale, microInteractions, animations, surfaceStyle, material, crystal, platform]);
 
   function handleNavigate(page: string) {
     writeHash(locale, page);
@@ -445,9 +456,8 @@ export default function App({ start }: { start?: Partial<Settings> } = {}) {
             {waiting}
             <Suspense fallback={null}>
               {built === activePage && (
-                <Layout {...settings} activePage={activePage} hrefFor={hrefFor} title={meta.title} description={meta.description}>
+                <Layout {...settings} platform={platform} onPlatformChange={setPlatform} activePage={activePage} hrefFor={hrefFor} title={meta.title} description={meta.description} arrival={arrival}>
                   <SiteThemeContext.Provider value={{ dark, setDark }}><Page /></SiteThemeContext.Provider>
-                  {arrival}
                 </Layout>
               )}
             </Suspense>

@@ -83,6 +83,18 @@ html, body { margin: 0; background: var(--vds-canvas-bg, var(--vds-color-bg)); }
 .docs-lead { margin: var(--vds-space-1) 0 0; max-inline-size: 60ch; font-size: var(--site-lead); line-height: var(--site-leading); color: var(--vds-color-text-muted); text-wrap: pretty; }
 .docs-page-actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--site-gap-tight); }
 
+/* Whose code the page shows. One choice for the whole site, so it stands above everything it changes. */
+.docs-platform.vds-segmented-control { justify-self: start; }
+.docs-platform-note { display: flex; flex-wrap: wrap; align-items: center; gap: var(--site-gap-tight); margin: 0; font-size: var(--site-small); line-height: var(--site-leading); color: var(--vds-color-text-muted); }
+.docs-platform-note a { color: var(--vds-color-text); text-decoration: underline; text-underline-offset: .2em; }
+.docs-native-code .vds-code-body { max-block-size: 32rem; }
+.docs-native-list { display: grid; gap: var(--vds-space-3); margin: 0; padding-inline-start: 1.25em; max-inline-size: 72ch; list-style: disc; }
+.docs-native-name { white-space: nowrap; }
+.docs-native-name code, .docs-native-default code { white-space: nowrap; overflow-wrap: normal; word-break: normal; }
+.docs-native-type { font-size: var(--vds-text-xs); }
+.docs-native-type code { display: inline-block; inline-size: max-content; max-inline-size: 16rem; font-family: var(--vds-font-mono); white-space: normal; overflow-wrap: anywhere; }
+.docs-native-note { min-inline-size: 14rem; }
+
 /* The stage: the component itself, large, on a quiet ground. */
 .docs-stage {
   --stage-pad: clamp(var(--vds-space-4), 3vw, var(--vds-space-6));

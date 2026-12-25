@@ -1,4 +1,5 @@
 import type { ReactNode } from "react";
+import { NATIVE_ONLY } from "../site/platform";
 import { IconBook2, IconRuler, IconPalette, IconColorFilter, IconTypography, IconIcons, IconLayoutBoard, IconLayout, IconLayoutNavbar, IconCompass, IconLayoutBottombar, IconLayoutSidebar, IconTool, IconLanguage, IconClick, IconCursorText, IconNumbers, IconForms, IconSelector, IconSquareCheck, IconCircleDot, IconSunMoon, IconToggleLeft, IconToggleRight, IconAdjustmentsHorizontal, IconCalendar, IconLayoutList, IconCode, IconTag, IconUserCircle, IconCards, IconHeading, IconLetterT, IconSeparatorHorizontal, IconKeyboard, IconProgress, IconSquareRounded, IconLoader2, IconMessage2, IconAlertCircle, IconAlertTriangle, IconMenu, IconBell, IconChevronRight, IconLayoutGrid, IconChevronDown, IconArrowsVertical, IconTable, IconPackage, IconBuildingStore, IconTableRow, IconUpload, IconTerminal2, IconGitBranch, IconCircle, IconChartHistogram, IconSparkles, IconPhone, IconFlag, IconRipple } from "@virtari-packages/react-icons";
 
 const navIconProps = { size: 16, stroke: 1.75 } as const;
@@ -96,6 +97,8 @@ const ICONS: Record<string, ReactNode> = {
   timeline: <IconArrowsVertical {...navIconProps} />,
   "tag-input": <IconTag {...navIconProps} />,
   flow: <IconGitBranch {...navIconProps} />,
+  sheet: <IconLayoutBottombar {...navIconProps} />,
+  "editor-toolbar": <IconTool {...navIconProps} />,
 };
 
 const FALLBACK_ICON = <IconCircle {...navIconProps} />;
@@ -211,6 +214,7 @@ export const NAV_ITEMS: NavGroupData[] = [
       "data-table-orders",
     ],
   },
+  { groupKey: "groups.nativeOnly", items: [...NATIVE_ONLY] },
 ];
 
 
@@ -237,6 +241,7 @@ const NON_INSTALLABLE_PATHS = new Set([
   "rtl",
   "ai-integration",
   "not-found",
+  ...NATIVE_ONLY,
   "data-table-users",
   "data-table-products",
   "data-table-orders",
