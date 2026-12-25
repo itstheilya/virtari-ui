@@ -85,9 +85,9 @@ Each mode answers one question differently: how does a surface separate from wha
 
 | Role | tonal | bordered | elevated | glass | liquid-glass |
 | --- | --- | --- | --- | --- | --- |
-| Canvas | 1 / 1 | 1 / 1 | 2 / 1 | 2 / 1, may carry ambient color | same as glass |
-| Surface (card, panel) | 2 / 2 | 1 / 1 | 1 / 3 | 1 at 72% / 2 at 72%, blurred | 1 at 72% / 2 at 72%, blurred |
-| Navigation (sidebar, header) | 2 / 2 | 1 / 1 | 1 / 3 | 1 at 72% / 2 at 72% | liquid: 1 at 66% / 2 at 66% |
+| Canvas | 3 / 1 | 1 / 1 | 2 / 1 | 2 / 1, may carry ambient color | same as glass |
+| Surface (card, panel) | 1 / 2 | 1 / 1 | 1 / 3 | 1 at 72% / 2 at 72%, blurred | 1 at 72% / 2 at 72%, blurred |
+| Navigation (sidebar, header) | 1 / 2 | 1 / 1 | 1 / 3 | 1 at 72% / 2 at 72% | liquid: 1 at 66% / 2 at 66% |
 | Overlay (menu, popover, dialog) | 1 / 4 | 1 / 2 | 1 / 4 | thick: 1 at 82% / 2 at 82% | liquid: 1 at 66% / 2 at 66% |
 | Field fill | neutral-a3 | 1 / 1 | neutral-a3 / 2 | neutral-a3 | 1 at 72% / 2 at 72%, not blurred |
 | Surface border | none | neutral-a4 | none (dark: white-a2 top highlight) | rim: white-a8 / white-a2 inner top edge, neutral-a3 outline | specular rim: white-a9 to white-a2 gradient / white-a4 to white-a1 |
@@ -102,7 +102,9 @@ Overlays carry a shadow in every solid mode. A transient layer floats over unkno
 
 **tonal** — separation by lightness.
 - Adjacent levels differ by exactly one neutral step. Never skip, never reuse the parent's step.
-- No borders and no shadows on resting surfaces. A divider inside a surface is `neutral-a4`. The header and sidebar sit on step 2, one quiet step from the canvas, not a gray slab.
+- No borders and no shadows on resting surfaces, so tone has to do all the separating. Adjacent steps are 1.5 points of lightness apart, which reads as one flat sheet; every boundary in this mode is at least 4 points.
+- Light: the canvas is step 3, and surfaces, header and sidebar are step 1 on it (the grouped layout of iOS and most dashboards). Fills inside a surface are translucent (`neutral-a3`, `neutral-a4`), so a field, a track or a hover lands near step 3 on a card and one step deeper on the bare canvas. Do not paint a solid step 3 on the canvas; it disappears.
+- A divider inside a surface is `neutral-a4`.
 - Dark: higher is lighter (1, 2, 3, 4). OLED: canvas pure black, same ladder.
 - Fields are filled (`neutral-a3`, which lands on step 3 over the canvas) and carry no line at rest. Focus draws the edge.
 - Reasoning: tone alone is calm and dense, and it works the same in light and dark because it never depends on a shadow being visible.

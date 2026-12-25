@@ -67,7 +67,14 @@
        inputs in its surface-* package. Light values here, dark values below. */
     /* The selected segment of a tab strip: always lighter than its track. */
     --vds-color-segment-selected:       var(--vds-color-neutral-1);
-    --vds-color-mode-nav-tonal:         var(--vds-color-neutral-2);
+    /* Tone is the only separator in this mode, so the layers sit a full
+       four points of lightness apart: a tinted canvas (step 3), near-white
+       surfaces and navigation on it (step 1), and translucent fills inside
+       those. Adjacent steps (1 against 2) differ by 1.5 points and read as
+       one flat sheet. */
+    --vds-color-mode-canvas-tonal:      var(--vds-color-neutral-3);
+    --vds-color-mode-surface-tonal:     var(--vds-color-neutral-1);
+    --vds-color-mode-nav-tonal:         var(--vds-color-neutral-1);
     --vds-color-mode-overlay-solid:     var(--vds-color-neutral-1);
     --vds-shadow-ink: 0.2 0.03 var(--vds-neutral-hue);
     --vds-shadow-strength: 1;
@@ -95,6 +102,9 @@
     /* Higher is lighter in dark. Sunken sits below the canvas. */
     --vds-color-surface-sunken: color-mix(in oklch, var(--vds-color-neutral-1), black 25%);
     --vds-color-segment-selected:       var(--vds-color-neutral-5);
+    /* Dark keeps the lighter-is-higher ladder: canvas 1, surfaces 2. */
+    --vds-color-mode-canvas-tonal:      var(--vds-color-neutral-1);
+    --vds-color-mode-surface-tonal:     var(--vds-color-neutral-2);
     --vds-color-mode-nav-tonal:         var(--vds-color-neutral-2);
     --vds-color-mode-overlay-solid:     var(--vds-color-neutral-4);
     /* Shadows barely read on dark: pure black ink at three times the alpha. */
