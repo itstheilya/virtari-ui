@@ -18,11 +18,9 @@ jobs:
       - run: pnpm install --frozen-lockfile
       - run: pnpm run build && pnpm --filter @virtari-packages/docs exec vite build -c vite.lab.config.ts --minify false
       - run: |
-          mkdir -p "$RUNNER_TEMP/browser" && cd "$RUNNER_TEMP/browser"
-          npm init -y > /dev/null && npm install playwright@1.61.1 postcss@8 && npx playwright install --with-deps webkit; sudo apt-get install -y gdb > /dev/null
-          cp "$GITHUB_WORKSPACE/scripts/hunt.mjs" .; D="$GITHUB_WORKSPACE/apps/docs/dist-lab"
-          case ${{ matrix.how }} in
-            plain) ulimit -c unlimited; DEBUG=pw:browser timeout 600 node hunt.mjs "$D" 2>&1 | cut -c1-400;;
-            screen) timeout 600 xvfb-run -a node hunt.mjs "$D";;
-            check) sed -i 's/webkit: \[{ headless: false }.*/webkit: [{}],/' "$GITHUB_WORKSPACE/scripts/check-glass-engines.mjs"; timeout 600 node "$GITHUB_WORKSPACE/scripts/check-glass-engines.mjs" webkit "$D" pictures;;
-          esac
+          for v in 1.57.0 1.59.1 1.61.1 next; do
+            mkdir -p "$RUNNER_TEMP/b-$v" && cd "$RUNNER_TEMP/b-$v"
+            npm init -y > /dev/null; npm install "playwright@$v" > /dev/null 2>&1 || { echo "VERSION $v not there"; continue; }
+            npx playwright install --with-deps webkit > /dev/null 2>&1 || echo "VERSION $v did not install"
+            cp "$GITHUB_WORKSPACE/scripts/hunt.mjs" .; PW=$v timeout 200 node hunt.mjs "$GITHUB_WORKSPACE/apps/docs/dist-lab" 2>&1 | tail -8 | cut -c1-300 || true
+          done
