@@ -20,14 +20,26 @@ Three things change:
 2. **Modes own their colors.** Today a surface mode only switches a border or a shadow on; all modes share the same fills. That is why bordered fields are faint and elevated looks weak in dark. Each mode now has its own role table (section 3).
 3. **Every mode has a rule for text, and a 3:1 cue for a control once it is focused, invalid or shown with increased contrast.** (WCAG 1.4.3, 1.4.11; see "Borders are quiet on purpose".)
 
+## 1a. The brand colors: Ultraviolet and lime
+
+| Role | Light step 9 | Dark step 9 | Ink on the solid |
+| --- | --- | --- | --- |
+| Primary, hue 292 | `oklch(0.520 0.270 292)` #7722F2 | `oklch(0.580 0.250 292)` #8548FE | white, 6.4:1 light and 4.8:1 dark |
+| Accent, hue 130 | `oklch(0.860 0.210 130)` #A2EB3C | the same | dark `oklch(0.16 0.03 130)`, about 14:1 |
+
+The accent solid is a bright lime, so it takes dark ink in every theme, and accent icons, accent text and strong accent borders use step 11 (olive in light, lime in dark) instead of step 9, which is too light to see on a light canvas. Warning, danger, success, info and the chart palette are unchanged.
+
 ## 2. The gray: "Virtari Slate"
 
-One hue, 265, the same hue as primary, so grays and brand color sit in one family. Chroma is low at the ends and peaks in the middle steps, so backgrounds look clean and borders and secondary text carry a little of the brand. The hue is a variable, so a brand can move every gray at once.
+The hex values listed in this section were measured at hue 265 and chroma 1. Lightness is unchanged at hue 292, so every contrast figure holds to within a few hundredths; the hex values themselves now carry a slight violet tint.
+
+
+One hue, 292, the same hue as the Ultraviolet primary, so grays and brand color sit in one family. Chroma is low at the ends and peaks in the middle steps, so backgrounds look clean and borders and secondary text carry a little of the brand. The hue is a variable, so a brand can move every gray at once.
 
 ```css
 :root {
-  --vds-neutral-hue: 265;     /* brands set this to their primary hue */
-  --vds-neutral-chroma: 1;    /* 0 = pure gray, 1 = default, max 1.5 */
+  --vds-neutral-hue: 292;     /* brands set this to their primary hue */
+  --vds-neutral-chroma: 1.2;  /* 0 = pure gray, 1 = base curve, 1.2 = default, max 1.5 */
 }
 /* each step: oklch(L calc(C * var(--vds-neutral-chroma)) var(--vds-neutral-hue)) */
 ```
