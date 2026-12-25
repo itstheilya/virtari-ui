@@ -1,6 +1,6 @@
 // Every control that shows a selection, on a plain and on a colorful page: what scripts/check-glass-selected.mjs measures.
 // ?theme=light|dark|dark-oled &mode=liquid|crystal &back=plain|busy
-import type { ReactNode } from "react";
+import { useState, type ReactNode } from "react";
 import { createRoot } from "react-dom/client";
 import "../styles/global.css";
 import { IconBell, IconHome, IconSearch } from "@virtari-packages/react-icons";
@@ -35,6 +35,11 @@ const tabs = (variant: TabsVariant) => (
   </Case>
 );
 
+function Pages() {
+  const [page, setPage] = useState(2);
+  return <Pagination.Default page={page} pageSize={10} total={40} onPageChange={setPage} hidePageSize hideInfo />;
+}
+
 function Selected() {
   return (
     <main data-back={query.get("back") ?? "plain"} style={{ display: "grid", gridTemplateColumns: "repeat(3, minmax(0, 1fr))", gap: 28, padding: 28, minHeight: "100vh", alignItems: "center", justifyItems: "center", background: query.get("back") === "busy" ? "conic-gradient(from 40deg at 45% 40%, #6d28d9, #2563eb, #0ea5a4, #f59e0b, #db2777, #6d28d9)" : "var(--vds-color-bg)" }}>
@@ -64,7 +69,7 @@ function Selected() {
         <Nav orientation="horizontal" currentPath="/Month"><NavList>{NAMES.map((name) => <NavItem key={name} href={`/${name}`} label={name} />)}</NavList></Nav>
       </Case>
       <Case bare name="pagination" on='[aria-current="page"]' off='button[aria-label$="2"]'>
-        <Pagination.Default page={2} pageSize={10} total={40} onPageChange={() => {}} hidePageSize hideInfo />
+        <Pages />
       </Case>
       <Case mark name="checkbox card" on='.vds-checkbox-card:has([data-state="checked"])' off='.vds-checkbox-card:not(:has([data-state="checked"]))'>
         <div style={{ display: "flex", gap: 8 }}><CheckboxCard label="Email" description="Weekly" /><CheckboxCard label="Phone" description="Daily" defaultChecked /></div>

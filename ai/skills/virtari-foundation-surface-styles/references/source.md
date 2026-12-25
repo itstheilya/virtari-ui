@@ -700,6 +700,11 @@
   --vds-pagination-button-bg-active: var(--vds-color-primary-solid);
   --vds-pagination-button-color-active: var(--vds-color-on-primary);
 }
+/* The highlight slides to its page: the number takes the color made for it once it is there, at once,
+   because a color halfway is lost on it. */
+[data-surface-style="liquid-glass"] .vds-pagination-pages[data-measured] .vds-pagination-page-button[data-active] {
+  transition: color 0s linear calc(var(--vds-spring-settle-duration, 350ms) * 0.22);
+}
 [data-surface-style="liquid-glass"] :is(.vds-tabs-list[data-variant="soft"], .vds-bottom-nav[data-variant="material"]) {
   --vds-control-fill: 100%;
 }

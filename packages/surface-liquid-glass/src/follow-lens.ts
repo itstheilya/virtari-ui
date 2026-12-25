@@ -227,6 +227,22 @@ function paintLabels(back: CanvasRenderingContext2D, front: CanvasRenderingConte
   if (front) front.globalAlpha = 1
 }
 
+/**
+ * The colour `el` has when it is chosen, from the component's own token: while a lens is out the
+ * stylesheet shows it as not chosen, and after a change of theme its colour is still on its way.
+ */
+function chosenColor(el: Element, token: string) {
+  const st = getComputedStyle(el)
+  return st.getPropertyValue(token).trim() || st.color
+}
+
+type Rgba = ReturnType<GlassEngine['resolveColor']>
+
+const luminance = (c: readonly number[]) => {
+  const [r, g, b] = c.map((v) => (v <= 0.04045 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4))
+  return 0.2126 * r + 0.7152 * g + 0.0722 * b
+}
+
 const svgCache = new WeakMap<Element, Map<string, HTMLImageElement>>()
 function drawSvg(ctx: CanvasRenderingContext2D, el: SVGSVGElement, color: string, x: number, y: number, w: number, h: number, redraw: () => void) {
   let byColor = svgCache.get(el)
@@ -282,6 +298,9 @@ const OPTICS = (OPTION_UNITS * 1.35) / 120
 const TRAVEL_W = 0.12
 const TRAVEL_H = 0.35
 
+/** How much of a press the light is that a lens lands with. It falls on a label: with more of it the label is lost. */
+const LANDING = 0.09
+
 function trackLens(m: Mount): FollowLens {
   const { host, engine, root } = m
   let active = false
@@ -298,6 +317,9 @@ function trackLens(m: Mount): FollowLens {
   let surface: Rgb = [1, 1, 1]
   let track: Rgb = [1, 1, 1]
   let selectedColor = ''
+  let pageColor = ''
+  let selectedInk: Rgba = [0, 0, 0, 1]
+  let pageInk: Rgba = [0, 0, 0, 1]
   let later = 0
   const mw = spring()
   const mh = spring()
@@ -316,21 +338,24 @@ function trackLens(m: Mount): FollowLens {
     const y = num('ty') + h / 2
     return { x: x + num('dx'), y: y + num('dy'), restX: x, restY: y, w, h }
   }
-  const luminance = (c: readonly number[]) => {
-    const [r, g, b] = c.map((v) => (v <= 0.04045 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4))
-    return 0.2126 * r + 0.7152 * g + 0.0722 * b
-  }
-  /** How well a colour reads on the track: its contrast with it. */
-  const reads = (css: string) => {
-    const c = engine.resolveColor(css)
-    const a = luminance([0, 1, 2].map((i) => lerp(track[i], c[i], c[3])))
-    const b = luminance(track)
+  /** How well a colour reads on another. */
+  const reads = (c: Rgba, on: Rgb) => {
+    const a = luminance([0, 1, 2].map((i) => lerp(on[i], c[i], c[3])))
+    const b = luminance(on)
     return (Math.max(a, b) + 0.05) / (Math.min(a, b) + 0.05)
   }
-  // Under the lens a label takes the selected colour, so the colour is cut to the lens's shape.
-  // Not where it would be lost on the track: there the label keeps its own.
-  const through = (own: string) => (overGlass || reads(selectedColor) >= reads(own) ? selectedColor : own)
-  const look = (all: boolean) => {
+  /**
+   * Under the lens a label takes the selected colour, so the colour is cut to the lens's shape.
+   * That colour is made for the pill, and the lens clears: once the track shows through so much
+   * that the page's own ink reads better (white of a violet pill on a light page), it takes that.
+   * `fill`: how much of the pill is left.
+   */
+  const inkOn = (fill: number) => {
+    if (overGlass) return selectedColor
+    const on = [0, 1, 2].map((i) => lerp(track[i], color[i], fill)) as unknown as Rgb
+    return reads(selectedInk, on) >= reads(pageInk, on) ? selectedColor : pageColor
+  }
+  const look = () => {
     const st = getComputedStyle(host)
     const pill = getComputedStyle(host, '::after')
     rtl = st.direction === 'rtl'
@@ -343,7 +368,10 @@ function trackLens(m: Mount): FollowLens {
     const glass = host.querySelector<HTMLCanvasElement>(':scope > canvas[data-vds-glass-canvas]')
     overGlass = 'vdsGlassStill' in host.dataset || (!!glass && glass.width > 1 && 'vdsGlassReady' in host.dataset)
     const el = selected()
-    if (el && (all || !selectedColor)) selectedColor = getComputedStyle(el).color
+    if (el) selectedColor = chosenColor(el, '--tabs-trigger-color-active')
+    pageColor = st.getPropertyValue('--vds-color-text').trim() || st.color
+    selectedInk = engine.resolveColor(selectedColor)
+    pageInk = engine.resolveColor(pageColor)
   }
   const stop = () => {
     if (!active) return
@@ -353,11 +381,11 @@ function trackLens(m: Mount): FollowLens {
     delete host.dataset.vdsGlassTraveling
     m.again()
     clearTimeout(later)
-    later = window.setTimeout(() => !active && look(true), 400)
+    later = window.setTimeout(() => !active && look(), 400)
   }
   const start = () => {
     if (active || byKey || !m.view.visible || m.still()) return
-    look(false)
+    look()
     const now = read()
     if (!now || (!held() && Math.hypot(now.x - now.restX, now.y - now.restY) < 1)) return
     at = now
@@ -390,7 +418,7 @@ function trackLens(m: Mount): FollowLens {
       const travelling = !host.hasAttribute('data-dragging') && far > (vertical() ? now.h : now.w) * 0.06
       const holding = held()
       // A lens that arrives by itself is lit softly as it lands.
-      if (wasTravelling && !travelling && !holding) engine.light(m.view, { brief: true })
+      if (wasTravelling && !travelling && !holding) engine.light(m.view, { brief: true, much: LANDING })
       wasTravelling = travelling
       const open = holding || travelling
       if (!open) delete host.dataset.vdsGlassTraveling
@@ -469,7 +497,8 @@ function trackLens(m: Mount): FollowLens {
               back.fill()
               back.globalAlpha = 1
             }
-            paintLabels(back, front, host, screen, selectedColor, through, m.again)
+            const ink = inkOn(glass.optics.frost)
+            paintLabels(back, front, host, screen, ink, () => ink, m.again)
           },
         },
         reflection: m.reflection(screen, width, height, tall),
@@ -499,18 +528,18 @@ function trackLens(m: Mount): FollowLens {
   host.addEventListener('keydown', onKey, true)
   host.addEventListener('pointerdown', onDown, true)
   engine.add(m.view)
-  look(true)
+  look()
 
   return {
     host,
     nodes: [root],
     refresh: () => {
       m.stale()
-      if (active) return
-      look(true)
+      look()
+      if (active) return m.again()
       // (After a change of theme or tone the label's colour is still on its way.)
       clearTimeout(later)
-      later = window.setTimeout(() => !active && look(true), 400)
+      later = window.setTimeout(() => !active && look(), 400)
       m.again()
     },
     destroy: () => {
@@ -697,6 +726,14 @@ function barLens(m: Mount): FollowLens {
     stopDriving ??= engine.drive(step)
     engine.wake()
   }
+  /** The labels under the lens are in the colour of a chosen tab, in the theme there is now. */
+  const ink = () => {
+    const el = slots[Math.max(0, chosen())]?.el
+    const next = el ? chosenColor(el, '--item-color-active') : ''
+    if (next === accent) return
+    accent = next
+    labels.stale = true
+  }
   /** The chosen tab or the layout may have changed. */
   const sync = () => {
     measure()
@@ -705,8 +742,7 @@ function barLens(m: Mount): FollowLens {
     const from = index
     index = i
     if (i >= 0 && !stopDriving) {
-      const st = getComputedStyle(slots[i].el)
-      accent = st.color
+      ink()
     }
     wide = slots[i]?.w ?? wide
     if (guide()) {
@@ -891,6 +927,7 @@ function barLens(m: Mount): FollowLens {
   const page = () => {
     m.stale()
     labels.stale = true
+    ink()
   }
   const onKey = () => {
     pointed = false
