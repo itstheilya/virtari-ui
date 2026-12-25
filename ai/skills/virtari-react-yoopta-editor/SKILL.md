@@ -21,10 +21,12 @@ Use the existing package and its composition API. Verify the installed version a
 
 - Use YooptaEditor with a YooptaContentValue and onChange(value, options). The document is a keyed block object, not Lexical JSON, HTML, Markdown or an array of strings. STARTER_CONTENT is a full playground document; omitting value creates an empty paragraph.
 - The wrapper creates one engine instance and preserves identity when a parent echoes the current document. A different external document is applied without saving history and remounts the block view; undefined after initialization retains current content, while an empty object replaces it with an empty paragraph.
-- readOnly is applied to the existing editor instance on rerender. autoFocus, placeholder and onPathChange are explicit wrapper props; className/style apply to the outer container.
+- readOnly is applied to the existing editor instance on rerender. autoFocus, placeholder, onPathChange and editorRef (the Yoopta editor instance, to read getEditorValue() without waiting for a change) are explicit wrapper props; className/style apply to the outer container.
 - Load the package /styles entry for Virtari chrome and tokens. The editor imports KaTeX CSS as a module side effect; the consuming bundler must handle CSS imports.
 - YOOPTA_PLUGINS, YOOPTA_MARKS, createYooptaEditor, Blocks, Elements, Marks and Paths are public extension building blocks. For custom plugins or upload handlers, compose the underlying Yoopta editor using these exports; the assembled wrapper does not expose a plugins or upload prop.
 - Keep external updates intentional and preserve selection while persisting ordinary edits. Serialize application form state explicitly; the wrapper has no native input name or automatic form submission value.
+- A document written by another Virtari editor carries what Yoopta has no element for in props.vds of a block's element and as plain props of a text leaf. The editor keeps all of it and hands it back unchanged. It shows a HeadingThree whose props.vds.type is h4, h5 or h6 at that level, a Paragraph whose props.vds.block holds another editor's block as a named quiet card, and the leaf props sub, sup, fontFamily, fontSize, textTransform and comments (an array of thread ids) as marks. YOOPTA_MARKS and YOOPTA_PLUGINS include these renderers; a custom editor must use them to show such documents the same way.
+- How a document looks is docs/editor-content.md, shared with react-editor and the React Native editors. Each block is wrapped by renderBlockFrame in div.vds-yoopta-editor__block, which carries data-kind (paragraph, h1 to h6, bullet, number, check, quote, callout, toggle, code, table, card and so on), data-gap (the step of the spacing scale above it), data-level and, for a callout, data-tone; YooptaEditor.css draws from those. TableCellElement draws merges, header, fill and alignment of a cell, and CodeElement gives the pre its data-language. Run node scripts/editor-look.mjs after a change to the style sheet.
 
 ## Known limits and mistakes to avoid
 
@@ -33,7 +35,8 @@ Use the existing package and its composition API. Verify the installed version a
 - The mounted editor has an internal 100-pixel bottom padding. Outer style changes do not necessarily control the internal content padding.
 - Deep comparison of external values uses JSON.stringify; large documents incur serialization work. Avoid constructing unrelated external document values on every parent render.
 - DOM selection, portals, uploads and block layout are browser behaviors. Verify client initialization and hydration in the target framework; the wrapper provides no SSR-specific adapter.
-- This package and react-editor use different engines and document formats. They are not interchangeable controlled-input implementations and have no built-in bidirectional migration.
+- This package and react-editor use different engines and document formats, and neither reads the other's JSON. A document moves between them through the format converters of the native editor packages, not through a prop of either component.
+- The marks for sub, sup, font family, font size, case and comments have no toolbar control and no shortcut: they show and keep what a document carries. Stored font values are checked before they are applied as a style; a value that fails the check is kept in the document and not shown.
 
 Related package IDs: `react-editor`, `react-file-upload`, `react-popover`, `react-tabs`, `react-tooltip`. Discover their focused skills from the catalog; do not load all packages at once.
 

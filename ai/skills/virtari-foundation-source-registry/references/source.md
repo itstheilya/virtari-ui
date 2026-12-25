@@ -3508,9 +3508,19 @@ Read [source-registry.md](../../virtari-design-system/references/source-registry
           "target": "~/src/virtari/components/editor/Editor.tsx"
         },
         {
+          "path": "registry/virtari/editor/EditorBlocksPlugin.tsx",
+          "type": "registry:file",
+          "target": "~/src/virtari/components/editor/EditorBlocksPlugin.tsx"
+        },
+        {
           "path": "registry/virtari/editor/EditorCodeHighlightPlugin.tsx",
           "type": "registry:file",
           "target": "~/src/virtari/components/editor/EditorCodeHighlightPlugin.tsx"
+        },
+        {
+          "path": "registry/virtari/editor/EditorCommentCopyPlugin.tsx",
+          "type": "registry:file",
+          "target": "~/src/virtari/components/editor/EditorCommentCopyPlugin.tsx"
         },
         {
           "path": "registry/virtari/editor/EditorCommentsPanel.tsx",
@@ -3621,6 +3631,71 @@ Read [source-registry.md](../../virtari-design-system/references/source-registry
           "path": "registry/virtari/editor/LazyCodeEditor.tsx",
           "type": "registry:file",
           "target": "~/src/virtari/components/editor/LazyCodeEditor.tsx"
+        },
+        {
+          "path": "registry/virtari/editor/nodes/colors.ts",
+          "type": "registry:file",
+          "target": "~/src/virtari/components/editor/nodes/colors.ts"
+        },
+        {
+          "path": "registry/virtari/editor/nodes/commands.ts",
+          "type": "registry:file",
+          "target": "~/src/virtari/components/editor/nodes/commands.ts"
+        },
+        {
+          "path": "registry/virtari/editor/nodes/EditorBlockNode.tsx",
+          "type": "registry:file",
+          "target": "~/src/virtari/components/editor/nodes/EditorBlockNode.tsx"
+        },
+        {
+          "path": "registry/virtari/editor/nodes/EditorBlockView.tsx",
+          "type": "registry:file",
+          "target": "~/src/virtari/components/editor/nodes/EditorBlockView.tsx"
+        },
+        {
+          "path": "registry/virtari/editor/nodes/EditorCalloutNode.ts",
+          "type": "registry:file",
+          "target": "~/src/virtari/components/editor/nodes/EditorCalloutNode.ts"
+        },
+        {
+          "path": "registry/virtari/editor/nodes/EditorMentionNode.ts",
+          "type": "registry:file",
+          "target": "~/src/virtari/components/editor/nodes/EditorMentionNode.ts"
+        },
+        {
+          "path": "registry/virtari/editor/nodes/EditorToggleNodes.ts",
+          "type": "registry:file",
+          "target": "~/src/virtari/components/editor/nodes/EditorToggleNodes.ts"
+        },
+        {
+          "path": "registry/virtari/editor/nodes/html.ts",
+          "type": "registry:file",
+          "target": "~/src/virtari/components/editor/nodes/html.ts"
+        },
+        {
+          "path": "registry/virtari/editor/nodes/index.ts",
+          "type": "registry:file",
+          "target": "~/src/virtari/components/editor/nodes/index.ts"
+        },
+        {
+          "path": "registry/virtari/editor/nodes/inline-style.ts",
+          "type": "registry:file",
+          "target": "~/src/virtari/components/editor/nodes/inline-style.ts"
+        },
+        {
+          "path": "registry/virtari/editor/nodes/markdown.ts",
+          "type": "registry:file",
+          "target": "~/src/virtari/components/editor/nodes/markdown.ts"
+        },
+        {
+          "path": "registry/virtari/editor/nodes/preserve.ts",
+          "type": "registry:file",
+          "target": "~/src/virtari/components/editor/nodes/preserve.ts"
+        },
+        {
+          "path": "registry/virtari/editor/nodes/serialized.ts",
+          "type": "registry:file",
+          "target": "~/src/virtari/components/editor/nodes/serialized.ts"
         },
         {
           "path": "registry/virtari/editor/safe-url.ts",
@@ -7453,9 +7528,19 @@ Read [source-registry.md](../../virtari-design-system/references/source-registry
           "target": "~/src/virtari/components/yoopta-editor/elements/AccordionElements.tsx"
         },
         {
+          "path": "registry/virtari/yoopta-editor/elements/BlockFrame.tsx",
+          "type": "registry:file",
+          "target": "~/src/virtari/components/yoopta-editor/elements/BlockFrame.tsx"
+        },
+        {
           "path": "registry/virtari/yoopta-editor/elements/CarouselElements.tsx",
           "type": "registry:file",
           "target": "~/src/virtari/components/yoopta-editor/elements/CarouselElements.tsx"
+        },
+        {
+          "path": "registry/virtari/yoopta-editor/elements/CodeElement.tsx",
+          "type": "registry:file",
+          "target": "~/src/virtari/components/yoopta-editor/elements/CodeElement.tsx"
         },
         {
           "path": "registry/virtari/yoopta-editor/elements/EmbedElement.tsx",
@@ -7481,6 +7566,11 @@ Read [source-registry.md](../../virtari-design-system/references/source-registry
           "path": "registry/virtari/yoopta-editor/elements/MediaPicker.tsx",
           "type": "registry:file",
           "target": "~/src/virtari/components/yoopta-editor/elements/MediaPicker.tsx"
+        },
+        {
+          "path": "registry/virtari/yoopta-editor/elements/SharedElements.tsx",
+          "type": "registry:file",
+          "target": "~/src/virtari/components/yoopta-editor/elements/SharedElements.tsx"
         },
         {
           "path": "registry/virtari/yoopta-editor/elements/TableElement.tsx",

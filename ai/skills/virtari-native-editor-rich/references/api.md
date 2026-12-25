@@ -44,6 +44,10 @@ React Native packages ship no stylesheet. Styles are objects built from the them
 - `RichHighlightKey` (type) from `@virtari-packages/native-editor-rich`; source: `native/packages/native-editor-rich/src/index.ts`.
 - `RichSwatch` (type) from `@virtari-packages/native-editor-rich`; source: `native/packages/native-editor-rich/src/index.ts`.
 - `ENGINE_MISSING` (export) from `@virtari-packages/native-editor-rich`; source: `native/packages/native-editor-rich/src/index.ts`.
+- `readableHtml` (export) from `@virtari-packages/native-editor-rich`; source: `native/packages/native-editor-rich/src/index.ts`.
+- `richSupport` (export) from `@virtari-packages/native-editor-rich`; source: `native/packages/native-editor-rich/src/index.ts`.
+- `RichLoss` (type) from `@virtari-packages/native-editor-rich`; source: `native/packages/native-editor-rich/src/index.ts`.
+- `RichSupport` (type) from `@virtari-packages/native-editor-rich`; source: `native/packages/native-editor-rich/src/index.ts`.
 
 ## Source type declarations
 
@@ -255,6 +259,15 @@ Source: `native/packages/native-editor-rich/src/RichEditor.tsx`
 export interface RichEditorProps extends Pick<FieldControlProps, "invalid" | "required" | "disabled" | "readOnly" | "accessibilityLabel" | "accessibilityHint"> {
   /** HTML or plain text shown at first. Later changes are ignored: use `ref.setValue`. */
   defaultValue?: string;
+  /**
+   * The document holds what the engine cannot: a table, a list inside a list, a divider, media, a callout, a toggle and the like.
+   * Called before anything can be edited, with what would be lost, for `defaultValue` and for every `setValue`.
+   */
+  onUnsupportedContent?: (support: RichSupport) => void;
+  /**
+   * Such a document is shown read-only, because saving it would save the loss. True lets people edit it anyway. Default false.
+   */
+  allowLossyEditing?: boolean;
   placeholder?: string;
   autoFocus?: boolean;
   /** `field` has the frame of an input. `plain` has none, for a full-screen document. */
@@ -323,7 +336,7 @@ Source: `native/packages/native-editor-rich/src/RichEditor.tsx`
 
 ```tsx
 export function RichEditor({
-  defaultValue, placeholder, autoFocus = false, variant = "field", minRows = RICH.minRows, maxRows = Infinity,
+  defaultValue, onUnsupportedContent, allowLossyEditing = false, placeholder, autoFocus = false, variant = "field", minRows = RICH.minRows, maxRows = Infinity,
   toolbar = true, toolbarPlacement = "auto", tools = RICH_EDITOR_TOOLS, headingLevels = ALL_LEVELS,
   onChangeText, onChangeHtml, htmlDelay = RICH.htmlDelay, onRequestImage, onPasteImages, mentions, markdownShortcuts = true, autoLink = true, contextMenuItems,
   maxLength, showCount = false, submitBehavior = "newline", onSubmit, returnKeyType, autoCapitalize, autoCorrect,
@@ -385,6 +398,18 @@ export function isSafeImageSource(src: string): boolean;
 Source: `native/packages/native-editor-rich/src/sanitize.ts`
 
 ```tsx
+export interface Tag { name: string; closing: boolean; selfClosing: boolean; attributes: Array<[string, string | null]>; end: number }
+```
+
+Source: `native/packages/native-editor-rich/src/sanitize.ts`
+
+```tsx
+export function readTag(html: string, at: number): Tag | null;
+```
+
+Source: `native/packages/native-editor-rich/src/sanitize.ts`
+
+```tsx
 export function sanitizeHtml(html: string): string;
 ```
 
@@ -392,6 +417,43 @@ Source: `native/packages/native-editor-rich/src/sanitize.ts`
 
 ```tsx
 export function htmlToText(html: string): string;
+```
+
+Source: `native/packages/native-editor-rich/src/support.ts`
+
+```tsx
+export type RichLoss =
+  | "table" | "nestedList" | "divider" | "media" | "callout" | "toggle" | "caption" | "block" | "comment" | "mention" | "indent" | "script" | "case"
+  | "highlight" | "codeLanguage" | "math";
+```
+
+Source: `native/packages/native-editor-rich/src/support.ts`
+
+```tsx
+export interface RichSupport {
+  /** True when the engine keeps the whole document. */
+  supported: boolean;
+  /** What it would lose, each named once. */
+  lost: RichLoss[];
+}
+```
+
+Source: `native/packages/native-editor-rich/src/support.ts`
+
+```tsx
+export function richSupport(html: string): RichSupport;
+```
+
+Source: `native/packages/native-editor-rich/src/support.ts`
+
+```tsx
+export function engineHtml(html: string): string;
+```
+
+Source: `native/packages/native-editor-rich/src/support.ts`
+
+```tsx
+export function readableHtml(html: string): string;
 ```
 
 Source: `native/packages/native-editor-rich/src/tools.tsx`
@@ -454,5 +516,6 @@ export function buildTools({ theme, labels, tools, headingLevels, state, disable
 - `native/packages/native-editor-rich/src/RichEditor.tsx`
 - `native/packages/native-editor-rich/src/RichText.tsx`
 - `native/packages/native-editor-rich/src/sanitize.ts`
+- `native/packages/native-editor-rich/src/support.ts`
 - `native/packages/native-editor-rich/src/tools.tsx`
 - `native/packages/native-editor-rich/package.json`

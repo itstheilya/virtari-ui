@@ -139,6 +139,12 @@ Source: `packages/react-yoopta-editor/src/elements/AccordionElements.tsx`
 export function AccordionContentElement(renderProps: PluginElementRenderProps);
 ```
 
+Source: `packages/react-yoopta-editor/src/elements/BlockFrame.tsx`
+
+```tsx
+export function renderBlockFrame(editor: YooEditor, { block, children, blockId }: { block: YooptaBlockData; children: ReactNode; blockId: string });
+```
+
 Source: `packages/react-yoopta-editor/src/elements/CarouselElements.tsx`
 
 ```tsx
@@ -149,6 +155,12 @@ Source: `packages/react-yoopta-editor/src/elements/CarouselElements.tsx`
 
 ```tsx
 export function CarouselListItemElement(renderProps: PluginElementRenderProps);
+```
+
+Source: `packages/react-yoopta-editor/src/elements/CodeElement.tsx`
+
+```tsx
+export function CodeElement({ attributes, children, element }: PluginElementRenderProps);
 ```
 
 Source: `packages/react-yoopta-editor/src/elements/EmbedElement.tsx`
@@ -223,10 +235,28 @@ export function MediaPicker({
 }: MediaPickerProps);
 ```
 
+Source: `packages/react-yoopta-editor/src/elements/SharedElements.tsx`
+
+```tsx
+export function HeadingThreeElement({ attributes, children, element }: PluginElementRenderProps);
+```
+
+Source: `packages/react-yoopta-editor/src/elements/SharedElements.tsx`
+
+```tsx
+export function ParagraphElement({ attributes, children, element }: PluginElementRenderProps);
+```
+
 Source: `packages/react-yoopta-editor/src/elements/TableElement.tsx`
 
 ```tsx
-export function TableElement({ attributes, children }: PluginElementRenderProps);
+export function TableElement({ attributes, children, element }: PluginElementRenderProps);
+```
+
+Source: `packages/react-yoopta-editor/src/elements/TableElement.tsx`
+
+```tsx
+export function TableCellElement({ attributes, children, element }: PluginElementRenderProps);
 ```
 
 Source: `packages/react-yoopta-editor/src/elements/TabsElements.tsx`
@@ -290,6 +320,8 @@ export type YooptaEditorProps = {
   value?: YooptaContentValue;
   onChange?: (value: YooptaContentValue, options: YooptaOnChangeOptions) => void;
   onPathChange?: (path: YooptaPath) => void;
+  /** The Yoopta editor instance, once it exists: to read `getEditorValue()` without waiting for a change. */
+  editorRef?: (editor: YooEditor) => void;
   placeholder?: string;
   autoFocus?: boolean;
   readOnly?: boolean;
@@ -305,6 +337,7 @@ export function YooptaEditor({
   value,
   onChange,
   onPathChange,
+  editorRef,
   placeholder = "Type / to open menu, or start typing...",
   autoFocus,
   readOnly,
@@ -324,12 +357,15 @@ export function YooptaEditor({
 - `packages/react-yoopta-editor/src/chrome/Toolbar.tsx`
 - `packages/react-yoopta-editor/src/css.d.ts`
 - `packages/react-yoopta-editor/src/elements/AccordionElements.tsx`
+- `packages/react-yoopta-editor/src/elements/BlockFrame.tsx`
 - `packages/react-yoopta-editor/src/elements/CarouselElements.tsx`
+- `packages/react-yoopta-editor/src/elements/CodeElement.tsx`
 - `packages/react-yoopta-editor/src/elements/EmbedElement.tsx`
 - `packages/react-yoopta-editor/src/elements/FileElement.tsx`
 - `packages/react-yoopta-editor/src/elements/ImageElement.tsx`
 - `packages/react-yoopta-editor/src/elements/LinkElement.tsx`
 - `packages/react-yoopta-editor/src/elements/MediaPicker.tsx`
+- `packages/react-yoopta-editor/src/elements/SharedElements.tsx`
 - `packages/react-yoopta-editor/src/elements/TableElement.tsx`
 - `packages/react-yoopta-editor/src/elements/TabsElements.tsx`
 - `packages/react-yoopta-editor/src/elements/TodoListElement.tsx`

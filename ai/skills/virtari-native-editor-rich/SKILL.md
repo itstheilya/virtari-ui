@@ -38,6 +38,9 @@ React Native package of Virtari Native (snapshot 0.1.0). It has no web twin; the
 - contextMenuItems adds entries to the system's selection menu on iOS and Android.
 - In Jest, mock the engine: jest.mock("react-native-enriched-html", () => require("<path>/engineMock")), with the mock from this package's test folder. It records the props and commands and reports the native view as present.
 - labels, toolbarLabels and linkLabels translate every built-in word, color names included.
+- Documents from other editors: richSupport(html) returns { supported, lost } and names what the engine would drop: table, nestedList, divider, media, callout, toggle, caption, block, comment, mention (written as a span), indent, script (sub and sup), case, highlight (a mark element), codeLanguage and math. RichEditor calls onUnsupportedContent with it for defaultValue and every setValue, before anything can be edited, and shows such a document read-only; getHTML then returns the document exactly as it was given. allowLossyEditing lets people edit it anyway.
+- RichText shows such a document through readableHtml: a table row becomes a line with its cells side by side, a divider a line of dashes, a callout a quote, a toggle its title in bold above its content, a caption an italic line, a video or frame a link to its web address, and raised and lowered digits their Unicode characters. A checklist written as data-type="checklist" is read as the engine's own checkbox list.
+- The look follows docs/editor-content.md as far as the engine takes values: sizes and weights of headings, the quote bar, code fills, link, mention, and list markers set so that the text of a list starts one marker column (24) in. The engine sets the distance between blocks and the line height of headings itself and has no indent, table, callout or toggle; scripts/editor-look/known.json lists these. Use native-editor where a document must look the same as on the web.
 
 ## Known limits and mistakes to avoid
 
@@ -55,6 +58,8 @@ React Native package of Virtari Native (snapshot 0.1.0). It has no web twin; the
 - The editor fills its container like any field. On a wide screen put a document in a Container so lines stay readable.
 - The bar floats over the page. The editor does not scroll itself into view: put it in a keyboard-aware scroll view and pad it with the reported inset.
 - The package was run in a browser through the engine's web build: typing, Markdown shortcuts, mentions, links, colors, headings, sending, sanitizing and RichText presses. On iOS and Android it is covered by unit tests against a mock of the engine only: the system keyboard, selection menu, dictation, paste of images, text size scaling, growth between minRows and maxRows and VoiceOver or TalkBack have not been seen on a device.
+- What RichText shows of a document the engine cannot hold is a reading version, not the document: merged cells, column widths, cell colors, nesting depth of lists, blocks of an app, comments and the kind of a callout are not drawn. Use native-editor to show or edit such a document whole.
+- With allowLossyEditing, saving writes the engine's version of the document and what richSupport listed is gone. A highlight written as a mark element counts as a loss even though the engine has highlights, because it is not read as one.
 
 Related package IDs: `native-editor-toolbar`, `native-editor`, `native-fieldset`, `native-textarea`. Discover their focused skills from the catalog; do not load all packages at once.
 

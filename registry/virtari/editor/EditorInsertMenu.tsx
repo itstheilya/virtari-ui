@@ -6,15 +6,17 @@ import { Button } from "../button";
 import { Kbd } from "../kbd";
 import {
   Icon,
+  IconCaretRight,
   IconChevronDown,
   IconCode,
   IconH1,
   IconH2,
   IconH3,
-  IconMinus,
+  IconInfoCircle,
   IconList,
   IconListCheck,
   IconListNumbers,
+  IconMinus,
   IconPhoto,
   IconPlus,
   IconQuote,
@@ -75,6 +77,29 @@ function createDefaultItems(
         insertBlock(editor, "divider", targetBlockElement),
     });
   }
+
+  items.push(
+    {
+      key: "callout",
+      title: "Callout",
+      description: "Insert a tinted box for a note.",
+      keywords: ["info", "note", "warning", "tip", "aside"],
+      icon: IconInfoCircle,
+      kind: "callout",
+      run: (editor, targetBlockElement) =>
+        insertBlock(editor, "callout", targetBlockElement),
+    },
+    {
+      key: "toggle",
+      title: "Toggle",
+      description: "Insert a section that folds under its title.",
+      keywords: ["details", "collapse", "accordion", "fold"],
+      icon: IconCaretRight,
+      kind: "toggle",
+      run: (editor, targetBlockElement) =>
+        insertBlock(editor, "toggle", targetBlockElement),
+    },
+  );
 
   if (includeTextBlocks) {
     items.push(

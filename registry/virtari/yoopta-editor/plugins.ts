@@ -26,7 +26,8 @@ import { VideoElement } from "./elements/VideoElement";
 import { FileElement } from "./elements/FileElement";
 import { EmbedElement } from "./elements/EmbedElement";
 import { LinkElement } from "./elements/LinkElement";
-import { TableElement } from "./elements/TableElement";
+import { TableCellElement, TableElement } from "./elements/TableElement";
+import { CodeElement } from "./elements/CodeElement";
 import {
   AccordionListElement,
   AccordionItemElement,
@@ -44,6 +45,7 @@ import {
   CarouselContainerElement,
   CarouselListItemElement,
 } from "./elements/CarouselElements";
+import { HeadingThreeElement, ParagraphElement } from "./elements/SharedElements";
 import { imageUpload, videoUpload, fileUpload } from "./uploads";
 
 type AnyPlugin = YooptaPlugin<Record<string, SlateElement>, Record<string, unknown>>;
@@ -63,10 +65,12 @@ export const YOOPTA_PLUGINS: AnyPlugin[] = [
       file: { render: FileElement as never },
     },
   }) as unknown as AnyPlugin,
-  Code.Code as unknown as AnyPlugin,
+  Code.Code.extend({
+    elements: { code: { render: CodeElement as never } },
+  }) as unknown as AnyPlugin,
   Code.CodeGroup as unknown as AnyPlugin,
   Table.extend({
-    elements: { table: { render: TableElement as never } },
+    elements: { table: { render: TableElement as never }, "table-data-cell": { render: TableCellElement as never } },
   }) as unknown as AnyPlugin,
   Accordion.extend({
     elements: {
@@ -77,12 +81,16 @@ export const YOOPTA_PLUGINS: AnyPlugin[] = [
     },
   }) as unknown as AnyPlugin,
   Divider as unknown as AnyPlugin,
-  Paragraph as unknown as AnyPlugin,
+  Paragraph.extend({
+    elements: { paragraph: { render: ParagraphElement as never } },
+  }) as unknown as AnyPlugin,
   HeadingOne.extend({
     elements: { "heading-one": { placeholder: "Heading 1" } },
   }) as unknown as AnyPlugin,
   HeadingTwo as unknown as AnyPlugin,
-  HeadingThree as unknown as AnyPlugin,
+  HeadingThree.extend({
+    elements: { "heading-three": { render: HeadingThreeElement as never } },
+  }) as unknown as AnyPlugin,
   Blockquote as unknown as AnyPlugin,
   Callout as unknown as AnyPlugin,
   Link.extend({

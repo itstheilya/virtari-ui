@@ -5,6 +5,7 @@ import BaseYooptaEditor, {
   buildBlockElement,
   createYooptaEditor,
   generateId,
+  type YooEditor,
   type YooptaContentValue,
   type YooptaOnChangeOptions,
   type YooptaPath,
@@ -19,12 +20,15 @@ import { Toolbar } from "./chrome/Toolbar";
 import { SlashMenu } from "./chrome/SlashMenu";
 import { BlockActions } from "./chrome/BlockActions";
 import { TableHoverActions } from "./chrome/TableHoverActions";
+import { renderBlockFrame } from "./elements/BlockFrame";
 import "katex/dist/katex.min.css";
 
 export type YooptaEditorProps = {
   value?: YooptaContentValue;
   onChange?: (value: YooptaContentValue, options: YooptaOnChangeOptions) => void;
   onPathChange?: (path: YooptaPath) => void;
+  /** The Yoopta editor instance, once it exists: to read `getEditorValue()` without waiting for a change. */
+  editorRef?: (editor: YooEditor) => void;
   placeholder?: string;
   autoFocus?: boolean;
   readOnly?: boolean;
@@ -57,6 +61,7 @@ export function YooptaEditor({
   value,
   onChange,
   onPathChange,
+  editorRef,
   placeholder = "Type / to open menu, or start typing...",
   autoFocus,
   readOnly,
@@ -81,6 +86,10 @@ export function YooptaEditor({
     [],
   );
 
+  const handEditor = useRef(editorRef);
+  handEditor.current = editorRef;
+  useEffect(() => handEditor.current?.(editor), [editor]);
+
   // Keep the editor identity and selection when the parent echoes an edit.
   // Only a distinct external document needs to replace the editor content.
   editor.readOnly = readOnly ?? false;
@@ -102,6 +111,7 @@ export function YooptaEditor({
     <div
       ref={containerRef}
       className={cn("vds-yoopta-editor", className)}
+      data-readonly={readOnly ? "" : undefined}
       style={style}
     >
       <BaseYooptaEditor
@@ -111,6 +121,7 @@ export function YooptaEditor({
         autoFocus={autoFocus}
         onChange={onChange}
         onPathChange={onPathChange}
+        renderBlock={(props) => renderBlockFrame(editor, props)}
         style={{ width: "100%", paddingBottom: 100 }}
       >
         {!readOnly && (

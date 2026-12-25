@@ -13,6 +13,8 @@ type ImageProps = {
   sizes?: { width?: number | string; height?: number | string };
   fit?: "contain" | "cover" | "fill" | null;
   bgColor?: string | null;
+  /** What a document written by another Virtari editor says of the picture. */
+  vds?: { caption?: unknown; width?: unknown };
 };
 
 function isLikelyImageUrl(value: string): boolean {
@@ -114,6 +116,8 @@ export function ImageElement(renderProps: PluginElementRenderProps) {
   }
 
   const sizes = props.sizes ?? {};
+  const shared = props.vds ?? {};
+  const caption = typeof shared.caption === "string" ? shared.caption : "";
   const style: CSSProperties = {
     objectFit: props.fit ?? "cover",
     backgroundColor: props.bgColor ?? undefined,
@@ -122,7 +126,11 @@ export function ImageElement(renderProps: PluginElementRenderProps) {
   };
 
   return (
-    <div {...attributes} className="vds-yoopta-editor__media">
+    <div
+      {...attributes}
+      className="vds-yoopta-editor__media"
+      data-width={shared.width === "small" || shared.width === "wide" ? shared.width : undefined}
+    >
       <img
         src={props.src ?? ""}
         alt={props.alt ?? ""}
@@ -131,6 +139,11 @@ export function ImageElement(renderProps: PluginElementRenderProps) {
         style={style}
         draggable={false}
       />
+      {caption ? (
+        <span className="vds-yoopta-editor__caption" contentEditable={false}>
+          {caption}
+        </span>
+      ) : null}
       <span style={{ display: "none" }}>{children}</span>
     </div>
   );

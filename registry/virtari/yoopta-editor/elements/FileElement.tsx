@@ -3,7 +3,7 @@ import { useYooptaEditor } from "@yoopta/editor";
 import { useFileUpload, formatFileSize } from "@yoopta/file";
 import type { PluginElementRenderProps } from "@yoopta/editor";
 import { FileUpload } from "../../file-upload";
-import { IconPaperclip, IconLoader2, IconAlertCircle, IconDownload } from "../../icons";
+import { IconFile, IconPaperclip, IconLoader2, IconAlertCircle, IconDownload } from "../../icons";
 import { fileUpload } from "../uploads";
 import { safeFileUrl } from "../safe-url";
 
@@ -96,14 +96,16 @@ export function FileElement(renderProps: PluginElementRenderProps) {
         download={props.name ?? undefined}
         contentEditable={false}
       >
-        <IconPaperclip size={18} />
+        <span className="vds-yoopta-editor__file-card-icon">
+          <IconFile size={20} />
+        </span>
         <span className="vds-yoopta-editor__file-card-info">
           <span className="vds-yoopta-editor__file-card-name">{props.name ?? "File"}</span>
           {typeof props.size === "number" && (
             <span className="vds-yoopta-editor__file-card-size">{formatFileSize(props.size)}</span>
           )}
         </span>
-        <IconDownload size={16} />
+        <IconDownload size={18} />
       </a>
       <span style={{ display: "none" }}>{children}</span>
     </div>

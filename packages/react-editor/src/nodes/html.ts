@@ -22,17 +22,13 @@ import {
   type Klass,
   type LexicalEditor,
   type LexicalNode,
-  type TextFormatType,
 } from "lexical";
 import { EditorMentionNode } from "./EditorMentionNode";
 import {
   exportHighlightColor,
   exportTextColor,
   highlightColorKey,
-  highlightColorValue,
   textColorKey,
-  textColorValue,
-  toHexColor,
 } from "./colors";
 
 import {
