@@ -88,7 +88,7 @@ export function useSliderGlide(rootRef: RefObject<HTMLElement | null>) {
       const next = measure();
       const changed = next.length !== thumbs.length || next.some(({ el, goal }, i) => thumbs[i]?.el !== el || Math.abs(thumbs[i]!.goal - goal) > 1e-4);
       if (!changed) return;
-      if (next.length !== thumbs.length || next.some(({ el }, i) => thumbs[i]?.el !== el) || prefersReducedMotion()) {
+      if (next.length !== thumbs.length || next.some(({ el }, i) => thumbs[i]?.el !== el) || prefersReducedMotion(root)) {
         rest();
         thumbs = next.map(({ el, goal }) => ({ el, goal, spring: { x: goal, v: 0 } }));
         return;

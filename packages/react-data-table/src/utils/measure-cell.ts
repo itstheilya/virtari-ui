@@ -59,7 +59,6 @@ export function measureCellWidth(
   const text = cell.textContent ?? "";
   span.textContent = text;
   const spanWidth = span.offsetWidth;
-  const cs = getComputedStyle(cell);
   const padLeft = readComputedPxPair(cell, "padding-left");
   const padRight = readComputedPxPair(cell, "padding-right");
   const scrollWidth = cell.scrollWidth - padLeft - padRight;

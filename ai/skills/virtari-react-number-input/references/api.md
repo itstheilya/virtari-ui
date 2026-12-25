@@ -89,6 +89,10 @@ export interface NumberInputProps
    * Intensity scales with typing speed. Default: false.
    */
   typingPulse?: boolean;
+  /** Name of the step-up button. Default `"Increase value"`. */
+  incrementLabel?: string;
+  /** Name of the step-down button. Default `"Decrease value"`. */
+  decrementLabel?: string;
 }
 ```
 

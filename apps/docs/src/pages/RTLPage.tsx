@@ -77,8 +77,9 @@ export function RTLPage() {
         description="Virtari ships with full RTL support. Toggle the Dir switch in the header to flip the whole docs app, or inspect individual components side-by-side below."
       >
         <p className="docs-prose">
-          The default font stack is <VirtariInlineCode>Vazirmatn</VirtariInlineCode> (Google Fonts) with{" "}
-          <VirtariInlineCode>Inter</VirtariInlineCode> as Latin fallback and system sans as last resort. All components use
+          The default font stack is <VirtariInlineCode>Geist</VirtariInlineCode> for Latin and{" "}
+          <VirtariInlineCode>Vazirmatn</VirtariInlineCode> for Persian, with <VirtariInlineCode>Readex Pro</VirtariInlineCode> for
+          content marked <VirtariInlineCode>lang="ar"</VirtariInlineCode> and system sans as last resort. All components use
           logical CSS properties (<VirtariInlineCode>padding-inline</VirtariInlineCode>, <VirtariInlineCode>inset-inline-start</VirtariInlineCode>,{" "}
           <VirtariInlineCode>border-start-start-radius</VirtariInlineCode>, etc.) so margins, padding, and anchors
           automatically swap sides when <VirtariInlineCode>dir="rtl"</VirtariInlineCode> is applied.

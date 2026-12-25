@@ -1,3 +1,4 @@
+import { LiquidSwap } from "../../lib/utils/liquidSwap";
 import { cn } from "../../lib/utils/cn";
 import { useComposedRefs } from "../../lib/utils/useComposedRefs";
 import { useLiquidPress } from "../../lib/utils/useLiquidPress";
@@ -51,7 +52,7 @@ export const CopyButton = forwardRef<HTMLButtonElement, CopyButtonProps>(functio
   const request = useRef(0);
   const localRef = useRef<HTMLButtonElement>(null);
   const composedRef = useComposedRefs(forwardedRef ?? suppliedRef, localRef);
-  useLiquidPress(localRef);
+  useLiquidPress(localRef, { body: true, fit: true, pulse: status === "copied" ? request.current : 0 });
   useEffect(() => {
     setStatus("idle");
     return () => { request.current++; clearTimeout(timer.current); };
@@ -98,7 +99,7 @@ export const CopyButton = forwardRef<HTMLButtonElement, CopyButtonProps>(functio
       </span>
       {label && (
         <span className="vds-copy-button__label vds-control-text">
-          {feedback || label}
+          <LiquidSwap>{feedback || label}</LiquidSwap>
         </span>
       )}
       <span className="vds-copy-button__status" role="status" aria-live="polite">{feedback}</span>

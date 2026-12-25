@@ -34,12 +34,12 @@ All documentation sections importing this package (some demonstrate another pack
 - `drawer/18` — Playground; source `apps/docs/src/pages/DrawerPage.tsx` lines 1723–1728.
 - `drawer/19` — Installation & imports; source `apps/docs/src/pages/DrawerPage.tsx` lines 1730–1742.
 - `drawer/20` — API reference; source `apps/docs/src/pages/DrawerPage.tsx` lines 1744–1788.
-- `rtl/1` — Overview; source `apps/docs/src/pages/RTLPage.tsx` lines 75–86.
-- `rtl/2` — Font — Vazirmatn weights; source `apps/docs/src/pages/RTLPage.tsx` lines 88–128.
-- `rtl/3` — Button + Input — side by side; source `apps/docs/src/pages/RTLPage.tsx` lines 130–152.
-- `rtl/4` — Spinner; source `apps/docs/src/pages/RTLPage.tsx` lines 154–174.
-- `rtl/5` — Tabs; source `apps/docs/src/pages/RTLPage.tsx` lines 176–206.
-- `rtl/6` — Audited components; source `apps/docs/src/pages/RTLPage.tsx` lines 208–237.
+- `rtl/1` — Overview; source `apps/docs/src/pages/RTLPage.tsx` lines 75–87.
+- `rtl/2` — Font — Vazirmatn weights; source `apps/docs/src/pages/RTLPage.tsx` lines 89–129.
+- `rtl/3` — Button + Input — side by side; source `apps/docs/src/pages/RTLPage.tsx` lines 131–153.
+- `rtl/4` — Spinner; source `apps/docs/src/pages/RTLPage.tsx` lines 155–175.
+- `rtl/5` — Tabs; source `apps/docs/src/pages/RTLPage.tsx` lines 177–207.
+- `rtl/6` — Audited components; source `apps/docs/src/pages/RTLPage.tsx` lines 209–238.
 - `tabs/1` — Variants; source `apps/docs/src/pages/TabsPage.tsx` lines 100–112.
 - `tabs/2` — Sizes; source `apps/docs/src/pages/TabsPage.tsx` lines 114–126.
 - `tabs/3` — Vertical orientation; source `apps/docs/src/pages/TabsPage.tsx` lines 128–156.

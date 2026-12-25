@@ -177,7 +177,7 @@ function useCrumbArrival(listRef: RefObject<HTMLOListElement | null>) {
     const list = listRef.current;
     if (!list) return;
     const observer = new MutationObserver((changes) => {
-      if (prefersReducedMotion()) return;
+      if (prefersReducedMotion(list)) return;
       const added = changes.flatMap((change) => Array.from(change.addedNodes));
       const removed = changes.some((change) => change.removedNodes.length > 0);
       const css = getComputedStyle(list);

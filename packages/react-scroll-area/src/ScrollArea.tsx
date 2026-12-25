@@ -15,6 +15,7 @@ import * as ScrollAreaPrimitive from "@virtari-packages/primitives/scroll-area";
 import {
   cn,
   prefersReducedMotion,
+  useReducedMotion,
   useComposedRefs,
   useDirection,
 } from "@virtari-packages/utils";
@@ -173,8 +174,7 @@ export function ScrollArea({
 
   const [marqueePaused, setMarqueePaused] = useState(false);
   // Under reduced motion the marquee is a plain scroller, which the keyboard must reach.
-  const [still, setStill] = useState(false);
-  useEffect(() => setStill(prefersReducedMotion()), []);
+  const still = useReducedMotion(rootRef);
 
   // Arrows only apply to single-axis orientations — showing arrows with
   // two-axis scrolling is ambiguous. Marquee also overrides arrows.
@@ -230,7 +230,7 @@ export function ScrollArea({
         arrowStep === "page"
           ? Math.max(pageSize * 0.85, 32)
           : Math.max(arrowStep, 0);
-      const behavior = prefersReducedMotion() ? "auto" : "smooth";
+      const behavior = prefersReducedMotion(viewport) ? "auto" : "smooth";
       if (isVertical) {
         viewport.scrollBy({
           top: side === "end" ? step : -step,

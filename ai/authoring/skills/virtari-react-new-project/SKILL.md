@@ -49,13 +49,14 @@ Virtari installs as source you own. After setup the components live in your repo
 
 Build one real screen before anything else, using `virtari-react-screens`. The setup is right when all of these hold:
 
-- `npx virtari check` prints that the check passed, and its inventory line shows more than a thousand tokens. An inventory of zero means the target folder is wrong.
+- `npx virtari check` prints that the check passed, and its inventory line shows the installed tokens. An inventory of zero means the target folder is wrong.
 - The page shows the Virtari font, colors and spacing. Unstyled components mean the base stylesheet import is missing or comes after application CSS.
 - Switching `data-theme` to `dark` on the root changes every surface and text color. Anything that stays the same was written with a raw value.
 - `dir="rtl"` mirrors the layout with nothing misplaced.
 
 ## Keep it healthy
 
-- Update a component with `npx virtari diff <item>` first, then `npx virtari add <item> --overwrite` after reading the difference. Local edits are yours; the CLI never overwrites them silently.
+- `virtari.json` pins the release that `add` and `diff` read. To move to a newer one, use `virtari-react-migration`.
+- Update a component with `npx virtari add <item>`. Files you have not edited are updated; if you edited one, the command stops and names it. Read `npx virtari diff <item>`, which prints the lines that differ, then pass `--overwrite` only if your edit may go. The CLI never overwrites an edit silently.
 - `npx virtari doctor` reports a broken or partial installation.
 - Application CSS never declares a new `--vds-*` token. Override existing ones for theming, and use your own prefix for anything new, built from Virtari tokens.

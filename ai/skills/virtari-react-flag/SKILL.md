@@ -20,13 +20,13 @@ Use the existing package and its composition API. Verify the installed version a
 ## Integration rules
 
 - Use a named export such as FlagIr for a known flag, or Flag code=CountryCode for runtime selection. Consult countryCodes and hasFlag before accepting untrusted or free-form code values.
-- Codes are the literal generated manifest keys, including lowercase country codes and selected regions. Flag uses a cached lazy loader and Suspense; fallback customizes the loading placeholder.
+- Codes are the literal generated manifest keys, including lowercase country codes and selected regions. Flag loads one flag's artwork after mount and caches it; the server and the first client render show the placeholder, so it renders with renderToString and hydrates without a mismatch. fallback customizes the loading placeholder. A named flag such as FlagIr is in the server HTML.
 - Sizes are 2xs/xs/sm/md/lg/xl/2xl or a numeric inline size. rounded=true uses the theme-aware small flag radius, false gives hard corners, and full gives the circular treatment.
 - Supply title when the flag conveys information independently. Without title, generated flags are decorative. Do not use a flag as the only visible description of a language choice.
 
 ## Known limits and mistakes to avoid
 
-- An unsupported runtime code is not automatically converted into a fallback flag; fallback is the Suspense loading node, not an invalid-code recovery API.
+- An unsupported runtime code is not automatically converted into a fallback flag; fallback is the loading node, not an invalid-code recovery API.
 - Do not equate every country flag with one language. Use react-language-picker or explicit localized text for language selection.
 
 Related package IDs: `react-language-picker`, `react-phone-input`, `react-icons`. Discover their focused skills from the catalog; do not load all packages at once.

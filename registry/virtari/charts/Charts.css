@@ -287,11 +287,25 @@
     pointer-events: none;
     text-align: center;
 
-    & > .vds-chart-value { font-size: var(--vds-text-2xl); line-height: 1.1; letter-spacing: var(--vds-tracking-tight); }
-    & > .vds-chart-caption { max-inline-size: 9rem; }
-    &[data-half] { inset-block-start: 48%; }
-    &[data-gauge] { inset-block-start: 14%; }
-    &[data-gauge] > .vds-chart-value { font-size: var(--chart-headline-size); }
+    /* The room inside the ring: `--_hole` is its share of the smaller side.
+       The number shrinks to that room by the length of its text (`--_chars`),
+       so a long value never runs over the ring. */
+    container-type: size;
+    --_room: calc(var(--_hole, 0.6) * 100cqmin);
+    --_value-size: var(--vds-text-2xl);
+
+    & > .vds-chart-value {
+      font-size: var(--_value-size);
+      font-size: min(var(--_value-size), calc(var(--_room) * 1.55 / var(--_chars, 1)));
+      line-height: 1.1;
+      letter-spacing: var(--vds-tracking-tight);
+      white-space: nowrap;
+    }
+    & > .vds-chart-caption { max-inline-size: 9rem; max-inline-size: min(9rem, var(--_room)); }
+    /* These two are cut off above, so their height is not the plot's. */
+    &[data-half] { inset-block-start: 48%; --_room: calc(var(--_hole, 0.6) * min(100cqi, 192cqb)); }
+    &[data-gauge] { inset-block-start: 14%; --_room: min(76cqi, 118cqb); --_value-size: var(--chart-headline-size); }
+    &[data-ring] { --_hole: 0.42; }
   }
   .vds-chart-tinted { transition: fill var(--chart-fade); }
   .vds-chart-gauge-mark { stroke: var(--vds-color-chart-neutral); stroke-width: 2; stroke-linecap: round; }
@@ -315,11 +329,14 @@
   .vds-chart-funnel-shape[data-dim] { opacity: 0.35; }
   .vds-chart-funnel-lens { transition: transform var(--chart-land); }
   .vds-chart-funnel-stage {
-    display: grid;
-    grid-template-columns: auto 1fr;
+    /* Wraps, so in a narrow stage the share drops under the value instead of
+       pushing it out. */
+    display: flex;
+    flex-wrap: wrap;
     align-content: start;
     align-items: baseline;
     column-gap: var(--vds-space-2);
+    box-sizing: border-box;
     inline-size: 100%;
     block-size: 100%;
     padding: 0 var(--vds-space-3);
@@ -332,9 +349,9 @@
   button.vds-chart-funnel-stage { cursor: pointer; }
   .vds-chart-funnel li:first-child > .vds-chart-funnel-stage { padding-inline-start: 0; }
   .vds-chart-funnel[data-upright] li:first-child > .vds-chart-funnel-stage { padding-inline-start: var(--vds-space-3); }
-  .vds-chart-funnel-name { grid-column: 1 / -1; overflow: hidden; color: var(--chart-text-muted); text-overflow: ellipsis; white-space: nowrap; }
+  .vds-chart-funnel-name { flex: 0 0 100%; min-inline-size: 0; overflow: hidden; color: var(--chart-text-muted); text-overflow: ellipsis; white-space: nowrap; }
   .vds-chart-funnel-stage > .vds-chart-caption { white-space: nowrap; }
-  .vds-chart-funnel-value { white-space: nowrap; font-size: var(--vds-text-lg); font-weight: var(--vds-font-weight-semibold); font-variant-numeric: tabular-nums; }
+  .vds-chart-funnel-value { min-inline-size: 0; max-inline-size: 100%; overflow-wrap: anywhere; font-size: var(--vds-text-lg); font-weight: var(--vds-font-weight-semibold); font-variant-numeric: tabular-nums; }
   .vds-chart-funnel-kept {
     position: absolute;
     inset-block-start: calc(50% + 26px);

@@ -95,6 +95,16 @@ Version: 1.0.0. Export entry points (exact package.json map):
       "default": "./dist/context/index.cjs"
     }
   },
+  "./control-name": {
+    "import": {
+      "types": "./dist/control-name/index.d.ts",
+      "default": "./dist/control-name/index.js"
+    },
+    "require": {
+      "types": "./dist/control-name/index.d.cts",
+      "default": "./dist/control-name/index.cjs"
+    }
+  },
   "./dialog": {
     "import": {
       "types": "./dist/dialog/index.d.ts",
@@ -435,6 +445,16 @@ Version: 1.0.0. Export entry points (exact package.json map):
       "default": "./dist/use-escape-keydown/index.cjs"
     }
   },
+  "./use-fieldset-disabled": {
+    "import": {
+      "types": "./dist/use-fieldset-disabled/index.d.ts",
+      "default": "./dist/use-fieldset-disabled/index.js"
+    },
+    "require": {
+      "types": "./dist/use-fieldset-disabled/index.d.cts",
+      "default": "./dist/use-fieldset-disabled/index.cjs"
+    }
+  },
   "./use-is-hydrated": {
     "import": {
       "types": "./dist/use-is-hydrated/index.d.ts",
@@ -597,6 +617,7 @@ Use CSS entry points only if they appear in this map. Foundation CSS packages ex
 - `createContextScope` (export) from `@virtari-packages/primitives/context`; source: `packages/primitives/src/context/index.ts`.
 - `CreateScope` (type) from `@virtari-packages/primitives/context`; source: `packages/primitives/src/context/index.ts`.
 - `Scope` (type) from `@virtari-packages/primitives/context`; source: `packages/primitives/src/context/index.ts`.
+- `controlName` (export) from `@virtari-packages/primitives/control-name`; source: `packages/primitives/src/control-name/index.ts`.
 - `Close` (export) from `@virtari-packages/primitives/dialog`; source: `packages/primitives/src/dialog/index.ts`.
 - `Content` (export) from `@virtari-packages/primitives/dialog`; source: `packages/primitives/src/dialog/index.ts`.
 - `Description` (export) from `@virtari-packages/primitives/dialog`; source: `packages/primitives/src/dialog/index.ts`.
@@ -979,6 +1000,7 @@ Use CSS entry points only if they appear in this map. Foundation CSS packages ex
 - `useControllableStateReducer` (export) from `@virtari-packages/primitives/use-controllable-state`; source: `packages/primitives/src/use-controllable-state/index.ts`.
 - `useEffectEvent` (export) from `@virtari-packages/primitives/use-effect-event`; source: `packages/primitives/src/use-effect-event/index.ts`.
 - `useEscapeKeydown` (export) from `@virtari-packages/primitives/use-escape-keydown`; source: `packages/primitives/src/use-escape-keydown/index.ts`.
+- `useFieldsetDisabled` (export) from `@virtari-packages/primitives/use-fieldset-disabled`; source: `packages/primitives/src/use-fieldset-disabled/index.ts`.
 - `useIsHydrated` (export) from `@virtari-packages/primitives/use-is-hydrated`; source: `packages/primitives/src/use-is-hydrated/index.ts`.
 - `useLayoutEffect` (export) from `@virtari-packages/primitives/use-layout-effect`; source: `packages/primitives/src/use-layout-effect/index.ts`.
 - `usePrevious` (export) from `@virtari-packages/primitives/use-previous`; source: `packages/primitives/src/use-previous/index.ts`.
@@ -1021,6 +1043,15 @@ Source: `packages/primitives/src/collection/ordered-dictionary.ts`
 
 ```tsx
 export type ValueFrom<E extends EntryOf<any>> = E[1];
+```
+
+Source: `packages/primitives/src/control-name/control-name.ts`
+
+```tsx
+export function controlName(
+  control: HTMLElement | null | undefined,
+  useText = false
+): { 'aria-label'?: string; 'aria-labelledby'?: string };
 ```
 
 Source: `packages/primitives/src/event-handlers/primitive.tsx`
@@ -1169,6 +1200,12 @@ Source: `packages/primitives/src/use-effect-event/use-effect-event.tsx`
 export function useEffectEvent<T extends AnyFunction>(callback?: T): T;
 ```
 
+Source: `packages/primitives/src/use-fieldset-disabled/use-fieldset-disabled.ts`
+
+```tsx
+export function useFieldsetDisabled(node: Element | null): boolean;
+```
+
 Source: `packages/primitives/src/use-is-hydrated/use-is-hydrated.tsx`
 
 ```tsx
@@ -1197,6 +1234,8 @@ export function useIsHydrated();
 - `packages/primitives/src/compose-refs/index.ts`
 - `packages/primitives/src/context/create-context.tsx`
 - `packages/primitives/src/context/index.ts`
+- `packages/primitives/src/control-name/control-name.ts`
+- `packages/primitives/src/control-name/index.ts`
 - `packages/primitives/src/dialog/dialog.tsx`
 - `packages/primitives/src/dialog/index.ts`
 - `packages/primitives/src/direction/direction.tsx`
@@ -1270,6 +1309,8 @@ export function useIsHydrated();
 - `packages/primitives/src/use-effect-event/use-effect-event.tsx`
 - `packages/primitives/src/use-escape-keydown/index.ts`
 - `packages/primitives/src/use-escape-keydown/use-escape-keydown.tsx`
+- `packages/primitives/src/use-fieldset-disabled/index.ts`
+- `packages/primitives/src/use-fieldset-disabled/use-fieldset-disabled.ts`
 - `packages/primitives/src/use-is-hydrated/index.ts`
 - `packages/primitives/src/use-is-hydrated/use-is-hydrated.tsx`
 - `packages/primitives/src/use-layout-effect/index.ts`

@@ -122,12 +122,12 @@
       "description": "Render supported country and region SVG flags through static named imports or lazy code-based selection.",
       "guidance": [
         "Use a named export such as FlagIr for a known flag, or Flag code=CountryCode for runtime selection. Consult countryCodes and hasFlag before accepting untrusted or free-form code values.",
-        "Codes are the literal generated manifest keys, including lowercase country codes and selected regions. Flag uses a cached lazy loader and Suspense; fallback customizes the loading placeholder.",
+        "Codes are the literal generated manifest keys, including lowercase country codes and selected regions. Flag loads one flag's artwork after mount and caches it; the server and the first client render show the placeholder, so it renders with renderToString and hydrates without a mismatch. fallback customizes the loading placeholder. A named flag such as FlagIr is in the server HTML.",
         "Sizes are 2xs/xs/sm/md/lg/xl/2xl or a numeric inline size. rounded=true uses the theme-aware small flag radius, false gives hard corners, and full gives the circular treatment.",
         "Supply title when the flag conveys information independently. Without title, generated flags are decorative. Do not use a flag as the only visible description of a language choice."
       ],
       "pitfalls": [
-        "An unsupported runtime code is not automatically converted into a fallback flag; fallback is the Suspense loading node, not an invalid-code recovery API.",
+        "An unsupported runtime code is not automatically converted into a fallback flag; fallback is the loading node, not an invalid-code recovery API.",
         "Do not equate every country flag with one language. Use react-language-picker or explicit localized text for language selection."
       ],
       "related": ["react-language-picker", "react-phone-input", "react-icons"]
@@ -140,6 +140,7 @@
         "Import Icon and a named Tabler component from this package, then pass the component through icon, for example Icon icon={IconSearch}. Use xs/sm/md/lg/xl sizes for shared sizing or a number for an explicit size.",
         "IconProvider supplies size, color and stroke defaults. An explicit Icon prop wins; nested providers replace the context value rather than merging each property with their parent.",
         "Use semantic color current/muted/subtle/primary/secondary/success/warning/danger/info. secondary intentionally uses the subtle icon role. Icons inherit currentColor by default.",
+        "The icons are Tabler Icons by Paweł Kuna (MIT). Credit them as such, never as icons drawn by Virtari, and keep THIRD_PARTY_NOTICES.md in a project that ships them.",
         "Icons without label are aria-hidden and not focusable. Supply label for a meaningful standalone image; for icon-only buttons, name the button and normally leave the icon decorative."
       ],
       "pitfalls": [

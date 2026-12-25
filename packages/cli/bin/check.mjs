@@ -3,6 +3,7 @@
 // directly as `node check.mjs`. Every rule is documented under the same ID in
 // docs/design-rules.md; scripts/tests/design-rules.test.mjs keeps both in step.
 
+import { spawnSync } from "node:child_process";
 import { existsSync, readFileSync, readdirSync, statSync } from "node:fs";
 import path from "node:path";
 import process from "node:process";
@@ -845,7 +846,9 @@ export function runCheck({ cwd = process.cwd(), paths = [], inventory: inventory
   const inventory = readInventory(inventoryRoots);
   if (!inventory.tokens.size) notices.push("No installed Virtari source was found (virtari.json target or node_modules/@virtari-packages), so unknown-token and unknown-utility checks could not run. Pass --inventory <directory>.");
 
-  const ignored = [...ignore.map((entry) => path.resolve(root, entry)), ...inventoryRoots.filter((directory) => isInside(directory, root))];
+  // The installed skills hold example code for other projects, wherever virtari.json puts them.
+  const skills = typeof config?.skills?.directory === "string" ? [path.resolve(root, config.skills.directory)] : [];
+  const ignored = [...ignore.map((entry) => path.resolve(root, entry)), ...inventoryRoots.filter((directory) => isInside(directory, root)), ...skills];
   const files = [];
   const visit = (absolute, explicit = false) => {
     const extension = path.extname(absolute);
@@ -947,13 +950,19 @@ function scanLoaded(loaded, inventory, { sourceOwned, allow }) {
 const HELP = `Virtari design-rule check
 
 Usage:
-  virtari check [path...] [--cwd <dir>] [--inventory <dir>]... [--ignore <path>]... [--no-allow] [--json] [--rules]
+  virtari check [path...] [--cwd <dir>] [--inventory <dir>]... [--ignore <path>]... [--no-allow] [--json] [--rules] [--platform web|react-native]
 
 Scans application CSS, JSX/TSX and markup for values and patterns that break
 the Virtari design rules (docs/design-rules.md). The installed Virtari source
 is the inventory of valid --vds-* tokens and vds-u-* utilities and is not
 itself scanned. Exits 1 when any finding remains.
 
+A React Native project has its own rules (VDN), which the web rules cannot
+judge. There the command runs the checker that "virtari add virtari-ai"
+installs, with the same options. The project is recognized by that checker,
+or by a react-native or expo dependency when no web stylesheet is installed.
+
+  --platform <name>  web or react-native, when the project is recognized wrongly.
   --inventory <dir>  Read tokens and utilities from this directory instead of
                      the virtari.json target or node_modules/@virtari-packages.
   --ignore <path>    Skip a file or directory. Repeatable.
@@ -965,24 +974,73 @@ Exception syntax, on the same line or the line above:
   /* virtari-allow VDS021: tooltip arrow is anchored to its own trigger */
 One comment, one rule ID, one finding, and a reason of at least three words.`;
 
+const NATIVE_CHECKER = "ai/virtari-native-check.mjs";
+
+/**
+ * "react-native" when the project is a Virtari Native one, otherwise "web". The
+ * installed native checker decides; without it, and without a web stylesheet or
+ * web packages, a react-native or expo dependency does.
+ */
+export function projectPlatform(cwd = process.cwd()) {
+  const root = path.resolve(cwd);
+  const target = path.resolve(root, readJsonIfPresent(path.join(root, "virtari.json"))?.target ?? "src/virtari");
+  if (existsSync(path.join(target, NATIVE_CHECKER))) return "react-native";
+  if (existsSync(path.join(target, "styles", "index.css")) || existsSync(path.join(root, "node_modules", "@virtari-packages", "tokens"))) return "web";
+  const manifest = readJsonIfPresent(path.join(root, "package.json")) ?? {};
+  const dependencies = { ...manifest.dependencies, ...manifest.devDependencies, ...manifest.peerDependencies };
+  return "react-native" in dependencies || "expo" in dependencies ? "react-native" : "web";
+}
+
 export function runCli(argv) {
   const options = { cwd: process.cwd(), paths: [], inventory: [], ignore: [], allow: true, json: false };
+  const forwarded = [];
+  let platform = null;
+  let help = false;
+  let rules = false;
   for (let index = 0; index < argv.length; index += 1) {
     const argument = argv[index];
-    if (argument === "--cwd" || argument === "--inventory" || argument === "--ignore") {
+    if (argument === "--cwd" || argument === "--inventory" || argument === "--ignore" || argument === "--platform") {
       const value = argv[index + 1];
       if (!value || value.startsWith("--")) throw Object.assign(new Error(`${argument} requires a value.`), { isUserError: true });
+      index += 1;
+      if (argument === "--platform") {
+        if (value !== "web" && value !== "react-native") throw Object.assign(new Error(`Unknown platform: ${value}. Use web or react-native.`), { isUserError: true });
+        platform = value;
+        continue;
+      }
       if (argument === "--cwd") options.cwd = value;
       else options[argument.slice(2)].push(value);
-      index += 1;
-    } else if (argument === "--no-allow") options.allow = false;
+      forwarded.push(argument, value);
+      continue;
+    }
+    if (argument === "--no-allow") options.allow = false;
     else if (argument === "--json") options.json = true;
-    else if (argument === "--help" || argument === "-h") return console.log(HELP);
-    else if (argument === "--rules") {
-      for (const [id, rule] of Object.entries(RULES)) console.log(`${id}  ${rule.name}\n        ${rule.fix}`);
-      return;
-    } else if (argument.startsWith("--")) throw Object.assign(new Error(`Unknown option: ${argument}`), { isUserError: true });
+    else if (argument === "--help" || argument === "-h") help = true;
+    else if (argument === "--rules") rules = true;
+    else if (argument.startsWith("--")) throw Object.assign(new Error(`Unknown option: ${argument}`), { isUserError: true });
     else options.paths.push(argument);
+    forwarded.push(argument);
+  }
+  if (help) return console.log(HELP);
+  if ((platform ?? projectPlatform(options.cwd)) === "react-native") {
+    // The web rules read CSS values and elements, so on React Native code they
+    // would report what is correct there and miss what is wrong.
+    const root = path.resolve(options.cwd);
+    const checker = path.resolve(root, readJsonIfPresent(path.join(root, "virtari.json"))?.target ?? "src/virtari", NATIVE_CHECKER);
+    if (existsSync(checker)) {
+      const outcome = spawnSync(process.execPath, [checker, ...forwarded], { stdio: "inherit" });
+      process.exitCode = outcome.status ?? 1;
+      return;
+    }
+    if (!rules) {
+      console.error(`This is a React Native project, and the web rules of virtari check do not apply to it, so nothing was checked.\nInstall the Virtari Native rule checker with "npx virtari add virtari-ai" (from the Virtari Native registry), then run virtari check again.\nPass --platform web if this project is a web project.`);
+      process.exitCode = 1;
+      return;
+    }
+  }
+  if (rules) {
+    for (const [id, rule] of Object.entries(RULES)) console.log(`${id}  ${rule.name}\n        ${rule.fix}`);
+    return;
   }
   const result = runCheck(options);
   if (options.json) console.log(JSON.stringify(result, null, 2));

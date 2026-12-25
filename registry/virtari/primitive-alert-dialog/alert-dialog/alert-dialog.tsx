@@ -8,6 +8,10 @@ import { createSlottable } from '../slot';
 
 import type { Scope } from '../context';
 
+// Bundlers replace `process.env.NODE_ENV` with a string. This local type keeps
+// the source compiling in applications that do not load Node types.
+declare const process: { env: { NODE_ENV?: string } };
+
 /* -------------------------------------------------------------------------------------------------
  * AlertDialog
  * -----------------------------------------------------------------------------------------------*/

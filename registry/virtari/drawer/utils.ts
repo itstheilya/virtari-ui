@@ -363,10 +363,10 @@ export function getReleaseTiming(
   from: number,
   to: number,
   velocity: number,
-  { closing, fullSize }: { closing: boolean; fullSize: number },
+  { closing, fullSize, within }: { closing: boolean; fullSize: number; within?: Element | null },
 ): { ms: number; ease: string } | null {
   const distance = to - from;
-  if (Math.abs(distance) < 1 || prefersReducedMotion()) return null;
+  if (Math.abs(distance) < 1 || prefersReducedMotion(within)) return null;
   if (!CSS.supports("transition-timing-function", "linear(0, 1)")) return null;
 
   const spring = { x: 0, v: clamp((velocity * 1000) / distance, -4, 40) };
@@ -388,7 +388,19 @@ export function getReleaseTiming(
   };
 }
 
-export function getBackgroundTransformOrigin(direction: Direction, rtl = false): string {
+/**
+ * With `wrapper` (its untransformed rect), the origin is the same edge of the
+ * viewport instead of the wrapper's own box: a long page that is scrolled must
+ * shrink around what is on screen, not around its top far above.
+ */
+export function getBackgroundTransformOrigin(direction: Direction, rtl = false, wrapper?: DOMRect): string {
+  if (wrapper) {
+    const { clientWidth, clientHeight } = document.documentElement;
+    const atInlineEnd = (direction === "left") !== rtl;
+    const x = direction === "left" || direction === "right" ? (atInlineEnd ? clientWidth : 0) : clientWidth / 2;
+    const y = direction === "bottom" ? 0 : direction === "top" ? clientHeight : clientHeight / 2;
+    return `${x - wrapper.left}px ${y - wrapper.top}px`;
+  }
   switch (direction) {
     case "bottom":
       return "center top";

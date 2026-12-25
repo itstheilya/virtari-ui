@@ -87,7 +87,7 @@ One row per package. Read the package skill for exact exports and props.
 | `virtari-surface-bordered` | no component | The bordered surface mode as its own install, for data-heavy screens such as tables, settings and admin tools. Surfaces separate by a line. |
 | `virtari-surface-elevated` | no component | The elevated surface mode as its own install, for card-based and marketing layouts. Surfaces separate by a shadow. |
 | `virtari-surface-glass` | no component | The glass surface mode as its own install, for interfaces over media or a colorful backdrop. Surfaces separate by a blurred backdrop. |
-| `virtari-surface-liquid-glass` | no component | The liquid glass surface mode as its own install, for interfaces that should look like one lit sheet of glass. Surfaces separate by liquid glass, on surfaces and controls. |
+| `virtari-surface-liquid-glass` | `GlassPart`, `GlassMaterial`, `GlassOptics`, `GlassLook`, `GlassSurface` | The liquid glass surface mode as its own install, for interfaces that should look like one lit sheet of glass. Surfaces separate by liquid glass, on surfaces and controls. |
 
 ## foundations
 
@@ -140,7 +140,7 @@ One row per package. Read the package skill for exact exports and props.
 | Skill | Main exports | Use for |
 | --- | --- | --- |
 | `virtari-charts-core` | `ChartRow`, `SankeyNodeInput`, `SankeyLinkInput`, `Corners`, `WaterfallStep`, `HeatCell`, `CalendarDay` | Chart types, number formats, springs, mark sizes and path geometry shared by the web and React Native charts, without DOM or React. |
-| `virtari-cli` | no component | Source-first CLI that installs editable Virtari React and CSS files with transitive dependencies, conflict protection, diffing, and health checks. |
+| `virtari-cli` | no component | Source-first CLI that installs editable Virtari source for React and React Native with transitive dependencies, protection of edited files, line diffs, the design-rule check and health checks. |
 | `virtari-shaders-core` | `Lab`, `ShaderParam`, `ShaderDefinition`, `ShaderPalette`, `ShaderStrength`, `ShaderPaletteName` | Shader sources, palettes, strengths and cost limits shared by the web and React Native shader packs, without DOM or React. |
 
 ## utilities
@@ -148,4 +148,4 @@ One row per package. Read the package skill for exact exports and props.
 | Skill | Main exports | Use for |
 | --- | --- | --- |
 | `virtari-utilities` | no component | Finite generated vds-u-* CSS classes for layout, spacing, sizing, positioning, overflow and z-index. |
-| `virtari-utils` | `KeyboardPlatform`, `Direction`, `ParsedCombo`, `Travel`, `TravelBox`, `TravelFrame` | JavaScript and React helpers for class joining, refs, native reset, direction and platform-aware shortcuts. |
+| `virtari-utils` | `KeyboardPlatform`, `Direction`, `ParsedCombo`, `LiquidMotion`, `LiquidSwap`, `Travel`, `TravelBox`, `TravelFrame` | JavaScript and React helpers for class joining, refs, native reset, direction and platform-aware shortcuts. |

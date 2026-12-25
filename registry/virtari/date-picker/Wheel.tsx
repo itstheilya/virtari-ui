@@ -6,6 +6,7 @@ import {
   useState,
   type PointerEvent as ReactPointerEvent,
 } from "react";
+import { prefersReducedMotion } from "../../lib/utils/spring";
 
 export interface ScrollWheelProps {
   label: string;
@@ -58,7 +59,7 @@ export function ScrollWheel({
       const item = itemRefs.current.get(nextValue);
       if (!wheel || !item) return;
       const targetTop = item.offsetTop - (wheel.clientHeight - item.offsetHeight) / 2;
-      wheel.scrollTo({ top: targetTop, behavior });
+      wheel.scrollTo({ top: targetTop, behavior: prefersReducedMotion(wheel) ? "auto" : behavior });
     },
     [],
   );

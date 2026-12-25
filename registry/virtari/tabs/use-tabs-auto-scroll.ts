@@ -1,4 +1,5 @@
 import { useEffect, type RefObject } from "react";
+import { prefersReducedMotion } from "../../lib/utils/spring";
 
 /** Keeps the active trigger fully visible inside the scrollable list.
  *  On overflow, centers the active trigger via `scrollTo`. Uses instant
@@ -23,9 +24,7 @@ export function useTabsAutoScroll(
       if (!active) return;
 
       const vertical = el.getAttribute("data-orientation") === "vertical";
-      const reduceMotion = window.matchMedia(
-        "(prefers-reduced-motion: reduce)",
-      ).matches;
+      const reduceMotion = prefersReducedMotion(el);
       const behavior: ScrollBehavior =
         isFirst || reduceMotion ? "auto" : "smooth";
 

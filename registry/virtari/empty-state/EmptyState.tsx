@@ -1,5 +1,5 @@
 import { cn } from "../../lib/utils/cn";
-import type { Ref, HTMLAttributes, ReactNode } from "react";
+import type { Ref, HTMLAttributes } from "react";
 
 export type EmptyStateSize = "sm" | "md" | "lg";
 export type EmptyStateOrientation = "vertical" | "horizontal";

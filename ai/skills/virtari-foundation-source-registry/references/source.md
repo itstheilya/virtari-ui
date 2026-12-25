@@ -77,6 +77,23 @@ Read [source-registry.md](../../virtari-design-system/references/source-registry
       ]
     },
     {
+      "name": "virtari-notices",
+      "type": "registry:file",
+      "title": "Third-party notices",
+      "description": "The licenses of the icons, flags, motion and data that Virtari source includes or adapts.",
+      "author": "Virtari",
+      "files": [
+        {
+          "path": "registry/virtari/virtari-notices/THIRD_PARTY_NOTICES.md",
+          "type": "registry:file",
+          "target": "~/src/virtari/THIRD_PARTY_NOTICES.md"
+        }
+      ],
+      "registryDependencies": [
+        "itstheilya/virtari-ui/virtari-license#cli-v0.1.9"
+      ]
+    },
+    {
       "name": "virtari-base",
       "type": "registry:base",
       "title": "Virtari Base",
@@ -440,6 +457,28 @@ Read [source-registry.md](../../virtari-design-system/references/source-registry
       ]
     },
     {
+      "name": "primitive-control-name",
+      "type": "registry:lib",
+      "title": "Control Name Primitive",
+      "description": "Headless Control Name behavior used by Virtari components.",
+      "author": "Virtari",
+      "files": [
+        {
+          "path": "registry/virtari/primitive-control-name/control-name/control-name.ts",
+          "type": "registry:file",
+          "target": "~/src/virtari/lib/primitives/control-name/control-name.ts"
+        },
+        {
+          "path": "registry/virtari/primitive-control-name/control-name/index.ts",
+          "type": "registry:file",
+          "target": "~/src/virtari/lib/primitives/control-name/index.ts"
+        }
+      ],
+      "registryDependencies": [
+        "itstheilya/virtari-ui/virtari-license#cli-v0.1.9"
+      ]
+    },
+    {
       "name": "primitive-dialog",
       "type": "registry:lib",
       "title": "Dialog Primitive",
@@ -749,6 +788,7 @@ Read [source-registry.md](../../virtari-design-system/references/source-registry
       "registryDependencies": [
         "itstheilya/virtari-ui/primitive-compose-refs#cli-v0.1.9",
         "itstheilya/virtari-ui/primitive-context#cli-v0.1.9",
+        "itstheilya/virtari-ui/primitive-control-name#cli-v0.1.9",
         "itstheilya/virtari-ui/primitive-dismissable-layer#cli-v0.1.9",
         "itstheilya/virtari-ui/primitive-event-handlers#cli-v0.1.9",
         "itstheilya/virtari-ui/primitive-focus-guards#cli-v0.1.9",
@@ -927,6 +967,7 @@ Read [source-registry.md](../../virtari-design-system/references/source-registry
         "itstheilya/virtari-ui/primitive-primitive#cli-v0.1.9",
         "itstheilya/virtari-ui/primitive-roving-focus#cli-v0.1.9",
         "itstheilya/virtari-ui/primitive-use-controllable-state#cli-v0.1.9",
+        "itstheilya/virtari-ui/primitive-use-fieldset-disabled#cli-v0.1.9",
         "itstheilya/virtari-ui/primitive-use-previous#cli-v0.1.9",
         "itstheilya/virtari-ui/primitive-use-size#cli-v0.1.9",
         "itstheilya/virtari-ui/virtari-license#cli-v0.1.9"
@@ -1049,6 +1090,7 @@ Read [source-registry.md](../../virtari-design-system/references/source-registry
         "itstheilya/virtari-ui/primitive-collection#cli-v0.1.9",
         "itstheilya/virtari-ui/primitive-compose-refs#cli-v0.1.9",
         "itstheilya/virtari-ui/primitive-context#cli-v0.1.9",
+        "itstheilya/virtari-ui/primitive-control-name#cli-v0.1.9",
         "itstheilya/virtari-ui/primitive-direction#cli-v0.1.9",
         "itstheilya/virtari-ui/primitive-dismissable-layer#cli-v0.1.9",
         "itstheilya/virtari-ui/primitive-event-handlers#cli-v0.1.9",
@@ -1122,6 +1164,7 @@ Read [source-registry.md](../../virtari-design-system/references/source-registry
         "itstheilya/virtari-ui/primitive-number#cli-v0.1.9",
         "itstheilya/virtari-ui/primitive-primitive#cli-v0.1.9",
         "itstheilya/virtari-ui/primitive-use-controllable-state#cli-v0.1.9",
+        "itstheilya/virtari-ui/primitive-use-fieldset-disabled#cli-v0.1.9",
         "itstheilya/virtari-ui/primitive-use-previous#cli-v0.1.9",
         "itstheilya/virtari-ui/primitive-use-size#cli-v0.1.9",
         "itstheilya/virtari-ui/virtari-license#cli-v0.1.9"
@@ -1413,6 +1456,28 @@ Read [source-registry.md](../../virtari-design-system/references/source-registry
       ]
     },
     {
+      "name": "primitive-use-fieldset-disabled",
+      "type": "registry:lib",
+      "title": "Use Fieldset Disabled Primitive",
+      "description": "Headless Use Fieldset Disabled behavior used by Virtari components.",
+      "author": "Virtari",
+      "files": [
+        {
+          "path": "registry/virtari/primitive-use-fieldset-disabled/use-fieldset-disabled/index.ts",
+          "type": "registry:file",
+          "target": "~/src/virtari/lib/primitives/use-fieldset-disabled/index.ts"
+        },
+        {
+          "path": "registry/virtari/primitive-use-fieldset-disabled/use-fieldset-disabled/use-fieldset-disabled.ts",
+          "type": "registry:file",
+          "target": "~/src/virtari/lib/primitives/use-fieldset-disabled/use-fieldset-disabled.ts"
+        }
+      ],
+      "registryDependencies": [
+        "itstheilya/virtari-ui/virtari-license#cli-v0.1.9"
+      ]
+    },
+    {
       "name": "primitive-use-is-hydrated",
       "type": "registry:lib",
       "title": "Use Is Hydrated Primitive",
@@ -1563,6 +1628,7 @@ Read [source-registry.md](../../virtari-design-system/references/source-registry
         "itstheilya/virtari-ui/primitive-collection#cli-v0.1.9",
         "itstheilya/virtari-ui/primitive-compose-refs#cli-v0.1.9",
         "itstheilya/virtari-ui/primitive-context#cli-v0.1.9",
+        "itstheilya/virtari-ui/primitive-control-name#cli-v0.1.9",
         "itstheilya/virtari-ui/primitive-dialog#cli-v0.1.9",
         "itstheilya/virtari-ui/primitive-direction#cli-v0.1.9",
         "itstheilya/virtari-ui/primitive-dismissable-layer#cli-v0.1.9",
@@ -1597,6 +1663,7 @@ Read [source-registry.md](../../virtari-design-system/references/source-registry
         "itstheilya/virtari-ui/primitive-use-controllable-state#cli-v0.1.9",
         "itstheilya/virtari-ui/primitive-use-effect-event#cli-v0.1.9",
         "itstheilya/virtari-ui/primitive-use-escape-keydown#cli-v0.1.9",
+        "itstheilya/virtari-ui/primitive-use-fieldset-disabled#cli-v0.1.9",
         "itstheilya/virtari-ui/primitive-use-is-hydrated#cli-v0.1.9",
         "itstheilya/virtari-ui/primitive-use-layout-effect#cli-v0.1.9",
         "itstheilya/virtari-ui/primitive-use-previous#cli-v0.1.9",
@@ -1619,7 +1686,8 @@ Read [source-registry.md](../../virtari-design-system/references/source-registry
         "itstheilya/virtari-ui/util-spring#cli-v0.1.9",
         "itstheilya/virtari-ui/util-use-composed-refs#cli-v0.1.9",
         "itstheilya/virtari-ui/virtari-base#cli-v0.1.9",
-        "itstheilya/virtari-ui/virtari-license#cli-v0.1.9"
+        "itstheilya/virtari-ui/virtari-license#cli-v0.1.9",
+        "itstheilya/virtari-ui/virtari-notices#cli-v0.1.9"
       ],
       "dependencies": [
         "@tabler/icons-react@^3.0.0"
@@ -1809,6 +1877,7 @@ Read [source-registry.md](../../virtari-design-system/references/source-registry
         "itstheilya/virtari-ui/primitive-slot#cli-v0.1.9",
         "itstheilya/virtari-ui/util-cn#cli-v0.1.9",
         "itstheilya/virtari-ui/util-drag-selection#cli-v0.1.9",
+        "itstheilya/virtari-ui/util-motion#cli-v0.1.9",
         "itstheilya/virtari-ui/util-travel#cli-v0.1.9",
         "itstheilya/virtari-ui/virtari-base#cli-v0.1.9",
         "itstheilya/virtari-ui/virtari-license#cli-v0.1.9"
@@ -1917,6 +1986,8 @@ Read [source-registry.md](../../virtari-design-system/references/source-registry
         "itstheilya/virtari-ui/primitive-slot#cli-v0.1.9",
         "itstheilya/virtari-ui/util-cn#cli-v0.1.9",
         "itstheilya/virtari-ui/util-control-text#cli-v0.1.9",
+        "itstheilya/virtari-ui/util-liquid-motion#cli-v0.1.9",
+        "itstheilya/virtari-ui/util-liquid-swap#cli-v0.1.9",
         "itstheilya/virtari-ui/util-use-composed-refs#cli-v0.1.9",
         "itstheilya/virtari-ui/util-use-liquid-press#cli-v0.1.9",
         "itstheilya/virtari-ui/virtari-base#cli-v0.1.9",
@@ -2051,6 +2122,7 @@ Read [source-registry.md](../../virtari-design-system/references/source-registry
         "itstheilya/virtari-ui/button#cli-v0.1.9",
         "itstheilya/virtari-ui/icons#cli-v0.1.9",
         "itstheilya/virtari-ui/util-cn#cli-v0.1.9",
+        "itstheilya/virtari-ui/util-motion#cli-v0.1.9",
         "itstheilya/virtari-ui/util-spring#cli-v0.1.9",
         "itstheilya/virtari-ui/util-use-direction#cli-v0.1.9",
         "itstheilya/virtari-ui/virtari-base#cli-v0.1.9",
@@ -2284,7 +2356,8 @@ Read [source-registry.md](../../virtari-design-system/references/source-registry
         "itstheilya/virtari-ui/primitive-checkbox#cli-v0.1.9",
         "itstheilya/virtari-ui/util-cn#cli-v0.1.9",
         "itstheilya/virtari-ui/virtari-base#cli-v0.1.9",
-        "itstheilya/virtari-ui/virtari-license#cli-v0.1.9"
+        "itstheilya/virtari-ui/virtari-license#cli-v0.1.9",
+        "itstheilya/virtari-ui/virtari-notices#cli-v0.1.9"
       ],
       "dependencies": [
         "@tabler/icons-react@^3.0.0"
@@ -2541,6 +2614,7 @@ Read [source-registry.md](../../virtari-design-system/references/source-registry
         "itstheilya/virtari-ui/select#cli-v0.1.9",
         "itstheilya/virtari-ui/textarea#cli-v0.1.9",
         "itstheilya/virtari-ui/util-cn#cli-v0.1.9",
+        "itstheilya/virtari-ui/util-use-composed-refs#cli-v0.1.9",
         "itstheilya/virtari-ui/virtari-base#cli-v0.1.9",
         "itstheilya/virtari-ui/virtari-license#cli-v0.1.9"
       ],
@@ -2579,6 +2653,11 @@ Read [source-registry.md](../../virtari-design-system/references/source-registry
           "path": "registry/virtari/color-picker/useControllableState.ts",
           "type": "registry:file",
           "target": "~/src/virtari/components/color-picker/useControllableState.ts"
+        },
+        {
+          "path": "registry/virtari/color-picker/useFieldsetDisabled.ts",
+          "type": "registry:file",
+          "target": "~/src/virtari/components/color-picker/useFieldsetDisabled.ts"
         }
       ],
       "docs": "Import from \"./src/virtari/components/color-picker\". Source and styles are installed into your project and can be edited."
@@ -2648,6 +2727,7 @@ Read [source-registry.md](../../virtari-design-system/references/source-registry
       "registryDependencies": [
         "itstheilya/virtari-ui/icons#cli-v0.1.9",
         "itstheilya/virtari-ui/util-cn#cli-v0.1.9",
+        "itstheilya/virtari-ui/util-liquid-swap#cli-v0.1.9",
         "itstheilya/virtari-ui/util-use-composed-refs#cli-v0.1.9",
         "itstheilya/virtari-ui/util-use-liquid-press#cli-v0.1.9",
         "itstheilya/virtari-ui/virtari-base#cli-v0.1.9",
@@ -2701,7 +2781,8 @@ Read [source-registry.md](../../virtari-design-system/references/source-registry
         "itstheilya/virtari-ui/util-cn#cli-v0.1.9",
         "itstheilya/virtari-ui/util-use-composed-refs#cli-v0.1.9",
         "itstheilya/virtari-ui/virtari-base#cli-v0.1.9",
-        "itstheilya/virtari-ui/virtari-license#cli-v0.1.9"
+        "itstheilya/virtari-ui/virtari-license#cli-v0.1.9",
+        "itstheilya/virtari-ui/virtari-notices#cli-v0.1.9"
       ],
       "dependencies": [
         "@dnd-kit/core@^6.1.0",
@@ -3023,11 +3104,6 @@ Read [source-registry.md](../../virtari-design-system/references/source-registry
           "target": "~/src/virtari/components/data-table/utils/sticky.ts"
         },
         {
-          "path": "registry/virtari/data-table/utils/use-opener-focus.ts",
-          "type": "registry:file",
-          "target": "~/src/virtari/components/data-table/utils/use-opener-focus.ts"
-        },
-        {
           "path": "registry/virtari/data-table/utils/use-scroll-drag.ts",
           "type": "registry:file",
           "target": "~/src/virtari/components/data-table/utils/use-scroll-drag.ts"
@@ -3087,7 +3163,8 @@ Read [source-registry.md](../../virtari-design-system/references/source-registry
         "itstheilya/virtari-ui/util-spring#cli-v0.1.9",
         "itstheilya/virtari-ui/util-use-composed-refs#cli-v0.1.9",
         "itstheilya/virtari-ui/virtari-base#cli-v0.1.9",
-        "itstheilya/virtari-ui/virtari-license#cli-v0.1.9"
+        "itstheilya/virtari-ui/virtari-license#cli-v0.1.9",
+        "itstheilya/virtari-ui/virtari-notices#cli-v0.1.9"
       ],
       "dependencies": [
         "@internationalized/date@^3.5.6",
@@ -3228,7 +3305,8 @@ Read [source-registry.md](../../virtari-design-system/references/source-registry
         "itstheilya/virtari-ui/primitive-dialog#cli-v0.1.9",
         "itstheilya/virtari-ui/util-cn#cli-v0.1.9",
         "itstheilya/virtari-ui/virtari-base#cli-v0.1.9",
-        "itstheilya/virtari-ui/virtari-license#cli-v0.1.9"
+        "itstheilya/virtari-ui/virtari-license#cli-v0.1.9",
+        "itstheilya/virtari-ui/virtari-notices#cli-v0.1.9"
       ],
       "dependencies": [
         "@tabler/icons-react@^3.0.0"
@@ -3324,7 +3402,8 @@ Read [source-registry.md](../../virtari-design-system/references/source-registry
         "itstheilya/virtari-ui/util-use-direction#cli-v0.1.9",
         "itstheilya/virtari-ui/util-use-traveling-highlight#cli-v0.1.9",
         "itstheilya/virtari-ui/virtari-base#cli-v0.1.9",
-        "itstheilya/virtari-ui/virtari-license#cli-v0.1.9"
+        "itstheilya/virtari-ui/virtari-license#cli-v0.1.9",
+        "itstheilya/virtari-ui/virtari-notices#cli-v0.1.9"
       ],
       "files": [
         {
@@ -3700,7 +3779,8 @@ Read [source-registry.md](../../virtari-design-system/references/source-registry
       "registryDependencies": [
         "itstheilya/virtari-ui/util-cn#cli-v0.1.9",
         "itstheilya/virtari-ui/virtari-base#cli-v0.1.9",
-        "itstheilya/virtari-ui/virtari-license#cli-v0.1.9"
+        "itstheilya/virtari-ui/virtari-license#cli-v0.1.9",
+        "itstheilya/virtari-ui/virtari-notices#cli-v0.1.9"
       ],
       "files": [
         {
@@ -5303,7 +5383,8 @@ Read [source-registry.md](../../virtari-design-system/references/source-registry
       "registryDependencies": [
         "itstheilya/virtari-ui/util-cn#cli-v0.1.9",
         "itstheilya/virtari-ui/virtari-base#cli-v0.1.9",
-        "itstheilya/virtari-ui/virtari-license#cli-v0.1.9"
+        "itstheilya/virtari-ui/virtari-license#cli-v0.1.9",
+        "itstheilya/virtari-ui/virtari-notices#cli-v0.1.9"
       ],
       "dependencies": [
         "@tabler/icons-react@^3.0.0"
@@ -5767,7 +5848,8 @@ Read [source-registry.md](../../virtari-design-system/references/source-registry
         "itstheilya/virtari-ui/util-use-composed-refs#cli-v0.1.9",
         "itstheilya/virtari-ui/util-use-form-reset#cli-v0.1.9",
         "itstheilya/virtari-ui/virtari-base#cli-v0.1.9",
-        "itstheilya/virtari-ui/virtari-license#cli-v0.1.9"
+        "itstheilya/virtari-ui/virtari-license#cli-v0.1.9",
+        "itstheilya/virtari-ui/virtari-notices#cli-v0.1.9"
       ],
       "files": [
         {
@@ -5915,7 +5997,8 @@ Read [source-registry.md](../../virtari-design-system/references/source-registry
         "itstheilya/virtari-ui/util-use-composed-refs#cli-v0.1.9",
         "itstheilya/virtari-ui/util-use-form-reset#cli-v0.1.9",
         "itstheilya/virtari-ui/virtari-base#cli-v0.1.9",
-        "itstheilya/virtari-ui/virtari-license#cli-v0.1.9"
+        "itstheilya/virtari-ui/virtari-license#cli-v0.1.9",
+        "itstheilya/virtari-ui/virtari-notices#cli-v0.1.9"
       ],
       "dependencies": [
         "libphonenumber-js@^1.11.0"
@@ -6063,7 +6146,8 @@ Read [source-registry.md](../../virtari-design-system/references/source-registry
         "itstheilya/virtari-ui/util-use-composed-refs#cli-v0.1.9",
         "itstheilya/virtari-ui/util-use-direction#cli-v0.1.9",
         "itstheilya/virtari-ui/virtari-base#cli-v0.1.9",
-        "itstheilya/virtari-ui/virtari-license#cli-v0.1.9"
+        "itstheilya/virtari-ui/virtari-license#cli-v0.1.9",
+        "itstheilya/virtari-ui/virtari-notices#cli-v0.1.9"
       ],
       "dependencies": [
         "@tabler/icons-react@^3.0.0"
@@ -6156,6 +6240,7 @@ Read [source-registry.md](../../virtari-design-system/references/source-registry
       "registryDependencies": [
         "itstheilya/virtari-ui/primitive-scroll-area#cli-v0.1.9",
         "itstheilya/virtari-ui/util-cn#cli-v0.1.9",
+        "itstheilya/virtari-ui/util-motion#cli-v0.1.9",
         "itstheilya/virtari-ui/util-spring#cli-v0.1.9",
         "itstheilya/virtari-ui/util-use-composed-refs#cli-v0.1.9",
         "itstheilya/virtari-ui/util-use-direction#cli-v0.1.9",
@@ -6269,6 +6354,7 @@ Read [source-registry.md](../../virtari-design-system/references/source-registry
         "itstheilya/virtari-ui/chip#cli-v0.1.9",
         "itstheilya/virtari-ui/fieldset#cli-v0.1.9",
         "itstheilya/virtari-ui/icons#cli-v0.1.9",
+        "itstheilya/virtari-ui/primitive-control-name#cli-v0.1.9",
         "itstheilya/virtari-ui/primitive-direction#cli-v0.1.9",
         "itstheilya/virtari-ui/primitive-popover#cli-v0.1.9",
         "itstheilya/virtari-ui/primitive-select#cli-v0.1.9",
@@ -6278,7 +6364,8 @@ Read [source-registry.md](../../virtari-design-system/references/source-registry
         "itstheilya/virtari-ui/util-use-form-reset#cli-v0.1.9",
         "itstheilya/virtari-ui/util-use-traveling-highlight#cli-v0.1.9",
         "itstheilya/virtari-ui/virtari-base#cli-v0.1.9",
-        "itstheilya/virtari-ui/virtari-license#cli-v0.1.9"
+        "itstheilya/virtari-ui/virtari-license#cli-v0.1.9",
+        "itstheilya/virtari-ui/virtari-notices#cli-v0.1.9"
       ],
       "dependencies": [
         "@tabler/icons-react@^3.0.0",
@@ -6704,6 +6791,7 @@ Read [source-registry.md](../../virtari-design-system/references/source-registry
         "itstheilya/virtari-ui/util-cn#cli-v0.1.9",
         "itstheilya/virtari-ui/util-control-text#cli-v0.1.9",
         "itstheilya/virtari-ui/util-drag-selection#cli-v0.1.9",
+        "itstheilya/virtari-ui/util-spring#cli-v0.1.9",
         "itstheilya/virtari-ui/util-travel#cli-v0.1.9",
         "itstheilya/virtari-ui/util-use-direction#cli-v0.1.9",
         "itstheilya/virtari-ui/virtari-base#cli-v0.1.9",
@@ -7011,7 +7099,8 @@ Read [source-registry.md](../../virtari-design-system/references/source-registry
         "itstheilya/virtari-ui/util-cn#cli-v0.1.9",
         "itstheilya/virtari-ui/util-spring#cli-v0.1.9",
         "itstheilya/virtari-ui/virtari-base#cli-v0.1.9",
-        "itstheilya/virtari-ui/virtari-license#cli-v0.1.9"
+        "itstheilya/virtari-ui/virtari-license#cli-v0.1.9",
+        "itstheilya/virtari-ui/virtari-notices#cli-v0.1.9"
       ],
       "dependencies": [
         "@tabler/icons-react@^3.0.0"
@@ -7590,18 +7679,59 @@ Read [source-registry.md](../../virtari-design-system/references/source-registry
       "registryDependencies": [
         "itstheilya/virtari-ui/virtari-base#cli-v0.1.9",
         "itstheilya/virtari-ui/virtari-license#cli-v0.1.9",
+        "itstheilya/virtari-ui/virtari-notices#cli-v0.1.9",
         "itstheilya/virtari-ui/virtari-tokens#cli-v0.1.9"
       ],
       "files": [
+        {
+          "path": "registry/virtari/surface-liquid-glass/adapt.ts",
+          "type": "registry:file",
+          "target": "~/src/virtari/surfaces/liquid-glass/adapt.ts"
+        },
         {
           "path": "registry/virtari/surface-liquid-glass/effect.ts",
           "type": "registry:file",
           "target": "~/src/virtari/surfaces/liquid-glass/effect.ts"
         },
         {
+          "path": "registry/virtari/surface-liquid-glass/engine.ts",
+          "type": "registry:file",
+          "target": "~/src/virtari/surfaces/liquid-glass/engine.ts"
+        },
+        {
+          "path": "registry/virtari/surface-liquid-glass/face.ts",
+          "type": "registry:file",
+          "target": "~/src/virtari/surfaces/liquid-glass/face.ts"
+        },
+        {
+          "path": "registry/virtari/surface-liquid-glass/follow-lens.ts",
+          "type": "registry:file",
+          "target": "~/src/virtari/surfaces/liquid-glass/follow-lens.ts"
+        },
+        {
           "path": "registry/virtari/surface-liquid-glass/index.css",
           "type": "registry:file",
           "target": "~/src/virtari/surfaces/liquid-glass/index.css"
+        },
+        {
+          "path": "registry/virtari/surface-liquid-glass/layer.ts",
+          "type": "registry:file",
+          "target": "~/src/virtari/surfaces/liquid-glass/layer.ts"
+        },
+        {
+          "path": "registry/virtari/surface-liquid-glass/page-picture.ts",
+          "type": "registry:file",
+          "target": "~/src/virtari/surfaces/liquid-glass/page-picture.ts"
+        },
+        {
+          "path": "registry/virtari/surface-liquid-glass/parts.ts",
+          "type": "registry:file",
+          "target": "~/src/virtari/surfaces/liquid-glass/parts.ts"
+        },
+        {
+          "path": "registry/virtari/surface-liquid-glass/react.ts",
+          "type": "registry:file",
+          "target": "~/src/virtari/surfaces/liquid-glass/react.ts"
         }
       ],
       "docs": "The Virtari CLI adds \"../surfaces/liquid-glass/index.css\" to src/virtari/styles/index.css. With another CLI, add that import after the tokens. Then set data-surface-style=\"liquid-glass\" on the document root."
@@ -7835,7 +7965,8 @@ Read [source-registry.md](../../virtari-design-system/references/source-registry
         }
       ],
       "registryDependencies": [
-        "itstheilya/virtari-ui/virtari-license#cli-v0.1.9"
+        "itstheilya/virtari-ui/virtari-license#cli-v0.1.9",
+        "itstheilya/virtari-ui/virtari-notices#cli-v0.1.9"
       ]
     },
     {
@@ -7920,7 +8051,10 @@ Read [source-registry.md](../../virtari-design-system/references/source-registry
         "itstheilya/virtari-ui/util-control-text#cli-v0.1.9",
         "itstheilya/virtari-ui/util-drag-selection#cli-v0.1.9",
         "itstheilya/virtari-ui/util-keyboard#cli-v0.1.9",
+        "itstheilya/virtari-ui/util-liquid-motion#cli-v0.1.9",
+        "itstheilya/virtari-ui/util-liquid-swap#cli-v0.1.9",
         "itstheilya/virtari-ui/util-list-motion#cli-v0.1.9",
+        "itstheilya/virtari-ui/util-motion#cli-v0.1.9",
         "itstheilya/virtari-ui/util-spring#cli-v0.1.9",
         "itstheilya/virtari-ui/util-travel#cli-v0.1.9",
         "itstheilya/virtari-ui/util-use-composed-refs#cli-v0.1.9",
@@ -7977,6 +8111,44 @@ Read [source-registry.md](../../virtari-design-system/references/source-registry
       ]
     },
     {
+      "name": "util-liquid-motion",
+      "type": "registry:lib",
+      "title": "liquidMotion helper",
+      "description": "The liquidMotion helper shared by Virtari components.",
+      "author": "Virtari",
+      "registryDependencies": [
+        "itstheilya/virtari-ui/util-spring#cli-v0.1.9",
+        "itstheilya/virtari-ui/virtari-license#cli-v0.1.9",
+        "itstheilya/virtari-ui/virtari-notices#cli-v0.1.9"
+      ],
+      "files": [
+        {
+          "path": "registry/virtari/util-liquid-motion/liquidMotion.ts",
+          "type": "registry:file",
+          "target": "~/src/virtari/lib/utils/liquidMotion.ts"
+        }
+      ]
+    },
+    {
+      "name": "util-liquid-swap",
+      "type": "registry:lib",
+      "title": "liquidSwap helper",
+      "description": "The liquidSwap helper shared by Virtari components.",
+      "author": "Virtari",
+      "registryDependencies": [
+        "itstheilya/virtari-ui/util-spring#cli-v0.1.9",
+        "itstheilya/virtari-ui/virtari-license#cli-v0.1.9",
+        "itstheilya/virtari-ui/virtari-notices#cli-v0.1.9"
+      ],
+      "files": [
+        {
+          "path": "registry/virtari/util-liquid-swap/liquidSwap.ts",
+          "type": "registry:file",
+          "target": "~/src/virtari/lib/utils/liquidSwap.ts"
+        }
+      ]
+    },
+    {
       "name": "util-list-motion",
       "type": "registry:lib",
       "title": "listMotion helper",
@@ -7995,20 +8167,39 @@ Read [source-registry.md](../../virtari-design-system/references/source-registry
       ]
     },
     {
+      "name": "util-motion",
+      "type": "registry:lib",
+      "title": "motion helper",
+      "description": "The motion helper shared by Virtari components.",
+      "author": "Virtari",
+      "files": [
+        {
+          "path": "registry/virtari/util-motion/motion.ts",
+          "type": "registry:file",
+          "target": "~/src/virtari/lib/utils/motion.ts"
+        }
+      ],
+      "registryDependencies": [
+        "itstheilya/virtari-ui/virtari-license#cli-v0.1.9"
+      ]
+    },
+    {
       "name": "util-spring",
       "type": "registry:lib",
       "title": "spring helper",
       "description": "The spring helper shared by Virtari components.",
       "author": "Virtari",
+      "registryDependencies": [
+        "itstheilya/virtari-ui/util-motion#cli-v0.1.9",
+        "itstheilya/virtari-ui/virtari-license#cli-v0.1.9",
+        "itstheilya/virtari-ui/virtari-notices#cli-v0.1.9"
+      ],
       "files": [
         {
           "path": "registry/virtari/util-spring/spring.ts",
           "type": "registry:file",
           "target": "~/src/virtari/lib/utils/spring.ts"
         }
-      ],
-      "registryDependencies": [
-        "itstheilya/virtari-ui/virtari-license#cli-v0.1.9"
       ]
     },
     {
@@ -8019,7 +8210,8 @@ Read [source-registry.md](../../virtari-design-system/references/source-registry
       "author": "Virtari",
       "registryDependencies": [
         "itstheilya/virtari-ui/util-spring#cli-v0.1.9",
-        "itstheilya/virtari-ui/virtari-license#cli-v0.1.9"
+        "itstheilya/virtari-ui/virtari-license#cli-v0.1.9",
+        "itstheilya/virtari-ui/virtari-notices#cli-v0.1.9"
       ],
       "files": [
         {
@@ -8071,7 +8263,8 @@ Read [source-registry.md](../../virtari-design-system/references/source-registry
       "author": "Virtari",
       "registryDependencies": [
         "itstheilya/virtari-ui/util-spring#cli-v0.1.9",
-        "itstheilya/virtari-ui/virtari-license#cli-v0.1.9"
+        "itstheilya/virtari-ui/virtari-license#cli-v0.1.9",
+        "itstheilya/virtari-ui/virtari-notices#cli-v0.1.9"
       ],
       "files": [
         {
@@ -8123,7 +8316,7 @@ Read [source-registry.md](../../virtari-design-system/references/source-registry
       "description": "The useLiquidPress helper shared by Virtari components.",
       "author": "Virtari",
       "registryDependencies": [
-        "itstheilya/virtari-ui/util-spring#cli-v0.1.9",
+        "itstheilya/virtari-ui/util-liquid-motion#cli-v0.1.9",
         "itstheilya/virtari-ui/virtari-license#cli-v0.1.9"
       ],
       "files": [
@@ -8253,6 +8446,7 @@ import { fileURLToPath } from "node:url";
 
 const CLI_MANIFEST = JSON.parse(await readFile(new URL("../package.json", import.meta.url), "utf8"));
 const DEFAULT_REGISTRY = `https://raw.githubusercontent.com/itstheilya/virtari-ui/cli-v${CLI_MANIFEST.version}/registry.json`;
+const DEFAULT_NATIVE_REGISTRY = `https://raw.githubusercontent.com/itstheilya/virtari-ui/cli-v${CLI_MANIFEST.version}/native/registry.json`;
 const CONFIG_NAME = "virtari.json";
 const TRACKING_PATH = ".virtari/installed.json";
 const SOURCE_PREFIX = "src/virtari";
@@ -8269,6 +8463,11 @@ const SKILLS_ROOT = (() => {
 const AGENT_CONTRACT_PATH = "AGENTS.md";
 const AGENT_CONTRACT_START = "<!-- virtari:ai:start -->";
 const AGENT_CONTRACT_END = "<!-- virtari:ai:end -->";
+// The React Native contract is a file of the native registry (item virtari-ai), with its own markers.
+const NATIVE_CONTRACT_FILE = "ai/AGENTS.md";
+const NATIVE_CHECKER_FILE = "ai/virtari-native-check.mjs";
+const NATIVE_CONTRACT_START = "<!-- virtari-native:ai:start -->";
+const NATIVE_CONTRACT_END = "<!-- virtari-native:ai:end -->";
 
 function fail(message) {
   const error = new Error(message);
@@ -8290,6 +8489,7 @@ function parseArguments(argv) {
     area: undefined,
     surface: undefined,
     json: false,
+    summary: false,
   };
   for (let index = 0; index < argv.length; index += 1) {
     const argument = argv[index];
@@ -8303,6 +8503,7 @@ function parseArguments(argv) {
     else if (argument === "--no-install") options.install = false;
     else if (argument === "--no-skills") options.skills = false;
     else if (argument === "--json") options.json = true;
+    else if (argument === "--summary") options.summary = true;
     else if (argument === "--help" || argument === "-h") options.help = true;
     else if (argument === "--version" || argument === "-v") options.version = true;
     else if (argument.startsWith("--")) fail(`Unknown option: ${argument}`);
@@ -8319,12 +8520,12 @@ Usage:
   virtari init [--surface <mode,...>] [--target src/virtari] [--registry <url-or-path>] [--skills-dir .agents/skills] [--no-skills] [--no-install]
   virtari add <item...> [--overwrite] [--dry-run] [--no-install]
   virtari list [--json]
-  virtari diff <item...> [--json]
+  virtari diff <item...> [--summary] [--json]
   virtari doctor [--json]
-  virtari check [path...] [--inventory <dir>] [--ignore <path>] [--no-allow] [--rules] [--json]
+  virtari check [path...] [--inventory <dir>] [--ignore <path>] [--no-allow] [--rules] [--json] [--platform web|react-native]
   virtari skills list [--area <area>] [--json]
   virtari skills add [skill...] [--area <area>] [--skills-dir .agents/skills] [--overwrite] [--dry-run]
-  virtari skills sync [skill...] [--area <area>] [--skills-dir .agents/skills] [--dry-run]
+  virtari skills sync [skill...] [--area <area>] [--skills-dir .agents/skills] [--overwrite] [--dry-run]
 
 Surface modes are tonal (the default, always installed), bordered, elevated,
 glass and liquid-glass. Each is installed on its own: name one with --surface,
@@ -8338,9 +8539,16 @@ Name a skill, or an area with --area (react, react-native, design-file or
 all), to install exactly that. Skills sync refreshes the installed skills.
 
 Init installs portable AI skills and a project contract by default. Every
-installed component remains ordinary source code. Use --dry-run to preview
-changes and diff before updating edited components. Check fails on values
-and patterns that break the Virtari design rules; run it after every UI change.`);
+installed component remains ordinary source code. A file you have not edited
+is updated quietly; a file you edited is never replaced without --overwrite,
+for source and for skills alike. Diff prints the lines that differ (--summary
+for one line per file), and --dry-run previews any command. Check fails on
+values and patterns that break the Virtari design rules; run it after every
+UI change.
+
+In a project that depends on react-native or expo, init uses the Virtari
+Native registry, writes the React Native contract and installs the native
+rule checker, which virtari check then runs.`);
 }
 
 function isUrl(value) {
@@ -8659,14 +8867,51 @@ Import components from the local target in \`virtari.json\` (for example \`${exa
 ${AGENT_CONTRACT_END}`;
 }
 
+// A project is React Native when the native checker or contract is installed.
+// Without them, and without a web stylesheet in the target, package.json decides.
+async function projectIsNative(cwd, target = SOURCE_PREFIX) {
+  const root = path.resolve(cwd, target);
+  if (existsSync(path.join(root, NATIVE_CHECKER_FILE)) || existsSync(path.join(root, NATIVE_CONTRACT_FILE))) return true;
+  if (existsSync(path.join(root, "styles/index.css"))) return false;
+  return projectUsesReactNative(cwd);
+}
+
+// The React Native contract is the one the native registry ships, so its text is
+// kept once. It names the default directories, which are replaced by the project's.
+async function nativeAgentContract(cwd, skillsDirectory, target = SOURCE_PREFIX) {
+  const skills = skillsDirectory.replace(/\\/g, "/").replace(/\/$/, "");
+  const source = target.replace(/\\/g, "/").replace(/\/$/, "");
+  const file = path.join(cwd, target, NATIVE_CONTRACT_FILE);
+  const shipped = existsSync(file) ? await readFile(file, "utf8") : "";
+  const start = shipped.indexOf(NATIVE_CONTRACT_START);
+  const end = shipped.indexOf(NATIVE_CONTRACT_END);
+  const body = start !== -1 && end > start
+    ? shipped.slice(start + NATIVE_CONTRACT_START.length, end).trim().replaceAll(`${DEFAULT_SKILLS_DIRECTORY}/`, `${skills}/`).replaceAll(`${SOURCE_PREFIX}/`, `${source}/`)
+    : `## Virtari Native UI contract
+
+Before implementing or reviewing a screen, read \`${skills}/virtari-react-native/SKILL.md\` and follow its discovery-first workflow. The lookup tables for spacing, size, shape, color, surfaces, type and motion are in \`${skills}/virtari-foundation-native-design-rules/references/source.md\`; look values up there instead of estimating them.
+Every value comes from \`useTheme()\`. There are no CSS variables, \`vds-u-*\` classes or web elements in React Native.
+The rule checker and the full contract are not installed yet. Run \`npx virtari add virtari-ai\` from the Virtari Native registry, which adds both and refreshes this block. Until then \`npx virtari check\` has nothing to run.`;
+  return `${AGENT_CONTRACT_START}\n${body}\n${AGENT_CONTRACT_END}`;
+}
+
 async function writeAgentContract(cwd, skillsDirectory, dryRun, target) {
   const destination = path.join(cwd, AGENT_CONTRACT_PATH);
-  const block = agentContract(skillsDirectory, target);
+  const native = await projectIsNative(cwd, target);
+  const block = native ? await nativeAgentContract(cwd, skillsDirectory, target) : agentContract(skillsDirectory, target);
   if (!existsSync(destination)) {
     if (!dryRun) await atomicWrite(destination, `${block}\n`);
     return true;
   }
-  const current = await readFile(destination, "utf8");
+  let current = await readFile(destination, "utf8");
+  // A block that was pasted from the native registry's file becomes the managed block.
+  const pasted = native && !current.includes(AGENT_CONTRACT_START) ? current.indexOf(NATIVE_CONTRACT_START) : -1;
+  const pastedEnd = pasted === -1 ? -1 : current.indexOf(NATIVE_CONTRACT_END, pasted);
+  if (pastedEnd !== -1) {
+    const next = `${current.slice(0, pasted)}${block}${current.slice(pastedEnd + NATIVE_CONTRACT_END.length)}`;
+    if (!dryRun) await atomicWrite(destination, next);
+    return true;
+  }
   const start = current.indexOf(AGENT_CONTRACT_START);
   const end = current.indexOf(AGENT_CONTRACT_END);
   if ((start === -1) !== (end === -1) || (start !== -1 && end < start)) fail(`${AGENT_CONTRACT_PATH} contains an incomplete Virtari managed block.`);
@@ -8688,9 +8933,28 @@ async function writeClaudePointer(cwd, dryRun) {
   return true;
 }
 
-// conflict says what happens to an installed skill file that differs from this
-// release: "fail" stops before anything is written, "overwrite" replaces it and
-// "keep" leaves it alone.
+// .virtari/installed.json holds the hash of every file as the CLI wrote it. A
+// file whose hash still matches was not edited, so a newer version may replace it.
+async function readTrackingOrEmpty(cwd) {
+  try {
+    const tracking = await readTracking(cwd);
+    if (tracking && typeof tracking === "object" && !Array.isArray(tracking)) return { ...tracking, items: tracking.items ?? {} };
+  } catch {}
+  return { version: 1, items: {} };
+}
+
+function recordedSourceHashes(tracking) {
+  const hashes = new Map();
+  for (const item of Object.values(tracking.items ?? {})) for (const file of item?.files ?? []) if (file?.path && file.hash) hashes.set(file.path, file.hash);
+  return hashes;
+}
+
+const projectPath = (cwd, absolute) => path.relative(cwd, absolute).replace(/\\/g, "/");
+
+// conflict says what happens to an installed skill file that the person edited,
+// or that no record covers: "fail" stops before anything is written, "overwrite"
+// replaces it and "keep" leaves it alone. A file that is as the CLI wrote it is
+// refreshed in every case.
 async function installSkills({ cwd, config, names, skillsDirectory, conflict = "fail", dryRun, contract = true, prune = false }) {
   const available = await listBundledSkills();
   const unknown = names.filter((name) => !available.includes(name));
@@ -8703,6 +8967,10 @@ async function installSkills({ cwd, config, names, skillsDirectory, conflict = "
   const unchanged = [];
   const conflicts = [];
   const superseded = [];
+  const keptCopies = [];
+  const tracking = await readTrackingOrEmpty(cwd);
+  const recorded = tracking.skills && typeof tracking.skills === "object" ? tracking.skills : {};
+  const untouched = (destination, current) => recorded[projectPath(cwd, destination)] === hash(current);
   for (const name of requested) {
     const sourceRoot = path.join(SKILLS_ROOT, name);
     const bundled = await listFilesRecursive(sourceRoot);
@@ -8710,9 +8978,10 @@ async function installSkills({ cwd, config, names, skillsDirectory, conflict = "
       const source = path.join(sourceRoot, relative);
       const destination = path.join(targetRoot, name, relative);
       const content = await readFile(source, "utf8");
-      if (!existsSync(destination)) changed.push([destination, content]);
-      else if (await readFile(destination, "utf8") === content) unchanged.push(destination);
-      else if (conflict === "overwrite") changed.push([destination, content]);
+      const current = existsSync(destination) ? await readFile(destination, "utf8") : null;
+      if (current === null) changed.push([destination, content]);
+      else if (current === content) unchanged.push([destination, content]);
+      else if (conflict === "overwrite" || untouched(destination, current)) changed.push([destination, content]);
       else conflicts.push(path.relative(cwd, destination));
     }
     // Earlier releases copied every shared document into each skill. A copy that
@@ -8722,26 +8991,37 @@ async function installSkills({ cwd, config, names, skillsDirectory, conflict = "
       if (!existsSync(ownerReferences)) continue;
       for (const entry of await readdir(ownerReferences, { withFileTypes: true })) {
         const relative = path.join("references", entry.name);
-        if (entry.isFile() && !bundled.includes(relative) && existsSync(path.join(targetRoot, name, relative))) superseded.push(path.join(targetRoot, name, relative));
+        const copy = path.join(targetRoot, name, relative);
+        if (!entry.isFile() || bundled.includes(relative) || !existsSync(copy)) continue;
+        // Only a copy that says what the owning skill says, or that nobody edited, is removed.
+        const current = await readFile(copy, "utf8");
+        if (conflict === "overwrite" || untouched(copy, current) || current === await readFile(path.join(ownerReferences, entry.name), "utf8")) superseded.push(copy);
+        else keptCopies.push(path.relative(cwd, copy));
       }
     }
   }
-  if (conflicts.length && conflict === "fail") fail(`Edited skill files would be overwritten:\n${conflicts.map((file) => `  ${file}`).join("\n")}\nRun "virtari skills sync" to refresh installed skills, or pass --overwrite after reviewing local changes.`);
+  if (conflicts.length && conflict === "fail") fail(`Edited skill files would be overwritten:\n${conflicts.map((file) => `  ${file}`).join("\n")}\nThey were edited in this project, or installed before the CLI kept a record. "virtari skills sync" refreshes every other file and leaves these alone; pass --overwrite to replace them after reviewing local changes.`);
   if (!dryRun) {
     for (const [destination, content] of changed) await atomicWrite(destination, content);
     for (const file of superseded) await rm(file, { force: true });
+    const next = { ...recorded };
+    for (const [destination, content] of [...changed, ...unchanged]) next[projectPath(cwd, destination)] = hash(content);
+    for (const file of superseded) delete next[projectPath(cwd, file)];
+    if (JSON.stringify(next) !== JSON.stringify(tracking.skills ?? {})) await atomicWrite(path.join(cwd, TRACKING_PATH), `${JSON.stringify({ ...tracking, skills: next }, null, 2)}\n`);
   }
   if (contract) {
     await writeAgentContract(cwd, relativeRoot, dryRun, config?.target);
     await writeClaudePointer(cwd, dryRun);
   }
-  return { skills: requested, written: changed.length, unchanged: unchanged.length, kept: conflicts.length, removed: superseded.length, directory: relativeRoot };
+  return { skills: requested, written: changed.length, unchanged: unchanged.length, kept: conflicts.length, keptFiles: conflicts, keptCopies, removed: superseded.length, directory: relativeRoot };
 }
 
 function reportSkills(result, dryRun, purpose = "") {
   console.log(`${dryRun ? "Would install" : "Installed"} ${result.skills.length} AI skills${purpose} in ${result.directory} (${result.written} files, ${result.unchanged} unchanged).`);
-  if (result.kept) console.log(`${result.kept} skill files differ from this release and were left as they are. Run "virtari skills sync" to refresh them.`);
+  const list = (files) => files.map((file) => `  ${file}`).join("\n");
+  if (result.kept) console.log(`${result.kept} skill files differ from this release and were left as they are, because they were edited here or installed before the CLI kept a record:\n${list(result.keptFiles)}\nRun "virtari skills sync --overwrite" to replace them.`);
   if (result.removed) console.log(`${dryRun ? "Would remove" : "Removed"} ${result.removed} copies of shared documents that the owning skill now holds once.`);
+  if (result.keptCopies.length) console.log(`${result.keptCopies.length} older copies of shared documents differ from the owning skill's and were left as they are:\n${list(result.keptCopies)}\nRun "virtari skills sync --overwrite" to remove them.`);
 }
 
 // Skills that follow an install of source. An edited skill file stays as it is,
@@ -8851,28 +9131,45 @@ async function readTracking(cwd) {
   return JSON.parse(await readFile(tracking, "utf8"));
 }
 
-async function installPlan({ cwd, registryData, config, plan, overwrite, dryRun, install }) {
+// How an installed file stands against the registry: "same", "outdated" (as the
+// CLI wrote it, so the registry moved on), "edited" (changed in the project) or
+// "unknown" (it differs and no record says who changed it).
+function fileState(cwd, destination, current, file, recorded) {
+  if (current === file.content) return "same";
+  if (file.managed) return "outdated";
+  const known = recorded.get(projectPath(cwd, destination));
+  return !known ? "unknown" : known === hash(current) ? "outdated" : "edited";
+}
+
+async function installPlan({ cwd, registryData, config, plan, overwrite, dryRun, install, beforeWrite }) {
   const conflicts = [];
+  const unrecorded = [];
   const changed = [];
   const unchanged = [];
+  const recorded = recordedSourceHashes(await readTrackingOrEmpty(cwd));
   for (const [destination, file] of plan.files) {
     if (!existsSync(destination)) {
       changed.push([destination, file]);
       continue;
     }
-    const current = await readFile(destination, "utf8");
-    if (current === file.content) unchanged.push(destination);
-    else if (overwrite || file.managed) changed.push([destination, file]);
-    else conflicts.push(path.relative(cwd, destination));
+    const state = fileState(cwd, destination, await readFile(destination, "utf8"), file, recorded);
+    if (state === "same") unchanged.push(destination);
+    else if (overwrite || state === "outdated") changed.push([destination, file]);
+    else {
+      conflicts.push(path.relative(cwd, destination));
+      if (state === "unknown") unrecorded.push(destination);
+    }
   }
-  if (conflicts.length) fail(`Edited files would be overwritten:\n${conflicts.map((file) => `  ${file}`).join("\n")}\nRun \"virtari diff\" first, then pass --overwrite only if intended.`);
+  if (conflicts.length) fail(`Edited files would be overwritten:\n${conflicts.map((file) => `  ${file}`).join("\n")}\n${unrecorded.length ? `${unrecorded.length === conflicts.length ? "These files have" : `${unrecorded.length} of these files have`} no install record, so an edit cannot be told from an older version.\n` : ""}Run \"virtari diff\" first, then pass --overwrite only if intended.`);
+
+  if (beforeWrite && !dryRun) await beforeWrite();
 
   if (!dryRun) {
     for (const [destination, file] of changed) await atomicWrite(destination, file.content);
   }
   const addedDependencies = await mergeDependencies(cwd, plan.dependencies, dryRun);
   if (!dryRun) {
-    const tracking = await readTracking(cwd);
+    const tracking = await readTrackingOrEmpty(cwd);
     tracking.registry = registryData.source;
     tracking.updatedAt = new Date().toISOString();
     for (const item of plan.items) {
@@ -8912,40 +9209,83 @@ async function commandInit(options) {
   checkSkillArea(options.area);
   if (!existsSync(path.join(options.cwd, "package.json"))) fail(`No package.json found in ${options.cwd}.`);
   const configPath = path.join(options.cwd, CONFIG_NAME);
-  let config = await readConfig(options.cwd, false);
-  if (!config) {
+  const existing = await readConfig(options.cwd, false);
+  // Every option is checked, and the registry is read, before the first write.
+  if (options.skillsDir) safeProjectDirectory(options.cwd, options.skillsDir, "--skills-dir");
+  let config;
+  let detectedNative = false;
+  const notes = [];
+  if (!existing) {
     const declaredTarget = options.target ?? SOURCE_PREFIX;
     const resolvedTarget = safeProjectDirectory(options.cwd, declaredTarget, "--target");
     if (resolvedTarget === options.cwd || declaredTarget.includes("\\") || declaredTarget.split("/").some((part) => part === ".git" || part === "node_modules")) fail("--target must be a dedicated source directory inside the project.");
+    detectedNative = !options.registry && await projectUsesReactNative(options.cwd);
     config = {
       $schema: `https://raw.githubusercontent.com/itstheilya/virtari-ui/cli-v${CLI_MANIFEST.version}/virtari.schema.json`,
-      target: options.target ?? SOURCE_PREFIX,
-      registry: options.registry ?? DEFAULT_REGISTRY,
+      target: declaredTarget,
+      registry: options.registry ?? (detectedNative ? DEFAULT_NATIVE_REGISTRY : DEFAULT_REGISTRY),
       install: true,
       skills: {
         directory: options.skillsDir ?? DEFAULT_SKILLS_DIRECTORY,
         install: options.skills,
       },
     };
-    if (!options.dryRun) await atomicWrite(configPath, `${JSON.stringify(config, null, 2)}\n`);
+    if (detectedNative) notes.push("This project depends on react-native or expo, so it uses the Virtari Native registry. Pass --registry to name another one.");
   } else {
-    const nextSkills = {
-      directory: options.skillsDir ?? config.skills?.directory ?? DEFAULT_SKILLS_DIRECTORY,
-      install: config.skills?.install ?? options.skills,
+    config = { ...existing };
+    const sameTarget = (value) => path.resolve(options.cwd, value) === path.resolve(options.cwd, existing.target);
+    if (options.target && !sameTarget(options.target)) fail(`${CONFIG_NAME} already sets target "${existing.target}", and init does not move installed source. Move the directory, change target in ${CONFIG_NAME}, then run init again without --target.`);
+    config.skills = {
+      directory: options.skillsDir ?? existing.skills?.directory ?? DEFAULT_SKILLS_DIRECTORY,
+      install: existing.skills?.install ?? options.skills,
     };
-    if (options.skillsDir) nextSkills.directory = options.skillsDir;
-    if (!config.skills || config.skills.directory !== nextSkills.directory || config.skills.install !== nextSkills.install) {
-      config.skills = nextSkills;
-      if (!options.dryRun) await atomicWrite(configPath, `${JSON.stringify(config, null, 2)}\n`);
+    if (options.registry && options.registry !== existing.registry) {
+      config.registry = options.registry;
+      notes.push(`${options.dryRun ? "Would change" : "Changed"} the registry in ${CONFIG_NAME} from ${existing.registry ?? "the default"} to ${options.registry}.`);
     }
   }
-  const registryData = await readJson(options.registry ?? config.registry ?? DEFAULT_REGISTRY, options.cwd);
+  let registryData;
+  try {
+    registryData = await readJson(config.registry ?? DEFAULT_REGISTRY, options.cwd);
+  } catch (error) {
+    if (detectedNative && error.isUserError) fail(`${error.message}\nThis project depends on react-native or expo, so init looked for the Virtari Native registry of this CLI version. Pass --registry <url-or-path> to name the registry to use, for example the development one: --registry https://raw.githubusercontent.com/itstheilya/virtari-ui/main/native/registry.json`);
+    throw error;
+  }
   validateRegistry(registryData.value);
-  const plan = await createPlan({ cwd: options.cwd, registryData, config, itemNames: ["virtari-base", ...surfaces] });
-  const result = await installPlan({ cwd: options.cwd, registryData, config, plan, overwrite: options.overwrite, dryRun: options.dryRun, install: options.install && config.install !== false });
-  console.log(`Initialized Virtari in ${path.relative(process.cwd(), options.cwd) || "."} (${result.written} files).`);
+  const withSkills = options.skills && config.skills?.install !== false;
+  // The React Native contract and its rule checker are one item of the native registry.
+  const nativeTools = withSkills && isNativeRegistry(registryData.value) && registryData.value.items.some((item) => item.name === "virtari-ai") ? ["virtari-ai"] : [];
+  const plan = await createPlan({ cwd: options.cwd, registryData, config, itemNames: ["virtari-base", ...surfaces, ...nativeTools] });
+  const configText = `${JSON.stringify(config, null, 2)}\n`;
+  const writeConfig = !existing || JSON.stringify(config) !== JSON.stringify(existing);
+  const result = await installPlan({
+    cwd: options.cwd, registryData, config, plan, overwrite: options.overwrite, dryRun: options.dryRun, install: options.install && config.install !== false,
+    beforeWrite: writeConfig ? () => atomicWrite(configPath, configText) : undefined,
+  });
+  for (const note of notes) console.log(note);
+  console.log(`${options.dryRun ? "Would initialize" : "Initialized"} Virtari in ${path.relative(process.cwd(), options.cwd) || "."} (${result.written} files).`);
   if (!options.dryRun) printSurfaceHelp(surfaces, registryData.value, config);
-  if (options.skills && config.skills?.install !== false) await installItemSkills({ cwd: options.cwd, config, registryData, items: result.items, base: true, options });
+  if (withSkills) await installItemSkills({ cwd: options.cwd, config, registryData, items: result.items, base: true, options });
+}
+
+// A project keeps the release it was installed from, so add and diff compare with
+// that one. Without a word about it, an old project reads as up to date.
+function olderRelease(source) {
+  const [, release, native] = /\/cli-v(\d+\.\d+\.\d+)\/(native\/)?registry\.json$/.exec(source ?? "") ?? [];
+  if (!release) return null;
+  const parts = (version) => version.split("-")[0].split(".").map(Number);
+  const [from, to] = [parts(release), parts(CLI_MANIFEST.version)];
+  const index = from.findIndex((part, position) => part !== to[position]);
+  return index >= 0 && from[index] < to[index] ? { release, native: Boolean(native) } : null;
+}
+
+// On stderr, so --json output stays parseable.
+function printOlderRelease(source) {
+  const older = olderRelease(source);
+  if (!older) return;
+  console.error(`\nThis project follows Virtari ${older.release}, and this CLI is ${CLI_MANIFEST.version}. ${CONFIG_NAME} pins the release, so newer source is not compared or installed.
+To move: virtari init --registry ${older.native ? DEFAULT_NATIVE_REGISTRY : DEFAULT_REGISTRY}
+Then run virtari add with every installed item.${older.native ? "" : " For the full steps: virtari skills add virtari-react-migration"}`);
 }
 
 async function loadContext(options) {
@@ -8965,6 +9305,12 @@ async function commandAdd(names, options) {
   if (!options.dryRun) printSurfaceHelp(result.items.filter((item) => names.some((name) => registryDependencyName(name) === item)), registryData.value, config);
   if (result.dependencies.length) console.log(`${options.dryRun ? "Would add" : "Added"} dependencies: ${result.dependencies.join(", ")}`);
   if (config.skills?.install === true) await installItemSkills({ cwd: options.cwd, config, registryData, items: result.items, base: false, options: { ...options, overwrite: false, area: undefined, skillsDir: undefined } });
+  // The native contract arrives with this item, so a project that has the managed block gets it from there.
+  if (result.items.includes("virtari-ai") && isNativeRegistry(registryData.value)) {
+    const contract = path.join(options.cwd, AGENT_CONTRACT_PATH);
+    if (config.skills?.install === true || (existsSync(contract) && (await readFile(contract, "utf8")).includes(AGENT_CONTRACT_START))) await writeAgentContract(options.cwd, config.skills?.directory ?? DEFAULT_SKILLS_DIRECTORY, options.dryRun, config.target);
+  }
+  printOlderRelease(registryData.source);
 }
 
 async function commandList(options) {
@@ -9001,26 +9347,113 @@ async function commandSkills(action, names, options) {
     config,
     names: selected,
     skillsDirectory: options.skillsDir,
-    conflict: action === "sync" || options.overwrite ? "overwrite" : "fail",
+    conflict: options.overwrite ? "overwrite" : action === "sync" ? "keep" : "fail",
     dryRun: options.dryRun,
     prune: action === "sync",
   });
   reportSkills(result, options.dryRun);
 }
 
+// Line changes from the installed file to the registry's, as [sign, line] pairs.
+function lineChanges(from, to) {
+  let head = 0;
+  while (head < from.length && head < to.length && from[head] === to[head]) head += 1;
+  let tail = 0;
+  while (tail < from.length - head && tail < to.length - head && from[from.length - 1 - tail] === to[to.length - 1 - tail]) tail += 1;
+  const left = from.slice(head, from.length - tail);
+  const right = to.slice(head, to.length - tail);
+  const middle = [];
+  // Longest common subsequence. Past this size the whole middle counts as replaced.
+  if (left.length * right.length > 16_000_000) middle.push(...left.map((line) => ["-", line]), ...right.map((line) => ["+", line]));
+  else {
+    const width = right.length + 1;
+    const table = new Uint32Array((left.length + 1) * width);
+    for (let i = left.length - 1; i >= 0; i -= 1) for (let j = right.length - 1; j >= 0; j -= 1) table[i * width + j] = left[i] === right[j] ? table[(i + 1) * width + j + 1] + 1 : Math.max(table[(i + 1) * width + j], table[i * width + j + 1]);
+    let i = 0;
+    let j = 0;
+    while (i < left.length || j < right.length) {
+      if (i < left.length && j < right.length && left[i] === right[j]) middle.push([" ", left[i++]]), j += 1;
+      else if (j >= right.length || (i < left.length && table[(i + 1) * width + j] >= table[i * width + j + 1])) middle.push(["-", left[i++]]);
+      else middle.push(["+", right[j++]]);
+    }
+  }
+  return [...from.slice(0, head).map((line) => [" ", line]), ...middle, ...from.slice(from.length - tail).map((line) => [" ", line])];
+}
+
+// A unified diff with three lines of context, from the installed text to the registry's.
+function unifiedDiff(current, next, fromLabel, toLabel) {
+  const lines = (text) => (text.endsWith("\n") ? text.slice(0, -1) : text).split(/\r?\n/);
+  const changes = lineChanges(lines(current), lines(next));
+  const output = [`--- ${fromLabel}`, `+++ ${toLabel}`];
+  let added = 0;
+  let removed = 0;
+  let index = 0;
+  let fromLine = 1;
+  let toLine = 1;
+  const step = ([sign]) => {
+    if (sign !== "+") fromLine += 1;
+    if (sign !== "-") toLine += 1;
+  };
+  while (index < changes.length) {
+    if (changes[index][0] === " ") {
+      step(changes[index++]);
+      continue;
+    }
+    const lead = Math.min(3, index);
+    let end = index;
+    for (let look = index; look < changes.length && look - end <= 6; look += 1) if (changes[look][0] !== " ") end = look;
+    const stop = Math.min(changes.length, end + 4);
+    const hunk = changes.slice(index - lead, stop);
+    const count = (skip) => hunk.filter(([sign]) => sign !== skip).length;
+    output.push(`@@ -${fromLine - lead},${count("+")} +${toLine - lead},${count("-")} @@`);
+    for (const [sign, line] of hunk) output.push(`${sign}${line}`);
+    for (let at = index; at < stop; at += 1) {
+      if (changes[at][0] === "+") added += 1;
+      else if (changes[at][0] === "-") removed += 1;
+      step(changes[at]);
+    }
+    index = stop;
+  }
+  // Only the end of the file differs, or the line endings.
+  if (!added && !removed) output.push(current.replace(/\r\n/g, "\n") === next.replace(/\r\n/g, "\n") ? "(only the line endings differ)" : "(only the newline at the end of the file differs)");
+  return { patch: `${output.join("\n")}\n`, added, removed };
+}
+
+const DIFF_LOCAL = {
+  edited: "edited in this project",
+  outdated: "not edited here; the registry has a newer version",
+  unknown: "no install record, so an edit cannot be told from an older version",
+};
+
 async function commandDiff(names, options) {
   if (!names.length) fail("Diff requires at least one item name.");
   const { config, registryData } = await loadContext(options);
   const plan = await createPlan({ cwd: options.cwd, registryData, config, itemNames: names });
+  const recorded = recordedSourceHashes(await readTrackingOrEmpty(options.cwd));
   const result = [];
   for (const [destination, file] of plan.files) {
     const relative = path.relative(options.cwd, destination).replace(/\\/g, "/");
-    if (!existsSync(destination)) result.push({ path: relative, status: "missing", item: file.item });
-    else if (await readFile(destination, "utf8") !== file.content) result.push({ path: relative, status: "modified", item: file.item });
+    if (!existsSync(destination)) {
+      result.push({ path: relative, status: "missing", item: file.item });
+      continue;
+    }
+    const current = await readFile(destination, "utf8");
+    const state = fileState(options.cwd, destination, current, file, recorded);
+    if (state === "same") continue;
+    result.push({ path: relative, status: "modified", item: file.item, local: state, ...unifiedDiff(current, file.content, `${relative} (installed)`, `${file.source} (registry)`) });
   }
+  const older = olderRelease(registryData.source);
   if (options.json) console.log(JSON.stringify(result, null, 2));
-  else if (!result.length) console.log("Installed source matches the registry.");
-  else for (const entry of result) console.log(`${entry.status.padEnd(9)} ${entry.path}`);
+  else if (!result.length) console.log(older ? `Installed source matches Virtari ${older.release}, not the current release.` : "Installed source matches the registry.");
+  else {
+    const modified = result.filter((entry) => entry.status === "modified");
+    for (const entry of result) console.log(entry.status === "missing" ? `missing   ${entry.path}  (add would create it)` : `modified  ${entry.path}  (+${entry.added} -${entry.removed}; ${DIFF_LOCAL[entry.local]})`);
+    if (!options.summary && modified.length) {
+      console.log("\nLines with - are in this project, lines with + are in the registry. \"virtari add --overwrite\" applies them.");
+      for (const entry of modified) console.log(`\n${entry.patch.trimEnd()}`);
+    }
+  }
+  printOlderRelease(registryData.source);
 }
 
 async function scanForInternalImports(directory) {
@@ -9055,6 +9488,7 @@ async function commandDoctor(options) {
   if (options.json) console.log(JSON.stringify(result, null, 2));
   else if (result.ok) console.log(`Virtari source is healthy at ${config.target}.`);
   else for (const issue of issues) console.log(`issue  ${issue}`);
+  printOlderRelease(config.registry);
   if (!result.ok) process.exitCode = 1;
 }
 

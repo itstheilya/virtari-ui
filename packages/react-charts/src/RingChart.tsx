@@ -67,8 +67,8 @@ export function RingChart({ data, max = 100, caption, legend = true, ...frame }:
               />
             </RadialBarChart>
             {shown && (
-              <div className="vds-chart-center" dir={rtl ? "rtl" : "ltr"}>
-                <ChartValue value={shown.value} format={frame.format} locale={frame.locale} />
+              <div className="vds-chart-center" data-ring dir={rtl ? "rtl" : "ltr"}>
+                <ChartValue tight value={shown.value} format={frame.format} locale={frame.locale} />
                 <span className="vds-chart-caption">{focus === null && caption ? caption : seriesLabel(shown)}</span>
               </div>
             )}

@@ -7,22 +7,10 @@
   background: var(--vds-canvas-bg, var(--vds-color-bg));
   color: var(--vds-color-text);
 }
-/* Glass needs something behind it, so in liquid glass a quiet picture stays put while the page scrolls over it. */
+/* Glass needs something behind it, so in liquid glass a quiet backdrop stays put while the page scrolls over it.
+   Its picture is set under "Backdrop" in site.css. */
 .docs-app[data-surface-style="liquid-glass"] { isolation: isolate; background: none; }
-.docs-app[data-surface-style="liquid-glass"]::before {
-  content: ""; position: fixed; inset: 0; z-index: -1;
-  --veil: color-mix(in oklch, var(--vds-canvas-bg) 88%, transparent);
-  background: linear-gradient(var(--veil), var(--veil)), url("../assets/mesh/film-sm.avif") center / cover;
-}
-.docs-app[data-surface-style="liquid-glass"][data-theme="dark"]::before {
-  --veil: color-mix(in oklch, var(--vds-canvas-bg) 78%, transparent);
-  background-image: linear-gradient(var(--veil), var(--veil)), url("../assets/mesh/hero-dark-sm.avif");
-}
-/* The drawer hides the overflow of the wrapper it scales. That makes the wrapper a scroll container, so the
-   header, rail and outline would scroll away instead of sticking. Clipping keeps the edge without that. */
-.docs-app[data-vds-drawer-wrapper] { overflow: clip; }
-/* Inter for Latin; Vazirmatn picks up Persian and Arabic, which Inter does not cover. */
-:root { --vds-font-sans: "Inter", "Vazirmatn", ui-sans-serif, system-ui, sans-serif; }
+.docs-app[data-surface-style="liquid-glass"]::before { content: ""; position: fixed; inset: 0; z-index: -1; }
 html { scroll-padding-block-start: 88px; }
 html, body { margin: 0; background: var(--vds-canvas-bg, var(--vds-color-bg)); }
 .docs-app :is(main):focus { outline: none; }
@@ -68,17 +56,17 @@ html, body { margin: 0; background: var(--vds-canvas-bg, var(--vds-color-bg)); }
   transition: color var(--vds-transition-fast), padding var(--vds-transition-base);
 }
 .docs-tree a:hover, .docs-toc button:hover { color: var(--vds-color-text); }
-/* The current page is marked with a blade cut at the angle of the logo. */
-.docs-tree a[aria-current], .docs-toc button[aria-current] { color: var(--vds-color-text); font-weight: 600; padding-inline-start: 20px; }
+/* The current page is marked with a small upright pill. */
+.docs-tree a[aria-current], .docs-toc button[aria-current] { color: var(--vds-color-text); font-weight: 600; padding-inline-start: 16px; }
 .docs-tree a[aria-current]::before, .docs-toc button[aria-current]::before {
   content: "";
   position: absolute;
   inset-inline-start: 0;
-  inset-block-start: 9px;
-  inline-size: 12px;
-  block-size: 14px;
+  inset-block-start: 8px;
+  inline-size: 6px;
+  block-size: 16px;
+  border-radius: 3px;
   background: var(--vds-color-primary-solid);
-  clip-path: polygon(50% 0, 100% 0, 50% 100%, 0 100%);
 }
 
 .docs-main { min-inline-size: 0; padding-block: 40px 96px; max-inline-size: 880px; inline-size: 100%; justify-self: center; }
@@ -122,9 +110,7 @@ html, body { margin: 0; background: var(--vds-canvas-bg, var(--vds-color-bg)); }
 .preview-code { border-block-start: 1px solid var(--vds-color-border-muted); }
 .preview-code .vds-code-block { border-radius: 0; border: 0; }
 .preview-code pre { max-block-size: 420px; overflow: auto; }
-:is([data-surface-style="glass"], [data-surface-style="liquid-glass"]) .preview-body {
-  --veil: color-mix(in oklch, var(--vds-canvas-bg) 76%, transparent); background: linear-gradient(var(--veil), var(--veil)), url("../assets/mesh/molten-sm.avif") center / cover;
-}
+/* Under the glass styles the preview body carries a backdrop: see "Backdrop" in site.css. */
 
 .docs-pager { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-block-start: 96px; padding-block-start: 32px; border-block-start: 1px solid var(--vds-color-border-muted); }
 .docs-pager a { display: flex; align-items: center; gap: 12px; color: var(--vds-color-text); font-family: var(--site-display); font-size: 20px; font-weight: 600; text-decoration: none; }
@@ -140,7 +126,7 @@ html, body { margin: 0; background: var(--vds-canvas-bg, var(--vds-color-bg)); }
 
 .docs-mobile-toc { display: none; margin-block-start: 32px; }
 .docs-sidebar-drawer .docs-tree a { padding-block: 12px; font-size: 16px; }
-.docs-sidebar-drawer .docs-tree a[aria-current]::before { inset-block-start: 15px; }
+.docs-sidebar-drawer .docs-tree a[aria-current]::before { inset-block-start: 14px; }
 .docs-sidebar-drawer .vds-drawer-body { overflow-y: auto; }
 .docs-sidebar-drawer .vds-drawer-header { padding-inline-end: 64px; }
 .docs-mobile-close { position: absolute; inset-inline-end: 12px; inset-block-start: 12px; }
