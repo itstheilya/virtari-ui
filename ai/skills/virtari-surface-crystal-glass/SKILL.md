@@ -21,6 +21,7 @@ Use the existing package and its composition API. Verify the installed version a
 
 - Install it with `virtari init --surface crystal-glass` or `virtari add surface-crystal-glass`; the CLI brings liquid glass with it and adds both stylesheets after the tokens. As a package, import `@virtari-packages/surface-liquid-glass` and then `@virtari-packages/surface-crystal-glass`.
 - Set data-surface-style="liquid-glass" on the document root and call useCrystalGlass() once, near the root of the app, in place of useLiquidGlass().
+- Selected parts look the same as in liquid glass, also before their glass is drawn.
 - When people can choose between the two, call useCrystalGlass({ mode: "liquid" }) and set data-vds-liquid-mode="crystal" when they pick Crystal glass.
 
 ## Known limits and mistakes to avoid

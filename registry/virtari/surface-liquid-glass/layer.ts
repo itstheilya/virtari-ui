@@ -364,7 +364,9 @@ export function createGlassLayer(host: HTMLElement, options: GlassLayerOptions =
     const made = getComputedStyle(host)
     const clips = made.overflowX !== 'visible' || made.overflowY !== 'visible'
     const scrolls = /auto|scroll/.test(made.overflowX + made.overflowY)
-    host.dataset.vdsGlass = [alongside ? 'beside' : '', !alongside && made.position === 'static' ? 'static' : '', options.open && clips && !scrolls ? 'open' : ''].filter(Boolean).join(' ')
+    // A host whose glass is made again is positioned only because this word is on it already.
+    const unplaced = made.position === 'static' || !!host.dataset.vdsGlass?.split(' ').includes('static')
+    host.dataset.vdsGlass = [alongside ? 'beside' : '', !alongside && unplaced ? 'static' : '', options.open && clips && !scrolls ? 'open' : ''].filter(Boolean).join(' ')
   }
   let tuning: GlassLayerTuning = options
   let state = stateOf(material, tuning)
