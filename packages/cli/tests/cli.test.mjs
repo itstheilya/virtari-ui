@@ -3,7 +3,7 @@ import { spawnSync } from "node:child_process";
 import { mkdtemp, readFile, readdir, rm, writeFile } from "node:fs/promises";
 import path from "node:path";
 import test from "node:test";
-import { fileURLToPath } from "node:url";
+import { fileURLToPath, pathToFileURL } from "node:url";
 
 const packageRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const repositoryRoot = path.resolve(packageRoot, "../..");
@@ -132,6 +132,21 @@ test("GITHUB_TOKEN is never sent to a non-GitHub or plain http registry", async 
   });
   assert.equal(status, 0);
   assert.deepEqual(seen, [null]);
+});
+
+test("a GITHUB_TOKEN without access to the registry is dropped for a public one", async (t) => {
+  const cwd = await fixture(t);
+  const stub = path.join(cwd, "fetch.mjs");
+  await writeFile(stub, `globalThis.fetch = async (url, { headers }) => {
+    console.error("auth:" + (headers.authorization ?? "none"));
+    return headers.authorization ? new Response("", { status: 404 }) : Response.json({ items: [{ name: "thing", type: "registry:item", files: [] }] });
+  };`);
+  const env = { ...process.env, GITHUB_TOKEN: "ghp_other" };
+  delete env.VIRTARI_REGISTRY_TOKEN;
+  const result = spawnSync(process.execPath, ["--import", pathToFileURL(stub).href, cli, "list", "--cwd", cwd], { encoding: "utf8", env });
+  assert.equal(result.status, 0, result.stderr);
+  assert.match(result.stdout, /thing/);
+  assert.deepEqual(result.stderr.match(/auth:.*/g), ["auth:Bearer ghp_other", "auth:none"]);
 });
 
 test("skills add installs the portable bundle and project-wide Virtari contract", async (t) => {

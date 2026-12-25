@@ -102,9 +102,15 @@ function requestHeaders(url) {
 
 async function request(url) {
   let lastError;
+  const headers = requestHeaders(url);
   for (let attempt = 0; attempt < 2; attempt += 1) {
     try {
-      const response = await fetch(url, { headers: requestHeaders(url), signal: AbortSignal.timeout(20_000) });
+      let response = await fetch(url, { headers, signal: AbortSignal.timeout(20_000) });
+      // GitHub hides a public file from a token that has no access to its repository.
+      if (headers.authorization && [401, 403, 404].includes(response.status)) {
+        delete headers.authorization;
+        response = await fetch(url, { headers, signal: AbortSignal.timeout(20_000) });
+      }
       if (response.ok || response.status < 500) return response;
       lastError = new Error(`HTTP ${response.status}`);
     } catch (error) {

@@ -203768,8 +203768,8 @@
     },
     {
       "id": "packages/cli/bin/virtari.mjs",
-      "sha256": "45cf2f17348bbcf06a7e29dd6733dde94748fad6de6d00eec3131a859e095686",
-      "bytes": 33685,
+      "sha256": "468f9d0fd45c90da5448d428488ad9de9fa358ffaf73bc211f6fb62024a24aa7",
+      "bytes": 34001,
       "kind": "mjs"
     },
     {
