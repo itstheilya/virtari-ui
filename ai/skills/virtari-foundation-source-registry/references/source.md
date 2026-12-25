@@ -2130,6 +2130,11 @@ Read [source-registry.md](../../virtari-design-system/references/source-registry
           "target": "~/src/virtari/components/carousel/Carousel.tsx"
         },
         {
+          "path": "registry/virtari/carousel/effects.ts",
+          "type": "registry:file",
+          "target": "~/src/virtari/components/carousel/effects.ts"
+        },
+        {
           "path": "registry/virtari/carousel/index.ts",
           "type": "registry:file",
           "target": "~/src/virtari/components/carousel/index.ts"

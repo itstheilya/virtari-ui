@@ -1,9 +1,9 @@
 import { Carousel, CarouselSlide } from "@virtari-packages/react-carousel";
-import contour from "../../assets/mesh/contour.avif";
-import film from "../../assets/mesh/film.avif";
-import dusk from "../../assets/mesh/hero-dark.avif";
-import dawn from "../../assets/mesh/hero-light.avif";
-import molten from "../../assets/mesh/molten.avif";
+import contour from "../prints/contour.avif";
+import film from "../prints/film.avif";
+import dusk from "../prints/hero-dark.avif";
+import dawn from "../prints/hero-light.avif";
+import molten from "../prints/molten.avif";
 import { Scene } from "./Scene";
 
 const PRINTS = [
@@ -18,7 +18,7 @@ const PRINTS = [
 export function Gallery() {
   return (
     <Scene title="The print room" hint="Swipe through the prints." layout="wide">
-      <Carousel className="lab-gallery" navigation pagination loop variant="inside" spaceBetween={16}>
+      <Carousel className="lab-gallery" effect="reveal" navigation pagination variant="inside">
         {PRINTS.map(([src, name, edition]) => (
           <CarouselSlide key={name}>
             <figure className="lab-gallery__print">

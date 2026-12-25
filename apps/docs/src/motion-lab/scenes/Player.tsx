@@ -4,7 +4,7 @@ import { Card } from "@virtari-packages/react-card";
 import { IconArrowsShuffle, IconHeart, IconPlayerPauseFilled, IconPlayerPlayFilled, IconPlayerSkipBackFilled, IconPlayerSkipForwardFilled } from "@virtari-packages/react-icons";
 import { Slider } from "@virtari-packages/react-slider";
 import { Toggle } from "@virtari-packages/react-toggle";
-import cover from "../../assets/mesh/molten.avif";
+import cover from "../prints/molten.avif";
 import { Scene } from "./Scene";
 
 const LENGTH = 214;

@@ -180,6 +180,8 @@ export function Shader<P extends string = string>({
       calm.addEventListener("change", wake);
     }
     scheme.addEventListener("change", recolor);
+    // Styles that arrive after the script bring the real colors with them.
+    if (document.readyState !== "complete") window.addEventListener("load", recolor, { once: true });
     redraw.current = (fresh) => (fresh ? recolor() : wake());
     return () => {
       redraw.current = () => {};
@@ -187,6 +189,7 @@ export function Shader<P extends string = string>({
       sizes.disconnect();
       sight.disconnect();
       themes.disconnect();
+      window.removeEventListener("load", recolor);
       active.removeEventListener("pointermove", move);
       active.removeEventListener("pointerenter", enter);
       active.removeEventListener("pointerleave", leave);
