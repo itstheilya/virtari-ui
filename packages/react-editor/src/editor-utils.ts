@@ -102,17 +102,31 @@ import { isSafeLinkUrl } from "./safe-url";
 import {
   $createEditorMediaNode,
   type EditorMediaKind,
+  type EditorMediaOptions,
 } from "./EditorMediaNode";
+import { $createEditorCalloutNode } from "./nodes/EditorCalloutNode";
+import { hasBlockForm, markBlockFresh } from "./nodes/block-edit";
+import { $createEditorToggle } from "./nodes/commands";
+import { $createEditorBlockNode } from "./nodes/EditorBlockNode";
+import { restoreUnknownEditorNodes } from "./nodes/preserve";
 
 export type EditorInsertBlockKind =
   | EditorBlockType
+  | "callout"
+  | "carousel"
   | "divider"
   | "embed"
+  | "file"
   | "image"
+  | "math"
+  | "steps"
   | "table"
+  | "tabs"
+  | "toc"
+  | "toggle"
   | "video";
 
-export interface EditorMediaPayload {
+export interface EditorMediaPayload extends EditorMediaOptions {
   alt?: string;
   src: string;
 }
@@ -281,10 +295,12 @@ export function buildEditorChangePayload(
       markdown = $convertToMarkdownString(markdownTransformers);
     }
     isEmpty = !hasTextContent(text);
-  });
+    // Naming the editor lets a toggle write its blocks with this editor's transformers.
+  }, { editor });
 
+  // Nodes kept for an editor that could not build them go out as they came in.
   const json = includeJson
-    ? (editorState.toJSON() as SerializedEditorState)
+    ? restoreUnknownEditorNodes(editorState.toJSON() as SerializedEditorState)
     : null;
 
   return {
@@ -409,7 +425,7 @@ export function readSourceValue(
   mode: Exclude<EditorMode, "rich-text">,
   markdownTransformers: Transformer[],
 ) {
-  return editor.getEditorState().read(() => {
+  return editor.read(() => {
     const root = $getRoot();
     const existingCodeNode = getSourceModeCodeNode(root, mode);
 
@@ -1117,6 +1133,24 @@ function createBlockInsertion(kind: EditorInsertBlockKind) {
         focusNode: quote,
       };
     }
+    case "callout": {
+      const callout = $createEditorCalloutNode("info");
+
+      callout.append($createTextNode(""));
+      return {
+        nodes: [callout],
+        focusNode: callout,
+      };
+    }
+    case "toggle": {
+      const { toggle, title } = $createEditorToggle();
+
+      title.append($createTextNode(""));
+      return {
+        nodes: [toggle],
+        focusNode: title,
+      };
+    }
     case "code": {
       const code = $createCodeNode(DEFAULT_CODE_LANGUAGE);
       const paragraph = createSelectableParagraph();
@@ -1147,6 +1181,19 @@ function createBlockInsertion(kind: EditorInsertBlockKind) {
         focusNode: paragraph,
       };
     }
+    case "carousel":
+    case "file":
+    case "math":
+    case "steps":
+    case "tabs":
+    case "toc": {
+      const paragraph = createSelectableParagraph();
+
+      return {
+        nodes: [$createEditorBlockNode({ type: kind }), paragraph],
+        focusNode: paragraph,
+      };
+    }
     case "image":
     case "embed":
     case "video": {
@@ -1172,6 +1219,25 @@ export function insertBlock(
 
     insertAfterNode(targetNode, nodes);
     focusNode.select();
+    // An empty one opens its form.
+    if (hasBlockForm(kind)) markBlockFresh(editor, nodes[0]!.getKey());
+  });
+}
+
+/** A formula inside the line, at the caret. Selected words become its source. */
+export function insertInlineFormula(editor: LexicalEditor) {
+  editor.update(() => {
+    const selection = $getSelection();
+
+    if (!$isRangeSelection(selection)) return;
+
+    const node = $createEditorBlockNode(
+      { type: "math", text: selection.getTextContent().trim() },
+      true,
+    );
+
+    selection.insertNodes([node]);
+    markBlockFresh(editor, node.getKey());
   });
 }
 
@@ -1183,7 +1249,12 @@ export function insertMediaBlock(
 ) {
   editor.update(() => {
     const targetNode = resolveInsertionTargetNode(targetBlockElement);
-    const media = $createEditorMediaNode(kind, payload.src, payload.alt ?? "");
+    const media = $createEditorMediaNode(
+      kind,
+      payload.src,
+      payload.alt ?? "",
+      payload,
+    );
     const paragraph = createSelectableParagraph();
 
     insertAfterNode(targetNode, [media, paragraph]);

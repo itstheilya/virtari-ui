@@ -12,23 +12,38 @@ import {
 import { useMemo, useState } from "react";
 import {
   Icon,
+  IconAlertOctagon,
+  IconAlertTriangle,
+  IconBulb,
+  IconCaretRight,
   IconCode,
   IconH1,
   IconH2,
   IconH3,
+  IconInfoCircle,
   IconList,
   IconListCheck,
   IconListNumbers,
+  IconListTree,
+  IconLayoutNavbar,
+  IconMath,
+  IconMathFunction,
+  IconNote,
+  IconPaperclip,
   IconQuote,
   IconSeparatorHorizontal,
+  IconSlideshow,
+  IconStairs,
   IconTable,
   IconTypography,
 } from "@virtari-packages/react-icons";
 import { useEditorConfig } from "./context";
+import { applyCallout, applyToggle } from "./nodes/commands";
 import {
   applyBlockType,
   insertBlock,
   insertDefaultTable,
+  insertInlineFormula,
   toggleBulletList,
   toggleCheckList,
   toggleNumberList,
@@ -104,6 +119,58 @@ export function EditorSlashMenu({
         },
       ];
 
+      // Inside a callout these change its tone.
+      next.push(
+        {
+          key: "callout",
+          title: "Callout",
+          description: "A tinted box for a note.",
+          keywords: ["info", "note", "aside", "alert"],
+          icon: IconInfoCircle,
+          run: (currentEditor) => applyCallout(currentEditor, "info"),
+        },
+        {
+          key: "callout-success",
+          title: "Tip callout",
+          description: "A callout for advice that helps.",
+          keywords: ["success", "tip", "callout"],
+          icon: IconBulb,
+          run: (currentEditor) => applyCallout(currentEditor, "success"),
+        },
+        {
+          key: "callout-warning",
+          title: "Warning callout",
+          description: "A callout for something to watch.",
+          keywords: ["warning", "caution", "callout"],
+          icon: IconAlertTriangle,
+          run: (currentEditor) => applyCallout(currentEditor, "warning"),
+        },
+        {
+          key: "callout-danger",
+          title: "Danger callout",
+          description: "A callout for something that can go wrong.",
+          keywords: ["danger", "error", "callout"],
+          icon: IconAlertOctagon,
+          run: (currentEditor) => applyCallout(currentEditor, "danger"),
+        },
+        {
+          key: "callout-neutral",
+          title: "Plain callout",
+          description: "A callout with no tone.",
+          keywords: ["neutral", "important", "callout"],
+          icon: IconNote,
+          run: (currentEditor) => applyCallout(currentEditor, "neutral"),
+        },
+        {
+          key: "toggle",
+          title: "Toggle",
+          description: "A section that folds under its title.",
+          keywords: ["details", "collapse", "accordion", "fold"],
+          icon: IconCaretRight,
+          run: (currentEditor) => applyToggle(currentEditor),
+        },
+      );
+
       if (features.lists) {
         next.push(
           {
@@ -167,6 +234,70 @@ export function EditorSlashMenu({
           icon: IconTable,
           run: (currentEditor) => insertDefaultTable(currentEditor),
         });
+      }
+
+      next.push(
+        {
+          key: "math",
+          title: "Formula",
+          description: "A formula on its own line, in LaTeX.",
+          keywords: ["math", "equation", "latex", "katex"],
+          icon: IconMathFunction,
+          run: (currentEditor) => insertBlock(currentEditor, "math"),
+        },
+        {
+          key: "math-inline",
+          title: "Formula in the line",
+          description: "A formula between words.",
+          keywords: ["math", "equation", "latex", "inline"],
+          icon: IconMath,
+          run: (currentEditor) => insertInlineFormula(currentEditor),
+        },
+        {
+          key: "toc",
+          title: "Table of contents",
+          description: "The headings of this document, as links.",
+          keywords: ["contents", "outline", "toc"],
+          icon: IconListTree,
+          run: (currentEditor) => insertBlock(currentEditor, "toc"),
+        },
+        {
+          key: "tabs",
+          title: "Tabs",
+          description: "Texts that share one place.",
+          keywords: ["tab", "switch"],
+          icon: IconLayoutNavbar,
+          run: (currentEditor) => insertBlock(currentEditor, "tabs"),
+        },
+        {
+          key: "steps",
+          title: "Steps",
+          description: "Numbered steps with a title and a text.",
+          keywords: ["stepper", "guide", "how to"],
+          icon: IconStairs,
+          run: (currentEditor) => insertBlock(currentEditor, "steps"),
+        },
+      );
+
+      if (features.media) {
+        next.push(
+          {
+            key: "file",
+            title: "File",
+            description: "A file to download.",
+            keywords: ["attachment", "upload", "pdf", "document"],
+            icon: IconPaperclip,
+            run: (currentEditor) => insertBlock(currentEditor, "file"),
+          },
+          {
+            key: "carousel",
+            title: "Carousel",
+            description: "Slides with pictures and text.",
+            keywords: ["slides", "gallery", "slider"],
+            icon: IconSlideshow,
+            run: (currentEditor) => insertBlock(currentEditor, "carousel"),
+          },
+        );
       }
 
       return next;

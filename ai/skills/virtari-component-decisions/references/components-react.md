@@ -43,8 +43,7 @@ One row per package. Read the package skill for exact exports and props.
 
 | Skill | Main exports | Use for |
 | --- | --- | --- |
-| `virtari-react-editor` | `EditorComposer`, `EditorSurface`, `EditorMediaNode`, `SerializedEditorMediaNode`, `EditorBlockToolsPlacement`, `EditorChangePayload`, `EditorCharset`, `EditorColorSwatch` | Lexical rich-text editor with a composable core, optional productivity chrome, source modes and field integration. |
-| `virtari-react-yoopta-editor` | `YooptaEditor`, `YooptaPath`, `YooptaPathIndex`, `YooptaBlockData`, `YooptaBlock`, `YooptaPlugin`, `YooEditor`, `Blocks` | Yoopta block editor with Virtari chrome and plugins, distinct document state and extension exports. |
+| `virtari-react-editor` | `EditorComposer`, `EditorSurface`, `EditorMediaNode`, `SerializedEditorMediaNode`, `EditorBlockNode`, `EditorCalloutNode`, `EditorMentionNode`, `EditorToggleContentNode` | Lexical rich-text editor with a composable core, optional productivity chrome, source modes and field integration. |
 
 ## feedback
 
@@ -54,7 +53,7 @@ One row per package. Read the package skill for exact exports and props.
 | `virtari-react-empty-state` | `EmptyState`, `EmptyStateIcon`, `EmptyStateTitle`, `EmptyStateDescription`, `EmptyStateActions` | Compose empty or no-results views with a decorative illustration, clear title, description and recovery actions. |
 | `virtari-react-error-page` | `ErrorPage`, `ErrorPageActions`, `ErrorPageDescription`, `ErrorPageDetails`, `ErrorPageMedia`, `ErrorPageTitle`, `ErrorPageFill`, `ErrorPageArt` | Show a full-height, centered page for a crash, a missing page, no access, no connection or maintenance, and catch render errors with the error boundary that shows it. |
 | `virtari-react-progress` | `Progress` | Show determinate or indeterminate progress with tokenized tracks, optional percentages and restrained animation. |
-| `virtari-react-skeleton` | `Skeleton`, `SkeletonSwap` | Reserve loading geometry using rectangular or circular placeholders sized to the forthcoming content. |
+| `virtari-react-skeleton` | `Skeleton`, `SkeletonGroup`, `SkeletonSwap` | Reserve loading geometry using rectangular or circular placeholders sized to the forthcoming content, lit by one wave of light. |
 | `virtari-react-spinner` | `Spinner` | Display accessible indeterminate activity with six visual variants, token sizes and localized status text. |
 
 ## forms
@@ -88,9 +87,10 @@ One row per package. Read the package skill for exact exports and props.
 | Skill | Main exports | Use for |
 | --- | --- | --- |
 | `virtari-surface-bordered` | no component | The bordered surface mode as its own install, for data-heavy screens such as tables, settings and admin tools. Surfaces separate by a line. |
+| `virtari-surface-crystal-glass` | no component | The Crystal glass surface mode as its own install: liquid glass that is light enough for a long page on a phone. What moves under the finger is live, the rest is drawn once. |
 | `virtari-surface-elevated` | no component | The elevated surface mode as its own install, for card-based and marketing layouts. Surfaces separate by a shadow. |
 | `virtari-surface-glass` | no component | The glass surface mode as its own install, for interfaces over media or a colorful backdrop. Surfaces separate by a blurred backdrop. |
-| `virtari-surface-liquid-glass` | `GlassPart`, `GlassMaterial`, `GlassOptics`, `GlassLook`, `GlassSurface` | The liquid glass surface mode as its own install, for interfaces that should look like one lit sheet of glass. Surfaces separate by liquid glass, on surfaces and controls. |
+| `virtari-surface-liquid-glass` | `GlassPart`, `GlassMaterial`, `GlassOptics`, `GlassLook`, `GlassSurface`, `GlassPlan`, `GlassPlanHost` | The liquid glass surface mode as its own install, for interfaces that should look like one lit sheet of glass. Surfaces separate by liquid glass, on surfaces and controls. |
 
 ## foundations
 

@@ -1588,10 +1588,13 @@
       "title": "Editor",
       "description": "A block editor made of native text inputs, with no outside dependency, that runs in Expo Go: headings, nested lists, to-dos, quotes, callouts, toggles, tables, code, images, your own blocks, marks with colors, mentions, comments, find and replace, block selection, and Markdown and HTML in and out.",
       "registryDependencies": [
+        "@virtari-native/carousel",
         "@virtari-native/code",
         "@virtari-native/editor-toolbar",
         "@virtari-native/icons",
+        "@virtari-native/tabs",
         "@virtari-native/virtari-core",
+        "@virtari-native/virtari-editor-document",
         "@virtari-native/virtari-license",
         "@virtari-native/virtari-primitives",
         "@virtari-native/virtari-utils"
@@ -1639,6 +1642,11 @@
           "path": "registry/virtari/editor/EditorBlock.tsx",
           "type": "registry:file",
           "target": "~/src/virtari/components/editor/EditorBlock.tsx"
+        },
+        {
+          "path": "registry/virtari/editor/ExtraBlock.tsx",
+          "type": "registry:file",
+          "target": "~/src/virtari/components/editor/ExtraBlock.tsx"
         },
         {
           "path": "registry/virtari/editor/FindBar.tsx",
@@ -1691,21 +1699,6 @@
           "target": "~/src/virtari/components/editor/history.ts"
         },
         {
-          "path": "registry/virtari/editor/html-tokens.ts",
-          "type": "registry:file",
-          "target": "~/src/virtari/components/editor/html-tokens.ts"
-        },
-        {
-          "path": "registry/virtari/editor/html-write.ts",
-          "type": "registry:file",
-          "target": "~/src/virtari/components/editor/html-write.ts"
-        },
-        {
-          "path": "registry/virtari/editor/html.ts",
-          "type": "registry:file",
-          "target": "~/src/virtari/components/editor/html.ts"
-        },
-        {
           "path": "registry/virtari/editor/icons.ts",
           "type": "registry:file",
           "target": "~/src/virtari/components/editor/icons.ts"
@@ -1721,26 +1714,6 @@
           "target": "~/src/virtari/components/editor/labels.ts"
         },
         {
-          "path": "registry/virtari/editor/markdown-read.ts",
-          "type": "registry:file",
-          "target": "~/src/virtari/components/editor/markdown-read.ts"
-        },
-        {
-          "path": "registry/virtari/editor/markdown.ts",
-          "type": "registry:file",
-          "target": "~/src/virtari/components/editor/markdown.ts"
-        },
-        {
-          "path": "registry/virtari/editor/marks.ts",
-          "type": "registry:file",
-          "target": "~/src/virtari/components/editor/marks.ts"
-        },
-        {
-          "path": "registry/virtari/editor/model.ts",
-          "type": "registry:file",
-          "target": "~/src/virtari/components/editor/model.ts"
-        },
-        {
           "path": "registry/virtari/editor/paste.ts",
           "type": "registry:file",
           "target": "~/src/virtari/components/editor/paste.ts"
@@ -1751,11 +1724,6 @@
           "target": "~/src/virtari/components/editor/row-types.ts"
         },
         {
-          "path": "registry/virtari/editor/safe-url.ts",
-          "type": "registry:file",
-          "target": "~/src/virtari/components/editor/safe-url.ts"
-        },
-        {
           "path": "registry/virtari/editor/shortcuts.ts",
           "type": "registry:file",
           "target": "~/src/virtari/components/editor/shortcuts.ts"
@@ -1764,11 +1732,6 @@
           "path": "registry/virtari/editor/tools.tsx",
           "type": "registry:file",
           "target": "~/src/virtari/components/editor/tools.tsx"
-        },
-        {
-          "path": "registry/virtari/editor/types.ts",
-          "type": "registry:file",
-          "target": "~/src/virtari/components/editor/types.ts"
         },
         {
           "path": "registry/virtari/editor/typing.ts",
@@ -1803,69 +1766,119 @@
       ]
     },
     {
-      "name": "editor-rich",
-      "type": "registry:ui",
-      "title": "Editor Rich",
-      "description": "RichEditor and RichText: a rich text editor that is one native text input, built on react-native-enriched-html, with HTML in and out, a themed document, mentions, images, links, colors and a formatting bar. An optional package that needs a development build.",
-      "registryDependencies": [
-        "@virtari-native/editor-toolbar",
-        "@virtari-native/icons",
-        "@virtari-native/virtari-core",
-        "@virtari-native/virtari-license",
-        "@virtari-native/virtari-primitives",
-        "@virtari-native/virtari-utils"
-      ],
-      "dependencies": [
-        "@tabler/icons-react-native@^3.62.0",
-        "react-native-enriched-html@^1.3.1"
-      ],
-      "docs": "Import from \"./src/virtari/components/editor-rich\". The source is yours to edit.",
+      "name": "virtari-editor-document",
+      "type": "registry:lib",
+      "title": "Editor Document",
+      "description": "The document every Virtari editor can open, as plain TypeScript with no React and no react-native: its types, the functions that change it, and HTML and Markdown in and out. For a converter, a server or a reader that must not load the editor.",
+      "docs": "Import from \"./src/virtari/lib/editor-document\". The source is yours to edit.",
       "author": "Virtari",
       "files": [
         {
-          "path": "registry/virtari/editor-rich/RichEditor.tokens.ts",
+          "path": "registry/virtari/virtari-editor-document/colors.ts",
           "type": "registry:file",
-          "target": "~/src/virtari/components/editor-rich/RichEditor.tokens.ts"
+          "target": "~/src/virtari/lib/editor-document/colors.ts"
         },
         {
-          "path": "registry/virtari/editor-rich/RichEditor.tsx",
+          "path": "registry/virtari/virtari-editor-document/html-tokens.ts",
           "type": "registry:file",
-          "target": "~/src/virtari/components/editor-rich/RichEditor.tsx"
+          "target": "~/src/virtari/lib/editor-document/html-tokens.ts"
         },
         {
-          "path": "registry/virtari/editor-rich/RichText.tsx",
+          "path": "registry/virtari/virtari-editor-document/html-write.ts",
           "type": "registry:file",
-          "target": "~/src/virtari/components/editor-rich/RichText.tsx"
+          "target": "~/src/virtari/lib/editor-document/html-write.ts"
         },
         {
-          "path": "registry/virtari/editor-rich/colors.ts",
+          "path": "registry/virtari/virtari-editor-document/html.ts",
           "type": "registry:file",
-          "target": "~/src/virtari/components/editor-rich/colors.ts"
+          "target": "~/src/virtari/lib/editor-document/html.ts"
         },
         {
-          "path": "registry/virtari/editor-rich/engine.ts",
+          "path": "registry/virtari/virtari-editor-document/index.ts",
           "type": "registry:file",
-          "target": "~/src/virtari/components/editor-rich/engine.ts"
+          "target": "~/src/virtari/lib/editor-document/index.ts"
         },
         {
-          "path": "registry/virtari/editor-rich/index.ts",
+          "path": "registry/virtari/virtari-editor-document/markdown-read.ts",
           "type": "registry:file",
-          "target": "~/src/virtari/components/editor-rich/index.ts"
+          "target": "~/src/virtari/lib/editor-document/markdown-read.ts"
         },
         {
-          "path": "registry/virtari/editor-rich/labels.ts",
+          "path": "registry/virtari/virtari-editor-document/markdown.ts",
           "type": "registry:file",
-          "target": "~/src/virtari/components/editor-rich/labels.ts"
+          "target": "~/src/virtari/lib/editor-document/markdown.ts"
         },
         {
-          "path": "registry/virtari/editor-rich/sanitize.ts",
+          "path": "registry/virtari/virtari-editor-document/marks.ts",
           "type": "registry:file",
-          "target": "~/src/virtari/components/editor-rich/sanitize.ts"
+          "target": "~/src/virtari/lib/editor-document/marks.ts"
         },
         {
-          "path": "registry/virtari/editor-rich/tools.tsx",
+          "path": "registry/virtari/virtari-editor-document/model.ts",
           "type": "registry:file",
-          "target": "~/src/virtari/components/editor-rich/tools.tsx"
+          "target": "~/src/virtari/lib/editor-document/model.ts"
+        },
+        {
+          "path": "registry/virtari/virtari-editor-document/safe-url.ts",
+          "type": "registry:file",
+          "target": "~/src/virtari/lib/editor-document/safe-url.ts"
+        },
+        {
+          "path": "registry/virtari/virtari-editor-document/types.ts",
+          "type": "registry:file",
+          "target": "~/src/virtari/lib/editor-document/types.ts"
+        }
+      ],
+      "registryDependencies": [
+        "@virtari-native/virtari-license"
+      ]
+    },
+    {
+      "name": "editor-formats",
+      "type": "registry:ui",
+      "title": "Editor Formats",
+      "description": "Opens and saves documents that were not made on a phone: Lexical JSON of the web editor (react-editor) and Yoopta JSON of the block editor Virtari had on the web before to the native editor's document and back with nothing lost, plus one door that tells which format a stored document is in. Plain TypeScript that stands on native-editor-document alone: no React, no react-native and none of the editor's components come with it, so a server can run it.",
+      "registryDependencies": [
+        "@virtari-native/virtari-editor-document",
+        "@virtari-native/virtari-license"
+      ],
+      "docs": "Import from \"./src/virtari/components/editor-formats\". The source is yours to edit.",
+      "author": "Virtari",
+      "files": [
+        {
+          "path": "registry/virtari/editor-formats/colors.ts",
+          "type": "registry:file",
+          "target": "~/src/virtari/components/editor-formats/colors.ts"
+        },
+        {
+          "path": "registry/virtari/editor-formats/document.ts",
+          "type": "registry:file",
+          "target": "~/src/virtari/components/editor-formats/document.ts"
+        },
+        {
+          "path": "registry/virtari/editor-formats/index.ts",
+          "type": "registry:file",
+          "target": "~/src/virtari/components/editor-formats/index.ts"
+        },
+        {
+          "path": "registry/virtari/editor-formats/lexical.ts",
+          "type": "registry:file",
+          "target": "~/src/virtari/components/editor-formats/lexical.ts"
+        },
+        {
+          "path": "registry/virtari/editor-formats/native.ts",
+          "type": "registry:file",
+          "target": "~/src/virtari/components/editor-formats/native.ts"
+        },
+        {
+          "path": "registry/virtari/editor-formats/shared.ts",
+          "type": "registry:file",
+          "target": "~/src/virtari/components/editor-formats/shared.ts"
+        },
+        {
+          "path": "registry/virtari/editor-formats/yoopta.ts",
+          "type": "registry:file",
+          "target": "~/src/virtari/components/editor-formats/yoopta.ts"
         }
       ]
     },
@@ -4602,6 +4615,31 @@
       ]
     },
     {
+      "name": "surface-crystal-glass",
+      "type": "registry:lib",
+      "title": "Surface Crystal Glass",
+      "description": "The crystal glass surface mode for Virtari Native: liquid glass that is light enough to scroll. Moving selections, bars and overlays are live glass, and controls, fields and cards hold still while the page moves.",
+      "registryDependencies": [
+        "@virtari-native/surface-liquid-glass",
+        "@virtari-native/virtari-license",
+        "@virtari-native/virtari-tokens"
+      ],
+      "docs": "Import its mode from \"./src/virtari/surfaces/crystal-glass\" and pass it to the provider: <VirtariProvider surfaceStyle={…}>. Install only the modes the app uses.",
+      "author": "Virtari",
+      "files": [
+        {
+          "path": "registry/virtari/surface-crystal-glass/CrystalMaterial.tsx",
+          "type": "registry:file",
+          "target": "~/src/virtari/surfaces/crystal-glass/CrystalMaterial.tsx"
+        },
+        {
+          "path": "registry/virtari/surface-crystal-glass/index.ts",
+          "type": "registry:file",
+          "target": "~/src/virtari/surfaces/crystal-glass/index.ts"
+        }
+      ]
+    },
+    {
       "name": "surface-elevated",
       "type": "registry:lib",
       "title": "Surface Elevated",
@@ -5549,7 +5587,7 @@
         "@virtari-native/drawer",
         "@virtari-native/dropdown-menu",
         "@virtari-native/editor",
-        "@virtari-native/editor-rich",
+        "@virtari-native/editor-formats",
         "@virtari-native/editor-toolbar",
         "@virtari-native/empty-state",
         "@virtari-native/error-page",
@@ -5602,6 +5640,7 @@
         "@virtari-native/virtari-charts-core",
         "@virtari-native/virtari-color-engine",
         "@virtari-native/virtari-core",
+        "@virtari-native/virtari-editor-document",
         "@virtari-native/virtari-license",
         "@virtari-native/virtari-primitives",
         "@virtari-native/virtari-shaders-core",

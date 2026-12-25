@@ -133,6 +133,24 @@ describe("find and replace", () => {
     expect(all.blocks[2]).toBe(value.blocks[2]);
     expect(replaceMatches(value, [], "x")).toBe(value);
   });
+  test("looks into tabs, steps and slides, and keeps what an item holds besides its words", () => {
+    const source = { format: "yoopta" as const, data: { props: { icon: "star" } } };
+    const items: EditorValue = { version: 1, blocks: [
+      block({ id: "tabs", type: "tabs", items: [{ id: "i1", title: { text: "Cat" }, body: { text: "a cat", marks: [{ type: "bold", start: 2, end: 5 }] }, source }, { id: "i2", title: { text: "Dog" } }] }),
+      block({ id: "steps", type: "steps", items: [{ id: "s1", body: { text: "feed the cat" } }] }),
+      block({ id: "slides", type: "carousel", items: [{ id: "c1", title: { text: "cats" }, image: { src: "https://a.b/c.png" } }] }),
+    ] };
+    const matches = findMatches(items, "cat");
+    expect(matches.map((match) => [match.key, match.start])).toEqual([["tabs/i1:title", 0], ["tabs/i1:body", 2], ["steps/s1:body", 9], ["slides/c1:title", 0]]);
+    const all = replaceMatches(items, matches, "ox");
+    expect(all.blocks[0]!.items![0]).toEqual({ id: "i1", title: { text: "ox" }, body: { text: "a ox", marks: [{ type: "bold", start: 2, end: 4 }] }, source });
+    expect(all.blocks[0]!.items![1]).toBe(items.blocks[0]!.items![1]);
+    expect(all.blocks[1]!.items![0]!.body!.text).toBe("feed the ox");
+    expect(all.blocks[2]!.items![0]).toMatchObject({ title: { text: "oxs" }, image: { src: "https://a.b/c.png" } });
+    const one = replaceMatches(items, [matches[2]!], "dog");
+    expect(one.blocks[0]).toBe(items.blocks[0]);
+    expect(one.blocks[1]!.items![0]!.body!.text).toBe("feed the dog");
+  });
 });
 
 describe("colors", () => {
@@ -141,9 +159,9 @@ describe("colors", () => {
     expect(textColor(light, "blue")).toBe(light.color.infoText);
     expect(textColor(dark, "blue")).toBe(dark.color.infoText);
     expect(textColor(light, "blue")).not.toBe(textColor(dark, "blue"));
-    expect(highlightColor(light, "yellow")).toBe(light.color.warningBg);
+    expect(highlightColor(light, "yellow")).toBe(light.color.warningBgHover);
     expect(textColor(light, "#3366FF")).toBe("#3366ff");
-    expect(highlightColor(light, "#3366ff")).toBe("rgba(51, 102, 255, 0.35)");
+    expect(highlightColor(light, "#3366ff")).toBe("#3366ff");
     expect(textColor(light, undefined)).toBeUndefined();
     expect(textColor(light, "url(javascript:1)")).toBeUndefined();
   });

@@ -64,7 +64,7 @@ Gestures use the hooks of Gesture Handler 3 (`usePanGesture({ onActivate, onUpda
 - `native-travel`: `useTravel` (a selection indicator that springs between items and can be dragged), `TravelDrop` and `GlassDrop` (the clear drop it becomes in liquid glass)
 - `native-icons`: `<Icon icon={IconCheck} />`; import each icon by itself, `import IconCheck from "@tabler/icons-react-native/IconCheck"`, because the package index loads thousands
 - `native-text`: `Text`, `Heading`
-- `native-surface-bordered`, `-elevated`, `-glass`, `-liquid-glass`: one mode object each, for `surfaceStyle`. Only an app imports them
+- `native-surface-bordered`, `-elevated`, `-glass`, `-liquid-glass`, `-crystal-glass`: one mode object each, for `surfaceStyle`. Only an app imports them
 
 ## Checks
 

@@ -21,19 +21,22 @@ import { ToolbarChoicePanel, ToolbarColorPanel, type ToolbarChoice, type Toolbar
 import { COLOR_KEYS, highlightColor, textColor } from "./colors";
 import { BLOCK_ICONS, MARK_ICONS, alignIcon } from "./icons";
 import type { EditorLabels } from "./labels";
-import { TOGGLE_MARKS, isTextBlock, type EditorUnit } from "./model";
+import { TOGGLE_MARKS, isTextBlock, tableActionBlocked, type EditorUnit } from "@virtari-packages/native-editor-document";
 import type { EditorBlockRenderer } from "./row-types";
-import type { EditorAlignment, EditorBlockType, EditorSelection, EditorTableAction, EditorToggleMark, EditorTyping } from "./types";
+import type { EditorAlignment, EditorBlockType, EditorSelection, EditorTableAction, EditorToggleMark, EditorTyping } from "@virtari-packages/native-editor-document";
 import type { EditorActions } from "./useActions";
 
 /** A feature of the formatting bar. Leave one out and its button, its shortcut and what it makes when pasted are gone. */
 export type EditorTool =
-  | "blocks" | "bold" | "italic" | "underline" | "strike" | "code" | "link" | "color" | "highlight" | "align" | "indent" | "comment" | "history" | "find" | "select";
+  | "blocks" | "bold" | "italic" | "underline" | "strike" | "code" | "sub" | "sup" | "link" | "color" | "highlight" | "align" | "indent" | "comment" | "history" | "find" | "select";
 
-export const ALL_TOOLS: EditorTool[] = ["blocks", "bold", "italic", "underline", "strike", "code", "link", "color", "highlight", "align", "indent", "comment", "history", "find", "select"];
+export const ALL_TOOLS: EditorTool[] = ["blocks", "bold", "italic", "underline", "strike", "code", "sub", "sup", "link", "color", "highlight", "align", "indent", "comment", "history", "find", "select"];
 
 const ALIGNS: Array<Exclude<EditorAlignment, "left" | "right">> = ["start", "center", "end", "justify"];
-const TABLE_ACTIONS: EditorTableAction[] = ["rowAbove", "rowBelow", "columnBefore", "columnAfter", "rowUp", "rowDown", "columnBack", "columnForward", "removeRow", "removeColumn", "header"];
+const TABLE_ACTIONS: EditorTableAction[] = ["rowAbove", "rowBelow", "columnBefore", "columnAfter", "rowUp", "rowDown", "columnBack", "columnForward", "mergeRight", "mergeDown", "split", "removeRow", "removeColumn", "header"];
+/** Built-in blocks an app may draw itself. Such an entry of `renderBlock` is not a kind of embed, so it is not listed as one. */
+const OWN_DRAWN = ["video", "file", "math", "toc", "tabs", "steps", "carousel"];
+const SCRIPTS = ["sub", "sup"] as const;
 
 export interface ToolsState {
   theme: Theme;
@@ -58,8 +61,8 @@ export interface ToolsState {
 /** The entries of the block list: built-in kinds, then the app's own. */
 export function blockChoices({ blockTypes, renderBlock, labels }: Pick<ToolsState, "blockTypes" | "renderBlock" | "labels">, current?: EditorBlockType): ToolbarChoice[] {
   return [
-    ...blockTypes.filter((type) => type !== "embed").map((type) => ({ key: type, label: labels.blocks[type], icon: BLOCK_ICONS[type], selected: type === current })),
-    ...Object.entries(renderBlock ?? {}).filter(([, renderer]) => renderer.label).map(([kind, renderer]) => ({ key: `embed:${kind}`, label: renderer.label!, icon: renderer.icon ?? BLOCK_ICONS.embed })),
+    ...blockTypes.filter((type) => type !== "embed" && type !== "file").map((type) => ({ key: type, label: labels.blocks[type], icon: BLOCK_ICONS[type], selected: type === current })),
+    ...Object.entries(renderBlock ?? {}).filter(([kind, renderer]) => renderer.label && !OWN_DRAWN.includes(kind)).map(([kind, renderer]) => ({ key: `embed:${kind}`, label: renderer.label!, icon: renderer.icon ?? BLOCK_ICONS.embed })),
   ];
 }
 
@@ -78,7 +81,7 @@ export function editorTools(state: ToolsState): ToolbarGroup[] {
     const has = (tool: EditorTool) => tools.includes(tool);
     if (picked) {
       const none = !picked.length;
-      const textTypes = blockTypes.filter((type) => !["divider", "image", "table", "embed"].includes(type));
+      const textTypes = blockTypes.filter((type) => !["divider", "image", "table", "embed", ...OWN_DRAWN].includes(type));
       return [
         { key: "move", items: [
           { type: "action", key: "up", label: labels.moveUp, icon: IconArrowUp, disabled: none, onPress: () => actions.pickedMove(-1) },
@@ -95,18 +98,34 @@ export function editorTools(state: ToolsState): ToolbarGroup[] {
     }
 
     const block = current?.block;
-    const marks = current !== null && (Boolean(current.cell) || (isTextBlock(block!) && block!.type !== "code"));
+    const inner = Boolean(current?.cell || current?.item);
+    const marks = current !== null && (inner || (isTextBlock(block!) && block!.type !== "code"));
     const ranged = selection.start !== selection.end;
     const groups: ToolbarGroup[] = [];
     const choices = blockChoices({ blockTypes, renderBlock, labels }, block?.type);
     if (has("blocks") && choices.length > 1) {
       groups.push({ key: "blocks", items: [{
-        type: "menu", key: "blocks", label: labels.turnInto, icon: block && !current?.cell ? BLOCK_ICONS[block.type] : IconPlus, disabled: !current,
+        type: "menu", key: "blocks", label: labels.turnInto, icon: block && !inner ? BLOCK_ICONS[block.type] : IconPlus, disabled: !current,
         panel: (close) => <ToolbarChoicePanel label={labels.turnInto} options={choices} onSelect={(key) => { chooseBlock(actions, key); close(); }} />,
       }] });
     }
 
-    const text: ToolbarItem[] = TOGGLE_MARKS.filter(has).map((type) => ({ type: "action", key: type, label: labels.marks[type], icon: MARK_ICONS[type], selected: Boolean(active[type]), disabled: !marks, onPress: () => actions.mark(type) }));
+    const text: ToolbarItem[] = TOGGLE_MARKS.filter((type) => has(type) && type !== "sub" && type !== "sup").map((type) => ({ type: "action", key: type, label: labels.marks[type], icon: MARK_ICONS[type], selected: Boolean(active[type]), disabled: !marks, onPress: () => actions.mark(type) }));
+    // Raised and lowered text share one button, so the bar stays short.
+    const scripts = SCRIPTS.filter(has);
+    if (scripts.length) {
+      const on = scripts.find((type) => active[type]);
+      text.push({
+        type: "menu", key: "script", label: labels.script, icon: MARK_ICONS[on ?? "sup"], selected: Boolean(on), disabled: !marks,
+        panel: (close) => (
+          <ToolbarChoicePanel
+            layout="row" label={labels.script} options={scripts.map((type) => ({ key: type, label: labels.marks[type], icon: MARK_ICONS[type], selected: Boolean(active[type]) }))}
+            // One or the other: text cannot be both.
+            onSelect={(key) => { for (const type of scripts) if (type !== key && active[type]) actions.mark(type); actions.mark(key as EditorToggleMark); close(); }}
+          />
+        ),
+      });
+    }
     if (has("link")) text.push({ type: "action", key: "link", label: labels.marks.link, icon: IconLink, selected: Boolean(active.link), disabled: !marks || !(active.link || ranged), onPress: () => actions.linkOpen() });
     for (const kind of ["color", "highlight"] as const) {
       if (!has(kind)) continue;
@@ -130,21 +149,22 @@ export function editorTools(state: ToolsState): ToolbarGroup[] {
     if (has("align")) {
       const now = block?.align ?? "start";
       layout.push({
-        type: "menu", key: "align", label: labels.alignment, icon: alignIcon(now, rtl), selected: now !== "start", disabled: !block || Boolean(current?.cell) || !isTextBlock(block) || block.type === "code",
+        type: "menu", key: "align", label: labels.alignment, icon: alignIcon(now, rtl), selected: now !== "start", disabled: !block || inner || !isTextBlock(block) || block.type === "code",
         panel: (close) => <ToolbarChoicePanel layout="row" label={labels.alignment} options={ALIGNS.map((key) => ({ key, label: labels.align[key], icon: alignIcon(key, rtl), selected: key === now }))} onSelect={(key) => { actions.align(key as EditorAlignment); close(); }} />,
       });
     }
     if (has("indent")) {
       layout.push(
-        { type: "action", key: "outdent", label: labels.outdent, icon: rtl ? IconIndentIncrease : IconIndentDecrease, disabled: !block || Boolean(current?.cell) || !(block.indent ?? 0), onPress: () => actions.indent(-1) },
-        { type: "action", key: "indent", label: labels.indent, icon: rtl ? IconIndentDecrease : IconIndentIncrease, disabled: !block || Boolean(current?.cell), onPress: () => actions.indent(1) },
+        { type: "action", key: "outdent", label: labels.outdent, icon: rtl ? IconIndentIncrease : IconIndentDecrease, disabled: !block || inner || !(block.indent ?? 0), onPress: () => actions.indent(-1) },
+        { type: "action", key: "indent", label: labels.indent, icon: rtl ? IconIndentDecrease : IconIndentIncrease, disabled: !block || inner, onPress: () => actions.indent(1) },
       );
     }
     if (layout.length) groups.push({ key: "layout", items: layout });
 
     if (current?.cell && block?.table) {
-      const { row, column } = current.cell, rows = block.table.rows.length, columns = block.table.rows[0]!.length;
-      const off: Partial<Record<EditorTableAction, boolean>> = { removeRow: rows < 2, removeColumn: columns < 2, rowUp: !row, rowDown: row === rows - 1, columnBack: !column, columnForward: column === columns - 1 };
+      const { row, column } = current.cell, grid = block.table;
+      // Also what would cut a merged cell in two.
+      const off = Object.fromEntries(TABLE_ACTIONS.map((key) => [key, tableActionBlocked(grid, key, row, column)])) as Partial<Record<EditorTableAction, boolean>>;
       groups.push({ key: "table", items: [{
         type: "menu", key: "table", label: labels.table.tools, icon: IconTableOptions,
         panel: (close) => (

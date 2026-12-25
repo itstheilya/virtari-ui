@@ -70,7 +70,7 @@
     & .vds-otp-input__slot:not([aria-invalid="true"]) {
       border-color: var(--vds-color-success-9);
       --_field-line: transparent;
-      background-color: color-mix(in oklch, var(--vds-color-success-9) 12%, var(--vds-field-bg, var(--vds-color-surface-field, var(--vds-color-surface))));
+      background-color: color-mix(in oklab, var(--vds-color-success-9) 12%, var(--vds-field-bg, var(--vds-color-surface-field, var(--vds-color-surface))));
       transition-duration: var(--vds-duration-fast);
       transition-delay: calc(var(--_otp-index, 0) * 16ms);
       @media (prefers-reduced-motion: reduce) { transition-delay: 0s; }

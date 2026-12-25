@@ -36,7 +36,7 @@ import { EnvironmentContext } from "@virtari-packages/native-core";
 
 - A Portal keeps no context except theme, direction and host. A component must provide its own context again inside.
 - A native modal route is another window. Put a PortalHost inside it.
-- surfaceStyle takes a mode object. Tonal is built in; bordered, elevated, glass and liquidGlass each come from their native-surface package. Left out, the app is tonal.
+- surfaceStyle takes a mode object. Tonal is built in; bordered, elevated, glass, liquidGlass and crystalGlass each come from their native-surface package. Left out, the app is tonal.
 - Hooks outside a provider return the default light theme instead of failing. Overlays do fail, with a message.
 
 ## Exports

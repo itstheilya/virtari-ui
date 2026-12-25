@@ -1,4 +1,4 @@
-import type { SurfaceStyle } from "../App";
+import type { SurfaceChoice, SurfaceStyle } from "../App";
 
 export type SurfaceInfo = {
   id: SurfaceStyle;
@@ -9,6 +9,8 @@ export type SurfaceInfo = {
   why: [en: string, fa: string];
   use: [en: string, fa: string];
 };
+
+type Choice = Pick<SurfaceInfo, "name" | "cue"> & { id: SurfaceChoice };
 
 /** Names and reasoning follow the Virtari color system decision. */
 export const SURFACES: SurfaceInfo[] = [
@@ -38,3 +40,12 @@ export const SURFACES: SurfaceInfo[] = [
     use: ["Touch-first apps with little text", "برنامه‌های لمسی با متن کم"],
   },
 ];
+
+/** What a reader can pick for the whole site: the five styles, and liquid glass that holds still. */
+export const SURFACE_CHOICES: Choice[] = [
+  ...SURFACES,
+  { id: "crystal", name: ["Crystal glass", "شیشهٔ کریستال"], cue: ["Calm light", "نور آرام"] },
+];
+
+/** The styles that need a picture behind them. */
+export const GLASS: ReadonlySet<SurfaceChoice> = new Set<SurfaceChoice>(["glass", "liquid-glass", "crystal"]);

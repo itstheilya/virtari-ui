@@ -144,7 +144,8 @@ test('every checked rule, surface mode and motion role is a catalog record tied 
   assert.ok(design.some(r=>r.checkedBy.startsWith('design.audit'))&&design.some(r=>!r.automatic));
   const styles=fs.readdirSync(new URL('../../packages/',import.meta.url)).filter(d=>d.startsWith('surface-')).map(d=>d.slice(8));
   assert.deepEqual(catalog.modes.map(m=>m.id).sort(),['tonal',...styles].sort());
-  assert.equal(catalog.modes.length,5);
+  assert.equal(catalog.modes.length,6);
+  assert.match(catalog.modes.find(m=>m.id==="crystal-glass").react,/data-surface-style="liquid-glass".*useCrystalGlass\(\)/);
   for(const m of catalog.modes) {assert.ok(m.separatesBy&&m.useFor&&m.never&&m.guidance.length&&m.pitfalls.length,m.id);assert.ok(m.tokenNames.length,m.id);}
   const tokenNames=new Set(catalog.tokens.map(t=>t.name));
   for(const m of catalog.motion) {

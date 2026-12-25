@@ -217,7 +217,9 @@
     align-items: center;
     inline-size: 100%;
     min-inline-size: 0;
+  }
 
+  :is(.vds-input-wrapper, .vds-input-field-control) {
     & > .vds-input-icon {
       position: absolute;
       z-index: 1;

@@ -2,7 +2,7 @@ import { useMemo, useState } from "react";
 import { useEvent } from "@virtari-packages/native-utils";
 import type { EditorCore } from "./core";
 import { findMatches, replaceMatches, type EditorMatch } from "./find";
-import type { EditorDecoration } from "./types";
+import type { EditorDecoration } from "@virtari-packages/native-editor-document";
 
 /** Search over the document: where the query is, which match is current, and replacing. */
 export function useFind(core: EditorCore) {

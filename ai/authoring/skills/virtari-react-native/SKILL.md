@@ -60,7 +60,7 @@ const useStyles = createStyles((t) => ({
 | hover | the pressed state; `onHoverIn` exists only with a pointer |
 | `asChild` | `asChild`, through `Slot` or `Pressable` |
 
-The foundation packages: `native-core` (provider, `useTheme`, `createStyles`, `Surface`, `useDirection`, `useReducedMotion`, `Portal`, field context), `native-tokens` (the theme), `native-utils` (`springTo`, `fadeTo`, `useControllableState`, ref types), `native-primitives` (`Pressable`, `Slot`, `Overlay`, `usePresence`, `useAnchor`, `Collapse`, `FieldFrame`), `native-travel` (`useTravel`, the selection that slides and can be dragged), `native-icons` (`<Icon icon={IconCheck} />`), `native-text` (`Text`, `Heading`), and one package per surface mode other than tonal: `native-surface-bordered`, `native-surface-elevated`, `native-surface-glass`, `native-surface-liquid-glass`.
+The foundation packages: `native-core` (provider, `useTheme`, `createStyles`, `Surface`, `useDirection`, `useReducedMotion`, `Portal`, field context), `native-tokens` (the theme), `native-utils` (`springTo`, `fadeTo`, `useControllableState`, ref types), `native-primitives` (`Pressable`, `Slot`, `Overlay`, `usePresence`, `useAnchor`, `Collapse`, `FieldFrame`), `native-travel` (`useTravel`, the selection that slides and can be dragged), `native-icons` (`<Icon icon={IconCheck} />`), `native-text` (`Text`, `Heading`), and one package per surface mode other than tonal: `native-surface-bordered`, `native-surface-elevated`, `native-surface-glass`, `native-surface-liquid-glass`, `native-surface-crystal-glass`.
 
 ## Rules
 
@@ -80,17 +80,17 @@ Until every rule above has an automatic check, these hold without exception:
 10. **Status is never color alone.** Add an icon, text or shape. A solid fill takes only its own `on…` ink.
 11. **Overlays** use `usePresence`, `Overlay` and `Surface role="overlay"`, with `useAnchor` when they belong to a trigger, and render only while `presence.mounted`.
 
-## The five surface modes
+## The surface modes
 
-Tonal is built in. Every other mode is installed on its own, with `npx virtari add surface-<mode>` (or `npx virtari init --surface <mode>`), and exports one object: `bordered`, `elevated`, `glass` or `liquidGlass`. Install only the mode the app ships.
+Tonal is built in. Every other mode is installed on its own, with `npx virtari add surface-<mode>` (or `npx virtari init --surface <mode>`), and exports one object: `bordered`, `elevated`, `glass`, `liquidGlass` or `crystalGlass`. Install only the mode the app ships.
 
 ```tsx
-import { crystalGlass } from "./virtari/surfaces/liquid-glass"; // or @virtari-packages/native-surface-liquid-glass
+import { liquidGlass } from "./virtari/surfaces/liquid-glass"; // or @virtari-packages/native-surface-liquid-glass
 
-<VirtariProvider surfaceStyle={crystalGlass}>
+<VirtariProvider surfaceStyle={liquidGlass}>
 ```
 
-`crystalGlass` is light enough to scroll on a phone: moving selections, bars and overlays are live, and the rest holds still while things move. `liquidGlass`, from the same package, makes every piece live. Choose it only when the person asks for that.
+`liquidGlass` makes every piece live, on every device. `crystalGlass` is a mode of its own, light enough to scroll on a phone: moving selections, bars and overlays are live, and the rest holds still while things move. Use the one the person named and never swap one for the other. When nobody named one, `crystalGlass` suits an app with long lists.
 
 Set `surfaceStyle` once on the provider, never as a string. A glass mode brings its own material. Components and `Surface` draw the mode; application code uses the same roles in every mode and never imports a mode inside a component.
 

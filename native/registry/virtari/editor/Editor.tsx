@@ -3,22 +3,22 @@ import { Keyboard, Linking, Platform, ScrollView, View, type StyleProp, type Vie
 import { CornerInside, useDirection, useFieldControl, useTheme } from "../../lib/core";
 import { EditorToolbar, ToolbarLinkEntry, type ToolbarSuggestion } from "../editor-toolbar";
 import { fieldFrameStyle, useWindowClass } from "../../lib/primitives";
-import { useEvent, type ScrollViewRef } from "../../lib/utils";
+import { useEvent, type ScrollViewRef, type ViewRef } from "../../lib/utils";
 import { CommentEntry } from "./CommentEntry";
 import { useEditorCore } from "./core";
-import { EDITOR, blockText } from "./Editor.tokens";
+import { EDITOR, FRAME, HeadingsContext, blockText, type EditorHeading } from "./Editor.tokens";
 import { EditorBlockRow } from "./EditorBlock";
 import { FindBar } from "./FindBar";
-import { toHTML } from "./html-write";
+import { toHTML } from "../../lib/editor-document";
 import { mergeLabels, type EditorLabels } from "./labels";
-import { toMarkdown } from "./markdown";
-import { TOGGLE_MARKS, getUnit, hasMark, hiddenBlocks, isTextBlock, markAt, moveBlockNear, ordinalsOf } from "./model";
+import { toMarkdown } from "../../lib/editor-document";
+import { TOGGLE_MARKS, childrenEnd, getUnit, hasMark, headingLevel as levelOf, hiddenBlocks, isTextBlock, markAt, moveBlockNear, ordinalsOf } from "../../lib/editor-document";
 import type { BlockHandlers, EditorBlockRenderer, RowShared } from "./row-types";
 import { shortcutOf, type KeyInfo } from "./shortcuts";
 import { StatusBar } from "./StatusBar";
 import { ALL_TOOLS, blockChoices, chooseBlock, editorTools, type EditorTool } from "./tools";
 import { insertMention } from "./typing";
-import type { EditorAlignment, EditorBlock, EditorBlockType, EditorCommentThread, EditorMarkType, EditorTableAction, EditorToggleMark, EditorValue } from "./types";
+import type { EditorAlignment, EditorBlock, EditorBlockType, EditorCommentThread, EditorMarkType, EditorTableAction, EditorToggleMark, EditorValue } from "../../lib/editor-document";
 import { useActions, type EditorCopy, type EditorImage } from "./useActions";
 import { useEditing } from "./useEditing";
 import { useFind } from "./useFind";
@@ -118,7 +118,7 @@ export interface EditorProps {
   testID?: string;
 }
 
-const ALL_BLOCKS: EditorBlockType[] = ["paragraph", "h1", "h2", "h3", "h4", "h5", "h6", "bullet", "number", "check", "quote", "callout", "toggle", "code", "divider", "table", "image"];
+const ALL_BLOCKS: EditorBlockType[] = ["paragraph", "h1", "h2", "h3", "h4", "h5", "h6", "bullet", "number", "check", "quote", "callout", "toggle", "code", "divider", "table", "image", "video", "toc"];
 const WEB = Platform.OS === "web";
 
 /**
@@ -143,11 +143,11 @@ export function Editor({
   const { value, latest, caret, focused, selection, typing } = core;
 
   const offered = useMemo(() => blockTypes.filter((type) => type !== "image" || Boolean(onRequestImage)), [blockTypes, onRequestImage]);
-  const marks = useMemo<EditorMarkType[]>(() => [...(["bold", "italic", "underline", "strike", "code", "link", "color", "highlight"] as const).filter((type) => tools.includes(type)), "mention", "comment"], [tools]);
+  const marks = useMemo<EditorMarkType[]>(() => [...(["bold", "italic", "underline", "strike", "code", "sub", "sup", "link", "color", "highlight"] as const).filter((type) => tools.includes(type)), "mention", "comment"], [tools]);
   const current = getUnit(value, focused);
-  const marksEnabled = current !== null && (Boolean(current.cell) || (isTextBlock(current.block) && current.block.type !== "code"));
+  const marksEnabled = current !== null && (Boolean(current.cell || current.item) || (isTextBlock(current.block) && current.block.type !== "code"));
   const slashes = slashMenu && tools.includes("blocks") && offered.length > 1;
-  const slash = slashes && current && !current.cell && current.block.type !== "code" ? /^\/([\w ]*)$/.exec(current.block.text)?.[1] ?? null : null;
+  const slash = slashes && current && !current.cell && !current.item && current.block.type !== "code" ? /^\/([\w ]*)$/.exec(current.block.text)?.[1] ?? null : null;
 
   const actions = useActions(core, { slash, onRequestImage, renderBlock, comments, onCommentsChange, onCopyBlocks });
   const input = useEditing(core, { markdownShortcuts, autoLinks, blockTypes: offered, marks, maxLength, onFocus, onBlur });
@@ -159,11 +159,34 @@ export function Editor({
   const [inset, setInset] = useState(0);
   const innerScroll = useRef<ScrollViewRef>(null);
   const scrollRef = scroll ? innerScroll : outerScroll;
-  const { drag, reveal, dragStart, dragScroll } = useScrolling(scrollRef, inset, window.height);
+  const { drag, reveal, jump, dragStart, dragScroll } = useScrolling(scrollRef, inset, window.height);
+  const columnRef = useRef<ViewRef>(null);
+
+  // Headings are gathered only for a document with a table of contents, and handed on only when one of them changed.
+  const outline = useMemo(() => (value.blocks.some((block) => block.type === "toc") ? value.blocks.filter((block) => levelOf(block.type)).map((block) => `${block.id}\t${levelOf(block.type)}\t${block.text}`).join("\n") : ""), [value.blocks]);
+  const headings = useMemo<EditorHeading[]>(() => (outline ? outline.split("\n").map((line) => { const [id, level, ...text] = line.split("\t"); return { id: id!, level: Number(level), text: text.join("\t") }; }).filter((heading) => heading.text.trim()) : []), [outline]);
 
   const hidden = useMemo(() => hiddenBlocks(value.blocks), [value.blocks]);
   const ordinals = useMemo(() => { const numbers = ordinalsOf(value.blocks); return new Map(value.blocks.map((block, index) => [block.id, numbers[index]!])); }, [value.blocks]);
   const visible = useMemo(() => (hidden.size ? value.blocks.filter((block) => !hidden.has(block.id)) : value.blocks), [value.blocks, hidden]);
+  // Toggles of one group that follow each other are one accordion: each row learns where it stands in the frame.
+  const frames = useMemo(() => {
+    if (!visible.some((block) => block.group)) return null;
+    const map = new Map<string, number>();
+    for (let i = 0; i < visible.length;) {
+      const head = visible[i]!;
+      if (head.type !== "toggle" || !head.group) { i++; continue; }
+      const base = head.indent ?? 0, start = i;
+      let end = i;
+      while (end < visible.length && visible[end]!.type === "toggle" && visible[end]!.group === head.group && (visible[end]!.indent ?? 0) === base) end = childrenEnd(visible, end);
+      for (let row = start; row < end; row++) {
+        const top = visible[row]!.type === "toggle" && (visible[row]!.indent ?? 0) === base;
+        map.set(visible[row]!.id, base * FRAME.base + (top ? FRAME.head : 0) + (row === start ? FRAME.first : 0) + (row === end - 1 ? FRAME.last : 0));
+      }
+      i = end;
+    }
+    return map;
+  }, [visible]);
   const shown = useRef(visible);
   shown.current = visible;
   const boxes = useRef(new Map<string, { y: number; h: number }>());
@@ -215,11 +238,12 @@ export function Editor({
     core.commit(near(from, from + by));
   });
   const pick = useEvent((id: string) => { hide(); actions.pick(id); });
+  const jumpTo = useEvent((id: string) => { const box = boxes.current.get(id); if (box) void jump(columnRef.current, box.y); });
   const tableAt = useEvent((id: string, action: EditorTableAction, row: number, column: number) => actions.table(action, id, row, column));
   const handlers = useMemo<BlockHandlers>(() => ({
     ...input, check: actions.check, fold: actions.fold, remove: actions.remove, patch: actions.patch, table: tableAt, layout, dragStart, dragScroll, dragEnd, step, pick,
-    link: openLink, comment: pressComment,
-  }), [input, actions.check, actions.fold, actions.remove, actions.patch, tableAt, layout, dragStart, dragScroll, dragEnd, step, pick, openLink, pressComment]);
+    link: openLink, comment: pressComment, jump: jumpTo,
+  }), [jumpTo, input, actions.check, actions.fold, actions.remove, actions.patch, tableAt, layout, dragStart, dragScroll, dragEnd, step, pick, openLink, pressComment]);
 
   const open = useMemo(() => comments?.filter((thread) => thread.status === "open").map((thread) => thread.id).join("\n"), [comments]);
   const openComments = useMemo(() => (open === undefined ? undefined : new Set(open ? open.split("\n") : [])), [open]);
@@ -296,7 +320,7 @@ export function Editor({
   toolsNow.current = toolState;
   const grid = current?.cell ? current.block.table : undefined;
   const signature = JSON.stringify([
-    picked, current?.block.id, current?.block.type, current?.block.align, current?.block.indent, current?.cell, grid?.rows.length, grid?.rows[0]?.length, grid?.header,
+    picked, current?.block.id, current?.block.type, current?.block.align, current?.block.indent, current?.cell, grid?.rows.length, grid?.rows[0]?.length, grid?.header, grid?.rows.map((cells) => cells.map((cell) => (cell.rowSpan ?? 1) * 100 + (cell.colSpan ?? 1)).join()).join(), current?.item,
     selection.start !== selection.end, active, core.steps, Boolean(onCommentsChange),
   ]);
   // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -330,6 +354,7 @@ export function Editor({
       groups={groups}
       entry={entry?.kind === "link"
         ? <ToolbarLinkEntry href={entry.href} existing={entry.existing} onApply={(href) => actions.linkDone(href)} onRemove={() => actions.linkDone("")} onCancel={() => actions.linkDone(null)} />
+        : entry?.kind === "video" ? <ToolbarLinkEntry href="" existing={false} labels={{ address: labels.video.address }} onApply={(href) => actions.videoDone(href)} onRemove={() => actions.videoDone(null)} onCancel={() => actions.videoDone(null)} />
         : entry?.kind === "comment" ? <CommentEntry labels={labels.comment} onDone={actions.commentDone} /> : undefined}
       suggestions={suggestions}
       onSuggestion={suggest}
@@ -339,7 +364,7 @@ export function Editor({
       onInsetChange={setInset}
       labels={{ toolbar: labels.toolbar, hideKeyboard: labels.hideKeyboard }}
     />
-  ) : null), [toolbar, editable, barOpen, placement, groups, entry, suggestions, suggest, slashed, labels, hide, actions.linkDone, actions.commentDone]);
+  ) : null), [toolbar, editable, barOpen, placement, groups, entry, suggestions, suggest, slashed, labels, hide, actions.linkDone, actions.videoDone, actions.commentDone]);
 
   const rows = visible.map((block, index) => (
     <EditorBlockRow
@@ -355,11 +380,12 @@ export function Editor({
       found={find.found.get(block.id)}
       selecting={selecting}
       selected={selecting && picked.includes(block.id)}
+      frame={frames?.get(block.id)}
       shared={shared}
     />
   ));
   // In a document without a frame, lines stay a readable length on a wide screen.
-  const column = <View style={framed ? undefined : { width: "100%", maxWidth: EDITOR.measure, alignSelf: "center" }}>{rows}</View>;
+  const column = <HeadingsContext.Provider value={headings}><View ref={columnRef} style={framed ? undefined : { width: "100%", maxWidth: EDITOR.measure, alignSelf: "center" }}>{rows}</View></HeadingsContext.Provider>;
 
   return (
     <View

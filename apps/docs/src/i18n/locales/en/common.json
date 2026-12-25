@@ -19,6 +19,7 @@
     "close": "Close"
   },
   "groups": {
+    "nativeOnly": "React Native only",
     "utilities": "Utilities & reference",
     "overview": "Overview",
     "foundations": "Foundations",

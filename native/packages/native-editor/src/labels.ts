@@ -1,4 +1,4 @@
-import type { EditorAlignment, EditorBlockType, EditorCalloutTone, EditorColorKey, EditorImageWidth, EditorMarkType, EditorTableAction } from "./types";
+import type { EditorAlignment, EditorBlockType, EditorCalloutTone, EditorColorKey, EditorImageWidth, EditorMarkType, EditorTableAction } from "@virtari-packages/native-editor-document";
 
 /** Every word the editor says or shows by itself. Pass `labels` to translate them. */
 export interface EditorLabels {
@@ -48,6 +48,16 @@ export interface EditorLabels {
   noResults: string;
   /** A block whose renderer is missing. */
   unknownBlock: string;
+  /** Subscript and superscript share one button. */
+  script: string;
+  video: { play: string; address: string };
+  file: { open: string };
+  /** Shown in a table of contents of a document without headings. */
+  tocEmpty: string;
+  /** `{index}` and `{count}` are replaced. */
+  items: { title: string; body: string; add: string; remove: string; slide: string };
+  /** A web page shown as a card. */
+  page: { open: string };
 }
 
 export const EDITOR_LABELS: EditorLabels = {
@@ -58,8 +68,10 @@ export const EDITOR_LABELS: EditorLabels = {
     paragraph: "Text", h1: "Heading 1", h2: "Heading 2", h3: "Heading 3", h4: "Heading 4", h5: "Heading 5", h6: "Heading 6",
     bullet: "Bulleted list", number: "Numbered list", check: "To-do", quote: "Quote", callout: "Callout", toggle: "Toggle",
     code: "Code", divider: "Divider", image: "Image", table: "Table", embed: "Embed",
+    video: "Video", file: "File", math: "Formula", toc: "Table of contents", tabs: "Tabs", steps: "Steps", carousel: "Carousel",
   },
-  marks: { bold: "Bold", italic: "Italic", underline: "Underline", strike: "Strikethrough", code: "Inline code", link: "Link", color: "Text color", highlight: "Highlight", comment: "Comment" },
+  marks: { bold: "Bold", italic: "Italic", underline: "Underline", strike: "Strikethrough", code: "Inline code", link: "Link", color: "Text color", highlight: "Highlight", comment: "Comment",
+    sub: "Subscript", sup: "Superscript", font: "Font", size: "Text size", case: "Letter case", math: "Formula" },
   colors: { gray: "Gray", red: "Red", yellow: "Yellow", green: "Green", blue: "Blue", accent: "Accent", primary: "Primary" },
   noColor: "No color",
   align: { start: "Align to start", center: "Center", end: "Align to end", justify: "Justify" },
@@ -87,7 +99,7 @@ export const EDITOR_LABELS: EditorLabels = {
   table: {
     tools: "Table", rowAbove: "Add row above", rowBelow: "Add row below", columnBefore: "Add column before", columnAfter: "Add column after",
     removeRow: "Delete row", removeColumn: "Delete column", rowUp: "Move row up", rowDown: "Move row down", columnBack: "Move column back",
-    columnForward: "Move column forward", header: "Title row", remove: "Delete table", cell: "Row {row}, column {column}",
+    columnForward: "Move column forward", header: "Title row", mergeRight: "Merge with next cell", mergeDown: "Merge with cell below", split: "Split cell", remove: "Delete table", cell: "Row {row}, column {column}",
   },
   image: { caption: "Caption", alt: "Description for screen readers", width: "Width", options: "Image options", small: "Small", wide: "Wide", full: "Full" },
   tones: { neutral: "Neutral", info: "Note", success: "Tip", warning: "Warning", danger: "Caution" },
@@ -103,6 +115,12 @@ export const EDITOR_LABELS: EditorLabels = {
   mentions: "People and tags",
   noResults: "No results",
   unknownBlock: "This block cannot be shown here",
+  script: "Subscript and superscript",
+  video: { play: "Play video", address: "Video address" },
+  file: { open: "Open file" },
+  tocEmpty: "Headings of the document appear here",
+  items: { title: "Title", body: "Text", add: "Add", remove: "Remove", slide: "Slide {index} of {count}" },
+  page: { open: "Open page" },
 };
 
 /** The built-in words with a translation laid over them, group by group. */

@@ -1,0 +1,21 @@
+{
+  "id": "native-editor-document",
+  "category": "foundation",
+  "description": "The document every Virtari editor can open, as plain TypeScript with no React and no react-native: its types, the functions that change it, and HTML and Markdown in and out. For a converter, a server or a reader that must not load the editor.",
+  "guidance": [
+    "Use it wherever a document is read, written or changed without showing the editor: a server that turns stored documents into HTML, a converter, a search index, a test. An app that shows the editor imports the same names from native-editor, which re-exports them.",
+    "EditorValue is { version: 1, blocks }. Every field added after the first release is optional, so an old document loads unchanged. createEditorValue and createBlock make new ones.",
+    "fromHTML and toHTML, fromMarkdown and toMarkdown read and write the tags and attributes the web editors share. toPlainText gives the text alone.",
+    "The functions that change a document return a new value and leave the old one alone: marks (addMark, removeMark, toggleMark, clearMarks, changeText), blocks (splitBlock, mergeBlocks, setBlockType, indentBlock, moveBlocks, duplicateBlocks, removeBlocks) and tables (createTable, editTable, tableLayout).",
+    "isSafeLinkUrl and safeImageSource decide which addresses may be kept. Every reader in this package uses them, also for addresses inside a block carried as JSON.",
+    "readColor turns a color from CSS or a document into a key or #rrggbb. What a key looks like in a theme is decided in native-editor (textColor, highlightColor)."
+  ],
+  "pitfalls": [
+    "It has no theme and draws nothing. Colors here are keys or hex values, never the ink of a theme.",
+    "block.source and mark.source hold what a web document said that the model has no field for. Keep them when you copy or store a value, or saving in the web format writes a new document."
+  ],
+  "related": [
+    "native-editor",
+    "native-editor-formats"
+  ]
+}

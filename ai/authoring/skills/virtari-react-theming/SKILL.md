@@ -1,6 +1,6 @@
 ---
 name: virtari-react-theming
-description: Use when setting or changing the look of a Virtari application as a whole, such as brand color, light, dark and dark OLED themes, the five surface modes (tonal, bordered, elevated, glass, liquid glass), corner radius personality or a themed region inside a page.
+description: Use when setting or changing the look of a Virtari application as a whole, such as brand color, light, dark and dark OLED themes, the surface modes (tonal, bordered, elevated, glass, liquid glass, Crystal glass), corner radius personality or a themed region inside a page.
 ---
 
 # Theme a Virtari application
@@ -22,13 +22,15 @@ Set them on `<html>`. Any of them can also be set on one large region (a preview
 
 In `round` and `pill` every one-line control is a full capsule (button, field, tab, segmented control, menu row), and text areas, cards and dialogs keep a finite corner. Nested corners are worked out from the container: inner radius = outer radius minus the gap (border plus padding), never below zero. Do not override one level of a component's corners without the other.
 
-## The five surface modes
+## The surface modes
 
 Pick one mode for the application. It answers one question: how does a surface separate from what is behind it?
 
+Crystal glass is the one mode without a `data-surface-style` value of its own: it is `liquid-glass` drawn by `useCrystalGlass()` in place of `useLiquidGlass()`. Liquid glass never becomes Crystal glass by itself.
+
 {{surface-modes}}
 
-In every mode: an overlay always carries a shadow; a field always has a 3:1 cue that the field component draws; application code never writes `backdrop-filter`, a mode's fills, borders or shadows, or `color-mix()` for a surface. The two glass modes fall back to solid tonal values under reduced transparency, increased contrast and forced colors, so the design must work without blur. With the MCP server, `get_record` on the `modes` collection returns the full rules for one mode.
+In every mode: an overlay always carries a shadow; a field always has a 3:1 cue that the field component draws; application code never writes `backdrop-filter`, a mode's fills, borders or shadows, or `color-mix()` for a surface. The glass modes fall back to solid tonal values under reduced transparency, increased contrast and forced colors, so the design must work without blur. With the MCP server, `get_record` on the `modes` collection returns the full rules for one mode.
 
 ## Brand color
 

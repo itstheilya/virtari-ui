@@ -10,7 +10,7 @@
     vertical-align: middle;
 
     box-sizing: border-box;
-    min-inline-size: 0;
+    min-inline-size: auto;
     max-inline-size: 100%;
     min-block-size: max(var(--badge-height), calc(1lh + 2 * var(--badge-border-width)));
     padding-block: 0;
@@ -67,7 +67,7 @@
   /* ── Sections (leading/trailing icon slots) ── */
   .vds-badge-label {
     min-inline-size: 0;
-    overflow-wrap: anywhere;
+    overflow-wrap: break-word;
   }
 
   /* A new count rolls in while the old one, kept only as generated content,

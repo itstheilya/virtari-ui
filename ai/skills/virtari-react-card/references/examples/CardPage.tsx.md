@@ -88,7 +88,7 @@ export function CardPage() {
             ...gridStyle,
             padding: "var(--vds-space-4)",
             borderRadius: "var(--vds-radius-card)",
-            ...cornerInside("var(--vds-space-4)", "var(--vds-radius-card)", "0px"),
+            ...cornerInside("var(--vds-space-4)", "var(--vds-radius-card)", false),
             background: "var(--vds-color-bg-subtle)",
           }}
         >

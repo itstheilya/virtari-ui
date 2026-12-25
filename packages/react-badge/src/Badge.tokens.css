@@ -131,7 +131,7 @@
     --badge-color-solid-hover:  var(--vds-color-neutral-11, #262626);
     --badge-color-on-solid:     var(--vds-color-text-inverse, #fafafa);
     --badge-color-bg:           var(--vds-color-neutral-bg, var(--vds-color-bg-muted, #f5f5f5));
-    --badge-color-bg-hover:     var(--vds-color-neutral-4, var(--vds-color-neutral-bg, #e5e5e5));
+    --badge-color-bg-hover:     var(--vds-color-neutral-a5, var(--vds-color-neutral-bg, #e5e5e5));
     --badge-color-text:         var(--vds-color-text, #171717);
     --badge-color-border:       var(--vds-color-border-strong, #a3a3a3);
     --badge-color-border-soft:  var(--vds-color-border-muted, color-mix(in oklch, var(--badge-color-solid) 20%, transparent));

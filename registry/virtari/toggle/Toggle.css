@@ -56,7 +56,7 @@
     }
 
     &:hover:not(:disabled) {
-      --_toggle-bg: var(--vds-color-bg-muted);
+      --_toggle-bg: var(--vds-color-neutral-a3);
       color: var(--vds-color-text);
     }
 

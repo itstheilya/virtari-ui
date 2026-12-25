@@ -8,8 +8,13 @@ export {
 } from "./EditorMediaNode";
 export type {
   EditorMediaKind,
+  EditorMediaOptions,
+  EditorMediaWidth,
   SerializedEditorMediaNode,
 } from "./EditorMediaNode";
+export * from "./nodes";
+export { EditorBlocksPlugin } from "./EditorBlocksPlugin";
+export { applyCallout, applyToggle } from "./nodes/commands";
 export {
   buildEditorNodes,
   createInitialEditorState,
@@ -17,6 +22,7 @@ export {
   DEFAULT_LINK_MATCHERS,
   DEFAULT_MARKDOWN_TRANSFORMERS,
   DEFAULT_PRO_FEATURES,
+  EDITOR_DOCUMENT_NODES,
   resolveEditorFeatures,
 } from "./defaults";
 export { EDITOR_THEME } from "./theme";

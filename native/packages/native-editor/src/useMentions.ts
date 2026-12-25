@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import type { IconComponent } from "@virtari-packages/native-icons";
 import { mentionQuery, type MentionQuery } from "./typing";
-import type { EditorSelection, EditorText } from "./types";
+import type { EditorSelection, EditorText } from "@virtari-packages/native-editor-document";
 
 export interface EditorMentionItem {
   id: string;

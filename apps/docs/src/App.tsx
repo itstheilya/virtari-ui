@@ -1,115 +1,129 @@
-import { useLiquidGlass } from "@virtari-packages/surface-liquid-glass/effect";
+import { useCrystalGlass } from "@virtari-packages/surface-crystal-glass/effect";
 import { Fragment, lazy, Suspense, startTransition, useState, useEffect, useSyncExternalStore, type ComponentType } from "react";
 import { useTranslation } from "react-i18next";
 import { Toaster } from "@virtari-packages/react-toast";
-import { Spinner } from "@virtari-packages/react-spinner";
 /* Imported one by one: the index also exports the code viewer, which only docs pages need. */
 import { SiteHeader } from "./components/SiteHeader";
 import { Sidebar, MobileSidebar } from "./components/Sidebar";
+import { GLASS } from "./site/surfaces";
+import { KeepLight } from "./site/KeepLight";
+import { Arrived } from "./components/Arrived";
+import { PageSkeleton } from "./components/PageSkeleton";
+import { isComponentPage } from "./site/catalog";
+import { NATIVE_ONLY, isPlatform, preloadNative, type Platform } from "./site/platform";
 import { SiteFooter } from "./site/SiteFooter";
-import { NotFound, PageErrorBoundary, PageReady } from "./components/PageState";
+import { NotFound, PageErrorBoundary } from "./components/PageState";
 import { SUPPORTED_LOCALES, isLocale, DEFAULT_LOCALE, type Locale } from "./i18n";
 import { SiteThemeContext } from "./siteTheme";
 
+/** A lazy page whose code can be fetched ahead of the click that opens it. */
+function page<T extends ComponentType<any>>(load: () => Promise<{ default: T }>) {
+  return Object.assign(lazy(load), { load });
+}
+type Loaded = { load?: () => Promise<unknown> };
+
 /* Each page is its own chunk: the icon manifest, editors and token catalog
    are only downloaded by the pages that show them. */
-const PAGES: Record<string, ComponentType> = {
-  introduction: lazy(() => import("./pages/IntroductionPage").then((m) => ({ default: m.IntroductionPage }))),
-  installation: lazy(() => import("./pages/SourceInstallationPage").then((m) => ({ default: m.SourceInstallationPage }))),
-  guidelines: lazy(() => import("./pages/DesignGuidelinesPage").then((m) => ({ default: m.DesignGuidelinesPage }))),
-  brand: lazy(() => import("./pages/BrandingPage").then((m) => ({ default: m.BrandingPage }))),
-  sizing: lazy(() => import("./pages/SizingPage").then((m) => ({ default: m.SizingPage }))),
-  colors: lazy(() => import("./pages/ColorsPage").then((m) => ({ default: m.ColorsPage }))),
-  "gray-shade-maker": lazy(() => import("./pages/GrayShadeMakerPage").then((m) => ({ default: m.GrayShadeMakerPage }))),
-  "color-generator": lazy(() => import("./pages/ColorGeneratorPage").then((m) => ({ default: m.ColorGeneratorPage }))),
-  typography: lazy(() => import("./pages/TypographyPage").then((m) => ({ default: m.TypographyPage }))),
-  button: lazy(() => import("./pages/ButtonPage").then((m) => ({ default: m.ButtonPage }))),
-  "button-group": lazy(() => import("./pages/ButtonGroupPage").then((m) => ({ default: m.ButtonGroupPage }))),
-  badge: lazy(() => import("./pages/BadgePage").then((m) => ({ default: m.BadgePage }))),
-  input: lazy(() => import("./pages/InputPage").then((m) => ({ default: m.InputPage }))),
-  "number-input": lazy(() => import("./pages/NumberInputPage").then((m) => ({ default: m.NumberInputPage }))),
-  "otp-input": lazy(() => import("./pages/OtpInputPage").then((m) => ({ default: m.OtpInputPage }))),
-  textarea: lazy(() => import("./pages/TextareaPage").then((m) => ({ default: m.TextareaPage }))),
-  editor: lazy(() => import("./pages/EditorPage").then((m) => ({ default: m.EditorPage }))),
-  "yoopta-editor": lazy(() => import("./pages/YooptaEditorPage").then((m) => ({ default: m.YooptaEditorPage }))),
-  select: lazy(() => import("./pages/SelectPage").then((m) => ({ default: m.SelectPage }))),
-  checkbox: lazy(() => import("./pages/CheckboxPage").then((m) => ({ default: m.CheckboxPage }))),
-  "radio-group": lazy(() => import("./pages/RadioGroupPage").then((m) => ({ default: m.RadioGroupPage }))),
-  "segmented-control": lazy(() => import("./pages/SegmentedControlPage").then((m) => ({ default: m.SegmentedControlPage }))),
-  "theme-switch": lazy(() => import("./pages/ThemeSwitchPage").then((m) => ({ default: m.ThemeSwitchPage }))),
-  switch: lazy(() => import("./pages/SwitchPage").then((m) => ({ default: m.SwitchPage }))),
-  toggle: lazy(() => import("./pages/TogglePage").then((m) => ({ default: m.TogglePage }))),
-  slider: lazy(() => import("./pages/SliderPage").then((m) => ({ default: m.SliderPage }))),
-  label: lazy(() => import("./pages/LabelPage").then((m) => ({ default: m.LabelPage }))),
-  separator: lazy(() => import("./pages/SeparatorPage").then((m) => ({ default: m.SeparatorPage }))),
-  avatar: lazy(() => import("./pages/AvatarPage").then((m) => ({ default: m.AvatarPage }))),
-  tabs: lazy(() => import("./pages/TabsPage").then((m) => ({ default: m.TabsPage }))),
-  dialog: lazy(() => import("./pages/DialogPage").then((m) => ({ default: m.DialogPage }))),
-  drawer: lazy(() => import("./pages/DrawerPage").then((m) => ({ default: m.DrawerPage }))),
-  "alert-dialog": lazy(() => import("./pages/AlertDialogPage").then((m) => ({ default: m.AlertDialogPage }))),
-  "dropdown-menu": lazy(() => import("./pages/DropdownMenuPage").then((m) => ({ default: m.DropdownMenuPage }))),
-  popover: lazy(() => import("./pages/PopoverPage").then((m) => ({ default: m.PopoverPage }))),
-  tooltip: lazy(() => import("./pages/TooltipPage").then((m) => ({ default: m.TooltipPage }))),
-  toast: lazy(() => import("./pages/ToastPage").then((m) => ({ default: m.ToastPage }))),
-  progress: lazy(() => import("./pages/ProgressPage").then((m) => ({ default: m.ProgressPage }))),
-  accordion: lazy(() => import("./pages/AccordionPage").then((m) => ({ default: m.AccordionPage }))),
-  collapsible: lazy(() => import("./pages/CollapsiblePage").then((m) => ({ default: m.CollapsiblePage }))),
-  "scroll-area": lazy(() => import("./pages/ScrollAreaPage").then((m) => ({ default: m.ScrollAreaPage }))),
-  card: lazy(() => import("./pages/CardPage").then((m) => ({ default: m.CardPage }))),
-  skeleton: lazy(() => import("./pages/SkeletonPage").then((m) => ({ default: m.SkeletonPage }))),
-  spinner: lazy(() => import("./pages/SpinnerPage").then((m) => ({ default: m.SpinnerPage }))),
-  kbd: lazy(() => import("./pages/KbdPage").then((m) => ({ default: m.KbdPage }))),
-  chip: lazy(() => import("./pages/ChipPage").then((m) => ({ default: m.ChipPage }))),
-  code: lazy(() => import("./pages/CodePage").then((m) => ({ default: m.CodePage }))),
-  "color-picker": lazy(() => import("./pages/ColorPickerPage").then((m) => ({ default: m.ColorPickerPage }))),
-  "color-ring": lazy(() => import("./pages/ColorRingPage").then((m) => ({ default: m.ColorRingPage }))),
-  composition: lazy(() => import("./pages/CompositionPage").then((m) => ({ default: m.CompositionPage }))),
-  layout: lazy(() => import("./pages/LayoutPage").then((m) => ({ default: m.LayoutPage }))),
-  header: lazy(() => import("./pages/HeaderPage").then((m) => ({ default: m.HeaderPage }))),
-  nav: lazy(() => import("./pages/NavPage").then((m) => ({ default: m.NavPage }))),
-  sidebar: lazy(() => import("./pages/SidebarPage").then((m) => ({ default: m.SidebarPage }))),
-  breadcrumb: lazy(() => import("./pages/BreadcrumbPage").then((m) => ({ default: m.BreadcrumbPage }))),
-  "date-picker": lazy(() => import("./pages/DatePickerPage").then((m) => ({ default: m.DatePickerPage }))),
-  "data-table": lazy(() => import("./pages/DataTablePage").then((m) => ({ default: m.DataTablePage }))),
-  "data-table-users": lazy(() => import("./pages/DataTableUsersPage").then((m) => ({ default: m.DataTableUsersPage }))),
-  "data-table-products": lazy(() => import("./pages/DataTableProductsPage").then((m) => ({ default: m.DataTableProductsPage }))),
-  "data-table-orders": lazy(() => import("./pages/DataTableOrdersPage").then((m) => ({ default: m.DataTableOrdersPage }))),
-  table: lazy(() => import("./pages/TablePage").then((m) => ({ default: m.TablePage }))),
-  utilities: lazy(() => import("./pages/UtilitiesPage").then((m) => ({ default: m.UtilitiesPage }))),
-  "tokens-reference": lazy(() => import("./pages/TokensReferencePage").then((m) => ({ default: m.TokensReferencePage }))),
-  "ai-integration": lazy(() => import("./pages/AiIntegrationPage").then((m) => ({ default: m.AiIntegrationPage }))),
-  rtl: lazy(() => import("./pages/RTLPage").then((m) => ({ default: m.RTLPage }))),
-  icons: lazy(() => import("./pages/IconsPage").then((m) => ({ default: m.IconsPage }))),
-  heading: lazy(() => import("./pages/HeadingPage").then((m) => ({ default: m.HeadingPage }))),
-  text: lazy(() => import("./pages/TextPage").then((m) => ({ default: m.TextPage }))),
-  flag: lazy(() => import("./pages/FlagPage").then((m) => ({ default: m.FlagPage }))),
-  "phone-input": lazy(() => import("./pages/PhoneInputPage").then((m) => ({ default: m.PhoneInputPage }))),
-  "language-picker": lazy(() => import("./pages/LanguagePickerPage").then((m) => ({ default: m.LanguagePickerPage }))),
-  "bottom-nav": lazy(() => import("./pages/BottomNavPage").then((m) => ({ default: m.BottomNavPage }))),
-  pagination: lazy(() => import("./pages/PaginationPage").then((m) => ({ default: m.PaginationPage }))),
-  form: lazy(() => import("./pages/FormPage").then((m) => ({ default: m.FormPage }))),
-  "file-upload": lazy(() => import("./pages/FileUploadPage").then((m) => ({ default: m.FileUploadPage }))),
-  command: lazy(() => import("./pages/CommandPage").then((m) => ({ default: m.CommandPage }))),
-  "empty-state": lazy(() => import("./pages/EmptyStatePage").then((m) => ({ default: m.EmptyStatePage }))),
-  "error-page": lazy(() => import("./pages/ErrorPagePage").then((m) => ({ default: m.ErrorPagePage }))),
-  fieldset: lazy(() => import("./pages/FieldsetPage").then((m) => ({ default: m.FieldsetPage }))),
-  stepper: lazy(() => import("./pages/StepperPage").then((m) => ({ default: m.StepperPage }))),
-  charts: lazy(() => import("./pages/ChartsPage").then((m) => ({ default: m.ChartsPage }))),
-  wave: lazy(() => import("./pages/WavePage").then((m) => ({ default: m.WavePage }))),
-  shaders: lazy(() => import("./pages/ShadersPage").then((m) => ({ default: m.ShadersPage }))),
-  timeline: lazy(() => import("./pages/TimelinePage").then((m) => ({ default: m.TimelinePage }))),
-  "tag-input": lazy(() => import("./pages/TagInputPage").then((m) => ({ default: m.TagInputPage }))),
-  carousel: lazy(() => import("./pages/CarouselPage").then((m) => ({ default: m.CarouselPage }))),
-  flow: lazy(() => import("./pages/FlowPage").then((m) => ({ default: m.FlowPage }))),
+const PAGES: Record<string, ComponentType & Loaded> = {
+  introduction: page(() => import("./pages/IntroductionPage").then((m) => ({ default: m.IntroductionPage }))),
+  installation: page(() => import("./pages/SourceInstallationPage").then((m) => ({ default: m.SourceInstallationPage }))),
+  guidelines: page(() => import("./pages/DesignGuidelinesPage").then((m) => ({ default: m.DesignGuidelinesPage }))),
+  brand: page(() => import("./pages/BrandingPage").then((m) => ({ default: m.BrandingPage }))),
+  sizing: page(() => import("./pages/SizingPage").then((m) => ({ default: m.SizingPage }))),
+  colors: page(() => import("./pages/ColorsPage").then((m) => ({ default: m.ColorsPage }))),
+  "gray-shade-maker": page(() => import("./pages/GrayShadeMakerPage").then((m) => ({ default: m.GrayShadeMakerPage }))),
+  "color-generator": page(() => import("./pages/ColorGeneratorPage").then((m) => ({ default: m.ColorGeneratorPage }))),
+  typography: page(() => import("./pages/TypographyPage").then((m) => ({ default: m.TypographyPage }))),
+  button: page(() => import("./pages/ButtonPage").then((m) => ({ default: m.ButtonPage }))),
+  "button-group": page(() => import("./pages/ButtonGroupPage").then((m) => ({ default: m.ButtonGroupPage }))),
+  badge: page(() => import("./pages/BadgePage").then((m) => ({ default: m.BadgePage }))),
+  input: page(() => import("./pages/InputPage").then((m) => ({ default: m.InputPage }))),
+  "number-input": page(() => import("./pages/NumberInputPage").then((m) => ({ default: m.NumberInputPage }))),
+  "otp-input": page(() => import("./pages/OtpInputPage").then((m) => ({ default: m.OtpInputPage }))),
+  textarea: page(() => import("./pages/TextareaPage").then((m) => ({ default: m.TextareaPage }))),
+  editor: page(() => import("./pages/EditorPage").then((m) => ({ default: m.EditorPage }))),
+  select: page(() => import("./pages/SelectPage").then((m) => ({ default: m.SelectPage }))),
+  checkbox: page(() => import("./pages/CheckboxPage").then((m) => ({ default: m.CheckboxPage }))),
+  "radio-group": page(() => import("./pages/RadioGroupPage").then((m) => ({ default: m.RadioGroupPage }))),
+  "segmented-control": page(() => import("./pages/SegmentedControlPage").then((m) => ({ default: m.SegmentedControlPage }))),
+  "theme-switch": page(() => import("./pages/ThemeSwitchPage").then((m) => ({ default: m.ThemeSwitchPage }))),
+  switch: page(() => import("./pages/SwitchPage").then((m) => ({ default: m.SwitchPage }))),
+  toggle: page(() => import("./pages/TogglePage").then((m) => ({ default: m.TogglePage }))),
+  slider: page(() => import("./pages/SliderPage").then((m) => ({ default: m.SliderPage }))),
+  label: page(() => import("./pages/LabelPage").then((m) => ({ default: m.LabelPage }))),
+  separator: page(() => import("./pages/SeparatorPage").then((m) => ({ default: m.SeparatorPage }))),
+  avatar: page(() => import("./pages/AvatarPage").then((m) => ({ default: m.AvatarPage }))),
+  tabs: page(() => import("./pages/TabsPage").then((m) => ({ default: m.TabsPage }))),
+  dialog: page(() => import("./pages/DialogPage").then((m) => ({ default: m.DialogPage }))),
+  drawer: page(() => import("./pages/DrawerPage").then((m) => ({ default: m.DrawerPage }))),
+  "alert-dialog": page(() => import("./pages/AlertDialogPage").then((m) => ({ default: m.AlertDialogPage }))),
+  "dropdown-menu": page(() => import("./pages/DropdownMenuPage").then((m) => ({ default: m.DropdownMenuPage }))),
+  popover: page(() => import("./pages/PopoverPage").then((m) => ({ default: m.PopoverPage }))),
+  tooltip: page(() => import("./pages/TooltipPage").then((m) => ({ default: m.TooltipPage }))),
+  toast: page(() => import("./pages/ToastPage").then((m) => ({ default: m.ToastPage }))),
+  progress: page(() => import("./pages/ProgressPage").then((m) => ({ default: m.ProgressPage }))),
+  accordion: page(() => import("./pages/AccordionPage").then((m) => ({ default: m.AccordionPage }))),
+  collapsible: page(() => import("./pages/CollapsiblePage").then((m) => ({ default: m.CollapsiblePage }))),
+  "scroll-area": page(() => import("./pages/ScrollAreaPage").then((m) => ({ default: m.ScrollAreaPage }))),
+  card: page(() => import("./pages/CardPage").then((m) => ({ default: m.CardPage }))),
+  skeleton: page(() => import("./pages/SkeletonPage").then((m) => ({ default: m.SkeletonPage }))),
+  spinner: page(() => import("./pages/SpinnerPage").then((m) => ({ default: m.SpinnerPage }))),
+  kbd: page(() => import("./pages/KbdPage").then((m) => ({ default: m.KbdPage }))),
+  chip: page(() => import("./pages/ChipPage").then((m) => ({ default: m.ChipPage }))),
+  code: page(() => import("./pages/CodePage").then((m) => ({ default: m.CodePage }))),
+  "color-picker": page(() => import("./pages/ColorPickerPage").then((m) => ({ default: m.ColorPickerPage }))),
+  "color-ring": page(() => import("./pages/ColorRingPage").then((m) => ({ default: m.ColorRingPage }))),
+  composition: page(() => import("./pages/CompositionPage").then((m) => ({ default: m.CompositionPage }))),
+  layout: page(() => import("./pages/LayoutPage").then((m) => ({ default: m.LayoutPage }))),
+  header: page(() => import("./pages/HeaderPage").then((m) => ({ default: m.HeaderPage }))),
+  nav: page(() => import("./pages/NavPage").then((m) => ({ default: m.NavPage }))),
+  sidebar: page(() => import("./pages/SidebarPage").then((m) => ({ default: m.SidebarPage }))),
+  breadcrumb: page(() => import("./pages/BreadcrumbPage").then((m) => ({ default: m.BreadcrumbPage }))),
+  "date-picker": page(() => import("./pages/DatePickerPage").then((m) => ({ default: m.DatePickerPage }))),
+  "data-table": page(() => import("./pages/DataTablePage").then((m) => ({ default: m.DataTablePage }))),
+  "data-table-users": page(() => import("./pages/DataTableUsersPage").then((m) => ({ default: m.DataTableUsersPage }))),
+  "data-table-products": page(() => import("./pages/DataTableProductsPage").then((m) => ({ default: m.DataTableProductsPage }))),
+  "data-table-orders": page(() => import("./pages/DataTableOrdersPage").then((m) => ({ default: m.DataTableOrdersPage }))),
+  table: page(() => import("./pages/TablePage").then((m) => ({ default: m.TablePage }))),
+  utilities: page(() => import("./pages/UtilitiesPage").then((m) => ({ default: m.UtilitiesPage }))),
+  "tokens-reference": page(() => import("./pages/TokensReferencePage").then((m) => ({ default: m.TokensReferencePage }))),
+  "ai-integration": page(() => import("./pages/AiIntegrationPage").then((m) => ({ default: m.AiIntegrationPage }))),
+  rtl: page(() => import("./pages/RTLPage").then((m) => ({ default: m.RTLPage }))),
+  icons: page(() => import("./pages/IconsPage").then((m) => ({ default: m.IconsPage }))),
+  heading: page(() => import("./pages/HeadingPage").then((m) => ({ default: m.HeadingPage }))),
+  text: page(() => import("./pages/TextPage").then((m) => ({ default: m.TextPage }))),
+  flag: page(() => import("./pages/FlagPage").then((m) => ({ default: m.FlagPage }))),
+  "phone-input": page(() => import("./pages/PhoneInputPage").then((m) => ({ default: m.PhoneInputPage }))),
+  "language-picker": page(() => import("./pages/LanguagePickerPage").then((m) => ({ default: m.LanguagePickerPage }))),
+  "bottom-nav": page(() => import("./pages/BottomNavPage").then((m) => ({ default: m.BottomNavPage }))),
+  pagination: page(() => import("./pages/PaginationPage").then((m) => ({ default: m.PaginationPage }))),
+  form: page(() => import("./pages/FormPage").then((m) => ({ default: m.FormPage }))),
+  "file-upload": page(() => import("./pages/FileUploadPage").then((m) => ({ default: m.FileUploadPage }))),
+  command: page(() => import("./pages/CommandPage").then((m) => ({ default: m.CommandPage }))),
+  "empty-state": page(() => import("./pages/EmptyStatePage").then((m) => ({ default: m.EmptyStatePage }))),
+  "error-page": page(() => import("./pages/ErrorPagePage").then((m) => ({ default: m.ErrorPagePage }))),
+  fieldset: page(() => import("./pages/FieldsetPage").then((m) => ({ default: m.FieldsetPage }))),
+  stepper: page(() => import("./pages/StepperPage").then((m) => ({ default: m.StepperPage }))),
+  charts: page(() => import("./pages/ChartsPage").then((m) => ({ default: m.ChartsPage }))),
+  wave: page(() => import("./pages/WavePage").then((m) => ({ default: m.WavePage }))),
+  shaders: page(() => import("./pages/ShadersPage").then((m) => ({ default: m.ShadersPage }))),
+  timeline: page(() => import("./pages/TimelinePage").then((m) => ({ default: m.TimelinePage }))),
+  "tag-input": page(() => import("./pages/TagInputPage").then((m) => ({ default: m.TagInputPage }))),
+  carousel: page(() => import("./pages/CarouselPage").then((m) => ({ default: m.CarouselPage }))),
+  flow: page(() => import("./pages/FlowPage").then((m) => ({ default: m.FlowPage }))),
 };
 
-const Layout = lazy(() => import("./components/Layout").then((m) => ({ default: m.Layout })));
+/* A page for a component that only React Native has. The layout fills it from the native packages. */
+const NativeOnly = () => null;
+for (const id of NATIVE_ONLY) PAGES[id] = NativeOnly;
+
+const Layout = page(() => import("./components/Layout").then((m) => ({ default: m.Layout })));
 const NOT_FOUND = "not-found";
 
 /* Full-width pages that draw their own <main>, without the docs rail. */
-const SITE_PAGES: Record<string, ComponentType<{ dark: boolean; radius?: string; surfaceStyle: SurfaceStyle; onSurfaceStyleChange: (style: SurfaceStyle) => void }>> = {
-  home: lazy(() => import("./site/Landing").then((m) => ({ default: m.Landing }))),
-  components: lazy(() => import("./site/ComponentsPage").then((m) => ({ default: m.ComponentsPage }))),
+const SITE_PAGES: Record<string, ComponentType<{ dark: boolean; radius?: string; surfaceStyle: SurfaceStyle; choice: SurfaceChoice; onSurfaceStyleChange: (style: SurfaceChoice) => void }> & Loaded> = {
+  home: page(() => import("./site/Landing").then((m) => ({ default: m.Landing }))),
+  components: page(() => import("./site/ComponentsPage").then((m) => ({ default: m.ComponentsPage }))),
   [NOT_FOUND]: NotFound,
 };
 
@@ -122,8 +136,8 @@ function resolvePage(id: string) {
    - #/introduction       → { locale: "en", page: "introduction" }
    - #/fa/introduction    → { locale: "fa", page: "introduction" }
    - #/en/button          → { locale: "en", page: "button" } */
-function parseHash(): { locale: Locale; page: string } {
-  const raw = window.location.hash.replace(/^#\/?/, "").replace(/\/+$/, "");
+function parseHash(hash = window.location.hash): { locale: Locale; page: string } {
+  const raw = hash.replace(/^#\/?/, "").replace(/\/+$/, "");
   if (!raw) return { locale: DEFAULT_LOCALE, page: "home" };
   const [first, ...rest] = raw.split("/");
   if (isLocale(first)) {
@@ -153,22 +167,55 @@ function useHashRoute() {
   );
 }
 
+/** Fetches the code of a page. A failed fetch is tried again, and reported, when the page opens. */
+function preload(id: string) {
+  const known = PAGES[id] ?? SITE_PAGES[id];
+  void known?.load?.().catch(() => {});
+  if (!PAGES[id]) return;
+  void Layout.load().catch(() => {});
+  if (isComponentPage(id)) void import("./site/specimens").catch(() => {});
+  if (readSettings().platform === "react-native") preloadNative(id);
+}
+
+/** A link says where the reader is about to go: its page is on the way before the click is over.
+    Once the site is at rest it also fetches what every component page shares. */
+function usePreloading() {
+  useEffect(() => {
+    const ahead = (event: Event) => {
+      const href = (event.target as Element | null)?.closest?.('a[href^="#/"]')?.getAttribute("href");
+      if (href) preload(parseHash(href).page);
+    };
+    const signs = ["pointerover", "pointerdown", "focusin"];
+    for (const type of signs) document.addEventListener(type, ahead, { passive: true });
+    const saves = (navigator as Navigator & { connection?: { saveData?: boolean } }).connection?.saveData;
+    const shared = () => { preload("components"); void Layout.load().then(() => import("./site/specimens")).catch(() => {}); };
+    const idle = window.setTimeout(() => (window.requestIdleCallback ?? ((run: () => void) => run()))(shared), 1500);
+    if (saves) window.clearTimeout(idle);
+    return () => { window.clearTimeout(idle); for (const type of signs) document.removeEventListener(type, ahead); };
+  }, []);
+}
+
 /** How long the header has to itself when it changes shape. Building a page holds up everything that moves. */
 const HEADER_LEAD = 280;
 
-/** The header answers at once and the page follows: until the next page has loaded, the old one stays in place
-    under a header that is already on its way to its new shape. `moved` is true after the first change of page. */
-function useFollowingPage(next: string): [page: string, moved: boolean] {
-  const [page, setPage] = useState(next);
+/** The page that is built. A click shows the next page's title and skeleton at once; this follows when that has been
+    painted, and its page takes the skeleton's place when it is ready. `moved` is true after the first change of page. */
+function useBuiltPage(next: string): [built: string, moved: boolean] {
+  const [built, setBuilt] = useState(next);
   const [moved, setMoved] = useState(false);
   useEffect(() => {
-    if (next === page) return;
-    const reshapes = (next === "home") !== (page === "home");
+    if (next === built) return;
+    setMoved(true);
+    preload(next);
+    const reshapes = (next === "home") !== (built === "home");
     const still = document.documentElement.dataset.motion === "none" || window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    const timer = window.setTimeout(() => startTransition(() => { setPage(next); setMoved(true); }), reshapes && !still ? HEADER_LEAD : 0);
-    return () => window.clearTimeout(timer);
-  }, [next, page]);
-  return [page, moved];
+    let timer = 0;
+    const frame = requestAnimationFrame(() => {
+      timer = window.setTimeout(() => startTransition(() => setBuilt(next)), reshapes && !still ? HEADER_LEAD : 0);
+    });
+    return () => { cancelAnimationFrame(frame); window.clearTimeout(timer); };
+  }, [next, built]);
+  return [built, moved];
 }
 
 /* fa defaults to rtl, en to ltr — users can still override direction. */
@@ -191,6 +238,9 @@ function writeHash(locale: Locale, page: string) {
 export type RadiusMode = "auto" | "sharp" | "soft" | "round" | "pill";
 export type Direction = "ltr" | "rtl";
 export type SurfaceStyle = "bordered" | "tonal" | "elevated" | "glass" | "liquid-glass";
+/** Crystal is liquid glass that holds still while the page moves. The engine knows it as a mode of that style; a reader picks it on its own. */
+export type SurfaceChoice = SurfaceStyle | "crystal";
+const SURFACE_CHOICES: SurfaceChoice[] = ["bordered", "tonal", "elevated", "glass", "liquid-glass", "crystal"];
 
 const SETTINGS_KEY = "virtari.docs.settings";
 const RADIUS_MODES: RadiusMode[] = ["auto", "sharp", "soft", "round", "pill"];
@@ -202,7 +252,9 @@ export type Settings = {
   locale: Locale;
   microInteractions: boolean;
   animations: boolean;
-  surfaceStyle: SurfaceStyle;
+  surfaceStyle: SurfaceChoice;
+  /** Whose code the component pages show. */
+  platform: Platform;
 };
 
 const DEFAULT_SETTINGS: Settings = {
@@ -213,6 +265,7 @@ const DEFAULT_SETTINGS: Settings = {
   microInteractions: true,
   animations: true,
   surfaceStyle: "tonal",
+  platform: "react",
 };
 
 function readSettings(): Settings {
@@ -223,7 +276,7 @@ function readSettings(): Settings {
     return {
       /* The older `dark: false` was saved for everyone who never chose a theme, so only `theme` counts. */
       dark: parsed.theme === "light" ? false : DEFAULT_SETTINGS.dark,
-      surfaceStyle: ["bordered", "tonal", "elevated", "glass", "liquid-glass"].includes(parsed.surfaceStyle ?? "") ? parsed.surfaceStyle! : DEFAULT_SETTINGS.surfaceStyle,
+      surfaceStyle: SURFACE_CHOICES.includes(parsed.surfaceStyle as SurfaceChoice) ? parsed.surfaceStyle! : DEFAULT_SETTINGS.surfaceStyle,
       /* Settings saved before `animations` existed held "soft" for everyone who never chose a radius. */
       radius: RADIUS_MODES.includes(parsed.radius as RadiusMode) && !(parsed.radius === "soft" && parsed.animations === undefined)
         ? (parsed.radius as RadiusMode)
@@ -241,6 +294,7 @@ function readSettings(): Settings {
         typeof parsed.microInteractions === "boolean"
           ? parsed.microInteractions
           : DEFAULT_SETTINGS.microInteractions,
+      platform: isPlatform(parsed.platform) ? parsed.platform : DEFAULT_SETTINGS.platform,
     };
   } catch {
     return DEFAULT_SETTINGS;
@@ -250,22 +304,27 @@ function readSettings(): Settings {
 /** `start` wins over the saved settings: the look of the page the docs were opened from. */
 export default function App({ start }: { start?: Partial<Settings> } = {}) {
   const { i18n, t } = useTranslation();
-  useLiquidGlass();
+  /* Pure liquid glass, until the page asks for crystal. */
+  useCrystalGlass({ mode: "liquid" });
   const saved = { ...readSettings(), ...start };
   const route = useHashRoute();
-  const [hashLocale, headed] = route.split("|") as [Locale, string];
-  const [activePage, moved] = useFollowingPage(headed);
+  usePreloading();
+  const [hashLocale, activePage] = route.split("|") as [Locale, string];
+  const [built, moved] = useBuiltPage(activePage);
   const [dark, setDark] = useState(() => saved.dark);
   const [radius, setRadius] = useState<RadiusMode>(() => saved.radius);
-  const [surfaceStyle, setSurfaceStyle] = useState<SurfaceStyle>(() => saved.surfaceStyle);
+  const [surfaceStyle, setSurfaceStyle] = useState<SurfaceChoice>(() => saved.surfaceStyle);
+  const crystal = surfaceStyle === "crystal";
+  const material: SurfaceStyle = crystal ? "liquid-glass" : surfaceStyle;
   const [direction, setDirection] = useState<Direction>(() =>
     window.location.hash && hashLocale !== saved.locale ? defaultDirection(hashLocale) : saved.direction,
   );
   const [locale, setLocaleState] = useState<Locale>(() => (window.location.hash ? hashLocale : saved.locale));
   const [microInteractions, setMicroInteractions] = useState(() => saved.microInteractions);
   const [animations, setAnimations] = useState(() => saved.animations);
+  const [platform, setPlatform] = useState(() => saved.platform);
   const [sidebarOpen, setSidebarOpen] = useState(false);
-  const [readyPage, setReadyPage] = useState<string | null>(null);
+  const [arrived, setArrived] = useState<string | null>(null);
 
   const SitePage = SITE_PAGES[activePage];
   const Page = PAGES[activePage] ?? Fragment;
@@ -275,6 +334,10 @@ export default function App({ start }: { start?: Partial<Settings> } = {}) {
     title: t(`pageMeta:${activePage}.title`, { defaultValue: activePage }),
     description: t(`pageMeta:${activePage}.description`, { defaultValue: "" }),
   };
+
+  /* The skeleton lies over the page until the page says it can be seen. The landing page has its own entrance. */
+  const waiting = arrived !== activePage && <PageSkeleton page={activePage} title={meta.title} description={meta.description} />;
+  const arrival = <Arrived key={activePage} page={activePage} surfaceStyle={activePage === "home" ? "tonal" : surfaceStyle} onArrive={setArrived} />;
 
   useEffect(() => {
     document.title = activePage === "home" ? "Virtari Design System" : `${meta.title} | Virtari Design System`;
@@ -326,7 +389,9 @@ export default function App({ start }: { start?: Partial<Settings> } = {}) {
     const root = document.documentElement;
     root.setAttribute("data-theme", dark ? "dark" : "light");
     document.querySelector('meta[name="theme-color"]')?.setAttribute("content", dark ? "#0a0a0a" : "#ffffff");
-    root.setAttribute("data-surface-style", surfaceStyle);
+    root.setAttribute("data-surface-style", material);
+    /* Said either way, so liquid glass stays liquid on a phone and crystal is only ever a choice. */
+    root.setAttribute("data-vds-liquid-mode", crystal ? "crystal" : "liquid");
     if (radius !== "auto") root.setAttribute("data-radius", radius);
     else root.removeAttribute("data-radius");
     root.setAttribute("dir", direction);
@@ -338,12 +403,12 @@ export default function App({ start }: { start?: Partial<Settings> } = {}) {
     try {
       window.localStorage.setItem(
         SETTINGS_KEY,
-        JSON.stringify({ theme: dark ? "dark" : "light", radius, direction, locale, microInteractions, animations, surfaceStyle }),
+        JSON.stringify({ theme: dark ? "dark" : "light", radius, direction, locale, microInteractions, animations, surfaceStyle, platform }),
       );
     } catch {
       /* storage disabled — ignore */
     }
-  }, [dark, radius, direction, locale, microInteractions, animations, surfaceStyle]);
+  }, [dark, radius, direction, locale, microInteractions, animations, surfaceStyle, material, crystal, platform]);
 
   function handleNavigate(page: string) {
     writeHash(locale, page);
@@ -353,7 +418,7 @@ export default function App({ start }: { start?: Partial<Settings> } = {}) {
   function handleLocaleChange(next: Locale) {
     setLocaleState(next);
     setDirection(defaultDirection(next));
-    writeHash(next, headed);
+    writeHash(next, activePage);
   }
 
   const hrefFor = (page: string) => hashFor(locale, page);
@@ -368,41 +433,40 @@ export default function App({ start }: { start?: Partial<Settings> } = {}) {
   return (
     <div
       data-theme={dark ? "dark" : "light"}
-      data-surface-style={surfaceStyle}
+      data-surface-style={material}
       data-radius={radius !== "auto" ? radius : undefined}
       data-vds-drawer-wrapper
       data-page={activePage}
       data-moved={moved || undefined}
       className="docs-app"
     >
-      <MobileSidebar open={sidebarOpen} onOpenChange={setSidebarOpen} activePage={headed} hrefFor={hrefFor} />
-      <SiteHeader {...settings} activePage={headed} hrefFor={hrefFor} onNavigate={handleNavigate} onToggleSidebar={() => setSidebarOpen((v) => !v)} />
+      <MobileSidebar open={sidebarOpen} onOpenChange={setSidebarOpen} activePage={activePage} hrefFor={hrefFor} />
+      <SiteHeader {...settings} activePage={activePage} hrefFor={hrefFor} onNavigate={handleNavigate} onToggleSidebar={() => setSidebarOpen((v) => !v)} />
       <PageErrorBoundary page={activePage}>
         {SitePage ? (
-          <Suspense fallback={<main id="main" className="site-loading"><Spinner label={t("page.loading")} /></main>}>
-            <SitePage dark={dark} radius={radius !== "auto" ? radius : undefined} surfaceStyle={surfaceStyle} onSurfaceStyleChange={setSurfaceStyle} />
-          </Suspense>
-        ) : (
-          <Suspense fallback={<main id="main" className="site-loading"><Spinner label={t("page.loading")} /></main>}>
-          <Layout
-            {...settings}
-            activePage={activePage}
-            hrefFor={hrefFor}
-            sidebar={<Sidebar activePage={activePage} hrefFor={hrefFor} />}
-            contentReady={readyPage === activePage}
-            title={meta.title}
-            description={meta.description}
-          >
-            <Suspense fallback={<Spinner label={t("page.loading")} />}>
-              <SiteThemeContext.Provider value={{ dark, setDark }}><Page /></SiteThemeContext.Provider>
-              <PageReady page={activePage} onReady={setReadyPage} />
+          <div className="page-stack">
+            {waiting}
+            <Suspense fallback={null}>
+              {built === activePage && <><SitePage dark={dark} radius={radius !== "auto" ? radius : undefined} surfaceStyle={material} choice={surfaceStyle} onSurfaceStyleChange={setSurfaceStyle} />{arrival}</>}
             </Suspense>
-          </Layout>
-          </Suspense>
+          </div>
+        ) : (
+          <div className="docs-workspace">
+            <Sidebar activePage={activePage} hrefFor={hrefFor} />
+            {waiting}
+            <Suspense fallback={null}>
+              {built === activePage && (
+                <Layout {...settings} platform={platform} onPlatformChange={setPlatform} activePage={activePage} hrefFor={hrefFor} title={meta.title} description={meta.description} arrival={arrival}>
+                  <SiteThemeContext.Provider value={{ dark, setDark }}><Page /></SiteThemeContext.Provider>
+                </Layout>
+              )}
+            </Suspense>
+          </div>
         )}
       </PageErrorBoundary>
       <SiteFooter />
-      {activePage !== "toast" && <Toaster />}
+      <KeepLight glass={GLASS.has(surfaceStyle)} />
+      {built !== "toast" && <Toaster />}
     </div>
   );
 }

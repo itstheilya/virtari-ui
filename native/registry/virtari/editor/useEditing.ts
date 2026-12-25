@@ -6,10 +6,10 @@ import type { EditorCore } from "./core";
 import {
   addMark, changeText, createBlock, deleteWholeMentions, diffText, editTable, editorMetrics, getUnit, hiddenBlocks, indentBlock, isListBlock, isTextBlock,
   mergeBlocks, nextCell, cellKey, setBlockType, shortcutFor, splitBlock, type EditorUnit,
-} from "./model";
+} from "../../lib/editor-document";
 import { limitBlocks, pasteBlocks, pasteInto } from "./paste";
 import { autoLink, inlineShortcut, isUrl } from "./typing";
-import type { EditorBlock, EditorBlockType, EditorMarkType, EditorSelection, EditorText } from "./types";
+import type { EditorBlock, EditorBlockType, EditorMarkType, EditorSelection, EditorText } from "../../lib/editor-document";
 
 export interface EditingOptions {
   markdownShortcuts: boolean;
@@ -75,6 +75,13 @@ export function useEditing(core: EditorCore, options: EditingOptions): InputHand
     expected.current = edit.at + edit.inserted.length;
     const until = edit.at + edit.removed;
 
+    if (unit.item) {
+      // A title is one line. A body keeps its line breaks.
+      const made = typed(unit.text, unit.item.part === "title" ? text.replace(/\n+/g, " ") : text, edit.inserted, edit.at, hint);
+      setText(unit, made.text, `type:${key}`);
+      if ((made.caret ?? hold) !== undefined) focusUnit(key, (made.caret ?? hold)!);
+      return;
+    }
     if (unit.cell) {
       if (edit.inserted === "\t" && !edit.removed) { moveCell(unit, 1); return; }
       const made = typed(unit.text, text.replace(/\n+/g, " "), edit.inserted, edit.at, hint);
@@ -165,6 +172,8 @@ export function useEditing(core: EditorCore, options: EditingOptions): InputHand
     const unit = getUnit(latest.current, id);
     if (!unit) return false;
     const { block, index } = unit;
+    // A title is one line, so Enter does nothing in it.
+    if (unit.item) return pressed === "Enter" && unit.item.part === "title";
     if (unit.cell) {
       // On the web Tab and Enter arrive as keys. On a device they arrive as text and as the Next key.
       if (pressed === "Tab" || (pressed === "Enter" && WEB && !shift)) { moveCell(unit, pressed === "Tab" && shift ? -1 : 1); return true; }

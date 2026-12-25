@@ -10,7 +10,8 @@ All documentation sections importing this package (some demonstrate another pack
 - `shaders/4` — {say("Rules of use", "قاعده‌های استفاده")}; source `apps/docs/src/pages/ShadersPage.tsx` lines 530–579.
 - `shaders/5` — {say("Usage", "استفاده")}; source `apps/docs/src/pages/ShadersPage.tsx` lines 581–614.
 - `skeleton/1` — Shapes; source `apps/docs/src/pages/SkeletonPage.tsx` lines 8–15.
-- `skeleton/2` — Card Layout; source `apps/docs/src/pages/SkeletonPage.tsx` lines 17–26.
-- `skeleton/3` — Usage; source `apps/docs/src/pages/SkeletonPage.tsx` lines 28–39.
+- `skeleton/2` — Wave; source `apps/docs/src/pages/SkeletonPage.tsx` lines 17–29.
+- `skeleton/3` — Card Layout; source `apps/docs/src/pages/SkeletonPage.tsx` lines 31–40.
+- `skeleton/4` — Usage; source `apps/docs/src/pages/SkeletonPage.tsx` lines 42–62.
 
 MCP: `get_record({collection:"examples",id:"<example ID>"})`; then `read_source` for full page context. A section fragment may reference imports, state, helper components, assets, docs CSS or shared page scaffolding.

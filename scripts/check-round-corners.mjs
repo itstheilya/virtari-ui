@@ -205,6 +205,8 @@ await Promise.all(Array.from({ length: 6 }, async () => {
     const { id, mode } = job;
     const started = Date.now();
     const note = async () => {
+      // A part under the pointer can grow. Sizes are read at rest, wherever the last click was.
+      await page.mouse.move(0, 0);
       for (const item of await page.evaluate(measure, { finite: FINITE, family: FAMILY, stages: STAGES, mode: MODES[mode].radius, native, floor: NATIVE_LEAST[mode] ?? 4 })) {
         const key = `${item.rule} ${item.name} ${item.variant}`;
         if (!findings.has(key)) findings.set(key, { ...item, id, mode });
@@ -216,6 +218,8 @@ await Promise.all(Array.from({ length: 6 }, async () => {
       else await page.evaluate((next) => { location.hash = `#/${next}`; }, id);
       await page.waitForSelector(native ? "[role=heading], h1" : `[data-page="${id}"] main h1`, { timeout: loaded === mode ? 45000 : 60000 });
       loaded = mode;
+      // The skeleton of the page has its title too, so wait until it has given way.
+      if (!native) await page.waitForSelector(`[data-page="${id}"]:not(:has([aria-busy].page-wait)) main h1`, { timeout: 45000 });
       await page.waitForTimeout(300);
       await note();
       if (mode !== "glass") {

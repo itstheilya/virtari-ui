@@ -5,6 +5,7 @@ import { fileURLToPath, URL } from "node:url";
 import { defineConfig, type Plugin } from "vite";
 import react from "@vitejs/plugin-react";
 import { readSources, skillFiles } from "../../scripts/ai-sources.mjs";
+import { createNativeDocs } from "../../scripts/native-docs.mjs";
 
 const require = createRequire(import.meta.url);
 const prismGlobalScript = readFileSync(require.resolve("prismjs/prism.js"), "utf8");
@@ -67,9 +68,31 @@ function aiFiles(): Plugin {
   };
 }
 
+/** Gives each component page its React Native side: `virtual:native-docs` lists the pages and loads one at a time.
+    The content is read from the native packages and their example app, so it is never written twice. */
+function nativeDocs(): Plugin {
+  const repository = fileURLToPath(new URL("../..", import.meta.url));
+  const list = "virtual:native-docs", one = `${list}/`;
+  let docs: ReturnType<typeof createNativeDocs> | undefined;
+  let serving = false;
+  return {
+    name: "virtari-native-docs",
+    configResolved(config) { serving = config.command === "serve"; },
+    resolveId(id) { return id === list || id.startsWith(one) ? `\0${id}` : undefined; },
+    load(id) {
+      if (!id.startsWith(`\0${list}`)) return;
+      // The dev server reads the packages again, so a reload shows an edited example.
+      if (serving || !docs) docs = createNativeDocs(repository);
+      if (id === `\0${list}`) return `export const NATIVE_DOCS = {${docs.ids.map((name: string) => `${JSON.stringify(name)}: () => import(${JSON.stringify(one + name)})`).join(",")}};`;
+      return `export default ${JSON.stringify(docs.get(id.slice(one.length + 1)))};`;
+    },
+  };
+}
+
 export default defineConfig({
   plugins: [
     aiFiles(),
+    nativeDocs(),
     {
       name: "virtari-prism-global",
       transformIndexHtml() {
@@ -228,9 +251,6 @@ export default defineConfig({
       { find: "@virtari-packages/react-editor/styles", replacement: fileURLToPath(new URL("../../packages/react-editor/src/Editor.css", import.meta.url)) },
       { find: "@virtari-packages/react-editor/tokens", replacement: fileURLToPath(new URL("../../packages/react-editor/src/Editor.tokens.css", import.meta.url)) },
       { find: "@virtari-packages/react-editor", replacement: fileURLToPath(new URL("../../packages/react-editor/src/index.ts", import.meta.url)) },
-      { find: "@virtari-packages/react-yoopta-editor/styles", replacement: fileURLToPath(new URL("../../packages/react-yoopta-editor/src/YooptaEditor.css", import.meta.url)) },
-      { find: "@virtari-packages/react-yoopta-editor/tokens", replacement: fileURLToPath(new URL("../../packages/react-yoopta-editor/src/YooptaEditor.tokens.css", import.meta.url)) },
-      { find: "@virtari-packages/react-yoopta-editor", replacement: fileURLToPath(new URL("../../packages/react-yoopta-editor/src/index.ts", import.meta.url)) },
       { find: "@virtari-packages/react-empty-state/styles", replacement: fileURLToPath(new URL("../../packages/react-empty-state/src/EmptyState.css", import.meta.url)) },
       { find: "@virtari-packages/react-empty-state/tokens", replacement: fileURLToPath(new URL("../../packages/react-empty-state/src/EmptyState.tokens.css", import.meta.url)) },
       { find: "@virtari-packages/react-empty-state", replacement: fileURLToPath(new URL("../../packages/react-empty-state/src/index.ts", import.meta.url)) },
@@ -408,29 +428,6 @@ export default defineConfig({
       "slate",
       "slate-dom",
       "slate-react",
-      "@yoopta/editor",
-      "@yoopta/marks",
-      "@yoopta/paragraph",
-      "@yoopta/headings",
-      "@yoopta/lists",
-      "@yoopta/blockquote",
-      "@yoopta/callout",
-      "@yoopta/code",
-      "@yoopta/divider",
-      "@yoopta/link",
-      "@yoopta/image",
-      "@yoopta/video",
-      "@yoopta/embed",
-      "@yoopta/file",
-      "@yoopta/table",
-      "@yoopta/accordion",
-      "@yoopta/tabs",
-      "@yoopta/steps",
-      "@yoopta/math",
-      "@yoopta/mention",
-      "@yoopta/emoji",
-      "@yoopta/carousel",
-      "@yoopta/table-of-contents",
       "@uiw/react-codemirror",
       "@codemirror/state",
       "@codemirror/view",

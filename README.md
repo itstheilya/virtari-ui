@@ -31,7 +31,7 @@ Token-driven, accessibility-first, RTL-safe, and available as editable project s
 | `@virtari-packages/core` | Reset + global primitives. |
 | `@virtari-packages/utilities` | Utility classes (spacing, sizing, z-index) built from tokens. |
 | `@virtari-packages/utils` | Shared internal helpers for component packages. |
-| `@virtari-packages/surface-*` | One package per surface mode other than tonal: bordered, elevated, glass, liquid-glass. |
+| `@virtari-packages/surface-*` | One package per surface mode other than tonal: bordered, elevated, glass, liquid-glass, crystal-glass. |
 | `@virtari-packages/react-*` | One package per React component (button, select, data-table, date-picker, …). |
 | `virtari` | Source installer, updater, diff, design-rule check and project health CLI. |
 

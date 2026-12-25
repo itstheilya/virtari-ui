@@ -263,17 +263,17 @@ All documentation sections importing this package (some demonstrate another pack
 - `form/2` — Signup form; source `apps/docs/src/pages/FormPage.tsx` lines 237–242.
 - `form/3` — Mixed controls; source `apps/docs/src/pages/FormPage.tsx` lines 244–249.
 - `form/4` — Usage; source `apps/docs/src/pages/FormPage.tsx` lines 251–294.
-- `header/1` — Structure; source `apps/docs/src/pages/HeaderPage.tsx` lines 148–174.
-- `header/2` — Basic — single row; source `apps/docs/src/pages/HeaderPage.tsx` lines 176–205.
-- `header/3` — All three rows — sticky: always; source `apps/docs/src/pages/HeaderPage.tsx` lines 207–270.
-- `header/4` — Smart sticky — hides on scroll down, returns on scroll up; source `apps/docs/src/pages/HeaderPage.tsx` lines 272–298.
-- `header/5` — Collapse sticky — smoothly shrinks to zero; source `apps/docs/src/pages/HeaderPage.tsx` lines 300–339.
-- `header/6` — Mixed modes — collapse + always + smart; source `apps/docs/src/pages/HeaderPage.tsx` lines 341–405.
-- `header/7` — Transparent mode; source `apps/docs/src/pages/HeaderPage.tsx` lines 407–454.
-- `header/8` — Center mode; source `apps/docs/src/pages/HeaderPage.tsx` lines 456–482.
-- `header/9` — stickyOffset — banner above the header; source `apps/docs/src/pages/HeaderPage.tsx` lines 484–489.
-- `header/10` — API; source `apps/docs/src/pages/HeaderPage.tsx` lines 491–537.
-- `header/11` — Accessibility; source `apps/docs/src/pages/HeaderPage.tsx` lines 539–570.
+- `header/1` — Structure; source `apps/docs/src/pages/HeaderPage.tsx` lines 149–175.
+- `header/2` — Basic — single row; source `apps/docs/src/pages/HeaderPage.tsx` lines 177–206.
+- `header/3` — All three rows — sticky: always; source `apps/docs/src/pages/HeaderPage.tsx` lines 208–271.
+- `header/4` — Smart sticky — hides on scroll down, returns on scroll up; source `apps/docs/src/pages/HeaderPage.tsx` lines 273–299.
+- `header/5` — Collapse sticky — smoothly shrinks to zero; source `apps/docs/src/pages/HeaderPage.tsx` lines 301–340.
+- `header/6` — Mixed modes — collapse + always + smart; source `apps/docs/src/pages/HeaderPage.tsx` lines 342–406.
+- `header/7` — Transparent mode; source `apps/docs/src/pages/HeaderPage.tsx` lines 408–455.
+- `header/8` — Center mode; source `apps/docs/src/pages/HeaderPage.tsx` lines 457–483.
+- `header/9` — stickyOffset — banner above the header; source `apps/docs/src/pages/HeaderPage.tsx` lines 485–490.
+- `header/10` — API; source `apps/docs/src/pages/HeaderPage.tsx` lines 492–538.
+- `header/11` — Accessibility; source `apps/docs/src/pages/HeaderPage.tsx` lines 540–571.
 - `heading/1` — Levels; source `apps/docs/src/pages/HeadingPage.tsx` lines 13–24.
 - `heading/2` — Size scale; source `apps/docs/src/pages/HeadingPage.tsx` lines 26–34.
 - `heading/3` — Weights; source `apps/docs/src/pages/HeadingPage.tsx` lines 36–44.
@@ -291,7 +291,7 @@ All documentation sections importing this package (some demonstrate another pack
 - `input/6` — Optional typing feedback; source `apps/docs/src/pages/InputPage.tsx` lines 54–54.
 - `input/7` — Usage; source `apps/docs/src/pages/InputPage.tsx` lines 55–83.
 - `introduction/1` — {label("Principles in practice", "اصول در عمل")}; source `apps/docs/src/pages/IntroductionPage.tsx` lines 28–35.
-- `introduction/2` — {label("Five surface styles, one system", "پنج سبک سطح، یک سیستم")}; source `apps/docs/src/pages/IntroductionPage.tsx` lines 36–39.
+- `introduction/2` — {label("Six surface styles, one system", "شش سبک سطح، یک سیستم")}; source `apps/docs/src/pages/IntroductionPage.tsx` lines 36–39.
 - `introduction/3` — {label("Fields on colored surfaces", "ورودی‌ها روی سطوح رنگی")}; source `apps/docs/src/pages/IntroductionPage.tsx` lines 40–49.
 - `introduction/4` — {t("whatIs.title")}; source `apps/docs/src/pages/IntroductionPage.tsx` lines 50–63.
 - `introduction/5` — {t("cssFeatures.title")}; source `apps/docs/src/pages/IntroductionPage.tsx` lines 65–77.
@@ -456,8 +456,9 @@ All documentation sections importing this package (some demonstrate another pack
 - `sizing/3` — Proportional Components; source `apps/docs/src/pages/SizingPage.tsx` lines 75–109.
 - `sizing/4` — Target size guidance; source `apps/docs/src/pages/SizingPage.tsx` lines 111–115.
 - `skeleton/1` — Shapes; source `apps/docs/src/pages/SkeletonPage.tsx` lines 8–15.
-- `skeleton/2` — Card Layout; source `apps/docs/src/pages/SkeletonPage.tsx` lines 17–26.
-- `skeleton/3` — Usage; source `apps/docs/src/pages/SkeletonPage.tsx` lines 28–39.
+- `skeleton/2` — Wave; source `apps/docs/src/pages/SkeletonPage.tsx` lines 17–29.
+- `skeleton/3` — Card Layout; source `apps/docs/src/pages/SkeletonPage.tsx` lines 31–40.
+- `skeleton/4` — Usage; source `apps/docs/src/pages/SkeletonPage.tsx` lines 42–62.
 - `slider/1` — Basic; source `apps/docs/src/pages/SliderPage.tsx` lines 8–12.
 - `slider/2` — Range; source `apps/docs/src/pages/SliderPage.tsx` lines 14–18.
 - `slider/3` — Disabled; source `apps/docs/src/pages/SliderPage.tsx` lines 20–24.
@@ -586,8 +587,5 @@ All documentation sections importing this package (some demonstrate another pack
 - `wave/4` — Where it begins; source `apps/docs/src/pages/WavePage.tsx` lines 57–64.
 - `wave/5` — Any theme control; source `apps/docs/src/pages/WavePage.tsx` lines 66–77.
 - `wave/6` — Usage; source `apps/docs/src/pages/WavePage.tsx` lines 79–94.
-- `yoopta-editor/1` — Overview; source `apps/docs/src/pages/YooptaEditorPage.tsx` lines 17–29.
-- `yoopta-editor/2` — Live playground; source `apps/docs/src/pages/YooptaEditorPage.tsx` lines 31–47.
-- `yoopta-editor/3` — Output (JSON); source `apps/docs/src/pages/YooptaEditorPage.tsx` lines 49–54.
 
 MCP: `get_record({collection:"examples",id:"<example ID>"})`; then `read_source` for full page context. A section fragment may reference imports, state, helper components, assets, docs CSS or shared page scaffolding.

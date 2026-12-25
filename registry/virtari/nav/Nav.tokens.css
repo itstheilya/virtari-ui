@@ -84,7 +84,7 @@
     --item-background-current: transparent;
     --item-border-width: 2px;
     --item-border-color-current: var(--vds-color-primary-solid, #6366f1);
-    --item-color-current: var(--vds-color-primary-solid, #6366f1);
+    --item-color-current: var(--vds-color-primary-text, #4f46e5);
   }
 
   /* variants that mark the current item without a fill have no edge to light */

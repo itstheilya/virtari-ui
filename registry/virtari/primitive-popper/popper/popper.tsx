@@ -25,6 +25,24 @@ import type { Measurable } from '../rect';
 const SIDE_OPTIONS = ['top', 'right', 'bottom', 'left'] as const;
 const ALIGN_OPTIONS = ['start', 'center', 'end'] as const;
 
+/** The box an element rests in. A trigger that shrinks under the press would otherwise place its panel by the
+ *  shrunk box, and the panel would jump as the trigger springs back. Scaling by an ancestor still counts. */
+function getRestingRect(element: Element) {
+  const rect = element.getBoundingClientRect();
+  const { scale, transform, transformOrigin } = getComputedStyle(element);
+  const [scaleX = 1, scaleY = scaleX] = scale === 'none' || !scale ? [] : scale.split(' ').map(Number);
+  const matrix = new DOMMatrixReadOnly(transform === 'none' ? undefined : transform);
+  const x = scaleX * matrix.a;
+  const y = scaleY * matrix.d;
+  if ((x === 1 && y === 1) || !(x > 0 && y > 0) || matrix.b || matrix.c || !(element instanceof HTMLElement)) return rect;
+  const [originX = 0, originY = 0] = transformOrigin.split(' ').map(parseFloat);
+  const width = rect.width / x;
+  const height = rect.height / y;
+  const left = rect.left - (width - rect.width) * (originX / (element.offsetWidth || 1));
+  const top = rect.top - (height - rect.height) * (originY / (element.offsetHeight || 1));
+  return new DOMRect(left, top, width, height);
+}
+
 type Side = (typeof SIDE_OPTIONS)[number];
 type Align = (typeof ALIGN_OPTIONS)[number];
 
@@ -127,6 +145,8 @@ interface PopperContentProps extends PrimitiveDivProps {
   sticky?: 'partial' | 'always';
   hideWhenDetached?: boolean;
   updatePositionStrategy?: 'optimized' | 'always';
+  /** Beside the anchor there may be no room on either side, as on a phone. Then go below or above it. */
+  avoidByAxis?: boolean;
   onPlaced?: () => void;
 }
 
@@ -145,6 +165,7 @@ const PopperContent = React.forwardRef<PopperContentElement, PopperContentProps>
       sticky = 'partial',
       hideWhenDetached = false,
       updatePositionStrategy = 'optimized',
+      avoidByAxis = false,
       onPlaced,
       ...contentProps
     } = props;
@@ -176,6 +197,15 @@ const PopperContent = React.forwardRef<PopperContentElement, PopperContentProps>
       altBoundary: hasExplicitBoundaries,
     };
 
+    const { anchor } = context;
+    const reference = React.useMemo(
+      () =>
+        anchor instanceof Element
+          ? { getBoundingClientRect: () => getRestingRect(anchor), contextElement: anchor }
+          : anchor,
+      [anchor]
+    );
+
     const { refs, floatingStyles, placement, isPositioned, middlewareData } = useFloating({
       // default to `fixed` strategy so users don't have to pick and we also avoid focus scroll issues
       strategy: 'fixed',
@@ -187,7 +217,7 @@ const PopperContent = React.forwardRef<PopperContentElement, PopperContentProps>
         return cleanup;
       },
       elements: {
-        reference: context.anchor,
+        reference,
       },
       middleware: [
         offset({ mainAxis: sideOffset + arrowHeight, alignmentAxis: alignOffset }),
@@ -198,7 +228,11 @@ const PopperContent = React.forwardRef<PopperContentElement, PopperContentProps>
             limiter: sticky === 'partial' ? limitShift() : undefined,
             ...detectOverflowOptions,
           }),
-        avoidCollisions && flip({ ...detectOverflowOptions }),
+        avoidCollisions &&
+          flip({
+            ...detectOverflowOptions,
+            fallbackAxisSideDirection: avoidByAxis && (side === 'left' || side === 'right') ? 'end' : 'none',
+          }),
         size({
           ...detectOverflowOptions,
           apply: ({ elements, rects, availableWidth, availableHeight }) => {

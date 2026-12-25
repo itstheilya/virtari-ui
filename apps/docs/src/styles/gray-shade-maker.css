@@ -4,7 +4,7 @@
   .gray-maker-intro .docs-prose { max-inline-size: 44rem; margin: 0; }
   .gray-maker-actions { justify-content: flex-end; flex-wrap: wrap; }
 
-  .gray-maker-section { display: grid; gap: var(--vds-space-4); min-inline-size: 0; padding: var(--vds-space-4); background-color: var(--vds-color-surface-container-low, var(--vds-color-bg-subtle)); border: 1px solid var(--vds-color-border-muted); border-radius: var(--vds-radius-card); }
+  .gray-maker-section { display: grid; gap: var(--vds-space-4); min-inline-size: 0; padding: var(--vds-space-4); background-color: var(--vds-surface-bg); border: 1px solid var(--vds-color-border-muted); border-radius: var(--vds-radius-card); }
   .gray-maker-section > * { --vds-radius-fit: max(var(--vds-radius-xs), var(--vds-radius-card) - 1px - var(--vds-space-4)); }
   .gray-maker-section-head { display: flex; align-items: start; justify-content: space-between; gap: var(--vds-space-4); }
   .gray-maker-section-head h2, .gray-maker-section-head p { margin: 0; }
@@ -39,7 +39,7 @@
   .gray-maker-swatch .vds-button-content, .gray-maker-swatch .vds-button-label { inline-size: 100%; block-size: 100%; }
   .gray-maker-swatch .vds-button-label { display: flex; flex-direction: column; align-items: center; justify-content: space-between; gap: var(--vds-space-2); font-variant-numeric: tabular-nums; }
   .gray-maker-swatch-step { font-size: var(--vds-text-xs); font-weight: var(--vds-font-weight-bold); }
-  .gray-maker-swatch-hex { writing-mode: vertical-rl; font-family: var(--vds-font-mono); font-size: var(--vds-text-xs); letter-spacing: .025em; opacity: .74; }
+  .gray-maker-swatch-hex { writing-mode: vertical-rl; font-family: var(--vds-font-mono); font-size: var(--vds-text-xs); letter-spacing: .025em; opacity: .9; }
 
   .gray-maker-footer { display: flex; align-items: center; justify-content: space-between; gap: var(--vds-space-4); padding-block-start: var(--vds-space-4); border-block-start: 1px solid var(--vds-color-border-muted); }
   .gray-maker-footer > div { display: grid; gap: var(--vds-space-1); }

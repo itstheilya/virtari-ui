@@ -25,7 +25,6 @@
 "@virtari-packages/react-table": patch
 "@virtari-packages/react-timeline": patch
 "@virtari-packages/react-toggle": patch
-"@virtari-packages/react-yoopta-editor": patch
 "@virtari-packages/tokens": patch
 ---
 

@@ -13,6 +13,9 @@ Tonal is part of the tokens. Every other mode is an install of its own, so an ap
 | elevated | `virtari add surface-elevated` | `@virtari-packages/surface-elevated` |
 | glass | `virtari add surface-glass` | `@virtari-packages/surface-glass` |
 | liquid-glass | `virtari add surface-liquid-glass` | `@virtari-packages/surface-liquid-glass` |
+| crystal-glass | `virtari add surface-crystal-glass` | `@virtari-packages/surface-crystal-glass` |
+
+Liquid glass and Crystal glass are two modes. Liquid glass is live on every device and never becomes crystal by itself. Crystal glass is for a long page on a phone: what moves under the finger is live, the rest is drawn once. It is a way to draw liquid glass, so it brings the liquid glass package with it, the attribute stays `data-surface-style="liquid-glass"`, and `useCrystalGlass()` takes the place of `useLiquidGlass()`. A liquid glass install has no crystal code in it.
 
 React Native has the same split: tonal is in `native-tokens`, and each other mode is a `native-surface-<mode>` package and a `surface-<mode>` item that exports one mode object for `VirtariProvider`; see `native/README.md`.
 

@@ -122,7 +122,7 @@ function mount(host: HTMLElement): Omit<Mount, 'view'> | null {
         })
       }
       back.drawImage(page.canvas, 0, 0, w, h)
-      // Light glass is a fill of the stylesheet's (still.ts).
+      // Glass that a plan leaves to the stylesheet is a fill.
       if ('vdsGlassStill' in host.dataset && !('vdsGlassReady' in host.dataset)) {
         const box = host.getBoundingClientRect()
         const st = getComputedStyle(host)
