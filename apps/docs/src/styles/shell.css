@@ -118,8 +118,6 @@ html, body { margin: 0; background: var(--vds-canvas-bg, var(--vds-color-bg)); }
 /* A heading for assistive technology only, where the visible design has none. */
 .site-hidden-heading { position: absolute; inline-size: 1px; block-size: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 .docs-content > * { min-inline-size: 0; }
-/* While the page's chunk loads, keeps the pager and footer below the fold instead of showing them and then pushing them down. */
-.docs-content[data-loading] { min-block-size: 100dvh; }
 .docs-section-title.vds-heading, .docs-section-title { margin: 0; font-family: var(--site-display); font-weight: var(--vds-font-weight-semibold); font-size: var(--site-heading); line-height: var(--site-heading-leading); letter-spacing: var(--site-tracking-heading); scroll-margin-block-start: 88px; }
 .docs-section-title:focus { outline: none; }
 .docs-section-description { margin: 0; max-inline-size: var(--site-measure); line-height: var(--site-leading); }

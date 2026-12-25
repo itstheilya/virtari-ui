@@ -5,19 +5,23 @@ import { TextareaField } from "@virtari-packages/react-textarea";
 import { Select, SelectField, SelectTrigger, SelectValue, SelectContent, SelectItem } from "@virtari-packages/react-select";
 import { Grid, Stack } from "@virtari-packages/react-layout";
 import { Backdrop } from "../site/Backdrop";
-import { SURFACES } from "../site/surfaces";
+import { SURFACE_CHOICES } from "../site/surfaces";
 
 /** Same component composition under each surface style; geometry stays shared. */
 export function SurfaceStylesExample() {
   const { i18n } = useTranslation();
   const fa = i18n.language.startsWith("fa");
-  const modes = SURFACES.map(surface => ({ id: surface.id, label: surface.name[fa ? 1 : 0] }));
+  const modes = SURFACE_CHOICES.map(surface => ({
+    id: surface.id,
+    label: surface.name[fa ? 1 : 0],
+    wear: surface.id === "crystal" ? { "data-surface-style": "liquid-glass", "data-vds-liquid-mode": "crystal" } : { "data-surface-style": surface.id },
+  }));
 
   return (
     <Grid minItemWidth="15rem" gap="lg">
       {modes.map((mode) => (
-        <div key={mode.id} data-surface-style={mode.id} className="surface-example">
-          {mode.id.includes("glass") && <Backdrop name="glass" />}
+        <div key={mode.id} {...mode.wear} className="surface-example">
+          {mode.wear["data-surface-style"].includes("glass") && <Backdrop name="glass" />}
           <Card>
             <CardHeader><CardTitle>{mode.label}</CardTitle></CardHeader>
             <CardContent>
@@ -32,7 +36,7 @@ export function SurfaceStylesExample() {
                   <SelectTrigger id={controlId} aria-describedby={describedBy} aria-label={`${mode.label}: ${fa ? "دسترسی" : "Access"}`}>
                     <SelectValue />
                   </SelectTrigger>
-                  <SelectContent data-surface-style={mode.id}>
+                  <SelectContent {...mode.wear}>
                     <SelectItem value="team">{fa ? "تیم" : "Team"}</SelectItem>
                     <SelectItem value="private">{fa ? "خصوصی" : "Private"}</SelectItem>
                   </SelectContent>

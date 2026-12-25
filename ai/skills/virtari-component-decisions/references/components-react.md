@@ -54,7 +54,7 @@ One row per package. Read the package skill for exact exports and props.
 | `virtari-react-empty-state` | `EmptyState`, `EmptyStateIcon`, `EmptyStateTitle`, `EmptyStateDescription`, `EmptyStateActions` | Compose empty or no-results views with a decorative illustration, clear title, description and recovery actions. |
 | `virtari-react-error-page` | `ErrorPage`, `ErrorPageActions`, `ErrorPageDescription`, `ErrorPageDetails`, `ErrorPageMedia`, `ErrorPageTitle`, `ErrorPageFill`, `ErrorPageArt` | Show a full-height, centered page for a crash, a missing page, no access, no connection or maintenance, and catch render errors with the error boundary that shows it. |
 | `virtari-react-progress` | `Progress` | Show determinate or indeterminate progress with tokenized tracks, optional percentages and restrained animation. |
-| `virtari-react-skeleton` | `Skeleton`, `SkeletonSwap` | Reserve loading geometry using rectangular or circular placeholders sized to the forthcoming content. |
+| `virtari-react-skeleton` | `Skeleton`, `SkeletonGroup`, `SkeletonSwap` | Reserve loading geometry using rectangular or circular placeholders sized to the forthcoming content, lit by one wave of light. |
 | `virtari-react-spinner` | `Spinner` | Display accessible indeterminate activity with six visual variants, token sizes and localized status text. |
 
 ## forms

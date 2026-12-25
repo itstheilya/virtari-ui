@@ -1,6 +1,20 @@
 /* Virtari's own site: landing page, gallery, header and footer. Every color is a token role. */
 .site-wrap { max-inline-size: 1344px; margin-inline: auto; padding-inline: var(--site-gutter); }
-.site-loading { min-block-size: 100dvh; display: grid; place-items: center; }
+/* A page on its way: its real title, and one wave of light over the shape of the rest. As high as the window, so the
+   footer does not show and then jump. A page that is there at once is never announced by a flash of gray. */
+.page-wait { box-sizing: border-box; min-block-size: 100dvh; }
+.wait-part { animation: page-in var(--vds-duration-normal) var(--vds-ease-out) 90ms backwards; }
+.docs-main .wait-part { margin-block-start: var(--site-gap-block); }
+.wait-stage { display: grid; margin-block-start: var(--site-gap-part); min-block-size: 400px; align-content: center; justify-items: center; border-radius: var(--vds-radius-dialog); background: var(--frame-bg); box-shadow: var(--frame-edge); }
+.wait-card { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: var(--site-gap-block) var(--site-gap); inline-size: min(100% - 2 * var(--site-gap-block), 24rem); }
+.wait-card > :nth-child(n + 3) { grid-column: 1 / -1; }
+.wait-lines { display: grid; gap: var(--site-gap); }
+.wait-sample { display: grid; justify-items: center; inline-size: 100%; }
+.wait-text { display: grid; gap: var(--site-gap-section); margin-block-start: var(--site-gap-section); }
+.wait-tile { display: grid; gap: 12px; }
+.wait-hero { display: grid; align-content: center; gap: var(--site-gap-section); min-block-size: calc(100dvh - 2 * var(--site-header)); }
+.wait-hero .wait-lines { gap: clamp(16px, 2.4vw, 32px); }
+.wait-actions { display: flex; gap: var(--site-gap); }
 
 /* Header */
 .site-header {
@@ -56,7 +70,7 @@
    sides and one rising at the end. It is a part like the sections: each reads its own palette, so the brand ring retints the air. It is laid along the page, not pinned. */
 .docs-app[data-page="home"] { position: relative; isolation: isolate; background: none; }
 /* After the first page, the next one comes in softly instead of being cut to. */
-.docs-app[data-moved] :is(.landing, .gallery, .docs-workspace) { animation: page-in var(--vds-duration-slow) var(--vds-ease-out); }
+.docs-app[data-moved] :is(.landing, .gallery:not(.page-wait), .docs-page-actions, .docs-stage, .docs-content) { animation: page-in var(--vds-duration-slow) var(--vds-ease-out); }
 /* A long page is laid out as it is reached, so opening it does not hold up the header on its way. */
 .gallery > section { content-visibility: auto; contain-intrinsic-block-size: auto 1200px; }
 @keyframes page-in { from { opacity: 0; } }

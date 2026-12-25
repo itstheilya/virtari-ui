@@ -456,8 +456,9 @@ All documentation sections importing this package (some demonstrate another pack
 - `sizing/3` — Proportional Components; source `apps/docs/src/pages/SizingPage.tsx` lines 75–109.
 - `sizing/4` — Target size guidance; source `apps/docs/src/pages/SizingPage.tsx` lines 111–115.
 - `skeleton/1` — Shapes; source `apps/docs/src/pages/SkeletonPage.tsx` lines 8–15.
-- `skeleton/2` — Card Layout; source `apps/docs/src/pages/SkeletonPage.tsx` lines 17–26.
-- `skeleton/3` — Usage; source `apps/docs/src/pages/SkeletonPage.tsx` lines 28–39.
+- `skeleton/2` — Wave; source `apps/docs/src/pages/SkeletonPage.tsx` lines 17–29.
+- `skeleton/3` — Card Layout; source `apps/docs/src/pages/SkeletonPage.tsx` lines 31–40.
+- `skeleton/4` — Usage; source `apps/docs/src/pages/SkeletonPage.tsx` lines 42–62.
 - `slider/1` — Basic; source `apps/docs/src/pages/SliderPage.tsx` lines 8–12.
 - `slider/2` — Range; source `apps/docs/src/pages/SliderPage.tsx` lines 14–18.
 - `slider/3` — Disabled; source `apps/docs/src/pages/SliderPage.tsx` lines 20–24.
