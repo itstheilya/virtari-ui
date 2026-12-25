@@ -48,11 +48,11 @@ All documentation sections importing this package (some demonstrate another pack
 - `shader-input-demos/1` — {say("Touch and drag", "لمس و کشیدن")}; source `apps/docs/src/pages/ShaderInputDemos.tsx` lines 236–249.
 - `shader-input-demos/2` — {say("Scroll", "اسکرول")}; source `apps/docs/src/pages/ShaderInputDemos.tsx` lines 251–273.
 - `shader-input-demos/3` — {say("Driven by a control", "در دست یک کنترل")}; source `apps/docs/src/pages/ShaderInputDemos.tsx` lines 275–286.
-- `shaders/1` — {say("All shaders", "همهٔ شیدرها")}; source `apps/docs/src/pages/ShadersPage.tsx` lines 301–332.
-- `shaders/2` — {say("Playground", "زمین بازی")}; source `apps/docs/src/pages/ShadersPage.tsx` lines 335–398.
-- `shaders/3` — {say("In real places", "در جاهای واقعی")}; source `apps/docs/src/pages/ShadersPage.tsx` lines 403–526.
-- `shaders/4` — {say("Rules of use", "قاعده‌های استفاده")}; source `apps/docs/src/pages/ShadersPage.tsx` lines 528–577.
-- `shaders/5` — {say("Usage", "استفاده")}; source `apps/docs/src/pages/ShadersPage.tsx` lines 579–612.
+- `shaders/1` — {say("All shaders", "همهٔ شیدرها")}; source `apps/docs/src/pages/ShadersPage.tsx` lines 303–334.
+- `shaders/2` — {say("Playground", "زمین بازی")}; source `apps/docs/src/pages/ShadersPage.tsx` lines 337–400.
+- `shaders/3` — {say("In real places", "در جاهای واقعی")}; source `apps/docs/src/pages/ShadersPage.tsx` lines 405–528.
+- `shaders/4` — {say("Rules of use", "قاعده‌های استفاده")}; source `apps/docs/src/pages/ShadersPage.tsx` lines 530–579.
+- `shaders/5` — {say("Usage", "استفاده")}; source `apps/docs/src/pages/ShadersPage.tsx` lines 581–614.
 - `text/1` — Size scale; source `apps/docs/src/pages/TextPage.tsx` lines 17–25.
 - `text/2` — Weights; source `apps/docs/src/pages/TextPage.tsx` lines 27–35.
 - `text/3` — Tone; source `apps/docs/src/pages/TextPage.tsx` lines 37–45.
@@ -65,7 +65,13 @@ All documentation sections importing this package (some demonstrate another pack
 - `theme-switch/3` — Sizes; source `apps/docs/src/pages/ThemeSwitchPage.tsx` lines 74–80.
 - `theme-switch/4` — Disabled; source `apps/docs/src/pages/ThemeSwitchPage.tsx` lines 82–87.
 - `theme-switch/5` — Usage; source `apps/docs/src/pages/ThemeSwitchPage.tsx` lines 89–101.
-- `theme-switch/6` — Light, dark or system; source `apps/docs/src/pages/ThemeSwitchPage.tsx` lines 103–117.
-- `theme-switch/7` — No flash on load; source `apps/docs/src/pages/ThemeSwitchPage.tsx` lines 119–123.
+- `theme-switch/6` — Light, dark or system; source `apps/docs/src/pages/ThemeSwitchPage.tsx` lines 103–121.
+- `theme-switch/7` — No flash on load; source `apps/docs/src/pages/ThemeSwitchPage.tsx` lines 123–127.
+- `wave/1` — Theme; source `apps/docs/src/pages/WavePage.tsx` lines 40–45.
+- `wave/2` — A box that changes; source `apps/docs/src/pages/WavePage.tsx` lines 47–49.
+- `wave/3` — Confirmation; source `apps/docs/src/pages/WavePage.tsx` lines 51–55.
+- `wave/4` — Where it begins; source `apps/docs/src/pages/WavePage.tsx` lines 57–64.
+- `wave/5` — Any theme control; source `apps/docs/src/pages/WavePage.tsx` lines 66–77.
+- `wave/6` — Usage; source `apps/docs/src/pages/WavePage.tsx` lines 79–94.
 
 MCP: `get_record({collection:"examples",id:"<example ID>"})`; then `read_source` for full page context. A section fragment may reference imports, state, helper components, assets, docs CSS or shared page scaffolding.

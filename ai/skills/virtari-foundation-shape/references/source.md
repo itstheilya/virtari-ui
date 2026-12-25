@@ -584,6 +584,21 @@ Use `Text` and `Heading`. In CSS use `--vds-text-xs` to `--vds-text-6xl`, `--vds
 
 Always name the animated properties: a transition with no property animates everything. Entering surfaces ease out; dismissal is direct. Springs (`--vds-spring-press`, `-quick`, `-slide`, `-settle`, `-glide`, `-bud`, `-gel`, `-swell`) are used with their own `-duration` token and only on `translate`, `scale` or `rotate`; [motion](./motion.md) says which one and why. The duration tokens become 0ms under `prefers-reduced-motion`, so motion built from them is already safe; motion built from raw values is not.
 
+A control that changes the theme shows its new state first. The page follows `THEME_LEAD` (240 ms) later, with every effect. `ThemeSwitch` does this by itself; another control sets its own state and then calls `startThemeTransition(update, { effect, lead: THEME_LEAD })`.
+
+### A wave
+
+`react-wave` sends one wave of color across the page or a box, and the new content comes in behind it. It is the largest movement Virtari has, so it needs a reason.
+
+| Moment | Use |
+| --- | --- |
+| The theme changes | `<ThemeSwitch effect={themeWave()} />` |
+| A box becomes something else because of an action: a payment that went through, a plan that was upgraded | `playWave({ target, origin, update })` |
+| An important action succeeded and nothing on the page changes | `playWave({ origin })` |
+| Navigation, tabs, menus, hover, typing, automatic saving, a list that refreshes, an error, a destructive action | No wave |
+
+One wave at a time, always as the answer to an action, and the result is also written in words.
+
 ### Breakpoints
 
 `640`, `768`, `1024`, `1280`, `1536`px, or the `sm:` `md:` `lg:` `xl:` `2xl:` utility prefixes. No other widths.
