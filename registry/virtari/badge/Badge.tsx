@@ -1,4 +1,4 @@
-import { cn } from "../../lib/utils";
+import { cn } from "../../lib/utils/cn";
 import type { Ref, ReactNode, MouseEvent } from "react";
 import { cloneElement, isValidElement, useState } from "react";
 import { Slot, Slottable } from "../../lib/primitives/slot";

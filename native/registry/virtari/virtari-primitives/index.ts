@@ -9,5 +9,3 @@ export { FieldFrame, fieldFrameStyle, type FieldFrameProps, type FieldFrameState
 export { SpinnerRing } from "./SpinnerRing";
 export { useWindowClass, type WindowClass, type WindowWidthClass } from "./useWindowClass";
 export { useKeyboard, useKeyboardInset, type KeyboardPlace } from "./useKeyboard";
-export { Sheet, useSheetMode, useSheetScroll, type SheetProps, type SheetScroll } from "./Sheet";
-export { sheetMetrics, type SheetMode, type SheetPresentation } from "./Sheet.tokens";

@@ -2,7 +2,7 @@ import type { ViewStyle } from "react-native";
 import type { ControlSize, TextSize, Theme } from "../../lib/core";
 import { fieldFrameStyle, type FieldFrameState } from "../../lib/primitives";
 
-export { sheetMetrics } from "../../lib/primitives";
+export { sheetMetrics } from "../sheet";
 
 export type SelectSize = Exclude<ControlSize, "3xl">;
 export type SelectAppearance = "soft" | "outline" | "ghost" | "filled";

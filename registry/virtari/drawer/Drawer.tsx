@@ -11,7 +11,8 @@ import {
   useState,
 } from "react";
 import * as DialogPrimitive from "../../lib/primitives/dialog";
-import { cn, useComposedRefs } from "../../lib/utils";
+import { cn } from "../../lib/utils/cn";
+import { useComposedRefs } from "../../lib/utils/useComposedRefs";
 import { DrawerProvider, useDrawerContext } from "./DrawerContext";
 import { useDrawerDrag } from "./useDrawerDrag";
 import {

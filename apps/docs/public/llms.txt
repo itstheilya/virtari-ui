@@ -82,6 +82,10 @@ Repository-generated reference for the current Virtari packages. Read individual
 - [@virtari-packages/react-tree-view](/ai/skills/virtari-react-tree-view/SKILL.md): Hierarchical item display with controlled expansion and optional single/multiple selection; current keyboard behavior is limited.
 - [@virtari-packages/react-visually-hidden](/ai/skills/virtari-react-visually-hidden/SKILL.md): Keep short accessible text in the accessibility tree while visually hiding it with the shared core utility.
 - [@virtari-packages/react-yoopta-editor](/ai/skills/virtari-react-yoopta-editor/SKILL.md): Yoopta block editor with Virtari chrome and plugins, distinct document state and extension exports.
+- [@virtari-packages/surface-bordered](/ai/skills/virtari-surface-bordered/SKILL.md): The bordered surface mode as its own install, for data-heavy screens such as tables, settings and admin tools. Surfaces separate by a line.
+- [@virtari-packages/surface-elevated](/ai/skills/virtari-surface-elevated/SKILL.md): The elevated surface mode as its own install, for card-based and marketing layouts. Surfaces separate by a shadow.
+- [@virtari-packages/surface-glass](/ai/skills/virtari-surface-glass/SKILL.md): The glass surface mode as its own install, for interfaces over media or a colorful backdrop. Surfaces separate by a blurred backdrop.
+- [@virtari-packages/surface-liquid-glass](/ai/skills/virtari-surface-liquid-glass/SKILL.md): The liquid glass surface mode as its own install, for interfaces that should look like one lit sheet of glass. Surfaces separate by liquid glass, on surfaces and controls.
 - [@virtari-packages/tokens](/ai/skills/virtari-tokens/SKILL.md): CSS design tokens with theme, surface, radius, spacing, layout, typography and motion roles.
 - [@virtari-packages/utilities](/ai/skills/virtari-utilities/SKILL.md): Finite generated vds-u-* CSS classes for layout, spacing, sizing, positioning, overflow and z-index.
 - [@virtari-packages/utils](/ai/skills/virtari-utils/SKILL.md): JavaScript and React helpers for class joining, refs, native reset, direction and platform-aware shortcuts.
@@ -121,7 +125,6 @@ Repository-generated reference for the current Virtari packages. Read individual
 - [@virtari-packages/native-flag](/ai/skills/virtari-native-flag/SKILL.md): Country and region flags at one size and shape. They use the device's own flag emoji, so more than 250 flags add almost nothing to the app.
 - [@virtari-packages/native-flow](/ai/skills/virtari-native-flow/SKILL.md): A node canvas that pans and pinches, with nodes a finger can drag, SVG edges, handles, controls, a mini map, a layered layout helper and persistence.
 - [@virtari-packages/native-form](/ai/skills/virtari-native-form/SKILL.md): Form scope with next-field and submit behaviour, a keyboard-safe scroller, plus FormField, FormItem, FormLabel, FormControl, FormDescription and FormMessage.
-- [@virtari-packages/native-glass](/ai/skills/virtari-native-glass/SKILL.md): The glass material for VirtariProvider, drawn by the system on iOS 26 and by a blur elsewhere.
 - [@virtari-packages/native-header](/ai/skills/virtari-native-header/SKILL.md): App bar with rows for actions, titles and filters, a large title that collapses on scroll, and rows that hide or stay.
 - [@virtari-packages/native-icons](/ai/skills/virtari-native-icons/SKILL.md): Icon wrapper that takes any Tabler icon and follows the control it sits in.
 - [@virtari-packages/native-input](/ai/skills/virtari-native-input/SKILL.md): Single-line text field with icons, addons, a clear button, password reveal and a password strength meter.
@@ -142,11 +145,16 @@ Repository-generated reference for the current Virtari packages. Read individual
 - [@virtari-packages/native-segmented-control](/ai/skills/virtari-native-segmented-control/SKILL.md): One choice out of two to five, all visible, on a track whose tile can be dragged.
 - [@virtari-packages/native-select](/ai/skills/virtari-native-select/SKILL.md): Select for one value, Combobox for search and several values, and SelectField for a label, help and error. Short lists open as a menu, long ones as a sheet with search.
 - [@virtari-packages/native-separator](/ai/skills/virtari-native-separator/SKILL.md): Thin line between regions, horizontal or vertical, with optional words in the middle.
+- [@virtari-packages/native-sheet](/ai/skills/virtari-native-sheet/SKILL.md): The panel for a choice: a bottom sheet on a phone, a popover at its trigger on a tablet and a centred panel in a low window.
 - [@virtari-packages/native-sidebar](/ai/skills/virtari-native-sidebar/SKILL.md): Side navigation that is a drawer following the finger on phones, an icon rail on medium windows and a full column on wide ones.
 - [@virtari-packages/native-skeleton](/ai/skills/virtari-native-skeleton/SKILL.md): Placeholder shapes while content loads, and a crossfade to the real content.
 - [@virtari-packages/native-slider](/ai/skills/virtari-native-slider/SKILL.md): Picks a number or a range by dragging, with marks, a value bubble and a vertical layout.
 - [@virtari-packages/native-spinner](/ai/skills/virtari-native-spinner/SKILL.md): Activity of unknown length in six shapes, five sizes and three speeds.
 - [@virtari-packages/native-stepper](/ai/skills/virtari-native-stepper/SKILL.md): Progress through a few numbered steps, across or down, with a status every step says aloud.
+- [@virtari-packages/native-surface-bordered](/ai/skills/virtari-native-surface-bordered/SKILL.md): The bordered surface mode for Virtari Native: surfaces separate by a line.
+- [@virtari-packages/native-surface-elevated](/ai/skills/virtari-native-surface-elevated/SKILL.md): The elevated surface mode for Virtari Native: surfaces separate by a shadow.
+- [@virtari-packages/native-surface-glass](/ai/skills/virtari-native-surface-glass/SKILL.md): The glass surface mode for Virtari Native: surfaces separate by a blurred backdrop, drawn with expo-blur.
+- [@virtari-packages/native-surface-liquid-glass](/ai/skills/virtari-native-surface-liquid-glass/SKILL.md): The liquid glass surface mode for Virtari Native: the system's Liquid Glass on iOS 26, and the blur of the glass mode elsewhere.
 - [@virtari-packages/native-switch](/ai/skills/virtari-native-switch/SKILL.md): An on or off setting that takes effect at once, tapped or dragged.
 - [@virtari-packages/native-table](/ai/skills/virtari-native-table/SKILL.md): Table parts for small, hand-written tables, with measured columns, sideways scrolling, pinned columns, density, striping and selected rows.
 - [@virtari-packages/native-tabs](/ai/skills/virtari-native-tabs/SKILL.md): Tabs with nine looks, an indicator that travels on a spring and can be dragged, a list that scrolls, and panels that swipe.

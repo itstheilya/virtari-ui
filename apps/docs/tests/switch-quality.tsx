@@ -3,6 +3,7 @@ import { createRoot } from 'react-dom/client';
 import { flushSync } from 'react-dom';
 import '@virtari-packages/core';
 import '@virtari-packages/tokens';
+import './surfaces.css';
 import { Switch } from '@virtari-packages/react-switch';
 import '@virtari-packages/react-switch/styles';
 import { Label } from '@virtari-packages/react-label';

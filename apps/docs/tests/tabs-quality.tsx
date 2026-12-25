@@ -2,6 +2,7 @@ import React, { useEffect, useState } from 'react';
 import { createRoot } from 'react-dom/client';
 import '@virtari-packages/core';
 import '@virtari-packages/tokens';
+import './surfaces.css';
 import { Tabs, TabsList, TabsTrigger, TabsContent, TabsPanels } from '@virtari-packages/react-tabs';
 import { SegmentedControl, SegmentedControlItem } from '@virtari-packages/react-segmented-control';
 import '@virtari-packages/react-segmented-control/styles';

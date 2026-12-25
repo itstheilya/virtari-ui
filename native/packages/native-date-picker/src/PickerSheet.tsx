@@ -2,7 +2,7 @@ import type { ReactNode } from "react";
 import { StyleSheet, View } from "react-native";
 import { useTheme } from "@virtari-packages/native-core";
 import { Button } from "@virtari-packages/native-button";
-import { Sheet } from "@virtari-packages/native-primitives";
+import { Sheet } from "@virtari-packages/native-sheet";
 import type { ViewRef } from "@virtari-packages/native-utils";
 import { CALENDAR } from "./DatePicker.tokens";
 import { LocaleView, type DateLocale } from "./i18n";

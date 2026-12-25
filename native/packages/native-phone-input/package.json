@@ -45,6 +45,7 @@
     "@virtari-packages/native-flag": "workspace:*",
     "@virtari-packages/native-icons": "workspace:*",
     "@virtari-packages/native-primitives": "workspace:*",
+    "@virtari-packages/native-sheet": "workspace:*",
     "@virtari-packages/native-utils": "workspace:*"
   },
   "peerDependencies": {

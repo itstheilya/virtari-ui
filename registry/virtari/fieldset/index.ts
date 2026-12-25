@@ -7,4 +7,4 @@ export type {
   FieldMetaAlign,
   FieldMetaLayout,
 } from "./Field";
-export { useFailedCheckShake } from "../../lib/utils";
+export { useFailedCheckShake } from "../../lib/utils/useFailedCheckShake";

@@ -1,31 +1,7 @@
 // AUTO-GENERATED. DO NOT EDIT. Source: flag-icons/flags/4x3/mw.svg
-import type { FC } from "react";
-import { cn } from "../../../../lib/utils";
-import type { FlagCoreProps } from "../../Flag";
+import { defineFlag } from "../../defineFlag";
 
-const FlagMw: FC<FlagCoreProps> = ({
-  size,
-  rounded = true,
-  title,
-  className,
-  style,
-  ...rest
-}) => (
-  <svg
-    xmlns="http://www.w3.org/2000/svg"
-    viewBox="0 0 640 480"
-    className={cn("vds-flag", className)}
-    data-size={typeof size === "string" ? size : undefined}
-    data-rounded={rounded === false ? undefined : rounded === "full" ? "full" : ""}
-    data-code="mw"
-    role={title ? "img" : undefined}
-    aria-hidden={title ? undefined : true}
-    aria-label={title}
-    focusable="false"
-    style={typeof size === "number" ? { inlineSize: size, ...style } : style}
-    {...rest}
-  >
-    {title ? <title>{title}</title> : null}
+const FlagMw = /* @__PURE__ */ defineFlag("mw", "0 0 640 480", <>
     <g fillRule="evenodd" strokeWidth="1pt">
     <path fill="#f41408" d="M0 0h640v480H0z"/>
     <path fill="#21873b" d="M0 320h640v160H0z"/>
@@ -34,7 +10,6 @@ const FlagMw: FC<FlagCoreProps> = ({
     <path fill="#f31509" d="M194.5 147.4a332 332 0 0 1-52.4-7.8c-4.1-1.3-4.3-3.6-3.8-5.3s3.1-3.6 6.2-3c5.6 1.4 28.8 7 50 16.1"/>
     <path d="M129.4 141.5h381.2v12.6H129.4z"/>
   </g>
-  </svg>
-);
+</>);
 
 export default FlagMw;

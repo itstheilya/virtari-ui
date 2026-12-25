@@ -34,3 +34,12 @@ Use the existing package and its composition API. Verify the installed version a
 - A loading Button renders a sibling screen-reader status node. Account for that when using a parent layout that assumes every direct child is a visual control.
 
 Related package IDs: `react-button-group`, `react-icons`, `react-form`, `react-tooltip`. Discover their focused skills from the catalog; do not load all packages at once.
+
+## Always
+
+- Never write a raw value: no hex, rgb or named color, and no px, rem or em for spacing, size, radius, shadow, type, z-index or motion (1px and 2px borders excepted). Use `var(--vds-*)` semantic roles, never numbered color steps.
+- Never guess a name. A `--vds-*` token or `vds-u-*` class must exist in the installed source. There are no Tailwind classes, arbitrary values or `hover:` variants.
+- Never write a raw `<button>`, `<input>`, `<select>`, `<textarea>`, `<dialog>`, `<table>` or `<hr>` when the Virtari component exists. Search the target, then `virtari list`, before creating one.
+- Never position application content with `absolute` or `fixed`, a negative margin or a `translate` nudge. Lay siblings out with Stack, Cluster, Row or Grid and a gap.
+- Never use `left`/`right` properties, `!important` or `outline: none`. Every control has an accessible name.
+- Done means `virtari check` reports no finding. The lookup tables and every rule are in `virtari-foundation-design-rules`; the shared design contracts are kept once, in the `virtari-design-system` skill, which is installed next to this one; [design contracts](references/design.md) links to them.

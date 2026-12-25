@@ -59,6 +59,24 @@ import "@virtari-packages/tokens";
 
 Override any `--vds-*` custom property at `:root` (or a subtree) to retheme.
 
+## Ship only the classes you use
+
+The full stylesheet holds every utility at every breakpoint: about 280 KB, 31 KB gzipped. An application uses a small part of it. After a build, or as a step before it, write a stylesheet with only the classes your source names and import that file instead:
+
+```bash
+npx virtari-utilities-purge src --out src/utilities.css
+```
+
+Pass each source file or directory to scan. `--css <file>` reads another copy of the stylesheet, such as `src/virtari/styles/utilities/index.css` in a source install. `--safelist <regular expression>` keeps classes that the scan cannot see; repeat it for more patterns. A class name must appear whole in the source, so a name built by joining strings is not found. The design rules already forbid such names (VDS012).
+
+The same steps are available to a build script:
+
+```js
+import { collectFromPaths, purgeUtilities } from "@virtari-packages/utilities/purge";
+
+const { css } = purgeUtilities(fullStylesheet, collectFromPaths(["src"]));
+```
+
 ## Accessibility & RTL
 
 All components use logical CSS properties (`margin-inline`, `padding-block`, …) and `:dir(rtl)` overrides where logical props cannot express the rule. Layouts flip automatically when the host document sets `dir="rtl"`.

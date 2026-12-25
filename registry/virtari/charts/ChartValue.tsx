@@ -1,4 +1,5 @@
-import { cn, SPRINGS, animateFrames, prefersReducedMotion, stepSpring } from "../../lib/utils";
+import { cn } from "../../lib/utils/cn";
+import { SPRINGS, animateFrames, prefersReducedMotion, stepSpring } from "../../lib/utils/spring";
 import { createFormatter, formatChange, type ChartFormat } from "../../lib/charts-core";
 import { IconArrowDownRight, IconArrowUpRight, IconMinus } from "../icons";
 import { useEffect, useMemo, useRef, type ComponentPropsWithoutRef } from "react";

@@ -3,6 +3,7 @@ import { createRoot } from 'react-dom/client';
 import { Badge, type BadgeColor, type BadgeVariant, type BadgeSize } from '@virtari-packages/react-badge';
 import '@virtari-packages/core';
 import '@virtari-packages/tokens';
+import './surfaces.css';
 import '@virtari-packages/react-badge/styles';
 
 const colors: BadgeColor[] = ['primary','success','warning','danger','info','accent','neutral'];

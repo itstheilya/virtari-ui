@@ -3,6 +3,7 @@ import { createRoot } from 'react-dom/client';
 import { Button, type ButtonColor, type ButtonVariant, type ButtonSize } from '@virtari-packages/react-button';
 import '@virtari-packages/core';
 import '@virtari-packages/tokens';
+import './surfaces.css';
 import '@virtari-packages/react-button/styles';
 
 const colors: ButtonColor[] = ['primary','success','warning','danger','info','accent','contrast'];

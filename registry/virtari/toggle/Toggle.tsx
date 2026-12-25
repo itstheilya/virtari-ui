@@ -1,4 +1,7 @@
-import { cn, controlText, useComposedRefs, useLiquidPress } from "../../lib/utils";
+import { cn } from "../../lib/utils/cn";
+import { controlText } from "../../lib/utils/controlText";
+import { useComposedRefs } from "../../lib/utils/useComposedRefs";
+import { useLiquidPress } from "../../lib/utils/useLiquidPress";
 import { useRef, type ComponentRef, type Ref } from "react";
 import * as TogglePrimitive from "../../lib/primitives/toggle";
 

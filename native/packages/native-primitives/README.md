@@ -33,8 +33,6 @@ import { Slot } from "@virtari-packages/native-primitives";
 - useTravel moves a selection indicator on a spring and lets a finger drag it between items.
 - useWindowClass gives the room the window has: size is compact under 600 points, medium under 840 and expanded above, short is true under 480 points of height, and fontScale is the reader's text size. Use it for what belongs to the window, such as sheets, dialogs and navigation. A component inside a page measures its own width with onLayout instead.
 - useKeyboard gives where a docked keyboard starts, as soon as it begins to move, and null when there is none. useKeyboardInset gives how many points of the overlay layer it covers. Both take an active flag, so only open layers listen.
-- Sheet is the panel for a choice. In a compact window it is a bottom sheet that can be pulled down by its top, or by its list once that is at its start. In a medium or expanded window it opens as a popover at triggerRef, and as a centred panel when there is no trigger, when the window is short, or when there is too little room beside the trigger. Its content stays mounted through those changes, so typed text, scroll and selection survive a turn of the device.
-- In a Sheet, give a list the props of useSheetScroll so a pull at its start moves the sheet. scroll wraps plain content in a scroll area, footer keeps actions in reach above the keyboard and replaces the close button, doneLabel turns the cross into a Done button, tall keeps one height while results change, width sets the popover and panel width, and presentation="sheet" keeps the bottom sheet in a wide window. useSheetMode tells content which of the three it is in.
 
 ## Limits and mistakes to avoid
 
@@ -49,6 +47,6 @@ import { Slot } from "@virtari-packages/native-primitives";
 
 ## Exports
 
-`Slot`, `Pressable`, `PRESS_SCALE`, `PressableProps` (type), `PressScale` (type), `PressState` (type), `usePresence`, `Presence` (type), `PresenceOptions` (type), `Overlay`, `useDismissKey`, `OverlayProps` (type), `useAnchor`, `Anchor` (type), `AnchorAlign` (type), `AnchorBox` (type), `AnchorOptions` (type), `AnchorSide` (type), `Collapse`, `CollapseProps` (type), `useTravel`, `Travel` (type), `TravelBox` (type), `TravelOptions` (type), `FieldFrame`, `fieldFrameStyle`, `FieldFrameProps` (type), `FieldFrameState` (type), `FieldStatus` (type), `SpinnerRing`, `useWindowClass`, `WindowClass` (type), `WindowWidthClass` (type), `useKeyboard`, `useKeyboardInset`, `KeyboardPlace` (type), `Sheet`, `useSheetMode`, `useSheetScroll`, `SheetProps` (type), `SheetScroll` (type), `sheetMetrics`, `SheetMode` (type), `SheetPresentation` (type).
+`Slot`, `Pressable`, `PRESS_SCALE`, `PressableProps` (type), `PressScale` (type), `PressState` (type), `usePresence`, `Presence` (type), `PresenceOptions` (type), `Overlay`, `useDismissKey`, `OverlayProps` (type), `useAnchor`, `Anchor` (type), `AnchorAlign` (type), `AnchorBox` (type), `AnchorOptions` (type), `AnchorSide` (type), `Collapse`, `CollapseProps` (type), `useTravel`, `Travel` (type), `TravelBox` (type), `TravelOptions` (type), `FieldFrame`, `fieldFrameStyle`, `FieldFrameProps` (type), `FieldFrameState` (type), `FieldStatus` (type), `SpinnerRing`, `useWindowClass`, `WindowClass` (type), `WindowWidthClass` (type), `useKeyboard`, `useKeyboardInset`, `KeyboardPlace` (type).
 
 MIT licensed.

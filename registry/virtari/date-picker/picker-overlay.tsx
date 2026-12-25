@@ -1,4 +1,4 @@
-import { cn } from "../../lib/utils";
+import { cn } from "../../lib/utils/cn";
 import { useCallback, useRef, useSyncExternalStore, type ReactNode } from "react";
 import { Button, type ButtonSize } from "../button";
 import {

@@ -14,7 +14,9 @@ import {
   type RefObject,
 } from "react";
 import { Slot } from "../../lib/primitives/slot";
-import { cn, prefersReducedMotion, useComposedRefs } from "../../lib/utils";
+import { cn } from "../../lib/utils/cn";
+import { prefersReducedMotion } from "../../lib/utils/spring";
+import { useComposedRefs } from "../../lib/utils/useComposedRefs";
 import {
   IconChevronRight,
   IconPointFilled,

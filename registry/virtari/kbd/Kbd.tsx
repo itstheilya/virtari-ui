@@ -1,4 +1,5 @@
-import { cn, formatCombo, shortcutLabel, useKeyboardPlatform, type KeyboardPlatform } from "../../lib/utils";
+import { cn } from "../../lib/utils/cn";
+import { formatCombo, shortcutLabel, useKeyboardPlatform, type KeyboardPlatform } from "../../lib/utils/keyboard";
 import type { Ref } from "react";
 
 export interface KbdProps extends React.HTMLAttributes<HTMLElement> {

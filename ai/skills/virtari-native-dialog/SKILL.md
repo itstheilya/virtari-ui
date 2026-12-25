@@ -35,3 +35,11 @@ React Native package of Virtari Native (snapshot 0.1.0). It mirrors the web pack
 - For choosing from options or a form on a phone, a bottom Drawer is easier to reach with a thumb.
 
 Related package IDs: `native-alert-dialog`, `native-drawer`, `native-button`, `native-popover`. Discover their focused skills from the catalog; do not load all packages at once.
+
+## Always
+
+- Every color, space, size, radius, type size, shadow and spring comes from the theme (`useTheme()`). Never write a literal value.
+- Every pressable is the Virtari `Pressable`, with a role, a name and a state.
+- Lay out with `start` and `end`, never `left` and `right`. Nothing may overlap or clip in right-to-left, with large text, or in a glass surface mode.
+- Search the installed source before building: a component that exists is installed with `virtari add <item>`, not rebuilt.
+- Done means typecheck, tests and the native rule check pass. The full rules and conventions are kept once, in the `virtari-react-native` skill, which is installed next to this one; [design contracts](references/design.md) links to them.

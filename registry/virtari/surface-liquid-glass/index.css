@@ -1,0 +1,131 @@
+@layer tokens {
+  /*
+   * Liquid glass: everything is glass. Navigation and overlays hold 66% of their
+   * fill, surfaces 72%, and controls let the backdrop through as well.
+   */
+  /* Opacity floors are computed, not chosen by eye (docs/color-system.md): 72%
+     keeps primary text at 4.5:1 over any backdrop, 82% keeps secondary text there
+     too, 66% is the lowest fill that still holds primary text. */
+  :root, [data-theme] {
+    --vds-color-mode-canvas-glass: var(--vds-color-neutral-2);
+    --vds-color-glass: color-mix(in oklch, var(--vds-color-neutral-1) 72%, transparent);
+    --vds-color-glass-liquid: color-mix(in oklch, var(--vds-color-neutral-1) 66%, transparent);
+    --vds-color-glass-clear: color-mix(in oklch, var(--vds-color-neutral-1) 25%, transparent);
+    --vds-color-glass-rim: var(--vds-color-white-a10);
+    --vds-color-glass-dim: oklch(0 0 0 / 0.45);
+  }
+  [data-theme="dark"], [data-theme="dark-oled"] {
+    --vds-color-mode-canvas-glass: var(--vds-color-neutral-1);
+    --vds-color-glass: color-mix(in oklch, var(--vds-color-neutral-2) 72%, transparent);
+    --vds-color-glass-liquid: color-mix(in oklch, var(--vds-color-neutral-2) 66%, transparent);
+    --vds-color-glass-clear: color-mix(in oklch, var(--vds-color-neutral-2) 25%, transparent);
+    --vds-color-glass-rim: var(--vds-color-white-a2);
+  }
+  /* Compresses whatever is behind glass towards the theme's own lightness, so
+     text on it keeps its contrast over any content. */
+  :root, [data-theme] { --_vds-liquid-tone: contrast(0.22) brightness(1.7); --_vds-rim-light: 0.9; }
+  [data-theme="dark"], [data-theme="dark-oled"] { --_vds-liquid-tone: contrast(0.35) brightness(0.3); --_vds-rim-light: 0.38; }
+
+  /* Empty is on, initial is off: an invalid variable takes the fallback. */
+  [data-surface-style] { --_vds-on-liquid: initial; }
+  [data-surface-style="liquid-glass"] {
+    --_vds-on-liquid: ;
+    --_vds-surface-liquid: 1;
+    /* Controls are glass too. A surface that is blurred itself sets
+       --vds-control-backdrop: none for its content, because blur inside blur
+       costs a lot and shows nothing. */
+    --vds-control-fill: 55%;
+    --vds-control-solid-fill: 86%;
+    --vds-control-backdrop: blur(6px) saturate(2) var(--_vds-liquid-tone);
+    --vds-control-rim:
+      inset 1px 1px 0.5px -0.5px rgb(255 255 255 / var(--_vds-rim-light)),
+      inset -1px -1px 0.5px -0.5px rgb(255 255 255 / calc(var(--_vds-rim-light) * 0.6)),
+      inset 0 0 8px 0 rgb(255 255 255 / calc(var(--_vds-rim-light) * 0.2)),
+      0 1px 3px 0 rgb(0 0 0 / 0.1);
+    --vds-surface-backdrop: blur(16px) saturate(1.8) var(--_vds-liquid-tone);
+    --vds-navigation-backdrop: blur(20px) saturate(1.8) var(--_vds-liquid-tone);
+    --vds-overlay-backdrop: blur(20px) saturate(1.8) var(--_vds-liquid-tone);
+    --vds-surface-rim:
+      inset 0 1px 0 0 var(--vds-color-glass-rim),
+      inset 0 0 0 1px var(--vds-color-white-a2);
+  }
+
+  /* Declared again at every boundary, see tokens/src/surface-styles.css. */
+  [data-theme], [data-surface-style], [data-field-tone] {
+    --_vds-liquid-canvas-bg: var(--_vds-on-liquid) var(--vds-color-mode-canvas-glass);
+    --_vds-liquid-surface-bg: var(--_vds-on-liquid) var(--vds-color-glass);
+    --_vds-liquid-navigation-bg: var(--_vds-on-liquid) var(--vds-color-glass-liquid);
+    --_vds-liquid-overlay-bg: var(--_vds-on-liquid) var(--vds-color-glass-liquid);
+    --_vds-liquid-surface-border: var(--_vds-on-liquid) var(--vds-color-neutral-a3);
+    --_vds-liquid-navigation-border: var(--_vds-on-liquid) var(--vds-color-neutral-a3);
+    --_vds-liquid-field-rest-bg: var(--_vds-on-liquid) var(--vds-color-glass);
+    --_vds-liquid-field-border: var(--_vds-on-liquid) color-mix(in oklch, var(--vds-color-text-muted) 55%, var(--vds-color-border-interactive));
+    --_vds-liquid-field-border-hover: var(--_vds-on-liquid) var(--vds-color-text-muted);
+    --_vds-liquid-field-indicator: var(--_vds-on-liquid) transparent;
+    --_vds-liquid-field-indicator-hover: var(--_vds-on-liquid) transparent;
+    --_vds-liquid-surface-shadow: var(--_vds-on-liquid)
+      0 6px 16px -4px oklch(var(--vds-shadow-ink) / calc(0.08 * var(--vds-shadow-strength))),
+      inset 1px 1px 0.5px -0.5px rgb(255 255 255 / var(--_vds-rim-light)),
+      inset -1px -1px 0.5px -0.5px rgb(255 255 255 / calc(var(--_vds-rim-light) * 0.6)),
+      inset 0 0 8px 0 rgb(255 255 255 / calc(var(--_vds-rim-light) * 0.2));
+    --_vds-liquid-navigation-shadow: var(--_vds-on-liquid)
+      0 12px 32px -8px oklch(var(--vds-shadow-ink) / calc(0.14 * var(--vds-shadow-strength))),
+      inset 1px 1px 0.5px -0.5px rgb(255 255 255 / var(--_vds-rim-light)),
+      inset -1px -1px 0.5px -0.5px rgb(255 255 255 / calc(var(--_vds-rim-light) * 0.6)),
+      inset 0 0 8px 0 rgb(255 255 255 / calc(var(--_vds-rim-light) * 0.2)),
+      inset 0 1px 0 0 var(--vds-color-glass-rim);
+    --_vds-liquid-overlay-shadow: var(--_vds-on-liquid)
+      0 20px 25px -5px oklch(var(--vds-shadow-ink) / calc(0.1 * var(--vds-shadow-strength))),
+      0 8px 10px -6px oklch(var(--vds-shadow-ink) / calc(0.1 * var(--vds-shadow-strength))),
+      inset 1px 1px 0.5px -0.5px rgb(255 255 255 / var(--_vds-rim-light)),
+      inset -1px -1px 0.5px -0.5px rgb(255 255 255 / calc(var(--_vds-rim-light) * 0.6)),
+      inset 0 0 8px 0 rgb(255 255 255 / calc(var(--_vds-rim-light) * 0.2)),
+      inset 0 1px 0 0 var(--vds-color-glass-rim);
+  }
+
+  /* Glass needs a real backdrop blur and a user who wants transparency. Without
+     either, this mode takes the tonal values with a container border, which keeps
+     every contrast guarantee. */
+  @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+    [data-surface-style] { --_vds-on-liquid-solid: initial; }
+    [data-surface-style="liquid-glass"] {
+      --_vds-on-liquid: initial;
+      --_vds-on-liquid-solid: ;
+      --_vds-surface-liquid: 0;
+      --vds-control-fill: 100%;
+      --vds-control-solid-fill: 100%;
+      --vds-control-backdrop: none;
+      --vds-control-rim: 0 0 0 0 transparent;
+      --vds-surface-backdrop: none;
+      --vds-navigation-backdrop: none;
+      --vds-overlay-backdrop: none;
+      --vds-surface-rim: 0 0 0 0 transparent;
+    }
+    [data-theme], [data-surface-style], [data-field-tone] {
+      --_vds-liquid-surface-border: var(--_vds-on-liquid-solid) var(--vds-color-neutral-6);
+      --_vds-liquid-navigation-border: var(--_vds-on-liquid-solid) var(--vds-color-neutral-6);
+      --_vds-liquid-overlay-border: var(--_vds-on-liquid-solid) var(--vds-color-neutral-6);
+    }
+  }
+  @media (prefers-reduced-transparency: reduce), (prefers-contrast: more), (forced-colors: active) {
+    [data-surface-style] { --_vds-on-liquid-solid: initial; }
+    [data-surface-style="liquid-glass"] {
+      --_vds-on-liquid: initial;
+      --_vds-on-liquid-solid: ;
+      --_vds-surface-liquid: 0;
+      --vds-control-fill: 100%;
+      --vds-control-solid-fill: 100%;
+      --vds-control-backdrop: none;
+      --vds-control-rim: 0 0 0 0 transparent;
+      --vds-surface-backdrop: none;
+      --vds-navigation-backdrop: none;
+      --vds-overlay-backdrop: none;
+      --vds-surface-rim: 0 0 0 0 transparent;
+    }
+    [data-theme], [data-surface-style], [data-field-tone] {
+      --_vds-liquid-surface-border: var(--_vds-on-liquid-solid) var(--vds-color-neutral-6);
+      --_vds-liquid-navigation-border: var(--_vds-on-liquid-solid) var(--vds-color-neutral-6);
+      --_vds-liquid-overlay-border: var(--_vds-on-liquid-solid) var(--vds-color-neutral-6);
+    }
+  }
+}

@@ -2,7 +2,7 @@ import { useEffect, useMemo, useRef, type CSSProperties, type HTMLAttributes, ty
 import CodeMirror, { type ReactCodeMirrorRef } from "@uiw/react-codemirror";
 import { EditorView } from "@codemirror/view";
 import { EditorState, type Extension } from "@codemirror/state";
-import { cn } from "../../lib/utils";
+import { cn } from "../../lib/utils/cn";
 import { CopyButton } from "../copy-button";
 
 import { vdsCodeTheme } from "./theme";

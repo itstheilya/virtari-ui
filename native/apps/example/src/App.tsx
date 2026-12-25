@@ -2,15 +2,20 @@ import { Suspense, useState } from "react";
 import { Platform, ScrollView, View } from "react-native";
 import { StatusBar } from "expo-status-bar";
 import { SafeAreaView } from "react-native-safe-area-context";
-import { VirtariProvider, useTheme, type ColorScheme, type Direction, type RadiusMode, type SurfaceStyle } from "@virtari-packages/native-core";
+import { VirtariProvider, tonal, useTheme, type ColorScheme, type Direction, type RadiusMode, type SurfaceMode, type SurfaceStyle } from "@virtari-packages/native-core";
 import { Button } from "@virtari-packages/native-button";
-import { expoGlass } from "@virtari-packages/native-glass";
+import { bordered } from "@virtari-packages/native-surface-bordered";
+import { elevated } from "@virtari-packages/native-surface-elevated";
+import { glass } from "@virtari-packages/native-surface-glass";
+import { liquidGlass } from "@virtari-packages/native-surface-liquid-glass";
 import { Heading, Text } from "@virtari-packages/native-text";
 import { pages } from "./pages";
 
 interface Settings { theme: "system" | ColorScheme; style: SurfaceStyle; radius: RadiusMode; dir: Direction; motion: "system" | "reduced" }
 const THEMES: Settings["theme"][] = ["system", "light", "dark", "dark-oled"];
-const STYLES: SurfaceStyle[] = ["tonal", "bordered", "elevated", "glass", "liquid-glass"];
+/* The example offers every mode, so it installs every mode. An app imports only the one it ships. */
+const MODES: Record<SurfaceStyle, SurfaceMode> = { tonal, bordered, elevated, glass, "liquid-glass": liquidGlass };
+const STYLES = Object.keys(MODES) as SurfaceStyle[];
 const RADII: RadiusMode[] = ["soft", "sharp", "round", "pill"];
 const next = <T,>(list: readonly T[], value: T) => list[(list.indexOf(value) + 1) % list.length]!;
 
@@ -21,7 +26,7 @@ function fromAddress(): { page: string | null; settings: Settings } {
     page: query.get("page"),
     settings: {
       theme: (query.get("theme") as Settings["theme"]) ?? "system",
-      style: (query.get("style") as SurfaceStyle) ?? "tonal",
+      style: STYLES.find((name) => name === query.get("style")) ?? "tonal",
       radius: (query.get("radius") as RadiusMode) ?? "soft",
       dir: (query.get("dir") as Direction) ?? "ltr",
       motion: (query.get("motion") as Settings["motion"]) ?? "system",
@@ -34,7 +39,7 @@ export function App() {
   const [settings, setSettings] = useState(start.settings);
   const [page, setPage] = useState(start.page);
   return (
-    <VirtariProvider theme={settings.theme} surfaceStyle={settings.style} radius={settings.radius} dir={settings.dir} motion={settings.motion} glass={expoGlass}>
+    <VirtariProvider theme={settings.theme} surfaceStyle={MODES[settings.style]} radius={settings.radius} dir={settings.dir} motion={settings.motion}>
       <Shell page={page} setPage={setPage} settings={settings} change={(patch) => setSettings((now) => ({ ...now, ...patch }))} />
     </VirtariProvider>
   );

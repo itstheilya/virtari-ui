@@ -1,0 +1,98 @@
+@layer tokens {
+  /*
+   * Glass: a surface separates by blur. Translucent neutral over the app
+   * backdrop, 72% on surfaces and 82% on overlays.
+   */
+  /* Opacity floors are computed, not chosen by eye (docs/color-system.md): 72%
+     keeps primary text at 4.5:1 over any backdrop, 82% keeps secondary text there
+     too, 66% is the lowest fill that still holds primary text. */
+  :root, [data-theme] {
+    --vds-color-mode-canvas-glass: var(--vds-color-neutral-2);
+    --vds-color-glass: color-mix(in oklch, var(--vds-color-neutral-1) 72%, transparent);
+    --vds-color-glass-thick: color-mix(in oklch, var(--vds-color-neutral-1) 82%, transparent);
+    --vds-color-glass-rim: var(--vds-color-white-a10);
+  }
+  [data-theme="dark"], [data-theme="dark-oled"] {
+    --vds-color-mode-canvas-glass: var(--vds-color-neutral-1);
+    --vds-color-glass: color-mix(in oklch, var(--vds-color-neutral-2) 72%, transparent);
+    --vds-color-glass-thick: color-mix(in oklch, var(--vds-color-neutral-2) 82%, transparent);
+    --vds-color-glass-rim: var(--vds-color-white-a2);
+  }
+  /* Compresses whatever is behind glass towards the theme's own lightness, so
+     text on it keeps its contrast over any content. */
+  :root, [data-theme] { --vds-glass-tone: contrast(0.35) brightness(1.4); }
+  [data-theme="dark"], [data-theme="dark-oled"] { --vds-glass-tone: contrast(0.35) brightness(0.3); }
+
+  /* Empty is on, initial is off: an invalid variable takes the fallback. */
+  [data-surface-style] { --_vds-on-glass: initial; }
+  [data-surface-style="glass"] {
+    --_vds-on-glass: ;
+    --_vds-surface-glass: 1;
+    /* Fields are never blurred themselves; they sit on a surface that is. */
+    --vds-surface-backdrop: blur(20px) saturate(1.6) var(--vds-glass-tone);
+    --vds-navigation-backdrop: blur(20px) saturate(1.6) var(--vds-glass-tone);
+    --vds-overlay-backdrop: blur(24px) saturate(1.6) var(--vds-glass-tone);
+    --vds-surface-rim:
+      inset 0 1px 0 0 var(--vds-color-glass-rim),
+      inset 0 0 0 1px var(--vds-color-white-a2);
+  }
+
+  /* Declared again at every boundary, see tokens/src/surface-styles.css. */
+  [data-theme], [data-surface-style], [data-field-tone] {
+    --_vds-glass-canvas-bg: var(--_vds-on-glass) var(--vds-color-mode-canvas-glass);
+    --_vds-glass-surface-bg: var(--_vds-on-glass) var(--vds-color-glass);
+    --_vds-glass-navigation-bg: var(--_vds-on-glass) var(--vds-color-glass);
+    --_vds-glass-overlay-bg: var(--_vds-on-glass) var(--vds-color-glass-thick);
+    --_vds-glass-surface-border: var(--_vds-on-glass) var(--vds-color-neutral-a3);
+    --_vds-glass-navigation-border: var(--_vds-on-glass) var(--vds-color-neutral-a3);
+    --_vds-glass-field-rest-bg: var(--_vds-on-glass) var(--vds-color-neutral-a3);
+    --_vds-glass-surface-shadow: var(--_vds-on-glass)
+      0 6px 16px -4px oklch(var(--vds-shadow-ink) / calc(0.08 * var(--vds-shadow-strength))),
+      inset 0 1px 0 0 var(--vds-color-glass-rim);
+    --_vds-glass-navigation-shadow: var(--_vds-on-glass)
+      0 6px 16px -4px oklch(var(--vds-shadow-ink) / calc(0.08 * var(--vds-shadow-strength))),
+      inset 0 1px 0 0 var(--vds-color-glass-rim);
+    --_vds-glass-overlay-shadow: var(--_vds-on-glass)
+      0 10px 15px -3px oklch(var(--vds-shadow-ink) / calc(0.1 * var(--vds-shadow-strength))),
+      0 4px 6px -4px oklch(var(--vds-shadow-ink) / calc(0.1 * var(--vds-shadow-strength))),
+      inset 0 1px 0 0 var(--vds-color-glass-rim);
+  }
+
+  /* Glass needs a real backdrop blur and a user who wants transparency. Without
+     either, this mode takes the tonal values with a container border, which keeps
+     every contrast guarantee. */
+  @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+    [data-surface-style] { --_vds-on-glass-solid: initial; }
+    [data-surface-style="glass"] {
+      --_vds-on-glass: initial;
+      --_vds-on-glass-solid: ;
+      --_vds-surface-glass: 0;
+      --vds-surface-backdrop: none;
+      --vds-navigation-backdrop: none;
+      --vds-overlay-backdrop: none;
+      --vds-surface-rim: 0 0 0 0 transparent;
+    }
+    [data-theme], [data-surface-style], [data-field-tone] {
+      --_vds-glass-surface-border: var(--_vds-on-glass-solid) var(--vds-color-neutral-6);
+      --_vds-glass-navigation-border: var(--_vds-on-glass-solid) var(--vds-color-neutral-6);
+      --_vds-glass-overlay-border: var(--_vds-on-glass-solid) var(--vds-color-neutral-6);
+    }
+  }
+  @media (prefers-reduced-transparency: reduce), (prefers-contrast: more), (forced-colors: active) {
+    [data-surface-style] { --_vds-on-glass-solid: initial; }
+    [data-surface-style="glass"] {
+      --_vds-on-glass: initial;
+      --_vds-on-glass-solid: ;
+      --_vds-surface-glass: 0;
+      --vds-surface-backdrop: none;
+      --vds-navigation-backdrop: none;
+      --vds-overlay-backdrop: none;
+      --vds-surface-rim: 0 0 0 0 transparent;
+    }
+    [data-theme], [data-surface-style], [data-field-tone] {
+      --_vds-glass-surface-border: var(--_vds-on-glass-solid) var(--vds-color-neutral-6);
+      --_vds-glass-navigation-border: var(--_vds-on-glass-solid) var(--vds-color-neutral-6);
+      --_vds-glass-overlay-border: var(--_vds-on-glass-solid) var(--vds-color-neutral-6);
+    }
+  }
+}

@@ -2,6 +2,26 @@
 
 Set `data-surface-style` to `tonal`, `bordered`, `elevated`, `glass` or `liquid-glass` on the document root. The docs Settings panel persists this choice independently from color theme, direction and radius. Tonal is the default. Each mode owns its colors; the role table, the rules and the measured contrast are in [color system](./color-system.md).
 
+## Installing a mode
+
+Tonal is part of the tokens. Every other mode is an install of its own, so an application ships only the mode it uses:
+
+| Mode | Source install | Package |
+| --- | --- | --- |
+| tonal | part of `virtari init` | `@virtari-packages/tokens` |
+| bordered | `virtari add surface-bordered` | `@virtari-packages/surface-bordered` |
+| elevated | `virtari add surface-elevated` | `@virtari-packages/surface-elevated` |
+| glass | `virtari add surface-glass` | `@virtari-packages/surface-glass` |
+| liquid-glass | `virtari add surface-liquid-glass` | `@virtari-packages/surface-liquid-glass` |
+
+React Native has the same split: tonal is in `native-tokens`, and each other mode is a `native-surface-<mode>` package and a `surface-<mode>` item that exports one mode object for `VirtariProvider`; see `native/README.md`.
+
+`virtari init --surface <mode>` does it in one step. An application whose people can switch modes installs each one it offers, separated by commas. The CLI adds the stylesheet to `styles/index.css`, after the tokens. A mode that is not installed leaves the roles tonal, and `virtari check` reports it.
+
+`tokens/src/surface-styles.css` owns the role names and their tonal values. A mode package publishes its own value for a role as `--_vds-<mode>-<role>`, which is invalid while the mode is off, so the role falls through to the next mode and at last to tonal. Components never select on a mode and never import one. Code that only one mode needs lives in that mode's package.
+
+## How the modes behave
+
 All default editable shells use the same field background, border, indicator and resting shadow roles. Border width remains 1px in every style, including transparent borders, to avoid changes in height or text placement. Every mode gives a field one boundary cue at 3:1 or better: a full `neutral-a9` border in bordered, and a `neutral-a9` bottom line (`--vds-field-indicator`) in the other modes. Semantic focus, invalid and selection cues remain visible. Explicit component variants such as outline and ghost are deliberate overrides.
 
 Bordered mode uses step 6 on containers, which is decorative and not a claim of WCAG boundary contrast, and `neutral-a9` on controls. An explicit field outline retains its border in every mode. Increased contrast preferences restore stronger boundaries; forced colors uses system colors. Glass and liquid glass resolve to the tonal values with a container border when transparency is reduced, contrast is increased, colors are forced, or backdrop blur is unsupported.

@@ -2,7 +2,7 @@ import type { ViewStyle } from "react-native";
 import type { ControlSize, TextSize, Theme } from "@virtari-packages/native-core";
 import { fieldFrameStyle, type FieldFrameState } from "@virtari-packages/native-primitives";
 
-export { sheetMetrics } from "@virtari-packages/native-primitives";
+export { sheetMetrics } from "@virtari-packages/native-sheet";
 
 export type SelectSize = Exclude<ControlSize, "3xl">;
 export type SelectAppearance = "soft" | "outline" | "ghost" | "filled";

@@ -1,4 +1,5 @@
-import { cn, useComposedRefs } from "../../lib/utils";
+import { cn } from "../../lib/utils/cn";
+import { useComposedRefs } from "../../lib/utils/useComposedRefs";
 import type { Ref } from "react";
 import { Slot } from "../../lib/primitives/slot";
 import { useAlertPresence } from "./useAlertPresence";

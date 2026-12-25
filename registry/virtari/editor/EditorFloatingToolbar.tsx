@@ -49,7 +49,7 @@ import {
   IconTypography,
   IconUnderline,
 } from "../icons";
-import { cn } from "../../lib/utils";
+import { cn } from "../../lib/utils/cn";
 import { useEditorContext } from "./context";
 import {
   applyBlockType,

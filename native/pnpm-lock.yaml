@@ -485,6 +485,9 @@ importers:
       '@virtari-packages/native-primitives':
         specifier: workspace:*
         version: link:../native-primitives
+      '@virtari-packages/native-sheet':
+        specifier: workspace:*
+        version: link:../native-sheet
       '@virtari-packages/native-utils':
         specifier: workspace:*
         version: link:../native-utils
@@ -687,12 +690,6 @@ importers:
         specifier: workspace:*
         version: link:../native-utils
 
-  packages/native-glass:
-    dependencies:
-      '@virtari-packages/native-core':
-        specifier: workspace:*
-        version: link:../native-core
-
   packages/native-header:
     dependencies:
       '@virtari-packages/native-core':
@@ -863,6 +860,9 @@ importers:
       '@virtari-packages/native-primitives':
         specifier: workspace:*
         version: link:../native-primitives
+      '@virtari-packages/native-sheet':
+        specifier: workspace:*
+        version: link:../native-sheet
       '@virtari-packages/native-utils':
         specifier: workspace:*
         version: link:../native-utils
@@ -953,6 +953,9 @@ importers:
       '@virtari-packages/native-primitives':
         specifier: workspace:*
         version: link:../native-primitives
+      '@virtari-packages/native-sheet':
+        specifier: workspace:*
+        version: link:../native-sheet
       '@virtari-packages/native-utils':
         specifier: workspace:*
         version: link:../native-utils
@@ -962,6 +965,18 @@ importers:
       '@virtari-packages/native-core':
         specifier: workspace:*
         version: link:../native-core
+      '@virtari-packages/native-utils':
+        specifier: workspace:*
+        version: link:../native-utils
+
+  packages/native-sheet:
+    dependencies:
+      '@virtari-packages/native-core':
+        specifier: workspace:*
+        version: link:../native-core
+      '@virtari-packages/native-primitives':
+        specifier: workspace:*
+        version: link:../native-primitives
       '@virtari-packages/native-utils':
         specifier: workspace:*
         version: link:../native-utils
@@ -1022,6 +1037,33 @@ importers:
       '@virtari-packages/native-utils':
         specifier: workspace:*
         version: link:../native-utils
+
+  packages/native-surface-bordered:
+    dependencies:
+      '@virtari-packages/native-tokens':
+        specifier: workspace:*
+        version: link:../native-tokens
+
+  packages/native-surface-elevated:
+    dependencies:
+      '@virtari-packages/native-tokens':
+        specifier: workspace:*
+        version: link:../native-tokens
+
+  packages/native-surface-glass:
+    dependencies:
+      '@virtari-packages/native-tokens':
+        specifier: workspace:*
+        version: link:../native-tokens
+
+  packages/native-surface-liquid-glass:
+    dependencies:
+      '@virtari-packages/native-surface-glass':
+        specifier: workspace:*
+        version: link:../native-surface-glass
+      '@virtari-packages/native-tokens':
+        specifier: workspace:*
+        version: link:../native-tokens
 
   packages/native-switch:
     dependencies:

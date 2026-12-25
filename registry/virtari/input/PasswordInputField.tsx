@@ -5,7 +5,9 @@ import {
   hasFieldContent,
   type FieldProps,
 } from "../fieldset";
-import { cn, useComposedRefs, useFormReset } from "../../lib/utils";
+import { cn } from "../../lib/utils/cn";
+import { useComposedRefs } from "../../lib/utils/useComposedRefs";
+import { useFormReset } from "../../lib/utils/useFormReset";
 import { useId, useRef, useState } from "react";
 import type { CSSProperties, ReactNode, Ref } from "react";
 import {

@@ -2,7 +2,7 @@ import type { ReactNode } from "react";
 import { StyleSheet, View } from "react-native";
 import { useTheme } from "../../lib/core";
 import { Button } from "../button";
-import { Sheet } from "../../lib/primitives";
+import { Sheet } from "../sheet";
 import type { ViewRef } from "../../lib/utils";
 import { CALENDAR } from "./DatePicker.tokens";
 import { LocaleView, type DateLocale } from "./i18n";

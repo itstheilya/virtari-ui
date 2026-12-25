@@ -57,3 +57,11 @@ React Native package of Virtari Native (snapshot 0.1.0). It has no web twin; the
 - The package was run in a browser through the engine's web build: typing, Markdown shortcuts, mentions, links, colors, headings, sending, sanitizing and RichText presses. On iOS and Android it is covered by unit tests against a mock of the engine only: the system keyboard, selection menu, dictation, paste of images, text size scaling, growth between minRows and maxRows and VoiceOver or TalkBack have not been seen on a device.
 
 Related package IDs: `native-editor-toolbar`, `native-editor`, `native-fieldset`, `native-textarea`. Discover their focused skills from the catalog; do not load all packages at once.
+
+## Always
+
+- Every color, space, size, radius, type size, shadow and spring comes from the theme (`useTheme()`). Never write a literal value.
+- Every pressable is the Virtari `Pressable`, with a role, a name and a state.
+- Lay out with `start` and `end`, never `left` and `right`. Nothing may overlap or clip in right-to-left, with large text, or in a glass surface mode.
+- Search the installed source before building: a component that exists is installed with `virtari add <item>`, not rebuilt.
+- Done means typecheck, tests and the native rule check pass. The full rules and conventions are kept once, in the `virtari-react-native` skill, which is installed next to this one; [design contracts](references/design.md) links to them.
