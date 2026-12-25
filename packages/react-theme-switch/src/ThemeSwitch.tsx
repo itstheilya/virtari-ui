@@ -1,9 +1,9 @@
 import { useEffect, useId, useRef, useState, type ComponentPropsWithoutRef, type FocusEvent, type MouseEvent, type PointerEvent, type Ref } from "react";
 import { cn, useComposedRefs } from "@virtari-packages/utils";
-import { LOOKS, type ThemeSwitchLook } from "./looks";
+import { LOOKS, type ThemeSwitchLook, type ThemeSwitchWords } from "./looks";
 import { THEME_LEAD, motionIsOff, startThemeTransition, type ThemeTransitionEffect, type ThemeTransitionOptions, type ThemeTransitionPlayer } from "./themeTransition";
 
-export type { ThemeSwitchLook };
+export type { ThemeSwitchLook, ThemeSwitchWords };
 export type ThemeSwitchSize = "sm" | "md" | "lg";
 
 export interface ThemeSwitchProps extends Omit<ComponentPropsWithoutRef<"button">, "children" | "role" | "type"> {
@@ -12,8 +12,10 @@ export interface ThemeSwitchProps extends Omit<ComponentPropsWithoutRef<"button"
   defaultChecked?: boolean;
   /** Set the theme here. It runs inside the page transition, a moment after the switch has turned. */
   onCheckedChange?: (dark: boolean) => void;
-  /** `sky`, `pill` and `dial` are tracks. The others are icon buttons. Default `morph`. */
+  /** `sky`, `pill`, `dial` and `liquid` are tracks. The others are icon buttons. Default `morph`. */
   look?: ThemeSwitchLook;
+  /** The words on the track of the `liquid` look. Default `Light` and `Dark`. */
+  words?: Partial<ThemeSwitchWords>;
   size?: ThemeSwitchSize;
   /** How the page changes, once the switch itself has turned. Default `ripple`, from the switch. `themeWave()` of `react-wave` fits here too. */
   effect?: ThemeTransitionEffect | ThemeTransitionPlayer;
@@ -24,7 +26,7 @@ export interface ThemeSwitchProps extends Omit<ComponentPropsWithoutRef<"button"
 
 /** Turns the dark theme on and off, and carries the new theme across the page. */
 export function ThemeSwitch({
-  checked: given, defaultChecked = false, onCheckedChange, look = "morph", size = "md", effect = "ripple", transition,
+  checked: given, defaultChecked = false, onCheckedChange, look = "morph", words, size = "md", effect = "ripple", transition,
   className, onClick, onPointerEnter, onPointerDown, onFocus, ref, "aria-label": label, "aria-labelledby": labelledBy, ...props
 }: ThemeSwitchProps) {
   const id = useId();
@@ -93,7 +95,7 @@ export function ThemeSwitch({
       onPointerDown={(event: PointerEvent<HTMLButtonElement>) => { onPointerDown?.(event); prepare(); }}
       onFocus={(event: FocusEvent<HTMLButtonElement>) => { onFocus?.(event); prepare(); }}
     >
-      <Art id={id} />
+      <Art id={id} words={{ light: words?.light ?? "Light", dark: words?.dark ?? "Dark" }} />
     </button>
   );
 }

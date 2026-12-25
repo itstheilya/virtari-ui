@@ -159,6 +159,40 @@
   }
   .vds-theme-switch[data-look="coin"] { perspective: 8rem; }
 
+  /* ── liquid ── */
+  .vds-theme-switch[data-look="liquid"] {
+    --_day-top: oklch(0.5 0.012 270);
+    --_day-end: oklch(0.57 0.012 270);
+    --_night-top: oklch(0.27 0.01 285);
+    --_night-end: oklch(0.33 0.01 285);
+    --_word: oklch(1 0 0);
+    --_icon: oklch(1 0 0);
+    --_glare: oklch(1 0 0 / 0.95);
+    --_rim: oklch(0.5 0.012 270 / 0.8);
+    --_travel: var(--vds-spring-glide-duration) var(--vds-spring-glide);
+    block-size: calc(var(--_size) * 1.2);
+    inline-size: calc(var(--_size) * 1.2 * 82 / 46);
+    & .vds-ts-bubble, & .vds-ts-seen { transition: translate var(--_travel); }
+    & .vds-ts-seen { translate: 18px 0; }
+    & .vds-ts-words {
+      font: 500 11.5px / 1 var(--vds-font-sans);
+      /* One word is gone before the other comes, so they are never read through each other. */
+      & text { transition: opacity var(--vds-duration-fast) var(--vds-ease-out), translate var(--_travel); }
+    }
+    & .vds-ts-night-word { opacity: 0; translate: 8px 0; }
+    & .vds-ts-day-word { transition-delay: var(--vds-duration-fast), 0s; }
+    &:dir(rtl) > svg { transform: scaleX(-1); }
+    &:dir(rtl) .vds-ts-words text { transform-box: fill-box; transform-origin: center; transform: scaleX(-1); }
+  }
+  .vds-theme-switch[data-look="liquid"][data-state="checked"] {
+    --_glare: oklch(1 0 0 / 0.24);
+    --_rim: oklch(1 0 0 / 0.6);
+    & .vds-ts-bubble { translate: 45px 0; }
+    & .vds-ts-seen { translate: -18px 0; }
+    & .vds-ts-day-word { opacity: 0; translate: -8px 0; transition-delay: 0s; }
+    & .vds-ts-night-word { opacity: 0.85; translate: 0 0; transition-delay: var(--vds-duration-fast), 0s; }
+  }
+
   @media (prefers-reduced-motion: reduce) {
     .vds-theme-switch, .vds-theme-switch * { transition: none; }
   }
@@ -168,6 +202,11 @@
   @media (forced-colors: active) {
     .vds-theme-switch { forced-color-adjust: none; color: ButtonText; background-color: ButtonFace; border: 1px solid ButtonText; }
     .vds-theme-switch[data-look="pill"] { box-shadow: none; }
+    .vds-theme-switch[data-look="liquid"][data-state] {
+      --_day-top: ButtonText; --_day-end: ButtonText; --_night-top: ButtonText; --_night-end: ButtonText;
+      --_word: ButtonFace; --_icon: ButtonFace; --_rim: ButtonText; --_glare: ButtonFace;
+      & .vds-ts-cast { display: none; }
+    }
     .vds-ts-pill { background-color: ButtonText; color: ButtonFace; }
     .vds-theme-switch:focus-visible { outline-color: Highlight; }
   }
