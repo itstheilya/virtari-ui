@@ -52,7 +52,7 @@ jobs:
         run: pnpm registry:check && pnpm registry:test
 
       - name: Verify install weight budget
-        run: pnpm weight:check
+        run: pnpm weight:check && node --test scripts/tests/utilities-purge.test.mjs
 
       - name: Verify documentation
         run: pnpm --filter @virtari-packages/docs exec tsc --noEmit && pnpm --filter @virtari-packages/docs exec vite build
