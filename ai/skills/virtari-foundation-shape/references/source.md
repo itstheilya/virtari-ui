@@ -207,11 +207,6 @@
     --vds-radius-editor-popover: var(--vds-radius-card);
     --vds-radius-editor-control: var(--vds-radius-button);
     --vds-radius-editor-control-sm: var(--vds-radius-action);
-    --vds-radius-yoopta-block: var(--vds-radius-editor-block);
-    --vds-radius-yoopta-surface: var(--vds-radius-editor-surface);
-    --vds-radius-yoopta-popover: var(--vds-radius-editor-popover);
-    --vds-radius-yoopta-inline: var(--vds-radius-code-inline);
-    --vds-radius-yoopta-control: var(--vds-radius-editor-control-sm);
 
     /* File upload. */
     --vds-radius-file-upload-dropzone: var(--vds-radius-card);
@@ -526,7 +521,7 @@ Virtari components work this out themselves: segmented controls, tabs, menus, se
 
 `{intent}` is `primary`, `success`, `warning`, `danger`, `info` or `accent`.
 
-- Focus has three looks and no others. Something that is pressed gets the ring, under `:focus-visible` only, so a mouse never shows it. A text field turns its own edge to ink. A page of text (`Editor`, `YooptaEditor`, `CodeEditor`) gets no frame, because the caret already marks the place. Never add a glow, a halo or a second line to any of them.
+- Focus has three looks and no others. Something that is pressed gets the ring, under `:focus-visible` only, so a mouse never shows it. A text field turns its own edge to ink. A page of text (`Editor`, `CodeEditor`) gets no frame, because the caret already marks the place. Never add a glow, a halo or a second line to any of them.
 - Use the pairs in the table. Any other pairing has not been checked for contrast. Body text needs 4.5:1; control boundaries, icons, focus rings and selected indicators need 3:1.
 - A solid fill takes only its own `--vds-color-on-{intent}` ink. `--vds-color-on-warning` is dark and the others are light, so never hard-code white.
 - Never use a numbered step in application code (`--vds-color-primary-9`, `--vds-color-neutral-a4`, or the legacy `--vds-color-primary-500`). Steps exist to be themed.

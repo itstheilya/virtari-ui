@@ -4,7 +4,7 @@ import "../styles/global.css";
 import "@virtari-packages/react-shaders/styles";
 import "./lab.css";
 import { SegmentedControl, SegmentedControlItem } from "@virtari-packages/react-segmented-control";
-import { enableLiquidGlass } from "@virtari-packages/surface-liquid-glass/effect";
+import { enableCrystalGlass } from "@virtari-packages/surface-crystal-glass/effect";
 import type { Settings } from "../App";
 import { MotionLab } from "./MotionLab";
 
@@ -39,6 +39,6 @@ function Live() {
   );
 }
 
-enableLiquidGlass();
+enableCrystalGlass(null, { mode: "liquid" });
 
 createRoot(document.getElementById("root")!).render(<Live />);

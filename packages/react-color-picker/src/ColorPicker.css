@@ -63,7 +63,9 @@
     align-items: center;
     gap: 0.125rem;
     padding: var(--vds-space-1, 0.25rem);
-    border-radius: var(--color-picker-panel-radius);
+    /* One line high: a panel corner, and a capsule where fields are capsules. */
+    --color-picker-strip-radius: max(var(--color-picker-panel-radius), var(--color-picker-field-radius));
+    border-radius: var(--color-picker-strip-radius);
     background: color-mix(in oklch, var(--color-picker-sunken-bg) var(--vds-control-fill, 100%), transparent);
 
     /* ── Radius nesting host ──
@@ -71,9 +73,8 @@
        to follow its own. Publishes radius / border / padding — all three,
        zeroes included, so the strip cannot inherit the picker shell's border
        and padding and subtract the wrong distance. The buttons were pinned to
-       --color-picker-field-radius, which happens to equal the concentric answer
-       in round and pill mode and is 2px too round in soft and sharp. */
-    --vds-radius-host-r: var(--color-picker-panel-radius);
+       --color-picker-field-radius, which is 2px too round in soft and sharp. */
+    --vds-radius-host-r: var(--color-picker-strip-radius);
     --vds-radius-host-b: 0px;
     --vds-radius-host-p: var(--vds-space-1, 0.25rem);
   }
@@ -787,7 +788,7 @@
   .vds-popover-content.vds-color-picker-popover {
     inline-size: var(--color-picker-max-width, 17.5rem);
     min-inline-size: 0;
-    max-inline-size: 92vw;
+    max-inline-size: min(var(--vds-popover-content-available-width, 100vw), 92vw);
     padding: var(--color-picker-padding);
     background: var(--color-picker-bg);
     border: 1px solid var(--color-picker-border);

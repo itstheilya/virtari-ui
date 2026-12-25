@@ -1,0 +1,229 @@
+{
+  "version": 1,
+  "blocks": [
+    {
+      "id": "l1",
+      "type": "h2",
+      "text": "What was lost between editors"
+    },
+    {
+      "id": "l2",
+      "type": "paragraph",
+      "text": "Ask @bo and #tag about x^2 now",
+      "marks": [
+        {
+          "type": "bold",
+          "start": 4,
+          "end": 7
+        },
+        {
+          "type": "mention",
+          "start": 4,
+          "end": 7,
+          "id": "7",
+          "trigger": "@"
+        },
+        {
+          "type": "color",
+          "start": 12,
+          "end": 16,
+          "color": "red"
+        },
+        {
+          "type": "italic",
+          "start": 12,
+          "end": 16
+        },
+        {
+          "type": "mention",
+          "start": 12,
+          "end": 16,
+          "id": "t1",
+          "trigger": "#"
+        },
+        {
+          "type": "math",
+          "start": 23,
+          "end": 26,
+          "value": "x^2"
+        },
+        {
+          "type": "comment",
+          "start": 27,
+          "end": 30,
+          "id": "c1"
+        }
+      ]
+    },
+    {
+      "id": "l3",
+      "type": "toggle",
+      "text": "First question",
+      "group": "faq",
+      "collapsed": true
+    },
+    {
+      "id": "l4",
+      "type": "paragraph",
+      "text": "First answer",
+      "indent": 1
+    },
+    {
+      "id": "l5",
+      "type": "toggle",
+      "text": "Second question",
+      "group": "faq"
+    },
+    {
+      "id": "l6",
+      "type": "paragraph",
+      "text": "Second answer",
+      "indent": 1
+    },
+    {
+      "id": "l7",
+      "type": "paragraph",
+      "text": "Media that sits deeper and to one side"
+    },
+    {
+      "id": "l8",
+      "type": "video",
+      "text": "A clip",
+      "src": "https://example.org/v.mp4",
+      "poster": "https://example.org/p.jpg",
+      "caption": "Watch",
+      "indent": 2,
+      "align": "center"
+    },
+    {
+      "id": "l9",
+      "type": "image",
+      "text": "A picture",
+      "src": "https://example.org/a.png",
+      "aspectRatio": 2,
+      "indent": 1,
+      "align": "end"
+    },
+    {
+      "id": "l10",
+      "type": "embed",
+      "text": "A page",
+      "src": "https://www.youtube.com/embed/x",
+      "indent": 1
+    },
+    {
+      "id": "l11",
+      "type": "paragraph",
+      "text": "Left on purpose",
+      "align": "left"
+    },
+    {
+      "id": "l12",
+      "type": "check",
+      "text": "done",
+      "checked": true
+    },
+    {
+      "id": "l13",
+      "type": "check",
+      "text": "open",
+      "checked": false
+    },
+    {
+      "id": "l14",
+      "type": "tabs",
+      "text": "",
+      "items": [
+        {
+          "id": "p1",
+          "title": {
+            "text": "One"
+          },
+          "body": {
+            "text": "First panel",
+            "marks": [
+              {
+                "type": "bold",
+                "start": 0,
+                "end": 5
+              }
+            ]
+          }
+        },
+        {
+          "id": "p2",
+          "title": {
+            "text": "Two"
+          },
+          "body": {
+            "text": "Second panel"
+          }
+        }
+      ]
+    },
+    {
+      "id": "l15",
+      "type": "carousel",
+      "text": "",
+      "items": [
+        {
+          "id": "s1",
+          "image": {
+            "src": "https://example.org/1.png",
+            "alt": "one"
+          },
+          "title": {
+            "text": "Slide with words"
+          },
+          "body": {
+            "text": "and a picture"
+          }
+        },
+        {
+          "id": "s2",
+          "body": {
+            "text": "Words only"
+          }
+        }
+      ]
+    },
+    {
+      "id": "l16",
+      "type": "table",
+      "text": "",
+      "table": {
+        "header": true,
+        "rows": [
+          [
+            {
+              "id": "a1",
+              "text": "h"
+            },
+            {
+              "id": "a2",
+              "text": "k"
+            }
+          ],
+          [
+            {
+              "id": "b1",
+              "text": "center",
+              "align": "center"
+            },
+            {
+              "id": "b2",
+              "text": "left",
+              "align": "left"
+            }
+          ]
+        ]
+      }
+    },
+    {
+      "id": "l17",
+      "type": "paragraph",
+      "text": "Seven deep",
+      "indent": 7
+    }
+  ]
+}

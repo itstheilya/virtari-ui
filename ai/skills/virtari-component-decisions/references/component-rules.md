@@ -86,7 +86,7 @@ Use the component in the middle column. The right column names the mistake this 
 | A chart or a number with its change | `ChartCard` and the chart components; see the `virtari-charts` skill | A second chart library, hand-drawn SVG. |
 | Slides | `Carousel` | A scroll container with hand-made arrows. |
 | A node diagram | `FlowCanvas` | Absolutely placed boxes. |
-| Waiting for content whose shape is known | `Skeleton` | `Spinner` in the middle of the page. |
+| Waiting for content whose shape is known | `Skeleton`, several of them inside one `SkeletonGroup` | `Spinner` in the middle of the page. |
 | A short wait of unknown length inside a control or a small region | `Spinner`, or the `loading` prop of `Button` | `Skeleton`. |
 | Progress that can be measured | `Progress` | `Spinner`. |
 | Nothing to show yet, or no results | `EmptyState` | Centered grey text, `ErrorPage`. |
@@ -169,7 +169,7 @@ The design file has no classes. Use instances and their properties; never detach
 Every installed file ships with the application, so the smallest install that does the job is the right one. This matters most on a phone.
 
 1. **One item per need.** Install a component when a screen needs it, with `virtari add <item>`. Never install the whole collection, and never install a component in advance.
-2. **One surface mode.** Tonal is part of the base. Bordered, elevated, glass and liquid glass are separate installs: `virtari init --surface <mode>` or `virtari add surface-<mode>`. An application installs one mode, or more only when its users can switch modes. In React Native the application passes the installed mode to the provider, for example `surfaceStyle={glass}`. `virtari check` reports a mode that is used but not installed as `VDS025`.
+2. **One surface mode.** Tonal is part of the base. Bordered, elevated, glass, liquid glass and Crystal glass are separate installs: `virtari init --surface <mode>` or `virtari add surface-<mode>`. An application installs one mode, or more only when its users can switch modes. In React Native the application passes the installed mode to the provider, for example `surfaceStyle={glass}`. `virtari check` reports a mode that is used but not installed as `VDS025`.
 3. **Components know no mode.** A component never imports a surface mode and never selects on a mode's name. It reads the shared surface, field and control roles, so one component works in every mode.
 4. **Mode code stays in the mode.** Code or a dependency that only one mode needs lives in that mode's package. Nothing heavy is added to `tokens`, `core`, `utils` or `primitives`, because every application pays for those.
 5. **Heavy parts load on demand.** Code editing, flags and the liquid glass engine are loaded when they are first used. A new heavy part follows the same pattern and is never imported at the top of a component that most screens use.

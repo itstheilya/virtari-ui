@@ -113,11 +113,6 @@
     --vds-radius-editor-popover: var(--vds-radius-card);
     --vds-radius-editor-control: var(--vds-radius-button);
     --vds-radius-editor-control-sm: var(--vds-radius-action);
-    --vds-radius-yoopta-block: var(--vds-radius-editor-block);
-    --vds-radius-yoopta-surface: var(--vds-radius-editor-surface);
-    --vds-radius-yoopta-popover: var(--vds-radius-editor-popover);
-    --vds-radius-yoopta-inline: var(--vds-radius-code-inline);
-    --vds-radius-yoopta-control: var(--vds-radius-editor-control-sm);
 
     /* File upload. */
     --vds-radius-file-upload-dropzone: var(--vds-radius-card);

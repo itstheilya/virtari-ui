@@ -166,6 +166,6 @@
   grid-column: 2;
   align-items: center;
   padding-inline: var(--vds-surface-padding-inline);
-  background: var(--vds-color-surface-container);
+  background: var(--vds-color-surface-container-high);
   user-select: none;
 }

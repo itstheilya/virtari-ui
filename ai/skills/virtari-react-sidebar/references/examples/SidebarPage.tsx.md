@@ -82,16 +82,16 @@ function DemoShell({
       role="region"
       aria-label={label}
       style={{
-        display: "flex",
         blockSize: height,
         border: "1px solid var(--vds-color-border-muted)",
         borderRadius: "var(--vds-radius-surface)",
-        overflow: "hidden",
+        overflow: "auto hidden",
         background: "var(--vds-color-bg)",
         position: "relative",
       }}
     >
-      {children}
+      {/* A phone shows the example at its own width and scrolls it sideways. */}
+      <div style={{ display: "flex", blockSize: "100%", minInlineSize: "36rem" }}>{children}</div>
     </div>
   );
 }

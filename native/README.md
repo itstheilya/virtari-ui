@@ -95,6 +95,7 @@ Tonal is the default and part of the tokens. Every other mode is a package and a
 | elevated | `npx virtari add surface-elevated` | `@virtari-packages/native-surface-elevated` | `elevated` |
 | glass | `npx virtari add surface-glass` | `@virtari-packages/native-surface-glass` | `glass` |
 | liquid-glass | `npx virtari add surface-liquid-glass` | `@virtari-packages/native-surface-liquid-glass` | `liquidGlass` |
+| crystal-glass | `npx virtari add surface-crystal-glass` | `@virtari-packages/native-surface-crystal-glass` | `crystalGlass` |
 
 `npx virtari init --surface <mode>` does it in one step. The source lands in `src/virtari/surfaces/<mode>`. Pass the mode to the provider:
 
@@ -106,15 +107,16 @@ import { liquidGlass } from "@virtari-packages/native-surface-liquid-glass";
 
 `ThemeScope` takes the same prop for one large region. `theme.surfaceStyle` reports the mode's name. An app whose people can switch modes installs each one it offers.
 
-`glass` needs `expo-blur`; `liquidGlass` needs `expo-glass-effect` and `expo-blur` (`npx expo install expo-blur expo-glass-effect`). `glass` blurs panels, bars and overlays. `liquidGlass` makes everything glass, with a lit rim. `crystalGlass`, from the same package, is the lighter version for phones: moving selections, bars and overlays stay live, and buttons, fields and cards hold still while the page scrolls. They bend the page again when it rests on Android 13 and later, and are a tint with a shine and a lit rim elsewhere. A blur costs the most in long lists, so measure `glass` and `liquidGlass` on your slowest device.
+`glass` needs `expo-blur`; `liquidGlass` and `crystalGlass` need `expo-glass-effect` and `expo-blur` (`npx expo install expo-blur expo-glass-effect`). `glass` blurs panels, bars and overlays. `liquidGlass` makes everything glass, with a lit rim. `crystalGlass` is lighter on a phone: moving selections, bars and overlays stay live, and buttons, fields and cards hold still while the page scrolls. They bend the page again when it rests on Android 13 and later, and are a tint with a shine and a lit rim elsewhere. A blur costs the most in long lists, so measure `glass` and `liquidGlass` on your slowest device.
 
-| Device | `glass` | `liquidGlass` |
-| --- | --- | --- |
-| iOS 26 and later | a blur under a tint that keeps text readable | the system's Liquid Glass for bars, overlays and the drop, light glass for the rest |
-| Earlier iOS, web | a blur under the tint | a blur for bars and overlays, light glass for the rest |
-| Android 12 and later | a nearly opaque tint, no blur | the same as earlier iOS, with a bending lens for the drop from Android 13 |
-| Earlier Android | a nearly opaque tint, no blur | light glass, and a nearly opaque tint, no blur for bars and overlays |
-| Reduce Transparency or higher contrast on | solid surfaces | solid surfaces |
+| Device | `glass` | `liquidGlass` | `crystalGlass` |
+| --- | --- | --- | --- |
+| iOS 26 and later | a blur under a tint that keeps text readable | the system's Liquid Glass | the same for bars, overlays and the drop, light glass for the rest |
+| Earlier iOS, web | a blur under the tint | a blur under a clear tint with a lit rim | the same for bars and overlays, light glass for the rest |
+| Android 13 and later | a nearly opaque tint, no blur | a bending lens | the same, and what scrolls keeps its picture while it moves |
+| Android 12 | a nearly opaque tint, no blur | a blur | the same for bars and overlays, light glass for the rest |
+| Earlier Android | a nearly opaque tint, no blur | a nearly opaque tint | the same for bars and overlays, light glass for the rest |
+| Reduce Transparency or higher contrast on | solid surfaces | solid surfaces | solid surfaces |
 
 ## Fonts
 

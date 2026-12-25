@@ -4,10 +4,6 @@
 
 All documentation sections importing this package (some demonstrate another package):
 
-- `native-editor-rich/1` — Document; source `native/apps/example/src/pages/EditorRichPage.tsx` lines 72–90.
-- `native-editor-rich/2` — Chat composer; source `native/apps/example/src/pages/EditorRichPage.tsx` lines 92–118.
-- `native-editor-rich/3` — Read only; source `native/apps/example/src/pages/EditorRichPage.tsx` lines 120–130.
-- `native-editor-rich/4` — States; source `native/apps/example/src/pages/EditorRichPage.tsx` lines 132–143.
 - `native-fieldset/1` — Field; source `native/apps/example/src/pages/FieldsetPage.tsx` lines 19–32.
 - `native-fieldset/2` — Counter and layout; source `native/apps/example/src/pages/FieldsetPage.tsx` lines 33–42.
 - `native-fieldset/3` — Label beside the field; source `native/apps/example/src/pages/FieldsetPage.tsx` lines 43–48.

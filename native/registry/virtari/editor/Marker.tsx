@@ -9,15 +9,15 @@ import IconAlertOctagon from "@tabler/icons-react-native/IconAlertOctagon";
 import { ContentStyleContext, useTheme } from "../../lib/core";
 import { Icon, type IconComponent } from "../icons";
 import { Pressable } from "../../lib/primitives";
-import { EDITOR, calloutColors } from "./Editor.tokens";
-import { ordinalLabel } from "./model";
+import { EDITOR, bodyText, calloutColors } from "./Editor.tokens";
+import { ordinalLabel } from "../../lib/editor-document";
 import type { RowShared } from "./row-types";
-import type { EditorBlock, EditorCalloutTone } from "./types";
+import type { EditorBlock, EditorCalloutTone } from "../../lib/editor-document";
 
 const TONES: EditorCalloutTone[] = ["info", "success", "warning", "danger", "neutral"];
 export const TONE_ICONS: Record<EditorCalloutTone, IconComponent> = { neutral: IconNote, info: IconInfoCircle, success: IconBulb, warning: IconAlertTriangle, danger: IconAlertOctagon };
 
-/** What stands before a block's text: a bullet, a number, a checkbox, the bar of a quote, the arrow of a toggle or the sign of a callout. */
+/** What stands before a block's text: a bullet, a number, a checkbox, the arrow of a toggle or the sign of a callout. */
 export function Marker({ block, ordinal, lineHeight, shared }: { block: EditorBlock; ordinal: number; lineHeight: number; shared: RowShared }) {
   const theme = useTheme();
   const { editable, labels, on, rtl } = shared;
@@ -35,7 +35,7 @@ export function Marker({ block, ordinal, lineHeight, shared }: { block: EditorBl
   if (block.type === "number") {
     return (
       <View style={[box, { width: undefined, minWidth: EDITOR.marker, alignItems: "flex-end", paddingEnd: theme.space[1.5] }]}>
-        <RNText style={[theme.type("base", "normal", "relaxed"), { color: theme.color.textMuted, fontVariant: ["tabular-nums"] }]}>{ordinalLabel(ordinal, level)}</RNText>
+        <RNText style={[bodyText(theme), { color: theme.color.textMuted, fontVariant: ["tabular-nums"] }]}>{ordinalLabel(ordinal, level)}</RNText>
       </View>
     );
   }
@@ -50,13 +50,13 @@ export function Marker({ block, ordinal, lineHeight, shared }: { block: EditorBl
           disabled={!editable}
           onPress={() => on.check(block.id)}
           scale="icon"
-          radius={theme.radius.checkbox}
+          radius={theme.radius.xs}
           style={{
-            width: EDITOR.checkbox, height: EDITOR.checkbox, alignItems: "center", justifyContent: "center", borderWidth: 1.5,
-            borderColor: checked ? theme.color.primarySolid : theme.color.borderInput, backgroundColor: checked ? theme.color.primarySolid : "transparent",
+            width: EDITOR.checkbox, height: EDITOR.checkbox, alignItems: "center", justifyContent: "center", borderWidth: 1,
+            borderColor: checked ? theme.color.primarySolid : theme.color.borderStrong, backgroundColor: checked ? theme.color.primarySolid : "transparent",
           }}
         >
-          {checked ? <ContentStyleContext.Provider value={{ color: theme.color.onPrimary }}><Icon icon={IconCheck} size={14} stroke={3} /></ContentStyleContext.Provider> : null}
+          {checked ? <ContentStyleContext.Provider value={{ color: theme.color.onPrimary }}><Icon icon={IconCheck} size={12} stroke={3} /></ContentStyleContext.Provider> : null}
         </Pressable>
       </View>
     );
@@ -73,13 +73,13 @@ export function Marker({ block, ordinal, lineHeight, shared }: { block: EditorBl
         radius={theme.radius.action}
         style={[box, { alignItems: "flex-start" }]}
       >
-        <View style={{ transform: [{ rotate: open ? "90deg" : rtl ? "180deg" : "0deg" }] }}><Icon icon={IconChevronRight} size={18} color="muted" /></View>
+        <View style={{ transform: [{ rotate: open ? "90deg" : rtl ? "180deg" : "0deg" }] }}><Icon icon={IconChevronRight} size={EDITOR.sign} color="muted" /></View>
       </Pressable>
     );
   }
   if (block.type === "callout") {
     const tone = block.tone ?? "info";
-    const sign = <ContentStyleContext.Provider value={{ color: calloutColors(theme, tone).ink }}><Icon icon={TONE_ICONS[tone]} size={18} /></ContentStyleContext.Provider>;
+    const sign = <ContentStyleContext.Provider value={{ color: calloutColors(theme, tone).ink }}><Icon icon={TONE_ICONS[tone]} size={EDITOR.sign} /></ContentStyleContext.Provider>;
     if (!editable) return <View style={[box, { alignItems: "flex-start" }]} accessible accessibilityRole="image" accessibilityLabel={labels.tones[tone]}>{sign}</View>;
     return (
       <Pressable
@@ -93,9 +93,6 @@ export function Marker({ block, ordinal, lineHeight, shared }: { block: EditorBl
         {sign}
       </Pressable>
     );
-  }
-  if (block.type === "quote") {
-    return <View aria-hidden style={{ width: EDITOR.quoteBar, alignSelf: "stretch", borderRadius: EDITOR.quoteBar, backgroundColor: theme.color.borderStrong, marginEnd: theme.space[3] }} />;
   }
   return null;
 }

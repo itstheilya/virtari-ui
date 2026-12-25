@@ -11,14 +11,14 @@ import { SiteLogo } from "./branding/SiteLogo";
 import { NAV_ITEMS } from "./navigation";
 import { isComponentPage } from "../site/catalog";
 import { useSite } from "../site/useSite";
-import type { RadiusMode, Direction, SurfaceStyle } from "../App";
+import type { RadiusMode, Direction, SurfaceChoice } from "../App";
 import type { Locale } from "../i18n";
 
 const THEME_WAVE = themeWave();
 
 export type SiteSettings = {
   dark: boolean; onToggleDark: (v: boolean) => void;
-  surfaceStyle: SurfaceStyle; onSurfaceStyleChange: (v: SurfaceStyle) => void;
+  surfaceStyle: SurfaceChoice; onSurfaceStyleChange: (v: SurfaceChoice) => void;
   radius: RadiusMode; onRadiusChange: (v: RadiusMode) => void;
   direction: Direction; onDirectionChange: (v: Direction) => void;
   locale: Locale; onLocaleChange: (v: Locale) => void;

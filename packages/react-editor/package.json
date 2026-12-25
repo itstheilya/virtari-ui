@@ -100,6 +100,7 @@
     "@virtari-packages/react-textarea": "workspace:*",
     "@virtari-packages/react-tooltip": "workspace:*",
     "@virtari-packages/utils": "workspace:*",
+    "katex": "^0.18.10",
     "lexical": "^0.38.2"
   },
   "peerDependencies": {

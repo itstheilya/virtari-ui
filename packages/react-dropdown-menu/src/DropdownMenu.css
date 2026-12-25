@@ -24,6 +24,7 @@
     --dropdown-menu-padding: var(--vds-space-1);
     padding: var(--dropdown-menu-padding);
     min-inline-size: var(--dropdown-menu-min-inline-size);
+    max-inline-size: min(var(--vds-dropdown-menu-content-available-width, 100vw), calc(100vw - 1rem));
 
     /* The menu grows out of its trigger, then its items come into focus one
        after another. Transitions, not keyframes, so an interrupted open or

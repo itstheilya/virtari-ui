@@ -1,7 +1,7 @@
 import { View } from "react-native";
 import { CodeEditor } from "../code";
 import type { RowShared } from "./row-types";
-import type { EditorBlock } from "./types";
+import type { EditorBlock } from "../../lib/editor-document";
 
 /* Loaded only when a document holds a code block, so an editor without one never loads the highlighter. */
 export default function CodeBody({ block, shared }: { block: EditorBlock; shared: RowShared }) {
@@ -17,7 +17,7 @@ export default function CodeBody({ block, shared }: { block: EditorBlock; shared
         readOnly={!editable}
         showLineNumbers={false}
         wrap
-        size="sm"
+        size="md"
         accessoryKeys={false}
         onFocus={() => on.focus(block.id)}
         onBlur={() => on.blur(block.id)}

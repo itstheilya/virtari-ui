@@ -6,9 +6,9 @@ import { SegmentedControl, SegmentedControlItem } from "@virtari-packages/react-
 import { Switch } from "@virtari-packages/react-switch";
 import { ScrollArea } from "@virtari-packages/react-scroll-area";
 import { IconClick, IconMoon, IconSun, IconTextDirectionLtr, IconTextDirectionRtl, IconWaveSine, IconX } from "@virtari-packages/react-icons";
-import { SURFACES } from "../site/surfaces";
+import { SURFACE_CHOICES } from "../site/surfaces";
 import { useSite } from "../site/useSite";
-import type { RadiusMode, Direction, SurfaceStyle } from "../App";
+import type { RadiusMode, Direction, SurfaceChoice } from "../App";
 import { SUPPORTED_LOCALES, type Locale } from "../i18n";
 
 /** One corner of a box, drawn with the radius it stands for. `auto` is dashed: the surface style decides. */
@@ -25,7 +25,7 @@ function CornerIcon({ path, dashed }: { path: string; dashed: boolean }) {
 }
 
 /** Two sheets, separated the way each surface style separates them. */
-function SurfaceIcon({ surface }: { surface: SurfaceStyle }) {
+function SurfaceIcon({ surface }: { surface: SurfaceChoice }) {
   const back = <rect x="3" y="3" width="13" height="13" rx="3.5" />;
   const front = <rect x="8" y="8" width="13" height="13" rx="3.5" />;
   return (
@@ -35,6 +35,7 @@ function SurfaceIcon({ surface }: { surface: SurfaceStyle }) {
       {surface === "elevated" && <><rect x="6" y="9" width="14" height="13" rx="4" fill="currentColor" opacity=".35" /><rect x="4" y="3" width="16" height="15" rx="3.5" fill="currentColor" /></>}
       {surface === "glass" && <><circle cx="9" cy="9" r="6" fill="currentColor" /><rect x="8" y="8" width="13" height="13" rx="3.5" fill="currentColor" fillOpacity=".35" stroke="currentColor" strokeWidth={1.5} /></>}
       {surface === "liquid-glass" && <><path d="M12 3c3.6 4.2 6 7.4 6 11a6 6 0 0 1-12 0c0-3.6 2.4-6.8 6-11Z" stroke="currentColor" strokeWidth={1.75} strokeLinejoin="round" /><path d="M9.5 14.5A2.7 2.7 0 0 0 12 17" stroke="currentColor" strokeWidth={1.75} strokeLinecap="round" /></>}
+      {surface === "crystal" && <g stroke="currentColor" strokeWidth={1.75} strokeLinejoin="round"><path d="M12 2.5 19 7v10l-7 4.5L5 17V7Z" /><path d="M5 7l7 4 7-4M12 11v10.5" /></g>}
     </svg>
   );
 }
@@ -79,8 +80,8 @@ export function SettingsDrawer({
   onDarkChange: (dark: boolean) => void;
   radius: RadiusMode;
   onRadiusChange: (radius: RadiusMode) => void;
-  surfaceStyle: SurfaceStyle;
-  onSurfaceStyleChange: (style: SurfaceStyle) => void;
+  surfaceStyle: SurfaceChoice;
+  onSurfaceStyleChange: (style: SurfaceChoice) => void;
   direction: Direction;
   onDirectionChange: (direction: Direction) => void;
   locale: Locale;
@@ -112,8 +113,8 @@ export function SettingsDrawer({
               </SegmentedControl>
             </Setting>
             <Setting label={surfaceLabel}>
-              <SegmentedControl className="settings-surfaces" fullWidth orientation="vertical" value={surfaceStyle} onValueChange={value => onSurfaceStyleChange(value as SurfaceStyle)} aria-label={surfaceLabel}>
-                {SURFACES.map(surface => <SegmentedControlItem key={surface.id} value={surface.id} icon={<SurfaceIcon surface={surface.id} />} aria-label={pick(surface.name)}>
+              <SegmentedControl className="settings-surfaces" fullWidth orientation="vertical" value={surfaceStyle} onValueChange={value => onSurfaceStyleChange(value as SurfaceChoice)} aria-label={surfaceLabel}>
+                {SURFACE_CHOICES.map(surface => <SegmentedControlItem key={surface.id} value={surface.id} icon={<SurfaceIcon surface={surface.id} />} aria-label={pick(surface.name)}>
                   <span className="settings-surface"><span>{pick(surface.name)}</span><small>{pick(surface.cue)}</small></span>
                 </SegmentedControlItem>)}
               </SegmentedControl>

@@ -163,7 +163,7 @@ export const SelectItem = forwardRef<ComponentRef<typeof SelectPrimitive.Item>, 
       className={cn("vds-select-item", className)}
       {...props}
     >
-      <SelectPrimitive.ItemText className="vds-select-item-label">{children}</SelectPrimitive.ItemText>
+      <SelectPrimitive.ItemText>{children}</SelectPrimitive.ItemText>
       <SelectPrimitive.ItemIndicator className="vds-select-item-indicator">
         <IconCheck size={12} stroke={2} aria-hidden focusable={false} />
       </SelectPrimitive.ItemIndicator>

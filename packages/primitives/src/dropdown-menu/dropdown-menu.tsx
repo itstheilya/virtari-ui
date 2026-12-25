@@ -185,7 +185,7 @@ const DropdownMenuContent = React.forwardRef<DropdownMenuContentElement, Dropdow
         {...contentProps}
         ref={forwardedRef}
         onCloseAutoFocus={composeEventHandlers(props.onCloseAutoFocus, (event) => {
-          if (!hasInteractedOutsideRef.current) context.triggerRef.current?.focus();
+          if (!hasInteractedOutsideRef.current) context.triggerRef.current?.focus({ preventScroll: true });
           hasInteractedOutsideRef.current = false;
           // Always prevent auto focus because we either focus manually or want user agent focus
           event.preventDefault();

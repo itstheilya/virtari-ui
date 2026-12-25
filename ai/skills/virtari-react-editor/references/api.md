@@ -46,13 +46,65 @@ Use CSS entry points only if they appear in this map. Foundation CSS packages ex
 - `$isEditorMediaNode` (export) from `@virtari-packages/react-editor`; source: `packages/react-editor/src/index.core.ts`.
 - `EditorMediaNode` (export) from `@virtari-packages/react-editor`; source: `packages/react-editor/src/index.core.ts`.
 - `EditorMediaKind` (type) from `@virtari-packages/react-editor`; source: `packages/react-editor/src/index.core.ts`.
+- `EditorMediaOptions` (type) from `@virtari-packages/react-editor`; source: `packages/react-editor/src/index.core.ts`.
+- `EditorMediaWidth` (type) from `@virtari-packages/react-editor`; source: `packages/react-editor/src/index.core.ts`.
 - `SerializedEditorMediaNode` (type) from `@virtari-packages/react-editor`; source: `packages/react-editor/src/index.core.ts`.
+- `$createEditorBlockNode` (export) from `@virtari-packages/react-editor`; source: `packages/react-editor/src/nodes/index.ts`.
+- `$isEditorBlockNode` (export) from `@virtari-packages/react-editor`; source: `packages/react-editor/src/nodes/index.ts`.
+- `EditorBlockNode` (export) from `@virtari-packages/react-editor`; source: `packages/react-editor/src/nodes/index.ts`.
+- `getEditorBlockName` (export) from `@virtari-packages/react-editor`; source: `packages/react-editor/src/nodes/index.ts`.
+- `getEditorBlockText` (export) from `@virtari-packages/react-editor`; source: `packages/react-editor/src/nodes/index.ts`.
+- `$createEditorCalloutNode` (export) from `@virtari-packages/react-editor`; source: `packages/react-editor/src/nodes/index.ts`.
+- `$isEditorCalloutNode` (export) from `@virtari-packages/react-editor`; source: `packages/react-editor/src/nodes/index.ts`.
+- `EditorCalloutNode` (export) from `@virtari-packages/react-editor`; source: `packages/react-editor/src/nodes/index.ts`.
+- `$createEditorMentionNode` (export) from `@virtari-packages/react-editor`; source: `packages/react-editor/src/nodes/index.ts`.
+- `$isEditorMentionNode` (export) from `@virtari-packages/react-editor`; source: `packages/react-editor/src/nodes/index.ts`.
+- `EditorMentionNode` (export) from `@virtari-packages/react-editor`; source: `packages/react-editor/src/nodes/index.ts`.
+- `$createEditorToggleContentNode` (export) from `@virtari-packages/react-editor`; source: `packages/react-editor/src/nodes/index.ts`.
+- `$createEditorToggleNode` (export) from `@virtari-packages/react-editor`; source: `packages/react-editor/src/nodes/index.ts`.
+- `$createEditorToggleTitleNode` (export) from `@virtari-packages/react-editor`; source: `packages/react-editor/src/nodes/index.ts`.
+- `$isEditorToggleContentNode` (export) from `@virtari-packages/react-editor`; source: `packages/react-editor/src/nodes/index.ts`.
+- `$isEditorToggleNode` (export) from `@virtari-packages/react-editor`; source: `packages/react-editor/src/nodes/index.ts`.
+- `$isEditorToggleTitleNode` (export) from `@virtari-packages/react-editor`; source: `packages/react-editor/src/nodes/index.ts`.
+- `$unwrapEditorToggleNode` (export) from `@virtari-packages/react-editor`; source: `packages/react-editor/src/nodes/index.ts`.
+- `EditorToggleContentNode` (export) from `@virtari-packages/react-editor`; source: `packages/react-editor/src/nodes/index.ts`.
+- `EditorToggleNode` (export) from `@virtari-packages/react-editor`; source: `packages/react-editor/src/nodes/index.ts`.
+- `EditorToggleTitleNode` (export) from `@virtari-packages/react-editor`; source: `packages/react-editor/src/nodes/index.ts`.
+- `EDITOR_COLOR_KEYS` (export) from `@virtari-packages/react-editor`; source: `packages/react-editor/src/nodes/index.ts`.
+- `EDITOR_HIGHLIGHT_COLOR_VALUES` (export) from `@virtari-packages/react-editor`; source: `packages/react-editor/src/nodes/index.ts`.
+- `EDITOR_TEXT_COLOR_VALUES` (export) from `@virtari-packages/react-editor`; source: `packages/react-editor/src/nodes/index.ts`.
+- `highlightColorKey` (export) from `@virtari-packages/react-editor`; source: `packages/react-editor/src/nodes/index.ts`.
+- `textColorKey` (export) from `@virtari-packages/react-editor`; source: `packages/react-editor/src/nodes/index.ts`.
+- `EditorColorKey` (type) from `@virtari-packages/react-editor`; source: `packages/react-editor/src/nodes/index.ts`.
+- `buildEditorHtmlConfig` (export) from `@virtari-packages/react-editor`; source: `packages/react-editor/src/nodes/index.ts`.
+- `EditorHtmlOptions` (type) from `@virtari-packages/react-editor`; source: `packages/react-editor/src/nodes/index.ts`.
+- `CALLOUT` (export) from `@virtari-packages/react-editor`; source: `packages/react-editor/src/nodes/index.ts`.
+- `CALLOUT_LINE` (export) from `@virtari-packages/react-editor`; source: `packages/react-editor/src/nodes/index.ts`.
+- `EDITOR_BLOCK_MARKDOWN_TRANSFORMERS` (export) from `@virtari-packages/react-editor`; source: `packages/react-editor/src/nodes/index.ts`.
+- `KEPT_BLOCK` (export) from `@virtari-packages/react-editor`; source: `packages/react-editor/src/nodes/index.ts`.
+- `TOGGLE` (export) from `@virtari-packages/react-editor`; source: `packages/react-editor/src/nodes/index.ts`.
+- `TOGGLE_SHORTCUT` (export) from `@virtari-packages/react-editor`; source: `packages/react-editor/src/nodes/index.ts`.
+- `keepUnknownEditorNodes` (export) from `@virtari-packages/react-editor`; source: `packages/react-editor/src/nodes/index.ts`.
+- `restoreUnknownEditorNodes` (export) from `@virtari-packages/react-editor`; source: `packages/react-editor/src/nodes/index.ts`.
+- `EDITOR_CALLOUT_TONES` (export) from `@virtari-packages/react-editor`; source: `packages/react-editor/src/nodes/index.ts`.
+- `EditorCalloutTone` (type) from `@virtari-packages/react-editor`; source: `packages/react-editor/src/nodes/index.ts`.
+- `EditorNativeBlock` (type) from `@virtari-packages/react-editor`; source: `packages/react-editor/src/nodes/index.ts`.
+- `SerializedEditorBlockNode` (type) from `@virtari-packages/react-editor`; source: `packages/react-editor/src/nodes/index.ts`.
+- `SerializedEditorCalloutNode` (type) from `@virtari-packages/react-editor`; source: `packages/react-editor/src/nodes/index.ts`.
+- `SerializedEditorMentionNode` (type) from `@virtari-packages/react-editor`; source: `packages/react-editor/src/nodes/index.ts`.
+- `SerializedEditorToggleContentNode` (type) from `@virtari-packages/react-editor`; source: `packages/react-editor/src/nodes/index.ts`.
+- `SerializedEditorToggleNode` (type) from `@virtari-packages/react-editor`; source: `packages/react-editor/src/nodes/index.ts`.
+- `SerializedEditorToggleTitleNode` (type) from `@virtari-packages/react-editor`; source: `packages/react-editor/src/nodes/index.ts`.
+- `EditorBlocksPlugin` (export) from `@virtari-packages/react-editor`; source: `packages/react-editor/src/index.core.ts`.
+- `applyCallout` (export) from `@virtari-packages/react-editor`; source: `packages/react-editor/src/index.core.ts`.
+- `applyToggle` (export) from `@virtari-packages/react-editor`; source: `packages/react-editor/src/index.core.ts`.
 - `buildEditorNodes` (export) from `@virtari-packages/react-editor`; source: `packages/react-editor/src/index.core.ts`.
 - `createInitialEditorState` (export) from `@virtari-packages/react-editor`; source: `packages/react-editor/src/index.core.ts`.
 - `DEFAULT_CORE_FEATURES` (export) from `@virtari-packages/react-editor`; source: `packages/react-editor/src/index.core.ts`.
 - `DEFAULT_LINK_MATCHERS` (export) from `@virtari-packages/react-editor`; source: `packages/react-editor/src/index.core.ts`.
 - `DEFAULT_MARKDOWN_TRANSFORMERS` (export) from `@virtari-packages/react-editor`; source: `packages/react-editor/src/index.core.ts`.
 - `DEFAULT_PRO_FEATURES` (export) from `@virtari-packages/react-editor`; source: `packages/react-editor/src/index.core.ts`.
+- `EDITOR_DOCUMENT_NODES` (export) from `@virtari-packages/react-editor`; source: `packages/react-editor/src/index.core.ts`.
 - `resolveEditorFeatures` (export) from `@virtari-packages/react-editor`; source: `packages/react-editor/src/index.core.ts`.
 - `EDITOR_THEME` (export) from `@virtari-packages/react-editor`; source: `packages/react-editor/src/index.core.ts`.
 - `EditorBlockType` (type) from `@virtari-packages/react-editor`; source: `packages/react-editor/src/index.core.ts`.
@@ -102,13 +154,65 @@ Use CSS entry points only if they appear in this map. Foundation CSS packages ex
 - `$isEditorMediaNode` (export) from `@virtari-packages/react-editor/core`; source: `packages/react-editor/src/index.core.ts`.
 - `EditorMediaNode` (export) from `@virtari-packages/react-editor/core`; source: `packages/react-editor/src/index.core.ts`.
 - `EditorMediaKind` (type) from `@virtari-packages/react-editor/core`; source: `packages/react-editor/src/index.core.ts`.
+- `EditorMediaOptions` (type) from `@virtari-packages/react-editor/core`; source: `packages/react-editor/src/index.core.ts`.
+- `EditorMediaWidth` (type) from `@virtari-packages/react-editor/core`; source: `packages/react-editor/src/index.core.ts`.
 - `SerializedEditorMediaNode` (type) from `@virtari-packages/react-editor/core`; source: `packages/react-editor/src/index.core.ts`.
+- `$createEditorBlockNode` (export) from `@virtari-packages/react-editor/core`; source: `packages/react-editor/src/nodes/index.ts`.
+- `$isEditorBlockNode` (export) from `@virtari-packages/react-editor/core`; source: `packages/react-editor/src/nodes/index.ts`.
+- `EditorBlockNode` (export) from `@virtari-packages/react-editor/core`; source: `packages/react-editor/src/nodes/index.ts`.
+- `getEditorBlockName` (export) from `@virtari-packages/react-editor/core`; source: `packages/react-editor/src/nodes/index.ts`.
+- `getEditorBlockText` (export) from `@virtari-packages/react-editor/core`; source: `packages/react-editor/src/nodes/index.ts`.
+- `$createEditorCalloutNode` (export) from `@virtari-packages/react-editor/core`; source: `packages/react-editor/src/nodes/index.ts`.
+- `$isEditorCalloutNode` (export) from `@virtari-packages/react-editor/core`; source: `packages/react-editor/src/nodes/index.ts`.
+- `EditorCalloutNode` (export) from `@virtari-packages/react-editor/core`; source: `packages/react-editor/src/nodes/index.ts`.
+- `$createEditorMentionNode` (export) from `@virtari-packages/react-editor/core`; source: `packages/react-editor/src/nodes/index.ts`.
+- `$isEditorMentionNode` (export) from `@virtari-packages/react-editor/core`; source: `packages/react-editor/src/nodes/index.ts`.
+- `EditorMentionNode` (export) from `@virtari-packages/react-editor/core`; source: `packages/react-editor/src/nodes/index.ts`.
+- `$createEditorToggleContentNode` (export) from `@virtari-packages/react-editor/core`; source: `packages/react-editor/src/nodes/index.ts`.
+- `$createEditorToggleNode` (export) from `@virtari-packages/react-editor/core`; source: `packages/react-editor/src/nodes/index.ts`.
+- `$createEditorToggleTitleNode` (export) from `@virtari-packages/react-editor/core`; source: `packages/react-editor/src/nodes/index.ts`.
+- `$isEditorToggleContentNode` (export) from `@virtari-packages/react-editor/core`; source: `packages/react-editor/src/nodes/index.ts`.
+- `$isEditorToggleNode` (export) from `@virtari-packages/react-editor/core`; source: `packages/react-editor/src/nodes/index.ts`.
+- `$isEditorToggleTitleNode` (export) from `@virtari-packages/react-editor/core`; source: `packages/react-editor/src/nodes/index.ts`.
+- `$unwrapEditorToggleNode` (export) from `@virtari-packages/react-editor/core`; source: `packages/react-editor/src/nodes/index.ts`.
+- `EditorToggleContentNode` (export) from `@virtari-packages/react-editor/core`; source: `packages/react-editor/src/nodes/index.ts`.
+- `EditorToggleNode` (export) from `@virtari-packages/react-editor/core`; source: `packages/react-editor/src/nodes/index.ts`.
+- `EditorToggleTitleNode` (export) from `@virtari-packages/react-editor/core`; source: `packages/react-editor/src/nodes/index.ts`.
+- `EDITOR_COLOR_KEYS` (export) from `@virtari-packages/react-editor/core`; source: `packages/react-editor/src/nodes/index.ts`.
+- `EDITOR_HIGHLIGHT_COLOR_VALUES` (export) from `@virtari-packages/react-editor/core`; source: `packages/react-editor/src/nodes/index.ts`.
+- `EDITOR_TEXT_COLOR_VALUES` (export) from `@virtari-packages/react-editor/core`; source: `packages/react-editor/src/nodes/index.ts`.
+- `highlightColorKey` (export) from `@virtari-packages/react-editor/core`; source: `packages/react-editor/src/nodes/index.ts`.
+- `textColorKey` (export) from `@virtari-packages/react-editor/core`; source: `packages/react-editor/src/nodes/index.ts`.
+- `EditorColorKey` (type) from `@virtari-packages/react-editor/core`; source: `packages/react-editor/src/nodes/index.ts`.
+- `buildEditorHtmlConfig` (export) from `@virtari-packages/react-editor/core`; source: `packages/react-editor/src/nodes/index.ts`.
+- `EditorHtmlOptions` (type) from `@virtari-packages/react-editor/core`; source: `packages/react-editor/src/nodes/index.ts`.
+- `CALLOUT` (export) from `@virtari-packages/react-editor/core`; source: `packages/react-editor/src/nodes/index.ts`.
+- `CALLOUT_LINE` (export) from `@virtari-packages/react-editor/core`; source: `packages/react-editor/src/nodes/index.ts`.
+- `EDITOR_BLOCK_MARKDOWN_TRANSFORMERS` (export) from `@virtari-packages/react-editor/core`; source: `packages/react-editor/src/nodes/index.ts`.
+- `KEPT_BLOCK` (export) from `@virtari-packages/react-editor/core`; source: `packages/react-editor/src/nodes/index.ts`.
+- `TOGGLE` (export) from `@virtari-packages/react-editor/core`; source: `packages/react-editor/src/nodes/index.ts`.
+- `TOGGLE_SHORTCUT` (export) from `@virtari-packages/react-editor/core`; source: `packages/react-editor/src/nodes/index.ts`.
+- `keepUnknownEditorNodes` (export) from `@virtari-packages/react-editor/core`; source: `packages/react-editor/src/nodes/index.ts`.
+- `restoreUnknownEditorNodes` (export) from `@virtari-packages/react-editor/core`; source: `packages/react-editor/src/nodes/index.ts`.
+- `EDITOR_CALLOUT_TONES` (export) from `@virtari-packages/react-editor/core`; source: `packages/react-editor/src/nodes/index.ts`.
+- `EditorCalloutTone` (type) from `@virtari-packages/react-editor/core`; source: `packages/react-editor/src/nodes/index.ts`.
+- `EditorNativeBlock` (type) from `@virtari-packages/react-editor/core`; source: `packages/react-editor/src/nodes/index.ts`.
+- `SerializedEditorBlockNode` (type) from `@virtari-packages/react-editor/core`; source: `packages/react-editor/src/nodes/index.ts`.
+- `SerializedEditorCalloutNode` (type) from `@virtari-packages/react-editor/core`; source: `packages/react-editor/src/nodes/index.ts`.
+- `SerializedEditorMentionNode` (type) from `@virtari-packages/react-editor/core`; source: `packages/react-editor/src/nodes/index.ts`.
+- `SerializedEditorToggleContentNode` (type) from `@virtari-packages/react-editor/core`; source: `packages/react-editor/src/nodes/index.ts`.
+- `SerializedEditorToggleNode` (type) from `@virtari-packages/react-editor/core`; source: `packages/react-editor/src/nodes/index.ts`.
+- `SerializedEditorToggleTitleNode` (type) from `@virtari-packages/react-editor/core`; source: `packages/react-editor/src/nodes/index.ts`.
+- `EditorBlocksPlugin` (export) from `@virtari-packages/react-editor/core`; source: `packages/react-editor/src/index.core.ts`.
+- `applyCallout` (export) from `@virtari-packages/react-editor/core`; source: `packages/react-editor/src/index.core.ts`.
+- `applyToggle` (export) from `@virtari-packages/react-editor/core`; source: `packages/react-editor/src/index.core.ts`.
 - `buildEditorNodes` (export) from `@virtari-packages/react-editor/core`; source: `packages/react-editor/src/index.core.ts`.
 - `createInitialEditorState` (export) from `@virtari-packages/react-editor/core`; source: `packages/react-editor/src/index.core.ts`.
 - `DEFAULT_CORE_FEATURES` (export) from `@virtari-packages/react-editor/core`; source: `packages/react-editor/src/index.core.ts`.
 - `DEFAULT_LINK_MATCHERS` (export) from `@virtari-packages/react-editor/core`; source: `packages/react-editor/src/index.core.ts`.
 - `DEFAULT_MARKDOWN_TRANSFORMERS` (export) from `@virtari-packages/react-editor/core`; source: `packages/react-editor/src/index.core.ts`.
 - `DEFAULT_PRO_FEATURES` (export) from `@virtari-packages/react-editor/core`; source: `packages/react-editor/src/index.core.ts`.
+- `EDITOR_DOCUMENT_NODES` (export) from `@virtari-packages/react-editor/core`; source: `packages/react-editor/src/index.core.ts`.
 - `resolveEditorFeatures` (export) from `@virtari-packages/react-editor/core`; source: `packages/react-editor/src/index.core.ts`.
 - `EDITOR_THEME` (export) from `@virtari-packages/react-editor/core`; source: `packages/react-editor/src/index.core.ts`.
 - `EditorBlockType` (type) from `@virtari-packages/react-editor/core`; source: `packages/react-editor/src/index.core.ts`.
@@ -226,17 +330,25 @@ Source: `packages/react-editor/src/editor-utils.ts`
 ```tsx
 export type EditorInsertBlockKind =
   | EditorBlockType
+  | "callout"
+  | "carousel"
   | "divider"
   | "embed"
+  | "file"
   | "image"
+  | "math"
+  | "steps"
   | "table"
+  | "tabs"
+  | "toc"
+  | "toggle"
   | "video";
 ```
 
 Source: `packages/react-editor/src/editor-utils.ts`
 
 ```tsx
-export interface EditorMediaPayload {
+export interface EditorMediaPayload extends EditorMediaOptions {
   alt?: string;
   src: string;
 }
@@ -589,6 +701,12 @@ export function insertBlock(
 Source: `packages/react-editor/src/editor-utils.ts`
 
 ```tsx
+export function insertInlineFormula(editor: LexicalEditor);
+```
+
+Source: `packages/react-editor/src/editor-utils.ts`
+
+```tsx
 export function insertMediaBlock(
   editor: LexicalEditor,
   kind: EditorMediaKind,
@@ -684,10 +802,22 @@ export function Editor({
 }: EditorProps);
 ```
 
+Source: `packages/react-editor/src/EditorBlocksPlugin.tsx`
+
+```tsx
+export function EditorBlocksPlugin();
+```
+
 Source: `packages/react-editor/src/EditorCodeHighlightPlugin.tsx`
 
 ```tsx
 export function EditorCodeHighlightPlugin();
+```
+
+Source: `packages/react-editor/src/EditorCommentCopyPlugin.tsx`
+
+```tsx
+export function EditorCommentCopyPlugin();
 ```
 
 Source: `packages/react-editor/src/EditorCommentsPanel.tsx`
@@ -880,7 +1010,28 @@ export type EditorMediaKind = "embed" | "image" | "video";
 Source: `packages/react-editor/src/EditorMediaNode.tsx`
 
 ```tsx
-export interface SerializedEditorMediaNode extends SerializedLexicalNode {
+export type EditorMediaWidth = "small" | "wide" | "full";
+```
+
+Source: `packages/react-editor/src/EditorMediaNode.tsx`
+
+```tsx
+export interface EditorMediaOptions {
+  /** A line shown under it. Without one, the description is shown, as before. */
+  caption?: string;
+  /** Default `full`. */
+  width?: EditorMediaWidth;
+  /** Width divided by height, so the page does not jump when it loads. */
+  aspectRatio?: number;
+}
+```
+
+Source: `packages/react-editor/src/EditorMediaNode.tsx`
+
+```tsx
+export interface SerializedEditorMediaNode
+  extends SerializedLexicalNode,
+    EditorMediaOptions {
   alt: string;
   kind: EditorMediaKind;
   src: string;
@@ -892,10 +1043,24 @@ export interface SerializedEditorMediaNode extends SerializedLexicalNode {
 Source: `packages/react-editor/src/EditorMediaNode.tsx`
 
 ```tsx
+export interface EditorMediaExtras {
+  /** How deep it sits, 1 to 7. */
+  indent?: number;
+  align?: string;
+  /** `video` only: the picture shown before it plays. */
+  poster?: string;
+  [field: string]: unknown;
+}
+```
+
+Source: `packages/react-editor/src/EditorMediaNode.tsx`
+
+```tsx
 export function $createEditorMediaNode(
   kind: EditorMediaKind,
   src = "",
   alt = "",
+  options?: EditorMediaOptions,
 );
 ```
 
@@ -1005,6 +1170,448 @@ Source: `packages/react-editor/src/LazyCodeEditor.tsx`
 export function LazyCodeEditor(props: CodeEditorProps);
 ```
 
+Source: `packages/react-editor/src/nodes/block-edit.ts`
+
+```tsx
+export type EditorFormBlockType =
+  | "carousel"
+  | "file"
+  | "math"
+  | "steps"
+  | "tabs";
+```
+
+Source: `packages/react-editor/src/nodes/block-edit.ts`
+
+```tsx
+export function markBlockFresh(editor: LexicalEditor, key: NodeKey);
+```
+
+Source: `packages/react-editor/src/nodes/block-edit.ts`
+
+```tsx
+export function saveBlock(
+  editor: LexicalEditor,
+  key: NodeKey,
+  block: EditorNativeBlock,
+);
+```
+
+Source: `packages/react-editor/src/nodes/block-edit.ts`
+
+```tsx
+export function leaveBlock(editor: LexicalEditor, key: NodeKey);
+```
+
+Source: `packages/react-editor/src/nodes/block-edit.ts`
+
+```tsx
+export function rewrite(value: unknown, text: string);
+```
+
+Source: `packages/react-editor/src/nodes/colors.ts`
+
+```tsx
+export type EditorColorKey =
+  | "gray"
+  | "red"
+  | "yellow"
+  | "green"
+  | "blue"
+  | "accent"
+  | "primary";
+```
+
+Source: `packages/react-editor/src/nodes/colors.ts`
+
+```tsx
+export function toHexColor(value: string): string;
+```
+
+Source: `packages/react-editor/src/nodes/commands.ts`
+
+```tsx
+export function $createEditorToggle();
+```
+
+Source: `packages/react-editor/src/nodes/commands.ts`
+
+```tsx
+export function applyCallout(
+  editor: LexicalEditor,
+  tone: EditorCalloutTone = "info",
+);
+```
+
+Source: `packages/react-editor/src/nodes/commands.ts`
+
+```tsx
+export function applyToggle(editor: LexicalEditor);
+```
+
+Source: `packages/react-editor/src/nodes/EditorBlockForm.tsx`
+
+```tsx
+export interface EditorBlockFormProps {
+  block: EditorNativeBlock & { type: EditorFormBlockType };
+  /** The block was just inserted. */
+  fresh: boolean;
+  onClose: () => void;
+  onSave: (block: EditorNativeBlock) => void;
+}
+```
+
+Source: `packages/react-editor/src/nodes/EditorBlockForm.tsx`
+
+```tsx
+export default function EditorBlockForm({
+  block,
+  fresh,
+  onClose,
+  onSave,
+}: EditorBlockFormProps);
+```
+
+Source: `packages/react-editor/src/nodes/EditorBlockNode.tsx`
+
+```tsx
+export function getEditorBlockName(block: EditorNativeBlock): string;
+```
+
+Source: `packages/react-editor/src/nodes/EditorBlockNode.tsx`
+
+```tsx
+export function getEditorBlockText(block: EditorNativeBlock): string;
+```
+
+Source: `packages/react-editor/src/nodes/EditorBlockNode.tsx`
+
+```tsx
+export function normalizeEditorBlock(value: unknown): EditorNativeBlock;
+```
+
+Source: `packages/react-editor/src/nodes/EditorBlockNode.tsx`
+
+```tsx
+export function $createEditorBlockNode(
+  block: unknown,
+  inline = false,
+): EditorBlockNode;
+```
+
+Source: `packages/react-editor/src/nodes/EditorBlockNode.tsx`
+
+```tsx
+export function $isEditorBlockNode(
+  node: LexicalNode | null | undefined,
+): node is EditorBlockNode;
+```
+
+Source: `packages/react-editor/src/nodes/EditorBlockView.tsx`
+
+```tsx
+export interface EditorBlockViewProps extends DrawnProps {
+  nodeKey: NodeKey;
+}
+```
+
+Source: `packages/react-editor/src/nodes/EditorBlockView.tsx`
+
+```tsx
+export default function EditorBlockView({
+  nodeKey,
+  ...props
+}: EditorBlockViewProps);
+```
+
+Source: `packages/react-editor/src/nodes/EditorCalloutNode.ts`
+
+```tsx
+export function normalizeCalloutTone(
+  tone: string | null | undefined,
+): EditorCalloutTone;
+```
+
+Source: `packages/react-editor/src/nodes/EditorCalloutNode.ts`
+
+```tsx
+export function $createEditorCalloutNode(
+  tone: EditorCalloutTone | string | null = "info",
+): EditorCalloutNode;
+```
+
+Source: `packages/react-editor/src/nodes/EditorCalloutNode.ts`
+
+```tsx
+export function $isEditorCalloutNode(
+  node: LexicalNode | null | undefined,
+): node is EditorCalloutNode;
+```
+
+Source: `packages/react-editor/src/nodes/EditorMentionNode.ts`
+
+```tsx
+export function $createEditorMentionNode(
+  id: string,
+  text: string,
+  trigger?: string | null,
+): EditorMentionNode;
+```
+
+Source: `packages/react-editor/src/nodes/EditorMentionNode.ts`
+
+```tsx
+export function $isEditorMentionNode(
+  node: LexicalNode | null | undefined,
+): node is EditorMentionNode;
+```
+
+Source: `packages/react-editor/src/nodes/EditorToggleNodes.ts`
+
+```tsx
+export function $unwrapEditorToggleNode(toggle: EditorToggleNode);
+```
+
+Source: `packages/react-editor/src/nodes/EditorToggleNodes.ts`
+
+```tsx
+export function $normalizeEditorToggleNode(toggle: EditorToggleNode);
+```
+
+Source: `packages/react-editor/src/nodes/EditorToggleNodes.ts`
+
+```tsx
+export function $createEditorToggleNode(open = true, group?: string);
+```
+
+Source: `packages/react-editor/src/nodes/EditorToggleNodes.ts`
+
+```tsx
+export function $createEditorToggleTitleNode();
+```
+
+Source: `packages/react-editor/src/nodes/EditorToggleNodes.ts`
+
+```tsx
+export function $createEditorToggleContentNode();
+```
+
+Source: `packages/react-editor/src/nodes/EditorToggleNodes.ts`
+
+```tsx
+export function $isEditorToggleNode(
+  node: LexicalNode | null | undefined,
+): node is EditorToggleNode;
+```
+
+Source: `packages/react-editor/src/nodes/EditorToggleNodes.ts`
+
+```tsx
+export function $isEditorToggleTitleNode(
+  node: LexicalNode | null | undefined,
+): node is EditorToggleTitleNode;
+```
+
+Source: `packages/react-editor/src/nodes/EditorToggleNodes.ts`
+
+```tsx
+export function $isEditorToggleContentNode(
+  node: LexicalNode | null | undefined,
+): node is EditorToggleContentNode;
+```
+
+Source: `packages/react-editor/src/nodes/Formula.tsx`
+
+```tsx
+export function Formula({ source, block }: { source: string; block: boolean });
+```
+
+Source: `packages/react-editor/src/nodes/html.ts`
+
+```tsx
+export interface EditorHtmlOptions {
+  /** Code blocks are registered. Default true. */
+  codeBlocks?: boolean;
+  /** Lists are registered. Default true. */
+  lists?: boolean;
+}
+```
+
+Source: `packages/react-editor/src/nodes/html.ts`
+
+```tsx
+export function buildEditorHtmlConfig({
+  codeBlocks = true,
+  lists = true,
+}: EditorHtmlOptions = {}): HTMLConfig;
+```
+
+Source: `packages/react-editor/src/nodes/inline-style.ts`
+
+```tsx
+export function safeColor(value: string | undefined): string | null;
+```
+
+Source: `packages/react-editor/src/nodes/inline-style.ts`
+
+```tsx
+export interface EditorInlineStyle {
+  color?: string;
+  "background-color"?: string;
+  "font-family"?: string;
+  "font-size"?: string;
+}
+```
+
+Source: `packages/react-editor/src/nodes/inline-style.ts`
+
+```tsx
+export function readInlineStyle(element: HTMLElement): EditorInlineStyle;
+```
+
+Source: `packages/react-editor/src/nodes/inline-style.ts`
+
+```tsx
+export function readTextTransform(element: HTMLElement): TextFormatType | null;
+```
+
+Source: `packages/react-editor/src/nodes/inline-style.ts`
+
+```tsx
+export function parseStyle(style: string): Map<string, string>;
+```
+
+Source: `packages/react-editor/src/nodes/inline-style.ts`
+
+```tsx
+export function mergeStyle(current: string, added: EditorInlineStyle): string;
+```
+
+Source: `packages/react-editor/src/nodes/markdown.ts`
+
+```tsx
+export function setEditorMarkdownScope(
+  editor: LexicalEditor,
+  transformers: Transformer[],
+);
+```
+
+Source: `packages/react-editor/src/nodes/markdown.ts`
+
+```tsx
+export function setDefaultEditorMarkdownScope(transformers: Transformer[]);
+```
+
+Source: `packages/react-editor/src/nodes/preserve.ts`
+
+```tsx
+export function keepUnknownEditorNodes<State extends SerializedEditorState>(
+  state: State,
+  isKnown: (type: string) => boolean,
+): State;
+```
+
+Source: `packages/react-editor/src/nodes/preserve.ts`
+
+```tsx
+export function restoreUnknownEditorNodes<State extends SerializedEditorState>(
+  state: State,
+): State;
+```
+
+Source: `packages/react-editor/src/nodes/serialized.ts`
+
+```tsx
+export type EditorCalloutTone =
+  | "neutral"
+  | "info"
+  | "success"
+  | "warning"
+  | "danger";
+```
+
+Source: `packages/react-editor/src/nodes/serialized.ts`
+
+```tsx
+export interface SerializedEditorCalloutNode extends SerializedElementNode {
+  type: "vds-callout";
+  version: 1;
+  /** Default `info`. */
+  tone?: EditorCalloutTone;
+}
+```
+
+Source: `packages/react-editor/src/nodes/serialized.ts`
+
+```tsx
+export interface SerializedEditorToggleNode extends SerializedElementNode {
+  type: "vds-toggle";
+  version: 1;
+  /** Default true. */
+  open?: boolean;
+  /** Toggles that follow each other with the same group are one accordion. */
+  group?: string;
+}
+```
+
+Source: `packages/react-editor/src/nodes/serialized.ts`
+
+```tsx
+export interface SerializedEditorToggleTitleNode extends SerializedElementNode {
+  type: "vds-toggle-title";
+  version: 1;
+}
+```
+
+Source: `packages/react-editor/src/nodes/serialized.ts`
+
+```tsx
+export interface SerializedEditorToggleContentNode
+  extends SerializedElementNode {
+  type: "vds-toggle-content";
+  version: 1;
+}
+```
+
+Source: `packages/react-editor/src/nodes/serialized.ts`
+
+```tsx
+export interface SerializedEditorMentionNode extends SerializedTextNode {
+  type: "vds-mention";
+  version: 1;
+  id: string;
+  /** Default: the first character of `text`, or "@". */
+  trigger?: string;
+}
+```
+
+Source: `packages/react-editor/src/nodes/serialized.ts`
+
+```tsx
+export interface SerializedEditorBlockNode extends SerializedLexicalNode {
+  type: "vds-block";
+  version: 1;
+  block: EditorNativeBlock;
+  inline?: boolean;
+}
+```
+
+Source: `packages/react-editor/src/nodes/serialized.ts`
+
+```tsx
+export interface EditorNativeBlock {
+  type: string;
+  text?: string;
+  [field: string]: unknown;
+}
+```
+
+Source: `packages/react-editor/src/read-file.ts`
+
+```tsx
+export function readFileAsDataUrl(file: File);
+```
+
 Source: `packages/react-editor/src/safe-url.ts`
 
 ```tsx
@@ -1018,6 +1625,12 @@ export function sanitizeMediaSource(
   kind: "embed" | "image" | "video",
   value: string | null | undefined,
 );
+```
+
+Source: `packages/react-editor/src/safe-url.ts`
+
+```tsx
+export function sanitizeFileSource(value: string | null | undefined);
 ```
 
 Source: `packages/react-editor/src/types.ts`
@@ -1413,7 +2026,9 @@ export interface EditorProps
 - `packages/react-editor/src/Editor.css`
 - `packages/react-editor/src/Editor.tokens.css`
 - `packages/react-editor/src/Editor.tsx`
+- `packages/react-editor/src/EditorBlocksPlugin.tsx`
 - `packages/react-editor/src/EditorCodeHighlightPlugin.tsx`
+- `packages/react-editor/src/EditorCommentCopyPlugin.tsx`
 - `packages/react-editor/src/EditorCommentsPanel.tsx`
 - `packages/react-editor/src/EditorComposer.tsx`
 - `packages/react-editor/src/EditorDraggableBlocks.tsx`
@@ -1436,6 +2051,23 @@ export interface EditorProps
 - `packages/react-editor/src/index.core.ts`
 - `packages/react-editor/src/index.ts`
 - `packages/react-editor/src/LazyCodeEditor.tsx`
+- `packages/react-editor/src/nodes/block-edit.ts`
+- `packages/react-editor/src/nodes/colors.ts`
+- `packages/react-editor/src/nodes/commands.ts`
+- `packages/react-editor/src/nodes/EditorBlockForm.tsx`
+- `packages/react-editor/src/nodes/EditorBlockNode.tsx`
+- `packages/react-editor/src/nodes/EditorBlockView.tsx`
+- `packages/react-editor/src/nodes/EditorCalloutNode.ts`
+- `packages/react-editor/src/nodes/EditorMentionNode.ts`
+- `packages/react-editor/src/nodes/EditorToggleNodes.ts`
+- `packages/react-editor/src/nodes/Formula.tsx`
+- `packages/react-editor/src/nodes/html.ts`
+- `packages/react-editor/src/nodes/index.ts`
+- `packages/react-editor/src/nodes/inline-style.ts`
+- `packages/react-editor/src/nodes/markdown.ts`
+- `packages/react-editor/src/nodes/preserve.ts`
+- `packages/react-editor/src/nodes/serialized.ts`
+- `packages/react-editor/src/read-file.ts`
 - `packages/react-editor/src/safe-url.ts`
 - `packages/react-editor/src/theme.ts`
 - `packages/react-editor/src/types.ts`

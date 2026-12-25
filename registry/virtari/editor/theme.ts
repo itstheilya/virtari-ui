@@ -37,7 +37,8 @@ export const EDITOR_THEME: EditorThemeClasses = {
     variable: "vds-editor-code-token-variable",
   },
   hr: "vds-editor-divider",
-  hrSelected: "vds-editor-divider vds-editor-divider-selected",
+  // Lexical takes these names off when the line is not selected, so the line's own name must not be among them.
+  hrSelected: "vds-editor-divider-selected",
   heading: {
     h1: "vds-editor-heading vds-editor-heading-h1",
     h2: "vds-editor-heading vds-editor-heading-h2",

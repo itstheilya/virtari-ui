@@ -495,14 +495,14 @@ Read [source-registry.md](../../virtari-design-system/references/source-registry
         "itstheilya/virtari-ui/primitive-portal#cli-v0.2.0",
         "itstheilya/virtari-ui/primitive-presence#cli-v0.2.0",
         "itstheilya/virtari-ui/primitive-primitive#cli-v0.2.0",
+        "itstheilya/virtari-ui/primitive-scroll-lock#cli-v0.2.0",
         "itstheilya/virtari-ui/primitive-slot#cli-v0.2.0",
         "itstheilya/virtari-ui/primitive-use-controllable-state#cli-v0.2.0",
         "itstheilya/virtari-ui/primitive-use-layout-effect#cli-v0.2.0",
         "itstheilya/virtari-ui/virtari-license#cli-v0.2.0"
       ],
       "dependencies": [
-        "aria-hidden@^1.2.6",
-        "react-remove-scroll@^2.7.2"
+        "aria-hidden@^1.2.6"
       ],
       "files": [
         {
@@ -736,13 +736,13 @@ Read [source-registry.md](../../virtari-design-system/references/source-registry
         "itstheilya/virtari-ui/primitive-presence#cli-v0.2.0",
         "itstheilya/virtari-ui/primitive-primitive#cli-v0.2.0",
         "itstheilya/virtari-ui/primitive-roving-focus#cli-v0.2.0",
+        "itstheilya/virtari-ui/primitive-scroll-lock#cli-v0.2.0",
         "itstheilya/virtari-ui/primitive-slot#cli-v0.2.0",
         "itstheilya/virtari-ui/primitive-use-callback-ref#cli-v0.2.0",
         "itstheilya/virtari-ui/virtari-license#cli-v0.2.0"
       ],
       "dependencies": [
-        "aria-hidden@^1.2.6",
-        "react-remove-scroll@^2.7.2"
+        "aria-hidden@^1.2.6"
       ],
       "files": [
         {
@@ -798,13 +798,13 @@ Read [source-registry.md](../../virtari-design-system/references/source-registry
         "itstheilya/virtari-ui/primitive-portal#cli-v0.2.0",
         "itstheilya/virtari-ui/primitive-presence#cli-v0.2.0",
         "itstheilya/virtari-ui/primitive-primitive#cli-v0.2.0",
+        "itstheilya/virtari-ui/primitive-scroll-lock#cli-v0.2.0",
         "itstheilya/virtari-ui/primitive-slot#cli-v0.2.0",
         "itstheilya/virtari-ui/primitive-use-controllable-state#cli-v0.2.0",
         "itstheilya/virtari-ui/virtari-license#cli-v0.2.0"
       ],
       "dependencies": [
-        "aria-hidden@^1.2.6",
-        "react-remove-scroll@^2.7.2"
+        "aria-hidden@^1.2.6"
       ],
       "files": [
         {
@@ -1081,6 +1081,31 @@ Read [source-registry.md](../../virtari-design-system/references/source-registry
       ]
     },
     {
+      "name": "primitive-scroll-lock",
+      "type": "registry:lib",
+      "title": "Scroll Lock Primitive",
+      "description": "Headless Scroll Lock behavior used by Virtari components.",
+      "author": "Virtari",
+      "dependencies": [
+        "react-remove-scroll@^2.7.2"
+      ],
+      "files": [
+        {
+          "path": "registry/virtari/primitive-scroll-lock/scroll-lock/index.ts",
+          "type": "registry:file",
+          "target": "~/src/virtari/lib/primitives/scroll-lock/index.ts"
+        },
+        {
+          "path": "registry/virtari/primitive-scroll-lock/scroll-lock/scroll-lock.tsx",
+          "type": "registry:file",
+          "target": "~/src/virtari/lib/primitives/scroll-lock/scroll-lock.tsx"
+        }
+      ],
+      "registryDependencies": [
+        "itstheilya/virtari-ui/virtari-license#cli-v0.2.0"
+      ]
+    },
+    {
       "name": "primitive-select",
       "type": "registry:lib",
       "title": "Select Primitive",
@@ -1101,6 +1126,7 @@ Read [source-registry.md](../../virtari-design-system/references/source-registry
         "itstheilya/virtari-ui/primitive-popper#cli-v0.2.0",
         "itstheilya/virtari-ui/primitive-portal#cli-v0.2.0",
         "itstheilya/virtari-ui/primitive-primitive#cli-v0.2.0",
+        "itstheilya/virtari-ui/primitive-scroll-lock#cli-v0.2.0",
         "itstheilya/virtari-ui/primitive-slot#cli-v0.2.0",
         "itstheilya/virtari-ui/primitive-use-callback-ref#cli-v0.2.0",
         "itstheilya/virtari-ui/primitive-use-controllable-state#cli-v0.2.0",
@@ -1110,8 +1136,7 @@ Read [source-registry.md](../../virtari-design-system/references/source-registry
         "itstheilya/virtari-ui/virtari-license#cli-v0.2.0"
       ],
       "dependencies": [
-        "aria-hidden@^1.2.6",
-        "react-remove-scroll@^2.7.2"
+        "aria-hidden@^1.2.6"
       ],
       "files": [
         {
@@ -1650,6 +1675,7 @@ Read [source-registry.md](../../virtari-design-system/references/source-registry
         "itstheilya/virtari-ui/primitive-rect#cli-v0.2.0",
         "itstheilya/virtari-ui/primitive-roving-focus#cli-v0.2.0",
         "itstheilya/virtari-ui/primitive-scroll-area#cli-v0.2.0",
+        "itstheilya/virtari-ui/primitive-scroll-lock#cli-v0.2.0",
         "itstheilya/virtari-ui/primitive-select#cli-v0.2.0",
         "itstheilya/virtari-ui/primitive-separator#cli-v0.2.0",
         "itstheilya/virtari-ui/primitive-slider#cli-v0.2.0",
@@ -3511,6 +3537,7 @@ Read [source-registry.md](../../virtari-design-system/references/source-registry
         "@lexical/selection@^0.38.2",
         "@lexical/table@^0.38.2",
         "@lexical/utils@^0.38.2",
+        "katex@^0.18.10",
         "lexical@^0.38.2"
       ],
       "files": [
@@ -3550,9 +3577,19 @@ Read [source-registry.md](../../virtari-design-system/references/source-registry
           "target": "~/src/virtari/components/editor/Editor.tsx"
         },
         {
+          "path": "registry/virtari/editor/EditorBlocksPlugin.tsx",
+          "type": "registry:file",
+          "target": "~/src/virtari/components/editor/EditorBlocksPlugin.tsx"
+        },
+        {
           "path": "registry/virtari/editor/EditorCodeHighlightPlugin.tsx",
           "type": "registry:file",
           "target": "~/src/virtari/components/editor/EditorCodeHighlightPlugin.tsx"
+        },
+        {
+          "path": "registry/virtari/editor/EditorCommentCopyPlugin.tsx",
+          "type": "registry:file",
+          "target": "~/src/virtari/components/editor/EditorCommentCopyPlugin.tsx"
         },
         {
           "path": "registry/virtari/editor/EditorCommentsPanel.tsx",
@@ -3663,6 +3700,91 @@ Read [source-registry.md](../../virtari-design-system/references/source-registry
           "path": "registry/virtari/editor/LazyCodeEditor.tsx",
           "type": "registry:file",
           "target": "~/src/virtari/components/editor/LazyCodeEditor.tsx"
+        },
+        {
+          "path": "registry/virtari/editor/nodes/block-edit.ts",
+          "type": "registry:file",
+          "target": "~/src/virtari/components/editor/nodes/block-edit.ts"
+        },
+        {
+          "path": "registry/virtari/editor/nodes/colors.ts",
+          "type": "registry:file",
+          "target": "~/src/virtari/components/editor/nodes/colors.ts"
+        },
+        {
+          "path": "registry/virtari/editor/nodes/commands.ts",
+          "type": "registry:file",
+          "target": "~/src/virtari/components/editor/nodes/commands.ts"
+        },
+        {
+          "path": "registry/virtari/editor/nodes/EditorBlockForm.tsx",
+          "type": "registry:file",
+          "target": "~/src/virtari/components/editor/nodes/EditorBlockForm.tsx"
+        },
+        {
+          "path": "registry/virtari/editor/nodes/EditorBlockNode.tsx",
+          "type": "registry:file",
+          "target": "~/src/virtari/components/editor/nodes/EditorBlockNode.tsx"
+        },
+        {
+          "path": "registry/virtari/editor/nodes/EditorBlockView.tsx",
+          "type": "registry:file",
+          "target": "~/src/virtari/components/editor/nodes/EditorBlockView.tsx"
+        },
+        {
+          "path": "registry/virtari/editor/nodes/EditorCalloutNode.ts",
+          "type": "registry:file",
+          "target": "~/src/virtari/components/editor/nodes/EditorCalloutNode.ts"
+        },
+        {
+          "path": "registry/virtari/editor/nodes/EditorMentionNode.ts",
+          "type": "registry:file",
+          "target": "~/src/virtari/components/editor/nodes/EditorMentionNode.ts"
+        },
+        {
+          "path": "registry/virtari/editor/nodes/EditorToggleNodes.ts",
+          "type": "registry:file",
+          "target": "~/src/virtari/components/editor/nodes/EditorToggleNodes.ts"
+        },
+        {
+          "path": "registry/virtari/editor/nodes/Formula.tsx",
+          "type": "registry:file",
+          "target": "~/src/virtari/components/editor/nodes/Formula.tsx"
+        },
+        {
+          "path": "registry/virtari/editor/nodes/html.ts",
+          "type": "registry:file",
+          "target": "~/src/virtari/components/editor/nodes/html.ts"
+        },
+        {
+          "path": "registry/virtari/editor/nodes/index.ts",
+          "type": "registry:file",
+          "target": "~/src/virtari/components/editor/nodes/index.ts"
+        },
+        {
+          "path": "registry/virtari/editor/nodes/inline-style.ts",
+          "type": "registry:file",
+          "target": "~/src/virtari/components/editor/nodes/inline-style.ts"
+        },
+        {
+          "path": "registry/virtari/editor/nodes/markdown.ts",
+          "type": "registry:file",
+          "target": "~/src/virtari/components/editor/nodes/markdown.ts"
+        },
+        {
+          "path": "registry/virtari/editor/nodes/preserve.ts",
+          "type": "registry:file",
+          "target": "~/src/virtari/components/editor/nodes/preserve.ts"
+        },
+        {
+          "path": "registry/virtari/editor/nodes/serialized.ts",
+          "type": "registry:file",
+          "target": "~/src/virtari/components/editor/nodes/serialized.ts"
+        },
+        {
+          "path": "registry/virtari/editor/read-file.ts",
+          "type": "registry:file",
+          "target": "~/src/virtari/components/editor/read-file.ts"
         },
         {
           "path": "registry/virtari/editor/safe-url.ts",
@@ -6681,6 +6803,11 @@ Read [source-registry.md](../../virtari-design-system/references/source-registry
           "target": "~/src/virtari/components/skeleton/Skeleton.tsx"
         },
         {
+          "path": "registry/virtari/skeleton/SkeletonGroup.tsx",
+          "type": "registry:file",
+          "target": "~/src/virtari/components/skeleton/SkeletonGroup.tsx"
+        },
+        {
           "path": "registry/virtari/skeleton/SkeletonSwap.tsx",
           "type": "registry:file",
           "target": "~/src/virtari/components/skeleton/SkeletonSwap.tsx"
@@ -7446,200 +7573,6 @@ Read [source-registry.md](../../virtari-design-system/references/source-registry
         }
       ],
       "docs": "Import from \"./src/virtari/components/wave\". Source and styles are installed into your project and can be edited."
-    },
-    {
-      "name": "yoopta-editor",
-      "type": "registry:ui",
-      "title": "Yoopta Editor",
-      "description": "Yoopta Editor source component with Virtari tokens, behavior, and editable styles.",
-      "author": "Virtari",
-      "registryDependencies": [
-        "itstheilya/virtari-ui/accordion#cli-v0.2.0",
-        "itstheilya/virtari-ui/button#cli-v0.2.0",
-        "itstheilya/virtari-ui/dropdown-menu#cli-v0.2.0",
-        "itstheilya/virtari-ui/file-upload#cli-v0.2.0",
-        "itstheilya/virtari-ui/icons#cli-v0.2.0",
-        "itstheilya/virtari-ui/input#cli-v0.2.0",
-        "itstheilya/virtari-ui/popover#cli-v0.2.0",
-        "itstheilya/virtari-ui/scroll-area#cli-v0.2.0",
-        "itstheilya/virtari-ui/tabs#cli-v0.2.0",
-        "itstheilya/virtari-ui/tooltip#cli-v0.2.0",
-        "itstheilya/virtari-ui/util-cn#cli-v0.2.0",
-        "itstheilya/virtari-ui/virtari-base#cli-v0.2.0",
-        "itstheilya/virtari-ui/virtari-license#cli-v0.2.0"
-      ],
-      "dependencies": [
-        "@yoopta/accordion@^6.0.3",
-        "@yoopta/blockquote@^6.0.3",
-        "@yoopta/callout@^6.0.3",
-        "@yoopta/carousel@^6.0.3",
-        "@yoopta/code@^6.0.3",
-        "@yoopta/divider@^6.0.3",
-        "@yoopta/editor@^6.0.3",
-        "@yoopta/embed@^6.0.3",
-        "@yoopta/emoji@^6.0.3",
-        "@yoopta/file@^6.0.3",
-        "@yoopta/headings@^6.0.3",
-        "@yoopta/image@^6.0.3",
-        "@yoopta/link@^6.0.3",
-        "@yoopta/lists@^6.0.3",
-        "@yoopta/marks@^6.0.3",
-        "@yoopta/math@^6.0.3",
-        "@yoopta/mention@^6.0.3",
-        "@yoopta/paragraph@^6.0.3",
-        "@yoopta/steps@^6.0.3",
-        "@yoopta/table-of-contents@^6.0.3",
-        "@yoopta/table@^6.0.3",
-        "@yoopta/tabs@^6.0.3",
-        "@yoopta/video@^6.0.3",
-        "katex@^0.16.11",
-        "slate-dom@^0.119.0",
-        "slate-react@^0.120.0",
-        "slate@^0.120.0"
-      ],
-      "files": [
-        {
-          "path": "registry/virtari/yoopta-editor/chrome/ActionMenu.tsx",
-          "type": "registry:file",
-          "target": "~/src/virtari/components/yoopta-editor/chrome/ActionMenu.tsx"
-        },
-        {
-          "path": "registry/virtari/yoopta-editor/chrome/BlockActions.tsx",
-          "type": "registry:file",
-          "target": "~/src/virtari/components/yoopta-editor/chrome/BlockActions.tsx"
-        },
-        {
-          "path": "registry/virtari/yoopta-editor/chrome/BlockOptions.tsx",
-          "type": "registry:file",
-          "target": "~/src/virtari/components/yoopta-editor/chrome/BlockOptions.tsx"
-        },
-        {
-          "path": "registry/virtari/yoopta-editor/chrome/pluginIcons.tsx",
-          "type": "registry:file",
-          "target": "~/src/virtari/components/yoopta-editor/chrome/pluginIcons.tsx"
-        },
-        {
-          "path": "registry/virtari/yoopta-editor/chrome/SlashMenu.tsx",
-          "type": "registry:file",
-          "target": "~/src/virtari/components/yoopta-editor/chrome/SlashMenu.tsx"
-        },
-        {
-          "path": "registry/virtari/yoopta-editor/chrome/TableHoverActions.tsx",
-          "type": "registry:file",
-          "target": "~/src/virtari/components/yoopta-editor/chrome/TableHoverActions.tsx"
-        },
-        {
-          "path": "registry/virtari/yoopta-editor/chrome/Toolbar.tsx",
-          "type": "registry:file",
-          "target": "~/src/virtari/components/yoopta-editor/chrome/Toolbar.tsx"
-        },
-        {
-          "path": "registry/virtari/yoopta-editor/css.d.ts",
-          "type": "registry:file",
-          "target": "~/src/virtari/components/yoopta-editor/css.d.ts"
-        },
-        {
-          "path": "registry/virtari/yoopta-editor/elements/AccordionElements.tsx",
-          "type": "registry:file",
-          "target": "~/src/virtari/components/yoopta-editor/elements/AccordionElements.tsx"
-        },
-        {
-          "path": "registry/virtari/yoopta-editor/elements/CarouselElements.tsx",
-          "type": "registry:file",
-          "target": "~/src/virtari/components/yoopta-editor/elements/CarouselElements.tsx"
-        },
-        {
-          "path": "registry/virtari/yoopta-editor/elements/EmbedElement.tsx",
-          "type": "registry:file",
-          "target": "~/src/virtari/components/yoopta-editor/elements/EmbedElement.tsx"
-        },
-        {
-          "path": "registry/virtari/yoopta-editor/elements/FileElement.tsx",
-          "type": "registry:file",
-          "target": "~/src/virtari/components/yoopta-editor/elements/FileElement.tsx"
-        },
-        {
-          "path": "registry/virtari/yoopta-editor/elements/ImageElement.tsx",
-          "type": "registry:file",
-          "target": "~/src/virtari/components/yoopta-editor/elements/ImageElement.tsx"
-        },
-        {
-          "path": "registry/virtari/yoopta-editor/elements/LinkElement.tsx",
-          "type": "registry:file",
-          "target": "~/src/virtari/components/yoopta-editor/elements/LinkElement.tsx"
-        },
-        {
-          "path": "registry/virtari/yoopta-editor/elements/MediaPicker.tsx",
-          "type": "registry:file",
-          "target": "~/src/virtari/components/yoopta-editor/elements/MediaPicker.tsx"
-        },
-        {
-          "path": "registry/virtari/yoopta-editor/elements/TableElement.tsx",
-          "type": "registry:file",
-          "target": "~/src/virtari/components/yoopta-editor/elements/TableElement.tsx"
-        },
-        {
-          "path": "registry/virtari/yoopta-editor/elements/TabsElements.tsx",
-          "type": "registry:file",
-          "target": "~/src/virtari/components/yoopta-editor/elements/TabsElements.tsx"
-        },
-        {
-          "path": "registry/virtari/yoopta-editor/elements/TodoListElement.tsx",
-          "type": "registry:file",
-          "target": "~/src/virtari/components/yoopta-editor/elements/TodoListElement.tsx"
-        },
-        {
-          "path": "registry/virtari/yoopta-editor/elements/VideoElement.tsx",
-          "type": "registry:file",
-          "target": "~/src/virtari/components/yoopta-editor/elements/VideoElement.tsx"
-        },
-        {
-          "path": "registry/virtari/yoopta-editor/index.ts",
-          "type": "registry:file",
-          "target": "~/src/virtari/components/yoopta-editor/index.ts"
-        },
-        {
-          "path": "registry/virtari/yoopta-editor/marks.ts",
-          "type": "registry:file",
-          "target": "~/src/virtari/components/yoopta-editor/marks.ts"
-        },
-        {
-          "path": "registry/virtari/yoopta-editor/plugins.ts",
-          "type": "registry:file",
-          "target": "~/src/virtari/components/yoopta-editor/plugins.ts"
-        },
-        {
-          "path": "registry/virtari/yoopta-editor/safe-url.ts",
-          "type": "registry:file",
-          "target": "~/src/virtari/components/yoopta-editor/safe-url.ts"
-        },
-        {
-          "path": "registry/virtari/yoopta-editor/starter-content.ts",
-          "type": "registry:file",
-          "target": "~/src/virtari/components/yoopta-editor/starter-content.ts"
-        },
-        {
-          "path": "registry/virtari/yoopta-editor/uploads.ts",
-          "type": "registry:file",
-          "target": "~/src/virtari/components/yoopta-editor/uploads.ts"
-        },
-        {
-          "path": "registry/virtari/yoopta-editor/YooptaEditor.css",
-          "type": "registry:file",
-          "target": "~/src/virtari/components/yoopta-editor/YooptaEditor.css"
-        },
-        {
-          "path": "registry/virtari/yoopta-editor/YooptaEditor.tokens.css",
-          "type": "registry:file",
-          "target": "~/src/virtari/components/yoopta-editor/YooptaEditor.tokens.css"
-        },
-        {
-          "path": "registry/virtari/yoopta-editor/YooptaEditor.tsx",
-          "type": "registry:file",
-          "target": "~/src/virtari/components/yoopta-editor/YooptaEditor.tsx"
-        }
-      ],
-      "docs": "Import from \"./src/virtari/components/yoopta-editor\". Source and styles are installed into your project and can be edited."
     },
     {
       "name": "shader-aurora",
@@ -8529,6 +8462,47 @@ Read [source-registry.md](../../virtari-design-system/references/source-registry
       "docs": "The Virtari CLI adds \"../surfaces/bordered/index.css\" to src/virtari/styles/index.css. With another CLI, add that import after the tokens. Then set data-surface-style=\"bordered\" on the document root."
     },
     {
+      "name": "surface-crystal-glass",
+      "type": "registry:style",
+      "title": "Surface Crystal Glass",
+      "description": "Crystal glass for Virtari: liquid glass that is light enough for a long page on a phone. What moves under the finger is live, the rest is drawn once. Install only the modes an application uses.",
+      "author": "Virtari",
+      "registryDependencies": [
+        "itstheilya/virtari-ui/surface-liquid-glass#cli-v0.2.0",
+        "itstheilya/virtari-ui/virtari-base#cli-v0.2.0",
+        "itstheilya/virtari-ui/virtari-license#cli-v0.2.0",
+        "itstheilya/virtari-ui/virtari-tokens#cli-v0.2.0"
+      ],
+      "files": [
+        {
+          "path": "registry/virtari/surface-crystal-glass/effect.ts",
+          "type": "registry:file",
+          "target": "~/src/virtari/surfaces/crystal-glass/effect.ts"
+        },
+        {
+          "path": "registry/virtari/surface-crystal-glass/index.css",
+          "type": "registry:file",
+          "target": "~/src/virtari/surfaces/crystal-glass/index.css"
+        },
+        {
+          "path": "registry/virtari/surface-crystal-glass/plan.ts",
+          "type": "registry:file",
+          "target": "~/src/virtari/surfaces/crystal-glass/plan.ts"
+        },
+        {
+          "path": "registry/virtari/surface-crystal-glass/react.ts",
+          "type": "registry:file",
+          "target": "~/src/virtari/surfaces/crystal-glass/react.ts"
+        },
+        {
+          "path": "registry/virtari/surface-crystal-glass/still.ts",
+          "type": "registry:file",
+          "target": "~/src/virtari/surfaces/crystal-glass/still.ts"
+        }
+      ],
+      "docs": "The Virtari CLI adds \"../surfaces/crystal-glass/index.css\" to src/virtari/styles/index.css. With another CLI, add that import after the tokens. Keep it after the import of liquid glass, which it builds on. Then set data-surface-style=\"liquid-glass\" on the document root and call useCrystalGlass() from \"../surfaces/crystal-glass/effect\" once."
+    },
+    {
       "name": "surface-elevated",
       "type": "registry:style",
       "title": "Surface Elevated",
@@ -8630,11 +8604,6 @@ Read [source-registry.md](../../virtari-design-system/references/source-registry
           "path": "registry/virtari/surface-liquid-glass/react.ts",
           "type": "registry:file",
           "target": "~/src/virtari/surfaces/liquid-glass/react.ts"
-        },
-        {
-          "path": "registry/virtari/surface-liquid-glass/still.ts",
-          "type": "registry:file",
-          "target": "~/src/virtari/surfaces/liquid-glass/still.ts"
         }
       ],
       "docs": "The Virtari CLI adds \"../surfaces/liquid-glass/index.css\" to src/virtari/styles/index.css. With another CLI, add that import after the tokens. Then set data-surface-style=\"liquid-glass\" on the document root."
@@ -9329,8 +9298,7 @@ Read [source-registry.md](../../virtari-design-system/references/source-registry
         "itstheilya/virtari-ui/virtari-license#cli-v0.2.0",
         "itstheilya/virtari-ui/virtari-utilities#cli-v0.2.0",
         "itstheilya/virtari-ui/visually-hidden#cli-v0.2.0",
-        "itstheilya/virtari-ui/wave#cli-v0.2.0",
-        "itstheilya/virtari-ui/yoopta-editor#cli-v0.2.0"
+        "itstheilya/virtari-ui/wave#cli-v0.2.0"
       ]
     }
   ]
@@ -9435,8 +9403,9 @@ Usage:
   virtari skills sync [skill...] [--area <area>] [--skills-dir .agents/skills] [--overwrite] [--dry-run]
 
 Surface modes are tonal (the default, always installed), bordered, elevated,
-glass and liquid-glass. Each is installed on its own: name one with --surface,
-or add it later with virtari add surface-<mode>.
+glass, liquid-glass and crystal-glass. Each is installed on its own: name one
+with --surface, or add it later with virtari add surface-<mode>. In React,
+crystal-glass brings liquid-glass with it, because it draws with the same glass.
 
 Skills follow what the project uses. Init and skills add install the start,
 task and foundation skills of the project's areas (React and the design file,
@@ -9983,7 +9952,7 @@ async function mergeDependencies(cwd, dependencies, dryRun) {
   return added;
 }
 
-const SURFACE_MODES = ["tonal", "bordered", "elevated", "glass", "liquid-glass"];
+const SURFACE_MODES = ["tonal", "bordered", "elevated", "glass", "liquid-glass", "crystal-glass"];
 
 function surfaceItems(value) {
   const modes = (value ?? "tonal").split(",").map((mode) => mode.trim()).filter(Boolean);
@@ -10106,7 +10075,10 @@ function printSurfaceHelp(items, registry, config) {
     if (!name.startsWith("surface-")) continue;
     const mode = name.slice(8);
     const exported = mode.replace(/-([a-z])/g, (_, letter) => letter.toUpperCase());
-    if (native) console.log(`Turn on ${mode} with <VirtariProvider surfaceStyle={${exported}}>, after import { ${exported} } from "${(config?.target ?? SOURCE_PREFIX).replace(/\/$/, "")}/surfaces/${mode}".`);
+    const source = `${(config?.target ?? SOURCE_PREFIX).replace(/\/$/, "")}/surfaces/${mode}`;
+    if (native) console.log(`Turn on ${mode} with <VirtariProvider surfaceStyle={${exported}}>, after import { ${exported} } from "${source}".`);
+    // Crystal glass is a way to draw liquid glass, so it is turned on by its hook and not by a value of its own.
+    else if (mode === "crystal-glass") console.log(`Turn on ${mode} with data-surface-style="liquid-glass" on the <html> element and useCrystalGlass() from "${source}/effect", once, near the root of the app.`);
     else console.log(`Turn on ${mode} with data-surface-style="${mode}" on the <html> element.`);
   }
 }

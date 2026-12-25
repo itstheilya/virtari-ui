@@ -10,12 +10,12 @@ import * as PopperPrimitive from '../popper';
 import { createPopperScope } from '../popper';
 import { Portal as PortalPrimitive } from '../portal';
 import { Presence } from '../presence';
+import { ScrollLock } from '../scroll-lock';
 import { Primitive } from '../primitive';
 import { controlName } from '../control-name';
 import { createSlot } from '../slot';
 import { useControllableState } from '../use-controllable-state';
 import { hideOthers } from 'aria-hidden';
-import { RemoveScroll } from 'react-remove-scroll';
 
 import type { Scope } from '../context';
 
@@ -261,7 +261,7 @@ const PopoverContentModal = React.forwardRef<PopoverContentTypeElement, PopoverC
     }, []);
 
     return (
-      <RemoveScroll as={Slot} allowPinchZoom>
+      <ScrollLock as={Slot} allowPinchZoom>
         <PopoverContentImpl
           {...props}
           ref={composedRefs}
@@ -271,7 +271,7 @@ const PopoverContentModal = React.forwardRef<PopoverContentTypeElement, PopoverC
           disableOutsidePointerEvents
           onCloseAutoFocus={composeEventHandlers(props.onCloseAutoFocus, (event) => {
             event.preventDefault();
-            if (!isRightClickOutsideRef.current) context.triggerRef.current?.focus();
+            if (!isRightClickOutsideRef.current) context.triggerRef.current?.focus({ preventScroll: true });
           })}
           onPointerDownOutside={composeEventHandlers(
             props.onPointerDownOutside,
@@ -292,7 +292,7 @@ const PopoverContentModal = React.forwardRef<PopoverContentTypeElement, PopoverC
             { checkForDefaultPrevented: false }
           )}
         />
-      </RemoveScroll>
+      </ScrollLock>
     );
   }
 );
@@ -316,7 +316,7 @@ const PopoverContentNonModal = React.forwardRef<PopoverContentTypeElement, Popov
           props.onCloseAutoFocus?.(event);
 
           if (!event.defaultPrevented) {
-            if (!hasInteractedOutsideRef.current) context.triggerRef.current?.focus();
+            if (!hasInteractedOutsideRef.current) context.triggerRef.current?.focus({ preventScroll: true });
             // Always prevent auto focus because we either focus manually or want user agent focus
             event.preventDefault();
           }
@@ -424,6 +424,7 @@ const PopoverContentImpl = React.forwardRef<PopoverContentImplElement, PopoverCo
             data-state={getState(context.open)}
             role="dialog"
             id={context.contentId}
+            avoidByAxis
             {...controlName(context.triggerRef.current, true)}
             {...popperScope}
             {...contentProps}

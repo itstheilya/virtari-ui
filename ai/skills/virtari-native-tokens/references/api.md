@@ -75,7 +75,7 @@ export type RadiusMode = "sharp" | "soft" | "round" | "pill";
 Source: `native/packages/native-tokens/src/createTheme.ts`
 
 ```tsx
-export type SurfaceStyle = "tonal" | "bordered" | "elevated" | "glass" | "liquid-glass";
+export type SurfaceStyle = "tonal" | "bordered" | "elevated" | "glass" | "liquid-glass" | "crystal-glass";
 ```
 
 Source: `native/packages/native-tokens/src/createTheme.ts`

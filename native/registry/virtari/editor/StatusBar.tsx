@@ -2,8 +2,8 @@ import { useMemo } from "react";
 import { View } from "react-native";
 import { BaseText, useTheme } from "../../lib/core";
 import type { EditorLabels } from "./labels";
-import { editorMetrics } from "./model";
-import type { EditorValue } from "./types";
+import { editorMetrics } from "../../lib/editor-document";
+import type { EditorValue } from "../../lib/editor-document";
 
 /** Words and characters under the document, and how much of `maxLength` is used. */
 export function StatusBar({ value, maxLength, labels }: { value: EditorValue; maxLength?: number; labels: EditorLabels["status"] }) {

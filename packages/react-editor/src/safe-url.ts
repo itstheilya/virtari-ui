@@ -29,3 +29,13 @@ export function sanitizeMediaSource(
 
   return new RegExp(`^data:${kind}/`, "i").test(source) ? source : "";
 }
+
+/** A file to download: a web address, or an upload kept in the document. */
+export function sanitizeFileSource(value: string | null | undefined) {
+  const source = (value ?? "").trim();
+  const protocol = readProtocol(source);
+
+  return !protocol || ["http:", "https:", "blob:", "data:"].includes(protocol)
+    ? source
+    : "";
+}

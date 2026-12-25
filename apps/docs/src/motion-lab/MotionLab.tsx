@@ -15,12 +15,9 @@ import { Settings } from "./scenes/Settings";
 
 const SURFACES = [["liquid-glass", "Liquid glass"], ["liquid-glass crystal", "Crystal glass"], ["glass", "Glass"], ["tonal", "Tonal"], ["bordered", "Bordered"]] as const;
 
-/** A phone starts on crystal glass, as `auto` would. Both kinds can be chosen, to compare them. */
 function chosenSurface() {
   const { surfaceStyle = "liquid-glass", vdsLiquidMode } = document.documentElement.dataset;
-  if (surfaceStyle !== "liquid-glass") return surfaceStyle;
-  const crystal = vdsLiquidMode ? vdsLiquidMode === "crystal" : matchMedia("(hover: none) and (pointer: coarse)").matches;
-  return crystal ? "liquid-glass crystal" : surfaceStyle;
+  return surfaceStyle === "liquid-glass" && vdsLiquidMode === "crystal" ? "liquid-glass crystal" : surfaceStyle;
 }
 
 export function MotionLab() {

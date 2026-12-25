@@ -1,4 +1,4 @@
-import { useEffect, type ReactNode } from "react";
+import type { ReactNode } from "react";
 import { useTranslation } from "react-i18next";
 import { Button } from "@virtari-packages/react-button";
 import { CodeBlock } from "@virtari-packages/react-code";
@@ -6,12 +6,6 @@ import {
   ErrorBoundary, ErrorPage, ErrorPageActions, ErrorPageArt, ErrorPageCode, ErrorPageDescription, ErrorPageDetails, ErrorPageMedia, ErrorPageTitle,
   type ErrorBoundaryFallbackProps,
 } from "@virtari-packages/react-error-page";
-
-/** Reports the page once it has committed, i.e. after its chunk has loaded. */
-export function PageReady({ page, onReady }: { page: string; onReady: (page: string) => void }) {
-  useEffect(() => onReady(page), [page, onReady]);
-  return null;
-}
 
 /** The way home, in the language of the address. */
 function useHome() {

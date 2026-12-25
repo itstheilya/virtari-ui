@@ -154,19 +154,19 @@ All documentation sections importing this package (some demonstrate another pack
 - `form/3` — Mixed controls; source `apps/docs/src/pages/FormPage.tsx` lines 244–249.
 - `form/4` — Usage; source `apps/docs/src/pages/FormPage.tsx` lines 251–294.
 - `gray-shade-maker/page` — gray-shade-maker page; source `apps/docs/src/pages/GrayShadeMakerPage.tsx` lines 1–155.
-- `header/1` — Structure; source `apps/docs/src/pages/HeaderPage.tsx` lines 148–174.
-- `header/2` — Basic — single row; source `apps/docs/src/pages/HeaderPage.tsx` lines 176–205.
-- `header/3` — All three rows — sticky: always; source `apps/docs/src/pages/HeaderPage.tsx` lines 207–270.
-- `header/4` — Smart sticky — hides on scroll down, returns on scroll up; source `apps/docs/src/pages/HeaderPage.tsx` lines 272–298.
-- `header/5` — Collapse sticky — smoothly shrinks to zero; source `apps/docs/src/pages/HeaderPage.tsx` lines 300–339.
-- `header/6` — Mixed modes — collapse + always + smart; source `apps/docs/src/pages/HeaderPage.tsx` lines 341–405.
-- `header/7` — Transparent mode; source `apps/docs/src/pages/HeaderPage.tsx` lines 407–454.
-- `header/8` — Center mode; source `apps/docs/src/pages/HeaderPage.tsx` lines 456–482.
-- `header/9` — stickyOffset — banner above the header; source `apps/docs/src/pages/HeaderPage.tsx` lines 484–489.
-- `header/10` — API; source `apps/docs/src/pages/HeaderPage.tsx` lines 491–537.
-- `header/11` — Accessibility; source `apps/docs/src/pages/HeaderPage.tsx` lines 539–570.
+- `header/1` — Structure; source `apps/docs/src/pages/HeaderPage.tsx` lines 149–175.
+- `header/2` — Basic — single row; source `apps/docs/src/pages/HeaderPage.tsx` lines 177–206.
+- `header/3` — All three rows — sticky: always; source `apps/docs/src/pages/HeaderPage.tsx` lines 208–271.
+- `header/4` — Smart sticky — hides on scroll down, returns on scroll up; source `apps/docs/src/pages/HeaderPage.tsx` lines 273–299.
+- `header/5` — Collapse sticky — smoothly shrinks to zero; source `apps/docs/src/pages/HeaderPage.tsx` lines 301–340.
+- `header/6` — Mixed modes — collapse + always + smart; source `apps/docs/src/pages/HeaderPage.tsx` lines 342–406.
+- `header/7` — Transparent mode; source `apps/docs/src/pages/HeaderPage.tsx` lines 408–455.
+- `header/8` — Center mode; source `apps/docs/src/pages/HeaderPage.tsx` lines 457–483.
+- `header/9` — stickyOffset — banner above the header; source `apps/docs/src/pages/HeaderPage.tsx` lines 485–490.
+- `header/10` — API; source `apps/docs/src/pages/HeaderPage.tsx` lines 492–538.
+- `header/11` — Accessibility; source `apps/docs/src/pages/HeaderPage.tsx` lines 540–571.
 - `introduction/1` — {label("Principles in practice", "اصول در عمل")}; source `apps/docs/src/pages/IntroductionPage.tsx` lines 28–35.
-- `introduction/2` — {label("Five surface styles, one system", "پنج سبک سطح، یک سیستم")}; source `apps/docs/src/pages/IntroductionPage.tsx` lines 36–39.
+- `introduction/2` — {label("Six surface styles, one system", "شش سبک سطح، یک سیستم")}; source `apps/docs/src/pages/IntroductionPage.tsx` lines 36–39.
 - `introduction/3` — {label("Fields on colored surfaces", "ورودی‌ها روی سطوح رنگی")}; source `apps/docs/src/pages/IntroductionPage.tsx` lines 40–49.
 - `introduction/4` — {t("whatIs.title")}; source `apps/docs/src/pages/IntroductionPage.tsx` lines 50–63.
 - `introduction/5` — {t("cssFeatures.title")}; source `apps/docs/src/pages/IntroductionPage.tsx` lines 65–77.

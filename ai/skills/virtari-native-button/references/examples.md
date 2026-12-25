@@ -93,15 +93,12 @@ All documentation sections importing this package (some demonstrate another pack
 - `native-dropdown-menu/1` — Menu of actions; source `native/apps/example/src/pages/DropdownMenuPage.tsx` lines 29–43.
 - `native-dropdown-menu/2` — Choices; source `native/apps/example/src/pages/DropdownMenuPage.tsx` lines 44–61.
 - `native-dropdown-menu/3` — In a list; source `native/apps/example/src/pages/DropdownMenuPage.tsx` lines 62–86.
-- `native-editor/1` — Comment box; source `native/apps/example/src/pages/EditorPage.tsx` lines 126–139.
-- `native-editor/2` — Document; source `native/apps/example/src/pages/EditorPage.tsx` lines 141–163.
-- `native-editor/3` — Markdown and HTML; source `native/apps/example/src/pages/EditorPage.tsx` lines 165–171.
-- `native-editor/4` — Read only; source `native/apps/example/src/pages/EditorPage.tsx` lines 173–175.
-- `native-editor/5` — States; source `native/apps/example/src/pages/EditorPage.tsx` lines 177–180.
-- `native-editor-rich/1` — Document; source `native/apps/example/src/pages/EditorRichPage.tsx` lines 72–90.
-- `native-editor-rich/2` — Chat composer; source `native/apps/example/src/pages/EditorRichPage.tsx` lines 92–118.
-- `native-editor-rich/3` — Read only; source `native/apps/example/src/pages/EditorRichPage.tsx` lines 120–130.
-- `native-editor-rich/4` — States; source `native/apps/example/src/pages/EditorRichPage.tsx` lines 132–143.
+- `native-editor/1` — Comment box; source `native/apps/example/src/pages/EditorPage.tsx` lines 181–194.
+- `native-editor/2` — Document; source `native/apps/example/src/pages/EditorPage.tsx` lines 196–218.
+- `native-editor/3` — Everything from the web; source `native/apps/example/src/pages/EditorPage.tsx` lines 220–233.
+- `native-editor/4` — Markdown and HTML; source `native/apps/example/src/pages/EditorPage.tsx` lines 235–241.
+- `native-editor/5` — Read only; source `native/apps/example/src/pages/EditorPage.tsx` lines 243–245.
+- `native-editor/6` — States; source `native/apps/example/src/pages/EditorPage.tsx` lines 247–250.
 - `native-editor-toolbar/1` — Top placement; source `native/apps/example/src/pages/EditorToolbarPage.tsx` lines 157–182.
 - `native-editor-toolbar/2` — Link with its words; source `native/apps/example/src/pages/EditorToolbarPage.tsx` lines 184–191.
 - `native-editor-toolbar/3` — Panels by themselves; source `native/apps/example/src/pages/EditorToolbarPage.tsx` lines 193–198.
@@ -134,6 +131,10 @@ All documentation sections importing this package (some demonstrate another pack
 - `native-header/2` — Rows that react; source `native/apps/example/src/pages/HeaderPage.tsx` lines 75–78.
 - `native-header/3` — Over a picture; source `native/apps/example/src/pages/HeaderPage.tsx` lines 79–89.
 - `native-header/4` — Still, with rows and fills; source `native/apps/example/src/pages/HeaderPage.tsx` lines 90–98.
+- `native-icons/1` — Sizes; source `native/apps/example/src/pages/IconsPage.tsx` lines 15–17.
+- `native-icons/2` — Colors; source `native/apps/example/src/pages/IconsPage.tsx` lines 18–20.
+- `native-icons/3` — In a control; source `native/apps/example/src/pages/IconsPage.tsx` lines 21–26.
+- `native-icons/4` — Meaning and direction; source `native/apps/example/src/pages/IconsPage.tsx` lines 27–32.
 - `native-input/1` — Input; source `native/apps/example/src/pages/InputPage.tsx` lines 26–31.
 - `native-input/2` — Sizes; source `native/apps/example/src/pages/InputPage.tsx` lines 32–36.
 - `native-input/3` — States; source `native/apps/example/src/pages/InputPage.tsx` lines 37–43.
@@ -171,6 +172,8 @@ All documentation sections importing this package (some demonstrate another pack
 - `native-separator/1` — Horizontal; source `native/apps/example/src/pages/SeparatorPage.tsx` lines 12–16.
 - `native-separator/2` — Vertical; source `native/apps/example/src/pages/SeparatorPage.tsx` lines 17–21.
 - `native-separator/3` — With words; source `native/apps/example/src/pages/SeparatorPage.tsx` lines 22–27.
+- `native-sheet/1` — A choice from a list; source `native/apps/example/src/pages/SheetPage.tsx` lines 32–37.
+- `native-sheet/2` — With a footer; source `native/apps/example/src/pages/SheetPage.tsx` lines 38–51.
 - `native-skeleton/1` — Shapes; source `native/apps/example/src/pages/SkeletonPage.tsx` lines 17–22.
 - `native-skeleton/2` — Swap; source `native/apps/example/src/pages/SkeletonPage.tsx` lines 23–41.
 - `native-stepper/1` — Checkout; source `native/apps/example/src/pages/StepperPage.tsx` lines 18–30.

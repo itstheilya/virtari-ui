@@ -1,0 +1,177 @@
+{
+  "version": 1,
+  "blocks": [
+    {
+      "id": "o1",
+      "type": "h2",
+      "text": "Old document"
+    },
+    {
+      "id": "o2",
+      "type": "paragraph",
+      "text": "red hi @bo note bold link",
+      "align": "center",
+      "marks": [
+        {
+          "type": "color",
+          "color": "red",
+          "start": 0,
+          "end": 3
+        },
+        {
+          "type": "highlight",
+          "color": "yellow",
+          "start": 4,
+          "end": 6
+        },
+        {
+          "type": "mention",
+          "id": "7",
+          "trigger": "@",
+          "start": 7,
+          "end": 10
+        },
+        {
+          "type": "comment",
+          "id": "c1",
+          "start": 11,
+          "end": 15
+        },
+        {
+          "type": "bold",
+          "start": 16,
+          "end": 20
+        },
+        {
+          "type": "link",
+          "href": "https://example.org",
+          "start": 21,
+          "end": 25
+        }
+      ]
+    },
+    {
+      "id": "o3",
+      "type": "bullet",
+      "text": "a"
+    },
+    {
+      "id": "o4",
+      "type": "bullet",
+      "text": "b",
+      "indent": 1
+    },
+    {
+      "id": "o5",
+      "type": "number",
+      "text": "c"
+    },
+    {
+      "id": "o6",
+      "type": "check",
+      "text": "done",
+      "checked": true
+    },
+    {
+      "id": "o7",
+      "type": "check",
+      "text": "todo",
+      "checked": false
+    },
+    {
+      "id": "o8",
+      "type": "quote",
+      "text": "q"
+    },
+    {
+      "id": "o9",
+      "type": "callout",
+      "tone": "warning",
+      "text": "care"
+    },
+    {
+      "id": "o10",
+      "type": "toggle",
+      "text": "T",
+      "collapsed": true
+    },
+    {
+      "id": "o11",
+      "type": "paragraph",
+      "text": "in",
+      "indent": 1
+    },
+    {
+      "id": "o12",
+      "type": "code",
+      "language": "js",
+      "text": "let a\nb"
+    },
+    {
+      "id": "o13",
+      "type": "divider",
+      "text": ""
+    },
+    {
+      "id": "o14",
+      "type": "image",
+      "src": "https://example.org/c.png",
+      "text": "alt",
+      "caption": "cap",
+      "width": "small"
+    },
+    {
+      "id": "o15",
+      "type": "table",
+      "text": "",
+      "table": {
+        "header": true,
+        "rows": [
+          [
+            {
+              "id": "x1",
+              "text": "h"
+            },
+            {
+              "id": "x2",
+              "text": "k"
+            }
+          ],
+          [
+            {
+              "id": "x3",
+              "text": "v"
+            },
+            {
+              "id": "x4",
+              "text": "w"
+            }
+          ]
+        ]
+      }
+    },
+    {
+      "id": "o16",
+      "type": "embed",
+      "text": "",
+      "kind": "poll",
+      "data": {
+        "a": 1
+      }
+    },
+    {
+      "id": "o17",
+      "type": "paragraph",
+      "text": "x",
+      "indent": 2
+    },
+    {
+      "id": "o18",
+      "type": "future",
+      "text": "later",
+      "extra": {
+        "n": 1
+      }
+    }
+  ]
+}

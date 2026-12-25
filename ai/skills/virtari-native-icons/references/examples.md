@@ -1,6 +1,6 @@
 # Existing examples
 
-No dedicated page matches this package. Use the catalog-linked examples below and retrieve their full source via MCP or the repository.
+- [IconsPage.tsx](examples/IconsPage.tsx.md)
 
 All documentation sections importing this package (some demonstrate another package):
 
@@ -58,10 +58,6 @@ All documentation sections importing this package (some demonstrate another pack
 - `native-dropdown-menu/1` — Menu of actions; source `native/apps/example/src/pages/DropdownMenuPage.tsx` lines 29–43.
 - `native-dropdown-menu/2` — Choices; source `native/apps/example/src/pages/DropdownMenuPage.tsx` lines 44–61.
 - `native-dropdown-menu/3` — In a list; source `native/apps/example/src/pages/DropdownMenuPage.tsx` lines 62–86.
-- `native-editor-rich/1` — Document; source `native/apps/example/src/pages/EditorRichPage.tsx` lines 72–90.
-- `native-editor-rich/2` — Chat composer; source `native/apps/example/src/pages/EditorRichPage.tsx` lines 92–118.
-- `native-editor-rich/3` — Read only; source `native/apps/example/src/pages/EditorRichPage.tsx` lines 120–130.
-- `native-editor-rich/4` — States; source `native/apps/example/src/pages/EditorRichPage.tsx` lines 132–143.
 - `native-editor-toolbar/1` — Top placement; source `native/apps/example/src/pages/EditorToolbarPage.tsx` lines 157–182.
 - `native-editor-toolbar/2` — Link with its words; source `native/apps/example/src/pages/EditorToolbarPage.tsx` lines 184–191.
 - `native-editor-toolbar/3` — Panels by themselves; source `native/apps/example/src/pages/EditorToolbarPage.tsx` lines 193–198.
@@ -78,6 +74,10 @@ All documentation sections importing this package (some demonstrate another pack
 - `native-header/2` — Rows that react; source `native/apps/example/src/pages/HeaderPage.tsx` lines 75–78.
 - `native-header/3` — Over a picture; source `native/apps/example/src/pages/HeaderPage.tsx` lines 79–89.
 - `native-header/4` — Still, with rows and fills; source `native/apps/example/src/pages/HeaderPage.tsx` lines 90–98.
+- `native-icons/1` — Sizes; source `native/apps/example/src/pages/IconsPage.tsx` lines 15–17.
+- `native-icons/2` — Colors; source `native/apps/example/src/pages/IconsPage.tsx` lines 18–20.
+- `native-icons/3` — In a control; source `native/apps/example/src/pages/IconsPage.tsx` lines 21–26.
+- `native-icons/4` — Meaning and direction; source `native/apps/example/src/pages/IconsPage.tsx` lines 27–32.
 - `native-input/1` — Input; source `native/apps/example/src/pages/InputPage.tsx` lines 26–31.
 - `native-input/2` — Sizes; source `native/apps/example/src/pages/InputPage.tsx` lines 32–36.
 - `native-input/3` — States; source `native/apps/example/src/pages/InputPage.tsx` lines 37–43.

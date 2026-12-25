@@ -42,7 +42,7 @@ import {
 import {
   TabIndentationPlugin,
 } from "@lexical/react/LexicalTabIndentationPlugin";
-import { useEffect, useMemo, useRef, useState } from "react";
+import { lazy, Suspense, useEffect, useMemo, useRef, useState } from "react";
 import { LinkNode } from "@lexical/link";
 import { EDITOR_THEME } from "./theme";
 import {
@@ -65,9 +65,27 @@ import {
   resolveEditorFeatures,
   resolveMarkdownTransformers,
 } from "./defaults";
-import { EditorShortcutsPlugin } from "./EditorShortcutsPlugin";
+import { EditorBlocksPlugin } from "./EditorBlocksPlugin";
+import { buildEditorHtmlConfig } from "./nodes/html";
+import { setEditorMarkdownScope } from "./nodes/markdown";
+import type { Transformer } from "@lexical/markdown";
 import { isSafeLinkUrl } from "./safe-url";
 import type { EditorComposerProps } from "./types";
+
+/*
+ * Keyboard shortcuts and the copy that keeps comments are not needed to open
+ * or show a document, so they load after it is on screen.
+ */
+const EditorShortcutsPlugin = lazy(() =>
+  import("./EditorShortcutsPlugin").then((module) => ({
+    default: module.EditorShortcutsPlugin,
+  })),
+);
+const EditorCommentCopyPlugin = lazy(() =>
+  import("./EditorCommentCopyPlugin").then((module) => ({
+    default: module.EditorCommentCopyPlugin,
+  })),
+);
 
 const DEFAULT_CHANGE_SERIALIZATION = {
   html: false,
@@ -87,6 +105,21 @@ function EditorSafeLinksPlugin() {
       }),
     [editor],
   );
+
+  return null;
+}
+
+/** Lets a toggle read and write the blocks inside it with this editor's own transformers. */
+function EditorMarkdownScopePlugin({
+  transformers,
+}: {
+  transformers: Transformer[];
+}) {
+  const [editor] = useLexicalComposerContext();
+
+  useEffect(() => {
+    setEditorMarkdownScope(editor, transformers);
+  }, [editor, transformers]);
 
   return null;
 }
@@ -140,6 +173,10 @@ export function EditorComposer({
       namespace,
       editable: !readOnly,
       nodes: buildEditorNodes(resolvedFeatures),
+      html: buildEditorHtmlConfig({
+        codeBlocks: resolvedFeatures.codeBlocks,
+        lists: resolvedFeatures.lists || resolvedFeatures.checklists,
+      }),
       onError,
       theme: EDITOR_THEME,
       editorState: createInitialEditorState(
@@ -209,6 +246,8 @@ export function EditorComposer({
         <EditorMetricsContext.Provider value={metrics}>
         {editorRef ? <EditorRefPlugin editorRef={editorRef} /> : null}
         <EditorEditablePlugin editable={!readOnly} />
+        <EditorMarkdownScopePlugin transformers={markdownTransformers} />
+        <EditorBlocksPlugin />
 
         {resolvedFeatures.history ? <HistoryPlugin /> : null}
         {resolvedFeatures.links ? <LinkPlugin /> : null}
@@ -247,7 +286,10 @@ export function EditorComposer({
           />
         ) : null}
         {resolvedFeatures.codeBlocks ? <EditorCodeHighlightPlugin /> : null}
-        {resolvedFeatures.shortcuts ? <EditorShortcutsPlugin /> : null}
+        <Suspense fallback={null}>
+          <EditorCommentCopyPlugin />
+          {resolvedFeatures.shortcuts ? <EditorShortcutsPlugin /> : null}
+        </Suspense>
         {!readOnly ? <EditorTrailingParagraphPlugin /> : null}
         <OnChangePlugin
           ignoreSelectionChange={true}

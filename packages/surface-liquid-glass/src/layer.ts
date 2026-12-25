@@ -1438,7 +1438,11 @@ export function createGlassLayer(host: HTMLElement, options: GlassLayerOptions =
       dirty()
     },
     pulse: pulseOnce,
-    refresh: dirty,
+    // The page behind may be another one: a picture that still fits by its place is not good enough.
+    refresh: () => {
+      page.stale = true
+      dirty()
+    },
     destroy,
   }
 }

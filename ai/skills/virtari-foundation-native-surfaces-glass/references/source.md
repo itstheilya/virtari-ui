@@ -128,9 +128,10 @@ export const solidMaterial = (fill: string, border: string | null, cast: string 
 export function tonalSurfaces(scheme: ColorScheme, n: Neutral): SurfaceTable {
   const pick = pickFor(scheme);
   return {
-    canvas: n[1],
-    surface: solidMaterial(n[2], null, null),
-    navigation: solidMaterial(pick(n[3], n[2]), null, null),
+    // Canvas and surfaces sit two gray steps apart (1.1:1 or more): light 3 under 1, dark 1 under 3.
+    canvas: pick(n[3], n[1]),
+    surface: solidMaterial(pick(n[1], n[3]), null, null),
+    navigation: solidMaterial(pick(n[1], n[3]), null, null),
     overlay: solidMaterial(pick(n[1], n[4]), null, surfaceShadows(scheme).lg),
     field: { fill: n.a3, cue: "line", line: n.a9, lineHover: n.a10, shadow: null },
   };
@@ -583,7 +584,7 @@ export const BlurMaterial: GlassLayer = function BlurMaterial({ kind, dark, tint
 import { pickFor, tonalSurfaces, type ColorScheme, type Material, type SurfaceMode } from "@virtari-packages/native-tokens";
 import { alpha, seeThrough } from "@virtari-packages/native-surface-glass";
 import { LiquidLens } from "./LiquidLens";
-import { CrystalMaterial, LiquidMaterial, hasSystemGlass } from "./LiquidMaterial";
+import { LiquidMaterial, hasSystemGlass } from "./LiquidMaterial";
 
 /*
  * The share of the surface color that keeps text, and the 88% ink muted text takes, at 4.5:1 over black, white and any strong color
@@ -594,7 +595,7 @@ import { CrystalMaterial, LiquidMaterial, hasSystemGlass } from "./LiquidMateria
 export const LIQUID_FLOOR = { light: 0.56, dark: 0.72 } as const;
 
 /** A soft low shadow under a card, a longer one under a bar, a wide one under what opens over the page. */
-function liquidShadows(scheme: ColorScheme) {
+export function liquidShadows(scheme: ColorScheme) {
   const dark = scheme !== "light";
   const ink = (a: number) => (dark ? `rgba(0, 0, 0, ${Math.min(1, a * 3).toFixed(2)})` : `rgba(18, 22, 37, ${a})`);
   return {
@@ -604,15 +605,16 @@ function liquidShadows(scheme: ColorScheme) {
   };
 }
 
-const liquidMode = (crystal: boolean): SurfaceMode => ({
+/** Everything is live glass with a lit rim: cards, bars, overlays, and the controls and fields on the page. Every glass in view is drawn again while the page scrolls. It stays this on every device. */
+export const liquidGlass: SurfaceMode = {
   name: "liquid-glass",
-  material: crystal ? CrystalMaterial : LiquidMaterial,
+  material: LiquidMaterial,
   glassControls: true,
   lens: LiquidLens,
   // Liquid glass is round, as on the web: capsule controls, 24 point boxes of text, 28 point cards.
   radius: {
     button: 9999, buttonGroup: 9999, toggle: 9999, copyButton: 9999, input: 9999, dateField: 9999, segmented: 9999, tabsTrigger: 9999, bottomNav: 9999, navItem: 9999, action: 9999, controlAction: 9999, paginationButton: 9999, toastAction: 9999,
-    control: 24, textarea: 24, surface: 24, alert: 24, command: 24, selectContent: 24, dateContent: 24, card: 28, checkboxCard: 28, radioCard: 28, dialog: 28, alertDialog: 28, colorPicker: 28, drawer: 28, toast: 28,
+    control: 24, textarea: 24, surface: 24, dataTable: 24, alert: 24, command: 24, selectContent: 24, dateContent: 24, card: 28, checkboxCard: 28, radioCard: 28, dialog: 28, alertDialog: 28, colorPicker: 28, drawer: 28, toast: 28,
   },
   table(scheme, n, plain) {
     const pick = pickFor(scheme), tonal = tonalSurfaces(scheme, n), cast = liquidShadows(scheme);
@@ -623,32 +625,23 @@ const liquidMode = (crystal: boolean): SurfaceMode => ({
       const made = seeThrough(scheme, n, plain, "liquid", floor, base, shadow ?? "");
       return plain ? made : { ...made, border: null, rim: null, shadow };
     };
-    // The system's glass casts the short shadow of a card or a bar itself, and a card of crystal glass is not made of it.
+    // The system's glass casts the short shadow of a card or a bar itself.
     // The wide one of an overlay is ours everywhere.
     const low = (shadow: string) => (hasSystemGlass ? null : shadow);
     return {
       canvas: pick(n[2], n[1]),
-      surface: sheet(tonal.surface, crystal ? cast.surface : low(cast.surface)),
+      surface: sheet(tonal.surface, low(cast.surface)),
       navigation: sheet(tonal.navigation, low(cast.navigation)),
       overlay: sheet(tonal.overlay, cast.overlay),
       field: plain ? tonal.field : { fill: alpha(pick(n[1], n[2]), 0.82), cue: "border", line: n.a9, lineHover: n.a10, shadow: null },
     };
   },
-});
+};
 
-/** Everything is live glass with a lit rim: cards, bars, overlays, and the controls and fields on the page. Every glass in view is drawn again while the page scrolls. */
-export const liquidGlass: SurfaceMode = liquidMode(false);
-
-/**
- * Liquid glass a phone can scroll, and the one to choose for an app. Moving selections, bars and overlays are live glass.
- * Controls, fields, tracks and cards hold still: they keep the page they last bent until it rests again (Android 13 and
- * later), or are a tint with a shine and a lit rim.
- */
-export const crystalGlass: SurfaceMode = liquidMode(true);
-
-export { CrystalMaterial, LIQUID_OPTICS, LiquidMaterial, crystalRim, hasSystemGlass, liquidRim } from "./LiquidMaterial";
+export { BEHIND, LIQUID_OPTICS, LiquidMaterial, hasSystemGlass, liquidRim, physicalCorners } from "./LiquidMaterial";
 export { LiquidLens } from "./LiquidLens";
-export { ANDROID_GLASS_FROST, ANDROID_GLASS_OVER_TEXT, androidGlass, type AndroidGlassKind } from "./AndroidGlass";
+export { glassTint } from "./color";
+export { ANDROID_GLASS_FROST, ANDROID_GLASS_OVER_TEXT, AndroidGlassView, androidGlass, androidLight, type AndroidGlassKind, type AndroidGlassProps } from "./AndroidGlass";
 
 ```
 
@@ -660,7 +653,7 @@ import { BlurView } from "expo-blur";
 import { GlassView, isGlassEffectAPIAvailable, isLiquidGlassAvailable } from "expo-glass-effect";
 import type { GlassLayer, GlassLayerProps, GlassPiece } from "@virtari-packages/native-tokens";
 import { BlurMaterial } from "@virtari-packages/native-surface-glass";
-import { AndroidGlassView, androidGlass, androidLight } from "./AndroidGlass";
+import { AndroidGlassView, androidGlass } from "./AndroidGlass";
 import { glassTint } from "./color";
 
 /** True where the system draws real Liquid Glass (iOS 26 and later). */
@@ -684,19 +677,12 @@ export const LIQUID_OPTICS = {
   tone: { light: "contrast(0.22) brightness(1.7)", dark: "contrast(0.35) brightness(0.3)" },
   /** Rim light (`--_vds-rim-light`). */
   rim: { light: 0.9, dark: 0.38 },
-  /** The shine that falls from the top edge of still glass that no lens or system draws. */
-  shine: { light: 0.4, dark: 0.08 },
 } as const;
 
 /** The lit rim: brightest at the top left, less at the lower right, and a faint glow inside. Three inset shadows, drawn once per size. */
 export function liquidRim(dark: boolean) {
   const light = LIQUID_OPTICS.rim[dark ? "dark" : "light"], white = (share: number) => `rgba(255, 255, 255, ${Number((light * share).toFixed(3))})`;
   return `inset 1px 1px 0.5px -0.5px ${white(1)}, inset -1px -1px 0.5px -0.5px ${white(0.6)}, inset 0px 0px 8px 0px ${white(0.2)}`;
-}
-
-/** The rim of still glass: the lit rim, and a shine that falls from the top edge. */
-export function crystalRim(dark: boolean) {
-  return `${liquidRim(dark)}, inset 0px 14px 14px -10px rgba(255, 255, 255, ${LIQUID_OPTICS.shine[dark ? "dark" : "light"]})`;
 }
 
 /** Takes no touches and is not read out. */
@@ -712,7 +698,7 @@ function cornersOf(style: StyleProp<ViewStyle>): ViewStyle {
 }
 
 /** Top left, top right, bottom right, bottom left, when the style rounds corners apart. */
-function physicalCorners(style: StyleProp<ViewStyle>, radius: number): [number, number, number, number] | undefined {
+export function physicalCorners(style: StyleProp<ViewStyle>, radius: number): [number, number, number, number] | undefined {
   const c = cornersOf(style) as Record<(typeof CORNERS)[number], number | undefined>;
   if (CORNERS.slice(1).every((key) => c[key] === undefined)) return undefined;
   const all = c.borderRadius ?? radius, rtl = I18nManager.isRTL;
@@ -725,7 +711,7 @@ function physicalCorners(style: StyleProp<ViewStyle>, radius: number): [number, 
   ];
 }
 
-/** A bar is glass like a control. Only crystal glass tells them apart. */
+/** A bar is glass like a control. */
 const made = (piece: GlassPiece = "card") => (piece === "bar" ? "control" : piece);
 
 /**
@@ -771,13 +757,59 @@ export const LiquidMaterial: GlassLayer = function LiquidMaterial(props: GlassLa
   );
 };
 
+const styles = StyleSheet.create({ open: { overflow: "visible" } });
+
+```
+
+## native/packages/native-surface-crystal-glass/src/index.ts
+
+```tsx
+import type { SurfaceMode } from "@virtari-packages/native-tokens";
+import { liquidGlass, liquidShadows } from "@virtari-packages/native-surface-liquid-glass";
+import { CrystalMaterial } from "./CrystalMaterial";
+
+/**
+ * Made to scroll on a phone. Moving selections, bars and overlays are live glass. Controls, fields, tracks and cards hold
+ * still: they keep the page they last bent until it rests again (Android 13 and later), or are a tint with a shine and a lit rim.
+ * Its shapes, inks, colors and lens are those of `liquidGlass`.
+ */
+export const crystalGlass: SurfaceMode = {
+  ...liquidGlass,
+  name: "crystal-glass",
+  material: CrystalMaterial,
+  table(scheme, n, plain) {
+    const table = liquidGlass.table(scheme, n, plain);
+    // No system draws a card of crystal glass, so its shadow is ours everywhere.
+    return plain ? table : { ...table, surface: { ...table.surface, shadow: liquidShadows(scheme).surface } };
+  },
+};
+
+export { CRYSTAL_SHINE, CrystalMaterial, crystalRim } from "./CrystalMaterial";
+
+```
+
+## native/packages/native-surface-crystal-glass/src/CrystalMaterial.tsx
+
+```tsx
+import { Platform, View } from "react-native";
+import type { GlassLayer, GlassLayerProps } from "@virtari-packages/native-tokens";
+import { AndroidGlassView, BEHIND, LiquidMaterial, androidGlass, androidLight, glassTint, liquidRim, physicalCorners } from "@virtari-packages/native-surface-liquid-glass";
+
+/** The shine that falls from the top edge of glass that no lens or system draws. */
+export const CRYSTAL_SHINE = { light: 0.4, dark: 0.08 } as const;
+
+/** The rim of still glass: the lit rim, and a shine that falls from the top edge. */
+export function crystalRim(dark: boolean) {
+  return `${liquidRim(dark)}, inset 0px 14px 14px -10px rgba(255, 255, 255, ${CRYSTAL_SHINE[dark ? "dark" : "light"]})`;
+}
+
 /**
  * The tint, a shine and the rim, and nothing live: no blur, no lens, no look at what lies behind. The tint of a surface
  * holds the contrast floor alone (`LIQUID_FLOOR`), so text on it is as readable as on live glass.
  */
-function LightGlass({ piece, dark, radius, tint, dye, style }: GlassLayerProps) {
+function LightGlass({ piece, dark, radius, tint, dye, style }: GlassLayerProps & { piece: "control" | "card" }) {
   const fill = glassTint(tint, null, dye);
-  if (Platform.OS === "android" && androidLight) return <AndroidGlassView finish="light" piece={made(piece)} dark={dark} radius={radius} corners={physicalCorners(style, radius)} tint={fill} style={style} />;
+  if (Platform.OS === "android" && androidLight) return <AndroidGlassView finish="light" piece={piece} dark={dark} radius={radius} corners={physicalCorners(style, radius)} tint={fill} style={style} />;
   return <View {...BEHIND} style={[style, { backgroundColor: fill, boxShadow: crystalRim(dark) }]} />;
 }
 
@@ -791,9 +823,7 @@ export const CrystalMaterial: GlassLayer = function CrystalMaterial(props: Glass
   const { piece = "card", dark, radius, tint, dye, interactive, style } = props;
   if (piece !== "control" && piece !== "card") return <LiquidMaterial {...props} />;
   if (Platform.OS === "android" && androidGlass === "lens") return <AndroidGlassView finish="held" piece={piece} dark={dark} radius={radius} corners={physicalCorners(style, radius)} tint={tint} dye={dye} interactive={interactive} style={style} />;
-  return <LightGlass {...props} />;
+  return <LightGlass {...props} piece={piece} />;
 };
-
-const styles = StyleSheet.create({ open: { overflow: "visible" } });
 
 ```

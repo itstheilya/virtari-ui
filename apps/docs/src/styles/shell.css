@@ -75,13 +75,25 @@ html, body { margin: 0; background: var(--vds-canvas-bg, var(--vds-color-bg)); }
 .docs-toc button[aria-current] { color: var(--vds-color-text); font-weight: var(--vds-font-weight-medium); }
 .docs-toc button[aria-current]::before { content: ""; position: absolute; inset-block: 0; inset-inline-start: 0; inline-size: 2px; background: var(--vds-color-primary-solid); }
 
-.docs-main { min-inline-size: 0; padding-block: var(--site-page-top) var(--site-page-end); max-inline-size: 880px; inline-size: 100%; justify-self: center; }
+.docs-main { grid-area: 1 / 2; min-inline-size: 0; padding-block: var(--site-page-top) var(--site-page-end); max-inline-size: 880px; inline-size: 100%; justify-self: center; }
 .docs-page-intro { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--site-gap-block); }
 .docs-page-title { display: grid; gap: var(--site-gap-tight); min-inline-size: 0; }
 .docs-eyebrow { margin: 0; font-size: var(--site-small); line-height: var(--site-leading-tight); color: var(--vds-color-text-muted); }
 .docs-page-title h1 { margin: 0; font-family: var(--site-display); font-weight: var(--site-weight-title); font-size: var(--site-title); line-height: var(--site-title-leading); letter-spacing: var(--site-tracking-title); }
 .docs-lead { margin: var(--vds-space-1) 0 0; max-inline-size: 60ch; font-size: var(--site-lead); line-height: var(--site-leading); color: var(--vds-color-text-muted); text-wrap: pretty; }
 .docs-page-actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--site-gap-tight); }
+
+/* Whose code the page shows. One choice for the whole site, so it stands above everything it changes. */
+.docs-platform.vds-segmented-control { justify-self: start; }
+.docs-platform-note { display: flex; flex-wrap: wrap; align-items: center; gap: var(--site-gap-tight); margin: 0; font-size: var(--site-small); line-height: var(--site-leading); color: var(--vds-color-text-muted); }
+.docs-platform-note a { color: var(--vds-color-text); text-decoration: underline; text-underline-offset: .2em; }
+.docs-native-code .vds-code-body { max-block-size: 32rem; }
+.docs-native-list { display: grid; gap: var(--vds-space-3); margin: 0; padding-inline-start: 1.25em; max-inline-size: 72ch; list-style: disc; }
+.docs-native-name { white-space: nowrap; }
+.docs-native-name code, .docs-native-default code { white-space: nowrap; overflow-wrap: normal; word-break: normal; }
+.docs-native-type { font-size: var(--vds-text-xs); }
+.docs-native-type code { display: inline-block; inline-size: max-content; max-inline-size: 16rem; font-family: var(--vds-font-mono); white-space: normal; overflow-wrap: anywhere; }
+.docs-native-note { min-inline-size: 14rem; }
 
 /* The stage: the component itself, large, on a quiet ground. */
 .docs-stage {
@@ -118,8 +130,6 @@ html, body { margin: 0; background: var(--vds-canvas-bg, var(--vds-color-bg)); }
 /* A heading for assistive technology only, where the visible design has none. */
 .site-hidden-heading { position: absolute; inline-size: 1px; block-size: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 .docs-content > * { min-inline-size: 0; }
-/* While the page's chunk loads, keeps the pager and footer below the fold instead of showing them and then pushing them down. */
-.docs-content[data-loading] { min-block-size: 100dvh; }
 .docs-section-title.vds-heading, .docs-section-title { margin: 0; font-family: var(--site-display); font-weight: var(--vds-font-weight-semibold); font-size: var(--site-heading); line-height: var(--site-heading-leading); letter-spacing: var(--site-tracking-heading); scroll-margin-block-start: 88px; }
 .docs-section-title:focus { outline: none; }
 .docs-section-description { margin: 0; max-inline-size: var(--site-measure); line-height: var(--site-leading); }
@@ -168,6 +178,7 @@ html, body { margin: 0; background: var(--vds-canvas-bg, var(--vds-color-bg)); }
 }
 @media (max-width: 860px) {
   .docs-workspace { grid-template-columns: minmax(0, 1fr); }
+  .docs-main { grid-area: 1 / 1; }
   .docs-rail { display: none; }
 }
 @media (max-width: 560px) { .docs-pager a { padding: var(--site-gap); } }

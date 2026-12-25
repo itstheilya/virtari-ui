@@ -104,7 +104,7 @@ export function PickMark({ selected, height }: { selected: boolean; height: numb
   const theme = useTheme();
   return (
     <View aria-hidden style={{ width: EDITOR.grip, height, alignItems: "flex-start", justifyContent: "center" }}>
-      <View style={{ width: EDITOR.checkbox, height: EDITOR.checkbox, borderRadius: EDITOR.checkbox / 2, alignItems: "center", justifyContent: "center", borderWidth: 1.5, borderColor: selected ? theme.color.primarySolid : theme.color.borderInput, backgroundColor: selected ? theme.color.primarySolid : "transparent" }}>
+      <View style={{ width: EDITOR.pick, height: EDITOR.pick, borderRadius: EDITOR.pick / 2, alignItems: "center", justifyContent: "center", borderWidth: 1.5, borderColor: selected ? theme.color.primarySolid : theme.color.borderInput, backgroundColor: selected ? theme.color.primarySolid : "transparent" }}>
         {selected ? <ContentStyleContext.Provider value={{ color: theme.color.onPrimary }}><Icon icon={IconCheck} size={14} stroke={3} /></ContentStyleContext.Provider> : null}
       </View>
     </View>

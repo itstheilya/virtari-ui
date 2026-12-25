@@ -25,7 +25,7 @@ The input/change simulations do not invoke a real saved-password manager. Test p
 - OTP supports value/defaultValue and form. Disabled values are excluded from submission.
 - PhoneInput submits canonical valid E.164, or an empty value when incomplete. Read-only locks both text and country selection.
 - DateField, DatePicker, DateRangePicker and TimeField use React Aria's native inputProps. Dates/times serialize as ISO strings; range names are startName/endName. Set validationBehavior="native" for browser submission validation.
-- Rich editors expose document values through their APIs; they are not native password fields. Consumers serialize their document state explicitly. Yoopta value updates replace external documents; normal echoed edits retain the mounted editor view.
+- Rich editors expose document values through their APIs; they are not native password fields. Consumers serialize their document state explicitly.
 
 Type-check the test page with `pnpm --filter @virtari-packages/docs exec tsc --noEmit --project tsconfig.tests.json`.
 

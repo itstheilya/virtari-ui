@@ -1,6 +1,29 @@
 /* Virtari's own site: landing page, gallery, header and footer. Every color is a token role. */
 .site-wrap { max-inline-size: 1344px; margin-inline: auto; padding-inline: var(--site-gutter); }
-.site-loading { min-block-size: 100dvh; display: grid; place-items: center; }
+/* A page on its way: its real title, and one wave of light over the shape of the rest. As high as the window, so the
+   footer does not show and then jump. A page that is there at once is never announced by a flash of gray. */
+.page-wait { box-sizing: border-box; min-block-size: 100dvh; }
+/* The page is built under its skeleton, in the same cell, and comes forward when all of it is there. */
+.page-stack { display: grid; grid-template-columns: minmax(0, 1fr); }
+.page-stack > * { grid-area: 1 / 1; box-sizing: border-box; inline-size: 100%; min-inline-size: 0; }
+/* Hidden by a mask of no size. Glass takes no notice of that kind and draws the page behind it as it will be, and unlike
+   a filter it leaves fixed parts where they are. */
+.page-wait ~ * { mask: linear-gradient(transparent, transparent) 0 0 / 1px 1px no-repeat; pointer-events: none; }
+.backdrop > .vds-shader { --shader-reveal: 0s; }
+/* In view, because a shader out of view is not drawn. */
+.keep-light { position: fixed; inset-block-end: 0; inset-inline-start: 0; inline-size: 1px; block-size: 1px; overflow: hidden; opacity: 0; pointer-events: none; }
+.wait-part { animation: page-in var(--vds-duration-normal) var(--vds-ease-out) 90ms backwards; }
+.docs-main .wait-part { margin-block-start: var(--site-gap-block); }
+.wait-stage { display: grid; margin-block-start: var(--site-gap-part); min-block-size: 400px; align-content: center; justify-items: center; border-radius: var(--vds-radius-dialog); background: var(--frame-bg); box-shadow: var(--frame-edge); }
+.wait-card { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: var(--site-gap-block) var(--site-gap); inline-size: min(100% - 2 * var(--site-gap-block), 24rem); }
+.wait-card > :nth-child(n + 3) { grid-column: 1 / -1; }
+.wait-lines { display: grid; gap: var(--site-gap); }
+.wait-sample { display: grid; justify-items: center; inline-size: 100%; }
+.wait-text { display: grid; gap: var(--site-gap-section); margin-block-start: var(--site-gap-section); }
+.wait-tile { display: grid; gap: 12px; }
+.wait-hero { display: grid; align-content: center; gap: var(--site-gap-section); min-block-size: calc(100dvh - 2 * var(--site-header)); }
+.wait-hero .wait-lines { gap: clamp(16px, 2.4vw, 32px); }
+.wait-actions { display: flex; gap: var(--site-gap); }
 
 /* Header */
 .site-header {
@@ -56,7 +79,7 @@
    sides and one rising at the end. It is a part like the sections: each reads its own palette, so the brand ring retints the air. It is laid along the page, not pinned. */
 .docs-app[data-page="home"] { position: relative; isolation: isolate; background: none; }
 /* After the first page, the next one comes in softly instead of being cut to. */
-.docs-app[data-moved] :is(.landing, .gallery, .docs-workspace) { animation: page-in var(--vds-duration-slow) var(--vds-ease-out); }
+.docs-app[data-moved]:not([data-surface-style="glass"], [data-surface-style="liquid-glass"]) :is(.landing, .gallery:not(.page-wait), .docs-page-actions, .docs-stage, .docs-content) { animation: page-in var(--vds-duration-slow) var(--vds-ease-out); }
 /* A long page is laid out as it is reached, so opening it does not hold up the header on its way. */
 .gallery > section { content-visibility: auto; contain-intrinsic-block-size: auto 1200px; }
 @keyframes page-in { from { opacity: 0; } }
@@ -112,7 +135,7 @@
 .landing :is(h1, h2):lang(fa) { letter-spacing: 0; line-height: 1.3; font-weight: 700; }
 .landing p { margin: 0; font-size: var(--site-body); line-height: 1.6; color: var(--vds-color-text-muted); text-wrap: pretty; }
 .site-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; }
-.site-command { display: inline-flex; align-items: center; gap: 8px; max-inline-size: 100%; min-block-size: 40px; padding-inline: 16px 4px; border-radius: var(--site-cap); background: var(--vds-color-surface-container); color: var(--vds-color-text); }
+.site-command { display: inline-flex; align-items: center; gap: 8px; max-inline-size: 100%; min-block-size: 40px; padding-inline: 16px 4px; border-radius: var(--site-cap); background: var(--vds-color-neutral-a3); color: var(--vds-color-text); }
 .site-command code { font-family: var(--vds-font-mono); font-size: 14px; overflow-x: auto; white-space: nowrap; scrollbar-width: none; }
 .sec { padding-block-end: var(--sec); }
 .sec-head { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 20px 32px; margin-block-end: clamp(28px, 3vw, 44px); }
@@ -120,6 +143,10 @@
 
 /* Tiles */
 .wall-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 280px), 1fr)); gap: var(--vds-space-8) var(--site-gap-block); grid-auto-flow: dense; }
+/* Components without a web version have no live tile. */
+.native-only { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 280px), 1fr)); gap: var(--site-gap-block); }
+.native-only a { display: grid; align-content: start; gap: var(--vds-space-1); padding: var(--vds-space-5); border-radius: var(--vds-radius-card); background: var(--frame-bg); box-shadow: var(--frame-edge); color: var(--vds-color-text); text-decoration: none; }
+.native-only span { font-size: var(--site-small); line-height: var(--site-leading); color: var(--vds-color-text-muted); }
 /* The name is the link; its hit area covers the whole tile. */
 .tile { position: relative; display: grid; gap: 12px; min-inline-size: 0; }
 /* A tile is a ground, so a surface on it steps back towards the canvas. */
@@ -128,6 +155,8 @@
 /* One frame and one light for every specimen: the gallery tile, the wall and the stage of a component page.
    The ground is a step under the page and lit from above, so a surface standing on it reads as raised. */
 .docs-app { --frame-bg: linear-gradient(var(--vds-color-surface-container-low), var(--vds-color-bg-muted)); --frame-edge: inset 0 0 0 1px var(--vds-color-neutral-a3), inset 0 1px 0 var(--vds-color-white-a9); }
+/* In dark a card is lighter than what it stands on, so the frame stays at the page's own color. */
+.docs-app[data-theme="dark"] { --frame-bg: var(--vds-color-bg); }
 .docs-app[data-theme="dark"] { --frame-edge: inset 0 0 0 1px var(--vds-color-neutral-a3), inset 0 1px 0 var(--vds-color-white-a3); }
 [data-theme="dark"] .tile-shot { --vds-surface-bg: var(--vds-color-surface-container-high); }
 :is([data-surface-style="bordered"], [data-surface-style="glass"], [data-surface-style="liquid-glass"]) .tile-shot { --vds-surface-bg: initial; }
@@ -178,6 +207,8 @@
 .sp-command.vds-card { padding: 0; }
 .sp-bar { display: flex; align-items: center; gap: 4px; inline-size: 100%; max-inline-size: 520px; padding: 10px 12px 10px 20px; border-radius: var(--vds-radius-button); background: var(--vds-navigation-bg); border: 1px solid var(--vds-navigation-border, transparent); box-shadow: var(--vds-navigation-shadow, none); backdrop-filter: var(--vds-navigation-backdrop); }
 .sp-bar strong { margin-inline-end: 12px; }
+/* Three short steps fit a phone without the room a step usually keeps for its text. */
+.sp-wide .vds-stepper { --stepper-horizontal-item-min: 0px; grid-auto-columns: minmax(0, 1fr); }
 .sp-phone { inline-size: 380px; max-inline-size: 100%; }
 .sp-side { display: grid; gap: 10px; inline-size: 220px; padding: 14px 8px 8px; border-radius: var(--vds-radius-card); background: var(--vds-navigation-bg); border: 1px solid var(--vds-navigation-border, transparent); box-shadow: var(--vds-navigation-shadow, none); backdrop-filter: var(--vds-navigation-backdrop); text-align: start; }
 .sp-side > :first-child { padding-inline: 12px; }
