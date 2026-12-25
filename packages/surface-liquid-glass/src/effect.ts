@@ -62,6 +62,13 @@ const LENS_SELECTOR = LENSES.map(([selector]) => selector).join(',')
  * (`frames`, ms), up to `most`: the glass follows less often, and the page stays free to answer.
  */
 const PICTURE = { least: 120, most: 1000, share: 4, frames: 34 }
+/**
+ * The page behind the glass was given other content (a new route, a list, a skeleton that leaves).
+ * Glass over it looks again `after` ms later and, for what comes in with a fade or shifts the
+ * page as it loads, once more when nothing has changed for `settled` ms. Not within `scroll` ms of a
+ * scroll: a long list that builds its rows as it goes by is not a new page.
+ */
+const SWAP = { after: 60, settled: 700, scroll: 160 }
 /** A part's look is read when its glass is made: a change of these makes it anew. */
 const LOOK = ['data-variant', 'data-effect', 'data-animation', 'data-surface', 'data-vds-liquid']
 
@@ -208,11 +215,65 @@ export function enableLiquidGlass(root?: Document | HTMLElement | null, { plan: 
   }
   const isOurs = (node: Node) => node instanceof HTMLElement && (node.hasAttribute('data-vds-glass-canvas') || node.hasAttribute('data-vds-glass-lens') || node.hasAttribute('data-vds-glass-pill'))
   const watcher = new MutationObserver((records) => {
+    let any = false
     for (const record of records) {
-      if (record.type === 'childList' && ![...record.addedNodes, ...record.removedNodes].some((n) => n instanceof Element && (!isOurs(n) || record.removedNodes.length))) continue
-      return soon()
+      if (record.type === 'childList') {
+        const nodes = [...record.addedNodes, ...record.removedNodes].filter((n) => n instanceof Element)
+        if (!nodes.some((n) => !isOurs(n) || record.removedNodes.length)) continue
+        if (nodes.some((n) => !isOurs(n))) swap(record)
+      }
+      any = true
     }
+    if (any) soon()
   })
+  /** Where the page has been given other content since the glass last looked. */
+  const swaps = new Set<Element>()
+  let swapping = 0
+  let settling = 0
+  let scrolledAt = -SWAP.scroll
+  const swap = ({ target, addedNodes, removedNodes }: Pick<MutationRecord, 'target' | 'addedNodes' | 'removedNodes'>) => {
+    // What is put in the body itself, or taken from it, is an overlay: it lies above the page, not behind its glass.
+    if (!layers.size || target === document.body || !(target instanceof Element)) return
+    // What was taken away has no place any more: it was somewhere in its parent.
+    if (removedNodes.length) swaps.add(target)
+    else for (const node of addedNodes) if (node instanceof Element) swaps.add(node)
+    lookBehind()
+  }
+  const lookBehind = () => {
+    swapping ||= window.setTimeout(function look() {
+      const left = SWAP.scroll - (performance.now() - scrolledAt)
+      if (left > 0) {
+        swapping = window.setTimeout(look, left)
+        return
+      }
+      swapping = 0
+      lookAgain(swaps)
+    }, SWAP.after)
+    clearTimeout(settling)
+    settling = window.setTimeout(() => {
+      lookAgain(swaps)
+      swaps.clear()
+    }, SWAP.settled)
+  }
+  /** Glass in front of one of these takes a new picture of the page. What changed inside a part lies on its glass, not behind it. */
+  const lookAgain = (changed: Iterable<Element>) => {
+    const areas = [...changed].filter((el) => el.isConnected).map((el) => ({ el, box: el.getBoundingClientRect() }))
+    if (!areas.length) return
+    for (const [el, { layer }] of layers) {
+      const r = el.getBoundingClientRect()
+      if (areas.some(({ el: at, box }) => !el.contains(at) && r.left < box.right && r.right > box.left && r.top < box.bottom && r.bottom > box.top)) layer.refresh()
+    }
+  }
+  const scrolls = () => {
+    scrolledAt = performance.now()
+  }
+  // A page that has faded in is another picture than it was, and while it had a filter it was the box its glass was placed in.
+  const faded = ({ target, propertyName }: TransitionEvent) => {
+    if ((propertyName !== 'opacity' && propertyName !== 'filter') || !(target instanceof Element) || target.childElementCount === 0) return
+    if (![...layers.keys()].some((el) => el !== target && target.contains(el))) return
+    swaps.add(target)
+    lookBehind()
+  }
   const again = () => {
     plan?.turned?.()
     for (const { layer } of layers.values()) layer.refresh()
@@ -264,12 +325,16 @@ export function enableLiquidGlass(root?: Document | HTMLElement | null, { plan: 
   // Styles that arrive after the script bring the real colours with them.
   if (document.readyState !== 'complete') window.addEventListener('load', again, { once: true })
   document.addEventListener('vds-picture', pictured)
+  document.addEventListener('scroll', scrolls, { passive: true, capture: true })
+  document.addEventListener('transitionend', faded, true)
   const plan = makePlan?.({ scope, root: MODE, part: partOf, sync, soon, engine: () => engine })
   sync()
 
   return () => {
-    clearTimeout(look)
+    for (const timer of [look, swapping, settling]) clearTimeout(timer)
     document.removeEventListener('vds-picture', pictured)
+    document.removeEventListener('scroll', scrolls, true)
+    document.removeEventListener('transitionend', faded, true)
     stopped = true
     cancelAnimationFrame(frame)
     watcher.disconnect()
