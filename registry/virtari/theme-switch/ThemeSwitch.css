@@ -1,0 +1,174 @@
+@layer design-system.components {
+  .vds-theme-switch {
+    /* A picture of the sky, so its colors are the same in both themes. */
+    --_day: var(--vds-theme-switch-day, oklch(0.72 0.12 238));
+    --_night: var(--vds-theme-switch-night, oklch(0.27 0.055 274));
+    --_sun: var(--vds-theme-switch-sun, oklch(0.84 0.16 84));
+    --_moon: var(--vds-theme-switch-moon, oklch(0.89 0.012 262));
+    --_crater: oklch(from var(--_moon) calc(l - 0.12) c h);
+    --_cloud: oklch(0.985 0.005 238);
+    --_star: oklch(0.97 0.02 90);
+    --_glow: oklch(1 0 0);
+
+    --_size: var(--vds-size-md);
+    /* Position eases on a spring, light fades. */
+    --_move: var(--vds-spring-glide-duration) var(--vds-spring-glide);
+    --_pop: var(--vds-spring-gel-duration) var(--vds-spring-gel);
+    --_fade: var(--vds-duration-slow) var(--vds-ease-out);
+
+    box-sizing: border-box;
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    inline-size: var(--_size);
+    block-size: var(--_size);
+    padding: 0;
+    border: 0;
+    border-radius: var(--vds-radius-button);
+    background: transparent;
+    color: var(--vds-color-text);
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+    transition: scale var(--vds-spring-press-duration) var(--vds-spring-press), background-color var(--vds-transition-fast);
+
+    &[data-size="sm"] { --_size: var(--vds-size-sm); }
+    &[data-size="lg"] { --_size: var(--vds-size-lg); }
+
+    &:hover:not(:disabled, [data-track]) { background-color: var(--vds-color-surface-hover); }
+    &:active:not(:disabled) {
+      scale: 0.92;
+      transition-duration: var(--vds-spring-quick-duration);
+      transition-timing-function: var(--vds-spring-quick);
+    }
+    &[data-track]:active:not(:disabled) { scale: 0.96; }
+    &:focus-visible {
+      outline: var(--vds-focus-ring-width) solid var(--vds-color-ring);
+      outline-offset: var(--vds-focus-ring-offset);
+    }
+    &:disabled { opacity: var(--vds-opacity-disabled); cursor: not-allowed; }
+
+    /* The press area reaches the minimum target even when the control is smaller. */
+    &::before {
+      content: "";
+      position: absolute;
+      inset: min(0px, (100% - var(--vds-target-min, 1.5rem)) / 2);
+    }
+
+    & svg { display: block; overflow: visible; inline-size: 58%; block-size: 58%; }
+    & svg [class^="vds-ts-"] { transform-box: view-box; transform-origin: 12px 12px; }
+
+    /* ── Tracks ── */
+    &[data-track] {
+      block-size: calc(var(--_size) * 0.9);
+      border-radius: var(--vds-radius-full);
+      & > svg { inline-size: 100%; block-size: 100%; border-radius: inherit; }
+    }
+    &[data-look="sky"] { inline-size: calc(var(--_size) * 1.8); }
+    &[data-look="dial"] { inline-size: calc(var(--_size) * 1.5); }
+    &[data-look="pill"] { inline-size: calc(var(--_size) * 1.65); }
+    /* The dark side is where the line ends. */
+    &:is([data-look="sky"], [data-look="pill"]):dir(rtl) > * { transform: scaleX(-1); }
+  }
+
+  .vds-ts-night { opacity: 0; transition: opacity var(--_fade); }
+  .vds-ts-stars path { scale: 0; transition: scale var(--_pop); .vds-theme-switch .vds-ts-stars & { transform-box: view-box; transform-origin: 0 0; } }
+  .vds-ts-knob { transition: translate var(--_move); }
+  .vds-ts-clouds { transition: translate var(--_move); }
+  .vds-ts-moon { translate: 32px 0; transition: translate var(--_move); }
+  .vds-ts-wheel { transition: rotate var(--_move); .vds-theme-switch[data-look] svg & { transform-origin: 30px 40px; } }
+  .vds-ts-ground { opacity: 0.9; transition: opacity var(--_fade); }
+  .vds-theme-switch[data-state="checked"] {
+    & .vds-ts-night { opacity: 1; }
+    & .vds-ts-stars path { scale: 1; }
+    & .vds-ts-stars g:nth-child(even) path { transition-delay: var(--vds-duration-fast); }
+    & .vds-ts-knob { translate: 36px 0; }
+    & .vds-ts-clouds { translate: 0 30px; }
+    & .vds-ts-moon { translate: 0 0; }
+    & .vds-ts-wheel { rotate: 180deg; }
+    & .vds-ts-ground { opacity: 0.25; }
+  }
+
+  /* ── pill ── */
+  .vds-theme-switch[data-look="pill"] {
+    justify-content: flex-start;
+    padding: 3px;
+    background-color: var(--vds-color-surface-container-high);
+    box-shadow: inset 0 0 0 1px var(--vds-color-border-interactive);
+  }
+  .vds-ts-pill {
+    display: grid;
+    place-items: center;
+    block-size: 100%;
+    aspect-ratio: 1;
+    border-radius: var(--vds-radius-full);
+    background-color: var(--vds-color-text);
+    color: var(--vds-color-bg);
+    transition: translate var(--vds-spring-slide-duration) var(--vds-spring-slide);
+    .vds-theme-switch[data-state="checked"] > & { translate: calc(var(--_size) * 0.75) 0; }
+    .vds-theme-switch & > svg { inline-size: 72%; block-size: 72%; }
+  }
+  .vds-theme-switch[data-look="pill"]:dir(rtl) > .vds-ts-pill { translate: 0 0; }
+  .vds-theme-switch[data-look="pill"][data-state="checked"]:dir(rtl) > .vds-ts-pill { translate: calc(var(--_size) * -0.75) 0; }
+
+  /* ── morph ── */
+  .vds-ts-disc { scale: 0.5; transition: scale var(--_move); }
+  .vds-ts-bite { translate: 10px -10px; transition: translate var(--_move); }
+  .vds-ts-rays { transition: scale var(--_pop), rotate var(--_pop), opacity var(--_fade); }
+  .vds-theme-switch[data-state="checked"] {
+    & .vds-ts-disc { scale: 1; }
+    & .vds-ts-bite { translate: 0 0; }
+    & .vds-ts-rays { scale: 0.4; rotate: 60deg; opacity: 0; transition: scale var(--_move), rotate var(--_move), opacity var(--vds-transition-fast); }
+  }
+
+  /* ── eclipse ── */
+  .vds-ts-shadow { translate: 15px -9px; transition: translate var(--vds-spring-gel-duration) var(--vds-ease-in-out); }
+  .vds-ts-corona { opacity: 0.16; transition: opacity var(--_fade), scale var(--_pop); }
+  .vds-theme-switch[data-state="checked"] {
+    & .vds-ts-shadow { translate: 0 0; }
+    & .vds-ts-corona { opacity: 0; scale: 0.7; }
+  }
+
+  /* ── horizon ── */
+  .vds-ts-sun { transition: translate var(--_move); }
+  .vds-ts-rise { translate: 0 18px; transition: translate var(--_move); }
+  .vds-theme-switch[data-state="checked"] {
+    & .vds-ts-sun { translate: 0 18px; }
+    & .vds-ts-rise { translate: 0 0; }
+  }
+
+  /* ── bulb ── */
+  .vds-ts-light { transition: opacity var(--_fade); }
+  .vds-theme-switch[data-look="bulb"][data-state="checked"] {
+    & .vds-ts-light { opacity: 0; }
+    & .vds-ts-rays { rotate: 0deg; }
+  }
+
+  /* ── coin ── */
+  .vds-ts-coin {
+    display: grid;
+    place-items: center;
+    inline-size: 100%;
+    block-size: 100%;
+    transform-style: preserve-3d;
+    transition: rotate var(--_pop);
+    .vds-theme-switch[data-state="checked"] > & { rotate: y 180deg; }
+    & > svg { grid-area: 1 / 1; backface-visibility: hidden; }
+    & > .vds-ts-tails { rotate: y 180deg; }
+  }
+  .vds-theme-switch[data-look="coin"] { perspective: 8rem; }
+
+  @media (prefers-reduced-motion: reduce) {
+    .vds-theme-switch, .vds-theme-switch * { transition: none; }
+  }
+  :where([data-vds-no-micro]) .vds-theme-switch:is(*, :active) { transition: none; scale: 1; }
+  :where([data-vds-no-micro]) .vds-theme-switch * { transition: none; }
+
+  @media (forced-colors: active) {
+    .vds-theme-switch { forced-color-adjust: none; color: ButtonText; background-color: ButtonFace; border: 1px solid ButtonText; }
+    .vds-theme-switch[data-look="pill"] { box-shadow: none; }
+    .vds-ts-pill { background-color: ButtonText; color: ButtonFace; }
+    .vds-theme-switch:focus-visible { outline-color: Highlight; }
+  }
+}

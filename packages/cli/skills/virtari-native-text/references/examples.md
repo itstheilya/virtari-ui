@@ -214,6 +214,9 @@ All documentation sections importing this package (some demonstrate another pack
 - `native-tabs/6` — Swipe the panel; source `native/apps/example/src/pages/TabsPage.tsx` lines 99–110.
 - `native-tabs/7` — Vertical; source `native/apps/example/src/pages/TabsPage.tsx` lines 112–127.
 - `native-tabs/8` — Without a travelling indicator; source `native/apps/example/src/pages/TabsPage.tsx` lines 129–137.
+- `native-theme-switch/1` — Looks; source `native/apps/example/src/pages/ThemeSwitchPage.tsx` lines 27–36.
+- `native-theme-switch/2` — Sizes; source `native/apps/example/src/pages/ThemeSwitchPage.tsx` lines 37–41.
+- `native-theme-switch/3` — Disabled; source `native/apps/example/src/pages/ThemeSwitchPage.tsx` lines 42–44.
 - `native-toast/1` — Types; source `native/apps/example/src/pages/ToastPage.tsx` lines 16–24.
 - `native-toast/2` — Actions; source `native/apps/example/src/pages/ToastPage.tsx` lines 25–30.
 - `native-toast/3` — Promise; source `native/apps/example/src/pages/ToastPage.tsx` lines 31–36.

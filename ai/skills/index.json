@@ -582,6 +582,18 @@
     "description": "Use when building, reviewing, or troubleshooting @virtari-packages/native-textarea in a React Native or Expo app. Multi-line text field that grows with its text between minRows and maxRows."
   },
   {
+    "name": "virtari-native-theme-switch",
+    "area": "react-native",
+    "kind": "package",
+    "description": "Use when building, reviewing, or troubleshooting @virtari-packages/native-theme-switch in a React Native or Expo app. Eight animated switches between the light and the dark theme, with the same drawings as on the web."
+  },
+  {
+    "name": "virtari-native-theme-transition",
+    "area": "react-native",
+    "kind": "package",
+    "description": "Use when building, reviewing, or troubleshooting @virtari-packages/native-theme-transition in a React Native or Expo app. Changes the theme of the whole app behind a wave, dripping paint, a ripple, a circle or blinds, drawn with Skia."
+  },
+  {
     "name": "virtari-native-timeline",
     "area": "react-native",
     "kind": "package",
@@ -1036,6 +1048,12 @@
     "area": "react",
     "kind": "package",
     "description": "Use when building, reviewing, or troubleshooting @virtari-packages/react-textarea. Native multiline text input and a labeled field wrapper with linked metadata."
+  },
+  {
+    "name": "virtari-react-theme-switch",
+    "area": "react",
+    "kind": "package",
+    "description": "Use when building, reviewing, or troubleshooting @virtari-packages/react-theme-switch. Eight animated light and dark switches, and page transitions that bring the new theme in behind a wave."
   },
   {
     "name": "virtari-react-theming",

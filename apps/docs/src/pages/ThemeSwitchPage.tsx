@@ -43,7 +43,7 @@ export function ThemeSwitchPage() {
   return (
     <>
       <Section title="Looks" description="Eight drawings of the same switch. Each one here also shows a page transition.">
-        <Grid gap="md" minItemWidth="7rem">
+        <Grid gap="md">
           {LOOKS.map(({ look, name, effect }) => (
             <Card key={look}>
               <Center intrinsic style={{ gap: "var(--vds-cluster-gap)" }}>

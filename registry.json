@@ -6685,6 +6685,56 @@
       "docs": "Import from \"./src/virtari/components/textarea\". Source and styles are installed into your project and can be edited."
     },
     {
+      "name": "theme-switch",
+      "type": "registry:ui",
+      "title": "Theme Switch",
+      "description": "Theme Switch source component with Virtari tokens, behavior, and editable styles.",
+      "author": "Virtari",
+      "registryDependencies": [
+        "itstheilya/virtari-ui/virtari-base#cli-v0.1.9",
+        "itstheilya/virtari-ui/virtari-license#cli-v0.1.9",
+        "itstheilya/virtari-ui/virtari-utils#cli-v0.1.9"
+      ],
+      "files": [
+        {
+          "path": "registry/virtari/theme-switch/geometry.ts",
+          "type": "registry:file",
+          "target": "~/src/virtari/components/theme-switch/geometry.ts"
+        },
+        {
+          "path": "registry/virtari/theme-switch/index.ts",
+          "type": "registry:file",
+          "target": "~/src/virtari/components/theme-switch/index.ts"
+        },
+        {
+          "path": "registry/virtari/theme-switch/looks.tsx",
+          "type": "registry:file",
+          "target": "~/src/virtari/components/theme-switch/looks.tsx"
+        },
+        {
+          "path": "registry/virtari/theme-switch/ThemeSwitch.css",
+          "type": "registry:file",
+          "target": "~/src/virtari/components/theme-switch/ThemeSwitch.css"
+        },
+        {
+          "path": "registry/virtari/theme-switch/ThemeSwitch.tsx",
+          "type": "registry:file",
+          "target": "~/src/virtari/components/theme-switch/ThemeSwitch.tsx"
+        },
+        {
+          "path": "registry/virtari/theme-switch/themeTransition.ts",
+          "type": "registry:file",
+          "target": "~/src/virtari/components/theme-switch/themeTransition.ts"
+        },
+        {
+          "path": "registry/virtari/theme-switch/useTheme.ts",
+          "type": "registry:file",
+          "target": "~/src/virtari/components/theme-switch/useTheme.ts"
+        }
+      ],
+      "docs": "Import from \"./src/virtari/components/theme-switch\". Source and styles are installed into your project and can be edited."
+    },
+    {
       "name": "timeline",
       "type": "registry:ui",
       "title": "Timeline",
@@ -7537,6 +7587,7 @@
         "itstheilya/virtari-ui/tag-input#cli-v0.1.9",
         "itstheilya/virtari-ui/text#cli-v0.1.9",
         "itstheilya/virtari-ui/textarea#cli-v0.1.9",
+        "itstheilya/virtari-ui/theme-switch#cli-v0.1.9",
         "itstheilya/virtari-ui/timeline#cli-v0.1.9",
         "itstheilya/virtari-ui/toast#cli-v0.1.9",
         "itstheilya/virtari-ui/toggle#cli-v0.1.9",

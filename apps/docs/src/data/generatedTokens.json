@@ -52568,6 +52568,174 @@
       "line": 177
     },
     {
+      "id": "packages/react-theme-switch/src/ThemeSwitch.css:4:5",
+      "name": "--_day",
+      "value": "var(--vds-theme-switch-day, oklch(0.72 0.12 238))",
+      "selector": ".vds-theme-switch",
+      "conditions": [
+        "@layer design-system.components"
+      ],
+      "category": "component",
+      "sourceId": "packages/react-theme-switch/src/ThemeSwitch.css",
+      "line": 4
+    },
+    {
+      "id": "packages/react-theme-switch/src/ThemeSwitch.css:5:5",
+      "name": "--_night",
+      "value": "var(--vds-theme-switch-night, oklch(0.27 0.055 274))",
+      "selector": ".vds-theme-switch",
+      "conditions": [
+        "@layer design-system.components"
+      ],
+      "category": "component",
+      "sourceId": "packages/react-theme-switch/src/ThemeSwitch.css",
+      "line": 5
+    },
+    {
+      "id": "packages/react-theme-switch/src/ThemeSwitch.css:6:5",
+      "name": "--_sun",
+      "value": "var(--vds-theme-switch-sun, oklch(0.84 0.16 84))",
+      "selector": ".vds-theme-switch",
+      "conditions": [
+        "@layer design-system.components"
+      ],
+      "category": "component",
+      "sourceId": "packages/react-theme-switch/src/ThemeSwitch.css",
+      "line": 6
+    },
+    {
+      "id": "packages/react-theme-switch/src/ThemeSwitch.css:7:5",
+      "name": "--_moon",
+      "value": "var(--vds-theme-switch-moon, oklch(0.89 0.012 262))",
+      "selector": ".vds-theme-switch",
+      "conditions": [
+        "@layer design-system.components"
+      ],
+      "category": "component",
+      "sourceId": "packages/react-theme-switch/src/ThemeSwitch.css",
+      "line": 7
+    },
+    {
+      "id": "packages/react-theme-switch/src/ThemeSwitch.css:8:5",
+      "name": "--_crater",
+      "value": "oklch(from var(--_moon) calc(l - 0.12) c h)",
+      "selector": ".vds-theme-switch",
+      "conditions": [
+        "@layer design-system.components"
+      ],
+      "category": "component",
+      "sourceId": "packages/react-theme-switch/src/ThemeSwitch.css",
+      "line": 8
+    },
+    {
+      "id": "packages/react-theme-switch/src/ThemeSwitch.css:9:5",
+      "name": "--_cloud",
+      "value": "oklch(0.985 0.005 238)",
+      "selector": ".vds-theme-switch",
+      "conditions": [
+        "@layer design-system.components"
+      ],
+      "category": "component",
+      "sourceId": "packages/react-theme-switch/src/ThemeSwitch.css",
+      "line": 9
+    },
+    {
+      "id": "packages/react-theme-switch/src/ThemeSwitch.css:10:5",
+      "name": "--_star",
+      "value": "oklch(0.97 0.02 90)",
+      "selector": ".vds-theme-switch",
+      "conditions": [
+        "@layer design-system.components"
+      ],
+      "category": "component",
+      "sourceId": "packages/react-theme-switch/src/ThemeSwitch.css",
+      "line": 10
+    },
+    {
+      "id": "packages/react-theme-switch/src/ThemeSwitch.css:11:5",
+      "name": "--_glow",
+      "value": "oklch(1 0 0)",
+      "selector": ".vds-theme-switch",
+      "conditions": [
+        "@layer design-system.components"
+      ],
+      "category": "component",
+      "sourceId": "packages/react-theme-switch/src/ThemeSwitch.css",
+      "line": 11
+    },
+    {
+      "id": "packages/react-theme-switch/src/ThemeSwitch.css:13:5",
+      "name": "--_size",
+      "value": "var(--vds-size-md)",
+      "selector": ".vds-theme-switch",
+      "conditions": [
+        "@layer design-system.components"
+      ],
+      "category": "component",
+      "sourceId": "packages/react-theme-switch/src/ThemeSwitch.css",
+      "line": 13
+    },
+    {
+      "id": "packages/react-theme-switch/src/ThemeSwitch.css:15:5",
+      "name": "--_move",
+      "value": "var(--vds-spring-glide-duration) var(--vds-spring-glide)",
+      "selector": ".vds-theme-switch",
+      "conditions": [
+        "@layer design-system.components"
+      ],
+      "category": "component",
+      "sourceId": "packages/react-theme-switch/src/ThemeSwitch.css",
+      "line": 15
+    },
+    {
+      "id": "packages/react-theme-switch/src/ThemeSwitch.css:16:5",
+      "name": "--_pop",
+      "value": "var(--vds-spring-gel-duration) var(--vds-spring-gel)",
+      "selector": ".vds-theme-switch",
+      "conditions": [
+        "@layer design-system.components"
+      ],
+      "category": "component",
+      "sourceId": "packages/react-theme-switch/src/ThemeSwitch.css",
+      "line": 16
+    },
+    {
+      "id": "packages/react-theme-switch/src/ThemeSwitch.css:17:5",
+      "name": "--_fade",
+      "value": "var(--vds-duration-slow) var(--vds-ease-out)",
+      "selector": ".vds-theme-switch",
+      "conditions": [
+        "@layer design-system.components"
+      ],
+      "category": "component",
+      "sourceId": "packages/react-theme-switch/src/ThemeSwitch.css",
+      "line": 17
+    },
+    {
+      "id": "packages/react-theme-switch/src/ThemeSwitch.css:36:25",
+      "name": "--_size",
+      "value": "var(--vds-size-sm)",
+      "selector": ".vds-theme-switch &[data-size=\"sm\"]",
+      "conditions": [
+        "@layer design-system.components"
+      ],
+      "category": "component",
+      "sourceId": "packages/react-theme-switch/src/ThemeSwitch.css",
+      "line": 36
+    },
+    {
+      "id": "packages/react-theme-switch/src/ThemeSwitch.css:37:25",
+      "name": "--_size",
+      "value": "var(--vds-size-lg)",
+      "selector": ".vds-theme-switch &[data-size=\"lg\"]",
+      "conditions": [
+        "@layer design-system.components"
+      ],
+      "category": "component",
+      "sourceId": "packages/react-theme-switch/src/ThemeSwitch.css",
+      "line": 37
+    },
+    {
       "id": "packages/react-timeline/src/Timeline.css:19:5",
       "name": "--timeline-tone-bg-subtle",
       "value": "var(--vds-color-bg-subtle, #f9fafb)",

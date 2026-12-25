@@ -1,0 +1,36 @@
+---
+name: virtari-react-theme-switch
+description: "Use when building, reviewing, or troubleshooting @virtari-packages/react-theme-switch. Eight animated light and dark switches, and page transitions that bring the new theme in behind a wave."
+---
+
+# @virtari-packages/react-theme-switch
+
+Use the existing package and its composition API. Verify the installed version against this snapshot (0.1.0); do not invent exports, class names, CSS variables, or Tailwind utilities.
+
+**In a project that has `virtari.json`, import this from the local target, for example `<target>/components/<item>`.** Every `@virtari-packages/*` import path below applies only to package-consumer mode, and `virtari check` rejects it in a source-owned project. For props, the component's `.tsx` file in the target is short and authoritative.
+
+## Workflow
+
+1. Read [API and entry points](references/api.md) for exact public names, CSS imports and source types. Before recreating this behavior, inspect `virtari.json` and the configured local target. If `virtari list` shows a matching registry item but it is absent locally, install that exact item with `virtari add <item>` and import the installed source.
+2. Apply the package guidance below; use [examples](references/examples.md) for existing compositions. Examples may require their page helpers and docs scaffolding.
+3. Read [design rules](references/design.md) before changing shape, spacing, surfaces, or interaction. Consume existing `--vds-*` semantic variables and exact `vds-u-*` utilities.
+4. For complete repository context, use MCP `get_record` with collection `packages`, id `react-theme-switch`, then `read_source` for the returned source IDs. Without MCP, use the source paths in the checked-out repository.
+5. Check keyboard, focus, accessible naming, disabled/error states, RTL and theme behavior applicable to the change. Preserve native form behavior and consumer event handlers.
+
+## Integration rules
+
+- Control ThemeSwitch with checked and onCheckedChange. checked means dark. useTheme supplies both: const { dark, setPreference } = useTheme(); <ThemeSwitch checked={dark} onCheckedChange={(next) => setPreference(next ? "dark" : "light")} />.
+- Pick a look: sky, pill and dial are tracks; morph, eclipse, horizon, bulb and coin are icon buttons for a header. Sizes are sm, md and lg.
+- effect sets how the page changes. wave and drip cross it from one side, blinds opens slats, ripple and circle grow from the switch, fade blends, none changes in one step. transition takes from, origin, duration and crest, the ribbon of color ahead of wave, drip and ripple.
+- startThemeTransition(update, options) runs the same transition from any control, such as a SegmentedControl with light, system and dark.
+- useTheme saves the choice in localStorage, follows the system until there is one, keeps other tabs in step and sets data-theme on the root element. Put themeScript() inline in the document head so the saved theme is there before the first paint.
+- wave and drip only move layers, so they stay smooth while the main thread is busy. Prefer them on heavy pages.
+
+## Known limits and mistakes to avoid
+
+- Set the theme inside onCheckedChange or the update callback, synchronously. A theme set later, for example after a request, is not part of the transition.
+- Do not add a color transition to the whole page. The package turns component color transitions off for the moment of the change.
+- aria-label defaults to "Dark mode". Translate it, and keep it the same in both states.
+- Without view transitions, with reduced motion or with data-vds-no-micro on the root element, the theme changes in one step. Elements with their own view-transition-name lose it while a theme transition runs.
+
+Related package IDs: `react-switch`, `react-segmented-control`, `tokens`. Discover their focused skills from the catalog; do not load all packages at once.

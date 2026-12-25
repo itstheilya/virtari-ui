@@ -114,6 +114,13 @@ All documentation sections importing this package (some demonstrate another pack
 - `table/13` — RTL-safe by default; source `apps/docs/src/pages/TablePage.tsx` lines 714–750.
 - `table/14` — API; source `apps/docs/src/pages/TablePage.tsx` lines 785–855.
 - `table/15` — Usage; source `apps/docs/src/pages/TablePage.tsx` lines 863–892.
+- `theme-switch/1` — Looks; source `apps/docs/src/pages/ThemeSwitchPage.tsx` lines 45–56.
+- `theme-switch/2` — Page transitions; source `apps/docs/src/pages/ThemeSwitchPage.tsx` lines 58–69.
+- `theme-switch/3` — Sizes; source `apps/docs/src/pages/ThemeSwitchPage.tsx` lines 71–77.
+- `theme-switch/4` — Disabled; source `apps/docs/src/pages/ThemeSwitchPage.tsx` lines 79–84.
+- `theme-switch/5` — Usage; source `apps/docs/src/pages/ThemeSwitchPage.tsx` lines 86–98.
+- `theme-switch/6` — Light, dark or system; source `apps/docs/src/pages/ThemeSwitchPage.tsx` lines 100–114.
+- `theme-switch/7` — No flash on load; source `apps/docs/src/pages/ThemeSwitchPage.tsx` lines 116–120.
 - `tokens-reference/1` — {text("Every definition, with its scope", "هر تعریف، همراه با محدودهٔ اثر")}; source `apps/docs/src/pages/TokensReferencePage.tsx` lines 25–29.
 - `tokens-reference/2` — {text("Token reference", "مرجع توکن‌ها")}; source `apps/docs/src/pages/TokensReferencePage.tsx` lines 30–54.
 - `utilities/1` — {text("Use the actual class, with its exact value", "نام واقعی کلاس و مقدار دقیق آن")}; source `apps/docs/src/pages/UtilitiesPage.tsx` lines 33–37.

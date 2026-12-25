@@ -222,6 +222,13 @@ All documentation sections importing this package (some demonstrate another pack
 - `switch/2` — States; source `apps/docs/src/pages/SwitchPage.tsx` lines 19–26.
 - `switch/3` — Labels and form reset; source `apps/docs/src/pages/SwitchPage.tsx` lines 28–37.
 - `switch/4` — Usage; source `apps/docs/src/pages/SwitchPage.tsx` lines 39–50.
+- `theme-switch/1` — Looks; source `apps/docs/src/pages/ThemeSwitchPage.tsx` lines 45–56.
+- `theme-switch/2` — Page transitions; source `apps/docs/src/pages/ThemeSwitchPage.tsx` lines 58–69.
+- `theme-switch/3` — Sizes; source `apps/docs/src/pages/ThemeSwitchPage.tsx` lines 71–77.
+- `theme-switch/4` — Disabled; source `apps/docs/src/pages/ThemeSwitchPage.tsx` lines 79–84.
+- `theme-switch/5` — Usage; source `apps/docs/src/pages/ThemeSwitchPage.tsx` lines 86–98.
+- `theme-switch/6` — Light, dark or system; source `apps/docs/src/pages/ThemeSwitchPage.tsx` lines 100–114.
+- `theme-switch/7` — No flash on load; source `apps/docs/src/pages/ThemeSwitchPage.tsx` lines 116–120.
 - `toast/1` — Live Toaster controls; source `apps/docs/src/pages/ToastPage.tsx` lines 261–382.
 - `toast/2` — Variants; source `apps/docs/src/pages/ToastPage.tsx` lines 388–451.
 - `toast/3` — Positions; source `apps/docs/src/pages/ToastPage.tsx` lines 461–489.

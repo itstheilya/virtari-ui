@@ -511,6 +511,13 @@ All documentation sections importing this package (some demonstrate another pack
 - `text/5` — Truncate & wrap; source `apps/docs/src/pages/TextPage.tsx` lines 58–70.
 - `text/6` — As another element; source `apps/docs/src/pages/TextPage.tsx` lines 72–78.
 - `text/7` — Usage; source `apps/docs/src/pages/TextPage.tsx` lines 80–88.
+- `theme-switch/1` — Looks; source `apps/docs/src/pages/ThemeSwitchPage.tsx` lines 45–56.
+- `theme-switch/2` — Page transitions; source `apps/docs/src/pages/ThemeSwitchPage.tsx` lines 58–69.
+- `theme-switch/3` — Sizes; source `apps/docs/src/pages/ThemeSwitchPage.tsx` lines 71–77.
+- `theme-switch/4` — Disabled; source `apps/docs/src/pages/ThemeSwitchPage.tsx` lines 79–84.
+- `theme-switch/5` — Usage; source `apps/docs/src/pages/ThemeSwitchPage.tsx` lines 86–98.
+- `theme-switch/6` — Light, dark or system; source `apps/docs/src/pages/ThemeSwitchPage.tsx` lines 100–114.
+- `theme-switch/7` — No flash on load; source `apps/docs/src/pages/ThemeSwitchPage.tsx` lines 116–120.
 - `timeline/1` — Timeline Patterns; source `apps/docs/src/pages/TimelinePage.tsx` lines 543–551.
 - `timeline/2` — Company Timeline; source `apps/docs/src/pages/TimelinePage.tsx` lines 553–558.
 - `timeline/3` — Dates Into Projection; source `apps/docs/src/pages/TimelinePage.tsx` lines 560–565.
