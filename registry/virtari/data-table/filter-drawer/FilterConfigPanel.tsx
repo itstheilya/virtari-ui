@@ -1,7 +1,7 @@
 import { useId, useState } from "react";
 import { Button } from "../../button";
 import { Input } from "../../input";
-import { cn } from "../../../lib/utils";
+import { cn } from "../../../lib/utils/cn";
 
 import type {
   ComparisonOperator,

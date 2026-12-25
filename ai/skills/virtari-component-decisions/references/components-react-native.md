@@ -81,9 +81,12 @@ One row per package. Read the package skill for exact exports and props.
 | Skill | Main exports | Use for |
 | --- | --- | --- |
 | `virtari-native-charts-core` | `ChartRow`, `SankeyNodeInput`, `SankeyLinkInput`, `Corners`, `WaterfallStep`, `HeatCell`, `CalendarDay` | Chart types, number formats, springs, mark sizes and path geometry, the same as on the web. |
-| `virtari-native-core` | `Direction`, `Environment`, `ThemeScope`, `ContentStyle`, `BaseText`, `FieldState`, `GlassLayer`, `Surface` | Provider, theme hooks, Surface, text plumbing, field context and the portal every overlay uses. |
-| `virtari-native-glass` | no component | The glass material for VirtariProvider, drawn by the system on iOS 26 and by a blur elsewhere. |
+| `virtari-native-core` | `Direction`, `Environment`, `ThemeScope`, `ContentStyle`, `BaseText`, `FieldState`, `Surface`, `Portal` | Provider, theme hooks, Surface, text plumbing, field context and the portal every overlay uses. |
 | `virtari-native-primitives` | `Slot`, `Pressable`, `PressScale`, `PressState`, `Presence`, `Overlay`, `Anchor`, `AnchorBox` | Behaviour without a look of its own: Pressable, Overlay, presence, anchoring, Collapse, FieldFrame and the draggable selection. |
+| `virtari-native-surface-bordered` | no component | The bordered surface mode for Virtari Native: surfaces separate by a line. |
+| `virtari-native-surface-elevated` | no component | The elevated surface mode for Virtari Native: surfaces separate by a shadow. |
+| `virtari-native-surface-glass` | `BlurMaterial` | The glass surface mode for Virtari Native: surfaces separate by a blurred backdrop, drawn with expo-blur. |
+| `virtari-native-surface-liquid-glass` | `LiquidMaterial` | The liquid glass surface mode for Virtari Native: the system's Liquid Glass on iOS 26, and the blur of the glass mode elsewhere. |
 | `virtari-native-tokens` | `ColorScheme`, `SurfaceStyle`, `Density`, `Intent`, `ColorName`, `ThemeColors`, `Palettes`, `RadiusName` | The Virtari theme for React Native: color roles, spacing, sizes, radii, type, shadows, layers and spring laws, resolved from the web tokens. |
 | `virtari-native-utils` | no component | Springs, fades and the small hooks every Virtari Native component is built with. |
 

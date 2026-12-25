@@ -1,5 +1,5 @@
 import { useEffect, type RefObject } from "react";
-import { prefersReducedMotion } from "../../lib/utils";
+import { prefersReducedMotion } from "../../lib/utils/spring";
 
 /** Tells a newly checked segment where the last one was, so its tile can slide from there. */
 export function useTileTravel(rootRef: RefObject<HTMLElement | null>) {

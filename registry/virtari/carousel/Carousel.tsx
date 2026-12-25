@@ -1,4 +1,6 @@
-import { cn, prefersReducedMotion, useDirection } from "../../lib/utils";
+import { cn } from "../../lib/utils/cn";
+import { prefersReducedMotion } from "../../lib/utils/spring";
+import { useDirection } from "../../lib/utils/useDirection";
 import { useEffect, useRef, useState, type FocusEvent, type Ref, type ReactNode, type ComponentPropsWithoutRef } from "react";
 import {
   Button,

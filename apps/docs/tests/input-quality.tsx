@@ -4,6 +4,7 @@ import { Input, InputField, PasswordInputField, InputWrapper, InputIcon, InputGr
 import { IconSearch, IconMail } from '@virtari-packages/react-icons';
 import '@virtari-packages/core';
 import '@virtari-packages/tokens';
+import './surfaces.css';
 import '@virtari-packages/react-input/styles';
 const sizes: InputSize[] = ['2xs','xs','sm','md','lg','xl','2xl'];
 const frames = async()=> { for(let i=0;i<3;i++) await new Promise(requestAnimationFrame); };

@@ -1110,6 +1110,11 @@
           "target": "~/src/virtari/lib/core/portal.tsx"
         },
         {
+          "path": "registry/virtari/virtari-core/settled.ts",
+          "type": "registry:file",
+          "target": "~/src/virtari/lib/core/settled.ts"
+        },
+        {
           "path": "registry/virtari/virtari-core/surface.tsx",
           "type": "registry:file",
           "target": "~/src/virtari/lib/core/surface.tsx"
@@ -1919,34 +1924,6 @@
           "path": "registry/virtari/form/useLocalForm.ts",
           "type": "registry:file",
           "target": "~/src/virtari/components/form/useLocalForm.ts"
-        }
-      ]
-    },
-    {
-      "name": "virtari-glass",
-      "type": "registry:lib",
-      "title": "Glass",
-      "description": "The glass material for VirtariProvider, drawn by the system on iOS 26 and by a blur elsewhere.",
-      "registryDependencies": [
-        "@virtari-native/virtari-core",
-        "@virtari-native/virtari-license"
-      ],
-      "dependencies": [
-        "expo-blur@~58.0.7",
-        "expo-glass-effect@~58.0.6"
-      ],
-      "docs": "Import from \"./src/virtari/lib/glass\". The source is yours to edit.",
-      "author": "Virtari",
-      "files": [
-        {
-          "path": "registry/virtari/virtari-glass/expoGlass.tsx",
-          "type": "registry:file",
-          "target": "~/src/virtari/lib/glass/expoGlass.tsx"
-        },
-        {
-          "path": "registry/virtari/virtari-glass/index.ts",
-          "type": "registry:file",
-          "target": "~/src/virtari/lib/glass/index.ts"
         }
       ]
     },
@@ -3213,6 +3190,104 @@
       ]
     },
     {
+      "name": "surface-bordered",
+      "type": "registry:lib",
+      "title": "Surface Bordered",
+      "description": "The bordered surface mode for Virtari Native: surfaces separate by a line.",
+      "registryDependencies": [
+        "@virtari-native/virtari-license",
+        "@virtari-native/virtari-tokens"
+      ],
+      "docs": "Import its mode from \"./src/virtari/surfaces/bordered\" and pass it to the provider: <VirtariProvider surfaceStyle={…}>. Install only the modes the app uses.",
+      "author": "Virtari",
+      "files": [
+        {
+          "path": "registry/virtari/surface-bordered/index.ts",
+          "type": "registry:file",
+          "target": "~/src/virtari/surfaces/bordered/index.ts"
+        }
+      ]
+    },
+    {
+      "name": "surface-elevated",
+      "type": "registry:lib",
+      "title": "Surface Elevated",
+      "description": "The elevated surface mode for Virtari Native: surfaces separate by a shadow.",
+      "registryDependencies": [
+        "@virtari-native/virtari-license",
+        "@virtari-native/virtari-tokens"
+      ],
+      "docs": "Import its mode from \"./src/virtari/surfaces/elevated\" and pass it to the provider: <VirtariProvider surfaceStyle={…}>. Install only the modes the app uses.",
+      "author": "Virtari",
+      "files": [
+        {
+          "path": "registry/virtari/surface-elevated/index.ts",
+          "type": "registry:file",
+          "target": "~/src/virtari/surfaces/elevated/index.ts"
+        }
+      ]
+    },
+    {
+      "name": "surface-glass",
+      "type": "registry:lib",
+      "title": "Surface Glass",
+      "description": "The glass surface mode for Virtari Native: surfaces separate by a blurred backdrop, drawn with expo-blur.",
+      "registryDependencies": [
+        "@virtari-native/virtari-license",
+        "@virtari-native/virtari-tokens"
+      ],
+      "dependencies": [
+        "expo-blur@~58.0.7"
+      ],
+      "docs": "Import its mode from \"./src/virtari/surfaces/glass\" and pass it to the provider: <VirtariProvider surfaceStyle={…}>. Install only the modes the app uses.",
+      "author": "Virtari",
+      "files": [
+        {
+          "path": "registry/virtari/surface-glass/BlurMaterial.tsx",
+          "type": "registry:file",
+          "target": "~/src/virtari/surfaces/glass/BlurMaterial.tsx"
+        },
+        {
+          "path": "registry/virtari/surface-glass/index.ts",
+          "type": "registry:file",
+          "target": "~/src/virtari/surfaces/glass/index.ts"
+        },
+        {
+          "path": "registry/virtari/surface-glass/seeThrough.ts",
+          "type": "registry:file",
+          "target": "~/src/virtari/surfaces/glass/seeThrough.ts"
+        }
+      ]
+    },
+    {
+      "name": "surface-liquid-glass",
+      "type": "registry:lib",
+      "title": "Surface Liquid Glass",
+      "description": "The liquid glass surface mode for Virtari Native: the system's Liquid Glass on iOS 26, and the blur of the glass mode elsewhere.",
+      "registryDependencies": [
+        "@virtari-native/surface-glass",
+        "@virtari-native/virtari-license",
+        "@virtari-native/virtari-tokens"
+      ],
+      "dependencies": [
+        "expo-glass-effect@~58.0.6"
+      ],
+      "docs": "Import its mode from \"./src/virtari/surfaces/liquid-glass\" and pass it to the provider: <VirtariProvider surfaceStyle={…}>. Install only the modes the app uses.",
+      "author": "Virtari",
+      "files": [
+        {
+          "path": "registry/virtari/surface-liquid-glass/LiquidMaterial.tsx",
+          "type": "registry:file",
+          "target": "~/src/virtari/surfaces/liquid-glass/LiquidMaterial.tsx"
+        },
+        {
+          "path": "registry/virtari/surface-liquid-glass/index.ts",
+          "type": "registry:file",
+          "target": "~/src/virtari/surfaces/liquid-glass/index.ts"
+        }
+      ]
+    },
+    {
       "name": "switch",
       "type": "registry:ui",
       "title": "Switch",
@@ -3776,7 +3851,7 @@
       "name": "virtari-all",
       "type": "registry:block",
       "title": "Virtari Native complete",
-      "description": "Every Virtari Native component. Prefer single items for a smaller app.",
+      "description": "Every Virtari Native component. Prefer single items for a smaller app. Surface modes other than tonal are added one by one, with surface-<mode>.",
       "registryDependencies": [
         "@virtari-native/accordion",
         "@virtari-native/alert",

@@ -43,7 +43,7 @@ Run `node src/virtari/ai/virtari-native-check.mjs --no-allow` in the project fir
 | VDN021 | `position: "absolute"`, `StyleSheet.absoluteFill` | layout primitives and overlay components | node src/virtari/ai/virtari-native-check.mjs |
 | VDN022 | negative margins, negative insets, a fixed `translateX` or `translateY` | change the parent's gap or padding role | node src/virtari/ai/virtari-native-check.mjs |
 | VDN025 | `surfaceStyle` on a `ThemeScope` around a single card, field or control | set the mode once, on the app or a large region | node src/virtari/ai/virtari-native-check.mjs |
-| VDN026 | importing `expo-blur`, `expo-glass-effect` or another blur package; `backdropFilter` | `Surface` and `glass={expoGlass}` | node src/virtari/ai/virtari-native-check.mjs |
+| VDN026 | importing `expo-blur`, `expo-glass-effect` or another blur package; `backdropFilter` | `Surface`, and a glass mode on the provider: `surfaceStyle={glass}` | node src/virtari/ai/virtari-native-check.mjs |
 | VDN030 | `Text`, `TextInput`, `Pressable`, `Touchable*`, `Switch`, `Modal`, `Button`, `Alert`, `ActivityIndicator` or `SafeAreaView` from react-native; control roles and press handlers on a `View` or a `Text` | the Virtari component | node src/virtari/ai/virtari-native-check.mjs |
 | VDN031 | importing `@virtari-packages/*` in a project that has `virtari.json` | import from the local target | node src/virtari/ai/virtari-native-check.mjs |
 | VDN032 | a field with no `Field` around it and no `accessibilityLabel`; an icon-only or empty button with no `accessibilityLabel` | a `Field` with a label, or `accessibilityLabel` | node src/virtari/ai/virtari-native-check.mjs |

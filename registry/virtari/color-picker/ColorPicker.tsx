@@ -26,7 +26,7 @@ import {
   IconPlus,
   IconRepeat,
 } from "../icons";
-import { cn } from "../../lib/utils";
+import { cn } from "../../lib/utils/cn";
 import {
   forwardRef,
   useEffect,

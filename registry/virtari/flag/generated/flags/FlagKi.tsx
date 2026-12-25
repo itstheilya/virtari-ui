@@ -1,34 +1,7 @@
 // AUTO-GENERATED. DO NOT EDIT. Source: flag-icons/flags/4x3/ki.svg
-import { useId, type FC } from "react";
-import { cn } from "../../../../lib/utils";
-import type { FlagCoreProps } from "../../Flag";
+import { defineScopedFlag } from "../../defineFlag";
 
-const FlagKi: FC<FlagCoreProps> = ({
-  size,
-  rounded = true,
-  title,
-  className,
-  style,
-  ...rest
-}) => {
-  const uid = `${useId().replace(/[^\w-]/g, "")}-`;
-
-  return (
-  <svg
-    xmlns="http://www.w3.org/2000/svg"
-    viewBox="0 0 640 480"
-    className={cn("vds-flag", className)}
-    data-size={typeof size === "string" ? size : undefined}
-    data-rounded={rounded === false ? undefined : rounded === "full" ? "full" : ""}
-    data-code="ki"
-    role={title ? "img" : undefined}
-    aria-hidden={title ? undefined : true}
-    aria-label={title}
-    focusable="false"
-    style={typeof size === "number" ? { inlineSize: size, ...style } : style}
-    {...rest}
-  >
-    {title ? <title>{title}</title> : null}
+const FlagKi = /* @__PURE__ */ defineScopedFlag("ki", "0 0 640 480", (uid) => <>
     <defs>
     <clipPath id={`${uid}ki-a`}>
       <path fillOpacity=".7" d="M-86.3 0h682.6v512H-86.3z"/>
@@ -63,8 +36,6 @@ const FlagKi: FC<FlagCoreProps> = ({
     <path fill="#ffc84b" fillRule="evenodd" stroke="#d8aa3f" strokeWidth="1.8" d="M225.6 107.8c44.9-54.1 84.1-47.5 135.3-51.2 1.7 6.3 1 15.7-23.3 24-33.4 5-93.1 40.2-93.4 40.2-11.1-.6-18.9-12.2-18.6-13z"/>
     <path fill="none" stroke="#d9a43e" strokeLinecap="round" strokeWidth="1.8" d="M317.9 72.5 351 74m-36.7 4 24.1 2"/>
   </g>
-  </svg>
-  );
-};
+</>);
 
 export default FlagKi;

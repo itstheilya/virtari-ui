@@ -28,7 +28,15 @@ React Native package of Virtari Native (snapshot 0.1.0). It has no web twin; the
 
 - A Portal keeps no context except theme, direction and host. A component must provide its own context again inside.
 - A native modal route is another window. Put a PortalHost inside it.
-- Without glass on the provider, glass and liquid-glass surfaces are drawn solid.
+- surfaceStyle takes a mode object. Tonal is built in; bordered, elevated, glass and liquidGlass each come from their native-surface package. Left out, the app is tonal.
 - Hooks outside a provider return the default light theme instead of failing. Overlays do fail, with a message.
 
-Related package IDs: `native-tokens`, `native-glass`, `native-primitives`, `native-text`, `native-color-engine`. Discover their focused skills from the catalog; do not load all packages at once.
+Related package IDs: `native-tokens`, `native-surface-glass`, `native-surface-liquid-glass`, `native-primitives`, `native-text`, `native-color-engine`. Discover their focused skills from the catalog; do not load all packages at once.
+
+## Always
+
+- Every color, space, size, radius, type size, shadow and spring comes from the theme (`useTheme()`). Never write a literal value.
+- Every pressable is the Virtari `Pressable`, with a role, a name and a state.
+- Lay out with `start` and `end`, never `left` and `right`. Nothing may overlap or clip in right-to-left, with large text, or in a glass surface mode.
+- Search the installed source before building: a component that exists is installed with `virtari add <item>`, not rebuilt.
+- Done means typecheck, tests and the native rule check pass. The full rules and conventions are kept once, in the `virtari-react-native` skill, which is installed next to this one; [design contracts](references/design.md) links to them.

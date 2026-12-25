@@ -1,7 +1,7 @@
 import { Avatar } from "../../avatar";
 import type { AvatarColor, AvatarSize } from "../../avatar";
 import type { ReactNode } from "react";
-import { cn } from "../../../lib/utils";
+import { cn } from "../../../lib/utils/cn";
 
 export interface AvatarCellProps {
   src?: string;

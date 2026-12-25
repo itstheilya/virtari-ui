@@ -4,7 +4,8 @@ import { mkdtempSync, rmSync, writeFileSync } from "node:fs";
 import path from "node:path";
 import test from "node:test";
 import { tmpdir } from "node:os";
-import { FOUNDATION, discoverPackages, moduleNodes, native, packageOf, read, readJson, repository, walk } from "../lib/packages.mjs";
+import { FOUNDATION, discoverPackages, moduleNodes, native, packageOf, read, readJson, repository, ts, walk } from "../lib/packages.mjs";
+import { emitTokens, readGenerated } from "../lib/tokens-emit.mjs";
 
 const run = (script, ...args) => spawnSync(process.execPath, [path.join(native, "scripts", script), ...args], { encoding: "utf8", cwd: native });
 const packages = discoverPackages();
@@ -14,6 +15,15 @@ test("generated files are current", () => {
     const result = run(script, "--check");
     assert.equal(result.status, 0, result.stderr);
   }
+});
+
+test("the generated tokens are written as the emitter writes them, with OLED as what it changes from dark", () => {
+  const file = path.join(native, "packages/native-tokens/src/generated.ts");
+  const values = readGenerated(ts, file);
+  assert.equal(emitTokens(values), read(file));
+  assert.deepEqual(Object.keys(values.colors["dark-oled"]), Object.keys(values.colors.dark));
+  assert.equal(values.colors["dark-oled"].bg, "#000000");
+  assert.match(read(file), /"dark-oled": \{\n\s+\.\.\.colorsDark,/);
 });
 
 test("package manifests cover every import and nothing else", () => {

@@ -18,18 +18,17 @@ Virtari Native is the same design system as the web packages, built for React Na
 
 ```tsx
 import { VirtariProvider } from "@virtari-packages/native-core";
-import { expoGlass } from "@virtari-packages/native-glass";
 
 export function App() {
   return (
-    <VirtariProvider theme="system" surfaceStyle="tonal" radius="soft" glass={expoGlass}>
+    <VirtariProvider theme="system" radius="soft">
       <Screens />
     </VirtariProvider>
   );
 }
 ```
 
-`VirtariProvider` supplies the theme, gestures, safe areas and the place overlays are drawn, and follows the device's dark mode, direction, reduced motion, reduced transparency and contrast settings. Put exactly one at the root. Its props: `theme` (`system`, `light`, `dark`, `dark-oled`), `surfaceStyle` (the five modes), `radius` (`soft`, `sharp`, `round`, `pill`), `density` (`touch`, `compact`), `dir`, `motion`, `colors` (brand overrides by role name), `fonts`, and `glass`. Without `glass`, the glass modes draw solid surfaces. `ThemeScope` re-themes one region.
+`VirtariProvider` supplies the theme, gestures, safe areas and the place overlays are drawn, and follows the device's dark mode, direction, reduced motion, reduced transparency and contrast settings. Put exactly one at the root. Its props: `theme` (`system`, `light`, `dark`, `dark-oled`), `surfaceStyle` (a mode object, tonal when left out), `radius` (`soft`, `sharp`, `round`, `pill`), `density` (`touch`, `compact`), `dir`, `motion`, `colors` (brand overrides by role name), and `fonts`. `ThemeScope` re-themes one region.
 
 ## Every value comes from the theme
 
@@ -61,7 +60,7 @@ const useStyles = createStyles((t) => ({
 | hover | the pressed state; `onHoverIn` exists only with a pointer |
 | `asChild` | `asChild`, through `Slot` or `Pressable` |
 
-The foundation packages: `native-core` (provider, `useTheme`, `createStyles`, `Surface`, `useDirection`, `useReducedMotion`, `Portal`, field context), `native-tokens` (the theme), `native-utils` (`springTo`, `fadeTo`, `useControllableState`, ref types), `native-primitives` (`Pressable`, `Slot`, `Overlay`, `usePresence`, `useAnchor`, `Collapse`, `FieldFrame`), `native-icons` (`<Icon icon={IconCheck} />`), `native-text` (`Text`, `Heading`), `native-glass` (what draws glass).
+The foundation packages: `native-core` (provider, `useTheme`, `createStyles`, `Surface`, `useDirection`, `useReducedMotion`, `Portal`, field context), `native-tokens` (the theme), `native-utils` (`springTo`, `fadeTo`, `useControllableState`, ref types), `native-primitives` (`Pressable`, `Slot`, `Overlay`, `usePresence`, `useAnchor`, `Collapse`, `FieldFrame`), `native-icons` (`<Icon icon={IconCheck} />`), `native-text` (`Text`, `Heading`), and one package per surface mode other than tonal: `native-surface-bordered`, `native-surface-elevated`, `native-surface-glass`, `native-surface-liquid-glass`.
 
 ## Rules
 
@@ -82,7 +81,15 @@ Until every rule above has an automatic check, these hold without exception:
 
 ## The five surface modes
 
-Set `surfaceStyle` once on the provider. Components and `Surface` draw the mode; application code uses the same roles in every mode.
+Tonal is built in. Every other mode is installed on its own, with `npx virtari add surface-<mode>` (or `npx virtari init --surface <mode>`), and exports one object: `bordered`, `elevated`, `glass` or `liquidGlass`. Install only the mode the app ships.
+
+```tsx
+import { liquidGlass } from "./virtari/surfaces/liquid-glass"; // or @virtari-packages/native-surface-liquid-glass
+
+<VirtariProvider surfaceStyle={liquidGlass}>
+```
+
+Set `surfaceStyle` once on the provider, never as a string. A glass mode brings its own material. Components and `Surface` draw the mode; application code uses the same roles in every mode and never imports a mode inside a component.
 
 {{surface-modes}}
 

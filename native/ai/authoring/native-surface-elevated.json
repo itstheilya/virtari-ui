@@ -1,0 +1,18 @@
+{
+  "id": "native-surface-elevated",
+  "category": "foundation",
+  "description": "The elevated surface mode for Virtari Native: surfaces separate by a shadow.",
+  "guidance": [
+    "Pass the mode to the provider: <VirtariProvider surfaceStyle={elevated}>. ThemeScope takes it too, for one large region.",
+    "Cards and bars cast the small shadow, overlays the large one. In dark a lighter fill and a top light show the height as well, and OLED adds an edge.",
+    "An app installs only the modes it uses. Tonal is part of native-tokens and needs no package."
+  ],
+  "pitfalls": [
+    "surfaceStyle takes the object, not the name. createTheme throws on a string.",
+    "A shadowed card inside a shadowed card makes both heights unreadable."
+  ],
+  "related": [
+    "native-core",
+    "native-tokens"
+  ]
+}

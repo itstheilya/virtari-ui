@@ -98,8 +98,6 @@ Use the component in the middle column. The right column names the mistake this 
 | Text only for screen readers | `VisuallyHidden` | A hand-written clip rule. |
 <!-- virtari-components:end -->
 
-Install one component at a time with `virtari add <item>`, never the whole collection, so an application carries only what it uses. A component never imports a surface mode or selects on a mode's name; it reads the shared roles, so the same component works in every mode.
-
 A need that is not in the table is looked up in the full component list before anything is built. If it is still not there, go down the ladder; do not pick the nearest-looking component and bend it.
 
 ## When a new component may be made
@@ -162,6 +160,18 @@ React Native has no classes. Read values from `useTheme()` or `createStyles`, an
 
 The design file has no classes. Use instances and their properties; never detach one to restyle it.
 
+## Install only what is used
+
+Every installed file ships with the application, so the smallest install that does the job is the right one. This matters most on a phone.
+
+1. **One item per need.** Install a component when a screen needs it, with `virtari add <item>`. Never install the whole collection, and never install a component in advance.
+2. **One surface mode.** Tonal is part of the base. Bordered, elevated, glass and liquid glass are separate installs: `virtari init --surface <mode>` or `virtari add surface-<mode>`. An application installs one mode, or more only when its users can switch modes. In React Native the application passes the installed mode to the provider, for example `surfaceStyle={glass}`. `virtari check` reports a mode that is used but not installed as `VDS025`.
+3. **Components know no mode.** A component never imports a surface mode and never selects on a mode's name. It reads the shared surface, field and control roles, so one component works in every mode.
+4. **Mode code stays in the mode.** Code or a dependency that only one mode needs lives in that mode's package. Nothing heavy is added to `tokens`, `core`, `utils` or `primitives`, because every application pays for those.
+5. **Heavy parts load on demand.** Code editing, flags and the liquid glass engine are loaded when they are first used. A new heavy part follows the same pattern and is never imported at the top of a component that most screens use.
+6. **The size budget is a limit, not a number to update.** In the Virtari repository `pnpm weight:check` measures the install size of common items against `scripts/weight-budget.json`. A change that goes over is made smaller. Raising a limit needs a written reason and is the person's decision.
+7. **Skills install with their items.** `virtari init` installs the skills a project needs and `virtari add` brings the skills of the items it adds. A shared document is kept once, in `virtari-design-system` or `virtari-react-native`; other skills link to it.
+
 ## Checked rules
 
 `virtari check` already fails on raw form elements, Tailwind classes and invented utilities (see [design-rules.md](./design-rules.md)). The rules below need a reviewer, a person or an agent, because they depend on intent.
@@ -181,6 +191,11 @@ The design file has no classes. Use instances and their properties; never detach
 | VCP010 | reserved-prefix | an application class, token or component name that starts with `vds-` or `--vds-` | the application's own prefix |
 | VCP011 | incomplete-component | a new component without its states, keyboard support, accessible name, right-to-left, reduced motion or narrow-width behavior | add what is missing before reporting the work as done |
 | VCP012 | nested-modal | a dialog, drawer or alert dialog opened from another one | steps inside one dialog, or a full page |
+| VCP014 | bulk-install | the whole collection installed, or a component installed that no screen uses | `virtari add <item>` for each need, when it arises |
+| VCP015 | extra-mode | more than one surface mode installed in an application whose users cannot switch modes | install the one mode the application uses |
+| VCP016 | mode-coupling | a component that imports a surface mode, or a selector or branch on a mode's name inside a component | read the shared surface, field and control roles |
+| VCP017 | heavy-base | a heavy dependency or mode-only code added to `tokens`, `core`, `utils` or `primitives`, or a heavy part imported at the top of a common component | the mode's own package, or load it on demand |
+| VCP018 | raised-budget | a limit in `scripts/weight-budget.json` raised to make `pnpm weight:check` pass, without a written reason | make the change smaller, or ask the person |
 | VCP013 | weakened-check | a `virtari-allow` comment, a deleted or loosened test, or a changed rule added to make a check pass | fix the cause, or ask the person |
 <!-- virtari-rules:end -->
 
@@ -190,4 +205,5 @@ The design file has no classes. Use instances and their properties; never detach
 - [ ] Every component used is the one the choice table names for that need.
 - [ ] No file in the Virtari target changed, or the change is one of the two allowed kinds and is listed.
 - [ ] No class starts with `vds-` except literal `vds-u-*` utilities, and no selector reaches into a component.
+- [ ] Only the components and the one surface mode the work uses were installed.
 - [ ] The check for the platform passes with no new exception: `virtari check`, the native check, or `design.audit`.

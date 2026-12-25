@@ -25,7 +25,7 @@ import {
 } from "../../drawer";
 import { Input } from "../../input";
 import { Switch } from "../../switch";
-import { cn } from "../../../lib/utils";
+import { cn } from "../../../lib/utils/cn";
 import { IconGripVertical } from "../../icons";
 
 export interface ColumnConfig {

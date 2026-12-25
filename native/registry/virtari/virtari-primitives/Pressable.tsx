@@ -1,4 +1,4 @@
-import { useCallback, useId, useState, type ReactNode, type Ref } from "react";
+import { useCallback, useId, useRef, useState, type ReactNode, type Ref } from "react";
 import {
   Platform, Pressable as RNPressable, StyleSheet, View,
   type BlurEvent, type FocusEvent, type GestureResponderEvent, type KeyDownEvent, type LayoutChangeEvent, type PressableProps as RNPressableProps, type StyleProp, type ViewStyle,
@@ -51,7 +51,11 @@ export function Pressable({
   const content = useContentStyle();
   const gradient = useId().replace(/[^\w]/g, "");
   const [state, setState] = useState<PressState>({ pressed: false, hovered: false, focusVisible: false });
-  const [box, setBox] = useState({ width: 0, height: 0 });
+  // The measured box matters to what is drawn only through the slack around a small control. Held in a ref,
+  // with the slack as state, a control that is already finger-sized does not render a second time when it is laid out.
+  const measured = useRef({ width: 0, height: 0 });
+  const [, setSlack] = useState("0,0");
+  const box = measured.current;
   const [spot, setSpot] = useState<{ x: number; y: number } | null>(null);
   const size = useSharedValue(1);
   const glow = useSharedValue(0);
@@ -62,7 +66,7 @@ export function Pressable({
     if (scale !== "none") size.value = reduced ? 1 : springTo(PRESS_SCALE[scale], "quick");
     if (light) {
       const { locationX, locationY } = event.nativeEvent;
-      setSpot({ x: Number.isFinite(locationX) ? locationX : box.width / 2, y: Number.isFinite(locationY) ? locationY : box.height / 2 });
+      setSpot({ x: Number.isFinite(locationX) ? locationX : measured.current.width / 2, y: Number.isFinite(locationY) ? locationY : measured.current.height / 2 });
       glow.value = fadeTo(1, 240);
     }
   };
@@ -86,7 +90,8 @@ export function Pressable({
   };
   const layout = (event: LayoutChangeEvent) => {
     const { width, height } = event.nativeEvent.layout;
-    setBox((now) => (now.width === width && now.height === height ? now : { width, height }));
+    measured.current = { width, height };
+    setSlack(width ? `${Math.max(0, theme.targetMin - width)},${Math.max(0, theme.targetMin - height)}` : "0,0");
   };
 
   const transform = useAnimatedStyle(() => ({ transform: [{ scale: size.value }] }));

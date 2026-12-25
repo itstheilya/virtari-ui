@@ -1,4 +1,6 @@
-import { cn, prefersReducedMotion, useComposedRefs } from "../../lib/utils";
+import { cn } from "../../lib/utils/cn";
+import { prefersReducedMotion } from "../../lib/utils/spring";
+import { useComposedRefs } from "../../lib/utils/useComposedRefs";
 import {
   Children,
   useState,

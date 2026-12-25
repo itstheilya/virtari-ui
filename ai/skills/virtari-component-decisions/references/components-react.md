@@ -78,6 +78,15 @@ One row per package. Read the package skill for exact exports and props.
 | `virtari-react-textarea` | `Textarea`, `TextareaField` | Native multiline text input and a labeled field wrapper with linked metadata. |
 | `virtari-react-toggle` | `Toggle` | A persistent pressed-state action button. |
 
+## foundation
+
+| Skill | Main exports | Use for |
+| --- | --- | --- |
+| `virtari-surface-bordered` | no component | The bordered surface mode as its own install, for data-heavy screens such as tables, settings and admin tools. Surfaces separate by a line. |
+| `virtari-surface-elevated` | no component | The elevated surface mode as its own install, for card-based and marketing layouts. Surfaces separate by a shadow. |
+| `virtari-surface-glass` | no component | The glass surface mode as its own install, for interfaces over media or a colorful backdrop. Surfaces separate by a blurred backdrop. |
+| `virtari-surface-liquid-glass` | no component | The liquid glass surface mode as its own install, for interfaces that should look like one lit sheet of glass. Surfaces separate by liquid glass, on surfaces and controls. |
+
 ## foundations
 
 | Skill | Main exports | Use for |

@@ -1,7 +1,7 @@
 import { Badge } from "../../badge";
 import type { BadgeVariant } from "../../badge";
 import type { ReactNode } from "react";
-import { cn } from "../../../lib/utils";
+import { cn } from "../../../lib/utils/cn";
 
 export interface BadgeCellProps {
   variant?: BadgeVariant;

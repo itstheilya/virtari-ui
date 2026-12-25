@@ -1,4 +1,4 @@
-import { cn } from "../../lib/utils";
+import { cn } from "../../lib/utils/cn";
 import type { CSSProperties, Ref } from "react";
 
 export interface SkeletonProps extends React.HTMLAttributes<HTMLDivElement> {

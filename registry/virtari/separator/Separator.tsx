@@ -1,4 +1,4 @@
-import { cn } from "../../lib/utils";
+import { cn } from "../../lib/utils/cn";
 import { useId, type ComponentRef, type Ref } from "react";
 import * as SeparatorPrimitive from "../../lib/primitives/separator";
 

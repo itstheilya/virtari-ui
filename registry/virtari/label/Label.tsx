@@ -1,4 +1,4 @@
-import { cn } from "../../lib/utils";
+import { cn } from "../../lib/utils/cn";
 import type { ComponentRef, Ref } from "react";
 import * as LabelPrimitive from "../../lib/primitives/label";
 

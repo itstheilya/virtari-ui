@@ -9,7 +9,7 @@ import {
   type MouseEvent,
 } from "react";
 import * as ToastPrimitive from "../../lib/primitives/toast";
-import { cn } from "../../lib/utils";
+import { cn } from "../../lib/utils/cn";
 import { toastStore } from "./store";
 import { ToastItem, type ToastLayout } from "./ToastItem";
 import type { ToastData, ToasterProps, ToastPosition } from "./types";

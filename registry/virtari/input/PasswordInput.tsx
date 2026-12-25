@@ -5,7 +5,9 @@ import {
   IconEye,
   IconEyeOff,
 } from "../icons";
-import { cn, useComposedRefs, useFormReset } from "../../lib/utils";
+import { cn } from "../../lib/utils/cn";
+import { useComposedRefs } from "../../lib/utils/useComposedRefs";
+import { useFormReset } from "../../lib/utils/useFormReset";
 import {
   useEffect,
   useId,

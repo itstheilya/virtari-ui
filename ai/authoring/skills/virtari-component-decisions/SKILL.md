@@ -26,6 +26,13 @@ Never: change a component's look by editing it, reach into its classes or DOM fr
 
 A need that is not in the table is looked up in the full component list before anything is built.
 
+## Install only what is used
+
+- One item per need: `virtari add <item>` when a screen needs it, never the whole collection.
+- One surface mode: tonal is in the base, the others are `virtari add surface-<mode>`. More than one only when users can switch.
+- A component never imports a mode or selects on a mode's name.
+- Heavy parts load on demand, and nothing heavy goes into the base packages.
+
 ## Classes
 
 - `vds-u-*`: only literal utilities that exist. Layout, spacing, sizing and overflow.
@@ -43,4 +50,5 @@ A need that is not in the table is looked up in the full component list before a
 - [ ] Every component is the one the table names for that need.
 - [ ] No file in the Virtari target changed, or the change is allowed and listed.
 - [ ] No selector reaches into a component and no own name starts with `vds-`.
+- [ ] Only the components and the one surface mode the work uses were installed.
 - [ ] The check for the platform passes with no new exception.

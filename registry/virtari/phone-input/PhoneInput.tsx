@@ -1,5 +1,7 @@
 import { forwardRef } from "react";
-import { cn, useComposedRefs, useFormReset } from "../../lib/utils";
+import { cn } from "../../lib/utils/cn";
+import { useComposedRefs } from "../../lib/utils/useComposedRefs";
+import { useFormReset } from "../../lib/utils/useFormReset";
 import { Input, type InputProps } from "../input";
 import type { CountryCode } from "../flag";
 import {

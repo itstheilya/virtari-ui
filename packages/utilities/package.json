@@ -27,10 +27,15 @@
     "*.css"
   ],
   "exports": {
-    ".": "./dist/utilities.css"
+    ".": "./dist/utilities.css",
+    "./purge": "./purge.mjs"
+  },
+  "bin": {
+    "virtari-utilities-purge": "./purge.mjs"
   },
   "files": [
     "dist",
+    "purge.mjs",
     "README.md",
     "LICENSE"
   ],

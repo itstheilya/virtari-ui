@@ -1,4 +1,4 @@
-import { SPRINGS, prefersReducedMotion, stepSpring } from "../../lib/utils";
+import { SPRINGS, prefersReducedMotion, stepSpring } from "../../lib/utils/spring";
 
 /* A dismissed drawer leaves a little faster than one that settles, and never bounces. */
 const RELEASE_CLOSE = { omega: 20, zeta: 1 };

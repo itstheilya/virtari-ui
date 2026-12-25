@@ -1,0 +1,50 @@
+@layer tokens {
+  /*
+   * Elevated: a surface separates by its shadow. The light canvas is one step
+   * darker than the cards on it; dark lifts the surface instead.
+   */
+  :root, [data-theme] {
+    --vds-color-mode-canvas-elevated: var(--vds-color-neutral-2);
+    --vds-color-mode-surface-elevated: var(--vds-color-neutral-1);
+    --vds-color-mode-field-elevated: var(--vds-color-neutral-1);
+    --vds-color-mode-elevated-highlight: transparent;
+    --vds-color-mode-elevated-outline: transparent;
+  }
+  [data-theme="dark"], [data-theme="dark-oled"] {
+    --vds-color-mode-canvas-elevated: var(--vds-color-neutral-1);
+    --vds-color-mode-surface-elevated: var(--vds-color-neutral-3);
+    --vds-color-mode-field-elevated: var(--vds-color-neutral-2);
+    --vds-color-mode-elevated-highlight: oklch(1 0 0 / 0.06);
+  }
+  /* Shadows vanish on pure black, so elevated surfaces get a hairline. */
+  [data-theme="dark-oled"] { --vds-color-mode-elevated-outline: var(--vds-color-white-a2); }
+
+  /* Empty is on, initial is off: an invalid variable takes the fallback. */
+  [data-surface-style] { --_vds-on-elevated: initial; }
+  [data-surface-style="elevated"] {
+    --_vds-on-elevated: ;
+    --_vds-surface-elevated: 1;
+  }
+
+  /* Declared again at every boundary, see tokens/src/surface-styles.css. */
+  [data-theme], [data-surface-style], [data-field-tone] {
+    --_vds-elevated-canvas-bg: var(--_vds-on-elevated) var(--vds-color-mode-canvas-elevated);
+    --_vds-elevated-surface-bg: var(--_vds-on-elevated) var(--vds-color-mode-surface-elevated);
+    --_vds-elevated-navigation-bg: var(--_vds-on-elevated) var(--vds-color-mode-surface-elevated);
+    --_vds-elevated-surface-border: var(--_vds-on-elevated) var(--vds-color-mode-elevated-outline);
+    --_vds-elevated-navigation-border: var(--_vds-on-elevated) var(--vds-color-mode-elevated-outline);
+    --_vds-elevated-field-rest-bg: var(--_vds-on-elevated) var(--vds-color-mode-field-elevated);
+    --_vds-elevated-surface-shadow: var(--_vds-on-elevated)
+      0 1px 3px 0 oklch(var(--vds-shadow-ink) / calc(0.1 * var(--vds-shadow-strength))),
+      0 1px 2px -1px oklch(var(--vds-shadow-ink) / calc(0.1 * var(--vds-shadow-strength))),
+      inset 0 1px 0 0 var(--vds-color-mode-elevated-highlight);
+    --_vds-elevated-navigation-shadow: var(--_vds-on-elevated)
+      0 1px 2px 0 oklch(var(--vds-shadow-ink) / calc(0.05 * var(--vds-shadow-strength))),
+      inset 0 1px 0 0 var(--vds-color-mode-elevated-highlight);
+    --_vds-elevated-overlay-shadow: var(--_vds-on-elevated)
+      0 10px 15px -3px oklch(var(--vds-shadow-ink) / calc(0.1 * var(--vds-shadow-strength))),
+      0 4px 6px -4px oklch(var(--vds-shadow-ink) / calc(0.1 * var(--vds-shadow-strength))),
+      inset 0 1px 0 0 var(--vds-color-mode-elevated-highlight);
+    --_vds-elevated-field-shadow: var(--_vds-on-elevated) 0 1px 2px 0 oklch(var(--vds-shadow-ink) / calc(0.05 * var(--vds-shadow-strength)));
+  }
+}

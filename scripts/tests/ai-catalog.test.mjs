@@ -7,11 +7,13 @@ import { fileURLToPath } from 'node:url';
 import ts from 'typescript';
 import postcss from 'postcss';
 import { RULES, checkSources, inventoryFromStyles } from '../../packages/cli/bin/check.mjs';
+import { readSources, skillFiles } from '../ai-sources.mjs';
 
 const root=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'../..');
 const read=p=>fs.readFileSync(path.join(root,p),'utf8').replace(/\r\n/g,'\n');
 const catalog=JSON.parse(read('ai/catalog.json'));
-const sources=JSON.parse(read('ai/sources.json'));
+// The source text is read from the repository files the catalog names; it is not committed a second time.
+const sources=readSources(root,catalog);
 function files(dir) {return fs.readdirSync(path.join(root,dir),{withFileTypes:true}).flatMap(e=>e.isDirectory()?files(`${dir}/${e.name}`):[`${dir}/${e.name}`]);}
 
 test('every workspace design-system package has reviewed guidance and valid relations',()=>{
@@ -120,8 +122,6 @@ test('subpath APIs, dependency re-exports and callable utility signatures are di
 });
 
 test('static documentation and UI use the same catalog snapshot',()=>{
-  assert.deepEqual(JSON.parse(read('apps/docs/public/ai/catalog.json')),catalog);
-  assert.deepEqual(JSON.parse(read('apps/docs/public/ai/sources.json')),sources);
   assert.deepEqual(JSON.parse(read('apps/docs/src/data/generatedUtilities.json')).utilities,catalog.utilities);
   assert.deepEqual(JSON.parse(read('apps/docs/src/data/generatedTokens.json')).tokens,catalog.tokens);
 });
@@ -140,8 +140,8 @@ test('every checked rule, surface mode and motion role is a catalog record tied 
   const design=catalog.rules.filter(r=>r.area==='design-file');
   assert.ok(design.length>=10);
   assert.ok(design.some(r=>r.checkedBy.startsWith('design.audit'))&&design.some(r=>!r.automatic));
-  const styles=new Set(Array.from(read('packages/tokens/src/surface-styles.css').matchAll(/\[data-surface-style="([a-z-]+)"\]/g),m=>m[1]));
-  assert.deepEqual(catalog.modes.map(m=>m.id).sort(),[...styles].sort());
+  const styles=fs.readdirSync(new URL('../../packages/',import.meta.url)).filter(d=>d.startsWith('surface-')).map(d=>d.slice(8));
+  assert.deepEqual(catalog.modes.map(m=>m.id).sort(),['tonal',...styles].sort());
   assert.equal(catalog.modes.length,5);
   for(const m of catalog.modes) {assert.ok(m.separatesBy&&m.useFor&&m.never&&m.guidance.length&&m.pitfalls.length,m.id);assert.ok(m.tokenNames.length,m.id);}
   const tokenNames=new Set(catalog.tokens.map(t=>t.name));
@@ -194,5 +194,44 @@ test('authored skills cover the three areas and their recipes pass the design-ru
     assert.ok(pkg,`${p}: no package for ${m[2]}`);
     const names=new Set([...pkg.publicSymbols.map(x=>x.name),...pkg.externalReexports.flatMap(e=>JSON.parse(sources[e.symbolsSourceId]).symbols.map(x=>x.name))]);
     for(const name of m[1].split(',').map(x=>x.trim().replace(/^type\s+/,'')).filter(Boolean)) assert.ok(names.has(name),`${p}: ${name} is not exported by ${pkg.id}`);
+  }
+});
+
+test('generated knowledge is committed once, and a shared document has one copy per area',()=>{
+  const generated=JSON.parse(read('ai/generated-files.json'));
+  // The CLI package and the documentation site take their skills from ai/skills when they are built.
+  for(const p of generated) assert.ok(!p.startsWith('packages/cli/skills/')&&!p.startsWith('apps/docs/public/ai/skills/')&&!/sources\.json$/.test(p)&&p!=='apps/docs/public/ai/catalog.json',p);
+  assert.deepEqual(skillFiles(root).map(([name])=>`ai/skills/${name}`).sort(),generated.filter(p=>p.startsWith('ai/skills/')).sort());
+  const seen=new Map();
+  for(const [name,file] of skillFiles(root)) {
+    const text=fs.readFileSync(file,'utf8');
+    if(text.length<2000) continue;
+    const digest=crypto.createHash('sha256').update(text).digest('hex');
+    assert.ok(!seen.has(digest),`${name} repeats ${seen.get(digest)}`);
+    seen.set(digest,name);
+  }
+  const index=JSON.parse(read('ai/skills/index.json'));
+  const names=new Set(index.map(s=>s.name));
+  for(const doc of ['design-language.md','color-system.md','surface-styles.md','radius-audit.md','component-quality.md','nested-surfaces.md','source-registry.md']) {
+    assert.equal(read(`ai/skills/virtari-design-system/references/${doc}`),read(`docs/${doc}`),doc);
+    assert.deepEqual(skillFiles(root).filter(([name])=>name.endsWith(`/${doc}`)).map(([name])=>name),[`virtari-design-system/references/${doc}`]);
+  }
+  for(const s of index) {
+    // A skill that links into another skill names it, so the CLI installs the two together.
+    const linked=new Set();
+    for(const [name,file] of skillFiles(root).filter(([name])=>name.startsWith(`${s.name}/`)&&name.endsWith('.md'))) {
+      const plain=fs.readFileSync(file,'utf8').replace(/^(`{3,})[^\n]*\n[\s\S]*?^\1\s*$/gm,'');
+      for(const m of plain.matchAll(/\]\(((?:\.\.\/)+)(virtari-[a-z0-9-]+)\//g)) {
+        assert.equal(path.posix.normalize(`${path.posix.dirname(name)}/${m[1]}`),'./',`${name}: a link to another skill must go through the bundle root`);
+        linked.add(m[2]);
+      }
+    }
+    linked.delete(s.name);
+    assert.deepEqual([...linked].sort(),(s.requires??[]).slice().sort(),s.name);
+    for(const id of s.requires??[]) assert.ok(names.has(id),`${s.name} requires ${id}`);
+    if(s.kind==='package') {
+      assert.ok(catalog.packages.some(p=>p.id===s.packageId),s.name);
+      assert.match(read(`ai/skills/${s.name}/SKILL.md`),/\n## Always\n\n- /,`${s.name}: the rules that always apply are in SKILL.md`);
+    }
   }
 });

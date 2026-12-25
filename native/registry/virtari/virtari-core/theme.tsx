@@ -1,6 +1,7 @@
 import { createContext, useContext, useMemo, type ReactNode } from "react";
 import { Platform, StyleSheet, View, type ImageStyle, type TextStyle, type ViewProps, type ViewStyle } from "react-native";
 import { createTheme, mergeColors, type Theme, type ThemeOptions } from "../tokens";
+import { useSettled } from "./settled";
 
 export type Direction = "ltr" | "rtl";
 
@@ -52,7 +53,7 @@ export interface ThemeScopeProps extends ThemeOptions, Pick<ViewProps, "style"> 
 /** Changes the theme for one part of the tree. Anything not given is inherited, and overlays opened inside keep it. */
 export function ThemeScope({ children, style, dir, scheme, radius, surfaceStyle, density, colors, fonts, highContrast, reduceTransparency }: ThemeScopeProps) {
   const parent = useEnvironment();
-  const value = useMemo<Environment>(() => {
+  const made = useMemo<Environment>(() => {
     const given = Object.fromEntries(
       Object.entries({ scheme, radius, surfaceStyle, density, highContrast, reduceTransparency }).filter(([, v]) => v !== undefined),
     );
@@ -63,6 +64,7 @@ export function ThemeScope({ children, style, dir, scheme, radius, surfaceStyle,
     };
     return { ...parent, options, theme: createTheme(options), direction: dir ?? parent.direction };
   }, [parent, dir, scheme, radius, surfaceStyle, density, colors, fonts, highContrast, reduceTransparency]);
+  const value = useSettled(made);
   return (
     <EnvironmentContext.Provider value={value}>
       <View {...directionProps(value.direction)} style={[{ direction: value.direction }, style]}>{children}</View>

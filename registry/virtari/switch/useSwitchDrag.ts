@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useMemo, useRef } from "react";
 import { flushSync } from "react-dom";
-import { prefersReducedMotion, rubberBand } from "../../lib/utils";
+import { prefersReducedMotion, rubberBand } from "../../lib/utils/spring";
 
 const DRAG_THRESHOLD_PX = 6;
 const VELOCITY_WINDOW_MS = 80;

@@ -3,6 +3,7 @@ import { flushSync } from "react-dom";
 import { Textarea, TextareaField } from "@virtari-packages/react-textarea";
 import "@virtari-packages/core";
 import "@virtari-packages/tokens";
+import './surfaces.css';
 import "@virtari-packages/react-textarea/styles";
 
 const root = createRoot(document.getElementById("root")!);

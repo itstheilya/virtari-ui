@@ -7,7 +7,7 @@ import {
   IconLayoutList,
   IconTable,
 } from "../../icons";
-import { cn } from "../../../lib/utils";
+import { cn } from "../../../lib/utils/cn";
 
 import { useDataTableContext } from "../DataTableContext";
 import type { DataTableViewMode } from "../types";

@@ -14,6 +14,16 @@ Version: 0.3.0. Export entry points (exact package.json map):
       "default": "./dist/index.cjs"
     }
   },
+  "./dynamic": {
+    "import": {
+      "types": "./dist/dynamic.d.ts",
+      "default": "./dist/dynamic.js"
+    },
+    "require": {
+      "types": "./dist/dynamic.d.cts",
+      "default": "./dist/dynamic.cjs"
+    }
+  },
   "./styles": {
     "style": "./dist/Flag.css",
     "default": "./dist/Flag.css"
@@ -308,8 +318,28 @@ Use CSS entry points only if they appear in this map. Foundation CSS packages ex
 - `FlagZa` (export) from `@virtari-packages/react-flag`; source: `packages/react-flag/src/generated/index.ts`.
 - `FlagZm` (export) from `@virtari-packages/react-flag`; source: `packages/react-flag/src/generated/index.ts`.
 - `FlagZw` (export) from `@virtari-packages/react-flag`; source: `packages/react-flag/src/generated/index.ts`.
+- `Flag` (export) from `@virtari-packages/react-flag/dynamic`; source: `packages/react-flag/src/dynamic.ts`.
+- `FlagProps` (type) from `@virtari-packages/react-flag/dynamic`; source: `packages/react-flag/src/dynamic.ts`.
+- `FlagCoreProps` (type) from `@virtari-packages/react-flag/dynamic`; source: `packages/react-flag/src/dynamic.ts`.
+- `FlagSize` (type) from `@virtari-packages/react-flag/dynamic`; source: `packages/react-flag/src/dynamic.ts`.
+- `countryCodes` (export) from `@virtari-packages/react-flag/dynamic`; source: `packages/react-flag/src/dynamic.ts`.
+- `hasFlag` (export) from `@virtari-packages/react-flag/dynamic`; source: `packages/react-flag/src/dynamic.ts`.
+- `CountryCode` (type) from `@virtari-packages/react-flag/dynamic`; source: `packages/react-flag/src/dynamic.ts`.
+- `flagManifest` (export) from `@virtari-packages/react-flag/dynamic`; source: `packages/react-flag/src/dynamic.ts`.
 
 ## Source type declarations
+
+Source: `packages/react-flag/src/defineFlag.tsx`
+
+```tsx
+export function defineFlag(code: string, viewBox: string, artwork: ReactNode): FC<FlagCoreProps>;
+```
+
+Source: `packages/react-flag/src/defineFlag.tsx`
+
+```tsx
+export function defineScopedFlag(code: string, viewBox: string, artwork: (uid: string) => ReactNode): FC<FlagCoreProps>;
+```
 
 Source: `packages/react-flag/src/Flag.tsx`
 
@@ -361,6 +391,8 @@ export function hasFlag(code: string): code is CountryCode;
 
 ## Source files
 
+- `packages/react-flag/src/defineFlag.tsx`
+- `packages/react-flag/src/dynamic.ts`
 - `packages/react-flag/src/Flag.css`
 - `packages/react-flag/src/Flag.tokens.css`
 - `packages/react-flag/src/Flag.tsx`

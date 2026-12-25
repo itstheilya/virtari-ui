@@ -1,7 +1,10 @@
 import { forwardRef, useEffect, useState } from "react";
 import type { ComponentPropsWithoutRef, ReactNode } from "react";
 import { Command as CommandPrimitive } from "cmdk";
-import { cn, controlText, useComposedRefs, useTravelingHighlight } from "../../lib/utils";
+import { cn } from "../../lib/utils/cn";
+import { controlText } from "../../lib/utils/controlText";
+import { useComposedRefs } from "../../lib/utils/useComposedRefs";
+import { useTravelingHighlight } from "../../lib/utils/useTravelingHighlight";
 import { KbdShortcut } from "../kbd";
 
 /* ────────────────────────────────────────────────────────────

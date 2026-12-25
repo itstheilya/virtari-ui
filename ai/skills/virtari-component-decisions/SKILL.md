@@ -95,6 +95,13 @@ Never: change a component's look by editing it, reach into its classes or DOM fr
 
 A need that is not in the table is looked up in the full component list before anything is built.
 
+## Install only what is used
+
+- One item per need: `virtari add <item>` when a screen needs it, never the whole collection.
+- One surface mode: tonal is in the base, the others are `virtari add surface-<mode>`. More than one only when users can switch.
+- A component never imports a mode or selects on a mode's name.
+- Heavy parts load on demand, and nothing heavy goes into the base packages.
+
 ## Classes
 
 - `vds-u-*`: only literal utilities that exist. Layout, spacing, sizing and overflow.
@@ -118,6 +125,11 @@ A need that is not in the table is looked up in the full component list before a
 | VCP010 | an application class, token or component name that starts with `vds-` or `--vds-` | the application's own prefix | review |
 | VCP011 | a new component without its states, keyboard support, accessible name, right-to-left, reduced motion or narrow-width behavior | add what is missing before reporting the work as done | review |
 | VCP012 | a dialog, drawer or alert dialog opened from another one | steps inside one dialog, or a full page | review |
+| VCP014 | the whole collection installed, or a component installed that no screen uses | `virtari add <item>` for each need, when it arises | review |
+| VCP015 | more than one surface mode installed in an application whose users cannot switch modes | install the one mode the application uses | review |
+| VCP016 | a component that imports a surface mode, or a selector or branch on a mode's name inside a component | read the shared surface, field and control roles | review |
+| VCP017 | a heavy dependency or mode-only code added to `tokens`, `core`, `utils` or `primitives`, or a heavy part imported at the top of a common component | the mode's own package, or load it on demand | review |
+| VCP018 | a limit in `scripts/weight-budget.json` raised to make `pnpm weight:check` pass, without a written reason | make the change smaller, or ask the person | review |
 | VCP013 | a `virtari-allow` comment, a deleted or loosened test, or a changed rule added to make a check pass | fix the cause, or ask the person | review |
 
 ## Before reporting
@@ -126,4 +138,5 @@ A need that is not in the table is looked up in the full component list before a
 - [ ] Every component is the one the table names for that need.
 - [ ] No file in the Virtari target changed, or the change is allowed and listed.
 - [ ] No selector reaches into a component and no own name starts with `vds-`.
+- [ ] Only the components and the one surface mode the work uses were installed.
 - [ ] The check for the platform passes with no new exception.

@@ -8,6 +8,7 @@ From the repository root:
 
 ```sh
 pnpm install
+pnpm build
 pnpm ai:build
 pnpm mcp:build
 pnpm mcp:test
@@ -28,7 +29,7 @@ Add the following server definition to an MCP host that supports launching local
 
 On Windows a forward-slash path such as `C:/work/virtari-design-system/apps/mcp/dist/server.mjs` is valid. If the host cannot find Node, use its absolute executable path for `command`. Launch the executable directly; package-manager progress output must not enter MCP stdout.
 
-The build copies a verified `catalog.json` and `sources.json` into `dist/data`. Runtime loading is relative to the executable, so the host's working directory does not matter. It does not read the checkout's current source; rebuild after regenerating knowledge. The package includes `dist` and runtime dependencies when installed from a locally packed archive; copying `dist` alone does not install SDK dependencies. The package is private and has not been published.
+The build copies `catalog.json` into `dist/data` and writes `sources.json` beside it from the repository files the catalog names, verifying each digest. Sources that a package build generates, such as the flags, must exist: run `pnpm build` before `pnpm mcp:build` in a fresh checkout. Runtime loading is relative to the executable, so the host's working directory does not matter. It does not read the checkout's current source; rebuild after regenerating knowledge. The package includes `dist` and runtime dependencies when installed from a locally packed archive; copying `dist` alone does not install SDK dependencies. The package is private and has not been published.
 
 ## Tools
 
