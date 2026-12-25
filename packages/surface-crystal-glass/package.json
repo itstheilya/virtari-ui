@@ -1,6 +1,6 @@
 {
   "name": "@virtari-packages/surface-crystal-glass",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Crystal glass for Virtari: liquid glass that is light enough for a long page on a phone. What moves under the finger is live, the rest is drawn once. Install only the modes an application uses.",
   "license": "MIT",
   "author": "Virtari",

@@ -1,6 +1,6 @@
 {
   "name": "@virtari-packages/surface-glass",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "The glass surface mode for Virtari: separate surfaces by a blurred backdrop. Install only the modes an application uses.",
   "license": "MIT",
   "author": "Virtari",

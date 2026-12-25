@@ -1,6 +1,6 @@
 {
   "name": "@virtari-packages/react-theme-switch",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Virtari theme switch: eight animated light and dark switches, and page transitions that carry the new theme in behind a wave.",
   "license": "MIT",
   "author": "Virtari",
