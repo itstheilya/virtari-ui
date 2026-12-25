@@ -161,6 +161,7 @@ export function BottomNav({
             : { paddingBottom: safeArea && !floating ? insets.bottom : 0, paddingHorizontal: floating || !safeArea ? 0 : Math.max(insets.left, insets.right) },
         ]}
       >
+        {paint.wash ? <View pointerEvents="none" style={[StyleSheet.absoluteFill, { borderRadius: paint.barRadius, backgroundColor: paint.wash }]} /> : null}
         <GestureDetector gesture={travel.gesture} touchAction={rail ? "pan-x" : "pan-y"}>
           <View
             key={`${variant}-${size}-${layout}`}
@@ -170,7 +171,7 @@ export function BottomNav({
           >
             {marked ? (
               <View pointerEvents="none" {...directionProps("ltr")} style={[StyleSheet.absoluteFill, PHYSICAL]}>
-                <Animated.View style={[{ backgroundColor: paint.markFill, borderRadius: paint.markRadius }, travel.indicatorStyle]} />
+                <Animated.View style={[{ backgroundColor: paint.markFill, borderRadius: paint.markRadius, boxShadow: paint.markShadow }, travel.indicatorStyle]} />
               </View>
             ) : null}
             <BottomNavContext.Provider value={context}>{children}</BottomNavContext.Provider>

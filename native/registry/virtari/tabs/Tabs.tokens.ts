@@ -1,5 +1,5 @@
-import { innerRadius, type ControlSize, type TextSize, type Theme } from "../../lib/core";
-import { glassPill, type TravelBox } from "../../lib/travel";
+import { glassSelection, innerRadius, type ControlSize, type TextSize, type Theme } from "../../lib/core";
+import type { TravelBox } from "../../lib/travel";
 
 export type TabsVariant = "underline" | "line" | "pills" | "segmented" | "boxed" | "bordered" | "solid" | "soft" | "ghost";
 export type TabsSize = ControlSize;
@@ -34,6 +34,8 @@ export interface TabsPaint {
   inset: number;
   trackFill: string;
   trackRadius: number;
+  /** Laid into the glass of the track. */
+  trackDye?: string;
   /** The side a hairline runs along, in reading terms. */
   rule: "after" | "before" | null;
   triggerRadius: number;
@@ -52,8 +54,11 @@ export interface TabsPaint {
   ruleColor: string;
 }
 
-/** `glass`: the track is drawn as glass (`useControlGlass()`). Only the segmented track is filled, so only it changes. */
-export function tabsPaint(theme: Theme, variant: TabsVariant, vertical: boolean, glass = false): TabsPaint {
+/**
+ * `glass`: the track is drawn as glass (`useControlGlass()`), which only the filled, segmented one is.
+ * `glassMode`: the mode has glass controls (`useGlassMode()`), so a quiet selection on the bare page is made stronger.
+ */
+export function tabsPaint(theme: Theme, variant: TabsVariant, vertical: boolean, glass = false, glassMode = false): TabsPaint {
   const { color, radius, space } = theme;
   const base: TabsPaint = {
     gap: space[1], inset: 0, trackFill: "transparent", trackRadius: 0, rule: null,
@@ -70,13 +75,14 @@ export function tabsPaint(theme: Theme, variant: TabsVariant, vertical: boolean,
       return { ...base, triggerRadius: radius.badge, indicatorRadius: radius.badge, inkActive: color.onPrimary };
     case "segmented": {
       // A column of short rows would curve under its first and last label as a capsule, so its corner stops at 24.
-      // A track of glass is a capsule, and its selection a soft darker pill. Only primary ink reads on it.
+      // A track of glass is a capsule, and its selection a raised, nearly opaque pill lighter than it.
       const track = vertical ? Math.min(radius.segmented, radius[7]) : glass ? radius.full : radius.segmented;
       const tile = innerRadius(track, space[1]);
       if (glass) {
+        const selection = glassSelection(theme);
         return {
-          ...base, gap: 0, inset: space[1], trackRadius: track, triggerRadius: tile, ink: color.text,
-          indicatorFill: glassPill(theme), indicatorRadius: tile,
+          ...base, gap: 0, inset: space[1], trackRadius: track, trackDye: selection.track, triggerRadius: tile, ink: selection.quietInk,
+          inkActive: selection.ink, inkRaised: selection.ink, indicatorFill: selection.fill, indicatorShadow: selection.shadow, indicatorRadius: tile,
         };
       }
       return {
@@ -97,9 +103,10 @@ export function tabsPaint(theme: Theme, variant: TabsVariant, vertical: boolean,
     case "solid":
       return { ...base, inkActive: color.onPrimary };
     case "soft":
+      if (glassMode) return { ...base, indicatorFill: color.primaryContainer, inkActive: color.onPrimaryContainer, inkRaised: color.primaryText };
       return { ...base, indicatorFill: color.primaryBg, inkActive: color.primaryText, inkRaised: color.primaryText };
     case "ghost":
-      return { ...base, indicatorFill: color.bgMuted };
+      return { ...base, indicatorFill: glassMode ? theme.palette.neutral.a4 : color.bgMuted };
   }
 }
 

@@ -25,6 +25,7 @@ React Native package of Virtari Native (snapshot 0.1.0). It mirrors the web pack
 - In a rail the label and badge are still read out, a badge shows as a dot, and submenus open beside the icon with the label as heading.
 - NavMega shows as many of its columns as fit, usually two on a phone.
 - The underline, reveal, dot and tab variants mark the current item with a line or dot and are made for horizontal navigation.
+- With liquidGlass or crystalGlass the current page is filled with the primary color in the ghost, filled and pill variants, because a tint is too faint beside glass.
 
 ## Known limits and mistakes to avoid
 

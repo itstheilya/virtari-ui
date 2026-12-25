@@ -23,7 +23,6 @@ React Native packages ship no stylesheet. Styles are objects built from the them
 - `GlassDrop` (export) from `@virtari-packages/native-travel`; source: `native/packages/native-travel/src/index.ts`.
 - `TravelDrop` (export) from `@virtari-packages/native-travel`; source: `native/packages/native-travel/src/index.ts`.
 - `dropRoom` (export) from `@virtari-packages/native-travel`; source: `native/packages/native-travel/src/index.ts`.
-- `glassPill` (export) from `@virtari-packages/native-travel`; source: `native/packages/native-travel/src/index.ts`.
 - `DropGrowth` (type) from `@virtari-packages/native-travel`; source: `native/packages/native-travel/src/index.ts`.
 - `GlassDropProps` (type) from `@virtari-packages/native-travel`; source: `native/packages/native-travel/src/index.ts`.
 - `TravelDropProps` (type) from `@virtari-packages/native-travel`; source: `native/packages/native-travel/src/index.ts`.

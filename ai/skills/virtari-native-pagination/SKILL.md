@@ -24,7 +24,7 @@ React Native package of Virtari Native (snapshot 0.1.0). It mirrors the web pack
 - Rows per page is a segmented control of pageSizeOptions, because a few sizes are better seen at once on a phone than opened from a menu. Reset page to 0 when the size changes.
 - Pass labels to translate every built-in word: navigation, previous, next, page(number), rowsPerPage and range({ start, end, total }).
 - siblingCount is how many numbers show in the middle window. Left out, it is 3 on a phone and 5 or 7 where the control's own width has room for full-size cells, so it also fits a narrow column on a tablet. The window keeps its size at both ends.
-- With liquidGlass the highlight lifts into a drop of clear glass while held, dragged or on its way, and resting a finger on another number draws it over.
+- With liquidGlass or crystalGlass the current page is filled with the primary color, and the highlight lifts into a drop of clear glass while held, dragged or on its way, and resting a finger on another number draws it over.
 
 ## Known limits and mistakes to avoid
 

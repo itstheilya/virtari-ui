@@ -1,5 +1,4 @@
 import type { ControlSize, TextSize, Theme } from "../../lib/core";
-import { withAlpha } from "../../lib/utils";
 
 export type ToggleVariant = "default" | "outline";
 export type ToggleSize = Exclude<ControlSize, "3xl">;
@@ -20,10 +19,8 @@ export function togglePaint({ color }: Theme, variant: ToggleVariant, on: boolea
   return { background: pressed ? color.bgMuted : "transparent", border: variant === "outline" ? color.borderInteractive : "transparent", ink: pressed ? color.text : color.textMuted };
 }
 
-/** How strongly the color of a pressed toggle is laid into its glass. */
-export const TOGGLE_DYE = 0.3;
-
-/** A toggle in liquid glass: no fill or edge of its own, the text color for a label, and a dye that says it is on. */
-export function toggleGlass({ color }: Theme) {
-  return { background: "transparent", border: "transparent", ink: color.text, dye: withAlpha(color.primarySolid, TOGGLE_DYE) };
+/** In a mode with glass controls: clear glass with the text color for a label while off, filled with the primary color while on. */
+export function toggleGlass({ color }: Theme, on: boolean, pressed: boolean) {
+  if (on) return { background: pressed ? color.primarySolidActive : color.primarySolid, border: "transparent", ink: color.onPrimary };
+  return { background: "transparent", border: "transparent", ink: color.text };
 }

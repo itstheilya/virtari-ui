@@ -111,6 +111,8 @@ export interface TabsPaint {
   inset: number;
   trackFill: string;
   trackRadius: number;
+  /** Laid into the glass of the track. */
+  trackDye?: string;
   /** The side a hairline runs along, in reading terms. */
   rule: "after" | "before" | null;
   triggerRadius: number;
@@ -133,7 +135,7 @@ export interface TabsPaint {
 Source: `native/packages/native-tabs/src/Tabs.tokens.ts`
 
 ```tsx
-export function tabsPaint(theme: Theme, variant: TabsVariant, vertical: boolean, glass = false): TabsPaint;
+export function tabsPaint(theme: Theme, variant: TabsVariant, vertical: boolean, glass = false, glassMode = false): TabsPaint;
 ```
 
 Source: `native/packages/native-tabs/src/Tabs.tokens.ts`

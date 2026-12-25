@@ -1,5 +1,7 @@
 import { fireEvent, render, screen } from "@virtari-packages/native-test";
-import { Text } from "react-native";
+import { StyleSheet, Text } from "react-native";
+import { createTheme } from "@virtari-packages/native-core";
+import { glass } from "../../native-primitives/test/glassMode";
 import { Nav, NavGroup, NavHostContext, NavItem, NavList, NavMega, NavMegaSection, NavSubmenu, isActivePath } from "../src";
 
 const settings = (
@@ -58,4 +60,16 @@ test("a mega panel opens from a horizontal bar", async () => {
   );
   await fireEvent.press(screen.getByRole("button", { name: "Products" }));
   expect(await screen.findByText("Build", { hidden: true } as never)).toBeTruthy();
+});
+
+test("in a glass mode the block of the current page is filled with the primary color", async () => {
+  const { color } = createTheme();
+  const ink = () => StyleSheet.flatten(screen.getByText("Inbox").props.style).color;
+  const list = <Nav currentPath="/inbox"><NavList><NavItem href="/inbox" label="Inbox" /></NavList></Nav>;
+  const view = await render(list, glass);
+  expect(StyleSheet.flatten(screen.getByRole("link").props.style).backgroundColor).toBe(color.primarySolid);
+  expect(ink()).toBe(color.onPrimary);
+  await view.unmount();
+  await render(list);
+  expect(ink()).toBe(color.onPrimaryContainer);
 });

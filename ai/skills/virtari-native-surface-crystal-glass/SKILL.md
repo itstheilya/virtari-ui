@@ -24,6 +24,7 @@ React Native package of Virtari Native (snapshot 0.1.0). It has no web twin; the
 - On iOS, Android 12 and older, and the web nothing can hold a picture, so what scrolls is the tint at the contrast floor with a shine from the top and a lit rim (crystalRim). test/contrast.test.ts holds muted text on it to 4.5:1 with the shine counted.
 - Android records only the live pieces while a page scrolls: one, the bar, in a list of cards with a button in each. Held glass is live while it comes into view, recorded again when things rest (or about once a second while something never rests), and only moved in between. Light glass is drawn once.
 - A card casts its own low shadow on every system, because the system's glass does not draw it.
+- What is selected looks as it does in liquid glass: a raised, nearly opaque fill on a track, the primary color on a part that stands alone.
 
 ## Known limits and mistakes to avoid
 

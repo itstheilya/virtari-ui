@@ -212,6 +212,7 @@ A glass mode brings its own material, so nothing else is passed to the provider.
 - A field always has a 3:1 cue: a full border in `bordered` and `liquid-glass`, a bottom line in the other modes. The field component draws it; never remove it and never add a second one.
 - `Surface` never blurs inside another glass surface, and it turns secondary text primary on floating liquid glass. Do not work around either.
 - Liquid glass and crystal glass are two modes, and the person chooses. Never put one in the place of the other. In `crystalGlass` moving selections, held knobs, bars and overlays are live glass, and buttons, fields, tracks and cards hold still while the page scrolls. `liquidGlass` makes every piece live, on every device: measure a page that scrolls a list of cards on a slow phone, and say so if it drops frames.
+- On glass, what is selected is never one faint sign. On a track or a bar of glass it is a raised, nearly opaque fill lighter than the track, with a small shadow, and never a second glass. A part that stands alone (a toggle, a pill, the current page) is filled with the primary color. A chosen card has an outline, a wash and its mark, and a chosen menu row a check and a primary label. The fill differs 3:1 from its neighbor, or at least two signs differ. The components draw this. A control of your own takes `glassSelection(theme)` on a track and `useGlassMode()` when it stands alone.
 - For glass bars, content must scroll behind the bar, or there is nothing to blur.
 
 ### Elevation and layers

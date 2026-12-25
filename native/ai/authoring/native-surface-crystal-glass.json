@@ -9,7 +9,8 @@
     "What scrolls with the page (buttons, fields, tracks, cards) holds still. On Android 13 and later it is the same lens over a picture that is kept while things move, taken again 120 ms after they rest and faded in over 120 ms. A press still lights it.",
     "On iOS, Android 12 and older, and the web nothing can hold a picture, so what scrolls is the tint at the contrast floor with a shine from the top and a lit rim (crystalRim). test/contrast.test.ts holds muted text on it to 4.5:1 with the shine counted.",
     "Android records only the live pieces while a page scrolls: one, the bar, in a list of cards with a button in each. Held glass is live while it comes into view, recorded again when things rest (or about once a second while something never rests), and only moved in between. Light glass is drawn once.",
-    "A card casts its own low shadow on every system, because the system's glass does not draw it."
+    "A card casts its own low shadow on every system, because the system's glass does not draw it.",
+    "What is selected looks as it does in liquid glass: a raised, nearly opaque fill on a track, the primary color on a part that stands alone."
   ],
   "pitfalls": [
     "Held glass shows the page as it was when it last rested. Over a fixed photo or gradient it is out of place while the page scrolls, and right again once it rests.",

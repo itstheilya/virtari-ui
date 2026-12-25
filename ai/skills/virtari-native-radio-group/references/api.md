@@ -75,6 +75,12 @@ export interface SegmentedContextValue {
 }
 ```
 
+Source: `native/packages/native-radio-group/src/RadioGroup.tokens.ts`
+
+```tsx
+export function segmentedPaint(theme: Theme, glass = false);
+```
+
 Source: `native/packages/native-radio-group/src/RadioGroup.tsx`
 
 ```tsx

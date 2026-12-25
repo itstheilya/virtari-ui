@@ -216,7 +216,7 @@ export function SelectItem({ value, disabled = false, textValue, children, testI
   if (collecting) return null;
   if (mode === "menu") {
     return (
-      <MenuRow role="option" accessibilityRole={undefined} accessibilityLabel={textValue} accessibilityState={{ selected }} disabled={disabled} testID={testID} onChoose={() => choose(value)} end={<MenuCheck checked={selected} />}>
+      <MenuRow role="option" accessibilityRole={undefined} accessibilityLabel={textValue} accessibilityState={{ selected }} chosen={selected} disabled={disabled} testID={testID} onChoose={() => choose(value)} end={<MenuCheck checked={selected} />}>
         {children}
       </MenuRow>
     );

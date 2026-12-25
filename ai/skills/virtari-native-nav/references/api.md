@@ -144,13 +144,15 @@ export interface NavPaint {
   shadow?: string;
   radius: number;
   mark: ViewStyle | null;
+  /** The block is the primary color itself, so what lies on it needs another. */
+  solid?: boolean;
 }
 ```
 
 Source: `native/packages/native-nav/src/Nav.tokens.ts`
 
 ```tsx
-export function navPaint(theme: Theme, variant: NavVariant, { current, pressed, disabled }: { current: boolean; pressed: boolean; disabled: boolean }): NavPaint;
+export function navPaint(theme: Theme, variant: NavVariant, { current, pressed, disabled }: { current: boolean; pressed: boolean; disabled: boolean }, glass = false): NavPaint;
 ```
 
 Source: `native/packages/native-nav/src/Nav.tsx`

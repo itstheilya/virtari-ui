@@ -5,8 +5,7 @@
  */
 import { Platform, StyleSheet, View, type ViewStyle } from "react-native";
 import Animated, { useAnimatedStyle, type SharedValue } from "react-native-reanimated";
-import { directionProps, useGlassLens, useTheme, type GlassLens, type Theme } from "../core";
-import { withAlpha } from "../utils";
+import { directionProps, useGlassLens, useTheme, type GlassLens } from "../core";
 import type { Travel } from "./useTravel";
 
 /** How much larger the lifted drop is than the shape at rest: a share of its size, and points on top. */
@@ -16,8 +15,6 @@ export interface DropGrowth { x: number; y: number; points?: number }
 export const DROP_TRACK: DropGrowth = { x: 0.12, y: 0.35 };
 /** The selection of a bar: 16 points wider and taller. */
 export const DROP_BAR: DropGrowth = { x: 0, y: 0, points: 16 };
-/** The selection at rest on a track or a bar of glass: a soft darker pill, without a shadow. */
-export const glassPill = (theme: Theme) => withAlpha(theme.color.black, theme.isDark ? 0.34 : 0.075);
 
 /** Room a lifted drop needs past a shape `height` tall, for a parent that clips. */
 export function dropRoom(height: number, growth: DropGrowth = DROP_TRACK) {

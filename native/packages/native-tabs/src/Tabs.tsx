@@ -3,7 +3,7 @@ import { Platform, StyleSheet, View, type LayoutChangeEvent, type NativeScrollEv
 import { GestureDetector, ScrollView } from "react-native-gesture-handler";
 import Animated, { useAnimatedStyle, useSharedValue, type SharedValue } from "react-native-reanimated";
 import {
-  ContentStyleContext, ControlGlass, controlText, directionProps, useControlGlass, useDirection, useReducedMotion, useTheme, type Direction,
+  ContentStyleContext, ControlGlass, controlText, directionProps, useControlGlass, useDirection, useGlassMode, useReducedMotion, useTheme, type Direction,
 } from "@virtari-packages/native-core";
 import { Pressable, type PressableProps } from "@virtari-packages/native-primitives";
 import { TravelDrop, dropRoom, useTravel, type Travel } from "@virtari-packages/native-travel";
@@ -151,7 +151,8 @@ function List({
   const { value, rtl, boxes, pull, pullFrom, pullTo } = tabs;
   const vertical = tabs.orientation === "vertical";
   const glass = useControlGlass() && variant === "segmented";
-  const paint = useMemo(() => tabsPaint(theme, variant, vertical, glass), [theme, variant, vertical, glass]);
+  const glassMode = useGlassMode();
+  const paint = useMemo(() => tabsPaint(theme, variant, vertical, glass, glassMode), [theme, variant, vertical, glass, glassMode]);
   const boxOf = useMemo(() => indicatorBox(paint, vertical, rtl), [paint, vertical, rtl]);
 
   const travel = useTravel({
@@ -244,7 +245,7 @@ function List({
           fullWidth || vertical ? styles.grow : null,
         ]}
       >
-        {glass ? <ControlGlass radius={vertical ? paint.trackRadius : Math.min(paint.trackRadius, theme.size[size] / 2)} /> : null}
+        {glass ? <ControlGlass dye={paint.trackDye} radius={vertical ? paint.trackRadius : Math.min(paint.trackRadius, theme.size[size] / 2)} /> : null}
         {animatedIndicator ? (
           <View pointerEvents="none" {...directionProps("ltr")} style={[StyleSheet.absoluteFill, PHYSICAL]}>
             <Animated.View style={[StyleSheet.absoluteFill, carried]}>

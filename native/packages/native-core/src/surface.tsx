@@ -1,7 +1,7 @@
 import { createContext, useContext, type ReactNode, type Ref } from "react";
 import { StyleSheet, View, type ViewProps, type ViewStyle } from "react-native";
 import { createTheme, mergeColors, type GlassPiece, type SurfaceRole, type Theme } from "@virtari-packages/native-tokens";
-import type { ViewRef } from "@virtari-packages/native-utils";
+import { withAlpha, type ViewRef } from "@virtari-packages/native-utils";
 import { EnvironmentContext, useEnvironment, type Environment } from "./theme";
 
 /** Glass is never blurred inside glass. */
@@ -108,6 +108,41 @@ export function useControlGlass() {
   const nested = useContext(InsideGlassContext);
   const mode = options.surfaceStyle;
   return !nested && Boolean(mode?.glassControls && mode.material) && theme.surface.navigation.kind !== "solid";
+}
+
+/** Whether the mode draws controls as glass, on a page or inside glass. A selection that stands alone is then filled with the primary color. */
+export function useGlassMode() {
+  const { options, theme } = useEnvironment();
+  const mode = options.surfaceStyle;
+  return Boolean(mode?.glassControls && mode.material) && theme.surface.navigation.kind !== "solid";
+}
+
+/** How strongly the grey of a track is laid into its glass in a light theme, so a white selection stands out from it. */
+export const GLASS_TRACK_DYE = 0.45;
+
+/**
+ * The selection at rest on a track or a bar of glass: a raised, nearly opaque fill lighter than the track, never a second glass.
+ * `ink` is its label and `accentInk` the label of the current place in a bar. `quietInk` is every other label, and `track` the dye of the glass.
+ */
+export function glassSelection({ color, isDark, palette }: Theme) {
+  const quietInk = withAlpha(color.text, GLASS_MUTED_INK);
+  if (!isDark) {
+    return {
+      fill: "rgba(255, 255, 255, 0.94)", ink: color.text, accentInk: color.primaryText, quietInk, track: withAlpha(palette.neutral[8], GLASS_TRACK_DYE),
+      shadow: "0px 0px 0px 0.5px rgba(30, 20, 70, 0.12), 0px 1px 2px 0px rgba(30, 20, 70, 0.16), 0px 3px 8px -2px rgba(30, 20, 70, 0.22)",
+    };
+  }
+  // The text color of a dark theme is a little under 4.5:1 on this fill, white is over it.
+  return {
+    fill: "rgba(112, 111, 122, 0.88)", ink: color.white, accentInk: tinted(color.primaryText), quietInk, track: undefined,
+    shadow: "inset 0px 0.5px 0px 0px rgba(255, 255, 255, 0.3), 0px 1px 3px 0px rgba(0, 0, 0, 0.5)",
+  };
+}
+
+/** White with 12 % of a color in it. */
+function tinted(color: string) {
+  const parts = withAlpha(color, 1).match(/[\d.]+/g);
+  return parts && parts.length > 2 ? `rgb(${parts.slice(0, 3).map((part) => Math.round(255 - (255 - Number(part)) * 0.12)).join(", ")})` : color;
 }
 
 export interface ControlGlassProps {

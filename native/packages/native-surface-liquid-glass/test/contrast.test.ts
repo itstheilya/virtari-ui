@@ -1,6 +1,6 @@
 import { createTheme, type SurfaceRole } from "@virtari-packages/native-tokens";
 import { buttonGlass } from "@virtari-packages/native-button";
-import { GLASS_MUTED_INK } from "@virtari-packages/native-core";
+import { GLASS_MUTED_INK, glassSelection } from "@virtari-packages/native-core";
 import { LIQUID_FLOOR, LIQUID_OPTICS, liquidGlass } from "../src";
 import { glassTint, parseColor } from "../src/color";
 
@@ -37,7 +37,7 @@ describe.each(["light", "dark", "dark-oled"] as const)("muted ink, the weakest t
   // The glow inside the rim is strongest at the edge, where it has half its color. No text is nearer than that,
   // and most of it has no glow under it at all.
   const glow = [255, 255, 255, LIQUID_OPTICS.rim[dark ? "dark" : "light"] * 0.2 * 0.5];
-  // The dye of a toggle that is on: 30% of the primary.
+  // A strong dye: 30% of the primary.
   const dye = `rgba(${parse(theme.color.primarySolid).slice(0, 3).join(", ")}, 0.3)`;
   const read = (ground: Rgb) => contrast(over([...ink, GLASS_MUTED_INK], ground), ground);
   const worst = (ground: (backdrop: Rgb) => Rgb) => Math.min(...backdrops.flatMap((backdrop) => [read(ground(backdrop)), read(over(glow, ground(backdrop)))]));
@@ -72,6 +72,24 @@ describe.each(["light", "dark", "dark-oled"] as const)("muted ink, the weakest t
   test("the floor is not higher than it has to be", () => {
     const fill = parse(glassTint(theme.surface.navigation.fill, LIQUID_FLOOR[dark ? "dark" : "light"] - 0.1));
     expect(worst((backdrop) => over(fill, backdrop))).toBeLessThan(4.5);
+  });
+
+  test("a selection on a track: its label and the others hold 4.5:1, and it is told from the track by its fill and by its label", () => {
+    const { fill, ink: label, accentInk, quietInk, shadow, track } = glassSelection(theme), base = theme.surface.navigation.fill;
+    const { saturate, tint } = LIQUID_OPTICS.web.control, quiet = parse(quietInk);
+    const grounds = backdrops.flatMap((backdrop) => [over(parse(glassTint(base, null, track)), backdrop), over(parse(glassTint(base, tint, track)), toned(backdrop, dark, saturate))]);
+    for (const ground of grounds) {
+      const raised = over(parse(fill), ground);
+      for (const color of [label, accentInk]) expect(contrast(parse(color).slice(0, 3) as Rgb, raised)).toBeGreaterThanOrEqual(4.5);
+      expect(contrast(over(quiet, ground), ground)).toBeGreaterThanOrEqual(4.5);
+      // It is the lighter of the two over every page.
+      expect(luminance(raised)).toBeGreaterThan(luminance(ground));
+    }
+    // On the page of the theme. White on light glass cannot reach 3:1, so there a shadow and a stronger label mark it as well.
+    const page = over(parse(glassTint(base, null, track)), parse(theme.surface.canvas).slice(0, 3) as Rgb);
+    expect(contrast(over(parse(fill), page), page)).toBeGreaterThanOrEqual(dark ? 3 : 1.38);
+    expect(shadow).toBeTruthy();
+    expect(label).not.toBe(quietInk);
   });
 
   test("reduced transparency and high contrast give the opaque look", () => {

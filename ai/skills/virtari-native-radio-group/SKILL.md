@@ -24,7 +24,7 @@ React Native package of Virtari Native (snapshot 0.1.0). It mirrors the web pack
 - SegmentedRadio and PillRadio have no label of their own. Name them with accessibilityLabel, or put them in a Field.
 - RadioCard has the same content props as CheckboxCard. Its children replace the built-in text; give accessibilityLabel then.
 - A group's error is a polite live region that is there before the words arrive, for Android and the web, and a new error is announced on iOS.
-- With liquidGlass the SegmentedRadio track is glass and a capsule when horizontal, every label is primary ink, and the tile lifts into a drop of clear glass while held, dragged or on its way.
+- With liquidGlass the SegmentedRadio track is glass and a capsule when horizontal, the tile rests as a raised, nearly opaque pill lighter than the track, the other labels are 88% of the text color, and the tile lifts into a drop of clear glass while held, dragged or on its way.
 
 ## Known limits and mistakes to avoid
 

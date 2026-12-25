@@ -22,13 +22,13 @@ React Native package of Virtari Native (snapshot 0.1.0). It mirrors the web pack
 - A lone icon makes it square and needs accessibilityLabel. Icons take the control's size and color.
 - While on it has a tint and a solid edge in both variants, so the state does not rest on the tint alone.
 - It is announced as a toggle button with a checked state on phones, and as a button with aria-pressed in a browser.
-- In liquid glass a toggle is clear glass that swells under a press. On is a 30% primary color laid into the glass, and the label keeps the text color in both states.
+- In liquid glass a toggle is clear glass that swells under a press. On is filled with the primary color, with the label in onPrimary, also inside a card of glass.
 
 ## Known limits and mistakes to avoid
 
 - For a setting use native-switch. For one choice of several use SegmentedRadio.
 - Do not change the label or swap words between states: the pressed state is already spoken.
-- In liquid glass on and off differ only by the color in the glass. Keep an icon or label that reads without the color.
+- In every mode on and off differ by color and fill, not by the words. Keep the same icon or label in both states, and never add a second fill of your own.
 
 Related package IDs: `native-button`, `native-switch`, `native-radio-group`. Discover their focused skills from the catalog; do not load all packages at once.
 

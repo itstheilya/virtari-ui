@@ -41,6 +41,9 @@ React Native packages ship no stylesheet. Styles are objects built from the them
 - `GLASS_MUTED_INK` (export) from `@virtari-packages/native-core`; source: `native/packages/native-core/src/surface.tsx`.
 - `Surface` (export) from `@virtari-packages/native-core`; source: `native/packages/native-core/src/surface.tsx`.
 - `useControlGlass` (export) from `@virtari-packages/native-core`; source: `native/packages/native-core/src/surface.tsx`.
+- `useGlassMode` (export) from `@virtari-packages/native-core`; source: `native/packages/native-core/src/surface.tsx`.
+- `GLASS_TRACK_DYE` (export) from `@virtari-packages/native-core`; source: `native/packages/native-core/src/surface.tsx`.
+- `glassSelection` (export) from `@virtari-packages/native-core`; source: `native/packages/native-core/src/surface.tsx`.
 - `ControlGlassProps` (type) from `@virtari-packages/native-core`; source: `native/packages/native-core/src/surface.tsx`.
 - `ControlGlass` (export) from `@virtari-packages/native-core`; source: `native/packages/native-core/src/surface.tsx`.
 - `useGlassLens` (export) from `@virtari-packages/native-core`; source: `native/packages/native-core/src/surface.tsx`.
@@ -194,6 +197,18 @@ Source: `native/packages/native-core/src/surface.tsx`
 
 ```tsx
 export function useControlGlass();
+```
+
+Source: `native/packages/native-core/src/surface.tsx`
+
+```tsx
+export function useGlassMode();
+```
+
+Source: `native/packages/native-core/src/surface.tsx`
+
+```tsx
+export function glassSelection({ color, isDark, palette }: Theme);
 ```
 
 Source: `native/packages/native-core/src/surface.tsx`

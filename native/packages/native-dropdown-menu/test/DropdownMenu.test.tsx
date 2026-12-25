@@ -1,4 +1,8 @@
 import { Button } from "@virtari-packages/native-button";
+import { StyleSheet } from "react-native";
+import { createTheme } from "@virtari-packages/native-core";
+import { glassInk } from "@virtari-packages/native-utils";
+import { glass } from "../../native-primitives/test/glassMode";
 import { fireEvent, render, screen } from "@virtari-packages/native-test";
 import {
   DropdownMenu, DropdownMenuCheckboxItem, DropdownMenuContent, DropdownMenuItem, DropdownMenuRadioGroup, DropdownMenuRadioItem, DropdownMenuSub, DropdownMenuSubContent,
@@ -76,4 +80,23 @@ test("a submenu unfolds in place and its items work", async () => {
   await fireEvent.press(screen.getByRole("menuitem", { name: "Move to", expanded: false }));
   await fireEvent.press(screen.getByRole("menuitem", { name: "Finance" }));
   expect(onSelect).toHaveBeenCalled();
+});
+
+test("in a glass mode the words of a chosen row take the primary hue, next to the check", async () => {
+  await render(
+    <DropdownMenu defaultOpen>
+      {trigger}
+      <DropdownMenuContent>
+        <DropdownMenuRadioGroup value="name">
+          <DropdownMenuRadioItem value="name">Name</DropdownMenuRadioItem>
+          <DropdownMenuRadioItem value="date">Date</DropdownMenuRadioItem>
+        </DropdownMenuRadioGroup>
+      </DropdownMenuContent>
+    </DropdownMenu>,
+    glass,
+  );
+  const { color } = createTheme();
+  const ink = (text: string) => StyleSheet.flatten(screen.getByText(text, { includeHiddenElements: true }).props.style).color;
+  expect(ink("Name")).toBe(glassInk(color.primaryText, false));
+  expect(ink("Date")).toBe(color.text);
 });
