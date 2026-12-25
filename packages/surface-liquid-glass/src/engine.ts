@@ -287,6 +287,11 @@ export type GlassView = {
    */
   around?: 'moving' | 'changed'
   visible: boolean
+  /**
+   * Glass that is drawn once and then left: it answers a press and its own changes, but not the
+   * light of a pointer elsewhere, and while the page is hushed (see `hush`) it is not drawn at all.
+   */
+  rest?: boolean
   /** Advance springs; return true while anything still moves. */
   step: (dt: number, reducedMotion: boolean) => boolean
   /** The shape to draw, or null to clear. `refresh`: re-read sizes and colours. */
@@ -343,6 +348,13 @@ export type GlassEngine = {
   remove: (view: GlassView) => void
   /** A lens with a `face` or `refraction.tab` is coming: gets its program ready ahead of the first frame that needs it. */
   prepare: () => void
+  /**
+   * Draws one pixel with every program that is in use, so that a driver that finishes a program at
+   * its first draw does it now and not under the first touch. False while they still link: ask again.
+   */
+  rehearse: () => boolean
+  /** The page scrolls, or a finger is on it: glass at `rest` that is not itself pressed waits until this is false again. */
+  hush: (on: boolean) => void
   /** Schedule a frame (call after changing state the springs read). */
   wake: () => void
   /**
@@ -2531,6 +2543,21 @@ function createEngine(): GlassEngine | null {
     faced = null
     return plain
   }
+  let hushed = false
+  const rehearse = () => {
+    if (dead) return true
+    if (!compiled()) return false
+    const was = drawing
+    for (const of of faced ? [plain, facedOf()] : [plain]) {
+      gl.useProgram(of.program)
+      gl.viewport(0, 0, 1, 1)
+      gl.drawArrays(gl.TRIANGLES, 0, 3)
+    }
+    drawing = was
+    gl.useProgram(was.program)
+    gl.flush()
+    return true
+  }
   const u = (name: string) => {
     const { at } = drawing
     if (!at.has(name)) at.set(name, gl.getUniformLocation(drawing.program, name))
@@ -3379,7 +3406,7 @@ function createEngine(): GlassEngine | null {
         if (a.since && now - a.since >= a.over) settle(a)
         // (On a phone a large glass takes it at once: a fade is a whole card drawn five times over
         // for a change of colour on its rim.)
-        const over = coarse.matches && devW * devH >= FROST_PASS.area ? 0 : Math.max(0, f.live ? Math.min(MIRROR.fade, AROUND_EVERY) : MIRROR.fade)
+        const over = v.rest || (coarse.matches && devW * devH >= FROST_PASS.area) ? 0 : Math.max(0, f.live ? Math.min(MIRROR.fade, AROUND_EVERY) : MIRROR.fade)
         const same = a.pic.tex !== null && a.w === aw && a.h === ah && a.reach === reach
         const glanced = over > 0 ? glanceOf(around.canvas) : null
         if (same && glanced && a.glance && unlike(glanced, a.glance) && mixerOf()) {
@@ -3770,6 +3797,7 @@ function createEngine(): GlassEngine | null {
       // not drawn: its fade is over by the time it is seen again.)
       let fading = turning.delete(v)
       if (!v.visible) continue
+      if (v.rest && hushed && !moving && !glowing) continue
       const again = v.repaint === true
       // What surrounds it has changed (`around`): its picture of that is due. One such picture a
       // frame, as each is a walk of the page: glasses told on one frame take theirs a frame apart.
@@ -3781,7 +3809,7 @@ function createEngine(): GlassEngine | null {
           if (a) walked = fading = a.due = true
         }
       }
-      if (moving || glowing || v.dirty || again || relight || fading) {
+      if (moving || glowing || v.dirty || again || (relight && !v.rest) || fading) {
         // Nothing but that fade: the page's picture is not read again for it.
         const kept = !(moving || glowing || v.dirty || again || relight)
         const refresh = v.dirty
@@ -3834,6 +3862,11 @@ function createEngine(): GlassEngine | null {
   }
   const wake = () => {
     if (!raf && !dead) raf = requestAnimationFrame(frame)
+  }
+  const hush = (on: boolean) => {
+    if (hushed === on) return
+    hushed = on
+    if (!on) wake()
   }
   const invalidateAll = () => {
     for (const v of views) v.dirty = true
@@ -4154,6 +4187,8 @@ function createEngine(): GlassEngine | null {
 
   return {
     prepare,
+    rehearse,
+    hush,
     add: (v) => {
       views.add(v)
       meltsChanged = true

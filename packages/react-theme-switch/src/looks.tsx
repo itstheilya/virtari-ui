@@ -1,6 +1,10 @@
 import type { ReactNode } from "react";
+import { Liquid } from "./liquid";
 
-export type ThemeSwitchLook = "sky" | "pill" | "dial" | "morph" | "eclipse" | "horizon" | "bulb" | "coin";
+export type ThemeSwitchLook = "sky" | "pill" | "dial" | "morph" | "eclipse" | "horizon" | "bulb" | "coin" | "liquid";
+
+/** The words on the track of the `liquid` look. */
+export interface ThemeSwitchWords { light: ReactNode; dark: ReactNode }
 
 /* Drawings only. The stylesheet moves the parts between the two states. */
 
@@ -48,15 +52,17 @@ function Sky({ id }: { id: string }) {
 }
 
 /** Sun to moon: a disc grows, a second disc bites into it and the rays go in. */
-function Morph({ id }: { id: string }) {
+function MorphParts({ id }: { id: string }) {
   return (
-    <Icon>
+    <>
       <mask id={`${id}m`} maskUnits="userSpaceOnUse" x="0" y="0" width="24" height="24"><rect width="24" height="24" fill="#fff" stroke="none" /><circle className="vds-ts-bite" cx="17" cy="7" r="8" fill="#000" stroke="none" /></mask>
       <g mask={`url(#${id}m)`}><circle className="vds-ts-disc" cx="12" cy="12" r="9" fill="currentColor" stroke="none" /></g>
       <path className="vds-ts-rays" d={RAYS} />
-    </Icon>
+    </>
   );
 }
+
+const Morph = ({ id }: { id: string }) => <Icon><MorphParts id={id} /></Icon>;
 
 function Eclipse({ id }: { id: string }) {
   return (
@@ -125,10 +131,11 @@ function Dial({ id }: { id: string }) {
   );
 }
 
-export const LOOKS: Record<ThemeSwitchLook, { track?: boolean; Art: (props: { id: string }) => ReactNode }> = {
+export const LOOKS: Record<ThemeSwitchLook, { track?: boolean; Art: (props: { id: string; words: ThemeSwitchWords }) => ReactNode }> = {
   sky: { track: true, Art: Sky },
   pill: { track: true, Art: Pill },
   dial: { track: true, Art: Dial },
+  liquid: { track: true, Art: ({ id, words }) => <Liquid id={id} {...words}><MorphParts id={id} /></Liquid> },
   morph: { Art: Morph },
   eclipse: { Art: Eclipse },
   horizon: { Art: Horizon },

@@ -20,6 +20,11 @@ import { faceOf } from './face'
 export { createGlassLayer } from './layer'
 export { onGlassEngineLost, reviveGlassEngine } from './engine'
 
+/** See `hush` on the engine. */
+export const hushGlass = (on: boolean) => getGlassEngine()?.hush(on)
+/** See `rehearse` on the engine. True as well where there is no engine. */
+export const rehearseGlass = () => getGlassEngine()?.rehearse() ?? true
+
 export type FollowLensKind = 'track' | 'bar' | 'switch' | 'slider'
 export type FollowLens = {
   host: HTMLElement
@@ -117,6 +122,16 @@ function mount(host: HTMLElement): Omit<Mount, 'view'> | null {
         })
       }
       back.drawImage(page.canvas, 0, 0, w, h)
+      // Light glass is a fill of the stylesheet's (still.ts).
+      if ('vdsGlassStill' in host.dataset && !('vdsGlassReady' in host.dataset)) {
+        const box = host.getBoundingClientRect()
+        const st = getComputedStyle(host)
+        back.fillStyle = st.backgroundColor
+        back.beginPath()
+        back.roundRect(box.left - at.left, box.top - at.top, box.width, box.height, Math.min(parseFloat(st.borderTopLeftRadius) || 0, box.height / 2, box.width / 2))
+        back.fill()
+        return
+      }
       const glass = host.querySelector<HTMLCanvasElement>(':scope > canvas[data-vds-glass-canvas]')
       if (!glass || glass.width < 2) return
       const g = glass.getBoundingClientRect()
@@ -328,7 +343,7 @@ function trackLens(m: Mount): FollowLens {
     surface = rgb(s)
     track = [lerp(s[0], t[0], t[3]), lerp(s[1], t[1], t[3]), lerp(s[2], t[2], t[3])]
     const glass = host.querySelector<HTMLCanvasElement>(':scope > canvas[data-vds-glass-canvas]')
-    overGlass = !!glass && glass.width > 1 && 'vdsGlassReady' in host.dataset
+    overGlass = 'vdsGlassStill' in host.dataset || (!!glass && glass.width > 1 && 'vdsGlassReady' in host.dataset)
     const el = selected()
     if (el && (all || !selectedColor)) selectedColor = getComputedStyle(el).color
   }
@@ -571,7 +586,9 @@ function barLens(m: Mount): FollowLens {
   let lowering = false
   /** The last thing done to the bar was done with a pointer: only then does the selection lift on its way. */
   let pointed = false
-  let hold: { id: number; index: number; from: number; over: number; dragged: boolean } | null = null
+  let hold: { id: number; index: number; from: number; over: number; touch: boolean; dragged: boolean } | null = null
+  /** The bar has chosen for a finger: a click the browser still makes of that touch is not a second choice. */
+  let chose = false
   let now: { x: number; y: number; w: number; h: number; up: number; size: number } | null = null
   let stopDriving: (() => void) | null = null
   let lost = false
@@ -805,7 +822,7 @@ function barLens(m: Mount): FollowLens {
   const onMove = (e: PointerEvent) => {
     if (!hold || e.pointerId !== hold.id) return
     const way = e.clientX - hold.from
-    if (!hold.dragged && Math.abs(way) < 4) return
+    if (!hold.dragged && Math.abs(way) < (hold.touch ? 8 : 4)) return
     hold.dragged = true
     const px = e.clientX - root.getBoundingClientRect().left
     const live = slots.map((s, i) => ({ s, i })).filter(({ s }) => !s.off)
@@ -823,13 +840,17 @@ function barLens(m: Mount): FollowLens {
   }
   const onUp = (e: PointerEvent) => {
     if (!hold || e.pointerId !== hold.id) return
-    const { over, dragged, index: from } = hold
+    const { over, dragged, touch, index: from } = hold
     hold = null
     letGo()
     if (e.type === 'pointerup') {
       index = over
-      // Let go on another tab than the press began on, the browser clicks neither.
-      if (dragged && over !== from) slots[over].el.click()
+      // Let go on another tab than the press began on, the browser clicks neither. A finger that
+      // has moved gets no click at all.
+      if (dragged && (touch || over !== from)) {
+        slots[over].el.click()
+        chose = touch
+      }
       // A choice its owner turned down: the selection goes back.
       requestAnimationFrame(() => requestAnimationFrame(sync))
     }
@@ -838,7 +859,14 @@ function barLens(m: Mount): FollowLens {
     how = BAR.settle
     run()
   }
+  const onClick = (e: MouseEvent) => {
+    if (!chose || !e.isTrusted || e.detail === 0) return
+    chose = false
+    e.preventDefault()
+    e.stopPropagation()
+  }
   const onDown = (e: PointerEvent) => {
+    chose = false
     pointed = true
     page()
     if (guide() || e.button !== 0 || hold || lost || m.still() || !m.view.visible) return
@@ -853,7 +881,7 @@ function barLens(m: Mount): FollowLens {
         w.x = slots[i].w
       } else rest()
     }
-    hold = { id: e.pointerId, index: i, from: e.clientX, over: i, dragged: false }
+    hold = { id: e.pointerId, index: i, from: e.clientX, over: i, touch: e.pointerType === 'touch', dragged: false }
     goal = slots[i].x
     wide = slots[i].w
     how = BAR.settle
@@ -896,6 +924,7 @@ function barLens(m: Mount): FollowLens {
   host.addEventListener('pointerdown', onDown)
   host.addEventListener('keydown', onKey, true)
   host.addEventListener('dragstart', onDragStart)
+  host.addEventListener('click', onClick, true)
   host.dataset.vdsGlassLensed = ''
   engine.add(m.view)
   engine.prepare()
@@ -919,6 +948,7 @@ function barLens(m: Mount): FollowLens {
       host.removeEventListener('pointerdown', onDown)
       host.removeEventListener('keydown', onKey, true)
       host.removeEventListener('dragstart', onDragStart)
+      host.removeEventListener('click', onClick, true)
       delete host.dataset.vdsGlassMoving
       delete host.dataset.vdsGlassLensed
       pill.remove()
@@ -1009,7 +1039,7 @@ function knobLens(m: Mount, slider: boolean): FollowLens {
       const p = clamp(press.x, -0.12, 1.15)
       const pc = clamp(press.x)
       // The reference's proportions: the lens of a switch is 1.55 × its knob, that of a slider 120 over 68, and both are wide.
-      const tall = rest.h * (slider ? 120 / 68 : 1.55)
+      const tall = rest.h * (slider ? 120 / 68 : 1.6)
       const wide = slider ? tall * (245 / 120) : Math.min(tall * (125 / 79), host.offsetWidth * (125 / 137))
       const unit = tall / 120
       // A slider's thumb gives way to its own speed, as the component stretches it.
@@ -1049,6 +1079,9 @@ function knobLens(m: Mount, slider: boolean): FollowLens {
         refraction: {
           ...glass.optics,
           magnify: 0,
+          // Over a switch the glass shows the whole track, drawn in a little, with the page around it;
+          // only the last few px at the rim look back in, and carry the track's color round the lens.
+          bezel: slider ? undefined : { depth: Math.max(0.01, 0.12 * tall * pc), bend: 0.62 * tall * pc, zoom: lerp(1, 0.84, pc), split: 0.02 },
           paint: (back) => {
             m.under(back, screen, width, height)
             const fill = (el: Element | null, colour?: string, clip?: DOMRect) => {

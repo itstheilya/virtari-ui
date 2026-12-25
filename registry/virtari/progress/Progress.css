@@ -8,10 +8,9 @@
     inline-size: 100%;
     block-size: var(--progress-height);
     border-radius: var(--progress-radius);
-    background-color: color-mix(in oklch, var(--progress-track-bg) var(--vds-control-solid-fill, 100%), transparent);
-    -webkit-backdrop-filter: var(--vds-control-backdrop, none);
-    backdrop-filter: var(--vds-control-backdrop, none);
-    box-shadow: var(--vds-control-rim, 0 0 0 0 transparent);
+    /* Plain in every surface style: a bar this thin is read by its color, not seen through. */
+    /* On glass the groove borrows some of the edge color, or it would disappear. */
+    background-color: color-mix(in oklch, var(--vds-color-border-interactive) calc((100% - var(--vds-control-fill, 100%)) * 0.9), var(--progress-track-bg));
     overflow: hidden;
     isolation: isolate;
   }
@@ -24,7 +23,7 @@
     block-size: 100%;
     inline-size: 100%;
     translate: calc(var(--_progress, 0%) - 100%) 0;
-    background-color: color-mix(in oklch, var(--progress-fill-color) var(--vds-control-solid-fill, 100%), transparent);
+    background-color: var(--progress-fill-color);
     border-radius: inherit;
     transition:
       translate var(--progress-transition-duration) var(--progress-transition-easing),

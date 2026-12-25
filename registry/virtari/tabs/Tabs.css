@@ -102,6 +102,9 @@
    * data-held: pressed. data-dragging: it follows the pointer, and the tab
    * under it has data-drag-over. data-loose: until it has landed.
    * ───────────────────────────────────────────── */
+  /* "all": the row has nothing to scroll, so a finger drags from anywhere on it. */
+  .vds-tabs-list[data-touch-drag="all"],
+  .vds-tabs-list[data-touch-drag="all"] .vds-tabs-trigger,
   .vds-tabs-list[data-touch-drag] .vds-tabs-trigger[data-state="active"] {
     /* Along the row a finger drags; across it the page still scrolls. */
     touch-action: pan-y;

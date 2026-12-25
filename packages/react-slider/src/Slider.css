@@ -6,7 +6,8 @@
     inline-size: 100%;
     block-size: var(--vds-space-5);
     cursor: pointer;
-    touch-action: none;
+    /* Along the track a finger slides; across it the page still scrolls. */
+    touch-action: pan-y;
     user-select: none;
 
     &[data-disabled] {
@@ -19,6 +20,7 @@
       inline-size: var(--vds-space-5);
       block-size: 100%;
       min-block-size: var(--vds-space-20, 5rem);
+      touch-action: pan-x;
     }
   }
 
@@ -76,6 +78,8 @@
     --_slider-swell: 1;
     --_lift: var(--vds-spring-press-duration, 300ms) var(--vds-spring-press, ease-out);
     position: relative;
+    /* A thumb in hand never scrolls the page. */
+    touch-action: none;
     scale: var(--_slider-swell);
     transform: scale(
       calc(1 + var(--_slider-stretch, 0)),
@@ -85,9 +89,9 @@
     inline-size: var(--vds-space-5);
     block-size: var(--vds-space-5);
     border-radius: var(--vds-radius-full);
-    background-color: color-mix(in oklch, var(--vds-color-white) var(--vds-control-solid-fill, 100%), transparent);
+    background-color: var(--vds-color-white);
     border: 2px solid var(--vds-color-primary-9);
-    box-shadow: var(--vds-control-rim, 0 0 0 0 transparent), var(--vds-shadow-sm);
+    box-shadow: var(--vds-shadow-sm);
     transition:
       box-shadow var(--vds-duration-fast, 100ms) var(--vds-ease-out, ease-out),
       background-color var(--vds-duration-fast, 100ms) var(--vds-ease-out, ease-out),

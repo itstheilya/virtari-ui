@@ -1,4 +1,5 @@
 import * as React from 'react';
+import { flushSync } from 'react-dom';
 import { clamp } from '../number';
 import { composeEventHandlers } from '../event-handlers';
 import { useComposedRefs } from '../compose-refs';
@@ -316,8 +317,8 @@ const SliderHorizontal = React.forwardRef<SliderHorizontalElement, SliderHorizon
             const value = getValueFromPointer(event.clientX);
             onSlideStart?.(value);
           }}
-          onSlideMove={(event) => {
-            const value = getValueFromPointer(event.clientX);
+          onSlideMove={(event, shift) => {
+            const value = getValueFromPointer(event.clientX + shift);
             onSlideMove?.(value);
           }}
           onSlideEnd={() => {
@@ -389,8 +390,8 @@ const SliderVertical = React.forwardRef<SliderVerticalElement, SliderVerticalPro
             const value = getValueFromPointer(event.clientY);
             onSlideStart?.(value);
           }}
-          onSlideMove={(event) => {
-            const value = getValueFromPointer(event.clientY);
+          onSlideMove={(event, shift) => {
+            const value = getValueFromPointer(event.clientY + shift);
             onSlideMove?.(value);
           }}
           onSlideEnd={() => {
@@ -416,13 +417,21 @@ type SliderImplElement = React.ComponentRef<typeof Primitive.span>;
 type PrimitiveDivProps = React.ComponentPropsWithoutRef<typeof Primitive.div>;
 type SliderImplPrivateProps = {
   onSlideStart(event: React.PointerEvent): void;
-  onSlideMove(event: React.PointerEvent): void;
-  onSlideEnd(event: React.PointerEvent): void;
+  /** `shift`: from the pointer to the middle of the thumb it holds (px). */
+  onSlideMove(event: React.PointerEvent, shift: number): void;
+  onSlideEnd(event?: React.PointerEvent): void;
   onHomeKeyDown(event: React.KeyboardEvent): void;
   onEndKeyDown(event: React.KeyboardEvent): void;
   onStepKeyDown(event: React.KeyboardEvent): void;
 };
 interface SliderImplProps extends PrimitiveDivProps, SliderImplPrivateProps {}
+
+/** A finger this near a thumb (px) takes hold of it where it is. Farther off, the thumb comes to the finger. */
+const TOUCH_GRAB = 24;
+/** A touch on the track has to move this far along it (px) before it is a slide and not a tap or a scroll. */
+const TOUCH_SLOP = 4;
+
+type Touch = { id: number; start: number; shift: number; thumb: HTMLElement | null; sliding: boolean };
 
 const SliderImpl = React.forwardRef<SliderImplElement, SliderImplProps>(
   (props: ScopedProps<SliderImplProps>, forwardedRef) => {
@@ -437,6 +446,51 @@ const SliderImpl = React.forwardRef<SliderImplElement, SliderImplProps>(
       ...sliderProps
     } = props;
     const context = useSliderContext(SLIDER_NAME, __scopeSlider);
+    const vertical = context.orientation === 'vertical';
+    const touchRef = React.useRef<Touch | null>(null);
+    // The end of a tap reads the value the same tap has just set.
+    const slideEndRef = React.useRef(onSlideEnd);
+    React.useLayoutEffect(() => {
+      slideEndRef.current = onSlideEnd;
+    });
+    const along = (event: React.PointerEvent) => (vertical ? event.clientY : event.clientX);
+
+    /* A finger covers the thumb and seldom lands on its middle, and it may only
+       be passing on its way down the page. So nothing moves until it slides, and
+       a thumb it holds keeps its place under it. */
+    function startTouch(event: React.PointerEvent) {
+      const at = along(event);
+      const target = event.target as HTMLElement;
+      let thumb: HTMLElement | null = null;
+      let shift = Infinity;
+      for (const el of context.thumbs) {
+        const rect = el.getBoundingClientRect();
+        const away = (vertical ? rect.top + rect.height / 2 : rect.left + rect.width / 2) - at;
+        if (el !== target && Math.abs(away) >= Math.abs(shift)) continue;
+        thumb = el;
+        shift = away;
+        if (el === target) break;
+      }
+      const holds = thumb !== null && (thumb === target || Math.abs(shift) <= TOUCH_GRAB);
+      touchRef.current = { id: event.pointerId, start: at, shift: holds ? shift : 0, thumb: holds ? thumb : null, sliding: false };
+      if (holds) thumb!.focus({ preventScroll: true });
+    }
+    function moveTouch(event: React.PointerEvent, touch: Touch) {
+      if (!touch.sliding) {
+        if (Math.abs(along(event) - touch.start) < TOUCH_SLOP) return;
+        touch.sliding = true;
+        if (!touch.thumb) return onSlideStart(event);
+      }
+      onSlideMove(event, touch.shift);
+    }
+    function endTouch(event: React.PointerEvent, touch: Touch) {
+      touchRef.current = null;
+      if (!touch.sliding) {
+        if (touch.thumb || event.type === 'pointercancel') return onSlideEnd(event);
+        flushSync(() => onSlideStart(event));
+      }
+      slideEndRef.current(event);
+    }
 
     return (
       <Primitive.span
@@ -459,9 +513,12 @@ const SliderImpl = React.forwardRef<SliderImplElement, SliderImplProps>(
         })}
         onPointerDown={composeEventHandlers(props.onPointerDown, (event) => {
           const target = event.target as HTMLElement;
+          // One finger slides. A second one changes nothing.
+          if (touchRef.current) return;
           target.setPointerCapture(event.pointerId);
           // Prevent browser focus behaviour because we focus a thumb manually when values change.
           event.preventDefault();
+          if (event.pointerType === 'touch') return startTouch(event);
           // Touch devices have a delay before focusing so won't focus if touch immediately moves
           // away from target (sliding). We want thumb to focus regardless.
           if (context.thumbs.has(target)) {
@@ -472,14 +529,24 @@ const SliderImpl = React.forwardRef<SliderImplElement, SliderImplProps>(
         })}
         onPointerMove={composeEventHandlers(props.onPointerMove, (event) => {
           const target = event.target as HTMLElement;
-          if (target.hasPointerCapture(event.pointerId)) onSlideMove(event);
+          const touch = touchRef.current;
+          if (touch) {
+            if (touch.id === event.pointerId) moveTouch(event, touch);
+          } else if (target.hasPointerCapture(event.pointerId)) onSlideMove(event, 0);
         })}
         onPointerUp={composeEventHandlers(props.onPointerUp, (event) => {
           const target = event.target as HTMLElement;
+          const touch = touchRef.current;
+          if (touch && touch.id !== event.pointerId) return;
           if (target.hasPointerCapture(event.pointerId)) {
             target.releasePointerCapture(event.pointerId);
-            onSlideEnd(event);
+            if (touch) endTouch(event, touch);
+            else onSlideEnd(event);
           }
+        })}
+        onPointerCancel={composeEventHandlers(props.onPointerCancel, (event) => {
+          const touch = touchRef.current;
+          if (touch && touch.id === event.pointerId) endTouch(event, touch);
         })}
       />
     );
