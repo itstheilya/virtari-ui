@@ -2,7 +2,7 @@
 import { escapeHtml } from "./html-tokens";
 import { inlineHtml } from "./html-write";
 import { segmentsOf } from "./marks";
-import { childrenEnd, headingLevel, isListBlock, ordinalsOf } from "./model";
+import { childrenEnd, headingLevel, isListBlock, isUnknownBlock, ordinalsOf } from "./model";
 import type { EditorBlock, EditorCalloutTone, EditorText, EditorValue } from "./types";
 
 export { fromMarkdown } from "./markdown-read";
@@ -75,6 +75,7 @@ function blockMarkdown(block: EditorBlock, ordinal: number): string {
     return `<${tag} align="${block.align}">${inlineHtml(block)}</${tag}>`;
   }
   if (level) return `${"#".repeat(level)} ${inlineMarkdown(block)}`;
+  if (isUnknownBlock(block)) return `<!-- block:${JSON.stringify(block).replace(/>/g, "\\u003e")} -->`;
   switch (block.type) {
     case "bullet": return `- ${inlineMarkdown(block)}`;
     case "number": return `${ordinal}. ${inlineMarkdown(block)}`;

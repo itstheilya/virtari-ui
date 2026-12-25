@@ -52,6 +52,7 @@ React Native packages ship no stylesheet. Styles are objects built from the them
 - `indentBlock` (export) from `@virtari-packages/native-editor`; source: `native/packages/native-editor/src/index.ts`.
 - `isListBlock` (export) from `@virtari-packages/native-editor`; source: `native/packages/native-editor/src/index.ts`.
 - `isTextBlock` (export) from `@virtari-packages/native-editor`; source: `native/packages/native-editor/src/index.ts`.
+- `isUnknownBlock` (export) from `@virtari-packages/native-editor`; source: `native/packages/native-editor/src/index.ts`.
 - `joinText` (export) from `@virtari-packages/native-editor`; source: `native/packages/native-editor/src/index.ts`.
 - `linkAt` (export) from `@virtari-packages/native-editor`; source: `native/packages/native-editor/src/index.ts`.
 - `markAt` (export) from `@virtari-packages/native-editor`; source: `native/packages/native-editor/src/index.ts`.
@@ -499,6 +500,12 @@ Source: `native/packages/native-editor/src/html.ts`
 
 ```tsx
 export function tagMarks(tag: string, attrs: Record<string, string>): Style[];
+```
+
+Source: `native/packages/native-editor/src/html.ts`
+
+```tsx
+export function readUnknownBlock(json: string): EditorBlock | null;
 ```
 
 Source: `native/packages/native-editor/src/html.ts`
