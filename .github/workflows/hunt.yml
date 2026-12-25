@@ -6,6 +6,7 @@ permissions:
   contents: read
 jobs:
   hunt:
+    strategy: { fail-fast: false, matrix: { how: [plain, screen, check] } }
     runs-on: ubuntu-latest
     timeout-minutes: 20
     steps:
@@ -19,4 +20,9 @@ jobs:
       - run: |
           mkdir -p "$RUNNER_TEMP/browser" && cd "$RUNNER_TEMP/browser"
           npm init -y > /dev/null && npm install playwright@1.61.1 postcss@8 && npx playwright install --with-deps webkit
-          cp "$GITHUB_WORKSPACE/scripts/hunt.mjs" . && timeout 600 node hunt.mjs "$GITHUB_WORKSPACE/apps/docs/dist-lab"
+          cp "$GITHUB_WORKSPACE/scripts/hunt.mjs" .; D="$GITHUB_WORKSPACE/apps/docs/dist-lab"
+          case ${{ matrix.how }} in
+            plain) timeout 600 node hunt.mjs "$D";;
+            screen) timeout 600 xvfb-run -a node hunt.mjs "$D";;
+            check) sed -i 's/webkit: \[{ headless: false }.*/webkit: [{}],/' "$GITHUB_WORKSPACE/scripts/check-glass-engines.mjs"; timeout 600 node "$GITHUB_WORKSPACE/scripts/check-glass-engines.mjs" webkit "$D" pictures;;
+          esac
