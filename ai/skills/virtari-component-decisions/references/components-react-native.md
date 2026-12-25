@@ -93,7 +93,7 @@ One row per package. Read the package skill for exact exports and props.
 | `virtari-native-surface-bordered` | no component | The bordered surface mode for Virtari Native: surfaces separate by a line. |
 | `virtari-native-surface-elevated` | no component | The elevated surface mode for Virtari Native: surfaces separate by a shadow. |
 | `virtari-native-surface-glass` | `BlurMaterial` | The glass surface mode for Virtari Native: surfaces separate by a blurred backdrop, drawn with expo-blur. |
-| `virtari-native-surface-liquid-glass` | `HybridMaterial`, `LiquidMaterial`, `LiquidLens` | The liquid glass surface mode for Virtari Native: clear glass with a lit rim on cards, bars, overlays and controls. The system's Liquid Glass on iOS 26, a thin blur before it, a lens on Android and a toned backdrop on the web. |
+| `virtari-native-surface-liquid-glass` | `CrystalMaterial`, `LiquidMaterial`, `LiquidLens` | The liquid glass surface mode for Virtari Native: clear glass with a lit rim on cards, bars, overlays and controls. The system's Liquid Glass on iOS 26, a thin blur before it, a lens on Android and a toned backdrop on the web. |
 | `virtari-native-tokens` | `ColorScheme`, `SurfaceStyle`, `Density`, `Intent`, `ColorName`, `ThemeColors`, `Palettes`, `RadiusName` | The Virtari theme for React Native: color roles, spacing, sizes, radii, type, shadows, layers and spring laws, resolved from the web tokens. |
 | `virtari-native-travel` | `Travel`, `TravelBox`, `GlassDrop`, `TravelDrop`, `DropGrowth` | The selection that travels: a spring-driven indicator a finger can drag between items, and the drop of clear glass it becomes. |
 | `virtari-native-utils` | no component | Springs, fades and the small hooks every Virtari Native component is built with. |

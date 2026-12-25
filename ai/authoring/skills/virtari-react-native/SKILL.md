@@ -84,12 +84,12 @@ Until every rule above has an automatic check, these hold without exception:
 Tonal is built in. Every other mode is installed on its own, with `npx virtari add surface-<mode>` (or `npx virtari init --surface <mode>`), and exports one object: `bordered`, `elevated`, `glass` or `liquidGlass`. Install only the mode the app ships.
 
 ```tsx
-import { liquidGlass } from "./virtari/surfaces/liquid-glass"; // or @virtari-packages/native-surface-liquid-glass
+import { crystalGlass } from "./virtari/surfaces/liquid-glass"; // or @virtari-packages/native-surface-liquid-glass
 
-<VirtariProvider surfaceStyle={liquidGlass}>
+<VirtariProvider surfaceStyle={crystalGlass}>
 ```
 
-`liquidGlass` is light enough to scroll on a phone: only moving selections, bars and overlays are live there. Do not choose `liquidGlassFull` unless the person asks for every piece to be live.
+`crystalGlass` is light enough to scroll on a phone: moving selections, bars and overlays are live, and the rest holds still while things move. `liquidGlass`, from the same package, makes every piece live. Choose it only when the person asks for that.
 
 Set `surfaceStyle` once on the provider, never as a string. A glass mode brings its own material. Components and `Surface` draw the mode; application code uses the same roles in every mode and never imports a mode inside a component.
 

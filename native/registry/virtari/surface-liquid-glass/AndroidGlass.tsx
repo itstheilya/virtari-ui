@@ -11,10 +11,11 @@ export interface AndroidGlassProps {
   piece: GlassPiece | "lens";
   dark: boolean;
   /**
-   * What it may cost. Default: the lens, which is live. `frost` is a blur under the surface color, live but without the lens.
-   * `light` is the tint at its own opacity with a lit rim: two shapes that never look at what lies behind them.
+   * What it may cost. Default: live, drawn again whenever what lies behind it changes. `held` is the same glass, which keeps
+   * its picture while things move and takes a new one once they rest. `light` is the tint at its own opacity with a shine
+   * and a lit rim, and never looks at what lies behind it.
    */
-  finish?: "frost" | "light";
+  finish?: "held" | "light";
   /** Corner radius in points. */
   radius: number;
   /** Physical corners in points: top left, top right, bottom right, bottom left. Wins over `radius`. */
