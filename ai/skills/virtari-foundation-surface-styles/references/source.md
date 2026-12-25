@@ -153,7 +153,9 @@
   :root, [data-theme] {
     --vds-color-mode-canvas-elevated: var(--vds-color-neutral-2);
     --vds-color-mode-surface-elevated: var(--vds-color-neutral-1);
-    --vds-color-mode-field-elevated: var(--vds-color-neutral-1);
+    /* A field sits on a step 1 card, so it needs its own tone: neutral-a3
+       lands on step 3 there and stays visible on the step 2 canvas too. */
+    --vds-color-mode-field-elevated: var(--vds-color-neutral-a3);
     --vds-color-mode-elevated-highlight: transparent;
     --vds-color-mode-elevated-outline: transparent;
   }
