@@ -1,7 +1,7 @@
 {
   "name": "@virtari-packages/native-sidebar",
   "version": "0.1.0",
-  "description": "Side navigation that is a drawer following the finger on phones and a column that folds into an icon rail on tablets.",
+  "description": "Side navigation that is a drawer following the finger on phones, an icon rail on medium windows and a full column on wide ones.",
   "license": "MIT",
   "author": "Virtari",
   "homepage": "https://github.com/itstheilya/virtari-ui/tree/main/native/packages/native-sidebar#readme",

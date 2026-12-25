@@ -1,5 +1,5 @@
 import { Children, useCallback, useEffect, useImperativeHandle, useMemo, useRef, useState, type ReactNode, type Ref } from "react";
-import { AccessibilityInfo, Platform, StyleSheet, View, type StyleProp, type ViewProps, type ViewStyle } from "react-native";
+import { AccessibilityInfo, Platform, StyleSheet, View, useWindowDimensions, type StyleProp, type ViewProps, type ViewStyle } from "react-native";
 import { GestureDetector, usePanGesture } from "react-native-gesture-handler";
 import Animated, { cancelAnimation, useAnimatedStyle, useSharedValue, type SharedValue } from "react-native-reanimated";
 import { scheduleOnRN } from "react-native-worklets";
@@ -59,6 +59,8 @@ export interface CarouselProps extends Omit<ViewProps, "ref"> {
   orientation?: "horizontal" | "vertical";
   /** Slides visible at once. `1.2` lets the next one peek in. */
   slidesPerView?: number;
+  /** Narrowest a slide may get, in points. A wide carousel then shows as many more as fit, on top of `slidesPerView`. */
+  minSlideWidth?: number;
   /** Points between slides. */
   spaceBetween?: number;
   centeredSlides?: boolean;
@@ -78,7 +80,7 @@ export interface CarouselProps extends Omit<ViewProps, "ref"> {
 export function Carousel({
   color = "primary", variant = "default", size = "md", shape = "pill", navigation = false, prevIcon, nextIcon, prevLabel = "Previous slide", nextLabel = "Next slide",
   pagination = true, paginationLook = "bullets", paginationPosition = "bottom", autoplay = false, pauseLabel = "Pause", playLabel = "Play",
-  slideLabel = (slide, count) => `Slide ${slide} of ${count}`, effect = "slide", orientation = "horizontal", slidesPerView = 1, spaceBetween = 0, centeredSlides = false,
+  slideLabel = (slide, count) => `Slide ${slide} of ${count}`, effect = "slide", orientation = "horizontal", slidesPerView = 1, minSlideWidth, spaceBetween = 0, centeredSlides = false,
   loop = false, initialSlide = 0, onSlideChange, allowTouchMove = true, topSlot, bottomSlot, children, style, ref, accessibilityLabel = "Carousel", ...props
 }: CarouselProps) {
   const theme = useTheme();
@@ -88,9 +90,15 @@ export function Carousel({
   const forward = rtl && !vertical ? -1 : 1;
   const slides = Children.toArray(children);
   const count = slides.length;
-  const perView = effect === "fade" ? 1 : Math.max(1, slidesPerView);
-
   const [room, setRoom] = useState(0);
+  // Until the carousel is measured the window is the guess, so a tablet does not start with one huge slide.
+  const window = useWindowDimensions();
+  const across = room || (vertical ? window.height : window.width);
+  const base = Math.max(1, slidesPerView);
+  const fitted = minSlideWidth ? Math.floor((across + spaceBetween) / (minSlideWidth + spaceBetween)) : 0;
+  // The part of a slide that peeks in stays: 1.2 on a phone becomes 3.2 where three fit.
+  const perView = effect === "fade" ? 1 : Math.max(base, fitted + (base % 1));
+
   const { size: length, inset, track } = useMemo(
     () => measureTrack({ room, count, perView, gap: spaceBetween, centered: centeredSlides, loop }),
     [room, count, perView, spaceBetween, centeredSlides, loop],

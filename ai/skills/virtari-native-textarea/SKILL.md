@@ -22,12 +22,16 @@ React Native package of Virtari Native (snapshot 0.1.0). It mirrors the web pack
 - TextareaField adds label, description, error and a counter (showCounter with maxLength). Its ref is the TextInput.
 - Sizes, the 16 point text floor on touch, field wiring and the failed-check shake are the same as Input's.
 - Inside a Form a textarea is a stop on the way: the field before it moves to it, and return adds a line instead of moving on or submitting.
+- Rows are counted in the reader's text size on iOS and Android: with text enlarged twice, minRows 3 still shows three lines, and the frame is that much taller.
+- Inside a ScrollView it scrolls its own text once it has reached maxRows, on iOS and on Android, where the input takes the drag while it can still scroll and hands it to the page at its ends.
 
 ## Known limits and mistakes to avoid
 
 - There is no resize handle and no rows prop. Use minRows and maxRows.
 - style lays out the frame. A fixed height on inputStyle turns growing off; change minRows instead.
 - In a browser the height is measured after each change; on iOS and Android the platform grows the input itself.
+- maxRows={Infinity} turns inner scrolling off, so the page must scroll. Use FormScrollView so the line being typed stays above the keyboard.
+- Inner scrolling on Android was reasoned from React Native's text input, not seen: the web preview cannot show it.
 
 Related package IDs: `native-input`, `native-fieldset`, `native-form`. Discover their focused skills from the catalog; do not load all packages at once.
 

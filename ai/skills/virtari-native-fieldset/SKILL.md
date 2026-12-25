@@ -24,6 +24,9 @@ React Native package of Virtari Native (snapshot 0.1.0). It mirrors the web pack
 - Fieldset disabled or invalid applies to every Field and control inside. FieldsetLegend names the group and FieldsetDescription, placed right after the legend, is its hint.
 - FieldMessage is the error row alone, for a custom field. useFailedCheckShake(invalid) returns the animated style for a control that should shake when it becomes invalid, and again when its Form is submitted while still invalid.
 - FormScopeContext and useFormScopeField are how a text control joins next-field and submit behaviour of native-form's Form.
+- labelPlacement on Field is top (default), side or auto. auto puts the label beside the control while the field itself is at least 480 points wide, measured by the field, so it is right in split view and in a narrow column of a tablet. The tree is the same in both shapes, so typed text and focus survive a rotation.
+- FieldGrid lays fields out side by side: columns (default 2) is the most, and it uses fewer while a column would be narrower than minColumnWidth (default 240). It goes by its own width. Wrap a child in FieldSpan to give it the whole row. Use it for first and last name, or city and postcode.
+- Inside a Form every Field registers itself, so after a failed submit the first invalid field is scrolled into view whatever its control is. useFormScopePlace and FormScopePlaceProvider do the same for a custom field.
 
 ## Known limits and mistakes to avoid
 
@@ -32,6 +35,9 @@ React Native package of Virtari Native (snapshot 0.1.0). It mirrors the web pack
 - The counter is visual only; it is not part of the spoken hint.
 - The group name and hint of a Fieldset reach Android and the web. iOS has no group semantics for a non-accessible container, so there the legend is read as ordinary text.
 - Label press-to-focus reaches only controls that call useLabelTarget from native-label. Input and Textarea do.
+- A label beside its control is centred on a control of the default height. Beside a taller control it sits at the top.
+- FieldGrid draws one column until it has been measured once, and its cells are whole points wide. Do not give its children a width or flex of their own.
+- On a tablet a form that fills the window is too wide to read. Put it in a Container or a column of limited width; fields fill what they are given.
 
 Related package IDs: `native-label`, `native-input`, `native-textarea`, `native-form`. Discover their focused skills from the catalog; do not load all packages at once.
 

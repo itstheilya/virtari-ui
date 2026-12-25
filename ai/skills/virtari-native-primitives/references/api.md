@@ -43,6 +43,12 @@ React Native packages ship no stylesheet. Styles are objects built from the them
 - `FieldFrameState` (type) from `@virtari-packages/native-primitives`; source: `native/packages/native-primitives/src/index.ts`.
 - `FieldStatus` (type) from `@virtari-packages/native-primitives`; source: `native/packages/native-primitives/src/index.ts`.
 - `SpinnerRing` (export) from `@virtari-packages/native-primitives`; source: `native/packages/native-primitives/src/index.ts`.
+- `useWindowClass` (export) from `@virtari-packages/native-primitives`; source: `native/packages/native-primitives/src/index.ts`.
+- `WindowClass` (type) from `@virtari-packages/native-primitives`; source: `native/packages/native-primitives/src/index.ts`.
+- `WindowWidthClass` (type) from `@virtari-packages/native-primitives`; source: `native/packages/native-primitives/src/index.ts`.
+- `useKeyboard` (export) from `@virtari-packages/native-primitives`; source: `native/packages/native-primitives/src/index.ts`.
+- `useKeyboardInset` (export) from `@virtari-packages/native-primitives`; source: `native/packages/native-primitives/src/index.ts`.
+- `KeyboardPlace` (type) from `@virtari-packages/native-primitives`; source: `native/packages/native-primitives/src/index.ts`.
 
 ## Source type declarations
 
@@ -260,6 +266,8 @@ export interface Anchor {
   arrow: number;
   /** Call when the trigger may have moved. */
   update: () => void;
+  /** Most room there is above or below the trigger, whichever side it ends up on. 0 until measured. */
+  room: number;
 }
 ```
 
@@ -267,6 +275,29 @@ Source: `native/packages/native-primitives/src/useAnchor.ts`
 
 ```tsx
 export function useAnchor({ open, side = "bottom", align = "start", sideOffset = 6, alignOffset = 0, collisionPadding = 12, matchWidth = false, point }: AnchorOptions): Anchor;
+```
+
+Source: `native/packages/native-primitives/src/useKeyboard.ts`
+
+```tsx
+export interface KeyboardPlace {
+  /** Where the keyboard starts, from the top of the window. */
+  top: number;
+  /** Milliseconds it takes to get there. 0 when it is already there. */
+  duration: number;
+}
+```
+
+Source: `native/packages/native-primitives/src/useKeyboard.ts`
+
+```tsx
+export function useKeyboard(active = true): KeyboardPlace | null;
+```
+
+Source: `native/packages/native-primitives/src/useKeyboard.ts`
+
+```tsx
+export function useKeyboardInset(active = true): { inset: number; duration: number };
 ```
 
 Source: `native/packages/native-primitives/src/usePresence.ts`
@@ -360,6 +391,32 @@ Source: `native/packages/native-primitives/src/useTravel.ts`
 export function useTravel({ value, onSelect, orientation = "horizontal", draggable = true, boxOf = identity, lift = 4, give = 12, scrolls = false }: TravelOptions): Travel;
 ```
 
+Source: `native/packages/native-primitives/src/useWindowClass.ts`
+
+```tsx
+export type WindowWidthClass = "compact" | "medium" | "expanded";
+```
+
+Source: `native/packages/native-primitives/src/useWindowClass.ts`
+
+```tsx
+export interface WindowClass {
+  width: number;
+  height: number;
+  size: WindowWidthClass;
+  /** Too low for stacked bars and tall panels: a phone on its side, or a short split window. */
+  short: boolean;
+  /** The size of the reader's text, 1 for the system default. */
+  fontScale: number;
+}
+```
+
+Source: `native/packages/native-primitives/src/useWindowClass.ts`
+
+```tsx
+export function useWindowClass(): WindowClass;
+```
+
 ## Source files
 
 - `native/packages/native-primitives/src/Collapse.tsx`
@@ -370,6 +427,8 @@ export function useTravel({ value, onSelect, orientation = "horizontal", draggab
 - `native/packages/native-primitives/src/Slot.tsx`
 - `native/packages/native-primitives/src/SpinnerRing.tsx`
 - `native/packages/native-primitives/src/useAnchor.ts`
+- `native/packages/native-primitives/src/useKeyboard.ts`
 - `native/packages/native-primitives/src/usePresence.ts`
 - `native/packages/native-primitives/src/useTravel.ts`
+- `native/packages/native-primitives/src/useWindowClass.ts`
 - `native/packages/native-primitives/package.json`

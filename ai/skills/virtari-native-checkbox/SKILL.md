@@ -23,6 +23,7 @@ React Native package of Virtari Native (snapshot 0.1.0). It mirrors the web pack
 - CheckboxCard takes label, description, trailing and badge. Giving it an icon switches it to the centered icon-grid layout; set layout to override that. Put cards side by side in a row and give each style={{ flex: 1 }}.
 - PillCheckbox holds PillCheckboxItem children for filters. The check slides in without changing the pill's width, so neighbors do not move. Name the group with accessibilityLabel.
 - Name and hint come from the words in label, description, trailing and badge. Set accessibilityLabel or accessibilityHint when those are custom components whose text cannot be read, and translate requiredLabel, which is spoken in place of the asterisk.
+- A group's error is a polite live region that is there before the words arrive, for Android and the web, and a new error is announced on iOS.
 
 ## Known limits and mistakes to avoid
 

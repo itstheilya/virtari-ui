@@ -68,3 +68,20 @@ test("the last stop of several visible slides is flush with the end", () => {
   expect(progressOf(500, track)).toBe(3);
   expect(progressOf(200, track)).toBe(1);
 });
+
+test("a wide carousel shows as many slides as fit, and keeps its slide when the width changes", async () => {
+  const ref = createRef<CarouselRef>();
+  await render(example({ minSlideWidth: 200, ref }));
+  let stage = screen.getByText("A").parent!;
+  while (!stage.props.onLayout) stage = stage.parent!;
+  const size = (width: number) => fireEvent(stage, "layout", { nativeEvent: { layout: { x: 0, y: 0, width, height: 200 } } });
+  const read = () => ["A", "B", "C"].filter((name) => screen.queryByText(name, { includeHiddenElements: false }));
+  await size(700);
+  expect(read()).toEqual(["A", "B", "C"]);
+  await size(320);
+  expect(read()).toEqual(["A"]);
+  await act(async () => ref.current!.slideTo(2));
+  await size(500);
+  expect(ref.current!.activeIndex).toBe(1);
+  expect(read()).toEqual(["B", "C"]);
+});

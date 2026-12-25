@@ -45,7 +45,7 @@ From the example page (`Settings`):
 - Tabs owns value, defaultValue and onValueChange. Give every TabsTrigger and its TabsContent the same string value.
 - TabsList takes variant (underline, line, pills, segmented, boxed, bordered, solid, soft, ghost), size and fullWidth. The default is underline, md. fullWidth gives every tab an equal share of the row.
 - In every variant the indicator springs to the selected tab and can be picked up and dragged to another one, in both orientations. Disabled tabs are skipped. Turn it off with draggable={false}.
-- A horizontal list scrolls by itself when the tabs do not fit, and brings the selected tab into view. A drag that starts on the selected tab moves the indicator and scrolls the list as it nears the edge; a drag that starts anywhere else scrolls.
+- A horizontal list scrolls by itself when the tabs do not fit, and brings the selected tab into view. A drag that starts on the selected tab moves the indicator and scrolls the list as it nears the edge; a drag that starts anywhere else scrolls. After a rotation or a split it brings the selected tab into view again.
 - Wrap the TabsContent children in TabsPanels to lay them out as pages. The pages follow a finger, the indicator moves with the drag, and letting go past swipeThreshold or with a flick selects the next tab. mountStrategy="adjacent" mounts only the open page and its neighbours.
 - Without TabsPanels, swipeable on Tabs lets a sideways swipe on the open panel change tab. The panel gives up to swipeMaxOffset points and the next one arrives from the side its tab is on.
 - orientation="vertical" puts the list beside the panels. collapseAt turns it back to horizontal when Tabs is narrower than that many points.

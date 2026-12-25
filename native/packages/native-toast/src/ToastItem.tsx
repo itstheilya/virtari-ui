@@ -15,7 +15,8 @@ import { Icon } from "@virtari-packages/native-icons";
 import { Pressable, SpinnerRing } from "@virtari-packages/native-primitives";
 import { Text } from "@virtari-packages/native-text";
 import { fadeTo, rubberBand, springTo } from "@virtari-packages/native-utils";
-import { ACTION_LOOK, CLOSE, ENTER_DISTANCE, GIVE, GLIDE, ICON, MIN_SWIPE, toastInk } from "./Toast.tokens";
+import { ACTION_LOOK, CLOSE, ENTER_DISTANCE, GIVE, ICON, toastInk } from "./Toast.tokens";
+import { swipeAllowed, swipeDismisses } from "./swipe";
 import { toastStore } from "./store";
 import type { ToastActionConfig, ToastActionVariant, ToastData, ToastTimerMode, ToastType } from "./types";
 
@@ -40,6 +41,8 @@ interface ToastItemProps {
   toast: ToastData;
   place: ToastPlace;
   bottom: boolean;
+  /** The side edge it leaves by: 1 right, -1 left, 0 either. */
+  toward: -1 | 0 | 1;
   paused: boolean;
   reader: boolean;
   timerMode: ToastTimerMode;
@@ -51,13 +54,13 @@ interface ToastItemProps {
   onToggle: () => void;
 }
 
-export function ToastItem({ toast, place, bottom, paused, reader, timerMode, threshold, closeLabel, typeLabels, onHeight, onHold, onToggle }: ToastItemProps) {
+export function ToastItem({ toast, place, bottom, toward, paused, reader, timerMode, threshold, closeLabel, typeLabels, onHeight, onHold, onToggle }: ToastItemProps) {
   const theme = useTheme();
   const reduced = useReducedMotion();
   const window = useWindowDimensions();
   const { id, type, title, description, duration, dismissible, createdAt, closing } = toast;
   const { index, distance, height, open, hidden, folded } = place;
-  const side = bottom ? -1 : 1;
+  const side: 1 | -1 = bottom ? -1 : 1;
   const behind = index > 0 && !open;
 
   /* ── Place in the stack ── */
@@ -147,19 +150,19 @@ export function ToastItem({ toast, place, bottom, paused, reader, timerMode, thr
     },
     onUpdate: (event) => {
       "worklet";
-      if (across.value) dragX.value = dismissible ? event.translationX : rubberBand(event.translationX, GIVE);
-      // Freely toward the edge it came from, and a little the other way.
-      else dragY.value = dismissible && event.translationY * side < 0 ? event.translationY : rubberBand(event.translationY, GIVE);
+      const moved = across.value ? event.translationX : event.translationY;
+      // Freely the way it may leave: sideways to the edge it sits at, or back to the edge it came from. A little the other way.
+      const free = dismissible && swipeAllowed(across.value, Math.sign(moved), toward, side);
+      (across.value ? dragX : dragY).value = free ? moved : rubberBand(moved, GIVE);
     },
     onDeactivate: (event) => {
       "worklet";
       const moved = across.value ? event.translationX : event.translationY;
       const speed = across.value ? event.velocityX : event.velocityY;
       const way = Math.sign(moved);
-      const allowed = dismissible && !event.canceled && (across.value || way === -side);
-      const landing = Math.abs(moved) > MIN_SWIPE ? (moved + speed * GLIDE) * way : 0;
       const drag = across.value ? dragX : dragY;
-      if (!allowed || landing < (across.value ? threshold : threshold / 2)) { drag.value = springTo(0, "press", reduced, speed); return; }
+      const leaves = dismissible && !event.canceled && swipeDismisses({ across: across.value, moved, speed, toward, side, threshold });
+      if (!leaves) { drag.value = springTo(0, "press", reduced, speed); return; }
       const rest = (across.value ? window.width : 240) - Math.abs(moved);
       const time = Math.max(120, Math.min(260, (rest / Math.max(Math.abs(speed), 900)) * 1000));
       scheduleOnRN(swipeAway);

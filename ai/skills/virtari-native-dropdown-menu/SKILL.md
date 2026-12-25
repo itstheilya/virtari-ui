@@ -24,7 +24,7 @@ React Native package of Virtari Native (snapshot 0.1.0). It mirrors the web pack
 - Use color="danger" for actions that are hard to undo, and say what is deleted in the words. Put them last, after a separator.
 - DropdownMenuSub unfolds inside the menu, because a phone has no room beside it. A held finger that rests on the row opens it. Use one level at most.
 - Put icons in leftSection and short hints in rightSection. They take the row's color and size.
-- The menu flips to the side with more room, stays inside the safe area and scrolls when it is taller than the screen. align="end" suits a trigger at the end of a row.
+- The menu flips to the side with more room, stays inside the safe area and above a docked keyboard, and scrolls when it is taller than the room. It is placed again when the device turns while it is open. Android back and Escape close it, and focus returns to the trigger. align="end" suits a trigger at the end of a row.
 
 ## Known limits and mistakes to avoid
 

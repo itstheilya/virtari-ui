@@ -46,8 +46,9 @@ From the example page (`Rename a workspace`):
 
 - Compose Dialog, DialogTrigger asChild and DialogContent. Content draws its own backdrop and places itself, so there is no DialogPortal or DialogOverlay.
 - Always give it a DialogTitle. For a short message put Title, Description and Footer straight into Content. For anything longer use DialogHeader, DialogBody and DialogFooter: the body then scrolls between the other two.
-- The dialog shrinks and moves by what the keyboard covers, and scrolls the focused field into view.
-- size is the widest it may be: sm 384, md 512, lg 768, xl 1024 or full. A phone is narrower than all of them, so there sm mainly means tighter padding. size full, or responsive on phones, fills the screen and keeps clear of the notch and home indicator.
+- The dialog shrinks and moves by what a docked keyboard covers, and scrolls the focused field into view. A floating keyboard on an iPad moves nothing.
+- size is the widest it may be: sm 384, md 512, lg 768, xl 1024 or full. A phone is narrower than all of them, so there sm mainly means tighter padding. It is never taller than the window less the safe area: a DialogBody scrolls between a fixed header and footer, and without one the whole content scrolls. On a phone on its side it keeps clear of the notch on either side and uses a smaller margin.
+- size full fills the window. responsive does the same when the window is at most 640 wide or under 480 high, so on a phone either way up and in a small split view, and is a centred dialog otherwise. A full dialog keeps its content and its close button clear of the notch and the home indicator. It follows the window while it is open.
 - Put the main action last in DialogFooter. The buttons stack with the main one on top when the dialog is very narrow or text is enlarged.
 - showCloseButton draws the X. Pass closeButtonLabel in the app's language. DialogClose asChild makes any button close it.
 - preventCloseOnOutsideClick blocks a tap outside. preventCloseOnEscape blocks Escape, the Android back button and the VoiceOver escape gesture.

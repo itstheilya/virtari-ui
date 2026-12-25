@@ -38,6 +38,7 @@ From the example page (`Sizes and shapes`):
 - A label that is only a number rolls to its next value, up when it grows and down when it shrinks. Pass accessibilityLabel for the full meaning, such as "8 unread".
 - The remove button is named "Remove" and the label. Pass removeLabel in the app's language. When the badge is also pressable, screen readers find removal in the badge's actions, and Delete or Backspace works on web.
 - shape="square" takes the theme's small item radius, so it is not always square.
+- A badge has a minimum height, not a fixed one, so it grows with the reader's text size.
 
 ## Limits and mistakes to avoid
 

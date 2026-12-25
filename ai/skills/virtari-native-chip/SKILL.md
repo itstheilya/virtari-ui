@@ -24,6 +24,7 @@ React Native package of Virtari Native (snapshot 0.1.0). It mirrors the web pack
 - For lists that change, set motion="enter", then motion="exit", and unmount the chip in onMotionEnd. It is called with reduced motion too.
 - Sizes are 32, 36 and 44 points, one step below buttons, so a chip fits inside a field. The hit area is 44 points where the parent does not clip it.
 - A picture in ChipIcon needs width and height of "100%".
+- A chip has a minimum height, not a fixed one, so it grows with the reader's text size. Its label stays on one line and is cut with an ellipsis when the chip has no more room.
 
 ## Known limits and mistakes to avoid
 

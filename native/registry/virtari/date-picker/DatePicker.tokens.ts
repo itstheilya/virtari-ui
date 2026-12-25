@@ -48,15 +48,6 @@ export const WHEEL = {
   maxScale: 1.6,
 } as const;
 
-export const SHEET = {
-  handleWidth: 36,
-  handleHeight: 5,
-  /** Share of its height a sheet must be pulled down to close. */
-  closeAt: 0.28,
-  flick: 900,
-  maxHeight: 0.92,
-} as const;
-
 export interface CalendarPaint { solid: string; onSolid: string; band: string; today: string; ring: string }
 export function calendarPaint({ color }: Theme, invalid: boolean): CalendarPaint {
   return invalid

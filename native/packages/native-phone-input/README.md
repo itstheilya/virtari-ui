@@ -13,7 +13,7 @@ Copy the source into an app that is [set up for Virtari Native](https://github.c
 npx virtari add phone-input
 ```
 
-It uses `@tabler/icons-react-native`, `libphonenumber-js`, `react-native-gesture-handler`, `react-native-reanimated`, `react-native-safe-area-context`, `react-native-worklets`. The package itself is not on a registry yet.
+It uses `@tabler/icons-react-native`, `libphonenumber-js`, `react-native-reanimated`. The package itself is not on a registry yet.
 
 The app needs one `VirtariProvider` at its root. See the [Virtari Native README](https://github.com/itstheilya/virtari-ui/tree/main/native#readme).
 
@@ -37,7 +37,7 @@ From the example page (`Contact`):
 - value takes E.164 or a national number. In a controlled field store e164 ?? national. Storing e164 alone would empty the field while a number is being typed.
 - Set defaultCountry for the people you expect, and preferredCountries to pin a few to the top of the sheet. allowedCountries limits the sheet, and numbers from other countries are then never valid.
 - A number that starts with + picks its country, and turns into the national form once it is complete. Countries that share a calling code switch when the number shows which one it is.
-- The country opens as a bottom sheet that can be pulled down. Its search understands names in English, Persian, Arabic and the country's own language, ISO codes and calling codes. Return picks the first result.
+- The country list opens as a bottom sheet that can be pulled down in a compact window, as a popover at the country button in a medium or expanded one, and as a centred panel in a short one. Its search understands names in English, Persian, Arabic and the country's own language, ISO codes and calling codes. Return picks the first result. The search survives a turn of the device and starts empty on the next visit.
 - locale (en, fa or ar) sets the language of the country names and built-in words. It does not follow the phone's language by itself. labels replaces single words.
 - Persian and Arabic digits become 0 to 9 unless normalizeDigits is off. The number reads left to right in every language and starts next to the country.
 - PhoneInputCountrySelect works alone, usePhoneInput gives the state without the looks, and toE164 and isValidPhone answer at once instead of with a promise as on the web.
@@ -48,7 +48,6 @@ From the example page (`Contact`):
 - isValid means the number fits the country's numbering plan. It does not mean that it exists or can receive a text.
 - Flags come from native-flag: the system's emoji, or a drawing given to registerFlags. Some Android builds and Windows browsers show two letters instead, so the calling code is always beside them.
 - Calling codes come from libphonenumber, so Jamaica shows +1 and not +1876 as on the web. The area code is part of the number.
-- In liquid glass the sheet takes the thicker content glass, because it holds a field and a long list.
 
 ## Exports
 

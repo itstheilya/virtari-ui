@@ -148,7 +148,7 @@ Source: `native/packages/native-timeline/src/Timeline.tsx`
 
 ```tsx
 export interface TimelineProps extends PartProps {
-  /** `center` and `alternate` need a window from 768 points. Narrower, they are drawn as `start`. */
+  /** `center` and `alternate` need the timeline itself to be 768 points wide. Narrower, they are drawn as `start`. */
   align?: TimelineAlign;
   /** Whether the line keeps a gap to the indicators or touches them. */
   connector?: TimelineConnectorMode;
@@ -167,7 +167,7 @@ Source: `native/packages/native-timeline/src/Timeline.tsx`
 ```tsx
 export function Timeline({
   align = "start", connector = "gap", density = "comfortable", line = "solid", orientation = "vertical", size = "md", variant = "default",
-  statusLabels, style, children, ...props
+  statusLabels, style, onLayout, children, ...props
 }: TimelineProps);
 ```
 

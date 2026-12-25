@@ -1,3 +1,4 @@
+import { StyleSheet } from "react-native";
 import { FieldContext } from "@virtari-packages/native-core";
 import { fireEvent, render, screen } from "@virtari-packages/native-test";
 import { SegmentedControl, SegmentedControlItem, type SegmentedControlProps } from "../src";
@@ -43,4 +44,11 @@ test("it takes its name and disabled state from the field around it", async () =
   );
   expect(screen.getByLabelText("Billing period")).toBeTruthy();
   expect(screen.getByRole("radio", { name: "Monthly", disabled: true })).toBeTruthy();
+});
+
+test("a full-width control stops at a readable width, unless it is given one", async () => {
+  await render(<><Example fullWidth testID="capped" /><Example fullWidth testID="own" accessibilityLabel="Own" style={{ width: 900 }} /></>);
+  const root = (id: string) => StyleSheet.flatten(screen.getByTestId(id).parent!.props.style);
+  expect(root("capped")).toMatchObject({ alignSelf: "stretch", maxWidth: 640 });
+  expect(root("own").maxWidth).toBeUndefined();
 });

@@ -3,6 +3,19 @@ import type { Theme } from "@virtari-packages/native-core";
 export type FieldMetaLayout = "stacked" | "inline";
 export type FieldMetaAlign = "start" | "end";
 
+/** Where the label sits. `auto` puts it beside the control once the field itself is wide enough. */
+export type FieldLabelPlacement = "top" | "side" | "auto";
+
+/** Own widths, in points, at which a field and a grid of fields change shape. */
+export const FIELD_LAYOUT = {
+  /** A field this wide has room for its label beside the control. */
+  side: 480,
+  /** Share of the field the label takes beside the control, and the most it takes. */
+  label: "32%", labelMax: 240,
+  /** Narrowest column of a `FieldGrid`. */
+  column: 240,
+} as const;
+
 export interface GroupState { invalid: boolean; disabled: boolean }
 
 export const fieldsetTokens = (theme: Theme, { invalid, disabled }: GroupState) => ({
@@ -25,6 +38,10 @@ export const fieldsetTokens = (theme: Theme, { invalid, disabled }: GroupState) 
 
 export const fieldTokens = (theme: Theme) => ({
   labelGap: theme.spacing.labelGap,
+  /** Between a label and the control beside it, and between the columns and rows of a grid. */
+  sideGap: theme.spacing.slotGap,
+  /** A label beside a control is centred on a control of the default size. */
+  sideLabelHeight: theme.size.md,
   metaGap: theme.spacing.labelGap,
   metaRowGap: theme.space[1],
   metaSlotGap: theme.space[2],

@@ -34,9 +34,10 @@ export function BreadcrumbPage() {
           <View style={{ flexDirection: "row" }}><Button size="sm" variant="soft" disabled={depth === FOLDERS.length} onPress={() => setDepth(depth + 1)}>{`Open ${FOLDERS[depth] ?? "nothing"}`}</Button></View>
         </Surface>
       </Demo>
-      <Demo title="Long trails" description="They wrap, or fold their middle into a menu.">
+      <Demo title="Long trails" description="They wrap, or fold their middle into a menu. With auto the trail's own width decides how much folds.">
         <Breadcrumb items={LONG} />
         <Breadcrumb items={LONG} maxItems={3} />
+        <Breadcrumb items={LONG} maxItems="auto" accessibilityLabel="Breadcrumb, auto" />
       </Demo>
       <Demo title="Variants">{VARIANTS.map((variant) => <Breadcrumb key={variant} variant={variant} items={[{ label: variant, href: "/" }, ...SHORT.slice(1)]} />)}</Demo>
       <Demo title="Separators">{SEPARATORS.map((separator) => <Breadcrumb key={separator} separator={separator} items={SHORT} />)}</Demo>

@@ -52,7 +52,7 @@ function Shell({ page, setPage, settings, change }: { page: string | null; setPa
     <SafeAreaView style={{ flex: 1 }}>
       <StatusBar style={theme.isDark ? "light" : "dark"} />
       <ScrollView
-        contentContainerStyle={{ padding: theme.space[4], gap: theme.spacing.gapSection, width: "100%", maxWidth: theme.layout.containerWidthSm, alignSelf: "center" }}
+        contentContainerStyle={{ padding: theme.space[4], gap: theme.spacing.gapSection, width: "100%", maxWidth: theme.layout.containerWidthXl, alignSelf: "center" }}
         keyboardShouldPersistTaps="handled"
       >
         {Page ? (

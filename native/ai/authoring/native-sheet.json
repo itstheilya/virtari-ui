@@ -1,0 +1,20 @@
+{
+  "id": "native-sheet",
+  "category": "foundation",
+  "description": "The panel for a choice: a bottom sheet on a phone, a popover at its trigger on a tablet and a centred panel in a low window.",
+  "guidance": [
+    "Use Select, Combobox, DatePicker or LanguagePicker where one fits. Use Sheet to build a picker that Virtari does not have. For free content that rises from an edge use Drawer.",
+    "Sheet is the panel for a choice. In a compact window it is a bottom sheet that can be pulled down by its top, or by its list once that is at its start. In a medium or expanded window it opens as a popover at triggerRef, and as a centred panel when there is no trigger, when the window is short, or when there is too little room beside the trigger. Its content stays mounted through those changes, so typed text, scroll and selection survive a turn of the device.",
+    "In a Sheet, give a list the props of useSheetScroll so a pull at its start moves the sheet. scroll wraps plain content in a scroll area, footer keeps actions in reach above the keyboard and replaces the close button, doneLabel turns the cross into a Done button, tall keeps one height while results change, width sets the popover and panel width, and presentation=\"sheet\" keeps the bottom sheet in a wide window. useSheetMode tells content which of the three it is in."
+  ],
+  "pitfalls": [
+    "It is a separate install from native-primitives, so an app without pickers does not carry it.",
+    "Without a visible title it needs accessibilityLabel."
+  ],
+  "related": [
+    "native-primitives",
+    "native-select",
+    "native-drawer",
+    "native-popover"
+  ]
+}

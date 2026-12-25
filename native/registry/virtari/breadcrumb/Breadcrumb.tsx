@@ -1,5 +1,5 @@
 import { Fragment, createContext, useContext, useEffect, useMemo, useRef, useState, type ReactNode, type Ref } from "react";
-import { Platform, ScrollView, StyleSheet, View, type GestureResponderEvent, type ViewProps } from "react-native";
+import { Platform, ScrollView, StyleSheet, View, useWindowDimensions, type GestureResponderEvent, type LayoutChangeEvent, type ViewProps } from "react-native";
 import Animated, { useAnimatedStyle, useSharedValue } from "react-native-reanimated";
 import IconArrowRight from "@tabler/icons-react-native/IconArrowRight";
 import IconChevronRight from "@tabler/icons-react-native/IconChevronRight";
@@ -8,8 +8,8 @@ import IconHome from "@tabler/icons-react-native/IconHome";
 import { BaseText, ContentStyleContext, Surface, controlText, readableText, useDirection, useReducedMotion, useTheme, type Theme } from "../../lib/core";
 import { Icon, type IconComponent } from "../icons";
 import { Overlay, Pressable, useAnchor, usePresence, type PressableProps } from "../../lib/primitives";
-import { fadeTo, type ViewRef } from "../../lib/utils";
-import { BREADCRUMB_SIZES, LABEL_EMS, MENU_WIDTH, crumbPaint, type BreadcrumbSize, type BreadcrumbVariant } from "./Breadcrumb.tokens";
+import { composeHandlers, fadeTo, type ViewRef } from "../../lib/utils";
+import { AUTO_FOLD, BREADCRUMB_SIZES, LABEL_EMS, MENU_WIDTH, crumbPaint, type BreadcrumbSize, type BreadcrumbVariant } from "./Breadcrumb.tokens";
 
 export type BreadcrumbSeparatorPreset = "chevron" | "slash" | "dot" | "arrow";
 
@@ -43,8 +43,8 @@ export interface BreadcrumbProps extends Omit<ViewProps, "ref" | "role"> {
   separator?: BreadcrumbSeparatorPreset;
   /** The trail. The last one is the current page. `children` are ignored with it. */
   items?: BreadcrumbItemData[];
-  /** Longer trails fold their middle into a menu. 3 fits most phones. */
-  maxItems?: number;
+  /** Longer trails fold their middle into a menu. 3 fits most phones. `auto` picks by the trail's own width: 3 under 480 points, 5 under 840, all above. */
+  maxItems?: number | "auto";
   itemsBeforeCollapse?: number;
   itemsAfterCollapse?: number;
   /** Receives the `href` of a pressed item. */
@@ -60,13 +60,26 @@ export interface BreadcrumbProps extends Omit<ViewProps, "ref" | "role"> {
 /** Where a screen sits. The trail wraps when it does not fit one line. */
 export function Breadcrumb({
   variant = "default", size = "md", separator = "chevron", items, maxItems, itemsBeforeCollapse = 1, itemsAfterCollapse = 1, onNavigate,
-  currentLabel = "current page", ellipsisLabel, accessibilityLabel = "Breadcrumb", children, ref, ...props
+  currentLabel = "current page", ellipsisLabel, accessibilityLabel = "Breadcrumb", onLayout, children, ref, ...props
 }: BreadcrumbProps) {
+  // Until it is measured the window is the guess, which is right for a trail across the screen.
+  const window = useWindowDimensions();
+  const [measured, setMeasured] = useState<number | null>(null);
+  const width = measured ?? window.width;
+  const auto = maxItems === "auto";
+  const max = !auto ? maxItems : width < AUTO_FOLD.three ? 3 : width < AUTO_FOLD.five ? 5 : undefined;
   const value = useMemo(() => ({ size, variant, separator, currentLabel, onNavigate }), [size, variant, separator, currentLabel, onNavigate]);
   return (
     <BreadcrumbContext.Provider value={value}>
-      <View {...props} ref={ref} role="navigation" accessibilityLabel={accessibilityLabel} aria-label={accessibilityLabel}>
-        {items ? <BreadcrumbList>{trail(items, maxItems, Math.max(0, itemsBeforeCollapse), Math.max(1, itemsAfterCollapse), ellipsisLabel)}</BreadcrumbList> : children}
+      <View
+        {...props}
+        ref={ref}
+        role="navigation"
+        accessibilityLabel={accessibilityLabel}
+        aria-label={accessibilityLabel}
+        onLayout={auto ? composeHandlers(onLayout, (event: LayoutChangeEvent) => setMeasured(event.nativeEvent.layout.width)) : onLayout}
+      >
+        {items ? <BreadcrumbList>{trail(items, max, Math.max(0, itemsBeforeCollapse), Math.max(1, itemsAfterCollapse), ellipsisLabel)}</BreadcrumbList> : children}
       </View>
     </BreadcrumbContext.Provider>
   );

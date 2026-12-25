@@ -62,7 +62,8 @@ export function TextControl({
   const steps = form.inForm && !multiline;
   const keys = steps && returnKeyType === undefined && enterKeyHint === undefined && INPUT_TYPES[type].enterKeyHint === undefined
     ? { enterKeyHint: form.last ? "done" as const : "next" as const }
-    : { returnKeyType, enterKeyHint };
+    // Only what was given: an undefined here would take the type's own return key away.
+    : { ...(returnKeyType === undefined ? null : { returnKeyType }), ...(enterKeyHint === undefined ? null : { enterKeyHint }) };
   // The web has no hint, and no state for these two.
   const web = Platform.OS === "web"
     ? { "aria-invalid": invalid || undefined, "aria-required": required || undefined, "aria-description": accessibilityProps.accessibilityHint }
@@ -73,6 +74,7 @@ export function TextControl({
       placeholderTextColor={disabled ? theme.color.textDisabled : theme.color.textPlaceholder}
       selectionColor={theme.color.ring}
       cursorColor={theme.color.ring}
+      keyboardAppearance={theme.isDark ? "dark" : "light"}
       {...INPUT_TYPES[type]}
       {...props}
       {...keys}

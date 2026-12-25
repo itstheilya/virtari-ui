@@ -1,5 +1,5 @@
 import { useMemo, useRef, useState, type Ref } from "react";
-import { AccessibilityInfo, View, type StyleProp, type ViewProps, type ViewStyle } from "react-native";
+import { AccessibilityInfo, View, type LayoutChangeEvent, type StyleProp, type ViewProps, type ViewStyle } from "react-native";
 import { getDocumentAsync } from "expo-document-picker";
 import IconAlertCircle from "@tabler/icons-react-native/IconAlertCircle";
 import IconUpload from "@tabler/icons-react-native/IconUpload";
@@ -9,7 +9,7 @@ import { Button, type ButtonProps } from "@virtari-packages/native-button";
 import { Icon } from "@virtari-packages/native-icons";
 import { Pressable, Slot, fieldFrameStyle } from "@virtari-packages/native-primitives";
 import { composeHandlers, useControllableState, useEvent, type ViewRef } from "@virtari-packages/native-utils";
-import { FileUploadContext, useFileUploadContext } from "./context";
+import { FileUploadColumnsContext, FileUploadContext, useFileUploadContext } from "./context";
 import { FileUploadItem } from "./FileUploadItem";
 import { FILE } from "./FileUpload.tokens";
 import { defaultLabels, type FileUploadLabels } from "./labels";
@@ -128,17 +128,35 @@ export function FileUploadTrigger({ asChild = false, onPress, disabled, children
 }
 
 export interface FileUploadListProps extends Omit<ViewProps, "ref"> {
+  /** Most columns. Fewer are used while a row would be narrower than `minColumnWidth`. Default 3; 1 keeps one column at any width. */
+  columns?: number;
+  /** Narrowest a row may get before the list takes fewer columns, in points. Default 320. */
+  minColumnWidth?: number;
   ref?: Ref<ViewRef>;
 }
 
-/** The chosen files. Without children it lists all of them, ready to use. */
-export function FileUploadList({ children, style, ...props }: FileUploadListProps) {
+/** The chosen files. Without children it lists all of them, ready to use. Wide, it lays them out in columns by its own width. */
+export function FileUploadList({ children, columns = 3, minColumnWidth, style, onLayout, ...props }: FileUploadListProps) {
   const theme = useTheme();
   const { files } = useFileUploadContext();
+  const [width, setWidth] = useState(0);
+  const gap = theme.space[2];
+  const count = Math.max(1, Math.min(Math.floor(columns), Math.floor((width + gap) / ((minColumnWidth ?? theme.layout.surfaceWidthXs) + gap))));
   const rows = children ?? files.map((file) => <FileUploadItem key={file.uri} file={file} />);
   if (children === undefined && !files.length) return null;
-  // Each row carries the gap below it, so the space closes together with a row that leaves.
-  return <View role="list" {...props} style={[{ marginBottom: -theme.space[2] }, style]}>{rows}</View>;
+  // Each row carries the gap below and beside it, so the space closes together with a row that leaves.
+  return (
+    <FileUploadColumnsContext.Provider value={count}>
+      <View
+        role="list"
+        {...props}
+        onLayout={composeHandlers(onLayout, (event: LayoutChangeEvent) => setWidth(event.nativeEvent.layout.width))}
+        style={[{ marginBottom: -gap }, count > 1 ? { flexDirection: "row", flexWrap: "wrap", alignItems: "flex-start", marginEnd: -gap } : null, style]}
+      >
+        {rows}
+      </View>
+    </FileUploadColumnsContext.Provider>
+  );
 }
 
 export interface FileUploadErrorsProps extends Omit<ViewProps, "ref" | "children"> {

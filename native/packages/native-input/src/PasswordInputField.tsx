@@ -6,7 +6,7 @@ import { defaultCounterFormatter, trackedText } from "./InputAction";
 import { PasswordInput, type PasswordInputProps } from "./PasswordInput";
 
 type FieldPart = Pick<FieldProps,
-  "label" | "description" | "error" | "requiredLabel" | "metaLayout" | "descriptionAlign" | "errorAlign" | "counterAlign" | "labelProps">;
+  "label" | "description" | "error" | "requiredLabel" | "metaLayout" | "descriptionAlign" | "errorAlign" | "counterAlign" | "labelProps" | "labelPlacement">;
 
 export interface PasswordInputFieldProps extends FieldPart, Omit<PasswordInputProps, "style" | "ref"> {
   counter?: ReactNode;
@@ -19,7 +19,7 @@ export interface PasswordInputFieldProps extends FieldPart, Omit<PasswordInputPr
 
 /** A password input with its label, helper text, error and counter wired up. The ref is the input. */
 export function PasswordInputField({
-  label, description, error, requiredLabel, metaLayout, descriptionAlign, errorAlign, counterAlign, labelProps,
+  label, description, error, requiredLabel, metaLayout, descriptionAlign, errorAlign, counterAlign, labelProps, labelPlacement,
   counter, showCounter = false, counterFormatter = defaultCounterFormatter, invalid, required, disabled, readOnly, style,
   value, defaultValue, onChangeText, maxLength, ref, ...props
 }: PasswordInputFieldProps) {
@@ -30,6 +30,7 @@ export function PasswordInputField({
       style={style}
       label={label}
       labelProps={labelProps}
+      labelPlacement={labelPlacement}
       description={description}
       error={error}
       counter={counter ?? (showCounter ? counterFormatter(text.length, maxLength) : undefined)}

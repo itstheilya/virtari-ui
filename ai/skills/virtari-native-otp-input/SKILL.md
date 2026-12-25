@@ -24,6 +24,8 @@ React Native package of Virtari Native (snapshot 0.1.0). It mirrors the web pack
 - Pasted text is cleaned, so "Your code is 123-456" fills 123456. Persian and Arabic digits become 0 to 9 unless normalizeDigits is off.
 - mask shows dots and makes the field secure, so a screen reader does not read the characters.
 - size sm, md and lg are the control heights of the same names. The cells shrink together when the row is too narrow.
+- The row never stretches: it hugs its cells on a tablet, and on a 320 point screen six cells of any size shrink together to fit. The cells grow in height with the reader's text size.
+- SMS autofill is asked for on both platforms (autoComplete sms-otp on Android, one-time-code with textContentType oneTimeCode on iOS). On Android the code is offered by the keyboard or the system's autofill, which needs the SMS in the format your SMS provider documents for it.
 
 ## Known limits and mistakes to avoid
 
@@ -32,6 +34,7 @@ React Native package of Virtari Native (snapshot 0.1.0). It mirrors the web pack
 - The caret stays after the last digit. Tapping a filled cell does not select that cell; people delete back to it.
 - selectOnFocus, name, form and dir from the web do not exist. The cells always run left to right.
 - With mask, iOS clears a secure field when editing starts again.
+- Autofill from a text message and the paste menu cannot be seen in the web preview. They were reasoned from the props of the one real text field.
 
 Related package IDs: `native-fieldset`, `native-input`, `native-phone-input`. Discover their focused skills from the catalog; do not load all packages at once.
 

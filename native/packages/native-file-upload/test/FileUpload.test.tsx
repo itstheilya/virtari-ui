@@ -101,3 +101,19 @@ test("accept matches by type or by extension, in every form", () => {
   expect(mimeTypes("image/*, .pdf")).toEqual(["image/*"]);
   expect(mimeTypes()).toEqual(["*/*"]);
 });
+
+test("the list takes columns by its own width, up to the most asked for", async () => {
+  const files = ["a.pdf", "b.pdf", "c.pdf"].map((name) => ({ ...file, uri: `file:///${name}`, name }));
+  await render(<FileUpload.Root defaultFiles={files}><FileUpload.List testID="list" columns={2} /></FileUpload.Root>);
+  const wide = (width: number) => fireEvent(screen.getByTestId("list"), "layout", { nativeEvent: { layout: { x: 0, y: 0, width, height: 200 } } });
+  const rows = () => screen.getByTestId("list").children as ReturnType<typeof screen.getAllByTestId>;
+  expect(screen.getByTestId("list")).not.toHaveStyle({ flexDirection: "row" });
+  await wide(700);
+  expect(screen.getByTestId("list")).toHaveStyle({ flexDirection: "row", flexWrap: "wrap" });
+  expect(rows()[0]).toHaveStyle({ width: "50%" });
+  // Room for three, but two were asked for.
+  await wide(1200);
+  expect(rows()[0]).toHaveStyle({ width: "50%" });
+  await wide(390);
+  expect(screen.getByTestId("list")).not.toHaveStyle({ flexDirection: "row" });
+});

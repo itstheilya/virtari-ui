@@ -17,7 +17,7 @@ React Native package of Virtari Native (snapshot 0.1.0). It mirrors the web pack
 
 ## Integration rules
 
-- Use CommandDialog with open and onOpenChange for a palette over the page. It contains the root already, so put Command.Input and Command.List directly inside. The keyboard is up at once and each visit starts empty.
+- Use CommandDialog with open and onOpenChange for a palette over the page. It is a bottom sheet in a compact window and a panel 512 wide in the middle of a medium or expanded one. It contains the root already, so put Command.Input and Command.List directly inside. The keyboard is up at once and each visit starts empty.
 - Use Command.Root for a palette on the page. Limit its height with style.
 - Put Command.Item in Command.Group with a heading. Items take leftSection, rightSection, keywords, disabled and onSelect. onSelect receives value, or the item's words when value is not set.
 - While someone types, items are sorted by how well they match and groups by their best item. The keyboard's return key runs the tinted row, which is the best match.
@@ -28,7 +28,7 @@ React Native package of Virtari Native (snapshot 0.1.0). It mirrors the web pack
 
 ## Known limits and mistakes to avoid
 
-- There is no shortcut prop, useHotkey or formatCombo. React Native reports hardware keys only to a focused text field, so an app-wide shortcut would not work. Open the palette from a visible button.
+- There is no shortcut prop, useHotkey or formatCombo. React Native reports hardware keys only to the view that has focus, so an app-wide shortcut would not work. Open the palette from a visible button. Escape closes it while its field has focus.
 - Every item is drawn. For thousands of results search on a server and render the first page.
 - During a search the list draws the rows itself, so anything else between the items, such as a banner, does not move with them.
 - Do not nest Command.Root in CommandDialog.

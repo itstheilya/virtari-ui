@@ -9,7 +9,7 @@ import { InputAction, defaultCounterFormatter, trackedText } from "./InputAction
 import { InputShell } from "./InputShell";
 
 type FieldPart = Pick<FieldProps,
-  "label" | "description" | "error" | "afterControl" | "requiredLabel" | "metaLayout" | "descriptionAlign" | "errorAlign" | "counterAlign" | "labelProps">;
+  "label" | "description" | "error" | "afterControl" | "requiredLabel" | "metaLayout" | "descriptionAlign" | "errorAlign" | "counterAlign" | "labelProps" | "labelPlacement">;
 
 export interface InputFieldProps extends FieldPart, Omit<InputProps, "style" | "ref"> {
   counter?: ReactNode;
@@ -31,7 +31,7 @@ export interface InputFieldProps extends FieldPart, Omit<InputProps, "style" | "
 
 /** An input with its label, helper text, error and counter wired up. The ref is the input. */
 export function InputField({
-  label, description, error, afterControl, requiredLabel, metaLayout, descriptionAlign, errorAlign, counterAlign, labelProps,
+  label, description, error, afterControl, requiredLabel, metaLayout, descriptionAlign, errorAlign, counterAlign, labelProps, labelPlacement,
   counter, showCounter = false, counterFormatter = defaultCounterFormatter, clearable = false, clearLabel = "Clear", leftSection, rightSection,
   invalid, required, disabled, readOnly, style, value, defaultValue, onChangeText, maxLength, size, ref, ...props
 }: InputFieldProps) {
@@ -50,6 +50,7 @@ export function InputField({
       style={style}
       label={label}
       labelProps={labelProps}
+      labelPlacement={labelPlacement}
       description={description}
       error={error}
       counter={counter ?? (showCounter ? counterFormatter(text.length, maxLength) : undefined)}

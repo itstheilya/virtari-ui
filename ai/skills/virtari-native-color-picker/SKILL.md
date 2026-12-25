@@ -26,6 +26,8 @@ React Native package of Virtari Native (snapshot 0.1.0). It mirrors the web pack
 - Every area, slider and gradient pin is an adjustable. Screen reader increment and decrement move it by 5. On web the arrow keys move by 1 and Page Up and Page Down by 10.
 - In gradient mode, press the bar to add a stop, drag a pin to move it, and edit the chosen stop in the same color editor below. There is no popover per stop.
 - Translate with labels. One-letter captions are the first letter of each label.
+- The picker is an editor, not an overlay. To open it from a button, put a flat one in a Popover: <PopoverContent size="lg" matchWidth contentStyle={{ padding: theme.space[3] }}><ColorPicker appearance="flat" /></PopoverContent>. It opens at the trigger in every window and scrolls when the window is low.
+- It fills the width it is given up to 400 points, so it fits a narrow column on a tablet as well as a phone.
 
 ## Known limits and mistakes to avoid
 
@@ -35,7 +37,7 @@ React Native package of Virtari Native (snapshot 0.1.0). It mirrors the web pack
 - Chroma outside sRGB is lowered to what the screen can show, so a typed oklch value can come back changed when you leave the field.
 - A picked color says nothing about contrast. Use createBrand or contrastRatio from native-color-engine.
 
-Related package IDs: `native-color-engine`, `native-button`, `native-core`. Discover their focused skills from the catalog; do not load all packages at once.
+Related package IDs: `native-color-engine`, `native-button`, `native-core`, `native-popover`. Discover their focused skills from the catalog; do not load all packages at once.
 
 ## Always
 

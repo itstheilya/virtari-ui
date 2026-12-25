@@ -153,7 +153,7 @@ export function CodeEditor({
         </View>
       ) : null}
       {wrap ? <View style={FILL}>{area}</View> : (
-        <ScrollView horizontal style={FILL} contentContainerStyle={GROW} keyboardShouldPersistTaps="always" showsHorizontalScrollIndicator={false}>{area}</ScrollView>
+        <ScrollView horizontal nestedScrollEnabled style={FILL} contentContainerStyle={GROW} keyboardShouldPersistTaps="always" showsHorizontalScrollIndicator={false}>{area}</ScrollView>
       )}
     </View>
   );
@@ -171,7 +171,7 @@ export function CodeEditor({
           {...directionProps("ltr")}
           style={{ direction: "ltr", borderTopWidth: 1, borderTopColor: chrome.divider === "transparent" ? theme.color.borderSubtle : chrome.divider, backgroundColor: chrome.header }}
         >
-          <ScrollView horizontal keyboardShouldPersistTaps="always" showsHorizontalScrollIndicator={false} contentContainerStyle={{ padding: theme.space[1], gap: theme.space[1] }}>
+          <ScrollView horizontal nestedScrollEnabled keyboardShouldPersistTaps="always" showsHorizontalScrollIndicator={false} contentContainerStyle={{ padding: theme.space[1], gap: theme.space[1] }}>
             {keys.map((key) => {
               const tab = key === "\t";
               return (
