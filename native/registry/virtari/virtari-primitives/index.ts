@@ -7,3 +7,7 @@ export { Collapse, type CollapseProps } from "./Collapse";
 export { useTravel, type Travel, type TravelBox, type TravelOptions } from "./useTravel";
 export { FieldFrame, fieldFrameStyle, type FieldFrameProps, type FieldFrameState, type FieldStatus } from "./FieldFrame";
 export { SpinnerRing } from "./SpinnerRing";
+export { useWindowClass, type WindowClass, type WindowWidthClass } from "./useWindowClass";
+export { useKeyboard, useKeyboardInset, type KeyboardPlace } from "./useKeyboard";
+export { Sheet, useSheetMode, useSheetScroll, type SheetProps, type SheetScroll } from "./Sheet";
+export { sheetMetrics, type SheetMode, type SheetPresentation } from "./Sheet.tokens";

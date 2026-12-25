@@ -1,14 +1,10 @@
-import { useEffect, useState, type ReactNode } from "react";
-import { ScrollView, StyleSheet, View, useWindowDimensions } from "react-native";
-import { GestureDetector, usePanGesture } from "react-native-gesture-handler";
-import Animated, { useAnimatedStyle, useSharedValue } from "react-native-reanimated";
-import { useSafeAreaInsets } from "react-native-safe-area-context";
-import { scheduleOnRN } from "react-native-worklets";
-import { Surface, controlText, useReducedMotion, useTheme } from "../../lib/core";
+import type { ReactNode } from "react";
+import { StyleSheet, View } from "react-native";
+import { useTheme } from "../../lib/core";
 import { Button } from "../button";
-import { Overlay, usePresence } from "../../lib/primitives";
-import { springTo, type ViewRef } from "../../lib/utils";
-import { SHEET } from "./DatePicker.tokens";
+import { Sheet } from "../../lib/primitives";
+import type { ViewRef } from "../../lib/utils";
+import { CALENDAR } from "./DatePicker.tokens";
 import { LocaleView, type DateLocale } from "./i18n";
 
 export interface PickerSheetProps {
@@ -22,76 +18,27 @@ export interface PickerSheetProps {
   children: ReactNode;
 }
 
-/** The bottom sheet every picker opens in. Its header can be grabbed and pulled down to close. */
+/** What every picker opens in: a bottom sheet on a phone, a popover at the field in a wider window. The content scrolls and the actions stay in reach. */
 export function PickerSheet({ open, onDismiss, title, at, footer, triggerRef, children }: PickerSheetProps) {
   const theme = useTheme();
-  const reduced = useReducedMotion();
-  const insets = useSafeAreaInsets();
-  const screen = useWindowDimensions();
-  const [height, setHeight] = useState(0);
-  const [room, setRoom] = useState(0);
-  const [needed, setNeeded] = useState(0);
-  const presence = usePresence(open, { spring: "glide", exit: 220, ready: height > 0 });
-  const pulled = useSharedValue(0);
-
-  useEffect(() => { if (open) pulled.value = 0; }, [open, pulled]);
-
-  const pull = usePanGesture({
-    enabled: open,
-    activeOffsetY: [-8, 8],
-    onUpdate: (event) => {
-      "worklet";
-      pulled.value = Math.max(0, event.translationY);
-    },
-    onDeactivate: (event) => {
-      "worklet";
-      if (!event.canceled && (pulled.value > height * SHEET.closeAt || event.velocityY > SHEET.flick)) scheduleOnRN(onDismiss);
-      else pulled.value = springTo(0, "quick", reduced);
-    },
-  });
-
-  const moving = useAnimatedStyle(() => ({
-    opacity: height > 0 ? 1 : 0,
-    // Held at the bottom edge, so a spring that overshoots never shows what is behind the sheet.
-    transform: [{ translateY: Math.max(0, (1 - presence.progress.value) * (height || screen.height) + pulled.value) }],
-  }));
-
-  if (!presence.mounted) return null;
-  const radius = theme.radius.drawer;
+  const gutter = theme.space[4];
+  // A calendar is never wider than this, so neither is what holds it.
+  const widest = 7 * CALENDAR.maxColumn;
   return (
-    <Overlay open={open} onDismiss={onDismiss} modal scrim={presence.opacity} layer={theme.layer.modal} triggerRef={triggerRef} style={styles.dock}>
-      <Animated.View
-        onLayout={(event) => setHeight(event.nativeEvent.layout.height)}
-        onAccessibilityEscape={onDismiss}
-        style={[styles.sheet, { maxWidth: theme.layout.surfaceWidthMd, maxHeight: screen.height * SHEET.maxHeight }, moving]}
-      >
-        <Surface role="overlay" radius={[radius, radius, 0, 0]} style={[styles.surface, { paddingBottom: insets.bottom }]}>
-          <LocaleView at={at} style={styles.surface}>
-            <GestureDetector gesture={pull} touchAction="none">
-              <View style={{ paddingTop: theme.space[2], paddingBottom: theme.space[3], paddingHorizontal: theme.spacing.surfacePaddingInline, gap: theme.space[3] }}>
-                <View style={[styles.handle, { width: SHEET.handleWidth, height: SHEET.handleHeight, borderRadius: theme.radius.full, backgroundColor: theme.color.borderStrong }]} />
-                <View accessibilityRole="header" style={styles.title}>
-                  {controlText(title, { style: [theme.type("lg", "semibold"), styles.centered, { color: theme.color.text }] })}
-                </View>
-              </View>
-            </GestureDetector>
-            <ScrollView
-              style={styles.body}
-              bounces={false}
-              scrollEnabled={needed > room + 1}
-              onLayout={(event) => setRoom(event.nativeEvent.layout.height)}
-              onContentSizeChange={(_, tall) => setNeeded(tall)}
-              keyboardShouldPersistTaps="handled"
-              showsVerticalScrollIndicator={needed > room + 1}
-              contentContainerStyle={{ paddingHorizontal: theme.spacing.surfacePaddingInline, paddingBottom: theme.space[2], gap: theme.spacing.slotGap }}
-            >
-              {children}
-            </ScrollView>
-            {footer ? <View style={{ paddingHorizontal: theme.spacing.surfacePaddingInline, paddingTop: theme.space[3], paddingBottom: theme.space[4] }}>{footer}</View> : null}
-          </LocaleView>
-        </Surface>
-      </Animated.View>
-    </Overlay>
+    <Sheet
+      open={open}
+      onDismiss={onDismiss}
+      title={title}
+      triggerRef={triggerRef}
+      layer={theme.layer.modal}
+      scroll
+      width={widest + 2 * gutter}
+      contentStyle={{ paddingHorizontal: gutter, paddingBottom: theme.space[2] }}
+      footer={footer ? <LocaleView at={at}>{footer}</LocaleView> : undefined}
+    >
+      {/* The portal carries the direction, but not the locale. */}
+      <LocaleView at={at} style={[styles.body, { maxWidth: widest, gap: theme.spacing.slotGap }]}>{children}</LocaleView>
+    </Sheet>
   );
 }
 
@@ -114,13 +61,7 @@ export function PickerActions({ cancelLabel, applyLabel, applyDisabled, onCancel
 }
 
 const styles = StyleSheet.create({
-  dock: { justifyContent: "flex-end", alignItems: "center" },
-  sheet: { width: "100%" },
-  surface: { flexShrink: 1 },
-  handle: { alignSelf: "center" },
-  title: { alignItems: "center" },
-  centered: { textAlign: "center" },
-  body: { flexShrink: 1, flexGrow: 0 },
+  body: { flexShrink: 1, width: "100%", alignSelf: "center" },
   actions: { flexDirection: "row" },
   action: { flex: 1 },
 });

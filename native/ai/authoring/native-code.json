@@ -10,7 +10,8 @@
     "CodeEditor: showLineNumbers defaults to true, minLines and maxLines bound its height, and accessoryKeys is a row of keys shown under the editor while it has focus, for brackets and other characters that are deep in a phone keyboard. \"\\t\" in that list is the indent key and inserts tabSize spaces, or a tab with insertSpaces={false}. Pass accessoryKeys={false} to hide the row.",
     "CodeEditor reads its Field: label, hint, disabled, read-only and invalid come from the surrounding field when the props are not set.",
     "tokenize(code, language) returns lines of { text, role } and CodeSpans renders one line, for highlighting elsewhere. KNOWN_LANGUAGES lists what is highlighted: javascript, typescript, jsx, tsx, json, css, html, xml, markdown, python, go, rust, sql, yaml and bash, with their short names. Any other language is shown as plain text.",
-    "Code is always laid out left to right, also in a right-to-left app. The header and caption follow the app's direction."
+    "Code is always laid out left to right, also in a right-to-left app. The header and caption follow the app's direction.",
+    "Long lines scroll sideways inside the block while the page scrolls up and down, on Android too: the sideways scrollers are marked nestedScrollEnabled. On a wide screen the block takes the width it is given; put it in a Container or a Col to keep it beside its text."
   ],
   "pitfalls": [
     "The highlighter is a lexer, not CodeMirror: it colors comments, strings, numbers, keywords, tags and properties and knows nothing about structure. JSX, template literal interpolation and embedded languages get approximate colors. There is no extensions prop, bracket matching, folding, search, autocomplete or multiple cursors.",
@@ -21,5 +22,10 @@
     "The Tab key of a hardware keyboard moves focus as usual. Indent comes from the accessory key. There is no automatic indentation after Enter.",
     "InlineCode nested in native Text draws only its background and color: React Native ignores padding, border and radius on nested text. It takes the size of the text around it and has no size of its own."
   ],
-  "related": ["native-text", "native-copy-button", "native-editor", "native-kbd"]
+  "related": [
+    "native-text",
+    "native-copy-button",
+    "native-editor",
+    "native-kbd"
+  ]
 }

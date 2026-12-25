@@ -1,7 +1,8 @@
 import { useCallback, useEffect, useRef, useState } from "react";
-import { Keyboard, Platform, useWindowDimensions, type LayoutChangeEvent } from "react-native";
+import { useWindowDimensions, type LayoutChangeEvent } from "react-native";
 import { useSharedValue, type SharedValue } from "react-native-reanimated";
 import { useReducedMotion } from "../../lib/core";
+import { useKeyboardInset } from "../../lib/primitives";
 import { fadeTo, type ViewRef } from "../../lib/utils";
 
 export interface ModalArea {
@@ -16,45 +17,22 @@ export interface ModalArea {
   keyboardInset: SharedValue<number>;
 }
 
-/** The space a modal can use, less the keyboard. It measures what the keyboard covers, so a window that already resized is not shrunk twice. */
+/** The space a modal can use, and how much of it a docked keyboard covers. */
 export function useModalArea(active: boolean): ModalArea {
   const window = useWindowDimensions();
   const reduced = useReducedMotion();
   const ref = useRef<ViewRef | null>(null);
-  const [box, setBox] = useState<{ width: number; height: number; bottom: number } | null>(null);
-  const [keys, setKeys] = useState<{ top: number; duration: number } | null>(null);
+  const [box, setBox] = useState<{ width: number; height: number } | null>(null);
+  const { inset, duration } = useKeyboardInset(active);
   const keyboardInset = useSharedValue(0);
 
   const onLayout = useCallback((event: LayoutChangeEvent) => {
     const { width, height } = event.nativeEvent.layout;
-    setBox({ width, height, bottom: height });
-    ref.current?.measureInWindow((_x, y) => setBox({ width, height, bottom: (y || 0) + height }));
+    setBox((now) => (now?.width === width && now.height === height ? now : { width, height }));
   }, []);
 
-  useEffect(() => {
-    if (!active) { setKeys(null); return; }
-    if (Platform.OS === "web") {
-      const view = globalThis.window?.visualViewport;
-      if (!view) return;
-      const read = () => {
-        const top = view.offsetTop + view.height;
-        setKeys(globalThis.window.innerHeight - top > 80 ? { top, duration: 150 } : null);
-      };
-      read();
-      view.addEventListener("resize", read);
-      return () => view.removeEventListener("resize", read);
-    }
-    const ios = Platform.OS === "ios";
-    const now = Keyboard.metrics?.();
-    if (now?.height) setKeys({ top: now.screenY, duration: 0 });
-    const shown = Keyboard.addListener(ios ? "keyboardWillShow" : "keyboardDidShow", ({ endCoordinates, duration }) => setKeys({ top: endCoordinates.screenY, duration: duration || 180 }));
-    const hidden = Keyboard.addListener(ios ? "keyboardWillHide" : "keyboardDidHide", () => setKeys(null));
-    return () => { shown?.remove?.(); hidden?.remove?.(); };
-  }, [active]);
-
   const width = box?.width || window.width, height = box?.height || window.height;
-  const keyboard = keys ? Math.max(0, Math.min((box?.bottom ?? height) - keys.top, height)) : 0;
-  const duration = keys?.duration ?? 200;
+  const keyboard = Math.min(inset, height);
   useEffect(() => {
     keyboardInset.value = reduced ? keyboard : fadeTo(keyboard, duration, "ios");
   // The duration belongs to the change it came with.

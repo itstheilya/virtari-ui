@@ -1,12 +1,12 @@
-import { useEffect, useMemo, useState, type ReactNode, type Ref } from "react";
-import { View, type StyleProp, type ViewProps, type ViewStyle } from "react-native";
+import { useEffect, useMemo, useRef, useState, type ReactNode, type Ref } from "react";
+import { Platform, View, type StyleProp, type ViewProps, type ViewStyle } from "react-native";
 import Animated, { useAnimatedStyle, useSharedValue } from "react-native-reanimated";
 import IconCheck from "@tabler/icons-react-native/IconCheck";
 import IconEye from "@tabler/icons-react-native/IconEye";
 import IconEyeOff from "@tabler/icons-react-native/IconEyeOff";
 import { BaseText, ContentStyleContext, useReducedMotion, useTheme } from "../../lib/core";
 import { Icon } from "../icons";
-import { fadeTo, springTo, useControllableState, useEvent, type TextInputRef, type ViewRef } from "../../lib/utils";
+import { composeHandlers, fadeTo, mergeRefs, springTo, useControllableState, useEvent, type TextInputRef, type ViewRef } from "../../lib/utils";
 import { Input, type InputProps } from "./Input";
 import { InputAction, trackedText } from "./InputAction";
 import { InputShell } from "./InputShell";
@@ -149,7 +149,7 @@ export function PasswordInput({
   revealable = true, revealed, defaultRevealed = false, onRevealedChange, showStrengthMeter = true, showStrengthBar = true,
   showRequirements = false, showFeedback = false, requirements, requirementsLabel, strengthStandard, minLength, strongLength,
   strengthOptions, strengthFormatter, onStrengthChange, strengthLabel, strengthStyle, showPasswordLabel = "Show password",
-  hidePasswordLabel = "Hide password", metLabel, unmetLabel, style, size, value, defaultValue, onChangeText, ...props
+  hidePasswordLabel = "Hide password", metLabel, unmetLabel, style, size, value, defaultValue, onChangeText, onSelectionChange, ref, ...props
 }: PasswordInputProps) {
   const theme = useTheme();
   const [shown, setShown] = useControllableState({ value: revealed, defaultValue: defaultRevealed, onChange: onRevealedChange });
@@ -163,6 +163,14 @@ export function PasswordInput({
     requirements: requirements ?? strengthOptions?.requirements,
   }), [minLength, requirements, strengthOptions, strengthStandard, strongLength]);
   const analysis = useMemo(() => analyzePasswordStrength(text, options), [text, options]);
+  const input = useRef<TextInputRef>(null);
+  const caret = useRef<{ start: number; end: number } | null>(null);
+  // Changing between dots and letters makes the platforms forget where the caret was, so it is put back.
+  const reveal = () => {
+    const held = input.current?.isFocused?.() ? caret.current : null;
+    setShown(!shown);
+    if (held) requestAnimationFrame(() => (input.current as { setSelection?: (start: number, end: number) => void } | null)?.setSelection?.(held.start, held.end));
+  };
   const report = useEvent(onStrengthChange);
   useEffect(() => { report(analysis); }, [report, analysis]);
 
@@ -173,13 +181,17 @@ export function PasswordInput({
           {...props}
           type={showStrengthMeter ? "new-password" : "password"}
           secureTextEntry={!shown}
+          // Android keyboards learn and suggest what is typed in a plain field. This kind tells them not to.
+          keyboardType={shown && Platform.OS === "android" ? "visible-password" : props.keyboardType}
+          ref={mergeRefs(input, ref)}
+          onSelectionChange={composeHandlers(onSelectionChange, (event) => { caret.current = event.nativeEvent.selection; })}
           size={size}
           value={value}
           defaultValue={defaultValue}
           onChangeText={change}
         />
         {/* The name says what a press does, so there is no pressed state to contradict it. */}
-        {revealable ? <InputAction label={shown ? hidePasswordLabel : showPasswordLabel} icon={shown ? IconEyeOff : IconEye} onPress={() => setShown(!shown)} /> : null}
+        {revealable ? <InputAction label={shown ? hidePasswordLabel : showPasswordLabel} icon={shown ? IconEyeOff : IconEye} onPress={reveal} /> : null}
       </InputShell>
       {showStrengthMeter ? (
         <PasswordStrengthMeter

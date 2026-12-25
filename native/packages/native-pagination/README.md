@@ -45,7 +45,7 @@ From the example page (`Orders`):
 - Prev and Next are chevrons that mirror in right-to-left. Give them children for buttons with words.
 - Rows per page is a segmented control of pageSizeOptions, because a few sizes are better seen at once on a phone than opened from a menu. Reset page to 0 when the size changes.
 - Pass labels to translate every built-in word: navigation, previous, next, page(number), rowsPerPage and range({ start, end, total }).
-- siblingCount is how many numbers show in the middle window. The default 3 keeps the row within a phone's width; the window keeps its size at both ends.
+- siblingCount is how many numbers show in the middle window. Left out, it is 3 on a phone and 5 or 7 where the control's own width has room for full-size cells, so it also fits a narrow column on a tablet. The window keeps its size at both ends.
 
 ## Limits and mistakes to avoid
 

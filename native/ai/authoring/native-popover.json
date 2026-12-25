@@ -4,15 +4,16 @@
   "description": "Small interactive panel that grows out of its trigger and stays on screen.",
   "guidance": [
     "Compose Popover, PopoverTrigger asChild and PopoverContent. PopoverClose closes it from inside. PopoverAnchor places it next to something other than the trigger.",
-    "side is top, bottom, start or end, and align is start, center or end. Defaults are bottom and center, 4 points away. It flips when there is no room, and start or end becomes above or below when neither side fits, as is common on a phone.",
+    "side is top, bottom, start or end, and align is start, center or end. Defaults are bottom and center, 4 points away. It flips when there is no room, and start or end becomes above or below when neither side fits, as is common on a phone. It is placed again when the device turns or the window is resized while it is open, and stays above a docked keyboard.",
     "size is the widest it may grow: sm 256, md 320, lg 384, xl 512. Tall content scrolls. matchWidth makes it at least as wide as the trigger.",
     "contentStyle styles the inside. Use it for gap, or padding 0 for content that runs to the edge.",
     "Give content without a visible title an accessibilityLabel.",
-    "A tap outside, back and Escape close it. While it is open screen readers stay inside. Set modal false only for suggestions under a field that keeps focus."
+    "A tap outside, Android back and Escape close it, and focus returns to the trigger. While it is open screen readers stay inside. Set modal false only for suggestions under a field that keeps focus."
   ],
   "pitfalls": [
     "Close the popover before opening a Dialog or Drawer from it. Those are drawn on a lower layer.",
-    "Use Tooltip for a short label, DropdownMenu for a list of actions, and a bottom Drawer for a form with more than a couple of fields."
+    "Use Tooltip for a short label, DropdownMenu for a list of actions, and a bottom Drawer for a form with more than a couple of fields.",
+    "In a short window, such as a phone on its side, there is little room above or below a trigger. The content scrolls inside what there is. For a tall choice use a Select, a picker or a Dialog, which take the whole height."
   ],
   "related": [
     "native-tooltip",

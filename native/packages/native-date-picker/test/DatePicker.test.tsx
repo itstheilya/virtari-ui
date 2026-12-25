@@ -1,4 +1,5 @@
-import { fireEvent, render, screen } from "@virtari-packages/native-test";
+import { Dimensions } from "react-native";
+import { act, fireEvent, render, screen } from "@virtari-packages/native-test";
 import { CalendarDate, CalendarDateTime, DatePicker, DatePickerPresets, DateRangePicker } from "../src";
 
 const day = (text: string) => screen.getByRole("button", { name: new RegExp(text) });
@@ -75,4 +76,24 @@ test("without a value the sheet opens on the month of the placeholder", async ()
   await render(<DatePicker label="Party" locale="en-US" placeholderValue={new CalendarDate(2031, 5, 1)} />);
   await fireEvent.press(screen.getByRole("button", { name: "Party" }));
   expect(day("May 8, 2031")).toBeTruthy();
+});
+
+const setWindow = (width: number, height: number) => act(async () => { Dimensions.set({ window: { width, height, scale: 2, fontScale: 1 }, screen: { width, height, scale: 2, fontScale: 1 } }); });
+
+test.each([[820, 1180], [1180, 820], [844, 390], [568, 320]])("in a %i by %i window the calendar, its title and its actions are there, and a chosen day survives a turn", async (width, height) => {
+  const onChange = jest.fn();
+  await setWindow(width, height);
+  try {
+    await render(<DatePicker label="Due date" locale="en-US" defaultValue={new CalendarDate(2026, 12, 24)} onChange={onChange} />);
+    await fireEvent.press(screen.getByRole("button", { name: "Due date" }));
+    expect(screen.getByRole("header", { name: "Due date" })).toBeTruthy();
+    // Cancel and Apply stay under the calendar, so there is no second way to close that could be mistaken for one of them.
+    expect(screen.queryByRole("button", { name: "Close" })).toBeNull();
+    await fireEvent.press(day("December 9, 2026"));
+    await setWindow(height, width);
+    await fireEvent.press(screen.getByRole("button", { name: "Apply" }));
+    expect(onChange.mock.calls[0][0].toString()).toBe("2026-12-09");
+  } finally {
+    await setWindow(750, 1334);
+  }
 });

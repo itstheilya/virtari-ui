@@ -65,6 +65,8 @@ export function Sideways({ cover, onViewport, onOverflow, scrollEnabled = true, 
         horizontal
         bounces={false}
         overScrollMode="never"
+        // Android: lets it scroll inside a pager or another sideways scroller.
+        nestedScrollEnabled
         scrollEnabled={scrollEnabled}
         scrollEventThrottle={1}
         onScroll={onScroll}

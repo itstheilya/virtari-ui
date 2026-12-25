@@ -1,3 +1,4 @@
+import { Dimensions } from "react-native";
 import { act, fireEvent, render, screen } from "@virtari-packages/native-test";
 import { Select, SelectContent, SelectField, SelectItem, SelectTrigger, SelectValue, foldText } from "../src";
 
@@ -72,4 +73,31 @@ test("disabled and read-only fields do not open", async () => {
 test("folding joins the letters Persian and Arabic keyboards type differently", () => {
   expect(foldText("كتابي")).toBe(foldText("کتابی"));
   expect(foldText("Straße Ærø")).toBe("strasse æro");
+});
+
+const setWindow = (width: number, height: number) => act(async () => { Dimensions.set({ window: { width, height, scale: 2, fontScale: 1 }, screen: { width, height, scale: 2, fontScale: 1 } }); });
+
+test.each([[1180, 820], [820, 1180], [844, 390]])("in a %i by %i window the long list still searches and chooses, and what was typed survives a turn", async (width, height) => {
+  const onValueChange = jest.fn();
+  await setWindow(width, height);
+  try {
+    await render(
+      <Select onValueChange={onValueChange}>
+        <SelectTrigger accessibilityLabel="City"><SelectValue placeholder="Choose" /></SelectTrigger>
+        <SelectContent title="City">{list(CITIES)}</SelectContent>
+      </Select>,
+    );
+    await fireEvent.press(screen.getByRole("combobox"));
+    expect(screen.getByRole("header", { name: "City" })).toBeTruthy();
+    expect(screen.getByRole("button", { name: "Close" })).toBeTruthy();
+    await fireEvent.changeText(screen.getByRole("searchbox"), "o");
+    const found = screen.getAllByRole("option").length;
+    await setWindow(height, width);
+    expect(screen.getByRole("searchbox").props.value).toBe("o");
+    expect(screen.getAllByRole("option")).toHaveLength(found);
+    await fireEvent.press(screen.getByRole("option", { name: "Oslo" }));
+    expect(onValueChange.mock.calls).toEqual([["oslo"]]);
+  } finally {
+    await setWindow(750, 1334);
+  }
 });

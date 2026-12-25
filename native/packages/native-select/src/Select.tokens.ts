@@ -2,6 +2,8 @@ import type { ViewStyle } from "react-native";
 import type { ControlSize, TextSize, Theme } from "@virtari-packages/native-core";
 import { fieldFrameStyle, type FieldFrameState } from "@virtari-packages/native-primitives";
 
+export { sheetMetrics } from "@virtari-packages/native-primitives";
+
 export type SelectSize = Exclude<ControlSize, "3xl">;
 export type SelectAppearance = "soft" | "outline" | "ghost" | "filled";
 /** `auto` is a menu for short lists and a sheet with search for long ones. */
@@ -31,17 +33,3 @@ export function selectFrame(theme: Theme, appearance: SelectAppearance, state: F
   const fill = appearance === "filled" ? (state.pressed ? neutral.a5 : neutral.a4) : state.pressed ? neutral.a3 : "transparent";
   return { ...base, backgroundColor: fill, boxShadow: undefined, ...edge };
 }
-
-export const sheetMetrics = (theme: Theme) => ({
-  radius: theme.radius.drawer,
-  gutter: theme.space[4],
-  /** Rows sit further out than the title, so their text lines up with it and the highlight has room. */
-  rowInset: theme.space[1.5],
-  rowHeight: theme.size.lg,
-  maxWidth: theme.layout.containerWidthSm,
-  /** Share of the screen a sheet with a search field takes. It stays the same while results change. */
-  tall: 0.82,
-  grabber: { width: 36, height: 5 },
-  /** Surface below the screen edge, so a pull upwards or a spring never shows a gap. */
-  skirt: 48,
-});

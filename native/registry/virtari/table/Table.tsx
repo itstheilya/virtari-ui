@@ -1,6 +1,6 @@
 import {
   Children, Fragment, cloneElement, createContext, isValidElement, useCallback, useContext, useEffect, useMemo, useState,
-  type ReactElement, type ReactNode, type Ref,
+  useRef, type ReactElement, type ReactNode, type Ref,
 } from "react";
 import {
   AccessibilityInfo, Platform, ScrollView, StyleSheet, View, useWindowDimensions,
@@ -156,6 +156,17 @@ function Grid({ metrics, variant, rows, color, headerCase, layout, loading, cove
     return Array.from(next, (value) => value ?? 0);
   }), []);
 
+  /* A cell is at least as wide as its share of the spare room, so what it measures after that is the share and
+     not its content. When the room gets narrower, after a rotation or a split, the columns are measured afresh. */
+  const room = useRef(0);
+  const fitted = useRef(false);
+  const resize = useCallback((width: number) => {
+    // Only columns that were stretched to fit can get narrower. A table that already scrolled keeps its widths.
+    if (fitted.current && width < room.current - 0.5) setNatural([]);
+    room.current = width;
+    setViewport(width);
+  }, []);
+
   const count = Math.max(natural.length, ...Object.keys(columns).map((key) => Number(key) + 1), 0);
   const widths = useMemo(() => {
     const list = Array.from({ length: count }, (_, i) => columns[i]?.width ?? (layout === "auto" ? natural[i] ?? 0 : 0));
@@ -179,13 +190,17 @@ function Grid({ metrics, variant, rows, color, headerCase, layout, loading, cove
     () => ({ metrics, variant, rows, color, headerCase, columns, widths, exact, describe, measure }),
     [metrics, variant, rows, color, headerCase, columns, widths, exact, describe, measure],
   );
-  const measured = viewport > 0 && (layout === "fixed" ? count > 0 : natural.length > 0);
+  fitted.current = layout === "auto" && natural.length > 0 && widths.reduce((sum, width) => sum + width, 0) <= viewport + 1;
+  // Once shown it stays shown: a second measuring after a resize moves the columns, it does not blank the table.
+  const seen = useRef(false);
+  const measured = seen.current || (viewport > 0 && (layout === "fixed" ? count > 0 : natural.length > 0));
+  seen.current = measured;
   const dim = useDerivedValue(() => fadeTo(loading ? 0.5 : 1, "fast"));
   const fade = useAnimatedStyle(() => ({ opacity: dim.value }));
 
   return (
     <TableContext.Provider value={state}>
-      <Sideways cover={cover} onViewport={setViewport} label={label} style={styles.shrink}>
+      <Sideways cover={cover} onViewport={resize} label={label} style={styles.shrink}>
         <Animated.View
           role="table"
           accessibilityLabel={label}

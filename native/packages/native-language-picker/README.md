@@ -42,6 +42,7 @@ From the example page (`Every language`):
 - Inside a field the picker takes its name, error and disabled state from there. Elsewhere pass accessibilityLabel.
 - LanguageLabel shows the current language in a header or a settings row. LanguagePickerOption, languages, languagesByLocale and localeToFlag help with a list of your own.
 - The choice applies when it is tapped. The web's drawer with Apply and Cancel, and its overlay, align and drawerDirection props, do not exist here.
+- The list is a bottom sheet in a compact window, a popover at the field in a medium or expanded one and a centred panel in a short one, as in Select.
 
 ## Limits and mistakes to avoid
 

@@ -29,3 +29,6 @@ export function cardPaint(theme: Theme, variant: CardVariant, depth: number): { 
 
 /** Concentric corners: the inner curve follows the outer one at the distance between them. */
 export const nestedRadius = (theme: Theme, outer: number, inset: number) => Math.min(outer, Math.max(theme.radius.xs, outer - inset));
+
+/** About 70 characters of body text, the longest line that still reads well. */
+export const readingWidth = (theme: Theme) => Math.round(70 * theme.fontSize.base * 0.5625);

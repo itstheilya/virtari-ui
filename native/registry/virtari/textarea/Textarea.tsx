@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useRef, useState, type Ref } from "react";
-import { Platform, type StyleProp, type TextInputProps, type TextStyle, type ViewStyle } from "react-native";
+import { Platform, useWindowDimensions, type StyleProp, type TextInputProps, type TextStyle, type ViewStyle } from "react-native";
 import { useTheme, type FieldControlProps } from "../../lib/core";
 import { InputShell, TextControl } from "../input";
 import { composeHandlers, mergeRefs, type TextInputRef } from "../../lib/utils";
@@ -25,7 +25,9 @@ type Measurable = { style?: { height: string }; scrollHeight?: number };
 /** A text field for more than one line. It grows with its text between `minRows` and `maxRows`. */
 export function Textarea({ size = "md", minRows = 3, maxRows = 8, autoGrow = true, style, inputStyle, onChangeText, onLayout, ref, ...props }: TextareaProps) {
   const theme = useTheme();
-  const metrics = textareaMetrics(theme, size);
+  // Rows are counted in the reader's text size, or enlarged text would show half as many.
+  const { fontScale } = useWindowDimensions();
+  const metrics = textareaMetrics(theme, size, Platform.OS === "web" ? 1 : fontScale);
   const input = useRef<TextInputRef>(null);
   const min = metrics.height(minRows);
   const max = autoGrow ? metrics.height(Math.max(minRows, maxRows)) : min;
@@ -41,7 +43,7 @@ export function Textarea({ size = "md", minRows = 3, maxRows = 8, autoGrow = tru
     node.style.height = held;
     setContent(height);
   }, []);
-  useEffect(measure, [measure, props.value, size]);
+  useEffect(measure, [measure, props.value, size, fontScale]);
   const grown = content === null ? null : Math.min(max, Math.max(min, content));
 
   return (

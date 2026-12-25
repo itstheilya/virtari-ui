@@ -28,3 +28,6 @@ export function alertPaint({ color, isDark }: Theme, variant: AlertVariant, appe
     icon: isDark ? color[`${variant}Text`] : color[`icon${name}`],
   };
 }
+
+/** An alert this wide, in points, has room for its actions beside the words. */
+export const ALERT_ACTIONS_BESIDE = 480;

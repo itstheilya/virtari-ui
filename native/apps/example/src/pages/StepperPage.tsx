@@ -35,6 +35,11 @@ export function StepperPage() {
           <StepperStep label="Done" />
         </Stepper>
       </Demo>
+      <Demo title="Many steps" description="collapseAt turns it vertical when its own width is too narrow for the labels.">
+        <Stepper activeStep={2} collapseAt={480} accessibilityLabel="Onboarding">
+          {["Account", "Company", "Team", "Billing", "Import", "Launch"].map((label) => <StepperStep key={label} label={label} />)}
+        </Stepper>
+      </Demo>
       <Demo title="Variants">
         <View style={{ gap: theme.space[6] }}>
           {VARIANTS.map((variant) => (

@@ -1,8 +1,9 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
-import { Dimensions, Keyboard, type LayoutChangeEvent, type ViewStyle } from "react-native";
+import { useWindowDimensions, type LayoutChangeEvent, type ViewStyle } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { useDirection, usePortalOrigin } from "@virtari-packages/native-core";
 import type { ViewRef } from "@virtari-packages/native-utils";
+import { useKeyboardInset } from "./useKeyboard";
 
 export type AnchorSide = "top" | "bottom" | "start" | "end";
 export type AnchorAlign = "start" | "center" | "end";
@@ -38,6 +39,8 @@ export interface Anchor {
   arrow: number;
   /** Call when the trigger may have moved. */
   update: () => void;
+  /** Most room there is above or below the trigger, whichever side it ends up on. 0 until measured. */
+  room: number;
 }
 
 /** Places floating content next to a trigger. It flips when there is no room and stays inside the safe area, above the keyboard. */
@@ -49,27 +52,29 @@ export function useAnchor({ open, side = "bottom", align = "start", sideOffset =
   const [anchor, setAnchor] = useState<AnchorBox | null>(null);
   const [host, setHost] = useState({ width: 0, height: 0 });
   const [content, setContent] = useState<{ width: number; height: number } | null>(null);
-  const [keyboard, setKeyboard] = useState(0);
+  const window = useWindowDimensions();
+  const { inset: keyboard } = useKeyboardInset(open);
 
   const update = useCallback(() => {
     void origin().then((base) => {
-      setHost({ width: base.width, height: base.height });
-      if (point) { setAnchor({ ...point, x: point.x - base.x, y: point.y - base.y }); return; }
-      triggerRef.current?.measureInWindow((x, y, width, height) => setAnchor({ x: x - base.x, y: y - base.y, width, height }));
+      setHost((now) => (now.width === base.width && now.height === base.height ? now : { width: base.width, height: base.height }));
+      const place = (next: AnchorBox) => setAnchor((now) => (now && now.x === next.x && now.y === next.y && now.width === next.width && now.height === next.height ? now : next));
+      if (point) { place({ ...point, x: point.x - base.x, y: point.y - base.y }); return; }
+      triggerRef.current?.measureInWindow((x, y, width, height) => place({ x: x - base.x, y: y - base.y, width, height }));
     });
   }, [origin, point]);
 
   useEffect(() => {
-    if (!open) { setAnchor(null); setContent(null); return; }
+    if (!open) { setAnchor(null); setContent(null); }
+  }, [open]);
+
+  // A turned device, a resized window or a keyboard moves the trigger. The new layout lands a little after the numbers.
+  useEffect(() => {
+    if (!open) return;
     update();
-    setKeyboard(Keyboard.metrics?.()?.height ?? 0);
-    const subscriptions = [
-      Keyboard.addListener("keyboardDidShow", (event) => { setKeyboard(event.endCoordinates.height); update(); }),
-      Keyboard.addListener("keyboardDidHide", () => { setKeyboard(0); update(); }),
-      Dimensions.addEventListener("change", update),
-    ];
-    return () => subscriptions.forEach((subscription) => subscription?.remove?.());
-  }, [open, update]);
+    const settled = setTimeout(update, 250);
+    return () => clearTimeout(settled);
+  }, [open, update, window.width, window.height, keyboard]);
 
   const onContentLayout = useCallback((event: LayoutChangeEvent) => {
     const { width, height } = event.nativeEvent.layout;
@@ -78,7 +83,7 @@ export function useAnchor({ open, side = "bottom", align = "start", sideOffset =
 
   return useMemo<Anchor>(() => {
     const base = { triggerRef, onContentLayout, update };
-    if (!anchor || !host.width) return { ...base, ready: false, side, arrow: 0, style: { position: "absolute", opacity: 0 } };
+    if (!anchor || !host.width) return { ...base, ready: false, side, arrow: 0, room: 0, style: { position: "absolute", opacity: 0 } };
     const room = {
       left: collisionPadding + insets.left,
       top: collisionPadding + insets.top,
@@ -122,6 +127,7 @@ export function useAnchor({ open, side = "bottom", align = "start", sideOffset =
     return {
       ...base,
       ready,
+      room: Math.max(0, vertical ? Math.max(free.top, free.bottom) : room.bottom - room.top),
       side: placed === "left" ? (rtl ? "end" : "start") : placed === "right" ? (rtl ? "start" : "end") : placed,
       arrow,
       style: {

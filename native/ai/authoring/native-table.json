@@ -6,6 +6,7 @@
     "Compose TableCaption, TableHeader, TableBody, TableFooter, TableRow, TableHead and TableCell inside Table. variant, rows, size and density are independent, with the web's names and defaults.",
     "Columns line up by measuring the widest cell. Set width on a TableHead for an exact column, or layout=\"fixed\" for equal shares. A wide table scrolls sideways by itself.",
     "Put sticky=\"start\" or \"end\" on the TableHead only. Body cells of that column follow, and several pinned columns on one edge stack.",
+    "On a tablet with a pointer, rows with onPress and sortable heads show a hover tint. density=\"comfortable\" gives rows 56 points and wider padding there; do not use compact for touch.",
     "For a header that stays while the body scrolls, set stickyHeader and give the table a height or maxHeight in style.",
     "sortable on a TableHead makes its label a button. Sort the rows yourself in onSort and pass sortDirection.",
     "onPress on a TableRow makes the row one button for touch and for screen readers. A plain text cell is otherwise read together with its column name.",
@@ -14,7 +15,7 @@
   "pitfalls": [
     "Do not give a row onPress when its cells hold buttons or checkboxes: on a phone the row becomes a single element and hides them from screen readers. Use DataTable for that.",
     "Every row is drawn. For more than about 50 rows use native-data-table with virtualization.",
-    "Measured columns grow with their content and shrink only when size, density or the system text size changes.",
+    "Measured columns grow with their content. Columns that were stretched to fill the table are measured afresh when it gets narrower, as after a rotation or a split, and all of them when size, density or the system text size changes.",
     "plain and ghost tables with a pinned column paint it in the canvas color. On another background, set backgroundColor in the table's style.",
     "sticky, colSpan and column places are read from the children of a row, so a custom cell that spans columns must take a colSpan prop itself."
   ],
