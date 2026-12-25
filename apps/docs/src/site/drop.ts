@@ -233,7 +233,9 @@ export class Drop {
     cancelAnimationFrame(this.queued);
     this.observers.forEach(observer => observer.disconnect());
     this.off.forEach(remove => remove());
-    this.gl?.getExtension("WEBGL_lose_context")?.loseContext();
+    // A remount on the same canvas gets the same context back, so it is closed only once the canvas has left the page.
+    const { gl, parts: { canvas } } = this;
+    setTimeout(() => { if (!canvas.isConnected) gl?.getExtension("WEBGL_lose_context")?.loseContext(); });
   }
 
   setMode(mode: DropMode) {
