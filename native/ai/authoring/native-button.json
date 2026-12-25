@@ -12,7 +12,7 @@
     "The label wraps and the button grows taller with enlarged text; it has a minimum height, never a fixed one.",
     "status=\"success\" swells the button once, draws a check in the leading icon slot (or in place of the icon of an icon-only button) and speaks the button's name. Put what succeeded in the label, such as Saved, and clear the status yourself.",
     "A label that changes fades in softly. Blur is not drawn on iOS, so the change is opacity and a short rise on every system.",
-    "In liquid glass outline and soft buttons are clear glass with the text color for a label, and soft lays its color in at 38%. Solid keeps its color whole. Ghost and link have no glass. All but ghost and link swell under a press. On a surface that is already glass a button keeps its usual look.",
+    "In liquid glass outline and soft buttons are clear glass whose label keeps the hue of its color, as dark or as light as text (glassInk in native-utils), and soft lays its color in at 38%. Solid keeps its color whole. Ghost and link have no glass. All but ghost and link swell under a press. On a surface that is already glass a button keeps its usual look.",
     "A held button follows the finger a few points and swings back. In an attached ButtonGroup the bar moves, not the button."
   ],
   "pitfalls": [

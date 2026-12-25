@@ -132,6 +132,12 @@ function modeId(mode: SurfaceMode): number {
   return id;
 }
 
+/**
+ * In round and pill a table is as round as a surface. The web holds it at 8 pixels for its scrollbar and sticky header;
+ * here the frame clips its cells.
+ */
+const corners = (mode: keyof typeof radii) => (mode === "round" || mode === "pill" ? { ...radii[mode], dataTable: radii[mode].surface } : radii[mode]);
+
 export function createTheme(options: ThemeOptions = {}): Theme {
   const mode = options.surfaceStyle ?? tonal;
   if (typeof mode?.table !== "function") throw new Error("surfaceStyle takes a mode object, such as `glass` from @virtari-packages/native-surface-glass, not its name.");
@@ -186,7 +192,7 @@ export function createTheme(options: ThemeOptions = {}): Theme {
     spacing,
     size: density === "touch" ? touchSizes : pointerSizes,
     targetMin: density === "touch" ? 44 : 24,
-    radius: mode.radius && options.radius === undefined ? { ...radii[radius], ...mode.radius } : radii[radius],
+    radius: mode.radius && options.radius === undefined ? { ...corners(radius), ...mode.radius } : corners(radius),
     shadow: shadows,
     elevation,
     layer: layers,

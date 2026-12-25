@@ -1,5 +1,5 @@
 import type { ControlSize, Intent, TextSize, Theme } from "../../lib/core";
-import { withAlpha } from "../../lib/utils";
+import { glassInk, withAlpha } from "../../lib/utils";
 
 export type ButtonColor = Intent | "contrast";
 export type ButtonVariant = "solid" | "outline" | "ghost" | "soft" | "link";
@@ -51,10 +51,11 @@ export function buttonPaint(theme: Theme, name: ButtonColor, variant: ButtonVari
 export const SOFT_DYE = 0.38;
 
 /**
- * What a button is in liquid glass. Outline and soft are clear glass with the text color for a label,
+ * What a button is in liquid glass. Outline and soft are clear glass whose label keeps the hue of its color at the lightness of text,
  * and soft lays its color in. Null for solid, which keeps its color whole, and for ghost and link, which have no body.
  */
 export function buttonGlass(theme: Theme, name: ButtonColor, variant: ButtonVariant): { ink: string; dye?: string } | null {
   if (variant !== "outline" && variant !== "soft") return null;
-  return { ink: theme.color.text, dye: variant === "soft" ? withAlpha(palette(theme, name).tintActive, SOFT_DYE) : undefined };
+  const p = palette(theme, name);
+  return { ink: glassInk(p.text, theme.isDark), dye: variant === "soft" ? withAlpha(p.tintActive, SOFT_DYE) : undefined };
 }

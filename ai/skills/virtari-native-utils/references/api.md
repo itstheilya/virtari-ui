@@ -14,6 +14,7 @@ React Native packages ship no stylesheet. Styles are objects built from the them
 ## Public symbols
 
 - `withAlpha` (export) from `@virtari-packages/native-utils`; source: `native/packages/native-utils/src/color.ts`.
+- `glassInk` (export) from `@virtari-packages/native-utils`; source: `native/packages/native-utils/src/color.ts`.
 - `useEvent` (export) from `@virtari-packages/native-utils`; source: `native/packages/native-utils/src/hooks.ts`.
 - `ControllableStateOptions` (type) from `@virtari-packages/native-utils`; source: `native/packages/native-utils/src/hooks.ts`.
 - `useControllableState` (export) from `@virtari-packages/native-utils`; source: `native/packages/native-utils/src/hooks.ts`.
@@ -35,6 +36,12 @@ Source: `native/packages/native-utils/src/color.ts`
 
 ```tsx
 export function withAlpha(color: string, alpha: number): string;
+```
+
+Source: `native/packages/native-utils/src/color.ts`
+
+```tsx
+export function glassInk(color: string, dark: boolean): string;
 ```
 
 Source: `native/packages/native-utils/src/hooks.ts`
