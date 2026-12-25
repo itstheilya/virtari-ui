@@ -1,7 +1,6 @@
-import { useCallback, useState } from "react";
 import type { ReactNode } from "react";
+import { CopyButton } from "@virtari-packages/react-copy-button";
 import { cn } from "@virtari-packages/utils";
-import { IconCheck, IconCopy } from "@virtari-packages/react-icons";
 
 export interface CopyableCellProps {
   children: ReactNode;
@@ -23,45 +22,22 @@ function extractText(node: ReactNode): string {
   return "";
 }
 
-/** Wraps cell content with a hover "copy" affordance. Copies text via
- *  `navigator.clipboard.writeText`. Shows a "Copied" label briefly. */
+/** Cell content with a copy button that shows on hover, on focus and on touch screens. */
 export function CopyableCell({
   children,
   copyText,
   feedbackMs = 1200,
   className,
 }: CopyableCellProps) {
-  const [copied, setCopied] = useState(false);
-  const handleCopy = useCallback(async () => {
-    const text = copyText ?? extractText(children);
-    if (!text) return;
-    try {
-      await navigator.clipboard.writeText(text);
-      setCopied(true);
-      window.setTimeout(() => setCopied(false), feedbackMs);
-    } catch {
-      /* Clipboard blocked — silently no-op. */
-    }
-  }, [copyText, children, feedbackMs]);
-
   return (
-    <span
-      data-copied={copied ? "" : undefined}
-      className={cn("vds-data-table-copyable-cell", className)}
-    >
+    <span className={cn("vds-data-table-copyable-cell", className)}>
       <span className="vds-data-table-copyable-cell-content">{children}</span>
-      <button
-        type="button"
-        onClick={handleCopy}
-        aria-label={copied ? "Copied" : "Copy to clipboard"}
+      <CopyButton
+        text={copyText ?? extractText(children)}
+        copyButtonSize="2xs"
+        feedbackMs={feedbackMs}
         className="vds-data-table-copyable-cell-button"
-      >
-        {copied ? (
-          <IconCheck size={12} stroke={2} aria-hidden focusable={false} />
-        ) : (
-          <IconCopy size={12} stroke={1.75} aria-hidden focusable={false} />
-        )}
-      </button>
+      />
     </span>
   );
 }

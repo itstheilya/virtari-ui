@@ -1,6 +1,8 @@
 import type { CSSProperties } from "react";
 import type { Column, Header, Row } from "@tanstack/react-table";
 
+import { pinVarName } from "./css-vars";
+
 export function sortedAttr(
   header: Header<unknown, unknown>,
 ): "asc" | "desc" | undefined {
@@ -34,14 +36,16 @@ export function boolAttr(value: boolean): "" | undefined {
 /**
  * Sticky offset for a pinned column cell. TanStack's "left" group is laid out
  * at the inline start and "right" at the inline end, so the offsets are logical.
+ * The table holds them as variables, so a resize moves pinned cells without
+ * rendering any row.
  */
 export function pinOffsetStyle(column: Column<unknown, unknown>): CSSProperties {
   const pinned = column.getIsPinned();
   if (pinned === "left") {
-    return { insetInlineStart: `${column.getStart("left")}px` };
+    return { insetInlineStart: `var(${pinVarName(column.id)}, ${column.getStart("left")}px)` };
   }
   if (pinned === "right") {
-    return { insetInlineEnd: `${column.getAfter("right")}px` };
+    return { insetInlineEnd: `var(${pinVarName(column.id)}, ${column.getAfter("right")}px)` };
   }
   return {};
 }

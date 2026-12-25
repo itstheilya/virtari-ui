@@ -15,6 +15,7 @@ import type {
 import {
   DataTableDndProvider,
   DataTableDraggableHeaderCell,
+  rowDragColumn,
 } from '@virtari-packages/react-data-table/dnd';
 import { Pagination } from '@virtari-packages/react-pagination';
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@virtari-packages/react-table';
@@ -149,6 +150,30 @@ function DndCase() {
   </DataTableDndProvider></DataTable.Root></div>;
 }
 
+const nameRenders: Record<string, number> = {};
+const viewColumns = [
+  rowDragColumn<Item>(),
+  { id: 'select', header: () => <DataTable.SelectAllCheckbox />, cell: ({ row }: { row: never }) => <DataTable.RowSelectCheckbox row={row} />, enableSorting: false },
+  { accessorKey: 'name', header: 'Name', meta: { card: 'title' }, cell: ({ row, getValue }: { row: { id: string }; getValue: () => unknown }) => {
+    nameRenders[row.id] = (nameRenders[row.id] ?? 0) + 1;
+    return String(getValue());
+  } },
+  { accessorKey: 'team', header: 'Team', meta: { card: 'badge' } },
+  { accessorKey: 'score', header: 'Score' },
+  { id: 'secret', header: 'Secret', cell: () => 'secret', meta: { card: 'hidden' } },
+];
+const rowMoves: string[] = [];
+function ViewsCase() {
+  const [data, setData] = useState(() => makeItems(6));
+  return <div id="views"><DataTable.Root columns={viewColumns as never} data={data} getRowId={(row: Item) => row.id} columnMenu defaultViewMode="table">
+    <DataTableDndProvider onRowReorder={move => { rowMoves.push(String(move.lane?.to ?? '')); setData(move.data as Item[]); }}>
+      <DataTable.ViewModeToggle modes={['table', 'cards', 'list', 'board']} />
+      <DataTable.Views table={<Grid pagination={false} />} cards={<DataTable.Cards />} list={<DataTable.List />} board={<DataTable.Board groupBy="team" />} />
+      <Capture name="views" />
+    </DataTableDndProvider>
+  </DataTable.Root></div>;
+}
+
 const pages: number[] = []; let headClicks = 0;
 function App() {
   const [report, setReport] = useState('Running');
@@ -254,7 +279,7 @@ function App() {
     const drawerOpener = one('#filters button'); drawerOpener.focus();
     (setters.drawer as unknown as (open: boolean) => void)(true); await wait(500);
     one('.vds-data-table-filter-drawer-field').click(); await settle();
-    check('filter fields are labelled', all('.vds-data-table-filter-config select').every(node => (node as HTMLSelectElement).labels!.length === 1));
+    check('filter fields are labelled', all('.vds-data-table-filter-config [role="combobox"]').length > 0 && all('.vds-data-table-filter-config [role="combobox"]').every(node => Boolean(node.getAttribute('aria-label') || node.getAttribute('aria-labelledby') || (node as HTMLButtonElement).labels?.length)));
     button('.vds-data-table-filter-config', 'Add filter').click(); await settle();
     check('drawer edits do not change the caller state', externalGroups[0].conditions.length === 1, externalGroups[0].conditions.length);
     button('.vds-data-table-filter-drawer-footer', 'Apply').click(); await wait(500);
@@ -268,6 +293,38 @@ function App() {
     check('preference changes in one event are merged', prefs.preferences.globalFilter === 'q' && prefs.preferences.pagination?.pageSize === 25, JSON.stringify(prefs.preferences));
     prefs.resetPreferences(); await settle();
     check('reset returns the table to its defaults', tables.prefs.getState().sorting.length === 0 && tables.prefs.getState().globalFilter === '', JSON.stringify(tables.prefs.getState().sorting));
+
+    // Views, moving and range selection
+    const order = () => all('#views [data-row-id]').map(node => node.dataset.rowId!.replace('item-', '')).join('');
+    const alt = (target: Element, name: string) => target.dispatchEvent(new KeyboardEvent('keydown', { key: name, altKey: true, bubbles: true, cancelable: true }));
+    const show = async (index: number) => { all('#views [role="tab"]')[index].dispatchEvent(new MouseEvent('mousedown', { bubbles: true, button: 0 })); await settle(); };
+    const grip = (row: number) => all('#views [data-row-id] [data-drag-handle]')[row];
+    check('Alt and an arrow move a row', alt(grip(0), 'ArrowDown') === false, 'not handled'); await wait(200);
+    check('the moved row lands one place further', order() === '102345', order());
+    const boxes = () => all('#views [data-row-id] [role="checkbox"]');
+    const renders = { ...nameRenders };
+    boxes()[0].click(); await settle();
+    const again = Object.keys(nameRenders).filter(id => nameRenders[id] !== renders[id]);
+    check('selecting one row renders only that row', again.length <= 1, again.join());
+    boxes()[3].dispatchEvent(new MouseEvent('click', { bubbles: true, cancelable: true, shiftKey: true })); await settle();
+    check('Shift-click selects the rows between', Object.keys(tables.views.getState().rowSelection).length === 4, Object.keys(tables.views.getState().rowSelection).join());
+    tables.views.resetRowSelection(true); await settle();
+    const teamHead = one('#views .vds-data-table-header-cell[data-column-id="team"]');
+    alt(teamHead.querySelector('.vds-data-table-sort-trigger') ?? teamHead, 'ArrowLeft'); await wait(200);
+    const columnIds = () => tables.views.getVisibleLeafColumns().map(column => column.id).join();
+    check('Alt and an arrow move a column', columnIds().includes('team,name'), columnIds());
+    await show(1);
+    check('cards take the order of the table', order() === '102345', order());
+    check('a card names its fields and leaves hidden columns out', all('#views .vds-data-table-card')[0]?.querySelector('dt')?.textContent === 'Score' && !one('#views').textContent!.includes('secret'), all('#views .vds-data-table-card')[0]?.textContent);
+    await show(2);
+    check('the list has one item for each row', all('#views [role="listitem"]').length === 6, all('#views [role="listitem"]').length);
+    await show(3);
+    const lanes = () => all('#views [data-lane]').map(lane => lane.querySelectorAll('[data-row-id]').length).join();
+    check('the board has one lane for each value', lanes() === '3,3', lanes());
+    grip(0).focus(); alt(grip(0), 'ArrowRight'); await wait(200);
+    check('a card moves to the next lane', lanes() === '2,4' && rowMoves.at(-1) !== '', `${lanes()} ${rowMoves.join('|')}`);
+    check('focus follows the card to its lane', (document.activeElement as HTMLElement).matches('[data-drag-handle]') && document.activeElement!.closest('[data-lane]') === all('#views [data-lane]')[1], document.activeElement?.outerHTML.slice(0, 80));
+    check('moving is announced', all('#views [role="status"]').some(node => node.textContent!.trim() !== ''));
 
     // Draggable headers, dates, pagination, simple table
     check('draggable headers stay column headers', all('#dnd .vds-data-table-sticky-header-table th').every(node => node.getAttribute('role') === 'columnheader' && node.tabIndex === 0), one('#dnd th')?.getAttribute('role'));
@@ -286,7 +343,7 @@ function App() {
     <h1>Data table package-only checks</h1>
     <pre id="results" style={{ whiteSpace: 'pre-wrap' }}>{report}</pre>
     <StrictMode>
-      <ClientCase /><GroupCase /><ServerCase /><KeyboardCase /><VirtualCase /><FilterCase /><PreferenceCase /><DndCase />
+      <ClientCase /><GroupCase /><ServerCase /><KeyboardCase /><VirtualCase /><FilterCase /><PreferenceCase /><DndCase /><ViewsCase />
       <div id="date"><DateCell value="2026-01-15" locale="en-US" /></div>
       <div id="stranded"><Pagination.Default page={4} pageSize={20} total={8} onPageChange={page => pages.push(page)} onPageSizeChange={() => {}} /></div>
       <div id="simple"><Table tableProps={{ className: 'custom' }}><TableHeader><TableRow><TableHead sortable onClick={() => { headClicks++; }}>Name <button type="button">Filter</button></TableHead></TableRow></TableHeader><TableBody><TableRow><TableCell>One</TableCell></TableRow></TableBody></Table></div>

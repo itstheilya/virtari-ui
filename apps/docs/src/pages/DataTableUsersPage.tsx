@@ -4,8 +4,6 @@ import {
   DataTableFilterDrawer,
   LinkCell,
   createColumnHelper,
-  flexRender,
-  useDataTableContext,
   type ColumnDef,
   type ColumnFiltersState,
   type ColumnOrderState,
@@ -15,19 +13,17 @@ import {
   type RowSelectionState,
   type SortingState,
   type VisibilityState,
-  type DataTableViewMode,
+  type DataTableViewModeSetting,
 } from "@virtari-packages/react-data-table";
 import {
   DataTableCustomizeDrawer,
   DataTableDndProvider,
-  DataTableDraggableHeaderCell,
   type ColumnConfig,
 } from "@virtari-packages/react-data-table/dnd";
 import "@virtari-packages/react-data-table/styles";
 import { Avatar } from "@virtari-packages/react-avatar";
 import { Badge } from "@virtari-packages/react-badge";
 import { Button } from "@virtari-packages/react-button";
-import { Checkbox } from "@virtari-packages/react-checkbox";
 import {
   Drawer,
   DrawerBody,
@@ -56,10 +52,6 @@ import { Switch } from "@virtari-packages/react-switch";
 import { toast } from "@virtari-packages/react-toast";
 import {
   IconCalendar,
-  IconChevronLeft,
-  IconChevronRight,
-  IconChevronsLeft,
-  IconChevronsRight,
   IconChevronDown,
   IconFileText,
   IconLock,
@@ -75,9 +67,7 @@ import {
 } from "@virtari-packages/react-icons";
 import { ShowcaseShell, DOCS_STICKY_TOP_OFFSET } from "./_data-table-shared";
 
-/* â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• *
- * Types & mock data â€” 380 deterministic users
- * â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• */
+/* Types & mock data — 380 deterministic users */
 
 type Role =
   | "Project Manager"
@@ -186,9 +176,7 @@ function formatJoined(iso: string) {
   return `${date}, ${time}`;
 }
 
-/* â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• *
- * Default column config (drives the Customize drawer)
- * â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• */
+/* Default column config (drives the Customize drawer) */
 
 const DEFAULT_COLUMN_CONFIG: ColumnConfig[] = [
   { id: "name", label: "Full name", icon: <IconUser size={14} stroke={1.75} aria-hidden />, visible: true },
@@ -260,9 +248,7 @@ function sameColumnOrder(a: readonly string[], b: readonly string[]) {
   return a.length === b.length && a.every((id, index) => id === b[index]);
 }
 
-/* â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• *
- * Page
- * â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• */
+/* Page */
 
 const ch = createColumnHelper<User>();
 
@@ -271,8 +257,8 @@ export function DataTableUsersPage() {
   const [data, setData] = useState<User[]>(() => makeUsers(380));
   const [loading, setLoading] = useState(false);
 
-  /* Table state â€” controlled */
-  const [viewMode, setViewMode] = useState<DataTableViewMode>("table");
+  /* Table state — controlled */
+  const [viewMode, setViewMode] = useState<DataTableViewModeSetting>("auto");
   const [rowSelection, setRowSelection] = useState<RowSelectionState>({});
   const [globalFilter, setGlobalFilter] = useState("");
   const [sorting, setSorting] = useState<SortingState>([]);
@@ -357,7 +343,7 @@ export function DataTableUsersPage() {
     setColumnFilters(filterGroupsToColumnFilters(groups));
   };
 
-  /* â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ Mutations â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
+  /* Mutations */
 
   const handleRefresh = () => {
     setLoading(true);
@@ -369,7 +355,7 @@ export function DataTableUsersPage() {
   };
 
   const handleExport = (format: "csv" | "excel" | "json" | "pdf") => {
-    toast.info(`Export â€” ${format.toUpperCase()}`, "Demo action â€” no file produced.");
+    toast.info(`Export — ${format.toUpperCase()}`, "Demo action — no file produced.");
   };
 
   const handleAddUser = (u: Omit<User, "id">) => {
@@ -407,7 +393,7 @@ export function DataTableUsersPage() {
     );
   };
 
-  /* â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ Filters wiring â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
+  /* Filters wiring */
 
   const setFilter = (id: string, value: unknown) => {
     setColumnFilters((prev) => {
@@ -425,7 +411,7 @@ export function DataTableUsersPage() {
     );
   };
 
-  /* â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ Columns â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
+  /* Columns */
 
   const columns = useMemo<ColumnDef<User, any>[]>(
     () => [
@@ -467,6 +453,7 @@ export function DataTableUsersPage() {
       ch.accessor("email", {
         id: "email",
         header: "Email",
+        meta: { card: "subtitle" },
         size: 220,
         enableSorting: true,
         cell: ({ getValue }) => {
@@ -487,6 +474,7 @@ export function DataTableUsersPage() {
       ch.accessor("status", {
         id: "status",
         header: "Status",
+        meta: { card: "badge" },
         size: 130,
         enableSorting: true,
         filterFn: "equalsString",
@@ -538,45 +526,45 @@ export function DataTableUsersPage() {
       }),
       {
         id: "__actions",
-        size: 160,
-        minSize: 160,
-        maxSize: 160,
+        size: 56,
         enableSorting: false,
         enableResizing: false,
         enableHiding: false,
-        header: () => "Actions",
+        header: () => null,
+        meta: { label: "Actions" },
         cell: ({ row }) => {
           const u = row.original;
           return (
-            <div className="vds-data-table-row-actions">
-              <DataTable.RowAction
-                size="xs"
-                icon={<IconPencil size={12} stroke={1.75} aria-hidden />}
-                onClick={() => setQuickEdit(u)}
-              >
-                Edit
-              </DataTable.RowAction>
-              <DataTable.RowAction
-                size="xs"
-                intent="danger"
-                icon={<IconTrash size={12} stroke={1.75} aria-hidden />}
-                onClick={() => handleDelete([u.id])}
-              >
-                Delete
-              </DataTable.RowAction>
-            </div>
+            <DataTable.Cells.Actions
+              items={[
+                {
+                  id: "edit",
+                  label: "Edit",
+                  icon: <IconPencil size={16} stroke={1.75} aria-hidden />,
+                  onSelect: () => setQuickEdit(u),
+                },
+                {
+                  id: "delete",
+                  label: "Delete",
+                  icon: <IconTrash size={16} stroke={1.75} aria-hidden />,
+                  tone: "danger",
+                  separatorBefore: true,
+                  onSelect: () => handleDelete([u.id]),
+                },
+              ]}
+            />
           );
         },
       },
     ],
     [],
   );
-  /* â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ Render â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
+  /* Render */
 
   return (
     <ShowcaseShell
       title="Users management"
-      description="Production-grade showcase — composed entirely from DataTable primitives. Search, filter drawer, customize columns, bulk actions, three view modes, and persistent column layout."
+      description="Production-grade showcase — composed entirely from DataTable primitives. Search, filter drawer, customize columns, bulk actions, table, cards and list views, draggable columns, a menu on every column, and persistent column layout."
     >
       <DataTable.Root
         columns={columns}
@@ -584,6 +572,7 @@ export function DataTableUsersPage() {
         size="md"
         bordered="rows"
         stickyHeader
+        columnMenu
         columnResizeMode="onChange"
         viewMode={viewMode}
         onViewModeChange={setViewMode}
@@ -601,7 +590,7 @@ export function DataTableUsersPage() {
         defaultColumnPinning={{ left: ["__select"], right: ["__actions"] }}
         defaultPagination={{ pageIndex: 0, pageSize: 15 }}
       >
-        {/* â”€â”€â”€â”€â”€ Toolbar (row 1) â”€â”€â”€â”€â”€ */}
+        {/* Toolbar (row 1) */}
         <DataTable.Toolbar sticky="smart" stickyOffset={DOCS_STICKY_TOP_OFFSET}>
           <DataTable.ViewModeToggle />
 
@@ -683,50 +672,32 @@ export function DataTableUsersPage() {
           />
         </DataTable.Toolbar>
 
-        {/* â”€â”€â”€â”€â”€ Filter bar (row 2) â€” chips for active filters â”€â”€â”€â”€â”€ */}
+        {/* Filter bar (row 2) — chips for active filters */}
         <ActiveFilterBar
           columnFilters={columnFilters}
           onRemove={(id) => setFilter(id, undefined)}
           onAdd={() => setFilterDrawerOpen(true)}
         />
 
-        {/* â”€â”€â”€â”€â”€ Body â€” Views switches Table/Board/List based on viewMode â”€â”€â”€â”€â”€ */}
+        {/* Body — Views switches Table/Board/List based on viewMode */}
         <DataTableDndProvider onColumnOrderChange={setColumnOrderUser}>
           <DataTable.Views
-            /* Skip system columns (checkbox + row actions) from the default
-             * Board/List renderers â€” we re-mount them in custom layouts so the
-             * checkbox sits on the leading edge and actions on the trailing. */
-            skipColumns={["__select", "__actions"]}
             emptyMessage="No users match your filters."
             table={
               <>
                 <DataTable.ScrollArea>
                   <DataTable.Table>
-                    <DataTable.Header stickyOffset={DOCS_STICKY_TOP_OFFSET}>
-                      {(groups) =>
-                        groups.map((g) => (
-                          <DataTable.HeaderGroup key={g.id} headerGroup={g}>
-                            {(headers) =>
-                              headers.map((h) => (
-                                <SortableResizableHeader key={h.id} header={h} />
-                              ))
-                            }
-                          </DataTable.HeaderGroup>
-                        ))
-                      }
-                    </DataTable.Header>
+                    <DataTable.Header stickyOffset={DOCS_STICKY_TOP_OFFSET} />
                     <DataTable.Body emptyMessage="No users match your filters." />
                   </DataTable.Table>
                 </DataTable.ScrollArea>
                 <DataTable.ColumnGuide />
               </>
             }
-            list={<CustomListView onQuickEdit={setQuickEdit} onDelete={handleDelete} />}
-            board={<CustomBoardView onQuickEdit={setQuickEdit} onDelete={handleDelete} />}
           />
         </DataTableDndProvider>
 
-        {/* â”€â”€â”€â”€â”€ Bulk actions â”€â”€â”€â”€â”€ */}
+        {/* Bulk actions */}
         <DataTable.BulkActions.Root
           sticky
         >
@@ -813,57 +784,6 @@ export function DataTableUsersPage() {
   );
 }
 
-/* â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• *
- * Data table header cell composition.
- * â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• */
-
-/* â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• *
- * Data table header cell composition.
- * â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• */
-
-/* â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• *
- * Sortable + Resizable header cell â€” wraps DataTable.HeaderCell
- * â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• */
-
-function SortableResizableHeader({ header }: { header: Header<any, unknown> }) {
-  const canSort = header.column.getCanSort();
-  const isPinned =
-    header.column.id === "__select" || header.column.id === "__actions";
-
-  /* flexRender handles function headers â€” NEVER stringify a function. */
-  const content = flexRender(
-    header.column.columnDef.header,
-    header.getContext(),
-  );
-
-  const inner = canSort ? (
-    <DataTable.SortTrigger header={header as never}>
-      {content}
-    </DataTable.SortTrigger>
-  ) : (
-    content
-  );
-
-  /* Pinned system columns (checkbox/actions) aren't draggable. */
-  if (isPinned) {
-    return (
-      <DataTable.HeaderCell header={header}>
-        {inner}
-      </DataTable.HeaderCell>
-    );
-  }
-
-  return (
-    <DataTableDraggableHeaderCell header={header}>
-      {inner}
-    </DataTableDraggableHeaderCell>
-  );
-}
-
-/* â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• *
- * Active filter bar â€” chips for current columnFilters
- * â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• */
-
 function ActiveFilterBar({
   columnFilters,
   onRemove,
@@ -921,9 +841,7 @@ function ActiveFilterBar({
 
 }
 
-/* â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• *
- * Add User drawer â€” vds Drawer + Inputs + Select + Switch
- * â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• */
+/* Add User drawer — vds Drawer + Inputs + Select + Switch */
 
 function AddUserDrawer({
   open,
@@ -1059,9 +977,7 @@ function AddUserDrawer({
   );
 }
 
-/* â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• *
- * Quick edit drawer
- * â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• */
+/* Quick edit drawer */
 
 function QuickEditDrawer({
   user,
@@ -1221,9 +1137,7 @@ function QuickEditDrawer({
   );
 }
 
-/* â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• *
- * Helpers
- * â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• */
+/* Helpers */
 
 const fieldStackStyle: React.CSSProperties = {
   display: "flex",
@@ -1291,263 +1205,6 @@ function ToggleRow({
         onCheckedChange={(c) => onChange(Boolean(c))}
         aria-label={label}
       />
-    </div>
-  );
-}
-
-/* â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• *
- * Custom List view â€” checkbox on the leading edge, actions on trailing
- * â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• */
-
-function CustomListView({
-  onQuickEdit,
-  onDelete,
-}: {
-  onQuickEdit: (u: User) => void;
-  onDelete: (ids: number[]) => void;
-}) {
-  const { table } = useDataTableContext();
-  const rows = table.getRowModel().rows;
-
-  if (rows.length === 0) {
-    return (
-      <div className="vds-data-table-list vds-data-table-list-empty">
-        No users match your filters.
-      </div>
-    );
-  }
-
-  return (
-    <div role="list" className="vds-data-table-list">
-      {rows.map((row) => {
-        const u = row.original as User;
-        const full = `${u.firstName} ${u.lastName}`;
-        return (
-          <div
-            key={row.id}
-            role="listitem"
-            data-selected={row.getIsSelected() ? "" : undefined}
-            className="vds-data-table-list-item"
-            style={{
-              display: "flex",
-              flexDirection: "row",
-              alignItems: "center",
-              gap: "var(--vds-space-3, 0.75rem)",
-            }}
-          >
-            <Checkbox
-              checked={row.getIsSelected()}
-              onCheckedChange={(c) => row.toggleSelected(Boolean(c))}
-              aria-label={`Select ${full}`}
-            />
-            <Avatar
-              fallback={initials(u.firstName, u.lastName)}
-              size="sm"
-              color="auto"
-              colorKey={full}
-            />
-            <div style={{ flex: 1, minInlineSize: 0 }}>
-              <div className="vds-data-table-list-primary">{full}</div>
-              <div
-                className="vds-data-table-list-secondary"
-                style={{
-                  display: "flex",
-                  alignItems: "center",
-                  flexWrap: "nowrap",
-                  gap: "var(--vds-space-3, 0.75rem)",
-                  minInlineSize: 0,
-                  overflow: "hidden",
-                }}
-              >
-                <span>{u.email}</span>
-                <span>{u.role}</span>
-                <Badge
-                  color={u.status === "active" ? "success" : "danger"}
-                  variant="soft"
-                  size="xs"
-                  dot
-                >
-                  {u.status === "active" ? "Active" : "Inactive"}
-                </Badge>
-                <Badge
-                  color={u.twoFA ? "success" : "neutral"}
-                  variant="soft"
-                  size="xs"
-                  shape="square"
-                >
-                  2FA {u.twoFA ? "on" : "off"}
-                </Badge>
-                <span style={{ fontVariantNumeric: "tabular-nums" }}>
-                  {formatJoined(u.joinedAt)}
-                </span>
-              </div>
-            </div>
-            <div
-              className="vds-data-table-row-actions"
-              style={{ flexShrink: 0 }}
-            >
-              <DataTable.RowAction
-                size="xs"
-                icon={<IconPencil size={12} stroke={1.75} aria-hidden />}
-                onClick={() => onQuickEdit(u)}
-              >
-                Edit
-              </DataTable.RowAction>
-              <DataTable.RowAction
-                size="xs"
-                intent="danger"
-                icon={<IconTrash size={12} stroke={1.75} aria-hidden />}
-                onClick={() => onDelete([u.id])}
-              >
-                Delete
-              </DataTable.RowAction>
-            </div>
-          </div>
-        );
-      })}
-    </div>
-  );
-}
-
-/* â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• *
- * Custom Board view â€” card grid with checkbox top-left, actions top-right
- * â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• */
-
-function CustomBoardView({
-  onQuickEdit,
-  onDelete,
-}: {
-  onQuickEdit: (u: User) => void;
-  onDelete: (ids: number[]) => void;
-}) {
-  const { table } = useDataTableContext();
-  const rows = table.getRowModel().rows;
-
-  if (rows.length === 0) {
-    return (
-      <div className="vds-data-table-board vds-data-table-board-empty">
-        No users match your filters.
-      </div>
-    );
-  }
-
-  return (
-    <div role="list" className="vds-data-table-board">
-      {rows.map((row) => {
-        const u = row.original as User;
-        const full = `${u.firstName} ${u.lastName}`;
-        return (
-          <article
-            key={row.id}
-            role="listitem"
-            data-selected={row.getIsSelected() ? "" : undefined}
-            className="vds-data-table-board-card"
-          >
-            <div
-              style={{
-                display: "flex",
-                alignItems: "flex-start",
-                justifyContent: "space-between",
-                gap: "var(--vds-space-2, 0.5rem)",
-              }}
-            >
-              <Checkbox
-                checked={row.getIsSelected()}
-                onCheckedChange={(c) => row.toggleSelected(Boolean(c))}
-                aria-label={`Select ${full}`}
-              />
-              <div
-                className="vds-data-table-row-actions"
-                style={{ inlineSize: "auto" }}
-              >
-                <DataTable.RowAction
-                  size="xs"
-                  icon={<IconPencil size={12} stroke={1.75} aria-hidden />}
-                  onClick={() => onQuickEdit(u)}
-                  aria-label="Edit"
-                />
-                <DataTable.RowAction
-                  size="xs"
-                  intent="danger"
-                  icon={<IconTrash size={12} stroke={1.75} aria-hidden />}
-                  onClick={() => onDelete([u.id])}
-                  aria-label="Delete"
-                />
-              </div>
-            </div>
-            <div
-              style={{
-                display: "flex",
-                alignItems: "center",
-                gap: "var(--vds-space-3, 0.75rem)",
-              }}
-            >
-              <Avatar
-                fallback={initials(u.firstName, u.lastName)}
-                size="md"
-                color="auto"
-                colorKey={full}
-              />
-              <div style={{ minInlineSize: 0 }}>
-                <div
-                  style={{
-                    fontWeight: "var(--vds-font-weight-semibold, 600)",
-                    color:
-                      "var(--vds-color-fg-default, var(--vds-color-text, #f9fafb))",
-                  }}
-                >
-                  {full}
-                </div>
-                <div
-                  style={{
-                    color: "var(--vds-color-text-muted, #9ca3af)",
-                    fontSize: "var(--vds-text-xs, 0.75rem)",
-                  }}
-                >
-                  {u.email}
-                </div>
-              </div>
-            </div>
-            <div
-              style={{
-                display: "flex",
-                flexWrap: "wrap",
-                gap: "var(--vds-space-1-5, 0.375rem)",
-              }}
-            >
-              <Badge color="neutral" variant="soft" size="xs" shape="square">
-                {u.role}
-              </Badge>
-              <Badge
-                color={u.status === "active" ? "success" : "danger"}
-                variant="soft"
-                size="xs"
-                dot
-              >
-                {u.status === "active" ? "Active" : "Inactive"}
-              </Badge>
-              <Badge
-                color={u.twoFA ? "success" : "neutral"}
-                variant="soft"
-                size="xs"
-                shape="square"
-              >
-                2FA {u.twoFA ? "on" : "off"}
-              </Badge>
-            </div>
-            <div
-              style={{
-                marginBlockStart: "auto",
-                color: "var(--vds-color-text-muted, #9ca3af)",
-                fontSize: "var(--vds-text-xs, 0.75rem)",
-                fontVariantNumeric: "tabular-nums",
-              }}
-            >
-              Joined {formatJoined(u.joinedAt)}
-            </div>
-          </article>
-        );
-      })}
     </div>
   );
 }

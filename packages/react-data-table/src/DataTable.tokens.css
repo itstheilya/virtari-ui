@@ -60,7 +60,6 @@
         var(--vds-color-border-muted, #e5e7eb),
         transparent 35%
       );
-    --data-table-border-color-strong:  var(--vds-color-border, #d1d5db);
     --data-table-header-divider-color:
       color-mix(
         in oklch,
@@ -88,10 +87,7 @@
       var(--vds-ease-out, cubic-bezier(0, 0, 0.2, 1));
 
     /* ── Focus (grid mode + sort triggers) ───────────────────── */
-    --data-table-focus-ring-color:
-      var(--vds-color-primary-solid, #6366f1);
     --data-table-focus-ring-width:  2px;
-    --data-table-focus-ring-offset: -2px;
     /* How far past a cell's border box the clip box extends. Cell-level
      * affordances (row expand / pin, actions trigger, copy button, the inline
      * editor) draw their ring at `outline-offset: 2px`, so the clip has to
@@ -110,18 +106,6 @@
     /* ── Selection cell width ────────────────────────────────── */
     --data-table-select-cell-size: 2.5rem;
 
-    /* ── Global filter ───────────────────────────────────────── */
-    --data-table-filter-bg:
-      var(--vds-color-surface, #ffffff);
-    --data-table-filter-border:
-      var(--vds-color-border, #d1d5db);
-    --data-table-filter-radius:
-      var(--vds-radius-input, var(--vds-radius-element, 0.375rem));
-    --data-table-filter-height: var(--vds-size-sm, 2rem);
-    --data-table-filter-padding-inline: var(--vds-space-2-5, 0.625rem);
-    --data-table-filter-font-size: var(--vds-text-sm, 0.875rem);
-    --data-table-filter-placeholder-color:
-      var(--vds-color-text-subtle, #9ca3af);
 
     /* ── Pinning ─────────────────────────────────────────────── */
     --data-table-pin-bg: var(--data-table-row-bg);
@@ -152,38 +136,19 @@
     --data-table-guideline-offset: 0px;
 
     /* ── v2: View mode toggle ────────────────────────────────── */
-    --data-table-view-toggle-bg:
-      var(--vds-color-surface-raised, #f9fafb);
-    --data-table-view-toggle-border:
-      var(--vds-color-border-muted, #e5e7eb);
-    --data-table-view-toggle-radius:
-      var(--vds-radius-segmented, var(--vds-radius-element, 0.375rem));
-    --data-table-view-toggle-button-color:
-      var(--vds-color-text-muted, #6b7280);
-    --data-table-view-toggle-button-color-active:
-      var(--vds-color-text, #111827);
-    --data-table-view-toggle-button-bg-active:
-      var(--vds-color-surface, #ffffff);
     --data-table-view-toggle-label-offset: 0px;
 
-    /* ── v2: Board view ──────────────────────────────────────── */
-    --data-table-board-gap: var(--vds-space-3, 0.75rem);
-    --data-table-board-card-min-width: 15rem;
-    --data-table-board-card-padding: var(--vds-space-3, 0.75rem);
-    --data-table-board-card-bg:
-      var(--vds-color-surface, #ffffff);
-    --data-table-board-card-border:
-      var(--vds-color-border-muted, #e5e7eb);
-    --data-table-board-card-radius:
-      var(--vds-radius-card, 0.5rem);
-    --data-table-board-card-shadow:
-      var(--vds-shadow-sm, 0 1px 2px rgba(0, 0, 0, 0.04));
-
-    /* ── v2: List view ───────────────────────────────────────── */
+    /* ── Cards, list and board ───────────────────────────────── */
+    --data-table-view-gap: var(--vds-space-3, 0.75rem);
+    --data-table-card-min-width: 16rem;
+    --data-table-card-padding: var(--vds-space-3, 0.75rem);
+    --data-table-card-font-size: var(--vds-text-sm, 0.875rem);
     --data-table-list-item-padding-block: var(--vds-space-2, 0.5rem);
     --data-table-list-item-padding-inline: var(--vds-space-3, 0.75rem);
-    --data-table-list-divider:
-      var(--vds-color-border-muted, #e5e7eb);
+    --data-table-list-divider: var(--data-table-border-color);
+    --data-table-lane-min-width: 16rem;
+    --data-table-lane-bg:
+      color-mix(in oklch, var(--data-table-cell-color) 3%, transparent);
 
     /* ── v2: BulkActions bar ─────────────────────────────────── */
     --data-table-bulk-bg:
@@ -216,14 +181,6 @@
       var(--vds-color-text, #111827);
     --data-table-toolbar-button-color-primary:
       var(--vds-color-primary-solid, #6366f1);
-    --data-table-toolbar-button-color-danger:
-      var(--vds-color-danger-solid, #dc2626);
-    --data-table-toolbar-button-radius:
-      var(--vds-radius-button, var(--vds-radius-element, 0.375rem));
-    --data-table-toolbar-button-padding-inline: var(--vds-space-2-5, 0.625rem);
-    --data-table-toolbar-button-height: var(--vds-size-sm, 2rem);
-    --data-table-toolbar-button-font-size: var(--vds-text-sm, 0.875rem);
-    --data-table-toolbar-button-gap: var(--vds-space-1-5, 0.375rem);
 
     /* ── Pagination ──────────────────────────────────────────── */
     --data-table-pagination-bg:
@@ -232,8 +189,6 @@
     --data-table-pagination-padding-block:  var(--vds-space-2, 0.5rem);
     --data-table-pagination-gap: var(--vds-space-2, 0.5rem);
     --data-table-pagination-button-size: var(--vds-size-md, 2.25rem);
-    --data-table-pagination-sticky-offset: 0px;
-    --data-table-bulk-sticky-offset: 0px;
     --data-table-pagination-button-bg: transparent;
     --data-table-pagination-button-bg-hover:
       var(--vds-color-surface-hover, #f3f4f6);

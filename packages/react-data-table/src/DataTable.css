@@ -359,6 +359,9 @@
     animation: vds-data-table-fade 150ms var(--vds-ease-out, ease-out);
   }
   .vds-data-table-loading-label {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--vds-space-2, 0.5rem);
     color: var(--vds-color-text, #111827);
     font-weight: var(--vds-font-weight-medium, 500);
   }
@@ -399,9 +402,10 @@
   }
   /* The field itself is an InputField; only its place in the toolbar is set here. */
   .vds-data-table-search-field.vds-input-field {
-    flex: 0 1 16rem;
+    flex: 1 1 12rem;
     min-inline-size: 9rem;
     max-inline-size: 16rem;
+    margin-inline-start: auto;
   }
 
   @media (max-width: 640px) {
@@ -418,6 +422,25 @@
     }
     .vds-data-table-view-toggle .vds-tabs-list {
       inline-size: 100%;
+    }
+    /* Four names do not fit on a phone: the open view keeps its name, the
+       others keep their icon and are still named for a screen reader. */
+    .vds-data-table-view-toggle
+      .vds-tabs-list:has(> .vds-tabs-trigger:nth-of-type(4))
+      > .vds-tabs-trigger:not([data-state="active"]) {
+      flex: 1 1 auto;
+    }
+    .vds-data-table-view-toggle
+      .vds-tabs-list:has(> .vds-tabs-trigger:nth-of-type(4))
+      > .vds-tabs-trigger:not([data-state="active"])
+      .vds-data-table-view-toggle-icon
+      + .vds-data-table-view-toggle-label {
+      position: absolute;
+      inline-size: 1px;
+      block-size: 1px;
+      overflow: hidden;
+      clip-path: inset(50%);
+      white-space: nowrap;
     }
     .vds-data-table-search-field.vds-input-field {
       order: 2;
@@ -440,39 +463,6 @@
       .vds-button[data-mobile-icon-only]
       .vds-button-section[data-position="end"] {
       display: none;
-    }
-  }
-
-  /* ───── Global filter (search input) ───────────────────────── */
-  .vds-data-table-global-filter {
-    block-size: var(--data-table-filter-height);
-    padding-inline: var(--data-table-filter-padding-inline);
-    min-inline-size: 10rem;
-    font-family: inherit;
-    font-size: var(--data-table-filter-font-size);
-    color: var(--data-table-cell-color);
-    background-color: color-mix(in oklch, var(--data-table-filter-bg) var(--vds-control-fill, 100%), transparent);
-    border: 1px solid var(--data-table-filter-border);
-    border-radius: var(--data-table-filter-radius);
-    outline: none;
-    transition: border-color var(--data-table-transition-duration)
-      var(--data-table-transition-easing),
-      box-shadow var(--vds-duration-fast, 100ms) var(--vds-ease-out, ease-out);
-    @media (prefers-reduced-motion: reduce) {
-      transition-duration: 0s;
-    }
-  }
-  .vds-data-table-global-filter::placeholder {
-    color: var(--data-table-filter-placeholder-color);
-  }
-  .vds-data-table-global-filter:focus-visible {
-    border-color: var(--vds-field-focus-border, var(--vds-color-text-muted));
-    outline: none;
-    box-shadow: var(--vds-field-focus-shadow, 0 0 transparent);
-    @media (forced-colors: active) {
-      outline: 2px solid Highlight;
-      outline-offset: 2px;
-      box-shadow: none;
     }
   }
 
@@ -735,40 +725,6 @@
   }
 
   /* ───── Per-column filters ─────────────────────────────────── */
-  .vds-data-table-filter-trigger {
-    all: unset;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    inline-size: 1.25rem;
-    block-size: 1.25rem;
-    color: var(--vds-color-text-subtle, #9ca3af);
-    border-radius: var(--vds-radius-action, var(--vds-radius-element, 0.375rem));
-    cursor: pointer;
-    transition: color var(--data-table-transition-duration)
-      var(--data-table-transition-easing),
-      box-shadow var(--vds-duration-fast, 100ms) var(--vds-ease-out, ease-out);
-    @media (prefers-reduced-motion: reduce) {
-      transition-duration: 0s;
-    }
-  }
-  .vds-data-table-filter-trigger:hover {
-    color: var(--vds-color-text, #111827);
-    background-color: var(--data-table-pagination-button-bg-hover);
-  }
-  .vds-data-table-filter-trigger[data-active] {
-    color: var(--vds-color-primary-text, #4f46e5);
-  }
-  .vds-data-table-filter-trigger:focus-visible {
-    outline: var(--vds-focus-ring-width) solid var(--vds-color-ring);
-    outline-offset: -2px;
-
-    @media (forced-colors: active) {
-      outline: 2px solid Highlight;
-      outline-offset: 2px;
-      box-shadow: none;
-    }
-  }
 
   .vds-data-table-filter-popover {
     display: flex;
@@ -787,65 +743,6 @@
   .vds-data-table-filter-sep {
     color: var(--vds-color-text-muted, #6b7280);
     font-size: var(--vds-text-sm, 0.875rem);
-  }
-
-  .vds-data-table-filter-select {
-    min-inline-size: 8rem;
-    block-size: var(--vds-size-sm, 2rem);
-    padding-inline: var(--vds-space-2, 0.5rem);
-    background-color: color-mix(in oklch, var(--data-table-filter-bg) var(--vds-control-fill, 100%), transparent);
-    border: 1px solid var(--data-table-filter-border);
-    border-radius: var(--data-table-filter-radius);
-    color: var(--data-table-cell-color);
-    font: inherit;
-    font-size: var(--vds-text-sm, 0.875rem);
-    cursor: pointer;
-  }
-
-  .vds-data-table-filter-clear {
-    all: unset;
-    align-self: flex-start;
-    color: var(--vds-color-danger-solid, #dc2626);
-    font-size: var(--vds-text-xs, 0.75rem);
-    cursor: pointer;
-  }
-  .vds-data-table-filter-clear:hover {
-    text-decoration: underline;
-  }
-
-  /* ───── Pin column trigger (button) ────────────────────────── */
-  .vds-data-table-pin-trigger {
-    all: unset;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    padding: var(--vds-space-1, 0.25rem) var(--vds-space-2, 0.5rem);
-    font-size: var(--vds-text-xs, 0.75rem);
-    color: var(--vds-color-text-muted, #6b7280);
-    border-radius: var(--vds-radius-action, var(--vds-radius-element, 0.375rem));
-    cursor: pointer;
-    transition: background-color var(--data-table-transition-duration)
-      var(--data-table-transition-easing),
-      box-shadow var(--vds-duration-fast, 100ms) var(--vds-ease-out, ease-out);
-    @media (prefers-reduced-motion: reduce) {
-      transition-duration: 0s;
-    }
-  }
-  .vds-data-table-pin-trigger:hover {
-    background-color: var(--data-table-pagination-button-bg-hover);
-  }
-  .vds-data-table-pin-trigger[data-pinned] {
-    color: var(--vds-color-primary-text, #4f46e5);
-  }
-  .vds-data-table-pin-trigger:focus-visible {
-    outline: var(--vds-focus-ring-width) solid var(--vds-color-ring);
-    outline-offset: -2px;
-
-    @media (forced-colors: active) {
-      outline: 2px solid Highlight;
-      outline-offset: 2px;
-      box-shadow: none;
-    }
   }
 
   /* ───── Selection cells ────────────────────────────────────── */
@@ -934,36 +831,6 @@
   }
 
   /* ───── Row expand trigger ─────────────────────────────────── */
-  .vds-data-table-row-expand-trigger {
-    all: unset;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    inline-size: 1.25rem;
-    block-size: 1.25rem;
-    color: var(--vds-color-text-muted, #6b7280);
-    border-radius: var(--vds-radius-action, var(--vds-radius-element, 0.375rem));
-    cursor: pointer;
-    transition: background-color var(--data-table-transition-duration)
-      var(--data-table-transition-easing),
-      box-shadow var(--vds-duration-fast, 100ms) var(--vds-ease-out, ease-out);
-    @media (prefers-reduced-motion: reduce) {
-      transition-duration: 0s;
-    }
-  }
-  .vds-data-table-row-expand-trigger:hover {
-    background-color: var(--data-table-pagination-button-bg-hover);
-  }
-  .vds-data-table-row-expand-trigger:focus-visible {
-    outline: var(--vds-focus-ring-width) solid var(--vds-color-ring);
-    outline-offset: -2px;
-
-    @media (forced-colors: active) {
-      outline: 2px solid Highlight;
-      outline-offset: 2px;
-      box-shadow: none;
-    }
-  }
   .vds-data-table-row-expand-icon {
     transition: transform var(--vds-spring-press-duration, 340ms)
       var(--vds-spring-press, ease-out);
@@ -1032,35 +899,6 @@
     block-size: 100%;
   }
 
-  /* ───── Drag handle (column DnD) ───────────────────────────── */
-  .vds-data-table-header-cell-draggable {
-    cursor: grab;
-  }
-  .vds-data-table-header-cell-draggable[data-dragging] {
-    cursor: grabbing;
-  }
-  .vds-data-table-drag-handle {
-    display: inline-flex;
-    cursor: grab;
-    color: var(--vds-color-text-subtle, #9ca3af);
-  }
-
-  /* ───── Row pin trigger ────────────────────────────────────── */
-  .vds-data-table-row-pin-trigger {
-    all: unset;
-    padding: var(--vds-space-1, 0.25rem) var(--vds-space-2, 0.5rem);
-    color: var(--vds-color-text-muted, #6b7280);
-    font-size: var(--vds-text-xs, 0.75rem);
-    border-radius: var(--vds-radius-action, var(--vds-radius-element, 0.375rem));
-    cursor: pointer;
-  }
-  .vds-data-table-row-pin-trigger:hover {
-    background-color: var(--data-table-pagination-button-bg-hover);
-  }
-  .vds-data-table-row-pin-trigger[data-pinned] {
-    color: var(--vds-color-primary-text, #4f46e5);
-  }
-
   /* ───── SR-only utility ────────────────────────────────────── */
   /* Zero-height header row that names the columns of the body table. */
   .vds-data-table-assistive-header th {
@@ -1086,116 +924,495 @@
    *  v2 ADDITIONS
    * ═════════════════════════════════════════════════════════════ */
 
-  /* ───── View mode toggle (3-button pill segmented control) ───── */
-  /* ───── Board view (card grid) ─────────────────────────────── */
-  .vds-data-table-board {
+  /* ───── Cards, list and board ──────────────────────────────── */
+  .vds-data-table-view-empty {
+    padding: var(--vds-space-8, 2rem);
+    text-align: center;
+    color: var(--vds-color-text-muted, #6b7280);
+  }
+  .vds-data-table-more {
+    block-size: 1px;
+  }
+
+  /* A card lies one gap inside the table, so its corner is that much tighter.
+     Where the gap is wider than the corner nothing is left to follow, and the
+     card keeps its own corner, never rounder than the table's. */
+  .vds-data-table-cards {
+    --_inset: calc(var(--data-table-view-gap) + var(--data-table-border-width));
+    --_outer: var(--data-table-radius);
+    --card-parent-radius: var(--_outer);
+    --card-nested-radius: max(
+      calc(var(--_outer) - var(--_inset)),
+      min(var(--_outer), calc((var(--_inset) - var(--_outer)) * 999))
+    );
     display: grid;
     grid-template-columns: repeat(
       auto-fill,
-      minmax(var(--data-table-board-card-min-width), 1fr)
+      minmax(min(100%, var(--data-table-card-min-width)), 1fr)
     );
-    gap: var(--data-table-board-gap);
-    padding: var(--data-table-board-gap);
+    gap: var(--data-table-view-gap);
+    padding: var(--data-table-view-gap);
   }
-  .vds-data-table-board-empty {
-    padding: var(--vds-space-8, 2rem);
-    text-align: center;
+
+  .vds-data-table-card {
+    --card-padding-inline: var(--data-table-card-padding);
+    --card-padding-block: var(--data-table-card-padding);
+    display: grid;
+    grid-template:
+      "leading heading corner" auto
+      "badges badges badges" auto
+      "fields fields fields" 1fr
+      / auto minmax(0, 1fr) auto;
+    font-size: var(--data-table-card-font-size);
+  }
+  /* The table is the glass. Its cards lie on it and filter nothing again, which
+     also keeps a long page of cards quick to scroll. */
+  .vds-data-table-cards,
+  .vds-data-table-board {
+    --vds-control-backdrop: none;
+  }
+  .vds-data-table-card,
+  .vds-data-table-list-item {
+    scroll-margin: var(--vds-space-16, 4rem);
+  }
+  .vds-data-table-card[data-selected] {
+    --card-background: var(--data-table-row-bg-selected);
+    --card-border-color: var(--vds-color-primary-solid, #6366f1);
+  }
+  @media (hover: hover) {
+    .vds-data-table-card:hover {
+      --card-border-color: var(--card-border-color-hover);
+    }
+    .vds-data-table-card[data-selected]:hover {
+      --card-border-color: var(--vds-color-primary-solid, #6366f1);
+    }
+  }
+
+  .vds-data-table-item-leading {
+    grid-area: leading;
+    display: flex;
+    align-items: center;
+    gap: var(--vds-space-1-5, 0.375rem);
+    margin-inline-end: var(--vds-space-2, 0.5rem);
+  }
+  .vds-data-table-item-heading {
+    grid-area: heading;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: var(--vds-space-0-5, 0.125rem);
+    min-inline-size: 0;
+  }
+  .vds-data-table-item-title {
+    min-inline-size: 0;
+    color: var(--data-table-cell-color);
+    font-weight: var(--vds-font-weight-medium, 500);
+    overflow-wrap: anywhere;
+  }
+  .vds-data-table-item-subtitle {
     color: var(--vds-color-text-muted, #6b7280);
-  }
-  .vds-data-table-board-card {
-    display: flex;
-    flex-direction: column;
-    gap: var(--vds-space-3, 0.75rem);
-    padding: var(--data-table-board-card-padding);
-    background-color: color-mix(in oklch, var(--data-table-board-card-bg) var(--vds-control-fill, 100%), transparent);
-    border: 1px solid var(--data-table-board-card-border);
-    border-radius: var(--data-table-board-card-radius);
-    box-shadow: var(--vds-control-rim, 0 0 0 0 transparent), var(--data-table-board-card-shadow);
-    transition:
-      border-color var(--data-table-transition-duration)
-        var(--data-table-transition-easing),
-      background-color var(--data-table-transition-duration)
-        var(--data-table-transition-easing);
-  }
-  .vds-data-table-board-card[aria-selected="true"] {
-    border-color: var(--vds-color-primary-solid, #6366f1);
-    background-color: color-mix(in oklch, var(--vds-color-primary-bg, #eef2ff) var(--vds-control-fill, 100%), transparent);
-  }
-  .vds-data-table-board-field {
-    display: flex;
-    flex-direction: column;
-    gap: 2px;
-  }
-  .vds-data-table-board-label {
     font-size: var(--vds-text-xs, 0.75rem);
-    color: var(--vds-color-text-muted, #6b7280);
-    text-transform: uppercase;
-    letter-spacing: var(--vds-tracking-wide, 0.025em);
+    overflow-wrap: anywhere;
   }
-  .vds-data-table-board-value {
-    font-size: var(--vds-text-sm, 0.875rem);
+  .vds-data-table-item-corner {
+    grid-area: corner;
+    display: flex;
+    align-items: center;
+    gap: var(--vds-space-1, 0.25rem);
+    margin-inline-start: var(--vds-space-2, 0.5rem);
+  }
+  .vds-data-table-item-badges {
+    grid-area: badges;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--vds-space-1-5, 0.375rem);
+    min-inline-size: 0;
+  }
+  .vds-data-table-item-fields {
+    grid-area: fields;
+    margin: 0;
+    min-inline-size: 0;
+  }
+  .vds-data-table-item-field > dt {
+    color: var(--vds-color-text-muted, #6b7280);
+    font-size: var(--vds-text-xs, 0.75rem);
+  }
+  .vds-data-table-item-field > dd {
+    margin: 0;
+    min-inline-size: 0;
     color: var(--data-table-cell-color);
     overflow-wrap: anywhere;
   }
+  /* A cell that fills its column in the table is as wide as its text here. */
+  .vds-data-table-item-field > dd .vds-data-table-number-cell {
+    inline-size: auto;
+    text-align: start;
+  }
+  :is(.vds-data-table-item-title, .vds-data-table-item-field) .vds-data-table-avatar-cell {
+    display: flex;
+  }
+  /* Beside a field label a picture stays inside the line of its text. */
+  .vds-data-table-item-field .vds-avatar.vds-avatar {
+    --avatar-size: var(--vds-size-2xs, 1.5rem);
+    --avatar-font-size: var(--vds-text-xs, 0.75rem);
+  }
+  :is(.vds-data-table-item-badges, .vds-data-table-item-field) .vds-badge {
+    white-space: nowrap;
+  }
+  /* The grip lines up with the text below it, so it is narrow here. The whole
+     card can be held as well. */
+  .vds-data-table-item-leading .vds-data-table-drag-handle.vds-button {
+    inline-size: var(--vds-space-5, 1.25rem);
+    min-inline-size: 0;
+    padding-inline: 0;
+  }
 
-  /* ───── List view (compact stacked) ────────────────────────── */
-  .vds-data-table-list {
-    display: flex;
-    flex-direction: column;
-    overflow-x: auto;
+  .vds-data-table-card > .vds-data-table-item-badges {
+    margin-block-start: var(--vds-space-3, 0.75rem);
   }
-  .vds-data-table-list-empty {
-    padding: var(--vds-space-8, 2rem);
-    text-align: center;
-    color: var(--vds-color-text-muted, #6b7280);
+  .vds-data-table-card > .vds-data-table-item-fields {
+    display: grid;
+    align-content: start;
+    gap: var(--vds-space-1, 0.25rem);
+    margin-block-start: var(--vds-space-3, 0.75rem);
   }
-  .vds-data-table-list-item {
+  .vds-data-table-card .vds-data-table-item-field {
     display: flex;
-    flex-direction: row;
     align-items: center;
-    flex-wrap: nowrap;
+    justify-content: space-between;
     gap: var(--vds-space-3, 0.75rem);
+    min-block-size: var(--vds-size-xs, 1.75rem);
+  }
+  .vds-data-table-card .vds-data-table-item-field > dt {
+    flex: 0 0 auto;
+    max-inline-size: 50%;
+  }
+  .vds-data-table-card .vds-data-table-item-field > dd {
+    text-align: end;
+  }
+
+  /* ───── List ───────────────────────────────────────────────── */
+  .vds-data-table-list {
+    container-type: inline-size;
+    font-size: var(--data-table-card-font-size);
+  }
+  /* Every item shares its width the same way, so the parts of all items line
+     up without measuring one against another. */
+  .vds-data-table-list-item {
+    position: relative;
+    display: flex;
+    align-items: center;
+    min-block-size: calc(var(--data-table-row-height) + var(--vds-space-3, 0.75rem));
     padding-block: var(--data-table-list-item-padding-block);
     padding-inline: var(--data-table-list-item-padding-inline);
-    border-block-end: 1px solid var(--data-table-list-divider);
+    background-color: color-mix(in oklch, var(--data-table-row-bg) var(--vds-control-fill, 100%), transparent);
+    border-block-end: var(--data-table-border-width) solid var(--data-table-list-divider);
     transition: background-color var(--data-table-transition-duration)
       var(--data-table-transition-easing);
   }
-  .vds-data-table-list-item:hover {
-    background-color: color-mix(in oklch, var(--data-table-row-bg-hover) var(--vds-control-fill, 100%), transparent);
+  .vds-data-table-list-item:last-child {
+    border-block-end: 0;
   }
-  .vds-data-table-list-item[aria-selected="true"] {
-    background-color: color-mix(in oklch, var(--data-table-row-bg-selected) var(--vds-control-fill, 100%), transparent);
+  @media (hover: hover) {
+    .vds-data-table-list-item:hover {
+      --data-table-row-bg: var(--data-table-row-bg-hover);
+    }
   }
-  .vds-data-table-list-primary {
-    flex: 0 1 14rem;
-    min-inline-size: 0;
-    font-weight: var(--vds-font-weight-medium, 500);
-    color: var(--data-table-cell-color);
-    overflow: hidden;
-    text-overflow: ellipsis;
-    white-space: nowrap;
+  .vds-data-table-list-item[data-selected] {
+    --data-table-row-bg: var(--data-table-row-bg-selected);
   }
-  .vds-data-table-list-secondary {
-    display: flex;
-    flex: 1 1 auto;
-    flex-wrap: nowrap;
-    align-items: center;
-    min-inline-size: 0;
-    overflow: hidden;
+  .vds-data-table-list-item[data-selected]::before {
+    content: "";
+    position: absolute;
+    inset-block: 0;
+    inset-inline-start: 0;
+    inline-size: 2px;
+    background-color: var(--vds-color-primary-solid, #6366f1);
+  }
+  .vds-data-table-list-item > .vds-data-table-item-heading {
+    flex: 2 1 0;
+  }
+  .vds-data-table-list-item > .vds-data-table-item-badges {
+    flex: 1 1 0;
+    margin-inline-start: var(--vds-space-3, 0.75rem);
+  }
+  .vds-data-table-list-item > .vds-data-table-item-fields {
+    flex: var(--data-table-list-fields, 1) 1 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(6.5rem, 1fr));
     gap: var(--vds-space-3, 0.75rem);
+    margin-inline-start: var(--vds-space-3, 0.75rem);
+  }
+  @container (max-width: 48rem) {
+    .vds-data-table-list-item:not([data-custom]) {
+      display: grid;
+      grid-template:
+        "leading heading corner" auto
+        ". badges badges" auto
+        ". fields fields" auto
+        / auto minmax(0, 1fr) auto;
+      padding-block: var(--vds-space-3, 0.75rem);
+    }
+    .vds-data-table-list-item > .vds-data-table-item-badges {
+      margin-block-start: var(--vds-space-2, 0.5rem);
+      margin-inline-start: 0;
+    }
+    .vds-data-table-list-item > .vds-data-table-item-fields {
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 8rem), 1fr));
+      align-items: center;
+      gap: var(--vds-space-1, 0.25rem) var(--vds-space-4, 1rem);
+      margin-block-start: var(--vds-space-2, 0.5rem);
+      margin-inline-start: 0;
+    }
+    .vds-data-table-list-item .vds-data-table-item-field {
+      display: flex;
+      align-items: center;
+      gap: var(--vds-space-1-5, 0.375rem);
+      max-inline-size: 100%;
+    }
+  }
+
+  /* ───── Board ──────────────────────────────────────────────── */
+  .vds-data-table-board {
+    --_outer: var(--data-table-radius);
+    --_inset: calc(var(--data-table-view-gap) + var(--data-table-border-width));
+    display: flex;
+    align-items: stretch;
+    gap: var(--data-table-view-gap);
+    padding: var(--data-table-view-gap);
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-padding-inline: var(--data-table-view-gap);
+  }
+  .vds-data-table-board:focus-visible {
+    outline: var(--vds-focus-ring-width) solid var(--vds-color-ring);
+    outline-offset: -2px;
+  }
+  .vds-data-table-lane {
+    --_lane-radius: max(
+      calc(var(--_outer) - var(--_inset)),
+      min(var(--_outer), calc((var(--_inset) - var(--_outer)) * 999))
+    );
+    --_card-inset: var(--vds-space-2, 0.5rem);
+    --card-parent-radius: var(--_lane-radius);
+    --card-nested-radius: max(
+      calc(var(--_lane-radius) - var(--_card-inset)),
+      min(var(--_lane-radius), calc((var(--_card-inset) - var(--_lane-radius)) * 999))
+    );
+    box-sizing: border-box;
+    display: flex;
+    flex: 1 0 min(var(--data-table-lane-min-width), 82%);
+    flex-direction: column;
+    gap: var(--vds-space-2, 0.5rem);
+    min-inline-size: 0;
+    padding: var(--_card-inset);
+    background-color: var(--data-table-lane-bg);
+    border-radius: var(--_lane-radius);
+    font-size: var(--data-table-card-font-size);
+  }
+  .vds-data-table-lane-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--vds-space-2, 0.5rem);
+    min-block-size: var(--vds-size-xs, 1.75rem);
+  }
+  .vds-data-table-lane-count {
     color: var(--vds-color-text-muted, #6b7280);
     font-size: var(--vds-text-xs, 0.75rem);
+    font-variant-numeric: tabular-nums;
+    padding-inline: var(--vds-space-1, 0.25rem);
   }
-  .vds-data-table-list-field {
-    white-space: nowrap;
+  .vds-data-table-lane-cards {
+    display: flex;
+    flex: 1 1 auto;
+    flex-direction: column;
+    gap: var(--vds-space-2, 0.5rem);
+    min-inline-size: 0;
+  }
+  .vds-data-table-lane-empty {
+    display: grid;
+    place-items: center;
+    flex: 1 1 auto;
+    min-block-size: 5rem;
+    padding: var(--vds-space-3, 0.75rem);
+    color: var(--vds-color-text-muted, #6b7280);
+    font-size: var(--vds-text-xs, 0.75rem);
+    text-align: center;
+  }
+
+  /* ───── Moving rows, cards and columns ─────────────────────── */
+  .vds-data-table-header-cell-draggable,
+  .vds-data-table-item-draggable {
+    cursor: grab;
+  }
+  .vds-data-table-drag-handle {
+    display: inline-flex;
+    flex: 0 0 auto;
+    cursor: grab;
+    touch-action: none;
+  }
+  .vds-data-table[data-dragging-part] {
+    user-select: none;
+  }
+  .vds-data-table[data-dragging-part],
+  .vds-data-table[data-dragging-part] * {
+    cursor: grabbing;
+  }
+  .vds-data-table-item-draggable {
+    -webkit-touch-callout: none;
+  }
+  .vds-data-table [data-lifted] {
+    opacity: 0.4;
+  }
+  /* The drop line sits in the gap between two cards, and on the edge between
+     two rows or two columns. */
+  .vds-data-table [data-drop-edge]::after {
+    content: "";
+    position: absolute;
+    z-index: 9;
+    background-color: var(--vds-color-primary-solid, #6366f1);
+    border-radius: var(--vds-radius-full, 9999px);
+    pointer-events: none;
+  }
+  .vds-data-table-row[data-drop-edge] {
+    position: relative;
+  }
+  .vds-data-table :is(.vds-data-table-row, .vds-data-table-list-item)[data-drop-edge]::after {
+    inset-inline: 0;
+    block-size: 2px;
+  }
+  .vds-data-table :is(.vds-data-table-row, .vds-data-table-list-item)[data-drop-edge="before"]::after {
+    inset-block-start: 0;
+  }
+  .vds-data-table :is(.vds-data-table-row, .vds-data-table-list-item)[data-drop-edge="after"]::after {
+    inset-block-end: 0;
+  }
+  .vds-data-table .vds-data-table-cell[data-drop-edge]:not([data-pinned]) {
+    position: relative;
+  }
+  .vds-data-table [data-column-id][data-drop-edge]::after {
+    inset-block: 0;
+    inline-size: 2px;
+    border-radius: 0;
+  }
+  .vds-data-table [data-column-id][data-drop-edge="before"]::after {
+    inset-inline-start: 0;
+  }
+  .vds-data-table [data-column-id][data-drop-edge="after"]::after {
+    inset-inline-end: 0;
+  }
+  .vds-data-table-card[data-drop-edge] {
+    overflow: visible;
+  }
+  .vds-data-table-card[data-drop-edge] {
+    --_drop-offset: calc((var(--data-table-view-gap) + 3px) / -2 - var(--card-border-width));
+  }
+  .vds-data-table-lane-cards > .vds-data-table-card[data-drop-edge] {
+    --_drop-offset: calc((var(--vds-space-2, 0.5rem) + 3px) / -2 - var(--card-border-width));
+  }
+  .vds-data-table-card[data-drop-edge]::after {
+    inset-inline: 0;
+    block-size: 3px;
+  }
+  .vds-data-table-card[data-drop-edge="before"]::after {
+    inset-block-start: var(--_drop-offset);
+  }
+  .vds-data-table-card[data-drop-edge="after"]::after {
+    inset-block-end: var(--_drop-offset);
+  }
+  .vds-data-table-card[data-drop-line="beside"]::after {
+    inset: 0 auto;
+    block-size: auto;
+    inline-size: 3px;
+  }
+  .vds-data-table-card[data-drop-line="beside"][data-drop-edge="before"]::after {
+    inset-inline-start: var(--_drop-offset);
+  }
+  .vds-data-table-card[data-drop-line="beside"][data-drop-edge="after"]::after {
+    inset-inline-end: var(--_drop-offset);
+  }
+  .vds-data-table-lane[data-drop-edge="inside"] {
+    box-shadow: inset 0 0 0 2px var(--vds-color-primary-solid, #6366f1);
+  }
+  .vds-data-table-lane[data-drop-edge="inside"]::after {
+    display: none;
+  }
+
+  .vds-data-table [data-landed] {
+    animation: vds-data-table-land 700ms var(--vds-ease-out, ease-out);
+  }
+  @keyframes vds-data-table-land {
+    from {
+      background-color: var(--vds-color-primary-bg, #eef2ff);
+    }
+  }
+
+  .vds-data-table-drag-overlay {
+    pointer-events: none;
+  }
+  .vds-data-table-drag-ghost {
+    --card-padding-inline: var(--vds-space-3, 0.75rem);
+    --card-padding-block: var(--vds-space-2, 0.5rem);
+    --card-shadow: var(--vds-elevation-floating, var(--vds-shadow-lg, 0 10px 24px rgba(0, 0, 0, 0.18)));
+    --card-background: var(--vds-color-surface, #ffffff);
+    --card-border-color: var(--vds-color-primary-solid, #6366f1);
+    flex-direction: row;
+    align-items: center;
+    gap: var(--vds-space-2, 0.5rem);
+    inline-size: max-content;
+    max-inline-size: 18rem;
+    font-family: var(--vds-font-sans, ui-sans-serif, system-ui, sans-serif);
+    font-size: var(--vds-text-sm, 0.875rem);
+    font-weight: var(--vds-font-weight-medium, 500);
+    cursor: grabbing;
+  }
+  .vds-data-table-drag-ghost-title {
+    min-inline-size: 0;
     overflow: hidden;
     text-overflow: ellipsis;
+    white-space: nowrap;
   }
-  @media (max-width: 640px) {
-    .vds-data-table-list-item {
-      min-inline-size: max-content;
+
+  /* ───── Column menu ────────────────────────────────────────── */
+  .vds-data-table-column-menu-trigger {
+    flex: 0 0 auto;
+  }
+  .vds-data-table-header-cell:has(> .vds-data-table-column-menu-trigger) {
+    white-space: nowrap;
+  }
+  .vds-data-table-header-cell-content:has(+ .vds-data-table-column-menu-trigger) {
+    inline-size: calc(100% - 1.5rem);
+    vertical-align: middle;
+  }
+  /* Quiet until the header is used; always there where nothing can hover. */
+  @media (hover: hover) {
+    .vds-data-table-column-menu-trigger {
+      opacity: 0;
+      transition: opacity var(--data-table-transition-duration)
+        var(--data-table-transition-easing);
     }
+    .vds-data-table-header-cell:hover > .vds-data-table-column-menu-trigger,
+    .vds-data-table-column-menu-trigger:is(:focus-visible, [data-state="open"]) {
+      opacity: 1;
+    }
+  }
+
+  /* An arrow that points along the text turns around with it. */
+  .vds-data-table-mirror:dir(rtl) {
+    scale: -1 1;
+  }
+
+  .vds-data-table-filter-options {
+    display: flex;
+    flex-direction: column;
+    max-block-size: 16rem;
+    overflow-y: auto;
+  }
+  .vds-data-table-global-filter.vds-input-field {
+    flex: 0 1 16rem;
+    min-inline-size: 9rem;
   }
 
   /* ───── BulkActions bar ────────────────────────────────────── */
@@ -1237,17 +1454,6 @@
     font-weight: var(--vds-font-weight-semibold, 600);
     font-size: var(--vds-text-sm, 0.875rem);
   }
-  .vds-data-table-bulk-clear {
-    all: unset;
-    padding: var(--vds-space-1, 0.25rem) var(--vds-space-2, 0.5rem);
-    color: var(--vds-color-text-muted, #6b7280);
-    font-size: var(--vds-text-sm, 0.875rem);
-    cursor: pointer;
-    border-radius: var(--vds-radius-action, var(--vds-radius-element, 0.375rem));
-  }
-  .vds-data-table-bulk-clear:hover {
-    background-color: var(--data-table-pagination-button-bg-hover);
-  }
 
   .vds-data-table-select-all-banner {
     display: flex;
@@ -1260,29 +1466,8 @@
     font-size: var(--vds-text-sm, 0.875rem);
     flex: 1 1 100%;
   }
-  .vds-data-table-select-all-link {
-    all: unset;
-    color: var(--vds-color-primary-text, #4f46e5);
-    cursor: pointer;
-    font-weight: var(--vds-font-weight-medium, 500);
-  }
-  .vds-data-table-select-all-link:hover {
-    text-decoration: underline;
-  }
 
   /* ───── Toolbar buttons ────────────────────────────────────── */
-  /* Variant: outline — thin border, transparent fill. */
-  /* Variant: solid — filled with current intent color. */
-
-  /* Intent: primary on ghost/outline — colored text, no bg. */
-
-  /* Size sm: same shared ramp as Button/Input/Select. */
-
-
-  /* Icon-only: square — collapse label padding, aspect-square look. */
-
-
-
   .vds-data-table-toolbar-button-label {
     white-space: nowrap;
   }
@@ -1326,48 +1511,6 @@
     overflow: hidden;
     text-overflow: ellipsis;
     white-space: nowrap;
-  }
-
-  .vds-data-table-status-cell {
-    display: inline-flex;
-    align-items: center;
-    gap: var(--vds-space-1-5, 0.375rem);
-    font-size: var(--vds-text-xs, 0.75rem);
-    font-weight: var(--vds-font-weight-medium, 500);
-    color: var(--vds-color-text, #111827);
-    white-space: nowrap;
-  }
-  .vds-data-table-status-cell[data-variant="pill"] {
-    padding-block: var(--vds-space-0-5, 0.125rem);
-    padding-inline: var(--vds-space-2, 0.5rem) var(--vds-space-2-5, 0.625rem);
-    border-radius: var(--vds-radius-full, 9999px);
-    background-color: color-mix(
-      in oklch,
-      currentColor,
-      transparent 88%
-    );
-  }
-  .vds-data-table-status-cell-dot {
-    inline-size: 6px;
-    block-size: 6px;
-    border-radius: 999px;
-    background-color: currentColor;
-    flex-shrink: 0;
-  }
-  .vds-data-table-status-cell[data-tone="success"] {
-    color: var(--vds-color-success-solid, #16a34a);
-  }
-  .vds-data-table-status-cell[data-tone="warning"] {
-    color: var(--vds-color-warning-solid, #d97706);
-  }
-  .vds-data-table-status-cell[data-tone="danger"] {
-    color: var(--vds-color-danger-solid, #dc2626);
-  }
-  .vds-data-table-status-cell[data-tone="info"] {
-    color: var(--vds-color-info-solid, #2563eb);
-  }
-  .vds-data-table-status-cell[data-tone="neutral"] {
-    color: var(--vds-color-text-muted, #6b7280);
   }
 
   .vds-data-table-text-cell[data-truncate] {
@@ -1423,24 +1566,23 @@
     text-overflow: ellipsis;
     white-space: nowrap;
   }
-  .vds-data-table-copyable-cell-button {
-    all: unset;
-    display: inline-flex;
-    padding: 2px;
-    opacity: 0;
-    color: var(--vds-color-text-muted, #6b7280);
-    border-radius: var(--vds-radius-action, var(--vds-radius-element, 0.375rem));
-    cursor: pointer;
-    transition: opacity var(--data-table-transition-duration)
-      var(--data-table-transition-easing);
+
+  @media (hover: hover) {
+    .vds-data-table-copyable-cell-button {
+      opacity: 0;
+      transition: opacity var(--data-table-transition-duration)
+        var(--data-table-transition-easing);
+    }
+    .vds-data-table-copyable-cell:hover .vds-data-table-copyable-cell-button,
+    .vds-data-table-copyable-cell-button:is(:focus-visible, [data-status="copied"]) {
+      opacity: 1;
+    }
   }
-  .vds-data-table-copyable-cell:hover .vds-data-table-copyable-cell-button,
-  .vds-data-table-copyable-cell-button:focus-visible {
-    opacity: 1;
-  }
-  .vds-data-table-copyable-cell[data-copied] .vds-data-table-copyable-cell-button {
-    opacity: 1;
-    color: var(--vds-color-success-solid, #16a34a);
+  .vds-data-table-status-cell[data-status="text"] {
+    --badge-rim: 0 0 0 0 transparent;
+    padding-inline: 0;
+    background: none;
+    border-color: transparent;
   }
 
   .vds-data-table-row-actions {
@@ -1453,35 +1595,6 @@
     white-space: nowrap;
   }
 
-  .vds-data-table-actions-cell-trigger {
-    all: unset;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    inline-size: 1.75rem;
-    block-size: 1.75rem;
-    color: var(--vds-color-text-muted, #6b7280);
-    border-radius: var(--vds-radius-action, var(--vds-radius-element, 0.375rem));
-    cursor: pointer;
-    transition: box-shadow var(--vds-duration-fast, 100ms) var(--vds-ease-out, ease-out);
-    @media (prefers-reduced-motion: reduce) {
-      transition-duration: 0s;
-    }
-  }
-  .vds-data-table-actions-cell-trigger:hover {
-    background-color: var(--data-table-pagination-button-bg-hover);
-    color: var(--vds-color-text, #111827);
-  }
-  .vds-data-table-actions-cell-trigger:focus-visible {
-    outline: var(--vds-focus-ring-width) solid var(--vds-color-ring);
-    outline-offset: -2px;
-
-    @media (forced-colors: active) {
-      outline: 2px solid Highlight;
-      outline-offset: 2px;
-      box-shadow: none;
-    }
-  }
   .vds-data-table-actions-cell-item-icon {
     display: inline-flex;
     margin-inline-end: var(--vds-space-2, 0.5rem);
@@ -1492,30 +1605,6 @@
     display: flex;
     align-items: center;
     gap: var(--vds-space-2, 0.5rem);
-  }
-  .vds-data-table-filter-drawer-back {
-    all: unset;
-    display: inline-flex;
-    padding: var(--vds-space-1, 0.25rem);
-    cursor: pointer;
-    color: var(--vds-color-text-muted, #6b7280);
-    border-radius: var(--vds-radius-action, var(--vds-radius-element, 0.375rem));
-  }
-  .vds-data-table-filter-drawer-back:hover {
-    background-color: var(--data-table-pagination-button-bg-hover);
-  }
-  .vds-data-table-filter-drawer-count {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    min-inline-size: 1.25rem;
-    block-size: 1.25rem;
-    padding-inline: 4px;
-    background-color: var(--vds-color-primary-solid, #6366f1);
-    color: var(--vds-color-on-primary, #fff);
-    border-radius: 999px;
-    font-size: var(--vds-text-xs, 0.75rem);
-    font-weight: var(--vds-font-weight-semibold, 600);
   }
   .vds-data-table-filter-drawer-body {
     display: flex;
@@ -1538,26 +1627,10 @@
     font-size: var(--vds-text-sm, 0.875rem);
     color: var(--vds-color-text-muted, #6b7280);
   }
-  .vds-data-table-filter-drawer-clear {
-    all: unset;
-    cursor: pointer;
-    color: var(--vds-color-danger-solid, #dc2626);
-    font-size: var(--vds-text-xs, 0.75rem);
-  }
   .vds-data-table-filter-drawer-group {
     display: flex;
     flex-wrap: wrap;
     gap: var(--vds-space-1-5, 0.375rem);
-  }
-  .vds-data-table-filter-drawer-operator {
-    all: unset;
-    padding: 2px var(--vds-space-2, 0.5rem);
-    background-color: color-mix(in oklch, var(--vds-color-surface, #ffffff) var(--vds-control-fill, 100%), transparent);
-    border: 1px dashed var(--vds-color-border, #d1d5db);
-    border-radius: var(--vds-radius-action, var(--vds-radius-element, 0.375rem));
-    cursor: pointer;
-    font-size: var(--vds-text-xs, 0.75rem);
-    font-weight: var(--vds-font-weight-semibold, 600);
   }
   .vds-data-table-filter-drawer-chip {
     --chip-height: 1.5rem;
@@ -1575,34 +1648,6 @@
     color: var(--vds-color-text-muted, #6b7280);
     text-transform: uppercase;
     letter-spacing: var(--vds-tracking-wide, 0.025em);
-  }
-  .vds-data-table-filter-drawer-fields {
-    display: flex;
-    flex-direction: column;
-    gap: 2px;
-  }
-  .vds-data-table-filter-drawer-field {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    padding: var(--vds-space-2, 0.5rem) var(--vds-space-3, 0.75rem);
-    background-color: color-mix(in oklch, var(--vds-color-surface, #ffffff) var(--vds-control-fill, 100%), transparent);
-    border: 1px solid var(--vds-color-border-muted, #e5e7eb);
-    border-radius: var(--vds-radius-nav-item, var(--vds-radius-element, 0.375rem));
-    cursor: pointer;
-    transition: background-color var(--data-table-transition-duration)
-      var(--data-table-transition-easing);
-  }
-  .vds-data-table-filter-drawer-field:hover {
-    background-color: var(--vds-color-surface-hover, #f3f4f6);
-  }
-  .vds-data-table-filter-drawer-field[data-active] {
-    border-color: var(--vds-color-primary-solid, #6366f1);
-  }
-  .vds-data-table-filter-drawer-field-left {
-    display: inline-flex;
-    align-items: center;
-    gap: var(--vds-space-2, 0.5rem);
   }
   .vds-data-table-filter-drawer-footer {
     display: flex;
@@ -1623,16 +1668,6 @@
     font-size: var(--vds-text-xs, 0.75rem);
     color: var(--vds-color-text-muted, #6b7280);
     font-weight: var(--vds-font-weight-medium, 500);
-  }
-  .vds-data-table-filter-config-select {
-    block-size: var(--vds-size-md, 2.25rem);
-    padding-inline: var(--vds-space-2, 0.5rem);
-    background-color: color-mix(in oklch, var(--data-table-filter-bg) var(--vds-control-fill, 100%), transparent);
-    border: 1px solid var(--data-table-filter-border);
-    border-radius: var(--data-table-filter-radius);
-    color: var(--data-table-cell-color);
-    font: inherit;
-    font-size: var(--vds-text-sm, 0.875rem);
   }
   .vds-data-table-filter-config-actions {
     display: flex;
@@ -1662,18 +1697,6 @@
     flex-direction: column;
     gap: 2px;
   }
-  .vds-data-table-customize-drawer-reset {
-    all: unset;
-    align-self: flex-start;
-    cursor: pointer;
-    color: var(--vds-color-text-muted, #6b7280);
-    font-size: var(--vds-text-xs, 0.75rem);
-    padding: var(--vds-space-1, 0.25rem) var(--vds-space-2, 0.5rem);
-    border-radius: var(--vds-radius-action, var(--vds-radius-element, 0.375rem));
-  }
-  .vds-data-table-customize-drawer-reset:hover {
-    background-color: var(--vds-color-surface-hover, #f3f4f6);
-  }
   .vds-data-table-customize-item {
     display: flex;
     align-items: center;
@@ -1685,16 +1708,6 @@
   }
   .vds-data-table-customize-item[data-dragging] {
     box-shadow: var(--vds-shadow-md, 0 4px 8px rgba(0, 0, 0, 0.08));
-  }
-  .vds-data-table-customize-item-drag {
-    all: unset;
-    display: inline-flex;
-    cursor: grab;
-    color: var(--vds-color-text-subtle, #9ca3af);
-    padding: 2px;
-  }
-  .vds-data-table-customize-item-drag:active {
-    cursor: grabbing;
   }
   .vds-data-table-customize-item-icon {
     display: inline-flex;
@@ -1817,7 +1830,12 @@
 
   /* ───── Reduced motion ─────────────────────────────────────── */
   @media (prefers-reduced-motion: reduce) {
+    .vds-data-table [data-landed] {
+      animation: none;
+    }
     .vds-data-table [data-sticky="smart"],
+    .vds-data-table-list-item,
+    .vds-data-table-column-menu-trigger,
     .vds-data-table-row,
     .vds-data-table-sort-icon,
     .vds-pagination-button,
