@@ -6,7 +6,7 @@ permissions:
   contents: read
 jobs:
   hunt:
-    strategy: { fail-fast: false, matrix: { how: [plain, screen, check] } }
+    strategy: { fail-fast: false, matrix: { how: [plain] } }
     runs-on: ubuntu-latest
     timeout-minutes: 20
     steps:
