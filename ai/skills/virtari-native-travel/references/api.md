@@ -93,7 +93,7 @@ Source: `native/packages/native-travel/src/useAxisGate.ts`
 export interface AxisGateOptions {
   /** Drags up and down. Default false: sideways. */
   vertical?: boolean;
-  /** Points a finger may wander before it is asked which way it went. Default 4. */
+  /** Points a finger may wander before it is asked which way it went. Default 8: a tap often wavers 4 to 6. */
   slop?: number;
 }
 ```
@@ -101,7 +101,7 @@ export interface AxisGateOptions {
 Source: `native/packages/native-travel/src/useAxisGate.ts`
 
 ```tsx
-export function useAxisGate({ vertical = false, slop = 4 }: AxisGateOptions = {});
+export function useAxisGate({ vertical = false, slop = 8 }: AxisGateOptions = {});
 ```
 
 Source: `native/packages/native-travel/src/useTravel.ts`
