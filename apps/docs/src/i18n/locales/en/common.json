@@ -38,6 +38,8 @@
     "themeDark": "Dark",
     "themeLight": "Light",
     "radius": "Radius",
+    "radiusAuto": "Auto",
+    "radiusHint": "Auto keeps the shape each surface style has of its own",
     "radiusSharp": "Sharp",
     "radiusSoft": "Soft",
     "radiusRound": "Round",
@@ -48,6 +50,8 @@
     "language": "Language",
     "langEnglish": "English",
     "langPersian": "\u0641\u0627\u0631\u0633\u06cc",
+    "animations": "Animations",
+    "animationsHint": "Turns off every transition and moving background",
     "microInteractions": "Micro-interactions",
     "microInteractionsHint": "Focus press, checkbox pop, radio spring"
   },
