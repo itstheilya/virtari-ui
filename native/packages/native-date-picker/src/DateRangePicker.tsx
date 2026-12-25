@@ -180,6 +180,7 @@ export function DateRangePicker({
           <>
             {shownPresets}
             <RangeCalendar
+              defaultFocusedValue={placeholderValue}
               value={days}
               onChange={(next) => { if (shouldCloseOnSelect && !timed) commit(next); else setDays(next); }}
               minValue={minValue}

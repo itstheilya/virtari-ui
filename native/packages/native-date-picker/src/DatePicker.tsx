@@ -163,6 +163,7 @@ export function DatePicker({
           <>
             {shownPresets}
             <Calendar
+              defaultFocusedValue={placeholderValue}
               value={day}
               onChange={(next) => { if (shouldCloseOnSelect && !timed) commit(next); else setDay(next); }}
               minValue={minValue}

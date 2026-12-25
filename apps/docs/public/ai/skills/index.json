@@ -3,7 +3,7 @@
     "name": "virtari-charts",
     "area": "all",
     "kind": "workflow",
-    "description": "Use when adding a chart, graph, sparkline, stat with a trend or any data visualization to a Virtari interface in React, React Native or the design file; covers the chart packages, the chart color roles and the rules that keep charts readable without relying on color."
+    "description": "Use when adding a chart, graph, sparkline, stat with a trend or any data visualization to a Virtari interface in React, React Native or the design file; covers which chart answers which question, the chart packages, the chart color roles and what the chart components already bring."
   },
   {
     "name": "virtari-charts-core",
