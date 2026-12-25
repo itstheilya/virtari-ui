@@ -1,0 +1,74 @@
+/*
+ * The brand colors of Virtari 0.1: blue primary, orange accent with white text
+ * on it, and the nearly neutral gray. Import this after the Virtari stylesheet
+ * and set data-brand="previous" on <html>. Page and container backgrounds stay
+ * plain gray; 0.1 mixed a little primary into them.
+ */
+[data-brand="previous"],
+[data-brand="previous"] [data-theme="light"] {
+  --vds-neutral-hue: 270;
+  --vds-neutral-chroma: 0.7;
+  --vds-color-primary-1: oklch(0.985 0.005 265);
+  --vds-color-primary-2: oklch(0.970 0.010 265);
+  --vds-color-primary-3: oklch(0.940 0.020 265);
+  --vds-color-primary-4: oklch(0.905 0.040 265);
+  --vds-color-primary-5: oklch(0.870 0.070 265);
+  --vds-color-primary-6: oklch(0.825 0.110 265);
+  --vds-color-primary-7: oklch(0.770 0.150 265);
+  --vds-color-primary-8: oklch(0.700 0.190 265);
+  --vds-color-primary-9: oklch(0.550 0.200 265);
+  --vds-color-primary-10: oklch(0.500 0.195 265);
+  --vds-color-primary-11: oklch(0.450 0.175 265);
+  --vds-color-primary-12: oklch(0.260 0.140 265);
+  --vds-color-accent-1: oklch(0.985 0.005 45);
+  --vds-color-accent-2: oklch(0.970 0.015 45);
+  --vds-color-accent-3: oklch(0.945 0.030 45);
+  --vds-color-accent-4: oklch(0.915 0.055 45);
+  --vds-color-accent-5: oklch(0.880 0.085 45);
+  --vds-color-accent-6: oklch(0.830 0.115 45);
+  --vds-color-accent-7: oklch(0.775 0.140 45);
+  --vds-color-accent-8: oklch(0.720 0.160 45);
+  --vds-color-accent-9: oklch(0.580 0.180 45);
+  --vds-color-accent-10: oklch(0.530 0.178 45);
+  --vds-color-accent-11: oklch(0.475 0.140 45);
+  --vds-color-accent-12: oklch(0.275 0.090 45);
+}
+
+[data-brand="previous"]:is([data-theme="dark"], [data-theme="dark-oled"]),
+[data-brand="previous"] :is([data-theme="dark"], [data-theme="dark-oled"]) {
+  --vds-color-primary-1: oklch(0.190 0.020 265);
+  --vds-color-primary-2: oklch(0.215 0.035 265);
+  --vds-color-primary-3: oklch(0.245 0.060 265);
+  --vds-color-primary-4: oklch(0.275 0.085 265);
+  --vds-color-primary-5: oklch(0.310 0.110 265);
+  --vds-color-primary-6: oklch(0.355 0.135 265);
+  --vds-color-primary-7: oklch(0.420 0.160 265);
+  --vds-color-primary-8: oklch(0.500 0.180 265);
+  --vds-color-primary-9: oklch(0.575 0.200 265);
+  --vds-color-primary-10: oklch(0.665 0.195 265);
+  --vds-color-primary-11: oklch(0.760 0.180 265);
+  --vds-color-primary-12: oklch(0.910 0.080 265);
+  --vds-color-accent-1: oklch(0.185 0.020 45);
+  --vds-color-accent-2: oklch(0.215 0.035 45);
+  --vds-color-accent-3: oklch(0.245 0.060 45);
+  --vds-color-accent-4: oklch(0.275 0.085 45);
+  --vds-color-accent-5: oklch(0.315 0.110 45);
+  --vds-color-accent-6: oklch(0.360 0.130 45);
+  --vds-color-accent-7: oklch(0.420 0.150 45);
+  --vds-color-accent-8: oklch(0.500 0.165 45);
+  --vds-color-accent-9: oklch(0.580 0.180 45);
+  --vds-color-accent-10: oklch(0.715 0.175 45);
+  --vds-color-accent-11: oklch(0.795 0.155 45);
+  --vds-color-accent-12: oklch(0.920 0.080 45);
+}
+
+[data-brand="previous"][data-theme="dark-oled"],
+[data-brand="previous"] [data-theme="dark-oled"] {
+  --vds-color-primary-1: oklch(0.080 0.015 265);
+  --vds-color-accent-1: oklch(0.080 0.015 45);
+}
+
+[data-brand="previous"],
+[data-brand="previous"] [data-theme] {
+  --vds-color-on-accent: var(--vds-color-white);
+}
