@@ -30,7 +30,12 @@ interface EditorTableHoverActionsProps {
 interface HoveredTableCell {
   key: string;
   element: HTMLElement;
+  /** Where the cell is on the anchor. */
+  box: { left: number; top: number; width: number; height: number };
 }
+
+const sameBox = (a: HoveredTableCell["box"], b: HoveredTableCell["box"]) =>
+  a.left === b.left && a.top === b.top && a.width === b.width && a.height === b.height;
 
 const HOVER_ACTIONS_CLASSNAME = "vds-editor-table-hover-actions";
 
@@ -53,6 +58,17 @@ export function EditorTableHoverActions({
   }
 
   function updateHoveredCell(cellElement: HTMLElement) {
+    if (!anchorElement) return;
+
+    const anchorRect = anchorElement.getBoundingClientRect();
+    const cellRect = cellElement.getBoundingClientRect();
+    const box = {
+      left: cellRect.left - anchorRect.left,
+      top: cellRect.top - anchorRect.top,
+      width: cellRect.width,
+      height: cellRect.height,
+    };
+
     editor.getEditorState().read(() => {
       const lexicalNode = $getNearestNodeFromDOMNode(cellElement);
       const tableCellNode = $isTableCellNode(lexicalNode)
@@ -80,7 +96,8 @@ export function EditorTableHoverActions({
         if (
           currentCell &&
           currentCell.key === tableCellNode.getKey() &&
-          currentCell.element === cellElement
+          currentCell.element === cellElement &&
+          sameBox(currentCell.box, box)
         ) {
           return currentCell;
         }
@@ -88,9 +105,11 @@ export function EditorTableHoverActions({
         return {
           key: tableCellNode.getKey(),
           element: cellElement,
+          box,
         };
       });
-    });
+      // Finding a node by its element needs the editor, not only its state.
+    }, { editor });
   }
 
   useEffect(() => {
@@ -153,8 +172,6 @@ export function EditorTableHoverActions({
       return;
     }
 
-    const scrollerElement = anchorElement.parentElement;
-
     function syncHoveredRect() {
       if (!hoveredCellElementRef.current?.isConnected) {
         clearHoveredCell();
@@ -165,22 +182,32 @@ export function EditorTableHoverActions({
     }
 
     window.addEventListener("resize", syncHoveredRect);
-    scrollerElement?.addEventListener("scroll", syncHoveredRect, {
+    // A wide table scrolls inside the anchor, and scroll events do not bubble.
+    anchorElement.addEventListener("scroll", syncHoveredRect, {
+      capture: true,
       passive: true,
     });
+    const stopListening = editor.registerUpdateListener(syncHoveredRect);
 
     return () => {
       window.removeEventListener("resize", syncHoveredRect);
-      scrollerElement?.removeEventListener("scroll", syncHoveredRect);
+      anchorElement.removeEventListener("scroll", syncHoveredRect, {
+        capture: true,
+      });
+      stopListening();
     };
-  }, [anchorElement, hoveredCell]);
+  }, [anchorElement, editor, hoveredCell]);
 
   if (!anchorElement || !hoveredCell || readOnly) {
     return null;
   }
 
+  // Over the cell, not in it: Lexical removes what it did not put in the document itself.
   return createPortal(
-    <div className={cn(HOVER_ACTIONS_CLASSNAME, className)}>
+    <div
+      className={cn(HOVER_ACTIONS_CLASSNAME, className)}
+      style={hoveredCell.box}
+    >
       <Button
         type="button"
         variant="soft"
@@ -211,6 +238,6 @@ export function EditorTableHoverActions({
         <Icon icon={IconPlus} />
       </Button>
     </div>,
-    hoveredCell.element,
+    anchorElement,
   );
 }
