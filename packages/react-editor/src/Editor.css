@@ -1833,7 +1833,6 @@
 
   .vds-editor-table-hover-actions {
     position: absolute;
-    inset: 0;
     z-index: 12;
     pointer-events: none;
     overflow: visible;

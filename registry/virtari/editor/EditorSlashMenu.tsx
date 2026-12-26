@@ -9,7 +9,7 @@ import {
 import {
   createPortal,
 } from "react-dom";
-import { useMemo, useState } from "react";
+import { useCallback, useMemo, useState } from "react";
 import {
   Icon,
   IconAlertOctagon,
@@ -70,9 +70,19 @@ export function EditorSlashMenu({
   const [editor] = useLexicalComposerContext();
   const { features, readOnly } = useEditorConfig();
   const [queryString, setQueryString] = useState<string | null>(null);
-  const checkForSlashTriggerMatch = useBasicTypeaheadTriggerMatch("/", {
+  const matchSlash = useBasicTypeaheadTriggerMatch("/", {
+    allowWhitespace: true,
     minLength: 0,
   });
+  // A name can have spaces ("/heading 1"). A slash with a space after it is only a slash.
+  const checkForSlashTriggerMatch = useCallback<typeof matchSlash>(
+    (text, currentEditor) => {
+      const match = matchSlash(text, currentEditor);
+
+      return match && /^\s/.test(match.matchingString) ? null : match;
+    },
+    [matchSlash],
+  );
 
   const defaultItems = useMemo<EditorSlashMenuItem[]>(
     () => {
@@ -306,22 +316,20 @@ export function EditorSlashMenu({
   );
 
   const sourceItems = items ?? defaultItems;
-  const normalizedQuery = (queryString ?? "").trim().toLowerCase();
+  const normalizedQuery = (queryString ?? "").replace(/\s+/g, " ").toLowerCase();
 
   const options = useMemo(
     () =>
       sourceItems
         .filter((item) => {
           if (!normalizedQuery) return true;
-          const haystack = [
-            item.key,
-            item.title,
-            item.description ?? "",
-            ...(item.keywords ?? []),
-          ]
-            .join(" ")
-            .toLowerCase();
-          return haystack.includes(normalizedQuery);
+          const names = [item.key, item.title, ...(item.keywords ?? [])];
+          // After a space only names count, so a sentence that goes on closes the menu.
+          const words = normalizedQuery.includes(" ")
+            ? names
+            : [...names, item.description ?? ""];
+
+          return words.some((each) => each.toLowerCase().includes(normalizedQuery));
         })
         .map((item) => new SlashCommandOption(item)),
     [normalizedQuery, sourceItems],

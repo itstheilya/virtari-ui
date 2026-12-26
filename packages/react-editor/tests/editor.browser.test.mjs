@@ -650,6 +650,52 @@ describe("react-editor in Chromium", { skip: chromium ? false : "Playwright is n
       assert.deepEqual(shape(await children()), [{ toggle: "Title", open: true, inside: [{ paragraph: "inside" }] }]);
     });
 
+    test("the slash menu stays open at a space in a name, and a sentence closes it", async () => {
+      await mount({ initialValue: state(paragraph("")) });
+      await caret(".vds-editor-paragraph");
+      await type("/heading 2");
+      await page.locator('[role="option"]', { hasText: "Heading 2" }).waitFor();
+      assert.equal(await page.locator('[role="option"]').count(), 1);
+      await press("Enter");
+      await type("Title");
+      assert.equal(await page.locator("h2").innerText(), "Title");
+
+      await mount({ initialValue: state(paragraph("")) });
+      await caret(".vds-editor-paragraph");
+      for (const words of ["yes / ", "no /table and "]) {
+        await type(words);
+        await page.waitForTimeout(100);
+        assert.equal(await page.locator('[role="option"]').count(), 0, words);
+      }
+      await press("Enter");
+      await type("next");
+      assert.deepEqual(shape(await children()), [{ paragraph: "yes / no /table and " }, { paragraph: "next" }]);
+    });
+
+    test("a table cell under the pointer offers a row and a column", async () => {
+      await mount({ initialValue: state(paragraph("")) });
+      await caret(".vds-editor-paragraph");
+      await type("/table");
+      await page.locator('[role="option"]', { hasText: "Table" }).first().waitFor();
+      await press("Enter");
+      const size = async () => [await page.locator("tr").count(), await page.locator("tr").first().locator("th, td").count()];
+
+      assert.deepEqual(await size(), [3, 3]);
+      for (const name of ["Insert row", "Insert column"]) {
+        await page.locator(".vds-editor-table-cell").nth(4).hover();
+        await page.waitForTimeout(100);
+        await page.locator(".vds-editor-table-cell").nth(5).hover();
+        const [cell, actions] = await Promise.all([page.locator(".vds-editor-table-cell").nth(5), page.locator(".vds-editor-table-hover-actions")].map((each) => each.boundingBox()));
+
+        for (const side of ["x", "y", "width", "height"]) assert.ok(Math.abs(cell[side] - actions[side]) < 1, `${name}: ${side}`);
+        await page.getByRole("button", { name, exact: true }).click({ timeout: 3000 });
+      }
+      assert.deepEqual(await size(), [4, 4]);
+      await page.mouse.move(0, 0);
+      assert.equal(await page.locator(".vds-editor-table-hover-actions").count(), 0);
+      assert.deepEqual([...(await page.evaluate(() => window.harness.errors())), ...pageErrors], []);
+    });
+
     test("the insert menu offers both", async () => {
       await mount({ initialValue: state(paragraph("first")) });
       await caret(".vds-editor-paragraph");
