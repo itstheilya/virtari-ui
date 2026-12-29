@@ -15,6 +15,7 @@ import { createCalendar, resolveLocale, type CalendarSystem, type DateValue } fr
 import type { DatePickerSize, DatePickerAppearance } from "./context";
 import { Calendar, type CalendarView, type CalendarHandle } from "./Calendar";
 import { FieldSegment, StaticFieldSegments } from "./DateField";
+import { useTypedClock } from "./typed-clock";
 import { TimeField, TimePickerEditor, nowAsTime } from "./TimeField";
 import { toButtonProps } from "./aria-button";
 import {
@@ -177,6 +178,7 @@ const DatePickerContent = forwardRef<HTMLDivElement, DatePickerProps>(function D
   const fieldRef = useRef<HTMLDivElement>(null);
   const nativeInputRef = useRef<HTMLInputElement>(null);
   const { fieldProps: innerFieldProps, inputProps } = useDateField({ ...fieldProps, inputRef: nativeInputRef, form: props.form }, fieldState, fieldRef);
+  useTypedClock(fieldState, fieldRef, groupRef);
 
   const draftPickerState = useDatePickerState({
     ...props,
