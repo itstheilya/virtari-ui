@@ -160,9 +160,6 @@
 
   .vds-dropdown-menu-item > .vds-bidi {
     min-inline-size: 0;
-    overflow: hidden;
-    text-overflow: ellipsis;
-    white-space: nowrap;
   }
 
   .vds-dropdown-menu-sub-chevron {

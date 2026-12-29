@@ -72,7 +72,7 @@ function CutCases({ dir }: { dir: "ltr" | "rtl" }) {
       <DropdownMenu dir={dir} open modal={false}>
         <DropdownMenuTrigger asChild><Button aria-label="Truncated menu">Menu</Button></DropdownMenuTrigger>
         <DropdownMenuContent style={narrow}>
-          <DropdownMenuItem id={id("menu-cut")}><bdi>{longName}</bdi></DropdownMenuItem>
+          <DropdownMenuItem id={id("menu-wrap")}><bdi>{longName}</bdi></DropdownMenuItem>
         </DropdownMenuContent>
       </DropdownMenu>
       <Tabs dir={dir} defaultValue="cut">
@@ -237,7 +237,11 @@ async function run() {
     bounds(lines[1], 0).left < bounds(lines[1], lines[1].textContent!.length - 2).left &&
     rtlOrder(lines[2]), "Explicit line breaks keep readable script order");
   for (const dir of ["ltr", "rtl"]) {
-    for (const name of ["short", "isolated-short", "card-cut", "cell-cut", "menu-cut", "tab-cut", "select-cut", "crumb-cut"]) checkCut(dir + "-" + name, true);
+    for (const name of ["short", "isolated-short", "card-cut", "cell-cut", "tab-cut", "select-cut", "crumb-cut"]) checkCut(dir + "-" + name, true);
+    const menu = label(dir + "-menu-wrap");
+    const letters = Array.from({ length: longName.length }, (_, i) => bounds(firstText(menu), i));
+    check(new Set(letters.filter(rect => rect.width).map(rect => Math.round(rect.top))).size > 1 &&
+      menu.scrollWidth <= menu.clientWidth + 1, dir + " menu shows a long name whole, in more lines");
     for (const name of ["clamped", "clamped-bdi"]) checkCut(dir + "-" + name, true, true);
     checkCut(dir + "-english-short", false);
     const avatarCell = get(dir + "-cell-cut").querySelector(".vds-data-table-avatar-cell")!;
