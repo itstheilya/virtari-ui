@@ -1,6 +1,6 @@
 {
   "name": "@virtari-packages/react-charts",
-  "version": "0.0.0",
+  "version": "0.1.0",
   "description": "Virtari charts — animated, accessible React charts built on Recharts, with shared series, legend, tooltip and card parts.",
   "license": "MIT",
   "author": "Virtari",

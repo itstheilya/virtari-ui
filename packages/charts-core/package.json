@@ -1,6 +1,6 @@
 {
   "name": "@virtari-packages/charts-core",
-  "version": "0.0.0",
+  "version": "0.1.0",
   "description": "Chart types, motion, formatting and geometry shared by the Virtari web and React Native charts. No DOM and no React.",
   "license": "MIT",
   "author": "Virtari",
