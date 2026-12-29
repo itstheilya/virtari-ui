@@ -91,9 +91,10 @@
     min-inline-size: 0;
     text-box: trim-both cap alphabetic;
   }
-  @supports (text-align: match-parent) {
+  @supports (text-align: match-parent) or (text-align: -webkit-match-parent) {
     :where(.vds-bidi, .vds-control-text, .vds-bidi-field):where(:dir(ltr):not([dir], [dir=rtl] *, [dir=auto] *, [dir]:not(:root, [data-vds-dir]) *)) {
       unicode-bidi: plaintext;
+      text-align: -webkit-match-parent;
       text-align: match-parent;
 
       &.vds-bidi-field { text-align: start; }

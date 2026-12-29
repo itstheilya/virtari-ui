@@ -53,6 +53,7 @@ test("core resolves inherited alignment separately from the bidi paragraph", () 
   const properties = directionRule.nodes.filter(node => node.type === "decl").map(node => [node.prop, node.value]);
   assert.deepEqual(properties, [
     ["unicode-bidi", "plaintext"],
+    ["text-align", "-webkit-match-parent"],
     ["text-align", "match-parent"],
   ]);
   assert.match(directionRule.selector, /\[dir=rtl\] \*/);

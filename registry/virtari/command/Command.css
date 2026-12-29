@@ -185,9 +185,10 @@
     display: none;
   }
   .vds-command-group [cmdk-group-heading] {
-    @supports (text-align: match-parent) {
+    @supports (text-align: match-parent) or (text-align: -webkit-match-parent) {
       &:where(:dir(ltr):not([dir], [dir=rtl] *, [dir=auto] *, [dir]:not(:root, [data-vds-dir]) *)) {
         unicode-bidi: plaintext;
+        text-align: -webkit-match-parent;
         text-align: match-parent;
       }
     }
