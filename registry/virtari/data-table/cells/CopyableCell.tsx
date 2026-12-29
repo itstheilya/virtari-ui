@@ -1,5 +1,6 @@
 import type { ReactNode } from "react";
 import { CopyButton } from "../../copy-button";
+import { bidiText } from "../../../lib/utils/bidiText";
 import { cn } from "../../../lib/utils/cn";
 
 export interface CopyableCellProps {
@@ -31,7 +32,7 @@ export function CopyableCell({
 }: CopyableCellProps) {
   return (
     <span className={cn("vds-data-table-copyable-cell", className)}>
-      <span className="vds-data-table-copyable-cell-content">{children}</span>
+      <span className="vds-data-table-copyable-cell-content vds-bidi">{bidiText(children)}</span>
       <CopyButton
         text={copyText ?? extractText(children)}
         copyButtonSize="2xs"

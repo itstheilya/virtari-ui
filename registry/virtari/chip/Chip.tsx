@@ -1,3 +1,4 @@
+import { bidiText } from "../../lib/utils/bidiText";
 import { cn } from "../../lib/utils/cn";
 import { controlText } from "../../lib/utils/controlText";
 import { useComposedRefs } from "../../lib/utils/useComposedRefs";
@@ -107,12 +108,13 @@ export interface ChipLabelProps extends React.HTMLAttributes<HTMLSpanElement> {
 }
 
 export function ChipLabel({ className, ref, children, ...props }: ChipLabelProps) {
+  const text = bidiText(children);
   return (
     <span
       ref={ref}
       className={cn("vds-chip-label", className)}
       {...props}
-    >{controlText(children)}</span>
+    >{text === children ? controlText(children) : <span className="vds-bidi">{text}</span>}</span>
   );
 }
 

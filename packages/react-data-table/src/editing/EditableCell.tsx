@@ -2,7 +2,7 @@ import { forwardRef, useEffect, useRef } from "react";
 import type { TdHTMLAttributes } from "react";
 import type { Cell, Column } from "@tanstack/react-table";
 import { flexRender } from "@tanstack/react-table";
-import { cn, useComposedRefs } from "@virtari-packages/utils";
+import { bidiText, cn, useComposedRefs } from "@virtari-packages/utils";
 
 import { useDataTableStatic } from "../DataTableContext";
 import { columnVar } from "../utils/css-vars";
@@ -91,8 +91,8 @@ export const EditableCell = forwardRef<HTMLTableCellElement, EditableCellProps>(
             onCancel={edit.cancel}
           />
         ) : (
-          <span className="vds-data-table-cell-content">
-            {flexRender(column.columnDef.cell, cell.getContext())}
+          <span className="vds-data-table-cell-content vds-bidi">
+            {bidiText(flexRender(column.columnDef.cell, cell.getContext()))}
           </span>
         )}
       </td>

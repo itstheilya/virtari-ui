@@ -18,6 +18,7 @@
 
   /* The icon takes its size from the text. */
   .vds-heading[data-size] > svg,
+  .vds-heading:not([data-sections]) > .vds-heading-label > svg,
   .vds-heading-section.vds-heading-section > svg {
     --vds-icon-stroke: var(--vds-icon-beside-stroke, 1.75);
     inline-size: var(--heading-icon-size);
@@ -26,7 +27,8 @@
 
   /* Written into the text itself, it stands on the middle of the capitals and
      leaves the line its height. */
-  .vds-heading > svg {
+  .vds-heading > svg,
+  .vds-heading:not([data-sections]) > .vds-heading-label > svg {
     display: inline-block;
     margin-block: min(0px, calc((1lh - var(--heading-icon-size)) / 2));
     vertical-align: calc(0.36em - var(--heading-icon-size) / 2);
@@ -43,6 +45,11 @@
   .vds-heading[data-sections][data-align="center"] { justify-content: center; }
   .vds-heading[data-sections][data-align="end"] { justify-content: flex-end; }
   .vds-heading-label { min-inline-size: 0; }
+  /* The outer element owns alignment and the inner text owns paragraph direction. */
+  :is(h1, h2, h3, h4, h5, h6, p, div).vds-heading > .vds-heading-label,
+  .vds-heading[data-truncate="true"] > .vds-heading-label {
+    display: block;
+  }
   .vds-heading[data-truncate="true"] > .vds-heading-label { overflow: hidden; text-overflow: ellipsis; }
   .vds-heading-section {
     display: inline-flex;

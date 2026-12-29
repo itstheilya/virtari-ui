@@ -30,7 +30,7 @@ export function Separator({
         {...props}
       >
         <span className="vds-separator__line" aria-hidden="true" />
-        <span id={labelId} className="vds-separator__label">{label}</span>
+        <span id={labelId} className="vds-separator__label vds-bidi">{label}</span>
         <span className="vds-separator__line" aria-hidden="true" />
       </div>
     );

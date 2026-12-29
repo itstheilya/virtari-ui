@@ -37,6 +37,8 @@ import type { ButtonProps } from "../button";
 import { Checkbox } from "../checkbox";
 import { InputField, InputIcon } from "../input";
 import { Spinner } from "../spinner";
+import { controlText } from "../../lib/utils/controlText";
+import { bidiText } from "../../lib/utils/bidiText";
 import { cn } from "../../lib/utils/cn";
 import { useComposedRefs } from "../../lib/utils/useComposedRefs";
 import {
@@ -941,7 +943,7 @@ export const DataTableHeaderCell = forwardRef<
       {header.isPlaceholder ? null : (
         <>
           <span className="vds-data-table-header-cell-content">
-            {children ?? (
+            {controlText(children ?? (
               canSort ? (
                 <DataTableSortTrigger header={header}>
                   {flexRender(column.columnDef.header, header.getContext())}
@@ -949,7 +951,7 @@ export const DataTableHeaderCell = forwardRef<
               ) : (
                 flexRender(column.columnDef.header, header.getContext())
               )
-            )}
+            ), "vds-bidi")}
           </span>
           {columnMenu && column.accessorFn && header.subHeaders.length === 0 && (
             <DataTableColumnMenu column={column} />
@@ -1287,8 +1289,8 @@ export const DataTableCell = forwardRef<
       }}
       {...props}
     >
-      <span className="vds-data-table-cell-content">
-        {children ?? flexRender(column.columnDef.cell, cell.getContext())}
+      <span className="vds-data-table-cell-content vds-bidi">
+        {bidiText(children ?? flexRender(column.columnDef.cell, cell.getContext()))}
       </span>
     </td>
   );
@@ -1413,8 +1415,8 @@ export const DataTableFooterCell = forwardRef<
       }}
       {...props}
     >
-      {header.isPlaceholder ? null : children ??
-        flexRender(column.columnDef.footer, header.getContext())}
+      {header.isPlaceholder ? null : <span className="vds-bidi">{bidiText(children ??
+        flexRender(column.columnDef.footer, header.getContext()))}</span>}
     </td>
   );
 });
@@ -1469,7 +1471,7 @@ export const DataTableLoadingOverlay = forwardRef<
       {children ?? (
         <span className="vds-data-table-loading-label">
           <Spinner size="sm" aria-hidden role="presentation" />
-          {label ?? labels.loading}
+          <span className="vds-bidi">{label ?? labels.loading}</span>
         </span>
       )}
     </div>
@@ -1515,7 +1517,7 @@ export const DataTableSortTrigger = forwardRef<
       onClick={handleClick}
       {...props}
     >
-      <span className="vds-data-table-sort-label">{children}</span>
+      <span className="vds-data-table-sort-label vds-bidi">{bidiText(children)}</span>
       <DataTableSortIcon sort={sort} />
     </button>
   );
@@ -2112,7 +2114,7 @@ export const DataTableGroupHeaderRow = forwardRef<
       >
         <DataTableRowExpandTrigger row={row} />
         <span className="vds-data-table-group-label">
-          {String(groupValue ?? "—")}
+          <span className="vds-bidi">{String(groupValue ?? "—")}</span>
           <span className="vds-data-table-group-count">
             ({row.subRows.length})
           </span>

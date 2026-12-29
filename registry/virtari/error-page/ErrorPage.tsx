@@ -63,7 +63,7 @@ export interface ErrorPageTitleProps extends HTMLAttributes<HTMLHeadingElement> 
 
 export function ErrorPageTitle({ level = 1, className, ...props }: ErrorPageTitleProps) {
   const Tag = `h${level}` as const;
-  return <Tag tabIndex={-1} className={cn("vds-error-page-title", className)} {...props} />;
+  return <Tag tabIndex={-1} className={cn("vds-error-page-title vds-bidi", className)} {...props} />;
 }
 
 export interface ErrorPageDescriptionProps extends HTMLAttributes<HTMLParagraphElement> {
@@ -71,7 +71,7 @@ export interface ErrorPageDescriptionProps extends HTMLAttributes<HTMLParagraphE
 }
 
 export function ErrorPageDescription({ className, ...props }: ErrorPageDescriptionProps) {
-  return <p className={cn("vds-error-page-description", className)} {...props} />;
+  return <p className={cn("vds-error-page-description vds-bidi", className)} {...props} />;
 }
 
 export interface ErrorPageActionsProps extends HTMLAttributes<HTMLDivElement> {

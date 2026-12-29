@@ -1,7 +1,7 @@
 import { forwardRef, useEffect, useLayoutEffect, useRef, useState } from "react";
 import type { ComponentPropsWithoutRef, ReactNode } from "react";
 import { Command as CommandPrimitive, defaultFilter, useCommandState } from "cmdk";
-import { cn, controlText, useComposedRefs, useTravelingHighlight } from "@virtari-packages/utils";
+import { bidiText, cn, controlText, useComposedRefs, useTravelingHighlight } from "@virtari-packages/utils";
 import { KbdShortcut } from "@virtari-packages/react-kbd";
 
 /* Root */
@@ -70,7 +70,7 @@ export const CommandInput = forwardRef<HTMLInputElement, CommandInputProps>(
         ) : null}
         <CommandPrimitive.Input
           ref={ref}
-          className={cn("vds-command-input", className)}
+          className={cn("vds-command-input vds-bidi-field", className)}
           {...props}
         />
         {rightSection ? (
@@ -194,6 +194,7 @@ export const CommandItem = forwardRef<HTMLDivElement, CommandItemProps>(
     },
     ref,
   ) {
+    const text = bidiText(children);
     return (
       <CommandPrimitive.Item
         ref={ref}
@@ -205,7 +206,7 @@ export const CommandItem = forwardRef<HTMLDivElement, CommandItemProps>(
             {leftSection}
           </span>
         ) : null}
-        <span className="vds-command-item-label">{controlText(children)}</span>
+        <span className="vds-command-item-label vds-bidi">{text === children ? controlText(children) : <span className="vds-bidi">{text}</span>}</span>
         {rightSection ? (
           <span className="vds-command-item-right">{rightSection}</span>
         ) : null}
@@ -223,13 +224,15 @@ export interface CommandEmptyProps
   extends ComponentPropsWithoutRef<typeof CommandPrimitive.Empty> {}
 
 export const CommandEmpty = forwardRef<HTMLDivElement, CommandEmptyProps>(
-  function CommandEmpty({ className, ...props }, ref) {
+  function CommandEmpty({ className, children, ...props }, ref) {
     return (
       <CommandPrimitive.Empty
         ref={ref}
         className={cn("vds-command-empty", className)}
         {...props}
-      />
+      >
+        {props.asChild ? children : controlText(children, "vds-bidi")}
+      </CommandPrimitive.Empty>
     );
   },
 );
@@ -238,13 +241,15 @@ export interface CommandLoadingProps
   extends ComponentPropsWithoutRef<typeof CommandPrimitive.Loading> {}
 
 export const CommandLoading = forwardRef<HTMLDivElement, CommandLoadingProps>(
-  function CommandLoading({ className, ...props }, ref) {
+  function CommandLoading({ className, children, ...props }, ref) {
     return (
       <CommandPrimitive.Loading
         ref={ref}
         className={cn("vds-command-loading", className)}
         {...props}
-      />
+      >
+        {props.asChild ? children : controlText(children, "vds-bidi")}
+      </CommandPrimitive.Loading>
     );
   },
 );

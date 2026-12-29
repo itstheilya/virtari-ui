@@ -586,12 +586,12 @@ export const ToastItem = memo(function ToastItem({
           aria-atomic={updatesInPlace || undefined}
         >
           {toast.title !== undefined && toast.title !== null && (
-            <ToastPrimitive.Title className="vds-toast__title">
+            <ToastPrimitive.Title className="vds-toast__title vds-bidi">
               {toast.title}
             </ToastPrimitive.Title>
           )}
           {toast.description !== undefined && toast.description !== null && (
-            <ToastPrimitive.Description className="vds-toast__description">
+            <ToastPrimitive.Description className="vds-toast__description vds-bidi">
               {toast.description}
             </ToastPrimitive.Description>
           )}

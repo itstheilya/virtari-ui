@@ -83,6 +83,7 @@ function renderMetaRow(
             role={item.kind === "error" ? "alert" : undefined}
             className={cn(
               "vds-field-meta-item",
+              item.kind !== "counter" && "vds-bidi",
               `vds-field-meta-item--${item.kind}`,
             )}
           >
@@ -181,6 +182,8 @@ export function Field({
           ),
         ];
   const hasMeta = metaRows.some(Boolean);
+  const labelNode = typeof label === "string"
+    ? <span className="vds-bidi">{label}</span> : label;
 
   return (
     <div
@@ -198,7 +201,7 @@ export function Field({
             className={labelClassName}
             {...restLabelProps}
           >
-            {label}
+            {labelNode}
             {required ? (
               <span className="vds-field-required" aria-hidden="true">
                 *
@@ -210,7 +213,7 @@ export function Field({
             className={labelClassName}
             {...divLabelProps}
           >
-            {label}
+            {labelNode}
             {required ? (
               <span className="vds-field-required" aria-hidden="true">
                 *

@@ -1,15 +1,19 @@
+import { bidiText } from "@virtari-packages/utils";
 import { cloneElement, isValidElement, type ReactNode } from "react";
 
-/** Puts an icon before or after the text. With `asChild` both go inside the element that is rendered. */
-export function withSections(name: string, children: ReactNode, asChild: boolean, left: ReactNode, right: ReactNode): ReactNode {
-  const content = (text: ReactNode) => (
+/** Keeps the text direction inside the aligned host, with optional icon slots. */
+export function withSections(name: string, children: ReactNode, asChild: boolean, left: ReactNode, right: ReactNode, blockLabel = false): ReactNode {
+  const content = (text: ReactNode, Label: "span" | "div" = blockLabel ? "div" : "span") => (
     <>
       {left != null && <span className={`${name}-section`} data-side="left">{left}</span>}
-      <span className={`${name}-label`}>{text}</span>
+      <Label className={`${name}-label vds-bidi`}>{bidiText(text)}</Label>
       {right != null && <span className={`${name}-section`} data-side="right">{right}</span>}
     </>
   );
-  return asChild && isValidElement<{ children?: ReactNode }>(children)
-    ? cloneElement(children, undefined, content(children.props.children))
-    : content(children);
+  if (asChild && isValidElement<{ children?: ReactNode }>(children)) {
+    if (children.props.children == null && left == null && right == null) return children;
+    const labelTag = children.type === "div" && left == null && right == null ? "div" : "span";
+    return cloneElement(children, undefined, content(children.props.children, labelTag));
+  }
+  return content(children);
 }

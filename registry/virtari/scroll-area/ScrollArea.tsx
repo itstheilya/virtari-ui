@@ -297,6 +297,7 @@ export function ScrollArea({
         type={type === "smart" ? "auto" : type}
         scrollHideDelay={scrollHideDelay}
         dir={dir ?? inheritedDirection}
+        data-vds-dir={dir === undefined ? "" : undefined}
         className="vds-scroll-area"
         {...rootProps}
       >

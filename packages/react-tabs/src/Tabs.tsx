@@ -93,6 +93,7 @@ export function Tabs({
       <TabsPrimitive.Root
         ref={mergeRefs(rootRef, ref, node => { parentRef.current = node?.parentElement ?? null; })}
         dir={direction}
+        data-vds-dir={dir === undefined ? "" : undefined}
         orientation={effectiveOrientation}
         className={cn("vds-tabs", className)}
         {...props}

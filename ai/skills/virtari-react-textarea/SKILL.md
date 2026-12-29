@@ -19,7 +19,7 @@ Use the existing package and its composition API. Verify the installed version a
 
 ## Integration rules
 
-- Textarea forwards native textarea attributes, onChange events and an HTMLTextAreaElement ref. Use value/onChange or defaultValue and retain native rows, maxLength, name, form, required and readOnly behavior.
+- Textarea forwards native textarea attributes, onChange events and an HTMLTextAreaElement ref. Use value/onChange or defaultValue and retain native rows, maxLength, name, form, required and readOnly behavior. In an LTR page, each paragraph follows its first strong letter while typing; explicit dir and structured address fields retain their direction.
 - Use TextareaField for label, description, error, showCounter and counterFormatter. className/style target the wrapper; textareaClassName/textareaStyle target the native control.
 - Use the shared seven-step size ramp from 2xs to 2xl (md default); inputSize is deprecated. Size controls field geometry, while rows controls initial multiline capacity.
 - Inherit data-surface-style and data-field-tone for surface separation. Leave typingPulse false unless explicitly desired; it is suppressed for readOnly and reduced motion.

@@ -1,3 +1,4 @@
+import { bidiText } from "../../lib/utils/bidiText";
 import { cn } from "../../lib/utils/cn";
 import { useComposedRefs } from "../../lib/utils/useComposedRefs";
 import { bindListMotion } from "../../lib/utils/listMotion";
@@ -350,7 +351,7 @@ export function TableHead({
       onKeyDown={handleKeyDown}
       {...props}
     >
-      {children}
+      {numeric || children == null ? children : <span className="vds-bidi">{bidiText(children)}</span>}
       {sortable && (
         <span className="vds-table__sort-indicator" aria-hidden="true">
           {sortIndicator ?? defaultSortIndicator}
@@ -384,6 +385,7 @@ export function TableCell({
   wrap,
   sticky,
   ref,
+  children,
   ...props
 }: TableCellProps) {
   return (
@@ -395,7 +397,9 @@ export function TableCell({
       data-wrap={wrap || undefined}
       data-sticky={sticky}
       {...props}
-    />
+    >
+      {numeric || children == null ? children : <div className="vds-bidi">{bidiText(children)}</div>}
+    </td>
   );
 }
 
@@ -412,7 +416,7 @@ export interface TableCaptionProps
   ref?: Ref<HTMLTableCaptionElement>;
 }
 
-export function TableCaption({ className, ref, ...props }: TableCaptionProps) {
+export function TableCaption({ className, ref, children, ...props }: TableCaptionProps) {
   const { captionId } = useContext(TableContext);
   return (
     <caption
@@ -420,6 +424,8 @@ export function TableCaption({ className, ref, ...props }: TableCaptionProps) {
       id={captionId}
       className={cn("vds-table__caption", className)}
       {...props}
-    />
+    >
+      {children == null ? children : <span className="vds-bidi">{bidiText(children)}</span>}
+    </caption>
   );
 }

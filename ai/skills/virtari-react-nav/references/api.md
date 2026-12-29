@@ -118,6 +118,7 @@ export interface NavContextValue {
   collapsed: boolean;
   /** Resolved text direction, used to place and mark up portaled submenus. */
   direction?: "ltr" | "rtl";
+  explicitDirection?: boolean;
 }
 ```
 
@@ -320,7 +321,7 @@ export interface NavLabelProps extends HTMLAttributes<HTMLSpanElement> {
 Source: `packages/react-nav/src/NavItem.tsx`
 
 ```tsx
-export function NavLabel({ className, ref, ...rest }: NavLabelProps);
+export function NavLabel({ className, ref, children, ...rest }: NavLabelProps);
 ```
 
 Source: `packages/react-nav/src/NavItem.tsx`

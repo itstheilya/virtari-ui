@@ -191,7 +191,7 @@ export function DialogTitle({ className, ref, ...props }: DialogTitleProps) {
   return (
     <DialogPrimitive.Title
       ref={ref}
-      className={cn("vds-dialog-title", className)}
+      className={cn("vds-dialog-title vds-bidi", className)}
       {...props}
     />
   );
@@ -208,7 +208,7 @@ export function DialogDescription({ className, ref, ...props }: DialogDescriptio
   return (
     <DialogPrimitive.Description
       ref={ref}
-      className={cn("vds-dialog-description", className)}
+      className={cn("vds-dialog-description vds-bidi", className)}
       {...props}
     />
   );

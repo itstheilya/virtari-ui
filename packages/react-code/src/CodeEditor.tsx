@@ -172,7 +172,7 @@ export function CodeEditor({
         />
       </div>
 
-      {caption && <div className="vds-code-caption">{caption}</div>}
+      {caption && <div className="vds-code-caption vds-bidi">{caption}</div>}
     </div>
   );
 }

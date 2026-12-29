@@ -176,7 +176,7 @@ export const InputField = forwardRef<HTMLInputElement, InputFieldProps>(function
           >
             <span className="vds-input-field-strength-fill" />
           </div>
-          <span className="vds-input-field-strength-label">
+          <span className="vds-input-field-strength-label vds-bidi">
             {strengthFormatter(strengthScore, currentValue)}
           </span>
         </div>
@@ -212,6 +212,7 @@ export const InputField = forwardRef<HTMLInputElement, InputFieldProps>(function
         className="vds-input-field-control"
         data-has-action={canReveal || canClear || undefined}
         data-clearable={canClear || undefined}
+        data-password={type === "password" || undefined}
         data-pw-anim={pwAnim ?? undefined}
         onAnimationEnd={() => setPwAnim(null)}
       >

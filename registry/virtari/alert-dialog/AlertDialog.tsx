@@ -184,7 +184,7 @@ export function AlertDialogTitle({ className, ref, ...props }: AlertDialogTitleP
   return (
     <AlertDialogPrimitive.Title
       ref={ref}
-      className={cn("vds-dialog-title", className)}
+      className={cn("vds-dialog-title vds-bidi", className)}
       {...props}
     />
   );
@@ -205,7 +205,7 @@ export function AlertDialogDescription({
   return (
     <AlertDialogPrimitive.Description
       ref={ref}
-      className={cn("vds-dialog-description", className)}
+      className={cn("vds-dialog-description vds-bidi", className)}
       {...props}
     />
   );

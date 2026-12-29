@@ -91,6 +91,16 @@
     min-inline-size: 0;
     text-box: trim-both cap alphabetic;
   }
+  @supports (text-align: match-parent) {
+    :where(.vds-bidi, .vds-control-text, .vds-bidi-field):where(:dir(ltr):not([dir], [dir=rtl] *, [dir=auto] *, [dir]:not(:root, [data-vds-dir]) *)) {
+      unicode-bidi: plaintext;
+      text-align: match-parent;
+
+      &.vds-bidi-field { text-align: start; }
+      & > .vds-bidi-whole:not([dir]) { unicode-bidi: normal; }
+    }
+  }
+
   html {
     font-family: var(--vds-font-sans);
   }

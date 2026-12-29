@@ -68,10 +68,10 @@ export function RadioField({
       />
       <span className="vds-radio-field-text">
         <span className="vds-radio-field-main">
-          <span id={labelId} className="vds-radio-field-label">{label}</span>
+          <span id={labelId} className="vds-radio-field-label vds-bidi">{label}</span>
         </span>
         {description ? (
-          <span id={descriptionId} className="vds-radio-field-description">{description}</span>
+          <span id={descriptionId} className="vds-radio-field-description vds-bidi">{description}</span>
         ) : null}
       </span>
     </label>

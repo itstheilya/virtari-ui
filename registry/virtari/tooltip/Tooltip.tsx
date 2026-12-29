@@ -81,7 +81,7 @@ export function TooltipContent({
         collisionPadding={collisionPadding}
         data-size={size}
         data-variant={variant}
-        className={cn("vds-tooltip-content", className)}
+        className={cn("vds-tooltip-content vds-bidi", className)}
         {...props}
       >
         {children}

@@ -22,6 +22,7 @@ Every page review uses this contract. Fix reusable behavior and appearance in th
 - Icons have explicit size, reserved space and no accidental shrink; leading/trailing placement uses logical properties. Decorative icons do not capture input interaction; icon actions have their own accessible name and target.
 - Use minimum height and unitless line height; allow long labels and real Persian/Latin scripts. Do not promise identical optical centering for every font or trim diacritics to align text.
 - Check painted text as well as its CSS box. For icon/text control rows, use the shared controlText/vds-control-text path: supported browsers trim layout leading to font cap/baseline metrics; other browsers retain normal line boxes. Keep glyph overflow visible and verify real Latin/Persian labels.
+- Check mixed Persian, Arabic, Hebrew and Latin text for punctuation order, logical alignment, paragraph breaks and ellipsis at the reading end. Core provides the shared internal text-box direction styling; opt in on package-owned text parts, never by targeting another package’s inner class. Keep explicit direction scopes and fixed-format fields. Normal line alignment is the fallback when the browser lacks the required bidi or match-parent support.
 - Shape follows existing roles and scoped sharp/soft/round/pill modes. Nested corners use the available inset; the surface contains children and header/body/footer own their padding. Avoid fixed radii that bypass the package tokens.
 
 ## Interaction and responsive behavior

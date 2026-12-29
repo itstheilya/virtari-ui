@@ -1,3 +1,4 @@
+import { controlText } from "../../lib/utils/controlText";
 import { cn } from "../../lib/utils/cn";
 import type { ComponentRef, Ref } from "react";
 import * as RadioGroupPrimitive from "../../lib/primitives/radio-group";
@@ -30,6 +31,7 @@ export function PillRadio({
     <RadioGroupPrimitive.Root
       ref={composedRef}
       dir={direction}
+      data-vds-dir={dir === undefined ? "" : undefined}
       orientation={orientation}
       disabled={disabled}
       aria-invalid={error || undefined}
@@ -59,7 +61,7 @@ export function PillRadioItem({
       className={cn("vds-pill-radio-item", className)}
       {...props}
     >
-      {children}
+      {controlText(children, "vds-bidi")}
     </RadioGroupPrimitive.Item>
   );
 }

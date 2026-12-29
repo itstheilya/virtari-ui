@@ -1,0 +1,50 @@
+---
+"@virtari-packages/core": patch
+"@virtari-packages/primitives": patch
+"@virtari-packages/react-accordion": patch
+"@virtari-packages/react-alert": patch
+"@virtari-packages/react-alert-dialog": patch
+"@virtari-packages/react-avatar": patch
+"@virtari-packages/react-bottom-nav": patch
+"@virtari-packages/react-breadcrumb": patch
+"@virtari-packages/react-card": patch
+"@virtari-packages/react-carousel": patch
+"@virtari-packages/react-charts": patch
+"@virtari-packages/react-checkbox": patch
+"@virtari-packages/react-chip": patch
+"@virtari-packages/react-code": patch
+"@virtari-packages/react-color-ring": patch
+"@virtari-packages/react-command": patch
+"@virtari-packages/react-data-table": patch
+"@virtari-packages/react-date-picker": patch
+"@virtari-packages/react-dialog": patch
+"@virtari-packages/react-drawer": patch
+"@virtari-packages/react-dropdown-menu": patch
+"@virtari-packages/react-empty-state": patch
+"@virtari-packages/react-error-page": patch
+"@virtari-packages/react-fieldset": patch
+"@virtari-packages/react-file-upload": patch
+"@virtari-packages/react-input": patch
+"@virtari-packages/react-label": patch
+"@virtari-packages/react-nav": patch
+"@virtari-packages/react-pagination": patch
+"@virtari-packages/react-phone-input": patch
+"@virtari-packages/react-radio-group": patch
+"@virtari-packages/react-scroll-area": patch
+"@virtari-packages/react-segmented-control": patch
+"@virtari-packages/react-select": patch
+"@virtari-packages/react-separator": patch
+"@virtari-packages/react-stepper": patch
+"@virtari-packages/react-table": patch
+"@virtari-packages/react-tabs": patch
+"@virtari-packages/react-tag-input": patch
+"@virtari-packages/react-text": patch
+"@virtari-packages/react-textarea": patch
+"@virtari-packages/react-timeline": patch
+"@virtari-packages/react-toast": patch
+"@virtari-packages/react-tooltip": patch
+"@virtari-packages/react-tree-view": patch
+"@virtari-packages/utils": patch
+---
+
+Fix mixed-script React text direction in LTR pages. Preserve logical alignment and explicit direction, keep the reading beginning visible when truncating, and let ordinary text fields follow their typed value.

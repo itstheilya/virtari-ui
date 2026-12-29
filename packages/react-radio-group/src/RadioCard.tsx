@@ -76,10 +76,10 @@ export function RadioCard({
           ) : null}
           <span className="vds-radio-card-text">
             {label ? (
-              <span id={labelId} className="vds-radio-card-label">{label}</span>
+              <span id={labelId} className="vds-radio-card-label vds-bidi">{label}</span>
             ) : null}
             {description ? (
-              <span id={descriptionId} className="vds-radio-card-description">{description}</span>
+              <span id={descriptionId} className="vds-radio-card-description vds-bidi">{description}</span>
             ) : null}
             {badge ? (
               <span id={badgeId} className="vds-radio-card-badge">{badge}</span>
@@ -94,14 +94,14 @@ export function RadioCard({
         <span className="vds-radio-card-text">
           <span className="vds-radio-card-label-row">
             {label ? (
-              <span id={labelId} className="vds-radio-card-label">{label}</span>
+              <span id={labelId} className="vds-radio-card-label vds-bidi">{label}</span>
             ) : null}
             {trailing ? (
               <span id={trailingId} className="vds-radio-card-trailing">{trailing}</span>
             ) : null}
           </span>
           {description ? (
-            <span id={descriptionId} className="vds-radio-card-description">{description}</span>
+            <span id={descriptionId} className="vds-radio-card-description vds-bidi">{description}</span>
           ) : null}
           {badge ? (
             <span id={badgeId} className="vds-radio-card-badge">{badge}</span>

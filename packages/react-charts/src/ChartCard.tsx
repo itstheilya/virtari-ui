@@ -73,11 +73,11 @@ export function ChartCard({
             <div className="vds-chart-headline">
               <ChartValue value={shown} format={format} locale={locale} />
               {active ? (
-                <span className="vds-chart-caption" dir="auto">{active.label}</span>
+                <span className="vds-chart-caption vds-bidi" dir="auto">{active.label}</span>
               ) : (
                 <>
                   {change !== undefined && <ChartDelta change={change} lowerIsBetter={lowerIsBetter} locale={locale} />}
-                  {caption && <span className="vds-chart-caption">{caption}</span>}
+                  {caption && <span className="vds-chart-caption vds-bidi">{caption}</span>}
                 </>
               )}
             </div>

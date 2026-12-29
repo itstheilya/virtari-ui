@@ -1,4 +1,5 @@
 import { createContext, useContext, forwardRef, useRef } from "react";
+import { bidiText } from "../../lib/utils/bidiText";
 import { cn } from "../../lib/utils/cn";
 import { useDirection } from "../../lib/utils/useDirection";
 import { useComposedRefs } from "../../lib/utils/useComposedRefs";
@@ -8,11 +9,7 @@ import * as SelectPrimitive from "../../lib/primitives/select";
 import { DirectionProvider } from "../../lib/primitives/direction";
 import { IconCheck, IconChevronDown, IconLoader2, IconX } from "../icons";
 
-/* ── Root ──
- * Auto-threads the active text direction so the select primitive's keyboard navigation,
- * type-ahead, and listbox popover placement flip under RTL. DirectionProvider
- * is the designated channel; Root doesn't accept `dir` directly. Explicit
- * `dir` still wins. */
+/* Resolve layout direction and honor explicit dir. */
 export interface SelectProps
   extends React.ComponentPropsWithoutRef<typeof SelectPrimitive.Root> {
   /** Reading direction. Defaults to the document's active direction. */
@@ -26,7 +23,7 @@ export function Select({ dir, ...props }: SelectProps) {
   return (
     <DirectionProvider dir={dir ?? autoDir}>
       <SelectDisabledContext.Provider value={props.disabled ?? false}>
-        <SelectPrimitive.Root {...props} />
+        <SelectPrimitive.Root {...props} dir={dir} />
       </SelectDisabledContext.Provider>
     </DirectionProvider>
   );
@@ -166,7 +163,7 @@ export const SelectItem = forwardRef<ComponentRef<typeof SelectPrimitive.Item>, 
       className={cn("vds-select-item", className)}
       {...props}
     >
-      <SelectPrimitive.ItemText>{children}</SelectPrimitive.ItemText>
+      <SelectPrimitive.ItemText>{bidiText(children)}</SelectPrimitive.ItemText>
       <SelectPrimitive.ItemIndicator className="vds-select-item-indicator">
         <IconCheck size={12} stroke={2} aria-hidden focusable={false} />
       </SelectPrimitive.ItemIndicator>
@@ -184,7 +181,7 @@ export const SelectLabel = forwardRef<ComponentRef<typeof SelectPrimitive.Label>
   return (
     <SelectPrimitive.Label
       ref={ref}
-      className={cn("vds-select-label", className)}
+      className={cn("vds-select-label vds-bidi", className)}
       {...props}
     />
   );
@@ -220,7 +217,7 @@ export function SelectEmpty({ className, children, ref, ...props }: SelectEmptyP
     <div
       ref={ref}
       role="presentation"
-      className={cn("vds-select-empty", className)}
+      className={cn("vds-select-empty vds-bidi", className)}
       {...props}
     >
       {children}

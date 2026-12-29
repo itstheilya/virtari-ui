@@ -64,6 +64,7 @@ type SelectContextValue = {
   required?: boolean;
   onOpenChange(open: boolean): void;
   dir: SelectProps['dir'];
+  explicitDir: boolean;
   triggerPointerDownPosRef: React.MutableRefObject<{ x: number; y: number } | null>;
   disabled?: boolean;
 };
@@ -180,6 +181,7 @@ const Select: React.FC<SelectProps> = (props: ScopedProps<SelectProps>) => {
         open={open}
         onOpenChange={setOpen}
         dir={direction}
+        explicitDir={dir !== undefined}
         triggerPointerDownPosRef={triggerPointerDownPosRef}
         disabled={disabled}
       >
@@ -281,6 +283,7 @@ const SelectTrigger = React.forwardRef<SelectTriggerElement, SelectTriggerProps>
           aria-required={context.required}
           aria-autocomplete="none"
           dir={context.dir}
+          data-vds-dir={context.explicitDir || triggerProps.dir !== undefined ? undefined : ""}
           data-state={context.open ? 'open' : 'closed'}
           disabled={isDisabled}
           data-disabled={isDisabled ? '' : undefined}
@@ -352,7 +355,7 @@ interface SelectValueProps extends Omit<PrimitiveSpanProps, 'placeholder'> {
 
 const SelectValue = React.forwardRef<SelectValueElement, SelectValueProps>(
   (props: ScopedProps<SelectValueProps>, forwardedRef) => {
-    // We ignore `className` and `style` as this part shouldn't be styled.
+    // Value styling belongs to the trigger.
     const { __scopeSelect, className, style, children, placeholder = '', ...valueProps } = props;
     const context = useSelectContext(VALUE_NAME, __scopeSelect);
     const { onValueNodeHasChildrenChange } = context;
@@ -363,15 +366,17 @@ const SelectValue = React.forwardRef<SelectValueElement, SelectValueProps>(
       onValueNodeHasChildrenChange(hasChildren);
     }, [onValueNodeHasChildrenChange, hasChildren]);
 
+    const text = shouldShowPlaceholder(context.value) ? placeholder : children;
     return (
       <Primitive.span
+        className="vds-bidi"
         {...valueProps}
         ref={composedRefs}
-        // we don't want events from the portalled `SelectValue` children to bubble
-        // through the item they came from
+        // Portalled value text must not bubble item pointer events.
         style={{ pointerEvents: 'none' }}
       >
-        {shouldShowPlaceholder(context.value) ? <>{placeholder}</> : children}
+        {React.isValidElement<React.HTMLAttributes<HTMLElement>>(text) && text.type === 'bdi'
+          ? React.cloneElement(text, { className: `${text.props.className ?? ''} vds-bidi-whole`.trim() }) : text}
       </Primitive.span>
     );
   }
@@ -836,6 +841,7 @@ const SelectContentImpl = React.forwardRef<
                 {...controlName(context.trigger)}
                 data-state={context.open ? 'open' : 'closed'}
                 dir={context.dir}
+                data-vds-dir={context.explicitDir || contentProps.dir !== undefined ? undefined : ""}
                 onContextMenu={(event) => event.preventDefault()}
                 {...contentProps}
                 {...popperContentProps}
@@ -1473,7 +1479,7 @@ const SelectItemText = React.forwardRef<SelectItemTextElement, SelectItemTextPro
 
     return (
       <>
-        <Primitive.span id={itemContext.textId} {...itemTextProps} ref={composedRefs} />
+        <Primitive.span className="vds-bidi" id={itemContext.textId} {...itemTextProps} ref={composedRefs} />
 
         {/* Portal the select item text into the trigger value node */}
         {itemContext.isSelected && context.valueNode && !context.valueNodeHasChildren

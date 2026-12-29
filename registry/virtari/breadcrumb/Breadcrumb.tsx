@@ -449,6 +449,9 @@ function renderBreadcrumbInlineContent(children: ReactNode) {
   const leadingIcon =
     nodes.length > 0 && isBreadcrumbLeadingIcon(nodes[0]) ? nodes[0] : null;
   const labelNodes = leadingIcon ? nodes.slice(1) : nodes;
+  const label = labelNodes[0];
+  const text = labelNodes.length === 1 && isValidElement<React.HTMLAttributes<HTMLElement>>(label) && label.type === "bdi"
+    ? cloneElement(label, { className: cn(label.props.className, "vds-bidi-whole") }) : labelNodes;
 
   return (
     <span
@@ -459,7 +462,7 @@ function renderBreadcrumbInlineContent(children: ReactNode) {
         <span className="vds-breadcrumb__icon">{leadingIcon}</span>
       ) : null}
       {labelNodes.length ? (
-        <span className="vds-breadcrumb__label">{labelNodes}</span>
+        <span className="vds-breadcrumb__label vds-bidi">{text}</span>
       ) : null}
     </span>
   );

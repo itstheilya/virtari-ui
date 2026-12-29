@@ -1,4 +1,4 @@
-import { cn, prefersReducedMotion, useComposedRefs } from "@virtari-packages/utils";
+import { bidiText, cn, prefersReducedMotion, useComposedRefs } from "@virtari-packages/utils";
 import {
   Children,
   useState,
@@ -323,7 +323,7 @@ export function TreeViewItem({
             {icon}
           </span>
         )}
-        <span id={labelId} className="vds-tree-view-label">{label}</span>
+        <span id={labelId} className="vds-tree-view-label vds-bidi">{bidiText(label)}</span>
       </div>
       {hasChildren && (
         <TreeViewContext value={{ ...context, level: level + 1 }}>

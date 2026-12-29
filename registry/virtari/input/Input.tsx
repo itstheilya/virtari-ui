@@ -41,6 +41,9 @@ export const Input = forwardRef<HTMLInputElement, InputProps>(function Input({
   onKeyDown,
   ...props
 }, ref) {
+  const plainText = (!props.type || /^(text|search)$/i.test(props.type))
+    && !/^(email|url|tel|numeric|decimal)$/i.test(props.inputMode ?? "")
+    && !/\b(?:email|url|tel(?:-[\w-]+)?|current-password|new-password|one-time-code|street-address|address-line[123]|address-level[1-4]|postal-code)\b/i.test(props.autoComplete ?? "");
   const localRef = useRef<HTMLInputElement>(null);
   const lastKeyAt = useRef(0);
   const lastPulseAt = useRef(0);
@@ -78,7 +81,7 @@ export const Input = forwardRef<HTMLInputElement, InputProps>(function Input({
   return (
     <input
       ref={mergedRef}
-      className={cn("vds-input", className)}
+      className={cn("vds-input", plainText && "vds-bidi-field", className)}
       data-size={size ?? inputSize ?? "md"}
       onKeyDown={handleKeyDown}
       {...props}

@@ -68,7 +68,7 @@ function TreemapPlot({ data, coloring, percent, state, onSelect }: {
         <rect width={w} height={h} rx={Math.min(8, w / 4, h / 4)} fill={fill} />
         {w > 64 && h > 36 && (
           <foreignObject width={w} height={h}>
-            <div className="vds-chart-tile-text" style={{ "--_fill": fill } as CSSProperties} dir={state.rtl ? "rtl" : "ltr"}>
+            <div className="vds-chart-tile-text" style={{ "--_fill": fill } as CSSProperties} dir={state.rtl ? "rtl" : "ltr"} data-vds-dir="">
               <span>{label}</span>
               {h > 52 && <span>{state.format(item.value)}</span>}
             </div>

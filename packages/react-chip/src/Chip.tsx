@@ -1,4 +1,4 @@
-import { cn, controlText, useComposedRefs, useLiquidPress } from "@virtari-packages/utils";
+import { bidiText, cn, controlText, useComposedRefs, useLiquidPress } from "@virtari-packages/utils";
 import { cloneElement, createContext, isValidElement, useContext, useRef, type ReactNode, type Ref } from "react";
 import { Slot } from "@virtari-packages/primitives/slot";
 
@@ -104,12 +104,13 @@ export interface ChipLabelProps extends React.HTMLAttributes<HTMLSpanElement> {
 }
 
 export function ChipLabel({ className, ref, children, ...props }: ChipLabelProps) {
+  const text = bidiText(children);
   return (
     <span
       ref={ref}
       className={cn("vds-chip-label", className)}
       {...props}
-    >{controlText(children)}</span>
+    >{text === children ? controlText(children) : <span className="vds-bidi">{text}</span>}</span>
   );
 }
 

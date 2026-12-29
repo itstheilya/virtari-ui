@@ -469,7 +469,7 @@ const DateRangePickerContent = forwardRef<HTMLDivElement, DateRangePickerProps>(
       <input {...startInputProps} ref={startInputRef} form={props.form} />
       <input {...endInputProps} ref={endInputRef} form={props.form} />
       {label ? (
-        <span {...labelProps} className="vds-date-range-picker-label">
+        <span {...labelProps} className="vds-date-range-picker-label vds-bidi">
           {label}
         </span>
       ) : null}
@@ -487,6 +487,7 @@ const DateRangePickerContent = forwardRef<HTMLDivElement, DateRangePickerProps>(
               className="vds-date-range-picker-content"
               data-size={size}
               dir={direction}
+              data-vds-dir=""
               onOpenAutoFocus={focusPickerOnOpen}
               {...focusReturn}
             >
@@ -619,7 +620,7 @@ const DateRangePickerContent = forwardRef<HTMLDivElement, DateRangePickerProps>(
       ) : null}
 
       {description ? (
-        <span {...descriptionProps} className="vds-date-range-picker-description">
+        <span {...descriptionProps} className="vds-date-range-picker-description vds-bidi">
           {description}
         </span>
       ) : null}
@@ -631,7 +632,7 @@ const DateRangePickerContent = forwardRef<HTMLDivElement, DateRangePickerProps>(
         data-empty={isInvalid && errorMessage ? undefined : ""}
         className="vds-date-range-picker-error"
       >
-        <span className="vds-date-range-picker-error-body">{errorMessage}</span>
+        <span className="vds-date-range-picker-error-body vds-bidi">{errorMessage}</span>
       </span>
     </div>
   );

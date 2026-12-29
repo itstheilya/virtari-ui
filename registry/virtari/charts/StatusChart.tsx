@@ -65,7 +65,7 @@ function StatusPlot({ data, names, start, end, state }: { data: readonly StatusP
     show(Math.min(data.length - 1, Math.max(0, from + (state.rtl ? -step : step))), event.currentTarget);
   };
   return (
-    <div className="vds-chart-fill" dir={state.rtl ? "rtl" : "ltr"}>
+    <div className="vds-chart-fill" dir={state.rtl ? "rtl" : "ltr"} data-vds-dir="">
       <div
         className="vds-chart-status" style={{ blockSize: state.height }} tabIndex={0} role="group" aria-roledescription="chart" {...state.name}
         onKeyDown={onKeyDown} onBlur={leave} onPointerLeave={leave}

@@ -64,7 +64,7 @@ export function CardTitle({ className, ref, ...props }: CardTitleProps) {
   return (
     <h3
       ref={ref}
-      className={cn("vds-card-title", className)}
+      className={cn("vds-card-title vds-bidi", className)}
       {...props}
     />
   );
@@ -83,7 +83,7 @@ export function CardDescription({
   return (
     <p
       ref={ref}
-      className={cn("vds-card-description", className)}
+      className={cn("vds-card-description vds-bidi", className)}
       {...props}
     />
   );

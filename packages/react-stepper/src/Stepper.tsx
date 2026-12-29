@@ -174,14 +174,14 @@ export function StepperStep({
         {!isLast && <div className="vds-stepper-connector" aria-hidden="true" />}
       </div>
       <div className="vds-stepper-content">
-        <span className="vds-stepper-label">
+        <span className="vds-stepper-label vds-bidi">
           {label}
           {/* The check and the cross are drawings; this is their text. */}
           {(resolvedStatus === "complete" || resolvedStatus === "error") && (
             <span className="vds-stepper-sr">, {resolvedStatus === "complete" ? completeLabel : errorLabel}</span>
           )}
         </span>
-        {description && <span className="vds-stepper-description">{description}</span>}
+        {description && <span className="vds-stepper-description vds-bidi">{description}</span>}
         {children}
       </div>
     </li>

@@ -39,7 +39,7 @@ export function Fieldset({ invalid, disabled, className, children, ref, ...props
 export function FieldsetLegend({ required, className, children, ref, ...props }: FieldsetLegendProps) {
   return (
     <legend ref={ref} className={cn("vds-fieldset-legend", className)} {...props}>
-      {children}
+      {typeof children === "string" ? <span className="vds-bidi">{children}</span> : children}
       {required && (
         <span className="vds-fieldset-required" aria-hidden="true">
           *
@@ -51,7 +51,7 @@ export function FieldsetLegend({ required, className, children, ref, ...props }:
 
 export function FieldsetDescription({ className, children, ref, ...props }: FieldsetDescriptionProps) {
   return (
-    <p ref={ref} className={cn("vds-fieldset-description", className)} {...props}>
+    <p ref={ref} className={cn("vds-fieldset-description vds-bidi", className)} {...props}>
       {children}
     </p>
   );

@@ -6,7 +6,7 @@
       "description": "Native text controls, field composition, password reveal and password-strength feedback.",
       "guidance": [
         "Use Input for an existing labeled composition; use InputField or PasswordInputField for label, description, error and counter wiring. Their ref targets the native input; className/style style the field wrapper, while inputClassName/inputStyle style the input.",
-        "Input accepts native input attributes and event-shaped onChange. Keep id, name, type and autoComplete stable for browser autofill; choose current-password for sign-in and new-password for registration. Use value with onChange, or defaultValue for native uncontrolled input.",
+        "Input accepts native input attributes and event-shaped onChange. Keep id, name, type and autoComplete stable for browser autofill; choose current-password for sign-in and new-password for registration. Use value with onChange, or defaultValue for native uncontrolled input. In an LTR page, ordinary text and search fields follow the value’s first strong letter. Explicit dir and specialized email, URL, telephone, number, address and password fields keep their native direction.",
         "Use size 2xs, xs, sm, md, lg, xl or 2xl (md default); inputSize is only a deprecated alias. Use inherited data-surface-style and data-field-tone=strong for a contrasting field on a tinted host instead of inventing an appearance prop.",
         "Compose decorative icons with InputWrapper and InputIcon side=start/end; use InputGroup plus InputAddon for affixes. InputIcon is aria-hidden: an interactive action needs its own named button outside that decorative slot.",
         "PasswordInput exposes controlled/uncontrolled reveal state independently from the text value. Configure strengthOptions, requirements and translated showPasswordLabel/hidePasswordLabel for the product; showStrengthMeter defaults to true and can be disabled for sign-in.",
@@ -24,7 +24,7 @@
       "category": "forms",
       "description": "Native multiline text input and a labeled field wrapper with linked metadata.",
       "guidance": [
-        "Textarea forwards native textarea attributes, onChange events and an HTMLTextAreaElement ref. Use value/onChange or defaultValue and retain native rows, maxLength, name, form, required and readOnly behavior.",
+        "Textarea forwards native textarea attributes, onChange events and an HTMLTextAreaElement ref. Use value/onChange or defaultValue and retain native rows, maxLength, name, form, required and readOnly behavior. In an LTR page, each paragraph follows its first strong letter while typing; explicit dir and structured address fields retain their direction.",
         "Use TextareaField for label, description, error, showCounter and counterFormatter. className/style target the wrapper; textareaClassName/textareaStyle target the native control.",
         "Use the shared seven-step size ramp from 2xs to 2xl (md default); inputSize is deprecated. Size controls field geometry, while rows controls initial multiline capacity.",
         "Inherit data-surface-style and data-field-tone for surface separation. Leave typingPulse false unless explicitly desired; it is suppressed for readOnly and reduced motion.",

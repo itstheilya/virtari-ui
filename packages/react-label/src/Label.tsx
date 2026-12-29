@@ -12,7 +12,7 @@ export function Label({ className, ref, ...props }: LabelProps) {
   return (
     <LabelPrimitive.Root
       ref={ref}
-      className={cn("vds-label", className)}
+      className={cn("vds-label vds-bidi", className)}
       {...props}
     />
   );

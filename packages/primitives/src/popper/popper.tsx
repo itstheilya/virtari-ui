@@ -294,6 +294,7 @@ const PopperContent = React.forwardRef<PopperContentElement, PopperContentProps>
         // the reference/floating node, we must add this attribute here to ensure
         // this is calculated when portalled as well as inline.
         dir={props.dir}
+        data-vds-dir=""
       >
         <PopperContentProvider
           scope={__scopePopper}

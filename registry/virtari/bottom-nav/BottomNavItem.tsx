@@ -1,3 +1,4 @@
+import { bidiText } from "../../lib/utils/bidiText";
 import { cn } from "../../lib/utils/cn";
 import { Slot } from "../../lib/primitives/slot";
 import {
@@ -101,7 +102,7 @@ export const BottomNavItem = forwardRef<HTMLElement, BottomNavItemProps>(
           {renderedBadge}
         </span>
         {label != null && (
-          <span className="vds-bottom-nav__label">{label}</span>
+          <span className="vds-bottom-nav__label vds-bidi">{bidiText(label)}</span>
         )}
         {children}
       </span>

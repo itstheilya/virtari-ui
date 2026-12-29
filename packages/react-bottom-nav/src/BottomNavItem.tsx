@@ -1,4 +1,4 @@
-import { cn } from "@virtari-packages/utils";
+import { bidiText, cn } from "@virtari-packages/utils";
 import { Slot } from "@virtari-packages/primitives/slot";
 import {
   forwardRef,
@@ -101,7 +101,7 @@ export const BottomNavItem = forwardRef<HTMLElement, BottomNavItemProps>(
           {renderedBadge}
         </span>
         {label != null && (
-          <span className="vds-bottom-nav__label">{label}</span>
+          <span className="vds-bottom-nav__label vds-bidi">{bidiText(label)}</span>
         )}
         {children}
       </span>

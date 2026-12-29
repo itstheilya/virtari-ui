@@ -1,5 +1,5 @@
 import type { AnchorHTMLAttributes, ReactNode } from "react";
-import { cn } from "@virtari-packages/utils";
+import { bidiText, cn } from "@virtari-packages/utils";
 
 export interface LinkCellProps
   extends AnchorHTMLAttributes<HTMLAnchorElement> {
@@ -19,10 +19,10 @@ export function LinkCell({
     <a
       target={external ? "_blank" : target}
       rel={external ? "noopener noreferrer" : rel}
-      className={cn("vds-data-table-link-cell", className)}
+      className={cn("vds-data-table-link-cell vds-bidi", className)}
       {...props}
     >
-      {children}
+      {bidiText(children)}
     </a>
   );
 }

@@ -134,7 +134,7 @@ export const TagInput = forwardRef<HTMLInputElement, TagInputProps>(function Tag
         event.stopPropagation(); removeTag(i); inputRef.current?.focus();
       }}/> : null}
     </Chip>)}
-    <input {...rest} ref={mergedRef} id={inputId} form={form} className="vds-tag-input-field" type="text"
+    <input {...rest} ref={mergedRef} id={inputId} form={form} className="vds-tag-input-field vds-bidi-field" type="text"
       disabled={disabled} readOnly={readOnly || isAtMax} required={required && value.length === 0}
       aria-invalid={invalid || rest["aria-invalid"] || undefined}
       placeholder={value.length === 0 ? placeholder : undefined}

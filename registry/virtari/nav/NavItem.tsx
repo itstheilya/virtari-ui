@@ -1,4 +1,5 @@
 import { Slot } from "../../lib/primitives/slot";
+import { bidiText } from "../../lib/utils/bidiText";
 import { cn } from "../../lib/utils/cn";
 import {
   useCallback,
@@ -52,9 +53,9 @@ export interface NavLabelProps extends HTMLAttributes<HTMLSpanElement> {
   ref?: Ref<HTMLSpanElement>;
 }
 
-export function NavLabel({ className, ref, ...rest }: NavLabelProps) {
+export function NavLabel({ className, ref, children, ...rest }: NavLabelProps) {
   return (
-    <span ref={ref} className={cn("vds-nav__label", "vds-control-text", className)} {...rest} />
+    <span ref={ref} className={cn("vds-nav__label", "vds-control-text", className)} {...rest}>{bidiText(children)}</span>
   );
 }
 

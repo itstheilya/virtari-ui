@@ -259,7 +259,7 @@ function Core({ turn, format, label, labelId, children }: CoreProps) {
   return (
     <>
       <span className="vds-color-ring-value" aria-hidden="true">{format(shown)}</span>
-      {label != null ? <span id={labelId} className="vds-color-ring-label">{label}</span> : null}
+      {label != null ? <span id={labelId} className="vds-color-ring-label vds-bidi">{label}</span> : null}
     </>
   );
 }

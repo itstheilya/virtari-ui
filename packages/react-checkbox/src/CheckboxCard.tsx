@@ -77,9 +77,9 @@ export function CheckboxCard({
             </span>
           ) : null}
           <span className="vds-checkbox-card-text">
-            <span id={`${textId}-label`} className="vds-checkbox-card-label">{label}</span>
+            <span id={`${textId}-label`} className="vds-checkbox-card-label vds-bidi">{label}</span>
             {description ? (
-              <span id={`${textId}-description`} className="vds-checkbox-card-description">
+              <span id={`${textId}-description`} className="vds-checkbox-card-description vds-bidi">
                 {description}
               </span>
             ) : null}
@@ -92,13 +92,13 @@ export function CheckboxCard({
         <div className="vds-checkbox-card-body">
           <span className="vds-checkbox-card-text">
             <span className="vds-checkbox-card-label-row">
-              <span id={`${textId}-label`} className="vds-checkbox-card-label">{label}</span>
+              <span id={`${textId}-label`} className="vds-checkbox-card-label vds-bidi">{label}</span>
               {trailing ? (
                 <span id={`${textId}-trailing`} className="vds-checkbox-card-trailing">{trailing}</span>
               ) : null}
             </span>
             {description ? (
-              <span id={`${textId}-description`} className="vds-checkbox-card-description">
+              <span id={`${textId}-description`} className="vds-checkbox-card-description vds-bidi">
                 {description}
               </span>
             ) : null}

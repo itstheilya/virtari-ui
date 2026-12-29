@@ -1549,6 +1549,9 @@
   }
 
   .vds-data-table-link-cell {
+    display: inline-block;
+    max-inline-size: 100%;
+    vertical-align: bottom;
     color: var(--vds-color-primary-text, #4f46e5);
     text-decoration: none;
     overflow: hidden;

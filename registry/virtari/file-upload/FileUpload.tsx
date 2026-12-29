@@ -340,7 +340,7 @@ export function FileUploadItemName({
   const { file } = useFileUploadItemContext();
   return (
     <span
-      className={cn("vds-file-upload-item-name", className)}
+      className={cn("vds-file-upload-item-name vds-bidi", className)}
       title={file.name}
       {...props}
     >
@@ -491,9 +491,9 @@ export const FileUploadInput = forwardRef<HTMLInputElement, FileUploadInputProps
           {...props}
         />
         <span className="vds-file-upload-input-btn" aria-hidden="true">
-          {browseLabel}
+          <span className="vds-bidi">{browseLabel}</span>
         </span>
-        <span className="vds-file-upload-input-label">{label}</span>
+        <span className="vds-file-upload-input-label vds-bidi">{label}</span>
       </label>
     );
   },

@@ -1,3 +1,4 @@
+import { controlText } from "../../lib/utils/controlText";
 import { cn } from "../../lib/utils/cn";
 import type {
   HTMLAttributes,
@@ -215,7 +216,7 @@ export function TimelineOppositeContent({
       className={cn("vds-timeline-opposite", className)}
       {...props}
     >
-      {children}
+      {controlText(children, "vds-bidi")}
     </div>
   );
 }
@@ -253,7 +254,7 @@ export function TimelineTitle({
   ...props
 }: TimelineTitleProps) {
   return (
-    <h3 ref={ref} className={cn("vds-timeline-title", className)} {...props}>
+    <h3 ref={ref} className={cn("vds-timeline-title vds-bidi", className)} {...props}>
       {children}
     </h3>
   );
@@ -268,7 +269,7 @@ export function TimelineDescription({
   return (
     <p
       ref={ref}
-      className={cn("vds-timeline-description", className)}
+      className={cn("vds-timeline-description vds-bidi", className)}
       {...props}
     >
       {children}
@@ -316,7 +317,7 @@ export function TimelineBadge({
       data-tone={tone}
       {...props}
     >
-      {children}
+      {controlText(children, "vds-bidi")}
     </span>
   );
 }

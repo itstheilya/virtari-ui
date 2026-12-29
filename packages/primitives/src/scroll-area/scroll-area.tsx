@@ -109,6 +109,7 @@ const ScrollArea = React.forwardRef<ScrollAreaElement, ScrollAreaProps>(
       >
         <Primitive.div
           dir={direction}
+          data-vds-dir={dir === undefined ? "" : undefined}
           {...scrollAreaProps}
           ref={composedRefs}
           style={{

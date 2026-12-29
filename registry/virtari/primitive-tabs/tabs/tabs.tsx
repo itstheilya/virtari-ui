@@ -107,6 +107,7 @@ const Tabs = React.forwardRef<TabsElement, TabsProps>(
       >
         <Primitive.div
           dir={direction}
+          data-vds-dir={dir === undefined ? "" : undefined}
           data-orientation={orientation}
           {...tabsProps}
           ref={forwardedRef}

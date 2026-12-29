@@ -268,7 +268,7 @@
         "Text defaults to a p at size 3 and supports as=p/span/div/label/strong/em or asChild. Heading defaults to h2; set level for semantic hierarchy and size independently for visual hierarchy.",
         "Text and Heading sizes are strings 1 through 9, not sm/md/lg. Heading default sizes for levels 1–6 are 8/7/6/5/4/3.",
         "An icon beside the words goes in leftSection or rightSection of Heading and Text, without a size. It takes the size that fits the text and stays on the first line when the text wraps.",
-        "Use normal/medium/semibold/bold weights and semantic tones. Use align=start/end for directional alignment and choose leading and wrapping according to the actual content.",
+        "Use normal/medium/semibold/bold weights and semantic tones. Use align=start/end for layout alignment and choose leading and wrapping according to the actual content. In an LTR page, paragraph direction follows its first strong letter without changing the layout side; explicit dir on a text element or nested region takes precedence.",
         "truncate and nowrap may hide information visually; provide another available way to read essential full content. Use asChild with one child that accepts the forwarded props and preserves valid HTML semantics."
       ],
       "pitfalls": [

@@ -1,3 +1,4 @@
+import { controlText } from "../../lib/utils/controlText";
 import { cn } from "../../lib/utils/cn";
 import { useId, useMemo, type ComponentPropsWithoutRef, type ReactNode, type Ref } from "react";
 import { IconAlertCircle } from "../icons";
@@ -74,7 +75,7 @@ export function CheckboxGroup({
           <div className="vds-checkbox-group-header">
             {label && (
               <span id={labelId} className="vds-checkbox-group-label">
-                {label}
+                {controlText(label, "vds-bidi")}
                 {required ? (
                   <span
                     aria-hidden="true"
@@ -88,7 +89,7 @@ export function CheckboxGroup({
             {description && (
               <span
                 id={descriptionId}
-                className="vds-checkbox-group-description"
+                className="vds-checkbox-group-description vds-bidi"
               >
                 {description}
               </span>
@@ -113,7 +114,7 @@ export function CheckboxGroup({
               focusable={false}
               className="vds-checkbox-group-error-icon"
             />
-            <span>{error}</span>
+            <span className="vds-bidi">{error}</span>
           </span>
         </p>
       </div>

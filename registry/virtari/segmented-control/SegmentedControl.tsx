@@ -55,6 +55,7 @@ export function SegmentedControl({
     <RadioGroupPrimitive.Root
       ref={composedRef}
       dir={direction}
+      data-vds-dir={dir === undefined ? "" : undefined}
       orientation={orientation}
       disabled={disabled}
       data-full-width={fullWidth ? "true" : undefined}

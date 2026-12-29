@@ -1,4 +1,4 @@
-import { cn, useComposedRefs } from "@virtari-packages/utils";
+import { controlText, cn, useComposedRefs } from "@virtari-packages/utils";
 import { useRef, type ComponentRef, type Ref } from "react";
 import * as RadioGroupPrimitive from "@virtari-packages/primitives/radio-group";
 import { useRadioDirection } from "./useRadioDirection";
@@ -33,6 +33,7 @@ export function SegmentedRadio({
     <RadioGroupPrimitive.Root
       ref={composedRef}
       dir={direction}
+      data-vds-dir={dir === undefined ? "" : undefined}
       orientation={orientation}
       disabled={disabled}
       aria-invalid={error || undefined}
@@ -65,7 +66,7 @@ export function SegmentedRadioItem({
       className={cn("vds-segmented-radio-item", className)}
       {...props}
     >
-      {children}
+      {controlText(children, "vds-bidi")}
     </RadioGroupPrimitive.Item>
   );
 }

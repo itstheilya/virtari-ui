@@ -1,3 +1,4 @@
+import { controlText } from "../../lib/utils/controlText";
 import { cn } from "../../lib/utils/cn";
 import {
   useId,
@@ -80,6 +81,7 @@ export function RadioGroup({
       <RadioGroupPrimitive.Root
         ref={composedRef}
         dir={direction}
+        data-vds-dir={dir === undefined ? "" : undefined}
         id={groupId}
         name={name}
         disabled={disabled}
@@ -98,7 +100,7 @@ export function RadioGroup({
           <div className="vds-radio-group-header">
             {label && (
               <span id={labelId} className="vds-radio-group-label">
-                {label}
+                {controlText(label, "vds-bidi")}
                 {required ? (
                   <span
                     aria-hidden="true"
@@ -112,7 +114,7 @@ export function RadioGroup({
             {description && (
               <span
                 id={descriptionId}
-                className="vds-radio-group-description"
+                className="vds-radio-group-description vds-bidi"
               >
                 {description}
               </span>
@@ -137,7 +139,7 @@ export function RadioGroup({
               focusable={false}
               className="vds-radio-group-error-icon"
             />
-            <span>{error}</span>
+            <span className="vds-bidi">{error}</span>
           </span>
         </p>
       </RadioGroupPrimitive.Root>
