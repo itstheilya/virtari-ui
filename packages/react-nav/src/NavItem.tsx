@@ -1,5 +1,5 @@
 import { Slot } from "@virtari-packages/primitives/slot";
-import { cn } from "@virtari-packages/utils";
+import { bidiText, cn } from "@virtari-packages/utils";
 import {
   useCallback,
   useMemo,
@@ -52,9 +52,9 @@ export interface NavLabelProps extends HTMLAttributes<HTMLSpanElement> {
   ref?: Ref<HTMLSpanElement>;
 }
 
-export function NavLabel({ className, ref, ...rest }: NavLabelProps) {
+export function NavLabel({ className, ref, children, ...rest }: NavLabelProps) {
   return (
-    <span ref={ref} className={cn("vds-nav__label", "vds-control-text", className)} {...rest} />
+    <span ref={ref} className={cn("vds-nav__label", "vds-control-text", className)} {...rest} dir={rest.dir ?? "auto"}>{bidiText(children)}</span>
   );
 }
 

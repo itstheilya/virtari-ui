@@ -99,7 +99,7 @@ const DateFieldContent = forwardRef<HTMLDivElement, DateFieldProps>(function Dat
     >
       <input {...inputProps} ref={nativeInputRef} form={props.form} />
       {label ? (
-        <span {...labelProps} className="vds-date-field-label">
+        <span dir="auto" {...labelProps} className="vds-date-field-label vds-bidi">
           {label}
         </span>
       ) : null}
@@ -113,7 +113,7 @@ const DateFieldContent = forwardRef<HTMLDivElement, DateFieldProps>(function Dat
         ))}
       </div>
       {description ? (
-        <span {...descriptionProps} className="vds-date-field-description">
+        <span dir="auto" {...descriptionProps} className="vds-date-field-description vds-bidi">
           {description}
         </span>
       ) : null}
@@ -125,7 +125,7 @@ const DateFieldContent = forwardRef<HTMLDivElement, DateFieldProps>(function Dat
         data-empty={isInvalid && errorMessage ? undefined : ""}
         className="vds-date-field-error"
       >
-        <span className="vds-date-field-error-body">{errorMessage}</span>
+        <span dir="auto" className="vds-date-field-error-body vds-bidi">{errorMessage}</span>
       </span>
     </div>
   );

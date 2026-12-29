@@ -445,6 +445,7 @@ export function Carousel({
           {...(effect === "focus" ? { centeredSlides: true, slidesPerView: 1.4 } : undefined)}
           direction={isVertical ? "vertical" : "horizontal"}
           dir={direction}
+          data-vds-dir=""
           navigation={
             navigation
               ? {

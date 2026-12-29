@@ -231,13 +231,14 @@ export function ColorRing({
         </span>
       </div>
       <div className="vds-color-ring-core">
-        <Core turn={turn} format={formatValue} label={label} labelId={`${uid}label`}>{children}</Core>
+        <Core dir={props.dir} turn={turn} format={formatValue} label={label} labelId={`${uid}label`}>{children}</Core>
       </div>
     </div>
   );
 }
 
 interface CoreProps {
+  dir?: string;
   turn: Turn;
   format: (hue: number) => string;
   label: ReactNode;
@@ -246,7 +247,7 @@ interface CoreProps {
 }
 
 /** Apart from the ring, because it is all that renders while the bead turns by itself. */
-function Core({ turn, format, label, labelId, children }: CoreProps) {
+function Core({ dir = "auto", turn, format, label, labelId, children }: CoreProps) {
   const shown = useSyncExternalStore(turn.subscribe, () => turn.shown, () => turn.shown);
   if (children != null) {
     return (
@@ -259,7 +260,7 @@ function Core({ turn, format, label, labelId, children }: CoreProps) {
   return (
     <>
       <span className="vds-color-ring-value" aria-hidden="true">{format(shown)}</span>
-      {label != null ? <span id={labelId} className="vds-color-ring-label">{label}</span> : null}
+      {label != null ? <span id={labelId} dir={dir} className="vds-color-ring-label vds-bidi">{label}</span> : null}
     </>
   );
 }

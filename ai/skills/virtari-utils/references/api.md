@@ -23,6 +23,7 @@ Use CSS entry points only if they appear in this map. Foundation CSS packages ex
 
 - `cn` (export) from `@virtari-packages/utils`; source: `packages/utils/src/index.ts`.
 - `controlText` (export) from `@virtari-packages/utils`; source: `packages/utils/src/index.ts`.
+- `bidiText` (export) from `@virtari-packages/utils`; source: `packages/utils/src/index.ts`.
 - `getKeyboardPlatform` (export) from `@virtari-packages/utils`; source: `packages/utils/src/index.ts`.
 - `useKeyboardPlatform` (export) from `@virtari-packages/utils`; source: `packages/utils/src/index.ts`.
 - `formatCombo` (export) from `@virtari-packages/utils`; source: `packages/utils/src/index.ts`.
@@ -73,6 +74,12 @@ Use CSS entry points only if they appear in this map. Foundation CSS packages ex
 
 ## Source type declarations
 
+Source: `packages/utils/src/bidiText.ts`
+
+```tsx
+export function bidiText(children: ReactNode, className?: string, dir = "auto"): ReactNode;
+```
+
 Source: `packages/utils/src/cn.ts`
 
 ```tsx
@@ -82,7 +89,7 @@ export function cn(...classes: (string | undefined | null | false)[]): string;
 Source: `packages/utils/src/controlText.ts`
 
 ```tsx
-export function controlText(children: ReactNode): ReactNode;
+export function controlText(children: ReactNode, className = "vds-control-text", dir = "auto"): ReactNode;
 ```
 
 Source: `packages/utils/src/dragSelection.ts`
@@ -449,6 +456,7 @@ export function useTravelingHighlight(selector: string, colorProperty: string);
 
 ## Source files
 
+- `packages/utils/src/bidiText.ts`
 - `packages/utils/src/cn.ts`
 - `packages/utils/src/controlText.ts`
 - `packages/utils/src/dragSelection.ts`

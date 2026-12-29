@@ -1,3 +1,4 @@
+import { controlText } from "../../lib/utils/controlText";
 import { cn } from "../../lib/utils/cn";
 import { useComposedRefs } from "../../lib/utils/useComposedRefs";
 import { useRef, type ComponentRef, type Ref } from "react";
@@ -66,7 +67,7 @@ export function SegmentedRadioItem({
       className={cn("vds-segmented-radio-item", className)}
       {...props}
     >
-      {children}
+      {controlText(children, "vds-bidi", props.dir)}
     </RadioGroupPrimitive.Item>
   );
 }

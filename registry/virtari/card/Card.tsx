@@ -1,3 +1,4 @@
+import { bidiText } from "../../lib/utils/bidiText";
 import { cn } from "../../lib/utils/cn";
 import { useComposedRefs } from "../../lib/utils/useComposedRefs";
 import { useLiquidPress } from "../../lib/utils/useLiquidPress";
@@ -64,8 +65,9 @@ export function CardTitle({ className, ref, ...props }: CardTitleProps) {
   return (
     <h3
       ref={ref}
-      className={cn("vds-card-title", className)}
-      {...props}
+      className={cn("vds-card-title vds-bidi", className)}
+      {...props} dir={props.dir ?? "auto"}
+      children={bidiText(props.children)}
     />
   );
 }
@@ -83,8 +85,9 @@ export function CardDescription({
   return (
     <p
       ref={ref}
-      className={cn("vds-card-description", className)}
-      {...props}
+      className={cn("vds-card-description vds-bidi", className)}
+      {...props} dir={props.dir ?? "auto"}
+      children={bidiText(props.children)}
     />
   );
 }

@@ -1,3 +1,4 @@
+import { bidiText } from "../../lib/utils/bidiText";
 import { cn } from "../../lib/utils/cn";
 import { prefersReducedMotion } from "../../lib/utils/spring";
 import { useComposedRefs } from "../../lib/utils/useComposedRefs";
@@ -325,7 +326,7 @@ export function TreeViewItem({
             {icon}
           </span>
         )}
-        <span id={labelId} className="vds-tree-view-label">{label}</span>
+        <span id={labelId} dir={props.dir ?? "auto"} className="vds-tree-view-label vds-bidi">{bidiText(label)}</span>
       </div>
       {hasChildren && (
         <TreeViewContext value={{ ...context, level: level + 1 }}>

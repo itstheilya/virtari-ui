@@ -1,4 +1,4 @@
-import { cn } from "@virtari-packages/utils";
+import { controlText, cn } from "@virtari-packages/utils";
 import { useId, type ComponentPropsWithoutRef, type ReactNode, type Ref } from "react";
 import { Checkbox, type CheckboxProps } from "./Checkbox";
 import { useCheckboxGroupContext } from "./context";
@@ -31,6 +31,7 @@ export function CheckboxField({
   const resolvedSize = checkboxProps.size ?? "md";
 
   const { className: labelClassName, ...restLabelProps } = labelProps ?? {};
+  const dir = labelProps?.dir ?? checkboxProps.dir ?? "auto";
 
   return (
     <label
@@ -53,10 +54,10 @@ export function CheckboxField({
       />
       <span className="vds-checkbox-field-text">
         <span className="vds-checkbox-field-main">
-          <span id={`${textId}-label`} className="vds-checkbox-field-label">{label}</span>
+          <span id={`${textId}-label`} className="vds-checkbox-field-label">{controlText(label, "vds-bidi", dir)}</span>
         </span>
         {description ? (
-          <span id={`${textId}-description`} className="vds-checkbox-field-description">{description}</span>
+          <span id={`${textId}-description`} dir={dir} className="vds-checkbox-field-description vds-bidi">{description}</span>
         ) : null}
       </span>
     </label>

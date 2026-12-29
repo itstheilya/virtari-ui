@@ -152,7 +152,8 @@
 
   /* The label is a flex box, where an ellipsis cannot form, so the text box
      inside draws it. Clipping only the inline axis keeps the trimmed glyphs whole. */
-  .vds-chip-label > .vds-control-text {
+  .vds-chip-label > :is(.vds-control-text, .vds-bidi) {
+    min-inline-size: 0;
     overflow-x: clip;
     text-overflow: ellipsis;
   }

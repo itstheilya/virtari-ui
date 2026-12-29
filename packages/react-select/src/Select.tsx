@@ -1,15 +1,11 @@
 import { createContext, useContext, forwardRef, useRef } from "react";
-import { cn, useDirection, useComposedRefs, useTravelingHighlight } from "@virtari-packages/utils";
+import { bidiText, cn, useDirection, useComposedRefs, useTravelingHighlight } from "@virtari-packages/utils";
 import type { ComponentRef, MouseEvent, ReactNode, Ref } from "react";
 import * as SelectPrimitive from "@virtari-packages/primitives/select";
 import { DirectionProvider } from "@virtari-packages/primitives/direction";
 import { IconCheck, IconChevronDown, IconLoader2, IconX } from "@virtari-packages/react-icons";
 
-/* ── Root ──
- * Auto-threads the active text direction so the select primitive's keyboard navigation,
- * type-ahead, and listbox popover placement flip under RTL. DirectionProvider
- * is the designated channel; Root doesn't accept `dir` directly. Explicit
- * `dir` still wins. */
+/* Resolve layout direction and honor explicit dir. */
 export interface SelectProps
   extends React.ComponentPropsWithoutRef<typeof SelectPrimitive.Root> {
   /** Reading direction. Defaults to the document's active direction. */
@@ -23,14 +19,18 @@ export function Select({ dir, ...props }: SelectProps) {
   return (
     <DirectionProvider dir={dir ?? autoDir}>
       <SelectDisabledContext.Provider value={props.disabled ?? false}>
-        <SelectPrimitive.Root {...props} />
+        <SelectPrimitive.Root {...props} dir={dir} />
       </SelectDisabledContext.Provider>
     </DirectionProvider>
   );
 }
 
 export const SelectGroup = SelectPrimitive.Group;
-export const SelectValue = SelectPrimitive.Value;
+export const SelectValue = forwardRef<ComponentRef<typeof SelectPrimitive.Value>, React.ComponentPropsWithoutRef<typeof SelectPrimitive.Value>>(
+  function SelectValue({ children, placeholder, ...props }, ref) {
+    return <SelectPrimitive.Value {...props} ref={ref} placeholder={bidiText(placeholder)}>{bidiText(children)}</SelectPrimitive.Value>;
+  },
+);
 
 /* ── Shared types ── */
 export type SelectSize = "2xs" | "xs" | "sm" | "md" | "lg" | "xl" | "2xl";
@@ -163,7 +163,7 @@ export const SelectItem = forwardRef<ComponentRef<typeof SelectPrimitive.Item>, 
       className={cn("vds-select-item", className)}
       {...props}
     >
-      <SelectPrimitive.ItemText>{children}</SelectPrimitive.ItemText>
+      <SelectPrimitive.ItemText dir={props.dir ?? "auto"}>{bidiText(children)}</SelectPrimitive.ItemText>
       <SelectPrimitive.ItemIndicator className="vds-select-item-indicator">
         <IconCheck size={12} stroke={2} aria-hidden focusable={false} />
       </SelectPrimitive.ItemIndicator>
@@ -181,8 +181,9 @@ export const SelectLabel = forwardRef<ComponentRef<typeof SelectPrimitive.Label>
   return (
     <SelectPrimitive.Label
       ref={ref}
-      className={cn("vds-select-label", className)}
-      {...props}
+      className={cn("vds-select-label vds-bidi", className)}
+      {...props} dir={props.dir ?? "auto"}
+      children={bidiText(props.children)}
     />
   );
 });
@@ -217,8 +218,8 @@ export function SelectEmpty({ className, children, ref, ...props }: SelectEmptyP
     <div
       ref={ref}
       role="presentation"
-      className={cn("vds-select-empty", className)}
-      {...props}
+      className={cn("vds-select-empty vds-bidi", className)}
+      {...props} dir={props.dir ?? "auto"}
     >
       {children}
     </div>

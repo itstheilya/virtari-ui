@@ -1,3 +1,4 @@
+import { controlText } from "../../lib/utils/controlText";
 import { cn } from "../../lib/utils/cn";
 import type { ComponentRef, Ref } from "react";
 import * as RadioGroupPrimitive from "../../lib/primitives/radio-group";
@@ -59,7 +60,7 @@ export function PillRadioItem({
       className={cn("vds-pill-radio-item", className)}
       {...props}
     >
-      {children}
+      {controlText(children, "vds-bidi", props.dir)}
     </RadioGroupPrimitive.Item>
   );
 }

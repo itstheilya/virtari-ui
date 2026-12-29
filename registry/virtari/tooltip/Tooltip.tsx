@@ -1,4 +1,5 @@
 import { cn } from "../../lib/utils/cn";
+import { controlText } from "../../lib/utils/controlText";
 import { useDirection } from "../../lib/utils/useDirection";
 import type { ComponentRef, Ref } from "react";
 import * as TooltipPrimitive from "../../lib/primitives/tooltip";
@@ -84,7 +85,7 @@ export function TooltipContent({
         className={cn("vds-tooltip-content", className)}
         {...props}
       >
-        {children}
+        {controlText(children, "vds-bidi", props.dir)}
         {arrow ? <TooltipPrimitive.Arrow className="vds-tooltip-arrow" /> : null}
       </TooltipPrimitive.Content>
     </TooltipPrimitive.Portal>

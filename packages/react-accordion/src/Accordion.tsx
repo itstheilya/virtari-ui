@@ -226,7 +226,7 @@ export function AccordionTrigger({
           data-icon-position={iconPosition}
           {...props}
         >
-          <span className="vds-accordion-trigger-label">{children}</span>
+          <span dir={props.dir ?? "auto"} className="vds-accordion-trigger-label vds-bidi">{children}</span>
           <AccordionIndicator type={iconType} />
         </AccordionPrimitive.Trigger>
       </HeadingTag>

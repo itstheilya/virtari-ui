@@ -33,6 +33,7 @@ export const Textarea = forwardRef<HTMLTextAreaElement, TextareaProps>(function 
   onKeyDown,
   ...props
 }, ref) {
+  const plainText = !/\b(?:street-address|address-line[123]|address-level[1-4]|postal-code)\b/i.test(props.autoComplete ?? "");
   const localRef = useRef<HTMLTextAreaElement>(null);
   const lastPulseAt = useRef(0);
 
@@ -68,7 +69,7 @@ export const Textarea = forwardRef<HTMLTextAreaElement, TextareaProps>(function 
   return (
     <textarea
       ref={mergedRef}
-      className={cn("vds-textarea", className)}
+      className={cn("vds-textarea", plainText && "vds-bidi-field", className)}
       data-size={size ?? inputSize ?? "md"}
       onKeyDown={handleKeyDown}
       {...props}

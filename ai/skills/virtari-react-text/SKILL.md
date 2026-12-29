@@ -22,7 +22,7 @@ Use the existing package and its composition API. Verify the installed version a
 - Text defaults to a p at size 3 and supports as=p/span/div/label/strong/em or asChild. Heading defaults to h2; set level for semantic hierarchy and size independently for visual hierarchy.
 - Text and Heading sizes are strings 1 through 9, not sm/md/lg. Heading default sizes for levels 1–6 are 8/7/6/5/4/3.
 - An icon beside the words goes in leftSection or rightSection of Heading and Text, without a size. It takes the size that fits the text and stays on the first line when the text wraps.
-- Use normal/medium/semibold/bold weights and semantic tones. Use align=start/end for directional alignment and choose leading and wrapping according to the actual content.
+- Use normal/medium/semibold/bold weights and semantic tones. Use align=start/end for layout alignment and choose leading and wrapping according to the actual content. In either page direction, text boxes follow their first strong letter while retaining the layout side. Explicit dir on the text component takes precedence. Separate text elements can independently choose direction.
 - truncate and nowrap may hide information visually; provide another available way to read essential full content. Use asChild with one child that accepts the forwarded props and preserves valid HTML semantics.
 
 ## Known limits and mistakes to avoid

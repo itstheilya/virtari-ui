@@ -1,3 +1,5 @@
+import { bidiText } from "../../lib/utils/bidiText";
+import { controlText } from "../../lib/utils/controlText";
 import { cn } from "../../lib/utils/cn";
 import { useComposedRefs } from "../../lib/utils/useComposedRefs";
 import { useDirection } from "../../lib/utils/useDirection";
@@ -9,10 +11,7 @@ import { DirectionProvider } from "../../lib/primitives/direction";
 const HIGHLIGHTED = "[data-highlighted]";
 const HIGHLIGHT_COLOR = "--dropdown-menu-item-bg-highlighted";
 
-/* ── Root ──
- * Auto-threads the active text direction into the menu primitive so submenu placement,
- * focus traversal, and arrow-key navigation flip under RTL. Consumers can
- * still override by passing `dir`. */
+/* Resolve menu placement and keyboard direction. Explicit dir takes precedence. */
 export interface DropdownMenuProps
   extends React.ComponentPropsWithoutRef<typeof DropdownMenuPrimitive.Root> {
   /** Reading direction. Defaults to the document's active direction. */
@@ -23,7 +22,7 @@ export function DropdownMenu({ dir, ...props }: DropdownMenuProps) {
   const autoDir = useDirection();
   return (
     <DirectionProvider dir={dir ?? autoDir}>
-      <DropdownMenuPrimitive.Root {...props} />
+      <DropdownMenuPrimitive.Root {...props} dir={dir} />
     </DirectionProvider>
   );
 }
@@ -65,6 +64,7 @@ export interface DropdownMenuItemProps
 export function DropdownMenuItem({
   className,
   ref,
+  children,
   ...props
 }: DropdownMenuItemProps) {
   return (
@@ -72,7 +72,9 @@ export function DropdownMenuItem({
       ref={ref}
       className={cn("vds-dropdown-menu-item", className)}
       {...props}
-    />
+    >
+      {props.asChild ? children : controlText(bidiText(children, "vds-bidi", props.dir), "vds-bidi", props.dir)}
+    </DropdownMenuPrimitive.Item>
   );
 }
 
@@ -96,7 +98,7 @@ export function DropdownMenuSubTrigger({
       className={cn("vds-dropdown-menu-item", className)}
       {...props}
     >
-      {children}
+      {controlText(bidiText(children, "vds-bidi", props.dir), "vds-bidi", props.dir)}
       <svg
         className="vds-dropdown-menu-sub-chevron"
         width="12"
@@ -204,8 +206,8 @@ export function DropdownMenuLabel({
   return (
     <DropdownMenuPrimitive.Label
       ref={ref}
-      className={cn("vds-dropdown-menu-label", className)}
-      {...props}
+      className={cn("vds-dropdown-menu-label vds-bidi", className)}
+      {...props} dir={props.dir ?? "auto"}
     />
   );
 }

@@ -1,3 +1,4 @@
+import { bidiText } from "../../lib/utils/bidiText";
 import { cn } from "../../lib/utils/cn";
 import { controlText } from "../../lib/utils/controlText";
 import { useComposedRefs } from "../../lib/utils/useComposedRefs";
@@ -68,9 +69,9 @@ export function Chip({
       data-motion={motion}
       aria-disabled={disabled || undefined}
       {...props}
-    >{asChild && isValidElement<{children?: ReactNode; disabled?: boolean}>(children)
-      ? cloneElement(children, disabled && children.type === "button" ? { disabled: true } : {}, controlText(children.props.children))
-      : asChild ? children : controlText(children)}</Comp>
+    >{asChild && isValidElement<{children?: ReactNode; disabled?: boolean; dir?: string}>(children)
+      ? cloneElement(children, disabled && children.type === "button" ? { disabled: true } : {}, controlText(bidiText(children.props.children, "vds-control-text", children.props.dir ?? props.dir), undefined, children.props.dir ?? props.dir))
+      : asChild ? children : controlText(bidiText(children, "vds-control-text", props.dir), undefined, props.dir)}</Comp>
     </ChipDisabledContext.Provider>
   );
 }
@@ -112,7 +113,7 @@ export function ChipLabel({ className, ref, children, ...props }: ChipLabelProps
       ref={ref}
       className={cn("vds-chip-label", className)}
       {...props}
-    >{controlText(children)}</span>
+    >{controlText(bidiText(children, "vds-control-text", props.dir), undefined, props.dir)}</span>
   );
 }
 

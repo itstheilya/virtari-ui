@@ -53,3 +53,9 @@ Open `/tests/form-geometry.html`. The fixture automatically checks seven sizes, 
 ## Charts
 
 `/tests/charts-quality.html` shows every chart demo with fixed data. Combine `?theme=light|dark|dark-oled`, `&surface=tonal|bordered|elevated|glass|liquid-glass`, `&dir=rtl` and `&only=line,area` to check one state at a time. Try hover, dragging across the revenue chart, arrow keys inside a focused plot, legend toggles, the table view and reduced motion.
+
+## Mixed-script text direction
+
+Open `/tests/text-direction-quality.html`. The fixture checks Persian, Arabic, Hebrew and English punctuation order, layout alignment, English geometry, explicit component direction, native input values and representative labels. The LTR and RTL truncation sections include one-line and two-line Persian names with and without a sole implicit bdi, an English name, Card title, DataTable text cell, menu item, tab, portalled Select value, breadcrumb and an icon/text row. The checks measure the first letter at the reading start within the clipping box and verify overflow. Inspect the painted ellipses in Chromium, WebKit and Firefox, and capture both truncation sections. Type alternating Persian and English into the ordinary fields and check the specialized fields and empty RTL fields. Repeat at 375, 768 and 1280px in light and dark.
+
+Run the source-level direction helpers with `node --test scripts/tests/text-direction.test.mjs` from the repository root.

@@ -1,6 +1,7 @@
 import { Avatar } from "../../avatar";
 import type { AvatarColor, AvatarSize } from "../../avatar";
 import type { ReactNode } from "react";
+import { bidiText } from "../../../lib/utils/bidiText";
 import { cn } from "../../../lib/utils/cn";
 
 export interface AvatarCellProps {
@@ -40,11 +41,11 @@ export function AvatarCell({
       {(primary || secondary) && (
         <div className="vds-data-table-avatar-cell-text">
           {primary && (
-            <span className="vds-data-table-avatar-cell-primary">{primary}</span>
+            <span dir="auto" className="vds-data-table-avatar-cell-primary vds-bidi">{bidiText(primary)}</span>
           )}
           {secondary && (
-            <span className="vds-data-table-avatar-cell-secondary">
-              {secondary}
+            <span dir="auto" className="vds-data-table-avatar-cell-secondary vds-bidi">
+              {bidiText(secondary)}
             </span>
           )}
         </div>

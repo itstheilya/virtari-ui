@@ -180,6 +180,10 @@
     transition: scale var(--vds-spring-press-duration, 300ms)
       var(--vds-spring-press, ease-out);
   }
+  .vds-tabs-trigger-content > .vds-control-text {
+    overflow: clip visible;
+    text-overflow: ellipsis;
+  }
   .vds-tabs-trigger:active > .vds-tabs-trigger-content {
     transition: scale var(--vds-spring-quick-duration, 190ms)
       var(--vds-spring-quick, ease-out);

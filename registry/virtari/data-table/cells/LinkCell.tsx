@@ -1,4 +1,5 @@
 import type { AnchorHTMLAttributes, ReactNode } from "react";
+import { bidiText } from "../../../lib/utils/bidiText";
 import { cn } from "../../../lib/utils/cn";
 
 export interface LinkCellProps
@@ -19,10 +20,10 @@ export function LinkCell({
     <a
       target={external ? "_blank" : target}
       rel={external ? "noopener noreferrer" : rel}
-      className={cn("vds-data-table-link-cell", className)}
-      {...props}
+      className={cn("vds-data-table-link-cell vds-bidi", className)}
+      {...props} dir={props.dir ?? "auto"}
     >
-      {children}
+      {bidiText(children)}
     </a>
   );
 }

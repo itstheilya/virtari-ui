@@ -152,7 +152,7 @@ function ChartLegend({ items, hidden, focus, onFocusChange, onToggle, marker }: 
               style={{ "--_series": seriesColor(item, index) } as CSSProperties}
               aria-hidden="true"
             />
-            <span className="vds-chart-legend-label">{seriesLabel(item)}</span>
+            <span dir="auto" className="vds-chart-legend-label vds-bidi">{seriesLabel(item)}</span>
             {item.value !== undefined && <span className="vds-chart-legend-value">{item.value}</span>}
           </>
         );

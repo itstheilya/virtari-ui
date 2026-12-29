@@ -92,6 +92,7 @@ Source: `packages/react-dropdown-menu/src/DropdownMenu.tsx`
 export function DropdownMenuItem({
   className,
   ref,
+  children,
   ...props
 }: DropdownMenuItemProps);
 ```

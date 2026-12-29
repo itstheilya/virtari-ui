@@ -1,6 +1,6 @@
 import type { ReactNode } from "react";
 import { CopyButton } from "@virtari-packages/react-copy-button";
-import { cn } from "@virtari-packages/utils";
+import { bidiText, cn } from "@virtari-packages/utils";
 
 export interface CopyableCellProps {
   children: ReactNode;
@@ -31,7 +31,7 @@ export function CopyableCell({
 }: CopyableCellProps) {
   return (
     <span className={cn("vds-data-table-copyable-cell", className)}>
-      <span className="vds-data-table-copyable-cell-content">{children}</span>
+      <span dir="auto" className="vds-data-table-copyable-cell-content vds-bidi">{bidiText(children)}</span>
       <CopyButton
         text={copyText ?? extractText(children)}
         copyButtonSize="2xs"

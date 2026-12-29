@@ -1,4 +1,4 @@
-import { cn } from "@virtari-packages/utils";
+import { controlText, cn } from "@virtari-packages/utils";
 import {
   useId,
   useMemo,
@@ -98,7 +98,7 @@ export function RadioGroup({
           <div className="vds-radio-group-header">
             {label && (
               <span id={labelId} className="vds-radio-group-label">
-                {label}
+                {controlText(label, "vds-bidi", dir)}
                 {required ? (
                   <span
                     aria-hidden="true"
@@ -112,7 +112,7 @@ export function RadioGroup({
             {description && (
               <span
                 id={descriptionId}
-                className="vds-radio-group-description"
+                dir={dir ?? "auto"} className="vds-radio-group-description vds-bidi"
               >
                 {description}
               </span>
@@ -137,7 +137,7 @@ export function RadioGroup({
               focusable={false}
               className="vds-radio-group-error-icon"
             />
-            <span>{error}</span>
+            <span dir={dir ?? "auto"} className="vds-bidi">{error}</span>
           </span>
         </p>
       </RadioGroupPrimitive.Root>

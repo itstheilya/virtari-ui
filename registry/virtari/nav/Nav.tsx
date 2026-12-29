@@ -108,6 +108,7 @@ export function Nav({
       matchStrategy,
       collapsed,
       direction,
+      explicitDirection: rest.dir !== undefined,
     }),
     [
       orientation,
@@ -118,6 +119,7 @@ export function Nav({
       matchStrategy,
       collapsed,
       direction,
+      rest.dir,
     ],
   );
 

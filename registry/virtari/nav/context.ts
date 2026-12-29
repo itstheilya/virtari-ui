@@ -54,6 +54,7 @@ export interface NavContextValue {
   collapsed: boolean;
   /** Resolved text direction, used to place and mark up portaled submenus. */
   direction?: "ltr" | "rtl";
+  explicitDirection?: boolean;
 }
 
 export const NAV_DEFAULT: NavContextValue = {

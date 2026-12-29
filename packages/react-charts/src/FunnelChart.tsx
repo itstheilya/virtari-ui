@@ -79,9 +79,9 @@ function FunnelPlot({ data, color, kept, overall, state, tight, onSelect }: {
           <li key={stage.key} data-dim={(active !== null && active !== i) || undefined} onPointerEnter={() => point(i)}>
             {i > 0 && <span className="vds-chart-funnel-kept">{kept[i]}</span>}
             <Stage onPress={onSelect && (() => onSelect(stage, i))} onFocus={() => point(i)} onBlur={() => point(null)}>
-              <span className="vds-chart-funnel-name">{seriesLabel(stage)}</span>
+              <span dir="auto" className="vds-chart-funnel-name vds-bidi">{seriesLabel(stage)}</span>
               <span className="vds-chart-funnel-value">{tight(stage.value)}</span>
-              <span className="vds-chart-caption">{overall[i]}</span>
+              <span dir="auto" className="vds-chart-caption vds-bidi">{overall[i]}</span>
             </Stage>
           </li>
         ))}

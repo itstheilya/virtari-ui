@@ -1,4 +1,4 @@
-import { useEffect, useRef } from "react";
+import { createElement, useEffect, useRef } from "react";
 import {
   getCoreRowModel,
   getExpandedRowModel,
@@ -186,6 +186,7 @@ export function useDataTable<TData, TValue = unknown>(
       expanded: expandedState,
       rowPinning: rowPinningState,
     },
+    defaultColumn: { cell: ({ renderValue }) => createElement("span", { dir: "auto", className: "vds-bidi" }, renderValue()?.toString() ?? null) },
     columnResizeMode,
     enableColumnResizing: true,
     enableRowSelection: true,

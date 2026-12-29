@@ -326,6 +326,7 @@ export function TableCell({
   wrap,
   sticky,
   ref,
+  children,
   ...props
 }: TableCellProps);
 ```
@@ -342,7 +343,7 @@ export interface TableCaptionProps
 Source: `packages/react-table/src/Table.tsx`
 
 ```tsx
-export function TableCaption({ className, ref, ...props }: TableCaptionProps);
+export function TableCaption({ className, ref, children, ...props }: TableCaptionProps);
 ```
 
 ## Source files

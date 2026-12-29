@@ -185,6 +185,13 @@
     display: none;
   }
   .vds-command-group [cmdk-group-heading] {
+    @supports (text-align: match-parent) or (text-align: -webkit-match-parent) {
+      &:where(:dir(ltr):not([dir], [dir=rtl] *, [dir=auto] *, [dir]:not(:root, [data-vds-dir]) *)) {
+        unicode-bidi: plaintext;
+        text-align: -webkit-match-parent;
+        text-align: match-parent;
+      }
+    }
     padding-inline: var(--vds-command-group-heading-padding-inline);
     padding-block: var(--vds-command-group-heading-padding-block);
     color: var(--vds-command-group-heading-fg);
@@ -242,7 +249,7 @@
     text-overflow: ellipsis;
     white-space: nowrap;
   }
-  .vds-command-item-label > .vds-control-text {
+  .vds-command-item-label > :is(.vds-control-text, .vds-bidi) {
     min-inline-size: 0;
     overflow: clip visible;
     text-overflow: ellipsis;

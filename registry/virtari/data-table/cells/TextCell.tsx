@@ -1,4 +1,5 @@
 import type { ReactNode } from "react";
+import { bidiText } from "../../../lib/utils/bidiText";
 import { cn } from "../../../lib/utils/cn";
 
 export interface TextCellProps {
@@ -26,9 +27,9 @@ export function TextCell({
       data-weight={weight}
       data-muted={muted ? "" : undefined}
       data-truncate={truncate ? "" : undefined}
-      className={cn("vds-data-table-text-cell", className)}
+      dir="auto" className={cn("vds-data-table-text-cell vds-bidi", className)}
     >
-      {value ?? "—"}
+      {bidiText(value ?? "—")}
     </span>
   );
 }

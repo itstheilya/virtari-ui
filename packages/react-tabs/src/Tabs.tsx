@@ -1,4 +1,4 @@
-import { cn, controlText, useDirection } from "@virtari-packages/utils";
+import { bidiText, cn, controlText, useDirection } from "@virtari-packages/utils";
 import { useDirection as usePrimitiveDirection } from "@virtari-packages/primitives/direction";
 import {
   useContext,
@@ -93,6 +93,7 @@ export function Tabs({
       <TabsPrimitive.Root
         ref={mergeRefs(rootRef, ref, node => { parentRef.current = node?.parentElement ?? null; })}
         dir={direction}
+        data-vds-dir={dir === undefined ? "" : undefined}
         orientation={effectiveOrientation}
         className={cn("vds-tabs", className)}
         {...props}
@@ -164,7 +165,7 @@ export function TabsTrigger({
       className={cn("vds-tabs-trigger", className)}
       {...props}
     >
-      <span className="vds-tabs-trigger-content">{controlText(children)}</span>
+      <span className="vds-tabs-trigger-content">{controlText(bidiText(children, "vds-control-text", props.dir), undefined, props.dir)}</span>
     </TabsPrimitive.Trigger>
   );
 }

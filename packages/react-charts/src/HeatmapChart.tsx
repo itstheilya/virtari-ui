@@ -99,7 +99,7 @@ function HeatGrid({ rows, columns, values, max, columnLabels, variant, labels, d
       >
         {rows.map((row, r) => (
           <div key={row} className="vds-chart-heat-row" aria-hidden="true">
-            <span className="vds-chart-heat-label">{row}</span>
+            <span dir="auto" className="vds-chart-heat-label vds-bidi">{row}</span>
             {columns.map((column, c) => {
               const value = values.get(`${row}\n${column}`);
               return (
@@ -120,7 +120,7 @@ function HeatGrid({ rows, columns, values, max, columnLabels, variant, labels, d
           </div>
         ))}
         <div className="vds-chart-heat-row" aria-hidden="true">
-          <span className="vds-chart-heat-label" />
+          <span dir="auto" className="vds-chart-heat-label vds-bidi" />
           {columns.map((column) => <span key={column} className="vds-chart-heat-column"><span>{columnLabels ? columnLabels[column] : column}</span></span>)}
         </div>
       </div>

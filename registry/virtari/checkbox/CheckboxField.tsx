@@ -1,3 +1,4 @@
+import { controlText } from "../../lib/utils/controlText";
 import { cn } from "../../lib/utils/cn";
 import { useId, type ComponentPropsWithoutRef, type ReactNode, type Ref } from "react";
 import { Checkbox, type CheckboxProps } from "./Checkbox";
@@ -31,6 +32,7 @@ export function CheckboxField({
   const resolvedSize = checkboxProps.size ?? "md";
 
   const { className: labelClassName, ...restLabelProps } = labelProps ?? {};
+  const dir = labelProps?.dir ?? checkboxProps.dir ?? "auto";
 
   return (
     <label
@@ -53,10 +55,10 @@ export function CheckboxField({
       />
       <span className="vds-checkbox-field-text">
         <span className="vds-checkbox-field-main">
-          <span id={`${textId}-label`} className="vds-checkbox-field-label">{label}</span>
+          <span id={`${textId}-label`} className="vds-checkbox-field-label">{controlText(label, "vds-bidi", dir)}</span>
         </span>
         {description ? (
-          <span id={`${textId}-description`} className="vds-checkbox-field-description">{description}</span>
+          <span id={`${textId}-description`} dir={dir} className="vds-checkbox-field-description vds-bidi">{description}</span>
         ) : null}
       </span>
     </label>

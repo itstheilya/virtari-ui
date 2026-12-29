@@ -1,4 +1,4 @@
-import { cn } from "@virtari-packages/utils";
+import { controlText, cn } from "@virtari-packages/utils";
 import type { ComponentRef, Ref } from "react";
 import * as RadioGroupPrimitive from "@virtari-packages/primitives/radio-group";
 import { useRadioDirection } from "./useRadioDirection";
@@ -59,7 +59,7 @@ export function PillRadioItem({
       className={cn("vds-pill-radio-item", className)}
       {...props}
     >
-      {children}
+      {controlText(children, "vds-bidi", props.dir)}
     </RadioGroupPrimitive.Item>
   );
 }

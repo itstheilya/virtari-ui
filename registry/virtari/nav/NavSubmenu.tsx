@@ -111,6 +111,7 @@ export function NavSubmenu({
           ref={setFloatingRef}
           id={id}
           dir={navCtx.direction}
+          data-vds-dir={rest.dir === undefined && !navCtx.explicitDirection ? "" : undefined}
           className={cn("vds-nav__submenu", className)}
           data-mode="popover"
           data-collapsed-root={navCtx.collapsed ? "true" : undefined}
@@ -125,7 +126,7 @@ export function NavSubmenu({
           <PanelMotion panelRef={panelRef} ctx={ctx} />
           {showPopoverHeading ? (
             <div className="vds-nav__popover-header">
-              <span id={headingId} className="vds-nav__popover-title">
+              <span id={headingId} dir={rest.dir ?? "auto"} className="vds-nav__popover-title vds-bidi">
                 {popoverHeading}
               </span>
             </div>
@@ -237,6 +238,7 @@ export function NavMega({
           ref={setFloatingRef}
           id={id}
           dir={navCtx.direction}
+          data-vds-dir={rest.dir === undefined && !navCtx.explicitDirection ? "" : undefined}
           className={cn("vds-nav__mega", className)}
           data-columns
           data-collapsed-root={navCtx.collapsed ? "true" : undefined}
@@ -252,7 +254,7 @@ export function NavMega({
           <PanelMotion panelRef={panelRef} ctx={ctx} />
           {showPopoverHeading ? (
             <div className="vds-nav__popover-header">
-              <span id={headingId} className="vds-nav__popover-title">
+              <span id={headingId} dir={rest.dir ?? "auto"} className="vds-nav__popover-title vds-bidi">
                 {popoverHeading}
               </span>
             </div>
@@ -285,7 +287,7 @@ export function NavMegaSection({
       {...rest}
     >
       {heading != null && (
-        <span className="vds-nav__mega-section-title">{heading}</span>
+        <span dir={rest.dir ?? "auto"} className="vds-nav__mega-section-title vds-bidi">{heading}</span>
       )}
       {children}
     </div>

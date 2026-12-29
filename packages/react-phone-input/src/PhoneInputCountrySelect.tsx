@@ -175,7 +175,7 @@ export function PhoneInputCountrySelect({
                 <ComboboxItem key={item.value} value={item.value}>
                   <span className="vds-phone-input-option">
                     <Flag code={entry.code as CountryCode} size="sm" className="vds-phone-input-flag" />
-                    <span className="vds-phone-input-option-name">{entry.names[resolvedLocale]}</span>
+                    <span dir="auto" className="vds-phone-input-option-name vds-bidi">{entry.names[resolvedLocale]}</span>
                     <span className="vds-phone-input-option-dial">
                       <bdi dir="ltr">{entry.dialCode}</bdi>
                     </span>

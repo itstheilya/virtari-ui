@@ -121,7 +121,7 @@ export function PasswordStrengthMeter({
       {showRequirements ? (
         <>
           {requirementsLabel ? (
-            <div className="vds-password-requirements-label">
+            <div dir={props.dir ?? "auto"} className="vds-password-requirements-label vds-bidi">
               {requirementsLabel}
             </div>
           ) : null}
@@ -135,7 +135,7 @@ export function PasswordStrengthMeter({
                 <span className="vds-password-requirement-icon" aria-hidden>
                   <IconCheck size={9} stroke={3} />
                 </span>
-                <span>{requirement.label}</span>
+                <span dir={props.dir ?? "auto"} className="vds-bidi">{requirement.label}</span>
               </li>
             ))}
           </ul>
@@ -145,8 +145,8 @@ export function PasswordStrengthMeter({
       {showStrengthBar ? (
         <div className="vds-password-strength-meter">
           <div className="vds-password-strength-header">
-            <span className="vds-password-strength-title">{label}</span>
-            <span className="vds-password-strength-value" aria-live="polite">
+            <span dir={props.dir ?? "auto"} className="vds-password-strength-title vds-bidi">{label}</span>
+            <span dir={props.dir ?? "auto"} className="vds-password-strength-value vds-bidi" aria-live="polite">
               {resolvedLabel}
             </span>
           </div>

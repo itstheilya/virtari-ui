@@ -56,7 +56,7 @@ export function RankChart({ data, limit = 8, color = 1, onSelect, ...frame }: Ra
               <>
                 <span className="vds-chart-rank-bar" aria-hidden="true" />
                 {item.media}
-                <span className="vds-chart-rank-name">{seriesLabel(item)}</span>
+                <span dir="auto" className="vds-chart-rank-name vds-bidi">{seriesLabel(item)}</span>
                 <ChartValue value={item.value} format={frame.format} locale={frame.locale} />
               </>
             );

@@ -266,7 +266,7 @@ export function PaginationPageSize({
   const effectiveSize = (size ?? rootSize) as SelectSize;
   return (
     <div className={cn("vds-pagination-page-size", className)}>
-      <span id={labelId} className="vds-pagination-page-size-label">
+      <span id={labelId} dir="auto" className="vds-pagination-page-size-label vds-bidi">
         {label}
       </span>
       <Select

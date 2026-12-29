@@ -1,4 +1,4 @@
-import { cn, useComposedRefs, bindListMotion } from "@virtari-packages/utils";
+import { bidiText, cn, controlText, useComposedRefs, bindListMotion } from "@virtari-packages/utils";
 import {
   createContext,
   useContext,
@@ -348,7 +348,7 @@ export function TableHead({
       onKeyDown={handleKeyDown}
       {...props}
     >
-      {children}
+      {numeric || children == null ? children : <span dir={props.dir ?? "auto"} className="vds-bidi">{bidiText(children)}</span>}
       {sortable && (
         <span className="vds-table__sort-indicator" aria-hidden="true">
           {sortIndicator ?? defaultSortIndicator}
@@ -382,8 +382,11 @@ export function TableCell({
   wrap,
   sticky,
   ref,
+  children,
   ...props
 }: TableCellProps) {
+  const text = bidiText(children);
+  const textCell = text !== children || typeof text === "string" || typeof text === "number";
   return (
     <td
       ref={ref}
@@ -393,7 +396,9 @@ export function TableCell({
       data-wrap={wrap || undefined}
       data-sticky={sticky}
       {...props}
-    />
+    >
+      {numeric || children == null ? children : <div dir={textCell ? props.dir ?? "auto" : undefined} className={textCell ? "vds-bidi" : undefined}>{textCell ? text : controlText(text, "vds-bidi", props.dir)}</div>}
+    </td>
   );
 }
 
@@ -410,7 +415,7 @@ export interface TableCaptionProps
   ref?: Ref<HTMLTableCaptionElement>;
 }
 
-export function TableCaption({ className, ref, ...props }: TableCaptionProps) {
+export function TableCaption({ className, ref, children, ...props }: TableCaptionProps) {
   const { captionId } = useContext(TableContext);
   return (
     <caption
@@ -418,6 +423,8 @@ export function TableCaption({ className, ref, ...props }: TableCaptionProps) {
       id={captionId}
       className={cn("vds-table__caption", className)}
       {...props}
-    />
+    >
+      {children == null ? children : <span dir={props.dir ?? "auto"} className="vds-bidi">{bidiText(children)}</span>}
+    </caption>
   );
 }

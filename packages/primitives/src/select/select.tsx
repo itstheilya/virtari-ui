@@ -352,7 +352,7 @@ interface SelectValueProps extends Omit<PrimitiveSpanProps, 'placeholder'> {
 
 const SelectValue = React.forwardRef<SelectValueElement, SelectValueProps>(
   (props: ScopedProps<SelectValueProps>, forwardedRef) => {
-    // We ignore `className` and `style` as this part shouldn't be styled.
+    // Value styling belongs to the trigger.
     const { __scopeSelect, className, style, children, placeholder = '', ...valueProps } = props;
     const context = useSelectContext(VALUE_NAME, __scopeSelect);
     const { onValueNodeHasChildrenChange } = context;
@@ -363,15 +363,17 @@ const SelectValue = React.forwardRef<SelectValueElement, SelectValueProps>(
       onValueNodeHasChildrenChange(hasChildren);
     }, [onValueNodeHasChildrenChange, hasChildren]);
 
+    const text = shouldShowPlaceholder(context.value) ? placeholder : children;
     return (
       <Primitive.span
+        className="vds-bidi"
         {...valueProps}
+        dir={valueProps.dir ?? "auto"}
         ref={composedRefs}
-        // we don't want events from the portalled `SelectValue` children to bubble
-        // through the item they came from
+        // Portalled value text must not bubble item pointer events.
         style={{ pointerEvents: 'none' }}
       >
-        {shouldShowPlaceholder(context.value) ? <>{placeholder}</> : children}
+        {text}
       </Primitive.span>
     );
   }
@@ -1473,7 +1475,7 @@ const SelectItemText = React.forwardRef<SelectItemTextElement, SelectItemTextPro
 
     return (
       <>
-        <Primitive.span id={itemContext.textId} {...itemTextProps} ref={composedRefs} />
+        <Primitive.span className="vds-bidi" id={itemContext.textId} {...itemTextProps} dir={itemTextProps.dir ?? "auto"} ref={composedRefs} />
 
         {/* Portal the select item text into the trigger value node */}
         {itemContext.isSelected && context.valueNode && !context.valueNodeHasChildren

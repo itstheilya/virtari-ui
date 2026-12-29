@@ -136,7 +136,7 @@ function DonutPlot({ name, data, total, caption, thickness, half, focus, height,
         style={{ "--_hole": (parseFloat(radius) / 100) * (1 - thickness) * 0.9 } as CSSProperties}
       >
         <ChartValue tight value={active?.value ?? total} format={format} locale={locale} />
-        <span className="vds-chart-caption">{active ? seriesLabel(active) : caption}</span>
+        <span dir="auto" className="vds-chart-caption vds-bidi">{active ? seriesLabel(active) : caption}</span>
       </div>
     </div>
   );

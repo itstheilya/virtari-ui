@@ -154,7 +154,7 @@ export function Heading({
 Source: `packages/react-text/src/sections.tsx`
 
 ```tsx
-export function withSections(name: string, children: ReactNode, asChild: boolean, left: ReactNode, right: ReactNode): ReactNode;
+export function withSections(name: string, children: ReactNode, asChild: boolean, left: ReactNode, right: ReactNode, blockLabel = false, dir = "auto"): ReactNode;
 ```
 
 Source: `packages/react-text/src/Text.tsx`
