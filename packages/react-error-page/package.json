@@ -1,6 +1,6 @@
 {
   "name": "@virtari-packages/react-error-page",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Virtari error page: a full-height, centered screen for a crash, a missing page, no access, no connection or maintenance, and the error boundary that shows it.",
   "license": "MIT",
   "author": "Virtari",

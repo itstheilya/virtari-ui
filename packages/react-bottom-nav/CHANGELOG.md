@@ -1,5 +1,57 @@
 # @virtari-packages/react-bottom-nav
 
+## 1.1.1
+
+### Patch Changes
+
+- c2f01f0: Animation can be turned off with `data-motion="none"`.
+
+  - Put it on `<html>` for the whole page, or on any element for what is inside it. `data-motion="full"` inside turns it on again. The system's reduced motion setting always wins. Without the attribute nothing changes.
+  - States change at once and closing parts still unmount. Spinner, unknown Progress, Skeleton and a loading Toast keep a slow change of opacity. Carousel autoplay, the ScrollArea marquee and BottomNav auto-hide stop.
+  - `@virtari-packages/utils`: `prefersReducedMotion(el?)` now also reads the nearest `data-motion`; new `useReducedMotion(ref?)`, `setMotion(value, el?)` and `watchMotion(listener)`. `createTravel` takes the element that holds the selection as a third argument.
+  - Liquid glass keeps its springs, pull and cursor light still inside `data-motion="none"`.
+  - See "Turning animation off" in `docs/motion.md` for a line that keeps the choice in `localStorage`.
+
+- aeb16a1: Unify field and container appearance through bordered, tonal and elevated surface roles. Preserve semantic focus and invalid cues and stable control geometry. Add smart ScrollArea visibility and viewport access, quiet native desktop scrollbars, mode-aware nested card radii and tones, and flex-gap Stack spacing.
+- 55a26b0: An icon beside text has one size for each text size, set by the component that holds the text: 12px text takes 16, 14 takes 20, 16 takes 22, 18 takes 24, 20 takes 28, 24 takes 32. It holds in buttons, tabs, chips, navigation, fields, menus, alerts, steps, labels and titles, on the web and in React Native. A `size` on an icon in one of these is ignored; before, it kept the icon at 16 or 20px in every size of the control.
+
+  `Heading` and `Text` have a `leftSection` and a `rightSection` for an icon. The steps are the tokens `--vds-icon-beside-xs` to `--vds-icon-beside-6xl` with `--vds-icon-beside-stroke`, and `ICON_BESIDE` in `native-core`. `virtari check` reports a hand-sized icon as VDS033, and the React Native check as VDN037.
+
+- aa2600f: Faster and smoother motion, and a complete liquid glass mode.
+
+  - Springs are retuned to how quickly they arrive: a press lands in 101 ms, menus in 134 ms. New `--vds-spring-glide` for dialogs, drawers, sidebars and the carousel.
+  - Tabs: the indicator can be dragged in every variant, and `TabsPanels` follows it. `draggableIndicator={false}` turns it off.
+  - `data-surface-style="liquid-glass"` now covers surfaces and controls through `--vds-control-fill`, `--vds-control-solid-fill`, `--vds-control-backdrop` and `--vds-control-rim`.
+  - `enableLiquidGlass` and `useLiquidGlass` bend the page at glass edges in Chromium. Optional.
+  - Select plays an exit motion, submenus stay on screen on phones, and the ScrollArea marquee runs the right way in RTL.
+
+- bf38bfa: Colored Text and Heading tones, outline Chip labels and the active BottomNav item use the intent text color instead of its fill color, which brings them to at least 4.5:1 in light, dark and OLED (warning text in light was 2.6:1).
+- e6aa726: Fix defects found in a full review (forms, overlays, data table, date picker, navigation, editors and color parsing), add spring-based motion, and add the `virtari check` design rules.
+
+  Keyboard focus is a solid outline again, with the soft halo kept as decoration. Small controls get larger touch targets, autoplaying carousels and marquees get a pause button (`pauseLabel`, `playLabel`, `marqueePauseLabel`, `marqueePlayLabel`), toasts with actions stay for 10 seconds, and fields, menus and navigation use the color roles of the active surface mode.
+
+- 4b183c4: Dragging with a finger holds. In Tabs, SegmentedControl and BottomNav a finger may start on any item of a row that does not scroll, not only on the selected one: the browser took such a touch away before. A finger that rests on an item calls the selection to it, a tap that wavers stays a tap, and an item is chosen after a drag that ends where it began. A Slider's thumb keeps its place under the finger that holds it, and a touch that scrolls the page past a Slider or Switch leaves its value alone. The divider between two DataTable columns is wide enough for a fingertip. The mouse works as before.
+- Updated dependencies [c2f01f0]
+- Updated dependencies [769e03c]
+- Updated dependencies [bf38bfa]
+- Updated dependencies [35df268]
+- Updated dependencies [bf38bfa]
+- Updated dependencies [74ba436]
+- Updated dependencies [bf38bfa]
+- Updated dependencies [f2badbc]
+- Updated dependencies [aa2600f]
+- Updated dependencies [8889fc6]
+- Updated dependencies [e6aa726]
+- Updated dependencies [1c6c565]
+- Updated dependencies [800f0f5]
+- Updated dependencies [4b183c4]
+- Updated dependencies [15cf20a]
+- Updated dependencies [bf38bfa]
+- Updated dependencies [8b9ba15]
+- Updated dependencies [9b5353a]
+  - @virtari-packages/utils@0.5.0
+  - @virtari-packages/primitives@1.1.0
+
 ## 1.1.0
 
 ### Minor Changes
@@ -9,6 +61,7 @@
   Four parallel audits found eight cases where the code did not do what it said. This fixes them, plus the systemic drift underneath.
 
   **Functional bugs**
+
   - **Every modal rendered at 320px.** `.vds-dialog-content` declared `min-inline-size` and `max-inline-size` but never `inline-size`, so a fixed-position box with `width: auto` collapsed onto its floor. The `size` prop only moved a ceiling the content never reached. Sizes now resolve to their declared widths — sm 384px, md 512px, lg 768px, xl 1024px. AlertDialog inherits the fix; CommandDialog gets a proper 640px palette width instead of being pinned to a dialog `md`.
   - **`<Icon color="danger">` did nothing.** All six intents referenced token names that never existed and fell through to `currentColor`. They now read the `--vds-color-icon-*` family, which the token architecture defined for exactly this and which had no consumers.
   - **Selected flow nodes had no selection ring.** `--vds-color-primary-border` did not exist and was referenced without a fallback, making the whole `box-shadow` invalid at computed-value time.
@@ -19,12 +72,14 @@
   - **Segmented tabs were 2px too round.** The concentric gap was hardcoded at `0.125rem` while the list padding token is `0.25rem` — wrong by exactly 2× — and it recomputed from the global token, so a list-radius override never propagated.
 
   **Accessibility**
+
   - Placeholders across every input moved from `--vds-color-text-subtle` (4.11:1 light, 3.57:1 dark, 3.07:1 on muted surfaces) to `--vds-color-text-placeholder`, now ~7.6:1. Placeholders are not inactive UI under WCAG 1.4.3.
   - The resting boundary of operable controls moved to `--vds-color-border-interactive`, clearing WCAG 1.4.11's 3:1. `--vds-color-border` was 1.73:1 and served as both divider and control boundary. Hover moved to `neutral-10` so the state stays monotonic in both themes. **Switch changes most:** its track was ~1.4:1, making the control and its white thumb effectively invisible.
   - Disabled states use `--vds-opacity-disabled` instead of eight ad-hoc values, with dim-once resets so nested disabled controls no longer multiply their opacity.
   - Focus rings converge on `--vds-focus-ring-width` / `-offset`, replacing ~20 per-component duplicates.
 
   **Consistency**
+
   - 25 stale `--vds-size-*` fallbacks left over from the ramp rebase in `b13ff6f` corrected. They were inert with the tokens package loaded but wrong in the standalone use the packages support.
   - Chip's ramp was shifted a full step, so an unsized Chip was 32px beside a 36px Input. Realigned. Avatar's `lg` moved off a hardcoded `3rem`.
   - Table and DataTable row heights agreed on 32/40/48. They previously meant 44px and 28px under the same token name. DataTable's declared height was also smaller than its own avatar and action cells, making the density token decorative.
@@ -35,6 +90,7 @@
   - Off-scale spacing, physical properties that would not mirror in RTL, and two `!important` declarations removed.
 
   **Breaking**
+
   - `InputProps` now omits the native `size` attribute to make room for the canonical `size` prop. It was visually inert — `.vds-input` is always full width — and unused across the repo.
   - `react-color-picker`'s ~40 local tokens are renamed `--vds-color-picker-*` → `--color-picker-*`. They sat inside the global `--vds-color-*` namespace and would collide with any future semantic token. Consumers overriding them must update.
   - Table row heights shrink one step; existing tables render denser.
@@ -49,6 +105,7 @@
   The behaviour layer — focus management, keyboard navigation, portalling, dismissable layers, floating positioning — has been forked into a new in-tree package we maintain ourselves. Component behaviour and accessibility are unchanged; what changes is who owns the code and what it writes into the DOM.
 
   **Breaking — anything that targeted the old names must be updated:**
+
   - Generated element ids are now prefixed `vds-` instead of `radix-` (e.g. `aria-controls="vds-_r_4o_"`). Affects DOM snapshots and tests that assert on ids.
   - Emitted attributes are now `data-vds-*` instead of `data-radix-*` — `data-vds-popper-content-wrapper`, `data-vds-focus-guard`, `data-vds-collection-item`, `data-vds-select-viewport`, `data-vds-scroll-area-viewport`, `data-vds-menu-content`.
   - Emitted CSS custom properties are now `--vds-*` instead of `--radix-*` — `--vds-popper-available-width`, `--vds-select-trigger-width`, `--vds-accordion-content-height`, `--vds-collapsible-content-height`, and the rest of the popper/toast/slider/scroll-area set.

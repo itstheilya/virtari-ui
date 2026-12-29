@@ -1,6 +1,6 @@
 {
   "name": "@virtari-packages/shaders-core",
-  "version": "0.0.0",
+  "version": "0.1.0",
   "description": "Shader sources, palettes and settings shared by the Virtari web and React Native shader packs. No DOM and no React.",
   "license": "MIT",
   "author": "Virtari",

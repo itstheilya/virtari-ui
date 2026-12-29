@@ -1,6 +1,6 @@
 {
   "name": "@virtari-packages/react-color-ring",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Virtari color ring - pick a hue by turning a liquid bead around a ring, by touch, mouse or keyboard.",
   "license": "MIT",
   "author": "Virtari",

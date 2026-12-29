@@ -1,5 +1,41 @@
 # @virtari-packages/utilities
 
+## 6.0.0
+
+### Minor Changes
+
+- 74ba436: Make installs lighter and pages faster on phones. `react-flag/dynamic` exports `<Flag code>` without the 271 named flags, and PhoneInput and LanguagePicker import it, so a bundler that cannot drop the named flags no longer puts 2 MB of artwork into their first bundle. The generated flags share one wrapper. `virtari-utilities-purge` (also `@virtari-packages/utilities/purge`) writes a stylesheet with only the `vds-u-*` classes an application names. The editor loads its code editor when a Markdown or HTML view first opens. Nested cards that mount together are measured together instead of forcing a layout for each card, and a Combobox finds each item's position from one map instead of searching the list once for every item. `utils` and `charts-core` declare that they have no side effects. A source install copies only the utils helpers a component imports, and every script entry of an installed component loads its styles.
+
+### Patch Changes
+
+- Updated dependencies [4ec22f1]
+- Updated dependencies [c2f01f0]
+- Updated dependencies [aeb16a1]
+- Updated dependencies [d6baaae]
+- Updated dependencies [55a26b0]
+- Updated dependencies [5c080c2]
+- Updated dependencies [2030b9d]
+- Updated dependencies [5914a38]
+- Updated dependencies [84b707a]
+- Updated dependencies [f2badbc]
+- Updated dependencies [476658e]
+- Updated dependencies [aa2600f]
+- Updated dependencies [809f4b4]
+- Updated dependencies [0c1908a]
+- Updated dependencies [e6aa726]
+- Updated dependencies [9de190c]
+- Updated dependencies [1c6c565]
+- Updated dependencies [16a1ed7]
+- Updated dependencies [26c4dc7]
+- Updated dependencies [e617764]
+- Updated dependencies [800f0f5]
+- Updated dependencies [8b9ba15]
+- Updated dependencies [1a14d0a]
+- Updated dependencies [655bc97]
+- Updated dependencies [d7df0c9]
+- Updated dependencies [9b5353a]
+  - @virtari-packages/tokens@0.7.0
+
 ## 5.0.0
 
 ### Patch Changes
