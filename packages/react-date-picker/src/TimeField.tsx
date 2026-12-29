@@ -29,6 +29,7 @@ import * as PopoverPrimitive from "@virtari-packages/primitives/popover";
 import { LocaleScope } from "./locale-scope";
 import type { DatePickerAppearance, DatePickerSize } from "./context";
 import { StaticFieldSegments, padTimeSegmentText } from "./DateField";
+import { useTypedClock } from "./typed-clock";
 import {
   MobilePickerSurface,
   type MobilePickerPresentation,
@@ -153,6 +154,7 @@ const TimeFieldContent = forwardRef<HTMLDivElement, TimeFieldProps>(function Tim
     state,
     localRef,
   );
+  useTypedClock(state, localRef);
 
   const isInvalid = invalid ?? state.isInvalid;
   const delegatedToParent = !!onTriggerClick;
